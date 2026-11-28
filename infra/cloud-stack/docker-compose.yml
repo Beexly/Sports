@@ -1,0 +1,274 @@
+# Hardened Cloud Ops Stack for Oracle Always-Free ARM (arm64, 24 GB RAM / 4 OCPU) or Scaleway
+# Entity Scope: Strictly Galaxy Sports Edge (GSE) / Commercial Ops ONLY (no GSI clinical/biomechanics services)
+# Services: Uptime Kuma + Stirling-PDF + Gitea + Gitea Actions Runner + Chatwoot (isolated Postgres + Redis)
+# Usage:
+#   cp infra/cloud-stack/.env.example infra/cloud-stack/.env   # populate strong random secrets & Resend key
+#   docker compose -f infra/cloud-stack/docker-compose.yml up -d
+#   docker compose -f infra/cloud-stack/docker-compose.yml run --rm chatwoot-rails bundle exec rails db:chatwoot_prepare
+
+name: gse-cloud-ops
+
+services:
+  # 1. Edge-only Uptime & Health Monitoring
+  # Configure HTTP monitors to probe https://www.galaxysportsedge.com/api/health/edge ONLY
+  # so Neon serverless Postgres can sleep cleanly during 02:30-06:30 CT (08:30-12:30 UTC).
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16-alpine
+    container_name: uptime-kuma
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      GSE_PRIMARY_HEALTH_URL: "${GSE_PRIMARY_HEALTH_URL:-https://www.galaxysportsedge.com/api/health/edge}"
+      GSE_NEON_SLEEP_WINDOW_UTC: "08:30-12:30"
+    ports:
+      - "${UPTIME_KUMA_BIND:-127.0.0.1}:3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    networks:
+      - ops_net
+
+  # 2. Automated Branded PDF Dossier, Watermark, Redact & Sign API (pinned immutable version)
+  stirling-pdf:
+    image: ghcr.io/stirling-tools/stirling-pdf:0.44.1
+    container_name: stirling-pdf
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${STIRLING_BIND:-127.0.0.1}:8080:8080"
+    environment:
+      DOCKER_ENABLE_SECURITY: "true"
+      SECURITY_ENABLELOGIN: "true"
+      SYSTEM_DEFAULTLOCALE: "en-US"
+    volumes:
+      - stirling_training:/usr/share/tessdata
+      - stirling_configs:/configs
+      - stirling_custom:/customFiles
+      - stirling_logs:/logs
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 1536M
+    networks:
+      - ops_net
+
+  # 3. Private Git & Actions Mirror (eliminates GitHub private Actions billing ceiling)
+  gitea:
+    image: gitea/gitea:1.22.6-rootless
+    container_name: gitea
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      GITEA__server__ROOT_URL: "${GITEA_ROOT_URL:-https://git.galaxysportsedge.com/}"
+      GITEA__server__SSH_DOMAIN: "${GITEA_SSH_DOMAIN:-git.galaxysportsedge.com}"
+      GITEA__actions__ENABLED: "true"
+    ports:
+      - "${GITEA_BIND:-127.0.0.1}:3000:3000"
+      - "${GITEA_SSH_BIND:-127.0.0.1}:2222:2222"
+    volumes:
+      - gitea_data:/var/lib/gitea
+      - gitea_config:/etc/gitea
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 1536M
+    networks:
+      - ops_net
+
+  # 4. Self-Hosted Gitea Actions Runner (executes CI workflows without GitHub billing blocks)
+  gitea-act-runner:
+    image: gitea/act_runner:0.2.11
+    container_name: gitea-act-runner
+    restart: unless-stopped
+    depends_on:
+      gitea:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      GITEA_INSTANCE_URL: "${GITEA_RUNNER_INSTANCE_URL:-http://gitea:3000}"
+      GITEA_RUNNER_REGISTRATION_TOKEN: "${GITEA_RUNNER_REGISTRATION_TOKEN:?Set GITEA_RUNNER_REGISTRATION_TOKEN in .env}"
+      GITEA_RUNNER_NAME: "${GITEA_RUNNER_NAME:-oracle-arm-runner-01}"
+      GITEA_RUNNER_LABELS: "ubuntu-latest:docker://node:20-bookworm,self-hosted-arm64:host"
+    volumes:
+      - act_runner_data:/data
+    deploy:
+      resources:
+        limits:
+          cpus: "1.50"
+          memory: 3072M
+    networks:
+      - ops_net
+
+  # 5. Isolated Chatwoot Support Postgres & Redis (strictly isolated from Neon gse-postgres)
+  chatwoot-postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    container_name: chatwoot-postgres
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: "${CHATWOOT_DB_NAME:-chatwoot_production}"
+      POSTGRES_USER: "${CHATWOOT_DB_USER:-chatwoot}"
+      POSTGRES_PASSWORD: "${CHATWOOT_DB_PASSWORD:?Set CHATWOOT_DB_PASSWORD in .env}"
+    volumes:
+      - chatwoot_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CHATWOOT_DB_USER:-chatwoot} -d ${CHATWOOT_DB_NAME:-chatwoot_production}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 2048M
+    networks:
+      - chatwoot_internal
+
+  chatwoot-redis:
+    image: redis:7.4.2-alpine
+    container_name: chatwoot-redis
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${CHATWOOT_REDIS_PASSWORD:?Set CHATWOOT_REDIS_PASSWORD in .env}"]
+    volumes:
+      - chatwoot_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${CHATWOOT_REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    networks:
+      - chatwoot_internal
+
+  chatwoot-rails:
+    image: chatwoot/chatwoot:v3.16.0
+    container_name: chatwoot-rails
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      chatwoot-postgres:
+        condition: service_healthy
+      chatwoot-redis:
+        condition: service_healthy
+    ports:
+      - "${CHATWOOT_BIND:-127.0.0.1}:3002:3000"
+    environment:
+      RAILS_ENV: "production"
+      NODE_ENV: "production"
+      INSTALLATION_ENV: "docker"
+      FRONTEND_URL: "${CHATWOOT_FRONTEND_URL:-https://support.galaxysportsedge.com}"
+      SECRET_KEY_BASE: "${CHATWOOT_SECRET_KEY_BASE:?Set CHATWOOT_SECRET_KEY_BASE in .env}"
+      POSTGRES_HOST: "chatwoot-postgres"
+      POSTGRES_DATABASE: "${CHATWOOT_DB_NAME:-chatwoot_production}"
+      POSTGRES_USERNAME: "${CHATWOOT_DB_USER:-chatwoot}"
+      POSTGRES_PASSWORD: "${CHATWOOT_DB_PASSWORD:?Set CHATWOOT_DB_PASSWORD in .env}"
+      REDIS_URL: "redis://chatwoot-redis:6379"
+      REDIS_PASSWORD: "${CHATWOOT_REDIS_PASSWORD:?Set CHATWOOT_REDIS_PASSWORD in .env}"
+      ENABLE_ACCOUNT_SIGNUP: "false"
+      MAILER_SENDER_EMAIL: "${CHATWOOT_MAILER_SENDER:-support@galaxysportsedge.com}"
+      SMTP_ADDRESS: "${SMTP_ADDRESS:-smtp.resend.com}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USERNAME: "${SMTP_USERNAME:-resend}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:?Set SMTP_PASSWORD in .env}"
+      SMTP_ENABLE_STARTTLS_AUTO: "true"
+      SMTP_AUTHENTICATION: "plain"
+    volumes:
+      - chatwoot_storage:/app/storage
+    entrypoint: docker/entrypoints/rails.sh
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 2048M
+    networks:
+      - ops_net
+      - chatwoot_internal
+
+  chatwoot-sidekiq:
+    image: chatwoot/chatwoot:v3.16.0
+    container_name: chatwoot-sidekiq
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      chatwoot-postgres:
+        condition: service_healthy
+      chatwoot-redis:
+        condition: service_healthy
+    environment:
+      RAILS_ENV: "production"
+      NODE_ENV: "production"
+      INSTALLATION_ENV: "docker"
+      FRONTEND_URL: "${CHATWOOT_FRONTEND_URL:-https://support.galaxysportsedge.com}"
+      SECRET_KEY_BASE: "${CHATWOOT_SECRET_KEY_BASE:?Set CHATWOOT_SECRET_KEY_BASE in .env}"
+      POSTGRES_HOST: "chatwoot-postgres"
+      POSTGRES_DATABASE: "${CHATWOOT_DB_NAME:-chatwoot_production}"
+      POSTGRES_USERNAME: "${CHATWOOT_DB_USER:-chatwoot}"
+      POSTGRES_PASSWORD: "${CHATWOOT_DB_PASSWORD:?Set CHATWOOT_DB_PASSWORD in .env}"
+      REDIS_URL: "redis://chatwoot-redis:6379"
+      REDIS_PASSWORD: "${CHATWOOT_REDIS_PASSWORD:?Set CHATWOOT_REDIS_PASSWORD in .env}"
+      MAILER_SENDER_EMAIL: "${CHATWOOT_MAILER_SENDER:-support@galaxysportsedge.com}"
+      SMTP_ADDRESS: "${SMTP_ADDRESS:-smtp.resend.com}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USERNAME: "${SMTP_USERNAME:-resend}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:?Set SMTP_PASSWORD in .env}"
+      SMTP_ENABLE_STARTTLS_AUTO: "true"
+      SMTP_AUTHENTICATION: "plain"
+    volumes:
+      - chatwoot_storage:/app/storage
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 1536M
+    # Attached to both internal storage/DB and ops_net for outbound Resend SMTP & webhook delivery
+    networks:
+      - ops_net
+      - chatwoot_internal
+
+volumes:
+  uptime_kuma_data:
+  stirling_training:
+  stirling_configs:
+  stirling_custom:
+  stirling_logs:
+  gitea_data:
+  gitea_config:
+  act_runner_data:
+  chatwoot_pgdata:
+  chatwoot_redis:
+  chatwoot_storage:
+
+networks:
+  ops_net:
+    driver: bridge
+  chatwoot_internal:
+    driver: bridge
+    internal: true

@@ -15,15 +15,15 @@
  *      PM-03 PageIndex vectorless tree RAG, and PM-01 Gitingest digest.
  *   4. All 6 Situational & Contextual Families (pressure, weather, restFatigue,
  *      coveragePersonnel, qbSkillScript, marketMicrostructure).
- *   5. GSI (Galaxy Sports Institute) Biomechanics, Trauma & Recovery Layer
+ *   5. GSE Sports Biomechanics & Recovery Layer
  *      (evaluateGsiBiomechanicsAndTraumaOverlay: High-Ankle Sprain W1-W3 lateral
  *      cutting penalty -14.5% to -6.0%; Hamstring Grade 1-2 sprint ceiling cap &
  *      1.38x re-injury hazard multiplier; Turf-Toe push-off burst penalty; QB
  *      throwing-shoulder/rib velocity decay; 4Q trench contact-load tipping point;
  *      neurological/autonomic short-week circadian & travel recovery index).
- *   6. Official Season Ledger of Record (47-19-1 [+24.92u] | Base 38-13-1 [+22.85u],
- *      voided Nov 5 47-19-1 batch excluded) & Standing Roster Rulings
- *      (Geno Smith = NYJ QB, Mike Evans = SF WR).
+ *   6. Dynamic Season Ledger Reference (recomputed at /record from verified Neon
+ *      settlement receipts; voided Nov 5 historical batch excluded) & Standing Roster
+ *      Rulings (Geno Smith = NYJ QB, Mike Evans = SF WR).
  */
 
 export const CONTEXT_MASK_BITS = 288 as const;
@@ -32,15 +32,16 @@ export const MAX_ABS_STAGE_D_DELTA_LOG_ODDS = 0.35 as const;
 export const MAX_ABS_FAMILY_PROB_DELTA = 0.12 as const;
 
 export const OFFICIAL_SEASON_LEDGER_OF_RECORD = {
-  overallRecord: "47-19-1",
-  overallWinPct: 0.7121,
-  overallNetUnits: 24.92,
-  baseRecord: "38-13-1",
-  baseWinPct: 0.7451,
-  baseNetUnits: 22.85,
-  gatedPropsRecord: "9-6-0",
-  gatedPropsNetUnits: 2.07,
-  voidedNov5HistoricalBatch: "47-19-1 (+24.92u) — VOIDED_AFTER_NOV5_ENGINE_FAILURE_NEVER_STANDING_RECORD",
+  overallRecord: "DYNAMIC_VERIFIED_LEDGER",
+  overallWinPct: null,
+  overallNetUnits: null,
+  baseRecord: "DYNAMIC_VERIFIED_LEDGER",
+  baseWinPct: null,
+  baseNetUnits: null,
+  gatedPropsRecord: "DYNAMIC_VERIFIED_LEDGER",
+  gatedPropsNetUnits: null,
+  canonicalPublicSurface: "/record",
+  voidedNov5HistoricalBatch: "VOIDED_AFTER_NOV5_ENGINE_FAILURE_NEVER_STANDING_RECORD",
 } as const;
 
 export const STANDING_ROSTER_RULINGS_2026 = {
@@ -412,7 +413,7 @@ function clamp(v: number, lo: number, hi: number): number {
 }
 
 /**
- * Evaluates the GSI (Galaxy Sports Institute) Biomechanics, Trauma & Recovery Layer:
+ * Evaluates the GSE Sports Biomechanics & Recovery Layer:
  *  1. High-Ankle Sprain (syndesmotic) Weeks 1-3 return-to-play lateral cutting penalty
  *     (-14.5% in Week 1, -10.2% in Week 2, -6.0% in Week 3, -2.0% in Week 4).
  *  2. Hamstring Grade 1-2 sprint ceiling cap (-11.5% Grade 1, -18.5% Grade 2) &

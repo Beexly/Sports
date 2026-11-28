@@ -79,10 +79,10 @@ export default function RecordPage(): JSX.Element {
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-verify">
-                Active Release Baseline · 2026-11-25 Cutover (Week 12 Black Friday &amp; Holiday)
+                Active Release Baseline · 2026-11-25 Cutover (Week 12 Sunday Card Active)
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
-                2-0-0 (+0.91u) Thanksgiving Merkle Sniper · Black Friday DEN @ PIT Live
+                {formatWlp(ledger.official.wlp)} Verified Public Record · Week 12 Sunday Slate Active
               </h2>
             </div>
             <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
@@ -92,16 +92,16 @@ export default function RecordPage(): JSX.Element {
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">
             Pre-committed Thanksgiving Merkle Sniper spread plays settled 2-0-0 (+0.91u) on
             Thursday finals (CHI -1.5 won 39-35; PHI +8.5 won outright 39-38; KC @ BUF main line
-            passed pre-kickoff and landed push-range 10-13). Today&apos;s Black Friday DEN @ PIT
-            slate (3:00 PM ET Prime Video) and Week 12 Sunday card run on our active injury-audited
-            baseline capped at 3-8 plays per week.
+            passed pre-kickoff and landed push-range 10-13). Black Friday DEN @ PIT is final
+            (PIT 27, DEN 5); the Week 12 Sunday card runs on our active injury-audited baseline
+            capped at 3-8 plays per week.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <StatCard
               label="Thanksgiving Sniper Spreads"
               value="2-0-0 (+0.91u)"
-              sub="Settled pre-kickoff Merkle Sniper releases (CHI -1.5 & PHI +8.5); DEN @ PIT Black Friday + Sunday Week 12 active now."
+              sub="Settled pre-kickoff Merkle Sniper releases (CHI -1.5 & PHI +8.5); DEN @ PIT settled PIT 27, DEN 5; Sunday Week 12 active now."
               tone="text-verify"
             />
             <StatCard
@@ -116,7 +116,7 @@ export default function RecordPage(): JSX.Element {
                   ? `${week12Sovereign.execution_receipt.receipt_sha256.slice(0, 10)}...`
                   : `${String(ledger.commitments.fullyVerified)} verified`
               }
-              sub={`Frozen pre-kickoff on ${week12Sovereign?.execution_receipt.primary_matchup ?? "DEN @ PIT"} with live Nov 27 inactive exclusions verified.`}
+              sub={`Frozen pre-kickoff on ${week12Sovereign?.execution_receipt.primary_matchup ?? "Week 12 Slate"} with live inactive exclusions verified.`}
               tone="text-verify"
             />
           </div>
@@ -221,7 +221,7 @@ export default function RecordPage(): JSX.Element {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/packages" className="btn btn-primary">
-              Week 12 Black Friday &amp; Sunday Packs
+              Week 12 Sunday &amp; Playoff Packs
             </Link>
             <Link href="/calibration" className="btn btn-ghost">
               Calibration progress

@@ -1,17 +1,19 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T07:59:40Z",
+  "generated_at_utc": "2026-11-28T17:05:39Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
-  "offline": true,
-  "strict": true,
+  "offline": false,
+  "strict": false,
   "passed": true,
   "invariants_passed": 17,
   "invariants_total": 17,
   "blocking_failures": [],
   "nonblocking_advisory_flags": [],
-  "advisories": [],
+  "advisories": [
+    "KEY_INACTIVE_EXPOSURE:2"
+  ],
   "expected_merkle_root": "d1fb79a9bedb23768ecbd3816856e35ecd95dbc71115602ef93f7c9448fbedb0",
   "invariants": {
     "inv_01_structure_and_merkle_parity": {
@@ -28,13 +30,18 @@
       "id": "inv_02_live_roster_and_t90_inactives",
       "passed": true,
       "blocking": false,
-      "advisories": [],
+      "advisories": [
+        "KEY_INACTIVE_EXPOSURE:2"
+      ],
       "details": {
-        "source": "local_snapshot:stage0_truth_s2026_w12.json",
-        "age_minutes": 453.39,
+        "source": "live_espn_summary",
+        "age_minutes": 0.0,
         "max_allowed_minutes": 1440.0,
-        "matchups_checked": 0,
-        "key_out_alerts": []
+        "matchups_checked": 1,
+        "key_out_alerts": [
+          "NE@LAC:LAC:Brenen Thompson(WR)=Doubtful",
+          "NE@LAC:NE:Carlton Davis III(CB)=Out"
+        ]
       }
     },
     "inv_03_live_ml_spread_shin_origin": {
@@ -43,10 +50,10 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "source": "cached_audit:week12_sunday_unified_stack_audit_2026_11_27.json",
+        "source": "live_espn_pickcenter",
         "card_matchups_count": 1,
         "card_matchups_with_ml": 1,
-        "total_games_quoted": 11
+        "total_games_quoted": 1
       }
     },
     "inv_04_regime_drift_and_intercept_clustering": {
@@ -87,7 +94,7 @@
             "selection": "NE -3",
             "decision": "APPROVED",
             "confidence_100": "57/100",
-            "kelly_fraction": 0.023,
+            "kelly_fraction": 0.0328,
             "coherence_status": "SITUATIONAL_ONLY",
             "vetoes": [],
             "warnings": [],
@@ -259,5 +266,5 @@
       }
     }
   },
-  "gate_receipt_sha256": "5bcd40047f4d01047c600d2e4257e581657d5eb1066fcbf14e58dc8f874c1eb6"
+  "gate_receipt_sha256": "11ba582100f20eb5d455c051c46b2141b6a9aa67e89c8509b952d6ed7b1a2983"
 }

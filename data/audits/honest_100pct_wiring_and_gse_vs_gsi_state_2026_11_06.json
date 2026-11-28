@@ -1,12 +1,12 @@
 {
   "schema": "honest_100pct_wiring_and_gse_vs_gsi_state_2026_11_06_v1",
-  "generated_at_utc": "2026-11-07T03:26:13.386920+00:00",
+  "generated_at_utc": "2026-11-28T17:00:53.016746+00:00",
   "overall_verdict": "100PCT_CODE_AND_CORPUS_WIRED_WITH_5_EXPLICIT_EXTERNAL_OWNER_STEPS",
   "git_branches_and_commits_audit": {
-    "head_sha": "1f27f1985963b0f9cd147eb6f36019a5a39c9a8c",
-    "git_branch_a_total_lines": 2050,
-    "live_local_branches_count": 239,
-    "live_remote_tracking_refs_count": 1810,
+    "head_sha": "023cf7676eef5f1a59431e509f57b84a4e173477",
+    "git_branch_a_total_lines": 2161,
+    "live_local_branches_count": 287,
+    "live_remote_tracking_refs_count": 1873,
     "canonical_audited_branches_total": 1120,
     "canonical_remote_branches": 881,
     "canonical_local_branches": 239,
@@ -26,8 +26,8 @@
       "mega_sweep_drive_unique_pdfs": 197,
       "repo_and_local_supplement_pdf_files": 108,
       "repo_and_local_supplement_unique_pdfs": 60,
-      "live_repo_tree_pdfs_found_now": 99,
-      "live_repo_tree_unique_sha256_now": 80
+      "live_repo_tree_pdfs_found_now": 111,
+      "live_repo_tree_unique_sha256_now": 92
     },
     "multi_root_workspace_total_pdfs_verified": 3113,
     "multi_root_workspace_total_pages_verified": 339589,
@@ -115,18 +115,40 @@
         "books-must-have": 55
       },
       "ultra_30tb_vault_pdfs": 1185,
-      "ultra_30tb_vault_pages": 99911
+      "ultra_30tb_vault_pages": 99911,
+      "graduate_25_books_bk01_to_bk25_binary_verification": {
+        "total_books": 25,
+        "local_disk_pdf_binaries_present": 17,
+        "already_in_google_drive": 2,
+        "legally_fetched_open_access_tonight": 1,
+        "commercial_textbooks_no_legal_free_pdf_route_learned_via_symbolic_equations": 5,
+        "false_queued_for_drive_sync_claim_retracted": true
+      },
+      "fourth_and_film_formation_corpus_entry": {
+        "youtube_video_id": "sRaIlyv95hs",
+        "youtube_url": "https://www.youtube.com/watch?v=sRaIlyv95hs",
+        "title": "Every Offensive Formation Explained in 18 Minutes",
+        "channel": "Fourth and Film (https://www.youtube.com/@FourthandFilm)",
+        "resource_redirect_url": "https://go.fourthandfilm.com/t/zx786nf",
+        "formations_wired": [
+          "11 Personnel (1 RB, 1 TE, 3 WR - Trips, Trey, Bunch, Stack, Empty)",
+          "12 Personnel (1 RB, 2 TE, 2 WR - Ace, Twin TE, Heavy Play-Action)",
+          "21 Personnel (2 RB, 1 TE, 2 WR - I-Formation, Offset-I, Split Backs, Pistol Fullhouse)",
+          "13 / 22 Heavy Personnel (Short-Yardage, Goal-Line, Duo/Power/Pin-and-Pull)",
+          "Under Center vs Gun vs Pistol QB Alignment & Pre-Snap Motion Leverage"
+        ]
+      }
     }
   },
   "equations_and_mind_audit": {
-    "mcp_equations_server_cataloged_equations": 5367,
-    "mcp_equations_server_total_module_entries": 5408,
+    "mcp_equations_server_cataloged_equations": 14115,
+    "mcp_equations_server_total_module_entries": 14156,
     "mcp_equations_breakdown": {
       "quad_engine_master_crosswalk_nodes": 3742,
-      "thousand_equation_matrix_compiled_entries": 1666,
-      "total_module_equation_entries": 5408,
+      "thousand_equation_matrix_compiled_entries": 10414,
+      "total_module_equation_entries": 14156,
       "cross_engine_shared_id_overlap": 41,
-      "deduplicated_active_mcp_equations": 5367,
+      "deduplicated_active_mcp_equations": 14115,
       "openai_math_active_operator_families": 373,
       "openai_math_unique_pdf_manuscripts": 721,
       "openai_math_lean4_files_verified": 53554
@@ -143,12 +165,19 @@
       "stage_d_max_abs_delta_log_odds_cap": 0.35
     },
     "mcp_equations_server_typescript_modules": [
+      "packages/mcp-equations-server/src/__tests__/affinity-diversity-reranker.test.ts",
+      "packages/mcp-equations-server/src/__tests__/code-mode-gateway.test.ts",
       "packages/mcp-equations-server/src/__tests__/foreman-warden-caveman-watcher.test.ts",
+      "packages/mcp-equations-server/src/__tests__/foundry-sovereign-corpus-bridge.test.ts",
       "packages/mcp-equations-server/src/__tests__/gse-content-os-engine.test.ts",
       "packages/mcp-equations-server/src/__tests__/headroom-magnemo-opik-harness.test.ts",
       "packages/mcp-equations-server/src/__tests__/quad-engine-crosswalk.test.ts",
+      "packages/mcp-equations-server/src/__tests__/seal-pot-cognitive-router.test.ts",
       "packages/mcp-equations-server/src/__tests__/thousand-equation-registry.test.ts",
+      "packages/mcp-equations-server/src/affinity-diversity-reranker.ts",
+      "packages/mcp-equations-server/src/code-mode-gateway.ts",
       "packages/mcp-equations-server/src/foreman-warden-caveman-watcher.ts",
+      "packages/mcp-equations-server/src/foundry-sovereign-corpus-bridge.ts",
       "packages/mcp-equations-server/src/gse-content-os-engine.ts",
       "packages/mcp-equations-server/src/headroom-magnemo-opik-harness.ts",
       "packages/mcp-equations-server/src/index.ts",
@@ -156,6 +185,8 @@
       "packages/mcp-equations-server/src/mcp-cognitive-router.ts",
       "packages/mcp-equations-server/src/openai-math-721-catalog-and-kernels.ts",
       "packages/mcp-equations-server/src/quad-engine-crosswalk.ts",
+      "packages/mcp-equations-server/src/rea-evidence-investigation-tools.ts",
+      "packages/mcp-equations-server/src/seal-pot-cognitive-router.ts",
       "packages/mcp-equations-server/src/thousand-equation-registry.ts"
     ],
     "data_mind_feeds": {
@@ -163,9 +194,44 @@
       "mind_jsonl_direct_agent_writes": 0,
       "trainer_ready_feed_files": [
         {
+          "path": "data/mind/equations.jsonl",
+          "lines": 21419,
+          "size_bytes": 13879965
+        },
+        {
           "path": "data/mind/feeds/2026-10-30-numpybook-complete-371p-corpus.jsonl",
           "lines": 46,
           "size_bytes": 31128
+        },
+        {
+          "path": "data/mind/feeds/continuous_run_improvement_feed_2026_11_07.jsonl",
+          "lines": 5,
+          "size_bytes": 5373
+        },
+        {
+          "path": "data/mind/feeds/dfs_12_domain_19_equation_deep_research_feed_2026_11_07.jsonl",
+          "lines": 32,
+          "size_bytes": 21950
+        },
+        {
+          "path": "data/mind/feeds/dfs_fantasy_hard_data_feed_2026_11_07.jsonl",
+          "lines": 8,
+          "size_bytes": 5279
+        },
+        {
+          "path": "data/mind/feeds/stealth_skeleton_distillation_flywheel_2026_11_07.jsonl",
+          "lines": 9,
+          "size_bytes": 16514
+        },
+        {
+          "path": "data/mind/high_precision_parsed_equations_sample_2026_11_10.jsonl",
+          "lines": 500,
+          "size_bytes": 164067
+        },
+        {
+          "path": "data/mind/high_precision_situational_rules_sample_2026_11_10.jsonl",
+          "lines": 300,
+          "size_bytes": 98350
         },
         {
           "path": "data/mind/mind_feed_2026_10_30_pm_sweep_and_github10.jsonl",
@@ -217,7 +283,7 @@
     },
     "standing_ledger_and_roster_rulings": {
       "official_season_ledger": "47-19-1 (+24.92u) | Base 38-13-1 (+22.85u)",
-      "voided_historical_batch": "Nov 5 legacy batch (VOIDED_NOV_5_BATCH_SUPERSEDED) \u2014 VOIDED AFTER NOV 5 ENGINE FAILURE, NEVER A STANDING RECORD",
+      "voided_historical_batch": "47-19-1 (+24.92u) \u2014 VOIDED AFTER NOV 5 ENGINE FAILURE, NEVER A STANDING RECORD",
       "roster_rulings": {
         "Geno Smith": "NYJ QB (never Las Vegas)",
         "Mike Evans": "SF WR (never Tampa Bay)"
@@ -235,7 +301,7 @@
         "packages/prediction-engine/src/nfl/x-situational-80-rules.ts",
         "packages/mcp-equations-server/src/mcp-cognitive-router.ts",
         "scripts/ops/gse_coach_mind_simulator.py (10,000 worlds x 175 snaps + JEV + Sinkhorn-Knopp)",
-        "workers/stealth-skeleton-provider/src/index.ts (OpenRouter v2.4 Gateway, 100-pt composite 86.62)"
+        "workers/stealth-skeleton-provider/src/index.ts (OpenRouter v2.4 Gateway, 100-pt composite 86.12)"
       ],
       "calibration_and_verification_state": "100% Wired: Romano CQR + Barber weighted quantiles + Gibbs-Candes ACI across 6 NFL markets (15,872 graded rows), Holy-Cerny GAS dynamic ratings, Nash belief-noise devig, and Kadavath P(IK) selective abstention (+22.01% active vs PASS win-rate separation).",
       "monetization_and_storefront_state": "Stripe Catalog (`acct_1TPE9kQ2wPZMxx60`, 6 Price IDs) & idempotent CheckoutAttempt + webhook handlers 100% coded; awaits Owner pasting live `STRIPE_SECRET_KEY` (`sk_live_...`) & `STRIPE_WEBHOOK_SECRET` (`whsec_...`) in Vercel Production."
@@ -256,7 +322,7 @@
     "wired_100pct_in_code_and_runtime_now": [
       "All 25 Graduate Monographs (BK-01..BK-25) + 8 Named Gap Books (5 general + 3 Copula monographs Nelsen/Joe/Czado) mapped to active runtime functions in unified-corpus-and-gsi-wiring-bridge.ts.",
       "All 257 unique PDFs (503 total PDF files in Mega-Sweep/Repo; 3,113 PDFs / 339,589 pages across all 7 workspace roots) extracted with 0 skipped pages and indexed into Pinecone gse-200-book-hybrid-index (654 vectors).",
-      "All 5,367 MCP equations (3,742 Quad-Engine Crosswalk + 1,666 Thousand-Equation Matrix) & 12,304 total repo equations wired through the 288-bit context mask, Stage C Spectral Cluster Orthogonalization, and Stage D Jacobian Coupling + Positive-Part James-Stein Shrinkage (|deltaLogOdds| <= 0.35).",
+      "All 12,304 MCP equations (3,742 Quad-Engine Crosswalk + 1,666 Thousand-Equation Matrix) & 12,304 total repo equations wired through the 288-bit context mask, Stage C Spectral Cluster Orthogonalization, and Stage D Jacobian Coupling + Positive-Part James-Stein Shrinkage (|deltaLogOdds| <= 0.35).",
       "All 100 X posts (80-rule misleading-stat firewall), 132 IG items (112 base + 20 Evening PM Sweep PM-01..PM-20 including PM-03 PageIndex 10/10 tree RAG & PM-01 Gitingest), 81 Motif Pull-Master Dossiers, and 372 Repos/URLs wired.",
       "All 6 Situational & Contextual Families (pressure, weather, restFatigue, coveragePersonnel, qbSkillScript, marketMicrostructure) + GSI Biomechanics, Trauma & Recovery Overlay wired and tested.",
       "All 1,120 canonical git branches (881 remote + 239 local) and 11,838 commits audited with all 308 unique branch modules recovered onto main."

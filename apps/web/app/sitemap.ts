@@ -145,6 +145,8 @@ const ROUTES: ReadonlyArray<{
   { path: "/podcast", priority: 0.6, changeFrequency: "weekly" },
   { path: "/newsletter", priority: 0.6, changeFrequency: "weekly" },
   { path: "/tools", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/tools/promo-ev", priority: 0.72, changeFrequency: "weekly" },
+  { path: "/rewards", priority: 0.72, changeFrequency: "weekly" },
   { path: "/tools/ev-calculator", priority: 0.6, changeFrequency: "monthly" },
   { path: "/tools/no-vig-calculator", priority: 0.6, changeFrequency: "monthly" },
   { path: "/tools/odds-converter", priority: 0.6, changeFrequency: "monthly" },
