@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
+import { SharpHoldComparisonPanel } from "@/components/intel/SharpHoldComparisonPanel";
 import { loadEvBoard } from "@/app/api/ev/route";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
@@ -263,6 +264,8 @@ export default async function EvScannerPage({
             </div>
           )}
         </section>
+
+        <SharpHoldComparisonPanel sport={sportFilter} />
       </main>
       <Footer />
     </div>

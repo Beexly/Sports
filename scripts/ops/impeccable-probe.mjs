@@ -84,7 +84,7 @@ try {
     // the operator has it so the money-leaf check keeps running; without it the
     // graph is simply absent and that check self-skips, exactly as it already
     // did before the graph shipped.
-    getJson("/api/health", { operator: true }),
+    getJson("/api/health?detail=full", { operator: true }),
     // Deliberately left ANONYMOUS. public-surface-truth's operator branch adds
     // stripeWebhookHosts, which would newly arm a HARD check here and could
     // flip this script's exit code — a change to the go/no-go verdict that has

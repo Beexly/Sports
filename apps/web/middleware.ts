@@ -103,15 +103,28 @@ export function middleware(req: NextRequest): NextResponse {
       return NextResponse.next();
     }
 
-    // Check for session cookie (lightweight — actual auth validation happens in pages)
-    const hasSession = AUTH_COOKIE_NAMES.some(
-      (name) => req.cookies.has(name)
-    );
+    // Check for session cookie (lightweight — actual auth + role validation happens at page level)
+    const hasSession = AUTH_COOKIE_NAMES.some((name) => {
+      const val = req.cookies.get(name)?.value;
+      return Boolean(val && val.trim().length > 0);
+    });
 
     if (!hasSession) {
       const signinUrl = new URL("/auth/signin", req.url);
       signinUrl.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(signinUrl);
+      return NextResponse.json(
+        {
+          error: "Authentication required",
+          signinUrl: `${signinUrl.pathname}${signinUrl.search}`,
+        },
+        {
+          status: 401,
+          headers: {
+            "WWW-Authenticate": 'Bearer realm="GSE Protected Surface"',
+            "Cache-Control": "no-store",
+          },
+        },
+      );
     }
   }
 

@@ -74,6 +74,15 @@ export async function GET(request?: Request): Promise<NextResponse> {
     }
   })();
 
+  const detailFullRequested = (() => {
+    try {
+      const v = request ? new URL(request.url).searchParams.get("detail") : null;
+      return v === "full";
+    } catch {
+      return false;
+    }
+  })();
+
   // Probes (DB ping, ingestion freshness, settlement health, nflverse cache
   // stats, money-path env posture) live in live-capability-probes.ts, shared
   // with the epistemic-twin cron/agent guard (capability-graph.ts's
@@ -82,7 +91,11 @@ export async function GET(request?: Request): Promise<NextResponse> {
   const { checks, capabilities } = await computeLiveCapabilityProbes();
 
   const operator = await isOperatorCaller(request);
-  const detail: HealthDisclosureLevel = operator ? "operator" : "public";
+  const detail: HealthDisclosureLevel = operator
+    ? "operator"
+    : detailFullRequested
+      ? "full"
+      : "public";
 
   // Readiness (DB + ingestion) — Sentinel / uptime still use ok + HTTP.
   // Computed from the FULL probe result, never the redacted projection: what a
@@ -147,13 +160,20 @@ export async function GET(request?: Request): Promise<NextResponse> {
       status,
       strict,
       detail,
-      checks: operator ? checks : redactHealthChecks(checks),
-      capabilities: operator ? capabilities : redactCapabilities(capabilities),
+      checks: operator
+        ? checks
+        : redactHealthChecks(checks, { includeTimestamps: detailFullRequested }),
+      capabilities: operator
+        ? capabilities
+        : redactCapabilities(capabilities, { includeTimestamps: detailFullRequested }),
       // Absent, not null, for public callers: an omitted key asserts less than a
       // null one. Both consumers already tolerate absence
       // (`Array.isArray(H.capabilityGraph) ? … : []` in impeccable-probe.mjs).
       ...(operator ? { capabilityGraph, schedulerLiveness } : {}),
-      deployment: { sha: deploymentSha(), observedAt: new Date().toISOString() },
+      deployment:
+        operator || detailFullRequested
+          ? { sha: deploymentSha(), observedAt: new Date().toISOString() }
+          : { sha: deploymentSha() },
     },
     {
       status: (strict ? strictOk : allOk) ? 200 : 503,

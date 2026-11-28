@@ -59,51 +59,59 @@
 import type { CapabilityState } from "./capability-state";
 import type { HealthCheck } from "./live-capability-probes";
 
-/** `HealthCheck` minus the free-text `detail`. */
+/** `HealthCheck` minus free-text `detail`; timestamps included only when `?detail=full`. */
 export type PublicHealthCheck = {
   readonly status: HealthCheck["status"];
   readonly lastSuccessAt?: string;
   readonly ageMinutes?: number;
 };
 
-/** `CapabilityState` minus the free-text `reason`. */
+/** `CapabilityState` minus free-text `reason`; `observedAt` included only when `?detail=full`. */
 export type PublicCapabilityState = {
   readonly capabilityId: string;
   readonly status: CapabilityState["status"];
-  readonly observedAt: string;
+  readonly observedAt?: string;
   readonly evidence: CapabilityState["evidence"];
 };
 
-/** Marker echoed on the response so an operator can see which payload they got. */
-export type HealthDisclosureLevel = "public" | "operator";
+/** Marker echoed on the response so an operator or probe can see which payload it got. */
+export type HealthDisclosureLevel = "public" | "full" | "operator";
 
 /**
- * Strip `detail` from every check, keeping only the scalar freshness fields the
- * external black-box probes contract on. Optional keys are omitted rather than
- * set to `undefined` so the JSON shape matches what callers already parse.
+ * Strip `detail` from every check. By default (`includeTimestamps: false`, S4),
+ * omits `lastSuccessAt` and `ageMinutes` so anonymous callers cannot time scrapes
+ * between ingest runs; `?detail=full` opts into scalar freshness fields.
  */
 export function redactHealthChecks(
   checks: Readonly<Record<string, HealthCheck>>,
+  options?: { readonly includeTimestamps?: boolean },
 ): Record<string, PublicHealthCheck> {
+  const includeTimestamps = Boolean(options?.includeTimestamps);
   const out: Record<string, PublicHealthCheck> = {};
   for (const [key, check] of Object.entries(checks)) {
     out[key] = {
       status: check.status,
-      ...(check.lastSuccessAt !== undefined ? { lastSuccessAt: check.lastSuccessAt } : {}),
-      ...(check.ageMinutes !== undefined ? { ageMinutes: check.ageMinutes } : {}),
+      ...(includeTimestamps && check.lastSuccessAt !== undefined
+        ? { lastSuccessAt: check.lastSuccessAt }
+        : {}),
+      ...(includeTimestamps && check.ageMinutes !== undefined
+        ? { ageMinutes: check.ageMinutes }
+        : {}),
     };
   }
   return out;
 }
 
-/** Strip `reason` from every capability, keeping the status enum + provenance. */
+/** Strip `reason` from every capability, omitting `observedAt` unless `includeTimestamps` is true. */
 export function redactCapabilities(
   capabilities: readonly CapabilityState[],
+  options?: { readonly includeTimestamps?: boolean },
 ): PublicCapabilityState[] {
+  const includeTimestamps = Boolean(options?.includeTimestamps);
   return capabilities.map((capability) => ({
     capabilityId: capability.capabilityId,
     status: capability.status,
-    observedAt: capability.observedAt,
+    ...(includeTimestamps ? { observedAt: capability.observedAt } : {}),
     evidence: capability.evidence,
   }));
 }

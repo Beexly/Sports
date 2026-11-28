@@ -5,6 +5,23 @@ next role must do.
 
 ---
 
+## 2026-11-28 (`TASK-108` + `AGENT_BRIEF` Audit, Offer Economics Repair, Pricing Desk Sidecar, `/api/intel/edge`, & `GSE_FIXES` `S1`/`S2`/`S4`)
+
+- **What changed**:
+  - Wrote and committed `docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md` BEFORE any code edits (`7ddd7bebd`), verifying all 8 falsifiable bundle checks plus `TASK-108` Step 1 suite outputs (`PR #1311` pre-fix `5 failed | 1 passed (6)`).
+  - Repaired `apps/web/lib/promotions/economics.ts` and `apps/web/__tests__/promotion-offer-economics.test.ts` on `feat/offer-economics` (`PR #1311`) to match `docs/OFFERS.md` (`0.05` sports hold, `0.045` casino hold, `0.70` non-cash conversion, qualifying-wager exclusion, explicit no-rollover handling, and compliance-dropped omission), bringing Vitest to `8/8` green with zero `tsc` errors.
+  - Added stateless pricing desk `gse-ml-service/app/models/pricing.py`, `POST /price/quote` + `POST /price/period-line` in `gse-ml-service/app/main.py`, and `gse-ml-service/app/tests/test_pricing_api.py` (`12/12` pytest green).
+  - Synced latest sanitized `intel/2026-11-27-plus` modules/docs (7-bit ASCII normalized, `1,169/1,169` modules accounted), fixed `dataset.py` (`side=None` bug + Law-5 `"push"` class), added OLS 95% CI to `manufacture.py`, added `1I`/`F5`/quarter patterns + `--append` to `kalshi_periods.py`, and added offline `test_dataset_and_periods.py` (`9/9` offline test files green).
+  - Landed `GSE_FIXES.md` `S1` (`apps/web/app/api/ingest/route.ts` + `apps/web/lib/ingest/index.ts`), `S4` (`/api/health` timestamp redaction unless `?detail=full` + probe updates), `S2` (`401` + `WWW-Authenticate` on unauthenticated `/admin`, `/dashboard`, `/cockpit` in `apps/web/middleware.ts`), `/api/intel/edge` (60s cache, 50-row cap, fail-closed `503` when sidecar down), `/api/intel/[sport]` (200-row cap, 60s cache), and server-rendered `SharpHoldComparisonPanel` on `/ev`.
+- **What was proven**:
+  - `promotion-offer-economics.test.ts` (`8/8`), `gse-ml-service/app/tests/test_pricing_api.py` (`12/12`), 7 web Vitest suites (`98/98`), 9 offline `intel-plus` Python suites (`68/68`), 16/16 pregame consistency gate invariants, 39/39 repo guardrails, and live `curl` verification with `gse-ml-service` up (`200`) and stopped (`503`).
+- **What was NOT done**:
+  - Did NOT merge `PR #1311` (`Beexly/Sports`) to `main` per `TASK-108` ("Do not merge #1311 or #1 to main without Motif"). Standalone repo `Beexly/gse-ml-service` returned `HTTP 403` (outside VM `<project_resources>` GitHub token scope); pricing desk is verified in monorepo `Beexly/Sports/gse-ml-service/`. DraftKings `window.mvcVars.draftables` capture remains queued (IP-reputation `403`, never faked).
+- **Next role must do**:
+  - Have Motif review and merge `PR #1311` (`feat/offer-economics`) and `Beexly/gse-ml-service#1`, then run live post-merge verification on `https://www.galaxysportsedge.com`.
+
+---
+
 ## 2026-11-28 (32-Team PBP+FTN Backfill, 271-Shape 5-Domain Runtime, X-Situational 80-Rule + Settlement Bridge, Lead-Lag Fix, 16-Invariant Gate)
 
 - **What changed**:

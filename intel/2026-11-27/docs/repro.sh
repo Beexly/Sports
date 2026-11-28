@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only probe set for the GSE findings. No purchases, no writes, no signups.
-set -u
+set -euo pipefail
 B=https://www.galaxysportsedge.com
 say() { printf '\n== %s\n' "$*"; }
 

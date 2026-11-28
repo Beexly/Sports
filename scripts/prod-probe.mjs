@@ -109,7 +109,7 @@ const PUBLIC_ROUTE_PROBES = [
 
 const API_SHAPE_PROBES = [
   {
-    path: "/api/health?check=ingestion-freshness",
+    path: "/api/health?detail=full&check=ingestion-freshness",
     label: "ingestion freshness",
     validate: validateIngestionFreshness,
   },

@@ -32,7 +32,19 @@ function reqTo(path: string, opts: { cookie?: string } = {}): NextRequest {
   });
 }
 
-function isRedirectToSignin(res: ReturnType<typeof middleware>, callbackPath: string): boolean {
+function isUnauthorizedChallenge(
+  res: ReturnType<typeof middleware>,
+): boolean {
+  const wwwAuth = res.headers.get("www-authenticate") ?? "";
+  const cacheControl = res.headers.get("cache-control") ?? "";
+  return res.status === 401 && wwwAuth.length > 0 && cacheControl.includes("no-store");
+}
+
+function isAuthBlockedOrRedirected(
+  res: ReturnType<typeof middleware>,
+  callbackPath: string,
+): boolean {
+  if (res.status === 401) return true;
   if (res.status < 300 || res.status >= 400) return false;
   const location = res.headers.get("location");
   if (!location) return false;
@@ -41,14 +53,17 @@ function isRedirectToSignin(res: ReturnType<typeof middleware>, callbackPath: st
 }
 
 describe("middleware route protection", () => {
-  it("redirects an unauthenticated request to /dashboard, /admin, and /cockpit to signin", () => {
+  it("answers 401 with WWW-Authenticate on an unauthenticated request to /dashboard, /admin, and /cockpit (S2)", () => {
     for (const path of ["/dashboard", "/admin", "/cockpit"]) {
       const res = middleware(reqTo(path));
-      expect(isRedirectToSignin(res, path), `${path} must redirect to signin`).toBe(true);
+      expect(
+        isUnauthorizedChallenge(res),
+        `${path} must answer 401 with WWW-Authenticate instead of a blind 307`,
+      ).toBe(true);
     }
   });
 
-  it("lets an unauthenticated request to a protected route's sub-path through when it carries a session cookie", () => {
+  it("lets a request to a protected route's sub-path through when it carries a session cookie", () => {
     for (const cookieName of [
       "authjs.session-token",
       "__Secure-authjs.session-token",
@@ -57,20 +72,16 @@ describe("middleware route protection", () => {
     ]) {
       const res = middleware(reqTo("/dashboard/settings", { cookie: `${cookieName}=t` }));
       expect(
-        isRedirectToSignin(res, "/dashboard/settings"),
-        `a ${cookieName} cookie must not be redirected`,
+        isAuthBlockedOrRedirected(res, "/dashboard/settings"),
+        `a ${cookieName} cookie must pass middleware to page-level auth`,
       ).toBe(false);
     }
   });
 
   it("does not AUTH-gate unprotected routes, cookie or not", () => {
-    // D-8 (C12): /pricing is now behind the 21+ ATTESTATION gate, which
-    // 307s to /age-verify. The contract this test guards is the AUTH gate:
-    // an unprotected route must never bounce to /auth/signin. Assert that
-    // precisely instead of "no 307 at all".
     for (const cookie of [undefined, "authjs.session-token=t"]) {
       const res = middleware(reqTo("/pricing", cookie ? { cookie } : {}));
-      expect(isRedirectToSignin(res, "/pricing")).toBe(false);
+      expect(isAuthBlockedOrRedirected(res, "/pricing")).toBe(false);
     }
   });
 
@@ -102,11 +113,6 @@ describe("middleware route protection", () => {
   });
 
   it("never redirects /embed, cookie or not", () => {
-    // /embed is a real public widget surface: DEC-017's free Edge Index
-    // badge. It is not in PROTECTED_ROUTES today, but the middleware also
-    // carries an explicit early return for it (defense-in-depth against a
-    // future PROTECTED_ROUTES change bouncing it to signin) — assert the
-    // outward behavior both mechanisms exist to guarantee.
     for (const cookie of [undefined, "authjs.session-token=t"]) {
       const res = middleware(reqTo("/embed/edge-index/abc123", { cookie }));
       expect(res.status).not.toBe(307);
@@ -114,18 +120,18 @@ describe("middleware route protection", () => {
     }
   });
 
-  it("DEV_FAKE_ADMIN bypasses the cookie redirect outside production, never inside it", () => {
+  it("DEV_FAKE_ADMIN bypasses the 401 auth gate outside production, never inside it", () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("DEV_FAKE_ADMIN", "true");
     const devRes = middleware(reqTo("/admin"));
-    expect(isRedirectToSignin(devRes, "/admin"), "dev bypass must skip the redirect").toBe(false);
+    expect(isUnauthorizedChallenge(devRes), "dev bypass must skip 401").toBe(false);
 
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("DEV_FAKE_ADMIN", "true");
     const prodRes = middleware(reqTo("/admin"));
     expect(
-      isRedirectToSignin(prodRes, "/admin"),
-      "a stray DEV_FAKE_ADMIN=true in production must NOT bypass the redirect",
+      isUnauthorizedChallenge(prodRes),
+      "a stray DEV_FAKE_ADMIN=true in production must NOT bypass the 401 gate",
     ).toBe(true);
   });
 

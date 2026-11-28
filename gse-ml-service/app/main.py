@@ -116,6 +116,12 @@ except Exception as exc:  # pragma: no cover
     dfs_v2_module = None  # type: ignore[assignment]
     _IMPORT_ERRORS["dfs_v2"] = f"{type(exc).__name__}: {exc}"
 
+try:
+    from app.models import pricing as pricing_module
+except Exception as exc:  # pragma: no cover
+    pricing_module = None  # type: ignore[assignment]
+    _IMPORT_ERRORS["pricing"] = f"{type(exc).__name__}: {exc}"
+
 try:  # torch is needed directly for seeding and tensor construction
     import torch
 except Exception as exc:  # pragma: no cover
@@ -1308,3 +1314,94 @@ def optimize_dfs_contest_aware(request: DfsOptimizeRequest) -> DfsOptimizeRespon
         seed=result["seed"],
         lineups=result["lineups"],
     )
+
+
+class PriceQuoteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    fair_prob: Optional[float] = Field(default=None)
+    two_way_odds: Optional[Tuple[int, int]] = Field(default=None)
+    posted_odds: Optional[int] = Field(default=None)
+    money_gap: float = Field(default=0.0, ge=-100.0, le=100.0)
+    hold: float = Field(default=0.05, ge=0.0, le=0.30)
+    skew_slope: float = Field(default=-0.0015, ge=-0.05, le=0.05)
+    kelly_scale: float = Field(default=0.25, ge=0.0, le=1.0)
+    kelly_cap: float = Field(default=0.05, ge=0.0, le=1.0)
+
+
+class PriceQuoteResponse(BaseModel):
+    fair_prob: float
+    skewed_prob: float
+    hold: float
+    source_hold: Optional[float] = None
+    quote_odds: int
+    opposite_quote_odds: int
+    posted_odds: Optional[int] = None
+    posted_implied: Optional[float] = None
+    edge: Optional[float] = None
+    ev: Optional[float] = None
+    kelly: float
+    verdict: str
+
+
+class PeriodLineRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    full_game_line: float = Field(..., ge=-500.0, le=500.0)
+    period: str = Field(default="1h")
+    hold: float = Field(default=0.05, ge=0.0, le=0.30)
+
+
+class PeriodLineResponse(BaseModel):
+    period: str
+    full_game_line: float
+    ratio: float
+    derived_line: float
+    band_p10: float
+    band_p90: float
+    hold: float
+    standard_juice_odds: int
+
+
+@app.post("/price/quote", response_model=PriceQuoteResponse, tags=["pricing"])
+def price_quote(request: PriceQuoteRequest) -> PriceQuoteResponse:
+    """De-vig, skew toward liability, apply hold, and grade a posted price (stateless, no probability key)."""
+    if pricing_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"pricing unavailable: {_IMPORT_ERRORS.get('pricing', 'import failed')}",
+        )
+    try:
+        result = pricing_module.quote_market(
+            fair_prob=request.fair_prob,
+            two_way_odds=request.two_way_odds,
+            posted_odds=request.posted_odds,
+            money_gap=request.money_gap,
+            hold=request.hold,
+            skew_slope=request.skew_slope,
+            kelly_scale=request.kelly_scale,
+            kelly_cap=request.kelly_cap,
+        )
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    return PriceQuoteResponse(**result)
+
+
+@app.post("/price/period-line", response_model=PeriodLineResponse, tags=["pricing"])
+def price_period_line(request: PeriodLineRequest) -> PeriodLineResponse:
+    """Derive a first-half line at the measured 0.500 ratio with [0.481, 0.508] empirical band."""
+    if pricing_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"pricing unavailable: {_IMPORT_ERRORS.get('pricing', 'import failed')}",
+        )
+    try:
+        result = pricing_module.derive_period_line(
+            full_game_line=request.full_game_line,
+            period=request.period,
+            hold=request.hold,
+        )
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    return PeriodLineResponse(**result)
+

@@ -237,17 +237,35 @@ describe("/api/health — anonymous caller", () => {
     expect(body["schedulerLiveness"]).toBeUndefined();
   });
 
-  it("keeps the black-box freshness fields prod-probe.mjs contracts on", async () => {
-    // scripts/prod-probe.mjs validateIngestionFreshness asserts, anonymously:
-    //   checks.ingestion.status === "ok", typeof ageMinutes === "number",
-    //   typeof lastSuccessAt === "string".
-    // Redaction must not break the deploy-verification probe.
+  it("withholds lastSuccessAt, ageMinutes, and observedAt on default /api/health (S4)", async () => {
     const { body } = await callHealth(anonymousRequest());
 
     const ingestion = (body["checks"] as Record<string, Record<string, unknown>>)["ingestion"];
     expect(ingestion?.["status"]).toBe("ok");
+    expect(ingestion).not.toHaveProperty("ageMinutes");
+    expect(ingestion).not.toHaveProperty("lastSuccessAt");
+    expect(body["deployment"] as Record<string, unknown>).not.toHaveProperty("observedAt");
+    const capabilities = body["capabilities"] as Record<string, unknown>[];
+    for (const cap of capabilities) {
+      expect(cap).not.toHaveProperty("observedAt");
+    }
+  });
+
+  it("exposes scalar freshness timestamps behind ?detail=full without leaking free-text secrets", async () => {
+    const { body, text } = await callHealth(
+      new Request("http://localhost/api/health?detail=full"),
+    );
+
+    expect(body["detail"]).toBe("full");
+    const ingestion = (body["checks"] as Record<string, Record<string, unknown>>)["ingestion"];
+    expect(ingestion?.["status"]).toBe("ok");
     expect(typeof ingestion?.["ageMinutes"]).toBe("number");
     expect(typeof ingestion?.["lastSuccessAt"]).toBe("string");
+    expect(text).not.toContain(STRIPE_PRICE_LEAK);
+    expect(text).not.toContain(STRIPE_WEBHOOK_LEAK);
+    expect(text).not.toContain(RAW_PROBE_ERROR);
+    expect(body).not.toHaveProperty("capabilityGraph");
+    expect(body).not.toHaveProperty("schedulerLiveness");
   });
 
   it("keeps capability status enums (launch-preflight reads settlement anonymously)", async () => {
@@ -376,6 +394,24 @@ describe("redaction helpers — allowlist, not denylist", () => {
     ]);
     expect(JSON.stringify(redactedCaps)).not.toContain("acct_1LeakedAccount");
     expect(redactedCaps[0]).toEqual({
+      capabilityId: "revenue-checkout",
+      status: "degraded",
+      evidence: "probe",
+    });
+
+    const fullCaps = redactCapabilities(
+      [
+        {
+          capabilityId: "revenue-checkout",
+          status: "degraded",
+          reason: STRIPE_WEBHOOK_LEAK,
+          observedAt: "2026-08-25T00:00:00.000Z",
+          evidence: "probe",
+        } as never,
+      ],
+      { includeTimestamps: true },
+    );
+    expect(fullCaps[0]).toEqual({
       capabilityId: "revenue-checkout",
       status: "degraded",
       observedAt: "2026-08-25T00:00:00.000Z",

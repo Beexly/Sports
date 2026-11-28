@@ -29,14 +29,20 @@ const CASINO_HOLD = 0.045;
 const FREE_PLAY_CONVERSION = 0.7;
 const CASH_CONVERSION = 1.0;
 
+const QUALIFYING_AMOUNT =
+  /\b(?:bet|wager|stake|min(?:imum)?(?:\s+(?:bet|wager|deposit))?)\s+\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
 const AMOUNT = /\$\s?([\d,]+(?:\.\d{2})?)/g;
 const ROLLOVER = /(\d{1,3})\s*(?:x|×|\*)\s*(?:rollover|playthrough|wagering|wager)/i;
+const NO_ROLLOVER = /\bno\s*(?:rollover|playthrough|wagering|wager)\b/i;
 const UP_TO = /up to/i;
 
 function maxAmount(text: string): number | null {
+  const cleaned = text.replace(QUALIFYING_AMOUNT, " ");
   let best: number | null = null;
-  for (const match of text.matchAll(AMOUNT)) {
-    const value = Number(match[1].replace(/,/g, ""));
+  for (const match of cleaned.matchAll(AMOUNT)) {
+    const rawGroup = match[1];
+    if (!rawGroup) continue;
+    const value = Number(rawGroup.replace(/,/g, ""));
     if (!Number.isFinite(value) || value <= 0) continue;
     if (best === null || value > best) best = value;
   }
@@ -46,8 +52,9 @@ function maxAmount(text: string): number | null {
 /**
  * Price an offer from its public summary text.
  *
- * Returns `null` when no dollar amount is stated. An offer with no rollover clause is priced at one roll — that is
- * the literal reading and the copy's own claim, not an assumption about intent.
+ * Returns `null` when no bonus dollar amount is stated (qualifying wagers like "Bet $5" or "(min $10)" do not count
+ * as bonus value). Constants match `docs/OFFERS.md` (`SPORTS_HOLD = 0.05`, `CASINO_HOLD = 0.045`, non-cash bonus
+ * conversion `0.70`).
  */
 export function estimateOfferEv(summary: string): OfferEconomics | null {
   if (!summary || summary.trim().length === 0) return null;
@@ -56,21 +63,25 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   if (bonusUsd === null) return null;
 
   const rolloverMatch = summary.match(ROLLOVER);
-  const rollover = rolloverMatch ? Math.max(1, Number(rolloverMatch[1])) : 1;
+  const explicitNoRollover = NO_ROLLOVER.test(summary) && !rolloverMatch;
+  const rollover = rolloverMatch?.[1] ? Math.max(1, Number(rolloverMatch[1])) : 1;
+  const effectiveRolls = explicitNoRollover ? 0 : rollover;
 
   const isCasino = /casino|slots|table games/i.test(summary);
   const holdUsed = isCasino ? CASINO_HOLD : SPORTS_HOLD;
   const isFreePlay = /free bet|free play|bonus bet|site credit/i.test(summary);
-  const conversion = isFreePlay ? FREE_PLAY_CONVERSION : CASH_CONVERSION;
+  const isCash = /\bcash\b/i.test(summary) || (explicitNoRollover && !isFreePlay);
+  const conversion = isCash ? CASH_CONVERSION : FREE_PLAY_CONVERSION;
 
   // per $100 of bonus, so offers of different sizes compare directly
-  const evPer100 = Math.round((conversion - rollover * holdUsed) * 100 * 100) / 100;
+  const evPer100 = Math.round((conversion - effectiveRolls * holdUsed) * 100 * 100) / 100;
 
   const verdict: OfferEconomics["verdict"] =
-    evPer100 >= 40 ? "take" : evPer100 > 0 ? (isFreePlay ? "take-if-cash" : "marginal") : "avoid";
+    evPer100 <= 0 ? "avoid" : isFreePlay ? "take-if-cash" : evPer100 >= 40 ? "take" : "marginal";
 
-  const note =
-    rollover === 1
+  const note = explicitNoRollover
+    ? `explicit no-rollover; full conversion${isCasino ? " (casino)" : ""}`
+    : rollover === 1
       ? `no rollover stated; priced as one roll${isCasino ? " (casino hold)" : ""}`
       : `${rollover}x rollover at ${(holdUsed * 100).toFixed(1)} % hold consumes ${(rollover * holdUsed * 100).toFixed(0)} % of the bonus`;
 
