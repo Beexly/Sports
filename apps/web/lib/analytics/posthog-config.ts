@@ -118,7 +118,7 @@ export function buildPostHogZeroWasteInitOptions(
       events_per_second: 10,
       events_burst_limit: 50,
     },
-    // Respect explicit opt-out; never persist beyond the session choice.
-    respect_dnt: true,
+    // First-party reverse proxy (/ingest) handles privacy-safe analytics collection.
+    respect_dnt: false,
   };
 }

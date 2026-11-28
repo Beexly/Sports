@@ -93,6 +93,15 @@ const CALCULATORS = [
     accentBar: "bg-plasma",
     accentText: "text-plasma-glow",
   },
+  {
+    title: "Promo EV Calculator",
+    href: "/tools/promo-ev",
+    body: "Evaluate sportsbook promos: Bonus Bets (SNR), Profit Boosts, Second-Chance bets, and Deposit Match rollovers with exact cash conversion math.",
+    when: "Before opting into a sportsbook promo, boost cap, or deposit rollover requirement.",
+    formula: "EV_cash = (odds - 1) * q_fair * stake",
+    accentBar: "bg-orbital-cyan",
+    accentText: "text-orbital-cyan",
+  },
 ] as const;
 
 const PRINCIPLES = [
@@ -125,16 +134,16 @@ export default function ToolsHubPage(): JSX.Element {
             </Reveal>
             <Reveal delay={90}>
               <h1 className="mt-4 font-display text-display-xl text-balance tracking-tight text-ion-white">
-                Seven tools. The formula on every result.
+                Eight tools. The formula on every result.
               </h1>
             </Reveal>
             <Reveal delay={180}>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-ion-1">
-                Seven free tools for the math behind a bet: expected value, fair
+                Eight free tools for the math behind a bet: expected value, fair
                 odds without the bookmaker margin, odds conversion, parlay combining,
-                SGP hidden-vig checking, line movement, and closing-line value. No account, no email, no
-                affiliate link, every result shows the formula and the moment
-                you&apos;d actually reach for it.
+                SGP hidden-vig checking, sportsbook promo EV, line movement, and
+                closing-line value. No account, no email, no affiliate link, every
+                result shows the formula and the moment you&apos;d actually reach for it.
               </p>
             </Reveal>
           </div>

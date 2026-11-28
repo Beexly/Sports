@@ -109,7 +109,7 @@ describe("Whop v1 entitlement mapping fallback when custom metadata is omitted",
     }
   });
 
-  it("redirects open-field-pass and free-proof-room to Whop free Proof Room instead of 404", async () => {
+  it("blocks legacy GET checkout delegation with HTTP 405 while keeping Whop 303 redirects", async () => {
     for (const slug of ["open-field-pass", "free-proof-room"]) {
       const res = await GET(
         new Request(`https://www.galaxysportsedge.com/api/packages/checkout?slug=${slug}`),
@@ -117,6 +117,17 @@ describe("Whop v1 entitlement mapping fallback when custom metadata is omitted",
       expect(res.status).toBe(303);
       expect(res.headers.get("location")).toBe("https://whop.com/checkout/plan_vrJX4trKVp9Qs");
     }
+
+    const legacyGet = await GET(
+      new Request("https://www.galaxysportsedge.com/api/packages/checkout?packageSlug=sunday-nfl-5pct-slate"),
+    );
+    expect(legacyGet.status).toBe(405);
+    expect(legacyGet.headers.get("allow")).toContain("POST");
+
+    const unknownGet = await GET(
+      new Request("https://www.galaxysportsedge.com/api/packages/checkout?packageSlug=non-existent-slug"),
+    );
+    expect(unknownGet.status).toBe(405);
   });
 
   it("never grants ELITE or paid access from free Proof Room events on /api/v2/webhooks/whop", async () => {

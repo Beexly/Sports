@@ -1,6 +1,6 @@
 {
-  "note": "Routes allowed to have no recognized auth/key/signature guard. Frozen 2026-11-04 because middleware.ts does not cover /api/*. Shrink this list deliberately; never grow it to make a build pass. 2026-11-13: +/api/parlay-mri/xray (PUBLIC by launch doctrine, signed-cookie quota + clientIp rate limit) and +/api/parlay-mri/unlock (email capture, waitlist pattern, durable public-form limiter + HMAC cookie grant). Both documented in route headers. 2026-11-20: /api/fantasy/dfs-v2 (waves-1-4) gained a clientIp rate limit + 600-player input cap and now counts as guarded — no baseline entry needed; see its route header for the public-by-design rationale and the paid-export caveat. 2026-11-21: +/api/proof/ots/{digestHex} (public-by-design read-only OpenTimestamps .ots commitment artifact alongside /api/proof/*; GET-only, zero DB writes, IP-rate-limited via consumeRateLimit + clientIp). 2026-11-23: +/api/context (public-by-design read-only NFL scoreboard, Open-Meteo venue weather, and team injury counts endpoint alongside /api/weather/game; zero Neon DB imports/queries, zero paid pick exposure).",
-  "count": 68,
+  "note": "Routes allowed to have no recognized auth/key/signature guard. Frozen 2026-11-04 because middleware.ts does not cover /api/*. Shrink this list deliberately; never grow it to make a build pass. 2026-11-13: +/api/parlay-mri/xray (PUBLIC by launch doctrine, signed-cookie quota + clientIp rate limit) and +/api/parlay-mri/unlock (email capture, waitlist pattern, durable public-form limiter + HMAC cookie grant). Both documented in route headers. 2026-11-20: /api/fantasy/dfs-v2 (waves-1-4) gained a clientIp rate limit + 600-player input cap and now counts as guarded — no baseline entry needed; see its route header for the public-by-design rationale and the paid-export caveat. 2026-11-21: +/api/proof/ots/{digestHex} (public-by-design read-only OpenTimestamps .ots commitment artifact alongside /api/proof/*; GET-only, zero DB writes, IP-rate-limited via consumeRateLimit + clientIp). 2026-11-23: +/api/context (public-by-design read-only NFL scoreboard, Open-Meteo venue weather, and team injury counts endpoint alongside /api/weather/game; zero Neon DB imports/queries, zero paid pick exposure). 2026-11-28: +/api/rewards/referral (public-by-design double-opt-in referral ladder signup/invite/verify/summary endpoint guarded by consumePublicFormRateLimit, anti-enumeration uniform invite responses, HMAC timingSafeEqual token verification, and zero raw email disclosure; admin settlement minting remains isolated on fail-closed /api/rewards/credit-back).",
+  "count": 69,
   "unguarded": [
     "/api/age-verify",
     "/api/auth/{nextauth}",
@@ -59,6 +59,7 @@
     "/api/public-slate",
     "/api/receipts/verify",
     "/api/receipts/{id}",
+    "/api/rewards/referral",
     "/api/sleeper/league",
     "/api/sleeper/leagues",
     "/api/sources/catalog",

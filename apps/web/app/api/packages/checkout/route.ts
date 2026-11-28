@@ -106,6 +106,32 @@ function isCheckoutRateLimited(ip: string, now = Date.now()): boolean {
   return false;
 }
 
+const SINGLE_SLATE_SLUG_ALIASES: Record<string, string> = {
+  "tonight-nfl-primetime-card": "primetime-showdown-pack",
+  "nfl-thanksgiving-week12": "thanksgiving-5game-pack",
+};
+
+const MEMBERSHIP_SLUG_ALIAS_PLAN: Record<string, MembershipPlanId> = {
+  "gse-pro": "founding-monthly",
+  "gse-pro-founding": "founding-monthly",
+  "pro": "founding-monthly",
+  "pro-monthly": "founding-monthly",
+  "gse-elite": "standard-monthly",
+  "elite": "standard-monthly",
+  "elite-monthly": "standard-monthly",
+  "gse-pro-rest-of-season": "rest-of-season",
+  "rest-of-season": "rest-of-season",
+  "ros": "rest-of-season",
+};
+
+const NORMALIZED_MEMBERSHIP_PLAN_ALIASES: Record<string, MembershipPlanId> = {
+  "monthly": "founding-monthly",
+  "founding-monthly": "founding-monthly",
+  "standard-monthly": "standard-monthly",
+  "annual": "rest-of-season",
+  "rest-of-season": "rest-of-season",
+};
+
 export async function OPTIONS(req: Request) {
   return new NextResponse(null, { status: 204, headers: buildCorsHeaders(req) });
 }
@@ -131,35 +157,63 @@ export async function GET(req: Request) {
     );
   }
 
+  // Read-only Whop checkout URL redirects (zero DB or Stripe writes).
+  // Legacy Stripe session creation MUST use POST, never GET (CF-32).
   const packageSlug = searchParams.get("packageSlug") || searchParams.get("package") || searchParams.get("slug") || "";
+  const normalizedSlug = packageSlug.trim().toLowerCase();
   const creditBack = searchParams.get("creditBack") === "true" || searchParams.get("creditBack") === "1";
-  const returnToStorefront = searchParams.get("returnToStorefront") === "true" || searchParams.get("returnToStorefront") === "1";
-  const email = searchParams.get("email") || undefined;
-  const plan = searchParams.get("plan") || searchParams.get("planId") || undefined;
+  const rawPlan = searchParams.get("plan") || searchParams.get("planId") || undefined;
+  const plan = rawPlan && rawPlan.trim() ? rawPlan.trim() : undefined;
+  const origin = resolveSafeOrigin(req);
 
-  const form = new URLSearchParams();
-  form.set("packageSlug", packageSlug);
-  form.set("creditBack", String(creditBack));
-  form.set("returnToStorefront", String(returnToStorefront));
-  if (email) form.set("email", email);
-  if (plan) form.set("plan", plan);
+  if (normalizedSlug === "open-field-pass" || normalizedSlug === "free-proof-room") {
+    const freeProofUrl =
+      resolveWhopCheckoutUrl("WHOP_CHECKOUT_FREE_PROOF_ROOM") ??
+      "https://whop.com/checkout/plan_vrJX4trKVp9Qs";
+    return NextResponse.redirect(freeProofUrl, 303);
+  }
 
-  const safeOrigin = resolveSafeOrigin(req);
-  const postReq = new Request(req.url, {
-    method: "POST",
-    headers: {
-      "content-type": "application/x-www-form-urlencoded",
-      origin: safeOrigin,
+  if (packageSlug === SEASON_MEMBERSHIP_SLUG || normalizedSlug in MEMBERSHIP_SLUG_ALIAS_PLAN) {
+    const resolvedPlan =
+      (plan ? NORMALIZED_MEMBERSHIP_PLAN_ALIASES[plan.toLowerCase()] ?? plan : undefined) ??
+      MEMBERSHIP_SLUG_ALIAS_PLAN[normalizedSlug];
+    return handleMembershipCheckout({
+      plan: resolvedPlan,
+      isFormSubmit: true,
+      origin,
+      corsHeaders,
+    });
+  }
+
+  const resolvedSingleSlateSlug = SINGLE_SLATE_SLUG_ALIASES[normalizedSlug] ?? packageSlug;
+  if (isSingleSlateOfferSlug(resolvedSingleSlateSlug)) {
+    return handleSingleSlateCheckout({
+      packageSlug: resolvedSingleSlateSlug,
+      creditBack,
+      isFormSubmit: true,
+      origin,
+      corsHeaders,
+    });
+  }
+
+  return NextResponse.json(
+    {
+      error: "Method not allowed. Use POST /api/packages/checkout to create a session, or GET ?action=status for availability.",
     },
-    body: form.toString(),
-  });
-  return POST(postReq);
+    {
+      status: 405,
+      headers: {
+        ...corsHeaders,
+        Allow: "GET, POST, OPTIONS",
+      },
+    },
+  );
 }
 
 export async function POST(req: Request) {
   const corsHeaders = buildCorsHeaders(req);
-  const ip = clientIp(req);
-  if (ip !== "anon" && isCheckoutRateLimited(ip)) {
+  const ip = clientIp(req) || "anon";
+  if (isCheckoutRateLimited(ip)) {
     return NextResponse.json(
       { error: "Too many checkout requests. Please wait a minute and try again." },
       { status: 429, headers: { ...corsHeaders, "Retry-After": "60" } },
@@ -234,34 +288,11 @@ export async function POST(req: Request) {
 
     // ── New two-door offers: Stage-5 gate + Whop only. Never Stripe, never a
     //    mock success. Legacy slugs below keep the existing Stripe path. ──
-    const SINGLE_SLATE_SLUG_ALIASES: Record<string, string> = {
-      "tonight-nfl-primetime-card": "primetime-showdown-pack",
-      "nfl-thanksgiving-week12": "thanksgiving-5game-pack",
-    };
     const resolvedSingleSlateSlug = SINGLE_SLATE_SLUG_ALIASES[normalizedSlug] ?? packageSlug;
 
-    const MEMBERSHIP_SLUG_ALIAS_PLAN: Record<string, MembershipPlanId> = {
-      "gse-pro": "founding-monthly",
-      "gse-pro-founding": "founding-monthly",
-      "pro": "founding-monthly",
-      "pro-monthly": "founding-monthly",
-      "gse-elite": "standard-monthly",
-      "elite": "standard-monthly",
-      "elite-monthly": "standard-monthly",
-      "gse-pro-rest-of-season": "rest-of-season",
-      "rest-of-season": "rest-of-season",
-      "ros": "rest-of-season",
-    };
-    const normalizedPlanAlias: Record<string, MembershipPlanId> = {
-      "monthly": "founding-monthly",
-      "founding-monthly": "founding-monthly",
-      "standard-monthly": "standard-monthly",
-      "annual": "rest-of-season",
-      "rest-of-season": "rest-of-season",
-    };
     if (packageSlug === SEASON_MEMBERSHIP_SLUG || normalizedSlug in MEMBERSHIP_SLUG_ALIAS_PLAN) {
       const resolvedPlan =
-        (plan ? normalizedPlanAlias[plan.trim().toLowerCase()] ?? plan : undefined) ??
+        (plan ? NORMALIZED_MEMBERSHIP_PLAN_ALIASES[plan.trim().toLowerCase()] ?? plan : undefined) ??
         MEMBERSHIP_SLUG_ALIAS_PLAN[normalizedSlug];
       return handleMembershipCheckout({
         plan: resolvedPlan,
