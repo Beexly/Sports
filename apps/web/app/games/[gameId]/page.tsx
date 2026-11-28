@@ -47,7 +47,7 @@ export default function GamePage({ params }: GameDetailPageProps): JSX.Element {
     notFound();
   }
 
-  const slotLabel = formatWindowSlotLabel(writeup.windowSlot, writeup.matchup);
+  const slotLabel = formatWindowSlotLabel(writeup.windowSlot, writeup.matchup, writeup.kickoff);
 
   return (
     <div className="relative min-h-screen w-full bg-obsidian text-white">

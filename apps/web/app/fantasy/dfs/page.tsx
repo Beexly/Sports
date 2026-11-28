@@ -12,6 +12,7 @@ import {
   getRedactedTeasersForWindowSlot,
   sanitizePlainFootballText,
 } from "@/lib/writeups/coach-writeup-engine";
+import { upcomingOnly } from "@/components/packages/storefront-order";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { LineupDoctorPanel } from "@/components/fantasy/lineup-doctor-panel";
 
@@ -60,6 +61,13 @@ export default async function DfsSuitePage() {
     : feedDown
       ? `No licensed salary feed is connected. Role shares and slate projections are active below with availability verified ahead of kickoff. ${measuredCopy}`
       : `DFS salary board pricing is gated to active Fantasy, Pro, and DFS Pack members. ${measuredCopy}`;
+
+  // Staleness law: fixtures that have already kicked off never render as a live
+  // preview. When nothing is upcoming the section states that plainly and points
+  // at the real schedule instead of recycling an expired week's board.
+  const upcomingPreviews = upcomingOnly(getActiveUpcomingWriteups()).filter(
+    (w) => w.windowSlot !== "TNF" && !/JAX\s*@\s*BAL|Jacksonville|Baltimore/i.test(w.matchup),
+  );
 
   const dfsPackage =
     applyStorefrontPackCopy([
@@ -181,14 +189,32 @@ export default async function DfsSuitePage() {
         </div>
 
         <div className="mt-6 space-y-6">
-          {getActiveUpcomingWriteups()
-            .filter((w) => w.windowSlot !== "TNF" && !/JAX\s*@\s*BAL|Jacksonville|Baltimore/i.test(w.matchup))
-            .map((w) => (
+          {upcomingPreviews.length === 0 && (
+            <div className="border border-mineral/70 bg-carbon p-5 sm:p-6">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-plasma">
+                No upcoming slate previews rendered
+              </p>
+              <p className="mt-2 text-sm leading-6 text-ion-1">
+                Every fixture on the last published preview board has kicked off, so
+                those boards are retired instead of being shown as current. The next
+                game-by-game preview publishes once the upcoming card clears the
+                pre-kickoff injury and availability check.
+              </p>
+              <p className="mt-3 text-sm leading-6 text-ion-1">
+                The live schedule and the recorded finals are always public on{" "}
+                <Link href="/matchups" className="text-plasma underline decoration-plasma/40 underline-offset-2 hover:text-ion-white">
+                  /matchups
+                </Link>
+                .
+              </p>
+            </div>
+          )}
+          {upcomingPreviews.map((w) => (
             <div key={w.id} className="border border-mineral/70 bg-carbon p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mineral/50 pb-3">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-plasma">
-                    {formatWindowSlotLabel(w.windowSlot, w.matchup)}
+                    {formatWindowSlotLabel(w.windowSlot, w.matchup, w.kickoff)}
                   </span>
                   <h3 className="mt-0.5 font-display text-xl font-semibold text-ion-white">
                     {w.matchup}

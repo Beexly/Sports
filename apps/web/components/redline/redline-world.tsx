@@ -458,7 +458,7 @@ export function RedlineWorld({
 
           <div className="plate-copy plate-b" data-active={stage === 1} data-no-camera>
             <p className="plate-kicker">LINE OF SCRIMMAGE · {SLATE_WINDOW_LINE}</p>
-            <h1>{headline?.matchup ?? ACTIVE_SLATE_META.tnfMatchup}</h1>
+            <h1>{headline?.matchup ?? ACTIVE_SLATE_META.slateLabel}</h1>
             <p>{headline ? sanitizePlainFootballText(headline.schemeMatchup.coverageShell) : "Official game calls, player props, Same-Game Parlays, and optimal DFS lineups."}</p>
             <div className="scrimmage-rule"><span>LINE OF SCRIMMAGE</span><b /></div>
             <div
@@ -957,7 +957,7 @@ export function RedlineWorld({
 
         {panel === "detail" && selectedFixture && (
           <PanelFrame
-            eyebrow={formatWindowSlotLabel(selectedFixture.windowSlot, selectedFixture.matchup)}
+            eyebrow={formatWindowSlotLabel(selectedFixture.windowSlot, selectedFixture.matchup, selectedFixture.kickoff)}
             title={selectedFixture.matchup}
             close={() => setPanel("board")}
             className="detail-panel"
@@ -984,7 +984,7 @@ export function RedlineWorld({
             <div className="fixture-list" data-no-camera role="region" aria-label="Upcoming matchups">
               {filteredFixtures.map((fixture) => (
                 <div className="fixture-row" key={fixture.id}>
-                  <span className="fixture-week">{formatWindowSlotLabel(fixture.windowSlot, fixture.matchup)}</span>
+                  <span className="fixture-week">{formatWindowSlotLabel(fixture.windowSlot, fixture.matchup, fixture.kickoff)}</span>
                   <div className="fixture-match">{fixture.matchup}</div>
                   <span className="fixture-angle">{sanitizePlainFootballText(fixture.schemeMatchup.coverageShell)}</span>
                   <button type="button" className="view-fixture" onClick={() => openFixture(fixture)}>VIEW <span>→</span></button>

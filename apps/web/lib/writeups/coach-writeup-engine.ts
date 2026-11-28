@@ -156,37 +156,63 @@ export function sanitizePlainFootballText(input: string): string {
 }
 
 /**
- * Formats internal windowSlot enum values into authentic, human-readable schedule labels.
- * Ensures no stale "Tonight · Thursday Night Football" badge ever renders on Friday/Weekend slates.
+ * Human schedule noun for an internal windowSlot enum. Week-agnostic on
+ * purpose: the week a slot belongs to comes from the fixture's own kickoff,
+ * never from a hardcoded "Week 10" that silently ages out of correctness.
  */
-export function formatWindowSlotLabel(windowSlot: string, matchup?: string): string {
+const WINDOW_SLOT_NOUN: Readonly<Record<string, string>> = {
+  THANKSGIVING_SLATE: "Holiday & Thanksgiving Slate",
+  TNF: "Thursday Night Football",
+  SUN_EARLY: "Sunday Early Window",
+  SUN_LATE: "Sunday Afternoon Window",
+  SUN_MAIN: "Sunday Main Slate",
+  SNF: "Sunday Night Football",
+  MNF: "Monday Night Football",
+  WEEKLY_PASS: "Full Week All-Access",
+  WEEKEND_PASS: "Full Week All-Access",
+};
+
+function etDateLabel(ms: number): string {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "America/New_York",
+  }).format(new Date(ms));
+}
+
+function etTimeLabel(ms: number): string {
+  return new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "America/New_York",
+  }).format(new Date(ms));
+}
+
+/**
+ * Formats internal windowSlot enum values into authentic, human-readable schedule labels.
+ * When the fixture kickoff is supplied the label carries its real ET date and time,
+ * so a label can never claim a week that the fixture is not in.
+ */
+export function formatWindowSlotLabel(
+  windowSlot: string,
+  matchup?: string,
+  kickoffIso?: string,
+): string {
+  const noun = WINDOW_SLOT_NOUN[windowSlot] ?? windowSlot;
+  const kickoffMs = kickoffIso ? Date.parse(kickoffIso) : Number.NaN;
+  if (!Number.isNaN(kickoffMs)) {
+    return `${etDateLabel(kickoffMs)} · ${noun} · ${etTimeLabel(kickoffMs)} ET`;
+  }
+  // No kickoff: an archived settled marker or a pack window with no fixture.
   if (matchup && /Carolina Panthers @ Green Bay Packers/i.test(matchup)) {
-    return "Week 8 TNF settled (CAR @ GB)";
+    return `TNF settled (CAR @ GB)`;
   }
-  if (windowSlot === "MNF" && matchup && /Cincinnati Bengals @ Washington Commanders/i.test(matchup)) {
-    return "Week 11 Monday Night Football (CIN @ WAS, 8:15 PM ET)";
+  if (matchup && /Cincinnati Bengals @ Washington Commanders/i.test(matchup)) {
+    return `CIN @ WAS settled · ${noun}`;
   }
-  switch (windowSlot) {
-    case "THANKSGIVING_SLATE":
-      return "Week 12 Holiday & Thanksgiving Slate";
-    case "TNF":
-      return "Week 11 Thursday Night Football (IND @ HOU)";
-    case "SUN_EARLY":
-      return "Week 10 Sunday Early Slate (1:00 PM ET)";
-    case "SUN_LATE":
-      return "Week 10 Sunday Afternoon Slate (4:25 PM ET)";
-    case "SUN_MAIN":
-      return "Week 10 Sunday Main Slate (12 Games)";
-    case "SNF":
-      return "Week 10 Sunday Night Football (8:20 PM ET)";
-    case "MNF":
-      return "Week 10 Monday Night Football (8:15 PM ET)";
-    case "WEEKLY_PASS":
-    case "WEEKEND_PASS":
-      return "Full Week 10 All-Access";
-    default:
-      return windowSlot;
-  }
+  return noun;
 }
 
 /**
