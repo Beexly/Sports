@@ -55,7 +55,7 @@ describe("POST /api/ingest (GSE_FIXES S1)", () => {
 
     vi.stubEnv("INGEST_TOKEN", "ingest-secret-token");
 
-    // 1. Inside 08:30-12:30 UTC Neon sleep window -> 503
+    // 1. Inside 02:30-06:30 America/Chicago Neon sleep window (both CST 09:15Z and summer CDT 08:00Z == 03:00 CDT) -> 503
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-28T09:15:00Z"));
     const sleepBlocked = await POST(
@@ -65,6 +65,15 @@ describe("POST /api/ingest (GSE_FIXES S1)", () => {
       }),
     );
     expect(sleepBlocked.status).toBe(503);
+
+    vi.setSystemTime(new Date("2026-07-15T08:00:00Z")); // 03:00 CDT (08:00Z is outside 08:30Z raw UTC!)
+    const summerCdtSleepBlocked = await POST(
+      new NextRequest("http://localhost/api/ingest?pack=core&force=1", {
+        method: "POST",
+        headers: { authorization: "Bearer ingest-secret-token" },
+      }),
+    );
+    expect(summerCdtSleepBlocked.status).toBe(503);
 
     // 2. Outside sleep window -> 422 on missing or unknown pack, 200 on valid pack
     vi.setSystemTime(new Date("2026-11-28T15:00:00Z"));
@@ -319,13 +328,63 @@ describe("/api/intel/edge (TASK-108 Step 3)", () => {
     );
     expect(conflictingSplitGap.status).toBe(400);
 
+    const conflictingBookAliases = await POST(
+      new NextRequest("http://localhost/api/intel/edge", {
+        method: "POST",
+        body: JSON.stringify({
+          sport: "nba",
+          market: "moneyline",
+          side: "home",
+          fair: 0.55,
+          books: [{ book: "b", postedOdds: 115, book_price: -150 }],
+        }),
+      }),
+    );
+    expect(conflictingBookAliases.status).toBe(400);
+
+    const conflictingFairAliases = await POST(
+      new NextRequest("http://localhost/api/intel/edge", {
+        method: "POST",
+        body: JSON.stringify({
+          sport: "nba",
+          market: "moneyline",
+          side: "home",
+          fairProb: 0.55,
+          fair: 0.62,
+          books: [{ book: "b", postedOdds: -105 }],
+        }),
+      }),
+    );
+    expect(conflictingFairAliases.status).toBe(400);
+
     vi.stubEnv("GSE_INTEL_API_KEY", "valid-intel-key");
+    vi.stubEnv("GSE_INTEL_REQUIRE_API_KEY", "true");
     const badApiKey = await GET(
       new NextRequest("http://localhost/api/intel/edge?sport=nba", {
         headers: { "x-api-key": "wrong-key" },
       }),
     );
     expect(badApiKey.status).toBe(401);
+
+    const authedEdgeGet = await GET(
+      new NextRequest("http://localhost/api/intel/edge?sport=nhl&limit=2", {
+        headers: { "x-api-key": "valid-intel-key" },
+      }),
+    );
+    expect(authedEdgeGet.status).toBe(200);
+    expect(authedEdgeGet.headers.get("cache-control")).toBe("private, no-store");
+    expect(authedEdgeGet.headers.get("vary")).toContain("x-api-key");
+
+    const { GET: getSport } = await import("@/app/api/intel/[sport]/route");
+    const authedSportGet = await getSport(
+      new NextRequest("http://localhost/api/intel/nba", {
+        headers: { "x-api-key": "valid-intel-key" },
+      }),
+      { params: { sport: "nba" } },
+    );
+    expect(authedSportGet.status).toBe(200);
+    expect(authedSportGet.headers.get("cache-control")).toBe("private, no-store");
+    expect(authedSportGet.headers.get("vary")).toContain("x-api-key");
   });
 });
 

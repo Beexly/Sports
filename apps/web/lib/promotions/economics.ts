@@ -34,12 +34,19 @@ const QUALIFYING_PREFIX =
 const QUALIFYING_SUFFIX =
   /\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))/gi;
 const AMOUNT = /\$\s?([\d,]+(?:\.\d{2})?)/g;
-const ROLLOVER_BEFORE =
-  /(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/gi;
+const ROLLOVER_QUALIFIER =
+  "(?:(?:bonus|deposit|casino|sports(?:book)?|total|combined|play|through|wagering)\\s+){0,2}";
+const ROLLOVER_NOUN = "(?:rollovers?|playthroughs?|wagering(?:\\s+requirements?)?|wagers?)";
+const ROLLOVER_BEFORE = new RegExp(
+  `(?<![\\d.])(\\d{1,5}(?:\\.\\d+)?)\\s*(?:x|\\u00d7|\\*)\\s*${ROLLOVER_QUALIFIER}${ROLLOVER_NOUN}\\b`,
+  "gi",
+);
 const ROLLOVER_AFTER =
   /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)/gi;
-const NO_ROLLOVER =
-  /\b(?:no|zero|(?<![\d.])0(?:\.0+)?\s*(?:x|\u00d7|\*))\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/i;
+const NO_ROLLOVER = new RegExp(
+  `\\b(?:no|zero|(?<![\\d.])0(?:\\.0+)?\\s*(?:x|\\u00d7|\\*))\\s*${ROLLOVER_QUALIFIER}${ROLLOVER_NOUN}\\b`,
+  "i",
+);
 const MENTIONS_ROLLOVER =
   /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?\s+(?:requirements?|applies|required|before\s+withdrawal))\b/i;
 
@@ -95,7 +102,7 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   const isCasino = /casino|slots|table games/i.test(summary);
   const holdUsed = isCasino ? CASINO_HOLD : SPORTS_HOLD;
   const isFreePlay = /free bet|free play|bonus bet|site credit/i.test(summary);
-  const isCash = /\bcash\b/i.test(summary) || (explicitNoRollover && !isFreePlay);
+  const isCash = !isFreePlay && (/\bcash\b/i.test(summary) || explicitNoRollover);
   const conversion = isCash ? CASH_CONVERSION : FREE_PLAY_CONVERSION;
 
   // per $100 of bonus, so offers of different sizes compare directly

@@ -43,10 +43,25 @@ const BOGUS_COOKIE_VALUES = new Set([
   "expired",
 ]);
 
+const BOGUS_TOKEN_SUBSTRING_RE =
+  /(?:^|[^a-z0-9])(?:bogus|invalid|fake|dummy|placeholder|null|undefined|expired|deleted)(?:$|[^a-z0-9])/i;
+const UUID_V4_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isPlausibleJoseJwt(val: string): boolean {
+  if (val.length < 36) return false;
+  const parts = val.split(".");
+  if (parts.length !== 3 && parts.length !== 5) return false;
+  if (!parts[0]?.startsWith("eyJ")) return false;
+  return parts.every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg));
+}
+
 function isPlausibleSessionCookie(raw: string | undefined): boolean {
   const val = raw?.trim() ?? "";
   if (val.length === 0) return false;
+  if (isPlausibleJoseJwt(val)) return true;
   if (BOGUS_COOKIE_VALUES.has(val.toLowerCase())) return false;
+  if (BOGUS_TOKEN_SUBSTRING_RE.test(val)) return false;
 
   const strictTokenFormat =
     process.env["NODE_ENV"] === "production" ||
@@ -56,11 +71,7 @@ function isPlausibleSessionCookie(raw: string | undefined): boolean {
     return /^[A-Za-z0-9._~+/-]+=*$/.test(val);
   }
 
-  const parts = val.split(".");
-  if ((parts.length === 3 || parts.length === 5) && val.length >= 24) {
-    return parts.every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg));
-  }
-  return val.length >= 24 && /^[A-Za-z0-9._~+/-]+=*$/.test(val);
+  return UUID_V4_RE.test(val);
 }
 
 export function middleware(req: NextRequest): NextResponse {

@@ -149,6 +149,27 @@ function parseOptionalBoundedFloat(
   return raw;
 }
 
+function resolveNonConflictingAlias(
+  record: Record<string, unknown>,
+  keys: readonly string[],
+  fieldLabel: string,
+): unknown {
+  let chosen: unknown = undefined;
+  let chosenJson: string | null = null;
+  for (const k of keys) {
+    const val = record[k];
+    if (val === undefined || val === null) continue;
+    const serialized = JSON.stringify(val);
+    if (chosenJson === null) {
+      chosen = val;
+      chosenJson = serialized;
+    } else if (serialized !== chosenJson) {
+      throw new InvalidQuoteInputError(`${fieldLabel} specifies conflicting alias values`);
+    }
+  }
+  return chosen;
+}
+
 function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
   if (!payload || typeof payload !== "object") {
     throw new InvalidQuoteInputError("JSON object body required");
@@ -174,8 +195,16 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
       throw new InvalidQuoteInputError(`Row ${idx} requires sport, market, and side`);
     }
 
-    const fairRaw = r["fairProb"] ?? r["fair_prob"] ?? r["fair"];
-    const twoWayRaw = r["twoWayOdds"] ?? r["two_way_odds"] ?? r["two_way_prices"];
+    const fairRaw = resolveNonConflictingAlias(
+      r,
+      ["fairProb", "fair_prob", "fair"],
+      `row[${idx}].fairProb`,
+    );
+    const twoWayRaw = resolveNonConflictingAlias(
+      r,
+      ["twoWayOdds", "two_way_odds", "two_way_prices"],
+      `row[${idx}].twoWayOdds`,
+    );
     let fairProb: number | undefined;
     let twoWayOdds: [number, number] | undefined;
 
@@ -200,17 +229,17 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
     }
 
     const devigMethod = parseOptionalDevigMethod(
-      r["devigMethod"] ?? r["devig_method"],
+      resolveNonConflictingAlias(r, ["devigMethod", "devig_method"], `row[${idx}].devigMethod`),
       `row[${idx}].devigMethod`,
     );
     const probSe = parseOptionalBoundedFloat(
-      r["probSe"] ?? r["prob_se"],
+      resolveNonConflictingAlias(r, ["probSe", "prob_se"], `row[${idx}].probSe`),
       `row[${idx}].probSe`,
       0,
       0.5,
     );
     const rowLimitUsd = parseOptionalBoundedFloat(
-      r["limitUsd"] ?? r["limit_usd"],
+      resolveNonConflictingAlias(r, ["limitUsd", "limit_usd"], `row[${idx}].limitUsd`),
       `row[${idx}].limitUsd`,
       0,
       1_000_000,
@@ -231,13 +260,21 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
         throw new InvalidQuoteInputError(`Row ${idx} book ${bIdx} requires book name`);
       }
       const postedOdds = validateAmericanOdds(
-        bo["postedOdds"] ?? bo["posted_odds"] ?? bo["book_price"] ?? bo["price"],
+        resolveNonConflictingAlias(
+          bo,
+          ["postedOdds", "posted_odds", "book_price", "price"],
+          `row[${idx}].books[${bIdx}].postedOdds`,
+        ),
         `row[${idx}].books[${bIdx}].postedOdds`,
       );
       const lineVal =
         typeof bo["line"] === "number" && Number.isFinite(bo["line"]) ? bo["line"] : null;
       const bookLimitUsd = parseOptionalBoundedFloat(
-        bo["limitUsd"] ?? bo["limit_usd"],
+        resolveNonConflictingAlias(
+          bo,
+          ["limitUsd", "limit_usd"],
+          `row[${idx}].books[${bIdx}].limitUsd`,
+        ),
         `row[${idx}].books[${bIdx}].limitUsd`,
         0,
         1_000_000,
@@ -254,13 +291,13 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
     const hold = parseOptionalBoundedFloat(r["hold"], `row[${idx}].hold`, 0, 0.3) ?? 0.05;
 
     const moneyPct = parseOptionalBoundedFloat(
-      r["moneyPct"] ?? r["money_pct"],
+      resolveNonConflictingAlias(r, ["moneyPct", "money_pct"], `row[${idx}].moneyPct`),
       `row[${idx}].moneyPct`,
       0,
       100,
     );
     const ticketPct = parseOptionalBoundedFloat(
-      r["ticketPct"] ?? r["ticket_pct"],
+      resolveNonConflictingAlias(r, ["ticketPct", "ticket_pct"], `row[${idx}].ticketPct`),
       `row[${idx}].ticketPct`,
       0,
       100,
@@ -271,7 +308,11 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
       );
     }
 
-    const moneyGapRaw = r["moneyGap"] ?? r["money_gap"];
+    const moneyGapRaw = resolveNonConflictingAlias(
+      r,
+      ["moneyGap", "money_gap"],
+      `row[${idx}].moneyGap`,
+    );
     let moneyGap = 0;
     if (moneyGapRaw !== undefined && moneyGapRaw !== null) {
       if (typeof moneyGapRaw !== "number" || !Number.isFinite(moneyGapRaw) || Math.abs(moneyGapRaw) > 100) {
@@ -557,6 +598,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     ? Math.max(1, Math.min(MAX_EDGE_ROWS, Math.floor(limitParam)))
     : 25;
 
+  const isPrivateAuthRead =
+    apiKeyAuth.authenticated || process.env["GSE_INTEL_REQUIRE_API_KEY"] === "true";
   const slateInputs = loadDefaultEdgeSlateInputs(sport, limit);
   try {
     const priced = await priceRowsOrFailClosed(toNormalizedFromSlate(slateInputs));
@@ -565,12 +608,15 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
         sport: sport.toUpperCase(),
         count: priced.length,
         maxRows: MAX_EDGE_ROWS,
-        cachedSeconds: 60,
+        cachedSeconds: isPrivateAuthRead ? 0 : 60,
         rows: priced,
       },
       {
         status: 200,
-        headers: { "Cache-Control": GET_CACHE_HEADER },
+        headers: {
+          "Cache-Control": isPrivateAuthRead ? "private, no-store" : GET_CACHE_HEADER,
+          Vary: "Authorization, x-api-key",
+        },
       },
     );
   } catch (err) {

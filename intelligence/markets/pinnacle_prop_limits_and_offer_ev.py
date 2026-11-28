@@ -89,8 +89,10 @@ _QUAL_SUFFIX_RE = re.compile(
     r"\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))",
     re.I,
 )
+_ROLLOVER_QUALIFIER_PAT = r"(?:(?:bonus|deposit|casino|sports(?:book)?|total|combined|play|through|wagering)\s+){0,2}"
+_ROLLOVER_NOUN_PAT = r"(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)"
 _ROLLOVER_BEFORE_RE = re.compile(
-    r"(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b",
+    rf"(?<![\d.])(\d{{1,5}}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*{_ROLLOVER_QUALIFIER_PAT}{_ROLLOVER_NOUN_PAT}\b",
     re.I,
 )
 _ROLLOVER_AFTER_RE = re.compile(
@@ -98,7 +100,7 @@ _ROLLOVER_AFTER_RE = re.compile(
     re.I,
 )
 _NO_ROLLOVER_RE = re.compile(
-    r"\b(?:no|zero|(?<![\d.])0(?:\.0+)?\s*(?:x|\u00d7|\*))\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b",
+    rf"\b(?:no|zero|(?<![\d.])0(?:\.0+)?\s*(?:x|\u00d7|\*))\s*{_ROLLOVER_QUALIFIER_PAT}{_ROLLOVER_NOUN_PAT}\b",
     re.I,
 )
 _MENTIONS_ROLLOVER_RE = re.compile(
@@ -288,19 +290,34 @@ def estimate_offer_ev_py(summary: str) -> Optional[Dict[str, Any]]:
     is_casino = bool(re.search(r"casino|slots|table games", summary, re.I))
     hold_used = CASINO_HOLD if is_casino else SPORTS_HOLD
     is_free_play = bool(re.search(r"free bet|free play|bonus bet|site credit", summary, re.I))
-    is_cash = bool(re.search(r"\bcash\b", summary, re.I)) or (explicit_no_roll and not is_free_play)
+    is_cash = (not is_free_play) and (bool(re.search(r"\bcash\b", summary, re.I)) or explicit_no_roll)
     conv = CASH_CONVERSION if is_cash else BONUS_CONVERSION
 
-    ev_per_100 = round((conv - eff_rolls * hold_used) * 100.0, 2)
+    raw_ev = math.floor(((conv - eff_rolls * hold_used) * 100.0 * 100.0) + 0.5) / 100.0
+    ev_per_100 = 0.0 if raw_ev == 0.0 else raw_ev
     verdict = (
         "avoid"
         if ev_per_100 <= 0
         else ("take-if-cash" if is_free_play else ("take" if ev_per_100 >= 40 else "marginal"))
     )
+    if explicit_no_roll:
+        conv_label = (
+            "full conversion"
+            if is_cash
+            else f"{int(math.floor(conv * 100.0 + 0.5))} % free-play conversion"
+        )
+        note = f"explicit no-rollover; {conv_label}{' (casino)' if is_casino else ''}"
+    elif parsed_roll is None:
+        note = f"no rollover stated; priced as one roll{' (casino hold)' if is_casino else ''}"
+    else:
+        consumed_pct = int(math.floor(eff_rolls * hold_used * 100.0 + 0.5))
+        note = f"{rollover}x rollover at {hold_used * 100.0:.1f} % hold consumes {consumed_pct} % of the bonus"
+
     return {
         "ev_per_100": ev_per_100,
-        "bonus_usd": bonus_usd,
+        "bonus_usd": int(bonus_usd) if bonus_usd.is_integer() else bonus_usd,
         "rollover": rollover,
         "hold_used": hold_used,
         "verdict": verdict,
+        "note": note,
     }

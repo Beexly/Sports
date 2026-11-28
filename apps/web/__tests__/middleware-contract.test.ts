@@ -82,6 +82,17 @@ describe("middleware route protection", () => {
         isUnauthorizedChallenge(bogusCookieRes),
         `${path} bogus cookie probe must still answer 401 with WWW-Authenticate`,
       ).toBe(true);
+
+      const compoundBogusRes = middleware(
+        reqTo(path, {
+          cookie: "next-auth.session-token=bogus_session_token_12345",
+          accept: "application/json",
+        }),
+      );
+      expect(
+        isUnauthorizedChallenge(compoundBogusRes),
+        `${path} compound bogus_session_token_12345 probe must answer 401 with WWW-Authenticate`,
+      ).toBe(true);
     }
 
     vi.stubEnv("NODE_ENV", "production");
@@ -89,6 +100,14 @@ describe("middleware route protection", () => {
       reqTo("/admin", { cookie: "authjs.session-token=short", accept: "application/json" }),
     );
     expect(isUnauthorizedChallenge(shortProdCookie)).toBe(true);
+
+    const arbitraryProdOpaque = middleware(
+      reqTo("/admin", {
+        cookie: "authjs.session-token=arbitrary_non_jwt_string_1234567890",
+        accept: "application/json",
+      }),
+    );
+    expect(isUnauthorizedChallenge(arbitraryProdOpaque)).toBe(true);
 
     const plausibleJws = middleware(
       reqTo("/admin", {

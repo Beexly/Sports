@@ -50,19 +50,27 @@ def implied(american):
 def label(row, match):
     if match is None:
         return None
-    home_s, away_s, home_name = match
-    side_is_home = row["side"] == "home"
-    diff = (home_s - away_s) if side_is_home else (away_s - home_s)
-    if row["market"] == "moneyline":
-        return "push" if diff == 0 else int(diff > 0)
-    if row["market"] == "spread" and row["line"] is not None:
-        margin = diff + row["line"]
-        return "push" if margin == 0 else int(margin > 0)
-    if row["market"] == "total" and row["line"] is not None:
-        total, line = home_s + away_s, row["line"]
+    home_s, away_s, _away_name = match
+    market = row.get("market")
+    side = row.get("side")
+    line = row.get("line")
+    if market in ("moneyline", "spread"):
+        if side not in ("home", "away"):
+            return None
+        diff = (home_s - away_s) if side == "home" else (away_s - home_s)
+        if market == "moneyline":
+            return "push" if diff == 0 else int(diff > 0)
+        if line is not None:
+            margin = diff + line
+            return "push" if margin == 0 else int(margin > 0)
+        return None
+    if market == "total" and line is not None:
+        if side not in ("over", "under"):
+            return None
+        total = home_s + away_s
         if total == line:
             return "push"
-        over = (total > line) if row["side"] == "over" else (total < line)
+        over = (total > line) if side == "over" else (total < line)
         return int(over)
     return None
 

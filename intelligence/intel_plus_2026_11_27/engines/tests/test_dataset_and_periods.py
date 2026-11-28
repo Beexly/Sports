@@ -14,9 +14,13 @@ import offers as OF
 
 
 def test_dataset_side_distinguishes_home_and_away():
-    match = (100, 106, "Knicks")  # PHI 106 @ NYK 100
+    match = (100, 106, "76ers")  # PHI 106 @ NYK 100
     assert D.label({"market": "moneyline", "side": "away", "line": 0.0}, match) == 1
     assert D.label({"market": "moneyline", "side": "home", "line": 0.0}, match) == 0
+    assert D.label({"market": "moneyline", "side": None, "line": 0.0}, match) is None
+    assert D.label({"market": "spread", "side": "over", "line": -3.5}, match) is None
+    assert D.label({"market": "total", "side": None, "line": 205.5}, match) is None
+    assert D.label({"market": "total", "side": "home", "line": 205.5}, match) is None
 
 
 def test_dataset_push_is_own_class_law5():

@@ -178,28 +178,46 @@ export class InMemoryReferralRegistry {
   >();
   private readonly maxPerIp24h: number;
   private readonly maxPendingInvites: number;
+  private readonly maxPendingPerIp: number;
 
-  constructor(opts: { maxPerIp24h?: number; maxPendingInvites?: number } = {}) {
+  constructor(
+    opts: { maxPerIp24h?: number; maxPendingInvites?: number; maxPendingPerIp?: number } = {},
+  ) {
     this.maxPerIp24h = Math.max(1, Math.floor(opts.maxPerIp24h ?? 3));
     this.maxPendingInvites = Math.max(16, Math.floor(opts.maxPendingInvites ?? MAX_PENDING_INVITES));
+    this.maxPendingPerIp = Math.max(
+      1,
+      Math.floor(opts.maxPendingPerIp ?? Math.max(4, this.maxPerIp24h * 2)),
+    );
   }
 
   private static pairKey(canonicalReferrer: string, canonicalReferee: string): string {
     return `${canonicalReferrer}::${canonicalReferee}`;
   }
 
-  private prunePendingInvites(nowMs: number): void {
+  private pruneExpiredPendingInvites(nowMs: number): void {
     const cutoff = nowMs - PENDING_TTL_MS;
     for (const [key, entry] of this.pendingInvites.entries()) {
       if (entry.invitedAtMs < cutoff) {
         this.pendingInvites.delete(key);
       }
     }
+  }
+
+  private evictLruPendingIfNeeded(): void {
     while (this.pendingInvites.size >= this.maxPendingInvites) {
-      const oldestKey = this.pendingInvites.keys().next().value;
-      if (oldestKey === undefined) break;
-      this.pendingInvites.delete(oldestKey);
+      const lruKey = this.pendingInvites.keys().next().value;
+      if (lruKey === undefined) break;
+      this.pendingInvites.delete(lruKey);
     }
+  }
+
+  private countActivePendingForIp(ipHash: string): number {
+    let count = 0;
+    for (const entry of this.pendingInvites.values()) {
+      if (entry.ipHash === ipHash) count += 1;
+    }
+    return count;
   }
 
   pendingIpHashFor(
@@ -220,6 +238,9 @@ export class InMemoryReferralRegistry {
         this.pendingInvites.delete(key);
         return null;
       }
+      // Refresh LRU recency on lookup hit
+      this.pendingInvites.delete(key);
+      this.pendingInvites.set(key, entry);
       return entry.ipHash;
     }
 
@@ -231,6 +252,9 @@ export class InMemoryReferralRegistry {
           this.pendingInvites.delete(key);
           continue;
         }
+        // Refresh LRU recency on lookup hit
+        this.pendingInvites.delete(key);
+        this.pendingInvites.set(key, entry);
         return entry.ipHash;
       }
     }
@@ -266,8 +290,19 @@ export class InMemoryReferralRegistry {
       refereeNorm.canonicalEmail,
     );
     if (!attempt.emailVerified) {
-      this.prunePendingInvites(attempt.occurredAtMs);
-      if (!this.pendingInvites.has(pairKey)) {
+      this.pruneExpiredPendingInvites(attempt.occurredAtMs);
+      const existing = this.pendingInvites.get(pairKey);
+      if (existing) {
+        this.pendingInvites.delete(pairKey);
+        this.pendingInvites.set(pairKey, {
+          ...existing,
+          invitedAtMs: Math.max(existing.invitedAtMs, attempt.occurredAtMs),
+        });
+      } else {
+        if (this.countActivePendingForIp(cleanIpHash) >= this.maxPendingPerIp) {
+          return this.snapshot(referrerNorm.canonicalEmail, false, "ip_velocity_cap_exceeded");
+        }
+        this.evictLruPendingIfNeeded();
         this.pendingInvites.set(pairKey, {
           referrerEmail: referrerNorm.canonicalEmail,
           refereeEmail: refereeNorm.canonicalEmail,

@@ -51,8 +51,8 @@ describe("noon-window-guard cadence, Neon sleep window, and conjunction event-al
     });
   });
 
-  it("blocks 02:30-06:30 CT Neon Sleep Window unconditionally and requires BOTH GSE_ENABLE_EVENT_DRIVEN_ALERTS=true AND ?eventAlert=1 outside sleep hours", () => {
-    // 1. Tuesday 03:15 CT == 09:15Z (inside 02:30-06:30 CT Neon Sleep Window): always blocked across ALL overrides
+  it("blocks 02:30-06:30 CT Neon Sleep Window across standard runs and automated overrides while requiring BOTH GSE_ENABLE_EVENT_DRIVEN_ALERTS=true AND ?eventAlert=1 outside sleep hours", () => {
+    // 1. Tuesday 03:15 CT == 09:15Z (inside 02:30-06:30 CT Neon Sleep Window): blocked across standard runs & automated overrides (GSE_ALLOW_OFF_CADENCE_MINT, ?sealWindow=1, ?eventAlert=1)
     const tueSleepWindow = new Date("2026-11-17T09:15:00.000Z");
     expect(chicagoWallClock(tueSleepWindow)).toEqual({ weekday: "Tue", hour: 3, minute: 15 });
     expect(canMintSignalPicksNow(baseReq, tueSleepWindow, prodEnv)).toEqual({

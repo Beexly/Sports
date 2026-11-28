@@ -303,4 +303,82 @@ describe("Double-opt-in referral ladder & anti-fraud gates", () => {
     const unattrBody = await unattributedCron.json();
     expect(unattrBody.reason).toBe("missing_referee_ip_attribution");
   });
+
+  it("enforces 7-day pendingInvites TTL expiration, true LRU recency eviction, and per-IP pending flood isolation", () => {
+    const t0 = 1_760_000_000_000;
+    const dayMs = 86_400_000;
+
+    // (a) 7d TTL expiry
+    const ttlReg = new InMemoryReferralRegistry({ maxPendingInvites: 16 });
+    ttlReg.recordAttempt({
+      referrerEmail: "host@example.com",
+      refereeEmail: "expire_me@example.com",
+      emailVerified: false,
+      ipHash: "ip_ttl_1",
+      occurredAtMs: t0,
+    });
+    expect(ttlReg.pendingIpHashFor("host@example.com", "expire_me@example.com", t0 + 6 * dayMs)).toBe(
+      "ip_ttl_1",
+    );
+    expect(
+      ttlReg.pendingIpHashFor("host@example.com", "expire_me@example.com", t0 + 8 * dayMs),
+    ).toBeNull();
+
+    // (b) True LRU eviction (touching slot 0 promotes it to MRU so slot 1 is evicted instead)
+    const lruReg = new InMemoryReferralRegistry({ maxPendingInvites: 16, maxPendingPerIp: 4 });
+    for (let i = 0; i < 16; i++) {
+      lruReg.recordAttempt({
+        referrerEmail: `host_${i}@example.com`,
+        refereeEmail: `guest_${i}@example.com`,
+        emailVerified: false,
+        ipHash: `ip_distinct_${i}`,
+        occurredAtMs: t0 + i * 1000,
+      });
+    }
+    // Touch slot 0 so it becomes MRU
+    expect(lruReg.pendingIpHashFor("host_0@example.com", "guest_0@example.com", t0 + 20_000)).toBe(
+      "ip_distinct_0",
+    );
+    // Insert 17th entry -> evicts LRU slot 1 while keeping MRU slot 0 alive
+    lruReg.recordAttempt({
+      referrerEmail: "host_16@example.com",
+      refereeEmail: "guest_16@example.com",
+      emailVerified: false,
+      ipHash: "ip_distinct_16",
+      occurredAtMs: t0 + 21_000,
+    });
+    expect(lruReg.pendingIpHashFor("host_0@example.com", "guest_0@example.com", t0 + 22_000)).toBe(
+      "ip_distinct_0",
+    );
+    expect(
+      lruReg.pendingIpHashFor("host_1@example.com", "guest_1@example.com", t0 + 22_000),
+    ).toBeNull();
+
+    // (c) Single attacker IP cannot flood pendingInvites or evict a victim's pending invite
+    const floodReg = new InMemoryReferralRegistry({ maxPendingInvites: 16, maxPerIp24h: 3 });
+    floodReg.recordAttempt({
+      referrerEmail: "victim_host@example.com",
+      refereeEmail: "victim_friend@example.com",
+      emailVerified: false,
+      ipHash: "ip_honest_victim",
+      occurredAtMs: t0,
+    });
+    let floodBlockedCount = 0;
+    for (let j = 0; j < 25; j++) {
+      const res = floodReg.recordAttempt({
+        referrerEmail: "attacker@example.com",
+        refereeEmail: `spam_${j}@example.com`,
+        emailVerified: false,
+        ipHash: "ip_single_attacker",
+        occurredAtMs: t0 + 1000 + j,
+      });
+      if (res.reason === "ip_velocity_cap_exceeded") {
+        floodBlockedCount += 1;
+      }
+    }
+    expect(floodBlockedCount).toBe(19);
+    expect(
+      floodReg.pendingIpHashFor("victim_host@example.com", "victim_friend@example.com", t0 + 5000),
+    ).toBe("ip_honest_victim");
+  });
 });

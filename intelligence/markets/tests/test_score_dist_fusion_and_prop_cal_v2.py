@@ -582,6 +582,47 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
         }
     )
     assert fused_spine["p_low_90"] <= fused_spine["p_mean"] <= fused_spine["p_high_90"]
+    assert abs(fused_spine["p_mean"] - fused_spine["p_fused_v6"]) < 1e-4
+
+    sit_only_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_KC_BUF",
+            "away_team": "KC",
+            "home_team": "BUF",
+            "gameday": "2026-11-29",
+            "matchup": "KC@BUF",
+            "market": "SPREAD",
+            "selection": "BUF -2.5",
+            "candidate_side": "HOME",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.58,
+            "p_sit_low_90": 0.555,
+            "p_sit_high_90": 0.605,
+            "starter_confirmed": True,
+        }
+    )
+    assert abs(sit_only_spine["p_mean"] - sit_only_spine["p_fused_v6"]) < 1e-4
+
+    sit_unconfirmed_shock = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_NYJ_MIA",
+            "away_team": "NYJ",
+            "home_team": "MIA",
+            "gameday": "2026-11-29",
+            "matchup": "NYJ@MIA",
+            "market": "SPREAD",
+            "selection": "NYJ +6.5",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.78,
+            "starter_confirmed": False,
+        }
+    )
+    assert sit_unconfirmed_shock["approved"] is False
+    assert sit_unconfirmed_shock["kelly_fraction"] == 0.0
+    assert abs(sit_unconfirmed_shock["p_mean"] - sit_unconfirmed_shock["p_fused_v6"]) < 1e-4
 
     multi_sport_audit = run_three_ledger_epoch_audit(
         [

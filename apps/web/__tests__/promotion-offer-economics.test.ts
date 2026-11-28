@@ -129,6 +129,29 @@ describe("estimateOfferEv", () => {
     expect(multiClauseRoll!.rollover).toBe(20);
     expect(multiClauseRoll!.verdict).toBe("avoid");
 
+    const adjQualifiedBonusRoll = estimateOfferEv("$500 bonus: deposit 0x rollover, 20x bonus rollover");
+    expect(adjQualifiedBonusRoll).not.toBeNull();
+    expect(adjQualifiedBonusRoll!.rollover).toBe(20);
+    expect(adjQualifiedBonusRoll!.verdict).toBe("avoid");
+
+    const casinoQualifiedRoll = estimateOfferEv("$2,000 bonus, 35x casino rollover");
+    expect(casinoQualifiedRoll).not.toBeNull();
+    expect(casinoQualifiedRoll!.rollover).toBe(35);
+    expect(casinoQualifiedRoll!.holdUsed).toBe(0.045);
+    expect(casinoQualifiedRoll!.evPer100).toBe(-87.5);
+    expect(casinoQualifiedRoll!.verdict).toBe("avoid");
+
+    const freeBetCashWinnings = estimateOfferEv("$100 free bet, winnings paid in cash, no rollover");
+    expect(freeBetCashWinnings).not.toBeNull();
+    expect(freeBetCashWinnings!.rollover).toBe(0);
+    expect(freeBetCashWinnings!.evPer100).toBe(70);
+    expect(freeBetCashWinnings!.verdict).toBe("take-if-cash");
+    expect(freeBetCashWinnings!.note).toContain("70 % free-play conversion");
+
+    const casinoFracHalfUp = estimateOfferEv("$100 casino bonus, 0.5x rollover");
+    expect(casinoFracHalfUp).not.toBeNull();
+    expect(casinoFracHalfUp!.evPer100).toBe(67.75);
+
     const depositRange = estimateOfferEv("Deposit between $10 and $1,000 to get a $100 bonus");
     expect(depositRange).not.toBeNull();
     expect(depositRange!.bonusUsd).toBe(100);

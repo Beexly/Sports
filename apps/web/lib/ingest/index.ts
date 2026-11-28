@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
+import { chicagoWallClock } from "@/lib/cron/noon-window-guard";
 import {
   digestBundleArtefact,
   invalidateBundleDataCache,
@@ -76,12 +77,13 @@ export function readLatestIngestReceipt(pack: IngestPackName): IngestPackReceipt
 }
 
 /**
- * True during the declared 02:30-06:30 America/Chicago (08:30-12:30 UTC standard time)
- * Neon sleep window when zero DB queries may fire.
+ * True during the declared 02:30-06:30 America/Chicago Neon sleep window
+ * across both CST (08:30-12:30 UTC) and CDT (07:30-11:30 UTC).
  */
 export function isNeonSleepWindowUtc(now: Date = new Date()): boolean {
-  const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
-  return utcMinutes >= 8 * 60 + 30 && utcMinutes < 12 * 60 + 30;
+  const clock = chicagoWallClock(now);
+  const chicagoMinutes = clock.hour * 60 + clock.minute;
+  return chicagoMinutes >= 2 * 60 + 30 && chicagoMinutes < 6 * 60 + 30;
 }
 
 export async function runPack(packRaw: string): Promise<IngestPackResult> {

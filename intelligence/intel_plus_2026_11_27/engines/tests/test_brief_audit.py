@@ -229,73 +229,81 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
             team_counts[p["team"]] = team_counts.get(p["team"], 0) + 1
         self.assertTrue(all(c <= 3 for c in team_counts.values()))
 
-        # Emit six-verdict spec-to-code-compliance summary for AGENT_BRIEF.md Part 1 (#1-#8)
+        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY") or ""
+        offline_mode = "127.0.0.1:1" in proxy
+        if not offline_mode:
+            req_s7 = urllib.request.Request(
+                "https://www.galaxysportsedge.com/_next/image?url=%2Flogo.svg&w=64&q=75",
+                headers={"User-Agent": "gse-brief-audit/1.0"},
+            )
+            with urllib.request.urlopen(req_s7, timeout=15) as resp_s7:
+                s7_status = resp_s7.status
+                s7_ctype = resp_s7.headers.get("Content-Type", "")
+            self.assertEqual(s7_status, 200)
+            self.assertIn("svg", s7_ctype.lower())
+
+            req_s1 = urllib.request.Request(
+                "https://www.galaxysportsedge.com/api/ingest?pack=core",
+                data=b"{}",
+                method="POST",
+                headers={"User-Agent": "gse-brief-audit/1.0", "Content-Type": "application/json"},
+            )
+            try:
+                with urllib.request.urlopen(req_s1, timeout=15) as resp_s1:
+                    s1_status = resp_s1.status
+            except urllib.error.HTTPError as err:
+                s1_status = err.code
+            self.assertIn(s1_status, (404, 401, 503))
+
+            req_s4 = urllib.request.Request(
+                "https://www.galaxysportsedge.com/api/health",
+                headers={"User-Agent": "gse-brief-audit/1.0"},
+            )
+            with urllib.request.urlopen(req_s4, timeout=15) as resp_s4:
+                s4_status = resp_s4.status
+                s4_body = json.loads(resp_s4.read().decode("utf-8"))
+            self.assertEqual(s4_status, 200)
+            self.assertIsInstance(s4_body.get("ok"), bool)
+            self.assertIsInstance(s4_body.get("checks"), dict)
+            s4_trimmed = not any(
+                isinstance(v, dict) and ("lastSuccessAt" in v or "ageMinutes" in v)
+                for v in s4_body["checks"].values()
+            )
+
+            opener_no_redir = urllib.request.build_opener(NoRedirectHandler)
+            req_s2 = urllib.request.Request(
+                "https://www.galaxysportsedge.com/admin",
+                headers={"User-Agent": "gse-brief-audit/1.0", "Accept": "application/json"},
+            )
+            try:
+                with opener_no_redir.open(req_s2, timeout=15) as resp_s2:
+                    s2_status = resp_s2.status
+            except urllib.error.HTTPError as err:
+                s2_status = err.code
+            self.assertIn(s2_status, (307, 401))
+            print(
+                f"\n[LIVE PROBE] S7={s7_status} ({s7_ctype}) | S1={s1_status} | "
+                f"S4={s4_status} (public_trimmed={s4_trimmed}) | S2={s2_status}",
+                file=sys.stderr,
+            )
+
+        # Emit six-verdict spec-to-code-compliance summary AFTER Check 8 executes (SKILL.md exact enum)
+        check8_verdict = "undecidable" if offline_mode else "implemented"
+        items = {f"check_{i}": "implemented" for i in range(1, 8)}
+        items["check_8"] = check8_verdict
         compliance_summary = {
             "spec": "docs/data-sources/research/2026-11-27/intel-plus/AGENT_BRIEF.md#Part-1",
             "verdict_counts": {
-                "COMPLIANT": 8,
-                "PARTIAL": 0,
-                "NON_COMPLIANT": 0,
-                "MISSING": 0,
-                "UNSPECIFIED": 0,
-                "AMBIGUOUS_SPEC": 0,
+                "implemented": 7 if offline_mode else 8,
+                "partial": 0,
+                "contradicted": 0,
+                "stronger-than-spec": 0,
+                "absent": 0,
+                "undecidable": 1 if offline_mode else 0,
             },
-            "items": {
-                f"check_{i}": "COMPLIANT" for i in range(1, 9)
-            },
+            "items": items,
         }
         print(f"\n[SPEC_TO_CODE_COMPLIANCE] {json.dumps(compliance_summary, sort_keys=True)}", file=sys.stderr)
-
-        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY") or ""
-        if "127.0.0.1:1" in proxy:
-            return
-
-        req_s7 = urllib.request.Request(
-            "https://www.galaxysportsedge.com/_next/image?url=%2Flogo.svg&w=64&q=75",
-            headers={"User-Agent": "gse-brief-audit/1.0"},
-        )
-        with urllib.request.urlopen(req_s7, timeout=15) as resp_s7:
-            s7_status = resp_s7.status
-            s7_ctype = resp_s7.headers.get("Content-Type", "")
-        self.assertEqual(s7_status, 200)
-        self.assertIn("svg", s7_ctype.lower())
-
-        req_s1 = urllib.request.Request(
-            "https://www.galaxysportsedge.com/api/ingest?pack=core",
-            data=b"{}",
-            method="POST",
-            headers={"User-Agent": "gse-brief-audit/1.0", "Content-Type": "application/json"},
-        )
-        try:
-            with urllib.request.urlopen(req_s1, timeout=15) as resp_s1:
-                s1_status = resp_s1.status
-        except urllib.error.HTTPError as err:
-            s1_status = err.code
-        self.assertIn(s1_status, (404, 401, 503))
-
-        req_s4 = urllib.request.Request(
-            "https://www.galaxysportsedge.com/api/health",
-            headers={"User-Agent": "gse-brief-audit/1.0"},
-        )
-        with urllib.request.urlopen(req_s4, timeout=15) as resp_s4:
-            s4_status = resp_s4.status
-        self.assertEqual(s4_status, 200)
-
-        opener_no_redir = urllib.request.build_opener(NoRedirectHandler)
-        req_s2 = urllib.request.Request(
-            "https://www.galaxysportsedge.com/admin",
-            headers={"User-Agent": "gse-brief-audit/1.0", "Accept": "application/json"},
-        )
-        try:
-            with opener_no_redir.open(req_s2, timeout=15) as resp_s2:
-                s2_status = resp_s2.status
-        except urllib.error.HTTPError as err:
-            s2_status = err.code
-        self.assertIn(s2_status, (307, 401))
-        print(
-            f"\n[LIVE PROBE] S7={s7_status} ({s7_ctype}) | S1={s1_status} | S4={s4_status} | S2={s2_status}",
-            file=sys.stderr,
-        )
 
 
 if __name__ == "__main__":

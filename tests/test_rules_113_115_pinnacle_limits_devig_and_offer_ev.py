@@ -96,8 +96,22 @@ def test_offer_ev_python_ts_parity_and_canonical_spine_rules_113_116():
     assert wager_after is not None and wager_after["rollover"] == 35 and wager_after["verdict"] == "avoid"
     multi_roll = estimate_offer_ev_py("$500 bonus: deposit 0x rollover, bonus 20x rollover")
     assert multi_roll is not None and multi_roll["rollover"] == 20 and multi_roll["verdict"] == "avoid"
+    adj_bonus_roll = estimate_offer_ev_py("$500 bonus: deposit 0x rollover, 20x bonus rollover")
+    assert adj_bonus_roll is not None and adj_bonus_roll["rollover"] == 20 and adj_bonus_roll["verdict"] == "avoid"
+    casino_adj_roll = estimate_offer_ev_py("$2,000 bonus, 35x casino rollover")
+    assert casino_adj_roll is not None and casino_adj_roll["rollover"] == 35 and casino_adj_roll["ev_per_100"] == -87.5
+    free_bet_cash_win = estimate_offer_ev_py("$100 free bet, winnings paid in cash, no rollover")
+    assert (
+        free_bet_cash_win is not None
+        and free_bet_cash_win["rollover"] == 0
+        and free_bet_cash_win["ev_per_100"] == 70.0
+        and free_bet_cash_win["verdict"] == "take-if-cash"
+        and "70 % free-play conversion" in free_bet_cash_win["note"]
+    )
+    casino_half_up = estimate_offer_ev_py("$100 casino bonus, 0.5x rollover")
+    assert casino_half_up is not None and casino_half_up["ev_per_100"] == 67.75
     suffix_qual = estimate_offer_ev_py("$50 bonus with a $100 deposit")
-    assert suffix_qual is not None and suffix_qual["bonus_usd"] == 50.0
+    assert suffix_qual is not None and suffix_qual["bonus_usd"] == 50
 
     from intelligence.engine import evaluate_v6_calibrated_fusion_and_prop_guard
 

@@ -1,6 +1,6 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T07:08:21Z",
+  "generated_at_utc": "2026-11-28T07:59:40Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
@@ -31,7 +31,7 @@
       "advisories": [],
       "details": {
         "source": "local_snapshot:stage0_truth_s2026_w12.json",
-        "age_minutes": 402.07,
+        "age_minutes": 453.39,
         "max_allowed_minutes": 1440.0,
         "matchups_checked": 0,
         "key_out_alerts": []
@@ -259,5 +259,5 @@
       }
     }
   },
-  "gate_receipt_sha256": "078111edc5c9fb17082bc4af3bf6c0a4b9ddf7451dc703caa6ec6be460edfb7b"
+  "gate_receipt_sha256": "5bcd40047f4d01047c600d2e4257e581657d5eb1066fcbf14e58dc8f874c1eb6"
 }

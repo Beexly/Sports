@@ -89,6 +89,8 @@ export async function GET(
     ? Math.max(1, Math.min(MAX_FEED_ROWS, Math.floor(limitParam)))
     : MAX_FEED_ROWS;
 
+  const isPrivateAuthRead =
+    apiKeyAuth.authenticated || process.env["GSE_INTEL_REQUIRE_API_KEY"] === "true";
   const { rows, staleness, sourceCount } = loadIntelFeedRows(sport, limit);
 
   return NextResponse.json(
@@ -97,13 +99,16 @@ export async function GET(
       count: rows.length,
       totalAvailable: sourceCount,
       maxRows: MAX_FEED_ROWS,
-      cachedSeconds: 60,
+      cachedSeconds: isPrivateAuthRead ? 0 : 60,
       staleness,
       rows,
     },
     {
       status: 200,
-      headers: { "Cache-Control": CACHE_HEADER },
+      headers: {
+        "Cache-Control": isPrivateAuthRead ? "private, no-store" : CACHE_HEADER,
+        Vary: "Authorization, x-api-key",
+      },
     },
   );
 }
