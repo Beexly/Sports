@@ -9,7 +9,8 @@ any model that has to learn price → result, and doubles as an evaluation set f
 import argparse, datetime, json, pathlib, sqlite3, sys, urllib.request
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
-PATH = {"nba": "basketball/nba", "nfl": "football/nfl", "nhl": "hockey/nhl", "mlb": "baseball/mlb"}
+PATH = {"nba": "basketball/nba", "nfl": "football/nfl", "nhl": "hockey/nhl", "mlb": "baseball/mlb",
+        "ncaaf": "football/college-football", "ncaab": "basketball/mens-college-basketball"}
 
 
 def get(url, timeout=20):
@@ -33,8 +34,10 @@ def finals(sport, date):
         h, a = teams.get("home"), teams.get("away")
         if not h or not a:
             continue
-        out[h["team"]["displayName"].split()[-1].lower()] = (int(h.get("score") or 0), int(a.get("score") or 0),
-                                                             a["team"]["displayName"])
+        name = h["team"]["displayName"]
+        val = (int(h.get("score") or 0), int(a.get("score") or 0), a["team"]["displayName"])
+        out[name.split()[-1].lower()] = val
+        out[name.split()[0].lower()] = val          # college feeds use city names ("Miami (FL)")
     return out
 
 
@@ -64,7 +67,7 @@ def label(row, match):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="train.jsonl")
-    ap.add_argument("--sports", nargs="+", default=["nba", "nfl", "nhl"])
+    ap.add_argument("--sports", nargs="+", default=["nba", "nfl", "nhl", "ncaaf", "ncaab"])
     ap.add_argument("--min-books", type=int, default=2)
     a = ap.parse_args()
     db = sqlite3.connect("odds.db")
@@ -81,9 +84,11 @@ def main():
             n += 1
             if (sport, date) not in cache:
                 cache[(sport, date)] = finals(sport, date)
-            home = event.split(" at ")[-1].split()[-1].lower()
+            home_raw = event.split(" at ")[-1]
+            home = home_raw.split()[-1].lower()
             side = None
-            match = cache[(sport, date)].get(home)
+            m_cache = cache[(sport, date)]
+            match = m_cache.get(home) or m_cache.get(home_raw.split()[0].lower().strip("()"))
             y = label({"market": market, "side": side, "line": line}, match)
             if y is None:
                 continue
