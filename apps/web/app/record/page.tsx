@@ -85,7 +85,7 @@ export default function RecordPage(): JSX.Element {
                 Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday Settled &amp; Sunday Active)
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
-                3-0-0 (+1.32u) Week 12 Holiday Merkle Sniper · Sunday Slate Active
+                {formatWlp(ledger.official.wlp)} Verified Public Record · Week 12 Sunday Slate Active
               </h2>
             </div>
             <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
@@ -103,9 +103,9 @@ export default function RecordPage(): JSX.Element {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <StatCard
-              label="Week 12 Holiday Merkle Sniper"
-              value="3-0-0 (+1.32u)"
-              sub="Settled pre-kickoff Merkle Sniper releases (CHI -1.5, PHI +8.5, and DEN @ PIT Under 37.5 at 5-27 [32 pts]); KC @ BUF passed 10-13; Sunday Nov 29 slate active now."
+              label="Verified Official Baseline"
+              value={`${formatWlp(ledger.official.wlp)} (${formatUnits(ledger.official.units.total)})`}
+              sub="Derived dynamically from verifiedLedger; Week 12 Thu-Fri Holiday Merkle Sniper settled 3-0-0 (+1.32u, incl. DEN @ PIT Under 37.5 at 5-27 [32 pts]); Sunday Nov 29 slate active now."
               tone="text-verify"
             />
             <StatCard
@@ -228,7 +228,7 @@ export default function RecordPage(): JSX.Element {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/packages" className="btn btn-primary">
-              Week 12 Black Friday &amp; Sunday Packs
+              Week 12 Sunday &amp; Playoff Packs
             </Link>
             <Link href="/calibration" className="btn btn-ghost">
               Calibration progress

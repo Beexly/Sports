@@ -169,6 +169,7 @@ def evaluate_game_on_canonical_unified_spine(
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     """Run unified 21,419-equation, rescued-module, dossier, 3-engine & microstructure audit."""
+    sport = str(game_ctx.get("sport") or "NFL").strip().upper()
     away = str(game_ctx.get("away_team") or "AWAY").upper()
     home = str(game_ctx.get("home_team") or "HOME").upper()
     gameday = str(game_ctx.get("gameday") or game_ctx.get("commence_time_utc") or "")[:10]
@@ -176,37 +177,49 @@ def evaluate_game_on_canonical_unified_spine(
     fkey = canonicalize_fixture_key(away, home, gameday)
 
     feature_bindings = dict(game_ctx.get("feature_bindings") or {})
-    canon_eq_res = evaluate_canonical_271_shape_features(feature_bindings, repo_root=repo_root)
-    ortho_res = compute_promoted_orthogonal_residual(feature_bindings, repo_root=repo_root)
     rescued_res = evaluate_rescued_signal_modules(game_ctx, repo_root=repo_root)
-    dossier_probe = _lookup_connected_dossier_prob(away, home, week, repo_root=repo_root)
-    xsit_audit = audit_game_xsituational_and_settlement(
-        away_team=away,
-        home_team=home,
-        injuries_by_team=game_ctx.get("injuries"),
-        referee_name=game_ctx.get("referee_name"),
-        q_inputs=game_ctx.get("q_inputs"),
-        layer2_context=game_ctx.get("layer2_context"),
-        series_ticker=game_ctx.get("series_ticker"),
-        repo_root=repo_root,
-    )
+    if sport == "NFL":
+        canon_eq_res = evaluate_canonical_271_shape_features(feature_bindings, repo_root=repo_root)
+        ortho_res = compute_promoted_orthogonal_residual(feature_bindings, repo_root=repo_root)
+        dossier_probe = _lookup_connected_dossier_prob(away, home, week, repo_root=repo_root)
+        xsit_audit = audit_game_xsituational_and_settlement(
+            away_team=away,
+            home_team=home,
+            injuries_by_team=game_ctx.get("injuries"),
+            referee_name=game_ctx.get("referee_name"),
+            q_inputs=game_ctx.get("q_inputs"),
+            layer2_context=game_ctx.get("layer2_context"),
+            series_ticker=game_ctx.get("series_ticker"),
+            repo_root=repo_root,
+        )
+    else:
+        canon_eq_res = {"sport_isolated": sport, "evaluated": False}
+        ortho_res = {"delta_logit": 0.0, "promoted_count": 0, "sport_isolated": sport}
+        dossier_probe = {"matched": False, "sport_isolated": sport}
+        xsit_audit = {"sport_isolated": sport, "xsweep_profiles_loaded": {}, "blocked_or_zero_nudge": True}
 
-    priors_path = repo_root / "data" / "calibration" / "multigrain_snap_play_game_priors_2026.json"
-    aw_mg = load_team_multigrain_posterior(away, priors_path=priors_path)
-    hm_mg = load_team_multigrain_posterior(home, priors_path=priors_path)
-    mg_home_nudge = round(
-        max(
-            -0.03,
-            min(
-                0.03,
-                0.15 * (hm_mg["pass_rate_delta"] - aw_mg["pass_rate_delta"])
-                + 0.25 * (hm_mg["explosive_delta"] - aw_mg["explosive_delta"])
-                - 0.20 * (hm_mg["disruption_delta"] - aw_mg["disruption_delta"])
-                + 0.50 * (hm_mg["game_residual_shrinkage"] - aw_mg["game_residual_shrinkage"]),
+    if sport == "NFL":
+        priors_path = repo_root / "data" / "calibration" / "multigrain_snap_play_game_priors_2026.json"
+        aw_mg = load_team_multigrain_posterior(away, priors_path=priors_path)
+        hm_mg = load_team_multigrain_posterior(home, priors_path=priors_path)
+        mg_home_nudge = round(
+            max(
+                -0.03,
+                min(
+                    0.03,
+                    0.15 * (hm_mg["pass_rate_delta"] - aw_mg["pass_rate_delta"])
+                    + 0.25 * (hm_mg["explosive_delta"] - aw_mg["explosive_delta"])
+                    - 0.20 * (hm_mg["disruption_delta"] - aw_mg["disruption_delta"])
+                    + 0.50 * (hm_mg["game_residual_shrinkage"] - aw_mg["game_residual_shrinkage"]),
+                ),
             ),
-        ),
-        6,
-    )
+            6,
+        )
+    else:
+        neutral_mg = {"team": None, "sport": sport, "matched": False, "pass_rate_delta": 0.0, "explosive_delta": 0.0, "disruption_delta": 0.0, "game_residual_shrinkage": 0.0}
+        aw_mg = {**neutral_mg, "team": away}
+        hm_mg = {**neutral_mg, "team": home}
+        mg_home_nudge = 0.0
 
     p1 = float(game_ctx.get("engine1_sniper_prob", 0.52) or 0.52)
     p2 = dossier_probe.get("connected_home_cover_prob") if game_ctx.get("engine2_connected_prob") is None else game_ctx.get("engine2_connected_prob")

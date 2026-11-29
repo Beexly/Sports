@@ -117,6 +117,12 @@ except Exception as exc:  # pragma: no cover
     _IMPORT_ERRORS["dfs_v2"] = f"{type(exc).__name__}: {exc}"
 
 try:
+    from app.models import propcal as propcal_module
+except Exception as exc:  # pragma: no cover
+    propcal_module = None  # type: ignore[assignment]
+    _IMPORT_ERRORS["propcal"] = f"{type(exc).__name__}: {exc}"
+
+try:
     from app.models import pricing as pricing_module
 except Exception as exc:  # pragma: no cover
     pricing_module = None  # type: ignore[assignment]
@@ -350,6 +356,17 @@ DESK_CARDS: Dict[str, Dict[str, Any]] = {
             "and bye-team exclusions. Not a game win-probability predictor."
         ),
     },
+    "propcal": {
+        "endpoint": "/price/prop-scan",
+        "kind": "pricing_desk",
+        "returns_probability": False,
+        "usable_as_predictor": False,
+        "signal": "measured_constants",
+        "summary": (
+            "Cross-book two-sided prop de-vig with empirical log-odds over-confidence "
+            "shrinkage (book/kalshi/raw presets). Excludes top-level probability key."
+        ),
+    },
 }
 
 
@@ -357,6 +374,7 @@ def _desk_module_for(name: str) -> Any:
     return {
         "pricing": pricing_module,
         "dfs_v2": dfs_v2_module,
+        "propcal": propcal_module,
     }[name]
 
 
@@ -1504,4 +1522,80 @@ def price_period_line(request: PeriodLineRequest) -> PeriodLineResponse:
     except ValueError as exc:
         raise _bad_request(exc) from exc
     return PeriodLineResponse(**result)
+
+
+# ---------------------------------------------------------------------------
+# Prop pricing -- de-vig across books, correct over-confidence, rank value
+# ---------------------------------------------------------------------------
+
+
+class PropQuoteSchema(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    book: str = Field(..., min_length=1, max_length=24)
+    over: Optional[float] = None
+    under: Optional[float] = None
+
+
+class PropLevelRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    key: str = Field(..., min_length=1, max_length=160, description="player|stat|line")
+    quotes: List[PropQuoteSchema] = Field(..., min_length=1, max_length=32)
+
+
+class PropScanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    levels: List[PropLevelRequest] = Field(..., min_length=1, max_length=500)
+    slope: float = Field(default=0.792, gt=0, le=3.0)
+    intercept: float = Field(
+        default=0.0,
+        ge=-3.0,
+        le=3.0,
+        description="0 keeps over+under summing to 1; use -0.461 only for Kalshi binary markets",
+    )
+    preset: str = Field(default="book", pattern="^(book|kalshi|raw)$")
+    min_edge: float = Field(default=0.05, ge=0, le=0.5)
+
+
+class PropLevelOut(BaseModel):
+    level: str
+    fair: float
+    corrected: float
+    books: int
+    best_book: str
+    best_price: float
+    edge: float
+    verdict: str
+
+
+class PropScanResponse(BaseModel):
+    model: str = "prop_calibration_scan"
+    slope: float
+    intercept: float
+    levels_scored: int
+    values: List[PropLevelOut]
+
+
+@app.post("/price/prop-scan", response_model=PropScanResponse, tags=["pricing"])
+def price_prop_scan(request: PropScanRequest) -> PropScanResponse:
+    """Score prop levels: cross-book fair, calibrated correction, best price, verdict."""
+    if propcal_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"propcal unavailable: {_IMPORT_ERRORS.get('propcal', 'import failed')}",
+        )
+    slope, intercept = propcal_module.PRESETS[request.preset]
+    levels = {
+        lv.key: [propcal_module.Quote(q.book, q.over, q.under) for q in lv.quotes]
+        for lv in request.levels
+    }
+    rows = propcal_module.scan(levels, slope, intercept, request.min_edge)
+    return PropScanResponse(
+        slope=slope,
+        intercept=intercept,
+        levels_scored=len(rows),
+        values=[PropLevelOut(**r) for r in rows],
+    )
 

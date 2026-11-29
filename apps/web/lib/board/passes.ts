@@ -3,6 +3,7 @@ import { getReadinessGates, toEdgeIndex } from "@sports/prediction-engine";
 import { isPublicPicksSurfaceStale } from "@/lib/data-reliability/public-freshness-gate";
 import { resolveSlateWindow } from "@/lib/picks/slate-window";
 import { publicGateReason, unevaluatedPassReason } from "./pass-reason";
+import { dropKickedOffFixtures } from "./pregame-lane";
 import { collapseGameRowsToFixtures } from "@sports/ingestion-pipeline";
 
 /** Rows read before the per-fixture collapse. Bounds the SCAN, not the list. */
@@ -275,7 +276,17 @@ export async function loadBoardPasses(
       newestWithdrawnPublishedAt.set(row.gameId, at);
     }
 
-    const gateDecisionRows = allGatedRows.filter((row) => {
+    // PREGAME LANE LAW (./pregame-lane.ts). A pass is a PREGAME judgement: "we
+    // held this before publication" says nothing true about a game that has
+    // kicked off. Measured on production 2026-11-28 20:51Z: 57 of 96 Zone-2 rows
+    // were in play or final, 34 of them college football rows reading "Fixture
+    // unconfirmed on official ESPN scoreboard schedule" while ESPN listed every
+    // one of them as In Progress or Final. Those rows are history; they leave
+    // the lane at their kickoff, exactly as the sealed packet's rows do in
+    // ./doctrine-loader.ts.
+    const pregameGatedRows = dropKickedOffFixtures(allGatedRows, now);
+
+    const gateDecisionRows = pregameGatedRows.filter((row) => {
       const withdrawnAt = newestWithdrawnPublishedAt.get(row.gameId);
       return withdrawnAt === undefined || row.evaluatedAt.getTime() > withdrawnAt;
     });
@@ -329,7 +340,12 @@ export async function loadBoardPasses(
     // C-153, C-161, C-169 and C-170 each landed.
     const scannedGames = await db.game.findMany({
       where: {
-        commenceTime: { gte: start, lt: end },
+        // PREGAME LANE LAW, applied in the query as well as in ./pregame-lane.ts:
+        // a scan bound of 300 rows today was consumed by 34 finished college
+        // football games plus 21 started college basketball games, so upcoming
+        // fixtures could be crowded out of a lane that is supposed to be about
+        // them. `now` replaces the midnight start of the day on purpose.
+        commenceTime: { gt: now, lt: end },
         picks: { none: publishedPickRelation },
         // A FIXTURE WE PUBLISHED AND WITHDREW IS NOT "NOT EVALUATED" (C-175,
         // Devin Review, #719).

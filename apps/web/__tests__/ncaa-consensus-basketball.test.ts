@@ -41,4 +41,64 @@ describe("NCAA basketball cross-source consensus", () => {
     expect(report.summary.confirmed).toBe(0);
     expect(report.summary.conflicts).toBeGreaterThanOrEqual(2);
   });
+
+  it("confirms mismatched-abbreviation finals via school-name fallback and still catches score conflicts", () => {
+    const espnGames: ComparableGame[] = [
+      {
+        source: "espn-public-api",
+        date: "2026-11-28",
+        completed: true,
+        home: { abbr: "NCSU", name: "NC State Wolfpack", score: 96 },
+        away: { abbr: "ELON", name: "Elon Phoenix", score: 72 },
+      },
+      {
+        source: "espn-public-api",
+        date: "2026-11-28",
+        completed: true,
+        home: { abbr: "HALL", name: "Seton Hall Pirates", score: 92 },
+        away: { abbr: "SIE", name: "Siena Saints", score: 89 },
+      },
+      {
+        source: "espn-public-api",
+        date: "2026-11-28",
+        completed: true,
+        home: { abbr: "INST", name: "Indiana State Sycamores", score: 91 },
+        away: { abbr: "IUC", name: "IU Columbus Crimson Pride", score: 41 },
+      },
+    ];
+    const henryGames: ComparableGame[] = [
+      {
+        source: "henrygd-ncaa",
+        date: "2026-11-28",
+        completed: true,
+        home: { abbr: "NCST", name: "NC State", score: 96 },
+        away: { abbr: "ELON", name: "Elon", score: 72 },
+      },
+      {
+        source: "henrygd-ncaa",
+        date: "2026-11-28",
+        completed: true,
+        home: { abbr: "SETON", name: "Seton Hall", score: 92 },
+        away: { abbr: "SIENA", name: "Siena", score: 89 },
+      },
+      {
+        source: "henrygd-ncaa",
+        date: "2026-11-28",
+        completed: true,
+        home: { abbr: "INDST", name: "Indiana St.", score: 91 },
+        away: { abbr: "", name: "IU Columbus", score: 41 },
+      },
+    ];
+
+    const report = crossCheckNcaaScores(espnGames, henryGames);
+    expect(report.summary.confirmed).toBe(3);
+    expect(report.summary.conflicts).toBe(0);
+
+    const tamperedHenry = henryGames.map((g, i) =>
+      i === 1 ? { ...g, away: { ...g.away, score: 80 } } : g,
+    );
+    const conflictReport = crossCheckNcaaScores(espnGames, tamperedHenry);
+    expect(conflictReport.summary.confirmed).toBe(2);
+    expect(conflictReport.summary.conflicts).toBe(1);
+  });
 });

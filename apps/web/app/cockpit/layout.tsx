@@ -83,7 +83,6 @@ const NAV: ReadonlyArray<CockpitNavGroup> = [
       { href: "/cockpit/api-costs", label: "API Costs", hint: "Claude budget monitor" },
       { href: "/cockpit/synthetic-monitoring", label: "Synthetic Monitoring", hint: "Production probes" },
       { href: "/cockpit/settlement-hold", label: "Settlement Hold", hint: "Needs adjudication worklist" },
-      { href: "/cockpit/gsi-telemetry", label: "GSI Telemetry", hint: "TEB braid & time-slippage mesh" },
     ],
   },
 ];

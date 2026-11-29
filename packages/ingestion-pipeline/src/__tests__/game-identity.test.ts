@@ -8,6 +8,9 @@ import {
   BASEBALL_COMMENCE_MATCH_MS,
   AMBIGUOUS_CITY_TOKENS,
   commenceMatchMsFor,
+  matchTeamSide,
+  teamAcronymToken,
+  PLACEHOLDER_TEAM_TOKENS,
   MAX_ALIAS_HOPS,
   type GameIdentityDb,
   type GameTwinCandidate,
@@ -571,6 +574,94 @@ describe("sport-specific twin window (doubleheaders) and shared-city tokens", ()
     });
     expect(AMBIGUOUS_CITY_TOKENS.has("manchester")).toBe(true);
     expect(findTwinCandidate([city], cityOnly)).toBeNull();
+  });
+
+  it("matches a club abbreviation against its spelled-out name (LAFC ↔ Los Angeles FC)", () => {
+    // Production 2026-11-28: The Odds API wrote "Los Angeles FC" as a NEW row 40
+    // minutes before the board read, because ESPN stores "LAFC" and neither name
+    // is a prefix of the other. The board then listed one fixture twice, once
+    // claiming ESPN could not confirm a game ESPN carried.
+    const espn = candidate({
+      id: "mls-1",
+      sportId: "sport-mls",
+      externalId: "espn:soccer_usa_mls:401933726",
+      homeTeamName: "LAFC",
+      awayTeamName: "St. Louis CITY SC",
+    });
+    const oddsApi = probe({
+      sportId: "sport-mls",
+      sportKey: "soccer_usa_mls",
+      externalId: "4d8b4a0ea3df629a804f53bfd703b8aa",
+      homeTeamName: "Los Angeles FC",
+      awayTeamName: "St. Louis CITY SC",
+    });
+    const match = findTwinCandidate([espn], oddsApi);
+    expect(match?.candidate.id).toBe("mls-1");
+    expect(match?.orientation).toBe("aligned");
+    // Ranked with prefix, never exact: exact names must still outrank it.
+    expect(match?.exact).toBe(false);
+  });
+
+  it("never applies acronym matching to a sport key outside the prefix allow-list", () => {
+    const espn = candidate({
+      id: "ncaab-1",
+      sportId: "sport-ncaab",
+      externalId: "espn:basketball_ncaab:1",
+      homeTeamName: "LAFC",
+      awayTeamName: "Fiery Flames",
+    });
+    const oddsApi = probe({
+      sportId: "sport-ncaab",
+      sportKey: "basketball_ncaab",
+      externalId: "hash-1",
+      homeTeamName: "Los Angeles FC",
+      awayTeamName: "Fiery Flames",
+    });
+    expect(findTwinCandidate([espn], oddsApi)).toBeNull();
+  });
+
+  it("refuses a 2-letter acronym as a team match ('Ohio State' never matches 'OS')", () => {
+    const osu = candidate({
+      id: "nfl-osu",
+      sportId: "sport-nfl",
+      externalId: "espn:nfl:osu",
+      homeTeamName: "OS",
+      awayTeamName: "Baltimore Ravens",
+    });
+    const spelled = probe({
+      sportId: "sport-nfl",
+      sportKey: "americanfootball_nfl",
+      externalId: "hash-osu",
+      homeTeamName: "Ohio State",
+      awayTeamName: "Baltimore Ravens",
+    });
+    expect(teamAcronymToken("Ohio State")).toBeNull();
+    expect(findTwinCandidate([osu], spelled)).toBeNull();
+  });
+
+  it("never treats a TBA placeholder as a team: two 'TBA @ TBA' slots are not one contest", () => {
+    // Measured on production 2026-11-28: 8 ESPN bowl slots all stamped
+    // 2026-12-05 05:00 with both names literally "TBA". Every one normalizes to
+    // the same token, so an unguarded matcher resolves eight events onto one row.
+    const bowlA = candidate({
+      id: "bowl-a",
+      sportId: "sport-ncaaf",
+      externalId: "espn:americanfootball_ncaaf:401934103",
+      homeTeamName: "TBA",
+      awayTeamName: "TBA",
+      commenceTime: new Date("2026-12-05T05:00:00.000Z"),
+    });
+    const bowlB = probe({
+      sportId: "sport-ncaaf",
+      sportKey: "americanfootball_ncaaf",
+      externalId: "espn:americanfootball_ncaaf:401934104",
+      homeTeamName: "TBA",
+      awayTeamName: "TBA",
+      commenceTime: new Date("2026-12-05T05:00:00.000Z"),
+    });
+    expect(PLACEHOLDER_TEAM_TOKENS.has("tba")).toBe(true);
+    expect(matchTeamSide("TBA", "TBA", true)).toBeNull();
+    expect(findTwinCandidate([bowlA], bowlB)).toBeNull();
   });
 });
 

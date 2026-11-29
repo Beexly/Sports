@@ -63,8 +63,12 @@ describe("Board vs Picks differentiation", () => {
   });
 
   it("the nav names the picks job; the board stays accessible via its dedicated route", () => {
-    expect(nav).toContain('label: "Picks", href: "/picks"');
-    expect(nav).toContain("Locked NFL slate board");
+    // The nav is the 5 Revenue Pillars list (components/ui/nav.tsx). The
+    // earlier wording ("Picks" / "Locked NFL slate board") is retired; the
+    // contract is unchanged - the nav doors /picks with a plain description of
+    // the job and never takes a /board door of its own.
+    expect(nav).toContain('label: "Sniper Picks", href: "/picks"');
+    expect(nav).toContain("Strict 3-8 plays/week NFL Sniper board");
     expect(nav).not.toContain('href: "/board"');
   });
 

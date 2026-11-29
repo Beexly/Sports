@@ -1,0 +1,287 @@
+{
+  "schema": "gse.ncaaf_walkforward_calibration.v2",
+  "fbs_season_walkforward": {
+    "n_oos_games": 617,
+    "weeks_evaluated": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "oos_mae_pts": 14.144,
+    "oos_rmse_pts": 18.2258,
+    "oos_residual_sd_pts": 18.236,
+    "n": 617,
+    "brier": 0.219525,
+    "log_loss": 0.629268,
+    "ece": 0.060991,
+    "accuracy": 0.641815,
+    "wilson_lcb_95": 0.603212,
+    "spiegelhalter_z": {
+      "n": 617,
+      "brier": 0.219525,
+      "expected_brier": 0.23275,
+      "se": 0.004663,
+      "z_score": -2.8359,
+      "p_value": 0.004569,
+      "calibrated_05": false,
+      "degenerate_p_near_half": false
+    },
+    "siegert_decomposition": {
+      "n": 617,
+      "brier": 0.219525,
+      "reliability": 0.005706,
+      "resolution": 0.027888,
+      "uncertainty": 0.24432,
+      "reliability_unbiased": 0.003579,
+      "resolution_unbiased": 0.026116,
+      "uncertainty_unbiased": 0.244717,
+      "reference_brier": 0.24432,
+      "brier_skill_score": 0.101486
+    },
+    "empirical_margin_crps": {
+      "n_events": 617,
+      "m_samples": 51,
+      "crps_mean": 10.260024,
+      "crps_median": 7.337032
+    },
+    "manokhin_csp_adaptive_90": {
+      "n": 617,
+      "n_eff": 49.0,
+      "alpha": 0.1,
+      "decay": 0.96,
+      "quantile": 42.559972,
+      "infinite_prediction_set": false,
+      "insufficient_effective_sample": false,
+      "causal_oos_90_coverage": 0.9304,
+      "causal_oos_90_n": 546
+    },
+    "by_week": [
+      {
+        "week": 4,
+        "n_games": 71,
+        "sigma_causal_pts": 15.8,
+        "mae_pts": 19.391,
+        "su_accuracy": 0.5775
+      },
+      {
+        "week": 5,
+        "n_games": 59,
+        "sigma_causal_pts": 24.124,
+        "mae_pts": 17.483,
+        "su_accuracy": 0.678
+      },
+      {
+        "week": 6,
+        "n_games": 58,
+        "sigma_causal_pts": 23.499,
+        "mae_pts": 13.672,
+        "su_accuracy": 0.569
+      },
+      {
+        "week": 7,
+        "n_games": 62,
+        "sigma_causal_pts": 21.645,
+        "mae_pts": 11.853,
+        "su_accuracy": 0.629
+      },
+      {
+        "week": 8,
+        "n_games": 56,
+        "sigma_causal_pts": 20.217,
+        "mae_pts": 10.807,
+        "su_accuracy": 0.625
+      },
+      {
+        "week": 9,
+        "n_games": 56,
+        "sigma_causal_pts": 19.171,
+        "mae_pts": 13.44,
+        "su_accuracy": 0.6964
+      },
+      {
+        "week": 10,
+        "n_games": 63,
+        "sigma_causal_pts": 18.756,
+        "mae_pts": 14.359,
+        "su_accuracy": 0.5873
+      },
+      {
+        "week": 11,
+        "n_games": 67,
+        "sigma_causal_pts": 18.809,
+        "mae_pts": 14.502,
+        "su_accuracy": 0.6269
+      },
+      {
+        "week": 12,
+        "n_games": 70,
+        "sigma_causal_pts": 18.739,
+        "mae_pts": 11.987,
+        "su_accuracy": 0.7571
+      },
+      {
+        "week": 13,
+        "n_games": 55,
+        "sigma_causal_pts": 18.335,
+        "mae_pts": 13.048,
+        "su_accuracy": 0.6727
+      }
+    ]
+  },
+  "market_splits_calibrator": {
+    "temperature": 1.0038,
+    "causal_model_logit_weight": 0.0,
+    "logistic_weights": [
+      0.04926,
+      1.00376,
+      -0.05478
+    ],
+    "benchmark_b": {
+      "status": "VERIFIED_OOS_CLEAN_ESPN_PICKCENTER",
+      "dataset_path": "data\\ncaaf\\ncaaf_settled_markets_2026_verified.jsonl",
+      "date_min": "20260924",
+      "date_max": "20261128",
+      "holdout_after": "20261108",
+      "n_total": 1208,
+      "n_train": 829,
+      "n_oos": 379,
+      "n_unique_games_train": 425,
+      "n_unique_games_oos": 192,
+      "event_overlap_count": 0,
+      "logistic_weights": [
+        0.04926,
+        1.00376,
+        -0.05478
+      ],
+      "temperature": 1.0038,
+      "causal_model_logit_weight": 0.0,
+      "market_fair_oos": {
+        "n": 379,
+        "brier": 0.213751,
+        "log_loss": 0.614297,
+        "ece": 0.056013,
+        "accuracy": 0.617414,
+        "wilson_lcb_95": 0.567536
+      },
+      "model_calibrated_oos": {
+        "n": 379,
+        "brier": 0.213166,
+        "log_loss": 0.613198,
+        "ece": 0.040495,
+        "accuracy": 0.620053,
+        "wilson_lcb_95": 0.570212
+      },
+      "spiegelhalter_z": {
+        "n": 379,
+        "brier": 0.213166,
+        "expected_brier": 0.218375,
+        "se": 0.006568,
+        "z_score": -0.7931,
+        "p_value": 0.427693,
+        "calibrated_05": true,
+        "degenerate_p_near_half": false
+      },
+      "siegert_decomposition": {
+        "n": 379,
+        "brier": 0.213166,
+        "reliability": 0.004978,
+        "resolution": 0.039098,
+        "uncertainty": 0.247353,
+        "reliability_unbiased": 0.001212,
+        "resolution_unbiased": 0.035892,
+        "uncertainty_unbiased": 0.248007,
+        "reference_brier": 0.213751,
+        "brier_skill_score": 0.002737
+      },
+      "merkle_flores_paired_ci": {
+        "n": 379,
+        "n_clusters": 192,
+        "clustered": true,
+        "df": 191,
+        "alpha": 0.05,
+        "t_critical": 1.972462,
+        "delta_brier_improvement": {
+          "mean": 0.000585,
+          "se": 0.000728,
+          "ci_low": -0.000852,
+          "ci_high": 0.002022,
+          "t_stat": 0.8032,
+          "p_value": 0.422866,
+          "degenerate_zero_variance": false
+        },
+        "delta_logloss_improvement": {
+          "mean": 0.001099,
+          "se": 0.001696,
+          "ci_low": -0.002246,
+          "ci_high": 0.004443,
+          "t_stat": 0.6479,
+          "p_value": 0.517852,
+          "degenerate_zero_variance": false
+        },
+        "statistically_better_brier": false,
+        "statistically_better_logloss": false
+      },
+      "shuffled_time_placebo": {
+        "n": 379,
+        "n_strata": 15,
+        "n_permutations": 200,
+        "observed_brier_gain": 0.000585,
+        "placebo_mean_gain": -0.000585,
+        "placebo_p_value": 0.12935,
+        "beats_placebo_05": false
+      },
+      "brier_delta_improvement": 0.000585,
+      "brier_skill_score": 0.002737,
+      "beats_market_fair_brier": true,
+      "flat_1u_betting_audit_2p5pct_edge": {
+        "n_bets": 1,
+        "wins": 1,
+        "win_rate": 1.0,
+        "net_units": 0.893,
+        "roi": 0.893
+      },
+      "readiness_gate": {
+        "sport": "NCAAF",
+        "market_family": "GAME_LINE",
+        "readiness_tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
+        "publish_official_picks_allowed": false,
+        "daily_environment_content_allowed": true,
+        "paper_learning_enabled": true,
+        "policy": {
+          "min_oos_samples": 150,
+          "min_walkforward_accuracy": 0.555,
+          "min_wilson_edge": 0.04,
+          "max_straight_plays_per_game": 2,
+          "max_straight_plays_per_slate": 3,
+          "max_per_athlete": 1,
+          "requires_starter_confirmation": true,
+          "sgp_publish_enabled": false,
+          "legal_spine_adapters": [
+            "cfbd_api",
+            "sp_plus_efficiency",
+            "nws_weather"
+          ]
+        },
+        "observed": {
+          "n_oos": 379,
+          "walkforward_brier": 0.213166,
+          "market_baseline_brier": 0.213751,
+          "walkforward_accuracy": 0.620053,
+          "strictly_causal": true,
+          "spine_age_hours": 0.5
+        },
+        "reasons": [
+          "Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).",
+          "Starter / lineup / injury confirmation pending for NCAAF."
+        ]
+      }
+    }
+  }
+}

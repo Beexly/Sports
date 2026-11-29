@@ -1011,4 +1011,99 @@ describe("a PUBLISHED decision whose pick has been withdrawn", () => {
     expect(result.data.publishedToday.map((r) => r.id)).toEqual(["gd_live"]);
     expect(result.data.openPicks).toBe(1);
   });
+
+  it("lists one fixture once when the model declined several markets on it (C-176)", async () => {
+    // Measured on production 2026-11-29T04:45Z: 29 gatedTodayRows for 25
+    // fixtures. Washington Commanders @ Arizona Cardinals listed three times -
+    // a gated TOTAL, a gated SPREAD, and a market-less gated row - because the
+    // dedupe key was built from the DRAFT pick's pickType. A pass is a
+    // statement about a fixture, so two declined markets are one pass.
+    const sameGame = game({ awayTeamName: "WAS", homeTeamName: "ARI", currentEdgeIndex: 52 });
+    mocks.gateDecisionFindMany.mockResolvedValue([
+      {
+        id: "gd_total",
+        gameId: "game_was_ari",
+        status: "GATED",
+        reason: "Held before publication: line inside the efficiency band.",
+        edgeIndex: 52,
+        confidence: null,
+        evaluatedAt: new Date("2026-05-22T15:45:00.000Z"),
+        modelVersion: "v5.1.0",
+        game: sameGame,
+        pick: { pickType: "TOTAL", selection: "UNDER 41.5", confidence: 58, isPublished: false },
+      },
+      {
+        id: "gd_spread",
+        gameId: "game_was_ari",
+        status: "GATED",
+        reason: "Held before publication: no edge over the consensus number.",
+        edgeIndex: 50,
+        confidence: null,
+        evaluatedAt: new Date("2026-05-22T15:30:00.000Z"),
+        modelVersion: "v5.1.0",
+        game: sameGame,
+        pick: { pickType: "SPREAD", selection: "WAS -6.5", confidence: 55, isPublished: false },
+      },
+      {
+        id: "gd_marketless",
+        gameId: "game_was_ari",
+        status: "GATED",
+        reason: "Held before publication: no final pregame call.",
+        edgeIndex: null,
+        confidence: null,
+        evaluatedAt: new Date("2026-05-22T14:00:00.000Z"),
+        modelVersion: "v5.1.0",
+        game: sameGame,
+        pick: null,
+      },
+    ]);
+
+    const result = await loadBoardState(new Date("2026-05-22T16:00:00.000Z"), proViewer);
+
+    expect(result.data.gatedTodayRows.map((r) => r.gameId)).toEqual(["game_was_ari"]);
+    expect(result.data.gatedToday).toBe(1);
+    // Newest evaluation wins, which is the row `outranks` already preferred.
+    expect(result.data.gatedTodayRows[0]?.id).toBe("gd_total");
+    // The public count describes the rows shown, not the raw decision count.
+    expect(result.meta.health.rowCount).toBe(1);
+  });
+
+  it("keeps two LIVE published markets on one fixture as two rows", async () => {
+    // The rule the C-176 collapse must NOT swallow. Two published picks on one
+    // game are two real products, not one pass repeated.
+    const sameGame = game({ awayTeamName: "WAS", homeTeamName: "ARI" });
+    mocks.gateDecisionFindMany.mockResolvedValue([
+      {
+        id: "gd_pub_spread",
+        gameId: "game_was_ari",
+        status: "PUBLISHED",
+        reason: "Cleared publish threshold.",
+        edgeIndex: 72,
+        confidence: 74,
+        evaluatedAt,
+        modelVersion: "v5.1.0",
+        game: sameGame,
+        pick: { pickType: "SPREAD", selection: "WAS -6.5", confidence: 74, isPublished: true },
+      },
+      {
+        id: "gd_pub_total",
+        gameId: "game_was_ari",
+        status: "PUBLISHED",
+        reason: "Cleared publish threshold.",
+        edgeIndex: 70,
+        confidence: 71,
+        evaluatedAt,
+        modelVersion: "v5.1.0",
+        game: sameGame,
+        pick: { pickType: "TOTAL", selection: "OVER 41.5", confidence: 71, isPublished: true },
+      },
+    ]);
+
+    const result = await loadBoardState(new Date("2026-05-22T16:00:00.000Z"), proViewer);
+
+    expect(result.data.publishedToday.map((r) => r.market).sort()).toEqual([
+      "OVER 41.5",
+      "WAS -6.5",
+    ]);
+  });
 });

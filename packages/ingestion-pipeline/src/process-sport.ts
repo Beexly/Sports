@@ -116,6 +116,7 @@ import {
 } from "./rundown-thin-fill.js";
 import {
   FixtureConfirmer,
+  fixtureRefusalCopy,
   formatFixtureLine,
   type FixtureConfirmation,
   type FixtureProbe,
@@ -1105,12 +1106,22 @@ export async function processSport(
       const fixture = fixtureFor(gameRecord.id);
       if (!fixture || fixture.status !== "confirmed") {
         fixtureUnconfirmed += 1;
+        // ONE refusal, THREE different facts (2026-11-28). Every branch used to
+        // store "Fixture unconfirmed on official ESPN scoreboard schedule",
+        // which asserts that ESPN was consulted and does not list the game.
+        // That was false for the most common branch by far: a contest ESPN DOES
+        // list whose kickoff has already passed (`event_already_started`). Read
+        // live on 2026-11-28 20:51Z, 34 college football rows carried that
+        // sentence while ESPN showed all 34 as In Progress or Final. A failed
+        // fetch had the same problem one layer down: an ESPN outage minted
+        // hundreds of rows claiming ESPN had checked and disagreed.
+        const refusal = fixtureRefusalCopy(fixtureBatch.status, fixture);
         gateDecisionsToPersist.push({
           gameId: gameRecord.id,
           pickId: null,
           status: "GATED",
-          reasonCode: "UNCONFIRMED_FIXTURE",
-          reason: "Fixture unconfirmed on official ESPN scoreboard schedule",
+          reasonCode: refusal.reasonCode,
+          reason: refusal.reason,
           modelVersion: CANONICAL_MODEL_VERSION,
           isBootstrap,
           evaluatedAt: fetchedAt,

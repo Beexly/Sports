@@ -202,7 +202,7 @@ class GSEIntelligenceMCPServer:
         include_v68_slpo_exchange_extensions: bool = False,
         include_v69_sportrxiv17_extensions: bool = False,
         include_v70_mcp_gateway_extensions: bool = False,
-        include_v70_alignment_extensions: bool = True,
+        include_v70_alignment_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {

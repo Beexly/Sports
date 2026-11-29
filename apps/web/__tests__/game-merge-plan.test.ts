@@ -128,6 +128,51 @@ describe("groupDuplicateGames", () => {
     expect(groups).toHaveLength(0);
   });
 
+  it("groups a spelled-out club with its abbreviation (LAFC ↔ Los Angeles FC)", () => {
+    // Production 2026-11-28: an Odds API row for "Los Angeles FC" was created
+    // beside ESPN's "LAFC" row for the same 01:30Z fixture, so the dry-run
+    // planner saw no duplicate at all and the board listed the game twice.
+    const espnRow = game({
+      id: "game-mls-espn",
+      externalId: "espn:soccer_usa_mls:401933726",
+      sportId: "sport-mls",
+      sportKey: "soccer_usa_mls",
+      homeTeamName: "LAFC",
+      awayTeamName: "St. Louis CITY SC",
+      pickCount: 1,
+      oddsCount: 1689,
+    });
+    const oddsRow = game({
+      id: "game-mls-odds",
+      externalId: "4d8b4a0ea3df629a804f53bfd703b8aa",
+      sportId: "sport-mls",
+      sportKey: "soccer_usa_mls",
+      homeTeamName: "Los Angeles FC",
+      awayTeamName: "St. Louis CITY SC",
+      oddsCount: 9,
+    });
+    const groups = groupDuplicateGames([espnRow, oddsRow]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0]!.members.map((m) => m.id).sort()).toEqual(["game-mls-espn", "game-mls-odds"]);
+  });
+
+  it("never groups TBA placeholder slots into one contest", () => {
+    // 8 ESPN bowl slots at one nominal kickoff, all named "TBA @ TBA": without
+    // the placeholder guard the union-find tombstones seven real bowls into one.
+    const slots = Array.from({ length: 8 }, (_, i) =>
+      game({
+        id: `bowl-${i}`,
+        externalId: `espn:americanfootball_ncaaf:40193410${i}`,
+        sportId: "sport-ncaaf",
+        sportKey: "americanfootball_ncaaf",
+        homeTeamName: "TBA",
+        awayTeamName: "TBA",
+        commenceTime: new Date("2026-12-05T05:00:00.000Z"),
+      }),
+    );
+    expect(groupDuplicateGames(slots)).toHaveLength(0);
+  });
+
   it("does not group a same-team-pair game outside the sport window (baseball: 2h)", () => {
     const farAway = game({
       id: "game-far",

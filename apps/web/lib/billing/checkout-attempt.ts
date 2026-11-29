@@ -113,6 +113,7 @@ export interface CheckoutAttemptDb {
         userId_activeClientIntentId: { userId: string; activeClientIntentId: string };
       };
     }): Promise<unknown>;
+    findFirst?(args: Record<string, unknown>): Promise<unknown>;
     updateMany(args: {
       where: Record<string, unknown>;
       data: Record<string, unknown>;
@@ -303,7 +304,9 @@ export function stripeIdempotencyKeyForAttempt(userId: string, attemptId: string
 }
 
 export interface GetOrCreateCheckoutAttemptInput {
-  userId: string;
+  userId: string | null;
+  /** Durable subject identifier when userId is null (e.g. guest/package email). */
+  subjectUserId?: string;
   clientIntentId: string | null;
   /** Immutable subject snapshot (retention: survives user deletion). */
   subjectEmail: string | null;
@@ -390,6 +393,7 @@ export async function getOrCreateCheckoutAttempt(
 ): Promise<GetOrCreateCheckoutAttemptResult> {
   const now = input.now ?? new Date();
   const quantity = input.quantity ?? 1;
+  const subjectUserId = input.subjectUserId ?? input.userId ?? "anonymous";
 
   const buildCreateData = (): Record<string, unknown> => {
     const id = mintCheckoutAttemptId();
@@ -398,7 +402,7 @@ export async function getOrCreateCheckoutAttempt(
       originalClientIntentId: input.clientIntentId,
       activeClientIntentId: input.clientIntentId,
       userId: input.userId,
-      subjectUserId: input.userId,
+      subjectUserId,
       subjectEmail: input.subjectEmail,
       customerId: input.customerId,
       tier: input.tier,
@@ -409,22 +413,27 @@ export async function getOrCreateCheckoutAttempt(
       requestFingerprint: input.requestFingerprint,
       fingerprintVersion: REQUEST_FINGERPRINT_VERSION,
       status: "CREATED",
-      stripeIdempotencyKey: stripeIdempotencyKeyForAttempt(input.userId, id),
+      stripeIdempotencyKey: stripeIdempotencyKeyForAttempt(subjectUserId, id),
       expiresAt: new Date(now.getTime() + CHECKOUT_ATTEMPT_TTL_MS),
     };
   };
 
-  // Token-less request: each one is its own intent; no constraint to race on.
-  if (!input.clientIntentId) {
-    const data = buildCreateData();
-    const created = await dbc.checkoutAttempt.create({ data });
-    return { attempt: assertDurablyCreated(created, data), reused: false };
-  }
-
-  if (!isValidClientIntentId(input.clientIntentId)) {
+  if (input.clientIntentId && !isValidClientIntentId(input.clientIntentId)) {
     throw new CheckoutAttemptIdError(
       "clientIntentId must be a UUID (as minted by crypto.randomUUID).",
     );
+  }
+
+  // Token-less request (or anonymous store without findFirst support): each one
+  // is its own intent. When userId is null WITH clientIntentId and findFirst is
+  // available, dedup/conflict-check via (subjectUserId, activeClientIntentId).
+  if (!input.clientIntentId || (!input.userId && !dbc.checkoutAttempt.findFirst)) {
+    const data = {
+      ...buildCreateData(),
+      activeClientIntentId: null,
+    };
+    const created = await dbc.checkoutAttempt.create({ data });
+    return { attempt: assertDurablyCreated(created, data), reused: false };
   }
 
   // Bounded convergence loop: each iteration either creates the row, returns
@@ -437,24 +446,39 @@ export async function getOrCreateCheckoutAttempt(
     const data = buildCreateData();
     let created: unknown;
     let createdOk = false;
-    try {
-      created = await dbc.checkoutAttempt.create({ data });
-      createdOk = true;
-    } catch (err) {
-      if (!isUniqueConstraintViolation(err)) throw err;
+    let existingBeforeAnonymousInsert: unknown = null;
+    if (!input.userId && dbc.checkoutAttempt.findFirst) {
+      existingBeforeAnonymousInsert = await dbc.checkoutAttempt.findFirst({
+        where: {
+          subjectUserId,
+          activeClientIntentId: input.clientIntentId,
+        },
+      });
+    }
+    if (!existingBeforeAnonymousInsert) {
+      try {
+        created = await dbc.checkoutAttempt.create({ data });
+        createdOk = true;
+      } catch (err) {
+        if (!isUniqueConstraintViolation(err)) throw err;
+      }
     }
     if (createdOk) {
       return { attempt: assertDurablyCreated(created, data), reused: false };
     }
 
-    const existingRaw = await dbc.checkoutAttempt.findUnique({
-      where: {
-        userId_activeClientIntentId: {
-          userId: input.userId,
-          activeClientIntentId: input.clientIntentId,
-        },
-      },
-    });
+    const existingRaw =
+      existingBeforeAnonymousInsert ??
+      (input.userId
+        ? await dbc.checkoutAttempt.findUnique({
+            where: {
+              userId_activeClientIntentId: {
+                userId: input.userId,
+                activeClientIntentId: input.clientIntentId,
+              },
+            },
+          })
+        : null);
     if (!existingRaw) {
       // The competing row vanished between our create and fetch (e.g. it was
       // released by another expired-retry) — try to create again.

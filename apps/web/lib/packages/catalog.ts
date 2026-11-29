@@ -51,6 +51,15 @@ export interface PickPackageOffering {
   stripeProductId: string;
   stripePriceId: string;
   stripeLookupKey: string;
+  /**
+   * Games the pack covers, as the price card prints it ("11 games"). It must
+   * agree with the slate copy on the SAME card, which has always read
+   * "Sunday Nov 29 Main (10 Games) + MNF CAR @ TB" = 11. Every Week 12 Sunday
+   * pack shipped 13 here until 2026-11-28, a count three weeks of slate edits
+   * never updated; /fantasy/dfs printed "13 games" directly under a highlight
+   * saying 10 + MNF. Pinned by __tests__/pack-games-count-schedule.test.ts
+   * against WEEK12_SUNDAY_ONLY_GAMES, so the next count cannot drift silently.
+   */
   gamesCount: number;
   highlights: string[];
   badge?: string;
