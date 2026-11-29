@@ -1,0 +1,33 @@
+t.id,t.slug,t.abbr,t.nfl,t.name,t.city,t.full,t.conference,t.division,gp,w,l,ties,realPct,realSeed,realDiv,realConf,dW,dSd,dL,dPct,dSeed,dDiv,dConf,luckW,netEpp,status,robbedGames,luckyGames
+7,broncos,DEN,DEN,Broncos,Denver,Denver Broncos,AFC,AFC West,10,8,2,0,0.8,2,2,3,5,1.1,5,0.5,,2,8,3,-0.003,borrowed,[],"[{""slug"":""2026-11-01-kc-at-den"",""week"":8,""opp"":""Chiefs"",""score"":""28-24""},{""slug"":""2026-11-08-den-at-car"",""week"":9,""opp"":""Panthers"",""score"":""26-21""}]"
+2,bills,BUF,BUF,Bills,Buffalo,Buffalo Bills,AFC,AFC East,10,9,1,0,0.9,1,1,1,7.4,1,2.6,0.74,4,1,4,1.6,0.146,in,[],[]
+5,browns,CLE,CLE,Browns,Cleveland,Cleveland Browns,AFC,AFC North,10,6,4,0,0.6,6,3,7,5.1,1.1,4.9,0.51,7,3,7,0.9,-0.017,in,[],[]
+23,steelers,PIT,PIT,Steelers,Pittsburgh,Pittsburgh Steelers,AFC,AFC North,10,6,4,0,0.6,7,2,6,5.4,1,4.6,0.54,6,2,6,0.6,-0.002,in,[],"[{""slug"":""2026-09-27-cin-at-pit"",""week"":3,""opp"":""Bengals"",""score"":""30-27""}]"
+13,raiders,LV,LV,Raiders,Las Vegas,Las Vegas Raiders,AFC,AFC West,11,4,7,0,0.364,10,3,10,3.7,1.1,7.3,0.336,,3,12,0.3,-0.118,out,[],[]
+17,patriots,NE,NE,Patriots,New England,New England Patriots,AFC,AFC East,10,5,5,0,0.5,8,2,8,4.8,0.9,5.2,0.48,,2,10,0.2,-0.053,out,[],[]
+11,colts,IND,IND,Colts,Indianapolis,Indianapolis Colts,AFC,AFC South,11,3,8,0,0.273,13,3,13,3.1,1,7.9,0.282,,3,13,-0.1,-0.156,out,[],"[{""slug"":""2026-11-15-mia-at-ind"",""week"":10,""opp"":""Dolphins"",""score"":""24-22""}]"
+12,chiefs,KC,KC,Chiefs,Kansas City,Kansas City Chiefs,AFC,AFC West,10,8,2,0,0.8,5,1,2,8.2,0.7,1.8,0.82,1,1,1,-0.2,0.197,in,"[{""slug"":""2026-11-01-kc-at-den"",""week"":8,""opp"":""Broncos"",""score"":""24-28""}]",[]
+4,bengals,CIN,CIN,Bengals,Cincinnati,Cincinnati Bengals,AFC,AFC North,9,7,2,0,0.778,3,1,4,7.3,0.9,1.7,0.811,2,1,2,-0.3,0.151,in,"[{""slug"":""2026-09-27-cin-at-pit"",""week"":3,""opp"":""Steelers"",""score"":""27-30""}]",[]
+24,chargers,LAC,LAC,Chargers,Los Angeles,Los Angeles Chargers,AFC,AFC West,10,1,9,0,0.1,14,4,16,1.4,0.9,8.6,0.14,,4,16,-0.4,-0.173,out,[],[]
+30,jaguars,JAX,JAX,Jaguars,Jacksonville,Jacksonville Jaguars,AFC,AFC South,10,7,3,0,0.7,4,1,5,7.5,0.8,2.5,0.75,3,1,3,-0.5,0.198,in,[],[]
+10,titans,TEN,TEN,Titans,Tennessee,Tennessee Titans,AFC,AFC South,10,1,9,0,0.1,16,4,14,1.5,0.9,8.5,0.15,,4,15,-0.5,-0.167,out,[],[]
+33,ravens,BAL,BAL,Ravens,Baltimore,Baltimore Ravens,AFC,AFC North,11,4,7,0,0.364,11,4,11,5.4,1.1,5.6,0.491,,4,9,-1.4,-0.003,out,[],"[{""slug"":""2026-09-27-bal-at-dal"",""week"":3,""opp"":""Cowboys"",""score"":""34-31""}]"
+15,dolphins,MIA,MIA,Dolphins,Miami,Miami Dolphins,AFC,AFC East,10,1,9,0,0.1,15,4,15,2.4,1,7.6,0.24,,4,14,-1.4,-0.129,out,"[{""slug"":""2026-11-15-mia-at-ind"",""week"":10,""opp"":""Colts"",""score"":""22-24""}]",[]
+34,texans,HOU,HOU,Texans,Houston,Houston Texans,AFC,AFC South,10,4,6,0,0.4,9,2,9,5.7,1.1,4.3,0.57,5,2,5,-1.7,0.062,lockedOut,[],[]
+20,jets,NYJ,NYJ,Jets,New York,New York Jets,AFC,AFC East,11,3,8,0,0.273,12,3,12,5.1,1,5.9,0.464,,3,11,-2.1,-0.045,out,"[{""slug"":""2026-09-20-gb-at-nyj"",""week"":2,""opp"":""Packers"",""score"":""17-20""}]",[]
+16,vikings,MIN,MIN,Vikings,Minnesota,Minnesota Vikings,NFC,NFC North,9,7,2,0,0.778,6,3,4,5.6,1.1,3.4,0.622,,3,7,1.4,0.031,borrowed,[],[]
+8,lions,DET,DET,Lions,Detroit,Detroit Lions,NFC,NFC North,10,8,2,0,0.8,2,1,2,6.7,1.1,3.3,0.67,6,2,4,1.3,0.091,in,[],[]
+21,eagles,PHI,PHI,Eagles,Philadelphia,Philadelphia Eagles,NFC,NFC East,10,3,7,0,0.3,15,4,15,2.1,0.9,7.9,0.21,,4,16,0.9,-0.155,out,[],[]
+9,packers,GB,GB,Packers,Green Bay,Green Bay Packers,NFC,NFC North,10,6,4,0,0.6,7,4,8,5.4,0.9,4.6,0.54,,4,8,0.6,0.048,borrowed,[],"[{""slug"":""2026-09-20-gb-at-nyj"",""week"":2,""opp"":""Jets"",""score"":""20-17""}]"
+28,commanders,WSH,WAS,Commanders,Washington,Washington Commanders,NFC,NFC East,9,3,5,1,0.389,11,3,11,2.9,1.1,6.1,0.322,,3,12,0.6,-0.059,out,[],[]
+3,bears,CHI,CHI,Bears,Chicago,Chicago Bears,NFC,NFC North,10,8,2,0,0.8,5,2,3,7.5,0.9,2.5,0.75,2,1,3,0.5,0.077,in,[],[]
+22,cardinals,ARI,ARI,Cardinals,Arizona,Arizona Cardinals,NFC,NFC West,11,3,8,0,0.273,16,4,16,2.5,0.6,8.5,0.227,,4,15,0.5,-0.18,out,[],[]
+1,falcons,ATL,ATL,Falcons,Atlanta,Atlanta Falcons,NFC,NFC South,10,3,7,0,0.3,13,4,14,2.8,0.7,7.2,0.28,,4,14,0.2,-0.118,out,[],[]
+29,panthers,CAR,CAR,Panthers,Carolina,Carolina Panthers,NFC,NFC South,10,5,5,0,0.5,4,1,9,5,0.9,5,0.5,4,1,9,0,0.006,in,"[{""slug"":""2026-11-08-den-at-car"",""week"":9,""opp"":""Broncos"",""score"":""21-26""}]",[]
+19,giants,NYG,NYG,Giants,New York,New York Giants,NFC,NFC East,10,6,3,1,0.65,3,1,5,6.5,1.2,3.5,0.65,3,1,5,0,0.011,in,[],[]
+25,49ers,SF,SF,49ers,San Francisco,San Francisco 49ers,NFC,NFC West,9,8,1,0,0.889,1,1,1,8.1,0.7,0.9,0.9,1,1,1,-0.1,0.213,in,[],[]
+18,saints,NO,NO,Saints,New Orleans,New Orleans Saints,NFC,NFC South,10,3,7,0,0.3,14,3,13,3.2,1.2,6.8,0.32,,3,13,-0.2,-0.076,out,[],[]
+6,cowboys,DAL,DAL,Cowboys,Dallas,Dallas Cowboys,NFC,NFC East,11,5,6,0,0.455,10,2,10,5.2,0.9,5.8,0.473,,2,10,-0.2,0.005,out,"[{""slug"":""2026-09-27-bal-at-dal"",""week"":3,""opp"":""Ravens"",""score"":""31-34""}]",[]
+26,seahawks,SEA,SEA,Seahawks,Seattle,Seattle Seahawks,NFC,NFC West,10,6,4,0,0.6,8,3,7,6.4,0.9,3.6,0.64,7,3,6,-0.4,0.087,lockedOut,[],[]
+27,buccaneers,TB,TB,Buccaneers,Tampa Bay,Tampa Bay Buccaneers,NFC,NFC South,10,3,7,0,0.3,12,2,12,4.6,1.1,5.4,0.46,,2,11,-1.6,0.006,out,[],[]
+14,rams,LAR,LA,Rams,Los Angeles,Los Angeles Rams,NFC,NFC West,10,6,4,0,0.6,9,2,6,7.7,0.9,2.3,0.77,5,2,2,-1.7,0.21,lockedOut,[],[]

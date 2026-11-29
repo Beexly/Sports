@@ -21,6 +21,12 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Any, Literal
 
+try:
+    from intelligence.calibration.walkforward_signal_weights_v2 import learned_lr_for_signal
+except Exception:  # fallback if standalone
+    def learned_lr_for_signal(metric: str, magnitude: float = 1.0) -> tuple[float, str]:
+        return 1.0, "walkforward_cv_v2:unavailable_neutral"
+
 DOMAINS = (
     "on_field",          # EPA, trench, coverage, pace
     "biophysical",       # injuries, rest, travel
@@ -125,21 +131,23 @@ def signals_from_weather(path: str | Path, hypotheses: dict[str, str]) -> list[S
         # 20+ air-yard throws (doctrine + MNF 640 artifacts). Wind >= 24 km/h
         # suppresses the deep game (standard ballistics; documented assumption).
         if rho is not None and rho >= 1.185 and (wind or 0) < 24:
+            lr_rho, wnote_rho = learned_lr_for_signal("air_density_kg_m3")
             out.append(Signal(
                 domain="environmental", metric="air_density_kg_m3",
-                subject=venue["venue"], direction="supports", hypothesis=hyp,
-                likelihood_ratio=1.10, verification="MEASURED", value=rho,
+                subject=venue["venue"], direction="supports" if lr_rho > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_rho, verification="MEASURED", value=rho,
                 source=str(path),
-                note="rho>=1.185 calm: +2.7yds carry on deep throws (doctrine/MNF-640); LR is the documented modeling choice for total expansion",
+                note=f"rho>=1.185 calm ({wnote_rho})",
                 observed_at=data.get("generated_utc", ""),
             ))
         elif wind is not None and wind >= 24:
+            lr_w, wnote_w = learned_lr_for_signal("wind_kmh", magnitude=max(0.5, (float(wind) - 19.0) / 8.0))
             out.append(Signal(
                 domain="environmental", metric="wind_kmh",
-                subject=venue["venue"], direction="contradicts", hypothesis=hyp,
-                likelihood_ratio=1.08, verification="MEASURED", value=wind,
+                subject=venue["venue"], direction="contradicts" if lr_w > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_w, verification="MEASURED", value=wind,
                 source=str(path),
-                note="wind>=24km/h suppresses deep passing; LR documented modeling choice",
+                note=f"wind>=24km/h suppresses deep passing ({wnote_w})",
                 observed_at=data.get("generated_utc", ""),
             ))
     return out
@@ -201,13 +209,14 @@ def signals_from_injuries(path: str | Path, hypotheses: dict[str, str]) -> list[
         dline = [r for r in t.get("injuries", []) if (r.get("position") or "") in ("DT", "DE", "NT")]
         out_dline = [r for r in dline if (r.get("status") or "").upper() == "OUT"]
         if out_dline:
+            lr_dl, wnote_dl = learned_lr_for_signal("dline_starters_out", magnitude=len(out_dline))
             out.append(Signal(
                 domain="biophysical", metric="dline_starters_out",
-                subject=team_name, direction="supports", hypothesis=hyp,
-                likelihood_ratio=1.06, verification="MEASURED",
+                subject=team_name, direction="supports" if lr_dl > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_dl, verification="MEASURED",
                 value=[r.get("athlete") for r in out_dline],
                 source=str(path).replace("\\", "/"),
-                note="interior DL OUT: -0.18 EPA/dropback documented on the 10/13 card; LR is the documented modeling choice",
+                note=f"interior DL OUT ({wnote_dl})",
                 observed_at=data.get("pulled_at", ""),
             ))
     return out
@@ -288,31 +297,34 @@ def signals_from_ngs_2026(path: str | Path, hypotheses: dict[str, str]) -> list[
         box_pct = s.get("percentAttemptsGteEightDefenders")
         if ryoe is not None and isinstance(ryoe, (int, float)):
             if ryoe > 15.0:
+                lr_rp, wn_rp = learned_lr_for_signal("ngs_ryoe_positive", magnitude=min(1.5, float(ryoe) / 25.0))
                 out.append(Signal(
                     domain="on_field", metric="ngs_ryoe_positive",
-                    subject=f"{pname} ({team})", direction="supports", hypothesis=hyp,
-                    likelihood_ratio=1.12, verification="MEASURED", value=round(ryoe, 1),
+                    subject=f"{pname} ({team})", direction="supports" if lr_rp > 1.0 else "neutral", hypothesis=hyp,
+                    likelihood_ratio=lr_rp, verification="MEASURED", value=round(ryoe, 1),
                     source=str(path),
-                    note=f"2026 NGS RYOE +{ryoe:.1f} yds over expectation indicates elite ground efficiency",
+                    note=f"2026 NGS RYOE +{ryoe:.1f} ({wn_rp})",
                     observed_at=str(data.get("season", 2026)),
                 ))
             elif ryoe < -20.0:
+                lr_rn, wn_rn = learned_lr_for_signal("ngs_ryoe_negative", magnitude=min(1.5, abs(float(ryoe)) / 25.0))
                 out.append(Signal(
                     domain="on_field", metric="ngs_ryoe_negative",
-                    subject=f"{pname} ({team})", direction="contradicts", hypothesis=hyp,
-                    likelihood_ratio=1.08, verification="MEASURED", value=round(ryoe, 1),
+                    subject=f"{pname} ({team})", direction="contradicts" if lr_rn > 1.0 else "neutral", hypothesis=hyp,
+                    likelihood_ratio=lr_rn, verification="MEASURED", value=round(ryoe, 1),
                     source=str(path),
-                    note=f"2026 NGS RYOE {ryoe:.1f} yds under expectation indicates rushing trench friction",
+                    note=f"2026 NGS RYOE {ryoe:.1f} ({wn_rn})",
                     observed_at=str(data.get("season", 2026)),
                 ))
 
         if box_pct is not None and isinstance(box_pct, (int, float)) and box_pct > 25.0:
+            lr_bx, wn_bx = learned_lr_for_signal("ngs_stacked_box_pct")
             out.append(Signal(
                 domain="on_field", metric="ngs_stacked_box_pct",
-                subject=f"{pname} ({team})", direction="supports", hypothesis=hyp,
-                likelihood_ratio=1.07, verification="MEASURED", value=round(box_pct, 1),
+                subject=f"{pname} ({team})", direction="supports" if lr_bx > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_bx, verification="MEASURED", value=round(box_pct, 1),
                 source=str(path),
-                note=f"Facing 8+ defenders on {box_pct:.1f}% of attempts forces passing volume/play-action",
+                note=f"8+ box {box_pct:.1f}% ({wn_bx})",
                 observed_at=str(data.get("season", 2026)),
             ))
 
@@ -320,12 +332,13 @@ def signals_from_ngs_2026(path: str | Path, hypotheses: dict[str, str]) -> list[
         ttt = s.get("avgTimeToThrow") or s.get("timeToThrow")
         if ttt is not None and isinstance(ttt, (int, float)):
             if ttt > 2.85:
+                lr_ttt, wn_ttt = learned_lr_for_signal("ngs_time_to_throw_high")
                 out.append(Signal(
                     domain="on_field", metric="ngs_time_to_throw_high",
-                    subject=f"{pname} ({team})", direction="supports", hypothesis=hyp,
-                    likelihood_ratio=1.09, verification="MEASURED", value=round(ttt, 2),
+                    subject=f"{pname} ({team})", direction="supports" if lr_ttt > 1.0 else "neutral", hypothesis=hyp,
+                    likelihood_ratio=lr_ttt, verification="MEASURED", value=round(ttt, 2),
                     source=str(path),
-                    note=f"Avg time to throw {ttt:.2f}s indicates extended pocket / deep route development",
+                    note=f"Avg time to throw {ttt:.2f}s ({wn_ttt})",
                     observed_at=str(data.get("season", 2026)),
                 ))
 
@@ -333,12 +346,13 @@ def signals_from_ngs_2026(path: str | Path, hypotheses: dict[str, str]) -> list[
         sep = s.get("avgSeparation")
         if sep is not None and isinstance(sep, (int, float)):
             if sep > 3.2:
+                lr_sep, wn_sep = learned_lr_for_signal("ngs_separation_elite")
                 out.append(Signal(
                     domain="on_field", metric="ngs_separation_elite",
-                    subject=f"{pname} ({team})", direction="supports", hypothesis=hyp,
-                    likelihood_ratio=1.14, verification="MEASURED", value=round(sep, 2),
+                    subject=f"{pname} ({team})", direction="supports" if lr_sep > 1.0 else "neutral", hypothesis=hyp,
+                    likelihood_ratio=lr_sep, verification="MEASURED", value=round(sep, 2),
                     source=str(path),
-                    note=f"Elite target separation {sep:.2f} yards against coverage",
+                    note=f"Target separation {sep:.2f} yd ({wn_sep})",
                     observed_at=str(data.get("season", 2026)),
                 ))
 
@@ -397,12 +411,13 @@ def signals_from_action_network(path: str | Path, hypotheses: dict[str, str]) ->
         if len(spreads) >= 2:
             spread_range = max(spreads) - min(spreads)
             if spread_range >= 1.0:
+                lr_disp, wn_disp = learned_lr_for_signal("book_spread_dispersion")
                 out.append(Signal(
                     domain="market", metric="book_spread_dispersion",
-                    subject=matchup, direction="supports", hypothesis=hyp,
-                    likelihood_ratio=1.10, verification="MEASURED", value=spread_range,
+                    subject=matchup, direction="supports" if lr_disp > 1.0 else "neutral", hypothesis=hyp,
+                    likelihood_ratio=lr_disp, verification="MEASURED", value=spread_range,
                     source=source_str,
-                    note=f"Multi-book spread dispersion is {spread_range:.1f} pts across {len(spreads)} books; pricing disagreement creates CLV entry",
+                    note=f"Multi-book spread dispersion {spread_range:.1f} pts across {len(spreads)} books ({wn_disp})",
                     observed_at=str(g.get("start_time", "")),
                 ))
 
@@ -426,12 +441,13 @@ def signals_from_action_network(path: str | Path, hypotheses: dict[str, str]) ->
             if c_ml is not None and dk_ml is not None:
                 ml_diff = abs(c_ml - dk_ml)
                 if ml_diff >= 15:
+                    lr_sh, wn_sh = learned_lr_for_signal("sharp_retail_shade")
                     out.append(Signal(
                         domain="market", metric="sharp_retail_shade",
-                        subject=matchup, direction="supports", hypothesis=hyp,
-                        likelihood_ratio=1.12, verification="MEASURED", value=ml_diff,
+                        subject=matchup, direction="supports" if lr_sh > 1.0 else "neutral", hypothesis=hyp,
+                        likelihood_ratio=lr_sh, verification="MEASURED", value=ml_diff,
                         source=str(path),
-                        note=f"Caesars ({c_ml}) vs DraftKings ({dk_ml}) moneyline shade difference is {ml_diff} cents",
+                        note=f"Caesars ({c_ml}) vs DraftKings ({dk_ml}) ML shade {ml_diff}c ({wn_sh})",
                         observed_at=str(g.get("start_time", "")),
                     ))
 
@@ -475,21 +491,23 @@ def signals_from_firecrawl_injuries(path: str | Path, hypotheses: dict[str, str]
         dnp_count = sum(1 for d in p_days if (d.get("status") or "").upper() in ("DIDNOT", "DNP"))
 
         if dnp_count >= 2:
+            lr_dnp, wn_dnp = learned_lr_for_signal("consecutive_dnp_days", magnitude=min(1.5, dnp_count / 2.0))
             out.append(Signal(
                 domain="biophysical", metric="consecutive_dnp_days",
-                subject=f"{pname} ({pos}, {team})", direction="contradicts", hypothesis=hyp,
-                likelihood_ratio=1.16, verification="MEASURED", value=dnp_count,
+                subject=f"{pname} ({pos}, {team})", direction="contradicts" if lr_dnp > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_dnp, verification="MEASURED", value=dnp_count,
                 source=str(path).replace("\\", "/"),
-                note=f"Official NFL practice report: {dnp_count} DNP days recorded ({', '.join(r.get('practice_injuries') or ['injury'])})",
+                note=f"Official practice report: {dnp_count} DNP days ({wn_dnp})",
                 observed_at=str(r.get("report_date", "")),
             ))
         elif p_status == "FULL":
+            lr_full, wn_full = learned_lr_for_signal("full_practice_return")
             out.append(Signal(
                 domain="biophysical", metric="full_practice_return",
-                subject=f"{pname} ({pos}, {team})", direction="supports", hypothesis=hyp,
-                likelihood_ratio=1.08, verification="MEASURED", value="FULL",
+                subject=f"{pname} ({pos}, {team})", direction="supports" if lr_full > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_full, verification="MEASURED", value="FULL",
                 source=str(path).replace("\\", "/"),
-                note="Official NFL practice report: returned to FULL participation",
+                note=f"Official practice report: FULL participation ({wn_full})",
                 observed_at=str(r.get("report_date", "")),
             ))
 
@@ -512,14 +530,18 @@ def signals_from_cognitive_digest(path: str | Path, hypotheses: dict[str, str]) 
             if not hyp:
                 continue
             val = s.get("sentiment_label") or s.get("direction") or s.get("flag") or ""
-            lr = 1.06 if stype == "presser_sentiment" else 1.08
-            direction: Direction = "supports" if str(val).lower() in ("positive", "aggressive", "bullish", "up") else "contradicts"
+            lr, wnote_cog = learned_lr_for_signal(stype)
+            direction: Direction = (
+                "neutral"
+                if lr == 1.0
+                else ("supports" if str(val).lower() in ("positive", "aggressive", "bullish", "up") else "contradicts")
+            )
             out.append(Signal(
                 domain="cognitive", metric=stype,
                 subject=f"{team} coaching staff", direction=direction, hypothesis=hyp,
                 likelihood_ratio=lr, verification="REPORTED", value=val,
                 source=str(path).replace("\\", "/"),
-                note=f"Cognitive ingest: {s.get('evidence_excerpt', '')[:120]}",
+                note=f"Cognitive ingest ({wnote_cog}): {s.get('evidence_excerpt', '')[:100]}",
                 observed_at=s.get("published_utc", ""),
             ))
 
@@ -540,23 +562,25 @@ def signals_from_scouting_kinematics(kinematics_list: list[Any], hypotheses: dic
 
         # High burst speed (> 20 mph ~= 9.77 yd/s)
         if peak_s >= 9.5:
+            lr_pk, wn_pk = learned_lr_for_signal("scouting_peak_burst_speed")
             out.append(Signal(
                 domain="biophysical", metric="scouting_peak_burst_speed",
                 subject=f"Prospect {nfl_id} ({getattr(k, 'drill_type', '')})",
-                direction="supports", hypothesis=hyp,
-                likelihood_ratio=1.12, verification="MEASURED", value=round(peak_s, 2),
+                direction="supports" if lr_pk > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_pk, verification="MEASURED", value=round(peak_s, 2),
                 source="combine_tracking.csv",
-                note=f"10Hz tracking confirmed peak speed {peak_s:.2f} yd/s",
+                note=f"10Hz tracking peak speed {peak_s:.2f} yd/s ({wn_pk})",
             ))
         # Efficient change of direction (low COD cost in 3-cone/shuttle)
         if cod > 0 and cod < 45.0:
+            lr_cod, wn_cod = learned_lr_for_signal("scouting_cod_efficiency")
             out.append(Signal(
                 domain="on_field", metric="scouting_cod_efficiency",
                 subject=f"Prospect {nfl_id} ({getattr(k, 'drill_type', '')})",
-                direction="supports", hypothesis=hyp,
-                likelihood_ratio=1.10, verification="MEASURED", value=round(cod, 1),
+                direction="supports" if lr_cod > 1.0 else "neutral", hypothesis=hyp,
+                likelihood_ratio=lr_cod, verification="MEASURED", value=round(cod, 1),
                 source="combine_tracking.csv",
-                note=f"High-efficiency change of direction cost {cod:.1f} (elite short-area translation)",
+                note=f"COD cost {cod:.1f} ({wn_cod})",
             ))
 
     return out

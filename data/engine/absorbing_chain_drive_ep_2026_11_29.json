@@ -1,0 +1,540 @@
+{
+  "schema": "absorbing_chain_drive_ep_v1",
+  "generated_utc": "2026-11-29T08:29:38.253498+00:00",
+  "n_transient_states": 48,
+  "n_absorbing_states": 5,
+  "absorbing_states": [
+    "TD",
+    "FG",
+    "SAFETY",
+    "TURNOVER_OR_PUNT",
+    "END_HALF"
+  ],
+  "max_absorption_row_sum_error": 0.0,
+  "n_buckets_with_large_disagreement": 9,
+  "top_disagreements": [
+    {
+      "bucket": "D4_med_own_0_20",
+      "n_plays": 39,
+      "ep_chain": -0.5501,
+      "ep_regression": -2.0134,
+      "disagreement_chain_minus_reg": 1.4633,
+      "mean_steps_to_absorption": 1.179,
+      "td_absorption_prob": 0.0095,
+      "fg_absorption_prob": 0.0069,
+      "narrative": "D4_med_own_0_20: Markov chain yields -0.55 vs regression EP -2.01 (delta +1.46; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D4_long_own_0_20",
+      "n_plays": 110,
+      "ep_chain": -0.602,
+      "ep_regression": -2.0358,
+      "disagreement_chain_minus_reg": 1.4337,
+      "mean_steps_to_absorption": 1.103,
+      "td_absorption_prob": 0.0022,
+      "fg_absorption_prob": 0.0016,
+      "narrative": "D4_long_own_0_20: Markov chain yields -0.60 vs regression EP -2.04 (delta +1.43; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D3_short_own_0_20",
+      "n_plays": 38,
+      "ep_chain": 1.2563,
+      "ep_regression": -0.0983,
+      "disagreement_chain_minus_reg": 1.3546,
+      "mean_steps_to_absorption": 6.229,
+      "td_absorption_prob": 0.19,
+      "fg_absorption_prob": 0.111,
+      "narrative": "D3_short_own_0_20: Markov chain yields +1.26 vs regression EP -0.10 (delta +1.35; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D3_long_own_0_20",
+      "n_plays": 175,
+      "ep_chain": 0.0591,
+      "ep_regression": -1.0525,
+      "disagreement_chain_minus_reg": 1.1116,
+      "mean_steps_to_absorption": 3.514,
+      "td_absorption_prob": 0.0667,
+      "fg_absorption_prob": 0.0423,
+      "narrative": "D3_long_own_0_20: Markov chain yields +0.06 vs regression EP -1.05 (delta +1.11; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D2_med_own_0_20",
+      "n_plays": 106,
+      "ep_chain": 1.1493,
+      "ep_regression": 0.0682,
+      "disagreement_chain_minus_reg": 1.0811,
+      "mean_steps_to_absorption": 6.697,
+      "td_absorption_prob": 0.1736,
+      "fg_absorption_prob": 0.1119,
+      "narrative": "D2_med_own_0_20: Markov chain yields +1.15 vs regression EP +0.07 (delta +1.08; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D3_med_own_0_20",
+      "n_plays": 68,
+      "ep_chain": 0.4874,
+      "ep_regression": -0.5775,
+      "disagreement_chain_minus_reg": 1.0649,
+      "mean_steps_to_absorption": 4.909,
+      "td_absorption_prob": 0.108,
+      "fg_absorption_prob": 0.0753,
+      "narrative": "D3_med_own_0_20: Markov chain yields +0.49 vs regression EP -0.58 (delta +1.06; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D2_long_own_0_20",
+      "n_plays": 297,
+      "ep_chain": 0.6082,
+      "ep_regression": -0.3496,
+      "disagreement_chain_minus_reg": 0.9578,
+      "mean_steps_to_absorption": 5.472,
+      "td_absorption_prob": 0.1198,
+      "fg_absorption_prob": 0.0781,
+      "narrative": "D2_long_own_0_20: Markov chain yields +0.61 vs regression EP -0.35 (delta +0.96; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    },
+    {
+      "bucket": "D1_long_own_0_20",
+      "n_plays": 744,
+      "ep_chain": 1.2052,
+      "ep_regression": 0.3575,
+      "disagreement_chain_minus_reg": 0.8478,
+      "mean_steps_to_absorption": 7.04,
+      "td_absorption_prob": 0.1764,
+      "fg_absorption_prob": 0.1182,
+      "narrative": "D1_long_own_0_20: Markov chain yields +1.21 vs regression EP +0.36 (delta +0.85; 2026 short/redzone efficiency or turnover recovery diverges from pooled EP curve)."
+    }
+  ],
+  "buckets": {
+    "D1_short_own_0_20": {
+      "n_plays": 0,
+      "ep_chain": 0.0,
+      "ep_regression": 0.0,
+      "disagreement_chain_minus_reg": 0.0,
+      "mean_steps_to_absorption": 1.0,
+      "td_absorption_prob": 0.0,
+      "fg_absorption_prob": 0.0
+    },
+    "D1_short_own_21_50": {
+      "n_plays": 0,
+      "ep_chain": 0.0,
+      "ep_regression": 0.0,
+      "disagreement_chain_minus_reg": 0.0,
+      "mean_steps_to_absorption": 1.0,
+      "td_absorption_prob": 0.0,
+      "fg_absorption_prob": 0.0
+    },
+    "D1_short_opp_49_21": {
+      "n_plays": 0,
+      "ep_chain": 0.0,
+      "ep_regression": 0.0,
+      "disagreement_chain_minus_reg": 0.0,
+      "mean_steps_to_absorption": 1.0,
+      "td_absorption_prob": 0.0,
+      "fg_absorption_prob": 0.0
+    },
+    "D1_short_redzone": {
+      "n_plays": 159,
+      "ep_chain": 5.8447,
+      "ep_regression": 6.2065,
+      "disagreement_chain_minus_reg": -0.3618,
+      "mean_steps_to_absorption": 2.827,
+      "td_absorption_prob": 0.8017,
+      "fg_absorption_prob": 0.1031
+    },
+    "D1_med_own_0_20": {
+      "n_plays": 3,
+      "ep_chain": 1.164,
+      "ep_regression": 0.7703,
+      "disagreement_chain_minus_reg": 0.3938,
+      "mean_steps_to_absorption": 7.789,
+      "td_absorption_prob": 0.1739,
+      "fg_absorption_prob": 0.1137
+    },
+    "D1_med_own_21_50": {
+      "n_plays": 20,
+      "ep_chain": 1.7895,
+      "ep_regression": 1.9463,
+      "disagreement_chain_minus_reg": -0.1567,
+      "mean_steps_to_absorption": 6.933,
+      "td_absorption_prob": 0.2336,
+      "fg_absorption_prob": 0.1649
+    },
+    "D1_med_opp_49_21": {
+      "n_plays": 14,
+      "ep_chain": 3.2992,
+      "ep_regression": 3.5275,
+      "disagreement_chain_minus_reg": -0.2283,
+      "mean_steps_to_absorption": 6.607,
+      "td_absorption_prob": 0.3879,
+      "fg_absorption_prob": 0.2562
+    },
+    "D1_med_redzone": {
+      "n_plays": 164,
+      "ep_chain": 5.2058,
+      "ep_regression": 5.619,
+      "disagreement_chain_minus_reg": -0.4133,
+      "mean_steps_to_absorption": 3.65,
+      "td_absorption_prob": 0.6755,
+      "fg_absorption_prob": 0.1866
+    },
+    "D1_long_own_0_20": {
+      "n_plays": 744,
+      "ep_chain": 1.2052,
+      "ep_regression": 0.3575,
+      "disagreement_chain_minus_reg": 0.8478,
+      "mean_steps_to_absorption": 7.04,
+      "td_absorption_prob": 0.1764,
+      "fg_absorption_prob": 0.1182
+    },
+    "D1_long_own_21_50": {
+      "n_plays": 2716,
+      "ep_chain": 1.8282,
+      "ep_regression": 1.6792,
+      "disagreement_chain_minus_reg": 0.1491,
+      "mean_steps_to_absorption": 6.961,
+      "td_absorption_prob": 0.2359,
+      "fg_absorption_prob": 0.1674
+    },
+    "D1_long_opp_49_21": {
+      "n_plays": 1868,
+      "ep_chain": 3.1938,
+      "ep_regression": 3.4027,
+      "disagreement_chain_minus_reg": -0.209,
+      "mean_steps_to_absorption": 5.89,
+      "td_absorption_prob": 0.3687,
+      "fg_absorption_prob": 0.2666
+    },
+    "D1_long_redzone": {
+      "n_plays": 601,
+      "ep_chain": 4.6607,
+      "ep_regression": 4.7996,
+      "disagreement_chain_minus_reg": -0.1389,
+      "mean_steps_to_absorption": 4.121,
+      "td_absorption_prob": 0.5637,
+      "fg_absorption_prob": 0.2677
+    },
+    "D2_short_own_0_20": {
+      "n_plays": 25,
+      "ep_chain": 1.4455,
+      "ep_regression": 0.617,
+      "disagreement_chain_minus_reg": 0.8285,
+      "mean_steps_to_absorption": 7.355,
+      "td_absorption_prob": 0.2018,
+      "fg_absorption_prob": 0.1357
+    },
+    "D2_short_own_21_50": {
+      "n_plays": 320,
+      "ep_chain": 1.8801,
+      "ep_regression": 1.8645,
+      "disagreement_chain_minus_reg": 0.0156,
+      "mean_steps_to_absorption": 7.12,
+      "td_absorption_prob": 0.2416,
+      "fg_absorption_prob": 0.1704
+    },
+    "D2_short_opp_49_21": {
+      "n_plays": 224,
+      "ep_chain": 3.1942,
+      "ep_regression": 3.525,
+      "disagreement_chain_minus_reg": -0.3308,
+      "mean_steps_to_absorption": 6.165,
+      "td_absorption_prob": 0.3728,
+      "fg_absorption_prob": 0.2589
+    },
+    "D2_short_redzone": {
+      "n_plays": 211,
+      "ep_chain": 5.3098,
+      "ep_regression": 5.5641,
+      "disagreement_chain_minus_reg": -0.2543,
+      "mean_steps_to_absorption": 3.179,
+      "td_absorption_prob": 0.6966,
+      "fg_absorption_prob": 0.1694
+    },
+    "D2_med_own_0_20": {
+      "n_plays": 106,
+      "ep_chain": 1.1493,
+      "ep_regression": 0.0682,
+      "disagreement_chain_minus_reg": 1.0811,
+      "mean_steps_to_absorption": 6.697,
+      "td_absorption_prob": 0.1736,
+      "fg_absorption_prob": 0.1119
+    },
+    "D2_med_own_21_50": {
+      "n_plays": 627,
+      "ep_chain": 1.5833,
+      "ep_regression": 1.4453,
+      "disagreement_chain_minus_reg": 0.138,
+      "mean_steps_to_absorption": 6.427,
+      "td_absorption_prob": 0.2143,
+      "fg_absorption_prob": 0.1481
+    },
+    "D2_med_opp_49_21": {
+      "n_plays": 463,
+      "ep_chain": 3.1325,
+      "ep_regression": 3.1393,
+      "disagreement_chain_minus_reg": -0.0068,
+      "mean_steps_to_absorption": 5.688,
+      "td_absorption_prob": 0.3574,
+      "fg_absorption_prob": 0.2733
+    },
+    "D2_med_redzone": {
+      "n_plays": 277,
+      "ep_chain": 4.7396,
+      "ep_regression": 4.8457,
+      "disagreement_chain_minus_reg": -0.1061,
+      "mean_steps_to_absorption": 3.338,
+      "td_absorption_prob": 0.5748,
+      "fg_absorption_prob": 0.2659
+    },
+    "D2_long_own_0_20": {
+      "n_plays": 297,
+      "ep_chain": 0.6082,
+      "ep_regression": -0.3496,
+      "disagreement_chain_minus_reg": 0.9578,
+      "mean_steps_to_absorption": 5.472,
+      "td_absorption_prob": 0.1198,
+      "fg_absorption_prob": 0.0781
+    },
+    "D2_long_own_21_50": {
+      "n_plays": 1095,
+      "ep_chain": 1.3366,
+      "ep_regression": 1.085,
+      "disagreement_chain_minus_reg": 0.2517,
+      "mean_steps_to_absorption": 5.559,
+      "td_absorption_prob": 0.1852,
+      "fg_absorption_prob": 0.1391
+    },
+    "D2_long_opp_49_21": {
+      "n_plays": 828,
+      "ep_chain": 2.7106,
+      "ep_regression": 2.7724,
+      "disagreement_chain_minus_reg": -0.0618,
+      "mean_steps_to_absorption": 4.774,
+      "td_absorption_prob": 0.2864,
+      "fg_absorption_prob": 0.3031
+    },
+    "D2_long_redzone": {
+      "n_plays": 287,
+      "ep_chain": 4.1178,
+      "ep_regression": 4.2303,
+      "disagreement_chain_minus_reg": -0.1125,
+      "mean_steps_to_absorption": 3.421,
+      "td_absorption_prob": 0.4502,
+      "fg_absorption_prob": 0.3528
+    },
+    "D3_short_own_0_20": {
+      "n_plays": 38,
+      "ep_chain": 1.2563,
+      "ep_regression": -0.0983,
+      "disagreement_chain_minus_reg": 1.3546,
+      "mean_steps_to_absorption": 6.229,
+      "td_absorption_prob": 0.19,
+      "fg_absorption_prob": 0.111
+    },
+    "D3_short_own_21_50": {
+      "n_plays": 329,
+      "ep_chain": 1.3649,
+      "ep_regression": 1.2726,
+      "disagreement_chain_minus_reg": 0.0923,
+      "mean_steps_to_absorption": 5.843,
+      "td_absorption_prob": 0.1906,
+      "fg_absorption_prob": 0.1357
+    },
+    "D3_short_opp_49_21": {
+      "n_plays": 273,
+      "ep_chain": 2.9331,
+      "ep_regression": 2.9265,
+      "disagreement_chain_minus_reg": 0.0067,
+      "mean_steps_to_absorption": 5.504,
+      "td_absorption_prob": 0.3302,
+      "fg_absorption_prob": 0.272
+    },
+    "D3_short_redzone": {
+      "n_plays": 206,
+      "ep_chain": 4.5696,
+      "ep_regression": 4.6958,
+      "disagreement_chain_minus_reg": -0.1262,
+      "mean_steps_to_absorption": 2.862,
+      "td_absorption_prob": 0.5621,
+      "fg_absorption_prob": 0.2359
+    },
+    "D3_med_own_0_20": {
+      "n_plays": 68,
+      "ep_chain": 0.4874,
+      "ep_regression": -0.5775,
+      "disagreement_chain_minus_reg": 1.0649,
+      "mean_steps_to_absorption": 4.909,
+      "td_absorption_prob": 0.108,
+      "fg_absorption_prob": 0.0753
+    },
+    "D3_med_own_21_50": {
+      "n_plays": 421,
+      "ep_chain": 0.9057,
+      "ep_regression": 0.6716,
+      "disagreement_chain_minus_reg": 0.2341,
+      "mean_steps_to_absorption": 4.547,
+      "td_absorption_prob": 0.1503,
+      "fg_absorption_prob": 0.0995
+    },
+    "D3_med_opp_49_21": {
+      "n_plays": 294,
+      "ep_chain": 2.5552,
+      "ep_regression": 2.5011,
+      "disagreement_chain_minus_reg": 0.0541,
+      "mean_steps_to_absorption": 4.255,
+      "td_absorption_prob": 0.2536,
+      "fg_absorption_prob": 0.3318
+    },
+    "D3_med_redzone": {
+      "n_plays": 184,
+      "ep_chain": 4.266,
+      "ep_regression": 3.9985,
+      "disagreement_chain_minus_reg": 0.2675,
+      "mean_steps_to_absorption": 2.659,
+      "td_absorption_prob": 0.4517,
+      "fg_absorption_prob": 0.3915
+    },
+    "D3_long_own_0_20": {
+      "n_plays": 175,
+      "ep_chain": 0.0591,
+      "ep_regression": -1.0525,
+      "disagreement_chain_minus_reg": 1.1116,
+      "mean_steps_to_absorption": 3.514,
+      "td_absorption_prob": 0.0667,
+      "fg_absorption_prob": 0.0423
+    },
+    "D3_long_own_21_50": {
+      "n_plays": 513,
+      "ep_chain": 0.5988,
+      "ep_regression": 0.2935,
+      "disagreement_chain_minus_reg": 0.3053,
+      "mean_steps_to_absorption": 3.644,
+      "td_absorption_prob": 0.1117,
+      "fg_absorption_prob": 0.093
+    },
+    "D3_long_opp_49_21": {
+      "n_plays": 392,
+      "ep_chain": 2.0663,
+      "ep_regression": 2.0038,
+      "disagreement_chain_minus_reg": 0.0625,
+      "mean_steps_to_absorption": 3.339,
+      "td_absorption_prob": 0.1813,
+      "fg_absorption_prob": 0.3444
+    },
+    "D3_long_redzone": {
+      "n_plays": 152,
+      "ep_chain": 3.5161,
+      "ep_regression": 3.5252,
+      "disagreement_chain_minus_reg": -0.0091,
+      "mean_steps_to_absorption": 2.471,
+      "td_absorption_prob": 0.2852,
+      "fg_absorption_prob": 0.5321
+    },
+    "D4_short_own_0_20": {
+      "n_plays": 15,
+      "ep_chain": -0.4645,
+      "ep_regression": -1.7129,
+      "disagreement_chain_minus_reg": 1.2484,
+      "mean_steps_to_absorption": 1.699,
+      "td_absorption_prob": 0.0176,
+      "fg_absorption_prob": 0.0125
+    },
+    "D4_short_own_21_50": {
+      "n_plays": 164,
+      "ep_chain": -0.1185,
+      "ep_regression": -0.3126,
+      "disagreement_chain_minus_reg": 0.1941,
+      "mean_steps_to_absorption": 2.106,
+      "td_absorption_prob": 0.0463,
+      "fg_absorption_prob": 0.0284
+    },
+    "D4_short_opp_49_21": {
+      "n_plays": 156,
+      "ep_chain": 2.0865,
+      "ep_regression": 1.3853,
+      "disagreement_chain_minus_reg": 0.7012,
+      "mean_steps_to_absorption": 3.514,
+      "td_absorption_prob": 0.193,
+      "fg_absorption_prob": 0.3129
+    },
+    "D4_short_redzone": {
+      "n_plays": 110,
+      "ep_chain": 3.1016,
+      "ep_regression": 3.3422,
+      "disagreement_chain_minus_reg": -0.2406,
+      "mean_steps_to_absorption": 1.874,
+      "td_absorption_prob": 0.2984,
+      "fg_absorption_prob": 0.3511
+    },
+    "D4_med_own_0_20": {
+      "n_plays": 39,
+      "ep_chain": -0.5501,
+      "ep_regression": -2.0134,
+      "disagreement_chain_minus_reg": 1.4633,
+      "mean_steps_to_absorption": 1.179,
+      "td_absorption_prob": 0.0095,
+      "fg_absorption_prob": 0.0069
+    },
+    "D4_med_own_21_50": {
+      "n_plays": 202,
+      "ep_chain": -0.4299,
+      "ep_regression": -0.6723,
+      "disagreement_chain_minus_reg": 0.2425,
+      "mean_steps_to_absorption": 1.36,
+      "td_absorption_prob": 0.0214,
+      "fg_absorption_prob": 0.011
+    },
+    "D4_med_opp_49_21": {
+      "n_plays": 157,
+      "ep_chain": 1.6978,
+      "ep_regression": 1.1408,
+      "disagreement_chain_minus_reg": 0.5571,
+      "mean_steps_to_absorption": 1.743,
+      "td_absorption_prob": 0.0625,
+      "fg_absorption_prob": 0.4979
+    },
+    "D4_med_redzone": {
+      "n_plays": 85,
+      "ep_chain": 2.7488,
+      "ep_regression": 2.8172,
+      "disagreement_chain_minus_reg": -0.0684,
+      "mean_steps_to_absorption": 1.195,
+      "td_absorption_prob": 0.0566,
+      "fg_absorption_prob": 0.7939
+    },
+    "D4_long_own_0_20": {
+      "n_plays": 110,
+      "ep_chain": -0.602,
+      "ep_regression": -2.0358,
+      "disagreement_chain_minus_reg": 1.4337,
+      "mean_steps_to_absorption": 1.103,
+      "td_absorption_prob": 0.0022,
+      "fg_absorption_prob": 0.0016
+    },
+    "D4_long_own_21_50": {
+      "n_plays": 300,
+      "ep_chain": -0.5359,
+      "ep_regression": -0.8408,
+      "disagreement_chain_minus_reg": 0.3049,
+      "mean_steps_to_absorption": 1.175,
+      "td_absorption_prob": 0.0093,
+      "fg_absorption_prob": 0.0042
+    },
+    "D4_long_opp_49_21": {
+      "n_plays": 218,
+      "ep_chain": 1.0231,
+      "ep_regression": 0.809,
+      "disagreement_chain_minus_reg": 0.2141,
+      "mean_steps_to_absorption": 1.274,
+      "td_absorption_prob": 0.0201,
+      "fg_absorption_prob": 0.4002
+    },
+    "D4_long_redzone": {
+      "n_plays": 88,
+      "ep_chain": 2.9156,
+      "ep_regression": 2.7407,
+      "disagreement_chain_minus_reg": 0.1749,
+      "mean_steps_to_absorption": 1.167,
+      "td_absorption_prob": 0.0459,
+      "fg_absorption_prob": 0.8724
+    }
+  },
+  "citation": "Grinstead & Snell Ch. 11 Theorem 11.4-11.5: N = (I - Q)^(-1), B = N R"
+}

@@ -1,0 +1,672 @@
+{
+  "schema": "kalman_team_qb_states_v1",
+  "generated_utc": "2026-11-29T08:29:37.780457+00:00",
+  "teams": {
+    "ARI": {
+      "state_mean": -8.1333,
+      "state_var": 19.7812,
+      "games": 437
+    },
+    "ATL": {
+      "state_mean": -2.2543,
+      "state_var": 19.7794,
+      "games": 437
+    },
+    "BAL": {
+      "state_mean": 3.5888,
+      "state_var": 19.7812,
+      "games": 437
+    },
+    "BUF": {
+      "state_mean": 5.4485,
+      "state_var": 19.7809,
+      "games": 436
+    },
+    "CAR": {
+      "state_mean": -4.5038,
+      "state_var": 19.7833,
+      "games": 437
+    },
+    "CHI": {
+      "state_mean": 3.0925,
+      "state_var": 19.7801,
+      "games": 437
+    },
+    "CIN": {
+      "state_mean": -1.2052,
+      "state_var": 19.7825,
+      "games": 436
+    },
+    "CLE": {
+      "state_mean": -4.6848,
+      "state_var": 19.7816,
+      "games": 437
+    },
+    "DAL": {
+      "state_mean": -3.6806,
+      "state_var": 19.782,
+      "games": 437
+    },
+    "DEN": {
+      "state_mean": 5.2515,
+      "state_var": 19.7829,
+      "games": 437
+    },
+    "DET": {
+      "state_mean": 4.2297,
+      "state_var": 19.7808,
+      "games": 437
+    },
+    "GB": {
+      "state_mean": 0.8915,
+      "state_var": 19.7801,
+      "games": 437
+    },
+    "HOU": {
+      "state_mean": 5.2241,
+      "state_var": 19.7805,
+      "games": 389
+    },
+    "IND": {
+      "state_mean": 0.2327,
+      "state_var": 19.7824,
+      "games": 437
+    },
+    "JAX": {
+      "state_mean": 8.8888,
+      "state_var": 19.7812,
+      "games": 437
+    },
+    "KC": {
+      "state_mean": -0.9634,
+      "state_var": 19.7817,
+      "games": 437
+    },
+    "LA": {
+      "state_mean": 8.6394,
+      "state_var": 19.7805,
+      "games": 165
+    },
+    "LAC": {
+      "state_mean": 1.4522,
+      "state_var": 19.7828,
+      "games": 149
+    },
+    "LV": {
+      "state_mean": -10.5466,
+      "state_var": 19.7813,
+      "games": 101
+    },
+    "MIA": {
+      "state_mean": -5.9597,
+      "state_var": 19.7829,
+      "games": 437
+    },
+    "MIN": {
+      "state_mean": 3.393,
+      "state_var": 19.7808,
+      "games": 437
+    },
+    "NE": {
+      "state_mean": 7.5949,
+      "state_var": 19.7833,
+      "games": 437
+    },
+    "NO": {
+      "state_mean": -3.4149,
+      "state_var": 19.7824,
+      "games": 437
+    },
+    "NYG": {
+      "state_mean": -1.7652,
+      "state_var": 19.7829,
+      "games": 437
+    },
+    "NYJ": {
+      "state_mean": -13.6905,
+      "state_var": 19.7812,
+      "games": 437
+    },
+    "OAK": {
+      "state_mean": -0.5315,
+      "state_var": 25.0,
+      "games": 336
+    },
+    "PHI": {
+      "state_mean": 2.9974,
+      "state_var": 19.782,
+      "games": 437
+    },
+    "PIT": {
+      "state_mean": 1.095,
+      "state_var": 19.7801,
+      "games": 437
+    },
+    "SD": {
+      "state_mean": -0.0655,
+      "state_var": 25.0,
+      "games": 288
+    },
+    "SEA": {
+      "state_mean": 11.0847,
+      "state_var": 19.7816,
+      "games": 437
+    },
+    "SF": {
+      "state_mean": 4.6723,
+      "state_var": 19.7837,
+      "games": 437
+    },
+    "STL": {
+      "state_mean": -0.0198,
+      "state_var": 25.0,
+      "games": 272
+    },
+    "TB": {
+      "state_mean": -3.1403,
+      "state_var": 19.7812,
+      "games": 437
+    },
+    "TEN": {
+      "state_mean": -8.8676,
+      "state_var": 19.7816,
+      "games": 437
+    },
+    "WAS": {
+      "state_mean": -4.2211,
+      "state_var": 19.7829,
+      "games": 437
+    }
+  },
+  "team_primary_qb": {
+    "WAS": {
+      "qb": "J.Daniels",
+      "state_mean": -0.0595,
+      "state_var": 0.02208,
+      "games": 8
+    },
+    "PIT": {
+      "qb": "A.Rodgers",
+      "state_mean": -0.057,
+      "state_var": 0.021062,
+      "games": 7
+    },
+    "TB": {
+      "qb": "B.Mayfield",
+      "state_mean": -0.0584,
+      "state_var": 0.02665,
+      "games": 4
+    },
+    "DEN": {
+      "qb": "B.Nix",
+      "state_mean": -0.0257,
+      "state_var": 0.023762,
+      "games": 7
+    },
+    "SF": {
+      "qb": "B.Purdy",
+      "state_mean": 0.1761,
+      "state_var": 0.023586,
+      "games": 7
+    },
+    "CAR": {
+      "qb": "B.Young",
+      "state_mean": 0.0454,
+      "state_var": 0.021827,
+      "games": 6
+    },
+    "CHI": {
+      "qb": "C.Williams",
+      "state_mean": 0.1556,
+      "state_var": 0.026138,
+      "games": 4
+    },
+    "ATL": {
+      "qb": "M.Penix",
+      "state_mean": 0.096,
+      "state_var": 0.025414,
+      "games": 5
+    },
+    "HOU": {
+      "qb": "C.Stroud",
+      "state_mean": 0.0975,
+      "state_var": 0.022607,
+      "games": 7
+    },
+    "TEN": {
+      "qb": "C.Ward",
+      "state_mean": -0.0778,
+      "state_var": 0.023772,
+      "games": 7
+    },
+    "MIN": {
+      "qb": "K.Murray",
+      "state_mean": -0.0779,
+      "state_var": 0.025997,
+      "games": 5
+    },
+    "IND": {
+      "qb": "D.Jones",
+      "state_mean": -0.0987,
+      "state_var": 0.022049,
+      "games": 7
+    },
+    "SEA": {
+      "qb": "S.Darnold",
+      "state_mean": -0.0603,
+      "state_var": 0.023179,
+      "games": 6
+    },
+    "NE": {
+      "qb": "D.Maye",
+      "state_mean": 0.16,
+      "state_var": 0.023568,
+      "games": 7
+    },
+    "DAL": {
+      "qb": "D.Prescott",
+      "state_mean": 0.1113,
+      "state_var": 0.020916,
+      "games": 7
+    },
+    "CLE": {
+      "qb": "D.Watson",
+      "state_mean": 0.0005,
+      "state_var": 0.022874,
+      "games": 7
+    },
+    "LV": {
+      "qb": "K.Cousins",
+      "state_mean": 0.0938,
+      "state_var": 0.02104,
+      "games": 7
+    },
+    "NYJ": {
+      "qb": "G.Smith",
+      "state_mean": 0.0719,
+      "state_var": 0.023156,
+      "games": 7
+    },
+    "BUF": {
+      "qb": "J.Allen",
+      "state_mean": 0.1735,
+      "state_var": 0.024746,
+      "games": 6
+    },
+    "ARI": {
+      "qb": "J.Brissett",
+      "state_mean": -0.0294,
+      "state_var": 0.020133,
+      "games": 7
+    },
+    "CIN": {
+      "qb": "J.Burrow",
+      "state_mean": 0.1652,
+      "state_var": 0.022612,
+      "games": 6
+    },
+    "NYG": {
+      "qb": "J.Winston",
+      "state_mean": -0.0619,
+      "state_var": 0.024306,
+      "games": 5
+    },
+    "DET": {
+      "qb": "J.Goff",
+      "state_mean": 0.213,
+      "state_var": 0.022364,
+      "games": 6
+    },
+    "LAC": {
+      "qb": "J.Herbert",
+      "state_mean": -0.1486,
+      "state_var": 0.023837,
+      "games": 6
+    },
+    "PHI": {
+      "qb": "J.Hurts",
+      "state_mean": -0.0381,
+      "state_var": 0.024905,
+      "games": 5
+    },
+    "GB": {
+      "qb": "J.Love",
+      "state_mean": 0.0996,
+      "state_var": 0.02072,
+      "games": 7
+    },
+    "BAL": {
+      "qb": "L.Jackson",
+      "state_mean": 0.1761,
+      "state_var": 0.029054,
+      "games": 4
+    },
+    "LA": {
+      "qb": "M.Stafford",
+      "state_mean": 0.086,
+      "state_var": 0.020834,
+      "games": 7
+    },
+    "MIA": {
+      "qb": "M.Willis",
+      "state_mean": -0.0627,
+      "state_var": 0.026017,
+      "games": 6
+    },
+    "KC": {
+      "qb": "P.Mahomes",
+      "state_mean": 0.0626,
+      "state_var": 0.024216,
+      "games": 6
+    },
+    "JAX": {
+      "qb": "T.Lawrence",
+      "state_mean": 0.1705,
+      "state_var": 0.023834,
+      "games": 6
+    },
+    "NO": {
+      "qb": "T.Shough",
+      "state_mean": 0.0158,
+      "state_var": 0.021401,
+      "games": 7
+    }
+  },
+  "qbs": {
+    "A.Kaliakmanis": {
+      "team": "WAS",
+      "state_mean": -0.0563,
+      "state_var": 0.034519,
+      "games": 1
+    },
+    "A.Rodgers": {
+      "team": "PIT",
+      "state_mean": -0.057,
+      "state_var": 0.021062,
+      "games": 7
+    },
+    "B.Mayfield": {
+      "team": "TB",
+      "state_mean": -0.0584,
+      "state_var": 0.02665,
+      "games": 4
+    },
+    "B.Nix": {
+      "team": "DEN",
+      "state_mean": -0.0257,
+      "state_var": 0.023762,
+      "games": 7
+    },
+    "B.Purdy": {
+      "team": "SF",
+      "state_mean": 0.1761,
+      "state_var": 0.023586,
+      "games": 7
+    },
+    "B.Young": {
+      "team": "CAR",
+      "state_mean": 0.0454,
+      "state_var": 0.021827,
+      "games": 6
+    },
+    "C.Keenum": {
+      "team": "CHI",
+      "state_mean": -0.0046,
+      "state_var": 0.032245,
+      "games": 2
+    },
+    "C.Rush": {
+      "team": "ATL",
+      "state_mean": -0.1695,
+      "state_var": 0.033448,
+      "games": 2
+    },
+    "C.Stroud": {
+      "team": "HOU",
+      "state_mean": 0.0975,
+      "state_var": 0.022607,
+      "games": 7
+    },
+    "C.Ward": {
+      "team": "TEN",
+      "state_mean": -0.0778,
+      "state_var": 0.023772,
+      "games": 7
+    },
+    "C.Wentz": {
+      "team": "MIN",
+      "state_mean": 0.0303,
+      "state_var": 0.033606,
+      "games": 2
+    },
+    "C.Williams": {
+      "team": "CHI",
+      "state_mean": 0.1556,
+      "state_var": 0.026138,
+      "games": 4
+    },
+    "D.Jones": {
+      "team": "IND",
+      "state_mean": -0.0987,
+      "state_var": 0.022049,
+      "games": 7
+    },
+    "D.Lock": {
+      "team": "SEA",
+      "state_mean": 0.1205,
+      "state_var": 0.033248,
+      "games": 2
+    },
+    "D.Maye": {
+      "team": "NE",
+      "state_mean": 0.16,
+      "state_var": 0.023568,
+      "games": 7
+    },
+    "D.Prescott": {
+      "team": "DAL",
+      "state_mean": 0.1113,
+      "state_var": 0.020916,
+      "games": 7
+    },
+    "D.Watson": {
+      "team": "CLE",
+      "state_mean": 0.0005,
+      "state_var": 0.022874,
+      "games": 7
+    },
+    "F.Mendoza": {
+      "team": "LV",
+      "state_mean": 0.0226,
+      "state_var": 0.036325,
+      "games": 1
+    },
+    "G.Smith": {
+      "team": "NYJ",
+      "state_mean": 0.0719,
+      "state_var": 0.023156,
+      "games": 7
+    },
+    "J.Allen": {
+      "team": "BUF",
+      "state_mean": 0.1735,
+      "state_var": 0.024746,
+      "games": 6
+    },
+    "J.Brissett": {
+      "team": "ARI",
+      "state_mean": -0.0294,
+      "state_var": 0.020133,
+      "games": 7
+    },
+    "J.Burrow": {
+      "team": "CIN",
+      "state_mean": 0.1652,
+      "state_var": 0.022612,
+      "games": 6
+    },
+    "J.Daniels": {
+      "team": "WAS",
+      "state_mean": -0.0595,
+      "state_var": 0.02208,
+      "games": 8
+    },
+    "J.Dart": {
+      "team": "NYG",
+      "state_mean": 0.0778,
+      "state_var": 0.032685,
+      "games": 2
+    },
+    "J.Goff": {
+      "team": "DET",
+      "state_mean": 0.213,
+      "state_var": 0.022364,
+      "games": 6
+    },
+    "J.Herbert": {
+      "team": "LAC",
+      "state_mean": -0.1486,
+      "state_var": 0.023837,
+      "games": 6
+    },
+    "J.Hurts": {
+      "team": "PHI",
+      "state_mean": -0.0381,
+      "state_var": 0.024905,
+      "games": 5
+    },
+    "J.Love": {
+      "team": "GB",
+      "state_mean": 0.0996,
+      "state_var": 0.02072,
+      "games": 7
+    },
+    "J.McCarthy": {
+      "team": "NYG",
+      "state_mean": 0.0703,
+      "state_var": 0.032726,
+      "games": 2
+    },
+    "J.Strand": {
+      "team": "ATL",
+      "state_mean": -0.1099,
+      "state_var": 0.036325,
+      "games": 1
+    },
+    "J.Winston": {
+      "team": "NYG",
+      "state_mean": -0.0619,
+      "state_var": 0.024306,
+      "games": 5
+    },
+    "K.Cousins": {
+      "team": "LV",
+      "state_mean": 0.0938,
+      "state_var": 0.02104,
+      "games": 7
+    },
+    "K.Murray": {
+      "team": "MIN",
+      "state_mean": -0.0779,
+      "state_var": 0.025997,
+      "games": 5
+    },
+    "K.Pickett": {
+      "team": "CAR",
+      "state_mean": 0.0836,
+      "state_var": 0.036325,
+      "games": 1
+    },
+    "L.Jackson": {
+      "team": "BAL",
+      "state_mean": 0.1761,
+      "state_var": 0.029054,
+      "games": 4
+    },
+    "M.Mariota": {
+      "team": "WAS",
+      "state_mean": 0.0802,
+      "state_var": 0.030486,
+      "games": 3
+    },
+    "M.Penix": {
+      "team": "ATL",
+      "state_mean": 0.096,
+      "state_var": 0.025414,
+      "games": 5
+    },
+    "M.Stafford": {
+      "team": "LA",
+      "state_mean": 0.086,
+      "state_var": 0.020834,
+      "games": 7
+    },
+    "M.Willis": {
+      "team": "MIA",
+      "state_mean": -0.0627,
+      "state_var": 0.026017,
+      "games": 6
+    },
+    "P.Mahomes": {
+      "team": "KC",
+      "state_mean": 0.0626,
+      "state_var": 0.024216,
+      "games": 6
+    },
+    "S.Bennett": {
+      "team": "LA",
+      "state_mean": 0.0091,
+      "state_var": 0.036325,
+      "games": 1
+    },
+    "S.Darnold": {
+      "team": "SEA",
+      "state_mean": -0.0603,
+      "state_var": 0.023179,
+      "games": 6
+    },
+    "T.Bagent": {
+      "team": "CHI",
+      "state_mean": -0.0494,
+      "state_var": 0.030232,
+      "games": 3
+    },
+    "T.DeVito": {
+      "team": "NE",
+      "state_mean": -0.0156,
+      "state_var": 0.036325,
+      "games": 1
+    },
+    "T.Huntley": {
+      "team": "BAL",
+      "state_mean": 0.047,
+      "state_var": 0.026335,
+      "games": 4
+    },
+    "T.Lawrence": {
+      "team": "JAX",
+      "state_mean": 0.1705,
+      "state_var": 0.023834,
+      "games": 6
+    },
+    "T.McKee": {
+      "team": "PHI",
+      "state_mean": -0.0521,
+      "state_var": 0.028677,
+      "games": 2
+    },
+    "T.Shough": {
+      "team": "NO",
+      "state_mean": 0.0158,
+      "state_var": 0.021401,
+      "games": 7
+    },
+    "T.Tagovailoa": {
+      "team": "ATL",
+      "state_mean": -0.0725,
+      "state_var": 0.036325,
+      "games": 1
+    }
+  },
+  "citation": "Astrom & Murray Ch. 7 / Kalman (1960) sequential state-space filter"
+}

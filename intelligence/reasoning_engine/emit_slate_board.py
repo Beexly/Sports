@@ -199,6 +199,13 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
     games_with_signals = 0
     games_with_engine_priors = 0
     market_only_candidates = 0
+    splits_map: dict[tuple[str, str], dict] = {}
+    try:
+        from intelligence.calibration.betting_market_microstructure_2026 import load_public_betting_splits_2026
+        from intelligence.reasoning.wave5_information_and_monitoring import armstrong_cascade_reading as _acr
+        splits_map = load_public_betting_splits_2026()
+    except Exception:
+        _acr = None
     for g in games:
         priors, pgaps = priors_for_game(g["odds"], g["away"], g["home"])
         game_signals = signals_for_game(g["away"] or "?", g["home"] or "?", wk, sn)
@@ -218,6 +225,20 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
         for c in (rb.get("candidates") or []):
             if c.get("edge_label") == "no signal edge \u2014 market only":
                 market_only_candidates += 1
+        aw_u = (g["away"] or "?").upper()
+        hm_u = (g["home"] or "?").upper()
+        sp_entry = splits_map.get(( {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(aw_u, aw_u), {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(hm_u, hm_u) ))
+        if sp_entry is not None and rb:
+            rb["public_betting_split_2026"] = sp_entry
+            if _acr is not None:
+                ml_cand = next((c for c in (rb.get("candidates") or []) if c.get("play") == "MONEYLINE"), None)
+                if ml_cand:
+                    rb["armstrong_cascade_reading"] = _acr(
+                        model_prob=float(ml_cand.get("posterior_home") or 0.5),
+                        market_prob=float(ml_cand.get("market_devig_home") or 0.5),
+                        ticket_pct=sp_entry.get("ml_home_ticket_pct"),
+                        money_pct=sp_entry.get("ml_home_money_pct"),
+                    )
         doc["away"] = g["away"] or "?"
         doc["home"] = g["home"] or "?"
         doc["matchup"] = f"{g['away'] or '?'}@{g['home'] or '?'}"
@@ -237,8 +258,22 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
         out_games.append(doc)
     cal_proto = None
     cal_diag = None
+    online_wt_meta = None
+    learned_wt_v2_meta = None
+    micro_meta = None
+    feed_mart_meta = None
+    cs_audit = None
     try:
         from intelligence.calibration.wave6_calibration_suite import FROZEN_ECE_PROTOCOL
+        from intelligence.calibration.walkforward_signal_weights_v2 import load_walkforward_weights_v2
+        from intelligence.calibration.betting_market_microstructure_2026 import DEFAULT_OUT_PATH as _MICRO_PATH, build_market_microstructure_audit
+        from intelligence.reasoning.wave5_information_and_monitoring import (
+            DEFAULT_ONLINE_WEIGHTS_PATH,
+            build_feed_health_martingales,
+            csiszar_shields_evidence_audit,
+            fit_online_hedge_signal_weights,
+        )
+
         cal_proto = FROZEN_ECE_PROTOCOL
         cal_audit = REPO_ROOT / "data" / "calibration" / "wave6_calibration_audit_2026_11_28.json"
         if cal_audit.exists():
@@ -247,6 +282,45 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
                 "nfl_slope_intercept": aud.get("step4_nfl_slope_intercept"),
                 "murphy_nfl": (aud.get("step6_murphy_decomposition") or {}).get("nfl_devig_n5065"),
             }
+        if DEFAULT_ONLINE_WEIGHTS_PATH.is_file():
+            ow = json.loads(DEFAULT_ONLINE_WEIGHTS_PATH.read_text(encoding="utf-8"))
+        else:
+            ow = fit_online_hedge_signal_weights(write_artifact=True)
+        online_wt_meta = {
+            "path": "data/calibration/online_signal_weights_2026_11_29.json",
+            "status": ow.get("status"),
+            "n_updates": ow.get("n_updates"),
+            "training_window": ow.get("training_window"),
+            "theoretical_regret_bound_per_round": ow.get("theoretical_regret_bound_per_round"),
+        }
+        wf2 = load_walkforward_weights_v2()
+        hp2 = wf2.get("historical_panel_1999_2025") or {}
+        tp2 = wf2.get("historical_totals_panel_1999_2025") or {}
+        learned_wt_v2_meta = {
+            "path": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "refit_cadence": wf2.get("refit_cadence"),
+            "c_1se_selected": hp2.get("c_1se_selected"),
+            "diebold_ch11_ml": hp2.get("diebold_ch11"),
+            "diebold_ch11_totals": tp2.get("diebold_ch11"),
+            "totals_wind_lr": (wf2.get("signal_lr_map") or {}).get("wind_above_12_mph"),
+        }
+        maud = json.loads(_MICRO_PATH.read_text(encoding="utf-8")) if _MICRO_PATH.is_file() else build_market_microstructure_audit(write_artifact=True)
+        micro_meta = {
+            "path": "data/calibration/market_microstructure_wong_buchdahl_2026_11_29.json",
+            "refit_cadence": maud.get("refit_cadence"),
+            "key_3_freq": ((maud.get("wong_key_numbers") or {}).get("key_numbers") or {}).get("3", {}).get("full_sample_freq"),
+            "key_7_freq": ((maud.get("wong_key_numbers") or {}).get("key_numbers") or {}).get("7", {}).get("full_sample_freq"),
+            "clv_2026_close_brier": (maud.get("clv_and_buchdahl_2026") or {}).get("close_brier_2026"),
+            "splits_2026_matchups": (maud.get("public_splits_2026_summary") or {}).get("unique_nfl_matchups"),
+            "vakyr_observations": ((maud.get("clv_and_buchdahl_2026") or {}).get("vakyr_benchmark") or {}).get("total_bin_observations"),
+        }
+        fh = build_feed_health_martingales()
+        feed_mart_meta = {
+            "path": "data/ops/feed_health_martingales_2026_11_29.json",
+            "loader_count": fh.get("loader_count"),
+            "loaders": {k: {"e_value": v["e_value"], "spc_drift_alert": v["spc_drift_alert"]} for k, v in (fh.get("loaders") or {}).items()},
+        }
+        cs_audit = csiszar_shields_evidence_audit(p_obs=0.58, p_null=0.50, n=5065, k_params=2)
     except Exception:
         pass
     return {
@@ -264,6 +338,11 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
         "market_price_check_cap": MARKET_CHECK_WEIGHT_CAP,
         "calibration_protocol": cal_proto,
         "calibration_diagnostics": cal_diag,
+        "online_weights_artifact": online_wt_meta,
+        "learned_weights_v2_artifact": learned_wt_v2_meta,
+        "market_microstructure_artifact": micro_meta,
+        "feed_health_martingale_artifact": feed_mart_meta,
+        "csiszar_shields_smoother_audit": cs_audit,
         "games": out_games,
         "gaps": gaps,
         "note": (

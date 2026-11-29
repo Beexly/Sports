@@ -60,3 +60,18 @@
 2. **Phase N2 -- Regularized Stint RAPM + Structural Fatigue Priors:** Fit `off_rapm`/`def_rapm` + Stephen et al. (`+0.35` rest day, `-1.290` 3-in-4, `-1.740` 3h-back) priors **before** reading market prices. Gate: walk-forward OOS spread MAE <= baseline SRS/Elo prior.
 3. **Phase N3 -- Injury Vacancy Minutes & Usage Reallocator + Slate Emitter:** Reallocate vacated minutes/usage cleanly via Dirichlet posterior when `Out`/`Questionable` statuses land; emit `basketball/nba` slate board with `signal_contributions` & market LAST (`<= 0.08`).
 4. **Phase N4 -- Walk-Forward Calibration & Shadow Audit:** Run full 2022-2025 rolling-origin backtest (Brier, log-loss, Murphy Reliability, PIT uniformity, placebo shuffled-timestamp CLV check) + blind adversarial review before enabling live cards.
+
+---
+
+## 4. Book-Reads Deliveries & WIRING-ORDER-V2 Literature Additions (2026-11-29)
+
+1. **Weimer, Steinert-Threlkeld & Coltin (JSA 2023, DOI 10.3233/JSA-220592) Causal NBA Momentum (`weimer-nba-momentum-EXTRACTION.md`):**
+   - Uses exogenous rulebook-scheduled **mandatory TV timeouts** interrupting scoring runs (`>= 6` unanswered points) rather than endogenous coaches' timeouts.
+   - Measured effects across 13 NBA seasons (`n=5,148` matched runs, `p < 0.001`): mandatory TV timeout reduces scoring over the next 3 minutes by **`-11.2%` (`coef = -0.119, SE = 0.012`, `-0.56 pts`)**; hot-team lineup substitution during stoppage adds further cooling to **`-16.1%` (`coef = -0.176`)**; no-substitution subset (`n=4,644`) yields **`-6.57%` (`coef = -0.068`, ~59% pure stoppage)**.
+   - Negative-control gate: 130,000-play zero-momentum Monte Carlo run through the exact matching+Poisson pipeline returned **`0.002 (SE 0.022)`** (strict null). Any future NBA live momentum module MUST pass the same zero-momentum MC null gate and refit on modern NBA TV-timeout rules before promotion.
+2. **Berri, Schmidt & Brook (2004, JSE 5(1):33-50) *Stars at the Gate* (`WIRING-ORDER-V2` Item J):**
+   - Capacity censoring (`40%` of 108 team-seasons sold out home attendance): NBA demand/star models MUST regress on **gate revenue**, never raw attendance.
+   - Functional-form requirement: run **Zarembka Box-Cox check** before claiming zero/small star effects (`RSS 4.25` linear vs `3.63` double-log, `chi2=3.74`; linear masks `STARVOT` at `p=0.685`, whereas double-log recovers `STARVOT` elasticity **`0.010 (p=0.015)`** vs `WINS` elasticity **`0.171 (p=0.022)`** -- wins dominate fan-vote draw ~17x, `~370k` All-Star votes per win).
+   - **Road-Draw Gap:** Visiting-star road gate impact is **UNMEASURED** in Berri et al. (2004) and must be estimated empirically on game-level revenue data before assigning any road-draw weight.
+3. **Jutamulia (2021) MIT EPV Thesis Tag (`jutamulia-thesis-EXTRACTION.md`):**
+   - The conceptual two-stage action pricing pattern (`P(pass complete) * P(score | receive) * {2,3}`) is recorded for architectural reference, but the source dossier is explicitly flagged as an **UNVERIFIABLE LANE CLAIM** (read via repository browser text renderer due to direct PDF firewall without a locally hashed archival PDF) and carries zero verified empirical weight in production.

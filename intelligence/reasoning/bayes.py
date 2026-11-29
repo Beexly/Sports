@@ -84,9 +84,41 @@ class BayesianUpdate:
     market_check: dict[str, Any] | None = None
     signal_contributions: list[dict[str, Any]] = field(default_factory=list)
     edge_label: str = ""
+    kl_vs_market_nats: float | None = None
+    bayesian_information_reward: dict[str, Any] | None = None
+    online_weights_meta: dict[str, Any] | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def _load_online_hedge_weights() -> dict[str, Any] | None:
+    p = REPO_ROOT / "data" / "calibration" / "online_signal_weights_2026_11_29.json"
+    if not p.is_file():
+        return None
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(d, dict) and isinstance(d.get("signal_lr_multipliers"), dict):
+            return d
+    except Exception:
+        return None
+    return None
+
+
+def _hedge_multiplier_for_metric(metric: str, weights_doc: dict[str, Any] | None) -> float:
+    if not weights_doc:
+        return 1.0
+    mults = weights_doc.get("signal_lr_multipliers") or {}
+    ml = metric.lower()
+    if "rest" in ml or "div" in ml or "travel" in ml or "rivalry" in ml:
+        raw = float(mults.get("rest_divisional_prior", 1.0))
+    elif "epa" in ml or "sr" in ml or "ryoe" in ml or "sep" in ml or "soe" in ml:
+        raw = float(mults.get("spread_implied_matchup", 1.0))
+    elif "book" in ml or "market" in ml:
+        raw = float(mults.get("market_price_capped_check", 1.0))
+    else:
+        raw = float(mults.get("contrarian_underdog_blend", 1.0))
+    return max(0.65, min(1.35, raw))
 
 
 def _finalize_update(
@@ -94,6 +126,7 @@ def _finalize_update(
     steps: list[UpdateStep],
     unapplied: list[dict[str, Any]],
     log_shift: float,
+    online_weights_meta: dict[str, Any] | None = None,
 ) -> BayesianUpdate:
     prior_odds = prior.prior / (1.0 - prior.prior)
     posterior_odds = prior_odds * _exp(log_shift) if steps else prior_odds
@@ -152,6 +185,24 @@ def _finalize_update(
         }
         for st in steps
     ]
+
+    kl_nats: float | None = None
+    bir_doc: dict[str, Any] | None = None
+    try:
+        from .wave5_information_and_monitoring import (
+            bayesian_information_reward as _bir,
+            kl_divergence_bernoulli_nats as _kl,
+        )
+
+        ref_mkt = mc.get("market_devig_prob") if isinstance(mc, dict) else None
+        if ref_mkt is not None:
+            kl_nats = _kl(float(final_posterior), float(ref_mkt))
+        else:
+            kl_nats = 0.0
+        bir_doc = _bir(float(final_posterior), float(prior.prior))
+    except Exception:
+        pass
+
     return BayesianUpdate(
         hypothesis=prior.hypothesis,
         prior=round(float(prior.prior), 4),
@@ -165,6 +216,9 @@ def _finalize_update(
         market_check=mc,
         signal_contributions=contribs,
         edge_label=edge_label,
+        kl_vs_market_nats=kl_nats,
+        bayesian_information_reward=bir_doc,
+        online_weights_meta=online_weights_meta or {"mode": "fallback_static_lr"},
     )
 
 
@@ -179,6 +233,23 @@ def update(prior: MarketPrior, signals: list[Signal]) -> BayesianUpdate:
     log_shift = 0.0
     steps: list[UpdateStep] = []
     unapplied: list[dict[str, Any]] = []
+    weights_doc = _load_online_hedge_weights()
+    weights_meta = (
+        {
+            "mode": "online_hedge_weighted_plus_walkforward_cv_v2",
+            "regret_bound_per_round": weights_doc.get("theoretical_regret_bound_per_round"),
+            "training_window": weights_doc.get("training_window"),
+            "n_updates": weights_doc.get("n_updates"),
+            "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+        }
+        if weights_doc
+        else {
+            "mode": "walkforward_cv_v2_only",
+            "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+        }
+    )
 
     for s in signals:
         if s.hypothesis != prior.hypothesis:
@@ -187,15 +258,17 @@ def update(prior: MarketPrior, signals: list[Signal]) -> BayesianUpdate:
             unapplied.append({**s.to_dict(), "reason": "neutral / LR=1.0: no measured effect"})
             continue
         lr = s.effective_lr()
-        step_shift = _ln(lr)
+        hm = _hedge_multiplier_for_metric(s.metric, weights_doc)
+        step_shift = _ln(lr) * hm
+        lr_eff = math.exp(step_shift) if step_shift != 0.0 else 1.0
         log_shift += step_shift
         steps.append(UpdateStep(
             metric=s.metric, subject=s.subject, direction=s.direction,
-            lr=round(lr, 4), verification=s.verification, source=s.source,
+            lr=round(lr_eff, 4), verification=s.verification, source=s.source,
             note=s.note, log_odds_shift=round(step_shift, 6),
         ))
 
-    return _finalize_update(prior, steps, unapplied, log_shift)
+    return _finalize_update(prior, steps, unapplied, log_shift, online_weights_meta=weights_meta)
 
 
 def update_all(priors: list[MarketPrior], signals: list[Signal]) -> list[BayesianUpdate]:
@@ -323,22 +396,43 @@ def correlated_update(prior: "MarketPrior", signals: list["Signal"]) -> "Bayesia
             singles.append(s)
 
     log_shift = 0.0
+    weights_doc = _load_online_hedge_weights()
+    weights_meta = (
+        {
+            "mode": "online_hedge_weighted_plus_walkforward_cv_v2",
+            "regret_bound_per_round": weights_doc.get("theoretical_regret_bound_per_round"),
+            "training_window": weights_doc.get("training_window"),
+            "n_updates": weights_doc.get("n_updates"),
+            "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+        }
+        if weights_doc
+        else {
+            "mode": "walkforward_cv_v2_only",
+            "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+        }
+    )
     for s in singles:
         lr = s.effective_lr()
-        step_shift = math.log(lr) if lr > 0 else 0.0
+        hm = _hedge_multiplier_for_metric(s.metric, weights_doc)
+        step_shift = (math.log(lr) if lr > 0 else 0.0) * hm
+        lr_eff = math.exp(step_shift) if lr > 0 else 1.0
         log_shift += step_shift
         steps.append(UpdateStep(metric=s.metric, subject=s.subject, direction=s.direction,
-                                lr=round(lr, 4), verification=s.verification, source=s.source, note=s.note,
+                                lr=round(lr_eff, 4), verification=s.verification, source=s.source, note=s.note,
                                 log_odds_shift=round(step_shift, 6)))
     emp = _empirical_copula()
     for key, grp in groups.items():
         if len(grp) == 1:
             s = grp[0]
             lr = s.effective_lr()
-            step_shift = math.log(lr) if lr > 0 else 0.0
+            hm = _hedge_multiplier_for_metric(s.metric, weights_doc)
+            step_shift = (math.log(lr) if lr > 0 else 0.0) * hm
+            lr_eff = math.exp(step_shift) if lr > 0 else 1.0
             log_shift += step_shift
             steps.append(UpdateStep(metric=s.metric, subject=s.subject, direction=s.direction,
-                                    lr=round(lr, 4), verification=s.verification, source=s.source, note=s.note,
+                                    lr=round(lr_eff, 4), verification=s.verification, source=s.source, note=s.note,
                                     log_odds_shift=round(step_shift, 6)))
             continue
         prod = 1.0
@@ -383,4 +477,4 @@ def correlated_update(prior: "MarketPrior", signals: list["Signal"]) -> "Bayesia
             note=emp_note, log_odds_shift=round(step_shift, 6),
         ))
 
-    return _finalize_update(prior, steps, unapplied, log_shift)
+    return _finalize_update(prior, steps, unapplied, log_shift, online_weights_meta=weights_meta)

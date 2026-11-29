@@ -27,7 +27,9 @@ def test_runner_records_facts_and_does_not_invent_a_pick():
     assert doc["probability_before_calibration"] is not None
     assert 0.10 <= float(doc["probability_before_calibration"]) <= 0.90
     assert doc["probability_before_calibration"] != 0.5
-    assert doc["probability_after_calibration"] is None
+    assert doc["probability_after_calibration"] is not None
+    assert 0.10 <= float(doc["probability_after_calibration"]) <= 0.90
+    assert doc["conformal_band"]["lower"] <= float(doc["probability_after_calibration"]) <= doc["conformal_band"]["upper"]
     assert doc["mint"] in ("withhold", "pass")
     ids = [f["signal"] for f in doc["facts"]]
     assert "CLE.epa_facets" in ids

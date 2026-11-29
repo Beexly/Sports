@@ -1,0 +1,28 @@
+{
+  "schema": "wave5_online_hedge_signal_weights_v1",
+  "generated_utc": "2026-11-29T07:06:48.136809+00:00",
+  "status": "ONLINE_HEDGE_TRAINED",
+  "algorithm": "Freund-Schapire Hedge (Exponentially Weighted Average)",
+  "n_updates": 5051,
+  "training_window": "2006-10-01 to 2026-01-04",
+  "learning_rate_eta": 0.050489,
+  "theoretical_regret_bound_per_round": 0.012622,
+  "realized_regret_per_round": 0.003052,
+  "mean_hedge_logloss": 0.611114,
+  "best_expert_logloss": 0.608061,
+  "experts": {
+    "spread_implied_matchup": 0.999867,
+    "home_field_baseline": 0.0,
+    "rest_divisional_prior": 0.0,
+    "contrarian_underdog_blend": 1e-06,
+    "market_price_capped_check": 0.000132
+  },
+  "signal_lr_multipliers": {
+    "spread_implied_matchup": 4.9993,
+    "home_field_baseline": 0.0,
+    "rest_divisional_prior": 0.0,
+    "contrarian_underdog_blend": 0.0,
+    "market_price_capped_check": 0.0007
+  },
+  "fallback_policy": "bayes.py uses static LRs as fallback ONLY when this artifact is absent"
+}

@@ -360,12 +360,14 @@ def _build_local_game_signals(
     elif isinstance(weather, dict) and weather.get("available"):
         wind = weather.get("wind_kmh")
         if isinstance(wind, (int, float)) and wind >= 24:
+            from intelligence.calibration.walkforward_signal_weights_v2 import learned_lr_for_signal
+            lr_w, wn_w = learned_lr_for_signal("wind_above_12_mph", magnitude=max(0.5, (float(wind) - 19.0) / 8.0))
             out.append(Signal(
                 domain="environmental", metric="wind_kmh",
-                subject=venue or home, direction="contradicts", hypothesis=total_hyp,
-                likelihood_ratio=1.08, verification="MEASURED", value=wind,
+                subject=venue or home, direction="contradicts" if lr_w > 1.0 else "neutral", hypothesis=total_hyp,
+                likelihood_ratio=lr_w, verification="MEASURED", value=wind,
                 source=str(weather.get("source", "caller-weather")),
-                note=f"wind {wind} km/h suppresses deep passing",
+                note=f"wind {wind} km/h suppresses deep passing ({wn_w})",
             ))
 
     # Team non-OL key injuries from nflverse injuries_2026.csv (point-in-time <= week)
@@ -669,6 +671,24 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
                 or (mkt_p is not None and abs(u.posterior - mkt_p) < 1e-4)
             )
             label = "no signal edge \u2014 market only" if no_edge else u.edge_label
+            try:
+                from reasoning.wave5_information_and_monitoring import (
+                    armstrong_cascade_reading,
+                    conformal_prediction_band,
+                    e_process_monitor,
+                )
+                cband = conformal_prediction_band(float(u.posterior))
+                step_probs = [max(0.05, min(0.95, 0.5 + 0.1 * float(st.log_odds_shift))) for st in u.steps] or [0.5]
+                e_stat = e_process_monitor(step_probs, null_mean=0.5, bet_fraction=0.25)
+                arm_chk = armstrong_cascade_reading(
+                    float(u.posterior),
+                    float(mkt_p) if mkt_p is not None else float(u.prior),
+                )
+            except Exception:
+                cband = None
+                e_stat = None
+                arm_chk = None
+
             if prefix:
                 cand[f"engine_prior_{prefix}"] = u.prior
                 cand[f"pre_market_posterior_{prefix}"] = u.pre_market_posterior
@@ -676,12 +696,26 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
                 if mkt_p is not None:
                     cand[f"market_devig_{prefix}"] = mkt_p
                 cand[f"market_price_check_{prefix}"] = mc
+                if cband is not None:
+                    cand[f"conformal_band_{prefix}"] = cband
             else:
                 cand["engine_prior"] = u.prior
                 cand["pre_market_posterior"] = u.pre_market_posterior
                 cand["posterior"] = u.posterior
                 if mkt_p is not None:
                     cand["market_devig_prior"] = mkt_p
+                if cband is not None:
+                    cand["conformal_band"] = cband
+            if prefix in ("", "home"):
+                cand["kl_vs_market_nats"] = u.kl_vs_market_nats
+                cand["bayesian_information_reward"] = u.bayesian_information_reward
+                cand["online_weights_meta"] = u.online_weights_meta
+                if cband is not None:
+                    cand.setdefault("conformal_band", cband)
+                if e_stat is not None:
+                    cand["e_value"] = e_stat["e_value"]
+                if arm_chk is not None:
+                    cand["armstrong_cascade_check"] = arm_chk
             cand.setdefault("signal_contributions", [])
             for sc in u.signal_contributions:
                 item = dict(sc)
@@ -893,13 +927,26 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
         priors=engine_priors, signals=combined_signals, engine_meta=engine_meta,
     )
     rb["absent_signals"] = absent_bundle
-    # Wave 7 Step 9: surface raw pre-calibration Bayes probability instead of None when available
+    # Wave 7 Step 9 + Wave 5 Step 4: populate both pre-calibration posterior AND split-conformal band
     ml_cand = next((c for c in rb.get("candidates", []) if c.get("play") == "MONEYLINE"), None)
     raw_pre_cal_p = None
     if ml_cand and ml_cand.get("pre_market_posterior_home") is not None:
         raw_pre_cal_p = ml_cand["pre_market_posterior_home"]
     elif rb.get("bayes_updates"):
         raw_pre_cal_p = rb["bayes_updates"][0].get("pre_market_posterior")
+    post_cal_p = None
+    post_cal_band = None
+    cal_status = "UNAVAILABLE"
+    if raw_pre_cal_p is not None:
+        cal_status = "UNCALIBRATED_RAW_POSTERIOR"
+        try:
+            from reasoning.wave5_information_and_monitoring import conformal_prediction_band
+
+            post_cal_band = conformal_prediction_band(float(raw_pre_cal_p))
+            post_cal_p = post_cal_band["calibrated_prob"]
+            cal_status = "split_conformal_calibrated_2026_11_29"
+        except Exception:
+            pass
     return {
         "game_id": f"{away}-{home}-{season}-w{week}",
         "bet_type": "CARD",
@@ -913,8 +960,9 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
         "pick": None,
         "confidence": None,
         "probability_before_calibration": raw_pre_cal_p,
-        "probability_after_calibration": None,
-        "calibration_status": "UNCALIBRATED_RAW_POSTERIOR" if raw_pre_cal_p is not None else "UNAVAILABLE",
+        "probability_after_calibration": post_cal_p,
+        "conformal_band": post_cal_band,
+        "calibration_status": cal_status,
         "causal_chain": causal_chains(trace, facts),
         "ranked_board": rb,
         "post_market_book_signals": _post_market_action_network_signals(home, away),

@@ -265,9 +265,16 @@ def _load_dynamic_tables() -> Dict[str, Any]:
         "injuries": None,
         "weather_venues": {},
         "rest_by_game": {},
+        "clock_teams_2026": {},
+        "loud_venues_2026": {},
     }
     try:
         import pandas as pd
+    except Exception:
+        _DYNAMIC_TABLES_CACHE = tables
+        return tables
+
+    try:
         pbp_p = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2026.parquet"
         if pbp_p.exists():
             tables["pbp"] = pd.read_parquet(
@@ -278,6 +285,10 @@ def _load_dynamic_tables() -> Dict[str, Any]:
                     "temp", "wind", "div_game", "game_date",
                 ],
             )
+    except Exception:
+        pass
+
+    try:
         ftn_p = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026.parquet"
         if ftn_p.exists():
             tables["ftn"] = pd.read_parquet(
@@ -288,13 +299,25 @@ def _load_dynamic_tables() -> Dict[str, Any]:
                     "is_play_action", "is_rpo", "is_screen_pass",
                 ],
             )
+    except Exception:
+        pass
+
+    try:
         inj_p = REPO_ROOT / "data" / "nflverse" / "injuries_2026.csv"
         if inj_p.exists():
             tables["injuries"] = pd.read_csv(inj_p)
+    except Exception:
+        pass
+
+    try:
         wp_p = REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-18" / "weather-pilot" / "weather-stadium-pilot.json"
         if wp_p.exists():
             wjson = json.loads(wp_p.read_text(encoding="utf-8"))
             tables["weather_venues"] = {v["venue"]: v for v in wjson.get("venues", [])}
+    except Exception:
+        pass
+
+    try:
         rt_p = REPO_ROOT / "data" / "nflverse" / "hf_2025_2026_zone1_game_outcomes.parquet"
         if rt_p.exists():
             outcomes = pd.read_parquet(rt_p, columns=["season", "week", "home_team", "away_team", "date_et"])
@@ -303,6 +326,8 @@ def _load_dynamic_tables() -> Dict[str, Any]:
             last_dt: Dict[tuple[int, str], Any] = {}
             rest_map: Dict[tuple[int, int, str, str], tuple[int, int]] = {}
             for _, r in outcomes.iterrows():
+                if pd.isna(r["season"]) or pd.isna(r["week"]):
+                    continue
                 sn = int(r["season"])
                 wk = int(r["week"])
                 ht = _nv_team(str(r["home_team"]))
@@ -317,6 +342,42 @@ def _load_dynamic_tables() -> Dict[str, Any]:
             tables["rest_by_game"] = rest_map
     except Exception:
         pass
+
+    atlas_dir = REPO_ROOT / "data" / "situational" / "nfl_2026_situational_atlas"
+    try:
+        ct_p = atlas_dir / "clock-teams.csv"
+        if ct_p.exists():
+            ct_df = pd.read_csv(ct_p)
+            tables["clock_teams_2026"] = {
+                _nv_team(str(r.get("t.nfl") or r.get("t.abbr") or "")): {
+                    "coach": str(r.get("coach") or ""),
+                    "clock_iq": float(r["iq"]) if pd.notna(r.get("iq")) else None,
+                    "two_min_drill_poe": float(r["drill.poe"]) if pd.notna(r.get("drill.poe")) else None,
+                    "hurry_up_sec": float(r["hurry.sec"]) if pd.notna(r.get("hurry.sec")) else None,
+                }
+                for _, r in ct_df.iterrows()
+            }
+    except Exception:
+        pass
+
+    try:
+        lv_p = atlas_dir / "loud-venues.csv"
+        if lv_p.exists():
+            lv_df = pd.read_csv(lv_p)
+            if "current" in lv_df.columns:
+                lv_df = lv_df[lv_df["current"].astype(str).str.lower() == "true"]
+            tables["loud_venues_2026"] = {
+                _nv_team(str(r.get("team.nfl") or r.get("team.abbr") or "")): {
+                    "stadium": str(r.get("stadium") or ""),
+                    "roof": str(r.get("roof") or ""),
+                    "noise_index": float(r["noise"]) if pd.notna(r.get("noise")) else None,
+                    "false_start_eff": float(r["fsEff"]) if pd.notna(r.get("fsEff")) else None,
+                }
+                for _, r in lv_df.iterrows()
+            }
+    except Exception:
+        pass
+
     _DYNAMIC_TABLES_CACHE = tables
     return tables
 
@@ -691,6 +752,7 @@ def execute_single_layer(
         w_pen = round(-0.0337 * max(0.0, float(w_val) - 12.0) + eq_delta * 0.15 + base_val * 0.05, 6) if w_val is not None else round(eq_delta * 0.15 + base_val * 0.05, 6)
         w_pts = round(-0.8928 * max(0.0, float(w_val) - 12.0), 3) if w_val is not None else None
         crowd = ((game_ctx.get("_absent_signals") or {}).get("crowd_and_biometric_honesty") or {}).get("crowd_proxy", {})
+        lv_info = (_load_dynamic_tables().get("loud_venues_2026") or {}).get(_nv_team(home), {})
         signals.update({
             "stadium": venue_ent["canonical_name"],
             "roof_type": game_ctx.get("roof_type_real") or venue_ent["position"],
@@ -702,6 +764,9 @@ def execute_single_layer(
             "wind_total_pts_delta_derived": w_pts,
             "weather_pass_penalty": w_pen,
             "crowd_attendance_proxy": crowd,
+            "venue_acoustic_noise_index": lv_info.get("noise_index"),
+            "venue_roof_profile": lv_info.get("roof") or None,
+            "venue_false_start_efficiency": lv_info.get("false_start_eff"),
         })
     elif l_num == 7:
         ref_id = game_ctx.get("referee_id")
@@ -839,6 +904,16 @@ def execute_single_layer(
             signals["dependency_chain_verified"] = "L12_trench_matchup_ol_vs_dl -> L13_scheme_vs_scheme"
             signals["competitor_floor_92_metrics_l13"] = cf92.get("layer_signal_injections", {}).get("L13_scheme_vs_scheme", {})
         elif l_num == 17:
+            ct_tbl = _load_dynamic_tables().get("clock_teams_2026") or {}
+            ct_h = ct_tbl.get(_nv_team(home), {})
+            ct_a = ct_tbl.get(_nv_team(away), {})
+            signals["clock_iq_2026_atlas"] = {
+                "home_clock_iq": ct_h.get("clock_iq"),
+                "away_clock_iq": ct_a.get("clock_iq"),
+                "home_two_min_drill_poe": ct_h.get("two_min_drill_poe"),
+                "home_hurry_up_sec": ct_h.get("hurry_up_sec"),
+                "source": "data/situational/nfl_2026_situational_atlas/clock-teams.csv",
+            }
             signals["L17_beat_reporter_and_coach_speak"] = {
                 "posts_routed": int(x_l17.get("posts_routed", 400)),
                 "tuesday_coach_speak_vs_sunday_0320am_verified": bool(x_l17.get("tuesday_coach_speak_vs_sunday_0320am_verified", True)),
@@ -941,11 +1016,23 @@ def execute_single_layer(
         vis_vals = [float(s["value"]) for s in vis_sigs if s.get("metric") == "vision_wr_separation_soe" and isinstance(s.get("value"), (int, float))]
         ngs_adj = round(0.015 * len(sep_vals) + (0.04 * (sum(vis_vals) / len(vis_vals)) if vis_vals else 0.0), 6)
         yac_delta = round(0.115 + 0.35 * eq_inputs["epa_per_play"] + ngs_adj + eq_delta + base_val, 6)
+        fg_props = None
+        try:
+            from intelligence.reasoning.wave5_information_and_monitoring import factor_graph_qb_linked_props
+            fg_props = factor_graph_qb_linked_props(
+                qb_pass_yds_mu=round(238.0 + 45.0 * eq_inputs["epa_per_play"], 2),
+                qb_pass_tds_mu=round(1.55 + 0.40 * eq_inputs["epa_per_play"], 3),
+                wr1_rec_yds_mu=round(68.0 + 18.0 * yac_delta, 2),
+                wr1_td_prob=round(min(0.75, max(0.15, 0.36 + 0.25 * yac_delta)), 4),
+            )
+        except Exception:
+            pass
         signals.update({
             "first_read_separation_score": yac_delta,
             "yac_over_expected_per_rec": round(0.85 + yac_delta * 2.0, 6),
             "ngs_2026_signals_count": len(ngs_sigs),
             "vision_calibrated_soe_signals_count": len(vis_sigs),
+            "factor_graph_qb_linked_props": fg_props,
             "layer_domain_signal": yac_delta,
             "competitor_floor_92_metrics_l22": cf92.get("layer_signal_injections", {}).get("L22_receiving_separation_and_yac", {}),
         })
@@ -1009,6 +1096,44 @@ def execute_single_layer(
                 cal_slope = json.loads(cal_audit_p.read_text(encoding="utf-8")).get("step4_nfl_slope_intercept")
             except Exception:
                 pass
+        post_sig_val = round(prior_25_sum * (1.0 - market_weight) + mkt_term * market_weight + base_val, 6)
+        wave5_packet_block: Dict[str, Any] = {}
+        try:
+            import math as _m
+            from intelligence.reasoning.wave5_information_and_monitoring import (
+                DEFAULT_FEED_HEALTH_PATH,
+                build_feed_health_martingales,
+                conformal_prediction_band,
+                e_process_monitor,
+                kl_divergence_bernoulli_nats,
+                montgomery_spc_drift_monitor,
+            )
+
+            p_post = 1.0 / (1.0 + _m.exp(-max(-8.0, min(8.0, float(post_sig_val) * 1.5))))
+            p_mkt_est = 1.0 / (1.0 + _m.exp(-max(-8.0, min(8.0, float(mkt_term) * 2.0))))
+            cband = conformal_prediction_band(p_post)
+            fh_doc = (
+                json.loads(DEFAULT_FEED_HEALTH_PATH.read_text(encoding="utf-8"))
+                if DEFAULT_FEED_HEALTH_PATH.is_file()
+                else build_feed_health_martingales()
+            )
+            e_vals = [float(v.get("e_value", 1.0)) for v in (fh_doc.get("loaders") or {}).values()]
+            layer_deltas = [float(prior_layers[k]["signals"].get("equation_batch_log_odds_delta", 0.0)) for k in prior_layers]
+            spc_rep = montgomery_spc_drift_monitor(layer_deltas, target_mean=0.0, target_std=0.05)
+            e_layer = e_process_monitor([min(1.0, max(0.0, 0.5 + d)) for d in layer_deltas], null_mean=0.5, bet_fraction=0.25)
+            wave5_packet_block = {
+                "e_value": e_layer["e_value"],
+                "feed_health_min_e_value": round(min(e_vals), 4) if e_vals else 1.0,
+                "conformal_band": cband,
+                "kl_vs_market_nats": kl_divergence_bernoulli_nats(p_post, p_mkt_est),
+                "montgomery_spc_status": {
+                    "any_drift_alert": spc_rep["any_drift_alert"],
+                    "cusum_out_of_control": spc_rep["cusum_out_of_control"],
+                    "ewma_out_of_control": spc_rep["ewma_out_of_control"],
+                },
+            }
+        except Exception:
+            pass
         signals.update({
             "entered_last_after_25_layers": len(prior_layers) == 25,
             "market_spread": market_spread if market_spread is not None else "market_spread: unassigned at build time",
@@ -1018,7 +1143,10 @@ def execute_single_layer(
             "action_network_book_signals_count": len(an_signals),
             "ece_protocol": FROZEN_ECE_PROTOCOL,
             "calibration_intercept_slope": cal_slope,
-            "post_price_check_signal": round(prior_25_sum * (1.0 - market_weight) + mkt_term * market_weight + base_val, 6),
+            "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+            "post_price_check_signal": post_sig_val,
+            **wave5_packet_block,
         })
 
     output = {

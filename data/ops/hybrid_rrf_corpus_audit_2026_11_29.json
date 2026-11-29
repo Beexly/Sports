@@ -1,0 +1,142 @@
+{
+  "schema": "hybrid_rrf_corpus_audit_v1",
+  "generated_utc": "2026-11-29T08:20:34.080935+00:00",
+  "k_rrf": 60,
+  "bm25_params": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "indexed_documents_count": 94,
+  "benchmarks": {
+    "anytime-valid e-process confidence sequences": [
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/DEEP-DIG-OUTSIDE-THE-BOX-2026-11-28.md",
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "bm25_score": 16.3965,
+        "dense_rank": 1,
+        "dense_cosine": 0.1091
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/DEEP-DIG-WAVE5-ABSTRACT-2026-11-28.md",
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "bm25_score": 11.6566,
+        "dense_rank": 2,
+        "dense_cosine": 0.067
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/csiszar-shields-EXTRACTION.md",
+        "rrf_score": 0.031258,
+        "bm25_rank": 3,
+        "bm25_score": 10.1683,
+        "dense_rank": 5,
+        "dense_cosine": 0.044
+      }
+    ],
+    "absorbing chain fundamental matrix Grinstead Snell": [
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/grinstead-snell-EXTRACTION.md",
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "bm25_score": 21.2549,
+        "dense_rank": 1,
+        "dense_cosine": 0.1204
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/DEEP-DIG-WAVE5-ABSTRACT-2026-11-28.md",
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "bm25_score": 17.388,
+        "dense_rank": 2,
+        "dense_cosine": 0.0917
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/FINDING-TO-MATH-MAP-2026-11-28.md",
+        "rrf_score": 0.031498,
+        "bm25_rank": 3,
+        "bm25_score": 17.2452,
+        "dense_rank": 4,
+        "dense_cosine": 0.0714
+      }
+    ],
+    "CLIPP Ben Jenkins offensive linemen tracking": [
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/clipp-EXTRACTION.md",
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "bm25_score": 25.2438,
+        "dense_rank": 1,
+        "dense_cosine": 0.2127
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/INTAKE-CHECKLIST-2026-11-28.md",
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "bm25_score": 22.8844,
+        "dense_rank": 2,
+        "dense_cosine": 0.1517
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/RED-TEAM-LINK-BATCHES-2026-11-28.md",
+        "rrf_score": 0.031746,
+        "bm25_rank": 3,
+        "bm25_score": 19.6534,
+        "dense_rank": 3,
+        "dense_cosine": 0.0886
+      }
+    ],
+    "Baker McHale forecasting exact scores NFL": [
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/baker-mchale-forecasting-exact-scores-nfl-EXTRACTION.md",
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "bm25_score": 15.6637,
+        "dense_rank": 1,
+        "dense_cosine": 0.1453
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/springer-nfl-data-analytics-ml-ABSTRACT-ONLY.md",
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "bm25_score": 13.7623,
+        "dense_rank": 2,
+        "dense_cosine": 0.1079
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/WIRING-ORDER-V2-CALIBRATION-2026-11-29.md",
+        "rrf_score": 0.031746,
+        "bm25_rank": 3,
+        "bm25_score": 9.9246,
+        "dense_rank": 3,
+        "dense_cosine": 0.0572
+      }
+    ],
+    "Michels dissertation kernel smoothing null pipeline": [
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/michels-dissertation-2024-EXTRACTION.md",
+        "rrf_score": 0.032522,
+        "bm25_rank": 1,
+        "bm25_score": 19.8265,
+        "dense_rank": 2,
+        "dense_cosine": 0.1492
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/RED-TEAM-SUPPLEMENT-2026-11-28.md",
+        "rrf_score": 0.032002,
+        "bm25_rank": 2,
+        "bm25_score": 18.4612,
+        "dense_rank": 3,
+        "dense_cosine": 0.0996
+      },
+      {
+        "doc_path": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/bielefeld-michels-dissertation-FETCH-FAILURE.md",
+        "rrf_score": 0.031545,
+        "bm25_rank": 6,
+        "bm25_score": 9.9044,
+        "dense_rank": 1,
+        "dense_cosine": 0.1622
+      }
+    ]
+  }
+}

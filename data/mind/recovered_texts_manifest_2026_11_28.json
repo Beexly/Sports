@@ -35,5 +35,12 @@
   "camp_1911_mentions_in_local_corpus": 17,
   "vm_full_library_path": "\\home\\hatch\\workspace\\full-library-2026-11-12\\text",
   "vm_full_library_accessible_on_windows_host": false,
-  "genuine_blocker": "/home/hatch/workspace/full-library-2026-11-12/text is on Motif Linux VM, not present on Windows host; Camp 1911 PDF OCR + Tolman full-text re-extraction blocked locally until VM sync."
+  "genuine_blocker": "/home/hatch/workspace/full-library-2026-11-12/text is on Motif Linux VM, not present on Windows host; Camp 1911 PDF OCR + Tolman full-text re-extraction blocked locally until VM sync.",
+  "wave5_step2_ocr_audit": {
+    "dead_scan_stub_count": 14,
+    "dixon_coles_stub_chars": 17,
+    "vm_only_blocker_confirmed": true,
+    "book_drop_wave1_manifest": "data/mind/needed_books_acquisition_manifest_2026_11_29.json",
+    "book_drop_wave2_manifest": "data/mind/garrett_wave2_books_and_datasets_manifest_2026_11_29.json"
+  }
 }

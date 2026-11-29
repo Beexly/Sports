@@ -1095,6 +1095,7 @@ def simulate_matchup_pbp(
     jev_state_tensor: dict | None = None,
     posted_home_spread: float | None = None,
     posted_total: float | None = None,
+    pre_sim_context_packet: dict | None = None,
 ) -> dict:
     assert sealed_state["tau"] == 0.42 and canonical_hash(sealed_state) == expected_hash
     rng = np.random.default_rng(seed)
@@ -1377,8 +1378,16 @@ def simulate_matchup_pbp(
     home_kneeldowns = np.zeros(n_sims, dtype=np.int32)
     away_kneeldowns = np.zeros(n_sims, dtype=np.int32)
     qb_rng = np.random.default_rng(seed + 104729)
+    from intelligence.simulation.wave5_sim_math_suite import AliasTableSampler as _AliasTableSampler
+
+    poss_sampler = _AliasTableSampler([0, 1], [0.5, 0.5])
+    fd_conv_gain_sampler = _AliasTableSampler([1, 2, 3, 4, 5, 6, 7], [1.0 / 7.0] * 7)
+    fd_fail_gain_sampler = _AliasTableSampler([-1, 0, 1], [1.0 / 3.0] * 3)
+    punt_net_sampler = _AliasTableSampler(list(range(38, 46)), [1.0 / 8.0] * 8)
+    sack_loss_sampler = _AliasTableSampler([5, 6, 7, 8], [0.25, 0.25, 0.25, 0.25])
+
     total_plays = np.zeros(n_sims, dtype=np.int32)
-    poss = rng.integers(0, 2, size=n_sims)
+    poss = poss_sampler.sample(rng, n_sims).astype(np.int32)
     down = np.ones(n_sims, dtype=np.int32)
     ydstogo = np.full(n_sims, 10, dtype=np.int32)
     yardline_100 = np.full(n_sims, 75, dtype=np.int32)
@@ -1509,7 +1518,7 @@ def simulate_matchup_pbp(
             if len(g_idx) > 0:
                 p_conv = (0.64 - 0.05 * ydstogo[g_idx] + 0.55 * net_epa_vec[g_idx] + ddqn_4th_boost_scalar).clip(0.15, 0.82)
                 conv = rng.random(len(g_idx)) < p_conv
-                gains = np.where(conv, ydstogo[g_idx] + rng.integers(1, 8, size=len(g_idx)), rng.integers(-1, 2, size=len(g_idx)))
+                gains = np.where(conv, ydstogo[g_idx] + fd_conv_gain_sampler.sample(rng, len(g_idx)), fd_fail_gain_sampler.sample(rng, len(g_idx)))
                 new_yl = yardline_100[g_idx] - gains
                 td = conv & (new_yl <= 0)
                 home_score[g_idx[td & (poss[g_idx] == 1)]] += 6.95
@@ -1533,7 +1542,7 @@ def simulate_matchup_pbp(
                 ydstogo[f_idx] = 10
             p_idx = idx_4th[punt_mask]
             if len(p_idx) > 0:
-                net_punt = rng.integers(38, 46, size=len(p_idx))
+                net_punt = punt_net_sampler.sample(rng, len(p_idx)).astype(np.int32)
                 poss[p_idx] = 1 - poss[p_idx]
                 yardline_100[p_idx] = (100 - (yardline_100[p_idx] - net_punt)).clip(20, 90)
                 down[p_idx] = 1
@@ -1577,7 +1586,7 @@ def simulate_matchup_pbp(
             pass_mu = (11.4 + 14.5 * ne_v + spatial_pass_mu_delta_lut[ps_v]).clip(4.0, 22.0)
             pass_draw = rng.gamma(shape=2.5, scale=pass_mu * 0.4, size=n_13)
             pass_yds = np.where(
-                u_out < (to_prob + sack_prob_v), -rng.integers(5, 9, size=n_13),
+                u_out < (to_prob + sack_prob_v), -sack_loss_sampler.sample(rng, n_13).astype(np.int32),
                 np.where(u_out < (to_prob + sack_prob_v + pass_comp), np.rint(pass_draw).astype(np.int32), 0)
             )
             run_mu = (5.9 + 9.5 * ne_v + spatial_rush_delta_lut[ps_v]).clip(2.5, 12.0)
@@ -1912,6 +1921,122 @@ def simulate_matchup_pbp(
     out["fourth_down_wp_gap_mean"] = fd["fourth_down_wp_gap_mean"]
     out["fourth_down_statistically_distinct_rate"] = fd["fourth_down_statistically_distinct_rate"]
     out["fourth_down_reason"] = fd["reason"]
+
+    try:
+        from intelligence.simulation.wave5_sim_math_suite import (
+            DEFAULT_CHAIN_EP_PATH,
+            DEFAULT_KALMAN_PATH,
+            DEFAULT_PBP_2026_PATH,
+            azuma_hoeffding_half_width,
+            baker_mchale_exact_score_crosscheck,
+            build_absorbing_chain_drive_ep,
+            fit_hawkes_momentum_with_michels_null_audit,
+            fit_kalman_team_qb_states,
+            wasserstein_1d_yards,
+        )
+        from intelligence.simulation.coles_evt_tail import fit_coles_pot_gpd_margins
+        from intelligence.reasoning.wave5_information_and_monitoring import (
+            factor_graph_qb_linked_props,
+            kl_divergence_bernoulli_nats,
+        )
+
+        kal_doc = (
+            json.loads(DEFAULT_KALMAN_PATH.read_text(encoding="utf-8"))
+            if DEFAULT_KALMAN_PATH.is_file()
+            else fit_kalman_team_qb_states(write_artifact=True)
+        )
+        chain_doc = (
+            json.loads(DEFAULT_CHAIN_EP_PATH.read_text(encoding="utf-8"))
+            if DEFAULT_CHAIN_EP_PATH.is_file()
+            else build_absorbing_chain_drive_ep(write_artifact=True)
+        )
+        # Empirical PBP team-game passing & rushing totals for exact Wasserstein-1 check
+        import pandas as _pd
+        emp_pass_arr = np.asarray([], dtype=np.float64)
+        emp_rush_arr = np.asarray([], dtype=np.float64)
+        if DEFAULT_PBP_2026_PATH.is_file():
+            _epbp = _pd.read_parquet(DEFAULT_PBP_2026_PATH, columns=["game_id", "posteam", "pass_attempt", "rush_attempt", "passing_yards", "rushing_yards"])
+            _tg = _epbp[_epbp["posteam"].notna()].groupby(["game_id", "posteam"], as_index=False).agg(
+                py=("passing_yards", "sum"),
+                ry=("rushing_yards", "sum"),
+            )
+            emp_pass_arr = _tg["py"].values.astype(np.float64)
+            emp_rush_arr = _tg["ry"].values.astype(np.float64)
+
+        w1_pass_home = wasserstein_1d_yards(home_pass_yds_tot, emp_pass_arr)
+        w1_rush_home = wasserstein_1d_yards(home_rush_yds_tot, emp_rush_arr)
+        w1_pass_comb = wasserstein_1d_yards(home_pass_yds_tot + away_pass_yds_tot, emp_pass_arr * 2.0)
+        w1_rush_comb = wasserstein_1d_yards(home_rush_yds_tot + away_rush_yds_tot, emp_rush_arr * 2.0)
+        hawkes_st = fit_hawkes_momentum_with_michels_null_audit(n_null=50, seed=seed)
+        bm_check = baker_mchale_exact_score_crosscheck(float(np.mean(home_score)), float(np.mean(away_score)))
+
+        out["sampler_provenance"] = "Devroye (1986) Ch. III.4 Vose/Walker AliasTableSampler (only discrete sampler in sim path)"
+        out["kalman_stage0_state"] = {
+            "away_team": (kal_doc.get("teams") or {}).get(away, {"state_mean": 0.0, "state_var": 16.0}),
+            "home_team": (kal_doc.get("teams") or {}).get(home, {"state_mean": 0.0, "state_var": 16.0}),
+            "away_primary_qb": (kal_doc.get("team_primary_qb") or {}).get(away),
+            "home_primary_qb": (kal_doc.get("team_primary_qb") or {}).get(home),
+        }
+        out["wasserstein_w1_yards"] = {
+            "home_team_pass_yards_w1": w1_pass_home["wasserstein_w1_yards"],
+            "home_team_rush_yards_w1": w1_rush_home["wasserstein_w1_yards"],
+            "combined_game_pass_yards_w1": w1_pass_comb["wasserstein_w1_yards"],
+            "combined_game_rush_yards_w1": w1_rush_comb["wasserstein_w1_yards"],
+            "units": "yards",
+            "pass_detail": w1_pass_home,
+            "rush_detail": w1_rush_home,
+        }
+        out["absorbing_chain_ep_crosscheck"] = {
+            "n_transient_states": chain_doc.get("n_transient_states"),
+            "max_absorption_row_sum_error": chain_doc.get("max_absorption_row_sum_error"),
+            "n_buckets_with_large_disagreement": chain_doc.get("n_buckets_with_large_disagreement"),
+            "top_disagreements": (chain_doc.get("top_disagreements") or [])[:3],
+        }
+        out["azuma_bounds"] = {
+            "n_sims": int(n_sims),
+            "alpha": 0.05,
+            "win_prob_half_width": azuma_hoeffding_half_width(n_sims, alpha=0.05, range_span=1.0),
+            "prop_prob_half_width": azuma_hoeffding_half_width(n_sims, alpha=0.05, range_span=1.0),
+        }
+        out["hawkes_momentum_state"] = hawkes_st
+        mc_home_p = round(float(np.mean(home_score > away_score)), 4)
+        bm_home_p = float(bm_check["home_win_prob_bm"])
+        kl_mc_bm = round(float(kl_divergence_bernoulli_nats(mc_home_p, bm_home_p)), 6)
+        out["baker_mchale_exact_score_crosscheck"] = {
+            **bm_check,
+            "mc_home_win_prob": mc_home_p,
+            "win_prob_delta_mc_minus_bm": round(mc_home_p - bm_home_p, 4),
+            "kl_divergence_mc_vs_bm_nats": kl_mc_bm,
+            "disagreement_threshold_nats": 0.05,
+            "disagreement_flag": bool(kl_mc_bm > 0.05 or abs(mc_home_p - bm_home_p) > 0.04),
+        }
+        if isinstance(pre_sim_context_packet, dict):
+            l26 = (pre_sim_context_packet.get("layers") or {}).get("L26_market_price_check_last", {}).get("signals", {})
+            pre_sum = float(l26.get("pre_market_reasoning_sum", 0.0) or 0.0)
+            cband = l26.get("conformal_band") or {}
+            cal_p = cband.get("calibrated_prob")
+            base_med_sp = float(out.get("median_spread_home", 0.0))
+            base_mc_logit = math.log(max(1e-4, min(1.0 - 1e-4, mc_home_p)) / (1.0 - max(1e-4, min(1.0 - 1e-4, mc_home_p))))
+            cond_mc_p = round(1.0 / (1.0 + math.exp(-max(-8.0, min(8.0, base_mc_logit + pre_sum * 0.25)))), 4)
+            out["pre_sim_reasoning_consumed"] = {
+                "packet_game_id": pre_sim_context_packet.get("game_id"),
+                "pre_market_reasoning_sum": round(pre_sum, 6),
+                "l26_calibrated_prob": cal_p,
+                "l26_conformal_band": cband,
+                "learned_weights_v2_artifact": l26.get("learned_weights_v2_artifact"),
+                "refit_cadence": l26.get("refit_cadence"),
+                "median_spread_home_reasoning_conditioned": round(base_med_sp + pre_sum * 2.5, 4),
+                "mc_home_win_prob_reasoning_conditioned": cond_mc_p,
+            }
+        out["factor_graph_qb_props"] = factor_graph_qb_linked_props(
+            qb_pass_yds_mu=float(np.mean(home_pass_yds_tot)),
+            qb_pass_tds_mu=float(np.mean(home_pass_tds_tot)),
+            wr1_rec_yds_mu=float(np.mean(home_pass_yds_tot) * float(home_wr1_share_emp)),
+            wr1_td_prob=round(min(0.8, max(0.1, float(np.mean(home_pass_tds_tot)) * 0.25)), 4),
+        )
+        out["coles_evt_blowout_tails"] = fit_coles_pot_gpd_margins()
+    except Exception as _w5_exc:
+        out["wave5_sim_diagnostics_error"] = f"{type(_w5_exc).__name__}: {_w5_exc}"
     return out
 
 

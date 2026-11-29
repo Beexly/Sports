@@ -1,0 +1,98 @@
+{
+  "schema": "feed_health_martingales_v1",
+  "generated_utc": "2026-11-29T08:20:27.114916+00:00",
+  "loader_count": 7,
+  "loaders": {
+    "ngs_2026_statboard": {
+      "path": "docs/data-sources/research/2026-10-13/ngs/ngs_statboard_2026-10-13.json",
+      "exists": true,
+      "row_count": 12,
+      "e_value": 3.247321,
+      "confidence_sequence_95": {
+        "lower": 0.496465,
+        "upper": 1.0,
+        "radius": 0.503535
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    },
+    "injuries_2026": {
+      "path": "data/nflverse/injuries_2026.csv",
+      "exists": true,
+      "row_count": 2725,
+      "e_value": 4.630342,
+      "confidence_sequence_95": {
+        "lower": 0.469899,
+        "upper": 1.0,
+        "radius": 0.332994
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    },
+    "ftn_charting_2026": {
+      "path": "data/nflverse/ftn_charting_2026.parquet",
+      "exists": true,
+      "row_count": 18019,
+      "e_value": 11.863231,
+      "confidence_sequence_95": {
+        "lower": 0.667006,
+        "upper": 1.0,
+        "radius": 0.332994
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    },
+    "play_by_play_2026": {
+      "path": "intelligence/coaching/data/play_by_play_2026.parquet",
+      "exists": true,
+      "row_count": 18738,
+      "e_value": 2.024774,
+      "confidence_sequence_95": {
+        "lower": 0.303663,
+        "upper": 0.969651,
+        "radius": 0.332994
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    },
+    "action_network_v2": {
+      "path": "artifacts/gapbreak/actionnetwork.com/api_actionnetwork_com_web_v2_scoreboard_nfl_book_ds_15_periods_event.json",
+      "exists": true,
+      "row_count": 4,
+      "e_value": 3.247321,
+      "confidence_sequence_95": {
+        "lower": 0.496465,
+        "upper": 1.0,
+        "radius": 0.503535
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    },
+    "firecrawl_espn_injuries": {
+      "path": "artifacts/gapbreak/firecrawl_all_extracts/espn_nfl_injuries.json",
+      "exists": false,
+      "row_count": 0,
+      "e_value": 0.512909,
+      "confidence_sequence_95": {
+        "lower": 0.0,
+        "upper": 0.782442,
+        "radius": 0.782442
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    },
+    "nemotron_vision_soe": {
+      "path": "intelligence/vision/data/sep_with_soe_pre_week6_2026.parquet",
+      "exists": true,
+      "row_count": 522,
+      "e_value": 11.863231,
+      "confidence_sequence_95": {
+        "lower": 0.667006,
+        "upper": 1.0,
+        "radius": 0.332994
+      },
+      "spc_drift_alert": true,
+      "cusum_out_of_control": true
+    }
+  }
+}

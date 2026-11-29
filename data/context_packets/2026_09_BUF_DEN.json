@@ -13917,7 +13917,10 @@
           "capacity": 76125,
           "fill_ratio": null,
           "status": "crowd_attendance: missing at build time"
-        }
+        },
+        "venue_acoustic_noise_index": 0.23,
+        "venue_roof_profile": "outdoors",
+        "venue_false_start_efficiency": 0.11
       },
       "confidence": 0.7212,
       "provenance": {
@@ -43621,6 +43624,13 @@
           "down_distance_priors": 15
         },
         "scheme_advantage_delta": 0.022099,
+        "clock_iq_2026_atlas": {
+          "home_clock_iq": 40.0,
+          "away_clock_iq": 47.0,
+          "home_two_min_drill_poe": -2.7,
+          "home_hurry_up_sec": 25.3,
+          "source": "data/situational/nfl_2026_situational_atlas/clock-teams.csv"
+        },
         "L17_beat_reporter_and_coach_speak": {
           "posts_routed": 400,
           "tuesday_coach_speak_vs_sunday_0320am_verified": true,
@@ -54709,6 +54719,46 @@
         "yac_over_expected_per_rec": 1.093438,
         "ngs_2026_signals_count": 9,
         "vision_calibrated_soe_signals_count": 2,
+        "factor_graph_qb_linked_props": {
+          "joint_source": "docs/props/research/2026-10-13/sgp_correlations.json",
+          "n_team_games": 1088,
+          "pairwise_correlations": {
+            "qb_pass_yards~qb_pass_tds": 0.4977,
+            "qb_pass_yards~wr_rec_yards": 0.6995,
+            "qb_pass_yards~wr_anytime_td": 0.2692,
+            "qb_pass_tds~wr_rec_yards": 0.3716,
+            "qb_pass_tds~wr_anytime_td": 0.4927,
+            "wr_rec_yards~wr_anytime_td": 0.3251
+          },
+          "node_means": {
+            "qb_pass_yds_mu": 228.41,
+            "qb_pass_tds_mu": 1.465,
+            "wr1_rec_yds_mu": 70.19,
+            "wr1_td_prob": 0.3904
+          },
+          "joint_td_coupling_multiplier": 0.9974,
+          "copula_a13_status": "WIRED_NELSEN_2E_SKLAR_ARCHIMEDEAN",
+          "nelsen_copula_sgp": {
+            "rho_pearson": 0.6995,
+            "kendall_tau": 0.4932,
+            "theta_clayton": 1.9462,
+            "theta_gumbel": 1.9731,
+            "independence_joint_prob": 0.2228,
+            "gaussian_joint_prob": 0.3456,
+            "clayton_joint_prob": 0.3446,
+            "gumbel_upper_joint_prob": 0.3441,
+            "frechet_hoeffding_bounds": [
+              0.0,
+              0.4673
+            ],
+            "tail_dependence": {
+              "clayton_lambda_L": 0.7004,
+              "gumbel_lambda_U": 0.5791
+            },
+            "sgp_lift_gumbel_vs_indep": 1.5444,
+            "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Archimedean p.10, Gumbel p.33, Clayton p.124)"
+          }
+        },
         "layer_domain_signal": 0.121719,
         "competitor_floor_92_metrics_l22": {
           "separation_at_separation_point_ssp_yds": 2.6981,
@@ -66142,7 +66192,26 @@
           "z_slope_1": 0.911,
           "well_calibrated": true
         },
-        "post_price_check_signal": -0.275401
+        "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+        "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+        "post_price_check_signal": -0.275401,
+        "e_value": 0.932653,
+        "feed_health_min_e_value": 0.5129,
+        "conformal_band": {
+          "calibrated_prob": 0.3831,
+          "lower": 0.2661,
+          "upper": 0.5001,
+          "q_hat": 0.117,
+          "coverage_target": 0.9,
+          "n_cal": 1084,
+          "method": "split_conformal_barber_vovk"
+        },
+        "kl_vs_market_nats": 0.020885,
+        "montgomery_spc_status": {
+          "any_drift_alert": false,
+          "cusum_out_of_control": false,
+          "ewma_out_of_control": false
+        }
       },
       "confidence": 0.7216,
       "provenance": {

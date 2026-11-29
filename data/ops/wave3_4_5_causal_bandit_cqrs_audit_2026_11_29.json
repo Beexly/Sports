@@ -1,0 +1,321 @@
+{
+  "schema": "wave3_4_5_causal_bandit_cqrs_audit_v1",
+  "generated_utc": "2026-11-29T08:20:37.023917+00:00",
+  "effect_estimate": {
+    "estimand": "AIPW cross-fit ATE (n=5199)",
+    "workload": "nfl_rest_adv_ge3_from_games_harness_with_home_bye_iv",
+    "ate": 0.1812,
+    "se": 0.6073,
+    "ci95": [
+      -1.009,
+      1.3715
+    ],
+    "two_sided_p_value": 0.765369,
+    "bh_fdr_q_value": 0.918443,
+    "raw_propensity_overlap_fraction": 0.9981,
+    "overlap_positivity_pass": true,
+    "fold_direction_consistency": 0.6,
+    "loto_consistency": 1.0,
+    "placebo_p_value": 0.84,
+    "liu_promotion_gate_passed": false,
+    "wager_marginal_sensitivity_gamma_flip": 1.025,
+    "wager_sensitivity_detail": {
+      "aipw_ate_at_gamma_1": 0.1812,
+      "aipw_gamma_flip": 1.025,
+      "hajek_ate_at_gamma_1": 0.0426,
+      "hajek_gamma_flip": 1.025
+    },
+    "one_arm_and_self_normalized_ipw_boundary_noted": true,
+    "weak_iv_first_stage_F": 3956.5203,
+    "weak_iv_expected_2sls_bias_over_ols": 0.000253,
+    "balke_pearl_iv_bounds": {
+      "iv_assumptions_feasible": true,
+      "ace_lower_bound": -0.0571,
+      "ace_upper_bound": 0.1379,
+      "bound_width": 0.1949,
+      "citation": "Pearl (2009) Causality 2e Ch. 8 Balke-Pearl sharp nonparametric IV bounds",
+      "n_z1": 314,
+      "n_z0": 4885
+    },
+    "synthetic_control": {
+      "treated_post_effect": 14.080096,
+      "treated_mspe_ratio": 3.2198,
+      "placebo_rank_p_value": 0.3,
+      "n_units": 10,
+      "citation": "Cunningham Causal Inference: The Mixtape (Synthetic Control Placebo Rank)"
+    },
+    "pearl_dag_check": {
+      "treatment": "T_signal",
+      "outcome": "Y_outcome",
+      "adjustment_set": [
+        "divGame",
+        "season_scaled",
+        "spreadLineHome"
+      ],
+      "backdoor_valid": true,
+      "contains_treatment_descendant": false,
+      "intercepts_all_directed_paths": false,
+      "frontdoor_valid": false,
+      "citation": "Pearl, Glymour, Jewell (2016) Causal Inference in Statistics: A Primer",
+      "workload": "nfl_rest_adv_ge3_from_games_harness_with_home_bye_iv"
+    },
+    "hernan_robins_ende_gate": {
+      "is_non_intervention_exposure": true,
+      "ende_required_before_intervention_claim": true,
+      "citation": "Hernan & Robins What If (2026-08-19 365pp rev) Ch. 3 ENDE framework"
+    }
+  },
+  "yam_lopez_4th_down_atc": {
+    "estimand": "ATC strictly over conservative (punt/FG) matched plays",
+    "matched_conservative_plays_n": 24412,
+    "mean_go_minus_kick_wpa_per_matched_kick": 0.00818,
+    "median_team_season_win_cost_if_positive": 0.2164,
+    "lopez_sub_2yd_rounding_warning": {
+      "pct_of_ydstogo_le_2_recorded_as_1": 0.5916,
+      "note": "NFL yardage rounding records sub-2-yard downs as 4th-and-1, inflating naive go-error magnitude."
+    },
+    "citation": "Yam & Lopez (NESSIS 2017) + Baumer et al. (2023) Sec. 4th-down caveat"
+  },
+  "baumer_opponent_adjusted_ep": {
+    "n_teams": 32,
+    "mean_abs_season_pts_misallocated_without_opp_adj": 16.52,
+    "max_team_season_pts_misallocated": 46.53,
+    "equivalent_wins_at_33_pts_per_win": 0.5,
+    "baumer_literature_reference_pts": 124.8,
+    "baumer_printed_elo_bug_excluded": true,
+    "citation": "Baumer, Matthews, Nguyen (arXiv:2301.04001) without broken K-exponent Elo formula"
+  },
+  "decroos_vaep_calibration": {
+    "n_plays": 17713,
+    "target": "next_posteam_td_in_half (exact nflfastR half next-score TD definition)",
+    "class_prior_rate": 0.34861,
+    "class_prior_brier": 0.227082,
+    "ep_td_model_brier": 0.200837,
+    "brier_gain_over_prior": 0.026246,
+    "holdout_raw_brier": 0.202458,
+    "holdout_recalibrated_brier": 0.202512,
+    "summed_delta_calibration_drift_tds": -154.64,
+    "citation": "Decroos KU Leuven VAEP thesis (D1 red-team supplement: Brier warning & recalibration)"
+  },
+  "millington_powers_rf_comps": {
+    "target_player": "Jameis Winston",
+    "target_season": 2019,
+    "n_pool": 314,
+    "effective_sample_size_ess": 11.63,
+    "fragile_low_ess_lt_10": false,
+    "lin_jeon_rf_predicted_on_tgt": 432.61,
+    "top_5_comps": [
+      {
+        "player": "Jameis Winston",
+        "team": "TB",
+        "season": 2019,
+        "leaf_cooccurrence_weight": 0.1291,
+        "realized_on_tgt_throws": 421.0
+      },
+      {
+        "player": "Jared Goff",
+        "team": "LAR",
+        "season": 2019,
+        "leaf_cooccurrence_weight": 0.1168,
+        "realized_on_tgt_throws": 437.0
+      },
+      {
+        "player": "Tom Brady",
+        "team": "NE",
+        "season": 2019,
+        "leaf_cooccurrence_weight": 0.1107,
+        "realized_on_tgt_throws": 419.0
+      },
+      {
+        "player": "Carson Wentz",
+        "team": "PHI",
+        "season": 2019,
+        "leaf_cooccurrence_weight": 0.1061,
+        "realized_on_tgt_throws": 431.0
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "season": 2021,
+        "leaf_cooccurrence_weight": 0.1056,
+        "realized_on_tgt_throws": 414.0
+      }
+    ],
+    "citation": "Millington & Powers (J. Sports Analytics 2026) / Lin & Jeon (2006) treecomp ESS"
+  },
+  "albert_angelis_qb_perturbation": {
+    "n_qbs": 32,
+    "plus_1_td_total_rank_changes": 31,
+    "minus_5_int_mean_rank_shift": 4.5,
+    "plus_3_int_top6_elite_flips": 3,
+    "burke_int_sign_error_avoided": true,
+    "citation": "Albert & Angelis Jump Balls sensitivity audit (avoiding Burke INT sign error)"
+  },
+  "parikh_and_walkforward_gate": {
+    "parikh_qb_required_features_present": true,
+    "missing_qb_features": [],
+    "walk_forward_strictly_chronological": true,
+    "max_train_date": "2024-12-29",
+    "min_test_date": "2025-09-04",
+    "citations": [
+      "Parikh MIT MEng (2015)",
+      "Hamadani CS229 (2006)",
+      "Beal/Norman/Ramchurn (2020) negative template"
+    ]
+  },
+  "injury_return_hazards": {
+    "schema": "injury_return_hazards_v1",
+    "n_injury_rows": 6688,
+    "spell_status_filter": [
+      "Out",
+      "Doubtful"
+    ],
+    "censoring_rule": "right-censored when final Out/Doubtful spell week >= per-(season, team) max observed report week; consecutive spells bridge team bye weeks via team_active_weeks",
+    "censoring_scope_note": "Weekly injury reports track exit from Out/Doubtful game designations and censor end-of-team-season open spells; distinguishing healthy return from mid-season IR placement requires snap-count joins.",
+    "categories": {
+      "Ankle": {
+        "n_spells": 305,
+        "n_returned_events": 281,
+        "n_right_censored": 24,
+        "km_still_on_report_survival": {
+          "week_1": 0.4557,
+          "week_2": 0.2223,
+          "week_3": 0.0453,
+          "week_4": 0.0101,
+          "week_5": 0.0,
+          "week_6": 0.0
+        },
+        "nelson_aalen_cumulative_return_hazard": {
+          "week_1": 0.5443,
+          "week_2": 1.0565,
+          "week_3": 1.8528,
+          "week_4": 2.6305,
+          "week_5": 3.6305,
+          "week_6": 3.6305
+        }
+      },
+      "Concussion": {
+        "n_spells": 221,
+        "n_returned_events": 205,
+        "n_right_censored": 16,
+        "km_still_on_report_survival": {
+          "week_1": 0.2534,
+          "week_2": 0.0806,
+          "week_3": 0.0161,
+          "week_4": 0.0081,
+          "week_5": 0.0,
+          "week_6": 0.0
+        },
+        "nelson_aalen_cumulative_return_hazard": {
+          "week_1": 0.7466,
+          "week_2": 1.4284,
+          "week_3": 2.2284,
+          "week_4": 2.7284,
+          "week_5": 3.7284,
+          "week_6": 3.7284
+        }
+      },
+      "Hamstring": {
+        "n_spells": 285,
+        "n_returned_events": 268,
+        "n_right_censored": 17,
+        "km_still_on_report_survival": {
+          "week_1": 0.5053,
+          "week_2": 0.1697,
+          "week_3": 0.0373,
+          "week_4": 0.0093,
+          "week_5": 0.0,
+          "week_6": 0.0
+        },
+        "nelson_aalen_cumulative_return_hazard": {
+          "week_1": 0.4947,
+          "week_2": 1.1589,
+          "week_3": 1.9393,
+          "week_4": 2.6893,
+          "week_5": 3.6893,
+          "week_6": 3.6893
+        }
+      },
+      "Knee": {
+        "n_spells": 389,
+        "n_returned_events": 355,
+        "n_right_censored": 34,
+        "km_still_on_report_survival": {
+          "week_1": 0.4113,
+          "week_2": 0.1828,
+          "week_3": 0.0846,
+          "week_4": 0.0356,
+          "week_5": 0.0204,
+          "week_6": 0.0102
+        },
+        "nelson_aalen_cumulative_return_hazard": {
+          "week_1": 0.5887,
+          "week_2": 1.1442,
+          "week_3": 1.6813,
+          "week_4": 2.2602,
+          "week_5": 2.6888,
+          "week_6": 3.1888
+        }
+      },
+      "Shoulder": {
+        "n_spells": 115,
+        "n_returned_events": 103,
+        "n_right_censored": 12,
+        "km_still_on_report_survival": {
+          "week_1": 0.3391,
+          "week_2": 0.0848,
+          "week_3": 0.0283,
+          "week_4": 0.0141,
+          "week_5": 0.0,
+          "week_6": 0.0
+        },
+        "nelson_aalen_cumulative_return_hazard": {
+          "week_1": 0.6609,
+          "week_2": 1.4109,
+          "week_3": 2.0775,
+          "week_4": 2.5775,
+          "week_5": 3.5775,
+          "week_6": 3.5775
+        }
+      }
+    },
+    "xie_ordinal_practice_ramps": {
+      "low_to_med_transitions": 636,
+      "direct_low_to_high_critical": 263,
+      "citation": "Xie ordinal injury causal ramp: low-to-medium jumps elevate risk; direct DNP->FP is highest hazard"
+    }
+  },
+  "cqrs_event_replay_and_queue": {
+    "schema": "cqrs_sweep_projection_v1",
+    "events_replayed": 4051,
+    "unique_projected_items": 3983,
+    "duplicate_events_caught_by_replay": 68,
+    "duplicate_by_item_key": 0,
+    "duplicate_by_normalized_hook": 68,
+    "ner_entity_recovery": {
+      "missing_id_or_author_before_ner": 0,
+      "missing_id_or_author_after_ner": 0,
+      "recovered_via_handles_or_arxiv": 0,
+      "handles_extracted_total": 814,
+      "arxiv_ids_extracted_total": 18
+    },
+    "ig_pm_littles_law_mmm_queue": {
+      "active_days": 13,
+      "arrival_rate_lambda_per_day": 311.62,
+      "observed_daily_batch_mean": 311.62,
+      "parallel_lanes_m": 3,
+      "empirical_p95_service_rate_mu_per_lane_day": 256.6,
+      "utilization_rho": 0.4048,
+      "erlang_c_prob_wait": 0.145225,
+      "erlang_c_mean_queue_wait_Wq_days": 0.000317,
+      "erlang_c_total_sojourn_W_days": 0.004214,
+      "littles_law_predicted_L": 1.3132,
+      "formula": "Erlang-C M/M/m with p95 empirical lane capacity mu (not synthetic lambda multiple)"
+    },
+    "citations": [
+      "Betts et al. CQRS & Event Sourcing (2012)",
+      "Kreps I Heart Logs (2014)",
+      "IG-PM Queueing / Erlang-C / Little's Law"
+    ]
+  }
+}

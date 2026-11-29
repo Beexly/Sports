@@ -1,0 +1,2764 @@
+{
+  "schema": "garrett_wave2_books_and_datasets_manifest_v1",
+  "generated_utc": "2026-11-29T08:13:28.755125+00:00",
+  "total_local_files_audited": 55,
+  "pdf_files_audited": 47,
+  "unique_new_pdfs_beyond_wave1": 39,
+  "unique_sha256_in_wave2_pdfs": 44,
+  "epub_result": {
+    "filename": "Weighing the Odds in Sports Betting (King Yao) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+    "status": "VERIFIED_EPUB",
+    "sha256": "c02401a4bef98234d4ee30fc8026c01de8fa2eca91a563f89d87bf75e6f91581",
+    "bytes": 1341760,
+    "chapters": 33,
+    "extracted_chars": 392022,
+    "first_lines": [
+      "ch.2 (01_title.html): Title page WEIGHING THE ODDS IN SPORTS BETTING by King Yao Pi Yee Press",
+      "ch.3 (02_copyright.html): Copyright page copyright  2007, 2008, 2011 by King Yao All rights reserved. Inquiries should be addressed to "
+    ],
+    "term_hits": {
+      "key number": [
+        {
+          "chapter": 31,
+          "snippet": " dogs), but it may cost more on certain key numbers. Cents: a measurement of differences in money lines. See chapter 3 for more details. Cha"
+        }
+      ],
+      "teaser": [
+        {
+          "chapter": 5,
+          "snippet": "s Half Point and Push Percentage Parlay Teaser ROI Expected ROI Money Management Smart money management Stupid money management Betting in L"
+        },
+        {
+          "chapter": 8,
+          "snippet": "% x 60% = 15% or +567 in the money line Teaser A teaser is a parlay bet in which each team is given a set number of additional points. The p"
+        }
+      ],
+      "closing line": [
+        {
+          "chapter": 25,
+          "snippet": "ill favor one team and lines will move. Closing lines often differ from opening lines. Most line movement comes early, as the sharp bettors "
+        }
+      ],
+      "Kelly": [
+        {
+          "chapter": 8,
+          "snippet": "nces. There are good tools, such as the Kelly Criterion, that will help answer the right amount to bet given a certain bankroll, but these t"
+        },
+        {
+          "chapter": 30,
+          "snippet": "t sizing. We all agreed on a particular Kelly fraction, though in order to determine the proper wager with the Kelly Criterion, you need to "
+        }
+      ],
+      "vig": [
+        {
+          "chapter": 5,
+          "snippet": " of a Half Win Spreadsheet Value of the Vig My RSW Picks for 2006 Conclusion Chapter 9 NFL Parlay Cards Break-Even Rates Advantage Profitabi"
+        },
+        {
+          "chapter": 8,
+          "snippet": "panying money lines as well, called the vigorish, the vig or the juice. Typically, the vig is -110; you have to risk 110 in order to win 100"
+        }
+      ],
+      "vigorish": [
+        {
+          "chapter": 8,
+          "snippet": "panying money lines as well, called the vigorish, the vig or the juice. Typically, the vig is -110; you have to risk 110 in order to win 100"
+        },
+        {
+          "chapter": 9,
+          "snippet": "free plays, better parlay odds, reduced vigorish lines, free food, and entry into a lottery for a new car or house. Some of these promotions"
+        }
+      ],
+      "Elo": [
+        {
+          "chapter": 6,
+          "snippet": "Values Table 24 Kentucky Derby Winners Below 10-1 Table 25 Kentucky Derby Winners Above 10-1 Table 26 Number of Entrants in Major Races Tabl"
+        },
+        {
+          "chapter": 8,
+          "snippet": " the die comes up 5 or 6, you lose $3. Below are the probabilities of each roll and the results. The last column shows the multiplication of"
+        }
+      ],
+      "Poisson": [
+        {
+          "chapter": 18,
+          "snippet": " 15%). This prop looks like it fits the Poisson distribution. The following is the explanation of the Poisson distribution in Stanford Wong'"
+        }
+      ],
+      "fantasy": [
+        {
+          "chapter": 5,
+          "snippet": "ptions Example Drawbacks Season Tickets Fantasy Sports Chapter 23 Internet and Media Internet Forums Good things about Internet forums Bad t"
+        },
+        {
+          "chapter": 28,
+          "snippet": "ion on the Final Four tickets was zero. Fantasy Sports In fantasy sports, team owners use their projections of player performances to draft "
+        }
+      ],
+      "sharp": [
+        {
+          "chapter": 5,
+          "snippet": "e Ready for Opening Lines Lines Getting Sharper Angles College football: returning starters Baseball angle: sign-stealing Use Statistics in "
+        },
+        {
+          "chapter": 7,
+          "snippet": "sports-betting book that I recommend is Sharp Sports Betting by Stanford Wong. A few other sports-betting titles contain good information, i"
+        }
+      ]
+    }
+  },
+  "ipynb_result": {
+    "filename": "Pinnacle Sports Betting 2026 How to Master Line Value {IrGFKI4} - f129b735a8dd460bb23f9ccb31689995.ipynb",
+    "status": "VERIFIED_IPYNB",
+    "sha256": "6d799d58215e3290b89ff909e87d27d0e234d6fee68077265ccd495de191084f",
+    "bytes": 17296,
+    "n_cells": 3,
+    "extracted_chars": 15952,
+    "first_line": "# Pinnacle Sports Betting 2026 How to Master Line Value {IrGFKI4}"
+  },
+  "zip_datasets": [
+    {
+      "filename": "archive.zip",
+      "status": "EXTRACTED_WIRED",
+      "dest": "data/market/public_betting_splits_2026_11_27.csv",
+      "description": "Action Network 2026 NFL public betting & sharp money splits (364 games)",
+      "sha256": "e62c57b8fc36be82e9254ee6f7c5aae758e076d504336e7987235594f993b810",
+      "bytes": 25186,
+      "member_count": 1,
+      "sample_members": [
+        "public_betting_splits.csv"
+      ]
+    },
+    {
+      "filename": "archive (1).zip",
+      "status": "EXTRACTED_STORED",
+      "dest": "data/nflverse/espn_rosters_2026_11_27.csv",
+      "description": "ESPN 2026 NFL full player roster & injury status snapshot (5,111 players)",
+      "sha256": "78bb54ef2b3206b5911663572a7de043a8bf2591f2b5f6c43d7998c0d7492bf3",
+      "bytes": 243791,
+      "member_count": 1,
+      "sample_members": [
+        "espn_sports_data.csv"
+      ]
+    },
+    {
+      "filename": "archive (2).zip",
+      "status": "EXTRACTED_WIRED",
+      "dest": "data/situational/nfl_2026_situational_atlas/",
+      "description": "49 CSV situational/clock/venue/loudness/turf/weather/referee tables",
+      "sha256": "7601212c82d148028be1a872788794b773f6025aa9e08d2e2e732c1af5b807d8",
+      "bytes": 226489,
+      "member_count": 49,
+      "sample_members": [
+        "clock-moments.csv",
+        "clock-teams.csv",
+        "forecast.csv",
+        "loud-buckets.csv",
+        "loud-ghosts.csv",
+        "loud-roofs.csv",
+        "loud-seasons.csv",
+        "loud-venues.csv"
+      ]
+    },
+    {
+      "filename": "archive (3).zip",
+      "status": "COMPLIANCE_HOLD_POLYMARKET_NOT_WIRED_TO_LIVE_ENGINE",
+      "dest": "NONE_QUARANTINED",
+      "description": "kalshi-polymarket-price-gaps-nov2026.csv excluded from repo and live engine per polymarket-hold compliance rule",
+      "sha256": "22c6e604a8a1376b5f99324c703bc28baad21248b5d85892b975d6a26406a31b",
+      "bytes": 33409,
+      "member_count": 1,
+      "sample_members": [
+        "kalshi-polymarket-price-gaps-nov2026.csv"
+      ]
+    },
+    {
+      "filename": "archive (4).zip",
+      "status": "EXTRACTED_WIRED",
+      "dest": "data/market/nfl_2026_odds_open_close.csv",
+      "description": "2026 NFL open/close probabilities, spreads, totals, and ATS outcomes (162 games, 21 bookmakers)",
+      "sha256": "a7bcfd07da82830eabd45c7bc559da608649a5311bba3b5c35246d07af471bfc",
+      "bytes": 10039,
+      "member_count": 1,
+      "sample_members": [
+        "nfl_2026_odds.csv"
+      ]
+    },
+    {
+      "filename": "archive (5).zip",
+      "status": "EXTRACTED_WIRED",
+      "dest": "data/calibration/vakyr_football_calibration_benchmark/",
+      "description": "VAKYR pre-match probability calibration benchmark across 38,241 matches",
+      "sha256": "fa97f84fc7e0a244ba2ded3954ee031a138450686ef001cd5c5c1f7c707532fe",
+      "bytes": 6430,
+      "member_count": 5,
+      "sample_members": [
+        "README.md",
+        "build_tables.py",
+        "calibration_by_month.csv",
+        "calibration_overall.csv",
+        "summary.json"
+      ]
+    }
+  ],
+  "pdf_results": [
+    {
+      "filename": "PickingWinners (1).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "fa2793361ee58627c5561ec90d40ae5be47cd6bbe85c4ea1f07a0e73b0e6a62d",
+      "bytes": 797874,
+      "pages": 33,
+      "extracted_chars": 89601,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: See discussions, stats, and author profiles for this publication at: https://www.researchgate.net/publication/",
+        "p.1: Picking Winners: Diversication through Portfolio Optimization",
+        "p.1: Article  in  Production and Operations Management  April 2023",
+        "p.1: DOI: 10.1111/poms.14013",
+        "p.1: CITATION"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 2,
+            "snippet": "ore, 117602, bizteocp@nus.edu.sg, We develop a general framework for selecting a small pool of candidate solutions to maximize the chances t"
+          },
+          {
+            "page": 3,
+            "snippet": "andidate is optimal. To this end, we develop a new approach in this paper to capture the \"diversification effect\" inherent in the portfolio"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 2,
+            "snippet": "ite program, sports betting pool, daily fantasy sport History: This paper was first submitted on March 21, 2022 and was accepted by Jasin St"
+          },
+          {
+            "page": 3,
+            "snippet": "a similar vein, a contestant in a daily fantasy sports contest chooses multiple lineups (of players) and hopes that one of the lineups selec"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Georgios Papageorgiou Dissertation Data Mining in Sports (1).pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "21f8845b4b88ecb97a7e827c24befcb0d20812534c104b3e7455dbfa2ad9ad19",
+      "bytes": 1670844,
+      "pages": 82,
+      "extracted_chars": 144800,
+      "pdf_title": "",
+      "pdf_author": "Eleni",
+      "first_lines": [
+        "p.1: Data Mining in Sports:",
+        "p.1: Daily NBA Player Performance",
+        "p.1: Prediction",
+        "p.1: Georgios Papageorgiou",
+        "p.1: SID: 3308200022"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 66,
+            "snippet": "d Cao, J., 2019. A Starting Point for Navigating the World of Daily Fantasy Basketball. The American Statistician, 73(2), pp.179-185. [22]"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "of this dissertation is to explore, develop and evaluate ML predictive models, each one focused separately on each player for Daily Player"
+          },
+          {
+            "page": 12,
+            "snippet": "zations, professional teams, helping develop the team, improving the results, noticing problems that are hard to find by people. The techno"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 3,
+            "snippet": "ily performance prediction in terms of Fantasy Points for each player and Lineup Optimization for betting purposes in Fantasy Tournaments."
+          },
+          {
+            "page": 5,
+            "snippet": "ction Overview .............. 13 2.2.3 Fantasy Points and Daily Fantasy Lineups .................................. 15 3 MAIN RESEARCH TOPI"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "fantasy2019.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "ff7bef46da7386fb3518e6230909c1f4eb52e7fd70ea26933f1e115902f8a7fb",
+      "bytes": 539082,
+      "pages": 30,
+      "extracted_chars": 54220,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: PREPRINT",
+        "p.1: Abstract",
+        "p.1: Daily fantasy sports (DFS) are weekly or daily online contests where real-game",
+        "p.1: performances of individual players are converted to fantasy points (FPTS). Users",
+        "p.1: select players for their lineup to maximize their FPTS within a set player salary"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 1,
+            "snippet": "y cap. This paper focuses on (1) the development of a method to forecast NFL player performance under uncertainty and (2) determining an opt"
+          },
+          {
+            "page": 3,
+            "snippet": "aily fantasy contests. One DFS study developed multiple statistical models to predict NFL quarterback FPTS using a backwards stepwise regres"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 1,
+            "snippet": "PREPRINT Abstract Daily fantasy sports (DFS) are weekly or daily online contests where real-game performances of individual"
+          },
+          {
+            "page": 2,
+            "snippet": "PREPRINT 1 Introduction Since 2003, fantasy sports have seen a 290% increase in users [1]. There is a growing market for users to take o"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "DFS_IJCSS.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "f799a9b8c907f6f4e578b30d5048bb8c1b7c35ac0d3fea310c0edb49babab997",
+      "bytes": 425763,
+      "pages": 15,
+      "extracted_chars": 40547,
+      "pdf_title": "Microsoft Word - Beal_IJCSS.docx",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: International Journal of Computer Science in Sport",
+        "p.1: Volume 19, Issue 2, 2020",
+        "p.1: Journal homepage: http://iacss.org/index.php?id=30",
+        "p.1: DOI: xxx",
+        "p.1: Optimising Daily Fantasy Sports Teams with"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 2,
+            "snippet": "ws, Ramchurn, & Chalkiadakis, 2012) developed algorithms to predict the performance of soccer teams and players in the Fantasy Premier Lea"
+          },
+          {
+            "page": 3,
+            "snippet": "and establishes a baseline for the development of future games where machines may be able to perform all the legwork for human players."
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 1,
+            "snippet": "php?id=30 DOI: xxx Optimising Daily Fantasy Sports Teams with Artificial Intelligence Ryan Beal, Timothy J. Norman and Sarvapali D. Ra"
+          },
+          {
+            "page": 2,
+            "snippet": "imated that over 50 million people play fantasy sports in the US while over 5 million people regularly play the Fantasy Premier League in"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "DFL-Opt _ A Daily Fantasy Lineup Optimizer (1).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "17f3200760124027c8d28cca2091472c3ee05c3b1de7ff8dd7af2e695f878fb9",
+      "bytes": 996346,
+      "pages": 34,
+      "extracted_chars": 38028,
+      "pdf_title": "DFL-Opt : A Daily Fantasy Lineup Optimizer",
+      "pdf_author": "Francis Aurori",
+      "first_lines": [
+        "p.1: Montclair State University",
+        "p.1: Montclair State University",
+        "p.1: Montclair State University Digital",
+        "p.1: Montclair State University Digital",
+        "p.1: Commons"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 4,
+            "snippet": "ftKings. [Method] The platform was developed using an optimization approach based on linear programming. Comparison of results was perfor"
+          },
+          {
+            "page": 6,
+            "snippet": "line-up optimization tool, which was developed and evaluated to help less-skilled or casual DFS participants in selecting combinations of p"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 1,
+            "snippet": "ing Projects 5-2020 DFL-Opt : A Daily Fantasy Lineup Optimizer DFL-Opt : A Daily Fantasy Lineup Optimizer Francis Aurori Montclair Stat"
+          },
+          {
+            "page": 2,
+            "snippet": "DFL-OPT: A DAILY FANTASY LINEUP OPTIMIZER A Paper Submitted to the Faculty of the Department of Computer"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "SarahNewell2017 (1).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "8dc5196d0d68928f299ed2b602279cf99dce1ccd1072316cf89f4e721982cec3",
+      "bytes": 1083135,
+      "pages": 64,
+      "extracted_chars": 102038,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Optimizing daily fantasy sports contests through stochastic integer programming",
+        "p.1: Sarah Newell",
+        "p.1: B.S.I.E., Kansas State University, 2017",
+        "p.1: A THESIS",
+        "p.1: submitted in partial fulfillment of the requirements for the degree"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 63,
+            "snippet": "mulation 83.4 (2007): 311-320. Easton, Kelly, George Nemhauser, and Michael Trick. \"The Traveling Tournament Problem Description and Bench"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "rth billions of dollars. This thesis develops optimization models for daily fantasy sports with an emphasis on tiered contests. A tiered co"
+          },
+          {
+            "page": 10,
+            "snippet": "t. The popularity of tiered contests developed rapidly because participants are attracted to the idea that, by paying a small entry fee, th"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 1,
+            "snippet": "Optimizing daily fantasy sports contests through stochastic integer programming by Sarah Newell B.S.I."
+          },
+          {
+            "page": 3,
+            "snippet": "millionaire attracts over 200,000 daily fantasy sports (DFS) contest entries each Sunday of the NFL season. Millions of people play fantasy"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "poster.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "cf0886efb76469aae8867faac86605ded2298c034cdcd7db4fbd39d5c6c2ccee",
+      "bytes": 729269,
+      "pages": 1,
+      "extracted_chars": 4296,
+      "pdf_title": "project_v03",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: ~450 players",
+        "p.1: Reinforcement Learning of Optimal Strategies",
+        "p.1: in Fantasy Football",
+        "p.1: What is DFS (Daily Fantasy Sports):",
+        "p.1: not Depth-first search J"
+      ],
+      "term_hits": {
+        "fantasy": [
+          {
+            "page": 1,
+            "snippet": "ement Learning of Optimal Strategies in Fantasy Football What is DFS (Daily Fantasy Sports): not Depth-first search J  Daily fantasy sports"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Strafford-OptimisingTheUseOfMachine(VoR).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "849356d3e5f3480edbd2c8bf0af93429083b5a43b6053b212b1d7ac1f9111bce",
+      "bytes": 779809,
+      "pages": 13,
+      "extracted_chars": 41884,
+      "pdf_title": "",
+      "pdf_author": "Caroline Fixter",
+      "first_lines": [
+        "p.1: Optimising the Use of Machine Learning and Computer",
+        "p.1: Vision in Sport: An Ecological Dynamics Perspective.",
+        "p.1: AULTON, Cavan, STRAFFORD, Ben <http://orcid.org/0000-0003-4506-9370>,",
+        "p.1: DAVIDS, Keith <http://orcid.org/0000-0003-1398-6123> and CHIU, Chuang-",
+        "p.1: Available from Sheffield Hallam University Research Archive (SHURA) at:"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 2,
+            "snippet": "ysis, its implementation in athlete development programs does not guarantee performance improvements. Developers typically design and impl"
+          },
+          {
+            "page": 3,
+            "snippet": "technologies could improve athlete development and performance preparation in sport by reducing practitioner workload, allowing athletes"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "2303.06021v4 (1).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "60373fb2b63c846c959e19fb3934497a6599c90e0fea68d710d72dda73df5349",
+      "bytes": 431509,
+      "pages": 17,
+      "extracted_chars": 75576,
+      "pdf_title": "Machine learning for sports betting: should model selection be based on accuracy or calibration?",
+      "pdf_author": "Conor Walsh; Alok Joshi;",
+      "first_lines": [
+        "p.1: Graphical Abstract",
+        "p.1: Machine learning for sports betting: should model selection be based on accuracy or calibration?",
+        "p.1: Conor Walsh, Alok Joshi",
+        "p.1: arXiv:2303.06021v4  [cs.LG]  1 Feb 2024",
+        "p.2: Highlights"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 2,
+            "snippet": "ealth by a third over a single season  Kelly betting only works with a well-calibrated model"
+          },
+          {
+            "page": 5,
+            "snippet": "of each bet can be determined using the Kelly criterion Kelly Jr (2011). The criterion identifies the optimal bet size by maximising the exp"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 1,
+            "snippet": "model selection be based on accuracy or calibration? Conor Walsh, Alok Joshi arXiv:2303.06021v4 [cs.LG] 1 Feb 2024"
+          },
+          {
+            "page": 2,
+            "snippet": "model selection be based on accuracy or calibration? Conor Walsh, Alok Joshi  Model calibration is more important than accuracy for sports"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "an opportunity to make a profit. The development of a proficient predictive model could therefore prove extremely lucrative. The National Ba"
+          },
+          {
+            "page": 9,
+            "snippet": "se probabilistic classifiers in detail below. 6.1. Candidate predictive Models The first candidate predictive model is LR. Suppose we have a"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "qt115957mb_noSplash_bea799008891e45db26fdfa13655589d.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "86aa73c0af3de899bbea0183f1d77e8ea9d2aa47140a5a7d5edc2babd9f83884",
+      "bytes": 3121345,
+      "pages": 90,
+      "extracted_chars": 122627,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: UNIVERSITY OF CALIFORNIA",
+        "p.1: Los Angeles",
+        "p.1: Beating the Book:",
+        "p.1: A Machine Learning Approach to Identifying",
+        "p.1: an Edge in NBA Betting Markets"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 4,
+            "snippet": "omplicated wagering method known as the Kelly criterion-a strategy that adjusts the amount of money wagered based on the size of the edge id"
+          },
+          {
+            "page": 8,
+            "snippet": ". . . . . . . . . . . . . . . 52 8 The Kelly Criterion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56 8.1 Deriving th"
+          }
+        ],
+        "vig": [
+          {
+            "page": 3,
+            "snippet": "cut of the betting pool (known as the \"vig\") that are baked into all wagers to maximize prots. Part two was the model building process in"
+          },
+          {
+            "page": 7,
+            "snippet": ". . . . . . . . . . . . . . . 9 2.4 The Vig or the Juice . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 2.5 \"Removing the"
+          }
+        ],
+        "vigorish": [
+          {
+            "page": 15,
+            "snippet": "e wagers (known in the industry as the \"vigorish\" or \"vig\") and thus drive revenue to their casino, no matter which team wins. For the entir"
+          },
+          {
+            "page": 23,
+            "snippet": "t of the bets. This cut is known as the vigorish, and more colloquially, the \"vig\" or the \"juice.\" So how does one calculate the juice? Let'"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 23,
+            "snippet": "pect these two events to sum to 1. See below: Given: P(A) + P(Ac) = 1 Let ... P(A) = Probability that Warriors win P(Ac) = Probability that"
+          },
+          {
+            "page": 34,
+            "snippet": "on that the game is played at a higher velocity today. Figure 4.2 shows the positive slope on the regression of pace by season demonstrated"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 6,
+            "snippet": "e his time checking box scores, playing fantasy sports, and reading electoral college maps, would eventually nd his way. ...also Steph Curr"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 83,
+            "snippet": "rger markets. Expert bettors (known as \"sharps\"), will have access to, not just the sportsbook odds of a matchup, but also the number of bet"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "fpsyg-17-1802549.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "5d36523c299995eb4dfdcb7f345333512faff7f9f0e85f8bd6915f34de02d6dc",
+      "bytes": 616233,
+      "pages": 9,
+      "extracted_chars": 54575,
+      "pdf_title": "Machine learning applications in sport: a scoping review",
+      "pdf_author": "Antonia Cattle",
+      "first_lines": [
+        "p.1: Frontiers in Psychology",
+        "p.1: frontiersin.org",
+        "p.1: TYPE Review",
+        "p.1: PUBLISHED 25 May 2026",
+        "p.1: DOI 10.3389/fpsyg.2026.1802549"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 1,
+            "snippet": "ION Cattle A, Johnston K, McAuley ABT, Kelly A and Baker J (2026) Machine learning applications in sport: a scoping review. Front. Psycho"
+          },
+          {
+            "page": 5,
+            "snippet": "sing cross-validated lasso regression (Kelly et al., 2022), and training load monitoring via comparative ML approaches (Vallance et al., 2"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 1,
+            "snippet": "esearch for Athlete and Youth Sport Development (RAYSD) Lab, Research Centre for Life and Sport Sciences (CLaSS), School of Health Science"
+          },
+          {
+            "page": 2,
+            "snippet": "s of talent identification, athlete development, and performance prediction. In the past, talent identi fication heavily relied on the cap"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Chen_SportsDataMining_Book 2010 (3).pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "ec4800b5658f2e583b5b3e91dfbde7b5feea85629c4551e970adbe242980e6a5",
+      "bytes": 1691667,
+      "pages": 176,
+      "extracted_chars": 339538,
+      "pdf_title": "Chapter",
+      "pdf_author": "Robert P. Schumaker",
+      "first_lines": [
+        "p.1: SPORTS DATA MINING",
+        "p.3: SPORTS DATA MINING",
+        "p.3: Robert P. Schumaker",
+        "p.3: Osama K. Solieman",
+        "p.3: Hsinchun Chen"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 79,
+            "snippet": "can assure fans and bettors alike that vigilance is taking place and that player and referee activity is being scrutinized. 5. CONCLUSIO"
+          },
+          {
+            "page": 107,
+            "snippet": "latively straight-forward and easy to navigate. 2.3 Cricket An amazing amount of cricket statistics has been collected and made availabl"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 17,
+            "snippet": "ns, tools and techniques began to be developed to better measure both player and team performance. These new methods of performance measu"
+          },
+          {
+            "page": 25,
+            "snippet": "acts that paid little money and thus develop this into a strategy to compete with larger payroll teams. It was simply a matter of picking"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 17,
+            "snippet": "rowth in recent years. Beginning with fantasy league players and sporting enthusiasts seeking an edge in predictions, tools and technique"
+          },
+          {
+            "page": 25,
+            "snippet": "s by applying them to the operation of fantasy baseball teams. From drafting players for their teams to the day to day managerial decisio"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 98,
+            "snippet": "in contrast to a slider with lateral or sharp downward motion. These systems have fairly high accuracy, around 90% recognition (Chen et al"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Machine Learning and Data Mining for Sports Performance Analytics.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "6865a061b8bab8c23eef56f86d215f7e89d177193d7fd20d4af5a84e21f29038",
+      "bytes": 20178096,
+      "pages": 299,
+      "extracted_chars": 796532,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Machine Learning and Data",
+        "p.1: Mining for Sports",
+        "p.1: Performance Analytics",
+        "p.1: Frameworks & Applications for Match Outcome",
+        "p.1: Prediction and Pattern Identification"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 87,
+            "snippet": "calculated inter- estingness measures (p-values) for these frequent patterns, and visu- alized these patterns for increas- ing/decreasing d"
+          },
+          {
+            "page": 114,
+            "snippet": "long with the Wilcoxon signed rank test p-values and Cohen's d effect sizes are listed in Tables 3 and 4 for the group stage and play-off s"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 190,
+            "snippet": "et on, e.g., using criteria such as the Kelly Index [114]. Finally, a model might be used for performance analysis 7 By traditional, we mean"
+          },
+          {
+            "page": 221,
+            "snippet": "th explainable machine learning and the kelly index. arXiv preprint arXiv:2211.15734 (2022) 100. Robberechts, P., Davis, J.: Forecasting the"
+          }
+        ],
+        "vig": [
+          {
+            "page": 41,
+            "snippet": "atabases for decision-making (Fournier-Viger, Lin, Kiran, Koh, & Thomas, 2017). Along with machine learning, data mining forms another set"
+          },
+          {
+            "page": 45,
+            "snippet": "ts for the order of sequences (Fournier-Viger et al., 2017). This makes sequential pattern mining a suitable approach to analyse ordered se"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 1,
+            "snippet": "entification By Rory Paul Bunker Bachelor of Commerce (Honours), Master of Analytics Thesis Submitted to Flinders University for the d"
+          },
+          {
+            "page": 5,
+            "snippet": "n subjective opinion. Technological developments have resulted in rapid growth in data generated in sports, which, with appropriate techni"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 184,
+            "snippet": "a match. Maher [81] used an independent Poisson distribution to obtain the attacking and defensive ratings of teams. Dixon & Coles [37] modi"
+          },
+          {
+            "page": 185,
+            "snippet": "ch combining a Random Forest model with Poisson-based rankings. In addition, some models, e.g., Logistic Regression, fit under both the umbr"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 128,
+            "snippet": "ion. Beal et al. (2019) also considered fantasy sports in addition to team sports. Unlike prior work, our review provides more up-to-date co"
+          },
+          {
+            "page": 129,
+            "snippet": ") Artificial Intelligence Team Sports & Fantasy Sports Match result prediction, tactical decision making, player investments, injury predict"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 102,
+            "snippet": "1):30-9. 41. Coughlan M, Mountifield C, Sharpe S, Mara JK. How they scored the tries: applying cluster analysis to identify playing patterns"
+          },
+          {
+            "page": 108,
+            "snippet": "wart (2017) and Coughlan, Mountifield, Sharpe, and Mara (2019) highlighted that there are limitations to the univariate analysis of freque"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "9780133886436 (3).pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "b6bd4c4df7659dd11be23ce99592b7d5a80d3c47d7421584e12ad03ff60bd504",
+      "bytes": 1227810,
+      "pages": 46,
+      "extracted_chars": 67053,
+      "pdf_title": "Sports Analytics and Data Science: Winning the Game with Methods and Models",
+      "pdf_author": "Thomas W. Miller",
+      "first_lines": [
+        "p.2: Sports Analytics",
+        "p.2: and Data Science",
+        "p.2: Winning the Game with Methods and Models",
+        "p.2: THOMAS W. MILLER",
+        "p.3: Publisher: Paul Boger"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 45,
+            "snippet": "1, 275 statistic interval estimate, 203 p-value, 203 point estimate, 203 test statistic, 203 statistical learning, see machine learning stem"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 7,
+            "snippet": "rics at the University of Minnesota and Kelly Eakin in economics, formerly at the University of Oregon."
+          }
+        ],
+        "Elo": [
+          {
+            "page": 7,
+            "snippet": "Many have inuenced my intellectual development over the years. There were those good thinkers and good people, teachers and mentors for wh"
+          },
+          {
+            "page": 17,
+            "snippet": "overnment in the United States. When developing a model for a typical business or rm, an economist would assume prot maximization as a mot"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 11,
+            "snippet": "ical Runs-scored Distributions 157 10.5 Poisson Model for Mets vs. Yankees at Yankee Stadium 159 10.6 Negative Binomial Model for Mets vs. Y"
+          },
+          {
+            "page": 44,
+            "snippet": "ling, perceptual map Perl, 272 PHP, 272 Poisson distribution, 272 Poisson regression, 206, 207, 210, 214, 272 population, 272 population dis"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 39,
+            "snippet": "ball, 284 fair territory, 284 fan, 284 fantasy baseball, 284 fastball, 284 elder, 285 elder's choice, 285 elding error, 285 rst base, 2"
+          },
+          {
+            "page": 42,
+            "snippet": "nalysis, 102 F factor analysis, 81, 266 fantasy sports, 35, 129, 130 forecasting, 229 Fortran, 172 frame, 266 ftp, 266 functional language,"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "9789819614455 (1).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "73ad87f129145744dcd9d205f41fff59f898fe42e318222457eb65b69c4d4008",
+      "bytes": 5220994,
+      "pages": 140,
+      "extracted_chars": 397693,
+      "pdf_title": "Machine Learning in Sports",
+      "pdf_author": "Keisuke Fujii",
+      "first_lines": [
+        "p.1: SpringerBriefs in Computer Science",
+        "p.1: Keisuke Fujii",
+        "p.1: Machine Learning in",
+        "p.1: Sports",
+        "p.1: Open Approach for Next"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 15,
+            "snippet": "Google Research Football GNSS Global Navigation Satellite System GPS Global Positioning System GS-HOTA Game State Higher Order Tracking A"
+          },
+          {
+            "page": 17,
+            "snippet": "eld, addressing the complexities of navigating publication venues and offering practical opinions on disseminating and discovering impact"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 37,
+            "snippet": "in the eld plane. In contrast, camera calibration provides a mapping between the entire 3D world and the image, making it suitable for co"
+          },
+          {
+            "page": 40,
+            "snippet": "stration are explored, including camera calibration techniques, recent keypoint- based and keypoint-less approaches, and strategies for hand"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 14,
+            "snippet": "odeling . . . . . 102 5.2.2 Future Developments in Each Component for Digital Modeling . . . . . . . . . . . . . . . . . . . . . . . . ."
+          },
+          {
+            "page": 18,
+            "snippet": "focusing on team sports allows us to develop techniques that can be partially applied to individual sports as well. This book basically fo"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 79,
+            "snippet": "olve the use of distributions like the Poisson model to predict goal counts (e.g., [ 29, 83]), while ML models leverage"
+          },
+          {
+            "page": 80,
+            "snippet": "f com- bining random forest models with Poisson-based ranking systems (e.g., [ 52]). Addi- tionally, to enhance prediction performance, ense"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "AI-PoweredSportsTrainingusingMachineLearningTechniques1.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "b1e01f7ca8fe73aef24a490b7ef10aca6d98f156fdeb4ba201b135407fbdbb71",
+      "bytes": 355114,
+      "pages": 13,
+      "extracted_chars": 41316,
+      "pdf_title": "",
+      "pdf_author": "Arun",
+      "first_lines": [
+        "p.1: International Journal of Advances in Computer Science & Engineering Research",
+        "p.1: AI-Powered Sports Training using Machine Learning",
+        "p.1: Techniques",
+        "p.1: Mohammed Tanimu*,",
+        "p.1: *University of Abuja, Abuja - Nigeria. Email: mohammed.tanimu@uniabuja.edu.ng, tanimu787@outlook.com"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 7,
+            "snippet": ". Together, these data sources shape a vigorous system for improving athlete performance, optimizing training techniques, and relieving i"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 1,
+            "snippet": "ras, and sensors, this study aims to develop personalized training regimens and enable real-time performance analysis, ultimately enhancing"
+          },
+          {
+            "page": 2,
+            "snippet": "ts and refine plans. In soccer, FC Barcelona used artificial intelligence to analyse game footage and improve player training schedules."
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Advanced-Engineering-Statistics.pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "feedecc36697494f0beb42c49e1dffbe4ca6a730a614852ab26a95bf5ba2cd94",
+      "bytes": 135407,
+      "pages": 2,
+      "extracted_chars": 2491,
+      "pdf_title": "((     ))",
+      "pdf_author": "baha'a",
+      "first_lines": [
+        "p.1: ((    -  -",
+        "p.1: ..    ",
+        "p.1: hussein.ksz@mu.edu.iq",
+        "p.1: Advanced Engineering Statistics",
+        "p.1: 2024/2025"
+      ],
+      "term_hits": {}
+    },
+    {
+      "filename": "Advance_Engineering_Statistics_Simulatio.pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": false,
+      "status": "PDF_LOW_TEXT",
+      "sha256": "51958de9af9ba3c22a57bf92eb7de5ffcafb3e1b5c8637d45a710d4b8c8a4c49",
+      "bytes": 877610,
+      "pages": 1,
+      "extracted_chars": 0,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [],
+      "term_hits": {}
+    },
+    {
+      "filename": "Georgios Papageorgiou Dissertation Data Mining in Sports.pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": true,
+      "status": "VERIFIED_PDF",
+      "sha256": "21f8845b4b88ecb97a7e827c24befcb0d20812534c104b3e7455dbfa2ad9ad19",
+      "bytes": 1670844,
+      "pages": 82,
+      "extracted_chars": 144800,
+      "pdf_title": "",
+      "pdf_author": "Eleni",
+      "first_lines": [
+        "p.1: Data Mining in Sports:",
+        "p.1: Daily NBA Player Performance",
+        "p.1: Prediction",
+        "p.1: Georgios Papageorgiou",
+        "p.1: SID: 3308200022"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 66,
+            "snippet": "d Cao, J., 2019. A Starting Point for Navigating the World of Daily Fantasy Basketball. The American Statistician, 73(2), pp.179-185. [22]"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "of this dissertation is to explore, develop and evaluate ML predictive models, each one focused separately on each player for Daily Player"
+          },
+          {
+            "page": 12,
+            "snippet": "zations, professional teams, helping develop the team, improving the results, noticing problems that are hard to find by people. The techno"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 3,
+            "snippet": "ily performance prediction in terms of Fantasy Points for each player and Lineup Optimization for betting purposes in Fantasy Tournaments."
+          },
+          {
+            "page": 5,
+            "snippet": "ction Overview .............. 13 2.2.3 Fantasy Points and Daily Fantasy Lineups .................................. 15 3 MAIN RESEARCH TOPI"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "9780133886436 (2).pdf",
+      "duplicate_of_wave1": true,
+      "duplicate_within_wave2": true,
+      "status": "VERIFIED_PDF",
+      "sha256": "b6bd4c4df7659dd11be23ce99592b7d5a80d3c47d7421584e12ad03ff60bd504",
+      "bytes": 1227810,
+      "pages": 46,
+      "extracted_chars": 67053,
+      "pdf_title": "Sports Analytics and Data Science: Winning the Game with Methods and Models",
+      "pdf_author": "Thomas W. Miller",
+      "first_lines": [
+        "p.2: Sports Analytics",
+        "p.2: and Data Science",
+        "p.2: Winning the Game with Methods and Models",
+        "p.2: THOMAS W. MILLER",
+        "p.3: Publisher: Paul Boger"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 45,
+            "snippet": "1, 275 statistic interval estimate, 203 p-value, 203 point estimate, 203 test statistic, 203 statistical learning, see machine learning stem"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 7,
+            "snippet": "rics at the University of Minnesota and Kelly Eakin in economics, formerly at the University of Oregon."
+          }
+        ],
+        "Elo": [
+          {
+            "page": 7,
+            "snippet": "Many have inuenced my intellectual development over the years. There were those good thinkers and good people, teachers and mentors for wh"
+          },
+          {
+            "page": 17,
+            "snippet": "overnment in the United States. When developing a model for a typical business or rm, an economist would assume prot maximization as a mot"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 11,
+            "snippet": "ical Runs-scored Distributions 157 10.5 Poisson Model for Mets vs. Yankees at Yankee Stadium 159 10.6 Negative Binomial Model for Mets vs. Y"
+          },
+          {
+            "page": 44,
+            "snippet": "ling, perceptual map Perl, 272 PHP, 272 Poisson distribution, 272 Poisson regression, 206, 207, 210, 214, 272 population, 272 population dis"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 39,
+            "snippet": "ball, 284 fair territory, 284 fan, 284 fantasy baseball, 284 fastball, 284 elder, 285 elder's choice, 285 elding error, 285 rst base, 2"
+          },
+          {
+            "page": 42,
+            "snippet": "nalysis, 102 F factor analysis, 81, 266 fantasy sports, 35, 129, 130 forecasting, 229 Fortran, 172 frame, 266 ftp, 266 functional language,"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Sharp Sports Betting PDF.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "b686e88a38ed7300858be0ad471e466e8ec828117e2266c536dd23263b549aa3",
+      "bytes": 2557388,
+      "pages": 243,
+      "extracted_chars": 159623,
+      "pdf_title": "Sharp Sports Betting",
+      "pdf_author": "Stanford Wong",
+      "first_lines": [
+        "p.1: Sharp Sports Betting PDF",
+        "p.1: Stanford Wong",
+        "p.2: Sharp Sports Betting",
+        "p.2: Master the Math and Strategy Behind Successful",
+        "p.2: Sports Betting."
+      ],
+      "term_hits": {
+        "key number": [
+          {
+            "page": 66,
+            "snippet": "mpacts win margins, particularly around key numbers like 3, 7, and 10. The analysis suggests that buying points is often worth it, especiall"
+          },
+          {
+            "page": 195,
+            "snippet": "et. 3.Question How does the concept of 'key numbers' like 3, 7, 10, and 14 impact betting strategies? Answer:Key numbers are significant in"
+          }
+        ],
+        "teaser": [
+          {
+            "page": 3,
+            "snippet": "cluding intricate options like parlays, teasers, and prop bets. With an emphasis on NFL data, this insightful guide equips readers with the"
+          },
+          {
+            "page": 7,
+            "snippet": "hapter 16 : NFL Totals Chapter 17 : NFL Teasers Chapter 18 : Facing the Super-Bowl Champion Chapter 19 : Glossary Chapter 20 : Bibliography"
+          }
+        ],
+        "vig": [
+          {
+            "page": 23,
+            "snippet": "and various bonuses, users must remain vigilant about the challenges and risks associated with offshore betting. The traditional appeal of"
+          },
+          {
+            "page": 25,
+            "snippet": "ted as the wager multiplied by 210/110. Vig at -110 - To break even at -110, the win rate needed is approximately 52.38%, calculated as 110/"
+          }
+        ],
+        "vigorish": [
+          {
+            "page": 69,
+            "snippet": "tals, one must overcome the bookmaker's vigorish (vig) of 4.55%, akin to betting sides. To gain an edge, a gap of at least five percentage p"
+          },
+          {
+            "page": 78,
+            "snippet": "ok over bettors. Juice Another term for vigorish. Laying Risking more money than winnings; betting favorites. Leech Quickly betting on line"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 47,
+            "snippet": "thods for Sports Betting\" by James DeAngelo and studies on sports unpredictability, which suggest caution against over-reliance on statistic"
+          },
+          {
+            "page": 163,
+            "snippet": "1.Question What is the first step in developing a hypothesis for sports betting statistics? Answer:The first step is to clearly define the r"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 6,
+            "snippet": "icance Chapter 9 : Parlays Chapter 10 : Poisson Props Chapter 11 : Season Wins Chapter 12 : March Madness O/U Props Chapter 13 : NFL Home-Fi"
+          },
+          {
+            "page": 8,
+            "snippet": "teaser payouts, and Super Bowl results. Poisson Distributions Tables A1-A15: Present Poisson distributions for various mean values, covering"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 1,
+            "snippet": "Sharp Sports Betting PDF Stanford Wong"
+          },
+          {
+            "page": 2,
+            "snippet": "Sharp Sports Betting Master the Math and Strategy Behind Successful Sports Betting. Written by Booke"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Calculated Bets (Steven Skiena) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "6f7f7914453dd79f5de3b42657169f52f329e395234c7ad21375fa7b1b705692",
+      "bytes": 1719150,
+      "pages": 250,
+      "extracted_chars": 460250,
+      "pdf_title": "CALCULATED BETS: COMPUTERS, GAMBLING, AND MATHEMATICAL MODELING TO WIN",
+      "pdf_author": "STEVEN SKIENA",
+      "first_lines": [
+        "p.2: This page intentionally left blank",
+        "p.3: CALCULATED BETS",
+        "p.3: Computers, Gambling, and Mathematical Modeling to Win",
+        "p.3: This is a book about a gambling system that works. It tells how the author used",
+        "p.3: computer simulations and mathematical-modeling techniques to predict the"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 20,
+            "snippet": "etired people who wouldn't recognize a pelotari, or jai alai player, if they woke up in bed with one. There is only one player they are inte"
+          },
+          {
+            "page": 24,
+            "snippet": "enlarged basket or cesta. The ball or pelota is made of goatskin and hard rubber, and the wall is of granite or concrete - which is a combi"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 110,
+            "snippet": "chersareoftenremovedforpinchhitters,moresharply limiting how long they work in a typical ballgame. There is less incentive to remove an Amer"
+          },
+          {
+            "page": 116,
+            "snippet": "attan from the Indians for $24 in 1626. Sharp New Yorker that he was, he even convinced the sellers to invest the money at an annual interes"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "PDFDownload  Trading Bases_ How a Wall Street Trader Made a Fortune Betting on Baseball.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "508ccecd676556ed20a14e5930f526fe9ba58863782e3c3beecbdcc34bc0c190",
+      "bytes": 65033,
+      "pages": 2,
+      "extracted_chars": 1215,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Trading Bases: How a Wall Street Trader Made a Fortune Betting on",
+        "p.1: Baseball",
+        "p.2: CLICK DOWNLOAD OR GET LINK IN",
+        "p.2: DESCRIPTION COPY AND DOWNLOAD",
+        "p.2: Discription:"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 2,
+            "snippet": "nd he explains the unique methods he developed.Along the way, Peta provides insight into the Wall Street crisis he managed to escape: the fr"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 2,
+            "snippet": "ere is the story of how Joe Peta turned fantasy baseball into a dream come true.Joe Peta turned his back on his Wall Street trading career t"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "trading-bases.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "c1f2efe2cb79a0618f3005f7b3f66baa66345decf6619d21140b0e4671dc8794",
+      "bytes": 454615,
+      "pages": 22,
+      "extracted_chars": 28831,
+      "pdf_title": "about:blank",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Trading Bases: A Story About Wall Street,",
+        "p.1: Gambling, and Baseball",
+        "p.1: Joe Peta",
+        "p.1: Summary by SoBrief",
+        "p.2: A broken leg sent a Wall Street trader searching"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 8,
+            "snippet": "risk budgets and fractional versions of Kelly-style allocation, but the book's emphasis is more basic: survival preserves access to future o"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 13,
+            "snippet": "want out-of-sample testing, probability calibration, sensitivity analysis, and accounting for how the betting market changes. The book's own"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 12,
+            "snippet": "atching a child encounter the game all belonged to a different kind of value. The book ends by holding both truths together: baseball can be"
+          },
+          {
+            "page": 14,
+            "snippet": "on system A player projection system developed by Nate Silver at Baseball Prospectus. PECOTA compares a current player with historical playe"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "MathleticsHowGamblersManagersandFansUseMathematicsinSports2nded.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "558e48ca837d5a1819d310b5aab4c56958a58f434306408c56c80019f3796145",
+      "bytes": 642268,
+      "pages": 3,
+      "extracted_chars": 13851,
+      "pdf_title": "Mathletics: How Gamblers, Managers, and Fans Use Mathematics in Sports, 2nd ed.",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Full Terms & Conditions of access and use can be found at",
+        "p.1: https://www.tandfonline.com/action/journalInformation?journalCode=utch20",
+        "p.1: Technometrics",
+        "p.1: ISSN: (Print) (Online) Journal homepage: https://www.tandfonline.com/loi/utch20",
+        "p.1: Mathletics: How Gamblers, Managers, and Fans"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 3,
+            "snippet": "bjects shines through in his writing, invigorating readers' interest in the applications of mathematics beyond the classroom. The book encou"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "no programming experience. However, developing good artificial intelligence programs requires in-depth knowledge and understanding of the f"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 2,
+            "snippet": "rts. These include, among other things, fantasy sports, Quantifying Sports Collapses etc. Given the expertise of Winston, it does not take o"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "2012-silver-thesignalandthenoise-excerpts.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "adec0755487d0977c0a14d0cc51eea50a971e30a960179311a62e5be85aa5bc8",
+      "bytes": 225735,
+      "pages": 29,
+      "extracted_chars": 162455,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Nate Silver, _The Signal and the Noise_",
+        "p.1: # ch13",
+        "p.1: The most ominous signal of all was the silence. American intelligence officials had ingeniously succeeded in b",
+        "p.1: PURPLE, the code that Japan used to encrypt its diplomatic messages, allowing us to decipher perhaps 97 percen",
+        "p.1: them.4 Our attempts to decode Japanese military transmissions were less successful. But even if we could not u"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 11,
+            "snippet": "g it. This is just enough to cover the \"vigorish\" (the cut a sportsbook takes on a winning wager), plus the risk associated with putting one"
+          },
+          {
+            "page": 13,
+            "snippet": "t of other drivers are using the same navigation systems-all of a sudden, the route will be flooded with traffic and the \"faster\" route will"
+          }
+        ],
+        "vigorish": [
+          {
+            "page": 11,
+            "snippet": "g it. This is just enough to cover the \"vigorish\" (the cut a sportsbook takes on a winning wager), plus the risk associated with putting one"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 2,
+            "snippet": "ein and Baruch Fischhoff, \"Training for Calibration,\" prepared for U.S. Army Research Institute for the Behavioral and Social Sciences, ARI"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "ed as \"hot\" by Hansen's standard, well below the historica average rate of 33 percent. But 8 out of 10 summers in New York did, according to"
+          },
+          {
+            "page": 5,
+            "snippet": "ortune 500 put together.2 This furious velocity of trading is something fairly new. In the 1950s, the average share of common stock in an Am"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 16,
+            "snippet": "luding most infamously in 1984, when it sharply declined for three straight months,34 signaling a recession, but the economy continued to zo"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "2410.21484v1.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "250362b4e29bb1fe3c00611674265a112e11f495e7f3f151c38f943ae54a7435",
+      "bytes": 2476266,
+      "pages": 63,
+      "extracted_chars": 275762,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: A Systematic Review of Machine Learning in Sports Betting: Techniques,",
+        "p.1: Challenges, and Future Directions",
+        "p.1: Ren Manass Galekwa,1,2 Jean Marie Tshimula,2,3 Etienne Gael Tajeuna,4 Kyamakya Kyandoghere1,5",
+        "p.1: 1Institute of Smart Systems Technologies, University of Klagenfurt, 9020 Klagenfurt am Wrthersee, Austria",
+        "p.1: 2Mathematics, Statistics and Computer Science Department, University of Kinshasa, Kinshasa, DRC"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 5,
+            "snippet": "s using modern portfolio theory and the Kelly criterion. They demonstrated that formal in- vestment strategies, when applied with risk contr"
+          },
+          {
+            "page": 33,
+            "snippet": "Information gain, Chi-square filtering, Kelly betting strategy Horse Racing Company dataset (India), Hong Kong racetracks Regression-Based M"
+          }
+        ],
+        "vig": [
+          {
+            "page": 39,
+            "snippet": "on of time. The model utilized Global Navigation Satellite Sys- tems (GNSS) and accelerometers to collect move- ment data from 30 elite and"
+          },
+          {
+            "page": 51,
+            "snippet": "at researchers and practitioners must navigate to en- hance predictive accuracy and operational effec- tiveness. This section discusses key"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 5,
+            "snippet": "- sive study on the importance of model calibration in sports betting. They showed that optimizing predictive models for calibration, rather"
+          },
+          {
+            "page": 62,
+            "snippet": "model selection be based on accuracy or calibration? Machine Learning with Applications, page 100539. Z. Wang, P. Velickovic, D. Hennes, N"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 1,
+            "snippet": "nce. Future research should focus on developing adaptive models that integrate multimodal data and manage risk in a manner akin to financial"
+          },
+          {
+            "page": 2,
+            "snippet": "can machine learning be utilized to develop adaptive betting portfolios that optimize returns while minimizing risk, in a manner analogous"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 10,
+            "snippet": "al. (2019) combined random forests with Poisson ranking methods for international soccer match predictions, achieving substantial improve- m"
+          },
+          {
+            "page": 11,
+            "snippet": "ped a soccer predic- tion model using a Poisson process, achieving a small profit over five seasons. The dataset cov- ered 14 seasons from 2"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 10,
+            "snippet": "ict EPL match outcomes, focusing on the Sharpe ratio as a performance met- ric. The dataset included historical data and odds from the bookm"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "_OceanofPDF.com_Statistical_Sports_Models_in_Excel_Volume_1_-_Andrew_Mack.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "b74faaa7fb9116a9d005189d71f12b98e6db94b70ad60679261648c89b2fb4ec",
+      "bytes": 7140413,
+      "pages": 168,
+      "extracted_chars": 216293,
+      "pdf_title": "Statistical Sports Models in Excel",
+      "pdf_author": "Andrew Mack",
+      "first_lines": [
+        "p.1: STATISTICAL",
+        "p.1: SPORTS",
+        "p.1: MODELS",
+        "p.1: N EXCEL",
+        "p.1: ANDREW MACK"
+      ],
+      "term_hits": {
+        "closing line": [
+          {
+            "page": 113,
+            "snippet": "lly to the aggregate efficiency of the closing line. For example, if you were targeting a point spread wager and determined that at a give"
+          }
+        ],
+        "p-value": [
+          {
+            "page": 37,
+            "snippet": "les are statistically significant (via p-values'') and that any model we put 31"
+          },
+          {
+            "page": 45,
+            "snippet": "sion 11. https://en.wikipedia.org/wiki/P-value 12. https://en.wikipedia.org/wiki/Multicollinearity 13. https://en.wikipedia.org/wiki/Logi"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 66,
+            "snippet": "standard formula or some variant of the Kelly Crite- rion. Let's suppose that the hypothetical line for this game currently posted is Rich"
+          },
+          {
+            "page": 140,
+            "snippet": "05 SPORTSBOOK 1.950 2.030 Or N O KELLY OVER -0.18% CRITERION UNDER -0.90% Pressing the [delete] key in a blank cell refreshes t"
+          }
+        ],
+        "vig": [
+          {
+            "page": 8,
+            "snippet": "If you can do that, you're beating the vigorish and consequently you are closer to being a winning bettor than you think. Let's change ge"
+          },
+          {
+            "page": 109,
+            "snippet": "g __ Coefficients Ensemble Calcs Vo-Vig Calcs F$B$22+$B$23*G3+SBS24*H3+$B$25*13+$B$26*13+SBS27*K3| 97.51% BTM Model -3.16989966| 6."
+          }
+        ],
+        "vigorish": [
+          {
+            "page": 8,
+            "snippet": "If you can do that, you're beating the vigorish and consequently you are closer to being a winning bettor than you think. Let's change ge"
+          },
+          {
+            "page": 113,
+            "snippet": "at we must first attempt to remove the vigorish from the posted line in order to make the underlying proba- 107"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 27,
+            "snippet": "aring models. Technically, it rates the calibration of a set of predictions, but one problem with this metric is that it requires a lot of"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 8,
+            "snippet": "oal every modeller should have - to develop systems capable of breaking even. If you can do that, you're beating the vigorish and conseque"
+          },
+          {
+            "page": 10,
+            "snippet": "casters in getting a head start on developing their own process. Finally, there are a few caveats. You should know that I am not a profe"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 31,
+            "snippet": "is definitely worth looking into. The Poisson Distribution 25"
+          },
+          {
+            "page": 32,
+            "snippet": "w Nelp eS ne Page if F Sh HLA QA \\Poisson Ra t= @ - Poisson (10) This is a discrete distribution that is very well known to the spo"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 8,
+            "snippet": "aterial contained herein will make you sharper, make your journey to sports betting success faster and will probably help you to become a"
+          },
+          {
+            "page": 20,
+            "snippet": "e world can predict a given sport. The sharpest markets are very close to that ceiling, and combined with the bookmaker's commission this"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "_OceanofPDF.com_The_logic_of_sports_betting_-_Ed_Miller (1).pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "457c38ae522fbd6918d49509418b5861b655f1e28cef55cea20b01fcf801f1a4",
+      "bytes": 3928756,
+      "pages": 241,
+      "extracted_chars": 347761,
+      "pdf_title": "The Logic Of Sports Betting",
+      "pdf_author": "Ed Miller and Matthew Davidow",
+      "first_lines": [
+        "p.3: NOTICE",
+        "p.3: This document is protected by United States copyright law.",
+        "p.3: You may not reproduce, distribute, transmit, publish, or",
+        "p.3: broadcast any part of it without the prior written permission of",
+        "p.3: the author."
+      ],
+      "term_hits": {
+        "key number": [
+          {
+            "page": 146,
+            "snippet": "and gured out how many landed on the key numbers. But what if that method isn't good enough? What if there was a recent rule change tha"
+          }
+        ],
+        "teaser": [
+          {
+            "page": 38,
+            "snippet": "34 THE LOGIC OF SPORTS BETTING Teasers are parlays based on an alternative point spread. Teasers are particularly popular in footb"
+          },
+          {
+            "page": 42,
+            "snippet": "s that often have short pay scales are teasers and parlay cards. Sportsbooks these days are offering more alternative point spreads as s"
+          }
+        ],
+        "closing line": [
+          {
+            "page": 73,
+            "snippet": "out the strength of the teams (pregame closing lines), information about the game state (the score, the inning and/or how much time is re"
+          },
+          {
+            "page": 117,
+            "snippet": "in major markets is by looking at your closing line value (CLV). You are looking at the price you got on your bet and comparing it to the"
+          }
+        ],
+        "vig": [
+          {
+            "page": 13,
+            "snippet": "ese are the main concepts you need to navigate markets, avoid pitfalls, and build a winning strategy. The third part is a practical guide"
+          },
+          {
+            "page": 21,
+            "snippet": "1 The vig. The juice. The take. The house cut. We'll call it the hold throughout the book and explain how"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 6,
+            "snippet": "NV 89052 United States of America. TheLogicOfSportsBetting.com ISBN-13: 978-1-0968-0572-4 ISBN-10: 1-0968-0572-3 Limit of Liability an"
+          },
+          {
+            "page": 25,
+            "snippet": "break-even percentage will always be below 50%. If it's a minus number, it will always be above 50%. And either way, it's always determin"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 86,
+            "snippet": "s where I live.\" Of course, this is a fantasy world. Sportsbooks put holds on their markets, and the holds tend to be big enough that you"
+          },
+          {
+            "page": 87,
+            "snippet": "protable bets. But it's not entirely fantasy. Because while any single sportsbook won't offer a 0% hold market, you can frequently synt"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 52,
+            "snippet": "t now it's all the way down to -3.5 as sharp money is absolutely pounding the game.\" Not necessarily. The opener may have been -6 because"
+          },
+          {
+            "page": 53,
+            "snippet": "ttempt to try to win. Five is for their sharpest customers who will probably be winners going forward. After a few bets, every customer ge"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "_OceanofPDF.com_Squares_n_Sharps_Suckers_n_Sharks_-_Joseph_Buchdahl.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "fe512368a06db086e6c7c8a2ccc11eddb26c77e257209603fba7877fb5d85b35",
+      "bytes": 5829863,
+      "pages": 390,
+      "extracted_chars": 851747,
+      "pdf_title": "Squares & Sharps, Suckers & Sharks",
+      "pdf_author": "Joseph Buchdahl",
+      "first_lines": [
+        "p.3: SQUARES & SHARPS,",
+        "p.3: SUCKERS & SHARKS",
+        "p.3: People have been gambling, in one form or another, for as long as",
+        "p.3: history itself. Why? Money, entertainment, escape and a desire to",
+        "p.3: win are all traditional explanations. Arguably, however, these are"
+      ],
+      "term_hits": {
+        "teaser": [
+          {
+            "page": 86,
+            "snippet": "m is an infinite number of dollars. The teaser for this thought experiment was as follows: what would be a fair price to pay for entering th"
+          },
+          {
+            "page": 94,
+            "snippet": "eman and Tversky experimented with this teaser they found that the majority of respondents preferred risk aversion (and took the sure thing)"
+          }
+        ],
+        "p-value": [
+          {
+            "page": 141,
+            "snippet": "or an unlucky loss at odds of 1/10. 57 P-value = 0.004 according to a paired two-sample Student's t-test. I'll be talking a little more abo"
+          },
+          {
+            "page": 165,
+            "snippet": "ate the probability (usually called the p-value) by means of some statistic that the data we have observed, in this case my history of wins"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 86,
+            "snippet": "money management strategy known as the Kelly criterion. Developed by John Kelly while working at AT&T's Bell Labs in 1956 on solving a prob"
+          },
+          {
+            "page": 87,
+            "snippet": "ved on the wager), we can calculate the Kelly stake percentage (K) as follows: Essentially, the Kelly criterion maximises expected loga"
+          }
+        ],
+        "vig": [
+          {
+            "page": 76,
+            "snippet": "sonably is a winner. 12 The overround, vigorish, juice, cut, take or margin, depending on your origin of culture, is the amount charged, vi"
+          },
+          {
+            "page": 174,
+            "snippet": "e. Conceivably, the best way to circumnavigate this problem is to compare a bettor's odds to the closing prices. Why? As I'll explain later"
+          }
+        ],
+        "vigorish": [
+          {
+            "page": 76,
+            "snippet": "sonably is a winner. 12 The overround, vigorish, juice, cut, take or margin, depending on your origin of culture, is the amount charged, vi"
+          }
+        ],
+        "calibration": [
+          {
+            "page": 214,
+            "snippet": "I. & Graham, J. R., 2013. Managerial Miscalibration, The Quarterly Journal of Economics, 128(4), pp.1547-1584.) 90 A dividend is a sum of m"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 8,
+            "snippet": "alian mathematician Gerolamo Cardano developed the first statistical principles, and in particular the notion of odds as the ratio of favour"
+          },
+          {
+            "page": 9,
+            "snippet": "Indeed it remains unclear whether he developed his elementary rules of probability for the purposes of gambling - he was a consummate gamble"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 111,
+            "snippet": "e cognitive path of imagining a 'vivid' fantasy of an unlikely outcome that ultimately leads to an over-betting of a slim probability. Conse"
+          },
+          {
+            "page": 216,
+            "snippet": "n Fooled by Randomness, narrates on the fantasy of monkeys attempting to recreate the poetry of Homer on a typewriter: \"If there are five mo"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 3,
+            "snippet": "SQUARES & SHARPS, SUCKERS & SHARKS People have been gambling, in one form or another, for as long as history i"
+          },
+          {
+            "page": 6,
+            "snippet": "past 14 years to investigate why so few sharps1 actually manage to beat the market, and why the remaining squares are really just randomly c"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "_OceanofPDF.com_The_Drunkards_Walk_-_Leonard_Mlodinow.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "7b0b99b99552f6c2471719ada39cb9514af5941be3361287db08084da01f7f8a",
+      "bytes": 2121033,
+      "pages": 253,
+      "extracted_chars": 509545,
+      "pdf_title": "The Drunkard's Walk",
+      "pdf_author": "Leonard Mlodinow",
+      "first_lines": [
+        "p.2: OceanofPDF.com",
+        "p.3: CONTENTS",
+        "p.3: Title Page",
+        "p.3: Dedication",
+        "p.3: Prologue"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 133,
+            "snippet": "did not prove as adept as Laplace at navigating the troubled times. To earn money to finance his many scientific experiments, he had become"
+          },
+          {
+            "page": 135,
+            "snippet": "Valentn Bianchi Argentine cabernet sauvignon a 90 rather than an 89, that single extra point translated into a huge difference in Valentn"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 6,
+            "snippet": "e principles that govern chance, the development of those ideas, and the manner in which they play out in politics, business, medicine, econ"
+          },
+          {
+            "page": 7,
+            "snippet": "e of mutual funds. In sports we have developed a culture in which, based on intuitive feelings of correlation, a team's success or failure i"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 245,
+            "snippet": "0. R. D. Clarke, \"An Application of the Poisson Distribution,\" Journal of the Institute of Actuaries 72 (1946): 48. 31. Atul Gawande, \"The C"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 141,
+            "snippet": "or law but instead would consist of two sharp peaks, one due to the red wine lovers and one due to the white wine lovers. But even in situat"
+          },
+          {
+            "page": 143,
+            "snippet": "ove and below the mean, at first rather sharply and then less drastically. In data that follow the normal distribution, about 68 percent (ro"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "1710.02824v2.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "ae98f6c87887b6561cb83576361325be0349b71c4e56dff92269d96d54a6f602",
+      "bytes": 982154,
+      "pages": 30,
+      "extracted_chars": 63397,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Beating the bookies with their own numbers - and how the",
+        "p.1: online sports betting market is rigged",
+        "p.1: Lisandro Kaunitz1,2*, Shenjun Zhong3* and Javier Kreiner4*",
+        "p.1: 1- Research Center for Advanced Science and Technology, The University of Tokyo, Tokyo,",
+        "p.1: Japan."
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 16,
+            "snippet": "strategy. A p-value of 0.05 is often considered as the standard threshold for statistical"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 3,
+            "snippet": "decades of sports data and develop highly accurate models for predicting the outcome of sports event"
+          },
+          {
+            "page": 4,
+            "snippet": "rs. We developed a betting strategy for the football market that exploited the implicit information"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 3,
+            "snippet": "Elo ratings and/or Maher-Poisson approaches (Dixon and Coles 1997; Maher 1982; Vlastakis, Dotsis, an"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "pythondatasciencehandbook.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "63a4997a643bab37598085c2786f849d40cc972d6508e1f9b0ca6b4b17e887b0",
+      "bytes": 22321280,
+      "pages": 548,
+      "extracted_chars": 907743,
+      "pdf_title": "Python Data Science Handbook",
+      "pdf_author": "Jake VanderPlas",
+      "first_lines": [
+        "p.1: Jake VanderPlas",
+        "p.1: Python",
+        "p.1: Data Science",
+        "p.1: Handbook",
+        "p.1: ESSENTIAL TOOLS FOR WORKING WITH DATA"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 5,
+            "snippet": "8 Navigation Shortcuts"
+          },
+          {
+            "page": 21,
+            "snippet": "browser should automatically open and navigate to the listed local URL; the exact address will depend on your system. If the browser does no"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 14,
+            "snippet": "nerally technically minded students, developers, or researchers, often with an already strong background in writ ing code and using computa"
+          },
+          {
+            "page": 19,
+            "snippet": "al Python There are many options for development environments for Python, and I'm often asked which one I use in my own work. My answer some"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "machine learning and algo.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "9e118d510131f24a280aced3583d316eaa9102f3948698e7bac1c27ed0c6fd1c",
+      "bytes": 9759554,
+      "pages": 364,
+      "extracted_chars": 653814,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Series Editors: Ramesh Sharda  Stefan Vo",
+        "p.1: Integrated Series in Information Systems 36",
+        "p.1: Shan Suthaharan",
+        "p.1: Machine Learning",
+        "p.1: Models and"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 5,
+            "snippet": "r methodology now known or hereafter developed. The use of general descriptive names, registered names, trademarks, service marks, etc. in t"
+          },
+          {
+            "page": 9,
+            "snippet": "udents as well as new re- searchers, developers, and practitioners in this eld can easily trust and grasp the concepts, and learn them effe"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 28,
+            "snippet": "lass boundaries are statistical and not sharply dened, and it is called clustering. 1.3.2.1 Classication In classication problems [11], w"
+          },
+          {
+            "page": 288,
+            "snippet": "ion trees, which will help increase the sharpening of the clas- sication boundary (i.e., domain divisions) through overlap thinning; and (3"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "machine learning and algo-1.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": true,
+      "status": "VERIFIED_PDF",
+      "sha256": "9e118d510131f24a280aced3583d316eaa9102f3948698e7bac1c27ed0c6fd1c",
+      "bytes": 9759554,
+      "pages": 364,
+      "extracted_chars": 653814,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Series Editors: Ramesh Sharda  Stefan Vo",
+        "p.1: Integrated Series in Information Systems 36",
+        "p.1: Shan Suthaharan",
+        "p.1: Machine Learning",
+        "p.1: Models and"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 5,
+            "snippet": "r methodology now known or hereafter developed. The use of general descriptive names, registered names, trademarks, service marks, etc. in t"
+          },
+          {
+            "page": 9,
+            "snippet": "udents as well as new re- searchers, developers, and practitioners in this eld can easily trust and grasp the concepts, and learn them effe"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 28,
+            "snippet": "lass boundaries are statistical and not sharply dened, and it is called clustering. 1.3.2.1 Classication In classication problems [11], w"
+          },
+          {
+            "page": 288,
+            "snippet": "ion trees, which will help increase the sharpening of the clas- sication boundary (i.e., domain divisions) through overlap thinning; and (3"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Statistics in python.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "PDF_LOW_TEXT",
+      "sha256": "e6fe5af5e959829e6519b773a800b4a5ff0465de7c8a42f156a7e90046647e81",
+      "bytes": 5271424,
+      "pages": 19,
+      "extracted_chars": 0,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [],
+      "term_hits": {}
+    },
+    {
+      "filename": "Statistics for Business and Economics.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "5592d21d55a6d99069785e87682dd93321a6cdb2033eb6785ee99c17aa9e7d70",
+      "bytes": 10055330,
+      "pages": 1117,
+      "extracted_chars": 2673786,
+      "pdf_title": "Statistics for Business and Economics (with Bind-In Card)",
+      "pdf_author": "David R. Anderson",
+      "first_lines": [
+        "p.2: CUMULATIVE PROBABILITIES FOR THE STANDARD NORMAL DISTRIBUTION",
+        "p.2: Cumulative",
+        "p.2: probability",
+        "p.2: Entries in this table",
+        "p.2: give the area under the"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 10,
+            "snippet": "cel Functions 1062 Appendix F Computing p-Values Using Minitab and Excel 1067 Index 1071"
+          },
+          {
+            "page": 23,
+            "snippet": "e Variables 729 General Case 730 Use of p-Values 732 16.3 Analysis of a Larger Problem 735 16.4 Variable Selection Procedures 739 Stepwise R"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 463,
+            "snippet": ". Points 70 75 Jason Dufner 70 73 Jerry Kelly 72 71 Mike Weir 70 77 Soren Hansen 70 69 Carl Pettersson 68 70 D. J. Trahan 67 67 Bo Van Pelt"
+          }
+        ],
+        "vig": [
+          {
+            "page": 30,
+            "snippet": "er begins with a Statistics in Practice vignette that describes an application of the statistical methodology to be covered in the chapter."
+          },
+          {
+            "page": 921,
+            "snippet": "ner 84.0 Volendam 78.5 Princess 81.1 Navigator 85.9 Westerdam 80.9 Star 83.7 Serenade 87.4 29. Cond Nast Traveler magazine conducts an a"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 7,
+            "snippet": "Editor: Charles McCormick, Jr. Developmental Editor: Maggie Kubale Editorial Assistant: Nora Heink Marketing Communications Ma"
+          },
+          {
+            "page": 17,
+            "snippet": "tice: John Morrell & Company 349 9.1 Developing Null and Alternative Hypotheses 350 The Alternative Hypothesis as a Research Hypothesis 350"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 15,
+            "snippet": "e for the Binomial Distribution 214 5.5 Poisson Probability Distribution 218 An Example Involving Time Intervals 218 An Example Involving Le"
+          },
+          {
+            "page": 19,
+            "snippet": "pendence 479 12.3 Goodness of Fit Test: Poisson and Normal Distributions 487 Poisson Distribution 487 Normal Distribution 491 Summary 496 Gl"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 42,
+            "snippet": "4,000 in July 2007. However, notice the sharp decline in the time series after the all-time high in 2007. By March 2009, poor economic condi"
+          },
+          {
+            "page": 806,
+            "snippet": ". Note how the CPI measure reflects the sharp infla- tionary behavior of the economy in the late 1970s and early 1980s. Producer Price Index"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Statistics Unplugged.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "35424a6fc1883b4eed3e78763293efa47b9d19eb24d0a0d3a68cd783695b5b8a",
+      "bytes": 2403841,
+      "pages": 366,
+      "extracted_chars": 771886,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.2: Statistics Unplugged",
+        "p.3: This page intentionally left blank",
+        "p.4: Sally Caldwell",
+        "p.4: Texas State University | SAN MARCOS",
+        "p.4: Statistics Unplugged"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 17,
+            "snippet": "ane Potter, whose direction helped me navigate the sometimes com- plicated revision process. Jane was patient, understanding, encouraging, a"
+          },
+          {
+            "page": 109,
+            "snippet": "normal curve, and you learned how to navigate your way around it (with the use of the Table of Areas Under the Normal Curve). What's more,"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 18,
+            "snippet": "le as a statistics lab in- structor, developed a true connection with the students. That, coupled with her superb communication skills, mean"
+          },
+          {
+            "page": 20,
+            "snippet": "he way they do. In the process, I've developed my own approach to the subject matter, and that's what I've tried to lay out in this book. As"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 80,
+            "snippet": "curve may be relatively at; it may be sharply peaked; or it may have a more moderate shape. The point is that the shape is predictable Fig"
+          },
+          {
+            "page": 245,
+            "snippet": "y for a reason. One of the best ways to sharpen your thinking about the logic of ANOVA is to think about it in purely abstract terms. Take a"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Python for Data Analysis.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "6cd52cc2c9086aa5e5b2c07f53bfb1480d4a8fc3c5e028641edaf093e33c8630",
+      "bytes": 7995487,
+      "pages": 470,
+      "extracted_chars": 816855,
+      "pdf_title": "Python for Data Analysis",
+      "pdf_author": "Wes McKinney",
+      "first_lines": [
+        "p.3: Python for Data Analysis",
+        "p.3: Wes McKinney",
+        "p.3: Beijing  Cambridge  Farnham  Kln  Sebastopol  Tokyo",
+        "p.4: Python for Data Analysis",
+        "p.4: by Wes McKinney"
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 30,
+            "snippet": "ernando Prez, Brian Granger, Min Ragan-Kelly, Thomas Kluyver, and others), John Hunter, Skipper Seabold, Travis Oliphant, Peter Wang, Eric"
+          }
+        ],
+        "vig": [
+          {
+            "page": 5,
+            "snippet": "IDEs) 11 Community and Conferences 12 Navigating This Book 12 Code Examples 13 Data for Examples 13 Import Conventions 13 Jargon 13 Acknowle"
+          },
+          {
+            "page": 25,
+            "snippet": "launch the terminal (Terminal.app) by navigating to Applications > Utilities. Type gcc and press enter. You should hopefully see some- thing"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 5,
+            "snippet": "Python 2 and Python 3 11 Integrated Development Environments (IDEs) 11 Community and Conferences 12 Navigating This Book 12 Code Examples 1"
+          },
+          {
+            "page": 6,
+            "snippet": "Python: An Interactive Computing and Development Environment . . . . . . . . . . . . 45 IPython Basics 46 Tab Completion 47 Introspection 48"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 43,
+            "snippet": "Jumanji (1995) Adventure|Children's|Fantasy 2 3 Grumpier Old Men (1995) Comedy|Romance 3 4"
+          },
+          {
+            "page": 220,
+            "snippet": "Jumanji (1995) Adventure|Children's|Fantasy 2 3 Grumpier Old Men (1995) Comedy|Romance 3 4"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 360,
+            "snippet": "asure of volatility, and we can compute Sharpe ratios to assess the reward-to-risk ratio in various volatility regimes: vol = pd.rolling_std"
+          },
+          {
+            "page": 361,
+            "snippet": "def sharpe(rets, ann=250): return rets.mean() / rets.std() * np.sqrt(ann) Now, dividing vol into qu"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Python_Machine_Learning_Sebastian_Raschka.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "52145fd5dedfc99548e8d0f04ecc68fe2c05d4c4fccd83b671b0f5b28eb2cd18",
+      "bytes": 34764434,
+      "pages": 454,
+      "extracted_chars": 703153,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: www.it-ebooks.info",
+        "p.2: Python Machine Learning",
+        "p.2: Unlock deeper insights into machine learning with this",
+        "p.2: vital guide to cutting-edge predictive analytics",
+        "p.2: Sebastian Raschka"
+      ],
+      "term_hits": {
+        "vig": [
+          {
+            "page": 279,
+            "snippet": "t malicious code. From your terminal, navigate to the movieclassifier directory, start a new Python session and execute the following code"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 4,
+            "snippet": "rs Rebecca Youe Meeta Rajani Content Development Editor Riddhi Tuljapurkar Technical Editors Madhunikita Sunil Chindarkar Taabish Khan Copy"
+          },
+          {
+            "page": 6,
+            "snippet": "e past several years, Sebastian has developed dozens of popular tutorials that cover topics in Machine Learning and data visualization in"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 140,
+            "snippet": "ontours of an L1 regularized system are sharp, it is more likely that the optimum-that is, the intersection between the ellipses of the co"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "M4-ML-theory-algorithms.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "5ad0c69c922e47e423f6b469e8cfbaf07beae6933185af746b670911a8d163f2",
+      "bytes": 2601512,
+      "pages": 449,
+      "extracted_chars": 887377,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Understanding Machine Learning:",
+        "p.1: From Theory to Algorithms",
+        "p.1: c2014 by Shai Shalev-Shwartz and Shai Ben-David",
+        "p.1: Published 2014 by Cambridge University Press.",
+        "p.1: This copy is for personal use only. Not for distribution."
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 331,
+            "snippet": "For example, a team led by Baraniuk and Kelly has proposed a camera architecture that employs a digital micromirror array to perform optical"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 20,
+            "snippet": "ing? This question is crucial to the development of automated learners. While human learners can rely on common sense to lter out random me"
+          },
+          {
+            "page": 21,
+            "snippet": "ee-Lunch theorem\" in Chapter 5). The development of tools for expressing domain expertise, translating it into a learning bias, and quantify"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 92,
+            "snippet": "onsistency guarantees. Furthermore, the sharp-eyed reader may notice that the \"bad learner\" we introduced in Chapter 2, 1 In the literature,"
+          },
+          {
+            "page": 408,
+            "snippet": "damental theorem. Gen- eralizations and sharper versions of the Natarajan lemma are studied in Haussler & Long (1995). Ben-David, Cesa-Bianc"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Pandas DataFrame Notes.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "39f9376dc4f916e21ae2372945a82b95a910a64999292a9817d5a21d0a60acf2",
+      "bytes": 888732,
+      "pages": 12,
+      "extracted_chars": 43942,
+      "pdf_title": "Microsoft Word - Pandas DataFrame Notes.docx",
+      "pdf_author": "Bryan",
+      "first_lines": [
+        "p.1: Version 30 April 2017 - [Draft - Mark Graph - mark dot the dot graph at gmail dot com - @Mark_Graph on twitter",
+        "p.1: Cheat Sheet: The pandas DataFrame Object",
+        "p.1: Preliminaries",
+        "p.1: Always start by importing these Python modules",
+        "p.1: import numpy as np"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 11,
+            "snippet": ". This can be turned off. See ordering below. Convert back to the original data type s = Series(['a','b','a','c','b','d','a'],"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Practical Statistics for Data Scientists.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "fb52ee7bcc411d5a01f8a2c17120105ee02671c0e5df9c06c6861a7528fd40cb",
+      "bytes": 14197590,
+      "pages": 562,
+      "extracted_chars": 537841,
+      "pdf_title": "Practical Statistics for Data Scientists: 50 Essential Concepts",
+      "pdf_author": "Peter Bruce & Andrew Bruce",
+      "first_lines": [
+        "p.1: www.allitebooks.com",
+        "p.2: Practical Statistics for Data Scientists",
+        "p.2: 50 Essential Concepts",
+        "p.2: Peter Bruce and Andrew Bruce",
+        "p.2: www.allitebooks.com"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 154,
+            "snippet": "o statistical significance, t-tests, or p-values, it is typically in the context of the classical statistical inference \"pipeline\" (see Figu"
+          },
+          {
+            "page": 168,
+            "snippet": "ne direction direction count toward the p-value. If you want a hypothesis test to protect you from being fooled by chance in either directio"
+          }
+        ],
+        "vig": [
+          {
+            "page": 6,
+            "snippet": "this book: To lay out, in digestible, navigable, and easily referenced form, key concepts from statistics that are relevant to data science."
+          },
+          {
+            "page": 190,
+            "snippet": "be bewildering. Statisticians need to navigate that world and learn its map, but data scientists do not - they are typically not in the busi"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 5,
+            "snippet": "n W. Tukey and Julian Simon, and our lifelong friend Geoff Watson, who helped inspire us to pursue a career in statistics. www.allitebooks.c"
+          },
+          {
+            "page": 10,
+            "snippet": ". Technology professionals, software developers, web designers, and business and creative professionals use Safari Books Online as their pri"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 137,
+            "snippet": "o model \"events per time period\" is the Poisson (see \"Poisson Distributions\"). KEY IDEAS FOR LONG-TAIL DISTRIBUTION Most data is not normall"
+          },
+          {
+            "page": 147,
+            "snippet": "Poisson and Related Distributions Many processes produce events randomly at a given overall rate - v"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 431,
+            "snippet": "random forests, boosting, bagging) that sharpen the predictive power of trees. This and subsequent sections in this chapter  2017 Datastats"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Prediction Machines-The Simple Economics of Artificial Intelligence by Ajay Agrawal.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "266abffe61a86c4e4fa51fa3640268e1c557bf51f23375065af911f0b3889cf4",
+      "bytes": 2029554,
+      "pages": 288,
+      "extracted_chars": 472116,
+      "pdf_title": "Prediction Machines: The Simple Economics of Artificial Intelligence",
+      "pdf_author": "Ajay Agarwal",
+      "first_lines": [
+        "p.2: \"AI is the most transformative technology of our era. Agrawal, Gans, and",
+        "p.2: Goldfarb not only understand its essence but also deliver deep insights into its",
+        "p.2: economic implications and intrinsic trade-offs. If you want to clear the fog of",
+        "p.2: AI hype and see clearly the core of AI's challenges and opportunities for",
+        "p.2: society, your first step should be to read this book.\""
+      ],
+      "term_hits": {
+        "Kelly": [
+          {
+            "page": 3,
+            "snippet": "nd the book incredibly useful.\" - KEVIN KELLY, founding executive editor, Wired; author, What Technology Wants and The Inevitable OceanofPDF"
+          },
+          {
+            "page": 249,
+            "snippet": "a-day-with- robots/. 6. Samantha Murphy Kelly, \"Stunning Underwater Olympics Shots Are Now Taken by Robots,\" CNN, August 9, 2016, htt"
+          }
+        ],
+        "vig": [
+          {
+            "page": 14,
+            "snippet": "understand the implications of AI and navigate through the advances in this technology, even if you've never programmed a convolutional neur"
+          },
+          {
+            "page": 16,
+            "snippet": "deliver a series of insights to help navigate your organization's approach to AI. There is often no single right answer to the question of"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 14,
+            "snippet": "including those at Facebook, Apple, and Elon Musk's Open AI. Being so close to so many applications of AI forced us to focus on how this tec"
+          },
+          {
+            "page": 15,
+            "snippet": "fer a structure around which you can develop your investment theses. If you are a policy maker, we give you guidelines for understanding how"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 147,
+            "snippet": "sics to realign on their objectives and sharpen their mission statement as a first step in their work on their AI strategy. OceanofPDF.com"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Stat131aBook.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "5e965956596b1ffa0399e7a84637e88a18fd0faa2c95f83875f6e4549d7fa75d",
+      "bytes": 18847624,
+      "pages": 406,
+      "extracted_chars": 553764,
+      "pdf_title": "Statistical Methods for Data Science",
+      "pdf_author": "Elizabeth Purdom",
+      "first_lines": [
+        "p.1: Statistical Methods for Data Science",
+        "p.1: Elizabeth Purdom",
+        "p.1: 2023-05-08",
+        "p.3: Contents",
+        "p.3: Introduction"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 96,
+            "snippet": "ta (). This probability is called a p-value. \"Extreme\" means values of the test-statistic that are unlikely under the null hypothesis we"
+          },
+          {
+            "page": 97,
+            "snippet": "ed cutoff value of 0.05 is used so that p-values less than that amount are considered too extreme. But there is nothing magical about 0.05,"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 6,
+            "snippet": "is based on lecture notes originally developed by Aditya Gun- tuboyina (Chapters 6-8) and Elizabeth Purdom (Chapters 2-5) in the Spring of 2"
+          },
+          {
+            "page": 34,
+            "snippet": "en we discuss continuous distributions below, but density histograms are what should be considered as the primary tool to visualize a probab"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 43,
+            "snippet": "is often modeled with what is called a Poisson distribution  Poisson Distribution (= ) =  ! where > 0. When modeling a problem"
+          },
+          {
+            "page": 59,
+            "snippet": "d earlier (the Binomial, Geometric, and Poisson) are also parametric distributions, only instead of a probability density function, they hav"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 86,
+            "snippet": "s, we can think about not having such a sharp distinction for the interval around . After all, what if you have a data point that is 5, 100"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ADAfaEPoV.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "3c2de4acd57cd058bcf44b8d9e4475a507284137ec063e20199d89cbd629c77f",
+      "bytes": 17750177,
+      "pages": 905,
+      "extracted_chars": 1774384,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Advanced Data Analysis",
+        "p.1: from an Elementary Point of View",
+        "p.1: Cosma Rohilla Shalizi",
+        "p.3: For my parents",
+        "p.3: and in memory of my grandparents"
+      ],
+      "term_hits": {
+        "p-value": [
+          {
+            "page": 64,
+            "snippet": "gest-magnitude t statistics or smallest p-values. Statistical signicance is always about what \"signals\" can be picked out clearly from back"
+          },
+          {
+            "page": 89,
+            "snippet": "and it will no longer give you correct p-values for hypothesis tests, condence sets for parameters, etc., etc. Typically, using the same d"
+          }
+        ],
+        "Kelly": [
+          {
+            "page": 553,
+            "snippet": "help - perhaps a form of Occam's Razor (Kelly, 2007)? - is a nice question. 20 Can you come up with an example of a time series where the pe"
+          },
+          {
+            "page": 603,
+            "snippet": "References 603 Kelly, Kevin T. (2007). \"Ockham's razor, empirical complexity, and truth-nding eciency.\" Theoretic"
+          }
+        ],
+        "vig": [
+          {
+            "page": 66,
+            "snippet": "Earth (important for physics and for navigation). Take astronomy: if you have a model of the orbit of a planet, and plug in values for the"
+          },
+          {
+            "page": 182,
+            "snippet": "ow what a Hilbert space is and how to navigate one. 12 For a very weak value of \"shown\", admittedly."
+          }
+        ],
+        "calibration": [
+          {
+            "page": 267,
+            "snippet": "s is illustrated in 11.6 below. 11.5.3 Calibration Because logistic regression predicts actual probabilities, we can check its predic- tion"
+          },
+          {
+            "page": 281,
+            "snippet": "e at zero. Let's turn now to looking at calibration. The actual fraction of no-precipitation days which are followed by precipitation is sig"
+          }
+        ],
+        "Elo": [
+          {
+            "page": 87,
+            "snippet": "model t to the whole data. (See p. 87 below.) This means that we only have to t each model once, rather than k times, which can be a big s"
+          },
+          {
+            "page": 88,
+            "snippet": "to Grace Wahba (see \"Further Reading\" below). Thus, if we restrict ourselves to leave-one-out and to linear smoothers, we can calculate the"
+          }
+        ],
+        "Poisson": [
+          {
+            "page": 15,
+            "snippet": "ic distributions: Bernoulli, binomial, Poisson, geometric, Gaussian, exponential, t, Gamma. Expectation value. Variance, standard deviation"
+          },
+          {
+            "page": 140,
+            "snippet": "ch contribute to height in humans); the Poisson distribu- tion comes from counting how many of a large number of independent and individuall"
+          }
+        ],
+        "sharp": [
+          {
+            "page": 95,
+            "snippet": "we can match very small, ne-grained or sharp aspects of the true regression function, if there are such. That is, less smoothing leads to l"
+          },
+          {
+            "page": 153,
+            "snippet": "on is that this variance depends on how sharp the maximum of the likelihood function is - if it's sharply peaked, we can nd the maximum ver"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "2112.07002v1.pdf",
+      "duplicate_of_wave1": false,
+      "duplicate_within_wave2": false,
+      "status": "VERIFIED_PDF",
+      "sha256": "30d85ef989a196ed880d5a59f640f829af5b8bece70ad9997fef5f23edecc05f",
+      "bytes": 580599,
+      "pages": 29,
+      "extracted_chars": 80948,
+      "pdf_title": "",
+      "pdf_author": "",
+      "first_lines": [
+        "p.1: Optimizing the expected maximum of two linear functions dened",
+        "p.1: on a multivariate Gaussian distribution",
+        "p.1: David Bergman",
+        "p.1: Department of Operations and Information Management, School of Business, University of Connecticut",
+        "p.1: Carlos Cardonha"
+      ],
+      "term_hits": {
+        "Elo": [
+          {
+            "page": 2,
+            "snippet": "of solutions is unconstrained;  We develop an exact optimization algorithm that allows for the incorporation of linear constraints and est"
+          },
+          {
+            "page": 5,
+            "snippet": "the sum within the brackets in 6; () belongs to the interval dened by   =1  =1, cov(,), because each covariance term app"
+          }
+        ],
+        "fantasy": [
+          {
+            "page": 1,
+            "snippet": "eatured applications. The rst is daily fantasy sports, where the algorithm identies entries with positive returns during the 2018-2019 Nat"
+          },
+          {
+            "page": 2,
+            "snippet": "1) expected score maximization in Daily Fantasy Sports (DFS) and (2) makespan minimization for 2 parallel machines with stochastic processin"
+          }
+        ]
+      }
+    }
+  ],
+  "curated_reference_taxonomy": {
+    "nfl_and_sports_data_repos": [
+      "https://github.com/fivethirtyeight/data",
+      "https://github.com/nflverse/nfldata",
+      "https://github.com/nflverse/nflfastR-data",
+      "https://github.com/nflverse/nflfastR",
+      "https://github.com/nflverse/nflreadr",
+      "https://github.com/cooperdff/nfl_data_py",
+      "https://www.kaggle.com/c/nfl-big-data-bowl-2024",
+      "https://www.kaggle.com/datasets/tobycrabtree/nfl-scores-and-betting-data",
+      "https://github.com/sportsdataverse/wehoop",
+      "https://github.com/sportsdataverse/hoopR",
+      "https://github.com/sportsdataverse/cfbfastR",
+      "https://github.com/danmorse314/hockeyR",
+      "https://github.com/JaseZiv/worldfootballR",
+      "https://github.com/BillPetti/baseballr",
+      "https://github.com/roclark/sportsreference",
+      "https://github.com/sportsdataverse/sportypy",
+      "https://github.com/google-research/football"
+    ],
+    "modeling_optimization_and_rating_refs": [
+      "https://github.com/pandas-dev/pandas",
+      "https://github.com/scikit-learn/scikit-learn",
+      "https://github.com/dmlc/xgboost",
+      "https://github.com/microsoft/LightGBM",
+      "https://github.com/pytorch/pytorch",
+      "https://github.com/statsmodels/statsmodels",
+      "https://github.com/optuna/optuna",
+      "https://github.com/coin-or/pulp",
+      "https://cran.r-project.org/package=BradleyTerry2",
+      "https://fivethirtyeight.com/methodology/how-our-nfl-predictions-work/",
+      "https://fivethirtyeight.com/features/how-our-raptor-metric-works/",
+      "https://www.microsoft.com/en-us/research/project/sports-analytics/",
+      "https://nextgenstats.nfl.com/",
+      "https://www.inpredictable.com/",
+      "https://kenpom.com/",
+      "https://www.espn.com/college-football/bpi",
+      "https://www.masseyratings.com/",
+      "http://www.glicko.net/glicko.html"
+    ],
+    "arxiv_and_journal_papers_in_drop": [
+      {
+        "ref": "arXiv:1710.02824v2",
+        "status": "LOCAL_PDF_VERIFIED_IN_WAVE2"
+      },
+      {
+        "ref": "arXiv:1806.07366",
+        "status": "FETCHED_VIA_WAVE1_UPDATE"
+      },
+      {
+        "ref": "arXiv:1901.03717",
+        "status": "FETCHED_VIA_WAVE1_UPDATE"
+      },
+      {
+        "ref": "ScienceDirect S2210832717301485",
+        "status": "REFERENCE_CATALOGED"
+      },
+      {
+        "ref": "JSTOR 2986290 (Dixon & Coles 1997 JRSS-C)",
+        "status": "REFERENCE_CATALOGED_KNOWN_JSTOR_GATE"
+      }
+    ],
+    "kelly_and_market_microstructure_refs": [
+      "https://github.com/ianalloway/kelly-js",
+      "https://wizardofodds.com/gambling/kelly-criterion/",
+      "https://github.com/WillianFuworworker/PyKelly",
+      "https://en.wikipedia.org/wiki/Kelly_criterion",
+      "https://www.pinnacle.com/en/betting-articles/Betting-Strategy/the-kelly-criterion/TMB7KDBKX4CF3GVY",
+      "https://www.football-data.co.uk/staking.php",
+      "https://www.pinnacle.com/",
+      "https://www.betfair.com/",
+      "https://www.bookmaker.eu/",
+      "https://www.betonline.ag/",
+      "https://oddsjam.com/",
+      "https://www.darkhorseodds.com/",
+      "https://www.oddsshopper.com/",
+      "https://unabated.com/",
+      "https://betstamp.app/",
+      "https://www.rebelbetting.com/",
+      "https://www.oddsshark.com/",
+      "https://www.actionnetwork.com/",
+      "https://sharpside.app/",
+      "https://www.fantasylabs.com/"
+    ],
+    "repo_note_bayes_json": "src/bayes.json does not exist in Beexly/Sports; canonical live Bayesian update module is intelligence/reasoning/bayes.py"
+  }
+}
