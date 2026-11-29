@@ -1,0 +1,84 @@
+# Extraction: Sebastian Raschka, Python Machine Learning, 1st edition
+
+## Bibliographic identity
+
+- Author: Sebastian Raschka (PhD student at Michigan State University at publication, computational biology, per About the Author; the bio also notes he works on models for sports predictions in his free time).
+- Title: Python Machine Learning: Unlock deeper insights into machine learning with this vital guide to cutting-edge predictive analytics.
+- Publisher: Packt Publishing Ltd., Birmingham, UK.
+- Copyright page (verified in text): Copyright 2015 Packt Publishing; First published: September 2015; Production reference: 1160915.
+- ISBN from copyright page: ISBN 978-1-78355-513-0.
+- PDF pages: 454 (per intake record). Text extraction: 857,708 chars per intake record; local file measures 854,010 chars by Python len (counting convention difference only).
+- Completeness verdict: COMPLETE 1st edition. Full text runs from Foreword and Preface (pp. vii-xii) through all 13 chapters to the Index (p. 417). Verified from the table of contents and body text: the final neural network material is present in full, as TWO chapters, Chapter 12 (multi-layer perceptron from scratch in NumPy, on MNIST) and Chapter 13 (Theano plus Keras). Any expectation of a single final neural-net chapter understates the book: it closes with a two-chapter neural network block.
+- Runtime stated in the Preface: Python 3.4.3 or newer, with SciPy, NumPy, scikit-learn, matplotlib, and pandas; NLTK in Chapter 8, Flask in Chapter 9, seaborn in Chapter 10, Theano in Chapter 13. Code uses the era module layout (for example sklearn.cross_validation).
+
+## Chapter map
+
+- Chapter 1. Giving Computers the Ability to Learn from Data (p. 1): Supervised (classification, regression), reinforcement, and unsupervised (clustering, dimensionality reduction) learning; terminology and notation; the model-building roadmap (preprocessing, training and selection, evaluation); installing Python packages.
+- Chapter 2. Training Machine Learning Algorithms for Classification (p. 17): History of artificial neurons (McCulloch-Pitts, Rosenblatt perceptron), a perceptron implemented from scratch and trained on Iris, Adaline, minimizing cost functions with gradient descent, Adaline in Python, and stochastic gradient descent for large-scale learning.
+- Chapter 3. A Tour of Machine Learning Classifiers Using Scikit-learn (p. 49): Perceptron via scikit-learn, logistic regression (odds, logit, the logistic cost function, regularization against overfitting), support vector machines (maximum margin, slack variables, kernel SVM and the kernel trick), decision trees (information gain, entropy), random forests, and k-nearest neighbors as lazy learning.
+- Chapter 4. Building Good Training Sets: Data Preprocessing (p. 99): Missing data (drop vs impute), the scikit-learn estimator API, categorical data (ordinal mapping, label encoding, one-hot encoding), train/test partitioning, feature scaling (normalization and standardization, with a worked 0-to-5 numeric example), L1 sparse solutions, sequential feature selection, and feature importance from random forests.
+- Chapter 5. Compressing Data via Dimensionality Reduction (p. 127): Principal component analysis (total and explained variance, transformation steps, scikit-learn PCA), linear discriminant analysis (scatter matrices, selecting discriminants, projection), and kernel PCA for nonlinear mappings, with half-moon and concentric-circles examples and projection of new points.
+- Chapter 6. Learning Best Practices for Model Evaluation and Hyperparameter Tuning (p. 169): Pipelines combining transformers and estimators, the Breast Cancer Wisconsin dataset, holdout vs k-fold cross-validation, learning curves (bias/variance diagnosis), validation curves, grid search, nested cross-validation for algorithm selection, and metrics beyond accuracy (confusion matrix, precision, recall, ROC and ROC AUC, multiclass scoring).
+- Chapter 7. Combining Different Models for Ensemble Learning (p. 199): Majority vote ensembles implemented from scratch and from scikit-learn classifiers, ensemble evaluation and tuning, bagging from bootstrap samples, and adaptive boosting (AdaBoost) with weak learners.
+- Chapter 8. Applying Machine Learning to Sentiment Analysis (p. 233): The IMDb movie review dataset (50,000 reviews), the bag-of-words model, CountVectorizer-style term frequencies, TF-IDF relevancy weighting, text cleaning and tokenization (including stemming notes), logistic regression for document classification, and out-of-core online learning for data too large for memory.
+- Chapter 9. Embedding a Machine Learning Model into a Web Application (p. 251): Serializing fitted estimators with pickle, a SQLite database for storing feedback, a Flask web application (forms, validation, rendering), turning the movie classifier into a web app, deployment to a public server, and updating the classifier from stored feedback.
+- Chapter 10. Predicting Continuous Target Variables with Regression Analysis (p. 277): Simple linear regression, exploring the Boston Housing dataset (including exploratory plots with seaborn), ordinary least squares implemented via gradient descent and via scikit-learn, robust regression with RANSAC, evaluating regression (residuals, MSE, R-squared), regularized regression, polynomial regression for nonlinear relationships, and tree-based regression (decision tree and random forest regression).
+- Chapter 11. Working with Unlabeled Data: Clustering Analysis (p. 311): K-means (including k-means++ initialization), hard vs soft clustering, the elbow method, silhouette plots for cluster quality, hierarchical clustering (distance matrices, dendrograms, heat maps, agglomerative clustering in scikit-learn), and DBSCAN for density-based regions.
+- Chapter 12. Training Artificial Neural Networks for Image Recognition (p. 341): Neural network architectures, the multi-layer perceptron, forward propagation, the MNIST handwritten digits task, a full MLP implementation in NumPy, the logistic cost function, backpropagation training with an intuition section, gradient checking for debugging, convergence behavior, and brief surveys of convolutional and recurrent networks.
+- Chapter 13. Parallelizing Neural Network Training with Theano (p. 387): Theano symbolic expressions (build, compile, run), configuration, array structures, a linear regression worked example in Theano, activation functions (logistic recap, softmax for multiclass probabilities, hyperbolic tangent), and training neural networks with Keras on top of Theano.
+
+## Full-depth extraction
+
+### Learning from scratch first (Chapters 2 and 12)
+
+- Signature pedagogy: every flagship algorithm is first implemented by hand in NumPy (perceptron, Adaline with batch and stochastic gradient descent, majority vote ensemble, kernel PCA, the MLP with backpropagation) and only then matched to the scikit-learn one-liner. The perceptron update is Rosenblatt's rule (weight step proportional to learning rate times prediction error times input); Adaline replaces the threshold with a linear activation so the cost is the sum of squared errors, minimized by gradient descent, which is what makes convergence analyzable.
+- Gradient checking in Chapter 12 (p. 373) numerically verifies backpropagation gradients against analytic ones before trusting training: a verification habit, not a footnote.
+- TRANSFER: Hand implementations are the audit tool for engine math: a rating or probability update that cannot be reproduced in 30 lines of NumPy cannot be trusted inside a large pipeline. IMPLEMENTATION: Keep a from-scratch reference implementation beside every production model update (perceptron-style online updates are also the natural form for in-season rating updates after each game).
+
+### Classification core (Chapter 3)
+
+- Logistic regression is derived, not just called: conditional probabilities, the logit link, the cross-entropy style cost, and L2 regularization strength C as the overfitting dial (pp. 56-68).
+- SVM treatment covers both regimes: slack variables for the nonseparable case and the kernel trick (RBF) for nonlinear boundaries, with the practical note that scikit-learn also offers SGD-based linear alternatives at scale (pp. 69-79).
+- Trees are built on information gain: entropy and Gini impurity criteria, split selection by maximum gain (the worked illustration splits on a question of the form sepal width at least 2.8 cm), and depth limits as the pruning control; random forests then average many such trees (pp. 80-91).
+- TRANSFER: Logistic regression with regularization is the baseline form for win probability and prop hit-rate models (probability output, interpretable coefficients, one complexity dial). IMPLEMENTATION: Any fancier GSE classifier must beat a tuned logistic baseline on held-out log loss before it ships; tree ensembles are the second rung, not the first.
+
+### Preprocessing discipline (Chapter 4)
+
+- Missing data: three explicit options (drop rows, drop columns, impute with mean/median/mode via Imputer of the era) with the warning that dropping is only safe when missingness is sparse and random (pp. 99-103).
+- Scaling worked numbers: the chapter standardizes and normalizes a toy column 0.0 to 5.0, printing standardized values from -1.336306 to 1.336306 and normalized values 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 (p. 110-111 area): standardization centers on the mean in standard-deviation units, min-max scaling maps to the unit interval, and the choice is algorithm-dependent (distance and gradient methods need it, trees do not).
+- Feature selection in three flavors: L1 regularization as embedded sparsity (p. 112), sequential backward selection as a wrapper scored by cross-validation (pp. 118-124), and random forest impurity importance as a filter (p. 124).
+- TRANSFER: Scaling and imputation choices are leakage points: fit imputers and scalers on training data only, inside a pipeline. IMPLEMENTATION: Ban hand-rolled preprocessing outside pipelines in engine code; a scaler fit on the full season leaks future games into past predictions.
+
+### Evaluation as the product (Chapter 6)
+
+- Dataset anchor: Breast Cancer Wisconsin, 569 samples, 30 real-valued features computed from digitized cell nuclei images, with ID and diagnosis (M/B) columns described explicitly (p. 170).
+- Protocol ladder: holdout for a first look, k-fold cross-validation for model assessment, learning curves to diagnose bias vs variance, validation curves to sweep one hyperparameter, grid search to tune, and nested cross-validation when the tuning itself must be evaluated honestly (pp. 173-188).
+- Metrics beyond accuracy: confusion matrix, precision and recall trade-offs, ROC curves and AUC, and multiclass averaging for scoring (pp. 189-198).
+- Ensemble cross-check numbers (Chapter 7, same protocol applied): logistic regression, a depth-1 decision tree, and 1-nearest neighbor, each assessed by 10-fold cross-validation with ROC AUC scoring, print ROC AUC 0.92 (plus/minus 0.20), 0.92 (plus/minus 0.15), and 0.93 (plus/minus 0.10) respectively before majority-vote combination (pp. 210-213). The text also flags the terminology trap that majority vote is sometimes loosely called stacking, while Wolpert's stacked generalization properly uses a meta-model such as logistic regression on base predictions (p. 218).
+- TRANSFER: This chapter is a complete pre-registration template for GSE model claims: fixed folds, a probability metric (log loss or Brier in our house, AUC in his), nested evaluation for tuned models, and no test-set reuse. IMPLEMENTATION: Report every engine accuracy claim with its fold count, metric, and spread (the plus/minus), exactly as the ensemble example does; a point estimate without spread does not publish.
+
+### Ensembles, text, and serving (Chapters 7-9)
+
+- Bagging (bootstrap aggregating with decision trees) and AdaBoost (sequential reweighting of misclassified samples, decision stumps as weak learners) are contrasted by mechanism: variance reduction vs bias reduction (pp. 219-231).
+- Sentiment pipeline: 50,000 IMDb reviews are assembled into a DataFrame by walking the aclImdb train/test, pos/neg directory tree (the progress-bar snippet initializes exactly 50,000 iterations, p. 234), vectorized as bag-of-words counts, reweighted by TF-IDF (term frequency times inverse document frequency), cleaned with regex and tokenized, and classified with logistic regression; the chapter closes with out-of-core learning via partial_fit on streamed mini-batches for corpora too large for memory (pp. 233-250).
+- Serving: pickle the fitted estimator, wrap it in Flask, persist user feedback in SQLite, and retrain/update from that feedback (Chapter 9). Crude by current standards, but the loop (model, endpoint, feedback store, update) is complete.
+- TRANSFER: TF-IDF plus logistic regression is the correct first model for any text signal in the corpus (beat-writer notes, injury-report language, social posts) before any heavier NLP. The Chapter 9 loop is the minimal shape for exposing an engine model behind an endpoint with a feedback table. IMPLEMENTATION: Out-of-core partial_fit maps to streaming ingest: update text and rating models incrementally as new games and reports land instead of nightly full refits.
+
+### Regression and clustering (Chapters 10 and 11)
+
+- Regression is evaluated by residuals and R-squared/MSE, hardened with RANSAC against outliers, extended by polynomial features for curvature, and benchmarked against decision tree and random forest regression on the same Housing data (pp. 285-308).
+- Clustering quality is made measurable: the elbow method on within-cluster sum of squares for choosing k, and silhouette coefficients plotted per sample to expose weak assignments; hierarchical dendrograms and DBSCAN cover structure that k-means (spherical, equal-size bias) cannot (pp. 312-339).
+- TRANSFER: RANSAC-style robustness is the template for fitting on noisy player data with garbage games (blowouts, injuries mid-game) downweighted rather than deleted by hand. Silhouette-style diagnostics map to checking whether matchup clusters (pace tiers, scheme families) are real or imposed. IMPLEMENTATION: When clustering teams or players, publish the quality score with the clusters; an unscored clustering is a drawing, not a result.
+
+### Neural networks (Chapters 12 and 13)
+
+- Chapter 12 builds a multi-layer perceptron for MNIST digit classification entirely in NumPy: forward propagation, the logistic cost function, backpropagation derived step by step, gradient checking, and a convergence discussion (learning rate, initialization, local minima behavior of the era's understanding) (pp. 341-385). Convolutional and recurrent architectures get short survey sections only (pp. 381-384).
+- Chapter 13 rebuilds the same ideas symbolically in Theano (define expressions, compile to functions, run on CPU/GPU), compares activation functions (logistic, softmax for multiclass probabilities, tanh for a broader output spectrum), and finishes with Keras as the high-level training interface (pp. 387-414).
+- TRANSFER: The transferable asset is the training discipline (cost definition, gradient verification, convergence checks), not the frameworks: Theano is discontinued and the Keras of 2015 is unrecognizable next to current practice. IMPLEMENTATION: Do not adopt any code from these chapters; adopt the gradient-checking habit for any custom simulation or optimization code in the engine.
+
+## Honest scope
+
+- Era limits: 2015 scikit-learn (sklearn.cross_validation imports, the Imputer class, SGD-era APIs), Python 3.4.3 baseline, Theano as the deep learning vehicle, and Boston Housing as the regression dataset (a dataset later removed from scikit-learn over ethical concerns). All code needs translation before it runs on a current stack.
+- Depth profile: superb on classical supervised learning workflow (preprocess, validate, tune, ensemble) and on from-scratch understanding; thin on unsupervised learning beyond clustering and PCA/LDA/kernel PCA, with no topic models, no recommender systems, and no reinforcement learning beyond the Chapter 1 taxonomy.
+- No treatment of: probability calibration, time-ordered validation and leakage in sequential data, class imbalance strategy beyond metrics, Bayesian methods, or deployment concerns beyond a Flask demo. For a sports engine, the time-series leakage gap is the big one: random k-fold as taught here overstates accuracy on game data, where folds must respect chronology. That correction is ours, not the book's.
+- Datasets are teaching sets (Iris, Breast Cancer Wisconsin, IMDb, MNIST, Boston Housing). The author notes his own sports prediction hobby in the bio, but the book contains no sports modeling; every sports transfer above is our mapping.
