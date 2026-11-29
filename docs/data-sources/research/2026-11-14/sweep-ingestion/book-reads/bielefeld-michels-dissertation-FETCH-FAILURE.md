@@ -1,6 +1,8 @@
 # Fetch Failure Note: Bielefeld Dissertation (Batch 3, Item 2)
 
-## Status: NOT READ. Download blocked; no dossier could be produced.
+## SUPERSEDED 2026-11-28: this dissertation was RECOVERED IN FULL by the recovery lane via the German National Library (DNB) legal-deposit copy and read entire. The dossier is michels-dissertation-2024-EXTRACTION.md in this folder. This note is retained only as the record of the original fetch failure.
+
+## Status at time of writing: NOT READ. Download blocked; no dossier could be produced.
 
 ## Identification (from the publisher's own index, not from the PDF)
 

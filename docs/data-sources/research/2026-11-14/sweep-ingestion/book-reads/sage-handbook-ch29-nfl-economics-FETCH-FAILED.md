@@ -16,6 +16,6 @@ Per the batch rule (one alternate route, then a plain failure report), no furthe
 - A copy of the chapter PDF supplied directly (upload or Drive), or
 - A live-browser session on sk.sagepub.com with Garrett's access, if he has institutional or purchased access to the SAGE Handbook of Sports Economics.
 
-## Identification (from the URL and the handbook's public record only, not from the chapter text)
+## Identification (updated 2026-11-28 by real-browser probe and red team - supersedes the earlier "unverified" line)
 
-- The SAGE Handbook of Sports Economics, chapter 29, "The Economics of the National Football League". Chapter authorship, page range, and contents are NOT verified here, because the text was never retrieved. Any dossier written later must be built from the chapter itself, not from this note.
+- The SAGE Handbook of Sports Economics, chapter 29, "Economics and the National Football League", by David J. Berri, Martin B. Schmidt, and Stacey L. Brook. DOI: 10.4135/9781848608362.n29. Verified from the chapter page itself in a real browser session: the supplied URL redirects to a login-gated HTML preview (introduction opening lines only, then "Sign in to access this content"). The chapter text itself was never retrieved; any dossier written later must be built from the chapter itself, not from this note.

@@ -3,7 +3,7 @@
 ## Bibliographic identity
 
 - Title: CLIPP: CausaL Impact of Offensive Linemen on Pass Plays
-- Author: Benjamin Bohr (from PDF metadata; the paper text itself carries no author block)
+- Author: Ben Jenkins (per the Sloan SSAC 2025 page for Paper ID 20251476, which lists "Authors: Jenkins, Ben"; the paper's title page carries no author block. CORRECTION 2026-11-28, red-team verified: an earlier version of this dossier said "Benjamin Bohr" from the PDF's metadata Author field - that metadata is an Acrobat PDFMaker artifact and is NOT the author. Do not cite "Benjamin Bohr" for this paper.)
 - Venue: Football Track, Paper ID 20251476 (an NFL Big Data Bowl paper-track submission format; the data used are the NFL player tracking data provided for the 2023 NFL Big Data Bowl, per Section 2)
 - Source: PDF supplied by Garrett from a website-files CDN link, downloaded verbatim.
 - Local files: links-2026-11-28/item02-clipp.pdf (1,249,275 bytes, 14 pages); text/item02-clipp.txt (425 lines, 23,605 characters).
