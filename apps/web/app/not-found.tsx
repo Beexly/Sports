@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { LogoMarkInline } from "@/components/brand/logo-mark-inline";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 /**
  * Brand-voiced global not-found page. No default framework 404.
@@ -51,10 +52,10 @@ export default function NotFound() {
               Back to home
             </Link>
             <Link
-              href="/methodology"
+              href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
               className="btn-secondary px-6 py-3 text-sm"
             >
-              See methodology
+              See how it works
             </Link>
             <Link href="/pricing" className="btn-secondary px-6 py-3 text-sm">
               See pricing

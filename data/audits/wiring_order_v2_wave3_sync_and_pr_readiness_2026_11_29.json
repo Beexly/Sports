@@ -1,0 +1,128 @@
+{
+  "schema_version": "wiring_order_v2_wave3_sync_and_pr_readiness_v1",
+  "generated_at_utc": "2026-11-29T21:01:44Z",
+  "run_id": "wiring-order-v2-calibration-and-squeeze-20261129",
+  "wave_id": "wave-3",
+  "step_id": "w3-s01",
+  "skill_name": "verify-and-stop",
+  "overall_status": "PASSED",
+  "sports_branch": "feat/offer-economics",
+  "sports_pr_number": 1311,
+  "sports_merged_origin_main_sha": "8f56d079ff15dab6991c495e8e0860fd3699e45b",
+  "sports_pre_merge_commit_sha": "08e594ec6335c7f0021b2eea7b0ea4ee4c2f28d5",
+  "agent_bus_branch": "feat/skill-librarian-waves",
+  "agent_bus_pr_number": 13,
+  "agent_bus_head_sha": "fc61d1fdb7acf70aa57eca9af1acf99c1f882060",
+  "merged_to_main_without_motif": false,
+  "sacred_files_mutations": 0,
+  "research_docs_2026_11_29_checked": 36,
+  "research_docs_2026_11_29_non_ascii_bytes": 0,
+  "skill_hashes_verified": {
+    "calibration-pipeline": {
+      "path": "/home/antigravity/Beexly/Sports/.agents/skills/calibration-pipeline/SKILL.md",
+      "sha256": "285e01cf4f4f0d0475fe9a17d198d63c17f288cf08ea4ba0d4f7c6601afb428f",
+      "matched": true
+    },
+    "continuous-corpus-ingestion-and-wiring-loop": {
+      "path": "/home/antigravity/Beexly/Sports/.agents/skills/continuous-corpus-ingestion-and-wiring-loop/SKILL.md",
+      "sha256": "1999cc53bacc5cf6f0c0693a326a3b753b0d5dc5d69cd1c43c94ac698b65ba0c",
+      "matched": true
+    },
+    "deploy-readiness": {
+      "path": "/home/antigravity/Beexly/Sports/.agents/skills/deploy-readiness/SKILL.md",
+      "sha256": "e6b54365d6a9ee2de2e2d4f76aef155859fefb24dc31bb08dfab954834d3cb2e",
+      "matched": true
+    },
+    "dk-200pt-dfs-contest-simulation-loop": {
+      "path": "/home/antigravity/Beexly/Sports/.agents/skills/dk-200pt-dfs-contest-simulation-loop/SKILL.md",
+      "sha256": "5fd3d8f72595e2a0f0444ddd88618982fe440f39d58cb441896cd9d5e846dcf5",
+      "matched": true
+    },
+    "gse-connected-game-workflow": {
+      "path": "/home/antigravity/Beexly/Sports/.agents/skills/gse-connected-game-workflow/SKILL.md",
+      "sha256": "49d4fb674be73f520870d7a455d93b2f8a3e7132d691779c54b96bc757f07a11",
+      "matched": true
+    },
+    "verify-and-stop": {
+      "path": "/home/antigravity/.gemini/skills/verify-and-stop/SKILL.md",
+      "sha256": "3d5599f49771b864eba94f27f456fda295c48c1a37fa6ba2f65fdcb13cc32acb",
+      "matched": true
+    }
+  },
+  "origin_main_additive_fixes_preserved": [
+    "8f56d079f (/ev PRO_MONTHLY_LABEL)",
+    "fbc6edf7c (homepage header promo removal & Sunday afternoon /picks copy)",
+    "87e010cf3 (/api/context live ESPN status overlay & DFS active-week/Out filtering)",
+    "0381054d2 (/methodology dark-link removal from FAQ, 404, command-palette)",
+    "ffb64b2b5 (11 morning analytics sweep CSVs under docs/research/2026-11-29/full-tables/)"
+  ],
+  "post_merge_smoke_gates": {
+    "verify_and_wire_all_layers_before_sim_py": {
+      "exit_code": 0,
+      "status": "PASS",
+      "keys": 151,
+      "wov2_calib": 11,
+      "sims": 0
+    },
+    "connected_workflow_dossier_guard_py": {
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "run_pregame_consistency_gate_strict": {
+      "exit_code": 0,
+      "status": "PASS",
+      "invariants_passed": 17,
+      "invariants_total": 17
+    },
+    "trust_gate_mjs": {
+      "exit_code": 0,
+      "status": "PASS",
+      "scanned_files": 4969
+    },
+    "mobile_lint_rules_js": {
+      "exit_code": 0,
+      "status": "PASS",
+      "scanned_files": 48,
+      "violations": 0
+    },
+    "apps_web_tsc_noEmit": {
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "apps_web_eslint_max_warnings_0": {
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "apps_web_production_build": {
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "apps_web_targeted_vitest": {
+      "exit_code": 0,
+      "status": "PASS",
+      "files_passed": 6,
+      "tests_passed": 38
+    },
+    "wiring_order_v2_pytest_suites": {
+      "exit_code": 0,
+      "status": "PASS",
+      "tests_passed": 40
+    }
+  },
+  "live_ev_board_refresh": {
+    "generated_at": "2026-11-29T21:00:42.689831+00:00",
+    "counts": {
+      "total_edges": 2,
+      "sharp_vs_soft": 2,
+      "cross_book_gaps": 0,
+      "correlated_slips": 0,
+      "by_sport": {
+        "NFL": 2,
+        "NBA": 0,
+        "NHL": 0,
+        "CFB": 0
+      }
+    },
+    "all_pinnacle_sharp_vs_soft": true
+  }
+}

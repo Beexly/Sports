@@ -82,7 +82,15 @@ export function DoctrineBoardView({
             Zone 2 · Transparent passes
           </h3>
           <div className="mt-3 grid gap-2">
-            {board.zone2.slice(0, compact ? 6 : 24).map((row) => (
+            {/* C-178: the header above prints zone2.length, so the full board
+                must render zone2.length rows. It used to hard-cap the list at
+                24 while still printing 33 passes (production 2026-11-29), and
+                the compact "See all N passes" link pointed here to a page that
+                silently dropped nine reasons. A count a viewer can disprove by
+                counting rows is the same misattribution C-177 fixed. Compact
+                keeps its 6-row teaser; the link only promises what this page
+                actually shows. */}
+            {board.zone2.slice(0, compact ? 6 : board.zone2.length).map((row) => (
               <div
                 key={row.gameId}
                 className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-mineral bg-eclipse/50 px-4 py-3"

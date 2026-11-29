@@ -10,6 +10,7 @@ import { SignalDecode } from "@/components/motion/signal-decode";
 import { SignalSpine } from "@/components/motion/signal-spine";
 import { SentientWeather } from "@/components/motion/sentient-weather";
 import { getPlate } from "@/lib/visual-production/asset-manifest";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: "The Command Deck",
@@ -255,10 +256,10 @@ export default function DeckPage(): JSX.Element {
                   Hear The Beat
                 </Link>
                 <Link
-                  href="/methodology"
+                  href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
                   className="inline-flex items-center gap-2 rounded-xl border border-mineral px-5 py-2.5 text-sm font-semibold text-ion-1 transition-colors hover:border-orbital-cyan hover:text-ion-white"
                 >
-                  Methodology docs
+                  {isPagePublic("/methodology") ? "Methodology docs" : "Live engine status"}
                 </Link>
               </div>
             </div>

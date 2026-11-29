@@ -1,7 +1,14 @@
 "use client";
 
 import React from "react";
-import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
+import posthog from "posthog-js";
+import {
+  isAutomatedCrawlerOrHeadlessClient,
+  resolvePostHogHost,
+  resolvePostHogToken,
+  shouldInitPostHogClient,
+} from "@/lib/analytics/posthog-config";
+import { postHogClientInitialized } from "@/lib/telemetry/posthog-client";
 
 export interface TrackedCheckoutLinkProps
   extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -12,10 +19,92 @@ export interface TrackedCheckoutLinkProps
   readonly ctaLabel: string;
 }
 
+function sendCheckoutBeacon(
+  eventName: string,
+  properties: Record<string, unknown>,
+): void {
+  if (typeof window === "undefined") return;
+  if (
+    isAutomatedCrawlerOrHeadlessClient(
+      window.navigator?.userAgent,
+      window.navigator?.webdriver,
+    )
+  ) {
+    return;
+  }
+
+  const token = resolvePostHogToken({
+    NEXT_PUBLIC_POSTHOG_KEY: process.env["NEXT_PUBLIC_POSTHOG_KEY"],
+    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env["NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN"],
+  });
+  if (!shouldInitPostHogClient(process.env["NEXT_PUBLIC_ANALYTICS_ENABLED"], token)) {
+    return;
+  }
+
+  const host = resolvePostHogHost(
+    process.env["NEXT_PUBLIC_POSTHOG_HOST"]?.trim() || "/ingest",
+  );
+  const endpoint = `${host}/capture/`;
+
+  let distinctId = "anonymous";
+  try {
+    const storedId = sessionStorage.getItem("posthog_identified_user_id");
+    if (storedId) {
+      distinctId = storedId;
+    } else if (postHogClientInitialized()) {
+      distinctId = posthog.get_distinct_id() || "anonymous";
+    }
+  } catch {
+    if (postHogClientInitialized()) {
+      try {
+        distinctId = posthog.get_distinct_id() || "anonymous";
+      } catch {
+        distinctId = "anonymous";
+      }
+    }
+  }
+
+  const payload = JSON.stringify({
+    api_key: token,
+    event: eventName,
+    distinct_id: distinctId,
+    properties: {
+      ...properties,
+      $current_url: window.location.href,
+    },
+  });
+
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+      const queued = navigator.sendBeacon(
+        endpoint,
+        new Blob([payload], { type: "text/plain" }),
+      );
+      if (queued) return;
+    }
+  } catch {
+    // Fall through to keepalive fetch.
+  }
+
+  try {
+    if (typeof fetch === "function") {
+      void fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => undefined);
+    }
+  } catch {
+    // Analytics must never block outbound checkout navigation.
+  }
+}
+
 /**
  * Non-blocking PostHog conversion CTA link.
- * Captures `checkout_cta_clicked` (or custom event) before standard browser navigation
- * so funnel drop-off between `/`, `/packages`, `/ev`, and Whop checkout is visible in PostHog.
+ * Dispatches `checkout_cta_clicked` (or custom event) via `navigator.sendBeacon`
+ * (with `fetch(..., { keepalive: true })` fallback) before browser navigation so
+ * outbound Whop clicks never abort telemetry.
  */
 export function TrackedCheckoutLink({
   eventName = "checkout_cta_clicked",
@@ -31,7 +120,7 @@ export function TrackedCheckoutLink({
     <a
       {...rest}
       onClick={(e) => {
-        capturePostHogEvent(eventName, {
+        sendCheckoutBeacon(eventName, {
           surface,
           package_slug: packageSlug ?? null,
           plan: plan ?? null,

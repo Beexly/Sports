@@ -1,8 +1,9 @@
 /**
- * DFS slate — 2026 NFL Week 7 DraftKings-Classic main slate.
+ * DFS slate -- 2026 NFL Week 12 Sunday/MNF active player pool plus compatibility
+ * 40-player DraftKings-Classic optimizer benchmark slate.
  *
  * Per-game data the optimizer needs: salary, projection, floor/ceiling, and
- * projected OWNERSHIP (the field's exposure). Leverage = ceiling vs. ownership —
+ * projected OWNERSHIP (the field's exposure). Leverage = ceiling vs. ownership --
  * the contrarian tournament edge. Real 2026 NFL player pool and DraftKings salaries.
  */
 
@@ -21,7 +22,7 @@ export type DfsPlayer = {
   readonly own: number; // projected ownership 0..1
   /**
    * Recent form windows, points per game. Absent on the sample slate.
-   * LineStar ships Last 5 / Last 10 / Season / Last LG — we carry L5 and L10.
+   * LineStar ships Last 5 / Last 10 / Season / Last LG -- we carry L5 and L10.
    */
   readonly formL5?: number | null;
   readonly formL10?: number | null;
@@ -43,7 +44,7 @@ export const SALARY_CAP = 50000;
 export const DFS_SLOTS: readonly DfsPos[] = ["QB", "RB", "RB", "WR", "WR", "WR", "TE", "FLEX" as DfsPos, "DST"];
 
 export const DFS_SLATE: readonly DfsPlayer[] = [
-  // QB (2026 Verified Active Pool — Jalen Hurts is on IR; Joe Milton starting for PHI; Kyler Murray on MIN)
+  // QB (2026 Verified Active Pool -- Jalen Hurts is on IR; Joe Milton starting for PHI; Kyler Murray on MIN)
   d("dqb1", "Dak Prescott", "QB", "DAL", "ARI", 6300, 23.5, 15, 35, 0.16),
   d("dqb2", "Lamar Jackson", "QB", "BAL", "BUF", 7600, 24.2, 15, 36, 0.15),
   d("dqb3", "Joe Burrow", "QB", "CIN", "TEN", 6600, 22.8, 14, 34, 0.18),
@@ -94,7 +95,47 @@ export const DFS_POS_HEX: Record<DfsPos, string> = {
   QB: "#FF4D2E", RB: "#C9D4CE", WR: "#FF7A5C", TE: "#EDE8E0", DST: "#A7B8B2",
 };
 
-/** Leverage: ceiling per point of ownership — the tournament edge. Higher = more contrarian upside. */
+/** Leverage: ceiling per point of ownership -- the tournament edge. Higher = more contrarian upside. */
 export function leverage(p: DfsPlayer): number {
   return p.ceiling / (p.own * 100 + 1.5);
 }
+
+/**
+ * Active Week 12 Sunday Main + MNF CAR @ TB verified DraftKings player pool
+ * (Tee Higgins excluded OUT; ARI: Josh Johnson, CLE: Deshaun Watson, BAL: Jacoby Brissett).
+ */
+export const WEEK12_SUNDAY_DFS_SLATE: readonly DfsPlayer[] = [
+  // QB
+  d("w12_qb_burrow", "Joe Burrow", "QB", "CIN", "NO", 7700, 24.8, 16, 36, 0.19),
+  d("w12_qb_stroud", "C.J. Stroud", "QB", "HOU", "BAL", 6500, 22.3, 14, 33, 0.16),
+  d("w12_qb_daniels", "Jayden Daniels", "QB", "WAS", "ARI", 6000, 21.4, 13, 32, 0.15),
+  d("w12_qb_lawrence", "Trevor Lawrence", "QB", "JAX", "TEN", 6200, 20.1, 12, 30, 0.14),
+  d("w12_qb_watson", "Deshaun Watson", "QB", "CLE", "LV", 5400, 18.1, 10, 28, 0.08),
+  d("w12_qb_brissett", "Jacoby Brissett", "QB", "BAL", "HOU", 5200, 16.5, 9, 26, 0.06),
+  d("w12_qb_mayfield", "Baker Mayfield", "QB", "TB", "CAR", 6100, 19.6, 12, 30, 0.12),
+  d("w12_qb_darnold", "Sam Darnold", "QB", "SEA", "SF", 5900, 18.8, 11, 29, 0.11),
+  d("w12_qb_johnson", "Josh Johnson", "QB", "ARI", "WAS", 4200, 13.2, 7, 22, 0.03),
+  d("w12_qb_ward", "Cam Ward", "QB", "TEN", "JAX", 4800, 15.1, 8, 24, 0.05),
+  // RB
+  d("w12_rb_cmc", "Christian McCaffrey", "RB", "SF", "SEA", 8600, 23.1, 14, 34, 0.24),
+  d("w12_rb_bijan", "Bijan Robinson", "RB", "ATL", "MIN", 7700, 20.7, 13, 31, 0.21),
+  d("w12_rb_taylor", "Jonathan Taylor", "RB", "IND", "NYG", 6900, 17.4, 10, 27, 0.15),
+  d("w12_rb_brown", "Chase Brown", "RB", "CIN", "NO", 6400, 15.8, 9, 25, 0.14),
+  d("w12_rb_jeanty", "Ashton Jeanty", "RB", "LV", "CLE", 6200, 15.2, 8, 24, 0.11),
+  d("w12_rb_bucky", "Bucky Irving", "RB", "TB", "CAR", 6300, 16.2, 9, 25, 0.13),
+  // WR
+  d("w12_wr_jsn", "Jaxon Smith-Njigba", "WR", "SEA", "SF", 9100, 25.4, 15, 37, 0.23),
+  d("w12_wr_chase", "Ja'Marr Chase", "WR", "CIN", "NO", 8900, 24.6, 14, 36, 0.22),
+  d("w12_wr_jefferson", "Justin Jefferson", "WR", "MIN", "ATL", 7800, 18.9, 10, 29, 0.16),
+  d("w12_wr_olave", "Chris Olave", "WR", "NO", "CIN", 6900, 17.9, 10, 28, 0.14),
+  d("w12_wr_flowers", "Zay Flowers", "WR", "BAL", "HOU", 6500, 16.8, 9, 27, 0.13),
+  d("w12_wr_collins", "Nico Collins", "WR", "HOU", "BAL", 7100, 18.2, 10, 29, 0.15),
+  // TE
+  d("w12_te_mcbride", "Trey McBride", "TE", "ARI", "WAS", 6600, 17.2, 10, 27, 0.18),
+  d("w12_te_warren", "Tyler Warren", "TE", "IND", "NYG", 4700, 11.8, 6, 20, 0.12),
+  d("w12_te_schultz", "Dalton Schultz", "TE", "HOU", "BAL", 3500, 10.8, 5, 19, 0.11),
+  // DST
+  d("w12_dst_texans", "Texans DST", "DST", "HOU", "BAL", 3300, 8.4, 3, 16, 0.11),
+  d("w12_dst_seahawks", "Seahawks DST", "DST", "SEA", "SF", 2800, 7.9, 2, 15, 0.09),
+  d("w12_dst_browns", "Browns DST", "DST", "CLE", "LV", 3100, 8.1, 3, 15, 0.10),
+];

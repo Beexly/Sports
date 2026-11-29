@@ -296,7 +296,7 @@ export async function POST(req: Request) {
 
     const origin = resolveSafeOrigin(req);
 
-    // ── Free Proof Room ($0 Open Field Whop door) ──
+    // -- Free Proof Room ($0 Open Field Whop door) --
     const normalizedSlug = packageSlug.trim().toLowerCase();
     if (normalizedSlug === "open-field-pass" || normalizedSlug === "free-proof-room") {
       const freeProofUrl =
@@ -317,8 +317,8 @@ export async function POST(req: Request) {
       );
     }
 
-    // ── New two-door offers: Stage-5 gate + Whop only. Never Stripe, never a
-    //    mock success. Legacy slugs below keep the existing Stripe path. ──
+    // -- New two-door offers: Stage-5 gate + Whop only. Never Stripe, never a
+    //    mock success. Legacy slugs below keep the existing Stripe path. --
     const resolvedSingleSlateSlug = SINGLE_SLATE_SLUG_ALIASES[normalizedSlug] ?? packageSlug;
 
     if (packageSlug === SEASON_MEMBERSHIP_SLUG || normalizedSlug in MEMBERSHIP_SLUG_ALIAS_PLAN) {
@@ -560,7 +560,7 @@ export async function POST(req: Request) {
           const message = bindErr instanceof Error ? bindErr.message : "unknown";
           console.error(
             `[INCIDENT][packages-checkout] failed to bind session ${session.id} to attempt ` +
-              `${attempt.id} — repair job will reconcile: ${message}`,
+              `${attempt.id} -- repair job will reconcile: ${message}`,
           );
           return false;
         });
@@ -606,7 +606,7 @@ export async function POST(req: Request) {
           {
             error:
               outcomeClass === "AMBIGUOUS_NETWORK_OUTCOME"
-                ? "We could not confirm your checkout with the payment provider. It is safe to retry — you will never be double-charged."
+                ? "We could not confirm your checkout with the payment provider. It is safe to retry -- you will never be double-charged."
                 : "Checkout could not be started. Please try again shortly.",
             code: transition.errorCode,
           },
@@ -644,7 +644,7 @@ export async function POST(req: Request) {
 }
 
 // ---------------------------------------------------------------------------
-// Two-door offers — Stage-5 gated, Whop-only checkout
+// Two-door offers -- Stage-5 gated, Whop-only checkout
 // ---------------------------------------------------------------------------
 
 const WHOP_NOT_CONFIGURED_REASON =
@@ -725,7 +725,7 @@ async function respondWhopCheckout(
   );
 }
 
-/** Door 1 — Continuous GSE Pro/Elite Membership (live +EV Scanner, DK DFS & Sniper 5). */
+/** Door 1 -- Continuous GSE Pro/Elite Membership (live +EV Scanner, DK DFS & Sniper 5). */
 async function handleMembershipCheckout(
   ctx: WhopCheckoutContext & { plan?: string },
 ): Promise<NextResponse> {
@@ -747,7 +747,7 @@ async function handleMembershipCheckout(
   });
 }
 
-/** Door 2 — Single-Slate Packs (standard or credit-back tier). */
+/** Door 2 -- Single-Slate Packs (standard or credit-back tier). */
 async function handleSingleSlateCheckout(
   ctx: WhopCheckoutContext & { packageSlug: string; creditBack: boolean },
 ): Promise<NextResponse> {
@@ -768,7 +768,7 @@ async function handleSingleSlateCheckout(
     const closedReason =
       offer.forSale === false
         ? "This single-slate offer is closed because no plays cleared our pre-kickoff discipline gate."
-        : "This single-slate window has kicked off or closed. Active Thanksgiving and Pro passes remain open.";
+        : "This single-slate window has kicked off or closed. Active Sunday and Pro passes remain open.";
     return NextResponse.json(
       {
         checkoutEnabled: false,

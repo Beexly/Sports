@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 /**
  * NoBetGateChapter — restraint as the system's proudest output.
@@ -75,7 +76,10 @@ export function NoBetGateChapter(): JSX.Element {
           <Link href="/board" className="text-sm font-semibold text-orbital-cyan hover:text-ion-white">
             See today&apos;s gate decisions ▸
           </Link>
-          <Link href="/methodology" className="text-sm font-semibold text-ion-1 hover:text-ion-white">
+          <Link
+            href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
+            className="text-sm font-semibold text-ion-1 hover:text-ion-white"
+          >
             How the gates work
           </Link>
         </div>

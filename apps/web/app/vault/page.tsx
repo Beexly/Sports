@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { SURFACES } from "@/lib/brand";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: "The Vault: Every Published Pick, Reasoning Attached",
@@ -51,7 +52,10 @@ export default function VaultPage() {
                 <Link href="/proof" className="btn btn-ghost">
                   The settled record
                 </Link>
-                <Link href="/methodology" className="btn btn-ghost">
+                <Link
+                  href={isPagePublic("/methodology") ? "/methodology" : "/calibration"}
+                  className="btn btn-ghost"
+                >
                   How the calibration works
                 </Link>
                 <Link href="/performance" className="btn btn-ghost">

@@ -93,19 +93,33 @@ export function publicGateReason(raw: string | null | undefined): string {
   if (!text) return "We haven't scored this game yet.";
   if (!INTERNAL_REASON_MARKERS.test(text)) return text;
 
-  // First matching cause wins; the order runs most specific -> most generic.
+  // First matching cause wins, and the order must mirror the WRITER's blocking
+  // order (`publication-gate.ts` `blockedBy`), which runs global -> specific:
+  // the env switch, then the emission gate, then this game's verdict, then this
+  // market's receipt.
+  //
+  // It previously ran specific -> generic, so the most specific cause won. On
+  // production 2026-11-29 that attributed a GLOBAL pause to 13 individual games:
+  // every held row carried "PUBLIC_PICKS_ENABLED gate closed; ... no sealed
+  // pregame verdict ...", the reader was told "we don't have a final pregame call
+  // on this game yet", and the rows still shipped an edgeIndex of 52-80 — the
+  // model HAD scored them. A per-game data gap and a site-wide release pause are
+  // different facts; naming the wrong one invents a deficiency the game does not
+  // have. When release is paused, that is what every held row must say, because
+  // it is the cause that is true for every held row.
+  //
   // None of these branches may reconstruct the selection or the raw gate text.
-  if (/no sealed pregame verdict/i.test(text)) {
-    return "Held before publication: we don't have a final pregame call on this game yet.";
+  if (/PUBLIC_PICKS_ENABLED/i.test(text)) {
+    return "Held before publication: public release is paused right now.";
   }
   if (/emission gate/i.test(text)) {
     return "Held before publication: this market hasn't cleared our final release check.";
   }
+  if (/no sealed pregame verdict/i.test(text)) {
+    return "Held before publication: we don't have a final pregame call on this game yet.";
+  }
   if (/fiveStageReceipt|schemaVersion/i.test(text)) {
     return "Held before publication: the pregame receipt for this market isn't finalized.";
-  }
-  if (/PUBLIC_PICKS_ENABLED/i.test(text)) {
-    return "Held before publication: public release is paused right now.";
   }
   return "Held before publication: it did not clear every publish gate.";
 }

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout with SHARP20 promo savings, full Sunday credit upgrade to $149 Rest-of-Season, and public graded ledger on /record.",
+      "1-click Whop checkout for $39 Credit-Back Sunday Slate, $149 Rest-of-Season Pass, code SHARP20 on Standard Packs & Memberships, and public graded ledger on /record.",
     url: "https://www.galaxysportsedge.com/packages",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout with SHARP20 promo savings and public graded ledger at /record.",
+      "1-click Whop checkout, code SHARP20 on Standard & Memberships (Credit-Back excluded), and public graded ledger at /record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=packages"],
   },
 };
@@ -114,7 +114,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               data-testid="free-war-room-cta"
               className="inline-flex min-h-[44px] items-center gap-2 border border-gse-cyan bg-gse-cyan/10 px-4 py-2 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-gse-cyan transition-colors hover:bg-gse-cyan hover:text-gse-obsidian"
             >
-              Join Free Whop War Room · $0
+              Join Free Whop War Room | $0
             </TrackedCheckoutLink>
           </div>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-gse-white sm:text-6xl">
@@ -122,11 +122,11 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-ion-1 sm:text-lg">
             Unlock the featured{" "}
-            <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> for{" "}
-            <strong className="text-gse-gold">$31.20</strong> with code{" "}
-            <strong className="text-gse-gold">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong>, start free
-            inside our <strong className="text-gse-cyan">$0 Whop War Room</strong>, or apply full
-            credit toward the <strong className="text-gse-white">$149 Rest-of-Season Pass</strong>.
+            <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> (full $39
+            upgrade credit toward the <strong className="text-gse-white">$149 Rest-of-Season Pass</strong>),
+            use code <strong className="text-gse-gold">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on
+            Standard Packs ($29 -&gt; $23.20) &amp; Pro/Elite Memberships, or start free inside our{" "}
+            <strong className="text-gse-cyan">$0 Whop War Room</strong>.
           </p>
 
           <div
@@ -136,13 +136,13 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className={`${eyebrow} text-gse-cyan`}>
-                  {activeSlate.slateLabel} · Instant Whop Checkout
+                  {activeSlate.slateLabel} | Instant Whop Checkout
                 </span>
                 <span
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-gse-gold bg-gse-gold/15 px-2.5 py-1 font-semibold text-gse-gold`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} · Drops $39 to $31.20
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | 20% Off Standard &amp; Memberships (Credit-Back Excluded)
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-1">
@@ -164,7 +164,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               >
                 <span>Unlock Sunday Credit-Back Pack</span>
                 <span className="ml-3 rounded bg-gse-obsidian/15 px-2 py-0.5 text-[11px] font-bold">
-                  $39 -&gt; $31.20 ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
+                  $39 | Full Upgrade Credit
                 </span>
               </TrackedCheckoutLink>
 
@@ -208,7 +208,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                 ctaLabel="pro_founding_39_hero"
                 className="font-semibold text-gse-cyan hover:text-gse-white"
               >
-                Pro Founding · $39/mo -&gt;
+                Pro Founding | $39/mo -&gt;
               </TrackedCheckoutLink>
               <Link href="/record" className="text-ion-2 underline underline-offset-4 hover:text-gse-white">
                 Inspect Public /record
@@ -234,7 +234,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                 className={`inline-block h-2 w-2 ${gate.checkoutEnabled ? "bg-ion-white" : "bg-plasma"}`}
               />
               <span className={`${eyebrow} ${gate.checkoutEnabled ? "text-ion-white" : "text-plasma"}`}>
-                Stage-5 gate · {gate.checkoutEnabled ? "open" : "closed"}
+                Stage-5 gate | {gate.checkoutEnabled ? "open" : "closed"}
               </span>
             </span>
             <span className="font-numerals text-[11px] uppercase tracking-[0.18em] tabular-nums text-ion-2">
@@ -255,7 +255,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
         {/* Door 2 first: Featured Single-Slate Packs right above the fold */}
         <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-12">
           <div>
-            <p className={`${eyebrow} text-gse-gold`}>Door 2 · Single-Slate Packs (Featured First)</p>
+            <p className={`${eyebrow} text-gse-gold`}>Door 2 | Single-Slate Packs (Featured First)</p>
             <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
               Choose Your Football Pack ({activeSlate.slateLabel})
             </h2>
@@ -285,7 +285,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
         <section id="season-membership" aria-labelledby="door-1-heading" className="mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div>
-              <p className={`${eyebrow} text-ion-2`}>Door 1 · Daily +EV &amp; Full Card</p>
+              <p className={`${eyebrow} text-ion-2`}>Door 1 | Daily +EV &amp; Full Card</p>
               <h2 id="door-1-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
                 GSE Pro &amp; Elite Membership
               </h2>
@@ -317,7 +317,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                   <span className="text-lg font-normal text-ion-2">/mo</span>
                 </p>
                 <p className="mt-2 text-sm leading-6 text-ion-2">
-                  ${(MEMBERSHIP_PRICING.standardMonthlyCents / 100).toFixed(2)}/mo Elite · $
+                  ${(MEMBERSHIP_PRICING.standardMonthlyCents / 100).toFixed(2)}/mo Elite | $
                   {(MEMBERSHIP_PRICING.restOfSeasonCents / 100).toFixed(0)} one-time rest of season + playoffs.
                 </p>
                 <p className="mt-4 border-t border-mineral pt-4 text-xs leading-5 text-ion-2">

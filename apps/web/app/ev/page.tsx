@@ -7,6 +7,7 @@ import { loadEvBoard } from "@/app/api/ev/route";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: { absolute: "Live Multi-Sport +EV & Pick'em Scanner | Galaxy Sports Edge" },
@@ -70,7 +71,7 @@ export default async function EvScannerPage({
       <main id="main-content" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="border-b border-[#252833] pb-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D2E]">
-            Live Multi-Sport Edge Software · PrizePicks &amp; Underdog
+            Live Multi-Sport Edge Software | PrizePicks &amp; Underdog
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-white sm:text-5xl">
             Live +EV &amp; Pick&apos;em Discrepancy Scanner
@@ -78,7 +79,7 @@ export default async function EvScannerPage({
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#C4BFB6]">
             Compares active PrizePicks and Underdog player lines across NFL, NBA, NHL, and CFB against
             sharp consensus and cross-book pricing gaps. Top 3 edges preview free; Pro unlocks all{" "}
-            <strong className="text-white">{board.counts.total_edges}</strong> live discrepancies plus
+            <strong className="text-white">{board.counts?.total_edges ?? matching.length}</strong> live discrepancies plus
             correlated slip pairings.
           </p>
 
@@ -93,7 +94,7 @@ export default async function EvScannerPage({
                     : "border-[#252833] bg-[#0E1015] text-[#C4BFB6] hover:border-[#FF4D2E]"
                 }`}
               >
-                {sp} {sp !== "ALL" ? `(${board.counts.by_sport[sp] ?? 0})` : `(${board.counts.total_edges})`}
+                {sp} {sp !== "ALL" ? `(${board.counts?.by_sport?.[sp] ?? 0})` : `(${board.counts?.total_edges ?? matching.length})`}
               </Link>
             ))}
           </div>
@@ -119,31 +120,39 @@ export default async function EvScannerPage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#252833]">
-                  {visibleEdges.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#12141C]/60">
-                      <td className="px-4 py-3 font-mono font-semibold text-[#FF4D2E]">{row.sport}</td>
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-white">{row.player_name}</div>
-                        <div className="text-[11px] text-[#8F8A82]">{row.team || "-"}</div>
-                      </td>
-                      <td className="px-4 py-3 text-[#C4BFB6]">{row.stat_display}</td>
-                      <td className="px-4 py-3">
-                        <span className="inline-block border border-[#FF4D2E]/50 bg-[#FF4D2E]/10 px-2 py-0.5 font-mono font-semibold text-white">
-                          {row.book} · {row.direction} {row.soft_line}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-[#C4BFB6]">
-                        {row.soft_line} vs {row.sharp_line}{" "}
-                        <span className="text-[#8F8A82]">({row.compare_book || "Sharp"})</span>
-                      </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-white">
-                        {row.conviction_score}/100
-                      </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-emerald-400">
-                        +{row.ev_5flex_pct.toFixed(1)}%
-                      </td>
-                    </tr>
-                  ))}
+                  {visibleEdges.map((row) => {
+                    const ev5 = Number(row.ev_5flex_pct ?? 0);
+                    return (
+                      <tr key={row.id} className="hover:bg-[#12141C]/60">
+                        <td className="px-4 py-3 font-mono font-semibold text-[#FF4D2E]">{row.sport}</td>
+                        <td className="px-4 py-3">
+                          <div className="font-semibold text-white">{row.player_name}</div>
+                          <div className="text-[11px] text-[#8F8A82]">{row.team || "-"}</div>
+                        </td>
+                        <td className="px-4 py-3 text-[#C4BFB6]">{row.stat_display}</td>
+                        <td className="px-4 py-3">
+                          <span className="inline-block border border-[#FF4D2E]/50 bg-[#FF4D2E]/10 px-2 py-0.5 font-mono font-semibold text-white">
+                            {row.book} | {row.direction} {row.soft_line}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 font-mono text-[#C4BFB6]">
+                          {row.soft_line} vs {row.sharp_line}{" "}
+                          <span className="text-[#8F8A82]">({row.compare_book || "Sharp"})</span>
+                        </td>
+                        <td className="px-4 py-3 font-mono font-semibold text-white">
+                          {row.conviction_score}/100
+                        </td>
+                        <td
+                          className={`px-4 py-3 font-mono font-semibold ${
+                            ev5 >= 0 ? "text-emerald-400" : "text-[#C4BFB6]"
+                          }`}
+                        >
+                          {ev5 >= 0 ? "+" : ""}
+                          {ev5.toFixed(1)}%
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -159,7 +168,7 @@ export default async function EvScannerPage({
                   Unlock the full real-time Multi-Sport +EV Board &amp; Pick&apos;em Slip Builder
                 </h2>
                 <p className="mt-1 text-xs text-[#C4BFB6]">
-                  Included with GSE Pro ($29/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores, or unlock the active slate pack ($9/$14).
+                  Included with GSE Pro ($39/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores, or unlock the active Sunday Full-Slate Pack ($29).
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -167,13 +176,13 @@ export default async function EvScannerPage({
                   href="/packages"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
                 >
-                  Sunday &amp; Slate Packs - $9-$39
+                  Sunday &amp; Slate Packs - $19-$39
                 </Link>
                 <Link
                   href="/pricing"
                   className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Open All {matching.length} Live Edges · $29/mo →
+                  Open All {matching.length} Live Edges - $39/mo -&gt;
                 </Link>
                 <a
                   href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
@@ -192,7 +201,7 @@ export default async function EvScannerPage({
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E]">
-                Same-Game Stack Pairings · Positive Line Synergy
+                Same-Game Stack Pairings | Positive Line Synergy
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
                 Same-Team Correlated Pick&apos;em Stacks
@@ -202,7 +211,7 @@ export default async function EvScannerPage({
               href="/codex/05"
               className="font-mono text-xs uppercase tracking-wider text-[#C4BFB6] hover:text-white"
             >
-              How Stack Pairing Works →
+              How Stack Pairing Works -&gt;
             </Link>
           </div>
 
@@ -220,10 +229,10 @@ export default async function EvScannerPage({
                   >
                     <div className="flex items-center justify-between font-mono text-xs">
                       <span className="font-semibold text-[#FF4D2E]">
-                        {slip.sport} · {slip.team} · {slip.book}
+                        {slip.sport} | {slip.team} | {slip.book}
                       </span>
                       <span className="text-emerald-400">
-                        Synergy +{slip.correlation_rho.toFixed(2)} · Score {slip.combined_ev_score.toFixed(2)}
+                        Synergy +{slip.correlation_rho.toFixed(2)} | Score {slip.combined_ev_score.toFixed(2)}
                       </span>
                     </div>
                     <ul className="mt-3 space-y-1.5 font-mono text-xs text-white">
@@ -258,7 +267,7 @@ export default async function EvScannerPage({
                   href="/pricing"
                   className="inline-flex min-h-[42px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Unlock Pro Stacks · $29/mo →
+                  Unlock Pro Stacks - $39/mo -&gt;
                 </Link>
               </div>
             </div>

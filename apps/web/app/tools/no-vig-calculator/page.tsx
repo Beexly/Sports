@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { NoVigCalculatorClient } from "./no-vig-calculator-client";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const dynamic = "force-dynamic";
 
@@ -72,11 +73,23 @@ export default function NoVigCalculatorPage(): JSX.Element {
               />
               <p className="mt-4 text-sm leading-6 text-ion-1">
                 This is the same proportional convention the pick engine
-                itself uses as its house default for de-vigging a market:
-                see{" "}
-                <Link href="/methodology" className="underline">
-                  the methodology page
-                </Link>
+                itself uses as its house default for de-vigging a market
+                {isPagePublic("/methodology") ? (
+                  <>
+                    : see{" "}
+                    <Link href="/methodology" className="underline">
+                      the methodology page
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    {" "}(see{" "}
+                    <Link href="/engine" className="underline">
+                      the sealed engine
+                    </Link>
+                    )
+                  </>
+                )}
                 . It is deliberately the simpler of two documented methods:
                 Shin&apos;s model is the other, and it corrects a bias
                 proportional de-vig leaves on longshots. This calculator only

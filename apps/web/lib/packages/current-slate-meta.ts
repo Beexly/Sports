@@ -186,6 +186,7 @@ export interface ActiveSlateMeta {
   readonly season: number;
   readonly week: number;
   readonly slateLabel: string;
+  readonly primetimeLabel: string;
   readonly headerLabel: string;
   readonly deskEyebrow: string;
   readonly tnfMatchup: string;
@@ -202,6 +203,7 @@ export function getActiveSlateMeta(now: Date = new Date()): ActiveSlateMeta {
     season: active.season,
     week: active.week,
     slateLabel: active.slateLabel,
+    primetimeLabel: active.primetimeLabel,
     headerLabel: `Galaxy Sports Edge - ${active.slateLabel} - Live Market +EV & Sniper Desk`,
     deskEyebrow: `GALAXY SPORTS EDGE - ${active.slateLabel.toUpperCase()} DESK`,
     tnfMatchup: active.tnfMatchup,
@@ -214,6 +216,21 @@ export function getActiveSlateMeta(now: Date = new Date()): ActiveSlateMeta {
 }
 
 export const ACTIVE_SLATE_META: ActiveSlateMeta = getActiveSlateMeta();
+
+export interface ActiveSlateWindow extends ScheduledSlateWindow {
+  readonly windowOpenThroughIso: string;
+  readonly isSundayWindowOpen: boolean;
+}
+
+export function getActiveSlateWindow(now: Date = new Date()): ActiveSlateWindow {
+  const active = resolveActiveNflSlate(now);
+  const windowOpenThroughIso = active.mnfKickoffIso ?? active.mnfCutoffIso;
+  return {
+    ...active,
+    windowOpenThroughIso,
+    isSundayWindowOpen: isPackWindowOpen("SUNDAY_FULL", now),
+  };
+}
 
 /**
  * Computes whether a package window slot is still open at `now`.

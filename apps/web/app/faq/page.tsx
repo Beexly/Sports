@@ -5,6 +5,7 @@ import { Footer } from "@/components/ui/footer";
 import { BRAND_NAME, HELPLINE } from "@/lib/brand";
 import { jsonLdScript } from "@/lib/seo/json-ld";
 import { getCurrentPricingPhase } from "@/lib/pricing/pricing-phases";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 // Phase-derived prices so this page can never advertise a rate checkout won't
 // honor when PRICING_PHASE advances (same source of truth as /pricing).
@@ -246,10 +247,10 @@ export default function FaqPage() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/methodology"
+                href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
                 className="btn-primary px-7 py-3.5 text-base"
               >
-                Read the methodology →
+                See how it works →
               </Link>
               <Link
                 href="/pricing"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { Reveal } from "@/components/motion/reveal";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { GeneratedPlate } from "@/components/immersive/generated-plate";
@@ -221,7 +222,12 @@ export default function AcademyPage() {
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link href="/fantasy/academy" className="btn btn-ghost">GM Academy: fantasy drills</Link>
-                <Link href="/methodology" className="btn btn-ghost">Inside the engine</Link>
+                <Link
+                  href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
+                  className="btn btn-ghost"
+                >
+                  Inside the engine
+                </Link>
                 <Link href="/parlay-mri" className="btn btn-ghost">Parlay MRI</Link>
               </div>
             </div>

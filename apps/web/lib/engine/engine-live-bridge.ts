@@ -165,103 +165,285 @@ export interface DfsCorePoolRow {
 export const STAGE0_VERIFIED_DFS_CORE_POOL: readonly DfsCorePoolRow[] = [
   {
     pos: "QB",
-    player: "C.J. Stroud",
-    sal: "$5,900",
-    proj: "23.4",
-    why: "Active Week 11 HOU starter vs IND indoors with Tank Dell back from IR.",
+    player: "Joe Burrow",
+    sal: "$7,700",
+    proj: "24.8",
+    why: "Active Week 12 CIN starter hosting NO at Paycor Stadium.",
   },
   {
     pos: "QB",
-    player: "Josh Allen",
-    sal: "$7,600",
-    proj: "23.9",
-    why: "Active Week 11 BUF starter hosting Miami at Buffalo with dual rushing equity.",
+    player: "C.J. Stroud",
+    sal: "$6,500",
+    proj: "22.3",
+    why: "Active Week 12 HOU starter hosting BAL indoors at Reliant Stadium.",
   },
   {
-    pos: "RB",
-    player: "Jonathan Taylor",
-    sal: "$7,300",
-    proj: "17.8",
-    why: "Active Week 11 IND bellcow projecting high-share rush and checkdown volume at HOU.",
+    pos: "QB",
+    player: "Jayden Daniels",
+    sal: "$6,000",
+    proj: "21.4",
+    why: "Active Week 12 WAS starter at ARI indoors at State Farm Stadium.",
   },
   {
-    pos: "RB",
-    player: "James Cook III",
-    sal: "$7,400",
-    proj: "21.6",
-    why: "Active Week 11 BUF RB1 anchoring positive home script against Miami at Buffalo.",
+    pos: "QB",
+    player: "Deshaun Watson",
+    sal: "$5,400",
+    proj: "18.1",
+    why: "Active Week 12 CLE QB1 starter hosting LV on Sunday Night Football.",
+  },
+  {
+    pos: "QB",
+    player: "Josh Johnson",
+    sal: "$4,200",
+    proj: "13.2",
+    why: "Active Week 12 ARI QB1 starter hosting WAS indoors.",
   },
   {
     pos: "RB",
     player: "Christian McCaffrey",
-    sal: "$8,500",
-    proj: "21.8",
-    why: "Active Week 11 SF centerpiece hosting MIN on Sunday Night Football.",
+    sal: "$8,600",
+    proj: "23.1",
+    why: "Active Week 12 SF centerpiece hosting SEA in late Sunday window.",
   },
   {
     pos: "RB",
-    player: "Bucky Irving",
-    sal: "$6,400",
-    proj: "16.9",
-    why: "Active Week 11 TB backfield lead at DET inside dome fast turf.",
+    player: "Bijan Robinson",
+    sal: "$7,700",
+    proj: "20.7",
+    why: "Active Week 12 ATL lead back at MIN indoors on fast turf.",
   },
   {
-    pos: "WR",
-    player: "Nico Collins",
+    pos: "RB",
+    player: "Jonathan Taylor",
     sal: "$6,900",
-    proj: "16.4",
-    why: "Active Week 11 HOU alpha receiver vs IND secondary with top air-yard share.",
+    proj: "17.4",
+    why: "Active Week 12 IND workhorse hosting NYG indoors at Lucas Oil Stadium.",
+  },
+  {
+    pos: "RB",
+    player: "Chase Brown",
+    sal: "$6,400",
+    proj: "15.8",
+    why: "Active Week 12 CIN lead back with Tee Higgins ruled OUT vs NO.",
   },
   {
     pos: "WR",
-    player: "CeeDee Lamb",
-    sal: "$8,100",
-    proj: "20.2",
-    why: "Active Week 11 DAL target magnet facing TEN inside the week's highest 55.5 total.",
+    player: "Jaxon Smith-Njigba",
+    sal: "$9,100",
+    proj: "25.4",
+    why: "Active Week 12 SEA alpha target magnet at SF.",
   },
   {
     pos: "WR",
-    player: "Amon-Ra St. Brown",
+    player: "Ja'Marr Chase",
+    sal: "$8,900",
+    proj: "24.6",
+    why: "Active Week 12 CIN top receiver with condensed target tree (Tee Higgins OUT).",
+  },
+  {
+    pos: "WR",
+    player: "Justin Jefferson",
     sal: "$7,800",
     proj: "18.9",
-    why: "Active Week 11 DET slot volume leader against TB pass funnel.",
+    why: "Active Week 12 MIN primary wideout hosting ATL indoors.",
   },
   {
-    pos: "WR",
-    player: "Xavier Hutchinson",
-    sal: "$4,000",
-    proj: "11.4",
-    why: "Active Week 11 HOU salary saver seeing rotational boundary snaps vs IND.",
+    pos: "TE",
+    player: "Trey McBride",
+    sal: "$6,600",
+    proj: "17.2",
+    why: "Active Week 12 ARI high-share tight end vs WAS.",
   },
   {
     pos: "TE",
     player: "Dalton Schultz",
-    sal: "$3,600",
-    proj: "11.2",
-    why: "Active Week 11 HOU tight end vs IND seam defense with reliable red-zone routes.",
-  },
-  {
-    pos: "TE",
-    player: "Tyler Warren",
-    sal: "$4,600",
-    proj: "13.1",
-    why: "Active Week 11 IND primary tight end with Alec Pierce sidelined.",
-  },
-  {
-    pos: "DST",
-    player: "Texans",
-    sal: "$3,400",
-    proj: "8.9",
-    why: "Active Week 11 HOU home favorite vs IND offensive tackle absences.",
-  },
-  {
-    pos: "DST",
-    player: "Bills",
     sal: "$3,500",
-    proj: "9.2",
-    why: "Active Week 11 BUF home defense hosting rookie Kyle McCord (Miami at Buffalo).",
+    proj: "10.8",
+    why: "Active Week 12 HOU value tight end hosting BAL indoors.",
+  },
+  {
+    pos: "DST",
+    player: "Texans DST",
+    sal: "$3,300",
+    proj: "8.4",
+    why: "Active Week 12 HOU home defense hosting Jacoby Brissett and BAL.",
+  },
+  {
+    pos: "DST",
+    player: "Seahawks DST",
+    sal: "$2,800",
+    proj: "7.9",
+    why: "Active Week 12 SEA road defense facing Mac Jones at SF.",
   },
 ] as const;
+
+export const WEEK12_SUNDAY_UNIFIED_ENGINE_BRIDGE = {
+  season: 2026,
+  week: 12,
+  slateLabel: "Week 12 Sunday Main Slate (10 Games) + MNF CAR @ TB",
+  gamesCount: 11,
+  confirmedQb1: {
+    NO: "Tyler Shough",
+    CIN: "Joe Burrow",
+    NYG: "J.J. McCarthy",
+    IND: "Anthony Richardson Sr.",
+    NYJ: "Geno Smith",
+    MIA: "Kyle McCord",
+    ATL: "Michael Penix Jr.",
+    MIN: "Kirk Cousins",
+    TEN: "Cam Ward",
+    JAX: "Trevor Lawrence",
+    BAL: "Jacoby Brissett",
+    HOU: "C.J. Stroud",
+    NE: "Tommy DeVito",
+    LAC: "DJ Uiagalelei",
+    WAS: "Jayden Daniels",
+    ARI: "Josh Johnson",
+    SEA: "Sam Darnold",
+    SF: "Mac Jones",
+    LV: "Fernando Mendoza",
+    CLE: "Deshaun Watson",
+    CAR: "Bryce Young",
+    TB: "Baker Mayfield",
+  },
+  confirmedExclusions: ["Tee Higgins (CIN WR, Out)"],
+  matchups: [
+    "NO @ CIN",
+    "NYG @ IND",
+    "NYJ @ MIA",
+    "ATL @ MIN",
+    "TEN @ JAX",
+    "BAL @ HOU",
+    "NE @ LAC",
+    "WAS @ ARI",
+    "SEA @ SF",
+    "LV @ CLE",
+    "CAR @ TB",
+  ],
+} as const;
+
+export interface Member360Bundle {
+  readonly generatedAtUtc: string | null;
+  readonly slateKey: string;
+  readonly summary: Record<string, unknown> | null;
+  readonly confidenceRankedSummary: readonly Record<string, unknown>[];
+  readonly propsByMarketFamily: Record<string, readonly Record<string, unknown>[]>;
+  readonly propsHighlights: readonly Record<string, unknown>[];
+  readonly correlatedSgps: readonly Record<string, unknown>[];
+  readonly crossGameParlays: readonly Record<string, unknown>[];
+  readonly dfsLineups: readonly Record<string, unknown>[];
+  readonly raw: Record<string, unknown>;
+}
+
+function asRecordArray(val: unknown): Record<string, unknown>[] {
+  if (!Array.isArray(val)) return [];
+  return val.filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object" && !Array.isArray(item)));
+}
+
+function asRecord(val: unknown): Record<string, unknown> | null {
+  if (!val || typeof val !== "object" || Array.isArray(val)) return null;
+  return val as Record<string, unknown>;
+}
+
+/**
+ * Loads the Week 12 Sunday/MNF 360-degree member delivery bundle ONLY after
+ * purchase/entitlement verification succeeds. Fails closed (`null`) if
+ * `unlocked !== true` or if the bundle file is not yet present on disk.
+ *
+ * Looks for the compact <500 KB published bundle (`data/published/active_member_360_bundle.json`)
+ * first so serverless routes do not trace the 14.5 MB local `data/engine` file,
+ * falling back to `data/engine/week12_sunday_360_props_parlays_dfs_2026_11_29.json`
+ * when present locally.
+ */
+export function loadMember360Bundle(unlocked: boolean): Member360Bundle | null {
+  if (unlocked !== true) {
+    return null;
+  }
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require("node:fs") as typeof import("node:fs");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const path = require("node:path") as typeof import("node:path");
+    const compactRel = path.join("data", "published", "active_member_360_bundle.json");
+    const localRel = path.join("data", "engine", "week12_sunday_360_props_parlays_dfs_2026_11_29.json");
+    const candidates = [
+      path.resolve(process.cwd(), compactRel),
+      path.resolve(process.cwd(), "..", "..", compactRel),
+      path.resolve(process.cwd(), localRel),
+      path.resolve(process.cwd(), "..", "..", localRel),
+    ];
+    const target = candidates.find((p) => fs.existsSync(p));
+    if (!target) return null;
+
+    const parsed = JSON.parse(fs.readFileSync(target, "utf8")) as unknown;
+    const raw = asRecord(parsed);
+    if (!raw) return null;
+
+    const propsByFamilyRaw =
+      asRecord(raw.props_by_market_family) ??
+      asRecord(raw.propsByMarketFamily) ??
+      asRecord(raw.market_families) ??
+      asRecord(raw.props_board);
+    const propsByMarketFamily: Record<string, readonly Record<string, unknown>[]> = {};
+    if (propsByFamilyRaw) {
+      for (const [family, items] of Object.entries(propsByFamilyRaw)) {
+        propsByMarketFamily[family] = asRecordArray(items);
+      }
+    }
+
+    const propsHighlights = asRecordArray(
+      raw.props_highlights ?? raw.propsHighlights ?? raw.top_props ?? raw.props,
+    );
+    const correlatedSgps = asRecordArray(
+      raw.correlated_sgps ?? raw.correlatedSgps ?? raw.sgps ?? raw.sgp_tickets,
+    );
+    const crossGameParlays = asRecordArray(
+      raw.cross_game_parlays ?? raw.crossGameParlays ?? raw.parlays,
+    );
+    const dfsLineupsRaw = raw.dfs_lineups ?? raw.dfsLineups ?? raw.dk_dfs_lineups ?? raw.dfs;
+    const dfsLineups = Array.isArray(dfsLineupsRaw)
+      ? asRecordArray(dfsLineupsRaw)
+      : asRecord(dfsLineupsRaw)
+        ? [asRecord(dfsLineupsRaw)!]
+        : [];
+
+    const summary =
+      asRecord(raw.summary) ??
+      asRecord(raw.garrett_summary) ??
+      asRecord(raw.card_summary);
+    const confidenceRankedSummary = asRecordArray(
+      raw.confidence_ranked_summary ??
+        raw.confidenceRankedSummary ??
+        raw.garrett_confidence_ranked ??
+        raw.ranked_plays,
+    );
+
+    return {
+      generatedAtUtc:
+        typeof raw.generated_at_utc === "string"
+          ? raw.generated_at_utc
+          : typeof raw.generatedAtUtc === "string"
+            ? raw.generatedAtUtc
+            : null,
+      slateKey:
+        typeof raw.slate_key === "string"
+          ? raw.slate_key
+          : typeof raw.slateKey === "string"
+            ? raw.slateKey
+            : "w12_sunday_11game_sniper",
+      summary,
+      confidenceRankedSummary,
+      propsByMarketFamily,
+      propsHighlights,
+      correlatedSgps,
+      crossGameParlays,
+      dfsLineups,
+      raw,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export const STAGE0_VERIFIED_WEEK9_DFS_LINEUPS = {
   cashFlagship: {

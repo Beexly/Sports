@@ -19,7 +19,7 @@ const COMMANDS: Command[] = [
   { label: "The board", href: "/board", group: "Intelligence", keywords: "picks games slate" },
   { label: "Published picks", href: "/picks", group: "Intelligence", keywords: "today signals reasoning" },
   { label: "Founder picks", href: "/founder-picks", group: "Intelligence", keywords: "owner beak personal calls" },
-  { label: "Inside the Signal", href: "/methodology", group: "Intelligence", keywords: "engine reasoning how it works" },
+  { label: "Inside the Signal", href: "/engine", group: "Intelligence", keywords: "engine reasoning how it works methodology" },
   { label: "The Beat", href: "/the-beat", group: "Intelligence", keywords: "news breaking injuries reporters" },
   { label: "GSN Transmission", href: "/gsn", group: "Intelligence", keywords: "daily news network" },
   { label: "Parlay MRI", href: "/parlay-mri", group: "Intelligence", keywords: "parlay risk genome" },
@@ -27,7 +27,6 @@ const COMMANDS: Command[] = [
   { label: "FABLE Evidence Lab", href: "/fable", group: "Intelligence", keywords: "proof evidence source rights claims aws gates fable" },
   { label: "CLV Tracker", href: "/track", group: "Intelligence", keywords: "bets clv closing line value calibration roi" },
   { label: "The Cipher", href: "/cipher", group: "Intelligence", keywords: "puzzle hunt easter egg" },
-  { label: "Methodology", href: "/methodology", group: "Intelligence", keywords: "how method" },
   { label: "Pricing", href: "/pricing", group: "Intelligence", keywords: "plans subscribe cost" },
   // Fantasy
   { label: "Fantasy Home", href: "/fantasy", group: "Fantasy", keywords: "football roster" },

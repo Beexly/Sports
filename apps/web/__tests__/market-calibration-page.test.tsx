@@ -234,10 +234,11 @@ describe("/calibration/market — honest non-claims", () => {
     expect(text).toContain("No picks are published here");
     expect(text).toContain("no fabricated stats are ever shown");
 
-    // Back links must exist.
+    // Back links must exist (never linking dark /methodology when METHODOLOGY_PUBLIC is unset).
     const container = await renderPage();
     const hrefs = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("/calibration");
-    expect(hrefs).toContain("/methodology");
+    expect(hrefs).toContain("/engine");
+    expect(hrefs).not.toContain("/methodology");
   });
 });

@@ -21,11 +21,9 @@ export type SingleSlateKey =
 
 export type PackWindowSlot =
   | "TNF"
-  | "PRIMETIME"
   | "SUN_EARLY"
   | "SUN_MAIN"
   | "SUN_LATE"
-  | "SUNDAY_FULL"
   | "SNF"
   | "MNF"
   | "WEEKEND_PASS"
@@ -110,7 +108,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slug: "primetime-showdown-pack",
     windowSlot: "PRIMETIME",
     title: "Primetime Showdown Pack",
-    subtitle: "Midweek Holiday Windows Completed - Sunday Nov 29 Full-Slate Pack Open Now",
+    subtitle: "Wednesday GB @ LAR Completed (Wait for Active Thanksgiving $14 Door)",
     badge: "Midweek Primetime - Closed",
     description:
       "Full five-stage Sniper read for Week 12 primetime showdown windows, player props, correlated angles, DraftKings Showdown core, and a 72-hour upgrade credit toward $39/mo Pro under the 30-Day Positive-CLV Pledge.",
@@ -150,7 +148,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     highlights: [
       "Holiday window kicked off - archived on /record",
       "Active Sunday Main Slate (10 Games) + MNF CAR @ TB open now",
-      "Use code SHARP20 on the Credit-Back Sunday Slate ($31.20)",
+      "Credit-Back Sunday Slate ($39) carries full $39 upgrade credit toward $149 Rest-of-Season",
       "Backed by the 30-Day Positive-CLV Pledge and transparent pass notes",
     ],
     standardPriceCents: 1400,
@@ -176,7 +174,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slug: "sunday-full-slate-pack",
     windowSlot: "SUNDAY_FULL",
     title: "Weekly Sunday Full-Slate Pack",
-    subtitle: "Sun Nov 29 Main Slate (10 Games) + MNF CAR @ TB - Code SHARP20 ($31.20 Credit-Back)",
+    subtitle: "Sun Nov 29 Main Slate (10 Games) + MNF CAR @ TB - $29 Standard / $39 Credit-Back",
     badge: "Featured Sunday Slate - $29 / $39",
     description:
       "Complete weekly Sunday NFL coverage across early, late, and SNF windows. Delivers 3-8 ultra-selective Sniper releases (strict <= 1 play per game), live PrizePicks/Underdog +EV edges, and DraftKings Main Classic DFS cores while publishing honest pass reasoning.",

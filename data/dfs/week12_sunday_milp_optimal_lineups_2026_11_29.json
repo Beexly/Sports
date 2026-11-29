@@ -1,0 +1,929 @@
+{
+  "schema": "gse_w12_sunday_milp_dfs_v1",
+  "generated_at_utc": "2026-11-29T17:14:16Z",
+  "tee_higgins_count": 0,
+  "classic_lineups": [
+    {
+      "slate_name": "Main_9Game_Cash",
+      "draft_group_id": 157066,
+      "mode": "CASH",
+      "total_salary": 50000,
+      "salary_remaining": 0,
+      "total_proj_dk_pts": 153.65,
+      "roster": [
+        {
+          "slot": "QB",
+          "player": "Tommy DeVito",
+          "pos": "QB",
+          "team": "NE",
+          "competition": "NE @ LAC",
+          "salary": 4600,
+          "proj_dk_pts": 18.61,
+          "fppg": 3.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Jonathan Taylor",
+          "pos": "RB",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 6900,
+          "proj_dk_pts": 21.36,
+          "fppg": 16.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Omarion Hampton",
+          "pos": "RB",
+          "team": "LAC",
+          "competition": "NE @ LAC",
+          "salary": 5600,
+          "proj_dk_pts": 17.33,
+          "fppg": 10.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jaxon Smith-Njigba",
+          "pos": "WR",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 9100,
+          "proj_dk_pts": 26.27,
+          "fppg": 28.7,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jakobi Meyers",
+          "pos": "WR",
+          "team": "JAX",
+          "competition": "TEN @ JAX",
+          "salary": 4500,
+          "proj_dk_pts": 18.1,
+          "fppg": 9.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Nico Collins",
+          "pos": "WR",
+          "team": "HOU",
+          "competition": "BAL @ HOU",
+          "salary": 7100,
+          "proj_dk_pts": 17.87,
+          "fppg": 16.7,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "TE",
+          "player": "Tyler Warren",
+          "pos": "TE",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 4700,
+          "proj_dk_pts": 13.17,
+          "fppg": 10.0,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Tyler Allgeier",
+          "pos": "RB",
+          "team": "ARI",
+          "competition": "WAS @ ARI",
+          "salary": 4700,
+          "proj_dk_pts": 13.42,
+          "fppg": 8.9,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "DST",
+          "player": "Seahawks",
+          "pos": "DST",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 2800,
+          "proj_dk_pts": 7.52,
+          "fppg": 7.9,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        }
+      ]
+    },
+    {
+      "slate_name": "Main_9Game_GPP_Stack",
+      "draft_group_id": 157066,
+      "mode": "GPP_STACK",
+      "total_salary": 49700,
+      "salary_remaining": 300,
+      "total_proj_dk_pts": 150.38,
+      "roster": [
+        {
+          "slot": "QB",
+          "player": "J.J. McCarthy",
+          "pos": "QB",
+          "team": "NYG",
+          "competition": "NYG @ IND",
+          "salary": 5400,
+          "proj_dk_pts": 17.64,
+          "fppg": 11.2,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Jonathan Taylor",
+          "pos": "RB",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 6900,
+          "proj_dk_pts": 21.36,
+          "fppg": 16.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Omarion Hampton",
+          "pos": "RB",
+          "team": "LAC",
+          "competition": "NE @ LAC",
+          "salary": 5600,
+          "proj_dk_pts": 17.33,
+          "fppg": 10.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jaxon Smith-Njigba",
+          "pos": "WR",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 9100,
+          "proj_dk_pts": 26.27,
+          "fppg": 28.7,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jakobi Meyers",
+          "pos": "WR",
+          "team": "JAX",
+          "competition": "TEN @ JAX",
+          "salary": 4500,
+          "proj_dk_pts": 18.1,
+          "fppg": 9.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "DeMario Douglas",
+          "pos": "WR",
+          "team": "NE",
+          "competition": "NE @ LAC",
+          "salary": 4800,
+          "proj_dk_pts": 13.72,
+          "fppg": 10.2,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "TE",
+          "player": "Isaiah Likely",
+          "pos": "TE",
+          "team": "NYG",
+          "competition": "NYG @ IND",
+          "salary": 5900,
+          "proj_dk_pts": 15.27,
+          "fppg": 16.4,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Tyler Warren",
+          "pos": "TE",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 4700,
+          "proj_dk_pts": 13.17,
+          "fppg": 10.0,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "DST",
+          "player": "Seahawks",
+          "pos": "DST",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 2800,
+          "proj_dk_pts": 7.52,
+          "fppg": 7.9,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        }
+      ]
+    },
+    {
+      "slate_name": "Full_11Game_Cash",
+      "draft_group_id": 157068,
+      "mode": "CASH",
+      "total_salary": 49900,
+      "salary_remaining": 100,
+      "total_proj_dk_pts": 153.99,
+      "roster": [
+        {
+          "slot": "QB",
+          "player": "Tommy DeVito",
+          "pos": "QB",
+          "team": "NE",
+          "competition": "NE @ LAC",
+          "salary": 4600,
+          "proj_dk_pts": 18.61,
+          "fppg": 3.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Jonathan Taylor",
+          "pos": "RB",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 6900,
+          "proj_dk_pts": 21.36,
+          "fppg": 16.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Bucky Irving",
+          "pos": "RB",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 7100,
+          "proj_dk_pts": 19.14,
+          "fppg": 18.9,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jaxon Smith-Njigba",
+          "pos": "WR",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 9100,
+          "proj_dk_pts": 26.27,
+          "fppg": 28.7,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jakobi Meyers",
+          "pos": "WR",
+          "team": "JAX",
+          "competition": "TEN @ JAX",
+          "salary": 4500,
+          "proj_dk_pts": 18.1,
+          "fppg": 9.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "DeMario Douglas",
+          "pos": "WR",
+          "team": "NE",
+          "competition": "NE @ LAC",
+          "salary": 4800,
+          "proj_dk_pts": 13.72,
+          "fppg": 10.2,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "TE",
+          "player": "Brenton Strange",
+          "pos": "TE",
+          "team": "JAX",
+          "competition": "TEN @ JAX",
+          "salary": 4100,
+          "proj_dk_pts": 11.17,
+          "fppg": 8.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Omarion Hampton",
+          "pos": "RB",
+          "team": "LAC",
+          "competition": "NE @ LAC",
+          "salary": 5600,
+          "proj_dk_pts": 17.33,
+          "fppg": 10.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "DST",
+          "player": "Buccaneers",
+          "pos": "DST",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 3200,
+          "proj_dk_pts": 8.29,
+          "fppg": 9.1,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        }
+      ]
+    },
+    {
+      "slate_name": "Full_11Game_GPP_Stack",
+      "draft_group_id": 157068,
+      "mode": "GPP_STACK",
+      "total_salary": 49700,
+      "salary_remaining": 300,
+      "total_proj_dk_pts": 150.38,
+      "roster": [
+        {
+          "slot": "QB",
+          "player": "J.J. McCarthy",
+          "pos": "QB",
+          "team": "NYG",
+          "competition": "NYG @ IND",
+          "salary": 5400,
+          "proj_dk_pts": 17.64,
+          "fppg": 11.2,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Jonathan Taylor",
+          "pos": "RB",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 6900,
+          "proj_dk_pts": 21.36,
+          "fppg": 16.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Omarion Hampton",
+          "pos": "RB",
+          "team": "LAC",
+          "competition": "NE @ LAC",
+          "salary": 5600,
+          "proj_dk_pts": 17.33,
+          "fppg": 10.1,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jaxon Smith-Njigba",
+          "pos": "WR",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 9100,
+          "proj_dk_pts": 26.27,
+          "fppg": 28.7,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Jakobi Meyers",
+          "pos": "WR",
+          "team": "JAX",
+          "competition": "TEN @ JAX",
+          "salary": 4500,
+          "proj_dk_pts": 18.1,
+          "fppg": 9.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "DeMario Douglas",
+          "pos": "WR",
+          "team": "NE",
+          "competition": "NE @ LAC",
+          "salary": 4800,
+          "proj_dk_pts": 13.72,
+          "fppg": 10.2,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "TE",
+          "player": "Isaiah Likely",
+          "pos": "TE",
+          "team": "NYG",
+          "competition": "NYG @ IND",
+          "salary": 5900,
+          "proj_dk_pts": 15.27,
+          "fppg": 16.4,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Tyler Warren",
+          "pos": "TE",
+          "team": "IND",
+          "competition": "NYG @ IND",
+          "salary": 4700,
+          "proj_dk_pts": 13.17,
+          "fppg": 10.0,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "DST",
+          "player": "Seahawks",
+          "pos": "DST",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 2800,
+          "proj_dk_pts": 7.52,
+          "fppg": 7.9,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        }
+      ]
+    },
+    {
+      "slate_name": "Prime_SNF_MNF_2Game",
+      "draft_group_id": 157071,
+      "mode": "GPP_STACK",
+      "total_salary": 49700,
+      "salary_remaining": 300,
+      "total_proj_dk_pts": 121.29,
+      "roster": [
+        {
+          "slot": "QB",
+          "player": "Deshaun Watson",
+          "pos": "QB",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 5400,
+          "proj_dk_pts": 18.25,
+          "fppg": 17.3,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Bucky Irving",
+          "pos": "RB",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 7100,
+          "proj_dk_pts": 19.14,
+          "fppg": 18.9,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "RB",
+          "player": "Chuba Hubbard",
+          "pos": "RB",
+          "team": "CAR",
+          "competition": "CAR @ TB",
+          "salary": 7500,
+          "proj_dk_pts": 18.91,
+          "fppg": 21.6,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Tetairoa McMillan",
+          "pos": "WR",
+          "team": "CAR",
+          "competition": "CAR @ TB",
+          "salary": 6700,
+          "proj_dk_pts": 12.37,
+          "fppg": 15.7,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "Emeka Egbuka",
+          "pos": "WR",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 5000,
+          "proj_dk_pts": 11.98,
+          "fppg": 10.2,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "WR",
+          "player": "KC Concepcion Jr.",
+          "pos": "WR",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 5000,
+          "proj_dk_pts": 8.65,
+          "fppg": 10.4,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "TE",
+          "player": "Harold Fannin Jr.",
+          "pos": "TE",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 5200,
+          "proj_dk_pts": 11.38,
+          "fppg": 12.3,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Quinshon Judkins",
+          "pos": "RB",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 5500,
+          "proj_dk_pts": 14.72,
+          "fppg": 12.0,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "DST",
+          "player": "Raiders",
+          "pos": "DST",
+          "team": "LV",
+          "competition": "LV @ CLE",
+          "salary": 2300,
+          "proj_dk_pts": 5.89,
+          "fppg": 5.4,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        }
+      ]
+    }
+  ],
+  "showdown_lineups": [
+    {
+      "group_key": "157080:NO @ CIN",
+      "draft_group_id": 157080,
+      "total_salary": 47500,
+      "salary_remaining": 2500,
+      "total_proj_dk_pts": 103.06,
+      "roster": [
+        {
+          "slot": "CPT",
+          "player": "Ja'Marr Chase",
+          "pos": "WR",
+          "team": "CIN",
+          "competition": "NO @ CIN",
+          "salary": 16500,
+          "proj_dk_pts": 35.25,
+          "base_proj_dk_pts": 23.5,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Joe Burrow",
+          "pos": "QB",
+          "team": "CIN",
+          "competition": "NO @ CIN",
+          "salary": 10800,
+          "proj_dk_pts": 22.97,
+          "base_proj_dk_pts": 22.97,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Chase Brown",
+          "pos": "RB",
+          "team": "CIN",
+          "competition": "NO @ CIN",
+          "salary": 9000,
+          "proj_dk_pts": 17.05,
+          "base_proj_dk_pts": 17.05,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Charlie Smyth",
+          "pos": "K",
+          "team": "NO",
+          "competition": "NO @ CIN",
+          "salary": 4800,
+          "proj_dk_pts": 10.0,
+          "base_proj_dk_pts": 10.0,
+          "proj_source": "DK_FPPG_FALLBACK"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Evan McPherson",
+          "pos": "K",
+          "team": "CIN",
+          "competition": "NO @ CIN",
+          "salary": 5000,
+          "proj_dk_pts": 9.59,
+          "base_proj_dk_pts": 9.59,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Audric Estime",
+          "pos": "RB",
+          "team": "NO",
+          "competition": "NO @ CIN",
+          "salary": 1400,
+          "proj_dk_pts": 8.2,
+          "base_proj_dk_pts": 8.2,
+          "proj_source": "DK_FPPG_FALLBACK"
+        }
+      ]
+    },
+    {
+      "group_key": "157086:LV @ CLE",
+      "draft_group_id": 157086,
+      "total_salary": 50000,
+      "salary_remaining": 0,
+      "total_proj_dk_pts": 81.08,
+      "roster": [
+        {
+          "slot": "CPT",
+          "player": "Deshaun Watson",
+          "pos": "QB",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 15600,
+          "proj_dk_pts": 27.38,
+          "base_proj_dk_pts": 18.25,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Quinshon Judkins",
+          "pos": "RB",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 8600,
+          "proj_dk_pts": 14.72,
+          "base_proj_dk_pts": 14.72,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Ashton Jeanty",
+          "pos": "RB",
+          "team": "LV",
+          "competition": "LV @ CLE",
+          "salary": 9000,
+          "proj_dk_pts": 12.23,
+          "base_proj_dk_pts": 12.23,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Harold Fannin Jr.",
+          "pos": "TE",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 8400,
+          "proj_dk_pts": 11.38,
+          "base_proj_dk_pts": 11.38,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Andre Szmyt",
+          "pos": "K",
+          "team": "CLE",
+          "competition": "LV @ CLE",
+          "salary": 5000,
+          "proj_dk_pts": 9.48,
+          "base_proj_dk_pts": 9.48,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Raiders",
+          "pos": "DST",
+          "team": "LV",
+          "competition": "LV @ CLE",
+          "salary": 3400,
+          "proj_dk_pts": 5.89,
+          "base_proj_dk_pts": 5.89,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        }
+      ]
+    },
+    {
+      "group_key": "157087:CAR @ TB",
+      "draft_group_id": 157087,
+      "total_salary": 49800,
+      "salary_remaining": 200,
+      "total_proj_dk_pts": 90.17,
+      "roster": [
+        {
+          "slot": "CPT",
+          "player": "Bucky Irving",
+          "pos": "RB",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 15000,
+          "proj_dk_pts": 28.71,
+          "base_proj_dk_pts": 19.14,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Chuba Hubbard",
+          "pos": "RB",
+          "team": "CAR",
+          "competition": "CAR @ TB",
+          "salary": 10400,
+          "proj_dk_pts": 18.91,
+          "base_proj_dk_pts": 18.91,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Bryce Young",
+          "pos": "QB",
+          "team": "CAR",
+          "competition": "CAR @ TB",
+          "salary": 9600,
+          "proj_dk_pts": 16.51,
+          "base_proj_dk_pts": 16.51,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Emeka Egbuka",
+          "pos": "WR",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 7400,
+          "proj_dk_pts": 11.98,
+          "base_proj_dk_pts": 11.98,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Buccaneers",
+          "pos": "DST",
+          "team": "TB",
+          "competition": "CAR @ TB",
+          "salary": 4600,
+          "proj_dk_pts": 8.29,
+          "base_proj_dk_pts": 8.29,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Tommy Tremble",
+          "pos": "TE",
+          "team": "CAR",
+          "competition": "CAR @ TB",
+          "salary": 2800,
+          "proj_dk_pts": 5.77,
+          "base_proj_dk_pts": 5.77,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        }
+      ]
+    },
+    {
+      "group_key": "157539:WAS @ ARI",
+      "draft_group_id": 157539,
+      "total_salary": 49900,
+      "salary_remaining": 100,
+      "total_proj_dk_pts": 85.28,
+      "roster": [
+        {
+          "slot": "CPT",
+          "player": "Jayden Daniels",
+          "pos": "QB",
+          "team": "WAS",
+          "competition": "WAS @ ARI",
+          "salary": 16500,
+          "proj_dk_pts": 29.41,
+          "base_proj_dk_pts": 19.61,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Tyler Allgeier",
+          "pos": "RB",
+          "team": "ARI",
+          "competition": "WAS @ ARI",
+          "salary": 6600,
+          "proj_dk_pts": 13.42,
+          "base_proj_dk_pts": 13.42,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Josh Johnson",
+          "pos": "QB",
+          "team": "ARI",
+          "competition": "WAS @ ARI",
+          "salary": 8200,
+          "proj_dk_pts": 12.94,
+          "base_proj_dk_pts": 12.94,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Antonio Williams",
+          "pos": "WR",
+          "team": "WAS",
+          "competition": "WAS @ ARI",
+          "salary": 8800,
+          "proj_dk_pts": 10.54,
+          "base_proj_dk_pts": 10.54,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Drew Stevens",
+          "pos": "K",
+          "team": "WAS",
+          "competition": "WAS @ ARI",
+          "salary": 5000,
+          "proj_dk_pts": 10.46,
+          "base_proj_dk_pts": 10.46,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Chad Ryland",
+          "pos": "K",
+          "team": "ARI",
+          "competition": "WAS @ ARI",
+          "salary": 4800,
+          "proj_dk_pts": 8.51,
+          "base_proj_dk_pts": 8.51,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        }
+      ]
+    },
+    {
+      "group_key": "157543:SEA @ SF",
+      "draft_group_id": 157543,
+      "total_salary": 49800,
+      "salary_remaining": 200,
+      "total_proj_dk_pts": 96.8,
+      "roster": [
+        {
+          "slot": "CPT",
+          "player": "Jaxon Smith-Njigba",
+          "pos": "WR",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 16800,
+          "proj_dk_pts": 39.41,
+          "base_proj_dk_pts": 26.27,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Christian McCaffrey",
+          "pos": "RB",
+          "team": "SF",
+          "competition": "SEA @ SF",
+          "salary": 10600,
+          "proj_dk_pts": 18.55,
+          "base_proj_dk_pts": 18.55,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Mac Jones",
+          "pos": "QB",
+          "team": "SF",
+          "competition": "SEA @ SF",
+          "salary": 9000,
+          "proj_dk_pts": 14.64,
+          "base_proj_dk_pts": 14.64,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Keenan Allen",
+          "pos": "WR",
+          "team": "SF",
+          "competition": "SEA @ SF",
+          "salary": 6200,
+          "proj_dk_pts": 9.9,
+          "base_proj_dk_pts": 9.9,
+          "proj_source": "DK_FPPG_FALLBACK"
+        },
+        {
+          "slot": "FLEX",
+          "player": "Seahawks",
+          "pos": "DST",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 3800,
+          "proj_dk_pts": 7.52,
+          "base_proj_dk_pts": 7.52,
+          "proj_source": "TEAM_DST_MODEL_BLEND"
+        },
+        {
+          "slot": "FLEX",
+          "player": "AJ Barner",
+          "pos": "TE",
+          "team": "SEA",
+          "competition": "SEA @ SF",
+          "salary": 3400,
+          "proj_dk_pts": 6.78,
+          "base_proj_dk_pts": 6.78,
+          "proj_source": "DOSSIER_CONSERVED_SIM"
+        }
+      ]
+    }
+  ]
+}

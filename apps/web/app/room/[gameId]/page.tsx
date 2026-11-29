@@ -7,6 +7,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { LocalTime } from "@/components/ui/local-time";
 import { loadGameRoom } from "@/lib/game-room/load";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const dynamic = "force-dynamic";
 
@@ -170,7 +171,11 @@ export default async function GameRoomPage({
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <NextStep href="/ledger" label="Public Ledger" hint="Every settled pick: win or loss, fully auditable." />
             <NextStep href="/performance" label="Calibration Report" hint="How the model has scored over time." />
-            <NextStep href="/methodology" label="Methodology" hint="The exact factors behind this call, and how it was built." />
+            {isPagePublic("/methodology") ? (
+              <NextStep href="/methodology" label="Methodology" hint="The exact factors behind this call, and how it was built." />
+            ) : (
+              <NextStep href="/engine" label="The Sealed Engine" hint="Live sweep counts, gate decisions, and cryptographic commitments." />
+            )}
             <NextStep href="/responsible-play" label="Set Your Limits" hint="Risk you can understand, before emotion enters." />
           </div>
         </Panel>

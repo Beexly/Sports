@@ -484,6 +484,32 @@ def evaluate_v71_damaged_series_behind_los_and_sweep(
     blos = compute_behind_los_throw_profile(away, home, as_of_week=as_of_week)
     dmg = compute_damaged_series_conversion_profile(away, home, as_of_week=as_of_week)
     swp = load_nov27_morning_analytics_sweep_priors(away, home)
+    try:
+        from scripts.ops.enforce_stage0_roster_and_board_allowlist import require_week
+
+        _s0_excl = {
+            str(ep.get("name") or "").strip().lower()
+            for ep in (require_week(int(as_of_week)).get("excluded_players") or [])
+            if isinstance(ep, dict) and ep.get("name")
+        }
+        if _s0_excl:
+            for _sk in ("away", "home"):
+                _sd = swp.get(_sk)
+                if not isinstance(_sd, dict):
+                    continue
+                _rl = _sd.get("receiving_leaders")
+                if isinstance(_rl, list):
+                    _sd["receiving_leaders"] = [
+                        _r for _r in _rl
+                        if not any(_ex in str(_r.get("receiver", "") if isinstance(_r, dict) else _r).lower() for _ex in _s0_excl)
+                    ]
+                _qk = str(_sd.get("qb_key") or "").strip().lower()
+                if _qk and any(_ex in _qk for _ex in _s0_excl):
+                    _sd["qb_key"] = ""
+                    _sd["composite_qb"] = {}
+                    _sd["blitz_vs_no_blitz"] = {}
+    except Exception:
+        pass
     guard = evaluate_lakens_equivalence_and_guard_harness_telemetry()
 
     net_home_delta = float(

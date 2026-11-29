@@ -5,6 +5,7 @@ import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { buildEmbedSnippet } from "@/lib/embed/edge-index";
 import { MODEL_VERSION } from "@sports/prediction-engine";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: "Edge Index: Free Public Badge",
@@ -70,8 +71,11 @@ export default function EdgeIndexMarketingPage(): JSX.Element {
               The board
             </Link>{" "}
             and{" "}
-            <Link href="/methodology" className="text-orbital-cyan hover:text-ion-white">
-              Methodology
+            <Link
+              href={isPagePublic("/methodology") ? "/methodology" : "/calibration"}
+              className="text-orbital-cyan hover:text-ion-white"
+            >
+              {isPagePublic("/methodology") ? "Methodology" : "Calibration Proof Room"}
             </Link>
             .
           </p>

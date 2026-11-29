@@ -24,6 +24,8 @@ import {
  * The only math it computes is the marketing-science framing, which is a
  * deterministic function of the labels below and carries no sports claim.
  */
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const slate = getActiveSlateMeta();
   const slateLabel = slate.slateLabel;

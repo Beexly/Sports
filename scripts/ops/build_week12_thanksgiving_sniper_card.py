@@ -1217,8 +1217,13 @@ def build_week12_thanksgiving_sniper_card(
             "expected_merkle_root": str(merkle_doc.get("merkle_root") or ""),
             "committed_pick_ids": [sp["pickId"] for sp in pre_kickoff_sniper_items],
         }
-        MEMBER_DELIVERY_MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-        MEMBER_DELIVERY_MANIFEST_PATH.write_text(
+        manifest_target = (
+            MEMBER_DELIVERY_MANIFEST_PATH
+            if active_card_path.resolve() == ACTIVE_CARD_PATH.resolve()
+            else active_card_path.parent / "active_member_delivery_manifest.json"
+        )
+        manifest_target.parent.mkdir(parents=True, exist_ok=True)
+        manifest_target.write_text(
             json.dumps(manifest_payload, indent=2, ensure_ascii=True) + "\n",
             encoding="ascii",
         )

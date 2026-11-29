@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { BRAND_NAME, BRAND_TAGLINE, SUPPORT_EMAIL } from "@/lib/brand";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: `Press Kit: Quote-Ready Soundbites & Brand Facts`,
@@ -143,8 +144,11 @@ export default function PressPage() {
               . Include outlet, deadline, and angle for a useful reply.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/methodology" className="btn btn-primary">
-                Methodology →
+              <Link
+                href={isPagePublic("/methodology") ? "/methodology" : "/record"}
+                className="btn btn-primary"
+              >
+                {isPagePublic("/methodology") ? "Methodology" : "Public record"}
               </Link>
               <Link href="/about" className="btn btn-ghost">
                 About {BRAND_NAME}

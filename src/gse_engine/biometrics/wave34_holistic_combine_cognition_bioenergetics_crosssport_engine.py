@@ -471,6 +471,18 @@ def build_all32_combine_trench_and_roster_biometrics(
         ].sum().items():
             qb_att_by_tm_nm[(_norm_team(str(tm_r)), _norm_name(str(nm_r)))] = float(att_sum)
 
+    _s0_excl: set[str] = set()
+    try:
+        from scripts.ops.enforce_stage0_roster_and_board_allowlist import require_week
+
+        _s0_excl = {
+            _norm_name(str(ep.get("name") or ""))
+            for ep in (require_week(12).get("excluded_players") or [])
+            if isinstance(ep, dict) and ep.get("name")
+        }
+    except Exception:
+        _s0_excl = set()
+
     for rf in roster_files:
         payload = json.loads(rf.read_text(encoding="utf-8"))
         team_raw = str((payload.get("team") or {}).get("abbreviation") or rf.name[:3])
@@ -496,7 +508,7 @@ def build_all32_combine_trench_and_roster_biometrics(
 
                 injs = list(ath.get("injuries") or [])
                 inj_st = str((injs[0] or {}).get("status") or "").upper() if injs else "ACTIVE"
-                if inj_st in {"OUT", "IR", "PUP", "SUSP"}:
+                if _norm_name(full_name) in _s0_excl or any(k in inj_st for k in ("OUT", "INJURED RESERVE", "IR", "PUP", "SUSP")):
                     avail_mult = 0.0
                 elif inj_st == "DOUBTFUL":
                     avail_mult = 0.70

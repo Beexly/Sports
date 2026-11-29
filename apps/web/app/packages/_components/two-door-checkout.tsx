@@ -106,7 +106,7 @@ export function PassReasoningPanel({ slateLabel }: { slateLabel: string }) {
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className={`${eyebrow} border border-plasma px-2.5 py-1 text-plasma`}>
-          Pass · free reasoning
+          Pass | free reasoning
         </span>
         <span className={`${eyebrow} text-ion-2`}>Badge of honor, not a hidden state</span>
       </div>
@@ -183,10 +183,10 @@ export function SingleSlateCard({
               data-testid="sharp20-promo-badge"
               className={`${eyebrow} border border-gse-gold bg-gse-gold/10 px-2 py-0.5 font-semibold text-gse-gold`}
             >
-              Code SHARP20
+              {tier === "credit-back" ? "Full $39 Upgrade Credit" : "Code SHARP20 ($23.20)"}
             </span>
           ) : (
-            <span className={`${eyebrow} text-ion-2`}>Door 2 · Single slate</span>
+            <span className={`${eyebrow} text-ion-2`}>Door 2 | Single slate</span>
           )}
         </div>
         <h3 className="mt-3 font-display text-2xl text-ion-white sm:text-3xl">
@@ -248,8 +248,8 @@ export function SingleSlateCard({
         <div className="mt-4 border border-mineral bg-obsidian p-4">
           <p className={`${eyebrow} text-ion-white`}>
             {isSundayFeatured
-              ? "Credit-Back Sunday Slate · Full $39 upgrade path to $149 Rest-of-Season"
-              : "Store-credit protection · credit-back tier"}
+              ? "Credit-Back Sunday Slate | Full $39 upgrade path to $149 Rest-of-Season"
+              : "Store-credit protection | credit-back tier"}
           </p>
           <p className="mt-2 text-sm leading-6 text-ion-1">{offer.protectionCopy}</p>
         </div>
@@ -276,7 +276,7 @@ export function SingleSlateCard({
         <div className="border-t border-mineral pt-5">
           <div className="flex items-baseline justify-between gap-3">
             <span className={`${eyebrow} text-ion-2`}>
-              One-time · {tier === "credit-back" ? "credit-back tier" : "standard tier"}
+              One-time | {tier === "credit-back" ? "credit-back tier" : "standard tier"}
             </span>
             <span className="font-numerals text-3xl font-semibold tabular-nums text-ion-white">
               ${(priceCents / 100).toFixed(0)}
@@ -296,11 +296,11 @@ export function SingleSlateCard({
             }`}
           >
             {state === "loading"
-              ? "Opening checkout…"
+              ? "Opening checkout..."
               : checkoutOpen
                 ? isSundayFeatured && tier === "credit-back"
-                  ? "Unlock Sunday Credit-Back · $39 (SHARP20 -> $31.20)"
-                  : `Get ${offer.title} · $${(priceCents / 100).toFixed(0)}`
+                  ? "Unlock Sunday Credit-Back - $39"
+                  : `Get ${offer.title} - $${(priceCents / 100).toFixed(0)}`
                 : "Checkout closed"}
           </button>
 
@@ -377,10 +377,10 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
             >
               <span className={`${eyebrow} block ${enabled && isFounding ? "text-plasma-ink" : ""}`}>
                 {plan.id === "founding-monthly"
-                  ? "Founding rate · Pro"
+                  ? "Founding rate | Pro"
                   : plan.id === "standard-monthly"
                     ? "Elite full suite"
-                    : "Rest of season · Best upgrade"}
+                    : "Rest of season | Best upgrade"}
               </span>
               <span className="mt-1.5 block font-numerals text-2xl font-semibold tabular-nums">
                 ${(plan.priceCents / 100).toFixed(2).replace(/\.00$/, "")}
@@ -393,10 +393,10 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   ? "Live +EV Scanner + Sniper 5 + DK DFS"
                   : plan.id === "standard-monthly"
                     ? "Full +EV board + Correlated Slips + MME"
-                    : "One-time + Playoffs · Apply $39 Sunday Credit-Back"}
+                    : "One-time + Playoffs | Apply $39 Sunday Credit-Back"}
               </span>
               {state === "loading" && activePlan === plan.id && (
-                <span className="mt-1 block text-xs">Opening checkout…</span>
+                <span className="mt-1 block text-xs">Opening checkout...</span>
               )}
             </button>
           );

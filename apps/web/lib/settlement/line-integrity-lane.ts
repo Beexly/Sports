@@ -207,7 +207,7 @@ async function writeCursor(
   };
   await db.jarvisMemoryEvent.create({
     data: {
-      memory_type: "observation",
+      memory_type: "procedural",
       memory_state: "confirmed",
       scope: LINE_INTEGRITY_CURSOR_SCOPE,
       title: `Line integrity sweep cursor (${half})`,

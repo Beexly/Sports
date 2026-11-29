@@ -128,7 +128,10 @@ export default async function ParlayMriPage() {
                 <Link href="/responsible-play" className="btn btn-primary">
                   Play responsibly
                 </Link>
-                <Link href="/methodology" className="btn btn-ghost">
+                <Link
+                  href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
+                  className="btn btn-ghost"
+                >
                   Inside the engine
                 </Link>
               </div>

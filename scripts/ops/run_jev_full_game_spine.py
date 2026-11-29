@@ -67,6 +67,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 from week8_forensic_kernels import degraded_jev_publication_block  # noqa: E402
 from intelligence.foundry_bridge.decisions_api_dual_oracle import (  # noqa: E402
+    ask_decisions_api,
     ask_dual_oracle,
 )
 
@@ -720,6 +721,7 @@ def simulate_full_game_with_jev(
     except Exception:
         breaking_news_context = {}
     resolved_model = model
+    use_decisions_api = False
 
     clock_sec = 3600.0
     poss = away  # Away receives opening kickoff
@@ -851,17 +853,34 @@ def simulate_full_game_with_jev(
 
         questions = build_snap_questions(off_team, def_team, down, ydstogo, yardline_100, off_tend)
 
-        # Call Jev (`~typesafe/jev-latest` fallback to `typesafe/jev-1.14` with retry nonce for argmax ties)
+        # Call Jev (`~typesafe/jev-latest` fallback to `typesafe/jev-1.14` with retry nonce for argmax ties;
+        # seamlessly routes to OpenRouter Decisions API keystore endpoint if direct jevkit returns auth_failed)
         jev_res = None
         last_err = None
         for attempt in range(6):
             payload_try = state_payload if attempt == 0 else {**state_payload, "eval_pass": attempt}
             try_model = model if attempt % 2 == 0 else "typesafe/jev-1.14"
-            try:
-                jev_res = jev_client.ask(payload_try, questions, model=try_model, timeout=12.0, retries=2)
-                break
-            except Exception as err:
-                last_err = err
+            if not use_decisions_api:
+                try:
+                    jev_res = jev_client.ask(payload_try, questions, model=try_model, timeout=12.0, retries=1)
+                    break
+                except Exception as err:
+                    last_err = err
+                    if "auth_failed" in str(err) or "no_key" in str(err):
+                        use_decisions_api = True
+            if use_decisions_api:
+                try:
+                    jev_res = ask_decisions_api(
+                        payload_try,
+                        questions,
+                        model=try_model,
+                        timeout=15.0,
+                        retries=2,
+                        prefer_keystore=True,
+                    )
+                    break
+                except Exception as err:
+                    last_err = err
         if jev_res is None:
             blocked = degraded_jev_publication_block(reason=str(last_err))
             raise RuntimeError(

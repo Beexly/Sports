@@ -1,6 +1,6 @@
 {
   "schema": "gse.live_context_snapshot.v1",
-  "generated_at_utc": "2026-11-27T18:35:00+00:00",
+  "generated_at_utc": "2026-11-29T16:48:08.513147+00:00",
   "ml_sidecar": {
     "url": "https://gse-ml-service-z3nslqwvla-uc.a.run.app/health",
     "status": "unreachable",
@@ -32,9 +32,15 @@
         "lat": 42.34,
         "lon": -83.0456,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Shawn Hochuli",
+          "games_officiated": 68,
+          "avg_total_points": 43.66,
+          "avg_market_total": 43.71,
+          "over_rate": 0.4265,
+          "home_cover_rate": 0.5,
+          "points_above_market": -0.04,
+          "delta_total_pts": -0.04,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -62,9 +68,15 @@
         "lat": 32.7473,
         "lon": -97.0945,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Adrian Hill",
+          "games_officiated": 67,
+          "avg_total_points": 45.03,
+          "avg_market_total": 44.81,
+          "over_rate": 0.4925,
+          "home_cover_rate": 0.4478,
+          "points_above_market": 0.22,
+          "delta_total_pts": 0.22,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -92,9 +104,15 @@
         "lat": 42.7738,
         "lon": -78.787,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Alex Kemp",
+          "games_officiated": 68,
+          "avg_total_points": 44.38,
+          "avg_market_total": 44.62,
+          "over_rate": 0.4706,
+          "home_cover_rate": 0.4706,
+          "points_above_market": -0.24,
+          "delta_total_pts": -0.24,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -125,9 +143,15 @@
         "lat": 33.9535,
         "lon": -118.339,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Alan Eck",
+          "games_officiated": 53,
+          "avg_total_points": 44.49,
+          "avg_market_total": 43.63,
+          "over_rate": 0.4528,
+          "home_cover_rate": 0.566,
+          "points_above_market": 0.86,
+          "delta_total_pts": 0.86,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -155,9 +179,15 @@
         "lat": 40.4468,
         "lon": -80.0158,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Brad Allen",
+          "games_officiated": 66,
+          "avg_total_points": 45.77,
+          "avg_market_total": 43.78,
+          "over_rate": 0.5,
+          "home_cover_rate": 0.4242,
+          "points_above_market": 1.99,
+          "delta_total_pts": 1.99,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -192,9 +222,15 @@
         "lat": 39.0955,
         "lon": -84.5161,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Scott Novak",
+          "games_officiated": 69,
+          "avg_total_points": 43.74,
+          "avg_market_total": 44.28,
+          "over_rate": 0.4783,
+          "home_cover_rate": 0.4203,
+          "points_above_market": -0.54,
+          "delta_total_pts": -0.54,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -204,11 +240,15 @@
           "passing_suppression_index": 0.0002,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 44.1,
-          "wind_mph": 5.9,
-          "precip_in": 0.0
+          "temp_f": 49.6,
+          "wind_mph": 9.3,
+          "precip_in": 0.043,
+          "wind_gust_mph": 22.4,
+          "rel_humidity_pct": 93.0,
+          "precip_prob_pct": 96.0,
+          "surface_pressure_hpa": 988.8
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "open-meteo_2026-11-29"
       },
       {
         "event_id": "401873088",
@@ -225,9 +265,15 @@
         "lat": 39.7601,
         "lon": -86.1639,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Ron Torbert",
+          "games_officiated": 68,
+          "avg_total_points": 44.41,
+          "avg_market_total": 43.68,
+          "over_rate": 0.4559,
+          "home_cover_rate": 0.4853,
+          "points_above_market": 0.73,
+          "delta_total_pts": 0.73,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -255,9 +301,15 @@
         "lat": 25.958,
         "lon": -80.2389,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Clay Martin",
+          "games_officiated": 68,
+          "avg_total_points": 46.12,
+          "avg_market_total": 44.19,
+          "over_rate": 0.5441,
+          "home_cover_rate": 0.4853,
+          "points_above_market": 1.93,
+          "delta_total_pts": 1.93,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -267,11 +319,15 @@
           "passing_suppression_index": 0.0325,
           "kicking_difficulty_index": 0.0894,
           "expected_total_drop_pts": -0.1623,
-          "temp_f": 72.5,
-          "wind_mph": 9.3,
-          "precip_in": 0.0
+          "temp_f": 76.1,
+          "wind_mph": 5.8,
+          "precip_in": 0.0,
+          "wind_gust_mph": 9.2,
+          "rel_humidity_pct": 84.0,
+          "precip_prob_pct": 2.0,
+          "surface_pressure_hpa": 1017.9
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "open-meteo_2026-11-29"
       },
       {
         "event_id": "401873084",
@@ -288,9 +344,15 @@
         "lat": 44.9735,
         "lon": -93.2575,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Shawn Smith",
+          "games_officiated": 65,
+          "avg_total_points": 45.94,
+          "avg_market_total": 44.13,
+          "over_rate": 0.4615,
+          "home_cover_rate": 0.5846,
+          "points_above_market": 1.81,
+          "delta_total_pts": 1.81,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -318,9 +380,15 @@
         "lat": 30.3239,
         "lon": -81.6373,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Bill Vinovich",
+          "games_officiated": 68,
+          "avg_total_points": 46.31,
+          "avg_market_total": 43.95,
+          "over_rate": 0.5147,
+          "home_cover_rate": 0.3529,
+          "points_above_market": 2.36,
+          "delta_total_pts": 2.36,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -330,11 +398,15 @@
           "passing_suppression_index": 0.0425,
           "kicking_difficulty_index": 0.105,
           "expected_total_drop_pts": -0.3787,
-          "temp_f": 53.6,
-          "wind_mph": 9.7,
-          "precip_in": 0.0
+          "temp_f": 65.8,
+          "wind_mph": 5.6,
+          "precip_in": 0.0,
+          "wind_gust_mph": 12.8,
+          "rel_humidity_pct": 85.0,
+          "precip_prob_pct": 2.0,
+          "surface_pressure_hpa": 1019.7
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "open-meteo_2026-11-29"
       },
       {
         "event_id": "401873085",
@@ -351,9 +423,15 @@
         "lat": 29.6847,
         "lon": -95.4107,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Brad Rogers",
+          "games_officiated": 68,
+          "avg_total_points": 43.12,
+          "avg_market_total": 43.87,
+          "over_rate": 0.4559,
+          "home_cover_rate": 0.5294,
+          "points_above_market": -0.75,
+          "delta_total_pts": -0.75,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -381,9 +459,15 @@
         "lat": 33.9535,
         "lon": -118.339,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "John Hussey",
+          "games_officiated": 67,
+          "avg_total_points": 46.21,
+          "avg_market_total": 45.25,
+          "over_rate": 0.5075,
+          "home_cover_rate": 0.5821,
+          "points_above_market": 0.96,
+          "delta_total_pts": 0.96,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -392,9 +476,16 @@
           "drag_coeff": 0.12,
           "passing_suppression_index": 0.0,
           "kicking_difficulty_index": 0.0,
-          "expected_total_drop_pts": 0.0
+          "expected_total_drop_pts": 0.0,
+          "temp_f": 67.1,
+          "wind_mph": 2.7,
+          "wind_gust_mph": 4.5,
+          "rel_humidity_pct": 74.0,
+          "precip_in": 0.0,
+          "precip_prob_pct": 0.0,
+          "surface_pressure_hpa": 1011.7
         },
-        "weather_source": "indoor_short_circuit"
+        "weather_source": "open-meteo_2026-11-29"
       },
       {
         "event_id": "401873092",
@@ -411,9 +502,15 @@
         "lat": 33.5276,
         "lon": -112.2626,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Land Clark",
+          "games_officiated": 68,
+          "avg_total_points": 45.04,
+          "avg_market_total": 43.7,
+          "over_rate": 0.5147,
+          "home_cover_rate": 0.3824,
+          "points_above_market": 1.35,
+          "delta_total_pts": 1.35,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -441,9 +538,15 @@
         "lat": 37.403,
         "lon": -121.97,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Carl Cheffers",
+          "games_officiated": 67,
+          "avg_total_points": 44.4,
+          "avg_market_total": 44.4,
+          "over_rate": 0.5075,
+          "home_cover_rate": 0.5821,
+          "points_above_market": 0.01,
+          "delta_total_pts": 0.01,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -453,11 +556,15 @@
           "passing_suppression_index": 0.0,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 62.1,
-          "wind_mph": 5.7,
-          "precip_in": 0.0
+          "temp_f": 65.6,
+          "wind_mph": 14.9,
+          "precip_in": 0.0,
+          "wind_gust_mph": 27.5,
+          "rel_humidity_pct": 76.0,
+          "precip_prob_pct": 6.0,
+          "surface_pressure_hpa": 1012.4
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "open-meteo_2026-11-29"
       },
       {
         "event_id": "401873086",
@@ -474,9 +581,15 @@
         "lat": 41.5061,
         "lon": -81.6995,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Craig Wrolstad",
+          "games_officiated": 69,
+          "avg_total_points": 45.0,
+          "avg_market_total": 44.13,
+          "over_rate": 0.5217,
+          "home_cover_rate": 0.4928,
+          "points_above_market": 0.87,
+          "delta_total_pts": 0.87,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -486,11 +599,15 @@
           "passing_suppression_index": 0.049,
           "kicking_difficulty_index": 0.1128,
           "expected_total_drop_pts": -0.4869,
-          "temp_f": 39.9,
-          "wind_mph": 9.9,
-          "precip_in": 0.0
+          "temp_f": 46.3,
+          "wind_mph": 7.8,
+          "precip_in": 0.228,
+          "wind_gust_mph": 21.9,
+          "rel_humidity_pct": 94.0,
+          "precip_prob_pct": 100.0,
+          "surface_pressure_hpa": 981.9
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "open-meteo_2026-11-29"
       },
       {
         "event_id": "401873094",
@@ -507,9 +624,15 @@
         "lat": 27.9759,
         "lon": -82.5033,
         "referee": {
-          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
-          "crew_name": null,
-          "delta_total_pts": 0.0,
+          "status": "POSTED_FOOTBALL_ZEBRAS",
+          "crew_name": "Clete Blakeman",
+          "games_officiated": 68,
+          "avg_total_points": 43.41,
+          "avg_market_total": 43.85,
+          "over_rate": 0.4559,
+          "home_cover_rate": 0.5147,
+          "points_above_market": -0.43,
+          "delta_total_pts": -0.43,
           "tempo_drag": 0.0
         },
         "weather": {
@@ -519,11 +642,15 @@
           "passing_suppression_index": 0.0,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 66.3,
-          "wind_mph": 3.9,
-          "precip_in": 0.0
+          "temp_f": 62.7,
+          "wind_mph": 6.5,
+          "precip_in": 0.0,
+          "wind_gust_mph": 15.4,
+          "rel_humidity_pct": 91.0,
+          "precip_prob_pct": 6.0,
+          "surface_pressure_hpa": 1017.3
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "open-meteo_2026-11-29"
       }
     ]
   },

@@ -61,7 +61,7 @@ export default async function CockpitSyntheticMonitoringPage(): Promise<JSX.Elem
           value={String(dashboard.issues.length)}
           tone={dashboard.issues.length > 0 ? "warn" : "neutral"}
           caption="auto-filed"
-          href="/docs/ops/issue-queue.md"
+          href="/cockpit/integrity"
         />
       </section>
 
@@ -93,18 +93,23 @@ export default async function CockpitSyntheticMonitoringPage(): Promise<JSX.Elem
             <p className="mt-3 text-sm text-ion-3">No synthetic monitoring issues filed.</p>
           ) : (
             <div className="mt-3 grid gap-2">
-              {dashboard.issues.map((issue) => (
-                <Link
-                  key={issue.id}
-                  href={issue.sourcePath}
-                  className="rounded-md border border-titanium/40 bg-eclipse/50 p-3 hover:bg-carbon/60"
-                >
-                  <p className={`text-xs font-semibold ${SEVERITY_STYLES[issue.severity]}`}>
-                    {issue.severity}
-                  </p>
-                  <p className="mt-1 text-sm text-ion-1">{issue.title}</p>
-                </Link>
-              ))}
+              {dashboard.issues.map((issue) => {
+                const issueHref = issue.sourcePath.startsWith("/cockpit")
+                  ? issue.sourcePath
+                  : "/cockpit/integrity";
+                return (
+                  <Link
+                    key={issue.id}
+                    href={issueHref}
+                    className="rounded-md border border-titanium/40 bg-eclipse/50 p-3 hover:bg-carbon/60"
+                  >
+                    <p className={`text-xs font-semibold ${SEVERITY_STYLES[issue.severity]}`}>
+                      {issue.severity}
+                    </p>
+                    <p className="mt-1 text-sm text-ion-1">{issue.title}</p>
+                  </Link>
+                );
+              })}
             </div>
           )}
         </div>

@@ -17,7 +17,6 @@ const DIRECTORY_GROUPS: ReadonlyArray<DirectoryGroup> = [
     id: "nfl-previews",
     heading: "NFL Matchup Previews",
     links: [
-      { href: "/preview/nfl/denver-broncos-vs-pittsburgh-steelers", label: "Denver at Pittsburgh" },
       { href: "/preview/nfl/new-orleans-saints-vs-cincinnati-bengals", label: "New Orleans at Cincinnati" },
       { href: "/preview/nfl/new-york-giants-vs-indianapolis-colts", label: "New York Giants at Indianapolis" },
       { href: "/preview/nfl/new-york-jets-vs-miami-dolphins", label: "New York Jets at Miami" },
@@ -29,10 +28,11 @@ const DIRECTORY_GROUPS: ReadonlyArray<DirectoryGroup> = [
       { href: "/preview/nfl/seattle-seahawks-vs-san-francisco-49ers", label: "Seattle at San Francisco" },
       { href: "/preview/nfl/las-vegas-raiders-vs-cleveland-browns", label: "Las Vegas at Cleveland" },
       { href: "/preview/nfl/carolina-panthers-vs-tampa-bay-buccaneers", label: "Carolina at Tampa Bay" },
-      { href: "/preview/nfl/green-bay-packers-vs-los-angeles-rams", label: "Green Bay at Los Angeles Rams" },
-      { href: "/preview/nfl/chicago-bears-vs-detroit-lions", label: "Chicago at Detroit" },
-      { href: "/preview/nfl/philadelphia-eagles-vs-dallas-cowboys", label: "Philadelphia at Dallas" },
-      { href: "/preview/nfl/kansas-city-chiefs-vs-buffalo-bills", label: "Kansas City at Buffalo" },
+      { href: "/preview/nfl/denver-broncos-vs-pittsburgh-steelers", label: "Denver at Pittsburgh (Final)" },
+      { href: "/preview/nfl/green-bay-packers-vs-los-angeles-rams", label: "Green Bay at Los Angeles Rams (Final)" },
+      { href: "/preview/nfl/chicago-bears-vs-detroit-lions", label: "Chicago at Detroit (Final)" },
+      { href: "/preview/nfl/philadelphia-eagles-vs-dallas-cowboys", label: "Philadelphia at Dallas (Final)" },
+      { href: "/preview/nfl/kansas-city-chiefs-vs-buffalo-bills", label: "Kansas City at Buffalo (Final)" },
     ],
   },
   {
@@ -139,6 +139,7 @@ export function MatchupAndToolDirectory(): JSX.Element {
       <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {DIRECTORY_GROUPS.map((group) => {
           const visibleLinks = group.links.filter((item) => isPagePublic(item.href));
+          if (visibleLinks.length === 0) return null;
           return (
             <div key={group.id}>
               <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-ion-white">
