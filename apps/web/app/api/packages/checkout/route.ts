@@ -1,10 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { db, DurableWriteStoreUnavailableError, requireDurableWriteStore } from "@sports/db";
+import { db, requireDurableWriteStore } from "@sports/db";
 import {
   CheckoutAttemptIdError,
-  CheckoutAttemptPersistenceError,
   CheckoutAttemptUnresolvedError,
   CheckoutIntentConflictError,
   bindCheckoutSessionToAttempt,
