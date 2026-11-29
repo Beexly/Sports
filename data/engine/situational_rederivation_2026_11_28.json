@@ -1,0 +1,266 @@
+{
+  "generated_utc": "2026-11-29T05:37:19.888995+00:00",
+  "games_total": 6967,
+  "train_n": 5880,
+  "oos_n": 1087,
+  "ats_margin_regressions": {
+    "rest_diff": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": 0.067112,
+        "se": 0.070357,
+        "t_stat": 0.954,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.111138,
+        "se": 0.157922,
+        "t_stat": 0.704,
+        "significant_p05": false
+      }
+    },
+    "home_bye": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": -0.005545,
+        "se": 0.710972,
+        "t_stat": -0.008,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -0.304772,
+        "se": 1.517019,
+        "t_stat": -0.201,
+        "significant_p05": false
+      }
+    },
+    "away_short": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": -0.277846,
+        "se": 0.893492,
+        "t_stat": -0.311,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -1.396627,
+        "se": 1.478344,
+        "t_stat": -0.945,
+        "significant_p05": false
+      }
+    },
+    "tz_delta_abs": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": 0.049059,
+        "se": 0.178445,
+        "t_stat": 0.275,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -0.637397,
+        "se": 0.368835,
+        "t_stat": -1.728,
+        "significant_p05": false
+      }
+    },
+    "travel_miles": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": 0.000115,
+        "se": 0.000268,
+        "t_stat": 0.427,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -0.000828,
+        "se": 0.000575,
+        "t_stat": -1.438,
+        "significant_p05": false
+      }
+    },
+    "divGame": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": -0.603501,
+        "se": 0.356073,
+        "t_stat": -1.695,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.095587,
+        "se": 0.784204,
+        "t_stat": 0.122,
+        "significant_p05": false
+      }
+    },
+    "is_primetime": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": -0.293577,
+        "se": 0.516176,
+        "t_stat": -0.569,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -1.653068,
+        "se": 0.962361,
+        "t_stat": -1.718,
+        "significant_p05": false
+      }
+    }
+  },
+  "win_prob_resid_regressions": {
+    "rest_diff": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": 0.002729,
+        "se": 0.002886,
+        "t_stat": 0.946,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.001148,
+        "se": 0.005863,
+        "t_stat": 0.196,
+        "significant_p05": false
+      }
+    },
+    "home_bye": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": 0.004823,
+        "se": 0.030487,
+        "t_stat": 0.158,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.020406,
+        "se": 0.056309,
+        "t_stat": 0.362,
+        "significant_p05": false
+      }
+    },
+    "away_short": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": 0.00766,
+        "se": 0.032588,
+        "t_stat": 0.235,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.017448,
+        "se": 0.054896,
+        "t_stat": 0.318,
+        "significant_p05": false
+      }
+    },
+    "tz_delta_abs": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": -0.003238,
+        "se": 0.007414,
+        "t_stat": -0.437,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -0.014851,
+        "se": 0.013703,
+        "t_stat": -1.084,
+        "significant_p05": false
+      }
+    },
+    "travel_miles": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": -1e-06,
+        "se": 1.1e-05,
+        "t_stat": -0.099,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": -2.3e-05,
+        "se": 2.1e-05,
+        "t_stat": -1.07,
+        "significant_p05": false
+      }
+    },
+    "divGame": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": -0.02743,
+        "se": 0.015106,
+        "t_stat": -1.816,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.004795,
+        "se": 0.029109,
+        "t_stat": 0.165,
+        "significant_p05": false
+      }
+    },
+    "is_primetime": {
+      "train_1999_2021": {
+        "n": 3978,
+        "beta": -0.002885,
+        "se": 0.020984,
+        "t_stat": -0.137,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.003238,
+        "se": 0.035771,
+        "t_stat": 0.091,
+        "significant_p05": false
+      }
+    }
+  },
+  "scoring_weather_regressions": {
+    "wind_excess_12_total_pts": {
+      "train_1999_2020": {
+        "n": 5379,
+        "beta": -0.892787,
+        "se": 0.108511,
+        "t_stat": -8.228,
+        "significant_p05": true
+      },
+      "oos_2021_2025": {
+        "n": 762,
+        "beta": -1.031132,
+        "se": 0.321616,
+        "t_stat": -3.206,
+        "significant_p05": true
+      }
+    }
+  },
+  "pbp_2026_measured_rates": {
+    "xp_attempts": 495,
+    "xp_made": 467,
+    "xp_make_rate": 0.9434,
+    "two_pt_attempts": 48,
+    "two_pt_share_of_pat": 0.0884,
+    "pbp_mean_total_plays": 18738
+  },
+  "divisional_variance": {
+    "div_mae": 10.0067,
+    "non_div_mae": 10.4255,
+    "div_std": 12.8736,
+    "non_div_std": 13.3821
+  }
+}

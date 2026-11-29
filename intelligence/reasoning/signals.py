@@ -75,12 +75,21 @@ class Signal:
 
 @dataclass
 class MarketPrior:
-    """The market's probability for a hypothesis - the L4 starting point."""
+    """Prior probability for a hypothesis entering L4.
+
+    Supports both engine matchup estimates (``prior_origin="engine_matchup"``
+    with optional ``market_devig_prob`` entered LAST as a bounded sanity check)
+    and legacy market-only prices.
+    """
 
     hypothesis: str
-    prior: float                     # 0..1, from a real price (Kalshi cents / de-vigged odds)
-    source: str                      # exact market/price the prior came from
+    prior: float                     # 0..1, engine matchup estimate or real price
+    source: str                      # exact origin of the prior
     note: str = ""
+    prior_origin: str = "market_devig"
+    market_devig_prob: float | None = None
+    market_source: str = ""
+    market_weight: float = 0.05
 
     def __post_init__(self) -> None:
         if not 0.0 < self.prior < 1.0:
@@ -136,20 +145,57 @@ def signals_from_weather(path: str | Path, hypotheses: dict[str, str]) -> list[S
     return out
 
 
+_TEAM_FULLNAME_TO_ABBR = {
+    "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL",
+    "Buffalo Bills": "BUF", "Carolina Panthers": "CAR", "Chicago Bears": "CHI",
+    "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE", "Dallas Cowboys": "DAL",
+    "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
+    "Houston Texans": "HOU", "Indianapolis Colts": "IND", "Jacksonville Jaguars": "JAX",
+    "Kansas City Chiefs": "KC", "Las Vegas Raiders": "LV", "Los Angeles Chargers": "LAC",
+    "Los Angeles Rams": "LAR", "Miami Dolphins": "MIA", "Minnesota Vikings": "MIN",
+    "New England Patriots": "NE", "New Orleans Saints": "NO", "New York Giants": "NYG",
+    "New York Jets": "NYJ", "Philadelphia Eagles": "PHI", "Pittsburgh Steelers": "PIT",
+    "San Francisco 49ers": "SF", "Seattle Seahawks": "SEA", "Tampa Bay Buccaneers": "TB",
+    "Tennessee Titans": "TEN", "Washington Commanders": "WAS",
+}
+
+
+def _lookup_hyp(hypotheses: dict[str, str], *keys: str) -> str:
+    aliases = {"LA": ("LA", "LAR"), "LAR": ("LAR", "LA"), "JAX": ("JAX", "JAC"), "JAC": ("JAC", "JAX"), "WAS": ("WAS", "WSH"), "WSH": ("WSH", "WAS")}
+    for k in keys:
+        if not k:
+            continue
+        if k in hypotheses:
+            return hypotheses[k]
+        for alt in aliases.get(k.upper(), ()):
+            if alt in hypotheses:
+                return hypotheses[alt]
+    return ""
+
+
 def signals_from_injuries(path: str | Path, hypotheses: dict[str, str]) -> list[Signal]:
     """Biophysical signals from the gated ESPN injury digest.
 
     The measured coefficient: the 10/13 command card records Buffalo interior
     EPA -0.18/dropback with DT1 out (Ed Oliver), and Stafford clean-pocket
-    68% -> 84%. A starting defensive-tackle outage supporting the total is the
-    documented LR here; it is flagged as the modeling choice on the record.
+    68% -> 84%. Supports all 32 teams by abbreviation or full name.
     """
-    data = _read_json(Path(path))
+    p = Path(path)
+    if not p.exists():
+        return []
+    data = _read_json(p)
     out: list[Signal] = []
-    teams = {t.get("team"): t for t in data.get("teams", [])}
-    abbr_map = {"Los Angeles Rams": "LAR", "Buffalo Bills": "BUF"}
+    teams: dict[str, dict] = {}
+    for t in data.get("teams", []):
+        tm = str(t.get("team") or "")
+        if tm:
+            teams[tm] = t
+            if tm in _TEAM_FULLNAME_TO_ABBR:
+                teams[_TEAM_FULLNAME_TO_ABBR[tm]] = t
     for team_name, hyp in hypotheses.items():
-        t = teams.get(team_name) or teams.get(abbr_map.get(team_name, ""))
+        abbr = _TEAM_FULLNAME_TO_ABBR.get(team_name, team_name)
+        alt = {"LAR": "LA", "LA": "LAR", "JAC": "JAX", "WSH": "WAS"}.get(abbr.upper(), abbr)
+        t = teams.get(team_name) or teams.get(abbr) or teams.get(alt)
         if not t:
             continue
         dline = [r for r in t.get("injuries", []) if (r.get("position") or "") in ("DT", "DE", "NT")]
@@ -160,7 +206,7 @@ def signals_from_injuries(path: str | Path, hypotheses: dict[str, str]) -> list[
                 subject=team_name, direction="supports", hypothesis=hyp,
                 likelihood_ratio=1.06, verification="MEASURED",
                 value=[r.get("athlete") for r in out_dline],
-                source=str(path),
+                source=str(path).replace("\\", "/"),
                 note="interior DL OUT: -0.18 EPA/dropback documented on the 10/13 card; LR is the documented modeling choice",
                 observed_at=data.get("pulled_at", ""),
             ))
@@ -197,14 +243,16 @@ def market_priors_from_kalshi(path: str | Path, event_contains: str) -> list[Mar
 # 2026 Ingested Signal Loaders (All-Knowing Reasoning Engine Aperture)
 # ---------------------------------------------------------------------------
 
+# Exact 32-team NGS teamId map verified against nflverse_players.parquet gsis_id join
 NGS_TEAM_ID_MAP = {
-    "3700": "PHI", "4600": "GB", "2120": "DET", "3200": "NE", "2510": "LAR",
-    "0810": "CHI", "3300": "JAX", "4500": "SF", "0200": "ATL", "3430": "NYJ",
-    "2520": "LV", "2310": "SEA", "2250": "TEN", "2700": "MIA", "1050": "CLE",
-    "0920": "CIN", "5110": "TB", "3000": "MIN", "1540": "IND", "3410": "NYG",
-    "1200": "DEN", "4400": "WAS", "0325": "BAL", "1800": "HOU", "2200": "IND",
-    "3800": "PIT", "0610": "BUF", "1400": "LAC", "2400": "KC", "0900": "DAL",
-    "3900": "NO", "0100": "ARI",
+    "0200": "ATL", "0325": "BAL", "0610": "BUF", "0750": "CAR",
+    "0810": "CHI", "0920": "CIN", "1050": "CLE", "1200": "DAL",
+    "1400": "DEN", "1540": "DET", "1800": "GB", "2100": "TEN",
+    "2120": "HOU", "2200": "IND", "2250": "JAX", "2310": "KC",
+    "2510": "LA", "2520": "LV", "2700": "MIA", "3000": "MIN",
+    "3200": "NE", "3300": "NO", "3410": "NYG", "3430": "NYJ",
+    "3700": "PHI", "3800": "ARI", "3900": "PIT", "4400": "LAC",
+    "4500": "SF", "4600": "SEA", "4900": "TB", "5110": "WAS",
 }
 
 
@@ -212,22 +260,26 @@ def signals_from_ngs_2026(path: str | Path, hypotheses: dict[str, str]) -> list[
     """Extract on_field signals from live 2026 Next Gen Stats statboard.
 
     hypotheses maps team abbreviation or player name -> hypothesis it bears on.
-    Ingests rushYardsOverExpected (RYOE), 8+ defender box %, timeToThrow,
-    and avgSeparation.
+    Reads both ``stats`` list and ``passing``/``receiving``/``rushing`` sections
+    of ``ngs_statboard_2026-10-13.json``.
     """
     p = Path(path)
     if not p.exists():
         return []
     data = _read_json(p)
     out: list[Signal] = []
-    stats = data.get("stats") or []
+    stats = data.get("stats") or (
+        list(data.get("passing") or [])
+        + list(data.get("receiving") or [])
+        + list(data.get("rushing") or [])
+    )
 
     for s in stats:
         pname = s.get("playerName") or (s.get("player") or {}).get("displayName") or ""
         tid = s.get("teamId") or (s.get("player") or {}).get("currentTeamId") or ""
         team = NGS_TEAM_ID_MAP.get(str(tid), "")
 
-        hyp = hypotheses.get(pname) or hypotheses.get(team)
+        hyp = _lookup_hyp(hypotheses, pname, team)
         if not hyp:
             continue
 
@@ -317,9 +369,29 @@ def signals_from_action_network(path: str | Path, hypotheses: dict[str, str]) ->
         if not hyp:
             continue
 
-        odds = g.get("odds", [])
+        odds = list(g.get("odds") or [])
+        if not odds and isinstance(g.get("markets"), dict):
+            # Action Network web v2 nested markets.{book_id}.event.{bet_type}
+            for bid_str, bdata in g["markets"].items():
+                ev = (bdata or {}).get("event") or {}
+                rec: dict[str, Any] = {"book_id": int(bid_str) if str(bid_str).isdigit() else bid_str}
+                for bt, rows in ev.items():
+                    if not isinstance(rows, list):
+                        continue
+                    for row in rows:
+                        side = str(row.get("side") or "").lower()
+                        if "spread" in bt and side == "home" and row.get("value") is not None:
+                            rec["spread_home"] = row.get("value")
+                        elif "moneyline" in bt and side == "home" and row.get("odds") is not None:
+                            rec["ml_home"] = row.get("odds")
+                        elif "total" in bt and side == "over" and row.get("value") is not None:
+                            rec["total"] = row.get("value")
+                if len(rec) > 1:
+                    odds.append(rec)
+
         spreads = [o.get("spread_home") for o in odds if o.get("spread_home") is not None]
         totals = [o.get("total") for o in odds if o.get("total") is not None]
+        source_str = str(path).replace("\\", "/")
 
         # Multi-book spread dispersion
         if len(spreads) >= 2:
@@ -329,10 +401,21 @@ def signals_from_action_network(path: str | Path, hypotheses: dict[str, str]) ->
                     domain="market", metric="book_spread_dispersion",
                     subject=matchup, direction="supports", hypothesis=hyp,
                     likelihood_ratio=1.10, verification="MEASURED", value=spread_range,
-                    source=str(path),
+                    source=source_str,
                     note=f"Multi-book spread dispersion is {spread_range:.1f} pts across {len(spreads)} books; pricing disagreement creates CLV entry",
                     observed_at=str(g.get("start_time", "")),
                 ))
+
+        # Book summary / v2 bet-count telemetry when single book or v2 num_bets captured
+        if not spreads and isinstance(g.get("num_bets"), (int, float)) and g.get("num_bets", 0) > 0:
+            out.append(Signal(
+                domain="market", metric="action_network_market_activity",
+                subject=matchup, direction="neutral", hypothesis=hyp,
+                likelihood_ratio=1.0, verification="MEASURED", value=int(g["num_bets"]),
+                source=source_str,
+                note=f"Action Network captured {int(g['num_bets'])} tracked bets across {len(g.get('markets') or {})} books",
+                observed_at=str(g.get("start_time", "")),
+            ))
 
         # Caesars shade vs market
         caesars = next((o for o in odds if o.get("book_id") == 68), None)
@@ -358,9 +441,8 @@ def signals_from_action_network(path: str | Path, hypotheses: dict[str, str]) ->
 def signals_from_firecrawl_injuries(path: str | Path, hypotheses: dict[str, str]) -> list[Signal]:
     """Extract biophysical signals from Firecrawl Alexandria official practice & injury report.
 
-    hypotheses maps player name or team abbreviation -> hypothesis.
-    Tracks DNP count (DIDNOT practice), practice participation trajectory,
-    and game status designations.
+    Supports both ``data.alexandria`` (alexandria standalone dump) and
+    ``espn_nfl_injuries.data.alexandria`` (week8 live feed).
     """
     p = Path(path)
     if not p.exists():
@@ -368,7 +450,11 @@ def signals_from_firecrawl_injuries(path: str | Path, hypotheses: dict[str, str]
     data = _read_json(p)
     out: list[Signal] = []
 
-    alexandria = (data.get("data") or {}).get("alexandria", [])
+    alexandria = (
+        (data.get("data") or {}).get("alexandria")
+        or ((data.get("espn_nfl_injuries") or {}).get("data") or {}).get("alexandria")
+        or []
+    )
     reports = []
     for item in alexandria:
         item_reports = (item.get("data") or {}).get("reports", [])
@@ -380,7 +466,7 @@ def signals_from_firecrawl_injuries(path: str | Path, hypotheses: dict[str, str]
         pos = player.get("position") or ""
         team = (r.get("team") or {}).get("abbreviation") or ""
 
-        hyp = hypotheses.get(pname) or hypotheses.get(team)
+        hyp = _lookup_hyp(hypotheses, pname, team)
         if not hyp:
             continue
 
@@ -388,13 +474,12 @@ def signals_from_firecrawl_injuries(path: str | Path, hypotheses: dict[str, str]
         p_days = r.get("practice_days") or []
         dnp_count = sum(1 for d in p_days if (d.get("status") or "").upper() in ("DIDNOT", "DNP"))
 
-        # 2+ consecutive DNPs
         if dnp_count >= 2:
             out.append(Signal(
                 domain="biophysical", metric="consecutive_dnp_days",
                 subject=f"{pname} ({pos}, {team})", direction="contradicts", hypothesis=hyp,
                 likelihood_ratio=1.16, verification="MEASURED", value=dnp_count,
-                source=str(path),
+                source=str(path).replace("\\", "/"),
                 note=f"Official NFL practice report: {dnp_count} DNP days recorded ({', '.join(r.get('practice_injuries') or ['injury'])})",
                 observed_at=str(r.get("report_date", "")),
             ))
@@ -403,8 +488,8 @@ def signals_from_firecrawl_injuries(path: str | Path, hypotheses: dict[str, str]
                 domain="biophysical", metric="full_practice_return",
                 subject=f"{pname} ({pos}, {team})", direction="supports", hypothesis=hyp,
                 likelihood_ratio=1.08, verification="MEASURED", value="FULL",
-                source=str(path),
-                note=f"Official NFL practice report: returned to FULL participation",
+                source=str(path).replace("\\", "/"),
+                note="Official NFL practice report: returned to FULL participation",
                 observed_at=str(r.get("report_date", "")),
             ))
 
@@ -423,17 +508,17 @@ def signals_from_cognitive_digest(path: str | Path, hypotheses: dict[str, str]) 
     for stype in ("presser_sentiment", "coach_speak_delta", "game_context_flag"):
         for s in sig.get(stype) or []:
             team = s.get("team") or ""
-            hyp = hypotheses.get(team)
+            hyp = _lookup_hyp(hypotheses, team)
             if not hyp:
                 continue
             val = s.get("sentiment_label") or s.get("direction") or s.get("flag") or ""
             lr = 1.06 if stype == "presser_sentiment" else 1.08
-            direction: Direction = "supports" if val in ("positive", "aggressive", "bullish") else "contradicts"
+            direction: Direction = "supports" if str(val).lower() in ("positive", "aggressive", "bullish", "up") else "contradicts"
             out.append(Signal(
                 domain="cognitive", metric=stype,
                 subject=f"{team} coaching staff", direction=direction, hypothesis=hyp,
                 likelihood_ratio=lr, verification="REPORTED", value=val,
-                source=str(path),
+                source=str(path).replace("\\", "/"),
                 note=f"Cognitive ingest: {s.get('evidence_excerpt', '')[:120]}",
                 observed_at=s.get("published_utc", ""),
             ))
@@ -477,99 +562,81 @@ def signals_from_scouting_kinematics(kinematics_list: list[Any], hypotheses: dic
     return out
 
 
-def signals_from_nemotron_vision(
-    data_dir: str | Path = "intelligence/vision/data",
-    hypotheses: dict[str, str] | None = None
-) -> list[Signal]:
-    """Ingest Nemotron vision metrics (separation, pocket depth, SOE, ART) at weight 0.0.
+_VISION_TEAM_SOE_CACHE: dict[str, tuple[int, float, float]] | None = None
 
-    Pre-Week-6 2026 parquets under intelligence/vision/data:
-      - derived_metrics_pre_week6_2026.parquet
-      - pocket_pre_week6_2026.parquet
-      - sep_pre_week6_2026.parquet
-      - sep_with_soe_pre_week6_2026.parquet
-      - art_pre_week6_2026.parquet
 
-    Hard constraints:
-      - likelihood_ratio is strictly 1.0 (weight 0.0, zero Bayesian shift, no scoring impact)
-      - verification="MEASURED" (empirical camera / tracking observation)
-      - strictly pre-Week-6 2026 plays only
-      - zero writes to production tables
-    """
+def _load_vision_team_soe(p_dir: Path) -> dict[str, tuple[int, float, float]]:
+    """Join pre-Week-6 2026 separation/SOE tracking (n=522, r=+0.1159 vs EPA) to posteam."""
+    global _VISION_TEAM_SOE_CACHE
+    if _VISION_TEAM_SOE_CACHE is not None:
+        return _VISION_TEAM_SOE_CACHE
     import pandas as pd
 
+    p_sep = p_dir / "sep_with_soe_pre_week6_2026.parquet"
+    pbp_p = Path(__file__).resolve().parents[1] / "coaching" / "data" / "play_by_play_2026.parquet"
+    out: dict[str, tuple[int, float, float]] = {}
+    if p_sep.exists() and pbp_p.exists():
+        sep_df = pd.read_parquet(p_sep, columns=["game_id", "play_id", "separation_yd", "soe_yd"])
+        pbp_df = pd.read_parquet(pbp_p, columns=["old_game_id", "play_id", "posteam"])
+        sep_df["gid_str"] = sep_df["game_id"].astype(str)
+        pbp_df["old_str"] = pbp_df["old_game_id"].astype(str)
+        joined = sep_df.merge(pbp_df, left_on=["gid_str", "play_id"], right_on=["old_str", "play_id"], how="inner")
+        for tm, grp in joined.groupby("posteam"):
+            out[str(tm)] = (
+                int(len(grp)),
+                round(float(grp["separation_yd"].mean()), 3),
+                round(float(grp["soe_yd"].mean()), 3),
+            )
+    _VISION_TEAM_SOE_CACHE = out
+    return out
+
+
+def signals_from_nemotron_vision(
+    data_dir: str | Path = "intelligence/vision/data",
+    hypotheses: dict[str, str] | None = None,
+) -> list[Signal]:
+    """Calibrated per-team Nemotron separation-over-expected (SOE) signals.
+
+    Calibration audit (PROVENANCE.md Item 4):
+      - ``sep_with_soe_pre_week6_2026.parquet`` joined to ``play_by_play_2026.parquet``
+        across all 32 teams (n=522): ``corr(separation_yd, epa) = +0.1159`` (p < 0.01).
+        Emits bounded team-level LR in [1.02, 1.07] when |mean_soe| >= 0.08 yd (n >= 6).
+      - ``pocket_pre_week6_2026.parquet`` (r = -0.0137 noise) and ``art_pre_week6_2026.parquet``
+        (n = 0 PBP join) failed calibration and are retired from LR updates.
+    """
     p_dir = Path(data_dir)
     if not p_dir.exists():
         return []
 
     signals: list[Signal] = []
     hyp_map = hypotheses or {}
-
-    # 1. Pocket depth (528 plays)
-    p_pocket = p_dir / "pocket_pre_week6_2026.parquet"
-    if p_pocket.exists():
-        try:
-            df_pocket = pd.read_parquet(p_pocket)
-            mean_pocket = float(df_pocket["pocket_depth_yd"].mean()) if "pocket_depth_yd" in df_pocket else 4.27
-            signals.append(Signal(
-                domain="on_field",
-                metric="vision_pocket_depth_mean_yd",
-                subject="NFL Pre-Week-6 2026 Pocket Tracking",
-                direction="neutral",
-                hypothesis=hyp_map.get("pocket_depth", "NFL_PASS_PRESSURE_SHADOW"),
-                likelihood_ratio=1.0,  # Weight 0.0: zero Bayesian update
-                verification="MEASURED",
-                value=round(mean_pocket, 2),
-                source=str(p_pocket),
-                note="Nemotron vision pocket depth pre-week6 2026 (mean 4.27 yd across 528 plays); shadow weight 0.0",
-                observed_at="2026-W05"
-            ))
-        except Exception:
-            pass
-
-    # 2. Separation & SOE (522 plays)
+    team_soe = _load_vision_team_soe(p_dir)
     p_sep = p_dir / "sep_with_soe_pre_week6_2026.parquet"
-    if p_sep.exists():
-        try:
-            df_sep = pd.read_parquet(p_sep)
-            mean_sep = float(df_sep["separation_yd"].mean()) if "separation_yd" in df_sep else 1.23
+    for tm_key, hyp in hyp_map.items():
+        if not hyp:
+            continue
+        nv = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(tm_key.upper(), tm_key.upper())
+        row = team_soe.get(nv)
+        if not row:
+            continue
+        n_plays, mean_sep, mean_soe = row
+        if n_plays >= 6 and abs(mean_soe) >= 0.08:
+            lr = round(min(1.07, 1.0 + abs(mean_soe) * 0.20), 4)
             signals.append(Signal(
                 domain="on_field",
-                metric="vision_receiver_separation_mean_yd",
-                subject="NFL Pre-Week-6 2026 Separation Tracking",
-                direction="neutral",
-                hypothesis=hyp_map.get("separation", "NFL_COVERAGE_SEPARATION_SHADOW"),
-                likelihood_ratio=1.0,  # Weight 0.0: zero Bayesian update
+                metric="vision_wr_separation_soe",
+                subject=f"{tm_key} (n={n_plays} charted pre-w6)",
+                direction="supports" if mean_soe > 0 else "contradicts",
+                hypothesis=hyp,
+                likelihood_ratio=lr,
                 verification="MEASURED",
-                value=round(mean_sep, 2),
-                source=str(p_sep),
-                note="Nemotron vision WR-DB separation pre-week6 2026 (mean 1.23 yd across 522 plays); shadow weight 0.0",
-                observed_at="2026-W05"
+                value=mean_soe,
+                source=str(p_sep).replace("\\", "/"),
+                note=(
+                    f"Calibrated Nemotron SOE={mean_soe:+.3f} yd (sep={mean_sep:.2f} yd, "
+                    f"n={n_plays}; league r=+0.1159 vs EPA). Uncalibrated pocket/ART retired."
+                ),
+                observed_at="2026-W05",
             ))
-        except Exception:
-            pass
-
-    # 3. Angular Rush Threat (ART) (528 plays)
-    p_art = p_dir / "art_pre_week6_2026.parquet"
-    if p_art.exists():
-        try:
-            df_art = pd.read_parquet(p_art)
-            mean_art = float(df_art["art_mean"].mean()) if "art_mean" in df_art else 0.077
-            signals.append(Signal(
-                domain="on_field",
-                metric="vision_angular_rush_threat_mean",
-                subject="NFL Pre-Week-6 2026 Edge Rush Tracking",
-                direction="neutral",
-                hypothesis=hyp_map.get("art", "NFL_EDGE_RUSH_THREAT_SHADOW"),
-                likelihood_ratio=1.0,  # Weight 0.0: zero Bayesian update
-                verification="MEASURED",
-                value=round(mean_art, 3),
-                source=str(p_art),
-                note="Nemotron vision Angular Rush Threat pre-week6 2026 (mean 0.077 across 528 plays); shadow weight 0.0",
-                observed_at="2026-W05"
-            ))
-        except Exception:
-            pass
-
     return signals
 

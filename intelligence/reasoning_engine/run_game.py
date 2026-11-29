@@ -8,10 +8,20 @@ It is not a zero.
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 from pathlib import Path
 from typing import Any
+
+_HERE = Path(__file__).resolve().parent
+_INTELLIGENCE = _HERE.parent
+_REPO_ROOT = _INTELLIGENCE.parent
+for _p in (str(_INTELLIGENCE), str(_INTELLIGENCE / "qb-behavior" / "src")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.append(str(_REPO_ROOT))
 
 from coaching.ol_provider import NflverseOLProvider
 from coaching.provider import CoachingEngineProvider
@@ -21,7 +31,476 @@ from integration.stubs import fixture_league_avgs
 from qb_behavior.situational.provider import SituationalQBProvider
 from reasoning_engine.facets import epa_facets
 from reasoning_engine.mint_gate import mint_after_mind
-from tests.helpers import card_request
+try:
+    from intelligence.tests.helpers import card_request
+except ImportError:
+    try:
+        from tests.helpers import card_request
+    except ImportError:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("_intel_test_helpers", str(_INTELLIGENCE / "tests" / "helpers.py"))
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        card_request = _mod.card_request
+
+_NFLVERSE_TEAM_ALIAS = {
+    "LAR": "LA",
+    "JAC": "JAX",
+    "WSH": "WAS",
+}
+
+
+def _nflverse_abbr(team: str) -> str:
+    t = (team or "").strip().upper()
+    return _NFLVERSE_TEAM_ALIAS.get(t, t)
+
+
+TEAM_TO_VENUE = {
+    "PHI": "Lincoln Financial Field", "DAL": "AT&T Stadium",
+    "LA": "SoFi Stadium", "LAR": "SoFi Stadium", "LAC": "SoFi Stadium",
+    "LV": "Allegiant Stadium", "NYG": "MetLife Stadium", "NYJ": "MetLife Stadium",
+    "PIT": "Acrisure Stadium", "CLE": "Huntington Bank Field",
+    "BUF": "Highmark Stadium", "MIA": "Hard Rock Stadium",
+    "DEN": "Empower Field at Mile High", "KC": "Arrowhead Stadium",
+    "SF": "Levi's Stadium", "SEA": "Lumen Field", "GB": "Lambeau Field",
+    "CHI": "Soldier Field", "NO": "Caesars Superdome",
+    "TB": "Raymond James Stadium", "ATL": "Mercedes-Benz Stadium",
+    "CAR": "Bank of America Stadium", "ARI": "State Farm Stadium",
+    "WAS": "Northwest Stadium", "WSH": "Northwest Stadium",
+    "DET": "Ford Field", "MIN": "U.S. Bank Stadium",
+    "BAL": "M&T Bank Stadium", "CIN": "Paycor Stadium",
+    "TEN": "Nissan Stadium", "IND": "Lucas Oil Stadium",
+    "HOU": "NRG Stadium", "JAX": "EverBank Stadium", "JAC": "EverBank Stadium",
+    "NE": "Gillette Stadium",
+}
+
+
+def _logistic(x: float) -> float:
+    return 1.0 / (1.0 + math.exp(-max(-12.0, min(12.0, x))))
+
+
+def _fact_map(facts: list[dict[str, Any]], home: str, away: str) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for f in facts:
+        sig = f.get("signal", "")
+        if sig == f"{home}.epa_facets":
+            out["home_epa"] = f.get("value") or {}
+        elif sig == f"{away}.epa_facets":
+            out["away_epa"] = f.get("value") or {}
+        elif sig == f"{home}.ol":
+            out["home_ol"] = f.get("value") or {}
+        elif sig == f"{away}.ol":
+            out["away_ol"] = f.get("value") or {}
+        elif sig == "weather":
+            out["weather"] = f.get("value") or {}
+    return out
+
+
+def compute_engine_matchup_priors(
+    home: str,
+    away: str,
+    facts: list[dict[str, Any]],
+    market_priors: list | None = None,
+) -> tuple[list, dict[str, Any]]:
+    """Build reasoning engine's OWN matchup prior BEFORE market price-check.
+
+    Market prices enter LAST at weight 0.05 (cap 0.08) via market_devig_prob.
+    """
+    from reasoning.signals import MarketPrior
+    from reasoning.bayes import MARKET_CHECK_WEIGHT_DEFAULT
+
+    fm = _fact_map(facts, home, away)
+    h_epa = fm.get("home_epa") or {}
+    a_epa = fm.get("away_epa") or {}
+    h_ol = fm.get("home_ol") or {}
+    a_ol = fm.get("away_ol") or {}
+
+    h_plays = int(h_epa.get("plays") or 0)
+    a_plays = int(a_epa.get("plays") or 0)
+
+    def _net_epa_per_play(epa_doc: dict[str, Any]) -> tuple[float, float]:
+        plays = int(epa_doc.get("plays") or 0)
+        if plays <= 0:
+            return 0.0, 0.0
+        tot = float(epa_doc.get("pass_epa") or 0.0) + float(epa_doc.get("rush_epa") or 0.0)
+        shrink = plays / (plays + 200.0)
+        return (tot / plays) * shrink, shrink
+
+    h_rate, h_shrink = _net_epa_per_play(h_epa)
+    a_rate, a_shrink = _net_epa_per_play(a_epa)
+    epa_diff = h_rate - a_rate
+
+    h_sr = float(h_epa.get("success_rate") or 0.44) if h_plays > 0 else 0.44
+    a_sr = float(a_epa.get("success_rate") or 0.44) if a_plays > 0 else 0.44
+    sr_diff = (h_sr - a_sr) * min(h_shrink if h_plays > 0 else 0.0, a_shrink if a_plays > 0 else 0.0)
+
+    h_cont = float(h_ol.get("continuity_index")) if h_ol.get("continuity_index") is not None else None
+    a_cont = float(a_ol.get("continuity_index")) if a_ol.get("continuity_index") is not None else None
+    ol_diff = (h_cont - a_cont) if (h_cont is not None and a_cont is not None) else 0.0
+
+    has_matchup_facts = (h_plays > 0 or a_plays > 0 or h_cont is not None or a_cont is not None)
+    # Historical NFL home-field log-odds baseline (+0.10 ~= 52.5% neutral home prior)
+    hfa_logit = 0.10 if has_matchup_facts else 0.0
+    matchup_logit = hfa_logit + (3.2 * epa_diff) + (2.0 * sr_diff) + (0.45 * ol_diff)
+    p_home_eng = max(0.15, min(0.85, round(_logistic(matchup_logit), 4)))
+    p_away_eng = round(1.0 - p_home_eng, 4)
+
+    # Combined scoring-environment prior for TOTAL (>0.50 when both offenses exceed baseline SR/EPA)
+    comb_epa = h_rate + a_rate
+    comb_sr_excess = ((h_sr - 0.44) * h_shrink) + ((a_sr - 0.44) * a_shrink)
+    total_logit = (1.8 * comb_epa) + (2.5 * comb_sr_excess)
+    p_total_eng = max(0.20, min(0.80, round(_logistic(total_logit), 4)))
+
+    # Extract any supplied ESPN/Kalshi market de-vig probabilities STRICTLY for LAST price-check
+    mkt_home = mkt_away = mkt_total = None
+    mkt_home_src = mkt_away_src = mkt_total_src = ""
+    for mp_item in (market_priors or []):
+        hyp_l = str(getattr(mp_item, "hypothesis", "")).lower()
+        if hyp_l.endswith("home win"):
+            mkt_home = float(mp_item.prior)
+            mkt_home_src = str(getattr(mp_item, "source", ""))
+        elif hyp_l.endswith("away win"):
+            mkt_away = float(mp_item.prior)
+            mkt_away_src = str(getattr(mp_item, "source", ""))
+        elif "total" in hyp_l:
+            mkt_total = float(mp_item.prior)
+            mkt_total_src = str(getattr(mp_item, "source", ""))
+
+    # Doctrine: when BOTH teams lack measured matchup facts AND market odds exist,
+    # fall back transparently to market odds (which Bayes will stamp "no signal edge — market only").
+    if not has_matchup_facts and mkt_home is not None and mkt_away is not None:
+        priors_out = [
+            MarketPrior(
+                hypothesis=f"{away}@{home} home win",
+                prior=mkt_home,
+                source=mkt_home_src,
+                note="no matchup facts available; fell back to de-vigged line",
+                prior_origin="market_devig",
+                market_devig_prob=mkt_home,
+                market_source=mkt_home_src,
+                market_weight=1.0,
+            ),
+            MarketPrior(
+                hypothesis=f"{away}@{home} away win",
+                prior=mkt_away,
+                source=mkt_away_src,
+                note="no matchup facts available; fell back to de-vigged line",
+                prior_origin="market_devig",
+                market_devig_prob=mkt_away,
+                market_source=mkt_away_src,
+                market_weight=1.0,
+            ),
+        ]
+        meta = {"origin": "market_devig", "has_matchup_facts": False}
+        return priors_out, meta
+
+    eng_src = (
+        f"engine_matchup:{away}@{home} epa_diff={epa_diff:+.4f} sr_diff={sr_diff:+.4f} "
+        f"ol_diff={ol_diff:+.2f} hfa={hfa_logit:+.2f}"
+    )
+    priors_out = [
+        MarketPrior(
+            hypothesis=f"{away}@{home} home win",
+            prior=p_home_eng,
+            source=eng_src,
+            note="reasoning engine matchup prior before market check",
+            prior_origin="engine_matchup",
+            market_devig_prob=mkt_home,
+            market_source=mkt_home_src,
+            market_weight=MARKET_CHECK_WEIGHT_DEFAULT,
+        ),
+        MarketPrior(
+            hypothesis=f"{away}@{home} away win",
+            prior=p_away_eng,
+            source=eng_src,
+            note="reasoning engine matchup prior before market check",
+            prior_origin="engine_matchup",
+            market_devig_prob=mkt_away,
+            market_source=mkt_away_src,
+            market_weight=MARKET_CHECK_WEIGHT_DEFAULT,
+        ),
+        MarketPrior(
+            hypothesis=f"{away}@{home} total over",
+            prior=p_total_eng,
+            source=f"engine_matchup:{away}@{home} combined_epa={comb_epa:+.4f} sr_excess={comb_sr_excess:+.4f}",
+            note="reasoning engine total-environment prior before market check",
+            prior_origin="engine_matchup",
+            market_devig_prob=mkt_total,
+            market_source=mkt_total_src,
+            market_weight=MARKET_CHECK_WEIGHT_DEFAULT,
+        ),
+    ]
+    meta = {
+        "origin": "engine_matchup",
+        "has_matchup_facts": has_matchup_facts,
+        "epa_diff": round(epa_diff, 4),
+        "sr_diff": round(sr_diff, 4),
+        "ol_diff": round(ol_diff, 4),
+        "p_home_engine": p_home_eng,
+        "p_away_engine": p_away_eng,
+        "p_total_engine": p_total_eng,
+    }
+    return priors_out, meta
+
+
+def _build_local_game_signals(
+    home: str,
+    away: str,
+    season: int,
+    week: int,
+    facts: list[dict[str, Any]],
+    weather: dict[str, Any] | None = None,
+) -> list:
+    """Construct real typed Signal objects from measured facts + local ingested artifacts."""
+    from reasoning.signals import Signal
+
+    out: list[Signal] = []
+    home_hyp = f"{away}@{home} home win"
+    away_hyp = f"{away}@{home} away win"
+    total_hyp = f"{away}@{home} total over"
+
+    fm = _fact_map(facts, home, away)
+    h_epa = fm.get("home_epa") or {}
+    a_epa = fm.get("away_epa") or {}
+    h_ol = fm.get("home_ol") or {}
+    a_ol = fm.get("away_ol") or {}
+
+    h_plays = int(h_epa.get("plays") or 0)
+    a_plays = int(a_epa.get("plays") or 0)
+    if h_plays >= 30 and a_plays >= 30:
+        h_pass_rate = float(h_epa.get("pass_epa") or 0.0) / h_plays
+        a_pass_rate = float(a_epa.get("pass_epa") or 0.0) / a_plays
+        pass_gap = h_pass_rate - a_pass_rate
+        if abs(pass_gap) >= 0.03:
+            lr = round(min(1.30, max(1.03, 1.0 + abs(pass_gap) * 1.4)), 4)
+            winner_is_home = pass_gap > 0
+            out.append(Signal(
+                domain="on_field", metric="pass_epa_per_play_edge",
+                subject=f"{home} vs {away}",
+                direction="supports" if winner_is_home else "contradicts",
+                hypothesis=home_hyp, likelihood_ratio=lr, verification="MEASURED",
+                value=round(pass_gap, 4), source="coaching/data/play_by_play_2026.parquet",
+                note=f"pre-w{week} pass EPA/play gap {home}={h_pass_rate:+.3f} vs {away}={a_pass_rate:+.3f}",
+            ))
+            out.append(Signal(
+                domain="on_field", metric="pass_epa_per_play_edge",
+                subject=f"{away} vs {home}",
+                direction="contradicts" if winner_is_home else "supports",
+                hypothesis=away_hyp, likelihood_ratio=lr, verification="MEASURED",
+                value=round(-pass_gap, 4), source="coaching/data/play_by_play_2026.parquet",
+                note=f"pre-w{week} pass EPA/play gap {away}={a_pass_rate:+.3f} vs {home}={h_pass_rate:+.3f}",
+            ))
+
+        h_to_rate = float(h_epa.get("turnover_n") or 0) / max(1, h_plays)
+        a_to_rate = float(a_epa.get("turnover_n") or 0) / max(1, a_plays)
+        to_gap = a_to_rate - h_to_rate  # positive favors home ball security
+        if abs(to_gap) >= 0.008:
+            lr_to = round(min(1.22, max(1.03, 1.0 + abs(to_gap) * 6.0)), 4)
+            out.append(Signal(
+                domain="on_field", metric="turnover_rate_edge",
+                subject=f"{home} vs {away}",
+                direction="supports" if to_gap > 0 else "contradicts",
+                hypothesis=home_hyp, likelihood_ratio=lr_to, verification="MEASURED",
+                value=round(to_gap, 4), source="coaching/data/play_by_play_2026.parquet",
+                note=f"turnover/play margin {home}={h_to_rate:.3f} vs {away}={a_to_rate:.3f}",
+            ))
+            out.append(Signal(
+                domain="on_field", metric="turnover_rate_edge",
+                subject=f"{away} vs {home}",
+                direction="contradicts" if to_gap > 0 else "supports",
+                hypothesis=away_hyp, likelihood_ratio=lr_to, verification="MEASURED",
+                value=round(-to_gap, 4), source="coaching/data/play_by_play_2026.parquet",
+                note=f"turnover/play margin {away}={a_to_rate:.3f} vs {home}={h_to_rate:.3f}",
+            ))
+
+    h_out = h_ol.get("starters_out") or []
+    a_out = a_ol.get("starters_out") or []
+    if len(h_out) > 0:
+        lr_ol = round(min(1.25, 1.0 + 0.08 * len(h_out)), 4)
+        out.append(Signal(
+            domain="biophysical", metric="ol_starters_out",
+            subject=f"{home} OL", direction="contradicts", hypothesis=home_hyp,
+            likelihood_ratio=lr_ol, verification="MEASURED", value=len(h_out),
+            source="coaching/data/injuries_2026.parquet",
+            note=f"{home} missing OL starters: {', '.join(h_out)}",
+        ))
+        out.append(Signal(
+            domain="biophysical", metric="opponent_ol_starters_out",
+            subject=f"{away} vs {home} OL", direction="supports", hypothesis=away_hyp,
+            likelihood_ratio=lr_ol, verification="MEASURED", value=len(h_out),
+            source="coaching/data/injuries_2026.parquet",
+            note=f"{home} missing OL starters boosts {away} win odds",
+        ))
+    if len(a_out) > 0:
+        lr_ol = round(min(1.25, 1.0 + 0.08 * len(a_out)), 4)
+        out.append(Signal(
+            domain="biophysical", metric="ol_starters_out",
+            subject=f"{away} OL", direction="contradicts", hypothesis=away_hyp,
+            likelihood_ratio=lr_ol, verification="MEASURED", value=len(a_out),
+            source="coaching/data/injuries_2026.parquet",
+            note=f"{away} missing OL starters: {', '.join(a_out)}",
+        ))
+        out.append(Signal(
+            domain="biophysical", metric="opponent_ol_starters_out",
+            subject=f"{home} vs {away} OL", direction="supports", hypothesis=home_hyp,
+            likelihood_ratio=lr_ol, verification="MEASURED", value=len(a_out),
+            source="coaching/data/injuries_2026.parquet",
+            note=f"{away} missing OL starters boosts {home} win odds",
+        ))
+
+    # Local weather pilot fallback if weather dict was not explicitly supplied
+    venue = TEAM_TO_VENUE.get(home.upper())
+    weather_pilot = _REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-18" / "weather-pilot" / "weather-stadium-pilot.json"
+    if weather_pilot.exists() and venue:
+        try:
+            from reasoning.signals import signals_from_weather
+            out.extend(signals_from_weather(weather_pilot, {venue: total_hyp}))
+        except Exception:
+            pass
+    elif isinstance(weather, dict) and weather.get("available"):
+        wind = weather.get("wind_kmh")
+        if isinstance(wind, (int, float)) and wind >= 24:
+            out.append(Signal(
+                domain="environmental", metric="wind_kmh",
+                subject=venue or home, direction="contradicts", hypothesis=total_hyp,
+                likelihood_ratio=1.08, verification="MEASURED", value=wind,
+                source=str(weather.get("source", "caller-weather")),
+                note=f"wind {wind} km/h suppresses deep passing",
+            ))
+
+    # Team non-OL key injuries from nflverse injuries_2026.csv (point-in-time <= week)
+    inj_csv = _REPO_ROOT / "data" / "nflverse" / "injuries_2026.csv"
+    if inj_csv.exists():
+        try:
+            import pandas as pd
+            df_inj = pd.read_csv(inj_csv)
+            avail_weeks = sorted(int(w) for w in df_inj["week"].dropna().unique())
+            use_wk = week if week in avail_weeks else max((w for w in avail_weeks if w < week), default=0)
+            if use_wk:
+                for tm, target_hyp, opp_hyp in ((home, home_hyp, away_hyp), (away, away_hyp, home_hyp)):
+                    tm_nv = _nflverse_abbr(tm)
+                    sub = df_inj[
+                        (df_inj["team"] == tm_nv)
+                        & (df_inj["week"] == use_wk)
+                        & (df_inj["report_status"].fillna("") == "Out")
+                        & (df_inj["position"].isin(["QB", "WR", "RB", "TE", "DE", "DT", "CB"]))
+                    ]
+                    if len(sub) > 0:
+                        names = [f"{r['full_name']} ({r['position']})" for _, r in sub.head(4).iterrows()]
+                        lr_inj = round(min(1.18, 1.0 + 0.04 * min(4, len(sub))), 4)
+                        out.append(Signal(
+                            domain="biophysical", metric="skill_def_starters_out",
+                            subject=f"{tm} (wk {use_wk})", direction="contradicts", hypothesis=target_hyp,
+                            likelihood_ratio=lr_inj, verification="MEASURED", value=len(sub),
+                            source="data/nflverse/injuries_2026.csv",
+                            note=f"{tm} Out wk {use_wk}: {', '.join(names)}",
+                        ))
+                        out.append(Signal(
+                            domain="biophysical", metric="opponent_skill_def_starters_out",
+                            subject=f"vs {tm} (wk {use_wk})", direction="supports", hypothesis=opp_hyp,
+                            likelihood_ratio=lr_inj, verification="MEASURED", value=len(sub),
+                            source="data/nflverse/injuries_2026.csv",
+                            note=f"{tm} Out wk {use_wk} benefits opponent: {', '.join(names)}",
+                        ))
+        except Exception:
+            pass
+
+    # Item 4: Plug in previously dead loaders in intelligence/reasoning/signals.py
+    from reasoning.signals import (
+        signals_from_cognitive_digest,
+        signals_from_firecrawl_injuries,
+        signals_from_injuries,
+        signals_from_nemotron_vision,
+        signals_from_ngs_2026,
+    )
+
+    hyp_by_team = {home: home_hyp, away: away_hyp}
+    ngs_path = _REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-13" / "ngs" / "ngs_statboard_2026-10-13.json"
+    if ngs_path.exists():
+        try:
+            out.extend(signals_from_ngs_2026(ngs_path, hyp_by_team))
+        except Exception:
+            pass
+
+    fc_inj_path = _REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-13" / "firecrawl" / "alexandria_nfl_injuries_2026-10-14T01-47-09Z.json"
+    if fc_inj_path.exists():
+        try:
+            out.extend(signals_from_firecrawl_injuries(fc_inj_path, hyp_by_team))
+        except Exception:
+            pass
+
+    espn_inj_path = _REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-13" / "injuries" / "espn_nfl_injuries_week6.json"
+    if espn_inj_path.exists():
+        try:
+            # Interior DL Out tends to boost opposing pass offense / total
+            out.extend(signals_from_injuries(espn_inj_path, {home: away_hyp, away: home_hyp}))
+        except Exception:
+            pass
+
+    cog_path = _REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-18" / "cognitive" / "cognitive_signals.json"
+    if cog_path.exists():
+        try:
+            out.extend(signals_from_cognitive_digest(cog_path, hyp_by_team))
+        except Exception:
+            pass
+
+    vis_dir = _REPO_ROOT / "intelligence" / "vision" / "data"
+    if vis_dir.exists():
+        try:
+            out.extend(signals_from_nemotron_vision(vis_dir, hyp_by_team))
+        except Exception:
+            pass
+
+    # Item 5: Special teams trio (ST EPA/play, drive-start EP, fair-catch EP delta)
+    try:
+        from reasoning.absent_signals import compute_special_teams_trio
+        st_h = compute_special_teams_trio(home, before_week=week)
+        st_a = compute_special_teams_trio(away, before_week=week)
+        if st_h.get("st_epa_per_play") is not None and st_a.get("st_epa_per_play") is not None:
+            st_gap = float(st_h["st_epa_per_play"]) - float(st_a["st_epa_per_play"])
+            if abs(st_gap) >= 0.04:
+                lr_st = round(min(1.12, 1.0 + abs(st_gap) * 0.35), 4)
+                out.append(Signal(
+                    domain="on_field", metric="special_teams_epa_edge",
+                    subject=f"{home} vs {away} ST",
+                    direction="supports" if st_gap > 0 else "contradicts",
+                    hypothesis=home_hyp, likelihood_ratio=lr_st, verification="MEASURED",
+                    value=round(st_gap, 4), source="coaching/data/play_by_play_2026.parquet",
+                    note=f"pre-w{week} ST EPA/play gap {home}={st_h['st_epa_per_play']:+.4f} vs {away}={st_a['st_epa_per_play']:+.4f} (Severini S.3.5)",
+                ))
+        if st_h.get("drive_start_ep") is not None and st_a.get("drive_start_ep") is not None:
+            ds_gap = float(st_h["drive_start_ep"]) - float(st_a["drive_start_ep"])
+            if abs(ds_gap) >= 0.08:
+                lr_ds = round(min(1.10, 1.0 + abs(ds_gap) * 0.25), 4)
+                out.append(Signal(
+                    domain="on_field", metric="drive_start_ep_edge",
+                    subject=f"{home} vs {away} drive start EP",
+                    direction="supports" if ds_gap > 0 else "contradicts",
+                    hypothesis=home_hyp, likelihood_ratio=lr_ds, verification="MEASURED",
+                    value=round(ds_gap, 4), source="coaching/data/play_by_play_2026.parquet",
+                    note=f"drive-start EP gap {home}={st_h['drive_start_ep']:+.3f} vs {away}={st_a['drive_start_ep']:+.3f}",
+                ))
+    except Exception:
+        pass
+
+    return out
+
+
+def _post_market_action_network_signals(home: str, away: str) -> list[dict[str, Any]]:
+    """Item 4: wire signals_from_action_network STRICTLY for post-market comparison (never prior)."""
+    from reasoning.signals import signals_from_action_network
+    an_path = (
+        _REPO_ROOT / "artifacts" / "gapbreak" / "actionnetwork.com"
+        / "api_actionnetwork_com_web_v2_scoreboard_nfl_book_ds_15_periods_event.json"
+    )
+    if not an_path.exists():
+        return []
+    matchup = f"{away}@{home}"
+    try:
+        sigs = signals_from_action_network(an_path, {matchup: f"{matchup} home win", home: f"{matchup} home win", away: f"{matchup} away win"})
+        return [s.to_dict() for s in sigs]
+    except Exception:
+        return []
 
 
 def _build_trust_provider():
@@ -123,7 +602,8 @@ def causal_chains(trace, facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: dict[str, Any],
-                 priors: list = None, signals: list = None) -> dict[str, Any]:
+                 priors: list = None, signals: list = None,
+                 engine_meta: dict[str, Any] | None = None) -> dict[str, Any]:
     """The board is emitted on EVERY run, withhold or not.
 
     Conviction = chain coverage (observed facts / (observed + named gaps)); it is
@@ -163,54 +643,96 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
         "mint_action": decision.get("action"),
         "mint_reason": decision.get("reason"),
         "never_terminal_note": "published even when mint withholds or passes; PASS is never the terminal state",
+        "engine_prior_meta": engine_meta or {},
+        "signals_supplied_count": len(signals or []),
+        "ingested_loader_metrics": sorted({str(getattr(s, "metric", "")) for s in (signals or []) if getattr(s, "metric", "")}),
     }
-    # Layer1 + Layer2 fusion: when real market priors and ingested signals are
-    # supplied, the board carries the L4 posterior and its full update math.
+    # Matchup-first Doctrine: engine matchup prior updated by ingested signals,
+    # with market de-vigged line entered LAST as a weight=0.05 (cap 0.08) price-check.
     if priors:
-        from reasoning.bayes import update_all, correlated_update  # local import keeps the host lean
+        from reasoning.bayes import update_all, correlated_update
 
-        # correlated_update: same-mechanism signals compound sub-additively
-        # (the SGP insight inside the L4 update). Fall back to update_all on
-        # any signature drift so the board never dies over a math helper.
         try:
             updates = [correlated_update(p, signals or []) for p in priors]
         except Exception:
             updates = update_all(priors, signals or [])
         board["bayes_updates"] = [u.to_dict() for u in updates]
-        by_hyp: dict[str, dict[str, Any]] = {}
-        for u in updates:
-            by_hyp[u.hypothesis] = {
-                "posterior": u.posterior,
-                "prior": u.prior,
-                "prior_source": u.prior_source,
-                "steps": len(u.steps),
-            }
-        # per-candidate posteriors: ML updates match the MONEYLINE candidate;
-        # a total prior (when present) matches the TOTAL candidate.
         home_u = next((u for u in updates if u.hypothesis.endswith("home win")), None)
         away_u = next((u for u in updates if u.hypothesis.endswith("away win")), None)
         total_u = next((u for u in updates if "total" in u.hypothesis.lower()), None)
+
+        def _attach_update(cand: dict[str, Any], u, prefix: str = "") -> None:
+            mc = u.market_check
+            mkt_p = mc.get("market_devig_prob") if isinstance(mc, dict) else None
+            no_edge = (
+                (len(u.steps) == 0 and u.prior_origin != "engine_matchup")
+                or (mkt_p is not None and abs(u.posterior - mkt_p) < 1e-4)
+            )
+            label = "no signal edge \u2014 market only" if no_edge else u.edge_label
+            if prefix:
+                cand[f"engine_prior_{prefix}"] = u.prior
+                cand[f"pre_market_posterior_{prefix}"] = u.pre_market_posterior
+                cand[f"posterior_{prefix}"] = u.posterior
+                if mkt_p is not None:
+                    cand[f"market_devig_{prefix}"] = mkt_p
+                cand[f"market_price_check_{prefix}"] = mc
+            else:
+                cand["engine_prior"] = u.prior
+                cand["pre_market_posterior"] = u.pre_market_posterior
+                cand["posterior"] = u.posterior
+                if mkt_p is not None:
+                    cand["market_devig_prior"] = mkt_p
+            cand.setdefault("signal_contributions", [])
+            for sc in u.signal_contributions:
+                item = dict(sc)
+                if isinstance(item.get("source"), str):
+                    item["source"] = item["source"].replace("\\", "/")
+                cand["signal_contributions"].append(item)
+            cand["update_steps"] = len(cand["signal_contributions"])
+            cand["market_price_check"] = mc
+            cand["edge_label"] = label
+
         for cand in candidates:
-            m = by_hyp.get(cand["play"])
-            if m:
-                cand["market_prior"] = m["prior"]
-                cand["posterior"] = m["posterior"]
-                cand["update_steps"] = m["steps"]
             if cand["play"] == "MONEYLINE" and (home_u or away_u):
+                labels: list[str] = []
                 if home_u:
-                    cand["posterior_home"] = home_u.posterior
-                    cand["prior_home"] = home_u.prior
+                    _attach_update(cand, home_u, prefix="home")
+                    labels.append(cand["edge_label"])
                 if away_u:
-                    cand["posterior_away"] = away_u.posterior
-                    cand["prior_away"] = away_u.prior
+                    _attach_update(cand, away_u, prefix="away")
+                    labels.append(cand["edge_label"])
+                cand["prior_home"] = home_u.prior if home_u else None
+                cand["prior_away"] = away_u.prior if away_u else None
+                cand["has_directional_claim"] = any(lbl != "no signal edge \u2014 market only" for lbl in labels)
+                cand["edge_label"] = (
+                    "no signal edge \u2014 market only"
+                    if all(lbl == "no signal edge \u2014 market only" for lbl in labels)
+                    else "signal_backed"
+                    if any((u and len(u.steps) > 0) for u in (home_u, away_u))
+                    else "matchup_prior_only"
+                )
                 cand["note"] = (
-                    "market prior (Layer 1) updated by ingested signals (Layer 2); "
-                    "per-side posteriors with steps in bayes_updates"
+                    "engine matchup prior updated by ingested signals; "
+                    "market entered LAST as weight=0.05 (cap 0.08) price-check"
                 )
             elif cand["play"] == "TOTAL" and total_u:
-                cand["market_prior"] = total_u.prior
-                cand["posterior"] = total_u.posterior
-                cand["note"] = "total prior updated by ingested signals"
+                _attach_update(cand, total_u)
+                cand["has_directional_claim"] = len(total_u.steps) > 0
+                cand["note"] = (
+                    "engine total-environment prior updated by ingested signals; "
+                    "market price-check entered LAST (cap 0.08)"
+                )
+            elif cand["play"] == "SPREAD" and (home_u or away_u):
+                spread_u = home_u or away_u
+                _attach_update(cand, spread_u)
+                cand["has_directional_claim"] = len(spread_u.steps) > 0
+                cand["note"] = (
+                    "engine matchup spread proxy derived from L4 moneyline/trench/EPA posterior; "
+                    "market price-check entered LAST (cap 0.08)"
+                )
+            else:
+                cand["signal_contributions"] = []
+                cand["edge_label"] = "no signal edge \u2014 market only"
     return board
 
 
@@ -296,8 +818,10 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
     gaps: list[str] = []
 
     for team in (home, away):
+        nv_team = _nflverse_abbr(team)
         try:
-            facet = epa_facets(team, season, before_week=week)
+            facet = epa_facets(nv_team, season, before_week=week)
+            facet["display_team"] = team
             facts.append({"signal": f"{team}.epa_facets", "value": facet, "fired": facet["plays"] > 0,
                           "source": facet["source"], "license": facet["license"]})
         except FileNotFoundError as e:
@@ -305,8 +829,9 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
 
     ol = NflverseOLProvider()
     for team in (home, away):
+        nv_team = _nflverse_abbr(team)
         try:
-            state = ol.get_ol_state(team, week, season)
+            state = ol.get_ol_state(nv_team, week, season)
             facts.append({
                 "signal": f"{team}.ol",
                 "value": {
@@ -327,16 +852,34 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
     gaps.append("tau: no live win probability; refused a 0.5 stand-in")
 
     if weather is None:
-        gaps.append("weather: not fetched for this run")
+        gaps.append("weather: not explicitly supplied; checking stadium weather pilot artifact")
     else:
         facts.append({"signal": "weather", "value": weather, "fired": weather.get("available", False),
                       "source": weather.get("source", "unknown"), "license": weather.get("license", "unknown")})
 
-    # Layer 1 auto-attach: when the caller did not bring priors, try the ESPN
-    # inline odds. Failure is a named gap in `gaps`, not a crash.
+    # Market price-check: attached LAST for edge comparison (weight 0.05, cap 0.08),
+    # NEVER as the reasoning engine's unchallenged prior.
     if market_priors is None:
         market_priors, prior_gaps = _auto_market_priors(home, away, season, week)
         gaps.extend(prior_gaps)
+
+    local_signals = _build_local_game_signals(home, away, season, week, facts, weather=weather)
+    combined_signals: list = []
+    seen_sig_keys: set[tuple[str, str, str, str]] = set()
+    for s in list(ingested_signals or []) + local_signals:
+        key = (str(s.domain), str(s.metric), str(s.hypothesis), str(s.subject))
+        if key not in seen_sig_keys:
+            seen_sig_keys.add(key)
+            combined_signals.append(s)
+
+    engine_priors, engine_meta = compute_engine_matchup_priors(
+        home, away, facts, market_priors=market_priors
+    )
+    try:
+        from reasoning.absent_signals import compute_all_absent_signals
+        absent_bundle = compute_all_absent_signals(home, away, season=season, week=week)
+    except Exception:
+        absent_bundle = {}
 
     reg = ProviderRegistry(qb=SituationalQBProvider(), coaching=coaching,
                            trust=_build_trust_provider(), ol=ol)
@@ -345,6 +888,18 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
     checklist = _checklist(trace)
     decision = mint_after_mind(label, checklist, asked=True)
     withheld = decision["action"] == "withhold"
+    rb = ranked_board(
+        trace, facts, gaps, decision,
+        priors=engine_priors, signals=combined_signals, engine_meta=engine_meta,
+    )
+    rb["absent_signals"] = absent_bundle
+    # Wave 7 Step 9: surface raw pre-calibration Bayes probability instead of None when available
+    ml_cand = next((c for c in rb.get("candidates", []) if c.get("play") == "MONEYLINE"), None)
+    raw_pre_cal_p = None
+    if ml_cand and ml_cand.get("pre_market_posterior_home") is not None:
+        raw_pre_cal_p = ml_cand["pre_market_posterior_home"]
+    elif rb.get("bayes_updates"):
+        raw_pre_cal_p = rb["bayes_updates"][0].get("pre_market_posterior")
     return {
         "game_id": f"{away}-{home}-{season}-w{week}",
         "bet_type": "CARD",
@@ -357,11 +912,12 @@ def reason_game(home: str = "CLE", away: str = "PIT", week: int = 4, season: int
         "mint": decision["action"],
         "pick": None,
         "confidence": None,
-        "probability_before_calibration": None,
+        "probability_before_calibration": raw_pre_cal_p,
         "probability_after_calibration": None,
+        "calibration_status": "UNCALIBRATED_RAW_POSTERIOR" if raw_pre_cal_p is not None else "UNAVAILABLE",
         "causal_chain": causal_chains(trace, facts),
-        "ranked_board": ranked_board(trace, facts, gaps, decision,
-                                     priors=market_priors, signals=ingested_signals),
+        "ranked_board": rb,
+        "post_market_book_signals": _post_market_action_network_signals(home, away),
         "note": (
             f"Withheld. {decision['reason']}. The ranked board below is still emitted; a withhold is not a terminal silence."
             if withheld

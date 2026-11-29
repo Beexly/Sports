@@ -1,0 +1,294 @@
+{
+  "generated_utc": "2026-11-29T05:54:48.205888+00:00",
+  "step1_recovery_manifest": {
+    "schema": "gse_recovered_texts_manifest_v1",
+    "generated_utc": "2026-11-29T05:54:48.022638+00:00",
+    "local_book_read_extractions_count": 27,
+    "local_book_read_extractions": [
+      "alam-crossing-causal-framing-EXTRACTION.md",
+      "baumer-big-ideas-sports-analytics-EXTRACTION.md",
+      "bayesian-ai-korb-nicholson-EXTRACTION.md",
+      "cambridge-causal-2026-EXTRACTION.md",
+      "causalml-book-EXTRACTION.md",
+      "clipp-EXTRACTION.md",
+      "csiszar-shields-EXTRACTION.md",
+      "data-streams-EXTRACTION.md",
+      "dijkhuis-blaauw-tmle-sports-EXTRACTION.md",
+      "fujii-machine-learning-sports-EXTRACTION.md",
+      "galton-natural-inheritance-EXTRACTION.md",
+      "grinstead-snell-EXTRACTION.md",
+      "hernanrobins-whatif-EXTRACTION.md",
+      "jenkins-defensive-impact-causal-EXTRACTION.md",
+      "liu-football-complexity-EXTRACTION.md",
+      "mixtape-EXTRACTION.md",
+      "montgomery-aspe-EXTRACTION.md",
+      "narita-propensity-score-tutorial-EXTRACTION.md",
+      "pearl-causal-primer-EXTRACTION.md",
+      "pearl-causality-2e-preview-EXTRACTION.md",
+      "raymond-fourth-downs-EXTRACTION.md",
+      "signal-and-the-noise-EXTRACTION.md",
+      "swartz-throwins-EXTRACTION.md",
+      "wager-causal-inference-EXTRACTION.md",
+      "weimer-nba-momentum-EXTRACTION.md",
+      "xie-ordinal-injury-causal-EXTRACTION.md",
+      "yam-lopez-fourth-down-EXTRACTION.md"
+    ],
+    "tolman_mentions_in_local_corpus": 20,
+    "camp_1911_mentions_in_local_corpus": 17,
+    "vm_full_library_path": "\\home\\hatch\\workspace\\full-library-2026-11-12\\text",
+    "vm_full_library_accessible_on_windows_host": false,
+    "genuine_blocker": "/home/hatch/workspace/full-library-2026-11-12/text is on Motif Linux VM, not present on Windows host; Camp 1911 PDF OCR + Tolman full-text re-extraction blocked locally until VM sync."
+  },
+  "step2_frozen_ece_protocol": {
+    "method": "adaptive_equal_mass",
+    "n_bins": 10,
+    "min_slice_n": 40,
+    "max_ece_threshold": 0.04,
+    "frozen_date": "2026-11-28",
+    "provenance": "DEEP-DIG-WAVE6-RECOVERY-CALIBRATION Step 2 / intelligence/trust/calibration.py"
+  },
+  "step3_esl_planted_leak_self_test": {
+    "leaky_pre_split_accuracy": 0.7167,
+    "fold_wrapped_accuracy": 0.5167,
+    "optimism_bias_exposed": 0.2,
+    "self_test_passed": true
+  },
+  "step4_nfl_slope_intercept": {
+    "n": 5065,
+    "intercept_a": -0.0529,
+    "slope_b": 1.0371,
+    "se_a": 0.0321,
+    "se_b": 0.0407,
+    "z_intercept_0": -1.646,
+    "z_slope_1": 0.911,
+    "well_calibrated": true
+  },
+  "step5_diebold_pit": {
+    "raw": {
+      "n": 5065,
+      "histogram_10bins": [
+        509,
+        409,
+        562,
+        550,
+        497,
+        599,
+        518,
+        512,
+        382,
+        527
+      ],
+      "expected_per_bin": 506.5,
+      "uniformity_chi2_df9": 77.4225,
+      "uniform_passes_95": false,
+      "pit_correlogram": {
+        "lag_1": -0.0125,
+        "lag_2": 0.016,
+        "lag_3": 0.003,
+        "lag_4": -0.0154
+      },
+      "christoffersen_cc": {
+        "n": 5065,
+        "nominal_alpha": 0.1,
+        "empirical_exceedance_rate": 0.1038,
+        "lr_uc": 0.8248,
+        "lr_ind": 0.0421,
+        "lr_cc": 0.867,
+        "passes_cc_95": true
+      }
+    },
+    "reweighted_oos": {
+      "n": 2533,
+      "histogram_10bins": [
+        204,
+        228,
+        242,
+        273,
+        248,
+        351,
+        257,
+        270,
+        231,
+        229
+      ],
+      "expected_per_bin": 253.3,
+      "uniformity_chi2_df9": 57.4027,
+      "uniform_passes_95": false,
+      "pit_correlogram": {
+        "lag_1": -0.0002,
+        "lag_2": 0.0288,
+        "lag_3": -0.0122,
+        "lag_4": -0.0058
+      },
+      "christoffersen_cc": {
+        "n": 2533,
+        "nominal_alpha": 0.1,
+        "empirical_exceedance_rate": 0.0778,
+        "lr_uc": 14.939,
+        "lr_ind": 0.5234,
+        "lr_cc": 15.4624,
+        "passes_cc_95": false
+      }
+    }
+  },
+  "step6_murphy_decomposition": {
+    "nfl_devig_n5065": {
+      "n": 5065,
+      "brier": 0.211054,
+      "reliability": 0.000455,
+      "resolution": 0.035235,
+      "uncertainty": 0.247041,
+      "bin_residual": -0.001208,
+      "identity_holds": true
+    },
+    "cohort_e_raw_brier": 0.223,
+    "cohort_e_calibrated_brier": 0.2117,
+    "cohort_e_murphy_raw": {
+      "n": 2750,
+      "brier": 0.222985,
+      "reliability": 0.006294,
+      "resolution": 0.033604,
+      "uncertainty": 0.249911,
+      "bin_residual": 0.000384,
+      "identity_holds": true
+    },
+    "cohort_e_murphy_calibrated": {
+      "n": 2750,
+      "brier": 0.211726,
+      "reliability": 0.00024,
+      "resolution": 0.036658,
+      "uncertainty": 0.249911,
+      "bin_residual": -0.001766,
+      "identity_holds": true
+    }
+  },
+  "step7_barocas_slices": {
+    "slices": {
+      "div_home_dog": {
+        "n": 700,
+        "raw_ece": 0.052782,
+        "slope_b": 1.1368,
+        "intercept_a": -0.0254,
+        "flagged": true,
+        "post_slice_platt_ece": 0.051661,
+        "platt_params": {
+          "a": -0.0282,
+          "b": 1.1316
+        }
+      },
+      "div_home_fav": {
+        "n": 1147,
+        "raw_ece": 0.054726,
+        "slope_b": 1.2899,
+        "intercept_a": -0.3206,
+        "flagged": true,
+        "post_slice_platt_ece": 0.049693,
+        "platt_params": {
+          "a": -0.3122,
+          "b": 1.28
+        }
+      },
+      "nondiv_home_dog": {
+        "n": 1133,
+        "raw_ece": 0.024665,
+        "slope_b": 0.8386,
+        "intercept_a": -0.0876,
+        "flagged": false,
+        "post_slice_platt_ece": 0.024065,
+        "platt_params": {
+          "a": -0.0845,
+          "b": 0.8436
+        }
+      },
+      "nondiv_home_fav": {
+        "n": 2085,
+        "raw_ece": 0.027835,
+        "slope_b": 1.1528,
+        "intercept_a": -0.1193,
+        "flagged": false,
+        "post_slice_platt_ece": 0.026826,
+        "platt_params": {
+          "a": -0.1172,
+          "b": 1.1502
+        }
+      }
+    },
+    "flagged_slices_count": 2
+  },
+  "step8_walk_forward_splits_count": 17,
+  "step8_latest_split": {
+    "train_seasons": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "test_season": 2025,
+    "purge_weeks": 1,
+    "embargo_weeks": 1
+  },
+  "step9_pbo_and_dsr": {
+    "cscv_pbo": {
+      "n_combinations": 70,
+      "n_configs": 8,
+      "pbo": 0.2857,
+      "median_logit_rank": 0.6931,
+      "passes_pbo_lt_0_50": true
+    },
+    "deflated_sharpe": {
+      "observed_sr": 0.0213,
+      "expected_max_sr_null": 0.0243,
+      "n_trials": 8,
+      "n_obs": 5065,
+      "dsr": 0.4162,
+      "passes_dsr_95": false
+    }
+  },
+  "step10_recalibration_monitor": {
+    "n_obs": 5065,
+    "ece": 0.017024,
+    "murphy": {
+      "n": 5065,
+      "brier": 0.211054,
+      "reliability": 0.000455,
+      "resolution": 0.035235,
+      "uncertainty": 0.247041,
+      "bin_residual": -0.001208,
+      "identity_holds": true
+    },
+    "slope_intercept": {
+      "n": 5065,
+      "intercept_a": -0.0529,
+      "slope_b": 1.0371,
+      "se_a": 0.0321,
+      "se_b": 0.0407,
+      "z_intercept_0": -1.646,
+      "z_slope_1": 0.911,
+      "well_calibrated": true
+    },
+    "recalibration_triggered": false,
+    "triggers": [],
+    "policy": {
+      "min_settled_since_fit": 100,
+      "max_rolling_ece": 0.04,
+      "min_slope_b": 0.8,
+      "max_slope_b": 1.25,
+      "max_rolling_reliability": 0.008
+    }
+  }
+}

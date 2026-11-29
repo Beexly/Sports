@@ -1,0 +1,348 @@
+{
+  "generated_utc": "2026-11-29T05:58:46.123498+00:00",
+  "dfs_steps_1_to_5_11_16": {
+    "generated_utc": "2026-11-29T05:58:45.946994+00:00",
+    "step1_sequential_ip_ems": {
+      "lineups_built": 5,
+      "max_overlap_cap": 4,
+      "observed_max_pairwise_overlap": 4,
+      "qb_stack_and_bringback_enforced": true,
+      "ems_summary": {
+        "k_lineups": 5,
+        "ems": 202.49,
+        "p95_portfolio_max": 237.96,
+        "mean_lineup_ev": 184.67
+      },
+      "lineup_salaries": [
+        50000.0,
+        50000.0,
+        50000.0,
+        50000.0,
+        50000.0
+      ],
+      "lineup_projections": [
+        188.08,
+        186.55,
+        182.12,
+        179.86,
+        180.92
+      ]
+    },
+    "step2_claims_verification": {
+      "gpp_architecture_td_vmr_claim": 1.87,
+      "empirical_2026_pbp_td_vmr": 0.7898,
+      "empirical_td_mean": 2.4813,
+      "empirical_td_var": 1.9597,
+      "td_vmr_verdict": "KILLED_OVERDISPERSED_CLAIM (actual 2026 team TDs are under-dispersed VMR=0.7898, not 1.87)",
+      "gpp_architecture_hermes_scale_claim": 45.42,
+      "gpp_architecture_hermes_verdict": "UNVERIFIED_HEURISTIC (no citation in corpus masters)",
+      "ems_2407_13438_enabled_false_confirmed": true,
+      "ems_2407_13438_verdict": "HELD_UNWIRED (NOT EVALUATED on >=10 historical slates per module header)"
+    },
+    "step3_cmain7_ownership_and_dup": {
+      "n_rows": 6,
+      "source": "docs/dfs/research/2026-10-01/full-tables/cmain7-tnf-ownership-proj-vs-actual.csv",
+      "ownership_mae_pp": 8.42,
+      "ownership_rmse_pp": 9.43,
+      "mean_bias_actual_minus_proj": 1.75,
+      "recalibration_slope": 1.1505,
+      "recalibration_intercept": -3.8202,
+      "salary_left_duplication_curve": {
+        "$0_left": 1.0,
+        "$200_left": 0.6412,
+        "$500_left": 0.3292,
+        "$1000_left": 0.1084
+      }
+    },
+    "step4_weekly_scoreboard": {
+      "status": "UNSETTLED_PRE_KICK",
+      "lineups_submitted": 5,
+      "mean_projected_fpts": 183.51,
+      "cash_rate": null,
+      "top1pct_rate": null,
+      "realized_roi": null
+    },
+    "step5_contest_selection": {
+      "field_size": 15000,
+      "rake": 0.15,
+      "entry_fee": 20.0,
+      "paid_pct": 0.2,
+      "expected_roi": 0.0381,
+      "expected_dollar_ev": 0.76,
+      "recommend_enter": true
+    },
+    "step11_estimator_bakeoff": {
+      "n_players": 119,
+      "mean_raw_proj": 14.22,
+      "mean_salary_shrunk_proj": 13.78,
+      "mean_p90_ceiling": 20.61,
+      "std_raw_vs_shrunk_rmse": 1.39,
+      "winner_cash": "salary_shrunk_70_30 (lower variance outlier exposure)",
+      "winner_gpp": "p90_ceiling_stacked (captures right-tail correlation leverage)"
+    },
+    "step16_dfs_doctrines": {
+      "margin_gate_pass": true,
+      "feed_error_budget_pass": true,
+      "late_swap_window_active": true,
+      "fractional_kelly_cap": 0.05,
+      "recommended_bankroll_pct": 0.0079
+    }
+  },
+  "step6_forecast_eval_dm_payoff": {
+    "n": 2533,
+    "brier_model": 0.209552,
+    "brier_market_naive": 0.209505,
+    "logloss_model": 0.60659,
+    "logloss_market_naive": 0.606423,
+    "ece_model": 0.018648,
+    "dm_vs_market": {
+      "n": 2533,
+      "mean_loss_diff": 4.6e-05,
+      "dm_stat": 0.2241,
+      "p_value": 0.822718,
+      "significant_p05": false
+    },
+    "n_bets_at_edge_thresh": 7,
+    "flat_110_roi": -0.7273
+  },
+  "step7_bates_granger_weights": [
+    0.5381,
+    0.4619
+  ],
+  "step8_judgmental_ledger": {
+    "latest_entry": {
+      "game_id": "2025_10_KC_BUF",
+      "surface": "MONEYLINE",
+      "model_prob": 0.5861,
+      "adjusted_prob": 0.6011,
+      "delta": 0.015,
+      "reason": "Audit fixture: logged post-injury judgmental check",
+      "outcome": 1.0,
+      "brier_improvement_over_model": 0.01217
+    },
+    "summary": {
+      "count": 1,
+      "settled": 1,
+      "net_brier_improvement": 0.01217
+    }
+  },
+  "step9_christoffersen_pit_coverage": {
+    "n": 2533,
+    "histogram_10bins": [
+      224,
+      208,
+      280,
+      283,
+      264,
+      325,
+      260,
+      266,
+      182,
+      241
+    ],
+    "expected_per_bin": 253.3,
+    "uniformity_chi2_df9": 60.0162,
+    "uniform_passes_95": false,
+    "pit_correlogram": {
+      "lag_1": 0.0001,
+      "lag_2": 0.0281,
+      "lag_3": -0.0132,
+      "lag_4": -0.0067
+    },
+    "christoffersen_cc": {
+      "n": 2533,
+      "nominal_alpha": 0.1,
+      "empirical_exceedance_rate": 0.0932,
+      "lr_uc": 1.3404,
+      "lr_ind": 0.0,
+      "lr_cc": 1.3404,
+      "passes_cc_95": true
+    }
+  },
+  "step10_rolling_origin_naive": {
+    "n_folds": 17,
+    "has_naive_benchmark_column": true,
+    "folds": [
+      {
+        "test_season": 2009,
+        "n": 242,
+        "brier_model": 0.1961,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.1961
+      },
+      {
+        "test_season": 2010,
+        "n": 256,
+        "brier_model": 0.21922,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.21922
+      },
+      {
+        "test_season": 2011,
+        "n": 256,
+        "brier_model": 0.202182,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.202182
+      },
+      {
+        "test_season": 2012,
+        "n": 256,
+        "brier_model": 0.209856,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.209856
+      },
+      {
+        "test_season": 2013,
+        "n": 256,
+        "brier_model": 0.203808,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.203808
+      },
+      {
+        "test_season": 2014,
+        "n": 256,
+        "brier_model": 0.209568,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.209568
+      },
+      {
+        "test_season": 2015,
+        "n": 256,
+        "brier_model": 0.230236,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.230236
+      },
+      {
+        "test_season": 2016,
+        "n": 256,
+        "brier_model": 0.221064,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.221068
+      },
+      {
+        "test_season": 2017,
+        "n": 255,
+        "brier_model": 0.200506,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.199978
+      },
+      {
+        "test_season": 2018,
+        "n": 256,
+        "brier_model": 0.210781,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.21098
+      },
+      {
+        "test_season": 2019,
+        "n": 256,
+        "brier_model": 0.212494,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.212846
+      },
+      {
+        "test_season": 2020,
+        "n": 256,
+        "brier_model": 0.203284,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.20278
+      },
+      {
+        "test_season": 2021,
+        "n": 272,
+        "brier_model": 0.218192,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.218208
+      },
+      {
+        "test_season": 2022,
+        "n": 271,
+        "brier_model": 0.210369,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.210327
+      },
+      {
+        "test_season": 2023,
+        "n": 272,
+        "brier_model": 0.217883,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.21871
+      },
+      {
+        "test_season": 2024,
+        "n": 272,
+        "brier_model": 0.201168,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.200162
+      },
+      {
+        "test_season": 2025,
+        "n": 272,
+        "brier_model": 0.211379,
+        "brier_naive_0_5": 0.25,
+        "brier_market": 0.2116
+      }
+    ]
+  },
+  "step12_ingestion_guard": {
+    "idempotent_upsert": {
+      "total": 1,
+      "inserted": 1,
+      "deduped": 0,
+      "path": "C:\\Users\\Garrett\\Sports-worktrees\\motif-sweep-ingestion\\data\\ops\\wave7_idempotency_probe.jsonl"
+    },
+    "broder_jaccard": 0.963,
+    "reddi_check": {
+      "checked": 1,
+      "valid": true,
+      "error_count": 0,
+      "errors": []
+    }
+  },
+  "step13_pg_indexes_ddl_verified": true,
+  "step14_ops_reliability": {
+    "pcrk": {
+      "n": 6,
+      "mean": 0.2133,
+      "sigma": 0.004,
+      "pcrk": 3.0684,
+      "capable_ge_1_33": true
+    },
+    "pid_budget": {
+      "error": -0.01,
+      "integral_err": -0.01,
+      "throttle_pressure": 0.0,
+      "slo_breached": false
+    },
+    "astrom_note": "Astrom textbook not on host; discrete PID controller implemented"
+  },
+  "step15_process_conformance": {
+    "conformance": {
+      "expected_steps": [
+        "ingest",
+        "context_packet",
+        "reasoning",
+        "simulation",
+        "slate_board",
+        "grading"
+      ],
+      "observed_steps": [
+        "ingest",
+        "context_packet",
+        "reasoning",
+        "simulation",
+        "slate_board",
+        "grading"
+      ],
+      "missing_steps": [],
+      "order_preserved": true,
+      "token_replay_fitness": 1.0,
+      "conformant": true
+    },
+    "stall": {
+      "elapsed_minutes": 0.0,
+      "max_stall_minutes": 90.0,
+      "stalled": false
+    }
+  }
+}

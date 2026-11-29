@@ -1,0 +1,88 @@
+{
+  "generated_utc": "2026-11-29T05:58:45.946994+00:00",
+  "step1_sequential_ip_ems": {
+    "lineups_built": 5,
+    "max_overlap_cap": 4,
+    "observed_max_pairwise_overlap": 4,
+    "qb_stack_and_bringback_enforced": true,
+    "ems_summary": {
+      "k_lineups": 5,
+      "ems": 202.49,
+      "p95_portfolio_max": 237.96,
+      "mean_lineup_ev": 184.67
+    },
+    "lineup_salaries": [
+      50000.0,
+      50000.0,
+      50000.0,
+      50000.0,
+      50000.0
+    ],
+    "lineup_projections": [
+      188.08,
+      186.55,
+      182.12,
+      179.86,
+      180.92
+    ]
+  },
+  "step2_claims_verification": {
+    "gpp_architecture_td_vmr_claim": 1.87,
+    "empirical_2026_pbp_td_vmr": 0.7898,
+    "empirical_td_mean": 2.4813,
+    "empirical_td_var": 1.9597,
+    "td_vmr_verdict": "KILLED_OVERDISPERSED_CLAIM (actual 2026 team TDs are under-dispersed VMR=0.7898, not 1.87)",
+    "gpp_architecture_hermes_scale_claim": 45.42,
+    "gpp_architecture_hermes_verdict": "UNVERIFIED_HEURISTIC (no citation in corpus masters)",
+    "ems_2407_13438_enabled_false_confirmed": true,
+    "ems_2407_13438_verdict": "HELD_UNWIRED (NOT EVALUATED on >=10 historical slates per module header)"
+  },
+  "step3_cmain7_ownership_and_dup": {
+    "n_rows": 6,
+    "source": "docs/dfs/research/2026-10-01/full-tables/cmain7-tnf-ownership-proj-vs-actual.csv",
+    "ownership_mae_pp": 8.42,
+    "ownership_rmse_pp": 9.43,
+    "mean_bias_actual_minus_proj": 1.75,
+    "recalibration_slope": 1.1505,
+    "recalibration_intercept": -3.8202,
+    "salary_left_duplication_curve": {
+      "$0_left": 1.0,
+      "$200_left": 0.6412,
+      "$500_left": 0.3292,
+      "$1000_left": 0.1084
+    }
+  },
+  "step4_weekly_scoreboard": {
+    "status": "UNSETTLED_PRE_KICK",
+    "lineups_submitted": 5,
+    "mean_projected_fpts": 183.51,
+    "cash_rate": null,
+    "top1pct_rate": null,
+    "realized_roi": null
+  },
+  "step5_contest_selection": {
+    "field_size": 15000,
+    "rake": 0.15,
+    "entry_fee": 20.0,
+    "paid_pct": 0.2,
+    "expected_roi": 0.0381,
+    "expected_dollar_ev": 0.76,
+    "recommend_enter": true
+  },
+  "step11_estimator_bakeoff": {
+    "n_players": 119,
+    "mean_raw_proj": 14.22,
+    "mean_salary_shrunk_proj": 13.78,
+    "mean_p90_ceiling": 20.61,
+    "std_raw_vs_shrunk_rmse": 1.39,
+    "winner_cash": "salary_shrunk_70_30 (lower variance outlier exposure)",
+    "winner_gpp": "p90_ceiling_stacked (captures right-tail correlation leverage)"
+  },
+  "step16_dfs_doctrines": {
+    "margin_gate_pass": true,
+    "feed_error_budget_pass": true,
+    "late_swap_window_active": true,
+    "fractional_kelly_cap": 0.05,
+    "recommended_bankroll_pct": 0.0079
+  }
+}

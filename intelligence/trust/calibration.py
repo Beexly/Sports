@@ -181,14 +181,26 @@ def calibration_chain(s_raw, y, group):
 def cohort_e_baseline(seed=SEED):
     """Cohort-E honest baseline reproduced on the synthetic cohort.
 
-    Runs the full SYS-21 production chain and returns {"brier", "adaptive_ece"}.
-    Gate: brier ~= 0.2106 (+-0.005), adaptive_ece ~= 0.0126 (+-0.005).
+    Runs the full SYS-21 production chain and returns {"brier", "adaptive_ece"}
+    plus Murphy finite-bin decomposition (bin_residual check) & slope/intercept.
     """
+    from intelligence.calibration.wave6_calibration_suite import (
+        FROZEN_ECE_PROTOCOL,
+        calibration_intercept_slope,
+        murphy_brier_decomposition,
+    )
     s_raw, y, group = _synthetic_cohort(seed)
     out = calibration_chain(s_raw, y, group)
+    murphy_raw = murphy_brier_decomposition(s_raw, y, n_bins=N_ECE_BINS)
+    murphy_cal = murphy_brier_decomposition(out["p_final"], y, n_bins=N_ECE_BINS)
     return {
+        "raw_brier": float(np.mean((s_raw - y) ** 2)),
         "brier": out["brier"],
         "adaptive_ece": out["adaptive_ece"],
+        "ece_protocol": FROZEN_ECE_PROTOCOL,
+        "murphy_raw": murphy_raw,
+        "murphy_calibrated": murphy_cal,
+        "slope_intercept_calibrated": calibration_intercept_slope(out["p_final"], y),
         "n": N_COHORT,
         "n_groups": N_GROUPS,
         "temperature": out["temperature"],

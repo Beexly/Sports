@@ -1,0 +1,102 @@
+{
+  "generated_utc": "2026-11-29T05:49:00.766507+00:00",
+  "sample_game_bundle": {
+    "special_teams_home": {
+      "status": "measured_pbp_2026",
+      "st_plays_n": 81,
+      "st_epa_per_play": 0.0876,
+      "drive_start_ep": 1.4645,
+      "drive_start_ep_over_league": 0.0634,
+      "drive_start_yardline_100": 68.75,
+      "fair_catch_ep_delta_severini_backbone": -0.7194,
+      "provenance": "Severini 3rd ed. S.3.5 pp.101-102 + arXiv:2311.03490 + play_by_play_2026.parquet"
+    },
+    "special_teams_away": {
+      "status": "measured_pbp_2026",
+      "st_plays_n": 79,
+      "st_epa_per_play": 0.2849,
+      "drive_start_ep": 1.6289,
+      "drive_start_ep_over_league": 0.2278,
+      "drive_start_yardline_100": 67.13,
+      "fair_catch_ep_delta_severini_backbone": -0.4046,
+      "provenance": "Severini 3rd ed. S.3.5 pp.101-102 + arXiv:2311.03490 + play_by_play_2026.parquet"
+    },
+    "travel_distance": {
+      "travel_miles": 1372.9,
+      "timezone_delta_hours": -2.0,
+      "direction": "westward",
+      "status": "computed_haversine"
+    },
+    "rivalry_lookahead_momentum": {
+      "is_divisional_rivalry": false,
+      "home_sandwich_flag": false,
+      "away_sandwich_flag": false,
+      "home_streak": 3,
+      "away_streak": -2,
+      "home_margin_gamma_form": 0.7054,
+      "away_margin_gamma_form": 0.125,
+      "season_window_used": 2025,
+      "provenance": "arXiv:2606.24171 margin-scaled form Gamma + Miller-Sanjurjo (2018); rivalry/sandwich marked unsourced (PROVENANCE.md)"
+    },
+    "aging_home": {
+      "status": "computed_nflverse_players",
+      "team": "DEN",
+      "peak_ages_reference": {
+        "RB": 24.53,
+        "WR": 25.33,
+        "QB": 26.67
+      },
+      "rb_mean_age": 26.97,
+      "wr_mean_age": 27.04,
+      "qb_mean_age": 28.19,
+      "rb_delta_from_barlow_peak": 2.44,
+      "wr_delta_from_barlow_peak": 1.71,
+      "qb_delta_from_barlow_peak": 1.52,
+      "caveat": "Barlow 2013-2025 spline derivative zeros carry 94% pointwise intervals (non-causal)"
+    },
+    "aging_away": {
+      "status": "computed_nflverse_players",
+      "team": "BUF",
+      "peak_ages_reference": {
+        "RB": 24.53,
+        "WR": 25.33,
+        "QB": 26.67
+      },
+      "rb_mean_age": 27.58,
+      "wr_mean_age": 27.42,
+      "qb_mean_age": 30.41,
+      "rb_delta_from_barlow_peak": 3.05,
+      "wr_delta_from_barlow_peak": 2.09,
+      "qb_delta_from_barlow_peak": 3.74,
+      "caveat": "Barlow 2013-2025 spline derivative zeros carry 94% pointwise intervals (non-causal)"
+    },
+    "crowd_and_biometric_honesty": {
+      "crowd_proxy": {
+        "attendance": null,
+        "capacity": 76125,
+        "fill_ratio": null,
+        "status": "crowd_attendance: missing at build time"
+      },
+      "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
+      "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
+    }
+  },
+  "walk_forward_tests": {
+    "form_gamma_diff_vs_ats": {
+      "train_1999_2021": {
+        "n": 5880,
+        "beta": 0.18246,
+        "se": 0.136383,
+        "t_stat": 1.338,
+        "significant_p05": false
+      },
+      "oos_2022_2025": {
+        "n": 1087,
+        "beta": 0.241126,
+        "se": 0.298892,
+        "t_stat": 0.807,
+        "significant_p05": false
+      }
+    }
+  }
+}

@@ -23,13 +23,21 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 INTELLIGENCE = HERE.parent
-sys.path.insert(0, str(INTELLIGENCE))
-sys.path.insert(0, str(INTELLIGENCE / "qb-behavior" / "src"))
+REPO_ROOT = INTELLIGENCE.parent
+for _p in (str(INTELLIGENCE), str(INTELLIGENCE / "qb-behavior" / "src")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
 
 from reasoning import market_priors as mp  # noqa: E402
-from reasoning.bayes import update  # noqa: E402
-from reasoning.signals import MarketPrior  # noqa: E402
-from reasoning_engine.run_game import reason_game  # noqa: E402
+from reasoning.bayes import (  # noqa: E402
+    MARKET_CHECK_WEIGHT_CAP,
+    MARKET_CHECK_WEIGHT_DEFAULT,
+    update,
+)
+from reasoning.signals import MarketPrior, signals_from_weather  # noqa: E402
+from reasoning_engine.run_game import TEAM_TO_VENUE, reason_game  # noqa: E402
 
 try:
     from reasoning.analyst import emit_card  # the analyst layer (Move 1)
@@ -157,14 +165,26 @@ def priors_for_game(odds: dict | None, away: str, home: str) -> tuple[list[Marke
     )
 
 
+def signals_for_game(away: str, home: str, week: int, season: int) -> list:
+    """Gather real slate-level ingested signals for this matchup."""
+    sigs: list = []
+    venue = TEAM_TO_VENUE.get((home or "").upper())
+    total_hyp = f"{away}@{home} total over"
+    weather_pilot = REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-18" / "weather-pilot" / "weather-stadium-pilot.json"
+    if weather_pilot.exists() and venue:
+        try:
+            sigs.extend(signals_from_weather(weather_pilot, {venue: total_hyp}))
+        except Exception:
+            pass
+    return sigs
+
+
 def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = None,
               season: int | None = None) -> dict:
     games, slate_week, slate_season, byes = slate_games(sport, query)
     # reason_game() defaults to week=4; stamp the slate's real week so the Layer 2
-    # facets (epa_facets before_week, ol_state) line up with the Layer 1 odds.
+    # facets (epa_facets before_week, ol_state) line up with the odds.
     wk = int(week) if week else slate_week
-    # "?dates=" payloads carry no `season` key, so fall back explicitly and say so
-    # on the board rather than silently reasoning a season 0.
     gaps: list[str] = []
     if season:
         sn = int(season)
@@ -176,23 +196,32 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
     now = datetime.now(timezone.utc).isoformat()
     out_games = []
     cards = 0
+    games_with_signals = 0
+    games_with_engine_priors = 0
+    market_only_candidates = 0
     for g in games:
         priors, pgaps = priors_for_game(g["odds"], g["away"], g["home"])
-        doc = reason_game(home=g["home"] or "?", away=g["away"] or "?", week=wk, season=sn,
-                          market_priors=priors or None)
-        # The per-game doc comes from reason_game() and carries only game_id, so a
-        # consumer reading the board could not name the teams without parsing the id.
-        # Stamp the slate's own away/home back onto the record - the board is the
-        # product surface and it should be self-describing.
+        game_signals = signals_for_game(g["away"] or "?", g["home"] or "?", wk, sn)
+        doc = reason_game(
+            home=g["home"] or "?",
+            away=g["away"] or "?",
+            week=wk,
+            season=sn,
+            market_priors=priors or None,
+            ingested_signals=game_signals or None,
+        )
+        rb = doc.get("ranked_board") or {}
+        if any(len(u.get("steps") or []) > 0 for u in (rb.get("bayes_updates") or [])):
+            games_with_signals += 1
+        if (rb.get("engine_prior_meta") or {}).get("origin") == "engine_matchup":
+            games_with_engine_priors += 1
+        for c in (rb.get("candidates") or []):
+            if c.get("edge_label") == "no signal edge \u2014 market only":
+                market_only_candidates += 1
         doc["away"] = g["away"] or "?"
         doc["home"] = g["home"] or "?"
         doc["matchup"] = f"{g['away'] or '?'}@{g['home'] or '?'}"
         doc["gaps"].extend(pgaps)
-        # Move 1: every game gets an analyst card alongside the ranked board.
-        # emit_card's --week contract is a LineStar periodId (412 = week 6),
-        # NOT the NFL week number. Passing the raw week (wk) makes the
-        # fixture guard look up "period 6" in a registry keyed 407..412,
-        # refuse every real game, and stamp all 14 cards REFUSED. Map first.
         if emit_card is not None and g["home"] and g["away"] and g["home"] != "?" and g["away"] != "?":
             try:
                 period_id = _nfl_week_to_period(wk)
@@ -206,6 +235,20 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
             except Exception as exc:
                 doc["gaps"].append(f"analyst card: failed ({type(exc).__name__}: {exc})")
         out_games.append(doc)
+    cal_proto = None
+    cal_diag = None
+    try:
+        from intelligence.calibration.wave6_calibration_suite import FROZEN_ECE_PROTOCOL
+        cal_proto = FROZEN_ECE_PROTOCOL
+        cal_audit = REPO_ROOT / "data" / "calibration" / "wave6_calibration_audit_2026_11_28.json"
+        if cal_audit.exists():
+            aud = json.loads(cal_audit.read_text(encoding="utf-8"))
+            cal_diag = {
+                "nfl_slope_intercept": aud.get("step4_nfl_slope_intercept"),
+                "murphy_nfl": (aud.get("step6_murphy_decomposition") or {}).get("nfl_devig_n5065"),
+            }
+    except Exception:
+        pass
     return {
         "generated_utc": now,
         "sport": sport,
@@ -214,9 +257,19 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
         "byes": [b for b in byes if b],
         "games_requested": len(games),
         "cards_emitted": cards,
+        "games_with_signals": games_with_signals,
+        "games_with_engine_priors": games_with_engine_priors,
+        "market_only_candidates": market_only_candidates,
+        "market_price_check_weight": MARKET_CHECK_WEIGHT_DEFAULT,
+        "market_price_check_cap": MARKET_CHECK_WEIGHT_CAP,
+        "calibration_protocol": cal_proto,
+        "calibration_diagnostics": cal_diag,
         "games": out_games,
         "gaps": gaps,
-        "note": "every game reasoned and ranked; withhold/pass are mint actions on the board, never silence",
+        "note": (
+            "matchup first, market price-check LAST (weight=0.05, cap=0.08); "
+            "every game reasoned and ranked with explicit per-signal contributions"
+        ),
     }
 
 

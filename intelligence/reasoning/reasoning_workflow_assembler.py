@@ -368,10 +368,10 @@ def execute_reasoning_workflow(
     l10 = layers["L10_biomechanics_and_return_to_play"]["signals"]
     l24 = layers["L24_special_teams_and_field_position"]["signals"]
     trust_aux_delta = (
-        float(l04.get("divisional_familiarity_shrinkage", 0.0)) * 0.04
-        + (float(l05.get("playoff_leverage_index", 0.18)) - 0.18) * 0.04
-        + (float(l07.get("holding_call_rate_z", 0.15)) - 0.15) * 0.03
-        + float(l24.get("fg_make_prob_over_expected", 0.0)) * 0.04
+        float(l04.get("divisional_familiarity_shrinkage") or 0.0) * 0.04
+        + (float(l05.get("playoff_leverage_index") or 0.18) - 0.18) * 0.04
+        + float(l07.get("holding_call_rate_z") or 0.0) * 0.03
+        + float(l24.get("fg_make_prob_over_expected") or 0.0) * 0.04
         + (
             float(l04.get("equation_batch_log_odds_delta", 0.0))
             + float(l05.get("equation_batch_log_odds_delta", 0.0))
@@ -565,8 +565,8 @@ def execute_reasoning_workflow(
     situational_87_eval = evaluate_all_80_x_situational_rules(
         {
             "qb_tier": "QB1",
-            "ol_starters_out": max(0, int(l09.get("home_cluster_injuries", 1))),
-            "wind_mph": float(l06.get("wind_mph", 6.0)),
+            "ol_starters_out": max(0, int(l09.get("home_cluster_injuries") or 0)),
+            "wind_mph": float(l06.get("wind_mph") if l06.get("wind_mph") is not None else 0.0),
             "is_decoy": False,
         }
     )
@@ -584,7 +584,7 @@ def execute_reasoning_workflow(
             "ydstogo": 10.0,
             "score_diff": 0.0,
             "time_remaining_sec": 1800.0,
-            "pregame_spread_home": float(l26.get("market_spread", -3.5)),
+            "pregame_spread_home": float(l26["market_spread"]) if isinstance(l26.get("market_spread"), (int, float)) else 0.0,
         },
         player_context={
             "position": "WR",

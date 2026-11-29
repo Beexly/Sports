@@ -1,24 +1,18 @@
-"""L4 — Bayesian update of the market prior by ingested signals.
+"""L4 — Bayesian update of the reasoning engine's matchup prior by ingested signals.
 
-Spec (reasoning-depth-spec.md §4 L4 / the 10/13 re-founding brief §3):
-"Start with market-implied probability. Each signal applies a multiplicative
-likelihood update. Report the posterior, not just the prior or the signal
-score. Show the update math."
-
-The update is the standard Bayes odds form:
-
-    posterior_odds = prior_odds * LR_1 * LR_2 * ... * LR_n
-    posterior      = posterior_odds / (1 + posterior_odds)
-
-Every applied factor is recorded with its source and verification, so the
-update is an audit trail, not a black box. A signal with LR=1.0 changes
-nothing and says so. The prior ALWAYS comes from a real market price
-(MarketPrior), never from a model feeling.
+Doctrine (2026-10-29 / WIRING-ORDER Item 1):
+1. Start with the reasoning engine's OWN matchup estimate (or explicit prior).
+2. Apply every ingested signal multiplicatively (dampened for same-mechanism correlation).
+3. Enter the market de-vigged line LAST as a small price-check (default weight 0.05,
+   hard cap 0.08). Never treat the market line as the engine's unchallenged prior.
+4. Show per-signal contributions and explicitly stamp "no signal edge — market only"
+   when a candidate has no signal edge beyond the de-vigged line.
 """
 
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +21,37 @@ from dataclasses import dataclass, field, asdict
 from typing import Any
 
 from .signals import MarketPrior, Signal
+
+MARKET_CHECK_WEIGHT_DEFAULT = 0.05
+MARKET_CHECK_WEIGHT_CAP = 0.08
+
+
+def market_price_check(
+    engine_posterior: float,
+    market_devig_prob: float,
+    weight: float = MARKET_CHECK_WEIGHT_DEFAULT,
+    cap: float = MARKET_CHECK_WEIGHT_CAP,
+) -> dict[str, Any]:
+    """Apply de-vigged market price LAST as a bounded sanity check (weight <= 0.08)."""
+    eff_cap = max(0.0, min(0.08, float(cap)))
+    eff_w = max(0.0, min(eff_cap, float(weight)))
+    p_eng = max(1e-4, min(1.0 - 1e-4, float(engine_posterior)))
+    p_mkt = max(1e-4, min(1.0 - 1e-4, float(market_devig_prob)))
+    logit_eng = math.log(p_eng / (1.0 - p_eng))
+    logit_mkt = math.log(p_mkt / (1.0 - p_mkt))
+    blended_logit = (1.0 - eff_w) * logit_eng + eff_w * logit_mkt
+    post_mkt = 1.0 / (1.0 + math.exp(-blended_logit))
+    return {
+        "entered_last": True,
+        "market_devig_prob": round(p_mkt, 4),
+        "weight_requested": round(float(weight), 4),
+        "weight_applied": round(eff_w, 4),
+        "weight_cap": round(eff_cap, 4),
+        "pre_market_posterior": round(p_eng, 4),
+        "post_market_posterior": round(post_mkt, 4),
+        "edge_vs_market": round(p_eng - p_mkt, 4),
+        "equals_market_devig": abs(post_mkt - p_mkt) < 1e-4,
+    }
 
 
 @dataclass
@@ -40,6 +65,7 @@ class UpdateStep:
     verification: str
     source: str
     note: str
+    log_odds_shift: float = 0.0
 
 
 @dataclass
@@ -53,9 +79,93 @@ class BayesianUpdate:
     log_odds_shift: float            # natural log of the total LR product
     steps: list[UpdateStep] = field(default_factory=list)
     unapplied: list[dict[str, Any]] = field(default_factory=list)  # neutral/unverifiable signals
+    prior_origin: str = "engine_matchup"
+    pre_market_posterior: float | None = None
+    market_check: dict[str, Any] | None = None
+    signal_contributions: list[dict[str, Any]] = field(default_factory=list)
+    edge_label: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def _finalize_update(
+    prior: Any,
+    steps: list[UpdateStep],
+    unapplied: list[dict[str, Any]],
+    log_shift: float,
+) -> BayesianUpdate:
+    prior_odds = prior.prior / (1.0 - prior.prior)
+    posterior_odds = prior_odds * _exp(log_shift) if steps else prior_odds
+    pre_market = posterior_odds / (1.0 + posterior_odds)
+
+    prior_origin = getattr(prior, "prior_origin", None)
+    if not prior_origin:
+        src_l = str(getattr(prior, "source", "")).lower()
+        prior_origin = "engine_matchup" if "engine" in src_l or "matchup" in src_l else "market_devig"
+
+    market_devig = getattr(prior, "market_devig_prob", None)
+    market_weight = float(getattr(prior, "market_weight", MARKET_CHECK_WEIGHT_DEFAULT))
+    mc: dict[str, Any] | None = None
+    final_posterior = pre_market
+    if market_devig is not None and 0.0 < float(market_devig) < 1.0:
+        mc = market_price_check(
+            pre_market,
+            float(market_devig),
+            weight=market_weight,
+            cap=MARKET_CHECK_WEIGHT_CAP,
+        )
+        mc["market_source"] = getattr(prior, "market_source", "") or getattr(prior, "source", "")
+        final_posterior = mc["post_market_posterior"]
+    elif prior_origin == "market_devig":
+        mc = {
+            "entered_last": False,
+            "market_devig_prob": round(float(prior.prior), 4),
+            "weight_requested": 1.0,
+            "weight_applied": 1.0,
+            "weight_cap": MARKET_CHECK_WEIGHT_CAP,
+            "pre_market_posterior": round(pre_market, 4),
+            "post_market_posterior": round(final_posterior, 4),
+            "edge_vs_market": round(pre_market - float(prior.prior), 4),
+            "equals_market_devig": abs(final_posterior - float(prior.prior)) < 1e-4,
+            "market_source": getattr(prior, "source", ""),
+        }
+
+    equals_market = bool(mc and mc.get("equals_market_devig"))
+    if (not steps and prior_origin != "engine_matchup") or equals_market:
+        edge_label = "no signal edge \u2014 market only"
+    elif steps:
+        edge_label = "signal_backed"
+    else:
+        edge_label = "matchup_prior_only"
+
+    contribs = [
+        {
+            "metric": st.metric,
+            "subject": st.subject,
+            "direction": st.direction,
+            "lr": st.lr,
+            "log_odds_shift": st.log_odds_shift,
+            "verification": st.verification,
+            "source": st.source,
+            "note": st.note,
+        }
+        for st in steps
+    ]
+    return BayesianUpdate(
+        hypothesis=prior.hypothesis,
+        prior=round(float(prior.prior), 4),
+        prior_source=prior.source,
+        posterior=round(float(final_posterior), 4),
+        log_odds_shift=round(log_shift, 4),
+        steps=steps,
+        unapplied=unapplied,
+        prior_origin=prior_origin,
+        pre_market_posterior=round(pre_market, 4),
+        market_check=mc,
+        signal_contributions=contribs,
+        edge_label=edge_label,
+    )
 
 
 def update(prior: MarketPrior, signals: list[Signal]) -> BayesianUpdate:
@@ -66,7 +176,6 @@ def update(prior: MarketPrior, signals: list[Signal]) -> BayesianUpdate:
     LR>1 applies its inverse. Signals with LR==1 or direction NEUTRAL are
     recorded as unapplied, never dropped silently.
     """
-    prior_odds = prior.prior / (1.0 - prior.prior)
     log_shift = 0.0
     steps: list[UpdateStep] = []
     unapplied: list[dict[str, Any]] = []
@@ -78,24 +187,15 @@ def update(prior: MarketPrior, signals: list[Signal]) -> BayesianUpdate:
             unapplied.append({**s.to_dict(), "reason": "neutral / LR=1.0: no measured effect"})
             continue
         lr = s.effective_lr()
-        log_shift += _ln(lr)
+        step_shift = _ln(lr)
+        log_shift += step_shift
         steps.append(UpdateStep(
             metric=s.metric, subject=s.subject, direction=s.direction,
             lr=round(lr, 4), verification=s.verification, source=s.source,
-            note=s.note,
+            note=s.note, log_odds_shift=round(step_shift, 6),
         ))
 
-    posterior_odds = prior_odds * _exp(log_shift) if steps else prior_odds
-    posterior = posterior_odds / (1.0 + posterior_odds)
-    return BayesianUpdate(
-        hypothesis=prior.hypothesis,
-        prior=prior.prior,
-        prior_source=prior.source,
-        posterior=round(posterior, 4),
-        log_odds_shift=round(log_shift, 4),
-        steps=steps,
-        unapplied=unapplied,
-    )
+    return _finalize_update(prior, steps, unapplied, log_shift)
 
 
 def update_all(priors: list[MarketPrior], signals: list[Signal]) -> list[BayesianUpdate]:
@@ -225,17 +325,21 @@ def correlated_update(prior: "MarketPrior", signals: list["Signal"]) -> "Bayesia
     log_shift = 0.0
     for s in singles:
         lr = s.effective_lr()
-        log_shift += math.log(lr) if lr > 0 else 0.0
+        step_shift = math.log(lr) if lr > 0 else 0.0
+        log_shift += step_shift
         steps.append(UpdateStep(metric=s.metric, subject=s.subject, direction=s.direction,
-                                lr=round(lr, 4), verification=s.verification, source=s.source, note=s.note))
+                                lr=round(lr, 4), verification=s.verification, source=s.source, note=s.note,
+                                log_odds_shift=round(step_shift, 6)))
     emp = _empirical_copula()
     for key, grp in groups.items():
         if len(grp) == 1:
             s = grp[0]
             lr = s.effective_lr()
-            log_shift += math.log(lr) if lr > 0 else 0.0
+            step_shift = math.log(lr) if lr > 0 else 0.0
+            log_shift += step_shift
             steps.append(UpdateStep(metric=s.metric, subject=s.subject, direction=s.direction,
-                                    lr=round(lr, 4), verification=s.verification, source=s.source, note=s.note))
+                                    lr=round(lr, 4), verification=s.verification, source=s.source, note=s.note,
+                                    log_odds_shift=round(step_shift, 6)))
             continue
         prod = 1.0
         for s in grp:
@@ -270,18 +374,13 @@ def correlated_update(prior: "MarketPrior", signals: list["Signal"]) -> "Bayesia
                     f"heuristic damping (empirical copula artifact unavailable): "
                     f"sqrt(prod)={eff:.4f} instead of prod={prod:.4f}; named gap, not silent"
                 )
-        log_shift += math.log(eff) if eff > 0 else 0.0
+        step_shift = math.log(eff) if eff > 0 else 0.0
+        log_shift += step_shift
         names = "+".join(s.metric for s in grp)
         steps.append(UpdateStep(
             metric=names, subject="same-mechanism group", direction="supports",
             lr=round(eff, 4), verification="COMPUTED", source="bayes.correlated_update",
-            note=emp_note,
+            note=emp_note, log_odds_shift=round(step_shift, 6),
         ))
 
-    posterior_odds = prior_odds * math.exp(log_shift) if steps else prior_odds
-    posterior = posterior_odds / (1.0 + posterior_odds)
-    return BayesianUpdate(
-        hypothesis=prior.hypothesis, prior=prior.prior, prior_source=prior.source,
-        posterior=round(posterior, 4), log_odds_shift=round(log_shift, 4),
-        steps=steps, unapplied=unapplied,
-    )
+    return _finalize_update(prior, steps, unapplied, log_shift)

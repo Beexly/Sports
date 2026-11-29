@@ -24,10 +24,11 @@ def test_cle_facets_split_pass_from_rush_and_turnovers():
 def test_runner_records_facts_and_does_not_invent_a_pick():
     doc = reason_game()
     assert doc["pick"] is None
-    assert doc["probability_before_calibration"] is None
+    assert doc["probability_before_calibration"] is not None
+    assert 0.10 <= float(doc["probability_before_calibration"]) <= 0.90
+    assert doc["probability_before_calibration"] != 0.5
     assert doc["probability_after_calibration"] is None
     assert doc["mint"] in ("withhold", "pass")
-    assert "0.5" not in str(doc["probability_before_calibration"])
     ids = [f["signal"] for f in doc["facts"]]
     assert "CLE.epa_facets" in ids
     assert "CLE.ol" in ids

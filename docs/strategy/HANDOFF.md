@@ -3,6 +3,25 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-29 — WIRING-ORDER Items 1-6 + Wave 6 & 7 calibration, DFS, forecast, and ops queues
+
+**Changed:**
+- `intelligence/reasoning/bayes.py`, `intelligence/reasoning/signals.py`, `intelligence/reasoning_engine/run_game.py`, `intelligence/reasoning_engine/emit_slate_board.py`: enforced matchup-first priors (`compute_engine_matchup_priors`), bounded market price-check (`MARKET_CHECK_WEIGHT_DEFAULT=0.05`, `MARKET_CHECK_WEIGHT_CAP=0.08`), per-step `log_odds_shift` + `signal_contributions`, fixed `LAR -> LA` team mapping, and wired 15+ local loaders (`NGS 2026`, `injuries_2026`, `Action Network`, `Firecrawl`, calibrated `Nemotron` SEP/SOE) plus computed `absent_signals` into `ranked_board` and W13 `slate-board-w13-final.json` (strict ASCII).
+- `scripts/ops/derive_situational_provenance.py`, `intelligence/PROVENANCE.md`, `intelligence/reasoning/layers/layer_registry.py`, `intelligence/reasoning/reasoning_workflow_assembler.py`: cataloged sourced vs unsourced constants, re-derived wind/divisional/TD parameters against 6,967 historical games and 18,738 2026 PBP plays, removed silent dome/referee/scheme defaults, and generated contrasting packets `data/context_packets/2026_09_JAX_BAL.json` and `data/context_packets/2026_09_BUF_DEN.json`.
+- `intelligence/NBA-BUILD-PLAN.md`: authored scoped NBA port plan against verified live repo state.
+- `intelligence/calibration/wave6_calibration_suite.py`, `intelligence/trust/calibration.py`: added Wave 6 calibration protocol, cohort_e_baseline tracking, and shipped audit `data/calibration/wave6_calibration_audit_2026_11_28.json` + `data/calibration/recalibration_trigger_log.jsonl`.
+- `intelligence/dfs/wave7_dfs_suite.py`, `intelligence/forecasting/wave7_forecasting_suite.py`, `intelligence/ingestion/wave7_ingestion_guard.py`, `intelligence/ops/wave7_ops_reliability.py`, `intelligence/ops/wave7_process_conformance.py`, `apps/web/prisma/migrations/20261128_wave7_masters_indexes.sql`: implemented Wave 7 Steps 1-16 audit, judgmental adjustment ledger, SQL GIN/BRIN/GiST indexes, idempotency probe, and process conformance gates (`data/dfs/wave7_dfs_audit_2026_11_28.json`, `data/ops/wave7_queue_audit_2026_11_28.json`).
+
+**Proven:**
+- Emitted and verified W13 `slate-board-w13-final.json` (`14` games/boards/cards/posteriors), `data/engine/situational_rederivation_2026_11_28.json`, `data/engine/absent_signals_summary_2026_11_28.json`, `data/calibration/wave6_calibration_audit_2026_11_28.json`, `data/dfs/wave7_dfs_audit_2026_11_28.json`, and `data/ops/wave7_queue_audit_2026_11_28.json`.
+- Targeted pytest regression suite (`test_wiring_item1_slate_board_bayes.py`, `test_wiring_item2_3_provenance_and_builder.py`, `test_wiring_item4_loaders.py`, `test_wiring_item5_absent_signals.py`, `test_wave6_calibration_suite.py`, `test_wave7_full_queue.py`, `test_run_game.py`, `test_trust.py`, `test_wave_consumption_proofs.py`, `test_multi_layer_adversarial_stress.py`, `test_pre_sim_full_layer_gate.py`) passed: 73 passed in 48.10s.
+
+**Not proven:**
+- Wave 6 Step 1 local PDF OCR recovery for Camp 1911 (`/home/hatch/workspace/full-library-2026-11-12/text/`) is blocked on this Windows desktop because that source corpus lives only on the Motif Linux VM (logged in `data/mind/recovered_texts_manifest_2026_11_28.json`).
+
+**Next role:**
+- Execute Camp 1911 OCR backfill on the Motif Linux VM where `/home/hatch/workspace/full-library-2026-11-12/text/` exists, and apply `apps/web/prisma/migrations/20261128_wave7_masters_indexes.sql` against the target Postgres environment when ready.
+
 ## 2026-11-12 — /packages stops selling the all-in secondary as the verified record
 
 **Changed:** `apps/web/app/packages/page.tsx` rendered `47-19-1 · +24.92u (with gated props)` under the heading `VERIFIED SEASON RECORD`, and a second badge read `Verified 47-19-1 (+24.92u)`. 47-19-1 is a `secondary_view` in `data/engine/new_engine_official_ledger_2026.json` (`record_class: secondary_view`, formula `43-17-1 (+22.56u) + MNF 6-play slip 4-2-0 (+2.36u)`), and `apps/web/lib/packages/catalog.ts` already carried `verifiedRecord: "36-13-1"` / `verifiedUnits: "+20.14u"` with the comment "Secondary views from the ledger (not the verified record)". Both page strings now read 36-13-1 / +20.14u with 47-19-1 named as the all-in secondary. `apps/web/__tests__/packages-storefront.test.ts` line 13 asserted the inversion (`verifiedRecord` toBe `"47-19-1"`) while its own title said "verified 36-13-1"; the assertion now matches the ledger and the catalog.
