@@ -50,7 +50,7 @@ import {
 } from "./game-merge-score-fill";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { db } from "@sports/db";
+import { db, isStubDbUrl } from "@sports/db";
 import type { Prisma } from "@prisma/client";
 import {
   buildMergePlan,
@@ -410,6 +410,27 @@ interface GroupExecutionReport {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
+
+  // A STUBBED CLIENT IS NOT AN EMPTY SLATE (2026-11-29).
+  //
+  // `@sports/db` swaps in a stub Prisma client whenever DATABASE_URL is
+  // unset or sentinel-shaped, and every read then returns []. Without this
+  // guard the script printed `groups=0` and wrote a dry-run plan file, which
+  // reads exactly like "there are no duplicates" — the one answer a tool that
+  // never reached the database must never give. Measured 2026-11-29T05:06Z:
+  // with no DATABASE_URL the run reported groups=0 for soccer_usa_mls while
+  // production still held the St. Louis CITY SC @ Los Angeles FC twin
+  // (cmx12tc23... beside cmw8mxd8s...).
+  //
+  // Refuse instead. A merge plan is a statement about rows in a database, and
+  // this process has no rows.
+  if (isStubDbUrl(process.env["DATABASE_URL"])) {
+    throw new Error(
+      "DATABASE_URL is unset or sentinel-shaped, so @sports/db is serving a stub client and every read returns empty. " +
+        "Refusing to print a merge plan that would read as 'no duplicates found'. " +
+        "Set DATABASE_URL to the Neon connection string and re-run.",
+    );
+  }
 
   const rows = await loadGames(args.sportKey);
   const candidates = rows.map(toCandidate);
