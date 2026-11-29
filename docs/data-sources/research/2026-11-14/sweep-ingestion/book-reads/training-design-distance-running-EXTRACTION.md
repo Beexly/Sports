@@ -1,3 +1,4 @@
+NOTE (2026-11-29): This paper (EPDE2024/1218) was ALSO supplied by Garrett as a direct upload (1218.pdf) and dossiered as epde2024-training-design-distance-running-EXTRACTION.md, which is the copy of record. This dossier, from the Design Society link, covers the same paper; kept for provenance, not a second source.
 # Extraction - Training Design for Distance Running (Gonzalez Almaguer et al., EPDE 2024)
 
 ## Bibliographic identity (from the document)
