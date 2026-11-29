@@ -1,0 +1,5 @@
+# Dedupe Note: Silver, The Signal and the Noise, Excerpts File (Drive copy, E3 intake)
+
+- Drive file: "2012-silver-thesignalandthenoise-excerpts.pdf", Drive id 15BYAjuhqigP0nYCxYN8_DkupGj6j0VFt, 225,735 bytes, downloaded to links-2026-11-28/e3/silver-signal-noise-excerpts.pdf.
+- Content: a markdown-formatted text extraction of Chapters 1 through 13 of Nate Silver, The Signal and the Noise (2012), 29 PDF pages, 162,970 characters. Chapter headings present: ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13 (the file's internal order is scrambled, running ch13 first in the extraction).
+- Verdict: DUPLICATE, and a subset. The complete book (539 pages) was read entire tonight and dossiered (signal-and-the-noise-EXTRACTION.md). Every chapter in this excerpts file is inside that full read; the file contains nothing outside the book, no annotations, and no additional material. It also omits the book's later material. No separate dossier; the governing full-book dossier stands.
