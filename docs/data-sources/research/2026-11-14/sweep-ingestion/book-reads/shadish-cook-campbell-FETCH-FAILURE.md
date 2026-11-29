@@ -26,3 +26,13 @@ Any one of: (a) a working PDF of the book dropped into ~/workspace/book-reads-20
 ## Local artifacts
 
 - links-2026-11-28/item-b3-03-shadish-cook-campbell.download-stub.html (1,139 bytes): the redirect page returned by both hosts, kept as evidence of the failure mode. It is not the book.
+
+## Recovery-lane addendum (2026-11-28, second attempt, three further routes)
+
+A dedicated recovery lane re-ran this item with three genuinely different routes. All three confirm the block; the state below is exact.
+
+1. General web search for open copies: the only full-text copies located are the Scribd document 503995905 (account-gated; excluded by the task rules, not used) and Google Books, where the volume (original from the University of Michigan, digitized Jul 30, 2009) has no preview available.
+2. Internet Archive API, queried directly in this lane: numFound 0 for the ISBN query (9780395615560) and numFound 0 for the exact-title query. This independently confirms the earlier lane's finding; the Archive holds no copy.
+3. University course-site mirrors: dozens of syllabi assign the book's chapters (among them UC Davis HDE 220, HKUST SOSC1050 / 4000K / 4250, UNC HBEH 760, Memphis PUBH 7450, UT Dallas PA 7330, Rutgers), but every one distributes the readings through a closed course system (Canvas, Sakai, library reserve). No open full PDF is hosted on any course site found.
+
+Recovery verdict: STILL BLOCKED. The unblocking conditions in the section above stand unchanged: a supplied PDF, a genuinely open URL, or acquisition of ISBN 9780395615560. The validity-taxonomy and design-catalog extraction remains undone.
