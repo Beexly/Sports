@@ -1,0 +1,52 @@
+# Drive Inventory for the Needed-Books List, 2026-11-28
+
+Garrett's statement: the commercial books on the needed list should all be in his Google Drive, and everything in Drive is fair game to ingest. This inventory searched Drive exhaustively for the 25 target titles.
+
+## Verdict
+
+None of the 25 target books is in Google Drive as a file. One adjacent full book by a target author was found under an opaque filename and was downloaded and text-extracted (see the bonus find at the end).
+
+## How Drive was searched
+
+- Name searches (Drive files list, name contains, trashed=false) for every distinctive title word and every author surname: Kahneman, Tetlock, Tversky, Slovic, Sibony, Sunstein, Gardner, Angrist, Pischke, Cormen, Stein, Wald, Montgomery, McKinney, VanderPlas, Ramalho, Wickham, Kleppmann, Reis, Housley, Kimball, Casella, Berger, Wasserman, Efron, Tibshirani, Hampel, Nelsen, Coles, Muthukrishnan, plus title fragments (Thinking, Fast, Slow, Superforecast, Forecast, Judgment, Heuristics, Noise, Econometrics, Metrics, Algorithms, Sequential, Experiments, Quality Control, Statistical Quality, Design of Experiments, Python, Fluent, Data Science, Data-Intensive, Intensive, Designing, Data Engineering, Warehouse, Statistical Inference, Inference, Statistics, Bootstrap, Robust, Copula, Extreme Values, Data Streams, Stream, Handbook, Probability, Introduction, Uncertainty, z-lib, OceanofPDF). All returned zero target books.
+- Full-text searches (fullText contains) for 23 distinctive phrases and surnames, including "Thinking, Fast and Slow", "Superforecasting", "Mostly Harmless Econometrics", "Designing Data-Intensive Applications", "Introduction to Copulas", "Statistical Modeling of Extreme Values", "Muthukrishnan". Every hit was a paper or book citing the target, never the target itself.
+- Complete folder census: 23,508 folders enumerated. The book library lives in the books-a-sports, books-b-medical, books-c-systems, books-d-models, and books-must-have folders (two copies each, 527 files listed in full and name-checked against all 25 targets: no matches). No other book folder exists; corpus, quarantine, takeout, and library folders were listed and contain papers and case material, not books.
+- EPUB census: zero EPUB files exist anywhere in Drive.
+- Archives: 42 zips enumerated. The two large archive families (UUID-named zips of 0.72 to 0.79 GB and 1.47 GB, plus the dated EYI Package zips) were probed by partial download and local-header scan: the 0.72 GB member yielded 1,337 entries and the 1.47 GB member 612 entries, all under ttl/30d/export_data with the same export ID, zero PDF or EPUB entries in either. They are platform data exports, not book dumps. The one book-shaped zip is Kevin Murphy, Machine Learning: A Probabilistic Perspective, not a target.
+- Opaque-named candidate PDFs surfaced by full-text citation matches were downloaded and identified by title page: three are short publisher previews (Egidi, Predictive Modelling for Football Analytics, 27 pages; Rogel-Salazar, Advanced Data Science and Analytics with Python, 43 pages; Data Analytics in Football, 19 pages), one is Fujii, Machine Learning in Sports (SpringerBrief, 140 pages, full but not a target), one is an 8-page Frontiers journal article. None is a target book.
+
+## The 25 titles, one by one
+
+1. Thinking, Fast and Slow, Kahneman. NOT FOUND. Name searches on Kahneman, Thinking, Fast, Slow, Thinking Fast: zero book files. Full-text "Kahneman" returned 96 citing papers only.
+2. Superforecasting, Tetlock and Gardner. NOT FOUND. Name searches on Superforecast, Tetlock, Gardner: zero. Full-text "Superforecasting" returned 19 citers only.
+3. Judgment Under Uncertainty: Heuristics and Biases, Kahneman, Slovic, Tversky (eds.). NOT FOUND. Name searches on Judgment, Heuristics, Slovic, Tversky: zero book files (a folder named Judgment and Decision Making contains one fantasy-football paper).
+4. Noise, Kahneman, Sibony, Sunstein. NOT FOUND. Name searches on Noise, Sibony, Sunstein: zero book files (Noise hits are JavaScript noise libraries). Full-text "Sibony" returned exactly one citing paper.
+5. Mostly Harmless Econometrics, Angrist and Pischke. NOT FOUND. Name searches on Mostly Harmless, Angrist, Pischke, Econometrics: zero files at all for Econometrics. Full-text title search returned 53 citers only.
+6. Introduction to Algorithms, Cormen et al. (CLRS). NOT FOUND. Name searches on Cormen, Algorithms: 45 hits, all other algorithms books (MacKay, Williamson and Shmoys, Szepesvari, Lattimore and Szepesvari, LaValle, Kochenderfer, Bubeck, Szeliski) and code folders. No CLRS in any edition.
+7. Sequential Analysis, Wald. NOT FOUND. Name searches on Wald, Sequential: zero book files (hits are fantasy and pitch-sequencing papers).
+8. Design and Analysis of Experiments, Montgomery. NOT FOUND as that book. PARTIAL by author: see the bonus find. Name searches on Montgomery, Experiments, Design of Experiments: zero for this title.
+9. Statistics for Experimenters, Box, Hunter, Hunter. NOT FOUND. Name searches on Experiments and the Box/Hunter surnames surfaced nothing; the only experiment-titled book in the library folders is Bernard 1865, Introduction to Experimental Medicine.
+10. Introduction to Statistical Quality Control, Montgomery. NOT FOUND as that book. PARTIAL by author: see the bonus find. Name searches on Quality Control and Statistical Quality: zero book files.
+11. Python for Data Analysis, McKinney. NOT FOUND. Name searches on McKinney, Python: zero for this title (Python hits are Football Analytics with Python and R and Power BI books). Full-text title search returned 100 citers only.
+12. Python Data Science Handbook, VanderPlas. NOT FOUND. Name searches on VanderPlas, Handbook: zero for this title. Full-text "VanderPlas" returned 21 citers only.
+13. Fluent Python, Ramalho. NOT FOUND. Name searches on Fluent, Ramalho: zero. Full-text "Fluent Python" returned 87 citers only.
+14. R for Data Science, Wickham et al. NOT FOUND. Name searches on Wickham, Data Science: zero for this title. Full-text title search returned 100 citers only.
+15. Designing Data-Intensive Applications, Kleppmann. NOT FOUND. Name searches on Kleppmann, Data-Intensive, Designing, Intensive: the only Kleppmann file is his 2016 report Making Sense of Stream Processing (8,054,568 bytes), a different and much shorter work. Full-text title search returned 45 citers only.
+16. Fundamentals of Data Engineering, Reis and Housley. NOT FOUND. Name searches on Data Engineering, Reis, Housley: zero book files (one markdown note on data engineering for product analytics). Full-text title search returned 100 citers only.
+17. The Data Warehouse Toolkit, Kimball and Ross. NOT FOUND. Name searches on Kimball, Warehouse: zero book files (Warehouse hits are JavaScript modules). Full-text title search returned 100 citers only.
+18. Statistical Inference, Casella and Berger. NOT FOUND. Name searches on Casella, Berger, Statistical Inference: zero for this title. Full-text "Casella" returned 52 citers only.
+19. All of Statistics, Wasserman. NOT FOUND. Name searches on Wasserman, All of Statistics, Statistics: zero for this title. Full-text title search returned 100 citers only.
+20. An Introduction to the Bootstrap, Efron and Tibshirani. NOT FOUND. Name searches on Bootstrap, Efron: zero book files (Bootstrap hits are JavaScript libraries; Tibshirani hits are Hastie, Tibshirani and Friedman, Elements of Statistical Learning, a different book). Full-text title search returned 100 citers only.
+21. Robust Statistics: The Approach Based on Influence Functions, Hampel et al. NOT FOUND. Name searches on Hampel, Robust: zero book files. Full-text "Hampel" returned exactly 3 files, all citers.
+22. An Introduction to Copulas, Nelsen. NOT FOUND. Name searches on Copula, Nelsen: zero files. Full-text title search returned 100 citers only.
+23. An Introduction to Statistical Modeling of Extreme Values, Coles. NOT FOUND. Name searches on Coles, Extreme Values: the only Coles files are Dixon and Coles 1997, the football scores paper, a different work by a different Coles (Mark Dixon and Stuart Coles are co-authors there; the paper is not the extreme values book). Full-text title search returned 100 citers only.
+24. Data Streams: Algorithms and Applications, the published monograph, Muthukrishnan. NOT FOUND. Name searches on Muthukrishnan, Data Streams: zero files. Full-text "Muthukrishnan" returned exactly 3 files, all citers. Consistent with the earlier finding that the published monograph is not free from any official source; the author's free writeup was already read and dossiered.
+25. Mastering 'Metrics, Angrist and Pischke. NOT FOUND. Name searches on Metrics, Angrist, Pischke: zero for this title (Metrics hits are GSE documents and sports metrics papers). A dedicated full-text search on the title with a name filter returned zero files at all.
+
+## Bonus find, downloaded and verified
+
+Applied Statistics and Probability for Engineers, 6th Edition, by Douglas C. Montgomery. Found in Drive under the opaque name file_1726508125ivhrv.pdf (Drive file id 1cjXKjCaTmO2qE5gljtShOrNJzjNnuBAM, 16,177,342 bytes), surfaced because a full-text search on "Montgomery" matched its text. Downloaded to drive-intake/montgomery-applied-statistics-and-probability-for-engineers-6e.pdf and verified: PDF metadata Title and Author match, 836 pages, full text layer, no OCR needed. Text extracted to text/montgomery-aspe-6e.txt (55,307 lines). It is not target 8 or target 10, but it is Montgomery's own engineering statistics text and it contains the two subjects in introductory form: Chapters 13 and 14 cover single-factor and multifactor experiments (randomization, blocking, factorial designs, fractional factorials) and Chapter 15 introduces statistical quality control and control charts. It is text-extracted and queued; no dossier was written, since it is not one of the 25 target titles.
+
+## Stage 2 state
+
+No target books were found, so no new dossiers were produced in this run. The four existing dossiers (Mixtape, Grinstead and Snell, Galton, Muthukrishnan writeup) stand. The Montgomery text above is the only new ingestion-ready item. If Garrett can point to a specific folder, shared drive, or a different Google account where the 25 books live, the pipeline can run on them immediately; on the evidence of this census they are not in this Drive.
