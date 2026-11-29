@@ -1479,3 +1479,18 @@ items present. Running corpus total: 14,613 records.
   spot-verified: 40 lines, 16 keys in canonical
   order, 0 em/en dashes, headline items present.
   Running corpus total: 15,326 records.
+- 2026-11-28 X PM: 48 records (delta-2026-11-28-x-pm.jsonl) —
+  TEST 8, LEARN-ONLY 7, INVENTORIED 33. Strongest: sfdata9ers
+  ADOT vs Catchable, Early-Down First-Down Rate, Quick
+  Pressure, Kickoff EPA; GridironInfo SEA-SF matchup card;
+  STATYX defense-vs-position. Duplicates skipped: 5 (all in
+  delta-2026-11-27-x-pm — the whole health list was a re-
+  report of last night; Gratitude Index already landed).
+  Named loss: 4 feed repo dossiers (phone-harness, awesome-
+  osint-arsenal, production-agentic-rag-course, NVIDIA Auto
+  Ontology) have no status ID or poster captured anywhere,
+  so no corpus records could be built; seen-index only.
+  True unique after this delta: 15,373. Motif spot-verified:
+  48 lines, 16 keys in canonical order, sample item_keys
+  occur exactly once across all feed and work files.
+  Running corpus total: 15,374 records.
