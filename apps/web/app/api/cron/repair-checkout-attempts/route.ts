@@ -27,6 +27,12 @@
 import { NextResponse } from "next/server";
 import { DurableWriteStoreUnavailableError } from "@sports/db";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { runCheckoutAttemptRepair } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +43,10 @@ export const maxDuration = 300; // Vercel hobby/pro cron caps at 5 min
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("repair-checkout-attempts");
+  }
 
   let report;
   try {

@@ -11,6 +11,12 @@
  */
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { canMintSignalPicksNow } from "@/lib/cron/noon-window-guard";
 import { ALL_SPORTS, freeCoverageMatrix, redundancyGaps } from "@/lib/data-sources/source-router";
 import { fetchScoresMultiSource, scoreSourceChain } from "@/lib/data-sources/multi-source-scores";
@@ -30,6 +36,10 @@ export const maxDuration = 300;
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("free-spine-health");
+  }
 
   const started = Date.now();
   // Probe each sport once (network), in parallel — free path, no Odds key.

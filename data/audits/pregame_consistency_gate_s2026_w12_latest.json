@@ -1,18 +1,20 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T07:59:40Z",
+  "generated_at_utc": "2026-11-29T06:53:38Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
-  "offline": true,
+  "offline": false,
   "strict": true,
   "passed": true,
   "invariants_passed": 17,
   "invariants_total": 17,
   "blocking_failures": [],
   "nonblocking_advisory_flags": [],
-  "advisories": [],
-  "expected_merkle_root": "d1fb79a9bedb23768ecbd3816856e35ecd95dbc71115602ef93f7c9448fbedb0",
+  "advisories": [
+    "KEY_INACTIVE_EXPOSURE:36"
+  ],
+  "expected_merkle_root": "17f01b4a1cb70ce0f3a979a41586f3ea051a72ee6deb6852d4ea4d3b00e5a92e",
   "invariants": {
     "inv_01_structure_and_merkle_parity": {
       "id": "inv_01_structure_and_merkle_parity",
@@ -28,13 +30,41 @@
       "id": "inv_02_live_roster_and_t90_inactives",
       "passed": true,
       "blocking": false,
-      "advisories": [],
+      "advisories": [
+        "KEY_INACTIVE_EXPOSURE:36"
+      ],
       "details": {
-        "source": "local_snapshot:stage0_truth_s2026_w12.json",
-        "age_minutes": 453.39,
+        "source": "live_espn_summary",
+        "age_minutes": 0.0,
         "max_allowed_minutes": 1440.0,
-        "matchups_checked": 0,
-        "key_out_alerts": []
+        "matchups_checked": 16,
+        "key_out_alerts": [
+          "NYG@IND:IND:Jalen Travis(OT)=Out",
+          "NYJ@MIA:MIA:Jared Wayne(WR)=Out",
+          "NYJ@MIA:MIA:JuJu Brents(CB)=Out",
+          "NYJ@MIA:NYJ:Omar Cooper Jr.(WR)=Out",
+          "ATL@MIN:MIN:Christian Darrisaw(OT)=Out",
+          "ATL@MIN:MIN:Isaiah Rodgers(CB)=Out",
+          "ATL@MIN:MIN:Jordan Addison(WR)=Out",
+          "ATL@MIN:ATL:Billy Bowman Jr.(CB)=Out",
+          "ATL@MIN:ATL:Zachariah Branch(WR)=Out",
+          "ATL@MIN:ATL:Jahan Dotson(WR)=Out",
+          "TEN@JAX:JAX:Parker Washington(WR)=Out",
+          "TEN@JAX:TEN:Cor'Dale Flott(CB)=Out",
+          "BAL@HOU:HOU:Kayshon Boutte(WR)=Out",
+          "NE@LAC:LAC:Brenen Thompson(WR)=Doubtful",
+          "WAS@ARI:ARI:Carson Beck(QB)=Out",
+          "WAS@ARI:WAS:Amik Robertson(CB)=Out",
+          "SEA@SF:SF:Jordan Watkins(WR)=Out",
+          "SEA@SF:SF:Brock Purdy(QB)=Out",
+          "SEA@SF:SEA:Abraham Lucas(OT)=Out",
+          "LV@CLE:LV:Darrell Luter Jr.(CB)=Out",
+          "GB@LAR:GB:Jager Burton(C)=Out",
+          "CHI@DET:DET:Ennis Rakestraw Jr.(CB)=Out",
+          "CHI@DET:DET:Keith Abney II(CB)=Out",
+          "CHI@DET:CHI:Case Keenum(QB)=Out",
+          "CHI@DET:CHI:Isaac Yiadom(CB)=Out"
+        ]
       }
     },
     "inv_03_live_ml_spread_shin_origin": {
@@ -43,10 +73,10 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "source": "cached_audit:week12_sunday_unified_stack_audit_2026_11_27.json",
-        "card_matchups_count": 1,
-        "card_matchups_with_ml": 1,
-        "total_games_quoted": 11
+        "source": "live_espn_pickcenter",
+        "card_matchups_count": 0,
+        "card_matchups_with_ml": 0,
+        "total_games_quoted": 16
       }
     },
     "inv_04_regime_drift_and_intercept_clustering": {
@@ -55,7 +85,7 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "plays_count": 1,
+        "plays_count": 0,
         "clustered": false
       }
     },
@@ -76,25 +106,11 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "evaluated_count": 1,
-        "approved_count": 1,
+        "evaluated_count": 0,
+        "approved_count": 0,
         "market_origin_conflicts": [],
         "demoted_to_pass": [],
-        "receipts": [
-          {
-            "pickId": "w12_sun_2026_12_ne_lac_spread",
-            "matchup": "NE@LAC",
-            "selection": "NE -3",
-            "decision": "APPROVED",
-            "confidence_100": "57/100",
-            "kelly_fraction": 0.023,
-            "coherence_status": "SITUATIONAL_ONLY",
-            "vetoes": [],
-            "warnings": [],
-            "effective_p_low_90": 0.5538,
-            "ml_vs_spread_gap_pts": -0.5
-          }
-        ]
+        "receipts": []
       }
     },
     "inv_07_cross_surface_zero_contradiction": {
@@ -103,7 +119,7 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "dossiers_scanned": 5,
+        "dossiers_scanned": 16,
         "contradictions": []
       }
     },
@@ -196,17 +212,17 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "total_intelligence_modules": 1185,
-        "accounted_modules": 1185,
+        "total_intelligence_modules": 1189,
+        "accounted_modules": 1189,
         "unclassified_modules": 0,
         "syntax_errors_count": 0,
         "dynamic_bridge_loaded": 33,
         "lane_counts": {
-          "LANE_1_LIVE_SPINE_ACTIVE": 213,
-          "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 66,
+          "LANE_1_LIVE_SPINE_ACTIVE": 216,
+          "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 65,
           "LANE_4_BRIDGED_SIGNAL_MODULES": 363,
           "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 404
+          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 406
         }
       }
     },
@@ -216,8 +232,8 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "games_graded": 156,
-        "total_snaps_graded": 20985,
+        "games_graded": 157,
+        "total_snaps_graded": 21118,
         "teams_count": 32,
         "duplicate_event_ids": false,
         "delta_violations": [],
@@ -259,5 +275,5 @@
       }
     }
   },
-  "gate_receipt_sha256": "5bcd40047f4d01047c600d2e4257e581657d5eb1066fcbf14e58dc8f874c1eb6"
+  "gate_receipt_sha256": "287dfbe9a51e6b24d16e40fe561ef237c707569ccfdaa3c2a2553df52b5ca06f"
 }

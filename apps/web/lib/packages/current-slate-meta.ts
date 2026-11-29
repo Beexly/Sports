@@ -63,13 +63,15 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     week: 13,
     slateKey: "week-13",
     slateLabel: "Week 13",
-    primetimeLabel: "Week 13 Primetime + Sunday Main",
-    tnfMatchup: "Week 13 TNF",
+    primetimeLabel: "TNF KC @ LA + Sun Dec 6 Main + MNF DAL @ SEA",
+    tnfMatchup: "KC @ LA",
     tnfKickoffIso: "2026-12-04T01:15:00Z",
     sundayMainDateLabel: "Sun Dec 6",
-    mnfMatchup: "Week 13 MNF",
+    sundayKickoffIso: "2026-12-06T18:00:00Z",
+    mnfMatchup: "DAL @ SEA",
+    mnfKickoffIso: "2026-12-08T01:15:00Z",
     mnfCutoffIso: "2026-12-08T04:30:00Z",
-    matchupsSummary: "Week 13 Full NFL Card + Live +EV Props & Pick'em Edges",
+    matchupsSummary: "TNF KC @ LA - Sun Dec 6 Main Slate - MNF DAL @ SEA",
     startsAtIso: "2026-12-01T04:30:00Z",
     endsAtIso: "2026-12-08T04:30:00Z",
   },
@@ -82,6 +84,7 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     tnfMatchup: "Week 14 TNF",
     tnfKickoffIso: "2026-12-11T01:15:00Z",
     sundayMainDateLabel: "Sun Dec 13",
+    sundayKickoffIso: "2026-12-13T18:00:00Z",
     mnfMatchup: "Week 14 MNF",
     mnfCutoffIso: "2026-12-15T04:30:00Z",
     matchupsSummary: "Week 14 Full NFL Card + Live +EV Props & Pick'em Edges",
@@ -97,6 +100,7 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     tnfMatchup: "Week 15 TNF",
     tnfKickoffIso: "2026-12-18T01:15:00Z",
     sundayMainDateLabel: "Sun Dec 20",
+    sundayKickoffIso: "2026-12-20T18:00:00Z",
     mnfMatchup: "Week 15 MNF",
     mnfCutoffIso: "2026-12-22T04:30:00Z",
     matchupsSummary: "Week 15 Full NFL Card + Live +EV Props & Pick'em Edges",
@@ -112,6 +116,7 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     tnfMatchup: "Week 16 TNF",
     tnfKickoffIso: "2026-12-25T01:15:00Z",
     sundayMainDateLabel: "Sun Dec 27",
+    sundayKickoffIso: "2026-12-27T18:00:00Z",
     mnfMatchup: "Week 16 MNF",
     mnfCutoffIso: "2026-12-29T04:30:00Z",
     matchupsSummary: "Week 16 Playoff Push Slate + Live +EV Props & DK DFS",
@@ -127,6 +132,7 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     tnfMatchup: "Week 17 TNF",
     tnfKickoffIso: "2027-01-01T01:15:00Z",
     sundayMainDateLabel: "Sun Jan 3",
+    sundayKickoffIso: "2027-01-03T18:00:00Z",
     mnfMatchup: "Week 17 MNF",
     mnfCutoffIso: "2027-01-05T04:30:00Z",
     matchupsSummary: "Week 17 NFL Playoff Clinchers + Multi-Sport +EV Board",
@@ -142,6 +148,7 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     tnfMatchup: "Week 18 Sat",
     tnfKickoffIso: "2027-01-09T21:30:00Z",
     sundayMainDateLabel: "Sun Jan 10",
+    sundayKickoffIso: "2027-01-10T18:00:00Z",
     mnfMatchup: "Season Finale",
     mnfCutoffIso: "2027-01-12T04:30:00Z",
     matchupsSummary: "Week 18 Seeding & Contract Incentives Slate",
@@ -210,7 +217,9 @@ export const ACTIVE_SLATE_META: ActiveSlateMeta = getActiveSlateMeta();
 
 /**
  * Computes whether a package window slot is still open at `now`.
- * Keeps active weekly/weekend passes open through the active slate's MNF cutoff.
+ * Keeps `SUNDAY_FULL` (`sunday-full-slate-pack`) and weekly/weekend passes open
+ * through `mnfCutoffIso` so Sunday Late, SNF, and MNF buyers stay served while
+ * `SUN_EARLY` closes strictly at `sundayKickoffIso` (12:00 PM CT).
  */
 export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date = new Date()): boolean {
   const active = resolveActiveNflSlate(now);
@@ -222,9 +231,12 @@ export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date 
   if (windowSlot === "THANKSGIVING_SLATE") {
     return nowMs < Date.parse("2026-11-27T20:00:00Z");
   }
-  if (windowSlot === "SUN_MAIN" || windowSlot === "SUNDAY_FULL" || windowSlot === "SUN_EARLY") {
+  if (windowSlot === "SUN_EARLY") {
     const sunCutoff = active.sundayKickoffIso ? Date.parse(active.sundayKickoffIso) : cutoffMs;
     if (Number.isFinite(sunCutoff)) return nowMs < sunCutoff;
+  }
+  if (windowSlot === "SUNDAY_FULL" || windowSlot === "SUN_MAIN") {
+    if (Number.isFinite(cutoffMs)) return nowMs < cutoffMs;
   }
   if (windowSlot === "MNF") {
     const mnfStart = active.mnfKickoffIso ? Date.parse(active.mnfKickoffIso) : cutoffMs;

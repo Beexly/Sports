@@ -1,8 +1,8 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-28T00:56:36.677534+00:00",
-  "status": "ACTIVE",
-  "unlocked": true,
+  "generated_at_utc": "2026-11-29T06:38:32.735158+00:00",
+  "status": "PASS_HOLD",
+  "unlocked": false,
   "max_plays_per_week": 5,
   "walkforward_summary": {
     "oos_weeks": "4-11",
@@ -14,20 +14,5 @@
     "outdoor_ece": 0.0293,
     "verified_positive": true
   },
-  "plays": [
-    {
-      "id": "w12_sun_2026_12_ne_lac_spread",
-      "gameId": "2026_12_NE_LAC",
-      "market": "SPREAD",
-      "isPublished": true,
-      "result": "PENDING",
-      "commenceTime": "2026-11-29T21:05:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-28T00:56:36Z"
-      }
-    }
-  ]
+  "plays": []
 }

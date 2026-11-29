@@ -5,6 +5,22 @@ next role must do.
 
 ---
 
+## 2026-11-28 (Week 12 Sunday/MNF 11-Game Connected Workflow Dossiers, 3-Engine Harmony, Backup-QB Shrinkage Fix & 6-Axis Sensitivity Battery)
+
+- **What changed**:
+  - Built `scripts/ops/run_week12_sunday_sensitivity_and_harmony_suite.py` and executed full 6-stage pure Coach-First connected simulations across all `11` remaining Week 12 games (`NO@CIN`, `NYG@IND`, `NYJ@MIA`, `ATL@MIN`, `TEN@JAX`, `BAL@HOU`, `NE@LAC`, `WAS@ARI`, `SEA@SF`, `LV@CLE`, `CAR@TB`), persisting `data/engine/connected_workflow_dossier_{away}_{home}_week12.json`.
+  - Fixed three real Stage-0 / `sovereign_v61` wiring defects uncovered during full-slate execution: (1) suffix-safe Stage-0 IR/Out purge (`Chris Godwin Jr.` vs IR `Chris Godwin` on `CAR@TB`), (2) Stage-0 exclusion filtering on `v71` `nov27_morning_sweep_priors.receiving_leaders` (`Parker Washington` OUT on `TEN@JAX`) and `(OUT/IR)` context annotation on pre-sim OL diagnostics (`Laremy Tunsil` on `WAS@ARI`), and (3) `sovereign_v61` backup-QB Bayesian posterior hierarchy (`backup_mean <= min(-0.125, primary_mean - 0.095)` + `(1 - p_qb1)` sack/completion/INT degradation) so `QB1 -> Backup QB` degrades monotonically on all 32 teams including injured-OL `NE@LAC`.
+  - Upgraded `scripts/ops/build_week12_sunday_sniper_card.py` from `SITUATIONAL_ONLY` (`ENGINE1_CALIBRATED_PRIMARY`) to full 3-engine spread-scale reconciliation (`MULTI_ENGINE_COHERENT` / `CROSS_ENGINE_DISAGREEMENT_PASS`) across all `11` games (`2` official Sniper releases: `NYG -5.5` `-110` `p_mean=0.5595`, `p_low_90=0.5416` and `NE -3` `-101` `p_mean=0.5563`, `p_low_90=0.5415`; `9 PASS`, `CAR@TB` held at `CROSS_ENGINE_DISAGREEMENT_PASS`), and rolled forward `apps/web/lib/slate/week12-sovereign-sealed-slate.json` + `current-sovereign-sealed-slate.json` + `data/audits/sovereign_slate_manifest_latest.json` (`NE @ LAC`, `16` Week 12 dossiers discovered).
+  - Executed the 6-axis counterfactual perturbation battery (`QB1 -> Backup QB`, `WR1/RB1 Out`, `2x OL Out + TE1 Chip Tax`, `62F/4mph -> 28F/22mph Weather Shock`, `Coach PROE/4th-Down/RZ/Blitz Shift`, and `Market Steam + Rule 106 ML-Origin Veto` proving `0.000000` pre-Stage-5 bookmaker contamination and `0.00e+00` yardage conservation residual), writing pure-ASCII `data/audits/week12_sunday_nov29_sensitivity_and_projections_2026_11_28.json` and `docs/predictions/research/2026-11-28/week12-sunday-nov29-full-slate-projections-and-sensitivity-audit.md`.
+- **What was proven**:
+  - `run_week12_sunday_sensitivity_and_harmony_suite.py` + `pytest -v tests/test_week12_sunday_sensitivity_and_coach_wiring.py` (`13/13` passed), `run_pregame_consistency_gate.py --season 2026 --week 12 --phase pre_slate --offline --strict` (`17/17` invariants, `0` advisories), `connected-workflow-dossier-guard.py`, `pre_sim_total_intelligence_gate.py`, `master_module_accountability_registry.py` (`1,187/1,187`, `0` unclassified), `week12-sovereign-loader.test.ts` (`11/11`), `verify_sovereign_week12_web_bridge.ts`, and `trust-gate.mjs` (`0` banned phrases).
+- **What was NOT done**:
+  - Did NOT run `git commit` or merge `PR #1311` (`w2-s02` runs full build/guardrails next, and `w3-s01` handles commit/push).
+- **Next role must do**:
+  - Complete `w2-s02` full production web build & guardrails, then `w3-s01` branch push and `/api/health` check without merging to `main` without Motif.
+
+---
+
 ## 2026-11-28 (`TASK-108` + `AGENT_BRIEF` Parts 1-3, Unified v6 Sync, Shin/Baker-McHale Sidecar, `/tools/promo-ev` & `/rewards`)
 
 - **What changed**:

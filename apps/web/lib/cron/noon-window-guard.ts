@@ -57,7 +57,8 @@ const CANONICAL_WINDOWS_CT: Readonly<Record<string, readonly number[]>> = {
     7 * 60, // 07:00 CT International T-90m
     10 * 60 + 30, // 10:30 CT Sunday Early T-90m
     12 * 60, // 12:00 CT Noon Master Window #3
-    13 * 60 + 55, // 13:55 CT Sunday Late T-90m
+    13 * 60 + 55, // 13:55 CT Sunday Late A T-90m (13:25..14:25 CT)
+    14 * 60 + 55, // 14:55 CT Sunday Late B pre-kickoff window (14:25..15:24 CT, clamped < 15:25 CT)
     17 * 60 + 50, // 17:50 CT SNF T-90m
     18 * 60 + 30, // 18:30 CT NCAAF Sunday Opener window
   ],
@@ -139,6 +140,16 @@ export function canMintSignalPicksNow(
 
   const targets = CANONICAL_WINDOWS_CT[clock.weekday] ?? [];
   for (const target of targets) {
+    if (clock.weekday === "Sun" && target === 12 * 60 && currentMinutes >= 12 * 60) {
+      continue;
+    }
+    if (
+      clock.weekday === "Sun" &&
+      target === 14 * 60 + 55 &&
+      currentMinutes >= 15 * 60 + 25
+    ) {
+      continue;
+    }
     if (Math.abs(currentMinutes - target) <= WINDOW_HALF_WIDTH_MINUTES) {
       return { allowed: true, reason: "within_canonical_seal_window" };
     }

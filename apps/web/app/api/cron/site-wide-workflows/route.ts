@@ -13,6 +13,11 @@
 import { NextResponse } from "next/server";
 import { cronAuthErrorBearerOnly } from "@/lib/cron/authorize";
 import { isNeonQuietWindow } from "@/lib/cron/neon-quiet-window";
+import {
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { resolveInferenceLane } from "@/lib/inference/multi-provider-router";
 import { runSiteWideWorkflowFabric } from "@/lib/autonomy/site-wide-workflow-fabric";
 
@@ -25,6 +30,9 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (denied) return denied;
 
   const url = new URL(request.url);
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
+    return neonSleepSkipResponse("site-wide-workflows");
+  }
   const dryRunParam = url.searchParams.get("dryRun");
   const dryRun = dryRunParam === "0" || dryRunParam === "false" ? false : true;
   const executeInference = url.searchParams.get("execute") === "1" && !dryRun;

@@ -20,7 +20,11 @@
 
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
-import { isNeonSleepWindow, neonSleepSkipResponse } from "@/lib/cron/neon-sleep-window";
+import {
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { probePregameCadenceObservation } from "@/lib/autonomy/pregame-cadence-probe";
 import { probeStorefrontAndCloudHealth } from "@/lib/autonomy/storefront-and-cloud-probe";
 import { computeLiveCapabilityProbes } from "@/lib/health/live-capability-probes";
@@ -129,7 +133,7 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (denied) return denied;
 
   const url = new URL(request.url);
-  if (isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
     return neonSleepSkipResponse("health-alert");
   }
 

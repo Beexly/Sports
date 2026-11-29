@@ -374,10 +374,12 @@ def test_pillar6_gameday_cadence_schedule_and_command_chain():
 
     sched = build_gameday_cadence_schedule(season=2026, week=12)
     by_id = {w["window_id"]: w for w in sched["windows"]}
-    assert by_id["W12_THANKSGIVING_EARLY"]["cadence_trigger_utc"] == "2026-11-26T16:05:00Z"
+    assert by_id["W12_THANKSGIVING_EARLY"]["cadence_trigger_utc"] == "2026-11-26T16:35:00Z"
     assert by_id["W12_THANKSGIVING_LATE"]["cadence_trigger_utc"] == "2026-11-26T20:05:00Z"
     assert by_id["W12_THANKSGIVING_NIGHT"]["cadence_trigger_utc"] == "2026-11-26T23:55:00Z"
     assert by_id["W12_BLACK_FRIDAY"]["cadence_trigger_utc"] == "2026-11-27T18:35:00Z"
+    assert by_id["W12_SUNDAY_LATE_A"]["cadence_trigger_utc"] == "2026-11-29T19:38:00Z"
+    assert by_id["W12_SUNDAY_LATE_B"]["cadence_trigger_utc"] == "2026-11-29T19:58:00Z"
     assert {"away": "CHI", "home": "DET"} in by_id["W12_THANKSGIVING_EARLY"]["matchups"]
 
     dry = run_fail_closed_matchup_cadence("CHI", "DET", season=2026, week=12, dry_run=True)

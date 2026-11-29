@@ -562,7 +562,7 @@ function resolveMode(mode?: JarvisJynxBrainMode, prompt?: string): JarvisJynxBra
     return mode;
   }
   const lower = (prompt ?? "").toLowerCase();
-  if (lower.includes("dfs") || lower.includes("lineup") || lower.includes("draftkings") || lower.includes("fanduel")) {
+  if (lower.includes("dfs") || lower.includes("lineup") || lower.includes("draftkings")) {
     return "dfs_picking";
   }
   if (lower.includes("content") || lower.includes("post") || lower.includes("carousel") || lower.includes("reel")) {
@@ -707,7 +707,7 @@ export function runJarvisJynxAutonomousBrain(req: {
     content_making:
       `Jarvis x Jynx Content Engine (${modelUsed}) synthesized paywall-clean X copy, IG carousel slides, and a 25-second chalkboard reel script grounded in our 132 IG + 100 X social corpus and verified season ledger: ${PUBLIC_RECORD_LINE}.`,
     dfs_picking:
-      `Jarvis x Jynx DFS Optimizer (${modelUsed}) generated our 14-player core pool and 2 optimal DraftKings/FanDuel lineups (${STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.projectedPts} Cash Flagship & ${STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.gppTournament.projectedPts} GPP Stack) with Stage 0 roster hygiene and Nov 1 pull-list exclusions enforced.`,
+      `Jarvis x Jynx DFS Optimizer (${modelUsed}) generated our 14-player core pool and 2 optimal DraftKings lineups (${STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.projectedPts} Cash Flagship & ${STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.gppTournament.projectedPts} GPP Stack) with Stage 0 roster hygiene and Nov 1 pull-list exclusions enforced.`,
     bet_predicting:
       `Jarvis x Jynx 5-Stage Bet Predictor (${modelUsed}) evaluated all 360-degree board markets using Sinkhorn-Knopp optimal transport (L1=${specialistExec.sinkhornResidual.toExponential(2)}) and PageIndex vectorless tree RAG while enforcing PASS discipline on over-steamed spreads.`,
     corpus_and_gsi:

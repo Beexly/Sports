@@ -76,6 +76,23 @@ export const FREE_TNF_GAME_ENVIRONMENT_ANALYTICS = {
   recordUrl: "/record",
 } as const;
 
+export const ACTIVE_WEEK12_SUNDAY_ENVIRONMENT_ANALYTICS = {
+  season: 2026,
+  week: 12,
+  matchup: "NE @ LAC | NO @ CIN | SEA @ SF | LV @ CLE | CAR @ TB",
+  featuredMatchups: ["NE @ LAC", "NO @ CIN", "SEA @ SF", "LV @ CLE", "CAR @ TB"],
+  windowSlot: "Week 12 Sunday & MNF",
+  status: "SCHEDULED",
+  finalScore: null,
+  totalMarket: {
+    opened: 43.5,
+    closed: 43.5,
+  },
+  environmentNote:
+    "Week 12 Sunday Nov 29 and Monday Night Football cover 11 remaining NFL matchups headlined by NE @ LAC (3:05 PM CT), NO @ CIN (12:00 PM CT), SEA @ SF (3:25 PM CT), LV @ CLE on Sunday Night Football (7:20 PM CT), and CAR @ TB on Monday Night Football (7:15 PM CT). Official 90-minute inactive lists govern pre-kickoff role reallocation across Sunday Early, Sunday Late A and B, SNF, and MNF windows. Zero free picks are published here; official member releases and DraftKings rosters stay sealed behind /packages and graded outcomes live at /record.",
+  recordUrl: "/record",
+} as const;
+
 export const THALER_SEGREGATED_BUNDLE_VALUATION = {
   bundlePriceUsd: 49,
   standaloneSumUsd: 117,

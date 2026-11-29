@@ -11,4 +11,4 @@ tag = "v1"
 new_sqlite_classes = ["ImmortalControlAgent"]
 
 [triggers]
-crons = ["0 10 * * 2", "*/15 * * * *"]
+crons = ["0 13 * * 2", "*/15 0-7,13-23 * * *"]

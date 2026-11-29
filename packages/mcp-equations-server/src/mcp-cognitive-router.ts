@@ -665,6 +665,7 @@ export function routeInMemoryFourStage(
     readonly stageCLimit?: number;
     readonly clusterRedundancyGamma?: number;
     readonly tauHatCoach?: number;
+    readonly noiseVarianceSigma2?: number;
   } = {},
 ): StageDCoupledResult & { readonly contextMask: Uint32Array } {
   const mask = buildContextMask(signals);
@@ -674,7 +675,22 @@ export function routeInMemoryFourStage(
     limit: opts.stageCLimit ?? STAGE_C_LIMIT,
     clusterRedundancyGamma: opts.clusterRedundancyGamma,
   });
-  const dRes = stageD(stageCResults, { tauHatCoach: opts.tauHatCoach });
+  // Top Stage-C orthogonalized matrix premises carry macro-logit effects (s_0 ~ 0.22);
+  // per-premise sampling error variance over measured sample size N is s_0^2 / mean(N).
+  const firing = signals.filter(
+    (s) => Number.isFinite(s.displacement) && Math.abs(s.displacement) > 0 && s.n >= MIN_SAMPLE,
+  );
+  const meanSampleN =
+    firing.length > 0
+      ? firing.reduce((acc, s) => acc + s.n, 0) / firing.length
+      : MIN_SAMPLE;
+  const calibratedSigma2 =
+    opts.noiseVarianceSigma2 ??
+    (firing.length > 0 ? (0.22 * 0.22) / Math.max(MIN_SAMPLE, meanSampleN) : 0.0025);
+  const dRes = stageD(stageCResults, {
+    tauHatCoach: opts.tauHatCoach,
+    noiseVarianceSigma2: calibratedSigma2,
+  });
   return {
     ...dRes,
     contextMask: mask,

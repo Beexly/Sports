@@ -40,7 +40,7 @@ export interface WorkerHeartbeatRecord {
   readonly universe: "GSE_SPORTS" | "GSI_SCIENCE" | "STEALTH_SKELETON_LLM" | "SHARED_AUTONOMOUS_BUS";
   readonly endpoint_or_port: string;
   readonly compute_lane: string;
-  readonly status: "ACTIVE" | "STANDBY_BURST";
+  readonly status: "ACTIVE" | "STANDBY_BURST" | "RETIRED_SUNSET_2026_12_31";
   readonly last_heartbeat_iso: string;
 }
 
@@ -108,9 +108,9 @@ export const AUTONOMOUS_FLEET_DEFAULT_NODES: readonly WorkerHeartbeatRecord[] = 
   {
     worker_id: "google_jules_healer",
     universe: "SHARED_AUTONOMOUS_BUS",
-    endpoint_or_port: "https://jules.googleapis.com/v1alpha/sessions",
-    compute_lane: "google_jules_v1alpha_autonomous_patch",
-    status: "ACTIVE",
+    endpoint_or_port: "disabled://google-jules-retired-sunset-2026-12-31",
+    compute_lane: "retired_sunset_2026_12_31_disabled",
+    status: "RETIRED_SUNSET_2026_12_31",
     last_heartbeat_iso: "2026-11-06T22:00:00Z",
   },
   {
@@ -133,10 +133,10 @@ export const WEEKLY_NFL_LIFECYCLE_PHASES: ReadonlyArray<{
   {
     phase: "PHASE_1_TUESDAY_0400_CT_MASTER_LOCK",
     order: 1,
-    schedule_ct: "Tuesday 04:00 CT",
+    schedule_ct: "Tuesday 07:00 CT (13:00 UTC)",
     prerequisite: null,
     description:
-      "Advance canonical NFL week, snapshot opening lines, and synchronize the live proof-of-record settlement ledger via /record.",
+      "Advance canonical NFL week after the 02:30-06:30 CT Neon sleep window, snapshot opening lines, and synchronize the live proof-of-record settlement ledger via /record.",
   },
   {
     phase: "PHASE_2_STAGE_1_2_SITUATIONAL_FIRST",

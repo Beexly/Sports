@@ -261,7 +261,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeProductId: "prod_VX400OaIktCGLb",
     stripePriceId: "price_1UVzsfQ2wPZMxx606fYPjKEJ",
     stripeLookupKey: "gse-pack-sunday-nfl-5pct-slate",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Black Friday DEN @ PIT ({{PRIMETIME}}) & Week 12 Sunday Game Calls",
       "1Q / 1H / 2Q Opening Script Derivatives + Team Total Over/Under Calls",
@@ -301,7 +301,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeProductId: "prod_VX40XMRjV4FiJl",
     stripePriceId: "price_1UVzseQ2wPZMxx60VqAfAyNe",
     stripeLookupKey: "gse-pack-sgp-correlation-basket",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Black Friday DEN @ PIT & Sunday Skill, QB & Role Replacement Player Props",
       "Giveaway-Anchor x High-Confidence Plus-Money 2-Leg Parlay Baskets",
@@ -339,7 +339,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeProductId: "prod_VX400OaIktCGLb",
     stripePriceId: "price_1UWjT2Q2wPZMxx60OrkMpGvF",
     stripeLookupKey: "gse-pack-redzone-dfs-pro-pack",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Black Friday DEN @ PIT Showdown + Sunday Classic Optimal Lineups (Cash + GPP)",
       "14-Player Position Core Pool with Active Snap-Share & Role Audits",
@@ -377,7 +377,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeProductId: "prod_VX40T4RNpoNNIp",
     stripePriceId: "price_1UVzsfQ2wPZMxx60ozEJ1P3n",
     stripeLookupKey: "gse-pack-week8-all-access",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Active Week 12 Slate: Black Friday DEN @ PIT ({{PRIMETIME}}) + Sunday Main",
       "Every Pack Included: Main Lines, Skill/QB Props, 2-Leg Parlays, IDP, Anytime TD & 1Q/1H",
@@ -417,7 +417,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeProductId: "prod_VX406TulqtZwJJ",
     stripePriceId: "price_1UVzsdQ2wPZMxx60lqO3TLbQ",
     stripeLookupKey: "gse-pack-week8-defense-idp",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "LB Tackle-Funnel & Edge Sack Props Across Black Friday (DEN @ PIT) & Sunday Main",
       "Injury-Audited Pass-Rush & Tackle Reads Calibrated Below Strict Conjunction Ceilings (Up to 70/100)",
@@ -448,7 +448,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeProductId: "prod_VX40XMRjV4FiJl",
     stripePriceId: "price_1UVzseQ2wPZMxx60VqAfAyNe",
     stripeLookupKey: "gse-pack-week8-anytime-td",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Inside-the-5 Goal-Line & Red-Zone Anytime TD Plays Across Black Friday & Sunday Main",
       "Calibrated Anytime TD Confidence Ratings With Two-Sided Sportsbook Price Limits",
@@ -479,7 +479,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeProductId: "prod_VX40XMRjV4FiJl",
     stripePriceId: "price_1UVzseQ2wPZMxx60VqAfAyNe",
     stripeLookupKey: "gse-pack-week8-parlay-sgp",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Includes Week 12 Black Friday & Sunday Correlated SGP Card",
       "Giveaway-Anchor x High-Conviction 2-Leg Plus-Money Parlay Baskets",
@@ -510,7 +510,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeProductId: "prod_VX400OaIktCGLb",
     stripePriceId: "price_1UVzsfQ2wPZMxx606fYPjKEJ",
     stripeLookupKey: "gse-pack-week8-kicking-1q-1h",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Week 12 Black Friday & Sunday 1Q / 1H Scripted Drive Calls + Team Total Derivatives",
       "Kicker Field Goals Made Over 1.5 Reads Powered by Red-Zone Stall & 4th-Down Field Goal Tendencies",
@@ -541,7 +541,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeProductId: "prod_VX400OaIktCGLb",
     stripePriceId: "price_1UWjT2Q2wPZMxx60OrkMpGvF",
     stripeLookupKey: "gse-pack-redzone-dfs-pro-pack",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Complete Week 12 Black Friday Showdown & Sunday Main Optimal Lineups (Cash + GPP)",
       "Expanded 14-Player Core Pool: 2 QBs, 4 RBs, 4 WRs, 2 TEs & 2 DSTs with Matchup Writeups",
@@ -574,7 +574,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeProductId: "prod_VX40T4RNpoNNIp",
     stripePriceId: "price_1UVzsfQ2wPZMxx60ozEJ1P3n",
     stripeLookupKey: "gse-pack-week8-all-access",
-    gamesCount: 13,
+    gamesCount: 11,
     highlights: [
       "Unlocks Active Week 12 Packs: Black Friday (DEN @ PIT) + Sunday Main Slate",
       "Main Lines + Skill/QB Props + Defense/IDP + Anytime TDs + Correlated SGPs + Kicking/1Q/1H Derivatives",

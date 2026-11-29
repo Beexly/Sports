@@ -1,0 +1,4191 @@
+{
+  "schema": "gse_week12_sunday_projections_and_6axis_sensitivity_v1",
+  "generated_at_utc": "2026-11-29T06:39:18Z",
+  "season": 2026,
+  "week": 12,
+  "games_count": 11,
+  "dossiers_regenerated": 0,
+  "dossiers_verified_cached": 11,
+  "three_engine_harmony": {
+    "all_11_games_upgraded_from_situational_only": true,
+    "sniper_card_approved_count": 0,
+    "sniper_card": [],
+    "sovereign_primary_matchup": "NE @ LAC",
+    "sovereign_receipt_sha256": "3c9ebee7959708689d6e527a1dd4c028b20daf8587f614b74056b28427f1f092",
+    "sovereign_manifest_games_discovered": 16
+  },
+  "motif_nov28_sweep_corpus_and_integrity_summary": {
+    "schema": "gse.motif_nov28_corpus_and_integrity_summary.v1",
+    "st_trilogy_zero_sum_residual": 0.0,
+    "ep_curve_knots": {
+      "own_10": 0.0995,
+      "own_20": 0.59,
+      "own_25": 0.8554,
+      "own_30": 1.0821,
+      "own_35": 1.2855,
+      "own_50": 1.9961,
+      "opp_20_own_80": 3.4878
+    },
+    "corpus_dedup_summary": {
+      "manifest_raw_records": 15326,
+      "manifest_unique_records": 15325,
+      "manifest_duplicates_removed": 1,
+      "all_66_files_raw_lines": 16242,
+      "all_66_files_unique_records": 15325,
+      "betr_verdict_monotonicity": true
+    },
+    "quarantined_items": {
+      "2126190863286219063": {
+        "item_key": "2126190863286219063",
+        "author": "@nfl_simulator",
+        "title_or_hook": "Deserve-to-Win, KC @ BUF (conflicting figures)",
+        "status": "UNVERIFIED / QUARANTINED",
+        "reason": "UNVERIFIED / QUARANTINED: @nfl_simulator KC@BUF Deserve-to-Win self-contradiction (watchlist post prints 78/22 KC while feed post prints 50/50 for the same 13-10 game)."
+      }
+    },
+    "canonical_roster_rulings_verified": {
+      "Geno Smith": "NYJ",
+      "Mike Evans": "SF"
+    },
+    "awowy_variance_reduction": {
+      "n_split_players": 325,
+      "unregularized_wowy_var": 0.017664,
+      "ridge_awowy_var": 9.4e-05,
+      "stabilized": true
+    },
+    "sharpshotcalc_ridge_verification": {
+      "team": "DEN",
+      "norm_team": "DEN",
+      "raw_off_epa": 0.02933,
+      "sched_adj_off_epa": 0.04781,
+      "raw_def_epa": -0.00041,
+      "sched_adj_def_epa": -0.03186,
+      "sched_adj_net_epa": 0.07967,
+      "sos_epa": 0.02585,
+      "def_epa_rank_raw": 14,
+      "def_epa_rank_sched_adj": 6,
+      "def_rank_jump_raw_minus_adj": 8,
+      "pass_def_tier": "TOP_8"
+    },
+    "ten_jax_sunday_nov29_deadline_test": {
+      "matchup": "TEN @ JAX",
+      "source_item_key": "2126377572774891532",
+      "jax_expl20_off_rate": 0.1067,
+      "jax_expl20_off_nfl_rank": 2,
+      "jax_deep15_attempt_share": 0.2117,
+      "ten_expl20_def_allowed_rate": 0.1035,
+      "ten_expl20_def_worst_nfl_rank": 1,
+      "ten_def_pass_epa_allowed": 0.2295,
+      "jax_off_explosive_matchup_delta": 0.05143,
+      "ten_off_explosive_matchup_delta": -0.03402,
+      "net_jax_minus_ten_explosive_asymmetry": 0.08545,
+      "asymmetry_confirmed": true
+    },
+    "sea_sf_purdy_out_mac_jones_readiness": {
+      "sf_confirmed_qb1": "Mac Jones",
+      "purdy_in_excluded_players": true,
+      "espn_status": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "axis1_purdy_to_mac_jones_score_delta_pts": -4.46,
+      "axis1_purdy_to_mac_jones_win_prob_delta": -0.1632
+    },
+    "context_packet_gap3_audit": {
+      "packets_audited": 16,
+      "non_zero_rest_diff_packets": 8,
+      "non_zero_tz_delta_packets": 12,
+      "honest_unposted_referee_packets": 16,
+      "distinct_off_schemes": 7,
+      "distinct_def_shells": 4,
+      "sample_packets": {
+        "2026_12_LV_CLE": {
+          "rest_differential_days": 7.0,
+          "timezone_delta_hours": -3.0,
+          "temp_f": 39.9,
+          "wind_mph": 9.9,
+          "referee_crew": "UNPOSTED_PREGAME_LEAGUE_NEUTRAL",
+          "referee_assignment_status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "offensive_scheme": "HEAVY_12_13_PERSONNEL_MODERN",
+          "defensive_shell": "COVER_3_BUZZ",
+          "pass_protection": "STAY"
+        },
+        "2026_12_NE_LAC": {
+          "rest_differential_days": -7.0,
+          "timezone_delta_hours": 3.0,
+          "temp_f": 70.0,
+          "wind_mph": 0.0,
+          "referee_crew": "UNPOSTED_PREGAME_LEAGUE_NEUTRAL",
+          "referee_assignment_status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "offensive_scheme": "POWER_GAP_SMASHMOUTH",
+          "defensive_shell": "COVER_1_PLUG",
+          "pass_protection": "HALF_SLIDE_3_JET"
+        },
+        "2026_12_SEA_SF": {
+          "rest_differential_days": -7.0,
+          "timezone_delta_hours": 0.0,
+          "temp_f": 62.1,
+          "wind_mph": 5.7,
+          "referee_crew": "UNPOSTED_PREGAME_LEAGUE_NEUTRAL",
+          "referee_assignment_status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "offensive_scheme": "SHANAHAN_MCVAY_OUTSIDE_ZONE",
+          "defensive_shell": "COVER_6",
+          "pass_protection": "STAY"
+        },
+        "2026_12_TEN_JAX": {
+          "rest_differential_days": 0.0,
+          "timezone_delta_hours": -1.0,
+          "temp_f": 53.6,
+          "wind_mph": 9.7,
+          "referee_crew": "UNPOSTED_PREGAME_LEAGUE_NEUTRAL",
+          "referee_assignment_status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "offensive_scheme": "AIR_CORYELL",
+          "defensive_shell": "COVER_4_QUARTERS",
+          "pass_protection": "STAY"
+        }
+      }
+    },
+    "galaxy_sports_hq_nov21_28_x_analytics_summary": {
+      "x_analytics_posts_audited": 13,
+      "mahomes_under_238_5_pass_yds": "HIT (174 actual passing yards vs 238.5 line)",
+      "mahomes_under_21_5_completions": "HIT (16 actual completions vs 21.5 line)",
+      "public_x_thanksgiving_card_record": "0-4-0",
+      "public_x_thanksgiving_root_cause": "Uncalibrated public social 4-leg slate volume vs high-scoring indoor DET/DAL environments before Hurdle-Gamma and dome alpha_env=45.0 gates",
+      "official_holiday_sniper_thu_fri_record": "3-0-0",
+      "official_holiday_sniper_thu_fri_units": "+1.3223u",
+      "post_nov19_spam_label_impressions_range": "5-10",
+      "reply_promo_policy": "STRICT_ZERO_PROMO_OR_FUNNEL_LINKS_IN_REPLIES"
+    }
+  },
+  "eleven_game_projections": [
+    {
+      "matchup": "NO @ CIN",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "master_bundle_sha256": "bf730eb8f9f5267cdd2dee415b3fc762299efe9c502d7ba6cf2bdd7289f3043a",
+      "zero_bookmaker_pre_stage5_seal_sha256": "d49e7ace6dc033117c9d758431fa5ac84f35598f1a30321632b941cdcfa93dba",
+      "confirmed_qb1": {
+        "NO": "Tyler Shough",
+        "CIN": "Joe Burrow"
+      },
+      "excluded_players_count": 10,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "NO @ CIN",
+        "causal_max_week": 11,
+        "away": {
+          "team": "NO",
+          "opponent": "CIN",
+          "st_epa_per_play": -0.02986,
+          "avg_drive_start_own_yl": 30.076,
+          "opp_drive_start_own_yl": 33.346,
+          "drive_start_ep_delta": -0.09496,
+          "fair_catch_ep_delta": 0.05624,
+          "rank_tax_epa": 0.00153,
+          "rank_tax_positions": -1.0,
+          "neutral_band_dropback_rate": 0.5778,
+          "neutral_band_proe": 0.0221,
+          "neutral_band_epa_per_play": -0.03883,
+          "sched_adj_off_epa": -0.03255,
+          "sched_adj_def_epa": 0.05158,
+          "opp_sched_adj_def_epa": 0.05107,
+          "opp_def_sched_vs_raw_gap": 0.03131,
+          "sos_epa": -0.00853,
+          "explosive_pass_matchup_delta": -0.01543,
+          "under_front_rush_drift_delta": 0.12287,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.41729,
+          "vskf_sigma2_var": 0.30058,
+          "vskf_elo_equiv": 1427.51,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0151,
+            "2_any_a": 5.304,
+            "3_cpoe": 0.0005,
+            "4_weather_adj_cpoe": 0.0005,
+            "5_drop_penalty_adj_pass_epa": 0.0211,
+            "6_total_passing_production_pg": 247.5,
+            "7_quick_throw_share_le5": 0.5662,
+            "8_third_down_epa": -0.0877,
+            "9_blitz_pressure_proxy_epa": -0.2402,
+            "10_success_rate": 0.4455,
+            "11_adot": 7.486,
+            "12_air_yards_pct": 0.5933,
+            "13_explosive_pass_rate": 0.12,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.04
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.2807,
+            "st_epa_holistic_tilt": -0.00836,
+            "st_fg_prob_tilt": -0.01412,
+            "neutral_proe_pass_tilt": 0.00442,
+            "ridge_and_rank_tax_epa_tilt": 0.00979,
+            "explosive_deep_share_tilt": -0.00432,
+            "explosive_ypc_tilt": -0.037,
+            "under_front_rypc_tilt": 0.1352
+          }
+        },
+        "home": {
+          "team": "CIN",
+          "opponent": "NO",
+          "st_epa_per_play": 0.01417,
+          "avg_drive_start_own_yl": 32.184,
+          "opp_drive_start_own_yl": 26.66,
+          "drive_start_ep_delta": 0.17516,
+          "fair_catch_ep_delta": -0.02743,
+          "rank_tax_epa": 0.0015,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.6469,
+          "neutral_band_proe": 0.0914,
+          "neutral_band_epa_per_play": 0.0809,
+          "sched_adj_off_epa": 0.15598,
+          "sched_adj_def_epa": 0.05107,
+          "opp_sched_adj_def_epa": 0.05158,
+          "opp_def_sched_vs_raw_gap": 0.00723,
+          "sos_epa": -0.01177,
+          "explosive_pass_matchup_delta": 0.00169,
+          "under_front_rush_drift_delta": -0.20438,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.57285,
+          "vskf_sigma2_var": 0.29972,
+          "vskf_elo_equiv": 1599.51,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": 0.2427,
+            "2_any_a": 8.244,
+            "3_cpoe": 0.0967,
+            "4_weather_adj_cpoe": 0.0967,
+            "5_drop_penalty_adj_pass_epa": 0.2745,
+            "6_total_passing_production_pg": 315.1,
+            "7_quick_throw_share_le5": 0.5632,
+            "8_third_down_epa": 0.2563,
+            "9_blitz_pressure_proxy_epa": 0.049,
+            "10_success_rate": 0.5528,
+            "11_adot": 7.208,
+            "12_air_yards_pct": 0.5771,
+            "13_explosive_pass_rate": 0.1282,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0226
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.6781,
+            "st_epa_holistic_tilt": 0.00397,
+            "st_fg_prob_tilt": 0.00744,
+            "neutral_proe_pass_tilt": 0.01828,
+            "ridge_and_rank_tax_epa_tilt": 0.00209,
+            "explosive_deep_share_tilt": 0.00047,
+            "explosive_ypc_tilt": 0.0041,
+            "under_front_rypc_tilt": -0.18
+          }
+        },
+        "zero_bookmaker_seal_sha256": "7cf0ce0f29c63d105d82a071a0b79f7b4c99d04a2dd7d95af6ed0217bef9eee3"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0,
+        "home_proe": 0.0144,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": 0.178665,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": 0.058017,
+        "ts_master_situational_aggregator": 0.005249,
+        "python_equation_gate": 0.115399
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/NO_CIN_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.804055,
+      "ts_stage_d_james_stein_shrinkage": 0.677918,
+      "python_stage_d_james_stein_shrinkage": 0.930192,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1288052,
+      "away_score_mean": 11.93,
+      "home_score_mean": 25.17,
+      "projected_total_mean": 37.1,
+      "projected_home_margin_mean": 13.24,
+      "away_win_prob": 0.1369,
+      "home_win_prob": 0.8575,
+      "v61_team_means": {
+        "away_pass_yds_mean": 165.7,
+        "home_pass_yds_mean": 312.5,
+        "away_rush_yds_mean": 116.6,
+        "home_rush_yds_mean": 103.3,
+        "away_plays_mean": 62.5,
+        "home_plays_mean": 66.3
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "NO": {
+            "team_pass_yds_mean": 165.7,
+            "boarded_rec_yds_sum": 144.24,
+            "other_depth_rec_yds_mean": 21.46,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 116.55,
+            "boarded_rush_yds_sum": 73.03,
+            "other_depth_rush_yds_mean": 43.52,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "CIN": {
+            "team_pass_yds_mean": 312.46,
+            "boarded_rec_yds_sum": 276.67,
+            "other_depth_rec_yds_mean": 35.79,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 103.34,
+            "boarded_rush_yds_sum": 103.34,
+            "other_depth_rush_yds_mean": 0.0,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Joe Burrow",
+          "team": "CIN",
+          "pass_yds_mean": 312.5,
+          "pass_yds_p50": 310.0,
+          "rush_yds_mean": 9.9
+        },
+        {
+          "name": "Tyler Shough",
+          "team": "NO",
+          "pass_yds_mean": 165.7,
+          "pass_yds_p50": 163.0,
+          "rush_yds_mean": 18.3
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Chase Brown",
+          "team": "CIN",
+          "rush_yds_mean": 70.0,
+          "rush_yds_p50": 68.0,
+          "rec_yds_mean": 27.8
+        },
+        {
+          "name": "Kendre Miller",
+          "team": "NO",
+          "rush_yds_mean": 44.7,
+          "rush_yds_p50": 42.0,
+          "rec_yds_mean": 7.0
+        },
+        {
+          "name": "Samaje Perine",
+          "team": "CIN",
+          "rush_yds_mean": 23.1,
+          "rush_yds_p50": 21.0,
+          "rec_yds_mean": 11.2
+        },
+        {
+          "name": "Travis Etienne",
+          "team": "NO",
+          "rush_yds_mean": 9.8,
+          "rush_yds_p50": 9.0,
+          "rec_yds_mean": 6.6
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Ja'Marr Chase",
+          "team": "CIN",
+          "position": "WR",
+          "rec_yds_mean": 95.6,
+          "rec_yds_p50": 92.0
+        },
+        {
+          "name": "Tee Higgins",
+          "team": "CIN",
+          "position": "WR",
+          "rec_yds_mean": 59.5,
+          "rec_yds_p50": 56.0
+        },
+        {
+          "name": "Chris Olave",
+          "team": "NO",
+          "position": "WR",
+          "rec_yds_mean": 54.6,
+          "rec_yds_p50": 52.0
+        },
+        {
+          "name": "Devaughn Vele",
+          "team": "NO",
+          "position": "WR",
+          "rec_yds_mean": 34.2,
+          "rec_yds_p50": 32.0
+        },
+        {
+          "name": "Jordyn Tyson",
+          "team": "NO",
+          "position": "WR",
+          "rec_yds_mean": 26.2,
+          "rec_yds_p50": 24.0
+        },
+        {
+          "name": "Mike Gesicki",
+          "team": "CIN",
+          "position": "TE",
+          "rec_yds_mean": 24.3,
+          "rec_yds_p50": 22.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "NO +9.5",
+          "american_odds": -105,
+          "market_prob_devig": 0.4892,
+          "post_sim_prob": 0.3506,
+          "net_edge": -0.1386,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "CIN -9.5",
+          "american_odds": -115,
+          "market_prob_devig": 0.5108,
+          "post_sim_prob": 0.6494,
+          "net_edge": 0.1386,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 48.5",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "post_sim_prob": 0.148,
+          "net_edge": -0.3509,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 48.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "post_sim_prob": 0.852,
+          "net_edge": 0.3509,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "NO ML",
+          "american_odds": 429,
+          "market_prob_devig": 0.1818,
+          "post_sim_prob": 0.1369,
+          "net_edge": -0.0449,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "CIN ML",
+          "american_odds": -570,
+          "market_prob_devig": 0.8182,
+          "post_sim_prob": 0.8575,
+          "net_edge": 0.0393,
+          "confidence_score": "66/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "NYG @ IND",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "master_bundle_sha256": "6d0ae18f1c8423cfba664ad359268d5a817478ded4bedb0cf98f8a79a15f9242",
+      "zero_bookmaker_pre_stage5_seal_sha256": "d6c1b65b3dc6a8c6b17fd9a7cea404634b4a61aa495e3c159d04d91502f0fc90",
+      "confirmed_qb1": {
+        "NYG": "J.J. McCarthy",
+        "IND": "Anthony Richardson Sr."
+      },
+      "excluded_players_count": 38,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "NYG @ IND",
+        "causal_max_week": 11,
+        "away": {
+          "team": "NYG",
+          "opponent": "IND",
+          "st_epa_per_play": 0.00922,
+          "avg_drive_start_own_yl": 31.445,
+          "opp_drive_start_own_yl": 28.688,
+          "drive_start_ep_delta": 0.06395,
+          "fair_catch_ep_delta": -0.10932,
+          "rank_tax_epa": 0.00094,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.565,
+          "neutral_band_proe": -0.00718,
+          "neutral_band_epa_per_play": 0.09172,
+          "sched_adj_off_epa": -0.00896,
+          "sched_adj_def_epa": -0.00253,
+          "opp_sched_adj_def_epa": 0.03232,
+          "opp_def_sched_vs_raw_gap": -0.00893,
+          "sos_epa": -0.01324,
+          "explosive_pass_matchup_delta": 0.04358,
+          "under_front_rush_drift_delta": -0.05311,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.1513,
+          "vskf_sigma2_var": 0.29986,
+          "vskf_elo_equiv": 1526.28,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": 0.0331,
+            "2_any_a": 6.357,
+            "3_cpoe": -0.0145,
+            "4_weather_adj_cpoe": -0.0099,
+            "5_drop_penalty_adj_pass_epa": 0.0868,
+            "6_total_passing_production_pg": 229.2,
+            "7_quick_throw_share_le5": 0.4507,
+            "8_third_down_epa": -0.1122,
+            "9_blitz_pressure_proxy_epa": -0.035,
+            "10_success_rate": 0.3933,
+            "11_adot": 10.556,
+            "12_air_yards_pct": 0.6186,
+            "13_explosive_pass_rate": 0.2079,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.08
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.039,
+            "st_epa_holistic_tilt": 0.00258,
+            "st_fg_prob_tilt": -0.00666,
+            "neutral_proe_pass_tilt": -0.00144,
+            "ridge_and_rank_tax_epa_tilt": -0.003,
+            "explosive_deep_share_tilt": 0.0122,
+            "explosive_ypc_tilt": 0.1046,
+            "under_front_rypc_tilt": -0.0584
+          }
+        },
+        "home": {
+          "team": "IND",
+          "opponent": "NYG",
+          "st_epa_per_play": 0.02873,
+          "avg_drive_start_own_yl": 30.315,
+          "opp_drive_start_own_yl": 31.308,
+          "drive_start_ep_delta": -0.03477,
+          "fair_catch_ep_delta": 0.05819,
+          "rank_tax_epa": -0.00165,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5124,
+          "neutral_band_proe": -0.03991,
+          "neutral_band_epa_per_play": -0.02147,
+          "sched_adj_off_epa": -0.11338,
+          "sched_adj_def_epa": 0.03232,
+          "opp_sched_adj_def_epa": -0.00253,
+          "opp_def_sched_vs_raw_gap": 0.00231,
+          "sos_epa": 0.00167,
+          "explosive_pass_matchup_delta": -0.01527,
+          "under_front_rush_drift_delta": -0.07014,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.62634,
+          "vskf_sigma2_var": 0.29154,
+          "vskf_elo_equiv": 1391.19,
+          "qb_14metric_summary": null,
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.0238,
+            "st_epa_holistic_tilt": 0.00804,
+            "st_fg_prob_tilt": 0.01023,
+            "neutral_proe_pass_tilt": -0.00798,
+            "ridge_and_rank_tax_epa_tilt": 0.00099,
+            "explosive_deep_share_tilt": -0.00427,
+            "explosive_ypc_tilt": -0.0366,
+            "under_front_rypc_tilt": -0.0772
+          }
+        },
+        "zero_bookmaker_seal_sha256": "ea250922c68d157635ae23ffdb2e374d10b5818311ce46f861bf473ebbe3ad2b"
+      },
+      "stage1a_proe": {
+        "away_proe": 0.0004,
+        "home_proe": -0.0065,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": -0.099064,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": -0.062924,
+        "ts_master_situational_aggregator": -0.003906,
+        "python_equation_gate": -0.032233
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/NYG_IND_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.761602,
+      "ts_stage_d_james_stein_shrinkage": 0.5928,
+      "python_stage_d_james_stein_shrinkage": 0.930404,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1277142,
+      "away_score_mean": 25.37,
+      "home_score_mean": 14.55,
+      "projected_total_mean": 39.92,
+      "projected_home_margin_mean": -10.82,
+      "away_win_prob": 0.7985,
+      "home_win_prob": 0.1941,
+      "v61_team_means": {
+        "away_pass_yds_mean": 228.5,
+        "home_pass_yds_mean": 117.2,
+        "away_rush_yds_mean": 162.7,
+        "home_rush_yds_mean": 174.4,
+        "away_plays_mean": 64.5,
+        "home_plays_mean": 63.3
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "NYG": {
+            "team_pass_yds_mean": 228.49,
+            "boarded_rec_yds_sum": 202.47,
+            "other_depth_rec_yds_mean": 26.01,
+            "rec_conservation_gap_yds": -0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 162.7,
+            "boarded_rush_yds_sum": 162.35,
+            "other_depth_rush_yds_mean": 0.34,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "IND": {
+            "team_pass_yds_mean": 117.16,
+            "boarded_rec_yds_sum": 83.69,
+            "other_depth_rec_yds_mean": 33.47,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 174.36,
+            "boarded_rush_yds_sum": 174.36,
+            "other_depth_rush_yds_mean": 0.0,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "J.J. McCarthy",
+          "team": "NYG",
+          "pass_yds_mean": 228.5,
+          "pass_yds_p50": 226.0,
+          "rush_yds_mean": 20.8
+        },
+        {
+          "name": "Anthony Richardson Sr.",
+          "team": "IND",
+          "pass_yds_mean": 117.2,
+          "pass_yds_p50": 114.0,
+          "rush_yds_mean": 6.7
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Jonathan Taylor",
+          "team": "IND",
+          "rush_yds_mean": 149.3,
+          "rush_yds_p50": 146.0,
+          "rec_yds_mean": 15.2
+        },
+        {
+          "name": "Cam Skattebo",
+          "team": "NYG",
+          "rush_yds_mean": 116.4,
+          "rush_yds_p50": 114.0,
+          "rec_yds_mean": 12.9
+        },
+        {
+          "name": "Devin Singletary",
+          "team": "NYG",
+          "rush_yds_mean": 18.7,
+          "rush_yds_p50": 17.0,
+          "rec_yds_mean": 3.5
+        },
+        {
+          "name": "DJ Giddens",
+          "team": "IND",
+          "rush_yds_mean": 18.3,
+          "rush_yds_p50": 17.0,
+          "rec_yds_mean": 0.7
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Malik Nabers",
+          "team": "NYG",
+          "position": "WR",
+          "rec_yds_mean": 72.8,
+          "rec_yds_p50": 69.0
+        },
+        {
+          "name": "Isaiah Likely",
+          "team": "NYG",
+          "position": "TE",
+          "rec_yds_mean": 53.5,
+          "rec_yds_p50": 50.0
+        },
+        {
+          "name": "Malachi Fields",
+          "team": "NYG",
+          "position": "WR",
+          "rec_yds_mean": 39.5,
+          "rec_yds_p50": 36.0
+        },
+        {
+          "name": "Laquon Treadwell",
+          "team": "IND",
+          "position": "WR",
+          "rec_yds_mean": 26.4,
+          "rec_yds_p50": 24.0
+        },
+        {
+          "name": "Tyler Warren",
+          "team": "IND",
+          "position": "TE",
+          "rec_yds_mean": 17.8,
+          "rec_yds_p50": 16.0
+        },
+        {
+          "name": "Darnell Mooney",
+          "team": "NYG",
+          "position": "WR",
+          "rec_yds_mean": 14.2,
+          "rec_yds_p50": 12.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "NYG -5.5",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "post_sim_prob": 0.6847,
+          "net_edge": 0.1792,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "IND +5.5",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "post_sim_prob": 0.3153,
+          "net_edge": -0.1792,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 41.5",
+          "american_odds": -111,
+          "market_prob_devig": 0.5033,
+          "post_sim_prob": 0.4225,
+          "net_edge": -0.0808,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 41.5",
+          "american_odds": -108,
+          "market_prob_devig": 0.4967,
+          "post_sim_prob": 0.5775,
+          "net_edge": 0.0808,
+          "confidence_score": "74/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "NYG ML",
+          "american_odds": -276,
+          "market_prob_devig": 0.7065,
+          "post_sim_prob": 0.7985,
+          "net_edge": 0.092,
+          "confidence_score": "76/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "IND ML",
+          "american_odds": 228,
+          "market_prob_devig": 0.2935,
+          "post_sim_prob": 0.1941,
+          "net_edge": -0.0994,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "NYJ @ MIA",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "master_bundle_sha256": "84559ddd9b4a3c28e55a03faa07bf60dab02b359c0b8343dbe18d1e1972f2ed8",
+      "zero_bookmaker_pre_stage5_seal_sha256": "6f66b607abb7ad95fee30e9dc43b17875d58c6a796ef6b988b0e18bdf113e3fe",
+      "confirmed_qb1": {
+        "NYJ": "Geno Smith",
+        "MIA": "Kyle McCord"
+      },
+      "excluded_players_count": 9,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "NYJ @ MIA",
+        "causal_max_week": 11,
+        "away": {
+          "team": "NYJ",
+          "opponent": "MIA",
+          "st_epa_per_play": 0.00738,
+          "avg_drive_start_own_yl": 31.056,
+          "opp_drive_start_own_yl": 29.34,
+          "drive_start_ep_delta": 0.03574,
+          "fair_catch_ep_delta": 0.0324,
+          "rank_tax_epa": -7e-05,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5336,
+          "neutral_band_proe": -0.01364,
+          "neutral_band_epa_per_play": 0.02657,
+          "sched_adj_off_epa": 0.00061,
+          "sched_adj_def_epa": 0.08398,
+          "opp_sched_adj_def_epa": 0.02125,
+          "opp_def_sched_vs_raw_gap": -0.03972,
+          "sos_epa": -0.00368,
+          "explosive_pass_matchup_delta": 0.00524,
+          "under_front_rush_drift_delta": 0.07802,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.54412,
+          "vskf_sigma2_var": 0.2923,
+          "vskf_elo_equiv": 1405.48,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": 0.0692,
+            "2_any_a": 6.818,
+            "3_cpoe": 0.0443,
+            "4_weather_adj_cpoe": 0.0461,
+            "5_drop_penalty_adj_pass_epa": 0.1258,
+            "6_total_passing_production_pg": 232.45,
+            "7_quick_throw_share_le5": 0.5591,
+            "8_third_down_epa": -0.0967,
+            "9_blitz_pressure_proxy_epa": -0.174,
+            "10_success_rate": 0.4638,
+            "11_adot": 7.454,
+            "12_air_yards_pct": 0.5316,
+            "13_explosive_pass_rate": 0.1446,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0304
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.2181,
+            "st_epa_holistic_tilt": 0.00207,
+            "st_fg_prob_tilt": 0.00387,
+            "neutral_proe_pass_tilt": -0.00273,
+            "ridge_and_rank_tax_epa_tilt": -0.0127,
+            "explosive_deep_share_tilt": 0.00147,
+            "explosive_ypc_tilt": 0.0126,
+            "under_front_rypc_tilt": 0.0858
+          }
+        },
+        "home": {
+          "team": "MIA",
+          "opponent": "NYJ",
+          "st_epa_per_play": -0.10266,
+          "avg_drive_start_own_yl": 28.979,
+          "opp_drive_start_own_yl": 35.126,
+          "drive_start_ep_delta": -0.16805,
+          "fair_catch_ep_delta": -0.02316,
+          "rank_tax_epa": -0.00051,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5053,
+          "neutral_band_proe": -0.06106,
+          "neutral_band_epa_per_play": -0.0723,
+          "sched_adj_off_epa": -0.07271,
+          "sched_adj_def_epa": 0.02125,
+          "opp_sched_adj_def_epa": 0.08398,
+          "opp_def_sched_vs_raw_gap": -0.00705,
+          "sos_epa": 0.01613,
+          "explosive_pass_matchup_delta": -0.01298,
+          "under_front_rush_drift_delta": 0.23713,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.85222,
+          "vskf_sigma2_var": 0.30373,
+          "vskf_elo_equiv": 1351.95,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.3632,
+            "2_any_a": 3.127,
+            "3_cpoe": -0.1885,
+            "4_weather_adj_cpoe": -0.1885,
+            "5_drop_penalty_adj_pass_epa": -0.3146,
+            "6_total_passing_production_pg": 186.5,
+            "7_quick_throw_share_le5": 0.4769,
+            "8_third_down_epa": -0.4025,
+            "9_blitz_pressure_proxy_epa": -0.5965,
+            "10_success_rate": 0.2817,
+            "11_adot": 9.246,
+            "12_air_yards_pct": 0.6559,
+            "13_explosive_pass_rate": 0.1589,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0211
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.7544,
+            "st_epa_holistic_tilt": -0.016,
+            "st_fg_prob_tilt": -0.01357,
+            "neutral_proe_pass_tilt": -0.01221,
+            "ridge_and_rank_tax_epa_tilt": -0.00218,
+            "explosive_deep_share_tilt": -0.00363,
+            "explosive_ypc_tilt": -0.0312,
+            "under_front_rypc_tilt": 0.18
+          }
+        },
+        "zero_bookmaker_seal_sha256": "8feacd1d7a56fa182e07cd628d66c0a182138e6c6fb6aea1373bd297977a1abe"
+      },
+      "stage1a_proe": {
+        "away_proe": 0.0071,
+        "home_proe": -0.0071,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": -0.171566,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": -0.103832,
+        "ts_master_situational_aggregator": -0.007064,
+        "python_equation_gate": -0.06067
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/NYJ_MIA_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.792385,
+      "ts_stage_d_james_stein_shrinkage": 0.689975,
+      "python_stage_d_james_stein_shrinkage": 0.894794,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1276666,
+      "away_score_mean": 20.39,
+      "home_score_mean": 11.33,
+      "projected_total_mean": 31.73,
+      "projected_home_margin_mean": -9.06,
+      "away_win_prob": 0.7797,
+      "home_win_prob": 0.2136,
+      "v61_team_means": {
+        "away_pass_yds_mean": 209.4,
+        "home_pass_yds_mean": 126.3,
+        "away_rush_yds_mean": 156.0,
+        "home_rush_yds_mean": 152.5,
+        "away_plays_mean": 67.1,
+        "home_plays_mean": 60.6
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "NYJ": {
+            "team_pass_yds_mean": 209.37,
+            "boarded_rec_yds_sum": 184.46,
+            "other_depth_rec_yds_mean": 24.91,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 156.01,
+            "boarded_rush_yds_sum": 155.65,
+            "other_depth_rush_yds_mean": 0.36,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "MIA": {
+            "team_pass_yds_mean": 126.27,
+            "boarded_rec_yds_sum": 106.2,
+            "other_depth_rec_yds_mean": 20.07,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 152.46,
+            "boarded_rush_yds_sum": 109.74,
+            "other_depth_rush_yds_mean": 42.72,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Geno Smith",
+          "team": "NYJ",
+          "pass_yds_mean": 209.4,
+          "pass_yds_p50": 207.0,
+          "rush_yds_mean": 7.1
+        },
+        {
+          "name": "Kyle McCord",
+          "team": "MIA",
+          "pass_yds_mean": 126.3,
+          "pass_yds_p50": 123.0,
+          "rush_yds_mean": 6.3
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Ollie Gordon II",
+          "team": "MIA",
+          "rush_yds_mean": 96.3,
+          "rush_yds_p50": 93.0,
+          "rec_yds_mean": 4.5
+        },
+        {
+          "name": "Breece Hall",
+          "team": "NYJ",
+          "rush_yds_mean": 77.9,
+          "rush_yds_p50": 75.0,
+          "rec_yds_mean": 18.0
+        },
+        {
+          "name": "Braelon Allen",
+          "team": "NYJ",
+          "rush_yds_mean": 69.1,
+          "rush_yds_p50": 67.0,
+          "rec_yds_mean": 6.6
+        },
+        {
+          "name": "Jaylen Wright",
+          "team": "MIA",
+          "rush_yds_mean": 3.0,
+          "rush_yds_p50": 1.0,
+          "rec_yds_mean": 0.3
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Garrett Wilson",
+          "team": "NYJ",
+          "position": "WR",
+          "rec_yds_mean": 60.7,
+          "rec_yds_p50": 57.0
+        },
+        {
+          "name": "Adonai Mitchell",
+          "team": "NYJ",
+          "position": "WR",
+          "rec_yds_mean": 35.6,
+          "rec_yds_p50": 32.0
+        },
+        {
+          "name": "Caleb Douglas",
+          "team": "MIA",
+          "position": "WR",
+          "rec_yds_mean": 35.0,
+          "rec_yds_p50": 32.0
+        },
+        {
+          "name": "Malik Washington",
+          "team": "MIA",
+          "position": "WR",
+          "rec_yds_mean": 30.3,
+          "rec_yds_p50": 28.0
+        },
+        {
+          "name": "Mason Taylor",
+          "team": "NYJ",
+          "position": "TE",
+          "rec_yds_mean": 21.6,
+          "rec_yds_p50": 20.0
+        },
+        {
+          "name": "Greg Dulcich",
+          "team": "MIA",
+          "position": "TE",
+          "rec_yds_mean": 15.4,
+          "rec_yds_p50": 14.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "NYJ -5.5",
+          "american_odds": -106,
+          "market_prob_devig": 0.4924,
+          "post_sim_prob": 0.6574,
+          "net_edge": 0.165,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "MIA +5.5",
+          "american_odds": -113,
+          "market_prob_devig": 0.5076,
+          "post_sim_prob": 0.3426,
+          "net_edge": -0.165,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 39.5",
+          "american_odds": -117,
+          "market_prob_devig": 0.5152,
+          "post_sim_prob": 0.2162,
+          "net_edge": -0.299,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 39.5",
+          "american_odds": -103,
+          "market_prob_devig": 0.4848,
+          "post_sim_prob": 0.7838,
+          "net_edge": 0.299,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "NYJ ML",
+          "american_odds": -257,
+          "market_prob_devig": 0.6919,
+          "post_sim_prob": 0.7797,
+          "net_edge": 0.0878,
+          "confidence_score": "76/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "MIA ML",
+          "american_odds": 212,
+          "market_prob_devig": 0.3081,
+          "post_sim_prob": 0.2136,
+          "net_edge": -0.0945,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "ATL @ MIN",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "master_bundle_sha256": "3502c2bba02cccc579b661487fa303b79cb4f53be2b8c85c1b1da3e2a9d190ea",
+      "zero_bookmaker_pre_stage5_seal_sha256": "fb3aeafdf9ee06d39b82590a0941acff1ec74cc661250e1a1598d60b8fc7c873",
+      "confirmed_qb1": {
+        "ATL": "Michael Penix Jr.",
+        "MIN": "Kirk Cousins"
+      },
+      "excluded_players_count": 14,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "ATL @ MIN",
+        "causal_max_week": 11,
+        "away": {
+          "team": "ATL",
+          "opponent": "MIN",
+          "st_epa_per_play": -0.03654,
+          "avg_drive_start_own_yl": 28.802,
+          "opp_drive_start_own_yl": 32.505,
+          "drive_start_ep_delta": -0.08625,
+          "fair_catch_ep_delta": -0.02771,
+          "rank_tax_epa": -0.00329,
+          "rank_tax_positions": 0.5,
+          "neutral_band_dropback_rate": 0.5331,
+          "neutral_band_proe": -0.01699,
+          "neutral_band_epa_per_play": -0.12694,
+          "sched_adj_off_epa": -0.04966,
+          "sched_adj_def_epa": 0.00562,
+          "opp_sched_adj_def_epa": -0.09873,
+          "opp_def_sched_vs_raw_gap": -0.01116,
+          "sos_epa": 0.01806,
+          "explosive_pass_matchup_delta": -0.02034,
+          "under_front_rush_drift_delta": -0.00546,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.43309,
+          "vskf_sigma2_var": 0.29491,
+          "vskf_elo_equiv": 1424.77,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0663,
+            "2_any_a": 6.051,
+            "3_cpoe": -0.0556,
+            "4_weather_adj_cpoe": -0.0538,
+            "5_drop_penalty_adj_pass_epa": -0.0079,
+            "6_total_passing_production_pg": 225.5,
+            "7_quick_throw_share_le5": 0.5041,
+            "8_third_down_epa": 0.0677,
+            "9_blitz_pressure_proxy_epa": -0.1694,
+            "10_success_rate": 0.4375,
+            "11_adot": 7.529,
+            "12_air_yards_pct": 0.4844,
+            "13_explosive_pass_rate": 0.1625,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0645
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.4204,
+            "st_epa_holistic_tilt": -0.01023,
+            "st_fg_prob_tilt": -0.0077,
+            "neutral_proe_pass_tilt": -0.0034,
+            "ridge_and_rank_tax_epa_tilt": -0.00308,
+            "explosive_deep_share_tilt": -0.00569,
+            "explosive_ypc_tilt": -0.0488,
+            "under_front_rypc_tilt": -0.006
+          }
+        },
+        "home": {
+          "team": "MIN",
+          "opponent": "ATL",
+          "st_epa_per_play": 0.11264,
+          "avg_drive_start_own_yl": 33.314,
+          "opp_drive_start_own_yl": 28.515,
+          "drive_start_ep_delta": 0.11767,
+          "fair_catch_ep_delta": 0.06484,
+          "rank_tax_epa": 0.00016,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5495,
+          "neutral_band_proe": -0.01618,
+          "neutral_band_epa_per_play": -0.061,
+          "sched_adj_off_epa": -0.0736,
+          "sched_adj_def_epa": -0.09873,
+          "opp_sched_adj_def_epa": 0.00562,
+          "opp_def_sched_vs_raw_gap": -0.02907,
+          "sos_epa": 0.01333,
+          "explosive_pass_matchup_delta": 0.01121,
+          "under_front_rush_drift_delta": 0.18811,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.35904,
+          "vskf_sigma2_var": 0.29997,
+          "vskf_elo_equiv": 1562.37,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.049,
+            "2_any_a": 4.918,
+            "3_cpoe": 0.0253,
+            "4_weather_adj_cpoe": 0.0253,
+            "5_drop_penalty_adj_pass_epa": -0.0333,
+            "6_total_passing_production_pg": 223.5,
+            "7_quick_throw_share_le5": 0.5652,
+            "8_third_down_epa": 0.4518,
+            "9_blitz_pressure_proxy_epa": -0.0159,
+            "10_success_rate": 0.4658,
+            "11_adot": 7.174,
+            "12_air_yards_pct": 0.491,
+            "13_explosive_pass_rate": 0.1494,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0411
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.6304,
+            "st_epa_holistic_tilt": 0.016,
+            "st_fg_prob_tilt": 0.02,
+            "neutral_proe_pass_tilt": -0.00324,
+            "ridge_and_rank_tax_epa_tilt": -0.00933,
+            "explosive_deep_share_tilt": 0.00314,
+            "explosive_ypc_tilt": 0.0269,
+            "under_front_rypc_tilt": 0.18
+          }
+        },
+        "zero_bookmaker_seal_sha256": "bf34c897c023803a1c0b72876b2f755d2c9a131ad0142deb76563f1cb875c3a6"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0119,
+        "home_proe": -0.027,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": 0.067985,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": 0.049033,
+        "ts_master_situational_aggregator": 0.005649,
+        "python_equation_gate": 0.013303
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/ATL_MIN_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.797172,
+      "ts_stage_d_james_stein_shrinkage": 0.67834,
+      "python_stage_d_james_stein_shrinkage": 0.916004,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1250932,
+      "away_score_mean": 13.3,
+      "home_score_mean": 17.55,
+      "projected_total_mean": 30.85,
+      "projected_home_margin_mean": 4.25,
+      "away_win_prob": 0.3598,
+      "home_win_prob": 0.6323,
+      "v61_team_means": {
+        "away_pass_yds_mean": 120.3,
+        "home_pass_yds_mean": 182.1,
+        "away_rush_yds_mean": 167.1,
+        "home_rush_yds_mean": 139.2,
+        "away_plays_mean": 61.7,
+        "home_plays_mean": 63.4
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "ATL": {
+            "team_pass_yds_mean": 120.33,
+            "boarded_rec_yds_sum": 104.68,
+            "other_depth_rec_yds_mean": 15.66,
+            "rec_conservation_gap_yds": -0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 167.15,
+            "boarded_rush_yds_sum": 167.15,
+            "other_depth_rush_yds_mean": 0.0,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "MIN": {
+            "team_pass_yds_mean": 182.12,
+            "boarded_rec_yds_sum": 143.56,
+            "other_depth_rec_yds_mean": 38.56,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 139.24,
+            "boarded_rush_yds_sum": 138.35,
+            "other_depth_rush_yds_mean": 0.89,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Kirk Cousins",
+          "team": "MIN",
+          "pass_yds_mean": 182.1,
+          "pass_yds_p50": 179.0,
+          "rush_yds_mean": 2.5
+        },
+        {
+          "name": "Michael Penix Jr.",
+          "team": "ATL",
+          "pass_yds_mean": 120.3,
+          "pass_yds_p50": 117.0,
+          "rush_yds_mean": 8.4
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Bijan Robinson",
+          "team": "ATL",
+          "rush_yds_mean": 152.6,
+          "rush_yds_p50": 150.0,
+          "rec_yds_mean": 12.7
+        },
+        {
+          "name": "Jordan Mason",
+          "team": "MIN",
+          "rush_yds_mean": 70.0,
+          "rush_yds_p50": 68.0,
+          "rec_yds_mean": 1.5
+        },
+        {
+          "name": "Aaron Jones",
+          "team": "MIN",
+          "rush_yds_mean": 65.6,
+          "rush_yds_p50": 63.5,
+          "rec_yds_mean": 5.2
+        },
+        {
+          "name": "Khalil Herbert",
+          "team": "ATL",
+          "rush_yds_mean": 6.1,
+          "rush_yds_p50": 5.0,
+          "rec_yds_mean": 2.1
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Drake London",
+          "team": "ATL",
+          "position": "WR",
+          "rec_yds_mean": 71.0,
+          "rec_yds_p50": 68.0
+        },
+        {
+          "name": "Justin Jefferson",
+          "team": "MIN",
+          "position": "WR",
+          "rec_yds_mean": 63.6,
+          "rec_yds_p50": 61.0
+        },
+        {
+          "name": "T.J. Hockenson",
+          "team": "MIN",
+          "position": "TE",
+          "rec_yds_mean": 34.1,
+          "rec_yds_p50": 32.0
+        },
+        {
+          "name": "Tai Felton",
+          "team": "MIN",
+          "position": "WR",
+          "rec_yds_mean": 19.2,
+          "rec_yds_p50": 17.0
+        },
+        {
+          "name": "Kyle Pitts",
+          "team": "ATL",
+          "position": "TE",
+          "rec_yds_mean": 9.6,
+          "rec_yds_p50": 9.0
+        },
+        {
+          "name": "Gavin Bartholomew",
+          "team": "MIN",
+          "position": "TE",
+          "rec_yds_mean": 9.5,
+          "rec_yds_p50": 9.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "ATL +7.0",
+          "american_odds": -119,
+          "market_prob_devig": 0.5195,
+          "post_sim_prob": 0.5557,
+          "net_edge": 0.0362,
+          "confidence_score": "65/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "MIN -7.0",
+          "american_odds": -101,
+          "market_prob_devig": 0.4805,
+          "post_sim_prob": 0.3995,
+          "net_edge": -0.081,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 41.5",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "post_sim_prob": 0.1444,
+          "net_edge": -0.3545,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 41.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "post_sim_prob": 0.8556,
+          "net_edge": 0.3545,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "ATL ML",
+          "american_odds": 252,
+          "market_prob_devig": 0.2731,
+          "post_sim_prob": 0.3598,
+          "net_edge": 0.0867,
+          "confidence_score": "75/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "MIN ML",
+          "american_odds": -310,
+          "market_prob_devig": 0.7269,
+          "post_sim_prob": 0.6323,
+          "net_edge": -0.0946,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "TEN @ JAX",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "master_bundle_sha256": "92fc660abfee9d453766c90a5f4b50aad035f258fcfeea232a483075501918b6",
+      "zero_bookmaker_pre_stage5_seal_sha256": "312127c5195f4ec90b47f9a2d971341b5fd5d9955689e5a1a333d9ce75acf2a4",
+      "confirmed_qb1": {
+        "TEN": "Cam Ward",
+        "JAX": "Trevor Lawrence"
+      },
+      "excluded_players_count": 9,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "TEN @ JAX",
+        "causal_max_week": 11,
+        "away": {
+          "team": "TEN",
+          "opponent": "JAX",
+          "st_epa_per_play": -0.02388,
+          "avg_drive_start_own_yl": 29.657,
+          "opp_drive_start_own_yl": 31.706,
+          "drive_start_ep_delta": -0.05781,
+          "fair_catch_ep_delta": -0.03425,
+          "rank_tax_epa": -0.00121,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5441,
+          "neutral_band_proe": -0.01474,
+          "neutral_band_epa_per_play": -0.06712,
+          "sched_adj_off_epa": -0.05502,
+          "sched_adj_def_epa": 0.11604,
+          "opp_sched_adj_def_epa": -0.06145,
+          "opp_def_sched_vs_raw_gap": 0.01859,
+          "sos_epa": -0.01277,
+          "explosive_pass_matchup_delta": -0.03402,
+          "under_front_rush_drift_delta": -0.08227,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.8998,
+          "vskf_sigma2_var": 0.30337,
+          "vskf_elo_equiv": 1343.69,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0905,
+            "2_any_a": 5.226,
+            "3_cpoe": 0.0038,
+            "4_weather_adj_cpoe": 0.0059,
+            "5_drop_penalty_adj_pass_epa": -0.0495,
+            "6_total_passing_production_pg": 208.4,
+            "7_quick_throw_share_le5": 0.5363,
+            "8_third_down_epa": -0.2553,
+            "9_blitz_pressure_proxy_epa": -0.3879,
+            "10_success_rate": 0.4214,
+            "11_adot": 6.934,
+            "12_air_yards_pct": 0.4893,
+            "13_explosive_pass_rate": 0.1116,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0401
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.3147,
+            "st_epa_holistic_tilt": -0.00669,
+            "st_fg_prob_tilt": 0.00179,
+            "neutral_proe_pass_tilt": -0.00295,
+            "ridge_and_rank_tax_epa_tilt": 0.00613,
+            "explosive_deep_share_tilt": -0.00953,
+            "explosive_ypc_tilt": -0.0817,
+            "under_front_rypc_tilt": -0.0905
+          }
+        },
+        "home": {
+          "team": "JAX",
+          "opponent": "TEN",
+          "st_epa_per_play": 0.0284,
+          "avg_drive_start_own_yl": 32.62,
+          "opp_drive_start_own_yl": 29.788,
+          "drive_start_ep_delta": 0.07745,
+          "fair_catch_ep_delta": -0.08151,
+          "rank_tax_epa": -0.00044,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5466,
+          "neutral_band_proe": 0.00011,
+          "neutral_band_epa_per_play": 0.00564,
+          "sched_adj_off_epa": 0.07646,
+          "sched_adj_def_epa": -0.06145,
+          "opp_sched_adj_def_epa": 0.11604,
+          "opp_def_sched_vs_raw_gap": 0.00236,
+          "sos_epa": -0.01562,
+          "explosive_pass_matchup_delta": 0.05143,
+          "under_front_rush_drift_delta": 0.04881,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.62515,
+          "vskf_sigma2_var": 0.30175,
+          "vskf_elo_equiv": 1608.6,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": 0.2027,
+            "2_any_a": 7.963,
+            "3_cpoe": 0.0321,
+            "4_weather_adj_cpoe": 0.0361,
+            "5_drop_penalty_adj_pass_epa": 0.2561,
+            "6_total_passing_production_pg": 271.2,
+            "7_quick_throw_share_le5": 0.4314,
+            "8_third_down_epa": 0.1567,
+            "9_blitz_pressure_proxy_epa": -0.0993,
+            "10_success_rate": 0.5108,
+            "11_adot": 8.974,
+            "12_air_yards_pct": 0.5776,
+            "13_explosive_pass_rate": 0.1699,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0743
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.1541,
+            "st_epa_holistic_tilt": 0.00795,
+            "st_fg_prob_tilt": 0.00679,
+            "neutral_proe_pass_tilt": 2e-05,
+            "ridge_and_rank_tax_epa_tilt": 0.00082,
+            "explosive_deep_share_tilt": 0.0144,
+            "explosive_ypc_tilt": 0.1234,
+            "under_front_rypc_tilt": 0.0537
+          }
+        },
+        "ten_jax_explosive_pass_deadline_test": {
+          "matchup": "TEN @ JAX",
+          "source_item_key": "2126377572774891532",
+          "jax_expl20_off_rate": 0.1067,
+          "jax_expl20_off_nfl_rank": 2,
+          "jax_deep15_attempt_share": 0.2117,
+          "ten_expl20_def_allowed_rate": 0.1035,
+          "ten_expl20_def_worst_nfl_rank": 1,
+          "ten_def_pass_epa_allowed": 0.2295,
+          "jax_off_explosive_matchup_delta": 0.05143,
+          "ten_off_explosive_matchup_delta": -0.03402,
+          "net_jax_minus_ten_explosive_asymmetry": 0.08545,
+          "asymmetry_confirmed": true
+        },
+        "zero_bookmaker_seal_sha256": "827f9003a204ee37b99d4e197bc6ec3a66591cc52058cded34c0fb0fdd7ec014"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0073,
+        "home_proe": 0.0061,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": 0.121873,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": 0.026449,
+        "ts_master_situational_aggregator": 0.005751,
+        "python_equation_gate": 0.089674
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/TEN_JAX_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.846449,
+      "ts_stage_d_james_stein_shrinkage": 0.796218,
+      "python_stage_d_james_stein_shrinkage": 0.89668,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1302375,
+      "away_score_mean": 12.49,
+      "home_score_mean": 23.87,
+      "projected_total_mean": 36.36,
+      "projected_home_margin_mean": 11.39,
+      "away_win_prob": 0.172,
+      "home_win_prob": 0.8219,
+      "v61_team_means": {
+        "away_pass_yds_mean": 159.1,
+        "home_pass_yds_mean": 246.4,
+        "away_rush_yds_mean": 125.8,
+        "home_rush_yds_mean": 157.1,
+        "away_plays_mean": 64.0,
+        "home_plays_mean": 66.2
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "TEN": {
+            "team_pass_yds_mean": 159.08,
+            "boarded_rec_yds_sum": 99.89,
+            "other_depth_rec_yds_mean": 59.18,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 125.81,
+            "boarded_rush_yds_sum": 125.53,
+            "other_depth_rush_yds_mean": 0.28,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "JAX": {
+            "team_pass_yds_mean": 246.43,
+            "boarded_rec_yds_sum": 221.19,
+            "other_depth_rec_yds_mean": 25.25,
+            "rec_conservation_gap_yds": -0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 157.12,
+            "boarded_rush_yds_sum": 157.12,
+            "other_depth_rush_yds_mean": 0.0,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Trevor Lawrence",
+          "team": "JAX",
+          "pass_yds_mean": 246.4,
+          "pass_yds_p50": 245.0,
+          "rush_yds_mean": 11.6
+        },
+        {
+          "name": "Cam Ward",
+          "team": "TEN",
+          "pass_yds_mean": 159.1,
+          "pass_yds_p50": 156.0,
+          "rush_yds_mean": 15.5
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Chris Rodriguez Jr.",
+          "team": "JAX",
+          "rush_yds_mean": 123.0,
+          "rush_yds_p50": 120.0,
+          "rec_yds_mean": 5.9
+        },
+        {
+          "name": "Tony Pollard",
+          "team": "TEN",
+          "rush_yds_mean": 100.0,
+          "rush_yds_p50": 96.0,
+          "rec_yds_mean": 9.7
+        },
+        {
+          "name": "Ameer Abdullah",
+          "team": "JAX",
+          "rush_yds_mean": 22.0,
+          "rush_yds_p50": 20.0,
+          "rec_yds_mean": 0.6
+        },
+        {
+          "name": "Michael Carter",
+          "team": "TEN",
+          "rush_yds_mean": 8.3,
+          "rush_yds_p50": 7.0,
+          "rec_yds_mean": 1.4
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Jakobi Meyers",
+          "team": "JAX",
+          "position": "WR",
+          "rec_yds_mean": 85.3,
+          "rec_yds_p50": 81.0
+        },
+        {
+          "name": "Brenton Strange",
+          "team": "JAX",
+          "position": "TE",
+          "rec_yds_mean": 54.5,
+          "rec_yds_p50": 52.0
+        },
+        {
+          "name": "Josh Cameron",
+          "team": "JAX",
+          "position": "WR",
+          "rec_yds_mean": 29.4,
+          "rec_yds_p50": 26.0
+        },
+        {
+          "name": "Brian Thomas Jr.",
+          "team": "JAX",
+          "position": "WR",
+          "rec_yds_mean": 25.4,
+          "rec_yds_p50": 23.0
+        },
+        {
+          "name": "Wan'Dale Robinson",
+          "team": "TEN",
+          "position": "WR",
+          "rec_yds_mean": 19.9,
+          "rec_yds_p50": 18.0
+        },
+        {
+          "name": "Elic Ayomanor",
+          "team": "TEN",
+          "position": "WR",
+          "rec_yds_mean": 19.6,
+          "rec_yds_p50": 17.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "TEN +14.0",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "post_sim_prob": 0.5572,
+          "net_edge": 0.0517,
+          "confidence_score": "68/100",
+          "decision": "PLAY"
+        },
+        {
+          "market": "Spread",
+          "selection": "JAX -14.0",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "post_sim_prob": 0.3861,
+          "net_edge": -0.1084,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 48.5",
+          "american_odds": -105,
+          "market_prob_devig": 0.4892,
+          "post_sim_prob": 0.132,
+          "net_edge": -0.3572,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 48.5",
+          "american_odds": -115,
+          "market_prob_devig": 0.5108,
+          "post_sim_prob": 0.868,
+          "net_edge": 0.3572,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "TEN ML",
+          "american_odds": 630,
+          "market_prob_devig": 0.1316,
+          "post_sim_prob": 0.172,
+          "net_edge": 0.0404,
+          "confidence_score": "66/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "JAX ML",
+          "american_odds": -940,
+          "market_prob_devig": 0.8684,
+          "post_sim_prob": 0.8219,
+          "net_edge": -0.0465,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "BAL @ HOU",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "master_bundle_sha256": "636d925f2c16490f6907fb4111a8c998df62feab6fe03334034a9e0f7be7da09",
+      "zero_bookmaker_pre_stage5_seal_sha256": "d43b96dc085222ea2f18f1fc22b7c4954d91da35d8d5192ec4bf04a82f581054",
+      "confirmed_qb1": {
+        "BAL": "Jacoby Brissett",
+        "HOU": "C.J. Stroud"
+      },
+      "excluded_players_count": 37,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "BAL @ HOU",
+        "causal_max_week": 11,
+        "away": {
+          "team": "BAL",
+          "opponent": "HOU",
+          "st_epa_per_play": -0.05757,
+          "avg_drive_start_own_yl": 28.943,
+          "opp_drive_start_own_yl": 32.7,
+          "drive_start_ep_delta": -0.084,
+          "fair_catch_ep_delta": -0.05102,
+          "rank_tax_epa": -0.00072,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5407,
+          "neutral_band_proe": -0.02399,
+          "neutral_band_epa_per_play": -0.04224,
+          "sched_adj_off_epa": -0.02067,
+          "sched_adj_def_epa": 0.03577,
+          "opp_sched_adj_def_epa": 0.01076,
+          "opp_def_sched_vs_raw_gap": 0.01041,
+          "sos_epa": -0.01274,
+          "explosive_pass_matchup_delta": 0.01367,
+          "under_front_rush_drift_delta": -0.08002,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.48142,
+          "vskf_sigma2_var": 0.29112,
+          "vskf_elo_equiv": 1416.37,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0175,
+            "2_any_a": 5.833,
+            "3_cpoe": 0.0076,
+            "4_weather_adj_cpoe": 0.0076,
+            "5_drop_penalty_adj_pass_epa": 0.073,
+            "6_total_passing_production_pg": 339.0,
+            "7_quick_throw_share_le5": 0.5581,
+            "8_third_down_epa": -0.0977,
+            "9_blitz_pressure_proxy_epa": -0.3444,
+            "10_success_rate": 0.4382,
+            "11_adot": 7.663,
+            "12_air_yards_pct": 0.4821,
+            "13_explosive_pass_rate": 0.1438,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0674
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.4599,
+            "st_epa_holistic_tilt": -0.016,
+            "st_fg_prob_tilt": -0.00815,
+            "neutral_proe_pass_tilt": -0.0048,
+            "ridge_and_rank_tax_epa_tilt": 0.00344,
+            "explosive_deep_share_tilt": 0.00383,
+            "explosive_ypc_tilt": 0.0328,
+            "under_front_rypc_tilt": -0.088
+          }
+        },
+        "home": {
+          "team": "HOU",
+          "opponent": "BAL",
+          "st_epa_per_play": 0.00084,
+          "avg_drive_start_own_yl": 28.657,
+          "opp_drive_start_own_yl": 30.624,
+          "drive_start_ep_delta": -0.03663,
+          "fair_catch_ep_delta": -0.03029,
+          "rank_tax_epa": -0.0004,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5577,
+          "neutral_band_proe": 0.01225,
+          "neutral_band_epa_per_play": 0.00652,
+          "sched_adj_off_epa": 0.04528,
+          "sched_adj_def_epa": 0.01076,
+          "opp_sched_adj_def_epa": 0.03577,
+          "opp_def_sched_vs_raw_gap": 0.00075,
+          "sos_epa": -0.01396,
+          "explosive_pass_matchup_delta": 0.01185,
+          "under_front_rush_drift_delta": -0.0278,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.04068,
+          "vskf_sigma2_var": 0.29917,
+          "vskf_elo_equiv": 1492.93,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": 0.1345,
+            "2_any_a": 7.769,
+            "3_cpoe": 0.0149,
+            "4_weather_adj_cpoe": 0.0166,
+            "5_drop_penalty_adj_pass_epa": 0.1504,
+            "6_total_passing_production_pg": 270.1,
+            "7_quick_throw_share_le5": 0.4409,
+            "8_third_down_epa": 0.0914,
+            "9_blitz_pressure_proxy_epa": -0.0294,
+            "10_success_rate": 0.4613,
+            "11_adot": 9.383,
+            "12_air_yards_pct": 0.6137,
+            "13_explosive_pass_rate": 0.1693,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0331
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.2175,
+            "st_epa_holistic_tilt": 0.00024,
+            "st_fg_prob_tilt": 0.01835,
+            "neutral_proe_pass_tilt": 0.00245,
+            "ridge_and_rank_tax_epa_tilt": 0.0003,
+            "explosive_deep_share_tilt": 0.00332,
+            "explosive_ypc_tilt": 0.0284,
+            "under_front_rypc_tilt": -0.0306
+          }
+        },
+        "zero_bookmaker_seal_sha256": "a7a154f82d940495ec3bc92be02349f23b708ac7ca8b701aeadd335de7a0a7cc"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0088,
+        "home_proe": 0.0079,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": -0.033393,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": -0.033004,
+        "ts_master_situational_aggregator": 0.001217,
+        "python_equation_gate": -0.001606
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/BAL_HOU_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.802701,
+      "ts_stage_d_james_stein_shrinkage": 0.677918,
+      "python_stage_d_james_stein_shrinkage": 0.927485,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1275031,
+      "away_score_mean": 18.29,
+      "home_score_mean": 20.22,
+      "projected_total_mean": 38.5,
+      "projected_home_margin_mean": 1.93,
+      "away_win_prob": 0.4277,
+      "home_win_prob": 0.5619,
+      "v61_team_means": {
+        "away_pass_yds_mean": 199.6,
+        "home_pass_yds_mean": 222.2,
+        "away_rush_yds_mean": 149.1,
+        "home_rush_yds_mean": 119.5,
+        "away_plays_mean": 65.0,
+        "home_plays_mean": 62.5
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "BAL": {
+            "team_pass_yds_mean": 199.58,
+            "boarded_rec_yds_sum": 177.38,
+            "other_depth_rec_yds_mean": 22.21,
+            "rec_conservation_gap_yds": -0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 149.08,
+            "boarded_rush_yds_sum": 149.08,
+            "other_depth_rush_yds_mean": 0.0,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "HOU": {
+            "team_pass_yds_mean": 222.18,
+            "boarded_rec_yds_sum": 179.55,
+            "other_depth_rec_yds_mean": 42.63,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 119.46,
+            "boarded_rush_yds_sum": 98.35,
+            "other_depth_rush_yds_mean": 21.11,
+            "rush_conservation_gap_yds": -0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "C.J. Stroud",
+          "team": "HOU",
+          "pass_yds_mean": 222.2,
+          "pass_yds_p50": 220.0,
+          "rush_yds_mean": 12.7
+        },
+        {
+          "name": "Jacoby Brissett",
+          "team": "BAL",
+          "pass_yds_mean": 199.6,
+          "pass_yds_p50": 197.0,
+          "rush_yds_mean": 2.6
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Derrick Henry",
+          "team": "BAL",
+          "rush_yds_mean": 113.7,
+          "rush_yds_p50": 111.0,
+          "rec_yds_mean": 9.5
+        },
+        {
+          "name": "David Montgomery",
+          "team": "HOU",
+          "rush_yds_mean": 85.4,
+          "rush_yds_p50": 83.0,
+          "rec_yds_mean": 8.2
+        },
+        {
+          "name": "Justice Hill",
+          "team": "BAL",
+          "rush_yds_mean": 29.2,
+          "rush_yds_p50": 27.0,
+          "rec_yds_mean": 11.2
+        },
+        {
+          "name": "Rasheen Ali",
+          "team": "BAL",
+          "rush_yds_mean": 0.7,
+          "rush_yds_p50": 0.0,
+          "rec_yds_mean": 0.3
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Nico Collins",
+          "team": "HOU",
+          "position": "WR",
+          "rec_yds_mean": 81.6,
+          "rec_yds_p50": 79.0
+        },
+        {
+          "name": "Zay Flowers",
+          "team": "BAL",
+          "position": "WR",
+          "rec_yds_mean": 60.5,
+          "rec_yds_p50": 57.0
+        },
+        {
+          "name": "Xavier Hutchinson",
+          "team": "HOU",
+          "position": "WR",
+          "rec_yds_mean": 42.7,
+          "rec_yds_p50": 40.0
+        },
+        {
+          "name": "Rashod Bateman",
+          "team": "BAL",
+          "position": "WR",
+          "rec_yds_mean": 30.0,
+          "rec_yds_p50": 27.0
+        },
+        {
+          "name": "Tank Dell",
+          "team": "HOU",
+          "position": "WR",
+          "rec_yds_mean": 27.4,
+          "rec_yds_p50": 25.0
+        },
+        {
+          "name": "Mark Andrews",
+          "team": "BAL",
+          "position": "TE",
+          "rec_yds_mean": 25.3,
+          "rec_yds_p50": 23.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "BAL +6.5",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "post_sim_prob": 0.6257,
+          "net_edge": 0.1312,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "HOU -6.5",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "post_sim_prob": 0.3743,
+          "net_edge": -0.1312,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 47.5",
+          "american_odds": -106,
+          "market_prob_devig": 0.4924,
+          "post_sim_prob": 0.1999,
+          "net_edge": -0.2925,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 47.5",
+          "american_odds": -113,
+          "market_prob_devig": 0.5076,
+          "post_sim_prob": 0.8001,
+          "net_edge": 0.2925,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "BAL ML",
+          "american_odds": 267,
+          "market_prob_devig": 0.2617,
+          "post_sim_prob": 0.4277,
+          "net_edge": 0.166,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "HOU ML",
+          "american_odds": -332,
+          "market_prob_devig": 0.7383,
+          "post_sim_prob": 0.5619,
+          "net_edge": -0.1764,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "NE @ LAC",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T21:05:00Z",
+      "master_bundle_sha256": "e0890b3729c47bbb75a81a41a1a130955a3dec6ca93a7d2274dd522c0d5edc39",
+      "zero_bookmaker_pre_stage5_seal_sha256": "c90c8e9bc3dbeb72cfcabbbb465ec4cab7465290878a6d551d419e7d9f4010c9",
+      "confirmed_qb1": {
+        "NE": "Tommy DeVito",
+        "LAC": "DJ Uiagalelei"
+      },
+      "excluded_players_count": 10,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "NE @ LAC",
+        "causal_max_week": 11,
+        "away": {
+          "team": "NE",
+          "opponent": "LAC",
+          "st_epa_per_play": -0.00254,
+          "avg_drive_start_own_yl": 29.361,
+          "opp_drive_start_own_yl": 29.607,
+          "drive_start_ep_delta": 0.0,
+          "fair_catch_ep_delta": 0.05117,
+          "rank_tax_epa": 0.00101,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5146,
+          "neutral_band_proe": -0.01483,
+          "neutral_band_epa_per_play": 0.03595,
+          "sched_adj_off_epa": 0.02946,
+          "sched_adj_def_epa": 0.0347,
+          "opp_sched_adj_def_epa": 0.0238,
+          "opp_def_sched_vs_raw_gap": -0.02184,
+          "sos_epa": 0.01178,
+          "explosive_pass_matchup_delta": 0.01401,
+          "under_front_rush_drift_delta": -0.03479,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.03415,
+          "vskf_sigma2_var": 0.29481,
+          "vskf_elo_equiv": 1494.07,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.3526,
+            "2_any_a": 1.892,
+            "3_cpoe": -0.1498,
+            "4_weather_adj_cpoe": -0.1498,
+            "5_drop_penalty_adj_pass_epa": -0.2905,
+            "6_total_passing_production_pg": 48.67,
+            "7_quick_throw_share_le5": 0.4375,
+            "8_third_down_epa": -0.258,
+            "9_blitz_pressure_proxy_epa": -0.4468,
+            "10_success_rate": 0.3243,
+            "11_adot": 9.062,
+            "12_air_yards_pct": 0.6061,
+            "13_explosive_pass_rate": 0.1655,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0405
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.1075,
+            "st_epa_holistic_tilt": -0.00071,
+            "st_fg_prob_tilt": -0.00611,
+            "neutral_proe_pass_tilt": -0.00297,
+            "ridge_and_rank_tax_epa_tilt": -0.00714,
+            "explosive_deep_share_tilt": 0.00392,
+            "explosive_ypc_tilt": 0.0336,
+            "under_front_rypc_tilt": -0.0383
+          }
+        },
+        "home": {
+          "team": "LAC",
+          "opponent": "NE",
+          "st_epa_per_play": -0.01004,
+          "avg_drive_start_own_yl": 29.339,
+          "opp_drive_start_own_yl": 34.6,
+          "drive_start_ep_delta": -0.1492,
+          "fair_catch_ep_delta": 0.03316,
+          "rank_tax_epa": -0.00154,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.4789,
+          "neutral_band_proe": -0.08246,
+          "neutral_band_epa_per_play": -0.11231,
+          "sched_adj_off_epa": -0.10455,
+          "sched_adj_def_epa": 0.0238,
+          "opp_sched_adj_def_epa": 0.0347,
+          "opp_def_sched_vs_raw_gap": -0.01719,
+          "sos_epa": 0.01657,
+          "explosive_pass_matchup_delta": -0.01846,
+          "under_front_rush_drift_delta": 0.20503,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.88056,
+          "vskf_sigma2_var": 0.30131,
+          "vskf_elo_equiv": 1347.03,
+          "qb_14metric_summary": null,
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.557,
+            "st_epa_holistic_tilt": -0.00281,
+            "st_fg_prob_tilt": 0.00324,
+            "neutral_proe_pass_tilt": -0.01649,
+            "ridge_and_rank_tax_epa_tilt": -0.00527,
+            "explosive_deep_share_tilt": -0.00517,
+            "explosive_ypc_tilt": -0.0443,
+            "under_front_rypc_tilt": 0.18
+          }
+        },
+        "zero_bookmaker_seal_sha256": "75b876ed6aa7e6624aa1b3b23f543cbab4a610757e7ef63995175fefeb6c9456"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0142,
+        "home_proe": -0.0268,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": -0.137735,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": -0.051117,
+        "ts_master_situational_aggregator": -0.007024,
+        "python_equation_gate": -0.079593
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/NE_LAC_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.857671,
+      "ts_stage_d_james_stein_shrinkage": 0.784586,
+      "python_stage_d_james_stein_shrinkage": 0.930756,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1257991,
+      "away_score_mean": 19.71,
+      "home_score_mean": 13.69,
+      "projected_total_mean": 33.4,
+      "projected_home_margin_mean": -6.02,
+      "away_win_prob": 0.6753,
+      "home_win_prob": 0.3168,
+      "v61_team_means": {
+        "away_pass_yds_mean": 189.7,
+        "home_pass_yds_mean": 139.2,
+        "away_rush_yds_mean": 155.3,
+        "home_rush_yds_mean": 153.3,
+        "away_plays_mean": 64.0,
+        "home_plays_mean": 61.8
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "NE": {
+            "team_pass_yds_mean": 189.7,
+            "boarded_rec_yds_sum": 162.0,
+            "other_depth_rec_yds_mean": 27.7,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 155.3,
+            "boarded_rush_yds_sum": 118.93,
+            "other_depth_rush_yds_mean": 36.37,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "LAC": {
+            "team_pass_yds_mean": 139.18,
+            "boarded_rec_yds_sum": 116.69,
+            "other_depth_rec_yds_mean": 22.49,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 153.29,
+            "boarded_rush_yds_sum": 152.83,
+            "other_depth_rush_yds_mean": 0.45,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Tommy DeVito",
+          "team": "NE",
+          "pass_yds_mean": 189.7,
+          "pass_yds_p50": 187.0,
+          "rush_yds_mean": 9.9
+        },
+        {
+          "name": "DJ Uiagalelei",
+          "team": "LAC",
+          "pass_yds_mean": 139.2,
+          "pass_yds_p50": 136.0,
+          "rush_yds_mean": 1.4
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Omarion Hampton",
+          "team": "LAC",
+          "rush_yds_mean": 120.2,
+          "rush_yds_p50": 117.0,
+          "rec_yds_mean": 4.6
+        },
+        {
+          "name": "Rhamondre Stevenson",
+          "team": "NE",
+          "rush_yds_mean": 96.2,
+          "rush_yds_p50": 94.0,
+          "rec_yds_mean": 11.5
+        },
+        {
+          "name": "Kimani Vidal",
+          "team": "LAC",
+          "rush_yds_mean": 29.2,
+          "rush_yds_p50": 27.0,
+          "rec_yds_mean": 5.6
+        },
+        {
+          "name": "Corey Kiner",
+          "team": "NE",
+          "rush_yds_mean": 12.6,
+          "rush_yds_p50": 11.0,
+          "rec_yds_mean": 0.4
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Mack Hollins",
+          "team": "NE",
+          "position": "WR",
+          "rec_yds_mean": 55.7,
+          "rec_yds_p50": 52.0
+        },
+        {
+          "name": "DeMario Douglas",
+          "team": "NE",
+          "position": "WR",
+          "rec_yds_mean": 51.3,
+          "rec_yds_p50": 48.0
+        },
+        {
+          "name": "Tre Harris",
+          "team": "LAC",
+          "position": "WR",
+          "rec_yds_mean": 46.3,
+          "rec_yds_p50": 43.0
+        },
+        {
+          "name": "Quentin Johnston",
+          "team": "LAC",
+          "position": "WR",
+          "rec_yds_mean": 29.3,
+          "rec_yds_p50": 26.0
+        },
+        {
+          "name": "Efton Chism III",
+          "team": "NE",
+          "position": "WR",
+          "rec_yds_mean": 20.1,
+          "rec_yds_p50": 18.0
+        },
+        {
+          "name": "KeAndre Lambert-Smith",
+          "team": "LAC",
+          "position": "WR",
+          "rec_yds_mean": 15.6,
+          "rec_yds_p50": 14.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "NE -3.0",
+          "american_odds": -101,
+          "market_prob_devig": 0.4814,
+          "post_sim_prob": 0.5767,
+          "net_edge": 0.0953,
+          "confidence_score": "77/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "LAC +3.0",
+          "american_odds": -118,
+          "market_prob_devig": 0.5186,
+          "post_sim_prob": 0.3591,
+          "net_edge": -0.1595,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 34.5",
+          "american_odds": -116,
+          "market_prob_devig": 0.5142,
+          "post_sim_prob": 0.4404,
+          "net_edge": -0.0738,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 34.5",
+          "american_odds": -103,
+          "market_prob_devig": 0.4858,
+          "post_sim_prob": 0.5596,
+          "net_edge": 0.0738,
+          "confidence_score": "73/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "NE ML",
+          "american_odds": -152,
+          "market_prob_devig": 0.5779,
+          "post_sim_prob": 0.6753,
+          "net_edge": 0.0974,
+          "confidence_score": "77/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "LAC ML",
+          "american_odds": 127,
+          "market_prob_devig": 0.4221,
+          "post_sim_prob": 0.3168,
+          "net_edge": -0.1053,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "WAS @ ARI",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "master_bundle_sha256": "88896cc9678b37c5e4a250a3b3de38c2f7e3961c3bfdcbe62da181abcc25f5d1",
+      "zero_bookmaker_pre_stage5_seal_sha256": "e12a9f0ceef2730ec09ea075a3e80693dfc4829a5d1657b3273676b58c3c3ecb",
+      "confirmed_qb1": {
+        "WAS": "Jayden Daniels",
+        "ARI": "Jacoby Brissett"
+      },
+      "excluded_players_count": 12,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "WAS @ ARI",
+        "causal_max_week": 11,
+        "away": {
+          "team": "WAS",
+          "opponent": "ARI",
+          "st_epa_per_play": 0.00306,
+          "avg_drive_start_own_yl": 29.445,
+          "opp_drive_start_own_yl": 30.716,
+          "drive_start_ep_delta": -0.0243,
+          "fair_catch_ep_delta": -0.05386,
+          "rank_tax_epa": 0.00163,
+          "rank_tax_positions": -1.5,
+          "neutral_band_dropback_rate": 0.5506,
+          "neutral_band_proe": 0.00259,
+          "neutral_band_epa_per_play": -0.0494,
+          "sched_adj_off_epa": 0.00648,
+          "sched_adj_def_epa": 0.03402,
+          "opp_sched_adj_def_epa": 0.07816,
+          "opp_def_sched_vs_raw_gap": -0.04243,
+          "sos_epa": 0.00233,
+          "explosive_pass_matchup_delta": 0.03211,
+          "under_front_rush_drift_delta": 0.047,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.07144,
+          "vskf_sigma2_var": 0.30029,
+          "vskf_elo_equiv": 1487.59,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0055,
+            "2_any_a": 6.652,
+            "3_cpoe": 0.0402,
+            "4_weather_adj_cpoe": 0.0428,
+            "5_drop_penalty_adj_pass_epa": 0.0249,
+            "6_total_passing_production_pg": 229.5,
+            "7_quick_throw_share_le5": 0.5282,
+            "8_third_down_epa": -0.2639,
+            "9_blitz_pressure_proxy_epa": -0.1003,
+            "10_success_rate": 0.4415,
+            "11_adot": 7.827,
+            "12_air_yards_pct": 0.5475,
+            "13_explosive_pass_rate": 0.1578,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.034
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.2152,
+            "st_epa_holistic_tilt": 0.00086,
+            "st_fg_prob_tilt": 0.00113,
+            "neutral_proe_pass_tilt": 0.00052,
+            "ridge_and_rank_tax_epa_tilt": -0.01382,
+            "explosive_deep_share_tilt": 0.00899,
+            "explosive_ypc_tilt": 0.0771,
+            "under_front_rypc_tilt": 0.0517
+          }
+        },
+        "home": {
+          "team": "ARI",
+          "opponent": "WAS",
+          "st_epa_per_play": -0.03646,
+          "avg_drive_start_own_yl": 29.716,
+          "opp_drive_start_own_yl": 31.204,
+          "drive_start_ep_delta": -0.04143,
+          "fair_catch_ep_delta": 0.0408,
+          "rank_tax_epa": -0.00088,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5345,
+          "neutral_band_proe": -0.00855,
+          "neutral_band_epa_per_play": -0.04629,
+          "sched_adj_off_epa": -0.0197,
+          "sched_adj_def_epa": 0.07816,
+          "opp_sched_adj_def_epa": 0.03402,
+          "opp_def_sched_vs_raw_gap": -0.00733,
+          "sos_epa": 0.03086,
+          "explosive_pass_matchup_delta": -0.03065,
+          "under_front_rush_drift_delta": 0.19631,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.73606,
+          "vskf_sigma2_var": 0.29259,
+          "vskf_elo_equiv": 1372.13,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0625,
+            "2_any_a": 4.629,
+            "3_cpoe": -0.0032,
+            "4_weather_adj_cpoe": -0.0032,
+            "5_drop_penalty_adj_pass_epa": -0.0196,
+            "6_total_passing_production_pg": 226.5,
+            "7_quick_throw_share_le5": 0.5803,
+            "8_third_down_epa": -0.3644,
+            "9_blitz_pressure_proxy_epa": -0.3564,
+            "10_success_rate": 0.4379,
+            "11_adot": 7.164,
+            "12_air_yards_pct": 0.5689,
+            "13_explosive_pass_rate": 0.1135,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0466
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.0883,
+            "st_epa_holistic_tilt": -0.01021,
+            "st_fg_prob_tilt": -0.00521,
+            "neutral_proe_pass_tilt": -0.00171,
+            "ridge_and_rank_tax_epa_tilt": -0.00221,
+            "explosive_deep_share_tilt": -0.00858,
+            "explosive_ypc_tilt": -0.0736,
+            "under_front_rypc_tilt": 0.18
+          }
+        },
+        "zero_bookmaker_seal_sha256": "953b429dedaa43bdd44bfd932abf992c5475a827ce2c4caa9e2af50689d67ff6"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0029,
+        "home_proe": 0.0093,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": -0.025622,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": -0.026221,
+        "ts_master_situational_aggregator": -0.002513,
+        "python_equation_gate": 0.003112
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/WAS_ARI_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.802598,
+      "ts_stage_d_james_stein_shrinkage": 0.677918,
+      "python_stage_d_james_stein_shrinkage": 0.927277,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1287451,
+      "away_score_mean": 22.02,
+      "home_score_mean": 11.91,
+      "projected_total_mean": 33.94,
+      "projected_home_margin_mean": -10.11,
+      "away_win_prob": 0.8004,
+      "home_win_prob": 0.1925,
+      "v61_team_means": {
+        "away_pass_yds_mean": 210.2,
+        "home_pass_yds_mean": 163.2,
+        "away_rush_yds_mean": 157.6,
+        "home_rush_yds_mean": 118.8,
+        "away_plays_mean": 66.6,
+        "home_plays_mean": 62.2
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "WAS": {
+            "team_pass_yds_mean": 210.16,
+            "boarded_rec_yds_sum": 134.29,
+            "other_depth_rec_yds_mean": 75.87,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 157.56,
+            "boarded_rush_yds_sum": 154.07,
+            "other_depth_rush_yds_mean": 3.49,
+            "rush_conservation_gap_yds": -0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "ARI": {
+            "team_pass_yds_mean": 163.2,
+            "boarded_rec_yds_sum": 115.28,
+            "other_depth_rec_yds_mean": 47.92,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 118.83,
+            "boarded_rush_yds_sum": 85.46,
+            "other_depth_rush_yds_mean": 33.37,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Jayden Daniels",
+          "team": "WAS",
+          "pass_yds_mean": 210.2,
+          "pass_yds_p50": 208.0,
+          "rush_yds_mean": 36.1
+        },
+        {
+          "name": "Jacoby Brissett",
+          "team": "ARI",
+          "pass_yds_mean": 163.2,
+          "pass_yds_p50": 161.0,
+          "rush_yds_mean": 8.4
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Jacory Croskey-Merritt",
+          "team": "WAS",
+          "rush_yds_mean": 80.8,
+          "rush_yds_p50": 79.0,
+          "rec_yds_mean": 4.9
+        },
+        {
+          "name": "Tyler Allgeier",
+          "team": "ARI",
+          "rush_yds_mean": 74.3,
+          "rush_yds_p50": 71.0,
+          "rec_yds_mean": 6.2
+        },
+        {
+          "name": "Austin Ekeler",
+          "team": "WAS",
+          "rush_yds_mean": 36.9,
+          "rush_yds_p50": 35.0,
+          "rec_yds_mean": 9.3
+        },
+        {
+          "name": "Craig Reynolds",
+          "team": "WAS",
+          "rush_yds_mean": 0.2,
+          "rush_yds_p50": 0.0,
+          "rec_yds_mean": 0.4
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Antonio Williams",
+          "team": "WAS",
+          "position": "WR",
+          "rec_yds_mean": 61.3,
+          "rec_yds_p50": 58.0
+        },
+        {
+          "name": "Trey McBride",
+          "team": "ARI",
+          "position": "TE",
+          "rec_yds_mean": 52.3,
+          "rec_yds_p50": 49.0
+        },
+        {
+          "name": "Treylon Burks",
+          "team": "WAS",
+          "position": "WR",
+          "rec_yds_mean": 33.3,
+          "rec_yds_p50": 30.0
+        },
+        {
+          "name": "Kendrick Bourne",
+          "team": "ARI",
+          "position": "WR",
+          "rec_yds_mean": 28.0,
+          "rec_yds_p50": 26.0
+        },
+        {
+          "name": "Chig Okonkwo",
+          "team": "WAS",
+          "position": "TE",
+          "rec_yds_mean": 19.2,
+          "rec_yds_p50": 17.0
+        },
+        {
+          "name": "Elijah Higgins",
+          "team": "ARI",
+          "position": "TE",
+          "rec_yds_mean": 10.7,
+          "rec_yds_p50": 10.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "WAS -6.5",
+          "american_odds": -118,
+          "market_prob_devig": 0.5174,
+          "post_sim_prob": 0.6414,
+          "net_edge": 0.124,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "ARI +6.5",
+          "american_odds": -102,
+          "market_prob_devig": 0.4826,
+          "post_sim_prob": 0.3586,
+          "net_edge": -0.124,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 41.5",
+          "american_odds": -111,
+          "market_prob_devig": 0.5033,
+          "post_sim_prob": 0.2217,
+          "net_edge": -0.2816,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 41.5",
+          "american_odds": -108,
+          "market_prob_devig": 0.4967,
+          "post_sim_prob": 0.7783,
+          "net_edge": 0.2816,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "WAS ML",
+          "american_odds": -343,
+          "market_prob_devig": 0.7443,
+          "post_sim_prob": 0.8004,
+          "net_edge": 0.0561,
+          "confidence_score": "69/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "ARI ML",
+          "american_odds": 276,
+          "market_prob_devig": 0.2557,
+          "post_sim_prob": 0.1925,
+          "net_edge": -0.0632,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "SEA @ SF",
+      "week": 12,
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "master_bundle_sha256": "b2db06b8f3f9e62333c34e69143f5cc58751aab0dcd9505d6b2a1c3b52237470",
+      "zero_bookmaker_pre_stage5_seal_sha256": "f84825db6870e7b2e863ab4cc24dfe2a314aad113fdf86ba035c43485ad11ead",
+      "confirmed_qb1": {
+        "SEA": "Sam Darnold",
+        "SF": "Mac Jones"
+      },
+      "excluded_players_count": 14,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "SEA @ SF",
+        "causal_max_week": 11,
+        "away": {
+          "team": "SEA",
+          "opponent": "SF",
+          "st_epa_per_play": 0.03666,
+          "avg_drive_start_own_yl": 30.036,
+          "opp_drive_start_own_yl": 29.426,
+          "drive_start_ep_delta": 0.00122,
+          "fair_catch_ep_delta": -0.00797,
+          "rank_tax_epa": -0.00139,
+          "rank_tax_positions": 1.0,
+          "neutral_band_dropback_rate": 0.5218,
+          "neutral_band_proe": -0.04397,
+          "neutral_band_epa_per_play": -0.04031,
+          "sched_adj_off_epa": -0.01416,
+          "sched_adj_def_epa": -0.08134,
+          "opp_sched_adj_def_epa": -0.00729,
+          "opp_def_sched_vs_raw_gap": 0.00677,
+          "sos_epa": 0.00429,
+          "explosive_pass_matchup_delta": -0.02342,
+          "under_front_rush_drift_delta": 0.08224,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.30403,
+          "vskf_sigma2_var": 0.29461,
+          "vskf_elo_equiv": 1552.82,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0598,
+            "2_any_a": 5.156,
+            "3_cpoe": -0.0245,
+            "4_weather_adj_cpoe": -0.0245,
+            "5_drop_penalty_adj_pass_epa": -0.0144,
+            "6_total_passing_production_pg": 224.86,
+            "7_quick_throw_share_le5": 0.5118,
+            "8_third_down_epa": -0.2289,
+            "9_blitz_pressure_proxy_epa": -0.1512,
+            "10_success_rate": 0.4342,
+            "11_adot": 6.825,
+            "12_air_yards_pct": 0.5271,
+            "13_explosive_pass_rate": 0.1199,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0658
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.0116,
+            "st_epa_holistic_tilt": 0.01026,
+            "st_fg_prob_tilt": -0.00332,
+            "neutral_proe_pass_tilt": -0.00879,
+            "ridge_and_rank_tax_epa_tilt": 0.00237,
+            "explosive_deep_share_tilt": -0.00656,
+            "explosive_ypc_tilt": -0.0562,
+            "under_front_rypc_tilt": 0.0905
+          }
+        },
+        "home": {
+          "team": "SF",
+          "opponent": "SEA",
+          "st_epa_per_play": -0.06219,
+          "avg_drive_start_own_yl": 29.383,
+          "opp_drive_start_own_yl": 31.561,
+          "drive_start_ep_delta": -0.05223,
+          "fair_catch_ep_delta": -0.01629,
+          "rank_tax_epa": 0.00016,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5566,
+          "neutral_band_proe": 0.02306,
+          "neutral_band_epa_per_play": 0.10353,
+          "sched_adj_off_epa": 0.20163,
+          "sched_adj_def_epa": -0.00729,
+          "opp_sched_adj_def_epa": -0.08134,
+          "opp_def_sched_vs_raw_gap": -0.01499,
+          "sos_epa": -0.00051,
+          "explosive_pass_matchup_delta": 0.00205,
+          "under_front_rush_drift_delta": -0.11585,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.95761,
+          "vskf_sigma2_var": 0.30191,
+          "vskf_elo_equiv": 1666.35,
+          "qb_14metric_summary": null,
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.2536,
+            "st_epa_holistic_tilt": -0.016,
+            "st_fg_prob_tilt": -0.01385,
+            "neutral_proe_pass_tilt": 0.00461,
+            "ridge_and_rank_tax_epa_tilt": -0.00482,
+            "explosive_deep_share_tilt": 0.00058,
+            "explosive_ypc_tilt": 0.0049,
+            "under_front_rypc_tilt": -0.1274
+          }
+        },
+        "zero_bookmaker_seal_sha256": "d573a31b24a9fa6ad058c20d9c5ddd5884fa0dc6c591ed74cd21c07fbad5d96b"
+      },
+      "stage1a_proe": {
+        "away_proe": -0.0137,
+        "home_proe": 0.0102,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": 0.003539,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": -0.041857,
+        "ts_master_situational_aggregator": 0.002645,
+        "python_equation_gate": 0.042751
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/SEA_SF_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.81236,
+      "ts_stage_d_james_stein_shrinkage": 0.694714,
+      "python_stage_d_james_stein_shrinkage": 0.930005,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1263792,
+      "away_score_mean": 13.64,
+      "home_score_mean": 18.5,
+      "projected_total_mean": 32.13,
+      "projected_home_margin_mean": 4.86,
+      "away_win_prob": 0.337,
+      "home_win_prob": 0.6542,
+      "v61_team_means": {
+        "away_pass_yds_mean": 185.6,
+        "home_pass_yds_mean": 203.7,
+        "away_rush_yds_mean": 114.8,
+        "home_rush_yds_mean": 132.5,
+        "away_plays_mean": 62.7,
+        "home_plays_mean": 63.7
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "SEA": {
+            "team_pass_yds_mean": 185.57,
+            "boarded_rec_yds_sum": 155.33,
+            "other_depth_rec_yds_mean": 30.24,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 114.75,
+            "boarded_rush_yds_sum": 113.32,
+            "other_depth_rush_yds_mean": 1.43,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "SF": {
+            "team_pass_yds_mean": 203.68,
+            "boarded_rec_yds_sum": 157.72,
+            "other_depth_rec_yds_mean": 45.95,
+            "rec_conservation_gap_yds": -0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 132.46,
+            "boarded_rush_yds_sum": 132.31,
+            "other_depth_rush_yds_mean": 0.15,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Mac Jones",
+          "team": "SF",
+          "pass_yds_mean": 203.7,
+          "pass_yds_p50": 201.0,
+          "rush_yds_mean": 5.8
+        },
+        {
+          "name": "Sam Darnold",
+          "team": "SEA",
+          "pass_yds_mean": 185.6,
+          "pass_yds_p50": 183.0,
+          "rush_yds_mean": 10.0
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Christian McCaffrey",
+          "team": "SF",
+          "rush_yds_mean": 86.0,
+          "rush_yds_p50": 84.0,
+          "rec_yds_mean": 21.0
+        },
+        {
+          "name": "Zach Charbonnet",
+          "team": "SEA",
+          "rush_yds_mean": 77.1,
+          "rush_yds_p50": 74.0,
+          "rec_yds_mean": 8.2
+        },
+        {
+          "name": "Kaelon Black",
+          "team": "SF",
+          "rush_yds_mean": 29.0,
+          "rush_yds_p50": 27.0,
+          "rec_yds_mean": 1.6
+        },
+        {
+          "name": "Jadarian Price",
+          "team": "SEA",
+          "rush_yds_mean": 24.6,
+          "rush_yds_p50": 23.0,
+          "rec_yds_mean": 8.7
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Jaxon Smith-Njigba",
+          "team": "SEA",
+          "position": "WR",
+          "rec_yds_mean": 108.4,
+          "rec_yds_p50": 105.0
+        },
+        {
+          "name": "George Kittle",
+          "team": "SF",
+          "position": "TE",
+          "rec_yds_mean": 46.6,
+          "rec_yds_p50": 44.0
+        },
+        {
+          "name": "Mike Evans",
+          "team": "SF",
+          "position": "WR",
+          "rec_yds_mean": 38.4,
+          "rec_yds_p50": 35.0
+        },
+        {
+          "name": "Deebo Samuel Sr.",
+          "team": "SF",
+          "position": "WR",
+          "rec_yds_mean": 19.3,
+          "rec_yds_p50": 17.0
+        },
+        {
+          "name": "Demarcus Robinson",
+          "team": "SF",
+          "position": "WR",
+          "rec_yds_mean": 18.2,
+          "rec_yds_p50": 16.0
+        },
+        {
+          "name": "AJ Barner",
+          "team": "SEA",
+          "position": "TE",
+          "rec_yds_mean": 14.1,
+          "rec_yds_p50": 13.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "SEA -1.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.488,
+          "post_sim_prob": 0.3148,
+          "net_edge": -0.1732,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "SF +1.5",
+          "american_odds": -115,
+          "market_prob_devig": 0.512,
+          "post_sim_prob": 0.6852,
+          "net_edge": 0.1732,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 42.5",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "post_sim_prob": 0.1705,
+          "net_edge": -0.3284,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 42.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "post_sim_prob": 0.8295,
+          "net_edge": 0.3284,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "SEA ML",
+          "american_odds": -119,
+          "market_prob_devig": 0.5208,
+          "post_sim_prob": 0.337,
+          "net_edge": -0.1838,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "SF ML",
+          "american_odds": 100,
+          "market_prob_devig": 0.4792,
+          "post_sim_prob": 0.6542,
+          "net_edge": 0.175,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "LV @ CLE",
+      "week": 12,
+      "kickoff_utc": "2026-11-30T01:20:00Z",
+      "master_bundle_sha256": "0b16842fe5f17e97cfc79ebfd9974d5e3afe75b51eec3827e824cbe5ce194137",
+      "zero_bookmaker_pre_stage5_seal_sha256": "86fd4be38513e0e6fe4b57e12c026b26853fc60aa512a242a7cf5491f4bd0f07",
+      "confirmed_qb1": {
+        "LV": "Fernando Mendoza",
+        "CLE": "Jameis Winston"
+      },
+      "excluded_players_count": 9,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "LV @ CLE",
+        "causal_max_week": 11,
+        "away": {
+          "team": "LV",
+          "opponent": "CLE",
+          "st_epa_per_play": 0.02753,
+          "avg_drive_start_own_yl": 33.287,
+          "opp_drive_start_own_yl": 29.269,
+          "drive_start_ep_delta": 0.09684,
+          "fair_catch_ep_delta": 0.04623,
+          "rank_tax_epa": 7e-05,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.5321,
+          "neutral_band_proe": -0.03517,
+          "neutral_band_epa_per_play": -0.00088,
+          "sched_adj_off_epa": 0.02413,
+          "sched_adj_def_epa": 0.06429,
+          "opp_sched_adj_def_epa": 0.01322,
+          "opp_def_sched_vs_raw_gap": 0.02136,
+          "sos_epa": 0.01865,
+          "explosive_pass_matchup_delta": 0.01202,
+          "under_front_rush_drift_delta": -0.09468,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.44544,
+          "vskf_sigma2_var": 0.29082,
+          "vskf_elo_equiv": 1422.62,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0917,
+            "2_any_a": 4.565,
+            "3_cpoe": -0.091,
+            "4_weather_adj_cpoe": -0.091,
+            "5_drop_penalty_adj_pass_epa": -0.0647,
+            "6_total_passing_production_pg": 159.33,
+            "7_quick_throw_share_le5": 0.473,
+            "8_third_down_epa": -0.1739,
+            "9_blitz_pressure_proxy_epa": -0.4181,
+            "10_success_rate": 0.3412,
+            "11_adot": 7.743,
+            "12_air_yards_pct": 0.5044,
+            "13_explosive_pass_rate": 0.1452,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0176
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.5038,
+            "st_epa_holistic_tilt": 0.00771,
+            "st_fg_prob_tilt": 0.01009,
+            "neutral_proe_pass_tilt": -0.00703,
+            "ridge_and_rank_tax_epa_tilt": 0.00682,
+            "explosive_deep_share_tilt": 0.00337,
+            "explosive_ypc_tilt": 0.0288,
+            "under_front_rypc_tilt": -0.1041
+          }
+        },
+        "home": {
+          "team": "CLE",
+          "opponent": "LV",
+          "st_epa_per_play": 0.01734,
+          "avg_drive_start_own_yl": 29.505,
+          "opp_drive_start_own_yl": 30.892,
+          "drive_start_ep_delta": -0.03039,
+          "fair_catch_ep_delta": 0.03899,
+          "rank_tax_epa": 0.00084,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.578,
+          "neutral_band_proe": 0.0257,
+          "neutral_band_epa_per_play": -0.08148,
+          "sched_adj_off_epa": -0.04773,
+          "sched_adj_def_epa": 0.01322,
+          "opp_sched_adj_def_epa": 0.06429,
+          "opp_def_sched_vs_raw_gap": -0.02002,
+          "sos_epa": -0.01551,
+          "explosive_pass_matchup_delta": 0.02639,
+          "under_front_rush_drift_delta": 0.05639,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": 0.04181,
+          "vskf_sigma2_var": 0.29396,
+          "vskf_elo_equiv": 1507.26,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.0689,
+            "2_any_a": 4.885,
+            "3_cpoe": -0.0642,
+            "4_weather_adj_cpoe": -0.0619,
+            "5_drop_penalty_adj_pass_epa": -0.0314,
+            "6_total_passing_production_pg": 151.29,
+            "7_quick_throw_share_le5": 0.509,
+            "8_third_down_epa": -0.1129,
+            "9_blitz_pressure_proxy_epa": -0.1753,
+            "10_success_rate": 0.375,
+            "11_adot": 9.066,
+            "12_air_yards_pct": 0.607,
+            "13_explosive_pass_rate": 0.1581,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0489
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": 0.0458,
+            "st_epa_holistic_tilt": 0.00486,
+            "st_fg_prob_tilt": 0.00219,
+            "neutral_proe_pass_tilt": 0.00514,
+            "ridge_and_rank_tax_epa_tilt": -0.00653,
+            "explosive_deep_share_tilt": 0.00739,
+            "explosive_ypc_tilt": 0.0633,
+            "under_front_rypc_tilt": 0.062
+          }
+        },
+        "zero_bookmaker_seal_sha256": "06fd7b96233deaa2779161d5d883022a58456e6938426a357dac55b4614ff363"
+      },
+      "stage1a_proe": {
+        "away_proe": 0.012,
+        "home_proe": 0.0161,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": 0.148198,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": 0.048742,
+        "ts_master_situational_aggregator": -0.001517,
+        "python_equation_gate": 0.100973
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/LV_CLE_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.817296,
+      "ts_stage_d_james_stein_shrinkage": 0.682095,
+      "python_stage_d_james_stein_shrinkage": 0.952497,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1311220,
+      "away_score_mean": 11.62,
+      "home_score_mean": 21.36,
+      "projected_total_mean": 32.98,
+      "projected_home_margin_mean": 9.74,
+      "away_win_prob": 0.2003,
+      "home_win_prob": 0.7935,
+      "v61_team_means": {
+        "away_pass_yds_mean": 178.4,
+        "home_pass_yds_mean": 249.6,
+        "away_rush_yds_mean": 106.5,
+        "home_rush_yds_mean": 146.0,
+        "away_plays_mean": 61.5,
+        "home_plays_mean": 69.7
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "LV": {
+            "team_pass_yds_mean": 178.38,
+            "boarded_rec_yds_sum": 161.5,
+            "other_depth_rec_yds_mean": 16.88,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 106.46,
+            "boarded_rush_yds_sum": 106.32,
+            "other_depth_rush_yds_mean": 0.14,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "CLE": {
+            "team_pass_yds_mean": 249.57,
+            "boarded_rec_yds_sum": 222.39,
+            "other_depth_rec_yds_mean": 27.18,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 145.98,
+            "boarded_rush_yds_sum": 135.43,
+            "other_depth_rush_yds_mean": 10.55,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Jameis Winston",
+          "team": "CLE",
+          "pass_yds_mean": 249.6,
+          "pass_yds_p50": 248.0,
+          "rush_yds_mean": 9.7
+        },
+        {
+          "name": "Fernando Mendoza",
+          "team": "LV",
+          "pass_yds_mean": 178.4,
+          "pass_yds_p50": 176.0,
+          "rush_yds_mean": 14.0
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Quinshon Judkins",
+          "team": "CLE",
+          "rush_yds_mean": 94.5,
+          "rush_yds_p50": 92.0,
+          "rec_yds_mean": 13.4
+        },
+        {
+          "name": "Ashton Jeanty",
+          "team": "LV",
+          "rush_yds_mean": 66.8,
+          "rush_yds_p50": 64.0,
+          "rec_yds_mean": 23.7
+        },
+        {
+          "name": "Dylan Sampson",
+          "team": "CLE",
+          "rush_yds_mean": 25.6,
+          "rush_yds_p50": 24.0,
+          "rec_yds_mean": 22.6
+        },
+        {
+          "name": "Mike Washington Jr.",
+          "team": "LV",
+          "rush_yds_mean": 25.4,
+          "rush_yds_p50": 23.0,
+          "rec_yds_mean": 0.4
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "KC Concepcion",
+          "team": "CLE",
+          "position": "WR",
+          "rec_yds_mean": 52.2,
+          "rec_yds_p50": 49.0
+        },
+        {
+          "name": "Denzel Boston",
+          "team": "CLE",
+          "position": "WR",
+          "rec_yds_mean": 49.5,
+          "rec_yds_p50": 46.0
+        },
+        {
+          "name": "Harold Fannin Jr.",
+          "team": "CLE",
+          "position": "TE",
+          "rec_yds_mean": 47.5,
+          "rec_yds_p50": 44.0
+        },
+        {
+          "name": "Brock Bowers",
+          "team": "LV",
+          "position": "TE",
+          "rec_yds_mean": 41.9,
+          "rec_yds_p50": 39.0
+        },
+        {
+          "name": "Tre Tucker",
+          "team": "LV",
+          "position": "WR",
+          "rec_yds_mean": 31.5,
+          "rec_yds_p50": 28.0
+        },
+        {
+          "name": "Jerry Jeudy",
+          "team": "CLE",
+          "position": "WR",
+          "rec_yds_mean": 30.4,
+          "rec_yds_p50": 27.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "LV +4.5",
+          "american_odds": -114,
+          "market_prob_devig": 0.5098,
+          "post_sim_prob": 0.3163,
+          "net_edge": -0.1935,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "CLE -4.5",
+          "american_odds": -105,
+          "market_prob_devig": 0.4902,
+          "post_sim_prob": 0.6837,
+          "net_edge": 0.1935,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 39.5",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "post_sim_prob": 0.2719,
+          "net_edge": -0.2226,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 39.5",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "post_sim_prob": 0.7281,
+          "net_edge": 0.2226,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "LV ML",
+          "american_odds": 195,
+          "market_prob_devig": 0.3255,
+          "post_sim_prob": 0.2003,
+          "net_edge": -0.1252,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "CLE ML",
+          "american_odds": -236,
+          "market_prob_devig": 0.6745,
+          "post_sim_prob": 0.7935,
+          "net_edge": 0.119,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    },
+    {
+      "matchup": "CAR @ TB",
+      "week": 12,
+      "kickoff_utc": "2026-12-01T01:15:00Z",
+      "master_bundle_sha256": "fcd5d9e347503f3f8b4a63297b2eead601120813eedfd9fe031388e0b8c5cc88",
+      "zero_bookmaker_pre_stage5_seal_sha256": "493cbc1b1b0a1a267528465f48ea7a7fa2b403ecc9225f74ad3342d676ff059f",
+      "confirmed_qb1": {
+        "CAR": "Bryce Young",
+        "TB": "Baker Mayfield"
+      },
+      "excluded_players_count": 9,
+      "motif_nov28_sweep_signals": {
+        "schema": "gse.motif_nov28_sweep_signals.v1",
+        "matchup": "CAR @ TB",
+        "causal_max_week": 11,
+        "away": {
+          "team": "CAR",
+          "opponent": "TB",
+          "st_epa_per_play": -0.00879,
+          "avg_drive_start_own_yl": 32.318,
+          "opp_drive_start_own_yl": 29.385,
+          "drive_start_ep_delta": 0.07414,
+          "fair_catch_ep_delta": -0.00164,
+          "rank_tax_epa": 0.00085,
+          "rank_tax_positions": 1.0,
+          "neutral_band_dropback_rate": 0.5487,
+          "neutral_band_proe": 0.02376,
+          "neutral_band_epa_per_play": 0.06999,
+          "sched_adj_off_epa": 0.03189,
+          "sched_adj_def_epa": 0.05364,
+          "opp_sched_adj_def_epa": -0.09453,
+          "opp_def_sched_vs_raw_gap": -0.01649,
+          "sos_epa": -0.00707,
+          "explosive_pass_matchup_delta": -0.01473,
+          "under_front_rush_drift_delta": 0.08563,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.10792,
+          "vskf_sigma2_var": 0.29771,
+          "vskf_elo_equiv": 1481.25,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": 0.0316,
+            "2_any_a": 6.355,
+            "3_cpoe": 0.0085,
+            "4_weather_adj_cpoe": 0.0085,
+            "5_drop_penalty_adj_pass_epa": 0.0661,
+            "6_total_passing_production_pg": 277.8,
+            "7_quick_throw_share_le5": 0.4728,
+            "8_third_down_epa": -0.2537,
+            "9_blitz_pressure_proxy_epa": -0.3045,
+            "10_success_rate": 0.4375,
+            "11_adot": 7.872,
+            "12_air_yards_pct": 0.5621,
+            "13_explosive_pass_rate": 0.1375,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0338
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.3079,
+            "st_epa_holistic_tilt": -0.00246,
+            "st_fg_prob_tilt": -0.00853,
+            "neutral_proe_pass_tilt": 0.00475,
+            "ridge_and_rank_tax_epa_tilt": -0.0054,
+            "explosive_deep_share_tilt": -0.00413,
+            "explosive_ypc_tilt": -0.0354,
+            "under_front_rypc_tilt": 0.0942
+          }
+        },
+        "home": {
+          "team": "TB",
+          "opponent": "CAR",
+          "st_epa_per_play": 0.03088,
+          "avg_drive_start_own_yl": 32.384,
+          "opp_drive_start_own_yl": 30.396,
+          "drive_start_ep_delta": 0.06136,
+          "fair_catch_ep_delta": 0.03848,
+          "rank_tax_epa": -0.00163,
+          "rank_tax_positions": 0.0,
+          "neutral_band_dropback_rate": 0.4787,
+          "neutral_band_proe": -0.07977,
+          "neutral_band_epa_per_play": -0.09376,
+          "sched_adj_off_epa": -0.06616,
+          "sched_adj_def_epa": -0.09453,
+          "opp_sched_adj_def_epa": 0.05364,
+          "opp_def_sched_vs_raw_gap": 0.01736,
+          "sos_epa": 0.00501,
+          "explosive_pass_matchup_delta": -0.04714,
+          "under_front_rush_drift_delta": -0.17702,
+          "weather_cpoe_env_delta": 0.0,
+          "vskf_mu_skill": -0.16568,
+          "vskf_sigma2_var": 0.30155,
+          "vskf_elo_equiv": 1471.22,
+          "qb_14metric_summary": {
+            "1_epa_per_dropback": -0.1598,
+            "2_any_a": 4.679,
+            "3_cpoe": -0.0254,
+            "4_weather_adj_cpoe": -0.0251,
+            "5_drop_penalty_adj_pass_epa": -0.107,
+            "6_total_passing_production_pg": 168.57,
+            "7_quick_throw_share_le5": 0.52,
+            "8_third_down_epa": -0.2768,
+            "9_blitz_pressure_proxy_epa": -0.5318,
+            "10_success_rate": 0.3724,
+            "11_adot": 8.046,
+            "12_air_yards_pct": 0.4364,
+            "13_explosive_pass_rate": 0.1392,
+            "14_turnover_worthy_and_rush_epa_per_db": -0.0306
+          },
+          "applied_sim_tilts": {
+            "kickoff_yl100_shift": -0.3385,
+            "st_epa_holistic_tilt": 0.00865,
+            "st_fg_prob_tilt": 0.00999,
+            "neutral_proe_pass_tilt": -0.01595,
+            "ridge_and_rank_tax_epa_tilt": 0.0058,
+            "explosive_deep_share_tilt": -0.0132,
+            "explosive_ypc_tilt": -0.1131,
+            "under_front_rypc_tilt": -0.18
+          }
+        },
+        "zero_bookmaker_seal_sha256": "2ec7efe7bcff3280ecf9d765eb7b5a5cae3251806e37e56b3c77495d0fba8dcb"
+      },
+      "stage1a_proe": {
+        "away_proe": 0.0085,
+        "home_proe": -0.0142,
+        "away_rz_td_delta": null,
+        "home_rz_td_delta": null
+      },
+      "stage1b_blended_log_odds_delta": 0.042931,
+      "stage1b_component_contributions": {
+        "ts_mcp_cognitive_router": 0.05015,
+        "ts_master_situational_aggregator": -0.002511,
+        "python_equation_gate": -0.004707
+      },
+      "ts_overlay_receipt_path": "data/engine/ts_overlays/s2026_w12/CAR_TB_ts_overlay_receipt.json",
+      "stage_d_james_stein_shrinkage": 0.78757,
+      "ts_stage_d_james_stein_shrinkage": 0.693727,
+      "python_stage_d_james_stein_shrinkage": 0.881414,
+      "jev_snaps_ingested": 158,
+      "n_sims": 10000,
+      "total_snaps_simulated": 1306842,
+      "away_score_mean": 19.18,
+      "home_score_mean": 15.5,
+      "projected_total_mean": 34.68,
+      "projected_home_margin_mean": -3.67,
+      "away_win_prob": 0.6087,
+      "home_win_prob": 0.3832,
+      "v61_team_means": {
+        "away_pass_yds_mean": 232.0,
+        "home_pass_yds_mean": 129.7,
+        "away_rush_yds_mean": 108.0,
+        "home_rush_yds_mean": 191.3,
+        "away_plays_mean": 63.0,
+        "home_plays_mean": 67.7
+      },
+      "yardage_conservation": {
+        "max_world_conservation_diff": 0.0,
+        "team_conservation_audit": {
+          "CAR": {
+            "team_pass_yds_mean": 232.02,
+            "boarded_rec_yds_sum": 206.47,
+            "other_depth_rec_yds_mean": 25.55,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 107.98,
+            "boarded_rush_yds_sum": 107.86,
+            "other_depth_rush_yds_mean": 0.12,
+            "rush_conservation_gap_yds": 0.0,
+            "rush_max_world_abs_diff": 0.0
+          },
+          "TB": {
+            "team_pass_yds_mean": 129.7,
+            "boarded_rec_yds_sum": 109.11,
+            "other_depth_rec_yds_mean": 20.59,
+            "rec_conservation_gap_yds": 0.0,
+            "rec_max_world_abs_diff": 0.0,
+            "team_rush_yds_mean": 191.27,
+            "boarded_rush_yds_sum": 191.03,
+            "other_depth_rush_yds_mean": 0.24,
+            "rush_conservation_gap_yds": -0.0,
+            "rush_max_world_abs_diff": 0.0
+          }
+        }
+      },
+      "top_qb_projections": [
+        {
+          "name": "Bryce Young",
+          "team": "CAR",
+          "pass_yds_mean": 232.0,
+          "pass_yds_p50": 231.0,
+          "rush_yds_mean": 5.8
+        },
+        {
+          "name": "Baker Mayfield",
+          "team": "TB",
+          "pass_yds_mean": 129.7,
+          "pass_yds_p50": 127.0,
+          "rush_yds_mean": 15.5
+        }
+      ],
+      "top_rb_projections": [
+        {
+          "name": "Bucky Irving",
+          "team": "TB",
+          "rush_yds_mean": 139.7,
+          "rush_yds_p50": 137.0,
+          "rec_yds_mean": 10.0
+        },
+        {
+          "name": "Chuba Hubbard",
+          "team": "CAR",
+          "rush_yds_mean": 94.0,
+          "rush_yds_p50": 91.0,
+          "rec_yds_mean": 20.2
+        },
+        {
+          "name": "Kenny Gainwell",
+          "team": "TB",
+          "rush_yds_mean": 34.0,
+          "rush_yds_p50": 32.0,
+          "rec_yds_mean": 10.3
+        },
+        {
+          "name": "AJ Dillon",
+          "team": "CAR",
+          "rush_yds_mean": 6.6,
+          "rush_yds_p50": 6.0,
+          "rec_yds_mean": 0.9
+        }
+      ],
+      "top_wr_te_projections": [
+        {
+          "name": "Tetairoa McMillan",
+          "team": "CAR",
+          "position": "WR",
+          "rec_yds_mean": 67.7,
+          "rec_yds_p50": 65.0
+        },
+        {
+          "name": "Jalen Coker",
+          "team": "CAR",
+          "position": "WR",
+          "rec_yds_mean": 41.8,
+          "rec_yds_p50": 39.0
+        },
+        {
+          "name": "Emeka Egbuka",
+          "team": "TB",
+          "position": "WR",
+          "rec_yds_mean": 41.1,
+          "rec_yds_p50": 39.0
+        },
+        {
+          "name": "Darren Waller",
+          "team": "CAR",
+          "position": "TE",
+          "rec_yds_mean": 24.8,
+          "rec_yds_p50": 22.0
+        },
+        {
+          "name": "Ted Hurst III",
+          "team": "TB",
+          "position": "WR",
+          "rec_yds_mean": 20.8,
+          "rec_yds_p50": 19.0
+        },
+        {
+          "name": "Tommy Tremble",
+          "team": "CAR",
+          "position": "TE",
+          "rec_yds_mean": 18.6,
+          "rec_yds_p50": 17.0
+        }
+      ],
+      "stage5_game_lines": [
+        {
+          "market": "Spread",
+          "selection": "CAR +3.0",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "post_sim_prob": 0.6486,
+          "net_edge": 0.1431,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Spread",
+          "selection": "TB -3.0",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "post_sim_prob": 0.2885,
+          "net_edge": -0.206,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Over 43.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "post_sim_prob": 0.1981,
+          "net_edge": -0.303,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Total",
+          "selection": "Under 43.5",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "post_sim_prob": 0.8019,
+          "net_edge": 0.303,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "CAR ML",
+          "american_odds": 134,
+          "market_prob_devig": 0.4104,
+          "post_sim_prob": 0.6087,
+          "net_edge": 0.1983,
+          "confidence_score": "78/100",
+          "decision": "PASS"
+        },
+        {
+          "market": "Moneyline",
+          "selection": "TB ML",
+          "american_odds": -159,
+          "market_prob_devig": 0.5896,
+          "post_sim_prob": 0.3832,
+          "net_edge": -0.2064,
+          "confidence_score": "51/100",
+          "decision": "PASS"
+        }
+      ],
+      "stage5_eligible_props": []
+    }
+  ],
+  "six_axis_sensitivity_battery": {
+    "n_sims_per_perturbation": 10000,
+    "all_6_axes_passed": true,
+    "axis1_qb1_to_backup": [
+      {
+        "matchup": "NE @ LAC",
+        "perturbed_team": "LAC",
+        "qb1_to_backup": "Justin Herbert -> Taylor Heinicke",
+        "epa_per_dropback_base": -0.1432,
+        "epa_per_dropback_backup": -0.2382,
+        "comp_pct_base": 0.6492,
+        "comp_pct_backup": 0.6234,
+        "sack_rate_base": 0.1119,
+        "sack_rate_backup": 0.1181,
+        "team_score_base": 19.22,
+        "team_score_backup": 17.7,
+        "score_delta_pts": -1.52,
+        "wr1_name": "Tre Harris",
+        "wr1_rec_yds_base": 35.5,
+        "wr1_rec_yds_backup": 36.1,
+        "win_prob_base": 0.3662,
+        "win_prob_backup": 0.3054,
+        "win_prob_delta": -0.0608
+      },
+      {
+        "matchup": "NO @ CIN",
+        "perturbed_team": "CIN",
+        "qb1_to_backup": "Joe Burrow -> Jake Browning",
+        "epa_per_dropback_base": 0.2026,
+        "epa_per_dropback_backup": -0.125,
+        "comp_pct_base": 0.7071,
+        "comp_pct_backup": 0.6772,
+        "sack_rate_base": 0.066,
+        "sack_rate_backup": 0.0806,
+        "team_score_base": 26.91,
+        "team_score_backup": 22.42,
+        "score_delta_pts": -4.49,
+        "wr1_name": "Ja'Marr Chase",
+        "wr1_rec_yds_base": 100.03,
+        "wr1_rec_yds_backup": 89.46,
+        "win_prob_base": 0.783,
+        "win_prob_backup": 0.65,
+        "win_prob_delta": -0.133
+      },
+      {
+        "matchup": "SEA @ SF",
+        "perturbed_team": "SF",
+        "qb1_to_backup": "Brock Purdy -> Mac Jones",
+        "epa_per_dropback_base": 0.2407,
+        "epa_per_dropback_backup": -0.125,
+        "comp_pct_base": 0.6746,
+        "comp_pct_backup": 0.644,
+        "sack_rate_base": 0.0793,
+        "sack_rate_backup": 0.0906,
+        "team_score_base": 22.43,
+        "team_score_backup": 17.97,
+        "score_delta_pts": -4.46,
+        "wr1_name": "Mike Evans",
+        "wr1_rec_yds_base": 47.57,
+        "wr1_rec_yds_backup": 44.1,
+        "win_prob_base": 0.6464,
+        "win_prob_backup": 0.4832,
+        "win_prob_delta": -0.1632
+      },
+      {
+        "matchup": "BAL @ HOU",
+        "perturbed_team": "HOU",
+        "qb1_to_backup": "C.J. Stroud -> Davis Mills",
+        "epa_per_dropback_base": 0.1118,
+        "epa_per_dropback_backup": -0.125,
+        "comp_pct_base": 0.6588,
+        "comp_pct_backup": 0.6306,
+        "sack_rate_base": 0.0529,
+        "sack_rate_backup": 0.067,
+        "team_score_base": 26.5,
+        "team_score_backup": 22.54,
+        "score_delta_pts": -3.96,
+        "wr1_name": "Nico Collins",
+        "wr1_rec_yds_base": 72.38,
+        "wr1_rec_yds_backup": 67.36,
+        "win_prob_base": 0.6342,
+        "win_prob_backup": 0.4869,
+        "win_prob_delta": -0.1473
+      }
+    ],
+    "axis2_wr1_rb1_out_conservation": [
+      {
+        "matchup": "NE @ LAC",
+        "perturbed_team": "LAC",
+        "scratched_wr1": "Tre Harris",
+        "scratched_wr1_base_rec_yds": 35.87,
+        "scratched_rb1": "Omarion Hampton",
+        "scratched_rb1_base_rush_yds": 116.46,
+        "promoted_receiver": "Ladd McConkey",
+        "promoted_receiver_rec_yds_base": 35.11,
+        "promoted_receiver_rec_yds_out": 43.08,
+        "promoted_receiver_gain_yds": 7.97,
+        "promoted_rb": "Kimani Vidal",
+        "promoted_rb_rush_yds_base": 25.23,
+        "promoted_rb_rush_yds_out": 103.26,
+        "promoted_rb_gain_yds": 78.03,
+        "max_yardage_conservation_diff": 0.0
+      },
+      {
+        "matchup": "NO @ CIN",
+        "perturbed_team": "CIN",
+        "scratched_wr1": "Ja'Marr Chase",
+        "scratched_wr1_base_rec_yds": 99.96,
+        "scratched_rb1": "Chase Brown",
+        "scratched_rb1_base_rush_yds": 68.65,
+        "promoted_receiver": "Tee Higgins",
+        "promoted_receiver_rec_yds_base": 70.24,
+        "promoted_receiver_rec_yds_out": 109.19,
+        "promoted_receiver_gain_yds": 38.95,
+        "promoted_rb": "Samaje Perine",
+        "promoted_rb_rush_yds_base": 22.12,
+        "promoted_rb_rush_yds_out": 86.55,
+        "promoted_rb_gain_yds": 64.43,
+        "max_yardage_conservation_diff": 0.0
+      },
+      {
+        "matchup": "SEA @ SF",
+        "perturbed_team": "SF",
+        "scratched_wr1": "Mike Evans",
+        "scratched_wr1_base_rec_yds": 47.12,
+        "scratched_rb1": "Christian McCaffrey",
+        "scratched_rb1_base_rush_yds": 85.95,
+        "promoted_receiver": "George Kittle",
+        "promoted_receiver_rec_yds_base": 47.54,
+        "promoted_receiver_rec_yds_out": 65.3,
+        "promoted_receiver_gain_yds": 17.76,
+        "promoted_rb": "Kaelon Black",
+        "promoted_rb_rush_yds_base": 28.08,
+        "promoted_rb_rush_yds_out": 90.72,
+        "promoted_rb_gain_yds": 62.64,
+        "max_yardage_conservation_diff": 0.0
+      },
+      {
+        "matchup": "BAL @ HOU",
+        "perturbed_team": "HOU",
+        "scratched_wr1": "Nico Collins",
+        "scratched_wr1_base_rec_yds": 72.53,
+        "scratched_rb1": "Woody Marks",
+        "scratched_rb1_base_rush_yds": 47.16,
+        "promoted_receiver": "Xavier Hutchinson",
+        "promoted_receiver_rec_yds_base": 35.74,
+        "promoted_receiver_rec_yds_out": 47.78,
+        "promoted_receiver_gain_yds": 12.04,
+        "promoted_rb": "David Montgomery",
+        "promoted_rb_rush_yds_base": 42.43,
+        "promoted_rb_rush_yds_out": 69.43,
+        "promoted_rb_gain_yds": 27.0,
+        "max_yardage_conservation_diff": 0.0
+      }
+    ],
+    "axis3_two_ol_out_trench_collapse": [
+      {
+        "matchup": "NE @ LAC",
+        "perturbed_team": "NE",
+        "ol_slots_out": [
+          "LT",
+          "LG"
+        ],
+        "sack_rate_base": 0.0776,
+        "sack_rate_2ol_out": 0.0878,
+        "sack_rate_delta": 0.0102,
+        "rush_yds_base": 143.4,
+        "rush_yds_2ol_out": 130.6,
+        "te1_name": "Hunter Henry",
+        "te1_chip_block_tax": 0.82,
+        "te1_rec_yds_base": 25.52,
+        "te1_rec_yds_2ol_out": 21.14
+      },
+      {
+        "matchup": "NO @ CIN",
+        "perturbed_team": "CIN",
+        "ol_slots_out": [
+          "LT",
+          "LG"
+        ],
+        "sack_rate_base": 0.0716,
+        "sack_rate_2ol_out": 0.0823,
+        "sack_rate_delta": 0.0107,
+        "rush_yds_base": 117.6,
+        "rush_yds_2ol_out": 106.6,
+        "te1_name": "Mike Gesicki",
+        "te1_chip_block_tax": 0.82,
+        "te1_rec_yds_base": 21.72,
+        "te1_rec_yds_2ol_out": 16.97
+      },
+      {
+        "matchup": "LV @ CLE",
+        "perturbed_team": "LV",
+        "ol_slots_out": [
+          "LT",
+          "LG"
+        ],
+        "sack_rate_base": 0.0714,
+        "sack_rate_2ol_out": 0.082,
+        "sack_rate_delta": 0.0106,
+        "rush_yds_base": 126.8,
+        "rush_yds_2ol_out": 112.4,
+        "te1_name": "Brock Bowers",
+        "te1_chip_block_tax": 0.82,
+        "te1_rec_yds_base": 51.7,
+        "te1_rec_yds_2ol_out": 43.58
+      },
+      {
+        "matchup": "BAL @ HOU",
+        "perturbed_team": "HOU",
+        "ol_slots_out": [
+          "LT",
+          "LG"
+        ],
+        "sack_rate_base": 0.0569,
+        "sack_rate_2ol_out": 0.0667,
+        "sack_rate_delta": 0.0098,
+        "rush_yds_base": 126.2,
+        "rush_yds_2ol_out": 114.1,
+        "te1_name": "Dalton Schultz",
+        "te1_chip_block_tax": 0.78,
+        "te1_rec_yds_base": 24.29,
+        "te1_rec_yds_2ol_out": 19.19
+      }
+    ],
+    "axis4_outdoor_weather_shock": [
+      {
+        "matchup": "NO @ CIN",
+        "calm_env": "62F/4mph/Dry",
+        "storm_env": "28F/22mph/Rain",
+        "precip_active_calm": false,
+        "precip_active_storm": true,
+        "precip_prob_calm_pct": 0.0,
+        "precip_prob_storm_pct": 85.0,
+        "humidity_calm_pct": 45.0,
+        "humidity_storm_pct": 92.0,
+        "weather_cpoe_delta_calm": 0.0,
+        "weather_cpoe_delta_dry_gale": -0.0244,
+        "weather_cpoe_delta_storm": -0.0424,
+        "rain_incremental_cpoe_delta": -0.018,
+        "away_ypa_calm": 6.262,
+        "away_ypa_storm": 4.997,
+        "home_ypa_calm": 8.27,
+        "home_ypa_storm": 6.879,
+        "fg_lut_35_58_calm": 0.8349,
+        "fg_lut_35_58_dry_gale": 0.6324,
+        "fg_lut_35_58_storm": 0.6121,
+        "projected_total_calm": 45.92,
+        "projected_total_dry_gale": 34.39,
+        "projected_total_storm": 32.03,
+        "total_drop_pts": -13.89
+      },
+      {
+        "matchup": "SEA @ SF",
+        "calm_env": "62F/4mph/Dry",
+        "storm_env": "28F/22mph/Rain",
+        "precip_active_calm": false,
+        "precip_active_storm": true,
+        "precip_prob_calm_pct": 0.0,
+        "precip_prob_storm_pct": 85.0,
+        "humidity_calm_pct": 45.0,
+        "humidity_storm_pct": 92.0,
+        "weather_cpoe_delta_calm": 0.0,
+        "weather_cpoe_delta_dry_gale": -0.0244,
+        "weather_cpoe_delta_storm": -0.0424,
+        "rain_incremental_cpoe_delta": -0.018,
+        "away_ypa_calm": 7.362,
+        "away_ypa_storm": 6.023,
+        "home_ypa_calm": 7.985,
+        "home_ypa_storm": 6.559,
+        "fg_lut_35_58_calm": 0.8342,
+        "fg_lut_35_58_dry_gale": 0.6317,
+        "fg_lut_35_58_storm": 0.6114,
+        "projected_total_calm": 46.35,
+        "projected_total_dry_gale": 34.98,
+        "projected_total_storm": 33.1,
+        "total_drop_pts": -13.25
+      },
+      {
+        "matchup": "LV @ CLE",
+        "calm_env": "62F/4mph/Dry",
+        "storm_env": "28F/22mph/Rain",
+        "precip_active_calm": false,
+        "precip_active_storm": true,
+        "precip_prob_calm_pct": 0.0,
+        "precip_prob_storm_pct": 85.0,
+        "humidity_calm_pct": 45.0,
+        "humidity_storm_pct": 92.0,
+        "weather_cpoe_delta_calm": 0.0,
+        "weather_cpoe_delta_dry_gale": -0.0244,
+        "weather_cpoe_delta_storm": -0.0424,
+        "rain_incremental_cpoe_delta": -0.018,
+        "away_ypa_calm": 6.578,
+        "away_ypa_storm": 5.319,
+        "home_ypa_calm": 7.27,
+        "home_ypa_storm": 5.973,
+        "fg_lut_35_58_calm": 0.8352,
+        "fg_lut_35_58_dry_gale": 0.6327,
+        "fg_lut_35_58_storm": 0.6124,
+        "projected_total_calm": 39.54,
+        "projected_total_dry_gale": 29.1,
+        "projected_total_storm": 27.19,
+        "total_drop_pts": -12.35
+      }
+    ],
+    "axis5_coaches_mind_shift": [
+      {
+        "matchup": "NE @ LAC",
+        "home_pass_rate_passive": 0.4384,
+        "home_pass_rate_aggressive": 0.588,
+        "home_4th_att_passive": 0.66,
+        "home_4th_att_aggressive": 1.42,
+        "home_rz_td_conv_passive": 0.5419,
+        "home_rz_td_conv_aggressive": 0.6123,
+        "home_sack_rate_passive_blitz": 0.0999,
+        "home_sack_rate_surge_blitz": 0.1277
+      },
+      {
+        "matchup": "NO @ CIN",
+        "home_pass_rate_passive": 0.6205,
+        "home_pass_rate_aggressive": 0.7522,
+        "home_4th_att_passive": 0.3,
+        "home_4th_att_aggressive": 0.71,
+        "home_rz_td_conv_passive": 0.678,
+        "home_rz_td_conv_aggressive": 0.7483,
+        "home_sack_rate_passive_blitz": 0.057,
+        "home_sack_rate_surge_blitz": 0.0799
+      },
+      {
+        "matchup": "SEA @ SF",
+        "home_pass_rate_passive": 0.5045,
+        "home_pass_rate_aggressive": 0.6541,
+        "home_4th_att_passive": 0.38,
+        "home_4th_att_aggressive": 0.8,
+        "home_rz_td_conv_passive": 0.7,
+        "home_rz_td_conv_aggressive": 0.7179,
+        "home_sack_rate_passive_blitz": 0.0687,
+        "home_sack_rate_surge_blitz": 0.0949
+      },
+      {
+        "matchup": "BAL @ HOU",
+        "home_pass_rate_passive": 0.5692,
+        "home_pass_rate_aggressive": 0.7067,
+        "home_4th_att_passive": 0.47,
+        "home_4th_att_aggressive": 0.99,
+        "home_rz_td_conv_passive": 0.621,
+        "home_rz_td_conv_aggressive": 0.7197,
+        "home_sack_rate_passive_blitz": 0.0437,
+        "home_sack_rate_surge_blitz": 0.0679
+      }
+    ],
+    "axis6_market_steam_and_ml_origin": {
+      "matchup": "NE @ LAC",
+      "pre_stage5_seal_identical": true,
+      "stage2_team_projections_max_diff": 0.0,
+      "stage3_4_player_yards_max_diff": 0.0,
+      "open_away_spread_eval": {
+        "selection": "NE -2.5",
+        "market_prob_devig": 0.5,
+        "post_sim_prob": 0.6409,
+        "net_edge": 0.1409
+      },
+      "steamed_away_spread_eval": {
+        "selection": "NE -4.5",
+        "market_prob_devig": 0.5174,
+        "post_sim_prob": 0.5462,
+        "net_edge": 0.0288
+      },
+      "rule106_ml_aligned_decision": "APPROVED",
+      "rule106_ml_conflicted_decision": "PASS",
+      "rule106_ml_conflicted_vetoes": [
+        "RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO"
+      ],
+      "rule106_ml_gap_pts": -5.0
+    }
+  },
+  "elapsed_seconds": 48.14,
+  "audit_receipt_sha256": "88c95ac9e7993faf82b376eb4f3b5093412bed4f80d6327b3d7e38f28509df44"
+}

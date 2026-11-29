@@ -3,6 +3,10 @@ import {
   evaluateCagePublicationPolicy,
   type CandidateSlateItem,
 } from "@sports/governed";
+import {
+  isNeonSleepWindow,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import type { SealedBoard, SealedRow } from "@/lib/week8/types";
 import bundledSlate from "./current-sealed-slate.json";
 
@@ -12,6 +16,11 @@ export interface LoadedSealedSlate {
   readonly policyAdmitted: boolean;
   readonly policyReasons: readonly string[];
 }
+
+let lastWarmSealedBoard: {
+  readonly board: SealedBoard;
+  readonly source: LoadedSealedSlate["source"];
+} | null = null;
 
 function isSealedBoardShape(value: unknown): value is SealedBoard {
   if (!value || typeof value !== "object") return false;
@@ -54,12 +63,21 @@ function toCandidateItems(board: SealedBoard): CandidateSlateItem[] {
  * Loads the active SealedSlatePacket from Neon (`sealed_slate_packets` or
  * `SourceSnapshot` provider `gse-sealed-slate-packet`), falling back cleanly to
  * the current verified bundled slate rather than stale Week 8 fixtures.
+ * Skips all DB reads during the 02:30-06:30 America/Chicago Neon sleep window.
  */
-export async function loadActiveSealedSlate(): Promise<LoadedSealedSlate> {
+export async function loadActiveSealedSlate(
+  now: Date = new Date(),
+): Promise<LoadedSealedSlate> {
   let candidate: SealedBoard | null = null;
   let source: LoadedSealedSlate["source"] = "bundled_slate";
+  const sleepActive = shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now);
 
-  if (!isStubMode()) {
+  if (sleepActive) {
+    if (lastWarmSealedBoard) {
+      candidate = lastWarmSealedBoard.board;
+      source = lastWarmSealedBoard.source;
+    }
+  } else if (!isStubMode()) {
     try {
       const sealedDelegate = (
         db as unknown as {
@@ -95,6 +113,10 @@ export async function loadActiveSealedSlate(): Promise<LoadedSealedSlate> {
           candidate = snap.payload;
           source = "source_snapshot";
         }
+      }
+
+      if (candidate) {
+        lastWarmSealedBoard = { board: candidate, source };
       }
     } catch {
       // Fall back cleanly to bundled current slate if DB is unavailable.

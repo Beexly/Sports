@@ -177,8 +177,10 @@ FALLBACK_W12_SUNDAY_GAMES: List[Dict[str, Any]] = [
         "gameday": "2026-11-29",
         "weekday": "Sunday",
         "roof": "dome",
-        "spread_line": -6.0,
+        "spread_line": -4.5,
         "total_line": 41.5,
+        "spread_away_american": -115.0,
+        "spread_home_american": -105.0,
         "div_game": 0,
         "injuries": {"NYG": [], "IND": []},
     },
@@ -207,7 +209,7 @@ FALLBACK_W12_SUNDAY_GAMES: List[Dict[str, Any]] = [
         "gameday": "2026-11-29",
         "weekday": "Sunday",
         "roof": "dome",
-        "spread_line": 7.0,
+        "spread_line": 6.5,
         "total_line": 41.5,
         "div_game": 0,
         "injuries": {"ATL": [], "MIN": []},
@@ -252,8 +254,10 @@ FALLBACK_W12_SUNDAY_GAMES: List[Dict[str, Any]] = [
         "gameday": "2026-11-29",
         "weekday": "Sunday",
         "roof": "dome",
-        "spread_line": -2.5,
+        "spread_line": -3.0,
         "total_line": 35.5,
+        "spread_away_american": -118.0,
+        "spread_home_american": -101.0,
         "div_game": 0,
         "injuries": {"NE": [], "LAC": []},
     },
@@ -282,8 +286,8 @@ FALLBACK_W12_SUNDAY_GAMES: List[Dict[str, Any]] = [
         "gameday": "2026-11-29",
         "weekday": "Sunday",
         "roof": "outdoors",
-        "spread_line": 3.0,
-        "total_line": 43.5,
+        "spread_line": -1.5,
+        "total_line": 41.5,
         "div_game": 1,
         "injuries": {"SEA": [], "SF": []},
     },
@@ -297,8 +301,8 @@ FALLBACK_W12_SUNDAY_GAMES: List[Dict[str, Any]] = [
         "gameday": "2026-11-29",
         "weekday": "Sunday",
         "roof": "outdoors",
-        "spread_line": 4.5,
-        "total_line": 39.5,
+        "spread_line": 6.0,
+        "total_line": 38.5,
         "div_game": 0,
         "injuries": {"LV": [], "CLE": []},
     },
@@ -443,10 +447,17 @@ def fetch_live_w12_sunday_slate() -> List[Dict[str, Any]]:
             # Pull live ESPN summary injury report + DraftKings pickcenter ML/spread odds per game
             try:
                 s_url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={row['event_id']}"
-                req2 = urllib.request.Request(s_url, headers={"User-Agent": "Mozilla/5.0 GSE-Week12-Sunday/1.0"})
-                with urllib.request.urlopen(req2, timeout=8.0) as r2:
-                    summ = json.loads(r2.read().decode("utf-8", errors="ignore"))
-                pc_list = summ.get("pickcenter") or []
+                summ = None
+                for _attempt in range(2):
+                    try:
+                        req2 = urllib.request.Request(s_url, headers={"User-Agent": "Mozilla/5.0 GSE-Week12-Sunday/1.0"})
+                        with urllib.request.urlopen(req2, timeout=12.0) as r2:
+                            summ = json.loads(r2.read().decode("utf-8", errors="ignore"))
+                        break
+                    except Exception:
+                        if _attempt == 1:
+                            raise
+                pc_list = (summ or {}).get("pickcenter") or []
                 pc = next(
                     (p for p in pc_list if "draftkings" in str((p.get("provider") or {}).get("name") or "").lower()),
                     pc_list[0] if pc_list else {},
@@ -868,6 +879,275 @@ def _overlay_week11_settled_game_dates(team_last_game_date: Dict[str, pd.Timesta
         pass
 
 
+_INJ_OL_POS = {"OL", "OT", "LT", "RT", "OG", "LG", "RG", "C", "T", "G"}
+_INJ_SKILL_POS = {"WR", "RB", "TE", "FB"}
+_INJ_DEF_POS = {"DE", "DT", "DL", "EDGE", "LB", "ILB", "OLB", "MLB", "CB", "S", "DB", "FS", "SS"}
+
+
+def _parse_injury_entry(raw_entry: Any) -> Tuple[str, str, str]:
+    """Return (player_name, pos_upper, status_upper) from string 'Name (POS): Status' or dict."""
+    if isinstance(raw_entry, dict):
+        nm = str(raw_entry.get("name") or raw_entry.get("player") or "Player").strip()
+        pos = str(raw_entry.get("position") or raw_entry.get("pos") or "").strip().upper()
+        st = str(raw_entry.get("status") or "OUT").strip().upper()
+        return nm, pos, st
+    s = str(raw_entry or "").strip()
+    if not s:
+        return "", "", ""
+    m_pos = re.search(r"\(([^)]+)\)", s)
+    pos = m_pos.group(1).strip().upper() if m_pos else ""
+    nm = s.split("(", 1)[0].strip() if "(" in s else s.split(":", 1)[0].strip()
+    st = s.split(":", 1)[1].strip().upper() if ":" in s else "OUT"
+    return nm, pos, st
+
+
+def compute_algebraic_injury_ol_qb_adjustments(
+    injuries: Optional[Dict[str, Any]],
+    *,
+    home_team: str,
+    away_team: str,
+) -> Dict[str, Any]:
+    """Compute bounded [-0.06, +0.06] HOME-minus-AWAY injury/OL/QB feature deltas and normalized strings."""
+    ht = str(home_team or "").strip().upper()
+    at = str(away_team or "").strip().upper()
+    inj_src = injuries or {}
+
+    def _score_team(tm: str) -> Dict[str, Any]:
+        entries = list(inj_src.get(tm) or [])
+        norm_strings: List[str] = []
+        ol_out = 0
+        qb_out = False
+        qb_q = False
+        wr_q_or_out = False
+        skill_out = 0
+        trench_pen = 0.0
+        epa_pen = 0.0
+        air_pen = 0.0
+        ed_pen = 0.0
+        def_pen = 0.0
+        for item in entries:
+            nm, pos, st = _parse_injury_entry(item)
+            if not nm and not pos:
+                continue
+            st_label = st.title() if st else "Out"
+            norm_strings.append(f"{nm} ({pos or 'UNK'}): {st_label}")
+            if any(tok in st for tok in ("ACTIVE", "PROBABLE")):
+                sev = 0.0
+                is_hard_out = False
+            elif any(tok in st for tok in ("OUT", "INJURED RESERVE", "IR", "SUSP")):
+                sev = 1.0
+                is_hard_out = True
+            elif "DOUBT" in st:
+                sev = 0.75
+                is_hard_out = True
+            elif "QUEST" in st:
+                sev = 0.20
+                is_hard_out = False
+            else:
+                sev = 0.0
+                is_hard_out = False
+
+            if sev <= 0.0:
+                continue
+            if pos in _INJ_OL_POS:
+                if is_hard_out:
+                    ol_out += 1
+                trench_pen += 0.016 * sev
+                epa_pen += 0.008 * sev
+                ed_pen += 0.009 * sev
+            elif pos == "QB":
+                if is_hard_out:
+                    qb_out = True
+                else:
+                    qb_q = True
+                epa_pen += 0.038 * sev
+                air_pen += 0.040 * sev
+                ed_pen += 0.018 * sev
+            elif pos in _INJ_SKILL_POS:
+                if is_hard_out:
+                    skill_out += 1
+                if pos == "WR":
+                    wr_q_or_out = True
+                epa_pen += 0.011 * sev
+                air_pen += (0.013 * sev) if pos in {"WR", "TE"} else (0.004 * sev)
+                ed_pen += (0.012 * sev) if pos in {"RB", "FB", "TE"} else (0.006 * sev)
+            elif pos in _INJ_DEF_POS:
+                def_pen += 0.006 * sev
+
+        if ol_out >= 2:
+            trench_pen += 0.012 + 0.005 * max(0, ol_out - 2)
+            epa_pen += 0.008
+
+        return {
+            "norm_strings": norm_strings,
+            "ol_out": ol_out,
+            "qb_out": qb_out,
+            "qb_q": qb_q,
+            "wr_q_or_out": wr_q_or_out,
+            "skill_out": skill_out,
+            "trench_pen": trench_pen,
+            "epa_pen": epa_pen,
+            "air_pen": air_pen,
+            "ed_pen": ed_pen,
+            "def_pen": def_pen,
+        }
+
+    hm_s = _score_team(ht)
+    aw_s = _score_team(at)
+
+    # Positive delta = HOME advantage; negative delta = AWAY advantage (all bounded [-0.06, +0.06])
+    trench_adj = float(np.clip((aw_s["trench_pen"] - hm_s["trench_pen"]) + 0.35 * (aw_s["def_pen"] - hm_s["def_pen"]), -0.06, 0.06))
+    epa_adj = float(np.clip((aw_s["epa_pen"] - hm_s["epa_pen"]) + (aw_s["def_pen"] - hm_s["def_pen"]), -0.06, 0.06))
+    air_adj = float(np.clip((aw_s["air_pen"] - hm_s["air_pen"]) + 0.50 * (aw_s["def_pen"] - hm_s["def_pen"]), -0.06, 0.06))
+    ed_adj = float(np.clip((aw_s["ed_pen"] - hm_s["ed_pen"]) + 0.40 * (aw_s["def_pen"] - hm_s["def_pen"]), -0.06, 0.06))
+    rz_adj = float(np.clip(0.65 * epa_adj, -0.06, 0.06))
+    logit_adj = float(np.clip(1.15 * epa_adj + 0.65 * trench_adj, -0.06, 0.06))
+
+    return {
+        "trench_inj_adj": round(trench_adj, 6),
+        "epa_inj_adj": round(epa_adj, 6),
+        "air_inj_adj": round(air_adj, 6),
+        "ed_inj_adj": round(ed_adj, 6),
+        "rz_inj_adj": round(rz_adj, 6),
+        "logit_inj_adj": round(logit_adj, 6),
+        "home_ol_out": int(hm_s["ol_out"]),
+        "away_ol_out": int(aw_s["ol_out"]),
+        "home_qb_out": bool(hm_s["qb_out"]),
+        "away_qb_out": bool(aw_s["qb_out"]),
+        "home_wr_flagged": bool(hm_s["wr_q_or_out"]),
+        "away_wr_flagged": bool(aw_s["wr_q_or_out"]),
+        "home_skill_out": int(hm_s["skill_out"]),
+        "away_skill_out": int(aw_s["skill_out"]),
+        "normalized_injuries": {at: aw_s["norm_strings"], ht: hm_s["norm_strings"]},
+    }
+
+
+def _build_game_layer2_and_q51_context(
+    *,
+    game_id: str,
+    matchup: str,
+    away_team: str,
+    home_team: str,
+    spread: float,
+    total_line: float,
+    p_home: float,
+    h_off_b: float,
+    a_off_b: float,
+    h_def_b: float,
+    a_def_b: float,
+    h_prot: float,
+    a_prot: float,
+    h_rush: float,
+    a_rush: float,
+    prior_h_off: float,
+    tm_avg_fn: Any,
+    inj_adj: Dict[str, Any],
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Build real non-empty `layer2_context` and `q_inputs` for `unified_xsituational_and_settlement_bridge`."""
+    ht = home_team.upper()
+    at = away_team.upper()
+    hm_qb_out = bool(inj_adj.get("home_qb_out"))
+    hm_ol_out = int(inj_adj.get("home_ol_out") or 0)
+    hm_wr_flag = bool(inj_adj.get("home_wr_flagged"))
+
+    h_air = float(tm_avg_fn(ht, "air_epa", 0.0))
+    h_ed = float(tm_avg_fn(ht, "early_down_succ", 0.45))
+    h_td3 = float(tm_avg_fn(ht, "third_down_conv", 0.38))
+    h_rz = float(tm_avg_fn(ht, "rz_td_rate", 0.22))
+    h_expl = float(tm_avg_fn(ht, "explosive_rate", 0.11))
+    a_def_ed = float(tm_avg_fn(at, "def_early_down_succ", 0.45))
+    a_def_expl = float(tm_avg_fn(at, "def_explosive_rate", 0.11))
+    h_ypt_allow = float(tm_avg_fn(at, "def_ypt", 7.2))
+
+    vote_dir = "ATTACK" if abs(p_home - 0.50) >= 0.015 else "RETREAT"
+    capped_p = round(float(np.clip(max(p_home, 1.0 - p_home), 0.50, 0.74)), 4)
+
+    layer2_context: Dict[str, Any] = {
+        "game_id": game_id,
+        "matchup": matchup,
+        "away_team": at,
+        "home_team": ht,
+        "week": 12,
+        "qb_context": {
+            "qb_name": f"{ht}_QB2" if hm_qb_out else f"{ht}_QB1",
+            "qb_tier": "BACKUP_QB2_IMMOBILE" if hm_qb_out else "STARTER_QB1",
+            "in_ankle_brace": False,
+            "first_half_ypa": round(float(np.clip(7.0 + 2.5 * h_air - (1.4 if hm_qb_out else 0.0), 4.6, 9.2)), 2),
+            "trailing_margin_1h": round(max(0.0, -spread * 0.45), 2),
+            "baseline_2h_pass_rate_trailing": 0.61,
+        },
+        "wr1_injury_context": {
+            "player_name": f"{ht}_WR1",
+            "body_part": "hamstring" if hm_wr_flag else "healthy",
+            "practice_sequence": "LP/LP/LP" if hm_wr_flag else "FP/FP/FP",
+            "market_rec_yds_line": 46.5 if hm_wr_flag else 61.5,
+            "healthy_prior_rec_yds": 64.0,
+            "healthy_target_share": 0.25,
+        },
+        "pocket_vorticity_context": {
+            "def_stunt_rate": round(float(np.clip(0.26 + 0.45 * max(0.0, a_rush), 0.14, 0.48)), 4),
+            "def_guard_mug_blitz_rate": round(float(np.clip(0.19 + 0.06 * hm_ol_out, 0.12, 0.45)), 4),
+            "off_ol_pass_block_win_rate": round(float(np.clip(0.58 + 0.45 * h_prot - 0.05 * hm_ol_out, 0.36, 0.74)), 4),
+        },
+        "stage5_quorum_modules": [
+            {"module": "env_calibrated_lr_bootstrap", "std": 12.6, "max_prob": capped_p, "market_price": -110, "vote": vote_dir},
+            {"module": "variational_dropconnect_hmnn", "std": 11.9, "max_prob": capped_p, "market_price": -110, "vote": vote_dir},
+            {"module": "orthogonal_271_ast_spine", "std": 12.4, "max_prob": capped_p, "market_price": -110, "vote": vote_dir},
+            {"module": "aerodynamic_prony_trench_gate", "std": 13.1, "max_prob": capped_p, "market_price": -110, "vote": vote_dir},
+        ],
+        "pregame_tickets": [
+            {
+                "game_id": game_id,
+                "matchup": matchup,
+                "market": "SPREAD",
+                "direction": "HOME" if p_home >= 0.50 else "AWAY",
+                "line": round(-spread, 2),
+                "total_line": round(total_line, 2),
+            }
+        ],
+    }
+
+    starter_ypt = round(float(np.clip(h_ypt_allow + 1.5 * h_air, 5.8, 9.8)), 4)
+    active_ypt = round(starter_ypt - (1.85 if hm_qb_out else 0.0), 4)
+    q_inputs: Dict[str, Any] = {
+        "epa_1h": round(h_off_b * 0.92, 4),
+        "epa_2h": round(h_off_b * 1.08, 4),
+        "wr1_target_share": 0.25,
+        "wr1_air_yards_share": 0.34,
+        "wr1_rz_target_share": round(float(np.clip(0.24 + 0.25 * h_rz, 0.16, 0.38)), 4),
+        "def_te_target_share_allowed": 0.22,
+        "qb_te_target_rate": 0.27 if hm_qb_out else 0.23,
+        "punt_drive_rate": round(float(np.clip(0.44 - 0.35 * h_ed, 0.22, 0.55)), 4),
+        "turnover_drive_rate": round(float(np.clip(0.11 - 0.15 * h_off_b, 0.05, 0.20)), 4),
+        "early_down_conversion_share": round(float(np.clip(0.55 + 0.35 * h_ed, 0.45, 0.84)), 4),
+        "td_drive_rate": round(float(np.clip(0.16 + 0.40 * h_rz, 0.10, 0.38)), 4),
+        "fg_drive_rate": 0.19,
+        "neutral_pass_rate": round(float(np.clip(0.56 + 0.20 * h_air - (0.06 if hm_qb_out else 0.0), 0.44, 0.68)), 4),
+        "qb_wr_ypt_starter": starter_ypt,
+        "qb_wr_ypt_active": active_ypt,
+        "qb_clean_epa": round(float(np.clip(0.18 + 0.85 * h_off_b, -0.10, 0.48)), 4),
+        "qb_pressured_epa": round(float(np.clip(-0.34 + 0.55 * h_prot - 0.06 * hm_ol_out, -0.68, -0.05)), 4),
+        "epa_per_play_current": round(h_off_b - h_def_b, 4),
+        "epa_per_play_prior_season": round(prior_h_off, 4),
+        "third_down_sack_rate": round(float(np.clip(0.085 + 0.08 * max(0.0, a_rush - h_prot) + 0.018 * hm_ol_out, 0.04, 0.22)), 4),
+        "explosive_yards_share": round(float(np.clip(2.8 * h_expl, 0.18, 0.52)), 4),
+        "expected_anya": round(float(np.clip(6.2 + 4.5 * (h_off_b - a_def_b), 3.8, 8.8)), 4),
+        "dl_pass_rush_win_rate": round(float(np.clip(0.42 + 0.45 * h_rush, 0.28, 0.62)), 4),
+        "opp_qb_sack_avoidance_rate": round(float(np.clip(0.18 + 0.25 * a_prot, 0.08, 0.34)), 4),
+        "def_success_rate_allowed_weighted": round(float(np.clip(a_def_ed, 0.32, 0.56)), 4),
+        "neutral_wp_20_80_epa": round(h_off_b, 4),
+        "second_long_to_manageable_3rd_rate": round(float(np.clip(h_td3, 0.25, 0.55)), 4),
+        "trailing_opp_qb_epa_faced": round(a_off_b, 4),
+        "qb_composite_z_score": round(float(np.clip(3.2 * h_off_b - (0.75 if hm_qb_out else 0.0), -2.0, 2.5)), 4),
+        "explosive_play_rate": round(float(np.clip(0.5 * (h_expl + a_def_expl), 0.05, 0.18)), 4),
+        "turnover_play_rate": 0.021,
+        "team_rec_yards_per_game": round(float(np.clip(215.0 + 95.0 * h_off_b, 155.0, 285.0)), 2),
+        "leading_wr_rec_yards_per_game": 66.0,
+        "target_positive_epa_share": round(float(np.clip(0.52 + 0.35 * h_off_b, 0.40, 0.68)), 4),
+    }
+    return layer2_context, q_inputs
+
+
 def build_week12_sunday_sniper_card(
     pbp_path: Path = PBP_2026_PATH,
     walkforward_report_path: Path = WALKFORWARD_REPORT_PATH,
@@ -880,6 +1160,8 @@ def build_week12_sunday_sniper_card(
     downloads_csv_path: Optional[Path] = DEFAULT_DOWNLOADS_CSV_PATH,
     fetch_live: bool = True,
     now_utc: Optional[datetime] = None,
+    games_override: Optional[List[Dict[str, Any]]] = None,
+    persist_outputs: bool = True,
 ) -> Dict[str, Any]:
     now = now_utc or datetime.now(timezone.utc)
     wf_doc = json.loads(walkforward_report_path.read_text(encoding="utf-8")) if walkforward_report_path.is_file() else {}
@@ -1116,8 +1398,13 @@ def build_week12_sunday_sniper_card(
             "beta_se": beta_se,
         }
 
-    # Evaluate all 11 Week 12 Sunday & MNF games
-    w12_slate = fetch_live_w12_sunday_slate() if fetch_live else [json.loads(json.dumps(g)) for g in FALLBACK_W12_SUNDAY_GAMES]
+    # Evaluate all 11 Week 12 Sunday & MNF games (or counterfactual games_override)
+    if games_override is not None:
+        w12_slate = [json.loads(json.dumps(g)) for g in games_override]
+    elif fetch_live:
+        w12_slate = fetch_live_w12_sunday_slate()
+    else:
+        w12_slate = [json.loads(json.dumps(g)) for g in FALLBACK_W12_SUNDAY_GAMES]
     evaluations: List[Dict[str, Any]] = []
     approved_candidates: List[Tuple[SniperCandidate, Dict[str, Any]]] = []
     pack_games: List[Dict[str, Any]] = []
@@ -1133,11 +1420,14 @@ def build_week12_sunday_sniper_card(
         total_line = float(g["total_line"])
         roof = str(g["roof"]).lower()
         commence_utc = str(g["commence_time_utc"])
-        temp_f, wind_mph = (
-            fetch_outdoor_weather_for_team(ht, commence_utc)
-            if (fetch_live and roof == "outdoors")
-            else ((70.0, 0.0) if roof == "dome" else (40.0, 10.0))
-        )
+        if g.get("temp_f") is not None and g.get("wind_mph") is not None:
+            temp_f, wind_mph = float(g["temp_f"]), float(g["wind_mph"])
+        else:
+            temp_f, wind_mph = (
+                fetch_outdoor_weather_for_team(ht, commence_utc)
+                if (fetch_live and roof == "outdoors")
+                else ((70.0, 0.0) if roof == "dome" else (40.0, 10.0))
+            )
         weather_by_matchup[str(g["matchup"])] = (temp_f, wind_mph)
 
         h_prot, h_rush = trench_w11.get(ht, (0.0, 0.0))
@@ -1181,17 +1471,29 @@ def build_week12_sunday_sniper_card(
         base_feats, env = hmnn.build_matchup_features(home_team=ht, away_team=at, spread_line=spread, roof=roof, wind_mph=wind_mph)
         key_num_prox = 1.0 if min(abs(abs(spread) - 3.0), abs(abs(spread) - 7.0)) <= 0.5 else 0.0
 
+        inj_adj = compute_algebraic_injury_ol_qb_adjustments(
+            g.get("injuries"),
+            home_team=ht,
+            away_team=at,
+        )
+        trench_diff_eff = trench_diff + float(inj_adj["trench_inj_adj"])
+        luck_diff_eff = luck_diff + float(inj_adj["epa_inj_adj"])
+        air_diff_eff = air_diff + float(inj_adj["air_inj_adj"])
+        ed_diff_eff = ed_diff + float(inj_adj["ed_inj_adj"])
+        td3_rz_eff = td3_diff + 0.5 * (rz_diff + float(inj_adj["rz_inj_adj"]))
+        epa_resid_eff = epa_resid + float(inj_adj["epa_inj_adj"])
+
         feat14 = np.concatenate(
             [
                 base_feats,
                 np.array(
                     [
-                        trench_diff,
-                        luck_diff,
+                        trench_diff_eff,
+                        luck_diff_eff,
                         h_ghost - a_ghost,
-                        air_diff,
-                        ed_diff,
-                        td3_diff + 0.5 * rz_diff,
+                        air_diff_eff,
+                        ed_diff_eff,
+                        td3_rz_eff,
                         wx["passing_suppression_index"],
                         key_num_prox,
                         prony["rest_fatigue_edge"],
@@ -1200,7 +1502,7 @@ def build_week12_sunday_sniper_card(
                 ),
             ]
         )
-        feat_env = np.array([spread / 14.0, ed_diff, expl_diff, ypt_diff / 3.0, epa_resid], dtype=np.float64)
+        feat_env = np.array([spread / 14.0, ed_diff_eff, expl_diff, ypt_diff / 3.0, epa_resid_eff], dtype=np.float64)
 
         _, Z_g = conformal_mahalanobis_whitening(X_raw_hist_mat, feat14.reshape(1, -1), gamma=0.05)
         ep = elbo_hmnn.predict_posterior(Z_g, n_samples=150, seed=20261200 + idx_g)
@@ -1234,7 +1536,7 @@ def build_week12_sunday_sniper_card(
                 at: {"pass_prot": round(a_prot, 4), "pass_rush": round(a_rush, 4)},
                 ht: {"pass_prot": round(h_prot, 4), "pass_rush": round(h_rush, 4)},
             },
-            "injuries": g.get("injuries") or {},
+            "injuries": inj_adj["normalized_injuries"],
         }
         jev_ans = _run_jev_sunday_synthesis(jev_state, fetch_live=fetch_live)
         hc_probs = (jev_ans.get("home_cover_situational_tilt") or {}).get("probabilities") or {}
@@ -1259,19 +1561,32 @@ def build_week12_sunday_sniper_card(
             "is_dome": 1.0 if env == "indoor_dome" else 0.0,
             "div_home_dog": 1.0 if (float(g.get("div_game", 0)) >= 1.0 and spread < 0.0) else 0.0,
             "key_num_3_or_7_prox": float(key_num_prox),
+            "injury_trench_adj": float(inj_adj["trench_inj_adj"]),
+            "injury_epa_adj": float(inj_adj["epa_inj_adj"]),
         }
         ortho_res = compute_promoted_orthogonal_residual(spine_feats)
         ortho_delta_logit = float(ortho_res.get("delta_logit") or 0.0)
+        inj_logit_adj = float(inj_adj["logit_inj_adj"])
 
         unshrunk_home = float(
-            np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge + ortho_delta_logit), 0.12, 0.88)
+            np.clip(
+                sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge + ortho_delta_logit + inj_logit_adj),
+                0.12,
+                0.88,
+            )
         )
         # Empirical-Bayes shrinkage around Layer-1 spread consensus (AGENTS.md Doctrine 4 & +/-0.12 movement cap)
         eb_spread_shrink = 0.36
         p_home = float(np.clip(0.50 + eb_spread_shrink * (unshrunk_home - 0.50), 0.39, 0.61))
         p_away = 1.0 - p_home
-        feat_lo_raw = min(unshrunk_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge), 0.08, unshrunk_home)))
-        feat_hi_raw = max(unshrunk_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge), unshrunk_home, 0.92)))
+        feat_lo_raw = min(
+            unshrunk_home,
+            float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge + inj_logit_adj), 0.08, unshrunk_home)),
+        )
+        feat_hi_raw = max(
+            unshrunk_home,
+            float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge + inj_logit_adj), unshrunk_home, 0.92)),
+        )
         beta_se = float(em["beta_se"])
         half_w_lo = eb_spread_shrink * math.hypot(unshrunk_home - feat_lo_raw, 1.28 * beta_se)
         half_w_hi = eb_spread_shrink * math.hypot(feat_hi_raw - unshrunk_home, 1.28 * beta_se)
@@ -1280,22 +1595,67 @@ def build_week12_sunday_sniper_card(
         p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.35, p_away))
         p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.65))
 
-        unified_eval = evaluate_game_on_canonical_unified_spine(
-            {
-                "away_team": at,
-                "home_team": ht,
-                "gameday": g.get("gameday"),
-                "commence_time_utc": commence_utc,
-                "week": 12,
-                "engine1_sniper_prob": round(p_home, 4),
-                "feature_bindings": spine_feats,
-                "injuries": g.get("injuries") or {},
-            }
+        layer2_context, q_inputs = _build_game_layer2_and_q51_context(
+            game_id=str(g["game_id"]),
+            matchup=str(g["matchup"]),
+            away_team=at,
+            home_team=ht,
+            spread=spread,
+            total_line=total_line,
+            p_home=p_home,
+            h_off_b=h_off_b,
+            a_off_b=a_off_b,
+            h_def_b=h_def_b,
+            a_def_b=a_def_b,
+            h_prot=h_prot,
+            a_prot=a_prot,
+            h_rush=h_rush,
+            a_rush=a_rush,
+            prior_h_off=float(prior25_off.get(ht_n, 0.0)),
+            tm_avg_fn=_tm_avg,
+            inj_adj=inj_adj,
         )
+        p_coach_home_spread: Optional[float] = None
+        dossier_p12 = REPO_ROOT / "data" / "engine" / f"connected_workflow_dossier_{at.lower()}_{ht.lower()}_week12.json"
+        if dossier_p12.is_file():
+            d_doc = json.loads(dossier_p12.read_text(encoding="utf-8"))
+            s2_d = d_doc.get("stage2_jev_spine_and_10k_simulation") or {}
+            br_d = s2_d.get("branch_a_tuten_out_primary") or {}
+            v61_d = s2_d.get("sovereign_v61_coach_first_summary") or {}
+            m_obj = br_d.get("home_margin_bal_minus_jax")
+            if isinstance(m_obj, dict) and m_obj.get("mean") is not None:
+                m_mean = float(m_obj["mean"])
+                m_sd = max(9.5, min(17.5, float(m_obj.get("std") or v61_d.get("margin_sd") or 13.0)))
+                raw_cov_h = 0.5 * (1.0 + math.erf((m_mean - float(spread)) / (m_sd * math.sqrt(2.0))))
+                p_coach_home_spread = round(
+                    float(np.clip(0.50 + eb_spread_shrink * (raw_cov_h - 0.50), 0.39, 0.61)),
+                    4,
+                )
+
+        unified_ctx: Dict[str, Any] = {
+            "away_team": at,
+            "home_team": ht,
+            "gameday": g.get("gameday"),
+            "commence_time_utc": commence_utc,
+            "week": 12,
+            "engine1_sniper_prob": round(p_home, 4),
+            "feature_bindings": spine_feats,
+            "injuries": inj_adj["normalized_injuries"],
+            "layer2_context": layer2_context,
+            "q_inputs": q_inputs,
+        }
+        if p_coach_home_spread is not None:
+            unified_ctx["engine2_connected_prob"] = p_coach_home_spread
+
+        unified_eval = evaluate_game_on_canonical_unified_spine(unified_ctx)
         xsit_audit = unified_eval.get("xsituational_and_settlement_audit") or {}
         ol_attr = xsit_audit.get("ol_attrition") or {}
         env_base_rate_est = round(float(sigmoid(base_logit_env)), 4)
-        p_coach_home = (unified_eval.get("connected_dossier_crosscheck") or {}).get("connected_home_cover_prob")
+        p_coach_home = (
+            p_coach_home_spread
+            if p_coach_home_spread is not None
+            else (unified_eval.get("connected_dossier_crosscheck") or {}).get("connected_home_cover_prob")
+        )
 
         home_line_label = f"{-spread:+g}"
         away_line_label = f"{spread:+g}"
@@ -1316,6 +1676,17 @@ def build_week12_sunday_sniper_card(
             p_coach_side = (
                 (float(p_coach_home) if side_lbl == "HOME" else (1.0 - float(p_coach_home)))
                 if p_coach_home is not None
+                else None
+            )
+            coach_half_w90 = round(eb_spread_shrink * 0.032, 4)
+            p_coach_lo_side = (
+                round(max(0.35, float(p_coach_side) - coach_half_w90), 4)
+                if p_coach_side is not None
+                else None
+            )
+            p_coach_hi_side = (
+                round(min(0.65, float(p_coach_side) + coach_half_w90), 4)
+                if p_coach_side is not None
                 else None
             )
             play_spine = evaluate_play_on_canonical_spine(
@@ -1340,6 +1711,8 @@ def build_week12_sunday_sniper_card(
                     "p_sit_low_90": round(p_lo, 4),
                     "p_sit_high_90": round(p_hi, 4),
                     "p_coach_sim": p_coach_side,
+                    "p_coach_low_90": p_coach_lo_side,
+                    "p_coach_high_90": p_coach_hi_side,
                     "environment": env,
                     "env_base_rate": env_base_rate_est,
                     "wind_mph": wind_mph,
@@ -1360,14 +1733,32 @@ def build_week12_sunday_sniper_card(
                 environment=env,
             )
             verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.12, min_low_ci_edge=0.015)
-            both_ok = bool(verdict["approved"] and play_spine["approved"])
+            arb_verdict = str(((unified_eval.get("three_engine_arbiter") or {}).get("arbiter_verdict")) or "")
+            both_ok = bool(
+                verdict["approved"]
+                and play_spine["approved"]
+                and arb_verdict != "CROSS_ENGINE_DISAGREEMENT_PASS"
+            )
+            l3_coh = str(
+                (((play_spine.get("unified_play_eval") or {}).get("layer3_coach_mind_fusion") or {}).get("coherence_status"))
+                or ""
+            )
             side_checks.append({
                 "side": side_lbl,
                 "selection": cand.selection,
                 "line": line_val,
+                "american_odds": int(round(side_am)),
+                "p_situational_raw": round(p_m, 4),
+                "p_sit_low_90": round(p_lo, 4),
+                "p_sit_high_90": round(p_hi, 4),
                 "p_mean": cand.p_mean,
                 "p_low_90": cand.p_low_90,
                 "p_high_90": cand.p_high_90,
+                "p_coach_sim": p_coach_side,
+                "p_coach_low_90": p_coach_lo_side,
+                "p_coach_high_90": p_coach_hi_side,
+                "layer3_coherence_status": l3_coh,
+                "three_engine_verdict": arb_verdict,
                 **verdict,
                 "approved": both_ok,
                 "canonical_spine_decision": play_spine["decision"],
@@ -1412,7 +1803,11 @@ def build_week12_sunday_sniper_card(
             "weather": {"temp_f": round(temp_f, 1), "wind_mph": round(wind_mph, 1), **wx},
             "rest": {"away_days": rest_away_d, "home_days": rest_home_d, **prony},
             "trench_ridge": {at: [round(a_prot, 5), round(a_rush, 5)], ht: [round(h_prot, 5), round(h_rush, 5)]},
-            "injuries": g.get("injuries") or {},
+            "injuries": inj_adj["normalized_injuries"],
+            "injury_adjustments": inj_adj,
+            "feat14_vector": [round(float(x), 6) for x in feat14],
+            "layer2_context_populated": bool(layer2_context),
+            "q_inputs_populated": bool(q_inputs),
             "jev_synthesis": jev_ans,
             "jev_logit_nudge": round(jev_logit_nudge, 5),
             "orthogonal_residual": ortho_res,
@@ -1495,7 +1890,7 @@ def build_week12_sunday_sniper_card(
             started_sniper_items.append(sp_it)
 
     merkle_doc: Dict[str, Any] = {}
-    if pre_kickoff_sniper_items:
+    if persist_outputs:
         merkle_out_path.parent.mkdir(parents=True, exist_ok=True)
         merkle_doc = write_commitment_bundle(
             pre_kickoff_sniper_items,
@@ -1552,22 +1947,22 @@ def build_week12_sunday_sniper_card(
         },
         "games": evaluations,
     }
-    card_out_path.parent.mkdir(parents=True, exist_ok=True)
-    if pre_kickoff_sniper_items or not card_out_path.is_file():
+    if persist_outputs:
+        card_out_path.parent.mkdir(parents=True, exist_ok=True)
         card_out_path.write_text(json.dumps(card_doc, indent=2) + "\n", encoding="utf-8")
 
-    pack_doc = {
-        "schema": "gse_week12_sunday_pack_v1",
-        "generated_at_utc": frozen_at_utc,
-        "sku": "week-12-sunday-slate",
-        "price_usd": 14,
-        "games": pack_games,
-        "player_prop_projections": prop_projections,
-    }
-    pack_out_path.parent.mkdir(parents=True, exist_ok=True)
-    pack_out_path.write_text(json.dumps(pack_doc, indent=2) + "\n", encoding="utf-8")
+        pack_doc = {
+            "schema": "gse_week12_sunday_pack_v1",
+            "generated_at_utc": frozen_at_utc,
+            "sku": "week-12-sunday-slate",
+            "price_usd": 14,
+            "games": pack_games,
+            "player_prop_projections": prop_projections,
+        }
+        pack_out_path.parent.mkdir(parents=True, exist_ok=True)
+        pack_out_path.write_text(json.dumps(pack_doc, indent=2) + "\n", encoding="utf-8")
 
-    if downloads_csv_path is not None:
+    if persist_outputs and downloads_csv_path is not None:
         downloads_csv_path.parent.mkdir(parents=True, exist_ok=True)
         with downloads_csv_path.open("w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f)
@@ -1600,7 +1995,7 @@ def build_week12_sunday_sniper_card(
                 ])
 
     # Publish strictly paywall-safe Stage-5 receipt stubs & manifest with exact Check-7 parity
-    if walkforward_verified and pre_kickoff_sniper_items:
+    if persist_outputs and walkforward_verified:
         active_plays: List[Dict[str, Any]] = []
         for sp_item in pre_kickoff_sniper_items:
             active_plays.append({
@@ -1622,8 +2017,8 @@ def build_week12_sunday_sniper_card(
         active_payload = {
             "schema": "gse.sniper_card.v1",
             "generated_at_utc": now.astimezone(timezone.utc).isoformat(),
-            "status": "ACTIVE",
-            "unlocked": True,
+            "status": "ACTIVE" if active_plays else "PASS_HOLD",
+            "unlocked": bool(active_plays),
             "max_plays_per_week": 5,
             "walkforward_summary": {
                 "oos_weeks": wf_doc.get("oos_weeks_evaluated", "4-11"),

@@ -20,6 +20,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { db, isStubMode } from "@sports/db";
+import {
+  isNeonSleepWindow,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
 export const FIVE_STAGE_RECEIPT_SCHEMA_VERSION = "2026-11-13-v1";
@@ -287,13 +291,19 @@ function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
 /** Injectable row source so tests never need a database. */
 export type Stage5PickSource = (now: Date) => Promise<Stage5CandidateRow[]>;
 
+let lastWarmDbStage5Rows: Stage5CandidateRow[] = [];
+
 /**
  * Prisma-backed source: published, pending picks on future games plus verified
  * sealed Sniper-5 artifact rows. Never injects synthetic placeholders.
+ * Skips db.pick.findMany during the 02:30-06:30 America/Chicago Neon sleep window.
  */
 export const prismaStage5PickSource: Stage5PickSource = async (now) => {
   if (isStubMode()) return [];
   const artifactCandidates = loadSealedSniperArtifactRows();
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now)) {
+    return [...lastWarmDbStage5Rows, ...artifactCandidates];
+  }
   let dbCandidates: Stage5CandidateRow[] = [];
   try {
     const rows = await db.pick.findMany({
@@ -318,6 +328,7 @@ export const prismaStage5PickSource: Stage5PickSource = async (now) => {
       gameCommenceTime: r.game?.commenceTime ?? null,
       source: "database" as const,
     }));
+    lastWarmDbStage5Rows = dbCandidates;
   } catch {
     // Allow sealed Sniper-5 artifact plays to surface even if DB is transiently sleeping
   }

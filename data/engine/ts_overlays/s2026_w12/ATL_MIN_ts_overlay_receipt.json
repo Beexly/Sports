@@ -1,0 +1,151 @@
+{
+  "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
+  "season": 2026,
+  "week": 12,
+  "matchup": "ATL@MIN",
+  "espnEventId": "401873084",
+  "kickoffUtc": "2026-11-29T18:00Z",
+  "venue": "U.S. Bank Stadium",
+  "indoor": true,
+  "gameSlot": "SUN_EARLY",
+  "confirmedQb1": {
+    "away": {
+      "team": "ATL",
+      "qb": "Michael Penix Jr."
+    },
+    "home": {
+      "team": "MIN",
+      "qb": "Kirk Cousins"
+    }
+  },
+  "mcpCognitiveRouter": {
+    "contextMaskWords": [
+      16781567,
+      65536,
+      1073741825,
+      4194304,
+      16,
+      65537,
+      262144,
+      1073807360,
+      276824064
+    ],
+    "stageCSelectedCount": 20,
+    "jamesSteinShrinkage": 0.67834,
+    "unClampedLogOddsDelta": 0.163444,
+    "clampedLogOddsDelta": 0.163444,
+    "clamped": false,
+    "mpRankShrinkage": 0.95531,
+    "tauHatCoach": 0.408318,
+    "awayTauHat": 0.422519,
+    "homeTauHat": 0.434201
+  },
+  "masterSituationalOverlay": {
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
+    "situational80EvaluatedCount": 72,
+    "zeroOrphanModulesCount": 155,
+    "shrunkLogOddsDelta": 0.028243186482401053,
+    "rawUnshrunkDelta": 0.043164,
+    "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
+  },
+  "corpusGrounding": {
+    "overallSupport": 0.547328,
+    "coverage": 0.8,
+    "facetsCount": 5,
+    "evidenceCount": 8,
+    "citationsSample": [
+      "lit.situation:e3b0c44298fc#0",
+      "lit.corpus_chunk:e3b0c44298fc#0",
+      "lit.corpus_statement:8a7b6c5d4e3fp48",
+      "lit.corpus_chunk:a1b2c3d4e5f6#1",
+      "lit.situation:a1b2c3d4e5f6#1"
+    ]
+  },
+  "tacticalPrior": {
+    "logOddsPrior": 0.006468,
+    "rawLogOdds": 0.34,
+    "support": 0.4,
+    "boundedByPriorBound": true,
+    "priorBoundLimit": 0.025
+  },
+  "chartingHooks": {
+    "statrankings": {
+      "proeSeason": -0.0842,
+      "proeL3": -0.0926,
+      "neutralPaceSecPerPlay": 28.32,
+      "firstHalfPassPct": 0.466,
+      "passRateTrailing8Plus": 0.72,
+      "passRateLeading8Plus": 0.44,
+      "matchupRanks": {
+        "scoring": 16,
+        "epa": 9,
+        "pressure": 1,
+        "redzone": 14,
+        "tackling": 12,
+        "kicking": 10,
+        "qb": 19,
+        "rb": 15,
+        "wr": 11,
+        "te": 13
+      },
+      "wrYprrVsMan": 2.15,
+      "wrYprrVsZone": 1.85,
+      "primaryCbFpRtAllowed": 0.28,
+      "seasonFpVsXfp": 1.04
+    },
+    "samHoppen": {
+      "epaPerPlayYtd": -0.09226000000000001,
+      "epaPerPlayL4": -0.09687300000000001,
+      "successRateYtd": 0.45924000000000004,
+      "successRateL4": 0.46924,
+      "epaPerDrive": 1.8424,
+      "earlyDownEpa": -0.0971,
+      "explosivePassPct": 0.12,
+      "explosiveRushPct": 0.11,
+      "cpoe": -0.06,
+      "pressurePct": 0.48,
+      "personnel11Pct": 0.64,
+      "multiTePct": 0.28,
+      "motionAtSnapPct": 0.36,
+      "zoneRushPct": 0.58,
+      "clockDrainPct": 0.42,
+      "manCoveragePct": 0.435,
+      "zoneCoveragePct": 0.565,
+      "lightBoxPct": 0.52,
+      "blitzPct": 0.7222,
+      "stuntPct": 0.18
+    },
+    "fantasyPtsData": {
+      "sepScore": 75.6,
+      "oneReadPct": 66.2
+    },
+    "pattonAnalytics": {
+      "pressureOverExpectation": 13.9,
+      "pressureToSackSurvivalRate": 0.81
+    },
+    "koalatyStats": {
+      "xfpPerG": 15.2,
+      "fppgMinusXfppg": 0.8
+    },
+    "wideLeft": {
+      "cover1RateByDefense": 0.34800000000000003
+    }
+  },
+  "cadenceWindows": {
+    "noonMasterLock": {
+      "version": "v3.0",
+      "dow": "Fri",
+      "ctTime": "12:00",
+      "phase": "NOON_CONTENT_READY_MASTER_LOCK"
+    },
+    "tMinus90Adjustment": {
+      "version": "v4.0",
+      "ctTime": "10:30",
+      "adjustmentUtc": "2026-11-29T16:30:00.000Z"
+    }
+  },
+  "generatedUtc": "2026-11-29T04:30:04.783Z",
+  "merkleHash": "695d16d06251fe97f6d7832e25b6d97ac2f036235d84eff2f09c0c2ff40bf038"
+}

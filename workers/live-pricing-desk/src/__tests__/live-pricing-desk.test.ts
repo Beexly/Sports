@@ -866,4 +866,79 @@ describe("LivePricingDeskDaemon: end-to-end ticks, CLV, dedup, and webhook safet
   });
 });
 
+describe("Cloudflare Worker entrypoint (fetch /health & scheduled Neon sleep guard)", () => {
+  it("serves /health JSON and skips scheduled cycles during 02:30-06:30 America/Chicago across CST and CDT", async () => {
+    const mod = await import("../index");
+    const worker = mod.default;
+
+    const healthRes = await worker.fetch(
+      new Request("https://desk.galaxysportsedge.com/health"),
+      {},
+    );
+    expect(healthRes.status).toBe(200);
+    const healthJson = (await healthRes.json()) as {
+      ok: boolean;
+      worker: string;
+      neonSleepWindowActive: boolean;
+    };
+    expect(healthJson.ok).toBe(true);
+    expect(healthJson.worker).toBe("gse-live-pricing-desk");
+    expect(typeof healthJson.neonSleepWindowActive).toBe("boolean");
+
+    const rootRes = await worker.fetch(
+      new Request("https://desk.galaxysportsedge.com/"),
+      {},
+    );
+    expect(rootRes.status).toBe(200);
+    expect(await rootRes.text()).toContain("gse-live-pricing-desk active");
+
+    // CST sleep window: 2026-11-29T09:15:00Z == 03:15 CST -> skipped
+    const cstSkip = await worker.scheduled(
+      {
+        scheduledTime: Date.parse("2026-11-29T09:15:00Z"),
+        cron: "*/5 0-6,13-23 * * *",
+      },
+      {},
+    );
+    expect(cstSkip).toEqual({
+      ok: true,
+      skipped: true,
+      reason: "NEON_SLEEP_WINDOW_AMERICA_CHICAGO_0230_0630",
+    });
+
+    // CDT sleep window: 2026-07-15T07:45:00Z == 02:45 CDT -> skipped
+    const cdtSkip = await worker.scheduled(
+      {
+        scheduledTime: Date.parse("2026-07-15T07:45:00Z"),
+        cron: "*/5 0-6,13-23 * * *",
+      },
+      {},
+    );
+    expect(cdtSkip).toEqual({
+      ok: true,
+      skipped: true,
+      reason: "NEON_SLEEP_WINDOW_AMERICA_CHICAGO_0230_0630",
+    });
+
+    // Awake window: 2026-11-28T15:00:00Z == 09:00 CST -> executes cycle
+    let waitedPromise: Promise<unknown> | undefined;
+    const awakeRes = await worker.scheduled(
+      {
+        scheduledTime: Date.parse("2026-11-28T15:00:00Z"),
+        cron: "*/5 0-6,13-23 * * *",
+      },
+      {},
+      {
+        waitUntil: (p) => {
+          waitedPromise = p;
+        },
+      },
+    );
+    await waitedPromise;
+    expect(awakeRes.ok).toBe(true);
+    expect(awakeRes.skipped).toBe(false);
+    expect(awakeRes.alertsEmitted).toBeGreaterThan(0);
+  });
+});
+
 

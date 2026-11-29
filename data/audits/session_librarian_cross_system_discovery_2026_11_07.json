@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-28T18:12:18.465405+00:00",
+  "generated_at_utc": "2026-11-29T05:54:48.037671+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -24,7 +24,7 @@
     },
     "4_docs_7_buckets": {
       "dfs": 134,
-      "predictions": 406,
+      "predictions": 408,
       "props": 41,
       "fantasy": 29,
       "engine": 2559,
@@ -33,21 +33,21 @@
     },
     "5_downloads_dk_exports": [],
     "6_git_recent_commits": [
+      "6d935cbe6 chore(merge): sync origin/main into feat/offer-economics",
+      "7f3d2e9c8 feat(sovereign-v70): wire 32 downloads, 12 GH repos (BK-613..624), real calibration, pricing-desk feeds & 3-ledger proof",
+      "4ae2906d5 fix(board): drop a kicked-off packet's passes from the live pass lane",
+      "727eb39b0 fix(matchups): one Sunday count, derived from the schedule array",
+      "1558c07b1 fix(picks): stop advertising a kicked-off sealed packet; label the pass lane by sport",
+      "a1d082d46 Nov 28 09:08 CT morning analytics sweep (window through verified 2126688366959681611), filed in docs/archive/AGENTS_HISTORY_2026_11.md: sfdata YAC/Reception full 30, Receiver Success on 3rd Down full 33, Total QB EPA full 36 (FantasyPtsData), Contact at/behind LOS (PARTIAL logo-only), Drop Yards Lost (PARTIAL), Wins After Trailing 4Q (PARTIAL), DB Comp% vs EPA/Target quadrant (PARTIAL); Gridiron Aggressiveness full 32 and Passer Rating full 32 (NGS), DEN-PIT recap slide 1 (PARTIAL); PFF Air Yards Pct (Milton 80.8); sharpshotcalc schedule-adjusted defensive EPA/play; hawkblogger playoff odds FOUND in-window (50.1%, Wk16 Rams swing 66.8/28.9, hawkblogger.com simulator). Gaps resolved: Sumer Milton BOMBS values read (17.2 aDOT, 99.9th pct since 2016); CramWhoDey post text confirmed, chart images still not loading. No new public endpoint. Sumer Smith card, Gridiron Super Bowl favorites, FantasyPtsData three charts, PFF O-line/sacks, Patton Play Caller/Boom-or-bust not located. Caveat: Gridiron NO-CIN matchup card ~9:00 AM Nov 28 seen, ID not retrieved, may outrank watermark. 13 CSVs under docs/research/2026-11-28/full-tables/.",
+      "c8f6a85c6 fix(ev): swap the closed Black Friday pack CTA for the open Sunday door",
+      "22afaea72 fix(dfs): stop the preview section claiming every game is previewed when none are",
       "455035710 chore(merge): sync feat/offer-economics with origin/main d4b346b69 preserving 67 route-boundary and dual promo-ev/rewards suites",
       "e584fe831 docs(redteam): add canonical 10-domain Skill Librarian synthesis report (w2-s01)",
       "a97e210d7 docs(spec-compliance): update REQ-S08-02 line citation to 19-45,118-148",
       "58b36dd40 fix(redteam-v3-r3): monotonic per-IP velocity clock, exact v6 spine equality, and honest REQ-S06-05 partial compliance",
       "fa1052c48 docs(compliance): enforce pure 7-bit ASCII in w1-s04-offer-economics.md",
       "e2a8e4cfe fix(redteam): remediate v3 Round-1 refuter catches (RFC7516 alg=dir JWE, mixed unquantified rollover, per-sport OOF, GET referrals sleep/rate guard, NaN guards, and 5-file spec compliance)",
-      "ee7dd2d86 fix(redteam): close v2 adversarial refuter findings across ingest, middleware, intel cache, offer EV, spine, referrals, and compliance docs",
-      "2308a0008 fix(redteam): remediate Round-3 adversarial findings across engines, pricing, ingest, auth, referrals, and docs",
-      "d4b346b69 chore(deploy): re-trigger production build after Vercel queue stall",
-      "d84245621 fix(staleness): retire expired Week 10 preview board and hardcoded week labels",
-      "1aaa024f7 fix(redteam): close Round-1 and Round-2 skill-librarian adversarial audit findings across PR #1311",
-      "1037bdcb1 feat(nightlab,sprints2-3,ops): overnight calibration lab, live-pricing-desk worker, /rewards + /tools/promo-ev, P0 checkout/Whop margin hardening & 32-artifact ledger",
-      "c1c52b6ad feat(intel,pricing,promotions,rewards): land AGENT_BRIEF Part 3 #1-#5, Shin/Baker-McHale sidecar, /tools/promo-ev & /rewards",
-      "57f781f97 Merge remote-tracking branch 'origin/main' into feat/offer-economics",
-      "5739fd073 Merge remote-tracking branch 'origin/feat/offer-economics' into feat/offer-economics"
+      "ee7dd2d86 fix(redteam): close v2 adversarial refuter findings across ingest, middleware, intel cache, offer EV, spine, referrals, and compliance docs"
     ],
     "7_cron_registry_jobs_count": 0,
     "8_working_tree_verified": true

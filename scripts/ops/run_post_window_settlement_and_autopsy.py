@@ -29,6 +29,7 @@ if str(REPO_ROOT) not in sys.path:
 from intelligence.engine.continuous_multigrain_learning_loop import (
     DEFAULT_MULTIGRAIN_PRIORS_PATH,
     grade_completed_game_snaps_and_plays,
+    predict_presnap_state_distribution,
     update_multigrain_empirical_bayes_priors,
 )
 
@@ -746,6 +747,295 @@ def grade_sealed_sniper_card_and_clv(
     }
 
 
+def _hydrate_unsettled_events_from_local_live_games(
+    window_games: List[Dict[str, Any]],
+    *,
+    repo_root: Path,
+    season: int,
+    week: int,
+) -> int:
+    """Hydrate final scores for pre-kickoff scoreboard snapshots from local w11_w12_live/games.parquet."""
+    games_pq = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    if not games_pq.is_file() or not any(not gm.get("is_completed") for gm in window_games):
+        return 0
+    try:
+        import pandas as pd
+
+        gdf = pd.read_parquet(games_pq)
+        sub = gdf[(gdf["season"] == int(season)) & (gdf["week"] == int(week))].copy()
+    except Exception:
+        return 0
+    if sub.empty:
+        return 0
+
+    by_espn: Dict[str, Any] = {}
+    by_pair: Dict[Tuple[str, str], Any] = {}
+    for row in sub.itertuples(index=False):
+        aw_s = getattr(row, "away_score", None)
+        hm_s = getattr(row, "home_score", None)
+        if pd.isna(aw_s) or pd.isna(hm_s):
+            continue
+        espn_id = str(getattr(row, "espn", "") or "").strip()
+        if espn_id.endswith(".0"):
+            espn_id = espn_id[:-2]
+        aw_ab = str(getattr(row, "away_team", "") or "").strip().upper()
+        hm_ab = str(getattr(row, "home_team", "") or "").strip().upper()
+        aw_ab = "LAR" if aw_ab == "LA" else ("WAS" if aw_ab == "WSH" else aw_ab)
+        hm_ab = "LAR" if hm_ab == "LA" else ("WAS" if hm_ab == "WSH" else hm_ab)
+        if espn_id:
+            by_espn[espn_id] = (int(round(float(aw_s))), int(round(float(hm_s))))
+        if aw_ab and hm_ab:
+            by_pair[(aw_ab, hm_ab)] = (int(round(float(aw_s))), int(round(float(hm_s))))
+
+    hydrated = 0
+    for gm in window_games:
+        if gm.get("is_completed"):
+            continue
+        scores = by_espn.get(str(gm.get("event_id") or "").strip()) or by_pair.get(
+            (str(gm.get("away_team") or ""), str(gm.get("home_team") or ""))
+        )
+        if scores is not None:
+            gm["away_score"], gm["home_score"] = scores
+            gm["is_completed"] = True
+            gm["status_name"] = "STATUS_FINAL"
+            hydrated += 1
+    return hydrated
+
+
+def _grade_local_pbp_game_snaps(
+    event_id: str,
+    *,
+    season: int,
+    week: int,
+    away_team: str,
+    home_team: str,
+    team_priors: Optional[Dict[str, Any]],
+    repo_root: Path,
+) -> Optional[Dict[str, Any]]:
+    """Chronologically grade all scrimmage snaps for one completed game from local live PBP parquet."""
+    pbp_pq = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "play_by_play_2026.parquet"
+    if not pbp_pq.is_file():
+        return None
+    try:
+        import pandas as pd
+
+        aw_norm = "LA" if away_team == "LAR" else away_team
+        hm_norm = "LA" if home_team == "LAR" else home_team
+        target_gid = f"{int(season)}_{int(week):02d}_{aw_norm}_{hm_norm}"
+        want_cols = [
+            "game_id", "play_id", "week", "posteam", "defteam", "qtr", "down",
+            "ydstogo", "yardline_100", "score_differential", "game_seconds_remaining",
+            "play_type", "yards_gained", "touchdown", "sack", "interception",
+            "fumble_lost", "wind", "roof", "weather",
+        ]
+        df = pd.read_parquet(pbp_pq, columns=want_cols)
+        gdf = df[df["game_id"] == target_gid].copy()
+    except Exception:
+        return None
+    if gdf.empty:
+        return None
+
+    gdf["play_id_int"] = pd.to_numeric(gdf["play_id"], errors="coerce").fillna(-1).astype("int64")
+    scrim = gdf[
+        gdf["play_type"].isin(["pass", "run", "punt", "field_goal"])
+        & gdf["posteam"].notna()
+        & (gdf["posteam"].astype(str) != "")
+        & gdf["down"].isin([1, 2, 3, 4])
+    ].sort_values("play_id_int", kind="mergesort")
+    if scrim.empty:
+        return None
+
+    def _canon_tm(raw: Any) -> str:
+        t = str(raw or "").strip().upper()
+        return "LAR" if t == "LA" else ("WAS" if t == "WSH" else t)
+
+    by_team: Dict[str, Dict[str, float]] = {}
+    by_quarter: Dict[str, Dict[str, float]] = {}
+    samples: List[Dict[str, Any]] = []
+    total_snaps = 0
+    pc_brier_sum = 0.0
+    exp_brier_sum = 0.0
+    dis_brier_sum = 0.0
+
+    for row in scrim.itertuples(index=False):
+        off = _canon_tm(getattr(row, "posteam", ""))
+        deff = _canon_tm(getattr(row, "defteam", ""))
+        if not off:
+            continue
+        ptype = str(getattr(row, "play_type", "") or "").lower()
+        actual_call = "rush" if ptype == "run" else ptype
+        if actual_call not in ("pass", "rush", "punt", "field_goal"):
+            continue
+        yds_raw = getattr(row, "yards_gained", 0.0)
+        yds = 0.0 if pd.isna(yds_raw) else float(yds_raw)
+        td_raw = getattr(row, "touchdown", 0)
+        td = 0 if pd.isna(td_raw) else int(td_raw)
+        sack_raw = getattr(row, "sack", 0)
+        sack = 0 if pd.isna(sack_raw) else int(sack_raw)
+        int_raw = getattr(row, "interception", 0)
+        interception = 0 if pd.isna(int_raw) else int(int_raw)
+        fumb_raw = getattr(row, "fumble_lost", 0)
+        fumb = 0 if pd.isna(fumb_raw) else int(fumb_raw)
+
+        is_exp = (
+            (actual_call == "pass" and (yds >= 12.0 or (td == 1 and yds >= 8.0)))
+            or (actual_call == "rush" and (yds >= 10.0 or (td == 1 and yds >= 6.0)))
+        )
+        is_dis = (
+            (sack == 1)
+            or (interception == 1)
+            or (fumb == 1)
+            or (actual_call == "rush" and yds < 0.0)
+        )
+
+        roof_s = str(getattr(row, "roof", "") or "").lower()
+        is_dome = roof_s in ("dome", "closed")
+        wx_s = str(getattr(row, "weather", "") or "").lower()
+        wind_raw = getattr(row, "wind", 0.0)
+        if is_dome:
+            wind_v = 0.0
+        elif not pd.isna(wind_raw):
+            wind_v = float(wind_raw)
+        else:
+            m_w = re.search(r"(\d+)\s*mph", wx_s)
+            wind_v = float(m_w.group(1)) if m_w else 0.0
+        precip = False if is_dome else any(tok in wx_s for tok in ("rain", "snow", "shower", "sleet"))
+
+        down_raw = getattr(row, "down", 1)
+        down_i = 1 if pd.isna(down_raw) else int(down_raw)
+        qtr_raw = getattr(row, "qtr", 1)
+        qtr_i = 1 if pd.isna(qtr_raw) else int(qtr_raw)
+        sec_raw = getattr(row, "game_seconds_remaining", 1800.0)
+        sec_v = 1800.0 if pd.isna(sec_raw) else float(sec_raw)
+        sd_raw = getattr(row, "score_differential", 0.0)
+        sd_v = 0.0 if pd.isna(sd_raw) else float(sd_raw)
+        yd_raw = getattr(row, "ydstogo", 10.0)
+        yd_v = 10.0 if pd.isna(yd_raw) else float(yd_raw)
+        yl_raw = getattr(row, "yardline_100", 75.0)
+        yl_v = 75.0 if pd.isna(yl_raw) else float(yl_raw)
+
+        tm_prior = (team_priors or {}).get(off) if isinstance(team_priors, dict) else None
+        pred = predict_presnap_state_distribution(
+            {
+                "offense": off,
+                "defense": deff,
+                "quarter": qtr_i,
+                "down": down_i,
+                "ydstogo": yd_v,
+                "yardline_100": yl_v,
+                "score_diff": sd_v,
+                "wind_mph": wind_v,
+                "precipitation_active": precip,
+                "is_dome": is_dome,
+                "game_seconds_remaining": sec_v,
+            },
+            team_posterior=tm_prior,
+        )
+        probs = pred["playcall_probs"]
+        pc_brier = 0.5 * sum(
+            (probs[cls] - (1.0 if actual_call == cls else 0.0)) ** 2
+            for cls in ("pass", "rush", "punt", "field_goal")
+        )
+        e_brier = (pred["explosive_prob"] - (1.0 if is_exp else 0.0)) ** 2
+        d_brier = (pred["disruption_prob"] - (1.0 if is_dis else 0.0)) ** 2
+
+        total_snaps += 1
+        pc_brier_sum += pc_brier
+        exp_brier_sum += e_brier
+        dis_brier_sum += d_brier
+
+        acc = by_team.setdefault(
+            off,
+            {
+                "snaps": 0,
+                "pass_actual": 0.0,
+                "pass_expected": 0.0,
+                "explosive_actual": 0.0,
+                "explosive_expected": 0.0,
+                "disruption_actual": 0.0,
+                "disruption_expected": 0.0,
+                "fourth_down_attempts": 0,
+                "fourth_down_go_actual": 0.0,
+                "fourth_down_go_expected": 0.0,
+                "brier_sum": 0.0,
+            },
+        )
+        acc["snaps"] += 1
+        acc["pass_actual"] += 1.0 if actual_call == "pass" else 0.0
+        acc["pass_expected"] += float(pred["pass_prob"])
+        acc["explosive_actual"] += 1.0 if is_exp else 0.0
+        acc["explosive_expected"] += float(pred["explosive_prob"])
+        acc["disruption_actual"] += 1.0 if is_dis else 0.0
+        acc["disruption_expected"] += float(pred["disruption_prob"])
+        if down_i == 4:
+            acc["fourth_down_attempts"] += 1
+            acc["fourth_down_go_actual"] += 1.0 if actual_call in ("pass", "rush") else 0.0
+            acc["fourth_down_go_expected"] += float(pred["go_for_it_prob"])
+        acc["brier_sum"] += pc_brier
+
+        qk = str(qtr_i)
+        q_acc = by_quarter.setdefault(qk, {"snaps": 0, "brier_sum": 0.0})
+        q_acc["snaps"] += 1
+        q_acc["brier_sum"] += pc_brier
+
+        if len(samples) < 25:
+            samples.append(
+                {
+                    "play_id": str(getattr(row, "play_id_int", len(samples))),
+                    "offense": off,
+                    "quarter": qtr_i,
+                    "down": down_i,
+                    "ydstogo": yd_v,
+                    "yardline_100": yl_v,
+                    "presnap_score_diff": sd_v,
+                    "actual_playcall": actual_call,
+                    "pred_pass_prob": pred["pass_prob"],
+                    "explosive_actual": bool(is_exp),
+                    "disruption_actual": bool(is_dis),
+                }
+            )
+
+    by_team_out = {
+        tm: {
+            "snaps": int(acc["snaps"]),
+            "pass_actual": round(acc["pass_actual"], 4),
+            "pass_expected": round(acc["pass_expected"], 4),
+            "explosive_actual": round(acc["explosive_actual"], 4),
+            "explosive_expected": round(acc["explosive_expected"], 4),
+            "disruption_actual": round(acc["disruption_actual"], 4),
+            "disruption_expected": round(acc["disruption_expected"], 4),
+            "fourth_down_attempts": int(acc["fourth_down_attempts"]),
+            "fourth_down_go_actual": round(acc["fourth_down_go_actual"], 4),
+            "fourth_down_go_expected": round(acc["fourth_down_go_expected"], 4),
+            "brier_sum": round(acc["brier_sum"], 6),
+            "playcall_brier": round(acc["brier_sum"] / max(1, int(acc["snaps"])), 6),
+        }
+        for tm, acc in sorted(by_team.items())
+    }
+    by_quarter_out = {
+        qk: {
+            "snaps": int(acc["snaps"]),
+            "snap_playcall_brier": round(acc["brier_sum"] / max(1, int(acc["snaps"])), 6),
+        }
+        for qk, acc in sorted(by_quarter.items())
+    }
+    denom = max(1, total_snaps)
+    return {
+        "schema": "gse.multigrain_snap_autopsy.v1",
+        "event_id": str(event_id),
+        "away_team": _canon_tm(away_team),
+        "home_team": _canon_tm(home_team),
+        "total_snaps_graded": total_snaps,
+        "total_plays_graded": total_snaps,
+        "snap_playcall_brier": round(pc_brier_sum / denom, 6),
+        "explosive_brier": round(exp_brier_sum / denom, 6),
+        "disruption_brier": round(dis_brier_sum / denom, 6),
+        "by_team": by_team_out,
+        "by_quarter": by_quarter_out,
+        "sample_snap_predictions": samples,
+    }
+
+
 def run_post_window_settlement_and_autopsy(
     *,
     season: int = 2026,
@@ -758,6 +1048,8 @@ def run_post_window_settlement_and_autopsy(
     live_refresh: Optional[bool] = None,
     fetch_boxscore: Optional[bool] = None,
     sync_grading_corpus: Optional[bool] = None,
+    sync_multigrain_priors: Optional[bool] = None,
+    hydrate_from_live_pbp: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Execute post-window settlement and generate trainer-ready learning feeds."""
     use_default_sb = scoreboard_path is None
@@ -769,6 +1061,8 @@ def run_post_window_settlement_and_autopsy(
     do_live = bool(use_default_sb) if live_refresh is None else bool(live_refresh)
     do_box = bool(use_default_sb) if fetch_boxscore is None else bool(fetch_boxscore)
     do_sync_corpus = bool(use_default_sb and output_feed_path is None) if sync_grading_corpus is None else bool(sync_grading_corpus)
+    do_sync_priors = bool(do_sync_corpus) if sync_multigrain_priors is None else bool(sync_multigrain_priors)
+    do_hydrate_pbp = bool((window == "mnf") and (not do_live)) if hydrate_from_live_pbp is None else bool(hydrate_from_live_pbp)
 
     if do_live:
         sb_data = refresh_espn_scoreboard_preserving_odds(sb_file, season=season, week=week)
@@ -802,6 +1096,11 @@ def run_post_window_settlement_and_autopsy(
             parsed["detected_window"] = w
             window_games.append(parsed)
 
+    if do_hydrate_pbp and window_games:
+        _hydrate_unsettled_events_from_local_live_games(
+            window_games, repo_root=repo_root, season=season, week=week
+        )
+
     records: List[Dict[str, Any]] = []
     completed_count = 0
     pending_count = 0
@@ -820,29 +1119,41 @@ def run_post_window_settlement_and_autopsy(
             grading = grade_completed_game(gm)
             sum_json: Optional[Dict[str, Any]] = None
             mg_autopsy: Optional[Dict[str, Any]] = None
-            if gm.get("is_completed") and do_box and gm.get("event_id"):
-                sum_json = _fetch_espn_summary_safe(str(gm["event_id"]))
-                if sum_json:
-                    w_mph, precip, dome = _extract_summary_weather(sum_json)
-                    existing_teams = (
-                        json.loads(priors_path.read_text(encoding="utf-8")).get("teams")
-                        if priors_path.is_file()
-                        else None
-                    )
-                    mg_autopsy = grade_completed_game_snaps_and_plays(
+            if gm.get("is_completed") and gm.get("event_id"):
+                existing_teams = (
+                    json.loads(priors_path.read_text(encoding="utf-8")).get("teams")
+                    if priors_path.is_file()
+                    else None
+                )
+                if do_box:
+                    sum_json = _fetch_espn_summary_safe(str(gm["event_id"]))
+                    if sum_json:
+                        w_mph, precip, dome = _extract_summary_weather(sum_json)
+                        mg_autopsy = grade_completed_game_snaps_and_plays(
+                            str(gm["event_id"]),
+                            sum_json,
+                            home_team=gm.get("home_team") or "",
+                            away_team=gm.get("away_team") or "",
+                            wind_mph=w_mph,
+                            precipitation_active=precip,
+                            is_dome=dome,
+                            team_priors=existing_teams,
+                        )
+                if mg_autopsy is None and do_hydrate_pbp:
+                    mg_autopsy = _grade_local_pbp_game_snaps(
                         str(gm["event_id"]),
-                        sum_json,
-                        home_team=gm.get("home_team") or "",
+                        season=season,
+                        week=week,
                         away_team=gm.get("away_team") or "",
-                        wind_mph=w_mph,
-                        precipitation_active=precip,
-                        is_dome=dome,
+                        home_team=gm.get("home_team") or "",
                         team_priors=existing_teams,
+                        repo_root=repo_root,
                     )
+                if mg_autopsy is not None:
                     total_snaps_graded_run += int(mg_autopsy.get("total_snaps_graded") or 0)
                     if int(mg_autopsy.get("total_snaps_graded") or 0) > 0:
                         snap_games_graded_run += 1
-                        if do_sync_corpus:
+                        if do_sync_priors:
                             latest_priors_doc = update_multigrain_empirical_bayes_priors(priors_path, mg_autopsy)
 
             proj_autopsy = compare_game_against_dossier(

@@ -11,7 +11,11 @@
 
 import { NextResponse } from "next/server";
 import { cronAuthError, cronAuthErrorBearerOnly } from "@/lib/cron/authorize";
-import { isNeonSleepWindow, neonSleepSkipResponse } from "@/lib/cron/neon-sleep-window";
+import {
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { computeLiveCapabilityProbes } from "@/lib/health/live-capability-probes";
 import { classifyHealthAlertSnapshot } from "@/lib/ops/health-alert-decision";
 import {
@@ -60,7 +64,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     : cronAuthError(request);
   if (denied) return denied;
 
-  if (isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
     return neonSleepSkipResponse("autonomy-cycle");
   }
 

@@ -67,7 +67,7 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
     expect(screen.getByText(tnfPkg.title)).toBeDefined();
     expect(container.textContent).toContain("$19");
     expect(container.textContent).toContain("Unlock Picks Now · $19");
-    expect(container.textContent).toContain("What’s inside");
+    expect(container.textContent).toContain("What's inside");
     expect(container.textContent).toContain(
       "Spread call · Over/Under call · Player props · Same-game parlay · DFS lineup core",
     );

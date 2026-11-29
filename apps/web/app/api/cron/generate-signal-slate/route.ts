@@ -5,6 +5,12 @@
  */
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { canMintSignalPicksNow } from "@/lib/cron/noon-window-guard";
 import { generateSignalSlate, slateAssociationTrace } from "@sports/ingestion-pipeline";
 
@@ -18,6 +24,10 @@ export const maxDuration = 300;
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("generate-signal-slate");
+  }
 
   const mintGate = canMintSignalPicksNow(request);
   if (!mintGate.allowed) {

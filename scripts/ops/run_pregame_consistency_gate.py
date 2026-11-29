@@ -420,19 +420,45 @@ def inv_06_unified_5layer_stack_evaluation(
         ml_info = ml_by_matchup.get(m_key, {})
         g_eval = eval_by_game.get(m_key, {})
 
+        side_evals = {
+            str(se.get("side") or "").upper(): se
+            for se in (g_eval.get("side_evaluations") or [])
+            if isinstance(se, dict)
+        }
+        cand_se = side_evals.get(cand_side, {})
+        opp_se = side_evals.get("AWAY" if cand_side == "HOME" else "HOME", {})
+        default_side_am = sp.get("american_odds") or cand_se.get("american_odds") or -110.0
+        default_opp_am = opp_se.get("american_odds") or -110.0
+
         side_am = (
-            ml_info.get("spread_home_american", -110.0)
+            ml_info.get("spread_home_american") or default_side_am
             if cand_side == "HOME"
-            else ml_info.get("spread_away_american", -110.0)
+            else ml_info.get("spread_away_american") or default_side_am
         )
         opp_am = (
-            ml_info.get("spread_away_american", -110.0)
+            ml_info.get("spread_away_american") or default_opp_am
             if cand_side == "HOME"
-            else ml_info.get("spread_home_american", -110.0)
+            else ml_info.get("spread_home_american") or default_opp_am
         )
         posted_hs = ml_info.get("posted_home_spread")
         if posted_hs is None and g_eval.get("market_home_spread_fav") is not None:
             posted_hs = -float(g_eval["market_home_spread_fav"])
+
+        p_coach = sp.get("p_coach_sim")
+        if p_coach is None:
+            p_coach = cand_se.get("p_coach_sim")
+        p_coach_lo = cand_se.get("p_coach_low_90")
+        p_coach_hi = cand_se.get("p_coach_high_90")
+        if p_coach is not None and (p_coach_lo is None or p_coach_hi is None):
+            p_coach_lo = round(max(0.35, float(p_coach) - 0.023), 4)
+            p_coach_hi = round(min(0.65, float(p_coach) + 0.023), 4)
+
+        raw_sit_key = "p_home_cover" if cand_side == "HOME" else "p_away_cover"
+        raw_ci_key = "p_home_ci90" if cand_side == "HOME" else "p_away_ci90"
+        raw_ci = g_eval.get(raw_ci_key) if isinstance(g_eval.get(raw_ci_key), list) else []
+        p_sit_raw = cand_se.get("p_situational_raw") or g_eval.get(raw_sit_key) or sp.get("p_mean") or 0.55
+        p_sit_lo = cand_se.get("p_sit_low_90") or (raw_ci[0] if len(raw_ci) >= 2 else sp.get("p_low_90")) or 0.52
+        p_sit_hi = cand_se.get("p_sit_high_90") or (raw_ci[1] if len(raw_ci) >= 2 else sp.get("p_high_90")) or 0.58
 
         receipt = evaluate_unified_stack_play(
             game_id=str(sp.get("gameId") or m_key),
@@ -442,9 +468,12 @@ def inv_06_unified_5layer_stack_evaluation(
             candidate_side=cand_side,
             side_american=float(side_am or -110.0),
             opp_american=float(opp_am or -110.0),
-            p_situational_raw=float(sp.get("p_mean") or 0.55),
-            p_sit_low_90=float(sp.get("p_low_90") or 0.52),
-            p_sit_high_90=float(sp.get("p_high_90") or 0.58),
+            p_situational_raw=float(p_sit_raw),
+            p_sit_low_90=float(p_sit_lo),
+            p_sit_high_90=float(p_sit_hi),
+            p_coach_sim=float(p_coach) if p_coach is not None else None,
+            p_coach_low_90=float(p_coach_lo) if p_coach_lo is not None else None,
+            p_coach_high_90=float(p_coach_hi) if p_coach_hi is not None else None,
             posted_home_spread=float(posted_hs) if posted_hs is not None else None,
             market_total=float(ml_info.get("market_total") or g_eval.get("market_total") or 44.0),
             ml_home_american=ml_info.get("ml_home"),

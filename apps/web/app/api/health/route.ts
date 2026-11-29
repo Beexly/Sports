@@ -11,6 +11,10 @@ import {
   type HealthDisclosureLevel,
 } from "@/lib/health/health-disclosure";
 import { authorizeCronRequest } from "@/lib/cron/authorize";
+import {
+  isNeonSleepWindow,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { isAdminSession } from "@/lib/auth/require-admin";
 
 // A no-arg GET handler is statically cached by Next 14 unless it opts out —
@@ -160,9 +164,11 @@ export async function GET(request?: Request): Promise<NextResponse> {
   // `operatorHint` is exactly the window an attacker wants and no uptime
   // monitor needs. Skipping it for public callers also drops a DB read from
   // every anonymous hit.
-  const schedulerLiveness = effectiveOperator
-    ? await assessSchedulerLiveness().catch(() => null)
-    : null;
+  const sleepActive = shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date());
+  const schedulerLiveness =
+    effectiveOperator && !sleepActive
+      ? await assessSchedulerLiveness().catch(() => null)
+      : null;
 
   // Ingestion failsafe. Fires ONLY when the spine is already past the staleness
   // SLA and no isolate has attempted within the cooldown, so a healthy system

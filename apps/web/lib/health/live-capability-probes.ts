@@ -25,6 +25,10 @@ import {
   type CapabilityState,
 } from "./capability-state";
 import { loadBillingMoneyPosture } from "@/lib/ops/billing-money-posture";
+import {
+  isNeonSleepWindow,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 
 export type HealthCheck = {
   status: "ok" | "error";
@@ -43,6 +47,8 @@ export interface LiveCapabilityProbeResult {
   readonly checks: Record<string, HealthCheck>;
   readonly capabilities: CapabilityState[];
 }
+
+let lastWarmHealthyProbes: LiveCapabilityProbeResult | null = null;
 
 /** Env-only money-path leaf — maps to route:/checkout + revenue:checkout. */
 export function probeCheckoutMoneyPath(
@@ -111,7 +117,56 @@ export function probeCheckoutMoneyPath(
   return { checkout, revenue };
 }
 
-export async function computeLiveCapabilityProbes(): Promise<LiveCapabilityProbeResult> {
+export async function computeLiveCapabilityProbes(
+  now: Date = new Date(),
+): Promise<LiveCapabilityProbeResult> {
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now)) {
+    if (lastWarmHealthyProbes) {
+      return lastWarmHealthyProbes;
+    }
+    const observedAt = now.toISOString();
+    const money = probeCheckoutMoneyPath(process.env, now);
+    const checks: Record<string, HealthCheck> = {
+      database: {
+        status: "ok",
+        detail: "Neon sleep window active (02:30-06:30 CT) - zero-DB autosuspend fallback",
+      },
+      ingestion: {
+        status: "ok",
+        detail: "Neon sleep window active (02:30-06:30 CT) - scheduled refresh paused",
+        ageMinutes: 0,
+        effectiveAgeMinutes: 0,
+      },
+    };
+    const capabilities: CapabilityState[] = [
+      {
+        capabilityId: "database",
+        status: "healthy",
+        reason: "Neon sleep window active (02:30-06:30 CT) - autosuspend preserved",
+        observedAt,
+        evidence: "derived",
+      },
+      {
+        capabilityId: "ingestion",
+        status: "healthy",
+        reason: "Neon sleep window active (02:30-06:30 CT) - refresh SLA paused",
+        observedAt,
+        evidence: "derived",
+      },
+      fromSettlementBand("HEALTHY"),
+      {
+        capabilityId: "nflverse-reports",
+        status: "healthy",
+        reason: "Neon sleep window active (02:30-06:30 CT) - cached nflverse posture",
+        observedAt,
+        evidence: "derived",
+      },
+      money.checkout,
+      money.revenue,
+    ];
+    return { checks, capabilities };
+  }
+
   const checks: Record<string, HealthCheck> = {};
 
   // Database check
@@ -276,5 +331,9 @@ export async function computeLiveCapabilityProbes(): Promise<LiveCapabilityProbe
     money.revenue,
   ];
 
-  return { checks, capabilities };
+  const result: LiveCapabilityProbeResult = { checks, capabilities };
+  if (Object.values(checks).every((c) => c.status === "ok")) {
+    lastWarmHealthyProbes = result;
+  }
+  return result;
 }

@@ -4,6 +4,12 @@
  */
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { canMintSignalPicksNow } from "@/lib/cron/noon-window-guard";
 import { captureError } from "@/lib/observability/sentry";
 import { runBoardFillPipeline } from "@sports/ingestion-pipeline";
@@ -16,6 +22,10 @@ export const fetchCache = "force-no-store";
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("board-fill");
+  }
 
   const mintGate = canMintSignalPicksNow(request);
 

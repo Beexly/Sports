@@ -27,6 +27,12 @@
 import { NextResponse } from "next/server";
 import { DurableWriteStoreUnavailableError } from "@sports/db";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { reconcileEntitlements } from "@/lib/billing/reconcile-entitlements";
 import { reconcileWhopEntitlements } from "@/lib/billing/reconcile-whop-entitlements";
 
@@ -38,6 +44,10 @@ export const maxDuration = 300; // Vercel hobby/pro cron caps at 5 min
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("reconcile-entitlements");
+  }
 
   try {
     const summary = await reconcileEntitlements();

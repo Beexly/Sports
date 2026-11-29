@@ -1,0 +1,151 @@
+{
+  "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
+  "season": 2026,
+  "week": 12,
+  "matchup": "BAL@HOU",
+  "espnEventId": "401873085",
+  "kickoffUtc": "2026-11-29T18:00Z",
+  "venue": "NRG Stadium",
+  "indoor": true,
+  "gameSlot": "SUN_EARLY",
+  "confirmedQb1": {
+    "away": {
+      "team": "BAL",
+      "qb": "Jacoby Brissett"
+    },
+    "home": {
+      "team": "HOU",
+      "qb": "C.J. Stroud"
+    }
+  },
+  "mcpCognitiveRouter": {
+    "contextMaskWords": [
+      16781567,
+      65536,
+      1073741825,
+      4194304,
+      16,
+      65537,
+      262144,
+      1073807360,
+      276824064
+    ],
+    "stageCSelectedCount": 20,
+    "jamesSteinShrinkage": 0.677918,
+    "unClampedLogOddsDelta": -0.110014,
+    "clampedLogOddsDelta": -0.110014,
+    "clamped": false,
+    "mpRankShrinkage": 0.95531,
+    "tauHatCoach": 0.383536,
+    "awayTauHat": 0.422077,
+    "homeTauHat": 0.458541
+  },
+  "masterSituationalOverlay": {
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
+    "situational80EvaluatedCount": 72,
+    "zeroOrphanModulesCount": 155,
+    "shrunkLogOddsDelta": 0.006084743079981552,
+    "rawUnshrunkDelta": 0.011928999999999999,
+    "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
+  },
+  "corpusGrounding": {
+    "overallSupport": 0.551111,
+    "coverage": 0.8,
+    "facetsCount": 5,
+    "evidenceCount": 8,
+    "citationsSample": [
+      "lit.situation:e3b0c44298fc#0",
+      "lit.corpus_chunk:e3b0c44298fc#0",
+      "lit.corpus_statement:8a7b6c5d4e3fp48",
+      "lit.corpus_chunk:a1b2c3d4e5f6#1",
+      "lit.situation:a1b2c3d4e5f6#1"
+    ]
+  },
+  "tacticalPrior": {
+    "logOddsPrior": 0.007614,
+    "rawLogOdds": 0.34,
+    "support": 0.8,
+    "boundedByPriorBound": true,
+    "priorBoundLimit": 0.025
+  },
+  "chartingHooks": {
+    "statrankings": {
+      "proeSeason": -0.0418,
+      "proeL3": -0.046,
+      "neutralPaceSecPerPlay": 27.83,
+      "firstHalfPassPct": 0.508,
+      "passRateTrailing8Plus": 0.72,
+      "passRateLeading8Plus": 0.44,
+      "matchupRanks": {
+        "scoring": 19,
+        "epa": 15,
+        "pressure": 1,
+        "redzone": 14,
+        "tackling": 12,
+        "kicking": 10,
+        "qb": 10,
+        "rb": 15,
+        "wr": 11,
+        "te": 13
+      },
+      "wrYprrVsMan": 2.15,
+      "wrYprrVsZone": 1.85,
+      "primaryCbFpRtAllowed": 0.28,
+      "seasonFpVsXfp": 1.04
+    },
+    "samHoppen": {
+      "epaPerPlayYtd": 0.024159999999999994,
+      "epaPerPlayL4": 0.025367999999999995,
+      "successRateYtd": 0.44458000000000003,
+      "successRateL4": 0.45458,
+      "epaPerDrive": 1.6958000000000002,
+      "earlyDownEpa": 0.003050000000000004,
+      "explosivePassPct": 0.13086,
+      "explosiveRushPct": 0.11,
+      "cpoe": -1.16,
+      "pressurePct": 0.3872,
+      "personnel11Pct": 0.64,
+      "multiTePct": 0.28,
+      "motionAtSnapPct": 0.36,
+      "zoneRushPct": 0.58,
+      "clockDrainPct": 0.42,
+      "manCoveragePct": 0.3496,
+      "zoneCoveragePct": 0.6504,
+      "lightBoxPct": 0.52,
+      "blitzPct": 0.2622,
+      "stuntPct": 0.18
+    },
+    "fantasyPtsData": {
+      "sepScore": 82.8,
+      "oneReadPct": 64.1
+    },
+    "pattonAnalytics": {
+      "pressureOverExpectation": 1,
+      "pressureToSackSurvivalRate": 0.81
+    },
+    "koalatyStats": {
+      "xfpPerG": 15.2,
+      "fppgMinusXfppg": 0.8
+    },
+    "wideLeft": {
+      "cover1RateByDefense": 0.27968000000000004
+    }
+  },
+  "cadenceWindows": {
+    "noonMasterLock": {
+      "version": "v3.0",
+      "dow": "Fri",
+      "ctTime": "12:00",
+      "phase": "NOON_CONTENT_READY_MASTER_LOCK"
+    },
+    "tMinus90Adjustment": {
+      "version": "v4.0",
+      "ctTime": "10:30",
+      "adjustmentUtc": "2026-11-29T16:30:00.000Z"
+    }
+  },
+  "generatedUtc": "2026-11-29T04:30:04.909Z",
+  "merkleHash": "e70ee73f523e0ee3d8844f572c428306f740a679ebe21d7cc109b63b87a7a5e6"
+}

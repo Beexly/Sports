@@ -15,6 +15,12 @@
  */
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { canonicalSampleOrder } from "@/lib/calibration/canonical-sample-order";
@@ -273,6 +279,10 @@ async function loadSettledCalibrationSamples(): Promise<{
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("calibration-metrics");
+  }
 
   try {
     // Enrich settled sample with retrospective independent trueProb before metrics.

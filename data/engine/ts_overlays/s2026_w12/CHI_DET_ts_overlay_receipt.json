@@ -6,9 +6,9 @@
   "matchup": "CHI@DET",
   "espnEventId": "401873081",
   "kickoffUtc": "2026-11-26T18:00Z",
-  "venue": "Stadium",
+  "venue": "Ford Field",
   "indoor": true,
-  "gameSlot": "SUN_EARLY",
+  "gameSlot": "TNF",
   "confirmedQb1": {
     "away": {
       "team": "CHI",
@@ -25,27 +25,33 @@
       65536,
       1073741825,
       4194304,
-      0,
-      1,
+      16,
+      65537,
       262144,
       65536,
       276824064
     ],
     "stageCSelectedCount": 20,
-    "jamesSteinShrinkage": 0,
-    "clampedLogOddsDelta": 0.0036,
+    "jamesSteinShrinkage": 0.594334,
+    "unClampedLogOddsDelta": -0.122418,
+    "clampedLogOddsDelta": -0.122418,
     "clamped": false,
-    "mpRankShrinkage": 0.95531
+    "mpRankShrinkage": 0.95531,
+    "tauHatCoach": 0.429917,
+    "awayTauHat": 0.452962,
+    "homeTauHat": 0.443045
   },
   "masterSituationalOverlay": {
     "streamsExecutedCount": 18,
     "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 154,
+    "zeroOrphanModulesCount": 155,
+    "shrunkLogOddsDelta": 0.015522777064204058,
+    "rawUnshrunkDelta": 0.019016,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
-    "overallSupport": 0.561015,
+    "overallSupport": 0.546949,
     "coverage": 0.8,
     "facetsCount": 5,
     "evidenceCount": 8,
@@ -58,28 +64,28 @@
     ]
   },
   "tacticalPrior": {
-    "logOddsPrior": 0.006468,
+    "logOddsPrior": 0.007614,
     "rawLogOdds": 0.34,
-    "support": 0.4,
+    "support": 0.8,
     "boundedByPriorBound": true,
     "priorBoundLimit": 0.025
   },
   "chartingHooks": {
     "statrankings": {
-      "proeSeason": 0.025,
-      "proeL3": 0.0275,
-      "neutralPaceSecPerPlay": 26.9,
-      "firstHalfPassPct": 0.575,
+      "proeSeason": -0.0185,
+      "proeL3": -0.0204,
+      "neutralPaceSecPerPlay": 26.6,
+      "firstHalfPassPct": 0.532,
       "passRateTrailing8Plus": 0.72,
       "passRateLeading8Plus": 0.44,
       "matchupRanks": {
-        "scoring": 10,
-        "epa": 15,
-        "pressure": 3,
+        "scoring": 8,
+        "epa": 18,
+        "pressure": 1,
         "redzone": 14,
         "tackling": 12,
         "kicking": 10,
-        "qb": 5,
+        "qb": 1,
         "rb": 15,
         "wr": 11,
         "te": 13
@@ -90,33 +96,33 @@
       "seasonFpVsXfp": 1.04
     },
     "samHoppen": {
-      "epaPerPlayYtd": 0.17,
-      "epaPerPlayL4": 0.17850000000000002,
-      "successRateYtd": 0.49,
-      "successRateL4": 0.5,
-      "epaPerDrive": 2.15,
-      "earlyDownEpa": 0.16,
-      "explosivePassPct": 0.141,
-      "explosiveRushPct": 0.121,
-      "cpoe": 2.25,
-      "pressurePct": 0.36,
+      "epaPerPlayYtd": 0.14207999999999998,
+      "epaPerPlayL4": 0.14918399999999998,
+      "successRateYtd": 0.49778,
+      "successRateL4": 0.50778,
+      "epaPerDrive": 2.2278000000000002,
+      "earlyDownEpa": 0.10385,
+      "explosivePassPct": 0.1495,
+      "explosiveRushPct": 0.11,
+      "cpoe": 2.83,
+      "pressurePct": 0.3822,
       "personnel11Pct": 0.64,
       "multiTePct": 0.28,
       "motionAtSnapPct": 0.36,
       "zoneRushPct": 0.58,
       "clockDrainPct": 0.42,
-      "manCoveragePct": 0.27,
-      "zoneCoveragePct": 0.73,
+      "manCoveragePct": 0.3569,
+      "zoneCoveragePct": 0.6431,
       "lightBoxPct": 0.52,
-      "blitzPct": 0.27,
+      "blitzPct": 0.2714,
       "stuntPct": 0.18
     },
     "fantasyPtsData": {
-      "sepScore": 86.9,
-      "oneReadPct": 60.8
+      "sepScore": 90.3,
+      "oneReadPct": 62.9
     },
     "pattonAnalytics": {
-      "pressureOverExpectation": 2,
+      "pressureOverExpectation": -5.8,
       "pressureToSackSurvivalRate": 0.81
     },
     "koalatyStats": {
@@ -124,22 +130,22 @@
       "fppgMinusXfppg": 0.8
     },
     "wideLeft": {
-      "cover1RateByDefense": 0.21600000000000003
+      "cover1RateByDefense": 0.28552
     }
   },
   "cadenceWindows": {
     "noonMasterLock": {
-      "version": "v3.0",
-      "dow": "Fri",
+      "version": "v2.0",
+      "dow": "Wed",
       "ctTime": "12:00",
       "phase": "NOON_CONTENT_READY_MASTER_LOCK"
     },
     "tMinus90Adjustment": {
-      "version": "v4.0",
-      "ctTime": "10:30",
+      "version": "v2.5",
+      "ctTime": "17:45",
       "adjustmentUtc": "2026-11-26T16:30:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-26T14:31:29.363Z",
-  "merkleHash": "e3c22f8f8dc5275e54e15c3e3fdd2b4431fc9a0178a4998a6234a471c162d7fe"
+  "generatedUtc": "2026-11-29T04:29:56.270Z",
+  "merkleHash": "5f7d9d60b6bd9529a0d2e056e973e152fe14f42b51056583eac51b0380c5b370"
 }

@@ -3,19 +3,19 @@
   "season": 2026,
   "week": 12,
   "cadence_lead_minutes": 85,
-  "generated_utc": "2026-11-28T00:30:34Z",
-  "windows_count": 8,
+  "generated_utc": "2026-11-28T21:01:10Z",
+  "windows_count": 9,
   "windows": [
     {
       "window_id": "W12_THANKSGIVING_EARLY",
       "slate_label": "Thanksgiving Early",
-      "kickoff_utc": "2026-11-26T17:30:00Z",
-      "kickoff_ct": "2026-11-26 11:30 CT",
+      "kickoff_utc": "2026-11-26T18:00:00Z",
+      "kickoff_ct": "2026-11-26 12:00 CT",
       "cadence_t_minus_min": 85,
-      "cadence_trigger_utc": "2026-11-26T16:05:00Z",
-      "cadence_trigger_ct": "2026-11-26 10:05 CT",
-      "post_window_trigger_utc": "2026-11-26T21:30:00Z",
-      "post_window_trigger_ct": "2026-11-26 15:30 CT",
+      "cadence_trigger_utc": "2026-11-26T16:35:00Z",
+      "cadence_trigger_ct": "2026-11-26 10:35 CT",
+      "post_window_trigger_utc": "2026-11-26T22:00:00Z",
+      "post_window_trigger_ct": "2026-11-26 16:00 CT",
       "matchups": [
         {
           "away": "CHI",
@@ -162,20 +162,43 @@
       ]
     },
     {
-      "window_id": "W12_SUNDAY_LATE",
-      "slate_label": "Sunday Afternoon (15:05/15:25 CT)",
+      "window_id": "W12_SUNDAY_LATE_A",
+      "slate_label": "Sunday Late A (15:05 CT)",
       "kickoff_utc": "2026-11-29T21:05:00Z",
       "kickoff_ct": "2026-11-29 15:05 CT",
-      "cadence_t_minus_min": 85,
-      "cadence_trigger_utc": "2026-11-29T19:40:00Z",
-      "cadence_trigger_ct": "2026-11-29 13:40 CT",
+      "cadence_t_minus_min": 87,
+      "cadence_trigger_utc": "2026-11-29T19:38:00Z",
+      "cadence_trigger_ct": "2026-11-29 13:38 CT",
       "post_window_trigger_utc": "2026-11-30T01:05:00Z",
       "post_window_trigger_ct": "2026-11-29 19:05 CT",
       "matchups": [
         {
           "away": "NE",
           "home": "LAC"
-        },
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window sun_late"
+      ]
+    },
+    {
+      "window_id": "W12_SUNDAY_LATE_B",
+      "slate_label": "Sunday Late B (15:25 CT)",
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "kickoff_ct": "2026-11-29 15:25 CT",
+      "cadence_t_minus_min": 87,
+      "cadence_trigger_utc": "2026-11-29T19:58:00Z",
+      "cadence_trigger_ct": "2026-11-29 13:58 CT",
+      "post_window_trigger_utc": "2026-11-30T01:25:00Z",
+      "post_window_trigger_ct": "2026-11-29 19:25 CT",
+      "matchups": [
         {
           "away": "WAS",
           "home": "ARI"

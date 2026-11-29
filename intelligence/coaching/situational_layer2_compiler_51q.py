@@ -46,9 +46,20 @@ def build_dynamic_matchup_situational_context(
     for all other matchups, populates every field dynamically from verified 2026
     athletes and 32-team PBP/FTN + X/IG 360 charting.
     """
-    aw = "LAR" if away_tm.strip().upper() == "LA" else away_tm.strip().upper()
-    hm = "LAR" if home_tm.strip().upper() == "LA" else home_tm.strip().upper()
+    def _norm_tm(t: str) -> str:
+        u = t.strip().upper()
+        if u == "LA":
+            return "LAR"
+        if u == "WSH":
+            return "WAS"
+        if u == "JAC":
+            return "JAX"
+        return u
+
+    aw = _norm_tm(away_tm)
+    hm = _norm_tm(home_tm)
     env = dict(env_cfg or {})
+    pure_coach_first = bool(env.get("pure_coach_first") or env.get("pure_coach_first_mode", False))
     athletes = dict(verified_board_athletes or {})
     pbp_map = dict(team_pbp_stats or {})
 
@@ -59,7 +70,7 @@ def build_dynamic_matchup_situational_context(
         verified_board_athletes=athletes,
     )
 
-    if (aw, hm) == ("JAX", "BAL"):
+    if (aw, hm) == ("JAX", "BAL") and week == 9:
         ctx = build_jax_at_bal_week9_forensic_context()
         ctx["game_id"] = f"2026_{week:02d}_{aw}_{hm}"
         ctx["away_team"] = aw
@@ -81,7 +92,7 @@ def build_dynamic_matchup_situational_context(
     idp_lbs: List[str] = []
 
     for nm, inf in athletes.items():
-        tm = str(inf.get("team") or "").upper()
+        tm = _norm_tm(str(inf.get("team") or ""))
         pos = str(inf.get("position") or "").upper()
         if tm == aw:
             if pos == "WR":
@@ -108,7 +119,7 @@ def build_dynamic_matchup_situational_context(
         wr1_name, wr1_inf = aw_wrs[0]
         wr1_pbp = wr1_inf.get("pbp_2026") or {}
         wr1_inj = wr1_inf.get("injury_status") or {}
-        wr1_lines = wr1_inf.get("core_lines") or {}
+        wr1_lines = {} if pure_coach_first else (wr1_inf.get("core_lines") or {})
         rec_line = float(wr1_lines.get("Total Receiving Yards (incl. overtime)") or max(28.5, float(wr1_pbp.get("rec_yds_per_pg") or 54.5)))
         healthy_prior = max(rec_line, float(wr1_pbp.get("rec_yds_per_pg") or 58.0))
         rep_status = str(wr1_inj.get("report_status") or "").upper()
@@ -229,16 +240,74 @@ def build_dynamic_matchup_situational_context(
         "target_positive_epa_share": round(min(0.68, float(aw_sh["ytd_success_rate"]) + 0.11), 4),
     }
 
+    hm_two_high = round(
+        float(hm_360["wide_left_coverage"]["cover_2_two_high_rate"])
+        + float(hm_360["wide_left_coverage"]["quarters_palms_rate"]),
+        4,
+    )
+    aw_two_high = round(
+        float(aw_360["wide_left_coverage"]["cover_2_two_high_rate"])
+        + float(aw_360["wide_left_coverage"]["quarters_palms_rate"]),
+        4,
+    )
+    hm_pbp_enriched = {
+        **hm_pbp,
+        "man_rate": float(hm_pbp.get("man_rate", hm_pbp.get("dc_man_rate", float(hm_sh["man_pct"]) / 100.0))),
+        "two_high_rate": float(hm_pbp.get("two_high_rate", hm_two_high)),
+    }
+    aw_pbp_enriched = {
+        **aw_pbp,
+        "man_rate": float(aw_pbp.get("man_rate", aw_pbp.get("dc_man_rate", float(aw_sh["man_pct"]) / 100.0))),
+        "two_high_rate": float(aw_pbp.get("two_high_rate", aw_two_high)),
+    }
+    hm_off_epa_val = float(hm_pbp.get("off_epa", hm_sh["ytd_epa_per_play"]))
+    aw_off_epa_val = float(aw_pbp.get("off_epa", aw_sh["ytd_epa_per_play"]))
+    hm_def_epa_val = float(hm_pbp.get("def_epa", -0.01))
+    aw_def_epa_val = float(aw_pbp.get("def_epa", 0.01))
+    coach_margin_est = (hm_off_epa_val - aw_off_epa_val - 0.5 * (hm_def_epa_val - aw_def_epa_val)) * 24.0
+    trailing_1h = (
+        (3.0 if coach_margin_est > 0.5 else 0.0)
+        if pure_coach_first
+        else (3.0 if float(env.get("posted_home_spread", 0.0)) < 0 else 0.0)
+    )
+    lead_2h_margin = (
+        round(max(1.5, abs(coach_margin_est)), 2)
+        if pure_coach_first
+        else abs(float(env.get("posted_home_spread", -3.0)))
+    )
+
     return {
         "game_id": f"2026_{week:02d}_{aw}_{hm}",
         "away_team": aw,
         "home_team": hm,
+        "pure_coach_first": pure_coach_first,
+        "home_pbp": hm_pbp_enriched,
+        "away_pbp": aw_pbp_enriched,
+        "env": env,
+        "home_off_epa": hm_off_epa_val,
+        "away_off_epa": aw_off_epa_val,
+        "home_def_epa": hm_def_epa_val,
+        "away_def_epa": aw_def_epa_val,
+        "away_qb_tier": str(away_qb_tier or env.get("away_qb_tier") or "QB1").upper(),
+        "home_qb_tier": str(home_qb_tier or env.get("home_qb_tier") or "QB1").upper(),
+        "wind_mph": float(env.get("wind_mph", 0.0 if env.get("is_indoor") else 6.0)),
+        "temp_f": float(env.get("temp_f", 70.0 if env.get("is_indoor") else 58.0)),
+        "precip_prob": float(env.get("precip_prob", 0.0)),
+        "is_indoor": bool(env.get("is_indoor", False)),
+        "rest_differential_days": float(env.get("rest_differential_days", env.get("rest_differential", 0.0))),
+        "time_zone_shift_hours": float(env.get("time_zone_shift_hours", 0.0)),
+        "home_ol_starters_out": float(env.get("home_ol_starters_out", 0.0)),
+        "away_ol_starters_out": float(env.get("away_ol_starters_out", 0.0)),
         "qb_context": {
             "qb_name": active_qb_name,
             "qb_tier": active_qb_tier,
+            "home_qb_name": home_qb1,
+            "away_qb_name": away_qb1,
+            "home_qb_tier": str(home_qb_tier or "QB1").upper(),
+            "away_qb_tier": str(away_qb_tier or "QB1").upper(),
             "in_ankle_brace": False,
             "first_half_ypa": round(6.8 + 3.2 * float(aw_sh["ytd_epa_per_play"]), 2) if active_qb_tier == "QB1" else 4.9,
-            "trailing_margin_1h": 3.0 if float(env.get("posted_home_spread", 0.0)) < 0 else 0.0,
+            "trailing_margin_1h": trailing_1h,
             "baseline_2h_pass_rate_trailing": round(float(hm_sr["pass_rate_trailing_8plus_pct"]) / 100.0, 4),
         },
         "wr1_injury_context": {
@@ -256,7 +325,7 @@ def build_dynamic_matchup_situational_context(
             "rookie_ryoe_per_att": round(0.45 + 0.04 * float(aw_sh["ytd_explosive_rush_pct"]), 3),
             "opp_light_box_rate": round(float(hm_sh["light_box_pct"]) / 100.0, 4),
             "lead_rb_entered_questionable": False,
-            "second_half_lead_margin": abs(float(env.get("posted_home_spread", -3.0))),
+            "second_half_lead_margin": lead_2h_margin,
         },
         "beat_writer_notes": [
             f"{aw} vs {hm} Week {week} verified practice and scheme alignment ({away_qb1} vs {home_qb1})",
@@ -288,11 +357,7 @@ def build_dynamic_matchup_situational_context(
         "secondary_matchup_context": {
             "def_avg_cushion_yds": round(5.9 + 0.01 * float(hm_sh["zone_pct"]), 2),
             "off_wr_avg_separation_yds": round(2.9 + float(aw_360["fantasy_pts_data"]["ass_avg_separation_score"]), 2),
-            "def_two_high_shell_rate": round(
-                float(hm_360["wide_left_coverage"]["cover_2_two_high_rate"])
-                + float(hm_360["wide_left_coverage"]["quarters_palms_rate"]),
-                4,
-            ),
+            "def_two_high_shell_rate": hm_two_high,
             "def_coverage_execution_index": round(float(hm_pbp.get("def_epa", -0.01)) * 0.5, 4),
         },
         "pocket_vorticity_context": {

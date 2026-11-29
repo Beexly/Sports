@@ -5879,7 +5879,7 @@
       },
       "enterprise_ecosystem_and_cloud_router": {
         "verified": true,
-        "audited_at_utc": "2026-11-27T19:02:03.074576+00:00",
+        "audited_at_utc": "2026-11-29T05:54:47.959174+00:00",
         "nvidia_inception_and_developer_program": {
           "status": "ACTIVE_AND_WIRED",
           "nim_api_endpoint": "https://integrate.api.nvidia.com/v1",
@@ -5893,12 +5893,12 @@
           "nim_live_catalog_count": 30,
           "nim_live_catalog_verified_utc": "2026-11-26T23:24:30Z",
           "rapids_cudf_cuml_cugraph_fallback": "vectorized_numpy_scipy_active",
-          "tao_and_tensorrt_pipeline_wired": true,
+          "tao_and_tensorrt_pipeline_wired": false,
           "nvidia_skills_verified": {
-            "dgx_spark_skills": true,
-            "tao_setup": true,
-            "ethos_orchestrate": true,
-            "nvidia_skill_finder": true
+            "dgx_spark_skills": false,
+            "tao_setup": false,
+            "ethos_orchestrate": false,
+            "nvidia_skill_finder": false
           }
         },
         "sentry_observability_grant": {
@@ -5913,7 +5913,7 @@
         },
         "posthog_product_and_model_telemetry": {
           "status": "ACTIVE_AND_WIRED",
-          "web_integration_files_count": 9,
+          "web_integration_files_count": 8,
           "tracked_surfaces": [
             "pick_conjunction_gate_funnel",
             "dfs_portfolio_generation",
@@ -6018,6 +6018,17 @@
       "pit_blos_rate": 0.22671,
       "den_damaged_conv": 0.23913,
       "pit_damaged_conv": 0.2931,
+      "simulations_executed": 0
+    },
+    "layer_9_sovereign_v70_gh12_and_v54_gap_closure": {
+      "verified": true,
+      "layer": "layer_9_sovereign_v70_gh12_and_v54_gap_closure",
+      "gh12_repos_accounted": 12,
+      "copyleft_quarantined_repos": [
+        "XiaoYouChR/Ghost-Downloader-3",
+        "vastsa/PI-Desktop"
+      ],
+      "kernel_count": 12,
       "simulations_executed": 0
     }
   }

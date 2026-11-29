@@ -32,6 +32,29 @@ export function isNeonSleepWindow(
   );
 }
 
+/**
+ * Enforces wall-clock Neon sleep-window skips in production and when explicitly
+ * enabled in tests (`ENFORCE_NEON_SLEEP_IN_TESTS="true"`), so arbitrary-clock
+ * unit tests in Vitest never flake at 02:30-06:30 CT unless testing sleep guards.
+ */
+export function shouldEnforceNeonSleepWindow(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return (
+    env["ENFORCE_NEON_SLEEP_IN_TESTS"] === "true" ||
+    env["NODE_ENV"] === "production"
+  );
+}
+
+export function extractForceParam(request?: Request | null): string | null {
+  if (!request) return null;
+  try {
+    return new URL(request.url).searchParams.get("force");
+  } catch {
+    return null;
+  }
+}
+
 export function neonSleepSkipResponse(cronName: string) {
   return NextResponse.json(
     {

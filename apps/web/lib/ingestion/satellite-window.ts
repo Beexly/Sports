@@ -23,8 +23,8 @@
  * the satellites ONCE A DAY and leaves every other invocation primary-only.
  *
  * The daily hour is an operational choice, not a derivation, and is written
- * down as one: 10:00 UTC is simply a quiet slot in `vercel.json` (09:00
- * ingest-player-stats, 09:30 hydrate-cold-plane, 11:00 generate-drafts).
+ * down as one: 13:00 UTC (07:00 CST) is the first scheduled slot after the
+ * 02:30-06:30 America/Chicago Neon sleep window (`0,30 0-7,13-23 * * *`).
  *
  * WHY A CLOCK WINDOW RATHER THAN A COVERAGE CHECK. Running the satellites
  * whenever their newest week lags the primary's is the better-looking design
@@ -41,8 +41,8 @@
  * the route until they do.
  */
 
-/** Quiet slot in the cron schedule. Operational choice; see the note above. */
-export const SATELLITE_DAILY_HOUR_UTC = 10;
+/** First post-sleep slot (`13:00 UTC` = `07:00 CST`) in `0,30 0-7,13-23 * * *`. */
+export const SATELLITE_DAILY_HOUR_UTC = 13;
 
 export type SatelliteDecision = {
   readonly runFull: boolean;

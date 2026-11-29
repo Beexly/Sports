@@ -1,13 +1,14 @@
 {
   "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
   "season": 2026,
   "week": 12,
   "matchup": "GB@LAR",
   "espnEventId": "401873079",
   "kickoffUtc": "2026-11-26T01:00Z",
-  "venue": "Stadium",
-  "indoor": false,
-  "gameSlot": "SUN_EARLY",
+  "venue": "SoFi Stadium",
+  "indoor": true,
+  "gameSlot": "TNF",
   "confirmedQb1": {
     "away": {
       "team": "GB",
@@ -20,31 +21,37 @@
   },
   "mcpCognitiveRouter": {
     "contextMaskWords": [
-      255,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      16781567,
+      65536,
+      1073741825,
+      4194304,
+      16,
+      65537,
+      262144,
+      1073807360,
+      276824064
     ],
     "stageCSelectedCount": 20,
-    "jamesSteinShrinkage": 0,
-    "clampedLogOddsDelta": 0.0036,
+    "jamesSteinShrinkage": 0.695848,
+    "unClampedLogOddsDelta": -0.176238,
+    "clampedLogOddsDelta": -0.176238,
     "clamped": false,
-    "mpRankShrinkage": 0.97443
+    "mpRankShrinkage": 0.95531,
+    "tauHatCoach": 0.433386,
+    "awayTauHat": 0.441118,
+    "homeTauHat": 0.427732
   },
   "masterSituationalOverlay": {
-    "streamsExecutedCount": 15,
-    "streamsTotalCount": 21,
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 146,
+    "zeroOrphanModulesCount": 155,
+    "shrunkLogOddsDelta": -0.010714454165682102,
+    "rawUnshrunkDelta": -0.019787,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
-    "overallSupport": 0.563703,
+    "overallSupport": 0.549907,
     "coverage": 0.8,
     "facetsCount": 5,
     "evidenceCount": 8,
@@ -57,28 +64,28 @@
     ]
   },
   "tacticalPrior": {
-    "logOddsPrior": 0.012718,
+    "logOddsPrior": 0.014788,
     "rawLogOdds": 0.68,
-    "support": 0.6,
+    "support": 1,
     "boundedByPriorBound": true,
     "priorBoundLimit": 0.025
   },
   "chartingHooks": {
     "statrankings": {
-      "proeSeason": 0.042,
-      "proeL3": 0.0462,
-      "neutralPaceSecPerPlay": 26.8,
-      "firstHalfPassPct": 0.592,
+      "proeSeason": -0.0072,
+      "proeL3": -0.0079,
+      "neutralPaceSecPerPlay": 26.32,
+      "firstHalfPassPct": 0.543,
       "passRateTrailing8Plus": 0.72,
       "passRateLeading8Plus": 0.44,
       "matchupRanks": {
-        "scoring": 15,
-        "epa": 15,
-        "pressure": 4,
+        "scoring": 17,
+        "epa": 18,
+        "pressure": 5,
         "redzone": 14,
         "tackling": 12,
         "kicking": 10,
-        "qb": 8,
+        "qb": 11,
         "rb": 15,
         "wr": 11,
         "te": 13
@@ -89,33 +96,33 @@
       "seasonFpVsXfp": 1.04
     },
     "samHoppen": {
-      "epaPerPlayYtd": 0.108,
-      "epaPerPlayL4": 0.1134,
-      "successRateYtd": 0.464,
-      "successRateL4": 0.474,
-      "epaPerDrive": 1.8900000000000001,
-      "earlyDownEpa": 0.095,
-      "explosivePassPct": 0.136,
-      "explosiveRushPct": 0.113,
-      "cpoe": 0.3,
-      "pressurePct": 0.35,
+      "epaPerPlayYtd": 0.05776,
+      "epaPerPlayL4": 0.060648,
+      "successRateYtd": 0.4515,
+      "successRateL4": 0.46149999999999997,
+      "epaPerDrive": 1.7650000000000001,
+      "earlyDownEpa": 0.05115,
+      "explosivePassPct": 0.12842,
+      "explosiveRushPct": 0.11181,
+      "cpoe": -0.64,
+      "pressurePct": 0.3255,
       "personnel11Pct": 0.64,
       "multiTePct": 0.28,
       "motionAtSnapPct": 0.36,
       "zoneRushPct": 0.58,
       "clockDrainPct": 0.42,
-      "manCoveragePct": 0.24,
-      "zoneCoveragePct": 0.76,
+      "manCoveragePct": 0.3591,
+      "zoneCoveragePct": 0.6409,
       "lightBoxPct": 0.52,
-      "blitzPct": 0.26,
+      "blitzPct": 0.3029,
       "stuntPct": 0.18
     },
     "fantasyPtsData": {
-      "sepScore": 84.9,
-      "oneReadPct": 59.9
+      "sepScore": 81.9,
+      "oneReadPct": 62.4
     },
     "pattonAnalytics": {
-      "pressureOverExpectation": 1,
+      "pressureOverExpectation": -5.2,
       "pressureToSackSurvivalRate": 0.81
     },
     "koalatyStats": {
@@ -123,22 +130,22 @@
       "fppgMinusXfppg": 0.8
     },
     "wideLeft": {
-      "cover1RateByDefense": 0.192
+      "cover1RateByDefense": 0.28728
     }
   },
   "cadenceWindows": {
     "noonMasterLock": {
-      "version": "v3.0",
-      "dow": "Fri",
+      "version": "v2.0",
+      "dow": "Wed",
       "ctTime": "12:00",
       "phase": "NOON_CONTENT_READY_MASTER_LOCK"
     },
     "tMinus90Adjustment": {
-      "version": "v4.0",
-      "ctTime": "10:30",
+      "version": "v2.5",
+      "ctTime": "17:45",
       "adjustmentUtc": "2026-11-25T23:30:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-26T00:08:40.038Z",
-  "merkleHash": "70ef08570599b49ede48cbde2ca564792328991c170d6569696a061d6aa0af7b"
+  "generatedUtc": "2026-11-29T04:29:59.569Z",
+  "merkleHash": "c10cb474631b74c1a496f4a8a7de740219ad2e95dfab06f487644b439398fae1"
 }

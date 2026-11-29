@@ -124,6 +124,15 @@ def extract_normalized_game_state_bindings(game_ctx: Dict[str, Any]) -> Dict[str
     Extract and normalize all 35 canonical game-state parameters from `game_ctx`
     so every equation in the 12,304 catalog binds to real matchup values.
     """
+    def _num(val: Any, default: float) -> float:
+        if val is None:
+            return default
+        try:
+            f = float(val)
+            return f if math.isfinite(f) else default
+        except (TypeError, ValueError):
+            return default
+
     home_pbp = game_ctx.get("home_pbp") or {}
     away_pbp = game_ctx.get("away_pbp") or {}
     env = game_ctx.get("env") or game_ctx
@@ -132,67 +141,139 @@ def extract_normalized_game_state_bindings(game_ctx: Dict[str, Any]) -> Dict[str
     flat_def = game_ctx.get("def_epa")
     flat_press = game_ctx.get("pressure_rate")
     flat_proe = game_ctx.get("proe_pct")
-    flat_inj = float(game_ctx.get("injury_Cluster_z", 0.0) or 0.0)
+    flat_inj = _num(game_ctx.get("injury_Cluster_z"), 0.0)
 
-    home_off_epa = float(home_pbp.get("off_epa", game_ctx.get("home_off_epa", flat_off if flat_off is not None else 0.04)) or 0.04)
-    away_off_epa = float(away_pbp.get("off_epa", game_ctx.get("away_off_epa", (-float(flat_off) * 0.65) if flat_off is not None else 0.01)) or 0.01)
-    home_def_epa = float(home_pbp.get("def_epa", game_ctx.get("home_def_epa", flat_def if flat_def is not None else -0.02)) or -0.02)
-    away_def_epa = float(away_pbp.get("def_epa", game_ctx.get("away_def_epa", (-float(flat_def) * 0.65) if flat_def is not None else 0.02)) or 0.02)
+    home_off_epa = _num(
+        home_pbp.get("off_epa", game_ctx.get("home_off_epa", flat_off)),
+        0.04,
+    )
+    away_off_epa = _num(
+        away_pbp.get("off_epa", game_ctx.get("away_off_epa", (-float(flat_off) * 0.65) if flat_off is not None else None)),
+        0.01,
+    )
+    home_def_epa = _num(
+        home_pbp.get("def_epa", game_ctx.get("home_def_epa", flat_def)),
+        -0.02,
+    )
+    away_def_epa = _num(
+        away_pbp.get("def_epa", game_ctx.get("away_def_epa", (-float(flat_def) * 0.65) if flat_def is not None else None)),
+        0.02,
+    )
 
-    home_blitz = float(home_pbp.get("dc_blitz_rate", game_ctx.get("home_blitz_rate", (float(flat_press) * 0.85) if flat_press is not None else 0.28)) or 0.28)
-    away_blitz = float(away_pbp.get("dc_blitz_rate", game_ctx.get("away_blitz_rate", (float(flat_press) * 0.75) if flat_press is not None else 0.26)) or 0.26)
-    home_sack_allowed = float(home_pbp.get("sack_rate_allowed", game_ctx.get("home_sack_rate_allowed", (0.062 + 0.015 * flat_inj) if flat_inj else 0.062)) or 0.062)
-    away_sack_allowed = float(away_pbp.get("sack_rate_allowed", game_ctx.get("away_sack_rate_allowed", (0.068 - 0.012 * flat_inj) if flat_inj else 0.068)) or 0.068)
+    home_blitz = _num(
+        home_pbp.get("dc_blitz_rate", game_ctx.get("home_blitz_rate", (float(flat_press) * 0.85) if flat_press is not None else None)),
+        0.28,
+    )
+    away_blitz = _num(
+        away_pbp.get("dc_blitz_rate", game_ctx.get("away_blitz_rate", (float(flat_press) * 0.75) if flat_press is not None else None)),
+        0.26,
+    )
+    home_sack_allowed = _num(
+        home_pbp.get("sack_rate_allowed", game_ctx.get("home_sack_rate_allowed", (0.062 + 0.015 * flat_inj) if flat_inj else None)),
+        0.062,
+    )
+    away_sack_allowed = _num(
+        away_pbp.get("sack_rate_allowed", game_ctx.get("away_sack_rate_allowed", (0.068 - 0.012 * flat_inj) if flat_inj else None)),
+        0.068,
+    )
 
-    home_press = float(game_ctx.get("home_pressure_rate", flat_press if flat_press is not None else (home_blitz * 0.65 + away_sack_allowed * 1.8)) or 0.31)
-    away_press = float(game_ctx.get("away_pressure_rate", (float(flat_press) * 0.88) if flat_press is not None else (away_blitz * 0.65 + home_sack_allowed * 1.8)) or 0.29)
+    home_press = _num(
+        game_ctx.get("home_pressure_rate", flat_press),
+        home_blitz * 0.65 + away_sack_allowed * 1.8,
+    )
+    away_press = _num(
+        game_ctx.get("away_pressure_rate", (float(flat_press) * 0.88) if flat_press is not None else None),
+        away_blitz * 0.65 + home_sack_allowed * 1.8,
+    )
 
-    home_proe = float(home_pbp.get("proe", game_ctx.get("home_proe", (float(flat_proe) / 100.0) if flat_proe is not None else 0.015)) or 0.015)
-    away_proe = float(away_pbp.get("proe", game_ctx.get("away_proe", (-float(flat_proe) / 120.0) if flat_proe is not None else -0.010)) or -0.010)
+    home_proe = _num(
+        home_pbp.get("proe", game_ctx.get("home_proe", (float(flat_proe) / 100.0) if flat_proe is not None else None)),
+        0.015,
+    )
+    away_proe = _num(
+        away_pbp.get("proe", game_ctx.get("away_proe", (-float(flat_proe) / 120.0) if flat_proe is not None else None)),
+        -0.010,
+    )
 
-    home_pace = (float(home_pbp.get("neutral_pace_sec", game_ctx.get("home_neutral_pace_sec", 27.5 - 2.5 * home_off_epa)) or 27.5) - 27.5) / 4.0
-    away_pace = (float(away_pbp.get("neutral_pace_sec", game_ctx.get("away_neutral_pace_sec", 28.0 - 2.5 * away_off_epa)) or 28.0) - 27.5) / 4.0
+    home_pace = (_num(home_pbp.get("neutral_pace_sec", game_ctx.get("home_neutral_pace_sec")), 27.5 - 2.5 * home_off_epa) - 27.5) / 4.0
+    away_pace = (_num(away_pbp.get("neutral_pace_sec", game_ctx.get("away_neutral_pace_sec")), 28.0 - 2.5 * away_off_epa) - 27.5) / 4.0
 
-    home_motion = float(home_pbp.get("motion_rate", game_ctx.get("home_motion_rate", 0.56 + 0.15 * home_off_epa)) or 0.56) - 0.55
-    away_motion = float(away_pbp.get("motion_rate", game_ctx.get("away_motion_rate", 0.52 + 0.15 * away_off_epa)) or 0.52) - 0.55
+    home_motion = _num(home_pbp.get("motion_rate", game_ctx.get("home_motion_rate")), 0.56 + 0.15 * home_off_epa) - 0.55
+    away_motion = _num(away_pbp.get("motion_rate", game_ctx.get("away_motion_rate")), 0.52 + 0.15 * away_off_epa) - 0.55
 
-    home_pa = float(home_pbp.get("pa_rate", game_ctx.get("home_pa_rate", 0.26 + 0.12 * home_off_epa)) or 0.26) - 0.24
-    away_pa = float(away_pbp.get("pa_rate", game_ctx.get("away_pa_rate", 0.23 + 0.12 * away_off_epa)) or 0.23) - 0.24
+    home_pa = _num(home_pbp.get("pa_rate", game_ctx.get("home_pa_rate")), 0.26 + 0.12 * home_off_epa) - 0.24
+    away_pa = _num(away_pbp.get("pa_rate", game_ctx.get("away_pa_rate")), 0.23 + 0.12 * away_off_epa) - 0.24
 
-    home_man = float(home_pbp.get("man_rate", game_ctx.get("home_man_coverage_rate", 0.32 - 0.12 * home_def_epa)) or 0.32) - 0.30
-    away_man = float(away_pbp.get("man_rate", game_ctx.get("away_man_coverage_rate", 0.29 - 0.12 * away_def_epa)) or 0.29) - 0.30
+    home_man = _num(
+        home_pbp.get("man_rate", home_pbp.get("dc_man_rate", game_ctx.get("home_man_coverage_rate"))),
+        0.32 - 0.12 * home_def_epa,
+    ) - 0.30
+    away_man = _num(
+        away_pbp.get("man_rate", away_pbp.get("dc_man_rate", game_ctx.get("away_man_coverage_rate"))),
+        0.29 - 0.12 * away_def_epa,
+    ) - 0.30
 
-    home_two_high = float(home_pbp.get("two_high_rate", game_ctx.get("home_two_high_rate", 0.48 + 0.10 * home_def_epa)) or 0.48) - 0.46
-    away_two_high = float(away_pbp.get("two_high_rate", game_ctx.get("away_two_high_rate", 0.45 + 0.10 * away_def_epa)) or 0.45) - 0.46
+    home_two_high = _num(home_pbp.get("two_high_rate", game_ctx.get("home_two_high_rate")), 0.48 + 0.10 * home_def_epa) - 0.46
+    away_two_high = _num(away_pbp.get("two_high_rate", game_ctx.get("away_two_high_rate")), 0.45 + 0.10 * away_def_epa) - 0.46
 
-    raw_wind = env.get("wind_mph", game_ctx.get("wind_mph", 6.0))
-    wind_mph = ((float(raw_wind) if raw_wind is not None else 6.0) - 8.0) / 15.0
-    raw_temp = env.get("temp_f", game_ctx.get("temp_f", 65.0))
-    temp_f = ((float(raw_temp) if raw_temp is not None else 65.0) - 60.0) / 30.0
-    precip_prob = float(env.get("precip_prob", game_ctx.get("precip_prob", 0.0)) or 0.0)
+    raw_wind_val = _num(env.get("wind_mph", game_ctx.get("wind_mph")), 6.0)
+    wind_mph = (raw_wind_val - 8.0) / 15.0
+    raw_temp_val = _num(env.get("temp_f", game_ctx.get("temp_f")), 65.0)
+    temp_f = (raw_temp_val - 60.0) / 30.0
+    precip_prob = _num(env.get("precip_prob", game_ctx.get("precip_prob")), 0.0)
     precip = 1.0 if (bool(env.get("precipitation", game_ctx.get("precipitation", False))) or precip_prob >= 0.25) else precip_prob
     is_indoor = 1.0 if bool(env.get("is_indoor", game_ctx.get("is_indoor", False))) else 0.0
-    altitude = float(env.get("altitude_ft", game_ctx.get("altitude_ft", 400.0 + 25.0 * float(raw_temp or 65.0))) or 400.0) / 5280.0
+    altitude = _num(env.get("altitude_ft", game_ctx.get("altitude_ft")), 400.0 + 25.0 * raw_temp_val) / 5280.0
 
-    raw_rest = env.get("rest_differential", game_ctx.get("rest_differential_days", game_ctx.get("rest_diff", 0.0)))
-    rest_diff = max(-0.5, min(0.5, float(raw_rest or 0.0) / 14.0))
-    short_week = float(env.get("short_week", game_ctx.get("short_week", 1.0 if rest_diff < -0.1 else 0.0)) or 0.0)
-    tz_shift = max(-0.5, min(0.5, float(env.get("time_zone_shift_hours", game_ctx.get("time_zone_shift_hours", rest_diff * 0.5)) or 0.0) / 6.0))
+    raw_rest = env.get("rest_differential_days", env.get("rest_differential", game_ctx.get("rest_differential_days", game_ctx.get("rest_diff", 0.0))))
+    rest_diff = max(-0.5, min(0.5, _num(raw_rest, 0.0) / 14.0))
+    short_week = _num(env.get("short_week", game_ctx.get("short_week")), 1.0 if rest_diff < -0.1 else 0.0)
+    tz_shift = max(
+        -0.5,
+        min(0.5, _num(env.get("time_zone_shift_hours", game_ctx.get("time_zone_shift_hours")), rest_diff * 0.5) / 6.0),
+    )
 
-    home_ol_out = float(game_ctx.get("home_ol_starters_out", max(0.0, flat_inj)) or 0) * 0.25
-    away_ol_out = float(game_ctx.get("away_ol_starters_out", max(0.0, -flat_inj)) or 0) * 0.25
+    home_ol_out = _num(game_ctx.get("home_ol_starters_out"), max(0.0, flat_inj)) * 0.25
+    away_ol_out = _num(game_ctx.get("away_ol_starters_out"), max(0.0, -flat_inj)) * 0.25
 
     qb_ctx = game_ctx.get("qb_context") or {}
-    qb_tier_str = str(qb_ctx.get("qb_tier") or game_ctx.get("home_qb_tier") or "STARTER").upper()
-    home_qb_delta = (-0.35 if "QB3" in qb_tier_str else (-0.18 if "QB2" in qb_tier_str else 0.08)) + 0.15 * home_off_epa
-    away_qb_str = str(game_ctx.get("away_qb_tier") or "STARTER").upper()
-    away_qb_delta = (-0.35 if "QB3" in away_qb_str else (-0.18 if "QB2" in away_qb_str else 0.08)) + 0.15 * away_off_epa
+    home_qb_str = str(
+        game_ctx.get("home_qb_tier")
+        or qb_ctx.get("home_qb_tier")
+        or (qb_ctx.get("qb_tier") if not game_ctx.get("away_qb_tier") else "STARTER")
+        or "STARTER"
+    ).upper()
+    away_qb_str = str(
+        game_ctx.get("away_qb_tier")
+        or qb_ctx.get("away_qb_tier")
+        or "STARTER"
+    ).upper()
+    home_qb_delta = (
+        -0.35 if ("QB3" in home_qb_str or "EMERGENCY" in home_qb_str)
+        else (-0.18 if ("QB2" in home_qb_str or "BACKUP" in home_qb_str) else 0.08)
+    ) + 0.15 * home_off_epa
+    away_qb_delta = (
+        -0.35 if ("QB3" in away_qb_str or "EMERGENCY" in away_qb_str)
+        else (-0.18 if ("QB2" in away_qb_str or "BACKUP" in away_qb_str) else 0.08)
+    ) + 0.15 * away_off_epa
 
-    raw_spread = env.get("spread", game_ctx.get("spread_home", game_ctx.get("posted_home_spread", -2.5)))
-    spread_home = (float(raw_spread) if raw_spread is not None else -2.5) / 14.0
-    raw_total = env.get("total", game_ctx.get("total_line", game_ctx.get("posted_total", 45.5)))
-    total_line = ((float(raw_total) if raw_total is not None else 45.5) - 45.0) / 14.0
-    market_prob = float(game_ctx.get("market_anchor_prob", 0.50 - 0.18 * spread_home) or 0.52) - 0.50
+    pure_coach_first = bool(
+        game_ctx.get("pure_coach_first")
+        or game_ctx.get("pure_coach_first_mode")
+        or env.get("pure_coach_first")
+        or env.get("pure_coach_first_mode")
+    )
+    if pure_coach_first:
+        spread_home = 0.0
+        coach_tempo_scoring_z = 0.85 * (home_off_epa + away_off_epa - 0.5 * (home_def_epa + away_def_epa)) - 0.15 * (home_pace + away_pace)
+        total_line = max(-1.0, min(1.0, coach_tempo_scoring_z))
+        market_prob = 0.0
+    else:
+        raw_spread = env.get("spread", game_ctx.get("spread_home", game_ctx.get("posted_home_spread", -2.5)))
+        spread_home = _num(raw_spread, -2.5) / 14.0
+        raw_total = env.get("total", game_ctx.get("total_line", game_ctx.get("posted_total", 45.5)))
+        total_line = (_num(raw_total, 45.5) - 45.0) / 14.0
+        market_prob = _num(game_ctx.get("market_anchor_prob"), 0.50 - 0.18 * spread_home) - 0.50
 
     return {
         "home_off_epa": home_off_epa,
@@ -485,6 +566,9 @@ def evaluate_12304_equations_cognitive_router(game_ctx: Dict[str, Any]) -> Dict[
         bindings["home_off_epa"] - bindings["away_off_epa"]
         - (bindings["home_def_epa"] - bindings["away_def_epa"])
         + 0.35 * (bindings["home_qb_tier_delta"] - bindings["away_qb_tier_delta"])
+        - 0.14 * (bindings["home_ol_starters_out"] - bindings["away_ol_starters_out"])
+        + 0.10 * bindings["rest_differential_days"]
+        - 0.05 * bindings["time_zone_shift_hours"]
         - 0.35 * bindings["spread_home"]
         - 0.08 * bindings["wind_mph"]
     )

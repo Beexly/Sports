@@ -296,16 +296,32 @@ def execute_single_layer(
         signals.update({"playoff_leverage_index": lev_idx, "contract_milestone_incentive_delta": round(0.012 + base_val * 0.2, 6), "layer_domain_signal": lev_idx})
     elif l_num == 6:
         wind_val = float(game_ctx.get("wind_mph", 8.0)) + base_val
+        temp_val = float(game_ctx.get("temp_f", 62.0))
+        precip_val = float(game_ctx.get("precipitation_flag", 0.0))
         signals.update({
             "stadium": venue_ent["canonical_name"],
             "roof_type": venue_ent["position"],
+            "temp_f": temp_val,
             "wind_mph": wind_val,
-            "weather_pass_penalty": round(-0.015 * max(0.0, wind_val - 12.0) + eq_delta * 0.15 + base_val * 0.05, 6),
+            "precipitation_flag": precip_val,
+            "weather_pass_penalty": round(-0.015 * max(0.0, wind_val - 12.0) - 0.018 * precip_val + eq_delta * 0.15 + base_val * 0.05, 6),
         })
     elif l_num == 7:
-        ref = resolver.resolve_entity(game_ctx.get("referee_id", "OFF-REF-01"), entity_type="official", as_of_date=as_of_date)
-        resolved_ids.append(ref["canonical_id"])
-        signals.update({"referee_crew": ref["canonical_name"], "holding_call_rate_z": round(0.15 + eq_delta * 0.2 + base_val, 6)})
+        ref_status = str(game_ctx.get("referee_assignment_status") or "")
+        if ref_status == "HONEST_EMPTY_UNPOSTED_PREGAME" and not game_ctx.get("referee_id"):
+            signals.update({
+                "referee_crew": "UNPOSTED_PREGAME_LEAGUE_NEUTRAL",
+                "referee_assignment_status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+                "holding_call_rate_z": round(eq_delta * 0.2 + base_val, 6),
+            })
+        else:
+            ref = resolver.resolve_entity(game_ctx.get("referee_id", "OFF-REF-01"), entity_type="official", as_of_date=as_of_date)
+            resolved_ids.append(ref["canonical_id"])
+            signals.update({
+                "referee_crew": ref["canonical_name"],
+                "referee_assignment_status": ref_status or "POSTED_OR_DEFAULT_FIXTURE",
+                "holding_call_rate_z": round(0.15 + eq_delta * 0.2 + base_val, 6),
+            })
     elif l_num == 8:
         rest_d = eq_inputs["rest_differential_days"]
         tz_d = eq_inputs["timezone_delta_hours"]

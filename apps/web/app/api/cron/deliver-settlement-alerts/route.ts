@@ -25,6 +25,12 @@
 
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { db } from "@sports/db";
 import {
   drainSettlementOutbox,
@@ -39,6 +45,10 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("deliver-settlement-alerts");
+  }
 
   const startedAt = Date.now();
   const summary = await drainSettlementOutbox(db);

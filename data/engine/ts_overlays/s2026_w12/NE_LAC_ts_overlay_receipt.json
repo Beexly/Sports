@@ -1,0 +1,151 @@
+{
+  "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
+  "season": 2026,
+  "week": 12,
+  "matchup": "NE@LAC",
+  "espnEventId": "401873093",
+  "kickoffUtc": "2026-11-29T21:05Z",
+  "venue": "SoFi Stadium",
+  "indoor": true,
+  "gameSlot": "SUN_LATE",
+  "confirmedQb1": {
+    "away": {
+      "team": "NE",
+      "qb": "Tommy DeVito"
+    },
+    "home": {
+      "team": "LAC",
+      "qb": "DJ Uiagalelei"
+    }
+  },
+  "mcpCognitiveRouter": {
+    "contextMaskWords": [
+      16781567,
+      65536,
+      1073741825,
+      4194304,
+      16,
+      65537,
+      262144,
+      1073807360,
+      276824064
+    ],
+    "stageCSelectedCount": 20,
+    "jamesSteinShrinkage": 0.784586,
+    "unClampedLogOddsDelta": -0.17039,
+    "clampedLogOddsDelta": -0.17039,
+    "clamped": false,
+    "mpRankShrinkage": 0.95531,
+    "tauHatCoach": 0.441458,
+    "awayTauHat": 0.456889,
+    "homeTauHat": 0.435431
+  },
+  "masterSituationalOverlay": {
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
+    "situational80EvaluatedCount": 72,
+    "zeroOrphanModulesCount": 155,
+    "shrunkLogOddsDelta": -0.03512215489266805,
+    "rawUnshrunkDelta": -0.064462,
+    "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
+  },
+  "corpusGrounding": {
+    "overallSupport": 0.553747,
+    "coverage": 0.8,
+    "facetsCount": 5,
+    "evidenceCount": 8,
+    "citationsSample": [
+      "lit.situation:e3b0c44298fc#0",
+      "lit.corpus_chunk:e3b0c44298fc#0",
+      "lit.corpus_statement:8a7b6c5d4e3fp48",
+      "lit.corpus_chunk:a1b2c3d4e5f6#1",
+      "lit.situation:a1b2c3d4e5f6#1"
+    ]
+  },
+  "tacticalPrior": {
+    "logOddsPrior": 0.006468,
+    "rawLogOdds": 0.34,
+    "support": 0.4,
+    "boundedByPriorBound": true,
+    "priorBoundLimit": 0.025
+  },
+  "chartingHooks": {
+    "statrankings": {
+      "proeSeason": -0.1517,
+      "proeL3": -0.1669,
+      "neutralPaceSecPerPlay": 27.6,
+      "firstHalfPassPct": 0.398,
+      "passRateTrailing8Plus": 0.72,
+      "passRateLeading8Plus": 0.44,
+      "matchupRanks": {
+        "scoring": 32,
+        "epa": 18,
+        "pressure": 3,
+        "redzone": 14,
+        "tackling": 12,
+        "kicking": 10,
+        "qb": 29,
+        "rb": 15,
+        "wr": 11,
+        "te": 13
+      },
+      "wrYprrVsMan": 2.15,
+      "wrYprrVsZone": 1.85,
+      "primaryCbFpRtAllowed": 0.28,
+      "seasonFpVsXfp": 1.04
+    },
+    "samHoppen": {
+      "epaPerPlayYtd": -0.23014,
+      "epaPerPlayL4": -0.24164700000000003,
+      "successRateYtd": 0.37628,
+      "successRateL4": 0.38627999999999996,
+      "epaPerDrive": 1.0128,
+      "earlyDownEpa": -0.22075,
+      "explosivePassPct": 0.12,
+      "explosiveRushPct": 0.11,
+      "cpoe": -6.28,
+      "pressurePct": 0.3528,
+      "personnel11Pct": 0.64,
+      "multiTePct": 0.28,
+      "motionAtSnapPct": 0.36,
+      "zoneRushPct": 0.58,
+      "clockDrainPct": 0.42,
+      "manCoveragePct": 0.3336,
+      "zoneCoveragePct": 0.6664,
+      "lightBoxPct": 0.52,
+      "blitzPct": 0.2637,
+      "stuntPct": 0.18
+    },
+    "fantasyPtsData": {
+      "sepScore": 67.8,
+      "oneReadPct": 69.6
+    },
+    "pattonAnalytics": {
+      "pressureOverExpectation": -4.8,
+      "pressureToSackSurvivalRate": 0.81
+    },
+    "koalatyStats": {
+      "xfpPerG": 15.2,
+      "fppgMinusXfppg": 0.8
+    },
+    "wideLeft": {
+      "cover1RateByDefense": 0.26688
+    }
+  },
+  "cadenceWindows": {
+    "noonMasterLock": {
+      "version": "v3.0",
+      "dow": "Fri",
+      "ctTime": "12:00",
+      "phase": "NOON_CONTENT_READY_MASTER_LOCK"
+    },
+    "tMinus90Adjustment": {
+      "version": "v4.0",
+      "ctTime": "13:35",
+      "adjustmentUtc": "2026-11-29T19:35:00.000Z"
+    }
+  },
+  "generatedUtc": "2026-11-29T04:30:04.983Z",
+  "merkleHash": "6d3819c963fc8a5e989a084bd76fd09bc4d4f24a66d4a3db514627fb2d36ac8e"
+}

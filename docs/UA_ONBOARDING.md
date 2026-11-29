@@ -1,7 +1,7 @@
 # Galaxy Sports Edge (GSE) & Stealth-Skeleton Autonomous Intelligence Engine — Architecture & Knowledge Graph Onboarding Guide
 
-- **Analyzed At:** `2026-11-28T01:49:03.061775+00:00`
-- **Git Commit:** `131bfbba8c71a2a84fef7065b71711ab46309820`
+- **Analyzed At:** `2026-11-29T05:54:48.121187+00:00`
+- **Git Commit:** `6d935cbe656627d8324c9b25195529a5512e2f69`
 - **Languages:** `python, typescript, c, cpp, sql, markdown`
 - **Frameworks:** `Next.js, Cloudflare Workers, Pytest, Vitest, Bazel, NumPy/SciPy`
 - **Knowledge Graph Nodes / Edges / Layers:** `199 nodes` / `202 edges` / `9 layers`
@@ -119,8 +119,8 @@ Examine `workers/stealth-skeleton-provider/src/index.ts` and `apps/web/lib/write
 - **`intelligence/data_sources/firecrawl_alexandria_live_sync.py`** (`555 lines`): firecrawl_alexandria_live_sync.py (555 lines) in Stage 0 Data, Schedule & Active Roster Ingestion Layer.
 - **`packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts`** (`1558 lines`): master-situational-reasoning-aggregator.ts (1558 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
 - **`packages/prediction-engine/src/nfl/x-situational-80-rules.ts`** (`1119 lines`): x-situational-80-rules.ts (1119 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
-- **`packages/mcp-equations-server/src/mcp-cognitive-router.ts`** (`943 lines`): mcp-cognitive-router.ts (943 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
-- **`scripts/ops/gse_connected_game_workflow.py`** (`10055 lines`): gse_connected_game_workflow.py (10055 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
+- **`packages/mcp-equations-server/src/mcp-cognitive-router.ts`** (`959 lines`): mcp-cognitive-router.ts (959 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
+- **`scripts/ops/gse_connected_game_workflow.py`** (`11558 lines`): gse_connected_game_workflow.py (11558 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
 - **`intelligence/native_kernels/native_bridge.py`** (`479 lines`): native_bridge.py (479 lines) in Stage 3 Native C11/C++20 AVX2 & Correlated Trajectory Layer.
 - **`intelligence/reasoning/live_cognitive_self_improvement_engine.py`** (`899 lines`): live_cognitive_self_improvement_engine.py (899 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.
 - **`intelligence/routing/stealth_skeleton_external_eval_and_distillation.py`** (`1666 lines`): stealth_skeleton_external_eval_and_distillation.py (1666 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.
@@ -128,7 +128,7 @@ Examine `workers/stealth-skeleton-provider/src/index.ts` and `apps/web/lib/write
 - **`intelligence/dfs/dfs_and_fantasy_accuracy_engine.py`** (`735 lines`): dfs_and_fantasy_accuracy_engine.py (735 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
 - **`scripts/dfs/build_week9_dual_slate_dfs_packets.py`** (`1060 lines`): build_week9_dual_slate_dfs_packets.py (1060 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
 - **`scripts/ops/dfs_stochastic_milp_optimizer.py`** (`927 lines`): dfs_stochastic_milp_optimizer.py (927 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
-- **`apps/web/lib/writeups/coach-writeup-engine.ts`** (`4071 lines`): coach-writeup-engine.ts (4071 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
+- **`apps/web/lib/writeups/coach-writeup-engine.ts`** (`4097 lines`): coach-writeup-engine.ts (4097 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
 - **`apps/web/components/redline/redline-world.tsx`** (`1002 lines`): redline-world.tsx (1002 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
 - **`intelligence/performance/full_stack_performance_and_data_optimizer.py`** (`654 lines`): full_stack_performance_and_data_optimizer.py (654 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
 - **`intelligence/seo/seo_and_lcp_optimization_engine.py`** (`489 lines`): seo_and_lcp_optimization_engine.py (489 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
@@ -150,7 +150,7 @@ Examine `workers/stealth-skeleton-provider/src/index.ts` and `apps/web/lib/write
 
 ## 6. Recent Diff & Blast-Radius Overlay (`/understand-diff`)
 
-- **Changed Files (`HEAD~1..HEAD`):** `37`
-- **Changed Graph Nodes:** `21`
+- **Changed Files (`HEAD~1..HEAD`):** `25`
+- **Changed Graph Nodes:** `0`
 - **1-Hop Affected Nodes:** `0`
-- **Blast Radius Risk Score:** `0.42`
+- **Blast Radius Risk Score:** `0.0`

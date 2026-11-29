@@ -1,0 +1,275 @@
+{
+  "schema": "gse.postgame_settlement_and_autopsy.v1",
+  "settled_at_utc": "2026-11-28T19:01:30Z",
+  "season": 2026,
+  "week": 12,
+  "event_id": "401873083",
+  "matchup": "DEN @ PIT",
+  "venue": "Acrisure Stadium (outdoors, grass, Pittsburgh, PA; 36F, 17 mph SW wind, 84% rain showers)",
+  "closing_market": {
+    "provider": "DraftKings",
+    "home_spread": 4.5,
+    "away_spread": -4.5,
+    "home_spread_american": -105,
+    "away_spread_american": -114,
+    "total": 37.5,
+    "over_american": 101,
+    "under_american": -121,
+    "away_ml": -237,
+    "home_ml": 196,
+    "open_away_spread": -1.5,
+    "open_total": 41.5
+  },
+  "final_score": {
+    "DEN": 5,
+    "PIT": 27,
+    "total": 32,
+    "margin_home": 22,
+    "quarters": {
+      "PIT": [
+        14,
+        10,
+        0,
+        3
+      ],
+      "DEN": [
+        0,
+        5,
+        0,
+        0
+      ]
+    }
+  },
+  "merkle_commitment_integrity": {
+    "verified": true,
+    "committed_count": 1,
+    "merkle_root": "b5a267341669192d0b119e4c283d2ec30c2117cbd29f937aacad94bfc30df13c",
+    "frozen_at_utc": "2026-11-27T19:44:00Z"
+  },
+  "pregame_model_surfaces": {
+    "coach_first_10k_dossier": {
+      "source": "data/engine/connected_workflow_dossier_den_pit_week12.json",
+      "marathon_convergence_source": "data/engine/black_friday_den_pit_continuous_sim_marathon_2026_11_27.json",
+      "team_post_sim_projections": {
+        "DEN": {
+          "pass_yds": {
+            "mean": 183.05,
+            "std": 57.91,
+            "p10": 57.47,
+            "p25": 113.14,
+            "p50": 181.0,
+            "p75": 250.6,
+            "p90": 314.97,
+            "cqr_interval_width_mult": 1.7399
+          },
+          "rush_yds": {
+            "mean": 121.0,
+            "std": 34.97,
+            "p10": 50.14,
+            "p25": 79.72,
+            "p50": 118.0,
+            "p75": 161.5,
+            "p90": 205.0,
+            "cqr_interval_width_mult": 1.7399
+          },
+          "pass_tds": {
+            "mean": 0.83,
+            "std": 0.85,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 2.74,
+            "cqr_interval_width_mult": 1.7399
+          },
+          "rush_tds": {
+            "mean": 0.5,
+            "std": 0.69,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.74,
+            "p90": 1.74,
+            "cqr_interval_width_mult": 1.7399
+          }
+        },
+        "PIT": {
+          "pass_yds": {
+            "mean": 190.69,
+            "std": 54.24,
+            "p10": 76.65,
+            "p25": 125.36,
+            "p50": 188.0,
+            "p75": 255.86,
+            "p90": 316.75,
+            "cqr_interval_width_mult": 1.7399
+          },
+          "rush_yds": {
+            "mean": 195.76,
+            "std": 47.87,
+            "p10": 92.09,
+            "p25": 139.06,
+            "p50": 193.0,
+            "p75": 252.16,
+            "p90": 306.09,
+            "cqr_interval_width_mult": 1.7399
+          },
+          "pass_tds": {
+            "mean": 1.11,
+            "std": 0.94,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 2.74,
+            "p90": 2.74,
+            "cqr_interval_width_mult": 1.7399
+          },
+          "rush_tds": {
+            "mean": 1.11,
+            "std": 0.98,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 2.74,
+            "p90": 2.74,
+            "cqr_interval_width_mult": 1.7399
+          }
+        }
+      },
+      "game_line_card_verdict": "Total Under 37.5 (-121) PLAY (72/100); Spread PASS",
+      "spread_audit": {
+        "decision": "PASS",
+        "screened_sides": "PIT +4.5 (-105) / DEN -4.5 (-114)",
+        "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT (|0.8243 - 0.4902| = +0.3341 > +12.0% Stage-5 quarantine) + DropConnect CI gate (0.4907 < 0.5388) + Rule 84/106 intra-book ML-vs-spread origin audit (DEN -237 ML = 70.59% implied vs 68.5% exchange fair, 3.0-pt internal handicap split) + Rule 103 weather rush-script vs Total OVER coherence audit."
+      }
+    },
+    "calibrated_sniper_card": {
+      "source": "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+      "projected_home_margin": -4.42,
+      "projected_total": 34.41,
+      "approved_side": "Under 37.5",
+      "spread_approved_selection": "PASS"
+    }
+  },
+  "graded_surfaces": {
+    "merkle_sniper_card": {
+      "record": "1-0-0",
+      "risked_units": 0.5,
+      "net_units": 0.4132,
+      "roi": 0.8264,
+      "fractional_kelly_units": 0.141,
+      "fractional_kelly_profit_units": 0.1165,
+      "plays": [
+        {
+          "pick_id": "w12_bf_2026_12_den_pit_total_under_37_5",
+          "market": "TOTAL",
+          "selection": "Under 37.5",
+          "line": 37.5,
+          "american_odds": -121,
+          "confidence": "72/100",
+          "p_mean": 0.6341,
+          "p_low_90": 0.6261,
+          "p_high_90": 0.6421,
+          "net_edge": 0.1102,
+          "risk_units": 0.5,
+          "recommended_kelly_units": 0.141,
+          "actual_total": 32,
+          "actual_margin_home": 22,
+          "status": "WIN",
+          "profit_units": 0.4132,
+          "kelly_profit_units": 0.1165
+        }
+      ],
+      "holiday_window_rollup": {
+        "thu_fri_merkle_sniper": {
+          "record": "3-0-0",
+          "risked_units": 1.5,
+          "net_units": 1.3223,
+          "roi": 0.8815,
+          "plays": [
+            "w12_tday_2026_12_chi_det_spread: CHI -1.5 (-110, 0.50u) -> WIN (+0.4545u)",
+            "w12_tday_2026_12_phi_dal_spread: PHI +8.5 (-110, 0.50u) -> WIN (+0.4545u)",
+            "w12_bf_2026_12_den_pit_total_under_37_5: Under 37.5 (-121, 0.50u) -> WIN (+0.4132u)"
+          ]
+        },
+        "wed_fri_holiday_window_merkle_sniper": {
+          "record": "3-1-0",
+          "risked_units": 2.0,
+          "net_units": 0.8223,
+          "roi": 0.4112,
+          "plays": [
+            "w12_tday_2026_12_gb_la_spread: GB +2.5 (-110, 0.50u) -> LOSS (-0.5000u)",
+            "w12_tday_2026_12_chi_det_spread: CHI -1.5 (-110, 0.50u) -> WIN (+0.4545u)",
+            "w12_tday_2026_12_phi_dal_spread: PHI +8.5 (-110, 0.50u) -> WIN (+0.4545u)",
+            "w12_bf_2026_12_den_pit_total_under_37_5: Under 37.5 (-121, 0.50u) -> WIN (+0.4132u)"
+          ]
+        }
+      }
+    },
+    "official_tracked_singles": {
+      "source": "data/engine/week12_den_pit_official_confidence_card_2026_11_27.json",
+      "record": "0-0-0",
+      "risked_units": 0.0,
+      "net_units": 0.0,
+      "roi": 0.0,
+      "ranked_comparisons_screened": 55,
+      "qualified_singles_count": 0,
+      "rejected_counts_by_reason": {
+        "team_implied_pts_divergence_under_veto": 2,
+        "sniper_stage5_eligible_false": 7,
+        "7_sniper_golden_band_3_5_to_12_pct": 40,
+        "8_realistic_calibrated_prob_bounds": 24,
+        "2_juice_better_than_minus_175": 4,
+        "4_mean_and_median_both_confirm_lean": 9,
+        "parlay_edge_leg_failed_stage5": 6
+      },
+      "plays": []
+    },
+    "research_anchor_parlays": {
+      "operator_research_only": true,
+      "record": "0-0-0",
+      "risked_units": 0.0,
+      "net_units": 0.0,
+      "roi": 0.0,
+      "qualified_parlays_count": 0,
+      "plays": []
+    }
+  },
+  "calibrated_quantile_audit": {
+    "iqr_hit_count": 0,
+    "iqr_total": 2,
+    "stage0_excluded_zero_snap_rows_omitted": [
+      "J.K. Dobbins (DEN RB - SUSP, 0 snaps)",
+      "Aaron Rodgers (PIT QB - released midweek, 0 snaps; Mason Rudolph started 9/15, 142 yds, 1 TD, 0 INT)"
+    ],
+    "rows": [
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "market": "rec_yds",
+        "q25": 3.1,
+        "q50": 24.9,
+        "q75": 32.06,
+        "actual": 0,
+        "in_iqr": false,
+        "matchup_grade": "NEUTRAL"
+      },
+      {
+        "player": "RJ Harvey",
+        "team": "DEN",
+        "market": "rush_att",
+        "q25": 2.9,
+        "q50": 4.95,
+        "q75": 8.81,
+        "actual": 0,
+        "in_iqr": false,
+        "matchup_grade": "TOUGH_UNDER"
+      }
+    ]
+  },
+  "autopsy_lessons": [
+    "Black Friday Merkle Sniper w12_bf_2026_12_den_pit_total_under_37_5 (-121, 0.50u Merkle Sniper / 0.141u fractional Kelly, 72/100 conf, +11.02% edge) cashed at 32 combined points (DEN 5, PIT 27 -> +0.4132u), lifting Thu-Fri Holiday Merkle Sniper to 3-0-0 (+1.3223u) and the Wed-Fri Holiday Window to 3-1-0 (+0.8223u) even after absorbing 14 defensive points (T.J. Watt fumble-recovery TD + Jalen Ramsey 36-yd pick-six) and a 2-pt Alex Singleton safety.",
+    "Disciplined Stage-5 prop quarantine (55 markets screened, 0 official props cleared) saved bankroll in severe 36F / 17 mph wet-wind suppression where combined offense totaled 452 yards (DEN 205 at 3.0 YPP, PIT 247 at 5.3 YPP) and only 16 offensive points (Courtland Sutton 4 rec_yds, Michael Pittman Jr. 7 rec_yds, Bo Nix 169 pass_yds / 0 TD / 2 INT, Jonah Coleman 15 car / 26 rush_yds).",
+    "Spread PASS (Rule 103 weather/rush-script coherence + Rule 84/106 ML-origin audit + >12% divergence ceiling): PIT +4.5 covered by 26.5 points (PIT +22 outright on 31 rushes vs 15 passes), confirming the Coach-First weather/home-dog rush read while validating Rule 103 (never pair rain/>=15 mph wind home-dog rush scripts with Game Total OVER) and Rule 84/106 (3.0-pt internal split between DEN -237 ML and -4.5 spread)."
+  ]
+}

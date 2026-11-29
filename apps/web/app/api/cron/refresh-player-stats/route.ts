@@ -29,6 +29,11 @@
  */
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { resolveFootballStatsSeasonFromDb } from "@/lib/nflverse/reg-rows-probe";
 import { ingestPlayerWeeklyStats, ingestionTargetNflSeason } from "@/lib/ingestion/player-stats";
 import { isUnpublishedSeasonSignal } from "@/lib/ingestion/unpublished-season";
@@ -59,6 +64,9 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (denied) return denied;
 
   const url = new URL(request.url);
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
+    return neonSleepSkipResponse("refresh-player-stats");
+  }
   const seasonParam = url.searchParams.get("season");
   // C-244: the scheduled invocation carries no query string, so `?mode=full`
   // meant the satellites never ran on the schedule at all — measurably, not

@@ -26,6 +26,12 @@ import { randomUUID } from "node:crypto";
 
 import { db, isStubMode } from "@sports/db";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { resolveServiceActor } from "@/lib/auth/actor";
 import { persistActorReceipt } from "@/lib/auth/actor-receipt";
 import {
@@ -44,6 +50,10 @@ export const maxDuration = 60;
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("prune-rate-limits");
+  }
 
   if (isStubMode()) {
     // No durable store — nothing to prune, and pretending success would mask

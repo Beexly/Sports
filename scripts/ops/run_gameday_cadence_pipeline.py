@@ -17,16 +17,19 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+CHICAGO_TZ = ZoneInfo("America/Chicago")
+
 CANONICAL_WEEK12_WINDOWS: tuple[dict[str, Any], ...] = (
     {
         "window_id": "W12_THANKSGIVING_EARLY",
         "slate_label": "Thanksgiving Early",
-        "kickoff_utc": "2026-11-26T17:30:00Z",
+        "kickoff_utc": "2026-11-26T18:00:00Z",
         "matchups": [{"away": "CHI", "home": "DET"}],
     },
     {
@@ -51,25 +54,43 @@ CANONICAL_WEEK12_WINDOWS: tuple[dict[str, Any], ...] = (
         "window_id": "W12_SUNDAY_EARLY",
         "slate_label": "Sunday Early (12:00 CT)",
         "kickoff_utc": "2026-11-29T18:00:00Z",
-        "matchups": [],
+        "matchups": [
+            {"away": "NO", "home": "CIN"},
+            {"away": "NYG", "home": "IND"},
+            {"away": "NYJ", "home": "MIA"},
+            {"away": "ATL", "home": "MIN"},
+            {"away": "TEN", "home": "JAX"},
+            {"away": "BAL", "home": "HOU"},
+        ],
     },
     {
-        "window_id": "W12_SUNDAY_LATE",
-        "slate_label": "Sunday Afternoon (15:05/15:25 CT)",
+        "window_id": "W12_SUNDAY_LATE_A",
+        "slate_label": "Sunday Late A (15:05 CT)",
         "kickoff_utc": "2026-11-29T21:05:00Z",
-        "matchups": [],
+        "lead_minutes": 87,
+        "matchups": [{"away": "NE", "home": "LAC"}],
+    },
+    {
+        "window_id": "W12_SUNDAY_LATE_B",
+        "slate_label": "Sunday Late B (15:25 CT)",
+        "kickoff_utc": "2026-11-29T21:25:00Z",
+        "lead_minutes": 87,
+        "matchups": [
+            {"away": "WAS", "home": "ARI"},
+            {"away": "SEA", "home": "SF"},
+        ],
     },
     {
         "window_id": "W12_SUNDAY_SNF",
         "slate_label": "Sunday Night Football (19:20 CT)",
         "kickoff_utc": "2026-11-30T01:20:00Z",
-        "matchups": [],
+        "matchups": [{"away": "LV", "home": "CLE"}],
     },
     {
         "window_id": "W12_MONDAY_MNF",
         "slate_label": "Monday Night Football (19:15 CT)",
         "kickoff_utc": "2026-12-01T01:15:00Z",
-        "matchups": [],
+        "matchups": [{"away": "CAR", "home": "TB"}],
     },
 )
 
@@ -85,7 +106,7 @@ def _iso_to_dt(iso_str: str) -> datetime:
 
 
 def _format_ct(dt_utc: datetime) -> str:
-    dt_ct = dt_utc.astimezone(timezone(timedelta(hours=-6)))
+    dt_ct = dt_utc.astimezone(CHICAGO_TZ)
     return dt_ct.strftime("%Y-%m-%d %H:%M CT")
 
 
@@ -123,7 +144,8 @@ def build_gameday_cadence_schedule(
     if int(week) == 12:
         for w_cfg in CANONICAL_WEEK12_WINDOWS:
             ko_dt = _iso_to_dt(w_cfg["kickoff_utc"])
-            cadence_dt = ko_dt - timedelta(minutes=lead_minutes)
+            win_lead = int(w_cfg.get("lead_minutes", lead_minutes))
+            cadence_dt = ko_dt - timedelta(minutes=win_lead)
             post_dt = ko_dt + timedelta(minutes=240)
             m_list = [dict(m) for m in (w_cfg.get("matchups") or [])]
             for m in m_list:
@@ -134,7 +156,7 @@ def build_gameday_cadence_schedule(
                 "slate_label": w_cfg["slate_label"],
                 "kickoff_utc": ko_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "kickoff_ct": _format_ct(ko_dt),
-                "cadence_t_minus_min": lead_minutes,
+                "cadence_t_minus_min": win_lead,
                 "cadence_trigger_utc": cadence_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "cadence_trigger_ct": _format_ct(cadence_dt),
                 "post_window_trigger_utc": post_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -206,7 +228,7 @@ def build_gameday_cadence_schedule(
                 ev_dt = _iso_to_dt(ko_raw)
             except Exception:
                 continue
-            dt_ct = ev_dt.astimezone(timezone(timedelta(hours=-6)))
+            dt_ct = ev_dt.astimezone(CHICAGO_TZ)
             target_id = None
             if dt_ct.weekday() == 3:
                 target_id = f"W{week}_TNF"
@@ -217,7 +239,10 @@ def build_gameday_cadence_schedule(
             elif dt_ct.weekday() == 6 and dt_ct.hour < 14:
                 target_id = f"W{week}_SUNDAY_EARLY"
             elif dt_ct.weekday() == 6 and 14 <= dt_ct.hour < 18:
-                target_id = f"W{week}_SUNDAY_LATE"
+                if dt_ct.hour < 15 or (dt_ct.hour == 15 and dt_ct.minute < 15):
+                    target_id = f"W{week}_SUNDAY_LATE_A"
+                else:
+                    target_id = f"W{week}_SUNDAY_LATE_B"
             elif dt_ct.weekday() == 6 and dt_ct.hour >= 18:
                 target_id = f"W{week}_SUNDAY_SNF"
             elif dt_ct.weekday() == 0:

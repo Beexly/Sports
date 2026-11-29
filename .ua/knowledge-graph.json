@@ -18,8 +18,8 @@
       "Bazel",
       "NumPy/SciPy"
     ],
-    "analyzedAt": "2026-11-28T01:49:03.061775+00:00",
-    "gitCommitHash": "131bfbba8c71a2a84fef7065b71711ab46309820",
+    "analyzedAt": "2026-11-29T05:54:48.121187+00:00",
+    "gitCommitHash": "6d935cbe656627d8324c9b25195529a5512e2f69",
     "figmaTokenConfigured": false
   },
   "nodes": [
@@ -511,8 +511,8 @@
       "type": "file",
       "name": "mcp-cognitive-router.ts",
       "filePath": "packages/mcp-equations-server/src/mcp-cognitive-router.ts",
-      "sizeLines": 943,
-      "summary": "mcp-cognitive-router.ts (943 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
+      "sizeLines": 959,
+      "summary": "mcp-cognitive-router.ts (959 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
       "tags": [
         "ts",
         "situational-and-coaching-intelligence"
@@ -524,8 +524,8 @@
       "type": "file",
       "name": "gse_connected_game_workflow.py",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "sizeLines": 10055,
-      "summary": "gse_connected_game_workflow.py (10055 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
+      "sizeLines": 11558,
+      "summary": "gse_connected_game_workflow.py (11558 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
       "tags": [
         "py",
         "situational-and-coaching-intelligence"
@@ -537,8 +537,8 @@
       "type": "function",
       "name": "build_armed_context_and_reasoning_trace",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 171,
-      "lineEnd": 180,
+      "lineStart": 172,
+      "lineEnd": 181,
       "summary": "Build a point-in-time ContextPacket and execute the 26-layer ReasoningTrace workflow.",
       "tags": [
         "python",
@@ -552,8 +552,8 @@
       "type": "function",
       "name": "_load_2026_settled_nonmarket_games_cached",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 188,
-      "lineEnd": 194,
+      "lineStart": 189,
+      "lineEnd": 195,
       "summary": "Delegate strictly non-market 2026 game outcomes to the shared walk-forward loader.",
       "tags": [
         "python",
@@ -567,8 +567,8 @@
       "type": "function",
       "name": "_load_sovereign_v65_walkforward_weights",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 197,
-      "lineEnd": 230,
+      "lineStart": 198,
+      "lineEnd": 231,
       "summary": "Load OOS-calibrated Stage-2 production weights keyed by (path, mtime_ns, size).",
       "tags": [
         "python",
@@ -582,8 +582,8 @@
       "type": "function",
       "name": "_collect_coach_safe_legacy_causal_and_kernel_priors",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 233,
-      "lineEnd": 616,
+      "lineStart": 234,
+      "lineEnd": 660,
       "summary": "Bridge all 14 zero-bookmaker causal streams (15o..16d, excl. 15w), 3 PBP modules & V63/V64/V65 kernels into Stage 2.",
       "tags": [
         "python",
@@ -597,8 +597,8 @@
       "type": "function",
       "name": "_build_sovereign_execution_receipt",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 619,
-      "lineEnd": 716,
+      "lineStart": 663,
+      "lineEnd": 760,
       "summary": "Run the 5-Gate continuous verifier and emit a cryptographic V68 execution_receipt.",
       "tags": [
         "python",
@@ -612,8 +612,8 @@
       "type": "function",
       "name": "_is_week10_corpus_wire_first_ready",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 719,
-      "lineEnd": 746,
+      "lineStart": 763,
+      "lineEnd": 790,
       "summary": "Release Week 10+ hold once 07_corpus_wired receipt shows drain complete and corpus priors ran.",
       "tags": [
         "python",
@@ -627,8 +627,8 @@
       "type": "function",
       "name": "calibrate_qb_rush_distribution",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 802,
-      "lineEnd": 864,
+      "lineStart": 846,
+      "lineEnd": 908,
       "summary": "Calibrate per-world QB scramble carries and rushing yards preserving zero/negative kneeldowns.",
       "tags": [
         "python",
@@ -642,8 +642,8 @@
       "type": "function",
       "name": "enforce_joint_qb_pass_coherence",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 867,
-      "lineEnd": 920,
+      "lineStart": 911,
+      "lineEnd": 964,
       "summary": "Enforce physically coherent (pass_yds, pass_att, pass_comp) trajectories per world.",
       "tags": [
         "python",
@@ -657,8 +657,8 @@
       "type": "function",
       "name": "veto_contradictory_same_qb_props",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 923,
-      "lineEnd": 960,
+      "lineStart": 967,
+      "lineEnd": 1004,
       "summary": "Block contradictory same-QB passing volume bets (e.g. UNDER comp + OVER att or OVER TDs + UNDER yds).",
       "tags": [
         "python",
@@ -672,8 +672,8 @@
       "type": "function",
       "name": "allocate_conserved_receptions",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 963,
-      "lineEnd": 1015,
+      "lineStart": 1007,
+      "lineEnd": 1059,
       "summary": "Allocate conserved per-world receptions summing identically to team completions.",
       "tags": [
         "python",
@@ -687,8 +687,8 @@
       "type": "function",
       "name": "redistribute_vacated_team_volume",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1018,
-      "lineEnd": 1109,
+      "lineStart": 1062,
+      "lineEnd": 1153,
       "summary": "Vacated-volume conservation using Sinkhorn-style proportional reallocation and role caps.",
       "tags": [
         "python",
@@ -702,8 +702,8 @@
       "type": "function",
       "name": "assert_pbp_conservation",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1112,
-      "lineEnd": 1138,
+      "lineStart": 1156,
+      "lineEnd": 1182,
       "summary": "Tightened PBP conservation assert ensuring exact world-level conservation",
       "tags": [
         "python",
@@ -717,8 +717,8 @@
       "type": "function",
       "name": "_lookup_espn_scoreboard_kickoff",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1554,
-      "lineEnd": 1584,
+      "lineStart": 1598,
+      "lineEnd": 1628,
       "summary": "Resolve the real kickoff from the repo's ESPN week scoreboard (no fabrication).",
       "tags": [
         "python",
@@ -732,8 +732,8 @@
       "type": "function",
       "name": "_parse_american_int",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1587,
-      "lineEnd": 1598,
+      "lineStart": 1631,
+      "lineEnd": 1642,
       "summary": "Function `_parse_american_int` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -747,8 +747,8 @@
       "type": "function",
       "name": "_get_espn_scoreboard_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1601,
-      "lineEnd": 1713,
+      "lineStart": 1645,
+      "lineEnd": 1757,
       "summary": "Function `_get_espn_scoreboard_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -762,8 +762,8 @@
       "type": "function",
       "name": "_get_espn_week9_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1716,
-      "lineEnd": 1717,
+      "lineStart": 1760,
+      "lineEnd": 1761,
       "summary": "Function `_get_espn_week9_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -777,8 +777,8 @@
       "type": "function",
       "name": "_get_espn_week10_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1720,
-      "lineEnd": 1721,
+      "lineStart": 1764,
+      "lineEnd": 1765,
       "summary": "Function `_get_espn_week10_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -792,8 +792,8 @@
       "type": "function",
       "name": "_norm_qb_pbp_abbr",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1724,
-      "lineEnd": 1733,
+      "lineStart": 1768,
+      "lineEnd": 1777,
       "summary": "Convert full player name (e.g. 'Tommy DeVito', 'C.J. Stroud') to nflverse PBP form ('T.DeVito', 'C.Stroud').",
       "tags": [
         "python",
@@ -2481,8 +2481,8 @@
       "type": "file",
       "name": "coach-writeup-engine.ts",
       "filePath": "apps/web/lib/writeups/coach-writeup-engine.ts",
-      "sizeLines": 4071,
-      "summary": "coach-writeup-engine.ts (4071 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
+      "sizeLines": 4097,
+      "summary": "coach-writeup-engine.ts (4097 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
       "tags": [
         "ts",
         "web-mobile-and-seo-surfaces"

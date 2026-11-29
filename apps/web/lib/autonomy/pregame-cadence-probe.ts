@@ -54,11 +54,25 @@ export function probePregameCadenceObservation(params: {
     clock.hour === 12 &&
     clock.minute <= 45;
 
-  // T-90m inactives adjustment windows: Thu 17:45..19:15 CT, Sun 10:30..12:00 CT, Mon 17:45..19:15 CT
-  const t90mInactivesAdjustmentDue =
-    (clock.weekday === "Thu" && ((clock.hour === 17 && clock.minute >= 45) || clock.hour === 18)) ||
-    (clock.weekday === "Sun" && ((clock.hour === 10 && clock.minute >= 30) || clock.hour === 11)) ||
-    (clock.weekday === "Mon" && ((clock.hour === 17 && clock.minute >= 45) || clock.hour === 18));
+  const minuteOfDay = clock.hour * 60 + clock.minute;
+
+  // T-90m inactives adjustment windows:
+  // - Thu / Mon: 17:45..19:14 CT
+  // - Sun Early: 10:30..11:59 CT
+  // - Sun Late (15:05 & 15:25 kickoffs): 13:35..15:24 CT
+  // - Sun SNF (19:20 kickoff): 17:50..19:19 CT
+  const thuOrMonT90 =
+    (clock.weekday === "Thu" || clock.weekday === "Mon") &&
+    minuteOfDay >= 17 * 60 + 45 &&
+    minuteOfDay <= 19 * 60 + 14;
+  const sunEarlyT90 =
+    clock.weekday === "Sun" && minuteOfDay >= 10 * 60 + 30 && minuteOfDay <= 11 * 60 + 59;
+  const sunLateT90 =
+    clock.weekday === "Sun" && minuteOfDay >= 13 * 60 + 35 && minuteOfDay <= 15 * 60 + 24;
+  const sunSnfT90 =
+    clock.weekday === "Sun" && minuteOfDay >= 17 * 60 + 50 && minuteOfDay <= 19 * 60 + 19;
+
+  const t90mInactivesAdjustmentDue = thuOrMonT90 || sunEarlyT90 || sunLateT90 || sunSnfT90;
 
   const slate = resolveActiveNflSlate(now);
   const activeSlot =

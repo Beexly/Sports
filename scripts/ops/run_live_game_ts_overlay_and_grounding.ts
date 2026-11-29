@@ -137,15 +137,21 @@ export interface GameTsOverlayReceipt {
     contextMaskWords: number[];
     stageCSelectedCount: number;
     jamesSteinShrinkage: number;
+    unClampedLogOddsDelta: number;
     clampedLogOddsDelta: number;
     clamped: boolean;
     mpRankShrinkage: number;
+    tauHatCoach: number;
+    awayTauHat: number;
+    homeTauHat: number;
   };
   masterSituationalOverlay: {
     streamsExecutedCount: number;
     streamsTotalCount: number;
     situational80EvaluatedCount: number;
     zeroOrphanModulesCount: number;
+    shrunkLogOddsDelta: number;
+    rawUnshrunkDelta: number;
     conformalAbstentionVerdict?: string;
   };
   corpusGrounding: {
@@ -357,10 +363,149 @@ const TEAM_PROFILES: Record<string, TeamProfile> = {
   WSH: { name: "Commanders", qb1: "Jayden Daniels", passEpa: 0.13, rushEpa: 0.07, defPassEpa: 0.04, defRushEpa: 0.02, pressureRate: 0.32, blitzRate: 0.28, proe: 0.009, neutralPace: 26.7, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
 };
 
+function normalizeTeamAbbr(abbrev: string): string {
+  const u = String(abbrev ?? "").trim().toUpperCase();
+  if (u === "LA") return "LAR";
+  if (u === "WSH") return "WAS";
+  if (u === "JAC") return "JAX";
+  return u;
+}
+
+let _cachedTauHatByTeam: Record<string, number> | null = null;
+function loadTeamTauHatMap(maxSeason = 2026): Record<string, number> {
+  if (_cachedTauHatByTeam) return _cachedTauHatByTeam;
+  const out: Record<string, number> = {};
+  try {
+    const csvPath = path.resolve(process.cwd(), "intelligence/coaching/data/tau_hat.csv");
+    if (fs.existsSync(csvPath)) {
+      const lines = fs.readFileSync(csvPath, "utf-8").trim().split(/\r?\n/);
+      const header = (lines[0] ?? "").split(",");
+      const idxTau = header.indexOf("tau_hat");
+      const idxN = header.indexOf("n");
+      const idxTeam = header.indexOf("team");
+      const idxSeason = header.indexOf("season");
+      const idxServed = header.indexOf("tau_hat_served");
+      const numAcc: Record<string, number> = {};
+      const denAcc: Record<string, number> = {};
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i]!.split(",");
+        if (cols.length < 9) continue;
+        const seasonVal = Number(cols[idxSeason]);
+        if (!Number.isFinite(seasonVal) || seasonVal > maxSeason) continue;
+        const tm = normalizeTeamAbbr(cols[idxTeam] ?? "");
+        const nVal = Math.max(1, Number(cols[idxN] ?? 1) || 1);
+        const rawTau = cols[idxTau] && cols[idxTau]!.trim().length > 0 ? Number(cols[idxTau]) : Number(cols[idxServed]);
+        if (!tm || !Number.isFinite(rawTau)) continue;
+        // Weight in-season 2026 decisions 2x relative to prior seasons
+        const w = (seasonVal === maxSeason ? 2.0 : 1.0) * nVal;
+        numAcc[tm] = (numAcc[tm] ?? 0) + w * rawTau;
+        denAcc[tm] = (denAcc[tm] ?? 0) + w;
+      }
+      for (const [tm, num] of Object.entries(numAcc)) {
+        const den = denAcc[tm] ?? 0;
+        if (den > 0) {
+          out[tm] = Number((num / den).toFixed(6));
+        }
+      }
+    }
+  } catch {
+    // Fallback to baseline 0.42 if CSV unreadable
+  }
+  _cachedTauHatByTeam = out;
+  return out;
+}
+
+let _cachedPbp32Teams: Record<string, Record<string, unknown>> | null = null;
+function loadPbp32TeamsCache(): Record<string, Record<string, unknown>> {
+  if (_cachedPbp32Teams) return _cachedPbp32Teams;
+  try {
+    const cachePath = path.resolve(process.cwd(), "data/engine/team_2026_pbp_ftn_32teams_cache.json");
+    if (fs.existsSync(cachePath)) {
+      _cachedPbp32Teams = JSON.parse(fs.readFileSync(cachePath, "utf-8"));
+      return _cachedPbp32Teams ?? {};
+    }
+  } catch {
+    // Keep empty cache if unavailable
+  }
+  _cachedPbp32Teams = {};
+  return _cachedPbp32Teams;
+}
+
+const INDOOR_DOME_HOMES = new Set([
+  "ARI",
+  "ATL",
+  "DAL",
+  "DET",
+  "HOU",
+  "IND",
+  "LAC",
+  "LAR",
+  "LV",
+  "MIN",
+  "NO",
+]);
+
+function getContextPacketScheduleDiffs(
+  season: number,
+  week: number,
+  away: string,
+  home: string,
+): {
+  restDiffDays: number;
+  tzDeltaHours: number;
+  gamesN: number;
+  l06Indoor?: boolean;
+  l06TempF?: number;
+  l06WindMph?: number;
+  l06Precip?: boolean;
+  l06Stadium?: string;
+} {
+  try {
+    const aw = normalizeTeamAbbr(away);
+    const hm = normalizeTeamAbbr(home);
+    const pktPath = path.resolve(
+      process.cwd(),
+      `data/context_packets/${season}_${String(week).padStart(2, "0")}_${aw}_${hm}.json`,
+    );
+    if (fs.existsSync(pktPath)) {
+      const pkt = JSON.parse(fs.readFileSync(pktPath, "utf-8"));
+      const l08 = pkt?.layers?.L08_rest_travel_and_circadian?.signals ?? {};
+      const l06 = pkt?.layers?.L06_venue_surface_and_weather?.signals ?? {};
+      const roofStr = String(l06?.roof_type ?? l06?.roof ?? "").toUpperCase();
+      const l06Indoor =
+        INDOOR_DOME_HOMES.has(hm) ||
+        ["DOME", "CLOSED", "INDOOR", "CANOPY"].includes(roofStr) ||
+        Boolean(l06?.is_indoor_or_dome ?? pkt?.weather?.is_dome ?? false);
+      return {
+        restDiffDays: Number(l08?.rest_differential_days ?? pkt?.rest_differential_days ?? 0),
+        tzDeltaHours: Number(l08?.timezone_delta_hours ?? pkt?.travel_time_zones_crossed ?? 0),
+        gamesN: Math.max(40, (week - 1) * 12),
+        l06Indoor,
+        ...(l06?.temp_f !== undefined ? { l06TempF: Number(l06.temp_f) } : {}),
+        ...(l06?.wind_mph !== undefined ? { l06WindMph: l06Indoor ? 0 : Number(l06.wind_mph) } : {}),
+        ...(l06?.precipitation_flag !== undefined
+          ? { l06Precip: !l06Indoor && Number(l06.precipitation_flag) > 0 }
+          : {}),
+        ...(typeof l06?.stadium === "string" && l06.stadium.length > 0
+          ? { l06Stadium: l06.stadium }
+          : {}),
+      };
+    }
+  } catch {
+    // Keep default schedule differential if packet unavailable
+  }
+  return {
+    restDiffDays: 0,
+    tzDeltaHours: 0,
+    gamesN: Math.max(40, (week - 1) * 12),
+    l06Indoor: INDOOR_DOME_HOMES.has(normalizeTeamAbbr(home)),
+  };
+}
+
 function getTeamProfile(abbrev: string, week = 12): TeamProfile {
-  const norm = abbrev === "LA" ? "LAR" : abbrev === "WSH" ? "WAS" : abbrev === "JAC" ? "JAX" : abbrev;
+  const norm = normalizeTeamAbbr(abbrev);
   const base = TEAM_PROFILES[norm] ?? TEAM_PROFILES[abbrev] ?? {
-    name: abbrev,
+    name: norm,
     qb1: "Starter",
     passEpa: 0.0,
     rushEpa: 0.0,
@@ -373,19 +518,39 @@ function getTeamProfile(abbrev: string, week = 12): TeamProfile {
     manCoverageRate: 0.30,
     zoneCoverageRate: 0.70,
   };
+  let enriched: TeamProfile = { ...base };
+  const pbpMap = loadPbp32TeamsCache();
+  const pbpRow = pbpMap[norm] ?? pbpMap[abbrev];
+  if (pbpRow && typeof pbpRow === "object") {
+    const manRate = Number(pbpRow.dc_man_rate ?? enriched.manCoverageRate);
+    const defSack = Number(pbpRow.def_sack_rate ?? 0.068);
+    const blitzRate = Number(pbpRow.dc_blitz_rate ?? enriched.blitzRate);
+    enriched = {
+      ...enriched,
+      passEpa: Number(pbpRow.pass_epa ?? enriched.passEpa),
+      rushEpa: Number(pbpRow.rush_epa ?? enriched.rushEpa),
+      defPassEpa: Number(pbpRow.def_epa ?? enriched.defPassEpa),
+      pressureRate: Number(Math.min(0.48, Math.max(0.20, 0.18 + defSack * 1.9 + blitzRate * 0.22)).toFixed(4)),
+      blitzRate,
+      proe: Number(pbpRow.proe ?? enriched.proe),
+      neutralPace: Number(pbpRow.neutral_pace_sec ?? enriched.neutralPace),
+      manCoverageRate: manRate,
+      zoneCoverageRate: Number(Math.max(0.45, Math.min(0.85, 1.0 - manRate)).toFixed(4)),
+    };
+  }
   try {
     const s0Path = path.resolve(process.cwd(), `data/nflverse/stage0_truth_s2026_w${week}.json`);
     if (fs.existsSync(s0Path)) {
       const s0 = JSON.parse(fs.readFileSync(s0Path, "utf-8"));
       const liveQb = s0?.confirmed_qb1?.[norm] || s0?.confirmed_qb1?.[abbrev];
       if (typeof liveQb === "string" && liveQb.length > 0) {
-        return { ...base, qb1: liveQb };
+        return { ...enriched, qb1: liveQb };
       }
     }
   } catch {
-    // Keep base profile if stage0 file unavailable
+    // Keep enriched profile if stage0 file unavailable
   }
-  return base;
+  return enriched;
 }
 
 function resolveGameSlot(kickoffUtc: string, isThu: boolean, isMon: boolean): GameSlotWindow {
@@ -412,18 +577,17 @@ function getLiveMatchupContextFromSnapshot(away: string, home: string): {
     const snapPath = path.resolve(process.cwd(), "data/live/current_nfl_context_snapshot.json");
     if (!fs.existsSync(snapPath)) return null;
     const raw = JSON.parse(fs.readFileSync(snapPath, "utf-8"));
-    const norm = (t: string) => (t === "LA" ? "LAR" : t === "WSH" ? "WAS" : t.toUpperCase());
-    const awU = norm(away);
-    const hmU = norm(home);
+    const awU = normalizeTeamAbbr(away);
+    const hmU = normalizeTeamAbbr(home);
     for (const g of raw?.scoreboard?.games ?? []) {
-      const gAw = norm(String(g.away_team ?? ""));
-      const gHm = norm(String(g.home_team ?? ""));
+      const gAw = normalizeTeamAbbr(String(g.away_team ?? ""));
+      const gHm = normalizeTeamAbbr(String(g.home_team ?? ""));
       if (gAw === awU && gHm === hmU) {
         const wx = g.weather ?? {};
-        const indoor = Boolean(g.indoor ?? false);
+        const indoor = INDOOR_DOME_HOMES.has(hmU) || Boolean(g.indoor ?? false);
         return {
           windMph: indoor ? 0 : Number(wx.wind_mph ?? 6.0),
-          tempF: indoor ? 72 : Number(wx.temp_f ?? 54.0),
+          tempF: indoor ? 70 : Number(wx.temp_f ?? 54.0),
           isPrecip: !indoor && Number(wx.precip_in ?? 0) >= 0.05,
           indoor,
         };
@@ -439,7 +603,7 @@ function getLiveRadarHeadlinesForTeam(team: string): {
   headlines: string[];
   qb1Expected: string;
 } {
-  const norm = team === "LA" ? "LAR" : team === "WSH" ? "WAS" : team.toUpperCase();
+  const norm = normalizeTeamAbbr(team);
   try {
     const radPath = path.resolve(process.cwd(), "data/live/current_breaking_news_turbulence.json");
     if (!fs.existsSync(radPath)) return { headlines: [], qb1Expected: "" };
@@ -462,66 +626,83 @@ function getLiveRadarHeadlinesForTeam(team: string): {
 }
 
 export async function processGameOverlay(
-  away: string,
-  home: string,
+  awayRaw: string,
+  homeRaw: string,
   event: any,
   season: number,
   week: number,
   outputDir: string,
   coachFirst = week >= 12,
 ): Promise<GameTsOverlayReceipt> {
+  const away = normalizeTeamAbbr(awayRaw);
+  const home = normalizeTeamAbbr(homeRaw);
   const awayProf = getTeamProfile(away, week);
   const homeProf = getTeamProfile(home, week);
   const matchup = `${away}@${home}`;
-  const dateStr = event.date || event.kickoff_utc || "2026-11-15T18:00:00Z";
-  const isThu = dateStr.includes("-11-12") || dateStr.includes("-11-13") || dateStr.includes("THU");
-  const isMon = dateStr.includes("-11-16") || dateStr.includes("-11-17") || dateStr.includes("MON");
+  const dateStr = event.date || event.kickoff_utc || "2026-11-29T18:00:00Z";
+  const kickoffDay = new Date(dateStr).getUTCDay();
+  const isThu = kickoffDay === 4 || dateStr.includes("THU");
+  const isMon = kickoffDay === 1 || dateStr.includes("MON");
   const gameSlot = resolveGameSlot(dateStr, isThu, isMon);
 
   const liveWx = getLiveMatchupContextFromSnapshot(away, home);
+  const schedDiffs = getContextPacketScheduleDiffs(season, week, away, home);
   const awayRadar = getLiveRadarHeadlinesForTeam(away);
   const homeRadar = getLiveRadarHeadlinesForTeam(home);
-  const venue = event.venue?.fullName || event.venue || "Stadium";
-  const indoor = Boolean(liveWx?.indoor ?? event.venue?.indoor ?? event.is_indoor ?? false);
+  const venue = event.venue?.fullName || event.venue || schedDiffs.l06Stadium || "Stadium";
+  const indoor =
+    INDOOR_DOME_HOMES.has(home) ||
+    Boolean(schedDiffs.l06Indoor ?? liveWx?.indoor ?? event.venue?.indoor ?? event.is_indoor ?? false);
 
   // 1. Build distinct signals vector across wider 288-bit families for this matchup (MCP 4-Stage Router)
   const trenchDiff = Number((homeProf.pressureRate - awayProf.pressureRate).toFixed(4));
   const qbEpaDiff = Number((homeProf.passEpa - awayProf.passEpa).toFixed(4));
   const rushDiff = Number((homeProf.rushEpa - awayProf.rushEpa).toFixed(4));
   const proeDiff = Number((homeProf.proe - awayProf.proe).toFixed(4));
-  const effWind = liveWx?.windMph ?? (indoor ? 0 : 10.5);
-  const effTemp = liveWx?.tempF ?? (indoor ? 72 : 50);
+  const effWind = indoor ? 0 : (liveWx?.windMph ?? schedDiffs.l06WindMph ?? 10.5);
+  const effTemp = indoor ? 70 : (liveWx?.tempF ?? schedDiffs.l06TempF ?? 50);
+  const restCircadianDisp = Number(
+    (schedDiffs.restDiffDays * 0.06 + schedDiffs.tzDeltaHours * 0.04 + (isThu ? 0.18 : isMon ? 0.04 : 0.0)).toFixed(4),
+  );
+
+  const tauMap = loadTeamTauHatMap(season);
+  const awayTauHat = tauMap[away] ?? 0.42;
+  const homeTauHat = tauMap[home] ?? 0.42;
+  // Lower tau_hat in tau_hat.csv = lower Boltzmann decision noise (sharper 4th-down execution)
+  const matchupTauHatCoach = Number(
+    Math.max(0.30, Math.min(0.60, 0.42 + (awayTauHat - homeTauHat))).toFixed(6),
+  );
 
   const signals: Signal[] = [
-    { family: 0, displacement: trenchDiff * 1.5, n: 130 },
-    { family: 1, displacement: qbEpaDiff * 1.2, n: 110 },
-    { family: 2, displacement: isThu ? 0.28 : isMon ? 0.05 : 0.02, n: 95 },
+    { family: 0, displacement: trenchDiff * 1.8, n: 130 },
+    { family: 1, displacement: qbEpaDiff * 1.4, n: 110 },
+    { family: 2, displacement: restCircadianDisp !== 0 ? restCircadianDisp : (homeTauHat - awayTauHat) * -0.8, n: schedDiffs.gamesN },
     { family: 3, displacement: homeProf.zoneCoverageRate - 0.65, n: 140 },
     { family: 4, displacement: rushDiff * 2.0, n: 155 },
     { family: 5, displacement: proeDiff * 3.0, n: 120 },
-    { family: 6, displacement: homeProf.blitzRate - 0.25, n: 105 },
-    { family: 7, displacement: indoor ? -0.10 : (effWind >= 14 ? -0.25 : 0.15), n: 160 },
-    { family: 12, displacement: qbEpaDiff * 1.1, n: 140 },
-    { family: 24, displacement: trenchDiff * 1.3, n: 120 },
-    { family: 48, displacement: homeProf.defPassEpa - awayProf.defPassEpa, n: 135 },
+    { family: 6, displacement: homeProf.blitzRate - awayProf.blitzRate, n: 105 },
+    { family: 7, displacement: indoor ? -0.10 : (effWind >= 14 ? -0.25 : 0.15 - effWind * 0.01), n: 160 },
+    { family: 12, displacement: qbEpaDiff * 1.25, n: 140 },
+    { family: 24, displacement: trenchDiff * 1.5, n: 120 },
+    { family: 48, displacement: awayProf.defPassEpa - homeProf.defPassEpa, n: 135 },
     { family: 64, displacement: rushDiff * 1.4, n: 125 },
     { family: 94, displacement: proeDiff * 2.4, n: 115 },
-    { family: 118, displacement: (homeProf.neutralPace - awayProf.neutralPace) * 0.05, n: 110 },
-    { family: 132, displacement: (awayRadar.headlines.length - homeRadar.headlines.length) * -0.04, n: 90 },
-    { family: 160, displacement: indoor ? 0.05 : (effTemp < 35 ? -0.18 : 0.04), n: 105 },
+    { family: 118, displacement: (awayProf.neutralPace - homeProf.neutralPace) * 0.08, n: 110 },
+    { family: 132, displacement: (awayRadar.headlines.length - homeRadar.headlines.length) * 0.04 + schedDiffs.tzDeltaHours * 0.03, n: 90 },
+    { family: 160, displacement: indoor ? 0.05 : (effTemp < 35 ? -0.18 : (effTemp - 55) * 0.004), n: 105 },
     { family: 176, displacement: homeProf.manCoverageRate - awayProf.manCoverageRate, n: 115 },
-    { family: 210, displacement: trenchDiff * 0.9, n: 100 },
-    { family: 240, displacement: qbEpaDiff * 0.85, n: 100 },
-    { family: 254, displacement: (homeProf.defRushEpa - awayProf.defRushEpa), n: 95 },
-    { family: 279, displacement: qbEpaDiff * 0.75, n: 90 },
-    { family: 284, displacement: proeDiff * 1.5, n: 85 },
+    { family: 210, displacement: trenchDiff * 1.1, n: 100 },
+    { family: 240, displacement: qbEpaDiff * 0.95, n: 100 },
+    { family: 254, displacement: awayProf.defRushEpa - homeProf.defRushEpa, n: 95 },
+    { family: 279, displacement: qbEpaDiff * 0.85, n: 90 },
+    { family: 284, displacement: proeDiff * 1.6, n: 85 },
   ];
 
   const routerResult = routeInMemoryFourStage(signals, {
     topK: 200,
     stageCLimit: 20,
     clusterRedundancyGamma: 0.85,
-    tauHatCoach: 0.45,
+    tauHatCoach: matchupTauHatCoach,
   });
   const mpShrinkage = denoiseMarchenkoPasturEffectiveRankShrinkage(signals.length, 120);
 
@@ -874,15 +1055,21 @@ export async function processGameOverlay(
       contextMaskWords: maskToArray(routerResult.contextMask),
       stageCSelectedCount: routerResult.selectedPremises.length,
       jamesSteinShrinkage: routerResult.jamesSteinShrinkageFactor,
+      unClampedLogOddsDelta: routerResult.unClampedTotalLogOddsDelta,
       clampedLogOddsDelta: routerResult.clampedTotalLogOddsDelta,
       clamped: routerResult.clamped,
       mpRankShrinkage: mpShrinkage,
+      tauHatCoach: matchupTauHatCoach,
+      awayTauHat,
+      homeTauHat,
     },
     masterSituationalOverlay: {
       streamsExecutedCount: overlayResult.streamCalls.filter((c) => c.called).length,
       streamsTotalCount: overlayResult.streamCalls.length,
       situational80EvaluatedCount: all80Evaluations.length,
       zeroOrphanModulesCount: REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES.length,
+      shrunkLogOddsDelta: overlayResult.orthogonalization.cappedDeltaLogOdds,
+      rawUnshrunkDelta: overlayResult.orthogonalization.rawUnshrunkDelta,
       conformalAbstentionVerdict: overlayResult.conformalAbstention?.verdict,
     },
     corpusGrounding: {
@@ -943,42 +1130,107 @@ export async function runLiveGameTsOverlayAndGrounding(options?: Partial<GameOve
   const root = process.cwd();
   const season = options?.season ?? 2026;
   const week = options?.week ?? 10;
-  const targetGame = options?.game ?? "ALL_REMAINING";
+  const targetGameRaw = options?.game ?? "ALL_REMAINING";
+  const normTarget =
+    targetGameRaw.toUpperCase() === "ALL_REMAINING"
+      ? "ALL_REMAINING"
+      : targetGameRaw
+          .split("@")
+          .map((part) => normalizeTeamAbbr(part))
+          .join("@");
 
   const scoreboardPath = path.resolve(root, `data/engine/espn_${season}_week${week}_scoreboard.json`);
-  if (!fs.existsSync(scoreboardPath)) {
-    throw new Error(`Scoreboard file not found: ${scoreboardPath}`);
-  }
-  const scoreboardRaw = JSON.parse(fs.readFileSync(scoreboardPath, "utf-8"));
-  const events = scoreboardRaw.events || [];
+  const events: any[] = fs.existsSync(scoreboardPath)
+    ? JSON.parse(fs.readFileSync(scoreboardPath, "utf-8")).events || []
+    : [];
 
   const outDir = path.resolve(root, `data/engine/ts_overlays/s${season}_w${week}`);
   if (!fs.existsSync(outDir)) {
     fs.mkdirSync(outDir, { recursive: true });
   }
 
-  // Filter games based on target
-  const targetEvents: any[] = [];
+  // Filter games based on normalized target abbreviations (WSH -> WAS, LA -> LAR, JAC -> JAX)
+  const targetEvents: Array<{ away: string; home: string; event: any }> = [];
   for (const ev of events) {
     const comp = ev.competitions?.[0];
     if (!comp) continue;
-    const home = comp.competitors.find((c: any) => c.homeAway === "home")?.team?.abbreviation;
-    const away = comp.competitors.find((c: any) => c.homeAway === "away")?.team?.abbreviation;
+    const rawHome = comp.competitors.find((c: any) => c.homeAway === "home")?.team?.abbreviation;
+    const rawAway = comp.competitors.find((c: any) => c.homeAway === "away")?.team?.abbreviation;
+    if (!rawHome || !rawAway) continue;
+    const home = normalizeTeamAbbr(rawHome);
+    const away = normalizeTeamAbbr(rawAway);
     const matchup = `${away}@${home}`;
     const statusDesc = ev.status?.type?.description || "";
     const isFinal = statusDesc.toUpperCase().includes("FINAL");
 
-    if (targetGame === "ALL_REMAINING") {
+    if (normTarget === "ALL_REMAINING") {
       if (!isFinal) {
         targetEvents.push({ away, home, event: ev });
       }
-    } else if (targetGame.toUpperCase() === matchup.toUpperCase()) {
+    } else if (normTarget === matchup) {
       targetEvents.push({ away, home, event: ev });
     }
   }
 
+  // Real fallback event population from live context snapshot / context packets when scoreboard misses a game
   if (targetEvents.length === 0) {
-    console.log(`[WARN] No events matched target=${targetGame} for season ${season} week ${week}. Falling back to all unstarted.`);
+    const snapPath = path.resolve(root, "data/live/current_nfl_context_snapshot.json");
+    if (fs.existsSync(snapPath)) {
+      try {
+        const snap = JSON.parse(fs.readFileSync(snapPath, "utf-8"));
+        for (const g of snap?.scoreboard?.games ?? []) {
+          const away = normalizeTeamAbbr(String(g.away_team ?? ""));
+          const home = normalizeTeamAbbr(String(g.home_team ?? ""));
+          if (!away || !home) continue;
+          const matchup = `${away}@${home}`;
+          const isFinal = String(g.status ?? "").toUpperCase().includes("FINAL");
+          if (normTarget === "ALL_REMAINING" ? !isFinal : normTarget === matchup) {
+            targetEvents.push({
+              away,
+              home,
+              event: {
+                id: g.espn_event_id || g.game_id || `${season}_${week}_${away}_${home}`,
+                date: g.kickoff_utc || "2026-11-29T18:00:00Z",
+                venue: {
+                  fullName: g.stadium || `${home} Stadium`,
+                  indoor: INDOOR_DOME_HOMES.has(home) || Boolean(g.indoor ?? false),
+                },
+              },
+            });
+          }
+        }
+      } catch {
+        // Proceed to context_packets fallback if snapshot parse fails
+      }
+    }
+    if (targetEvents.length === 0 && normTarget !== "ALL_REMAINING" && normTarget.includes("@")) {
+      const [away, home] = normTarget.split("@").map((s) => normalizeTeamAbbr(s));
+      if (away && home) {
+        const pktPath = path.resolve(
+          root,
+          `data/context_packets/${season}_${String(week).padStart(2, "0")}_${away}_${home}.json`,
+        );
+        const pkt = fs.existsSync(pktPath) ? JSON.parse(fs.readFileSync(pktPath, "utf-8")) : {};
+        const l06 = pkt?.layers?.L06_venue_surface_and_weather?.signals ?? {};
+        const roofStr = String(l06?.roof_type ?? l06?.roof ?? "").toUpperCase();
+        const isDome =
+          INDOOR_DOME_HOMES.has(home) ||
+          ["DOME", "CLOSED", "INDOOR", "CANOPY"].includes(roofStr) ||
+          Boolean(l06?.is_indoor_or_dome ?? pkt?.weather?.is_dome ?? false);
+        targetEvents.push({
+          away,
+          home,
+          event: {
+            id: pkt.game_id || `${season}_${week}_${away}_${home}`,
+            date: pkt.kickoff_utc || "2026-11-29T18:00:00Z",
+            venue: { fullName: l06?.stadium || `${home} Stadium`, indoor: isDome },
+          },
+        });
+      }
+    }
+    if (targetEvents.length === 0) {
+      throw new Error(`No events matched target=${normTarget} for season ${season} week ${week}.`);
+    }
   }
 
   const coachFirst = options?.coachFirst ?? week >= 12;
@@ -987,37 +1239,66 @@ export async function runLiveGameTsOverlayAndGrounding(options?: Partial<GameOve
     const receipt = await processGameOverlay(away, home, event, season, week, outDir, coachFirst);
     receipts.push(receipt);
     console.log(
-      `✓ [TS-OVERLAY] ${away}@${home} (Event ${receipt.espnEventId}) -> Merkle ${receipt.merkleHash.slice(0, 16)}... Prior: ${receipt.tacticalPrior.logOddsPrior} (bounded: ${receipt.tacticalPrior.boundedByPriorBound})`,
+      `✓ [TS-OVERLAY] ${away}@${home} (Event ${receipt.espnEventId}) -> Merkle ${receipt.merkleHash.slice(0, 16)}... JS=${receipt.mcpCognitiveRouter.jamesSteinShrinkage} Delta=${receipt.mcpCognitiveRouter.clampedLogOddsDelta} Prior=${receipt.tacticalPrior.logOddsPrior}`,
     );
   }
 
-  // Write summary receipt
+  // Write summary receipt (merging by normalized matchup when single-game --game is run so existing games are never clobbered)
   const summaryReceiptPath = path.resolve(
     root,
     `data/engine/week${week}_ts_overlay_receipts.json`,
   );
+  const newSummaryRows = receipts.map((r) => ({
+    matchup: r.matchup,
+    espnEventId: r.espnEventId,
+    kickoffUtc: r.kickoffUtc,
+    venue: r.venue,
+    indoor: r.indoor,
+    merkleHash: r.merkleHash,
+    jamesSteinShrinkage: r.mcpCognitiveRouter.jamesSteinShrinkage,
+    logOddsPrior: r.tacticalPrior.logOddsPrior,
+    clampedLogOddsDelta: r.mcpCognitiveRouter.clampedLogOddsDelta,
+    msraShrunkLogOddsDelta: r.masterSituationalOverlay.shrunkLogOddsDelta,
+    corpusSupport: r.corpusGrounding.overallSupport,
+  }));
+
+  let mergedRows = newSummaryRows;
+  if (normTarget !== "ALL_REMAINING" && fs.existsSync(summaryReceiptPath)) {
+    try {
+      const prevSummary = JSON.parse(fs.readFileSync(summaryReceiptPath, "utf-8"));
+      if (Array.isArray(prevSummary?.receipts) && prevSummary.receipts.length > 0) {
+        const byMatchup = new Map<string, any>();
+        for (const row of prevSummary.receipts) {
+          if (row?.matchup) {
+            const normKey = String(row.matchup)
+              .split("@")
+              .map((s) => normalizeTeamAbbr(s))
+              .join("@");
+            byMatchup.set(normKey, { ...row, matchup: normKey });
+          }
+        }
+        for (const row of newSummaryRows) {
+          byMatchup.set(row.matchup, row);
+        }
+        mergedRows = Array.from(byMatchup.values());
+      }
+    } catch {
+      mergedRows = newSummaryRows;
+    }
+  }
+
   const summary = {
     schema: "gse-week-ts-overlay-summary-v1",
     season,
     week,
-    targetGame,
+    targetGame: mergedRows.length > 1 ? "ALL_REMAINING" : normTarget,
     coachFirst,
-    gamesProcessedCount: receipts.length,
+    gamesProcessedCount: mergedRows.length,
     generatedUtc: new Date().toISOString(),
-    receipts: receipts.map((r) => ({
-      matchup: r.matchup,
-      espnEventId: r.espnEventId,
-      kickoffUtc: r.kickoffUtc,
-      venue: r.venue,
-      indoor: r.indoor,
-      merkleHash: r.merkleHash,
-      logOddsPrior: r.tacticalPrior.logOddsPrior,
-      clampedLogOddsDelta: r.mcpCognitiveRouter.clampedLogOddsDelta,
-      corpusSupport: r.corpusGrounding.overallSupport,
-    })),
+    receipts: mergedRows,
   };
   fs.writeFileSync(summaryReceiptPath, JSON.stringify(summary, null, 2), "utf-8");
-  console.log(`✓ [SUMMARY] Emitted week ${week} summary receipt to ${summaryReceiptPath}`);
+  console.log(`✓ [SUMMARY] Emitted week ${week} summary receipt (${mergedRows.length} games) to ${summaryReceiptPath}`);
 
   return { receipts, summaryPath: summaryReceiptPath };
 }

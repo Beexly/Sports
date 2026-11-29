@@ -6,7 +6,7 @@
   "matchup": "DEN@PIT",
   "espnEventId": "401873083",
   "kickoffUtc": "2026-11-27T20:00Z",
-  "venue": "Stadium",
+  "venue": "Acrisure Stadium",
   "indoor": false,
   "gameSlot": "SUN_LATE",
   "confirmedQb1": {
@@ -25,27 +25,33 @@
       65536,
       1073741825,
       4194304,
-      0,
+      16,
       65537,
       262144,
       1073807360,
       276824064
     ],
     "stageCSelectedCount": 20,
-    "jamesSteinShrinkage": 0,
-    "clampedLogOddsDelta": 0.0036,
+    "jamesSteinShrinkage": 0.677918,
+    "unClampedLogOddsDelta": -0.179951,
+    "clampedLogOddsDelta": -0.179951,
     "clamped": false,
-    "mpRankShrinkage": 0.95531
+    "mpRankShrinkage": 0.95531,
+    "tauHatCoach": 0.388388,
+    "awayTauHat": 0.414689,
+    "homeTauHat": 0.446301
   },
   "masterSituationalOverlay": {
     "streamsExecutedCount": 18,
     "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 154,
+    "zeroOrphanModulesCount": 155,
+    "shrunkLogOddsDelta": -0.018501526624383424,
+    "rawUnshrunkDelta": -0.04086900000000001,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
-    "overallSupport": 0.564741,
+    "overallSupport": 0.550691,
     "coverage": 0.8,
     "facetsCount": 5,
     "evidenceCount": 8,
@@ -66,20 +72,20 @@
   },
   "chartingHooks": {
     "statrankings": {
-      "proeSeason": -0.045,
-      "proeL3": -0.0495,
-      "neutralPaceSecPerPlay": 30.1,
-      "firstHalfPassPct": 0.505,
+      "proeSeason": 0.0173,
+      "proeL3": 0.019,
+      "neutralPaceSecPerPlay": 27.45,
+      "firstHalfPassPct": 0.567,
       "passRateTrailing8Plus": 0.72,
       "passRateLeading8Plus": 0.44,
       "matchupRanks": {
-        "scoring": 19,
-        "epa": 14,
-        "pressure": 1,
+        "scoring": 18,
+        "epa": 17,
+        "pressure": 2,
         "redzone": 14,
         "tackling": 12,
         "kicking": 10,
-        "qb": 18,
+        "qb": 21,
         "rb": 15,
         "wr": 11,
         "te": 13
@@ -90,33 +96,33 @@
       "seasonFpVsXfp": 1.04
     },
     "samHoppen": {
-      "epaPerPlayYtd": 0.011999999999999997,
-      "epaPerPlayL4": 0.012599999999999997,
-      "successRateYtd": 0.444,
-      "successRateL4": 0.45399999999999996,
-      "epaPerDrive": 1.6900000000000002,
-      "earlyDownEpa": 0.024999999999999998,
+      "epaPerPlayYtd": -0.03785999999999999,
+      "epaPerPlayL4": -0.03975299999999999,
+      "successRateYtd": 0.44648000000000004,
+      "successRateL4": 0.45648,
+      "epaPerDrive": 1.7148,
+      "earlyDownEpa": -0.0191,
       "explosivePassPct": 0.12,
-      "explosiveRushPct": 0.119,
-      "cpoe": -1.2,
-      "pressurePct": 0.42,
+      "explosiveRushPct": 0.11747,
+      "cpoe": -1.01,
+      "pressurePct": 0.3729,
       "personnel11Pct": 0.64,
       "multiTePct": 0.28,
       "motionAtSnapPct": 0.36,
       "zoneRushPct": 0.58,
       "clockDrainPct": 0.42,
-      "manCoveragePct": 0.34,
-      "zoneCoveragePct": 0.66,
+      "manCoveragePct": 0.3677,
+      "zoneCoveragePct": 0.6323,
       "lightBoxPct": 0.52,
-      "blitzPct": 0.29,
+      "blitzPct": 0.2724,
       "stuntPct": 0.18
     },
     "fantasyPtsData": {
-      "sepScore": 76.9,
-      "oneReadPct": 64.3
+      "sepScore": 74,
+      "oneReadPct": 61.1
     },
     "pattonAnalytics": {
-      "pressureOverExpectation": 3,
+      "pressureOverExpectation": -3,
       "pressureToSackSurvivalRate": 0.81
     },
     "koalatyStats": {
@@ -124,7 +130,7 @@
       "fppgMinusXfppg": 0.8
     },
     "wideLeft": {
-      "cover1RateByDefense": 0.272
+      "cover1RateByDefense": 0.29416000000000003
     }
   },
   "cadenceWindows": {
@@ -140,6 +146,6 @@
       "adjustmentUtc": "2026-11-27T18:30:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-27T16:25:33.813Z",
-  "merkleHash": "58b8040c4dd37c7d03329c9172572c7a0020ae2758db29a5e8aff67ef703aa70"
+  "generatedUtc": "2026-11-29T04:29:57.908Z",
+  "merkleHash": "49d94853bcbcb137d9234ce9fa691c510e1503a3924e5b0e9875e9c96c3e3214"
 }

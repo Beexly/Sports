@@ -29,6 +29,12 @@
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { captureError } from "@/lib/observability/sentry";
 import { db } from "@sports/db";
 import {
@@ -117,6 +123,10 @@ export interface PaidSupplementSummary {
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("settle-picks");
+  }
 
   const apiKey = process.env["THE_ODDS_API_KEY"]?.trim();
   const url = new URL(request.url);

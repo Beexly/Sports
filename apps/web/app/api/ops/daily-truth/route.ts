@@ -17,6 +17,12 @@ import { db, isStubMode } from "@sports/db";
 import { getReadinessGates } from "@sports/prediction-engine";
 import { opsReadAuthError } from "@/lib/cron/authorize";
 import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
+import {
   loadSettlementHealth,
   SETTLEMENT_DEFAULT_GRACE_HOURS,
 } from "@/lib/performance/settlement-health";
@@ -50,6 +56,9 @@ export async function GET(request: Request) {
   if (denied) return denied;
 
   const now = new Date();
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now, extractForceParam(request))) {
+    return neonSleepSkipResponse("daily-truth");
+  }
   const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
   const isoYesterday = yesterday.toISOString();
 

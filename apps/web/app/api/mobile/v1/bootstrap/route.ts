@@ -7,7 +7,7 @@ import { clientIp } from "@/lib/api/rate-limit";
 import { consumePublicFormRateLimit } from "@/lib/api/public-form-rate-limit";
 import { getReadinessGates } from "@sports/prediction-engine";
 import {
-  FREE_TNF_GAME_ENVIRONMENT_ANALYTICS,
+  ACTIVE_WEEK12_SUNDAY_ENVIRONMENT_ANALYTICS,
   OFFICIAL_VERIFIED_LEDGER_2026,
 } from "@/lib/engine/engine-live-bridge";
 
@@ -109,7 +109,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
           forceNoBetIfStale: gates.forceNoBetIfStale,
         },
         officialRecord: OFFICIAL_VERIFIED_LEDGER_2026,
-        freeGameEnvironmentAnalytics: FREE_TNF_GAME_ENVIRONMENT_ANALYTICS,
+        freeGameEnvironmentAnalytics: ACTIVE_WEEK12_SUNDAY_ENVIRONMENT_ANALYTICS,
         serverTime: new Date().toISOString(),
         modelVersion: board?.data.modelVersion ?? null,
       },

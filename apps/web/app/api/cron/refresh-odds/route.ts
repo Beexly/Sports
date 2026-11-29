@@ -48,6 +48,11 @@ import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
 import { canMintSignalPicksNow } from "@/lib/cron/noon-window-guard";
 import { isNeonQuietWindow } from "@/lib/cron/neon-quiet-window";
+import {
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { db } from "@sports/db";
 import {
   SUPPORTED_SPORTS,
@@ -69,11 +74,15 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+  const url = new URL(request.url);
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
+    return neonSleepSkipResponse("refresh-odds");
+  }
   const cronStartedAt = Date.now();
 
   const apiKey = resolveOddsApiKey();
   const gates = getReadinessGates();
-  const requestedSport = new URL(request.url).searchParams.get("sport");
+  const requestedSport = url.searchParams.get("sport");
 
   if (
     requestedSport &&

@@ -29,6 +29,12 @@
 
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { runArbiterPass } from "@/lib/arbiter/run";
 
 export const dynamic = "force-dynamic";
@@ -58,6 +64,10 @@ const ARBITER_SCAN_LIMIT = 500;
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    return neonSleepSkipResponse("arbiter-adjudication");
+  }
 
   const to = new Date();
   const from = new Date(to.getTime() - ARBITER_LOOKBACK_HOURS * 60 * 60 * 1000);
