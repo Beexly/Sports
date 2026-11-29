@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export interface EvOpportunityRow {
   readonly id: string;
@@ -63,9 +64,38 @@ function readDiskEvBoard(): EvBoardPayload | null {
   for (const p of candidates) {
     try {
       if (!fs.existsSync(p)) continue;
-      const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as EvBoardPayload;
+      const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as Partial<EvBoardPayload>;
       if (parsed && Array.isArray(parsed.edges)) {
-        return parsed;
+        const rawBySport = parsed.counts?.by_sport ?? {};
+        const correlatedSlips = Array.isArray(parsed.correlated_slips)
+          ? parsed.correlated_slips
+          : [];
+        return {
+          generated_at:
+            typeof parsed.generated_at === "string" && parsed.generated_at.trim()
+              ? parsed.generated_at
+              : new Date(0).toISOString(),
+          counts: {
+            total_edges:
+              typeof parsed.counts?.total_edges === "number"
+                ? parsed.counts.total_edges
+                : parsed.edges.length,
+            sharp_vs_soft: parsed.counts?.sharp_vs_soft,
+            cross_book_gaps: parsed.counts?.cross_book_gaps,
+            correlated_slips:
+              typeof parsed.counts?.correlated_slips === "number"
+                ? parsed.counts.correlated_slips
+                : correlatedSlips.length,
+            by_sport: {
+              NFL: rawBySport["NFL"] ?? 0,
+              NBA: rawBySport["NBA"] ?? 0,
+              NHL: rawBySport["NHL"] ?? 0,
+              CFB: rawBySport["CFB"] ?? 0,
+            },
+          },
+          edges: parsed.edges,
+          correlated_slips: correlatedSlips,
+        };
       }
     } catch {
       // Ignore unreadable cache file
@@ -489,16 +519,23 @@ function enrichBoardWithCorrelatedSlips(payload: EvBoardPayload): EvBoardPayload
 
 export async function loadEvBoard(): Promise<EvBoardPayload> {
   const now = Date.now();
-  if (cachedBoard && cachedBoard.expiresAt > now) {
+  const disk = readDiskEvBoard();
+  const diskGeneratedMs = disk ? Date.parse(disk.generated_at) : Number.NaN;
+  const cachedGeneratedMs = cachedBoard ? Date.parse(cachedBoard.payload.generated_at) : Number.NaN;
+  const diskIsNewerThanCache =
+    Boolean(disk && disk.edges.length > 0) &&
+    Number.isFinite(diskGeneratedMs) &&
+    (!Number.isFinite(cachedGeneratedMs) || diskGeneratedMs > cachedGeneratedMs);
+
+  if (cachedBoard && cachedBoard.expiresAt > now && !diskIsNewerThanCache) {
     return cachedBoard.payload;
   }
-  const disk = readDiskEvBoard();
   const recentGoodLive =
     lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS
       ? ({ ...lastGoodLiveBoard.payload, source: "live_cached" as const })
       : null;
-  if (disk && disk.edges.length > 0 && !recentGoodLive) {
-    const ageMs = now - Date.parse(disk.generated_at);
+  if (disk && disk.edges.length > 0 && (!recentGoodLive || diskIsNewerThanCache)) {
+    const ageMs = now - diskGeneratedMs;
     if (Number.isFinite(ageMs) && ageMs < 30 * 60 * 1000) {
       const enriched = { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const };
       cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };

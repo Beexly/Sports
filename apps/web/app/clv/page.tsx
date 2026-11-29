@@ -16,6 +16,7 @@ import {
 import { LocalTime } from "@/components/ui/local-time";
 import { NUMERIC_TEXT_CLASS } from "@/lib/format/stat";
 import { glossaryEntry } from "@/lib/glossary";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: "Closing Line Value: Did We Beat the Close?",
@@ -139,10 +140,10 @@ export default async function ClvPage() {
           {/* Cross-links */}
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
             <Link
-              href="/methodology"
+              href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
               className="rounded-lg border border-mineral px-4 py-2 text-ion-1 hover:bg-eclipse/80"
             >
-              How a signal is scored &amp; graded →
+              How a signal is scored &amp; graded
             </Link>
             <Link
               href="/performance"

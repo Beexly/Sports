@@ -13,7 +13,14 @@ import { loadVerifiedMemberSniperCard } from "../member-sniper-card-server";
 import { GET as unlockGet } from "@/app/api/packages/unlock/route";
 
 describe("member-sniper-card-server — fail-closed active Week 12 Sunday delivery", () => {
-  const ACTIVE_SUNDAY_SELECTIONS = ["NE -2.5", "NYG -6", "ATL +7", "WAS -6.5", "BAL +6.5"];
+  const ACTIVE_SUNDAY_SELECTIONS = [
+    "Under 41.5",
+    "CIN -9.5",
+    "CLE -6.0",
+    "CAR +3.0",
+    "Over 41.5",
+    "Under 39.5",
+  ];
 
   it("resolves via selection-free active_member_delivery_manifest.json with zero leaked picks", () => {
     const manifestCandidates = [
@@ -48,7 +55,7 @@ describe("member-sniper-card-server — fail-closed active Week 12 Sunday delive
   it("delivers verified active Week 12 sniper plays when unlocked is true", () => {
     const res = loadVerifiedMemberSniperCard(true);
     expect(res.unlocked).toBe(true);
-    expect(res.sniperPlays.length).toBe(5);
+    expect(res.sniperPlays.length).toBe(6);
     expect(res.sniperCard.length).toBe(res.sniperPlays.length);
     expect(res.merkleRoot).toMatch(/^[0-9a-f]{64}$/);
 
@@ -84,6 +91,6 @@ describe("member-sniper-card-server — fail-closed active Week 12 Sunday delive
     const data = await res.json();
     expect(data.unlocked).toBe(true);
     expect(data.memberSlate?.unlocked).toBe(true);
-    expect(data.memberSlate?.sniperPlays?.length).toBe(5);
+    expect(data.memberSlate?.sniperPlays?.length).toBe(6);
   });
 });

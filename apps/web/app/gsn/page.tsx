@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { GSNTransmission } from "@/components/gsn/transmission";
 import { buildDailyTransmission } from "@/lib/gsn/build-transmission";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: "GSN · Galaxy Sports Network",
@@ -104,7 +105,10 @@ export default async function GSNPage() {
                 <Link href="/academy" className="btn btn-ghost">
                   Train in the Academy
                 </Link>
-                <Link href="/methodology" className="btn btn-ghost">
+                <Link
+                  href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
+                  className="btn btn-ghost"
+                >
                   Inside the engine
                 </Link>
               </div>

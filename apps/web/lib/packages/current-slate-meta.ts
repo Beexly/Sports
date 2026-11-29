@@ -179,6 +179,7 @@ export interface ActiveSlateMeta {
   readonly season: number;
   readonly week: number;
   readonly slateLabel: string;
+  readonly primetimeLabel: string;
   readonly headerLabel: string;
   readonly deskEyebrow: string;
   readonly tnfMatchup: string;
@@ -195,6 +196,7 @@ export function getActiveSlateMeta(now: Date = new Date()): ActiveSlateMeta {
     season: active.season,
     week: active.week,
     slateLabel: active.slateLabel,
+    primetimeLabel: active.primetimeLabel,
     headerLabel: `Galaxy Sports Edge - ${active.slateLabel} - Live Market +EV & Sniper Desk`,
     deskEyebrow: `GALAXY SPORTS EDGE - ${active.slateLabel.toUpperCase()} DESK`,
     tnfMatchup: active.tnfMatchup,
@@ -208,9 +210,25 @@ export function getActiveSlateMeta(now: Date = new Date()): ActiveSlateMeta {
 
 export const ACTIVE_SLATE_META: ActiveSlateMeta = getActiveSlateMeta();
 
+export interface ActiveSlateWindow extends ScheduledSlateWindow {
+  readonly windowOpenThroughIso: string;
+  readonly isSundayWindowOpen: boolean;
+}
+
+export function getActiveSlateWindow(now: Date = new Date()): ActiveSlateWindow {
+  const active = resolveActiveNflSlate(now);
+  const windowOpenThroughIso = active.mnfKickoffIso ?? active.mnfCutoffIso;
+  return {
+    ...active,
+    windowOpenThroughIso,
+    isSundayWindowOpen: isPackWindowOpen("SUNDAY_FULL", now),
+  };
+}
+
 /**
  * Computes whether a package window slot is still open at `now`.
- * Keeps active weekly/weekend passes open through the active slate's MNF cutoff.
+ * Keeps active Sunday/MNF and weekly/weekend passes open through the active
+ * slate's Monday Night Football kickoff (`mnfKickoffIso`) or MNF cutoff.
  */
 export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date = new Date()): boolean {
   const active = resolveActiveNflSlate(now);
@@ -222,11 +240,14 @@ export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date 
   if (windowSlot === "THANKSGIVING_SLATE") {
     return nowMs < Date.parse("2026-11-27T20:00:00Z");
   }
-  if (windowSlot === "SUN_MAIN" || windowSlot === "SUNDAY_FULL" || windowSlot === "SUN_EARLY") {
-    const sunCutoff = active.sundayKickoffIso ? Date.parse(active.sundayKickoffIso) : cutoffMs;
-    if (Number.isFinite(sunCutoff)) return nowMs < sunCutoff;
-  }
-  if (windowSlot === "MNF") {
+  if (
+    windowSlot === "SUN_MAIN" ||
+    windowSlot === "SUNDAY_FULL" ||
+    windowSlot === "SUN_EARLY" ||
+    windowSlot === "SUN_LATE" ||
+    windowSlot === "SNF" ||
+    windowSlot === "MNF"
+  ) {
     const mnfStart = active.mnfKickoffIso ? Date.parse(active.mnfKickoffIso) : cutoffMs;
     if (Number.isFinite(mnfStart)) return nowMs < mnfStart;
   }

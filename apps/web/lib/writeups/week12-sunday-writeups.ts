@@ -18,22 +18,22 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "NO (24.5s/play) and CIN (24.5s/play) average 24.5 neutral seconds per snap ahead of kickoff at Paycor Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Verified Week 12 starters: Tyler Shough (NO) at Joe Burrow (CIN) under 49.8F, 10.7 mph wind conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Scott Novak posts a -0.54 O/U delta vs closing market across 69 games (47.8% Overs, 42.0% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: NO (-0.0%) vs CIN (+1.4%) cross-checked against active Week 12 injury exclusions.",
-      "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for NO @ CIN.",
-      "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: Paycor Stadium | 49.8F, 10.7 mph wind | Crew: Scott Novak (-0.54 O/U)."
+      "coverageShell": "Verified Week 12 starters: Tyler Shough (NO) at Joe Burrow (CIN) under 49.8F, 10.7 mph wind conditions with Tee Higgins (CIN WR), Dalton Risner (CIN G), and Juwan Johnson (NO TE) ruled Out.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Scott Novak posts a -0.54 O/U delta vs closing market across 69 games (47.8 percent Overs, 42.0 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: NO (-0.0) vs CIN (+1.4) with Cincinnati targets funneling toward Ja'Marr Chase and Chase Brown after 10:30 AM CT inactives.",
+      "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and confirmed 90-minute inactives for NO @ CIN.",
+      "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: Paycor Stadium | 49.8F, 10.7 mph wind | Crew: Scott Novak (-0.54 O/U) | Inactives: Tee Higgins OUT, Juwan Johnson OUT, Dalton Risner OUT."
     },
     "sideTotalCall": {
       "sideSelection": "Sealed in Sunday Slate Member Release",
-      "sideConfidence": "69/100",
+      "sideConfidence": "72/100",
       "sideExpectedClv": 0.0,
       "sideDecision": "PASS",
       "totalSelection": "Sealed in Sunday Slate Member Release",
-      "totalConfidence": "60/100",
+      "totalConfidence": "64/100",
       "totalExpectedClv": 0.0,
       "totalDecision": "PASS",
-      "rationale": "Public environment preview for NO @ CIN. Official spread, moneyline, and total tickets remain sealed until kickoff."
+      "rationale": "Public environment preview for NO @ CIN reflecting 10:30 AM CT inactives (Tee Higgins Out, Juwan Johnson Out, Dalton Risner Out). Official spread, moneyline, and total tickets remain sealed until kickoff."
     },
     "topProps": [],
     "correlatedSgpTicket": {
@@ -83,8 +83,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: J.J. McCarthy (NYG) at Anthony Richardson Sr. (IND) under Indoor climate-controlled dome (70F, calm) conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Ron Torbert posts a +0.73 O/U delta vs closing market across 68 games (45.6% Overs, 48.5% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: NYG (+0.0%) vs IND (-0.7%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Ron Torbert posts a +0.73 O/U delta vs closing market across 68 games (45.6 percent Overs, 48.5 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: NYG (+0.0 percent) vs IND (-0.7 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for NYG @ IND.",
       "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: Lucas Oil Stadium | Indoor climate-controlled dome (70F, calm) | Crew: Ron Torbert (+0.73 O/U)."
     },
@@ -147,8 +147,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Geno Smith (NYJ) at Kyle McCord (MIA) under 76.9F, 5.6 mph wind conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Clay Martin posts a +1.93 O/U delta vs closing market across 68 games (54.4% Overs, 48.5% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: NYJ (+0.7%) vs MIA (-0.7%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Clay Martin posts a +1.93 O/U delta vs closing market across 68 games (54.4 percent Overs, 48.5 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: NYJ (+0.7 percent) vs MIA (-0.7 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for NYJ @ MIA.",
       "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: Hard Rock Stadium | 76.9F, 5.6 mph wind | Crew: Clay Martin (+1.93 O/U)."
     },
@@ -211,8 +211,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Michael Penix Jr. (ATL) at Kirk Cousins (MIN) under Indoor climate-controlled dome (70F, calm) conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Shawn Smith posts a +1.81 O/U delta vs closing market across 65 games (46.2% Overs, 58.5% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: ATL (-1.2%) vs MIN (-2.7%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Shawn Smith posts a +1.81 O/U delta vs closing market across 65 games (46.2 percent Overs, 58.5 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: ATL (-1.2 percent) vs MIN (-2.7 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for ATL @ MIN.",
       "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: U.S. Bank Stadium | Indoor climate-controlled dome (70F, calm) | Crew: Shawn Smith (+1.81 O/U)."
     },
@@ -274,11 +274,11 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "TEN (24.5s/play) and JAX (24.5s/play) average 24.5 neutral seconds per snap ahead of kickoff at EverBank Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Verified Week 12 starters: Cam Ward (TEN) at Trevor Lawrence (JAX) under 66.7F, 4.8 mph wind conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Bill Vinovich posts a +2.36 O/U delta vs closing market across 68 games (51.5% Overs, 35.3% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: TEN (-0.7%) vs JAX (+0.6%) cross-checked against active Week 12 injury exclusions.",
+      "coverageShell": "Verified Week 12 starters: Cam Ward (TEN) at Trevor Lawrence (JAX) under 66.7F, 4.8 mph wind conditions with Bhayshul Tuten (JAX RB) and Parker Washington (JAX WR) ruled Out.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Bill Vinovich posts a +2.36 O/U delta vs closing market across 68 games (51.5 percent Overs, 35.3 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: TEN (-0.7 percent) vs JAX (+0.6 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for TEN @ JAX.",
-      "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: EverBank Stadium | 66.7F, 4.8 mph wind | Crew: Bill Vinovich (+2.36 O/U)."
+      "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: EverBank Stadium | 66.7F, 4.8 mph wind | Crew: Bill Vinovich (+2.36 O/U) | Inactives: Bhayshul Tuten OUT, Parker Washington OUT."
     },
     "sideTotalCall": {
       "sideSelection": "Sealed in Sunday Slate Member Release",
@@ -339,8 +339,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Jacoby Brissett (BAL) at C.J. Stroud (HOU) under Indoor climate-controlled dome (70F, calm) conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Brad Rogers posts a -0.75 O/U delta vs closing market across 68 games (45.6% Overs, 52.9% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: BAL (-0.9%) vs HOU (+0.8%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Brad Rogers posts a -0.75 O/U delta vs closing market across 68 games (45.6 percent Overs, 52.9 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: BAL (-0.9 percent) vs HOU (+0.8 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for BAL @ HOU.",
       "notes": "Kickoff 2026-11-29T18:00:00Z | Venue: Reliant Stadium | Indoor climate-controlled dome (70F, calm) | Crew: Brad Rogers (-0.75 O/U)."
     },
@@ -403,8 +403,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Tommy DeVito (NE) at DJ Uiagalelei (LAC) under Indoor climate-controlled dome (70F, calm) conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee John Hussey posts a +0.96 O/U delta vs closing market across 67 games (50.7% Overs, 58.2% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: NE (-1.4%) vs LAC (-2.7%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee John Hussey posts a +0.96 O/U delta vs closing market across 67 games (50.7 percent Overs, 58.2 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: NE (-1.4 percent) vs LAC (-2.7 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for NE @ LAC.",
       "notes": "Kickoff 2026-11-29T21:05:00Z | Venue: SoFi Stadium | Indoor climate-controlled dome (70F, calm) | Crew: John Hussey (+0.96 O/U)."
     },
@@ -467,8 +467,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Jayden Daniels (WAS) at Josh Johnson (ARI) under Indoor climate-controlled dome (70F, calm) conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Land Clark posts a +1.35 O/U delta vs closing market across 68 games (51.5% Overs, 38.2% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: WAS (-0.3%) vs ARI (+0.9%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Land Clark posts a +1.35 O/U delta vs closing market across 68 games (51.5 percent Overs, 38.2 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: WAS (-0.3 percent) vs ARI (+0.9 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for WAS @ ARI.",
       "notes": "Kickoff 2026-11-29T21:25:00Z | Venue: State Farm Stadium | Indoor climate-controlled dome (70F, calm) | Crew: Land Clark (+1.35 O/U)."
     },
@@ -530,11 +530,11 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "SEA (24.5s/play) and SF (24.5s/play) average 24.5 neutral seconds per snap ahead of kickoff at Levi's Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Verified Week 12 starters: Sam Darnold (SEA) at Mac Jones (SF) under 63.8F, 14.9 mph wind conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Carl Cheffers posts a +0.01 O/U delta vs closing market across 67 games (50.7% Overs, 58.2% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: SEA (-1.4%) vs SF (+1.0%) cross-checked against active Week 12 injury exclusions.",
+      "coverageShell": "Verified Week 12 starters: Sam Darnold (SEA) at Mac Jones (SF) under 63.8F, 14.9 mph wind conditions with Brock Purdy (SF QB) ruled Out.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Carl Cheffers posts a +0.01 O/U delta vs closing market across 67 games (50.7 percent Overs, 58.2 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: SEA (-1.4) vs SF (+1.0) cross-checked against active Week 12 90-minute injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for SEA @ SF.",
-      "notes": "Kickoff 2026-11-29T21:25:00Z | Venue: Levi's Stadium | 63.8F, 14.9 mph wind | Crew: Carl Cheffers (+0.01 O/U)."
+      "notes": "Kickoff 2026-11-29T21:25:00Z | Venue: Levi's Stadium | 63.8F, 14.9 mph wind | Crew: Carl Cheffers (+0.01 O/U) | Inactives: Brock Purdy OUT."
     },
     "sideTotalCall": {
       "sideSelection": "Sealed in Sunday Slate Member Release",
@@ -595,8 +595,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Fernando Mendoza (LV) at Deshaun Watson (CLE) under 46.1F, 5.2 mph wind conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Craig Wrolstad posts a +0.87 O/U delta vs closing market across 69 games (52.2% Overs, 49.3% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: LV (+1.2%) vs CLE (+1.6%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Craig Wrolstad posts a +0.87 O/U delta vs closing market across 69 games (52.2 percent Overs, 49.3 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: LV (+1.2 percent) vs CLE (+1.6 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for LV @ CLE.",
       "notes": "Kickoff 2026-11-30T01:20:00Z | Venue: Huntington Bank Field | 46.1F, 5.2 mph wind | Crew: Craig Wrolstad (+0.87 O/U)."
     },
@@ -659,8 +659,8 @@ export const WEEK12_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Verified Week 12 starters: Bryce Young (CAR) at Baker Mayfield (TB) under 62.7F, 6.5 mph wind conditions.",
-      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Clete Blakeman posts a -0.43 O/U delta vs closing market across 68 games (45.6% Overs, 51.5% Home ATS).",
-      "personnelTendencies": "Pass Rate Over Expected profiles: CAR (+0.9%) vs TB (-1.4%) cross-checked against active Week 12 injury exclusions.",
+      "blitzRateVsPressureToSack": "Football Zebras Week 12 referee Clete Blakeman posts a -0.43 O/U delta vs closing market across 68 games (45.6 percent Overs, 51.5 percent Home ATS).",
+      "personnelTendencies": "Pass Rate Over Expected profiles: CAR (+0.9 percent) vs TB (-1.4 percent) cross-checked against active Week 12 injury exclusions.",
       "coachingEdge": "Offensive and defensive trench scripting evaluated across live stadium weather, rest differentials, and availability for CAR @ TB.",
       "notes": "Kickoff 2026-12-01T01:15:00Z | Venue: Raymond James Stadium | 62.7F, 6.5 mph wind | Crew: Clete Blakeman (-0.43 O/U)."
     },

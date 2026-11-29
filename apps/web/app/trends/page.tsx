@@ -15,6 +15,7 @@ import { loadTrendWorkbench } from "@/lib/trends/workbench";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { TierGatePanel } from "@/components/pricing/tier-gate-panel";
 import { GeneratedPlate } from "@/components/immersive/generated-plate";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const dynamic = "force-dynamic";
 
@@ -488,8 +489,11 @@ export default async function TrendsPage(): Promise<JSX.Element> {
               </p>
               <h2 className="mt-2 text-2xl font-semibold text-ion-white">Questions worth mining first</h2>
             </div>
-            <Link href="/methodology" className="text-sm font-semibold text-orbital-cyan hover:text-ion-white">
-              Methodology
+            <Link
+              href={isPagePublic("/methodology") ? "/methodology" : "/calibration"}
+              className="text-sm font-semibold text-orbital-cyan hover:text-ion-white"
+            >
+              {isPagePublic("/methodology") ? "Methodology" : "Calibration Proof"}
             </Link>
           </div>
           <div className="mt-5 grid gap-px overflow-hidden border border-mineral bg-mineral lg:grid-cols-5">

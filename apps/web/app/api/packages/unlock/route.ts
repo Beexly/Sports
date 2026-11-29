@@ -3,11 +3,13 @@ import { getPackageBySlug } from "@/lib/packages/catalog";
 import {
   LIVE_SLATE_COACH_WRITEUPS,
   filterWriteupsForWindowSlot,
+  getActiveUpcomingWriteups,
   type CoachGameWriteup,
 } from "@/lib/writeups/coach-writeup-engine";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
 import { signUnlockCookie, verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import { loadMember360Bundle } from "@/lib/engine/engine-live-bridge";
 import { auth } from "@/lib/auth";
 
 const CANONICAL_ORIGIN = "https://www.galaxysportsedge.com";
@@ -115,12 +117,18 @@ export async function GET(req: Request) {
       );
     }
 
-    // Match relevant writeups for package window via shared filter helper
-    const writeups: CoachGameWriteup[] = filterWriteupsForWindowSlot(
-      LIVE_SLATE_COACH_WRITEUPS,
-      pkg.windowSlot,
-    );
+    // Match relevant writeups for package window from active upcoming slate
+    // (falling back to archived TNF/historical writeups only for finalized forSale=false packs).
+    const activeWriteups = getActiveUpcomingWriteups();
+    const filteredActive = filterWriteupsForWindowSlot(activeWriteups, pkg.windowSlot);
+    const writeups: CoachGameWriteup[] =
+      filteredActive.length > 0
+        ? filteredActive
+        : pkg.forSale === false
+          ? filterWriteupsForWindowSlot(LIVE_SLATE_COACH_WRITEUPS, pkg.windowSlot)
+          : [];
     const memberSlate = loadVerifiedMemberSniperCard(true);
+    const member360Bundle = loadMember360Bundle(true);
 
     const res = NextResponse.json(
       {
@@ -129,6 +137,7 @@ export async function GET(req: Request) {
         package: pkg,
         writeups,
         memberSlate,
+        member360Bundle,
       },
       { headers: corsHeaders },
     );

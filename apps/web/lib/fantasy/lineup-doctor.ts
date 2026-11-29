@@ -10,7 +10,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
-import { DFS_SLATE, SALARY_CAP, type DfsPos } from "@/lib/fantasy/dfs-slate";
+import {
+  DFS_SLATE,
+  SALARY_CAP,
+  WEEK12_SUNDAY_DFS_SLATE,
+  type DfsPos,
+} from "@/lib/fantasy/dfs-slate";
 
 export type ContestFormat = "classic" | "showdown";
 
@@ -152,65 +157,73 @@ function parseSalaryString(raw: string): number {
 }
 
 /**
- * Loads the latest Stage-0 truth file (`data/nflverse/stage0_truth_s*_w*.json`)
- * and merges verified active pool rows with `DFS_SLATE` without ever inventing
- * fake injuries or overriding explicit exclusions.
+ * Loads the active Stage-0 truth file (`data/published/stage0_truth_active.json`
+ * first, falling back to `data/nflverse/stage0_truth_s2026_w12.json` or the
+ * latest `stage0_truth_s*_w*.json`) and merges verified active pool rows
+ * without ever inventing fake injuries or overriding explicit exclusions.
  */
 export function loadActiveStage0AndDfsPool(): {
   readonly stage0: Stage0TruthSnapshot;
   readonly pool: readonly LineupDoctorPoolPlayer[];
 } {
   let season = 2026;
-  let week = 10;
+  let week = 12;
   let confirmedQb1: Record<string, string> = {};
   const excludedPlayers: Stage0ExcludedEntry[] = [];
   const kickoffByTeam: Record<string, string> = {};
 
   try {
-    const dir = resolveRepoPath("data/nflverse");
-    if (dir) {
-      const files = fs
-        .readdirSync(dir)
-        .filter((f) => /^stage0_truth_s\d{4}_w\d{1,2}\.json$/.test(f))
-        .sort((a, b) => parseSeasonWeekSortKey(b) - parseSeasonWeekSortKey(a));
-      const targetFile = files[0];
-      if (targetFile) {
-        const raw = JSON.parse(fs.readFileSync(path.join(dir, targetFile), "utf8")) as Record<string, unknown>;
-        if (typeof raw["season"] === "number") season = raw["season"];
-        if (typeof raw["week"] === "number") week = raw["week"];
-        const qbMap = raw["confirmed_qb1"];
-        if (qbMap && typeof qbMap === "object") {
-          confirmedQb1 = { ...(qbMap as Record<string, string>) };
+    let targetPath =
+      resolveRepoPath("data/published/stage0_truth_active.json") ??
+      resolveRepoPath("data/nflverse/stage0_truth_s2026_w12.json");
+    if (!targetPath) {
+      const dir = resolveRepoPath("data/nflverse");
+      if (dir) {
+        const files = fs
+          .readdirSync(dir)
+          .filter((f) => /^stage0_truth_s\d{4}_w\d{1,2}\.json$/.test(f))
+          .sort((a, b) => parseSeasonWeekSortKey(b) - parseSeasonWeekSortKey(a));
+        if (files[0]) {
+          targetPath = path.join(dir, files[0]);
         }
-        const exList = raw["excluded_players"];
-        if (Array.isArray(exList)) {
-          for (const item of exList) {
-            if (typeof item === "string") {
-              excludedPlayers.push({ name: item, team: "", position: "UNKNOWN", reason: "Stage-0 OUT/IR" });
-            } else if (item && typeof item === "object") {
-              const rec = item as Record<string, unknown>;
-              if (typeof rec["name"] === "string") {
-                excludedPlayers.push({
-                  name: rec["name"],
-                  team: typeof rec["team"] === "string" ? rec["team"] : "",
-                  position: typeof rec["position"] === "string" ? rec["position"] : "UNKNOWN",
-                  reason: typeof rec["reason"] === "string" ? rec["reason"] : "Stage-0 excluded",
-                });
-              }
+      }
+    }
+    if (targetPath) {
+      const raw = JSON.parse(fs.readFileSync(targetPath, "utf8")) as Record<string, unknown>;
+      if (typeof raw["season"] === "number") season = raw["season"];
+      if (typeof raw["week"] === "number") week = raw["week"];
+      const qbMap = raw["confirmed_qb1"];
+      if (qbMap && typeof qbMap === "object") {
+        confirmedQb1 = { ...(qbMap as Record<string, string>) };
+      }
+      const exList = raw["excluded_players"];
+      if (Array.isArray(exList)) {
+        for (const item of exList) {
+          if (typeof item === "string") {
+            excludedPlayers.push({ name: item, team: "", position: "UNKNOWN", reason: "Stage-0 OUT/IR" });
+          } else if (item && typeof item === "object") {
+            const rec = item as Record<string, unknown>;
+            if (typeof rec["name"] === "string") {
+              excludedPlayers.push({
+                name: rec["name"],
+                team: typeof rec["team"] === "string" ? rec["team"] : "",
+                position: typeof rec["position"] === "string" ? rec["position"] : "UNKNOWN",
+                reason: typeof rec["reason"] === "string" ? rec["reason"] : "Stage-0 excluded",
+              });
             }
           }
         }
-        const events = raw["events"];
-        if (Array.isArray(events)) {
-          for (const ev of events) {
-            if (!ev || typeof ev !== "object") continue;
-            const rec = ev as Record<string, unknown>;
-            const kickoff = typeof rec["kickoff_utc"] === "string" ? rec["kickoff_utc"] : "";
-            const teams = Array.isArray(rec["teams"]) ? rec["teams"] : [];
-            for (const tm of teams) {
-              if (typeof tm === "string" && kickoff) {
-                kickoffByTeam[tm.toUpperCase()] = kickoff;
-              }
+      }
+      const events = raw["events"];
+      if (Array.isArray(events)) {
+        for (const ev of events) {
+          if (!ev || typeof ev !== "object") continue;
+          const rec = ev as Record<string, unknown>;
+          const kickoff = typeof rec["kickoff_utc"] === "string" ? rec["kickoff_utc"] : "";
+          const teams = Array.isArray(rec["teams"]) ? rec["teams"] : [];
+          for (const tm of teams) {
+            if (typeof tm === "string" && kickoff) {
+              kickoffByTeam[tm.toUpperCase()] = kickoff;
             }
           }
         }
@@ -222,21 +235,80 @@ export function loadActiveStage0AndDfsPool(): {
 
   const byKey = new Map<string, LineupDoctorPoolPlayer>();
 
+  // Merge live Week 12 DraftKings salary pool if present on disk so every
+  // Sunday/MNF starter (e.g. ARI Josh Johnson, CLE Deshaun Watson, TEN @ JAX,
+  // BAL @ HOU) resolves with exact Week 12 salaries and positions.
+  try {
+    const dkPath = resolveRepoPath("data/dfs/week12_sunday_dk_salaries_2026_11_29.json");
+    if (dkPath) {
+      const dkRaw = JSON.parse(fs.readFileSync(dkPath, "utf8")) as Record<string, unknown>;
+      const rows = Array.isArray(dkRaw["full_11game"]) ? dkRaw["full_11game"] : [];
+      for (const item of rows) {
+        if (!item || typeof item !== "object") continue;
+        const rec = item as Record<string, unknown>;
+        const playerName = typeof rec["player"] === "string" ? rec["player"].trim() : "";
+        const posRaw = typeof rec["pos"] === "string" ? rec["pos"].trim().toUpperCase() : "";
+        const team = typeof rec["team"] === "string" ? rec["team"].trim().toUpperCase() : "";
+        const salary = typeof rec["salary"] === "number" ? rec["salary"] : 0;
+        const fppg = typeof rec["fppg"] === "number" ? rec["fppg"] : 0;
+        const comp = typeof rec["competition"] === "string" ? rec["competition"] : "";
+        if (!playerName || !team || !["QB", "RB", "WR", "TE", "DST"].includes(posRaw)) continue;
+        const key = normalizePlayerKey(playerName);
+        if (!byKey.has(key)) {
+          const opp = comp
+            .split("@")
+            .map((s) => s.trim().toUpperCase())
+            .find((t) => t && t !== team) ?? "";
+          byKey.set(key, {
+            id: `w12dk_${key.replace(/\s+/g, "_")}`,
+            name: playerName,
+            pos: posRaw as DfsPos,
+            team,
+            opp,
+            salary,
+            projectedPoints: fppg > 0 ? fppg : 8.0,
+            kickoffUtc: kickoffByTeam[team] ?? "2026-11-29T18:00:00Z",
+          });
+        }
+      }
+    }
+  } catch {
+    // Optional live DK file fallback
+  }
+
   for (const row of STAGE0_VERIFIED_DFS_CORE_POOL) {
     const pos = (["QB", "RB", "WR", "TE", "DST"].includes(row.pos) ? row.pos : "WR") as DfsPos;
     const teamMatch = /\bWeek \d+ ([A-Z]{2,3})\b/.exec(row.why);
     const team = teamMatch?.[1] ?? "NFL";
     const key = normalizePlayerKey(row.player);
-    byKey.set(key, {
-      id: `core_${key.replace(/\s+/g, "_")}`,
-      name: row.player,
-      pos,
-      team,
-      opp: "",
-      salary: parseSalaryString(row.sal),
-      projectedPoints: Number(row.proj) || 0,
-      kickoffUtc: kickoffByTeam[team] ?? "2026-11-15T18:00:00Z",
-    });
+    if (!byKey.has(key)) {
+      byKey.set(key, {
+        id: `core_${key.replace(/\s+/g, "_")}`,
+        name: row.player,
+        pos,
+        team,
+        opp: "",
+        salary: parseSalaryString(row.sal),
+        projectedPoints: Number(row.proj) || 0,
+        kickoffUtc: kickoffByTeam[team] ?? "2026-11-29T18:00:00Z",
+      });
+    }
+  }
+
+  for (const p of WEEK12_SUNDAY_DFS_SLATE) {
+    const key = normalizePlayerKey(p.name);
+    if (!byKey.has(key)) {
+      byKey.set(key, {
+        id: p.id,
+        name: p.name,
+        pos: p.pos,
+        team: p.team,
+        opp: p.opp,
+        salary: p.salary,
+        projectedPoints: p.proj,
+        kickoffUtc: kickoffByTeam[p.team] ?? "2026-11-29T18:00:00Z",
+      });
+    }
   }
 
   for (const p of DFS_SLATE) {
@@ -250,7 +322,7 @@ export function loadActiveStage0AndDfsPool(): {
         opp: p.opp,
         salary: p.salary,
         projectedPoints: p.proj,
-        kickoffUtc: kickoffByTeam[p.team] ?? "2026-11-15T18:00:00Z",
+        kickoffUtc: kickoffByTeam[p.team] ?? "2026-11-29T18:00:00Z",
       });
     }
   }
@@ -329,7 +401,7 @@ export function auditAndRepairDfsLineup(
     const isCaptain = input.contestType === "showdown" && (explicitSlot === "CPT" || (explicitSlot === undefined && i === 0));
     const effectiveSalary = isCaptain ? Math.round(baseSalary * 1.5) : baseSalary;
     const effectiveProj = isCaptain ? Number(((matched?.projectedPoints ?? 0) * 1.5).toFixed(2)) : matched?.projectedPoints ?? 0;
-    const kickoffUtc = matched?.kickoffUtc ?? stage0.kickoffByTeam[team] ?? "2026-11-15T18:00:00Z";
+    const kickoffUtc = matched?.kickoffUtc ?? stage0.kickoffByTeam[team] ?? "2026-11-29T18:00:00Z";
 
     if (team && team !== "NFL") {
       teamsSeen.add(team);

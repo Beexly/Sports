@@ -322,8 +322,42 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
     gsePackSlug,
   );
 
-  const entityId = typeof data.id === "string" ? data.id : null;
+  const membershipObj = asRecord(data.membership);
+  const entityId = firstNonEmptyString(data.id, data.membership_id, membershipObj.id);
   const recoveryUrl = typeof data.recovery_url === "string" ? data.recovery_url : null;
+  const rawStatus = firstNonEmptyString(data.status, membershipObj.status);
+  const normalizedStatus = rawStatus ? rawStatus.toLowerCase() : "";
+  const validFlag =
+    typeof data.valid === "boolean"
+      ? data.valid
+      : typeof membershipObj.valid === "boolean"
+        ? membershipObj.valid
+        : null;
+
+  const isRevokeStatus =
+    validFlag === false ||
+    normalizedStatus === "canceled" ||
+    normalizedStatus === "cancelled" ||
+    normalizedStatus === "expired" ||
+    normalizedStatus === "refunded" ||
+    normalizedStatus === "past_due" ||
+    normalizedStatus === "past_due_unpaid" ||
+    normalizedStatus === "unpaid" ||
+    normalizedStatus === "invalid" ||
+    normalizedStatus === "revoked" ||
+    normalizedStatus === "terminated" ||
+    normalizedStatus === "unresolved";
+
+  const isActiveGrantStatus =
+    validFlag !== false &&
+    (normalizedStatus === "active" ||
+      normalizedStatus === "trialing" ||
+      normalizedStatus === "completed" ||
+      (normalizedStatus === "" && validFlag === true));
+
+  const canGrantPaidEntitlement = Boolean(
+    gsePackSlug && gsePackSlug !== "free-proof-room" && subscriptionTier !== "FREE",
+  );
 
   let action: GseWhopEntitlementGrant["action"] = "IGNORE";
   if (
@@ -331,14 +365,23 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
     envelope.type === "membership.activated" ||
     envelope.type === "membership.went_valid"
   ) {
-    action =
-      gsePackSlug && gsePackSlug !== "free-proof-room" && subscriptionTier !== "FREE"
-        ? "GRANT"
-        : "IGNORE";
+    action = canGrantPaidEntitlement ? "GRANT" : "IGNORE";
+  } else if (envelope.type === "membership.updated") {
+    if (isRevokeStatus) {
+      action = "REVOKE";
+    } else if (isActiveGrantStatus && canGrantPaidEntitlement) {
+      action = "GRANT";
+    } else {
+      action = "IGNORE";
+    }
   } else if (
     envelope.type === "refund.created" ||
     envelope.type === "dispute.created" ||
-    envelope.type === "membership.went_invalid"
+    envelope.type === "membership.went_invalid" ||
+    envelope.type === "membership.deactivated" ||
+    envelope.type === "membership.canceled" ||
+    envelope.type === "membership.cancelled" ||
+    envelope.type === "membership.expired"
   ) {
     action = "REVOKE";
   } else if (envelope.type === "payment.requires_action" || envelope.type === "payment.failed") {

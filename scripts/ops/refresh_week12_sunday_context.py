@@ -124,7 +124,7 @@ def refresh_all() -> dict[str, Any]:
             "kickoff_utc": ev.get("date"),
             "status": st_name,
             "venue": (gi.get("venue") or {}).get("fullName"),
-            "is_indoor": bool((gi.get("venue") or {}).get("indoor", False)),
+            "is_indoor": bool((gi.get("venue") or {}).get("indoor", False) or home in {"ARI", "ATL", "DAL", "DET", "HOU", "IND", "LAC", "LAR", "LV", "MIN", "NO"}),
             "referee": ref_name,
             "referee_profile": ref_prof,
             "weather_live": {
@@ -283,11 +283,14 @@ def refresh_all() -> dict[str, Any]:
     pf_qbs = dict(pf.get("confirmed_qb1") or {})
     pf_qbs.update(live_qb_fixes)
     pf["confirmed_qb1"] = pf_qbs
-    _stale_2024_unbans = {"Deshaun Watson", "Chris Godwin"}
+    _stale_2024_unbans = {"Deshaun Watson", "Chris Godwin", "Chris Godwin Jr.", "Keenan Allen"}
     pf["excluded_players"] = [
         x for x in excl
         if not (isinstance(x, dict) and str(x.get("name", "")).strip() in _stale_2024_unbans)
     ]
+    for subk in ("confirmed_qb1_simulation", "confirmed_qb1_dfs_config"):
+        if isinstance(pf.get(subk), dict):
+            pf[subk].update(live_qb_fixes)
     _pf_excl_names = {str(x.get("name", "")).strip().lower() for x in pf["excluded_players"] if isinstance(x, dict)}
     if isinstance(pf.get("questionable_players"), list):
         pf["questionable_players"] = [
@@ -300,9 +303,20 @@ def refresh_all() -> dict[str, Any]:
     s0_t = json.loads(s0_t_path.read_text(encoding="utf-8"))
     s0_t["generated_utc"] = now_iso
     s0_t["referee_assignments_week12"] = WEEK12_REFEREE_ASSIGNMENTS_2026
-    s0_qbs = dict(s0_t.get("confirmed_qb1") or {})
-    s0_qbs.update(live_qb_fixes)
-    s0_t["confirmed_qb1"] = s0_qbs
+    for subk in ("confirmed_qb1", "confirmed_qb1_simulation", "confirmed_qb1_dfs_config"):
+        sub_qbs = dict(s0_t.get(subk) or {})
+        sub_qbs.update(live_qb_fixes)
+        s0_t[subk] = sub_qbs
+    _indoor_homes = {"ARI", "ATL", "DAL", "DET", "HOU", "IND", "LAC", "LAR", "LV", "MIN", "NO"}
+    for g_blk_key in ("games", "fixtures", "scoreboard_games"):
+        if isinstance(s0_t.get(g_blk_key), list):
+            for g_row in s0_t[g_blk_key]:
+                if isinstance(g_row, dict) and _norm_tm(str(g_row.get("home_team", ""))) in _indoor_homes:
+                    g_row["is_indoor"] = True
+    if isinstance(s0_t.get("scoreboard"), dict) and isinstance(s0_t["scoreboard"].get("games"), list):
+        for g_row in s0_t["scoreboard"]["games"]:
+            if isinstance(g_row, dict) and _norm_tm(str(g_row.get("home_team", ""))) in _indoor_homes:
+                g_row["is_indoor"] = True
     s0_t_excl = [
         x for x in (s0_t.get("excluded_players") or [])
         if not (isinstance(x, dict) and str(x.get("name", "")).strip() in _stale_2024_unbans)
@@ -315,17 +329,39 @@ def refresh_all() -> dict[str, Any]:
             s0_t_excl.append(r)
     s0_t["excluded_players"] = s0_t_excl
     if isinstance(s0_t.get("excluded_player_names"), list):
-        s0_t["excluded_player_names"] = [
+        ex_names = [
             n for n in s0_t["excluded_player_names"]
             if str(n).strip() not in _stale_2024_unbans
         ]
+        ex_lower = {str(n).strip().lower() for n in ex_names}
+        for r in sunday_injuries_out:
+            if r["name"].lower() not in qb1_names and r["name"].lower() not in ex_lower:
+                ex_names.append(r["name"])
+                ex_lower.add(r["name"].lower())
+        s0_t["excluded_player_names"] = ex_names
     _s0_excl_names = {str(x.get("name", "")).strip().lower() for x in s0_t_excl if isinstance(x, dict)}
     if isinstance(s0_t.get("questionable_players"), list):
         s0_t["questionable_players"] = [
             q for q in s0_t["questionable_players"]
             if str(q.get("name", "") if isinstance(q, dict) else q).strip().lower() not in _s0_excl_names
         ]
-    s0_t_path.write_text(json.dumps(s0_t, indent=2, ensure_ascii=True) + "\n", encoding="ascii")
+    s0_encoded = json.dumps(s0_t, indent=2, ensure_ascii=True) + "\n"
+    s0_t_path.write_text(s0_encoded, encoding="ascii")
+    active_s0_path = REPO_ROOT / "data" / "published" / "stage0_truth_active.json"
+    active_s0_path.parent.mkdir(parents=True, exist_ok=True)
+    active_s0_path.write_text(s0_encoded, encoding="ascii")
+
+    # Sync is_indoor flags on espn_2026_week12_sunday_live_snapshot.json so indoor domes never take outdoor weather
+    espn_sun_path = REPO_ROOT / "data" / "engine" / "espn_2026_week12_sunday_live_snapshot.json"
+    if espn_sun_path.is_file():
+        espn_sun = json.loads(espn_sun_path.read_text(encoding="utf-8"))
+        for g_row in (espn_sun.get("games") or []):
+            if isinstance(g_row, dict):
+                hm_u = _norm_tm(str(g_row.get("home_team") or g_row.get("home") or ""))
+                if hm_u in _indoor_homes:
+                    g_row["is_indoor"] = True
+                    g_row["indoor"] = True
+        espn_sun_path.write_text(json.dumps(espn_sun, indent=2) + "\n", encoding="utf-8")
 
     cfg2_path = REPO_ROOT / "data" / "engine" / "week12_stage0_preflight_config.json"
     cfg2 = json.loads(cfg2_path.read_text(encoding="utf-8"))

@@ -4,6 +4,7 @@ import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { ToutComparison } from "@/components/home/tout-comparison";
 import { BRAND_NAME } from "@/lib/brand";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 /**
  * /vs/tout-services — SEO landing page targeting the "transparent sports
@@ -173,10 +174,10 @@ export default function VsToutServicesPage() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/methodology"
+                href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
                 className="btn-primary px-7 py-3.5 text-base"
               >
-                See the methodology →
+                {isPagePublic("/methodology") ? "See the methodology" : "See the sealed engine"}
               </Link>
               <Link
                 href="/auth/signin"

@@ -11,6 +11,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { BRAND_COLORS } from "@/lib/brand";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 const SURFACES: ReadonlyArray<{ title: string; href: string; desc: string; tag: string; accent: string }> = [
   { title: "Inside the Signal", href: "/methodology", desc: "See the reasoning, not just the number. The engine prosecutes every call.", tag: "Engine", accent: BRAND_COLORS.orbitalCyan },
@@ -43,10 +44,12 @@ export function IntelligenceLayer() {
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SURFACES.map((s) => (
+          {SURFACES.map((s) => {
+            const href = s.href === "/methodology" && !isPagePublic("/methodology") ? "/engine" : s.href;
+            return (
             <Link
               key={s.href}
-              href={s.href}
+              href={href}
               className="surface-card group relative flex flex-col overflow-hidden p-5 transition-transform duration-300 ease-out hover:-translate-y-1"
             >
               <span aria-hidden className="absolute inset-x-0 top-0 h-px opacity-70" style={{ background: `linear-gradient(90deg, transparent, ${s.accent}, transparent)` }} />
@@ -57,7 +60,8 @@ export function IntelligenceLayer() {
                 Open →
               </span>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

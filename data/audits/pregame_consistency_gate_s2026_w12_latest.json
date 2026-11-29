@@ -1,6 +1,6 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-29T15:56:15Z",
+  "generated_at_utc": "2026-11-29T17:43:14Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
@@ -12,7 +12,7 @@
   "blocking_failures": [],
   "nonblocking_advisory_flags": [],
   "advisories": [],
-  "expected_merkle_root": "17f01b4a1cb70ce0f3a979a41586f3ea051a72ee6deb6852d4ea4d3b00e5a92e",
+  "expected_merkle_root": "188e79055452d5b66c245599b5148872939d360974c511e17948469526d1d28b",
   "invariants": {
     "inv_01_structure_and_merkle_parity": {
       "id": "inv_01_structure_and_merkle_parity",
@@ -31,7 +31,7 @@
       "advisories": [],
       "details": {
         "source": "local_snapshot:stage0_truth_s2026_w12.json",
-        "age_minutes": 29.54,
+        "age_minutes": 55.01,
         "max_allowed_minutes": 1440.0,
         "matchups_checked": 0,
         "key_out_alerts": []
@@ -44,8 +44,8 @@
       "advisories": [],
       "details": {
         "source": "cached_audit:week12_sunday_unified_stack_audit_2026_11_27.json",
-        "card_matchups_count": 0,
-        "card_matchups_with_ml": 0,
+        "card_matchups_count": 6,
+        "card_matchups_with_ml": 6,
         "total_games_quoted": 11
       }
     },
@@ -55,7 +55,10 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "plays_count": 0,
+        "plays_count": 6,
+        "dominant_env": "outdoor",
+        "dominant_env_share": 0.8333,
+        "p_mean_span": 0.0368,
         "clustered": false
       }
     },
@@ -76,11 +79,94 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "evaluated_count": 0,
-        "approved_count": 0,
+        "evaluated_count": 6,
+        "approved_count": 6,
         "market_origin_conflicts": [],
         "demoted_to_pass": [],
-        "receipts": []
+        "receipts": [
+          {
+            "pickId": "w12_sun_2026_12_sea_sf_total",
+            "matchup": "SEA@SF",
+            "selection": "Under 41.5",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5866,
+            "ml_vs_spread_gap_pts": 0.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_no_cin_spread",
+            "matchup": "NO@CIN",
+            "selection": "CIN -9.5",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5816,
+            "ml_vs_spread_gap_pts": -4.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_lv_cle_spread",
+            "matchup": "LV@CLE",
+            "selection": "CLE -6.0",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5866,
+            "ml_vs_spread_gap_pts": -1.5
+          },
+          {
+            "pickId": "w12_sun_2026_12_car_tb_spread",
+            "matchup": "CAR@TB",
+            "selection": "CAR +3.0",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5866,
+            "ml_vs_spread_gap_pts": -1.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_nyg_ind_total",
+            "matchup": "NYG@IND",
+            "selection": "Over 41.5",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5866,
+            "ml_vs_spread_gap_pts": 3.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_nyj_mia_total",
+            "matchup": "NYJ@MIA",
+            "selection": "Under 39.5",
+            "decision": "APPROVED",
+            "confidence_100": "57/100",
+            "kelly_fraction": 0.026,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5651,
+            "ml_vs_spread_gap_pts": 2.0
+          }
+        ]
       }
     },
     "inv_07_cross_surface_zero_contradiction": {
@@ -112,7 +198,7 @@
       "details": {
         "snapshot_path": "data/audits/clv_prekick_snapshots_2026.jsonl",
         "write_enabled": false,
-        "new_snapshots_captured": 0,
+        "new_snapshots_captured": 6,
         "rows_written": 0,
         "total_snapshot_rows": 5
       }
@@ -245,5 +331,5 @@
       }
     }
   },
-  "gate_receipt_sha256": "b4d652236bb20db04da35cef2ff972979dd800246a2feb1e36c21806a8be9639"
+  "gate_receipt_sha256": "d6f84153812bd6e954c1d7e8727e116045650873571bb9276cfd08b7cd7390f0"
 }

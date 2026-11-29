@@ -18,11 +18,18 @@ function formatSigned(val: number): string {
   return val > 0 ? `+${val}` : String(val);
 }
 
-function standingsCopy(phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING"): {
+function standingsCopy(phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING" | "WEEK_12_SUNDAY"): {
   readonly eyebrowSuffix: string;
   readonly subtitle: string;
   readonly linkLabel: string;
 } {
+  if (phase === "WEEK_12_SUNDAY") {
+    return {
+      eyebrowSuffix: "Week 12 Sunday & MNF",
+      subtitle: "2026 NFL division and conference standings",
+      linkLabel: "View scores & the Week 12 Sunday schedule",
+    };
+  }
   if (phase === "WEEK_12_THANKSGIVING") {
     return {
       eyebrowSuffix: "Week 12 Holiday Slate",
@@ -56,7 +63,7 @@ function ConferenceStandingsTable({
           </h2>
         </div>
         <span className="font-mono text-[11px] text-ion-2">
-          Sorted by W-L%, then PD · 16 clubs
+          Sorted by W-L%, then PD | 16 clubs
         </span>
       </div>
 
@@ -125,7 +132,7 @@ export default async function StandingsPage(): Promise<JSX.Element> {
       <main id="main-content" className="mx-auto max-w-6xl space-y-10 px-5 py-12 sm:px-8">
         <header className="border-b border-mineral pb-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-plasma">
-            {feed.season} NFL Season · {copy.eyebrowSuffix}
+            {feed.season} NFL Season | {copy.eyebrowSuffix}
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight sm:text-5xl">
             AFC &amp; NFC Standings
@@ -139,9 +146,9 @@ export default async function StandingsPage(): Promise<JSX.Element> {
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-ion-2">
             <span>Updated: {feed.asOf}</span>
-            <span>·</span>
+            <span>|</span>
             <Link href="/matchups" className="text-plasma hover:text-ion-white">
-              {copy.linkLabel} →
+              {copy.linkLabel} -&gt;
             </Link>
           </div>
         </header>

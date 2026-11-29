@@ -1,9 +1,9 @@
 {
-  "seal_digest": "690d4b5dee1a4c4388999b96031af1e5306fffb177dad4e4addcc2f1fd1f0d5b",
-  "generated_at": "2026-11-29T15:54:13Z",
+  "seal_digest": "c466026570bef721ad97a06c083d2b5336a3db78035f2e746c24905b87e904b5",
+  "generated_at": "2026-11-29T17:38:20Z",
   "season": 2026,
   "week": 12,
-  "projection_source_sha256": "57044a35fd9038627ee5fbc511bf3c5decd0133692b2a781d3ea0450cd2a091c",
+  "projection_source_sha256": "9721cc20d474cd737bb8b745d0e0ae4174d8cf81efddc7b43ba6d3b1c0bf7292",
   "counts": {
     "evaluated": 28,
     "publish": 0,
@@ -11,6 +11,20 @@
     "pass": 18
   },
   "main": [
+    {
+      "matchup": "SEA @ SF",
+      "category": "PASS",
+      "selection": "Sunday Slate Member Release (Sealed)",
+      "decision": "PASS",
+      "publishAllowed": false,
+      "model_p": 0.5,
+      "market_p": 0.5,
+      "edge": 0.0,
+      "model_median": 0.0,
+      "rationale": "Member-only ticket verified for SEA @ SF. Public surface stays withheld until kickoff.",
+      "confidence_display": "72/100",
+      "market_line": 0.0
+    },
     {
       "matchup": "NO @ CIN",
       "category": "PASS",
@@ -22,11 +36,11 @@
       "edge": 0.0,
       "model_median": 0.0,
       "rationale": "Member-only ticket verified for NO @ CIN. Public surface stays withheld until kickoff.",
-      "confidence_display": "78/100",
+      "confidence_display": "72/100",
       "market_line": 0.0
     },
     {
-      "matchup": "NYG @ IND",
+      "matchup": "LV @ CLE",
       "category": "PASS",
       "selection": "Sunday Slate Member Release (Sealed)",
       "decision": "PASS",
@@ -35,12 +49,12 @@
       "market_p": 0.5,
       "edge": 0.0,
       "model_median": 0.0,
-      "rationale": "Member-only ticket verified for NYG @ IND. Public surface stays withheld until kickoff.",
-      "confidence_display": "60/100",
+      "rationale": "Member-only ticket verified for LV @ CLE. Public surface stays withheld until kickoff.",
+      "confidence_display": "72/100",
       "market_line": 0.0
     },
     {
-      "matchup": "NYG @ IND",
+      "matchup": "CAR @ TB",
       "category": "PASS",
       "selection": "Sunday Slate Member Release (Sealed)",
       "decision": "PASS",
@@ -49,22 +63,8 @@
       "market_p": 0.5,
       "edge": 0.0,
       "model_median": 0.0,
-      "rationale": "Member-only ticket verified for NYG @ IND. Public surface stays withheld until kickoff.",
-      "confidence_display": "77/100",
-      "market_line": 0.0
-    },
-    {
-      "matchup": "NYJ @ MIA",
-      "category": "PASS",
-      "selection": "Sunday Slate Member Release (Sealed)",
-      "decision": "PASS",
-      "publishAllowed": false,
-      "model_p": 0.5,
-      "market_p": 0.5,
-      "edge": 0.0,
-      "model_median": 0.0,
-      "rationale": "Member-only ticket verified for NYJ @ MIA. Public surface stays withheld until kickoff.",
-      "confidence_display": "57/100",
+      "rationale": "Member-only ticket verified for CAR @ TB. Public surface stays withheld until kickoff.",
+      "confidence_display": "72/100",
       "market_line": 0.0
     }
   ],
@@ -76,26 +76,12 @@
       "selection": "NO +9.5",
       "decision": "PASS",
       "publishAllowed": false,
-      "model_p": 0.3198,
+      "model_p": 0.3957,
       "market_p": 0.4924,
-      "edge": -0.1726,
-      "model_median": 41.0,
+      "edge": -0.0967,
+      "model_median": 40.0,
       "rationale": "Pass discipline holds on NO @ CIN (NO +9.5) played outdoors (49.8F, wind 10.7 mph) under Scott Novak: post-calibration probability stays inside the no-bet margin after vig.",
       "confidence_display": "51/100",
-      "market_line": 0.0
-    },
-    {
-      "matchup": "NO @ CIN",
-      "category": "PASS",
-      "selection": "CIN -9.5",
-      "decision": "PASS",
-      "publishAllowed": false,
-      "model_p": 0.6533,
-      "market_p": 0.5076,
-      "edge": 0.1457,
-      "model_median": 41.0,
-      "rationale": "Pass discipline holds on NO @ CIN (CIN -9.5) played outdoors (49.8F, wind 10.7 mph) under Scott Novak: post-calibration probability stays inside the no-bet margin after vig.",
-      "confidence_display": "72/100",
       "market_line": 0.0
     },
     {
@@ -104,10 +90,10 @@
       "selection": "Over 48.5",
       "decision": "PASS",
       "publishAllowed": false,
-      "model_p": 0.2668,
-      "market_p": 0.4924,
-      "edge": -0.2256,
-      "model_median": 41.0,
+      "model_p": 0.2429,
+      "market_p": 0.4913,
+      "edge": -0.2484,
+      "model_median": 40.0,
       "rationale": "Pass discipline holds on NO @ CIN (Over 48.5) played outdoors (49.8F, wind 10.7 mph) under Scott Novak: post-calibration probability stays inside the no-bet margin after vig.",
       "confidence_display": "51/100",
       "market_line": 0.0
@@ -118,10 +104,10 @@
       "selection": "Under 48.5",
       "decision": "PASS",
       "publishAllowed": false,
-      "model_p": 0.7299,
-      "market_p": 0.5076,
-      "edge": 0.2223,
-      "model_median": 41.0,
+      "model_p": 0.754,
+      "market_p": 0.5087,
+      "edge": 0.2453,
+      "model_median": 40.0,
       "rationale": "Pass discipline holds on NO @ CIN (Under 48.5) played outdoors (49.8F, wind 10.7 mph) under Scott Novak: post-calibration probability stays inside the no-bet margin after vig.",
       "confidence_display": "72/100",
       "market_line": 0.0
@@ -265,6 +251,20 @@
       "rationale": "Pass discipline holds on ATL @ MIN (Under 41.5) played indoors under Shawn Smith: post-calibration probability stays inside the no-bet margin after vig.",
       "confidence_display": "72/100",
       "market_line": 0.0
+    },
+    {
+      "matchup": "TEN @ JAX",
+      "category": "PASS",
+      "selection": "TEN +13.5",
+      "decision": "PASS",
+      "publishAllowed": false,
+      "model_p": 0.6232,
+      "market_p": 0.488,
+      "edge": 0.1352,
+      "model_median": 42.0,
+      "rationale": "Pass discipline holds on TEN @ JAX (TEN +13.5) played outdoors (66.7F, wind 4.8 mph) under Bill Vinovich: post-calibration probability stays inside the no-bet margin after vig.",
+      "confidence_display": "72/100",
+      "market_line": 0.0
     }
   ],
   "watch": {
@@ -278,7 +278,7 @@
         "model_p": 0.52,
         "market_p": 0.5,
         "edge": 0.02,
-        "model_median": 9.0,
+        "model_median": 8.8,
         "rationale": "Opening quarter tempo watch for NO @ CIN under Scott Novak; pre-kickoff member triggers stay sealed.",
         "confidence_display": "52/100",
         "market_line": 9.5,

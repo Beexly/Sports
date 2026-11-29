@@ -4,6 +4,7 @@ import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { BRAND_NAME, BRAND_TAGLINE, SUPPORT_EMAIL } from "@/lib/brand";
 import { MARKET_IMPLIED_CALIBRATION_CLAIM } from "@/lib/picks/market-implied-display";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: "About",
@@ -116,8 +117,11 @@ export default function AboutPage() {
               . Replies typically within one business day.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/methodology" className="btn btn-primary">
-                Read the methodology →
+              <Link
+                href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
+                className="btn btn-primary"
+              >
+                {isPagePublic("/methodology") ? "Read the methodology" : "See the sealed engine"}
               </Link>
               <Link href="/contact" className="btn btn-ghost">
                 All inboxes

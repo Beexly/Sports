@@ -34,6 +34,7 @@ import { BRAND_NAME } from "@/lib/brand";
 import { NUMERIC_TEXT_CLASS } from "@/lib/format/stat";
 import { loadMarketCalibrationBacktest } from "@/lib/calibration/market-backtest";
 import { loadEloVsMarketBacktest } from "@/lib/calibration/elo-backtest";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const metadata: Metadata = {
   title: { absolute: `Market calibration baseline · ${BRAND_NAME}` },
@@ -272,10 +273,10 @@ export default async function MarketCalibrationPage() {
               Back to the Proof Room →
             </Link>
             <Link
-              href="/methodology"
+              href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
               className="rounded-lg border border-mineral px-4 py-2 text-sm text-ion-1 hover:bg-eclipse/80"
             >
-              Methodology →
+              {isPagePublic("/methodology") ? "Methodology" : "The Sealed Engine"}
             </Link>
           </div>
         </div>

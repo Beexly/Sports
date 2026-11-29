@@ -3976,10 +3976,12 @@ export function getActiveUpcomingWriteups(now: Date = new Date()): CoachGameWrit
     const kMs = Date.parse(w.kickoff);
     return Number.isNaN(kMs) || kMs >= cutoffMs;
   });
-  // Fall back to the full slate when all games have kicked off,
-  // ensuring the live storefront never wipes to 0 during mid-week transitions.
+  // Fall back to active Week 12 Sunday/MNF writeups when all games have kicked off,
+  // ensuring the live storefront never falls back to stale prior-week slates.
   if (filtered.length === 0) {
-    return [...LIVE_SLATE_COACH_WRITEUPS];
+    return WEEK12_SUNDAY_COACH_WRITEUPS.length > 0
+      ? [...WEEK12_SUNDAY_COACH_WRITEUPS]
+      : [...LIVE_SLATE_COACH_WRITEUPS];
   }
   return filtered;
 }
@@ -4014,7 +4016,8 @@ export function filterWriteupsForWindowSlot(
         w.windowSlot === "SUN_EARLY" ||
         w.windowSlot === "SUN_LATE" ||
         w.windowSlot === "SUN_MAIN" ||
-        w.windowSlot === "SNF"
+        w.windowSlot === "SNF" ||
+        w.windowSlot === "MNF"
       );
     }
     return w.windowSlot === windowSlot;

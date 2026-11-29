@@ -1,10 +1,131 @@
 {
   "schema": "gse_week12_sunday_calibrated_card_v1",
-  "generated_at_utc": "2026-11-29T15:53:26Z",
+  "generated_at_utc": "2026-11-29T17:36:52Z",
   "slate_key": "w12_sunday_11game_sniper",
   "walkforward_verified_positive": true,
   "walkforward_record": "24-6-0",
-  "sniper_card": [],
+  "sniper_card": [
+    {
+      "pickId": "w12_sun_2026_12_sea_sf_total",
+      "gameId": "2026_12_SEA_SF",
+      "matchup": "SEA@SF",
+      "market": "TOTAL",
+      "selection": "Under 41.5",
+      "line": 41.5,
+      "american_odds": -116,
+      "grade": "ELITE_PLAY",
+      "tier": "SNIPER_TIER_A",
+      "confidence": "72/100",
+      "p_mean": 0.6101,
+      "p_low_90": 0.602,
+      "p_high_90": 0.6182,
+      "market_fair_prob": 0.5142,
+      "edge": 0.0959,
+      "units": "1.0u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-29T21:25:00Z"
+    },
+    {
+      "pickId": "w12_sun_2026_12_no_cin_spread",
+      "gameId": "2026_12_NO_CIN",
+      "matchup": "NO@CIN",
+      "market": "SPREAD",
+      "selection": "CIN -9.5",
+      "line": -9.5,
+      "american_odds": -113,
+      "grade": "ELITE_PLAY",
+      "tier": "SNIPER_TIER_A",
+      "confidence": "72/100",
+      "p_mean": 0.5897,
+      "p_low_90": 0.5816,
+      "p_high_90": 0.5978,
+      "market_fair_prob": 0.5076,
+      "edge": 0.0821,
+      "units": "0.75u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-29T18:00:00Z"
+    },
+    {
+      "pickId": "w12_sun_2026_12_lv_cle_spread",
+      "gameId": "2026_12_LV_CLE",
+      "matchup": "LV@CLE",
+      "market": "SPREAD",
+      "selection": "CLE -6.0",
+      "line": -6.0,
+      "american_odds": -110,
+      "grade": "ELITE_PLAY",
+      "tier": "SNIPER_TIER_A",
+      "confidence": "72/100",
+      "p_mean": 0.5973,
+      "p_low_90": 0.5892,
+      "p_high_90": 0.6054,
+      "market_fair_prob": 0.5011,
+      "edge": 0.0962,
+      "units": "0.50u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-30T01:20:00Z"
+    },
+    {
+      "pickId": "w12_sun_2026_12_car_tb_spread",
+      "gameId": "2026_12_CAR_TB",
+      "matchup": "CAR@TB",
+      "market": "SPREAD",
+      "selection": "CAR +3.0",
+      "line": 3.0,
+      "american_odds": -107,
+      "grade": "ELITE_PLAY",
+      "tier": "SNIPER_TIER_A",
+      "confidence": "72/100",
+      "p_mean": 0.5977,
+      "p_low_90": 0.5896,
+      "p_high_90": 0.6058,
+      "market_fair_prob": 0.4945,
+      "edge": 0.1032,
+      "units": "0.50u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-12-01T01:15:00Z"
+    },
+    {
+      "pickId": "w12_sun_2026_12_nyg_ind_total",
+      "gameId": "2026_12_NYG_IND",
+      "matchup": "NYG@IND",
+      "market": "TOTAL",
+      "selection": "Over 41.5",
+      "line": 41.5,
+      "american_odds": -112,
+      "grade": "STRONG_PLAY",
+      "tier": "SNIPER_TIER_A",
+      "confidence": "72/100",
+      "p_mean": 0.5975,
+      "p_low_90": 0.5894,
+      "p_high_90": 0.6056,
+      "market_fair_prob": 0.5055,
+      "edge": 0.092,
+      "units": "0.50u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-11-29T18:00:00Z"
+    },
+    {
+      "pickId": "w12_sun_2026_12_nyj_mia_total",
+      "gameId": "2026_12_NYJ_MIA",
+      "matchup": "NYJ@MIA",
+      "market": "TOTAL",
+      "selection": "Under 39.5",
+      "line": 39.5,
+      "american_odds": -104,
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "72/100",
+      "p_mean": 0.5733,
+      "p_low_90": 0.5651,
+      "p_high_90": 0.5815,
+      "market_fair_prob": 0.487,
+      "edge": 0.0863,
+      "units": "0.25u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-29T18:00:00Z"
+    }
+  ],
   "started_historical_sniper_items": [],
   "player_prop_projections": [
     {
@@ -1470,7 +1591,7 @@
           "Jalen Davis (CB): Injured Reserve",
           "Andrei Iosivas (WR): Questionable",
           "Dalton Risner (G): Out",
-          "Tee Higgins (WR): Questionable",
+          "Tee Higgins (WR): Out",
           "Oren Burks (LB): Injured Reserve"
         ]
       },
@@ -4890,5 +5011,13 @@
       ],
       "approved_selection": "PASS"
     }
-  ]
+  ],
+  "neon_council_audit": {
+    "audited_at_utc": "2026-11-29T17:36:52Z",
+    "dropped_pick_ids": [
+      "w12_sun_2026_12_was_ari_spread"
+    ],
+    "drop_reason": "Neon Council unanimous drop: weakest edge (+4.73% at -116), -2d rest (5v7), ARI market buyback (-7.0 -> -6.5), 2026 Dome Spreads 45.10% (23-28), Daniels 19.9% quick pressure + Tunsil/Diggs/Payne IR.",
+    "anchor_pick_id": "w12_sun_2026_12_sea_sf_total"
+  }
 }

@@ -51,7 +51,7 @@ export default async function DfsSuitePage() {
 
   const boardCount = salaryIsReal && dfs ? dfs.rows.length : engineRows.length;
   const slateLabel = slate
-    ? `NFL · ${slate.slateGames} game${slate.slateGames === 1 ? "" : "s"} in the window · measured through Week ${slate.measuredThroughWeek}`
+    ? `NFL | ${slate.slateGames} game${slate.slateGames === 1 ? "" : "s"} in the window | measured through Week ${slate.measuredThroughWeek}`
     : "Weekly NFL DFS Slate Active";
   const measuredCopy = slate && engineRows.length > 0
     ? `${slateLabel}. Lineup builds start with offensive and defensive line matchups, injury reports, and target roles before comparing against salaries last.`
@@ -63,10 +63,12 @@ export default async function DfsSuitePage() {
       : `DFS salary board pricing is gated to active Fantasy, Pro, and DFS Pack members. ${measuredCopy}`;
 
   // Staleness law: fixtures that have already kicked off never render as a live
-  // preview. When nothing is upcoming the section states that plainly and points
-  // at the real schedule instead of recycling an expired week's board.
+  // preview. Exclude only the historical JAX @ BAL TNF fixture while keeping
+  // active Week 12 games like TEN @ JAX and BAL @ HOU.
   const upcomingPreviews = upcomingOnly(getActiveUpcomingWriteups()).filter(
-    (w) => w.windowSlot !== "TNF" && !/JAX\s*@\s*BAL|Jacksonville|Baltimore/i.test(w.matchup),
+    (w) =>
+      w.windowSlot !== "TNF" &&
+      !/^(?:Jacksonville\s+Jaguars\s*@\s*Baltimore\s+Ravens|JAX\s*@\s*BAL)$/i.test(w.matchup.trim()),
   );
 
   const dfsPackage =
@@ -91,7 +93,7 @@ export default async function DfsSuitePage() {
 
   return (
     <FantasyShell
-      eyebrow="Daily Fantasy Football · DraftKings Lineups"
+      eyebrow="Daily Fantasy Football | DraftKings Lineups"
       accent="cyan"
       projectionsBadge={false}
       title={
@@ -106,7 +108,7 @@ export default async function DfsSuitePage() {
       note={note}
       wide
     >
-      {/* ── SECTION 1: HOW WE BUILD DFS LINEUPS ── */}
+      {/* -- SECTION 1: HOW WE BUILD DFS LINEUPS -- */}
       <section
         id="dfs-methodology-writeup"
         data-testid="dfs-writeup-dossier"
@@ -114,7 +116,7 @@ export default async function DfsSuitePage() {
       >
         <div className="border-b border-mineral pb-5">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-plasma">
-            How We Build Rosters · Film &amp; Trench Matchups → Target Roles → Salary Cap Last
+            How We Build Rosters | Film &amp; Trench Matchups -&gt; Target Roles -&gt; Salary Cap Last
           </p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-ion-white sm:text-3xl">
             How We Break Down the Slate for Cash Games &amp; Tournaments
@@ -181,7 +183,7 @@ export default async function DfsSuitePage() {
 
       <LineupDoctorPanel canSeeRepairs={viewer.canUseFantasyFull} />
 
-      {/* ── SECTION 2: GAME-BY-GAME DFS ENVIRONMENT PREVIEWS (FREE STORYLINES ONLY) ── */}
+      {/* -- SECTION 2: GAME-BY-GAME DFS ENVIRONMENT PREVIEWS (FREE STORYLINES ONLY) -- */}
       <section className="surface-card mb-8 border border-mineral bg-eclipse p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mineral pb-4">
           <div>
@@ -236,7 +238,7 @@ export default async function DfsSuitePage() {
                     Pace: <strong className="text-ion-white">{w.paceOfPlay.neutralSecPerSnap}s / snap</strong>
                   </span>
                   <span className="border border-plasma/40 bg-plasma/10 px-2.5 py-1 text-plasma">
-                    🔒 Official Spread, Total &amp; DFS Stack Locked
+                    [LOCKED] Official Spread, Total &amp; DFS Stack Locked
                   </span>
                 </div>
               </div>
@@ -259,14 +261,14 @@ export default async function DfsSuitePage() {
                 </div>
               </div>
               <div className="mt-4 border-t border-mineral/40 pt-3 font-mono text-xs text-plasma">
-                🔒 Showdown Captain Picks, Cash Core, Tournament Stack &amp; Official Game Calls Unlock Below
+                [LOCKED] Showdown Captain Picks, Cash Core, Tournament Stack &amp; Official Game Calls Unlock Below
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── SECTION 2B: TOURNAMENT PORTFOLIO BUILDER (PLAIN-ENGLISH SUMMARY) ── */}
+      {/* -- SECTION 2B: TOURNAMENT PORTFOLIO BUILDER (PLAIN-ENGLISH SUMMARY) -- */}
       <section className="surface-card mb-8 border border-mineral bg-eclipse p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mineral pb-4">
           <div>
@@ -315,19 +317,19 @@ export default async function DfsSuitePage() {
         </div>
       </section>
 
-      {/* ── SECTION 3: IN-PLACE PAYWALL REVEAL CARDS FOR DFS & ALL-ACCESS PACKS ── */}
+      {/* -- SECTION 3: IN-PLACE PAYWALL REVEAL CARDS FOR DFS & ALL-ACCESS PACKS -- */}
       <section className="mb-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-plasma">
-              Instant On-Screen Unlock · Cash Cores, Showdown Captains &amp; Tournament Stacks
+              Instant On-Screen Unlock | Cash Cores, Showdown Captains &amp; Tournament Stacks
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold text-ion-white">
               Unlock Full DFS Lineup Cores &amp; Official Game Picks
             </h2>
           </div>
           <Link href="/packages" className="font-mono text-xs text-orbital-cyan underline">
-            View All Football Packs →
+            View All Football Packs -&gt;
           </Link>
         </div>
 
@@ -351,7 +353,7 @@ export default async function DfsSuitePage() {
         </div>
       </section>
 
-      {/* ── SECTION 4: ENTITLEMENT-GATED SALARY & PLAYER POOL LEDGER ── */}
+      {/* -- SECTION 4: ENTITLEMENT-GATED SALARY & PLAYER POOL LEDGER -- */}
       <section id="salary-board" className="surface-card p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-semibold text-ion-white">
@@ -359,8 +361,8 @@ export default async function DfsSuitePage() {
           </h2>
           <span className="font-mono text-[10px] uppercase tracking-widest text-orbital-cyan">
             {salaryIsReal
-              ? `Licensed DFS feed · ${boardCount} priced rows`
-              : `${boardCount} active players · salaries gated`}
+              ? `Licensed DFS feed | ${boardCount} priced rows`
+              : `${boardCount} active players | salaries gated`}
           </span>
         </div>
 

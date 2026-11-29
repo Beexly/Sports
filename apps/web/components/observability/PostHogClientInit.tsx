@@ -33,31 +33,40 @@ type AuthSession = {
 
 export function PostHogClientInit(): null {
   useEffect(() => {
-    // posthog-js captures initial + History API SPA $pageview events (capture_pageview: "history_change").
-    initPostHogClient();
-  }, []);
-
-  useEffect(() => {
     let cancelled = false;
 
+    // posthog-js captures initial + History API SPA $pageview events (capture_pageview: "history_change").
+    const clientReady = initPostHogClient();
+    if (!clientReady) {
+      return;
+    }
+
     async function identifyAuthenticatedUser() {
+      let previousUserId: string | null = null;
       try {
-        const previousUserId = sessionStorage.getItem(identityStorageKey);
-        const hasSessionCookie =
-          typeof document !== "undefined" &&
-          /(?:next-auth|authjs)\.session-token=/.test(document.cookie);
-        if (!hasSessionCookie && !previousUserId) {
-          return;
-        }
-        const response = await fetch("/api/auth/session");
+        previousUserId = sessionStorage.getItem(identityStorageKey);
+      } catch {
+        previousUserId = null;
+      }
+
+      try {
+        // Session cookies are HttpOnly, so query /api/auth/session directly on mount.
+        const response = await fetch("/api/auth/session", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
         if (!response.ok) return;
-        const session = (await response.json()) as AuthSession;
-        const user = session.user;
+        const session = (await response.json()) as AuthSession | null;
+        const user = session?.user;
         if (cancelled) return;
 
         if (!user?.id) {
           if (previousUserId) {
-            sessionStorage.removeItem(identityStorageKey);
+            try {
+              sessionStorage.removeItem(identityStorageKey);
+            } catch {
+              // Ignore restricted storage environments.
+            }
             resetPostHogIdentity();
           }
           return;
@@ -66,7 +75,11 @@ export function PostHogClientInit(): null {
         identifyPostHogUser(user.id, {
           role: user.role ?? undefined,
         });
-        sessionStorage.setItem(identityStorageKey, user.id);
+        try {
+          sessionStorage.setItem(identityStorageKey, user.id);
+        } catch {
+          // Ignore restricted storage environments.
+        }
       } catch {
         // The session endpoint is best-effort for analytics and must not affect auth.
       }

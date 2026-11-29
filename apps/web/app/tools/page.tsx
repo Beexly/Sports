@@ -6,6 +6,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal, Stagger } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 /**
  * /tools - the free public calculators hub.
@@ -208,8 +209,11 @@ export default function ToolsHubPage(): JSX.Element {
                 itself reads the board.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href="/methodology" className="btn btn-primary">
-                  Read the methodology
+                <Link
+                  href={isPagePublic("/methodology") ? "/methodology" : "/engine"}
+                  className="btn btn-primary"
+                >
+                  {isPagePublic("/methodology") ? "Read the methodology" : "See the sealed engine"}
                 </Link>
                 <Link href="/board" className="btn btn-ghost">
                   Today&apos;s board

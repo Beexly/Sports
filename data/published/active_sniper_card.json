@@ -1,9 +1,9 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-29T15:53:26.252218+00:00",
-  "status": "PASS",
+  "generated_at_utc": "2026-11-29T17:36:52Z",
+  "status": "ACTIVE",
   "unlocked": true,
-  "max_plays_per_week": 5,
+  "max_plays_per_week": 8,
   "walkforward_summary": {
     "oos_weeks": "4-11",
     "record": "24-6-0",
@@ -14,5 +14,109 @@
     "outdoor_ece": 0.0293,
     "verified_positive": true
   },
-  "plays": []
+  "execution_receipt": {
+    "schema": "gse.sovereign_execution_receipt.v1",
+    "gates_1_to_5_pass": true,
+    "kernels_invoked_count": 556,
+    "engine_commit": "6e48e207368fad385f07e6eb447dea45cad0829a",
+    "dag_stages_executed": [
+      "S1_ASOF_LEAK_GUARD_AND_POLARITY",
+      "S2_SWITCHING_LDS_QB_AND_GRAPH_LAPLACIAN",
+      "S3_MASKED_SINKHORN_AND_COUPLED_RGI_SIMPLEX",
+      "S4_UNIVERSE_PHYSICS_CIRCADIAN_BIOMECHANICS",
+      "S5_ZERO_BOOKMAKER_FWL_MP_LOWDIN_WHITENING",
+      "S6_GBDT45_AND_COUPLED_EQUILIBRIUM_FUSION",
+      "S7_RQMC_TO_MIN_KL_KEY_NUMBER_TILTING",
+      "S8_HARVEY_HETEROSKEDASTIC_NACI_AND_ESS_ABSTAIN",
+      "S9_POSTGAME_MURPHY_HLN_MCS_SUPERMARTINGALE"
+    ],
+    "merkle_root": "188e79055452d5b66c245599b5148872939d360974c511e17948469526d1d28b",
+    "receipt_sha256": "0c7b72012163252a1c9e59425c88f30eab89dc8c51a0ad00d6d40c985903da3e"
+  },
+  "plays": [
+    {
+      "id": "w12_sun_2026_12_sea_sf_total",
+      "gameId": "2026_12_SEA_SF",
+      "market": "TOTAL",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T21:25:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T17:36:52Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_no_cin_spread",
+      "gameId": "2026_12_NO_CIN",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T17:36:52Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_lv_cle_spread",
+      "gameId": "2026_12_LV_CLE",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-30T01:20:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T17:36:52Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_car_tb_spread",
+      "gameId": "2026_12_CAR_TB",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-01T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T17:36:52Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_nyg_ind_total",
+      "gameId": "2026_12_NYG_IND",
+      "market": "TOTAL",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T17:36:52Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_nyj_mia_total",
+      "gameId": "2026_12_NYJ_MIA",
+      "market": "TOTAL",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T17:36:52Z"
+      }
+    }
+  ]
 }

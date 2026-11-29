@@ -1,10 +1,59 @@
 {
   "schema": "gse_merkle_slate_commitment_v1",
   "slateKey": "w12_sunday_11game_sniper",
-  "frozenAtUtc": "2026-11-29T15:53:26Z",
-  "committed_count": 0,
-  "merkle_root": "17f01b4a1cb70ce0f3a979a41586f3ea051a72ee6deb6852d4ea4d3b00e5a92e",
-  "leaves": [],
+  "frozenAtUtc": "2026-11-29T17:36:52Z",
+  "committed_count": 6,
+  "merkle_root": "188e79055452d5b66c245599b5148872939d360974c511e17948469526d1d28b",
+  "leaves": [
+    {
+      "pickId": "w12_sun_2026_12_sea_sf_total",
+      "canonicalPayload": "2026_12_SEA_SF|TOTAL|Under 41.5|41.5|-116|ELITE_PLAY|2026-11-29T21:25:00Z",
+      "contentHash": "fc0e907e614c0916db77aad5c16caea7d4113aa0c0464ad68fe5a6630783f86c",
+      "frozenAt": "2026-11-29T17:36:52Z",
+      "kickoffAt": "2026-11-29T21:25:00Z",
+      "grade": "ELITE_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_no_cin_spread",
+      "canonicalPayload": "2026_12_NO_CIN|SPREAD|CIN -9.5|-9.5|-113|ELITE_PLAY|2026-11-29T18:00:00Z",
+      "contentHash": "f2e0e3db009467946d129b1b7d50e8d269c3d9097c602c23550041dcd31e1ecf",
+      "frozenAt": "2026-11-29T17:36:52Z",
+      "kickoffAt": "2026-11-29T18:00:00Z",
+      "grade": "ELITE_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_lv_cle_spread",
+      "canonicalPayload": "2026_12_LV_CLE|SPREAD|CLE -6.0|-6.0|-110|ELITE_PLAY|2026-11-30T01:20:00Z",
+      "contentHash": "08238a4e14ec87cc166752058768dd4366519911a94c9abccdb8804a25c99c35",
+      "frozenAt": "2026-11-29T17:36:52Z",
+      "kickoffAt": "2026-11-30T01:20:00Z",
+      "grade": "ELITE_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_car_tb_spread",
+      "canonicalPayload": "2026_12_CAR_TB|SPREAD|CAR +3.0|3.0|-107|ELITE_PLAY|2026-12-01T01:15:00Z",
+      "contentHash": "2b31503dd5b4c47af84094a6079b2eb856e9ed307e462f59383d4624f619e0af",
+      "frozenAt": "2026-11-29T17:36:52Z",
+      "kickoffAt": "2026-12-01T01:15:00Z",
+      "grade": "ELITE_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_nyg_ind_total",
+      "canonicalPayload": "2026_12_NYG_IND|TOTAL|Over 41.5|41.5|-112|ELITE_PLAY|2026-11-29T18:00:00Z",
+      "contentHash": "22b7a683880be7a0a3328ba856b7b0ab8b329a31d1b75e947324833d200bc74d",
+      "frozenAt": "2026-11-29T17:36:52Z",
+      "kickoffAt": "2026-11-29T18:00:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_nyj_mia_total",
+      "canonicalPayload": "2026_12_NYJ_MIA|TOTAL|Under 39.5|39.5|-104|STRONG_PLAY|2026-11-29T18:00:00Z",
+      "contentHash": "0416c7934dbe8cb2d3a47454cc8873a19c187c2e181b2050c67af98a054dc645",
+      "frozenAt": "2026-11-29T17:36:52Z",
+      "kickoffAt": "2026-11-29T18:00:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
   "targets": {
     "neon_configured": false,
     "r2_configured": false

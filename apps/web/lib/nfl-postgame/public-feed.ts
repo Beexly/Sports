@@ -36,7 +36,7 @@ export interface SlateGameItem {
 }
 
 export interface ActiveNflSlateBanner {
-  readonly phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING";
+  readonly phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING" | "WEEK_12_SUNDAY";
   readonly week: 11 | 12;
   readonly eyebrow: string;
   readonly headline: string;
@@ -516,6 +516,8 @@ export const BLACK_FRIDAY_BANNER_UTC_MS = Date.parse("2026-11-27T06:00:00Z");
 export const BLACK_FRIDAY_KICKOFF_UTC_MS = Date.parse("2026-11-27T20:00:00Z");
 /** Kickoff + 4h30m: past this the banner stops calling the game live (covers overtime). */
 export const BLACK_FRIDAY_FINAL_UTC_MS = Date.parse("2026-11-28T00:30:00Z");
+/** Transition to the Week 12 Sunday & MNF slate banner once Black Friday has settled. */
+export const WEEK12_SUNDAY_BANNER_UTC_MS = Date.parse("2026-11-28T12:00:00Z");
 
 const BLACK_FRIDAY_TEAMS = "Denver Broncos @ Pittsburgh Steelers";
 const BLACK_FRIDAY_THANKSGIVING_FINALS =
@@ -525,6 +527,17 @@ export function resolveActiveNflSlateBanner(
   now: Date = new Date(),
   mnfFinal = false,
 ): ActiveNflSlateBanner {
+  if (now.getTime() >= WEEK12_SUNDAY_BANNER_UTC_MS) {
+    const blackFridayFinal = WEEK12_FINAL_RESULTS["DEN @ PIT"]?.scoreLine ?? "DEN 5 @ PIT 27";
+    return {
+      phase: "WEEK_12_SUNDAY",
+      week: 12,
+      eyebrow: "Active NFL Slate | Week 12 Sunday & MNF",
+      headline: `Week 12 Sunday Main Slate (${WEEK12_SUNDAY_ONLY_GAMES.length} Games) + MNF CAR @ TB`,
+      summary: `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. Week 12 Sunday (${WEEK12_SUNDAY_ONLY_GAMES.length} games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`,
+      games: WEEK12_SUNDAY_SCHEDULE,
+    };
+  }
   if (now.getTime() >= BLACK_FRIDAY_BANNER_UTC_MS) {
     // Never call a kicked-off game "Today" or a finished game "Live": the
     // banner is read on the public /matchups page for the rest of the weekend.
