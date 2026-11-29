@@ -142,3 +142,15 @@ def test_quarantine_gate_blocks_negative_ev_and_missing_eligibility() -> None:
         tier_a_gate,
     )
     assert neg_ev["publishAllowed"] is False
+
+    # Round-2 regressions: 2D/float RPS rejected, CRPS length mismatch raises, 1-cluster fails closed
+    with pytest.raises(ValueError):
+        ranked_probability_score([[0.2, 0.8], [0.8, 0.2]], [[0], [1]])
+    with pytest.raises(ValueError):
+        ranked_probability_score([[0.2, 0.8], [0.8, 0.2]], [0.5, 1.5])
+    with pytest.raises(ValueError):
+        empirical_crps([[1.0, 2.0], [3.0, 4.0]], [1.5])
+    cls_one = merkle_flores_paired_score_ci([0.6, 0.6], [0.5, 0.5], [1, 1], cluster_ids=["g1", "g1"])
+    assert cls_one["status"] == "INSUFFICIENT_CLUSTERS"
+    assert cls_one["statistically_better_brier"] is False
+

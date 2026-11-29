@@ -55,6 +55,9 @@ def test_strict_college_vs_nfl_separation_and_zero_multigrain_bleed() -> None:
     assert sp_ncaaf["multigrain_team_posteriors"]["away"]["matched"] is False
     assert sp_ncaaf["multigrain_team_posteriors"]["home"]["matched"] is False
     assert sp_ncaaf["connected_dossier_crosscheck"]["matched"] is False
+    assert sp_ncaaf["xsituational_and_settlement_audit"]["xsweep_profiles_loaded"] == {}
+    assert sp_ncaaf["equation_21419_audit"]["evaluated"] is False
+    assert sp_ncaaf["equation_21419_audit"]["orthogonal_residual_delta_logit"] == 0.0
 
 
 def test_action_network_matcher_blocks_week_and_qualifier_collisions() -> None:
@@ -131,7 +134,7 @@ def test_action_network_matcher_blocks_week_and_qualifier_collisions() -> None:
     )
     assert bad_qual_match is None
 
-    # 3. Genuine same-day matchup matches cleanly
+    # 3. Genuine same-day matchup matches cleanly; Florida != Florida Atlantic and Miami != Miami (OH)
     good = _match_an_game(
         {
             "away_abbr": "GT",
@@ -143,6 +146,31 @@ def test_action_network_matcher_blocks_week_and_qualifier_collisions() -> None:
         parsed,
     )
     assert good is not None and good["an_game_id"] == 999002
+
+    fau_match = _match_an_game(
+        {
+            "away_abbr": "FAU",
+            "home_abbr": "UGA",
+            "away_name": "Florida Atlantic Owls",
+            "home_name": "Georgia Bulldogs",
+            "date_utc": "2026-11-28T20:30Z",
+        },
+        _parse_action_network_games({
+            "games": [{
+                "id": 777001,
+                "status": "scheduled",
+                "start_time": "2026-11-28T20:30:00Z",
+                "away_team_id": 1,
+                "home_team_id": 2,
+                "teams": [
+                    {"id": 1, "abbr": "FLA", "full_name": "Florida Gators", "display_name": "Florida"},
+                    {"id": 2, "abbr": "UGA", "full_name": "Georgia Bulldogs", "display_name": "Georgia"},
+                ],
+                "markets": {},
+            }]
+        }),
+    )
+    assert fau_match is None
 
 
 def test_simulation_conservation_dispersion_and_walkforward_oos() -> None:
@@ -256,6 +284,24 @@ def test_weather_nws_timezone_wind_range_zero_temp_and_fail_closed(monkeypatch) 
     assert wx_fail["source"] == "weather_unavailable_fail_closed"
     assert wx_fail["weather_available"] is False
     assert wx_fail["wind_mph"] == 0.0
+
+
+def test_geocoding_exact_state_prevents_in_illinois_collision(monkeypatch) -> None:
+    def _fake_geo(url: str, timeout: int = 8):
+        if "geocoding-api.open-meteo.com" in url:
+            return {
+                "results": [
+                    {"country_code": "US", "admin1": "Illinois", "latitude": 40.484, "longitude": -88.993, "elevation": 243},
+                    {"country_code": "US", "admin1": "Indiana", "latitude": 39.165, "longitude": -86.526, "elevation": 235},
+                ]
+            }
+        return {"hourly": {"time": ["2026-11-28T17:00"], "temperature_2m": [34.0], "wind_speed_10m": [8.0], "wind_gusts_10m": [12.0], "precipitation_probability": [10.0], "precipitation": [0.0]}}
+
+    monkeypatch.setattr("intelligence.ncaaf.data_ingestor._fetch_json", _fake_geo)
+    wx = _fetch_city_weather("Bloomington", "IN", "2026-11-28T17:00:00Z")
+    assert wx["source"] == "open_meteo_live"
+    assert abs(wx["lat"] - 39.165) < 1e-3
+    assert abs(wx["lon"] - (-86.526)) < 1e-3
 
 
 def test_ncaaf_dossier_strict_7bit_ascii() -> None:

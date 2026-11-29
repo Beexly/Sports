@@ -173,23 +173,26 @@ def evaluate_game_on_canonical_unified_spine(
     fkey = canonicalize_fixture_key(away, home, gameday)
 
     feature_bindings = dict(game_ctx.get("feature_bindings") or {})
-    canon_eq_res = evaluate_canonical_271_shape_features(feature_bindings, repo_root=repo_root)
-    ortho_res = compute_promoted_orthogonal_residual(feature_bindings, repo_root=repo_root)
     rescued_res = evaluate_rescued_signal_modules(game_ctx, repo_root=repo_root)
     if sport == "NFL":
+        canon_eq_res = evaluate_canonical_271_shape_features(feature_bindings, repo_root=repo_root)
+        ortho_res = compute_promoted_orthogonal_residual(feature_bindings, repo_root=repo_root)
         dossier_probe = _lookup_connected_dossier_prob(away, home, week, repo_root=repo_root)
+        xsit_audit = audit_game_xsituational_and_settlement(
+            away_team=away,
+            home_team=home,
+            injuries_by_team=game_ctx.get("injuries"),
+            referee_name=game_ctx.get("referee_name"),
+            q_inputs=game_ctx.get("q_inputs"),
+            layer2_context=game_ctx.get("layer2_context"),
+            series_ticker=game_ctx.get("series_ticker"),
+            repo_root=repo_root,
+        )
     else:
+        canon_eq_res = {"sport_isolated": sport, "evaluated": False}
+        ortho_res = {"delta_logit": 0.0, "promoted_count": 0, "sport_isolated": sport}
         dossier_probe = {"matched": False, "sport_isolated": sport}
-    xsit_audit = audit_game_xsituational_and_settlement(
-        away_team=away,
-        home_team=home,
-        injuries_by_team=game_ctx.get("injuries"),
-        referee_name=game_ctx.get("referee_name"),
-        q_inputs=game_ctx.get("q_inputs"),
-        layer2_context=game_ctx.get("layer2_context"),
-        series_ticker=game_ctx.get("series_ticker"),
-        repo_root=repo_root,
-    )
+        xsit_audit = {"sport_isolated": sport, "xsweep_profiles_loaded": {}, "blocked_or_zero_nudge": True}
 
     if sport == "NFL":
         priors_path = repo_root / "data" / "calibration" / "multigrain_snap_play_game_priors_2026.json"

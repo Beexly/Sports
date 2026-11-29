@@ -1,7 +1,7 @@
 # NCAAF / CFB Sovereign Model, Walk-Forward OOS Calibration & Pre-Kickoff Slate Dossier
 
-- **Generated UTC:** `2026-11-29T01:35:57.958153+00:00`
-- **Pre-Kickoff Slate Receipt SHA-256:** `c6db3456d3234e58450fddadea9e75e57439efa1d488e233b718bad95097f4f9`
+- **Generated UTC:** `2026-11-29T01:52:10.138927+00:00`
+- **Pre-Kickoff Slate Receipt SHA-256:** `809513dc38244f4ac8657bc455dccf900dfce13ddb3a11cfb8f5b542b4958964`
 - **Live FBS Dataset:** `901` total games (`877` completed, `16` pre-kickoff scheduled, `29` ESPN team stat profiles, `6` Action Network multi-book splits matched)
 - **Fitted College Parameters (Zero NFL Constants):** `sigma = 15.9508` pts (never NFL 13.45), `HFA = 3.8227` pts, `league_ppg = 26.3666` pts
 

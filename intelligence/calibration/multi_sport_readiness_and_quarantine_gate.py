@@ -220,9 +220,10 @@ def evaluate_extra_sport_candidate_ticket(
             "reason": "Missing two-sided de-vigged American odds (`INV-5`).",
         }
 
+    import math
     o1 = float(over_odds)
     o2 = float(under_odds)
-    if abs(o1) < 100.0 or abs(o2) < 100.0:
+    if not (math.isfinite(o1) and math.isfinite(o2)) or abs(o1) < 100.0 or abs(o2) < 100.0:
         return {
             "sport": sport_u,
             "athlete_or_side": candidate.get("athlete") or candidate.get("selection") or "unknown",

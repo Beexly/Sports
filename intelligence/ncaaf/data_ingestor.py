@@ -423,7 +423,25 @@ def _parse_action_network_games(an_json: Optional[Dict[str, Any]]) -> List[Dict[
     return out
 
 
-_DISCRIMINATING_SCHOOL_WORDS = {"state", "tech", "northern", "southern", "eastern", "western", "central", "a", "m"}
+_DISCRIMINATING_SCHOOL_WORDS = {
+    "state", "tech", "northern", "southern", "eastern", "western", "central",
+    "a", "m", "atlantic", "international", "oh", "monroe", "north", "south",
+    "east", "west", "coastal", "middle",
+}
+
+_US_STATE_NAMES: Dict[str, str] = {
+    "AL": "ALABAMA", "AK": "ALASKA", "AZ": "ARIZONA", "AR": "ARKANSAS", "CA": "CALIFORNIA",
+    "CO": "COLORADO", "CT": "CONNECTICUT", "DE": "DELAWARE", "FL": "FLORIDA", "GA": "GEORGIA",
+    "HI": "HAWAII", "ID": "IDAHO", "IL": "ILLINOIS", "IN": "INDIANA", "IA": "IOWA",
+    "KS": "KANSAS", "KY": "KENTUCKY", "LA": "LOUISIANA", "ME": "MAINE", "MD": "MARYLAND",
+    "MA": "MASSACHUSETTS", "MI": "MICHIGAN", "MN": "MINNESOTA", "MS": "MISSISSIPPI", "MO": "MISSOURI",
+    "MT": "MONTANA", "NE": "NEBRASKA", "NV": "NEVADA", "NH": "NEW HAMPSHIRE", "NJ": "NEW JERSEY",
+    "NM": "NEW MEXICO", "NY": "NEW YORK", "NC": "NORTH CAROLINA", "ND": "NORTH DAKOTA", "OH": "OHIO",
+    "OK": "OKLAHOMA", "OR": "OREGON", "PA": "PENNSYLVANIA", "RI": "RHODE ISLAND", "SC": "SOUTH CAROLINA",
+    "SD": "SOUTH DAKOTA", "TN": "TENNESSEE", "TX": "TEXAS", "UT": "UTAH", "VT": "VERMONT",
+    "VA": "VIRGINIA", "WA": "WASHINGTON", "WV": "WEST VIRGINIA", "WI": "WISCONSIN", "WY": "WYOMING",
+    "DC": "DISTRICT OF COLUMBIA",
+}
 
 
 def _names_conflict_on_qualifier(name_a: str, name_b: str) -> bool:
@@ -578,10 +596,11 @@ def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, An
     geo = _fetch_json(f"https://geocoding-api.open-meteo.com/v1/search?name={q}&count=5&language=en&format=json", timeout=8)
     results = (geo or {}).get("results") or []
     pick = None
+    expected_admin1 = _US_STATE_NAMES.get(state_u, state_u)
     for r in results:
         if str(r.get("country_code") or "").upper() == "US":
-            admin1 = str(r.get("admin1") or "").upper()
-            if not state_u or state_u in admin1 or admin1.startswith(state_u):
+            admin1 = str(r.get("admin1") or "").strip().upper()
+            if not state_u or admin1 == expected_admin1 or admin1 == state_u:
                 pick = r
                 break
     if pick is None and results:
@@ -718,8 +737,8 @@ def harvest_2026_fbs_and_live_slate(
                 seen_an_ids.add(aid)
                 an_games.append(ag)
 
-    # Fetch live ESPN team stats & event summaries + weather for pre-kickoff scheduled games
-    team_ids = sorted({gid for g in scheduled_today for gid in (g["away_id"], g["home_id"]) if gid})
+    # Fetch live ESPN team stats & event summaries + weather for pre-kickoff scheduled games (skip placeholder TBA team IDs <= 0)
+    team_ids = sorted({gid for g in scheduled_today for gid in (g["away_id"], g["home_id"]) if gid and not str(gid).startswith("-")})
     team_stats: Dict[str, Dict[str, Any]] = {}
     game_summaries: Dict[str, Dict[str, Any]] = {}
     weather_by_game: Dict[str, Dict[str, Any]] = {}

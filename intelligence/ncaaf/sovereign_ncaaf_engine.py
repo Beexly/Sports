@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 from intelligence.calibration.multi_sport_readiness_and_quarantine_gate import (
+    SPORT_CALIBRATION_POLICIES,
     evaluate_extra_sport_candidate_ticket,
     evaluate_sport_market_readiness,
 )
@@ -471,7 +472,8 @@ def simulate_ncaaf_game_10k(
     exp_away_pts = float(np.clip(0.5 * (mu_total - mu_margin), 6.5, 58.0))
 
     # Vectorized 10,000-World Correlated-Possession Binomial/Multinomial Drive Simulator (Mean-Preserving & Sigma-Calibrated)
-    seed = (int(game.get("game_id") or 20261128) + seed_offset) % (2**31 - 1)
+    gid_hash = int(hashlib.sha256(str(game.get("game_id") or "20261128").encode("utf-8")).hexdigest()[:8], 16)
+    seed = (gid_hash + seed_offset) % (2**31 - 1)
     rng = np.random.default_rng(seed)
     drive_vals = np.array([3, 6, 7, 8], dtype=np.int64)
     drive_probs = np.array([0.27, 0.04, 0.65, 0.04], dtype=np.float64)
@@ -925,6 +927,20 @@ def evaluate_ncaaf_slate(
         })
 
     qualified_plays.sort(key=lambda r: (-r["edge_vs_fair"], -r["ev_per_unit"]))
+    # Enforce per-game and per-slate caps from SPORT_CALIBRATION_POLICIES["NCAAF"]
+    max_per_game = int(SPORT_CALIBRATION_POLICIES["NCAAF"]["max_straight_plays_per_game"])
+    max_per_slate = int(SPORT_CALIBRATION_POLICIES["NCAAF"]["max_straight_plays_per_slate"])
+    capped_qualified: List[Dict[str, Any]] = []
+    per_game_counts: Dict[str, int] = {}
+    for qp in qualified_plays:
+        gid_q = str(qp["game_id"])
+        if per_game_counts.get(gid_q, 0) >= max_per_game:
+            continue
+        capped_qualified.append(qp)
+        per_game_counts[gid_q] = per_game_counts.get(gid_q, 0) + 1
+        if len(capped_qualified) >= max_per_slate:
+            break
+    qualified_plays = capped_qualified
     paper_candidates.sort(key=lambda r: (-r["edge_vs_fair"], -r["ev_per_unit"]))
     card_payload = {
         "schema": "gse.ncaaf_sovereign_slate_card.v2",
@@ -942,7 +958,7 @@ def evaluate_ncaaf_slate(
         "qualified_edges_count": len(qualified_plays),
         "paper_candidates_count": len(paper_candidates),
         "passed_candidates_count": len(passed_plays),
-        "qualified_plays": qualified_plays[:15],
+        "qualified_plays": qualified_plays,
         "paper_candidates": paper_candidates[:15],
         "games": evaluated_games,
     }

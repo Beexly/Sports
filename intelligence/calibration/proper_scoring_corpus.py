@@ -88,7 +88,7 @@ def _betainc(a: float, b: float, x: float) -> float:
 
 
 def _student_t_two_sided_p(t_abs: float, df: int) -> float:
-    if df >= 200:
+    if df >= 2000:
         return _norm_cdf_two_sided_p(t_abs)
     x = df / (df + t_abs * t_abs)
     return float(min(1.0, max(0.0, _betainc(0.5 * df, 0.5, x))))
@@ -261,6 +261,15 @@ def merkle_flores_paired_score_ci(
 
     clusters_list: Optional[list[Any]] = list(cluster_ids) if cluster_ids is not None else None
     n_clusters = len(set(clusters_list)) if clusters_list is not None else n
+    if clusters_list is not None and n_clusters < 2:
+        return {
+            "n": n,
+            "n_clusters": int(n_clusters),
+            "clustered": True,
+            "status": "INSUFFICIENT_CLUSTERS",
+            "statistically_better_brier": False,
+            "statistically_better_logloss": False,
+        }
     df = max(1, (n_clusters - 1) if clusters_list is not None else (n - 1))
     crit = _student_t_crit(df, alpha)
 
@@ -328,8 +337,10 @@ def empirical_crps(
     if ens.ndim != 2 or obs.ndim != 1:
         raise ValueError("samples_2d must be 2D (or 1D single event) and observed_1d must be 1D/scalar")
     n_events, m = ens.shape
-    if n_events == 0 or m == 0 or len(obs) != n_events:
+    if n_events == 0 or m == 0:
         return {"n_events": int(n_events), "m_samples": int(m), "crps_mean": None}
+    if len(obs) != n_events:
+        raise ValueError(f"Length mismatch in empirical_crps: n_events={n_events} != len(observed_1d)={len(obs)}")
     if not np.all(np.isfinite(ens)) or not np.all(np.isfinite(obs)):
         raise ValueError("Non-finite values in empirical_crps inputs")
 
@@ -353,7 +364,10 @@ def ranked_probability_score(
 ) -> Dict[str, Any]:
     """Ranked Probability Score for K >= 2 ordered categories (`ForecastVerification.pdf`)."""
     probs = np.asarray(pred_probs_2d, dtype=np.float64)
-    obs_idx = np.asarray(obs_outcomes_1d, dtype=np.int64)
+    obs_raw = np.asarray(obs_outcomes_1d)
+    if obs_raw.ndim != 1 or obs_raw.dtype.kind not in ("i", "u"):
+        raise ValueError(f"obs_outcomes_1d must be a 1D integer array, got ndim={obs_raw.ndim}, dtype={obs_raw.dtype}")
+    obs_idx = obs_raw.astype(np.int64, copy=False)
     if probs.ndim != 2 or len(obs_idx) != probs.shape[0] or probs.shape[0] == 0:
         raise ValueError("pred_probs_2d must be non-empty 2D matching obs_outcomes_1d length")
     n, k = probs.shape
