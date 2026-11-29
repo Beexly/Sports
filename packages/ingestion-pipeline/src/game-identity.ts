@@ -73,8 +73,7 @@ export const AMBIGUOUS_CITY_TOKENS: ReadonlySet<string> = new Set([
   "manchester",
 ]);
 
-/**
- * Sports whose team names are "City Nickname", where a bare city is a safe
+/** Sports whose team names are "City Nickname", where a bare city is a safe
  * prefix of exactly one club (modulo AMBIGUOUS_CITY_TOKENS above).
  *
  * College keys are deliberately ABSENT: "Texas" is a prefix of "Texas Tech",
@@ -90,6 +89,53 @@ export const PREFIX_MATCH_SPORT_KEYS: ReadonlySet<string> = new Set([
   "soccer_usa_mls",
   "soccer_epl",
 ]);
+
+/**
+ * Names that identify a SCHEDULE SLOT, not a team.
+ *
+ * ESPN seeds future bowl games before their participants are known, so the
+ * `games` table legitimately holds a dozen rows named "TBA @ TBA" at the same
+ * nominal kickoff (measured 2026-11-28: 16 such rows, 8 of them all stamped
+ * 2026-12-05 05:00). Because every one normalizes to the SAME token, the team
+ * pair matches perfectly and the union-find groups them into ONE contest: on
+ * Dec 5 the merge planner would tombstone seven real bowls into an eighth, and
+ * ingestion would resolve eight different ESPN events onto one row. Neither is
+ * a duplicate. A placeholder can never confirm identity, so it matches nothing —
+ * not even another placeholder.
+ */
+export const PLACEHOLDER_TEAM_TOKENS: ReadonlySet<string> = new Set([
+  "tba",
+  "tbd",
+  "unknown",
+  "pending",
+]);
+
+/**
+ * Initials of a multi-word name, with an already-abbreviated word kept whole:
+ * "Los Angeles FC" → LAFC, "New York City FC" → NYCFC, "Real Salt Lake" → RSL.
+ *
+ * This is the ONE shape the feeds disagree on that neither exact nor prefix
+ * matching can see: The Odds API spells the club out ("Los Angeles FC") while
+ * ESPN stores the abbreviation ("LAFC"), and neither is a prefix of the other.
+ * Measured across every team name in `games` on 2026-11-28, exactly one such
+ * pair exists (LAFC ↔ Los Angeles FC) — and that pair had already produced a
+ * live duplicate row 40 minutes earlier, listed on the public board twice with
+ * one copy claiming ESPN could not confirm a fixture ESPN carried.
+ *
+ * Deliberately strict: at least two words, at least MIN_PREFIX_MATCH_LENGTH
+ * letters after joining, and it must equal the OTHER side's whole normalized
+ * name. A 2-letter acronym ("Ohio State" → OS) is refused, so it can never act
+ * as a city-level wildcard.
+ */
+export function teamAcronymToken(value: string): string | null {
+  const words = value.match(/[A-Za-z0-9]+/g);
+  if (!words || words.length < 2) return null;
+  const initials = words
+    .map((word) => (word.length > 1 && word === word.toUpperCase() ? word : word[0]!))
+    .join("")
+    .toLowerCase();
+  return initials.length >= MIN_PREFIX_MATCH_LENGTH ? initials : null;
+}
 
 /**
  * A `games` row is tombstoned into an ALIAS by setting `mergedIntoGameId`
@@ -227,8 +273,17 @@ export function matchTeamSide(
   const na = normalizeGameTeamToken(a);
   const nb = normalizeGameTeamToken(b);
   if (!na || !nb) return null;
+  // A slot placeholder is not a team: "TBA" never identifies a contest, no
+  // matter how well it matches another "TBA".
+  if (PLACEHOLDER_TEAM_TOKENS.has(na) || PLACEHOLDER_TEAM_TOKENS.has(nb)) return null;
   if (na === nb) return "exact";
   if (!allowPrefix) return null;
+  // Abbreviation vs spelled-out club ("LAFC" vs "Los Angeles FC"). Ranked with
+  // prefix, below exact, so a real exact match still outranks it.
+  const acronymA = teamAcronymToken(a);
+  if (acronymA && acronymA === nb) return "prefix";
+  const acronymB = teamAcronymToken(b);
+  if (acronymB && acronymB === na) return "prefix";
   const short = na.length <= nb.length ? na : nb;
   const long = na.length <= nb.length ? nb : na;
   if (short.length < MIN_PREFIX_MATCH_LENGTH) return null;

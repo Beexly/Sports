@@ -1,6 +1,6 @@
 # GSE Overnight Calibration Lab Log (R&D Only)
 
-- **Updated UTC:** `2026-11-28T22:28:02Z`
+- **Updated UTC:** `2026-11-29T00:58:10Z`
 - **Mode:** `live_cycle`
 - **CALIBRATION_ADJUSTMENTS_ENABLED:** `false` (live picks untouched)
 - **Polymarket Compliance Hold:** excluded (`True`)

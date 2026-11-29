@@ -184,6 +184,8 @@ export {
   PREFIX_MATCH_SPORT_KEYS,
   normalizeGameTeamToken,
   matchTeamSide,
+  teamAcronymToken,
+  PLACEHOLDER_TEAM_TOKENS,
 } from "./game-identity.js";
 export type {
   GameIdentityDb,
