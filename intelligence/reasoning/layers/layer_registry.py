@@ -914,6 +914,20 @@ def execute_single_layer(
                 "availability_confidence_boost": avail_boost,
                 "late_scratch_hazard_reduction": float(focal_game.get("late_scratch_hazard_reduction", 0.015)),
             },
+            "survival_c_index_and_hazard_curve": (
+                lambda vp: (
+                    (lambda vd: {
+                        "artifact_path": "data/calibration/amendment_v_survival_2026_11_29.json",
+                        "refit_cadence": vd.get("refit_cadence"),
+                        "c_index_oos_2026": ((vd.get("c_index_comparable_pairs") or {}).get("oos_2026") or {}).get("c_index"),
+                        "c_index_comparable_pairs": ((vd.get("c_index_comparable_pairs") or {}).get("oos_2026") or {}).get("comparable_pairs"),
+                        "peak_dnp_hazard_week": (vd.get("hazard_ratio_curve_ref") or {}).get("peak_dnp_hazard_week"),
+                        "efron_pass_vs_run_td_hr": (vd.get("pbp_partial_likelihood_risk_set_audit") or {}).get("pass_vs_run_td_hazard_ratio"),
+                    })(json.loads(vp.read_text(encoding="utf-8")))
+                    if vp.exists()
+                    else None
+                )
+            )(REPO_ROOT / "data" / "calibration" / "amendment_v_survival_2026_11_29.json"),
         })
     elif l_num == 10:
         cf92 = get_competitor_floor_and_front_office_micro_metrics_signal(game_id)
@@ -1156,6 +1170,22 @@ def execute_single_layer(
                 "qre_field_ownership_mean": float(focal_game.get("qre_field_ownership_mean", 0.095)),
                 "applied_usage_concentration_delta": round(x_l20_adj, 6),
             },
+            "millington_powers_forest_standards": (
+                lambda ap: (
+                    (lambda ad: (lambda ac: {
+                        "artifact_path": "data/calibration/amendment_ac_ad_audit_2026_11_29.json",
+                        "refit_cadence": ad.get("refit_cadence"),
+                        "comp_top10_mass_s1": ((ac.get("comp_top10_mass_by_stage") or {}).get("stage_1_hurdle_cls") or {}).get("mean_top10_mass"),
+                        "comp_top10_mass_s2": ((ac.get("comp_top10_mass_by_stage") or {}).get("stage_2_conditional_reg") or {}).get("mean_top10_mass"),
+                        "ess_mean_s1": ((ac.get("ess_by_stage") or {}).get("stage_1_hurdle_cls") or {}).get("mean_ess"),
+                        "ess_mean_s2": ((ac.get("ess_by_stage") or {}).get("stage_2_conditional_reg") or {}).get("mean_ess"),
+                        "grid_boundary_flag": ac.get("grid_boundary_flag"),
+                        "c_hat_next_period_mse": (ac.get("shrinkage_selection_audit") or {}).get("c_hat_next_period_mse"),
+                    })(ad.get("item_ac_player_forest_standards") or {}))(json.loads(ap.read_text(encoding="utf-8")))
+                    if ap.exists()
+                    else None
+                )
+            )(REPO_ROOT / "data" / "calibration" / "amendment_ac_ad_audit_2026_11_29.json"),
         })
     elif l_num == 21:
         # QB processing explicitly consumes L12 trench + L13 scheme outputs (OL -> scheme -> QB dependency!)
@@ -1393,6 +1423,35 @@ def execute_single_layer(
                     "aa_winsor_se_reduction_pct": (rd.get("item_aa_cold_start") or {}).get("winsor_se_reduction_pct"),
                     "ab_mean_scrimmage_plays": ((rd.get("item_ab_live_state_sim_audit") or {}).get("possession_share_audit") or {}).get("mean_scrimmage_plays_per_game_team"),
                     "ae_af_citation_audit_pass": (rd.get("item_ae_af_hygiene_and_assets") or {}).get("citation_audit_pass"),
+                }
+            v_p = REPO_ROOT / "data" / "calibration" / "amendment_v_survival_2026_11_29.json"
+            wx_p = REPO_ROOT / "data" / "ops" / "amendment_wx_streaming_entity_2026_11_29.json"
+            ac_p = REPO_ROOT / "data" / "calibration" / "amendment_ac_ad_audit_2026_11_29.json"
+            if v_p.exists() and wx_p.exists() and ac_p.exists():
+                vd = json.loads(v_p.read_text(encoding="utf-8"))
+                wxd = json.loads(wx_p.read_text(encoding="utf-8"))
+                acd = json.loads(ac_p.read_text(encoding="utf-8"))
+                iw = wxd.get("item_w_streaming_integrity") or {}
+                ix = wxd.get("item_x_entity_resolution_text") or {}
+                iac = acd.get("item_ac_player_forest_standards") or {}
+                iad = acd.get("item_ad_subscriber_pricing_gate") or {}
+                bm97_l26["wiring_v2_amendment_vwxad"] = {
+                    "artifact_paths": [
+                        "data/calibration/amendment_v_survival_2026_11_29.json",
+                        "data/ops/amendment_wx_streaming_entity_2026_11_29.json",
+                        "data/calibration/amendment_ac_ad_audit_2026_11_29.json",
+                    ],
+                    "refit_cadence": vd.get("refit_cadence"),
+                    "v_c_index_oos_2026": ((vd.get("c_index_comparable_pairs") or {}).get("oos_2026") or {}).get("c_index"),
+                    "w_window_error_epsilon": iw.get("window_error_epsilon"),
+                    "w_m2_distinct_moment": iw.get("m2_distinct_moment"),
+                    "w_query_checklist_covered": (iw.get("query_checklist_coverage") or {}).get("covered_live_count"),
+                    "x_variant_table_size": ix.get("variant_table_size"),
+                    "x_near_duplicate_rate": ix.get("near_duplicate_rate"),
+                    "ac_c_hat_mse": (iac.get("shrinkage_selection_audit") or {}).get("c_hat_next_period_mse"),
+                    "ac_grid_boundary_flag": iac.get("grid_boundary_flag"),
+                    "ad_metric_criteria_pass": iad.get("metric_criteria_pass"),
+                    "ad_open_to_causal_epa_voi_gain": (iad.get("voi_stage_gain") or {}).get("open_to_causal_epa_gain"),
                 }
         except Exception:
             pass

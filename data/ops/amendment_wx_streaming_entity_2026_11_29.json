@@ -1,0 +1,272 @@
+{
+  "schema": "amendment_wx_streaming_entity_v1",
+  "generated_utc": "2026-11-29T14:25:38.307886+00:00",
+  "refit_cadence": "per_pbp_and_odds_sync",
+  "item_w_streaming_integrity": {
+    "window_error_epsilon": 0.045,
+    "error_bound_derivation": "eh_1_over_k(40)=0.0250 + cms_eps=0.0200",
+    "measured_eh_total_rel_error": 0.016,
+    "measured_cms_key_rel_error": 0.0,
+    "eh_bucket_count": 93,
+    "live_window_median_quantile": {
+      "q": 0.5,
+      "key": "GB:run",
+      "estimated_count": 26,
+      "active_keys": 17
+    },
+    "live_martingale_change_detector": {
+      "baseline_pass_share": 0.5942,
+      "sub_window_size": 125,
+      "windows_evaluated": 20,
+      "max_e_value": 2.0984,
+      "final_e_value": 0.0,
+      "drift_alert_20": false
+    },
+    "monotone_chain_distinct": {
+      "theorem_contract": "Theorem 18 Windowed Monotone-Chain O(log N) distinct tracker",
+      "window_size": 500,
+      "sampling_level": 1,
+      "retained_sample_size": 52,
+      "estimated_distinct": 104,
+      "exact_distinct": 125,
+      "relative_error": 0.168
+    },
+    "range_summable_open_close": {
+      "weeks_indexed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "query_interval_weeks": [
+        6,
+        11
+      ],
+      "sketch_dim": 512,
+      "dyadic_nodes_queried": 4,
+      "range_summable_rv_estimate": -11.3984,
+      "exact_interval_move_sum": -16.5,
+      "sketch_relative_error": 0.3092
+    },
+    "hierarchical_heavy_hitter_discounting_sample": {
+      "ARI": 294,
+      "ATL": 361,
+      "BAL": 335,
+      "BUF": 354,
+      "CAR": 352
+    },
+    "symmetric_poly_reconciliation": {
+      "prime_modulus": 2147483647,
+      "k_missing_in_b": 2,
+      "k_missing_in_a": 0,
+      "sketch_words_exchanged": 4,
+      "power_sum_sketch_exact_match": true,
+      "complexity_contract": "O(k log n) state exchange without resending logs"
+    },
+    "m2_distinct_moment": 113,
+    "weekly_m1_m2_moments": {
+      "week_1": {
+        "m1_sum_distinct": 253,
+        "m2_distinct_moment": 2065
+      },
+      "week_2": {
+        "m1_sum_distinct": 255,
+        "m2_distinct_moment": 2081
+      },
+      "week_3": {
+        "m1_sum_distinct": 266,
+        "m2_distinct_moment": 2256
+      },
+      "week_4": {
+        "m1_sum_distinct": 260,
+        "m2_distinct_moment": 2150
+      },
+      "week_5": {
+        "m1_sum_distinct": 246,
+        "m2_distinct_moment": 2070
+      },
+      "week_6": {
+        "m1_sum_distinct": 224,
+        "m2_distinct_moment": 1822
+      },
+      "week_7": {
+        "m1_sum_distinct": 224,
+        "m2_distinct_moment": 1842
+      },
+      "week_8": {
+        "m1_sum_distinct": 15,
+        "m2_distinct_moment": 113
+      }
+    },
+    "histogram_placement": {
+      "time_series_histograms": "batch_or_low_rate_only_Thm17_per_update_bound",
+      "turnstile_feeds": "robust_representation_Thms19_20",
+      "updates_per_sec_budget": 25000
+    },
+    "query_checklist_coverage": {
+      "q1_point_lookup": "LIVE_COUNT_MIN",
+      "q2_range_sum": "LIVE_RADEMACHER_DYADIC_SKETCH",
+      "q3_window_quantiles": "LIVE_EH_WINDOW_QUANTILE",
+      "q4_distinct_f0": "LIVE_WINDOWED_MONOTONE_CHAIN_THM18",
+      "q5_frequency_moment_f2": "LIVE_GRAPH_M2",
+      "q6_hierarchical_heavy_hitters": "LIVE_DISCOUNTED_TREE",
+      "q7_change_detection": "LIVE_SEQUENTIAL_MARTINGALE",
+      "covered_live_count": 7,
+      "total_checklist": 7
+    }
+  },
+  "item_x_entity_resolution_text": {
+    "entity_match_method": "lcp_2_3_blocks_uint64_fingerprints_jaccard_0.75_plus_alamar_variants_plus_casi_k4_m1_mismatch",
+    "stores_raw_strings_in_dedupe": false,
+    "near_duplicate_rate": 0.39,
+    "lcp_docs_evaluated": 800,
+    "variant_table_size": 1757,
+    "cross_feed_variant_audit": {
+      "canonical_clusters_total": 8214,
+      "cross_feed_matched_clusters": 1955,
+      "variant_table_size": 1757,
+      "sample_variants": [
+        {
+          "canonical_key": "t_allgeier@ARI",
+          "variants": [
+            "T.Allgeier",
+            "Tyler Allgeier"
+          ],
+          "feeds": [
+            "dfs_pool_w9",
+            "espn_rosters_2026",
+            "injuries_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "j_brooks@ARI",
+          "variants": [
+            "J.Brooks",
+            "Jalen Brooks"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "h_conner@ARI",
+          "variants": [
+            "H.Conner",
+            "Hayden Conner"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "d_duvernay@ARI",
+          "variants": [
+            "D.Duvernay",
+            "Devin Duvernay"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "injuries_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "s_fehoko@ARI",
+          "variants": [
+            "S.Fehoko",
+            "Simi Fehoko"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "h_froholdt@ARI",
+          "variants": [
+            "H.Froholdt",
+            "Hjalte Froholdt"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "injuries_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "j_gaines@ARI",
+          "variants": [
+            "J.Gaines",
+            "Jon Gaines II"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "injuries_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "e_higgins@ARI",
+          "variants": [
+            "E.Higgins",
+            "Elijah Higgins"
+          ],
+          "feeds": [
+            "dfs_pool_w9",
+            "espn_rosters_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "b_knight@ARI",
+          "variants": [
+            "Bam Knight",
+            "Z.Knight"
+          ],
+          "feeds": [
+            "dfs_pool_w9",
+            "espn_rosters_2026",
+            "injuries_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        },
+        {
+          "canonical_key": "h_long@ARI",
+          "variants": [
+            "H.Long",
+            "Hunter Long"
+          ],
+          "feeds": [
+            "espn_rosters_2026",
+            "nfl_rosters_2026",
+            "penny_player_week"
+          ]
+        }
+      ]
+    },
+    "casi_ch19_6_mismatch_kernel": {
+      "pair": "ARI_vs_ATL",
+      "k4_m1_similarity": 0.805687,
+      "teams_indexed": 32
+    }
+  }
+}

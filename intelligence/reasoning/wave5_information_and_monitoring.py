@@ -318,25 +318,88 @@ def _load_settled_harness_games(games_jsonl_path: Path | None = None) -> list[di
     return rows
 
 
+def _load_settled_harness_market(
+    market: str = "MONEYLINE",
+    games_jsonl_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    mkt = str(market or "MONEYLINE").upper()
+    if mkt == "MONEYLINE":
+        return _load_settled_harness_games(games_jsonl_path)
+    p = games_jsonl_path or DEFAULT_HARNESS_PATH
+    if not p.is_file():
+        return []
+    rows: list[dict[str, Any]] = []
+    with p.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            s = line.strip()
+            if not s:
+                continue
+            r = json.loads(s)
+            if mkt == "SPREAD":
+                res = r.get("result")
+                sp = r.get("spreadLineHome")
+                # nflverse/harness spreadLineHome is points home is favored by (e.g. -316 ML -> spreadLineHome = +7),
+                # so home covers ATS iff (result - spreadLineHome) > 0.
+                if res is None or sp is None or (float(res) - float(sp)) == 0.0:
+                    continue
+                ph = _american_to_prob(r.get("homeSpreadOdds"))
+                pa = _american_to_prob(r.get("awaySpreadOdds"))
+                if ph is None or pa is None or (ph + pa) <= 0.0:
+                    continue
+                outcome = 1.0 if (float(res) - float(sp)) > 0.0 else 0.0
+                p_mkt = ph / (ph + pa)
+            elif mkt == "TOTAL":
+                tot = r.get("total")
+                tl = r.get("totalLine")
+                if tot is None or tl is None or float(tot) == float(tl):
+                    continue
+                po = _american_to_prob(r.get("overOdds"))
+                pu = _american_to_prob(r.get("underOdds"))
+                if po is None or pu is None or (po + pu) <= 0.0:
+                    continue
+                outcome = 1.0 if float(tot) > float(tl) else 0.0
+                p_mkt = po / (po + pu)
+            else:
+                continue
+            rows.append({
+                "season": int(r.get("season", 0)),
+                "week": int(r.get("week", 0)),
+                "gameday": str(r.get("gameday", "")),
+                "home": str(r.get("homeTeam", "")),
+                "away": str(r.get("awayTeam", "")),
+                "home_win": outcome,
+                "p_mkt": float(p_mkt),
+            })
+    rows.sort(key=lambda x: (x["season"], x["week"], x["gameday"], x["home"]))
+    return rows
+
+
 _SPLIT_CONFORMAL_CACHE: dict[str, Any] | None = None
+_SPLIT_CONFORMAL_CACHE_BY_MARKET: dict[str, dict[str, Any]] = {}
 
 
 def fit_split_conformal_calibrator(
     games_jsonl_path: Path | None = None,
     alpha: float = 0.10,
     use_cache: bool = True,
+    market: str = "MONEYLINE",
 ) -> dict[str, Any]:
-    """Fit chronological Platt map (<=2021) + Barber/Vovk split-conformal calibration bands (2022-2025)."""
+    """Fit chronological Platt map (<=2021) + Barber/Vovk split-conformal calibration bands (2022-2025) per market."""
     global _SPLIT_CONFORMAL_CACHE
-    if use_cache and games_jsonl_path is None and abs(alpha - 0.10) < 1e-9 and _SPLIT_CONFORMAL_CACHE is not None:
-        return _SPLIT_CONFORMAL_CACHE
+    mkt = str(market or "MONEYLINE").upper()
+    if use_cache and games_jsonl_path is None and abs(alpha - 0.10) < 1e-9:
+        if mkt == "MONEYLINE" and _SPLIT_CONFORMAL_CACHE is not None:
+            return _SPLIT_CONFORMAL_CACHE
+        if mkt in _SPLIT_CONFORMAL_CACHE_BY_MARKET:
+            return _SPLIT_CONFORMAL_CACHE_BY_MARKET[mkt]
 
-    rows = _load_settled_harness_games(games_jsonl_path)
+    rows = _load_settled_harness_market(mkt, games_jsonl_path)
     train = [r for r in rows if r["season"] <= 2021]
     cal = [r for r in rows if 2022 <= r["season"] <= 2025]
     if len(train) < 50 or len(cal) < 50:
         return {
             "status": "UNAVAILABLE",
+            "market": mkt,
             "alpha": float(alpha),
             "coverage_target": round(1.0 - float(alpha), 4),
             "n_train": len(train),
@@ -347,26 +410,34 @@ def fit_split_conformal_calibrator(
             "method": "split_conformal_barber_vovk",
         }
 
-    # Fit chronological logistic Platt recalibrator on train split via Newton steps
+    # Fit chronological logistic Platt recalibrator on train split via Newton steps.
+    # For -110/-110 point-spread / total vig markets where logit(p_mkt) std < 0.10 (point info is in line, not vig),
+    # guard against unidentifiable negative noise slopes by shrinking toward identity slope b=1.0 with slight ridge prior.
     x_tr = np.asarray([math.log(_clip_prob(r["p_mkt"]) / (1.0 - _clip_prob(r["p_mkt"]))) for r in train], dtype=np.float64)
     y_tr = np.asarray([r["home_win"] for r in train], dtype=np.float64)
-    a, b = 0.0, 1.0
-    for _ in range(15):
-        z = np.clip(a + b * x_tr, -15.0, 15.0)
-        p = 1.0 / (1.0 + np.exp(-z))
-        w = np.maximum(1e-6, p * (1.0 - p))
-        g0 = float(np.sum(p - y_tr))
-        g1 = float(np.sum((p - y_tr) * x_tr))
-        h00 = float(np.sum(w)) + 1e-4
-        h01 = float(np.sum(w * x_tr))
-        h11 = float(np.sum(w * x_tr * x_tr)) + 1e-4
-        det = h00 * h11 - h01 * h01
-        if abs(det) < 1e-12:
-            break
-        da = (h11 * g0 - h01 * g1) / det
-        db = (-h01 * g0 + h00 * g1) / det
-        a -= da
-        b -= db
+    x_std = float(np.std(x_tr))
+    if x_std < 0.10:
+        b = 1.0
+        mean_y = float(np.clip(np.mean(y_tr), 0.35, 0.65))
+        a = float(math.log(mean_y / (1.0 - mean_y)) - float(np.mean(x_tr)))
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(15):
+            z = np.clip(a + b * x_tr, -15.0, 15.0)
+            p = 1.0 / (1.0 + np.exp(-z))
+            w = np.maximum(1e-6, p * (1.0 - p))
+            g0 = float(np.sum(p - y_tr))
+            g1 = float(np.sum((p - y_tr) * x_tr)) + 1.0 * (b - 1.0)
+            h00 = float(np.sum(w)) + 1e-4
+            h01 = float(np.sum(w * x_tr))
+            h11 = float(np.sum(w * x_tr * x_tr)) + 1.0 + 1e-4
+            det = h00 * h11 - h01 * h01
+            if abs(det) < 1e-12:
+                break
+            da = (h11 * g0 - h01 * g1) / det
+            db = (-h01 * g0 + h00 * g1) / det
+            a -= da
+            b -= db
 
     # Calibration residuals across non-overlapping 25-game empirical calibration blocks
     # (models true-probability calibration uncertainty for a slate cohort block)
@@ -394,6 +465,7 @@ def fit_split_conformal_calibrator(
 
     res = {
         "status": "CALIBRATED_SPLIT_CONFORMAL",
+        "market": mkt,
         "method": "split_conformal_barber_vovk",
         "alpha": float(alpha),
         "coverage_target": round(1.0 - float(alpha), 4),
@@ -408,26 +480,53 @@ def fit_split_conformal_calibrator(
         "cal_seasons": "2022-2025",
     }
     if use_cache and games_jsonl_path is None and abs(alpha - 0.10) < 1e-9:
-        _SPLIT_CONFORMAL_CACHE = res
+        if mkt == "MONEYLINE":
+            _SPLIT_CONFORMAL_CACHE = res
+        _SPLIT_CONFORMAL_CACHE_BY_MARKET[mkt] = res
     return res
 
 
-def conformal_prediction_band(prob: float, cal_state: dict[str, Any] | None = None) -> dict[str, Any]:
+def conformal_prediction_band(
+    prob: float,
+    cal_state: dict[str, Any] | None = None,
+    market: str = "MONEYLINE",
+    complement_symmetry: bool = False,
+) -> dict[str, Any]:
     """Return calibrated probability + split-conformal interval {'lower', 'upper', 'coverage_target', ...}."""
-    st = cal_state or fit_split_conformal_calibrator()
-    p = _clip_prob(prob)
-    logit_p = math.log(p / (1.0 - p))
-    z_cal = max(-15.0, min(15.0, float(st.get("intercept", 0.0)) + float(st.get("slope", 1.0)) * logit_p))
-    p_cal = 1.0 / (1.0 + math.exp(-z_cal))
+    st = cal_state or fit_split_conformal_calibrator(market=market)
     q_hat = float(st.get("q_hat", 0.08))
+    cal_slope = round(float(st.get("slope", 1.0)), 6)
+    cal_intercept = round(float(st.get("intercept", 0.0)), 6)
+    mkt_label = str(st.get("market", market)).upper()
+    cal_proto = f"{st.get('method', 'split_conformal_barber_vovk')}:{mkt_label}:{st.get('status', 'CALIBRATED_SPLIT_CONFORMAL')}:cal={st.get('cal_seasons', '2022-2025')}"
+    if complement_symmetry:
+        p_comp = _clip_prob(1.0 - float(prob))
+        logit_comp = math.log(p_comp / (1.0 - p_comp))
+        z_comp = max(-15.0, min(15.0, float(st.get("intercept", 0.0)) + float(st.get("slope", 1.0)) * logit_comp))
+        p_cal_comp = 1.0 / (1.0 + math.exp(-z_comp))
+        p_cal = 1.0 - p_cal_comp
+        lower = max(0.001, 1.0 - min(0.999, p_cal_comp + q_hat))
+        upper = min(0.999, 1.0 - max(0.001, p_cal_comp - q_hat))
+        cal_proto += ":complement_symmetry"
+    else:
+        p = _clip_prob(prob)
+        logit_p = math.log(p / (1.0 - p))
+        z_cal = max(-15.0, min(15.0, float(st.get("intercept", 0.0)) + float(st.get("slope", 1.0)) * logit_p))
+        p_cal = 1.0 / (1.0 + math.exp(-z_cal))
+        lower = max(0.001, p_cal - q_hat)
+        upper = min(0.999, p_cal + q_hat)
     return {
         "calibrated_prob": round(p_cal, 4),
-        "lower": round(max(0.001, p_cal - q_hat), 4),
-        "upper": round(min(0.999, p_cal + q_hat), 4),
+        "lower": round(lower, 4),
+        "upper": round(upper, 4),
         "q_hat": round(q_hat, 4),
         "coverage_target": float(st.get("coverage_target", 0.90)),
         "n_cal": int(st.get("n_cal", 0)),
         "method": str(st.get("method", "split_conformal_barber_vovk")),
+        "calibration_market": mkt_label,
+        "calibration_slope": cal_slope,
+        "calibration_intercept": cal_intercept,
+        "calibration_protocol": cal_proto,
     }
 
 

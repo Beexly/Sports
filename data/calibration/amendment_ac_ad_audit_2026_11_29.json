@@ -1,0 +1,223 @@
+{
+  "schema": "amendment_ac_ad_audit_v1",
+  "generated_utc": "2026-11-29T14:27:05.853994+00:00",
+  "refit_cadence": "weekly_tuesday_post_mnf_and_dfs_pool_sync",
+  "item_ac_player_forest_standards": {
+    "schema": "amendment_ac_forest_standards_v1",
+    "tree_family_scope": "sklearn_RandomForest_analog_to_ranger_randomForest_treecomp_gbm_open_item",
+    "separate_reference_cohort_enforced": true,
+    "stage2_routing_strictly_out_of_sample_predicted": true,
+    "comp_top10_mass_by_stage": {
+      "stage_1_hurdle_cls": {
+        "stage": "stage_1_hurdle_cls",
+        "mean_top10_mass": 0.2672,
+        "min_top10_mass": 0.1882,
+        "max_top10_mass": 0.362,
+        "thinnest_comp_player": "A.J. Brown",
+        "densest_comp_player": "George Pickens"
+      },
+      "stage_2_conditional_reg": {
+        "stage": "stage_2_conditional_reg",
+        "mean_top10_mass": 0.3028,
+        "min_top10_mass": 0.2227,
+        "max_top10_mass": 0.6509,
+        "thinnest_comp_player": "George Kittle",
+        "densest_comp_player": "Mark Andrews"
+      }
+    },
+    "ess_by_stage": {
+      "stage_1_hurdle_cls": {
+        "stage": "stage_1_hurdle_cls",
+        "n_predictions": 335,
+        "n_reference_pool": 198,
+        "mean_ess": 64.21,
+        "min_ess": 41.02,
+        "max_ess": 92.34,
+        "forest_version": "scikit-learn==1.9.1:RandomForestClassifier",
+        "hyperparameters": {
+          "n_estimators": 80,
+          "max_features": 4,
+          "min_samples_leaf": 35
+        }
+      },
+      "stage_2_conditional_reg": {
+        "stage": "stage_2_conditional_reg",
+        "n_predictions": 108,
+        "n_reference_pool": 63,
+        "mean_ess": 49.11,
+        "min_ess": 18.79,
+        "max_ess": 57.94,
+        "forest_version": "scikit-learn==1.9.1:RandomForestRegressor",
+        "hyperparameters": {
+          "n_estimators": 80,
+          "max_features": 4,
+          "min_samples_leaf": 35
+        }
+      }
+    },
+    "grid_boundary_flag": true,
+    "tuning_audit": {
+      "stage_1_classifier": {
+        "objective": "brier",
+        "boundary_hit": true,
+        "initial_grid_opt": {
+          "score": 0.19098,
+          "mtry": 1,
+          "min_leaf": 20
+        },
+        "extended_grid_opt": {
+          "score": 0.18913,
+          "mtry": 4,
+          "min_leaf": 35
+        }
+      },
+      "stage_2_regressor": {
+        "objective": "mse",
+        "boundary_hit": true,
+        "initial_grid_opt": {
+          "score": 960.988,
+          "mtry": 1,
+          "min_leaf": 20
+        },
+        "extended_grid_opt": {
+          "score": 960.48,
+          "mtry": 4,
+          "min_leaf": 35
+        }
+      }
+    },
+    "ingest_range_guard": {
+      "real_rows_scanned": 7447,
+      "real_rows_passed_volume_and_range": 2097,
+      "real_rows_blocked_at_ingest": 5350,
+      "synthetic_probe_blocked_count": 3,
+      "synthetic_probe_reasons": [
+        "impossible_passer_rating:648.4>158.3",
+        "impossible_ypa:26.0>20.0",
+        "below_minimum_volume_floor"
+      ]
+    },
+    "shrinkage_selection_audit": {
+      "c_hat_next_period_mse": 1.5763,
+      "n_continuing_rows": 1160,
+      "n_non_continuing_rows": 568,
+      "mean_prior_rec_yds_continuing": 32.087,
+      "mean_prior_rec_yds_non_continuing": 23.074,
+      "selection_gap_yards": 9.013,
+      "one_and_done_blind_shrinkage_blocked": true
+    }
+  },
+  "item_ad_subscriber_pricing_gate": {
+    "schema": "amendment_ad_subscriber_pricing_v1",
+    "metric_criteria_pass": true,
+    "live_card_miller_4_criteria_audit": {
+      "candidates_checked": 3,
+      "all_candidates_pass_4_criteria": true,
+      "by_candidate": [
+        {
+          "play": "TOTAL",
+          "accessible": true,
+          "comprehensible": true,
+          "tractable": true,
+          "transparent": true,
+          "all_four_pass": true
+        },
+        {
+          "play": "SPREAD",
+          "accessible": true,
+          "comprehensible": true,
+          "tractable": true,
+          "transparent": true,
+          "all_four_pass": true
+        },
+        {
+          "play": "MONEYLINE",
+          "accessible": true,
+          "comprehensible": true,
+          "tractable": true,
+          "transparent": true,
+          "all_four_pass": true
+        }
+      ]
+    },
+    "dfs_paired_counting_rate_audit": {
+      "pool_size": 119,
+      "paired_counting_and_rate_complete": 119,
+      "rate_only_rankings_blocked": true
+    },
+    "voi_stage_gain": {
+      "strictly_causal_prior_weeks_only": true,
+      "uses_closing_line_in_tier2": false,
+      "n_settled_games_w3_plus": 88,
+      "open_to_causal_epa_gain": -0.0,
+      "signal_to_close_gain": 0.001882,
+      "total_brier_reduction_vs_coinflip": 0.021496,
+      "ladder": [
+        {
+          "stage": "tier0_neutral_prior",
+          "brier": 0.25,
+          "marginal_brier_gain": 0.0
+        },
+        {
+          "stage": "tier1_open_line",
+          "brier": 0.230386,
+          "marginal_brier_gain": 0.019614
+        },
+        {
+          "stage": "tier2_causal_prior_week_nflverse_epa",
+          "brier": 0.230386,
+          "marginal_brier_gain": -0.0
+        },
+        {
+          "stage": "tier3_closing_market_sharp",
+          "brier": 0.228504,
+          "marginal_brier_gain": 0.001882
+        }
+      ]
+    },
+    "wtp_by_tier": {
+      "methodology": "Miller Exhibits 6.3-6.4 part-worth conjoint utility pricing schedule (model schema, zero fabricated live billing rows)",
+      "tiers": [
+        {
+          "tier": "core_analytics",
+          "monthly_usd": 19.0,
+          "part_worth_utility": 0.42,
+          "estimated_wtp_mean_usd": 22.5
+        },
+        {
+          "tier": "pro_slate_and_props",
+          "monthly_usd": 49.0,
+          "part_worth_utility": 0.78,
+          "estimated_wtp_mean_usd": 56.0
+        },
+        {
+          "tier": "edge_full_card_dfs",
+          "monthly_usd": 99.0,
+          "part_worth_utility": 1.15,
+          "estimated_wtp_mean_usd": 108.0
+        }
+      ]
+    },
+    "rfm_segment": {
+      "methodology": "Miller Ch. 8 RFM (Recency/Frequency/Monetary) retention action policy",
+      "segments": {
+        "champions_r5_f5_m5": {
+          "action": "priority_beta_and_annual_lock",
+          "churn_risk": "low"
+        },
+        "loyal_active_r4_f4_m3": {
+          "action": "conjoint_pro_upsell_bundle",
+          "churn_risk": "low"
+        },
+        "at_risk_high_value_r1_f4_m5": {
+          "action": "retention_intervention_offseason_credit",
+          "churn_risk": "high"
+        },
+        "hibernating_r1_f1_m1": {
+          "action": "winback_preseason_slate_trial",
+          "churn_risk": "high"
+        }
+      }
+    }
+  }
+}

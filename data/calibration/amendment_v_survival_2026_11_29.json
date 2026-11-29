@@ -1,0 +1,123 @@
+{
+  "schema": "amendment_v_survival_scoring_v1",
+  "generated_utc": "2026-11-29T14:24:24.328511+00:00",
+  "refit_cadence": "weekly_tuesday_post_injuries_csv_sync",
+  "c_index_comparable_pairs": {
+    "oos_2026": {
+      "c_index": 0.538164,
+      "comparable_pairs": 12132,
+      "excluded_non_comparable_pairs": 11521,
+      "concordant_pairs_weighted": 6529.0,
+      "tied_score_pairs": 748
+    },
+    "full_2024_2026": {
+      "c_index": 0.568522,
+      "comparable_pairs": 477223,
+      "excluded_non_comparable_pairs": 386732,
+      "concordant_pairs_weighted": 271312.0,
+      "tied_score_pairs": 25670
+    },
+    "comparable_pairs_only_enforced": true,
+    "citation": "ISLR Ch. 11.7.1 Survival AUC / Harrell C-index"
+  },
+  "call_center_churn_template_rtp": {
+    "template_citation": "ISLR Ch. 11.8.3 Call Center censored churn template (time-to-return weeks)",
+    "n_train_spells_2024_2025": 1097,
+    "n_oos_spells_2026": 218,
+    "position_group_summary": {
+      "BACK7": {
+        "n_spells": 503,
+        "uncensored_returns": 462,
+        "mean_observed_weeks": 1.525
+      },
+      "OTHER": {
+        "n_spells": 12,
+        "uncensored_returns": 10,
+        "mean_observed_weeks": 1.667
+      },
+      "SKILL": {
+        "n_spells": 395,
+        "uncensored_returns": 362,
+        "mean_observed_weeks": 1.522
+      },
+      "TRENCH": {
+        "n_spells": 405,
+        "uncensored_returns": 378,
+        "mean_observed_weeks": 1.536
+      }
+    },
+    "base_km_categories": [
+      "Ankle",
+      "Concussion",
+      "Hamstring",
+      "Knee",
+      "Shoulder"
+    ]
+  },
+  "hazard_ratio_curve_ref": {
+    "citation": "CASI Ch. 9.2 spline logit discrete hazard (knots weeks 2, 4)",
+    "spline_knots_weeks": [
+      2,
+      4
+    ],
+    "n_person_weeks": 2007,
+    "peak_dnp_hazard_week": 4,
+    "curve_by_week": [
+      {
+        "week_t": 1,
+        "arm_dnp_hazard": 0.586945,
+        "arm_limited_or_full_hazard": 0.578063,
+        "hazard_ratio_arm_a_vs_b": 0.9849
+      },
+      {
+        "week_t": 2,
+        "arm_dnp_hazard": 0.617545,
+        "arm_limited_or_full_hazard": 0.608883,
+        "hazard_ratio_arm_a_vs_b": 0.986
+      },
+      {
+        "week_t": 3,
+        "arm_dnp_hazard": 0.684174,
+        "arm_limited_or_full_hazard": 0.67623,
+        "hazard_ratio_arm_a_vs_b": 0.9884
+      },
+      {
+        "week_t": 4,
+        "arm_dnp_hazard": 0.744007,
+        "arm_limited_or_full_hazard": 0.736989,
+        "hazard_ratio_arm_a_vs_b": 0.9906
+      },
+      {
+        "week_t": 5,
+        "arm_dnp_hazard": 0.735931,
+        "arm_limited_or_full_hazard": 0.728773,
+        "hazard_ratio_arm_a_vs_b": 0.9903
+      },
+      {
+        "week_t": 6,
+        "arm_dnp_hazard": 0.727694,
+        "arm_limited_or_full_hazard": 0.720397,
+        "hazard_ratio_arm_a_vs_b": 0.99
+      }
+    ]
+  },
+  "pbp_partial_likelihood_risk_set_audit": {
+    "citation": "Efron (1977) via CASI Ch. 9.4 Note 9 partial-likelihood risk-set factorization",
+    "risk_set_strata_keys_2026": [
+      "week_bin",
+      "play_type",
+      "xpass_bin"
+    ],
+    "risk_set_strata_keys_historical": [
+      "down",
+      "yd_bin"
+    ],
+    "scrimmage_plays_audited_2026": 13267,
+    "historical_pbp_plays_audited": 49492,
+    "risk_sets_with_td_events_2026": 46,
+    "historical_risk_sets_with_events": 4,
+    "mean_tied_events_per_stratum": 11.67,
+    "pass_vs_run_td_hazard_ratio": 1.1714,
+    "baseline_timing_factor_discarded": true
+  }
+}

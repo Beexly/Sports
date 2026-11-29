@@ -4011,7 +4011,11 @@
       "q_hat": 0.117,
       "coverage_target": 0.9,
       "n_cal": 1084,
-      "method": "split_conformal_barber_vovk"
+      "method": "split_conformal_barber_vovk",
+      "calibration_market": "MONEYLINE",
+      "calibration_slope": 1.025079,
+      "calibration_intercept": -0.052933,
+      "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025"
     },
     "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
     "refit_cadence": "weekly_tuesday_post_mnf_settlement",

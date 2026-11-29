@@ -21643,6 +21643,14 @@
           "saturday_ps_elevations_ingested": true,
           "availability_confidence_boost": 0.0085,
           "late_scratch_hazard_reduction": 0.015
+        },
+        "survival_c_index_and_hazard_curve": {
+          "artifact_path": "data/calibration/amendment_v_survival_2026_11_29.json",
+          "refit_cadence": "weekly_tuesday_post_injuries_csv_sync",
+          "c_index_oos_2026": 0.538164,
+          "c_index_comparable_pairs": 12132,
+          "peak_dnp_hazard_week": 4,
+          "efron_pass_vs_run_td_hr": 1.1714
         }
       },
       "confidence": 0.7257,
@@ -50548,6 +50556,16 @@
           "first_read_share_mean": 0.28,
           "qre_field_ownership_mean": 0.125,
           "applied_usage_concentration_delta": 0.0015
+        },
+        "millington_powers_forest_standards": {
+          "artifact_path": "data/calibration/amendment_ac_ad_audit_2026_11_29.json",
+          "refit_cadence": "weekly_tuesday_post_mnf_and_dfs_pool_sync",
+          "comp_top10_mass_s1": 0.2672,
+          "comp_top10_mass_s2": 0.3028,
+          "ess_mean_s1": 64.21,
+          "ess_mean_s2": 49.11,
+          "grid_boundary_flag": true,
+          "c_hat_next_period_mse": 1.5763
         }
       },
       "confidence": 0.7203,
@@ -66451,6 +66469,24 @@
             "aa_winsor_se_reduction_pct": 24.89,
             "ab_mean_scrimmage_plays": 64.75,
             "ae_af_citation_audit_pass": true
+          },
+          "wiring_v2_amendment_vwxad": {
+            "artifact_paths": [
+              "data/calibration/amendment_v_survival_2026_11_29.json",
+              "data/ops/amendment_wx_streaming_entity_2026_11_29.json",
+              "data/calibration/amendment_ac_ad_audit_2026_11_29.json"
+            ],
+            "refit_cadence": "weekly_tuesday_post_injuries_csv_sync",
+            "v_c_index_oos_2026": 0.538164,
+            "w_window_error_epsilon": 0.045,
+            "w_m2_distinct_moment": 113,
+            "w_query_checklist_covered": 7,
+            "x_variant_table_size": 1757,
+            "x_near_duplicate_rate": 0.39,
+            "ac_c_hat_mse": 1.5763,
+            "ac_grid_boundary_flag": true,
+            "ad_metric_criteria_pass": true,
+            "ad_open_to_causal_epa_voi_gain": -0.0
           }
         },
         "refit_cadence": "weekly_tuesday_post_mnf_settlement",
@@ -66464,7 +66500,11 @@
           "q_hat": 0.117,
           "coverage_target": 0.9,
           "n_cal": 1084,
-          "method": "split_conformal_barber_vovk"
+          "method": "split_conformal_barber_vovk",
+          "calibration_market": "MONEYLINE",
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025"
         },
         "kl_vs_market_nats": 0.020885,
         "montgomery_spc_status": {

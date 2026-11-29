@@ -145,6 +145,10 @@ def compute_engine_matchup_priors(
     p_home_eng = max(0.15, min(0.85, round(_logistic(matchup_logit), 4)))
     p_away_eng = round(1.0 - p_home_eng, 4)
 
+    # ATS spread-cover prior: centered at 0.50 (posted spread neutral expectation) shifted by shrunken EPA/SR/OL mismatch
+    ats_logit = (1.6 * epa_diff) + (1.2 * sr_diff) + (0.35 * ol_diff)
+    p_spread_eng = max(0.25, min(0.75, round(_logistic(ats_logit), 4))) if has_matchup_facts else 0.50
+
     # Combined scoring-environment prior for TOTAL (>0.50 when both offenses exceed baseline SR/EPA)
     comb_epa = h_rate + a_rate
     comb_sr_excess = ((h_sr - 0.44) * h_shrink) + ((a_sr - 0.44) * a_shrink)
@@ -152,8 +156,8 @@ def compute_engine_matchup_priors(
     p_total_eng = max(0.20, min(0.80, round(_logistic(total_logit), 4)))
 
     # Extract any supplied ESPN/Kalshi market de-vig probabilities STRICTLY for LAST price-check
-    mkt_home = mkt_away = mkt_total = None
-    mkt_home_src = mkt_away_src = mkt_total_src = ""
+    mkt_home = mkt_away = mkt_spread = mkt_total = None
+    mkt_home_src = mkt_away_src = mkt_spread_src = mkt_total_src = ""
     for mp_item in (market_priors or []):
         hyp_l = str(getattr(mp_item, "hypothesis", "")).lower()
         if hyp_l.endswith("home win"):
@@ -162,6 +166,9 @@ def compute_engine_matchup_priors(
         elif hyp_l.endswith("away win"):
             mkt_away = float(mp_item.prior)
             mkt_away_src = str(getattr(mp_item, "source", ""))
+        elif "spread" in hyp_l:
+            mkt_spread = float(mp_item.prior)
+            mkt_spread_src = str(getattr(mp_item, "source", ""))
         elif "total" in hyp_l:
             mkt_total = float(mp_item.prior)
             mkt_total_src = str(getattr(mp_item, "source", ""))
@@ -191,6 +198,32 @@ def compute_engine_matchup_priors(
                 market_weight=1.0,
             ),
         ]
+        if mkt_spread is not None:
+            priors_out.append(
+                MarketPrior(
+                    hypothesis=f"{away}@{home} spread cover",
+                    prior=mkt_spread,
+                    source=mkt_spread_src,
+                    note="no matchup facts available; fell back to de-vigged spread line",
+                    prior_origin="market_devig",
+                    market_devig_prob=mkt_spread,
+                    market_source=mkt_spread_src,
+                    market_weight=1.0,
+                )
+            )
+        if mkt_total is not None:
+            priors_out.append(
+                MarketPrior(
+                    hypothesis=f"{away}@{home} total over",
+                    prior=mkt_total,
+                    source=mkt_total_src,
+                    note="no matchup facts available; fell back to de-vigged total line",
+                    prior_origin="market_devig",
+                    market_devig_prob=mkt_total,
+                    market_source=mkt_total_src,
+                    market_weight=1.0,
+                )
+            )
         meta = {"origin": "market_devig", "has_matchup_facts": False}
         return priors_out, meta
 
@@ -220,6 +253,16 @@ def compute_engine_matchup_priors(
             market_weight=MARKET_CHECK_WEIGHT_DEFAULT,
         ),
         MarketPrior(
+            hypothesis=f"{away}@{home} spread cover",
+            prior=p_spread_eng,
+            source=f"engine_matchup:{away}@{home} ats_epa_diff={epa_diff:+.4f} sr_diff={sr_diff:+.4f} ol_diff={ol_diff:+.2f}",
+            note="reasoning engine spread-cover prior before market check",
+            prior_origin="engine_matchup",
+            market_devig_prob=mkt_spread,
+            market_source=mkt_spread_src,
+            market_weight=MARKET_CHECK_WEIGHT_DEFAULT,
+        ),
+        MarketPrior(
             hypothesis=f"{away}@{home} total over",
             prior=p_total_eng,
             source=f"engine_matchup:{away}@{home} combined_epa={comb_epa:+.4f} sr_excess={comb_sr_excess:+.4f}",
@@ -238,6 +281,7 @@ def compute_engine_matchup_priors(
         "ol_diff": round(ol_diff, 4),
         "p_home_engine": p_home_eng,
         "p_away_engine": p_away_eng,
+        "p_spread_engine": p_spread_eng,
         "p_total_engine": p_total_eng,
     }
     return priors_out, meta
@@ -651,6 +695,15 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
     }
     # Matchup-first Doctrine: engine matchup prior updated by ingested signals,
     # with market de-vigged line entered LAST as a weight=0.05 (cap 0.08) price-check.
+    for cand in candidates:
+        cand.setdefault("probability_before_calibration", None)
+        cand.setdefault("calibrated_prob", None)
+        cand.setdefault("calibration_slope", None)
+        cand.setdefault("calibration_intercept", None)
+        cand.setdefault("calibration_protocol", None)
+        cand.setdefault("conformal_band", None)
+        cand.setdefault("calibration_status", "UNAVAILABLE_NO_PRIOR")
+
     if priors:
         from reasoning.bayes import update_all, correlated_update
 
@@ -661,9 +714,10 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
         board["bayes_updates"] = [u.to_dict() for u in updates]
         home_u = next((u for u in updates if u.hypothesis.endswith("home win")), None)
         away_u = next((u for u in updates if u.hypothesis.endswith("away win")), None)
+        spread_u = next((u for u in updates if "spread" in u.hypothesis.lower()), None)
         total_u = next((u for u in updates if "total" in u.hypothesis.lower()), None)
 
-        def _attach_update(cand: dict[str, Any], u, prefix: str = "") -> None:
+        def _attach_update(cand: dict[str, Any], u, prefix: str = "", cal_market: str = "MONEYLINE") -> None:
             mc = u.market_check
             mkt_p = mc.get("market_devig_prob") if isinstance(mc, dict) else None
             no_edge = (
@@ -671,47 +725,79 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
                 or (mkt_p is not None and abs(u.posterior - mkt_p) < 1e-4)
             )
             label = "no signal edge \u2014 market only" if no_edge else u.edge_label
+            cal_err: str | None = None
             try:
                 from reasoning.wave5_information_and_monitoring import (
                     armstrong_cascade_reading,
                     conformal_prediction_band,
                     e_process_monitor,
                 )
-                cband = conformal_prediction_band(float(u.posterior))
+                cband = conformal_prediction_band(
+                    float(u.posterior),
+                    market=cal_market,
+                    complement_symmetry=(cal_market == "MONEYLINE" and prefix == "away"),
+                )
                 step_probs = [max(0.05, min(0.95, 0.5 + 0.1 * float(st.log_odds_shift))) for st in u.steps] or [0.5]
                 e_stat = e_process_monitor(step_probs, null_mean=0.5, bet_fraction=0.25)
                 arm_chk = armstrong_cascade_reading(
                     float(u.posterior),
                     float(mkt_p) if mkt_p is not None else float(u.prior),
                 )
-            except Exception:
+            except Exception as exc:
                 cband = None
                 e_stat = None
                 arm_chk = None
+                cal_err = f"{type(exc).__name__}: {exc}"
 
             if prefix:
                 cand[f"engine_prior_{prefix}"] = u.prior
                 cand[f"pre_market_posterior_{prefix}"] = u.pre_market_posterior
                 cand[f"posterior_{prefix}"] = u.posterior
+                cand[f"probability_before_calibration_{prefix}"] = u.posterior
                 if mkt_p is not None:
                     cand[f"market_devig_{prefix}"] = mkt_p
                 cand[f"market_price_check_{prefix}"] = mc
                 if cband is not None:
                     cand[f"conformal_band_{prefix}"] = cband
+                    cand[f"calibrated_prob_{prefix}"] = cband["calibrated_prob"]
+                    cand.setdefault("probability_before_calibration", u.posterior)
+                    cand.setdefault("calibrated_prob", cband["calibrated_prob"])
+                    cand.setdefault("calibration_slope", cband.get("calibration_slope"))
+                    cand.setdefault("calibration_intercept", cband.get("calibration_intercept"))
+                    cand.setdefault("calibration_protocol", cband.get("calibration_protocol"))
+                    if cand.get("calibration_status") == "UNAVAILABLE_NO_PRIOR":
+                        cand["calibration_status"] = "CALIBRATED_SPLIT_CONFORMAL"
+                    if prefix == "home":
+                        cand["probability_before_calibration"] = u.posterior
+                        cand["calibrated_prob"] = cband["calibrated_prob"]
+                        cand["calibration_slope"] = cband.get("calibration_slope")
+                        cand["calibration_intercept"] = cband.get("calibration_intercept")
+                        cand["calibration_protocol"] = cband.get("calibration_protocol")
+                        cand["conformal_band"] = cband
+                        cand["calibration_status"] = "CALIBRATED_SPLIT_CONFORMAL"
             else:
                 cand["engine_prior"] = u.prior
                 cand["pre_market_posterior"] = u.pre_market_posterior
                 cand["posterior"] = u.posterior
+                cand["probability_before_calibration"] = u.posterior
                 if mkt_p is not None:
                     cand["market_devig_prior"] = mkt_p
                 if cband is not None:
                     cand["conformal_band"] = cband
-            if prefix in ("", "home"):
+                    cand["calibrated_prob"] = cband["calibrated_prob"]
+                    cand["calibration_slope"] = cband.get("calibration_slope")
+                    cand["calibration_intercept"] = cband.get("calibration_intercept")
+                    cand["calibration_protocol"] = cband.get("calibration_protocol")
+                    cand["calibration_status"] = "CALIBRATED_SPLIT_CONFORMAL"
+            if cal_err is not None:
+                cand["calibration_error"] = cal_err
+                cand["calibration_status"] = "CALIBRATION_ERROR"
+            if prefix in ("", "home") or "conformal_band" not in cand:
                 cand["kl_vs_market_nats"] = u.kl_vs_market_nats
                 cand["bayesian_information_reward"] = u.bayesian_information_reward
                 cand["online_weights_meta"] = u.online_weights_meta
-                if cband is not None:
-                    cand.setdefault("conformal_band", cband)
+                if cband is not None and cand.get("conformal_band") is None:
+                    cand["conformal_band"] = cband
                 if e_stat is not None:
                     cand["e_value"] = e_stat["e_value"]
                 if arm_chk is not None:
@@ -730,10 +816,10 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
             if cand["play"] == "MONEYLINE" and (home_u or away_u):
                 labels: list[str] = []
                 if home_u:
-                    _attach_update(cand, home_u, prefix="home")
+                    _attach_update(cand, home_u, prefix="home", cal_market="MONEYLINE")
                     labels.append(cand["edge_label"])
                 if away_u:
-                    _attach_update(cand, away_u, prefix="away")
+                    _attach_update(cand, away_u, prefix="away", cal_market="MONEYLINE")
                     labels.append(cand["edge_label"])
                 cand["prior_home"] = home_u.prior if home_u else None
                 cand["prior_away"] = away_u.prior if away_u else None
@@ -750,18 +836,17 @@ def ranked_board(trace, facts: list[dict[str, Any]], gaps: list[str], decision: 
                     "market entered LAST as weight=0.05 (cap 0.08) price-check"
                 )
             elif cand["play"] == "TOTAL" and total_u:
-                _attach_update(cand, total_u)
+                _attach_update(cand, total_u, cal_market="TOTAL")
                 cand["has_directional_claim"] = len(total_u.steps) > 0
                 cand["note"] = (
                     "engine total-environment prior updated by ingested signals; "
                     "market price-check entered LAST (cap 0.08)"
                 )
-            elif cand["play"] == "SPREAD" and (home_u or away_u):
-                spread_u = home_u or away_u
-                _attach_update(cand, spread_u)
+            elif cand["play"] == "SPREAD" and spread_u:
+                _attach_update(cand, spread_u, cal_market="SPREAD")
                 cand["has_directional_claim"] = len(spread_u.steps) > 0
                 cand["note"] = (
-                    "engine matchup spread proxy derived from L4 moneyline/trench/EPA posterior; "
+                    "engine matchup spread-cover prior updated by ingested signals; "
                     "market price-check entered LAST (cap 0.08)"
                 )
             else:

@@ -154,15 +154,35 @@ def priors_for_game(odds: dict | None, away: str, home: str) -> tuple[list[Marke
     except ValueError as exc:
         return [], [f"market priors: de-vig failed ({exc})"]
     src = (odds.get("provider") or {}).get("name") or "espn-inline"
-    return (
-        [
-            MarketPrior(hypothesis=f"{away}@{home} home win", prior=fa,
-                        source=f"espn-inline {src} {h:+.0f}/{a:+.0f} de-vig", note=f"booksum {s:.4f}"),
-            MarketPrior(hypothesis=f"{away}@{home} away win", prior=fb,
-                        source=f"espn-inline {src} {h:+.0f}/{a:+.0f} de-vig", note=f"booksum {s:.4f}"),
-        ],
-        gaps,
-    )
+    out_priors = [
+        MarketPrior(hypothesis=f"{away}@{home} home win", prior=fa,
+                    source=f"espn-inline {src} {h:+.0f}/{a:+.0f} de-vig", note=f"booksum {s:.4f}"),
+        MarketPrior(hypothesis=f"{away}@{home} away win", prior=fb,
+                    source=f"espn-inline {src} {h:+.0f}/{a:+.0f} de-vig", note=f"booksum {s:.4f}"),
+    ]
+    ps = odds.get("pointSpread") or {}
+    sh, sa = _amer(ps.get("home") or {}), _amer(ps.get("away") or {})
+    if sh and sa:
+        try:
+            fsh, _, s_sp = mp.devig_two_way(sh, sa)
+            out_priors.append(
+                MarketPrior(hypothesis=f"{away}@{home} spread cover", prior=fsh,
+                            source=f"espn-inline {src} spread {sh:+.0f}/{sa:+.0f} de-vig", note=f"booksum {s_sp:.4f}")
+            )
+        except ValueError:
+            pass
+    ou = odds.get("total") or {}
+    ov, un = _amer(ou.get("over") or {}), _amer(ou.get("under") or {})
+    if ov and un:
+        try:
+            fov, _, s_ou = mp.devig_two_way(ov, un)
+            out_priors.append(
+                MarketPrior(hypothesis=f"{away}@{home} total over", prior=fov,
+                            source=f"espn-inline {src} total {ov:+.0f}/{un:+.0f} de-vig", note=f"booksum {s_ou:.4f}")
+            )
+        except ValueError:
+            pass
+    return out_priors, gaps
 
 
 def signals_for_game(away: str, home: str, week: int, season: int) -> list:
@@ -398,6 +418,36 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
                 "ab_mean_scrimmage_plays": ((rd.get("item_ab_live_state_sim_audit") or {}).get("possession_share_audit") or {}).get("mean_scrimmage_plays_per_game_team"),
                 "ae_af_citation_audit_pass": (rd.get("item_ae_af_hygiene_and_assets") or {}).get("citation_audit_pass"),
             }
+        vwxad_board = None
+        v_p = REPO_ROOT / "data" / "calibration" / "amendment_v_survival_2026_11_29.json"
+        wx_p = REPO_ROOT / "data" / "ops" / "amendment_wx_streaming_entity_2026_11_29.json"
+        ac_p = REPO_ROOT / "data" / "calibration" / "amendment_ac_ad_audit_2026_11_29.json"
+        if v_p.is_file() and wx_p.is_file() and ac_p.is_file():
+            vd = json.loads(v_p.read_text(encoding="utf-8"))
+            wxd = json.loads(wx_p.read_text(encoding="utf-8"))
+            acd = json.loads(ac_p.read_text(encoding="utf-8"))
+            iw = wxd.get("item_w_streaming_integrity") or {}
+            ix = wxd.get("item_x_entity_resolution_text") or {}
+            iac = acd.get("item_ac_player_forest_standards") or {}
+            iad = acd.get("item_ad_subscriber_pricing_gate") or {}
+            vwxad_board = {
+                "artifact_paths": [
+                    "data/calibration/amendment_v_survival_2026_11_29.json",
+                    "data/ops/amendment_wx_streaming_entity_2026_11_29.json",
+                    "data/calibration/amendment_ac_ad_audit_2026_11_29.json",
+                ],
+                "refit_cadence": vd.get("refit_cadence"),
+                "v_c_index_oos_2026": ((vd.get("c_index_comparable_pairs") or {}).get("oos_2026") or {}).get("c_index"),
+                "w_window_error_epsilon": iw.get("window_error_epsilon"),
+                "w_m2_distinct_moment": iw.get("m2_distinct_moment"),
+                "w_query_checklist_covered": (iw.get("query_checklist_coverage") or {}).get("covered_live_count"),
+                "x_variant_table_size": ix.get("variant_table_size"),
+                "x_near_duplicate_rate": ix.get("near_duplicate_rate"),
+                "ac_c_hat_mse": (iac.get("shrinkage_selection_audit") or {}).get("c_hat_next_period_mse"),
+                "ac_grid_boundary_flag": iac.get("grid_boundary_flag"),
+                "ad_metric_criteria_pass": iad.get("metric_criteria_pass"),
+                "ad_open_to_causal_epa_voi_gain": (iad.get("voi_stage_gain") or {}).get("open_to_causal_epa_gain"),
+            }
         bm97_meta = {
             "path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
             "refit_cadence": bm97_doc.get("refit_cadence"),
@@ -422,6 +472,7 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
             "vakyr_cycle_calibration_report": vakyr_board,
             "wave7_forecasting_and_ops_live": w7_live_board,
             "wiring_v2_amendment_m_to_af": am_m_to_af_board,
+            "wiring_v2_amendment_vwxad": vwxad_board,
         }
     except Exception:
         bm97_meta = None
