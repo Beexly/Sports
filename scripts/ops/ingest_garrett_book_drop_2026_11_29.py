@@ -51,7 +51,7 @@ REMOTE_TARGETS: list[dict[str, str]] = [
     {"key": "montgomery_sqc", "category": "FULL", "title": "Introduction to Statistical Quality Control", "author": "Douglas C. Montgomery", "url": "https://madar-ju.com/storage/images/files/file_17385984049L1Wc.pdf", "terms": "CUSUM,EWMA,Shewhart,ARL,control chart,process capability"},
     {"key": "casella_berger_2e", "category": "FULL", "title": "Statistical Inference (2nd ed.)", "author": "George Casella & Roger L. Berger", "url": "https://pages.stat.wisc.edu/~shao/stat610/Casella_Berger_Statistical_Inference.pdf", "terms": "sufficiency,Neyman-Pearson,likelihood ratio,Rao-Blackwell,Cramer-Rao,UMP"},
     {"key": "wasserman_all_of_stats", "category": "FULL", "title": "All of Statistics: A Concise Course in Statistical Inference", "author": "Larry Wasserman", "url": "https://egrcc.github.io/docs/math/all-of-statistics.pdf", "terms": "bootstrap,concentration,Hoeffding,causal,nonparametric,confidence"},
-    {"key": "brumback_causal_r", "category": "FULL", "title": "Fundamentals of Causal Inference with R", "author": "Babette A. Brumback", "url": "https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf", "terms": "potential outcomes,Double What-If,standardization,propensity,difference-in-differences,instrumental"},
+    {"key": "peng_ding_causal_inference", "cache_key": "brumback_causal_r", "category": "FULL", "title": "A First Course in Causal Inference (Tsinghua link served Peng Ding; Brumback NOT_ACQUIRED)", "author": "Peng Ding", "url": "https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf", "terms": "potential outcomes,standardization,propensity,difference-in-differences,instrumental"},
     {"key": "nelsen_copulas_2e", "category": "LIKELY_FULL", "title": "An Introduction to Copulas (2nd ed.)", "author": "Roger B. Nelsen", "url": "https://mistis.inrialpes.fr/docs/Nelsen_2006.pdf", "terms": "Sklar,Frechet-Hoeffding,Clayton,Gumbel,Archimedean,tail dependence,Kendall"},
     {"key": "mckinney_pda_3e", "category": "FULL", "title": "Python for Data Analysis (3rd ed.)", "author": "Wes McKinney", "url": "https://www.lkhibra.ma/books/Python-for-Data-Analysis.pdf", "terms": "DataFrame,groupby,resampling,rolling,merge,parquet"},
     {"key": "ramalho_fluent_python_2e", "category": "FULL", "title": "Fluent Python (2nd ed.)", "author": "Luciano Ramalho", "url": "https://elmoukrie.com/wp-content/uploads/2022/05/luciano-ramalho-fluent-python_-clear-concise-and-effective-programming-oreilly-media-2022.pdf", "terms": "dataclass,protocol,asyncio,generator,descriptor,typing"},
@@ -243,7 +243,7 @@ def _inspect_pdf_bytes(pdf_path: Path, search_terms: list[str]) -> dict[str, Any
 
 def _fetch_remote_item(item: dict[str, str]) -> dict[str, Any]:
     REMOTE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    out_file = REMOTE_CACHE_DIR / f"{item['key']}.pdf"
+    out_file = REMOTE_CACHE_DIR / f"{item.get('cache_key', item['key'])}.pdf"
     terms = [t.strip() for t in item["terms"].split(",") if t.strip()]
     http_status = None
     err_msg = ""
@@ -327,6 +327,7 @@ def main() -> int:
         local_results.append(_inspect_local_item(fn))
 
     borrow_and_unlocated = [
+        {"title": "Fundamentals of Causal Inference with R", "author": "Babette A. Brumback", "url": "https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf", "status": "NOT_ACQUIRED_URL_SERVED_PENG_DING"},
         {"title": "Robust Statistics", "author": "Hampel, Ronchetti, Rousseeuw & Stahel", "url": "https://archive.org/details/robuststatistics0000unse", "status": "BORROW_ACCOUNT_REQUIRED"},
         {"title": "Statistical Methods for Sports and Physical Education", "author": "Verma", "url": "https://archive.org/details/statisticalmetho0000verm", "status": "BORROW_ACCOUNT_REQUIRED"},
         {"title": "Statistical Reasoning in Sports (2nd ed.)", "author": "Tabor & Williams", "url": None, "status": "UNLOCATED_OPEN_COPY"},

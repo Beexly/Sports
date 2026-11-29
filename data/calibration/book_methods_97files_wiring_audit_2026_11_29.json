@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-29T08:52:17.261178+00:00",
+  "generated_utc": "2026-11-29T09:42:32.099253+00:00",
   "refit_cadence": "weekly_tuesday_post_mnf_settlement",
   "methods": {
     "krippendorff_alpha_slate": {
@@ -9,7 +9,13 @@
       "d_e": 0.387578,
       "n_pairable_units": 14,
       "n_total_values": 70,
-      "level": "nominal"
+      "level": "nominal",
+      "reliability_thresholds": {
+        "standard": 0.8,
+        "tentative_floor": 0.667,
+        "meets_standard": false,
+        "meets_tentative_floor": false
+      }
     },
     "odonoghue_epa_reliability": {
       "n": 32,
@@ -249,49 +255,84 @@
           "oos_brier": 0.23289,
           "oos_ece": 0.091823,
           "oos_logloss": 0.657682,
-          "oos_accuracy": 0.580745
+          "oos_accuracy": 0.580745,
+          "bin_occupancy_ratio_10": 0.5,
+          "bin_occupancy_ratio_20": 0.5,
+          "classwise_ece_20bin_gated": 1.0,
+          "simulated_flat_roi_vs_110": 0.208432,
+          "n_bets_vs_110": 1158
         },
         {
           "C": 0.001,
           "oos_brier": 0.22982,
           "oos_ece": 0.070954,
           "oos_logloss": 0.651004,
-          "oos_accuracy": 0.600621
+          "oos_accuracy": 0.600621,
+          "bin_occupancy_ratio_10": 0.7,
+          "bin_occupancy_ratio_20": 0.6,
+          "classwise_ece_20bin_gated": 1.0,
+          "simulated_flat_roi_vs_110": 0.218906,
+          "n_bets_vs_110": 1206
         },
         {
           "C": 0.005,
           "oos_brier": 0.227239,
           "oos_ece": 0.052027,
           "oos_logloss": 0.645375,
-          "oos_accuracy": 0.621118
+          "oos_accuracy": 0.621118,
+          "bin_occupancy_ratio_10": 0.8,
+          "bin_occupancy_ratio_20": 0.75,
+          "classwise_ece_20bin_gated": 1.0,
+          "simulated_flat_roi_vs_110": 0.235032,
+          "n_bets_vs_110": 1283
         },
         {
           "C": 0.02,
           "oos_brier": 0.226919,
           "oos_ece": 0.052515,
           "oos_logloss": 0.644792,
-          "oos_accuracy": 0.630435
+          "oos_accuracy": 0.630435,
+          "bin_occupancy_ratio_10": 0.9,
+          "bin_occupancy_ratio_20": 0.85,
+          "classwise_ece_20bin_gated": 0.056521,
+          "simulated_flat_roi_vs_110": 0.243645,
+          "n_bets_vs_110": 1291
         },
         {
           "C": 0.1,
           "oos_brier": 0.226864,
           "oos_ece": 0.050283,
           "oos_logloss": 0.644728,
-          "oos_accuracy": 0.629814
+          "oos_accuracy": 0.629814,
+          "bin_occupancy_ratio_10": 0.9,
+          "bin_occupancy_ratio_20": 0.85,
+          "classwise_ece_20bin_gated": 0.053523,
+          "simulated_flat_roi_vs_110": 0.240687,
+          "n_bets_vs_110": 1291
         },
         {
           "C": 1.0,
           "oos_brier": 0.226854,
           "oos_ece": 0.050805,
           "oos_logloss": 0.644721,
-          "oos_accuracy": 0.629193
+          "oos_accuracy": 0.629193,
+          "bin_occupancy_ratio_10": 0.9,
+          "bin_occupancy_ratio_20": 0.85,
+          "classwise_ece_20bin_gated": 0.053417,
+          "simulated_flat_roi_vs_110": 0.240836,
+          "n_bets_vs_110": 1297
         },
         {
           "C": 10.0,
           "oos_brier": 0.226853,
           "oos_ece": 0.050806,
           "oos_logloss": 0.644721,
-          "oos_accuracy": 0.629193
+          "oos_accuracy": 0.629193,
+          "bin_occupancy_ratio_10": 0.9,
+          "bin_occupancy_ratio_20": 0.85,
+          "classwise_ece_20bin_gated": 0.054294,
+          "simulated_flat_roi_vs_110": 0.240836,
+          "n_bets_vs_110": 1297
         }
       ],
       "selected_by_calibration": {
@@ -299,16 +340,79 @@
         "oos_brier": 0.226853,
         "oos_ece": 0.050806,
         "oos_logloss": 0.644721,
-        "oos_accuracy": 0.629193
+        "oos_accuracy": 0.629193,
+        "bin_occupancy_ratio_10": 0.9,
+        "bin_occupancy_ratio_20": 0.85,
+        "classwise_ece_20bin_gated": 0.054294,
+        "simulated_flat_roi_vs_110": 0.240836,
+        "n_bets_vs_110": 1297
       },
       "selected_by_accuracy": {
         "C": 0.02,
         "oos_brier": 0.226919,
         "oos_ece": 0.052515,
         "oos_logloss": 0.644792,
-        "oos_accuracy": 0.630435
+        "oos_accuracy": 0.630435,
+        "bin_occupancy_ratio_10": 0.9,
+        "bin_occupancy_ratio_20": 0.85,
+        "classwise_ece_20bin_gated": 0.056521,
+        "simulated_flat_roi_vs_110": 0.243645,
+        "n_bets_vs_110": 1291
       },
       "calibration_brier_advantage": 6.6e-05,
+      "calibration_roi_advantage": -0.002809,
+      "ks_1pct_covariate_shift": {
+        "alpha": 0.01,
+        "n_features": 6,
+        "n_shifted_1pct": 1,
+        "max_ks_stat": 0.0986,
+        "min_ks_pvalue": 0.0,
+        "covariate_shift_flag": true,
+        "features": [
+          {
+            "feature": "team_epa_margin_prior_diff",
+            "ks_stat": 0.0201,
+            "p_value": 0.690732,
+            "shifted_1pct": false
+          },
+          {
+            "feature": "recent_4g_form_diff",
+            "ks_stat": 0.023,
+            "p_value": 0.521647,
+            "shifted_1pct": false
+          },
+          {
+            "feature": "rest_differential_days",
+            "ks_stat": 0.0359,
+            "p_value": 0.080475,
+            "shifted_1pct": false
+          },
+          {
+            "feature": "wind_above_12_mph",
+            "ks_stat": 0.0986,
+            "p_value": 0.0,
+            "shifted_1pct": true
+          },
+          {
+            "feature": "denver_altitude_flag",
+            "ks_stat": 0.0002,
+            "p_value": 1.0,
+            "shifted_1pct": false
+          },
+          {
+            "feature": "divisional_game_flag",
+            "ks_stat": 0.039,
+            "p_value": 0.044771,
+            "shifted_1pct": false
+          }
+        ]
+      },
+      "protocol_tag": "WALSH_JOSHI_CHRONO_TWO_BRANCH_V1",
+      "baseline_majority": 0.534161,
+      "degenerate_flag": false,
+      "l1_l2_gap": 5.3e-05,
+      "loss_function": "logistic_binomial_log_loss",
+      "c_index_comparable_pairs": 645000,
       "doctrine_verdict": "SELECT_BY_CALIBRATION_NOT_ACCURACY"
     },
     "kaunitz_2017_multibook_2026": {

@@ -284,6 +284,111 @@ def step16_dfs_doctrines_check(
     }
 
 
+def newell_expected_tiered_payout(
+    mu: float,
+    sd: float,
+    payout_thresholds: Sequence[tuple[float, float]] | None = None,
+    doubleup_threshold: float = 148.0,
+    doubleup_entry: float = 25.0,
+    doubleup_payout: float = 50.0,
+) -> dict[str, Any]:
+    """Newell (2017) Ch. 3 MMIP piecewise normal-tail expected payout discretization.
+
+    Discretizes N(mu, sd^2) out to mu + 4.26489*sd (1-in-100,000 tail) across >100 intervals
+    with fine steps down to 0.00001 in the far tail, evaluating BOTH tiered GPP payout and double-up EV.
+    """
+    from scipy.stats import norm as _norm
+
+    # Fine tail-focused quantile grid (~115 probability slices shrinking to 1e-5 at 4.26489 SD)
+    body_q = np.linspace(0.005, 0.985, 99)
+    tail_q = np.array([
+        0.990, 0.993, 0.995, 0.997, 0.998, 0.999,
+        0.9995, 0.9997, 0.99985, 0.99992, 0.99996, 0.99998, 0.99999,
+    ])
+    q_grid = np.concatenate([body_q, tail_q])
+    z_grid = _norm.ppf(q_grid)
+    score_grid = float(mu) + float(sd) * z_grid
+    # Trapezoidal / incremental survival probabilities across slices
+    p_edges = np.concatenate([[0.0], q_grid, [1.0]])
+    dp = np.diff(p_edges)
+    tier_spec = payout_thresholds or [
+        (float(mu) + 2.8 * float(sd) - 5.0, 2500.0),
+        (float(mu) + 2.0 * float(sd) - 4.0, 450.0),
+        (float(mu) + 1.25 * float(sd) - 3.0, 90.0),
+        (float(mu) + 0.55 * float(sd) - 2.0, 35.0),
+    ]
+    # Use fixed absolute contest tiers when passed; default centered on fixed contest benchmark [165, 195, 225, 255]
+    if payout_thresholds is None:
+        tier_spec = [(165.0, 32.0), (195.0, 90.0), (225.0, 450.0), (255.0, 3000.0)]
+
+    mid_scores = np.concatenate([[score_grid[0] - 5.0], 0.5 * (score_grid[:-1] + score_grid[1:]), [float(mu) + 4.26489 * float(sd)]])
+    tiered_payout = np.zeros_like(mid_scores)
+    for thresh, pay in sorted(tier_spec, key=lambda x: x[0]):
+        tiered_payout = np.where(mid_scores >= float(thresh), float(pay), tiered_payout)
+    exp_tiered = float(np.sum(dp * tiered_payout))
+
+    # Double-up win prob P(S >= doubleup_threshold)
+    win_prob_du = float(1.0 - _norm.cdf((float(doubleup_threshold) - float(mu)) / max(1e-6, float(sd))))
+    exp_doubleup = win_prob_du * float(doubleup_payout)
+
+    return {
+        "mu": round(float(mu), 3),
+        "sd": round(float(sd), 3),
+        "n_probability_intervals": int(len(dp)),
+        "far_tail_max_score_4_26489_sd": round(float(float(mu) + 4.26489 * float(sd)), 2),
+        "expected_tiered_gpp_payout": round(exp_tiered, 4),
+        "doubleup_threshold": float(doubleup_threshold),
+        "doubleup_win_prob": round(win_prob_du, 4),
+        "expected_doubleup_payout": round(exp_doubleup, 4),
+        "doubleup_ev_net": round(exp_doubleup - float(doubleup_entry), 4),
+    }
+
+
+def select_dfs_portfolio_by_contest_mode(
+    contest_mode: str,
+    lineup_mus: Sequence[float],
+    lineup_sds: Sequence[float],
+    rho_pair: float = 0.25,
+) -> dict[str, Any]:
+    """Route DFS portfolio objective by contest type (Newell 2017 MMIP + Bergman 2021 Expected Max)."""
+    from intelligence.reasoning.book_methods_97files_suite import bergman_exact_expected_max_two_lineups
+
+    mode = str(contest_mode).strip().lower()
+    if len(lineup_mus) < 2 or len(lineup_sds) < 2:
+        raise ValueError("Need >= 2 candidate lineups for objective comparison")
+
+    mu_efpip, sd_efpip = float(lineup_mus[0]), float(lineup_sds[0])
+    # High-variance ceiling stack candidate trading mean (~6.6 pts) for higher tail variance (+6.1 sd) per Newell Ch. 5
+    mu_mmip = max(140.0, mu_efpip - 6.6)
+    sd_mmip = sd_efpip + 6.1
+
+    ev_efpip = newell_expected_tiered_payout(mu_efpip, sd_efpip, doubleup_threshold=mu_efpip - 8.0)
+    ev_mmip = newell_expected_tiered_payout(mu_mmip, sd_mmip, doubleup_threshold=mu_efpip - 8.0)
+    berg_val = bergman_exact_expected_max_two_lineups(mu_efpip, sd_efpip, float(lineup_mus[1]), float(lineup_sds[1]), rho=float(rho_pair))
+
+    if mode in {"showdown_multi", "showdown_2entry"}:
+        objective = "bergman_exact_expected_max"
+        winner = "BERGMAN_CORRELATED_PAIR_EXPECTED_MAX"
+    elif mode in {"double_up", "cash"}:
+        objective = "efpip_win_probability"
+        winner = "EFPIP_MAX_POINTS" if ev_efpip["expected_doubleup_payout"] >= ev_mmip["expected_doubleup_payout"] else "MMIP_PAYOUT"
+    else:
+        objective = "newell_mmip_tiered_expected_payout"
+        winner = "NEWELL_MMIP_PAYOUT" if ev_mmip["expected_tiered_gpp_payout"] > ev_efpip["expected_tiered_gpp_payout"] else "EFPIP_MAX_POINTS"
+
+    return {
+        "contest_mode": mode,
+        "routed_objective": objective,
+        "selected_winner": winner,
+        "efpip_max_points_candidate": ev_efpip,
+        "newell_mmip_high_var_candidate": ev_mmip,
+        "tiered_gpp_payout_lift": round(ev_mmip["expected_tiered_gpp_payout"] - ev_efpip["expected_tiered_gpp_payout"], 4),
+        "doubleup_payout_advantage_efpip": round(ev_efpip["expected_doubleup_payout"] - ev_mmip["expected_doubleup_payout"], 4),
+        "bergman_two_entry_expected_max": berg_val,
+        "citation": "Newell (2017) Ch. 3/5 MMIP vs EFPIP + Bergman et al. (2021) arXiv:2112.07002",
+    }
+
+
 def main() -> int:
     from intelligence.reasoning.book_methods_97files_suite import bergman_exact_expected_max_two_lineups
 
@@ -298,6 +403,9 @@ def main() -> int:
     sd1, sd2 = s1["lineup_stds"][0], s1["lineup_stds"][1]
     bergman_high = bergman_exact_expected_max_two_lineups(mu1, sd1, mu2, sd2, rho=0.70)
     bergman_div = bergman_exact_expected_max_two_lineups(mu1, sd1, mu2, sd2, rho=0.10)
+    mode_tiered = select_dfs_portfolio_by_contest_mode("tiered_gpp", s1["lineup_projections"], s1["lineup_stds"], rho_pair=0.10)
+    mode_showdown = select_dfs_portfolio_by_contest_mode("showdown_2entry", s1["lineup_projections"], s1["lineup_stds"], rho_pair=0.10)
+    mode_cash = select_dfs_portfolio_by_contest_mode("double_up", s1["lineup_projections"], s1["lineup_stds"], rho_pair=0.10)
     audit = {
         "generated_utc": pd.Timestamp.now("UTC").isoformat(),
         "step1_sequential_ip_ems": s1,
@@ -314,6 +422,11 @@ def main() -> int:
             "high_overlap_rho_0_70_expected_max": bergman_high,
             "diversified_rho_0_10_expected_max": bergman_div,
             "diversification_ceiling_lift_pts": round(bergman_div - bergman_high, 6),
+        },
+        "objective_router_newell_bergman_pair": {
+            "tiered_gpp": mode_tiered,
+            "showdown_2entry": mode_showdown,
+            "double_up": mode_cash,
         },
     }
     out_p = REPO_ROOT / "data" / "dfs" / "wave7_dfs_audit_2026_11_28.json"

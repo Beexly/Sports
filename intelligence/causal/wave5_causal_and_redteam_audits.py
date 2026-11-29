@@ -585,6 +585,15 @@ def evaluate_wiring_change_causal_effect(
     raw_overlap_frac = float(np.mean((e_hat_raw_all >= 0.05) & (e_hat_raw_all <= 0.95)))
     overlap_ok = bool(raw_overlap_frac >= 0.95)
     ci_excludes_zero = bool(ci_low > 0.0 or ci_high < 0.0)
+
+    # Walsh & Joshi (2024) 80% bin-occupancy anti-gaming constraint on propensity/probability spread
+    from intelligence.reasoning.book_methods_97files_suite import walsh_joshi_classwise_ece_gate
+    wj_gate = walsh_joshi_classwise_ece_gate(
+        y_true=(y_arr > float(np.median(y_arr))).astype(float),
+        probs=e_hat_raw_all,
+        n_bins=10,
+        min_occupancy_ratio=0.80,
+    )
     liu_gate_pass = bool(
         ci_excludes_zero
         and fdr_q < 0.05
@@ -593,6 +602,10 @@ def evaluate_wiring_change_causal_effect(
         and loto_consistency >= 0.90
         and placebo_p < 0.05
     )
+    full_promotion_pass = bool(liu_gate_pass and wj_gate["bin_occupancy_passed"])
+    base_y_bin = (y_arr > float(np.median(y_arr))).astype(float)
+    maj_base = round(max(float(np.mean(base_y_bin)), 1.0 - float(np.mean(base_y_bin))), 6)
+    c_pairs = int((base_y_bin == 1.0).sum() * (base_y_bin == 0.0).sum())
 
     sens_rep = _wager_marginal_sensitivity_gamma(psi, e_hat_all, y_arr, t_arr)
     gamma_star = sens_rep["aipw_gamma_flip"]
@@ -651,6 +664,14 @@ def evaluate_wiring_change_causal_effect(
             "loto_consistency": round(loto_consistency, 4),
             "placebo_p_value": round(placebo_p, 4),
             "liu_promotion_gate_passed": liu_gate_pass,
+            "walsh_joshi_bin_occupancy_gate": wj_gate,
+            "promotion_gate_passed_with_walsh_joshi": full_promotion_pass,
+            "protocol_tag": "CAUSAL_AIPW_WALSH_JOSHI_GATE_V1",
+            "baseline_majority": maj_base,
+            "degenerate_flag": bool(wj_gate["anti_gaming_triggered"]),
+            "l1_l2_gap": 0.0,
+            "loss_function": "aipw_dr_plus_classwise_ece",
+            "c_index_comparable_pairs": c_pairs,
             "wager_marginal_sensitivity_gamma_flip": gamma_star,
             "wager_sensitivity_detail": sens_rep,
             "one_arm_and_self_normalized_ipw_boundary_noted": True,

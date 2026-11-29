@@ -73,6 +73,117 @@ def archimedean_tail_dependence(theta_clayton: float, theta_gumbel: float) -> di
     return {"clayton_lambda_L": round(lam_l, 4), "gumbel_lambda_U": round(lam_u, 4)}
 
 
+def kendall_tau_invert_archimedean(tau: float) -> dict[str, Any]:
+    """Closed-form Kendall-tau inversion (Nelsen 2e Corollary 5.1.4 & Example 5.4).
+
+    Clayton: tau = theta / (theta + 2) => theta = 2*tau / (1 - tau).
+    Gumbel-Hougaard: tau = (theta - 1) / theta => theta = 1 / (1 - tau).
+    """
+    t = max(-0.95, min(0.95, float(tau)))
+    t_pos = max(1e-4, min(0.95, t))
+    theta_clayton = (2.0 * t_pos) / (1.0 - t_pos)
+    theta_gumbel = 1.0 / (1.0 - t_pos) if t >= 0.0 else 1.0
+    tau_roundtrip_clayton = theta_clayton / (theta_clayton + 2.0)
+    tau_roundtrip_gumbel = (theta_gumbel - 1.0) / theta_gumbel
+    tails = archimedean_tail_dependence(theta_clayton, theta_gumbel)
+    return {
+        "input_tau": round(t, 6),
+        "theta_clayton": round(theta_clayton, 6),
+        "theta_gumbel": round(theta_gumbel, 6),
+        "clayton_tau_roundtrip": round(tau_roundtrip_clayton, 6),
+        "gumbel_tau_roundtrip": round(tau_roundtrip_gumbel, 6),
+        "gumbel_valid_nonnegative_tau": bool(t >= 0.0),
+        "tail_dependence": tails,
+        "citation": "Nelsen (2006) 2e Corollary 5.1.4 & Example 5.4 (tau inversion)",
+    }
+
+
+def nelsen_tau_rho_compatibility(tau: float, rho_spearman: float) -> dict[str, Any]:
+    """Check Nelsen Theorem 5.1.10 / 5.1.11 universal (tau, rho) consistency band."""
+    t = max(-1.0, min(1.0, float(tau)))
+    r = max(-1.0, min(1.0, float(rho_spearman)))
+    if t >= 0.0:
+        low = (3.0 * t - 1.0) / 2.0
+        high = (1.0 + 2.0 * t - t ** 2) / 2.0
+    else:
+        low = (-1.0 + 2.0 * t + t ** 2) / 2.0
+        high = (3.0 * t + 1.0) / 2.0
+    consistent = bool((low - 1e-9) <= r <= (high + 1e-9))
+    rho_gaussian_ref = (6.0 / math.pi) * math.asin(0.5 * math.sin(0.5 * math.pi * t))
+    return {
+        "tau": round(t, 6),
+        "rho_spearman": round(r, 6),
+        "band_lower": round(low, 6),
+        "band_upper": round(high, 6),
+        "consistent": consistent,
+        "gaussian_rho_at_tau": round(rho_gaussian_ref, 6),
+        "citation": "Nelsen (2006) 2e Theorem 5.1.10 / 5.1.11 (tau, rho) compatibility",
+    }
+
+
+def check_multileg_copula_compatibility(
+    n_legs: int,
+    family: str,
+    theta: float | None = None,
+    tau: float | None = None,
+) -> dict[str, Any]:
+    """Enforce Nelsen Ch. 2.10, 3.5, and 4.6 multi-leg compatibility limits.
+
+    - Theorem 2.10.13 / Ch. 2.10: no multivariate lower Frechet-Hoeffding bound W^n for n > 2.
+    - Theorem 3.5.2: universal pasting of arbitrary multivariate margins works ONLY for Pi.
+    - Theorem 4.6.2 & Corollary 4.6.3: Archimedean n-copulas for all n >= 3 require completely
+      monotonic inverse generators (Clayton theta > 0, Frank theta > 0, Gumbel theta >= 1)
+      and imply positive concordance with exchangeable k-margins.
+    """
+    n = int(n_legs)
+    fam = str(family).strip().lower()
+    reasons: list[str] = []
+    compatible = True
+
+    if n < 2:
+        compatible = False
+        reasons.append("Multivariate copula requires n_legs >= 2.")
+    elif n > 2:
+        if fam in {"w", "frechet_w", "countermonotonic"}:
+            compatible = False
+            reasons.append("Ch. 2.10 / Theorem 2.10.13: no multivariate countermonotonic W^n exists for n > 2.")
+        elif fam in {"arbitrary_pairwise", "unstructured_paste"}:
+            compatible = False
+            reasons.append("Theorem 3.5.2: only independence copula Pi pastes arbitrary margins universally for m+n >= 3.")
+        elif fam == "clayton":
+            if theta is not None and float(theta) <= 0.0:
+                compatible = False
+                reasons.append("Theorem 4.6.2 / Ex. 4.27: Clayton inverse generator requires theta > 0 for arbitrary n >= 3.")
+            if tau is not None and float(tau) < 0.0:
+                compatible = False
+                reasons.append("Corollary 4.6.3: all-n Archimedean copulas have C >= Pi (non-negative concordance only).")
+        elif fam == "frank":
+            if theta is not None and float(theta) <= 0.0:
+                compatible = False
+                reasons.append("Ex. 4.24 / Theorem 4.6.2: Frank extends to n >= 3 only for theta > 0.")
+            if tau is not None and float(tau) < 0.0:
+                compatible = False
+                reasons.append("Corollary 4.6.3: all-n Archimedean copulas allow positive concordance only for n >= 3.")
+        elif fam in {"gumbel", "gumbel_hougaard"}:
+            if theta is not None and float(theta) < 1.0:
+                compatible = False
+                reasons.append("Theorem 4.6.2: Gumbel-Hougaard requires theta >= 1 for valid n >= 3 generator.")
+            if tau is not None and float(tau) < 0.0:
+                compatible = False
+                reasons.append("Corollary 4.6.3: Gumbel-Hougaard supports non-negative concordance only.")
+
+    return {
+        "n_legs": n,
+        "family": fam,
+        "theta": theta,
+        "tau": tau,
+        "compatible": compatible,
+        "reasons": reasons,
+        "identical_pairwise_margins_caveat": bool(n >= 3 and fam in {"clayton", "gumbel", "gumbel_hougaard", "frank"}),
+        "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3",
+    }
+
+
 def price_qb_wr_sgp_copula(
     p_qb_over: float,
     p_wr_over: float,
@@ -94,20 +205,22 @@ def price_qb_wr_sgp_copula(
         except Exception:
             rho = 0.52
     r = max(0.05, min(0.90, float(rho if rho is not None else 0.52)))
-    # Convert Pearson rho to Kendall tau approx tau = (2/pi)*arcsin(rho) (Nelsen Ch. 5)
     tau = max(0.04, min(0.85, (2.0 / math.pi) * math.asin(r)))
-    theta_clayton = (2.0 * tau) / max(1e-4, 1.0 - tau)
-    theta_gumbel = 1.0 / max(1e-4, 1.0 - tau)
+    rho_spearman = (6.0 / math.pi) * math.asin(r / 2.0)
+    tau_inv = kendall_tau_invert_archimedean(tau)
+    theta_clayton = float(tau_inv["theta_clayton"])
+    theta_gumbel = float(tau_inv["theta_gumbel"])
+    tr_check = nelsen_tau_rho_compatibility(tau, rho_spearman)
+    compat_2 = check_multileg_copula_compatibility(2, "gumbel", theta=theta_gumbel, tau=tau)
+    compat_3 = check_multileg_copula_compatibility(3, "gumbel", theta=theta_gumbel, tau=tau)
+    compat_w3 = check_multileg_copula_compatibility(3, "frechet_w", tau=-0.2)
 
     u_tail = 1.0 - max(1e-4, min(1.0 - 1e-4, float(p_qb_over)))
     v_tail = 1.0 - max(1e-4, min(1.0 - 1e-4, float(p_wr_over)))
 
-    # Joint OVER probability via survival transformation: P(X>x, Y>y) = p1 + p2 - 1 + C(1-p1, 1-p2)
-    # Using Gumbel directly on upper-tail marginals or Clayton survival on tail probs
     p_indep = float(p_qb_over) * float(p_wr_over)
     p_gauss = float(p_qb_over) + float(p_wr_over) - 1.0 + gaussian_copula_cdf(u_tail, v_tail, r)
     p_clayton = float(p_qb_over) + float(p_wr_over) - 1.0 + clayton_copula_cdf(u_tail, v_tail, theta_clayton)
-    # Gumbel captures upper-tail co-movement (blowup QB+WR ceiling stack!) directly via survival C_G(p1, p2)
     p_gumbel_upper = gumbel_copula_cdf(p_qb_over, p_wr_over, theta_gumbel)
 
     w_b, m_b = frechet_hoeffding_bounds(p_qb_over, p_wr_over)
@@ -125,5 +238,12 @@ def price_qb_wr_sgp_copula(
         "frechet_hoeffding_bounds": [round(w_b, 4), round(m_b, 4)],
         "tail_dependence": tails,
         "sgp_lift_gumbel_vs_indep": round(max(w_b, min(m_b, p_gumbel_upper)) / max(1e-6, p_indep), 4),
-        "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Archimedean p.10, Gumbel p.33, Clayton p.124)",
+        "kendall_tau_inversion": tau_inv,
+        "tau_rho_consistency": tr_check,
+        "multileg_compatibility_checks": {
+            "two_leg_gumbel": compat_2,
+            "three_leg_gumbel": compat_3,
+            "three_leg_countermonotonic_W_guard": compat_w3,
+        },
+        "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Ch. 2.10/3.5/4.6, Cor. 5.1.4, Thm 5.1.10/5.1.11, Thm 5.4.2)",
     }

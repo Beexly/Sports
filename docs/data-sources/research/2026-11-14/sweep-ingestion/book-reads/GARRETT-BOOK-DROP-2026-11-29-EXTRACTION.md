@@ -14,7 +14,7 @@
 | `montgomery_sqc` | Introduction to Statistical Quality Control | `VERIFIED_PDF` | 754 | 2000260 | CUSUM@p.14; EWMA@p.14; Shewhart@p.5; ARL@p.10 |
 | `casella_berger_2e` | Statistical Inference (2nd ed.) | `PDF_LOW_TEXT` | 686 | 0 | -- |
 | `wasserman_all_of_stats` | All of Statistics: A Concise Course in Statistical Inference | `VERIFIED_PDF` | 458 | 586032 | bootstrap@p.3; Hoeffding@p.83; causal@p.13; nonparametric@p.3 |
-| `brumback_causal_r` | Fundamentals of Causal Inference with R | `VERIFIED_PDF` | 428 | 678365 | potential outcomes@p.5; standardization@p.8; propensity@p.8; instrumental@p.11 |
+| `peng_ding_causal_inference` | A First Course in Causal Inference (Tsinghua link served Peng Ding; Brumback NOT_ACQUIRED) | `VERIFIED_PDF` | 428 | 678365 | potential outcomes@p.5; standardization@p.8; propensity@p.8; instrumental@p.11 |
 | `nelsen_copulas_2e` | An Introduction to Copulas (2nd ed.) | `VERIFIED_PDF` | 275 | 517372 | Sklar@p.6; Clayton@p.124; Gumbel@p.33; Archimedean@p.10 |
 | `mckinney_pda_3e` | Python for Data Analysis (3rd ed.) | `VERIFIED_PDF` | 582 | 947525 | DataFrame@p.7; groupby@p.2; resampling@p.10; rolling@p.216 |
 | `ramalho_fluent_python_2e` | Fluent Python (2nd ed.) | `FETCH_FAILED` | 0 | 0 | HTTP_403 |
@@ -84,6 +84,7 @@
 
 ## 3. Borrow-Only & Unlocated Items (Not Bypassed)
 
+- `NOT_ACQUIRED_URL_SERVED_PENG_DING`: **Fundamentals of Causal Inference with R** (Babette A. Brumback) -- https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf
 - `BORROW_ACCOUNT_REQUIRED`: **Robust Statistics** (Hampel, Ronchetti, Rousseeuw & Stahel) -- https://archive.org/details/robuststatistics0000unse
 - `BORROW_ACCOUNT_REQUIRED`: **Statistical Methods for Sports and Physical Education** (Verma) -- https://archive.org/details/statisticalmetho0000verm
 - `UNLOCATED_OPEN_COPY`: **Statistical Reasoning in Sports (2nd ed.)** (Tabor & Williams) -- no open URL

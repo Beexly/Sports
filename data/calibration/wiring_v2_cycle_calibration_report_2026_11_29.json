@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-29T09:42:38.813326+00:00",
+  "template_source": "archive (5) / data/calibration/vakyr_football_calibration_benchmark",
+  "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+  "frozen_pre_event_protocol": true,
+  "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+  "markets": {
+    "nfl_ml_walkforward_oos_2020_2025": {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "n_matches": 1610,
+      "base_rate": 0.534161,
+      "baseline_majority": 0.534161,
+      "brier_model": 0.226853,
+      "brier_constant_base_rate": 0.248833,
+      "brier_beats_climatology": true,
+      "brier_skill_vs_climatology": 0.08833,
+      "log_loss_model": 0.644721,
+      "log_loss_constant_base_rate": 0.690811,
+      "adaptive_ece_10bin": 0.054478,
+      "murphy": {
+        "n": 1610,
+        "brier": 0.226853,
+        "reliability": 0.004451,
+        "resolution": 0.027267,
+        "uncertainty": 0.248833,
+        "bin_residual": 0.000837,
+        "identity_holds": true
+      },
+      "logistic_calibration": {
+        "n": 1610,
+        "intercept_a": -0.1834,
+        "slope_b": 1.0112,
+        "se_a": 0.0586,
+        "se_b": 0.0856,
+        "z_intercept_0": -3.132,
+        "z_slope_1": 0.131,
+        "well_calibrated": true
+      },
+      "walsh_joshi_10bin": {
+        "n_obs": 1610,
+        "n_bins": 10,
+        "occupied_bins": 9,
+        "bin_occupancy_ratio": 0.9,
+        "min_occupancy_ratio": 0.8,
+        "raw_classwise_ece": 0.050806,
+        "classwise_ece": 0.050806,
+        "anti_gaming_triggered": false,
+        "bin_occupancy_passed": true,
+        "promotion_allowed": true,
+        "ks_1pct_covariate_shift": null,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen"
+      },
+      "walsh_joshi_20bin": {
+        "n_obs": 1610,
+        "n_bins": 20,
+        "occupied_bins": 17,
+        "bin_occupancy_ratio": 0.85,
+        "min_occupancy_ratio": 0.8,
+        "raw_classwise_ece": 0.054294,
+        "classwise_ece": 0.054294,
+        "anti_gaming_triggered": false,
+        "bin_occupancy_passed": true,
+        "promotion_allowed": true,
+        "ks_1pct_covariate_shift": null,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen"
+      },
+      "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+      "degenerate_flag": false,
+      "l1_l2_gap": 5.4e-05,
+      "loss_function": "logistic_binomial_log_loss",
+      "c_index": 0.684475,
+      "c_index_comparable_pairs": 645000
+    },
+    "nfl_2026_frozen_pre_kick_open": {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "n_matches": 161,
+      "base_rate": 0.509317,
+      "baseline_majority": 0.509317,
+      "brier_model": 0.212191,
+      "brier_constant_base_rate": 0.249913,
+      "brier_beats_climatology": true,
+      "brier_skill_vs_climatology": 0.150942,
+      "log_loss_model": 0.612762,
+      "log_loss_constant_base_rate": 0.692974,
+      "adaptive_ece_10bin": 0.089981,
+      "murphy": {
+        "n": 161,
+        "brier": 0.212191,
+        "reliability": 0.011872,
+        "resolution": 0.047182,
+        "uncertainty": 0.249913,
+        "bin_residual": -0.002412,
+        "identity_holds": true
+      },
+      "logistic_calibration": {
+        "n": 161,
+        "intercept_a": -0.2598,
+        "slope_b": 1.2987,
+        "se_a": 0.1826,
+        "se_b": 0.2751,
+        "z_intercept_0": -1.423,
+        "z_slope_1": 1.086,
+        "well_calibrated": false
+      },
+      "walsh_joshi_10bin": {
+        "n_obs": 161,
+        "n_bins": 10,
+        "occupied_bins": 9,
+        "bin_occupancy_ratio": 0.9,
+        "min_occupancy_ratio": 0.8,
+        "raw_classwise_ece": 0.071934,
+        "classwise_ece": 0.071934,
+        "anti_gaming_triggered": false,
+        "bin_occupancy_passed": true,
+        "promotion_allowed": true,
+        "ks_1pct_covariate_shift": null,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen"
+      },
+      "walsh_joshi_20bin": {
+        "n_obs": 161,
+        "n_bins": 20,
+        "occupied_bins": 16,
+        "bin_occupancy_ratio": 0.8,
+        "min_occupancy_ratio": 0.8,
+        "raw_classwise_ece": 0.107612,
+        "classwise_ece": 0.107612,
+        "anti_gaming_triggered": false,
+        "bin_occupancy_passed": true,
+        "promotion_allowed": true,
+        "ks_1pct_covariate_shift": null,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen"
+      },
+      "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+      "degenerate_flag": false,
+      "l1_l2_gap": null,
+      "loss_function": "logistic_binomial_log_loss",
+      "c_index": 0.729778,
+      "c_index_comparable_pairs": 6478
+    },
+    "nfl_2026_closing_consensus": {
+      "market": "nfl_2026_closing_consensus",
+      "n_matches": 161,
+      "base_rate": 0.509317,
+      "baseline_majority": 0.509317,
+      "brier_model": 0.207895,
+      "brier_constant_base_rate": 0.249913,
+      "brier_beats_climatology": true,
+      "brier_skill_vs_climatology": 0.168133,
+      "log_loss_model": 0.604303,
+      "log_loss_constant_base_rate": 0.692974,
+      "adaptive_ece_10bin": 0.05879,
+      "murphy": {
+        "n": 161,
+        "brier": 0.207895,
+        "reliability": 0.005421,
+        "resolution": 0.046406,
+        "uncertainty": 0.249913,
+        "bin_residual": -0.001033,
+        "identity_holds": true
+      },
+      "logistic_calibration": {
+        "n": 161,
+        "intercept_a": -0.2648,
+        "slope_b": 1.2487,
+        "se_a": 0.1838,
+        "se_b": 0.2524,
+        "z_intercept_0": -1.441,
+        "z_slope_1": 0.985,
+        "well_calibrated": false
+      },
+      "walsh_joshi_10bin": {
+        "n_obs": 161,
+        "n_bins": 10,
+        "occupied_bins": 9,
+        "bin_occupancy_ratio": 0.9,
+        "min_occupancy_ratio": 0.8,
+        "raw_classwise_ece": 0.047728,
+        "classwise_ece": 0.047728,
+        "anti_gaming_triggered": false,
+        "bin_occupancy_passed": true,
+        "promotion_allowed": true,
+        "ks_1pct_covariate_shift": null,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen"
+      },
+      "walsh_joshi_20bin": {
+        "n_obs": 161,
+        "n_bins": 20,
+        "occupied_bins": 16,
+        "bin_occupancy_ratio": 0.8,
+        "min_occupancy_ratio": 0.8,
+        "raw_classwise_ece": 0.07374,
+        "classwise_ece": 0.07374,
+        "anti_gaming_triggered": false,
+        "bin_occupancy_passed": true,
+        "promotion_allowed": true,
+        "ks_1pct_covariate_shift": null,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen"
+      },
+      "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+      "degenerate_flag": false,
+      "l1_l2_gap": null,
+      "loss_function": "logistic_binomial_log_loss",
+      "c_index": 0.744211,
+      "c_index_comparable_pairs": 6478
+    }
+  },
+  "reliability_10pt_bins": [
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "0-10%",
+      "n_matches": 0,
+      "mean_predicted": null,
+      "observed_rate": null
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "10-20%",
+      "n_matches": 5,
+      "mean_predicted": 0.164852,
+      "observed_rate": 0.4
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "20-30%",
+      "n_matches": 59,
+      "mean_predicted": 0.265858,
+      "observed_rate": 0.372881
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "30-40%",
+      "n_matches": 162,
+      "mean_predicted": 0.355547,
+      "observed_rate": 0.351852
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "40-50%",
+      "n_matches": 281,
+      "mean_predicted": 0.456561,
+      "observed_rate": 0.341637
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "50-60%",
+      "n_matches": 385,
+      "mean_predicted": 0.551846,
+      "observed_rate": 0.472727
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "60-70%",
+      "n_matches": 351,
+      "mean_predicted": 0.646931,
+      "observed_rate": 0.638177
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "70-80%",
+      "n_matches": 268,
+      "mean_predicted": 0.746029,
+      "observed_rate": 0.720149
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "80-90%",
+      "n_matches": 97,
+      "mean_predicted": 0.83746,
+      "observed_rate": 0.845361
+    },
+    {
+      "market": "nfl_ml_walkforward_oos_2020_2025",
+      "bin": "90-100%",
+      "n_matches": 2,
+      "mean_predicted": 0.910299,
+      "observed_rate": 1.0
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "0-10%",
+      "n_matches": 0,
+      "mean_predicted": null,
+      "observed_rate": null
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "10-20%",
+      "n_matches": 1,
+      "mean_predicted": 0.1949,
+      "observed_rate": 0.0
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "20-30%",
+      "n_matches": 9,
+      "mean_predicted": 0.2362,
+      "observed_rate": 0.0
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "30-40%",
+      "n_matches": 20,
+      "mean_predicted": 0.34809,
+      "observed_rate": 0.25
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "40-50%",
+      "n_matches": 31,
+      "mean_predicted": 0.4558,
+      "observed_rate": 0.419355
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "50-60%",
+      "n_matches": 41,
+      "mean_predicted": 0.555137,
+      "observed_rate": 0.512195
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "60-70%",
+      "n_matches": 23,
+      "mean_predicted": 0.642243,
+      "observed_rate": 0.73913
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "70-80%",
+      "n_matches": 26,
+      "mean_predicted": 0.753731,
+      "observed_rate": 0.692308
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "80-90%",
+      "n_matches": 9,
+      "mean_predicted": 0.831511,
+      "observed_rate": 0.777778
+    },
+    {
+      "market": "nfl_2026_frozen_pre_kick_open",
+      "bin": "90-100%",
+      "n_matches": 1,
+      "mean_predicted": 0.9005,
+      "observed_rate": 1.0
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "0-10%",
+      "n_matches": 0,
+      "mean_predicted": null,
+      "observed_rate": null
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "10-20%",
+      "n_matches": 2,
+      "mean_predicted": 0.17665,
+      "observed_rate": 0.0
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "20-30%",
+      "n_matches": 11,
+      "mean_predicted": 0.250009,
+      "observed_rate": 0.181818
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "30-40%",
+      "n_matches": 26,
+      "mean_predicted": 0.361773,
+      "observed_rate": 0.269231
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "40-50%",
+      "n_matches": 26,
+      "mean_predicted": 0.448123,
+      "observed_rate": 0.346154
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "50-60%",
+      "n_matches": 25,
+      "mean_predicted": 0.561264,
+      "observed_rate": 0.56
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "60-70%",
+      "n_matches": 31,
+      "mean_predicted": 0.640748,
+      "observed_rate": 0.645161
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "70-80%",
+      "n_matches": 27,
+      "mean_predicted": 0.74837,
+      "observed_rate": 0.740741
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "80-90%",
+      "n_matches": 12,
+      "mean_predicted": 0.837842,
+      "observed_rate": 0.75
+    },
+    {
+      "market": "nfl_2026_closing_consensus",
+      "bin": "90-100%",
+      "n_matches": 1,
+      "mean_predicted": 0.905,
+      "observed_rate": 1.0
+    }
+  ],
+  "known_weaknesses": [
+    {
+      "id": "kw_nfl_ml_extreme_bins_sparse",
+      "area": "walsh_joshi_20bin_occupancy",
+      "detail": "Spread-constrained NFL ML predictions rarely fall below 10% or above 90%, leaving extreme bins empty (20-bin occupancy=0.85); Walsh-Joshi 20-bin strict anti-gaming gate flags this explicitly."
+    },
+    {
+      "id": "kw_nfl_2026_sample_size",
+      "area": "statistical_power_2026",
+      "detail": "Live 2026 NFL completed sample is n=161 games; per-bin empirical estimates above 80% or below 20% remain thin."
+    },
+    {
+      "id": "kw_krippendorff_low_inter_signal_alpha",
+      "area": "signal_domain_agreement",
+      "detail": "Nominal signal-domain agreement on Week 13 slate is alpha=0.041667, well below Krippendorff's 0.667 tentative floor and 0.800 standard."
+    }
+  ]
+}

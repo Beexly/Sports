@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T08:59:13.432040+00:00",
+ "generated_utc": "2026-11-29T09:49:02.981988+00:00",
  "sport": "football/nfl",
  "week": 13,
  "season": 2026,
@@ -121,12 +121,36 @@
   "path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
   "refit_cadence": "weekly_tuesday_post_mnf_settlement",
   "krippendorff_alpha_slate": 0.041667,
+  "krippendorff_thresholds": {
+   "standard": 0.8,
+   "tentative_floor": 0.667,
+   "meets_standard": false,
+   "meets_tentative_floor": false
+  },
   "odonoghue_icc_2_1": 0.364074,
   "stark_woods_mmse_rho1": 0.137028,
   "field_max_vif": 1.8573,
   "walsh_joshi_doctrine": "SELECT_BY_CALIBRATION_NOT_ACCURACY",
+  "walsh_joshi_bin_occupancy_20": 0.85,
+  "walsh_joshi_classwise_ece_20bin_gated": 0.054294,
   "kaunitz_outlier_count": 70,
-  "espn_rosters_2026_teams_loaded": 32
+  "espn_rosters_2026_teams_loaded": 32,
+  "archive2_scheme_teams_loaded": 32,
+  "archive2_market_games_teams_loaded": 32,
+  "nelsen_copula_2e_ref": {
+   "kendall_tau": 0.4931,
+   "theta_clayton": 1.9459,
+   "theta_gumbel": 1.973,
+   "tau_rho_consistent": true
+  },
+  "vakyr_cycle_calibration_report": {
+   "path": "data/calibration/wiring_v2_cycle_calibration_report_2026_11_29.json",
+   "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+   "brier_model": 0.226853,
+   "brier_constant_base_rate": 0.248833,
+   "bin_occupancy_ratio_20": 0.85,
+   "known_weaknesses_count": 3
+  }
  },
  "feed_health_martingale_artifact": {
   "path": "data/ops/feed_health_martingales_2026_11_29.json",

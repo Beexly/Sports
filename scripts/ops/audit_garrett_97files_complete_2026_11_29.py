@@ -250,9 +250,22 @@ def run_97files_complete_audit() -> dict[str, Any]:
         elif ext == ".epub":
             rec["status"] = "VERIFIED_EPUB_KING_YAO"
         elif ext == ".ipynb":
-            rec["status"] = "VERIFIED_IPYNB_PINNACLE"
+            rec["status"] = "SEO_JUNK_EXCLUDED_NO_METHOD"
+            rec["errata_note"] = "SEO spam notebook with zero method; excluded from method feed"
         else:
             rec["status"] = "VERIFIED_OTHER"
+        if safe_name == "Sharp Sports Betting PDF.pdf":
+            rec["errata_disposition"] = "NOT_ACQUIRED_SUMMARY_ONLY"
+            rec["errata_note"] = "Bookey AI summary, NOT Stanford Wong full text; never cite as read"
+        elif "Trading Bases" in safe_name or safe_name == "trading-bases.pdf":
+            rec["errata_disposition"] = "NOT_ACQUIRED_SUMMARY_ONLY"
+            rec["errata_note"] = "SoBrief/excerpt only, NOT Joe Peta full book; never cite as read"
+        elif "Mathletics" in safe_name:
+            rec["errata_disposition"] = "NOT_ACQUIRED_SUMMARY_ONLY"
+            rec["errata_note"] = "3pp review only, NOT Mathletics 2e full text; never cite as read"
+        elif safe_name in {"pythondatasciencehandbook.pdf", "Python for Data Analysis.pdf"}:
+            rec["errata_disposition"] = "FIRST_EDITION_ONLY"
+            rec["errata_note"] = "1st edition in local dump; 2e/3e stay open in NEEDED-BOOKS-UPDATED-2026-11-29.md"
         rows.append(rec)
 
     gaps_in_data = [str(p.relative_to(REPO_ROOT)).replace("\\", "/") for p in (REPO_ROOT / "data").rglob("*price-gaps*")]
@@ -299,7 +312,8 @@ def run_97files_complete_audit() -> dict[str, Any]:
         {
             "source_id": "g97-krippendorff-alpha",
             "method": "krippendorff_alpha_reliability",
-            "citation": "Krippendorff, Content Analysis (content_analysis-kippendorf-book.pdf, 422pp)",
+            "citation": "Krippendorff, Content Analysis 2e (content_analysis-kippendorf-book.pdf, 422pp)",
+            "reliability_thresholds": {"standard": 0.800, "tentative_floor": 0.667, "observed_alpha": 0.041667},
             "wired_target": "intelligence/reasoning/book_methods_97files_suite.py -> slate-board-w13-final.json + layer_registry L26",
         },
         {
@@ -373,6 +387,13 @@ def run_97files_complete_audit() -> dict[str, Any]:
     for z in zip_records:
         lines.append(f"| `{z['filename_ascii']}` | `{z['sha256'][:12]}` | `{z['zip_entries']}` | `{z['status']}` |")
     lines.extend([
+        "",
+        "## Mandatory Literature Errata & Edition Flags (Delivery 23)",
+        "",
+        "- `SEO_JUNK_EXCLUDED_NO_METHOD`: `Pinnacle Sports Betting 2026...ipynb` is SEO ad spam with zero method.",
+        "- `NOT_ACQUIRED_SUMMARY_ONLY`: Stanford Wong *Sharp Sports Betting* (Bookey summary), Joe Peta *Trading Bases* (2pp/22pp summary/excerpt), Winston *Mathletics 2e* (3pp review), Babette Brumback *Fundamentals of Causal Inference with R* (Tsinghua link served Peng Ding).",
+        "- `FIRST_EDITION_ONLY`: Wave 2 `pythondatasciencehandbook.pdf` & `Python for Data Analysis.pdf` are 1st editions (2e/3e open in `NEEDED-BOOKS-UPDATED-2026-11-29.md`).",
+        "- `Krippendorff (2004) Alpha Thresholds`: standard reliable `alpha >= 0.800`, tentative floor `0.667 <= alpha < 0.800`, noisy below `0.667` (observed 2026 W13 signal matrix `alpha=0.041667`).",
         "",
         "## Full 97-File Check Ledger",
         "",

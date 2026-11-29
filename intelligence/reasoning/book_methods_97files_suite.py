@@ -26,7 +26,7 @@ from typing import Any, Callable, Iterable, Sequence
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize_scalar
-from scipy.stats import chi2, norm
+from scipy.stats import chi2, ks_2samp, norm
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
@@ -128,6 +128,12 @@ def krippendorff_alpha_reliability(
         "n_pairable_units": pairable_units,
         "n_total_values": n_total,
         "level": level,
+        "reliability_thresholds": {
+            "standard": 0.800,
+            "tentative_floor": 0.667,
+            "meets_standard": bool(alpha >= 0.800),
+            "meets_tentative_floor": bool(alpha >= 0.667),
+        },
     }
 
 
@@ -463,9 +469,102 @@ def _ece_10bin(y: np.ndarray, p: np.ndarray) -> float:
     return float(ece)
 
 
+def walsh_joshi_classwise_ece_gate(
+    y_true: Sequence[float] | np.ndarray,
+    probs: Sequence[float] | np.ndarray,
+    n_bins: int = 20,
+    min_occupancy_ratio: float = 0.80,
+    train_features: np.ndarray | None = None,
+    test_features: np.ndarray | None = None,
+    feature_names: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Walsh & Joshi (2024, arXiv:2303.06021v4): classwise-ECE with 80% bin-occupancy anti-gaming + KS 1% shift screen.
+
+    If fewer than `min_occupancy_ratio` (default 80%) of fixed probability bins contain predictions,
+    classwise-ECE is pinned to 1.0 (maximum penalty) so constant/base-rate-parroting models cannot pass.
+    """
+    y = np.asarray(y_true, dtype=np.float64)
+    p = _clip_prob(np.asarray(probs, dtype=np.float64))
+    n = len(y)
+    if n == 0:
+        return {
+            "n_obs": 0,
+            "n_bins": int(n_bins),
+            "occupied_bins": 0,
+            "bin_occupancy_ratio": 0.0,
+            "min_occupancy_ratio": float(min_occupancy_ratio),
+            "raw_classwise_ece": 1.0,
+            "classwise_ece": 1.0,
+            "anti_gaming_triggered": True,
+            "bin_occupancy_passed": False,
+            "promotion_allowed": False,
+            "ks_1pct_covariate_shift": None,
+        }
+
+    edges = np.linspace(0.0, 1.0, int(n_bins) + 1)
+    occupied = 0
+    raw_ece = 0.0
+    for b in range(int(n_bins)):
+        lo, hi = float(edges[b]), float(edges[b + 1])
+        mask = (p >= lo) & (p <= hi if b == int(n_bins) - 1 else p < hi)
+        cnt = int(mask.sum())
+        if cnt > 0:
+            occupied += 1
+            raw_ece += (cnt / n) * abs(float(y[mask].mean()) - float(p[mask].mean()))
+
+    occ_ratio = float(occupied) / float(max(1, int(n_bins)))
+    anti_gaming = bool(occ_ratio < float(min_occupancy_ratio))
+    eff_ece = 1.0 if anti_gaming else float(raw_ece)
+
+    ks_block: dict[str, Any] | None = None
+    if train_features is not None and test_features is not None and len(train_features) > 5 and len(test_features) > 5:
+        x_tr = np.asarray(train_features, dtype=np.float64)
+        x_te = np.asarray(test_features, dtype=np.float64)
+        cols = x_tr.shape[1]
+        names = list(feature_names) if feature_names is not None else [f"f_{i}" for i in range(cols)]
+        per_feat: list[dict[str, Any]] = []
+        shifted = 0
+        max_ks = 0.0
+        min_p = 1.0
+        for ci in range(cols):
+            res_ks = ks_2samp(x_tr[:, ci], x_te[:, ci])
+            stat_v = float(res_ks.statistic)
+            p_v = float(res_ks.pvalue)
+            is_shifted = bool(p_v < 0.01)
+            if is_shifted:
+                shifted += 1
+            max_ks = max(max_ks, stat_v)
+            min_p = min(min_p, p_v)
+            per_feat.append({"feature": names[ci], "ks_stat": round(stat_v, 4), "p_value": round(p_v, 6), "shifted_1pct": is_shifted})
+        ks_block = {
+            "alpha": 0.01,
+            "n_features": cols,
+            "n_shifted_1pct": shifted,
+            "max_ks_stat": round(max_ks, 4),
+            "min_ks_pvalue": round(min_p, 6),
+            "covariate_shift_flag": bool(shifted > 0),
+            "features": per_feat,
+        }
+
+    return {
+        "n_obs": int(n),
+        "n_bins": int(n_bins),
+        "occupied_bins": int(occupied),
+        "bin_occupancy_ratio": round(occ_ratio, 4),
+        "min_occupancy_ratio": float(min_occupancy_ratio),
+        "raw_classwise_ece": round(float(raw_ece), 6),
+        "classwise_ece": round(float(eff_ece), 6),
+        "anti_gaming_triggered": anti_gaming,
+        "bin_occupancy_passed": not anti_gaming,
+        "promotion_allowed": not anti_gaming,
+        "ks_1pct_covariate_shift": ks_block,
+        "citation": "Walsh & Joshi (2024, arXiv:2303.06021v4) anti-gaming bin-occupancy rule + 1% KS screen",
+    }
+
+
 def walsh_joshi_calibration_vs_accuracy_selection() -> dict[str, Any]:
     """Walsh & Joshi (2024, arXiv:2303.06021v4): compare C selected by OOS Brier/ECE calibration vs accuracy."""
-    X, y, _, seasons = _build_historical_game_panel()
+    X, y, names, seasons = _build_historical_game_panel()
     train_mask = seasons <= 2019
     test_mask = seasons >= 2020
     scaler = StandardScaler().fit(X[train_mask])
@@ -473,25 +572,56 @@ def walsh_joshi_calibration_vs_accuracy_selection() -> dict[str, Any]:
     X_te = scaler.transform(X[test_mask])
     y_tr, y_te = y[train_mask], y[test_mask]
 
+    # Simulated fair-plus-vig unit payout benchmark at balanced 1.91 (-110 equivalent) vs edge threshold
+    odds_dec = 1.909091
     c_grid = [0.0005, 0.001, 0.005, 0.02, 0.1, 1.0, 10.0]
     results: list[dict[str, Any]] = []
+    probs_by_c: dict[float, np.ndarray] = {}
     for c_val in c_grid:
         clf = LogisticRegression(C=c_val, solver="lbfgs", max_iter=500).fit(X_tr, y_tr)
         probs = _clip_prob(clf.predict_proba(X_te)[:, 1])
+        probs_by_c[c_val] = probs
         brier = float(np.mean((probs - y_te) ** 2))
         ece = _ece_10bin(y_te, probs)
+        wj10 = walsh_joshi_classwise_ece_gate(y_te, probs, n_bins=10, min_occupancy_ratio=0.80)
+        wj20 = walsh_joshi_classwise_ece_gate(y_te, probs, n_bins=20, min_occupancy_ratio=0.80)
         acc = float(np.mean((probs >= 0.5).astype(float) == y_te))
         ll = _logloss(y_te, probs)
+        # Eighth-Kelly simulated OOS betting ROI over clear-edge spots (|p - 0.5238| > 0.02)
+        side_h = probs - (1.0 / odds_dec)
+        side_a = (1.0 - probs) - (1.0 / odds_dec)
+        take_h = side_h > 0.02
+        take_a = (~take_h) & (side_a > 0.02)
+        pnl = np.where(take_h, np.where(y_te == 1.0, odds_dec - 1.0, -1.0), np.where(take_a, np.where(y_te == 0.0, odds_dec - 1.0, -1.0), 0.0))
+        n_bets = int((take_h | take_a).sum())
+        roi = float(pnl.sum() / max(1, n_bets)) if n_bets else 0.0
         results.append({
             "C": c_val,
             "oos_brier": round(brier, 6),
             "oos_ece": round(ece, 6),
             "oos_logloss": round(ll, 6),
             "oos_accuracy": round(acc, 6),
+            "bin_occupancy_ratio_10": wj10["bin_occupancy_ratio"],
+            "bin_occupancy_ratio_20": wj20["bin_occupancy_ratio"],
+            "classwise_ece_20bin_gated": wj20["classwise_ece"],
+            "simulated_flat_roi_vs_110": round(roi, 6),
+            "n_bets_vs_110": n_bets,
         })
 
     by_cal = min(results, key=lambda r: r["oos_brier"])
     by_acc = max(results, key=lambda r: r["oos_accuracy"])
+    # L1 vs L2 gap at calibration-optimal C plus majority baseline & comparable pairs (Amendment L)
+    clf_l1 = LogisticRegression(C=by_cal["C"], l1_ratio=1.0, solver="liblinear", max_iter=500).fit(X_tr, y_tr)
+    p_l1 = _clip_prob(clf_l1.predict_proba(X_te)[:, 1])
+    l1_l2_gap = round(float(np.mean(np.abs(p_l1 - probs_by_c[by_cal["C"]]))), 6)
+    pos_n = int((y_te == 1.0).sum())
+    neg_n = int((y_te == 0.0).sum())
+    base_rate = float(np.mean(y_te))
+    majority_rate = round(max(base_rate, 1.0 - base_rate), 6)
+    ks_screen = walsh_joshi_classwise_ece_gate(
+        y_te, probs_by_c[by_cal["C"]], n_bins=20, min_occupancy_ratio=0.80, train_features=X_tr, test_features=X_te, feature_names=names
+    )["ks_1pct_covariate_shift"]
+
     return {
         "n_train": int(train_mask.sum()),
         "n_oos": int(test_mask.sum()),
@@ -499,6 +629,14 @@ def walsh_joshi_calibration_vs_accuracy_selection() -> dict[str, Any]:
         "selected_by_calibration": by_cal,
         "selected_by_accuracy": by_acc,
         "calibration_brier_advantage": round(float(by_acc["oos_brier"] - by_cal["oos_brier"]), 6),
+        "calibration_roi_advantage": round(float(by_cal["simulated_flat_roi_vs_110"] - by_acc["simulated_flat_roi_vs_110"]), 6),
+        "ks_1pct_covariate_shift": ks_screen,
+        "protocol_tag": "WALSH_JOSHI_CHRONO_TWO_BRANCH_V1",
+        "baseline_majority": majority_rate,
+        "degenerate_flag": bool(by_cal["bin_occupancy_ratio_10"] < 0.30),
+        "l1_l2_gap": l1_l2_gap,
+        "loss_function": "logistic_binomial_log_loss",
+        "c_index_comparable_pairs": int(pos_n * neg_n),
         "doctrine_verdict": "SELECT_BY_CALIBRATION_NOT_ACCURACY",
     }
 

@@ -43676,6 +43676,15 @@
           "home_hurry_up_sec": 22.4,
           "source": "data/situational/nfl_2026_situational_atlas/clock-teams.csv"
         },
+        "scheme_teams_2026_atlas": {
+          "home_proe": -0.022,
+          "home_motion": 0.629,
+          "home_tell_gap": 0.413,
+          "away_def_blitz": 0.308,
+          "away_def_box": 6.816,
+          "teams_loaded": 32,
+          "source": "data/situational/nfl_2026_situational_atlas/scheme-teams.csv"
+        },
         "L17_beat_reporter_and_coach_speak": {
           "posts_routed": 400,
           "tuesday_coach_speak_vs_sunday_0320am_verified": true,
@@ -54828,7 +54837,63 @@
               "gumbel_lambda_U": 0.5791
             },
             "sgp_lift_gumbel_vs_indep": 1.5315,
-            "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Archimedean p.10, Gumbel p.33, Clayton p.124)"
+            "kendall_tau_inversion": {
+              "input_tau": 0.493188,
+              "theta_clayton": 1.946235,
+              "theta_gumbel": 1.973117,
+              "clayton_tau_roundtrip": 0.493188,
+              "gumbel_tau_roundtrip": 0.493188,
+              "gumbel_valid_nonnegative_tau": true,
+              "tail_dependence": {
+                "clayton_lambda_L": 0.7004,
+                "gumbel_lambda_U": 0.5791
+              },
+              "citation": "Nelsen (2006) 2e Corollary 5.1.4 & Example 5.4 (tau inversion)"
+            },
+            "tau_rho_consistency": {
+              "tau": 0.493188,
+              "rho_spearman": 0.682401,
+              "band_lower": 0.239782,
+              "band_upper": 0.871571,
+              "consistent": true,
+              "gaussian_rho_at_tau": 0.682401,
+              "citation": "Nelsen (2006) 2e Theorem 5.1.10 / 5.1.11 (tau, rho) compatibility"
+            },
+            "multileg_compatibility_checks": {
+              "two_leg_gumbel": {
+                "n_legs": 2,
+                "family": "gumbel",
+                "theta": 1.973117,
+                "tau": 0.4931878075954915,
+                "compatible": true,
+                "reasons": [],
+                "identical_pairwise_margins_caveat": false,
+                "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3"
+              },
+              "three_leg_gumbel": {
+                "n_legs": 3,
+                "family": "gumbel",
+                "theta": 1.973117,
+                "tau": 0.4931878075954915,
+                "compatible": true,
+                "reasons": [],
+                "identical_pairwise_margins_caveat": true,
+                "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3"
+              },
+              "three_leg_countermonotonic_W_guard": {
+                "n_legs": 3,
+                "family": "frechet_w",
+                "theta": null,
+                "tau": -0.2,
+                "compatible": false,
+                "reasons": [
+                  "Ch. 2.10 / Theorem 2.10.13: no multivariate countermonotonic W^n exists for n > 2."
+                ],
+                "identical_pairwise_margins_caveat": false,
+                "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3"
+              }
+            },
+            "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Ch. 2.10/3.5/4.6, Cor. 5.1.4, Thm 5.1.10/5.1.11, Thm 5.4.2)"
           }
         },
         "layer_domain_signal": 0.151288,
@@ -66269,9 +66334,44 @@
           "artifact_path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
           "refit_cadence": "weekly_tuesday_post_mnf_settlement",
           "krippendorff_alpha_slate": 0.041667,
+          "krippendorff_thresholds": {
+            "standard": 0.8,
+            "tentative_floor": 0.667,
+            "meets_standard": false,
+            "meets_tentative_floor": false
+          },
           "walsh_joshi_doctrine": "SELECT_BY_CALIBRATION_NOT_ACCURACY",
+          "walsh_joshi_bin_occupancy_20": 0.85,
+          "walsh_joshi_classwise_ece_20bin_gated": 0.054294,
           "field_vif_max": 1.8573,
-          "kaunitz_post_vig_outliers": 70
+          "kaunitz_post_vig_outliers": 70,
+          "nelsen_copula_2e_ref": {
+            "kendall_tau": 0.4931,
+            "theta_clayton": 1.9459,
+            "theta_gumbel": 1.973,
+            "tau_rho_consistent": true,
+            "n3_countermonotonic_W_compatible": false
+          },
+          "archive2_market_games_home": {
+            "games": 11,
+            "mean_deserved_vs_real_gap": -1.464,
+            "real_cover_rate": 0.2727,
+            "snap_cover_rate": 0.3636
+          },
+          "archive2_market_games_away": {
+            "games": 10,
+            "mean_deserved_vs_real_gap": 5.58,
+            "real_cover_rate": 0.6,
+            "snap_cover_rate": 0.7
+          },
+          "vakyr_cycle_calibration_report": {
+            "path": "data/calibration/wiring_v2_cycle_calibration_report_2026_11_29.json",
+            "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+            "brier_model": 0.226853,
+            "brier_constant_base_rate": 0.248833,
+            "bin_occupancy_ratio_20": 0.85,
+            "known_weaknesses_count": 3
+          }
         },
         "refit_cadence": "weekly_tuesday_post_mnf_settlement",
         "post_price_check_signal": -0.128106,

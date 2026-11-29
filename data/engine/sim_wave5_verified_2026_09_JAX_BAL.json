@@ -1,13 +1,13 @@
 {
   "matchup": "JAX @ BAL",
-  "median_total": 51.84,
-  "median_spread_home": 3.41,
+  "median_total": 51.93,
+  "median_spread_home": 3.43,
   "median_plays": 134.0,
   "median_pace_sec": 26.87,
   "sinkhorn_mass_moved": 0.0,
-  "shootout_prob_ge51": 0.568,
-  "stall_prob_le37": 0.096,
-  "one_score_prob_le7": 0.38,
+  "shootout_prob_ge51": 0.569,
+  "stall_prob_le37": 0.1378,
+  "one_score_prob_le7": 0.3745,
   "coachMindsetHash": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
   "pre_projection_universal_and_deep_priors": {
     "schema": "gse_pre_projection_universal_and_deep_non_stationary_priors_v1",
@@ -3821,6 +3821,8 @@
       "spatial_micro_home_epa_delta": 0.0785
     }
   },
+  "away_injuries_applied": [],
+  "home_injuries_applied": [],
   "biomech_kinetic_overlay": {
     "inertial_dissipation_ratio": 11.6035,
     "wavefront_burst_threshold": 638.4409,
@@ -3837,8 +3839,8 @@
     "scalar_torque_throttle": 0.9954,
     "metabolic_continuity_loss": 0.0125
   },
-  "fourth_down_wp_gap_mean": 0.027541752656660944,
-  "fourth_down_statistically_distinct_rate": 0.43478260869565216,
+  "fourth_down_wp_gap_mean": 0.027166644537902667,
+  "fourth_down_statistically_distinct_rate": 0.38848920863309355,
   "fourth_down_reason": "OBSERVED",
   "sampler_provenance": "Devroye (1986) Ch. III.4 Vose/Walker AliasTableSampler (only discrete sampler in sim path)",
   "kalman_stage0_state": {
@@ -3866,25 +3868,25 @@
     }
   },
   "wasserstein_w1_yards": {
-    "home_team_pass_yards_w1": 74.3836,
-    "home_team_rush_yards_w1": 68.4725,
-    "combined_game_pass_yards_w1": 135.6807,
-    "combined_game_rush_yards_w1": 80.8105,
+    "home_team_pass_yards_w1": 73.3731,
+    "home_team_rush_yards_w1": 69.8232,
+    "combined_game_pass_yards_w1": 134.4359,
+    "combined_game_rush_yards_w1": 81.9487,
     "units": "yards",
     "pass_detail": {
-      "wasserstein_w1_yards": 74.3836,
-      "sim_mean_yards": 309.557,
+      "wasserstein_w1_yards": 73.3731,
+      "sim_mean_yards": 308.546,
       "emp_mean_yards": 235.173,
-      "sim_n": 2000,
+      "sim_n": 10000,
       "emp_n": 214,
       "units": "yards",
       "citation": "Peyre & Cuturi (2019) Computational Optimal Transport Sec. 2.4"
     },
     "rush_detail": {
-      "wasserstein_w1_yards": 68.4725,
-      "sim_mean_yards": 180.066,
+      "wasserstein_w1_yards": 69.8232,
+      "sim_mean_yards": 181.417,
       "emp_mean_yards": 111.593,
-      "sim_n": 2000,
+      "sim_n": 10000,
       "emp_n": 214,
       "units": "yards",
       "citation": "Peyre & Cuturi (2019) Computational Optimal Transport Sec. 2.4"
@@ -3931,10 +3933,10 @@
     ]
   },
   "azuma_bounds": {
-    "n_sims": 2000,
+    "n_sims": 10000,
     "alpha": 0.05,
-    "win_prob_half_width": 0.030368,
-    "prop_prob_half_width": 0.030368
+    "win_prob_half_width": 0.013581,
+    "prop_prob_half_width": 0.013581
   },
   "hawkes_momentum_state": {
     "status": "HAWKES_FITTED_WITH_MICHELS_AUDIT",
@@ -3958,11 +3960,11 @@
     }
   },
   "baker_mchale_exact_score_crosscheck": {
-    "home_win_prob_bm": 0.5974,
-    "expected_home_pts_bm": 28.21,
-    "expected_away_pts_bm": 24.29,
-    "expected_margin_home_bm": 3.92,
-    "expected_total_bm": 52.5,
+    "home_win_prob_bm": 0.5972,
+    "expected_home_pts_bm": 28.19,
+    "expected_away_pts_bm": 24.28,
+    "expected_margin_home_bm": 3.91,
+    "expected_total_bm": 52.47,
     "negative_state_dependence_alpha": -0.0085,
     "top_exact_scores": [
       {
@@ -3973,7 +3975,7 @@
       {
         "home_pts": 20,
         "away_pts": 20,
-        "prob": 0.00258
+        "prob": 0.00259
       },
       {
         "home_pts": 23,
@@ -3988,13 +3990,13 @@
       {
         "home_pts": 20,
         "away_pts": 17,
-        "prob": 0.00237
+        "prob": 0.00238
       }
     ],
     "citation": "Baker & McHale (2013) Int. J. Forecasting: exact-score CTMC with negative state dependence",
-    "mc_home_win_prob": 0.576,
-    "win_prob_delta_mc_minus_bm": -0.0214,
-    "kl_divergence_mc_vs_bm_nats": 0.000947,
+    "mc_home_win_prob": 0.5777,
+    "win_prob_delta_mc_minus_bm": -0.0195,
+    "kl_divergence_mc_vs_bm_nats": 0.000786,
     "disagreement_threshold_nats": 0.05,
     "disagreement_flag": false
   },
@@ -4013,8 +4015,8 @@
     },
     "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
     "refit_cadence": "weekly_tuesday_post_mnf_settlement",
-    "median_spread_home_reasoning_conditioned": 3.0914,
-    "mc_home_win_prob_reasoning_conditioned": 0.5682
+    "median_spread_home_reasoning_conditioned": 3.1114,
+    "mc_home_win_prob_reasoning_conditioned": 0.5699
   },
   "factor_graph_qb_props": {
     "joint_source": "docs/props/research/2026-10-13/sgp_correlations.json",
@@ -4028,32 +4030,88 @@
       "wr_rec_yards~wr_anytime_td": 0.3251
     },
     "node_means": {
-      "qb_pass_yds_mu": 309.56,
-      "qb_pass_tds_mu": 3.434,
-      "wr1_rec_yds_mu": 80.48,
+      "qb_pass_yds_mu": 308.55,
+      "qb_pass_tds_mu": 3.472,
+      "wr1_rec_yds_mu": 80.22,
       "wr1_td_prob": 0.8
     },
-    "joint_td_coupling_multiplier": 1.1429,
+    "joint_td_coupling_multiplier": 1.1457,
     "copula_a13_status": "WIRED_NELSEN_2E_SKLAR_ARCHIMEDEAN",
     "nelsen_copula_sgp": {
       "rho_pearson": 0.6995,
       "kendall_tau": 0.4932,
       "theta_clayton": 1.9462,
       "theta_gumbel": 1.9731,
-      "independence_joint_prob": 0.3206,
-      "gaussian_joint_prob": 0.4345,
-      "clayton_joint_prob": 0.4448,
-      "gumbel_upper_joint_prob": 0.4379,
+      "independence_joint_prob": 0.319,
+      "gaussian_joint_prob": 0.4331,
+      "clayton_joint_prob": 0.4433,
+      "gumbel_upper_joint_prob": 0.4365,
       "frechet_hoeffding_bounds": [
-        0.1407,
-        0.5016
+        0.1378,
+        0.5007
       ],
       "tail_dependence": {
         "clayton_lambda_L": 0.7004,
         "gumbel_lambda_U": 0.5791
       },
-      "sgp_lift_gumbel_vs_indep": 1.3658,
-      "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Archimedean p.10, Gumbel p.33, Clayton p.124)"
+      "sgp_lift_gumbel_vs_indep": 1.3681,
+      "kendall_tau_inversion": {
+        "input_tau": 0.493188,
+        "theta_clayton": 1.946235,
+        "theta_gumbel": 1.973117,
+        "clayton_tau_roundtrip": 0.493188,
+        "gumbel_tau_roundtrip": 0.493188,
+        "gumbel_valid_nonnegative_tau": true,
+        "tail_dependence": {
+          "clayton_lambda_L": 0.7004,
+          "gumbel_lambda_U": 0.5791
+        },
+        "citation": "Nelsen (2006) 2e Corollary 5.1.4 & Example 5.4 (tau inversion)"
+      },
+      "tau_rho_consistency": {
+        "tau": 0.493188,
+        "rho_spearman": 0.682401,
+        "band_lower": 0.239782,
+        "band_upper": 0.871571,
+        "consistent": true,
+        "gaussian_rho_at_tau": 0.682401,
+        "citation": "Nelsen (2006) 2e Theorem 5.1.10 / 5.1.11 (tau, rho) compatibility"
+      },
+      "multileg_compatibility_checks": {
+        "two_leg_gumbel": {
+          "n_legs": 2,
+          "family": "gumbel",
+          "theta": 1.973117,
+          "tau": 0.4931878075954915,
+          "compatible": true,
+          "reasons": [],
+          "identical_pairwise_margins_caveat": false,
+          "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3"
+        },
+        "three_leg_gumbel": {
+          "n_legs": 3,
+          "family": "gumbel",
+          "theta": 1.973117,
+          "tau": 0.4931878075954915,
+          "compatible": true,
+          "reasons": [],
+          "identical_pairwise_margins_caveat": true,
+          "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3"
+        },
+        "three_leg_countermonotonic_W_guard": {
+          "n_legs": 3,
+          "family": "frechet_w",
+          "theta": null,
+          "tau": -0.2,
+          "compatible": false,
+          "reasons": [
+            "Ch. 2.10 / Theorem 2.10.13: no multivariate countermonotonic W^n exists for n > 2."
+          ],
+          "identical_pairwise_margins_caveat": false,
+          "citation": "Nelsen (2006) 2e Ch. 2.10, Theorem 3.5.2, Theorem 4.6.2 & Corollary 4.6.3"
+        }
+      },
+      "citation": "Nelsen (2006) An Introduction to Copulas 2e (Sklar p.6, Ch. 2.10/3.5/4.6, Cor. 5.1.4, Thm 5.1.10/5.1.11, Thm 5.4.2)"
     }
   },
   "coles_evt_blowout_tails": {
@@ -4076,5 +4134,45 @@
       "abs_margin_gt_24_5": 0.0902
     },
     "citation": "Coles Extreme Values (coles_evt_notes.pdf p.5, p.21 POT Generalized Pareto)"
+  },
+  "rizzo_variance_reduction_10k": {
+    "n_worlds": 10000,
+    "analytical_monotone_win_prob": {
+      "crude_se2": 2.389e-05,
+      "antithetic_se2": 8e-06,
+      "control_variate_se2": 9.09e-06,
+      "optimal_c_star": -0.028652,
+      "corr_win_margin": 0.7871,
+      "theoretical_cv_reduction_pct": 61.95,
+      "pct_variance_reduction_antithetic": 66.53,
+      "pct_variance_reduction_cv": 61.95
+    },
+    "analytical_smooth_monotone_payoff": {
+      "crude_se2": 1.389e-05,
+      "antithetic_se2": 1.01e-06,
+      "pct_variance_reduction_antithetic": 92.71
+    },
+    "pbp_10k_trajectories": {
+      "status": "VERIFIED_10K_PBP",
+      "n_worlds_evaluated": 10000,
+      "pilot_c_star_source": "independent_pilot_pbp_seed",
+      "control_variate_name": "net_scrimmage_yards_differential",
+      "pilot_mu_f": 78.447,
+      "optimal_c_star": -0.106165,
+      "corr_margin_control": 0.7881,
+      "theoretical_cv_reduction_pct": 62.12,
+      "crude_margin_mean": 4.0346,
+      "cv_adjusted_margin_mean": 4.0108,
+      "crude_variance": 182.2682,
+      "cv_variance": 69.0505,
+      "crude_estimator_se2": 0.018227,
+      "antithetic_estimator_se2": 8.4e-05,
+      "cv_estimator_se2": 0.006905,
+      "antithetic_plus_cv_estimator_se2": 3e-06,
+      "pct_variance_reduction_cv": 62.12,
+      "pct_variance_reduction_antithetic": 99.54,
+      "pct_variance_reduction_antithetic_plus_cv": 99.98
+    },
+    "citation": "Rizzo (2019, 2e) Ch. 6: Antithetic Variates (U, 1-U) + Control Variates theta_hat_c = g(X) + c*(f(X)-mu), Var cut = 100*Corr(g,f)^2"
   }
 }

@@ -1,10 +1,10 @@
 # Garrett Book Drop Wave 2 & 2026 Datasets Extraction Dossier (2026-11-29)
 
 - **Manifest:** `data/mind/garrett_wave2_books_and_datasets_manifest_2026_11_29.json`
-- **Trainer JSONL Feed:** `data/mind/feeds/books_and_datasets_wave2_2026_11_29.jsonl` (51 deduplicated records; never writes `brain/mind.jsonl`)
+- **Trainer JSONL Feed:** `data/mind/feeds/books_and_datasets_wave2_2026_11_29.jsonl` (50 deduplicated records; never writes `brain/mind.jsonl`)
 - **Local PDFs Audited:** `47` (`44` unique SHA-256 hashes; `39` net-new beyond Wave 1)
 - **EPUB Ingested:** `Weighing the Odds in Sports Betting (King Yao) (z-library.sk, 1lib.sk, z-lib.sk).epub` (33 XHTML chapters, 392022 chars)
-- **Notebook Ingested:** `Pinnacle Sports Betting 2026 How to Master Line Value {IrGFKI4} - f129b735a8dd460bb23f9ccb31689995.ipynb` (3 cells, 15952 chars)
+- **Notebook Audited (`SEO_JUNK_EXCLUDED_NO_METHOD`):** `Pinnacle Sports Betting 2026 How to Master Line Value {IrGFKI4} - f129b735a8dd460bb23f9ccb31689995.ipynb` (3 cells, 15952 chars; excluded from trainer feed)
 
 ## 1. Extracted Non-Hold Datasets vs Polymarket Compliance Hold
 

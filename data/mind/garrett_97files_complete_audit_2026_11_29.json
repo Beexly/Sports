@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-29T08:58:09.140040+00:00",
+  "generated_utc": "2026-11-29T09:41:45.086362+00:00",
   "total_listed_files": 97,
   "found_on_disk": 97,
   "missing_count": 0,
@@ -137,7 +137,9 @@
       "exists": true,
       "pages": 243,
       "sample_text_chars": 2012,
-      "status": "VERIFIED_TEXT_PDF"
+      "status": "VERIFIED_TEXT_PDF",
+      "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+      "errata_note": "Bookey AI summary, NOT Stanford Wong full text; never cite as read"
     },
     {
       "index": 7,
@@ -165,7 +167,9 @@
       "exists": true,
       "pages": 2,
       "sample_text_chars": 1211,
-      "status": "VERIFIED_TEXT_PDF"
+      "status": "VERIFIED_TEXT_PDF",
+      "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+      "errata_note": "SoBrief/excerpt only, NOT Joe Peta full book; never cite as read"
     },
     {
       "index": 9,
@@ -179,7 +183,9 @@
       "exists": true,
       "pages": 22,
       "sample_text_chars": 6250,
-      "status": "VERIFIED_TEXT_PDF"
+      "status": "VERIFIED_TEXT_PDF",
+      "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+      "errata_note": "SoBrief/excerpt only, NOT Joe Peta full book; never cite as read"
     },
     {
       "index": 10,
@@ -193,7 +199,9 @@
       "exists": true,
       "pages": 3,
       "sample_text_chars": 13590,
-      "status": "VERIFIED_TEXT_PDF"
+      "status": "VERIFIED_TEXT_PDF",
+      "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+      "errata_note": "3pp review only, NOT Mathletics 2e full text; never cite as read"
     },
     {
       "index": 11,
@@ -421,7 +429,9 @@
       "exists": true,
       "pages": 548,
       "sample_text_chars": 9815,
-      "status": "VERIFIED_TEXT_PDF"
+      "status": "VERIFIED_TEXT_PDF",
+      "errata_disposition": "FIRST_EDITION_ONLY",
+      "errata_note": "1st edition in local dump; 2e/3e stay open in NEEDED-BOOKS-UPDATED-2026-11-29.md"
     },
     {
       "index": 26,
@@ -505,7 +515,9 @@
       "exists": true,
       "pages": 470,
       "sample_text_chars": 5056,
-      "status": "VERIFIED_TEXT_PDF"
+      "status": "VERIFIED_TEXT_PDF",
+      "errata_disposition": "FIRST_EDITION_ONLY",
+      "errata_note": "1st edition in local dump; 2e/3e stay open in NEEDED-BOOKS-UPDATED-2026-11-29.md"
     },
     {
       "index": 32,
@@ -853,7 +865,8 @@
       "is_duplicate_in_97_list": false,
       "duplicate_of": null,
       "exists": true,
-      "status": "VERIFIED_IPYNB_PINNACLE"
+      "status": "SEO_JUNK_EXCLUDED_NO_METHOD",
+      "errata_note": "SEO spam notebook with zero method; excluded from method feed"
     },
     {
       "index": 57,

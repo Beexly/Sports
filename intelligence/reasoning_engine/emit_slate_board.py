@@ -339,16 +339,47 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
         }
         cs_audit = csiszar_shields_evidence_audit(p_obs=0.58, p_null=0.50, n=5065, k_params=2)
         m97 = bm97_doc.get("methods") or {}
+        wj_blk = m97.get("walsh_joshi_2024_model_selection") or {}
+        wj_sel = wj_blk.get("selected_by_calibration") or {}
+        ka_blk = m97.get("krippendorff_alpha_slate") or {}
+        from intelligence.props.nelsen_sgp_copula import price_qb_wr_sgp_copula
+        sgp_ref = price_qb_wr_sgp_copula(0.54, 0.52)
+        dyn_t = _load_dynamic_tables()
+        vakyr_path = REPO_ROOT / "data" / "calibration" / "wiring_v2_cycle_calibration_report_2026_11_29.json"
+        vakyr_board = None
+        if vakyr_path.is_file():
+            vdoc = json.loads(vakyr_path.read_text(encoding="utf-8"))
+            vwf = (vdoc.get("markets") or {}).get("nfl_ml_walkforward_oos_2020_2025") or {}
+            vakyr_board = {
+                "path": "data/calibration/wiring_v2_cycle_calibration_report_2026_11_29.json",
+                "protocol_tag": vdoc.get("protocol_tag"),
+                "brier_model": vwf.get("brier_model"),
+                "brier_constant_base_rate": vwf.get("brier_constant_base_rate"),
+                "bin_occupancy_ratio_20": (vwf.get("walsh_joshi_20bin") or {}).get("bin_occupancy_ratio"),
+                "known_weaknesses_count": len(vdoc.get("known_weaknesses") or []),
+            }
         bm97_meta = {
             "path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
             "refit_cadence": bm97_doc.get("refit_cadence"),
-            "krippendorff_alpha_slate": (m97.get("krippendorff_alpha_slate") or {}).get("alpha"),
+            "krippendorff_alpha_slate": ka_blk.get("alpha"),
+            "krippendorff_thresholds": ka_blk.get("reliability_thresholds"),
             "odonoghue_icc_2_1": (m97.get("odonoghue_epa_reliability") or {}).get("icc_2_1"),
             "stark_woods_mmse_rho1": (m97.get("stark_woods_mmse_2026") or {}).get("wiener_mmse_optimal_recency_weight_rho1"),
             "field_max_vif": (m97.get("field_montgomery_vif_ml") or {}).get("max_vif"),
-            "walsh_joshi_doctrine": (m97.get("walsh_joshi_2024_model_selection") or {}).get("doctrine_verdict"),
+            "walsh_joshi_doctrine": wj_blk.get("doctrine_verdict"),
+            "walsh_joshi_bin_occupancy_20": wj_sel.get("bin_occupancy_ratio_20"),
+            "walsh_joshi_classwise_ece_20bin_gated": wj_sel.get("classwise_ece_20bin_gated"),
             "kaunitz_outlier_count": (m97.get("kaunitz_2017_multibook_2026") or {}).get("outlier_count"),
             "espn_rosters_2026_teams_loaded": len(rosters_2026_map),
+            "archive2_scheme_teams_loaded": len(dyn_t.get("scheme_teams_2026") or {}),
+            "archive2_market_games_teams_loaded": len(dyn_t.get("market_games_2026") or {}),
+            "nelsen_copula_2e_ref": {
+                "kendall_tau": sgp_ref.get("kendall_tau"),
+                "theta_clayton": sgp_ref.get("theta_clayton"),
+                "theta_gumbel": sgp_ref.get("theta_gumbel"),
+                "tau_rho_consistent": (sgp_ref.get("tau_rho_consistency") or {}).get("consistent"),
+            },
+            "vakyr_cycle_calibration_report": vakyr_board,
         }
     except Exception:
         bm97_meta = None

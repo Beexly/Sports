@@ -1,6 +1,6 @@
 {
   "schema": "needed_books_acquisition_manifest_v1",
-  "generated_utc": "2026-11-29T08:13:02.160584+00:00",
+  "generated_utc": "2026-11-29T09:41:03.899007+00:00",
   "remote_urls_attempted": 31,
   "remote_urls_verified_pdf": 25,
   "remote_urls_failed_or_gated": 6,
@@ -414,10 +414,10 @@
     },
     {
       "source_scope": "remote_url",
-      "key": "brumback_causal_r",
+      "key": "peng_ding_causal_inference",
       "claimed_category": "FULL",
-      "title": "Fundamentals of Causal Inference with R",
-      "author": "Babette A. Brumback",
+      "title": "A First Course in Causal Inference (Tsinghua link served Peng Ding; Brumback NOT_ACQUIRED)",
+      "author": "Peng Ding",
       "url": "https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf",
       "local_cache_path": "C:\\Users\\Garrett\\Downloads\\gse_needed_books_2026_11_29\\brumback_causal_r.pdf",
       "http_status": 200,
@@ -6158,6 +6158,12 @@
     }
   ],
   "borrow_and_unlocated": [
+    {
+      "title": "Fundamentals of Causal Inference with R",
+      "author": "Babette A. Brumback",
+      "url": "https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf",
+      "status": "NOT_ACQUIRED_URL_SERVED_PENG_DING"
+    },
     {
       "title": "Robust Statistics",
       "author": "Hampel, Ronchetti, Rousseeuw & Stahel",

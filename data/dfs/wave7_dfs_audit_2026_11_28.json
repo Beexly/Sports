@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-29T08:57:19.454463+00:00",
+  "generated_utc": "2026-11-29T09:48:39.868377+00:00",
   "step1_sequential_ip_ems": {
     "lineups_built": 5,
     "max_overlap_cap": 4,
@@ -105,5 +105,100 @@
     "high_overlap_rho_0_70_expected_max": 194.970639,
     "diversified_rho_0_10_expected_max": 200.546777,
     "diversification_ceiling_lift_pts": 5.576138
+  },
+  "objective_router_newell_bergman_pair": {
+    "tiered_gpp": {
+      "contest_mode": "tiered_gpp",
+      "routed_objective": "newell_mmip_tiered_expected_payout",
+      "selected_winner": "NEWELL_MMIP_PAYOUT",
+      "efpip_max_points_candidate": {
+        "mu": 188.08,
+        "sd": 24.68,
+        "n_probability_intervals": 113,
+        "far_tail_max_score_4_26489_sd": 293.34,
+        "expected_tiered_gpp_payout": 79.78,
+        "doubleup_threshold": 180.08,
+        "doubleup_win_prob": 0.6271,
+        "expected_doubleup_payout": 31.3544,
+        "doubleup_ev_net": 6.3544
+      },
+      "newell_mmip_high_var_candidate": {
+        "mu": 181.48,
+        "sd": 30.78,
+        "n_probability_intervals": 113,
+        "far_tail_max_score_4_26489_sd": 312.75,
+        "expected_tiered_gpp_payout": 94.49,
+        "doubleup_threshold": 180.08,
+        "doubleup_win_prob": 0.5181,
+        "expected_doubleup_payout": 25.907,
+        "doubleup_ev_net": 0.907
+      },
+      "tiered_gpp_payout_lift": 14.71,
+      "doubleup_payout_advantage_efpip": 5.4474,
+      "bergman_two_entry_expected_max": 200.546777,
+      "citation": "Newell (2017) Ch. 3/5 MMIP vs EFPIP + Bergman et al. (2021) arXiv:2112.07002"
+    },
+    "showdown_2entry": {
+      "contest_mode": "showdown_2entry",
+      "routed_objective": "bergman_exact_expected_max",
+      "selected_winner": "BERGMAN_CORRELATED_PAIR_EXPECTED_MAX",
+      "efpip_max_points_candidate": {
+        "mu": 188.08,
+        "sd": 24.68,
+        "n_probability_intervals": 113,
+        "far_tail_max_score_4_26489_sd": 293.34,
+        "expected_tiered_gpp_payout": 79.78,
+        "doubleup_threshold": 180.08,
+        "doubleup_win_prob": 0.6271,
+        "expected_doubleup_payout": 31.3544,
+        "doubleup_ev_net": 6.3544
+      },
+      "newell_mmip_high_var_candidate": {
+        "mu": 181.48,
+        "sd": 30.78,
+        "n_probability_intervals": 113,
+        "far_tail_max_score_4_26489_sd": 312.75,
+        "expected_tiered_gpp_payout": 94.49,
+        "doubleup_threshold": 180.08,
+        "doubleup_win_prob": 0.5181,
+        "expected_doubleup_payout": 25.907,
+        "doubleup_ev_net": 0.907
+      },
+      "tiered_gpp_payout_lift": 14.71,
+      "doubleup_payout_advantage_efpip": 5.4474,
+      "bergman_two_entry_expected_max": 200.546777,
+      "citation": "Newell (2017) Ch. 3/5 MMIP vs EFPIP + Bergman et al. (2021) arXiv:2112.07002"
+    },
+    "double_up": {
+      "contest_mode": "double_up",
+      "routed_objective": "efpip_win_probability",
+      "selected_winner": "EFPIP_MAX_POINTS",
+      "efpip_max_points_candidate": {
+        "mu": 188.08,
+        "sd": 24.68,
+        "n_probability_intervals": 113,
+        "far_tail_max_score_4_26489_sd": 293.34,
+        "expected_tiered_gpp_payout": 79.78,
+        "doubleup_threshold": 180.08,
+        "doubleup_win_prob": 0.6271,
+        "expected_doubleup_payout": 31.3544,
+        "doubleup_ev_net": 6.3544
+      },
+      "newell_mmip_high_var_candidate": {
+        "mu": 181.48,
+        "sd": 30.78,
+        "n_probability_intervals": 113,
+        "far_tail_max_score_4_26489_sd": 312.75,
+        "expected_tiered_gpp_payout": 94.49,
+        "doubleup_threshold": 180.08,
+        "doubleup_win_prob": 0.5181,
+        "expected_doubleup_payout": 25.907,
+        "doubleup_ev_net": 0.907
+      },
+      "tiered_gpp_payout_lift": 14.71,
+      "doubleup_payout_advantage_efpip": 5.4474,
+      "bergman_two_entry_expected_max": 200.546777,
+      "citation": "Newell (2017) Ch. 3/5 MMIP vs EFPIP + Bergman et al. (2021) arXiv:2112.07002"
+    }
   }
 }

@@ -1,6 +1,6 @@
 # Garrett 97-File Complete Verification & Deep Method Wiring Dossier (2026-11-29)
 
-- **Generated UTC:** `2026-11-29T08:58:09.140040+00:00`
+- **Generated UTC:** `2026-11-29T09:41:45.086362+00:00`
 - **Listed Files:** `97` (`found=97`, `missing=0`, `in_manifests=97`, `unique_sha256=83`, `exact_duplicate_copies=14`)
 - **Low-Text / Image-Scan PDFs (Flagged Honestly):** `Advance_Engineering_Statistics_Simulatio.pdf, Statistics in python.pdf`
 - **Polymarket Hold (`archive (3).zip`):** `COMPLIANCE_HOLD_POLYMARKET_NOT_WIRED_TO_LIVE_ENGINE` (`data/*price-gaps*` count = `0`)
@@ -15,6 +15,13 @@
 | `archive (2).zip` | `7601212c82d1` | `49` | `EXTRACTED_WIRED` |
 | `archive (1).zip` | `78bb54ef2b32` | `1` | `EXTRACTED_WIRED_ESPN_ROSTERS_2026` |
 | `archive.zip` | `e62c57b8fc36` | `1` | `EXTRACTED_WIRED` |
+
+## Mandatory Literature Errata & Edition Flags (Delivery 23)
+
+- `SEO_JUNK_EXCLUDED_NO_METHOD`: `Pinnacle Sports Betting 2026...ipynb` is SEO ad spam with zero method.
+- `NOT_ACQUIRED_SUMMARY_ONLY`: Stanford Wong *Sharp Sports Betting* (Bookey summary), Joe Peta *Trading Bases* (2pp/22pp summary/excerpt), Winston *Mathletics 2e* (3pp review), Babette Brumback *Fundamentals of Causal Inference with R* (Tsinghua link served Peng Ding).
+- `FIRST_EDITION_ONLY`: Wave 2 `pythondatasciencehandbook.pdf` & `Python for Data Analysis.pdf` are 1st editions (2e/3e open in `NEEDED-BOOKS-UPDATED-2026-11-29.md`).
+- `Krippendorff (2004) Alpha Thresholds`: standard reliable `alpha >= 0.800`, tentative floor `0.667 <= alpha < 0.800`, noisy below `0.667` (observed 2026 W13 signal matrix `alpha=0.041667`).
 
 ## Full 97-File Check Ledger
 
@@ -75,7 +82,7 @@
 | 53 | `9780133886436 (3).pdf` | 1227810 | `wave2_manifest` | 46 | 5637 | `VERIFIED_TEXT_PDF` |
 | 54 | `9789819614455 (1).pdf` | 5220994 | `wave2_manifest` | 140 | 7524 | `VERIFIED_TEXT_PDF` |
 | 55 | `AI-PoweredSportsTrainingusingMachineLearningTechniques1.pdf` | 355114 | `wave2_manifest` | 13 | 22442 | `VERIFIED_TEXT_PDF` |
-| 56 | `Pinnacle Sports Betting 2026 How to Master Line Value {IrGFKI4} - f129b735a8dd460bb23f9ccb31689995.ipynb` | 17296 | `wave2_manifest` | - | - | `VERIFIED_IPYNB_PINNACLE` |
+| 56 | `Pinnacle Sports Betting 2026 How to Master Line Value {IrGFKI4} - f129b735a8dd460bb23f9ccb31689995.ipynb` | 17296 | `wave2_manifest` | - | - | `SEO_JUNK_EXCLUDED_NO_METHOD` |
 | 57 | `Advanced-Engineering-Statistics.pdf` | 135407 | `wave2_manifest` | 2 | 2379 | `VERIFIED_TEXT_PDF` |
 | 58 | `Advance_Engineering_Statistics_Simulatio.pdf` | 877610 | `wave2_manifest` | 1 | 0 | `LOW_TEXT_IMAGE_SCAN_OR_STUB` |
 | 59 | `Georgios Papageorgiou Dissertation Data Mining in Sports.pdf` | 1670844 | `wave2_manifest` | 82 | 9207 | `VERIFIED_TEXT_PDF` |

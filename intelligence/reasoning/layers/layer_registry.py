@@ -267,6 +267,8 @@ def _load_dynamic_tables() -> Dict[str, Any]:
         "rest_by_game": {},
         "clock_teams_2026": {},
         "loud_venues_2026": {},
+        "scheme_teams_2026": {},
+        "market_games_2026": {},
         "espn_rosters_2026": {},
     }
     try:
@@ -375,6 +377,61 @@ def _load_dynamic_tables() -> Dict[str, Any]:
                     "false_start_eff": float(r["fsEff"]) if pd.notna(r.get("fsEff")) else None,
                 }
                 for _, r in lv_df.iterrows()
+            }
+    except Exception:
+        pass
+
+    try:
+        st_p = atlas_dir / "scheme-teams.csv"
+        if st_p.exists():
+            st_df = pd.read_csv(st_p)
+            scheme_map: Dict[str, Dict[str, Any]] = {}
+            for _, r in st_df.iterrows():
+                tm_k = _nv_team(str(r.get("t.nfl") or r.get("t.abbr") or ""))
+                if not tm_k:
+                    continue
+                off_items = {it.get("key"): it.get("value") for it in json.loads(str(r.get("off") or "[]"))}
+                def_items = {it.get("key"): it.get("value") for it in json.loads(str(r.get("def") or "[]"))}
+                scheme_map[tm_k] = {
+                    "proe": float(off_items["proe"]) if off_items.get("proe") is not None else None,
+                    "early_pass": float(off_items["early"]) if off_items.get("early") is not None else None,
+                    "motion": float(off_items["motion"]) if off_items.get("motion") is not None else None,
+                    "pa": float(off_items["pa"]) if off_items.get("pa") is not None else None,
+                    "pace_sec": float(off_items["pace"]) if off_items.get("pace") is not None else None,
+                    "def_blitz": float(def_items["blitz"]) if def_items.get("blitz") is not None else None,
+                    "def_box": float(def_items["box"]) if def_items.get("box") is not None else None,
+                    "tell_gun": float(r["tell.gun"]) if pd.notna(r.get("tell.gun")) else None,
+                    "tell_gap": float(r["tell.gap"]) if pd.notna(r.get("tell.gap")) else None,
+                    "snaps": int(r["snaps"]) if pd.notna(r.get("snaps")) else 0,
+                }
+            tables["scheme_teams_2026"] = scheme_map
+    except Exception:
+        pass
+
+    try:
+        mg_p = atlas_dir / "market-games.csv"
+        if mg_p.exists():
+            mg_df = pd.read_csv(mg_p)
+            by_tm_mg: Dict[str, list[dict[str, Any]]] = {}
+            for _, r in mg_df.iterrows():
+                h_tm = _nv_team(str(r.get("home.nfl") or r.get("home.abbr") or ""))
+                a_tm = _nv_team(str(r.get("away.nfl") or r.get("away.abbr") or ""))
+                gap_v = float(r["gap"]) if pd.notna(r.get("gap")) else 0.0
+                rc = str(r.get("realCover") or "").lower()
+                sc = str(r.get("snapCover") or "").lower()
+                if h_tm:
+                    by_tm_mg.setdefault(h_tm, []).append({"gap": gap_v, "real_cov": rc == "home", "snap_cov": sc == "home"})
+                if a_tm:
+                    by_tm_mg.setdefault(a_tm, []).append({"gap": -gap_v, "real_cov": rc == "away", "snap_cov": sc == "away"})
+            tables["market_games_2026"] = {
+                tm: {
+                    "games": len(lst),
+                    "mean_deserved_vs_real_gap": round(sum(x["gap"] for x in lst) / len(lst), 3),
+                    "real_cover_rate": round(sum(1 for x in lst if x["real_cov"]) / len(lst), 4),
+                    "snap_cover_rate": round(sum(1 for x in lst if x["snap_cov"]) / len(lst), 4),
+                }
+                for tm, lst in by_tm_mg.items()
+                if lst
             }
     except Exception:
         pass
@@ -970,14 +1027,26 @@ def execute_single_layer(
             signals["competitor_floor_92_metrics_l13"] = cf92.get("layer_signal_injections", {}).get("L13_scheme_vs_scheme", {})
         elif l_num == 17:
             ct_tbl = _load_dynamic_tables().get("clock_teams_2026") or {}
+            st_tbl = _load_dynamic_tables().get("scheme_teams_2026") or {}
             ct_h = ct_tbl.get(_nv_team(home), {})
             ct_a = ct_tbl.get(_nv_team(away), {})
+            st_h = st_tbl.get(_nv_team(home), {})
+            st_a = st_tbl.get(_nv_team(away), {})
             signals["clock_iq_2026_atlas"] = {
                 "home_clock_iq": ct_h.get("clock_iq"),
                 "away_clock_iq": ct_a.get("clock_iq"),
                 "home_two_min_drill_poe": ct_h.get("two_min_drill_poe"),
                 "home_hurry_up_sec": ct_h.get("hurry_up_sec"),
                 "source": "data/situational/nfl_2026_situational_atlas/clock-teams.csv",
+            }
+            signals["scheme_teams_2026_atlas"] = {
+                "home_proe": st_h.get("proe"),
+                "home_motion": st_h.get("motion"),
+                "home_tell_gap": st_h.get("tell_gap"),
+                "away_def_blitz": st_a.get("def_blitz"),
+                "away_def_box": st_a.get("def_box"),
+                "teams_loaded": len(st_tbl),
+                "source": "data/situational/nfl_2026_situational_atlas/scheme-teams.csv",
             }
             signals["L17_beat_reporter_and_coach_speak"] = {
                 "posts_routed": int(x_l17.get("posts_routed", 400)),
@@ -1208,15 +1277,47 @@ def execute_single_layer(
         bm97_l26: Dict[str, Any] = {}
         try:
             from intelligence.reasoning.book_methods_97files_suite import load_97files_methods_audit
+            from intelligence.props.nelsen_sgp_copula import price_qb_wr_sgp_copula
+
             bm97_doc = load_97files_methods_audit()
             m97 = bm97_doc.get("methods") or {}
+            wj_sel = (m97.get("walsh_joshi_2024_model_selection") or {}).get("selected_by_calibration") or {}
+            ka_blk = m97.get("krippendorff_alpha_slate") or {}
+            sgp_ref = price_qb_wr_sgp_copula(0.54, 0.52)
+            mg_tbl = _load_dynamic_tables().get("market_games_2026") or {}
+            vakyr_p = REPO_ROOT / "data" / "calibration" / "wiring_v2_cycle_calibration_report_2026_11_29.json"
+            vakyr_meta = None
+            if vakyr_p.exists():
+                vdoc = json.loads(vakyr_p.read_text(encoding="utf-8"))
+                vwf = (vdoc.get("markets") or {}).get("nfl_ml_walkforward_oos_2020_2025") or {}
+                vakyr_meta = {
+                    "path": "data/calibration/wiring_v2_cycle_calibration_report_2026_11_29.json",
+                    "protocol_tag": vwf.get("protocol_tag"),
+                    "brier_model": vwf.get("brier_model"),
+                    "brier_constant_base_rate": vwf.get("brier_constant_base_rate"),
+                    "bin_occupancy_ratio_20": (vwf.get("walsh_joshi_20bin") or {}).get("bin_occupancy_ratio"),
+                    "known_weaknesses_count": len(vdoc.get("known_weaknesses") or []),
+                }
             bm97_l26 = {
                 "artifact_path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
                 "refit_cadence": bm97_doc.get("refit_cadence"),
-                "krippendorff_alpha_slate": (m97.get("krippendorff_alpha_slate") or {}).get("alpha"),
+                "krippendorff_alpha_slate": ka_blk.get("alpha"),
+                "krippendorff_thresholds": ka_blk.get("reliability_thresholds"),
                 "walsh_joshi_doctrine": (m97.get("walsh_joshi_2024_model_selection") or {}).get("doctrine_verdict"),
+                "walsh_joshi_bin_occupancy_20": wj_sel.get("bin_occupancy_ratio_20"),
+                "walsh_joshi_classwise_ece_20bin_gated": wj_sel.get("classwise_ece_20bin_gated"),
                 "field_vif_max": (m97.get("field_montgomery_vif_ml") or {}).get("max_vif"),
                 "kaunitz_post_vig_outliers": (m97.get("kaunitz_2017_multibook_2026") or {}).get("outlier_count"),
+                "nelsen_copula_2e_ref": {
+                    "kendall_tau": sgp_ref.get("kendall_tau"),
+                    "theta_clayton": sgp_ref.get("theta_clayton"),
+                    "theta_gumbel": sgp_ref.get("theta_gumbel"),
+                    "tau_rho_consistent": (sgp_ref.get("tau_rho_consistency") or {}).get("consistent"),
+                    "n3_countermonotonic_W_compatible": ((sgp_ref.get("multileg_compatibility_checks") or {}).get("three_leg_countermonotonic_W_guard") or {}).get("compatible"),
+                },
+                "archive2_market_games_home": mg_tbl.get(_nv_team(home)),
+                "archive2_market_games_away": mg_tbl.get(_nv_team(away)),
+                "vakyr_cycle_calibration_report": vakyr_meta,
             }
         except Exception:
             pass

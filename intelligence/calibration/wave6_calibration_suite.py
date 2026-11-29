@@ -507,3 +507,168 @@ def evaluate_and_log_recalibration(
     with open(lp, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry) + "\n")
     return entry
+
+
+# --- Delivery 23 / archive (5) VAKYR Cycle Calibration Report Template --------
+
+def _binary_logloss(y: np.ndarray, p: np.ndarray) -> float:
+    pc = np.clip(p, 1e-6, 1.0 - 1e-6)
+    return float(-np.mean(y * np.log(pc) + (1.0 - y) * np.log(1.0 - pc)))
+
+
+def _c_index_binary(y: np.ndarray, p: np.ndarray) -> tuple[float, int]:
+    """Concordance index + count of strictly comparable (pos, neg) pairs (Harrell's c)."""
+    pos = p[y == 1.0]
+    neg = p[y == 0.0]
+    comp = int(len(pos) * len(neg))
+    if comp == 0:
+        return 0.5, 0
+    # Vectorized exact comparison via broadcasting (n <= 10k keeps memory < 200MB)
+    diff = pos[:, None] - neg[None, :]
+    concordant = float(np.sum(diff > 0.0)) + 0.5 * float(np.sum(diff == 0.0))
+    return float(concordant / comp), comp
+
+
+def emit_vakyr_cycle_calibration_report(
+    out_json: str | Path | None = None,
+    out_csv: str | Path | None = None,
+    write_artifacts: bool = True,
+) -> dict[str, Any]:
+    """Emit cycle calibration report following archive (5) VAKYR template on frozen pre-event probabilities."""
+    import csv as _csv
+    from datetime import datetime, timezone
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+    from intelligence.calibration.walkforward_signal_weights_v2 import _build_historical_game_panel
+    from intelligence.reasoning.book_methods_97files_suite import walsh_joshi_classwise_ece_gate
+
+    X_hist, y_hist, _, seasons = _build_historical_game_panel()
+    tr_mask = seasons <= 2019
+    te_mask = seasons >= 2020
+    scaler = StandardScaler().fit(X_hist[tr_mask])
+    X_tr = scaler.transform(X_hist[tr_mask])
+    X_te = scaler.transform(X_hist[te_mask])
+    y_tr = y_hist[tr_mask].astype(float)
+    y_te = y_hist[te_mask].astype(float)
+    clf_l2 = LogisticRegression(C=10.0, solver="lbfgs", max_iter=500).fit(X_tr, y_tr)
+    p_wf_oos = np.clip(clf_l2.predict_proba(X_te)[:, 1], 1e-4, 1.0 - 1e-4)
+    clf_l1 = LogisticRegression(C=10.0, l1_ratio=1.0, solver="liblinear", max_iter=500).fit(X_tr, y_tr)
+    p_wf_l1 = np.clip(clf_l1.predict_proba(X_te)[:, 1], 1e-4, 1.0 - 1e-4)
+    l1_l2_gap_wf = round(float(np.mean(np.abs(p_wf_l1 - p_wf_oos))), 6)
+
+    # Live 2026 frozen pre-kick opening implied probabilities from archive (4)
+    odds_path = REPO_ROOT / "data" / "market" / "nfl_2026_odds_open_close.csv"
+    import pandas as _pd
+    df26 = _pd.read_csv(odds_path)
+    df26 = df26[df26["moneyline_winner"].isin(["home", "away"])].copy()
+    p_26_open = np.clip(df26["open_home_win_prob"].to_numpy(dtype=float), 1e-4, 1.0 - 1e-4)
+    p_26_close = np.clip(df26["close_home_win_prob"].to_numpy(dtype=float), 1e-4, 1.0 - 1e-4)
+    y_26 = (df26["moneyline_winner"] == "home").astype(float).to_numpy()
+
+    def _market_block(name: str, y_arr: np.ndarray, p_arr: np.ndarray, l1_l2_gap: float | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        n = int(len(y_arr))
+        base_rate = float(np.mean(y_arr)) if n else 0.5
+        base_p = np.full_like(y_arr, max(1e-4, min(1.0 - 1e-4, base_rate)))
+        brier_mod = float(np.mean((p_arr - y_arr) ** 2))
+        brier_clim = float(np.mean((base_p - y_arr) ** 2))
+        ll_mod = _binary_logloss(y_arr, p_arr)
+        ll_clim = _binary_logloss(y_arr, base_p)
+        murphy = murphy_brier_decomposition(p_arr, y_arr, n_bins=10)
+        slope_res = calibration_intercept_slope(p_arr, y_arr)
+        wj_20 = walsh_joshi_classwise_ece_gate(y_arr, p_arr, n_bins=20, min_occupancy_ratio=0.80)
+        wj_10 = walsh_joshi_classwise_ece_gate(y_arr, p_arr, n_bins=10, min_occupancy_ratio=0.80)
+        c_idx, c_pairs = _c_index_binary(y_arr, p_arr)
+        majority_rate = round(max(base_rate, 1.0 - base_rate), 6)
+        pred_pos_rate = float(np.mean(p_arr >= 0.5))
+        degenerate = bool(pred_pos_rate in (0.0, 1.0) or wj_10["bin_occupancy_ratio"] < 0.30)
+
+        bins_rows: list[dict[str, Any]] = []
+        edges = np.linspace(0.0, 1.0, 11)
+        for bi in range(10):
+            lo, hi = float(edges[bi]), float(edges[bi + 1])
+            mask = (p_arr >= lo) & (p_arr <= hi if bi == 9 else p_arr < hi)
+            cnt = int(mask.sum())
+            bins_rows.append({
+                "market": name,
+                "bin": f"{int(lo * 100)}-{int(hi * 100)}%",
+                "n_matches": cnt,
+                "mean_predicted": round(float(p_arr[mask].mean()), 6) if cnt > 0 else None,
+                "observed_rate": round(float(y_arr[mask].mean()), 6) if cnt > 0 else None,
+            })
+
+        blk = {
+            "market": name,
+            "n_matches": n,
+            "base_rate": round(base_rate, 6),
+            "baseline_majority": majority_rate,
+            "brier_model": round(brier_mod, 6),
+            "brier_constant_base_rate": round(brier_clim, 6),
+            "brier_beats_climatology": bool(brier_mod < brier_clim),
+            "brier_skill_vs_climatology": round(1.0 - (brier_mod / max(1e-9, brier_clim)), 6),
+            "log_loss_model": round(ll_mod, 6),
+            "log_loss_constant_base_rate": round(ll_clim, 6),
+            "adaptive_ece_10bin": compute_frozen_ece(p_arr, y_arr, n_bins=10),
+            "murphy": murphy,
+            "logistic_calibration": slope_res,
+            "walsh_joshi_10bin": wj_10,
+            "walsh_joshi_20bin": wj_20,
+            "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+            "degenerate_flag": degenerate,
+            "l1_l2_gap": l1_l2_gap,
+            "loss_function": "logistic_binomial_log_loss",
+            "c_index": round(c_idx, 6),
+            "c_index_comparable_pairs": int(c_pairs),
+        }
+        return blk, bins_rows
+
+    wf_blk, wf_bins = _market_block("nfl_ml_walkforward_oos_2020_2025", y_te, p_wf_oos, l1_l2_gap=l1_l2_gap_wf)
+    open26_blk, open26_bins = _market_block("nfl_2026_frozen_pre_kick_open", y_26, p_26_open, l1_l2_gap=None)
+    close26_blk, close26_bins = _market_block("nfl_2026_closing_consensus", y_26, p_26_close, l1_l2_gap=None)
+
+    known_weaknesses: list[dict[str, str]] = [
+        {
+            "id": "kw_nfl_ml_extreme_bins_sparse",
+            "area": "walsh_joshi_20bin_occupancy",
+            "detail": (
+                f"Spread-constrained NFL ML predictions rarely fall below 10% or above 90%, leaving extreme bins empty "
+                f"(20-bin occupancy={wf_blk['walsh_joshi_20bin']['bin_occupancy_ratio']:.2f}); Walsh-Joshi 20-bin strict anti-gaming gate flags this explicitly."
+            ),
+        },
+        {
+            "id": "kw_nfl_2026_sample_size",
+            "area": "statistical_power_2026",
+            "detail": f"Live 2026 NFL completed sample is n={open26_blk['n_matches']} games; per-bin empirical estimates above 80% or below 20% remain thin.",
+        },
+        {
+            "id": "kw_krippendorff_low_inter_signal_alpha",
+            "area": "signal_domain_agreement",
+            "detail": "Nominal signal-domain agreement on Week 13 slate is alpha=0.041667, well below Krippendorff's 0.667 tentative floor and 0.800 standard.",
+        },
+    ]
+
+    report = {
+        "schema_version": 1,
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "template_source": "archive (5) / data/calibration/vakyr_football_calibration_benchmark",
+        "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+        "frozen_pre_event_protocol": True,
+        "protocol_tag": "CHRONOLOGICAL_FROZEN_PRE_EVENT_VAKYR",
+        "markets": {
+            "nfl_ml_walkforward_oos_2020_2025": wf_blk,
+            "nfl_2026_frozen_pre_kick_open": open26_blk,
+            "nfl_2026_closing_consensus": close26_blk,
+        },
+        "reliability_10pt_bins": wf_bins + open26_bins + close26_bins,
+        "known_weaknesses": known_weaknesses,
+    }
+
+    if write_artifacts:
+        jp = Path(out_json) if out_json else (REPO_ROOT / "data" / "calibration" / "wiring_v2_cycle_calibration_report_2026_11_29.json")
+        cp = Path(out_csv) if out_csv else (REPO_ROOT / "data" / "calibration" / "wiring_v2_cycle_calibration_report_2026_11_29.csv")
+        jp.parent.mkdir(parents=True, exist_ok=True)
+        jp.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        with open(cp, "w", newline="", encoding="utf-8") as fh:
+            writer = _csv.DictWriter(fh, fieldnames=["market", "bin", "n_matches", "mean_predicted", "observed_rate"])
+            writer.writeheader()
+            writer.writerows(report["reliability_10pt_bins"])
+    return report

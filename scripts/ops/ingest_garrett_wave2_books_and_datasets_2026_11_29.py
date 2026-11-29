@@ -342,13 +342,38 @@ def _inspect_ipynb(path: Path) -> dict[str, Any]:
     text = "\n".join("".join(c.get("source", [])) for c in cells)
     return {
         "filename": path.name,
-        "status": "VERIFIED_IPYNB",
+        "status": "SEO_JUNK_EXCLUDED_NO_METHOD",
+        "errata_note": "SEO spam notebook with zero mathematical/betting method; excluded from trainer feed.",
         "sha256": sha,
         "bytes": path.stat().st_size,
         "n_cells": len(cells),
         "extracted_chars": len(text),
         "first_line": _to_ascii(text.strip().splitlines()[0][:140]) if text.strip() else "",
     }
+
+
+def _wave2_errata_annotation(fname: str) -> dict[str, str]:
+    if fname == "Sharp Sports Betting PDF.pdf":
+        return {
+            "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+            "errata_note": "Bookey AI summary (243pp), NOT Stanford Wong full text; never cite as read.",
+        }
+    if "Trading Bases" in fname or fname == "trading-bases.pdf":
+        return {
+            "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+            "errata_note": "Summary/excerpt only (SoBrief/short extract), NOT Joe Peta full book; never cite as read.",
+        }
+    if "Mathletics" in fname:
+        return {
+            "errata_disposition": "NOT_ACQUIRED_SUMMARY_ONLY",
+            "errata_note": "3pp book review only, NOT Winston et al. Mathletics 2e full book; never cite as read.",
+        }
+    if fname in {"pythondatasciencehandbook.pdf", "Python for Data Analysis.pdf"}:
+        return {
+            "errata_disposition": "FIRST_EDITION_ONLY_NEWER_EDITION_OPEN",
+            "errata_note": "1st edition in Downloads dump; 2e/3e stay open in NEEDED-BOOKS-UPDATED-2026-11-29.md.",
+        }
+    return {}
 
 
 def main() -> int:
@@ -376,6 +401,7 @@ def main() -> int:
             "duplicate_of_wave1": dup_of_wave1,
             "duplicate_within_wave2": dup_within_wave2,
             **info,
+            **_wave2_errata_annotation(fname),
         })
 
     epub_info = _inspect_epub(DOWNLOADS_DIR / WAVE2_EPUB)
@@ -440,14 +466,8 @@ def main() -> int:
         "extracted_chars": epub_info["extracted_chars"],
         "term_hits": epub_info["term_hits"],
     }, ensure_ascii=True))
-    feed_rows.append(json.dumps({
-        "schema": "books_and_datasets_wave2_row_v1",
-        "kind": "jupyter_notebook",
-        "filename": _to_ascii(ipynb_info["filename"]),
-        "sha256": ipynb_info["sha256"],
-        "n_cells": ipynb_info["n_cells"],
-        "extracted_chars": ipynb_info["extracted_chars"],
-    }, ensure_ascii=True))
+    # Exclude SEO_JUNK_EXCLUDED_NO_METHOD notebook and archive (3).zip from trainer feed
+    # (ipynb_result remains logged in manifest with SEO_JUNK_EXCLUDED_NO_METHOD status).
     for zr in zip_results:
         if "COMPLIANCE_HOLD" in zr["status"]:
             continue
@@ -469,7 +489,7 @@ def main() -> int:
         f"- **Trainer JSONL Feed:** `data/mind/feeds/books_and_datasets_wave2_2026_11_29.jsonl` ({len(feed_rows)} deduplicated records; never writes `brain/mind.jsonl`)",
         f"- **Local PDFs Audited:** `{len(pdf_results)}` (`{len(seen_wave2_shas)}` unique SHA-256 hashes; `{len(unique_new_pdfs)}` net-new beyond Wave 1)",
         f"- **EPUB Ingested:** `{_to_ascii(epub_info['filename'])}` ({epub_info['chapters']} XHTML chapters, {epub_info['extracted_chars']} chars)",
-        f"- **Notebook Ingested:** `{_to_ascii(ipynb_info['filename'])}` ({ipynb_info['n_cells']} cells, {ipynb_info['extracted_chars']} chars)",
+        f"- **Notebook Audited (`SEO_JUNK_EXCLUDED_NO_METHOD`):** `{_to_ascii(ipynb_info['filename'])}` ({ipynb_info['n_cells']} cells, {ipynb_info['extracted_chars']} chars; excluded from trainer feed)",
         "",
         "## 1. Extracted Non-Hold Datasets vs Polymarket Compliance Hold",
         "",
