@@ -9,7 +9,6 @@ import { getActiveUpcomingWriteups } from "@/lib/writeups/coach-writeup-engine";
 import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
-import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
 import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirectory";
 
 export const revalidate = 300;
@@ -72,34 +71,6 @@ export default async function HomePage(): Promise<JSX.Element> {
         Skip to board &amp; slate packs
       </a>
       <main id="main-content" className="relative min-h-screen">
-        {/* Above-the-fold Week 12 Sunday Conversion Bar: eliminates homepage -> /packages funnel drop-off */}
-        <div
-          data-testid="homepage-above-fold-conversion"
-          className="relative z-20 border-b border-mineral bg-carbon px-4 pb-5 pt-4 sm:px-6"
-        >
-          <div className="mx-auto max-w-5xl">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-mono uppercase tracking-[0.18em] text-gse-cyan">
-                Galaxy Sports Edge · Week 12 Sunday Desk
-              </span>
-              <nav aria-label="Primary conversion shortcuts" className="flex flex-wrap items-center gap-4 font-mono uppercase tracking-[0.14em]">
-                <a href="/packages#sunday-full-slate-pack" className="font-semibold text-gse-gold hover:text-ion-white">
-                  Sunday Packs
-                </a>
-                <a href="/record" className="text-ion-2 hover:text-ion-white">
-                  Verified Record
-                </a>
-                <a href="/ev" className="text-ion-2 hover:text-ion-white">
-                  Free +EV Scanner
-                </a>
-                <a href="/pricing" className="text-ion-2 hover:text-ion-white">
-                  Pricing
-                </a>
-              </nav>
-            </div>
-            <TonightPrimetimeFastDoors surface="home" />
-          </div>
-        </div>
         <RedlineWorld packs={packs} writeups={writeups} initialStage={2} />
         <section
           id="doctrine-board"

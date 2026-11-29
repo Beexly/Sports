@@ -66,3 +66,19 @@ export function sealedPacketState(
   if (!Number.isFinite(kickoffMs)) return "PRE_KICKOFF";
   return now.getTime() >= kickoffMs ? "KICKED_OFF" : "PRE_KICKOFF";
 }
+
+/**
+ * True while the active slate still has a game window ahead of `now`.
+ *
+ * A Sunday & MNF packet reads as KICKED_OFF from the first Sunday kickoff, but
+ * the late Sunday window and Monday night are still to play. Surfaces use this
+ * to say "early games underway" instead of calling the whole packet complete
+ * at 1:00pm ET while most of the slate has not kicked off.
+ */
+export function slateHasLaterWindows(now: Date = new Date()): boolean {
+  const active = resolveActiveNflSlate(now);
+  const lastIso = active.mnfKickoffIso ?? active.sundayKickoffIso ?? null;
+  if (!lastIso) return false;
+  const lastMs = Date.parse(lastIso);
+  return Number.isFinite(lastMs) && now.getTime() < lastMs;
+}

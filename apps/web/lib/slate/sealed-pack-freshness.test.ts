@@ -3,6 +3,7 @@ import {
   normalizeMatchup,
   sealedPacketKickoffIso,
   sealedPacketState,
+  slateHasLaterWindows,
 } from "./sealed-pack-freshness";
 
 // Week 12 window (2026-11-24T04:30Z .. 2026-12-01T04:30Z):
@@ -66,5 +67,15 @@ describe("sealedPacketState", () => {
   it("treats an unknown matchup as live rather than hiding it", () => {
     expect(sealedPacketKickoffIso("XXX @ YYY", SATURDAY)).toBe("2026-11-29T18:00:00Z");
     expect(sealedPacketState("XXX @ YYY", SUNDAY_LATE)).toBe("KICKED_OFF");
+  });
+});
+
+describe("slateHasLaterWindows", () => {
+  it("is true on Sunday afternoon while Monday night is still ahead", () => {
+    expect(slateHasLaterWindows(new Date("2026-11-29T18:30:00Z"))).toBe(true);
+  });
+
+  it("is false once the Monday night game has kicked off", () => {
+    expect(slateHasLaterWindows(new Date("2026-12-01T01:30:00Z"))).toBe(false);
   });
 });

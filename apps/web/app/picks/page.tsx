@@ -16,7 +16,7 @@ import {
 } from "@/lib/ledger/verified-ledger-view";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
-import { sealedPacketState } from "@/lib/slate/sealed-pack-freshness";
+import { sealedPacketState, slateHasLaterWindows } from "@/lib/slate/sealed-pack-freshness";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 import {
@@ -125,6 +125,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
     ? sealedPacketState(week12Sovereign.execution_receipt.primary_matchup)
     : null;
   const sealedPacketKickedOff = sealedPacket === "KICKED_OFF";
+  const laterWindowsAhead = slateHasLaterWindows();
   const sealedWeek = sealedSlate.board.week ?? 0;
   const displaySlateTitle = week12Sovereign
     ? (week12Sovereign.window_label?.replace(/^Sealed Member Slate\s*\(|\)$/g, "").trim() ||
@@ -207,7 +208,20 @@ export default async function PicksPage(): Promise<JSX.Element> {
             <div className="mt-1 font-display text-2xl text-ion-white">
               {sealedSlatePlaysCount} member markets sealed ({evaluatedMarketsCount} evaluated)
             </div>
-            {sealedPacketKickedOff ? (
+            {sealedPacketKickedOff && laterWindowsAhead ? (
+              <>
+                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                  The early games are underway, so plays on games that have kicked off are locked as
+                  sealed. The late Sunday window and Monday night are still ahead. Open packs on
+                  /packages and graded results on /record.
+                </p>
+                {week12Sovereign && (
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
+                    Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} - 5/5 verification gates passed
+                  </p>
+                )}
+              </>
+            ) : sealedPacketKickedOff ? (
               <>
                 <p className="mt-2 text-xs leading-relaxed text-ion-2">
                   This packet is complete. Its window has kicked off, so the card is archived rather than
