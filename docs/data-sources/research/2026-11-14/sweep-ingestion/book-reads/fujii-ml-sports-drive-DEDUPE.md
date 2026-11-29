@@ -1,0 +1,5 @@
+# Dedupe Note: Fujii, Machine Learning in Sports (Drive copy, E3 intake)
+
+- Drive file: "9789819614455 (1).pdf", Drive id 1UcQpKb4e5aipz3S-S5xeBj94EqCrtY8m, 5,220,994 bytes, downloaded to links-2026-11-28/e3/9789819614455.pdf.
+- Identity: Keisuke Fujii, Machine Learning in Sports: Open Approach for Next Play Analytics, SpringerBriefs in Computer Science, Springer, ISBN 978-981-96-1445-5 (DOI 10.1007/978-981-96-1445-5). Five chapters: What is Learning-Based Sports Analytics; Computer Vision for Sports Analytics; Predictive Analysis and Play Evaluation with Machine Learning; Potential Play Evaluation with Learning-Based Agent Modeling; Future Perspectives and Ecosystems.
+- Verdict: DUPLICATE. Byte-identical file size (5,220,994 bytes) and identical extracted text size (415,025 bytes, 140 pages) to the copy already read entire tonight from the publisher's own Springer PDF. The governing dossier is fujii-machine-learning-sports-EXTRACTION.md (58,932 bytes). No second read performed and none needed.
