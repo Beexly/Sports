@@ -31,7 +31,7 @@ const slate = loadVerifiedWeek12SovereignSlate();
 assert(slate !== null, "Expected week12-sovereign-sealed-slate.json to exist and load");
 assert.equal(slate.season, 2026);
 assert.equal(slate.week, 12);
-assert.equal(slate.window_label, "Sealed Member Slate (2026 Week 12 Holiday Window)");
+assert.equal(slate.window_label, "Sealed Member Slate (2026 Week 12 Sunday Main Slate & MNF)");
 assert.equal(slate.execution_receipt.gates_1_to_5_pass, true);
 assert.ok(slate.execution_receipt.kernels_invoked_count >= 556);
 assert.ok(slate.execution_receipt.equations_verified_count >= 10298);

@@ -1,0 +1,123 @@
+{
+  "schema_version": "wiring_order_v2_nba_demand_and_hfa_v1",
+  "generated_utc": "2026-11-29T08:13:49.772250+00:00",
+  "refit_cadence": "seasonal_gate_and_roster_continuity_plus_weekly_paired_hfa_update",
+  "weekly_cycle_layer": "all_layers_nba_pre_build_estimation_stack",
+  "home_breakeven_margin": {
+    "kvam_sokol_unreported_n_anchor": 21.33,
+    "reestimated_modern_paired_margin": 8.6608,
+    "reestimated_single_venue_hfa": 4.3304,
+    "pair_sample_n": 206
+  },
+  "price_of_win_team": 83085.45,
+  "continuity_2yr": 0.71,
+  "capacity_flag_definition": "game_level_sellout_count_out_of_41_home_games_with_dual_sensitivity",
+  "form_test_statistic": {
+    "zarembka_ln": 8.5151,
+    "zarembka_log10": 3.698,
+    "paper_reported": 3.74,
+    "chi2_crit_5pct": 3.8415,
+    "level_cleared": "10_pct_only_fails_5_pct"
+  },
+  "road_draw_status": "UNMEASURED_REQUIRES_GAME_LEVEL_ESTIMATION",
+  "zarembka_box_cox_gate": {
+    "n_obs": 108,
+    "rss_linear_scaled": 4.25,
+    "rss_log_scaled": 3.63,
+    "zarembka_ln_statistic": 8.5151,
+    "zarembka_log10_statistic": 3.698,
+    "paper_reported_statistic": 3.74,
+    "chi2_df1_crit_5pct": 3.8415,
+    "chi2_df1_crit_10pct": 2.7055,
+    "p_value_at_evaluated_stat": 0.05312,
+    "clears_5pct_cutoff": false,
+    "clears_10pct_cutoff": true,
+    "significance_level_cleared": "10_pct_only_fails_5_pct",
+    "log_form_nulls_raw_year_trend_warning": true,
+    "sd_exceeds_mean_log_or_twopart_flags": [
+      "WCHM20",
+      "POP_millions"
+    ]
+  },
+  "scully_two_module_valuation": {
+    "price_of_win_team": 83085.45,
+    "paper_sample_mean_anchor_usd": 83034.38,
+    "gate_revenue_usd": 20130000.0,
+    "team_wins": 41.43,
+    "wins_elasticity": 0.171,
+    "star_votes_elasticity": 0.01,
+    "on_court_vs_star_elasticity_ratio": 17.1,
+    "marginal_revenue_per_all_star_vote_usd": 0.3076,
+    "votes_equivalent_to_one_win": 270104.0,
+    "era_stamp": "1992_1996_berri_schmidt_brook_anchor_reestimate_required_for_2026",
+    "censored_attendance_rejected": true
+  },
+  "paired_home_and_home_hfa": {
+    "kvam_sokol_paper_anchor": {
+      "beta0": -0.6228,
+      "beta1": 0.0292,
+      "home_breakeven_margin": 21.33,
+      "implied_single_venue_edge": 10.66,
+      "reported_sample_n": null,
+      "squeeze_overclaim_5_guard": "Kvam-Sokol printed no sample size N; never import 10.7 as a fixed NBA/NFL constant."
+    },
+    "modern_paired_reestimation": {
+      "pair_sample_n": 206,
+      "beta0_intercept": -0.29252,
+      "beta1_margin_slope": 0.03378,
+      "home_breakeven_margin": 8.6608,
+      "implied_single_venue_hfa": 4.3304,
+      "seasons_span": [
+        2018,
+        2026
+      ],
+      "statistical_thinking_ch12_6_fairness_cap_checked": true,
+      "followup_team_varying_source": "Harville & Smith (1994), The American Statistician 48(1)"
+    }
+  },
+  "capacity_flag_sensitivity": {
+    "rule": "game_level_sellout_count_out_of_41_home_games_with_dual_sensitivity",
+    "paper_discrepancy_documented": {
+      "text_full_season_43_of_108": 0.3981,
+      "table1_dcap_mean_37_of_108": 0.3426
+    },
+    "sample_strict_sellout_share": 0.4,
+    "sample_near_capacity_share": 0.6
+  },
+  "sage_2019_ch2_andreff_win_max_shrinkage": {
+    "competitive_wage_s": 1.0,
+    "lagrange_multiplier_lambda": 5.0,
+    "marginal_revenue_of_talent_rm_i": 0.8,
+    "rm_strictly_below_wage_s": true,
+    "overbid_wedge_1_over_lambda": 0.2,
+    "winners_curse_shrinkage_factor": 0.8,
+    "observed_bid": 42.0,
+    "shrunk_fair_talent_value": 33.6,
+    "equilibrium_conjecture_declared": "Nash_open_or_soft_cap_arms_race",
+    "rottenberg_invariance_holds": false
+  },
+  "rosenbaum_apm_reference_and_se_shrinkage": {
+    "omitted_reference_group": "replacement_11th_to_15th_rotation_bench_unit",
+    "prior_sd_tau": 2.6,
+    "players": [
+      {
+        "player": "Regular_All_NBA_Wing",
+        "minutes": 2650,
+        "raw_apm": 6.4,
+        "se": 2.2,
+        "shrinkage_weight": 0.5828,
+        "shrunk_apm": 3.73,
+        "low_minute_high_se_outlier": false
+      },
+      {
+        "player": "Low_Minute_Bench_Outlier",
+        "minutes": 310,
+        "raw_apm": 9.8,
+        "se": 5.8,
+        "shrinkage_weight": 0.1673,
+        "shrunk_apm": 1.64,
+        "low_minute_high_se_outlier": true
+      }
+    ]
+  }
+}

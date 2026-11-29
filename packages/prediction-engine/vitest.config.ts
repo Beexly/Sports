@@ -30,6 +30,7 @@ export default defineConfig({
       "src/calibration/**/*.test.ts",
       "src/signals/**/*.test.ts",
       "src/edge-lab/**/*.test.ts",
+      "src/public-baseline/**/*.test.ts",
       "test/**/*.spec.ts",
       "test/**/*.test.ts",
     ],

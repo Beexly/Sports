@@ -1,0 +1,96 @@
+{
+  "sportypy_gpl3_cleanroom_quarantine": {
+    "upstream_repo": "sportsdataverse/sportypy",
+    "detected_license": "GPL-3.0 (GNU General Public License v3.0)",
+    "copyleft_code_vendored": false,
+    "governance_action": "GPL_3_0_QUARANTINED_ZERO_CODE_COPIED_PUBLIC_RULEBOOK_FACTS_ONLY",
+    "nfl_official_rulebook_field_geometry": {
+      "rulebook_authority": "Official Playing Rules of the National Football League, Rule 1, Section 1",
+      "total_length_yards": 120.0,
+      "playing_field_length_yards": 100.0,
+      "endzone_depth_yards": 10.0,
+      "field_width_yards": 53.333333,
+      "field_width_feet": 160.0,
+      "inbound_hashmark_offset_from_sideline_feet": 70.75,
+      "hashmark_separation_feet": 18.5,
+      "goalpost_crossbar_height_feet": 10.0,
+      "goalpost_upright_inside_width_feet": 18.5,
+      "kickoff_restraining_line_yardline": 35,
+      "dynamic_kickoff_landing_zone_yardlines": [
+        0,
+        20
+      ]
+    },
+    "nba_official_rulebook_court_geometry": {
+      "rulebook_authority": "Official Rules of the National Basketball Association, Rule 1, Section 1",
+      "court_length_feet": 94.0,
+      "court_width_feet": 50.0,
+      "rim_height_feet": 10.0,
+      "rim_inside_diameter_inches": 18.0,
+      "backboard_offset_from_baseline_feet": 4.0,
+      "rim_center_offset_from_baseline_feet": 5.25,
+      "free_throw_line_from_backboard_feet": 15.0,
+      "free_throw_lane_width_feet": 16.0,
+      "restricted_area_arc_radius_feet": 4.0,
+      "three_point_arc_radius_above_break_feet": 23.75,
+      "three_point_corner_distance_feet": 22.0
+    }
+  },
+  "sportsdataverse_mit_package_and_release_schemas": {
+    "sportsdataverse_data_hub": {
+      "repo": "sportsdataverse/sportsdataverse-data",
+      "license": "MIT",
+      "active_2026_release_tags": [
+        "espn_nba_pbp",
+        "nba_stats_team_game_logs",
+        "nba_current_impact",
+        "nba_stats_injury_report",
+        "nba_stats_rolling_windows",
+        "cfbfastR_cfb_pbp",
+        "cfb_team_adjustment_ledger",
+        "cfb_defense_vs_position",
+        "nhl_pregame_snapshots",
+        "nhl_pbp_full",
+        "nhl_pbp_lite",
+        "nhl_skater_boxscores",
+        "nhl_goalie_boxscores"
+      ]
+    },
+    "hoopR": {
+      "repo": "sportsdataverse/hoopR",
+      "license": "MIT (verified in LICENSE.md)",
+      "pbp_parquet_url_template": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_pbp/play_by_play_{season}.parquet",
+      "coverage_spans": {
+        "nba_pbp_shots_standings": "2002-2026",
+        "nba_team_stats_officials": "1994-2026",
+        "nba_rosters": "2025-2026"
+      },
+      "join_key_contract": "play id is string; ESPN game_id and athlete_id cast to 64-bit integer"
+    },
+    "cfbfastR": {
+      "repo": "sportsdataverse/cfbfastR",
+      "license": "MIT (verified in LICENSE.md)",
+      "pbp_url_template": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_{season}.parquet",
+      "coverage_spans": {
+        "cfbd_epa_wpa_pbp": "2014-2026 (includes FCS games 2022+; filter home_team_division == 'fbs')",
+        "espn_cfb_pbp": "2004-2026"
+      }
+    },
+    "hockeyR_and_fastRhockey": {
+      "repos": [
+        "danmorse314/hockeyR",
+        "sportsdataverse/fastRhockey"
+      ],
+      "license": "MIT (verified in LICENSE.md on both repositories)",
+      "nhl_parquet_url_template": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/{release_tag}/{file_prefix}_{season}.parquet",
+      "canonical_nhl_loaders": {
+        "nhl_pbp_lite": "play_by_play_lite",
+        "nhl_skater_boxscores": "skater_box",
+        "nhl_goalie_boxscores": "goalie_box",
+        "nhl_team_boxscores": "team_box",
+        "nhl_schedules": "nhl_schedule",
+        "nhl_pregame_snapshots": "nhl_pregame_snapshots"
+      }
+    }
+  }
+}

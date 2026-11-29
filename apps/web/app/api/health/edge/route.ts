@@ -37,7 +37,7 @@ async function hasEdgeOperatorAuth(request?: Request): Promise<boolean> {
  * external uptime monitors (Uptime Kuma) stay green across the 02:30-06:30 CT
  * Neon sleep window without waking compute.
  */
-export async function GET(request?: Request): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
   const authorized = await hasEdgeOperatorAuth(request);
   const base = {
     ok: true,

@@ -16,33 +16,45 @@ Writes pure-JSON output to `data/ev/live_ev_board.json` (never invents odds).
 from __future__ import annotations
 
 import argparse
+import email.utils
 import json
 import math
+import re
 import time
+import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EV_OUT_PATH = REPO_ROOT / "data" / "ev" / "live_ev_board.json"
+STAGE0_W12_PATH = REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
 PINNACLE_SNAPSHOT_GLOB = "pinnacle_360_*.json"
 
+PINNACLE_ARCADIA_BASE = "https://guest.api.arcadia.pinnacle.com/0.1/leagues"
 PRIZEPICKS_BASE = "https://partner-api.prizepicks.com/projections"
 UNDERDOG_BASE = "https://api.underdogfantasy.com/v2/over_under_lines"
 
 LEAGUES: Dict[str, Dict[str, Any]] = {
-    "NFL": {"prizepicks_id": 9, "underdog_id": "NFL"},
-    "NBA": {"prizepicks_id": 7, "underdog_id": "NBA"},
-    "NHL": {"prizepicks_id": 8, "underdog_id": "NHL"},
-    "CFB": {"prizepicks_id": 15, "underdog_id": "CFB"},
+    "NFL": {"prizepicks_id": 9, "underdog_id": "NFL", "pinnacle_id": 889},
+    "NBA": {"prizepicks_id": 7, "underdog_id": "NBA", "pinnacle_id": 487},
+    "NHL": {"prizepicks_id": 8, "underdog_id": "NHL", "pinnacle_id": 1456},
+    "CFB": {"prizepicks_id": 15, "underdog_id": "CFB", "pinnacle_id": None},
+}
+
+PRIZEPICKS_ID_TO_SPORT: Dict[str, str] = {
+    str(cfg["prizepicks_id"]): sp for sp, cfg in LEAGUES.items() if cfg.get("prizepicks_id") is not None
 }
 
 # Exact Pick'em payout breakeven per leg
 BREAKEVEN_2_POWER = 1.0 / math.sqrt(3.0)  # ~0.57735 (3x payout on 2/2)
 BREAKEVEN_5_FLEX = 0.5434                 # 5-pick Flex (10x / 2x / 0.4x)
 BREAKEVEN_6_FLEX = 0.5421                 # 6-pick Flex (25x / 2x / 0.4x)
+MIN_EV_5FLEX_PCT = 3.0
 STALE_LINE_MAX_MINUTES = 15
+HARD_EXCLUDED_PLAYERS: Set[str] = {"tee higgins"}
+EXCLUDED_CROSSBOOK_STATS: Set[str] = {"fantasy_score", "fantasy_points", "fp"}
 
 STAT_ALIAS_MAP: Dict[str, str] = {
     "passing_yds": "pass_yds",
@@ -51,42 +63,86 @@ STAT_ALIAS_MAP: Dict[str, str] = {
     "pass_yds": "pass_yds",
     "passing_tds": "pass_tds",
     "pass_tds": "pass_tds",
+    "touchdown_passes": "pass_tds",
     "passing_attempts": "pass_att",
+    "pass_attempts": "pass_att",
+    "passing_att": "pass_att",
     "pass_att": "pass_att",
     "passing_completions": "pass_comp",
+    "passing_comps": "pass_comp",
     "completions": "pass_comp",
     "pass_completions": "pass_comp",
+    "pass_comp": "pass_comp",
     "interceptions": "ints",
     "passing_interceptions": "ints",
+    "passing_ints": "ints",
+    "pass_ints": "ints",
+    "int": "ints",
     "rushing_yds": "rush_yds",
     "rush_yards": "rush_yds",
+    "rushing_yards": "rush_yds",
     "rush_yds": "rush_yds",
     "rushing_attempts": "rush_att",
     "rush_attempts": "rush_att",
+    "rushing_att": "rush_att",
+    "rush_att": "rush_att",
     "carries": "rush_att",
     "receiving_yds": "rec_yds",
     "rec_yards": "rec_yds",
+    "receiving_yards": "rec_yds",
     "rec_yds": "rec_yds",
+    "receiving_rec": "receptions",
     "receptions": "receptions",
     "rush_plus_rec_yds": "rush_rec_yds",
+    "rushing_receiving_yards": "rush_rec_yds",
+    "rushing_and_receiving_yds": "rush_rec_yds",
+    "rush_and_rec_yds": "rush_rec_yds",
+    "rush_receiving_yds": "rush_rec_yds",
+    "rush_rec_yards": "rush_rec_yds",
     "rush_rec_yds": "rush_rec_yds",
+    "pass_rush_yds": "pass_rush_yds",
+    "passing_rushing_yards": "pass_rush_yds",
+    "passing_and_rushing_yds": "pass_rush_yds",
+    "field_goals": "fg_made",
+    "field_goals_made": "fg_made",
+    "fg_made": "fg_made",
+    "extra_points_made": "xp_made",
+    "xp_made": "xp_made",
+    "kicking_points": "kicking_points",
     "points": "pts",
     "pts": "pts",
     "rebounds": "reb",
+    "rebs": "reb",
     "reb": "reb",
     "assists": "ast",
+    "asts": "ast",
     "ast": "ast",
     "pts_rebs_asts": "pra",
     "points_rebs_asts": "pra",
+    "pra": "pra",
+    "pts_rebs": "pts_rebs",
+    "points_rebounds": "pts_rebs",
+    "pts_asts": "pts_asts",
+    "points_assists": "pts_asts",
+    "rebs_asts": "rebs_asts",
+    "rebounds_assists": "rebs_asts",
+    "threes_made": "threes",
     "three_pointers_made": "threes",
+    "three_points_made": "threes",
     "3_pt_made": "threes",
+    "threes": "threes",
     "shots_on_goal": "sog",
     "shots": "sog",
     "sog": "sog",
+    "goals": "goals",
     "saves": "saves",
     "goalie_saves": "saves",
     "goals_against": "goals_allowed",
     "goals_allowed": "goals_allowed",
+    "blocked_shots": "blocked_shots",
+    "touchdowns": "anytime_td",
+    "anytime_tds": "anytime_td",
+    "rush_rec_tds": "anytime_td",
 }
 
 SAME_TEAM_CORRELATIONS: Dict[Tuple[str, str], float] = {
@@ -94,19 +150,47 @@ SAME_TEAM_CORRELATIONS: Dict[Tuple[str, str], float] = {
     ("pass_yds", "receptions"): 0.36,
     ("pass_tds", "rec_yds"): 0.35,
     ("pass_att", "receptions"): 0.34,
+    ("pass_comp", "receptions"): 0.38,
     ("pts", "ast"): 0.24,
 }
 
 
+def ascii_clean(text: str) -> str:
+    norm = unicodedata.normalize("NFKD", str(text or ""))
+    return norm.encode("ascii", "ignore").decode("ascii").strip()
+
+
 def normalize_name(name: str) -> str:
-    cleaned = "".join(ch.lower() if ch.isalnum() or ch.isspace() else " " for ch in (name or ""))
+    ascii_text = ascii_clean(name)
+    cleaned = "".join(ch.lower() if ch.isalnum() or ch.isspace() else " " for ch in ascii_text)
     tokens = [t for t in cleaned.split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
     return " ".join(tokens)
 
 
-def normalize_stat(raw_stat: str) -> str:
+def normalize_stat(raw_stat: str, sport: str = "") -> str:
     key = "_".join(normalize_name(raw_stat).split())
+    key = re.sub(r"_incl_overtime$", "", key)
+    key = re.sub(r"^total_", "", key).strip("_")
+    if sport.upper() == "NFL" and key == "assists":
+        return "def_assists"
     return STAT_ALIAS_MAP.get(key, key)
+
+
+def load_stage0_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
+    out: Set[str] = set(HARD_EXCLUDED_PLAYERS)
+    stage0_path = repo_root / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
+    if not stage0_path.is_file():
+        return out
+    try:
+        doc = json.loads(stage0_path.read_text(encoding="utf-8"))
+        for item in doc.get("excluded_players") or []:
+            raw = item if isinstance(item, str) else (item.get("player_name") or item.get("name") or "")
+            nk = normalize_name(str(raw))
+            if nk:
+                out.add(nk)
+    except Exception:
+        pass
+    return out
 
 
 def american_to_implied_prob(odds: float) -> float:
@@ -152,13 +236,13 @@ def is_snapshot_fresh(updated_at_iso: Optional[str], now: datetime, max_age_minu
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         age_min = (now - dt).total_seconds() / 60.0
-        # Future updated_at shouldn't happen; allow minor clock skew up to 5 min
-        return (-5.0 <= age_min <= float(max_age_minutes)), round(max(0.0, age_min), 1)
+        # Future updated_at shouldn't happen; allow minor clock skew up to 5 min, strictly < max_age_minutes
+        return (-5.0 <= age_min < float(max_age_minutes)), round(max(0.0, age_min), 1)
     except Exception:
         return False, None
 
 
-def fetch_json(url: str, timeout: int = 12) -> Optional[Dict[str, Any]]:
+def fetch_json_with_timestamp(url: str, timeout: int = 12) -> Tuple[Optional[Any], Optional[str]]:
     for attempt in range(3):
         req = urllib.request.Request(
             url,
@@ -170,19 +254,33 @@ def fetch_json(url: str, timeout: int = 12) -> Optional[Dict[str, Any]]:
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if resp.status != 200:
-                    return None
-                return json.loads(resp.read().decode("utf-8"))
+                    return None, None
+                raw_date = resp.headers.get("Date")
+                fetched_iso: Optional[str] = None
+                if raw_date:
+                    try:
+                        dt = email.utils.parsedate_to_datetime(raw_date)
+                        if dt.tzinfo is None:
+                            dt = dt.replace(tzinfo=timezone.utc)
+                        fetched_iso = dt.astimezone(timezone.utc).isoformat()
+                    except Exception:
+                        fetched_iso = None
+                data = json.loads(resp.read().decode("utf-8"))
+                return data, fetched_iso
         except Exception as exc:
             if getattr(exc, "code", None) == 429 and attempt < 2:
                 time.sleep(3.2 * (attempt + 1))
                 continue
-            return None
-    return None
+            return None, None
+    return None, None
 
 
-def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        return []
+def fetch_json(url: str, timeout: int = 12) -> Optional[Any]:
+    data, _ = fetch_json_with_timestamp(url, timeout=timeout)
+    return data
+
+
+def _extract_prizepicks_players(payload: Dict[str, Any]) -> Dict[str, Dict[str, str]]:
     players: Dict[str, Dict[str, str]] = {}
     for inc in payload.get("included") or []:
         if isinstance(inc, dict) and inc.get("type") == "new_player":
@@ -190,72 +288,144 @@ def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[s
             attrs = inc.get("attributes") or {}
             if pid:
                 players[pid] = {
-                    "name": str(attrs.get("display_name") or attrs.get("name") or "").strip(),
-                    "team": str(attrs.get("team") or "").strip(),
-                    "position": str(attrs.get("position") or "").strip(),
+                    "name": ascii_clean(str(attrs.get("display_name") or attrs.get("name") or "")),
+                    "team": ascii_clean(str(attrs.get("team") or "")).upper(),
+                    "position": ascii_clean(str(attrs.get("position") or "")),
                 }
+    return players
 
+
+def _parse_prizepicks_item(
+    item: Dict[str, Any],
+    sport: str,
+    players: Dict[str, Dict[str, str]],
+    fetched_at_iso: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    attrs = item.get("attributes") or {}
+    if attrs.get("odds_type") not in (None, "standard"):
+        return None
+    if attrs.get("is_promo") is True or attrs.get("flash_sale_line_score") is not None:
+        return None
+    status_val = str(attrs.get("status") or "pre_game").lower()
+    if status_val not in ("pre_game", ""):
+        return None
+    pid = str((((item.get("relationships") or {}).get("new_player") or {}).get("data") or {}).get("id") or "")
+    pinfo = players.get(pid, {})
+    pname = pinfo.get("name") or ""
+    if not pname or "+" in pname:
+        return None
+    stat_raw = ascii_clean(str(attrs.get("stat_type") or ""))
+    if not stat_raw or "(combo)" in stat_raw.lower():
+        return None
+    try:
+        line = float(attrs.get("line_score"))
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(line):
+        return None
+    stat_key = normalize_stat(stat_raw, sport)
+    if stat_key.startswith("period_") or re.match(r"^(1h|1q|2h)_", stat_key):
+        return None
+    return {
+        "book": "PrizePicks",
+        "sport": sport,
+        "player_name": pname,
+        "player_key": normalize_name(pname),
+        "team": pinfo.get("team") or "",
+        "position": pinfo.get("position") or "",
+        "stat_display": stat_raw,
+        "stat_key": stat_key,
+        "line": line,
+        "start_time": attrs.get("start_time"),
+        "updated_at": attrs.get("updated_at"),
+        "snapshot_fetched_at": fetched_at_iso,
+        "matchup": ascii_clean(str(attrs.get("description") or "")),
+        "higher_prob_implied": BREAKEVEN_5_FLEX,
+        "lower_prob_implied": BREAKEVEN_5_FLEX,
+    }
+
+
+def parse_prizepicks_payload(
+    payload: Dict[str, Any],
+    sport: str,
+    fetched_at_iso: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        return []
+    players = _extract_prizepicks_players(payload)
     rows: List[Dict[str, Any]] = []
     for item in payload["data"]:
-        attrs = item.get("attributes") or {}
-        if attrs.get("odds_type") not in (None, "standard"):
-            # Skip goblin/demon alt-multiplier boosts unless standard 1:1 line comparison
-            continue
-        if attrs.get("is_promo") is True or attrs.get("flash_sale_line_score") is not None:
-            continue
-        status_val = str(attrs.get("status") or "pre_game").lower()
-        if status_val not in ("pre_game", ""):
-            continue
-        pid = str((((item.get("relationships") or {}).get("new_player") or {}).get("data") or {}).get("id") or "")
-        pinfo = players.get(pid, {})
-        pname = pinfo.get("name") or ""
-        if "+" in pname:
-            continue
-        stat_raw = str(attrs.get("stat_type") or "")
-        try:
-            line = float(attrs.get("line_score"))
-        except (TypeError, ValueError):
-            continue
-        if not pname or not stat_raw:
-            continue
-        rows.append(
-            {
-                "book": "PrizePicks",
-                "sport": sport,
-                "player_name": pname,
-                "player_key": normalize_name(pname),
-                "team": pinfo.get("team") or "",
-                "position": pinfo.get("position") or "",
-                "stat_display": stat_raw,
-                "stat_key": normalize_stat(stat_raw),
-                "line": line,
-                "start_time": attrs.get("start_time"),
-                "updated_at": attrs.get("updated_at"),
-                "matchup": str(attrs.get("description") or ""),
-                "higher_prob_implied": BREAKEVEN_5_FLEX,
-                "lower_prob_implied": BREAKEVEN_5_FLEX,
-            }
-        )
+        parsed = _parse_prizepicks_item(item, sport, players, fetched_at_iso=fetched_at_iso)
+        if parsed is not None:
+            rows.append(parsed)
     return rows
 
 
-def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
+def parse_multi_prizepicks_payload(
+    payload: Dict[str, Any],
+    allowed_sports: Set[str],
+    fetched_at_iso: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        return []
+    players = _extract_prizepicks_players(payload)
+    rows: List[Dict[str, Any]] = []
+    for item in payload["data"]:
+        lid = str((((item.get("relationships") or {}).get("league") or {}).get("data") or {}).get("id") or "")
+        sport = PRIZEPICKS_ID_TO_SPORT.get(lid)
+        if not sport or sport not in allowed_sports:
+            continue
+        parsed = _parse_prizepicks_item(item, sport, players, fetched_at_iso=fetched_at_iso)
+        if parsed is not None:
+            rows.append(parsed)
+    return rows
+
+
+def parse_underdog_payload(
+    payload: Dict[str, Any],
+    sport: str,
+    fetched_at_iso: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     if not isinstance(payload, dict) or not isinstance(payload.get("over_under_lines"), list):
         return []
-    app_to_player: Dict[str, str] = {}
+
+    team_id_to_abbr: Dict[str, str] = {}
+    match_id_to_start: Dict[str, str] = {}
+    for gm in payload.get("games") or []:
+        if gm.get("id") is not None and gm.get("scheduled_at"):
+            match_id_to_start[str(gm["id"])] = str(gm["scheduled_at"])
+        parts = [p.strip().upper() for p in str(gm.get("abbreviated_title") or "").split("@")]
+        if len(parts) == 2 and parts[0] and parts[1]:
+            if gm.get("away_team_id"):
+                team_id_to_abbr[str(gm["away_team_id"])] = ascii_clean(parts[0]).upper()
+            if gm.get("home_team_id"):
+                team_id_to_abbr[str(gm["home_team_id"])] = ascii_clean(parts[1]).upper()
+
+    app_map: Dict[str, Dict[str, str]] = {}
     for app in payload.get("appearances") or []:
         if app.get("id") and app.get("player_id"):
-            app_to_player[str(app["id"])] = str(app["player_id"])
+            aid = str(app["id"])
+            mid = str(app.get("match_id") or "")
+            tid = str(app.get("team_id") or "")
+            app_map[aid] = {
+                "player_id": str(app["player_id"]),
+                "start_time": match_id_to_start.get(mid, ""),
+                "team_abbr": team_id_to_abbr.get(tid, ""),
+            }
 
     players: Dict[str, Dict[str, str]] = {}
     for pl in payload.get("players") or []:
         pid = str(pl.get("id") or "")
         if pid:
-            full = f"{pl.get('first_name') or ''} {pl.get('last_name') or ''}".strip()
+            full = ascii_clean(f"{pl.get('first_name') or ''} {pl.get('last_name') or ''}")
+            pl_tid = str(pl.get("team_id") or "")
+            resolved_team = ascii_clean(
+                str(pl.get("team_name") or pl.get("team") or team_id_to_abbr.get(pl_tid, "") or "")
+            ).upper()
             players[pid] = {
                 "name": full,
-                "team": str(pl.get("team_name") or pl.get("team") or "").strip(),
-                "position": str(pl.get("position_display_name") or "").strip(),
+                "team": resolved_team,
+                "position": ascii_clean(str(pl.get("position_display_name") or "")),
             }
 
     rows: List[Dict[str, Any]] = []
@@ -265,15 +435,18 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
         ou = line_obj.get("over_under") or {}
         app_stat = ou.get("appearance_stat") or {}
         aid = str(app_stat.get("appearance_id") or "")
-        pid = app_to_player.get(aid, "")
+        ainfo = app_map.get(aid, {})
+        pid = ainfo.get("player_id", "")
         pinfo = players.get(pid, {})
         pname = pinfo.get("name") or ""
-        stat_raw = str(app_stat.get("stat") or app_stat.get("display_stat") or "")
+        stat_raw = ascii_clean(str(app_stat.get("stat") or app_stat.get("display_stat") or ""))
+        if not pname or not stat_raw or stat_raw.lower().startswith("period_"):
+            continue
         try:
             line_val = float(line_obj.get("stat_value"))
         except (TypeError, ValueError):
             continue
-        if not pname or not stat_raw:
+        if not math.isfinite(line_val):
             continue
 
         higher_mult = None
@@ -285,7 +458,7 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
             try:
                 if raw_mult is not None:
                     mult = float(raw_mult)
-                elif raw_dec is not None and float(raw_dec) <= 1.35:
+                elif raw_dec is not None and abs(float(raw_dec) - 1.0) <= 0.12:
                     mult = float(raw_dec)
                 elif raw_dec is not None and 1.75 <= float(raw_dec) <= 2.08:
                     mult = 1.0
@@ -296,10 +469,10 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
             elif opt.get("choice") == "lower":
                 lower_mult = mult
 
-        # Skip boosted/scorcher alt multipliers (> 0.12x shift away from standard 1.0x)
-        if higher_mult is not None and abs(higher_mult - 1.0) > 0.12:
+        # Require standard 1.0x payout on both sides (skip scorchers/discounted multipliers)
+        if higher_mult is None or lower_mult is None:
             continue
-        if lower_mult is not None and abs(lower_mult - 1.0) > 0.12:
+        if abs(higher_mult - 1.0) > 0.05 or abs(lower_mult - 1.0) > 0.05:
             continue
 
         rows.append(
@@ -308,14 +481,15 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
                 "sport": sport,
                 "player_name": pname,
                 "player_key": normalize_name(pname),
-                "team": pinfo.get("team") or "",
+                "team": pinfo.get("team") or ainfo.get("team_abbr") or "",
                 "position": pinfo.get("position") or "",
-                "stat_display": str(app_stat.get("display_stat") or stat_raw),
-                "stat_key": normalize_stat(stat_raw),
+                "stat_display": ascii_clean(str(app_stat.get("display_stat") or stat_raw)),
+                "stat_key": normalize_stat(stat_raw, sport),
                 "line": line_val,
-                "start_time": line_obj.get("expires_at") or "",
+                "start_time": line_obj.get("expires_at") or ainfo.get("start_time") or "",
                 "updated_at": line_obj.get("updated_at"),
-                "matchup": str(ou.get("title") or ""),
+                "snapshot_fetched_at": fetched_at_iso,
+                "matchup": ascii_clean(str(ou.get("title") or "")),
                 "higher_decimal_mult": higher_mult,
                 "lower_decimal_mult": lower_mult,
             }
@@ -323,9 +497,133 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
     return rows
 
 
-def load_latest_pinnacle_consensus(repo_root: Path = REPO_ROOT) -> Dict[Tuple[str, str], Dict[str, Any]]:
+def fetch_live_pinnacle_arcadia_consensus(
+    leagues: Iterable[str] = ("NFL", "NBA", "NHL"),
+    now: Optional[datetime] = None,
+) -> Tuple[Dict[Tuple[str, str, str], Dict[str, Any]], Dict[str, Any]]:
+    """Fetches real live unauthenticated Pinnacle Arcadia straight Player Props across NFL/NBA/NHL
+    and computes Class B multiplicative de-vigged probabilities (`pa / (pa + pb)`)."""
+    now = now or datetime.now(timezone.utc)
+    now_ts = now.timestamp()
+    lookup: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+    status: Dict[str, Any] = {}
+
+    def _parse_iso_ts(raw_iso: Any) -> Optional[float]:
+        if not raw_iso:
+            return None
+        try:
+            dt = datetime.fromisoformat(str(raw_iso).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.timestamp()
+        except Exception:
+            return None
+
+    for sp in leagues:
+        cfg = LEAGUES.get(sp) or {}
+        lid = cfg.get("pinnacle_id")
+        if not lid:
+            continue
+        mu_url = f"{PINNACLE_ARCADIA_BASE}/{lid}/matchups"
+        mk_url = f"{PINNACLE_ARCADIA_BASE}/{lid}/markets/straight"
+        matchups, mu_ts = fetch_json_with_timestamp(mu_url)
+        markets, mk_ts = fetch_json_with_timestamp(mk_url)
+        effective_ts = mk_ts or mu_ts
+        fresh, age_min = is_snapshot_fresh(effective_ts, now, STALE_LINE_MAX_MINUTES)
+        if not isinstance(matchups, list) or not isinstance(markets, list) or not fresh:
+            status[sp] = {"ok": False, "props": 0, "snapshot_age_minutes": age_min}
+            continue
+
+        mu_by_id: Dict[Any, Dict[str, Any]] = {
+            m.get("id"): m for m in matchups if isinstance(m, dict) and m.get("id") is not None
+        }
+        sport_count = 0
+        for mk in markets:
+            if not isinstance(mk, dict):
+                continue
+            if mk.get("type") != "total" or mk.get("isAlternate"):
+                continue
+            mu = mu_by_id.get(mk.get("matchupId"))
+            if not mu:
+                continue
+            special = mu.get("special") or {}
+            if special.get("category") != "Player Props":
+                continue
+
+            parent = mu_by_id.get(mu.get("parentId")) or {}
+            start_iso = parent.get("startTime") or mu.get("startTime") or mk.get("cutoffAt")
+            start_ts = _parse_iso_ts(start_iso)
+            if start_ts is None or start_ts <= now_ts:
+                continue
+
+            desc = ascii_clean(str(special.get("description") or ""))
+            m_desc = re.match(r"^(.+?)\s+Total\s+(.+)$", desc)
+            if not m_desc:
+                continue
+            raw_player = re.sub(r"\s*\([A-Z]{2,5}\)\s*$", "", m_desc.group(1)).strip()
+            raw_stat = m_desc.group(2).strip()
+            player_key = normalize_name(raw_player)
+            stat_key = normalize_stat(raw_stat, sp)
+            if not player_key or not stat_key or stat_key == "anytime_td":
+                continue
+
+            part_side: Dict[Any, str] = {}
+            for p in mu.get("participants") or []:
+                nm_low = str(p.get("name") or "").strip().lower()
+                if nm_low in ("over", "under") and p.get("id") is not None:
+                    part_side[p["id"]] = nm_low
+
+            over_am: Optional[float] = None
+            under_am: Optional[float] = None
+            over_pts: Optional[float] = None
+            under_pts: Optional[float] = None
+            for pr in mk.get("prices") or []:
+                side = part_side.get(pr.get("participantId"))
+                pts = pr.get("points")
+                price = pr.get("price")
+                if side == "over" and pts is not None and price is not None:
+                    over_pts = float(pts)
+                    over_am = float(price)
+                elif side == "under" and pts is not None and price is not None:
+                    under_pts = float(pts)
+                    under_am = float(price)
+
+            if (
+                over_am is None
+                or under_am is None
+                or over_pts is None
+                or under_pts is None
+                or abs(over_pts - under_pts) > 1e-6
+                or over_pts <= 0
+                or abs(over_am) < 100
+                or abs(under_am) < 100
+            ):
+                continue
+
+            p_over, p_under = devig_multiplicative(over_am, under_am)
+            lookup[(sp, player_key, stat_key)] = {
+                "sport": sp,
+                "player_name": raw_player,
+                "stat_display": raw_stat,
+                "line": over_pts,
+                "fair_over_prob": p_over,
+                "fair_under_prob": p_under,
+                "over_american": int(round(over_am)),
+                "under_american": int(round(under_am)),
+                "matchup_id": mk.get("matchupId"),
+                "start_time": str(start_iso),
+                "updated_at": effective_ts,
+            }
+            sport_count += 1
+
+        status[sp] = {"ok": True, "props": sport_count, "snapshot_age_minutes": age_min}
+
+    return lookup, status
+
+
+def load_latest_pinnacle_consensus(repo_root: Path = REPO_ROOT) -> Dict[Any, Dict[str, Any]]:
     """Loads any available local Pinnacle 360 snapshot without fabricating odds."""
-    lookup: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    lookup: Dict[Any, Dict[str, Any]] = {}
     search_dirs = [repo_root / "data" / "odds", repo_root / "data" / "ev"]
     files: List[Path] = []
     for d in search_dirs:
@@ -344,13 +642,13 @@ def load_latest_pinnacle_consensus(repo_root: Path = REPO_ROOT) -> Dict[Tuple[st
             line_val = item.get("line")
             if not pname or not skey or over_am is None or under_am is None or line_val is None:
                 continue
-            p_over, p_under = devig_shin_two_way(float(over_am), float(under_am))
+            p_over, p_under = devig_multiplicative(float(over_am), float(under_am))
             lookup[(pname, skey)] = {
                 "line": float(line_val),
                 "fair_over_prob": p_over,
                 "fair_under_prob": p_under,
-                "over_american": float(over_am),
-                "under_american": float(under_am),
+                "over_american": int(round(float(over_am))),
+                "under_american": int(round(float(under_am))),
                 "updated_at": item.get("updated_at") or latest.get("generated_at"),
             }
     except Exception:
@@ -374,12 +672,19 @@ def devig_shin_two_way(over_american: float, under_american: float) -> Tuple[flo
 def build_ev_opportunities(
     prizepicks_rows: Iterable[Dict[str, Any]],
     underdog_rows: Iterable[Dict[str, Any]],
-    pinnacle_lookup: Optional[Dict[Tuple[str, str], Dict[str, Any]]] = None,
+    pinnacle_lookup: Optional[Dict[Any, Dict[str, Any]]] = None,
     now: Optional[datetime] = None,
     require_fresh_minutes: Optional[int] = None,
+    sharp_only: bool = False,
+    min_ev_5flex_pct: float = MIN_EV_5FLEX_PCT,
+    excluded_players: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
+    now_ts = now.timestamp()
     pinnacle_lookup = pinnacle_lookup or {}
+    scratched = set(HARD_EXCLUDED_PLAYERS)
+    if excluded_players:
+        scratched.update(excluded_players)
     v59_pk = _load_v59_pickem_kernels()
 
     def _parse_ts(raw_iso: Any) -> Optional[float]:
@@ -396,163 +701,228 @@ def build_ev_opportunities(
     pp_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     ud_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for r in prizepicks_rows:
+        if r["player_key"] in HARD_EXCLUDED_PLAYERS or (r["sport"] == "NFL" and r["player_key"] in scratched):
+            continue
+        if r["stat_key"] in EXCLUDED_CROSSBOOK_STATS:
+            continue
         k = (r["sport"], r["player_key"], r["stat_key"])
         prev = pp_index.get(k)
         if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
             pp_index[k] = r
     for r in underdog_rows:
+        if r["player_key"] in HARD_EXCLUDED_PLAYERS or (r["sport"] == "NFL" and r["player_key"] in scratched):
+            continue
+        if r["stat_key"] in EXCLUDED_CROSSBOOK_STATS:
+            continue
         k = (r["sport"], r["player_key"], r["stat_key"])
         prev = ud_index.get(k)
         if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
             ud_index[k] = r
 
     edges: List[Dict[str, Any]] = []
+    fresh_limit = require_fresh_minutes if require_fresh_minutes is not None else STALE_LINE_MAX_MINUTES
 
-    # 1. Sharp Pinnacle vs Soft Pick'em Board (+EV scale-aware probability & integer push mass)
+    # 1. Sharp Pinnacle vs Soft Pick'em Board (+EV Class B multiplicative devig + BK-524 scale-aware pricing)
     all_soft = list(pp_index.values()) + list(ud_index.values())
     for row in all_soft:
-        if require_fresh_minutes is not None:
-            fresh, age = is_snapshot_fresh(row.get("updated_at"), now, require_fresh_minutes)
-            if not fresh:
+        team_abbr = str(row.get("team") or "").strip().upper()
+        if not team_abbr:
+            continue
+        soft_start_ts = _parse_ts(row.get("start_time"))
+        if soft_start_ts is not None and soft_start_ts <= now_ts:
+            continue
+        if sharp_only and soft_start_ts is None:
+            continue
+
+        sharp = (
+            pinnacle_lookup.get((row["sport"], row["player_key"], row["stat_key"]))
+            or pinnacle_lookup.get((row["player_key"], row["stat_key"]))
+        )
+        if not sharp:
+            continue
+
+        sharp_start_ts = _parse_ts(sharp.get("start_time"))
+        if sharp_start_ts is not None:
+            if sharp_start_ts <= now_ts:
                 continue
-        else:
-            _, age = is_snapshot_fresh(row.get("updated_at"), now, 99999)
+            if soft_start_ts is not None and abs(soft_start_ts - sharp_start_ts) > 14 * 3600:
+                continue
 
-        sharp = pinnacle_lookup.get((row["player_key"], row["stat_key"]))
-        if sharp:
-            if abs(float(sharp["line"]) - float(row["line"])) < 1e-6:
-                over_ev = pickem_ev_pct(sharp["fair_over_prob"], BREAKEVEN_5_FLEX)
-                under_ev = pickem_ev_pct(sharp["fair_under_prob"], BREAKEVEN_5_FLEX)
-                direction = "OVER" if over_ev >= under_ev else "UNDER"
-            elif row["line"] < sharp["line"]:
-                direction = "OVER"
-            else:
-                direction = "UNDER"
+        soft_ts_iso = row.get("snapshot_fetched_at") or row.get("updated_at")
+        sharp_ts_iso = sharp.get("updated_at")
+        fresh_soft, age_soft = is_snapshot_fresh(soft_ts_iso, now, fresh_limit)
+        fresh_sharp, age_sharp = is_snapshot_fresh(sharp_ts_iso, now, fresh_limit)
+        if not (fresh_soft and fresh_sharp) or age_soft is None or age_sharp is None:
+            continue
+        age = round(max(age_soft, age_sharp), 1)
+        if age >= float(STALE_LINE_MAX_MINUTES):
+            continue
 
-            base_sharp_over = float(sharp["fair_over_prob"])
-            scale_est = v59_pk.compute_scale_aware_prop_prob_and_push(
-                row["stat_key"], float(row["line"]), float(sharp["line"]), direction, base_sharp_over
-            )
-            fair_prob = min(0.74, float(scale_est["p_win_given_action"]))
-            p_push_int = float(scale_est["p_push_integer"])
-            ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
-            exact_6flex = v59_pk.compute_exact_pickem_multinomial_slip_ev(
-                [( float(scale_est["p_win_unconditional"]), p_push_int, 0.01 )] * 6, "6_flex"
-            )
+        try:
+            soft_line = float(row["line"])
+            sharp_line = float(sharp["line"])
+        except (TypeError, ValueError):
+            continue
+        if not (math.isfinite(soft_line) and math.isfinite(sharp_line)):
+            continue
 
-            if ev_pct >= 2.5 or exact_6flex["slip_roi_pct"] >= 5.0:
-                edges.append(
-                    {
-                        "id": f"sharp_{row['sport']}_{row['book']}_{row['player_key']}_{row['stat_key']}",
-                        "edge_type": "SHARP_VS_SOFT",
-                        "sport": row["sport"],
-                        "book": row["book"],
-                        "player_name": row["player_name"],
-                        "team": row["team"],
-                        "stat_display": row["stat_display"],
-                        "stat_key": row["stat_key"],
-                        "direction": direction,
-                        "soft_line": row["line"],
-                        "sharp_line": sharp["line"],
-                        "fair_prob": round(fair_prob, 4),
-                        "p_push_integer": round(p_push_int, 4),
-                        "conviction_score": min(99, max(50, round(fair_prob * 100))),
-                        "breakeven_5flex": BREAKEVEN_5_FLEX,
-                        "ev_5flex_pct": round(ev_pct, 2),
-                        "ev_6flex_pct": round(pickem_ev_pct(fair_prob, BREAKEVEN_6_FLEX), 2),
-                        "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
-                        "kelly_units": quarter_kelly_stake(fair_prob),
-                        "snapshot_age_minutes": age,
-                    }
+        gap = abs(sharp_line - soft_line)
+        if gap < 1e-6:
+            direction = "OVER" if float(sharp["fair_over_prob"]) >= float(sharp["fair_under_prob"]) else "UNDER"
+            fair_prob = min(0.68, float(sharp["fair_over_prob"] if direction == "OVER" else sharp["fair_under_prob"]))
+            is_int = abs(soft_line - round(soft_line)) < 1e-6
+            if is_int:
+                scale_est = v59_pk.compute_scale_aware_prop_prob_and_push(
+                    row["stat_key"], soft_line, sharp_line, direction, float(sharp["fair_over_prob"])
                 )
-
-    # 2. Cross-Book Soft Line Discrepancies (PrizePicks vs Underdog direct spread)
-    excluded_crossbook = {"fantasy_score", "fantasy_points", "fp"}
-    for key, pp in pp_index.items():
-        if pp["stat_key"] in excluded_crossbook:
-            continue
-        ud = ud_index.get(key)
-        if not ud:
-            continue
-        ts_pp = _parse_ts(pp.get("start_time"))
-        ts_ud = _parse_ts(ud.get("start_time"))
-        if ts_pp is not None and ts_ud is not None and abs(ts_pp - ts_ud) > 14 * 3600:
-            continue
-        if require_fresh_minutes is not None:
-            fresh_pp, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, require_fresh_minutes)
-            fresh_ud, age_ud = is_snapshot_fresh(ud.get("updated_at"), now, require_fresh_minutes)
-            if not (fresh_pp and fresh_ud):
+                p_push_int = float(scale_est["p_push_integer"])
+                p_win_uncond = fair_prob * max(0.0, 1.0 - p_push_int)
+            else:
+                p_push_int = 0.0
+                p_win_uncond = fair_prob
+        else:
+            direction = "OVER" if soft_line < sharp_line else "UNDER"
+            sharp_dir_prob = float(sharp["fair_over_prob"] if direction == "OVER" else sharp["fair_under_prob"])
+            # Guard integer .0 push-downgrade traps adjacent to .5 Pinnacle lines juiced the opposite way
+            if abs(soft_line - round(soft_line)) < 1e-6 and gap <= 0.5 and sharp_dir_prob < 0.485:
                 continue
-        else:
-            _, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, 99999)
+            scale_est = v59_pk.compute_scale_aware_prop_prob_and_push(
+                row["stat_key"], soft_line, sharp_line, direction, float(sharp["fair_over_prob"])
+            )
+            fair_prob = min(0.68, max(sharp_dir_prob, float(scale_est["p_win_given_action"])))
+            p_push_int = float(scale_est["p_push_integer"])
+            p_win_uncond = float(scale_est["p_win_unconditional"])
 
-        diff = pp["line"] - ud["line"]
-        abs_diff = abs(diff)
-        if abs_diff < 0.5:
+        ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
+        if ev_pct < float(min_ev_5flex_pct):
             continue
 
-        # Whichever book is farther from the pair midpoint exposes the softer side
-        rel_gap = abs_diff / max(1.0, min(pp["line"], ud["line"]))
-        if abs_diff < 1.0 and rel_gap < 0.04:
-            continue
-
-        midpoint_line = 0.5 * (float(pp["line"]) + float(ud["line"]))
-        if pp["line"] < ud["line"]:
-            target_book, direction, soft_line, compare_book, compare_line = (
-                "PrizePicks",
-                "OVER",
-                pp["line"],
-                "Underdog",
-                ud["line"],
-            )
-        else:
-            target_book, direction, soft_line, compare_book, compare_line = (
-                "Underdog",
-                "OVER",
-                ud["line"],
-                "PrizePicks",
-                pp["line"],
-            )
-
-        scale_xbook = v59_pk.compute_scale_aware_prop_prob_and_push(
-            pp["stat_key"], float(soft_line), midpoint_line, direction, 0.50
-        )
-        est_fair_prob = min(0.68, max(0.525, float(scale_xbook["p_win_given_action"])))
-        p_push_int = float(scale_xbook["p_push_integer"])
-        ev_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_5_FLEX)
         exact_6flex = v59_pk.compute_exact_pickem_multinomial_slip_ev(
-            [(float(scale_xbook["p_win_unconditional"]), p_push_int, 0.01)] * 6, "6_flex"
+            [(p_win_uncond, p_push_int, 0.01)] * 6, "6_flex"
         )
-        ev6_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX)
-        if ev6_pct < 2.0 and exact_6flex["slip_roi_pct"] < 3.0:
-            continue
+        slug_player = row["player_key"].replace(" ", "_")
         edges.append(
             {
-                "id": f"xbook_{pp['sport']}_{pp['player_key']}_{pp['stat_key']}",
-                "edge_type": "CROSS_BOOK_LINE_GAP",
-                "sport": pp["sport"],
-                "book": target_book,
-                "compare_book": compare_book,
-                "player_name": pp["player_name"],
-                "team": pp["team"] or ud["team"],
-                "stat_display": pp["stat_display"],
-                "stat_key": pp["stat_key"],
+                "id": f"sharp_{row['sport']}_{row['book'].lower()}_{slug_player}_{row['stat_key']}",
+                "edge_type": "SHARP_VS_SOFT",
+                "sport": row["sport"],
+                "book": row["book"],
+                "compare_book": "Pinnacle",
+                "player_name": row["player_name"],
+                "team": team_abbr,
+                "stat_display": row["stat_display"],
+                "stat_key": row["stat_key"],
                 "direction": direction,
+                "line": soft_line,
                 "soft_line": soft_line,
-                "sharp_line": compare_line,
-                "line_gap": round(abs_diff, 2),
-                "line_gap_pct": round(rel_gap * 100.0, 1),
-                "fair_prob": round(est_fair_prob, 4),
+                "sharp_line": sharp_line,
+                "line_gap": round(gap, 2),
+                "pinnacle_over_odds": sharp.get("over_american"),
+                "pinnacle_under_odds": sharp.get("under_american"),
+                "pinnacle_matchup_id": sharp.get("matchup_id"),
+                "fair_prob": round(fair_prob, 4),
                 "p_push_integer": round(p_push_int, 4),
-                "conviction_score": min(92, max(55, round(est_fair_prob * 100))),
+                "conviction_score": min(78, max(56, round(fair_prob * 100))),
                 "breakeven_5flex": BREAKEVEN_5_FLEX,
                 "ev_5flex_pct": round(ev_pct, 2),
-                "ev_6flex_pct": round(pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX), 2),
+                "ev_6flex_pct": round(pickem_ev_pct(fair_prob, BREAKEVEN_6_FLEX), 2),
                 "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
-                "kelly_units": quarter_kelly_stake(est_fair_prob),
-                "snapshot_age_minutes": age_pp,
+                "kelly_units": quarter_kelly_stake(fair_prob),
+                "snapshot_age_minutes": age,
             }
         )
+
+    # 2. Cross-Book Soft Line Discrepancies (disabled in live sharp_only mode; retained for unit-test harness)
+    if not sharp_only:
+        for key, pp in pp_index.items():
+            if pp["stat_key"] in EXCLUDED_CROSSBOOK_STATS:
+                continue
+            ud = ud_index.get(key)
+            if not ud:
+                continue
+            ts_pp = _parse_ts(pp.get("start_time"))
+            ts_ud = _parse_ts(ud.get("start_time"))
+            if ts_pp is not None and ts_ud is not None and abs(ts_pp - ts_ud) > 14 * 3600:
+                continue
+            if require_fresh_minutes is not None:
+                fresh_pp, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, require_fresh_minutes)
+                fresh_ud, age_ud = is_snapshot_fresh(ud.get("updated_at"), now, require_fresh_minutes)
+                if not (fresh_pp and fresh_ud) or age_pp is None or age_ud is None:
+                    continue
+                age_x = round(max(age_pp, age_ud), 1)
+            else:
+                ok_pp, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, STALE_LINE_MAX_MINUTES)
+                if not ok_pp or age_pp is None:
+                    continue
+                age_x = age_pp
+
+            diff = pp["line"] - ud["line"]
+            abs_diff = abs(diff)
+            if abs_diff < 0.5:
+                continue
+
+            rel_gap = abs_diff / max(1.0, min(pp["line"], ud["line"]))
+            if abs_diff < 1.0 and rel_gap < 0.04:
+                continue
+
+            midpoint_line = 0.5 * (float(pp["line"]) + float(ud["line"]))
+            if pp["line"] < ud["line"]:
+                target_book, direction, soft_line, compare_book, compare_line = (
+                    "PrizePicks",
+                    "OVER",
+                    float(pp["line"]),
+                    "Underdog",
+                    float(ud["line"]),
+                )
+            else:
+                target_book, direction, soft_line, compare_book, compare_line = (
+                    "Underdog",
+                    "OVER",
+                    float(ud["line"]),
+                    "PrizePicks",
+                    float(pp["line"]),
+                )
+
+            scale_xbook = v59_pk.compute_scale_aware_prop_prob_and_push(
+                pp["stat_key"], soft_line, midpoint_line, direction, 0.50
+            )
+            est_fair_prob = min(0.68, max(0.525, float(scale_xbook["p_win_given_action"])))
+            p_push_int = float(scale_xbook["p_push_integer"])
+            ev_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_5_FLEX)
+            exact_6flex = v59_pk.compute_exact_pickem_multinomial_slip_ev(
+                [(float(scale_xbook["p_win_unconditional"]), p_push_int, 0.01)] * 6, "6_flex"
+            )
+            ev6_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX)
+            if ev6_pct < 2.0 and exact_6flex["slip_roi_pct"] < 3.0:
+                continue
+            edges.append(
+                {
+                    "id": f"xbook_{pp['sport']}_{pp['player_key'].replace(' ', '_')}_{pp['stat_key']}",
+                    "edge_type": "CROSS_BOOK_LINE_GAP",
+                    "sport": pp["sport"],
+                    "book": target_book,
+                    "compare_book": compare_book,
+                    "player_name": pp["player_name"],
+                    "team": pp["team"] or ud["team"],
+                    "stat_display": pp["stat_display"],
+                    "stat_key": pp["stat_key"],
+                    "direction": direction,
+                    "line": soft_line,
+                    "soft_line": soft_line,
+                    "sharp_line": compare_line,
+                    "line_gap": round(abs_diff, 2),
+                    "line_gap_pct": round(rel_gap * 100.0, 1),
+                    "fair_prob": round(est_fair_prob, 4),
+                    "p_push_integer": round(p_push_int, 4),
+                    "conviction_score": min(78, max(55, round(est_fair_prob * 100))),
+                    "breakeven_5flex": BREAKEVEN_5_FLEX,
+                    "ev_5flex_pct": round(ev_pct, 2),
+                    "ev_6flex_pct": round(pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX), 2),
+                    "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
+                    "kelly_units": quarter_kelly_stake(est_fair_prob),
+                    "snapshot_age_minutes": age_x,
+                }
+            )
 
     edges.sort(key=lambda e: (-float(e.get("ev_5flex_pct") or 0.0), e["sport"], e["player_name"]))
     correlated_slips = build_correlated_slips(edges)
@@ -616,34 +986,62 @@ def build_correlated_slips(edges: List[Dict[str, Any]], max_slips: int = 8) -> L
 
 
 def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_disk: bool = True) -> Dict[str, Any]:
+    now = datetime.now(timezone.utc)
+    league_list = [sp.upper() for sp in leagues if sp.upper() in LEAGUES]
+    allowed_set = set(league_list)
     pp_all: List[Dict[str, Any]] = []
     ud_all: List[Dict[str, Any]] = []
     feed_status: Dict[str, Any] = {}
 
-    for idx, sp in enumerate(leagues):
+    # Single multi-sport PrizePicks fetch avoids per-league HTTP 429 rate limiting
+    pp_multi_url = f"{PRIZEPICKS_BASE}?single_stat=true&per_page=1000"
+    pp_multi_json, pp_multi_ts = fetch_json_with_timestamp(pp_multi_url)
+    if isinstance(pp_multi_json, dict) and isinstance(pp_multi_json.get("data"), list):
+        pp_all = parse_multi_prizepicks_payload(pp_multi_json, allowed_set, fetched_at_iso=pp_multi_ts)
+
+    for sp in league_list:
         cfg = LEAGUES.get(sp)
         if not cfg:
             continue
-        if idx > 0:
-            time.sleep(2.2)
-        pp_url = f"{PRIZEPICKS_BASE}?league_id={cfg['prizepicks_id']}"
-        ud_url = f"{UNDERDOG_BASE}?product=fantasy&sport_id={cfg['underdog_id']}"
-        pp_json = fetch_json(pp_url)
-        ud_json = fetch_json(ud_url)
-        pp_rows = parse_prizepicks_payload(pp_json, sp) if pp_json else []
-        ud_rows = parse_underdog_payload(ud_json, sp) if ud_json else []
-        pp_all.extend(pp_rows)
-        ud_all.extend(ud_rows)
-        feed_status[sp] = {"prizepicks_rows": len(pp_rows), "underdog_rows": len(ud_rows)}
+        if not pp_multi_json:
+            pp_url = f"{PRIZEPICKS_BASE}?league_id={cfg['prizepicks_id']}"
+            pp_json, pp_ts = fetch_json_with_timestamp(pp_url)
+            sp_pp_rows = parse_prizepicks_payload(pp_json, sp, fetched_at_iso=pp_ts) if pp_json else []
+            pp_all.extend(sp_pp_rows)
+        else:
+            sp_pp_rows = [r for r in pp_all if r["sport"] == sp]
 
-    pinnacle = load_latest_pinnacle_consensus()
-    board = build_ev_opportunities(pp_all, ud_all, pinnacle_lookup=pinnacle)
+        ud_url = f"{UNDERDOG_BASE}?product=fantasy&sport_id={cfg['underdog_id']}"
+        ud_json, ud_ts = fetch_json_with_timestamp(ud_url)
+        ud_rows = parse_underdog_payload(ud_json, sp, fetched_at_iso=ud_ts) if ud_json else []
+        ud_all.extend(ud_rows)
+        feed_status[sp] = {"prizepicks_rows": len(sp_pp_rows), "underdog_rows": len(ud_rows)}
+
+    pinnacle_live, pinnacle_status = fetch_live_pinnacle_arcadia_consensus(leagues=league_list, now=now)
+    for sp, pstat in pinnacle_status.items():
+        feed_status.setdefault(sp, {})["pinnacle_props"] = pstat.get("props", 0)
+        feed_status[sp]["pinnacle_age_minutes"] = pstat.get("snapshot_age_minutes")
+
+    if not pinnacle_live:
+        pinnacle_live = load_latest_pinnacle_consensus()
+
+    excluded = load_stage0_excluded_players()
+    board = build_ev_opportunities(
+        pp_all,
+        ud_all,
+        pinnacle_lookup=pinnacle_live,
+        now=now,
+        require_fresh_minutes=STALE_LINE_MAX_MINUTES,
+        sharp_only=True,
+        min_ev_5flex_pct=MIN_EV_5FLEX_PCT,
+        excluded_players=excluded,
+    )
     _enrich_nfl_ev_rows_with_wave_j(board.get("edges") or [])
     board["feed_status"] = feed_status
 
     if write_disk:
         EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        EV_OUT_PATH.write_text(json.dumps(board, indent=2) + "\n", encoding="utf-8")
+        EV_OUT_PATH.write_text(json.dumps(board, indent=2) + "\n", encoding="ascii")
         try:
             from scripts.ops.gse_cloud_artifact_bus import (
                 is_cloud_bus_auto_enabled,

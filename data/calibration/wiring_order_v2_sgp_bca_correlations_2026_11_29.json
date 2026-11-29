@@ -1,0 +1,699 @@
+{
+  "seasons": [
+    2024,
+    2025,
+    2026
+  ],
+  "n_games": 707,
+  "n_team_games": 1414,
+  "min_games": 8,
+  "leg_names": [
+    "qb_pass_yards",
+    "qb_pass_tds",
+    "wr_rec_yards",
+    "wr_anytime_td"
+  ],
+  "matrix": [
+    [
+      1.0,
+      0.4919973647154497,
+      0.7048743395522139,
+      0.26018620861536224
+    ],
+    [
+      0.49199736471544975,
+      1.0,
+      0.36457503779964734,
+      0.4928494802682486
+    ],
+    [
+      0.7048743395522138,
+      0.36457503779964734,
+      1.0,
+      0.31866434557897055
+    ],
+    [
+      0.26018620861536224,
+      0.4928494802682486,
+      0.31866434557897055,
+      1.0
+    ]
+  ],
+  "pair_samples": {
+    "qb_pass_yards~qb_pass_tds": 1414,
+    "qb_pass_yards~wr_rec_yards": 1414,
+    "qb_pass_yards~wr_anytime_td": 1414,
+    "qb_pass_tds~qb_pass_yards": 1414,
+    "qb_pass_tds~wr_rec_yards": 1414,
+    "qb_pass_tds~wr_anytime_td": 1414,
+    "wr_rec_yards~qb_pass_yards": 1414,
+    "wr_rec_yards~qb_pass_tds": 1414,
+    "wr_rec_yards~wr_anytime_td": 1414,
+    "wr_anytime_td~qb_pass_yards": 1414,
+    "wr_anytime_td~qb_pass_tds": 1414,
+    "wr_anytime_td~wr_rec_yards": 1414
+  },
+  "notes": [
+    "primary QB = most passing yards in the team-game; leading receiver = most receiving yards. One observation per team-game, both teams included.",
+    "regular season only; preseason and postseason excluded so two usage regimes are not pooled into one correlation.",
+    "anytime TD is 0/1, so its coefficients are point-biserial: numerically Pearson, but they answer 'does the continuous leg separate the scorers'.",
+    "cross-side block: entry [i][j] = corr(own leg i, opposing leg j) over 1414 ordered team-game pairs. It is a cross-correlation block, not a correlation matrix: its diagonal is a real measurement (corr(own leg i, opposing leg i)), not 1, and PSD applies to the joint matrix assembled from both sides, not to this block alone.",
+    "joint 8x8 matrix across both teams is PSD (min eigenvalue 0.244365); usable as-is.",
+    "matrix is PSD (min eigenvalue 0.254668); usable as-is.",
+    "CASI Ch. 11 B=8000 BCa max-eigenvalue 95% band: [2.2453, 2.4121] (hat=2.3308, z0=-0.0141, a=0.0040, se_rel_err=0.0656)."
+  ],
+  "cross_matrix": [
+    [
+      0.14039651742226691,
+      0.16145722634904333,
+      0.14032725514707436,
+      0.13644043855056984
+    ],
+    [
+      0.16145722634904328,
+      0.07525852625659324,
+      0.12163305597427916,
+      0.06105575491333878
+    ],
+    [
+      0.14032725514707436,
+      0.1216330559742791,
+      0.126512393255753,
+      0.07981140079002079
+    ],
+    [
+      0.13644043855056975,
+      0.061055754913338665,
+      0.07981140079002079,
+      0.016332686920922487
+    ]
+  ],
+  "cross_samples": {
+    "own_qb_pass_yards~opp_qb_pass_yards": 1414,
+    "own_qb_pass_yards~opp_qb_pass_tds": 1414,
+    "own_qb_pass_yards~opp_wr_rec_yards": 1414,
+    "own_qb_pass_yards~opp_wr_anytime_td": 1414,
+    "own_qb_pass_tds~opp_qb_pass_yards": 1414,
+    "own_qb_pass_tds~opp_qb_pass_tds": 1414,
+    "own_qb_pass_tds~opp_wr_rec_yards": 1414,
+    "own_qb_pass_tds~opp_wr_anytime_td": 1414,
+    "own_wr_rec_yards~opp_qb_pass_yards": 1414,
+    "own_wr_rec_yards~opp_qb_pass_tds": 1414,
+    "own_wr_rec_yards~opp_wr_rec_yards": 1414,
+    "own_wr_rec_yards~opp_wr_anytime_td": 1414,
+    "own_wr_anytime_td~opp_qb_pass_yards": 1414,
+    "own_wr_anytime_td~opp_qb_pass_tds": 1414,
+    "own_wr_anytime_td~opp_wr_rec_yards": 1414,
+    "own_wr_anytime_td~opp_wr_anytime_td": 1414
+  },
+  "joint_matrix": [
+    [
+      1.0,
+      0.4919973647154497,
+      0.7048743395522139,
+      0.26018620861536224,
+      0.14039651742226691,
+      0.16145722634904333,
+      0.14032725514707436,
+      0.13644043855056984
+    ],
+    [
+      0.49199736471544975,
+      1.0,
+      0.36457503779964734,
+      0.4928494802682486,
+      0.16145722634904328,
+      0.07525852625659324,
+      0.12163305597427916,
+      0.06105575491333878
+    ],
+    [
+      0.7048743395522138,
+      0.36457503779964734,
+      1.0,
+      0.31866434557897055,
+      0.14032725514707436,
+      0.1216330559742791,
+      0.126512393255753,
+      0.07981140079002079
+    ],
+    [
+      0.26018620861536224,
+      0.4928494802682486,
+      0.31866434557897055,
+      1.0,
+      0.13644043855056975,
+      0.061055754913338665,
+      0.07981140079002079,
+      0.016332686920922487
+    ],
+    [
+      0.14039651742226691,
+      0.16145722634904328,
+      0.14032725514707436,
+      0.13644043855056975,
+      1.0,
+      0.4919973647154498,
+      0.7048743395522137,
+      0.26018620861536246
+    ],
+    [
+      0.16145722634904333,
+      0.07525852625659324,
+      0.12163305597427912,
+      0.06105575491333867,
+      0.49199736471544975,
+      1.0,
+      0.36457503779964723,
+      0.4928494802682485
+    ],
+    [
+      0.14032725514707436,
+      0.12163305597427918,
+      0.126512393255753,
+      0.07981140079002079,
+      0.7048743395522138,
+      0.36457503779964723,
+      1.0,
+      0.31866434557897055
+    ],
+    [
+      0.13644043855056984,
+      0.06105575491333878,
+      0.07981140079002079,
+      0.016332686920922487,
+      0.2601862086153624,
+      0.4928494802682485,
+      0.31866434557897055,
+      1.0
+    ]
+  ],
+  "joint_min_eigenvalue": 0.24436463508050496,
+  "bca_eigenvalue_band": {
+    "max_eigenvalue_hat": 2.330819,
+    "n_bootstrap": 8000,
+    "seed": 20261129,
+    "z0_bias_correction": -0.0141,
+    "a_jackknife_acceleration": 0.004009,
+    "ci95_low": 2.245267,
+    "ci95_high": 2.412089,
+    "ci90_low": 2.259757,
+    "ci90_high": 2.3982,
+    "percentile_95_low": 2.245821,
+    "percentile_95_high": 2.412437,
+    "bootstrap_se": 0.042265,
+    "ij_se": 0.042316,
+    "se_jab": 0.002774,
+    "se_relative_error": 0.065645,
+    "se_unstable_above_30pct": false,
+    "top3_influence_dominates_se": false,
+    "top3_influence_variance_share": 0.078394,
+    "influence_top3_games": [
+      {
+        "row_id": "2024_15_BUF_DET:DET",
+        "empirical_influence": 10.751121,
+        "se_variance_share": 0.032308
+      },
+      {
+        "row_id": "2024_13_CLE_DEN:CLE",
+        "empirical_influence": 9.783856,
+        "se_variance_share": 0.026756
+      },
+      {
+        "row_id": "2024_05_BAL_CIN:CIN",
+        "empirical_influence": 8.315701,
+        "se_variance_share": 0.019329
+      }
+    ],
+    "joint_8x8_max_eigenvalue_bca": {
+      "max_eigenvalue_hat": 2.786602,
+      "z0_bias_correction": -0.023502,
+      "a_jackknife_acceleration": 0.007224,
+      "ci95_low": 2.639232,
+      "ci95_high": 2.931584,
+      "ci90_low": 2.664195,
+      "ci90_high": 2.906805,
+      "bootstrap_se": 0.073285
+    }
+  },
+  "posterior_correlation_intervals": {
+    "qb_pass_yards~qb_pass_tds": {
+      "r_hat": 0.491997,
+      "n": 1414,
+      "jeffreys_posterior_low_95": 0.451584,
+      "jeffreys_posterior_high_95": 0.530646,
+      "jeffreys_posterior_median": 0.492129,
+      "bca_low_95": 0.451685,
+      "bca_high_95": 0.530476,
+      "z0_bias_correction": 0.013787,
+      "a_jackknife_acceleration": 0.000265
+    },
+    "qb_pass_yards~wr_rec_yards": {
+      "r_hat": 0.704874,
+      "n": 1414,
+      "jeffreys_posterior_low_95": 0.677779,
+      "jeffreys_posterior_high_95": 0.730291,
+      "jeffreys_posterior_median": 0.705,
+      "bca_low_95": 0.676871,
+      "bca_high_95": 0.731882,
+      "z0_bias_correction": -0.008147,
+      "a_jackknife_acceleration": 0.002782
+    },
+    "qb_pass_yards~wr_anytime_td": {
+      "r_hat": 0.260186,
+      "n": 1414,
+      "jeffreys_posterior_low_95": 0.211005,
+      "jeffreys_posterior_high_95": 0.30822,
+      "jeffreys_posterior_median": 0.260272,
+      "bca_low_95": 0.211272,
+      "bca_high_95": 0.306411,
+      "z0_bias_correction": -0.007207,
+      "a_jackknife_acceleration": -0.002931
+    },
+    "qb_pass_tds~wr_rec_yards": {
+      "r_hat": 0.364575,
+      "n": 1414,
+      "jeffreys_posterior_low_95": 0.318614,
+      "jeffreys_posterior_high_95": 0.409041,
+      "jeffreys_posterior_median": 0.364687,
+      "bca_low_95": 0.316597,
+      "bca_high_95": 0.411049,
+      "z0_bias_correction": -0.00564,
+      "a_jackknife_acceleration": 0.002465
+    },
+    "qb_pass_tds~wr_anytime_td": {
+      "r_hat": 0.492849,
+      "n": 1414,
+      "jeffreys_posterior_low_95": 0.45248,
+      "jeffreys_posterior_high_95": 0.531454,
+      "jeffreys_posterior_median": 0.492982,
+      "bca_low_95": 0.452338,
+      "bca_high_95": 0.529894,
+      "z0_bias_correction": -0.042626,
+      "a_jackknife_acceleration": -0.00774
+    },
+    "wr_rec_yards~wr_anytime_td": {
+      "r_hat": 0.318664,
+      "n": 1414,
+      "jeffreys_posterior_low_95": 0.271141,
+      "jeffreys_posterior_high_95": 0.364833,
+      "jeffreys_posterior_median": 0.318766,
+      "bca_low_95": 0.270983,
+      "bca_high_95": 0.364425,
+      "z0_bias_correction": -0.00376,
+      "a_jackknife_acceleration": -0.005225
+    }
+  },
+  "casi_ch3_anchor_check": {
+    "r_hat": 0.498,
+    "n": 22,
+    "jeffreys_ci95": [
+      0.094,
+      0.751
+    ],
+    "expected_casi_ch3_1_ci95": [
+      0.093,
+      0.75
+    ],
+    "anchor_verified": true
+  },
+  "nelsen_tau_inversion_and_tail_dependence": {
+    "gaussian_tail_independence_warning": true,
+    "lambda_U_gaussian": 0.0,
+    "lambda_L_gaussian": 0.0,
+    "all_daniels_universal_band_pass": true,
+    "same_side_pairs": {
+      "qb_pass_yards~qb_pass_tds": {
+        "pair_name": "qb_pass_yards~qb_pass_tds",
+        "n": 1414,
+        "kendall_tau": 0.368782,
+        "spearman_rho": 0.479953,
+        "daniels_3tau_minus_2rho_abs": 0.146439,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          0.053173,
+          0.800782
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "continuous_marginals",
+        "theta_gumbel": 1.584238,
+        "lambda_U_gumbel": 0.451128,
+        "theta_clayton": 1.168476,
+        "lambda_L_clayton": 0.552553,
+        "theta_frank": 3.745763,
+        "lambda_U_emp": 0.190948,
+        "lambda_L_emp": 0.0,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.111885,
+          "b": 1.16927,
+          "lambda_U_clamped_input": 0.190948,
+          "lambda_L_clamped_input": 0.005,
+          "lambda_U_recovered": 0.190948,
+          "lambda_L_recovered": 0.005
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "qb_pass_yards~wr_rec_yards": {
+        "pair_name": "qb_pass_yards~wr_rec_yards",
+        "n": 1414,
+        "kendall_tau": 0.517112,
+        "spearman_rho": 0.700727,
+        "daniels_3tau_minus_2rho_abs": 0.149882,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          0.275668,
+          0.88341
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "continuous_marginals",
+        "theta_gumbel": 2.070874,
+        "lambda_U_gumbel": 0.602462,
+        "theta_clayton": 2.141748,
+        "lambda_L_clayton": 0.723513,
+        "theta_frank": 6.056267,
+        "lambda_U_emp": 0.516266,
+        "lambda_L_emp": 0.53041,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.622235,
+          "b": 1.756751,
+          "lambda_U_clamped_input": 0.516266,
+          "lambda_L_clamped_input": 0.53041,
+          "lambda_U_recovered": 0.516266,
+          "lambda_L_recovered": 0.53041
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "qb_pass_yards~wr_anytime_td": {
+        "pair_name": "qb_pass_yards~wr_anytime_td",
+        "n": 1414,
+        "kendall_tau": 0.209957,
+        "spearman_rho": 0.256566,
+        "daniels_3tau_minus_2rho_abs": 0.116739,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.185065,
+          0.687916
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "binary_or_discrete_ties_present",
+        "theta_gumbel": 1.265754,
+        "lambda_U_gumbel": 0.270874,
+        "theta_clayton": 0.531508,
+        "lambda_L_clayton": 0.271413,
+        "theta_frank": 1.960367,
+        "lambda_U_emp": 0.0,
+        "lambda_L_emp": 0.0,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.130352,
+          "b": 1.003624,
+          "lambda_U_clamped_input": 0.005,
+          "lambda_L_clamped_input": 0.005,
+          "lambda_U_recovered": 0.005,
+          "lambda_L_recovered": 0.005
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "qb_pass_tds~wr_rec_yards": {
+        "pair_name": "qb_pass_tds~wr_rec_yards",
+        "n": 1414,
+        "kendall_tau": 0.267126,
+        "spearman_rho": 0.351464,
+        "daniels_3tau_minus_2rho_abs": 0.098451,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.099311,
+          0.731448
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "continuous_marginals",
+        "theta_gumbel": 1.364492,
+        "lambda_U_gumbel": 0.338054,
+        "theta_clayton": 0.728983,
+        "lambda_L_clayton": 0.386416,
+        "theta_frank": 2.55438,
+        "lambda_U_emp": 0.155587,
+        "lambda_L_emp": 0.0,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.115539,
+          "b": 1.132295,
+          "lambda_U_clamped_input": 0.155587,
+          "lambda_L_clamped_input": 0.005,
+          "lambda_U_recovered": 0.155587,
+          "lambda_L_recovered": 0.005
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "qb_pass_tds~wr_anytime_td": {
+        "pair_name": "qb_pass_tds~wr_anytime_td",
+        "n": 1414,
+        "kendall_tau": 0.464474,
+        "spearman_rho": 0.511175,
+        "daniels_3tau_minus_2rho_abs": 0.371072,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          0.196711,
+          0.856606
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "binary_or_discrete_ties_present",
+        "theta_gumbel": 1.867322,
+        "lambda_U_gumbel": 0.550529,
+        "theta_clayton": 1.734645,
+        "lambda_L_clayton": 0.670595,
+        "theta_frank": 5.125258,
+        "lambda_U_emp": 0.0,
+        "lambda_L_emp": 0.0,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.130352,
+          "b": 1.003624,
+          "lambda_U_clamped_input": 0.005,
+          "lambda_L_clamped_input": 0.005,
+          "lambda_U_recovered": 0.005,
+          "lambda_L_recovered": 0.005
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "wr_rec_yards~wr_anytime_td": {
+        "pair_name": "wr_rec_yards~wr_anytime_td",
+        "n": 1414,
+        "kendall_tau": 0.265314,
+        "spearman_rho": 0.323356,
+        "daniels_3tau_minus_2rho_abs": 0.14923,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.102029,
+          0.730118
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "binary_or_discrete_ties_present",
+        "theta_gumbel": 1.361126,
+        "lambda_U_gumbel": 0.335965,
+        "theta_clayton": 0.722252,
+        "lambda_L_clayton": 0.383007,
+        "theta_frank": 2.534873,
+        "lambda_U_emp": 0.0,
+        "lambda_L_emp": 0.0,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.130352,
+          "b": 1.003624,
+          "lambda_U_clamped_input": 0.005,
+          "lambda_L_clamped_input": 0.005,
+          "lambda_U_recovered": 0.005,
+          "lambda_L_recovered": 0.005
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      }
+    },
+    "cross_side_pairs": {
+      "own_qb_pass_yards~opp_qb_pass_yards": {
+        "pair_name": "own_qb_pass_yards~opp_qb_pass_yards",
+        "n": 1414,
+        "kendall_tau": 0.078114,
+        "spearman_rho": 0.116633,
+        "daniels_3tau_minus_2rho_abs": 0.001076,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.382829,
+          0.575063
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "continuous_marginals",
+        "theta_gumbel": 1.084733,
+        "lambda_U_gumbel": 0.10541,
+        "theta_clayton": 0.169466,
+        "lambda_L_clayton": 0.016736,
+        "theta_frank": 0.706523,
+        "lambda_U_emp": 0.19802,
+        "lambda_L_emp": 0.169731,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.33204,
+          "b": 1.177048,
+          "lambda_U_clamped_input": 0.19802,
+          "lambda_L_clamped_input": 0.169731,
+          "lambda_U_recovered": 0.19802,
+          "lambda_L_recovered": 0.169731
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "own_qb_pass_yards~opp_wr_rec_yards": {
+        "pair_name": "own_qb_pass_yards~opp_wr_rec_yards",
+        "n": 1414,
+        "kendall_tau": 0.081324,
+        "spearman_rho": 0.120755,
+        "daniels_3tau_minus_2rho_abs": 0.002462,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.378014,
+          0.578017
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "continuous_marginals",
+        "theta_gumbel": 1.088523,
+        "lambda_U_gumbel": 0.10962,
+        "theta_clayton": 0.177046,
+        "lambda_L_clayton": 0.019939,
+        "theta_frank": 0.735863,
+        "lambda_U_emp": 0.190948,
+        "lambda_L_emp": 0.148515,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.310845,
+          "b": 1.16927,
+          "lambda_U_clamped_input": 0.190948,
+          "lambda_L_clamped_input": 0.148515,
+          "lambda_U_recovered": 0.190948,
+          "lambda_L_recovered": 0.148515
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "own_qb_pass_tds~opp_wr_anytime_td": {
+        "pair_name": "own_qb_pass_tds~opp_wr_anytime_td",
+        "n": 1414,
+        "kendall_tau": 0.057046,
+        "spearman_rho": 0.062782,
+        "daniels_3tau_minus_2rho_abs": 0.045575,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.414431,
+          0.555419
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "binary_or_discrete_ties_present",
+        "theta_gumbel": 1.060497,
+        "lambda_U_gumbel": 0.07754,
+        "theta_clayton": 0.120994,
+        "lambda_L_clayton": 0.003251,
+        "theta_frank": 0.514773,
+        "lambda_U_emp": 0.0,
+        "lambda_L_emp": 0.0,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.130352,
+          "b": 1.003624,
+          "lambda_U_clamped_input": 0.005,
+          "lambda_L_clamped_input": 0.005,
+          "lambda_U_recovered": 0.005,
+          "lambda_L_recovered": 0.005
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      },
+      "own_wr_rec_yards~opp_wr_rec_yards": {
+        "pair_name": "own_wr_rec_yards~opp_wr_rec_yards",
+        "n": 1414,
+        "kendall_tau": 0.081304,
+        "spearman_rho": 0.120136,
+        "daniels_3tau_minus_2rho_abs": 0.003641,
+        "daniels_universal_band_pass": true,
+        "nelsen_thm_5_1_10_sharp_bounds": [
+          -0.378043,
+          0.577999
+        ],
+        "nelsen_thm_5_1_10_continuous_pass": true,
+        "discrete_tie_adjustment_note": "continuous_marginals",
+        "theta_gumbel": 1.0885,
+        "lambda_U_gumbel": 0.109595,
+        "theta_clayton": 0.177,
+        "lambda_L_clayton": 0.019919,
+        "theta_frank": 0.735685,
+        "lambda_U_emp": 0.127298,
+        "lambda_L_emp": 0.155587,
+        "nelsen_example_5_23_two_param": {
+          "a": 0.337202,
+          "b": 1.104825,
+          "lambda_U_clamped_input": 0.127298,
+          "lambda_L_clamped_input": 0.155587,
+          "lambda_U_recovered": 0.127298,
+          "lambda_L_recovered": 0.155587
+        },
+        "gaussian_tail_independence_warning": true,
+        "lambda_U_gaussian": 0.0,
+        "lambda_L_gaussian": 0.0
+      }
+    }
+  },
+  "nelsen_multileg_compatibility_gate": {
+    "same_side_4leg_sgp_gate": {
+      "n_legs": 4,
+      "compatible": true,
+      "no_multivariate_W_for_n_gt_2": false,
+      "rejection_reason": null,
+      "all_pairwise_tau_positive": true,
+      "pairwise_tau_spread": 0.307155,
+      "completely_monotonic_inverse_generator_verified": true,
+      "single_generator_archimedean_eligible": false,
+      "selected_construction": "PSD_Projected_Nested_or_Elliptical_Student_t_Copula",
+      "psd_projection_audit": {
+        "min_eigenvalue_before": 0.254668,
+        "min_eigenvalue_after_psd": 0.254668,
+        "psd_projection_applied": false,
+        "psd_matrix_dim": 4
+      },
+      "tail_assumption_disclosure": "Heterogeneous cross-position / mixed-sign dependence violates exchangeable single-generator Archimedean Corollary 4.6.3; routed to PSD-projected elliptical Student-t (nu=4) / nested construction with explicit symmetric tail-dependence disclosure (Gaussian lambda_U=lambda_L=0 avoided)."
+    },
+    "heterogeneous_cross_team_8leg_sgp_gate": {
+      "n_legs": 8,
+      "compatible": true,
+      "no_multivariate_W_for_n_gt_2": false,
+      "rejection_reason": null,
+      "all_pairwise_tau_positive": true,
+      "pairwise_tau_spread": 0.460066,
+      "completely_monotonic_inverse_generator_verified": true,
+      "single_generator_archimedean_eligible": false,
+      "selected_construction": "PSD_Projected_Nested_or_Elliptical_Student_t_Copula",
+      "psd_projection_audit": {
+        "min_eigenvalue_before": 0.244365,
+        "min_eigenvalue_after_psd": 0.244365,
+        "psd_projection_applied": false,
+        "psd_matrix_dim": 8
+      },
+      "tail_assumption_disclosure": "Heterogeneous cross-position / mixed-sign dependence violates exchangeable single-generator Archimedean Corollary 4.6.3; routed to PSD-projected elliptical Student-t (nu=4) / nested construction with explicit symmetric tail-dependence disclosure (Gaussian lambda_U=lambda_L=0 avoided)."
+    },
+    "countermonotonic_3leg_w_rejection_fixture": {
+      "n_legs": 3,
+      "compatible": false,
+      "no_multivariate_W_for_n_gt_2": true,
+      "rejection_reason": "no_multivariate_W_for_n_gt_2",
+      "single_generator_archimedean_eligible": false,
+      "completely_monotonic_inverse_generator_verified": false,
+      "selected_construction": "REJECTED_IMPOSSIBLE_COUNTERMONOTONIC_JOINT",
+      "tail_assumption_disclosure": "Nelsen Theorem 2.10.13: Frechet-Hoeffding lower bound W is never a copula for n >= 3; all-negative pairwise SGP joint rejected."
+    }
+  },
+  "refit_cadence": "weekly_post_mnf_settlement"
+}

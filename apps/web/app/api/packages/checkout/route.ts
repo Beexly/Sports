@@ -29,6 +29,7 @@ import {
   getPackageBySlug,
   buildStripePackageCheckoutPayload,
 } from "@/lib/packages/catalog";
+import { resolveStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import {
   SEASON_MEMBERSHIP_SLUG,
   MEMBERSHIP_PLANS,
@@ -388,8 +389,9 @@ export async function POST(req: Request) {
       }
     }
 
+    const resolvedPkg = resolveStorefrontPackCopy(pkg);
     const payload = buildStripePackageCheckoutPayload(
-      pkg,
+      resolvedPkg,
       Boolean(creditBack),
       typeof email === "string" ? email : undefined,
       origin,

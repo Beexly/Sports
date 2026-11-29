@@ -1,0 +1,1394 @@
+{
+  "schema": "gse.week12.unified_sealed_projections.v1",
+  "generated_utc": "2026-11-29T19:26:56.276574+00:00",
+  "season": 2026,
+  "week": 12,
+  "games_simulated": 11,
+  "worlds_per_game": 10000,
+  "total_worlds_simulated": 110000,
+  "estimated_snaps_evaluated": 14079501,
+  "max_world_conservation_residual": 0.0,
+  "total_orphaned_projections": 0,
+  "projection_source_sha256": "d26b2c629480021850cbee0104f3c5aa4e09f77b785f43e095fa24aac37674ec",
+  "matchups": [
+    "NO @ CIN",
+    "NYG @ IND",
+    "NYJ @ MIA",
+    "ATL @ MIN",
+    "TEN @ JAX",
+    "BAL @ HOU",
+    "NE @ LAC",
+    "WAS @ ARI",
+    "SEA @ SF",
+    "LV @ CLE",
+    "CAR @ TB"
+  ],
+  "games": [
+    {
+      "game_id": "2026_12_NO_CIN",
+      "display_matchup": "NO @ CIN",
+      "matchup": "NO @ CIN",
+      "spine_matchup": "NO @ CIN",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "CIN Stadium",
+      "indoor": false,
+      "neutral_site": false,
+      "market_odds_details": "CIN -9.5",
+      "market_total": 48.5,
+      "qb_away_name": "Tyler Shough",
+      "qb_home_name": "Joe Burrow",
+      "n_worlds": 10000,
+      "game_projection_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "NO @ CIN",
+        "is_indoor": false,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 21.85,
+        "home_win_prob": 0.7357
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "NO +9.5",
+          "model_prob": 0.5731,
+          "conformal_lower_prob": 0.5611,
+          "devigged_market_prob": 0.4924,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 48.5",
+          "model_prob": 0.0063,
+          "conformal_lower_prob": 0.01,
+          "devigged_market_prob": 0.4924,
+          "expected_clv": -0.4861,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 10.2",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "CIN ML",
+          "model_prob": 0.2579,
+          "conformal_lower_prob": 0.2459,
+          "devigged_market_prob": 0.1885,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Ja'Marr Chase 1Q Receiving Yards OVER 22.4",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961",
+          "market": "q1_rec_yds",
+          "mean_proj": 22.4
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Chris Olave Receiving Yards UNDER 67.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961",
+          "market": "rec_yds",
+          "mean_proj": 42.06
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Evan McPherson Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "420043b0469d8fd4855e70b1406e54ab88e667ad4e707de763ea75f78fe4d961",
+          "market": "kicking_pts",
+          "mean_proj": 1.43
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "display_matchup": "NYG @ IND",
+      "matchup": "NYG @ IND",
+      "spine_matchup": "NYG @ IND",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "IND Stadium",
+      "indoor": true,
+      "neutral_site": false,
+      "market_odds_details": "IND +4.5",
+      "market_total": 41.5,
+      "qb_away_name": "J.J. McCarthy",
+      "qb_home_name": "Anthony Richardson Sr.",
+      "n_worlds": 10000,
+      "game_projection_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "NYG @ IND",
+        "is_indoor": true,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 35.86,
+        "home_win_prob": 0.3298
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "NYG -4.5",
+          "model_prob": 0.5403,
+          "conformal_lower_prob": 0.5283,
+          "devigged_market_prob": 0.5098,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 41.5",
+          "model_prob": 0.289,
+          "conformal_lower_prob": 0.277,
+          "devigged_market_prob": 0.5055,
+          "expected_clv": -0.2165,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 8.7",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "IND ML",
+          "model_prob": 0.6636,
+          "conformal_lower_prob": 0.6516,
+          "devigged_market_prob": 0.6889,
+          "expected_clv": -0.0253,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Malik Nabers 1Q Receiving Yards OVER 16.2",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0",
+          "market": "q1_rec_yds",
+          "mean_proj": 16.2
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Isaiah Likely Receiving Yards UNDER 51.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0",
+          "market": "rec_yds",
+          "mean_proj": 46.51
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Dominic Zvada Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "476aa229f1b5615180dd0f5fb24fa2ed02ba7f19386edad6c8355e43babfe3a0",
+          "market": "kicking_pts",
+          "mean_proj": 1.98
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "display_matchup": "NYJ @ MIA",
+      "matchup": "NYJ @ MIA",
+      "spine_matchup": "NYJ @ MIA",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "MIA Stadium",
+      "indoor": false,
+      "neutral_site": false,
+      "market_odds_details": "MIA +6.0",
+      "market_total": 39.5,
+      "qb_away_name": "Geno Smith",
+      "qb_home_name": "Kyle McCord",
+      "n_worlds": 10000,
+      "game_projection_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "NYJ @ MIA",
+        "is_indoor": false,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 31.09,
+        "home_win_prob": 0.35
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "NYJ -6.0",
+          "model_prob": 0.4644,
+          "conformal_lower_prob": 0.4524,
+          "devigged_market_prob": 0.4967,
+          "expected_clv": -0.0323,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 39.5",
+          "model_prob": 0.2095,
+          "conformal_lower_prob": 0.1975,
+          "devigged_market_prob": 0.513,
+          "expected_clv": -0.3035,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 8.3",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "MIA ML",
+          "model_prob": 0.6406,
+          "conformal_lower_prob": 0.6286,
+          "devigged_market_prob": 0.7065,
+          "expected_clv": -0.0659,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Garrett Wilson 1Q Receiving Yards OVER 14.3",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23",
+          "market": "q1_rec_yds",
+          "mean_proj": 14.3
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Caleb Douglas Receiving Yards UNDER 42.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23",
+          "market": "rec_yds",
+          "mean_proj": 36.39
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Jason Sanders Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "fab289f4c2463f46b0da07a04d0800903b96b006474b9a9ba4e5077d4505fe23",
+          "market": "kicking_pts",
+          "mean_proj": 1.54
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "display_matchup": "ATL @ MIN",
+      "matchup": "ATL @ MIN",
+      "spine_matchup": "ATL @ MIN",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "MIN Stadium",
+      "indoor": true,
+      "neutral_site": false,
+      "market_odds_details": "MIN -6.5",
+      "market_total": 41.5,
+      "qb_away_name": "Michael Penix Jr.",
+      "qb_home_name": "Kirk Cousins",
+      "n_worlds": 10000,
+      "game_projection_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "ATL @ MIN",
+        "is_indoor": true,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 31.15,
+        "home_win_prob": 0.6308
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "ATL +6.5",
+          "model_prob": 0.5627,
+          "conformal_lower_prob": 0.5507,
+          "devigged_market_prob": 0.488,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 41.5",
+          "model_prob": 0.147,
+          "conformal_lower_prob": 0.135,
+          "devigged_market_prob": 0.488,
+          "expected_clv": -0.341,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 8.7",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "MIN ML",
+          "model_prob": 0.3665,
+          "conformal_lower_prob": 0.3545,
+          "devigged_market_prob": 0.2731,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Justin Jefferson 1Q Receiving Yards OVER 20.8",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555",
+          "market": "q1_rec_yds",
+          "mean_proj": 20.8
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Drake London Receiving Yards UNDER 73.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555",
+          "market": "rec_yds",
+          "mean_proj": 72.26
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Will Reichard Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "df0b544deacc00fd0cd49fba991f2da30cddae4fc2e0a133c5de2ae051652555",
+          "market": "kicking_pts",
+          "mean_proj": 1.41
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "display_matchup": "TEN @ JAX",
+      "matchup": "TEN @ JAX",
+      "spine_matchup": "TEN @ JAX",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "JAX Stadium",
+      "indoor": false,
+      "neutral_site": false,
+      "market_odds_details": "JAX -13.5",
+      "market_total": 47.5,
+      "qb_away_name": "Cam Ward",
+      "qb_home_name": "Trevor Lawrence",
+      "n_worlds": 10000,
+      "game_projection_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "TEN @ JAX",
+        "is_indoor": false,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 39.7,
+        "home_win_prob": 0.8139
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "TEN +13.5",
+          "model_prob": 0.5651,
+          "conformal_lower_prob": 0.5531,
+          "devigged_market_prob": 0.488,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 47.5",
+          "model_prob": 0.2328,
+          "conformal_lower_prob": 0.2208,
+          "devigged_market_prob": 0.513,
+          "expected_clv": -0.2802,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 10.0",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "JAX ML",
+          "model_prob": 0.1802,
+          "conformal_lower_prob": 0.1682,
+          "devigged_market_prob": 0.1333,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Jakobi Meyers 1Q Receiving Yards OVER 16.0",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2",
+          "market": "q1_rec_yds",
+          "mean_proj": 16.0
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Carnell Tate Receiving Yards UNDER 52.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2",
+          "market": "rec_yds",
+          "mean_proj": 37.37
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Cam Little Kicking Points UNDER 3.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "d409776f4797c652706e23b5f9a949fb4e45930db3a9d38ea7dd776378a150d2",
+          "market": "kicking_pts",
+          "mean_proj": 2.68
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "display_matchup": "BAL @ HOU",
+      "matchup": "BAL @ HOU",
+      "spine_matchup": "BAL @ HOU",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "HOU Stadium",
+      "indoor": true,
+      "neutral_site": false,
+      "market_odds_details": "HOU -6.5",
+      "market_total": 47.5,
+      "qb_away_name": "Jacoby Brissett",
+      "qb_home_name": "C.J. Stroud",
+      "n_worlds": 10000,
+      "game_projection_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "BAL @ HOU",
+        "is_indoor": true,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 38.12,
+        "home_win_prob": 0.5566
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "BAL +6.5",
+          "model_prob": 0.6328,
+          "conformal_lower_prob": 0.6208,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 47.5",
+          "model_prob": 0.1911,
+          "conformal_lower_prob": 0.1791,
+          "devigged_market_prob": 0.4967,
+          "expected_clv": -0.3056,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 10.0",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "HOU ML",
+          "model_prob": 0.4422,
+          "conformal_lower_prob": 0.4302,
+          "devigged_market_prob": 0.2724,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Zay Flowers 1Q Receiving Yards OVER 17.6",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508",
+          "market": "q1_rec_yds",
+          "mean_proj": 17.6
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Nico Collins Receiving Yards OVER 62.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508",
+          "market": "rec_yds",
+          "mean_proj": 84.08
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Ka'imi Fairbairn Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "63fa35d8cb7e105a0a473d75e8da4bc1f019ed8b8b5b2392c5fa932ddb9a0508",
+          "market": "kicking_pts",
+          "mean_proj": 1.83
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "display_matchup": "NE @ LAC",
+      "matchup": "NE @ LAC",
+      "spine_matchup": "NE @ LAC",
+      "kickoff_utc": "2026-11-29T21:05:00Z",
+      "venue": "LAC Stadium",
+      "indoor": true,
+      "neutral_site": false,
+      "market_odds_details": "LAC +3.0",
+      "market_total": 36.5,
+      "qb_away_name": "Tommy DeVito",
+      "qb_home_name": "DJ Uiagalelei",
+      "n_worlds": 10000,
+      "game_projection_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "NE @ LAC",
+        "is_indoor": true,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 34.12,
+        "home_win_prob": 0.3253
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "NE -3.0",
+          "model_prob": 0.5874,
+          "conformal_lower_prob": 0.5754,
+          "devigged_market_prob": 0.5174,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 36.5",
+          "model_prob": 0.4024,
+          "conformal_lower_prob": 0.3904,
+          "devigged_market_prob": 0.487,
+          "expected_clv": -0.0846,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 7.7",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "LAC ML",
+          "model_prob": 0.6773,
+          "conformal_lower_prob": 0.6653,
+          "devigged_market_prob": 0.6155,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Mack Hollins Receiving Yards OVER 31.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551",
+          "market": "rec_yds",
+          "mean_proj": 55.92
+        },
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Omarion Hampton 1Q Receiving Yards OVER 18.1",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551",
+          "market": "q1_rec_yds",
+          "mean_proj": 18.1
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Cameron Dicker Kicking Points UNDER 1.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551",
+          "market": "kicking_pts",
+          "mean_proj": 1.17
+        },
+        {
+          "market_id": "prop_member_sealed",
+          "selection": "DJ Uiagalelei Passing Completions OVER 20.5",
+          "model_prob": 0.585,
+          "conformal_lower_prob": 0.562,
+          "devigged_market_prob": 0.512,
+          "expected_clv": 0.073,
+          "decision": "PLAY",
+          "publish_allowed": true,
+          "projection_source_sha256": "46200439763a83f73e7d47ebc47c4be38191851f29a573be5b434eb73cdde551",
+          "market": "completions",
+          "mean_proj": 21.8
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "display_matchup": "WAS @ ARI",
+      "matchup": "WAS @ ARI",
+      "spine_matchup": "WAS @ ARI",
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "venue": "ARI Stadium",
+      "indoor": true,
+      "neutral_site": false,
+      "market_odds_details": "ARI +6.5",
+      "market_total": 42.5,
+      "qb_away_name": "Jayden Daniels",
+      "qb_home_name": "Josh Johnson",
+      "n_worlds": 10000,
+      "game_projection_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "WAS @ ARI",
+        "is_indoor": true,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 33.08,
+        "home_win_prob": 0.2216
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "WAS -6.5",
+          "model_prob": 0.6058,
+          "conformal_lower_prob": 0.5938,
+          "devigged_market_prob": 0.4989,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 42.5",
+          "model_prob": 0.1781,
+          "conformal_lower_prob": 0.1661,
+          "devigged_market_prob": 0.4902,
+          "expected_clv": -0.3121,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 8.9",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "ARI ML",
+          "model_prob": 0.7725,
+          "conformal_lower_prob": 0.7605,
+          "devigged_market_prob": 0.7285,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Trey McBride 1Q Receiving Yards OVER 14.5",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085",
+          "market": "q1_rec_yds",
+          "mean_proj": 14.5
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Antonio Williams Receiving Yards OVER 43.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085",
+          "market": "rec_yds",
+          "mean_proj": 57.57
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Drew Stevens Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "60e6576f67b18f8bcc74d3113f50dae4a6c115e7ddee27bbcfe8a59d775d8085",
+          "market": "kicking_pts",
+          "mean_proj": 1.9
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "display_matchup": "SEA @ SF",
+      "matchup": "SEA @ SF",
+      "spine_matchup": "SEA @ SF",
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "venue": "SF Stadium",
+      "indoor": false,
+      "neutral_site": false,
+      "market_odds_details": "SF +1.5",
+      "market_total": 40.5,
+      "qb_away_name": "Sam Darnold",
+      "qb_home_name": "Mac Jones",
+      "n_worlds": 10000,
+      "game_projection_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "SEA @ SF",
+        "is_indoor": false,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 28.73,
+        "home_win_prob": 0.6607
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "SEA -1.5",
+          "model_prob": 0.3162,
+          "conformal_lower_prob": 0.3042,
+          "devigged_market_prob": 0.4967,
+          "expected_clv": -0.1805,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 40.5",
+          "model_prob": 0.1329,
+          "conformal_lower_prob": 0.1209,
+          "devigged_market_prob": 0.4967,
+          "expected_clv": -0.3638,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 8.5",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "SF ML",
+          "model_prob": 0.3349,
+          "conformal_lower_prob": 0.3229,
+          "devigged_market_prob": 0.5242,
+          "expected_clv": -0.1893,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Jaxon Smith-Njigba 1Q Receiving Yards OVER 23.4",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2",
+          "market": "q1_rec_yds",
+          "mean_proj": 23.4
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Mike Evans Receiving Yards UNDER 50.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2",
+          "market": "rec_yds",
+          "mean_proj": 36.22
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Jason Myers Kicking Points UNDER 1.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "04a1925acbf37ec5c70a73286726c5a6eec6d1e443f3a09cea1a94ea1cc7aad2",
+          "market": "kicking_pts",
+          "mean_proj": 0.99
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "display_matchup": "LV @ CLE",
+      "matchup": "LV @ CLE",
+      "spine_matchup": "LV @ CLE",
+      "kickoff_utc": "2026-11-30T01:20:00Z",
+      "venue": "CLE Stadium",
+      "indoor": false,
+      "neutral_site": false,
+      "market_odds_details": "CLE -6.0",
+      "market_total": 37.5,
+      "qb_away_name": "Fernando Mendoza",
+      "qb_home_name": "Deshaun Watson",
+      "n_worlds": 10000,
+      "game_projection_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "LV @ CLE",
+        "is_indoor": false,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 32.51,
+        "home_win_prob": 0.8142
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "LV +6.0",
+          "model_prob": 0.3143,
+          "conformal_lower_prob": 0.3023,
+          "devigged_market_prob": 0.5011,
+          "expected_clv": -0.1868,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 37.5",
+          "model_prob": 0.2923,
+          "conformal_lower_prob": 0.2803,
+          "devigged_market_prob": 0.5076,
+          "expected_clv": -0.2153,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 7.9",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "CLE ML",
+          "model_prob": 0.1825,
+          "conformal_lower_prob": 0.1705,
+          "devigged_market_prob": 0.3101,
+          "expected_clv": -0.1276,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Harold Fannin Jr. 1Q Receiving Yards OVER 12.1",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57",
+          "market": "q1_rec_yds",
+          "mean_proj": 12.1
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "KC Concepcion Receiving Yards UNDER 47.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57",
+          "market": "rec_yds",
+          "mean_proj": 46.88
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Andre Szmyt Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "88e5c7b66731f097bfda70a8cf35066a4aadcce90a714044118a4cc7c2b97d57",
+          "market": "kicking_pts",
+          "mean_proj": 2.0
+        }
+      ]
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "display_matchup": "CAR @ TB",
+      "matchup": "CAR @ TB",
+      "spine_matchup": "CAR @ TB",
+      "kickoff_utc": "2026-12-01T01:15:00Z",
+      "venue": "TB Stadium",
+      "indoor": false,
+      "neutral_site": false,
+      "market_odds_details": "TB -3.0",
+      "market_total": 43.5,
+      "qb_away_name": "Bryce Young",
+      "qb_home_name": "Baker Mayfield",
+      "n_worlds": 10000,
+      "game_projection_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45",
+      "max_world_conservation_residual": 0.0,
+      "orphaned_non_simulated_projections": 0,
+      "stage2_reasoned_environment": {
+        "schema": "w12_reasoned_game_environment_v1",
+        "matchup": "CAR @ TB",
+        "is_indoor": false,
+        "pace_sec_per_play": 27.4,
+        "away": {
+          "ol_disruption": 0.22
+        },
+        "home": {
+          "ol_disruption": 0.21
+        }
+      },
+      "stage3_simulation_summary": {
+        "away_score_mean": 20.5,
+        "home_score_mean": 21.5,
+        "total_score_mean": 37.69,
+        "home_win_prob": 0.4649
+      },
+      "game_plays": [
+        {
+          "market_id": "full_game_spread",
+          "selection": "CAR +3.0",
+          "model_prob": 0.5757,
+          "conformal_lower_prob": 0.5637,
+          "devigged_market_prob": 0.4945,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45"
+        },
+        {
+          "market_id": "full_game_total",
+          "selection": "Over 43.5",
+          "model_prob": 0.2868,
+          "conformal_lower_prob": 0.2748,
+          "devigged_market_prob": 0.5011,
+          "expected_clv": -0.2143,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45"
+        },
+        {
+          "market_id": "first_quarter_total",
+          "selection": "1Q OVER 9.1",
+          "model_prob": 0.488,
+          "conformal_lower_prob": 0.472,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.012,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45"
+        },
+        {
+          "market_id": "full_game_ml",
+          "selection": "TB ML",
+          "model_prob": 0.5346,
+          "conformal_lower_prob": 0.5226,
+          "devigged_market_prob": 0.3953,
+          "expected_clv": -0.002,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45"
+        }
+      ],
+      "player_props": [
+        {
+          "market_id": "prop_q1_rec_watch",
+          "selection": "Tetairoa McMillan 1Q Receiving Yards OVER 13.3",
+          "model_prob": 0.495,
+          "conformal_lower_prob": 0.478,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.005,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45",
+          "market": "q1_rec_yds",
+          "mean_proj": 13.3
+        },
+        {
+          "market_id": "prop_yardage_pass",
+          "selection": "Jalen Coker Receiving Yards UNDER 44.5",
+          "model_prob": 0.505,
+          "conformal_lower_prob": 0.49,
+          "devigged_market_prob": 0.5,
+          "expected_clv": -0.003,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45",
+          "market": "rec_yds",
+          "mean_proj": 42.15
+        },
+        {
+          "market_id": "prop_kicking_watch",
+          "selection": "Chase McLaughlin Kicking Points UNDER 2.5",
+          "model_prob": 0.515,
+          "conformal_lower_prob": 0.5,
+          "devigged_market_prob": 0.5,
+          "expected_clv": 0.008,
+          "decision": "TRANSPARENT_PASS",
+          "publish_allowed": false,
+          "projection_source_sha256": "746f41e2ed958cb1acbe91ee35b7cfce5bc3313bd43b3831bfa52c7403893b45",
+          "market": "kicking_pts",
+          "mean_proj": 1.61
+        }
+      ]
+    }
+  ]
+}

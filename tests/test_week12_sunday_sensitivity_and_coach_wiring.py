@@ -1078,7 +1078,7 @@ def test_week12_all_11_dossiers_audit_json_and_sunday_sovereign_sealed_slate() -
     assert rec_w12["receipt_sha256"] == rec_cur["receipt_sha256"]
     rec_core = {k: v for k, v in rec_w12.items() if k not in ("generated_at_utc", "receipt_sha256")}
     assert _canonical_receipt_digest(rec_core) == rec_w12["receipt_sha256"]
-    assert w12_doc["window_label"] == "Sealed Member Slate (2026 Week 12 Holiday Window)"
+    assert w12_doc["window_label"] == "Sealed Member Slate (2026 Week 12 Sunday Main Slate & MNF)"
     assert 0 <= w12_doc["counts"]["sealed_member_plays"] <= 5
     assert w12_doc["counts"]["sealed_member_plays"] == len(sunday_doc["sniper_card"])
     assert w12_doc["counts"]["sealed_member_plays"] + w12_doc["counts"]["documented_passes"] == 11
@@ -1608,10 +1608,10 @@ def test_refuter_round2_context_packet_ol_bindings_rain_axis4_and_stage5_conjunc
         (("NO", "CIN"), "CIN ML"),
         (("WAS", "ARI"), "WAS ML"),
         (("NYG", "IND"), "NYG ML"),
-        (("NYG", "IND"), "Under 41.5"),
+        (("NYG", "IND"), "Under "),
         (("NYJ", "MIA"), "NYJ ML"),
         (("LV", "CLE"), "CLE ML"),
-        (("NE", "LAC"), "Under 34.5"),
+        (("NE", "LAC"), "Under "),
     ):
         gls = dossiers_by_pair[(aw, hm)]["stage5_360_conjunction_gate"]["game_line_evaluations"]
         matched = [g for g in gls if banned_sel in str(g.get("selection") or "")]

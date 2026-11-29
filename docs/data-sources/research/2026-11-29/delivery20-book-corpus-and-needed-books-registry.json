@@ -1,0 +1,518 @@
+{
+  "schema_version": "delivery20_23_book_corpus_and_needed_books_registry_v3",
+  "generated_utc": "2026-11-29T09:42:00Z",
+  "source_branch": "motif/sweep-ingestion-2026-11-14",
+  "authoritative_acquisition_record": "docs/data-sources/research/2026-11-14/sweep-ingestion/book-reads/NEEDED-BOOKS-UPDATED-2026-11-29.md (V2, Delivery 23)",
+  "open_needed_books_count": 30,
+  "ingest_and_learn_policy": {
+    "COMMERCIAL_USE_BLOCKED": true,
+    "LEARN_AND_REASON_ONLY": true,
+    "default_unacquired_status": "UNTESTED - QUEUED FOR EVALUATION",
+    "never_cite_unacquired_summaries_as_read": [
+      "Wong, Sharp Sports Betting (UNACQUIRED_SUMMARY_OR_REVIEW_ONLY: Bookey summary only, all tables absent)",
+      "Peta, Trading Bases (UNACQUIRED_SUMMARY_OR_REVIEW_ONLY: SoBrief summary + promo page only)",
+      "Winston, Nestler & Pelechrinis, Mathletics 2e (UNACQUIRED_SUMMARY_OR_REVIEW_ONLY: 2-page Technometrics review only)",
+      "Brumback, Fundamentals of Causal Inference with R (NOT CLOSED: Tsinghua link served Peng Ding instead; front matter + course slides only)",
+      "McKinney 3e & VanderPlas 2e (ONLY 1st editions acquired; do not cite 1e as current 3e/2e)"
+    ],
+    "quarantined_junk_never_ingest": [
+      "Pinnacle notebook in Drive dump (DO_NOT_INGEST_SEO_JUNK: zero method)"
+    ],
+    "companion_markdown": "docs/data-sources/research/2026-11-29/delivery20-22-wiring-order-v2-corpus-summary.md"
+  },
+  "governing_orders": [
+    "WIRING-ORDER-2026-11-28.md",
+    "WIRING-ORDER-V2-CALIBRATION-2026-11-29.md",
+    "WIRING-ORDER-V2-AMENDMENT-SQUEEZE-2026-11-29.md",
+    "NEEDED-BOOKS-UPDATED-2026-11-29.md (V2 Delivery 23)",
+    "DELIVERY-23-GROUPED-POINTER.md"
+  ],
+  "standing_intake_rules": {
+    "mandatory_sample_index_mining_rule": "No 'no-implementation' verdict may be issued on any future book preview or sample until its Index has been mined entry by entry (established from Miller 2016 Index correction).",
+    "sage_chapter29_disambiguation_rule": "Never conflate 2019 SAGE Handbook of Sports Economics (eds. Downward et al., ISBN 9781526444523) Ch. 29 by Benjamin Blemmings ('Economics and the National Football League', p. 289; Ch. 28 is David Berri on basketball) with 2012 SAGE Handbook of Sports Economics (eds. Maennig & Zimbalist, ISBN 9781848608362) Ch. 29 by Berri, Schmidt & Brook (DOI 10.4135/9781848608362.n29), nor with Krautmann & Berri (2007) concessions pricing.",
+    "xu_video_spotting_house_rule": "Enforce top-1-per-frame confidence-threshold sweep on all internal PES/AS video spotting evaluations; treat published multi-label mAP@delta scores as upper bounds."
+  },
+  "closed_tonight_zero_dollar_acquisitions": [
+    {
+      "id": "CLOSED-01",
+      "wave": "Delivery 21",
+      "title": "Computer Age Statistical Inference: Algorithms, Evidence, and Data Science",
+      "authors": "Bradley Efron, Trevor Hastie",
+      "edition_note": "Cambridge University Press 2016, Nov 2017 corrected printing, 493 pp.",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "wired_targets": [
+        "intelligence/health/survival_return_and_streak_engine.py",
+        "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+      ]
+    },
+    {
+      "id": "CLOSED-02",
+      "wave": "Delivery 21",
+      "title": "Data Streams: Algorithms and Applications",
+      "authors": "S. Muthukrishnan",
+      "edition_note": "Foundations and Trends in Theoretical Computer Science 1(2), 2005 (complete monograph + muthu-survey-DEDUPE.md)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "wired_targets": [
+        "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+      ]
+    },
+    {
+      "id": "CLOSED-03",
+      "wave": "Delivery 20",
+      "title": "An Introduction to Statistical Learning with Applications in R (2nd ed.)",
+      "authors": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani",
+      "edition_note": "Springer 2021 first printing",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "wired_targets": [
+        "intelligence/reasoning/signals.py",
+        "intelligence/health/survival_return_and_streak_engine.py",
+        "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+      ]
+    },
+    {
+      "id": "CLOSED-04",
+      "wave": "Delivery 23",
+      "title": "Causality (2nd ed.)",
+      "authors": "Judea Pearl",
+      "edition_note": "COMPLETE (UvA ILLC archive copy, 487 pp.)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-05",
+      "wave": "Delivery 23",
+      "title": "Design and Analysis of Experiments (8th ed.)",
+      "authors": "Douglas C. Montgomery",
+      "edition_note": "COMPLETE (KSU faculty copy, 757 pp.)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-06",
+      "wave": "Delivery 23",
+      "title": "All of Statistics",
+      "authors": "Larry Wasserman",
+      "edition_note": "COMPLETE (442 pp.)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-07",
+      "wave": "Delivery 23",
+      "title": "Thinking, Fast and Slow",
+      "authors": "Daniel Kahneman",
+      "edition_note": "COMPLETE (533 pp.; closes psychology shelf core hole)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-08",
+      "wave": "Delivery 23",
+      "title": "R for Data Science (2nd ed.)",
+      "authors": "Hadley Wickham, Mine Cetinkaya-Rundel, Garrett Grolemund",
+      "edition_note": "COMPLETE (authors' Quarto source)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-09",
+      "wave": "Delivery 23",
+      "title": "Statistical Inference (2nd ed.)",
+      "authors": "George Casella, Roger L. Berger",
+      "edition_note": "COMPLETE (recovered by full OCR of scan-only UW-Madison copy; Ch. 9 cdf pivoting interval calibration)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT_OCR",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-10",
+      "wave": "Delivery 23",
+      "title": "An Introduction to Copulas (2nd ed.)",
+      "authors": "Roger B. Nelsen",
+      "edition_note": "COMPLETE (INRIA copy; tail dependence & Kendall tau inversion for SGP/prop joints)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-11",
+      "wave": "Delivery 23",
+      "title": "A First Course in Causal Inference",
+      "authors": "Peng Ding",
+      "edition_note": "COMPLETE (served from link labeled Brumback; Brumback book body itself remains OPEN)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-12",
+      "wave": "Delivery 23",
+      "title": "Advanced Data Analysis from an Elementary Point of View (ADAEPoV)",
+      "authors": "Cosma Rohilla Shalizi",
+      "edition_note": "COMPLETE author draft (905 pp.)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-13",
+      "wave": "Delivery 23",
+      "title": "Statistical Computing with R (2nd ed.) + Drive Statistics Shelf",
+      "authors": "Maria L. Rizzo; plus Stark & Woods 4e, Al-Zaidee, Walpole et al. 9e, Hogg-Tanis-Zimmerman 9e, Peck-Olsen-Devore 4e",
+      "edition_note": "COMPLETE (antithetic & control variate variance-reduction benchmarks for 10,000-world sims)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-14",
+      "wave": "Delivery 23",
+      "title": "Betting Shelf Genuine Complete Books (6 works)",
+      "authors": "Skiena (Calculated Bets); Yao (Weighing the Odds - prose complete, 27 tables image-only in EPUB); Miller & Davidow (Logic of Sports Betting); Buchdahl (Squares and Sharps); Mack (Statistical Sports Models in Excel); Mlodinow (The Drunkard's Walk)",
+      "edition_note": "COMPLETE (Yao 27 EPUB image tables tracked as open extraction task #30)",
+      "status": "CLOSED_COMPLETE_PROSE_YAO_TABLES_OPEN_TASK",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-15",
+      "wave": "Delivery 23",
+      "title": "Calibration & DFS Shelf Papers/Theses (8+ works)",
+      "authors": "Walsh & Joshi (2303.06021v4, calibration vs accuracy +34.69% vs -35.17% ROI + bin-occupancy gate); Bergman et al. (2112.07002v1, expected maximum DFS Showdown); Newell 2017 (MMIP tiered DFS); Beal et al. IJCSS; 2019 NN+MILP DFS preprint; Aurori (DFL-Opt); Liu, Liu & Teo (Picking Winners, 2023)",
+      "edition_note": "COMPLETE",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-16",
+      "wave": "Delivery 23",
+      "title": "Sports Core & Theses Batch",
+      "authors": "Schumaker, Solieman & Chen (Sports Data Mining full manuscript); O'Donoghue & Holmes (Data Analysis in Sport); Papageorgiou 2022 (NBA performance dissertation); Rappleye 2019 (Duke NFL WP, Brier 0.133 vs 0.155); Dotan 2020 (UCLA NBA betting thesis); Krautmann & Berri 2007 (concessions pricing, NOT SAGE 2012 Ch. 29); Kaunitz et al.; Galekwa et al.; Cattle et al.; Greco 2026; Martin-Rodriguez et al.",
+      "edition_note": "COMPLETE (plus Severini 2e Chs. 1-2 preview & Shadish-Cook-Campbell Ch. 1 partial)",
+      "status": "CLOSED_COMPLETE_FULL_TEXT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    },
+    {
+      "id": "CLOSED-17",
+      "wave": "Delivery 23",
+      "title": "Data Science & Qualitative/Transcript Coding Shelf",
+      "authors": "Krippendorff (Content Analysis 2e: alpha 0.800 standard, 0.667 floor); VanderPlas 1e (1st ed ONLY); McKinney 1e (1st ed ONLY); Bruce & Bruce 1e; Agrawal-Gans-Goldfarb (Prediction Machines); Raschka 1e; Purdom STAT 131A; Suthaharan 2016; Anderson-Sweeney-Williams 11e; Caldwell 3e; Shalev-Shwartz & Ben-David (Understanding ML); Field SPSS 5e & Field R; Miles-Huberman-Saldana 3e; Flick 4e; SAGE Encyclopedia/Dictionary; Montgomery & Runger ASPE 7e delta",
+      "edition_note": "COMPLETE (VanderPlas 2e and McKinney 3e remain OPEN on needed list)",
+      "status": "CLOSED_COMPLETE_WITH_EDITION_GUARDS",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true
+    }
+  ],
+  "delivery_20_to_22_dossiers_indexed": [
+    {
+      "dossier": "stars-at-the-gate-nba-EXTRACTION.md",
+      "citation": "Berri, Schmidt & Brook (2004), Journal of Sports Economics 5(1), 33-50",
+      "status": "INGESTED_AND_WIRED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Zarembka Box-Cox 3.74 < 3.8415 (clears 10% only, fails 5%)",
+        "Capacity sellout share discrepancy: text 43/108 (0.398) vs Table 1 DCAP 0.343",
+        "Road-draw never modeled -> UNMEASURED_REQUIRES_GAME_LEVEL_ESTIMATION",
+        "SD > mean on WCHM20 and POP"
+      ],
+      "wired_module": "intelligence/nba/stars_at_the_gate_and_paired_hfa.py"
+    },
+    {
+      "dossier": "kvam-sokol-teaching-statistics-sports-EXTRACTION.md",
+      "citation": "Kvam & Sokol (2004), The American Statistician 58(2)",
+      "status": "INGESTED_AND_WIRED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Paired home-and-home logistic (21.3 pts / 10.7 single-venue) printed no sample size N (Overclaim #5)",
+        "Table 3 partial network (11x7 with missing pairings), not complete round-robin",
+        "Sec. 3.3 MIN-PHI 18-pt peak deficit hidden in quarter-by-quarter table"
+      ],
+      "wired_module": "intelligence/nba/stars_at_the_gate_and_paired_hfa.py"
+    },
+    {
+      "dossier": "sports-performance-measurement-analytics-EXTRACTION.md",
+      "citation": "Lorena Martin (2016), Sports Performance Measurement and Analytics (FT Press)",
+      "status": "OWNED_COMPLETE_AUDITED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Ch. 5 NFL combine circularity & byte-identical FB == OLB row (-0.26417, 0.17598, -1.501, 0.13538)",
+        "Ch. 5 dichotomized n=32 slate outcome defect",
+        "Chs. 6 & 8 counting-stat models missing minutes/at-bat exposure offsets",
+        "Ch. 9 continuous dollar earnings fed to Negative Binomial GLM"
+      ],
+      "wired_module": "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+    },
+    {
+      "dossier": "alamar-sports-analytics-guide-EXTRACTION.md",
+      "citation": "Benjamin C. Alamar (2013), Sports Analytics: A Guide for Coaches, Managers, and Other Decision Makers",
+      "status": "OWNED_COMPLETE_WIRED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [],
+      "wired_module": "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+    },
+    {
+      "dossier": "epde2024-training-design-distance-running-EXTRACTION.md",
+      "citation": "EPDE 2024 Distance Running Training Design paper",
+      "status": "AUDITED_HYGIENE_SPECIMEN",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Duplicate banner warning",
+        "Worked multiplier 351 = 260 * 1.35 misstated as division by 0.65",
+        "Bradley/Kempka in-text author mismatch vs reference list [8],[9]",
+        "2-mile stated as 2200m instead of 3218.69m",
+        "Naked 'significant' claims without test/p-value, unbacked abstract scope nouns, liver-cancer claim citing NMR metabolomics paper"
+      ],
+      "wired_module": "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+    },
+    {
+      "dossier": "sage-preview-9781526444523-EXTRACTION.md",
+      "citation": "Downward et al. eds. (2019), The SAGE Handbook of Sports Economics (Preview ISBN 9781526444523)",
+      "status": "PARTIAL_PREVIEW_CH1_TO_CH4_FRAGMENT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Ch. 29 in 2019 edition is Benjamin Blemmings (NFL), NOT Berri-Schmidt-Brook (2012 edition DOI 10.4135/9781848608362.n29)",
+        "Ch. 2 (Andreff pp. 12-15) contains closed-form win-maximization FOC RM_i = s - 1/lambda_i < s and winner's-curse overbidding shrinkage",
+        "Ch. 3 Vilnius 3-layer sport definition lock (1,064,939 vs 431,000 UK jobs)"
+      ],
+      "wired_module": "intelligence/nba/stars_at_the_gate_and_paired_hfa.py"
+    },
+    {
+      "dossier": "handbook-of-statistical-methods-and-analyses-in-sports-preview-EXTRACTION.md",
+      "citation": "Albert, Glickman, Swartz & Koning eds. (2017), Handbook of Statistical Methods and Analyses in Sports (CRC Preview)",
+      "status": "PARTIAL_PREVIEW_CH1_AND_TOC",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Table 1.4 titled 22 events prints 17 rows; Table 1.3 titled 7 players prints 8",
+        "Ch. 1 sacrifice fly unidentifiability & run-environment era shift (walk 0.35 in 1995-2005 vs 0.31 in 2006-2014)",
+        "Ch. 1.4.1.1 Marcel projection formula & Davis/Murphy paired counting-plus-rate rule"
+      ],
+      "wired_module": "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+    },
+    {
+      "dossier": "giacomazzo-repos-DISSECTION.md",
+      "citation": "Mario Giacomazzo 11 GitHub Repositories Dissection (UNC STOR 538 & econometrics repos)",
+      "status": "DISSECTED_AND_GRADED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "repos_total": 11,
+      "adopted_assets": [
+        "RegularizationMethodsForSubsetARMASelection (RUNS_WITH_MINOR_FIXES; CSDA_Paper_Code.R self-contained, sim chain broken)",
+        "BAYESIAN_SUBSET_TAR (FRAGMENTS_CONCEPT_ONLY; obsolete bayesreg + missing summary CSVs)",
+        "BayesianForecastIntervals (EMPTY_NOTES; sim1est chunk empty)",
+        "nflscrapR-data (FROZEN_MIRROR_2009_2018; 2009-2018 preseason PBP + Goldner markov_model.R + punt_competition)",
+        "STOR538_WEBSITE/MathleticsFiles (RUNNABLE_PYTHON_REFERENCE; chart_DP.py, up3-simulations.py, marcel.py, Playoff MAE harness)"
+      ],
+      "wired_module": "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+    },
+    {
+      "dossier": "ml-dm-sports-performance-analytics-EXTRACTION.md",
+      "citation": "Rory P. Bunker (2025), Machine Learning and Data Mining for Sports Performance Analytics (PhD Thesis, 299 PDF pp., 6+2 pubs)",
+      "status": "INGESTED_AND_WIRED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Pub. 2 sequential patterns rest on support 9, 9, 6 and discard negative/conceding sets; prose removes event IDs 11,6 while table removes 18,23",
+        "Pub. 4 flags Gu et al. hockey claiming 1,230 matches over 10 seasons (size of 1 season)",
+        "Pub. 7 bogey gate requires Fisher Exact <= alpha AND actual contradicting expected (3/18,241 Elo, 0/18,241 odds)",
+        "Pub. 8 45,307-attack effective-attack substitute label validation block (0.466 vs 0.333)"
+      ],
+      "wired_module": "W1-S01 / W1-S03 Bogey & Substitute-Target Gates"
+    },
+    {
+      "dossier": "deep-learning-sports-video-event-detection-EXTRACTION.md",
+      "citation": "Xu, Baniya, Wells, Bouadjenek, Dazeley & Aryal (2025), arXiv:2505.03991v3 [cs.CV]",
+      "status": "INGESTED_AND_WIRED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "16-dataset Table 3 census contains 0 American football, 0 baseball, and 0 hockey datasets (only 1 US team-sport dataset: 2016 NCAA basketball intervals)",
+        "Sec. 5.3 proves multi-label mAP@delta at 0.1 threshold ignores absent-class false positives (stroke=0.3, serve=0.4); house protocol locked to top-1-per-frame confidence-threshold sweep",
+        "Authors self-cite MSAGSM and TTA dataset without textual self-citation flag"
+      ],
+      "wired_module": "intelligence/streaming/muthukrishnan_stream_integrity_and_intake_gates.py"
+    },
+    {
+      "dossier": "filipe-sports-data-retrieval-multimedia-EXTRACTION.md",
+      "citation": "Tiago Andre Perola Filipe (2019), FEUP MSc Dissertation (CORE 228073569, 107 PDF pp.)",
+      "status": "INGESTED_AND_AUDITED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Methods claims nested CV while Experiments puts tuning season inside training range",
+        "Headline simulation accuracy 64.80% recomputes to 65.12% from printed confusion matrix",
+        "Table 5.21 fixed starters inflate team FGA to ~103 (vs 85-90 NBA norm) and rebounds to 19.3/18.3",
+        "Sec. 2.2.4/2.2.5 cross-league similarity gate and SOS-adjusted weights transferred to Combination 13"
+      ],
+      "wired_module": "Combination 1, 6, 13, 14 Intake & Sim Audit Gates"
+    },
+    {
+      "dossier": "osama-data-mining-sports-EXTRACTION.md",
+      "citation": "Osama K. Solieman (2006), Data Mining in Sports: A Research Overview (76 pp. MIS Project; university affiliation unprinted in text)",
+      "status": "INGESTED_AND_AUDITED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Affiliation unverified from document text (recorded honestly)",
+        "Advanced Scout Attribute Focusing discovery rests on n=4 shots and fabricates own-rebound events when rebound is uncredited",
+        "Kahn NFL neural net selected features by eye on the same 208 games trained on (5 base features expanded to 10 via windows)",
+        "Rosenbaum (2004) APM requires explicit omitted reference group and SE shrinkage (SE 5.3-6.3 low-minute outliers vs 2.1-3.3 regulars)"
+      ],
+      "wired_module": "intelligence/nba/stars_at_the_gate_and_paired_hfa.py"
+    },
+    {
+      "dossier": "deep-learning-sports-data-analysis-EXTRACTION.md",
+      "citation": "Shuguang Wei (2024), Applied Mathematics and Nonlinear Sciences 9(1), 1-14 (DOI 10.2478/amns-2024-0013)",
+      "status": "SCREENED_OUT_DEGENERATE_AND_LEAKED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "audit_flags": [
+        "Prediction target never defined; no accuracy number printed despite abstract claim",
+        "5 of 20 IPL table columns are post-match outcome leaks (WinningTeam, Won By, Margin, Method, Player of Match) with no exclusion statement",
+        "Algorithm 1 prints plain Keras classifier with zero Puzzle Optimization code; test set reused as validation_data"
+      ],
+      "wired_module": "Combination 6 Degenerate/Leakage Harness Quarantine Specimen"
+    }
+  ],
+  "squeeze_supplements_and_5_flagged_overclaims": {
+    "supplements": {
+      "SQUEEZE-1-canon-SUPPLEMENT.md": 91,
+      "SQUEEZE-2-papers-SUPPLEMENT.md": 99,
+      "SQUEEZE-3-books-SUPPLEMENT.md": 94,
+      "SQUEEZE-4-theses-repos-SUPPLEMENT.md": 113,
+      "total_squeezed_items": 397,
+      "cross_document_combinations": 16,
+      "amendment_items_L_to_AF": 21,
+      "delivery_23_new_dossiers": 85
+    },
+    "five_flagged_squeeze_overclaims": [
+      {
+        "overclaim_id": 1,
+        "source": "Baker & McHale (2013) Squeeze-2 Combination C2",
+        "defect": "Treating Baker-McHale's market-informed Model 2 fit as an independent benchmark against sportsbook lines is circular.",
+        "enforced_fix": "Only the market-free Model 1 fit (MAD 7.9913) is permitted as the analytic exact-score simulation benchmark."
+      },
+      {
+        "overclaim_id": 2,
+        "source": "CASI Ch. 6.2 Good-Turing / Muthukrishnan Sec. 0.2.2 s[1]/|S| Missing-Species Analogy",
+        "defect": "Signal families and book-table rows are non-i.i.d. discoveries, so Good-Turing missing mass is an analogy rather than an unbiased estimator.",
+        "enforced_fix": "Explicitly typed `role: diagnostic_only_never_gate` in `muthukrishnan_stream_integrity_and_intake_gates.py`."
+      },
+      {
+        "overclaim_id": 3,
+        "source": "Bunker (2025) Pub. 7 Tennis Bogey Base Rates (3/18,241 Elo; 0/18,241 Odds)",
+        "defect": "Individual-sport ATP head-to-head bogey rates do not transfer numerically as NFL or NBA matchup priors.",
+        "enforced_fix": "Used solely to illustrate rarity under empirical null; NFL/NBA pair denominators and empirical nulls are estimated natively."
+      },
+      {
+        "overclaim_id": 4,
+        "source": "Berri, Schmidt & Brook (2004) Road-Draw Extrapolation (Squeeze-2 C5 / V2 Item J)",
+        "defect": "Stars at the Gate models home gate revenue only; visiting-star road draw is never estimated in the paper.",
+        "enforced_fix": "Locked `road_draw_status = UNMEASURED_REQUIRES_GAME_LEVEL_ESTIMATION` in `stars_at_the_gate_and_paired_hfa.py` and `NBA-BUILD-PLAN.md`."
+      },
+      {
+        "overclaim_id": 5,
+        "source": "Kvam & Sokol (2004) Sec. 6 Paired Home-and-Home Logistic (21.3 pts / 10.7 single-venue)",
+        "defect": "The paper prints no sample size N anywhere for its NBA paired home-and-home curve.",
+        "enforced_fix": "Quarantined 10.7 against fixed import and re-estimated paired home-and-home logistic directly on modern paired games with explicit `pair_sample_n = 206`."
+      }
+    ]
+  },
+  "acquisition_priority_upgrades_2026_11_29": [
+    {
+      "target": "Handbook of Statistical Methods and Analyses in Sports (full book, Chs. 2-24)",
+      "change": "UP_STAYS_TOP_SPORTS_STATISTICS_ACQUISITION",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "reason": "Ch. 20 (in-season coach dismissal -> `coach_change_recency` in L11), Ch. 21 (referee bias -> `referee_crew_tendency` in L07), Glickman & Stern NFL team strength, and Goldner Markov EP."
+    },
+    {
+      "target": "Miller, Sports Analytics and Data Science (Pearson 2016, full book)",
+      "change": "UP_FROM_SKIP_TO_MID_PRIORITY",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "reason": "Sample Index proves AIC/BIC selection (p. 54), Twitter football-injuries exhibit (p. 189), knapsack ranking/DFS formulation (p. 41), regularized regression Appendix A (p. 213), and survival censoring (pp. 206-207)."
+    },
+    {
+      "target": "SAGE Handbook of Sports Economics, 2019 edition (Downward et al., full book)",
+      "change": "UP_MODESTLY",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "reason": "Ch. 2 (Andreff) contains estimable closed-form profit vs win-maximization FOC (`RM_i = s - 1/lambda_i < s`), plus unacquired Chs. 16, 17, 19, 23, 28 (Berri basketball), 29 (Blemmings NFL), 51 (Paul dynamic pricing), 52 (Forrest betting), 54 (Gerrard)."
+    },
+    {
+      "target": "Statistical Thinking in Sports (Albert & Koning, CRC, full book)",
+      "change": "UP_SLIGHTLY",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "reason": "Sec. 2.3.3 fitting, Ch. 9 hierarchical matchup shrinkage (Amendment Item T), and Sec. 12.6 home-advantage fairness cap."
+    },
+    {
+      "target": "Winston, Nestler & Pelechrinis, Mathletics (2nd ed., real book)",
+      "change": "FULL_PRIORITY_UNACQUIRED_REVIEW_ONLY",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "reason": "What arrived in Delivery 23 was only a 2-page Technometrics review; full 2e book remains open at full priority."
+    }
+  ],
+  "needed_books_open_items": [
+    {"item_no": 1, "shelf": "proven_not_acquired", "citation": "Wong, Sharp Sports Betting (real book; only a Bookey chapter summary arrived - all tables absent, NEVER cite as read)", "acquisition_guard": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 2, "shelf": "proven_not_acquired", "citation": "Peta, Trading Bases (real book; only a SoBrief summary + promo page arrived, NEVER cite as read)", "acquisition_guard": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 3, "shelf": "proven_not_acquired", "citation": "Winston, Nestler & Pelechrinis, Mathletics, 2nd edition (real book; only a 2-page Technometrics review arrived, NEVER cite as read; full priority)", "acquisition_guard": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 4, "shelf": "proven_not_acquired", "citation": "McKinney, Python for Data Analysis, 3rd edition (only 1st ed. 2012 Python-2 era acquired; 3e still needed)", "acquisition_guard": "WRONG_OLDER_EDITION_ONLY_1E_HELD", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 5, "shelf": "proven_not_acquired", "citation": "VanderPlas, Python Data Science Handbook, 2nd edition (2023; only 1st ed. 2016 acquired)", "acquisition_guard": "WRONG_OLDER_EDITION_ONLY_1E_HELD", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 6, "shelf": "causal_inference", "citation": "Brumback, Fundamentals of Causal Inference with R (book body NOT closed: front matter + course slides only; Tsinghua link served Peng Ding instead)", "acquisition_guard": "BOOK_BODY_NOT_CLOSED_MISLABELED_LINK_SERVED_PENG_DING", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 7, "shelf": "causal_inference", "citation": "Shadish, Cook & Campbell, Experimental and Quasi-Experimental Designs - Chapters 2-14 (Ch. 1 in hand, 32 of 623 pp.)", "acquisition_guard": "PARTIAL_CH1_ONLY", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 8, "shelf": "statistics_and_methods", "citation": "Montgomery, Introduction to Statistical Quality Control (unverifiable host only; not acquired)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 9, "shelf": "statistics_and_methods", "citation": "Efron & Tibshirani, An Introduction to the Bootstrap (lecture notes in hand; BCa and studentized chapters owed)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 10, "shelf": "statistics_and_methods", "citation": "Hampel et al., Robust Statistics: The Approach Based on Influence Functions (archive.org lending only)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 11, "shelf": "statistics_and_methods", "citation": "Coles, An Introduction to Statistical Modeling of Extreme Values (downgraded to supplement; Smith & Weissman 184 pp. monograph substitutes for methods core)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 12, "shelf": "statistics_and_methods", "citation": "Severini, Analytic Methods in Sports, 2nd edition - full book (preview of Chs. 1-2 in hand)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 13, "shelf": "statistics_and_methods", "citation": "Schwob et al., Exercises in Statistical Reasoning (CRC 2025) - full book (Ch. 1 complete, Chs. 2-8 contents only; distinct from Tabor & Williams)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 14, "shelf": "computing_and_data", "citation": "Cormen et al., Introduction to Algorithms (CLRS), 4th edition (supplied link was 2-page syllabus; not acquired)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 15, "shelf": "computing_and_data", "citation": "Ramalho, Fluent Python, 2nd edition (archive.org lending only)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 16, "shelf": "computing_and_data", "citation": "Kleppmann, Designing Data-Intensive Applications (non-institutional mirrors only; not acquired)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 17, "shelf": "computing_and_data", "citation": "Reis & Housley, Fundamentals of Data Engineering (Bookey summary only; not acquired)", "acquisition_guard": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 18, "shelf": "computing_and_data", "citation": "Kimball & Ross, The Data Warehouse Toolkit, 3rd edition (non-institutional mirrors only; not acquired)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 19, "shelf": "psychology", "citation": "Tetlock & Gardner, Superforecasting (non-institutional mirrors only; not acquired)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 20, "shelf": "psychology", "citation": "Kahneman, Sibony & Sunstein, Noise (stray CDN copy only; not acquired)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 21, "shelf": "psychology", "citation": "Kahneman, Slovic & Tversky (eds.), Judgment Under Uncertainty (1974 Science paper read entire; debiasing chapters still owed)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 22, "shelf": "sports", "citation": "Handbook of Statistical Methods and Analyses in Sports (Albert, Glickman, Swartz & Koning, CRC 2017) - FULL book (Ch. 1 + 24-ch TOC held; top acquisition priority)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 23, "shelf": "sports", "citation": "Statistical Thinking in Sports (Albert & Koning, CRC) - FULL book (contents + Ch. 1 held)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 24, "shelf": "sports", "citation": "Miller, Sports Analytics and Data Science (Pearson 2016) - FULL book (Ch. 1 + Index sample held; raised to mid priority)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 25, "shelf": "sports", "citation": "SAGE Handbook of Sports Economics, 2012 edition - Ch. 29 ONLY: Berri, Schmidt & Brook, Economics and the NFL (DOI 10.4135/9781848608362.n29; Krautmann & Berri 2007 does NOT close this)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 26, "shelf": "sports", "citation": "SAGE Handbook of Sports Economics, 2019 edition - FULL book (Chs. 1-3 + part of 4 held; NFL Ch. 29 is Blemmings)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 27, "shelf": "sports", "citation": "Statistical Reasoning in Sports (Tabor & Williams) - no copy located (Tabor & Franklin high-school text is a different work)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 28, "shelf": "sports", "citation": "Springer NFL chapters (both): Sriraman handbook chapter (abstract only) and Husowitz, Mixer & Morrow (2026, paywalled)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 29, "shelf": "sports", "citation": "Verma, Statistical Methods for Sports and Physical Education (archive.org lending only; LOW priority)", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"item_no": 30, "shelf": "sports", "citation": "Yao, Weighing the Odds - 27 EPUB image-only tables text extraction task (BJ21.com text tables; prose already complete)", "acquisition_guard": "TABLE_EXTRACTION_OPEN_TASK_NOT_BOOK_PURCHASE", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true}
+  ],
+  "supplementary_papers_queue": [
+    {"citation": "Harville & Smith (1994), The American Statistician 48(1) - team-varying home-court advantage", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true},
+    {"citation": "Crowder, Dixon, Ledford & Robinson (2002), The Statistician 51(2) - dynamic football ratings", "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION", "COMMERCIAL_USE_BLOCKED": true, "LEARN_AND_REASON_ONLY": true}
+  ]
+}

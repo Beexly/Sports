@@ -1,0 +1,1346 @@
+{
+  "manifest_version": "1.0.0",
+  "bundle_id": "night_vault_2026_11_29",
+  "generated_at_utc": "2026-11-29T09:08:47Z",
+  "generator_script": "scripts/data/ingest_night_vault_datasets.py",
+  "max_single_file_budget_bytes": 1500000,
+  "total_materialized_bytes_excl_manifest": 1968848,
+  "google_drive_raw_inputs": [
+    {
+      "drive_file_id": "1ASKSl3tcLx1NmWLteGPtDR81Sh_ftxVk",
+      "local_alias": "archive_0.zip",
+      "original_drive_label": "archive.zip",
+      "size_bytes": 25186,
+      "sha256": "e62c57b8fc36be82e9254ee6f7c5aae758e076d504336e7987235594f993b810"
+    },
+    {
+      "drive_file_id": "1oAvqOus1qXHrGWEMeSulU4hnMaymxonK",
+      "local_alias": "archive_1.zip",
+      "original_drive_label": "archive (1).zip",
+      "size_bytes": 243791,
+      "sha256": "78bb54ef2b3206b5911663572a7de043a8bf2591f2b5f6c43d7998c0d7492bf3"
+    },
+    {
+      "drive_file_id": "1oFzFrZCQ363PKrxmAusnWILe6xaiKnpU",
+      "local_alias": "archive_2.zip",
+      "original_drive_label": "archive (2).zip",
+      "size_bytes": 226489,
+      "sha256": "7601212c82d148028be1a872788794b773f6025aa9e08d2e2e732c1af5b807d8"
+    },
+    {
+      "drive_file_id": "1518M4JlMyXepz16vx6zq9J9MibhbW54Q",
+      "local_alias": "archive_3.zip",
+      "original_drive_label": "archive (3).zip",
+      "size_bytes": 33409,
+      "sha256": "22c6e604a8a1376b5f99324c703bc28baad21248b5d85892b975d6a26406a31b"
+    },
+    {
+      "drive_file_id": "1rC44SIZ3DTWQJ48v01SKS-IM4dHAAlzP",
+      "local_alias": "archive_4.zip",
+      "original_drive_label": "archive (4).zip",
+      "size_bytes": 10039,
+      "sha256": "a7bcfd07da82830eabd45c7bc559da608649a5311bba3b5c35246d07af471bfc"
+    },
+    {
+      "drive_file_id": "1dx5TEGTm3Gs6gdxOUZfTa5jLeAkplzQs",
+      "local_alias": "archive_5.zip",
+      "original_drive_label": "archive (5).zip",
+      "size_bytes": 6430,
+      "sha256": "fa97f84fc7e0a244ba2ded3954ee031a138450686ef001cd5c5c1f7c707532fe"
+    },
+    {
+      "drive_file_id": "1EFHMowjmGJdCN5TU8Hxc5eMp03zsX01y",
+      "local_alias": "pinnacle_2026_line_value.ipynb",
+      "original_drive_label": "Pinnacle Sports Betting 2026 How to Master Line Value.ipynb",
+      "size_bytes": 17296,
+      "sha256": "6d799d58215e3290b89ff909e87d27d0e234d6fee68077265ccd495de191084f"
+    }
+  ],
+  "github_upstream_provenance": [
+    {
+      "repo": "fivethirtyeight/data",
+      "path": "nfl-elo/README.md",
+      "license": "CC-BY-4.0",
+      "note": "projects.fivethirtyeight.com/nfl-api/nfl_elo.csv redirects to abcnews.go.com; paired with MIT mirrors + clean-room QB-Elo."
+    },
+    {
+      "repo": "fivethirtyeight/nfl-elo-game",
+      "path": "data/nfl_games.csv + forecast.py",
+      "license": "MIT"
+    },
+    {
+      "repo": "Neil-Paine-1/NFL-elo-ratings",
+      "path": "NFL-elo-ratings.csv",
+      "license": "MIT"
+    },
+    {
+      "repo": "nflverse/nfldata + nflverse/nflverse-data",
+      "path": "data/games.csv + stats_player_week_1999..2026.parquet",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "repo": "sportsdataverse/sportypy",
+      "path": "clean-room rulebook constants only",
+      "license": "GPL-3.0 (copyleft quarantined; zero code vendored)"
+    },
+    {
+      "repo": "sportsdataverse/hoopR, cfbfastR, danmorse314/hockeyR, fastRhockey, sportsdataverse-data",
+      "path": "loader schemas and release tags",
+      "license": "MIT"
+    }
+  ],
+  "amendment_item_ae_and_item_l_intake_hygiene_audit": {
+    "drive_archives": {
+      "cross_archive_exact_file_sha256_duplicates": [],
+      "archive_0_retrospective_scrape_audit": {
+        "total_rows": 364,
+        "exact_duplicate_rows": 0,
+        "retrospective_post_kickoff_rows": 350,
+        "pre_kickoff_scheduled_rows": 14,
+        "leakage_quarantine_columns": [
+          "winner",
+          "status"
+        ]
+      },
+      "archive_1_composite_key_collision_audit": {
+        "total_rows": 5111,
+        "unique_unscoped_playerId": 5110,
+        "duplicate_league_scoped_playerId": 0,
+        "unscoped_cross_sport_collision_detected": [
+          {
+            "league": "nba",
+            "teamAbbrev": "POR",
+            "playerId": 3995,
+            "player": "Jrue Holiday"
+          },
+          {
+            "league": "nhl",
+            "teamAbbrev": "LA",
+            "playerId": 3995,
+            "player": "Drew Doughty"
+          }
+        ]
+      },
+      "archive_2_reconciliation_and_ci_audit": {
+        "total_csvs_inspected": 46,
+        "turf_ci_vs_sig_mismatches": 0,
+        "market_games_w1_w11_count": 161,
+        "three_way_w11_bitemporal_reconciliation": "archive_2 has 161 W1-W11 games (pre-W11 SNF MIN@SF & MNF CIN@WAS); archive_4 has 162 W1-W11 games (post-SNF MIN@SF, pre-MNF CIN@WAS 20-22 = 42 pts); nflverse/nfldata has all 163 W1-W11 games (7497 + 42 = 7539 total points)."
+      },
+      "archive_3_polymarket_compliance_and_sports_filter_audit": {
+        "raw_total_rows": 1701,
+        "sports_filtered_rows_retained": 1123,
+        "non_sports_politics_awards_rows_excluded": 578,
+        "polymarket_compliance_hold": true,
+        "learn_and_reason_only": true
+      },
+      "archive_5_vakyr_bin_sum_parity": true,
+      "item_7_ipynb_quarantined_zero_code": true
+    },
+    "neil_paine_deduplication_and_parity": {
+      "raw_team_perspective_rows": 35898,
+      "deduplicated_1999_2024_canonical_games": 6991,
+      "official_1999_2020_fte_vs_neil_paine_prob_mad": 1.49e-05
+    },
+    "nfldata_vs_archive4_2026_w1_w11_crosscheck": {
+      "nfldata_2026_w1_w11_all_games": 163,
+      "nfldata_2026_w1_w11_pre_mnf_games": 162,
+      "archive_4_2026_w1_w11_games": 162,
+      "nfldata_all_w1_w11_points": 7539,
+      "nfldata_pre_mnf_points": 7497,
+      "archive_4_total_points_scored": 7497,
+      "w11_mnf_cin_at_was_points_delta": 42,
+      "exact_162_game_pre_mnf_score_parity": true
+    }
+  },
+  "benchmarks": {
+    "five_thirty_eight_methodology_constants": {
+      "k_factor": 20.0,
+      "preseason_reversion_weight_to_mean": 0.333333,
+      "mean_elo": 1505.0,
+      "away_travel_elo_per_1000_miles": -4.0,
+      "post_bye_elo_bonus": 25.0,
+      "qb_value_elo_multiplier": 3.3,
+      "qb_individual_ewma_window_games": 10,
+      "team_qb_baseline_ewma_window_games": 20,
+      "opp_defense_qb_adjustment_ewma_window_games": 10
+    },
+    "key_number_push_and_margin_benchmarks_1999_2026": {
+      "n_completed_games": 7444,
+      "key_numbers": [
+        {
+          "key_number": 3,
+          "exact_abs_margin_count_1999_2026": 1128,
+          "exact_abs_margin_share_1999_2026": 0.15153,
+          "pre_2015_short_pat_share": 0.15325,
+          "post_2015_33yd_pat_share": 0.14925,
+          "pat_era_delta": -0.004,
+          "games_closing_on_exact_spread": 1184,
+          "ats_pushes_when_on_exact_spread": 108,
+          "conditional_push_rate_on_spread": 0.09122
+        },
+        {
+          "key_number": 7,
+          "exact_abs_margin_count_1999_2026": 670,
+          "exact_abs_margin_share_1999_2026": 0.09001,
+          "pre_2015_short_pat_share": 0.09275,
+          "post_2015_33yd_pat_share": 0.08636,
+          "pat_era_delta": -0.00639,
+          "games_closing_on_exact_spread": 500,
+          "ats_pushes_when_on_exact_spread": 35,
+          "conditional_push_rate_on_spread": 0.07
+        },
+        {
+          "key_number": 6,
+          "exact_abs_margin_count_1999_2026": 449,
+          "exact_abs_margin_share_1999_2026": 0.06032,
+          "pre_2015_short_pat_share": 0.0532,
+          "post_2015_33yd_pat_share": 0.06977,
+          "pat_era_delta": 0.01657,
+          "games_closing_on_exact_spread": 359,
+          "ats_pushes_when_on_exact_spread": 13,
+          "conditional_push_rate_on_spread": 0.03621
+        },
+        {
+          "key_number": 10,
+          "exact_abs_margin_count_1999_2026": 407,
+          "exact_abs_margin_share_1999_2026": 0.05467,
+          "pre_2015_short_pat_share": 0.0605,
+          "post_2015_33yd_pat_share": 0.04693,
+          "pat_era_delta": -0.01357,
+          "games_closing_on_exact_spread": 218,
+          "ats_pushes_when_on_exact_spread": 14,
+          "conditional_push_rate_on_spread": 0.06422
+        },
+        {
+          "key_number": 4,
+          "exact_abs_margin_count_1999_2026": 364,
+          "exact_abs_margin_share_1999_2026": 0.0489,
+          "pre_2015_short_pat_share": 0.05061,
+          "post_2015_33yd_pat_share": 0.04662,
+          "pat_era_delta": -0.00399,
+          "games_closing_on_exact_spread": 342,
+          "ats_pushes_when_on_exact_spread": 8,
+          "conditional_push_rate_on_spread": 0.02339
+        },
+        {
+          "key_number": 14,
+          "exact_abs_margin_count_1999_2026": 362,
+          "exact_abs_margin_share_1999_2026": 0.04863,
+          "pre_2015_short_pat_share": 0.04685,
+          "post_2015_33yd_pat_share": 0.051,
+          "pat_era_delta": 0.00416,
+          "games_closing_on_exact_spread": 90,
+          "ats_pushes_when_on_exact_spread": 4,
+          "conditional_push_rate_on_spread": 0.04444
+        },
+        {
+          "key_number": 1,
+          "exact_abs_margin_count_1999_2026": 306,
+          "exact_abs_margin_share_1999_2026": 0.04111,
+          "pre_2015_short_pat_share": 0.03908,
+          "post_2015_33yd_pat_share": 0.0438,
+          "pat_era_delta": 0.00473,
+          "games_closing_on_exact_spread": 546,
+          "ats_pushes_when_on_exact_spread": 8,
+          "conditional_push_rate_on_spread": 0.01465
+        },
+        {
+          "key_number": 2,
+          "exact_abs_margin_count_1999_2026": 303,
+          "exact_abs_margin_share_1999_2026": 0.0407,
+          "pre_2015_short_pat_share": 0.03672,
+          "post_2015_33yd_pat_share": 0.04599,
+          "pat_era_delta": 0.00927,
+          "games_closing_on_exact_spread": 169,
+          "ats_pushes_when_on_exact_spread": 4,
+          "conditional_push_rate_on_spread": 0.02367
+        },
+        {
+          "key_number": 8,
+          "exact_abs_margin_count_1999_2026": 280,
+          "exact_abs_margin_share_1999_2026": 0.03761,
+          "pre_2015_short_pat_share": 0.03319,
+          "post_2015_33yd_pat_share": 0.04349,
+          "pat_era_delta": 0.0103,
+          "games_closing_on_exact_spread": 100,
+          "ats_pushes_when_on_exact_spread": 0,
+          "conditional_push_rate_on_spread": 0.0
+        },
+        {
+          "key_number": 17,
+          "exact_abs_margin_count_1999_2026": 272,
+          "exact_abs_margin_share_1999_2026": 0.03654,
+          "pre_2015_short_pat_share": 0.03649,
+          "post_2015_33yd_pat_share": 0.03661,
+          "pat_era_delta": 0.00012,
+          "games_closing_on_exact_spread": 16,
+          "ats_pushes_when_on_exact_spread": 2,
+          "conditional_push_rate_on_spread": 0.125
+        },
+        {
+          "key_number": 21,
+          "exact_abs_margin_count_1999_2026": 199,
+          "exact_abs_margin_share_1999_2026": 0.02673,
+          "pre_2015_short_pat_share": 0.0299,
+          "post_2015_33yd_pat_share": 0.02253,
+          "pat_era_delta": -0.00737,
+          "games_closing_on_exact_spread": 0,
+          "ats_pushes_when_on_exact_spread": 0,
+          "conditional_push_rate_on_spread": 0.0
+        }
+      ]
+    },
+    "ats_and_totals_benchmarks_1999_2026": {
+      "spread_sign_note": "Normalized to standard sportsbook home spread (negative = home favorite, inverting nfldata spread_line where positive meant home favorite).",
+      "by_home_spread_bucket": [
+        {
+          "spread_bucket": "1_big_home_fav_le_neg7_5",
+          "n_games": 1375,
+          "home_ats_wins": 664,
+          "home_ats_losses": 690,
+          "pushes": 21,
+          "home_ats_cover_rate_ex_push": 0.4904,
+          "home_su_win_rate_ex_tie": 0.815
+        },
+        {
+          "spread_bucket": "2_mod_home_fav_neg7_to_neg3_5",
+          "n_games": 1976,
+          "home_ats_wins": 934,
+          "home_ats_losses": 1003,
+          "pushes": 39,
+          "home_ats_cover_rate_ex_push": 0.48219,
+          "home_su_win_rate_ex_tie": 0.67732
+        },
+        {
+          "spread_bucket": "3_fg_home_fav_neg3_to_neg0_5",
+          "n_games": 1482,
+          "home_ats_wins": 671,
+          "home_ats_losses": 740,
+          "pushes": 71,
+          "home_ats_cover_rate_ex_push": 0.47555,
+          "home_su_win_rate_ex_tie": 0.54392
+        },
+        {
+          "spread_bucket": "4_pick_em_0",
+          "n_games": 31,
+          "home_ats_wins": 16,
+          "home_ats_losses": 15,
+          "pushes": 0,
+          "home_ats_cover_rate_ex_push": 0.51613,
+          "home_su_win_rate_ex_tie": 0.51613
+        },
+        {
+          "spread_bucket": "5_small_home_dog_pos0_5_to_3",
+          "n_games": 1188,
+          "home_ats_wins": 558,
+          "home_ats_losses": 581,
+          "pushes": 49,
+          "home_ats_cover_rate_ex_push": 0.4899,
+          "home_su_win_rate_ex_tie": 0.43376
+        },
+        {
+          "spread_bucket": "6_mod_home_dog_pos3_5_to_7",
+          "n_games": 1023,
+          "home_ats_wins": 492,
+          "home_ats_losses": 513,
+          "pushes": 18,
+          "home_ats_cover_rate_ex_push": 0.48955,
+          "home_su_win_rate_ex_tie": 0.3049
+        },
+        {
+          "spread_bucket": "7_big_home_dog_ge_pos7_5",
+          "n_games": 369,
+          "home_ats_wins": 209,
+          "home_ats_losses": 156,
+          "pushes": 4,
+          "home_ats_cover_rate_ex_push": 0.5726,
+          "home_su_win_rate_ex_tie": 0.22554
+        }
+      ],
+      "by_roof_type": [
+        {
+          "roof": "closed",
+          "n_games": 640,
+          "mean_total_points": 47.11,
+          "mean_closing_total_line": 45.76,
+          "home_ats_cover_rate_ex_push": 0.46582,
+          "under_rate_ex_push": 0.48742
+        },
+        {
+          "roof": "dome",
+          "n_games": 1227,
+          "mean_total_points": 46.94,
+          "mean_closing_total_line": 45.71,
+          "home_ats_cover_rate_ex_push": 0.49584,
+          "under_rate_ex_push": 0.48304
+        },
+        {
+          "roof": "open",
+          "n_games": 136,
+          "mean_total_points": 46.69,
+          "mean_closing_total_line": 44.96,
+          "home_ats_cover_rate_ex_push": 0.47328,
+          "under_rate_ex_push": 0.5
+        },
+        {
+          "roof": "outdoors",
+          "n_games": 5441,
+          "mean_total_points": 43.32,
+          "mean_closing_total_line": 42.82,
+          "home_ats_cover_rate_ex_push": 0.4911,
+          "under_rate_ex_push": 0.51204
+        }
+      ],
+      "by_outdoor_wind_bucket": [
+        {
+          "wind_bucket": "1_calm_0_to_5_mph",
+          "n_games": 1597,
+          "mean_total_points": 44.68,
+          "mean_closing_total_line": 43.13,
+          "realized_minus_closing_total_pts": 1.542,
+          "under_rate_ex_push": 0.47934,
+          "home_ats_cover_rate_ex_push": 0.49935
+        },
+        {
+          "wind_bucket": "2_light_6_to_10_mph",
+          "n_games": 2179,
+          "mean_total_points": 43.53,
+          "mean_closing_total_line": 42.87,
+          "realized_minus_closing_total_pts": 0.656,
+          "under_rate_ex_push": 0.50187,
+          "home_ats_cover_rate_ex_push": 0.48442
+        },
+        {
+          "wind_bucket": "3_moderate_11_to_14_mph",
+          "n_games": 789,
+          "mean_total_points": 42.59,
+          "mean_closing_total_line": 42.61,
+          "realized_minus_closing_total_pts": -0.021,
+          "under_rate_ex_push": 0.5437,
+          "home_ats_cover_rate_ex_push": 0.49741
+        },
+        {
+          "wind_bucket": "4_breezy_15_to_19_mph",
+          "n_games": 497,
+          "mean_total_points": 40.54,
+          "mean_closing_total_line": 42.13,
+          "realized_minus_closing_total_pts": -1.588,
+          "under_rate_ex_push": 0.57347,
+          "home_ats_cover_rate_ex_push": 0.49061
+        },
+        {
+          "wind_bucket": "5_high_wind_20plus_mph",
+          "n_games": 187,
+          "mean_total_points": 39.88,
+          "mean_closing_total_line": 40.95,
+          "realized_minus_closing_total_pts": -1.072,
+          "under_rate_ex_push": 0.55978,
+          "home_ats_cover_rate_ex_push": 0.49189
+        }
+      ]
+    },
+    "walk_forward_oos_brier_benchmarks": {
+      "common_mit_2002_2020": {
+        "window": "2002-2020 (Official 538 MIT Overlap, Post 3-Yr Burn-In)",
+        "five_thirty_eight_base_elo": {
+          "n_games": 5064,
+          "brier": 0.219412,
+          "log_loss": 0.628223,
+          "ece_10bin": 0.017714,
+          "accuracy": 0.64396
+        },
+        "five_thirty_eight_qb_elo": {
+          "n_games": 5064,
+          "brier": 0.21671,
+          "log_loss": 0.622066,
+          "ece_10bin": 0.007578,
+          "accuracy": 0.65028
+        },
+        "gse_vskf_glicko_bt": {
+          "n_games": 5064,
+          "brier": 0.217104,
+          "log_loss": 0.622866,
+          "ece_10bin": 0.012341,
+          "accuracy": 0.6483
+        },
+        "gse_market_free_walkforward_l2_ridge_lam45": {
+          "n_games": 5064,
+          "brier": 0.216588,
+          "log_loss": 0.621927,
+          "ece_10bin": 0.012541,
+          "accuracy": 0.65304
+        },
+        "paired_eb_qbelo_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.002702,
+          "sample_std_diff": 0.041576,
+          "empirical_bernstein_95_lcb": -0.002285
+        },
+        "paired_eb_gse_ridge_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.002824,
+          "sample_std_diff": 0.058761,
+          "empirical_bernstein_95_lcb": -0.002819
+        },
+        "paired_eb_gse_ridge_vs_qbelo": {
+          "mean_brier_improvement_vs_baseline": 0.000121,
+          "sample_std_diff": 0.039855,
+          "empirical_bernstein_95_lcb": -0.0048
+        },
+        "official_published_mit_elo": {
+          "n_games": 5064,
+          "brier": 0.219423,
+          "log_loss": 0.628208,
+          "ece_10bin": 0.017945,
+          "accuracy": 0.64317
+        },
+        "cleanroom_538_base_vs_official_mit_mad": 0.001997,
+        "l26_closing_market_shin_reference": {
+          "n_games": 3861,
+          "brier": 0.210977,
+          "log_loss": 0.609077,
+          "ece_10bin": 0.018659,
+          "accuracy": 0.66304
+        }
+      },
+      "common_neil_paine_mit_2002_2024": {
+        "window": "2002-2024 (Neil-Paine MIT Overlap, 23 Seasons)",
+        "five_thirty_eight_base_elo": {
+          "n_games": 6200,
+          "brier": 0.220645,
+          "log_loss": 0.631022,
+          "ece_10bin": 0.023589,
+          "accuracy": 0.64097
+        },
+        "five_thirty_eight_qb_elo": {
+          "n_games": 6200,
+          "brier": 0.217637,
+          "log_loss": 0.624108,
+          "ece_10bin": 0.008364,
+          "accuracy": 0.64823
+        },
+        "gse_vskf_glicko_bt": {
+          "n_games": 6200,
+          "brier": 0.21797,
+          "log_loss": 0.624817,
+          "ece_10bin": 0.009735,
+          "accuracy": 0.64694
+        },
+        "gse_market_free_walkforward_l2_ridge_lam45": {
+          "n_games": 6200,
+          "brier": 0.217368,
+          "log_loss": 0.623541,
+          "ece_10bin": 0.015974,
+          "accuracy": 0.65258
+        },
+        "paired_eb_qbelo_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.003009,
+          "sample_std_diff": 0.04222,
+          "empirical_bernstein_95_lcb": -0.001225
+        },
+        "paired_eb_gse_ridge_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.003278,
+          "sample_std_diff": 0.05918,
+          "empirical_bernstein_95_lcb": -0.001541
+        },
+        "paired_eb_gse_ridge_vs_qbelo": {
+          "mean_brier_improvement_vs_baseline": 0.000269,
+          "sample_std_diff": 0.038399,
+          "empirical_bernstein_95_lcb": -0.003833
+        },
+        "official_published_mit_elo": {
+          "n_games": 6200,
+          "brier": 0.220646,
+          "log_loss": 0.630997,
+          "ece_10bin": 0.022833,
+          "accuracy": 0.64048
+        },
+        "cleanroom_538_base_vs_official_mit_mad": 0.002071,
+        "l26_closing_market_shin_reference": {
+          "n_games": 4997,
+          "brier": 0.211104,
+          "log_loss": 0.609461,
+          "ece_10bin": 0.016171,
+          "accuracy": 0.6634
+        }
+      },
+      "modern_pat_era_2015_2025": {
+        "window": "2015-2025 (Modern 33-Yard PAT & Statcast Era, 11 Seasons)",
+        "five_thirty_eight_base_elo": {
+          "n_games": 3018,
+          "brier": 0.223387,
+          "log_loss": 0.637737,
+          "ece_10bin": 0.043777,
+          "accuracy": 0.63883
+        },
+        "five_thirty_eight_qb_elo": {
+          "n_games": 3018,
+          "brier": 0.218885,
+          "log_loss": 0.62728,
+          "ece_10bin": 0.018229,
+          "accuracy": 0.64877
+        },
+        "gse_vskf_glicko_bt": {
+          "n_games": 3018,
+          "brier": 0.219117,
+          "log_loss": 0.627661,
+          "ece_10bin": 0.019074,
+          "accuracy": 0.64712
+        },
+        "gse_market_free_walkforward_l2_ridge_lam45": {
+          "n_games": 3018,
+          "brier": 0.218409,
+          "log_loss": 0.62594,
+          "ece_10bin": 0.021994,
+          "accuracy": 0.65308
+        },
+        "paired_eb_qbelo_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.004502,
+          "sample_std_diff": 0.046388,
+          "empirical_bernstein_95_lcb": -0.003497
+        },
+        "paired_eb_gse_ridge_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.004978,
+          "sample_std_diff": 0.065581,
+          "empirical_bernstein_95_lcb": -0.003971
+        },
+        "paired_eb_gse_ridge_vs_qbelo": {
+          "mean_brier_improvement_vs_baseline": 0.000476,
+          "sample_std_diff": 0.034852,
+          "empirical_bernstein_95_lcb": -0.006953
+        },
+        "l26_closing_market_shin_reference": {
+          "n_games": 3017,
+          "brier": 0.212177,
+          "log_loss": 0.612024,
+          "ece_10bin": 0.01911,
+          "accuracy": 0.66125
+        }
+      },
+      "live_season_2026_to_date": {
+        "window": "2026 Completed Games To Date",
+        "five_thirty_eight_base_elo": {
+          "n_games": 167,
+          "brier": 0.221243,
+          "log_loss": 0.62883,
+          "ece_10bin": 0.112304,
+          "accuracy": 0.61677
+        },
+        "five_thirty_eight_qb_elo": {
+          "n_games": 167,
+          "brier": 0.212938,
+          "log_loss": 0.610566,
+          "ece_10bin": 0.077137,
+          "accuracy": 0.64671
+        },
+        "gse_vskf_glicko_bt": {
+          "n_games": 167,
+          "brier": 0.213269,
+          "log_loss": 0.610422,
+          "ece_10bin": 0.069698,
+          "accuracy": 0.64671
+        },
+        "gse_market_free_walkforward_l2_ridge_lam45": {
+          "n_games": 167,
+          "brier": 0.207789,
+          "log_loss": 0.599846,
+          "ece_10bin": 0.088716,
+          "accuracy": 0.66467
+        },
+        "paired_eb_qbelo_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.008305,
+          "sample_std_diff": 0.041575,
+          "empirical_bernstein_95_lcb": -0.104137
+        },
+        "paired_eb_gse_ridge_vs_base_elo": {
+          "mean_brier_improvement_vs_baseline": 0.013454,
+          "sample_std_diff": 0.058038,
+          "empirical_bernstein_95_lcb": -0.102448
+        },
+        "paired_eb_gse_ridge_vs_qbelo": {
+          "mean_brier_improvement_vs_baseline": 0.00515,
+          "sample_std_diff": 0.031376,
+          "empirical_bernstein_95_lcb": -0.105149
+        },
+        "l26_closing_market_shin_reference": {
+          "n_games": 167,
+          "brier": 0.213653,
+          "log_loss": 0.616728,
+          "ece_10bin": 0.05989,
+          "accuracy": 0.67665
+        }
+      }
+    }
+  },
+  "good_turing_unseen_mass_diagnostics": {
+    "role": "diagnostic_only_never_gate",
+    "policy_note": "Good-Turing p0 = N1 / N estimates unseen discrete type mass strictly as a diagnostic; it is permanently forbidden from acting as an execution or promotion gate.",
+    "domains": [
+      {
+        "domain": "espn_multisport_player_college_origins",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 3658,
+        "n_distinct_observed_types": 352,
+        "n1_singletons": 115,
+        "n2_doubletons": 47,
+        "n3_tripletons": 31,
+        "good_turing_unseen_mass_p0": 0.031438,
+        "good_turing_unseen_mass_se": 0.002977,
+        "turing_sample_coverage_1_minus_p0": 0.968562,
+        "singleton_type_share": 0.326705
+      },
+      {
+        "domain": "kalshi_polymarket_sports_contract_categories",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 1123,
+        "n_distinct_observed_types": 12,
+        "n1_singletons": 0,
+        "n2_doubletons": 1,
+        "n3_tripletons": 0,
+        "good_turing_unseen_mass_p0": 0.0,
+        "good_turing_unseen_mass_se": 0.0,
+        "turing_sample_coverage_1_minus_p0": 1.0,
+        "singleton_type_share": 0.0
+      },
+      {
+        "domain": "nfl_2026_referee_crew_signature_penalties",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 76,
+        "n_distinct_observed_types": 24,
+        "n1_singletons": 4,
+        "n2_doubletons": 5,
+        "n3_tripletons": 6,
+        "good_turing_unseen_mass_p0": 0.052632,
+        "good_turing_unseen_mass_se": 0.026999,
+        "turing_sample_coverage_1_minus_p0": 0.947368,
+        "singleton_type_share": 0.166667
+      },
+      {
+        "domain": "nfl_1999_2026_exact_score_pairs_scorigami",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 7444,
+        "n_distinct_observed_types": 885,
+        "n1_singletons": 240,
+        "n2_doubletons": 108,
+        "n3_tripletons": 93,
+        "good_turing_unseen_mass_p0": 0.032241,
+        "good_turing_unseen_mass_se": 0.002114,
+        "turing_sample_coverage_1_minus_p0": 0.967759,
+        "singleton_type_share": 0.271186
+      },
+      {
+        "domain": "nfl_1999_2026_exact_victory_margins",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 7444,
+        "n_distinct_observed_types": 54,
+        "n1_singletons": 4,
+        "n2_doubletons": 3,
+        "n3_tripletons": 2,
+        "good_turing_unseen_mass_p0": 0.000537,
+        "good_turing_unseen_mass_se": 0.000269,
+        "turing_sample_coverage_1_minus_p0": 0.999463,
+        "singleton_type_share": 0.074074
+      }
+    ]
+  },
+  "files": [
+    {
+      "filename": "action_public_betting_splits_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 81714,
+      "size_kb": 79.8,
+      "under_1_5mb_budget": true,
+      "sha256": "4cdfb85553f3b00a7a9e98b84431853f67dee2fbc22b01e58f5ae8fde8ab0502",
+      "row_count": 364,
+      "column_or_key_count": 58,
+      "non_null_coverage_ratio": 0.92729,
+      "license_and_governance_class": "COMMERCIAL_USE_BLOCKED_LEARN_AND_REASON_ONLY_L26",
+      "schema_columns_or_keys": [
+        "league",
+        "gameId",
+        "startTime",
+        "status",
+        "homeTeam",
+        "homeAbbrev",
+        "awayTeam",
+        "awayAbbrev",
+        "winner",
+        "totalBets",
+        "spread_home_line",
+        "spread_home_odds",
+        "spread_home_betsPct",
+        "spread_home_moneyPct",
+        "spread_home_moneyMinusBets",
+        "spread_away_line",
+        "spread_away_odds",
+        "spread_away_betsPct",
+        "spread_away_moneyPct",
+        "spread_away_moneyMinusBets",
+        "moneyline_home_odds",
+        "moneyline_home_betsPct",
+        "moneyline_home_moneyPct",
+        "moneyline_home_moneyMinusBets",
+        "moneyline_away_odds",
+        "moneyline_away_betsPct",
+        "moneyline_away_moneyPct",
+        "moneyline_away_moneyMinusBets",
+        "total_over_line",
+        "total_over_odds",
+        "total_over_betsPct",
+        "total_over_moneyPct",
+        "total_over_moneyMinusBets",
+        "total_under_line",
+        "total_under_odds",
+        "total_under_betsPct",
+        "total_under_moneyPct",
+        "total_under_moneyMinusBets",
+        "sharpSignals_spread_side",
+        "sharpSignals_spread_gap",
+        "sharpSignals_moneyline_side",
+        "sharpSignals_moneyline_gap",
+        "sharpSignals_total_side",
+        "sharpSignals_total_gap",
+        "hasSharpSignal",
+        "source",
+        "scrapedAt",
+        "is_retrospective_post_kickoff_scrape",
+        "ml_overround",
+        "ml_home_prob_mult",
+        "ml_home_prob_power",
+        "ml_home_prob_shin",
+        "ml_shin_insider_z",
+        "spread_home_prob_shin",
+        "total_over_prob_shin",
+        "commercial_use_blocked",
+        "learn_and_reason_only",
+        "target_gse_layer"
+      ]
+    },
+    {
+      "filename": "espn_multisport_players_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 231692,
+      "size_kb": 226.26,
+      "under_1_5mb_budget": true,
+      "sha256": "abc0cef854f18451081a527ecc1aa125326bd17397aa92b5509c264af5607c90",
+      "row_count": 5111,
+      "column_or_key_count": 23,
+      "non_null_coverage_ratio": 0.98132,
+      "license_and_governance_class": "LEARN_AND_REASON_ROSTER_REFERENCE",
+      "schema_columns_or_keys": [
+        "dataType",
+        "league",
+        "team",
+        "teamAbbrev",
+        "playerId",
+        "player",
+        "jersey",
+        "position",
+        "unit",
+        "age",
+        "height",
+        "weight",
+        "dateOfBirth",
+        "birthPlace",
+        "college",
+        "experienceYears",
+        "status",
+        "injured",
+        "source",
+        "scrapedAt",
+        "composite_player_key",
+        "height_inches",
+        "weight_lbs"
+      ]
+    },
+    {
+      "filename": "nfl_2026_team_scheme_clock_cap_standings.parquet",
+      "format": "parquet",
+      "size_bytes": 80615,
+      "size_kb": 78.73,
+      "under_1_5mb_budget": true,
+      "sha256": "82f4b1c519a1938c250c1062253cce805b9ec556cb7af8c4e731577283b5c866",
+      "row_count": 32,
+      "column_or_key_count": 96,
+      "non_null_coverage_ratio": 0.99316,
+      "license_and_governance_class": "LEARN_AND_REASON_SITUATIONAL_ATLAS",
+      "schema_columns_or_keys": [
+        "team_nfl",
+        "team_abbr",
+        "team_full",
+        "conference",
+        "division",
+        "head_coach",
+        "games_played_w11",
+        "wins",
+        "losses",
+        "deserved_wins",
+        "luck_wins_over_deserved",
+        "net_epa_per_play",
+        "market_rating_pts",
+        "snap_deserved_margin_pts",
+        "realized_margin_pts",
+        "snap_vs_market_gap_pts",
+        "off_snaps",
+        "ftn_charted_snaps",
+        "formation_tell_shotgun_pass_rate",
+        "formation_tell_undercenter_pass_rate",
+        "formation_tell_gap",
+        "clock_iq_score",
+        "two_min_drill_drives",
+        "two_min_drill_poe",
+        "burned_timeouts_per_game",
+        "hurry_up_trailing_sec_per_snap",
+        "closing_leading_sec_per_snap",
+        "cap_total_millions",
+        "cap_on_field_millions",
+        "cap_on_field_pct",
+        "cap_ir_millions",
+        "cap_idle_millions",
+        "scheme_headline",
+        "window_scope_note",
+        "off_proe_val",
+        "off_proe_z",
+        "off_early_val",
+        "off_early_z",
+        "off_gun_val",
+        "off_gun_z",
+        "off_nohuddle_val",
+        "off_nohuddle_z",
+        "off_motion_val",
+        "off_motion_z",
+        "off_pa_val",
+        "off_pa_z",
+        "off_screen_val",
+        "off_screen_z",
+        "off_rpo_val",
+        "off_rpo_z",
+        "off_deep_val",
+        "off_deep_z",
+        "off_middle_val",
+        "off_middle_z",
+        "off_outside_val",
+        "off_outside_z",
+        "off_pace_val",
+        "off_pace_z",
+        "def_blitz_val",
+        "def_blitz_z",
+        "def_rush5_val",
+        "def_rush5_z",
+        "def_box_val",
+        "def_box_z",
+        "def_heavy_val",
+        "def_heavy_z",
+        "def_dproe_val",
+        "def_dproe_z",
+        "def_ddeep_val",
+        "def_ddeep_z",
+        "gaps_left_end_n",
+        "gaps_left_end_epa",
+        "gaps_right_tackle_n",
+        "gaps_right_tackle_epa",
+        "gaps_right_end_n",
+        "gaps_right_end_epa",
+        "gaps_middle_n",
+        "gaps_middle_epa",
+        "gaps_left_guard_n",
+        "gaps_left_guard_epa",
+        "gaps_left_tackle_n",
+        "gaps_left_tackle_epa",
+        "gaps_right_guard_n",
+        "gaps_right_guard_epa",
+        "passMap_deep_middle_n",
+        "passMap_deep_middle_epa",
+        "passMap_short_right_n",
+        "passMap_short_right_epa",
+        "passMap_short_left_n",
+        "passMap_short_left_epa",
+        "passMap_deep_left_n",
+        "passMap_deep_left_epa",
+        "passMap_short_middle_n",
+        "passMap_short_middle_epa",
+        "passMap_deep_right_n",
+        "passMap_deep_right_epa"
+      ]
+    },
+    {
+      "filename": "nfl_2026_market_and_wp_flips_games.parquet",
+      "format": "parquet",
+      "size_bytes": 16866,
+      "size_kb": 16.47,
+      "under_1_5mb_budget": true,
+      "sha256": "e13b7ff10f60887d738db709a7b4c6c5ebc33682d25e379af61661df03932742",
+      "row_count": 161,
+      "column_or_key_count": 17,
+      "non_null_coverage_ratio": 1.0,
+      "license_and_governance_class": "LEARN_AND_REASON_SITUATIONAL_ATLAS",
+      "schema_columns_or_keys": [
+        "slug",
+        "week",
+        "home_nfl",
+        "away_nfl",
+        "spread_line_home_fav_pos",
+        "pregame_home_wp",
+        "postgame_home_score",
+        "postgame_away_score",
+        "postgame_real_margin",
+        "postgame_snap_deserved_margin",
+        "postgame_deserved_vs_line_gap",
+        "postgame_real_cover",
+        "postgame_snap_cover",
+        "postgame_n_top_wp_flips",
+        "postgame_n_outcome_reversing_plays",
+        "postgame_max_single_play_wp_gain",
+        "postgame_top_flip_play_kind"
+      ]
+    },
+    {
+      "filename": "nfl_stadium_acoustics_and_turf_injuries.parquet",
+      "format": "parquet",
+      "size_bytes": 25386,
+      "size_kb": 24.79,
+      "under_1_5mb_budget": true,
+      "sha256": "82e9e84a05c60b8f0c76b4135e717d5f5badbf4710a7535966a23475b38b34f7",
+      "row_count": 47,
+      "column_or_key_count": 34,
+      "non_null_coverage_ratio": 0.93429,
+      "license_and_governance_class": "LEARN_AND_REASON_SITUATIONAL_ATLAS",
+      "schema_columns_or_keys": [
+        "key",
+        "sid",
+        "stadium",
+        "team_id",
+        "team_slug",
+        "team_abbr",
+        "team_nfl",
+        "team_name",
+        "team_full",
+        "first",
+        "last",
+        "current",
+        "roof",
+        "n",
+        "noise",
+        "fsEff",
+        "toEff",
+        "t3Eff",
+        "pre",
+        "fs",
+        "homeWin",
+        "cover",
+        "att",
+        "late",
+        "rank",
+        "z",
+        "venue_cohort",
+        "surface_class",
+        "turf_surface_detail",
+        "turf_sample_games",
+        "lower_body_inj_per_game",
+        "all_inj_per_game",
+        "severe_inj_per_game",
+        "knee_inj_per_game"
+      ]
+    },
+    {
+      "filename": "nfl_referee_history_and_2026_crews.parquet",
+      "format": "parquet",
+      "size_bytes": 21777,
+      "size_kb": 21.27,
+      "under_1_5mb_budget": true,
+      "sha256": "fb2a42de6e0ac79706eeb1287bf58f3b67b0068ca3712a70a988735ffdee92ed",
+      "row_count": 45,
+      "column_or_key_count": 29,
+      "non_null_coverage_ratio": 0.76245,
+      "license_and_governance_class": "LEARN_AND_REASON_SITUATIONAL_ATLAS",
+      "schema_columns_or_keys": [
+        "slug",
+        "name",
+        "first",
+        "last",
+        "active",
+        "games",
+        "playoffs",
+        "superBowls",
+        "flagsPg",
+        "flagsEx",
+        "homeWin",
+        "homeCover",
+        "over",
+        "homeShare",
+        "dpiEx",
+        "holdEx",
+        "roughEx",
+        "presnapEx",
+        "homeWinZ",
+        "overZ",
+        "games_2026",
+        "flags_2026",
+        "flags_pg_2026",
+        "penalty_yds_pg_2026",
+        "wp_swing_pg_2026",
+        "home_flag_share_2026",
+        "late_flags_pg_2026",
+        "tds_erased_2026",
+        "flags_rank_2026"
+      ]
+    },
+    {
+      "filename": "nfl_2026_situational_atlas_tables.json",
+      "format": "json",
+      "size_bytes": 320061,
+      "size_kb": 312.56,
+      "under_1_5mb_budget": true,
+      "sha256": "7216c72e664611d8c50f040512c6c9ce8f6b357d65594a16d6e6cdf99c597d65",
+      "row_count": 37,
+      "column_or_key_count": 5,
+      "non_null_coverage_ratio": 1.0,
+      "license_and_governance_class": "LEARN_AND_REASON_SITUATIONAL_ATLAS",
+      "schema_columns_or_keys": [
+        "bundle_source",
+        "total_csv_files_in_archive_2",
+        "parquet_tables_emitted",
+        "json_lookup_tables_count",
+        "tables"
+      ]
+    },
+    {
+      "filename": "kalshi_polymarket_sports_price_gaps_nov2026.parquet",
+      "format": "parquet",
+      "size_bytes": 36364,
+      "size_kb": 35.51,
+      "under_1_5mb_budget": true,
+      "sha256": "1cbaa7f810a8e13148c1881bc11025e5560982aaeef55d173a94403959bbf699",
+      "row_count": 1123,
+      "column_or_key_count": 14,
+      "non_null_coverage_ratio": 1.0,
+      "license_and_governance_class": "POLYMARKET_COMPLIANCE_HOLD_LEARN_AND_REASON_ONLY",
+      "schema_columns_or_keys": [
+        "event",
+        "outcome",
+        "kalshi_yes_cents",
+        "polymarket_yes_cents",
+        "gap_cents",
+        "best_venue",
+        "snapshot_utc",
+        "sport_category",
+        "kalshi_yes_prob",
+        "polymarket_yes_prob",
+        "abs_gap_cents",
+        "gross_cross_venue_cost_before_fees",
+        "polymarket_compliance_hold",
+        "learn_and_reason_only"
+      ]
+    },
+    {
+      "filename": "nfl_2026_opening_closing_odds_clv.parquet",
+      "format": "parquet",
+      "size_bytes": 40382,
+      "size_kb": 39.44,
+      "under_1_5mb_budget": true,
+      "sha256": "ed7b22e97824971dd6672a8f5bbc2bdfbfbb82dcab918b58119937f73b3f5d56",
+      "row_count": 162,
+      "column_or_key_count": 40,
+      "non_null_coverage_ratio": 0.99954,
+      "license_and_governance_class": "LEARN_AND_REASON_MARKET_CLV_REFERENCE",
+      "schema_columns_or_keys": [
+        "game_id",
+        "date_et",
+        "start_time_utc",
+        "season",
+        "season_type",
+        "stage",
+        "round",
+        "week",
+        "home_team",
+        "away_team",
+        "home_team_id",
+        "away_team_id",
+        "home_score",
+        "away_score",
+        "overtime",
+        "bookmakers",
+        "open_home_win_prob",
+        "close_home_win_prob",
+        "close_fair_home_odds",
+        "close_fair_away_odds",
+        "open_spread_home",
+        "close_spread_home",
+        "close_home_cover_prob",
+        "open_total",
+        "close_total",
+        "close_over_prob",
+        "moneyline_winner",
+        "favorite",
+        "favorite_won",
+        "ats_result",
+        "ats_margin",
+        "ats_result_open",
+        "total_result",
+        "total_margin",
+        "total_result_open",
+        "open_to_close_prob_move",
+        "log_odds_clv_move_home",
+        "spread_line_move_home",
+        "total_line_move",
+        "close_fair_prob_sum_check"
+      ]
+    },
+    {
+      "filename": "vakyr_soccer_prematch_calibration_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 12556,
+      "size_kb": 12.26,
+      "under_1_5mb_budget": true,
+      "sha256": "f1d6256cbe0290f43f94aa5598210115a4e9ac27ff16500299886c034cbfbf2b",
+      "row_count": 180,
+      "column_or_key_count": 9,
+      "non_null_coverage_ratio": 1.0,
+      "license_and_governance_class": "CC_BY_4_0_VAKYR_PREMATCH_CALIBRATION",
+      "schema_columns_or_keys": [
+        "month",
+        "market",
+        "bin_low",
+        "bin_high",
+        "n",
+        "mean_predicted",
+        "observed_rate",
+        "calibration_residual_obs_minus_pred",
+        "abs_calibration_error"
+      ]
+    },
+    {
+      "filename": "vakyr_calibration_and_pinnacle_devig_audit.json",
+      "format": "json",
+      "size_bytes": 4937,
+      "size_kb": 4.82,
+      "under_1_5mb_budget": true,
+      "sha256": "4efad3dc24fe5045a5c8e8f54302e0bb90f9909200bc6f56e8d73fd5eab245fc",
+      "row_count": 7,
+      "column_or_key_count": 3,
+      "non_null_coverage_ratio": 1.0,
+      "license_and_governance_class": "CC_BY_4_0_AND_CLEANROOM_PINNACLE_DEVIG_MATH",
+      "schema_columns_or_keys": [
+        "vakyr_prematch_calibration_cc_by_4_0",
+        "drive_item_7_pinnacle_ipynb_forensic_audit",
+        "cleanroom_devig_and_clv_benchmarks"
+      ]
+    },
+    {
+      "filename": "nflverse_nfldata_games_1999_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 388106,
+      "size_kb": 379.01,
+      "under_1_5mb_budget": true,
+      "sha256": "0be51a9e2e237abcc3f202627b73c7b6d0f7f68a0df7f13436700029a2eeb21f",
+      "row_count": 7548,
+      "column_or_key_count": 46,
+      "non_null_coverage_ratio": 0.90085,
+      "license_and_governance_class": "CC_BY_4_0_NFLVERSE_NFLDATA",
+      "schema_columns_or_keys": [
+        "game_id",
+        "season",
+        "game_type",
+        "week",
+        "gameday",
+        "weekday",
+        "gametime",
+        "away_team",
+        "away_score",
+        "home_team",
+        "home_score",
+        "location",
+        "result",
+        "total",
+        "overtime",
+        "old_game_id",
+        "gsis",
+        "nfl_detail_id",
+        "pfr",
+        "pff",
+        "espn",
+        "ftn",
+        "away_rest",
+        "home_rest",
+        "away_moneyline",
+        "home_moneyline",
+        "spread_line",
+        "away_spread_odds",
+        "home_spread_odds",
+        "total_line",
+        "under_odds",
+        "over_odds",
+        "div_game",
+        "roof",
+        "surface",
+        "temp",
+        "wind",
+        "away_qb_id",
+        "home_qb_id",
+        "away_qb_name",
+        "home_qb_name",
+        "away_coach",
+        "home_coach",
+        "referee",
+        "stadium_id",
+        "stadium"
+      ]
+    },
+    {
+      "filename": "fivethirtyeight_nfl_elo_and_qbelo_1999_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 704516,
+      "size_kb": 688.0,
+      "under_1_5mb_budget": true,
+      "sha256": "1dde04c684515dba7d75e4110eddc73fe838f2d2c5ab8e7c97eb69910a9312b4",
+      "row_count": 7444,
+      "column_or_key_count": 27,
+      "non_null_coverage_ratio": 0.97997,
+      "license_and_governance_class": "MIT_AND_CC_BY_4_0_CLEANROOM_538_QBELO_VSKF_RIDGE",
+      "schema_columns_or_keys": [
+        "game_id",
+        "season",
+        "week",
+        "game_type",
+        "gameday",
+        "home_team",
+        "away_team",
+        "home_franchise",
+        "away_franchise",
+        "neutral_site",
+        "away_travel_miles",
+        "home_qb_name",
+        "away_qb_name",
+        "elo_home_pre",
+        "elo_away_pre",
+        "qbelo_home_adj_pts",
+        "qbelo_away_adj_pts",
+        "prob_home_official_mit",
+        "prob_home_fte2020_mit",
+        "prob_home_538_base_clean",
+        "prob_home_538_qbelo_clean",
+        "prob_home_gse_vskf",
+        "prob_home_gse_ridge_wf",
+        "prob_home_l26_market_shin",
+        "postgame_home_score",
+        "postgame_away_score",
+        "postgame_home_win"
+      ]
+    },
+    {
+      "filename": "sportsdataverse_cleanroom_geometry_and_schemas.json",
+      "format": "json",
+      "size_bytes": 3876,
+      "size_kb": 3.79,
+      "under_1_5mb_budget": true,
+      "sha256": "8988192b5f9574b2252816e7ffe73bd64992938ca0e6b3e99b5f930ee7597ddc",
+      "row_count": 4,
+      "column_or_key_count": 2,
+      "non_null_coverage_ratio": 1.0,
+      "license_and_governance_class": "CLEANROOM_PUBLIC_RULEBOOK_GEOMETRY_AND_MIT_SDV_SCHEMAS",
+      "schema_columns_or_keys": [
+        "sportypy_gpl3_cleanroom_quarantine",
+        "sportsdataverse_mit_package_and_release_schemas"
+      ]
+    }
+  ]
+}

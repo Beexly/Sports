@@ -1751,10 +1751,27 @@ def deduplicate_motif_sweep_corpus_and_score_graph(
                 recs.append(json.loads(s))
         file_records[bn] = recs
 
-    # Stream A: Canonical MANIFEST stream (`15,326` raw -> `15,325` unique):
-    # Base 3 merged files (already holding Nov 15 PM .. Nov 18 PM deltas) + standalone Nov 14-15 + standalone Nov 19-28
-    manifest_files: List[str] = []
+    # Separate canonical 66-file Nov 14 - Nov 28 AM MANIFEST snapshot (`15,326` raw -> `15,325` unique)
+    # from post-Nov-28-AM delta files (e.g. `delta-2026-11-28-x-pm.jsonl` and later)
+    canonical_66_basenames: List[str] = []
+    post_nov28_am_basenames: List[str] = []
     for bn in ordered_basenames:
+        if bn.startswith("delta-2026-11-") and (
+            bn[len("delta-") : len("delta-") + 10] > "2026-11-28"
+            or bn.startswith("delta-2026-11-28-x-pm")
+            or bn.startswith("delta-2026-11-28-ig-pm")
+            or bn.startswith("delta-2026-11-28-x-analytics-pm")
+        ):
+            post_nov28_am_basenames.append(bn)
+        elif bn.startswith("delta-2026-12-"):
+            post_nov28_am_basenames.append(bn)
+        else:
+            canonical_66_basenames.append(bn)
+
+    # Stream A: Canonical MANIFEST stream (`15,326` raw -> `15,325` unique):
+    # Base 3 merged files (already holding Nov 15 PM .. Nov 18 PM deltas) + standalone Nov 14-15 + standalone Nov 19-28 AM
+    manifest_files: List[str] = []
+    for bn in canonical_66_basenames:
         if bn in ("ig-for-you-feed.jsonl", "x-for-you-feed.jsonl", "x-analytics-feed.jsonl"):
             manifest_files.append(bn)
         elif bn.startswith(("ig-for-you-feed-2026-11-14", "ig-for-you-feed-2026-11-15")):
@@ -1769,8 +1786,11 @@ def deduplicate_motif_sweep_corpus_and_score_graph(
     manifest_raw = [rec for bn in manifest_files for rec in file_records[bn]]
     manifest_dedup = deduplicate_jsonl_records(manifest_raw)
 
-    all_raw = [rec for bn in ordered_basenames for rec in file_records[bn]]
+    all_raw = [rec for bn in canonical_66_basenames for rec in file_records[bn]]
     all_dedup = deduplicate_jsonl_records(all_raw)
+
+    extended_raw = [rec for bn in ordered_basenames for rec in file_records[bn]]
+    extended_dedup = deduplicate_jsonl_records(extended_raw)
 
     # Build bipartite corpus graph (Author -> Metric/Tool) & compute power-iteration PageRank
     nodes: Dict[str, int] = {}
@@ -1839,7 +1859,8 @@ def deduplicate_motif_sweep_corpus_and_score_graph(
     res = {
         "finding_id": "F9_SWEEP_CORPUS_DEDUP_AND_BETR_PAGERANK_GRAPH",
         "git_ref": git_ref,
-        "distinct_jsonl_files_scanned": len(ordered_basenames),
+        "distinct_jsonl_files_scanned": len(canonical_66_basenames),
+        "total_jsonl_files_including_post_nov28_am": len(ordered_basenames),
         "manifest_stream_files_count": len(manifest_files),
         "manifest_raw_records": manifest_dedup["raw_records_count"],
         "manifest_unique_records": manifest_dedup["unique_lane_item_key_count"],
@@ -1847,6 +1868,9 @@ def deduplicate_motif_sweep_corpus_and_score_graph(
         "manifest_duplicate_items": manifest_dedup["duplicates"],
         "all_66_files_raw_lines": all_dedup["raw_records_count"],
         "all_66_files_unique_records": all_dedup["unique_lane_item_key_count"],
+        "post_nov28_am_delta_files": post_nov28_am_basenames,
+        "post_nov28_am_delta_records": sum(len(file_records[bn]) for bn in post_nov28_am_basenames),
+        "including_post_nov28_am_unique_records": extended_dedup["unique_lane_item_key_count"],
         "globally_distinct_item_keys": manifest_dedup["globally_distinct_item_key_count"],
         "lane_unique_counts": dict(sorted(lane_unique_counts.items())),
         "verdict_grade_counts": dict(sorted(verdict_counts.items())),

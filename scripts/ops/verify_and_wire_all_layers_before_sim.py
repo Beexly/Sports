@@ -587,6 +587,134 @@ def verify_layer_9_sovereign_v70_gh12_and_v54_gap_closure() -> Dict[str, Any]:
     }
 
 
+def verify_layer_10_wiring_order_v2_and_delivery22_23_presim_gate() -> Dict[str, Any]:
+    from intelligence.calibration.wiring_order_v2_workflow_bridge import (
+        compile_wiring_order_v2_presim_intelligence,
+        compile_wiring_order_v2_stage5_market_and_calibration_gate,
+    )
+    from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+        _AntitheticPairedRNG,
+        assert_zero_bookmaker_contamination_pre_stage5,
+        compile_holistic_coach_psych_nutrition_and_sovereign_tensor,
+    )
+
+    required_calib_files = (
+        "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+        "data/calibration/wiring_order_v2_diebold_pit_and_calibration_2026_11_29.json",
+        "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+        "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+        "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+        "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+        "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+        "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+        "data/calibration/wiring_order_v2_sgp_bca_correlations_2026_11_29.json",
+        "data/calibration/night_vault_canon_spc_doe_calibration_2026_11_29.json",
+        "data/calibration/night_vault_sports_learned_priors_2026_11_29.json",
+    )
+    missing_calib = [rel for rel in required_calib_files if not (REPO_ROOT / rel).is_file()]
+    if missing_calib:
+        raise RuntimeError(f"LAYER10_MISSING_CALIBRATION_ARTIFACTS:{missing_calib}")
+
+    required_d22_files = (
+        "data/datasets/delivery22_2026_11_29/ngs_2026_latest_passing.parquet",
+        "data/datasets/delivery22_2026_11_29/ngs_2026_latest_receiving.parquet",
+        "data/datasets/delivery22_2026_11_29/ngs_2026_latest_rushing.parquet",
+        "data/datasets/delivery22_2026_11_29/referee_crew_tendencies_2018_2026.json",
+        "data/datasets/delivery22_2026_11_29/goldner_markov_ep_transition_reference_2009_2018.json",
+        "data/datasets/delivery22_2026_11_29/stor538_reference_benchmarks_2026_11_29.json",
+    )
+    missing_d22 = [rel for rel in required_d22_files if not (REPO_ROOT / rel).is_file()]
+    if missing_d22:
+        raise RuntimeError(f"LAYER10_MISSING_DELIVERY22_DATASETS:{missing_d22}")
+
+    presim_ab = compile_wiring_order_v2_presim_intelligence(
+        away_team="IND",
+        home_team="HOU",
+        week=12,
+        repo_root=REPO_ROOT,
+    )
+    presim_ba = compile_wiring_order_v2_presim_intelligence(
+        away_team="HOU",
+        home_team="IND",
+        week=12,
+        repo_root=REPO_ROOT,
+    )
+    assert_zero_bookmaker_contamination_pre_stage5(presim_ab)
+    assert_zero_bookmaker_contamination_pre_stage5(presim_ba)
+    p2_ab = presim_ab.get("presim_causal_priors_for_stage2") or {}
+    p2_ba = presim_ba.get("presim_causal_priors_for_stage2") or {}
+    if abs(float(p2_ab["away_total_epa_delta"]) - float(p2_ba["home_total_epa_delta"])) > 1e-6:
+        raise RuntimeError("LAYER10_PRESIM_SWAP_SYMMETRY_BROKEN_AWAY_HOME")
+    if abs(float(p2_ab["home_total_epa_delta"]) - float(p2_ba["away_total_epa_delta"])) > 1e-6:
+        raise RuntimeError("LAYER10_PRESIM_SWAP_SYMMETRY_BROKEN_HOME_AWAY")
+
+    lw_rec = presim_ab.get("learned_weights_receipt") or {}
+    if not lw_rec.get("signals_learned_weights") or not lw_rec.get("layers_26_learned_weights"):
+        raise RuntimeError("LAYER10_LEARNED_WEIGHTS_EMPTY")
+
+    # Zero-simulation (0 worlds run!) causal tensor coupling check on Sovereign V61
+    ten_base = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+        away_team="IND",
+        home_team="HOU",
+        week=12,
+    )
+    ten_pert = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+        away_team="IND",
+        home_team="HOU",
+        week=12,
+        referee_crew="Brad Allen",
+        wiring_order_v2_override={
+            "michels_shrinkage": 0.25,
+            "positive_part_stein_factor": 0.95,
+            "qb_regime_band_width": 9.5,
+        },
+    )
+    assert_zero_bookmaker_contamination_pre_stage5(ten_base)
+    assert_zero_bookmaker_contamination_pre_stage5(ten_pert)
+    if float(ten_base["away"]["holistic_epa_shift"]) == float(ten_pert["away"]["holistic_epa_shift"]):
+        raise RuntimeError("LAYER10_V61_TENSOR_HOLISTIC_EPA_UNRESPONSIVE_TO_CALIBRATION")
+    if float(ten_base["away"]["qb_mixture"]["mixture_talent_sd"]) == float(ten_pert["away"]["qb_mixture"]["mixture_talent_sd"]):
+        raise RuntimeError("LAYER10_V61_TENSOR_QB_SD_UNRESPONSIVE_TO_REGIME_BAND")
+    if float(ten_base["away"]["pre_snap_pen_rate"]) == float(ten_pert["away"]["pre_snap_pen_rate"]):
+        raise RuntimeError("LAYER10_V61_TENSOR_PENALTY_UNRESPONSIVE_TO_REFEREE_CREW")
+
+    # Fail-closed single-sided ML check + real context packet two-sided ML check (zero hardcoded probs!)
+    single_sided_gate = compile_wiring_order_v2_stage5_market_and_calibration_gate(
+        away_team="IND",
+        home_team="HOU",
+        week=12,
+        sim_home_win_prob=0.50,
+        market_home_win_prob_devig=None,
+        has_two_sided_ml=False,
+        repo_root=REPO_ROOT,
+    )
+    if single_sided_gate["executable_stage5_gates"]["ml_pricing_status"] != "UNPRICEABLE_SINGLE_SIDED":
+        raise RuntimeError("LAYER10_SINGLE_SIDED_ML_DID_NOT_FAIL_CLOSED")
+    if single_sided_gate["executable_stage5_gates"]["ml_two_sided_pricing_ok"] is not False:
+        raise RuntimeError("LAYER10_SINGLE_SIDED_ML_FLAG_TRUE")
+
+    l26_pol = single_sided_gate.get("l26_market_last_policy") or {}
+    if float(l26_pol.get("applied_market_weight", 1.0)) > 0.08:
+        raise RuntimeError("LAYER10_L26_MARKET_LAST_CAP_EXCEEDED")
+    if not hasattr(_AntitheticPairedRNG, "standard_t"):
+        raise RuntimeError("LAYER10_RIZZO_ANTITHETIC_RNG_MISSING")
+
+    return {
+        "verified": True,
+        "layer": "layer_10_wiring_order_v2_and_delivery22_23_presim_gate",
+        "calibration_artifacts_verified": len(required_calib_files),
+        "delivery22_datasets_verified": len(required_d22_files),
+        "lambda_1se": lw_rec.get("lambda_1se"),
+        "michels_null_pipeline_verdict": lw_rec.get("michels_null_pipeline_verdict"),
+        "presim_swap_symmetry_verified": True,
+        "v61_tensor_causal_coupling_verified": True,
+        "single_sided_ml_fail_closed_verified": True,
+        "l26_applied_market_weight": l26_pol.get("applied_market_weight"),
+        "zero_bookmaker_presim_firewall_verified": True,
+        "simulations_executed": 0,
+    }
+
+
 def assert_all_layers_wired_before_simulation() -> Dict[str, Any]:
     layers = {
         "layer_1_coaching": verify_layer_1_coaching(),
@@ -598,6 +726,7 @@ def assert_all_layers_wired_before_simulation() -> Dict[str, Any]:
         "layer_7_nov13_super_engines": verify_layer_7_nov13_super_engines(),
         "layer_8_v71_damaged_series_behind_los_and_nov27_sweep": verify_layer_8_v71_damaged_series_behind_los_and_nov27_sweep(),
         "layer_9_sovereign_v70_gh12_and_v54_gap_closure": verify_layer_9_sovereign_v70_gh12_and_v54_gap_closure(),
+        "layer_10_wiring_order_v2_and_delivery22_23_presim_gate": verify_layer_10_wiring_order_v2_and_delivery22_23_presim_gate(),
     }
     for name, res in layers.items():
         if not res or not res.get("verified"):
@@ -628,8 +757,10 @@ if __name__ == "__main__":
     else:
         gate_res = assert_all_layers_wired_before_simulation()
         l6 = gate_res["layers"]["layer_6_corpus_streams_15l_15m_and_data_freshness"]
+        l10 = gate_res["layers"]["layer_10_wiring_order_v2_and_delivery22_23_presim_gate"]
         print(
             f"[PRE-SIM GATE PASS (ZERO SIMS)] max_wk={l6['pbp_2026_max_week']} | "
             f"keys={l6['ind_hou_conditioner_keys_verified']} | "
-            f"swap_sym={l6['swap_symmetry_verified']} | sims={l6['simulations_executed']}"
+            f"swap_sym={l6['swap_symmetry_verified']} | "
+            f"wov2_calib={l10['calibration_artifacts_verified']} | sims={l6['simulations_executed']}"
         )

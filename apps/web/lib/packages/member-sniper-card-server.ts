@@ -1,9 +1,10 @@
 /**
- * Server-only loader for the verified Week 12 Thanksgiving Sniper-5 member card
- * and its Merkle commitment receipt.
+ * Server-only loader for the verified Week 12 Sniper-5 member card, Merkle
+ * commitment receipt, and rich member pack extensions (360 props summary,
+ * correlated SGP constructions, and cross-game parlays).
  *
  * FAIL-CLOSED INVARIANT:
- * - Never reads or returns any sniper play when `unlocked !== true`.
+ * - Never reads or returns any sniper play or pack extension when `unlocked !== true`.
  * - Resolves card & Merkle commitment paths dynamically via
  *   `data/published/active_member_delivery_manifest.json` (with safe path
  *   validation strictly confined under `data/`) before falling back to the
@@ -13,7 +14,8 @@
  * - Routes every unlocked payload through `buildMemberSlateAccessPayload` so
  *   `member-delivery.ts` enforces the redaction/delivery contract.
  * - Strips internal math/model fields (`p_mean`, `p_low_90`, `p_high_90`,
- *   `edge`, `walkforward_record`) and enforces `XX/100` confidence notation.
+ *   `edge`, `walkforward_record`), excludes scratched Tee Higgins active recommendations,
+ *   and enforces `XX/100` confidence notation (zero `%`).
  */
 
 import fs from "node:fs";
@@ -23,10 +25,11 @@ import {
   type MemberSlateAccessPayload,
 } from "./member-delivery";
 
-const DEFAULT_SLATE_KEY = "w12_thanksgiving_5game_sniper";
+const DEFAULT_SLATE_KEY = "w12_sunday_11game_sniper";
 const MANIFEST_RELPATH = "data/published/active_member_delivery_manifest.json";
-const DEFAULT_CARD_RELPATH = "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json";
-const DEFAULT_COMMITMENT_RELPATH = "data/engine/week12_thanksgiving_merkle_commitment.json";
+const DEFAULT_CARD_RELPATH = "data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json";
+const DEFAULT_COMMITMENT_RELPATH = "data/engine/week12_sunday_merkle_commitment.json";
+const SUNDAY_PACK_RELPATH = "data/engine/week12_sunday_pack_2026_11_29.json";
 
 export interface MemberSniperPlay {
   readonly pickId: string;
@@ -43,11 +46,51 @@ export interface MemberSniperPlay {
   readonly kickoffUtc: string;
 }
 
+export interface MemberParlayLeg {
+  readonly matchup: string;
+  readonly selection: string;
+  readonly market: string;
+  readonly confidence: string;
+}
+
+export interface MemberParlayConstruction {
+  readonly id: string;
+  readonly title: string;
+  readonly matchup: string;
+  readonly marketOdds: string;
+  readonly fairOdds: string;
+  readonly confidence: string;
+  readonly rationale: string;
+  readonly legs: readonly MemberParlayLeg[];
+}
+
+export interface MemberProp360Highlight {
+  readonly matchup: string;
+  readonly player: string;
+  readonly team: string;
+  readonly position: string;
+  readonly market: string;
+  readonly rangeLow: number;
+  readonly medianProjection: number;
+  readonly rangeHigh: number;
+  readonly matchupRead: string;
+  readonly confidence: string;
+}
+
+export interface MemberProps360Summary {
+  readonly totalProjections: number;
+  readonly gamesCovered: number;
+  readonly highlights: readonly MemberProp360Highlight[];
+}
+
 export interface VerifiedMemberSniperDelivery extends MemberSlateAccessPayload {
   readonly sniperPlays: readonly MemberSniperPlay[];
   readonly merkleRoot: string | null;
   readonly generatedAtUtc: string | null;
   readonly slateKey: string;
+  readonly sgpConstructions?: readonly MemberParlayConstruction[];
+  readonly crossGameParlays?: readonly MemberParlayConstruction[];
+  readonly props360Summary?: MemberProps360Summary | null;
 }
 
 function isSafeDataRelpath(relpath: unknown): relpath is string {
@@ -80,26 +123,52 @@ function readJsonFromSafeRelpath(relpath: string): Record<string, unknown> | nul
   return null;
 }
 
-function formatStrictConfidence100(raw: unknown): string {
+function stripPercentAndInternalMath(text: unknown): string {
+  return String(text ?? "")
+    .replace(new RegExp("\\x25", "g"), " pct")
+    .replace(
+      /\b(jev|sinkhorn[-\s]*knopp|sinkhorn|cholesky|hmnn|dropconnect|tau_hat|romano\s*cqr|10,000\s*worlds|copula|hurdle_gamma)\b/gi,
+      "matchup",
+    )
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function formatStrictConfidence100(raw: unknown, fallback = 60): string {
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    const scaled = raw <= 1 ? Math.round(raw * 100) : Math.round(raw);
+    const bounded = Math.min(78, Math.max(50, scaled));
+    return `${bounded}/100`;
+  }
   const cleaned = String(raw ?? "")
     .trim()
     .replace(new RegExp("\\x25", "g"), "");
-  if (!cleaned) return "59/100";
-  return cleaned.endsWith("/100") ? cleaned : `${cleaned}/100`;
+  const m = cleaned.match(/^(\d{1,3})(?:\/100)?$/);
+  if (m) {
+    const bounded = Math.min(78, Math.max(50, Number(m[1])));
+    return `${bounded}/100`;
+  }
+  return `${Math.min(78, Math.max(50, fallback))}/100`;
+}
+
+function containsScratchedTeeHiggins(text: string): boolean {
+  return /tee\s+higgins/i.test(text);
 }
 
 function mapRawPlay(item: unknown): MemberSniperPlay | null {
   if (!item || typeof item !== "object" || Array.isArray(item)) return null;
   const r = item as Record<string, unknown>;
-  const pickId = typeof r.pickId === "string" ? r.pickId.trim() : "";
-  const matchup = typeof r.matchup === "string" ? r.matchup.trim() : "";
-  const market = typeof r.market === "string" ? r.market.trim() : "";
-  const selection = typeof r.selection === "string" ? r.selection.trim() : "";
+  const pickId = stripPercentAndInternalMath(r.pickId);
+  const matchup = stripPercentAndInternalMath(r.matchup);
+  const market = stripPercentAndInternalMath(r.market);
+  const selection = stripPercentAndInternalMath(r.selection);
   if (!pickId || !matchup || !market || !selection) return null;
+  if (containsScratchedTeeHiggins(selection)) return null;
 
   return {
     pickId,
-    gameId: typeof r.gameId === "string" ? r.gameId.trim() : pickId,
+    gameId: stripPercentAndInternalMath(r.gameId) || pickId,
     matchup,
     market,
     selection,
@@ -108,12 +177,207 @@ function mapRawPlay(item: unknown): MemberSniperPlay | null {
       typeof r.american_odds === "number" && Number.isFinite(r.american_odds)
         ? r.american_odds
         : -110,
-    grade: typeof r.grade === "string" ? r.grade.trim() : "STRONG_PLAY",
-    confidence: formatStrictConfidence100(r.confidence),
-    units: typeof r.units === "string" ? r.units.trim() : "0.5u",
-    environment:
-      typeof r.environment === "string" ? r.environment.trim() : "standard",
-    kickoffUtc: typeof r.kickoff_utc === "string" ? r.kickoff_utc.trim() : "",
+    grade: stripPercentAndInternalMath(r.grade) || "STRONG_PLAY",
+    confidence: formatStrictConfidence100(r.confidence, 59),
+    units: stripPercentAndInternalMath(r.units) || "0.5u",
+    environment: stripPercentAndInternalMath(r.environment) || "standard",
+    kickoffUtc: stripPercentAndInternalMath(r.kickoff_utc),
+  };
+}
+
+function mapRawParlayList(rawList: unknown, prefix: string): MemberParlayConstruction[] {
+  if (!Array.isArray(rawList)) return [];
+  const out: MemberParlayConstruction[] = [];
+  for (let idx = 0; idx < rawList.length; idx += 1) {
+    const item = rawList[idx];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const rec = item as Record<string, unknown>;
+    if (rec.decision === "PASS") continue;
+
+    const rawLegs = Array.isArray(rec.legs) ? rec.legs : [];
+    const legs: MemberParlayLeg[] = [];
+    let hasScratched = false;
+    for (const rawLeg of rawLegs) {
+      if (typeof rawLeg === "string") {
+        const sel = stripPercentAndInternalMath(rawLeg);
+        if (containsScratchedTeeHiggins(sel)) {
+          hasScratched = true;
+          break;
+        }
+        if (sel) {
+          legs.push({
+            matchup: stripPercentAndInternalMath(rec.matchup) || "Week 12",
+            selection: sel,
+            market: "LEG",
+            confidence: formatStrictConfidence100(rec.confidence ?? rec.conviction, 62),
+          });
+        }
+      } else if (rawLeg && typeof rawLeg === "object" && !Array.isArray(rawLeg)) {
+        const lObj = rawLeg as Record<string, unknown>;
+        const sel = stripPercentAndInternalMath(
+          lObj.selection ?? lObj.description ?? lObj.pick ?? "",
+        );
+        if (containsScratchedTeeHiggins(sel)) {
+          hasScratched = true;
+          break;
+        }
+        if (!sel) continue;
+        legs.push({
+          matchup:
+            stripPercentAndInternalMath(lObj.matchup ?? rec.matchup) || "Week 12",
+          selection: sel,
+          market: stripPercentAndInternalMath(lObj.market ?? lObj.pickType) || "LEG",
+          confidence: formatStrictConfidence100(lObj.confidence ?? lObj.conviction, 62),
+        });
+      }
+    }
+    if (hasScratched || legs.length === 0) continue;
+
+    const title =
+      stripPercentAndInternalMath(rec.title ?? rec.name) ||
+      `${stripPercentAndInternalMath(rec.matchup) || "Week 12"} Correlated Construction`;
+    if (containsScratchedTeeHiggins(title)) continue;
+
+    out.push({
+      id: stripPercentAndInternalMath(rec.id) || `${prefix}_${idx + 1}`,
+      title,
+      matchup: stripPercentAndInternalMath(rec.matchup) || legs[0]!.matchup,
+      marketOdds: stripPercentAndInternalMath(rec.marketOdds ?? rec.market_odds ?? rec.american_odds) || "+180",
+      fairOdds: stripPercentAndInternalMath(rec.fairOdds ?? rec.fair_odds) || "+165",
+      confidence: formatStrictConfidence100(rec.confidence ?? rec.conviction ?? rec.conviction_score, 62),
+      rationale:
+        stripPercentAndInternalMath(rec.rationale ?? rec.correlationRationale ?? rec.notes) ||
+        "Correlated game-script construction aligned across active Week 12 roles.",
+      legs,
+    });
+  }
+  return out;
+}
+
+const HUMAN_PROP_MARKET_LABELS: Readonly<Record<string, string>> = {
+  pass_yds: "Passing Yards",
+  rush_yds: "Rushing Yards",
+  rec_yds: "Receiving Yards",
+  receptions: "Receptions",
+  rush_rec_yds: "Rush + Rec Yards",
+  pass_tds: "Passing TDs",
+  pass_completions: "Pass Completions",
+};
+
+function mapMatchupGradeToRead(rawGrade: unknown): { read: string; conf: number } {
+  const g = String(rawGrade ?? "").toUpperCase();
+  if (g.includes("FAVORABLE_OVER")) {
+    return { read: "Favorable usage & coverage matchup (Over lean)", conf: 64 };
+  }
+  if (g.includes("TOUGH_UNDER")) {
+    return { read: "Tight defensive matchup & pressure funnel (Under lean)", conf: 63 };
+  }
+  return { read: "Balanced role projection", conf: 58 };
+}
+
+function buildProps360Summary(
+  packDoc: Record<string, unknown> | null,
+  cardDoc: Record<string, unknown> | null,
+): MemberProps360Summary | null {
+  const prebuilt =
+    packDoc?.props_360_summary ??
+    packDoc?.props360Summary ??
+    cardDoc?.props_360_summary ??
+    cardDoc?.props360Summary;
+
+  if (prebuilt && typeof prebuilt === "object" && !Array.isArray(prebuilt)) {
+    const pb = prebuilt as Record<string, unknown>;
+    const rawHighlights = Array.isArray(pb.highlights)
+      ? pb.highlights
+      : Array.isArray(pb.top_props)
+        ? pb.top_props
+        : [];
+    const highlights: MemberProp360Highlight[] = [];
+    for (const item of rawHighlights.slice(0, 18)) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+      const r = item as Record<string, unknown>;
+      const player = stripPercentAndInternalMath(r.player ?? r.player_name);
+      if (!player || containsScratchedTeeHiggins(player)) continue;
+      const rawMarket = stripPercentAndInternalMath(r.market);
+      const gradeInfo = mapMatchupGradeToRead(r.matchup_grade ?? r.matchupRead);
+      highlights.push({
+        matchup: stripPercentAndInternalMath(r.matchup),
+        player,
+        team: stripPercentAndInternalMath(r.team),
+        position: stripPercentAndInternalMath(r.position),
+        market: HUMAN_PROP_MARKET_LABELS[rawMarket] ?? rawMarket,
+        rangeLow: typeof r.rangeLow === "number" ? r.rangeLow : Number(r.q25 ?? 0),
+        medianProjection:
+          typeof r.medianProjection === "number" ? r.medianProjection : Number(r.q50 ?? 0),
+        rangeHigh: typeof r.rangeHigh === "number" ? r.rangeHigh : Number(r.q75 ?? 0),
+        matchupRead:
+          stripPercentAndInternalMath(r.matchupRead) || gradeInfo.read,
+        confidence: formatStrictConfidence100(r.confidence, gradeInfo.conf),
+      });
+    }
+    return {
+      totalProjections:
+        typeof pb.totalProjections === "number"
+          ? pb.totalProjections
+          : typeof pb.total_projections === "number"
+            ? pb.total_projections
+            : highlights.length,
+      gamesCovered:
+        typeof pb.gamesCovered === "number"
+          ? pb.gamesCovered
+          : typeof pb.games_covered === "number"
+            ? pb.games_covered
+            : new Set(highlights.map((h) => h.matchup)).size,
+      highlights,
+    };
+  }
+
+  const rawProjs = Array.isArray(packDoc?.player_prop_projections)
+    ? packDoc.player_prop_projections
+    : Array.isArray(cardDoc?.player_prop_projections)
+      ? cardDoc.player_prop_projections
+      : [];
+  if (rawProjs.length === 0) return null;
+
+  const cleanRows: MemberProp360Highlight[] = [];
+  const gamesSet = new Set<string>();
+  for (const item of rawProjs) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    const player = stripPercentAndInternalMath(r.player ?? r.player_name);
+    if (!player || containsScratchedTeeHiggins(player)) continue;
+    const matchup = stripPercentAndInternalMath(r.matchup);
+    if (matchup) gamesSet.add(matchup);
+    const rawMarket = stripPercentAndInternalMath(r.market);
+    const gradeInfo = mapMatchupGradeToRead(r.matchup_grade);
+    cleanRows.push({
+      matchup,
+      player,
+      team: stripPercentAndInternalMath(r.team),
+      position: stripPercentAndInternalMath(r.position),
+      market: HUMAN_PROP_MARKET_LABELS[rawMarket] ?? rawMarket,
+      rangeLow: Number(Number(r.q25 ?? 0).toFixed(1)),
+      medianProjection: Number(Number(r.q50 ?? 0).toFixed(1)),
+      rangeHigh: Number(Number(r.q75 ?? 0).toFixed(1)),
+      matchupRead: gradeInfo.read,
+      confidence: formatStrictConfidence100(r.confidence, gradeInfo.conf),
+    });
+  }
+
+  // Prioritize directional matchup reads (FAVORABLE_OVER / TOUGH_UNDER) in top 16 highlights
+  const sortedHighlights = [...cleanRows]
+    .sort((a, b) => {
+      const aDir = a.matchupRead.includes("Balanced") ? 0 : 1;
+      const bDir = b.matchupRead.includes("Balanced") ? 0 : 1;
+      if (bDir !== aDir) return bDir - aDir;
+      return b.medianProjection - a.medianProjection;
+    })
+    .slice(0, 16);
+
+  return {
+    totalProjections: cleanRows.length,
+    gamesCovered: gamesSet.size,
+    highlights: sortedHighlights,
   };
 }
 
@@ -129,6 +393,9 @@ function failClosedResult(slateKey: string = DEFAULT_SLATE_KEY): VerifiedMemberS
     merkleRoot: null,
     generatedAtUtc: null,
     slateKey,
+    sgpConstructions: [],
+    crossGameParlays: [],
+    props360Summary: null,
   };
 }
 
@@ -165,10 +432,31 @@ export function loadVerifiedMemberSniperCard(
     return failClosedResult(DEFAULT_SLATE_KEY);
   }
 
+  const packDoc = readJsonFromSafeRelpath(SUNDAY_PACK_RELPATH);
+
   const rawItems = Array.isArray(card?.sniper_card) ? card.sniper_card : [];
   const sniperPlays = rawItems
     .map(mapRawPlay)
     .filter((p): p is MemberSniperPlay => p !== null);
+
+  const sgpConstructions = mapRawParlayList(
+    packDoc?.sgp_constructions ??
+      packDoc?.sgpConstructions ??
+      packDoc?.correlated_sgps ??
+      card?.sgp_constructions ??
+      card?.sgpConstructions,
+    "w12_sgp",
+  );
+  const crossGameParlays = mapRawParlayList(
+    packDoc?.cross_game_parlays ??
+      packDoc?.crossGameParlays ??
+      packDoc?.plus_money_parlays ??
+      card?.cross_game_parlays ??
+      card?.crossGameParlays ??
+      card?.official_tracked_giveaway_x_high_conf_parlays,
+    "w12_parlay",
+  );
+  const props360Summary = buildProps360Summary(packDoc, card);
 
   const slateKey =
     typeof commitment?.slateKey === "string" && commitment.slateKey.trim()
@@ -202,5 +490,8 @@ export function loadVerifiedMemberSniperCard(
     merkleRoot,
     generatedAtUtc,
     slateKey,
+    sgpConstructions,
+    crossGameParlays,
+    props360Summary,
   };
 }

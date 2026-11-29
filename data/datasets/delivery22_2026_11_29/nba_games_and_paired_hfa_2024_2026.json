@@ -1,0 +1,459 @@
+{
+  "dataset": "nba_games_and_paired_hfa_2024_2026",
+  "generated_at_utc": "2026-11-29T08:34:57Z",
+  "amendment_items": [
+    "Amendment Item Y",
+    "Squeeze Overclaim #5"
+  ],
+  "source_endpoint": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD",
+  "sample_overview": {
+    "n_completed_regular_season_games": 2748,
+    "n_non_neutral_games": 2735,
+    "n_neutral_site_games": 13,
+    "seasons_included": [
+      "2024-25",
+      "2025-26",
+      "2026-27"
+    ],
+    "date_min": "2024-10-22",
+    "date_max": "2026-11-29",
+    "overall_non_neutral_home_win_rate": 0.54589,
+    "overall_non_neutral_home_margin_mean": 1.6874,
+    "n_same_season_home_and_home_pairs": 1185
+  },
+  "kvam_sokol_paired_logistic_benchmark": {
+    "model_equation": "logit P(Team A wins road return at B | Team A home margin vs B = x) = a + b * x",
+    "primary_chronological_pairs_fit": {
+      "n_observations": 1185,
+      "n_independent_pairs": 1185,
+      "a_hat": -0.270339,
+      "b_hat": 0.036317,
+      "se_a": 0.061201,
+      "se_b": 0.004204,
+      "z_stat_a": -4.4172,
+      "z_stat_b": 8.6392,
+      "road_win_prob_at_home_margin_0": 0.43282,
+      "home_breakeven_margin_neg_a_over_b": 7.4438,
+      "se_home_breakeven_margin": 1.7736,
+      "log_likelihood": -773.2818
+    },
+    "home_winner_subset_x_gt_0_fit": {
+      "n_observations": 648,
+      "n_independent_pairs": 648,
+      "a_hat": -0.278481,
+      "b_hat": 0.040212,
+      "se_a": 0.135038,
+      "se_b": 0.009114,
+      "z_stat_a": -2.0622,
+      "z_stat_b": 4.412,
+      "road_win_prob_at_home_margin_0": 0.43083,
+      "home_breakeven_margin_neg_a_over_b": 6.9253,
+      "se_home_breakeven_margin": 2.2948,
+      "log_likelihood": -434.6835
+    },
+    "symmetric_bidirectional_clustered_fit": {
+      "n_observations": 2370,
+      "n_independent_pairs": 1185,
+      "a_hat": -0.26492,
+      "b_hat": 0.032917,
+      "se_a": 0.046965,
+      "se_b": 0.003693,
+      "z_stat_a": -5.6408,
+      "z_stat_b": 8.9123,
+      "road_win_prob_at_home_margin_0": 0.43415,
+      "home_breakeven_margin_neg_a_over_b": 8.0481,
+      "se_home_breakeven_margin": 1.519,
+      "log_likelihood": -1557.2866
+    },
+    "implied_single_venue_hfa_reconciliation": {
+      "paired_margin_team_strength_free_hfa_pts": 1.6722,
+      "paired_margin_hfa_se_pts": 0.2825,
+      "paired_linear_regression_slope_lambda_hat": 0.28167,
+      "paired_linear_intercept_alpha_hat": -2.36167,
+      "shrinkage_corrected_kvam_sokol_single_venue_hfa_pts": 1.6359,
+      "linear_intercept_implied_single_venue_hfa_pts": 1.8427,
+      "naive_unshrunk_half_breakeven_neg_a_over_2b_pts": 3.7219,
+      "squeeze_overclaim_5_audit_note": "In modern NBA parity, single-game noise exceeds true team-spread variance, so empirical regression-to-the-mean slope lambda_hat = Cov(X, Y)/Var(X) is 0.2817 rather than 1.0. Consequently, home_breakeven_margin = -a_hat/b_hat = 7.44 pts (naive half-breakeven -a_hat/(2*b_hat) = 3.72 pts), whereas true single-venue HFA is 1.67 pts by exact team-strength-canceling paired margin 0.5*(M1+M2) and 1.64 pts by shrinkage-corrected (lambda/(1+lambda))*(-a_hat/b_hat)."
+    },
+    "by_season": {
+      "2024-25": {
+        "n_completed_games": 1231,
+        "home_win_rate": 0.54449,
+        "raw_home_margin_mean": 1.6922,
+        "n_balanced_pairs": 570,
+        "paired_single_venue_hfa_pts": 1.5193,
+        "paired_single_venue_hfa_se": 0.389,
+        "kvam_sokol_chronological_fit": {
+          "n_observations": 570,
+          "n_independent_pairs": 570,
+          "a_hat": -0.192277,
+          "b_hat": 0.042607,
+          "se_a": 0.088952,
+          "se_b": 0.006333,
+          "z_stat_a": -2.1616,
+          "z_stat_b": 6.7278,
+          "road_win_prob_at_home_margin_0": 0.45208,
+          "home_breakeven_margin_neg_a_over_b": 4.5128,
+          "se_home_breakeven_margin": 2.0909,
+          "log_likelihood": -367.8619
+        }
+      },
+      "2025-26": {
+        "n_completed_games": 1231,
+        "home_win_rate": 0.55429,
+        "raw_home_margin_mean": 1.7265,
+        "n_balanced_pairs": 569,
+        "paired_single_venue_hfa_pts": 1.8453,
+        "paired_single_venue_hfa_se": 0.4224,
+        "kvam_sokol_chronological_fit": {
+          "n_observations": 569,
+          "n_independent_pairs": 569,
+          "a_hat": -0.352605,
+          "b_hat": 0.032885,
+          "se_a": 0.088351,
+          "se_b": 0.005931,
+          "z_stat_a": -3.991,
+          "z_stat_b": 5.5448,
+          "road_win_prob_at_home_margin_0": 0.41275,
+          "home_breakeven_margin_neg_a_over_b": 10.7223,
+          "se_home_breakeven_margin": 3.0603,
+          "log_likelihood": -371.4521
+        }
+      },
+      "2026-27": {
+        "n_completed_games": 286,
+        "home_win_rate": 0.51579,
+        "raw_home_margin_mean": 1.4982,
+        "n_balanced_pairs": 46,
+        "paired_single_venue_hfa_pts": 1.4239,
+        "paired_single_venue_hfa_se": 1.5894,
+        "kvam_sokol_chronological_fit": {
+          "n_observations": 46,
+          "n_independent_pairs": 46,
+          "a_hat": -0.271987,
+          "b_hat": 0.011019,
+          "se_a": 0.299221,
+          "se_b": 0.018162,
+          "z_stat_a": -0.909,
+          "z_stat_b": 0.6067,
+          "road_win_prob_at_home_margin_0": 0.43242,
+          "home_breakeven_margin_neg_a_over_b": 24.6824,
+          "se_home_breakeven_margin": 47.4812,
+          "log_likelihood": -31.3054
+        }
+      }
+    }
+  },
+  "attendance_and_sellout_censoring_dcap": {
+    "espn_attendance_field_coverage_rate": 0.99598,
+    "espn_venue_capacity_field_populated": false,
+    "capacity_reference_note": "ESPN NBA scoreboard populates competitions[0].attendance on >99% of games while leaving venue.capacity = None; right-censoring share DCAP is evaluated against official 30-arena NBA basketball seating capacities and empirical venue sellout modes.",
+    "n_non_neutral_games_with_attendance": 2724,
+    "mean_attendance": 18124.52,
+    "median_attendance": 18183.5,
+    "dcap_at_or_above_official_capacity_share": 0.53304,
+    "dcap_at_or_above_venue_sellout_mode_share": 0.61931,
+    "by_home_arena": [
+      {
+        "home_team": "BOS",
+        "venue": "TD Garden",
+        "n_home_games_with_attendance": 90,
+        "official_basketball_capacity": 19156,
+        "empirical_modal_attendance": 19156,
+        "mean_attendance": 19156.0,
+        "dcap_at_or_above_official_capacity_share": 1.0,
+        "dcap_at_or_above_modal_sellout_share": 1.0
+      },
+      {
+        "home_team": "CLE",
+        "venue": "Rocket Arena",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 19432,
+        "empirical_modal_attendance": 19432,
+        "mean_attendance": 19432.0,
+        "dcap_at_or_above_official_capacity_share": 1.0,
+        "dcap_at_or_above_modal_sellout_share": 1.0
+      },
+      {
+        "home_team": "DEN",
+        "venue": "Ball Arena",
+        "n_home_games_with_attendance": 90,
+        "official_basketball_capacity": 19520,
+        "empirical_modal_attendance": 19520,
+        "mean_attendance": 19790.8,
+        "dcap_at_or_above_official_capacity_share": 1.0,
+        "dcap_at_or_above_modal_sellout_share": 1.0
+      },
+      {
+        "home_team": "GS",
+        "venue": "Chase Center",
+        "n_home_games_with_attendance": 91,
+        "official_basketball_capacity": 18064,
+        "empirical_modal_attendance": 18064,
+        "mean_attendance": 18064.0,
+        "dcap_at_or_above_official_capacity_share": 1.0,
+        "dcap_at_or_above_modal_sellout_share": 1.0
+      },
+      {
+        "home_team": "MIA",
+        "venue": "Kaseya Center",
+        "n_home_games_with_attendance": 91,
+        "official_basketball_capacity": 19600,
+        "empirical_modal_attendance": 19600,
+        "mean_attendance": 19715.8,
+        "dcap_at_or_above_official_capacity_share": 1.0,
+        "dcap_at_or_above_modal_sellout_share": 1.0
+      },
+      {
+        "home_team": "PHX",
+        "venue": "Mortgage Matchup Center",
+        "n_home_games_with_attendance": 91,
+        "official_basketball_capacity": 17071,
+        "empirical_modal_attendance": 17071,
+        "mean_attendance": 17071.0,
+        "dcap_at_or_above_official_capacity_share": 1.0,
+        "dcap_at_or_above_modal_sellout_share": 1.0
+      },
+      {
+        "home_team": "NY",
+        "venue": "Madison Square Garden",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 19812,
+        "empirical_modal_attendance": 19812,
+        "mean_attendance": 19802.0,
+        "dcap_at_or_above_official_capacity_share": 0.9783,
+        "dcap_at_or_above_modal_sellout_share": 0.9783
+      },
+      {
+        "home_team": "HOU",
+        "venue": "Toyota Center (Houston)",
+        "n_home_games_with_attendance": 93,
+        "official_basketball_capacity": 18055,
+        "empirical_modal_attendance": 18055,
+        "mean_attendance": 17804.7,
+        "dcap_at_or_above_official_capacity_share": 0.8495,
+        "dcap_at_or_above_modal_sellout_share": 0.8495
+      },
+      {
+        "home_team": "OKC",
+        "venue": "Paycom Center",
+        "n_home_games_with_attendance": 89,
+        "official_basketball_capacity": 18203,
+        "empirical_modal_attendance": 18203,
+        "mean_attendance": 18097.1,
+        "dcap_at_or_above_official_capacity_share": 0.8427,
+        "dcap_at_or_above_modal_sellout_share": 0.8427
+      },
+      {
+        "home_team": "DAL",
+        "venue": "American Airlines Center",
+        "n_home_games_with_attendance": 90,
+        "official_basketball_capacity": 19200,
+        "empirical_modal_attendance": 20311,
+        "mean_attendance": 19630.9,
+        "dcap_at_or_above_official_capacity_share": 0.7444,
+        "dcap_at_or_above_modal_sellout_share": 0.0889
+      },
+      {
+        "home_team": "SA",
+        "venue": "Frost Bank Center",
+        "n_home_games_with_attendance": 91,
+        "official_basketball_capacity": 18354,
+        "empirical_modal_attendance": 18354,
+        "mean_attendance": 18257.7,
+        "dcap_at_or_above_official_capacity_share": 0.7363,
+        "dcap_at_or_above_modal_sellout_share": 0.7363
+      },
+      {
+        "home_team": "LAL",
+        "venue": "crypto.com Arena",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 18997,
+        "empirical_modal_attendance": 18997,
+        "mean_attendance": 18814.7,
+        "dcap_at_or_above_official_capacity_share": 0.7283,
+        "dcap_at_or_above_modal_sellout_share": 0.7283
+      },
+      {
+        "home_team": "MIL",
+        "venue": "Fiserv Forum",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 17341,
+        "empirical_modal_attendance": 17341,
+        "mean_attendance": 16628.5,
+        "dcap_at_or_above_official_capacity_share": 0.6848,
+        "dcap_at_or_above_modal_sellout_share": 0.6848
+      },
+      {
+        "home_team": "MIN",
+        "venue": "Target Center",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 18978,
+        "empirical_modal_attendance": 18978,
+        "mean_attendance": 18294.5,
+        "dcap_at_or_above_official_capacity_share": 0.6196,
+        "dcap_at_or_above_modal_sellout_share": 0.6196
+      },
+      {
+        "home_team": "ORL",
+        "venue": "Kia Center",
+        "n_home_games_with_attendance": 88,
+        "official_basketball_capacity": 18846,
+        "empirical_modal_attendance": 18846,
+        "mean_attendance": 18572.0,
+        "dcap_at_or_above_official_capacity_share": 0.5568,
+        "dcap_at_or_above_modal_sellout_share": 0.5568
+      },
+      {
+        "home_team": "CHA",
+        "venue": "Spectrum Center",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 19077,
+        "empirical_modal_attendance": 18557,
+        "mean_attendance": 18027.6,
+        "dcap_at_or_above_official_capacity_share": 0.4565,
+        "dcap_at_or_above_modal_sellout_share": 0.5543
+      },
+      {
+        "home_team": "IND",
+        "venue": "Gainbridge Fieldhouse",
+        "n_home_games_with_attendance": 90,
+        "official_basketball_capacity": 17274,
+        "empirical_modal_attendance": 17274,
+        "mean_attendance": 16727.1,
+        "dcap_at_or_above_official_capacity_share": 0.3889,
+        "dcap_at_or_above_modal_sellout_share": 0.3889
+      },
+      {
+        "home_team": "BKN",
+        "venue": "Barclays Center",
+        "n_home_games_with_attendance": 89,
+        "official_basketball_capacity": 17732,
+        "empirical_modal_attendance": 17548,
+        "mean_attendance": 17403.9,
+        "dcap_at_or_above_official_capacity_share": 0.382,
+        "dcap_at_or_above_modal_sellout_share": 0.6292
+      },
+      {
+        "home_team": "CHI",
+        "venue": "United Center",
+        "n_home_games_with_attendance": 90,
+        "official_basketball_capacity": 20917,
+        "empirical_modal_attendance": 19621,
+        "mean_attendance": 20191.5,
+        "dcap_at_or_above_official_capacity_share": 0.3778,
+        "dcap_at_or_above_modal_sellout_share": 0.7
+      },
+      {
+        "home_team": "NO",
+        "venue": "Smoothie King Center",
+        "n_home_games_with_attendance": 93,
+        "official_basketball_capacity": 16867,
+        "empirical_modal_attendance": 17307,
+        "mean_attendance": 16590.0,
+        "dcap_at_or_above_official_capacity_share": 0.3763,
+        "dcap_at_or_above_modal_sellout_share": 0.2581
+      },
+      {
+        "home_team": "ATL",
+        "venue": "State Farm Arena",
+        "n_home_games_with_attendance": 89,
+        "official_basketball_capacity": 16888,
+        "empirical_modal_attendance": 17051,
+        "mean_attendance": 16354.2,
+        "dcap_at_or_above_official_capacity_share": 0.3708,
+        "dcap_at_or_above_modal_sellout_share": 0.3596
+      },
+      {
+        "home_team": "SAC",
+        "venue": "Golden 1 Center",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 17608,
+        "empirical_modal_attendance": 17832,
+        "mean_attendance": 16294.6,
+        "dcap_at_or_above_official_capacity_share": 0.2935,
+        "dcap_at_or_above_modal_sellout_share": 0.2935
+      },
+      {
+        "home_team": "TOR",
+        "venue": "Scotiabank Arena",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 19800,
+        "empirical_modal_attendance": 19800,
+        "mean_attendance": 18861.6,
+        "dcap_at_or_above_official_capacity_share": 0.1848,
+        "dcap_at_or_above_modal_sellout_share": 0.1848
+      },
+      {
+        "home_team": "PHI",
+        "venue": "Xfinity Mobile Arena",
+        "n_home_games_with_attendance": 93,
+        "official_basketball_capacity": 20478,
+        "empirical_modal_attendance": 19746,
+        "mean_attendance": 19633.5,
+        "dcap_at_or_above_official_capacity_share": 0.1183,
+        "dcap_at_or_above_modal_sellout_share": 0.7849
+      },
+      {
+        "home_team": "MEM",
+        "venue": "FedExForum",
+        "n_home_games_with_attendance": 90,
+        "official_basketball_capacity": 17794,
+        "empirical_modal_attendance": 17794,
+        "mean_attendance": 15910.0,
+        "dcap_at_or_above_official_capacity_share": 0.1111,
+        "dcap_at_or_above_modal_sellout_share": 0.1111
+      },
+      {
+        "home_team": "POR",
+        "venue": "Moda Center",
+        "n_home_games_with_attendance": 88,
+        "official_basketball_capacity": 19393,
+        "empirical_modal_attendance": 19335,
+        "mean_attendance": 17696.6,
+        "dcap_at_or_above_official_capacity_share": 0.1023,
+        "dcap_at_or_above_modal_sellout_share": 0.2273
+      },
+      {
+        "home_team": "WSH",
+        "venue": "Capital One Arena",
+        "n_home_games_with_attendance": 91,
+        "official_basketball_capacity": 20356,
+        "empirical_modal_attendance": 20385,
+        "mean_attendance": 16274.4,
+        "dcap_at_or_above_official_capacity_share": 0.044,
+        "dcap_at_or_above_modal_sellout_share": 0.044
+      },
+      {
+        "home_team": "DET",
+        "venue": "Little Caesars Arena",
+        "n_home_games_with_attendance": 88,
+        "official_basketball_capacity": 20332,
+        "empirical_modal_attendance": 20062,
+        "mean_attendance": 19384.2,
+        "dcap_at_or_above_official_capacity_share": 0.0114,
+        "dcap_at_or_above_modal_sellout_share": 0.4545
+      },
+      {
+        "home_team": "LAC",
+        "venue": "Intuit Dome",
+        "n_home_games_with_attendance": 91,
+        "official_basketball_capacity": 18000,
+        "empirical_modal_attendance": 17927,
+        "mean_attendance": 17122.5,
+        "dcap_at_or_above_official_capacity_share": 0.011,
+        "dcap_at_or_above_modal_sellout_share": 0.5934
+      },
+      {
+        "home_team": "UTAH",
+        "venue": "Delta Center",
+        "n_home_games_with_attendance": 92,
+        "official_basketball_capacity": 18206,
+        "empirical_modal_attendance": 18175,
+        "mean_attendance": 18143.0,
+        "dcap_at_or_above_official_capacity_share": 0.0,
+        "dcap_at_or_above_modal_sellout_share": 0.8804
+      }
+    ]
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "manifest_version": "1.0.0",
+  "delivery_bundle": "delivery22_2026_11_29",
+  "generated_at_utc": "2026-11-29T15:00:33Z",
+  "generator_script": "scripts/data/ingest_delivery22_datasets.py",
+  "max_single_file_budget_bytes": 1800000,
+  "total_bundle_bytes_excl_manifest": 1198028,
+  "coverage_ratios": {
+    "officials_nflverse_game_id_mapped_ratio": 0.99838,
+    "week_12_2026_posted_crew_ratio": 1.0,
+    "participation_2025_def_coverage_shell_team_week_ratio": 1.0,
+    "participation_2026_in_season_box_and_motion_ratio": 1.0,
+    "preseason_bubble_passers_cpoe_coverage_ratio": 0.99915,
+    "nba_non_neutral_attendance_coverage_ratio": 0.99598,
+    "nba_non_neutral_paired_game_ratio": 0.86654
+  },
+  "good_turing_unseen_mass_diagnostics": {
+    "role": "diagnostic_only_never_gate",
+    "policy_note": "Good-Turing p0 = N1 / N estimates unseen discrete state/type probability mass purely as a sample-completeness diagnostic; it is strictly forbidden from acting as a hard release gate.",
+    "domains": [
+      {
+        "domain": "nfl_referee_x_penalty_type_2018_2026",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 29419,
+        "n_distinct_observed_types": 1123,
+        "n1_singletons": 198,
+        "n2_doubletons": 126,
+        "n3_tripletons": 101,
+        "good_turing_unseen_mass_p0": 0.00673,
+        "good_turing_unseen_mass_se": 0.00048,
+        "turing_sample_coverage_1_minus_p0": 0.99327,
+        "singleton_type_share": 0.176313
+      },
+      {
+        "domain": "nfl_participation_personnel_formation_coverage_triples_2025",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 22012,
+        "n_distinct_observed_types": 1021,
+        "n1_singletons": 432,
+        "n2_doubletons": 149,
+        "n3_tripletons": 84,
+        "good_turing_unseen_mass_p0": 0.019626,
+        "good_turing_unseen_mass_se": 0.000953,
+        "turing_sample_coverage_1_minus_p0": 0.980374,
+        "singleton_type_share": 0.423115
+      },
+      {
+        "domain": "goldner_markov_state_transitions_reg_2009_2018",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 382890,
+        "n_distinct_observed_types": 8202,
+        "n1_singletons": 1935,
+        "n2_doubletons": 882,
+        "n3_tripletons": 608,
+        "good_turing_unseen_mass_p0": 0.005054,
+        "good_turing_unseen_mass_se": 0.000115,
+        "turing_sample_coverage_1_minus_p0": 0.994946,
+        "singleton_type_share": 0.235918
+      },
+      {
+        "domain": "nflscrapr_preseason_player_season_involvements_2009_2018",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 122042,
+        "n_distinct_observed_types": 8231,
+        "n1_singletons": 607,
+        "n2_doubletons": 610,
+        "n3_tripletons": 524,
+        "good_turing_unseen_mass_p0": 0.004974,
+        "good_turing_unseen_mass_se": 0.000202,
+        "turing_sample_coverage_1_minus_p0": 0.995026,
+        "singleton_type_share": 0.073746
+      },
+      {
+        "domain": "nba_reported_attendance_figures_2024_2026",
+        "role": "diagnostic_only_never_gate",
+        "n_total_observations": 2724,
+        "n_distinct_observed_types": 1334,
+        "n1_singletons": 1109,
+        "n2_doubletons": 167,
+        "n3_tripletons": 23,
+        "good_turing_unseen_mass_p0": 0.407122,
+        "good_turing_unseen_mass_se": 0.014502,
+        "turing_sample_coverage_1_minus_p0": 0.592878,
+        "singleton_type_share": 0.831334
+      }
+    ]
+  },
+  "files": [
+    {
+      "filename": "officials_latest_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 106259,
+      "size_kb": 103.77,
+      "under_1_8mb_budget": true,
+      "sha256": "7919e7599c9fb469ff2f5422de4de0f772cd6ac3b0655a37a68fddd767683bb9",
+      "row_count": 17256,
+      "column_or_top_key_count": 14,
+      "non_null_cell_coverage_ratio": 0.99513,
+      "source_urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/officials/officials.parquet",
+        "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={espn_id}"
+      ]
+    },
+    {
+      "filename": "referee_crew_tendencies_2018_2026.json",
+      "format": "json",
+      "size_bytes": 44280,
+      "size_kb": 43.24,
+      "under_1_8mb_budget": true,
+      "sha256": "88566a1fe8657aed14044c2f7f5b8339720bf242adecea7c85dc7344889972cd",
+      "row_count": 28,
+      "column_or_top_key_count": 9,
+      "non_null_cell_coverage_ratio": 1.0,
+      "source_urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/officials/officials.parquet",
+        "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2018.parquet..play_by_play_2026.parquet"
+      ]
+    },
+    {
+      "filename": "ngs_2026_latest_passing.parquet",
+      "format": "parquet",
+      "size_bytes": 63185,
+      "size_kb": 61.7,
+      "under_1_8mb_budget": true,
+      "sha256": "4c9640eda4cd12096c99e84f9362036a49ca1241e9a7dbc8a15c3829876c3d53",
+      "row_count": 376,
+      "column_or_top_key_count": 29,
+      "non_null_cell_coverage_ratio": 1.0,
+      "source_urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet"
+      ]
+    },
+    {
+      "filename": "ngs_2026_latest_receiving.parquet",
+      "format": "parquet",
+      "size_bytes": 80348,
+      "size_kb": 78.46,
+      "under_1_8mb_budget": true,
+      "sha256": "0b21f0a698acd2d1a44beeee41dc361a84f551bd6d55038fed1e5faa9c74bb67",
+      "row_count": 887,
+      "column_or_top_key_count": 23,
+      "non_null_cell_coverage_ratio": 0.99956,
+      "source_urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet"
+      ]
+    },
+    {
+      "filename": "ngs_2026_latest_rushing.parquet",
+      "format": "parquet",
+      "size_bytes": 41350,
+      "size_kb": 40.38,
+      "under_1_8mb_budget": true,
+      "sha256": "2d9ca6dd1ed55919518f398115e40b25fb48d1ec1f163002acf28041f6c969b8",
+      "row_count": 380,
+      "column_or_top_key_count": 22,
+      "non_null_cell_coverage_ratio": 1.0,
+      "source_urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet"
+      ]
+    },
+    {
+      "filename": "pbp_participation_2026_summary.parquet",
+      "format": "parquet",
+      "size_bytes": 133776,
+      "size_kb": 130.64,
+      "under_1_8mb_budget": true,
+      "sha256": "c24e7e79d32c24ae6c24707dfbed7dd1995638827a8c7a261da3c745e0d67fc9",
+      "row_count": 904,
+      "column_or_top_key_count": 53,
+      "non_null_cell_coverage_ratio": 0.80804,
+      "source_urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2025.parquet",
+        "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
+        "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+      ]
+    },
+    {
+      "filename": "nflscrapr_preseason_games_2009_2018.parquet",
+      "format": "parquet",
+      "size_bytes": 42485,
+      "size_kb": 41.49,
+      "under_1_8mb_budget": true,
+      "sha256": "744e0c462776f002dac898fb973161828e4985fc12fe146aecde6111e1d3b8b3",
+      "row_count": 648,
+      "column_or_top_key_count": 28,
+      "non_null_cell_coverage_ratio": 0.99735,
+      "source_urls": [
+        "https://raw.githubusercontent.com/ryurko/nflscrapR-data/master/games_data/pre_season/pre_games_2009.csv..pre_games_2018.csv"
+      ]
+    },
+    {
+      "filename": "nflscrapr_preseason_player_bubble_2009_2018.parquet",
+      "format": "parquet",
+      "size_bytes": 316546,
+      "size_kb": 309.13,
+      "under_1_8mb_budget": true,
+      "sha256": "3a301b8ccf0466b1664c459e323fa90bfb58c6ef58dca449aae0d31f4a91eb3c",
+      "row_count": 8231,
+      "column_or_top_key_count": 34,
+      "non_null_cell_coverage_ratio": 0.87335,
+      "source_urls": [
+        "https://raw.githubusercontent.com/ryurko/nflscrapR-data/master/play_by_play_data/pre_season/pre_pbp_2009.csv..pre_pbp_2018.csv",
+        "https://raw.githubusercontent.com/ryurko/nflscrapR-data/master/roster_data/regular_season/reg_roster_2009.csv..reg_roster_2018.csv"
+      ]
+    },
+    {
+      "filename": "goldner_markov_ep_transition_reference_2009_2018.json",
+      "format": "json",
+      "size_bytes": 243088,
+      "size_kb": 237.39,
+      "under_1_8mb_budget": true,
+      "sha256": "214fe3ecf5a4ddb3c1447c5f4a20b3819d017588809d555e876c4f17017fd34d",
+      "row_count": 356,
+      "column_or_top_key_count": 6,
+      "non_null_cell_coverage_ratio": 1.0,
+      "source_urls": [
+        "https://raw.githubusercontent.com/ryurko/nflscrapR-data/master/R/markov_model.R",
+        "https://raw.githubusercontent.com/ryurko/nflscrapR-data/master/R/punt_competition/rule_change_wpa.Rmd",
+        "https://raw.githubusercontent.com/ryurko/nflscrapR-data/master/play_by_play_data/regular_season/reg_pbp_2009.csv..reg_pbp_2018.csv"
+      ]
+    },
+    {
+      "filename": "stor538_reference_benchmarks_2026_11_29.json",
+      "format": "json",
+      "size_bytes": 13453,
+      "size_kb": 13.14,
+      "under_1_8mb_budget": true,
+      "sha256": "f6c4cbb203157e996d85454498d4fc849adfb6a53bab5686bebcba8b01cf1b82",
+      "row_count": 10,
+      "column_or_top_key_count": 9,
+      "non_null_cell_coverage_ratio": 1.0,
+      "source_urls": [
+        "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Football/Chapter-23/chart_DP.py",
+        "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Basketball/Chapter-38/up3-simulations.py",
+        "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Baseball/Chapter-17/marcel.py",
+        "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/Actual.csv",
+        "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/Class_Results.csv"
+      ]
+    },
+    {
+      "filename": "nba_games_and_paired_hfa_2024_2026.parquet",
+      "format": "parquet",
+      "size_bytes": 96113,
+      "size_kb": 93.86,
+      "under_1_8mb_budget": true,
+      "sha256": "abb457b34aa9663b64bdd03118d6827cd6d8dabd06c83751334c860b19e64555",
+      "row_count": 2748,
+      "column_or_top_key_count": 26,
+      "non_null_cell_coverage_ratio": 0.94998,
+      "source_urls": [
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD"
+      ]
+    },
+    {
+      "filename": "nba_games_and_paired_hfa_2024_2026.json",
+      "format": "json",
+      "size_bytes": 17145,
+      "size_kb": 16.74,
+      "under_1_8mb_budget": true,
+      "sha256": "9220fecd1ac8fc7dde979dbec00760781bf01a43730e5f395329a02b1ef4fc15",
+      "row_count": 1185,
+      "column_or_top_key_count": 7,
+      "non_null_cell_coverage_ratio": 1.0,
+      "source_urls": [
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD"
+      ]
+    }
+  ]
+}

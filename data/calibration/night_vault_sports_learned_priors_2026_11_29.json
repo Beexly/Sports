@@ -1,0 +1,802 @@
+{
+  "schema_version": "night_vault_lane_b_sports_learned_priors_v2",
+  "generated_at_utc": "2026-11-29T09:48:04Z",
+  "refit_cadence": "weekly_tuesday_13utc_post_settlement",
+  "citation_hygiene_delivery_23": {
+    "unacquired_not_cited_as_read": {
+      "Wong_Sharp_Sports_Betting": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY - DO NOT CITE AS READ (Bookey summary only)",
+      "Peta_Trading_Bases": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY - DO NOT CITE AS READ (SoBrief summary and promo stub only)",
+      "Winston_et_al_Mathletics_2e": "UNACQUIRED_SUMMARY_OR_REVIEW_ONLY - DO NOT CITE AS READ (Technometrics journal review only)"
+    },
+    "nfl_push_and_half_point_attribution": "King Yao (2007, Weighing the Odds in Sports Betting, acquired EPUB) + Ed Miller & Matthew Davidow (2019, The Logic of Sports Betting, acquired full book) + Andrew Mack (2019, Statistical Sports Models in Excel Vol. 1, acquired full book) + nflverse empirical margins",
+    "pythagorean_log5_clutch_and_unit_injury_attribution": "Jim Albert (Statistical Thinking in Sports Ch. 7, acquired), Thomas Severini (Analytic Methods in Sports Chs. 1-2, acquired), O'Donoghue & Holmes (Data Analysis in Sport, acquired full book), Ed Miller & Matthew Davidow (2019, The Logic of Sports Betting, acquired full book), and STOR538_WEBSITE/MathleticsFiles (verified open Python repo)"
+  },
+  "training_window": {
+    "games_parquet_total_settled_through_2026_w11": 7439,
+    "settled_2026_games_w1_w11": 163,
+    "max_2026_week_included": 11,
+    "zero_week_12_peek_verified": true,
+    "zero_pre_sim_market_columns_verified": true
+  },
+  "pillar_1_statistical_thinking_in_sports": {
+    "gompertz_scoring_ceiling_ch2_3_3": {
+      "alpha_asymptotic_limit": 23.514211,
+      "beta_displacement": 0.145019,
+      "gamma_growth_rate": 2.151392,
+      "rmse_gompertz": 0.637802,
+      "rmse_linear": 0.681904,
+      "gompertz_horizon_2x": 23.468116,
+      "linear_horizon_2x": 26.058694,
+      "bounded_below_asymptote": true
+    },
+    "dobson_goddard_parallel_score_vs_outcome_ch6": {
+      "feature_names": [
+        "net_pts_diff",
+        "lagged_win_pct_diff",
+        "non_neutral_home",
+        "rest_diff_days",
+        "is_divisional",
+        "is_indoor"
+      ],
+      "training_games_n": 2390,
+      "oof_evaluated_games_n": 1793,
+      "cv_folds": 10,
+      "score_arm": {
+        "lambda_min": 100.0,
+        "lambda_1se": 250.0,
+        "intercept": 1.635146,
+        "standardized_weights": {
+          "net_pts_diff": 3.397944,
+          "lagged_win_pct_diff": 1.580613,
+          "non_neutral_home": 0.21395,
+          "rest_diff_days": 0.527939,
+          "is_divisional": -0.136491,
+          "is_indoor": -0.418158
+        },
+        "residual_sigma_pts": 13.246786,
+        "oof_brier": 0.226244
+      },
+      "outcome_arm": {
+        "lambda_min": 40.0,
+        "lambda_1se": 250.0,
+        "intercept": 0.178616,
+        "standardized_weights": {
+          "net_pts_diff": 0.289429,
+          "lagged_win_pct_diff": 0.246816,
+          "non_neutral_home": 0.023412,
+          "rest_diff_days": 0.067791,
+          "is_divisional": -0.014857,
+          "is_indoor": -0.06672
+        },
+        "oof_brier": 0.227921
+      },
+      "feature_standardization": {
+        "means": {
+          "net_pts_diff": -0.154921,
+          "lagged_win_pct_diff": -0.003553,
+          "non_neutral_home": 0.976987,
+          "rest_diff_days": 0.012552,
+          "is_divisional": 0.349791,
+          "is_indoor": 0.298326
+        },
+        "stds": {
+          "net_pts_diff": 9.069712,
+          "lagged_win_pct_diff": 0.299139,
+          "non_neutral_home": 0.149943,
+          "rest_diff_days": 2.438158,
+          "is_divisional": 0.476904,
+          "is_indoor": 0.457523
+        }
+      },
+      "parallel_convex_weight_score_arm": 0.999994,
+      "parallel_convex_weight_outcome_arm": 6e-06,
+      "parallel_oof_brier": 0.226244,
+      "mean_arm_abs_divergence": 0.024444
+    },
+    "stern_sugano_qb_scheme_shrinkage_ch9_ftn": {
+      "scheme_source": "ftn_blitz_x_box_plus_defteam",
+      "max_week_included": 11,
+      "qualified_dropbacks_n": 11344,
+      "qualified_qbs_n": 50,
+      "grand_mean_epa": 0.029582,
+      "within_play_var_sigma_e2": 1.632513,
+      "tau2_qb": 0.015036,
+      "tau2_def_scheme": 0.001835,
+      "tau2_matchup_interaction": 0.0001,
+      "kappa_qb_shrinkage_n": 108.572,
+      "kappa_def_scheme_shrinkage_n": 889.876,
+      "kappa_matchup_shrinkage_n": 16325.126,
+      "median_cell_dropbacks_n": 7.0,
+      "median_cell_shrinkage_weight_to_main_effects": 0.999571,
+      "walk_forward_oos_eval": {
+        "train_max_week": 7,
+        "eval_dropbacks_n": 484,
+        "oos_rmse_unshrunk_cell": 1.311594,
+        "oos_rmse_hierarchical_eb": 1.258005,
+        "eb_beats_unshrunk_raw_matchup": true
+      }
+    },
+    "stern_sugano_qb_scheme_shrinkage_ch9_pbp_only": {
+      "scheme_source": "pbp_causal_disruption_plus_defteam",
+      "max_week_included": 11,
+      "qualified_dropbacks_n": 11344,
+      "qualified_qbs_n": 50,
+      "grand_mean_epa": 0.029582,
+      "within_play_var_sigma_e2": 1.632513,
+      "tau2_qb": 0.015036,
+      "tau2_def_scheme": 0.002203,
+      "tau2_matchup_interaction": 0.0001,
+      "kappa_qb_shrinkage_n": 108.572,
+      "kappa_def_scheme_shrinkage_n": 740.875,
+      "kappa_matchup_shrinkage_n": 16325.126,
+      "median_cell_dropbacks_n": 33.0,
+      "median_cell_shrinkage_weight_to_main_effects": 0.997983,
+      "walk_forward_oos_eval": {
+        "train_max_week": 7,
+        "eval_dropbacks_n": 308,
+        "oos_rmse_unshrunk_cell": 1.315201,
+        "oos_rmse_hierarchical_eb": 1.296103,
+        "eb_beats_unshrunk_raw_matchup": true
+      }
+    },
+    "stefani_home_advantage_fairness_cap_ch12_6": {
+      "neutral_site_games_excluded_n": 103,
+      "league_fairness_cap_win_excess": 0.15,
+      "league_fairness_cap_pts": 4.5,
+      "venue_fairness_cap_pts": 6.0,
+      "eras": {
+        "pre_2020_crowd_era_1999_2019": {
+          "games_n": 5525,
+          "home_win_rate": 0.573846,
+          "home_win_excess_over_50pct": 0.073846,
+          "home_margin_pts": 2.5361,
+          "home_margin_se_pts": 0.1975,
+          "exceeds_league_fairness_cap": false
+        },
+        "covid_restricted_era_2020": {
+          "games_n": 265,
+          "home_win_rate": 0.503774,
+          "home_win_excess_over_50pct": 0.003774,
+          "home_margin_pts": 0.1736,
+          "home_margin_se_pts": 0.8681,
+          "exceeds_league_fairness_cap": false
+        },
+        "post_2020_recovery_era_2021_2023": {
+          "games_n": 837,
+          "home_win_rate": 0.551374,
+          "home_win_excess_over_50pct": 0.051374,
+          "home_margin_pts": 2.3369,
+          "home_margin_se_pts": 0.4881,
+          "exceeds_league_fairness_cap": false
+        },
+        "modern_dynamic_kickoff_era_2024_2026_w11": {
+          "games_n": 709,
+          "home_win_rate": 0.533145,
+          "home_win_excess_over_50pct": 0.033145,
+          "home_margin_pts": 1.7814,
+          "home_margin_se_pts": 0.5324,
+          "exceeds_league_fairness_cap": false
+        }
+      },
+      "modern_hfa_compression_pts_vs_pre2020": -0.7547,
+      "denver_mile_high_shrunk_hfa_pts": 1.8241,
+      "venues_exceeding_cap": []
+    }
+  },
+  "pillar_2_yao_miller_mack_stage5_market_microstructure": {
+    "allowed_stage": "STAGE_5_L26_MARKET_PRICE_CHECK_ONLY",
+    "pre_sim_usage_blocked": true,
+    "era_field": "modern_dynamic_kickoff_era_2024_2026_w11_vs_pre_2024_pat33_2015_2023",
+    "pre_2024_games_n": 2458,
+    "modern_2024_2026_w11_games_n": 733,
+    "historical_1999_2023_games_n": 6706,
+    "learned_modern_era_blend_weight": 0.117312,
+    "primary_key_numbers": [
+      3,
+      7,
+      6,
+      10,
+      4,
+      14
+    ],
+    "pre_2024_pat33_era_table": {
+      "3": {
+        "key_number": 3,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.148088,
+        "unconditional_se": 0.007164,
+        "spread_conditioned_sample_n": 1036,
+        "spread_conditioned_push_prob": 0.093629,
+        "half_point_value_cents": 20.66,
+        "breakeven_buy_from_minus110_ml": -131.69,
+        "profitable_10cent_buy_minus120": true
+      },
+      "7": {
+        "key_number": 7,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.088283,
+        "unconditional_se": 0.005722,
+        "spread_conditioned_sample_n": 524,
+        "spread_conditioned_push_prob": 0.068702,
+        "half_point_value_cents": 14.754,
+        "breakeven_buy_from_minus110_ml": -125.49,
+        "profitable_10cent_buy_minus120": true
+      },
+      "6": {
+        "key_number": 6,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.069162,
+        "unconditional_se": 0.005118,
+        "spread_conditioned_sample_n": 521,
+        "spread_conditioned_push_prob": 0.042226,
+        "half_point_value_cents": 8.818,
+        "breakeven_buy_from_minus110_ml": -119.26,
+        "profitable_10cent_buy_minus120": false
+      },
+      "10": {
+        "key_number": 10,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.04882,
+        "unconditional_se": 0.004347,
+        "spread_conditioned_sample_n": 202,
+        "spread_conditioned_push_prob": 0.044554,
+        "half_point_value_cents": 9.326,
+        "breakeven_buy_from_minus110_ml": -119.79,
+        "profitable_10cent_buy_minus120": false
+      },
+      "4": {
+        "key_number": 4,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.045972,
+        "unconditional_se": 0.004224,
+        "spread_conditioned_sample_n": 858,
+        "spread_conditioned_push_prob": 0.026807,
+        "half_point_value_cents": 5.509,
+        "breakeven_buy_from_minus110_ml": -115.78,
+        "profitable_10cent_buy_minus120": false
+      },
+      "14": {
+        "key_number": 14,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.056143,
+        "unconditional_se": 0.004643,
+        "spread_conditioned_sample_n": 98,
+        "spread_conditioned_push_prob": 0.040816,
+        "half_point_value_cents": 8.511,
+        "breakeven_buy_from_minus110_ml": -118.94,
+        "profitable_10cent_buy_minus120": false
+      },
+      "1": {
+        "key_number": 1,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.043938,
+        "unconditional_se": 0.004134,
+        "spread_conditioned_sample_n": 322,
+        "spread_conditioned_push_prob": 0.009317,
+        "half_point_value_cents": 1.881,
+        "breakeven_buy_from_minus110_ml": -111.97,
+        "profitable_10cent_buy_minus120": false
+      },
+      "2": {
+        "key_number": 2,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.043938,
+        "unconditional_se": 0.004134,
+        "spread_conditioned_sample_n": 917,
+        "spread_conditioned_push_prob": 0.034896,
+        "half_point_value_cents": 7.232,
+        "breakeven_buy_from_minus110_ml": -117.59,
+        "profitable_10cent_buy_minus120": false
+      },
+      "8": {
+        "key_number": 8,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.044345,
+        "unconditional_se": 0.004152,
+        "spread_conditioned_sample_n": 358,
+        "spread_conditioned_push_prob": 0.030726,
+        "half_point_value_cents": 6.34,
+        "breakeven_buy_from_minus110_ml": -116.66,
+        "profitable_10cent_buy_minus120": false
+      },
+      "11": {
+        "key_number": 11,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.024003,
+        "unconditional_se": 0.003087,
+        "spread_conditioned_sample_n": 175,
+        "spread_conditioned_push_prob": 0.011429,
+        "half_point_value_cents": 2.312,
+        "breakeven_buy_from_minus110_ml": -112.43,
+        "profitable_10cent_buy_minus120": false
+      },
+      "13": {
+        "key_number": 13,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.018714,
+        "unconditional_se": 0.002733,
+        "spread_conditioned_sample_n": 98,
+        "spread_conditioned_push_prob": 0.040816,
+        "half_point_value_cents": 8.511,
+        "breakeven_buy_from_minus110_ml": -118.94,
+        "profitable_10cent_buy_minus120": false
+      },
+      "17": {
+        "key_number": 17,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.03214,
+        "unconditional_se": 0.003557,
+        "spread_conditioned_sample_n": 26,
+        "spread_conditioned_push_prob": 0.038462,
+        "half_point_value_cents": 8.0,
+        "breakeven_buy_from_minus110_ml": -118.4,
+        "profitable_10cent_buy_minus120": false
+      },
+      "21": {
+        "key_number": 21,
+        "era_field": "pre_2024_pat33_legacy_kickoff_era_2015_2023",
+        "unconditional_landing_prob": 0.021969,
+        "unconditional_se": 0.002957,
+        "spread_conditioned_sample_n": 4,
+        "spread_conditioned_push_prob": 0.021969,
+        "half_point_value_cents": 4.493,
+        "breakeven_buy_from_minus110_ml": -114.72,
+        "profitable_10cent_buy_minus120": false
+      }
+    },
+    "modern_dynamic_kickoff_era_table": {
+      "3": {
+        "key_number": 3,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.152797,
+        "unconditional_se": 0.013289,
+        "spread_conditioned_sample_n": 300,
+        "spread_conditioned_push_prob": 0.083333,
+        "half_point_value_cents": 18.182,
+        "breakeven_buy_from_minus110_ml": -129.09,
+        "profitable_10cent_buy_minus120": true
+      },
+      "7": {
+        "key_number": 7,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.080491,
+        "unconditional_se": 0.010048,
+        "spread_conditioned_sample_n": 163,
+        "spread_conditioned_push_prob": 0.067485,
+        "half_point_value_cents": 14.474,
+        "breakeven_buy_from_minus110_ml": -125.2,
+        "profitable_10cent_buy_minus120": true
+      },
+      "6": {
+        "key_number": 6,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.072306,
+        "unconditional_se": 0.009566,
+        "spread_conditioned_sample_n": 162,
+        "spread_conditioned_push_prob": 0.061728,
+        "half_point_value_cents": 13.158,
+        "breakeven_buy_from_minus110_ml": -123.82,
+        "profitable_10cent_buy_minus120": true
+      },
+      "10": {
+        "key_number": 10,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.040928,
+        "unconditional_se": 0.007318,
+        "spread_conditioned_sample_n": 40,
+        "spread_conditioned_push_prob": 0.0,
+        "half_point_value_cents": 0.0,
+        "breakeven_buy_from_minus110_ml": -110.0,
+        "profitable_10cent_buy_minus120": false
+      },
+      "4": {
+        "key_number": 4,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.047749,
+        "unconditional_se": 0.007876,
+        "spread_conditioned_sample_n": 254,
+        "spread_conditioned_push_prob": 0.027559,
+        "half_point_value_cents": 5.668,
+        "breakeven_buy_from_minus110_ml": -115.95,
+        "profitable_10cent_buy_minus120": false
+      },
+      "14": {
+        "key_number": 14,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.034106,
+        "unconditional_se": 0.006704,
+        "spread_conditioned_sample_n": 20,
+        "spread_conditioned_push_prob": 0.05,
+        "half_point_value_cents": 10.526,
+        "breakeven_buy_from_minus110_ml": -121.05,
+        "profitable_10cent_buy_minus120": true
+      },
+      "1": {
+        "key_number": 1,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.042292,
+        "unconditional_se": 0.007434,
+        "spread_conditioned_sample_n": 86,
+        "spread_conditioned_push_prob": 0.023256,
+        "half_point_value_cents": 4.762,
+        "breakeven_buy_from_minus110_ml": -115.0,
+        "profitable_10cent_buy_minus120": false
+      },
+      "2": {
+        "key_number": 2,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.053206,
+        "unconditional_se": 0.00829,
+        "spread_conditioned_sample_n": 279,
+        "spread_conditioned_push_prob": 0.028674,
+        "half_point_value_cents": 5.904,
+        "breakeven_buy_from_minus110_ml": -116.2,
+        "profitable_10cent_buy_minus120": false
+      },
+      "8": {
+        "key_number": 8,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.040928,
+        "unconditional_se": 0.007318,
+        "spread_conditioned_sample_n": 110,
+        "spread_conditioned_push_prob": 0.018182,
+        "half_point_value_cents": 3.704,
+        "breakeven_buy_from_minus110_ml": -113.89,
+        "profitable_10cent_buy_minus120": false
+      },
+      "11": {
+        "key_number": 11,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.00955,
+        "unconditional_se": 0.003592,
+        "spread_conditioned_sample_n": 26,
+        "spread_conditioned_push_prob": 0.0,
+        "half_point_value_cents": 0.0,
+        "breakeven_buy_from_minus110_ml": -110.0,
+        "profitable_10cent_buy_minus120": false
+      },
+      "13": {
+        "key_number": 13,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.023192,
+        "unconditional_se": 0.005559,
+        "spread_conditioned_sample_n": 32,
+        "spread_conditioned_push_prob": 0.125,
+        "half_point_value_cents": 28.571,
+        "breakeven_buy_from_minus110_ml": -140.0,
+        "profitable_10cent_buy_minus120": true
+      },
+      "17": {
+        "key_number": 17,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.051842,
+        "unconditional_se": 0.008189,
+        "spread_conditioned_sample_n": 2,
+        "spread_conditioned_push_prob": 0.051842,
+        "half_point_value_cents": 10.935,
+        "breakeven_buy_from_minus110_ml": -121.48,
+        "profitable_10cent_buy_minus120": true
+      },
+      "21": {
+        "key_number": 21,
+        "era_field": "modern_dynamic_kickoff_era_2024_2026_w11",
+        "unconditional_landing_prob": 0.024557,
+        "unconditional_se": 0.005717,
+        "spread_conditioned_sample_n": 0,
+        "spread_conditioned_push_prob": 0.024557,
+        "half_point_value_cents": 5.035,
+        "breakeven_buy_from_minus110_ml": -115.29,
+        "profitable_10cent_buy_minus120": false
+      }
+    },
+    "historical_1999_2023_table": {
+      "3": {
+        "key_number": 3,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.151357,
+        "unconditional_se": 0.004377,
+        "spread_conditioned_sample_n": 2648,
+        "spread_conditioned_push_prob": 0.092523,
+        "half_point_value_cents": 20.391,
+        "breakeven_buy_from_minus110_ml": -131.41,
+        "profitable_10cent_buy_minus120": true
+      },
+      "7": {
+        "key_number": 7,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.091112,
+        "unconditional_se": 0.003514,
+        "spread_conditioned_sample_n": 1443,
+        "spread_conditioned_push_prob": 0.060984,
+        "half_point_value_cents": 12.989,
+        "breakeven_buy_from_minus110_ml": -123.64,
+        "profitable_10cent_buy_minus120": true
+      },
+      "6": {
+        "key_number": 6,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.059052,
+        "unconditional_se": 0.002879,
+        "spread_conditioned_sample_n": 1504,
+        "spread_conditioned_push_prob": 0.03125,
+        "half_point_value_cents": 6.452,
+        "breakeven_buy_from_minus110_ml": -116.77,
+        "profitable_10cent_buy_minus120": false
+      },
+      "10": {
+        "key_number": 10,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.056218,
+        "unconditional_se": 0.002813,
+        "spread_conditioned_sample_n": 712,
+        "spread_conditioned_push_prob": 0.049157,
+        "half_point_value_cents": 10.34,
+        "breakeven_buy_from_minus110_ml": -120.86,
+        "profitable_10cent_buy_minus120": true
+      },
+      "4": {
+        "key_number": 4,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.048911,
+        "unconditional_se": 0.002634,
+        "spread_conditioned_sample_n": 2426,
+        "spread_conditioned_push_prob": 0.029678,
+        "half_point_value_cents": 6.117,
+        "breakeven_buy_from_minus110_ml": -116.42,
+        "profitable_10cent_buy_minus120": false
+      },
+      "14": {
+        "key_number": 14,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.050254,
+        "unconditional_se": 0.002668,
+        "spread_conditioned_sample_n": 247,
+        "spread_conditioned_push_prob": 0.048583,
+        "half_point_value_cents": 10.213,
+        "breakeven_buy_from_minus110_ml": -120.72,
+        "profitable_10cent_buy_minus120": true
+      },
+      "1": {
+        "key_number": 1,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.040859,
+        "unconditional_se": 0.002417,
+        "spread_conditioned_sample_n": 880,
+        "spread_conditioned_push_prob": 0.017045,
+        "half_point_value_cents": 3.468,
+        "breakeven_buy_from_minus110_ml": -113.64,
+        "profitable_10cent_buy_minus120": false
+      },
+      "2": {
+        "key_number": 2,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.039368,
+        "unconditional_se": 0.002375,
+        "spread_conditioned_sample_n": 2388,
+        "spread_conditioned_push_prob": 0.028894,
+        "half_point_value_cents": 5.951,
+        "breakeven_buy_from_minus110_ml": -116.25,
+        "profitable_10cent_buy_minus120": false
+      },
+      "8": {
+        "key_number": 8,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.03728,
+        "unconditional_se": 0.002313,
+        "spread_conditioned_sample_n": 1051,
+        "spread_conditioned_push_prob": 0.018078,
+        "half_point_value_cents": 3.682,
+        "breakeven_buy_from_minus110_ml": -113.87,
+        "profitable_10cent_buy_minus120": false
+      },
+      "11": {
+        "key_number": 11,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.024754,
+        "unconditional_se": 0.001897,
+        "spread_conditioned_sample_n": 487,
+        "spread_conditioned_push_prob": 0.016427,
+        "half_point_value_cents": 3.34,
+        "breakeven_buy_from_minus110_ml": -113.51,
+        "profitable_10cent_buy_minus120": false
+      },
+      "13": {
+        "key_number": 13,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.027587,
+        "unconditional_se": 0.002,
+        "spread_conditioned_sample_n": 279,
+        "spread_conditioned_push_prob": 0.021505,
+        "half_point_value_cents": 4.396,
+        "breakeven_buy_from_minus110_ml": -114.62,
+        "profitable_10cent_buy_minus120": false
+      },
+      "17": {
+        "key_number": 17,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.034894,
+        "unconditional_se": 0.002241,
+        "spread_conditioned_sample_n": 52,
+        "spread_conditioned_push_prob": 0.096154,
+        "half_point_value_cents": 21.277,
+        "breakeven_buy_from_minus110_ml": -132.34,
+        "profitable_10cent_buy_minus120": true
+      },
+      "21": {
+        "key_number": 21,
+        "era_field": "full_historical_1999_2023",
+        "unconditional_landing_prob": 0.026991,
+        "unconditional_se": 0.001979,
+        "spread_conditioned_sample_n": 7,
+        "spread_conditioned_push_prob": 0.026991,
+        "half_point_value_cents": 5.548,
+        "breakeven_buy_from_minus110_ml": -115.83,
+        "profitable_10cent_buy_minus120": false
+      }
+    },
+    "walk_forward_blended_table": {
+      "3": {
+        "key_number": 3,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.092421,
+        "unconditional_blended_prob": 0.14864,
+        "modern_vs_pre2024_delta": 0.004709,
+        "half_point_value_cents": 20.367,
+        "breakeven_buy_from_minus110_ml": -131.38,
+        "profitable_10cent_buy_minus120": true
+      },
+      "7": {
+        "key_number": 7,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.068559,
+        "unconditional_blended_prob": 0.087369,
+        "modern_vs_pre2024_delta": -0.007792,
+        "half_point_value_cents": 14.721,
+        "breakeven_buy_from_minus110_ml": -125.46,
+        "profitable_10cent_buy_minus120": true
+      },
+      "6": {
+        "key_number": 6,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.044514,
+        "unconditional_blended_prob": 0.069531,
+        "modern_vs_pre2024_delta": 0.003144,
+        "half_point_value_cents": 9.318,
+        "breakeven_buy_from_minus110_ml": -119.78,
+        "profitable_10cent_buy_minus120": false
+      },
+      "10": {
+        "key_number": 10,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.039327,
+        "unconditional_blended_prob": 0.047894,
+        "modern_vs_pre2024_delta": -0.007892,
+        "half_point_value_cents": 8.187,
+        "breakeven_buy_from_minus110_ml": -118.6,
+        "profitable_10cent_buy_minus120": false
+      },
+      "4": {
+        "key_number": 4,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.026895,
+        "unconditional_blended_prob": 0.04618,
+        "modern_vs_pre2024_delta": 0.001777,
+        "half_point_value_cents": 5.528,
+        "breakeven_buy_from_minus110_ml": -115.8,
+        "profitable_10cent_buy_minus120": false
+      },
+      "14": {
+        "key_number": 14,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.041893,
+        "unconditional_blended_prob": 0.053558,
+        "modern_vs_pre2024_delta": -0.022037,
+        "half_point_value_cents": 8.745,
+        "breakeven_buy_from_minus110_ml": -119.18,
+        "profitable_10cent_buy_minus120": false
+      },
+      "1": {
+        "key_number": 1,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.010952,
+        "unconditional_blended_prob": 0.043745,
+        "modern_vs_pre2024_delta": -0.001646,
+        "half_point_value_cents": 2.215,
+        "breakeven_buy_from_minus110_ml": -112.33,
+        "profitable_10cent_buy_minus120": false
+      },
+      "2": {
+        "key_number": 2,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.034166,
+        "unconditional_blended_prob": 0.045025,
+        "modern_vs_pre2024_delta": 0.009268,
+        "half_point_value_cents": 7.075,
+        "breakeven_buy_from_minus110_ml": -117.43,
+        "profitable_10cent_buy_minus120": false
+      },
+      "8": {
+        "key_number": 8,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.029254,
+        "unconditional_blended_prob": 0.043944,
+        "modern_vs_pre2024_delta": -0.003417,
+        "half_point_value_cents": 6.027,
+        "breakeven_buy_from_minus110_ml": -116.33,
+        "profitable_10cent_buy_minus120": false
+      },
+      "11": {
+        "key_number": 11,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.010088,
+        "unconditional_blended_prob": 0.022307,
+        "modern_vs_pre2024_delta": -0.014453,
+        "half_point_value_cents": 2.038,
+        "breakeven_buy_from_minus110_ml": -112.14,
+        "profitable_10cent_buy_minus120": false
+      },
+      "13": {
+        "key_number": 13,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.050692,
+        "unconditional_blended_prob": 0.019239,
+        "modern_vs_pre2024_delta": 0.004478,
+        "half_point_value_cents": 10.68,
+        "breakeven_buy_from_minus110_ml": -121.21,
+        "profitable_10cent_buy_minus120": true
+      },
+      "17": {
+        "key_number": 17,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.040032,
+        "unconditional_blended_prob": 0.034451,
+        "modern_vs_pre2024_delta": 0.019702,
+        "half_point_value_cents": 8.34,
+        "breakeven_buy_from_minus110_ml": -118.76,
+        "profitable_10cent_buy_minus120": false
+      },
+      "21": {
+        "key_number": 21,
+        "era_field": "walk_forward_blended_dynamic_kickoff_2026_w11",
+        "blended_push_prob": 0.022273,
+        "unconditional_blended_prob": 0.022273,
+        "modern_vs_pre2024_delta": 0.002588,
+        "half_point_value_cents": 4.556,
+        "breakeven_buy_from_minus110_ml": -114.78,
+        "profitable_10cent_buy_minus120": false
+      }
+    }
+  },
+  "pillar_3_buchdahl_kaunitz_walsh_stage5_reference_gates": {
+    "allowed_stage": "STAGE_5_L26_MARKET_PRICE_CHECK_ONLY",
+    "pre_sim_usage_blocked": true,
+    "sniper5_max_edge_quarantine": 0.12,
+    "sniper5_min_edge_floor": 0.035,
+    "sniper5_credible_lower_bound_margin": 0.015,
+    "walsh_joshi_max_ece_for_kelly": 0.045
+  },
+  "pillar_4_pythagorean_log5_clutch_and_unit_injury": {
+    "pythagorean_walk_forward": {
+      "stor538_reference_exponent": 2.37,
+      "fitted_1999_2023_exponent": 2.6473,
+      "fitted_17game_era_2021_2026_w11_exponent": 2.8256,
+      "oos_2024_2026_w11_win_pct_rmse_learned": 0.095165,
+      "oos_2024_2026_w11_win_pct_rmse_ref_237": 0.10026,
+      "team_seasons_evaluated_n": 893
+    },
+    "clutch_null_persistence_2026_w1_w11": {
+      "qualified_qbs_split_half_n": 20,
+      "split_half_corr_base_epa": 0.63063,
+      "split_half_corr_clutch_excess_epa": -0.074184,
+      "recommended_clutch_excess_weight": 0.0,
+      "clutch_null_confirmed": true
+    },
+    "epa_fundamental_luck_walk_forward_2026": {
+      "teams_evaluated_n": 32,
+      "learned_cluster_luck_shrinkage": 0.999994,
+      "oos_w7_w11_ppg_rmse_raw_w1_w6_ppg": 6.8054,
+      "oos_w7_w11_ppg_rmse_debiased_ppg": 5.6834,
+      "debiased_beats_raw_ppg": true
+    }
+  }
+}

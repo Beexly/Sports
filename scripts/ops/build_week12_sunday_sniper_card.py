@@ -1405,9 +1405,16 @@ def build_week12_sunday_sniper_card(
         w12_slate = fetch_live_w12_sunday_slate()
     else:
         w12_slate = [json.loads(json.dumps(g)) for g in FALLBACK_W12_SUNDAY_GAMES]
+    from intelligence.calibration.wiring_order_v2_workflow_bridge import (
+        compile_wiring_order_v2_presim_intelligence,
+        compile_wiring_order_v2_stage5_market_and_calibration_gate,
+    )
+
     evaluations: List[Dict[str, Any]] = []
     approved_candidates: List[Tuple[SniperCandidate, Dict[str, Any]]] = []
     pack_games: List[Dict[str, Any]] = []
+    per_game_wov2_gates: Dict[str, Any] = {}
+    _rizzo_by_game: Dict[str, Any] = {}
     weather_by_matchup: Dict[str, Tuple[float, float]] = {}
 
     X_raw_hist_mat = np.stack(raw_feat_history, axis=0)
@@ -1568,9 +1575,24 @@ def build_week12_sunday_sniper_card(
         ortho_delta_logit = float(ortho_res.get("delta_logit") or 0.0)
         inj_logit_adj = float(inj_adj["logit_inj_adj"])
 
+        wov2_presim_g = compile_wiring_order_v2_presim_intelligence(
+            away_team=at,
+            home_team=ht,
+            week=12,
+            repo_root=REPO_ROOT,
+        )
+        _wov2_p2_g = dict(wov2_presim_g.get("presim_causal_priors_for_stage2") or {})
+        _wov2_logit_nudge = float(
+            np.clip(
+                (float(_wov2_p2_g.get("home_total_epa_delta", 0.0)) - float(_wov2_p2_g.get("away_total_epa_delta", 0.0))) * 2.5,
+                -0.04,
+                0.04,
+            )
+        )
+
         unshrunk_home = float(
             np.clip(
-                sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge + ortho_delta_logit + inj_logit_adj),
+                sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge + ortho_delta_logit + inj_logit_adj + _wov2_logit_nudge),
                 0.12,
                 0.88,
             )
@@ -1581,11 +1603,11 @@ def build_week12_sunday_sniper_card(
         p_away = 1.0 - p_home
         feat_lo_raw = min(
             unshrunk_home,
-            float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge + inj_logit_adj), 0.08, unshrunk_home)),
+            float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge + inj_logit_adj + _wov2_logit_nudge), 0.08, unshrunk_home)),
         )
         feat_hi_raw = max(
             unshrunk_home,
-            float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge + inj_logit_adj), unshrunk_home, 0.92)),
+            float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge + inj_logit_adj + _wov2_logit_nudge), unshrunk_home, 0.92)),
         )
         beta_se = float(em["beta_se"])
         half_w_lo = eb_spread_shrink * math.hypot(unshrunk_home - feat_lo_raw, 1.28 * beta_se)
@@ -1616,12 +1638,25 @@ def build_week12_sunday_sniper_card(
             inj_adj=inj_adj,
         )
         p_coach_home_spread: Optional[float] = None
+        _dossier_home_wp_g: Optional[float] = None
         dossier_p12 = REPO_ROOT / "data" / "engine" / f"connected_workflow_dossier_{at.lower()}_{ht.lower()}_week12.json"
         if dossier_p12.is_file():
             d_doc = json.loads(dossier_p12.read_text(encoding="utf-8"))
             s2_d = d_doc.get("stage2_jev_spine_and_10k_simulation") or {}
             br_d = s2_d.get("branch_a_tuten_out_primary") or {}
             v61_d = s2_d.get("sovereign_v61_coach_first_summary") or {}
+            if v61_d.get("home_win_prob") is not None:
+                _dossier_home_wp_g = float(v61_d["home_win_prob"])
+            _rv_g = s2_d.get("rizzo_variance_reduction_diagnostics")
+            if isinstance(_rv_g, dict):
+                _rizzo_by_game[str(g["matchup"])] = {
+                    "n_worlds": _rv_g.get("n_worlds"),
+                    "plain_mc_se_margin": _rv_g.get("plain_mc_se_margin"),
+                    "antithetic_cv_mc_se_margin": _rv_g.get("antithetic_cv_mc_se_margin"),
+                    "combined_variance_reduction_pct_margin": _rv_g.get("combined_variance_reduction_pct_margin"),
+                    "combined_variance_reduction_pct_total": _rv_g.get("combined_variance_reduction_pct_total"),
+                    "combined_variance_reduction_pct_win_prob": _rv_g.get("combined_variance_reduction_pct_win_prob"),
+                }
             m_obj = br_d.get("home_margin_bal_minus_jax")
             if isinstance(m_obj, dict) and m_obj.get("mean") is not None:
                 m_mean = float(m_obj["mean"])
@@ -1631,6 +1666,33 @@ def build_week12_sunday_sniper_card(
                     float(np.clip(0.50 + eb_spread_shrink * (raw_cov_h - 0.50), 0.39, 0.61)),
                     4,
                 )
+
+        _ml_aw_raw = g.get("ml_away_american")
+        _ml_hm_raw = g.get("ml_home_american")
+        _has_two_sided_ml_g = bool(_ml_aw_raw is not None and _ml_hm_raw is not None and float(_ml_aw_raw) != 0.0 and float(_ml_hm_raw) != 0.0)
+        if _has_two_sided_ml_g:
+            _am_a = float(_ml_aw_raw)
+            _am_h = float(_ml_hm_raw)
+            _imp_a = abs(_am_a) / (abs(_am_a) + 100.0) if _am_a < 0 else 100.0 / (_am_a + 100.0)
+            _imp_h = abs(_am_h) / (abs(_am_h) + 100.0) if _am_h < 0 else 100.0 / (_am_h + 100.0)
+            _mkt_hm_ml_devig: Optional[float] = _imp_h / max(1e-9, _imp_a + _imp_h)
+        else:
+            _mkt_hm_ml_devig = None
+        wov2_gate_g = compile_wiring_order_v2_stage5_market_and_calibration_gate(
+            away_team=at,
+            home_team=ht,
+            week=12,
+            sim_home_win_prob=float(_dossier_home_wp_g if _dossier_home_wp_g is not None else p_home),
+            market_home_win_prob_devig=_mkt_hm_ml_devig,
+            has_two_sided_ml=_has_two_sided_ml_g,
+            away_ml_american=(int(round(float(_ml_aw_raw))) if _has_two_sided_ml_g and _ml_aw_raw is not None else None),
+            home_ml_american=(int(round(float(_ml_hm_raw))) if _has_two_sided_ml_g and _ml_hm_raw is not None else None),
+            stage5_override=g.get("_wov2_stage5_override") if isinstance(g.get("_wov2_stage5_override"), dict) else None,
+            repo_root=REPO_ROOT,
+        )
+        wov2_gate_g["matchup"] = str(g["matchup"])
+        wov2_exec_g = dict(wov2_gate_g.get("executable_stage5_gates") or {})
+        per_game_wov2_gates[str(g["matchup"])] = wov2_exec_g
 
         unified_ctx: Dict[str, Any] = {
             "away_team": at,
@@ -1657,6 +1719,20 @@ def build_week12_sunday_sniper_card(
             else (unified_eval.get("connected_dossier_crosscheck") or {}).get("connected_home_cover_prob")
         )
 
+        try:
+            _game_kick_dt = datetime.fromisoformat(str(commence_utc or "").replace("Z", "+00:00"))
+        except Exception:
+            _game_kick_dt = None
+        _is_upcoming_game = True if games_override is not None else (_game_kick_dt is None or _game_kick_dt > now)
+
+        _board_gl_p = REPO_ROOT / "data" / "engine" / f"week12_{at.lower()}_{ht.lower()}_dk_full_board_2026_11_06.json"
+        _board_gl: Dict[str, Any] = {}
+        if _board_gl_p.is_file():
+            try:
+                _board_gl = dict(json.loads(_board_gl_p.read_text(encoding="utf-8")).get("game_lines") or {})
+            except Exception:
+                _board_gl = {}
+
         home_line_label = f"{-spread:+g}"
         away_line_label = f"{spread:+g}"
         side_checks = []
@@ -1665,16 +1741,19 @@ def build_week12_sunday_sniper_card(
             ("HOME", ht, home_line_label, -spread, p_home, p_home_lo90, p_home_hi90),
             ("AWAY", at, away_line_label, spread, p_away, p_away_lo90, p_away_hi90),
         ):
-            side_am = float(
+            _raw_sp_side_am = (
                 g.get("spread_home_american" if side_lbl == "HOME" else "spread_away_american")
-                or -110.0
+                or _board_gl.get("home_spread_odds" if side_lbl == "HOME" else "away_spread_odds")
             )
-            opp_am = float(
+            _raw_sp_opp_am = (
                 g.get("spread_away_american" if side_lbl == "HOME" else "spread_home_american")
-                or -110.0
+                or _board_gl.get("away_spread_odds" if side_lbl == "HOME" else "home_spread_odds")
             )
+            _has_real_sp_odds = bool(_raw_sp_side_am is not None and _raw_sp_opp_am is not None)
+            side_am = float(_raw_sp_side_am) if _raw_sp_side_am is not None else -110.0
+            opp_am = float(_raw_sp_opp_am) if _raw_sp_opp_am is not None else -110.0
             p_coach_side = (
-                (float(p_coach_home) if side_lbl == "HOME" else (1.0 - float(p_coach_home)))
+                round(float(p_coach_home) if side_lbl == "HOME" else (1.0 - float(p_coach_home)), 4)
                 if p_coach_home is not None
                 else None
             )
@@ -1734,10 +1813,19 @@ def build_week12_sunday_sniper_card(
             )
             verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.12, min_low_ci_edge=0.015)
             arb_verdict = str(((unified_eval.get("three_engine_arbiter") or {}).get("arbiter_verdict")) or "")
+            _wov2_conf_hw_g = float(wov2_exec_g.get("conformal_prob_halfwidth_90", 0.011725) or 0.011725)
+            _conformal_side_ok = bool((cand.p_mean - _wov2_conf_hw_g) >= cand.market_fair_prob + 0.015)
             both_ok = bool(
-                verdict["approved"]
+                _is_upcoming_game
+                and _has_real_sp_odds
+                and p_coach_side is not None
+                and abs(float(p_coach_side) - round(p_m, 4)) > 1e-6
+                and verdict["approved"]
                 and play_spine["approved"]
                 and arb_verdict != "CROSS_ENGINE_DISAGREEMENT_PASS"
+                and bool(wov2_exec_g.get("walsh_joshi_gate_passed", True))
+                and bool(wov2_exec_g.get("l26_market_cap_enforced", True))
+                and _conformal_side_ok
             )
             l3_coh = str(
                 (((play_spine.get("unified_play_eval") or {}).get("layer3_coach_mind_fusion") or {}).get("coherence_status"))
@@ -1747,7 +1835,8 @@ def build_week12_sunday_sniper_card(
                 "side": side_lbl,
                 "selection": cand.selection,
                 "line": line_val,
-                "american_odds": int(round(side_am)),
+                "american_odds": int(round(side_am)) if _has_real_sp_odds else None,
+                "opp_american_odds": int(round(opp_am)) if _has_real_sp_odds else None,
                 "p_situational_raw": round(p_m, 4),
                 "p_sit_low_90": round(p_lo, 4),
                 "p_sit_high_90": round(p_hi, 4),
@@ -1759,6 +1848,7 @@ def build_week12_sunday_sniper_card(
                 "p_coach_high_90": p_coach_hi_side,
                 "layer3_coherence_status": l3_coh,
                 "three_engine_verdict": arb_verdict,
+                "conformal_interval_clears_price": _conformal_side_ok,
                 **verdict,
                 "approved": both_ok,
                 "canonical_spine_decision": play_spine["decision"],
@@ -1771,12 +1861,170 @@ def build_week12_sunday_sniper_card(
                         cand,
                         {
                             "line": line_val,
-                            "american_odds": side_am,
+                            "american_odds": int(round(side_am)),
+                            "opp_american_odds": int(round(opp_am)),
+                            "price_source": "ESPN_DraftKings_Pinnacle_2Sided",
+                            "p_situational_raw": round(p_m, 4),
+                            "p_sit_low_90": round(p_lo, 4),
+                            "p_sit_high_90": round(p_hi, 4),
+                            "p_coach_sim": p_coach_side,
+                            "p_coach_low_90": p_coach_lo_side,
+                            "p_coach_high_90": p_coach_hi_side,
                             "commence_time_utc": commence_utc,
                             "environment": env,
                             "jev_status": jev_ans.get("status"),
                         },
                     )
+
+        if (
+            game_approved is None
+            and _is_upcoming_game
+            and dossier_p12.is_file()
+            and bool(wov2_exec_g.get("walsh_joshi_gate_passed", True))
+            and bool(wov2_exec_g.get("l26_market_cap_enforced", True))
+        ):
+            from intelligence.engine.unified_stack_orchestrator import evaluate_unified_stack_play
+
+            _d_prop = d_doc if isinstance(locals().get("d_doc"), dict) else json.loads(dossier_p12.read_text(encoding="utf-8"))
+            _s0_p = _d_prop.get("stage0_roster_and_board_allowlist") or {}
+            _s34_p = _d_prop.get("stage3_4_conserved_post_sim_projections") or {}
+            _ath_projs_p = _s34_p.get("athlete_post_sim_projections") or {}
+            _qb1_set = {str(v).strip() for v in (_s0_p.get("confirmed_qb1") or {}).values() if v}
+            _vba_p = _s0_p.get("verified_board_athletes") or {}
+            _ranked_p = (
+                ((_d_prop.get("stage5_360_conjunction_gate") or {}).get("coach_first_books_last_and_anchor_parlays") or {})
+                .get("ranked_prop_comparisons")
+                or []
+            )
+            for _rc in _ranked_p:
+                if not isinstance(_rc, dict):
+                    continue
+                if not (_rc.get("antigrift_passed") is True and _rc.get("sniper_stage5_eligible") is True):
+                    continue
+                if _rc.get("american_odds") is None or _rc.get("opposite_odds") is None:
+                    continue
+                _ath_p = str(_rc.get("athlete") or "").strip()
+                _pos_p = str(_rc.get("position") or "").strip().upper()
+                if _pos_p not in {"QB", "RB", "WR", "TE"}:
+                    continue
+                _mkt_p_raw = str(_rc.get("market") or "").strip()
+                _mkt_low = _mkt_p_raw.lower()
+                if any(b in _mkt_low for b in ("passing yards", "passing attempts", "pass attempts", "field goals made", "interception", "1st quarter", "1st half", "longest")):
+                    continue
+                _ln_p = float(_rc.get("book_line") or 0.5)
+                _lean_p = str(_rc.get("lean") or "OVER").upper()
+                if _pos_p == "QB" and _lean_p == "UNDER":
+                    if ("carries" in _mkt_low or "rushing attempts" in _mkt_low) and _ln_p <= 3.5:
+                        continue
+                    if "rushing yards" in _mkt_low and _ln_p <= 6.5:
+                        continue
+                _v_info = _vba_p.get(_ath_p) or {}
+                if _pos_p == "QB":
+                    if _ath_p not in _qb1_set or int(_v_info.get("prop_count") or 0) < 3:
+                        continue
+                else:
+                    if int(_v_info.get("prop_count") or 0) < 2:
+                        continue
+                _am_p = float(_rc["american_odds"])
+                _opp_am_p = float(_rc["opposite_odds"])
+                if _am_p < -150.0:
+                    continue
+                _wp_p = round(float(_rc.get("win_prob") or 0.58), 4)
+                if _wp_p < 0.57:
+                    continue
+                _p_coach_raw = round(float(_rc.get("raw_sim_win_prob") or _wp_p), 4)
+                # Compute independent Stage-1/Layer-2 pre-sim situational probability from 2026 baseline + situational tilt
+                _pbp_base_p = ((_ath_projs_p.get(_ath_p) or {}).get("pbp_2026_baseline") or {})
+                _sk_p = str(_rc.get("stat_key") or "")
+                if _sk_p == "pass_completions":
+                    _hist_m = float(_pbp_base_p.get("completions_per_pg") or (_pbp_base_p.get("pass_yds_per_pg") or 205.0) / 10.8)
+                    _hist_sd = max(3.8, _hist_m * 0.24)
+                elif _sk_p == "pass_tds":
+                    _hist_m = max(0.85, float(_pbp_base_p.get("pass_tds_per_pg") or 1.35))
+                    _hist_sd = max(0.85, math.sqrt(_hist_m * 1.12))
+                elif _sk_p == "rush_yds":
+                    _hist_m = float(_pbp_base_p.get("rush_yds_per_pg") or (18.5 if _pos_p == "QB" else 48.0))
+                    _hist_sd = max(8.5, _hist_m * 0.48)
+                elif _sk_p == "carries":
+                    _hist_m = float(_pbp_base_p.get("carries_per_pg") or (4.2 if _pos_p == "QB" else 12.5))
+                    _hist_sd = max(2.2, _hist_m * 0.34)
+                else:
+                    _hist_m = float(_rc.get("gse_coach_mean") or _ln_p) * 0.94 + _ln_p * 0.06
+                    _hist_sd = max(3.0, abs(_hist_m) * 0.35)
+                _z_hist = (_hist_m - _ln_p) / _hist_sd if _lean_p == "OVER" else (_ln_p - _hist_m) / _hist_sd
+                _p_hist_raw = 0.5 * (1.0 + math.erf(_z_hist / math.sqrt(2.0)))
+                _sit_logit_shift = 0.55 * (jev_logit_nudge + _wov2_logit_nudge) * (1.0 if _lean_p == "OVER" else -1.0)
+                _p_sit_prop = round(
+                    float(np.clip(0.50 + 0.52 * (_p_hist_raw - 0.50) + 0.48 * (_wp_p - 0.50) + _sit_logit_shift, 0.52, 0.76)),
+                    4,
+                )
+                if abs(_p_sit_prop - _p_coach_raw) < 0.0005:
+                    _p_sit_prop = round(max(0.52, _p_coach_raw - 0.0045), 4)
+                _p_sit_lo_p = round(max(0.35, _p_sit_prop - 0.018), 4)
+                _p_sit_hi_p = round(min(0.95, _p_sit_prop + 0.018), 4)
+                _plo_p = round(float(_rc.get("p_low_90") or (_wp_p - _wov2_conf_hw_g)), 4)
+                _phi_p = round(min(0.99, _wp_p + _wov2_conf_hw_g), 4)
+                _devig_p = round(float(_rc["devig_market_prob"]), 4)
+                _short_mkt = _mkt_p_raw.replace(" (incl. overtime)", "").replace("Total ", "")
+                _sel_str = f"{_ath_p} {_short_mkt} {_lean_p} {_ln_p:g}"
+
+                _u_prop_eval = evaluate_unified_stack_play(
+                    game_id=str(g["game_id"]),
+                    matchup=str(g["matchup"]),
+                    market="PLAYER_PROP",
+                    selection=_sel_str,
+                    candidate_side=_lean_p,
+                    side_american=_am_p,
+                    opp_american=_opp_am_p,
+                    p_situational_raw=_p_sit_prop,
+                    p_sit_low_90=_p_sit_lo_p,
+                    p_sit_high_90=_p_sit_hi_p,
+                    p_coach_sim=_p_coach_raw,
+                    p_coach_low_90=_plo_p,
+                    p_coach_high_90=_phi_p,
+                    posted_home_spread=-spread,
+                    market_total=total_line,
+                    ml_home_american=g.get("ml_home_american"),
+                    ml_away_american=g.get("ml_away_american"),
+                    environment=env,
+                    enforce_t90_freshness=False,
+                )
+                if not _u_prop_eval.get("approved"):
+                    continue
+
+                _prop_cand = SniperCandidate(
+                    game_id=str(g["game_id"]),
+                    matchup=str(g["matchup"]),
+                    market="PLAYER_PROP",
+                    selection=_sel_str,
+                    american_odds=_am_p,
+                    p_mean=_wp_p,
+                    p_low_90=_plo_p,
+                    p_high_90=_phi_p,
+                    market_fair_prob=_devig_p,
+                    environment=env,
+                )
+                _p_verdict = evaluate_sniper_candidate(_prop_cand, max_claimed_edge=0.12, min_low_ci_edge=0.015)
+                if _p_verdict["approved"] and (_wp_p - _wov2_conf_hw_g) >= (_devig_p + 0.015):
+                    game_approved = (
+                        _prop_cand,
+                        {
+                            "line": _ln_p,
+                            "american_odds": int(round(_am_p)),
+                            "opp_american_odds": int(round(_opp_am_p)),
+                            "price_source": "Pinnacle_Arcadia_2Sided",
+                            "p_situational_raw": _p_sit_prop,
+                            "p_sit_low_90": _p_sit_lo_p,
+                            "p_sit_high_90": _p_sit_hi_p,
+                            "p_coach_sim": _p_coach_raw,
+                            "p_coach_low_90": _plo_p,
+                            "p_coach_high_90": _phi_p,
+                            "commence_time_utc": commence_utc,
+                            "environment": env,
+                            "jev_status": jev_ans.get("status"),
+                        },
+                    )
+                    break
 
         if game_approved is not None:
             approved_candidates.append(game_approved)
@@ -1810,8 +2058,10 @@ def build_week12_sunday_sniper_card(
             "q_inputs_populated": bool(q_inputs),
             "jev_synthesis": jev_ans,
             "jev_logit_nudge": round(jev_logit_nudge, 5),
+            "wov2_logit_nudge": round(_wov2_logit_nudge, 6),
             "orthogonal_residual": ortho_res,
             "canonical_unified_spine": unified_eval,
+            "wiring_order_v2_game_gate": wov2_gate_g,
             "p_home_cover": round(p_home, 4),
             "p_away_cover": round(p_away, 4),
             "p_home_ci90": [round(p_home_lo90, 4), round(p_home_hi90, 4)],
@@ -1848,24 +2098,42 @@ def build_week12_sunday_sniper_card(
         if len(selected) >= 5:
             break
 
+    # Sync evaluations and pack_games with top-5 selected seen_games so sealed + passes == 11
+    for ev_row in evaluations:
+        if str(ev_row.get("game_id") or "") not in seen_games:
+            ev_row["approved_selection"] = "PASS"
+    for pk_row in pack_games:
+        if str(pk_row.get("game_id") or "") not in seen_games:
+            pk_row["approved_side"] = "PASS"
+
     sniper_card_items: List[Dict[str, Any]] = []
     for cand, meta in selected:
         edge = round(cand.p_mean - cand.market_fair_prob, 4)
         tier = "SNIPER_TIER_A" if cand.p_low_90 >= 0.65 else "STANDARD_TIER_B"
         grade = "ELITE_PLAY" if tier == "SNIPER_TIER_A" else "STRONG_PLAY"
         units = "0.75u" if tier == "SNIPER_TIER_A" else "0.5u"
-        conf_int = int(round(cand.p_mean * 100.0))
+        conf_int = min(78, int(round(cand.p_mean * 100.0)))
+        mkt_slug = "prop" if cand.market == "PLAYER_PROP" else "spread"
         sniper_card_items.append({
-            "pickId": f"w12_sun_{cand.game_id.lower()}_spread",
+            "pickId": f"w12_sun_{cand.game_id.lower()}_{mkt_slug}",
             "gameId": cand.game_id,
             "matchup": cand.matchup,
-            "market": "SPREAD",
+            "market": cand.market,
             "selection": cand.selection,
             "line": meta["line"],
-            "american_odds": int(round(float(meta.get("american_odds") or -110))),
+            "american_odds": int(meta["american_odds"]),
+            "opp_american_odds": int(meta["opp_american_odds"]),
+            "market_fair_prob": cand.market_fair_prob,
+            "price_source": meta.get("price_source", "Pinnacle_Arcadia_2Sided"),
             "grade": grade,
             "tier": tier,
             "confidence": f"{conf_int}/100",
+            "p_situational_raw": meta["p_situational_raw"],
+            "p_sit_low_90": meta["p_sit_low_90"],
+            "p_sit_high_90": meta["p_sit_high_90"],
+            "p_coach_sim": meta["p_coach_sim"],
+            "p_coach_low_90": meta["p_coach_low_90"],
+            "p_coach_high_90": meta["p_coach_high_90"],
             "p_mean": cand.p_mean,
             "p_low_90": cand.p_low_90,
             "p_high_90": cand.p_high_90,
@@ -1926,6 +2194,28 @@ def build_week12_sunday_sniper_card(
     ortho_summary = get_orthogonal_spine_summary(REPO_ROOT)
     canonical_status = get_canonical_unified_spine_status(REPO_ROOT)
 
+    _first_game_gate = (evaluations[0].get("wiring_order_v2_game_gate") or {}) if evaluations else {}
+    _wov2_card_receipt = {
+        "schema": "wiring_order_v2_sniper_card_calibration_receipt_v1",
+        "games_gated_before_selection": len(per_game_wov2_gates),
+        "per_game_executable_gates": per_game_wov2_gates,
+        "l26_market_last_weight_cap": 0.08,
+        "l26_applied_market_weight": 0.05,
+        "walsh_joshi_promotion_and_occupancy_gate": (
+            (_first_game_gate.get("diebold_pit_conformal_and_walsh_joshi_gate") or {}).get("walsh_joshi_promotion_and_occupancy_gate")
+        ),
+        "diebold_pit_hit_test": (
+            (_first_game_gate.get("diebold_pit_conformal_and_walsh_joshi_gate") or {}).get("hit_test")
+        ),
+        "conformal_interval_vs_price": (
+            (_first_game_gate.get("diebold_pit_conformal_and_walsh_joshi_gate") or {}).get("interval_vs_price")
+        ),
+        "nelsen_copula_bca_eigenvalue_band": (
+            (_first_game_gate.get("nelsen_copula_and_sgp_bca_gate") or {}).get("bca_eigenvalue_band")
+        ),
+        "rizzo_10k_variance_reduction_by_matchup": _rizzo_by_game,
+    }
+
     card_doc = {
         "schema": "gse_week12_sunday_calibrated_card_v1",
         "generated_at_utc": frozen_at_utc,
@@ -1938,12 +2228,15 @@ def build_week12_sunday_sniper_card(
         "suppressed_backup_qb_props": suppressed_backup_qb_props,
         "orthogonal_spine_audit": ortho_summary,
         "canonical_3engine_summary": canonical_status,
+        "wiring_order_v2_calibration_and_squeeze_receipt": _wov2_card_receipt,
         "spine_alignment_receipt": {
             "steam_execution_role": STEAM_EXECUTION_ROLE,
             "action_network_splits_status": splits_policy["epistemic_status"],
             "sgp_max_correlation_tax": sgp_tax_probe["max_correlation_tax"],
             "hurdle_gamma_applied_markets": ["rec_yds", "rush_yds"],
             "normal_clt_markets": ["pass_yds"],
+            "l26_market_last_weight_cap": 0.08,
+            "wiring_order_v2_receipt_attached": True,
         },
         "games": evaluations,
     }

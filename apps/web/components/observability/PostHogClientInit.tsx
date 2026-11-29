@@ -27,6 +27,8 @@ import {
 } from "@/lib/telemetry/posthog-client";
 
 const identityStorageKey = "posthog_identified_user_id";
+export const POSTHOG_AUTH_SESSION_PROBE_STORAGE_KEY = "posthog_auth_session_probed_v1";
+export const POSTHOG_AUTH_SESSION_PROBE_TTL_MS = 10 * 60 * 1000;
 
 type AuthSession = {
   user?: {
@@ -77,14 +79,24 @@ export function PostHogClientInit(): null {
 
     async function identifyAuthenticatedUser() {
       try {
+        if (typeof window === "undefined") return;
         const previousUserId = sessionStorage.getItem(identityStorageKey);
-        const hasSessionCookie =
-          typeof document !== "undefined" &&
-          /(?:next-auth|authjs)\.session-token=/.test(document.cookie);
-        if (!hasSessionCookie && !previousUserId) {
+        const now = Date.now();
+        const rawLastProbed = sessionStorage.getItem(POSTHOG_AUTH_SESSION_PROBE_STORAGE_KEY);
+        const lastProbedMs = rawLastProbed ? Number(rawLastProbed) : Number.NaN;
+        if (
+          Number.isFinite(lastProbedMs) &&
+          now - lastProbedMs >= 0 &&
+          now - lastProbedMs < POSTHOG_AUTH_SESSION_PROBE_TTL_MS
+        ) {
+          if (previousUserId) {
+            identifyPostHogUser(previousUserId);
+          }
           return;
         }
-        const response = await fetch("/api/auth/session");
+
+        sessionStorage.setItem(POSTHOG_AUTH_SESSION_PROBE_STORAGE_KEY, String(now));
+        const response = await fetch("/api/auth/session", { credentials: "same-origin" });
         if (!response.ok) return;
         const session = (await response.json()) as AuthSession;
         const user = session.user;

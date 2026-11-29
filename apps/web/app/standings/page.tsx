@@ -18,22 +18,22 @@ function formatSigned(val: number): string {
   return val > 0 ? `+${val}` : String(val);
 }
 
-function standingsCopy(phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING"): {
+function standingsCopy(phase: string): {
   readonly eyebrowSuffix: string;
   readonly subtitle: string;
   readonly linkLabel: string;
 } {
-  if (phase === "WEEK_12_THANKSGIVING") {
+  if (phase === "WEEK_11_MNF") {
     return {
-      eyebrowSuffix: "Week 12 Holiday Slate",
-      subtitle: "2026 NFL division and conference standings",
-      linkLabel: "View scores & the Week 12 holiday schedule",
+      eyebrowSuffix: "Entering Week 11 Monday Night Football",
+      subtitle: "2026 NFL standings entering Week 11 Monday Night Football",
+      linkLabel: "View Week 11 scores & upcoming schedule",
     };
   }
   return {
-    eyebrowSuffix: "Entering Week 11 Monday Night Football",
-    subtitle: "2026 NFL standings entering Week 11 Monday Night Football",
-    linkLabel: "View Week 11 scores & upcoming schedule",
+    eyebrowSuffix: "Week 12 Sunday & MNF Slate",
+    subtitle: "2026 NFL division and conference standings",
+    linkLabel: "View scores & the Week 12 Sunday & MNF schedule",
   };
 }
 

@@ -30,7 +30,8 @@ BOVADA_V2_NFL_URL = (
 )
 BOVADA_COUPON_URL = BOVADA_V2_NFL_URL
 BOVADA_EVENT_V2_PREFIX = "https://www.bovada.lv/services/sports/event/v2/events/A/description"
-BOVADA_TEAM_NORM = {"LA": "LAR", "WAS": "WSH"}
+BOVADA_TEAM_NORM = {"LA": "LAR", "WSH": "WAS"}
+ESPN_BOARD_TEAM_NORM = {"WSH": "WAS"}
 BOVADA_MARKET_MAP = {
     "total passing yards": "Total Passing Yards (incl. overtime)",
     "total completions": "Total Pass Completions (incl. overtime)",
@@ -267,7 +268,8 @@ def team_id_map() -> dict[str, str]:
     out = {}
     for grp in d.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", []):
         t = grp.get("team", {})
-        out[str(t.get("id"))] = t.get("abbreviation", "")
+        ab = t.get("abbreviation", "")
+        out[str(t.get("id"))] = ESPN_BOARD_TEAM_NORM.get(ab, ab)
     return out
 
 
@@ -546,8 +548,10 @@ def main() -> int:
         cs = comp.get("competitors") or []
         home_team = next((c for c in cs if c.get("homeAway") == "home"), {}).get("team", {})
         away_team = next((c for c in cs if c.get("homeAway") == "away"), {}).get("team", {})
-        home = home_team.get("abbreviation", "")
-        away = away_team.get("abbreviation", "")
+        home_raw = home_team.get("abbreviation", "")
+        away_raw = away_team.get("abbreviation", "")
+        home = ESPN_BOARD_TEAM_NORM.get(home_raw, home_raw)
+        away = ESPN_BOARD_TEAM_NORM.get(away_raw, away_raw)
         date_str = ev.get("date", "")
         try:
             kickoff = datetime.fromisoformat(date_str.replace("Z", "+00:00"))

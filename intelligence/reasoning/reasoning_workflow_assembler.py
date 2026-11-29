@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-WAVE 8 — REASONING WORKFLOW ASSEMBLER, SYNTHETIC SIMULATION VALIDATOR & PLACEHOLDER CONTENT VALIDATOR
+WAVE 8 - REASONING WORKFLOW ASSEMBLER, SYNTHETIC SIMULATION VALIDATOR & PLACEHOLDER CONTENT VALIDATOR
 Enforces:
 1. Strict dependency order across the 5 reasoning tracks:
    offensive_line -> coaching_scheme -> scheme_matchup -> qb_behavior -> trust_signals
-2. All 5 synthesis levels (L1..L5)
+2. All 5 synthesis levels (L1..L5) weighted by walk-forward CV learned 5-track & 26-layer weights
 3. Research corpus query & citation (Wave 3)
 4. Weighed and discounted signals with explicit football rationale
 5. Market price entered LAST and weighted SMALLEST (<= 0.08)
@@ -50,6 +50,21 @@ from intelligence.reasoning.mega_sweep_2026_11_06_wiring_engine import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACES_DIR = REPO_ROOT / "data" / "reasoning" / "traces"
+LEARNED_WEIGHTS_JSON = REPO_ROOT / "data" / "calibration" / "wiring_order_v2_learned_weights_2026_11_29.json"
+
+_WORKFLOW_LEARNED_WEIGHTS_CACHE: tuple[float, Dict[str, Any]] | None = None
+
+
+def _load_workflow_and_layer_learned_weights() -> Dict[str, Any]:
+    global _WORKFLOW_LEARNED_WEIGHTS_CACHE
+    if not LEARNED_WEIGHTS_JSON.is_file():
+        raise FileNotFoundError(f"Required learned weights artifact missing: {LEARNED_WEIGHTS_JSON}")
+    mtime = LEARNED_WEIGHTS_JSON.stat().st_mtime
+    if _WORKFLOW_LEARNED_WEIGHTS_CACHE is None or _WORKFLOW_LEARNED_WEIGHTS_CACHE[0] != mtime:
+        raw = json.loads(LEARNED_WEIGHTS_JSON.read_text(encoding="utf-8"))
+        _WORKFLOW_LEARNED_WEIGHTS_CACHE = (mtime, raw)
+    return _WORKFLOW_LEARNED_WEIGHTS_CACHE[1]
+
 
 STRICT_TRACK_DEPENDENCY_ORDER = [
     "offensive_line",
@@ -204,30 +219,56 @@ def execute_reasoning_workflow(
     x_qb_delta = float(five_track_x_overlays.get("qb_behavior", {}).get("sunday_0320am_qb_clv_and_steam_delta", 0.0)) * 0.02
     x_tr_delta = float(five_track_x_overlays.get("trust_signals", {}).get("sunday_0320am_milp_and_trust_delta", 0.0)) * 0.02
 
+    lw_bundle = _load_workflow_and_layer_learned_weights()
+    tracks_lw = lw_bundle.get("workflow_5_tracks_learned_weights") or {}
+    layers_lw = lw_bundle.get("layers_26_learned_weights") or {}
+    js_stein = float((lw_bundle.get("james_stein_js1_summary") or {}).get("positive_part_stein_factor", 0.51519))
+
+    def _l_share(lid: str) -> float:
+        return float((layers_lw.get(lid) or {}).get("normalized_share", 0.92 / 25.0))
+
+    raw_w_ol = float((tracks_lw.get("offensive_line") or {}).get("learned_share", 0.226273))
+    raw_w_cs = float((tracks_lw.get("coaching_scheme") or {}).get("learned_share", 0.198222))
+    raw_w_sm = float((tracks_lw.get("scheme_matchup") or {}).get("learned_share", 0.133653))
+    raw_w_qb = float((tracks_lw.get("qb_behavior") or {}).get("learned_share", 0.238070))
+    raw_w_tr = float((tracks_lw.get("trust_signals") or {}).get("learned_share", 0.203781))
+    sum_w_5 = max(1e-9, raw_w_ol + raw_w_cs + raw_w_sm + raw_w_qb + raw_w_tr)
+    w_ol = raw_w_ol / sum_w_5
+    w_cs = raw_w_cs / sum_w_5
+    w_sm = raw_w_sm / sum_w_5
+    w_qb = raw_w_qb / sum_w_5
+    w_tr = raw_w_tr / sum_w_5
+
+    b_ol = float((tracks_lw.get("offensive_line") or {}).get("learned_log_odds_beta", 0.154353))
+    b_cs = float((tracks_lw.get("coaching_scheme") or {}).get("learned_log_odds_beta", 0.132738))
+    b_sm = float((tracks_lw.get("scheme_matchup") or {}).get("learned_log_odds_beta", 0.082985))
+    b_qb = float((tracks_lw.get("qb_behavior") or {}).get("learned_log_odds_beta", 0.163443))
+    b_tr = float((tracks_lw.get("trust_signals") or {}).get("learned_log_odds_beta", 0.137022))
+
     # Track 1: offensive_line (L12 trench + L09 injuries + L03 team efficiency + L08 rest/travel/circadian)
     l03 = layers["L03_team_efficiency_baseline"]["signals"]
     l08 = layers["L08_rest_travel_and_circadian"]["signals"]
     l09 = layers["L09_injuries_and_availability"]["signals"]
     l12 = layers["L12_trench_matchup_ol_vs_dl"]["signals"]
     ol_aux_delta = (
-        float(l03.get("opponent_adjusted_net_epa_baseline", 0.0)) * 0.25
-        + float(l08.get("circadian_travel_fatigue_delta", 0.0)) * 0.05
-        + (
-            float(l03.get("equation_batch_log_odds_delta", 0.0))
-            + float(l08.get("equation_batch_log_odds_delta", 0.0))
-            + float(l09.get("equation_batch_log_odds_delta", 0.0))
-            + float(l12.get("equation_batch_log_odds_delta", 0.0))
-        ) * 0.02
+        float(l03.get("opponent_adjusted_net_epa_baseline", 0.0)) * _l_share("L03_team_efficiency_baseline") * (1.0 + abs(b_ol))
+        + float(l08.get("circadian_travel_fatigue_delta", 0.0)) * _l_share("L08_rest_travel_and_circadian")
+        + float(l03.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L03_team_efficiency_baseline")
+        + float(l08.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L08_rest_travel_and_circadian")
+        + float(l09.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L09_injuries_and_availability")
+        + float(l12.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L12_trench_matchup_ol_vs_dl")
         + x_ol_delta
     )
     ol_score = round(
-        float(l12.get("scheme_advantage_delta", 0.0))
-        + float(l09.get("availability_adjustment", 0.0))
+        float(l12.get("scheme_advantage_delta", 0.0)) * (1.0 + abs(b_ol))
+        + float(l09.get("availability_adjustment", 0.0)) * (1.0 + _l_share("L09_injuries_and_availability"))
         + ol_aux_delta,
         6,
     )
     track_ol = {
         "order": 1,
+        "learned_track_share": round(w_ol, 6),
+        "learned_log_odds_beta": round(b_ol, 6),
         "upstream_dependencies": [
             "L03_team_efficiency_baseline",
             "L08_rest_travel_and_circadian",
@@ -246,28 +287,29 @@ def execute_reasoning_workflow(
     l16 = layers["L16_coach_vs_player"]["signals"]
     l19 = layers["L19_pace_and_game_state_clock"]["signals"]
     cs_aux_delta = (
-        (float(l02.get("implied_total_prior", 45.5)) - 45.5) * 0.002
-        + float(l15.get("fourth_down_aggressiveness_edge", 0.0)) * 0.04
-        + float(l16.get("dc_blitz_isolation_mismatch_delta", 0.0)) * 0.04
-        + float(l19.get("layer_domain_signal", 0.0)) * 0.03
-        + (
-            float(l01.get("equation_batch_log_odds_delta", 0.0))
-            + float(l02.get("equation_batch_log_odds_delta", 0.0))
-            + float(l11.get("equation_batch_log_odds_delta", 0.0))
-            + float(l15.get("equation_batch_log_odds_delta", 0.0))
-            + float(l16.get("equation_batch_log_odds_delta", 0.0))
-            + float(l19.get("equation_batch_log_odds_delta", 0.0))
-        ) * 0.02
+        (float(l02.get("implied_total_prior", 45.5)) - 45.5) * _l_share("L02_totals_and_pace_prior") * 0.1
+        + float(l15.get("fourth_down_aggressiveness_edge", 0.0)) * _l_share("L15_coach_vs_coach")
+        + float(l16.get("dc_blitz_isolation_mismatch_delta", 0.0)) * _l_share("L16_coach_vs_player")
+        + float(l19.get("layer_domain_signal", 0.0)) * _l_share("L19_pace_and_game_state_clock")
+        + float(l01.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L01_schedule_and_kickoff")
+        + float(l02.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L02_totals_and_pace_prior")
+        + float(l11.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L11_coaching_minds_and_playcallers")
+        + float(l15.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L15_coach_vs_coach")
+        + float(l16.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L16_coach_vs_player")
+        + float(l19.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L19_pace_and_game_state_clock")
         + x_cs_delta
     )
+    cs_blend_denom = max(1e-9, w_ol + w_cs)
     cs_score = round(
-        ol_score * 0.4
-        + float(l11.get("scheme_advantage_delta", 0.0)) * 0.6
+        ol_score * (w_ol / cs_blend_denom)
+        + float(l11.get("scheme_advantage_delta", 0.0)) * (w_cs / cs_blend_denom)
         + cs_aux_delta,
         6,
     )
     track_cs = {
         "order": 2,
+        "learned_track_share": round(w_cs, 6),
+        "learned_log_odds_beta": round(b_cs, 6),
         "upstream_dependencies": [
             "offensive_line",
             "L01_schedule_and_kickoff",
@@ -291,31 +333,35 @@ def execute_reasoning_workflow(
     l22 = layers["L22_receiving_separation_and_yac"]["signals"]
     l23 = layers["L23_red_zone_and_goal_line"]["signals"]
     sm_aux_delta = (
-        float(l14.get("wr_cb_shadow_separation_delta", 0.0)) * 0.04
-        + float(l18.get("scheme_advantage_delta", 0.0)) * 0.05
-        + (float(l20.get("target_herfindahl_concentration", 0.228)) - 0.228) * 0.04
-        + (float(l22.get("first_read_separation_score", 0.115)) - 0.115) * 0.04
-        + (float(l23.get("red_zone_td_conversion_prior", 0.565)) - 0.565) * 0.04
-        + (
-            float(l13.get("equation_batch_log_odds_delta", 0.0))
-            + float(l14.get("equation_batch_log_odds_delta", 0.0))
-            + float(l17.get("equation_batch_log_odds_delta", 0.0))
-            + float(l18.get("equation_batch_log_odds_delta", 0.0))
-            + float(l20.get("equation_batch_log_odds_delta", 0.0))
-            + float(l22.get("equation_batch_log_odds_delta", 0.0))
-            + float(l23.get("equation_batch_log_odds_delta", 0.0))
-        ) * 0.02
+        float(l14.get("wr_cb_shadow_separation_delta", 0.0)) * _l_share("L14_player_vs_player")
+        + float(l18.get("scheme_advantage_delta", 0.0)) * _l_share("L18_scheme_vs_team")
+        + (float(l20.get("target_herfindahl_concentration", 0.228)) - 0.228) * _l_share("L20_usage_snap_route_shares")
+        + float(l22.get("first_read_separation_score", 0.0)) * _l_share("L22_receiving_separation_and_yac")
+        + (float(l23.get("red_zone_td_conversion_prior", 0.565)) - 0.565) * _l_share("L23_red_zone_and_goal_line")
+        + float(l13.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L13_scheme_vs_scheme")
+        + float(l14.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L14_player_vs_player")
+        + float(l17.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L17_player_vs_scheme")
+        + float(l18.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L18_scheme_vs_team")
+        + float(l20.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L20_usage_snap_route_shares")
+        + float(l22.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L22_receiving_separation_and_yac")
+        + float(l23.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L23_red_zone_and_goal_line")
         + x_sm_delta
     )
+    sm_w_cs = w_cs
+    sm_w_l13 = _l_share("L13_scheme_vs_scheme")
+    sm_w_l17 = _l_share("L17_player_vs_scheme")
+    sm_denom = max(1e-9, sm_w_cs + sm_w_l13 + sm_w_l17)
     sm_score = round(
-        cs_score * 0.5
-        + float(l13.get("scheme_advantage_delta", 0.0)) * 0.3
-        + float(l17.get("scheme_advantage_delta", 0.0)) * 0.2
+        cs_score * (sm_w_cs / sm_denom)
+        + float(l13.get("scheme_advantage_delta", 0.0)) * (sm_w_l13 / sm_denom)
+        + float(l17.get("scheme_advantage_delta", 0.0)) * (sm_w_l17 / sm_denom)
         + sm_aux_delta,
         6,
     )
     track_sm = {
         "order": 3,
+        "learned_track_share": round(w_sm, 6),
+        "learned_log_odds_beta": round(b_sm, 6),
         "upstream_dependencies": [
             "offensive_line",
             "coaching_scheme",
@@ -334,22 +380,23 @@ def execute_reasoning_workflow(
     l21 = layers["L21_qb_processing_and_pressure"]["signals"]
     l25 = layers["L25_cross_layer_interaction_terms"]["signals"]
     qb_aux_delta = (
-        float(l25.get("cross_layer_interaction_term", 0.0)) * 0.04
-        + (
-            float(l21.get("equation_batch_log_odds_delta", 0.0))
-            + float(l25.get("equation_batch_log_odds_delta", 0.0))
-        ) * 0.02
+        float(l25.get("cross_layer_interaction_term", 0.0)) * _l_share("L25_cross_layer_interaction_terms")
+        + float(l21.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L21_qb_processing_and_pressure")
+        + float(l25.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L25_cross_layer_interaction_terms")
         + x_qb_delta
     )
+    qb_denom = max(1e-9, w_ol + w_sm + w_qb)
     qb_score = round(
-        ol_score * 0.35
-        + sm_score * 0.35
-        + float(l21.get("qb_clean_pocket_epa_proj", 0.0)) * 0.30
+        ol_score * (w_ol / qb_denom)
+        + sm_score * (w_sm / qb_denom)
+        + float(l21.get("qb_clean_pocket_epa_proj", 0.0)) * (w_qb / qb_denom)
         + qb_aux_delta,
         6,
     )
     track_qb = {
         "order": 4,
+        "learned_track_share": round(w_qb, 6),
+        "learned_log_odds_beta": round(b_qb, 6),
         "upstream_dependencies": [
             "offensive_line",
             "coaching_scheme",
@@ -368,29 +415,29 @@ def execute_reasoning_workflow(
     l10 = layers["L10_biomechanics_and_return_to_play"]["signals"]
     l24 = layers["L24_special_teams_and_field_position"]["signals"]
     trust_aux_delta = (
-        float(l04.get("divisional_familiarity_shrinkage", 0.0)) * 0.04
-        + (float(l05.get("playoff_leverage_index", 0.18)) - 0.18) * 0.04
-        + (float(l07.get("holding_call_rate_z", 0.15)) - 0.15) * 0.03
-        + float(l24.get("fg_make_prob_over_expected", 0.0)) * 0.04
-        + (
-            float(l04.get("equation_batch_log_odds_delta", 0.0))
-            + float(l05.get("equation_batch_log_odds_delta", 0.0))
-            + float(l06.get("equation_batch_log_odds_delta", 0.0))
-            + float(l07.get("equation_batch_log_odds_delta", 0.0))
-            + float(l10.get("equation_batch_log_odds_delta", 0.0))
-            + float(l24.get("equation_batch_log_odds_delta", 0.0))
-        ) * 0.02
+        float(l04.get("divisional_familiarity_shrinkage", 0.0)) * _l_share("L04_divisional_and_historical")
+        + (float(l05.get("playoff_leverage_index", 0.18)) - 0.18) * _l_share("L05_standings_and_incentives")
+        + (float(l07.get("holding_call_rate_z", 0.0)) - 0.0) * _l_share("L07_officials_and_referee_crew")
+        + float(l24.get("fg_make_prob_over_expected", 0.0)) * _l_share("L24_special_teams_and_field_position")
+        + float(l04.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L04_divisional_and_historical")
+        + float(l05.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L05_standings_and_incentives")
+        + float(l06.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L06_venue_surface_and_weather")
+        + float(l07.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L07_officials_and_referee_crew")
+        + float(l10.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L10_biomechanics_and_return_to_play")
+        + float(l24.get("equation_batch_log_odds_delta", 0.0)) * _l_share("L24_special_teams_and_field_position")
         + x_tr_delta
     )
     trust_score = round(
-        qb_score
+        qb_score * (w_qb / max(1e-9, w_qb + w_tr))
         + float(l06.get("weather_pass_penalty", 0.0))
-        - float(l10.get("gsi_trauma_hazard_index", 0.0)) * 0.1
+        - float(l10.get("gsi_trauma_hazard_index", 0.0)) * _l_share("L10_biomechanics_and_return_to_play")
         + trust_aux_delta,
         6,
     )
     track_trust = {
         "order": 5,
+        "learned_track_share": round(w_tr, 6),
+        "learned_log_odds_beta": round(b_tr, 6),
         "upstream_dependencies": [
             "offensive_line",
             "coaching_scheme",
@@ -406,17 +453,58 @@ def execute_reasoning_workflow(
         "trust_signal": trust_score,
     }
 
-    # Base 5-track pre-market synthesis (before 279-family & book-equation shrunk delta and L26 market check)
+    # Learned 5-track pre-market synthesis (replaces hardcoded equal `/ 5.0` average)
     l26 = layers["L26_market_price_check_last"]["signals"]
-    base_pre_market_delta = round((ol_score + cs_score + sm_score + qb_score + trust_score) / 5.0, 6)
-    market_weight = 0.05
+    base_pre_market_delta = round(
+        w_ol * ol_score
+        + w_cs * cs_score
+        + w_sm * sm_score
+        + w_qb * qb_score
+        + w_tr * trust_score,
+        6,
+    )
+    l26_cap = min(0.08, float((layers_lw.get("L26_market_price_check_last") or {}).get("weight_cap", 0.08)))
+    raw_mkt_w = l26.get("applied_market_weight")
+    market_weight = min(l26_cap, float(raw_mkt_w) if raw_mkt_w is not None else 0.05)
+    non_mkt_budget = 1.0 - market_weight
 
     weighed_signals = [
-        {"layer_id": "L12_trench_matchup_ol_vs_dl", "weight": 0.25, "rationale": "2-Jet/3-Jet protection vs front pressure sets pocket integrity prior."},
-        {"layer_id": "L13_scheme_vs_scheme", "weight": 0.25, "rationale": "Offensive concept family vs Cover 4 MOD/PUSH rules dictates intermediate windows."},
-        {"layer_id": "L21_qb_processing_and_pressure", "weight": 0.25, "rationale": "QB clean vs pressured grade conditioned on upstream OL and scheme outputs."},
-        {"layer_id": "L06_venue_surface_and_weather", "weight": 0.20, "rationale": "Live stadium wind and surface conditions modulate deep pass efficiency."},
-        {"layer_id": "L26_market_price_check_last", "weight": market_weight, "rationale": "Market price entered LAST and weighted SMALLEST (0.05 <= 0.08 cap)."},
+        {
+            "layer_id": "L12_trench_matchup_ol_vs_dl",
+            "track": "offensive_line",
+            "weight": round(non_mkt_budget * w_ol, 6),
+            "rationale": "Learned CV Track 1 (offensive_line) weight on 2-Jet/3-Jet protection vs front pressure.",
+        },
+        {
+            "layer_id": "L11_coaching_minds_and_playcallers",
+            "track": "coaching_scheme",
+            "weight": round(non_mkt_budget * w_cs, 6),
+            "rationale": "Learned CV Track 2 (coaching_scheme) weight on causal FTN/PBP playcaller tendencies.",
+        },
+        {
+            "layer_id": "L13_scheme_vs_scheme",
+            "track": "scheme_matchup",
+            "weight": round(non_mkt_budget * w_sm, 6),
+            "rationale": "Learned CV Track 3 (scheme_matchup) weight on offensive concept family vs defensive shell.",
+        },
+        {
+            "layer_id": "L21_qb_processing_and_pressure",
+            "track": "qb_behavior",
+            "weight": round(non_mkt_budget * w_qb, 6),
+            "rationale": "Learned CV Track 4 (qb_behavior) weight on clean vs pressured QB processing.",
+        },
+        {
+            "layer_id": "L06_venue_surface_and_weather",
+            "track": "trust_signals",
+            "weight": round(non_mkt_budget * w_tr, 6),
+            "rationale": "Learned CV Track 5 (trust_signals) weight on weather, RTP survival, and special-teams trio.",
+        },
+        {
+            "layer_id": "L26_market_price_check_last",
+            "track": "market_check_last",
+            "weight": round(market_weight, 6),
+            "rationale": f"Market price entered LAST and weighted SMALLEST ({market_weight:.4f} <= {l26_cap:.2f} cap).",
+        },
     ]
 
     discounted_signals = [
@@ -434,8 +522,8 @@ def execute_reasoning_workflow(
             "away_off_epa": 0.01 + cs_score,
             "home_proe": 0.014 + sm_score,
             "away_proe": -0.008 + qb_score,
-            "wind_mph": float(l06.get("wind_mph", 6.0)),
-            "temp_f": float(l06.get("temp_f", 62.0)),
+            "wind_mph": float(l06.get("wind_mph") or 0.0),
+            "temp_f": float(l06.get("temp_f") or 60.0),
         }
     )
     weekly_cycle_7_steps = {
@@ -513,6 +601,10 @@ def execute_reasoning_workflow(
     track_cs["family_consumption_receipts_count"] = len(cs_receipts)
     track_cs["family_consumption_receipts"] = cs_receipts
     track_cs["l1_to_l5_hierarchy"] = build_track_l1_to_l5_hierarchy("coaching_scheme", cs_score, cs_receipts, -0.015 * cs_score)
+    track_cs["home_off_scheme"] = l11.get("home_off_scheme")
+    track_cs["away_off_scheme"] = l11.get("away_off_scheme")
+    track_cs["home_def_shell"] = l11.get("home_def_shell")
+    track_cs["away_def_shell"] = l11.get("away_def_shell")
 
     track_sm["canonical_domain_track"] = "5_scheme_matchup"
     track_sm["family_consumption_receipts_count"] = len(sm_receipts)
@@ -543,14 +635,22 @@ def execute_reasoning_workflow(
         if book_eq_summary
         else 0.0
     )
+    mean_track_beta = (abs(b_ol) + abs(b_cs) + abs(b_sm) + abs(b_qb) + abs(b_tr)) / 5.0
+    min_track_beta = min(abs(b_ol), abs(b_cs), abs(b_sm), abs(b_qb), abs(b_tr))
+    fam_learned_weight = round(js_stein * mean_track_beta * 2.0, 6)
+    book_learned_weight = round(js_stein * min_track_beta, 6)
+    prop22_learned_weight = round(mean_track_beta, 6)
     family_279_shrunk_contribution = round(
-        max(-0.08, min(0.08, family_279_mean_shrunk_delta * 0.25 + book_mean_delta * 0.05)),
+        max(
+            -0.08,
+            min(
+                0.08,
+                family_279_mean_shrunk_delta * fam_learned_weight + book_mean_delta * book_learned_weight,
+            ),
+        ),
         6,
     )
 
-    # Evaluate all 22 Proprietary GSE Metrics (M-GSE-01..M-GSE-22), 92 Competitor-Floor + Front-Office
-    # Spatial/Micro-Blocking Metrics, 87 Situational Firewall Rules (80 + 7),
-    # and 96-Item NFL WP/EP/29-Chapter Textbook/4 Rulebooks/38 Injury RTP Curves BEFORE Stage 3 simulation
     competitor_floor_92_metrics = get_competitor_floor_and_front_office_micro_metrics_signal(game_id)
     competitor_floor_92_log_odds_delta = float(
         competitor_floor_92_metrics.get("composite_92_metric_log_odds_delta", 0.0)
@@ -565,8 +665,8 @@ def execute_reasoning_workflow(
     situational_87_eval = evaluate_all_80_x_situational_rules(
         {
             "qb_tier": "QB1",
-            "ol_starters_out": max(0, int(l09.get("home_cluster_injuries", 1))),
-            "wind_mph": float(l06.get("wind_mph", 6.0)),
+            "ol_starters_out": max(0, int(l09.get("home_cluster_injuries", 0))),
+            "wind_mph": float(l06.get("wind_mph") or 0.0),
             "is_decoy": False,
         }
     )
@@ -584,7 +684,7 @@ def execute_reasoning_workflow(
             "ydstogo": 10.0,
             "score_diff": 0.0,
             "time_remaining_sec": 1800.0,
-            "pregame_spread_home": float(l26.get("market_spread", -3.5)),
+            "pregame_spread_home": float(l26.get("market_spread", 0.0)),
         },
         player_context={
             "position": "WR",
@@ -618,7 +718,7 @@ def execute_reasoning_workflow(
                 0.35,
                 base_pre_market_delta
                 + family_279_shrunk_contribution
-                + proprietary_22_shrunk_log_odds_delta * 0.25,
+                + proprietary_22_shrunk_log_odds_delta * prop22_learned_weight,
             ),
         ),
         6,
@@ -634,6 +734,23 @@ def execute_reasoning_workflow(
         clamped_final_delta = round(sign_d * 0.005, 6)
     final_delta = round(clamped_final_delta, 6)
 
+    learned_track_weights_applied = {
+        "source_artifact": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+        "tracks": {
+            "offensive_line": {"learned_share": round(w_ol, 6), "learned_log_odds_beta": round(b_ol, 6)},
+            "coaching_scheme": {"learned_share": round(w_cs, 6), "learned_log_odds_beta": round(b_cs, 6)},
+            "scheme_matchup": {"learned_share": round(w_sm, 6), "learned_log_odds_beta": round(b_sm, 6)},
+            "qb_behavior": {"learned_share": round(w_qb, 6), "learned_log_odds_beta": round(b_qb, 6)},
+            "trust_signals": {"learned_share": round(w_tr, 6), "learned_log_odds_beta": round(b_tr, 6)},
+        },
+        "james_stein_positive_part_factor": round(js_stein, 6),
+        "family_279_learned_weight": fam_learned_weight,
+        "book_equations_learned_weight": book_learned_weight,
+        "proprietary_22_learned_weight": prop22_learned_weight,
+        "l26_market_weight_applied": round(market_weight, 6),
+        "l26_market_weight_cap": round(l26_cap, 6),
+    }
+
     stage3_pre_sim_situational_priors = {
         "computed_before_stage3_simulation": True,
         "strict_l09_l12_l13_l21_order_verified": (
@@ -641,11 +758,18 @@ def execute_reasoning_workflow(
             and l21.get("dependency_chain_verified")
             == "L12_trench_matchup_ol_vs_dl -> L13_scheme_vs_scheme -> L21_qb_processing_and_pressure"
         ),
+        "learned_track_weights_applied": learned_track_weights_applied,
         "l09_injury_availability_delta": float(l09.get("availability_adjustment", 0.0)),
+        "l10_empirical_rtp_degradation_factor": float(l10.get("rtp_degradation_factor", 0.90)),
         "l12_trench_advantage_delta": float(l12.get("scheme_advantage_delta", 0.0)),
         "l13_scheme_advantage_delta": float(l13.get("scheme_advantage_delta", 0.0)),
         "l21_qb_clean_pocket_epa_proj": float(l21.get("qb_clean_pocket_epa_proj", 0.0)),
+        "l22_ngs_separation_score": float(l22.get("first_read_separation_score", 0.0)),
+        "l24_special_teams_trio_delta": float(l24.get("fg_make_prob_over_expected", 0.0)),
         "l06_weather_pass_penalty": float(l06.get("weather_pass_penalty", 0.0)),
+        "l08_travel_miles": float(l08.get("travel_miles", 0.0)),
+        "l26_kl_vs_market_nats": l26.get("kl_vs_market_nats"),
+        "l26_conformal_band_90": l26.get("conformal_band_90"),
         "proprietary_22_shrunk_log_odds_delta": proprietary_22_shrunk_log_odds_delta,
         "competitor_floor_92_log_odds_delta": competitor_floor_92_log_odds_delta,
         "competitor_floor_92_metrics_active": int(competitor_floor_92_metrics.get("total_metrics_active", 92)),
@@ -726,6 +850,7 @@ def execute_reasoning_workflow(
         "all_26_layers_consumed_by_tracks": all_26_consumed,
         "consumed_layers_count": len(layers_consumed),
         "layers_consumed_count": len(layers_consumed),
+        "learned_track_weights_applied": learned_track_weights_applied,
         "tracks": {
             "offensive_line": track_ol,
             "coaching_scheme": track_cs,
@@ -739,7 +864,7 @@ def execute_reasoning_workflow(
         "corpus_citations": context_packet["corpus_citations"],
         "market_entered_last_and_smallest": {
             "entered_last": True,
-            "weight_cap": 0.08,
+            "weight_cap": l26_cap,
             "applied_weight": market_weight,
         },
         "pre_family_279_reasoning_delta": pre_family_279_reasoning_delta,

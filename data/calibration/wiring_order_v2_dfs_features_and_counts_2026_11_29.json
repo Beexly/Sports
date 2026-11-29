@@ -1,0 +1,4005 @@
+{
+  "schema": "wiring_order_v2_dfs_features_and_counts_v1",
+  "generated_at_utc": "2026-11-29T09:57:14.884587+00:00",
+  "weekly_cycle_layers": [
+    "usage",
+    "matchups"
+  ],
+  "pre_simulation_placement": true,
+  "in_fold_expanding_cv_zero_leakage_verified": true,
+  "refit_cadence": "weekly_tuesday_post_mnf_walk_forward",
+  "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+  "efpip_max_points_lineup": {
+    "objective_name": "EFPIP_Max_Expected_Points_Double_Up",
+    "candidate_index": 0,
+    "players": [
+      "Brock Purdy",
+      "Bijan Robinson",
+      "Jonathan Taylor",
+      "Ja'Marr Chase",
+      "Trey McBride",
+      "MIN D/ST",
+      "Tee Higgins",
+      "Christian Watson",
+      "Max Hurleman"
+    ],
+    "total_salary": 50000,
+    "mean_fpts": 157.2352,
+    "exact_sd": 26.9764,
+    "sd_pwl_61": 26.9759,
+    "sd_pwl_approx_error": 0.000436,
+    "tail_1_in_100k_score_z4_26489": 272.2845,
+    "double_up_cash_prob": 0.53324,
+    "expected_tiered_gpp_payout": 4.0733
+  },
+  "mmip_max_payout_lineup": {
+    "objective_name": "MMIP_Fine_Tail_Max_Expected_Tiered_GPP_Payout",
+    "candidate_index": 76,
+    "players": [
+      "Brock Purdy",
+      "Jahmyr Gibbs",
+      "Christian McCaffrey",
+      "Puka Nacua",
+      "Jaxon Smith-Njigba",
+      "MIN D/ST",
+      "Mike Evans",
+      "Deebo Samuel Sr.",
+      "AJ Barner"
+    ],
+    "total_salary": 49900,
+    "mean_fpts": 152.4305,
+    "exact_sd": 32.7539,
+    "sd_pwl_61": 32.7511,
+    "sd_pwl_approx_error": 0.002854,
+    "tail_1_in_100k_score_z4_26489": 292.1103,
+    "double_up_cash_prob": 0.46891,
+    "expected_tiered_gpp_payout": 19.6869
+  },
+  "bergman_two_entry_showdown": {
+    "game_id": "2026_12_GB_LA",
+    "valid_showdown_lineups_enumerated": 5532,
+    "bergman_pair": {
+      "entry_1": {
+        "captain": "Puka Nacua",
+        "utilities": [
+          "Jordan Love",
+          "Christian Watson",
+          "Matthew Stafford",
+          "Davante Adams",
+          "Kyren Williams"
+        ],
+        "salary": 38600,
+        "mu": 120.86,
+        "sd": 36.038
+      },
+      "entry_2": {
+        "captain": "Matthew Golden",
+        "utilities": [
+          "Puka Nacua",
+          "Jordan Love",
+          "Christian Watson",
+          "Matthew Stafford",
+          "Josh Jacobs"
+        ],
+        "salary": 37600,
+        "mu": 118.039,
+        "sd": 35.512
+      },
+      "expected_max_score": 128.69246,
+      "delta_mu": 2.8215,
+      "theta_spread": 22.99515,
+      "lineup_correlation_12": 0.79352
+    },
+    "efpip_top2_pair": {
+      "entry_1": {
+        "captain": "Puka Nacua",
+        "utilities": [
+          "Jordan Love",
+          "Christian Watson",
+          "Matthew Stafford",
+          "Matthew Golden",
+          "Davante Adams"
+        ],
+        "salary": 38400,
+        "mu": 122.377,
+        "sd": 37.891
+      },
+      "entry_2": {
+        "captain": "Puka Nacua",
+        "utilities": [
+          "Jordan Love",
+          "Christian Watson",
+          "Matthew Stafford",
+          "Matthew Golden",
+          "Kyren Williams"
+        ],
+        "salary": 38600,
+        "mu": 121.45,
+        "sd": 35.56
+      },
+      "expected_max_score": 126.96621,
+      "delta_mu": 0.926,
+      "theta_spread": 12.63135,
+      "lineup_correlation_12": 0.94281
+    },
+    "expected_max_gain_over_efpip_top2": 1.72625,
+    "bergman_beats_efpip_top2": true,
+    "makespan_uncorrelated_check": {
+      "bergman_pair_diag_expected_max": 128.46112,
+      "efpip_top2_diag_expected_max": 127.22829,
+      "correlation_penalty_on_overlapping_efpip": 0.26208
+    }
+  },
+  "items_wired": {
+    "Item_H_parikh_strict_per_position_dfs_features": {
+      "status": "WIRED",
+      "distinct_feature_sets_audit": {
+        "positions_checked": [
+          "QB",
+          "RB",
+          "WR",
+          "TE",
+          "K",
+          "DST"
+        ],
+        "all_distinct": true,
+        "feature_counts_by_position": {
+          "QB": 12,
+          "RB": 11,
+          "WR": 10,
+          "TE": 9,
+          "K": 9,
+          "DST": 8
+        }
+      },
+      "positions": {
+        "QB": {
+          "optimal_k_knn": 100,
+          "knn_plateau_detected": true,
+          "ridge_lambda_1se": 199.5262,
+          "learned_standardized_weights": {
+            "games_played": 0.42294,
+            "lag_attempts": 1.25282,
+            "lag_pass_td": 1.00524,
+            "lag_interceptions": -0.29753,
+            "lag_sacks": -0.34477,
+            "lag_rush_att": 0.59628,
+            "lag_rush_yds": 0.63877,
+            "lag_3w_pass_yds": 1.75043,
+            "f4_def_allowed_delta": 0.67047
+          },
+          "learned_feature_means": {
+            "games_played": 9.64428,
+            "lag_attempts": 27.15087,
+            "lag_pass_td": 1.27323,
+            "lag_interceptions": 0.56207,
+            "lag_sacks": 1.9463,
+            "lag_rush_att": 3.52002,
+            "lag_rush_yds": 15.3549,
+            "lag_3w_pass_yds": 194.63379,
+            "f4_def_allowed_delta": -0.00864
+          },
+          "learned_feature_scales": {
+            "games_played": 6.92672,
+            "lag_attempts": 9.86758,
+            "lag_pass_td": 0.67608,
+            "lag_interceptions": 0.40394,
+            "lag_sacks": 1.02065,
+            "lag_rush_att": 2.04855,
+            "lag_rush_yds": 12.97658,
+            "lag_3w_pass_yds": 83.04784,
+            "f4_def_allowed_delta": 3.31152
+          },
+          "learned_intercept": 15.15874,
+          "weekly_wins_vs_shared_4feat": 7
+        },
+        "RB": {
+          "optimal_k_knn": 100,
+          "knn_plateau_detected": true,
+          "ridge_lambda_1se": 199.5262,
+          "learned_standardized_weights": {
+            "games_played": 0.15282,
+            "lag_rush_td": 0.21983,
+            "lag_targets": 1.924,
+            "lag_snap_share": 0.9268,
+            "lag_rz_carries": 1.52141,
+            "lag_3w_carries": 1.72447,
+            "f4_def_allowed_delta": 0.28122
+          },
+          "learned_feature_means": {
+            "games_played": 10.07679,
+            "lag_rush_td": 0.22874,
+            "lag_targets": 1.85963,
+            "lag_snap_share": 0.36246,
+            "lag_rz_carries": 1.29851,
+            "lag_3w_carries": 7.69967,
+            "f4_def_allowed_delta": 0.00997
+          },
+          "learned_feature_scales": {
+            "games_played": 6.70378,
+            "lag_rush_td": 0.28494,
+            "lag_targets": 1.65544,
+            "lag_snap_share": 0.23149,
+            "lag_rz_carries": 1.21197,
+            "lag_3w_carries": 6.32779,
+            "f4_def_allowed_delta": 3.81671
+          },
+          "learned_intercept": 8.13833,
+          "weekly_wins_vs_shared_4feat": 4
+        },
+        "WR": {
+          "optimal_k_knn": 40,
+          "knn_plateau_detected": true,
+          "ridge_lambda_1se": 199.5262,
+          "learned_standardized_weights": {
+            "games_played": 0.11222,
+            "lag_air_yards": 0.44723,
+            "lag_rz_targets": 0.08249,
+            "lag_rec_td": -0.26707,
+            "lag_3w_targets": 1.72307,
+            "f2_form_delta": 2.74143,
+            "f4_def_allowed_delta": 0.05503
+          },
+          "learned_feature_means": {
+            "games_played": 9.73044,
+            "lag_air_yards": 42.59005,
+            "lag_rz_targets": 0.51442,
+            "lag_rec_td": 0.193,
+            "lag_3w_targets": 3.90885,
+            "f2_form_delta": 0.03991,
+            "f4_def_allowed_delta": 0.06199
+          },
+          "learned_feature_scales": {
+            "games_played": 6.52255,
+            "lag_air_yards": 33.43733,
+            "lag_rz_targets": 0.50355,
+            "lag_rec_td": 0.23828,
+            "lag_3w_targets": 3.04773,
+            "f2_form_delta": 5.69116,
+            "f4_def_allowed_delta": 5.1183
+          },
+          "learned_intercept": 7.05838,
+          "weekly_wins_vs_shared_4feat": 6
+        },
+        "TE": {
+          "optimal_k_knn": 80,
+          "knn_plateau_detected": true,
+          "ridge_lambda_1se": 199.5262,
+          "learned_standardized_weights": {
+            "games_played": -0.16349,
+            "lag_route_participation": 1.21694,
+            "lag_inline_vs_slot_ratio": 0.50243,
+            "lag_rz_targets": 0.31299,
+            "lag_3w_targets": 0.78784,
+            "f2_form_delta": 1.01355,
+            "f4_def_allowed_delta": 0.22126
+          },
+          "learned_feature_means": {
+            "games_played": 9.53799,
+            "lag_route_participation": 0.45396,
+            "lag_inline_vs_slot_ratio": 1.92168,
+            "lag_rz_targets": 0.50486,
+            "lag_3w_targets": 3.09172,
+            "f2_form_delta": 0.02676,
+            "f4_def_allowed_delta": 0.06706
+          },
+          "learned_feature_scales": {
+            "games_played": 6.48961,
+            "lag_route_participation": 0.22154,
+            "lag_inline_vs_slot_ratio": 1.08861,
+            "lag_rz_targets": 0.45661,
+            "lag_3w_targets": 2.38988,
+            "f2_form_delta": 4.33482,
+            "f4_def_allowed_delta": 3.30534
+          },
+          "learned_intercept": 5.71141,
+          "weekly_wins_vs_shared_4feat": 9
+        },
+        "K": {
+          "optimal_k_knn": 200,
+          "knn_plateau_detected": true,
+          "ridge_lambda_1se": 199.5262,
+          "learned_standardized_weights": {
+            "games_played": 0.0128,
+            "lag_fg_att_0_39": -0.10113,
+            "lag_fg_att_40_49": 0.06458,
+            "lag_fg_att_50_plus": 0.11542,
+            "is_dome": 0.09482,
+            "wind_mph": -0.26861,
+            "team_rz_stall_rate": 0.00735,
+            "f2_form_delta": 0.23651,
+            "f4_def_allowed_delta": 0.28574
+          },
+          "learned_feature_means": {
+            "games_played": 11.47152,
+            "lag_fg_att_0_39": 0.91975,
+            "lag_fg_att_40_49": 0.56399,
+            "lag_fg_att_50_plus": 0.53137,
+            "is_dome": 0.32242,
+            "wind_mph": 5.22545,
+            "team_rz_stall_rate": 0.52152,
+            "f2_form_delta": 0.15775,
+            "f4_def_allowed_delta": 0.0169
+          },
+          "learned_feature_scales": {
+            "games_played": 7.34414,
+            "lag_fg_att_0_39": 0.44509,
+            "lag_fg_att_40_49": 0.26072,
+            "lag_fg_att_50_plus": 0.33759,
+            "is_dome": 0.4674,
+            "wind_mph": 4.67651,
+            "team_rz_stall_rate": 0.11618,
+            "f2_form_delta": 1.96303,
+            "f4_def_allowed_delta": 1.85164
+          },
+          "learned_intercept": 8.34182,
+          "weekly_wins_vs_shared_4feat": 4
+        },
+        "DST": {
+          "optimal_k_knn": 80,
+          "knn_plateau_detected": true,
+          "ridge_lambda_1se": 199.5262,
+          "learned_standardized_weights": {
+            "games_played": -0.0464,
+            "lag_def_pressure_sack_rate": 0.28549,
+            "lag_opp_turnover_rate": 0.01053,
+            "pa_8_tier_expected_pts": 0.21054,
+            "ya_9_tier_expected_pts": 0.53458,
+            "lag_def_sacks": -0.10579,
+            "f2_form_delta": -0.03838,
+            "f4_def_allowed_delta": 0.57156
+          },
+          "learned_feature_means": {
+            "games_played": 13.59666,
+            "lag_def_pressure_sack_rate": 0.14802,
+            "lag_opp_turnover_rate": 0.01895,
+            "pa_8_tier_expected_pts": 0.11447,
+            "ya_9_tier_expected_pts": -0.42236,
+            "lag_def_sacks": 2.32583,
+            "f2_form_delta": -0.0051,
+            "f4_def_allowed_delta": -0.00506
+          },
+          "learned_feature_scales": {
+            "games_played": 7.55929,
+            "lag_def_pressure_sack_rate": 0.03781,
+            "lag_opp_turnover_rate": 0.00755,
+            "pa_8_tier_expected_pts": 0.5596,
+            "ya_9_tier_expected_pts": 0.71052,
+            "lag_def_sacks": 0.71508,
+            "f2_form_delta": 2.13146,
+            "f4_def_allowed_delta": 2.61705
+          },
+          "learned_intercept": 6.09189,
+          "weekly_wins_vs_shared_4feat": 7
+        }
+      }
+    },
+    "Item_R_feature_registration_standard": {
+      "status": "WIRED",
+      "by_position": {
+        "QB": {
+          "feature_construction": [
+            {
+              "name": "games_played",
+              "construction": "raw",
+              "formula": "count(prior_weeks_active)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "games_played"
+            },
+            {
+              "name": "lag_attempts",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(attempts)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "attempts"
+            },
+            {
+              "name": "lag_completions",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(completions)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "completions"
+            },
+            {
+              "name": "lag_pass_yds",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(passing_yards)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "passing_yards"
+            },
+            {
+              "name": "lag_pass_td",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(passing_tds)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "passing_tds"
+            },
+            {
+              "name": "lag_interceptions",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(passing_interceptions)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "passing_interceptions"
+            },
+            {
+              "name": "lag_sacks",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(sacks_suffered)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "sacks_suffered"
+            },
+            {
+              "name": "lag_rush_att",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(carries)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "carries"
+            },
+            {
+              "name": "lag_rush_yds",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(rushing_yards)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "rushing_yards"
+            },
+            {
+              "name": "lag_3w_pass_yds",
+              "construction": "raw",
+              "formula": "mean_w_3_to_w_1(passing_yards)",
+              "window": "rolling_3w_w_minus_1",
+              "base_var": "passing_yards"
+            },
+            {
+              "name": "f2_form_delta",
+              "construction": "differential",
+              "formula": "f1_player_mean_fpts - pos_mean_fpts_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "dk_fpts"
+            },
+            {
+              "name": "f4_def_allowed_delta",
+              "construction": "differential",
+              "formula": "f3_opp_allowed_fpts - league_allowed_mean_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_dk_fpts_allowed"
+            }
+          ],
+          "as_of_ts": "2026-11-29T12:00:00Z",
+          "kickoff_ts": "2026-11-29T18:00:00Z",
+          "bitemporal_valid": true,
+          "deterministic_outcome_ban_passed": true,
+          "games_played_included_with_totals": true,
+          "in_fold_expanding_cv_enforced": true,
+          "modulo_week_cv_prohibited": true,
+          "validity_flag": {
+            "selected_at": [
+              "QB"
+            ],
+            "assumed_at": [],
+            "parikh_legacy_4feat_reference": {
+              "selected_at": [
+                "WR"
+              ],
+              "assumed_at": [
+                "QB",
+                "RB",
+                "TE",
+                "K"
+              ]
+            }
+          },
+          "base_variables": [
+            "attempts",
+            "carries",
+            "completions",
+            "dk_fpts",
+            "games_played",
+            "opp_dk_fpts_allowed",
+            "passing_interceptions",
+            "passing_tds",
+            "passing_yards",
+            "rushing_yards",
+            "sacks_suffered"
+          ],
+          "window_expansions": [
+            "lag_3w_pass_yds"
+          ],
+          "subset_collinearity_groups": [
+            {
+              "group_id": "fumbles_subset_group",
+              "superset": "fumbles_total",
+              "subset": "fumbles_lost_total"
+            },
+            {
+              "group_id": "passing_completions_subset_group",
+              "superset": "lag_attempts",
+              "subset": "lag_completions"
+            },
+            {
+              "group_id": "receiving_catches_subset_group",
+              "superset": "lag_targets",
+              "subset": "lag_receptions"
+            },
+            {
+              "group_id": "field_goals_subset_group",
+              "superset": "fg_att",
+              "subset": "fg_made"
+            }
+          ],
+          "block_f_statistic": {
+            "r2": 0.236412,
+            "f_stat": 24.2526,
+            "df_num": 12,
+            "df_den": 940,
+            "p_value": 1.324876327173336e-47,
+            "f_gate_passed": true
+          },
+          "vif_decision": {
+            "vif_threshold": 10.0,
+            "max_vif_before": 40.4375,
+            "max_vif_after": 4.5593,
+            "r2_before": 0.236412,
+            "r2_after": 0.235036,
+            "delta_r2_cost": 0.001376,
+            "actions_logged": [
+              {
+                "feature": "lag_completions",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 40.437,
+                "r2_after_drop": 0.235621
+              },
+              {
+                "feature": "lag_pass_yds",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 26.891,
+                "r2_after_drop": 0.235144
+              },
+              {
+                "feature": "f2_form_delta",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 15.853,
+                "r2_after_drop": 0.235036
+              }
+            ],
+            "retained_features": [
+              "games_played",
+              "lag_attempts",
+              "lag_pass_td",
+              "lag_interceptions",
+              "lag_sacks",
+              "lag_rush_att",
+              "lag_rush_yds",
+              "lag_3w_pass_yds",
+              "f4_def_allowed_delta"
+            ],
+            "final_vifs": {
+              "games_played": 1.2778,
+              "lag_attempts": 4.5213,
+              "lag_pass_td": 2.4443,
+              "lag_interceptions": 1.3572,
+              "lag_sacks": 1.5846,
+              "lag_rush_att": 4.4863,
+              "lag_rush_yds": 4.5593,
+              "lag_3w_pass_yds": 3.9142,
+              "f4_def_allowed_delta": 1.0039
+            },
+            "in_fold_correlation_screened_candidates": [
+              "games_played",
+              "lag_attempts",
+              "lag_completions",
+              "lag_pass_yds",
+              "lag_pass_td",
+              "lag_interceptions",
+              "lag_sacks",
+              "lag_rush_att",
+              "lag_rush_yds",
+              "lag_3w_pass_yds",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ]
+          },
+          "logistic_screening_gate": {
+            "screening_model": "LogisticRegression_LBFGS",
+            "candidate_brier": 0.173382,
+            "incumbent_4feat_brier": 0.183865,
+            "candidate_accuracy": 0.7692,
+            "incumbent_4feat_accuracy": 0.7538,
+            "beats_or_ties_incumbent_logistic": true,
+            "cleared_for_nonlinear_models": true
+          }
+        },
+        "RB": {
+          "feature_construction": [
+            {
+              "name": "games_played",
+              "construction": "raw",
+              "formula": "count(prior_weeks_active)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "games_played"
+            },
+            {
+              "name": "lag_carries",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(carries)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "carries"
+            },
+            {
+              "name": "lag_rush_yds",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(rushing_yards)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "rushing_yards"
+            },
+            {
+              "name": "lag_rush_td",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(rushing_tds)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "rushing_tds"
+            },
+            {
+              "name": "lag_targets",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(targets)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "targets"
+            },
+            {
+              "name": "lag_receptions",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(receptions)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "receptions"
+            },
+            {
+              "name": "lag_snap_share",
+              "construction": "ratio",
+              "formula": "mean_1_to_w_1(offense_snaps / team_offense_snaps)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "offense_pct"
+            },
+            {
+              "name": "lag_rz_carries",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(rz_carries)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "rz_carries"
+            },
+            {
+              "name": "lag_3w_carries",
+              "construction": "raw",
+              "formula": "mean_w_3_to_w_1(carries)",
+              "window": "rolling_3w_w_minus_1",
+              "base_var": "carries"
+            },
+            {
+              "name": "f2_form_delta",
+              "construction": "differential",
+              "formula": "f1_player_mean_fpts - pos_mean_fpts_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "dk_fpts"
+            },
+            {
+              "name": "f4_def_allowed_delta",
+              "construction": "differential",
+              "formula": "f3_opp_allowed_fpts - league_allowed_mean_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_dk_fpts_allowed"
+            }
+          ],
+          "as_of_ts": "2026-11-29T12:00:00Z",
+          "kickoff_ts": "2026-11-29T18:00:00Z",
+          "bitemporal_valid": true,
+          "deterministic_outcome_ban_passed": true,
+          "games_played_included_with_totals": true,
+          "in_fold_expanding_cv_enforced": true,
+          "modulo_week_cv_prohibited": true,
+          "validity_flag": {
+            "selected_at": [
+              "RB"
+            ],
+            "assumed_at": [],
+            "parikh_legacy_4feat_reference": {
+              "selected_at": [
+                "WR"
+              ],
+              "assumed_at": [
+                "QB",
+                "RB",
+                "TE",
+                "K"
+              ]
+            }
+          },
+          "base_variables": [
+            "carries",
+            "dk_fpts",
+            "games_played",
+            "offense_pct",
+            "opp_dk_fpts_allowed",
+            "receptions",
+            "rushing_tds",
+            "rushing_yards",
+            "rz_carries",
+            "targets"
+          ],
+          "window_expansions": [
+            "lag_3w_carries"
+          ],
+          "subset_collinearity_groups": [
+            {
+              "group_id": "fumbles_subset_group",
+              "superset": "fumbles_total",
+              "subset": "fumbles_lost_total"
+            },
+            {
+              "group_id": "passing_completions_subset_group",
+              "superset": "lag_attempts",
+              "subset": "lag_completions"
+            },
+            {
+              "group_id": "receiving_catches_subset_group",
+              "superset": "lag_targets",
+              "subset": "lag_receptions"
+            },
+            {
+              "group_id": "field_goals_subset_group",
+              "superset": "fg_att",
+              "subset": "fg_made"
+            }
+          ],
+          "block_f_statistic": {
+            "r2": 0.43262,
+            "f_stat": 159.8449,
+            "df_num": 11,
+            "df_den": 2306,
+            "p_value": 4.4222605684159893e-274,
+            "f_gate_passed": true
+          },
+          "vif_decision": {
+            "vif_threshold": 10.0,
+            "max_vif_before": 49.913,
+            "max_vif_after": 5.0206,
+            "r2_before": 0.43262,
+            "r2_after": 0.428754,
+            "delta_r2_cost": 0.003866,
+            "actions_logged": [
+              {
+                "feature": "lag_receptions",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 35.194,
+                "r2_after_drop": 0.432613
+              },
+              {
+                "feature": "lag_rush_yds",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 25.365,
+                "r2_after_drop": 0.432613
+              },
+              {
+                "feature": "lag_carries",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 17.989,
+                "r2_after_drop": 0.43163
+              },
+              {
+                "feature": "f2_form_delta",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 17.798,
+                "r2_after_drop": 0.428754
+              }
+            ],
+            "retained_features": [
+              "games_played",
+              "lag_rush_td",
+              "lag_targets",
+              "lag_snap_share",
+              "lag_rz_carries",
+              "lag_3w_carries",
+              "f4_def_allowed_delta"
+            ],
+            "final_vifs": {
+              "games_played": 1.0977,
+              "lag_rush_td": 3.0257,
+              "lag_targets": 2.6805,
+              "lag_snap_share": 5.0206,
+              "lag_rz_carries": 5.0004,
+              "lag_3w_carries": 4.1699,
+              "f4_def_allowed_delta": 1.0014
+            },
+            "in_fold_correlation_screened_candidates": [
+              "games_played",
+              "lag_carries",
+              "lag_rush_yds",
+              "lag_rush_td",
+              "lag_targets",
+              "lag_receptions",
+              "lag_snap_share",
+              "lag_rz_carries",
+              "lag_3w_carries",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ]
+          },
+          "logistic_screening_gate": {
+            "screening_model": "LogisticRegression_LBFGS",
+            "candidate_brier": 0.133554,
+            "incumbent_4feat_brier": 0.131278,
+            "candidate_accuracy": 0.7987,
+            "incumbent_4feat_accuracy": 0.7987,
+            "beats_or_ties_incumbent_logistic": true,
+            "cleared_for_nonlinear_models": true
+          }
+        },
+        "WR": {
+          "feature_construction": [
+            {
+              "name": "games_played",
+              "construction": "raw",
+              "formula": "count(prior_weeks_active)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "games_played"
+            },
+            {
+              "name": "lag_targets",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(targets)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "targets"
+            },
+            {
+              "name": "lag_air_yards",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(receiving_air_yards)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "receiving_air_yards"
+            },
+            {
+              "name": "lag_wopr_separation",
+              "construction": "ratio",
+              "formula": "mean_1_to_w_1(1.5 * target_share + 0.7 * air_yards_share)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "wopr"
+            },
+            {
+              "name": "lag_rz_targets",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(rz_targets)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "rz_targets"
+            },
+            {
+              "name": "lag_rec_yds",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(receiving_yards)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "receiving_yards"
+            },
+            {
+              "name": "lag_rec_td",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(receiving_tds)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "receiving_tds"
+            },
+            {
+              "name": "lag_3w_targets",
+              "construction": "raw",
+              "formula": "mean_w_3_to_w_1(targets)",
+              "window": "rolling_3w_w_minus_1",
+              "base_var": "targets"
+            },
+            {
+              "name": "f2_form_delta",
+              "construction": "differential",
+              "formula": "f1_player_mean_fpts - pos_mean_fpts_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "dk_fpts"
+            },
+            {
+              "name": "f4_def_allowed_delta",
+              "construction": "differential",
+              "formula": "f3_opp_allowed_fpts - league_allowed_mean_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_dk_fpts_allowed"
+            }
+          ],
+          "as_of_ts": "2026-11-29T12:00:00Z",
+          "kickoff_ts": "2026-11-29T18:00:00Z",
+          "bitemporal_valid": true,
+          "deterministic_outcome_ban_passed": true,
+          "games_played_included_with_totals": true,
+          "in_fold_expanding_cv_enforced": true,
+          "modulo_week_cv_prohibited": true,
+          "validity_flag": {
+            "selected_at": [
+              "WR"
+            ],
+            "assumed_at": [],
+            "parikh_legacy_4feat_reference": {
+              "selected_at": [
+                "WR"
+              ],
+              "assumed_at": [
+                "QB",
+                "RB",
+                "TE",
+                "K"
+              ]
+            }
+          },
+          "base_variables": [
+            "dk_fpts",
+            "games_played",
+            "opp_dk_fpts_allowed",
+            "receiving_air_yards",
+            "receiving_tds",
+            "receiving_yards",
+            "rz_targets",
+            "targets",
+            "wopr"
+          ],
+          "window_expansions": [
+            "lag_3w_targets"
+          ],
+          "subset_collinearity_groups": [
+            {
+              "group_id": "fumbles_subset_group",
+              "superset": "fumbles_total",
+              "subset": "fumbles_lost_total"
+            },
+            {
+              "group_id": "passing_completions_subset_group",
+              "superset": "lag_attempts",
+              "subset": "lag_completions"
+            },
+            {
+              "group_id": "receiving_catches_subset_group",
+              "superset": "lag_targets",
+              "subset": "lag_receptions"
+            },
+            {
+              "group_id": "field_goals_subset_group",
+              "superset": "fg_att",
+              "subset": "fg_made"
+            }
+          ],
+          "block_f_statistic": {
+            "r2": 0.361759,
+            "f_stat": 210.9083,
+            "df_num": 10,
+            "df_den": 3721,
+            "p_value": 0.0,
+            "f_gate_passed": true
+          },
+          "vif_decision": {
+            "vif_threshold": 10.0,
+            "max_vif_before": 107.2289,
+            "max_vif_after": 9.108,
+            "r2_before": 0.361759,
+            "r2_after": 0.358092,
+            "delta_r2_cost": 0.003667,
+            "actions_logged": [
+              {
+                "feature": "lag_rec_yds",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 59.117,
+                "r2_after_drop": 0.361712
+              },
+              {
+                "feature": "lag_targets",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 31.908,
+                "r2_after_drop": 0.361457
+              },
+              {
+                "feature": "lag_wopr_separation",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 14.392,
+                "r2_after_drop": 0.358092
+              }
+            ],
+            "retained_features": [
+              "games_played",
+              "lag_air_yards",
+              "lag_rz_targets",
+              "lag_rec_td",
+              "lag_3w_targets",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ],
+            "final_vifs": {
+              "games_played": 1.0598,
+              "lag_air_yards": 4.0545,
+              "lag_rz_targets": 2.5809,
+              "lag_rec_td": 3.0059,
+              "lag_3w_targets": 5.3401,
+              "f2_form_delta": 9.108,
+              "f4_def_allowed_delta": 1.0009
+            },
+            "in_fold_correlation_screened_candidates": [
+              "games_played",
+              "lag_targets",
+              "lag_air_yards",
+              "lag_wopr_separation",
+              "lag_rz_targets",
+              "lag_rec_yds",
+              "lag_rec_td",
+              "lag_3w_targets",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ]
+          },
+          "logistic_screening_gate": {
+            "screening_model": "LogisticRegression_LBFGS",
+            "candidate_brier": 0.198524,
+            "incumbent_4feat_brier": 0.197171,
+            "candidate_accuracy": 0.7037,
+            "incumbent_4feat_accuracy": 0.6955,
+            "beats_or_ties_incumbent_logistic": true,
+            "cleared_for_nonlinear_models": true
+          }
+        },
+        "TE": {
+          "feature_construction": [
+            {
+              "name": "games_played",
+              "construction": "raw",
+              "formula": "count(prior_weeks_active)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "games_played"
+            },
+            {
+              "name": "lag_route_participation",
+              "construction": "ratio",
+              "formula": "mean_1_to_w_1(te_route_snaps / team_pass_dropbacks)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "route_participation"
+            },
+            {
+              "name": "lag_inline_vs_slot_ratio",
+              "construction": "ratio",
+              "formula": "mean_1_to_w_1(slot_wide_target_rate / (inline_block_rate + 0.1))",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "inline_vs_slot_ratio"
+            },
+            {
+              "name": "lag_targets",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(targets)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "targets"
+            },
+            {
+              "name": "lag_rz_targets",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(rz_targets)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "rz_targets"
+            },
+            {
+              "name": "lag_rec_yds",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(receiving_yards)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "receiving_yards"
+            },
+            {
+              "name": "lag_3w_targets",
+              "construction": "raw",
+              "formula": "mean_w_3_to_w_1(targets)",
+              "window": "rolling_3w_w_minus_1",
+              "base_var": "targets"
+            },
+            {
+              "name": "f2_form_delta",
+              "construction": "differential",
+              "formula": "f1_player_mean_fpts - pos_mean_fpts_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "dk_fpts"
+            },
+            {
+              "name": "f4_def_allowed_delta",
+              "construction": "differential",
+              "formula": "f3_opp_allowed_fpts - league_allowed_mean_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_dk_fpts_allowed"
+            }
+          ],
+          "as_of_ts": "2026-11-29T12:00:00Z",
+          "kickoff_ts": "2026-11-29T18:00:00Z",
+          "bitemporal_valid": true,
+          "deterministic_outcome_ban_passed": true,
+          "games_played_included_with_totals": true,
+          "in_fold_expanding_cv_enforced": true,
+          "modulo_week_cv_prohibited": true,
+          "validity_flag": {
+            "selected_at": [
+              "TE"
+            ],
+            "assumed_at": [],
+            "parikh_legacy_4feat_reference": {
+              "selected_at": [
+                "WR"
+              ],
+              "assumed_at": [
+                "QB",
+                "RB",
+                "TE",
+                "K"
+              ]
+            }
+          },
+          "base_variables": [
+            "dk_fpts",
+            "games_played",
+            "inline_vs_slot_ratio",
+            "opp_dk_fpts_allowed",
+            "receiving_yards",
+            "route_participation",
+            "rz_targets",
+            "targets"
+          ],
+          "window_expansions": [
+            "lag_3w_targets"
+          ],
+          "subset_collinearity_groups": [
+            {
+              "group_id": "fumbles_subset_group",
+              "superset": "fumbles_total",
+              "subset": "fumbles_lost_total"
+            },
+            {
+              "group_id": "passing_completions_subset_group",
+              "superset": "lag_attempts",
+              "subset": "lag_completions"
+            },
+            {
+              "group_id": "receiving_catches_subset_group",
+              "superset": "lag_targets",
+              "subset": "lag_receptions"
+            },
+            {
+              "group_id": "field_goals_subset_group",
+              "superset": "fg_att",
+              "subset": "fg_made"
+            }
+          ],
+          "block_f_statistic": {
+            "r2": 0.325723,
+            "f_stat": 104.0213,
+            "df_num": 9,
+            "df_den": 1938,
+            "p_value": 6.796706193553593e-159,
+            "f_gate_passed": true
+          },
+          "vif_decision": {
+            "vif_threshold": 10.0,
+            "max_vif_before": 49.9103,
+            "max_vif_after": 8.4725,
+            "r2_before": 0.325723,
+            "r2_after": 0.324367,
+            "delta_r2_cost": 0.001356,
+            "actions_logged": [
+              {
+                "feature": "lag_targets",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 49.91,
+                "r2_after_drop": 0.325127
+              },
+              {
+                "feature": "lag_rec_yds",
+                "action": "DROP_REDUNDANT_COLLINEAR_PARTNER",
+                "vif_at_drop": 13.204,
+                "r2_after_drop": 0.324367
+              }
+            ],
+            "retained_features": [
+              "games_played",
+              "lag_route_participation",
+              "lag_inline_vs_slot_ratio",
+              "lag_rz_targets",
+              "lag_3w_targets",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ],
+            "final_vifs": {
+              "games_played": 1.1553,
+              "lag_route_participation": 4.7425,
+              "lag_inline_vs_slot_ratio": 4.8941,
+              "lag_rz_targets": 2.7454,
+              "lag_3w_targets": 6.0519,
+              "f2_form_delta": 8.4725,
+              "f4_def_allowed_delta": 1.0017
+            },
+            "in_fold_correlation_screened_candidates": [
+              "games_played",
+              "lag_route_participation",
+              "lag_inline_vs_slot_ratio",
+              "lag_targets",
+              "lag_rz_targets",
+              "lag_rec_yds",
+              "lag_3w_targets",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ]
+          },
+          "logistic_screening_gate": {
+            "screening_model": "LogisticRegression_LBFGS",
+            "candidate_brier": 0.196631,
+            "incumbent_4feat_brier": 0.190126,
+            "candidate_accuracy": 0.7101,
+            "incumbent_4feat_accuracy": 0.6957,
+            "beats_or_ties_incumbent_logistic": true,
+            "cleared_for_nonlinear_models": true
+          }
+        },
+        "K": {
+          "feature_construction": [
+            {
+              "name": "games_played",
+              "construction": "raw",
+              "formula": "count(prior_weeks_active)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "games_played"
+            },
+            {
+              "name": "lag_fg_att_0_39",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(fg_att_0_39)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "fg_att_0_39"
+            },
+            {
+              "name": "lag_fg_att_40_49",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(fg_att_40_49)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "fg_att_40_49"
+            },
+            {
+              "name": "lag_fg_att_50_plus",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(fg_att_50_plus)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "fg_att_50_plus"
+            },
+            {
+              "name": "is_dome",
+              "construction": "raw",
+              "formula": "I(roof in {'dome', 'closed'})",
+              "window": "pregame_venue_known",
+              "base_var": "is_dome"
+            },
+            {
+              "name": "wind_mph",
+              "construction": "raw",
+              "formula": "forecast_wind_mph_at_kickoff",
+              "window": "pregame_venue_known",
+              "base_var": "wind_mph"
+            },
+            {
+              "name": "team_rz_stall_rate",
+              "construction": "ratio",
+              "formula": "1.0 - mean_1_to_w_1(off_rz_td_rate)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "team_rz_stall_rate"
+            },
+            {
+              "name": "f2_form_delta",
+              "construction": "differential",
+              "formula": "f1_player_mean_fpts - pos_mean_fpts_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "k_fpts"
+            },
+            {
+              "name": "f4_def_allowed_delta",
+              "construction": "differential",
+              "formula": "f3_opp_allowed_fpts - league_allowed_mean_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_k_fpts_allowed"
+            }
+          ],
+          "as_of_ts": "2026-11-29T12:00:00Z",
+          "kickoff_ts": "2026-11-29T18:00:00Z",
+          "bitemporal_valid": true,
+          "deterministic_outcome_ban_passed": true,
+          "games_played_included_with_totals": true,
+          "in_fold_expanding_cv_enforced": true,
+          "modulo_week_cv_prohibited": true,
+          "validity_flag": {
+            "selected_at": [
+              "K"
+            ],
+            "assumed_at": [],
+            "parikh_legacy_4feat_reference": {
+              "selected_at": [
+                "WR"
+              ],
+              "assumed_at": [
+                "QB",
+                "RB",
+                "TE",
+                "K"
+              ]
+            }
+          },
+          "base_variables": [
+            "fg_att_0_39",
+            "fg_att_40_49",
+            "fg_att_50_plus",
+            "games_played",
+            "is_dome",
+            "k_fpts",
+            "opp_k_fpts_allowed",
+            "team_rz_stall_rate",
+            "wind_mph"
+          ],
+          "window_expansions": [],
+          "subset_collinearity_groups": [
+            {
+              "group_id": "fumbles_subset_group",
+              "superset": "fumbles_total",
+              "subset": "fumbles_lost_total"
+            },
+            {
+              "group_id": "passing_completions_subset_group",
+              "superset": "lag_attempts",
+              "subset": "lag_completions"
+            },
+            {
+              "group_id": "receiving_catches_subset_group",
+              "superset": "lag_targets",
+              "subset": "lag_receptions"
+            },
+            {
+              "group_id": "field_goals_subset_group",
+              "superset": "fg_att",
+              "subset": "fg_made"
+            }
+          ],
+          "block_f_statistic": {
+            "r2": 0.019487,
+            "f_stat": 1.7997,
+            "df_num": 9,
+            "df_den": 815,
+            "p_value": 0.06466979922408823,
+            "f_gate_passed": false
+          },
+          "vif_decision": {
+            "vif_threshold": 10.0,
+            "max_vif_before": 2.6646,
+            "max_vif_after": 2.6646,
+            "r2_before": 0.019487,
+            "r2_after": 0.019487,
+            "delta_r2_cost": 0.0,
+            "actions_logged": [],
+            "retained_features": [
+              "games_played",
+              "lag_fg_att_0_39",
+              "lag_fg_att_40_49",
+              "lag_fg_att_50_plus",
+              "is_dome",
+              "wind_mph",
+              "team_rz_stall_rate",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ],
+            "final_vifs": {
+              "games_played": 1.0183,
+              "lag_fg_att_0_39": 1.9684,
+              "lag_fg_att_40_49": 1.626,
+              "lag_fg_att_50_plus": 1.871,
+              "is_dome": 2.4328,
+              "wind_mph": 2.433,
+              "team_rz_stall_rate": 1.1665,
+              "f2_form_delta": 2.6646,
+              "f4_def_allowed_delta": 1.0171
+            },
+            "in_fold_correlation_screened_candidates": [
+              "games_played",
+              "lag_fg_att_0_39",
+              "lag_fg_att_40_49",
+              "lag_fg_att_50_plus",
+              "is_dome",
+              "wind_mph",
+              "team_rz_stall_rate",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ]
+          },
+          "logistic_screening_gate": {
+            "screening_model": "LogisticRegression_LBFGS",
+            "candidate_brier": 0.26209,
+            "incumbent_4feat_brier": 0.250108,
+            "candidate_accuracy": 0.4182,
+            "incumbent_4feat_accuracy": 0.5273,
+            "beats_or_ties_incumbent_logistic": false,
+            "cleared_for_nonlinear_models": false
+          }
+        },
+        "DST": {
+          "feature_construction": [
+            {
+              "name": "games_played",
+              "construction": "raw",
+              "formula": "count(prior_weeks_active)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "games_played"
+            },
+            {
+              "name": "lag_def_pressure_sack_rate",
+              "construction": "ratio",
+              "formula": "mean_1_to_w_1((def_sacks + 0.5 * def_qb_hits) / opp_dropbacks)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "def_pressure_sack_rate"
+            },
+            {
+              "name": "lag_opp_turnover_rate",
+              "construction": "ratio",
+              "formula": "mean_1_to_w_1((opp_ints + opp_fumbles_lost) / opp_plays)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_turnover_rate"
+            },
+            {
+              "name": "pa_8_tier_expected_pts",
+              "construction": "raw",
+              "formula": "sum_{t=1}^8 P(PA in tier_t) * score_PA(t)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "pa_8_tier_expected_pts"
+            },
+            {
+              "name": "ya_9_tier_expected_pts",
+              "construction": "raw",
+              "formula": "sum_{u=1}^9 P(YA in tier_u) * score_YA(u)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "ya_9_tier_expected_pts"
+            },
+            {
+              "name": "lag_def_sacks",
+              "construction": "raw",
+              "formula": "mean_1_to_w_1(def_sacks)",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "def_sacks"
+            },
+            {
+              "name": "f2_form_delta",
+              "construction": "differential",
+              "formula": "f1_dst_mean_fpts - pos_mean_fpts_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "dst_fpts"
+            },
+            {
+              "name": "f4_def_allowed_delta",
+              "construction": "differential",
+              "formula": "f3_opp_given_dst_fpts - league_allowed_mean_w_minus_1",
+              "window": "season_to_date_w_minus_1",
+              "base_var": "opp_dst_fpts_given"
+            }
+          ],
+          "as_of_ts": "2026-11-29T12:00:00Z",
+          "kickoff_ts": "2026-11-29T18:00:00Z",
+          "bitemporal_valid": true,
+          "deterministic_outcome_ban_passed": true,
+          "games_played_included_with_totals": true,
+          "in_fold_expanding_cv_enforced": true,
+          "modulo_week_cv_prohibited": true,
+          "validity_flag": {
+            "selected_at": [
+              "DST"
+            ],
+            "assumed_at": [],
+            "parikh_legacy_4feat_reference": {
+              "selected_at": [
+                "WR"
+              ],
+              "assumed_at": [
+                "QB",
+                "RB",
+                "TE",
+                "K"
+              ]
+            }
+          },
+          "base_variables": [
+            "def_pressure_sack_rate",
+            "def_sacks",
+            "dst_fpts",
+            "games_played",
+            "opp_dst_fpts_given",
+            "opp_turnover_rate",
+            "pa_8_tier_expected_pts",
+            "ya_9_tier_expected_pts"
+          ],
+          "window_expansions": [],
+          "subset_collinearity_groups": [
+            {
+              "group_id": "fumbles_subset_group",
+              "superset": "fumbles_total",
+              "subset": "fumbles_lost_total"
+            },
+            {
+              "group_id": "passing_completions_subset_group",
+              "superset": "lag_attempts",
+              "subset": "lag_completions"
+            },
+            {
+              "group_id": "receiving_catches_subset_group",
+              "superset": "lag_targets",
+              "subset": "lag_receptions"
+            },
+            {
+              "group_id": "field_goals_subset_group",
+              "superset": "fg_att",
+              "subset": "fg_made"
+            }
+          ],
+          "block_f_statistic": {
+            "r2": 0.056088,
+            "f_stat": 6.1574,
+            "df_num": 8,
+            "df_den": 829,
+            "p_value": 9.777589671997661e-08,
+            "f_gate_passed": true
+          },
+          "vif_decision": {
+            "vif_threshold": 10.0,
+            "max_vif_before": 6.1845,
+            "max_vif_after": 6.1845,
+            "r2_before": 0.056088,
+            "r2_after": 0.056088,
+            "delta_r2_cost": 0.0,
+            "actions_logged": [],
+            "retained_features": [
+              "games_played",
+              "lag_def_pressure_sack_rate",
+              "lag_opp_turnover_rate",
+              "pa_8_tier_expected_pts",
+              "ya_9_tier_expected_pts",
+              "lag_def_sacks",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ],
+            "final_vifs": {
+              "games_played": 1.0235,
+              "lag_def_pressure_sack_rate": 5.9447,
+              "lag_opp_turnover_rate": 2.0354,
+              "pa_8_tier_expected_pts": 3.841,
+              "ya_9_tier_expected_pts": 2.4301,
+              "lag_def_sacks": 6.1845,
+              "f2_form_delta": 2.2001,
+              "f4_def_allowed_delta": 3.405
+            },
+            "in_fold_correlation_screened_candidates": [
+              "games_played",
+              "lag_def_pressure_sack_rate",
+              "lag_opp_turnover_rate",
+              "pa_8_tier_expected_pts",
+              "ya_9_tier_expected_pts",
+              "lag_def_sacks",
+              "f2_form_delta",
+              "f4_def_allowed_delta"
+            ]
+          },
+          "logistic_screening_gate": {
+            "screening_model": "LogisticRegression_LBFGS",
+            "candidate_brier": 0.229753,
+            "incumbent_4feat_brier": 0.232885,
+            "candidate_accuracy": 0.6667,
+            "incumbent_4feat_accuracy": 0.5926,
+            "beats_or_ties_incumbent_logistic": true,
+            "cleared_for_nonlinear_models": true
+          }
+        }
+      }
+    },
+    "Item_S_count_model_and_exposure_constitution": {
+      "status": "WIRED",
+      "exposure_offset": "log(offense_snaps)",
+      "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+      "dispersion_by_market": {
+        "QB_pass_attempts": {
+          "selected_family": "NB2",
+          "exposure_offset": "log(offense_snaps)",
+          "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+          "var_to_mean_ratio": 4.3444,
+          "nb2_alpha_hat": 0.023571,
+          "oos_poisson_mean_loglik": -3.07546,
+          "oos_nb2_mean_loglik": -3.08139,
+          "nb2_beats_poisson_oos": false,
+          "count_model_negative_fitted_share": 0.0,
+          "linear_ols_negative_fitted_share": 0.0,
+          "oos_mae": 4.7876
+        },
+        "RB_rush_carries": {
+          "selected_family": "NB2",
+          "exposure_offset": "log(offense_snaps)",
+          "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+          "var_to_mean_ratio": 6.4162,
+          "nb2_alpha_hat": 0.140879,
+          "oos_poisson_mean_loglik": -2.53984,
+          "oos_nb2_mean_loglik": -2.41602,
+          "nb2_beats_poisson_oos": true,
+          "count_model_negative_fitted_share": 0.0,
+          "linear_ols_negative_fitted_share": 0.0,
+          "oos_mae": 2.7529
+        },
+        "WR_targets": {
+          "selected_family": "NB2",
+          "exposure_offset": "log(offense_snaps)",
+          "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+          "var_to_mean_ratio": 3.2914,
+          "nb2_alpha_hat": 0.05992,
+          "oos_poisson_mean_loglik": -2.05534,
+          "oos_nb2_mean_loglik": -2.03444,
+          "nb2_beats_poisson_oos": true,
+          "count_model_negative_fitted_share": 0.0,
+          "linear_ols_negative_fitted_share": 0.0,
+          "oos_mae": 1.7648
+        },
+        "TE_targets": {
+          "selected_family": "NB2",
+          "exposure_offset": "log(offense_snaps)",
+          "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+          "var_to_mean_ratio": 2.6065,
+          "nb2_alpha_hat": 0.041575,
+          "oos_poisson_mean_loglik": -1.97921,
+          "oos_nb2_mean_loglik": -1.94646,
+          "nb2_beats_poisson_oos": true,
+          "count_model_negative_fitted_share": 0.0,
+          "linear_ols_negative_fitted_share": 0.0,
+          "oos_mae": 1.6755
+        },
+        "SKILL_receptions": {
+          "selected_family": "NB2",
+          "exposure_offset": "log(offense_snaps)",
+          "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+          "var_to_mean_ratio": 2.4664,
+          "nb2_alpha_hat": 0.079018,
+          "oos_poisson_mean_loglik": -1.65354,
+          "oos_nb2_mean_loglik": -1.63591,
+          "nb2_beats_poisson_oos": true,
+          "count_model_negative_fitted_share": 0.0,
+          "linear_ols_negative_fitted_share": 0.0,
+          "oos_mae": 1.2222
+        },
+        "SKILL_total_tds": {
+          "selected_family": "NB2",
+          "exposure_offset": "log(offense_snaps)",
+          "era_field": "2024-2026_dynamic_kickoff_modern_nfl",
+          "var_to_mean_ratio": 1.117,
+          "nb2_alpha_hat": 0.094002,
+          "oos_poisson_mean_loglik": -0.53526,
+          "oos_nb2_mean_loglik": -0.53489,
+          "nb2_beats_poisson_oos": true,
+          "count_model_negative_fitted_share": 0.0,
+          "linear_ols_negative_fitted_share": 0.0,
+          "oos_mae": 0.3413
+        }
+      },
+      "casi_ch8_3_truncated_quadratic_poisson_histogram": {
+        "min_exposure_threshold": 15.0,
+        "n_retained_above_truncation": 1000,
+        "n_excluded_below_truncation": 282,
+        "n_bins": 12,
+        "quadratic_poisson_intercept": 3.90215,
+        "quadratic_poisson_coefs_z1_z2": [
+          -2.51737,
+          -1.09181
+        ],
+        "residual_deviance": 56.2834,
+        "bin_centers": [
+          1.0,
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0,
+          19.0,
+          21.0,
+          23.0
+        ],
+        "observed_bin_counts": [
+          123,
+          270,
+          211,
+          183,
+          96,
+          60,
+          34,
+          8,
+          9,
+          3,
+          2,
+          1
+        ],
+        "fitted_bin_counts": [
+          170.961,
+          206.109,
+          206.878,
+          172.883,
+          120.284,
+          69.676,
+          33.603,
+          13.493,
+          4.511,
+          1.255,
+          0.291,
+          0.056
+        ]
+      },
+      "flexible_vs_parametric_delta": {
+        "WR_receiving_yards": {
+          "n_parameters_flexible": 7,
+          "n_parameters_parametric_baselines": 2,
+          "n_train_positive": 872,
+          "n_oos_positive": 90,
+          "lindsey_7param_oos_mean_loglik": -4.69306,
+          "gamma_2param_oos_mean_loglik": -4.689428,
+          "normal_2param_oos_mean_loglik": -4.87814,
+          "best_2param_family": "Gamma",
+          "flexible_vs_parametric_delta": -0.003633,
+          "flexible_beats_parametric_oos": false
+        },
+        "SKILL_ppr_fantasy_points": {
+          "n_parameters_flexible": 7,
+          "n_parameters_parametric_baselines": 2,
+          "n_train_positive": 2223,
+          "n_oos_positive": 235,
+          "lindsey_7param_oos_mean_loglik": -3.13975,
+          "gamma_2param_oos_mean_loglik": -3.17189,
+          "normal_2param_oos_mean_loglik": -3.421636,
+          "best_2param_family": "Gamma",
+          "flexible_vs_parametric_delta": 0.03214,
+          "flexible_beats_parametric_oos": true
+        }
+      },
+      "parikh_eq2_1_floor_scoring_verification": {
+        "espn_floored_points": 22,
+        "espn_unfloored_points": 23.46,
+        "unfloored_upward_drift": 1.46,
+        "table_b1_2pt_per_25yd_typo_note": "Parikh Table B.1 prints 2 pts per 25 pass yds, whereas Eq. 2.2 worked example (294 pass yds -> 22 total) uses standard ESPN 1 pt per 25 pass yds."
+      }
+    },
+    "Item_Z_substitute_targets_patterns_and_dst_tiers": {
+      "status": "WIRED",
+      "label_validation_block": {
+        "effective_drive": {
+          "label_name": "effective_drive",
+          "n_pos": 1631,
+          "n_neg": 1675,
+          "p_outcome_given_pos": 0.717351,
+          "p_outcome_given_neg": 0.064478,
+          "chi2_stat": 1485.3581,
+          "p_value": 0.0,
+          "validated": true
+        },
+        "quality_redzone_trip": {
+          "label_name": "quality_redzone_trip",
+          "n_pos": 385,
+          "n_neg": 783,
+          "p_outcome_given_pos": 0.716883,
+          "p_outcome_given_neg": 0.598978,
+          "chi2_stat": 15.5322,
+          "p_value": 8.111345861074748e-05,
+          "validated": true
+        }
+      },
+      "substitute_target_delta": {
+        "evaluation_week": 11,
+        "n_identical_team_games": 26,
+        "substitute_mae": 8.1286,
+        "direct_control_mae": 7.9827,
+        "substitute_rmse": 10.4351,
+        "direct_control_rmse": 10.2597,
+        "mae_improvement_vs_direct_control": -0.1459,
+        "rmse_improvement_vs_direct_control": -0.1754
+      },
+      "event_table_leakage_audit": {
+        "scoring_dataset": {
+          "dataset_mode": "scoring",
+          "required_removed_ids": [
+            6,
+            11
+          ],
+          "supplied_removed_ids": [
+            6,
+            11
+          ],
+          "unremoved_leak_ids": [],
+          "wrong_side_removed_ids": [],
+          "leakage_audit_pass": true
+        },
+        "conceding_dataset": {
+          "dataset_mode": "conceding",
+          "required_removed_ids": [
+            18,
+            23
+          ],
+          "supplied_removed_ids": [
+            18,
+            23
+          ],
+          "unremoved_leak_ids": [],
+          "wrong_side_removed_ids": [],
+          "leakage_audit_pass": true
+        }
+      },
+      "pattern_direction_coverage": {
+        "method": "Takeuchi_S3P_L1_Regularized_L2_LinearSVC",
+        "max_pattern_length_L": 20,
+        "minimum_support_floor": 12,
+        "supported_candidate_patterns": 263,
+        "positive_scoring_patterns_count": 80,
+        "negative_not_scoring_patterns_count": 75,
+        "both_directions_reported": true,
+        "omission_choice": null,
+        "top_positive_scoring_patterns": [
+          {
+            "pattern": "RUN_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": 0.98135,
+            "support_n": 635,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.8803
+          },
+          {
+            "pattern": "PASS_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": 0.91492,
+            "support_n": 548,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.8522
+          },
+          {
+            "pattern": "RUN_RZ_LATEDOWN->RUN_RZ_EARLYDOWN->PASS_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": 0.81046,
+            "support_n": 13,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 1.0
+          },
+          {
+            "pattern": "PASS_OWN_LATEDOWN->RUN_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": 0.69919,
+            "support_n": 16,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.9375
+          },
+          {
+            "pattern": "PASS_OPP_EARLYDOWN->PASS_RZ_LATEDOWN",
+            "s3p_l1_svm_weight": 0.58301,
+            "support_n": 28,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.8214
+          },
+          {
+            "pattern": "PASS_OWN_LATEDOWN->PASS_OPP_EARLYDOWN",
+            "s3p_l1_svm_weight": 0.56275,
+            "support_n": 126,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.6746
+          },
+          {
+            "pattern": "RUN_OPP_EARLYDOWN->PASS_RZ_LATEDOWN",
+            "s3p_l1_svm_weight": 0.50803,
+            "support_n": 16,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.8125
+          },
+          {
+            "pattern": "PASS_OWN_LATEDOWN->RUN_OWN_LATEDOWN",
+            "s3p_l1_svm_weight": 0.46829,
+            "support_n": 25,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.44
+          }
+        ],
+        "top_negative_not_scoring_patterns": [
+          {
+            "pattern": "PASS_RZ_LATEDOWN->PASS_RZ_LATEDOWN",
+            "s3p_l1_svm_weight": -0.93114,
+            "support_n": 35,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.2286
+          },
+          {
+            "pattern": "RUN_RZ_LATEDOWN->RUN_RZ_LATEDOWN",
+            "s3p_l1_svm_weight": -0.88355,
+            "support_n": 17,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.4118
+          },
+          {
+            "pattern": "RUN_RZ_EARLYDOWN->PASS_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": -0.76613,
+            "support_n": 236,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.8517
+          },
+          {
+            "pattern": "RUN_OPP_LATEDOWN->RUN_OPP_LATEDOWN",
+            "s3p_l1_svm_weight": -0.53487,
+            "support_n": 40,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.4
+          },
+          {
+            "pattern": "PASS_OPP_EARLYDOWN->PASS_OPP_EARLYDOWN->PASS_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": -0.50222,
+            "support_n": 53,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.7736
+          },
+          {
+            "pattern": "PASS_RZ_EARLYDOWN->PASS_RZ_EARLYDOWN->RUN_RZ_EARLYDOWN",
+            "s3p_l1_svm_weight": -0.49466,
+            "support_n": 13,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.6923
+          },
+          {
+            "pattern": "RUN_OPP_LATEDOWN->PASS_OPP_LATEDOWN",
+            "s3p_l1_svm_weight": -0.4441,
+            "support_n": 24,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.375
+          },
+          {
+            "pattern": "PASS_OPP_EARLYDOWN->PASS_OWN_LATEDOWN",
+            "s3p_l1_svm_weight": -0.41971,
+            "support_n": 17,
+            "support_floor_pass": true,
+            "empirical_scoring_rate": 0.1765
+          }
+        ]
+      },
+      "dst_parikh_8pa_9ya_tier_samples": [
+        {
+          "team": "MIN D/ST",
+          "team_code": "MIN",
+          "opponent_team": "ATL",
+          "game_id": "2026_12_ATL_MIN",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 16.1,
+          "opp_pts_scored_pg_prior": 20.1,
+          "def_yds_allowed_pg_prior": 280.9,
+          "opp_yds_gained_pg_prior": 328.7,
+          "def_sack_rate_prior": 0.1131,
+          "opp_sack_rate_allowed_prior": 0.05689,
+          "matchup_sack_rate": 0.0994,
+          "expected_sacks": 3.33,
+          "def_turnover_forced_rate_prior": 0.02564,
+          "opp_turnover_rate_prior": 0.02876,
+          "matchup_turnover_rate": 0.04173,
+          "expected_interceptions": 2.011,
+          "expected_fumble_recoveries": 0.443,
+          "expected_points_allowed_input": 13.14,
+          "expected_yards_allowed_input": 277.76,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00118,
+            "PA_1_6": 0.1471,
+            "PA_7_13": 0.42998,
+            "PA_14_17": 0.19302,
+            "PA_18_27": 0.19653,
+            "PA_28_34": 0.02579,
+            "PA_35_45": 0.006,
+            "PA_46_plus": 0.00039
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.00025,
+            "YA_100_199": 0.11714,
+            "YA_200_299": 0.53802,
+            "YA_300_349": 0.20053,
+            "YA_350_399": 0.09612,
+            "YA_400_449": 0.03477,
+            "YA_450_499": 0.01009,
+            "YA_500_549": 0.00245,
+            "YA_550_plus": 0.00063
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00118,
+            "DK_PA_1_6": 0.1471,
+            "DK_PA_7_13": 0.42998,
+            "DK_PA_14_20": 0.28751,
+            "DK_PA_21_27": 0.10204,
+            "DK_PA_28_34": 0.02579,
+            "DK_PA_35_plus": 0.0064
+          },
+          "pa_8_tier_expected_pts": 2.0315,
+          "ya_9_tier_expected_pts": 1.1587,
+          "dk_pa_tier_expected_pts": 2.9976,
+          "defensive_event_expected_pts": 9.4076,
+          "parikh_table_b1_dst_projection": 12.5979,
+          "dk_dst_tier_projection": 12.4052,
+          "naive_plug_in_step_bias": 1.8098
+        },
+        {
+          "team": "NE D/ST",
+          "team_code": "NE",
+          "opponent_team": "LAC",
+          "game_id": "2026_12_NE_LAC",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 24.2,
+          "opp_pts_scored_pg_prior": 16.8,
+          "def_yds_allowed_pg_prior": 345.8,
+          "opp_yds_gained_pg_prior": 288.1,
+          "def_sack_rate_prior": 0.07563,
+          "opp_sack_rate_allowed_prior": 0.10986,
+          "matchup_sack_rate": 0.12837,
+          "expected_sacks": 4.57,
+          "def_turnover_forced_rate_prior": 0.01667,
+          "opp_turnover_rate_prior": 0.02961,
+          "matchup_turnover_rate": 0.02605,
+          "expected_interceptions": 1.121,
+          "expected_fumble_recoveries": 0.453,
+          "expected_points_allowed_input": 18.43,
+          "expected_yards_allowed_input": 299.7,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.0003,
+            "PA_1_6": 0.05564,
+            "PA_7_13": 0.26795,
+            "PA_14_17": 0.19132,
+            "PA_18_27": 0.33492,
+            "PA_28_34": 0.09639,
+            "PA_35_45": 0.04506,
+            "PA_46_plus": 0.00843
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 3e-05,
+            "YA_100_199": 0.05566,
+            "YA_200_299": 0.47626,
+            "YA_300_349": 0.24939,
+            "YA_350_399": 0.13946,
+            "YA_400_449": 0.05615,
+            "YA_450_499": 0.01748,
+            "YA_500_549": 0.00442,
+            "YA_550_plus": 0.00115
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.0003,
+            "DK_PA_1_6": 0.05564,
+            "DK_PA_7_13": 0.26795,
+            "DK_PA_14_20": 0.3193,
+            "DK_PA_21_27": 0.20694,
+            "DK_PA_28_34": 0.09639,
+            "DK_PA_35_plus": 0.0535
+          },
+          "pa_8_tier_expected_pts": 0.9455,
+          "ya_9_tier_expected_pts": 0.6898,
+          "dk_pa_tier_expected_pts": 1.4731,
+          "defensive_event_expected_pts": 8.7706,
+          "parikh_table_b1_dst_projection": 10.4059,
+          "dk_dst_tier_projection": 10.2438,
+          "naive_plug_in_step_bias": 0.3648
+        },
+        {
+          "team": "CIN D/ST",
+          "team_code": "CIN",
+          "opponent_team": "NO",
+          "game_id": "2026_12_NO_CIN",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 21.5,
+          "opp_pts_scored_pg_prior": 21.5,
+          "def_yds_allowed_pg_prior": 350.3,
+          "opp_yds_gained_pg_prior": 314.0,
+          "def_sack_rate_prior": 0.07379,
+          "opp_sack_rate_allowed_prior": 0.06651,
+          "matchup_sack_rate": 0.07583,
+          "expected_sacks": 3.143,
+          "def_turnover_forced_rate_prior": 0.01961,
+          "opp_turnover_rate_prior": 0.02576,
+          "matchup_turnover_rate": 0.02818,
+          "expected_interceptions": 0.502,
+          "expected_fumble_recoveries": 1.291,
+          "expected_points_allowed_input": 19.14,
+          "expected_yards_allowed_input": 330.89,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00025,
+            "PA_1_6": 0.04929,
+            "PA_7_13": 0.24931,
+            "PA_14_17": 0.18597,
+            "PA_18_27": 0.34399,
+            "PA_28_34": 0.10663,
+            "PA_35_45": 0.05343,
+            "PA_46_plus": 0.01113
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.01429,
+            "YA_200_299": 0.33026,
+            "YA_300_349": 0.29005,
+            "YA_350_399": 0.21167,
+            "YA_400_449": 0.1036,
+            "YA_450_499": 0.03702,
+            "YA_500_549": 0.01027,
+            "YA_550_plus": 0.00283
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00025,
+            "DK_PA_1_6": 0.04929,
+            "DK_PA_7_13": 0.24931,
+            "DK_PA_14_20": 0.31416,
+            "DK_PA_21_27": 0.2158,
+            "DK_PA_28_34": 0.10663,
+            "DK_PA_35_plus": 0.06456
+          },
+          "pa_8_tier_expected_pts": 0.8098,
+          "ya_9_tier_expected_pts": -0.0857,
+          "dk_pa_tier_expected_pts": 1.2941,
+          "defensive_event_expected_pts": 7.8107,
+          "parikh_table_b1_dst_projection": 8.5348,
+          "dk_dst_tier_projection": 9.1048,
+          "naive_plug_in_step_bias": -0.7241
+        },
+        {
+          "team": "NYG D/ST",
+          "team_code": "NYG",
+          "opponent_team": "IND",
+          "game_id": "2026_12_NYG_IND",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 21.4,
+          "opp_pts_scored_pg_prior": 19.182,
+          "def_yds_allowed_pg_prior": 311.9,
+          "opp_yds_gained_pg_prior": 277.36,
+          "def_sack_rate_prior": 0.05263,
+          "opp_sack_rate_allowed_prior": 0.07035,
+          "matchup_sack_rate": 0.05721,
+          "expected_sacks": 2.122,
+          "def_turnover_forced_rate_prior": 0.02138,
+          "opp_turnover_rate_prior": 0.02959,
+          "matchup_turnover_rate": 0.03368,
+          "expected_interceptions": 1.652,
+          "expected_fumble_recoveries": 0.406,
+          "expected_points_allowed_input": 18.6,
+          "expected_yards_allowed_input": 260.24,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00028,
+            "PA_1_6": 0.05403,
+            "PA_7_13": 0.26338,
+            "PA_14_17": 0.19009,
+            "PA_18_27": 0.3373,
+            "PA_28_34": 0.09887,
+            "PA_35_45": 0.04702,
+            "PA_46_plus": 0.00903
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.00108,
+            "YA_100_199": 0.18936,
+            "YA_200_299": 0.5496,
+            "YA_300_349": 0.15931,
+            "YA_350_399": 0.0689,
+            "YA_400_449": 0.02329,
+            "YA_450_499": 0.0065,
+            "YA_500_549": 0.00155,
+            "YA_550_plus": 0.0004
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00028,
+            "DK_PA_1_6": 0.05403,
+            "DK_PA_7_13": 0.26338,
+            "DK_PA_14_20": 0.31819,
+            "DK_PA_21_27": 0.2092,
+            "DK_PA_28_34": 0.09887,
+            "DK_PA_35_plus": 0.05605
+          },
+          "pa_8_tier_expected_pts": 0.9127,
+          "ya_9_tier_expected_pts": 1.4893,
+          "dk_pa_tier_expected_pts": 1.4297,
+          "defensive_event_expected_pts": 7.3573,
+          "parikh_table_b1_dst_projection": 9.7594,
+          "dk_dst_tier_projection": 8.787,
+          "naive_plug_in_step_bias": -0.402
+        },
+        {
+          "team": "SF D/ST",
+          "team_code": "SF",
+          "opponent_team": "SEA",
+          "game_id": "2026_12_SEA_SF",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 20.6,
+          "opp_pts_scored_pg_prior": 22.3,
+          "def_yds_allowed_pg_prior": 310.8,
+          "opp_yds_gained_pg_prior": 334.4,
+          "def_sack_rate_prior": 0.04261,
+          "opp_sack_rate_allowed_prior": 0.06471,
+          "matchup_sack_rate": 0.04259,
+          "expected_sacks": 1.574,
+          "def_turnover_forced_rate_prior": 0.02408,
+          "opp_turnover_rate_prior": 0.02619,
+          "matchup_turnover_rate": 0.03323,
+          "expected_interceptions": 1.016,
+          "expected_fumble_recoveries": 1.034,
+          "expected_points_allowed_input": 19.01,
+          "expected_yards_allowed_input": 312.65,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00026,
+            "PA_1_6": 0.05034,
+            "PA_7_13": 0.2525,
+            "PA_14_17": 0.18695,
+            "PA_18_27": 0.34256,
+            "PA_28_34": 0.10485,
+            "PA_35_45": 0.05192,
+            "PA_46_plus": 0.01062
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 1e-05,
+            "YA_100_199": 0.0331,
+            "YA_200_299": 0.4208,
+            "YA_300_349": 0.27206,
+            "YA_350_399": 0.1688,
+            "YA_400_449": 0.07326,
+            "YA_450_499": 0.02402,
+            "YA_500_549": 0.00628,
+            "YA_550_plus": 0.00167
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00026,
+            "DK_PA_1_6": 0.05034,
+            "DK_PA_7_13": 0.2525,
+            "DK_PA_14_20": 0.31516,
+            "DK_PA_21_27": 0.21435,
+            "DK_PA_28_34": 0.10485,
+            "DK_PA_35_plus": 0.06254
+          },
+          "pa_8_tier_expected_pts": 0.8334,
+          "ya_9_tier_expected_pts": 0.3829,
+          "dk_pa_tier_expected_pts": 1.3251,
+          "defensive_event_expected_pts": 7.3305,
+          "parikh_table_b1_dst_projection": 8.5468,
+          "dk_dst_tier_projection": 8.6556,
+          "naive_plug_in_step_bias": -1.2163
+        },
+        {
+          "team": "JAX D/ST",
+          "team_code": "JAX",
+          "opponent_team": "TEN",
+          "game_id": "2026_12_TEN_JAX",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 16.7,
+          "opp_pts_scored_pg_prior": 19.7,
+          "def_yds_allowed_pg_prior": 312.1,
+          "opp_yds_gained_pg_prior": 286.0,
+          "def_sack_rate_prior": 0.04775,
+          "opp_sack_rate_allowed_prior": 0.05307,
+          "matchup_sack_rate": 0.03915,
+          "expected_sacks": 1.439,
+          "def_turnover_forced_rate_prior": 0.02735,
+          "opp_turnover_rate_prior": 0.02102,
+          "matchup_turnover_rate": 0.02693,
+          "expected_interceptions": 1.016,
+          "expected_fumble_recoveries": 0.54,
+          "expected_points_allowed_input": 13.38,
+          "expected_yards_allowed_input": 268.52,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.0011,
+            "PA_1_6": 0.1406,
+            "PA_7_13": 0.42292,
+            "PA_14_17": 0.19515,
+            "PA_18_27": 0.20479,
+            "PA_28_34": 0.02815,
+            "PA_35_45": 0.00682,
+            "PA_46_plus": 0.00047
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.00055,
+            "YA_100_199": 0.15274,
+            "YA_200_299": 0.54857,
+            "YA_300_349": 0.17862,
+            "YA_350_399": 0.08091,
+            "YA_400_449": 0.02818,
+            "YA_450_499": 0.00799,
+            "YA_500_549": 0.00192,
+            "YA_550_plus": 0.0005
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.0011,
+            "DK_PA_1_6": 0.1406,
+            "DK_PA_7_13": 0.42292,
+            "DK_PA_14_20": 0.29245,
+            "DK_PA_21_27": 0.10749,
+            "DK_PA_28_34": 0.02815,
+            "DK_PA_35_plus": 0.00729
+          },
+          "pa_8_tier_expected_pts": 1.9809,
+          "ya_9_tier_expected_pts": 1.3377,
+          "dk_pa_tier_expected_pts": 2.922,
+          "defensive_event_expected_pts": 5.6033,
+          "parikh_table_b1_dst_projection": 8.9219,
+          "dk_dst_tier_projection": 8.5254,
+          "naive_plug_in_step_bias": 1.6815
+        },
+        {
+          "team": "NYJ D/ST",
+          "team_code": "NYJ",
+          "opponent_team": "MIA",
+          "game_id": "2026_12_NYJ_MIA",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 25.273,
+          "opp_pts_scored_pg_prior": 15.7,
+          "def_yds_allowed_pg_prior": 326.91,
+          "opp_yds_gained_pg_prior": 274.0,
+          "def_sack_rate_prior": 0.07923,
+          "opp_sack_rate_allowed_prior": 0.08735,
+          "matchup_sack_rate": 0.10693,
+          "expected_sacks": 3.554,
+          "def_turnover_forced_rate_prior": 0.0149,
+          "opp_turnover_rate_prior": 0.02128,
+          "matchup_turnover_rate": 0.01714,
+          "expected_interceptions": 0.198,
+          "expected_fumble_recoveries": 0.807,
+          "expected_points_allowed_input": 18.01,
+          "expected_yards_allowed_input": 269.46,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00033,
+            "PA_1_6": 0.05987,
+            "PA_7_13": 0.27959,
+            "PA_14_17": 0.19418,
+            "PA_18_27": 0.32842,
+            "PA_28_34": 0.09018,
+            "PA_35_45": 0.04037,
+            "PA_46_plus": 0.00706
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.00051,
+            "YA_100_199": 0.14886,
+            "YA_200_299": 0.54795,
+            "YA_300_349": 0.18084,
+            "YA_350_399": 0.08237,
+            "YA_400_449": 0.0288,
+            "YA_450_499": 0.00819,
+            "YA_500_549": 0.00197,
+            "YA_550_plus": 0.00051
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00033,
+            "DK_PA_1_6": 0.05987,
+            "DK_PA_7_13": 0.27959,
+            "DK_PA_14_20": 0.32164,
+            "DK_PA_21_27": 0.20096,
+            "DK_PA_28_34": 0.09018,
+            "DK_PA_35_plus": 0.04743
+          },
+          "pa_8_tier_expected_pts": 1.0274,
+          "ya_9_tier_expected_pts": 1.32,
+          "dk_pa_tier_expected_pts": 1.5824,
+          "defensive_event_expected_pts": 6.2746,
+          "parikh_table_b1_dst_projection": 8.622,
+          "dk_dst_tier_projection": 7.857,
+          "naive_plug_in_step_bias": -0.3474
+        },
+        {
+          "team": "TB D/ST",
+          "team_code": "TB",
+          "opponent_team": "CAR",
+          "game_id": "2026_12_CAR_TB",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 20.9,
+          "opp_pts_scored_pg_prior": 25.4,
+          "def_yds_allowed_pg_prior": 304.4,
+          "opp_yds_gained_pg_prior": 357.4,
+          "def_sack_rate_prior": 0.04932,
+          "opp_sack_rate_allowed_prior": 0.07711,
+          "matchup_sack_rate": 0.05875,
+          "expected_sacks": 2.291,
+          "def_turnover_forced_rate_prior": 0.03327,
+          "opp_turnover_rate_prior": 0.01677,
+          "matchup_turnover_rate": 0.02853,
+          "expected_interceptions": 1.495,
+          "expected_fumble_recoveries": 0.256,
+          "expected_points_allowed_input": 22.11,
+          "expected_yards_allowed_input": 327.27,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00013,
+            "PA_1_6": 0.03034,
+            "PA_7_13": 0.18303,
+            "PA_14_17": 0.15933,
+            "PA_18_27": 0.35998,
+            "PA_28_34": 0.14503,
+            "PA_35_45": 0.09327,
+            "PA_46_plus": 0.02889
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.01705,
+            "YA_200_299": 0.34875,
+            "YA_300_349": 0.28803,
+            "YA_350_399": 0.20325,
+            "YA_400_449": 0.09701,
+            "YA_450_499": 0.03404,
+            "YA_500_549": 0.00932,
+            "YA_550_plus": 0.00255
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00013,
+            "DK_PA_1_6": 0.03034,
+            "DK_PA_7_13": 0.18303,
+            "DK_PA_14_20": 0.28146,
+            "DK_PA_21_27": 0.23784,
+            "DK_PA_28_34": 0.14503,
+            "DK_PA_35_plus": 0.12216
+          },
+          "pa_8_tier_expected_pts": 0.2612,
+          "ya_9_tier_expected_pts": 0.0104,
+          "dk_pa_tier_expected_pts": 0.5937,
+          "defensive_event_expected_pts": 7.139,
+          "parikh_table_b1_dst_projection": 7.4106,
+          "dk_dst_tier_projection": 7.7326,
+          "naive_plug_in_step_bias": -0.2716
+        },
+        {
+          "team": "LV D/ST",
+          "team_code": "LV",
+          "opponent_team": "CLE",
+          "game_id": "2026_12_LV_CLE",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 29.727,
+          "opp_pts_scored_pg_prior": 18.8,
+          "def_yds_allowed_pg_prior": 383.73,
+          "opp_yds_gained_pg_prior": 316.0,
+          "def_sack_rate_prior": 0.06133,
+          "opp_sack_rate_allowed_prior": 0.10526,
+          "matchup_sack_rate": 0.09975,
+          "expected_sacks": 3.69,
+          "def_turnover_forced_rate_prior": 0.02507,
+          "opp_turnover_rate_prior": 0.01794,
+          "matchup_turnover_rate": 0.0264,
+          "expected_interceptions": 0.41,
+          "expected_fumble_recoveries": 1.213,
+          "expected_points_allowed_input": 25.02,
+          "expected_yards_allowed_input": 364.77,
+          "pa_8_tier_probabilities": {
+            "PA_0": 8e-05,
+            "PA_1_6": 0.01949,
+            "PA_7_13": 0.13481,
+            "PA_14_17": 0.132,
+            "PA_18_27": 0.34952,
+            "PA_28_34": 0.17192,
+            "PA_35_45": 0.1345,
+            "PA_46_plus": 0.05768
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00208,
+            "YA_200_299": 0.16836,
+            "YA_300_349": 0.26685,
+            "YA_350_399": 0.27632,
+            "YA_400_449": 0.17672,
+            "YA_450_499": 0.07721,
+            "YA_500_549": 0.02479,
+            "YA_550_plus": 0.00767
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 8e-05,
+            "DK_PA_1_6": 0.01949,
+            "DK_PA_7_13": 0.13481,
+            "DK_PA_14_20": 0.2418,
+            "DK_PA_21_27": 0.23973,
+            "DK_PA_28_34": 0.17192,
+            "DK_PA_35_plus": 0.19217
+          },
+          "pa_8_tier_expected_pts": -0.249,
+          "ya_9_tier_expected_pts": -1.052,
+          "dk_pa_tier_expected_pts": -0.0224,
+          "defensive_event_expected_pts": 7.7257,
+          "parikh_table_b1_dst_projection": 6.4247,
+          "dk_dst_tier_projection": 7.7033,
+          "naive_plug_in_step_bias": 0.301
+        },
+        {
+          "team": "HOU D/ST",
+          "team_code": "HOU",
+          "opponent_team": "BAL",
+          "game_id": "2026_12_BAL_HOU",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 22.2,
+          "opp_pts_scored_pg_prior": 22.0,
+          "def_yds_allowed_pg_prior": 325.9,
+          "opp_yds_gained_pg_prior": 337.64,
+          "def_sack_rate_prior": 0.08929,
+          "opp_sack_rate_allowed_prior": 0.07124,
+          "matchup_sack_rate": 0.09827,
+          "expected_sacks": 3.619,
+          "def_turnover_forced_rate_prior": 0.01597,
+          "opp_turnover_rate_prior": 0.02294,
+          "matchup_turnover_rate": 0.01901,
+          "expected_interceptions": 0.54,
+          "expected_fumble_recoveries": 0.621,
+          "expected_points_allowed_input": 20.27,
+          "expected_yards_allowed_input": 331.01,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.0002,
+            "PA_1_6": 0.0408,
+            "PA_7_13": 0.22182,
+            "PA_14_17": 0.17639,
+            "PA_18_27": 0.35401,
+            "PA_28_34": 0.12231,
+            "PA_35_45": 0.06788,
+            "PA_46_plus": 0.0166
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.0142,
+            "YA_200_299": 0.32962,
+            "YA_300_349": 0.29011,
+            "YA_350_399": 0.21196,
+            "YA_400_449": 0.10383,
+            "YA_450_499": 0.03713,
+            "YA_500_549": 0.0103,
+            "YA_550_plus": 0.00284
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.0002,
+            "DK_PA_1_6": 0.0408,
+            "DK_PA_7_13": 0.22182,
+            "DK_PA_14_20": 0.30341,
+            "DK_PA_21_27": 0.22699,
+            "DK_PA_28_34": 0.12231,
+            "DK_PA_35_plus": 0.08448
+          },
+          "pa_8_tier_expected_pts": 0.5971,
+          "ya_9_tier_expected_pts": -0.089,
+          "dk_pa_tier_expected_pts": 1.018,
+          "defensive_event_expected_pts": 6.669,
+          "parikh_table_b1_dst_projection": 7.177,
+          "dk_dst_tier_projection": 7.687,
+          "naive_plug_in_step_bias": -0.508
+        },
+        {
+          "team": "DEN D/ST",
+          "team_code": "DEN",
+          "opponent_team": "PIT",
+          "game_id": "2026_12_DEN_PIT",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 21.0,
+          "opp_pts_scored_pg_prior": 21.4,
+          "def_yds_allowed_pg_prior": 357.3,
+          "opp_yds_gained_pg_prior": 311.9,
+          "def_sack_rate_prior": 0.0726,
+          "opp_sack_rate_allowed_prior": 0.07673,
+          "matchup_sack_rate": 0.08607,
+          "expected_sacks": 3.576,
+          "def_turnover_forced_rate_prior": 0.01929,
+          "opp_turnover_rate_prior": 0.01288,
+          "matchup_turnover_rate": 0.0129,
+          "expected_interceptions": 0.674,
+          "expected_fumble_recoveries": 0.161,
+          "expected_points_allowed_input": 20.28,
+          "expected_yards_allowed_input": 335.24,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.0002,
+            "PA_1_6": 0.0407,
+            "PA_7_13": 0.22151,
+            "PA_14_17": 0.17627,
+            "PA_18_27": 0.3541,
+            "PA_28_34": 0.12249,
+            "PA_35_45": 0.06806,
+            "PA_46_plus": 0.01668
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.01146,
+            "YA_200_299": 0.30794,
+            "YA_300_349": 0.29137,
+            "YA_350_399": 0.22164,
+            "YA_400_449": 0.11191,
+            "YA_450_499": 0.04092,
+            "YA_500_549": 0.01154,
+            "YA_550_plus": 0.00322
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.0002,
+            "DK_PA_1_6": 0.0407,
+            "DK_PA_7_13": 0.22151,
+            "DK_PA_14_20": 0.30327,
+            "DK_PA_21_27": 0.2271,
+            "DK_PA_28_34": 0.12249,
+            "DK_PA_35_plus": 0.08474
+          },
+          "pa_8_tier_expected_pts": 0.5945,
+          "ya_9_tier_expected_pts": -0.2035,
+          "dk_pa_tier_expected_pts": 1.0147,
+          "defensive_event_expected_pts": 6.4726,
+          "parikh_table_b1_dst_projection": 6.8637,
+          "dk_dst_tier_projection": 7.4874,
+          "naive_plug_in_step_bias": -0.3911
+        },
+        {
+          "team": "GB D/ST",
+          "team_code": "GB",
+          "opponent_team": "LA",
+          "game_id": "2026_12_GB_LA",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 22.1,
+          "opp_pts_scored_pg_prior": 24.8,
+          "def_yds_allowed_pg_prior": 322.9,
+          "opp_yds_gained_pg_prior": 386.4,
+          "def_sack_rate_prior": 0.07108,
+          "opp_sack_rate_allowed_prior": 0.03807,
+          "matchup_sack_rate": 0.04181,
+          "expected_sacks": 1.676,
+          "def_turnover_forced_rate_prior": 0.03049,
+          "opp_turnover_rate_prior": 0.02252,
+          "matchup_turnover_rate": 0.03632,
+          "expected_interceptions": 1.81,
+          "expected_fumble_recoveries": 0.591,
+          "expected_points_allowed_input": 24.55,
+          "expected_yards_allowed_input": 375.33,
+          "pa_8_tier_probabilities": {
+            "PA_0": 8e-05,
+            "PA_1_6": 0.02088,
+            "PA_7_13": 0.14156,
+            "PA_14_17": 0.13627,
+            "PA_18_27": 0.35247,
+            "PA_28_34": 0.16843,
+            "PA_35_45": 0.12802,
+            "PA_46_plus": 0.05229
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00103,
+            "YA_200_299": 0.12809,
+            "YA_300_349": 0.24518,
+            "YA_350_399": 0.28671,
+            "YA_400_449": 0.20162,
+            "YA_450_499": 0.09479,
+            "YA_500_549": 0.03217,
+            "YA_550_plus": 0.01042
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 8e-05,
+            "DK_PA_1_6": 0.02088,
+            "DK_PA_7_13": 0.14156,
+            "DK_PA_14_20": 0.24826,
+            "DK_PA_21_27": 0.24047,
+            "DK_PA_28_34": 0.16843,
+            "DK_PA_35_plus": 0.18031
+          },
+          "pa_8_tier_expected_pts": -0.1691,
+          "ya_9_tier_expected_pts": -1.3722,
+          "dk_pa_tier_expected_pts": 0.0718,
+          "defensive_event_expected_pts": 7.3709,
+          "parikh_table_b1_dst_projection": 5.8296,
+          "dk_dst_tier_projection": 7.4427,
+          "naive_plug_in_step_bias": 0.5413
+        },
+        {
+          "team": "LAC D/ST",
+          "team_code": "LAC",
+          "opponent_team": "NE",
+          "game_id": "2026_12_NE_LAC",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 26.6,
+          "opp_pts_scored_pg_prior": 22.1,
+          "def_yds_allowed_pg_prior": 344.8,
+          "opp_yds_gained_pg_prior": 349.2,
+          "def_sack_rate_prior": 0.04878,
+          "opp_sack_rate_allowed_prior": 0.06831,
+          "matchup_sack_rate": 0.05148,
+          "expected_sacks": 1.786,
+          "def_turnover_forced_rate_prior": 0.02178,
+          "opp_turnover_rate_prior": 0.03328,
+          "matchup_turnover_rate": 0.03852,
+          "expected_interceptions": 1.438,
+          "expected_fumble_recoveries": 0.869,
+          "expected_points_allowed_input": 24.57,
+          "expected_yards_allowed_input": 362.2,
+          "pa_8_tier_probabilities": {
+            "PA_0": 8e-05,
+            "PA_1_6": 0.02082,
+            "PA_7_13": 0.14126,
+            "PA_14_17": 0.13608,
+            "PA_18_27": 0.35235,
+            "PA_28_34": 0.16858,
+            "PA_35_45": 0.12831,
+            "PA_46_plus": 0.05252
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00245,
+            "YA_200_299": 0.17908,
+            "YA_300_349": 0.27121,
+            "YA_350_399": 0.2729,
+            "YA_400_449": 0.17068,
+            "YA_450_499": 0.07332,
+            "YA_500_549": 0.02324,
+            "YA_550_plus": 0.00711
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 8e-05,
+            "DK_PA_1_6": 0.02082,
+            "DK_PA_7_13": 0.14126,
+            "DK_PA_14_20": 0.24798,
+            "DK_PA_21_27": 0.24045,
+            "DK_PA_28_34": 0.16858,
+            "DK_PA_35_plus": 0.18082
+          },
+          "pa_8_tier_expected_pts": -0.1725,
+          "ya_9_tier_expected_pts": -0.9753,
+          "dk_pa_tier_expected_pts": 0.0677,
+          "defensive_event_expected_pts": 7.2814,
+          "parikh_table_b1_dst_projection": 6.1336,
+          "dk_dst_tier_projection": 7.3491,
+          "naive_plug_in_step_bias": 0.1478
+        },
+        {
+          "team": "LA D/ST",
+          "team_code": "LA",
+          "opponent_team": "GB",
+          "game_id": "2026_12_GB_LA",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 18.7,
+          "opp_pts_scored_pg_prior": 22.6,
+          "def_yds_allowed_pg_prior": 285.1,
+          "opp_yds_gained_pg_prior": 337.1,
+          "def_sack_rate_prior": 0.05915,
+          "opp_sack_rate_allowed_prior": 0.06281,
+          "matchup_sack_rate": 0.05741,
+          "expected_sacks": 2.161,
+          "def_turnover_forced_rate_prior": 0.02062,
+          "opp_turnover_rate_prior": 0.02135,
+          "matchup_turnover_rate": 0.02122,
+          "expected_interceptions": 0.87,
+          "expected_fumble_recoveries": 0.394,
+          "expected_points_allowed_input": 17.42,
+          "expected_yards_allowed_input": 289.11,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00038,
+            "PA_1_6": 0.06633,
+            "PA_7_13": 0.29623,
+            "PA_14_17": 0.19762,
+            "PA_18_27": 0.3181,
+            "PA_28_34": 0.08159,
+            "PA_35_45": 0.03431,
+            "PA_46_plus": 0.00545
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 9e-05,
+            "YA_100_199": 0.08136,
+            "YA_200_299": 0.51199,
+            "YA_300_349": 0.22686,
+            "YA_350_399": 0.11737,
+            "YA_400_449": 0.04473,
+            "YA_450_499": 0.01342,
+            "YA_500_549": 0.00332,
+            "YA_550_plus": 0.00086
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00038,
+            "DK_PA_1_6": 0.06633,
+            "DK_PA_7_13": 0.29623,
+            "DK_PA_14_20": 0.32385,
+            "DK_PA_21_27": 0.19188,
+            "DK_PA_28_34": 0.08159,
+            "DK_PA_35_plus": 0.03976
+          },
+          "pa_8_tier_expected_pts": 1.1417,
+          "ya_9_tier_expected_pts": 0.9239,
+          "dk_pa_tier_expected_pts": 1.7362,
+          "defensive_event_expected_pts": 5.4315,
+          "parikh_table_b1_dst_projection": 7.4971,
+          "dk_dst_tier_projection": 7.1677,
+          "naive_plug_in_step_bias": 0.9344
+        },
+        {
+          "team": "DET D/ST",
+          "team_code": "DET",
+          "opponent_team": "CHI",
+          "game_id": "2026_12_CHI_DET",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 22.0,
+          "opp_pts_scored_pg_prior": 26.2,
+          "def_yds_allowed_pg_prior": 327.8,
+          "opp_yds_gained_pg_prior": 377.2,
+          "def_sack_rate_prior": 0.08314,
+          "opp_sack_rate_allowed_prior": 0.05774,
+          "matchup_sack_rate": 0.07417,
+          "expected_sacks": 3.019,
+          "def_turnover_forced_rate_prior": 0.01413,
+          "opp_turnover_rate_prior": 0.02794,
+          "matchup_turnover_rate": 0.019,
+          "expected_interceptions": 0.895,
+          "expected_fumble_recoveries": 0.356,
+          "expected_points_allowed_input": 24.07,
+          "expected_yards_allowed_input": 371.96,
+          "pa_8_tier_probabilities": {
+            "PA_0": 9e-05,
+            "PA_1_6": 0.02242,
+            "PA_7_13": 0.1488,
+            "PA_14_17": 0.14067,
+            "PA_18_27": 0.35504,
+            "PA_28_34": 0.16454,
+            "PA_35_45": 0.12134,
+            "PA_46_plus": 0.0471
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00129,
+            "YA_200_299": 0.14027,
+            "YA_300_349": 0.25271,
+            "YA_350_399": 0.28407,
+            "YA_400_449": 0.19368,
+            "YA_450_499": 0.0889,
+            "YA_500_549": 0.02963,
+            "YA_550_plus": 0.00945
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 9e-05,
+            "DK_PA_1_6": 0.02242,
+            "DK_PA_7_13": 0.1488,
+            "DK_PA_14_20": 0.25485,
+            "DK_PA_21_27": 0.24086,
+            "DK_PA_28_34": 0.16454,
+            "DK_PA_35_plus": 0.16844
+          },
+          "pa_8_tier_expected_pts": -0.0869,
+          "ya_9_tier_expected_pts": -1.2691,
+          "dk_pa_tier_expected_pts": 0.1695,
+          "defensive_event_expected_pts": 6.2623,
+          "parikh_table_b1_dst_projection": 4.9063,
+          "dk_dst_tier_projection": 6.4318,
+          "naive_plug_in_step_bias": 0.356
+        },
+        {
+          "team": "DAL D/ST",
+          "team_code": "DAL",
+          "opponent_team": "PHI",
+          "game_id": "2026_12_PHI_DAL",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 28.364,
+          "opp_pts_scored_pg_prior": 16.7,
+          "def_yds_allowed_pg_prior": 390.45,
+          "opp_yds_gained_pg_prior": 256.3,
+          "def_sack_rate_prior": 0.06716,
+          "opp_sack_rate_allowed_prior": 0.08707,
+          "matchup_sack_rate": 0.09035,
+          "expected_sacks": 3.363,
+          "def_turnover_forced_rate_prior": 0.01301,
+          "opp_turnover_rate_prior": 0.0152,
+          "matchup_turnover_rate": 0.00974,
+          "expected_interceptions": 0.304,
+          "expected_fumble_recoveries": 0.291,
+          "expected_points_allowed_input": 19.63,
+          "expected_yards_allowed_input": 301.05,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00023,
+            "PA_1_6": 0.04535,
+            "PA_7_13": 0.23696,
+            "PA_14_17": 0.18192,
+            "PA_18_27": 0.34902,
+            "PA_28_34": 0.1136,
+            "PA_35_45": 0.05959,
+            "PA_46_plus": 0.01334
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 3e-05,
+            "YA_100_199": 0.05288,
+            "YA_200_299": 0.47102,
+            "YA_300_349": 0.25204,
+            "YA_350_399": 0.14241,
+            "YA_400_449": 0.05777,
+            "YA_450_499": 0.01807,
+            "YA_500_549": 0.00459,
+            "YA_550_plus": 0.0012
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00023,
+            "DK_PA_1_6": 0.04535,
+            "DK_PA_7_13": 0.23696,
+            "DK_PA_14_20": 0.30981,
+            "DK_PA_21_27": 0.22113,
+            "DK_PA_28_34": 0.1136,
+            "DK_PA_35_plus": 0.07293
+          },
+          "pa_8_tier_expected_pts": 0.7163,
+          "ya_9_tier_expected_pts": 0.6589,
+          "dk_pa_tier_expected_pts": 1.172,
+          "defensive_event_expected_pts": 5.2073,
+          "parikh_table_b1_dst_projection": 6.5824,
+          "dk_dst_tier_projection": 6.3793,
+          "naive_plug_in_step_bias": -1.3751
+        },
+        {
+          "team": "CAR D/ST",
+          "team_code": "CAR",
+          "opponent_team": "TB",
+          "game_id": "2026_12_CAR_TB",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 26.9,
+          "opp_pts_scored_pg_prior": 22.3,
+          "def_yds_allowed_pg_prior": 341.0,
+          "opp_yds_gained_pg_prior": 303.5,
+          "def_sack_rate_prior": 0.04359,
+          "opp_sack_rate_allowed_prior": 0.09254,
+          "matchup_sack_rate": 0.06232,
+          "expected_sacks": 2.259,
+          "def_turnover_forced_rate_prior": 0.02187,
+          "opp_turnover_rate_prior": 0.02258,
+          "matchup_turnover_rate": 0.02586,
+          "expected_interceptions": 0.906,
+          "expected_fumble_recoveries": 0.723,
+          "expected_points_allowed_input": 26.79,
+          "expected_yards_allowed_input": 311.33,
+          "pa_8_tier_probabilities": {
+            "PA_0": 6e-05,
+            "PA_1_6": 0.01511,
+            "PA_7_13": 0.11213,
+            "PA_14_17": 0.11654,
+            "PA_18_27": 0.33514,
+            "PA_28_34": 0.18241,
+            "PA_35_45": 0.15792,
+            "PA_46_plus": 0.08071
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 1e-05,
+            "YA_100_199": 0.035,
+            "YA_200_299": 0.4269,
+            "YA_300_349": 0.27007,
+            "YA_350_399": 0.16573,
+            "YA_400_449": 0.07136,
+            "YA_450_499": 0.02326,
+            "YA_500_549": 0.00606,
+            "YA_550_plus": 0.0016
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 6e-05,
+            "DK_PA_1_6": 0.01511,
+            "DK_PA_7_13": 0.11213,
+            "DK_PA_14_20": 0.21758,
+            "DK_PA_21_27": 0.2341,
+            "DK_PA_28_34": 0.18241,
+            "DK_PA_35_plus": 0.23863
+          },
+          "pa_8_tier_expected_pts": -0.5461,
+          "ya_9_tier_expected_pts": 0.4151,
+          "dk_pa_tier_expected_pts": -0.3645,
+          "defensive_event_expected_pts": 6.5784,
+          "parikh_table_b1_dst_projection": 6.4475,
+          "dk_dst_tier_projection": 6.2139,
+          "naive_plug_in_step_bias": 0.1309
+        },
+        {
+          "team": "WAS D/ST",
+          "team_code": "WAS",
+          "opponent_team": "ARI",
+          "game_id": "2026_12_WAS_ARI",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 24.3,
+          "opp_pts_scored_pg_prior": 17.364,
+          "def_yds_allowed_pg_prior": 345.7,
+          "opp_yds_gained_pg_prior": 290.27,
+          "def_sack_rate_prior": 0.05048,
+          "opp_sack_rate_allowed_prior": 0.06951,
+          "matchup_sack_rate": 0.05421,
+          "expected_sacks": 2.227,
+          "def_turnover_forced_rate_prior": 0.02205,
+          "opp_turnover_rate_prior": 0.01451,
+          "matchup_turnover_rate": 0.0122,
+          "expected_interceptions": 0.62,
+          "expected_fumble_recoveries": 0.15,
+          "expected_points_allowed_input": 19.1,
+          "expected_yards_allowed_input": 301.87,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00025,
+            "PA_1_6": 0.04965,
+            "PA_7_13": 0.25042,
+            "PA_14_17": 0.18632,
+            "PA_18_27": 0.3435,
+            "PA_28_34": 0.10601,
+            "PA_35_45": 0.0529,
+            "PA_46_plus": 0.01095
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 2e-05,
+            "YA_100_199": 0.05124,
+            "YA_200_299": 0.46775,
+            "YA_300_349": 0.25363,
+            "YA_350_399": 0.14423,
+            "YA_400_449": 0.05877,
+            "YA_450_499": 0.01844,
+            "YA_500_549": 0.00469,
+            "YA_550_plus": 0.00123
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00025,
+            "DK_PA_1_6": 0.04965,
+            "DK_PA_7_13": 0.25042,
+            "DK_PA_14_20": 0.31451,
+            "DK_PA_21_27": 0.2153,
+            "DK_PA_28_34": 0.10601,
+            "DK_PA_35_plus": 0.06385
+          },
+          "pa_8_tier_expected_pts": 0.818,
+          "ya_9_tier_expected_pts": 0.6399,
+          "dk_pa_tier_expected_pts": 1.3049,
+          "defensive_event_expected_pts": 4.7134,
+          "parikh_table_b1_dst_projection": 6.1713,
+          "dk_dst_tier_projection": 6.0183,
+          "naive_plug_in_step_bias": -1.4579
+        },
+        {
+          "team": "KC D/ST",
+          "team_code": "KC",
+          "opponent_team": "BUF",
+          "game_id": "2026_12_KC_BUF",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 16.3,
+          "opp_pts_scored_pg_prior": 31.3,
+          "def_yds_allowed_pg_prior": 304.4,
+          "opp_yds_gained_pg_prior": 390.4,
+          "def_sack_rate_prior": 0.05141,
+          "opp_sack_rate_allowed_prior": 0.06034,
+          "matchup_sack_rate": 0.04793,
+          "expected_sacks": 1.766,
+          "def_turnover_forced_rate_prior": 0.01926,
+          "opp_turnover_rate_prior": 0.02381,
+          "matchup_turnover_rate": 0.02413,
+          "expected_interceptions": 0.889,
+          "expected_fumble_recoveries": 0.623,
+          "expected_points_allowed_input": 22.91,
+          "expected_yards_allowed_input": 357.49,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00011,
+            "PA_1_6": 0.02676,
+            "PA_7_13": 0.16815,
+            "PA_14_17": 0.15165,
+            "PA_18_27": 0.35918,
+            "PA_28_34": 0.15367,
+            "PA_35_45": 0.10478,
+            "PA_46_plus": 0.0357
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00328,
+            "YA_200_299": 0.19964,
+            "YA_300_349": 0.27818,
+            "YA_350_399": 0.2658,
+            "YA_400_449": 0.15973,
+            "YA_450_499": 0.06655,
+            "YA_500_549": 0.02062,
+            "YA_550_plus": 0.00619
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00011,
+            "DK_PA_1_6": 0.02676,
+            "DK_PA_7_13": 0.16815,
+            "DK_PA_14_20": 0.27078,
+            "DK_PA_21_27": 0.24005,
+            "DK_PA_28_34": 0.15367,
+            "DK_PA_35_plus": 0.14048
+          },
+          "pa_8_tier_expected_pts": 0.1172,
+          "ya_9_tier_expected_pts": -0.8357,
+          "dk_pa_tier_expected_pts": 0.4162,
+          "defensive_event_expected_pts": 5.566,
+          "parikh_table_b1_dst_projection": 4.8475,
+          "dk_dst_tier_projection": 5.9823,
+          "naive_plug_in_step_bias": -0.2815
+        },
+        {
+          "team": "ATL D/ST",
+          "team_code": "ATL",
+          "opponent_team": "MIN",
+          "game_id": "2026_12_ATL_MIN",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 25.8,
+          "opp_pts_scored_pg_prior": 18.6,
+          "def_yds_allowed_pg_prior": 359.6,
+          "opp_yds_gained_pg_prior": 278.9,
+          "def_sack_rate_prior": 0.05483,
+          "opp_sack_rate_allowed_prior": 0.07803,
+          "matchup_sack_rate": 0.0661,
+          "expected_sacks": 2.409,
+          "def_turnover_forced_rate_prior": 0.01572,
+          "opp_turnover_rate_prior": 0.0191,
+          "matchup_turnover_rate": 0.01489,
+          "expected_interceptions": 0.299,
+          "expected_fumble_recoveries": 0.603,
+          "expected_points_allowed_input": 21.6,
+          "expected_yards_allowed_input": 301.7,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00015,
+            "PA_1_6": 0.03287,
+            "PA_7_13": 0.19299,
+            "PA_14_17": 0.16411,
+            "PA_18_27": 0.35949,
+            "PA_28_34": 0.13919,
+            "PA_35_45": 0.08614,
+            "PA_46_plus": 0.02507
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 2e-05,
+            "YA_100_199": 0.05156,
+            "YA_200_299": 0.46841,
+            "YA_300_349": 0.25331,
+            "YA_350_399": 0.14386,
+            "YA_400_449": 0.05857,
+            "YA_450_499": 0.01837,
+            "YA_500_549": 0.00467,
+            "YA_550_plus": 0.00122
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00015,
+            "DK_PA_1_6": 0.03287,
+            "DK_PA_7_13": 0.19299,
+            "DK_PA_14_20": 0.28789,
+            "DK_PA_21_27": 0.23571,
+            "DK_PA_28_34": 0.13919,
+            "DK_PA_35_plus": 0.11121
+          },
+          "pa_8_tier_expected_pts": 0.3523,
+          "ya_9_tier_expected_pts": 0.6437,
+          "dk_pa_tier_expected_pts": 0.7074,
+          "defensive_event_expected_pts": 5.1789,
+          "parikh_table_b1_dst_projection": 6.175,
+          "dk_dst_tier_projection": 5.8863,
+          "naive_plug_in_step_bias": -0.996
+        },
+        {
+          "team": "MIA D/ST",
+          "team_code": "MIA",
+          "opponent_team": "NYJ",
+          "game_id": "2026_12_NYJ_MIA",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 25.0,
+          "opp_pts_scored_pg_prior": 20.091,
+          "def_yds_allowed_pg_prior": 331.7,
+          "opp_yds_gained_pg_prior": 319.73,
+          "def_sack_rate_prior": 0.04984,
+          "opp_sack_rate_allowed_prior": 0.08594,
+          "matchup_sack_rate": 0.06618,
+          "expected_sacks": 2.217,
+          "def_turnover_forced_rate_prior": 0.01884,
+          "opp_turnover_rate_prior": 0.01534,
+          "matchup_turnover_rate": 0.01272,
+          "expected_interceptions": 0.507,
+          "expected_fumble_recoveries": 0.241,
+          "expected_points_allowed_input": 20.87,
+          "expected_yards_allowed_input": 319.03,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00017,
+            "PA_1_6": 0.03698,
+            "PA_7_13": 0.20837,
+            "PA_14_17": 0.17094,
+            "PA_18_27": 0.35727,
+            "PA_28_34": 0.13015,
+            "PA_35_45": 0.07598,
+            "PA_46_plus": 0.02013
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.02504,
+            "YA_200_299": 0.39015,
+            "YA_300_349": 0.28048,
+            "YA_350_399": 0.18381,
+            "YA_400_449": 0.08304,
+            "YA_450_499": 0.02801,
+            "YA_500_549": 0.00747,
+            "YA_550_plus": 0.00201
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00017,
+            "DK_PA_1_6": 0.03698,
+            "DK_PA_7_13": 0.20837,
+            "DK_PA_14_20": 0.29673,
+            "DK_PA_21_27": 0.23149,
+            "DK_PA_28_34": 0.13015,
+            "DK_PA_35_plus": 0.09611
+          },
+          "pa_8_tier_expected_pts": 0.4861,
+          "ya_9_tier_expected_pts": 0.2236,
+          "dk_pa_tier_expected_pts": 0.8762,
+          "defensive_event_expected_pts": 4.659,
+          "parikh_table_b1_dst_projection": 5.3687,
+          "dk_dst_tier_projection": 5.5352,
+          "naive_plug_in_step_bias": -0.7097
+        },
+        {
+          "team": "CLE D/ST",
+          "team_code": "CLE",
+          "opponent_team": "LV",
+          "game_id": "2026_12_LV_CLE",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 22.0,
+          "opp_pts_scored_pg_prior": 25.0,
+          "def_yds_allowed_pg_prior": 328.2,
+          "opp_yds_gained_pg_prior": 320.64,
+          "def_sack_rate_prior": 0.07143,
+          "opp_sack_rate_allowed_prior": 0.05164,
+          "matchup_sack_rate": 0.05699,
+          "expected_sacks": 2.181,
+          "def_turnover_forced_rate_prior": 0.01905,
+          "opp_turnover_rate_prior": 0.0178,
+          "matchup_turnover_rate": 0.01708,
+          "expected_interceptions": 0.776,
+          "expected_fumble_recoveries": 0.286,
+          "expected_points_allowed_input": 22.93,
+          "expected_yards_allowed_input": 316.57,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00011,
+            "PA_1_6": 0.02667,
+            "PA_7_13": 0.16777,
+            "PA_14_17": 0.15145,
+            "PA_18_27": 0.35914,
+            "PA_28_34": 0.15389,
+            "PA_35_45": 0.10508,
+            "PA_46_plus": 0.03589
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.02794,
+            "YA_200_299": 0.4022,
+            "YA_300_349": 0.27747,
+            "YA_350_399": 0.17798,
+            "YA_400_449": 0.07915,
+            "YA_450_499": 0.0264,
+            "YA_500_549": 0.00698,
+            "YA_550_plus": 0.00187
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00011,
+            "DK_PA_1_6": 0.02667,
+            "DK_PA_7_13": 0.16777,
+            "DK_PA_14_20": 0.27049,
+            "DK_PA_21_27": 0.24009,
+            "DK_PA_28_34": 0.15389,
+            "DK_PA_35_plus": 0.14098
+          },
+          "pa_8_tier_expected_pts": 0.1134,
+          "ya_9_tier_expected_pts": 0.2859,
+          "dk_pa_tier_expected_pts": 0.4116,
+          "defensive_event_expected_pts": 5.0199,
+          "parikh_table_b1_dst_projection": 5.4191,
+          "dk_dst_tier_projection": 5.4315,
+          "naive_plug_in_step_bias": -0.3992
+        },
+        {
+          "team": "CHI D/ST",
+          "team_code": "CHI",
+          "opponent_team": "DET",
+          "game_id": "2026_12_CHI_DET",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 19.7,
+          "opp_pts_scored_pg_prior": 28.8,
+          "def_yds_allowed_pg_prior": 311.7,
+          "opp_yds_gained_pg_prior": 392.9,
+          "def_sack_rate_prior": 0.0904,
+          "opp_sack_rate_allowed_prior": 0.06061,
+          "matchup_sack_rate": 0.08464,
+          "expected_sacks": 3.034,
+          "def_turnover_forced_rate_prior": 0.0221,
+          "opp_turnover_rate_prior": 0.01097,
+          "matchup_turnover_rate": 0.01234,
+          "expected_interceptions": 0.463,
+          "expected_fumble_recoveries": 0.266,
+          "expected_points_allowed_input": 25.38,
+          "expected_yards_allowed_input": 368.41,
+          "pa_8_tier_probabilities": {
+            "PA_0": 7e-05,
+            "PA_1_6": 0.01847,
+            "PA_7_13": 0.12974,
+            "PA_14_17": 0.1287,
+            "PA_18_27": 0.34693,
+            "PA_28_34": 0.17445,
+            "PA_35_45": 0.13951,
+            "PA_46_plus": 0.06212
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00164,
+            "YA_200_299": 0.15378,
+            "YA_300_349": 0.26003,
+            "YA_350_399": 0.28059,
+            "YA_400_449": 0.1853,
+            "YA_450_499": 0.08298,
+            "YA_500_549": 0.02715,
+            "YA_550_plus": 0.00853
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 7e-05,
+            "DK_PA_1_6": 0.01847,
+            "DK_PA_7_13": 0.12974,
+            "DK_PA_14_20": 0.23672,
+            "DK_PA_21_27": 0.23891,
+            "DK_PA_28_34": 0.17445,
+            "DK_PA_35_plus": 0.20163
+          },
+          "pa_8_tier_expected_pts": -0.3114,
+          "ya_9_tier_expected_pts": -1.1615,
+          "dk_pa_tier_expected_pts": -0.0952,
+          "defensive_event_expected_pts": 5.4344,
+          "parikh_table_b1_dst_projection": 3.9615,
+          "dk_dst_tier_projection": 5.3392,
+          "naive_plug_in_step_bias": 0.4729
+        },
+        {
+          "team": "IND D/ST",
+          "team_code": "IND",
+          "opponent_team": "NYG",
+          "game_id": "2026_12_NYG_IND",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 27.0,
+          "opp_pts_scored_pg_prior": 22.6,
+          "def_yds_allowed_pg_prior": 355.73,
+          "opp_yds_gained_pg_prior": 332.1,
+          "def_sack_rate_prior": 0.06284,
+          "opp_sack_rate_allowed_prior": 0.07494,
+          "matchup_sack_rate": 0.07275,
+          "expected_sacks": 2.618,
+          "def_turnover_forced_rate_prior": 0.01231,
+          "opp_turnover_rate_prior": 0.02019,
+          "matchup_turnover_rate": 0.01381,
+          "expected_interceptions": 0.277,
+          "expected_fumble_recoveries": 0.576,
+          "expected_points_allowed_input": 25.54,
+          "expected_yards_allowed_input": 355.38,
+          "pa_8_tier_probabilities": {
+            "PA_0": 7e-05,
+            "PA_1_6": 0.01807,
+            "PA_7_13": 0.1277,
+            "PA_14_17": 0.12735,
+            "PA_18_27": 0.34579,
+            "PA_28_34": 0.17545,
+            "PA_35_45": 0.14157,
+            "PA_46_plus": 0.06401
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00373,
+            "YA_200_299": 0.20917,
+            "YA_300_349": 0.28085,
+            "YA_350_399": 0.26232,
+            "YA_400_449": 0.15489,
+            "YA_450_499": 0.06368,
+            "YA_500_549": 0.01954,
+            "YA_550_plus": 0.00582
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 7e-05,
+            "DK_PA_1_6": 0.01807,
+            "DK_PA_7_13": 0.1277,
+            "DK_PA_14_20": 0.23462,
+            "DK_PA_21_27": 0.23851,
+            "DK_PA_28_34": 0.17545,
+            "DK_PA_35_plus": 0.20558
+          },
+          "pa_8_tier_expected_pts": -0.3372,
+          "ya_9_tier_expected_pts": -0.7739,
+          "dk_pa_tier_expected_pts": -0.1252,
+          "defensive_event_expected_pts": 5.257,
+          "parikh_table_b1_dst_projection": 4.1459,
+          "dk_dst_tier_projection": 5.1318,
+          "naive_plug_in_step_bias": 0.111
+        },
+        {
+          "team": "PIT D/ST",
+          "team_code": "PIT",
+          "opponent_team": "DEN",
+          "game_id": "2026_12_DEN_PIT",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 20.1,
+          "opp_pts_scored_pg_prior": 23.6,
+          "def_yds_allowed_pg_prior": 315.2,
+          "opp_yds_gained_pg_prior": 286.6,
+          "def_sack_rate_prior": 0.07772,
+          "opp_sack_rate_allowed_prior": 0.03458,
+          "matchup_sack_rate": 0.04152,
+          "expected_sacks": 1.522,
+          "def_turnover_forced_rate_prior": 0.0201,
+          "opp_turnover_rate_prior": 0.01197,
+          "matchup_turnover_rate": 0.01213,
+          "expected_interceptions": 0.496,
+          "expected_fumble_recoveries": 0.22,
+          "expected_points_allowed_input": 19.66,
+          "expected_yards_allowed_input": 271.75,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.00022,
+            "PA_1_6": 0.04513,
+            "PA_7_13": 0.23623,
+            "PA_14_17": 0.18167,
+            "PA_18_27": 0.34929,
+            "PA_28_34": 0.11402,
+            "PA_35_45": 0.05997,
+            "PA_46_plus": 0.01348
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.00042,
+            "YA_100_199": 0.13962,
+            "YA_200_299": 0.546,
+            "YA_300_349": 0.18629,
+            "YA_350_399": 0.08602,
+            "YA_400_449": 0.03035,
+            "YA_450_499": 0.00867,
+            "YA_500_549": 0.00209,
+            "YA_550_plus": 0.00054
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.00022,
+            "DK_PA_1_6": 0.04513,
+            "DK_PA_7_13": 0.23623,
+            "DK_PA_14_20": 0.30953,
+            "DK_PA_21_27": 0.22143,
+            "DK_PA_28_34": 0.11402,
+            "DK_PA_35_plus": 0.07345
+          },
+          "pa_8_tier_expected_pts": 0.7107,
+          "ya_9_tier_expected_pts": 1.2762,
+          "dk_pa_tier_expected_pts": 1.1648,
+          "defensive_event_expected_pts": 3.8957,
+          "parikh_table_b1_dst_projection": 5.8825,
+          "dk_dst_tier_projection": 5.0604,
+          "naive_plug_in_step_bias": 0.0131
+        },
+        {
+          "team": "SEA D/ST",
+          "team_code": "SEA",
+          "opponent_team": "SF",
+          "game_id": "2026_12_SEA_SF",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 17.5,
+          "opp_pts_scored_pg_prior": 31.6,
+          "def_yds_allowed_pg_prior": 236.9,
+          "opp_yds_gained_pg_prior": 395.6,
+          "def_sack_rate_prior": 0.07542,
+          "opp_sack_rate_allowed_prior": 0.04294,
+          "matchup_sack_rate": 0.05004,
+          "expected_sacks": 1.711,
+          "def_turnover_forced_rate_prior": 0.0188,
+          "opp_turnover_rate_prior": 0.01552,
+          "matchup_turnover_rate": 0.01503,
+          "expected_interceptions": 0.608,
+          "expected_fumble_recoveries": 0.268,
+          "expected_points_allowed_input": 24.76,
+          "expected_yards_allowed_input": 281.93,
+          "pa_8_tier_probabilities": {
+            "PA_0": 8e-05,
+            "PA_1_6": 0.02023,
+            "PA_7_13": 0.13844,
+            "PA_14_17": 0.13431,
+            "PA_18_27": 0.35118,
+            "PA_28_34": 0.17006,
+            "PA_35_45": 0.13099,
+            "PA_46_plus": 0.05471
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.00017,
+            "YA_100_199": 0.10298,
+            "YA_200_299": 0.53007,
+            "YA_300_349": 0.21035,
+            "YA_350_399": 0.1036,
+            "YA_400_449": 0.03817,
+            "YA_450_499": 0.0112,
+            "YA_500_549": 0.00274,
+            "YA_550_plus": 0.00071
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 8e-05,
+            "DK_PA_1_6": 0.02023,
+            "DK_PA_7_13": 0.13844,
+            "DK_PA_14_20": 0.24531,
+            "DK_PA_21_27": 0.24018,
+            "DK_PA_28_34": 0.17006,
+            "DK_PA_35_plus": 0.1857
+          },
+          "pa_8_tier_expected_pts": -0.2056,
+          "ya_9_tier_expected_pts": 1.0744,
+          "dk_pa_tier_expected_pts": 0.0287,
+          "defensive_event_expected_pts": 4.1542,
+          "parikh_table_b1_dst_projection": 5.023,
+          "dk_dst_tier_projection": 4.1829,
+          "naive_plug_in_step_bias": 1.1311
+        },
+        {
+          "team": "BUF D/ST",
+          "team_code": "BUF",
+          "opponent_team": "KC",
+          "game_id": "2026_12_KC_BUF",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 20.8,
+          "opp_pts_scored_pg_prior": 27.1,
+          "def_yds_allowed_pg_prior": 320.9,
+          "opp_yds_gained_pg_prior": 398.0,
+          "def_sack_rate_prior": 0.05569,
+          "opp_sack_rate_allowed_prior": 0.03533,
+          "matchup_sack_rate": 0.03039,
+          "expected_sacks": 1.187,
+          "def_turnover_forced_rate_prior": 0.02552,
+          "opp_turnover_rate_prior": 0.00972,
+          "matchup_turnover_rate": 0.01223,
+          "expected_interceptions": 0.426,
+          "expected_fumble_recoveries": 0.335,
+          "expected_points_allowed_input": 23.52,
+          "expected_yards_allowed_input": 384.21,
+          "pa_8_tier_probabilities": {
+            "PA_0": 0.0001,
+            "PA_1_6": 0.02436,
+            "PA_7_13": 0.15765,
+            "PA_14_17": 0.14584,
+            "PA_18_27": 0.3574,
+            "PA_28_34": 0.15964,
+            "PA_35_45": 0.11353,
+            "PA_46_plus": 0.04148
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00055,
+            "YA_200_299": 0.09932,
+            "YA_300_349": 0.22314,
+            "YA_350_399": 0.29031,
+            "YA_400_449": 0.22202,
+            "YA_450_499": 0.11144,
+            "YA_500_549": 0.03977,
+            "YA_550_plus": 0.01345
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 0.0001,
+            "DK_PA_1_6": 0.02436,
+            "DK_PA_7_13": 0.15765,
+            "DK_PA_14_20": 0.26244,
+            "DK_PA_21_27": 0.2408,
+            "DK_PA_28_34": 0.15964,
+            "DK_PA_35_plus": 0.15501
+          },
+          "pa_8_tier_expected_pts": 0.0091,
+          "ya_9_tier_expected_pts": -1.6461,
+          "dk_pa_tier_expected_pts": 0.2849,
+          "defensive_event_expected_pts": 3.3852,
+          "parikh_table_b1_dst_projection": 1.7482,
+          "dk_dst_tier_projection": 3.6701,
+          "naive_plug_in_step_bias": 0.637
+        },
+        {
+          "team": "ARI D/ST",
+          "team_code": "ARI",
+          "opponent_team": "WAS",
+          "game_id": "2026_12_WAS_ARI",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 29.364,
+          "opp_pts_scored_pg_prior": 21.8,
+          "def_yds_allowed_pg_prior": 356.27,
+          "opp_yds_gained_pg_prior": 338.1,
+          "def_sack_rate_prior": 0.06111,
+          "opp_sack_rate_allowed_prior": 0.06107,
+          "matchup_sack_rate": 0.05766,
+          "expected_sacks": 2.076,
+          "def_turnover_forced_rate_prior": 0.01183,
+          "opp_turnover_rate_prior": 0.01133,
+          "matchup_turnover_rate": 0.00791,
+          "expected_interceptions": 0.18,
+          "expected_fumble_recoveries": 0.307,
+          "expected_points_allowed_input": 26.83,
+          "expected_yards_allowed_input": 362.36,
+          "pa_8_tier_probabilities": {
+            "PA_0": 6e-05,
+            "PA_1_6": 0.01502,
+            "PA_7_13": 0.11165,
+            "PA_14_17": 0.11619,
+            "PA_18_27": 0.33476,
+            "PA_28_34": 0.1826,
+            "PA_35_45": 0.15844,
+            "PA_46_plus": 0.08128
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00243,
+            "YA_200_299": 0.17843,
+            "YA_300_349": 0.27096,
+            "YA_350_399": 0.27311,
+            "YA_400_449": 0.17105,
+            "YA_450_499": 0.07355,
+            "YA_500_549": 0.02334,
+            "YA_550_plus": 0.00714
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 6e-05,
+            "DK_PA_1_6": 0.01502,
+            "DK_PA_7_13": 0.11165,
+            "DK_PA_14_20": 0.21703,
+            "DK_PA_21_27": 0.23392,
+            "DK_PA_28_34": 0.1826,
+            "DK_PA_35_plus": 0.23972
+          },
+          "pa_8_tier_expected_pts": -0.5528,
+          "ya_9_tier_expected_pts": -0.9799,
+          "dk_pa_tier_expected_pts": -0.3721,
+          "defensive_event_expected_pts": 3.6913,
+          "parikh_table_b1_dst_projection": 2.1586,
+          "dk_dst_tier_projection": 3.3191,
+          "naive_plug_in_step_bias": 0.5327
+        },
+        {
+          "team": "NO D/ST",
+          "team_code": "NO",
+          "opponent_team": "CIN",
+          "game_id": "2026_12_NO_CIN",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 25.7,
+          "opp_pts_scored_pg_prior": 29.8,
+          "def_yds_allowed_pg_prior": 357.3,
+          "opp_yds_gained_pg_prior": 377.1,
+          "def_sack_rate_prior": 0.07671,
+          "opp_sack_rate_allowed_prior": 0.04645,
+          "matchup_sack_rate": 0.05506,
+          "expected_sacks": 2.131,
+          "def_turnover_forced_rate_prior": 0.01431,
+          "opp_turnover_rate_prior": 0.01493,
+          "matchup_turnover_rate": 0.01066,
+          "expected_interceptions": 0.403,
+          "expected_fumble_recoveries": 0.254,
+          "expected_points_allowed_input": 33.97,
+          "expected_yards_allowed_input": 405.32,
+          "pa_8_tier_probabilities": {
+            "PA_0": 2e-05,
+            "PA_1_6": 0.00595,
+            "PA_7_13": 0.05491,
+            "PA_14_17": 0.06834,
+            "PA_18_27": 0.25454,
+            "PA_28_34": 0.18805,
+            "PA_35_45": 0.22308,
+            "PA_46_plus": 0.20511
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.0001,
+            "YA_200_299": 0.0493,
+            "YA_300_349": 0.16326,
+            "YA_350_399": 0.27832,
+            "YA_400_449": 0.26385,
+            "YA_450_499": 0.15691,
+            "YA_500_549": 0.06391,
+            "YA_550_plus": 0.02434
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 2e-05,
+            "DK_PA_1_6": 0.00595,
+            "DK_PA_7_13": 0.05491,
+            "DK_PA_14_20": 0.13559,
+            "DK_PA_21_27": 0.18729,
+            "DK_PA_28_34": 0.18805,
+            "DK_PA_35_plus": 0.42819
+          },
+          "pa_8_tier_expected_pts": -1.6258,
+          "ya_9_tier_expected_pts": -2.3094,
+          "dk_pa_tier_expected_pts": -1.5037,
+          "defensive_event_expected_pts": 4.3768,
+          "parikh_table_b1_dst_projection": 0.4416,
+          "dk_dst_tier_projection": 2.8731,
+          "naive_plug_in_step_bias": -0.0647
+        },
+        {
+          "team": "TEN D/ST",
+          "team_code": "TEN",
+          "opponent_team": "JAX",
+          "game_id": "2026_12_TEN_JAX",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 29.0,
+          "opp_pts_scored_pg_prior": 28.7,
+          "def_yds_allowed_pg_prior": 400.7,
+          "opp_yds_gained_pg_prior": 359.2,
+          "def_sack_rate_prior": 0.05541,
+          "opp_sack_rate_allowed_prior": 0.05045,
+          "matchup_sack_rate": 0.04318,
+          "expected_sacks": 1.546,
+          "def_turnover_forced_rate_prior": 0.01826,
+          "opp_turnover_rate_prior": 0.01495,
+          "matchup_turnover_rate": 0.01654,
+          "expected_interceptions": 0.915,
+          "expected_fumble_recoveries": 0.126,
+          "expected_points_allowed_input": 36.5,
+          "expected_yards_allowed_input": 432.98,
+          "pa_8_tier_probabilities": {
+            "PA_0": 1e-05,
+            "PA_1_6": 0.00444,
+            "PA_7_13": 0.04335,
+            "PA_14_17": 0.05656,
+            "PA_18_27": 0.226,
+            "PA_28_34": 0.18089,
+            "PA_35_45": 0.23358,
+            "PA_46_plus": 0.25517
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 1e-05,
+            "YA_200_299": 0.01585,
+            "YA_300_349": 0.08886,
+            "YA_350_399": 0.22337,
+            "YA_400_449": 0.28955,
+            "YA_450_499": 0.22142,
+            "YA_500_549": 0.1102,
+            "YA_550_plus": 0.05074
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 1e-05,
+            "DK_PA_1_6": 0.00444,
+            "DK_PA_7_13": 0.04335,
+            "DK_PA_14_20": 0.11412,
+            "DK_PA_21_27": 0.16844,
+            "DK_PA_28_34": 0.18089,
+            "DK_PA_35_plus": 0.48874
+          },
+          "pa_8_tier_expected_pts": -1.953,
+          "ya_9_tier_expected_pts": -3.1837,
+          "dk_pa_tier_expected_pts": -1.8171,
+          "defensive_event_expected_pts": 4.6117,
+          "parikh_table_b1_dst_projection": -0.5251,
+          "dk_dst_tier_projection": 2.7945,
+          "naive_plug_in_step_bias": -0.8632
+        },
+        {
+          "team": "BAL D/ST",
+          "team_code": "BAL",
+          "opponent_team": "HOU",
+          "game_id": "2026_12_BAL_HOU",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 26.727,
+          "opp_pts_scored_pg_prior": 25.9,
+          "def_yds_allowed_pg_prior": 331.45,
+          "opp_yds_gained_pg_prior": 350.3,
+          "def_sack_rate_prior": 0.05656,
+          "opp_sack_rate_allowed_prior": 0.04712,
+          "matchup_sack_rate": 0.04117,
+          "expected_sacks": 1.514,
+          "def_turnover_forced_rate_prior": 0.01484,
+          "opp_turnover_rate_prior": 0.00974,
+          "matchup_turnover_rate": 0.00731,
+          "expected_interceptions": 0.257,
+          "expected_fumble_recoveries": 0.193,
+          "expected_points_allowed_input": 30.78,
+          "expected_yards_allowed_input": 349.28,
+          "pa_8_tier_probabilities": {
+            "PA_0": 3e-05,
+            "PA_1_6": 0.00883,
+            "PA_7_13": 0.07481,
+            "PA_14_17": 0.08681,
+            "PA_18_27": 0.29196,
+            "PA_28_34": 0.19157,
+            "PA_35_45": 0.20078,
+            "PA_46_plus": 0.14522
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00534,
+            "YA_200_299": 0.23782,
+            "YA_300_349": 0.28693,
+            "YA_350_399": 0.25125,
+            "YA_400_449": 0.14119,
+            "YA_450_499": 0.05591,
+            "YA_500_549": 0.01669,
+            "YA_550_plus": 0.00487
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 3e-05,
+            "DK_PA_1_6": 0.00883,
+            "DK_PA_7_13": 0.07481,
+            "DK_PA_14_20": 0.16812,
+            "DK_PA_21_27": 0.21065,
+            "DK_PA_28_34": 0.19157,
+            "DK_PA_35_plus": 0.34599
+          },
+          "pa_8_tier_expected_pts": -1.1733,
+          "ya_9_tier_expected_pts": -0.5969,
+          "dk_pa_tier_expected_pts": -1.0461,
+          "defensive_event_expected_pts": 3.048,
+          "parikh_table_b1_dst_projection": 1.2778,
+          "dk_dst_tier_projection": 2.0019,
+          "naive_plug_in_step_bias": 0.7702
+        },
+        {
+          "team": "PHI D/ST",
+          "team_code": "PHI",
+          "opponent_team": "DAL",
+          "game_id": "2026_12_PHI_DAL",
+          "pbp_weeks_used_strictly_prior": "1..11",
+          "def_pts_allowed_pg_prior": 23.7,
+          "opp_pts_scored_pg_prior": 30.636,
+          "def_yds_allowed_pg_prior": 344.6,
+          "opp_yds_gained_pg_prior": 379.36,
+          "def_sack_rate_prior": 0.05412,
+          "opp_sack_rate_allowed_prior": 0.0324,
+          "matchup_sack_rate": 0.02709,
+          "expected_sacks": 1.096,
+          "def_turnover_forced_rate_prior": 0.00607,
+          "opp_turnover_rate_prior": 0.01379,
+          "matchup_turnover_rate": 0.00519,
+          "expected_interceptions": 0.21,
+          "expected_fumble_recoveries": 0.132,
+          "expected_points_allowed_input": 32.25,
+          "expected_yards_allowed_input": 393.26,
+          "pa_8_tier_probabilities": {
+            "PA_0": 2e-05,
+            "PA_1_6": 0.00734,
+            "PA_7_13": 0.06479,
+            "PA_14_17": 0.07777,
+            "PA_18_27": 0.27472,
+            "PA_28_34": 0.19089,
+            "PA_35_45": 0.21235,
+            "PA_46_plus": 0.17211
+          },
+          "ya_9_tier_probabilities": {
+            "YA_under_100": 0.0,
+            "YA_100_199": 0.00028,
+            "YA_200_299": 0.07479,
+            "YA_300_349": 0.1982,
+            "YA_350_399": 0.28876,
+            "YA_400_449": 0.24151,
+            "YA_450_499": 0.13005,
+            "YA_500_549": 0.04901,
+            "YA_550_plus": 0.0174
+          },
+          "dk_pa_7_tier_probabilities": {
+            "DK_PA_0": 2e-05,
+            "DK_PA_1_6": 0.00734,
+            "DK_PA_7_13": 0.06479,
+            "DK_PA_14_20": 0.15238,
+            "DK_PA_21_27": 0.20011,
+            "DK_PA_28_34": 0.19089,
+            "DK_PA_35_plus": 0.38446
+          },
+          "pa_8_tier_expected_pts": -1.3869,
+          "ya_9_tier_expected_pts": -1.929,
+          "dk_pa_tier_expected_pts": -1.2656,
+          "defensive_event_expected_pts": 2.4005,
+          "parikh_table_b1_dst_projection": -0.9154,
+          "dk_dst_tier_projection": 1.1349,
+          "naive_plug_in_step_bias": 1.3159
+        }
+      ]
+    },
+    "Delivery23_4_bergman_expected_max_and_newell_mmip_vs_efpip": {
+      "status": "WIRED",
+      "bergman_50nn_psd_covariance_audit": {
+        "k_nearest_neighbors": 50,
+        "min_nn_used": 0,
+        "min_corr_eigenvalue_before_psd": 0.045801,
+        "min_cov_eigenvalue_after_psd": 2.50993,
+        "psd_verified": true,
+        "learned_config_correlations": {
+          "same_team_QB_WR": 0.5175,
+          "same_team_QB_TE": 0.354,
+          "same_team_QB_RB": 0.1978,
+          "same_team_WR_WR": 0.4204,
+          "opp_team_QB_QB": 0.2182,
+          "opp_team_QB_WR": 0.12,
+          "opp_team_OFF_DST": -0.32
+        }
+      },
+      "bergman_two_entry_showdown": {
+        "game_id": "2026_12_GB_LA",
+        "valid_showdown_lineups_enumerated": 5532,
+        "bergman_pair": {
+          "entry_1": {
+            "captain": "Puka Nacua",
+            "utilities": [
+              "Jordan Love",
+              "Christian Watson",
+              "Matthew Stafford",
+              "Davante Adams",
+              "Kyren Williams"
+            ],
+            "salary": 38600,
+            "mu": 120.86,
+            "sd": 36.038
+          },
+          "entry_2": {
+            "captain": "Matthew Golden",
+            "utilities": [
+              "Puka Nacua",
+              "Jordan Love",
+              "Christian Watson",
+              "Matthew Stafford",
+              "Josh Jacobs"
+            ],
+            "salary": 37600,
+            "mu": 118.039,
+            "sd": 35.512
+          },
+          "expected_max_score": 128.69246,
+          "delta_mu": 2.8215,
+          "theta_spread": 22.99515,
+          "lineup_correlation_12": 0.79352
+        },
+        "efpip_top2_pair": {
+          "entry_1": {
+            "captain": "Puka Nacua",
+            "utilities": [
+              "Jordan Love",
+              "Christian Watson",
+              "Matthew Stafford",
+              "Matthew Golden",
+              "Davante Adams"
+            ],
+            "salary": 38400,
+            "mu": 122.377,
+            "sd": 37.891
+          },
+          "entry_2": {
+            "captain": "Puka Nacua",
+            "utilities": [
+              "Jordan Love",
+              "Christian Watson",
+              "Matthew Stafford",
+              "Matthew Golden",
+              "Kyren Williams"
+            ],
+            "salary": 38600,
+            "mu": 121.45,
+            "sd": 35.56
+          },
+          "expected_max_score": 126.96621,
+          "delta_mu": 0.926,
+          "theta_spread": 12.63135,
+          "lineup_correlation_12": 0.94281
+        },
+        "expected_max_gain_over_efpip_top2": 1.72625,
+        "bergman_beats_efpip_top2": true,
+        "makespan_uncorrelated_check": {
+          "bergman_pair_diag_expected_max": 128.46112,
+          "efpip_top2_diag_expected_max": 127.22829,
+          "correlation_penalty_on_overlapping_efpip": 0.26208
+        }
+      },
+      "efpip_max_points_lineup": {
+        "objective_name": "EFPIP_Max_Expected_Points_Double_Up",
+        "candidate_index": 0,
+        "players": [
+          "Brock Purdy",
+          "Bijan Robinson",
+          "Jonathan Taylor",
+          "Ja'Marr Chase",
+          "Trey McBride",
+          "MIN D/ST",
+          "Tee Higgins",
+          "Christian Watson",
+          "Max Hurleman"
+        ],
+        "total_salary": 50000,
+        "mean_fpts": 157.2352,
+        "exact_sd": 26.9764,
+        "sd_pwl_61": 26.9759,
+        "sd_pwl_approx_error": 0.000436,
+        "tail_1_in_100k_score_z4_26489": 272.2845,
+        "double_up_cash_prob": 0.53324,
+        "expected_tiered_gpp_payout": 4.0733
+      },
+      "mmip_max_payout_lineup": {
+        "objective_name": "MMIP_Fine_Tail_Max_Expected_Tiered_GPP_Payout",
+        "candidate_index": 76,
+        "players": [
+          "Brock Purdy",
+          "Jahmyr Gibbs",
+          "Christian McCaffrey",
+          "Puka Nacua",
+          "Jaxon Smith-Njigba",
+          "MIN D/ST",
+          "Mike Evans",
+          "Deebo Samuel Sr.",
+          "AJ Barner"
+        ],
+        "total_salary": 49900,
+        "mean_fpts": 152.4305,
+        "exact_sd": 32.7539,
+        "sd_pwl_61": 32.7511,
+        "sd_pwl_approx_error": 0.002854,
+        "tail_1_in_100k_score_z4_26489": 292.1103,
+        "double_up_cash_prob": 0.46891,
+        "expected_tiered_gpp_payout": 19.6869
+      },
+      "tail_discretization_spec": {
+        "max_z_cutoff": 4.26489,
+        "tail_event_probability": 1e-05,
+        "fine_tail_probability_step": 1e-05,
+        "pwl_sd_partitions": 61,
+        "pwl_sd_range": [
+          0,
+          60
+        ],
+        "max_sd_pwl_approx_error": 0.004505,
+        "sd_approx_error_le_0_02_verified": true,
+        "double_up_cash_line": 154.9852
+      },
+      "newell_structural_tradeoff_verified": true
+    }
+  },
+  "digest_sha256": "054f6dc826be56431fe6ec339d25b3d9ee11e4771e731e33128a0cbee30794f3"
+}

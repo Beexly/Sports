@@ -1,8 +1,8 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-29T06:38:32.735158+00:00",
-  "status": "PASS_HOLD",
-  "unlocked": false,
+  "generated_at_utc": "2026-11-29T19:25:22.312560+00:00",
+  "status": "ACTIVE",
+  "unlocked": true,
   "max_plays_per_week": 5,
   "walkforward_summary": {
     "oos_weeks": "4-11",
@@ -14,5 +14,34 @@
     "outdoor_ece": 0.0293,
     "verified_positive": true
   },
-  "plays": []
+  "plays": [
+    {
+      "id": "w12_sun_2026_12_lv_cle_prop",
+      "gameId": "2026_12_LV_CLE",
+      "market": "PLAYER_PROP",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-30T01:20:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T19:25:22Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_sea_sf_prop",
+      "gameId": "2026_12_SEA_SF",
+      "market": "PLAYER_PROP",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T21:25:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-29T19:25:22Z"
+      }
+    }
+  ]
 }

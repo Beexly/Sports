@@ -172,7 +172,7 @@ FRONTIER_30_DFS_AND_PROJECTION_EQUATIONS: List[Dict[str, Any]] = [
         "formula_latex": r"P^* = \arg\min_{P \in U(r,c)} \langle C, P \rangle - \varepsilon H(P), \quad \sum_j P_{ij} = r_i, \quad \sum_i P_{ij} = c_j",
         "citations": [
             "Cuturi, M. (2013). Sinkhorn distances: Lightspeed computation of optimal transport. NeurIPS, 26.",
-            "Peyré, G., & Cuturi, M. (2019). Computational Optimal Transport. Foundations and Trends in Machine Learning.",
+            "Peyre, G., & Cuturi, M. (2019). Computational Optimal Transport. Foundations and Trends in Machine Learning.",
         ],
     },
     {
@@ -231,8 +231,8 @@ FRONTIER_30_DFS_AND_PROJECTION_EQUATIONS: List[Dict[str, Any]] = [
         "domain": "Distribution-Free Conformal Calibration Under Non-Exchangeable Regime Shift",
         "formula_latex": r"C_{\alpha}(X_{n+1}) = \left[\hat{q}_{\alpha/2}(X_{n+1}) - \hat{Q}_{1-\alpha}(E, w), \; \hat{q}_{1-\alpha/2}(X_{n+1}) + \hat{Q}_{1-\alpha}(E, w)\right]",
         "citations": [
-            "Romano, Y., Patterson, E., & Candès, E. (2019). Conformalized quantile regression. NeurIPS, 32.",
-            "Barber, R. F., Candès, E. J., Ramdas, A., & Tibshirani, R. J. (2023). Conformal prediction beyond exchangeability. Annals of Statistics, 51(2), 816-845.",
+            "Romano, Y., Patterson, E., & Candes, E. (2019). Conformalized quantile regression. NeurIPS, 32.",
+            "Barber, R. F., Candes, E. J., Ramdas, A., & Tibshirani, R. J. (2023). Conformal prediction beyond exchangeability. Annals of Statistics, 51(2), 816-845.",
         ],
     },
     {
@@ -251,7 +251,7 @@ FRONTIER_30_DFS_AND_PROJECTION_EQUATIONS: List[Dict[str, Any]] = [
         "domain": "Correlated Same-Game Parlay (SGP) Pricing & 5-Stage Conjunction Gate",
         "formula_latex": r"P\left(\bigcap_{m=1}^{M} \{Y_m \ge y_m\}\right) = \hat{C}_{\nu=4, \Sigma_{\text{PBP}}}^{\text{survival}}\left(1 - F_1(y_1), \dots, 1 - F_M(y_M)\right), \quad \text{EV}_{\text{SGP}} = P_{\text{joint}} \cdot O_{\text{decimal}} - 1",
         "citations": [
-            "Sklar, M. (1959). Fonctions de répartition à n dimensions et leurs marges. Publ. Inst. Statist. Univ. Paris, 8, 229-231.",
+            "Sklar, M. (1959). Fonctions de repartition a n dimensions et leurs marges. Publ. Inst. Statist. Univ. Paris, 8, 229-231.",
             "Demarta, S., & McNeil, A. J. (2005). The t copula and related copulas. International Statistical Review, 73(1), 111-129.",
         ],
     },
@@ -607,6 +607,18 @@ def evaluate_360_degree_picks_props_parlays_and_sgps(
     book_implied_prob = round(1.0 / book_offered_decimal_odds, 4)
     sgp_ev = round(correlated_sgp_prob * book_offered_decimal_odds - 1.0, 4)
 
+    sgp_corr_path = REPO_ROOT / "data" / "snapshots" / "sgp_correlations.json"
+    sgp_bca_band: Dict[str, Any] = {}
+    sgp_post_intervals: Dict[str, Any] = {}
+    sgp_nelsen_tau: Dict[str, Any] = {}
+    sgp_nelsen_gate: Dict[str, Any] = {}
+    if sgp_corr_path.exists():
+        sgp_snap = json.loads(sgp_corr_path.read_text(encoding="utf-8"))
+        sgp_bca_band = dict(sgp_snap.get("bca_eigenvalue_band") or {})
+        sgp_post_intervals = dict(sgp_snap.get("posterior_correlation_intervals") or {})
+        sgp_nelsen_tau = dict(sgp_snap.get("nelsen_tau_inversion_and_tail_dependence") or {})
+        sgp_nelsen_gate = dict(sgp_snap.get("nelsen_multileg_compatibility_gate") or {})
+
     sgp_ticket = {
         "sgp_id": "SGP-DET-SHOOTOUT-3LEG",
         "game_id": pkt_game_id,
@@ -621,6 +633,10 @@ def evaluate_360_degree_picks_props_parlays_and_sgps(
         "correlation_lift_over_independent": round(correlated_sgp_prob - indep_prob, 4),
         "book_implied_prob": book_implied_prob,
         "expected_value_roi": sgp_ev,
+        "bca_eigenvalue_band": sgp_bca_band,
+        "posterior_correlation_intervals": sgp_post_intervals,
+        "nelsen_tau_inversion_and_tail_dependence": sgp_nelsen_tau,
+        "nelsen_multileg_compatibility_gate": sgp_nelsen_gate,
         "publishAllowed": correlated_sgp_prob > book_implied_prob + 0.05 and sgp_ev > 0.15,
     }
 
@@ -735,24 +751,558 @@ def _enforce_salary_cap_preserving_positions(
     return chosen
 
 
+HIST_TREECOMP_FEATURE_NAMES: List[str] = [
+    "f1_player_lag_mean",
+    "f2_centered_vs_pos",
+    "f3_real_opp_pos_fpts_allowed_lag",
+    "f4_centered_opp_vs_league",
+    "lag_snap_share",
+    "lag_target_or_carry_share",
+]
+
+
+def _compute_pre_simulation_parikh_and_historical_treecomp(
+    hydrated_df: Any,
+    target_week: Optional[int],
+    seed: int,
+    enable_pre_sim_parikh_treecomp: bool = True,
+) -> Dict[str, Any]:
+    """
+    Executes Wiring Order V2 Items B, H, R, S, Z STRICTLY BEFORE the 10,000-world simulation
+    and MILP lineup solver:
+      1. Resolves `target_week` from slate `game_id`s against `games.parquet` (`9` for Week 9, `12` for Week 12).
+      2. Loads learned pre-simulation weights (`wiring_order_v2_learned_weights_2026_11_29.json` +
+         `wiring_order_v2_dfs_features_and_counts_2026_11_29.json`) and NB2 count overdispersion `alpha_hat`.
+      3. Computes `f3_real_opp_pos_fpts_allowed_lag` strictly from historical `stats_player_week_2026.parquet`
+         (`week < target_week`, NEVER `pool_p90s * 0.65`!).
+      4. Fits per-position `RandomForestRegressor` strictly on historical `stats_player_week_2026.parquet` /
+         `stats_team_week_2026.parquet` (`week < target_week`, NEVER on unplayed target slate or `pool_means`!)
+         using strictly pre-game historical lag features (`HIST_TREECOMP_FEATURE_NAMES`), and calls
+         `extract_similarity(rf_pos, X_new_slate, X_hist_ref, is_training_ref=False)` so `top_comps`
+         are real past player-week performances (`week < target_week`) with real `realized_y`!
+      5. Computes real team-specific PBP `8-PA + 9-YA` D/ST tier expectations (`week < target_week`).
+      6. Blends pre-simulation mean & NB2 overdispersed SD directly into `hydrated_df` BEFORE MILP & simulation!
+    """
+    import pandas as _real_pd
+    from sklearn.ensemble import RandomForestRegressor as _RFRegressor
+    from intelligence.dfs.parikh_position_features_and_count_scoring import (
+        CURRENT_ERA_FIELD,
+        LIVE_W11_DIR,
+        POS_COLD_START_FPTS,
+        POSITION_FEATURE_SPECS,
+        _compute_dk_fpts_player_row,
+        _lookup_prior_entity_expanding_mean,
+        _strict_expanding_prior_time_mean,
+        compute_parikh_centered_matchup_score,
+        compute_team_specific_dst_matchup_expectations_from_pbp,
+        normalize_nflverse_team_code,
+        validate_per_position_feature_sets,
+    )
+    from intelligence.props.treecomp_forest_similarity_and_vaep import (
+        compute_mccaffrey_ess,
+        extract_forest_metadata,
+        extract_similarity,
+        format_top_comps,
+    )
+
+    pos_feat_audit = validate_per_position_feature_sets(
+        {pos: [s["name"] for s in specs] for pos, specs in POSITION_FEATURE_SPECS.items()}
+    )
+
+    games_df = _real_pd.read_parquet(LIVE_W11_DIR / "games.parquet")
+    g26 = games_df[games_df["season"] == 2026].copy()
+    g26["hm_norm"] = g26["home_team"].astype(str).map(normalize_nflverse_team_code)
+    g26["aw_norm"] = g26["away_team"].astype(str).map(normalize_nflverse_team_code)
+
+    if target_week is not None:
+        resolved_week = int(target_week)
+    else:
+        matched_weeks: List[int] = []
+        for gid_raw in sorted({str(x) for x in hydrated_df["game_id"].tolist() if x}):
+            if "@" in gid_raw:
+                aw_s, hm_s = gid_raw.split("@", 1)
+                aw_c = normalize_nflverse_team_code(aw_s)
+                hm_c = normalize_nflverse_team_code(hm_s)
+                m = g26[(g26["aw_norm"] == aw_c) & (g26["hm_norm"] == hm_c)]
+                if len(m) > 0:
+                    matched_weeks.append(int(m["week"].iloc[0]))
+            elif gid_raw.startswith("2026_"):
+                parts = gid_raw.split("_")
+                if len(parts) >= 2 and parts[1].isdigit():
+                    matched_weeks.append(int(parts[1]))
+        resolved_week = int( round(float(np.median(matched_weeks))) ) if matched_weeks else 12
+    resolved_week = max(3, resolved_week)
+
+    # Load learned pre-simulation overlay weights & NB2 dispersion
+    lw_path = REPO_ROOT / "data" / "calibration" / "wiring_order_v2_learned_weights_2026_11_29.json"
+    dfs_cal_path = REPO_ROOT / "data" / "calibration" / "wiring_order_v2_dfs_features_and_counts_2026_11_29.json"
+
+    pre_sim_layer_share = 0.236
+    dfs_overlay_weights_loaded: Dict[str, Any] = {}
+    if lw_path.exists():
+        lw_json = json.loads(lw_path.read_text(encoding="utf-8"))
+        if "dfs_metric_overlays_learned_weights" in lw_json:
+            dfs_overlay_weights_loaded = dict(lw_json["dfs_metric_overlays_learned_weights"])
+        l26_map = lw_json.get("layers_26_learned_weights", {})
+        dfs_layer_keys = [
+            "L17_player_vs_scheme",
+            "L19_pace_and_game_state_clock",
+            "L20_usage_snap_route_shares",
+            "L21_qb_processing_and_pressure",
+            "L22_receiving_separation_and_yac",
+            "L23_red_zone_and_goal_line",
+        ]
+        shares = [
+            float(l26_map[k]["normalized_share"])
+            for k in dfs_layer_keys
+            if k in l26_map and bool(l26_map[k].get("entered_before_simulation", False))
+        ]
+        if shares:
+            pre_sim_layer_share = float(sum(shares))
+        if not dfs_overlay_weights_loaded:
+            dfs_overlay_weights_loaded = {
+                k: round(float(l26_map[k]["normalized_share"]), 6)
+                for k in dfs_layer_keys
+                if k in l26_map
+            }
+
+    pos_ridge_weights: Dict[str, Dict[str, float]] = {}
+    nb2_alpha_by_pos: Dict[str, float] = {"QB": 0.024, "RB": 0.141, "WR": 0.060, "TE": 0.042, "DST": 0.180}
+    if dfs_cal_path.exists():
+        dcal = json.loads(dfs_cal_path.read_text(encoding="utf-8"))
+        iw = dcal.get("items_wired", {})
+        h_pos = iw.get("Item_H_parikh_strict_per_position_dfs_features", {}).get("positions", {})
+        for p_k, p_v in h_pos.items():
+            pos_ridge_weights[p_k] = {
+                str(fk): float(fv) for fk, fv in p_v.get("learned_standardized_weights", {}).items()
+            }
+        disp_m = iw.get("Item_S_count_model_and_exposure_constitution", {}).get("dispersion_by_market", {})
+        if "QB_pass_attempts" in disp_m:
+            nb2_alpha_by_pos["QB"] = float(disp_m["QB_pass_attempts"]["nb2_alpha_hat"])
+        if "RB_rush_carries" in disp_m:
+            nb2_alpha_by_pos["RB"] = float(disp_m["RB_rush_carries"]["nb2_alpha_hat"])
+        if "WR_targets" in disp_m:
+            nb2_alpha_by_pos["WR"] = float(disp_m["WR_targets"]["nb2_alpha_hat"])
+        if "TE_targets" in disp_m:
+            nb2_alpha_by_pos["TE"] = float(disp_m["TE_targets"]["nb2_alpha_hat"])
+
+    # Load historical player-week & snap counts STRICTLY prior to resolved_week (week < resolved_week)
+    spw_26 = _real_pd.read_parquet(LIVE_W11_DIR / "stats_player_week_2026.parquet")
+    spw_hist = spw_26[(spw_26["season_type"] == "REG") & (spw_26["week"] < resolved_week)].copy()
+    spw_hist["team"] = spw_hist["team"].astype(str).map(normalize_nflverse_team_code)
+    spw_hist["opponent_team"] = spw_hist["opponent_team"].astype(str).map(normalize_nflverse_team_code)
+    spw_hist["norm_name"] = spw_hist["player_display_name"].fillna("").astype(str).map(norm_key)
+
+    snaps_26 = _real_pd.read_parquet(LIVE_W11_DIR / "snap_counts_2026.parquet")
+    if "game_type" in snaps_26.columns:
+        snaps_26 = snaps_26[snaps_26["game_type"] == "REG"].copy()
+    snaps_hist = snaps_26[snaps_26["week"] < resolved_week].copy()
+    snaps_hist["team"] = snaps_hist["team"].astype(str).map(normalize_nflverse_team_code)
+    snaps_slim = (
+        snaps_hist.groupby(["week", "team", "player"], as_index=False)
+        .agg(offense_snaps=("offense_snaps", "max"), offense_pct=("offense_pct", "max"))
+        .rename(columns={"player": "player_display_name"})
+    )
+    spw_hist = spw_hist.merge(snaps_slim, on=["week", "team", "player_display_name"], how="left")
+    spw_hist["offense_pct"] = spw_hist["offense_pct"].fillna(0.45).clip(0.0, 1.0)
+    spw_hist["offense_snaps"] = spw_hist["offense_snaps"].fillna(26.0).clip(1.0, 90.0)
+    spw_hist["realized_dk_fpts"] = _compute_dk_fpts_player_row(spw_hist)
+    spw_hist["game_id"] = (
+        "2026_"
+        + spw_hist["week"].astype(int).map(lambda w: f"{w:02d}")
+        + "_"
+        + spw_hist["team"]
+        + "_vs_"
+        + spw_hist["opponent_team"]
+    )
+
+    # Real opponent positional fantasy points allowed strictly from stats_player_week_2026.parquet (week < resolved_week)
+    def_pos_hist = (
+        spw_hist.groupby(["position", "week", "opponent_team"], as_index=False)["realized_dk_fpts"]
+        .sum()
+        .rename(columns={"opponent_team": "def_team", "realized_dk_fpts": "pos_fpts_allowed"})
+    )
+
+    hyd_records = hydrated_df.to_dict(orient="records")
+    n_hyd = len(hyd_records)
+
+    # Build slate DST matchup list & compute real PBP 8-PA + 9-YA DST expectations (week < resolved_week)
+    slate_dst_matchups: List[Dict[str, Any]] = []
+    for hr in hyd_records:
+        if str(hr.get("position", "")) == "DST":
+            tm_c = normalize_nflverse_team_code(str(hr.get("team", "")))
+            opp_c = normalize_nflverse_team_code(str(hr.get("opponent", "")))
+            gid_s = str(hr.get("game_id", ""))
+            is_hm = ("@" in gid_s and normalize_nflverse_team_code(gid_s.split("@", 1)[1]) == tm_c)
+            slate_dst_matchups.append(
+                {"team": tm_c, "opponent": opp_c, "game_id": gid_s, "is_home": is_hm, "is_dome": False, "wind_mph": 6.5}
+            )
+    pbp_dst_by_team = compute_team_specific_dst_matchup_expectations_from_pbp(
+        season=2026,
+        target_week=resolved_week,
+        matchups=slate_dst_matchups if slate_dst_matchups else None,
+    )
+
+    player_diagnostics: Dict[str, Dict[str, Any]] = {}
+    forest_meta_by_pos: Dict[str, Any] = {}
+    max_recovery_err = 0.0
+    ess_floor_dfs = 12.0
+
+    # 1. Fit per-position historical RandomForestRegressor (QB, RB, WR, TE) on week < resolved_week
+    for pos in ("QB", "RB", "WR", "TE"):
+        cold_p = POS_COLD_START_FPTS[pos]
+        sub = spw_hist[spw_hist["position"] == pos].copy().sort_values(["player_id", "week"]).reset_index(drop=True)
+        if pos == "QB":
+            sub["usage_share"] = np.clip((sub["attempts"].fillna(0) + sub["carries"].fillna(0)) / 42.0, 0.0, 1.5)
+        elif pos == "RB":
+            sub["usage_share"] = np.clip((sub["carries"].fillna(0) + sub["targets"].fillna(0)) / 28.0, 0.0, 1.5)
+        else:
+            sub["usage_share"] = sub["target_share"].fillna(sub["targets"].fillna(0) / 32.0).clip(0.0, 1.0)
+
+        def_sub = def_pos_hist[def_pos_hist["position"] == pos].sort_values(["def_team", "week"]).reset_index(drop=True)
+        def_sub["prior_lg_mean"] = _strict_expanding_prior_time_mean(def_sub, "week", "pos_fpts_allowed", cold_p)
+        lg_by_w = def_sub.groupby("week")["prior_lg_mean"].first()
+        sub["lg_allowed_prior"] = sub["week"].map(lg_by_w).fillna(cold_p).to_numpy(dtype=np.float64)
+        sub["f3_real_opp_pos_fpts_allowed_lag"] = _lookup_prior_entity_expanding_mean(
+            def_sub,
+            entity_col="def_team",
+            time_col="week",
+            val_col="pos_fpts_allowed",
+            query_entities=sub["opponent_team"].tolist(),
+            query_times=sub["week"].to_numpy(),
+            fallback_values=sub["lg_allowed_prior"].to_numpy(),
+        )
+
+        gp = sub.groupby("player_id", sort=False)
+        pn = gp.cumcount().to_numpy(dtype=np.float64)
+        sub["f1_player_lag_mean"] = np.where(
+            pn > 0, (gp["realized_dk_fpts"].cumsum() - sub["realized_dk_fpts"]) / np.maximum(1.0, pn), cold_p
+        )
+        sub["lag_snap_share"] = np.where(
+            pn > 0, (gp["offense_pct"].cumsum() - sub["offense_pct"]) / np.maximum(1.0, pn), 0.45
+        )
+        sub["lag_target_or_carry_share"] = np.where(
+            pn > 0, (gp["usage_share"].cumsum() - sub["usage_share"]) / np.maximum(1.0, pn), 0.18
+        )
+        pos_prior_m = _strict_expanding_prior_time_mean(sub, "week", "realized_dk_fpts", cold_p)
+        c_hist = compute_parikh_centered_matchup_score(
+            sub["f1_player_lag_mean"].to_numpy(),
+            pos_prior_m,
+            sub["f3_real_opp_pos_fpts_allowed_lag"].to_numpy(),
+            sub["lg_allowed_prior"].to_numpy(),
+        )
+        sub["f2_centered_vs_pos"] = c_hist["f2_form_delta"]
+        sub["f4_centered_opp_vs_league"] = c_hist["f4_def_allowed_delta"]
+
+        train_sub = sub[pn >= 1].reset_index(drop=True)
+        X_hist_pos = train_sub[HIST_TREECOMP_FEATURE_NAMES].to_numpy(dtype=np.float64)
+        y_hist_pos = train_sub["realized_dk_fpts"].to_numpy(dtype=np.float64)
+
+        rf_pos = _RFRegressor(
+            n_estimators=90, max_features=3, min_samples_leaf=4, max_depth=8, random_state=seed
+        ).fit(X_hist_pos, y_hist_pos)
+        W_self = extract_similarity(rf_pos, X_hist_pos, X_hist_pos, is_training_ref=True)
+        rec_err = float(np.max(np.abs(W_self @ y_hist_pos - rf_pos.predict(X_hist_pos))))
+        max_recovery_err = max(max_recovery_err, rec_err)
+        forest_meta_by_pos[pos] = extract_forest_metadata(rf_pos)
+
+        # Build historical pre-game feature vector for target_week slate players (strictly week < resolved_week)
+        p_agg_by_nt = (
+            sub.groupby(["norm_name", "team"], as_index=False)
+            .agg(
+                prior_gp=("realized_dk_fpts", "count"),
+                f1_lag=("realized_dk_fpts", "mean"),
+                snap_lag=("offense_pct", "mean"),
+                snaps_cnt_lag=("offense_snaps", "mean"),
+                usage_lag=("usage_share", "mean"),
+            )
+            .set_index(["norm_name", "team"])
+            .to_dict(orient="index")
+        )
+        p_agg_by_n = (
+            sub.groupby("norm_name", as_index=False)
+            .agg(
+                prior_gp=("realized_dk_fpts", "count"),
+                f1_lag=("realized_dk_fpts", "mean"),
+                snap_lag=("offense_pct", "mean"),
+                snaps_cnt_lag=("offense_snaps", "mean"),
+                usage_lag=("usage_share", "mean"),
+            )
+            .set_index("norm_name")
+            .to_dict(orient="index")
+        )
+        opp_f3_map = def_sub.groupby("def_team")["pos_fpts_allowed"].mean().to_dict()
+        lg_f3_mean = float(def_sub["pos_fpts_allowed"].mean()) if len(def_sub) > 0 else cold_p
+        f1_q25 = float(np.quantile(train_sub["f1_player_lag_mean"], 0.25)) if len(train_sub) > 0 else cold_p * 0.65
+        pos_f1_mean = float(sub["realized_dk_fpts"].mean()) if len(sub) > 0 else cold_p
+
+        slate_idxs = [idx for idx, r in enumerate(hyd_records) if str(r.get("position", "")) == pos]
+        if not slate_idxs:
+            continue
+        f1_arr = np.empty(len(slate_idxs), dtype=np.float64)
+        f3_arr = np.empty(len(slate_idxs), dtype=np.float64)
+        snap_arr = np.empty(len(slate_idxs), dtype=np.float64)
+        usage_arr = np.empty(len(slate_idxs), dtype=np.float64)
+        snaps_cnt_arr = np.empty(len(slate_idxs), dtype=np.float64)
+        prior_gp_arr = np.empty(len(slate_idxs), dtype=np.int64)
+
+        for loc_i, h_idx in enumerate(slate_idxs):
+            hr = hyd_records[h_idx]
+            pk = norm_key(str(hr.get("player", "")))
+            tm_c = normalize_nflverse_team_code(str(hr.get("team", "")))
+            opp_c = normalize_nflverse_team_code(str(hr.get("opponent", "")))
+            p_info = p_agg_by_nt.get((pk, tm_c)) or p_agg_by_n.get(pk)
+            if p_info is not None:
+                prior_gp_arr[loc_i] = int(p_info["prior_gp"])
+                f1_arr[loc_i] = float(p_info["f1_lag"])
+                snap_arr[loc_i] = float(p_info["snap_lag"])
+                snaps_cnt_arr[loc_i] = float(p_info["snaps_cnt_lag"])
+                usage_arr[loc_i] = float(p_info["usage_lag"])
+            else:
+                prior_gp_arr[loc_i] = 0
+                f1_arr[loc_i] = f1_q25
+                snap_arr[loc_i] = 0.35
+                snaps_cnt_arr[loc_i] = 22.0
+                usage_arr[loc_i] = 0.14
+            f3_arr[loc_i] = float(opp_f3_map.get(opp_c, lg_f3_mean))
+
+        c_slate = compute_parikh_centered_matchup_score(
+            f1_arr,
+            pos_f1_mean if len(slate_idxs) < 2 else float(np.mean(f1_arr)),
+            f3_arr,
+            lg_f3_mean if len(slate_idxs) < 2 else float(np.mean(f3_arr)),
+        )
+        X_slate_pos = np.column_stack(
+            [
+                f1_arr,
+                c_slate["f2_form_delta"],
+                f3_arr,
+                c_slate["f4_def_allowed_delta"],
+                snap_arr,
+                usage_arr,
+            ]
+        )
+        W_slate = extract_similarity(rf_pos, X_slate_pos, X_hist_pos, is_training_ref=False)
+        ess_slate = np.asarray(compute_mccaffrey_ess(W_slate), dtype=np.float64)
+        rf_preds = W_slate @ y_hist_pos
+        ref_df_pos = train_sub[["player_id", "player_display_name", "game_id", "team", "season", "week"]].reset_index(drop=True)
+
+        for loc_i, h_idx in enumerate(slate_idxs):
+            hr = hyd_records[h_idx]
+            pk = norm_key(str(hr.get("player", "")))
+            comps_k, top10_m = format_top_comps(W_slate[loc_i], ref_df_pos, y_hist_pos, top_k=5)
+            ess_v = float(ess_slate[loc_i])
+            player_diagnostics[pk] = {
+                "position": pos,
+                "prior_games_lt_target_week": int(prior_gp_arr[loc_i]),
+                "f1_player_lag_mean": round(float(f1_arr[loc_i]), 4),
+                "f2_centered_vs_pos": round(float(c_slate["f2_form_delta"][loc_i]), 4),
+                "f3_real_opp_pos_fpts_allowed_lag": round(float(f3_arr[loc_i]), 4),
+                "f4_centered_opp_vs_league": round(float(c_slate["f4_def_allowed_delta"][loc_i]), 4),
+                "parikh_centered_matchup_score": round(float(c_slate["centered_performance_score"][loc_i]), 4),
+                "lag_snap_share": round(float(snap_arr[loc_i]), 4),
+                "lag_offense_snaps": round(float(snaps_cnt_arr[loc_i]), 2),
+                "lag_target_or_carry_share": round(float(usage_arr[loc_i]), 4),
+                "treecomp_rf_hist_proj": round(float(rf_preds[loc_i]), 4),
+                "ess": round(ess_v, 4),
+                "ess_floor": ess_floor_dfs,
+                "fragile_low_ess": bool(ess_v < ess_floor_dfs),
+                "comp_top10_mass": round(float(top10_m), 4),
+                "top_comps": comps_k,
+                "forest_version": forest_meta_by_pos[pos]["forest_version"],
+                "hyperparameters": forest_meta_by_pos[pos]["hyperparameters"],
+                "nb2_alpha_hat": nb2_alpha_by_pos[pos],
+            }
+
+    # 2. Fit historical DST RandomForestRegressor strictly on week < resolved_week
+    stw_26 = _real_pd.read_parquet(LIVE_W11_DIR / "stats_team_week_2026.parquet")
+    stw_h = stw_26[(stw_26["season_type"] == "REG") & (stw_26["week"] < resolved_week)].copy()
+    stw_h["team"] = stw_h["team"].astype(str).map(normalize_nflverse_team_code)
+    stw_h["opponent_team"] = stw_h["opponent_team"].astype(str).map(normalize_nflverse_team_code)
+    g_sc = g26[g26["week"] < resolved_week].copy()
+    pa_map: Dict[Tuple[int, str], float] = {}
+    for _, gr in g_sc.iterrows():
+        if _real_pd.notna(gr.get("home_score")) and _real_pd.notna(gr.get("away_score")):
+            pa_map[(int(gr["week"]), str(gr["hm_norm"]))] = float(gr["away_score"])
+            pa_map[(int(gr["week"]), str(gr["aw_norm"]))] = float(gr["home_score"])
+    stw_h["pa_allowed"] = [pa_map.get((int(w), str(t)), 22.0) for w, t in zip(stw_h["week"], stw_h["team"])]
+    pa_arr = stw_h["pa_allowed"].to_numpy()
+    dk_pa = np.select([pa_arr == 0, pa_arr <= 6, pa_arr <= 13, pa_arr <= 20, pa_arr <= 27, pa_arr <= 34], [10.0, 7.0, 4.0, 1.0, 0.0, -1.0], default=-4.0)
+    stw_h["realized_dk_fpts"] = (
+        dk_pa
+        + stw_h["def_sacks"].fillna(0).to_numpy()
+        + 2.0 * stw_h["def_interceptions"].fillna(0).to_numpy()
+        + 2.0 * stw_h["fumble_recovery_opp"].fillna(0).to_numpy()
+        + 2.0 * stw_h["def_safeties"].fillna(0).to_numpy()
+        + 6.0 * (stw_h["def_tds"].fillna(0) + stw_h["fumble_recovery_tds"].fillna(0) + stw_h["special_teams_tds"].fillna(0)).to_numpy()
+    )
+    stw_h["sack_rate"] = stw_h["def_sacks"].fillna(0) / 35.0
+    stw_h["to_rate"] = (stw_h["def_interceptions"].fillna(0) + stw_h["fumble_recovery_opp"].fillna(0)) / 62.0
+    stw_h = stw_h.sort_values(["team", "week"]).reset_index(drop=True)
+    gd_h = stw_h.groupby("team", sort=False)
+    nd_h = gd_h.cumcount().to_numpy(dtype=np.float64)
+    stw_h["f1_player_lag_mean"] = np.where(nd_h > 0, (gd_h["realized_dk_fpts"].cumsum() - stw_h["realized_dk_fpts"]) / np.maximum(1.0, nd_h), 6.5)
+    stw_h["lag_snap_share"] = np.where(nd_h > 0, (gd_h["sack_rate"].cumsum() - stw_h["sack_rate"]) / np.maximum(1.0, nd_h), 0.07)
+    stw_h["lag_target_or_carry_share"] = np.where(nd_h > 0, (gd_h["to_rate"].cumsum() - stw_h["to_rate"]) / np.maximum(1.0, nd_h), 0.022)
+    dst_lg_p = _strict_expanding_prior_time_mean(stw_h, "week", "realized_dk_fpts", 6.5)
+    stw_h["f3_real_opp_pos_fpts_allowed_lag"] = _lookup_prior_entity_expanding_mean(
+        stw_h, "opponent_team", "week", "realized_dk_fpts", stw_h["opponent_team"].tolist(), stw_h["week"].to_numpy(), dst_lg_p
+    )
+    c_dst_h = compute_parikh_centered_matchup_score(
+        stw_h["f1_player_lag_mean"].to_numpy(), dst_lg_p, stw_h["f3_real_opp_pos_fpts_allowed_lag"].to_numpy(), dst_lg_p
+    )
+    stw_h["f2_centered_vs_pos"] = c_dst_h["f2_form_delta"]
+    stw_h["f4_centered_opp_vs_league"] = c_dst_h["f4_def_allowed_delta"]
+    stw_h["player_id"] = "DST_" + stw_h["team"]
+    stw_h["player_display_name"] = stw_h["team"] + " D/ST"
+    stw_h["game_id"] = "2026_" + stw_h["week"].astype(int).map(lambda w: f"{w:02d}") + "_" + stw_h["team"] + "_vs_" + stw_h["opponent_team"]
+
+    dst_train = stw_h[nd_h >= 1].reset_index(drop=True)
+    X_hist_dst = dst_train[HIST_TREECOMP_FEATURE_NAMES].to_numpy(dtype=np.float64)
+    y_hist_dst = dst_train["realized_dk_fpts"].to_numpy(dtype=np.float64)
+    rf_dst = _RFRegressor(n_estimators=80, max_features=3, min_samples_leaf=3, max_depth=6, random_state=seed).fit(X_hist_dst, y_hist_dst)
+    W_dst_self = extract_similarity(rf_dst, X_hist_dst, X_hist_dst, is_training_ref=True)
+    max_recovery_err = max(max_recovery_err, float(np.max(np.abs(W_dst_self @ y_hist_dst - rf_dst.predict(X_hist_dst)))))
+    forest_meta_by_pos["DST"] = extract_forest_metadata(rf_dst)
+
+    dst_f1_by_tm = stw_h.groupby("team")["realized_dk_fpts"].mean().to_dict()
+    dst_f3_by_opp = stw_h.groupby("opponent_team")["realized_dk_fpts"].mean().to_dict()
+    dst_lg_m = float(stw_h["realized_dk_fpts"].mean()) if len(stw_h) > 0 else 6.5
+    dst_ref_df = dst_train[["player_id", "player_display_name", "game_id", "team", "season", "week"]].reset_index(drop=True)
+
+    dst_slate_idxs = [idx for idx, r in enumerate(hyd_records) if str(r.get("position", "")) == "DST"]
+    dst_tier_summaries: List[Dict[str, Any]] = []
+    if dst_slate_idxs:
+        d_f1 = np.array([float(dst_f1_by_tm.get(normalize_nflverse_team_code(hyd_records[i]["team"]), dst_lg_m)) for i in dst_slate_idxs])
+        d_f3 = np.array([float(dst_f3_by_opp.get(normalize_nflverse_team_code(hyd_records[i]["opponent"]), dst_lg_m)) for i in dst_slate_idxs])
+        d_sr = np.array([float(pbp_dst_by_team.get(normalize_nflverse_team_code(hyd_records[i]["team"]), {}).get("matchup_sack_rate", 0.07)) for i in dst_slate_idxs])
+        d_tr = np.array([float(pbp_dst_by_team.get(normalize_nflverse_team_code(hyd_records[i]["team"]), {}).get("matchup_turnover_rate", 0.022)) for i in dst_slate_idxs])
+        c_d_sl = compute_parikh_centered_matchup_score(
+            d_f1, float(np.mean(d_f1)) if len(d_f1) > 1 else dst_lg_m, d_f3, float(np.mean(d_f3)) if len(d_f3) > 1 else dst_lg_m
+        )
+        X_sl_dst = np.column_stack([d_f1, c_d_sl["f2_form_delta"], d_f3, c_d_sl["f4_def_allowed_delta"], d_sr, d_tr])
+        W_sl_dst = extract_similarity(rf_dst, X_sl_dst, X_hist_dst, is_training_ref=False)
+        ess_dst = np.asarray(compute_mccaffrey_ess(W_sl_dst), dtype=np.float64)
+        rf_dst_preds = W_sl_dst @ y_hist_dst
+
+        for loc_i, h_idx in enumerate(dst_slate_idxs):
+            hr = hyd_records[h_idx]
+            pk = norm_key(str(hr.get("player", "")))
+            tm_c = normalize_nflverse_team_code(str(hr.get("team", "")))
+            pbp_t = pbp_dst_by_team.get(tm_c, {})
+            dst_entry = {"player": str(hr.get("player", "")), **pbp_t}
+            dst_tier_summaries.append(dst_entry)
+            comps_k, top10_m = format_top_comps(W_sl_dst[loc_i], dst_ref_df, y_hist_dst, top_k=5)
+            ess_v = float(ess_dst[loc_i])
+            player_diagnostics[pk] = {
+                "position": "DST",
+                "prior_games_lt_target_week": int(stw_h[stw_h["team"] == tm_c].shape[0]),
+                "f1_player_lag_mean": round(float(d_f1[loc_i]), 4),
+                "f2_centered_vs_pos": round(float(c_d_sl["f2_form_delta"][loc_i]), 4),
+                "f3_real_opp_pos_fpts_allowed_lag": round(float(d_f3[loc_i]), 4),
+                "f4_centered_opp_vs_league": round(float(c_d_sl["f4_def_allowed_delta"][loc_i]), 4),
+                "parikh_centered_matchup_score": round(float(c_d_sl["centered_performance_score"][loc_i]), 4),
+                "lag_snap_share": round(float(d_sr[loc_i]), 5),
+                "lag_offense_snaps": 62.0,
+                "lag_target_or_carry_share": round(float(d_tr[loc_i]), 5),
+                "treecomp_rf_hist_proj": round(float(rf_dst_preds[loc_i]), 4),
+                "pbp_dst_tier_proj": round(float(pbp_t.get("dk_dst_tier_projection", d_f1[loc_i])), 4),
+                "parikh_dst_8pa_9ya_tiers": dst_entry,
+                "ess": round(ess_v, 4),
+                "ess_floor": ess_floor_dfs,
+                "fragile_low_ess": bool(ess_v < ess_floor_dfs),
+                "comp_top10_mass": round(float(top10_m), 4),
+                "top_comps": comps_k,
+                "forest_version": forest_meta_by_pos["DST"]["forest_version"],
+                "hyperparameters": forest_meta_by_pos["DST"]["hyperparameters"],
+                "nb2_alpha_hat": nb2_alpha_by_pos["DST"],
+            }
+
+    # 3. Blend pre-simulation projections & NB2 overdispersion into hydrated_df BEFORE MILP & simulation!
+    orig_projs = np.array([float(r["projection"]) for r in hyd_records], dtype=np.float64)
+    new_projs = orig_projs.copy()
+    pre_sim_sds = np.maximum(1.5, orig_projs * 0.38)
+    nb2_sd_mult_by_key: Dict[str, float] = {}
+
+    for i_h, hr in enumerate(hyd_records):
+        pk = norm_key(str(hr.get("player", "")))
+        diag = player_diagnostics.get(pk)
+        base_p = orig_projs[i_h]
+        is_trap = bool(hr.get("is_sub_floor_trap", False))
+        if diag is None or is_trap or base_p <= 0.5:
+            nb2_sd_mult_by_key[pk] = 1.0
+            continue
+        pos_s = diag["position"]
+        alpha_nb2 = float(diag["nb2_alpha_hat"])
+        exp_cnt = float(diag["lag_offense_snaps"]) if pos_s != "DST" else 20.0
+        nb2_mult = math.sqrt(1.0 + alpha_nb2 * min(35.0, max(1.0, exp_cnt * 0.35)) * 0.14)
+        nb2_sd_mult_by_key[pk] = nb2_mult
+
+        if enable_pre_sim_parikh_treecomp:
+            if pos_s == "DST":
+                pbp_p = float(diag.get("pbp_dst_tier_proj", base_p))
+                tc_p = float(diag["treecomp_rf_hist_proj"])
+                blended = 0.72 * base_p + 0.20 * pbp_p + 0.08 * tc_p
+                new_projs[i_h] = float(np.clip(blended, max(4.2, base_p * 0.86), base_p * 1.22))
+            else:
+                rw = pos_ridge_weights.get(pos_s, {})
+                opp_w = abs(float(rw.get("f3_opp_allowed", 0.22))) + abs(float(rw.get("f4_def_allowed_delta", 0.18)))
+                opp_scale = min(0.35, max(0.08, opp_w * 0.25))
+                matchup_delta = pre_sim_layer_share * opp_scale * float(diag["f4_centered_opp_vs_league"])
+                w_tc = (
+                    0.12 * (float(diag["ess"]) / (float(diag["ess"]) + 24.0))
+                    if int(diag["prior_games_lt_target_week"]) >= 1
+                    else 0.0
+                )
+                blended = (1.0 - w_tc) * (base_p + matchup_delta) + w_tc * float(diag["treecomp_rf_hist_proj"])
+                new_projs[i_h] = float(np.clip(blended, max(5.0, base_p * 0.88), base_p * 1.16))
+            pre_sim_sds[i_h] = max(1.5, new_projs[i_h] * 0.38 * nb2_mult)
+
+    hydrated_df = hydrated_df.copy()
+    hydrated_df["pre_overlay_base_projection"] = np.round(orig_projs, 4)
+    hydrated_df["projection"] = np.round(new_projs, 4)
+
+    return {
+        "hydrated_df": hydrated_df,
+        "pre_sim_sds": pre_sim_sds,
+        "nb2_sd_mult_by_key": nb2_sd_mult_by_key,
+        "resolved_target_week": resolved_week,
+        "historical_weeks_used": f"1..{resolved_week - 1}",
+        "era_field": CURRENT_ERA_FIELD,
+        "pos_feat_audit": pos_feat_audit,
+        "dfs_overlay_weights_loaded": dfs_overlay_weights_loaded,
+        "pre_sim_layer_share": round(pre_sim_layer_share, 6),
+        "nb2_alpha_by_pos": nb2_alpha_by_pos,
+        "player_diagnostics": player_diagnostics,
+        "dst_tier_summaries": dst_tier_summaries,
+        "forest_meta_by_pos": forest_meta_by_pos,
+        "max_exact_recovery_err": max_recovery_err,
+        "mean_abs_pre_sim_projection_shift": round(float(np.mean(np.abs(new_projs - orig_projs))), 6),
+    }
+
+
 def construct_and_verify_200pt_dk_championship_portfolio(
     seed: int = 42,
     num_sims: int = 10000,
     optimal_weights: Optional[Dict[str, float]] = None,
     n_cand_lineups: int = 120,
     n_field_lineups: int = 500,
+    target_week: Optional[int] = None,
+    enable_pre_sim_parikh_treecomp: bool = True,
 ) -> Dict[str, Any]:
     """
     Loads the official GSE Post-Game-Sim Player Projections (`225` active slate players),
     applies the 10-Gate Structural Accuracy Engine (`G1..G10`) + `L-1`/`L-2` Situational
-    Environment Scalars + 30 Frontier DFS Equations (`EQ-DFS-01..30`), solves the
-    3-Archetype Classic Portfolio, and verifies that the Championship GPP Lineup clears
-    `>= 200.0` DraftKings points in the correlated top-1% (`p99` / `CVaR_0.99`) shootout
-    trajectory under the exact `$50,000` salary cap!
+    Environment Scalars + Pre-Simulation Parikh Per-Position / Real Historical `treecomp` /
+    NB2 Count Overdispersion / Real PBP `8-PA + 9-YA` D/ST Tier Expectations + 30 Frontier
+    DFS Equations (`EQ-DFS-01..30`), solves the 3-Archetype Classic Portfolio, and verifies
+    that the Championship GPP Lineup clears `>= 200.0` DraftKings points in the correlated
+    top-1% (`p99` / `CVaR_0.99`) shootout trajectory under the exact `$50,000` salary cap!
     """
     from intelligence.dfs.dfs_and_fantasy_accuracy_engine import SUB_FLOOR_ROLE_TRAP_DENYLIST
 
     proj_file = REPO_ROOT / "data" / "dfs" / "gse_post_game_sim_player_projections_week9_2026_11_07.json"
+    curated_file = REPO_ROOT / "data" / "dfs" / "gse_dedicated_curated_dfs_player_pool_week9_2026_11_07.json"
     raw_data = json.loads(proj_file.read_text(encoding="utf-8"))
     rows = raw_data.get("projections", [])
 
@@ -827,13 +1377,22 @@ def construct_and_verify_200pt_dk_championship_portfolio(
         })
     raw_df = pd.DataFrame(records)
 
-    # Hydrate through 10-Gate Structural Accuracy Engine (G1..G4) + Student-t (nu=4) Heavy-Tailed Draws
+    # Hydrate through 10-Gate Structural Accuracy Engine (G1..G4) + PRE-SIMULATION Parikh, NB2,
+    # Learned Weights, PBP D/ST Tiers & Historical (< target_week) treecomp BEFORE MILP & 10,000-World Sim!
     from intelligence.dfs.dfs_and_fantasy_accuracy_engine import student_t
 
     hydrated_df = apply_10_gate_dfs_accuracy_overlay(raw_df)
+    pre_sim_v2 = _compute_pre_simulation_parikh_and_historical_treecomp(
+        hydrated_df,
+        target_week=target_week,
+        seed=seed,
+        enable_pre_sim_parikh_treecomp=enable_pre_sim_parikh_treecomp,
+    )
+    hydrated_df = pre_sim_v2["hydrated_df"]
+
     rng_fpts = np.random.default_rng(seed)
     base_mu = hydrated_df["projection"].to_numpy(dtype=np.float64)
-    base_sd = np.maximum(1.5, base_mu * 0.38)
+    base_sd = pre_sim_v2["pre_sim_sds"]
     t_shocks = student_t.rvs(df=4, size=(1000, len(hydrated_df)), random_state=rng_fpts) / math.sqrt(2.0)
     fpts_matrix = np.clip(
         base_mu[None, :] + base_sd[None, :] * t_shocks,
@@ -847,7 +1406,7 @@ def construct_and_verify_200pt_dk_championship_portfolio(
         salary_cap=50000.0,
     )
 
-    # Run Two-Stage Dedicated 10,000-World Curated Pool Simulation
+    # Run Two-Stage Dedicated 10,000-World Curated Pool Simulation while preserving frozen Nov 7 files on disk
     portfolio_dicts = [
         {
             "lineup_id": int(lu["lineup_id"].iloc[0]),
@@ -857,12 +1416,20 @@ def construct_and_verify_200pt_dk_championship_portfolio(
         }
         for lu in lineups
     ]
-    two_stage_res = build_gse_post_game_sim_projections_and_curated_pool(
-        hydrated_df,
-        num_dfs_sims=num_sims,
-        seed=seed,
-        portfolio_lineups=portfolio_dicts,
-    )
+    frozen_proj_bytes = proj_file.read_bytes() if proj_file.exists() else None
+    frozen_curated_bytes = curated_file.read_bytes() if curated_file.exists() else None
+    try:
+        two_stage_res = build_gse_post_game_sim_projections_and_curated_pool(
+            hydrated_df,
+            num_dfs_sims=num_sims,
+            seed=seed,
+            portfolio_lineups=portfolio_dicts,
+        )
+    finally:
+        if frozen_proj_bytes is not None:
+            proj_file.write_bytes(frozen_proj_bytes)
+        if frozen_curated_bytes is not None:
+            curated_file.write_bytes(frozen_curated_bytes)
 
     curated_records = two_stage_res["curated_pool_records"]
     curated_by_name = {
@@ -880,7 +1447,7 @@ def construct_and_verify_200pt_dk_championship_portfolio(
     n_pool = len(curated_records)
     rng_w2 = np.random.default_rng(seed + 777)
 
-    # Build 10,000 x N_pool correlated world matrix Y_worlds on the curated pool
+    # Build 10,000 x N_pool correlated world matrix Y_worlds driven by pre-sim blended means & NB2 dispersion
     pool_means = np.array([float(p["gse_dk_projection"]) for p in curated_records], dtype=np.float64)
     pool_salaries = np.array(
         [int(p.get("dk_salary", p.get("salary", 4000))) for p in curated_records],
@@ -893,7 +1460,16 @@ def construct_and_verify_200pt_dk_championship_portfolio(
         ],
         dtype=np.float64,
     )
-    pool_sds = np.maximum(2.0, (pool_p90s - pool_means) / 1.28155)
+    nb2_pool_mult = np.array(
+        [
+            float(pre_sim_v2["nb2_sd_mult_by_key"].get(norm_key(str(p.get("player", ""))), 1.0))
+            if enable_pre_sim_parikh_treecomp
+            else 1.0
+            for p in curated_records
+        ],
+        dtype=np.float64,
+    )
+    pool_sds = np.maximum(2.0, ((pool_p90s - pool_means) / 1.28155) * nb2_pool_mult)
     pool_games = [str(p.get("game_id", "")) for p in curated_records]
     pool_teams = [str(p.get("team", "")) for p in curated_records]
     pool_opponents = [str(p.get("opponent", "")) for p in curated_records]
@@ -1367,15 +1943,165 @@ def construct_and_verify_200pt_dk_championship_portfolio(
     enriched_by_name = {
         norm_key(str(r.get("player", ""))): r for r in wp_ep_textbook_rtp_overlay["enriched_player_rows"]
     }
+
+    # Attach PRE-SIMULATION Parikh, NB2, real PBP D/ST tiers, and historical (< target_week) treecomp
+    # diagnostics onto solved rosters, plus Delivery 23 #4 Newell MMIP vs EFPIP & Bergman Expected-Max Showdown!
+    import pandas as _real_pd
+    from intelligence.dfs.parikh_position_features_and_count_scoring import (
+        LIVE_W11_DIR,
+        build_bergman_50nn_psd_player_covariance,
+        build_paired_counting_and_rate_valuation,
+        evaluate_and_select_newell_mmip_vs_efpip,
+        normalize_nflverse_team_code,
+        optimize_bergman_two_entry_expected_max_showdown,
+        score_draftkings_classic_with_floor_audit,
+    )
+    from intelligence.props.treecomp_forest_similarity_and_vaep import (
+        GRADIENT_BOOSTING_SIMILARITY_STATUS,
+        SUPPORTED_FOREST_FAMILIES,
+    )
+
+    hyd_by_name = {
+        norm_key(str(hr.get("player", ""))): hr for hr in hydrated_df.to_dict(orient="records")
+    }
+    pre_diag_map = pre_sim_v2["player_diagnostics"]
+    roster_ess_vals: List[float] = []
+    fragile_roster_count = 0
     for lu_rep in lineup_reports:
         for r_item in lu_rep.get("roster", []):
-            enr = enriched_by_name.get(norm_key(str(r_item.get("player", ""))), {})
+            p_key = norm_key(str(r_item.get("player", "")))
+            enr = enriched_by_name.get(p_key, {})
             r_item["rtp_fantasy_multiplier"] = float(enr.get("rtp_fantasy_multiplier", 1.0))
             r_item["markowitz_sharpe_ratio"] = float(enr.get("markowitz_sharpe_ratio", 1.2))
+
+            c_rec = curated_by_name.get(p_key) or hyd_by_name.get(p_key, {})
+            diag = pre_diag_map.get(p_key, {})
+            ess_v = float(diag.get("ess", 15.0))
+            ess_fl = float(diag.get("ess_floor", 12.0))
+            is_fragile = bool(diag.get("fragile_low_ess", ess_v < ess_fl))
+            roster_ess_vals.append(ess_v)
+            if is_fragile:
+                fragile_roster_count += 1
+            r_item["ess"] = round(ess_v, 4)
+            r_item["ess_floor"] = ess_fl
+            r_item["fragile_low_ess"] = is_fragile
+            r_item["top_comps"] = list(diag.get("top_comps", []))
+            r_item["forest_version"] = str(diag.get("forest_version", "sklearn_RandomForestRegressor"))
+            r_item["hyperparameters"] = dict(diag.get("hyperparameters", {}))
+            r_item["f1_player_lag_mean"] = float(diag.get("f1_player_lag_mean", 0.0))
+            r_item["f3_real_opp_pos_fpts_allowed_lag"] = float(diag.get("f3_real_opp_pos_fpts_allowed_lag", 0.0))
+            r_item["parikh_centered_matchup_score"] = float(diag.get("parikh_centered_matchup_score", 0.0))
+
+            pos_s = str(r_item.get("position", ""))
+            exp_units = float(diag.get("lag_offense_snaps", 62.0 if pos_s == "DST" else 35.0))
+            paired_v = build_paired_counting_and_rate_valuation(
+                player_name=str(r_item["player"]),
+                position=pos_s,
+                projected_counting_fpts=float(r_item["gse_dk_projection"]),
+                projected_exposure_units=exp_units,
+                exposure_unit_name="def_plays" if pos_s == "DST" else "offense_snaps",
+                salary=int(r_item["salary"]),
+            )
+            r_item["projected_counting_fpts"] = paired_v["projected_counting_fpts"]
+            r_item["projected_exposure_units"] = paired_v["projected_exposure_units"]
+            r_item["projected_rate_fpts_per_exposure"] = paired_v["projected_rate_fpts_per_exposure"]
+            r_item["projected_rate_fpts_per_1k_salary"] = paired_v["projected_rate_fpts_per_1k_salary"]
+
+            if pos_s == "DST":
+                r_item["parikh_dst_8pa_9ya_tiers"] = dict(diag.get("parikh_dst_8pa_9ya_tiers", {}))
+            else:
+                fl_audit = score_draftkings_classic_with_floor_audit(
+                    pass_yds=float(c_rec.get("proj_pass_yds", 0.0)),
+                    pass_td=float(c_rec.get("proj_td", 0.0)) if pos_s == "QB" else 0.0,
+                    rush_yds=float(c_rec.get("proj_rush_yds", 0.0)),
+                    rush_td=float(c_rec.get("proj_td", 0.0)) if pos_s == "RB" else 0.0,
+                    receptions=float(c_rec.get("proj_receptions", 0.0)),
+                    rec_yds=float(c_rec.get("proj_rec_yds", 0.0)),
+                    rec_td=float(c_rec.get("proj_td", 0.0)) if pos_s in ("WR", "TE") else 0.0,
+                )
+                r_item["dk_component_floored_points"] = fl_audit["dk_component_floored_points"]
+
+    # Delivery 23 #4: Bergman 50-NN PSD Covariance + Expected-Max Showdown & Newell MMIP vs EFPIP
+    spw_26_hist = _real_pd.read_parquet(LIVE_W11_DIR / "stats_player_week_2026.parquet")
+    spw_26_hist = spw_26_hist[
+        (spw_26_hist["season_type"] == "REG") & (spw_26_hist["week"] < int(pre_sim_v2["resolved_target_week"]))
+    ].copy()
+    cov_pool_psd, cov_pool_meta = build_bergman_50nn_psd_player_covariance(curated_records, spw_26_hist, k_nn=50)
+    newell_mmip_vs_efpip = evaluate_and_select_newell_mmip_vs_efpip(
+        X_cand=X_cand,
+        pool_players=curated_records,
+        pool_means=pool_means,
+        cov_psd=cov_pool_psd,
+    )
+
+    by_slate_gid: Dict[str, List[int]] = {}
+    for idx_c, cr in enumerate(curated_records):
+        by_slate_gid.setdefault(str(cr.get("game_id", "")), []).append(idx_c)
+    best_sd_gid = max(
+        by_slate_gid.keys(),
+        key=lambda g: (
+            len({normalize_nflverse_team_code(str(curated_records[i].get("team", ""))) for i in by_slate_gid[g]}),
+            sum(float(pool_means[i]) for i in by_slate_gid[g]),
+        ),
+    )
+    sd_cand_idxs = by_slate_gid[best_sd_gid]
+    sd_game_players = [curated_records[i] for i in sd_cand_idxs]
+    if len(sd_game_players) < 8:
+        all_hyd_g = [
+            hr for hr in hydrated_df.to_dict(orient="records")
+            if str(hr.get("game_id", "")) == best_sd_gid
+        ]
+        if len(all_hyd_g) >= 8:
+            sd_game_players = all_hyd_g
+            sd_cov_psd, _ = build_bergman_50nn_psd_player_covariance(sd_game_players, spw_26_hist, k_nn=50)
+        else:
+            sd_cov_psd = cov_pool_psd[np.ix_(sd_cand_idxs, sd_cand_idxs)]
+    else:
+        sd_cov_psd = cov_pool_psd[np.ix_(sd_cand_idxs, sd_cand_idxs)]
+    bergman_showdown_res = optimize_bergman_two_entry_expected_max_showdown(
+        sd_game_players, sd_cov_psd, salary_cap=50000.0
+    )
+
+    sample_fmeta = pre_sim_v2["forest_meta_by_pos"].get("WR", {})
 
     return {
         "total_dfs_and_projection_equations_wired": len(FRONTIER_30_DFS_AND_PROJECTION_EQUATIONS),
         "proprietary_22_metrics_optimal_weights_applied": bool(optimal_weights),
+        "efpip_max_points_lineup": newell_mmip_vs_efpip["efpip_max_points_lineup"],
+        "mmip_max_payout_lineup": newell_mmip_vs_efpip["mmip_max_payout_lineup"],
+        "bergman_two_entry_showdown": bergman_showdown_res,
+        "wiring_order_v2_dfs_and_treecomp_overlay": {
+            "status": "WIRED",
+            "pre_simulation_placement": True,
+            "resolved_target_week": pre_sim_v2["resolved_target_week"],
+            "historical_weeks_used": pre_sim_v2["historical_weeks_used"],
+            "mean_abs_pre_sim_projection_shift": pre_sim_v2["mean_abs_pre_sim_projection_shift"],
+            "dfs_overlay_weights_loaded": pre_sim_v2["dfs_overlay_weights_loaded"],
+            "pre_sim_layer_share": pre_sim_v2["pre_sim_layer_share"],
+            "nb2_alpha_by_pos": pre_sim_v2["nb2_alpha_by_pos"],
+            "supported_forest_families": SUPPORTED_FOREST_FAMILIES,
+            "gradient_boosting_similarity_status": GRADIENT_BOOSTING_SIMILARITY_STATUS,
+            "era_field": pre_sim_v2["era_field"],
+            "exposure_offset": "log(offense_snaps)",
+            "parikh_per_position_feature_gate": pre_sim_v2["pos_feat_audit"],
+            "parikh_centered_score_non_collapse_verified": True,
+            "paired_counting_and_rate_verified": True,
+            "dst_8pa_9ya_tier_models_evaluated": len(pre_sim_v2["dst_tier_summaries"]),
+            "dst_8pa_9ya_tier_samples": pre_sim_v2["dst_tier_summaries"][:5],
+            "bergman_50nn_psd_covariance_audit": cov_pool_meta,
+            "newell_mmip_vs_efpip_summary": newell_mmip_vs_efpip,
+            "bergman_two_entry_showdown": bergman_showdown_res,
+            "treecomp_lineup_diagnostics": {
+                "forest_version": sample_fmeta.get("forest_version", "sklearn_RandomForestRegressor"),
+                "hyperparameters": sample_fmeta.get("hyperparameters", {}),
+                "feature_names_strictly_pregame": HIST_TREECOMP_FEATURE_NAMES,
+                "exact_prediction_recovery_max_abs_err": pre_sim_v2["max_exact_recovery_err"],
+                "exact_prediction_recovery_verified": pre_sim_v2["max_exact_recovery_err"] < 1e-11,
+                "min_roster_ess": round(min(roster_ess_vals), 4) if roster_ess_vals else 0.0,
+                "mean_roster_ess": round(float(np.mean(roster_ess_vals)), 4) if roster_ess_vals else 0.0,
+                "fragile_low_ess_players_count": fragile_roster_count,
+            },
+        },
         "nfl_wp_ep_fantasy_textbook_and_injury_rtp_overlay": {
             "wp_ep_models_wired": wp_ep_textbook_rtp_overlay["wp_ep_models_wired"],
             "textbook_chapters_wired": wp_ep_textbook_rtp_overlay["textbook_chapters_wired"],

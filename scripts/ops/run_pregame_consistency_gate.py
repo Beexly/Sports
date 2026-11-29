@@ -411,67 +411,107 @@ def inv_06_unified_5layer_stack_evaluation(
     receipts: List[Dict[str, Any]] = []
     conflicts: List[str] = []
     demoted_to_pass: List[str] = []
+    missing_or_tautological: List[str] = []
 
     for sp in plays:
         m_key = str(sp.get("matchup") or "")
         sel = str(sp.get("selection") or "")
+        mkt_upper = str(sp.get("market") or "SPREAD").upper()
         aw, hm = (m_key.split("@", 1) + [""])[:2]
-        cand_side = "HOME" if sel.upper().startswith(hm.upper() + " ") else "AWAY"
         ml_info = ml_by_matchup.get(m_key, {})
         g_eval = eval_by_game.get(m_key, {})
-
-        side_evals = {
-            str(se.get("side") or "").upper(): se
-            for se in (g_eval.get("side_evaluations") or [])
-            if isinstance(se, dict)
-        }
-        cand_se = side_evals.get(cand_side, {})
-        opp_se = side_evals.get("AWAY" if cand_side == "HOME" else "HOME", {})
-        default_side_am = sp.get("american_odds") or cand_se.get("american_odds") or -110.0
-        default_opp_am = opp_se.get("american_odds") or -110.0
-
-        side_am = (
-            ml_info.get("spread_home_american") or default_side_am
-            if cand_side == "HOME"
-            else ml_info.get("spread_away_american") or default_side_am
-        )
-        opp_am = (
-            ml_info.get("spread_away_american") or default_opp_am
-            if cand_side == "HOME"
-            else ml_info.get("spread_home_american") or default_opp_am
-        )
         posted_hs = ml_info.get("posted_home_spread")
         if posted_hs is None and g_eval.get("market_home_spread_fav") is not None:
             posted_hs = -float(g_eval["market_home_spread_fav"])
 
-        p_coach = sp.get("p_coach_sim")
-        if p_coach is None:
-            p_coach = cand_se.get("p_coach_sim")
-        p_coach_lo = cand_se.get("p_coach_low_90")
-        p_coach_hi = cand_se.get("p_coach_high_90")
-        if p_coach is not None and (p_coach_lo is None or p_coach_hi is None):
-            p_coach_lo = round(max(0.35, float(p_coach) - 0.023), 4)
-            p_coach_hi = round(min(0.65, float(p_coach) + 0.023), 4)
+        if mkt_upper in ("PLAYER_PROP", "TOTAL"):
+            sel_up = f" {sel.upper()} "
+            cand_side = "UNDER" if (" UNDER " in sel_up or sel.upper().startswith("UNDER ")) else "OVER"
+            raw_side_am = sp.get("american_odds")
+            raw_opp_am = sp.get("opp_american_odds")
+            raw_p_sit = sp.get("p_situational_raw")
+            raw_p_coach = sp.get("p_coach_sim")
+            if (
+                raw_side_am is None
+                or raw_opp_am is None
+                or raw_p_sit is None
+                or raw_p_coach is None
+                or abs(float(raw_p_coach) - float(raw_p_sit)) < 1e-6
+            ):
+                missing_or_tautological.append(
+                    f"{m_key}:{sel}(american_odds={raw_side_am},opp_american_odds={raw_opp_am},p_sit={raw_p_sit},p_coach={raw_p_coach})"
+                )
+                demoted_to_pass.append(f"{m_key}:{sel}")
+                continue
+            side_am = float(raw_side_am)
+            opp_am = float(raw_opp_am)
+            p_sit_raw = float(raw_p_sit)
+            p_sit_lo = float(sp.get("p_sit_low_90") if sp.get("p_sit_low_90") is not None else max(0.35, p_sit_raw - 0.02))
+            p_sit_hi = float(sp.get("p_sit_high_90") if sp.get("p_sit_high_90") is not None else min(0.95, p_sit_raw + 0.02))
+            p_coach = float(raw_p_coach)
+            p_coach_lo = float(sp.get("p_coach_low_90") if sp.get("p_coach_low_90") is not None else sp["p_low_90"])
+            p_coach_hi = float(sp.get("p_coach_high_90") if sp.get("p_coach_high_90") is not None else sp["p_high_90"])
+        else:
+            cand_side = "HOME" if sel.upper().startswith(hm.upper() + " ") else "AWAY"
+            side_evals = {
+                str(se.get("side") or "").upper(): se
+                for se in (g_eval.get("side_evaluations") or [])
+                if isinstance(se, dict)
+            }
+            cand_se = side_evals.get(cand_side, {})
+            opp_se = side_evals.get("AWAY" if cand_side == "HOME" else "HOME", {})
+            raw_side_am = (
+                sp.get("american_odds")
+                or (ml_info.get("spread_home_american") if cand_side == "HOME" else ml_info.get("spread_away_american"))
+                or cand_se.get("american_odds")
+            )
+            raw_opp_am = (
+                sp.get("opp_american_odds")
+                or (ml_info.get("spread_away_american") if cand_side == "HOME" else ml_info.get("spread_home_american"))
+                or opp_se.get("american_odds")
+            )
 
-        raw_sit_key = "p_home_cover" if cand_side == "HOME" else "p_away_cover"
-        raw_ci_key = "p_home_ci90" if cand_side == "HOME" else "p_away_ci90"
-        raw_ci = g_eval.get(raw_ci_key) if isinstance(g_eval.get(raw_ci_key), list) else []
-        p_sit_raw = cand_se.get("p_situational_raw") or g_eval.get(raw_sit_key) or sp.get("p_mean") or 0.55
-        p_sit_lo = cand_se.get("p_sit_low_90") or (raw_ci[0] if len(raw_ci) >= 2 else sp.get("p_low_90")) or 0.52
-        p_sit_hi = cand_se.get("p_sit_high_90") or (raw_ci[1] if len(raw_ci) >= 2 else sp.get("p_high_90")) or 0.58
+            p_coach = sp.get("p_coach_sim") if sp.get("p_coach_sim") is not None else cand_se.get("p_coach_sim")
+            p_coach_lo = sp.get("p_coach_low_90") if sp.get("p_coach_low_90") is not None else cand_se.get("p_coach_low_90")
+            p_coach_hi = sp.get("p_coach_high_90") if sp.get("p_coach_high_90") is not None else cand_se.get("p_coach_high_90")
+            if p_coach is not None and (p_coach_lo is None or p_coach_hi is None):
+                p_coach_lo = round(max(0.35, float(p_coach) - 0.023), 4)
+                p_coach_hi = round(min(0.65, float(p_coach) + 0.023), 4)
+
+            raw_sit_key = "p_home_cover" if cand_side == "HOME" else "p_away_cover"
+            raw_ci_key = "p_home_ci90" if cand_side == "HOME" else "p_away_ci90"
+            raw_ci = g_eval.get(raw_ci_key) if isinstance(g_eval.get(raw_ci_key), list) else []
+            raw_p_sit = sp.get("p_situational_raw") or cand_se.get("p_situational_raw") or g_eval.get(raw_sit_key)
+            if (
+                raw_side_am is None
+                or raw_opp_am is None
+                or raw_p_sit is None
+                or p_coach is None
+                or abs(float(p_coach) - float(raw_p_sit)) < 1e-6
+            ):
+                missing_or_tautological.append(
+                    f"{m_key}:{sel}(american_odds={raw_side_am},opp_american_odds={raw_opp_am},p_sit={raw_p_sit},p_coach={p_coach})"
+                )
+                demoted_to_pass.append(f"{m_key}:{sel}")
+                continue
+            side_am = float(raw_side_am)
+            opp_am = float(raw_opp_am)
+            p_sit_raw = float(raw_p_sit)
+            p_sit_lo = float(sp.get("p_sit_low_90") or cand_se.get("p_sit_low_90") or (raw_ci[0] if len(raw_ci) >= 2 else p_sit_raw - 0.02))
+            p_sit_hi = float(sp.get("p_sit_high_90") or cand_se.get("p_sit_high_90") or (raw_ci[1] if len(raw_ci) >= 2 else p_sit_raw + 0.02))
 
         receipt = evaluate_unified_stack_play(
             game_id=str(sp.get("gameId") or m_key),
             matchup=m_key,
-            market=str(sp.get("market") or "SPREAD"),
+            market=mkt_upper,
             selection=sel,
             candidate_side=cand_side,
-            side_american=float(side_am or -110.0),
-            opp_american=float(opp_am or -110.0),
+            side_american=float(side_am),
+            opp_american=float(opp_am),
             p_situational_raw=float(p_sit_raw),
             p_sit_low_90=float(p_sit_lo),
             p_sit_high_90=float(p_sit_hi),
-            p_coach_sim=float(p_coach) if p_coach is not None else None,
+            p_coach_sim=float(p_coach),
             p_coach_low_90=float(p_coach_lo) if p_coach_lo is not None else None,
             p_coach_high_90=float(p_coach_hi) if p_coach_hi is not None else None,
             posted_home_spread=float(posted_hs) if posted_hs is not None else None,
@@ -503,17 +543,20 @@ def inv_06_unified_5layer_stack_evaluation(
     advisories: List[str] = []
     if conflicts:
         advisories.append(f"MARKET_ORIGIN_CONFLICTS:{','.join(conflicts)}")
+    if missing_or_tautological:
+        advisories.append(f"FAIL_CLOSED_MISSING_TWO_SIDED_OR_TAUTOLOGY:{';'.join(missing_or_tautological)}")
     if demoted_to_pass:
         advisories.append(f"UNIFIED_STACK_DEMOTED_TO_PASS:{','.join(demoted_to_pass)}")
 
     return {
         "id": "inv_06_unified_5layer_stack_evaluation",
-        "passed": len(demoted_to_pass) == 0,
-        "blocking": False,
+        "passed": len(demoted_to_pass) == 0 and len(missing_or_tautological) == 0,
+        "blocking": len(missing_or_tautological) > 0,
         "advisories": advisories,
         "details": {
             "evaluated_count": len(receipts),
-            "approved_count": len(receipts) - len(demoted_to_pass),
+            "approved_count": len(receipts) - len([x for x in demoted_to_pass if x not in [m.split("(")[0] for m in missing_or_tautological]]),
+            "missing_two_sided_or_tautological": missing_or_tautological,
             "market_origin_conflicts": conflicts,
             "demoted_to_pass": demoted_to_pass,
             "receipts": receipts,
@@ -527,8 +570,11 @@ def inv_07_cross_surface_zero_contradiction(
     card_doc: Dict[str, Any],
 ) -> Dict[str, Any]:
     """Invariant 07: Verify no opposite-side PLAY contradiction vs connected_workflow dossiers."""
-    sniper_by_matchup: Dict[str, str] = {
-        str(sp.get("matchup") or ""): str(sp.get("selection") or "").strip().upper()
+    sniper_by_matchup: Dict[str, Dict[str, str]] = {
+        str(sp.get("matchup") or ""): {
+            "market": str(sp.get("market") or "SPREAD").strip().upper(),
+            "selection": str(sp.get("selection") or "").strip().upper(),
+        }
         for sp in (card_doc.get("sniper_card") or [])
     }
     contradictions: List[str] = []
@@ -540,19 +586,45 @@ def inv_07_cross_surface_zero_contradiction(
         except Exception:
             continue
         m_str = str(d.get("matchup") or "").replace(" ", "")
-        sniper_sel = sniper_by_matchup.get(m_str)
-        if not sniper_sel:
+        sniper_entry = sniper_by_matchup.get(m_str)
+        if not sniper_entry:
             continue
-        sniper_team = sniper_sel.split()[0]
+        sniper_mkt = sniper_entry["market"]
+        sniper_sel = sniper_entry["selection"]
         s5 = d.get("stage5_360_conjunction_gate") or {}
-        for gl in s5.get("game_line_evaluations") or []:
-            if str(gl.get("market") or "").upper() != "SPREAD":
-                continue
-            if str(gl.get("decision") or "").upper() == "PLAY":
-                gl_sel = str(gl.get("selection") or "").strip().upper()
-                gl_team = gl_sel.split()[0] if gl_sel else ""
-                if gl_team and gl_team != sniper_team:
-                    contradictions.append(f"{m_str}:sniper={sniper_sel}_vs_dossier={gl_sel}")
+        if sniper_mkt in ("SPREAD", "MONEYLINE"):
+            sniper_team = sniper_sel.split()[0] if sniper_sel else ""
+            for gl in s5.get("game_line_evaluations") or []:
+                if str(gl.get("market") or "").upper() != "SPREAD":
+                    continue
+                if str(gl.get("decision") or "").upper() == "PLAY":
+                    gl_sel = str(gl.get("selection") or "").strip().upper()
+                    gl_team = gl_sel.split()[0] if gl_sel else ""
+                    if gl_team and sniper_team and gl_team != sniper_team:
+                        contradictions.append(f"{m_str}:sniper={sniper_sel}_vs_dossier={gl_sel}")
+        elif sniper_mkt == "TOTAL":
+            sniper_dir = "UNDER" if (" UNDER " in f" {sniper_sel} " or sniper_sel.startswith("UNDER ")) else "OVER"
+            for gl in s5.get("game_line_evaluations") or []:
+                if str(gl.get("market") or "").upper() != "TOTAL":
+                    continue
+                if str(gl.get("decision") or "").upper() == "PLAY":
+                    gl_sel = str(gl.get("selection") or "").strip().upper()
+                    gl_dir = "UNDER" if (" UNDER " in f" {gl_sel} " or gl_sel.startswith("UNDER ")) else "OVER"
+                    if gl_dir != sniper_dir:
+                        contradictions.append(f"{m_str}:sniper={sniper_sel}_vs_dossier={gl_sel}")
+        elif sniper_mkt == "PLAYER_PROP":
+            sniper_dir = "UNDER" if " UNDER " in f" {sniper_sel} " else "OVER"
+            ranked = ((s5.get("coach_first_books_last_and_anchor_parlays") or {}).get("ranked_prop_comparisons") or [])
+            for rc in ranked:
+                if not isinstance(rc, dict) or not (rc.get("antigrift_passed") is True and rc.get("sniper_stage5_eligible") is True):
+                    continue
+                ath_up = str(rc.get("athlete") or "").strip().upper()
+                short_mkt_up = str(rc.get("market") or "").replace(" (incl. overtime)", "").replace("Total ", "").strip().upper()
+                prefix_up = f"{ath_up} {short_mkt_up} "
+                if ath_up and short_mkt_up and sniper_sel.startswith(prefix_up):
+                    rc_dir = str(rc.get("lean") or "").strip().upper()
+                    if rc_dir in ("OVER", "UNDER") and rc_dir != sniper_dir:
+                        contradictions.append(f"{m_str}:sniper={sniper_sel}_vs_dossier={ath_up}_{short_mkt_up}_{rc_dir}")
 
     return {
         "id": "inv_07_cross_surface_zero_contradiction",

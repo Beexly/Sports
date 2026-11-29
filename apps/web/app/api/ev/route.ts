@@ -16,9 +16,13 @@ export interface EvOpportunityRow {
   readonly stat_display: string;
   readonly stat_key: string;
   readonly direction: string;
+  readonly line?: number;
   readonly soft_line: number;
   readonly sharp_line: number;
   readonly line_gap?: number;
+  readonly pinnacle_over_odds?: number;
+  readonly pinnacle_under_odds?: number;
+  readonly pinnacle_matchup_id?: number;
   readonly fair_prob: number;
   readonly conviction_score: number;
   readonly ev_5flex_pct: number;
@@ -52,10 +56,126 @@ export interface EvBoardPayload {
 
 const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
 const LAST_GOOD_LIVE_TTL_MS = 15 * 60 * 1000;
+const MAX_SNAPSHOT_AGE_MINUTES = 15;
+const MIN_EV_5FLEX_PCT = 3.0;
+const BREAKEVEN_5_FLEX = 0.5434;
+const BREAKEVEN_6_FLEX = 0.5421;
+
 let cachedBoard: { expiresAt: number; payload: EvBoardPayload } | null = null;
 let lastGoodLiveBoard: { capturedAt: number; payload: EvBoardPayload } | null = null;
 
-function readDiskEvBoard(): EvBoardPayload | null {
+function asciiClean(raw: string): string {
+  return raw
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, "")
+    .trim();
+}
+
+function normalizeName(raw: string): string {
+  return asciiClean(raw)
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\b(jr|sr|ii|iii|iv)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const HARD_SCRATCHED_PLAYERS = new Set(["tee higgins"]);
+
+function loadStage0NflScratchedSet(): Set<string> {
+  const out = new Set<string>(HARD_SCRATCHED_PLAYERS);
+  const candidates = [
+    path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w12.json"),
+    path.resolve(process.cwd(), "..", "..", "data", "nflverse", "stage0_truth_s2026_w12.json"),
+  ];
+  for (const p of candidates) {
+    try {
+      if (!fs.existsSync(p)) continue;
+      const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as {
+        excluded_players?: Array<string | { player_name?: string; name?: string }>;
+      };
+      for (const entry of parsed.excluded_players ?? []) {
+        const raw =
+          typeof entry === "string"
+            ? entry
+            : entry?.player_name || entry?.name || "";
+        const norm = normalizeName(raw);
+        if (norm) out.add(norm);
+      }
+      break;
+    } catch {
+      // Ignore unreadable stage0 file
+    }
+  }
+  return out;
+}
+
+function computeVerifiedAgeMinutes(rawTimestamp: string | null | undefined, nowMs: number): number | null {
+  if (!rawTimestamp) return null;
+  const parsedMs = Date.parse(rawTimestamp);
+  if (!Number.isFinite(parsedMs)) return null;
+  const rawAgeMin = (nowMs - parsedMs) / 60_000;
+  if (rawAgeMin < -5 || rawAgeMin >= MAX_SNAPSHOT_AGE_MINUTES) return null;
+  return Math.round(Math.max(0, rawAgeMin) * 10) / 10;
+}
+
+function sanitizeDiskPayload(
+  payload: EvBoardPayload,
+  nowMs: number,
+  nflScratched: Set<string>,
+): EvBoardPayload | null {
+  const boardAgeMin = computeVerifiedAgeMinutes(payload.generated_at, nowMs);
+  if (boardAgeMin === null) {
+    return null;
+  }
+
+  const cleanEdges: EvOpportunityRow[] = [];
+  for (const e of payload.edges) {
+    const normPlayer = normalizeName(e.player_name);
+    if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
+    if (e.sport === "NFL" && nflScratched.has(normPlayer)) continue;
+    if (EXCLUDED_CROSSBOOK_STATS.has(e.stat_key)) continue;
+    if (e.edge_type !== "SHARP_VS_SOFT" || e.compare_book !== "Pinnacle") continue;
+    if (typeof e.team !== "string" || e.team.trim().length === 0) continue;
+    if (typeof e.soft_line !== "number" || !Number.isFinite(e.soft_line)) continue;
+    if (typeof e.sharp_line !== "number" || !Number.isFinite(e.sharp_line)) continue;
+    if (typeof e.ev_5flex_pct !== "number" || !Number.isFinite(e.ev_5flex_pct) || e.ev_5flex_pct < MIN_EV_5FLEX_PCT) {
+      continue;
+    }
+    if (e.snapshot_age_minutes === null || !Number.isFinite(e.snapshot_age_minutes) || e.snapshot_age_minutes < 0) {
+      continue;
+    }
+    const effectiveAge = Math.round(Math.max(boardAgeMin, e.snapshot_age_minutes) * 10) / 10;
+    if (effectiveAge >= MAX_SNAPSHOT_AGE_MINUTES) continue;
+
+    cleanEdges.push({
+      ...e,
+      line: e.soft_line,
+      snapshot_age_minutes: effectiveAge,
+    });
+  }
+
+  const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+  for (const e of cleanEdges) {
+    bySport[e.sport] = (bySport[e.sport] ?? 0) + 1;
+  }
+  const slips = buildCorrelatedSlips(cleanEdges, 8);
+  return {
+    ...payload,
+    counts: {
+      total_edges: cleanEdges.length,
+      sharp_vs_soft: cleanEdges.length,
+      cross_book_gaps: 0,
+      correlated_slips: slips.length,
+      by_sport: bySport,
+    },
+    edges: cleanEdges,
+    correlated_slips: slips,
+  };
+}
+
+function readDiskEvBoard(nowMs: number, nflScratched: Set<string>): EvBoardPayload | null {
   const candidates = [
     path.resolve(process.cwd(), "data", "ev", "live_ev_board.json"),
     path.resolve(process.cwd(), "..", "..", "data", "ev", "live_ev_board.json"),
@@ -65,22 +185,13 @@ function readDiskEvBoard(): EvBoardPayload | null {
       if (!fs.existsSync(p)) continue;
       const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as EvBoardPayload;
       if (parsed && Array.isArray(parsed.edges)) {
-        return parsed;
+        return sanitizeDiskPayload(parsed, nowMs, nflScratched);
       }
     } catch {
       // Ignore unreadable cache file
     }
   }
   return null;
-}
-
-function normalizeName(raw: string): string {
-  return raw
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\b(jr|sr|ii|iii|iv)\b/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 const STAT_ALIASES: Readonly<Record<string, string>> = {
@@ -90,33 +201,55 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   pass_yds: "pass_yds",
   passing_tds: "pass_tds",
   pass_tds: "pass_tds",
+  touchdown_passes: "pass_tds",
   passing_attempts: "pass_att",
   pass_attempts: "pass_att",
+  passing_att: "pass_att",
   pass_att: "pass_att",
   passing_completions: "pass_completions",
   pass_completions: "pass_completions",
+  passing_comps: "pass_completions",
   completions: "pass_completions",
+  pass_comp: "pass_completions",
+  passing_interceptions: "pass_ints",
+  passing_ints: "pass_ints",
+  pass_ints: "pass_ints",
+  interceptions: "pass_ints",
+  ints: "pass_ints",
+  int: "pass_ints",
   rushing_yds: "rush_yds",
   rush_yards: "rush_yds",
   rushing_yards: "rush_yds",
   rush_yds: "rush_yds",
   rushing_attempts: "rush_att",
   rush_attempts: "rush_att",
+  rushing_att: "rush_att",
   rush_att: "rush_att",
+  carries: "rush_att",
   receiving_yds: "rec_yds",
   receiving_yards: "rec_yds",
   rec_yards: "rec_yds",
   rec_yds: "rec_yds",
+  receiving_rec: "receptions",
   receptions: "receptions",
   rush_plus_rec_yds: "rush_rec_yds",
   rushing_receiving_yards: "rush_rec_yds",
+  rushing_and_receiving_yds: "rush_rec_yds",
+  rush_and_rec_yds: "rush_rec_yds",
   rush_receiving_yds: "rush_rec_yds",
+  rush_rec_yards: "rush_rec_yds",
   rush_rec_yds: "rush_rec_yds",
   pass_rush_yds: "pass_rush_yds",
   passing_rushing_yards: "pass_rush_yds",
+  passing_and_rushing_yds: "pass_rush_yds",
+  passing_plus_rushing_yards: "pass_rush_yds",
   longest_reception: "long_rec",
+  receiving_long: "long_rec",
   longest_rush: "long_rush",
+  rushing_long: "long_rush",
   longest_completion: "long_comp",
+  longest_passing_completion: "long_comp",
+  passing_long: "long_comp",
   fantasy_score: "fantasy_score",
   fantasy_points: "fantasy_points",
   fp: "fp",
@@ -131,7 +264,9 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   pts_rebs_asts: "pra",
   points_rebs_asts: "pra",
   pra: "pra",
+  threes_made: "threes",
   three_pointers_made: "threes",
+  three_points_made: "threes",
   "3_pt_made": "threes",
   threes: "threes",
   rebs_asts: "rebs_asts",
@@ -149,9 +284,19 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   goals_allowed: "goals_allowed",
   blocked_shots: "blocked_shots",
   goals: "goals",
+  field_goals: "fg_made",
   field_goals_made: "fg_made",
   fg_made: "fg_made",
+  extra_points_made: "xp_made",
+  xp_made: "xp_made",
   kicking_points: "kicking_points",
+  tackles_plus_assists: "tackles_assists",
+  tackles_and_assists: "tackles_assists",
+  tackles: "tackles",
+  sacks: "sacks",
+  touchdowns: "anytime_td",
+  anytime_tds: "anytime_td",
+  rush_rec_tds: "anytime_td",
 };
 
 // PrizePicks (full PPR) and Underdog (half PPR) use incompatible scoring rules,
@@ -168,6 +313,7 @@ export const SAME_TEAM_CORRELATIONS: Readonly<Record<string, number>> = {
   "pass_tds|rec_yds": 0.35,
   "pass_att|receptions": 0.34,
   "pass_completions|receptions": 0.38,
+  "pass_comp|receptions": 0.38,
   "pass_tds|receptions": 0.28,
   "pts|ast": 0.24,
   "threes|ast": 0.22,
@@ -191,6 +337,7 @@ export function buildCorrelatedSlips(
 ): CorrelatedSlipRow[] {
   const byTeam = new Map<string, EvOpportunityRow[]>();
   for (const edge of edges) {
+    if (HARD_SCRATCHED_PLAYERS.has(normalizeName(edge.player_name))) continue;
     const team = (edge.team || "").trim().toUpperCase();
     if (!team) continue;
     const key = `${edge.sport.toUpperCase()}|${team}`;
@@ -241,229 +388,681 @@ export function buildCorrelatedSlips(
     .slice(0, maxSlips);
 }
 
-function normStat(raw: string): string {
-  const k = raw.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
-  return STAT_ALIASES[k] ?? k;
+function normStat(raw: string, sport = ""): string {
+  let k = asciiClean(raw)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/_incl_overtime$/g, "")
+    .replace(/^total_/g, "")
+    .replace(/^_+|_+$/g, "");
+  if (sport === "NFL" && k === "assists") {
+    return "def_assists";
+  }
+  k = STAT_ALIASES[k] ?? k;
+  return k;
 }
 
-const DISCRETE_COUNT_STATS = new Set([
-  "receptions",
-  "pass_tds",
-  "threes",
-  "sog",
-  "goals",
-  "blocked_shots",
-  "fg_made",
-  "ast",
-  "reb",
-]);
+const DISCRETE_DISPERSION_R: Readonly<Record<string, number>> = {
+  receptions: 5.5,
+  pass_tds: 8.0,
+  pass_ints: 10.0,
+  ints: 10.0,
+  rush_att: 7.5,
+  pass_att: 14.0,
+  pass_completions: 12.0,
+  pass_comp: 12.0,
+  threes: 4.2,
+  sog: 5.8,
+  goals: 4.5,
+  saves: 16.0,
+  reb: 8.5,
+  ast: 6.5,
+  fg_made: 5.0,
+};
 
-function estimateScaleAwareFairProb(statKey: string, softLine: number, sharpLine: number): number {
-  const gap = Math.abs(sharpLine - softLine);
-  const base = Math.max(0.75, (softLine + sharpLine) * 0.5);
-  // Discrete count stats have std ~ sqrt(mean * 1.18); yardage stats have std ~ 0.34 * mean + 6
-  const sigma = DISCRETE_COUNT_STATS.has(statKey)
-    ? Math.sqrt(base * 1.18)
-    : Math.max(4.5, base * 0.32 + 5.0);
-  const zShift = gap / Math.max(0.65, sigma);
-  const p = 1 / (1 + Math.exp(-1.58 * zShift));
-  return Math.min(0.645, Math.max(0.535, p));
+const CONTINUOUS_SIGMA: Readonly<Record<string, number>> = {
+  pass_yds: 64.0,
+  rec_yds: 28.0,
+  rush_yds: 24.0,
+  rush_rec_yds: 31.0,
+  pts: 6.8,
+  pra: 9.2,
+};
+
+function negBinPmf(k: number, mu: number, r: number): number {
+  if (k < 0 || mu <= 0) {
+    return k === 0 && mu <= 0 ? 1.0 : 0.0;
+  }
+  const p = r / (r + mu);
+  let logComb = 0;
+  for (let i = 0; i < k; i += 1) {
+    logComb += Math.log((r + i) / (i + 1));
+  }
+  return Math.exp(logComb + r * Math.log(p) + k * Math.log(1.0 - p));
 }
 
-async function sleepMs(ms: number): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, ms));
+/** BK-524 Sport x Stat Scale-Aware Discrete NegBin / Logistic-t6 Line-Gap Pricing */
+function computeScaleAwareConditionalWinProb(
+  statKey: string,
+  softLine: number,
+  sharpLine: number,
+  direction: "OVER" | "UNDER",
+  sharpFairOverAtSharpLine: number,
+): number {
+  const isIntegerLine = Math.abs(softLine - Math.round(softLine)) < 1e-6;
+  const r = DISCRETE_DISPERSION_R[statKey];
+  let pOver = 0.5;
+  let pUnder = 0.5;
+
+  if (r !== undefined) {
+    const pTarget = Math.min(0.92, Math.max(0.08, sharpFairOverAtSharpLine));
+    const sharpIsInt = Math.abs(sharpLine - Math.round(sharpLine)) < 1e-6;
+    const condOverAtSharp = (muCand: number): number => {
+      if (sharpIsInt) {
+        const ks = Math.max(0, Math.round(sharpLine));
+        let pLt = 0;
+        for (let k = 0; k < ks; k += 1) pLt += negBinPmf(k, muCand, r);
+        const pEq = negBinPmf(ks, muCand, r);
+        const pGt = Math.max(0, 1.0 - pLt - pEq);
+        return pGt / Math.max(1e-9, pGt + pLt);
+      }
+      const kf = Math.floor(sharpLine);
+      let pLe = 0;
+      for (let k = 0; k <= kf; k += 1) pLe += negBinPmf(k, muCand, r);
+      return Math.max(0, 1.0 - pLe);
+    };
+
+    let loM = 0.05;
+    let hiM = Math.max(15.0, sharpLine * 3.0 + 10.0);
+    for (let iter = 0; iter < 40; iter += 1) {
+      const midM = 0.5 * (loM + hiM);
+      if (condOverAtSharp(midM) < pTarget) loM = midM;
+      else hiM = midM;
+    }
+    const mu = 0.5 * (loM + hiM);
+    const kLine = Math.round(softLine);
+    if (isIntegerLine) {
+      let pLess = 0;
+      for (let k = 0; k < Math.max(0, kLine); k += 1) pLess += negBinPmf(k, mu, r);
+      const pPush = kLine >= 0 ? negBinPmf(kLine, mu, r) : 0;
+      pOver = Math.max(0, 1.0 - pLess - pPush);
+      pUnder = pLess;
+    } else {
+      const kFloor = Math.floor(softLine);
+      let pLe = 0;
+      for (let k = 0; k <= Math.max(0, kFloor); k += 1) pLe += negBinPmf(k, mu, r);
+      pUnder = pLe;
+      pOver = Math.max(0, 1.0 - pUnder);
+    }
+  } else {
+    const sigma = CONTINUOUS_SIGMA[statKey] ?? Math.max(3.5, 0.28 * Math.max(1.0, sharpLine));
+    const p0 = Math.min(0.92, Math.max(0.08, sharpFairOverAtSharpLine));
+    const sScale = sigma / 1.702;
+    const muImplied = sharpLine + sScale * Math.log(p0 / (1.0 - p0));
+    if (isIntegerLine) {
+      const cdfHi = 1.0 / (1.0 + Math.exp(-(softLine + 0.5 - muImplied) / sScale));
+      const cdfLo = 1.0 / (1.0 + Math.exp(-(softLine - 0.5 - muImplied) / sScale));
+      pOver = Math.max(0, 1.0 - cdfHi);
+      pUnder = Math.max(0, cdfLo);
+    } else {
+      const cdfL = 1.0 / (1.0 + Math.exp(-(softLine - muImplied) / sScale));
+      pOver = Math.max(0, 1.0 - cdfL);
+      pUnder = Math.max(0, cdfL);
+    }
+  }
+
+  const pWin = direction === "OVER" ? pOver : pUnder;
+  const pLoss = direction === "OVER" ? pUnder : pOver;
+  return pWin / Math.max(1e-9, pWin + pLoss);
 }
 
-async function fetchPrizePicksWithRetry(ppId: number): Promise<Response> {
-  const url = `https://partner-api.prizepicks.com/projections?league_id=${ppId}&per_page=500&single_stat=true`;
-  const first = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-    signal: AbortSignal.timeout(3000),
-  });
-  if (first.status !== 429) return first;
-  await sleepMs(200);
-  return fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-    signal: AbortSignal.timeout(3000),
-  });
+function americanToImplied(odds: number): number | null {
+  if (!Number.isFinite(odds) || odds === 0) return null;
+  if (odds < 0) return -odds / (-odds + 100);
+  return 100 / (odds + 100);
 }
 
-async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
-  const sports: Array<{ sport: string; ppId: number; udId: string; delayMs: number }> = [
-    { sport: "NFL", ppId: 9, udId: "NFL", delayMs: 0 },
-    { sport: "NBA", ppId: 7, udId: "NBA", delayMs: 120 },
-    { sport: "NHL", ppId: 8, udId: "NHL", delayMs: 240 },
-  ];
-  const edges: EvOpportunityRow[] = [];
-  const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+interface SharpPinnaclePropEntry {
+  readonly sport: string;
+  readonly playerName: string;
+  readonly statDisplay: string;
+  readonly statKey: string;
+  readonly line: number;
+  readonly overOdds: number;
+  readonly underOdds: number;
+  readonly pOverDevig: number;
+  readonly pUnderDevig: number;
+  readonly matchupId: number;
+  readonly startMs: number;
+  readonly ageMinutes: number;
+}
 
-  // Fetch all 3 leagues concurrently with a 120ms stagger to avoid 429 throttling
-  // while keeping /ev cold load under 2 seconds.
+const PINNACLE_ARCADIA_LEAGUES: ReadonlyArray<{ readonly sport: string; readonly leagueId: number }> = [
+  { sport: "NFL", leagueId: 889 },
+  { sport: "NBA", leagueId: 487 },
+  { sport: "NHL", leagueId: 1456 },
+];
+
+async function fetchSharpPinnacleArcadiaProps(
+  nowMs: number,
+  nflScratched: Set<string>,
+): Promise<Map<string, SharpPinnaclePropEntry>> {
+  const map = new Map<string, SharpPinnaclePropEntry>();
+
   await Promise.allSettled(
-    sports.map(async ({ sport, ppId, udId, delayMs }) => {
-      if (delayMs > 0) await sleepMs(delayMs);
-      const [ppRes, udRes] = await Promise.all([
-        fetchPrizePicksWithRetry(ppId),
-        fetch(`https://api.underdogfantasy.com/v2/over_under_lines?product=fantasy&sport_id=${udId}`, {
+    PINNACLE_ARCADIA_LEAGUES.map(async ({ sport, leagueId }) => {
+      const [muRes, mkRes] = await Promise.all([
+        fetch(`https://guest.api.arcadia.pinnacle.com/0.1/leagues/${leagueId}/matchups`, {
           headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          signal: AbortSignal.timeout(3000),
+          signal: AbortSignal.timeout(4500),
+        }),
+        fetch(`https://guest.api.arcadia.pinnacle.com/0.1/leagues/${leagueId}/markets/straight`, {
+          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+          signal: AbortSignal.timeout(4500),
         }),
       ]);
-      if (!ppRes.ok || !udRes.ok) return;
-      const [ppJson, udJson] = (await Promise.all([ppRes.json(), udRes.json()])) as [
+      if (!muRes.ok || !mkRes.ok) return;
+
+      const headerDate = mkRes.headers.get("date") || muRes.headers.get("date");
+      const ageMinutes = computeVerifiedAgeMinutes(headerDate, nowMs);
+      if (ageMinutes === null) return;
+
+      const matchups = (await muRes.json()) as Array<{
+        id?: number;
+        parentId?: number | null;
+        startTime?: string;
+        special?: { category?: string; description?: string };
+        participants?: Array<{ id?: number; name?: string }>;
+      }>;
+      const markets = (await mkRes.json()) as Array<{
+        matchupId?: number;
+        type?: string;
+        isAlternate?: boolean | null;
+        cutoffAt?: string;
+        prices?: Array<{ participantId?: number; points?: unknown; price?: unknown }>;
+      }>;
+      if (!Array.isArray(matchups) || !Array.isArray(markets)) return;
+
+      const muById = new Map<number, (typeof matchups)[number]>();
+      for (const m of matchups) {
+        if (typeof m.id === "number") muById.set(m.id, m);
+      }
+
+      for (const mk of markets) {
+        if (mk.type !== "total" || mk.isAlternate === true || typeof mk.matchupId !== "number") {
+          continue;
+        }
+        const mu = muById.get(mk.matchupId);
+        if (!mu || mu.special?.category !== "Player Props") continue;
+
+        const parent = typeof mu.parentId === "number" ? muById.get(mu.parentId) : undefined;
+        const startIso = parent?.startTime || mu.startTime || mk.cutoffAt || "";
+        const startMs = startIso ? Date.parse(startIso) : Number.NaN;
+        if (!Number.isFinite(startMs) || startMs <= nowMs) continue;
+
+        const desc = asciiClean(mu.special.description ?? "");
+        const mDesc = desc.match(/^(.+?)\s+Total\s+(.+)$/);
+        if (!mDesc) continue;
+        const rawPlayer = (mDesc[1] ?? "").replace(/\s*\([A-Z]{2,5}\)\s*$/, "").trim();
+        const rawStat = (mDesc[2] ?? "").trim();
+        const normPlayer = normalizeName(rawPlayer);
+        if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
+        if (sport === "NFL" && nflScratched.has(normPlayer)) continue;
+
+        const statKey = normStat(rawStat, sport);
+        if (!statKey || statKey === "anytime_td" || EXCLUDED_CROSSBOOK_STATS.has(statKey)) {
+          continue;
+        }
+
+        const sideByPartId = new Map<number, "over" | "under">();
+        for (const p of mu.participants ?? []) {
+          const nmLow = (p.name ?? "").trim().toLowerCase();
+          if (typeof p.id === "number" && (nmLow === "over" || nmLow === "under")) {
+            sideByPartId.set(p.id, nmLow);
+          }
+        }
+
+        let overOdds = Number.NaN;
+        let underOdds = Number.NaN;
+        let overPts = Number.NaN;
+        let underPts = Number.NaN;
+        for (const pr of mk.prices ?? []) {
+          const side = typeof pr.participantId === "number" ? sideByPartId.get(pr.participantId) : undefined;
+          const pts = Number(pr.points);
+          const price = Number(pr.price);
+          if (side === "over" && Number.isFinite(pts) && Number.isFinite(price)) {
+            overPts = pts;
+            overOdds = price;
+          } else if (side === "under" && Number.isFinite(pts) && Number.isFinite(price)) {
+            underPts = pts;
+            underOdds = price;
+          }
+        }
+
+        if (
+          !Number.isFinite(overOdds) ||
+          !Number.isFinite(underOdds) ||
+          !Number.isFinite(overPts) ||
+          !Number.isFinite(underPts) ||
+          Math.abs(overPts - underPts) > 1e-6 ||
+          overPts <= 0 ||
+          Math.abs(overOdds) < 100 ||
+          Math.abs(underOdds) < 100
+        ) {
+          continue;
+        }
+
+        const impOver = americanToImplied(overOdds);
+        const impUnder = americanToImplied(underOdds);
+        if (impOver === null || impUnder === null || impOver + impUnder <= 0) continue;
+        const pOverDevig = impOver / (impOver + impUnder);
+        const pUnderDevig = 1 - pOverDevig;
+
+        map.set(`${sport}|${normPlayer}|${statKey}`, {
+          sport,
+          playerName: rawPlayer,
+          statDisplay: rawStat,
+          statKey,
+          line: overPts,
+          overOdds: Math.round(overOdds),
+          underOdds: Math.round(underOdds),
+          pOverDevig,
+          pUnderDevig,
+          matchupId: mk.matchupId,
+          startMs,
+          ageMinutes,
+        });
+      }
+    }),
+  );
+
+  return map;
+}
+
+interface SoftBookLineEntry {
+  readonly book: "PrizePicks" | "Underdog";
+  readonly sport: string;
+  readonly name: string;
+  readonly normPlayer: string;
+  readonly team: string;
+  readonly statDisplay: string;
+  readonly statKey: string;
+  readonly line: number;
+  readonly startMs: number;
+  readonly ageMinutes: number;
+}
+
+const PRIZEPICKS_LEAGUE_ID_TO_SPORT: Readonly<Record<string, string>> = {
+  "9": "NFL",
+  "7": "NBA",
+  "8": "NHL",
+  "15": "CFB",
+};
+
+async function fetchSinglePrizePicksMap(
+  nowMs: number,
+  nflScratched: Set<string>,
+): Promise<Map<string, SoftBookLineEntry>> {
+  const out = new Map<string, SoftBookLineEntry>();
+  try {
+    const url = "https://partner-api.prizepicks.com/projections?single_stat=true&per_page=1000";
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!res.ok) return out;
+    const headerAge = computeVerifiedAgeMinutes(res.headers.get("date"), nowMs);
+    if (headerAge === null) return out;
+
+    const ppJson = (await res.json()) as {
+      data?: Array<{
+        attributes?: {
+          odds_type?: string;
+          stat_type?: string;
+          line_score?: unknown;
+          start_time?: string;
+          status?: string;
+          is_promo?: boolean;
+          flash_sale_line_score?: unknown;
+        };
+        relationships?: {
+          new_player?: { data?: { id?: string } };
+          league?: { data?: { id?: string } };
+        };
+      }>;
+      included?: Array<{
+        type?: string;
+        id?: string;
+        attributes?: { display_name?: string; name?: string; team?: string };
+      }>;
+    };
+
+    const ppPlayers = new Map<string, { name: string; team: string }>();
+    for (const inc of ppJson.included ?? []) {
+      if (inc.type === "new_player" && inc.id) {
+        const name = asciiClean(inc.attributes?.display_name || inc.attributes?.name || "");
+        const team = asciiClean(inc.attributes?.team || "").toUpperCase();
+        if (name && !name.includes("+") && team) {
+          ppPlayers.set(inc.id, { name, team });
+        }
+      }
+    }
+
+    for (const row of ppJson.data ?? []) {
+      const leagueId = row.relationships?.league?.data?.id ?? "";
+      const sport = PRIZEPICKS_LEAGUE_ID_TO_SPORT[leagueId];
+      if (!sport) continue;
+
+      const attrs = row.attributes;
+      if (!attrs || (attrs.odds_type && attrs.odds_type !== "standard")) continue;
+      if (attrs.is_promo === true || attrs.flash_sale_line_score != null) continue;
+      if (attrs.status && attrs.status !== "pre_game") continue;
+
+      const rawStatType = asciiClean(attrs.stat_type ?? "");
+      if (!rawStatType || rawStatType.toLowerCase().includes("(combo)")) continue;
+
+      const startMs = attrs.start_time ? Date.parse(attrs.start_time) : Number.NaN;
+      if (!Number.isFinite(startMs) || startMs <= nowMs) continue;
+
+      const pid = row.relationships?.new_player?.data?.id;
+      const p = pid ? ppPlayers.get(pid) : undefined;
+      const line = Number(attrs.line_score);
+      if (!p || !p.team || !Number.isFinite(line)) continue;
+
+      const normPlayer = normalizeName(p.name);
+      if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
+      if (sport === "NFL" && nflScratched.has(normPlayer)) continue;
+
+      const statKey = normStat(rawStatType, sport);
+      if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
+      if (statKey.startsWith("period_") || /^(1h|1q|2h)_/i.test(statKey)) continue;
+
+      const mapKey = `${sport}|${normPlayer}|${statKey}`;
+      const prev = out.get(mapKey);
+      if (!prev || startMs < prev.startMs) {
+        out.set(mapKey, {
+          book: "PrizePicks",
+          sport,
+          name: p.name,
+          normPlayer,
+          team: p.team,
+          statDisplay: rawStatType,
+          statKey,
+          line,
+          startMs,
+          ageMinutes: headerAge,
+        });
+      }
+    }
+  } catch {
+    // Gracefully continue with Underdog + Pinnacle Arcadia when PrizePicks is rate-limited
+  }
+  return out;
+}
+
+async function fetchUnderdogMaps(
+  nowMs: number,
+  nflScratched: Set<string>,
+): Promise<Map<string, SoftBookLineEntry>> {
+  const out = new Map<string, SoftBookLineEntry>();
+  const sports = ["NFL", "NBA", "NHL"];
+
+  await Promise.allSettled(
+    sports.map(async (sport) => {
+      const res = await fetch(
+        `https://api.underdogfantasy.com/v2/over_under_lines?product=fantasy&sport_id=${sport}`,
         {
-          data?: Array<{
-            attributes?: {
-              odds_type?: string;
-              stat_type?: string;
-              line_score?: unknown;
-              updated_at?: string;
-              start_time?: string;
-              status?: string;
-              is_promo?: boolean;
-              flash_sale_line_score?: unknown;
+          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+          signal: AbortSignal.timeout(4500),
+        },
+      );
+      if (!res.ok) return;
+      const headerAge = computeVerifiedAgeMinutes(res.headers.get("date"), nowMs);
+      if (headerAge === null) return;
+
+      const udJson = (await res.json()) as {
+        games?: Array<{
+          id?: number | string;
+          abbreviated_title?: string;
+          away_team_id?: string;
+          home_team_id?: string;
+          scheduled_at?: string;
+          status?: string;
+        }>;
+        appearances?: Array<{
+          id?: string;
+          player_id?: string;
+          match_id?: number | string;
+          team_id?: string;
+        }>;
+        players?: Array<{
+          id?: string;
+          first_name?: string;
+          last_name?: string;
+          team_name?: string;
+          team?: string;
+          team_id?: string;
+        }>;
+        over_under_lines?: Array<{
+          status?: string;
+          stat_value?: unknown;
+          expires_at?: string;
+          over_under?: {
+            appearance_stat?: {
+              appearance_id?: string;
+              stat?: string;
+              display_stat?: string;
             };
-            relationships?: { new_player?: { data?: { id?: string } } };
-          }>;
-          included?: Array<{ type?: string; id?: string; attributes?: { display_name?: string; name?: string; team?: string } }>;
-        },
-        {
-          over_under_lines?: Array<{
-            status?: string;
-            stat_value?: unknown;
-            updated_at?: string;
-            expires_at?: string;
-            over_under?: { appearance_stat?: { appearance_id?: string; stat?: string; display_stat?: string } };
-            options?: Array<{ choice?: string; payout_multiplier?: unknown; decimal_price?: unknown }>;
-          }>;
-          appearances?: Array<{ id?: string; player_id?: string }>;
-          players?: Array<{ id?: string; first_name?: string; last_name?: string; team_name?: string; team?: string }>;
-        },
-      ];
+          };
+          options?: Array<{ choice?: string; payout_multiplier?: unknown }>;
+        }>;
+      };
 
-      const ppPlayers = new Map<string, { name: string; team: string }>();
-      for (const inc of ppJson.included ?? []) {
-        if (inc.type === "new_player" && inc.id) {
-          const name = inc.attributes?.display_name || inc.attributes?.name || "";
-          if (name && !name.includes("+")) ppPlayers.set(inc.id, { name, team: inc.attributes?.team || "" });
+      const teamIdToAbbr = new Map<string, string>();
+      const matchIdToStartMs = new Map<string, number>();
+      for (const g of udJson.games ?? []) {
+        const schedMs = g.scheduled_at ? Date.parse(g.scheduled_at) : Number.NaN;
+        if (g.id != null && Number.isFinite(schedMs)) {
+          matchIdToStartMs.set(String(g.id), schedMs);
         }
-      }
-      const ppMap = new Map<string, { name: string; team: string; stat: string; statKey: string; line: number; startMs: number }>();
-      for (const row of ppJson.data ?? []) {
-        const attrs = row.attributes;
-        if (!attrs || (attrs.odds_type && attrs.odds_type !== "standard")) continue;
-        if (attrs.is_promo === true || attrs.flash_sale_line_score != null) continue;
-        if (attrs.status && attrs.status !== "pre_game") continue;
-        const pid = row.relationships?.new_player?.data?.id;
-        const p = pid ? ppPlayers.get(pid) : undefined;
-        const line = Number(attrs.line_score);
-        if (!p || !attrs.stat_type || !Number.isFinite(line)) continue;
-        const statKey = normStat(attrs.stat_type);
-        if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
-        const startMs = attrs.start_time ? Date.parse(attrs.start_time) : Number.POSITIVE_INFINITY;
-        const mapKey = `${normalizeName(p.name)}|${statKey}`;
-        const prev = ppMap.get(mapKey);
-        if (!prev || startMs < prev.startMs) {
-          ppMap.set(mapKey, {
-            name: p.name,
-            team: p.team,
-            stat: attrs.stat_type,
-            statKey,
-            line,
-            startMs,
-          });
+        const parts = (g.abbreviated_title || "").split("@").map((s) => asciiClean(s).toUpperCase());
+        if (parts.length === 2 && parts[0] && parts[1]) {
+          if (g.away_team_id) teamIdToAbbr.set(g.away_team_id, parts[0]);
+          if (g.home_team_id) teamIdToAbbr.set(g.home_team_id, parts[1]);
         }
       }
 
-      const appToPl = new Map<string, string>();
+      const appMap = new Map<string, { playerId: string; startMs: number; teamAbbr: string }>();
       for (const a of udJson.appearances ?? []) {
-        if (a.id && a.player_id) appToPl.set(a.id, a.player_id);
+        if (!a.id || !a.player_id) continue;
+        const startMs =
+          a.match_id != null && matchIdToStartMs.has(String(a.match_id))
+            ? matchIdToStartMs.get(String(a.match_id))!
+            : Number.NaN;
+        const teamAbbr = a.team_id ? teamIdToAbbr.get(a.team_id) ?? "" : "";
+        appMap.set(a.id, { playerId: a.player_id, startMs, teamAbbr });
       }
+
       const udPlayers = new Map<string, { name: string; team: string }>();
       for (const pl of udJson.players ?? []) {
-        if (pl.id) {
-          udPlayers.set(pl.id, {
-            name: `${pl.first_name ?? ""} ${pl.last_name ?? ""}`.trim(),
-            team: pl.team_name || pl.team || "",
-          });
-        }
+        if (!pl.id) continue;
+        const resolvedTeam = asciiClean(
+          pl.team_name || pl.team || (pl.team_id ? teamIdToAbbr.get(pl.team_id) : "") || "",
+        ).toUpperCase();
+        udPlayers.set(pl.id, {
+          name: asciiClean(`${pl.first_name ?? ""} ${pl.last_name ?? ""}`),
+          team: resolvedTeam,
+        });
       }
 
-      const udSeen = new Set<string>();
       for (const item of udJson.over_under_lines ?? []) {
         if (item.status !== "active") continue;
         const opts = item.options ?? [];
+        if (opts.length < 2) continue;
         let nonStandardMult = false;
         for (const opt of opts) {
-          const mult = opt.payout_multiplier != null ? Number(opt.payout_multiplier) : NaN;
-          if (Number.isFinite(mult) && Math.abs(mult - 1.0) > 0.12) {
+          const mult = opt.payout_multiplier != null ? Number(opt.payout_multiplier) : Number.NaN;
+          if (!Number.isFinite(mult) || Math.abs(mult - 1.0) > 0.05) {
             nonStandardMult = true;
             break;
           }
         }
         if (nonStandardMult) continue;
+
         const line = Number(item.stat_value);
         const stat = item.over_under?.appearance_stat;
-        const pid = stat?.appearance_id ? appToPl.get(stat.appearance_id) : undefined;
-        const p = pid ? udPlayers.get(pid) : undefined;
-        const rawStat = stat?.stat || stat?.display_stat || "";
+        const app = stat?.appearance_id ? appMap.get(stat.appearance_id) : undefined;
+        const p = app ? udPlayers.get(app.playerId) : undefined;
+        const rawStat = asciiClean(stat?.stat || stat?.display_stat || "");
         if (!p || !rawStat || !Number.isFinite(line)) continue;
-        const statKey = normStat(rawStat);
+        if (rawStat.toLowerCase().startsWith("period_")) continue;
+
+        const resolvedTeam = p.team || app?.teamAbbr || "";
+        if (!resolvedTeam) continue;
+
+        const startMs = item.expires_at
+          ? Date.parse(item.expires_at)
+          : (app?.startMs ?? Number.NaN);
+        if (!Number.isFinite(startMs) || startMs <= nowMs) continue;
+
+        const normPlayer = normalizeName(p.name);
+        if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
+        if (sport === "NFL" && nflScratched.has(normPlayer)) continue;
+
+        const statKey = normStat(rawStat, sport);
         if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
-        const mapKey = `${normalizeName(p.name)}|${statKey}`;
-        if (udSeen.has(mapKey)) continue;
-        const pp = ppMap.get(mapKey);
-        if (!pp) continue;
-        const udMs = item.expires_at ? Date.parse(item.expires_at) : Number.NaN;
-        if (Number.isFinite(pp.startMs) && Number.isFinite(udMs) && Math.abs(pp.startMs - udMs) > 14 * 3600 * 1000) {
-          continue;
+
+        const mapKey = `${sport}|${normPlayer}|${statKey}`;
+        if (!out.has(mapKey)) {
+          out.set(mapKey, {
+            book: "Underdog",
+            sport,
+            name: p.name,
+            normPlayer,
+            team: resolvedTeam,
+            statDisplay: asciiClean(stat?.display_stat || rawStat),
+            statKey,
+            line,
+            startMs,
+            ageMinutes: headerAge,
+          });
         }
-        udSeen.add(mapKey);
-
-        const gap = Math.abs(pp.line - line);
-        const rel = gap / Math.max(1, Math.min(pp.line, line));
-        if (gap < 0.5 || (gap < 1.0 && rel < 0.04)) continue;
-
-        const pickPp = pp.line < line;
-        const softLine = pickPp ? pp.line : line;
-        const sharpLine = pickPp ? line : pp.line;
-        const fairProb = estimateScaleAwareFairProb(statKey, softLine, sharpLine);
-        const ev5 = ((fairProb - 0.5434) / 0.5434) * 100;
-        const ev6 = ((fairProb - 0.5421) / 0.5421) * 100;
-        if (ev6 < 3.0) continue;
-        edges.push({
-          id: `live_${sport}_${normalizeName(p.name)}_${statKey}`,
-          edge_type: "CROSS_BOOK_LINE_GAP",
-          sport,
-          book: pickPp ? "PrizePicks" : "Underdog",
-          compare_book: pickPp ? "Underdog" : "PrizePicks",
-          player_name: pp.name,
-          team: pp.team || p.team,
-          stat_display: pp.stat,
-          stat_key: statKey,
-          direction: "OVER",
-          soft_line: softLine,
-          sharp_line: sharpLine,
-          line_gap: Math.round(gap * 100) / 100,
-          fair_prob: Math.round(fairProb * 10000) / 10000,
-          conviction_score: Math.min(92, Math.max(55, Math.round(fairProb * 100))),
-          ev_5flex_pct: Math.round(ev5 * 100) / 100,
-          ev_6flex_pct: Math.round(ev6 * 100) / 100,
-          kelly_units: Math.round(Math.min(1.5, Math.max(0.25, ev5 * 0.08)) * 100) / 100,
-          snapshot_age_minutes: 0,
-        });
-        bySport[sport] = (bySport[sport] ?? 0) + 1;
       }
     }),
   );
 
-  edges.sort((a, b) => b.ev_5flex_pct - a.ev_5flex_pct);
-  const correlatedSlips = buildCorrelatedSlips(edges, 8);
+  return out;
+}
+
+function evaluateSharpVsSoftEdge(
+  soft: SoftBookLineEntry,
+  sharp: SharpPinnaclePropEntry,
+): EvOpportunityRow | null {
+  if (!soft.team || !Number.isFinite(soft.line) || !Number.isFinite(sharp.line)) {
+    return null;
+  }
+  const ageMinutes = Math.round(Math.max(soft.ageMinutes, sharp.ageMinutes) * 10) / 10;
+  if (!Number.isFinite(ageMinutes) || ageMinutes < 0 || ageMinutes >= MAX_SNAPSHOT_AGE_MINUTES) {
+    return null;
+  }
+
+  const gap = Math.abs(sharp.line - soft.line);
+  let direction: "OVER" | "UNDER";
+  let fairProb: number;
+
+  if (gap < 1e-6) {
+    direction = sharp.pOverDevig >= sharp.pUnderDevig ? "OVER" : "UNDER";
+    fairProb = Math.min(0.68, direction === "OVER" ? sharp.pOverDevig : sharp.pUnderDevig);
+  } else {
+    direction = soft.line < sharp.line ? "OVER" : "UNDER";
+    const sharpDirProb = direction === "OVER" ? sharp.pOverDevig : sharp.pUnderDevig;
+    if (Math.abs(soft.line - Math.round(soft.line)) < 1e-6 && gap <= 0.5 && sharpDirProb < 0.485) {
+      return null;
+    }
+    const condWin = computeScaleAwareConditionalWinProb(
+      soft.statKey,
+      soft.line,
+      sharp.line,
+      direction,
+      sharp.pOverDevig,
+    );
+    fairProb = Math.min(0.68, Math.max(sharpDirProb, condWin));
+  }
+
+  const ev5 = ((fairProb - BREAKEVEN_5_FLEX) / BREAKEVEN_5_FLEX) * 100;
+  const ev6 = ((fairProb - BREAKEVEN_6_FLEX) / BREAKEVEN_6_FLEX) * 100;
+  if (ev5 < MIN_EV_5FLEX_PCT) return null;
+
+  const slugPlayer = soft.normPlayer.replace(/\s+/g, "_");
+  return {
+    id: `sharp_${soft.sport}_${soft.book.toLowerCase()}_${slugPlayer}_${soft.statKey}`,
+    edge_type: "SHARP_VS_SOFT",
+    sport: soft.sport,
+    book: soft.book,
+    compare_book: "Pinnacle",
+    player_name: soft.name,
+    team: soft.team,
+    stat_display: soft.statDisplay || sharp.statDisplay,
+    stat_key: soft.statKey,
+    direction,
+    line: soft.line,
+    soft_line: soft.line,
+    sharp_line: sharp.line,
+    line_gap: Math.round(gap * 100) / 100,
+    pinnacle_over_odds: sharp.overOdds,
+    pinnacle_under_odds: sharp.underOdds,
+    pinnacle_matchup_id: sharp.matchupId,
+    fair_prob: Math.round(fairProb * 10000) / 10000,
+    conviction_score: Math.min(78, Math.max(56, Math.round(fairProb * 100))),
+    ev_5flex_pct: Math.round(ev5 * 100) / 100,
+    ev_6flex_pct: Math.round(ev6 * 100) / 100,
+    kelly_units: Math.round(Math.min(1.25, Math.max(0.25, ev5 * 0.08)) * 100) / 100,
+    snapshot_age_minutes: ageMinutes,
+  };
+}
+
+export async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
+  const nowMs = Date.now();
+  const nflScratched = loadStage0NflScratchedSet();
+
+  const [sharpPinnacleMap, ppMap, udMap] = await Promise.all([
+    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched),
+    fetchSinglePrizePicksMap(nowMs, nflScratched),
+    fetchUnderdogMaps(nowMs, nflScratched),
+  ]);
+
+  const edgesBySlot = new Map<string, EvOpportunityRow>();
+
+  for (const soft of [...ppMap.values(), ...udMap.values()]) {
+    const sharp = sharpPinnacleMap.get(`${soft.sport}|${soft.normPlayer}|${soft.statKey}`);
+    if (!sharp) continue;
+    if (Math.abs(soft.startMs - sharp.startMs) > 14 * 3600 * 1000) {
+      continue;
+    }
+    const candidate = evaluateSharpVsSoftEdge(soft, sharp);
+    if (candidate) {
+      const slotKey = `${candidate.sport}|${candidate.book}|${soft.normPlayer}|${soft.statKey}`;
+      edgesBySlot.set(slotKey, candidate);
+    }
+  }
+
+  const allSortedEdges = [...edgesBySlot.values()].sort(
+    (a, b) => b.ev_5flex_pct - a.ev_5flex_pct,
+  );
+  const edges = allSortedEdges.slice(0, 80);
+  const correlatedSlips = buildCorrelatedSlips(allSortedEdges, 8);
+
+  const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+  for (const edge of edges) {
+    bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
+  }
+
   return {
     generated_at: new Date().toISOString(),
     counts: {
       total_edges: edges.length,
-      cross_book_gaps: edges.length,
+      sharp_vs_soft: edges.length,
+      cross_book_gaps: 0,
       correlated_slips: correlatedSlips.length,
       by_sport: bySport,
     },
@@ -492,20 +1091,22 @@ export async function loadEvBoard(): Promise<EvBoardPayload> {
   if (cachedBoard && cachedBoard.expiresAt > now) {
     return cachedBoard.payload;
   }
-  const disk = readDiskEvBoard();
+  const nflScratched = loadStage0NflScratchedSet();
+  const disk = readDiskEvBoard(now, nflScratched);
   const recentGoodLive =
     lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS
       ? ({ ...lastGoodLiveBoard.payload, source: "live_cached" as const })
       : null;
   if (disk && disk.edges.length > 0 && !recentGoodLive) {
-    const ageMs = now - Date.parse(disk.generated_at);
-    if (Number.isFinite(ageMs) && ageMs < 30 * 60 * 1000) {
-      const enriched = { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const };
-      cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
-      return enriched;
-    }
+    const enriched = { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const };
+    cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
+    return enriched;
   }
-  const fallbackPayload = recentGoodLive ?? (disk ? { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const } : null);
+  const fallbackPayload =
+    recentGoodLive ??
+    (disk && disk.edges.length > 0
+      ? { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const }
+      : null);
   const livePromise = fetchLiveCrossBookBoard();
   const payload = await Promise.race([
     livePromise.then((live) => {
@@ -517,7 +1118,7 @@ export async function loadEvBoard(): Promise<EvBoardPayload> {
       return fallbackPayload ?? { ...live, source: "live" as const };
     }),
     new Promise<EvBoardPayload | null>((resolve) =>
-      setTimeout(() => resolve(fallbackPayload), 3600),
+      setTimeout(() => resolve(fallbackPayload), 5500),
     ),
   ]).then((fast) => fast ?? livePromise);
   void livePromise.then((live) => {

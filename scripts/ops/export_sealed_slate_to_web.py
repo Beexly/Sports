@@ -14,9 +14,13 @@ if str(REPO_ROOT / "src") not in sys.path:
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-DEFAULT_SOURCE_PATH = (
+WEEK11_SOURCE_PATH = (
     REPO_ROOT / "data" / "engine" / "week11_unified_sealed_projections_2026_11_18.json"
 )
+WEEK12_SOURCE_PATH = (
+    REPO_ROOT / "data" / "engine" / "week12_unified_sealed_projections_2026_11_29.json"
+)
+DEFAULT_SOURCE_PATH = WEEK12_SOURCE_PATH
 DEFAULT_OUTPUT_PATH = (
     REPO_ROOT / "apps" / "web" / "lib" / "slate" / "current-sealed-slate.json"
 )
@@ -166,7 +170,7 @@ def export_sealed_slate(
 
     covered_matchups: set[str] = set()
 
-    # Select prime IND @ HOU passes + ensure every Week 11 game has coverage.
+    prime_matchup = "IND @ HOU" if week == 11 else "NE @ LAC"
     for game in games:
         matchup = _ascii_clean(str(game["matchup"]))
         tpass_game_plays = [
@@ -174,7 +178,7 @@ def export_sealed_slate(
             for gp in game.get("game_plays", [])
             if gp.get("decision") == "TRANSPARENT_PASS"
         ]
-        if matchup == "IND @ HOU":
+        if matchup == prime_matchup:
             for gp in tpass_game_plays:
                 mkt_id = gp.get("market_id")
                 if mkt_id in ("full_game_spread", "full_game_total"):
@@ -271,13 +275,15 @@ def export_sealed_slate(
             covered_matchups.add(matchup)
 
     # Populate IDP and Anytime TD watchlists safely without leaking paid PLAY items.
-    tnf_game = games[0]
-    tnf_env = _build_game_environment_clause(tnf_game)
+    lead_game = next((g for g in games if str(g.get("matchup")) == prime_matchup), games[0])
+    lead_env = _build_game_environment_clause(lead_game)
+    window_tag = "TNF" if week == 11 else "Sunday/MNF"
+    closing_day = "Thursday" if week == 11 else "Sunday"
     watch_idp.append(
         {
-            "matchup": _ascii_clean(str(tnf_game["matchup"])),
+            "matchup": _ascii_clean(str(lead_game["matchup"])),
             "category": "IDP_SACKS",
-            "selection": "TNF Defensive Front Sack Watch (Member Card Sealed)",
+            "selection": f"{window_tag} Defensive Front Sack Watch (Member Card Sealed)",
             "decision": "ABSTAIN",
             "publishAllowed": False,
             "model_p": 0.5,
@@ -286,7 +292,7 @@ def export_sealed_slate(
             "model_median": 0.5,
             "rationale": _ascii_clean(
                 "Individual sack triggers remain sealed behind member access "
-                f"pending final offensive line actives. {tnf_env}"
+                f"pending final offensive line actives. {lead_env}"
             ),
             "confidence_display": "50/100",
             "market_line": 0.5,
@@ -296,9 +302,9 @@ def export_sealed_slate(
     )
     watch_atd.append(
         {
-            "matchup": _ascii_clean(str(tnf_game["matchup"])),
+            "matchup": _ascii_clean(str(lead_game["matchup"])),
             "category": "ANYTIME_TD",
-            "selection": "TNF Red-Zone Touchdown Watch (Member Card Sealed)",
+            "selection": f"{window_tag} Red-Zone Touchdown Watch (Member Card Sealed)",
             "decision": "ABSTAIN",
             "publishAllowed": False,
             "model_p": 0.5,
@@ -307,7 +313,7 @@ def export_sealed_slate(
             "model_median": 0.5,
             "rationale": _ascii_clean(
                 "Goal-line touchdown selections stay sealed behind member "
-                f"access; monitor Thursday closing prices. {tnf_env}"
+                f"access; monitor {closing_day} closing prices. {lead_env}"
             ),
             "confidence_display": "50/100",
             "market_line": 0.5,
@@ -318,7 +324,7 @@ def export_sealed_slate(
 
     if len(covered_matchups) != len(games):
         missing = sorted({str(g["matchup"]) for g in games} - covered_matchups)
-        raise RuntimeError(f"Unrepresented Week 11 matchups: {missing}")
+        raise RuntimeError(f"Unrepresented Week {week} matchups: {missing}")
 
     abstain_count = (
         len(watch_one_q) + len(watch_kicking) + len(watch_idp) + len(watch_atd)

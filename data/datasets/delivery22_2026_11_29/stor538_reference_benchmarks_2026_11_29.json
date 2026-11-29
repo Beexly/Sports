@@ -1,0 +1,522 @@
+{
+  "dataset": "stor538_reference_benchmarks_2026_11_29",
+  "generated_at_utc": "2026-11-29T08:33:09Z",
+  "repository": "https://github.com/supermariogiacomazzo/STOR538_WEBSITE",
+  "amendment_item": "AF",
+  "upstream_file_provenance": [
+    {
+      "repo_path": "MathleticsFiles/Football/Chapter-23/chart_DP.py",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Football/Chapter-23/chart_DP.py",
+      "size_bytes": 2373,
+      "sha256": "453a8e9cb6ffb82fa9f6fd64f452dd9c377e2666e8d8fd9a8c6b8da03cfd771a"
+    },
+    {
+      "repo_path": "MathleticsFiles/Football/Chapter-24/pat.csv",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Football/Chapter-24/pat.csv",
+      "size_bytes": 276372,
+      "sha256": "591eaf6759ace0dbca5e058d8a2ccbb08b1a62bd8a8cd25952013794d0ab796a"
+    },
+    {
+      "repo_path": "MathleticsFiles/Basketball/Chapter-38/up3-simulations.py",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Basketball/Chapter-38/up3-simulations.py",
+      "size_bytes": 2438,
+      "sha256": "f6e2b593e4f7cb17aaa192f1266d34a4b556908bb0ba1856900ffc2ed7f09b9d"
+    },
+    {
+      "repo_path": "MathleticsFiles/Baseball/Chapter-17/marcel.py",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Baseball/Chapter-17/marcel.py",
+      "size_bytes": 1862,
+      "sha256": "d275f5056645e976a749bc80e78ccda14fb3972bea847638b369118b9d598923"
+    },
+    {
+      "repo_path": "MathleticsFiles/Baseball/Chapter-17/marcel.csv",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/MathleticsFiles/Baseball/Chapter-17/marcel.csv",
+      "size_bytes": 70,
+      "sha256": "58f46a06ab52968b3debd332c176783e0439b1841a65a01d32b9d2601adb84c9"
+    },
+    {
+      "repo_path": "Playoff/Actual.csv",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/Actual.csv",
+      "size_bytes": 14927,
+      "sha256": "84917ce5f9f36265cc6e6f886aa4e6b8887ae0a0f9cfa73237b71d73ecc7cd92"
+    },
+    {
+      "repo_path": "Playoff/Class_Results.csv",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/Class_Results.csv",
+      "size_bytes": 612,
+      "sha256": "56b227a5244391f08536928d0432873abd363f3447c97851fb3f33e903c6525e"
+    },
+    {
+      "repo_path": "Playoff/Prediction Error.R",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/Prediction%20Error.R",
+      "size_bytes": 3522,
+      "sha256": "80b5309208b913620b4133f0dad14adf84ec600877691387b21aa3cc6b476f4a"
+    },
+    {
+      "repo_path": "Playoff/Predictions.csv",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/Predictions.csv",
+      "size_bytes": 1764,
+      "sha256": "1151ebe8d6034c958df31881e9f20918a54fb5e14adf55461c238dc807595e6c"
+    },
+    {
+      "repo_path": "Playoff/NFL Results Spreadsheet.xlsx",
+      "url": "https://raw.githubusercontent.com/supermariogiacomazzo/STOR538_WEBSITE/master/Playoff/NFL%20Results%20Spreadsheet.xlsx",
+      "size_bytes": 10955,
+      "sha256": "99e6a2eed23e90a897df3b23946ba56534760ddc2e019318e5482125d60ad392"
+    }
+  ],
+  "chart_dp_two_point_benchmark": {
+    "source_script": "MathleticsFiles/Football/Chapter-23/chart_DP.py",
+    "parameters": {
+      "npos_left_grid": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pre_conversion_margin_grid": [
+        -23,
+        22
+      ],
+      "td_score_prob_per_possession": 0.19,
+      "fg_score_prob_per_possession": 0.13,
+      "no_score_prob_per_possession": 0.68,
+      "pt2_conversion_prob": 0.5,
+      "pat_kick_prob": 0.94
+    },
+    "optimal_go_for_2_margins_by_possessions_left": {
+      "npos_1": [
+        -8,
+        -7
+      ],
+      "npos_2": [
+        -8,
+        -7,
+        -5,
+        -4,
+        -2,
+        -1,
+        1
+      ],
+      "npos_3": [
+        -16,
+        -15,
+        -14,
+        -11,
+        -8,
+        -7,
+        -5,
+        -4,
+        -2,
+        -1,
+        1,
+        4
+      ],
+      "npos_4": [
+        -16,
+        -15,
+        -14,
+        -11,
+        -8,
+        -7,
+        -5,
+        -4,
+        -2,
+        -1,
+        1,
+        4,
+        6,
+        7,
+        9
+      ],
+      "npos_5": [
+        -23,
+        -22,
+        -21,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -11,
+        -8,
+        -7,
+        -5,
+        -4,
+        -2,
+        -1,
+        1,
+        4,
+        6,
+        7,
+        9
+      ]
+    },
+    "win_prob_table_selected_margins": {
+      "-16": [
+        0.0,
+        0.0,
+        0.0,
+        0.00307,
+        0.00209,
+        0.01441
+      ],
+      "-15": [
+        0.0,
+        0.0,
+        0.0,
+        0.00614,
+        0.00417,
+        0.02056
+      ],
+      "-14": [
+        0.0,
+        0.0,
+        0.0,
+        0.01497,
+        0.01018,
+        0.03533
+      ],
+      "-11": [
+        0.0,
+        0.0,
+        0.0,
+        0.03581,
+        0.0263,
+        0.07504
+      ],
+      "-10": [
+        0.0,
+        0.0,
+        0.0,
+        0.04526,
+        0.03378,
+        0.09185
+      ],
+      "-9": [
+        0.0,
+        0.0,
+        0.0,
+        0.06191,
+        0.0455,
+        0.1186
+      ],
+      "-8": [
+        0.0,
+        0.0475,
+        0.0323,
+        0.11023,
+        0.08075,
+        0.16117
+      ],
+      "-5": [
+        0.0,
+        0.19,
+        0.13537,
+        0.271,
+        0.20305,
+        0.31124
+      ],
+      "-4": [
+        0.0,
+        0.19,
+        0.14155,
+        0.28241,
+        0.21917,
+        0.33267
+      ],
+      "-2": [
+        0.0,
+        0.32,
+        0.24284,
+        0.42711,
+        0.33666,
+        0.46537
+      ],
+      "-1": [
+        0.0,
+        0.32,
+        0.25133,
+        0.44033,
+        0.35668,
+        0.48874
+      ],
+      "0": [
+        0.5,
+        0.66,
+        0.49898,
+        0.62207,
+        0.49901,
+        0.60073
+      ],
+      "1": [
+        1.0,
+        1.0,
+        0.74867,
+        0.80456,
+        0.64303,
+        0.7137
+      ],
+      "3": [
+        1.0,
+        1.0,
+        0.80264,
+        0.8495,
+        0.71264,
+        0.77472
+      ],
+      "7": [
+        1.0,
+        1.0,
+        0.9354,
+        0.95607,
+        0.88435,
+        0.91537
+      ],
+      "8": [
+        1.0,
+        1.0,
+        0.9677,
+        0.97804,
+        0.91912,
+        0.94081
+      ]
+    },
+    "empirical_pat_csv_2009_2018": {
+      "n_td_conversion_events": 10328,
+      "pre_2015_rule_change_kick_rate": 0.99115,
+      "post_2015_rule_change_kick_rate": 0.94022,
+      "overall_2pt_success_rate_2009_2018": 0.51826
+    }
+  },
+  "up3_endgame_foul_vs_defend_benchmark": {
+    "source_script": "MathleticsFiles/Basketball/Chapter-38/up3-simulations.py",
+    "parameters": {
+      "ft_pct": 0.77,
+      "off_rebound_prob_pofr": 0.23,
+      "two_pt_make_prob_pcg2": 0.52,
+      "three_pt_make_prob_pcg3": 0.36,
+      "overtime_win_prob_pot": 0.5,
+      "nsim_outer": 10000,
+      "niter_inner": 1000
+    },
+    "exact_trailing_team_win_prob_when_fouled": {
+      "verbatim_script_tree_prob": 0.073618,
+      "corrected_line57_pcg3_tree_prob": 0.071109,
+      "leading_team_win_prob_foul_strategy": 0.928891,
+      "trailing_team_win_prob_if_defend_3pt_no_foul": 0.206496,
+      "leading_team_win_prob_if_defend_3pt_no_foul": 0.793504,
+      "code_audit_note": "Line 57 of up3-simulations.py uses pcg2 (0.52) instead of pcg3 (0.36) when diff > 1 on the missed-FT2 defensive-rebound branch; both exact tree values are recorded here."
+    }
+  },
+  "marcel_projection_benchmark": {
+    "source_script": "MathleticsFiles/Baseball/Chapter-17/marcel.py",
+    "parameters": {
+      "rate_year_weights_oldest_to_newest": [
+        3,
+        4,
+        5
+      ],
+      "playing_time_pa_weights_oldest_to_newest": [
+        0.0,
+        0.1,
+        0.5
+      ],
+      "playing_time_pa_intercept": 200.0,
+      "prior_pa_regression_constant": 1200.0,
+      "age_pivot": 29,
+      "age_under_29_per_year_slope": 0.006,
+      "age_over_29_per_year_slope": -0.003
+    },
+    "marcel_csv_verified_run": {
+      "player_age": 31,
+      "age_adjustment_factor": 0.994,
+      "weighted_player_hr_rate": 0.060158,
+      "weighted_league_hr_rate": 0.02909,
+      "player_reliability_weight": 0.863326,
+      "regressed_hr_per_pa": 0.055912,
+      "projected_pa": 599.5,
+      "projected_hr_unadjusted": 33.5193,
+      "projected_hr_age_adjusted": 33.31819
+    }
+  },
+  "playoff_multi_forecaster_benchmark": {
+    "nba_actual_dataset": {
+      "source": "Playoff/Actual.csv",
+      "n_games": 233,
+      "date_first": "Sat, Mar 14, 2026",
+      "date_last": "Sun, Apr 12, 2026",
+      "spread_home_minus_away_mean": 3.5107,
+      "spread_home_minus_away_sd": 18.4183,
+      "total_points_mean": 233.5451,
+      "total_points_sd": 20.3548,
+      "oreb_total_mean": 22.1888,
+      "oreb_total_sd": 5.2357,
+      "in_sample_median_constant_mae_baselines": {
+        "spread_mae": 14.897,
+        "total_mae": 16.0515,
+        "oreb_mae": 4.20601
+      }
+    },
+    "forecaster_class_results": {
+      "source": "Playoff/Class_Results.csv",
+      "scoring_script": "Playoff/Prediction Error.R",
+      "n_forecasters": 9,
+      "group_ids_present": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "missing_group_id": 7,
+      "best_overall_borda_group": 6,
+      "best_spread_group": 6,
+      "best_total_group": 8,
+      "best_oreb_group": 6,
+      "scale_corrupted_outlier_group": 5,
+      "untrimmed_mean_total_mae_across_groups": 27.41704,
+      "trimmed_excl_group5_mean_total_mae": 16.94135,
+      "leaderboard": [
+        {
+          "group_id": 6,
+          "spread_mae": 12.07097,
+          "spread_rank": 1,
+          "total_mae": 15.12901,
+          "total_rank": 2,
+          "oreb_mae": 4.12967,
+          "oreb_rank": 1,
+          "borda_mean_rank": 1.3333,
+          "beats_median_baseline_all_3": true
+        },
+        {
+          "group_id": 2,
+          "spread_mae": 12.50858,
+          "spread_rank": 2,
+          "total_mae": 15.31502,
+          "total_rank": 3,
+          "oreb_mae": 4.15193,
+          "oreb_rank": 4,
+          "borda_mean_rank": 3.0,
+          "beats_median_baseline_all_3": true
+        },
+        {
+          "group_id": 8,
+          "spread_mae": 12.61459,
+          "spread_rank": 3,
+          "total_mae": 14.71438,
+          "total_rank": 1,
+          "oreb_mae": 4.44833,
+          "oreb_rank": 7,
+          "borda_mean_rank": 3.6667,
+          "beats_median_baseline_all_3": false
+        },
+        {
+          "group_id": 1,
+          "spread_mae": 12.62545,
+          "spread_rank": 4,
+          "total_mae": 19.19947,
+          "total_rank": 8,
+          "oreb_mae": 4.13513,
+          "oreb_rank": 2,
+          "borda_mean_rank": 4.6667,
+          "beats_median_baseline_all_3": false
+        },
+        {
+          "group_id": 9,
+          "spread_mae": 13.63779,
+          "spread_rank": 6,
+          "total_mae": 17.67296,
+          "total_rank": 5,
+          "oreb_mae": 4.18876,
+          "oreb_rank": 5,
+          "borda_mean_rank": 5.3333,
+          "beats_median_baseline_all_3": false
+        },
+        {
+          "group_id": 10,
+          "spread_mae": 14.43803,
+          "spread_rank": 8,
+          "total_mae": 15.96028,
+          "total_rank": 4,
+          "oreb_mae": 4.2304,
+          "oreb_rank": 6,
+          "borda_mean_rank": 6.0,
+          "beats_median_baseline_all_3": false
+        },
+        {
+          "group_id": 3,
+          "spread_mae": 15.81769,
+          "spread_rank": 9,
+          "total_mae": 18.85003,
+          "total_rank": 7,
+          "oreb_mae": 4.14712,
+          "oreb_rank": 3,
+          "borda_mean_rank": 6.3333,
+          "beats_median_baseline_all_3": false
+        },
+        {
+          "group_id": 4,
+          "spread_mae": 13.98475,
+          "spread_rank": 7,
+          "total_mae": 18.68961,
+          "total_rank": 6,
+          "oreb_mae": 4.50195,
+          "oreb_rank": 8,
+          "borda_mean_rank": 7.0,
+          "beats_median_baseline_all_3": false
+        },
+        {
+          "group_id": 5,
+          "spread_mae": 12.79311,
+          "spread_rank": 5,
+          "total_mae": 111.22261,
+          "total_rank": 9,
+          "oreb_mae": 19.17295,
+          "oreb_rank": 9,
+          "borda_mean_rank": 7.6667,
+          "beats_median_baseline_all_3": false
+        }
+      ]
+    },
+    "nfl_playoff_spreadsheet_summary": {
+      "source": "Playoff/NFL Results Spreadsheet.xlsx",
+      "columns": [
+        "Week",
+        "Home",
+        "Away",
+        "Total Points",
+        "Spread",
+        "Total Passing Yards"
+      ],
+      "n_total_rows": 71,
+      "n_completed_week7_games": 15,
+      "week7_mean_total_points": 45.2,
+      "week7_mean_home_spread": 3.3333,
+      "week7_mean_total_passing_yards": 440.0
+    },
+    "mlb_predictions_template_summary": {
+      "source": "Playoff/Predictions.csv",
+      "columns": [
+        "Date",
+        "Home",
+        "Away",
+        "Spread",
+        "Runs",
+        "K"
+      ],
+      "n_scheduled_games": 60,
+      "date_range": [
+        "7/11/2026",
+        "7/18/2026"
+      ]
+    }
+  }
+}

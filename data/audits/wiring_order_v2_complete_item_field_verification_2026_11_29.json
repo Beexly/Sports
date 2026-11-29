@@ -1,0 +1,2552 @@
+{
+  "schema_version": "wiring_order_v2_complete_item_field_verification_v1",
+  "generated_at_utc": "2026-11-29T19:39:17Z",
+  "governing_directives": [
+    "WIRING-ORDER-2026-11-28.md (Items 1-6)",
+    "WIRING-ORDER-V2-CALIBRATION-2026-11-29.md (Standing Rules 1-5 + Items A-K)",
+    "WIRING-ORDER-V2-AMENDMENT-SQUEEZE-2026-11-29.md (Combinations 1-16 + Items L-AF + 81 Acceptance Fields)",
+    "DELIVERY-23-GROUPED-POINTER.md (Wiring Items #1-#5 + Citation Hygiene)"
+  ],
+  "citation_hygiene_enforcement": {
+    "unacquired_open_needed_books_never_cited_as_read": [
+      "Wong - Sharp Sports Betting (Bookey summary only; OPEN on needed list)",
+      "Peta - Trading Bases (SoBrief summary + promo page only; OPEN on needed list)",
+      "Winston, Nestler & Pelechrinis - Mathletics 2e (2-page Technometrics review only; OPEN on needed list)",
+      "Brumback - Fundamentals of Causal Inference with R (link served Peng Ding instead; OPEN on needed list)"
+    ],
+    "zero_false_read_citations_verified": true,
+    "pinnacle_seo_notebook_quarantined": true
+  },
+  "summary_counts": {
+    "total_items_verified": 163,
+    "wired_count": 163,
+    "not_wired_count": 0,
+    "squeeze_81_acceptance_fields_verified": 81,
+    "week12_context_packets_verified": 16,
+    "sunday_mnf_dossiers_verified": 11,
+    "mean_rizzo_combined_variance_reduction_pct_margin": 70.562,
+    "mean_rizzo_combined_variance_reduction_pct_total": 46.544,
+    "mean_rizzo_combined_variance_reduction_pct_win_prob": 42.222
+  },
+  "rizzo_11_game_variance_reduction_summary": [
+    {
+      "matchup": "NO @ CIN",
+      "artifact_path": "data/engine/connected_workflow_dossier_no_cin_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.10618,
+      "antithetic_cv_mc_se_margin": 0.059718,
+      "combined_variance_reduction_pct_margin": 68.368,
+      "combined_variance_reduction_pct_total": 42.213,
+      "combined_variance_reduction_pct_win_prob": 41.777,
+      "kl_sim_vs_analytic_nats": 1.01903,
+      "kl_vs_market_nats": 0.01614,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "NYG @ IND",
+      "artifact_path": "data/engine/connected_workflow_dossier_nyg_ind_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.125261,
+      "antithetic_cv_mc_se_margin": 0.068187,
+      "combined_variance_reduction_pct_margin": 70.367,
+      "combined_variance_reduction_pct_total": 45.0,
+      "combined_variance_reduction_pct_win_prob": 43.276,
+      "kl_sim_vs_analytic_nats": 0.251679,
+      "kl_vs_market_nats": 0.000561,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "NYJ @ MIA",
+      "artifact_path": "data/engine/connected_workflow_dossier_nyj_mia_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.116929,
+      "antithetic_cv_mc_se_margin": 0.064561,
+      "combined_variance_reduction_pct_margin": 69.515,
+      "combined_variance_reduction_pct_total": 45.946,
+      "combined_variance_reduction_pct_win_prob": 45.109,
+      "kl_sim_vs_analytic_nats": 0.183434,
+      "kl_vs_market_nats": 0.006819,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "ATL @ MIN",
+      "artifact_path": "data/engine/connected_workflow_dossier_atl_min_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.121306,
+      "antithetic_cv_mc_se_margin": 0.064109,
+      "combined_variance_reduction_pct_margin": 72.07,
+      "combined_variance_reduction_pct_total": 45.436,
+      "combined_variance_reduction_pct_win_prob": 45.934,
+      "kl_sim_vs_analytic_nats": 0.358841,
+      "kl_vs_market_nats": 0.020025,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "TEN @ JAX",
+      "artifact_path": "data/engine/connected_workflow_dossier_ten_jax_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.121641,
+      "antithetic_cv_mc_se_margin": 0.067113,
+      "combined_variance_reduction_pct_margin": 69.559,
+      "combined_variance_reduction_pct_total": 49.492,
+      "combined_variance_reduction_pct_win_prob": 34.716,
+      "kl_sim_vs_analytic_nats": 0.053937,
+      "kl_vs_market_nats": 0.011632,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "BAL @ HOU",
+      "artifact_path": "data/engine/connected_workflow_dossier_bal_hou_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.123282,
+      "antithetic_cv_mc_se_margin": 0.066379,
+      "combined_variance_reduction_pct_margin": 71.009,
+      "combined_variance_reduction_pct_total": 48.717,
+      "combined_variance_reduction_pct_win_prob": 45.789,
+      "kl_sim_vs_analytic_nats": 0.121042,
+      "kl_vs_market_nats": 0.065813,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "NE @ LAC",
+      "artifact_path": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.127526,
+      "antithetic_cv_mc_se_margin": 0.064179,
+      "combined_variance_reduction_pct_margin": 74.673,
+      "combined_variance_reduction_pct_total": 47.064,
+      "combined_variance_reduction_pct_win_prob": 45.026,
+      "kl_sim_vs_analytic_nats": 0.265142,
+      "kl_vs_market_nats": 0.008452,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "WAS @ ARI",
+      "artifact_path": "data/engine/connected_workflow_dossier_was_ari_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.115487,
+      "antithetic_cv_mc_se_margin": 0.064353,
+      "combined_variance_reduction_pct_margin": 68.949,
+      "combined_variance_reduction_pct_total": 43.898,
+      "combined_variance_reduction_pct_win_prob": 38.118,
+      "kl_sim_vs_analytic_nats": 0.378773,
+      "kl_vs_market_nats": 0.007715,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "SEA @ SF",
+      "artifact_path": "data/engine/connected_workflow_dossier_sea_sf_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.114165,
+      "antithetic_cv_mc_se_margin": 0.063227,
+      "combined_variance_reduction_pct_margin": 69.329,
+      "combined_variance_reduction_pct_total": 45.71,
+      "combined_variance_reduction_pct_win_prob": 42.098,
+      "kl_sim_vs_analytic_nats": 0.561976,
+      "kl_vs_market_nats": 0.072745,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "LV @ CLE",
+      "artifact_path": "data/engine/connected_workflow_dossier_lv_cle_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.113854,
+      "antithetic_cv_mc_se_margin": 0.061132,
+      "combined_variance_reduction_pct_margin": 71.171,
+      "combined_variance_reduction_pct_total": 50.64,
+      "combined_variance_reduction_pct_win_prob": 34.554,
+      "kl_sim_vs_analytic_nats": 0.329812,
+      "kl_vs_market_nats": 0.038562,
+      "forbid_delete1_jackknife_on_quantiles": true
+    },
+    {
+      "matchup": "CAR @ TB",
+      "artifact_path": "data/engine/connected_workflow_dossier_car_tb_week12.json",
+      "n_worlds": 10000,
+      "n_antithetic_pairs": 5000,
+      "plain_mc_se_margin": 0.128564,
+      "antithetic_cv_mc_se_margin": 0.069029,
+      "combined_variance_reduction_pct_margin": 71.171,
+      "combined_variance_reduction_pct_total": 47.868,
+      "combined_variance_reduction_pct_win_prob": 48.048,
+      "kl_sim_vs_analytic_nats": 0.0983,
+      "kl_vs_market_nats": 0.040679,
+      "forbid_delete1_jackknife_on_quantiles": true
+    }
+  ],
+  "squeeze_81_acceptance_fields_map": {
+    "as_of_ts": {
+      "item_id": "SQF-01",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.as_of_ts",
+      "live_value_sample": "2026-11-29T12:00:00Z",
+      "status": "WIRED"
+    },
+    "asset_provenance": {
+      "item_id": "SQF-02",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "asset_provenance",
+      "live_value_sample": "{\"RegularizationMethodsForSubsetARMASelection\": \"code_and_examples_only_sim_chain_broken\", \"BAYESIAN_SUBSET_TAR\": \"co...",
+      "status": "WIRED"
+    },
+    "baseline_beaten": {
+      "item_id": "SQF-03",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "baseline_beaten",
+      "live_value_sample": "{\"Colley\": true, \"Massey\": true, \"gse_shrunk_oos_brier\": 0.216426, \"colley_oos_brier\": 0.218237, \"massey_oos_brier\": ...",
+      "status": "WIRED"
+    },
+    "baseline_majority": {
+      "item_id": "SQF-04",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "baseline_majority",
+      "live_value_sample": "0.53228",
+      "status": "WIRED"
+    },
+    "bca_eigenvalue_band": {
+      "item_id": "SQF-05",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "bca_eigenvalue_band",
+      "live_value_sample": "[1.20348, 1.90161]",
+      "status": "WIRED"
+    },
+    "block_f_statistic": {
+      "item_id": "SQF-06",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.block_f_statistic",
+      "live_value_sample": "{\"r2\": 0.236412, \"f_stat\": 24.2526, \"df_num\": 12, \"df_den\": 940, \"p_value\": 1.324876327173336e-47, \"f_gate_passed\": t...",
+      "status": "WIRED"
+    },
+    "bogey_gate_pass": {
+      "item_id": "SQF-07",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "bogey_gate_pass",
+      "live_value_sample": "false",
+      "status": "WIRED"
+    },
+    "c_index_comparable_pairs": {
+      "item_id": "SQF-08",
+      "artifact_path": "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+      "exact_field": "c_index_comparable_pairs",
+      "live_value_sample": "0.61952",
+      "status": "WIRED"
+    },
+    "capacity_flag_definition": {
+      "item_id": "SQF-09",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "capacity_flag_definition",
+      "live_value_sample": "game_level_sellout_count_out_of_41_home_games_with_dual_sensitivity",
+      "status": "WIRED"
+    },
+    "citation_audit_pass": {
+      "item_id": "SQF-10",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "citation_audit_pass",
+      "live_value_sample": "true",
+      "status": "WIRED"
+    },
+    "class_conditional_errors": {
+      "item_id": "SQF-11",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "class_conditional_errors",
+      "live_value_sample": "{\"home_or_favorite_error_rate\": 0.337, \"away_or_underdog_error_rate\": 0.4396}",
+      "status": "WIRED"
+    },
+    "comp_top10_mass_by_stage": {
+      "item_id": "SQF-12",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.week12_top_projections_with_comps.0.comp_top10_mass_by_stage",
+      "live_value_sample": "{\"stage1_positive_hurdle\": 0.065536, \"stage2_conditional_magnitude\": 0.390073}",
+      "status": "WIRED"
+    },
+    "comparison_catalog": {
+      "item_id": "SQF-13",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "comparison_catalog",
+      "live_value_sample": "{\"catalog_name\": \"all_signals_in_family_byq\", \"catalog_size_m\": 16, \"byq_multiplier_z\": 1.96, \"student_t_single_z\": 1...",
+      "status": "WIRED"
+    },
+    "component_plot_ref": {
+      "item_id": "SQF-14",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "component_plot_ref",
+      "live_value_sample": "intelligence/calibration/wiring_order_v2_learned_weights_and_gates.py#GAM_df4_rest_temp_wind",
+      "status": "WIRED"
+    },
+    "continuity_2yr": {
+      "item_id": "SQF-15",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "continuity_2yr",
+      "live_value_sample": "0.71",
+      "status": "WIRED"
+    },
+    "coverage_rate": {
+      "item_id": "SQF-16",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "coverage_rate",
+      "live_value_sample": "0.79903",
+      "status": "WIRED"
+    },
+    "cross_league_gate_result": {
+      "item_id": "SQF-17",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "cross_league_gate_result",
+      "live_value_sample": "{\"similarity_metric\": \"standardized_quantile_sup_distance_le_035\", \"nfl_2025_to_2026_distance\": 0.1967, \"nfl_prior_se...",
+      "status": "WIRED"
+    },
+    "cv_algorithm_error": {
+      "item_id": "SQF-18",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "cv_algorithm_error",
+      "live_value_sample": "0.222802",
+      "status": "WIRED"
+    },
+    "degenerate_flag": {
+      "item_id": "SQF-19",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "degenerate_flag",
+      "live_value_sample": "false",
+      "status": "WIRED"
+    },
+    "dispersion_by_market": {
+      "item_id": "SQF-20",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.dispersion_by_market",
+      "live_value_sample": "{\"QB_pass_attempts\": {\"selected_family\": \"NB2\", \"exposure_offset\": \"log(offense_snaps)\", \"era_field\": \"2024-2026_dyna...",
+      "status": "WIRED"
+    },
+    "dual_model_divergence": {
+      "item_id": "SQF-21",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "dual_model_divergence",
+      "live_value_sample": "{\"mean_abs_prob_divergence\": 0.02346, \"max_abs_prob_divergence\": 0.17203, \"score_vs_outcome_parallel_active\": true}",
+      "status": "WIRED"
+    },
+    "effective_df": {
+      "item_id": "SQF-22",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "effective_df",
+      "live_value_sample": "4.8459",
+      "status": "WIRED"
+    },
+    "entity_match_method": {
+      "item_id": "SQF-23",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "entity_match_method",
+      "live_value_sample": "Muthukrishnan_Sec0_6_2_2_LCP_plus_Alamar_Ch2_Variant_Table_plus_CASI_Ch19_6_Mismatch_Kernel",
+      "status": "WIRED"
+    },
+    "ep_reference_divergence": {
+      "item_id": "SQF-24",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "ep_reference_divergence",
+      "live_value_sample": "{\"mean_abs_ep_divergence\": 0.4471, \"max_abs_ep_divergence\": 1.1625, \"start_1st10_own30_ep_chain\": 1.4132, \"buckets_sa...",
+      "status": "WIRED"
+    },
+    "era_field": {
+      "item_id": "SQF-25",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "era_field",
+      "live_value_sample": "2024-2026_dynamic_kickoff_modern_nfl",
+      "status": "WIRED"
+    },
+    "error_decomposition": {
+      "item_id": "SQF-26",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "error_decomposition",
+      "live_value_sample": "{\"total_brier\": 0.226459, \"bias_squared\": 0.000508, \"variance\": 0.0, \"irreducible_floor\": 0.231356}",
+      "status": "WIRED"
+    },
+    "ess_by_stage": {
+      "item_id": "SQF-27",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.week12_top_projections_with_comps.0.ess_by_stage",
+      "live_value_sample": "{\"stage1_positive_hurdle\": 175.4358, \"stage2_conditional_magnitude\": 39.6775}",
+      "status": "WIRED"
+    },
+    "exposure_offset": {
+      "item_id": "SQF-28",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.exposure_offset",
+      "live_value_sample": "log(offense_snaps)",
+      "status": "WIRED"
+    },
+    "feature_construction": {
+      "item_id": "SQF-29",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.feature_construction",
+      "live_value_sample": "[{\"name\": \"games_played\", \"construction\": \"raw\", \"formula\": \"count(prior_weeks_active)\", \"window\": \"season_to_date_w_...",
+      "status": "WIRED"
+    },
+    "first_play_transition_row": {
+      "item_id": "SQF-30",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "first_play_transition_row",
+      "live_value_sample": "{\"T_00000001001_d1_y0_z9\": 0.000634, \"T_00000010011_d1_y1_z3\": 0.007614, \"T_00000010100_d1_y1_z4\": 0.001269, \"T_00000...",
+      "status": "WIRED"
+    },
+    "flexible_vs_parametric_delta": {
+      "item_id": "SQF-31",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.flexible_vs_parametric_delta",
+      "live_value_sample": "{\"WR_receiving_yards\": {\"n_parameters_flexible\": 7, \"n_parameters_parametric_baselines\": 2, \"n_train_positive\": 872, ...",
+      "status": "WIRED"
+    },
+    "form_test_statistic": {
+      "item_id": "SQF-32",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "form_test_statistic",
+      "live_value_sample": "{\"zarembka_ln\": 8.5151, \"zarembka_log10\": 3.698, \"paper_reported\": 3.74, \"chi2_crit_5pct\": 3.8415, \"level_cleared\": \"...",
+      "status": "WIRED"
+    },
+    "grid_boundary_flag": {
+      "item_id": "SQF-33",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.fit_summary_walk_forward_w10_to_w11.grid_boundary_flag",
+      "live_value_sample": "true",
+      "status": "WIRED"
+    },
+    "hazard_ratio_curve_ref": {
+      "item_id": "SQF-34",
+      "artifact_path": "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+      "exact_field": "hazard_ratio_curve_ref",
+      "live_value_sample": "wiring_order_v2_health_survival_2026_11_29.json#/spline_logit_hazard_casi_ch9/hazard_ratio_curve",
+      "status": "WIRED"
+    },
+    "histogram_placement": {
+      "item_id": "SQF-35",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "histogram_placement",
+      "live_value_sample": "{\"offline_historical_batch\": \"batch_time_series\", \"live_corrected_odds_and_pbp_turnstile\": \"turnstile_robust_wavelet\"}",
+      "status": "WIRED"
+    },
+    "home_breakeven_margin": {
+      "item_id": "SQF-36",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "home_breakeven_margin",
+      "live_value_sample": "{\"kvam_sokol_unreported_n_anchor\": 21.33, \"reestimated_modern_paired_margin\": 8.6608, \"reestimated_single_venue_hfa\":...",
+      "status": "WIRED"
+    },
+    "ij_se": {
+      "item_id": "SQF-37",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "ij_se",
+      "live_value_sample": "{\"bagged_brier_ij_se\": 0.013337, \"ensemble_prediction_ij_se\": 0.01465, \"signal_fire_rate_ij_se\": 0.031719}",
+      "status": "WIRED"
+    },
+    "imputed_event_share": {
+      "item_id": "SQF-38",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "imputed_event_share",
+      "live_value_sample": "0.001267",
+      "status": "WIRED"
+    },
+    "influence_top3_games": {
+      "item_id": "SQF-39",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "influence_top3_games",
+      "live_value_sample": "{\"top3_variance_share\": 0.11771, \"dominates_majority_se_flag\": false, \"games\": [{\"game_id\": \"2026_03_SEA_WAS\", \"brier...",
+      "status": "WIRED"
+    },
+    "interval_vs_price": {
+      "item_id": "SQF-40",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "interval_vs_price",
+      "live_value_sample": "{\"breakeven_default_110\": 0.52381, \"candidates_clearing_interval_bound\": 190, \"point_estimate_only_betting_prohibited...",
+      "status": "WIRED"
+    },
+    "l1_l2_gap": {
+      "item_id": "SQF-41",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "l1_l2_gap",
+      "live_value_sample": "{\"max_team_abs_divergence\": 9.3222, \"champion_gap_l1\": 6.0, \"champion_gap_l2\": 0.7081, \"champion_gap_l2_over_l1_ratio...",
+      "status": "WIRED"
+    },
+    "label_validation_block": {
+      "item_id": "SQF-42",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.label_validation_block",
+      "live_value_sample": "{\"effective_drive\": {\"label_name\": \"effective_drive\", \"n_pos\": 1631, \"n_neg\": 1675, \"p_outcome_given_pos\": 0.717351, ...",
+      "status": "WIRED"
+    },
+    "loss_function": {
+      "item_id": "SQF-43",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "loss_function",
+      "live_value_sample": "dual_l2_least_squares_with_mandatory_l1_lp_refit",
+      "status": "WIRED"
+    },
+    "m2_distinct_moment": {
+      "item_id": "SQF-44",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "m2_distinct_moment",
+      "live_value_sample": "39",
+      "status": "WIRED"
+    },
+    "metric_criteria_pass": {
+      "item_id": "SQF-45",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "metric_criteria_pass",
+      "live_value_sample": "true",
+      "status": "WIRED"
+    },
+    "near_duplicate_rate": {
+      "item_id": "SQF-46",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "near_duplicate_rate",
+      "live_value_sample": "0.32203",
+      "status": "WIRED"
+    },
+    "oob_test_gap": {
+      "item_id": "SQF-47",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "oob_test_gap",
+      "live_value_sample": "{\"forest_oob_brier\": 0.23144, \"forest_heldout_test_brier\": 0.23216, \"abs_gap\": 0.00071, \"gap_explained_and_within_tol...",
+      "status": "WIRED"
+    },
+    "pair_denominator": {
+      "item_id": "SQF-48",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "pair_denominator",
+      "live_value_sample": "83",
+      "status": "WIRED"
+    },
+    "pattern_direction_coverage": {
+      "item_id": "SQF-49",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.pattern_direction_coverage",
+      "live_value_sample": "{\"method\": \"Takeuchi_S3P_L1_Regularized_L2_LinearSVC\", \"max_pattern_length_L\": 20, \"minimum_support_floor\": 12, \"supp...",
+      "status": "WIRED"
+    },
+    "peak_deficit": {
+      "item_id": "SQF-50",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "peak_deficit",
+      "live_value_sample": "0.0",
+      "status": "WIRED"
+    },
+    "perturbation_band_by_regime": {
+      "item_id": "SQF-51",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "perturbation_band_by_regime",
+      "live_value_sample": "{\"dominant_2013_manning_regime\": {\"qb_count\": 4, \"mean_gse_rank_band_width\": 3.5, \"mean_traditional_rank_band_width\":...",
+      "status": "WIRED"
+    },
+    "possession_share_audit": {
+      "item_id": "SQF-52",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "possession_share_audit",
+      "live_value_sample": "{\"audit_pass\": true, \"mean_scrimmage_plays_per_team\": 62.46, \"mean_offense_snap_pct_sum_target_11\": 10.997, \"mean_def...",
+      "status": "WIRED"
+    },
+    "price_of_win_team": {
+      "item_id": "SQF-53",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "price_of_win_team",
+      "live_value_sample": "83085.45",
+      "status": "WIRED"
+    },
+    "prior_n0": {
+      "item_id": "SQF-54",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "prior_n0",
+      "live_value_sample": "{\"normal_team_margin_n0_games\": 4.0, \"poisson_gamma_target_count_n0_games\": 3.0, \"binomial_beta_conversion_n0_trials\"...",
+      "status": "WIRED"
+    },
+    "prior_season_weight": {
+      "item_id": "SQF-55",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "prior_season_weight",
+      "live_value_sample": "{\"week_1\": 1.0, \"week_2\": 0.8, \"week_3\": 0.6, \"week_4\": 0.4, \"week_5\": 0.2, \"week_6_plus\": 0.0}",
+      "status": "WIRED"
+    },
+    "protocol_tag": {
+      "item_id": "SQF-56",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "protocol_tag",
+      "live_value_sample": "walk_forward",
+      "status": "WIRED"
+    },
+    "query_checklist_coverage": {
+      "item_id": "SQF-57",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "query_checklist_coverage",
+      "live_value_sample": "7/7",
+      "status": "WIRED"
+    },
+    "rank_reversal_list": {
+      "item_id": "SQF-58",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "rank_reversal_list",
+      "live_value_sample": "[{\"team_a\": \"ARI\", \"team_b\": \"ATL\", \"l1_ranks\": [29, 32], \"l2_ranks\": [30, 22]}, {\"team_a\": \"ARI\", \"team_b\": \"BAL\", \"...",
+      "status": "WIRED"
+    },
+    "regime_id": {
+      "item_id": "SQF-59",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "regime_id",
+      "live_value_sample": "garbage_time",
+      "status": "WIRED"
+    },
+    "rejection_counts_raw_holm_bh": {
+      "item_id": "SQF-60",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "rejection_counts_raw_holm_bh",
+      "live_value_sample": "{\"total_tested\": 30, \"raw\": 1, \"holm\": 1, \"bh\": 1}",
+      "status": "WIRED"
+    },
+    "rfm_segment": {
+      "item_id": "SQF-61",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "rfm_segment",
+      "live_value_sample": "{\"Active_Core_Pro\": 34, \"Warm_Slate_Repeat\": 41, \"At_Risk_Churn_Intervention\": 25}",
+      "status": "WIRED"
+    },
+    "runnability_grade": {
+      "item_id": "SQF-62",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "runnability_grade",
+      "live_value_sample": "{\"RegularizationMethodsForSubsetARMASelection\": \"RUNS_WITH_MINOR_FIXES\", \"BAYESIAN_SUBSET_TAR\": \"FRAGMENTS_CONCEPT_ON...",
+      "status": "WIRED"
+    },
+    "scenario_grid_result": {
+      "item_id": "SQF-63",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "scenario_grid_result",
+      "live_value_sample": "{\"scenario_1\": {\"mean_test_error\": {\"LDA_linear\": 0.2256, \"LogReg_linear\": 0.2266, \"NaiveBayes_additive\": 0.2313, \"QD...",
+      "status": "WIRED"
+    },
+    "schedule_connectivity": {
+      "item_id": "SQF-64",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "schedule_connectivity",
+      "live_value_sample": "{\"teams_n\": 32, \"games_observed\": 163, \"distinct_pairings_observed\": 154, \"possible_pairings\": 496, \"missing_pairings...",
+      "status": "WIRED"
+    },
+    "se_relative_error": {
+      "item_id": "SQF-65",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "se_relative_error",
+      "live_value_sample": "0.58519",
+      "status": "WIRED"
+    },
+    "shape_se_ratio": {
+      "item_id": "SQF-66",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "shape_se_ratio",
+      "live_value_sample": "1.676",
+      "status": "WIRED"
+    },
+    "shrinkage_selection_audit": {
+      "item_id": "SQF-67",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.playing_time_empirical_shrinkage.shrinkage_selection_audit",
+      "live_value_sample": "{\"n_total_early\": 362, \"n_continuing\": 283, \"n_one_and_done\": 79, \"continuing_share\": 0.7818, \"continuing_mean_exposu...",
+      "status": "WIRED"
+    },
+    "substitute_target_delta": {
+      "item_id": "SQF-68",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.substitute_target_delta",
+      "live_value_sample": "{\"evaluation_week\": 11, \"n_identical_team_games\": 26, \"substitute_mae\": 8.1286, \"direct_control_mae\": 7.9827, \"substi...",
+      "status": "WIRED"
+    },
+    "support_floor_pass": {
+      "item_id": "SQF-69",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "support_floor_pass",
+      "live_value_sample": "true",
+      "status": "WIRED"
+    },
+    "support_n": {
+      "item_id": "SQF-70",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "support_n",
+      "live_value_sample": "9461",
+      "status": "WIRED"
+    },
+    "threshold_cost_ratio": {
+      "item_id": "SQF-71",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "threshold_cost_ratio",
+      "live_value_sample": "{\"cost_fp_over_fn\": 1.15, \"selected_threshold_tau\": 0.53488, \"silent_050_prohibited\": true, \"sensitivity\": 0.6957, \"s...",
+      "status": "WIRED"
+    },
+    "tie_count_at_cutoff": {
+      "item_id": "SQF-72",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "tie_count_at_cutoff",
+      "live_value_sample": "{\"Traditional\": {\"TD+1\": 1, \"TD+2\": 0, \"TD+3\": 1, \"TD+4\": 0, \"TD+5\": 0, \"TD-1\": 1, \"TD-2\": 2, \"TD-3\": 1, \"TD-4\": 0, \"...",
+      "status": "WIRED"
+    },
+    "time_of_first_lead": {
+      "item_id": "SQF-73",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "time_of_first_lead",
+      "live_value_sample": "310.0",
+      "status": "WIRED"
+    },
+    "unit_price_int": {
+      "item_id": "SQF-74",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "unit_price_int",
+      "live_value_sample": "{\"Traditional\": {\"points_per_int_at_550_att\": -0.7576, \"points_per_td_at_550_att\": 0.6061, \"points_per_sack_at_550_at...",
+      "status": "WIRED"
+    },
+    "validity_flag": {
+      "item_id": "SQF-75",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.validity_flag",
+      "live_value_sample": "{\"selected_at\": [\"QB\"], \"assumed_at\": [], \"parikh_legacy_4feat_reference\": {\"selected_at\": [\"WR\"], \"assumed_at\": [\"QB...",
+      "status": "WIRED"
+    },
+    "variant_table_size": {
+      "item_id": "SQF-76",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "variant_table_size",
+      "live_value_sample": "1173",
+      "status": "WIRED"
+    },
+    "vif_decision": {
+      "item_id": "SQF-77",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.vif_decision",
+      "live_value_sample": "{\"vif_threshold\": 10.0, \"max_vif_before\": 40.4375, \"max_vif_after\": 4.5593, \"r2_before\": 0.236412, \"r2_after\": 0.2350...",
+      "status": "WIRED"
+    },
+    "voi_stage_gain": {
+      "item_id": "SQF-78",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "voi_stage_gain",
+      "live_value_sample": "{\"1_public_pbp_and_rest_travel\": {\"from_stage\": \"0_coinflip_null\", \"brier_reduction\": 0.0215, \"acquire\": true}, \"2_of...",
+      "status": "WIRED"
+    },
+    "window_error_epsilon": {
+      "item_id": "SQF-79",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "window_error_epsilon",
+      "live_value_sample": "0.08",
+      "status": "WIRED"
+    },
+    "wtp_by_tier": {
+      "item_id": "SQF-80",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "wtp_by_tier",
+      "live_value_sample": "{\"single_slate_pack_sniper_only\": 19.25, \"single_slate_pack_with_360_dossier\": 31.2, \"gse_pro_monthly_all_access\": 53...",
+      "status": "WIRED"
+    },
+    "yardstick_arms_passed": {
+      "item_id": "SQF-81",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "yardstick_arms_passed",
+      "live_value_sample": "{\"Traditional\": {\"arm_1_sack_vs_attempt_parity\": false, \"arm_2_td5_vs_comp1pct_balance\": false, \"arm_3_sack_strictly_...",
+      "status": "WIRED"
+    }
+  },
+  "items": [
+    {
+      "item_id": "SR-1",
+      "title": "Walk-Forward Expanding CV (k=5/10) + 1-SE Rule Learned Weights",
+      "weekly_cycle_layer": "All_PreSim_Layers_L01_L25",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "signals_learned_weights",
+      "live_value_sample": "{\"air_density_kg_m3\": {\"learned_log_odds_weight\": 0.012254, \"raw_cv_1se_beta\": 0.003993, \"se\": 0.056852, \"learned_lr\"...",
+      "learned_weight_or_calibration_stat": "lambda_1se=160.0",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SR-2",
+      "title": "BH FDR q<0.05 + Holm + CASI locfdr Empirical Null + Liu 5-Part + Ville e-Process Gate",
+      "weekly_cycle_layer": "Signal_Promotion_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "empirical_null_locfdr",
+      "live_value_sample": "{\"delta_0\": 0.0, \"sigma_0\": 1.82574, \"pi_0\": 0.5, \"carrier_poisson_beta\": [-23.286578, -4.396148, -19.993655, 1.67812...",
+      "learned_weight_or_calibration_stat": "BH_q=0.05_plus_Ville_M_t>=20",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SR-3",
+      "title": "Diebold Ch. 11 PIT Histogram/Correlogram + Christoffersen + Spline + Conformal Bands",
+      "weekly_cycle_layer": "Stage5_Calibration_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_diebold_pit_and_calibration_2026_11_29.json",
+      "exact_field": "pit_histogram",
+      "live_value_sample": "[{\"bin\": 0, \"range\": [0.0, 0.1], \"count\": 13, \"empirical_share\": 0.08904, \"nominal_share\": 0.1, \"ci_95\": [0.04827, 0....",
+      "learned_weight_or_calibration_stat": "pit_chi2_p=0.032418",
+      "refit_cadence": "weekly_tuesday_post_settlement",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SR-4",
+      "title": "Michels Ch. 8 3-Part Null-Pipeline Gate + Window-vs-Regime Duration Ratio",
+      "weekly_cycle_layer": "Stage1B_Latent_Momentum_Firewall",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "michels_null_pipeline_audit",
+      "live_value_sample": "{\"unsmoothed_k1_nfl_margins\": {\"smoothing_window_k\": 1, \"white_noise_replicates_m\": 100, \"shuffled_replicates_m\": 100...",
+      "learned_weight_or_calibration_stat": "3_arm_null_pipeline_verified",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SR-5",
+      "title": "Pre-Simulation Layer Placement & Connected Workflow Per-Item Causal Tensor Proof",
+      "weekly_cycle_layer": "Stage1A_1B_2_and_Stage5",
+      "artifact_path": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.v61_tensor_coach_first.wiring_order_v2_tensor_coupling.michels_shrinkage",
+      "live_value_sample": "0.5544",
+      "learned_weight_or_calibration_stat": "lambda_1se=160.0",
+      "refit_cadence": "per_slate_and_weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "WO1-1",
+      "title": "ReasoningPrior First + L26 Market Strictly LAST (w=0.05, cap<=0.08)",
+      "weekly_cycle_layer": "Slate_Board_and_L26",
+      "artifact_path": "intelligence/reasoning_engine/traces/slate-board-2026-11-29.json",
+      "exact_field": "update_architecture",
+      "live_value_sample": "reasoning_first_prior_then_learned_cv_signals_then_L26_market_last_w0.05_cap0.08",
+      "learned_weight_or_calibration_stat": "w_market=0.05_cap<=0.08",
+      "refit_cadence": "per_slate_pre_kickoff",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "WO1-2",
+      "title": "Six Previously Dead Loaders Wired (NGS 2026, Practice DNP/ESPN Injury, Presser, Action Network L26)",
+      "weekly_cycle_layer": "L09_L11_L17_L21_L22_L26",
+      "artifact_path": "data/context_packets/2026_12_NE_LAC.json",
+      "exact_field": "layers.L22_receiving_separation_and_yac.signals",
+      "live_value_sample": "{\"equation_batch_log_odds_delta\": -0.004962, \"family_consumption_receipts_count\": 131, \"family_consumption_receipts\":...",
+      "learned_weight_or_calibration_stat": "ngs_2026_live_wired",
+      "refit_cadence": "daily_pre_slate",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "WO1-3",
+      "title": "Zero Silent Builder Defaults (Honest-Empty Referee/Attendance/Sleep + Real FTN + ST Trio + Haversine)",
+      "weekly_cycle_layer": "ContextPacket_L01_L26",
+      "artifact_path": "data/context_packets/2026_12_NE_LAC.json",
+      "exact_field": "layers.L07_officials_and_referee_crew.signals.referee_crew",
+      "live_value_sample": "John Hussey",
+      "learned_weight_or_calibration_stat": "honest_empty_enforced",
+      "refit_cadence": "per_packet_build",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "WO1-4",
+      "title": "Learned CV Signal Weights Replacing Frozen 1.06-1.16 LRs in signals.py",
+      "weekly_cycle_layer": "Reasoning_Signals_Layer",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "signal_lr_lookup",
+      "live_value_sample": "{\"air_density_kg_m3\": 1.00615, \"wind_kmh\": 1.00259, \"dline_starters_out\": 1.00949, \"key_starters_out\": 1.01416, \"ngs_...",
+      "learned_weight_or_calibration_stat": "lambda_1se=160.0",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "WO1-5",
+      "title": "26-Layer Registry + 5-Track Reasoning Workflow Assembler Learned Weights",
+      "weekly_cycle_layer": "L01_L26_and_5Track_Assembler",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "workflow_5_tracks_learned_weights",
+      "live_value_sample": "{\"offensive_line\": {\"order\": 1, \"learned_share\": 0.196902, \"learned_log_odds_beta\": 0.129063, \"se\": 0.063412}, \"coach...",
+      "learned_weight_or_calibration_stat": "lambda_1se=160.0",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "WO1-6",
+      "title": "Provenance & Needed-Books Registry Audit (30 Open Items, Commercial-Blocked Learn-Only)",
+      "weekly_cycle_layer": "Corpus_Governance",
+      "artifact_path": "docs/data-sources/research/2026-11-29/delivery20-book-corpus-and-needed-books-registry.json",
+      "exact_field": "open_needed_books_count",
+      "live_value_sample": "30",
+      "learned_weight_or_calibration_stat": "open_needed_books=30",
+      "refit_cadence": "per_delivery_wave",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-A",
+      "title": "Baker-McHale 10-Type Exact-Score Markov Uniformization S=G+nu*I + KL Cross-Checks",
+      "weekly_cycle_layer": "Stage2_ExactScore_and_Stage5_MarketKL",
+      "artifact_path": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.baker_mchale_exact_score_crosscheck.kl_sim_vs_analytic_nats",
+      "live_value_sample": "0.265142",
+      "learned_weight_or_calibration_stat": "model1_mad=7.9913",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-B",
+      "title": "Millington & Powers treecomp Terminal-Node Similarity + McCaffrey ESS + Ingestion Gate",
+      "weekly_cycle_layer": "Stage1B_Player_Similarity",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.exact_prediction_recovery_verified",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "exact_recovery_err=0.0",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-C",
+      "title": "Albert & Angelis (2026) QB Perturbation Grid + Romo INT+3 Regression Fixture",
+      "weekly_cycle_layer": "Stage1B_QB_Ratings",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "albert_angelis_qb_perturbation_audit.romo_2009_regression_fixture",
+      "live_value_sample": "{\"fixture_id\": \"TONY_ROMO_2009_TABLE_5\", \"inputs\": {\"ATT\": 550, \"COMP\": 347, \"NetYDS\": 4287, \"GrossYDS\": 4483, \"SKYD\"...",
+      "learned_weight_or_calibration_stat": "romo_138.6_to_134.8_verified",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-D",
+      "title": "Colley 2+n_i Diagonal Fix & Massey Reference Floor",
+      "weekly_cycle_layer": "Matchup_Ratings_Baseline",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "ratings_publication_format",
+      "live_value_sample": "{\"refit_cadence\": \"weekly_tuesday_13utc_post_settlement\", \"loss_function\": \"dual_l2_least_squares_with_mandatory_l1_l...",
+      "learned_weight_or_calibration_stat": "colley_2_plus_ni_verified",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-E",
+      "title": "Kaplan-Meier + Penalized Efron Cox Injury Return Survival & Immortal-Time Audit",
+      "weekly_cycle_layer": "Stage0_L09_Health_Survival",
+      "artifact_path": "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+      "exact_field": "kaplan_meier_absence_survival",
+      "live_value_sample": "{\"n_total\": 542, \"n_events\": 324, \"n_censored\": 218, \"censoring_rate\": 0.4022, \"risk_set_by_week\": {\"1\": 542, \"2\": 36...",
+      "learned_weight_or_calibration_stat": "harrell_c=0.61952",
+      "refit_cadence": "weekly_wednesday_friday_inactives",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-F",
+      "title": "CASI James-Stein JS1 Shrinkage & Tweedie Winner's Curse Correction",
+      "weekly_cycle_layer": "Stage1B_Signal_Shrinkage",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "james_stein_js1_summary",
+      "live_value_sample": "{\"grand_mean\": 0.018761, \"positive_part_stein_factor\": 0.47499, \"tau2_eb\": 0.002546, \"clemente_cap_applied_count\": 2,...",
+      "learned_weight_or_calibration_stat": "js1_plus_tweedie_active",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-G",
+      "title": "Decroos VAEP k=10 Action Value & Summed-Brier vs Multiplied-LogLoss Governance",
+      "weekly_cycle_layer": "Play_Action_Valuation",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_G_decroos_vaep_and_scoring_rule_calibration.p_scores_k10_calibration_report",
+      "live_value_sample": "{\"n_samples\": 3619, \"base_event_rate\": 0.500414, \"model_brier\": 0.177251, \"class_prior_brier\": 0.25, \"brier_abs_margi...",
+      "learned_weight_or_calibration_stat": "vaep_k10_calibrated",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-H",
+      "title": "Parikh Strict Per-Position DFS Feature Sets (Zero Cross-Position Collapse)",
+      "weekly_cycle_layer": "DFS_Feature_Store",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_H_parikh_strict_per_position_dfs_features.distinct_feature_sets_audit",
+      "live_value_sample": "{\"positions_checked\": [\"QB\", \"RB\", \"WR\", \"TE\", \"K\", \"DST\"], \"all_distinct\": true, \"feature_counts_by_position\": {\"QB\"...",
+      "learned_weight_or_calibration_stat": "per_pos_features_disjoint",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-I",
+      "title": "CASI Ch. 21 Empirical-Bayes g-Modeling Prior Density",
+      "weekly_cycle_layer": "Signal_Prior_Estimation",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "casi_ch21_g_modeling",
+      "live_value_sample": "{\"pi_0_gmodel\": 0.83184, \"pi_0_gmodel_se\": 0.12347, \"pr_abs_effect_ge_2\": 0.07757, \"theta_grid_size\": 41, \"penalized_...",
+      "learned_weight_or_calibration_stat": "pi_0=0.83184",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-J",
+      "title": "Stars-at-the-Gate NBA Box-Cox Zarembka + Scully Valuation + Paired HFA + Continuity",
+      "weekly_cycle_layer": "NBA_CrossSport_Build",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "zarembka_box_cox_gate",
+      "live_value_sample": "{\"n_obs\": 108, \"rss_linear_scaled\": 4.25, \"rss_log_scaled\": 3.63, \"zarembka_ln_statistic\": 8.5151, \"zarembka_log10_st...",
+      "learned_weight_or_calibration_stat": "road_draw=UNMEASURED",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-K",
+      "title": "Muthukrishnan Count-Min + Exponential Histograms + Locally Consistent Parsing",
+      "weekly_cycle_layer": "Streaming_and_Entity_Dedupe",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "item_w_muthukrishnan_streaming_and_integrity",
+      "live_value_sample": "{\"exponential_histogram_window_est\": 96.0, \"monotone_chain_length\": 5, \"monotone_chain_memory_contract\": \"Theta(H_N) ...",
+      "learned_weight_or_calibration_stat": "cm_eh_lcp_verified",
+      "refit_cadence": "continuous_streaming",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-01",
+      "title": "Seven-Article Evaluation Constitution",
+      "weekly_cycle_layer": "Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "evaluation_constitution",
+      "live_value_sample": "{\"protocol_tag\": \"walk_forward\", \"random_split_context_only\": false, \"baseline_majority\": 0.53228, \"coverage_rate\": 0...",
+      "learned_weight_or_calibration_stat": "7_articles_enforced",
+      "refit_cadence": "every_eval_cycle",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-02",
+      "title": "Point-Estimate Triad with Predeclared Comparison Catalog & Interval-vs-Price",
+      "weekly_cycle_layer": "Stage5_and_Props_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "interval_vs_price",
+      "live_value_sample": "{\"breakeven_default_110\": 0.52381, \"candidates_clearing_interval_bound\": 190, \"point_estimate_only_betting_prohibited...",
+      "learned_weight_or_calibration_stat": "catalog_predeclared",
+      "refit_cadence": "per_slate_stage5",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-03",
+      "title": "Unified Minimum-Support & Gamma-EB Smoothing Standard",
+      "weekly_cycle_layer": "Matchup_and_Split_Mining",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "item_n_minimum_support_and_casi_t61",
+      "live_value_sample": "{\"support_n\": 9461, \"support_floor\": 20, \"support_floor_pass\": true, \"sub_floor_cells_smoothed_count\": 3, \"imputed_ev...",
+      "learned_weight_or_calibration_stat": "casi_t61_gamma_eb",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-04",
+      "title": "Three-Part Bogey Gate Under Empirical Null",
+      "weekly_cycle_layer": "Matchup_Promotion_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "bogey_gate",
+      "live_value_sample": "{\"bogey_gate_pass\": false, \"pair_denominator\": 83, \"alpha\": 0.05, \"rejection_counts_raw_holm_bh\": {\"total_tested\": 83...",
+      "learned_weight_or_calibration_stat": "emp_null_plus_contradiction",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-05",
+      "title": "Rating Quadruple (Loss Function, L1/L2 Gap, Ridge Trace, Regime Perturbation Band)",
+      "weekly_cycle_layer": "Ratings_Layer",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "l1_l2_gap",
+      "live_value_sample": "{\"max_team_abs_divergence\": 9.3222, \"champion_gap_l1\": 6.0, \"champion_gap_l2\": 0.7081, \"champion_gap_l2_over_l1_ratio...",
+      "learned_weight_or_calibration_stat": "l1_vs_l2_plus_ridge_trace",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-06",
+      "title": "Automated Degenerate & Unverifiable Result Screen",
+      "weekly_cycle_layer": "Evaluation_Intake_Screen",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "degenerate_flag",
+      "live_value_sample": "false",
+      "learned_weight_or_calibration_stat": "automated_intake_screen",
+      "refit_cadence": "every_eval_cycle",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-07",
+      "title": "Full-Pipeline Bootstrap & Cross-Season/Cross-Position Transfer Gate",
+      "weekly_cycle_layer": "Signal_Promotion_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "esl_7102_in_fold_self_test",
+      "live_value_sample": "{\"planted_pre_screen_leaked_cv_error\": 0.2333, \"in_fold_wrapped_honest_cv_error\": 0.48, \"planted_leak_caught_and_bloc...",
+      "learned_weight_or_calibration_stat": "in_fold_selection_verified",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-08",
+      "title": "Muthukrishnan 16-DIRECT Open Problems Mapped to GSE Streaming Owners",
+      "weekly_cycle_layer": "Streaming_and_Dedupe",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "query_checklist_coverage",
+      "live_value_sample": "7/7",
+      "learned_weight_or_calibration_stat": "16_direct_mapped",
+      "refit_cadence": "continuous_streaming",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-09",
+      "title": "Good-Turing / CASI Ch. 6.2 Unseen-Mass Coverage Accounting",
+      "weekly_cycle_layer": "Corpus_and_Signal_Coverage",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "item_ae_citation_and_intake_hygiene",
+      "live_value_sample": "{\"citation_audit_pass\": true, \"all_10_squeeze3_traps_caught\": true, \"clean_submission_pass\": true, \"rule_checks\": {\"1...",
+      "learned_weight_or_calibration_stat": "good_turing_unseen_mass",
+      "refit_cadence": "per_delivery_wave",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-10",
+      "title": "Substitute Targets Behind Publication-8 Label Validation & Parikh D/ST Tiers",
+      "weekly_cycle_layer": "Sovereign_Sim_and_DFS",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.label_validation_block",
+      "live_value_sample": "{\"effective_drive\": {\"label_name\": \"effective_drive\", \"n_pos\": 1631, \"n_neg\": 1675, \"p_outcome_given_pos\": 0.717351, ...",
+      "learned_weight_or_calibration_stat": "chi2_validated_labels",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-11",
+      "title": "Five-Source NBA Estimation Stack (Paired HFA, Scully, Rosenbaum SE, Andreff Shrinkage)",
+      "weekly_cycle_layer": "NBA_Build_Layer",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "paired_home_and_home_hfa",
+      "live_value_sample": "{\"kvam_sokol_paper_anchor\": {\"beta0\": -0.6228, \"beta1\": 0.0292, \"home_breakeven_margin\": 21.33, \"implied_single_venue...",
+      "learned_weight_or_calibration_stat": "breakeven_margin_fitted",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-12",
+      "title": "Distinct-Neighbor Degree Moments M1/M2 Superspreader Integrity Monitoring",
+      "weekly_cycle_layer": "Telemetry_Integrity_Lane",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "m2_distinct_moment",
+      "live_value_sample": "39",
+      "learned_weight_or_calibration_stat": "m2_superspreader_active",
+      "refit_cadence": "continuous_streaming",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-13",
+      "title": "Four-Recipe Cold-Start Specification with Conjugate n0 Disclosed",
+      "weekly_cycle_layer": "Ratings_Cold_Start",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "cold_start_ratings_module",
+      "live_value_sample": "{\"prior_season_weight\": {\"week_1\": 1.0, \"week_2\": 0.8, \"week_3\": 0.6, \"week_4\": 0.4, \"week_5\": 0.2, \"week_6_plus\": 0....",
+      "learned_weight_or_calibration_stat": "n0_disclosed",
+      "refit_cadence": "season_openers_and_weekly",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-14",
+      "title": "PBP Lead-Path Features, Regime Markov Separation & Time-Profile Gate",
+      "weekly_cycle_layer": "Stage2_Live_State_Audit",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "pbp_lead_path_and_sim_audit",
+      "live_value_sample": "{\"peak_deficit\": 0.0, \"time_of_first_lead\": 310.0, \"regime_id\": \"garbage_time\", \"possession_share_audit\": {\"audit_pas...",
+      "learned_weight_or_calibration_stat": "min_phi_2004_verified",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-15",
+      "title": "Counting-Stat Exposure Offset, Era Field & Parikh Eq. 2.1 Component Flooring",
+      "weekly_cycle_layer": "Usage_and_DFS_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.parikh_eq2_1_floor_scoring_verification",
+      "live_value_sample": "{\"espn_floored_points\": 22, \"espn_unfloored_points\": 23.46, \"unfloored_upward_drift\": 1.46, \"table_b1_2pt_per_25yd_ty...",
+      "learned_weight_or_calibration_stat": "294_pass_yds_22_pts_exact",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "COMB-16",
+      "title": "Commercial Evidence Discipline (Conjoint WTP, RFM Retention, Alamar Staged VOI)",
+      "weekly_cycle_layer": "Subscriber_and_Pricing_Layer",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "item_ad_business_conjoint_rfm_voi",
+      "live_value_sample": "{\"wtp_by_tier\": {\"single_slate_pack_sniper_only\": 19.25, \"single_slate_pack_with_360_dossier\": 31.2, \"gse_pro_monthly...",
+      "learned_weight_or_calibration_stat": "miller_4_criteria_pass",
+      "refit_cadence": "monthly_and_per_release",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-L",
+      "title": "Evaluation Constitution & Covariance-Penalized CV Error",
+      "weekly_cycle_layer": "Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "evaluation_constitution",
+      "live_value_sample": "{\"protocol_tag\": \"walk_forward\", \"random_split_context_only\": false, \"baseline_majority\": 0.53228, \"coverage_rate\": 0...",
+      "learned_weight_or_calibration_stat": "cv_alg_err=0.222802",
+      "refit_cadence": "every_eval_cycle",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-M",
+      "title": "Infinitesimal Jackknife SE, Top-3 Game Influence & B=8000 SGP BCa Eigenvalue Band",
+      "weekly_cycle_layer": "Accuracy_and_SGP_Engine",
+      "artifact_path": "data/calibration/wiring_order_v2_sgp_bca_correlations_2026_11_29.json",
+      "exact_field": "bca_eigenvalue_band",
+      "live_value_sample": "{\"max_eigenvalue_hat\": 2.330819, \"n_bootstrap\": 8000, \"seed\": 20261129, \"z0_bias_correction\": -0.0141, \"a_jackknife_a...",
+      "learned_weight_or_calibration_stat": "B=8000_bca_verified",
+      "refit_cadence": "weekly_tuesday_bootstrap_b8000",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-N",
+      "title": "Minimum-Support Standard & CASI Table 6.1 Gamma-EB Smoothing",
+      "weekly_cycle_layer": "Matchups_and_Situations",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "support_floor_pass",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "support_floor_enforced",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-O",
+      "title": "Bogey Gate & Raw/Holm/BH Rejection Counts",
+      "weekly_cycle_layer": "Matchups_Promotion_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "rejection_counts_raw_holm_bh",
+      "live_value_sample": "{\"total_tested\": 30, \"raw\": 1, \"holm\": 1, \"bh\": 1}",
+      "learned_weight_or_calibration_stat": "raw_holm_bh_logged",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-P",
+      "title": "Ratings Publication Format (Colley & Massey Baselines, Schedule Connectivity)",
+      "weekly_cycle_layer": "Matchups_Ratings",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "baseline_beaten",
+      "live_value_sample": "{\"Colley\": true, \"Massey\": true, \"gse_shrunk_oos_brier\": 0.216426, \"colley_oos_brier\": 0.218237, \"massey_oos_brier\": ...",
+      "learned_weight_or_calibration_stat": "beats_colley_and_massey",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-Q",
+      "title": "Full m=1..5 + Yards QB Perturbation Grid & 3 Yardstick Ratio Arms",
+      "weekly_cycle_layer": "Matchups_QB_Audit",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "yardstick_arms_passed",
+      "live_value_sample": "{\"Traditional\": {\"arm_1_sack_vs_attempt_parity\": false, \"arm_2_td5_vs_comp1pct_balance\": false, \"arm_3_sack_strictly_...",
+      "learned_weight_or_calibration_stat": "gse_composite_3_of_3_arms",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-R",
+      "title": "Feature Registration Standard (Construction, As-Of TS, VIF<=10, Block F-Test)",
+      "weekly_cycle_layer": "Usage_and_Matchups",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position",
+      "live_value_sample": "{\"QB\": {\"feature_construction\": [{\"name\": \"games_played\", \"construction\": \"raw\", \"formula\": \"count(prior_weeks_active...",
+      "learned_weight_or_calibration_stat": "vif_and_block_f_gated",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-S",
+      "title": "Count-Model NB2/Poisson Floor, Lindsey Flexible Delta & Exposure Offset",
+      "weekly_cycle_layer": "Usage_Count_Projections",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.dispersion_by_market",
+      "live_value_sample": "{\"QB_pass_attempts\": {\"selected_family\": \"NB2\", \"exposure_offset\": \"log(offense_snaps)\", \"era_field\": \"2024-2026_dyna...",
+      "learned_weight_or_calibration_stat": "nb2_overdispersion_fitted",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-T",
+      "title": "Additive GAM 4-df Natural Cubic Splines & Score-vs-Outcome Dual Divergence",
+      "weekly_cycle_layer": "Matchups_GAM_Ratings",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "additive_gam_model",
+      "live_value_sample": "{\"component_plot_ref\": \"intelligence/calibration/wiring_order_v2_learned_weights_and_gates.py#GAM_df4_rest_temp_wind\"...",
+      "learned_weight_or_calibration_stat": "eff_df=4.8459",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-U",
+      "title": "Classifier Selection 6-Scenario Grid, Cost-Ratio Threshold & OOB-Test Gap",
+      "weekly_cycle_layer": "Model_Selection_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "classifier_regime_grid",
+      "live_value_sample": "{\"nesting_order_tested\": [\"1_linear_LDA_LogReg_LinearSVM\", \"2_additive_NaiveBayes_GAM\", \"3_interaction_QDA\"], \"scenar...",
+      "learned_weight_or_calibration_stat": "oob_gap={'forest_oob_brier': 0.23144, 'forest_heldout_test_brier': 0.23216, 'abs_gap': 0.00071, 'gap_explained_and_within_tolerance': True}",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-V",
+      "title": "Harrell Comparable-Pair C-Index, Call-Center Churn & Spline Logit Hazard",
+      "weekly_cycle_layer": "Health_and_Churn_Survival",
+      "artifact_path": "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+      "exact_field": "c_index_comparable_pairs",
+      "live_value_sample": "0.61952",
+      "learned_weight_or_calibration_stat": "c_index=0.61952",
+      "refit_cadence": "weekly_wednesday_friday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-W",
+      "title": "Streaming Build Order (CM-in-EH Windows, Monotone Chain, 7 IP Query Checklist)",
+      "weekly_cycle_layer": "Streaming_Ingestion",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "window_error_epsilon",
+      "live_value_sample": "0.08",
+      "learned_weight_or_calibration_stat": "cm_eh_monotone_chain",
+      "refit_cadence": "continuous_streaming",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-X",
+      "title": "Locally Consistent Parsing, Alamar Name-Variant Table & Mismatch Kernel",
+      "weekly_cycle_layer": "Entity_Resolution_Dedupe",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "entity_match_method",
+      "live_value_sample": "Muthukrishnan_Sec0_6_2_2_LCP_plus_Alamar_Ch2_Variant_Table_plus_CASI_Ch19_6_Mismatch_Kernel",
+      "learned_weight_or_calibration_stat": "lcp_plus_mismatch_kernel",
+      "refit_cadence": "continuous_streaming",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-Y",
+      "title": "NBA Paired HFA Logistic, Scully Win Price, 2yr Continuity & Zarembka Stat",
+      "weekly_cycle_layer": "NBA_All_Layers",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "scully_two_module_valuation",
+      "live_value_sample": "{\"price_of_win_team\": 83085.45, \"paper_sample_mean_anchor_usd\": 83034.38, \"gate_revenue_usd\": 20130000.0, \"team_wins\"...",
+      "learned_weight_or_calibration_stat": "modern_nba_refitted",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-Z",
+      "title": "Pre-Registered Substitute Targets, Both Pattern Directions & Parikh 8x9 D/ST Tiers",
+      "weekly_cycle_layer": "Usage_and_DFS",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.dst_parikh_8pa_9ya_tier_samples",
+      "live_value_sample": "[{\"team\": \"MIN D/ST\", \"team_code\": \"MIN\", \"opponent_team\": \"ATL\", \"game_id\": \"2026_12_ATL_MIN\", \"pbp_weeks_used_stric...",
+      "learned_weight_or_calibration_stat": "8pa_9ya_tiers_verified",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-AA",
+      "title": "Cold-Start Decay Schedule, Winsorized Location & Conjugate Prior Sensitivity",
+      "weekly_cycle_layer": "Ratings_Cold_Start",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "cold_start_module",
+      "live_value_sample": "{\"prior_season_weight\": {\"week_1\": 1.0, \"week_2\": 0.8, \"week_3\": 0.6, \"week_4\": 0.4, \"week_5\": 0.2, \"week_6_plus\": 0....",
+      "learned_weight_or_calibration_stat": "prior_n0={'normal_team_margin_n0_games': 4.0, 'poisson_gamma_target_count_n0_games': 3.0, 'binomial_beta_conversion_n0_trials': 2.0, 'gamma_yardage_scale_n0': 3.0, 'no_history_expansion_default_rating': 0.0}",
+      "refit_cadence": "season_openers_and_weekly",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-AB",
+      "title": "Live PBP Lead-Path, Possession-Share Audit & Goldner Absorbing Markov EP",
+      "weekly_cycle_layer": "Situations_and_Stage2_Sim",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "goldner_absorbing_markov_ep",
+      "live_value_sample": "{\"transient_states_n\": 160, \"absorbing_states_n\": 6, \"evaluated_buckets_n\": 124, \"ep_reference_divergence\": {\"mean_ab...",
+      "learned_weight_or_calibration_stat": "ep_div={'mean_abs_ep_divergence': 0.4471, 'max_abs_ep_divergence': 1.1625, 'start_1st10_own30_ep_chain': 1.4132, 'buckets_sample': [{'state_idx': 9, 'compact_binary_code': 9, 'binary_str': '00000001001', 'down': 1, 'ydstogo_bucket': 0, 'yardline_zone': 9, 'n_plays': 230, 'ep_chain': 5.9858, 'ep_chain_sd': 2.3947, 'ep_regression': 5.1586, 'abs_divergence': 0.8272}, {'state_idx': 19, 'compact_binary_code': 25, 'binary_str': '00000011001', 'down': 1, 'ydstogo_bucket': 1, 'yardline_zone': 9, 'n_plays': 238, 'ep_chain': 5.4597, 'ep_chain_sd': 2.7633, 'ep_regression': 4.6145, 'abs_divergence': 0.8452}, {'state_idx': 20, 'compact_binary_code': 32, 'binary_str': '00000100000', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 0, 'n_plays': 222, 'ep_chain': 0.3531, 'ep_chain_sd': 2.8326, 'ep_regression': -0.0791, 'abs_divergence': 0.4323}, {'state_idx': 21, 'compact_binary_code': 33, 'binary_str': '00000100001', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 1, 'n_plays': 574, 'ep_chain': 0.6635, 'ep_chain_sd': 3.0338, 'ep_regression': 0.3545, 'abs_divergence': 0.309}, {'state_idx': 22, 'compact_binary_code': 34, 'binary_str': '00000100010', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 2, 'n_plays': 1292, 'ep_chain': 1.0014, 'ep_chain_sd': 3.2507, 'ep_regression': 0.8231, 'abs_divergence': 0.1783}, {'state_idx': 23, 'compact_binary_code': 35, 'binary_str': '00000100011', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 3, 'n_plays': 1576, 'ep_chain': 1.4132, 'ep_chain_sd': 3.4164, 'ep_regression': 1.2361, 'abs_divergence': 0.1771}, {'state_idx': 24, 'compact_binary_code': 36, 'binary_str': '00000100100', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 4, 'n_plays': 1270, 'ep_chain': 2.0116, 'ep_chain_sd': 3.5589, 'ep_regression': 1.7425, 'abs_divergence': 0.2692}, {'state_idx': 25, 'compact_binary_code': 37, 'binary_str': '00000100101', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 5, 'n_plays': 1099, 'ep_chain': 2.5458, 'ep_chain_sd': 3.5646, 'ep_regression': 2.1765, 'abs_divergence': 0.3693}, {'state_idx': 26, 'compact_binary_code': 38, 'binary_str': '00000100110', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 6, 'n_plays': 911, 'ep_chain': 3.2484, 'ep_chain_sd': 3.4416, 'ep_regression': 2.6405, 'abs_divergence': 0.6079}, {'state_idx': 27, 'compact_binary_code': 39, 'binary_str': '00000100111', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 7, 'n_plays': 796, 'ep_chain': 3.9265, 'ep_chain_sd': 3.255, 'ep_regression': 3.2014, 'abs_divergence': 0.7251}, {'state_idx': 28, 'compact_binary_code': 40, 'binary_str': '00000101000', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 8, 'n_plays': 699, 'ep_chain': 4.5677, 'ep_chain_sd': 3.0785, 'ep_regression': 3.7456, 'abs_divergence': 0.8222}, {'state_idx': 29, 'compact_binary_code': 41, 'binary_str': '00000101001', 'down': 1, 'ydstogo_bucket': 2, 'yardline_zone': 9, 'n_plays': 165, 'ep_chain': 4.9179, 'ep_chain_sd': 2.9237, 'ep_regression': 4.1037, 'abs_divergence': 0.8142}]}",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-AC",
+      "title": "Two-Stage Hurdle Forest Comp Mass, Per-Stage ESS, Grid Boundary & c_hat=20.7",
+      "weekly_cycle_layer": "Props_and_Prospect_Forest",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.playing_time_empirical_shrinkage",
+      "live_value_sample": "{\"c_hat_war_room_reference\": 20.7, \"war_room_fixture_26_att_64_7_qbr\": 36.021, \"war_room_fixture_exact_match\": true, ...",
+      "learned_weight_or_calibration_stat": "c_hat_selection_audited",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-AD",
+      "title": "Conjoint WTP, RFM Member Segmentation, VOI Stage Gain & Miller 4-Criteria Gate",
+      "weekly_cycle_layer": "Subscriber_Pricing_Layer",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "wtp_by_tier",
+      "live_value_sample": "{\"single_slate_pack_sniper_only\": 19.25, \"single_slate_pack_with_360_dossier\": 31.2, \"gse_pro_monthly_all_access\": 53...",
+      "learned_weight_or_calibration_stat": "miller_4_criteria_verified",
+      "refit_cadence": "monthly_and_per_release",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-AE",
+      "title": "10-Rule Automated Citation & Intake Hygiene Gate",
+      "weekly_cycle_layer": "Corpus_Intake_Firewall",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "citation_audit_pass",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "10_rule_citation_gate_pass",
+      "refit_cadence": "per_delivery_wave",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "V2-AF",
+      "title": "Adopted Repo Runnability Grades & STOR 538 DP 2-pt / Up-3 / Marcel Benchmarks",
+      "weekly_cycle_layer": "InGame_Decisions_and_Repos",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "item_af_repos_and_stor538_implementations",
+      "live_value_sample": "{\"repo_registry\": [{\"repo\": \"RegularizationMethodsForSubsetARMASelection\", \"runnability_grade\": \"RUNS_WITH_MINOR_FIXE...",
+      "learned_weight_or_calibration_stat": "stor538_dp_verified",
+      "refit_cadence": "weekly_tuesday",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D23-1",
+      "title": "Walsh & Joshi (arXiv:2303.06021v4) <80% Non-Empty Bin-Occupancy & 2-Branch Promotion Gate",
+      "weekly_cycle_layer": "Signal_and_Model_Promotion_Gate",
+      "artifact_path": "data/calibration/wiring_order_v2_diebold_pit_and_calibration_2026_11_29.json",
+      "exact_field": "walsh_joshi_promotion_and_occupancy_gate",
+      "live_value_sample": "{\"paper_reference\": {\"citation\": \"Walsh & Joshi (2024), arXiv:2303.06021v4 [cs.LG]\", \"nba_2018_19_calibration_avg_roi...",
+      "learned_weight_or_calibration_stat": "min_non_empty_bins>=80pct",
+      "refit_cadence": "weekly_tuesday_post_settlement",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D23-2",
+      "title": "Nelsen (2006) Kendall tau Inversion & Multi-Leg Copula Compatibility Gate",
+      "weekly_cycle_layer": "Stage5_SGP_and_Joint_Props",
+      "artifact_path": "data/calibration/night_vault_canon_spc_doe_calibration_2026_11_29.json",
+      "exact_field": "nelsen_delivery23_copula_suite",
+      "live_value_sample": "{\"qb_wr1_tau_inversion_and_cn_selection\": {\"n\": 213, \"kendall_tau\": 0.534591, \"spearman_rho\": 0.723458, \"blomqvist_be...",
+      "learned_weight_or_calibration_stat": "kendall_tau_inversion_exact",
+      "refit_cadence": "weekly_tuesday_bootstrap_b8000",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D23-3",
+      "title": "Rizzo (2019 Ch. 6 & Ex. 8.8) 10,000-World Antithetic + 2-Fold Martingale Control Variates",
+      "weekly_cycle_layer": "Stage2_10000_World_Simulator",
+      "artifact_path": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics",
+      "live_value_sample": "{\"schema\": \"rizzo_2019_ch6_ex88_antithetic_martingale_cv_v1\", \"n_worlds\": 10000, \"n_antithetic_pairs\": 5000, \"antithe...",
+      "learned_weight_or_calibration_stat": "cross_fitted_unbiased_vr>60pct",
+      "refit_cadence": "every_10k_game_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D23-4",
+      "title": "Bergman Closed-Form Expected-Max + Newell MMIP Tiered Payout DFS Objective Pair",
+      "weekly_cycle_layer": "DFS_Showdown_and_GPP_Optimizer",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Delivery23_4_bergman_expected_max_and_newell_mmip_vs_efpip",
+      "live_value_sample": "{\"status\": \"WIRED\", \"bergman_50nn_psd_covariance_audit\": {\"k_nearest_neighbors\": 50, \"min_nn_used\": 0, \"min_corr_eige...",
+      "learned_weight_or_calibration_stat": "bergman_plus_newell_mmip_live",
+      "refit_cadence": "per_slate_dfs_build",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D23-5",
+      "title": "VAKYR archive (5) Calibration Package Template (Frozen Probs, Reliability Table, Weaknesses)",
+      "weekly_cycle_layer": "Cycle_Calibration_Reporting",
+      "artifact_path": "data/calibration/wiring_order_v2_diebold_pit_and_calibration_2026_11_29.json",
+      "exact_field": "vakyr_template_calibration_package",
+      "live_value_sample": "{\"template_provenance\": \"VAKYR archive (5) CC-BY-4.0 football probability calibration package adapted to GSE strictly...",
+      "learned_weight_or_calibration_stat": "frozen_probs_plus_weaknesses",
+      "refit_cadence": "every_calibration_cycle",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "NV-LANE-A",
+      "title": "Night-Vault Canon: Montgomery CUSUM/EWMA, Rizzo dCor, Pearl/Peng Ding PA Back-Door ATE, Krippendorff alpha",
+      "weekly_cycle_layer": "Stage1A_1B_PreSim_Priors",
+      "artifact_path": "data/calibration/night_vault_canon_spc_doe_calibration_2026_11_29.json",
+      "exact_field": "causal_inference_and_krippendorff_alpha",
+      "live_value_sample": "{\"play_action_to_epa_backdoor_and_gformula\": {\"n\": 10209, \"n_strata_total\": 72, \"n_strata_common_support\": 62, \"posit...",
+      "learned_weight_or_calibration_stat": "alpha>=0.800_and_ate_wired",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "NV-LANE-B",
+      "title": "Night-Vault Zero-Bookmaker Sports Priors: NFL Pythagorean + Log5, Dobson-Goddard, Stern-Sugano Bridge",
+      "weekly_cycle_layer": "Stage1A_Zero_Bookmaker_Priors",
+      "artifact_path": "data/calibration/night_vault_sports_learned_priors_2026_11_29.json",
+      "exact_field": "pillar_4_pythagorean_log5_clutch_and_unit_injury",
+      "live_value_sample": "{\"pythagorean_walk_forward\": {\"stor538_reference_exponent\": 2.37, \"fitted_1999_2023_exponent\": 2.6473, \"fitted_17game...",
+      "learned_weight_or_calibration_stat": "zero_bookmaker_presim_verified",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "NV-LANE-C",
+      "title": "Night-Vault Stage-5 Microstructure (Yao Push-Prob, Miller-Davidow CLV, Buchdahl, Mack <=0.08) & Citation Hygiene",
+      "weekly_cycle_layer": "Stage5_L26_Market_Last",
+      "artifact_path": "data/calibration/night_vault_sports_learned_priors_2026_11_29.json",
+      "exact_field": "citation_hygiene_delivery_23",
+      "live_value_sample": "{\"unacquired_not_cited_as_read\": {\"Wong_Sharp_Sports_Betting\": \"UNACQUIRED_SUMMARY_OR_REVIEW_ONLY - DO NOT CITE AS RE...",
+      "learned_weight_or_calibration_stat": "wong_peta_winston_never_cited_as_read",
+      "refit_cadence": "every_stage5_and_intake",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D22-NGS",
+      "title": "Delivery 22 Live 2026 NFL Next Gen Stats Passing/Receiving/Rushing Parquet",
+      "weekly_cycle_layer": "L21_L22_and_Stage1A_NGS",
+      "artifact_path": "data/datasets/delivery22_2026_11_29/ngs_2026_latest_passing.parquet",
+      "exact_field": "avg_time_to_throw",
+      "live_value_sample": "2.725101369863014",
+      "learned_weight_or_calibration_stat": "2026_w1_w11_live_parquet",
+      "refit_cadence": "weekly_nflverse_sync",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D22-REF",
+      "title": "Delivery 22 Historical 2018-2026 Referee Crew Tendencies & Honest-Empty Policy",
+      "weekly_cycle_layer": "L07_Officials_Layer",
+      "artifact_path": "data/datasets/delivery22_2026_11_29/referee_crew_tendencies_2018_2026.json",
+      "exact_field": "referee_crews",
+      "live_value_sample": "[{\"referee\": \"Bill Vinovich\", \"n_games\": 145, \"n_games_2026\": 9, \"seasons_active\": [2018, 2019, 2020, 2021, 2022, 202...",
+      "learned_weight_or_calibration_stat": "2018_2026_crews_indexed",
+      "refit_cadence": "weekly_thursday_assignments",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D22-GOLDNER",
+      "title": "Delivery 22 Goldner Absorbing Markov EP Transition Reference & Preseason Bubble",
+      "weekly_cycle_layer": "Stage2_EP_CrossCheck",
+      "artifact_path": "data/datasets/delivery22_2026_11_29/goldner_markov_ep_transition_reference_2009_2018.json",
+      "exact_field": "regular_season_2009_2018_markov",
+      "live_value_sample": "{\"n_transient_states\": 356, \"n_absorbing_states\": 9, \"absorption_states\": [\"touchdown\", \"field_goal\", \"safety\", \"miss...",
+      "learned_weight_or_calibration_stat": "goldner_markov_verified",
+      "refit_cadence": "seasonal_reference",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "D22-STOR538",
+      "title": "Delivery 22 STOR 538 DP 2-Pt Chart, Up-3 Fouling MC & Marcel Baseline",
+      "weekly_cycle_layer": "Stage2_InGame_Decisions",
+      "artifact_path": "data/datasets/delivery22_2026_11_29/stor538_reference_benchmarks_2026_11_29.json",
+      "exact_field": "chart_dp_two_point_benchmark",
+      "live_value_sample": "{\"source_script\": \"MathleticsFiles/Football/Chapter-23/chart_DP.py\", \"parameters\": {\"npos_left_grid\": [0, 1, 2, 3, 4,...",
+      "learned_weight_or_calibration_stat": "dp_backward_induction_exact",
+      "refit_cadence": "seasonal_reference",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-NO-CIN",
+      "title": "Week 12 Connected Dossier NO @ CIN (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_no_cin_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "68.368",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-NYG-IND",
+      "title": "Week 12 Connected Dossier NYG @ IND (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_nyg_ind_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "70.367",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-NYJ-MIA",
+      "title": "Week 12 Connected Dossier NYJ @ MIA (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_nyj_mia_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "69.515",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-ATL-MIN",
+      "title": "Week 12 Connected Dossier ATL @ MIN (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_atl_min_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "72.07",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-TEN-JAX",
+      "title": "Week 12 Connected Dossier TEN @ JAX (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_ten_jax_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "69.559",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-BAL-HOU",
+      "title": "Week 12 Connected Dossier BAL @ HOU (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_bal_hou_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "71.009",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-NE-LAC",
+      "title": "Week 12 Connected Dossier NE @ LAC (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "74.673",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-WAS-ARI",
+      "title": "Week 12 Connected Dossier WAS @ ARI (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_was_ari_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "68.949",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-SEA-SF",
+      "title": "Week 12 Connected Dossier SEA @ SF (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_sea_sf_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "69.329",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-LV-CLE",
+      "title": "Week 12 Connected Dossier LV @ CLE (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_lv_cle_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "71.171",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "DOSSIER-W12-CAR-TB",
+      "title": "Week 12 Connected Dossier CAR @ TB (10k Rizzo Antithetic+CV + Pre-Sim Learned Weights + Stage-5 Gate)",
+      "weekly_cycle_layer": "Connected_6Stage_Dossier",
+      "artifact_path": "data/engine/connected_workflow_dossier_car_tb_week12.json",
+      "exact_field": "stage2_jev_spine_and_10k_simulation.rizzo_variance_reduction_diagnostics.combined_variance_reduction_pct_margin",
+      "live_value_sample": "71.171",
+      "learned_weight_or_calibration_stat": "10000_worlds_2fold_cv",
+      "refit_cadence": "per_slate_10k_simulation",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-01",
+      "title": "Amendment Squeeze Acceptance Field `as_of_ts`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.as_of_ts",
+      "live_value_sample": "2026-11-29T12:00:00Z",
+      "learned_weight_or_calibration_stat": "verified_field=as_of_ts",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-02",
+      "title": "Amendment Squeeze Acceptance Field `asset_provenance`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "asset_provenance",
+      "live_value_sample": "{\"RegularizationMethodsForSubsetARMASelection\": \"code_and_examples_only_sim_chain_broken\", \"BAYESIAN_SUBSET_TAR\": \"co...",
+      "learned_weight_or_calibration_stat": "verified_field=asset_provenance",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-03",
+      "title": "Amendment Squeeze Acceptance Field `baseline_beaten`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "baseline_beaten",
+      "live_value_sample": "{\"Colley\": true, \"Massey\": true, \"gse_shrunk_oos_brier\": 0.216426, \"colley_oos_brier\": 0.218237, \"massey_oos_brier\": ...",
+      "learned_weight_or_calibration_stat": "verified_field=baseline_beaten",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-04",
+      "title": "Amendment Squeeze Acceptance Field `baseline_majority`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "baseline_majority",
+      "live_value_sample": "0.53228",
+      "learned_weight_or_calibration_stat": "verified_field=baseline_majority",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-05",
+      "title": "Amendment Squeeze Acceptance Field `bca_eigenvalue_band`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "bca_eigenvalue_band",
+      "live_value_sample": "[1.20348, 1.90161]",
+      "learned_weight_or_calibration_stat": "verified_field=bca_eigenvalue_band",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-06",
+      "title": "Amendment Squeeze Acceptance Field `block_f_statistic`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.block_f_statistic",
+      "live_value_sample": "{\"r2\": 0.236412, \"f_stat\": 24.2526, \"df_num\": 12, \"df_den\": 940, \"p_value\": 1.324876327173336e-47, \"f_gate_passed\": t...",
+      "learned_weight_or_calibration_stat": "verified_field=block_f_statistic",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-07",
+      "title": "Amendment Squeeze Acceptance Field `bogey_gate_pass`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "bogey_gate_pass",
+      "live_value_sample": "false",
+      "learned_weight_or_calibration_stat": "verified_field=bogey_gate_pass",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-08",
+      "title": "Amendment Squeeze Acceptance Field `c_index_comparable_pairs`",
+      "weekly_cycle_layer": "Stage0_L09_Injury_Return_Survival",
+      "artifact_path": "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+      "exact_field": "c_index_comparable_pairs",
+      "live_value_sample": "0.61952",
+      "learned_weight_or_calibration_stat": "verified_field=c_index_comparable_pairs",
+      "refit_cadence": "weekly_wednesday_friday_inactives",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-09",
+      "title": "Amendment Squeeze Acceptance Field `capacity_flag_definition`",
+      "weekly_cycle_layer": "NBA_CrossSport_Ratings_and_HFA",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "capacity_flag_definition",
+      "live_value_sample": "game_level_sellout_count_out_of_41_home_games_with_dual_sensitivity",
+      "learned_weight_or_calibration_stat": "verified_field=capacity_flag_definition",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-10",
+      "title": "Amendment Squeeze Acceptance Field `citation_audit_pass`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "citation_audit_pass",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "verified_field=citation_audit_pass",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-11",
+      "title": "Amendment Squeeze Acceptance Field `class_conditional_errors`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "class_conditional_errors",
+      "live_value_sample": "{\"home_or_favorite_error_rate\": 0.337, \"away_or_underdog_error_rate\": 0.4396}",
+      "learned_weight_or_calibration_stat": "verified_field=class_conditional_errors",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-12",
+      "title": "Amendment Squeeze Acceptance Field `comp_top10_mass_by_stage`",
+      "weekly_cycle_layer": "Stage1B_Usage_Props_and_Treecomp",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.week12_top_projections_with_comps.0.comp_top10_mass_by_stage",
+      "live_value_sample": "{\"stage1_positive_hurdle\": 0.065536, \"stage2_conditional_magnitude\": 0.390073}",
+      "learned_weight_or_calibration_stat": "verified_field=comp_top10_mass_by_stage",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-13",
+      "title": "Amendment Squeeze Acceptance Field `comparison_catalog`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "comparison_catalog",
+      "live_value_sample": "{\"catalog_name\": \"all_signals_in_family_byq\", \"catalog_size_m\": 16, \"byq_multiplier_z\": 1.96, \"student_t_single_z\": 1...",
+      "learned_weight_or_calibration_stat": "verified_field=comparison_catalog",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-14",
+      "title": "Amendment Squeeze Acceptance Field `component_plot_ref`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "component_plot_ref",
+      "live_value_sample": "intelligence/calibration/wiring_order_v2_learned_weights_and_gates.py#GAM_df4_rest_temp_wind",
+      "learned_weight_or_calibration_stat": "verified_field=component_plot_ref",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-15",
+      "title": "Amendment Squeeze Acceptance Field `continuity_2yr`",
+      "weekly_cycle_layer": "NBA_CrossSport_Ratings_and_HFA",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "continuity_2yr",
+      "live_value_sample": "0.71",
+      "learned_weight_or_calibration_stat": "verified_field=continuity_2yr",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-16",
+      "title": "Amendment Squeeze Acceptance Field `coverage_rate`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "coverage_rate",
+      "live_value_sample": "0.79903",
+      "learned_weight_or_calibration_stat": "verified_field=coverage_rate",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-17",
+      "title": "Amendment Squeeze Acceptance Field `cross_league_gate_result`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "cross_league_gate_result",
+      "live_value_sample": "{\"similarity_metric\": \"standardized_quantile_sup_distance_le_035\", \"nfl_2025_to_2026_distance\": 0.1967, \"nfl_prior_se...",
+      "learned_weight_or_calibration_stat": "verified_field=cross_league_gate_result",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-18",
+      "title": "Amendment Squeeze Acceptance Field `cv_algorithm_error`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "cv_algorithm_error",
+      "live_value_sample": "0.222802",
+      "learned_weight_or_calibration_stat": "verified_field=cv_algorithm_error",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-19",
+      "title": "Amendment Squeeze Acceptance Field `degenerate_flag`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "degenerate_flag",
+      "live_value_sample": "false",
+      "learned_weight_or_calibration_stat": "verified_field=degenerate_flag",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-20",
+      "title": "Amendment Squeeze Acceptance Field `dispersion_by_market`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.dispersion_by_market",
+      "live_value_sample": "{\"QB_pass_attempts\": {\"selected_family\": \"NB2\", \"exposure_offset\": \"log(offense_snaps)\", \"era_field\": \"2024-2026_dyna...",
+      "learned_weight_or_calibration_stat": "verified_field=dispersion_by_market",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-21",
+      "title": "Amendment Squeeze Acceptance Field `dual_model_divergence`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "dual_model_divergence",
+      "live_value_sample": "{\"mean_abs_prob_divergence\": 0.02346, \"max_abs_prob_divergence\": 0.17203, \"score_vs_outcome_parallel_active\": true}",
+      "learned_weight_or_calibration_stat": "verified_field=dual_model_divergence",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-22",
+      "title": "Amendment Squeeze Acceptance Field `effective_df`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "effective_df",
+      "live_value_sample": "4.8459",
+      "learned_weight_or_calibration_stat": "verified_field=effective_df",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-23",
+      "title": "Amendment Squeeze Acceptance Field `entity_match_method`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "entity_match_method",
+      "live_value_sample": "Muthukrishnan_Sec0_6_2_2_LCP_plus_Alamar_Ch2_Variant_Table_plus_CASI_Ch19_6_Mismatch_Kernel",
+      "learned_weight_or_calibration_stat": "verified_field=entity_match_method",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-24",
+      "title": "Amendment Squeeze Acceptance Field `ep_reference_divergence`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "ep_reference_divergence",
+      "live_value_sample": "{\"mean_abs_ep_divergence\": 0.4471, \"max_abs_ep_divergence\": 1.1625, \"start_1st10_own30_ep_chain\": 1.4132, \"buckets_sa...",
+      "learned_weight_or_calibration_stat": "verified_field=ep_reference_divergence",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-25",
+      "title": "Amendment Squeeze Acceptance Field `era_field`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "era_field",
+      "live_value_sample": "2024-2026_dynamic_kickoff_modern_nfl",
+      "learned_weight_or_calibration_stat": "verified_field=era_field",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-26",
+      "title": "Amendment Squeeze Acceptance Field `error_decomposition`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "error_decomposition",
+      "live_value_sample": "{\"total_brier\": 0.226459, \"bias_squared\": 0.000508, \"variance\": 0.0, \"irreducible_floor\": 0.231356}",
+      "learned_weight_or_calibration_stat": "verified_field=error_decomposition",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-27",
+      "title": "Amendment Squeeze Acceptance Field `ess_by_stage`",
+      "weekly_cycle_layer": "Stage1B_Usage_Props_and_Treecomp",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.week12_top_projections_with_comps.0.ess_by_stage",
+      "live_value_sample": "{\"stage1_positive_hurdle\": 175.4358, \"stage2_conditional_magnitude\": 39.6775}",
+      "learned_weight_or_calibration_stat": "verified_field=ess_by_stage",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-28",
+      "title": "Amendment Squeeze Acceptance Field `exposure_offset`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.exposure_offset",
+      "live_value_sample": "log(offense_snaps)",
+      "learned_weight_or_calibration_stat": "verified_field=exposure_offset",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-29",
+      "title": "Amendment Squeeze Acceptance Field `feature_construction`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.feature_construction",
+      "live_value_sample": "[{\"name\": \"games_played\", \"construction\": \"raw\", \"formula\": \"count(prior_weeks_active)\", \"window\": \"season_to_date_w_...",
+      "learned_weight_or_calibration_stat": "verified_field=feature_construction",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-30",
+      "title": "Amendment Squeeze Acceptance Field `first_play_transition_row`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "first_play_transition_row",
+      "live_value_sample": "{\"T_00000001001_d1_y0_z9\": 0.000634, \"T_00000010011_d1_y1_z3\": 0.007614, \"T_00000010100_d1_y1_z4\": 0.001269, \"T_00000...",
+      "learned_weight_or_calibration_stat": "verified_field=first_play_transition_row",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-31",
+      "title": "Amendment Squeeze Acceptance Field `flexible_vs_parametric_delta`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_S_count_model_and_exposure_constitution.flexible_vs_parametric_delta",
+      "live_value_sample": "{\"WR_receiving_yards\": {\"n_parameters_flexible\": 7, \"n_parameters_parametric_baselines\": 2, \"n_train_positive\": 872, ...",
+      "learned_weight_or_calibration_stat": "verified_field=flexible_vs_parametric_delta",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-32",
+      "title": "Amendment Squeeze Acceptance Field `form_test_statistic`",
+      "weekly_cycle_layer": "NBA_CrossSport_Ratings_and_HFA",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "form_test_statistic",
+      "live_value_sample": "{\"zarembka_ln\": 8.5151, \"zarembka_log10\": 3.698, \"paper_reported\": 3.74, \"chi2_crit_5pct\": 3.8415, \"level_cleared\": \"...",
+      "learned_weight_or_calibration_stat": "verified_field=form_test_statistic",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-33",
+      "title": "Amendment Squeeze Acceptance Field `grid_boundary_flag`",
+      "weekly_cycle_layer": "Stage1B_Usage_Props_and_Treecomp",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.hurdle_markets.QB_passing_yards.fit_summary_walk_forward_w10_to_w11.grid_boundary_flag",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "verified_field=grid_boundary_flag",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-34",
+      "title": "Amendment Squeeze Acceptance Field `hazard_ratio_curve_ref`",
+      "weekly_cycle_layer": "Stage0_L09_Injury_Return_Survival",
+      "artifact_path": "data/calibration/wiring_order_v2_health_survival_2026_11_29.json",
+      "exact_field": "hazard_ratio_curve_ref",
+      "live_value_sample": "wiring_order_v2_health_survival_2026_11_29.json#/spline_logit_hazard_casi_ch9/hazard_ratio_curve",
+      "learned_weight_or_calibration_stat": "verified_field=hazard_ratio_curve_ref",
+      "refit_cadence": "weekly_wednesday_friday_inactives",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-35",
+      "title": "Amendment Squeeze Acceptance Field `histogram_placement`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "histogram_placement",
+      "live_value_sample": "{\"offline_historical_batch\": \"batch_time_series\", \"live_corrected_odds_and_pbp_turnstile\": \"turnstile_robust_wavelet\"}",
+      "learned_weight_or_calibration_stat": "verified_field=histogram_placement",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-36",
+      "title": "Amendment Squeeze Acceptance Field `home_breakeven_margin`",
+      "weekly_cycle_layer": "NBA_CrossSport_Ratings_and_HFA",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "home_breakeven_margin",
+      "live_value_sample": "{\"kvam_sokol_unreported_n_anchor\": 21.33, \"reestimated_modern_paired_margin\": 8.6608, \"reestimated_single_venue_hfa\":...",
+      "learned_weight_or_calibration_stat": "verified_field=home_breakeven_margin",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-37",
+      "title": "Amendment Squeeze Acceptance Field `ij_se`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "ij_se",
+      "live_value_sample": "{\"bagged_brier_ij_se\": 0.013337, \"ensemble_prediction_ij_se\": 0.01465, \"signal_fire_rate_ij_se\": 0.031719}",
+      "learned_weight_or_calibration_stat": "verified_field=ij_se",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-38",
+      "title": "Amendment Squeeze Acceptance Field `imputed_event_share`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "imputed_event_share",
+      "live_value_sample": "0.001267",
+      "learned_weight_or_calibration_stat": "verified_field=imputed_event_share",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-39",
+      "title": "Amendment Squeeze Acceptance Field `influence_top3_games`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "influence_top3_games",
+      "live_value_sample": "{\"top3_variance_share\": 0.11771, \"dominates_majority_se_flag\": false, \"games\": [{\"game_id\": \"2026_03_SEA_WAS\", \"brier...",
+      "learned_weight_or_calibration_stat": "verified_field=influence_top3_games",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-40",
+      "title": "Amendment Squeeze Acceptance Field `interval_vs_price`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "interval_vs_price",
+      "live_value_sample": "{\"breakeven_default_110\": 0.52381, \"candidates_clearing_interval_bound\": 190, \"point_estimate_only_betting_prohibited...",
+      "learned_weight_or_calibration_stat": "verified_field=interval_vs_price",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-41",
+      "title": "Amendment Squeeze Acceptance Field `l1_l2_gap`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "l1_l2_gap",
+      "live_value_sample": "{\"max_team_abs_divergence\": 9.3222, \"champion_gap_l1\": 6.0, \"champion_gap_l2\": 0.7081, \"champion_gap_l2_over_l1_ratio...",
+      "learned_weight_or_calibration_stat": "verified_field=l1_l2_gap",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-42",
+      "title": "Amendment Squeeze Acceptance Field `label_validation_block`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.label_validation_block",
+      "live_value_sample": "{\"effective_drive\": {\"label_name\": \"effective_drive\", \"n_pos\": 1631, \"n_neg\": 1675, \"p_outcome_given_pos\": 0.717351, ...",
+      "learned_weight_or_calibration_stat": "verified_field=label_validation_block",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-43",
+      "title": "Amendment Squeeze Acceptance Field `loss_function`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "loss_function",
+      "live_value_sample": "dual_l2_least_squares_with_mandatory_l1_lp_refit",
+      "learned_weight_or_calibration_stat": "verified_field=loss_function",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-44",
+      "title": "Amendment Squeeze Acceptance Field `m2_distinct_moment`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "m2_distinct_moment",
+      "live_value_sample": "39",
+      "learned_weight_or_calibration_stat": "verified_field=m2_distinct_moment",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-45",
+      "title": "Amendment Squeeze Acceptance Field `metric_criteria_pass`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "metric_criteria_pass",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "verified_field=metric_criteria_pass",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-46",
+      "title": "Amendment Squeeze Acceptance Field `near_duplicate_rate`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "near_duplicate_rate",
+      "live_value_sample": "0.32203",
+      "learned_weight_or_calibration_stat": "verified_field=near_duplicate_rate",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-47",
+      "title": "Amendment Squeeze Acceptance Field `oob_test_gap`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "oob_test_gap",
+      "live_value_sample": "{\"forest_oob_brier\": 0.23144, \"forest_heldout_test_brier\": 0.23216, \"abs_gap\": 0.00071, \"gap_explained_and_within_tol...",
+      "learned_weight_or_calibration_stat": "verified_field=oob_test_gap",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-48",
+      "title": "Amendment Squeeze Acceptance Field `pair_denominator`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "pair_denominator",
+      "live_value_sample": "83",
+      "learned_weight_or_calibration_stat": "verified_field=pair_denominator",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-49",
+      "title": "Amendment Squeeze Acceptance Field `pattern_direction_coverage`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.pattern_direction_coverage",
+      "live_value_sample": "{\"method\": \"Takeuchi_S3P_L1_Regularized_L2_LinearSVC\", \"max_pattern_length_L\": 20, \"minimum_support_floor\": 12, \"supp...",
+      "learned_weight_or_calibration_stat": "verified_field=pattern_direction_coverage",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-50",
+      "title": "Amendment Squeeze Acceptance Field `peak_deficit`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "peak_deficit",
+      "live_value_sample": "0.0",
+      "learned_weight_or_calibration_stat": "verified_field=peak_deficit",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-51",
+      "title": "Amendment Squeeze Acceptance Field `perturbation_band_by_regime`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "perturbation_band_by_regime",
+      "live_value_sample": "{\"dominant_2013_manning_regime\": {\"qb_count\": 4, \"mean_gse_rank_band_width\": 3.5, \"mean_traditional_rank_band_width\":...",
+      "learned_weight_or_calibration_stat": "verified_field=perturbation_band_by_regime",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-52",
+      "title": "Amendment Squeeze Acceptance Field `possession_share_audit`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "possession_share_audit",
+      "live_value_sample": "{\"audit_pass\": true, \"mean_scrimmage_plays_per_team\": 62.46, \"mean_offense_snap_pct_sum_target_11\": 10.997, \"mean_def...",
+      "learned_weight_or_calibration_stat": "verified_field=possession_share_audit",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-53",
+      "title": "Amendment Squeeze Acceptance Field `price_of_win_team`",
+      "weekly_cycle_layer": "NBA_CrossSport_Ratings_and_HFA",
+      "artifact_path": "data/calibration/wiring_order_v2_nba_demand_and_hfa_2026_11_29.json",
+      "exact_field": "price_of_win_team",
+      "live_value_sample": "83085.45",
+      "learned_weight_or_calibration_stat": "verified_field=price_of_win_team",
+      "refit_cadence": "weekly_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-54",
+      "title": "Amendment Squeeze Acceptance Field `prior_n0`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "prior_n0",
+      "live_value_sample": "{\"normal_team_margin_n0_games\": 4.0, \"poisson_gamma_target_count_n0_games\": 3.0, \"binomial_beta_conversion_n0_trials\"...",
+      "learned_weight_or_calibration_stat": "verified_field=prior_n0",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-55",
+      "title": "Amendment Squeeze Acceptance Field `prior_season_weight`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "prior_season_weight",
+      "live_value_sample": "{\"week_1\": 1.0, \"week_2\": 0.8, \"week_3\": 0.6, \"week_4\": 0.4, \"week_5\": 0.2, \"week_6_plus\": 0.0}",
+      "learned_weight_or_calibration_stat": "verified_field=prior_season_weight",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-56",
+      "title": "Amendment Squeeze Acceptance Field `protocol_tag`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "protocol_tag",
+      "live_value_sample": "walk_forward",
+      "learned_weight_or_calibration_stat": "verified_field=protocol_tag",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-57",
+      "title": "Amendment Squeeze Acceptance Field `query_checklist_coverage`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "query_checklist_coverage",
+      "live_value_sample": "7/7",
+      "learned_weight_or_calibration_stat": "verified_field=query_checklist_coverage",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-58",
+      "title": "Amendment Squeeze Acceptance Field `rank_reversal_list`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "rank_reversal_list",
+      "live_value_sample": "[{\"team_a\": \"ARI\", \"team_b\": \"ATL\", \"l1_ranks\": [29, 32], \"l2_ranks\": [30, 22]}, {\"team_a\": \"ARI\", \"team_b\": \"BAL\", \"...",
+      "learned_weight_or_calibration_stat": "verified_field=rank_reversal_list",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-59",
+      "title": "Amendment Squeeze Acceptance Field `regime_id`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "regime_id",
+      "live_value_sample": "garbage_time",
+      "learned_weight_or_calibration_stat": "verified_field=regime_id",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-60",
+      "title": "Amendment Squeeze Acceptance Field `rejection_counts_raw_holm_bh`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "rejection_counts_raw_holm_bh",
+      "live_value_sample": "{\"total_tested\": 30, \"raw\": 1, \"holm\": 1, \"bh\": 1}",
+      "learned_weight_or_calibration_stat": "verified_field=rejection_counts_raw_holm_bh",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-61",
+      "title": "Amendment Squeeze Acceptance Field `rfm_segment`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "rfm_segment",
+      "live_value_sample": "{\"Active_Core_Pro\": 34, \"Warm_Slate_Repeat\": 41, \"At_Risk_Churn_Intervention\": 25}",
+      "learned_weight_or_calibration_stat": "verified_field=rfm_segment",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-62",
+      "title": "Amendment Squeeze Acceptance Field `runnability_grade`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "runnability_grade",
+      "live_value_sample": "{\"RegularizationMethodsForSubsetARMASelection\": \"RUNS_WITH_MINOR_FIXES\", \"BAYESIAN_SUBSET_TAR\": \"FRAGMENTS_CONCEPT_ON...",
+      "learned_weight_or_calibration_stat": "verified_field=runnability_grade",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-63",
+      "title": "Amendment Squeeze Acceptance Field `scenario_grid_result`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "scenario_grid_result",
+      "live_value_sample": "{\"scenario_1\": {\"mean_test_error\": {\"LDA_linear\": 0.2256, \"LogReg_linear\": 0.2266, \"NaiveBayes_additive\": 0.2313, \"QD...",
+      "learned_weight_or_calibration_stat": "verified_field=scenario_grid_result",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-64",
+      "title": "Amendment Squeeze Acceptance Field `schedule_connectivity`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "schedule_connectivity",
+      "live_value_sample": "{\"teams_n\": 32, \"games_observed\": 163, \"distinct_pairings_observed\": 154, \"possible_pairings\": 496, \"missing_pairings...",
+      "learned_weight_or_calibration_stat": "verified_field=schedule_connectivity",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-65",
+      "title": "Amendment Squeeze Acceptance Field `se_relative_error`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "se_relative_error",
+      "live_value_sample": "0.58519",
+      "learned_weight_or_calibration_stat": "verified_field=se_relative_error",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-66",
+      "title": "Amendment Squeeze Acceptance Field `shape_se_ratio`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "shape_se_ratio",
+      "live_value_sample": "1.676",
+      "learned_weight_or_calibration_stat": "verified_field=shape_se_ratio",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-67",
+      "title": "Amendment Squeeze Acceptance Field `shrinkage_selection_audit`",
+      "weekly_cycle_layer": "Stage1B_Usage_Props_and_Treecomp",
+      "artifact_path": "data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json",
+      "exact_field": "items_wired.Item_B_and_AC_treecomp_and_hurdle_forest.playing_time_empirical_shrinkage.shrinkage_selection_audit",
+      "live_value_sample": "{\"n_total_early\": 362, \"n_continuing\": 283, \"n_one_and_done\": 79, \"continuing_share\": 0.7818, \"continuing_mean_exposu...",
+      "learned_weight_or_calibration_stat": "verified_field=shrinkage_selection_audit",
+      "refit_cadence": "weekly_tuesday_walk_forward",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-68",
+      "title": "Amendment Squeeze Acceptance Field `substitute_target_delta`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_Z_substitute_targets_patterns_and_dst_tiers.substitute_target_delta",
+      "live_value_sample": "{\"evaluation_week\": 11, \"n_identical_team_games\": 26, \"substitute_mae\": 8.1286, \"direct_control_mae\": 7.9827, \"substi...",
+      "learned_weight_or_calibration_stat": "verified_field=substitute_target_delta",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-69",
+      "title": "Amendment Squeeze Acceptance Field `support_floor_pass`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "support_floor_pass",
+      "live_value_sample": "true",
+      "learned_weight_or_calibration_stat": "verified_field=support_floor_pass",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-70",
+      "title": "Amendment Squeeze Acceptance Field `support_n`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "support_n",
+      "live_value_sample": "9461",
+      "learned_weight_or_calibration_stat": "verified_field=support_n",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-71",
+      "title": "Amendment Squeeze Acceptance Field `threshold_cost_ratio`",
+      "weekly_cycle_layer": "L01-L26_and_Evaluation_Harness",
+      "artifact_path": "data/calibration/wiring_order_v2_learned_weights_2026_11_29.json",
+      "exact_field": "threshold_cost_ratio",
+      "live_value_sample": "{\"cost_fp_over_fn\": 1.15, \"selected_threshold_tau\": 0.53488, \"silent_050_prohibited\": true, \"sensitivity\": 0.6957, \"s...",
+      "learned_weight_or_calibration_stat": "verified_field=threshold_cost_ratio",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-72",
+      "title": "Amendment Squeeze Acceptance Field `tie_count_at_cutoff`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "tie_count_at_cutoff",
+      "live_value_sample": "{\"Traditional\": {\"TD+1\": 1, \"TD+2\": 0, \"TD+3\": 1, \"TD+4\": 0, \"TD+5\": 0, \"TD-1\": 1, \"TD-2\": 2, \"TD-3\": 1, \"TD-4\": 0, \"...",
+      "learned_weight_or_calibration_stat": "verified_field=tie_count_at_cutoff",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-73",
+      "title": "Amendment Squeeze Acceptance Field `time_of_first_lead`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "time_of_first_lead",
+      "live_value_sample": "310.0",
+      "learned_weight_or_calibration_stat": "verified_field=time_of_first_lead",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-74",
+      "title": "Amendment Squeeze Acceptance Field `unit_price_int`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "unit_price_int",
+      "live_value_sample": "{\"Traditional\": {\"points_per_int_at_550_att\": -0.7576, \"points_per_td_at_550_att\": 0.6061, \"points_per_sack_at_550_at...",
+      "learned_weight_or_calibration_stat": "verified_field=unit_price_int",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-75",
+      "title": "Amendment Squeeze Acceptance Field `validity_flag`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.validity_flag",
+      "live_value_sample": "{\"selected_at\": [\"QB\"], \"assumed_at\": [], \"parikh_legacy_4feat_reference\": {\"selected_at\": [\"WR\"], \"assumed_at\": [\"QB...",
+      "learned_weight_or_calibration_stat": "verified_field=validity_flag",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-76",
+      "title": "Amendment Squeeze Acceptance Field `variant_table_size`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "variant_table_size",
+      "live_value_sample": "1173",
+      "learned_weight_or_calibration_stat": "verified_field=variant_table_size",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-77",
+      "title": "Amendment Squeeze Acceptance Field `vif_decision`",
+      "weekly_cycle_layer": "DFS_Portfolio_and_Count_Scoring",
+      "artifact_path": "data/calibration/wiring_order_v2_parikh_dfs_and_counts_2026_11_29.json",
+      "exact_field": "items_wired.Item_R_feature_registration_standard.by_position.QB.vif_decision",
+      "live_value_sample": "{\"vif_threshold\": 10.0, \"max_vif_before\": 40.4375, \"max_vif_after\": 4.5593, \"r2_before\": 0.236412, \"r2_after\": 0.2350...",
+      "learned_weight_or_calibration_stat": "verified_field=vif_decision",
+      "refit_cadence": "per_slate_expanding_window",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-78",
+      "title": "Amendment Squeeze Acceptance Field `voi_stage_gain`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "voi_stage_gain",
+      "live_value_sample": "{\"1_public_pbp_and_rest_travel\": {\"from_stage\": \"0_coinflip_null\", \"brier_reduction\": 0.0215, \"acquire\": true}, \"2_of...",
+      "learned_weight_or_calibration_stat": "verified_field=voi_stage_gain",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-79",
+      "title": "Amendment Squeeze Acceptance Field `window_error_epsilon`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "window_error_epsilon",
+      "live_value_sample": "0.08",
+      "learned_weight_or_calibration_stat": "verified_field=window_error_epsilon",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-80",
+      "title": "Amendment Squeeze Acceptance Field `wtp_by_tier`",
+      "weekly_cycle_layer": "PreSim_Ingestion_Integrity_and_Business",
+      "artifact_path": "data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json",
+      "exact_field": "wtp_by_tier",
+      "live_value_sample": "{\"single_slate_pack_sniper_only\": 19.25, \"single_slate_pack_with_360_dossier\": 31.2, \"gse_pro_monthly_all_access\": 53...",
+      "learned_weight_or_calibration_stat": "verified_field=wtp_by_tier",
+      "refit_cadence": "continuous_streaming_plus_weekly_audit",
+      "status": "WIRED"
+    },
+    {
+      "item_id": "SQF-81",
+      "title": "Amendment Squeeze Acceptance Field `yardstick_arms_passed`",
+      "weekly_cycle_layer": "Stage1B_Matchups_and_Stage2_ExactScore",
+      "artifact_path": "data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+      "exact_field": "yardstick_arms_passed",
+      "live_value_sample": "{\"Traditional\": {\"arm_1_sack_vs_attempt_parity\": false, \"arm_2_td5_vs_comp1pct_balance\": false, \"arm_3_sack_strictly_...",
+      "learned_weight_or_calibration_stat": "verified_field=yardstick_arms_passed",
+      "refit_cadence": "weekly_tuesday_expanding_window",
+      "status": "WIRED"
+    }
+  ],
+  "ledger_sha256": "63ef4e5922e77dd9f75be9e56010182e8716171f4e36bf1e6966cd7029e52ede"
+}

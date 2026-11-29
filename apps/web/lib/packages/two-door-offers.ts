@@ -110,7 +110,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slug: "primetime-showdown-pack",
     windowSlot: "PRIMETIME",
     title: "Primetime Showdown Pack",
-    subtitle: "Wednesday GB @ LAR Completed (Wait for Active Thanksgiving $14 Door)",
+    subtitle: "Midweek Holiday Windows Completed - Sunday Nov 29 Full-Slate Pack Open Now",
     badge: "Midweek Primetime - Closed",
     description:
       "Full five-stage Sniper read for Week 12 primetime showdown windows, player props, correlated angles, DraftKings Showdown core, and a 72-hour upgrade credit toward $39/mo Pro under the 30-Day Positive-CLV Pledge.",

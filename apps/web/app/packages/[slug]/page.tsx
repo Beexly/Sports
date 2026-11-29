@@ -247,9 +247,12 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
 
     if (verification.authorized) {
       initialSessionId = sessionId;
-      const { LIVE_SLATE_COACH_WRITEUPS } = await import("@/lib/writeups/coach-writeup-engine");
+      const { getActiveUpcomingWriteups, WEEK12_SUNDAY_COACH_WRITEUPS } = await import(
+        "@/lib/writeups/coach-writeup-engine"
+      );
+      const pool = getActiveUpcomingWriteups();
       initialUnlockedWriteups = filterWriteupsForWindowSlot(
-        LIVE_SLATE_COACH_WRITEUPS,
+        pool.length > 0 ? pool : WEEK12_SUNDAY_COACH_WRITEUPS,
         pkg.windowSlot,
       );
     }

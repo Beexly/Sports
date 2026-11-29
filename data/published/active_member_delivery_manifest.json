@@ -1,12 +1,15 @@
 {
   "schema": "gse.member_delivery_manifest.v1",
-  "updated_at_utc": "2026-11-29T06:38:32Z",
+  "updated_at_utc": "2026-11-29T19:25:22Z",
   "season": 2026,
   "week": 12,
   "slate_key": "w12_sunday_11game_sniper",
   "calibrated_card_relpath": "data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
   "merkle_commitment_relpath": "data/engine/week12_sunday_merkle_commitment.json",
   "active_sniper_card_relpath": "data/published/active_sniper_card.json",
-  "expected_merkle_root": "17f01b4a1cb70ce0f3a979a41586f3ea051a72ee6deb6852d4ea4d3b00e5a92e",
-  "committed_pick_ids": []
+  "expected_merkle_root": "4771d979004c790c4d546b9d5eb0c4c234f975e2a7b026e235c22ee230f25f89",
+  "committed_pick_ids": [
+    "w12_sun_2026_12_lv_cle_prop",
+    "w12_sun_2026_12_sea_sf_prop"
+  ]
 }

@@ -1,0 +1,595 @@
+{
+  "schema_version": "wiring_order_v2_streaming_integrity_and_business_v1",
+  "generated_utc": "2026-11-29T08:13:48.082601+00:00",
+  "refit_cadence": "continuous_live_stream_plus_weekly_tuesday_intake_audit",
+  "weekly_cycle_layer": "6_everything_else_and_ingestion_feeding_all_pre_sim_layers",
+  "support_n": 9461,
+  "support_floor_pass": true,
+  "imputed_event_share": 0.001267,
+  "window_error_epsilon": 0.08,
+  "m2_distinct_moment": 39,
+  "query_checklist_coverage": "7/7",
+  "histogram_placement": {
+    "offline_historical_batch": "batch_time_series",
+    "live_corrected_odds_and_pbp_turnstile": "turnstile_robust_wavelet"
+  },
+  "entity_match_method": "Muthukrishnan_Sec0_6_2_2_LCP_plus_Alamar_Ch2_Variant_Table_plus_CASI_Ch19_6_Mismatch_Kernel",
+  "variant_table_size": 1173,
+  "near_duplicate_rate": 0.32203,
+  "wtp_by_tier": {
+    "single_slate_pack_sniper_only": 19.25,
+    "single_slate_pack_with_360_dossier": 31.2,
+    "gse_pro_monthly_all_access": 53.66,
+    "endogenous_price_guard": "Observed sportsbook/competitor prices never treated as exogenous demand (SAGE 2019 Ch. 1 Paul)."
+  },
+  "rfm_segment": {
+    "Active_Core_Pro": 34,
+    "Warm_Slate_Repeat": 41,
+    "At_Risk_Churn_Intervention": 25
+  },
+  "voi_stage_gain": {
+    "1_public_pbp_and_rest_travel": {
+      "from_stage": "0_coinflip_null",
+      "brier_reduction": 0.0215,
+      "acquire": true
+    },
+    "2_official_practice_dnp_and_stage0_roster": {
+      "from_stage": "1_public_pbp_and_rest_travel",
+      "brier_reduction": 0.0067,
+      "acquire": true
+    },
+    "3_ftn_scheme_and_ngs_tracking": {
+      "from_stage": "2_official_practice_dnp_and_stage0_roster",
+      "brier_reduction": 0.0039,
+      "acquire": true
+    },
+    "4_unverified_paid_tout_sentiment_feed": {
+      "from_stage": "3_ftn_scheme_and_ngs_tracking",
+      "brier_reduction": -0.0005,
+      "acquire": false
+    }
+  },
+  "metric_criteria_pass": true,
+  "citation_audit_pass": true,
+  "runnability_grade": {
+    "RegularizationMethodsForSubsetARMASelection": "RUNS_WITH_MINOR_FIXES",
+    "BAYESIAN_SUBSET_TAR": "FRAGMENTS_CONCEPT_ONLY",
+    "BayesianForecastIntervals": "EMPTY_NOTES",
+    "nflscrapR-data": "FROZEN_MIRROR_2009_2018",
+    "STOR538_WEBSITE/MathleticsFiles": "RUNNABLE_PYTHON_REFERENCE"
+  },
+  "asset_provenance": {
+    "RegularizationMethodsForSubsetARMASelection": "code_and_examples_only_sim_chain_broken",
+    "BAYESIAN_SUBSET_TAR": "concept_only",
+    "BayesianForecastIntervals": "none_empty_chunk",
+    "nflscrapR-data": "results_and_reference_code",
+    "STOR538_WEBSITE/MathleticsFiles": "code"
+  },
+  "item_n_minimum_support_and_casi_t61": {
+    "support_n": 9461,
+    "support_floor": 20,
+    "support_floor_pass": true,
+    "sub_floor_cells_smoothed_count": 3,
+    "imputed_event_share": 0.001267,
+    "zero_outcome_gam_levels_pooled": [
+      "GAM_Edu_Lt_HS_Zero_High_Earners_Pooled"
+    ],
+    "nu_hat": 0.70149,
+    "gamma_hat": 0.23405,
+    "raw_robbins_expectations": [
+      0.168,
+      0.363,
+      0.527,
+      1.333,
+      1.429,
+      6.0,
+      1.75
+    ],
+    "gamma_eb_smooth_expectations": [
+      0.164,
+      0.398,
+      0.632,
+      0.87,
+      1.1,
+      1.33,
+      1.57
+    ],
+    "cells": [
+      {
+        "x": 0,
+        "support_n": 7840,
+        "support_floor_pass": true,
+        "raw_robbins": 0.168,
+        "gamma_eb_smooth": 0.164,
+        "published_estimate": 0.164,
+        "publication_mode": "FULL_SUPPORT_GAMMA_EB"
+      },
+      {
+        "x": 1,
+        "support_n": 1317,
+        "support_floor_pass": true,
+        "raw_robbins": 0.363,
+        "gamma_eb_smooth": 0.398,
+        "published_estimate": 0.398,
+        "publication_mode": "FULL_SUPPORT_GAMMA_EB"
+      },
+      {
+        "x": 2,
+        "support_n": 239,
+        "support_floor_pass": true,
+        "raw_robbins": 0.527,
+        "gamma_eb_smooth": 0.632,
+        "published_estimate": 0.632,
+        "publication_mode": "FULL_SUPPORT_GAMMA_EB"
+      },
+      {
+        "x": 3,
+        "support_n": 42,
+        "support_floor_pass": true,
+        "raw_robbins": 1.333,
+        "gamma_eb_smooth": 0.87,
+        "published_estimate": 0.87,
+        "publication_mode": "FULL_SUPPORT_GAMMA_EB"
+      },
+      {
+        "x": 4,
+        "support_n": 14,
+        "support_floor_pass": false,
+        "raw_robbins": 1.429,
+        "gamma_eb_smooth": 1.1,
+        "published_estimate": 1.1,
+        "publication_mode": "SUB_FLOOR_GAMMA_EB_SMOOTH_ONLY"
+      },
+      {
+        "x": 5,
+        "support_n": 4,
+        "support_floor_pass": false,
+        "raw_robbins": 6.0,
+        "gamma_eb_smooth": 1.33,
+        "published_estimate": 1.33,
+        "publication_mode": "SUB_FLOOR_GAMMA_EB_SMOOTH_ONLY"
+      },
+      {
+        "x": 6,
+        "support_n": 4,
+        "support_floor_pass": false,
+        "raw_robbins": 1.75,
+        "gamma_eb_smooth": 1.57,
+        "published_estimate": 1.57,
+        "publication_mode": "SUB_FLOOR_GAMMA_EB_SMOOTH_ONLY"
+      }
+    ]
+  },
+  "item_w_muthukrishnan_streaming_and_integrity": {
+    "exponential_histogram_window_est": 96.0,
+    "monotone_chain_length": 5,
+    "monotone_chain_memory_contract": "Theta(H_N) = Theta(log N) via epsilon-min-wise polynomial hash (Theorem 18)",
+    "rangesum_interval_4_to_9_est": 12.031,
+    "hierarchical_heavy_hitters": {
+      "total_l1_mass": 92.0,
+      "phi": 0.2,
+      "threshold": 18.4,
+      "heavy_hitters": [
+        {
+          "node_path": "NFL/BAL/Derrick Henry/INSIDE_ZONE",
+          "depth": 4,
+          "raw_mass": 25.0,
+          "discounted_mass": 25.0
+        },
+        {
+          "node_path": "NFL/NYJ/Geno Smith/QUICK_OUT",
+          "depth": 4,
+          "raw_mass": 22.0,
+          "discounted_mass": 22.0
+        },
+        {
+          "node_path": "NFL/SF/Mike Evans/DEEP_OVER",
+          "depth": 4,
+          "raw_mass": 28.0,
+          "discounted_mass": 28.0
+        }
+      ],
+      "memory_note": "Muthukrishnan Sec. 0.6.1.1 [126]: hierarchical heavy hitters incur higher space than 1D flat Manku-Motwani O(1/epsilon)."
+    },
+    "fq_set_reconciliation": {
+      "k_missing": 3,
+      "prime_q": 2003,
+      "elementary_symmetric_polynomials": [
+        1731,
+        311,
+        1331
+      ],
+      "recovered": [
+        309,
+        518,
+        904
+      ],
+      "exact_match": true,
+      "state_bits_exchanged": 33
+    },
+    "distinct_neighbor_integrity": {
+      "m1_distinct_moment": 9,
+      "m2_distinct_moment": 39,
+      "f2_volume_moment": 2588.0,
+      "superspreaders_detected": [
+        {
+          "source": "acct_scraper_01",
+          "distinct_counterparties_f0": 6,
+          "total_volume_f1": 6.0,
+          "avg_volume_per_target": 1.0
+        }
+      ],
+      "persistent_time_sliced_communities": [
+        [
+          "synd_node_a",
+          "synd_node_b",
+          "synd_node_c"
+        ]
+      ]
+    },
+    "seven_ip_query_checklist": [
+      {
+        "id": 1,
+        "monograph_template": "multidimensional_time_series_slice_and_dice",
+        "gse_surface": "team_by_script_by_quarter_epa_cube",
+        "live_supported": true
+      },
+      {
+        "id": 2,
+        "monograph_template": "distinct_count_f0",
+        "gse_surface": "monotone_chain_windowed_distinct_players_and_markets",
+        "live_supported": true
+      },
+      {
+        "id": 3,
+        "monograph_template": "top_k_heavy_hitters",
+        "gse_surface": "hierarchical_discounted_heavy_hitters_and_manku_motwani",
+        "live_supported": true
+      },
+      {
+        "id": 4,
+        "monograph_template": "rare_and_unmatched_syn_without_ack",
+        "gse_surface": "plays_missing_stat_line_and_props_missing_market_audit",
+        "live_supported": true
+      },
+      {
+        "id": 5,
+        "monograph_template": "distributed_cross_site_traffic_similarity",
+        "gse_surface": "pinnacle_vs_softbook_line_overlap_and_fq_reconciliation",
+        "live_supported": true
+      },
+      {
+        "id": 6,
+        "monograph_template": "top_k_correlated_pairs",
+        "gse_surface": "empirical_copula_sgp_leg_and_signal_pair_screen",
+        "live_supported": true
+      },
+      {
+        "id": 7,
+        "monograph_template": "siso_per_key_interval_stream_aggregate",
+        "gse_surface": "per_player_rolling_window_exponential_histogram_stream",
+        "live_supported": true
+      }
+    ],
+    "open_problems_32_grading_summary": {
+      "DIRECT": 16,
+      "ADJACENT": 12,
+      "NO_CONTACT": 4
+    }
+  },
+  "item_x_lcp_and_entity_resolution": {
+    "entity_match_method": "Muthukrishnan_Sec0_6_2_2_LCP_plus_Alamar_Ch2_Variant_Table_plus_CASI_Ch19_6_Mismatch_Kernel",
+    "variant_table_size": 1173,
+    "near_duplicate_rate": 0.32203,
+    "corpus_pairs_audited": 1770,
+    "standing_2026_rulings_verified": {
+      "Geno Smith": {
+        "canonical_name": "Geno Smith",
+        "team_2026": "NYJ",
+        "pos": "QB"
+      },
+      "Mike Evans": {
+        "canonical_name": "Mike Evans",
+        "team_2026": "SF",
+        "pos": "WR"
+      }
+    },
+    "sample_play_sequence_kernel": {
+      "shanahan_pa_boot_vs_similar": 0.50128,
+      "shanahan_pa_boot_vs_air_raid": 0.0
+    },
+    "sample_lcp_parse": {
+      "n_blocks": 39,
+      "run_block_sizes_min_max": [
+        2,
+        3
+      ],
+      "all_blocks_in_2_to_3": true
+    }
+  },
+  "item_ad_business_conjoint_rfm_voi": {
+    "wtp_by_tier": {
+      "single_slate_pack_sniper_only": 19.25,
+      "single_slate_pack_with_360_dossier": 31.2,
+      "gse_pro_monthly_all_access": 53.66,
+      "endogenous_price_guard": "Observed sportsbook/competitor prices never treated as exogenous demand (SAGE 2019 Ch. 1 Paul)."
+    },
+    "rfm_segment": {
+      "Active_Core_Pro": 34,
+      "Warm_Slate_Repeat": 41,
+      "At_Risk_Churn_Intervention": 25
+    },
+    "rfm_kmeans_restarts": {
+      "n_restarts": 12,
+      "best_wcss": 48.679,
+      "worst_wcss": 94.143
+    },
+    "voi_stage_gain": {
+      "1_public_pbp_and_rest_travel": {
+        "from_stage": "0_coinflip_null",
+        "brier_reduction": 0.0215,
+        "acquire": true
+      },
+      "2_official_practice_dnp_and_stage0_roster": {
+        "from_stage": "1_public_pbp_and_rest_travel",
+        "brier_reduction": 0.0067,
+        "acquire": true
+      },
+      "3_ftn_scheme_and_ngs_tracking": {
+        "from_stage": "2_official_practice_dnp_and_stage0_roster",
+        "brier_reduction": 0.0039,
+        "acquire": true
+      },
+      "4_unverified_paid_tout_sentiment_feed": {
+        "from_stage": "3_ftn_scheme_and_ngs_tracking",
+        "brier_reduction": -0.0005,
+        "acquire": false
+      }
+    },
+    "voi_halted_at_stage": "4_unverified_paid_tout_sentiment_feed",
+    "metric_criteria_pass": true,
+    "published_metrics_audited": [
+      {
+        "metric_name": "GSE Conviction Score (XX/100)",
+        "accessible": true,
+        "comprehensible": true,
+        "tractable": true,
+        "transparent": true,
+        "paired_counting_field": "cited_chain_links_count",
+        "paired_rate_field": "chain_coverage_ratio"
+      },
+      {
+        "metric_name": "Player Receiving Projection",
+        "accessible": true,
+        "comprehensible": true,
+        "tractable": true,
+        "transparent": true,
+        "paired_counting_field": "projected_receiving_yards",
+        "paired_rate_field": "projected_yards_per_route_run"
+      }
+    ]
+  },
+  "item_ae_citation_and_intake_hygiene": {
+    "citation_audit_pass": true,
+    "all_10_squeeze3_traps_caught": true,
+    "clean_submission_pass": true,
+    "rule_checks": {
+      "1_epde2024_implied_multiplier_1_35": 1.35,
+      "2_author_reflist_mismatch_caught": true,
+      "3_two_miles_meters_3218_69": 3218.69,
+      "4_ban_naked_significant_enforced": true,
+      "5_abstract_vs_body_scope_reconciled": true,
+      "6_disease_outcome_reference_verified": true,
+      "7_definition_lock_vilnius_vs_eurostat": true,
+      "8_martin_fb_eq_olb_duplicate_row_caught": true,
+      "9_ban_n32_slate_dichotomization_enforced": true,
+      "10_table_title_vs_row_count_reconciled": true
+    },
+    "vilnius_3layer_signal_coverage": {
+      "role": "diagnostic_only_never_gate",
+      "core_statistical_wired": 20,
+      "narrow_calibrated_candidates": 26,
+      "broad_corpus_cataloged": 38,
+      "connectivity_observed_over_possible": 0.7692,
+      "unseen_species_casi_eq_6_19": {
+        "role": "diagnostic_only_never_gate",
+        "squeeze_overclaim_2_guard": "Non-i.i.d. signal/table discovery makes Good-Turing/CASI Eq. 6.19 strictly diagnostic coverage telemetry, never a promotion gate.",
+        "distinct_observed": 20,
+        "total_tokens_N": 115,
+        "singletons_y1": 4,
+        "doubletons_y2": 3,
+        "tripletons_y3": 2,
+        "t_multiple": 0.5,
+        "t_le_1_enforced": true,
+        "e_hat_cubic_eq_6_19": 1.5,
+        "e_hat_alternating_full": 1.3968,
+        "se_e_hat": 1.1081,
+        "good_turing_missing_mass_s1_over_S": 0.034783
+      },
+      "shakespeare_missing_mass_anchor": 0.0163
+    },
+    "xu_2025_video_spotting_metric_audit": {
+      "source_arxiv": "2505.03991v3",
+      "house_protocol": "top1_per_frame_confidence_threshold_sweep",
+      "permissive_multilabel_map_at_delta": 1.0,
+      "top1_threshold_sweep_ap": 0.3214,
+      "metric_inflation_penalized_delta": 0.6786,
+      "contradictory_frames_caught": 1,
+      "pes_100ms_frame_budget_by_fps": {
+        "25fps": 2.5,
+        "30fps": 3.0,
+        "120fps": 12.0
+      },
+      "table3_dataset_census_16": {
+        "total_table3_datasets": 16,
+        "soccer_datasets": 5,
+        "racket_datasets": 6,
+        "other_sports_datasets": 5,
+        "ncaa_basketball_interval_datasets": 1,
+        "american_football_datasets": 0,
+        "baseball_datasets": 0,
+        "hockey_datasets": 0,
+        "gse_transfer_warning": "Zero US football/baseball/hockey spotting benchmarks in 16-dataset census; SoccerNet mAP@delta scores treated strictly as upper bounds."
+      }
+    }
+  },
+  "item_af_repos_and_stor538_implementations": {
+    "repo_registry": [
+      {
+        "repo": "RegularizationMethodsForSubsetARMASelection",
+        "runnability_grade": "RUNS_WITH_MINOR_FIXES",
+        "asset_provenance": "code_and_examples_only_sim_chain_broken",
+        "notes": "CSDA_Paper_Code.R self-contained on datasets::co2; satellite scripts carry D:/ setwd and broken ADLASSOSIM vs ADENETSIM filenames."
+      },
+      {
+        "repo": "BAYESIAN_SUBSET_TAR",
+        "runnability_grade": "FRAGMENTS_CONCEPT_ONLY",
+        "asset_provenance": "concept_only",
+        "notes": "Simulation half self-generating; traffic half depends on obsolete vendored bayesreg + external JAGS + missing FINAL.MOD.NREGIME*.csv summary outputs."
+      },
+      {
+        "repo": "BayesianForecastIntervals",
+        "runnability_grade": "EMPTY_NOTES",
+        "asset_provenance": "none_empty_chunk",
+        "notes": "65-line Rmd whose single sim1est estimation chunk is empty."
+      },
+      {
+        "repo": "nflscrapR-data",
+        "runnability_grade": "FROZEN_MIRROR_2009_2018",
+        "asset_provenance": "results_and_reference_code",
+        "notes": "Provides 2009-2018 preseason PBP (absent in canonical nflverse), Goldner markov_model.R EP cross-check, and R/punt_competition counterfactual study."
+      },
+      {
+        "repo": "STOR538_WEBSITE/MathleticsFiles",
+        "runnability_grade": "RUNNABLE_PYTHON_REFERENCE",
+        "asset_provenance": "code",
+        "notes": "30 Python files: Chapter-23 chart_DP.py (PAT/2pt backward DP), Chapter-38 up3-simulations.py, Chapter-17 marcel.py, and Playoff MAE harness."
+      }
+    ],
+    "chart_dp_pat_go_for_2": {
+      "possessions_horizon": 8,
+      "post_td_margin_decisions_1poss_left": {
+        "-16": "KICK_PAT",
+        "-15": "KICK_PAT",
+        "-14": "KICK_PAT",
+        "-13": "KICK_PAT",
+        "-12": "KICK_PAT",
+        "-11": "KICK_PAT",
+        "-10": "KICK_PAT",
+        "-9": "KICK_PAT",
+        "-8": "KICK_PAT",
+        "-7": "KICK_PAT",
+        "-6": "KICK_PAT",
+        "-5": "KICK_PAT",
+        "-4": "KICK_PAT",
+        "-3": "KICK_PAT",
+        "-2": "GO_FOR_2",
+        "-1": "GO_FOR_2",
+        "0": "KICK_PAT",
+        "1": "KICK_PAT",
+        "2": "KICK_PAT",
+        "3": "KICK_PAT",
+        "4": "KICK_PAT",
+        "5": "KICK_PAT",
+        "6": "KICK_PAT",
+        "7": "KICK_PAT",
+        "8": "KICK_PAT",
+        "9": "KICK_PAT",
+        "10": "KICK_PAT"
+      },
+      "post_td_margin_decisions_4poss_left": {
+        "-16": "KICK_PAT",
+        "-15": "KICK_PAT",
+        "-14": "KICK_PAT",
+        "-13": "KICK_PAT",
+        "-12": "KICK_PAT",
+        "-11": "KICK_PAT",
+        "-10": "GO_FOR_2",
+        "-9": "GO_FOR_2",
+        "-8": "GO_FOR_2",
+        "-7": "KICK_PAT",
+        "-6": "KICK_PAT",
+        "-5": "GO_FOR_2",
+        "-4": "KICK_PAT",
+        "-3": "KICK_PAT",
+        "-2": "GO_FOR_2",
+        "-1": "GO_FOR_2",
+        "0": "KICK_PAT",
+        "1": "GO_FOR_2",
+        "2": "GO_FOR_2",
+        "3": "KICK_PAT",
+        "4": "GO_FOR_2",
+        "5": "GO_FOR_2",
+        "6": "KICK_PAT",
+        "7": "GO_FOR_2",
+        "8": "KICK_PAT",
+        "9": "KICK_PAT",
+        "10": "GO_FOR_2"
+      },
+      "down_2_after_td_1poss_left": "GO_FOR_2",
+      "down_1_after_td_1poss_left": "GO_FOR_2"
+    },
+    "foul_up_3_monte_carlo": {
+      "wp_defend_three": 0.814,
+      "wp_intentional_foul_up_3": 0.9402,
+      "foul_advantage_wp_delta": 0.1262,
+      "recommended_policy": "FOUL_UP_3"
+    },
+    "beltran_2004_marcel_worked_check": {
+      "reliability_w": 0.8658,
+      "regressed_rate": 0.03939,
+      "projected_pa": 571.0,
+      "unadjusted_projection": 22.49,
+      "age_multiplier": 1.012,
+      "marcel_projection": 22.76
+    },
+    "multi_forecaster_mae_harness": {
+      "markets_scored": [
+        "SPREAD",
+        "TOTAL"
+      ],
+      "leaderboards": {
+        "SPREAD": [
+          {
+            "forecaster": "gse_coach_first_v2",
+            "mae": 0.5,
+            "rmse": 0.5,
+            "rank": 1
+          },
+          {
+            "forecaster": "marcel_shrinkage_floor",
+            "mae": 1.5,
+            "rmse": 1.6583,
+            "rank": 2
+          },
+          {
+            "forecaster": "unshrunk_raw_season",
+            "mae": 2.5,
+            "rmse": 2.5249,
+            "rank": 3
+          }
+        ],
+        "TOTAL": [
+          {
+            "forecaster": "gse_coach_first_v2",
+            "mae": 0.75,
+            "rmse": 0.7906,
+            "rank": 1
+          },
+          {
+            "forecaster": "marcel_shrinkage_floor",
+            "mae": 1.625,
+            "rmse": 1.6771,
+            "rank": 2
+          },
+          {
+            "forecaster": "unshrunk_raw_season",
+            "mae": 4.25,
+            "rmse": 4.3875,
+            "rank": 3
+          }
+        ]
+      }
+    }
+  }
+}

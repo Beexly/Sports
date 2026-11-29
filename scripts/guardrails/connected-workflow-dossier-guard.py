@@ -606,6 +606,38 @@ def verify_official_confidence_cards(cards: list[Path] | None = None) -> None:
                     )
 
 
+def verify_sunday_calibrated_sniper_card(card_path: Path | None = None) -> None:
+    target = card_path or (REPO_ROOT / "data" / "engine" / "week12_sunday_calibrated_sniper_card_2026_11_29.json")
+    if not target.is_file():
+        return
+    raw_text = target.read_text(encoding="utf-8")
+    banned_hit = CARD_BANNED_WORD_RE.search(raw_text)
+    if banned_hit:
+        raise RuntimeError(f"GUARD_FAIL: Banned hype term '{banned_hit.group(0)}' in {target.name}")
+    data = json.loads(raw_text)
+    for pick in data.get("sniper_card") or []:
+        conf = str(pick.get("confidence") or "").strip()
+        m_conf = CONFIDENCE_SLASH_RE.fullmatch(conf)
+        if not m_conf:
+            raise RuntimeError(f"GUARD_FAIL: Sniper pick {pick.get('pickId')} confidence '{conf}' must be XX/100 in {target.name}")
+        if int(m_conf.group(1)) > 78:
+            raise RuntimeError(
+                f"GUARD_FAIL: Sniper pick {pick.get('pickId')} confidence '{conf}' exceeds calibrated 78/100 ceiling in {target.name}"
+            )
+        if pick.get("american_odds") is None or pick.get("opp_american_odds") is None:
+            raise RuntimeError(
+                f"GUARD_FAIL: Sniper pick {pick.get('pickId')} missing real two-sided american_odds/opp_american_odds in {target.name}"
+            )
+        if pick.get("p_coach_sim") is None or pick.get("p_situational_raw") is None:
+            raise RuntimeError(
+                f"GUARD_FAIL: Sniper pick {pick.get('pickId')} missing p_coach_sim or p_situational_raw in {target.name}"
+            )
+        if abs(float(pick["p_coach_sim"]) - float(pick["p_situational_raw"])) < 1e-6:
+            raise RuntimeError(
+                f"GUARD_FAIL: Sniper pick {pick.get('pickId')} has tautological p_coach_sim == p_situational_raw in {target.name}"
+            )
+
+
 def main() -> int:
     staged = _get_staged_files()
     staged_json = [
@@ -619,31 +651,62 @@ def main() -> int:
         if f.startswith("docs/predictions/research/")
         and f.endswith(".md")
         and any(part >= "2026-11-05" for part in f.split("/") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", part))
-        and ("CALL-SHEET" in f.upper() or "CONNECTED-WORKFLOW" in f.upper())
+        and ("CALL-SHEET" in f.upper() or "CONNECTED-WORKFLOW" in f.upper() or "DOSSIER" in f.upper())
     ]
 
-    # Always verify the canonical connected workflow receipt + dossiers if present or staged
+    # Always verify the canonical connected workflow receipt + all active Week-12 JSON & Markdown dossiers even when unstaged
     default_json = REPO_ROOT / "data" / "engine" / "tnf_jax_bal_connected_workflow_master_2026_11_05.json"
     default_mds = [
         REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-05" / "TNF-JAX-AT-BAL-FINAL-360-CALL-SHEET-2026-11-05.md",
         REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-05" / "TNF-JAX-BAL-CONNECTED-WORKFLOW-PROJECTIONS-AND-CALL-SHEET.md",
     ]
+    w12_jsons = sorted((REPO_ROOT / "data" / "engine").glob("connected_workflow_dossier_*_week12.json"))
+    w12_sunday_mds = sorted(
+        (REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-29").glob("WEEK12-SUNDAY-*-AT-*-DOSSIER-2026-11-29.md")
+    )
 
-    jsons_to_check = staged_json or ([default_json] if default_json.is_file() else [])
-    mds_to_check = staged_md or [p for p in default_mds if p.is_file()]
+    jsons_to_check: list[Path] = []
+    for cand_j in ([default_json] if default_json.is_file() else []) + staged_json + w12_jsons:
+        if cand_j.is_file() and cand_j not in jsons_to_check:
+            jsons_to_check.append(cand_j)
+
+    mds_to_check = [p for p in default_mds if p.is_file()]
 
     try:
         allowlist = None
+        w12_allowlists_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
         for jp in jsons_to_check:
-            allowlist = verify_connected_workflow_json(jp)
-        w12_json = REPO_ROOT / "data" / "engine" / "connected_workflow_dossier_gb_lar_week12.json"
-        if w12_json.is_file() and w12_json not in jsons_to_check:
-            verify_connected_workflow_json(w12_json)
+            s0_cur = verify_connected_workflow_json(jp)
+            if jp in w12_jsons:
+                d_cur = json.loads(jp.read_text(encoding="utf-8"))
+                viols = validate_dossier_forensic_invariants(d_cur)
+                if viols:
+                    raise RuntimeError(f"GUARD_FAIL: Forensic invariant violations in {jp.name}: {viols}")
+                aw_c = str(s0_cur.get("away") or "").upper()
+                hm_c = str(s0_cur.get("home") or "").upper()
+                if aw_c and hm_c:
+                    w12_allowlists_by_pair[(aw_c, hm_c)] = s0_cur
+            elif jp == default_json:
+                allowlist = s0_cur
+
         if allowlist is None:
             allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
         for mp in mds_to_check:
             verify_dossier_markdown(mp, allowlist)
+
+        for w12_mp in w12_sunday_mds:
+            m_pair = re.match(r"^WEEK12-SUNDAY-([A-Z]{2,3})-AT-([A-Z]{2,3})-DOSSIER-2026-11-29\.md$", w12_mp.name)
+            if m_pair:
+                aw_m, hm_m = m_pair.group(1), m_pair.group(2)
+                s0_m = w12_allowlists_by_pair.get((aw_m, hm_m)) or load_stage0_game_roster_allowlist(aw_m, hm_m, 12)
+                verify_dossier_markdown(w12_mp, s0_m)
+
+        for st_mp in staged_md:
+            if st_mp not in mds_to_check and st_mp not in w12_sunday_mds and st_mp.is_file():
+                verify_dossier_markdown(st_mp, allowlist)
+
         verify_official_confidence_cards()
+        verify_sunday_calibrated_sniper_card()
         verify_web_storefront_human_copy()
         from scripts.guardrails import __name__ as _unused_pkg  # noqa: F401
         import importlib.util as _ilu

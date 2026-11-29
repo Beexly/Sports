@@ -1,0 +1,132 @@
+{
+  "vakyr_prematch_calibration_cc_by_4_0": {
+    "license": "CC-BY-4.0 (credit: VAKYR vakyr.com / huggingface.co/datasets/vakyr/vakyr-football-calibration)",
+    "period": "2026-09-01..2026-11-18",
+    "total_matches": 38241,
+    "bitemporal_freeze_verified": true,
+    "august_2026_bug_window_excluded_transparently": true,
+    "markets": {
+      "1X2_home": {
+        "n_matches": 38241,
+        "brier": 0.2339,
+        "brier_climatology": 0.2466,
+        "brier_skill_score_vs_climatology": 0.0515,
+        "log_loss": 0.6596,
+        "base_rate": 0.4416,
+        "ece_10bin": 0.0313,
+        "murphy_reliability": 0.001049,
+        "murphy_resolution": 0.012862,
+        "murphy_uncertainty": 0.246592
+      },
+      "1X2_draw": {
+        "n_matches": 38241,
+        "brier": 0.1779,
+        "brier_climatology": 0.1791,
+        "brier_skill_score_vs_climatology": 0.0067,
+        "log_loss": 0.5402,
+        "base_rate": 0.2337,
+        "ece_10bin": 0.01305,
+        "murphy_reliability": 0.000246,
+        "murphy_resolution": 0.000934,
+        "murphy_uncertainty": 0.179106
+      },
+      "1X2_away": {
+        "n_matches": 38241,
+        "brier": 0.2073,
+        "brier_climatology": 0.2193,
+        "brier_skill_score_vs_climatology": 0.05472,
+        "log_loss": 0.6023,
+        "base_rate": 0.3247,
+        "ece_10bin": 0.01814,
+        "murphy_reliability": 0.000395,
+        "murphy_resolution": 0.011611,
+        "murphy_uncertainty": 0.219254
+      },
+      "over_1_5": {
+        "n_matches": 38162,
+        "brier": 0.1695,
+        "brier_climatology": 0.1712,
+        "brier_skill_score_vs_climatology": 0.00993,
+        "log_loss": 0.5209,
+        "base_rate": 0.7807,
+        "ece_10bin": 0.03886,
+        "murphy_reliability": 0.001525,
+        "murphy_resolution": 0.002632,
+        "murphy_uncertainty": 0.171178
+      },
+      "over_2_5": {
+        "n_matches": 38241,
+        "brier": 0.2436,
+        "brier_climatology": 0.2457,
+        "brier_skill_score_vs_climatology": 0.00855,
+        "log_loss": 0.6802,
+        "base_rate": 0.5658,
+        "ece_10bin": 0.06755,
+        "murphy_reliability": 0.004652,
+        "murphy_resolution": 0.005505,
+        "murphy_uncertainty": 0.245673
+      },
+      "over_3_5": {
+        "n_matches": 38162,
+        "brier": 0.2278,
+        "brier_climatology": 0.2291,
+        "brier_skill_score_vs_climatology": 0.00567,
+        "log_loss": 0.6486,
+        "base_rate": 0.3555,
+        "ece_10bin": 0.07306,
+        "murphy_reliability": 0.005547,
+        "murphy_resolution": 0.005717,
+        "murphy_uncertainty": 0.229126
+      },
+      "btts_yes": {
+        "n_matches": 38241,
+        "brier": 0.2464,
+        "brier_climatology": 0.2483,
+        "brier_skill_score_vs_climatology": 0.00765,
+        "log_loss": 0.686,
+        "base_rate": 0.5414,
+        "ece_10bin": 0.00797,
+        "murphy_reliability": 9.6e-05,
+        "murphy_resolution": 0.001448,
+        "murphy_uncertainty": 0.248283
+      }
+    }
+  },
+  "drive_item_7_pinnacle_ipynb_forensic_audit": {
+    "drive_file_id": "1EFHMowjmGJdCN5TU8Hxc5eMp03zsX01y",
+    "sha256": "6d799d58215e3290b89ff909e87d27d0e234d6fee68077265ccd495de191084f",
+    "cell_count": 3,
+    "code_cell_count": 1,
+    "nonempty_code_cell_count": 0,
+    "contains_shin_or_power_or_clv_equations_in_source": false,
+    "intake_hygiene_verdict": "QUARANTINED_SEO_PROSE_ZERO_EXECUTABLE_CODE_OR_FORMULAS",
+    "note": "Notebook contains 2 generic SEO markdown cells ({IrGFKI4}) and 1 empty Python code cell. Per Amendment Item AE/L, zero claims are imported from the prose; exact clean-room Multiplicative, Additive, Power (k-root), and Shin (1991, 1993) de-vigging and CLV equations are derived from peer-reviewed literature and verified on Archives 0 and 4."
+  },
+  "cleanroom_devig_and_clv_benchmarks": {
+    "equations": {
+      "multiplicative": "p_i = q_i / sum_j q_j",
+      "additive": "p_i = q_i - (sum_j q_j - 1) / n",
+      "power_k_root": "p_i = q_i^k where sum_j q_j^k = 1 (k > 1)",
+      "shin_1991_1993": "p_i(z) = (sqrt(z^2 + 4*(1-z)*q_i^2 / S) - z) / (2*(1-z)), sum_i p_i(z) = 1",
+      "log_odds_clv": "CLV_logit = logit(p_close_fair) - logit(p_bet_fair)"
+    },
+    "archive_0_two_way_moneyline_devig_summary": {
+      "n_games_evaluated": 361,
+      "mean_overround": 0.04268,
+      "mean_shin_insider_z": 0.0444,
+      "heavy_fav_ge_065_mean_prob_shift_shin_minus_mult": 0.010229,
+      "heavy_fav_ge_065_mean_prob_shift_power_minus_mult": 0.015938
+    },
+    "archive_4_nfl_2026_w1_w11_open_vs_close_clv_summary": {
+      "n_completed_games": 162,
+      "n_non_tie_games": 161,
+      "open_prob_brier": 0.21219,
+      "close_prob_brier": 0.20789,
+      "close_minus_open_brier_delta": -0.0043,
+      "mean_abs_open_to_close_prob_move": 0.04437,
+      "mean_abs_spread_line_move_pts": 1.179,
+      "mean_abs_total_line_move_pts": 1.7037,
+      "max_fair_odds_inverse_sum_deviation_from_1": 0.000387
+    }
+  }
+}

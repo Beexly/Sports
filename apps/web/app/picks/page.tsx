@@ -127,7 +127,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
   const sealedPacketKickedOff = sealedPacket === "KICKED_OFF";
   const sealedWeek = sealedSlate.board.week ?? 0;
   const displaySlateTitle = week12Sovereign
-    ? `2026 Week ${week12Sovereign.week} Holiday Window`
+    ? week12Sovereign.window_label.replace(/^Sealed Member Slate \(|\)$/g, "") || activeSlate.slateLabel
     : sealedWeek < activeSlate.week
       ? `${activeSlate.season} ${activeSlate.slateLabel}`
       : `${sealedSlate.board.season ?? activeSlate.season} Week ${sealedWeek}`;
@@ -241,7 +241,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-verify">
-                Unlocked Member Sniper Card · Week 12 Black Friday & Holiday
+                Unlocked Member Sniper Card · {activeSlate.slateLabel}
               </p>
               {memberDelivery.merkleRoot ? (
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-verify">

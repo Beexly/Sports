@@ -128,7 +128,12 @@ def test_committed_current_sealed_slate_matches_week11_contract() -> None:
     assert raw.isascii()
     data = json.loads(raw)
     assert data.get("season") == 2026
-    assert data.get("week") == 11
-    assert data.get("projection_source_sha256") == EXPECTED_SOURCE_SHA256
+    assert data.get("week") == 12
+    w12_proj = json.loads(
+        (REPO_ROOT / "data" / "engine" / "week12_unified_sealed_projections_2026_11_29.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert data.get("projection_source_sha256") == w12_proj["projection_source_sha256"]
     assert data["counts"]["publish"] == 0
     assert data["props"] == []

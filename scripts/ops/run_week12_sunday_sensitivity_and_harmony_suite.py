@@ -1190,9 +1190,6 @@ def _refresh_and_audit_week12_context_packets() -> dict[str, Any]:
     existing_w12 = sorted(cp_dir.glob("2026_12_*.json"))
     for p_cp in existing_w12:
         old_pkt = json.loads(p_cp.read_text(encoding="utf-8"))
-        l07_old = ((old_pkt.get("layers") or {}).get("L07_officials_and_referee_crew") or {}).get("signals") or {}
-        if "referee_assignment_status" in l07_old:
-            continue
         gid = str(old_pkt.get("game_id") or p_cp.stem)
         ko_u = str(old_pkt.get("kickoff_utc") or "2026-11-29T18:00:00Z")
         as_u = str(old_pkt.get("as_of") or "2026-11-26T18:00:00Z")

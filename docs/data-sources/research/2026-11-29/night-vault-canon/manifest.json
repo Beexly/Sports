@@ -1,0 +1,884 @@
+{
+  "schema_version": "night_vault_lane_c_manifest_v2_delivery23_2026_11_29",
+  "generated_at_utc": "2026-11-29T09:01:00Z",
+  "lane": "Night-Vault Lane C (Drive Statistical Canon, Forecasting, SPC/DOE, Causal & Copula Books Extractor & Pre-Sim Kernel Builder)",
+  "summary_counts": {
+    "drive_ids_supplied": 42,
+    "drive_downloaded_ok": 42,
+    "drive_unique_sha256": 37,
+    "drive_duplicate_pairs": 5,
+    "drive_total_unique_pages": 15766,
+    "explicit_urls_checked": 10,
+    "explicit_urls_http200_pdf": 9,
+    "explicit_urls_unreachable_or_blocked": 1,
+    "explicit_urls_total_pages": 4060,
+    "supplementary_urls_checked": 9,
+    "supplementary_urls_http200_pdf": 8
+  },
+  "wave4_and_needed_books_shelf_closures": {
+    "statistical_engineering_spc_and_doe": {
+      "status": "DOE_AND_APPLIED_CLOSED_SQC_MIRROR_ONLY_OPEN_ON_MOTIF_V2",
+      "needed_books_items_closed": [
+        4
+      ],
+      "anchor_volumes": [
+        "Montgomery (2012) Design and Analysis of Experiments 8e (757 pp., sha256 0e74fc909b55...)",
+        "Montgomery (2009) Introduction to Statistical Quality Control 6e (754 pp., sha256 2ff4fde406b6...)",
+        "Montgomery & Runger (2018) Applied Statistics and Probability for Engineers 7e (710 pp., sha256 0537063f938f...)"
+      ],
+      "wired_kernel": "intelligence/kernels/night_vault_statistical_canon_and_spc_doe.py",
+      "needed_books_items_open_on_motif_v2_non_institutional_mirror": [
+        5
+      ]
+    },
+    "causal_inference_and_reliability": {
+      "status": "CLOSED_CORE_CAUSAL_AND_RELIABILITY",
+      "needed_books_items_closed": [
+        3
+      ],
+      "needed_books_items_functionally_satisfied_with_disambiguation": [
+        2
+      ],
+      "needed_books_items_still_open": [
+        1
+      ],
+      "anchor_volumes": [
+        "Pearl (2009) Causality 2e (487 pp., sha256 0c1e7bd16762...)",
+        "Peng Ding (2023) A First Course in Causal Inference (428 pp., sha256 9ab707e4cf38...; disambiguated from Brumback URL)",
+        "Shalizi ADAfaEPoV Part III Chs. 19-22 (905 pp., sha256 3c2de4acd57c...)",
+        "Krippendorff Content Analysis (422 pp., sha256 868029a72f18...)"
+      ],
+      "notes": "Pearl (2009) Causality 2e (Item 3) is closed via UvA ILLC archive (487 pp.). Peng Ding (2023) A First Course in Causal Inference (428 pp.) is the acquired complete causal text; Brumback (2021, Item 2) book body remains unacquired. Shadish-Cook-Campbell (Item 1) remains OPEN."
+    },
+    "copulas_and_nonlinear_dependence": {
+      "status": "CLOSED_COMPLETE",
+      "needed_books_items_closed": [
+        10
+      ],
+      "anchor_volumes": [
+        "Nelsen (2006) An Introduction to Copulas 2e (275 pp., sha256 87c8c2a6ea72...)",
+        "Rizzo (2019) Statistical Computing with R 2e (491 pp., sha256 d683720f80a9...)"
+      ]
+    },
+    "extreme_value_modeling_pot_gpd": {
+      "status": "CLOSED_MATHEMATICAL_SHELF_WITH_AUTHOR_DISAMBIGUATION",
+      "needed_books_items_functionally_satisfied_with_disambiguation": [
+        11
+      ],
+      "anchor_volumes": [
+        "Smith & Weissman (2023) Extreme Values (184 pp., sha256 88271f545722...; disambiguated from Coles URL)"
+      ]
+    },
+    "mathematical_statistics_and_bootstrap": {
+      "status": "CLOSED_CORE_INFERENCE",
+      "needed_books_items_closed": [
+        6,
+        7
+      ],
+      "needed_books_items_partially_held": [
+        8
+      ],
+      "anchor_volumes": [
+        "Casella & Berger (2002) Statistical Inference 2e (686 pp. image scan, sha256 7b5925fed9a3...)",
+        "Wasserman (2004) All of Statistics (458 pp., sha256 ef99985fce0b...)",
+        "Hogg, Tanis & Zimmerman (2015) Probability and Statistical Inference 9e (557 pp., sha256 3681a093d502...)",
+        "Stark & Woods Probability, Statistics, and Random Processes for Engineers 4e (859 pp., sha256 ae1ea77dad52...)",
+        "Efron & Tibshirani Bootstrap Stanford STATS 200 Lecture 19 (31 pp.) + Shalizi Chs. 6 & 23 + Rizzo Ch. 8"
+      ]
+    },
+    "python_data_manipulation_and_ml": {
+      "status": "1ST_EDITIONS_IN_DRIVE_3E_AND_2E_REMAIN_OPEN_ON_MOTIF_V2",
+      "needed_books_items_satisfied_prior_edition": [
+        14,
+        15
+      ],
+      "anchor_volumes": [
+        "McKinney (2013) Python for Data Analysis 1e (470 pp., sha256 6cd52cc2c908...)",
+        "VanderPlas (2016) Python Data Science Handbook 1e (548 pp., sha256 63a4997a643b...)",
+        "Bruce & Bruce (2017) Practical Statistics for Data Scientists (562 pp., sha256 fb52ee7bcc41...)",
+        "Raschka (2015) Python Machine Learning (454 pp., sha256 52145fd5dedf...)",
+        "Shalev-Shwartz & Ben-David (2014) Understanding Machine Learning (449 pp., sha256 5ad0c69c922e...)"
+      ],
+      "needed_books_items_still_open_for_newer_edition_v2": [
+        14,
+        15
+      ]
+    },
+    "data_systems_and_forecasting_judgment": {
+      "status": "NON_INSTITUTIONAL_MIRRORS_INSPECTED_REMAIN_OPEN_ON_MOTIF_V2",
+      "needed_books_items_closed_via_open_urls": [
+        18,
+        22,
+        23
+      ],
+      "needed_books_items_prior_edition": [
+        20
+      ],
+      "needed_books_items_still_open": [
+        25,
+        31
+      ],
+      "notes": "Kleppmann DDIA 1e (491 pp.), Kimball & Ross Data Warehouse Toolkit 2e (447 pp.; 3e URL timed out), Kahneman Thinking Fast and Slow (533 pp.), and Tetlock & Gardner Superforecasting (224 pp.) exist only on non-institutional mirrors (plus 62p Penguin sample for Kahneman), so they remain OPEN on Motif NEEDED-BOOKS-UPDATED-2026-11-29.md V2 alongside Noise (#25) and Tabor & Williams (#31).",
+      "needed_books_items_open_on_motif_v2": [
+        18,
+        20,
+        22,
+        23,
+        25,
+        31
+      ]
+    }
+  },
+  "duplicate_sha256_pairs": [
+    {
+      "duplicate_drive_id": "1Xszu44Z5q3b0WvGfVzhdp0iKQ2dBy6mh",
+      "primary_drive_id": "1W_RV0UXTA6zUiI-USeh7bCQwsTNt0niW",
+      "sha256": "f907b3fadbeb79e25848fcda82f9e5db2421a7efac821a9bd2c3f29e5fa151e7"
+    },
+    {
+      "duplicate_drive_id": "10EjE704fRX4ZEj1e38ul8ZJ8cMswY8-T",
+      "primary_drive_id": "1tPWood_Yl56FwF35d7l24wql-P4C2b_o",
+      "sha256": "9123296581ef98d23389d42188fdb9a91ceb95277cc74ad55516ee52cb02c9b6"
+    },
+    {
+      "duplicate_drive_id": "1A4u6vVPL-jPt9tVCsYmxMeCtt-RH-c4z",
+      "primary_drive_id": "14q9qKDWXhl7WHF73SYSJ4EQKDK-lH1vi",
+      "sha256": "9e118d510131f24a280aced3583d316eaa9102f3948698e7bac1c27ed0c6fd1c"
+    },
+    {
+      "duplicate_drive_id": "1DrLidbEWXSyqHo8UqWlSA0a3FRnExfs-",
+      "primary_drive_id": "1WP_jQRwqm1ZdUQm960bOGtM75eZJWhLP",
+      "sha256": "6bb50f7d32e451fd103bd7fb939fa139c1aca91a7d80354dc1ce3f11b09740c8"
+    },
+    {
+      "duplicate_drive_id": "126KCpCoc26FWx3XRRkHfULt4OelX7hMi",
+      "primary_drive_id": "19rm8pf0uG4ZSoaNd9AoawneFo5MiHci2",
+      "sha256": "35834c4dfd5c4b18d8274703338af022ad58e97daecea703828e9407dd00622e"
+    }
+  ],
+  "drive_items": [
+    {
+      "drive_id": "1cTxtsqxVNMGNidz8MV5VMhNJvMdwwaps",
+      "drive_filename": "[4] [Maria L. Rizzo][2019] Statistical Computing  with R, Second Edition.pdf",
+      "verified_citation": "Maria L. Rizzo (2019), Statistical Computing with R, 2nd Ed. (Chapman & Hall/CRC)",
+      "shelf": "statistical_computing_and_energy_dcor",
+      "size_bytes": 7603604,
+      "sha256": "d683720f80a923670b20d5e00c1a0c0d804482a1e727a1e9bde22bce944a6942",
+      "page_count": 491,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1oHjSs1UKYbE-cUQr6NvHkSEteoJmz7fM",
+      "drive_filename": "ADAfaEPoV.pdf",
+      "verified_citation": "Cosma Rohilla Shalizi, Advanced Data Analysis from an Elementary Point of View (CMU full draft)",
+      "shelf": "nonparametric_regression_bootstrap_causal",
+      "size_bytes": 17750177,
+      "sha256": "3c2de4acd57cd058bcf44b8d9e4475a507284137ec063e20199d89cbd629c77f",
+      "page_count": 905,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1xmpfj2AcclurCHVUFq9mB-DHbaU5H2lH",
+      "drive_filename": "Douglas C. Montgomery, George C. Runger - Applied Statistics and Probability for Engineers-Wiley (2018).pdf",
+      "verified_citation": "Douglas C. Montgomery & George C. Runger (2018), Applied Statistics and Probability for Engineers, 7th Ed. (Wiley)",
+      "shelf": "statistical_engineering_spc_doe",
+      "size_bytes": 20942387,
+      "sha256": "0537063f938f5c70eb3b235eb45474a0709409c39ac8e8f3372f4b3d85b9a67e",
+      "page_count": 710,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1SZ_qTfOgBe5TNkuzuwGAaBJ5ll93h2Ux",
+      "drive_filename": "Advanced-Engineering-Statistics.pdf",
+      "verified_citation": "Arabic Engineering Statistics 2-page university course/exam sheet",
+      "shelf": "statistical_engineering_spc_doe",
+      "size_bytes": 135407,
+      "sha256": "feedecc36697494f0beb42c49e1dffbe4ca6a730a614852ab26a95bf5ba2cd94",
+      "page_count": 2,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "NON_BOOK_2PAGE_SHEET"
+    },
+    {
+      "drive_id": "1lF2RdTNAMpONyGVl8sq8VkAuM42_x_qt",
+      "drive_filename": "Advance_Engineering_Statistics_Simulatio.pdf",
+      "verified_citation": "1-page scanned image flyer (Advance_Engineering_Statistics_Simulatio.pdf)",
+      "shelf": "statistical_engineering_spc_doe",
+      "size_bytes": 877610,
+      "sha256": "51958de9af9ba3c22a57bf92eb7de5ffcafb3e1b5c8637d45a710d4b8c8a4c49",
+      "page_count": 1,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "NON_BOOK_1PAGE_IMAGE"
+    },
+    {
+      "drive_id": "1KsPATTUjEHdpmAE5VsobbOU5ncIhs5Oe",
+      "drive_filename": "Engineering-Statistics-by-Dr.-Salah-R.-Al-Zaidee.pdf",
+      "verified_citation": "Salah R. Al-Zaidee & Ahmed M. Raoof (2018-2019), Engineering Statistics Course Book (Univ. of Baghdad)",
+      "shelf": "statistical_engineering_spc_doe",
+      "size_bytes": 22770725,
+      "sha256": "e64dbc27025ef3ff05e0499d720c223cffa18e58da0408f048653b237bc779ff",
+      "page_count": 329,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_COURSE_BOOK"
+    },
+    {
+      "drive_id": "1EqCKiWZIJfDFfocdYwt-RF2FshW4TnNw",
+      "drive_filename": "Henry_Stark_John_W_Woods_Probability_Statistics_and_Random_Processes.pdf",
+      "verified_citation": "Henry Stark & John W. Woods, Probability, Statistics, and Random Processes for Engineers, 4th Ed. (Pearson)",
+      "shelf": "probability_and_random_processes",
+      "size_bytes": 8621683,
+      "sha256": "ae1ea77dad52873a3374c7419c7567a4d26f1c9d2b72394ced5314b93274b70c",
+      "page_count": 859,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1WeH-vIEQ5pswUssmPbUtbagzySs5w5rC",
+      "drive_filename": "proper.pdf",
+      "verified_citation": "Edgar C. Merkle & Ronald D. Flores, Forecaster Evaluation as Model Comparison (Univ. of Missouri; mislabeled proper.pdf)",
+      "shelf": "proper_scoring_and_verification",
+      "size_bytes": 1383571,
+      "sha256": "471b5a701443b6fd62d1cd766991cbcf516de63f29597e62d86f214a26e26c50",
+      "page_count": 26,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_PAPER_26PP_DISAMBIGUATED"
+    },
+    {
+      "drive_id": "1FD9t5RJt2E4Fe9CmrT8hihkcb-h2uskk",
+      "drive_filename": "rbrier.pdf",
+      "verified_citation": "Stata Base Reference Manual: brier - Yates, Sanders, and Murphy Brier Score Decompositions",
+      "shelf": "proper_scoring_and_verification",
+      "size_bytes": 179353,
+      "sha256": "699f225b538fb6c2dcdf5808fd0f01066a045fc033a24aff846f9d1414e01b43",
+      "page_count": 7,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_MANUAL_ENTRY_7PP"
+    },
+    {
+      "drive_id": "1nOacZB2q4WdneoazcSIBojm4tBWSTHFW",
+      "drive_filename": "ForecastVerification.pdf",
+      "verified_citation": "Ian T. Jolliffe & David B. Stephenson eds. (2003), Forecast Verification: A Practitioner's Guide in Atmospheric Science (Wiley)",
+      "shelf": "proper_scoring_and_verification",
+      "size_bytes": 2653109,
+      "sha256": "72d29ea1bbbb27d1870e6848f0b599fee8313b9b4271a920b61355404426d3ab",
+      "page_count": 247,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1fxvUOVwJR4B7D0owTSDI8xcTUjzhp_9F",
+      "drive_filename": "statistical-methods-in-the-atmospheric-sciences-0127519661.pdf",
+      "verified_citation": "Daniel S. Wilks (2006), Statistical Methods in the Atmospheric Sciences, 2nd Ed. (Academic Press)",
+      "shelf": "proper_scoring_and_verification",
+      "size_bytes": 7280411,
+      "sha256": "33920669a2acd08b32c465bf0695d119ef7e869b55b1bc6480e32f41c44d27a3",
+      "page_count": 649,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1W_RV0UXTA6zUiI-USeh7bCQwsTNt0niW",
+      "drive_filename": "2001-armstrong-principlesforecasting (1).pdf",
+      "verified_citation": "J. Scott Armstrong ed. (2001), Principles of Forecasting: A Handbook for Researchers and Practitioners (Kluwer)",
+      "shelf": "forecasting_and_combining",
+      "size_bytes": 13182742,
+      "sha256": "f907b3fadbeb79e25848fcda82f9e5db2421a7efac821a9bd2c3f29e5fa151e7",
+      "page_count": 862,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1Xszu44Z5q3b0WvGfVzhdp0iKQ2dBy6mh",
+      "drive_filename": "2001-armstrong-principlesforecasting (2).pdf",
+      "verified_citation": "J. Scott Armstrong ed. (2001), Principles of Forecasting (exact SHA-256 duplicate of 1W_RV0UXTA6zUiI-USeh7bCQwsTNt0niW)",
+      "shelf": "forecasting_and_combining",
+      "size_bytes": 13182742,
+      "sha256": "f907b3fadbeb79e25848fcda82f9e5db2421a7efac821a9bd2c3f29e5fa151e7",
+      "page_count": 862,
+      "is_duplicate_sha256": true,
+      "duplicate_of_drive_id": "1W_RV0UXTA6zUiI-USeh7bCQwsTNt0niW",
+      "full_vs_sample_status": "DUPLICATE_FULL_BOOK"
+    },
+    {
+      "drive_id": "1FhGpSqQQELvXsgkbdAgLVRI6JCidOQ9N",
+      "drive_filename": "PoF_Selecting_Forecasting_Methods.pdf",
+      "verified_citation": "J. Scott Armstrong (2001/2009), Selecting Forecasting Methods (Principles of Forecasting chapter)",
+      "shelf": "forecasting_and_combining",
+      "size_bytes": 125279,
+      "sha256": "d5f0642ae6816b941234e8b91f990cc4826e9b05d501eadcf37fc52bc39704a4",
+      "page_count": 18,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_CHAPTER_18PP"
+    },
+    {
+      "drive_id": "1tPWood_Yl56FwF35d7l24wql-P4C2b_o",
+      "drive_filename": "revision2.pdf",
+      "verified_citation": "Stefan Siegert (2017), Simplifying and generalising Murphy's Brier score decomposition (QJRMS)",
+      "shelf": "proper_scoring_and_verification",
+      "size_bytes": 326630,
+      "sha256": "9123296581ef98d23389d42188fdb9a91ceb95277cc74ad55516ee52cb02c9b6",
+      "page_count": 9,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_PAPER_9PP"
+    },
+    {
+      "drive_id": "10EjE704fRX4ZEj1e38ul8ZJ8cMswY8-T",
+      "drive_filename": "revision2 (1).pdf",
+      "verified_citation": "Stefan Siegert (2017), Simplifying and generalising Murphy's Brier score decomposition (exact SHA-256 duplicate)",
+      "shelf": "proper_scoring_and_verification",
+      "size_bytes": 326630,
+      "sha256": "9123296581ef98d23389d42188fdb9a91ceb95277cc74ad55516ee52cb02c9b6",
+      "page_count": 9,
+      "is_duplicate_sha256": true,
+      "duplicate_of_drive_id": "1tPWood_Yl56FwF35d7l24wql-P4C2b_o",
+      "full_vs_sample_status": "DUPLICATE_FULL_PAPER"
+    },
+    {
+      "drive_id": "1hNWTp5uxaY-E1tMhX93PHpooH7IzAkJ1",
+      "drive_filename": "Practical Statistics for Data Scientists.pdf",
+      "verified_citation": "Peter Bruce & Andrew Bruce (2017), Practical Statistics for Data Scientists, 1st Ed. (O'Reilly)",
+      "shelf": "python_and_data_science",
+      "size_bytes": 14197590,
+      "sha256": "fb52ee7bcc411d5a01f8a2c17120105ee02671c0e5df9c06c6861a7528fd40cb",
+      "page_count": 562,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "19RKePO7P2VfM4x-OBYYUeCd-F4yTLvh6",
+      "drive_filename": "Python for Data Analysis.pdf",
+      "verified_citation": "Wes McKinney (2012/2013), Python for Data Analysis, 1st Ed. (O'Reilly; 3e remains OPEN on NEEDED-BOOKS V2)",
+      "shelf": "python_and_data_science",
+      "size_bytes": 7995487,
+      "sha256": "6cd52cc2c9086aa5e5b2c07f53bfb1480d4a8fc3c5e028641edaf093e33c8630",
+      "page_count": 470,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK_1ST_ED"
+    },
+    {
+      "drive_id": "12mh7zFuPTzG63WqARDxO-hAnGZGV920T",
+      "drive_filename": "pythondatasciencehandbook.pdf",
+      "verified_citation": "Jake VanderPlas (2016), Python Data Science Handbook, 1st Ed. (O'Reilly; 2e remains OPEN on NEEDED-BOOKS V2)",
+      "shelf": "python_and_data_science",
+      "size_bytes": 22321280,
+      "sha256": "63a4997a643bab37598085c2786f849d40cc972d6508e1f9b0ca6b4b17e887b0",
+      "page_count": 548,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK_1ST_ED"
+    },
+    {
+      "drive_id": "1gf2_sCtbzUFl7rC04-hhu0AWowR8k86d",
+      "drive_filename": "Python_Machine_Learning_Sebastian_Raschka.pdf",
+      "verified_citation": "Sebastian Raschka (2015), Python Machine Learning, 1st Ed. (Packt)",
+      "shelf": "python_and_data_science",
+      "size_bytes": 34764434,
+      "sha256": "52145fd5dedfc99548e8d0f04ecc68fe2c05d4c4fccd83b671b0f5b28eb2cd18",
+      "page_count": 454,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1yRv6e_otAgO26RIUIADa8Zf6ZSv9zc4w",
+      "drive_filename": "Pandas DataFrame Notes.pdf",
+      "verified_citation": "Mark Graph (2017), Cheat Sheet: The pandas DataFrame Object",
+      "shelf": "python_and_data_science",
+      "size_bytes": 888732,
+      "sha256": "39f9376dc4f916e21ae2372945a82b95a910a64999292a9817d5a21d0a60acf2",
+      "page_count": 12,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "CHEAT_SHEET_12PP"
+    },
+    {
+      "drive_id": "1kgzeTOMNQSBQ5SEZEbmZaLyWcpKhQrS_",
+      "drive_filename": "M4-ML-theory-algorithms.pdf",
+      "verified_citation": "Shai Shalev-Shwartz & Shai Ben-David (2014), Understanding Machine Learning: From Theory to Algorithms (CUP)",
+      "shelf": "machine_learning_theory",
+      "size_bytes": 2601512,
+      "sha256": "5ad0c69c922e47e423f6b469e8cfbaf07beae6933185af746b670911a8d163f2",
+      "page_count": 449,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "14q9qKDWXhl7WHF73SYSJ4EQKDK-lH1vi",
+      "drive_filename": "machine learning and algo.pdf",
+      "verified_citation": "Shan Suthaharan (2016), Machine Learning Models and Algorithms for Big Data Classification (Springer)",
+      "shelf": "machine_learning_theory",
+      "size_bytes": 9759554,
+      "sha256": "9e118d510131f24a280aced3583d316eaa9102f3948698e7bac1c27ed0c6fd1c",
+      "page_count": 364,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1A4u6vVPL-jPt9tVCsYmxMeCtt-RH-c4z",
+      "drive_filename": "machine learning and algo-1.pdf",
+      "verified_citation": "Shan Suthaharan (2016), Machine Learning Models and Algorithms for Big Data Classification (exact SHA-256 duplicate)",
+      "shelf": "machine_learning_theory",
+      "size_bytes": 9759554,
+      "sha256": "9e118d510131f24a280aced3583d316eaa9102f3948698e7bac1c27ed0c6fd1c",
+      "page_count": 364,
+      "is_duplicate_sha256": true,
+      "duplicate_of_drive_id": "14q9qKDWXhl7WHF73SYSJ4EQKDK-lH1vi",
+      "full_vs_sample_status": "DUPLICATE_FULL_BOOK"
+    },
+    {
+      "drive_id": "18W1tIfmFvxIaFQECtxLZxcSziojlZVEF",
+      "drive_filename": "Statistics in python.pdf",
+      "verified_citation": "Statistics in Python (19-page outlined vector PDF without embedded font text layer)",
+      "shelf": "python_and_data_science",
+      "size_bytes": 5271424,
+      "sha256": "e6fe5af5e959829e6519b773a800b4a5ff0465de7c8a42f156a7e90046647e81",
+      "page_count": 19,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "VECTOR_OUTLINE_NOTES_19PP"
+    },
+    {
+      "drive_id": "1WfkeZdz_bYnmVO176r0ZSA7BoNYzxVGY",
+      "drive_filename": "Prediction Machines-The Simple Economics of Artificial Intelligence by Ajay Agrawal.pdf",
+      "verified_citation": "Ajay Agrawal, Joshua Gans & Avi Goldfarb (2018), Prediction Machines: The Simple Economics of AI (HBR Press)",
+      "shelf": "decision_economics",
+      "size_bytes": 2029554,
+      "sha256": "266abffe61a86c4e4fa51fa3640268e1c557bf51f23375065af911f0b3889cf4",
+      "page_count": 288,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1X4eUmT0hB4j2KIIKFjRMyssw7iPOJk6t",
+      "drive_filename": "Stat131aBook.pdf",
+      "verified_citation": "Elizabeth Purdom (2023), Statistical Methods for Data Science (UC Berkeley Stat 131A Textbook)",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 18847624,
+      "sha256": "5e965956596b1ffa0399e7a84637e88a18fd0faa2c95f83875f6e4549d7fa75d",
+      "page_count": 406,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_COURSE_BOOK"
+    },
+    {
+      "drive_id": "1f3eWi1sbRivobjoeY36EroPckPrSV_el",
+      "drive_filename": "3250text.pdf",
+      "verified_citation": "Robert V. Hogg, Elliot A. Tanis & Dale L. Zimmerman (2015), Probability and Statistical Inference, 9th Ed. (Pearson)",
+      "shelf": "mathematical_statistics",
+      "size_bytes": 4637484,
+      "sha256": "3681a093d50281b95d47064e17b6e20a2b381e14b00f163be8b9292148d9b88c",
+      "page_count": 557,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1PWdMVoXnxv_zadcj2RX-UeR39BOQtmjy",
+      "drive_filename": "StatsRefSample.pdf",
+      "verified_citation": "Michael J. de Smith (2018-2024), Statistical Analysis Handbook Sample (Chs. 1-2 + full TOC/Tests Index mined)",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 1678782,
+      "sha256": "3a44aa975bb9166cf4a6753748544e5728eee365e29a17f185f24be7a4961203",
+      "page_count": 101,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "SAMPLE_101PP_INDEX_MINED"
+    },
+    {
+      "drive_id": "1aFqTa0lrMj4FwWlR4TSYWO4u8WTNu8RF",
+      "drive_filename": "Exercises_in_Statistical_Reasoning.pdf",
+      "verified_citation": "Michael R. Schwob, Exercises in Statistical Reasoning (44-page problem workbook)",
+      "shelf": "statistical_reasoning",
+      "size_bytes": 9362425,
+      "sha256": "e1d27bf7ee8b13fc5110bd1c79bbb46bd01200eec08021b01385a5546446b551",
+      "page_count": 44,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "WORKBOOK_44PP"
+    },
+    {
+      "drive_id": "1wwWEMoj8Iy5STPsKtbFusldRo4_Et-tP",
+      "drive_filename": "SieverdingStatisticalReasoning.pdf",
+      "verified_citation": "Tom Sieverding, Statistical Reasoning in Sports (3-page high-school syllabus; NOT Tabor & Williams)",
+      "shelf": "statistical_reasoning",
+      "size_bytes": 136058,
+      "sha256": "e5951bf0e27eee08cb8905b5090e1709ecd56f7f03402d40388dfc8c7109c741",
+      "page_count": 3,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "SYLLABUS_3PP_NOT_TEXTBOOK"
+    },
+    {
+      "drive_id": "199JZYsmRERy-4XaBz4TqvOv987R8mRKv",
+      "drive_filename": "Statistics for Business and Economics.pdf",
+      "verified_citation": "David R. Anderson, Dennis J. Sweeney & Thomas A. Williams, Statistics for Business and Economics (Cengage)",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 10055330,
+      "sha256": "5592d21d55a6d99069785e87682dd93321a6cdb2033eb6785ee99c17aa9e7d70",
+      "page_count": 1117,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1x7y2MLKK3jdM-z2wy8jPfue5vA96koLL",
+      "drive_filename": "Statistics Unplugged.pdf",
+      "verified_citation": "Sally Caldwell (2010), Statistics Unplugged, 3rd Ed. (Wadsworth/Cengage)",
+      "shelf": "statistical_reasoning",
+      "size_bytes": 2403841,
+      "sha256": "35424a6fc1883b4eed3e78763293efa47b9d19eb24d0a0d3a68cd783695b5b8a",
+      "page_count": 366,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1npwOS3omBGAtaMi_gj8qZxcK36-eb1Nv",
+      "drive_filename": "Field_2012_Discovering-Statistics-Using-R.pdf",
+      "verified_citation": "Andy Field, Jeremy Miles & Zoe Field (2012), Discovering Statistics Using R (SAGE)",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 21572402,
+      "sha256": "f1dfb41ad5a677dd848342ee461bd9381bd760f5d1f45c605f16e5ca53ac81df",
+      "page_count": 993,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1S9uhrCVA0nYra6PUCb7n-iPM2Rv2QeD6",
+      "drive_filename": "Discovering-Statistics-Using-IBM-SPSS-Statistics-Andy-Field-www.Cochrana.ir_.pdf",
+      "verified_citation": "Andy Field, Discovering Statistics Using IBM SPSS Statistics (SAGE)",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 62768148,
+      "sha256": "6e4cc3d252c4a6bfc1ad0e4e8d41848c20ccab7edf413f433c3d0c8091b4df2f",
+      "page_count": 1375,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1LLzp6hB9QrqhUSoc7FHhqwDiF6zX4S9j",
+      "drive_filename": "content_analysis-kippendorf-book.pdf",
+      "verified_citation": "Klaus Krippendorff, Content Analysis: An Introduction to Its Methodology (SAGE)",
+      "shelf": "inter_coder_reliability_and_methods",
+      "size_bytes": 12053043,
+      "sha256": "868029a72f18a2497da89ea680741e05e21b1c305828cbce41443403ed33b1e5",
+      "page_count": 422,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1WP_jQRwqm1ZdUQm960bOGtM75eZJWhLP",
+      "drive_filename": "Qualitative-Data-Analysis.pdf",
+      "verified_citation": "Matthew B. Miles, A. Michael Huberman & Johnny Saldana (2014), Qualitative Data Analysis: A Methods Sourcebook, 3rd Ed. (SAGE)",
+      "shelf": "research_methods",
+      "size_bytes": 10179539,
+      "sha256": "6bb50f7d32e451fd103bd7fb939fa139c1aca91a7d80354dc1ce3f11b09740c8",
+      "page_count": 341,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    },
+    {
+      "drive_id": "1DrLidbEWXSyqHo8UqWlSA0a3FRnExfs-",
+      "drive_filename": "Qualitative-Data-Analysis (1).pdf",
+      "verified_citation": "Miles, Huberman & Saldana (2014), Qualitative Data Analysis 3e (exact SHA-256 duplicate)",
+      "shelf": "research_methods",
+      "size_bytes": 10179539,
+      "sha256": "6bb50f7d32e451fd103bd7fb939fa139c1aca91a7d80354dc1ce3f11b09740c8",
+      "page_count": 341,
+      "is_duplicate_sha256": true,
+      "duplicate_of_drive_id": "1WP_jQRwqm1ZdUQm960bOGtM75eZJWhLP",
+      "full_vs_sample_status": "DUPLICATE_FULL_BOOK"
+    },
+    {
+      "drive_id": "1czMGCFTs3DGTQ8jdPj-9cpiqo1u7Eg9-",
+      "drive_filename": "The_Sage_Encyclopedia_of_Qualitative_Research_Methods.pdf",
+      "verified_citation": "Lisa M. Given ed. (2008), The SAGE Encyclopedia of Qualitative Research Methods",
+      "shelf": "research_methods",
+      "size_bytes": 18890376,
+      "sha256": "ddc98a2394f4cbc749c243cfcc58d74563274f8d5c5270f031536fa080b0221f",
+      "page_count": 1043,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_ENCYCLOPEDIA"
+    },
+    {
+      "drive_id": "19rm8pf0uG4ZSoaNd9AoawneFo5MiHci2",
+      "drive_filename": "[Duncan_Cramer,_Dennis_Laurence_Howitt]_The_SAGE_D(BookFi.org).pdf",
+      "verified_citation": "Duncan Cramer & Dennis Howitt (2004), The SAGE Dictionary of Statistics",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 1170576,
+      "sha256": "35834c4dfd5c4b18d8274703338af022ad58e97daecea703828e9407dd00622e",
+      "page_count": 199,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_DICTIONARY"
+    },
+    {
+      "drive_id": "126KCpCoc26FWx3XRRkHfULt4OelX7hMi",
+      "drive_filename": "[Duncan_Cramer,_Dennis_Laurence_Howitt]_The_SAGE_D(BookFi.org) (1).pdf",
+      "verified_citation": "Cramer & Howitt (2004), The SAGE Dictionary of Statistics (exact SHA-256 duplicate)",
+      "shelf": "statistics_and_methods",
+      "size_bytes": 1170576,
+      "sha256": "35834c4dfd5c4b18d8274703338af022ad58e97daecea703828e9407dd00622e",
+      "page_count": 199,
+      "is_duplicate_sha256": true,
+      "duplicate_of_drive_id": "19rm8pf0uG4ZSoaNd9AoawneFo5MiHci2",
+      "full_vs_sample_status": "DUPLICATE_FULL_DICTIONARY"
+    },
+    {
+      "drive_id": "1F0J30N5KNTAmAdXWS6wpQK-FzvPzKV6b",
+      "drive_filename": "flick-2009-an-introduction-to-qualitative-research-full-book.pdf",
+      "verified_citation": "Uwe Flick (2009), An Introduction to Qualitative Research, 4th Ed. (SAGE)",
+      "shelf": "research_methods",
+      "size_bytes": 8557682,
+      "sha256": "00f83e8088fe0e4a1a311e1818bcdd8515c63d6da94ba0c1b3fb850831b9134b",
+      "page_count": 518,
+      "is_duplicate_sha256": false,
+      "duplicate_of_drive_id": null,
+      "full_vs_sample_status": "FULL_BOOK"
+    }
+  ],
+  "explicit_url_items": [
+    {
+      "slug": "pearl_2009_causality",
+      "url": "https://archive.illc.uva.nl/cil/uploaded_files/inlineitem/Pearl_2009_Causality.pdf",
+      "http_code": "200",
+      "verified_citation": "Judea Pearl (2009), Causality: Models, Reasoning, and Inference, 2nd Ed. (CUP)",
+      "needed_books_item_no": 3,
+      "size_bytes": 7634358,
+      "sha256": "0c1e7bd1676260feb5ec909839b01f1ff16538febfe23755192e565895202e4c",
+      "page_count": 487,
+      "full_vs_sample_status": "FULL_BOOK",
+      "gap_closure_verdict": "CLOSED_FULL_BOOK"
+    },
+    {
+      "slug": "montgomery_doe_8e",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/douglas_c._montgomery-design_and_analysis_of_experiments-wiley_2012_edition_8.pdf",
+      "http_code": "200",
+      "verified_citation": "Douglas C. Montgomery (2012), Design and Analysis of Experiments, 8th Ed. (Wiley)",
+      "needed_books_item_no": 4,
+      "size_bytes": 4329213,
+      "sha256": "0e74fc909b5562d5355c71157c7e320c6cd1bdadd52ac96f2f44231977ffd5ed",
+      "page_count": 757,
+      "full_vs_sample_status": "FULL_BOOK",
+      "gap_closure_verdict": "CLOSED_FULL_BOOK"
+    },
+    {
+      "slug": "montgomery_sqc",
+      "url": "https://madar-ju.com/storage/images/files/file_17385984049L1Wc.pdf",
+      "http_code": "200",
+      "verified_citation": "Douglas C. Montgomery (2009), Introduction to Statistical Quality Control, 6th Ed. (Wiley)",
+      "needed_books_item_no": 5,
+      "size_bytes": 5770118,
+      "sha256": "2ff4fde406b63ba9da3f27d81d8257254ed94553e0355bb7ff03b945885514da",
+      "page_count": 754,
+      "full_vs_sample_status": "FULL_BOOK",
+      "gap_closure_verdict": "MATH_WIRED_STAYS_OPEN_ON_MOTIF_V2_NON_INSTITUTIONAL_MIRROR"
+    },
+    {
+      "slug": "casella_berger_2e",
+      "url": "https://pages.stat.wisc.edu/~shao/stat610/Casella_Berger_Statistical_Inference.pdf",
+      "http_code": "200",
+      "verified_citation": "George Casella & Roger L. Berger (2002), Statistical Inference, 2nd Ed. (Duxbury; scanned image PDF)",
+      "needed_books_item_no": 6,
+      "size_bytes": 9329390,
+      "sha256": "7b5925fed9a34d63e23bc742fc5f38e424516d957e135d14eec440985054beec",
+      "page_count": 686,
+      "full_vs_sample_status": "FULL_BOOK_SCANNED_IMAGES",
+      "gap_closure_verdict": "CLOSED_FULL_BOOK_IMAGE_SCAN"
+    },
+    {
+      "slug": "wasserman_all_of_stats",
+      "url": "https://egrcc.github.io/docs/math/all-of-statistics.pdf",
+      "http_code": "200",
+      "verified_citation": "Larry Wasserman (2004), All of Statistics: A Concise Course in Statistical Inference (Springer)",
+      "needed_books_item_no": 7,
+      "size_bytes": 47223405,
+      "sha256": "ef99985fce0b8aba7a40753f89b5fedaf6dad476b0d7977f36cd0f5e46704809",
+      "page_count": 458,
+      "full_vs_sample_status": "FULL_BOOK",
+      "gap_closure_verdict": "CLOSED_FULL_BOOK"
+    },
+    {
+      "slug": "brumback_fci",
+      "url": "https://ymsc.tsinghua.edu.cn/__local/5/1A/19/014EDF42E74FA6D61812495C349_B2B285C0_9AB58F.pdf",
+      "http_code": "200",
+      "verified_citation": "Peng Ding (2023), A First Course in Causal Inference (arXiv:2305.18793v1 / CRC; URL supplied as Brumback)",
+      "needed_books_item_no": 2,
+      "size_bytes": 10139023,
+      "sha256": "9ab707e4cf38d14f15b75b22812418de9acef1a1bd5bff5f2062af3d4a2a5fc5",
+      "page_count": 428,
+      "full_vs_sample_status": "FULL_BOOK_DISAMBIGUATED_PENG_DING",
+      "gap_closure_verdict": "PENG_DING_2023_428PP_ACQUIRED_BRUMBACK_BOOK_BODY_STILL_UNACQUIRED"
+    },
+    {
+      "slug": "nelsen_copulas_2e",
+      "url": "https://mistis.inrialpes.fr/docs/Nelsen_2006.pdf",
+      "http_code": "200",
+      "verified_citation": "Roger B. Nelsen (2006), An Introduction to Copulas, 2nd Ed. (Springer)",
+      "needed_books_item_no": 10,
+      "size_bytes": 2190607,
+      "sha256": "87c8c2a6ea7208d5bbf6bcc7ac0e826f6c8b1e0275e43a605671253773e22cb5",
+      "page_count": 275,
+      "full_vs_sample_status": "FULL_BOOK",
+      "gap_closure_verdict": "CLOSED_FULL_BOOK"
+    },
+    {
+      "slug": "coles_extreme_values",
+      "url": "https://rls.sites.oasis.unc.edu/s834-2023/ExtremeValues.pdf",
+      "http_code": "200",
+      "verified_citation": "Richard L. Smith & Ishay Weissman (2023), Extreme Values (UNC STOR 834 monograph; URL supplied as Coles)",
+      "needed_books_item_no": 11,
+      "size_bytes": 1890907,
+      "sha256": "88271f5457225b16ea018e04e6e623363df53e5acc5119af478c0e2244495bd5",
+      "page_count": 184,
+      "full_vs_sample_status": "FULL_MONOGRAPH_DISAMBIGUATED_SMITH_WEISSMAN",
+      "gap_closure_verdict": "EXTREME_VALUES_MATH_SHELF_CLOSED_184PP_COLES_EDITION_DIFFERS"
+    },
+    {
+      "slug": "efron_tibshirani_lec19",
+      "url": "https://web.stanford.edu/class/stats200/Lecture19.pdf",
+      "http_code": "200",
+      "verified_citation": "Stanford STATS 200 Lecture 19: The Bootstrap (31-page lecture slides; full bootstrap covered in Shalizi Ch. 6/23 & Rizzo Ch. 8)",
+      "needed_books_item_no": 8,
+      "size_bytes": 302434,
+      "sha256": "985721272e786b88a27eefee9d60ebda53534e363223feec1f73341be16c623f",
+      "page_count": 31,
+      "full_vs_sample_status": "LECTURE_SLIDES_31PP",
+      "gap_closure_verdict": "PARTIAL_LECTURE_HELD_BOOTSTRAP_MATH_COVERED_IN_SHALIZI_AND_RIZZO"
+    },
+    {
+      "slug": "shadish_cook_campbell_ch1",
+      "url": "https://wwwehde.com/wp-content/uploads/2022/09/Shadish-Cook-and-Campbell-Ch-1.pdf",
+      "http_code": "000",
+      "verified_citation": "Shadish, Cook & Campbell (2002) Ch. 1 URL (connection timeout HTTP 000 within 15s)",
+      "needed_books_item_no": 1,
+      "size_bytes": null,
+      "sha256": null,
+      "page_count": null,
+      "full_vs_sample_status": "UNREACHABLE_TIMEOUT_HTTP_000",
+      "gap_closure_verdict": "STILL_OPEN_HOST_TIMEOUT"
+    }
+  ],
+  "supplementary_url_items": [
+    {
+      "slug": "kleppmann_ddia",
+      "url": "https://0-lucas.github.io/digital-garden/99.-Books/Martin-Kleppmann---Designing-Data-Intensive-Applications_-O%E2%80%99Reilly-Media-(2017).pdf",
+      "http_code": "200",
+      "label": "Kleppmann Designing Data-Intensive Applications",
+      "size_bytes": 4377248,
+      "sha256": "905e1348c2b7955a3e799998ce9b45993b5c8cfa9ef6b93931af7a780b71ac02",
+      "page_count": 491,
+      "is_pdf": true
+    },
+    {
+      "slug": "kimball_dwt_3e",
+      "url": "https://darinadata.ir/wp-content/uploads/2025/02/Wiley_The_Data_Warehouse_Toolkit_The_Definitive_Guide_to_Dimensional.pdf",
+      "http_code": "000",
+      "label": "Kimball & Ross Data Warehouse Toolkit 3e",
+      "size_bytes": null,
+      "sha256": null,
+      "page_count": null,
+      "is_pdf": false
+    },
+    {
+      "slug": "kahneman_tfas_archive",
+      "url": "https://dn790002.ca.archive.org/0/items/DanielKahnemanThinkingFastAndSlow/Daniel%20Kahneman-Thinking,%20Fast%20and%20Slow%20%20.pdf",
+      "http_code": "200",
+      "label": "Kahneman Thinking Fast and Slow (Archive)",
+      "size_bytes": 3675247,
+      "sha256": "2ebd90d54b93c2ac2f55187976f513bffc59e41c72a7ea710a7ba27b05ce5aa5",
+      "page_count": 533,
+      "is_pdf": true
+    },
+    {
+      "slug": "kahneman_tfas_penguin_sample",
+      "url": "https://cdn.penguin.co.uk/dam-assets/books/9780141033570/9780141033570-sample.pdf",
+      "http_code": "200",
+      "label": "Kahneman Thinking Fast and Slow (Penguin Sample)",
+      "size_bytes": 949712,
+      "sha256": "9ab30802cd138beb6ba2aeca70615b73f51ce5416486b375bc7869bed3b18b47",
+      "page_count": 62,
+      "is_pdf": true
+    },
+    {
+      "slug": "kahneman_noise_aldous_review",
+      "url": "https://www.stat.berkeley.edu/~aldous/Blog/Noise_review.pdf",
+      "http_code": "200",
+      "label": "Kahneman Noise (Aldous Berkeley Review)",
+      "size_bytes": 783905,
+      "sha256": "72d85b8635a2c5d6cb3e67886c589f74d6121145109341e1d9fdb555be390f3b",
+      "page_count": 3,
+      "is_pdf": true
+    },
+    {
+      "slug": "kahneman_noise_summary",
+      "url": "https://assets.ctfassets.net/ra0r88kvhzmj/403ro6uX8VHSwFGqqq7Tzf/00b4bce7e6febadc5f138834d32a0426/Noise-_A_Flaw_in_Human_Judgment.pdf",
+      "http_code": "200",
+      "label": "Kahneman Noise Summary PDF",
+      "size_bytes": 235860,
+      "sha256": "0193d0fc3f2dba7d625e347bbacbeb04022187e3d415ce98dd44c86b495a85af",
+      "page_count": 6,
+      "is_pdf": true
+    },
+    {
+      "slug": "tetlock_superforecasting",
+      "url": "https://esotericlibrary.weebly.com/uploads/5/0/7/7/5077636/philip_e._tetlock_-_superforecasting_the_art_and_science_of_prediction.pdf",
+      "http_code": "200",
+      "label": "Tetlock & Gardner Superforecasting",
+      "size_bytes": 4452214,
+      "sha256": "ca472105ea7137e56be706677d4bfbfb37ac035531c67f0bef68fcb37d38febb",
+      "page_count": 224,
+      "is_pdf": true
+    },
+    {
+      "slug": "kimball_dwt_2e",
+      "url": "http://www.r-5.org/files/books/computers/databases/warehouses/Ralph_Kimball_Margy_Ross-The_Data_Warehouse_Toolkit-EN.pdf",
+      "http_code": "200",
+      "label": "Kimball & Ross The Data Warehouse Toolkit 2e",
+      "size_bytes": 4677615,
+      "sha256": "a2a5baa304fd42d11f0ca29ead2ec39b09ab7d24a8b679b85976e93f9d1f837e",
+      "page_count": 447,
+      "is_pdf": true
+    },
+    {
+      "slug": "gneiting_raftery_2007_jasa",
+      "url": "https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+      "http_code": "200",
+      "label": "Gneiting & Raftery (2007) Strictly Proper Scoring Rules, Prediction, and Estimation (JASA 102:359-378)",
+      "size_bytes": 556804,
+      "sha256": "d31a0c5f0ae8fec1a0a6544db5d056645b2d7296d71b44a2e8efb293c7d87ba2",
+      "page_count": 20,
+      "is_pdf": true
+    }
+  ],
+  "delivery_23_citation_clarifications": {
+    "peng_ding_acquired_brumback_unacquired": "Peng Ding (2023, A First Course in Causal Inference, 428 pp.) is the acquired complete causal inference text; Brumback (2021, Fundamentals of Causal Inference with R) book body remains unacquired (only Modules 1-2 slides were previously held).",
+    "mckinney_and_vanderplas_1st_editions": "Drive copies of Wes McKinney (Python for Data Analysis, 2012/2013 printing, 470 pp.) and Jake VanderPlas (Python Data Science Handbook, 2016, 548 pp.) are 1st editions; 3e and 2e remain OPEN on NEEDED-BOOKS-UPDATED-2026-11-29.md V2.",
+    "motif_v2_non_institutional_mirrors_remain_open": "Montgomery Introduction to Statistical Quality Control, Kleppmann Designing Data-Intensive Applications, Kimball & Ross The Data Warehouse Toolkit 3e, and Tetlock & Gardner Superforecasting remain OPEN on Motif NEEDED-BOOKS-UPDATED-2026-11-29.md V2 because only non-institutional mirrors (or 2e for Kimball) exist rather than owned Drive or institutional archives."
+  }
+}

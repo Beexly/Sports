@@ -327,12 +327,13 @@ def _build_sunday_slate_rows(
                 break
 
     documented_passes: list[dict[str, Any]] = []
+    sealed_game_ids = {str(s.get("gameId") or "") for s in sealed_stubs}
     games_list = list(sunday_card.get("games") or [])
     for g in games_list:
-        if str(g.get("approved_selection") or "PASS") != "PASS":
-            continue
         m_spaced = _format_matchup_spaced(str(g.get("matchup") or ""))
         gid = str(g.get("game_id") or f"2026_12_{m_spaced.replace(' @ ', '_')}")
+        if str(g.get("approved_selection") or "PASS") != "PASS" or gid in sealed_game_ids:
+            continue
         sides = list(g.get("side_evaluations") or [])
         best_side = max(sides, key=lambda s: float(s.get("p_mean") or 0.5), default={})
         sel_txt = str(best_side.get("selection") or f"{m_spaced} Spread")
@@ -587,7 +588,7 @@ def compile_week12_sovereign_web_slate(
             len(list(sunday_card.get("suppressed_backup_qb_props") or [])),
             4,
         )
-        window_label = "Sealed Member Slate (2026 Week 12 Holiday Window)"
+        window_label = "Sealed Member Slate (2026 Week 12 Sunday Main Slate & MNF)"
     else:
         raw_single_picks = list(card.get("official_tracked_single_confidence_picks") or [])
         single_picks = [
@@ -704,7 +705,7 @@ def compile_week12_sovereign_web_slate(
         ]
         evaluated_count = 76
         exclusions_cnt = int(card.get("stage0_exclusions_count") or len(s0_excluded))
-        window_label = "Sealed Member Slate (2026 Week 12 Holiday Window)"
+        window_label = "Sealed Member Slate (2026 Week 12 Sunday Main Slate & MNF)"
 
     generated_at_utc = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     receipt_core: dict[str, Any] = {

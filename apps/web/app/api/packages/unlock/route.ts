@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { getPackageBySlug } from "@/lib/packages/catalog";
 import {
   LIVE_SLATE_COACH_WRITEUPS,
+  WEEK12_SUNDAY_COACH_WRITEUPS,
   filterWriteupsForWindowSlot,
+  getActiveUpcomingWriteups,
   type CoachGameWriteup,
 } from "@/lib/writeups/coach-writeup-engine";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
@@ -115,11 +117,20 @@ export async function GET(req: Request) {
       );
     }
 
-    // Match relevant writeups for package window via shared filter helper
-    const writeups: CoachGameWriteup[] = filterWriteupsForWindowSlot(
-      LIVE_SLATE_COACH_WRITEUPS,
+    // Match relevant active upcoming writeups for package window (falling back to Week 12 Sunday/MNF writeups, then archived slot writeups)
+    const activePool = getActiveUpcomingWriteups();
+    const filteredWriteups = filterWriteupsForWindowSlot(
+      activePool.length > 0 ? activePool : WEEK12_SUNDAY_COACH_WRITEUPS,
       pkg.windowSlot,
     );
+    const sundayFallback =
+      filteredWriteups.length > 0
+        ? filteredWriteups
+        : filterWriteupsForWindowSlot(WEEK12_SUNDAY_COACH_WRITEUPS, pkg.windowSlot);
+    const writeups: CoachGameWriteup[] =
+      sundayFallback.length > 0
+        ? sundayFallback
+        : filterWriteupsForWindowSlot(LIVE_SLATE_COACH_WRITEUPS, pkg.windowSlot);
     const memberSlate = loadVerifiedMemberSniperCard(true);
 
     const res = NextResponse.json(

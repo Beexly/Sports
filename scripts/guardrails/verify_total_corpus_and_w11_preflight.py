@@ -180,7 +180,12 @@ def run_total_corpus_and_w11_preflight(
     web_sealed = _read_json(root / "apps" / "web" / "lib" / "slate" / "current-sealed-slate.json")
     w11_sha = str(w11_sealed.get("projection_source_sha256") or "")
     web_sha = str(web_sealed.get("projection_source_sha256") or "")
-    hash_match = bool(len(w11_sha) == 64 and w11_sha == web_sha)
+    if int(web_sealed.get("week") or 11) >= 12:
+        w12_proj_p = root / "data" / "engine" / "week12_unified_sealed_projections_2026_11_29.json"
+        w12_sha = str(_read_json(w12_proj_p).get("projection_source_sha256") or "") if w12_proj_p.is_file() else ""
+        hash_match = bool(len(w11_sha) == 64 and len(w12_sha) == 64 and w12_sha == web_sha)
+    else:
+        hash_match = bool(len(w11_sha) == 64 and w11_sha == web_sha)
 
     pub_scan = scan_public_root(root / "apps" / "web" / "public")
     pub_violations = int(pub_scan["violation_count"])

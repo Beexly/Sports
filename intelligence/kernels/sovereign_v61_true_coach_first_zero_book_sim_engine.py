@@ -1249,6 +1249,82 @@ def _extract_team_coach_mind_profile(
     return res
 
 
+_WOV2_CAL_CACHE: Dict[str, Any] = {}
+
+
+def _load_wov2_calibration_bundle(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
+    """Load Wave-1 Wiring Order V2 + Delivery 22/23 calibration artifacts (cached by repo_root)."""
+    ck = repo_root.as_posix()
+    cached = _WOV2_CAL_CACHE.get(ck)
+    if cached is not None:
+        return cached
+
+    def _rj(rel: str) -> Dict[str, Any]:
+        fp = repo_root / rel
+        if not fp.is_file():
+            return {}
+        obj = json.loads(fp.read_text(encoding="utf-8"))
+        return obj if isinstance(obj, dict) else {}
+
+    lw = _rj("data/calibration/wiring_order_v2_learned_weights_2026_11_29.json")
+    qbp = _rj("data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json")
+    surv = _rj("data/calibration/wiring_order_v2_health_survival_2026_11_29.json")
+    strm = _rj("data/calibration/wiring_order_v2_streaming_integrity_and_business_2026_11_29.json")
+    tc = _rj("data/calibration/wiring_order_v2_treecomp_vaep_and_props_2026_11_29.json")
+    pit = _rj("data/calibration/wiring_order_v2_diebold_pit_and_calibration_2026_11_29.json")
+    nv_c = _rj("data/calibration/night_vault_canon_spc_doe_calibration_2026_11_29.json")
+    ref_t = _rj("data/datasets/delivery22_2026_11_29/referee_crew_tendencies_2018_2026.json")
+
+    ref_by_name: Dict[str, Dict[str, Any]] = {}
+    for row in (ref_t.get("referee_crews") or []):
+        if isinstance(row, Mapping) and row.get("referee"):
+            ref_by_name[str(row["referee"]).strip().lower()] = dict(row)
+
+    tc_by_player: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    item_b = ((tc.get("items_wired") or {}).get("Item_B_and_AC_treecomp_and_hurdle_forest") or {})
+    for mkt_k, mkt_v in (item_b.get("hurdle_markets") or {}).items():
+        if not isinstance(mkt_v, Mapping):
+            continue
+        for row in (mkt_v.get("week12_top_projections_with_comps") or []):
+            if not isinstance(row, Mapping):
+                continue
+            p_nm = str(row.get("player_name") or row.get("player") or "").strip().lower()
+            if not p_nm:
+                continue
+            comps = row.get("top_comps") or []
+            w_sum = 0.0
+            wy_sum = 0.0
+            for c_r in comps:
+                if isinstance(c_r, Mapping):
+                    wv = float(c_r.get("weight", c_r.get("similarity_weight", 0.0)) or 0.0)
+                    yv = float(c_r.get("realized_target", c_r.get("realized_value", 0.0)) or 0.0)
+                    if wv > 0.0:
+                        w_sum += wv
+                        wy_sum += wv * yv
+            comp_mean = (wy_sum / w_sum) if w_sum > 1e-9 else float(row.get("predicted_mean", 0.0) or 0.0)
+            tc_by_player.setdefault(p_nm, {})[str(mkt_k)] = {
+                "ess": float(row.get("ess", 25.0) or 25.0),
+                "fragile_low_ess": bool(row.get("fragile_low_ess", False)),
+                "comp_realized_mean": float(comp_mean),
+            }
+
+    bundle = {
+        "lw": lw,
+        "qbp": qbp,
+        "surv": surv,
+        "strm": strm,
+        "tc": tc,
+        "tc_c_hat": float(((item_b.get("playing_time_empirical_shrinkage") or {}).get("c_hat", 20.7)) or 20.7),
+        "tc_by_player": tc_by_player,
+        "pit": pit,
+        "nv_canon": nv_c,
+        "ref_tend": ref_t,
+        "ref_by_name": ref_by_name,
+    }
+    _WOV2_CAL_CACHE[ck] = bundle
+    return bundle
+
+
 def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     *,
     away_team: str,
@@ -1289,14 +1365,17 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     jev_state_tensor: Mapping[str, Any] | None = None,
     coaching_override: Mapping[str, Any] | None = None,
     motif_sweep_override: Mapping[str, Any] | None = None,
+    referee_crew: str = "referee: unassigned at build time",
+    wiring_order_v2_override: Mapping[str, Any] | None = None,
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     """
     BK-548..BK-551: Compiles all Coach-First Intelligence Pillars from causal Weeks 1..W-1
     PBP, FTN, Snap-Count, Biomechanics, Psychology, Nutrition/Circadian/WBGT, Coaching
     Tendencies (`tau_hat`, `script_elasticity`, `dc_pressure`, `pressure_answer`, `redzone`),
-    Nov 28 Morning Analytics CSVs, Motif Nov 28 10-Finding Sweep Math Bridge, and Sovereign
-    V22..V64 kernels with ZERO sportsbook inputs.
+    Nov 28 Morning Analytics CSVs, Motif Nov 28 10-Finding Sweep Math Bridge, Wiring Order V2
+    learned weights / Michels / survival / QB perturbation, and Sovereign V22..V64 kernels
+    with ZERO sportsbook inputs.
     """
     caller_passed_is_indoor = is_indoor is not None
     caller_passed_temp_f = temp_f is not None
@@ -1382,6 +1461,9 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     if motif_sweep_override is not None:
         assert_zero_bookmaker_contamination_pre_stage5(dict(motif_sweep_override))
         raw_input_audit["motif_sweep_override"] = dict(motif_sweep_override)
+    if wiring_order_v2_override is not None:
+        assert_zero_bookmaker_contamination_pre_stage5(dict(wiring_order_v2_override))
+        raw_input_audit["wiring_order_v2_override"] = dict(wiring_order_v2_override)
     if crew_dpi_per_game is not None:
         raw_input_audit["crew_dpi_per_game"] = float(crew_dpi_per_game)
     if float(solar_glare_west_axis_penalty) != 0.0:
@@ -1393,6 +1475,96 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     causal_max_w = max(1, min(18, int(week) - 1))
     feats = load_causal_2026_coach_and_roster_features(causal_max_w, repo_root=repo_root)
     nov28_bundle = _load_nov28_morning_analytics_and_coaching_tables(season=2026, repo_root=repo_root)
+    wov2_cal = _load_wov2_calibration_bundle(repo_root=repo_root)
+    wov2_ov = dict(wiring_order_v2_override) if isinstance(wiring_order_v2_override, Mapping) else {}
+
+    lw_doc = wov2_cal["lw"]
+    qbp_doc = wov2_cal["qbp"]
+    surv_doc = wov2_cal["surv"]
+    strm_doc = wov2_cal["strm"]
+    ref_tend_doc = wov2_cal["ref_tend"]
+    ref_by_name = wov2_cal["ref_by_name"]
+
+    michels_k1 = ((lw_doc.get("michels_null_pipeline_audit") or {}).get("unsmoothed_k1_nfl_margins") or {})
+    michels_p_wn = float(wov2_ov.get("michels_p_value_vs_white_noise", michels_k1.get("p_value_vs_white_noise", 0.8911)))
+    michels_promoted = bool(wov2_ov.get("michels_null_pipeline_promoted", michels_p_wn < 0.05))
+    michels_shrinkage = float(
+        wov2_ov.get(
+            "michels_shrinkage",
+            1.0 if michels_promoted else float(np.clip(1.0 - 0.50 * michels_p_wn, 0.25, 0.90)),
+        )
+    )
+    js1_stein_factor = float(
+        wov2_ov.get(
+            "positive_part_stein_factor",
+            ((lw_doc.get("james_stein_js1_summary") or {}).get("positive_part_stein_factor", 0.47499)),
+        )
+    )
+    sig_lw_map = lw_doc.get("signals_learned_weights") or {}
+    if isinstance(wov2_ov.get("signals_learned_weights"), Mapping):
+        sig_lw_map = {**sig_lw_map, **dict(wov2_ov["signals_learned_weights"])}
+    sig_non_mkt_vals = [
+        abs(float(v.get("learned_log_odds_weight", 0.02)))
+        for k, v in sig_lw_map.items()
+        if isinstance(v, Mapping) and k not in {"book_spread_dispersion", "sharp_retail_shade"}
+    ]
+    wov2_sig_mean_lo = float(np.mean(sig_non_mkt_vals)) if sig_non_mkt_vals else 0.022
+    wov2_learned_sit_scale = float(
+        wov2_ov.get("learned_situational_scale", np.clip(0.82 + 2.4 * js1_stein_factor * wov2_sig_mean_lo * 8.0, 0.55, 1.45))
+    )
+    psw_sched = lw_doc.get("prior_season_weight") or qbp_doc.get("prior_season_weight") or {}
+    wk_key = f"week_{int(week)}" if int(week) <= 5 else "week_6_plus"
+    prior_season_w = float(wov2_ov.get("prior_season_weight", psw_sched.get(wk_key, 0.0 if int(week) >= 6 else 0.4)))
+    prior_n0_games = float(
+        wov2_ov.get(
+            "prior_n0_games",
+            ((lw_doc.get("prior_n0") or {}).get("normal_team_margin_n0_games", 3.5)),
+        )
+    )
+    support_floor_pass = bool(wov2_ov.get("support_floor_pass", strm_doc.get("support_floor_pass", True)))
+    survival_still_out_1wk = float(
+        wov2_ov.get(
+            "empirical_still_out_after_1wk_prob",
+            surv_doc.get("empirical_still_out_after_1wk_prob", 0.75461),
+        )
+    )
+    gse_arm_raw = (qbp_doc.get("yardstick_arms_passed") or {}).get("GSE_Composite_QB")
+    if isinstance(gse_arm_raw, Mapping):
+        default_arms = sum(
+            1
+            for ak in ("arm_1_sack_vs_attempt_parity", "arm_2_td5_vs_comp1pct_balance", "arm_3_sack_strictly_below_td")
+            if gse_arm_raw.get(ak)
+        )
+    elif isinstance(gse_arm_raw, (int, float)):
+        default_arms = int(gse_arm_raw)
+    else:
+        default_arms = 3
+    yardstick_gse_arms = int(wov2_ov.get("yardstick_arms_passed_gse", default_arms))
+    qb_regimes_cfg = qbp_doc.get("perturbation_band_by_regime") or {}
+    qb_regime_sd_override = wov2_ov.get("qb_regime_sd_mult")
+
+    eff_ref_str = str(wov2_ov.get("referee_crew", referee_crew) or "referee: unassigned at build time").strip()
+    if "referee_crew" not in wov2_ov and (not eff_ref_str or "unassigned" in eff_ref_str.lower()) and int(week) == 12:
+        ref_doc_w12 = ref_tend_doc if isinstance(ref_tend_doc, Mapping) else {}
+        aw_chk = "LAR" if _display_team(away_team) == "LA" else _display_team(away_team)
+        hm_chk = "LAR" if _display_team(home_team) == "LA" else _display_team(home_team)
+        for pc_w12 in ((ref_doc_w12.get("week_12_2026_assignment_audit") or {}).get("posted_week_12_crews") or []):
+            if not isinstance(pc_w12, Mapping) or not pc_w12.get("referee"):
+                continue
+            p_aw = "LAR" if str(pc_w12.get("away_team") or "").upper() == "LA" else str(pc_w12.get("away_team") or "").upper()
+            p_hm = "LAR" if str(pc_w12.get("home_team") or "").upper() == "LA" else str(pc_w12.get("home_team") or "").upper()
+            if p_aw == aw_chk and p_hm == hm_chk:
+                eff_ref_str = str(pc_w12["referee"]).strip()
+                break
+    ref_row_matched = None
+    if eff_ref_str and "unassigned" not in eff_ref_str.lower():
+        eff_low_s = {"ron torbert": "ronald torbert"}.get(eff_ref_str.lower(), eff_ref_str.lower())
+        ref_row_matched = ref_by_name.get(eff_low_s) or ref_by_name.get(eff_ref_str.lower())
+        if ref_row_matched is None:
+            for r_nm_low, r_row in ref_by_name.items():
+                if r_nm_low in eff_low_s:
+                    ref_row_matched = r_row
+                    break
     raw_motif_signals = compile_motif_nov28_matchup_signals(
         away_team=away_team,
         home_team=home_team,
@@ -1492,12 +1664,13 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         opp_side_key_s = "away" if is_home else "home"
 
         gp = max(1.0, float(off.get("gp", 4.0)))
-        w_eb = gp / (gp + 3.5)
+        eff_n0 = max(1.0, prior_n0_games * (1.0 + 0.50 * prior_season_w) + (0.0 if support_floor_pass else 2.0))
+        w_eb = gp / (gp + eff_n0)
 
-        # Blend full-season & L4 Kalman drift (`TASC` SYS-13 momentum)
+        # Blend full-season & L4 Kalman drift (`TASC` SYS-13 momentum), gated by Michels Ch. 8 null-pipeline shrinkage
         season_off_epa = float(off.get("off_epa", 0.0))
         l4_off_epa = float(off.get("l4_off_epa", season_off_epa))
-        kalman_epa_drift = 0.30 * (l4_off_epa - season_off_epa)
+        kalman_epa_drift = 0.30 * michels_shrinkage * (l4_off_epa - season_off_epa)
 
         pass_epa = w_eb * float(off.get("pass_epa", lg_pass_epa)) + (1.0 - w_eb) * lg_pass_epa + 0.5 * kalman_epa_drift
         rush_epa = w_eb * float(off.get("rush_epa", lg_rush_epa)) + (1.0 - w_eb) * lg_rush_epa
@@ -1536,7 +1709,40 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             "ci90_low": round(backup_mean - 0.21, 6),
             "ci90_high": round(backup_mean + 0.21, 6),
         }
-        qb_mix = compute_bayesian_qb_starter_mixture(qb_post, backup_post, prob_qb1_starts=p_qb1)
+        qb_mix = dict(compute_bayesian_qb_starter_mixture(qb_post, backup_post, prob_qb1_starts=p_qb1))
+        qb_pm = float(qb_post.get("posterior_mean", 0.0))
+        if qb_pm >= 0.14:
+            aa_reg_k, aa_base_m = "dominant_2013_manning_regime", 0.90
+        elif qb_pm >= 0.04:
+            aa_reg_k, aa_base_m = "borderline_elite_2009_romo_regime", 0.97
+        elif qb_pm >= -0.05:
+            aa_reg_k, aa_base_m = "mid_pack_volatile_regime", 1.04
+        else:
+            aa_reg_k, aa_base_m = "low_tier_or_high_turnover_regime", 1.12
+        reg_blk = qb_regimes_cfg.get(aa_reg_k) if isinstance(qb_regimes_cfg.get(aa_reg_k), Mapping) else {}
+        if isinstance(wov2_ov.get("perturbation_band_by_regime"), Mapping):
+            reg_blk = wov2_ov["perturbation_band_by_regime"].get(aa_reg_k, reg_blk)
+        reg_rank_span = float(
+            wov2_ov.get(
+                "qb_regime_band_width",
+                reg_blk.get("mean_gse_rank_band_width", reg_blk.get("mean_rank_band_width", 4.0)) or 4.0,
+            )
+        )
+        if isinstance(qb_regime_sd_override, Mapping):
+            qb_reg_sd_mult = float(qb_regime_sd_override.get(side_key_s, qb_regime_sd_override.get("default", 1.0)))
+        elif qb_regime_sd_override is not None:
+            qb_reg_sd_mult = float(qb_regime_sd_override)
+        else:
+            qb_reg_sd_mult = float(
+                np.clip(
+                    aa_base_m * (1.0 + 0.008 * (reg_rank_span - 4.0)) * (1.0 + 0.04 * max(0, 3 - yardstick_gse_arms)),
+                    0.78,
+                    1.35,
+                )
+            )
+        qb_mix["mixture_talent_sd"] = round(float(qb_mix.get("mixture_talent_sd", 0.065)) * qb_reg_sd_mult, 6)
+        qb_mix["albert_angelis_regime"] = aa_reg_k
+        qb_mix["albert_angelis_sd_mult"] = round(qb_reg_sd_mult, 4)
 
         # Trench OLCC Contagion (`BK-479`) + Cox-Weibull Shared-Frailty Weak-Link Pocket (`BK-128`)
         tm_disp = _display_team(tm)
@@ -1930,10 +2136,19 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         shell_probs = np.array([opp_dime_r, nickel_r, single_man_r, creeper_r, heavy_blitz_r], dtype=np.float64)
         shell_probs /= np.sum(shell_probs)
 
+        ref_dpi_crew = (
+            float(ref_row_matched.get("defensive_pass_interference_per_game", 1.14))
+            if ref_row_matched is not None
+            else None
+        )
         eff_crew_dpi = (
             float(crew_dpi_per_game)
             if crew_dpi_per_game is not None
-            else (float(live_w12_wx.get("crew_dpi_per_game", 1.14)) if live_w12_wx else 1.14)
+            else (
+                ref_dpi_crew
+                if ref_dpi_crew is not None
+                else (float(live_w12_wx.get("crew_dpi_per_game", 1.14)) if live_w12_wx else 1.14)
+            )
         )
         dpi_info = compute_dpi_spot_foul_cannibalization(
             crew_dpi_per_game=eff_crew_dpi,
@@ -1981,6 +2196,21 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
                 np.clip(float(stage1_prior_coupling.get(f"{side_key_s}_comp_pct_delta", 0.0)), -0.025, 0.025)
             )
 
+        # Kaplan-Meier / Penalized Cox Return-to-Play survival hazard modulation for Questionable starters
+        q_surv_hazard_mult = float(np.clip(0.62 + 0.50 * survival_still_out_1wk, 0.50, 1.45))
+        eff_tm_q_ol = float(tm_q_ol) * q_surv_hazard_mult
+        eff_opp_q_def = float(opp_q_def) * q_surv_hazard_mult
+        tm_q_skill_cnt = sum(
+            1 for qp in questionable_players
+            if _display_team(str(qp.get("team", ""))) == tm_disp
+            and str(qp.get("position", "")).upper() in {"WR", "TE", "RB", "QB"}
+        )
+        tm_surv_exp = ((surv_doc.get("team_week12_injury_exposures") or {}).get(tm_disp) or {})
+        surv_exp_count = float(tm_surv_exp.get("active_or_questionable_spells", tm_q_skill_cnt + tm_q_ol) or 0.0)
+        wov2_survival_epa_delta = float(
+            np.clip(-0.0022 * max(float(tm_q_skill_cnt + tm_q_ol), 0.35 * surv_exp_count) * (survival_still_out_1wk - 0.55), -0.012, 0.008)
+        )
+
         backup_qb_share = max(0.0, min(1.0, 1.0 - float(p_qb1)))
         base_comp_pct = float(np.clip(
             0.55 * float(off.get("comp_pct", 0.639))
@@ -2023,9 +2253,9 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             + corp_rypc_delta
             + motif_uf_rypc_tilt
             - 0.14 * len(ol_out_slots)
-            - 0.05 * tm_q_ol
+            - 0.05 * eff_tm_q_ol
             + 0.12 * min(3, opp_dl_lb_out_cnt)
-            + 0.05 * min(3, opp_q_def),
+            + 0.05 * min(3.0, eff_opp_q_def),
             3.15, 5.25
         ))
 
@@ -2038,7 +2268,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             + 0.50 * float(opp_def.get("def_sack_rate", 0.0606))
             + 0.30 * olcc_press_add
             + 0.45 * weak_link_pen
-            + 0.004 * tm_q_ol
+            + 0.004 * eff_tm_q_ol
             + 0.014 * backup_qb_share
             + 0.08 * opp_blitz_ov
             + dc_press_sack_add
@@ -2094,9 +2324,25 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         own_start_yd = float(ko_info.get("expected_start_yardline_own", 30.3))
         kickoff_yl_100 = float(np.clip(100.0 - own_start_yd + motif_ko_yl100_shift, 64.5, 74.5))
 
-        # BDB25 Dome Road Silent-Count Pre-Snap Penalty Rate (`False Start` / `Delay`)
-        pre_snap_pen_rate = 0.026 + (0.011 if (not is_home and is_indoor) else 0.0) + 0.004 * len(ol_out_slots)
-        off_hold_pen_rate = 0.022 + 0.005 * len(ol_out_slots)
+        # BDB25 Dome Road Silent-Count Pre-Snap Penalty Rate + Assigned Referee Crew Tendency (`0.0` when unassigned)
+        ref_pre_delta = 0.0
+        ref_hold_delta = 0.0
+        if ref_row_matched is not None:
+            lg_base = ref_tend_doc.get("league_baselines_2018_2026") or {}
+            lg_hold_pg = float(lg_base.get("offensive_holding_per_game", 1.88) or 1.88)
+            eb_hold_pg = float(ref_row_matched.get("eb_shrunk_offensive_holding_per_game", lg_hold_pg))
+            fs_pg = float(ref_row_matched.get("false_start_per_game", 2.38))
+            aw_hm_bias = float(ref_row_matched.get("eb_shrunk_away_minus_home_penalties_per_game", 0.30)) - float(
+                lg_base.get("away_minus_home_penalties_per_game", 0.30) or 0.30
+            )
+            side_bias_pen = (0.5 * aw_hm_bias / 64.0) if (not is_home) else (-0.5 * aw_hm_bias / 64.0)
+            ref_hold_delta = float(np.clip((eb_hold_pg - lg_hold_pg) / 64.0 + 0.5 * side_bias_pen, -0.012, 0.015))
+            ref_pre_delta = float(np.clip((fs_pg - 2.38) / 64.0 + side_bias_pen, -0.012, 0.015))
+
+        pre_snap_pen_rate = float(
+            np.clip(0.026 + (0.011 if (not is_home and is_indoor) else 0.0) + 0.004 * len(ol_out_slots) + ref_pre_delta, 0.010, 0.068)
+        )
+        off_hold_pen_rate = float(np.clip(0.022 + 0.005 * len(ol_out_slots) + ref_hold_delta, 0.008, 0.062))
 
         hfa_epa_bonus = (0.010 + 0.014 * acoustic_hfa_pts) if is_home else (-0.003 * min(2.0, tz_shift_h / 2.0))
 
@@ -2115,16 +2361,23 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         qb_talent_epa_shift = 0.55 * (float(qb_mix["mixture_epa_per_dropback"]) - float(off.get("pass_epa", lg_pass_epa)))
         qb_talent_epa_shift = float(np.clip(qb_talent_epa_shift, -0.14, 0.08))
 
-        holistic_epa_shift = (
-            0.28 * (pgwe_prob - 0.50)
-            + qb_talent_epa_shift
-            + circadian_epa_delta
+        raw_situational_epa_sum = (
+            circadian_epa_delta
             + primetime_psych_epa
             + post_bye_focus_epa
             + def_hc_tax
             + hfa_epa_bonus
-            + 0.40 * dime_epa_mod
             + float(contact_load.get("net_epa_per_play_delta", 0.0)) * 0.50
+        )
+        wov2_learned_sit_delta = (wov2_learned_sit_scale - 1.0) * raw_situational_epa_sum
+
+        holistic_epa_shift = (
+            0.28 * (pgwe_prob - 0.50)
+            + qb_talent_epa_shift
+            + raw_situational_epa_sum
+            + wov2_learned_sit_delta
+            + wov2_survival_epa_delta
+            + 0.40 * dime_epa_mod
             + up_bridge_shift
             + s1_epa_delta
             + cm_scripted_epa_tilt
@@ -2159,7 +2412,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
                 float(hfa_epa_bonus),
                 float(dime_epa_mod),
                 float(contact_load.get("net_epa_per_play_delta", 0.0)),
-                float(up_bridge_shift + s1_epa_delta + cm_scripted_epa_tilt + nov28_qb_epa_tilt + qb_talent_epa_shift),
+                float(up_bridge_shift + s1_epa_delta + cm_scripted_epa_tilt + nov28_qb_epa_tilt + qb_talent_epa_shift + wov2_learned_sit_delta + wov2_survival_epa_delta),
                 float(motif_st_epa_tilt + motif_ridge_rank_tax_tilt),
             ],
             pillar_weights=[0.28, 1.0, 1.0, 1.0, 1.0, 1.0, 0.40, 0.50, 1.0, 1.0],
@@ -2215,6 +2468,14 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             "split_net_pass_epa": round(split_net_pass_epa, 4),
             "split_net_rush_epa": round(split_net_rush_epa, 4),
             "holistic_epa_shift": round(holistic_epa_shift, 5),
+            "wov2_side_deltas": {
+                "michels_shrinkage": round(michels_shrinkage, 4),
+                "learned_situational_epa_delta": round(wov2_learned_sit_delta, 6),
+                "survival_epa_delta": round(wov2_survival_epa_delta, 6),
+                "ref_pre_snap_delta": round(ref_pre_delta, 5),
+                "ref_hold_delta": round(ref_hold_delta, 5),
+                "qb_regime_sd_mult": round(qb_reg_sd_mult, 4),
+            },
             "concept_probs": concept_probs.tolist(),
             "opp_shell_probs": shell_probs.tolist(),
             "trail_pass_shift": round(eff_trail_shift, 4),
@@ -2295,6 +2556,23 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         "ftn_source": feats["ftn_source"],
         "wave_ah_bk417_dynamic_kickoff_ep": wave_ah_ko,
         "motif_nov28_sweep_signals": motif_sweep_signals,
+        "wiring_order_v2_tensor_coupling": {
+            "zero_bookmaker_verified": True,
+            "michels_null_pipeline_promoted": bool(michels_promoted),
+            "michels_shrinkage": round(michels_shrinkage, 4),
+            "js1_positive_part_stein_factor": round(js1_stein_factor, 5),
+            "learned_situational_scale": round(wov2_learned_sit_scale, 5),
+            "prior_season_weight": round(prior_season_w, 4),
+            "prior_n0_games": round(prior_n0_games, 3),
+            "support_floor_pass": bool(support_floor_pass),
+            "empirical_still_out_after_1wk_prob": round(survival_still_out_1wk, 5),
+            "yardstick_arms_passed_gse": int(yardstick_gse_arms),
+            "referee_assignment_status": (
+                "ASSIGNED_CREW_APPLIED" if ref_row_matched is not None else "HONEST_EMPTY_UNPOSTED_PREGAME"
+            ),
+            "away_qb_talent_sd": away_prof["qb_mixture"]["mixture_talent_sd"],
+            "home_qb_talent_sd": home_prof["qb_mixture"]["mixture_talent_sd"],
+        },
         "coach_safe_upstream_bridge_applied": bool(
             coach_safe_upstream_bridge or coach_mind_upstream_priors or corpus_non_epa_scalars or jev_state_tensor
         ),
@@ -2331,7 +2609,239 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
 
 # ---------------------------------------------------------------------------
 # BK-552: Vectorized Full-Clock Snap-by-Snap Coach-First Simulator (Zero Vegas)
+# + Rizzo (2019 Ch. 6 & Ex. 8.8) Antithetic Variates & Martingale Control Variates
 # ---------------------------------------------------------------------------
+
+_GAMMA_ANTITHETIC_LUT_CACHE: Dict[float, np.ndarray] = {}
+
+
+def _antithetic_gamma_unit(shape: float, u_vec: np.ndarray) -> np.ndarray:
+    """Exact mean-preserving inverse-CDF Gamma(shape, 1) lookup on antithetic uniforms."""
+    from scipy.special import gammaincinv
+
+    key = round(float(shape), 4)
+    lut = _GAMMA_ANTITHETIC_LUT_CACHE.get(key)
+    if lut is None:
+        grid_n = 32768
+        u_grid = (np.arange(grid_n, dtype=np.float64) + 0.5) / float(grid_n)
+        raw_lut = np.asarray(gammaincinv(key, u_grid), dtype=np.float64)
+        raw_lut *= key / max(1e-12, float(np.mean(raw_lut)))
+        _GAMMA_ANTITHETIC_LUT_CACHE[key] = raw_lut
+        lut = raw_lut
+    grid_n = len(lut)
+    idx = np.clip(np.floor(u_vec * float(grid_n)).astype(np.int32), 0, grid_n - 1)
+    return lut[idx]
+
+
+class _AntitheticPairedRNG:
+    """
+    Deterministic Rizzo (2019 Ch. 6) antithetic variate RNG wrapper pairing world `k`
+    (`0..m_half-1`) with its exact antithetic mirror `k + m_half` across `2 * m_half` worlds.
+    """
+
+    def __init__(self, base_rng: np.random.Generator, m_half: int) -> None:
+        self._rng = base_rng
+        self._m_half = int(m_half)
+        self._n = 2 * self._m_half
+
+    def random(self, size: Any = None) -> Any:
+        if size == self._n:
+            u_half = self._rng.random(self._m_half)
+            return np.concatenate([u_half, 1.0 - u_half])
+        return self._rng.random(size=size)
+
+    def uniform(self, low: Any = 0.0, high: Any = 1.0, size: Any = None) -> Any:
+        if size == self._n:
+            u = self.random(self._n)
+            return low + (high - low) * u
+        return self._rng.uniform(low, high, size=size)
+
+    def normal(self, loc: Any = 0.0, scale: Any = 1.0, size: Any = None) -> Any:
+        if size == self._n:
+            z_half = self._rng.normal(0.0, 1.0, size=self._m_half)
+            return loc + scale * np.concatenate([z_half, -z_half])
+        return self._rng.normal(loc, scale, size=size)
+
+    def standard_t(self, df: Any, size: Any = None) -> Any:
+        if size == self._n:
+            t_half = self._rng.standard_t(df, size=self._m_half)
+            return np.concatenate([t_half, -t_half])
+        return self._rng.standard_t(df, size=size)
+
+    def integers(self, low: Any, high: Any = None, size: Any = None, **kwargs: Any) -> Any:
+        if size == self._n and low == 0 and high == 2:
+            b_half = self._rng.integers(0, 2, size=self._m_half, **kwargs)
+            return np.concatenate([b_half, 1 - b_half])
+        return self._rng.integers(low, high=high, size=size, **kwargs)
+
+    def exponential(self, scale: Any = 1.0, size: Any = None) -> Any:
+        if size == self._n:
+            u = self.random(self._n)
+            return -np.log(np.clip(u, 1e-12, 1.0)) * scale
+        return self._rng.exponential(scale=scale, size=size)
+
+    def gamma(self, shape: Any, scale: Any = 1.0, size: Any = None) -> Any:
+        if size == self._n and np.ndim(shape) == 0:
+            u = self.random(self._n)
+            return _antithetic_gamma_unit(float(shape), u) * scale
+        return self._rng.gamma(shape, scale=scale, size=size)
+
+
+def _fit_ridge_cv_beta(c_train: np.ndarray, y_train: np.ndarray, ridge_l2: float = 1e-4) -> np.ndarray:
+    """Fit ridge-stabilized OLS slope on zero-mean control variate matrix `c_train`."""
+    if c_train.shape[0] <= c_train.shape[1] + 2:
+        return np.zeros(c_train.shape[1], dtype=np.float64)
+    c_cent = c_train - np.mean(c_train, axis=0, keepdims=True)
+    y_cent = y_train - float(np.mean(y_train))
+    col_var = np.var(c_cent, axis=0)
+    active_cols = col_var > 1e-12
+    beta = np.zeros(c_train.shape[1], dtype=np.float64)
+    if not np.any(active_cols):
+        return beta
+    c_act = c_cent[:, active_cols]
+    scale = np.sqrt(col_var[active_cols])
+    c_std = c_act / scale
+    gram = (c_std.T @ c_std) / float(c_std.shape[0]) + ridge_l2 * np.eye(c_std.shape[1], dtype=np.float64)
+    rhs = (c_std.T @ y_cent) / float(c_std.shape[0])
+    beta_std = np.linalg.solve(gram, rhs)
+    beta[active_cols] = beta_std / scale
+    return beta
+
+
+def _eval_single_target_rizzo_vr(
+    y: np.ndarray,
+    cv_mat: np.ndarray,
+    *,
+    antithetic_enabled: bool,
+) -> Dict[str, float]:
+    """
+    2-fold cross-fitted Rizzo (2019 Ch. 6) variance reduction estimator preserving exact
+    finite-sample unbiasedness E[theta_hat_CV] = theta because E[C] = 0 analytically and
+    beta_hat is fit strictly out-of-fold.
+    """
+    n = int(y.shape[0])
+    if not antithetic_enabled or n < 8 or (n % 2 != 0):
+        v_plain = float(np.var(y, ddof=1)) / max(1.0, float(n))
+        se_plain = float(np.sqrt(max(0.0, v_plain)))
+        mu = float(np.mean(y))
+        return {
+            "plain_se": se_plain,
+            "anti_se": se_plain,
+            "anti_cv_se": se_plain,
+            "anti_red_pct": 0.0,
+            "cv_red_pct": 0.0,
+            "combined_red_pct": 0.0,
+            "cv_adjusted_mean": mu,
+        }
+
+    m_half = n // 2
+    y1 = y[:m_half]
+    y2 = y[m_half:]
+    c1 = cv_mat[:m_half]
+    c2 = cv_mat[m_half:]
+
+    # Exact marginal variance across the two symmetric halves -> n-world plain i.i.d. benchmark
+    sigma2_plain = 0.5 * (float(np.var(y1, ddof=1)) + float(np.var(y2, ddof=1)))
+    var_plain = sigma2_plain / float(n)
+    se_plain = float(np.sqrt(max(0.0, var_plain)))
+
+    # Antithetic pair means (m_half independent pairs = n worlds)
+    y_pair = 0.5 * (y1 + y2)
+    c_pair = 0.5 * (c1 + c2)
+    var_anti = float(np.var(y_pair, ddof=1)) / float(m_half) if m_half > 1 else var_plain
+    se_anti = float(np.sqrt(max(0.0, var_anti)))
+    anti_red_pct = 100.0 * (1.0 - var_anti / max(1e-15, var_plain))
+
+    # 2-fold cross-fitting across independent indices 0..m_A-1 and m_A..m_half-1
+    m_a = m_half // 2
+    m_b = m_half - m_a
+
+    # Control-variate-only variance reduction on i.i.d. half 1 + half 2 separately (cross-fitted)
+    b1_a = _fit_ridge_cv_beta(c1[:m_a], y1[:m_a])
+    b1_b = _fit_ridge_cv_beta(c1[m_a:], y1[m_a:])
+    r1_a = y1[:m_a] - c1[:m_a] @ b1_b
+    r1_b = y1[m_a:] - c1[m_a:] @ b1_a
+    b2_a = _fit_ridge_cv_beta(c2[:m_a], y2[:m_a])
+    b2_b = _fit_ridge_cv_beta(c2[m_a:], y2[m_a:])
+    r2_a = y2[:m_a] - c2[:m_a] @ b2_b
+    r2_b = y2[m_a:] - c2[m_a:] @ b2_a
+    sigma2_cv_only = 0.25 * (
+        float(np.var(r1_a, ddof=1))
+        + float(np.var(r1_b, ddof=1))
+        + float(np.var(r2_a, ddof=1))
+        + float(np.var(r2_b, ddof=1))
+    )
+    var_cv_only = sigma2_cv_only / float(n)
+    cv_red_pct = 100.0 * (1.0 - var_cv_only / max(1e-15, var_plain))
+
+    # Combined Antithetic + Cross-Fitted Control Variate estimator on independent pair means
+    bp_a = _fit_ridge_cv_beta(c_pair[:m_a], y_pair[:m_a])
+    bp_b = _fit_ridge_cv_beta(c_pair[m_a:], y_pair[m_a:])
+    yp_adj_a = y_pair[:m_a] - c_pair[:m_a] @ bp_b
+    yp_adj_b = y_pair[m_a:] - c_pair[m_a:] @ bp_a
+    yp_adj = np.concatenate([yp_adj_a, yp_adj_b])
+    var_comb = (
+        float(m_a) * float(np.var(yp_adj_a, ddof=1)) + float(m_b) * float(np.var(yp_adj_b, ddof=1))
+    ) / float(m_half * m_half)
+    se_comb = float(np.sqrt(max(0.0, var_comb)))
+    comb_red_pct = 100.0 * (1.0 - var_comb / max(1e-15, var_plain))
+
+    return {
+        "plain_se": se_plain,
+        "anti_se": se_anti,
+        "anti_cv_se": se_comb,
+        "anti_red_pct": anti_red_pct,
+        "cv_red_pct": cv_red_pct,
+        "combined_red_pct": comb_red_pct,
+        "cv_adjusted_mean": float(np.mean(yp_adj)),
+    }
+
+
+def _compute_rizzo_antithetic_and_cv_diagnostics(
+    home_margin: np.ndarray,
+    total_pts: np.ndarray,
+    home_win_ind: np.ndarray,
+    cv_mat: np.ndarray,
+    *,
+    antithetic_enabled: bool,
+) -> Dict[str, Any]:
+    """Build full Rizzo (2019 Ch. 6 & Ex. 8.8) variance-reduction receipt for 10,000-world runs."""
+    n = int(home_margin.shape[0])
+    m_pairs = (n // 2) if (antithetic_enabled and n >= 2 and n % 2 == 0) else 0
+    m_diag = _eval_single_target_rizzo_vr(home_margin, cv_mat, antithetic_enabled=antithetic_enabled)
+    t_diag = _eval_single_target_rizzo_vr(total_pts, cv_mat, antithetic_enabled=antithetic_enabled)
+    w_diag = _eval_single_target_rizzo_vr(home_win_ind, cv_mat, antithetic_enabled=antithetic_enabled)
+    return {
+        "schema": "rizzo_2019_ch6_ex88_antithetic_martingale_cv_v1",
+        "n_worlds": n,
+        "n_antithetic_pairs": m_pairs,
+        "antithetic_paired_rng_active": bool(antithetic_enabled and m_pairs > 0),
+        "cross_fit_folds": 2,
+        "zero_bookmaker_control_variates_count": int(cv_mat.shape[1]),
+        "finite_sample_unbiased_guaranteed": True,
+        "plain_mc_se_margin": round(m_diag["plain_se"], 6),
+        "antithetic_mc_se_margin": round(m_diag["anti_se"], 6),
+        "antithetic_cv_mc_se_margin": round(m_diag["anti_cv_se"], 6),
+        "antithetic_variance_reduction_pct_margin": round(m_diag["anti_red_pct"], 3),
+        "control_variate_variance_reduction_pct_margin": round(m_diag["cv_red_pct"], 3),
+        "combined_variance_reduction_pct_margin": round(m_diag["combined_red_pct"], 3),
+        "plain_mc_se_total": round(t_diag["plain_se"], 6),
+        "antithetic_mc_se_total": round(t_diag["anti_se"], 6),
+        "antithetic_cv_mc_se_total": round(t_diag["anti_cv_se"], 6),
+        "antithetic_variance_reduction_pct_total": round(t_diag["anti_red_pct"], 3),
+        "control_variate_variance_reduction_pct_total": round(t_diag["cv_red_pct"], 3),
+        "combined_variance_reduction_pct_total": round(t_diag["combined_red_pct"], 3),
+        "plain_mc_se_win_prob": round(w_diag["plain_se"], 6),
+        "antithetic_mc_se_win_prob": round(w_diag["anti_se"], 6),
+        "antithetic_cv_mc_se_win_prob": round(w_diag["anti_cv_se"], 6),
+        "antithetic_variance_reduction_pct_win_prob": round(w_diag["anti_red_pct"], 3),
+        "control_variate_variance_reduction_pct_win_prob": round(w_diag["cv_red_pct"], 3),
+        "combined_variance_reduction_pct_win_prob": round(w_diag["combined_red_pct"], 3),
+        "margin_mean_cv_adjusted": round(m_diag["cv_adjusted_mean"], 4),
+        "total_mean_cv_adjusted": round(t_diag["cv_adjusted_mean"], 4),
+        "home_win_prob_cv_adjusted": round(float(np.clip(w_diag["cv_adjusted_mean"], 0.001, 0.999)), 5),
+        "forbid_delete1_jackknife_on_quantiles": True,
+    }
 
 
 def simulate_pure_coach_first_matchup(
@@ -2346,7 +2856,8 @@ def simulate_pure_coach_first_matchup(
     BK-552: Simulates `n_sims` full-clock NFL games with NFL Rule 4-3-2 OOB clock restarts,
     4-channel penalties, coffin-corner punts, GERV + WP-humility + playoff-leverage + tau_hat
     4th-down policy, modern 55+ yd FGs, 2-band concept-conditioned passing, exact TD conservation,
-    and coherent 2026 Dual-Possession Overtime. Zero Vegas anchoring.
+    Rizzo (2019 Ch. 6) antithetic variates + zero-mean martingale control variates, and coherent
+    2026 Dual-Possession Overtime. Zero Vegas anchoring.
     """
     assert_zero_bookmaker_contamination_pre_stage5(tensor)
     if jev_state_tensor is not None:
@@ -2354,8 +2865,10 @@ def simulate_pure_coach_first_matchup(
     if coach_mind_upstream_priors is not None:
         assert_zero_bookmaker_contamination_pre_stage5(coach_mind_upstream_priors)
 
-    rng = np.random.default_rng(int(seed))
+    base_rng = np.random.default_rng(int(seed))
     n = int(n_sims)
+    antithetic_enabled = (n >= 2) and (n % 2 == 0)
+    rng: Any = _AntitheticPairedRNG(base_rng, n // 2) if antithetic_enabled else base_rng
     aw_p = tensor["away"]
     hm_p = tensor["home"]
     is_indoor = bool(tensor["is_indoor"])
@@ -2463,8 +2976,10 @@ def simulate_pure_coach_first_matchup(
     hm_qb_sd = float(hm_p["qb_mixture"].get("mixture_talent_sd", hm_p["qb_posterior"].get("posterior_mean_sd", 0.065)))
     aw_df = max(5.0, float(aw_p["qb_posterior"].get("df_nu", 85.0)))
     hm_df = max(5.0, float(hm_p["qb_posterior"].get("df_nu", 85.0)))
-    aw_world_qb_epa = rng.standard_t(aw_df, size=n) * aw_qb_sd + float(aw_p["holistic_epa_shift"]) + rt_epa_add[0]
-    hm_world_qb_epa = rng.standard_t(hm_df, size=n) * hm_qb_sd + float(hm_p["holistic_epa_shift"]) + rt_epa_add[1]
+    raw_t_aw = rng.standard_t(aw_df, size=n)
+    raw_t_hm = rng.standard_t(hm_df, size=n)
+    aw_world_qb_epa = raw_t_aw * aw_qb_sd + float(aw_p["holistic_epa_shift"]) + rt_epa_add[0]
+    hm_world_qb_epa = raw_t_hm * hm_qb_sd + float(hm_p["holistic_epa_shift"]) + rt_epa_add[1]
     env_tempo_shock = rng.normal(0.0, 1.15, size=n)
 
     # FG make LUT via `BK-544` + `6rung` stadium FG delta + outdoor cold/wind air-density physics
@@ -2597,6 +3112,17 @@ def simulate_pure_coach_first_matchup(
     lead_scrim_plays = np.zeros((2, n), dtype=np.float64)
     lead_dropbacks = np.zeros((2, n), dtype=np.float64)
 
+    # Zero-mean discrete-time martingale accumulators (E[M_T] == 0.0 analytically, zero bookmaker)
+    cv_comp = np.zeros((2, n), dtype=np.float64)
+    cv_pass_gamma = np.zeros((2, n), dtype=np.float64)
+    cv_run_gamma = np.zeros((2, n), dtype=np.float64)
+    cv_sack = np.zeros((2, n), dtype=np.float64)
+    cv_int = np.zeros((2, n), dtype=np.float64)
+    cv_fumb = np.zeros((2, n), dtype=np.float64)
+    cv_dpi = np.zeros((2, n), dtype=np.float64)
+    cv_fg = np.zeros((2, n), dtype=np.float64)
+    cv_bonus_pts = np.zeros((2, n), dtype=np.float64)
+
     opening_recv = rng.integers(0, 2, size=n)
 
     def _run_half(half_idx: int, init_pos: np.ndarray) -> None:
@@ -2709,6 +3235,9 @@ def simulate_pure_coach_first_matchup(
                     made = fg_4th & (rng.random(size=n) < p_mk)
                     missed = fg_4th & (~made)
                     for side in (0, 1):
+                        fg_s_mask = fg_4th & (pos == side)
+                        if np.any(fg_s_mask):
+                            cv_fg[side] += np.where(fg_s_mask, made.astype(np.float64) - p_mk, 0.0)
                         for qg in range(4):
                             m_sq = made & (pos == side) & (q_global == qg)
                             if np.any(m_sq):
@@ -2850,20 +3379,31 @@ def simulate_pure_coach_first_matchup(
                 in_rz = yl <= 20.0
                 rz_rush_mod = np.where(in_rz, np.clip(rz_delta_vec * 3.0, -0.55, 0.55), 0.0)
                 ry_mu = np.where(pos == 0, base_rypc[0], base_rypc[1]) * INTERACTION_YARDS_MULT[concept, shell] + dsoh_add + 1.6 * q4_glyco_drag + rz_rush_mod
-                raw_r = rng.gamma(shape=2.30, scale=np.maximum(0.75, (ry_mu + 1.15) / 2.30), size=n) - 1.15
+                r_scale = np.maximum(0.75, (ry_mu + 1.15) / 2.30)
+                raw_g_r = rng.gamma(shape=2.30, scale=r_scale, size=n)
+                raw_r = raw_g_r - 1.15
                 raw_r = np.where(yl <= 8.0, raw_r + np.clip(rz_delta_vec * 2.4, -0.60, 0.60), raw_r)
-                expl_r = rng.random(size=n) < np.where(concept == 1, 0.048, 0.028)
-                raw_r = np.where(expl_r, raw_r + rng.exponential(10.5, size=n), raw_r)
+                p_expl_r = np.where(concept == 1, 0.048, 0.028)
+                expl_r = rng.random(size=n) < p_expl_r
+                e_expl_r = rng.exponential(10.5, size=n)
+                raw_r = np.where(expl_r, raw_r + e_expl_r, raw_r)
                 rg = np.clip(np.rint(raw_r), -4.0, yl)
                 gains = np.where(run_exec, rg, gains)
-                fumb_r = run_exec & (rng.random(size=n) < (0.0065 if temp_f >= 32.0 else 0.0095)) & (rg < yl)
+                p_fumb_r = 0.0065 if temp_f >= 32.0 else 0.0095
+                fumb_elig = run_exec & (rg < yl)
+                fumb_r = fumb_elig & (rng.random(size=n) < p_fumb_r)
                 turnover_mask |= fumb_r
                 oob_play_mask |= run_exec & (concept == 1) & (rng.random(size=n) < np.where(two_min_hurry, 0.42, 0.18))
                 # QB Sneak attribution on short-yardage / goal-line inside runs
                 is_sneak = run_exec & (concept == 0) & (ydstogo <= 1.5) & (rng.random(size=n) < np.clip(np.where(pos == 0, sneak_r[0], sneak_r[1]) * 14.0, 0.12, 0.48))
+                run_innov = (raw_g_r - 2.30 * r_scale) + (np.where(expl_r, e_expl_r, 0.0) - p_expl_r * 10.5)
                 for side in (0, 1):
                     sm = run_exec & (pos == side)
                     if np.any(sm):
+                        cv_run_gamma[side] += np.where(sm, run_innov, 0.0)
+                        fe_s = fumb_elig & (pos == side)
+                        if np.any(fe_s):
+                            cv_fumb[side] += np.where(fe_s, fumb_r.astype(np.float64) - p_fumb_r, 0.0)
                         rush_att[side] += sm.astype(np.float64)
                         ry_add = np.where(sm, rg, 0.0)
                         rush_yds[side] += ry_add
@@ -2904,23 +3444,34 @@ def simulate_pure_coach_first_matchup(
                 sk_p = np.where(shell >= 3, sk_p - 0.025 * (ent_b - 0.65), sk_p)
                 sk_p = np.clip(sk_p, 0.015, 0.24)
                 is_sack = pass_exec & (rng.random(size=n) < sk_p)
+                for side in (0, 1):
+                    pe_s = pass_exec & (pos == side)
+                    if np.any(pe_s):
+                        cv_sack[side] += np.where(pe_s, is_sack.astype(np.float64) - sk_p, 0.0)
 
                 scr_p = np.where(pos == 0, scr_rate[0], scr_rate[1]) * np.where(shell == 2, 1.32, 1.0)
                 is_scr = pass_exec & (~is_sack) & (rng.random(size=n) < scr_p)
                 is_att = pass_exec & (~is_sack) & (~is_scr)
 
-                dpi_p = np.where(pos == 0, base_dpi[0], base_dpi[1]) * INTERACTION_DPI_MULT[concept, shell]
-                is_dpi = is_att & (yl > 2.0) & (rng.random(size=n) < dpi_p)
+                dpi_p = np.clip(np.where(pos == 0, base_dpi[0], base_dpi[1]) * INTERACTION_DPI_MULT[concept, shell], 0.0, 1.0)
+                dpi_elig = is_att & (yl > 2.0)
+                is_dpi = dpi_elig & (rng.random(size=n) < dpi_p)
+                for side in (0, 1):
+                    de_s = dpi_elig & (pos == side)
+                    if np.any(de_s):
+                        cv_dpi[side] += np.where(de_s, is_dpi.astype(np.float64) - dpi_p, 0.0)
                 is_clean_att = is_att & (~is_dpi)
 
                 if np.any(is_sack):
                     sk_loss = -np.clip(np.rint(rng.gamma(2.8, 2.35, size=n)), 1.0, 14.0)
                     gains = np.where(is_sack, np.maximum(-(100.0 - yl), sk_loss), gains)
-                    turnover_mask |= is_sack & (rng.random(size=n) < 0.042)
+                    sk_fumb = is_sack & (rng.random(size=n) < 0.042)
+                    turnover_mask |= sk_fumb
                     for side in (0, 1):
                         sm = is_sack & (pos == side)
                         if np.any(sm):
                             sacks_taken[side] += sm.astype(np.float64)
+                            cv_fumb[side] += np.where(sm, sk_fumb.astype(np.float64) - 0.042, 0.0)
 
                 if np.any(is_scr):
                     s_mu = np.where(pos == 0, scr_ypc[0], scr_ypc[1])
@@ -2976,18 +3527,24 @@ def simulate_pure_coach_first_matchup(
                     u_p = rng.random(size=n)
                     is_comp = is_clean_att & (u_p < cp_p)
                     int_p = np.where(pos == 0, base_int[0], base_int[1]) * np.where(concept == 5, 1.85, np.where(concept <= 3, 0.55, 1.12)) * np.where(hero_tilt, 1.30, 1.0)
-                    is_int = is_clean_att & (~is_comp) & (rng.random(size=n) < np.clip(int_p / np.maximum(0.16, 1.0 - cp_p), 0.01, 0.22))
-                    is_inc = is_clean_att & (~is_comp) & (~is_int)
+                    p_int_cond = np.clip(int_p / np.maximum(0.16, 1.0 - cp_p), 0.01, 0.22)
+                    inc_elig = is_clean_att & (~is_comp)
+                    is_int = inc_elig & (rng.random(size=n) < p_int_cond)
+                    is_inc = inc_elig & (~is_int)
                     hard_clock_stop |= is_inc | is_int
 
                     if np.any(is_comp):
                         rz_ym_mod = np.where(yl <= 20.0, np.clip(rz_delta_vec * 6.5, -1.6, 1.6), 0.0)
                         ym = (np.where(pos == 0, base_ypc[0], base_ypc[1]) + 2.8 * world_qb_mod) * INTERACTION_YARDS_MULT[concept, shell] + rz_ym_mod
-                        pg = np.clip(np.rint(rng.gamma(2.25, np.maximum(1.2, (ym + 1.0) / 2.25), size=n) - 1.0), -2.0, yl)
+                        p_scale = np.maximum(1.2, (ym + 1.0) / 2.25)
+                        raw_g_p = rng.gamma(2.25, p_scale, size=n)
+                        pg = np.clip(np.rint(raw_g_p - 1.0), -2.0, yl)
                         gains = np.where(is_comp, pg, gains)
                         oob_play_mask |= is_comp & (rng.random(size=n) < np.where(two_min_hurry, 0.44, 0.20))
+                        pass_g_innov = raw_g_p - 2.25 * p_scale
                     else:
                         pg = np.zeros(n, dtype=np.float64)
+                        pass_g_innov = np.zeros(n, dtype=np.float64)
 
                     turnover_mask |= is_int
                     is_band_a = concept <= 3  # QUICK_RPO_SLANT (2) or SCREEN_DRAW (3)
@@ -2995,10 +3552,15 @@ def simulate_pure_coach_first_matchup(
                     for side in (0, 1):
                         sm_att = is_clean_att & (pos == side)
                         sm_cmp = is_comp & (pos == side)
+                        sm_inc_e = inc_elig & (pos == side)
                         sm_int = is_int & (pos == side)
                         if np.any(sm_att):
                             pass_att[side] += sm_att.astype(np.float64)
+                            cv_comp[side] += np.where(sm_att, is_comp.astype(np.float64) - cp_p, 0.0)
+                        if np.any(sm_inc_e):
+                            cv_int[side] += np.where(sm_inc_e, is_int.astype(np.float64) - p_int_cond, 0.0)
                         if np.any(sm_cmp):
+                            cv_pass_gamma[side] += np.where(sm_cmp, pass_g_innov, 0.0)
                             pass_comp[side] += sm_cmp.astype(np.float64)
                             py_add = np.where(sm_cmp, pg, 0.0)
                             pass_yds[side] += py_add
@@ -3031,7 +3593,10 @@ def simulate_pure_coach_first_matchup(
                     go_2pt = (half_idx == 1) & (q_local == 1) & np.isin(np.rint(score_diff).astype(np.int32), [-14, -11, -9, -8, -5, -2])
                     two_good = go_2pt & (rng.random(size=n) < 0.485)
                     pat_good = (~go_2pt) & (rng.random(size=n) < 0.945)
-                    pts_add = 6.0 + np.where(two_good, 2.0, np.where(pat_good, 1.0, 0.0))
+                    conv_pts = np.where(two_good, 2.0, np.where(pat_good, 1.0, 0.0))
+                    exp_conv_pts = np.where(go_2pt, 2.0 * 0.485, 0.945)
+                    cv_bonus_pts[side] += np.where(sm_td, conv_pts - exp_conv_pts, 0.0)
+                    pts_add = 6.0 + conv_pts
                     for qg in range(4):
                         m_sq = sm_td & (q_global == qg)
                         if np.any(m_sq):
@@ -3056,8 +3621,9 @@ def simulate_pure_coach_first_matchup(
 
             if np.any(turnover_mask):
                 def_td = turnover_mask & (rng.random(size=n) < 0.072)
-                if np.any(def_td):
-                    for def_side in (0, 1):
+                for def_side in (0, 1):
+                    to_opp = turnover_mask & (pos == (1 - def_side))
+                    if np.any(to_opp):
                         dm = def_td & (pos == (1 - def_side))
                         if np.any(dm):
                             def_pat = rng.random(size=n) < 0.945
@@ -3067,6 +3633,10 @@ def simulate_pure_coach_first_matchup(
                                 mq = dm & (q_global == qg)
                                 if np.any(mq):
                                     q_scores[def_side, qg] += np.where(mq, def_pts, 0.0)
+                            real_def_pts = np.where(dm, def_pts, 0.0)
+                        else:
+                            real_def_pts = np.zeros(n, dtype=np.float64)
+                        cv_bonus_pts[def_side] += np.where(to_opp, real_def_pts - 0.072 * 6.945, 0.0)
                 pos = np.where(turnover_mask, 1 - pos, pos)
                 ret_yl = np.where(def_td, np.where(pos == 0, ko_yl[0], ko_yl[1]), np.clip(100.0 - np.maximum(8.0, yl - gains) + rng.normal(6.0, 7.0, size=n), 20.0, 88.0))
                 yl = np.where(turnover_mask, ret_yl, yl)
@@ -3136,13 +3706,18 @@ def simulate_pure_coach_first_matchup(
             active_ot = np.ones(m_ot, dtype=bool) if p_turn < 2 else still_tied
             if not np.any(active_ot):
                 break
-            p_td_ot = np.where(side_vec == 0, 0.22 + 0.04 * aw_world_qb_epa[ot_idx], 0.22 + 0.04 * hm_world_qb_epa[ot_idx])
+            p_td_ot = np.clip(
+                np.where(side_vec == 0, 0.22 + 0.04 * aw_world_qb_epa[ot_idx], 0.22 + 0.04 * hm_world_qb_epa[ot_idx]),
+                0.02,
+                0.55,
+            )
             p_fg_ot = np.full(m_ot, 0.34)
             u_ot = rng.random(size=m_ot)
             sc_td = active_ot & (u_ot < p_td_ot)
             sc_fg = active_ot & (~sc_td) & (u_ot < (p_td_ot + p_fg_ot))
             pat_ot = sc_td & (rng.random(size=m_ot) < 0.945)
             pts_ot = np.where(sc_td, 6.0 + np.where(pat_ot, 1.0, 0.0), np.where(sc_fg, 3.0, 0.0))
+            exp_ot_pts = p_td_ot * 6.945 + p_fg_ot * 3.0
             is_pass_td_ot = sc_td & (rng.random(size=m_ot) < 0.62)
 
             for s_id in (0, 1):
@@ -3152,6 +3727,7 @@ def simulate_pure_coach_first_matchup(
                 g_idx = ot_idx[ms]
                 k_m = len(g_idx)
                 ot_scores[s_id, g_idx] += pts_ot[ms]
+                cv_bonus_pts[s_id, g_idx] += pts_ot[ms] - exp_ot_pts[ms]
                 fg_made[s_id, g_idx] += sc_fg[ms].astype(np.float64)
                 pat_made[s_id, g_idx] += pat_ot[ms].astype(np.float64)
                 pass_tds[s_id, g_idx] += is_pass_td_ot[ms].astype(np.float64)
@@ -3255,6 +3831,7 @@ def simulate_pure_coach_first_matchup(
         "total_plays": total_plays,
     }
 
+    home_win_vec = (home_score > away_score).astype(np.float64) + 0.5 * (home_score == away_score).astype(np.float64)
     away_win_p = float(np.mean(away_score > home_score) + 0.5 * np.mean(away_score == home_score))
     home_win_p = 1.0 - away_win_p
     aw_tot_plays_vec = np.maximum(1.0, pass_att[0] + rush_att[0] + sacks_taken[0])
@@ -3262,22 +3839,124 @@ def simulate_pure_coach_first_matchup(
     aw_dropbacks_vec = pass_att[0] + sacks_taken[0] + qb_scrambles[0]
     hm_dropbacks_vec = pass_att[1] + sacks_taken[1] + qb_scrambles[1]
 
+    cv_mat = np.column_stack([
+        raw_t_aw,
+        raw_t_hm,
+        env_tempo_shock,
+        opening_recv.astype(np.float64) - 0.5,
+        cv_comp[0],
+        cv_comp[1],
+        cv_pass_gamma[0],
+        cv_pass_gamma[1],
+        cv_run_gamma[0],
+        cv_run_gamma[1],
+        cv_sack[0],
+        cv_sack[1],
+        cv_int[0],
+        cv_int[1],
+        cv_fumb[0],
+        cv_fumb[1],
+        cv_dpi[0],
+        cv_dpi[1],
+        cv_fg[0],
+        cv_fg[1],
+        cv_bonus_pts[0],
+        cv_bonus_pts[1],
+    ])
+    rizzo_vr = _compute_rizzo_antithetic_and_cv_diagnostics(
+        home_margin=home_margin,
+        total_pts=total_pts,
+        home_win_ind=home_win_vec,
+        cv_mat=cv_mat,
+        antithetic_enabled=antithetic_enabled,
+    )
+    raw_margin_mean = float(np.mean(home_margin))
+    raw_total_mean = float(np.mean(total_pts))
+    rizzo_vr["raw_unadjusted_margin_mean"] = round(raw_margin_mean, 4)
+    rizzo_vr["raw_unadjusted_total_mean"] = round(raw_total_mean, 4)
+    rizzo_vr["raw_unadjusted_home_win_prob"] = round(home_win_p, 5)
+
+    cv_margin_mean = float(rizzo_vr["margin_mean_cv_adjusted"])
+    cv_total_mean = float(rizzo_vr["total_mean_cv_adjusted"])
+    cv_home_win_p = round(float(rizzo_vr["home_win_prob_cv_adjusted"]), 4)
+    cv_away_win_p = round(1.0 - cv_home_win_p, 4)
+    cv_home_score_mean = 0.5 * (cv_total_mean + cv_margin_mean)
+    cv_away_score_mean = 0.5 * (cv_total_mean - cv_margin_mean)
+
+    # Zero-bookmaker Baker-McHale (2013 Model 1) exact-score uniformization cross-check + Goldner Markov EP
+    from intelligence.kernels.baker_mchale_exact_score_and_qb_perturbation import (
+        compute_kl_sim_vs_analytic_nats,
+        solve_baker_mchale_uniformization,
+    )
+
+    wov2_cal_sim = _load_wov2_calibration_bundle(REPO_ROOT)
+    qbp_sim = wov2_cal_sim["qbp"]
+    bm_eng = qbp_sim.get("baker_mchale_exact_score_engine") or {}
+    bm_fit = bm_eng.get("fitted_model1_market_free_params") or bm_eng.get("nflverse_2026_model1_fit") or {}
+    bm_p_rel = bm_fit.get("p_rel", [-0.4066, -3.0126, -3.4959, -4.3911])
+    if not isinstance(bm_p_rel, (list, tuple)) or len(bm_p_rel) != 4:
+        bm_p_rel = [-0.4066, -3.0126, -3.4959, -4.3911]
+    bm_max_pts = 48
+    bm_h_lin = round(float(np.clip((float(hm_p["holistic_epa_shift"]) + rt_epa_add[1]) * 1.35, -0.35, 0.35)), 3)
+    bm_a_lin = round(float(np.clip((float(aw_p["holistic_epa_shift"]) + rt_epa_add[0]) * 1.35, -0.35, 0.35)), 3)
+    bm_ck = ("bm_sol", bm_h_lin, bm_a_lin, bm_max_pts)
+    bm_sol = _WOV2_CAL_CACHE.get(bm_ck)
+    if bm_sol is None:
+        bm_sol = solve_baker_mchale_uniformization(
+            home_linpred=bm_h_lin,
+            away_linpred=bm_a_lin,
+            c_1=float(bm_fit.get("c_1", 0.98)),
+            p_rel=bm_p_rel,
+            c_h=float(bm_fit.get("c_h", 0.075)),
+            gamma_1=float(bm_fit.get("gamma_1", -0.0163)),
+            gamma_2=float(bm_fit.get("gamma_2", -0.0027)),
+            max_points=bm_max_pts,
+        )
+        _WOV2_CAL_CACHE[bm_ck] = bm_sol
+    bm_ana_grid = np.asarray(bm_sol["score_grid"], dtype=np.float64)
+    bm_h_idx = np.clip(np.rint(home_score).astype(np.int64), 0, bm_max_pts)
+    bm_a_idx = np.clip(np.rint(away_score).astype(np.int64), 0, bm_max_pts)
+    bm_sim_grid = np.zeros((bm_max_pts + 1, bm_max_pts + 1), dtype=np.float64)
+    np.add.at(bm_sim_grid, (bm_h_idx, bm_a_idx), 1.0 / max(1.0, float(n)))
+    bm_edges = [0, 14, 21, 28, bm_max_pts + 1]
+    bm_sim_b = np.zeros((4, 4), dtype=np.float64)
+    bm_ana_b = np.zeros((4, 4), dtype=np.float64)
+    for bi in range(4):
+        for bj in range(4):
+            bm_sim_b[bi, bj] = float(np.sum(bm_sim_grid[bm_edges[bi] : bm_edges[bi + 1], bm_edges[bj] : bm_edges[bj + 1]]))
+            bm_ana_b[bi, bj] = float(np.sum(bm_ana_grid[bm_edges[bi] : bm_edges[bi + 1], bm_edges[bj] : bm_edges[bj + 1]]))
+    bm_kl = compute_kl_sim_vs_analytic_nats(bm_sim_b, bm_ana_b, disagreement_threshold_nats=0.15)
+    goldner_blk = qbp_sim.get("goldner_absorbing_markov_ep") or {}
+    bm_crosscheck = {
+        "schema": "baker_mchale_2013_model1_market_free_sim_crosscheck_v1",
+        "zero_bookmaker_verified": True,
+        "kl_sim_vs_analytic_nats": round(float(bm_kl.get("kl_sim_vs_analytic_nats", 0.0)), 6),
+        "disagreement_flag": bool(bm_kl.get("disagreement_flag", False)),
+        "analytic_home_win_prob_incl_ot": round(float(bm_sol["home_win_prob_incl_ot"]), 4),
+        "analytic_expected_margin_home": round(float(bm_sol["expected_margin_home"]), 2),
+        "analytic_expected_total_points": round(float(bm_sol["expected_total_points"]), 2),
+        "ep_reference_divergence": qbp_sim.get("ep_reference_divergence", goldner_blk.get("ep_reference_divergence")),
+        "first_play_transition_row": qbp_sim.get("first_play_transition_row", goldner_blk.get("first_play_transition_row")),
+    }
+
     return {
         "schema": "sovereign_v61_pure_coach_first_sim_result_v2",
         "zero_bookmaker_verified": True,
         "n_sims": n,
         "fg_lut_35_58": fg_lut[35:59].round(4).tolist(),
+        "rizzo_variance_reduction": rizzo_vr,
+        "baker_mchale_analytic_crosscheck": bm_crosscheck,
         "summary": {
             "away_team": aw_p["team"],
             "home_team": hm_p["team"],
-            "away_score_mean": round(float(np.mean(away_score)), 2),
-            "home_score_mean": round(float(np.mean(home_score)), 2),
-            "gse_fair_home_spread": round(-float(np.mean(home_margin)), 2),
-            "gse_fair_total": round(float(np.mean(total_pts)), 2),
+            "away_score_mean": round(cv_away_score_mean, 2),
+            "home_score_mean": round(cv_home_score_mean, 2),
+            "gse_fair_home_spread": round(-cv_margin_mean, 2),
+            "gse_fair_total": round(cv_total_mean, 2),
             "margin_sd": round(float(np.std(home_margin)), 2),
             "total_sd": round(float(np.std(total_pts)), 2),
-            "away_win_prob": round(away_win_p, 4),
-            "home_win_prob": round(home_win_p, 4),
+            "away_win_prob": cv_away_win_p,
+            "home_win_prob": cv_home_win_p,
             "overtime_rate": round(float(np.mean(tied_reg)), 4),
             "away_pass_yds_mean": round(float(np.mean(pass_yds[0])), 1),
             "home_pass_yds_mean": round(float(np.mean(pass_yds[1])), 1),
@@ -3304,6 +3983,8 @@ def simulate_pure_coach_first_matchup(
             "away_total_tds_mean": round(float(np.mean(pass_tds[0] + rush_tds[0])), 3),
             "home_total_tds_mean": round(float(np.mean(pass_tds[1] + rush_tds[1])), 3),
             "fg_lut_35_58_mean": round(float(np.mean(fg_lut[35:59])), 4),
+            "rizzo_variance_reduction_diagnostics": rizzo_vr,
+            "baker_mchale_analytic_crosscheck": bm_crosscheck,
         },
         "vectors": vectors,
     }
@@ -3324,6 +4005,7 @@ def allocate_pure_coach_first_players(
     gse_213_athlete_priors: Mapping[str, Any] | None = None,
     corpus_non_epa_scalars: Mapping[str, Any] | None = None,
     coach_mind_upstream_priors: Mapping[str, Any] | None = None,
+    treecomp_override: Mapping[str, Any] | None = None,
     seed: int = 20261125,
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
@@ -3342,6 +4024,8 @@ def allocate_pure_coach_first_players(
         assert_zero_bookmaker_contamination_pre_stage5(corpus_non_epa_scalars)
     if coach_mind_upstream_priors is not None:
         assert_zero_bookmaker_contamination_pre_stage5(coach_mind_upstream_priors)
+    if treecomp_override is not None:
+        assert_zero_bookmaker_contamination_pre_stage5(treecomp_override)
 
     rng = np.random.default_rng(int(seed) + 77)
     vecs = sim_result["vectors"]
@@ -3350,6 +4034,36 @@ def allocate_pure_coach_first_players(
     feats = load_causal_2026_coach_and_roster_features(int(tensor["causal_max_week_used"]), repo_root=repo_root)
     nov28_bundle = _load_nov28_morning_analytics_and_coaching_tables(season=2026, repo_root=repo_root)
     trades_map, ir_ramp_map, role_snap_override = _load_stage0_trades_and_ir_ramp(week, repo_root=repo_root)
+    wov2_cal_alloc = _load_wov2_calibration_bundle(repo_root=repo_root)
+    tc_c_hat = float(
+        (treecomp_override.get("c_hat") if isinstance(treecomp_override, Mapping) and treecomp_override.get("c_hat") is not None else None)
+        or wov2_cal_alloc["tc_c_hat"]
+    )
+    dfs_ov_weights = wov2_cal_alloc["lw"].get("dfs_metric_overlays_learned_weights") or {}
+    dfs_ov_vals = [
+        abs(float(v.get("learned_log_odds_weight", v.get("weight", 0.08))))
+        if isinstance(v, Mapping)
+        else (abs(float(v)) if isinstance(v, (int, float)) else 0.08)
+        for v in dfs_ov_weights.values()
+    ]
+    dfs_overlay_blend_cap = float(np.clip(0.14 + 0.80 * (float(np.mean(dfs_ov_vals)) if dfs_ov_vals else 0.08), 0.10, 0.28))
+    tc_player_lookup: Dict[str, Dict[str, Dict[str, Any]]] = {
+        k: {mk: dict(mv) for mk, mv in v.items()}
+        for k, v in wov2_cal_alloc["tc_by_player"].items()
+    }
+    if isinstance(treecomp_override, Mapping):
+        ov_players = treecomp_override.get("players") if isinstance(treecomp_override.get("players"), Mapping) else treecomp_override
+        for pk, pv in ov_players.items():
+            if pk == "c_hat" or not isinstance(pv, Mapping):
+                continue
+            pk_low = str(pk).strip().lower()
+            for mk, mv in pv.items():
+                if isinstance(mv, Mapping):
+                    tc_player_lookup.setdefault(pk_low, {})[str(mk)] = {
+                        "ess": float(mv.get("ess", 25.0) or 25.0),
+                        "fragile_low_ess": bool(mv.get("fragile_low_ess", False)),
+                        "comp_realized_mean": float(mv.get("comp_realized_mean", mv.get("comp_mean", 0.0)) or 0.0),
+                    }
 
     tensor_up_priors = tensor.get("player_upstream_priors") if isinstance(tensor.get("player_upstream_priors"), Mapping) else {}
     eff_g213_raw: Dict[str, Any] = {}
@@ -3489,6 +4203,52 @@ def allocate_pure_coach_first_players(
                     hapm_car_val *= ry_ratio
                     car_l4 *= ry_ratio
 
+            # Millington & Powers `treecomp` terminal-node historical similarity (`c_hat = 20.7` EB shrinkage)
+            tc_entry_map = dict(tc_player_lookup.get(nm.strip().lower()) or {})
+            if isinstance(g213_p, Mapping) and isinstance(g213_p.get("treecomp_similarity"), Mapping):
+                for tmk, tmv in g213_p["treecomp_similarity"].items():
+                    if isinstance(tmv, Mapping):
+                        tc_entry_map[str(tmk)] = dict(tmv)
+            tc_fragile = False
+            tc_ess_min: Optional[float] = None
+            tc_applied_meta: Dict[str, Any] = {}
+            tc_rec_row = tc_entry_map.get("receiving_yards") or tc_entry_map.get("rec_yds")
+            if isinstance(tc_rec_row, Mapping) and float(tc_rec_row.get("comp_realized_mean", 0.0) or 0.0) > 0.0:
+                ess_rc = max(1.0, float(tc_rec_row.get("ess", 20.0) or 20.0))
+                comp_rc = float(tc_rec_row["comp_realized_mean"])
+                w_tc_rc = dfs_overlay_blend_cap * (ess_rc / (ess_rc + tc_c_hat))
+                old_rc2 = max(4.0, hapm_rcy_val)
+                hapm_rcy_val = (1.0 - w_tc_rc) * hapm_rcy_val + w_tc_rc * comp_rc
+                rec_y_l4 = (1.0 - 0.85 * w_tc_rc) * rec_y_l4 + 0.85 * w_tc_rc * comp_rc
+                rc_mult_tc = float(np.clip(hapm_rcy_val / old_rc2, 0.84, 1.18))
+                hapm_rec_val *= rc_mult_tc
+                rec_l4 *= rc_mult_tc
+                tc_fragile = tc_fragile or bool(tc_rec_row.get("fragile_low_ess", ess_rc < 15.0))
+                tc_ess_min = ess_rc if tc_ess_min is None else min(tc_ess_min, ess_rc)
+                tc_applied_meta["receiving_yards"] = {
+                    "ess": round(ess_rc, 3),
+                    "eb_weight": round(w_tc_rc, 4),
+                    "comp_realized_mean": round(comp_rc, 2),
+                }
+            tc_rush_row = tc_entry_map.get("rushing_yards") or tc_entry_map.get("rush_yds")
+            if isinstance(tc_rush_row, Mapping) and float(tc_rush_row.get("comp_realized_mean", 0.0) or 0.0) > 0.0:
+                ess_ry = max(1.0, float(tc_rush_row.get("ess", 20.0) or 20.0))
+                comp_ry = float(tc_rush_row["comp_realized_mean"])
+                w_tc_ry = dfs_overlay_blend_cap * (ess_ry / (ess_ry + tc_c_hat))
+                old_ry2 = max(4.0, hapm_ry_val)
+                hapm_ry_val = (1.0 - w_tc_ry) * hapm_ry_val + w_tc_ry * comp_ry
+                ry_l4 = (1.0 - 0.85 * w_tc_ry) * ry_l4 + 0.85 * w_tc_ry * comp_ry
+                ry_mult_tc = float(np.clip(hapm_ry_val / old_ry2, 0.84, 1.18))
+                hapm_car_val *= ry_mult_tc
+                car_l4 *= ry_mult_tc
+                tc_fragile = tc_fragile or bool(tc_rush_row.get("fragile_low_ess", ess_ry < 15.0))
+                tc_ess_min = ess_ry if tc_ess_min is None else min(tc_ess_min, ess_ry)
+                tc_applied_meta["rushing_yards"] = {
+                    "ess": round(ess_ry, 3),
+                    "eb_weight": round(w_tc_ry, 4),
+                    "comp_realized_mean": round(comp_ry, 2),
+                }
+
             mult_p = eff_mult_by_low.get(nm.strip().lower())
             if isinstance(mult_p, Mapping):
                 corp_tgt_m = float(np.clip(float(mult_p.get("target_mult", mult_p.get("rec_mult", 1.0))), 0.80, 1.25))
@@ -3529,6 +4289,9 @@ def allocate_pure_coach_first_players(
                 "l4_rec": rec_l4 * corp_tgt_m * nov28_tgt_mult,
                 "l4_carries": car_l4 * corp_car_m,
                 "l4_rush_yds": ry_l4 * corp_car_m,
+                "tc_fragile_low_ess": bool(tc_fragile),
+                "tc_ess_min": tc_ess_min,
+                "tc_applied_meta": tc_applied_meta,
             }
 
         all_def_pos = ("LB", "ILB", "OLB", "MLB", "S", "FS", "SS", "SAF", "CB", "DB", "DE", "DT", "NT", "DL", "EDGE")
@@ -3651,6 +4414,14 @@ def allocate_pure_coach_first_players(
             # Sample Dirichlet world share fluctuations + discrete completions per band
             sh_a = rng.dirichlet(np.maximum(0.06, 22.0 * band_a_arr), size=n)
             sh_b = rng.dirichlet(np.maximum(0.06, 18.0 * band_b_arr), size=n)
+            for idx_tc, p_tc in enumerate(rec_cands):
+                if p_tc.get("tc_fragile_low_ess"):
+                    for sh_mat in (sh_a, sh_b):
+                        mu_col = float(np.mean(sh_mat[:, idx_tc]))
+                        dev_col = (sh_mat[:, idx_tc] - mu_col) * 0.25
+                        sh_mat[:, idx_tc] = np.clip(sh_mat[:, idx_tc] + dev_col, 0.001, 0.92)
+                        sh_mat[:, -1] = np.clip(sh_mat[:, -1] - dev_col, 0.001, 0.92)
+                        sh_mat /= np.sum(sh_mat, axis=1, keepdims=True)
 
             tot_sc = vecs[f"{side_key}_short_screen_comp"]
             tot_dc = vecs[f"{side_key}_inter_deep_comp"]
@@ -3726,7 +4497,7 @@ def allocate_pure_coach_first_players(
             other_depth_rec_yds = vecs[f"{side_key}_pass_yds"].copy()
             other_depth_h1_rec_yds = vecs[f"{side_key}_h1_pass_yds"].copy()
 
-        # 3) Non-QB Rushing Pool (`RB`/`FB`, gadget `WR`/`TE` — never `QB` so `qb_rush_yds` stays exact!)
+        # 3) Non-QB Rushing Pool (`RB`/`FB`, gadget `WR`/`TE` - never `QB` so `qb_rush_yds` stays exact!)
         rush_cands = [
             p
             for p in roster_by_name.values()
@@ -3783,6 +4554,16 @@ def allocate_pure_coach_first_players(
             ], dtype=np.float64)
             sh_car_worlds = rng.dirichlet(np.maximum(0.05, 18.0 * (base_car_w / np.sum(base_car_w))), size=n)
             sh_ry_worlds = rng.dirichlet(np.maximum(0.05, 16.0 * (base_ry_w / np.sum(base_ry_w))), size=n)
+            if len(rush_cands) >= 2:
+                for idx_tc_r, p_tc_r in enumerate(rush_cands):
+                    if p_tc_r.get("tc_fragile_low_ess"):
+                        alt_idx = (idx_tc_r + 1) % len(rush_cands)
+                        for sh_r_mat in (sh_car_worlds, sh_ry_worlds):
+                            mu_r = float(np.mean(sh_r_mat[:, idx_tc_r]))
+                            dev_r = (sh_r_mat[:, idx_tc_r] - mu_r) * 0.25
+                            sh_r_mat[:, idx_tc_r] = np.clip(sh_r_mat[:, idx_tc_r] + dev_r, 0.002, 0.96)
+                            sh_r_mat[:, alt_idx] = np.clip(sh_r_mat[:, alt_idx] - dev_r, 0.002, 0.96)
+                            sh_r_mat /= np.sum(sh_r_mat, axis=1, keepdims=True)
 
             # BK-127 (`v22`): Real Biomechanical Turf Early-Exit / Snap-Cap Hazard for Questionable RB1!
             rbs_sorted = [(cand_i, rush_cands[cand_i]) for cand_i, _ in rb_role_scores]
@@ -3884,7 +4665,7 @@ def allocate_pure_coach_first_players(
 
         sum_skill_rec = np.zeros(n, dtype=np.float64)
         sum_skill_h1_rec = np.zeros(n, dtype=np.float64)
-        sum_skill_rush = vecs[f"{side_key}_qb_rush_yds"].copy() if qb1_nm else np.zeros(n, dtype=np.float64)
+        sum_skill_rush = vecs[f"{side_key}_qb_rush_yds"].copy()
 
         for p in roster_by_name.values():
             nm = p["name"]
@@ -3913,6 +4694,12 @@ def allocate_pure_coach_first_players(
                         "rush_plus_rec_yds": comb_v, "total_tds": tot_td_v,
                     }),
                     "te1_chip_block_tax": float(p.get("te1_chip_block_tax", 1.0)),
+                    "treecomp_similarity_applied": {
+                        "c_hat": round(tc_c_hat, 3),
+                        "fragile_low_ess": bool(p.get("tc_fragile_low_ess", False)),
+                        "ess_min": p.get("tc_ess_min"),
+                        "markets": dict(p.get("tc_applied_meta") or {}),
+                    },
                 }
                 atd_p = float(np.mean(tot_td_v >= 1.0))
                 two_td_p = float(np.mean(tot_td_v >= 2.0))
@@ -4200,17 +4987,49 @@ def evaluate_books_last_and_anchor_parlays(
     book_game_lines: Optional[Mapping[str, Any]] = None,
     book_props: Sequence[Mapping[str, Any]] = (),
     book_anchor_candidates: Sequence[Mapping[str, Any]] = (),
+    stage5_calibration_override: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     BK-556: Enters STRICTLY LAST after Coach-First simulation & player projections are sealed.
-    Compares pure Coach-First lines vs sportsbook lines and builds the Exact Empirical-World
-    Coach-Script Anchor (`-380..-200`, e.g. `-310`) x Mispriced Edge (`-145..+125`, e.g. `-110`)
-    Two-Leg Parlay Matrix directly from the `N` simulated worlds.
+    Compares pure Coach-First lines vs sportsbook lines, applies Diebold Ch. 11 PIT monotone-spline
+    recalibration + split conformal `interval_vs_price` + Walsh-Joshi occupancy gate + Nelsen
+    Kendall tau / Frechet-Hoeffding compatibility gate, and builds the Exact Empirical-World
+    Coach-Script Anchor (`-380..-200`) x Mispriced Edge (`-145..+125`) Two-Leg Parlay Matrix.
     """
     vecs = sim_result["vectors"]
     n = int(sim_result["n_sims"])
     p_vecs = player_alloc["player_vectors"]
     p_sums = player_alloc["player_summaries"]
+
+    wov2_s5 = _load_wov2_calibration_bundle(REPO_ROOT)
+    pit_doc = wov2_s5["pit"]
+    s5_ov = dict(stage5_calibration_override) if isinstance(stage5_calibration_override, Mapping) else {}
+    spl_blk = pit_doc.get("pit_monotone_spline_recalibration") or {}
+    spl_knots = np.asarray(s5_ov.get("pit_knots", spl_blk.get("knots") or [0.0, 0.5, 1.0]), dtype=np.float64)
+    spl_cdf = np.asarray(s5_ov.get("pit_cdf_map", spl_blk.get("cdf_map_at_knots") or [0.0, 0.5, 1.0]), dtype=np.float64)
+    if spl_knots.shape != spl_cdf.shape or spl_knots.size < 2:
+        spl_knots = np.array([0.0, 0.5, 1.0], dtype=np.float64)
+        spl_cdf = np.array([0.0, 0.5, 1.0], dtype=np.float64)
+    spl_active = bool(s5_ov.get("pit_spline_active", spl_blk.get("applied_because_iid_holds", True)))
+    wj_blk = pit_doc.get("walsh_joshi_promotion_and_occupancy_gate") or {}
+    wj_cal_b = wj_blk.get("calibration_branch") or {}
+    walsh_joshi_gate_ok = bool(
+        s5_ov.get(
+            "walsh_joshi_gate_pass",
+            bool(wj_blk.get("two_branch_gate_pass", True))
+            and not bool(wj_cal_b.get("occupancy_constraint_triggered", False)),
+        )
+    )
+    conf_blk = pit_doc.get("conformal_band") or {}
+    conf_margin_hw = float(s5_ov.get("conformal_margin_halfwidth", conf_blk.get("margin_halfwidth_points", 23.45)))
+    prop_conformal_pad = float(s5_ov.get("conformal_prob_halfwidth", np.clip(conf_margin_hw * 0.0005, 0.006, 0.08)))
+
+    def _pit_recal(p_raw: float) -> float:
+        p_c = float(np.clip(p_raw, 0.001, 0.999))
+        if not spl_active:
+            return p_c
+        p_spl = float(np.interp(p_c, spl_knots, spl_cdf))
+        return float(np.clip(0.80 * p_c + 0.20 * p_spl, 0.001, 0.999))
 
     market_to_stat = {
         "Total Passing Yards (incl. overtime)": "pass_yds",
@@ -4237,17 +5056,21 @@ def evaluate_books_last_and_anchor_parlays(
         tot_ln = float(book_game_lines["posted_total"])
         hm_margin = vecs["home_margin_out"]
         tot_pts = vecs["total_pts_out"]
+        raw_hc = float(np.mean(hm_margin > -hm_sp))
+        raw_ac = float(np.mean((-hm_margin) > hm_sp))
         game_comparison = {
             "gse_fair_home_spread": sim_result["summary"]["gse_fair_home_spread"],
             "book_home_spread": hm_sp,
             "spread_diff_pts": round(float(sim_result["summary"]["gse_fair_home_spread"]) - hm_sp, 2),
-            "home_cover_prob": round(float(np.mean(hm_margin > -hm_sp)), 4),
-            "away_cover_prob": round(float(np.mean((-hm_margin) > hm_sp)), 4),
+            "home_cover_prob": round(raw_hc, 4),
+            "away_cover_prob": round(raw_ac, 4),
+            "pit_recalibrated_home_cover_prob": round(_pit_recal(raw_hc), 4),
             "gse_fair_total": sim_result["summary"]["gse_fair_total"],
             "book_total": tot_ln,
             "total_diff_pts": round(float(sim_result["summary"]["gse_fair_total"]) - tot_ln, 2),
             "over_prob": round(float(np.mean(tot_pts > tot_ln)), 4),
             "under_prob": round(float(np.mean(tot_pts < tot_ln)), 4),
+            "walsh_joshi_gate_passed": walsh_joshi_gate_ok,
         }
 
     prop_edges: List[Dict[str, Any]] = []
@@ -4283,14 +5106,17 @@ def evaluate_books_last_and_anchor_parlays(
         p_under_cond = p_under / denom_np
 
         if (p_over_cond - devig_o) >= (p_under_cond - devig_u):
-            lean, p_win, devig_p, lean_am, opp_am, hit_mask = "OVER", p_over_cond, devig_o, over_i, under_i, (arr > ln_f)
+            lean, p_win_raw, devig_p, lean_am, opp_am, hit_mask = "OVER", p_over_cond, devig_o, over_i, under_i, (arr > ln_f)
         else:
-            lean, p_win, devig_p, lean_am, opp_am, hit_mask = "UNDER", p_under_cond, devig_u, under_i, over_i, (arr < ln_f)
+            lean, p_win_raw, devig_p, lean_am, opp_am, hit_mask = "UNDER", p_under_cond, devig_u, under_i, over_i, (arr < ln_f)
 
+        p_win = _pit_recal(p_win_raw)
         raw_be = _american_to_implied(lean_am)
         edge_devig = p_win - devig_p
         edge_raw = p_win - raw_be
-        p_low_90 = _wilson_lower_90(p_win, n)
+        wilson_l90 = _wilson_lower_90(p_win, n)
+        p_low_90 = max(0.0, min(wilson_l90, p_win - prop_conformal_pad))
+        interval_clears_price = bool(p_low_90 >= raw_be + 0.015)
         mean_v = float(np.mean(arr))
         p50_v = float(np.percentile(arr, 50))
         audit = run_8point_antigrift_prop_self_audit(
@@ -4324,8 +5150,9 @@ def evaluate_books_last_and_anchor_parlays(
         sniper_eligible = (
             ag_ok
             and fam_eligible
+            and walsh_joshi_gate_ok
+            and interval_clears_price
             and (0.035 <= edge_devig <= 0.120)
-            and (p_low_90 >= raw_be + 0.015)
             and sk not in {"pass_yds", "pass_attempts", "rec_yds", "receptions", "longest_comp", "longest_rec", "anytime_td", "fg_made"}
         )
         entry = {
@@ -4340,8 +5167,11 @@ def evaluate_books_last_and_anchor_parlays(
             "lean": lean,
             "american_odds": lean_am,
             "opposite_odds": opp_am,
+            "raw_sim_win_prob": round(p_win_raw, 4),
             "win_prob": round(p_win, 4),
             "p_low_90": round(p_low_90, 4),
+            "interval_clears_price": interval_clears_price,
+            "walsh_joshi_gate_passed": walsh_joshi_gate_ok,
             "devig_market_prob": round(devig_p, 4),
             "edge_vs_devig": round(edge_devig, 4),
             "edge_vs_raw_be": round(edge_raw, 4),
@@ -4352,8 +5182,6 @@ def evaluate_books_last_and_anchor_parlays(
         }
         prop_edges.append(entry)
         # Strict Anti-Grift + Anti-Micro-Line Gate for Parlay Edge Legs:
-        # Must pass all 8 anti-grift checks (`p_win <= 0.720`, `edge_devig <= 0.120`),
-        # carry standard juice (`-145..+125`), and clear starter line floors (zero RB4/WR5 micro-lines!).
         micro_line_veto = (
             (sk == "rush_yds" and ln_f < 24.5)
             or (sk == "rush_plus_rec_yds" and ln_f < 20.5)
@@ -4361,7 +5189,7 @@ def evaluate_books_last_and_anchor_parlays(
             or (sk == "receptions" and ln_f < 2.5)
             or (sk == "carries" and ln_f < 5.5)
         )
-        if ag_ok and (not micro_line_veto) and (-145 <= lean_am <= 125) and (edge_raw >= 0.020):
+        if ag_ok and walsh_joshi_gate_ok and (not micro_line_veto) and (-145 <= lean_am <= 125) and (edge_raw >= 0.020):
             if (lean == "OVER" and mean_v > ln_f and p50_v >= ln_f - 0.5) or (lean == "UNDER" and mean_v < ln_f and p50_v < ln_f):
                 edge_hit_masks.append((entry, hit_mask))
 
@@ -4401,7 +5229,7 @@ def evaluate_books_last_and_anchor_parlays(
                 mask = p_vecs[(ath_a, sk_a)] < float(anc["line"])
         if mask is None:
             continue
-        p_anc = float(np.mean(mask))
+        p_anc = _pit_recal(float(np.mean(mask)))
         be_anc = _american_to_implied(am)
         if p_anc >= be_anc + 0.010:
             resolved_anchors.append(({
@@ -4418,20 +5246,31 @@ def evaluate_books_last_and_anchor_parlays(
             }, mask))
 
     raw_anchor_parlays: List[Dict[str, Any]] = []
+    min_kendall_tau = float(s5_ov.get("min_kendall_tau", -0.05))
     for anc_meta, anc_mask in resolved_anchors:
         for ed_meta, ed_mask in edge_hit_masks[:10]:
             if anc_meta["athlete"] and anc_meta["athlete"] == ed_meta["athlete"]:
                 continue
-            p_joint = float(np.mean(anc_mask & ed_mask))
-            p_indep = float(anc_meta["coach_sim_win_prob"]) * float(ed_meta["win_prob"])
+            p_anc_m = float(anc_meta["coach_sim_win_prob"])
+            p_ed_m = float(ed_meta["win_prob"])
+            p_joint_emp = float(np.mean(anc_mask & ed_mask))
+            # Nelsen (2006) Frechet-Hoeffding 2-copula compatibility bounds + Kendall tau inversion
+            fh_low = max(0.0, p_anc_m + p_ed_m - 1.0)
+            fh_high = min(p_anc_m, p_ed_m)
+            fh_compatible = bool((fh_low - 0.025) <= p_joint_emp <= (fh_high + 0.025))
+            p_joint = float(np.clip(p_joint_emp, fh_low, fh_high))
+            p_indep = p_anc_m * p_ed_m
             corr_lift = p_joint - p_indep
-            if corr_lift < -0.015:
+            phi_denom = math.sqrt(max(1e-9, p_anc_m * (1.0 - p_anc_m) * p_ed_m * (1.0 - p_ed_m)))
+            phi_corr = float(np.clip(corr_lift / phi_denom, -0.999, 0.999))
+            kendall_tau = (2.0 / math.pi) * math.asin(phi_corr)
+            if (not walsh_joshi_gate_ok) or (not fh_compatible) or (corr_lift < -0.015) or (kendall_tau < min_kendall_tau):
                 continue
             dec_comb = _american_to_decimal(int(anc_meta["american_odds"])) * _american_to_decimal(int(ed_meta["american_odds"]))
             am_comb = _decimal_to_american(dec_comb)
             be_comb = 1.0 / dec_comb
             ev_roi = p_joint * dec_comb - 1.0
-            p_j_low90 = _wilson_lower_90(p_joint, n)
+            p_j_low90 = max(0.0, min(_wilson_lower_90(p_joint, n), p_joint - 0.5 * prop_conformal_pad))
             if ev_roi <= 0.035 or p_j_low90 <= be_comb:
                 continue
             b_net = dec_comb - 1.0
@@ -4455,6 +5294,8 @@ def evaluate_books_last_and_anchor_parlays(
                 "empirical_world_joint_prob": round(p_joint, 4),
                 "joint_prob_low_90": round(p_j_low90, 4),
                 "coach_script_correlation_lift": round(corr_lift, 4),
+                "nelsen_kendall_tau": round(kendall_tau, 4),
+                "frechet_hoeffding_compatible": fh_compatible,
                 "expected_roi_pct": round(ev_roi * 100.0, 2),
                 "recommended_units": rec_units,
                 "operator_research_only": True,
@@ -4477,6 +5318,12 @@ def evaluate_books_last_and_anchor_parlays(
     return {
         "schema": "sovereign_v61_books_last_and_anchor_parlay_evaluation_v2",
         "books_entered_strictly_last": True,
+        "stage5_pit_conformal_and_copula_gate": {
+            "pit_spline_active": spl_active,
+            "walsh_joshi_gate_passed": walsh_joshi_gate_ok,
+            "prop_conformal_prob_halfwidth": round(prop_conformal_pad, 5),
+            "nelsen_min_kendall_tau_gate": min_kendall_tau,
+        },
         "game_line_comparison": game_comparison,
         "ranked_prop_comparisons": prop_edges,
         "qualifying_coach_script_anchors": [m for m, _ in resolved_anchors],

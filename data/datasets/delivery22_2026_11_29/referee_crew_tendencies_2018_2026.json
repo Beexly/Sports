@@ -1,0 +1,1380 @@
+{
+  "dataset": "referee_crew_tendencies_2018_2026",
+  "generated_at_utc": "2026-11-29T15:00:33Z",
+  "seasons_covered": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "sources": [
+    "https://github.com/nflverse/nflverse-data/releases/download/officials/officials.parquet",
+    "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+    "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2018.parquet..play_by_play_2026.parquet",
+    "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={espn_id}",
+    "https://www.footballzebras.com/2026/11/week-12-referee-assignments-2026/"
+  ],
+  "league_baselines_2018_2026": {
+    "n_officiated_games_matched": 2395,
+    "n_plays_matched": 402075,
+    "accepted_penalties_per_game": 12.2835,
+    "penalty_yards_per_game": 102.1912,
+    "offensive_holding_per_game": 2.3695,
+    "away_minus_home_penalties_per_game": 0.3478,
+    "home_penalty_share": 0.4858,
+    "eb_prior_strength_games": 32.0
+  },
+  "week_12_2026_assignment_audit": {
+    "nflverse_officials_parquet_2026_max_week": 1,
+    "week_12_total_scheduled_games": 16,
+    "week_12_posted_crew_games_count": 16,
+    "week_12_unassigned_games_count": 0,
+    "note": "All 16 2026 Week 12 NFL games have verified referee assignments: 5 completed Thu/Fri/Thanksgiving games carry full 7-official crews from ESPN summary gameInfo.officials, and all 11 Sunday/MNF games carry their official pregame Referee assignments from Football Zebras Week 12 assignments.",
+    "posted_week_12_crews": [
+      {
+        "game_id": "2026_12_GB_LA",
+        "gameday": "2026-11-25",
+        "away_team": "GB",
+        "home_team": "LA",
+        "completed": true,
+        "referee": "Alan Eck",
+        "n_officials_posted": 7,
+        "crew": [
+          {
+            "official_name": "Greg Bradley",
+            "position": "Line Judge"
+          },
+          {
+            "official_name": "Paul King",
+            "position": "Umpire"
+          },
+          {
+            "official_name": "Dale Shaw",
+            "position": "Side Judge"
+          },
+          {
+            "official_name": "Alan Eck",
+            "position": "Referee"
+          },
+          {
+            "official_name": "David Oliver",
+            "position": "Down Judge"
+          },
+          {
+            "official_name": "Grantis Bell",
+            "position": "Back Judge"
+          },
+          {
+            "official_name": "Frederick Dimpfel VI",
+            "position": "Field Judge"
+          }
+        ],
+        "source": "espn_summary_gameinfo"
+      },
+      {
+        "game_id": "2026_12_CHI_DET",
+        "gameday": "2026-11-26",
+        "away_team": "CHI",
+        "home_team": "DET",
+        "completed": true,
+        "referee": "Shawn Hochuli",
+        "n_officials_posted": 7,
+        "crew": [
+          {
+            "official_name": "Carl Johnson",
+            "position": "Line Judge"
+          },
+          {
+            "official_name": "Tab Slaughter",
+            "position": "Umpire"
+          },
+          {
+            "official_name": "Shawn Hochuli",
+            "position": "Referee"
+          },
+          {
+            "official_name": "Justin Larrew",
+            "position": "Side Judge"
+          },
+          {
+            "official_name": "Jimmy Russell",
+            "position": "Back Judge"
+          },
+          {
+            "official_name": "Patrick Holt",
+            "position": "Down Judge"
+          },
+          {
+            "official_name": "Jason Ledet",
+            "position": "Field Judge"
+          }
+        ],
+        "source": "espn_summary_gameinfo"
+      },
+      {
+        "game_id": "2026_12_KC_BUF",
+        "gameday": "2026-11-26",
+        "away_team": "KC",
+        "home_team": "BUF",
+        "completed": true,
+        "referee": "Alex Kemp",
+        "n_officials_posted": 7,
+        "crew": [
+          {
+            "official_name": "Rusty Baynes",
+            "position": "Line Judge"
+          },
+          {
+            "official_name": "Sean Petty",
+            "position": "Field Judge"
+          },
+          {
+            "official_name": "Scott Helverson",
+            "position": "Back Judge"
+          },
+          {
+            "official_name": "Jim Quirk",
+            "position": "Side Judge"
+          },
+          {
+            "official_name": "Alex Kemp",
+            "position": "Referee"
+          },
+          {
+            "official_name": "Mike Carr",
+            "position": "Down Judge"
+          },
+          {
+            "official_name": "Brandon Ellison",
+            "position": "Umpire"
+          }
+        ],
+        "source": "espn_summary_gameinfo"
+      },
+      {
+        "game_id": "2026_12_PHI_DAL",
+        "gameday": "2026-11-26",
+        "away_team": "PHI",
+        "home_team": "DAL",
+        "completed": true,
+        "referee": "Adrian Hill",
+        "n_officials_posted": 7,
+        "crew": [
+          {
+            "official_name": "Trawick Boger",
+            "position": "Field Judge"
+          },
+          {
+            "official_name": "James Coleman",
+            "position": "Side Judge"
+          },
+          {
+            "official_name": "Adrian Hill",
+            "position": "Referee"
+          },
+          {
+            "official_name": "Greg Steed",
+            "position": "Back Judge"
+          },
+          {
+            "official_name": "Roy Ellison",
+            "position": "Umpire"
+          },
+          {
+            "official_name": "Julian Mapp",
+            "position": "Line Judge"
+          },
+          {
+            "official_name": "Frank LeBlanc",
+            "position": "Down Judge"
+          }
+        ],
+        "source": "espn_summary_gameinfo"
+      },
+      {
+        "game_id": "2026_12_DEN_PIT",
+        "gameday": "2026-11-27",
+        "away_team": "DEN",
+        "home_team": "PIT",
+        "completed": true,
+        "referee": "Brad Allen",
+        "n_officials_posted": 7,
+        "crew": [
+          {
+            "official_name": "Sarah Thomas",
+            "position": "Down Judge"
+          },
+          {
+            "official_name": "Brad Allen",
+            "position": "Referee"
+          },
+          {
+            "official_name": "Chad Hill",
+            "position": "Side Judge"
+          },
+          {
+            "official_name": "Anthony Flemming",
+            "position": "Field Judge"
+          },
+          {
+            "official_name": "Walter Flowers",
+            "position": "Line Judge"
+          },
+          {
+            "official_name": "Tyree Walton",
+            "position": "Back Judge"
+          },
+          {
+            "official_name": "Marcus Woods",
+            "position": "Umpire"
+          }
+        ],
+        "source": "espn_summary_gameinfo"
+      },
+      {
+        "game_id": "2026_12_ATL_MIN",
+        "gameday": "2026-11-29",
+        "away_team": "ATL",
+        "home_team": "MIN",
+        "completed": false,
+        "referee": "Shawn Smith",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Shawn Smith",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_BAL_HOU",
+        "gameday": "2026-11-29",
+        "away_team": "BAL",
+        "home_team": "HOU",
+        "completed": false,
+        "referee": "Brad Rogers",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Brad Rogers",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_LV_CLE",
+        "gameday": "2026-11-29",
+        "away_team": "LV",
+        "home_team": "CLE",
+        "completed": false,
+        "referee": "Craig Wrolstad",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Craig Wrolstad",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_NE_LAC",
+        "gameday": "2026-11-29",
+        "away_team": "NE",
+        "home_team": "LAC",
+        "completed": false,
+        "referee": "John Hussey",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "John Hussey",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_NO_CIN",
+        "gameday": "2026-11-29",
+        "away_team": "NO",
+        "home_team": "CIN",
+        "completed": false,
+        "referee": "Scott Novak",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Scott Novak",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_NYG_IND",
+        "gameday": "2026-11-29",
+        "away_team": "NYG",
+        "home_team": "IND",
+        "completed": false,
+        "referee": "Ron Torbert",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Ron Torbert",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_NYJ_MIA",
+        "gameday": "2026-11-29",
+        "away_team": "NYJ",
+        "home_team": "MIA",
+        "completed": false,
+        "referee": "Clay Martin",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Clay Martin",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_SEA_SF",
+        "gameday": "2026-11-29",
+        "away_team": "SEA",
+        "home_team": "SF",
+        "completed": false,
+        "referee": "Carl Cheffers",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Carl Cheffers",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_TEN_JAX",
+        "gameday": "2026-11-29",
+        "away_team": "TEN",
+        "home_team": "JAX",
+        "completed": false,
+        "referee": "Bill Vinovich",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Bill Vinovich",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_WAS_ARI",
+        "gameday": "2026-11-29",
+        "away_team": "WAS",
+        "home_team": "ARI",
+        "completed": false,
+        "referee": "Land Clark",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Land Clark",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      },
+      {
+        "game_id": "2026_12_CAR_TB",
+        "gameday": "2026-11-30",
+        "away_team": "CAR",
+        "home_team": "TB",
+        "completed": false,
+        "referee": "Clete Blakeman",
+        "n_officials_posted": 1,
+        "crew": [
+          {
+            "official_name": "Clete Blakeman",
+            "position": "Referee"
+          }
+        ],
+        "source": "footballzebras_week12_assignments_2026"
+      }
+    ],
+    "unassigned_week_12_games": [],
+    "week_12_referee_by_game_id": {
+      "2026_12_GB_LA": "Alan Eck",
+      "2026_12_CHI_DET": "Shawn Hochuli",
+      "2026_12_PHI_DAL": "Adrian Hill",
+      "2026_12_KC_BUF": "Alex Kemp",
+      "2026_12_DEN_PIT": "Brad Allen",
+      "2026_12_NO_CIN": "Scott Novak",
+      "2026_12_BAL_HOU": "Brad Rogers",
+      "2026_12_NYG_IND": "Ron Torbert",
+      "2026_12_NYJ_MIA": "Clay Martin",
+      "2026_12_ATL_MIN": "Shawn Smith",
+      "2026_12_TEN_JAX": "Bill Vinovich",
+      "2026_12_NE_LAC": "John Hussey",
+      "2026_12_WAS_ARI": "Land Clark",
+      "2026_12_SEA_SF": "Carl Cheffers",
+      "2026_12_LV_CLE": "Craig Wrolstad",
+      "2026_12_CAR_TB": "Clete Blakeman"
+    }
+  },
+  "n_distinct_referees": 28,
+  "n_active_2026_referees": 20,
+  "referee_crews": [
+    {
+      "referee": "Bill Vinovich",
+      "n_games": 145,
+      "n_games_2026": 9,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 24061,
+      "accepted_penalties_total": 1589,
+      "accepted_penalties_per_game": 10.9586,
+      "accepted_penalties_per_100_plays": 6.604,
+      "penalty_yards_per_game": 88.1931,
+      "offensive_holding_per_game": 1.7034,
+      "offensive_holding_per_100_plays": 1.0266,
+      "defensive_holding_per_game": 0.531,
+      "defensive_pass_interference_per_game": 1.0,
+      "roughing_the_passer_per_game": 0.1724,
+      "false_start_per_game": 2.3517,
+      "unnecessary_roughness_per_game": 0.6345,
+      "home_penalties_per_game": 5.331,
+      "away_penalties_per_game": 5.6276,
+      "away_minus_home_penalties_per_game": 0.2966,
+      "away_minus_home_penalty_yards_per_game": 0.7034,
+      "home_penalty_share": 0.4865,
+      "eb_shrunk_penalties_per_game": 11.1981,
+      "eb_shrunk_offensive_holding_per_game": 1.8239,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.3058
+    },
+    {
+      "referee": "Carl Cheffers",
+      "n_games": 144,
+      "n_games_2026": 9,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 24164,
+      "accepted_penalties_total": 1826,
+      "accepted_penalties_per_game": 12.6806,
+      "accepted_penalties_per_100_plays": 7.5567,
+      "penalty_yards_per_game": 106.7639,
+      "offensive_holding_per_game": 2.5417,
+      "offensive_holding_per_100_plays": 1.5146,
+      "defensive_holding_per_game": 0.75,
+      "defensive_pass_interference_per_game": 1.0833,
+      "roughing_the_passer_per_game": 0.4097,
+      "false_start_per_game": 2.1528,
+      "unnecessary_roughness_per_game": 0.7292,
+      "home_penalties_per_game": 6.1111,
+      "away_penalties_per_game": 6.5694,
+      "away_minus_home_penalties_per_game": 0.4583,
+      "away_minus_home_penalty_yards_per_game": 4.4306,
+      "home_penalty_share": 0.4819,
+      "eb_shrunk_penalties_per_game": 12.6084,
+      "eb_shrunk_offensive_holding_per_game": 2.5104,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.4382
+    },
+    {
+      "referee": "Clete Blakeman",
+      "n_games": 144,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 24195,
+      "accepted_penalties_total": 1821,
+      "accepted_penalties_per_game": 12.6458,
+      "accepted_penalties_per_100_plays": 7.5263,
+      "penalty_yards_per_game": 103.1597,
+      "offensive_holding_per_game": 2.3542,
+      "offensive_holding_per_100_plays": 1.4011,
+      "defensive_holding_per_game": 0.8403,
+      "defensive_pass_interference_per_game": 0.9792,
+      "roughing_the_passer_per_game": 0.4097,
+      "false_start_per_game": 2.2778,
+      "unnecessary_roughness_per_game": 0.8403,
+      "home_penalties_per_game": 6.125,
+      "away_penalties_per_game": 6.5208,
+      "away_minus_home_penalties_per_game": 0.3958,
+      "away_minus_home_penalty_yards_per_game": 2.2153,
+      "home_penalty_share": 0.4843,
+      "eb_shrunk_penalties_per_game": 12.58,
+      "eb_shrunk_offensive_holding_per_game": 2.357,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.3871
+    },
+    {
+      "referee": "Ronald Torbert",
+      "n_games": 144,
+      "n_games_2026": 9,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 24232,
+      "accepted_penalties_total": 1758,
+      "accepted_penalties_per_game": 12.2083,
+      "accepted_penalties_per_100_plays": 7.2549,
+      "penalty_yards_per_game": 102.6806,
+      "offensive_holding_per_game": 2.6944,
+      "offensive_holding_per_100_plays": 1.6012,
+      "defensive_holding_per_game": 0.6389,
+      "defensive_pass_interference_per_game": 1.0139,
+      "roughing_the_passer_per_game": 0.3611,
+      "false_start_per_game": 2.4444,
+      "unnecessary_roughness_per_game": 0.7083,
+      "home_penalties_per_game": 6.1528,
+      "away_penalties_per_game": 6.0556,
+      "away_minus_home_penalties_per_game": -0.0972,
+      "away_minus_home_penalty_yards_per_game": -1.9028,
+      "home_penalty_share": 0.504,
+      "eb_shrunk_penalties_per_game": 12.222,
+      "eb_shrunk_offensive_holding_per_game": 2.6354,
+      "eb_shrunk_away_minus_home_penalties_per_game": -0.0163
+    },
+    {
+      "referee": "Shawn Smith",
+      "n_games": 143,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 24325,
+      "accepted_penalties_total": 1737,
+      "accepted_penalties_per_game": 12.1469,
+      "accepted_penalties_per_100_plays": 7.1408,
+      "penalty_yards_per_game": 103.8322,
+      "offensive_holding_per_game": 2.021,
+      "offensive_holding_per_100_plays": 1.1881,
+      "defensive_holding_per_game": 0.7133,
+      "defensive_pass_interference_per_game": 1.2098,
+      "roughing_the_passer_per_game": 0.4615,
+      "false_start_per_game": 2.3007,
+      "unnecessary_roughness_per_game": 0.9371,
+      "home_penalties_per_game": 5.7972,
+      "away_penalties_per_game": 6.3497,
+      "away_minus_home_penalties_per_game": 0.5524,
+      "away_minus_home_penalty_yards_per_game": 5.1049,
+      "home_penalty_share": 0.4773,
+      "eb_shrunk_penalties_per_game": 12.1718,
+      "eb_shrunk_offensive_holding_per_game": 2.0847,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.515
+    },
+    {
+      "referee": "Alex Kemp",
+      "n_games": 141,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 23559,
+      "accepted_penalties_total": 1802,
+      "accepted_penalties_per_game": 12.7801,
+      "accepted_penalties_per_100_plays": 7.6489,
+      "penalty_yards_per_game": 107.6525,
+      "offensive_holding_per_game": 2.461,
+      "offensive_holding_per_100_plays": 1.4729,
+      "defensive_holding_per_game": 0.7872,
+      "defensive_pass_interference_per_game": 1.0142,
+      "roughing_the_passer_per_game": 0.539,
+      "false_start_per_game": 2.0284,
+      "unnecessary_roughness_per_game": 0.7163,
+      "home_penalties_per_game": 6.0567,
+      "away_penalties_per_game": 6.7234,
+      "away_minus_home_penalties_per_game": 0.6667,
+      "away_minus_home_penalty_yards_per_game": 7.8511,
+      "home_penalty_share": 0.4739,
+      "eb_shrunk_penalties_per_game": 12.6883,
+      "eb_shrunk_offensive_holding_per_game": 2.4441,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.6077
+    },
+    {
+      "referee": "Craig Wrolstad",
+      "n_games": 141,
+      "n_games_2026": 9,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 23546,
+      "accepted_penalties_total": 1740,
+      "accepted_penalties_per_game": 12.3404,
+      "accepted_penalties_per_100_plays": 7.3898,
+      "penalty_yards_per_game": 105.0496,
+      "offensive_holding_per_game": 2.539,
+      "offensive_holding_per_100_plays": 1.5204,
+      "defensive_holding_per_game": 0.6809,
+      "defensive_pass_interference_per_game": 1.1418,
+      "roughing_the_passer_per_game": 0.3759,
+      "false_start_per_game": 2.2837,
+      "unnecessary_roughness_per_game": 0.6667,
+      "home_penalties_per_game": 5.8865,
+      "away_penalties_per_game": 6.4539,
+      "away_minus_home_penalties_per_game": 0.5674,
+      "away_minus_home_penalty_yards_per_game": 6.6099,
+      "home_penalty_share": 0.477,
+      "eb_shrunk_penalties_per_game": 12.3299,
+      "eb_shrunk_offensive_holding_per_game": 2.5077,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.5268
+    },
+    {
+      "referee": "John Hussey",
+      "n_games": 141,
+      "n_games_2026": 9,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 23528,
+      "accepted_penalties_total": 1607,
+      "accepted_penalties_per_game": 11.3972,
+      "accepted_penalties_per_100_plays": 6.8302,
+      "penalty_yards_per_game": 94.4113,
+      "offensive_holding_per_game": 1.9078,
+      "offensive_holding_per_100_plays": 1.1433,
+      "defensive_holding_per_game": 0.6028,
+      "defensive_pass_interference_per_game": 1.0355,
+      "roughing_the_passer_per_game": 0.227,
+      "false_start_per_game": 2.2695,
+      "unnecessary_roughness_per_game": 0.8085,
+      "home_penalties_per_game": 5.3617,
+      "away_penalties_per_game": 6.0355,
+      "away_minus_home_penalties_per_game": 0.6738,
+      "away_minus_home_penalty_yards_per_game": 5.2624,
+      "home_penalty_share": 0.4704,
+      "eb_shrunk_penalties_per_game": 11.5611,
+      "eb_shrunk_offensive_holding_per_game": 1.9932,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.6135
+    },
+    {
+      "referee": "Shawn Hochuli",
+      "n_games": 141,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 24090,
+      "accepted_penalties_total": 1850,
+      "accepted_penalties_per_game": 13.1206,
+      "accepted_penalties_per_100_plays": 7.6795,
+      "penalty_yards_per_game": 111.3901,
+      "offensive_holding_per_game": 2.7376,
+      "offensive_holding_per_100_plays": 1.6023,
+      "defensive_holding_per_game": 0.7943,
+      "defensive_pass_interference_per_game": 1.0709,
+      "roughing_the_passer_per_game": 0.5745,
+      "false_start_per_game": 2.4326,
+      "unnecessary_roughness_per_game": 0.8156,
+      "home_penalties_per_game": 6.3475,
+      "away_penalties_per_game": 6.773,
+      "away_minus_home_penalties_per_game": 0.4255,
+      "away_minus_home_penalty_yards_per_game": 4.3688,
+      "home_penalty_share": 0.4838,
+      "eb_shrunk_penalties_per_game": 12.9657,
+      "eb_shrunk_offensive_holding_per_game": 2.6695,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.4112
+    },
+    {
+      "referee": "Clay Martin",
+      "n_games": 140,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 23493,
+      "accepted_penalties_total": 1685,
+      "accepted_penalties_per_game": 12.0357,
+      "accepted_penalties_per_100_plays": 7.1723,
+      "penalty_yards_per_game": 100.1786,
+      "offensive_holding_per_game": 2.6286,
+      "offensive_holding_per_100_plays": 1.5664,
+      "defensive_holding_per_game": 0.7,
+      "defensive_pass_interference_per_game": 0.9214,
+      "roughing_the_passer_per_game": 0.3357,
+      "false_start_per_game": 2.2,
+      "unnecessary_roughness_per_game": 0.5857,
+      "home_penalties_per_game": 5.9071,
+      "away_penalties_per_game": 6.1286,
+      "away_minus_home_penalties_per_game": 0.2214,
+      "away_minus_home_penalty_yards_per_game": 0.75,
+      "home_penalty_share": 0.4908,
+      "eb_shrunk_penalties_per_game": 12.0818,
+      "eb_shrunk_offensive_holding_per_game": 2.5804,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.2449
+    },
+    {
+      "referee": "Brad Allen",
+      "n_games": 139,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 23199,
+      "accepted_penalties_total": 1610,
+      "accepted_penalties_per_game": 11.5827,
+      "accepted_penalties_per_100_plays": 6.94,
+      "penalty_yards_per_game": 93.0,
+      "offensive_holding_per_game": 1.9784,
+      "offensive_holding_per_100_plays": 1.1854,
+      "defensive_holding_per_game": 0.7842,
+      "defensive_pass_interference_per_game": 0.9928,
+      "roughing_the_passer_per_game": 0.446,
+      "false_start_per_game": 2.223,
+      "unnecessary_roughness_per_game": 0.6187,
+      "home_penalties_per_game": 5.5468,
+      "away_penalties_per_game": 6.036,
+      "away_minus_home_penalties_per_game": 0.4892,
+      "away_minus_home_penalty_yards_per_game": 3.9496,
+      "home_penalty_share": 0.4789,
+      "eb_shrunk_penalties_per_game": 11.7139,
+      "eb_shrunk_offensive_holding_per_game": 2.0516,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.4627
+    },
+    {
+      "referee": "Scott Novak",
+      "n_games": 123,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 20718,
+      "accepted_penalties_total": 1488,
+      "accepted_penalties_per_game": 12.0976,
+      "accepted_penalties_per_100_plays": 7.1822,
+      "penalty_yards_per_game": 97.9268,
+      "offensive_holding_per_game": 2.4309,
+      "offensive_holding_per_100_plays": 1.4432,
+      "defensive_holding_per_game": 0.6911,
+      "defensive_pass_interference_per_game": 0.9512,
+      "roughing_the_passer_per_game": 0.3089,
+      "false_start_per_game": 2.1789,
+      "unnecessary_roughness_per_game": 0.5203,
+      "home_penalties_per_game": 5.9187,
+      "away_penalties_per_game": 6.1789,
+      "away_minus_home_penalties_per_game": 0.2602,
+      "away_minus_home_penalty_yards_per_game": 0.6098,
+      "home_penalty_share": 0.4892,
+      "eb_shrunk_penalties_per_game": 12.1359,
+      "eb_shrunk_offensive_holding_per_game": 2.4182,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.2783
+    },
+    {
+      "referee": "Adrian Hill",
+      "n_games": 122,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 20589,
+      "accepted_penalties_total": 1587,
+      "accepted_penalties_per_game": 13.0082,
+      "accepted_penalties_per_100_plays": 7.708,
+      "penalty_yards_per_game": 107.7459,
+      "offensive_holding_per_game": 2.7131,
+      "offensive_holding_per_100_plays": 1.6077,
+      "defensive_holding_per_game": 0.7295,
+      "defensive_pass_interference_per_game": 1.2131,
+      "roughing_the_passer_per_game": 0.4754,
+      "false_start_per_game": 2.2951,
+      "unnecessary_roughness_per_game": 0.582,
+      "home_penalties_per_game": 6.2131,
+      "away_penalties_per_game": 6.7951,
+      "away_minus_home_penalties_per_game": 0.582,
+      "away_minus_home_penalty_yards_per_game": 1.8279,
+      "home_penalty_share": 0.4776,
+      "eb_shrunk_penalties_per_game": 12.8576,
+      "eb_shrunk_offensive_holding_per_game": 2.6417,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.5333
+    },
+    {
+      "referee": "Land Clark",
+      "n_games": 106,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 17719,
+      "accepted_penalties_total": 1278,
+      "accepted_penalties_per_game": 12.0566,
+      "accepted_penalties_per_100_plays": 7.2126,
+      "penalty_yards_per_game": 100.6698,
+      "offensive_holding_per_game": 2.3679,
+      "offensive_holding_per_100_plays": 1.4166,
+      "defensive_holding_per_game": 0.5472,
+      "defensive_pass_interference_per_game": 0.8868,
+      "roughing_the_passer_per_game": 0.5566,
+      "false_start_per_game": 2.2358,
+      "unnecessary_roughness_per_game": 0.7453,
+      "home_penalties_per_game": 6.1132,
+      "away_penalties_per_game": 5.9434,
+      "away_minus_home_penalties_per_game": -0.1698,
+      "away_minus_home_penalty_yards_per_game": 0.783,
+      "home_penalty_share": 0.507,
+      "eb_shrunk_penalties_per_game": 12.1092,
+      "eb_shrunk_offensive_holding_per_game": 2.3683,
+      "eb_shrunk_away_minus_home_penalties_per_game": -0.0498
+    },
+    {
+      "referee": "Brad Rogers",
+      "n_games": 104,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 17227,
+      "accepted_penalties_total": 1261,
+      "accepted_penalties_per_game": 12.125,
+      "accepted_penalties_per_100_plays": 7.3199,
+      "penalty_yards_per_game": 99.5481,
+      "offensive_holding_per_game": 2.4327,
+      "offensive_holding_per_100_plays": 1.4686,
+      "defensive_holding_per_game": 0.7596,
+      "defensive_pass_interference_per_game": 1.0481,
+      "roughing_the_passer_per_game": 0.3942,
+      "false_start_per_game": 2.0,
+      "unnecessary_roughness_per_game": 0.6538,
+      "home_penalties_per_game": 6.0481,
+      "away_penalties_per_game": 6.0769,
+      "away_minus_home_penalties_per_game": 0.0288,
+      "away_minus_home_penalty_yards_per_game": 0.8365,
+      "home_penalty_share": 0.4988,
+      "eb_shrunk_penalties_per_game": 12.1623,
+      "eb_shrunk_offensive_holding_per_game": 2.4178,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.1039
+    },
+    {
+      "referee": "Alan Eck",
+      "n_games": 59,
+      "n_games_2026": 10,
+      "seasons_active": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 9730,
+      "accepted_penalties_total": 673,
+      "accepted_penalties_per_game": 11.4068,
+      "accepted_penalties_per_100_plays": 6.9168,
+      "penalty_yards_per_game": 95.8983,
+      "offensive_holding_per_game": 2.2203,
+      "offensive_holding_per_100_plays": 1.3464,
+      "defensive_holding_per_game": 0.3898,
+      "defensive_pass_interference_per_game": 0.9153,
+      "roughing_the_passer_per_game": 0.4915,
+      "false_start_per_game": 1.9153,
+      "unnecessary_roughness_per_game": 0.8814,
+      "home_penalties_per_game": 5.7458,
+      "away_penalties_per_game": 5.661,
+      "away_minus_home_penalties_per_game": -0.0847,
+      "away_minus_home_penalty_yards_per_game": 2.0678,
+      "home_penalty_share": 0.5037,
+      "eb_shrunk_penalties_per_game": 11.7151,
+      "eb_shrunk_offensive_holding_per_game": 2.2728,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.0674
+    },
+    {
+      "referee": "Alex Moore",
+      "n_games": 25,
+      "n_games_2026": 9,
+      "seasons_active": [
+        2025,
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 4139,
+      "accepted_penalties_total": 401,
+      "accepted_penalties_per_game": 16.04,
+      "accepted_penalties_per_100_plays": 9.6883,
+      "penalty_yards_per_game": 129.52,
+      "offensive_holding_per_game": 3.48,
+      "offensive_holding_per_100_plays": 2.102,
+      "defensive_holding_per_game": 0.8,
+      "defensive_pass_interference_per_game": 0.72,
+      "roughing_the_passer_per_game": 0.88,
+      "false_start_per_game": 2.8,
+      "unnecessary_roughness_per_game": 0.8,
+      "home_penalties_per_game": 7.52,
+      "away_penalties_per_game": 8.52,
+      "away_minus_home_penalties_per_game": 1.0,
+      "away_minus_home_penalty_yards_per_game": 4.16,
+      "home_penalty_share": 0.4688,
+      "eb_shrunk_penalties_per_game": 13.9311,
+      "eb_shrunk_offensive_holding_per_game": 2.8566,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.6339
+    },
+    {
+      "referee": "Don Willard",
+      "n_games": 2,
+      "n_games_2026": 2,
+      "seasons_active": [
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 320,
+      "accepted_penalties_total": 28,
+      "accepted_penalties_per_game": 14.0,
+      "accepted_penalties_per_100_plays": 8.75,
+      "penalty_yards_per_game": 119.5,
+      "offensive_holding_per_game": 1.5,
+      "offensive_holding_per_100_plays": 0.9375,
+      "defensive_holding_per_game": 0.5,
+      "defensive_pass_interference_per_game": 1.5,
+      "roughing_the_passer_per_game": 0.5,
+      "false_start_per_game": 2.5,
+      "unnecessary_roughness_per_game": 1.0,
+      "home_penalties_per_game": 10.5,
+      "away_penalties_per_game": 3.5,
+      "away_minus_home_penalties_per_game": -7.0,
+      "away_minus_home_penalty_yards_per_game": -43.5,
+      "home_penalty_share": 0.75,
+      "eb_shrunk_penalties_per_game": 12.3845,
+      "eb_shrunk_offensive_holding_per_game": 2.3184,
+      "eb_shrunk_away_minus_home_penalties_per_game": -0.0844
+    },
+    {
+      "referee": "Barry Anderson",
+      "n_games": 1,
+      "n_games_2026": 1,
+      "seasons_active": [
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 170,
+      "accepted_penalties_total": 7,
+      "accepted_penalties_per_game": 7.0,
+      "accepted_penalties_per_100_plays": 4.1176,
+      "penalty_yards_per_game": 47.0,
+      "offensive_holding_per_game": 0.0,
+      "offensive_holding_per_100_plays": 0.0,
+      "defensive_holding_per_game": 0.0,
+      "defensive_pass_interference_per_game": 0.0,
+      "roughing_the_passer_per_game": 1.0,
+      "false_start_per_game": 3.0,
+      "unnecessary_roughness_per_game": 1.0,
+      "home_penalties_per_game": 5.0,
+      "away_penalties_per_game": 2.0,
+      "away_minus_home_penalties_per_game": -3.0,
+      "away_minus_home_penalty_yards_per_game": -7.0,
+      "home_penalty_share": 0.7143,
+      "eb_shrunk_penalties_per_game": 12.1234,
+      "eb_shrunk_offensive_holding_per_game": 2.2977,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.2464
+    },
+    {
+      "referee": "Duane Heydt",
+      "n_games": 1,
+      "n_games_2026": 1,
+      "seasons_active": [
+        2026
+      ],
+      "active_in_2026": true,
+      "n_plays": 174,
+      "accepted_penalties_total": 20,
+      "accepted_penalties_per_game": 20.0,
+      "accepted_penalties_per_100_plays": 11.4943,
+      "penalty_yards_per_game": 198.0,
+      "offensive_holding_per_game": 1.0,
+      "offensive_holding_per_100_plays": 0.5747,
+      "defensive_holding_per_game": 1.0,
+      "defensive_pass_interference_per_game": 3.0,
+      "roughing_the_passer_per_game": 0.0,
+      "false_start_per_game": 1.0,
+      "unnecessary_roughness_per_game": 3.0,
+      "home_penalties_per_game": 3.0,
+      "away_penalties_per_game": 17.0,
+      "away_minus_home_penalties_per_game": 14.0,
+      "away_minus_home_penalty_yards_per_game": 106.0,
+      "home_penalty_share": 0.15,
+      "eb_shrunk_penalties_per_game": 12.5173,
+      "eb_shrunk_offensive_holding_per_game": 2.328,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.7615
+    },
+    {
+      "referee": "Jerome Boger",
+      "n_games": 81,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "active_in_2026": false,
+      "n_plays": 13730,
+      "accepted_penalties_total": 977,
+      "accepted_penalties_per_game": 12.0617,
+      "accepted_penalties_per_100_plays": 7.1158,
+      "penalty_yards_per_game": 101.2222,
+      "offensive_holding_per_game": 2.0494,
+      "offensive_holding_per_100_plays": 1.209,
+      "defensive_holding_per_game": 0.8765,
+      "defensive_pass_interference_per_game": 0.9506,
+      "roughing_the_passer_per_game": 0.4691,
+      "false_start_per_game": 2.2593,
+      "unnecessary_roughness_per_game": 0.7901,
+      "home_penalties_per_game": 5.8272,
+      "away_penalties_per_game": 6.2346,
+      "away_minus_home_penalties_per_game": 0.4074,
+      "away_minus_home_penalty_yards_per_game": 5.8889,
+      "home_penalty_share": 0.4831,
+      "eb_shrunk_penalties_per_game": 12.1245,
+      "eb_shrunk_offensive_holding_per_game": 2.14,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.3905
+    },
+    {
+      "referee": "Tony Corrente",
+      "n_games": 64,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "active_in_2026": false,
+      "n_plays": 10850,
+      "accepted_penalties_total": 757,
+      "accepted_penalties_per_game": 11.8281,
+      "accepted_penalties_per_100_plays": 6.977,
+      "penalty_yards_per_game": 99.6406,
+      "offensive_holding_per_game": 2.1875,
+      "offensive_holding_per_100_plays": 1.2903,
+      "defensive_holding_per_game": 0.8125,
+      "defensive_pass_interference_per_game": 0.7812,
+      "roughing_the_passer_per_game": 0.375,
+      "false_start_per_game": 2.25,
+      "unnecessary_roughness_per_game": 0.6562,
+      "home_penalties_per_game": 5.7188,
+      "away_penalties_per_game": 6.1094,
+      "away_minus_home_penalties_per_game": 0.3906,
+      "away_minus_home_penalty_yards_per_game": 4.4219,
+      "home_penalty_share": 0.4835,
+      "eb_shrunk_penalties_per_game": 11.9799,
+      "eb_shrunk_offensive_holding_per_game": 2.2482,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.3764
+    },
+    {
+      "referee": "Tra Blake",
+      "n_games": 48,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2022,
+        2023,
+        2024
+      ],
+      "active_in_2026": false,
+      "n_plays": 8068,
+      "accepted_penalties_total": 580,
+      "accepted_penalties_per_game": 12.0833,
+      "accepted_penalties_per_100_plays": 7.1889,
+      "penalty_yards_per_game": 97.5208,
+      "offensive_holding_per_game": 2.1458,
+      "offensive_holding_per_100_plays": 1.2766,
+      "defensive_holding_per_game": 0.8333,
+      "defensive_pass_interference_per_game": 1.1042,
+      "roughing_the_passer_per_game": 0.4167,
+      "false_start_per_game": 2.3125,
+      "unnecessary_roughness_per_game": 0.6875,
+      "home_penalties_per_game": 6.2083,
+      "away_penalties_per_game": 5.875,
+      "away_minus_home_penalties_per_game": -0.3333,
+      "away_minus_home_penalty_yards_per_game": -6.4792,
+      "home_penalty_share": 0.5138,
+      "eb_shrunk_penalties_per_game": 12.1634,
+      "eb_shrunk_offensive_holding_per_game": 2.2353,
+      "eb_shrunk_away_minus_home_penalties_per_game": -0.0609
+    },
+    {
+      "referee": "Walt Anderson",
+      "n_games": 33,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2018,
+        2019
+      ],
+      "active_in_2026": false,
+      "n_plays": 5711,
+      "accepted_penalties_total": 498,
+      "accepted_penalties_per_game": 15.0909,
+      "accepted_penalties_per_100_plays": 8.72,
+      "penalty_yards_per_game": 126.2727,
+      "offensive_holding_per_game": 3.1515,
+      "offensive_holding_per_100_plays": 1.821,
+      "defensive_holding_per_game": 1.1818,
+      "defensive_pass_interference_per_game": 1.3636,
+      "roughing_the_passer_per_game": 0.6061,
+      "false_start_per_game": 2.0303,
+      "unnecessary_roughness_per_game": 0.5758,
+      "home_penalties_per_game": 7.4545,
+      "away_penalties_per_game": 7.6364,
+      "away_minus_home_penalties_per_game": 0.1818,
+      "away_minus_home_penalty_yards_per_game": -0.8182,
+      "home_penalty_share": 0.494,
+      "eb_shrunk_penalties_per_game": 13.7088,
+      "eb_shrunk_offensive_holding_per_game": 2.7665,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.2635
+    },
+    {
+      "referee": "John Parry",
+      "n_games": 17,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2018
+      ],
+      "active_in_2026": false,
+      "n_plays": 2851,
+      "accepted_penalties_total": 216,
+      "accepted_penalties_per_game": 12.7059,
+      "accepted_penalties_per_100_plays": 7.5763,
+      "penalty_yards_per_game": 110.0588,
+      "offensive_holding_per_game": 2.9412,
+      "offensive_holding_per_100_plays": 1.7538,
+      "defensive_holding_per_game": 0.7647,
+      "defensive_pass_interference_per_game": 1.1176,
+      "roughing_the_passer_per_game": 0.5882,
+      "false_start_per_game": 1.4706,
+      "unnecessary_roughness_per_game": 0.9412,
+      "home_penalties_per_game": 6.4118,
+      "away_penalties_per_game": 6.2941,
+      "away_minus_home_penalties_per_game": -0.1176,
+      "away_minus_home_penalty_yards_per_game": -0.0588,
+      "home_penalty_share": 0.5046,
+      "eb_shrunk_penalties_per_game": 12.43,
+      "eb_shrunk_offensive_holding_per_game": 2.5678,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.1863
+    },
+    {
+      "referee": "Walt Coleman",
+      "n_games": 16,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2018
+      ],
+      "active_in_2026": false,
+      "n_plays": 2584,
+      "accepted_penalties_total": 195,
+      "accepted_penalties_per_game": 12.1875,
+      "accepted_penalties_per_100_plays": 7.5464,
+      "penalty_yards_per_game": 94.8125,
+      "offensive_holding_per_game": 1.9375,
+      "offensive_holding_per_100_plays": 1.1997,
+      "defensive_holding_per_game": 1.375,
+      "defensive_pass_interference_per_game": 0.3125,
+      "roughing_the_passer_per_game": 0.1875,
+      "false_start_per_game": 2.4375,
+      "unnecessary_roughness_per_game": 0.875,
+      "home_penalties_per_game": 5.875,
+      "away_penalties_per_game": 6.3125,
+      "away_minus_home_penalties_per_game": 0.4375,
+      "away_minus_home_penalty_yards_per_game": 2.5625,
+      "home_penalty_share": 0.4821,
+      "eb_shrunk_penalties_per_game": 12.2515,
+      "eb_shrunk_offensive_holding_per_game": 2.2255,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.3777
+    },
+    {
+      "referee": "Bradley Rogers",
+      "n_games": 15,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2019
+      ],
+      "active_in_2026": false,
+      "n_plays": 2580,
+      "accepted_penalties_total": 214,
+      "accepted_penalties_per_game": 14.2667,
+      "accepted_penalties_per_100_plays": 8.2946,
+      "penalty_yards_per_game": 123.1333,
+      "offensive_holding_per_game": 2.8,
+      "offensive_holding_per_100_plays": 1.6279,
+      "defensive_holding_per_game": 0.7333,
+      "defensive_pass_interference_per_game": 1.6,
+      "roughing_the_passer_per_game": 0.6667,
+      "false_start_per_game": 2.1333,
+      "unnecessary_roughness_per_game": 0.6,
+      "home_penalties_per_game": 7.0,
+      "away_penalties_per_game": 7.2667,
+      "away_minus_home_penalties_per_game": 0.2667,
+      "away_minus_home_penalty_yards_per_game": 5.9333,
+      "home_penalty_share": 0.4907,
+      "eb_shrunk_penalties_per_game": 12.9164,
+      "eb_shrunk_offensive_holding_per_game": 2.5069,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.3219
+    },
+    {
+      "referee": "Peter Morelli",
+      "n_games": 15,
+      "n_games_2026": 0,
+      "seasons_active": [
+        2018
+      ],
+      "active_in_2026": false,
+      "n_plays": 2523,
+      "accepted_penalties_total": 214,
+      "accepted_penalties_per_game": 14.2667,
+      "accepted_penalties_per_100_plays": 8.482,
+      "penalty_yards_per_game": 125.5333,
+      "offensive_holding_per_game": 3.4,
+      "offensive_holding_per_100_plays": 2.0214,
+      "defensive_holding_per_game": 0.9333,
+      "defensive_pass_interference_per_game": 0.7333,
+      "roughing_the_passer_per_game": 0.6,
+      "false_start_per_game": 2.1333,
+      "unnecessary_roughness_per_game": 1.0667,
+      "home_penalties_per_game": 6.7333,
+      "away_penalties_per_game": 7.5333,
+      "away_minus_home_penalties_per_game": 0.8,
+      "away_minus_home_penalty_yards_per_game": 9.1333,
+      "home_penalty_share": 0.472,
+      "eb_shrunk_penalties_per_game": 12.9164,
+      "eb_shrunk_offensive_holding_per_game": 2.6984,
+      "eb_shrunk_away_minus_home_penalties_per_game": 0.4921
+    }
+  ]
+}

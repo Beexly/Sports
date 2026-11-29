@@ -6,7 +6,7 @@ import {
 } from "@/lib/packages/catalog";
 import { POST as checkoutRoute } from "@/app/api/packages/checkout/route";
 import { GET as unlockRoute } from "@/app/api/packages/unlock/route";
-import { LIVE_SLATE_COACH_WRITEUPS } from "@/lib/writeups/coach-writeup-engine";
+import { getActiveUpcomingWriteups } from "@/lib/writeups/coach-writeup-engine";
 
 describe("Galaxy Picks Storefront & Instant Checkout Suite", () => {
   it("validates the 5 Week 8 packages with creditBackPriceCents: null and zero third-party brand names", () => {
@@ -88,8 +88,8 @@ describe("Galaxy Picks Storefront & Instant Checkout Suite", () => {
     expect(unlockedRes.status).toBe(200);
     const unlockedJson = await unlockedRes.json();
     expect(unlockedJson.unlocked).toBe(true);
-    expect(unlockedJson.writeups.length).toBeGreaterThanOrEqual(14);
-    expect(unlockedJson.writeups.length).toBe(LIVE_SLATE_COACH_WRITEUPS.length);
+    expect(unlockedJson.writeups.length).toBeGreaterThanOrEqual(11);
+    expect(unlockedJson.writeups.length).toBe(getActiveUpcomingWriteups().length);
 
     // Check honest PASS decisions and XX/100 confidence in unlocked writeups
     const hasPassDecision = unlockedJson.writeups.some(

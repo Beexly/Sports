@@ -1,10 +1,27 @@
 {
   "schema": "gse_merkle_slate_commitment_v1",
   "slateKey": "w12_sunday_11game_sniper",
-  "frozenAtUtc": "2026-11-29T06:38:32Z",
-  "committed_count": 0,
-  "merkle_root": "17f01b4a1cb70ce0f3a979a41586f3ea051a72ee6deb6852d4ea4d3b00e5a92e",
-  "leaves": [],
+  "frozenAtUtc": "2026-11-29T19:25:22Z",
+  "committed_count": 2,
+  "merkle_root": "4771d979004c790c4d546b9d5eb0c4c234f975e2a7b026e235c22ee230f25f89",
+  "leaves": [
+    {
+      "pickId": "w12_sun_2026_12_lv_cle_prop",
+      "canonicalPayload": "2026_12_LV_CLE|PLAYER_PROP|Dylan Sampson Carries UNDER 5.5|5.5|-118|STRONG_PLAY|2026-11-30T01:20:00Z",
+      "contentHash": "0540ab0dc8d672283c0b5806981c0a0aba2a7860b931891efa58f7c2e4435aa0",
+      "frozenAt": "2026-11-29T19:25:22Z",
+      "kickoffAt": "2026-11-30T01:20:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_sea_sf_prop",
+      "canonicalPayload": "2026_12_SEA_SF|PLAYER_PROP|Deebo Samuel Sr. Rushing Yards OVER 8.5|8.5|-109|STRONG_PLAY|2026-11-29T21:25:00Z",
+      "contentHash": "55cbe29fa366d428be98ae8303fb14bd4adfda0c18e321c327f1d5e8a573ff4a",
+      "frozenAt": "2026-11-29T19:25:22Z",
+      "kickoffAt": "2026-11-29T21:25:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
   "targets": {
     "neon_configured": false,
     "r2_configured": false

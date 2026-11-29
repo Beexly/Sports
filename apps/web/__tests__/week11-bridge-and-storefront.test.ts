@@ -36,15 +36,19 @@ function isPureAscii(text: string): boolean {
 }
 
 describe("Task 4: Week 11 sealed slate, bridge, catalog, two-door offers, and props page", () => {
-  it("loads Week 11 sealed slate dynamically with season=2026, week=11, and Cage admission", async () => {
+  it("loads active Week 12 sealed slate dynamically with season=2026, week=12, and Cage admission", async () => {
     const spy = vi.spyOn(publicationGate, "evaluateCagePublicationPolicy");
     const { loadActiveSealedSlate } = await import("@/lib/slate/sealed-slate-store");
+    const bundledCurrent = JSON.parse(readWebFile("lib/slate/current-sealed-slate.json")) as {
+      projection_source_sha256: string;
+    };
     const result = await loadActiveSealedSlate();
 
     expect(result.policyAdmitted).toBe(true);
     expect(result.board.season).toBe(2026);
-    expect(result.board.week).toBe(11);
-    expect(result.board.projection_source_sha256).toBe(EXPECTED_SOURCE_SHA256);
+    expect(result.board.week).toBe(12);
+    expect(result.board.projection_source_sha256).toBe(bundledCurrent.projection_source_sha256);
+    expect(result.board.projection_source_sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(result.board.props).toEqual([]);
     expect(result.board.counts.publish).toBe(0);
     expect(result.board.counts.evaluated).toBeGreaterThanOrEqual(13);
@@ -52,7 +56,7 @@ describe("Task 4: Week 11 sealed slate, bridge, catalog, two-door offers, and pr
     expect(spy).toHaveBeenCalled();
     const lastCall = spy.mock.calls.at(-1)?.[0];
     expect(lastCall?.season).toBe(2026);
-    expect(lastCall?.week).toBe(11);
+    expect(lastCall?.week).toBe(12);
     spy.mockRestore();
 
     const storeSource = readWebFile("lib/slate/sealed-slate-store.ts");

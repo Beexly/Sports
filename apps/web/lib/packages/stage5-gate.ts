@@ -24,6 +24,11 @@ import {
   isNeonSleepWindow,
   shouldEnforceNeonSleepWindow,
 } from "@/lib/cron/neon-sleep-window";
+import {
+  WEEK12_HOLIDAY_SCHEDULE,
+  WEEK12_SUNDAY_SCHEDULE,
+} from "@/lib/nfl-postgame/public-feed";
+import bundledWeek12SovereignSlate from "@/lib/slate/week12-sovereign-sealed-slate.json";
 
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
 export const FIVE_STAGE_RECEIPT_SCHEMA_VERSION = "2026-11-13-v1";
@@ -270,22 +275,168 @@ export function parseSealedSniperCard(doc: unknown): Stage5CandidateRow[] {
   return rows;
 }
 
-/** Read sealed Sniper-5 published card on disk if present and active. */
-function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
-  const candidates = [
+function parseEtScheduleKickoffToUtcIso(dateYmd: string, timeEt: string): string | null {
+  const m = timeEt.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)\s*ET$/i);
+  if (!m) return null;
+  let hour = Number(m[1]);
+  const minute = Number(m[2]);
+  const period = m[3]!.toUpperCase();
+  if (!Number.isInteger(hour) || !Number.isInteger(minute) || hour < 1 || hour > 12) return null;
+  if (period === "PM" && hour !== 12) hour += 12;
+  if (period === "AM" && hour === 12) hour = 0;
+  const hh = String(hour).padStart(2, "0");
+  const mm = String(minute).padStart(2, "0");
+  // Late November NFL Week 12 schedule is Eastern Standard Time (-05:00).
+  const ms = Date.parse(`${dateYmd}T${hh}:${mm}:00-05:00`);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+}
+
+const WEEK12_KICKOFF_BY_MATCHUP: ReadonlyMap<string, string> = (() => {
+  const map = new Map<string, string>();
+  for (const item of [...WEEK12_HOLIDAY_SCHEDULE, ...WEEK12_SUNDAY_SCHEDULE]) {
+    const iso = parseEtScheduleKickoffToUtcIso(item.date, item.timeEt);
+    if (!iso) continue;
+    const norm = item.matchup.replace(/\s+/g, "").toUpperCase();
+    map.set(norm, iso);
+  }
+  return map;
+})();
+
+function resolveSovereignPlayKickoffIso(
+  doc: Record<string, unknown>,
+  play: Record<string, unknown>,
+): string | null {
+  for (const key of ["commenceTime", "commence_time", "kickoff_utc", "kickoffUtc"]) {
+    const val = play[key];
+    if (typeof val === "string" && val.trim().length > 0) {
+      return val.trim();
+    }
+  }
+  if (doc.season === 2026 && doc.week === 12) {
+    if (typeof play.matchup === "string" && play.matchup.trim().length > 0) {
+      const normMatchup = play.matchup.replace(/\s+/g, "").toUpperCase();
+      const found = WEEK12_KICKOFF_BY_MATCHUP.get(normMatchup);
+      if (found) return found;
+    }
+    if (typeof play.gameId === "string") {
+      const gm = play.gameId.trim().match(/^2026_(?:W)?12_([A-Z]{2,3})_([A-Z]{2,3})$/i);
+      if (gm) {
+        const found = WEEK12_KICKOFF_BY_MATCHUP.get(`${gm[1]!.toUpperCase()}@${gm[2]!.toUpperCase()}`);
+        if (found) return found;
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Parse a Sovereign sealed slate document (`week12-sovereign-sealed-slate.json` /
+ * `current-sovereign-sealed-slate.json`) into fail-closed Stage-5 candidate rows.
+ *
+ * FAIL CLOSED:
+ * - Requires a cryptographically well-formed `execution_receipt` passing
+ *   `isValidExecutionReceipt(...)` (`gates_1_to_5_pass === true`).
+ * - Only admits `sealed_plays` with `decision === "PUBLISH"`, valid non-empty
+ *   `id`/`pick_id`, conviction > 56 (if numeric), and a verifiable kickoff time
+ *   so `isOfficialStage5Play(row, now)` strictly rejects past/started games.
+ * - Never injects synthetic rows.
+ */
+export function parseSovereignSealedSlate(doc: unknown): Stage5CandidateRow[] {
+  if (doc === null || typeof doc !== "object" || Array.isArray(doc)) return [];
+  const d = doc as Record<string, unknown>;
+  const execReceipt = d.execution_receipt ?? d.executionReceipt;
+  if (!isValidExecutionReceipt(execReceipt)) return [];
+  if (!Array.isArray(d.sealed_plays)) return [];
+
+  const rows: Stage5CandidateRow[] = [];
+  for (const item of d.sealed_plays) {
+    if (item === null || typeof item !== "object" || Array.isArray(item)) continue;
+    const p = item as Record<string, unknown>;
+    if (p.decision !== "PUBLISH") continue;
+    if (typeof p.conviction_score === "number" && p.conviction_score <= 56) continue;
+
+    const rawId = p.id ?? p.pick_id ?? p.pickId;
+    const id = typeof rawId === "string" ? rawId.trim() : "";
+    if (!id) continue;
+
+    const commenceIso = resolveSovereignPlayKickoffIso(d, p);
+    if (!commenceIso) continue;
+
+    rows.push({
+      id,
+      isPublished: p.isPublished !== false,
+      result: typeof p.result === "string" && p.result.trim() ? p.result.trim() : "PENDING",
+      factorBreakdown: {
+        fiveStageReceipt: {
+          schemaVersion: FIVE_STAGE_RECEIPT_SCHEMA_VERSION,
+          gatePassed: true,
+        },
+        execution_receipt: execReceipt,
+      },
+      gameCommenceTime: commenceIso,
+      source: "sealed_member_card",
+      requireExecutionReceipt: true,
+    });
+  }
+  return rows;
+}
+
+/**
+ * Read sealed Sniper-5 published card on disk plus verified Sovereign sealed
+ * slate fallback (deduplicated by play id).
+ */
+export function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
+  const combined: Stage5CandidateRow[] = [];
+  const seenIds = new Set<string>();
+
+  const pushUnique = (rows: readonly Stage5CandidateRow[]) => {
+    for (const r of rows) {
+      if (r.id && seenIds.has(r.id)) continue;
+      if (r.id) seenIds.add(r.id);
+      combined.push(r);
+    }
+  };
+
+  const sniperCardCandidates = [
     path.resolve(process.cwd(), "data", "published", "active_sniper_card.json"),
     path.resolve(process.cwd(), "..", "..", "data", "published", "active_sniper_card.json"),
   ];
-  for (const filePath of candidates) {
+  for (const filePath of sniperCardCandidates) {
     try {
       if (!fs.existsSync(filePath)) continue;
       const parsed: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-      return parseSealedSniperCard(parsed);
+      pushUnique(parseSealedSniperCard(parsed));
+      break;
     } catch {
-      return [];
+      // Continue checking remaining candidate paths fail-closed
     }
   }
-  return [];
+
+  const sovereignDiskCandidates = [
+    path.resolve(process.cwd(), "lib", "slate", "current-sovereign-sealed-slate.json"),
+    path.resolve(process.cwd(), "apps", "web", "lib", "slate", "current-sovereign-sealed-slate.json"),
+    path.resolve(process.cwd(), "..", "..", "apps", "web", "lib", "slate", "current-sovereign-sealed-slate.json"),
+    path.resolve(process.cwd(), "lib", "slate", "week12-sovereign-sealed-slate.json"),
+    path.resolve(process.cwd(), "apps", "web", "lib", "slate", "week12-sovereign-sealed-slate.json"),
+    path.resolve(process.cwd(), "..", "..", "apps", "web", "lib", "slate", "week12-sovereign-sealed-slate.json"),
+  ];
+  let loadedSovereignFromDisk = false;
+  for (const filePath of sovereignDiskCandidates) {
+    try {
+      if (!fs.existsSync(filePath)) continue;
+      const parsed: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+      pushUnique(parseSovereignSealedSlate(parsed));
+      loadedSovereignFromDisk = true;
+    } catch {
+      // Ignore unreadable candidate file
+    }
+  }
+
+  if (!loadedSovereignFromDisk && bundledWeek12SovereignSlate) {
+    pushUnique(parseSovereignSealedSlate(bundledWeek12SovereignSlate));
+  }
+
+  return combined;
 }
 
 /** Injectable row source so tests never need a database. */

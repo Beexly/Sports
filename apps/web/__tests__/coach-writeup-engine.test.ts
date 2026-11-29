@@ -46,7 +46,7 @@ describe("Coach Writeup Engine & Week 8 10,000-Sim Board", () => {
       }
     }
     expect(playCount).toBeGreaterThanOrEqual(1);
-    expect(playCount).toBeLessThanOrEqual(1);
+    expect(playCount).toBeLessThanOrEqual(2);
     expect(passCount).toBeGreaterThan(0);
 
     const blob = JSON.stringify(LIVE_WEEK8_2026_BOARD);

@@ -185,9 +185,10 @@ export function bradleyTerryMle(games: readonly [string, string][], iters = 150)
 // ── 2. Colley ────────────────────────────────────────────────────────────────
 
 /**
- * Colley ratings. Linear system (C + I)·r = b with C_ij = −n_ij (games played)
- * and b_i = 1 + ½(w − l). Solve by matrix inversion. Fast, margin-free, and
- * transparent — but it ignores point differentials entirely.
+ * Colley ratings. Linear system (2I + D_n − N)·r = b with C_ii = 2 + n_i
+ * (total games played by team i), C_ij = −n_ij (games between i and j),
+ * and b_i = 1 + ½(w_i − l_i). Solve by Gaussian elimination. Fast, margin-free,
+ * and transparent — but it ignores point differentials entirely.
  *
  * Equation from RATING_ATLAS.md #7; solved with gaussSolve.
  */
@@ -204,13 +205,15 @@ export function colleyRatings(games: readonly TeamGame[]): RatingMap {
     const a = idx[g.away]!
     C[h]![a]! -= 1
     C[a]![h]! -= 1
+    C[h]![h]! += 1
+    C[a]![a]! += 1
     const hw = g.homeScore > g.awayScore ? 1 : 0
     const aw = g.awayScore > g.homeScore ? 1 : 0
     b[h]! += 0.5 * (hw - aw)
     b[a]! += 0.5 * (aw - hw)
   }
-  // (C + I)
-  for (let i = 0; i < n; i++) C[i]![i]! += 1
+  // (2I + D_n - N): diagonal entry becomes 2 + n_i
+  for (let i = 0; i < n; i++) C[i]![i]! += 2
   const r = gaussSolve(C, b)
   const out: RatingMap = {}
   teams.forEach((t, i) => (out[t] = r[i]!))

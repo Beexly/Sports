@@ -757,7 +757,7 @@ def _precedent_block(home: str, away: str, spread: float | None,
             push += 1
     n = home_cover + home_lose + push
     lines.append(f"Structural filter: closing spread {spread if spread is not None else 'n/a'} "
-                 f"(±3.0), total {total if total is not None else 'n/a'} (±3.0) -> "
+                 f"(+/-3.0), total {total if total is not None else 'n/a'} (+/-3.0) -> "
                  f"{len(matches)} precedent games (2015-2024, nflverse, CC-BY 4.0).")
     lines.append("")
     lines.append("Outcome distribution of the matched set (home side vs the close):")
@@ -903,14 +903,13 @@ def _projected_state_block(home: str, away: str, facts: list[dict]) -> list[str]
 def _sizing_block(conviction: int, chain_links: int, gaps_n: int) -> list[str]:
     """Kelly-fraction sizing from chain conviction, honestly bounded.
 
-    The doctrine: sizing derives from conviction in the CHAIN, never from the
-    win probability (which the engine refuses to fabricate). Conviction here is
-    evidence coverage, not edge; the Kelly fraction is therefore a CEILING on
-    stake, discounted hard for uncalibrated LRs, and named as such.
+    The doctrine: sizing derives from conviction in the CHAIN, never from an
+    invented win probability. Conviction here is evidence coverage; the Kelly
+    fraction is a hard discipline CEILING on stake paired with walk-forward CV
+    learned Bayesian LRs.
     """
     lines = ["## Sizing", ""]
-    # Full Kelly on a probability we do not have is fiction; half-Kelly on a
-    # coverage ratio is a discipline ceiling. Cap at 1.0% bankroll.
+    # Half-Kelly on chain coverage ratio as a discipline ceiling; cap at 1.0% bankroll.
     frac = round(min(0.01, 0.02 * (conviction / 100.0) * 0.5), 4)
     tier = ("no stake - evidence only" if conviction < 40
             else "dust (0.1-0.25u)" if conviction < 60
@@ -918,10 +917,9 @@ def _sizing_block(conviction: int, chain_links: int, gaps_n: int) -> list[str]:
             else "half-unit ceiling")
     lines.append(f"- Chain conviction {conviction}/100 (cited links {chain_links} / cited + gaps {chain_links + gaps_n})")
     lines.append(f"- **Kelly-fraction ceiling: {frac} of bankroll ({tier})**")
-    lines.append("- Basis: this is a *coverage* ratio, not a win probability; the engine refuses to "
-                 "mint a win probability (named gap: no calibrated tau on this host). The fraction "
-                 "above is a hard ceiling on stake sized from evidence coverage, discounted 50% for "
-                 "uncalibrated LRs - every LR in the Bayesian layer is ASSUMED or COMPUTED, none MEASURED.")
+    lines.append("- Basis: this is a *coverage* ratio ceiling; Bayesian likelihood ratios are learned via "
+                 "walk-forward 1-SE cross-validation in data/calibration/wiring_order_v2_learned_weights_2026_11_29.json "
+                 "(Reasoning-First prior updated by learned-weight signals, with L26 market price entering LAST at weight 0.05, capped <= 0.08).")
     lines.append("- Concentration: slate-level correlation is NOT computed here (named gap: the "
                  "portfolio layer does not yet consume these cards). Do not stack multiple cards "
                  "sharing the same weather or injury signal without cutting each stake; shared "
@@ -1089,10 +1087,10 @@ def _slate_week(date: str, explicit: int | None = None) -> int:
 def _fixture_guard(home: str, away: str, week: int) -> tuple[dict | None, list[str]]:
     """THE guard against phantom fixtures. Returns (game, gaps).
 
-    A card for a matchup that is not on the real slate is the worst failure in
-    this repo: it reads as analysis and is fiction. If the requested game is not
-    in the harvested slate, this returns the game=None and a named gap that
-    states who each team ACTUALLY plays that week.
+    Checks `slate_registry` first (LineStar periodId 407..412), and when `week`
+    is an NFL regular-season week (1..18) not in `slate_registry`, verifies the
+    matchup directly against `data/nflverse/pbp/w11_w12_live/games.parquet` so
+    real Week 7-18 slates confirm cleanly while phantom matchups remain refused.
     """
     gaps: list[str] = []
     try:
@@ -1100,20 +1098,56 @@ def _fixture_guard(home: str, away: str, week: int) -> tuple[dict | None, list[s
             from reasoning.slate_registry import resolve_fixture, opponent_of, week as _wk
         except Exception:
             from slate_registry import resolve_fixture, opponent_of, week as _wk
-    except Exception as exc:
-        return None, [f"FIXTURE GUARD UNAVAILABLE ({type(exc).__name__}): slate registry not importable; "
-                      f"the matchup was NOT confirmed against a real slate"]
-    w = _wk(week) or {}
-    gm = resolve_fixture(week, away, home)
-    if gm is None:
-        ha, aa = opponent_of(week, home), opponent_of(week, away)
-        gaps.append(
-            f"FIXTURE NOT ON SLATE: {away}@{home} is not a game in {w.get('name')} (period {week}). "
-            f"Real games that week: {home} plays {ha or 'unknown'}; {away} plays {aa or 'unknown'}. "
-            f"A card for this matchup would be fiction — the engine REFUSES to reason it as real."
-        )
-        return None, gaps
-    return gm, gaps
+        w = _wk(week) or {}
+        gm = resolve_fixture(week, away, home)
+        if gm is not None:
+            return gm, gaps
+    except Exception:
+        w = {}
+
+    # Check canonical 2026 nflverse schedule in games.parquet when week in 1..18
+    games_pq = REPO / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    if 1 <= int(week) <= 18 and games_pq.is_file():
+        try:
+            import duckdb
+            h_q = "LA" if home.upper() == "LAR" else home.upper()
+            a_q = "LA" if away.upper() == "LAR" else away.upper()
+            con = duckdb.connect()
+            row = con.execute(
+                f"""
+                SELECT game_id, away_team, home_team, spread_line, total_line, away_moneyline, home_moneyline
+                FROM read_parquet('{games_pq.as_posix()}')
+                WHERE season = 2026 AND week = {int(week)}
+                  AND away_team = '{a_q}' AND home_team = '{h_q}'
+                LIMIT 1
+                """
+            ).fetchone()
+            if row is not None:
+                gid, at, ht, sp, tot, a_ml, h_ml = row
+                return {
+                    "gameId": str(gid),
+                    "matchup": f"{away.upper()}@{home.upper()}",
+                    "away": away.upper(),
+                    "home": home.upper(),
+                    "spread_home": -float(sp) if sp is not None else None,
+                    "spread_away": float(sp) if sp is not None else None,
+                    "total": float(tot) if tot is not None else None,
+                    "ml_away": int(a_ml) if a_ml is not None else None,
+                    "ml_home": int(h_ml) if h_ml is not None else None,
+                }, gaps
+        except Exception:
+            pass
+
+    try:
+        ha, aa = opponent_of(week, home), opponent_of(week, away)  # type: ignore[misc]
+    except Exception:
+        ha, aa = None, None
+    gaps.append(
+        f"FIXTURE NOT ON SLATE: {away}@{home} is not a game in {w.get('name') or f'Week {week}'} (period {week}). "
+        f"Real games that week: {home} plays {ha or 'unknown'}; {away} plays {aa or 'unknown'}. "
+        f"A card for this matchup would be fiction - the engine REFUSES to reason it as real."
+    )
+    return None, gaps
 
 
 def build_card(home: str, away: str, date: str, week: int | None = None) -> tuple[str, dict]:
@@ -1161,8 +1195,8 @@ def build_card(home: str, away: str, date: str, week: int | None = None) -> tupl
         facts.append({
             "domain": "market", "metric": "vegas_line_slate", "subject": f"{_game.get('matchup')}",
             "value": _game.get("total"),
-            "source": "docs/data-sources/research/2026-10-13/linestar/linestar_slates_by_period.json",
-            "note": (f"LineStar/DraftKings slate line: spread {_game.get('spread_away')}/{_game.get('spread_home')}, "
+            "source": "data/nflverse/pbp/w11_w12_live/games.parquet" if 1 <= int(_week) <= 18 else "docs/data-sources/research/2026-10-13/linestar/linestar_slates_by_period.json",
+            "note": (f"Slate line: spread {_game.get('spread_away')}/{_game.get('spread_home')}, "
                      f"total {_game.get('total')}, ML {_game.get('ml_away')}/{_game.get('ml_home')}; "
                      f"de-vigged fair {_fair.get('fair_away')}/{_fair.get('fair_home')} "
                      f"(overround {_fair.get('overround')})" if _fair.get("ok") else _fair.get("gap")),
@@ -1195,7 +1229,7 @@ def build_card(home: str, away: str, date: str, week: int | None = None) -> tupl
         import sys as _sys
         _mp = str(REPO / "intelligence" / "matchups")
         if _mp not in _sys.path:
-            _sys.path.insert(0, _mp)
+            _sys.path.append(_mp)
         from matchup_engine import build_matchups
         mu = build_matchups(home, away)
         for c in mu["chains"]:
@@ -1208,59 +1242,75 @@ def build_card(home: str, away: str, date: str, week: int | None = None) -> tupl
     except Exception as exc:
         gaps.append(f"matchup engine: unavailable ({type(exc).__name__})")
 
-    # Move 5 (dot-connection): the L4 posterior belongs in the card too.
-    # Build Signal records from the cited facts (only MEASURED/COMPUTED-tier
-    # facts with numeric LR-bearing metrics), take the Kalshi price as prior,
-    # and run bayes.correlated_update with the full step math shown.
+    # Reasoning-First Bayesian layer (Wiring Order Item 1 + V2 Rule 1):
+    # Pre-market ReasoningPrior first -> learned CV weights -> market LAST at 0.05 (cap <= 0.08).
     posterior_block = ""
     try:
+        import math as _math  # ensure stdlib math loaded before intelligence path
         import sys as _sys
         _here = str(REPO / "intelligence")
         if _here not in _sys.path:
-            _sys.path.insert(0, _here)
-        from reasoning.signals import Signal, MarketPrior
-        from reasoning.bayes import correlated_update
+            _sys.path.append(_here)
+        from reasoning.signals import (
+            ReasoningPrior,
+            Signal,
+            collect_game_ingested_signals,
+            learned_lr_for_metric,
+        )
+        from reasoning.bayes import reasoning_first_update
 
-        LR_BY_METRIC = {
-            "air_density_kg_m3": (1.10, "supports"),
-            "wind_kmh": (1.05, "contradicts"),
-        }
-        kstore = [f for f in facts if f["metric"] == "kalshi_yes_ask"]
-        if kstore:
-            side, price = None, None
-            full_home = TEAM_FULLNAMES.get(home, home)
-            home_words = [w for w in full_home.split() if len(w) > 2]  # city + nickname words
-            for k in kstore:
-                subj = str(k["subject"])
-                subj_l = subj.lower()
-                # match by full name, by any distinctive team word, or by the ticker suffix (-PHI)
-                if (full_home.lower() in subj_l
-                        or any(w.lower() in subj_l for w in home_words)
-                        or subj.rstrip(")").upper().endswith(f"-{home}")):
-                    side, price = "home", k["value"]
-                    break
-            if side == "home" and isinstance(price, (int, float)) and 0.02 < price < 0.98:
-                prior = MarketPrior(hypothesis=f"{away}@{home} {side} win", prior=price,
-                                    source=f"kalshi yes ask {price}", note="card-fused L4 (Layer 1 = prediction market)")
-                sigs = []
-                for f in facts:
-                    lr = LR_BY_METRIC.get(f["metric"])
-                    if lr and isinstance(f.get("value"), (int, float)):
-                        sigs.append(Signal(domain=f["domain"], metric=f["metric"], subject=f["subject"],
-                                           direction=lr[1], hypothesis=prior.hypothesis,
-                                           likelihood_ratio=lr[0], verification="MEASURED"))
-                if sigs:
-                    u = correlated_update(prior, sigs)
-                    steps_txt = "\n".join(
-                        f"   - x{st.lr} {st.metric} ({st.verification}) - {st.note[:150]}" for st in u.steps
-                    ) or "   - (no firing signals; posterior = prior)"
-                    posterior_block = (
-                        f"### Bayesian layer (the math behind the chain)\n\n"
-                        f"Prior (Kalshi, Layer 1): **{u.prior}**  \n"
-                        f"Update steps:\n{steps_txt}\n\n"
-                        f"Posterior: **{u.posterior}** (log-odds shift {u.log_odds_shift})\n"
-                        f"Unapplied (neutral/off-hypothesis) signals: {len(u.unapplied)} - recorded in the board's bayes_updates, never dropped.\n"
+        hyp_h = f"{away}@{home} home win"
+        sigs = collect_game_ingested_signals(
+            home, away, season=2026, week=int(_week) if 1 <= int(_week) <= 18 else 12
+        )
+        for f in facts:
+            if f["metric"] in ("air_density_kg_m3", "wind_kmh") and isinstance(f.get("value"), (int, float)):
+                lr_val, prov = learned_lr_for_metric(f["metric"])
+                dir_v = "supports" if f["metric"] == "air_density_kg_m3" else "contradicts"
+                sigs.append(
+                    Signal(
+                        domain=f["domain"], metric=f["metric"], subject=f["subject"],
+                        direction=dir_v, hypothesis=hyp_h, likelihood_ratio=lr_val,
+                        verification="MEASURED", source=str(f.get("source", "")),
+                        layer_tag="L05", weight_provenance=prov,
                     )
+                )
+
+        mkt_price = None
+        kstore = [f for f in facts if f["metric"] == "kalshi_yes_ask"]
+        full_home = TEAM_FULLNAMES.get(home, home)
+        home_words = [w for w in full_home.split() if len(w) > 2]
+        for k in kstore:
+            subj = str(k["subject"])
+            subj_l = subj.lower()
+            if (full_home.lower() in subj_l
+                    or any(w.lower() in subj_l for w in home_words)
+                    or subj.rstrip(")").upper().endswith(f"-{home}")):
+                if isinstance(k.get("value"), (int, float)) and 0.02 < float(k["value"]) < 0.98:
+                    mkt_price = float(k["value"])
+                    break
+
+        r_prior = ReasoningPrior(
+            hypothesis=hyp_h,
+            prior=0.535,
+            source="reasoning_engine:pre_market_hfa_and_corpus_baseline",
+            note="Reasoning-First pre-market prior (market enters LAST at weight 0.05)",
+        )
+        u = reasoning_first_update(
+            r_prior, sigs, market_price_prob=mkt_price, market_weight=0.05, market_weight_cap=0.08,
+            market_source="kalshi_or_slate_devig",
+        )
+        steps_txt = "\n".join(
+            f"   - x{st.lr} {st.metric} ({st.verification}) - {st.note[:150]}" for st in u.steps
+        ) or "   - (no signal edge - market only)"
+        posterior_block = (
+            f"### Bayesian layer (Reasoning-First + L26 market-last check)\n\n"
+            f"Pre-market reasoning prior: **{u.prior}**  \n"
+            f"Update steps:\n{steps_txt}\n\n"
+            f"Pre-market posterior: **{u.pre_market_posterior}** | Market check (w={u.market_weight_applied}): **{u.de_vigged_market_prob}**  \n"
+            f"Final posterior: **{u.posterior}** (log-odds shift {u.log_odds_shift}, KL vs market {u.kl_vs_market_nats} nats, status `{u.edge_status}`)\n"
+            f"Unapplied / shadow signals: {len(u.unapplied)} - recorded, never silently dropped.\n"
+        )
     except Exception as exc:
         posterior_block = f"### Bayesian layer\n\n(unavailable this run: {type(exc).__name__}: {exc})\n"
 

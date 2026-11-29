@@ -6,6 +6,7 @@ and saves the canonical snapshot to `data/engine/live_dk_odds_and_props_2026_10_
 """
 import argparse
 import concurrent.futures
+from datetime import datetime, timezone
 import json
 import os
 import time
@@ -205,13 +206,24 @@ def fetch_event_props(ev_id: str) -> list[dict]:
                 "market": clean_market_map.get(t_name, t_name),
                 "line": val["line"],
                 "open_line": val["open_line"],
-                "over_odds": val["over_odds"] or "-110",
-                "under_odds": val["under_odds"] or "-110",
+                "over_odds": val["over_odds"],
+                "under_odds": val["under_odds"],
                 "last_updated": val["last_updated"],
             }
         )
     props.sort(key=lambda x: (x["market"], -x["line"]))
     return props
+
+
+def _strip_synthetic_prop_minus110(props_in: list[dict]) -> list[dict]:
+    cleaned = []
+    for p in props_in:
+        cp = dict(p)
+        if cp.get("over_odds") == "-110" and cp.get("under_odds") == "-110":
+            cp["over_odds"] = None
+            cp["under_odds"] = None
+        cleaned.append(cp)
+    return cleaned
 
 
 def main():
@@ -220,11 +232,36 @@ def main():
     args = parser.parse_args()
     out_path = Path(args.out)
 
+    prev_by_id: dict[str, dict] = {}
+    if out_path.is_file():
+        try:
+            prev_doc = json.loads(out_path.read_text(encoding="utf-8"))
+            for pev in prev_doc.get("events", []):
+                if pev.get("event_id"):
+                    prev_by_id[str(pev["event_id"])] = pev
+        except Exception:
+            prev_by_id = {}
+
     sb = fetch_json("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard")
     events_out = []
     for ev in sb.get("events", []):
         ev_id = str(ev["id"])
         short_name = ev.get("shortName", "")
+        st_type = (ev.get("status") or {}).get("type") or {}
+        st_name = str(st_type.get("name") or "")
+
+        # Preserve pre-kickoff lines & props (with any legacy synthetic -110 stripped) for already-started/completed games
+        if st_name != "STATUS_SCHEDULED" and ev_id in prev_by_id and (prev_by_id[ev_id].get("props") or []):
+            preserved = dict(prev_by_id[ev_id])
+            preserved["props"] = _strip_synthetic_prop_minus110(list(preserved.get("props") or []))
+            preserved["props_count"] = len(preserved["props"])
+            events_out.append(preserved)
+            print(
+                f"EVENT {ev_id} | {short_name:10s} | [PRE-KICKOFF PRESERVED] {preserved.get('details', ''):10s} | "
+                f"O/U {preserved.get('over_under')} | ML {preserved.get('away_ml')}/{preserved.get('home_ml')} | Props: {preserved['props_count']}"
+            )
+            continue
+
         comp = (ev.get("competitions") or [{}])[0]
         odds_list = comp.get("odds") or []
         dk = odds_list[0] if odds_list else {}
@@ -238,11 +275,14 @@ def main():
         pc = pc_list[0] if pc_list else {}
 
         props = fetch_event_props(ev_id)
+        if not props and ev_id in prev_by_id and (prev_by_id[ev_id].get("props") or []):
+            props = _strip_synthetic_prop_minus110(list(prev_by_id[ev_id].get("props") or []))
+
         ev_record = {
             "event_id": ev_id,
             "short_name": short_name,
             "date_utc": ev.get("date"),
-            "status_detail": ((ev.get("status") or {}).get("type") or {}).get("shortDetail", ""),
+            "status_detail": st_type.get("shortDetail", ""),
             "away_abbr": (away.get("team") or {}).get("abbreviation", ""),
             "away_name": (away.get("team") or {}).get("displayName", ""),
             "home_abbr": (home.get("team") or {}).get("abbreviation", ""),
@@ -266,9 +306,13 @@ def main():
             f"ML {ev_record['away_ml']}/{ev_record['home_ml']} | Props: {len(props)}"
         )
 
+    fetched_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps({"fetched_at_utc": sb.get("day", {}), "events": events_out}, indent=2), encoding="utf-8")
-    print(f"\nSaved {len(events_out)} live events + props to {out_path}")
+    out_path.write_text(
+        json.dumps({"fetched_at_utc": fetched_iso, "events": events_out}, indent=2, ensure_ascii=True) + "\n",
+        encoding="utf-8",
+    )
+    print(f"\nSaved {len(events_out)} live events + props to {out_path} (fetched_at_utc={fetched_iso})")
 
 
 if __name__ == "__main__":

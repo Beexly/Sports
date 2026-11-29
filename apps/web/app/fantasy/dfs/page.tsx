@@ -66,7 +66,7 @@ export default async function DfsSuitePage() {
   // preview. When nothing is upcoming the section states that plainly and points
   // at the real schedule instead of recycling an expired week's board.
   const upcomingPreviews = upcomingOnly(getActiveUpcomingWriteups()).filter(
-    (w) => w.windowSlot !== "TNF" && !/JAX\s*@\s*BAL|Jacksonville|Baltimore/i.test(w.matchup),
+    (w) => w.windowSlot !== "TNF" && !/^\s*JAX\s*@\s*BAL\s*$/i.test(w.matchup),
   );
 
   const dfsPackage =
