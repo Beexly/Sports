@@ -33,6 +33,8 @@ export interface SlateGameItem {
   readonly away: string;
   readonly home: string;
   readonly label: string;
+  /** UTC kickoff. Only present when the row came from a verified schedule. */
+  readonly kickoffIso?: string;
 }
 
 export interface ActiveNflSlateBanner {
@@ -148,17 +150,17 @@ export const WEEK12_FINAL_RESULTS: Readonly<Record<string, Week12FinalResult>> =
  * 18:00Z = 1:00 PM ET in late November.
  */
 export const WEEK12_SUNDAY_SCHEDULE: readonly SlateGameItem[] = [
-  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NYJ @ MIA", away: "New York Jets", home: "Miami Dolphins", label: "Sunday Early" },
-  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NO @ CIN", away: "New Orleans Saints", home: "Cincinnati Bengals", label: "Sunday Early" },
-  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NYG @ IND", away: "New York Giants", home: "Indianapolis Colts", label: "Sunday Early" },
-  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "TEN @ JAX", away: "Tennessee Titans", home: "Jacksonville Jaguars", label: "Sunday Early" },
-  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "BAL @ HOU", away: "Baltimore Ravens", home: "Houston Texans", label: "Sunday Early" },
-  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "ATL @ MIN", away: "Atlanta Falcons", home: "Minnesota Vikings", label: "Sunday Early" },
-  { day: "Sun", date: "2026-11-29", timeEt: "4:05 PM ET", matchup: "NE @ LAC", away: "New England Patriots", home: "Los Angeles Chargers", label: "Sunday Late" },
-  { day: "Sun", date: "2026-11-29", timeEt: "4:25 PM ET", matchup: "WAS @ ARI", away: "Washington Commanders", home: "Arizona Cardinals", label: "Sunday Late" },
-  { day: "Sun", date: "2026-11-29", timeEt: "4:25 PM ET", matchup: "SEA @ SF", away: "Seattle Seahawks", home: "San Francisco 49ers", label: "Sunday Late" },
-  { day: "Sun", date: "2026-11-29", timeEt: "8:20 PM ET", matchup: "LV @ CLE", away: "Las Vegas Raiders", home: "Cleveland Browns", label: "Sunday Night" },
-  { day: "Mon", date: "2026-11-30", timeEt: "8:15 PM ET", matchup: "CAR @ TB", away: "Carolina Panthers", home: "Tampa Bay Buccaneers", label: "Monday Night Football" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NYJ @ MIA", away: "New York Jets", home: "Miami Dolphins", label: "Sunday Early", kickoffIso: "2026-11-29T18:00:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NO @ CIN", away: "New Orleans Saints", home: "Cincinnati Bengals", label: "Sunday Early", kickoffIso: "2026-11-29T18:00:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NYG @ IND", away: "New York Giants", home: "Indianapolis Colts", label: "Sunday Early", kickoffIso: "2026-11-29T18:00:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "TEN @ JAX", away: "Tennessee Titans", home: "Jacksonville Jaguars", label: "Sunday Early", kickoffIso: "2026-11-29T18:00:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "BAL @ HOU", away: "Baltimore Ravens", home: "Houston Texans", label: "Sunday Early", kickoffIso: "2026-11-29T18:00:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "ATL @ MIN", away: "Atlanta Falcons", home: "Minnesota Vikings", label: "Sunday Early", kickoffIso: "2026-11-29T18:00:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "4:05 PM ET", matchup: "NE @ LAC", away: "New England Patriots", home: "Los Angeles Chargers", label: "Sunday Late", kickoffIso: "2026-11-29T21:05:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "4:25 PM ET", matchup: "WAS @ ARI", away: "Washington Commanders", home: "Arizona Cardinals", label: "Sunday Late", kickoffIso: "2026-11-29T21:25:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "4:25 PM ET", matchup: "SEA @ SF", away: "Seattle Seahawks", home: "San Francisco 49ers", label: "Sunday Late", kickoffIso: "2026-11-29T21:25:00Z" },
+  { day: "Sun", date: "2026-11-29", timeEt: "8:20 PM ET", matchup: "LV @ CLE", away: "Las Vegas Raiders", home: "Cleveland Browns", label: "Sunday Night", kickoffIso: "2026-11-30T01:20:00Z" },
+  { day: "Mon", date: "2026-11-30", timeEt: "8:15 PM ET", matchup: "CAR @ TB", away: "Carolina Panthers", home: "Tampa Bay Buccaneers", label: "Monday Night Football", kickoffIso: "2026-12-01T01:15:00Z" },
 ] as const;
 
 /**
@@ -523,18 +525,99 @@ const BLACK_FRIDAY_TEAMS = "Denver Broncos @ Pittsburgh Steelers";
 const BLACK_FRIDAY_THANKSGIVING_FINALS =
   "Thanksgiving Finals: CHI 39 @ DET 35, PHI 39 @ DAL 38, BUF 13 vs KC 10, LAR 26 vs GB 13.";
 
+/**
+ * WEEK 12 SUNDAY LIVE-SCHEDULE LAW (named 2026-11-29).
+ *
+ * Read on the live /matchups page at 3:47 PM ET on Sunday Nov 29: the banner
+ * said "Week 12 Sunday (10 games) kicks off Sun Nov 29 at 1:00 PM ET" while all
+ * six 1:00 games were in the third quarter. The banner knew time (it already
+ * distinguished "Today" / "Live" / "Final" for Black Friday) but not this
+ * slate, so it repeated a future tense all afternoon. A public page may not
+ * describe a kicked-off window as upcoming, the same law ./pregame-lane.ts
+ * enforces on the board lanes.
+ *
+ * Windows are derived from the verified kickoff times in
+ * `WEEK12_SUNDAY_SCHEDULE` (ESPN artifact, UTC): 18:00Z = 1:00 PM ET.
+ */
+export const WEEK12_EARLY_KICKOFF_UTC_MS = Date.parse("2026-11-29T18:00:00Z");
+export const WEEK12_LATE_KICKOFF_UTC_MS = Date.parse("2026-11-29T21:05:00Z");
+export const WEEK12_SNF_KICKOFF_UTC_MS = Date.parse("2026-11-30T01:20:00Z");
+export const WEEK12_MNF_KICKOFF_UTC_MS = Date.parse("2026-12-01T01:15:00Z");
+export const WEEK12_WINDOW_CLOSE_UTC_MS = Date.parse("2026-12-01T04:30:00Z");
+
+export type Week12SundayWindow = "PRE_KICKOFF" | "EARLY" | "LATE" | "SNF" | "MNF" | "CLOSED";
+
+export function resolveWeek12SundayWindow(now: Date): Week12SundayWindow {
+  const ms = now.getTime();
+  if (ms < WEEK12_EARLY_KICKOFF_UTC_MS) return "PRE_KICKOFF";
+  if (ms < WEEK12_LATE_KICKOFF_UTC_MS) return "EARLY";
+  if (ms < WEEK12_SNF_KICKOFF_UTC_MS) return "LATE";
+  if (ms < WEEK12_MNF_KICKOFF_UTC_MS) return "SNF";
+  if (ms < WEEK12_WINDOW_CLOSE_UTC_MS) return "MNF";
+  return "CLOSED";
+}
+
+/** True once a schedule row's verified kickoff has passed. Unknown kickoff -> false. */
+export function isSlateGameKickedOff(game: SlateGameItem, now: Date): boolean {
+  if (game.kickoffIso === undefined) return false;
+  const ms = Date.parse(game.kickoffIso);
+  return Number.isFinite(ms) && now.getTime() >= ms;
+}
+
+function week12SundayStatusClause(window: Week12SundayWindow): string {
+  switch (window) {
+    case "PRE_KICKOFF":
+      return `Week 12 Sunday (${WEEK12_SUNDAY_ONLY_GAMES.length} games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`;
+    case "EARLY":
+      return "Week 12 Sunday is under way: the 1:00 PM ET window has kicked off; NE @ LAC at 4:05 PM ET and WAS @ ARI plus SEA @ SF at 4:25 PM ET follow, then LV @ CLE at 8:20 PM ET and MNF CAR @ TB Mon at 8:15 PM ET.";
+    case "LATE":
+      return "Week 12 Sunday late window is under way: NE @ LAC (4:05 PM ET) and WAS @ ARI plus SEA @ SF (4:25 PM ET); Sunday Night Football LV @ CLE at 8:20 PM ET, then MNF CAR @ TB Mon at 8:15 PM ET.";
+    case "SNF":
+      return "Week 12 Sunday has kicked off through both afternoon windows; Sunday Night Football LV @ CLE at 8:20 PM ET, then MNF CAR @ TB Mon at 8:15 PM ET.";
+    case "MNF":
+      return "Monday Night Football CAR @ TB kicked off at 8:15 PM ET; it closes Week 12.";
+    case "CLOSED":
+      return "Week 12 closed with Monday Night Football CAR @ TB; Week 13 opens Thu Dec 4.";
+  }
+}
+
+function week12SundayHeadline(window: Week12SundayWindow, blackFridayFinal: string): string {
+  switch (window) {
+    case "PRE_KICKOFF":
+      return `Black Friday Final: ${blackFridayFinal}`;
+    case "EARLY":
+      return "Week 12 Sunday: the 1:00 PM ET window is under way";
+    case "LATE":
+      return "Week 12 Sunday: the late window is under way";
+    case "SNF":
+      return "Week 12 Sunday: Sunday Night Football LV @ CLE";
+    case "MNF":
+      return "Monday Night Football: CAR @ TB";
+    case "CLOSED":
+      return "Week 12 complete: Week 13 opens Thu Dec 4";
+  }
+}
+
 export function resolveActiveNflSlateBanner(
   now: Date = new Date(),
   mnfFinal = false,
 ): ActiveNflSlateBanner {
   if (now.getTime() >= WEEK12_SUNDAY_BANNER_UTC_MS) {
     const blackFridayFinal = WEEK12_FINAL_RESULTS["DEN @ PIT"]?.scoreLine ?? "DEN 5 @ PIT 27";
+    // WEEK 12 SUNDAY LIVE-SCHEDULE LAW: this branch used to print one static
+    // "kicks off Sun Nov 29 at 1:00 PM ET" sentence for the whole weekend. Live
+    // 2026-11-29 20:47Z (3:47 PM ET) it was still saying that with every 1:00
+    // game in the third quarter. Track the window instead.
+    const sundayWindow = resolveWeek12SundayWindow(now);
     return {
       phase: "WEEK_12_SUNDAY",
       week: 12,
-      eyebrow: "Active NFL Slate | Week 12 Sunday & MNF",
-      headline: `Week 12 Sunday Main Slate (${WEEK12_SUNDAY_ONLY_GAMES.length} Games) + MNF CAR @ TB`,
-      summary: `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. Week 12 Sunday (${WEEK12_SUNDAY_ONLY_GAMES.length} games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`,
+      eyebrow:
+        sundayWindow === "PRE_KICKOFF"
+          ? "Active NFL Slate | Week 12 Sunday & MNF"
+          : "Active NFL Slate | Week 12 Sunday",
+      headline: week12SundayHeadline(sundayWindow, blackFridayFinal),
+      summary: `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. ${week12SundayStatusClause(sundayWindow)}`,
       games: WEEK12_SUNDAY_SCHEDULE,
     };
   }
