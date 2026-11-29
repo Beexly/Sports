@@ -200,12 +200,19 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
     games_with_engine_priors = 0
     market_only_candidates = 0
     splits_map: dict[tuple[str, str], dict] = {}
+    rosters_2026_map: dict[str, dict] = {}
+    bm97_doc: dict = {}
     try:
         from intelligence.calibration.betting_market_microstructure_2026 import load_public_betting_splits_2026
+        from intelligence.reasoning.book_methods_97files_suite import load_97files_methods_audit
+        from intelligence.reasoning.layers.layer_registry import _load_dynamic_tables
         from intelligence.reasoning.wave5_information_and_monitoring import armstrong_cascade_reading as _acr
         splits_map = load_public_betting_splits_2026()
+        rosters_2026_map = (_load_dynamic_tables().get("espn_rosters_2026") or {})
+        bm97_doc = load_97files_methods_audit()
     except Exception:
         _acr = None
+    lrmc_ratings = ((bm97_doc.get("methods") or {}).get("kvam_sokol_lrmc_2026") or {}).get("ratings_by_team") or {}
     for g in games:
         priors, pgaps = priors_for_game(g["odds"], g["away"], g["home"])
         game_signals = signals_for_game(g["away"] or "?", g["home"] or "?", wk, sn)
@@ -227,7 +234,9 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
                 market_only_candidates += 1
         aw_u = (g["away"] or "?").upper()
         hm_u = (g["home"] or "?").upper()
-        sp_entry = splits_map.get(( {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(aw_u, aw_u), {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(hm_u, hm_u) ))
+        aw_nv = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(aw_u, aw_u)
+        hm_nv = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}.get(hm_u, hm_u)
+        sp_entry = splits_map.get((aw_nv, hm_nv))
         if sp_entry is not None and rb:
             rb["public_betting_split_2026"] = sp_entry
             if _acr is not None:
@@ -239,6 +248,14 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
                         ticket_pct=sp_entry.get("ml_home_ticket_pct"),
                         money_pct=sp_entry.get("ml_home_money_pct"),
                     )
+        pi_h = float((lrmc_ratings.get(hm_nv) or {}).get("stationary_prob") or 0.0)
+        pi_a = float((lrmc_ratings.get(aw_nv) or {}).get("stationary_prob") or 0.0)
+        if rb and (pi_h + pi_a) > 0:
+            rb["lrmc_markov_prob_home"] = round(pi_h / (pi_h + pi_a), 6)
+        rh_d = rosters_2026_map.get(hm_nv)
+        ra_d = rosters_2026_map.get(aw_nv)
+        if rb and rh_d and ra_d:
+            rb["espn_roster_injured_delta"] = int(rh_d.get("injured_players", 0)) - int(ra_d.get("injured_players", 0))
         doc["away"] = g["away"] or "?"
         doc["home"] = g["home"] or "?"
         doc["matchup"] = f"{g['away'] or '?'}@{g['home'] or '?'}"
@@ -321,8 +338,20 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
             "loaders": {k: {"e_value": v["e_value"], "spc_drift_alert": v["spc_drift_alert"]} for k, v in (fh.get("loaders") or {}).items()},
         }
         cs_audit = csiszar_shields_evidence_audit(p_obs=0.58, p_null=0.50, n=5065, k_params=2)
+        m97 = bm97_doc.get("methods") or {}
+        bm97_meta = {
+            "path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
+            "refit_cadence": bm97_doc.get("refit_cadence"),
+            "krippendorff_alpha_slate": (m97.get("krippendorff_alpha_slate") or {}).get("alpha"),
+            "odonoghue_icc_2_1": (m97.get("odonoghue_epa_reliability") or {}).get("icc_2_1"),
+            "stark_woods_mmse_rho1": (m97.get("stark_woods_mmse_2026") or {}).get("wiener_mmse_optimal_recency_weight_rho1"),
+            "field_max_vif": (m97.get("field_montgomery_vif_ml") or {}).get("max_vif"),
+            "walsh_joshi_doctrine": (m97.get("walsh_joshi_2024_model_selection") or {}).get("doctrine_verdict"),
+            "kaunitz_outlier_count": (m97.get("kaunitz_2017_multibook_2026") or {}).get("outlier_count"),
+            "espn_rosters_2026_teams_loaded": len(rosters_2026_map),
+        }
     except Exception:
-        pass
+        bm97_meta = None
     return {
         "generated_utc": now,
         "sport": sport,
@@ -341,6 +370,7 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
         "online_weights_artifact": online_wt_meta,
         "learned_weights_v2_artifact": learned_wt_v2_meta,
         "market_microstructure_artifact": micro_meta,
+        "book_methods_97files_artifact": bm97_meta,
         "feed_health_martingale_artifact": feed_mart_meta,
         "csiszar_shields_smoother_audit": cs_audit,
         "games": out_games,

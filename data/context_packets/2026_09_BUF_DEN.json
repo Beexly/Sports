@@ -21609,6 +21609,34 @@
         "away_cluster_injuries": 0,
         "injuries_status": "measured_injuries_2026_wk9",
         "availability_adjustment": 0.006589,
+        "espn_roster_depth_2026": {
+          "home": {
+            "total_players": 81,
+            "active_players": 56,
+            "injured_players": 17,
+            "mean_age": 26.77,
+            "mean_experience_years": 4.11,
+            "offense_count": 28,
+            "defense_count": 26,
+            "special_teams_count": 3,
+            "qb_count": 3,
+            "ol_count": 15
+          },
+          "away": {
+            "total_players": 72,
+            "active_players": 55,
+            "injured_players": 10,
+            "mean_age": 26.43,
+            "mean_experience_years": 4.28,
+            "offense_count": 24,
+            "defense_count": 29,
+            "special_teams_count": 3,
+            "qb_count": 2,
+            "ol_count": 12
+          },
+          "injured_delta_home_minus_away": 7,
+          "source": "data/nflverse/espn_rosters_2026_11_27.csv"
+        },
         "sunday_0320am_x_api_inactives_and_elevations": {
           "posts_routed": 250,
           "sunday_0320am_inactives_gate_verified": true,
@@ -28775,7 +28803,24 @@
           "formations_dictionary": 20,
           "down_distance_priors": 15
         },
-        "scheme_advantage_delta": -0.02326
+        "scheme_advantage_delta": -0.02326,
+        "kvam_sokol_lrmc_2026": {
+          "home_rank": 10,
+          "away_rank": 19,
+          "home_stationary_prob": 0.03318192,
+          "away_stationary_prob": 0.03090341,
+          "lrmc_prob_home": 0.517777,
+          "logistic_margin_beta": 0.025466
+        },
+        "odonoghue_epa_reliability": {
+          "n": 32,
+          "icc_2_1": 0.364074,
+          "tem": 0.073879,
+          "swc": 0.018465,
+          "signal_to_noise_swc_over_tem": 0.249933,
+          "split": "2026_odd_vs_even_weeks_team_off_epa"
+        },
+        "stark_woods_mmse_rho1": 0.137028
       },
       "confidence": 0.728,
       "provenance": {
@@ -50409,6 +50454,33 @@
         "warehouse_records_verified": 79298,
         "target_herfindahl_concentration": 0.221666,
         "active_player_gp_denominator_enforced": true,
+        "espn_roster_depth_2026": {
+          "home": {
+            "total_players": 81,
+            "active_players": 56,
+            "injured_players": 17,
+            "mean_age": 26.77,
+            "mean_experience_years": 4.11,
+            "offense_count": 28,
+            "defense_count": 26,
+            "special_teams_count": 3,
+            "qb_count": 3,
+            "ol_count": 15
+          },
+          "away": {
+            "total_players": 72,
+            "active_players": 55,
+            "injured_players": 10,
+            "mean_age": 26.43,
+            "mean_experience_years": 4.28,
+            "offense_count": 24,
+            "defense_count": 29,
+            "special_teams_count": 3,
+            "qb_count": 2,
+            "ol_count": 12
+          },
+          "source": "data/nflverse/espn_rosters_2026_11_27.csv"
+        },
         "layer_domain_signal": 0.221666,
         "competitor_floor_92_metrics_l20": {
           "true_opportunity_value_score_tovs": 0.7733,
@@ -66193,6 +66265,14 @@
           "well_calibrated": true
         },
         "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+        "book_methods_97files_audit": {
+          "artifact_path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
+          "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+          "krippendorff_alpha_slate": 0.041667,
+          "walsh_joshi_doctrine": "SELECT_BY_CALIBRATION_NOT_ACCURACY",
+          "field_vif_max": 1.8573,
+          "kaunitz_post_vig_outliers": 70
+        },
         "refit_cadence": "weekly_tuesday_post_mnf_settlement",
         "post_price_check_signal": -0.275401,
         "e_value": 0.932653,

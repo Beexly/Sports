@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T08:20:00.955720+00:00",
+ "generated_utc": "2026-11-29T08:59:13.432040+00:00",
  "sport": "football/nfl",
  "week": 13,
  "season": 2026,
@@ -116,6 +116,17 @@
   "clv_2026_close_brier": 0.208964,
   "splits_2026_matchups": 163,
   "vakyr_observations": 267529
+ },
+ "book_methods_97files_artifact": {
+  "path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
+  "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+  "krippendorff_alpha_slate": 0.041667,
+  "odonoghue_icc_2_1": 0.364074,
+  "stark_woods_mmse_rho1": 0.137028,
+  "field_max_vif": 1.8573,
+  "walsh_joshi_doctrine": "SELECT_BY_CALIBRATION_NOT_ACCURACY",
+  "kaunitz_outlier_count": 70,
+  "espn_rosters_2026_teams_loaded": 32
  },
  "feed_health_martingale_artifact": {
   "path": "data/ops/feed_health_martingales_2026_11_29.json",
@@ -1248,7 +1259,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.507171,
+    "espn_roster_injured_delta": 3
    },
    "post_market_book_signals": [
     {
@@ -2384,7 +2397,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.524331,
+    "espn_roster_injured_delta": -6
    },
    "post_market_book_signals": [
     {
@@ -3505,7 +3520,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.514298,
+    "espn_roster_injured_delta": 7
    },
    "post_market_book_signals": [
     {
@@ -4614,7 +4631,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.484703,
+    "espn_roster_injured_delta": 4
    },
    "post_market_book_signals": [
     {
@@ -5723,7 +5742,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.516899,
+    "espn_roster_injured_delta": 3
    },
    "post_market_book_signals": [
     {
@@ -6805,7 +6826,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.474298,
+    "espn_roster_injured_delta": -7
    },
    "post_market_book_signals": [
     {
@@ -7831,7 +7854,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.454173,
+    "espn_roster_injured_delta": -8
    },
    "post_market_book_signals": [],
    "note": "Withheld. analyze() DATA-GAP on coaching_scheme, qb_behavior; no probability was substituted. The ranked board below is still emitted; a withhold is not a terminal silence.",
@@ -9011,7 +9036,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.586052,
+    "espn_roster_injured_delta": -10
    },
    "post_market_book_signals": [
     {
@@ -10190,7 +10217,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.565812,
+    "espn_roster_injured_delta": 5
    },
    "post_market_book_signals": [
     {
@@ -11200,7 +11229,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.489352,
+    "espn_roster_injured_delta": 2
    },
    "post_market_book_signals": [
     {
@@ -12340,7 +12371,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.54265,
+    "espn_roster_injured_delta": -9
    },
    "post_market_book_signals": [
     {
@@ -13462,7 +13495,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.530953,
+    "espn_roster_injured_delta": 6
    },
    "post_market_book_signals": [
     {
@@ -13721,7 +13756,7 @@
       "engine_prior": 0.4962,
       "pre_market_posterior": 0.4626,
       "posterior": 0.4773,
-      "market_devig_prior": 0.7369,
+      "market_devig_prior": 0.7368,
       "conformal_band": {
        "calibrated_prob": 0.4635,
        "lower": 0.3466,
@@ -13731,7 +13766,7 @@
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.151525,
+      "kl_vs_market_nats": 0.151391,
       "bayesian_information_reward": {
        "model_prob": 0.4773,
        "prior_prob": 0.4962,
@@ -13750,7 +13785,7 @@
       "e_value": 0.996627,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.2596,
+       "edge_abs": 0.2595,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -13800,15 +13835,15 @@
       "update_steps": 3,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.7369,
+       "market_devig_prob": 0.7368,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4626,
        "post_market_posterior": 0.4773,
-       "edge_vs_market": -0.2743,
+       "edge_vs_market": -0.2742,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -330/+265 de-vig"
+       "market_source": "espn-inline DraftKings -329/+265 de-vig"
       },
       "edge_label": "signal_backed"
      },
@@ -13823,18 +13858,18 @@
       "engine_prior_home": 0.4962,
       "pre_market_posterior_home": 0.4626,
       "posterior_home": 0.4773,
-      "market_devig_home": 0.7369,
+      "market_devig_home": 0.7368,
       "market_price_check_home": {
        "entered_last": true,
-       "market_devig_prob": 0.7369,
+       "market_devig_prob": 0.7368,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4626,
        "post_market_posterior": 0.4773,
-       "edge_vs_market": -0.2743,
+       "edge_vs_market": -0.2742,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -330/+265 de-vig"
+       "market_source": "espn-inline DraftKings -329/+265 de-vig"
       },
       "conformal_band_home": {
        "calibrated_prob": 0.4635,
@@ -13845,7 +13880,7 @@
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.151525,
+      "kl_vs_market_nats": 0.151391,
       "bayesian_information_reward": {
        "model_prob": 0.4773,
        "prior_prob": 0.4962,
@@ -13873,7 +13908,7 @@
       "e_value": 0.996627,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.2596,
+       "edge_abs": 0.2595,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -13943,37 +13978,37 @@
       "update_steps": 5,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.2631,
+       "market_devig_prob": 0.2632,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5579,
-       "post_market_posterior": 0.5422,
-       "edge_vs_market": 0.2948,
+       "post_market_posterior": 0.5423,
+       "edge_vs_market": 0.2947,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -330/+265 de-vig"
+       "market_source": "espn-inline DraftKings -329/+265 de-vig"
       },
       "edge_label": "signal_backed",
       "engine_prior_away": 0.5038,
       "pre_market_posterior_away": 0.5579,
-      "posterior_away": 0.5422,
-      "market_devig_away": 0.2631,
+      "posterior_away": 0.5423,
+      "market_devig_away": 0.2632,
       "market_price_check_away": {
        "entered_last": true,
-       "market_devig_prob": 0.2631,
+       "market_devig_prob": 0.2632,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5579,
-       "post_market_posterior": 0.5422,
-       "edge_vs_market": 0.2948,
+       "post_market_posterior": 0.5423,
+       "edge_vs_market": 0.2947,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -330/+265 de-vig"
+       "market_source": "espn-inline DraftKings -329/+265 de-vig"
       },
       "conformal_band_away": {
-       "calibrated_prob": 0.5301,
-       "lower": 0.4131,
-       "upper": 0.6471,
+       "calibrated_prob": 0.5302,
+       "lower": 0.4132,
+       "upper": 0.6472,
        "q_hat": 0.117,
        "coverage_target": 0.9,
        "n_cal": 1084,
@@ -14136,15 +14171,15 @@
       "pre_market_posterior": 0.4626,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.7369,
+       "market_devig_prob": 0.7368,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4626,
        "post_market_posterior": 0.4773,
-       "edge_vs_market": -0.2743,
+       "edge_vs_market": -0.2742,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -330/+265 de-vig"
+       "market_source": "espn-inline DraftKings -329/+265 de-vig"
       },
       "signal_contributions": [
        {
@@ -14179,7 +14214,7 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.151525,
+      "kl_vs_market_nats": 0.151391,
       "bayesian_information_reward": {
        "model_prob": 0.4773,
        "prior_prob": 0.4962,
@@ -14200,7 +14235,7 @@
       "hypothesis": "HOU@PIT away win",
       "prior": 0.5038,
       "prior_source": "engine_matchup:HOU@PIT epa_diff=-0.0356 sr_diff=-0.0007 ol_diff=+0.00 hfa=+0.10",
-      "posterior": 0.5422,
+      "posterior": 0.5423,
       "log_odds_shift": 0.2173,
       "steps": [
        {
@@ -14328,15 +14363,15 @@
       "pre_market_posterior": 0.5579,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.2631,
+       "market_devig_prob": 0.2632,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5579,
-       "post_market_posterior": 0.5422,
-       "edge_vs_market": 0.2948,
+       "post_market_posterior": 0.5423,
+       "edge_vs_market": 0.2947,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -330/+265 de-vig"
+       "market_source": "espn-inline DraftKings -329/+265 de-vig"
       },
       "signal_contributions": [
        {
@@ -14361,11 +14396,11 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.174143,
+      "kl_vs_market_nats": 0.174119,
       "bayesian_information_reward": {
-       "model_prob": 0.5422,
+       "model_prob": 0.5423,
        "prior_prob": 0.5038,
-       "expected_reward_under_model_nats": 0.002953,
+       "expected_reward_under_model_nats": 0.002969,
        "prior_echo_zero_verified": false,
        "citation": "Korb & Nicholson, Bayesian AI 2e, Ch. 7"
       },
@@ -14504,7 +14539,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.513742,
+    "espn_roster_injured_delta": -4
    },
    "post_market_book_signals": [
     {
@@ -15671,7 +15708,9 @@
       "sleep_recovery": "sleep_recovery: honest-empty (no athlete sleep dataset in repo; Hooper weak self-report)",
       "nutrition_fueling": "nutrition_fueling: honest-empty (no athlete fueling dataset in repo; masters g/kg were rodent TBI doses)"
      }
-    }
+    },
+    "lrmc_markov_prob_home": 0.528782,
+    "espn_roster_injured_delta": 5
    },
    "post_market_book_signals": [
     {

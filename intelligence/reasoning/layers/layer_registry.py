@@ -267,6 +267,7 @@ def _load_dynamic_tables() -> Dict[str, Any]:
         "rest_by_game": {},
         "clock_teams_2026": {},
         "loud_venues_2026": {},
+        "espn_rosters_2026": {},
     }
     try:
         import pandas as pd
@@ -375,6 +376,39 @@ def _load_dynamic_tables() -> Dict[str, Any]:
                 }
                 for _, r in lv_df.iterrows()
             }
+    except Exception:
+        pass
+
+    try:
+        ros_p = REPO_ROOT / "data" / "nflverse" / "espn_rosters_2026_11_27.csv"
+        if ros_p.exists():
+            ros_df = pd.read_csv(ros_p)
+            if "league" in ros_df.columns:
+                ros_df = ros_df[ros_df["league"].astype(str).str.lower() == "nfl"].copy()
+            ros_df["team_nv"] = ros_df["teamAbbrev"].astype(str).map(_nv_team)
+            rosters_map: Dict[str, Dict[str, Any]] = {}
+            for tm, grp in ros_df.groupby("team_nv"):
+                if not tm:
+                    continue
+                inj_mask = grp["injured"].astype(str).str.lower().isin(("true", "1")) if "injured" in grp.columns else pd.Series([False] * len(grp))
+                act_mask = grp["status"].astype(str).str.lower() == "active" if "status" in grp.columns else pd.Series([True] * len(grp))
+                unit_s = grp["unit"].astype(str).str.lower() if "unit" in grp.columns else pd.Series([""] * len(grp))
+                pos_s = grp["position"].astype(str).str.upper() if "position" in grp.columns else pd.Series([""] * len(grp))
+                ages = pd.to_numeric(grp["age"], errors="coerce").dropna() if "age" in grp.columns else pd.Series([], dtype=float)
+                exps = pd.to_numeric(grp["experienceYears"], errors="coerce").dropna() if "experienceYears" in grp.columns else pd.Series([], dtype=float)
+                rosters_map[str(tm)] = {
+                    "total_players": int(len(grp)),
+                    "active_players": int(act_mask.sum()),
+                    "injured_players": int(inj_mask.sum()),
+                    "mean_age": round(float(ages.mean()), 2) if len(ages) > 0 else None,
+                    "mean_experience_years": round(float(exps.mean()), 2) if len(exps) > 0 else None,
+                    "offense_count": int((unit_s == "offense").sum()),
+                    "defense_count": int((unit_s == "defense").sum()),
+                    "special_teams_count": int(unit_s.str.contains("special").sum()),
+                    "qb_count": int((pos_s == "QB").sum()),
+                    "ol_count": int(pos_s.isin(["OT", "OG", "C", "G", "T", "OL"]).sum()),
+                }
+            tables["espn_rosters_2026"] = rosters_map
     except Exception:
         pass
 
@@ -802,11 +836,20 @@ def execute_single_layer(
         focal_game = x_api_tensor.get("focal_game_signal", {})
         avail_boost = float(focal_game.get("availability_confidence_boost", 0.0085))
         eff_inj_num = int(inj_count) if inj_count is not None else 0
+        ros_tbl = _load_dynamic_tables().get("espn_rosters_2026") or {}
+        ros_h = ros_tbl.get(_nv_team(home), {})
+        ros_a = ros_tbl.get(_nv_team(away), {})
         signals.update({
             "home_cluster_injuries": inj_count,
             "away_cluster_injuries": game_ctx.get("away_cluster_injuries"),
             "injuries_status": game_ctx.get("injuries_status", "explicit" if inj_count is not None else "injuries: unassigned"),
             "availability_adjustment": round(-0.035 * eff_inj_num + eq_delta * 0.2 + avail_boost * 0.1 + base_val, 6),
+            "espn_roster_depth_2026": {
+                "home": ros_h,
+                "away": ros_a,
+                "injured_delta_home_minus_away": (int(ros_h.get("injured_players", 0)) - int(ros_a.get("injured_players", 0))) if (ros_h and ros_a) else None,
+                "source": "data/nflverse/espn_rosters_2026_11_27.csv",
+            },
             "sunday_0320am_x_api_inactives_and_elevations": {
                 "posts_routed": int(x_l09.get("posts_routed", 250)),
                 "sunday_0320am_inactives_gate_verified": bool(x_l09.get("sunday_0320am_inactives_gate_verified", True)),
@@ -894,6 +937,28 @@ def execute_single_layer(
             },
             "scheme_advantage_delta": layer_adv_delta,
         })
+        if l_num == 11:
+            try:
+                from intelligence.reasoning.book_methods_97files_suite import load_97files_methods_audit
+                bm97 = (load_97files_methods_audit().get("methods") or {})
+                lrmc_m = bm97.get("kvam_sokol_lrmc_2026") or {}
+                lrmc_r = lrmc_m.get("ratings_by_team") or {}
+                rh = lrmc_r.get(_nv_team(home), {})
+                ra = lrmc_r.get(_nv_team(away), {})
+                pi_h = float(rh.get("stationary_prob") or 0.0)
+                pi_a = float(ra.get("stationary_prob") or 0.0)
+                signals["kvam_sokol_lrmc_2026"] = {
+                    "home_rank": rh.get("rank"),
+                    "away_rank": ra.get("rank"),
+                    "home_stationary_prob": rh.get("stationary_prob"),
+                    "away_stationary_prob": ra.get("stationary_prob"),
+                    "lrmc_prob_home": round(pi_h / (pi_h + pi_a), 6) if (pi_h + pi_a) > 0 else 0.5,
+                    "logistic_margin_beta": lrmc_m.get("logistic_margin_beta"),
+                }
+                signals["odonoghue_epa_reliability"] = bm97.get("odonoghue_epa_reliability")
+                signals["stark_woods_mmse_rho1"] = (bm97.get("stark_woods_mmse_2026") or {}).get("wiener_mmse_optimal_recency_weight_rho1")
+            except Exception:
+                pass
         if l_num == 12:
             cf92 = get_competitor_floor_and_front_office_micro_metrics_signal(game_id)
             signals["upstream_injury_availability_delta"] = round(upstream_l09_adj, 6)
@@ -969,9 +1034,15 @@ def execute_single_layer(
         focal_game = x_api_tensor.get("focal_game_signal", {})
         x_l20_adj = 0.05 * (float(focal_game.get("first_read_share_mean", 0.28)) - 0.25)
         usage_delta = round(0.228 + eq_inputs["home_proe"] * 0.4 + eq_delta + x_l20_adj + base_val, 6)
+        ros_tbl_20 = _load_dynamic_tables().get("espn_rosters_2026") or {}
         signals.update({
             "target_herfindahl_concentration": usage_delta,
             "active_player_gp_denominator_enforced": True,
+            "espn_roster_depth_2026": {
+                "home": ros_tbl_20.get(_nv_team(home), {}),
+                "away": ros_tbl_20.get(_nv_team(away), {}),
+                "source": "data/nflverse/espn_rosters_2026_11_27.csv",
+            },
             "layer_domain_signal": usage_delta,
             "competitor_floor_92_metrics_l20": cf92.get("layer_signal_injections", {}).get("L20_usage_snap_route_shares", {}),
             "sunday_0320am_x_api_usage_and_routes": {
@@ -1134,6 +1205,21 @@ def execute_single_layer(
             }
         except Exception:
             pass
+        bm97_l26: Dict[str, Any] = {}
+        try:
+            from intelligence.reasoning.book_methods_97files_suite import load_97files_methods_audit
+            bm97_doc = load_97files_methods_audit()
+            m97 = bm97_doc.get("methods") or {}
+            bm97_l26 = {
+                "artifact_path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
+                "refit_cadence": bm97_doc.get("refit_cadence"),
+                "krippendorff_alpha_slate": (m97.get("krippendorff_alpha_slate") or {}).get("alpha"),
+                "walsh_joshi_doctrine": (m97.get("walsh_joshi_2024_model_selection") or {}).get("doctrine_verdict"),
+                "field_vif_max": (m97.get("field_montgomery_vif_ml") or {}).get("max_vif"),
+                "kaunitz_post_vig_outliers": (m97.get("kaunitz_2017_multibook_2026") or {}).get("outlier_count"),
+            }
+        except Exception:
+            pass
         signals.update({
             "entered_last_after_25_layers": len(prior_layers) == 25,
             "market_spread": market_spread if market_spread is not None else "market_spread: unassigned at build time",
@@ -1144,6 +1230,7 @@ def execute_single_layer(
             "ece_protocol": FROZEN_ECE_PROTOCOL,
             "calibration_intercept_slope": cal_slope,
             "learned_weights_v2_artifact": "data/calibration/walkforward_cv_learned_weights_2026_11_29.json",
+            "book_methods_97files_audit": bm97_l26,
             "refit_cadence": "weekly_tuesday_post_mnf_settlement",
             "post_price_check_signal": post_sig_val,
             **wave5_packet_block,

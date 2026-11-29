@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-29T05:58:45.946994+00:00",
+  "generated_utc": "2026-11-29T08:57:19.454463+00:00",
   "step1_sequential_ip_ems": {
     "lineups_built": 5,
     "max_overlap_cap": 4,
@@ -24,6 +24,13 @@
       182.12,
       179.86,
       180.92
+    ],
+    "lineup_stds": [
+      24.68,
+      24.71,
+      23.78,
+      23.7,
+      24.11
     ]
   },
   "step2_claims_verification": {
@@ -84,5 +91,19 @@
     "late_swap_window_active": true,
     "fractional_kelly_cap": 0.05,
     "recommended_bankroll_pct": 0.0079
+  },
+  "bergman_2021_exact_expected_max_audit": {
+    "source": "Bergman et al. (2021, arXiv:2112.07002v1)",
+    "lineup_1_mu_sd": [
+      188.08,
+      24.68
+    ],
+    "lineup_2_mu_sd": [
+      186.55,
+      24.71
+    ],
+    "high_overlap_rho_0_70_expected_max": 194.970639,
+    "diversified_rho_0_10_expected_max": 200.546777,
+    "diversification_ceiling_lift_pts": 5.576138
   }
 }

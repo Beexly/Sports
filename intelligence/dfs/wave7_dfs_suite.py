@@ -110,6 +110,7 @@ def step1_run_sequential_ip_and_ems(num_lineups: int = 5, max_overlap: int = 4) 
         "ems_summary": ems_res,
         "lineup_salaries": [float(lu["salary"].sum()) for lu in lineups],
         "lineup_projections": [round(float(lu["projection"].sum()), 2) for lu in lineups],
+        "lineup_stds": [round(float(math.sqrt(np.sum(lu["std"].to_numpy() ** 2))), 2) for lu in lineups],
     }
 
 
@@ -284,6 +285,8 @@ def step16_dfs_doctrines_check(
 
 
 def main() -> int:
+    from intelligence.reasoning.book_methods_97files_suite import bergman_exact_expected_max_two_lineups
+
     s1 = step1_run_sequential_ip_and_ems(num_lineups=5, max_overlap=4)
     s2 = step2_verify_internal_gpp_claims()
     s3 = step3_cmain7_ownership_calibration()
@@ -291,6 +294,10 @@ def main() -> int:
     s5 = contest_selection_ev(field_size=15000, rake=0.15, entry_fee=20.0, paid_pct=0.20, projected_top_edge_multiplier=1.18)
     s11 = step11_projection_estimator_bakeoff()
     s16 = step16_dfs_doctrines_check(contest_ev_roi=s5["expected_roi"], lineup_variance=1.2)
+    mu1, mu2 = s1["lineup_projections"][0], s1["lineup_projections"][1]
+    sd1, sd2 = s1["lineup_stds"][0], s1["lineup_stds"][1]
+    bergman_high = bergman_exact_expected_max_two_lineups(mu1, sd1, mu2, sd2, rho=0.70)
+    bergman_div = bergman_exact_expected_max_two_lineups(mu1, sd1, mu2, sd2, rho=0.10)
     audit = {
         "generated_utc": pd.Timestamp.now("UTC").isoformat(),
         "step1_sequential_ip_ems": s1,
@@ -300,6 +307,14 @@ def main() -> int:
         "step5_contest_selection": s5,
         "step11_estimator_bakeoff": s11,
         "step16_dfs_doctrines": s16,
+        "bergman_2021_exact_expected_max_audit": {
+            "source": "Bergman et al. (2021, arXiv:2112.07002v1)",
+            "lineup_1_mu_sd": [mu1, sd1],
+            "lineup_2_mu_sd": [mu2, sd2],
+            "high_overlap_rho_0_70_expected_max": bergman_high,
+            "diversified_rho_0_10_expected_max": bergman_div,
+            "diversification_ceiling_lift_pts": round(bergman_div - bergman_high, 6),
+        },
     }
     out_p = REPO_ROOT / "data" / "dfs" / "wave7_dfs_audit_2026_11_28.json"
     out_p.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
