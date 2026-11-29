@@ -176,6 +176,45 @@ async function fetchEspnLiveFallback(): Promise<RawContextSnapshot> {
   };
 }
 
+function isSettledStatus(status: string | undefined): boolean {
+  const s = (status ?? "").toUpperCase();
+  return s.startsWith("STATUS_FINAL") || s === "STATUS_POSTPONED" || s === "STATUS_CANCELED";
+}
+
+/** True when a game has kicked off but the snapshot still shows it unsettled. */
+function hasPastKickoffNonFinalGame(snapshot: RawContextSnapshot, nowMs: number): boolean {
+  return (snapshot.scoreboard?.games ?? []).some((g) => {
+    const kickoff = g.kickoff_utc ? Date.parse(g.kickoff_utc) : NaN;
+    return Number.isFinite(kickoff) && kickoff <= nowMs && !isSettledStatus(g.status);
+  });
+}
+
+/** Take status and scores from the live scoreboard, everything else from disk. */
+function overlayLiveGameStatus(disk: RawContextSnapshot, live: RawContextSnapshot): RawContextSnapshot {
+  const liveById = new Map((live.scoreboard?.games ?? []).map((g) => [g.event_id ?? "", g]));
+  const games = (disk.scoreboard?.games ?? []).map((g) => {
+    const lg = g.event_id ? liveById.get(g.event_id) : undefined;
+    return lg
+      ? { ...g, status: lg.status, home_score: lg.home_score, away_score: lg.away_score }
+      : g;
+  });
+  const statusCounts: Record<string, number> = {
+    STATUS_SCHEDULED: 0,
+    STATUS_IN_PROGRESS: 0,
+    STATUS_FINAL: 0,
+    OTHER: 0,
+  };
+  for (const g of games) {
+    const st = g.status ?? "OTHER";
+    if (st in statusCounts) statusCounts[st] = (statusCounts[st] ?? 0) + 1;
+    else statusCounts.OTHER = (statusCounts.OTHER ?? 0) + 1;
+  }
+  return {
+    ...disk,
+    scoreboard: { ...disk.scoreboard, status_counts: statusCounts, games },
+  };
+}
+
 async function loadContextSnapshot(): Promise<{ source: string; snapshot: RawContextSnapshot }> {
   const now = Date.now();
   if (cachedContext && cachedContext.expiresAt > now) {
@@ -186,8 +225,21 @@ async function loadContextSnapshot(): Promise<{ source: string; snapshot: RawCon
   if (disk) {
     const ts = disk.generated_at_utc ? Date.parse(disk.generated_at_utc) : NaN;
     if (Number.isFinite(ts) && now - ts < STALE_DISK_MS) {
-      cachedContext = { expiresAt: now + MEMORY_CACHE_TTL_MS, source: "disk_snapshot", snapshot: disk };
-      return { source: "disk_snapshot", snapshot: disk };
+      if (!hasPastKickoffNonFinalGame(disk, now)) {
+        cachedContext = { expiresAt: now + MEMORY_CACHE_TTL_MS, source: "disk_snapshot", snapshot: disk };
+        return { source: "disk_snapshot", snapshot: disk };
+      }
+      // Fresh file, stale game states: keep the snapshot's referee, weather and
+      // injury context but take status and scores from ESPN.
+      try {
+        const live = await fetchEspnLiveFallback();
+        const merged = overlayLiveGameStatus(disk, live);
+        cachedContext = { expiresAt: now + MEMORY_CACHE_TTL_MS, source: "disk_snapshot_live_status", snapshot: merged };
+        return { source: "disk_snapshot_live_status", snapshot: merged };
+      } catch {
+        cachedContext = { expiresAt: now + MEMORY_CACHE_TTL_MS, source: "disk_snapshot", snapshot: disk };
+        return { source: "disk_snapshot", snapshot: disk };
+      }
     }
   }
 

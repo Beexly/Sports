@@ -5,6 +5,10 @@ import { Footer } from "@/components/ui/footer";
 import { SharpHoldComparisonPanel } from "@/components/intel/SharpHoldComparisonPanel";
 import { loadEvBoard } from "@/app/api/ev/route";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import { MEMBERSHIP_PRICING } from "@/lib/packages/two-door-offers";
+
+// One price source: /pricing and Whop both charge MEMBERSHIP_PRICING.
+const PRO_MONTHLY_LABEL = `$${MEMBERSHIP_PRICING.foundingMonthlyCents / 100}/mo`;
 
 export const dynamic = "force-dynamic";
 
@@ -159,7 +163,7 @@ export default async function EvScannerPage({
                   Unlock the full real-time Multi-Sport +EV Board &amp; Pick&apos;em Slip Builder
                 </h2>
                 <p className="mt-1 text-xs text-[#C4BFB6]">
-                  Included with GSE Pro ($29/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores, or unlock the active slate pack ($9/$14).
+                  Included with GSE Pro ({PRO_MONTHLY_LABEL}) alongside Sniper 5 NFL plays and DraftKings DFS cores, or unlock the active slate pack.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -173,7 +177,7 @@ export default async function EvScannerPage({
                   href="/pricing"
                   className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Open All {matching.length} Live Edges · $29/mo →
+                  Open All {matching.length} Live Edges · {PRO_MONTHLY_LABEL} →
                 </Link>
                 <a
                   href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
@@ -258,7 +262,7 @@ export default async function EvScannerPage({
                   href="/pricing"
                   className="inline-flex min-h-[42px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Unlock Pro Stacks · $29/mo →
+                  Unlock Pro Stacks · {PRO_MONTHLY_LABEL} →
                 </Link>
               </div>
             </div>
