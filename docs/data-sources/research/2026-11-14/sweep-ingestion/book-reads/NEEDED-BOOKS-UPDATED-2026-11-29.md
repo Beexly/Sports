@@ -2,11 +2,9 @@
 
 ## CLOSED tonight (in hand, read or reading, $0 spent)
 - CASI - Efron and Hastie, Computer Age Statistical Inference (2016). Garrett supplied the PDF 2026-11-29; full read in progress.
+- Muthukrishnan, Data Streams: Algorithms and Applications (published monograph, Foundations and Trends 2005) - CLOSED via Garrett's supplied author manuscript (complete text). Count-Min sketch IS present in the monograph (Section 0.6.1.2, Theorem 10), answering the question the free writeup left open.
 - ISLR, 2nd edition - James, Witten, Hastie, Tibshirani (Springer 2021, first printing). CLOSED via the Charles University mirror of the authors' free edition; fingerprint-verified; dossier landed. (The 2023 corrected printing differs only in errata.)
 - Handbook of Statistical Methods and Analyses in Sports (Albert, Glickman, Swartz, Koning, CRC 2017) - PREVIEW ONLY: Chapter 1 complete plus the full 24-chapter map. Full book still needed (see below).
-
-## Possibly closed tonight - verification running
-- Muthukrishnan, Data Streams: Algorithms and Applications (published monograph, Foundations and Trends 2005). Garrett supplied a stream_book.pdf from an IISc course folder; fingerprint check running. If it is the monograph, this closes and the Count-Min question gets answered from the full text. If not, it stays on the list below.
 
 ## Still missing - the complete list
 ### Causal inference shelf
