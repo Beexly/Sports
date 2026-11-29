@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T09:49:02.981988+00:00",
+ "generated_utc": "2026-11-29T12:21:31.196373+00:00",
  "sport": "football/nfl",
  "week": 13,
  "season": 2026,
@@ -150,6 +150,44 @@
    "brier_constant_base_rate": 0.248833,
    "bin_occupancy_ratio_20": 0.85,
    "known_weaknesses_count": 3
+  },
+  "wave7_forecasting_and_ops_live": {
+   "artifact_path": "data/ops/wave7_queue_audit_2026_11_28.json",
+   "bates_granger_weights": [
+    0.5381,
+    0.4619
+   ],
+   "dm_vs_market_p_value": 0.822718,
+   "judgmental_ledger_net_brier_imp": 0.01217,
+   "pcrk_capability": 3.0684,
+   "van_der_aalst_fitness": 1.0
+  },
+  "wiring_v2_amendment_m_to_af": {
+   "artifact_paths": [
+    "data/calibration/amendment_m_accuracy_2026_11_29.json",
+    "data/calibration/amendment_npq_ratings_gates_2026_11_29.json",
+    "data/calibration/amendment_rstu_models_audit_2026_11_29.json"
+   ],
+   "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+   "m_ij_se": 0.003326,
+   "m_bca_eigenvalue_band": [
+    1.30388,
+    1.55748
+   ],
+   "o_rejection_counts_raw_holm_bh": {
+    "raw": 5,
+    "holm": 5,
+    "bh": 5
+   },
+   "p_schedule_connectivity": 0.2157,
+   "q_burke_falls_on_int": true,
+   "r_block_f_statistic": 126.5539,
+   "s_negbin_beats_poisson_wr": true,
+   "t_gam_dual_model_divergence": 0.008889,
+   "u_oob_test_gap": 0.0166,
+   "aa_winsor_se_reduction_pct": 24.89,
+   "ab_mean_scrimmage_plays": 64.75,
+   "ae_af_citation_audit_pass": true
   }
  },
  "feed_health_martingale_artifact": {
@@ -432,22 +470,22 @@
       "note": "engine matchup spread proxy derived from L4 moneyline/trench/EPA posterior; market price-check entered LAST (cap 0.08)",
       "engine_prior": 0.5036,
       "pre_market_posterior": 0.4811,
-      "posterior": 0.4821,
-      "market_devig_prior": 0.5011,
+      "posterior": 0.4817,
+      "market_devig_prior": 0.4945,
       "conformal_band": {
-       "calibrated_prob": 0.4684,
-       "lower": 0.3515,
-       "upper": 0.5854,
+       "calibrated_prob": 0.468,
+       "lower": 0.3511,
+       "upper": 0.585,
        "q_hat": 0.117,
        "coverage_target": 0.9,
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.000722,
+      "kl_vs_market_nats": 0.000328,
       "bayesian_information_reward": {
-       "model_prob": 0.4821,
+       "model_prob": 0.4817,
        "prior_prob": 0.5036,
-       "expected_reward_under_model_nats": 0.000925,
+       "expected_reward_under_model_nats": 0.000959,
        "prior_echo_zero_verified": false,
        "citation": "Korb & Nicholson, Bayesian AI 2e, Ch. 7"
       },
@@ -462,7 +500,7 @@
       "e_value": 0.997745,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.019,
+       "edge_abs": 0.0128,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -522,15 +560,15 @@
       "update_steps": 4,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.5011,
+       "market_devig_prob": 0.4945,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4811,
-       "post_market_posterior": 0.4821,
-       "edge_vs_market": -0.02,
+       "post_market_posterior": 0.4817,
+       "edge_vs_market": -0.0134,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -109/-108 de-vig"
+       "market_source": "espn-inline DraftKings -106/-111 de-vig"
       },
       "edge_label": "signal_backed"
      },
@@ -544,34 +582,34 @@
       "note": "engine matchup prior updated by ingested signals; market entered LAST as weight=0.05 (cap 0.08) price-check",
       "engine_prior_home": 0.5036,
       "pre_market_posterior_home": 0.4811,
-      "posterior_home": 0.4821,
-      "market_devig_home": 0.5011,
+      "posterior_home": 0.4817,
+      "market_devig_home": 0.4945,
       "market_price_check_home": {
        "entered_last": true,
-       "market_devig_prob": 0.5011,
+       "market_devig_prob": 0.4945,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4811,
-       "post_market_posterior": 0.4821,
-       "edge_vs_market": -0.02,
+       "post_market_posterior": 0.4817,
+       "edge_vs_market": -0.0134,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -109/-108 de-vig"
+       "market_source": "espn-inline DraftKings -106/-111 de-vig"
       },
       "conformal_band_home": {
-       "calibrated_prob": 0.4684,
-       "lower": 0.3515,
-       "upper": 0.5854,
+       "calibrated_prob": 0.468,
+       "lower": 0.3511,
+       "upper": 0.585,
        "q_hat": 0.117,
        "coverage_target": 0.9,
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.000722,
+      "kl_vs_market_nats": 0.000328,
       "bayesian_information_reward": {
-       "model_prob": 0.4821,
+       "model_prob": 0.4817,
        "prior_prob": 0.5036,
-       "expected_reward_under_model_nats": 0.000925,
+       "expected_reward_under_model_nats": 0.000959,
        "prior_echo_zero_verified": false,
        "citation": "Korb & Nicholson, Bayesian AI 2e, Ch. 7"
       },
@@ -584,9 +622,9 @@
        "refit_cadence": "weekly_tuesday_post_mnf_settlement"
       },
       "conformal_band": {
-       "calibrated_prob": 0.4684,
-       "lower": 0.3515,
-       "upper": 0.5854,
+       "calibrated_prob": 0.468,
+       "lower": 0.3511,
+       "upper": 0.585,
        "q_hat": 0.117,
        "coverage_target": 0.9,
        "n_cal": 1084,
@@ -595,7 +633,7 @@
       "e_value": 0.997745,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.019,
+       "edge_abs": 0.0128,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -675,37 +713,37 @@
       "update_steps": 6,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.4989,
+       "market_devig_prob": 0.5055,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5278,
-       "post_market_posterior": 0.5264,
-       "edge_vs_market": 0.0289,
+       "post_market_posterior": 0.5267,
+       "edge_vs_market": 0.0223,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -109/-108 de-vig"
+       "market_source": "espn-inline DraftKings -106/-111 de-vig"
       },
       "edge_label": "signal_backed",
       "engine_prior_away": 0.4964,
       "pre_market_posterior_away": 0.5278,
-      "posterior_away": 0.5264,
-      "market_devig_away": 0.4989,
+      "posterior_away": 0.5267,
+      "market_devig_away": 0.5055,
       "market_price_check_away": {
        "entered_last": true,
-       "market_devig_prob": 0.4989,
+       "market_devig_prob": 0.5055,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5278,
-       "post_market_posterior": 0.5264,
-       "edge_vs_market": 0.0289,
+       "post_market_posterior": 0.5267,
+       "edge_vs_market": 0.0223,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -109/-108 de-vig"
+       "market_source": "espn-inline DraftKings -106/-111 de-vig"
       },
       "conformal_band_away": {
-       "calibrated_prob": 0.5138,
-       "lower": 0.3969,
-       "upper": 0.6308,
+       "calibrated_prob": 0.5142,
+       "lower": 0.3972,
+       "upper": 0.6311,
        "q_hat": 0.117,
        "coverage_target": 0.9,
        "n_cal": 1084,
@@ -771,7 +809,7 @@
       "hypothesis": "KC@LAR home win",
       "prior": 0.5036,
       "prior_source": "engine_matchup:KC@LAR epa_diff=-0.0232 sr_diff=-0.0057 ol_diff=+0.00 hfa=+0.10",
-      "posterior": 0.4821,
+      "posterior": 0.4817,
       "log_odds_shift": -0.0902,
       "steps": [
        {
@@ -891,15 +929,15 @@
       "pre_market_posterior": 0.4811,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.5011,
+       "market_devig_prob": 0.4945,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4811,
-       "post_market_posterior": 0.4821,
-       "edge_vs_market": -0.02,
+       "post_market_posterior": 0.4817,
+       "edge_vs_market": -0.0134,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -109/-108 de-vig"
+       "market_source": "espn-inline DraftKings -106/-111 de-vig"
       },
       "signal_contributions": [
        {
@@ -944,11 +982,11 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.000722,
+      "kl_vs_market_nats": 0.000328,
       "bayesian_information_reward": {
-       "model_prob": 0.4821,
+       "model_prob": 0.4817,
        "prior_prob": 0.5036,
-       "expected_reward_under_model_nats": 0.000925,
+       "expected_reward_under_model_nats": 0.000959,
        "prior_echo_zero_verified": false,
        "citation": "Korb & Nicholson, Bayesian AI 2e, Ch. 7"
       },
@@ -965,7 +1003,7 @@
       "hypothesis": "KC@LAR away win",
       "prior": 0.4964,
       "prior_source": "engine_matchup:KC@LAR epa_diff=-0.0232 sr_diff=-0.0057 ol_diff=+0.00 hfa=+0.10",
-      "posterior": 0.5264,
+      "posterior": 0.5267,
       "log_odds_shift": 0.1259,
       "steps": [
        {
@@ -1107,15 +1145,15 @@
       "pre_market_posterior": 0.5278,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.4989,
+       "market_devig_prob": 0.5055,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5278,
-       "post_market_posterior": 0.5264,
-       "edge_vs_market": 0.0289,
+       "post_market_posterior": 0.5267,
+       "edge_vs_market": 0.0223,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -109/-108 de-vig"
+       "market_source": "espn-inline DraftKings -106/-111 de-vig"
       },
       "signal_contributions": [
        {
@@ -1140,11 +1178,11 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.001513,
+      "kl_vs_market_nats": 0.0009,
       "bayesian_information_reward": {
-       "model_prob": 0.5264,
+       "model_prob": 0.5267,
        "prior_prob": 0.4964,
-       "expected_reward_under_model_nats": 0.001801,
+       "expected_reward_under_model_nats": 0.001837,
        "prior_echo_zero_verified": false,
        "citation": "Korb & Nicholson, Bayesian AI 2e, Ch. 7"
       },
@@ -9334,7 +9372,7 @@
       "engine_prior": 0.5286,
       "pre_market_posterior": 0.5862,
       "posterior": 0.5712,
-      "market_devig_prior": 0.2927,
+      "market_devig_prior": 0.2929,
       "conformal_band": {
        "calibrated_prob": 0.56,
        "lower": 0.443,
@@ -9344,7 +9382,7 @@
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.1673,
+      "kl_vs_market_nats": 0.167031,
       "bayesian_information_reward": {
        "model_prob": 0.5712,
        "prior_prob": 0.5286,
@@ -9363,7 +9401,7 @@
       "e_value": 1.005851,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.2785,
+       "edge_abs": 0.2783,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -9423,15 +9461,15 @@
       "update_steps": 4,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.2927,
+       "market_devig_prob": 0.2929,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5862,
        "post_market_posterior": 0.5712,
-       "edge_vs_market": 0.2935,
+       "edge_vs_market": 0.2933,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings +228/-280 de-vig"
+       "market_source": "espn-inline DraftKings +228/-279 de-vig"
       },
       "edge_label": "signal_backed"
      },
@@ -9446,18 +9484,18 @@
       "engine_prior_home": 0.5286,
       "pre_market_posterior_home": 0.5862,
       "posterior_home": 0.5712,
-      "market_devig_home": 0.2927,
+      "market_devig_home": 0.2929,
       "market_price_check_home": {
        "entered_last": true,
-       "market_devig_prob": 0.2927,
+       "market_devig_prob": 0.2929,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5862,
        "post_market_posterior": 0.5712,
-       "edge_vs_market": 0.2935,
+       "edge_vs_market": 0.2933,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings +228/-280 de-vig"
+       "market_source": "espn-inline DraftKings +228/-279 de-vig"
       },
       "conformal_band_home": {
        "calibrated_prob": 0.56,
@@ -9468,7 +9506,7 @@
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.1673,
+      "kl_vs_market_nats": 0.167031,
       "bayesian_information_reward": {
        "model_prob": 0.5712,
        "prior_prob": 0.5286,
@@ -9496,7 +9534,7 @@
       "e_value": 1.005851,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.2785,
+       "edge_abs": 0.2783,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -9576,32 +9614,32 @@
       "update_steps": 6,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.7073,
+       "market_devig_prob": 0.7071,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4858,
        "post_market_posterior": 0.4975,
-       "edge_vs_market": -0.2215,
+       "edge_vs_market": -0.2213,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings +228/-280 de-vig"
+       "market_source": "espn-inline DraftKings +228/-279 de-vig"
       },
       "edge_label": "signal_backed",
       "engine_prior_away": 0.4714,
       "pre_market_posterior_away": 0.4858,
       "posterior_away": 0.4975,
-      "market_devig_away": 0.7073,
+      "market_devig_away": 0.7071,
       "market_price_check_away": {
        "entered_last": true,
-       "market_devig_prob": 0.7073,
+       "market_devig_prob": 0.7071,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4858,
        "post_market_posterior": 0.4975,
-       "edge_vs_market": -0.2215,
+       "edge_vs_market": -0.2213,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings +228/-280 de-vig"
+       "market_source": "espn-inline DraftKings +228/-279 de-vig"
       },
       "conformal_band_away": {
        "calibrated_prob": 0.4842,
@@ -9892,15 +9930,15 @@
       "pre_market_posterior": 0.5862,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.2927,
+       "market_devig_prob": 0.2929,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5862,
        "post_market_posterior": 0.5712,
-       "edge_vs_market": 0.2935,
+       "edge_vs_market": 0.2933,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings +228/-280 de-vig"
+       "market_source": "espn-inline DraftKings +228/-279 de-vig"
       },
       "signal_contributions": [
        {
@@ -9945,7 +9983,7 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.1673,
+      "kl_vs_market_nats": 0.167031,
       "bayesian_information_reward": {
        "model_prob": 0.5712,
        "prior_prob": 0.5286,
@@ -10080,15 +10118,15 @@
       "pre_market_posterior": 0.4858,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.7073,
+       "market_devig_prob": 0.7071,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4858,
        "post_market_posterior": 0.4975,
-       "edge_vs_market": -0.2215,
+       "edge_vs_market": -0.2213,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings +228/-280 de-vig"
+       "market_source": "espn-inline DraftKings +228/-279 de-vig"
       },
       "signal_contributions": [
        {
@@ -10113,7 +10151,7 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.096525,
+      "kl_vs_market_nats": 0.096322,
       "bayesian_information_reward": {
        "model_prob": 0.4975,
        "prior_prob": 0.4714,
@@ -13780,7 +13818,7 @@
       "engine_prior": 0.4962,
       "pre_market_posterior": 0.4626,
       "posterior": 0.4773,
-      "market_devig_prior": 0.7368,
+      "market_devig_prior": 0.7361,
       "conformal_band": {
        "calibrated_prob": 0.4635,
        "lower": 0.3466,
@@ -13790,7 +13828,7 @@
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.151391,
+      "kl_vs_market_nats": 0.150456,
       "bayesian_information_reward": {
        "model_prob": 0.4773,
        "prior_prob": 0.4962,
@@ -13809,7 +13847,7 @@
       "e_value": 0.996627,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.2595,
+       "edge_abs": 0.2588,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -13859,15 +13897,15 @@
       "update_steps": 3,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.7368,
+       "market_devig_prob": 0.7361,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4626,
        "post_market_posterior": 0.4773,
-       "edge_vs_market": -0.2742,
+       "edge_vs_market": -0.2735,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -329/+265 de-vig"
+       "market_source": "espn-inline DraftKings -328/+264 de-vig"
       },
       "edge_label": "signal_backed"
      },
@@ -13882,18 +13920,18 @@
       "engine_prior_home": 0.4962,
       "pre_market_posterior_home": 0.4626,
       "posterior_home": 0.4773,
-      "market_devig_home": 0.7368,
+      "market_devig_home": 0.7361,
       "market_price_check_home": {
        "entered_last": true,
-       "market_devig_prob": 0.7368,
+       "market_devig_prob": 0.7361,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4626,
        "post_market_posterior": 0.4773,
-       "edge_vs_market": -0.2742,
+       "edge_vs_market": -0.2735,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -329/+265 de-vig"
+       "market_source": "espn-inline DraftKings -328/+264 de-vig"
       },
       "conformal_band_home": {
        "calibrated_prob": 0.4635,
@@ -13904,7 +13942,7 @@
        "n_cal": 1084,
        "method": "split_conformal_barber_vovk"
       },
-      "kl_vs_market_nats": 0.151391,
+      "kl_vs_market_nats": 0.150456,
       "bayesian_information_reward": {
        "model_prob": 0.4773,
        "prior_prob": 0.4962,
@@ -13932,7 +13970,7 @@
       "e_value": 0.996627,
       "armstrong_cascade_check": {
        "armstrong_decomposition_applied": true,
-       "edge_abs": 0.2595,
+       "edge_abs": 0.2588,
        "silver_s1_extreme_tail": false,
        "silver_s1_note": "Mid-band probability: standard de-vig valid",
        "easley_kleinberg_cascade_detected": false,
@@ -14002,32 +14040,32 @@
       "update_steps": 5,
       "market_price_check": {
        "entered_last": true,
-       "market_devig_prob": 0.2632,
+       "market_devig_prob": 0.2639,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5579,
        "post_market_posterior": 0.5423,
-       "edge_vs_market": 0.2947,
+       "edge_vs_market": 0.294,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -329/+265 de-vig"
+       "market_source": "espn-inline DraftKings -328/+264 de-vig"
       },
       "edge_label": "signal_backed",
       "engine_prior_away": 0.5038,
       "pre_market_posterior_away": 0.5579,
       "posterior_away": 0.5423,
-      "market_devig_away": 0.2632,
+      "market_devig_away": 0.2639,
       "market_price_check_away": {
        "entered_last": true,
-       "market_devig_prob": 0.2632,
+       "market_devig_prob": 0.2639,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5579,
        "post_market_posterior": 0.5423,
-       "edge_vs_market": 0.2947,
+       "edge_vs_market": 0.294,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -329/+265 de-vig"
+       "market_source": "espn-inline DraftKings -328/+264 de-vig"
       },
       "conformal_band_away": {
        "calibrated_prob": 0.5302,
@@ -14195,15 +14233,15 @@
       "pre_market_posterior": 0.4626,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.7368,
+       "market_devig_prob": 0.7361,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.4626,
        "post_market_posterior": 0.4773,
-       "edge_vs_market": -0.2742,
+       "edge_vs_market": -0.2735,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -329/+265 de-vig"
+       "market_source": "espn-inline DraftKings -328/+264 de-vig"
       },
       "signal_contributions": [
        {
@@ -14238,7 +14276,7 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.151391,
+      "kl_vs_market_nats": 0.150456,
       "bayesian_information_reward": {
        "model_prob": 0.4773,
        "prior_prob": 0.4962,
@@ -14387,15 +14425,15 @@
       "pre_market_posterior": 0.5579,
       "market_check": {
        "entered_last": true,
-       "market_devig_prob": 0.2632,
+       "market_devig_prob": 0.2639,
        "weight_requested": 0.05,
        "weight_applied": 0.05,
        "weight_cap": 0.08,
        "pre_market_posterior": 0.5579,
        "post_market_posterior": 0.5423,
-       "edge_vs_market": 0.2947,
+       "edge_vs_market": 0.294,
        "equals_market_devig": false,
-       "market_source": "espn-inline DraftKings -329/+265 de-vig"
+       "market_source": "espn-inline DraftKings -328/+264 de-vig"
       },
       "signal_contributions": [
        {
@@ -14420,7 +14458,7 @@
        }
       ],
       "edge_label": "signal_backed",
-      "kl_vs_market_nats": 0.174119,
+      "kl_vs_market_nats": 0.173114,
       "bayesian_information_reward": {
        "model_prob": 0.5423,
        "prior_prob": 0.5038,

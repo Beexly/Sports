@@ -1014,6 +1014,29 @@ def execute_single_layer(
                 }
                 signals["odonoghue_epa_reliability"] = bm97.get("odonoghue_epa_reliability")
                 signals["stark_woods_mmse_rho1"] = (bm97.get("stark_woods_mmse_2026") or {}).get("wiener_mmse_optimal_recency_weight_rho1")
+                npq_p = REPO_ROOT / "data" / "calibration" / "amendment_npq_ratings_gates_2026_11_29.json"
+                if npq_p.exists():
+                    npq_d = json.loads(npq_p.read_text(encoding="utf-8"))
+                    p_blk = npq_d.get("item_p_colley_massey_ratings") or {}
+                    q_blk = npq_d.get("item_q_qb_perturbation_full_grid") or {}
+                    signals["amendment_p_colley_massey"] = {
+                        "schedule_connectivity": p_blk.get("schedule_connectivity"),
+                        "baseline_beaten": p_blk.get("baseline_beaten"),
+                        "colley_top5": p_blk.get("colley_top5"),
+                    }
+                    signals["amendment_q_qb_perturbation"] = {
+                        "unit_price_int": q_blk.get("unit_price_int"),
+                        "burke_falls_when_int_increases": (q_blk.get("burke_romo_int3_regression_fixture") or {}).get("falls_when_int_increases"),
+                        "yardstick_arms_passed": q_blk.get("yardstick_arms_passed"),
+                    }
+                rstu_p = REPO_ROOT / "data" / "calibration" / "amendment_rstu_models_audit_2026_11_29.json"
+                if rstu_p.exists():
+                    aa_blk = json.loads(rstu_p.read_text(encoding="utf-8")).get("item_aa_cold_start") or {}
+                    signals["amendment_aa_cold_start"] = {
+                        "prior_n0": aa_blk.get("prior_n0"),
+                        "winsor_se_reduction_pct": aa_blk.get("winsor_se_reduction_pct"),
+                        "cross_league_gate_result": aa_blk.get("cross_league_gate_result"),
+                    }
             except Exception:
                 pass
         if l_num == 12:
@@ -1112,6 +1135,19 @@ def execute_single_layer(
                 "away": ros_tbl_20.get(_nv_team(away), {}),
                 "source": "data/nflverse/espn_rosters_2026_11_27.csv",
             },
+            "amendment_s_count_models_dispersion": (
+                lambda rp: (
+                    (lambda rd: {
+                        "wr_te_targets_vmr": ((rd.get("item_s_count_models") or {}).get("dispersion_by_market") or {}).get("wr_te_targets", {}).get("dispersion_vmr"),
+                        "wr_te_negbin_beats_poisson": ((rd.get("item_s_count_models") or {}).get("dispersion_by_market") or {}).get("wr_te_targets", {}).get("negbin_beats_poisson_aic"),
+                        "exposure_offset": (rd.get("item_s_count_models") or {}).get("exposure_offset"),
+                        "era_field": (rd.get("item_s_count_models") or {}).get("era_field"),
+                        "mean_scrimmage_plays_per_game_team": ((rd.get("item_ab_live_state_sim_audit") or {}).get("possession_share_audit") or {}).get("mean_scrimmage_plays_per_game_team"),
+                    })(json.loads(rp.read_text(encoding="utf-8")))
+                    if rp.exists()
+                    else None
+                )
+            )(REPO_ROOT / "data" / "calibration" / "amendment_rstu_models_audit_2026_11_29.json"),
             "layer_domain_signal": usage_delta,
             "competitor_floor_92_metrics_l20": cf92.get("layer_signal_injections", {}).get("L20_usage_snap_route_shares", {}),
             "sunday_0320am_x_api_usage_and_routes": {
@@ -1319,6 +1355,45 @@ def execute_single_layer(
                 "archive2_market_games_away": mg_tbl.get(_nv_team(away)),
                 "vakyr_cycle_calibration_report": vakyr_meta,
             }
+        except Exception:
+            pass
+        bm97_l26["wave7_forecasting_and_ops_live"] = None
+        bm97_l26["wiring_v2_amendment_m_to_af"] = None
+        try:
+            w7_p = REPO_ROOT / "data" / "ops" / "wave7_queue_audit_2026_11_28.json"
+            if w7_p.exists():
+                w7d = json.loads(w7_p.read_text(encoding="utf-8"))
+                bm97_l26["wave7_forecasting_and_ops_live"] = {
+                    "artifact_path": "data/ops/wave7_queue_audit_2026_11_28.json",
+                    "bates_granger_weights": w7d.get("step7_bates_granger_weights"),
+                    "dm_vs_market_p_value": ((w7d.get("step6_forecast_eval_dm_payoff") or {}).get("dm_vs_market") or {}).get("p_value"),
+                    "judgmental_ledger_net_brier_imp": ((w7d.get("step8_judgmental_ledger") or {}).get("summary") or {}).get("net_brier_improvement"),
+                    "pcrk_capability": ((w7d.get("step14_ops_reliability") or {}).get("pcrk") or {}).get("pcrk"),
+                    "van_der_aalst_fitness": ((w7d.get("step15_process_conformance") or {}).get("conformance") or {}).get("token_replay_fitness"),
+                }
+            m_p = REPO_ROOT / "data" / "calibration" / "amendment_m_accuracy_2026_11_29.json"
+            npq_p = REPO_ROOT / "data" / "calibration" / "amendment_npq_ratings_gates_2026_11_29.json"
+            rstu_p = REPO_ROOT / "data" / "calibration" / "amendment_rstu_models_audit_2026_11_29.json"
+            if m_p.exists() and npq_p.exists() and rstu_p.exists():
+                md = json.loads(m_p.read_text(encoding="utf-8"))
+                nd = json.loads(npq_p.read_text(encoding="utf-8"))
+                rd = json.loads(rstu_p.read_text(encoding="utf-8"))
+                bm97_l26["wiring_v2_amendment_m_to_af"] = {
+                    "refit_cadence": md.get("refit_cadence"),
+                    "m_ij_se": md.get("ij_se"),
+                    "m_bca_eigenvalue_band": md.get("bca_eigenvalue_band"),
+                    "n_support_floor_pass": (nd.get("item_n_minimum_support") or {}).get("support_floor_pass"),
+                    "o_rejection_counts_raw_holm_bh": (nd.get("item_o_bogey_gate") or {}).get("rejection_counts_raw_holm_bh"),
+                    "p_schedule_connectivity": (nd.get("item_p_colley_massey_ratings") or {}).get("schedule_connectivity"),
+                    "q_burke_falls_on_int": ((nd.get("item_q_qb_perturbation_full_grid") or {}).get("burke_romo_int3_regression_fixture") or {}).get("falls_when_int_increases"),
+                    "r_block_f_statistic": (rd.get("item_r_feature_registration") or {}).get("block_f_statistic"),
+                    "s_negbin_beats_poisson_wr": ((rd.get("item_s_count_models") or {}).get("dispersion_by_market") or {}).get("wr_te_targets", {}).get("negbin_beats_poisson_aic"),
+                    "t_gam_dual_model_divergence": (rd.get("item_t_gam_splines") or {}).get("dual_model_divergence"),
+                    "u_oob_test_gap": (rd.get("item_u_classifier_regimes") or {}).get("oob_test_gap"),
+                    "aa_winsor_se_reduction_pct": (rd.get("item_aa_cold_start") or {}).get("winsor_se_reduction_pct"),
+                    "ab_mean_scrimmage_plays": ((rd.get("item_ab_live_state_sim_audit") or {}).get("possession_share_audit") or {}).get("mean_scrimmage_plays_per_game_team"),
+                    "ae_af_citation_audit_pass": (rd.get("item_ae_af_hygiene_and_assets") or {}).get("citation_audit_pass"),
+                }
         except Exception:
             pass
         signals.update({

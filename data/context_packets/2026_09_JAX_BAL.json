@@ -28820,7 +28820,46 @@
           "signal_to_noise_swc_over_tem": 0.249933,
           "split": "2026_odd_vs_even_weeks_team_off_epa"
         },
-        "stark_woods_mmse_rho1": 0.137028
+        "stark_woods_mmse_rho1": 0.137028,
+        "amendment_p_colley_massey": {
+          "schedule_connectivity": 0.2157,
+          "baseline_beaten": {
+            "massey_beats_colley": true,
+            "n_oos_games": 28
+          },
+          "colley_top5": [
+            {
+              "team": "MIN",
+              "rating": 0.8444
+            },
+            {
+              "team": "SF",
+              "rating": 0.7447
+            },
+            {
+              "team": "BUF",
+              "rating": 0.7023
+            },
+            {
+              "team": "CHI",
+              "rating": 0.6919
+            },
+            {
+              "team": "KC",
+              "rating": 0.6896
+            }
+          ]
+        },
+        "amendment_q_qb_perturbation": {
+          "unit_price_int": -0.7576,
+          "burke_falls_when_int_increases": true,
+          "yardstick_arms_passed": true
+        },
+        "amendment_aa_cold_start": {
+          "prior_n0": 12,
+          "winsor_se_reduction_pct": 24.89,
+          "cross_league_gate_result": "BLOCKED_NFL_ONLY_STRICT_SEPARATION"
+        }
       },
       "confidence": 0.72,
       "provenance": {
@@ -50490,6 +50529,13 @@
           },
           "source": "data/nflverse/espn_rosters_2026_11_27.csv"
         },
+        "amendment_s_count_models_dispersion": {
+          "wr_te_targets_vmr": 2.4228,
+          "wr_te_negbin_beats_poisson": true,
+          "exposure_offset": "log(team_snaps)",
+          "era_field": "2026_post_dynamic_kickoff",
+          "mean_scrimmage_plays_per_game_team": 64.75
+        },
         "layer_domain_signal": 0.204338,
         "competitor_floor_92_metrics_l20": {
           "true_opportunity_value_score_tovs": 0.7733,
@@ -66371,6 +66417,40 @@
             "brier_constant_base_rate": 0.248833,
             "bin_occupancy_ratio_20": 0.85,
             "known_weaknesses_count": 3
+          },
+          "wave7_forecasting_and_ops_live": {
+            "artifact_path": "data/ops/wave7_queue_audit_2026_11_28.json",
+            "bates_granger_weights": [
+              0.5381,
+              0.4619
+            ],
+            "dm_vs_market_p_value": 0.822718,
+            "judgmental_ledger_net_brier_imp": 0.01217,
+            "pcrk_capability": 3.0684,
+            "van_der_aalst_fitness": 1.0
+          },
+          "wiring_v2_amendment_m_to_af": {
+            "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+            "m_ij_se": 0.003326,
+            "m_bca_eigenvalue_band": [
+              1.30388,
+              1.55748
+            ],
+            "n_support_floor_pass": true,
+            "o_rejection_counts_raw_holm_bh": {
+              "raw": 5,
+              "holm": 5,
+              "bh": 5
+            },
+            "p_schedule_connectivity": 0.2157,
+            "q_burke_falls_on_int": true,
+            "r_block_f_statistic": 126.5539,
+            "s_negbin_beats_poisson_wr": true,
+            "t_gam_dual_model_divergence": 0.008889,
+            "u_oob_test_gap": 0.0166,
+            "aa_winsor_se_reduction_pct": 24.89,
+            "ab_mean_scrimmage_plays": 64.75,
+            "ae_af_citation_audit_pass": true
           }
         },
         "refit_cadence": "weekly_tuesday_post_mnf_settlement",

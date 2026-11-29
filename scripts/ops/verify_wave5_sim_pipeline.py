@@ -73,6 +73,9 @@ def main() -> int:
         n_worlds=10000,
         seed=2026,
     )
+    rstu_p = REPO_ROOT / "data" / "calibration" / "amendment_rstu_models_audit_2026_11_29.json"
+    if rstu_p.is_file():
+        sim_out["amendment_ab_live_state_audit"] = json.loads(rstu_p.read_text(encoding="utf-8")).get("item_ab_live_state_sim_audit")
     out_path = REPO_ROOT / "data" / "engine" / "sim_wave5_verified_2026_09_JAX_BAL.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(sim_out, indent=2, default=str) + "\n", encoding="utf-8")

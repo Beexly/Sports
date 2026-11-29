@@ -358,6 +358,46 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
                 "bin_occupancy_ratio_20": (vwf.get("walsh_joshi_20bin") or {}).get("bin_occupancy_ratio"),
                 "known_weaknesses_count": len(vdoc.get("known_weaknesses") or []),
             }
+        w7_live_board = None
+        w7_p = REPO_ROOT / "data" / "ops" / "wave7_queue_audit_2026_11_28.json"
+        if w7_p.is_file():
+            w7d = json.loads(w7_p.read_text(encoding="utf-8"))
+            w7_live_board = {
+                "artifact_path": "data/ops/wave7_queue_audit_2026_11_28.json",
+                "bates_granger_weights": w7d.get("step7_bates_granger_weights"),
+                "dm_vs_market_p_value": ((w7d.get("step6_forecast_eval_dm_payoff") or {}).get("dm_vs_market") or {}).get("p_value"),
+                "judgmental_ledger_net_brier_imp": ((w7d.get("step8_judgmental_ledger") or {}).get("summary") or {}).get("net_brier_improvement"),
+                "pcrk_capability": ((w7d.get("step14_ops_reliability") or {}).get("pcrk") or {}).get("pcrk"),
+                "van_der_aalst_fitness": ((w7d.get("step15_process_conformance") or {}).get("conformance") or {}).get("token_replay_fitness"),
+            }
+        am_m_to_af_board = None
+        am_m_p = REPO_ROOT / "data" / "calibration" / "amendment_m_accuracy_2026_11_29.json"
+        am_n_p = REPO_ROOT / "data" / "calibration" / "amendment_npq_ratings_gates_2026_11_29.json"
+        am_r_p = REPO_ROOT / "data" / "calibration" / "amendment_rstu_models_audit_2026_11_29.json"
+        if am_m_p.is_file() and am_n_p.is_file() and am_r_p.is_file():
+            md = json.loads(am_m_p.read_text(encoding="utf-8"))
+            nd = json.loads(am_n_p.read_text(encoding="utf-8"))
+            rd = json.loads(am_r_p.read_text(encoding="utf-8"))
+            am_m_to_af_board = {
+                "artifact_paths": [
+                    "data/calibration/amendment_m_accuracy_2026_11_29.json",
+                    "data/calibration/amendment_npq_ratings_gates_2026_11_29.json",
+                    "data/calibration/amendment_rstu_models_audit_2026_11_29.json",
+                ],
+                "refit_cadence": md.get("refit_cadence"),
+                "m_ij_se": md.get("ij_se"),
+                "m_bca_eigenvalue_band": md.get("bca_eigenvalue_band"),
+                "o_rejection_counts_raw_holm_bh": (nd.get("item_o_bogey_gate") or {}).get("rejection_counts_raw_holm_bh"),
+                "p_schedule_connectivity": (nd.get("item_p_colley_massey_ratings") or {}).get("schedule_connectivity"),
+                "q_burke_falls_on_int": ((nd.get("item_q_qb_perturbation_full_grid") or {}).get("burke_romo_int3_regression_fixture") or {}).get("falls_when_int_increases"),
+                "r_block_f_statistic": (rd.get("item_r_feature_registration") or {}).get("block_f_statistic"),
+                "s_negbin_beats_poisson_wr": ((rd.get("item_s_count_models") or {}).get("dispersion_by_market") or {}).get("wr_te_targets", {}).get("negbin_beats_poisson_aic"),
+                "t_gam_dual_model_divergence": (rd.get("item_t_gam_splines") or {}).get("dual_model_divergence"),
+                "u_oob_test_gap": (rd.get("item_u_classifier_regimes") or {}).get("oob_test_gap"),
+                "aa_winsor_se_reduction_pct": (rd.get("item_aa_cold_start") or {}).get("winsor_se_reduction_pct"),
+                "ab_mean_scrimmage_plays": ((rd.get("item_ab_live_state_sim_audit") or {}).get("possession_share_audit") or {}).get("mean_scrimmage_plays_per_game_team"),
+                "ae_af_citation_audit_pass": (rd.get("item_ae_af_hygiene_and_assets") or {}).get("citation_audit_pass"),
+            }
         bm97_meta = {
             "path": "data/calibration/book_methods_97files_wiring_audit_2026_11_29.json",
             "refit_cadence": bm97_doc.get("refit_cadence"),
@@ -380,6 +420,8 @@ def run_slate(sport: str = "football/nfl", query: str = "", week: int | None = N
                 "tau_rho_consistent": (sgp_ref.get("tau_rho_consistency") or {}).get("consistent"),
             },
             "vakyr_cycle_calibration_report": vakyr_board,
+            "wave7_forecasting_and_ops_live": w7_live_board,
+            "wiring_v2_amendment_m_to_af": am_m_to_af_board,
         }
     except Exception:
         bm97_meta = None

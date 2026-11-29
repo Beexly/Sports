@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-29T12:13:16.322638+00:00",
+  "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+  "item_r_feature_registration": {
+    "n_obs": 6952,
+    "feature_construction": {
+      "team_epa_margin_prior_diff": "differential_home_minus_away",
+      "recent_4g_form_diff": "differential_home_minus_away",
+      "rest_differential_days": "differential_home_minus_away",
+      "wind_above_12_mph": "differential_home_minus_away",
+      "denver_altitude_flag": "flag",
+      "divisional_game_flag": "flag"
+    },
+    "as_of_ts": "pre_kick_strict_t_minus_6h",
+    "validity_flag": "SELECTED_ALL_HISTORICAL_GAMES",
+    "block_f_statistic": 126.5539,
+    "block_f_pvalue": 0.0,
+    "r2_full": 0.098558,
+    "r2_without_last_feature": 0.098037,
+    "vif_decision": "KEEP_ALL (max_vif<5; drop_cost_r2=0.000521)",
+    "registered_features": [
+      {
+        "name": "team_epa_margin_prior_diff",
+        "feature_construction": "differential_home_minus_away",
+        "as_of_ts": "pre_kick_strict_t_minus_6h",
+        "validity_flag": "SELECTED_HISTORICAL_ML"
+      },
+      {
+        "name": "recent_4g_form_diff",
+        "feature_construction": "differential_home_minus_away",
+        "as_of_ts": "pre_kick_strict_t_minus_6h",
+        "validity_flag": "SELECTED_HISTORICAL_ML"
+      },
+      {
+        "name": "rest_differential_days",
+        "feature_construction": "differential_home_minus_away",
+        "as_of_ts": "pre_kick_strict_t_minus_6h",
+        "validity_flag": "SELECTED_HISTORICAL_ML"
+      },
+      {
+        "name": "wind_above_12_mph",
+        "feature_construction": "differential_home_minus_away",
+        "as_of_ts": "pre_kick_strict_t_minus_6h",
+        "validity_flag": "SELECTED_HISTORICAL_ML"
+      },
+      {
+        "name": "denver_altitude_flag",
+        "feature_construction": "flag",
+        "as_of_ts": "pre_kick_strict_t_minus_6h",
+        "validity_flag": "SELECTED_HISTORICAL_ML"
+      },
+      {
+        "name": "divisional_game_flag",
+        "feature_construction": "flag",
+        "as_of_ts": "pre_kick_strict_t_minus_6h",
+        "validity_flag": "SELECTED_HISTORICAL_ML"
+      }
+    ]
+  },
+  "item_s_count_models": {
+    "dispersion_by_market": {
+      "qb_pass_attempts": {
+        "market": "qb_pass_attempts",
+        "n_player_games": 244,
+        "mean": 31.418,
+        "variance": 171.7258,
+        "dispersion_vmr": 5.4658,
+        "nb_alpha_overdispersion": 0.1421,
+        "poisson_aic": 2845.03,
+        "negbin_aic": 2085.34,
+        "negbin_beats_poisson_aic": true,
+        "ols_negative_fitted_pct": 0.0,
+        "exposure_offset": "log(team_snaps)",
+        "era_field": "2026_post_dynamic_kickoff"
+      },
+      "rb_rush_carries": {
+        "market": "rb_rush_carries",
+        "n_player_games": 852,
+        "mean": 6.7077,
+        "variance": 40.4374,
+        "dispersion_vmr": 6.0285,
+        "nb_alpha_overdispersion": 0.7497,
+        "poisson_aic": 7397.53,
+        "negbin_aic": 5027.18,
+        "negbin_beats_poisson_aic": true,
+        "ols_negative_fitted_pct": 0.0,
+        "exposure_offset": "log(team_snaps)",
+        "era_field": "2026_post_dynamic_kickoff"
+      },
+      "wr_te_targets": {
+        "market": "wr_te_targets",
+        "n_player_games": 1728,
+        "mean": 3.9595,
+        "variance": 9.593,
+        "dispersion_vmr": 2.4228,
+        "nb_alpha_overdispersion": 0.3593,
+        "poisson_aic": 8751.17,
+        "negbin_aic": 8079.41,
+        "negbin_beats_poisson_aic": true,
+        "ols_negative_fitted_pct": 0.0,
+        "exposure_offset": "log(team_snaps)",
+        "era_field": "2026_post_dynamic_kickoff"
+      }
+    },
+    "exposure_offset": "log(team_snaps)",
+    "era_field": "2026_post_dynamic_kickoff",
+    "flexible_vs_parametric_delta": -0.5654,
+    "citation": "ISLR Ch. 4.6 Poisson/NB Overdispersion + CASI Ch. 5/8.3 Lindsey Histogram Regression"
+  },
+  "item_t_gam_splines": {
+    "component_plot_ref": "natural_cubic_spline_4df_quantile_knots",
+    "effective_df": 7.04,
+    "shape_se_ratio": 1.4249,
+    "dual_model_divergence": 0.008889,
+    "gam_oos_brier": 0.226308,
+    "score_based_oos_brier": 0.226047,
+    "citation": "ISLR Ch. 7.4-7.7 Natural Splines & GAM + CASI Ch. 1.1 Shape SE"
+  },
+  "item_u_classifier_regimes": {
+    "scenario_grid_result": {
+      "logistic": {
+        "brier": 0.226854,
+        "acc_at_cost_thresh": 0.6366,
+        "fpr": 0.5027,
+        "fnr": 0.2419
+      },
+      "lda": {
+        "brier": 0.226886,
+        "acc_at_cost_thresh": 0.6366,
+        "fpr": 0.5027,
+        "fnr": 0.2419
+      },
+      "naive_bayes": {
+        "brier": 0.237076,
+        "acc_at_cost_thresh": 0.6391,
+        "fpr": 0.4333,
+        "fnr": 0.2977
+      },
+      "qda": {
+        "brier": 0.233996,
+        "acc_at_cost_thresh": 0.6335,
+        "fpr": 0.4773,
+        "fnr": 0.2698
+      },
+      "linear_svm_acc": 0.6304,
+      "low_n65_nb_brier": 0.512338,
+      "low_n65_logistic_brier": 0.237104
+    },
+    "threshold_cost_ratio": 0.5238,
+    "rf_oob_acc": 0.6402,
+    "rf_oos_acc": 0.6236,
+    "oob_test_gap": 0.0166,
+    "class_conditional_errors": {
+      "logistic": {
+        "fpr": 0.5027,
+        "fnr": 0.2419
+      },
+      "lda": {
+        "fpr": 0.5027,
+        "fnr": 0.2419
+      },
+      "naive_bayes": {
+        "fpr": 0.4333,
+        "fnr": 0.2977
+      },
+      "qda": {
+        "fpr": 0.4773,
+        "fnr": 0.2698
+      }
+    },
+    "citation": "ISLR Ch. 4.4-4.5, Ch. 8.3 OOB vs Test, Ch. 9.6.5 LinearSVM High-p/Low-n"
+  },
+  "item_aa_cold_start": {
+    "n_player_games": 1728,
+    "prior_season_weight": 0.65,
+    "prior_n0": 12,
+    "cross_league_gate_result": "BLOCKED_NFL_ONLY_STRICT_SEPARATION",
+    "raw_mean_rec_yds": 29.028,
+    "winsorized_10pct_mean_rec_yds": 26.06,
+    "raw_se": 0.7577,
+    "winsorized_se": 0.5691,
+    "winsor_se_reduction_pct": 24.89,
+    "citation": "CASI Ch. 2.1 Winsorized SE + Combination 13 Four-Part Cold Start"
+  },
+  "item_ab_live_state_sim_audit": {
+    "first_play_transition_row": {
+      "n_plays": 225,
+      "run_prob": 0.5022,
+      "pass_prob": 0.4711,
+      "sack_prob": 0.0311,
+      "int_prob": 0.0
+    },
+    "peak_deficit": {
+      "mean_winner_peak_deficit_2026": 3.93,
+      "max_winner_comeback_deficit_2026": 16.0,
+      "n_decided_games": 106
+    },
+    "time_of_first_lead": {
+      "tracked_via": "total_home_score_minus_total_away_score_transition"
+    },
+    "possession_share_audit": {
+      "mean_scrimmage_plays_per_game_team": 64.75,
+      "scrimmage_plays_total": 13857
+    },
+    "ep_reference_divergence": {
+      "baker_mchale_home_win_prob": 0.5617,
+      "baker_mchale_total": 45.8
+    },
+    "handbook_compact_binary_runner_state_example": {
+      "runners_2nd_3rd": "110",
+      "decimal_code": 6
+    },
+    "baker_mchale_hazard_priors_verified": {
+      "live_wave5_negative_state_alpha": -0.0085,
+      "live_wave5_decay_at_21": 0.8365,
+      "live_wave5_decay_at_35": 0.7427,
+      "paper_reference_fg": 0.666,
+      "paper_reference_td_no_xp": 0.049,
+      "paper_reference_td_2pt": 0.03,
+      "paper_reference_safety": 0.0124,
+      "paper_reference_home_lift": 1.158,
+      "paper_reference_decay_at_21": 0.71,
+      "paper_reference_decay_at_35": 0.565,
+      "paper_reference_market_free_mad_bar": 7.9913
+    }
+  },
+  "item_ae_af_hygiene_and_assets": {
+    "citation_audit_pass": true,
+    "roster_nfl_duplicate_player_rows": 0,
+    "no_n32_dichotomized_models_enforced": true,
+    "unbacked_significant_claim_ban_enforced": true,
+    "repo_asset_registry": [
+      {
+        "asset": "intelligence/calibration/wave6_calibration_suite.py",
+        "runnability_grade": "RUNS_CLEAN",
+        "asset_provenance": "code+results"
+      },
+      {
+        "asset": "intelligence/reasoning/book_methods_97files_suite.py",
+        "runnability_grade": "RUNS_CLEAN",
+        "asset_provenance": "code+results"
+      },
+      {
+        "asset": "intelligence/props/nelsen_sgp_copula.py",
+        "runnability_grade": "RUNS_CLEAN",
+        "asset_provenance": "code+results"
+      },
+      {
+        "asset": "intelligence/simulation/wave5_sim_math_suite.py",
+        "runnability_grade": "RUNS_CLEAN",
+        "asset_provenance": "code+results"
+      },
+      {
+        "asset": "BAYESIAN_SUBSET_TAR (external repo ref)",
+        "runnability_grade": "CONCEPT_ONLY_FRAGMENTS",
+        "asset_provenance": "concept_only"
+      },
+      {
+        "asset": "BayesianForecastIntervals (external repo ref)",
+        "runnability_grade": "CONCEPT_ONLY_EMPTY_CHUNK",
+        "asset_provenance": "concept_only"
+      }
+    ],
+    "runnability_grade": "RUNS_CLEAN_CORE_ENGINE",
+    "asset_provenance": "code+verified_artifacts"
+  }
+}

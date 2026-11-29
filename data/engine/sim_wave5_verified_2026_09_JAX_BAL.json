@@ -4174,5 +4174,47 @@
       "pct_variance_reduction_antithetic_plus_cv": 99.98
     },
     "citation": "Rizzo (2019, 2e) Ch. 6: Antithetic Variates (U, 1-U) + Control Variates theta_hat_c = g(X) + c*(f(X)-mu), Var cut = 100*Corr(g,f)^2"
+  },
+  "amendment_ab_live_state_audit": {
+    "first_play_transition_row": {
+      "n_plays": 225,
+      "run_prob": 0.5022,
+      "pass_prob": 0.4711,
+      "sack_prob": 0.0311,
+      "int_prob": 0.0
+    },
+    "peak_deficit": {
+      "mean_winner_peak_deficit_2026": 3.93,
+      "max_winner_comeback_deficit_2026": 16.0,
+      "n_decided_games": 106
+    },
+    "time_of_first_lead": {
+      "tracked_via": "total_home_score_minus_total_away_score_transition"
+    },
+    "possession_share_audit": {
+      "mean_scrimmage_plays_per_game_team": 64.75,
+      "scrimmage_plays_total": 13857
+    },
+    "ep_reference_divergence": {
+      "baker_mchale_home_win_prob": 0.5617,
+      "baker_mchale_total": 45.8
+    },
+    "handbook_compact_binary_runner_state_example": {
+      "runners_2nd_3rd": "110",
+      "decimal_code": 6
+    },
+    "baker_mchale_hazard_priors_verified": {
+      "live_wave5_negative_state_alpha": -0.0085,
+      "live_wave5_decay_at_21": 0.8365,
+      "live_wave5_decay_at_35": 0.7427,
+      "paper_reference_fg": 0.666,
+      "paper_reference_td_no_xp": 0.049,
+      "paper_reference_td_2pt": 0.03,
+      "paper_reference_safety": 0.0124,
+      "paper_reference_home_lift": 1.158,
+      "paper_reference_decay_at_21": 0.71,
+      "paper_reference_decay_at_35": 0.565,
+      "paper_reference_market_free_mad_bar": 7.9913
+    }
   }
 }

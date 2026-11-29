@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-29T12:06:53.085881+00:00",
+  "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+  "ij_se": 0.003326,
+  "se_relative_error": 4.0575,
+  "influence_top3_games": [
+    {
+      "game_id": "KUT04gIj",
+      "empirical_influence": 0.517839,
+      "variance_share_pct": 6.78
+    },
+    {
+      "game_id": "Iqb2sZE8",
+      "empirical_influence": 0.434828,
+      "variance_share_pct": 4.78
+    },
+    {
+      "game_id": "tttNGN7D",
+      "empirical_influence": 0.432105,
+      "variance_share_pct": 4.72
+    }
+  ],
+  "bca_eigenvalue_band": [
+    1.30388,
+    1.55748
+  ],
+  "infinitesimal_jackknife_detail": {
+    "n_bootstrap": 250,
+    "ij_se": 0.003326,
+    "bootstrap_se_brier": 0.000711,
+    "se_relative_error": 4.0575,
+    "unstable_se_flag": true,
+    "bagged_mean_prediction_ij_se": 0.065781,
+    "selection_frequency_diagnostics": [
+      {
+        "feature": "team_epa_margin_prior_diff",
+        "selection_freq": 1.0,
+        "ij_se": 0.0,
+        "naive_binomial_se": 0.0,
+        "se_relative_error": 0.0,
+        "unstable_se_flag": false
+      },
+      {
+        "feature": "recent_4g_form_diff",
+        "selection_freq": 1.0,
+        "ij_se": 0.0,
+        "naive_binomial_se": 0.0,
+        "se_relative_error": 0.0,
+        "unstable_se_flag": false
+      },
+      {
+        "feature": "rest_differential_days",
+        "selection_freq": 0.984,
+        "ij_se": 0.580313,
+        "naive_binomial_se": 0.007936,
+        "se_relative_error": 30.2286,
+        "unstable_se_flag": true
+      },
+      {
+        "feature": "wind_above_12_mph",
+        "selection_freq": 0.968,
+        "ij_se": 0.828267,
+        "naive_binomial_se": 0.011131,
+        "se_relative_error": 20.2847,
+        "unstable_se_flag": true
+      },
+      {
+        "feature": "denver_altitude_flag",
+        "selection_freq": 0.992,
+        "ij_se": 0.407313,
+        "naive_binomial_se": 0.005634,
+        "se_relative_error": 48.708,
+        "unstable_se_flag": true
+      },
+      {
+        "feature": "divisional_game_flag",
+        "selection_freq": 1.0,
+        "ij_se": 0.0,
+        "naive_binomial_se": 0.0,
+        "se_relative_error": 0.0,
+        "unstable_se_flag": false
+      }
+    ]
+  },
+  "influence_2026_brier": {
+    "n": 161,
+    "mean": 0.207895,
+    "empirical_se": 0.012394,
+    "influence_top3_games": [
+      {
+        "game_id": "KUT04gIj",
+        "empirical_influence": 0.517839,
+        "variance_share_pct": 6.78
+      },
+      {
+        "game_id": "Iqb2sZE8",
+        "empirical_influence": 0.434828,
+        "variance_share_pct": 4.78
+      },
+      {
+        "game_id": "tttNGN7D",
+        "empirical_influence": 0.432105,
+        "variance_share_pct": 4.72
+      }
+    ],
+    "top3_variance_share_pct": 16.27
+  },
+  "influence_2026_clv": {
+    "n": 161,
+    "mean": 0.001832,
+    "empirical_se": 0.005409,
+    "influence_top3_games": [
+      {
+        "game_id": "OMnShxxS",
+        "empirical_influence": -0.345032,
+        "variance_share_pct": 15.79
+      },
+      {
+        "game_id": "jcdAuDqL",
+        "empirical_influence": 0.295368,
+        "variance_share_pct": 11.57
+      },
+      {
+        "game_id": "U7cApaRH",
+        "empirical_influence": 0.266468,
+        "variance_share_pct": 9.42
+      }
+    ],
+    "top3_variance_share_pct": 36.79
+  },
+  "sgp_correlation_eigenvalue_bca_8000": {
+    "n_team_games": 214,
+    "n_bootstrap": 8000,
+    "variables": [
+      "pass_yds",
+      "rush_yds",
+      "pass_tds",
+      "sacks"
+    ],
+    "max_eigenvalue_hat": 1.444113,
+    "bca_eigenvalue_band": [
+      1.30388,
+      1.55748
+    ],
+    "bca_z0": -0.384646,
+    "bca_acceleration": 0.010333,
+    "fisher_z_casi_ch3_anchor": {
+      "n": 22,
+      "r_hat": 0.498,
+      "ci95": [
+        0.0967,
+        0.76
+      ]
+    },
+    "citation": "CASI Ch. 11 BCa B=8000 Eigenvalue Band & Ch. 3.1 Fisher z Interval"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-29T12:08:22.741401+00:00",
+  "refit_cadence": "weekly_tuesday_post_mnf_settlement",
+  "item_n_minimum_support": {
+    "support_n": 214,
+    "support_floor_games_per_team": 30,
+    "support_floor_pass": true,
+    "teams_below_season_floor_n": 32,
+    "imputed_event_share": 0.0,
+    "td_sample_mean": 2.4813,
+    "gamma_eb_posterior_at_x5": 3.4615,
+    "casi_table61_robbins_vs_gamma_check": {
+      "robbins_raw_x5": 6.0,
+      "gamma_smoothed_x5": 1.34
+    },
+    "citation": "CASI Table 6.1 Gamma-Smoothed EB + WIRING-ORDER-V2 Amendment Item N"
+  },
+  "item_o_bogey_gate": {
+    "pair_denominator": 16,
+    "alpha": 0.05,
+    "directional_contradictions_n": 0,
+    "rejection_counts_raw_holm_bh": {
+      "raw": 5,
+      "holm": 5,
+      "bh": 5
+    },
+    "screened_signals": [
+      "ml:team_epa_margin_prior_diff",
+      "ml:recent_4g_form_diff",
+      "ml:rest_differential_days",
+      "ml:wind_above_12_mph",
+      "ml:denver_altitude_flag",
+      "ml:divisional_game_flag",
+      "tot:combined_team_scoring_prior_tot",
+      "tot:wind_above_12_mph_tot",
+      "tot:denver_altitude_flag_tot",
+      "tot:divisional_game_flag_tot",
+      "pbp26:pass_epa_per_play_diff_2026",
+      "pbp26:rush_epa_per_play_diff_2026",
+      "pbp26:turnover_margin_diff_2026",
+      "pbp26:defensive_sack_pressure_diff_2026",
+      "pbp26:special_teams_epa_diff_2026",
+      "pbp26:injury_out_differential_2026"
+    ],
+    "bogey_gate_pass": true,
+    "citation": "ISLR Ch. 13.6 Lab (Raw vs Holm vs BH) + Combination 4 Bogey Gate"
+  },
+  "item_p_colley_massey_ratings": {
+    "n_teams": 32,
+    "n_games": 107,
+    "schedule_connectivity": 0.2157,
+    "unbalanced_schedule_warning": true,
+    "loss_function": "squared_margin_error_vs_win_flow",
+    "l1_l2_gap": 0.093303,
+    "rank_reversal_list": [
+      {
+        "team": "ARI",
+        "colley_rank": 24,
+        "massey_rank": 31,
+        "lrmc_rank": 28
+      },
+      {
+        "team": "BUF",
+        "colley_rank": 3,
+        "massey_rank": 11,
+        "lrmc_rank": 19
+      },
+      {
+        "team": "CAR",
+        "colley_rank": 15,
+        "massey_rank": 16,
+        "lrmc_rank": 27
+      },
+      {
+        "team": "CIN",
+        "colley_rank": 12,
+        "massey_rank": 3,
+        "lrmc_rank": 11
+      },
+      {
+        "team": "CLE",
+        "colley_rank": 9,
+        "massey_rank": 21,
+        "lrmc_rank": 18
+      },
+      {
+        "team": "DAL",
+        "colley_rank": 23,
+        "massey_rank": 19,
+        "lrmc_rank": 15
+      },
+      {
+        "team": "DEN",
+        "colley_rank": 6,
+        "massey_rank": 15,
+        "lrmc_rank": 10
+      },
+      {
+        "team": "DET",
+        "colley_rank": 11,
+        "massey_rank": 14,
+        "lrmc_rank": 25
+      },
+      {
+        "team": "HOU",
+        "colley_rank": 28,
+        "massey_rank": 17,
+        "lrmc_rank": 14
+      },
+      {
+        "team": "JAX",
+        "colley_rank": 8,
+        "massey_rank": 1,
+        "lrmc_rank": 7
+      }
+    ],
+    "colley_top5": [
+      {
+        "team": "MIN",
+        "rating": 0.8444
+      },
+      {
+        "team": "SF",
+        "rating": 0.7447
+      },
+      {
+        "team": "BUF",
+        "rating": 0.7023
+      },
+      {
+        "team": "CHI",
+        "rating": 0.6919
+      },
+      {
+        "team": "KC",
+        "rating": 0.6896
+      }
+    ],
+    "massey_top5": [
+      {
+        "team": "JAX",
+        "rating": 9.2018
+      },
+      {
+        "team": "MIN",
+        "rating": 8.5309
+      },
+      {
+        "team": "CIN",
+        "rating": 8.4858
+      },
+      {
+        "team": "CHI",
+        "rating": 6.7202
+      },
+      {
+        "team": "SF",
+        "rating": 5.9085
+      }
+    ],
+    "oos_brier_colley": 0.281206,
+    "oos_brier_massey": 0.260716,
+    "baseline_beaten": {
+      "massey_beats_colley": true,
+      "n_oos_games": 28
+    },
+    "citation": "Martin Ch. 10 Colley & Massey Closed-Form Baselines + Combination 5"
+  },
+  "item_q_qb_perturbation_full_grid": {
+    "n_qbs": 33,
+    "int_perturbation_grid_1_to_5": {
+      "INT+1": {
+        "mean_rating_delta": -2.103,
+        "mean_abs_rank_shift": 0.1212
+      },
+      "INT+2": {
+        "mean_rating_delta": -4.2059,
+        "mean_abs_rank_shift": 0.5455
+      },
+      "INT+3": {
+        "mean_rating_delta": -6.3089,
+        "mean_abs_rank_shift": 1.1515
+      },
+      "INT+4": {
+        "mean_rating_delta": -8.4119,
+        "mean_abs_rank_shift": 1.3333
+      },
+      "INT+5": {
+        "mean_rating_delta": -10.5149,
+        "mean_abs_rank_shift": 1.8182
+      }
+    },
+    "standalone_yards_grid": {
+      "YDS-500": -10.0008,
+      "YDS-250": -5.2574,
+      "YDS-100": -2.103,
+      "YDS+100": 2.103,
+      "YDS+250": 5.2574,
+      "YDS+500": 10.2948
+    },
+    "unit_price_int": -0.7576,
+    "wages_of_wins_sack_over_int_ratio": 0.1,
+    "tie_count_at_cutoff": 1,
+    "perturbation_band_by_regime": {
+      "high_att_mean_int3_delta": -4.8817,
+      "low_att_mean_int3_delta": -7.8253,
+      "variance_ratio": 15.7264,
+      "welch_t_pvalue": 1.9e-05
+    },
+    "yardstick_arms_passed": true,
+    "burke_romo_int3_regression_fixture": {
+      "romo_base_burke": 137.97,
+      "romo_int_plus3_burke": 136.43,
+      "delta": -1.55,
+      "falls_when_int_increases": true
+    },
+    "citation": "Albert & Angelis Full Grid 1..5 + Romo Burke Negative-INT Fixture (Amendment Item Q)"
+  }
+}
