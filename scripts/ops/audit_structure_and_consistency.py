@@ -233,16 +233,24 @@ def run_structure_consistency_audit(
             active_plays = a_doc.get("plays") or []
             active_ids = {str(p.get("id") or "") for p in active_plays}
             card_ids = {str(p.get("pickId") or "") for p in (c_doc.get("sniper_card") or [])}
-            ts_match = bool(active_plays) and all(
-                str((p.get("fiveStageReceipt") or {}).get("merkleCommittedAt") or "") == frozen_utc
-                for p in active_plays
+            honest_pass_state = (
+                not active_plays
+                and str(a_doc.get("status") or "").upper() == "PASS"
+                and int(k_doc.get("committed_count", -1)) == 0
+            )
+            ts_match = honest_pass_state or (
+                bool(active_plays)
+                and all(
+                    str((p.get("fiveStageReceipt") or {}).get("merkleCommittedAt") or "") == frozen_utc
+                    for p in active_plays
+                )
             )
             ok7 = (
                 no_leak_manifest
                 and no_leak_active
                 and bool(expected_root)
                 and expected_root == actual_root
-                and bool(manifest_ids)
+                and (bool(manifest_ids) or honest_pass_state)
                 and manifest_ids == active_ids == card_ids
                 and ts_match
             )

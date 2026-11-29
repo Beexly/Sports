@@ -17,8 +17,9 @@
  */
 
 import { LIVE_WEEK8_2026_BOARD } from "./week8-2026-board";
+import { WEEK12_SUNDAY_COACH_WRITEUPS } from "./week12-sunday-writeups";
 
-export { LIVE_WEEK8_2026_BOARD };
+export { LIVE_WEEK8_2026_BOARD, WEEK12_SUNDAY_COACH_WRITEUPS };
 export type { Week8BoardCard } from "./week8-2026-board";
 
 export type WindowSlot =
@@ -3970,7 +3971,8 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
  */
 export function getActiveUpcomingWriteups(now: Date = new Date()): CoachGameWriteup[] {
   const cutoffMs = now.getTime() - 3.5 * 60 * 60 * 1000;
-  const filtered = LIVE_SLATE_COACH_WRITEUPS.filter((w) => {
+  const candidateWriteups = [...WEEK12_SUNDAY_COACH_WRITEUPS, ...LIVE_SLATE_COACH_WRITEUPS];
+  const filtered = candidateWriteups.filter((w) => {
     const kMs = Date.parse(w.kickoff);
     return Number.isNaN(kMs) || kMs >= cutoffMs;
   });

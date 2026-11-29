@@ -1,0 +1,4600 @@
+{
+  "schema": "gse_w12_sunday_pregame_cards_11games_v1",
+  "generated_at_utc": "2026-11-29T15:54:07.310053+00:00",
+  "season": 2026,
+  "week": 12,
+  "total_games": 11,
+  "calibrators": {
+    "MONEYLINE": {
+      "status": "CALIBRATED_SPLIT_CONFORMAL",
+      "market": "MONEYLINE",
+      "method": "split_conformal_barber_vovk",
+      "alpha": 0.1,
+      "coverage_target": 0.9,
+      "empirical_block_coverage": 0.92,
+      "n_train": 3967,
+      "n_cal": 1084,
+      "n_cal_blocks": 25,
+      "slope": 1.025079,
+      "intercept": -0.052933,
+      "q_hat": 0.116985,
+      "train_seasons": "<=2021",
+      "cal_seasons": "2022-2025"
+    },
+    "SPREAD": {
+      "status": "CALIBRATED_SPLIT_CONFORMAL",
+      "market": "SPREAD",
+      "method": "split_conformal_barber_vovk",
+      "alpha": 0.1,
+      "coverage_target": 0.9,
+      "empirical_block_coverage": 0.92,
+      "n_train": 3878,
+      "n_cal": 1058,
+      "n_cal_blocks": 25,
+      "slope": 1.0,
+      "intercept": -0.060608,
+      "q_hat": 0.146201,
+      "train_seasons": "<=2021",
+      "cal_seasons": "2022-2025"
+    },
+    "TOTAL": {
+      "status": "CALIBRATED_SPLIT_CONFORMAL",
+      "market": "TOTAL",
+      "method": "split_conformal_barber_vovk",
+      "alpha": 0.1,
+      "coverage_target": 0.9,
+      "empirical_block_coverage": 0.92,
+      "n_train": 3913,
+      "n_cal": 1079,
+      "n_cal_blocks": 25,
+      "slope": 1.0,
+      "intercept": -0.008387,
+      "q_hat": 0.09641,
+      "train_seasons": "<=2021",
+      "cal_seasons": "2022-2025"
+    }
+  },
+  "sniper_card_summary": {
+    "merkle_root": "17f01b4a1cb70ce0f3a979a41586f3ea051a72ee6deb6852d4ea4d3b00e5a92e",
+    "approved_plays_count": 0,
+    "approved_plays": []
+  },
+  "unified_audit_summary": {
+    "games_audited": 11,
+    "unified_approved_count": 0,
+    "ml_spread_skew_flagged_count": 6
+  },
+  "cards": [
+    {
+      "matchup": "NO@CIN",
+      "away_team": "NO",
+      "home_team": "CIN",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "Paycor Stadium",
+      "indoor": false,
+      "confirmed_qb1": {
+        "NO": "Tyler Shough",
+        "CIN": "Joe Burrow"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Scott Novak",
+        "games_officiated": 69,
+        "avg_total_points": 43.74,
+        "avg_market_total": 44.28,
+        "over_rate": 0.4783,
+        "home_cover_rate": 0.4203,
+        "points_above_market": -0.54,
+        "delta_total_pts": -0.54,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 1.0415,
+        "drag_coeff": 0.1614,
+        "passing_suppression_index": 0.0002,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": -0.0,
+        "temp_f": 49.8,
+        "wind_mph": 10.7,
+        "precip_in": 0.071,
+        "wind_gust_mph": 29.1,
+        "rel_humidity_pct": 92.0,
+        "precip_prob_pct": 93.0,
+        "surface_pressure_hpa": 989.6
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1352087,
+        "away_score": {
+          "mean": 13.76,
+          "std": 7.87,
+          "p10": 0.0,
+          "p25": 5.04,
+          "p50": 13.0,
+          "p75": 22.28,
+          "p90": 27.59,
+          "cqr_interval_width_mult": 1.3262
+        },
+        "home_score": {
+          "mean": 27.77,
+          "std": 9.3,
+          "p10": 12.41,
+          "p25": 19.04,
+          "p50": 27.0,
+          "p75": 36.28,
+          "p90": 44.24,
+          "cqr_interval_width_mult": 1.3262
+        },
+        "total_points": {
+          "mean": 41.53,
+          "std": 11.76,
+          "p10": 22.43,
+          "p25": 30.39,
+          "p50": 41.0,
+          "p75": 52.94,
+          "p90": 62.22,
+          "cqr_interval_width_mult": 1.3262
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "57044a35fd9038627ee5fbc511bf3c5decd0133692b2a781d3ea0450cd2a091c",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "abfdcdcc8ab4c94a151921c9a3e578c3c210667fae8a9572b996b089b1fd80e3",
+          "stage1a_receipt_sha256": "b2478a0a4ac42ab7ab39db53decedd9f21952feb24c60033bcb236021398d969",
+          "stage1b_receipt_sha256": "bf2277ef7716cf171d8d417ce93eff6a9fb60ab91c16f622b612243544078003",
+          "stage2_receipt_sha256": "59652f5ac772771817f7336572dcaeac07e8f292c92d57248e61859a6d6f1585",
+          "stage3_4_receipt_sha256": "e8a1f50e1424c7e4a18762a2acbcae3e4eddbbab99cd0808ae234951ab7485ba",
+          "stage5_receipt_sha256": "b25096f5004fd1d4e076f38327753d384cd036b54d644012b1cc062ea196fa30"
+        },
+        "equations_reviewed": 19624,
+        "dossier_json": "data/engine/connected_workflow_dossier_no_cin_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-NO-AT-CIN-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "NO +9.5",
+          "american_odds": -106,
+          "market_prob_devig": 0.4924,
+          "probability_before_calibration": 0.3331,
+          "calibrated_prob": 0.3198,
+          "calibrated_edge_vs_market": -0.1726,
+          "conformal_band": {
+            "lower": 0.1736,
+            "upper": 0.466,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3254,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: NO +9.5 post-sim cover prob 33.31% vs 49.24% de-vigged market."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "CIN -9.5",
+          "american_odds": -113,
+          "market_prob_devig": 0.5076,
+          "probability_before_calibration": 0.6669,
+          "calibrated_prob": 0.6533,
+          "calibrated_edge_vs_market": 0.1457,
+          "conformal_band": {
+            "lower": 0.5071,
+            "upper": 0.7995,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6591,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1593 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 48.5",
+          "american_odds": -106,
+          "market_prob_devig": 0.4924,
+          "probability_before_calibration": 0.2684,
+          "calibrated_prob": 0.2668,
+          "calibrated_edge_vs_market": -0.2256,
+          "conformal_band": {
+            "lower": 0.1703,
+            "upper": 0.3632,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.2612,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 48.5 post-sim prob 26.84% vs 49.24% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 48.5",
+          "american_odds": -113,
+          "market_prob_devig": 0.5076,
+          "probability_before_calibration": 0.7316,
+          "calibrated_prob": 0.7299,
+          "calibrated_edge_vs_market": 0.2223,
+          "conformal_band": {
+            "lower": 0.6335,
+            "upper": 0.8264,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.7242,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.2240 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "NO ML",
+          "american_odds": 409,
+          "market_prob_devig": 0.1888,
+          "probability_before_calibration": 0.1312,
+          "calibrated_prob": 0.1318,
+          "calibrated_edge_vs_market": -0.057,
+          "conformal_band": {
+            "lower": 0.0148,
+            "upper": 0.2488,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.1257,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: NO ML (+409) post-sim win prob 13.12% vs 18.88% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "CIN ML",
+          "american_odds": -541,
+          "market_prob_devig": 0.8112,
+          "probability_before_calibration": 0.8637,
+          "calibrated_prob": 0.8629,
+          "calibrated_edge_vs_market": 0.0517,
+          "conformal_band": {
+            "lower": 0.7459,
+            "upper": 0.9799,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.858,
+          "confidence_score": "69/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.0861,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "outdoor",
+        "calibrated_sides": [
+          {
+            "selection": "CIN -9.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.5022,
+            "calibrated_prob": 0.4871,
+            "conformal_band": {
+              "lower": 0.3408,
+              "upper": 0.6333,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "NO +9.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.4978,
+            "calibrated_prob": 0.4827,
+            "conformal_band": {
+              "lower": 0.3365,
+              "upper": 0.6289,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "NO@CIN",
+        "environment": "outdoor",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "CIN -9.5",
+        "posted_home_spread": -9.5,
+        "ml_home": -540.0,
+        "ml_away": 409.0,
+        "ml_implied_home_spread": -14.0,
+        "ml_vs_spread_gap_pts": -4.5,
+        "ml_spread_skew_flag": true,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [
+          "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+        ],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.4781,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Tyler Shough",
+          "team": "NO",
+          "position": "QB",
+          "gp": 10,
+          "stat": "pass_yds",
+          "mean": 190.3,
+          "p50": 187.0,
+          "p25": 137.93,
+          "p75": 241.37
+        },
+        {
+          "player": "Travis Etienne",
+          "team": "NO",
+          "position": "RB",
+          "gp": 5,
+          "stat": "rush_yds",
+          "mean": 31.18,
+          "p50": 29.0,
+          "p25": 19.72,
+          "p75": 42.26
+        },
+        {
+          "player": "Kendre Miller",
+          "team": "NO",
+          "position": "RB",
+          "gp": 6,
+          "stat": "rush_yds",
+          "mean": 49.85,
+          "p50": 48.0,
+          "p25": 32.09,
+          "p75": 65.24
+        },
+        {
+          "player": "CJ Donaldson",
+          "team": "NO",
+          "position": "RB",
+          "gp": 7,
+          "stat": "rush_yds",
+          "mean": 3.34,
+          "p50": 2.0,
+          "p25": 0.0,
+          "p75": 7.3
+        },
+        {
+          "player": "Chris Olave",
+          "team": "NO",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 55.3,
+          "p50": 52.0,
+          "p25": 33.43,
+          "p75": 74.55
+        },
+        {
+          "player": "Devaughn Vele",
+          "team": "NO",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 28.3,
+          "p50": 26.0,
+          "p25": 15.39,
+          "p75": 39.26
+        },
+        {
+          "player": "Bryce Lance",
+          "team": "NO",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 5.23,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 11.94
+        },
+        {
+          "player": "Jordyn Tyson",
+          "team": "NO",
+          "position": "WR",
+          "gp": 3,
+          "stat": "rec_yds",
+          "mean": 36.99,
+          "p50": 34.0,
+          "p25": 22.06,
+          "p75": 49.91
+        },
+        {
+          "player": "Noah Fant",
+          "team": "NO",
+          "position": "TE",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 7.65,
+          "p50": 6.0,
+          "p25": 0.0,
+          "p75": 13.96
+        },
+        {
+          "player": "Oscar Delp",
+          "team": "NO",
+          "position": "TE",
+          "gp": 6,
+          "stat": "rec_yds",
+          "mean": 3.08,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 6.63
+        }
+      ]
+    },
+    {
+      "matchup": "NYG@IND",
+      "away_team": "NYG",
+      "home_team": "IND",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "Lucas Oil Stadium",
+      "indoor": true,
+      "confirmed_qb1": {
+        "NYG": "J.J. McCarthy",
+        "IND": "Anthony Richardson Sr."
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Ron Torbert",
+        "games_officiated": 68,
+        "avg_total_points": 44.41,
+        "avg_market_total": 43.68,
+        "over_rate": 0.4559,
+        "home_cover_rate": 0.4853,
+        "points_above_market": 0.73,
+        "delta_total_pts": 0.73,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1349435,
+        "away_score": {
+          "mean": 27.03,
+          "std": 9.24,
+          "p10": 9.64,
+          "p25": 15.95,
+          "p50": 27.0,
+          "p75": 36.47,
+          "p90": 45.94,
+          "cqr_interval_width_mult": 1.5782
+        },
+        "home_score": {
+          "mean": 17.7,
+          "std": 8.35,
+          "p10": 1.22,
+          "p25": 9.11,
+          "p50": 17.0,
+          "p75": 26.47,
+          "p90": 35.94,
+          "cqr_interval_width_mult": 1.5782
+        },
+        "total_points": {
+          "mean": 44.73,
+          "std": 11.69,
+          "p10": 21.91,
+          "p25": 32.95,
+          "p50": 44.0,
+          "p75": 58.2,
+          "p90": 69.25,
+          "cqr_interval_width_mult": 1.5782
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "363bd6466c3418188f93066a1ef95dc9ee736acb2e4baa41fc9c249f476d275a",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "9d1a20a4555bac99a597c9df16f6fb74946906392eb856a2d57b76a3521074b0",
+          "stage1a_receipt_sha256": "32a3d6789571d3b642a9451c546ef5b9fb7fa165b05bb7b8be5dd60a48f4f669",
+          "stage1b_receipt_sha256": "552ca35ad6070e321e5d88ff8417083d495b40bb2e0c409aeaa47ff05799b015",
+          "stage2_receipt_sha256": "652f88812772a013adce5612c064145fe893b77422df07fc1bc0e49ae6185be4",
+          "stage3_4_receipt_sha256": "69cdb731bdab4a70011d1bb2663214730cb40822bea27c208c09434d7506e0aa",
+          "stage5_receipt_sha256": "b528fa7dedcb2f5b527d0847b82c8c76eb1215417ce9fc70c9bd825908be4316"
+        },
+        "equations_reviewed": 19012,
+        "dossier_json": "data/engine/connected_workflow_dossier_nyg_ind_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-NYG-AT-IND-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "NYG -4.5",
+          "american_odds": -114,
+          "market_prob_devig": 0.5098,
+          "probability_before_calibration": 0.6468,
+          "calibrated_prob": 0.6328,
+          "calibrated_edge_vs_market": 0.123,
+          "conformal_band": {
+            "lower": 0.4866,
+            "upper": 0.779,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6389,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1370 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "IND +4.5",
+          "american_odds": -105,
+          "market_prob_devig": 0.4902,
+          "probability_before_calibration": 0.3532,
+          "calibrated_prob": 0.3395,
+          "calibrated_edge_vs_market": -0.1507,
+          "conformal_band": {
+            "lower": 0.1933,
+            "upper": 0.4857,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3454,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: IND +4.5 post-sim cover prob 35.32% vs 49.02% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 41.5",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "probability_before_calibration": 0.5975,
+          "calibrated_prob": 0.5955,
+          "calibrated_edge_vs_market": 0.09,
+          "conformal_band": {
+            "lower": 0.4991,
+            "upper": 0.6919,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5894,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.151,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 41.5",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "probability_before_calibration": 0.4025,
+          "calibrated_prob": 0.4005,
+          "calibrated_edge_vs_market": -0.094,
+          "conformal_band": {
+            "lower": 0.3041,
+            "upper": 0.4969,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3945,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "NEGATIVE_EV: Post-sim Under 41.5 prob 40.25% < 49.45% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "NYG ML",
+          "american_odds": -254,
+          "market_prob_devig": 0.6892,
+          "probability_before_calibration": 0.7542,
+          "calibrated_prob": 0.7689,
+          "calibrated_edge_vs_market": 0.0797,
+          "conformal_band": {
+            "lower": 0.6519,
+            "upper": 0.8859,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.747,
+          "confidence_score": "71/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1067,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "IND ML",
+          "american_odds": 209,
+          "market_prob_devig": 0.3108,
+          "probability_before_calibration": 0.2389,
+          "calibrated_prob": 0.2243,
+          "calibrated_edge_vs_market": -0.0865,
+          "conformal_band": {
+            "lower": 0.1073,
+            "upper": 0.3413,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.232,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: IND ML (+209) post-sim win prob 23.89% vs 31.08% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "indoor_dome",
+        "calibrated_sides": [
+          {
+            "selection": "IND +4.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.4608,
+            "calibrated_prob": 0.4458,
+            "conformal_band": {
+              "lower": 0.2996,
+              "upper": 0.592,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "NYG -4.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.5392,
+            "calibrated_prob": 0.5241,
+            "conformal_band": {
+              "lower": 0.3779,
+              "upper": 0.6703,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "NYG@IND",
+        "environment": "indoor_dome",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "NYG -4.5",
+        "posted_home_spread": 4.5,
+        "ml_home": 210.0,
+        "ml_away": -255.0,
+        "ml_implied_home_spread": 7.5,
+        "ml_vs_spread_gap_pts": 3.0,
+        "ml_spread_skew_flag": true,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [
+          "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+        ],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.5108,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "J.J. McCarthy",
+          "team": "NYG",
+          "position": "QB",
+          "gp": 6,
+          "stat": "pass_yds",
+          "mean": 253.35,
+          "p50": 250.0,
+          "p25": 185.29,
+          "p75": 322.6
+        },
+        {
+          "player": "Cam Skattebo",
+          "team": "NYG",
+          "position": "RB",
+          "gp": 8,
+          "stat": "rush_yds",
+          "mean": 85.96,
+          "p50": 83.0,
+          "p25": 57.75,
+          "p75": 112.99
+        },
+        {
+          "player": "Devin Singletary",
+          "team": "NYG",
+          "position": "RB",
+          "gp": 7,
+          "stat": "rush_yds",
+          "mean": 19.25,
+          "p50": 18.0,
+          "p25": 8.53,
+          "p75": 29.05
+        },
+        {
+          "player": "Najee Harris",
+          "team": "NYG",
+          "position": "RB",
+          "gp": 5,
+          "stat": "rush_yds",
+          "mean": 5.08,
+          "p50": 4.0,
+          "p25": 0.0,
+          "p75": 10.31
+        },
+        {
+          "player": "Malik Nabers",
+          "team": "NYG",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 73.02,
+          "p50": 69.0,
+          "p25": 43.75,
+          "p75": 100.56
+        },
+        {
+          "player": "Malachi Fields",
+          "team": "NYG",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 39.29,
+          "p50": 36.0,
+          "p25": 17.06,
+          "p75": 59.67
+        },
+        {
+          "player": "Darnell Mooney",
+          "team": "NYG",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 18.28,
+          "p50": 16.0,
+          "p25": 4.95,
+          "p75": 31.78
+        },
+        {
+          "player": "Charlie Jones",
+          "team": "NYG",
+          "position": "WR",
+          "gp": 1,
+          "stat": "rec_yds",
+          "mean": 2.25,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Isaiah Likely",
+          "team": "NYG",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 64.27,
+          "p50": 61.0,
+          "p25": 37.33,
+          "p75": 89.41
+        },
+        {
+          "player": "Theo Johnson",
+          "team": "NYG",
+          "position": "TE",
+          "gp": 6,
+          "stat": "rec_yds",
+          "mean": 9.82,
+          "p50": 8.0,
+          "p25": 0.0,
+          "p75": 19.05
+        }
+      ]
+    },
+    {
+      "matchup": "NYJ@MIA",
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "Hard Rock Stadium",
+      "indoor": false,
+      "confirmed_qb1": {
+        "NYJ": "Geno Smith",
+        "MIA": "Kyle McCord"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Clay Martin",
+        "games_officiated": 68,
+        "avg_total_points": 46.12,
+        "avg_market_total": 44.19,
+        "over_rate": 0.5441,
+        "home_cover_rate": 0.4853,
+        "points_above_market": 1.93,
+        "delta_total_pts": 1.93,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 0.986,
+        "drag_coeff": 0.1726,
+        "passing_suppression_index": 0.0325,
+        "kicking_difficulty_index": 0.0894,
+        "expected_total_drop_pts": -0.1623,
+        "temp_f": 76.9,
+        "wind_mph": 5.6,
+        "precip_in": 0.0,
+        "wind_gust_mph": 9.4,
+        "rel_humidity_pct": 82.0,
+        "precip_prob_pct": 2.0,
+        "surface_pressure_hpa": 1017.0
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1334886,
+        "away_score": {
+          "mean": 24.19,
+          "std": 8.79,
+          "p10": 6.89,
+          "p25": 14.67,
+          "p50": 24.0,
+          "p75": 33.33,
+          "p90": 42.66,
+          "cqr_interval_width_mult": 1.555
+        },
+        "home_score": {
+          "mean": 13.7,
+          "std": 7.69,
+          "p10": 0.0,
+          "p25": 5.23,
+          "p50": 13.0,
+          "p75": 22.33,
+          "p90": 30.11,
+          "cqr_interval_width_mult": 1.555
+        },
+        "total_points": {
+          "mean": 37.89,
+          "std": 11.1,
+          "p10": 15.23,
+          "p25": 26.12,
+          "p50": 37.0,
+          "p75": 49.44,
+          "p90": 61.88,
+          "cqr_interval_width_mult": 1.555
+        },
+        "jev_spine_snaps": 145
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "ec30f6551c506ddc3d7a38e0025af62c64fa26db601f057c2e93524e8aa5a21b",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "0e3630f2b219c42482083178f0504f8c261b79c05cf4e66829492715a4d4860f",
+          "stage1a_receipt_sha256": "87b1e98af69f411103619bfcc11b8e19749472ce939551ca7cb9848f390c5975",
+          "stage1b_receipt_sha256": "b068f8d8ca12c5ffcdb0dc7dbbacf78523248827f7f427cbb9dee8115e8e3347",
+          "stage2_receipt_sha256": "4c2b9ded0b32bd5dca22056e2d59518f4807ed49dbd5588d255c60bc81a07047",
+          "stage3_4_receipt_sha256": "fdb5db40e6b215c92cb261eba700f7b5ca97f81374fc3124dd026bf31ac5aac0",
+          "stage5_receipt_sha256": "0ea983dbcd70f3ec63ec3db90b3717ec787b8b4ef29bc4b61519251982b5a3e9"
+        },
+        "equations_reviewed": 19624,
+        "dossier_json": "data/engine/connected_workflow_dossier_nyj_mia_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-NYJ-AT-MIA-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "NYJ -6.0",
+          "american_odds": -108,
+          "market_prob_devig": 0.4967,
+          "probability_before_calibration": 0.649,
+          "calibrated_prob": 0.6351,
+          "calibrated_edge_vs_market": 0.1384,
+          "conformal_band": {
+            "lower": 0.4889,
+            "upper": 0.7813,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6411,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1523 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "MIA +6.0",
+          "american_odds": -111,
+          "market_prob_devig": 0.5033,
+          "probability_before_calibration": 0.3196,
+          "calibrated_prob": 0.3066,
+          "calibrated_edge_vs_market": -0.1967,
+          "conformal_band": {
+            "lower": 0.1604,
+            "upper": 0.4528,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.312,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: MIA +6.0 post-sim cover prob 31.96% vs 50.33% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 39.5",
+          "american_odds": -116,
+          "market_prob_devig": 0.513,
+          "probability_before_calibration": 0.4267,
+          "calibrated_prob": 0.4246,
+          "calibrated_edge_vs_market": -0.0884,
+          "conformal_band": {
+            "lower": 0.3282,
+            "upper": 0.5211,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.4186,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 39.5 post-sim prob 42.67% vs 51.30% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 39.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.487,
+          "probability_before_calibration": 0.5733,
+          "calibrated_prob": 0.5712,
+          "calibrated_edge_vs_market": 0.0842,
+          "conformal_band": {
+            "lower": 0.4748,
+            "upper": 0.6677,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5651,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1415,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "NYJ ML",
+          "american_odds": -278,
+          "market_prob_devig": 0.7063,
+          "probability_before_calibration": 0.7965,
+          "calibrated_prob": 0.8103,
+          "calibrated_edge_vs_market": 0.104,
+          "conformal_band": {
+            "lower": 0.6933,
+            "upper": 0.9272,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.7898,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1479,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "MIA ML",
+          "american_odds": 227,
+          "market_prob_devig": 0.2937,
+          "probability_before_calibration": 0.1958,
+          "calibrated_prob": 0.1823,
+          "calibrated_edge_vs_market": -0.1114,
+          "conformal_band": {
+            "lower": 0.0653,
+            "upper": 0.2992,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.1894,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: MIA ML (+227) post-sim win prob 19.58% vs 29.37% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "outdoor",
+        "calibrated_sides": [
+          {
+            "selection": "MIA +6",
+            "side": "HOME",
+            "probability_before_calibration": 0.4905,
+            "calibrated_prob": 0.4754,
+            "conformal_band": {
+              "lower": 0.3292,
+              "upper": 0.6216,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "NYJ -6",
+            "side": "AWAY",
+            "probability_before_calibration": 0.5095,
+            "calibrated_prob": 0.4943,
+            "conformal_band": {
+              "lower": 0.3481,
+              "upper": 0.6406,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "NYJ@MIA",
+        "environment": "outdoor",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "NYJ -6",
+        "posted_home_spread": 6.0,
+        "ml_home": 227.0,
+        "ml_away": -278.0,
+        "ml_implied_home_spread": 8.0,
+        "ml_vs_spread_gap_pts": 2.0,
+        "ml_spread_skew_flag": false,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.4854,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Geno Smith",
+          "team": "NYJ",
+          "position": "QB",
+          "gp": 11,
+          "stat": "pass_yds",
+          "mean": 244.74,
+          "p50": 242.0,
+          "p25": 181.36,
+          "p75": 305.75
+        },
+        {
+          "player": "Braelon Allen",
+          "team": "NYJ",
+          "position": "RB",
+          "gp": 11,
+          "stat": "rush_yds",
+          "mean": 67.43,
+          "p50": 65.0,
+          "p25": 44.78,
+          "p75": 88.33
+        },
+        {
+          "player": "Breece Hall",
+          "team": "NYJ",
+          "position": "RB",
+          "gp": 6,
+          "stat": "rush_yds",
+          "mean": 68.03,
+          "p50": 66.0,
+          "p25": 44.23,
+          "p75": 90.88
+        },
+        {
+          "player": "Isaiah Davis",
+          "team": "NYJ",
+          "position": "RB",
+          "gp": 10,
+          "stat": "rush_yds",
+          "mean": 0.94,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Garrett Wilson",
+          "team": "NYJ",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 63.58,
+          "p50": 60.0,
+          "p25": 36.67,
+          "p75": 87.99
+        },
+        {
+          "player": "Adonai Mitchell",
+          "team": "NYJ",
+          "position": "WR",
+          "gp": 7,
+          "stat": "rec_yds",
+          "mean": 42.51,
+          "p50": 38.0,
+          "p25": 19.34,
+          "p75": 64.44
+        },
+        {
+          "player": "Isaiah Williams",
+          "team": "NYJ",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 15.41,
+          "p50": 14.0,
+          "p25": 4.67,
+          "p75": 24.88
+        },
+        {
+          "player": "Tim Patrick",
+          "team": "NYJ",
+          "position": "WR",
+          "gp": 3,
+          "stat": "rec_yds",
+          "mean": 9.34,
+          "p50": 7.0,
+          "p25": 0.0,
+          "p75": 19.44
+        },
+        {
+          "player": "Kenyon Sadiq",
+          "team": "NYJ",
+          "position": "TE",
+          "gp": 11,
+          "stat": "rec_yds",
+          "mean": 17.9,
+          "p50": 16.0,
+          "p25": 6.67,
+          "p75": 28.44
+        },
+        {
+          "player": "Mason Taylor",
+          "team": "NYJ",
+          "position": "TE",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 24.1,
+          "p50": 22.0,
+          "p25": 11.12,
+          "p75": 35.99
+        }
+      ]
+    },
+    {
+      "matchup": "ATL@MIN",
+      "away_team": "ATL",
+      "home_team": "MIN",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "U.S. Bank Stadium",
+      "indoor": true,
+      "confirmed_qb1": {
+        "ATL": "Michael Penix Jr.",
+        "MIN": "Kirk Cousins"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Shawn Smith",
+        "games_officiated": 65,
+        "avg_total_points": 45.94,
+        "avg_market_total": 44.13,
+        "over_rate": 0.4615,
+        "home_cover_rate": 0.5846,
+        "points_above_market": 1.81,
+        "delta_total_pts": 1.81,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1318179,
+        "away_score": {
+          "mean": 15.45,
+          "std": 7.75,
+          "p10": 0.8,
+          "p25": 7.11,
+          "p50": 15.0,
+          "p75": 22.89,
+          "p90": 32.35,
+          "cqr_interval_width_mult": 1.5777
+        },
+        "home_score": {
+          "mean": 20.52,
+          "std": 8.72,
+          "p10": 2.65,
+          "p25": 10.53,
+          "p50": 20.0,
+          "p75": 29.47,
+          "p90": 38.93,
+          "cqr_interval_width_mult": 1.5777
+        },
+        "total_points": {
+          "mean": 35.96,
+          "std": 10.57,
+          "p10": 15.49,
+          "p25": 24.96,
+          "p50": 36.0,
+          "p75": 47.04,
+          "p90": 58.09,
+          "cqr_interval_width_mult": 1.5777
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "a901c43951de2a8c02700cf962b0f2c203a303693f362cb32d65363134954bfd",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "efd9244f9d561044f845405c93467f5254a11c2656bb18e030b9f9259536e4db",
+          "stage1a_receipt_sha256": "5e5a67a403e952310bf449473f13acb0f5aa831f75c2cdf1fcf00d70b059811c",
+          "stage1b_receipt_sha256": "c6dd9da137ea2a64a72c150dd0e884d1d2afe918a1f2778c23608002e1a05635",
+          "stage2_receipt_sha256": "85f16ae3335f6b52014c56366e36695a4347c99989fc9436716e6e23f3c5d445",
+          "stage3_4_receipt_sha256": "733d6b17157dab733ae51b692e188c35af18bbf81610155e7ac771b7f998b222",
+          "stage5_receipt_sha256": "c05613fb9d9d0f3dbc6ba6d761e16f6aaafaaf498d735d570aea1f305de29c9c"
+        },
+        "equations_reviewed": 19420,
+        "dossier_json": "data/engine/connected_workflow_dossier_atl_min_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-ATL-AT-MIN-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "ATL +6.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.488,
+          "probability_before_calibration": 0.5262,
+          "calibrated_prob": 0.5111,
+          "calibrated_edge_vs_market": 0.0231,
+          "conformal_band": {
+            "lower": 0.3649,
+            "upper": 0.6573,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.518,
+          "confidence_score": "66/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek shock on ATL (score=1.00, triggers=QB1_RELEASED_OR_CUT_MIDWEEK)"
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "MIN -6.5",
+          "american_odds": -115,
+          "market_prob_devig": 0.512,
+          "probability_before_calibration": 0.4738,
+          "calibrated_prob": 0.4587,
+          "calibrated_edge_vs_market": -0.0533,
+          "conformal_band": {
+            "lower": 0.3125,
+            "upper": 0.6049,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.4656,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: MIN -6.5 post-sim cover prob 47.38% vs 51.20% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 41.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.488,
+          "probability_before_calibration": 0.2911,
+          "calibrated_prob": 0.2894,
+          "calibrated_edge_vs_market": -0.1986,
+          "conformal_band": {
+            "lower": 0.193,
+            "upper": 0.3858,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.2837,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 41.5 post-sim prob 29.11% vs 48.80% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 41.5",
+          "american_odds": -115,
+          "market_prob_devig": 0.512,
+          "probability_before_calibration": 0.7089,
+          "calibrated_prob": 0.7072,
+          "calibrated_edge_vs_market": 0.1952,
+          "conformal_band": {
+            "lower": 0.6108,
+            "upper": 0.8036,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.7014,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1969 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "ATL ML",
+          "american_odds": 252,
+          "market_prob_devig": 0.273,
+          "probability_before_calibration": 0.3424,
+          "calibrated_prob": 0.3507,
+          "calibrated_edge_vs_market": 0.0777,
+          "conformal_band": {
+            "lower": 0.2337,
+            "upper": 0.4677,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.3346,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek shock on ATL (score=1.00, triggers=QB1_RELEASED_OR_CUT_MIDWEEK)"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "MIN ML",
+          "american_odds": -311,
+          "market_prob_devig": 0.727,
+          "probability_before_calibration": 0.6488,
+          "calibrated_prob": 0.6402,
+          "calibrated_edge_vs_market": -0.0868,
+          "conformal_band": {
+            "lower": 0.5232,
+            "upper": 0.7572,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6409,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: MIN ML (-311) post-sim win prob 64.88% vs 72.70% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "indoor_dome",
+        "calibrated_sides": [
+          {
+            "selection": "MIN -6.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.473,
+            "calibrated_prob": 0.4579,
+            "conformal_band": {
+              "lower": 0.3117,
+              "upper": 0.6041,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "ATL +6.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.527,
+            "calibrated_prob": 0.5119,
+            "conformal_band": {
+              "lower": 0.3657,
+              "upper": 0.6581,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "ATL@MIN",
+        "environment": "indoor_dome",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "ATL +6.5",
+        "posted_home_spread": -6.5,
+        "ml_home": -323.0,
+        "ml_away": 261.0,
+        "ml_implied_home_spread": -9.0,
+        "ml_vs_spread_gap_pts": -2.5,
+        "ml_spread_skew_flag": true,
+        "coherence_status": "ALIGNED+MARKET_ORIGIN_CONFLICT",
+        "firewall_warnings": [
+          "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+        ],
+        "firewall_vetoes": [
+          "RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO"
+        ],
+        "effective_p_low_90": 0.4835,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Michael Penix Jr.",
+          "team": "ATL",
+          "position": "QB",
+          "gp": 8,
+          "stat": "pass_yds",
+          "mean": 145.68,
+          "p50": 143.0,
+          "p25": 92.51,
+          "p75": 196.64
+        },
+        {
+          "player": "Bijan Robinson",
+          "team": "ATL",
+          "position": "RB",
+          "gp": 10,
+          "stat": "rush_yds",
+          "mean": 115.4,
+          "p50": 112.0,
+          "p25": 78.87,
+          "p75": 151.44
+        },
+        {
+          "player": "Brian Robinson",
+          "team": "ATL",
+          "position": "RB",
+          "gp": 8,
+          "stat": "rush_yds",
+          "mean": 30.04,
+          "p50": 28.0,
+          "p25": 15.38,
+          "p75": 43.78
+        },
+        {
+          "player": "Khalil Herbert",
+          "team": "ATL",
+          "position": "RB",
+          "gp": 4,
+          "stat": "rush_yds",
+          "mean": 1.32,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 1.58
+        },
+        {
+          "player": "Drake London",
+          "team": "ATL",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 76.07,
+          "p50": 73.0,
+          "p25": 43.02,
+          "p75": 106.13
+        },
+        {
+          "player": "Olamide Zaccheaus",
+          "team": "ATL",
+          "position": "WR",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 8.95,
+          "p50": 8.0,
+          "p25": 0.11,
+          "p75": 15.89
+        },
+        {
+          "player": "Chris Blair",
+          "team": "ATL",
+          "position": "WR",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 1.43,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Beaux Collins",
+          "team": "ATL",
+          "position": "WR",
+          "gp": 1,
+          "stat": "rec_yds",
+          "mean": 2.05,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Kyle Pitts",
+          "team": "ATL",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 12.04,
+          "p50": 11.0,
+          "p25": 4.69,
+          "p75": 20.47
+        },
+        {
+          "player": "Austin Hooper",
+          "team": "ATL",
+          "position": "TE",
+          "gp": 7,
+          "stat": "rec_yds",
+          "mean": 3.7,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 9.47
+        }
+      ]
+    },
+    {
+      "matchup": "TEN@JAX",
+      "away_team": "TEN",
+      "home_team": "JAX",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "EverBank Stadium",
+      "indoor": false,
+      "confirmed_qb1": {
+        "TEN": "Cam Ward",
+        "JAX": "Trevor Lawrence"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Bill Vinovich",
+        "games_officiated": 68,
+        "avg_total_points": 46.31,
+        "avg_market_total": 43.95,
+        "over_rate": 0.5147,
+        "home_cover_rate": 0.3529,
+        "points_above_market": 2.36,
+        "delta_total_pts": 2.36,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 1.0223,
+        "drag_coeff": 0.1814,
+        "passing_suppression_index": 0.0425,
+        "kicking_difficulty_index": 0.105,
+        "expected_total_drop_pts": -0.3787,
+        "temp_f": 66.7,
+        "wind_mph": 4.8,
+        "precip_in": 0.0,
+        "wind_gust_mph": 12.1,
+        "rel_humidity_pct": 87.0,
+        "precip_prob_pct": 3.0,
+        "surface_pressure_hpa": 1018.0
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1356040,
+        "away_score": {
+          "mean": 16.59,
+          "std": 8.02,
+          "p10": 1.71,
+          "p25": 7.43,
+          "p50": 16.0,
+          "p75": 24.57,
+          "p90": 31.72,
+          "cqr_interval_width_mult": 1.4291
+        },
+        "home_score": {
+          "mean": 25.48,
+          "std": 9.0,
+          "p10": 8.85,
+          "p25": 17.43,
+          "p50": 26.0,
+          "p75": 33.15,
+          "p90": 41.72,
+          "cqr_interval_width_mult": 1.4291
+        },
+        "total_points": {
+          "mean": 42.07,
+          "std": 11.6,
+          "p10": 20.56,
+          "p25": 30.57,
+          "p50": 42.0,
+          "p75": 53.43,
+          "p90": 63.44,
+          "cqr_interval_width_mult": 1.4291
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "36e50ebe9042094a0ce079d9b8a008904adad1bf7d4c8f0845c09cbe10449ce9",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "a9230e48771f0fbdc633abeee3930411ff666bbe3a8aa231599b401c2dfe415c",
+          "stage1a_receipt_sha256": "901df8b62aae6b6f25353c8cac68ef7b170a8c0dba0afe2979d66291d8e66f17",
+          "stage1b_receipt_sha256": "4090d3e717a7e7e93e71e551a4b139b1d0a2cc82fcea840ce3a56bb43e4df951",
+          "stage2_receipt_sha256": "eb6f5bcb4d17bea15e5e980ad68e390e53f0df5e4889ba445de73707331015bd",
+          "stage3_4_receipt_sha256": "8d1c8f15ee7a0c2ff64af9e52028c6280d3979dd3dd87ca3c9ac3508f7c1ee3a",
+          "stage5_receipt_sha256": "44137a8d70300720b4c866b17091aa549e45e3f72663949592242bb2192f33f9"
+        },
+        "equations_reviewed": 19012,
+        "dossier_json": "data/engine/connected_workflow_dossier_ten_jax_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-TEN-AT-JAX-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "TEN +13.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.488,
+          "probability_before_calibration": 0.6373,
+          "calibrated_prob": 0.6232,
+          "calibrated_edge_vs_market": 0.1352,
+          "conformal_band": {
+            "lower": 0.477,
+            "upper": 0.7694,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6294,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1493 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "JAX -13.5",
+          "american_odds": -115,
+          "market_prob_devig": 0.512,
+          "probability_before_calibration": 0.3627,
+          "calibrated_prob": 0.3488,
+          "calibrated_edge_vs_market": -0.1632,
+          "conformal_band": {
+            "lower": 0.2026,
+            "upper": 0.495,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3548,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: JAX -13.5 post-sim cover prob 36.27% vs 51.20% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 47.5",
+          "american_odds": -116,
+          "market_prob_devig": 0.513,
+          "probability_before_calibration": 0.3053,
+          "calibrated_prob": 0.3035,
+          "calibrated_edge_vs_market": -0.2095,
+          "conformal_band": {
+            "lower": 0.2071,
+            "upper": 0.3999,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.2978,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 47.5 post-sim prob 30.53% vs 51.30% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 47.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.487,
+          "probability_before_calibration": 0.6947,
+          "calibrated_prob": 0.6929,
+          "calibrated_edge_vs_market": 0.2059,
+          "conformal_band": {
+            "lower": 0.5965,
+            "upper": 0.7893,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6871,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.2077 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "TEN ML",
+          "american_odds": 630,
+          "market_prob_devig": 0.1317,
+          "probability_before_calibration": 0.2322,
+          "calibrated_prob": 0.2363,
+          "calibrated_edge_vs_market": 0.1046,
+          "conformal_band": {
+            "lower": 0.1193,
+            "upper": 0.3533,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.2253,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1648,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "JAX ML",
+          "american_odds": -930,
+          "market_prob_devig": 0.8683,
+          "probability_before_calibration": 0.7607,
+          "calibrated_prob": 0.7563,
+          "calibrated_edge_vs_market": -0.112,
+          "conformal_band": {
+            "lower": 0.6393,
+            "upper": 0.8733,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.7536,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: JAX ML (-930) post-sim win prob 76.07% vs 86.83% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "outdoor",
+        "calibrated_sides": [
+          {
+            "selection": "JAX -13.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.5129,
+            "calibrated_prob": 0.4978,
+            "conformal_band": {
+              "lower": 0.3515,
+              "upper": 0.644,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "TEN +13.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.4871,
+            "calibrated_prob": 0.472,
+            "conformal_band": {
+              "lower": 0.3258,
+              "upper": 0.6182,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "TEN@JAX",
+        "environment": "outdoor",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "JAX -13.5",
+        "posted_home_spread": -13.5,
+        "ml_home": -970.0,
+        "ml_away": 640.0,
+        "ml_implied_home_spread": -18.0,
+        "ml_vs_spread_gap_pts": -4.5,
+        "ml_spread_skew_flag": true,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [
+          "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+        ],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.4888,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Cam Ward",
+          "team": "TEN",
+          "position": "QB",
+          "gp": 10,
+          "stat": "pass_yds",
+          "mean": 187.95,
+          "p50": 185.0,
+          "p25": 132.12,
+          "p75": 242.16
+        },
+        {
+          "player": "Tony Pollard",
+          "team": "TEN",
+          "position": "RB",
+          "gp": 10,
+          "stat": "rush_yds",
+          "mean": 99.97,
+          "p50": 96.0,
+          "p25": 68.85,
+          "p75": 130.3
+        },
+        {
+          "player": "Michael Carter",
+          "team": "TEN",
+          "position": "RB",
+          "gp": 2,
+          "stat": "rush_yds",
+          "mean": 1.98,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 4.29
+        },
+        {
+          "player": "Nicholas Singleton",
+          "team": "TEN",
+          "position": "RB",
+          "gp": 2,
+          "stat": "rush_yds",
+          "mean": 7.76,
+          "p50": 7.0,
+          "p25": 2.71,
+          "p75": 12.72
+        },
+        {
+          "player": "Wan'Dale Robinson",
+          "team": "TEN",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 26.14,
+          "p50": 24.0,
+          "p25": 14.0,
+          "p75": 36.86
+        },
+        {
+          "player": "Elic Ayomanor",
+          "team": "TEN",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 26.19,
+          "p50": 23.0,
+          "p25": 11.57,
+          "p75": 40.15
+        },
+        {
+          "player": "Chimere Dike",
+          "team": "TEN",
+          "position": "WR",
+          "gp": 7,
+          "stat": "rec_yds",
+          "mean": 14.37,
+          "p50": 13.0,
+          "p25": 4.43,
+          "p75": 23.0
+        },
+        {
+          "player": "Calvin Ridley",
+          "team": "TEN",
+          "position": "WR",
+          "gp": 7,
+          "stat": "rec_yds",
+          "mean": 7.18,
+          "p50": 4.0,
+          "p25": 0.0,
+          "p75": 15.43
+        },
+        {
+          "player": "Gunnar Helm",
+          "team": "TEN",
+          "position": "TE",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 20.04,
+          "p50": 18.0,
+          "p25": 9.43,
+          "p75": 29.43
+        },
+        {
+          "player": "Daniel Bellinger",
+          "team": "TEN",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 7.93,
+          "p50": 7.0,
+          "p25": 0.0,
+          "p75": 14.15
+        }
+      ]
+    },
+    {
+      "matchup": "BAL@HOU",
+      "away_team": "BAL",
+      "home_team": "HOU",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "venue": "Reliant Stadium",
+      "indoor": true,
+      "confirmed_qb1": {
+        "BAL": "Jacoby Brissett",
+        "HOU": "C.J. Stroud"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Brad Rogers",
+        "games_officiated": 68,
+        "avg_total_points": 43.12,
+        "avg_market_total": 43.87,
+        "over_rate": 0.4559,
+        "home_cover_rate": 0.5294,
+        "points_above_market": -0.75,
+        "delta_total_pts": -0.75,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1338409,
+        "away_score": {
+          "mean": 21.21,
+          "std": 8.6,
+          "p10": 4.22,
+          "p25": 13.69,
+          "p50": 20.0,
+          "p75": 31.05,
+          "p90": 40.52,
+          "cqr_interval_width_mult": 1.5783
+        },
+        "home_score": {
+          "mean": 23.11,
+          "std": 8.71,
+          "p10": 5.64,
+          "p25": 13.53,
+          "p50": 23.0,
+          "p75": 32.47,
+          "p90": 40.36,
+          "cqr_interval_width_mult": 1.5783
+        },
+        "total_points": {
+          "mean": 44.32,
+          "std": 11.74,
+          "p10": 21.9,
+          "p25": 31.37,
+          "p50": 44.0,
+          "p75": 56.63,
+          "p90": 69.25,
+          "cqr_interval_width_mult": 1.5783
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "5b3ddb5b600eeaad6456a077ca6d4d11bf38009aeeff300e4b0d0b352c4a23e2",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "98128b12f90ba3c86f2a38b64e76b13cacc42b2514b035470ee771b9f77b0d20",
+          "stage1a_receipt_sha256": "62834a4c0a5f8a88348882e3d7fe6c9e2bf47cd4a97a358eaba3238e90c7ce44",
+          "stage1b_receipt_sha256": "81ff8e030d7374f4e1088f555f48f9638013fbd395764a693023bc47f740ecf6",
+          "stage2_receipt_sha256": "595ac8dd5b5cac301a6b234e988c81b3572f11140ae96b2b76e90cb7f0019a17",
+          "stage3_4_receipt_sha256": "6e2a56df6f5309f8269999e81d138ae0f831dce6d14c2025c12f8513e1e2d982",
+          "stage5_receipt_sha256": "434b5d599e9791f5716b142437695a49bfe5d45fc51a9b6cd4a81afb5201fc2f"
+        },
+        "equations_reviewed": 19624,
+        "dossier_json": "data/engine/connected_workflow_dossier_bal_hou_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-BAL-AT-HOU-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "BAL +6.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5,
+          "probability_before_calibration": 0.6247,
+          "calibrated_prob": 0.6104,
+          "calibrated_edge_vs_market": 0.1104,
+          "conformal_band": {
+            "lower": 0.4642,
+            "upper": 0.7566,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6167,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1247 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "HOU -6.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5,
+          "probability_before_calibration": 0.3753,
+          "calibrated_prob": 0.3612,
+          "calibrated_edge_vs_market": -0.1388,
+          "conformal_band": {
+            "lower": 0.215,
+            "upper": 0.5074,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3674,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: HOU -6.5 post-sim cover prob 37.53% vs 50.00% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 47.5",
+          "american_odds": -108,
+          "market_prob_devig": 0.4967,
+          "probability_before_calibration": 0.3696,
+          "calibrated_prob": 0.3676,
+          "calibrated_edge_vs_market": -0.1291,
+          "conformal_band": {
+            "lower": 0.2712,
+            "upper": 0.4641,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3617,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 47.5 post-sim prob 36.96% vs 49.67% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 47.5",
+          "american_odds": -111,
+          "market_prob_devig": 0.5033,
+          "probability_before_calibration": 0.6304,
+          "calibrated_prob": 0.6284,
+          "calibrated_edge_vs_market": 0.1251,
+          "conformal_band": {
+            "lower": 0.532,
+            "upper": 0.7249,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6224,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1271 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "BAL ML",
+          "american_odds": 253,
+          "market_prob_devig": 0.2724,
+          "probability_before_calibration": 0.4355,
+          "calibrated_prob": 0.4469,
+          "calibrated_edge_vs_market": 0.1745,
+          "conformal_band": {
+            "lower": 0.33,
+            "upper": 0.5639,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.4274,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1631 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "HOU ML",
+          "american_odds": -311,
+          "market_prob_devig": 0.7276,
+          "probability_before_calibration": 0.5554,
+          "calibrated_prob": 0.5437,
+          "calibrated_edge_vs_market": -0.1839,
+          "conformal_band": {
+            "lower": 0.4267,
+            "upper": 0.6607,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5472,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: HOU ML (-311) post-sim win prob 55.54% vs 72.76% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "indoor_dome",
+        "calibrated_sides": [
+          {
+            "selection": "HOU -6.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.4912,
+            "calibrated_prob": 0.4761,
+            "conformal_band": {
+              "lower": 0.3299,
+              "upper": 0.6223,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "BAL +6.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.5088,
+            "calibrated_prob": 0.4936,
+            "conformal_band": {
+              "lower": 0.3474,
+              "upper": 0.6399,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "BAL@HOU",
+        "environment": "indoor_dome",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "BAL +6.5",
+        "posted_home_spread": -6.5,
+        "ml_home": -311.0,
+        "ml_away": 252.0,
+        "ml_implied_home_spread": -9.5,
+        "ml_vs_spread_gap_pts": -3.0,
+        "ml_spread_skew_flag": true,
+        "coherence_status": "ALIGNED+MARKET_ORIGIN_CONFLICT",
+        "firewall_warnings": [
+          "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+        ],
+        "firewall_vetoes": [
+          "RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO"
+        ],
+        "effective_p_low_90": 0.4653,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Jacoby Brissett",
+          "team": "BAL",
+          "position": "QB",
+          "gp": 2,
+          "stat": "pass_yds",
+          "mean": 232.86,
+          "p50": 231.0,
+          "p25": 164.71,
+          "p75": 298.87
+        },
+        {
+          "player": "Derrick Henry",
+          "team": "BAL",
+          "position": "RB",
+          "gp": 11,
+          "stat": "rush_yds",
+          "mean": 96.48,
+          "p50": 93.0,
+          "p25": 66.17,
+          "p75": 126.14
+        },
+        {
+          "player": "Justice Hill",
+          "team": "BAL",
+          "position": "RB",
+          "gp": 11,
+          "stat": "rush_yds",
+          "mean": 21.33,
+          "p50": 20.0,
+          "p25": 10.53,
+          "p75": 31.05
+        },
+        {
+          "player": "Rasheen Ali",
+          "team": "BAL",
+          "position": "RB",
+          "gp": 4,
+          "stat": "rush_yds",
+          "mean": 0.67,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Zay Flowers",
+          "team": "BAL",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 55.34,
+          "p50": 52.0,
+          "p25": 31.48,
+          "p75": 78.83
+        },
+        {
+          "player": "Rashod Bateman",
+          "team": "BAL",
+          "position": "WR",
+          "gp": 11,
+          "stat": "rec_yds",
+          "mean": 27.2,
+          "p50": 24.0,
+          "p25": 11.37,
+          "p75": 42.94
+        },
+        {
+          "player": "Ja'Kobi Lane",
+          "team": "BAL",
+          "position": "WR",
+          "gp": 5,
+          "stat": "rec_yds",
+          "mean": 24.4,
+          "p50": 22.0,
+          "p25": 9.37,
+          "p75": 37.78
+        },
+        {
+          "player": "Devontez Walker",
+          "team": "BAL",
+          "position": "WR",
+          "gp": 6,
+          "stat": "rec_yds",
+          "mean": 8.13,
+          "p50": 3.0,
+          "p25": 0.0,
+          "p75": 20.36
+        },
+        {
+          "player": "Mark Andrews",
+          "team": "BAL",
+          "position": "TE",
+          "gp": 11,
+          "stat": "rec_yds",
+          "mean": 35.22,
+          "p50": 32.0,
+          "p25": 17.8,
+          "p75": 50.94
+        },
+        {
+          "player": "Josh Cuevas",
+          "team": "BAL",
+          "position": "TE",
+          "gp": 7,
+          "stat": "rec_yds",
+          "mean": 16.62,
+          "p50": 15.0,
+          "p25": 3.95,
+          "p75": 27.63
+        }
+      ]
+    },
+    {
+      "matchup": "NE@LAC",
+      "away_team": "NE",
+      "home_team": "LAC",
+      "kickoff_utc": "2026-11-29T21:05:00Z",
+      "venue": "SoFi Stadium",
+      "indoor": false,
+      "confirmed_qb1": {
+        "NE": "Tommy DeVito",
+        "LAC": "DJ Uiagalelei"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "John Hussey",
+        "games_officiated": 67,
+        "avg_total_points": 46.21,
+        "avg_market_total": 45.25,
+        "over_rate": 0.5075,
+        "home_cover_rate": 0.5821,
+        "points_above_market": 0.96,
+        "delta_total_pts": 0.96,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0,
+        "temp_f": 66.5,
+        "wind_mph": 2.2,
+        "wind_gust_mph": 4.5,
+        "rel_humidity_pct": 80.0,
+        "precip_in": 0.0,
+        "precip_prob_pct": 0.0,
+        "surface_pressure_hpa": 1010.7
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1332560,
+        "away_score": {
+          "mean": 26.26,
+          "std": 9.54,
+          "p10": 7.05,
+          "p25": 16.53,
+          "p50": 26.0,
+          "p75": 37.05,
+          "p90": 44.95,
+          "cqr_interval_width_mult": 1.5789
+        },
+        "home_score": {
+          "mean": 18.4,
+          "std": 8.73,
+          "p10": 1.21,
+          "p25": 10.68,
+          "p50": 17.0,
+          "p75": 28.05,
+          "p90": 37.53,
+          "cqr_interval_width_mult": 1.5789
+        },
+        "total_points": {
+          "mean": 44.66,
+          "std": 12.2,
+          "p10": 20.32,
+          "p25": 31.37,
+          "p50": 44.0,
+          "p75": 58.21,
+          "p90": 70.84,
+          "cqr_interval_width_mult": 1.5789
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "f3bbcb73a176216a4f1a176ad60fcab81721f07dda512e65cc50be0679b1abb2",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "f5cffb92160e9f5cc59938621192e89f64fdb6f0bb40d367d2665e9624b30be8",
+          "stage1a_receipt_sha256": "56f9154fdf5fed394827bb9b2efec48253f98404efed706bd80b44a02b91fce7",
+          "stage1b_receipt_sha256": "1c8e73920c8b51f0f95009b336ae0cc718b9115e163764b15f580b3fa82f03a2",
+          "stage2_receipt_sha256": "504154f9b6a645db44acb9df19cc063e7dcbb273430bf6041246bb9cbb6baaec",
+          "stage3_4_receipt_sha256": "e760918392cd77d40e7a8d20a79be823498e3d47da6729dce9b80d79df5925c1",
+          "stage5_receipt_sha256": "e83da3986e52a0c729ca842cc4ab511a98ebd0b7c2704c41c94c2af272871fff"
+        },
+        "equations_reviewed": 19012,
+        "dossier_json": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-NE-AT-LAC-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "NE -3.0",
+          "american_odds": -118,
+          "market_prob_devig": 0.5174,
+          "probability_before_calibration": 0.6203,
+          "calibrated_prob": 0.6059,
+          "calibrated_edge_vs_market": 0.0885,
+          "conformal_band": {
+            "lower": 0.4597,
+            "upper": 0.7521,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6123,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek shock on NE (score=1.00, triggers=QB1_OUT_OR_IR_MULTI_WEEK)"
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "LAC +3.0",
+          "american_odds": -102,
+          "market_prob_devig": 0.4826,
+          "probability_before_calibration": 0.3203,
+          "calibrated_prob": 0.3073,
+          "calibrated_edge_vs_market": -0.1753,
+          "conformal_band": {
+            "lower": 0.1611,
+            "upper": 0.4535,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3127,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: LAC +3.0 post-sim cover prob 32.03% vs 48.26% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 36.5",
+          "american_odds": -104,
+          "market_prob_devig": 0.487,
+          "probability_before_calibration": 0.7442,
+          "calibrated_prob": 0.7426,
+          "calibrated_edge_vs_market": 0.2556,
+          "conformal_band": {
+            "lower": 0.6462,
+            "upper": 0.839,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.737,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.2572 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 36.5",
+          "american_odds": -116,
+          "market_prob_devig": 0.513,
+          "probability_before_calibration": 0.2558,
+          "calibrated_prob": 0.2542,
+          "calibrated_edge_vs_market": -0.2588,
+          "conformal_band": {
+            "lower": 0.1578,
+            "upper": 0.3506,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.2487,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "NEGATIVE_EV: Post-sim Under 36.5 prob 25.58% < 51.30% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "NE ML",
+          "american_odds": -178,
+          "market_prob_devig": 0.6155,
+          "probability_before_calibration": 0.711,
+          "calibrated_prob": 0.7263,
+          "calibrated_edge_vs_market": 0.1108,
+          "conformal_band": {
+            "lower": 0.6093,
+            "upper": 0.8433,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.7035,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek shock on NE (score=1.00, triggers=QB1_OUT_OR_IR_MULTI_WEEK)"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "LAC ML",
+          "american_odds": 150,
+          "market_prob_devig": 0.3845,
+          "probability_before_calibration": 0.2822,
+          "calibrated_prob": 0.267,
+          "calibrated_edge_vs_market": -0.1175,
+          "conformal_band": {
+            "lower": 0.15,
+            "upper": 0.384,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.2749,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: LAC ML (+150) post-sim win prob 28.22% vs 38.45% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "indoor_dome",
+        "calibrated_sides": [
+          {
+            "selection": "LAC +3",
+            "side": "HOME",
+            "probability_before_calibration": 0.4549,
+            "calibrated_prob": 0.4399,
+            "conformal_band": {
+              "lower": 0.2937,
+              "upper": 0.5861,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "NE -3",
+            "side": "AWAY",
+            "probability_before_calibration": 0.5451,
+            "calibrated_prob": 0.53,
+            "conformal_band": {
+              "lower": 0.3838,
+              "upper": 0.6762,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "NE@LAC",
+        "environment": "indoor_dome",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "NE -3",
+        "posted_home_spread": 3.0,
+        "ml_home": 150.0,
+        "ml_away": -178.0,
+        "ml_implied_home_spread": 4.0,
+        "ml_vs_spread_gap_pts": 1.0,
+        "ml_spread_skew_flag": false,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.5167,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Tommy DeVito",
+          "team": "NE",
+          "position": "QB",
+          "gp": 3,
+          "stat": "pass_yds",
+          "mean": 275.57,
+          "p50": 273.0,
+          "p25": 203.53,
+          "p75": 345.63
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "team": "NE",
+          "position": "RB",
+          "gp": 10,
+          "stat": "rush_yds",
+          "mean": 72.33,
+          "p50": 70.0,
+          "p25": 47.9,
+          "p75": 95.26
+        },
+        {
+          "player": "Corey Kiner",
+          "team": "NE",
+          "position": "RB",
+          "gp": 9,
+          "stat": "rush_yds",
+          "mean": 12.89,
+          "p50": 12.0,
+          "p25": 4.11,
+          "p75": 19.89
+        },
+        {
+          "player": "Lan Larison",
+          "team": "NE",
+          "position": "RB",
+          "gp": 4,
+          "stat": "rush_yds",
+          "mean": 0.17,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "DeMario Douglas",
+          "team": "NE",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 66.99,
+          "p50": 63.0,
+          "p25": 36.16,
+          "p75": 94.58
+        },
+        {
+          "player": "Mack Hollins",
+          "team": "NE",
+          "position": "WR",
+          "gp": 6,
+          "stat": "rec_yds",
+          "mean": 58.31,
+          "p50": 54.0,
+          "p25": 31.9,
+          "p75": 84.0
+        },
+        {
+          "player": "Efton Chism III",
+          "team": "NE",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 26.54,
+          "p50": 24.0,
+          "p25": 11.37,
+          "p75": 39.79
+        },
+        {
+          "player": "Kyle Williams",
+          "team": "NE",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 7.92,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 20.53
+        },
+        {
+          "player": "Hunter Henry",
+          "team": "NE",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 38.08,
+          "p50": 35.0,
+          "p25": 19.21,
+          "p75": 55.53
+        },
+        {
+          "player": "Eli Raridon",
+          "team": "NE",
+          "position": "TE",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 23.77,
+          "p50": 21.0,
+          "p25": 8.37,
+          "p75": 38.37
+        }
+      ]
+    },
+    {
+      "matchup": "WAS@ARI",
+      "away_team": "WAS",
+      "home_team": "ARI",
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "venue": "State Farm Stadium",
+      "indoor": true,
+      "confirmed_qb1": {
+        "WAS": "Jayden Daniels",
+        "ARI": "Josh Johnson"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Land Clark",
+        "games_officiated": 68,
+        "avg_total_points": 45.04,
+        "avg_market_total": 43.7,
+        "over_rate": 0.5147,
+        "home_cover_rate": 0.3824,
+        "points_above_market": 1.35,
+        "delta_total_pts": 1.35,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1349150,
+        "away_score": {
+          "mean": 25.79,
+          "std": 8.91,
+          "p10": 7.75,
+          "p25": 16.87,
+          "p50": 26.0,
+          "p75": 33.6,
+          "p90": 42.73,
+          "cqr_interval_width_mult": 1.5209
+        },
+        "home_score": {
+          "mean": 17.34,
+          "std": 8.15,
+          "p10": 0.27,
+          "p25": 9.4,
+          "p50": 17.0,
+          "p75": 26.13,
+          "p90": 33.73,
+          "cqr_interval_width_mult": 1.5209
+        },
+        "total_points": {
+          "mean": 43.13,
+          "std": 11.57,
+          "p10": 21.71,
+          "p25": 30.83,
+          "p50": 43.0,
+          "p75": 55.17,
+          "p90": 65.81,
+          "cqr_interval_width_mult": 1.5209
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "a14379215fc09e7f3efbdc0168d81200c68c2baf769f78f929400a9a9bbaa37a",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "29d0a70626036f15d1274b2478e80997d20487f38704a2d436a07bba7b76478b",
+          "stage1a_receipt_sha256": "c7d7a21744492a3499a4315398aa60da0c621306e1a32df849c9dbc28fe0cd37",
+          "stage1b_receipt_sha256": "f1a244372fe4390e0dc0d104c23da32949dad95e17c1b8c23476879fdf286a35",
+          "stage2_receipt_sha256": "c0cf26ae3174544c59eeb26acbebf5a285b78040c081caa1fa29cda41f6dde91",
+          "stage3_4_receipt_sha256": "a95b2ddc9020a131c0002662f864f26856fbcf93af6ff3810d0111973f95db4f",
+          "stage5_receipt_sha256": "61168c9ae01ca19724786af5d078727e7cda323e402cd9f192b45e1353a94666"
+        },
+        "equations_reviewed": 19216,
+        "dossier_json": "data/engine/connected_workflow_dossier_was_ari_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-WAS-AT-ARI-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "WAS -6.5",
+          "american_odds": -116,
+          "market_prob_devig": 0.5142,
+          "probability_before_calibration": 0.5764,
+          "calibrated_prob": 0.5615,
+          "calibrated_edge_vs_market": 0.0473,
+          "conformal_band": {
+            "lower": 0.4153,
+            "upper": 0.7077,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5683,
+          "confidence_score": "70/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.102,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "ARI +6.5",
+          "american_odds": -103,
+          "market_prob_devig": 0.4858,
+          "probability_before_calibration": 0.4236,
+          "calibrated_prob": 0.4089,
+          "calibrated_edge_vs_market": -0.0769,
+          "conformal_band": {
+            "lower": 0.2627,
+            "upper": 0.5551,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.4155,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: ARI +6.5 post-sim cover prob 42.36% vs 48.58% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 41.5",
+          "american_odds": -113,
+          "market_prob_devig": 0.5076,
+          "probability_before_calibration": 0.5428,
+          "calibrated_prob": 0.5407,
+          "calibrated_edge_vs_market": 0.0331,
+          "conformal_band": {
+            "lower": 0.4443,
+            "upper": 0.6371,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5346,
+          "confidence_score": "65/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.0577,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 41.5",
+          "american_odds": -106,
+          "market_prob_devig": 0.4924,
+          "probability_before_calibration": 0.4572,
+          "calibrated_prob": 0.4551,
+          "calibrated_edge_vs_market": -0.0373,
+          "conformal_band": {
+            "lower": 0.3587,
+            "upper": 0.5515,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.449,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "NEGATIVE_EV: Post-sim Under 41.5 prob 45.72% < 49.24% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "WAS ML",
+          "american_odds": -332,
+          "market_prob_devig": 0.7383,
+          "probability_before_calibration": 0.7468,
+          "calibrated_prob": 0.7616,
+          "calibrated_edge_vs_market": 0.0233,
+          "conformal_band": {
+            "lower": 0.6447,
+            "upper": 0.8786,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.7396,
+          "confidence_score": "60/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: WAS ML (-332) post-sim win prob 74.68% vs 73.83% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "ARI ML",
+          "american_odds": 267,
+          "market_prob_devig": 0.2617,
+          "probability_before_calibration": 0.2463,
+          "calibrated_prob": 0.2316,
+          "calibrated_edge_vs_market": -0.0301,
+          "conformal_band": {
+            "lower": 0.1146,
+            "upper": 0.3486,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.2393,
+          "confidence_score": "55/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: ARI ML (+267) post-sim win prob 24.63% vs 26.17% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "indoor_dome",
+        "calibrated_sides": [
+          {
+            "selection": "ARI +6.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.4631,
+            "calibrated_prob": 0.4481,
+            "conformal_band": {
+              "lower": 0.3019,
+              "upper": 0.5943,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "WAS -6.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.5369,
+            "calibrated_prob": 0.5218,
+            "conformal_band": {
+              "lower": 0.3756,
+              "upper": 0.668,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "WAS@ARI",
+        "environment": "indoor_dome",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "WAS -6.5",
+        "posted_home_spread": 6.5,
+        "ml_home": 267.0,
+        "ml_away": -332.0,
+        "ml_implied_home_spread": 9.5,
+        "ml_vs_spread_gap_pts": 3.0,
+        "ml_spread_skew_flag": true,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [
+          "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+        ],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.5085,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Jayden Daniels",
+          "team": "WAS",
+          "position": "QB",
+          "gp": 8,
+          "stat": "pass_yds",
+          "mean": 256.86,
+          "p50": 254.0,
+          "p25": 188.6,
+          "p75": 322.44
+        },
+        {
+          "player": "Austin Ekeler",
+          "team": "WAS",
+          "position": "RB",
+          "gp": 7,
+          "stat": "rush_yds",
+          "mean": 21.75,
+          "p50": 20.0,
+          "p25": 10.87,
+          "p75": 30.65
+        },
+        {
+          "player": "Craig Reynolds",
+          "team": "WAS",
+          "position": "RB",
+          "gp": 1,
+          "stat": "rush_yds",
+          "mean": 0.14,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Antonio Williams",
+          "team": "WAS",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 50.01,
+          "p50": 47.0,
+          "p25": 27.23,
+          "p75": 69.81
+        },
+        {
+          "player": "Treylon Burks",
+          "team": "WAS",
+          "position": "WR",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 35.22,
+          "p50": 32.0,
+          "p25": 13.75,
+          "p75": 53.29
+        },
+        {
+          "player": "Jaylin Lane",
+          "team": "WAS",
+          "position": "WR",
+          "gp": 2,
+          "stat": "rec_yds",
+          "mean": 3.78,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 7.6
+        },
+        {
+          "player": "Luke McCaffrey",
+          "team": "WAS",
+          "position": "WR",
+          "gp": 4,
+          "stat": "rec_yds",
+          "mean": 1.47,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Chig Okonkwo",
+          "team": "WAS",
+          "position": "TE",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 39.39,
+          "p50": 37.0,
+          "p25": 20.27,
+          "p75": 55.25
+        },
+        {
+          "player": "John Bates",
+          "team": "WAS",
+          "position": "TE",
+          "gp": 4,
+          "stat": "rec_yds",
+          "mean": 3.99,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 10.65
+        },
+        {
+          "player": "Drew Stevens",
+          "team": "WAS",
+          "position": "PK",
+          "gp": 10,
+          "stat": "kicking_points",
+          "mean": 9.32,
+          "p50": 9.0,
+          "p25": 5.96,
+          "p75": 13.56
+        }
+      ]
+    },
+    {
+      "matchup": "SEA@SF",
+      "away_team": "SEA",
+      "home_team": "SF",
+      "kickoff_utc": "2026-11-29T21:25:00Z",
+      "venue": "Levi's Stadium",
+      "indoor": false,
+      "confirmed_qb1": {
+        "SEA": "Sam Darnold",
+        "SF": "Mac Jones"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Carl Cheffers",
+        "games_officiated": 67,
+        "avg_total_points": 44.4,
+        "avg_market_total": 44.4,
+        "over_rate": 0.5075,
+        "home_cover_rate": 0.5821,
+        "points_above_market": 0.01,
+        "delta_total_pts": 0.01,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 1.0056,
+        "drag_coeff": 0.1546,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": -0.0,
+        "temp_f": 63.8,
+        "wind_mph": 14.9,
+        "precip_in": 0.0,
+        "wind_gust_mph": 28.2,
+        "rel_humidity_pct": 77.0,
+        "precip_prob_pct": 5.0,
+        "surface_pressure_hpa": 1011.7
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1337573,
+        "away_score": {
+          "mean": 17.61,
+          "std": 8.23,
+          "p10": 1.27,
+          "p25": 9.13,
+          "p50": 17.0,
+          "p75": 26.44,
+          "p90": 34.3,
+          "cqr_interval_width_mult": 1.573
+        },
+        "home_score": {
+          "mean": 21.13,
+          "std": 8.76,
+          "p10": 3.7,
+          "p25": 11.56,
+          "p50": 21.0,
+          "p75": 30.44,
+          "p90": 38.3,
+          "cqr_interval_width_mult": 1.573
+        },
+        "total_points": {
+          "mean": 38.74,
+          "std": 11.8,
+          "p10": 14.41,
+          "p25": 25.42,
+          "p50": 38.0,
+          "p75": 52.16,
+          "p90": 63.17,
+          "cqr_interval_width_mult": 1.573
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "90fbaff85365338cb8ed697bdc5b66c95cc0c4f8b8ffd41a30c6a063d39e53b3",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "3c6273f014c9c76734bdd703ebda8d81a3118b99fa68e820b0b3a8ec77cab7f0",
+          "stage1a_receipt_sha256": "6a7f3dd236f0bcc3de8d742b268276ab2a5435b479e1eb8c8ec69f5ab1d670a7",
+          "stage1b_receipt_sha256": "ef48e67d90aa53df7bc9863b6cbf17cef76774a2d7d43ea26e1a164a6b33bcf7",
+          "stage2_receipt_sha256": "03065e8e2b7cf29f3af4954a5de59f4501d2500d83b0ad3b30924dfff4d7382c",
+          "stage3_4_receipt_sha256": "e276e891f22cabadc5779fe30f94e8183d6cfb3e3e65e8b27868b6a4cd1fad22",
+          "stage5_receipt_sha256": "b12a138f6c56b1cc39c851827405f4d7cb454a4a65d7a50731ad7f9d4f2bce7a"
+        },
+        "equations_reviewed": 19216,
+        "dossier_json": "data/engine/connected_workflow_dossier_sea_sf_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-SEA-AT-SF-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "SEA -1.5",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "probability_before_calibration": 0.3547,
+          "calibrated_prob": 0.341,
+          "calibrated_edge_vs_market": -0.1645,
+          "conformal_band": {
+            "lower": 0.1948,
+            "upper": 0.4872,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3469,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: SEA -1.5 post-sim cover prob 35.47% vs 50.55% de-vigged market."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "SF +1.5",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "probability_before_calibration": 0.6453,
+          "calibrated_prob": 0.6313,
+          "calibrated_edge_vs_market": 0.1368,
+          "conformal_band": {
+            "lower": 0.4851,
+            "upper": 0.7775,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6374,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1508 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 41.5",
+          "american_odds": -103,
+          "market_prob_devig": 0.4858,
+          "probability_before_calibration": 0.3899,
+          "calibrated_prob": 0.3879,
+          "calibrated_edge_vs_market": -0.0979,
+          "conformal_band": {
+            "lower": 0.2915,
+            "upper": 0.4843,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3819,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 41.5 post-sim prob 38.99% vs 48.58% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 41.5",
+          "american_odds": -116,
+          "market_prob_devig": 0.5142,
+          "probability_before_calibration": 0.6101,
+          "calibrated_prob": 0.6081,
+          "calibrated_edge_vs_market": 0.0939,
+          "conformal_band": {
+            "lower": 0.5117,
+            "upper": 0.7045,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.602,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1573,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "SEA ML",
+          "american_odds": -125,
+          "market_prob_devig": 0.5337,
+          "probability_before_calibration": 0.3793,
+          "calibrated_prob": 0.3889,
+          "calibrated_edge_vs_market": -0.1448,
+          "conformal_band": {
+            "lower": 0.2719,
+            "upper": 0.5059,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.3714,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: SEA ML (-125) post-sim win prob 37.93% vs 53.37% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "SF ML",
+          "american_odds": 106,
+          "market_prob_devig": 0.4663,
+          "probability_before_calibration": 0.6113,
+          "calibrated_prob": 0.6014,
+          "calibrated_edge_vs_market": 0.1351,
+          "conformal_band": {
+            "lower": 0.4844,
+            "upper": 0.7184,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.6033,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1450 exceeds +12.0% Stage-5 divergence quarantine."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "outdoor",
+        "calibrated_sides": [
+          {
+            "selection": "SF +1.5",
+            "side": "HOME",
+            "probability_before_calibration": 0.5076,
+            "calibrated_prob": 0.4924,
+            "conformal_band": {
+              "lower": 0.3462,
+              "upper": 0.6387,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "SEA -1.5",
+            "side": "AWAY",
+            "probability_before_calibration": 0.4924,
+            "calibrated_prob": 0.4773,
+            "conformal_band": {
+              "lower": 0.3311,
+              "upper": 0.6235,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "SEA@SF",
+        "environment": "outdoor",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "SF +1.5",
+        "posted_home_spread": 1.5,
+        "ml_home": 106.0,
+        "ml_away": -125.0,
+        "ml_implied_home_spread": 1.0,
+        "ml_vs_spread_gap_pts": -0.5,
+        "ml_spread_skew_flag": false,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.4835,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Sam Darnold",
+          "team": "SEA",
+          "position": "QB",
+          "gp": 7,
+          "stat": "pass_yds",
+          "mean": 238.22,
+          "p50": 236.0,
+          "p25": 171.51,
+          "p75": 305.21
+        },
+        {
+          "player": "Jadarian Price",
+          "team": "SEA",
+          "position": "RB",
+          "gp": 6,
+          "stat": "rush_yds",
+          "mean": 23.72,
+          "p50": 22.0,
+          "p25": 12.56,
+          "p75": 34.58
+        },
+        {
+          "player": "Zach Charbonnet",
+          "team": "SEA",
+          "position": "RB",
+          "gp": 3,
+          "stat": "rush_yds",
+          "mean": 68.56,
+          "p50": 66.0,
+          "p25": 43.98,
+          "p75": 92.74
+        },
+        {
+          "player": "Jaxon Smith-Njigba",
+          "team": "SEA",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 122.55,
+          "p50": 119.0,
+          "p25": 79.68,
+          "p75": 164.62
+        },
+        {
+          "player": "Tory Horton",
+          "team": "SEA",
+          "position": "WR",
+          "gp": 6,
+          "stat": "rec_yds",
+          "mean": 21.44,
+          "p50": 19.0,
+          "p25": 7.99,
+          "p75": 33.16
+        },
+        {
+          "player": "Irvin Charles",
+          "team": "SEA",
+          "position": "WR",
+          "gp": 3,
+          "stat": "rec_yds",
+          "mean": 2.16,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Montorie Foster Jr",
+          "team": "SEA",
+          "position": "WR",
+          "gp": 1,
+          "stat": "rec_yds",
+          "mean": 1.33,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "AJ Barner",
+          "team": "SEA",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 23.72,
+          "p50": 22.0,
+          "p25": 10.99,
+          "p75": 34.58
+        },
+        {
+          "player": "Eric Saubert",
+          "team": "SEA",
+          "position": "TE",
+          "gp": 7,
+          "stat": "rec_yds",
+          "mean": 2.19,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 3.15
+        },
+        {
+          "player": "Jason Myers",
+          "team": "SEA",
+          "position": "PK",
+          "gp": 10,
+          "stat": "kicking_points",
+          "mean": 6.08,
+          "p50": 6.0,
+          "p25": 2.85,
+          "p75": 9.15
+        }
+      ]
+    },
+    {
+      "matchup": "LV@CLE",
+      "away_team": "LV",
+      "home_team": "CLE",
+      "kickoff_utc": "2026-11-30T01:20:00Z",
+      "venue": "Huntington Bank Field",
+      "indoor": false,
+      "confirmed_qb1": {
+        "LV": "Fernando Mendoza",
+        "CLE": "Deshaun Watson"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Craig Wrolstad",
+        "games_officiated": 69,
+        "avg_total_points": 45.0,
+        "avg_market_total": 44.13,
+        "over_rate": 0.5217,
+        "home_cover_rate": 0.4928,
+        "points_above_market": 0.87,
+        "delta_total_pts": 0.87,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 1.0503,
+        "drag_coeff": 0.1876,
+        "passing_suppression_index": 0.049,
+        "kicking_difficulty_index": 0.1128,
+        "expected_total_drop_pts": -0.4869,
+        "temp_f": 46.1,
+        "wind_mph": 5.2,
+        "precip_in": 0.126,
+        "wind_gust_mph": 20.8,
+        "rel_humidity_pct": 95.0,
+        "precip_prob_pct": 90.0,
+        "surface_pressure_hpa": 979.9
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1342452,
+        "away_score": {
+          "mean": 15.65,
+          "std": 7.94,
+          "p10": 1.0,
+          "p25": 7.0,
+          "p50": 16.0,
+          "p75": 23.5,
+          "p90": 32.5,
+          "cqr_interval_width_mult": 1.4996
+        },
+        "home_score": {
+          "mean": 24.58,
+          "std": 8.67,
+          "p10": 7.5,
+          "p25": 16.5,
+          "p50": 24.0,
+          "p75": 33.0,
+          "p90": 40.5,
+          "cqr_interval_width_mult": 1.4996
+        },
+        "total_points": {
+          "mean": 40.23,
+          "std": 11.34,
+          "p10": 19.01,
+          "p25": 28.0,
+          "p50": 40.0,
+          "p75": 50.5,
+          "p90": 62.49,
+          "cqr_interval_width_mult": 1.4996
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "290c24817ee9727fb7858ccaf84d8d27781b5691a9092929aea9a69f864b81f0",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "537e4fe92c67b224ea838d892e11a45a4fab4dc1502c843e3a5e517cc7217237",
+          "stage1a_receipt_sha256": "f437cfe3ea42f7744adb5ceccb34dda32a41b802507bb22c3ad8796a1507ab95",
+          "stage1b_receipt_sha256": "ffbf4402288b7d8835064f6428679253559f7a1481abf73d9de81323d67c1a0b",
+          "stage2_receipt_sha256": "1152e261f4c8a59c0412d01a6c2796cd56fa7545a56eb581845f82f8199506fd",
+          "stage3_4_receipt_sha256": "65b7e25bc8a3ab65efb6228c90298a81ce3e0788cc40a56e9bc4e4eadc9be1e5",
+          "stage5_receipt_sha256": "7fa6e6f17ba54c044ccf4ed9198ceb66ed4cc802347ceccca3fd3e16e192359e"
+        },
+        "equations_reviewed": 19624,
+        "dossier_json": "data/engine/connected_workflow_dossier_lv_cle_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-LV-AT-CLE-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "LV +6.0",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "probability_before_calibration": 0.3675,
+          "calibrated_prob": 0.3535,
+          "calibrated_edge_vs_market": -0.1454,
+          "conformal_band": {
+            "lower": 0.2073,
+            "upper": 0.4997,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3596,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: LV +6.0 post-sim cover prob 36.75% vs 49.89% de-vigged market."
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "CLE -6.0",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "probability_before_calibration": 0.5973,
+          "calibrated_prob": 0.5826,
+          "calibrated_edge_vs_market": 0.0815,
+          "conformal_band": {
+            "lower": 0.4364,
+            "upper": 0.7288,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5892,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1578,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 38.5",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "probability_before_calibration": 0.5474,
+          "calibrated_prob": 0.5453,
+          "calibrated_edge_vs_market": 0.0464,
+          "conformal_band": {
+            "lower": 0.4489,
+            "upper": 0.6417,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5392,
+          "confidence_score": "68/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.0795,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 38.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "probability_before_calibration": 0.4526,
+          "calibrated_prob": 0.4505,
+          "calibrated_edge_vs_market": -0.0506,
+          "conformal_band": {
+            "lower": 0.3541,
+            "upper": 0.5469,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.4444,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "NEGATIVE_EV: Post-sim Under 38.5 prob 45.26% < 50.11% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "LV ML",
+          "american_odds": 216,
+          "market_prob_devig": 0.3042,
+          "probability_before_calibration": 0.2283,
+          "calibrated_prob": 0.2323,
+          "calibrated_edge_vs_market": -0.0719,
+          "conformal_band": {
+            "lower": 0.1153,
+            "upper": 0.3493,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.2215,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: LV ML (+216) post-sim win prob 22.83% vs 30.42% de-vigged market."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "CLE ML",
+          "american_odds": -262,
+          "market_prob_devig": 0.6958,
+          "probability_before_calibration": 0.7654,
+          "calibrated_prob": 0.7612,
+          "calibrated_edge_vs_market": 0.0654,
+          "conformal_band": {
+            "lower": 0.6442,
+            "upper": 0.8782,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.7584,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1142,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "outdoor",
+        "calibrated_sides": [
+          {
+            "selection": "CLE -6",
+            "side": "HOME",
+            "probability_before_calibration": 0.5133,
+            "calibrated_prob": 0.4982,
+            "conformal_band": {
+              "lower": 0.352,
+              "upper": 0.6444,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "LV +6",
+            "side": "AWAY",
+            "probability_before_calibration": 0.4867,
+            "calibrated_prob": 0.4716,
+            "conformal_band": {
+              "lower": 0.3254,
+              "upper": 0.6178,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "LV@CLE",
+        "environment": "outdoor",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "CLE -6",
+        "posted_home_spread": -6.0,
+        "ml_home": -254.0,
+        "ml_away": 209.0,
+        "ml_implied_home_spread": -7.0,
+        "ml_vs_spread_gap_pts": -1.0,
+        "ml_spread_skew_flag": false,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.4893,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Fernando Mendoza",
+          "team": "LV",
+          "position": "QB",
+          "gp": 3,
+          "stat": "pass_yds",
+          "mean": 180.32,
+          "p50": 177.0,
+          "p25": 121.51,
+          "p75": 238.48
+        },
+        {
+          "player": "Ashton Jeanty",
+          "team": "LV",
+          "position": "RB",
+          "gp": 11,
+          "stat": "rush_yds",
+          "mean": 68.89,
+          "p50": 66.0,
+          "p25": 43.51,
+          "p75": 92.99
+        },
+        {
+          "player": "Mike Washington Jr.",
+          "team": "LV",
+          "position": "RB",
+          "gp": 11,
+          "stat": "rush_yds",
+          "mean": 42.5,
+          "p50": 40.0,
+          "p25": 25.0,
+          "p75": 58.0
+        },
+        {
+          "player": "Dylan Laube",
+          "team": "LV",
+          "position": "RB",
+          "gp": 7,
+          "stat": "rush_yds",
+          "mean": 0.25,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 0.0
+        },
+        {
+          "player": "Tre Tucker",
+          "team": "LV",
+          "position": "WR",
+          "gp": 11,
+          "stat": "rec_yds",
+          "mean": 29.29,
+          "p50": 26.0,
+          "p25": 12.5,
+          "p75": 45.49
+        },
+        {
+          "player": "Jalen Nailor",
+          "team": "LV",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 11.66,
+          "p50": 10.0,
+          "p25": 2.5,
+          "p75": 19.0
+        },
+        {
+          "player": "Jack Bech",
+          "team": "LV",
+          "position": "WR",
+          "gp": 5,
+          "stat": "rec_yds",
+          "mean": 13.5,
+          "p50": 12.0,
+          "p25": 3.0,
+          "p75": 22.5
+        },
+        {
+          "player": "Cody White",
+          "team": "LV",
+          "position": "WR",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 8.02,
+          "p50": 5.0,
+          "p25": 0.0,
+          "p75": 17.0
+        },
+        {
+          "player": "Brock Bowers",
+          "team": "LV",
+          "position": "TE",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 47.61,
+          "p50": 44.0,
+          "p25": 26.0,
+          "p75": 66.49
+        },
+        {
+          "player": "Michael Mayer",
+          "team": "LV",
+          "position": "TE",
+          "gp": 11,
+          "stat": "rec_yds",
+          "mean": 23.61,
+          "p50": 22.0,
+          "p25": 11.5,
+          "p75": 34.0
+        }
+      ]
+    },
+    {
+      "matchup": "CAR@TB",
+      "away_team": "CAR",
+      "home_team": "TB",
+      "kickoff_utc": "2026-12-01T01:15:00Z",
+      "venue": "Raymond James Stadium",
+      "indoor": false,
+      "confirmed_qb1": {
+        "CAR": "Bryce Young",
+        "TB": "Baker Mayfield"
+      },
+      "referee": {
+        "status": "POSTED_FOOTBALL_ZEBRAS",
+        "crew_name": "Clete Blakeman",
+        "games_officiated": 68,
+        "avg_total_points": 43.41,
+        "avg_market_total": 43.85,
+        "over_rate": 0.4559,
+        "home_cover_rate": 0.5147,
+        "points_above_market": -0.43,
+        "delta_total_pts": -0.43,
+        "tempo_drag": 0.0
+      },
+      "weather": {
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 0.9976,
+        "drag_coeff": 0.1427,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": -0.0,
+        "temp_f": 62.7,
+        "wind_mph": 6.5,
+        "precip_in": 0.0,
+        "wind_gust_mph": 15.4,
+        "rel_humidity_pct": 91.0,
+        "precip_prob_pct": 6.0,
+        "surface_pressure_hpa": 1017.3
+      },
+      "stage2_10k_simulation": {
+        "total_snaps_simulated": 1372545,
+        "away_score": {
+          "mean": 22.12,
+          "std": 9.06,
+          "p10": 5.4,
+          "p25": 13.7,
+          "p50": 22.0,
+          "p75": 30.3,
+          "p90": 38.6,
+          "cqr_interval_width_mult": 1.3836
+        },
+        "home_score": {
+          "mean": 20.21,
+          "std": 8.56,
+          "p10": 6.16,
+          "p25": 11.7,
+          "p50": 20.0,
+          "p75": 28.3,
+          "p90": 35.22,
+          "cqr_interval_width_mult": 1.3836
+        },
+        "total_points": {
+          "mean": 42.33,
+          "std": 11.91,
+          "p10": 21.25,
+          "p25": 30.93,
+          "p50": 42.0,
+          "p75": 53.07,
+          "p90": 64.14,
+          "cqr_interval_width_mult": 1.3836
+        },
+        "jev_spine_snaps": 168
+      },
+      "reasoning_trail": {
+        "master_bundle_sha256": "257f52199a6f66ed25e5d8073f684dcce8a60acc36f96a7f46a3858dbe41a8ce",
+        "cryptographic_receipt_chain": {
+          "stage0_receipt_sha256": "bc6cdd631880d67f1b59ee19dd11aeb2d754fac3b7afa71d82c43f067104b2f8",
+          "stage1a_receipt_sha256": "d362bb1f9e56d67232f68e81240322dd39887806546183ff00eb9344da72c32e",
+          "stage1b_receipt_sha256": "5a5ddf7e3b79d8fa8fa06a626991ea13fc3ed6b949322930ef2aa25008fa3f51",
+          "stage2_receipt_sha256": "21641c76cf67580d456b9d950b31320956eca8e4a22df3e8c50622f98cc0be27",
+          "stage3_4_receipt_sha256": "fcc6f41bea6c8b392c931aae5bfb9f1e17ea169b9604cc1f091b4ddcbad1aa91",
+          "stage5_receipt_sha256": "1a3064cdbd93db822ff591c46f9bde07e62dc8cad335a23041c73a27ceae3178"
+        },
+        "equations_reviewed": 19420,
+        "dossier_json": "data/engine/connected_workflow_dossier_car_tb_week12.json",
+        "dossier_md": "docs/predictions/research/2026-11-29/WEEK12-SUNDAY-CAR-AT-TB-DOSSIER-2026-11-29.md"
+      },
+      "calibrated_game_lines": [
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "CAR +3.0",
+          "american_odds": -107,
+          "market_prob_devig": 0.4945,
+          "probability_before_calibration": 0.5977,
+          "calibrated_prob": 0.583,
+          "calibrated_edge_vs_market": 0.0885,
+          "conformal_band": {
+            "lower": 0.4368,
+            "upper": 0.7292,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5896,
+          "confidence_score": "72/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.1692,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Spread",
+          "market_bucket": "SPREAD",
+          "selection": "TB -3.0",
+          "american_odds": -112,
+          "market_prob_devig": 0.5055,
+          "probability_before_calibration": 0.3395,
+          "calibrated_prob": 0.326,
+          "calibrated_edge_vs_market": -0.1795,
+          "conformal_band": {
+            "lower": 0.1798,
+            "upper": 0.4722,
+            "q_hat": 0.1462,
+            "coverage_target": 0.9,
+            "n_cal": 1058
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.060608,
+          "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.3318,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_SPREAD_GATE: TB -3.0 post-sim cover prob 33.95% vs 50.55% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Over 43.5",
+          "american_odds": -110,
+          "market_prob_devig": 0.5011,
+          "probability_before_calibration": 0.4464,
+          "calibrated_prob": 0.4443,
+          "calibrated_edge_vs_market": -0.0568,
+          "conformal_band": {
+            "lower": 0.3479,
+            "upper": 0.5407,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.4382,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_TOTAL_GATE: Over 43.5 post-sim prob 44.64% vs 50.11% de-vigged market."
+        },
+        {
+          "market": "Total",
+          "market_bucket": "TOTAL",
+          "selection": "Under 43.5",
+          "american_odds": -109,
+          "market_prob_devig": 0.4989,
+          "probability_before_calibration": 0.5536,
+          "calibrated_prob": 0.5515,
+          "calibrated_edge_vs_market": 0.0526,
+          "conformal_band": {
+            "lower": 0.4551,
+            "upper": 0.6479,
+            "q_hat": 0.0964,
+            "coverage_target": 0.9,
+            "n_cal": 1079
+          },
+          "calibration_slope": 1.0,
+          "calibration_intercept": -0.008387,
+          "calibration_protocol": "split_conformal_barber_vovk:TOTAL:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.5454,
+          "confidence_score": "69/100",
+          "decision": "PLAY",
+          "publishAllowed": true,
+          "recommended_kelly_units": 0.0897,
+          "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "CAR ML",
+          "american_odds": 140,
+          "market_prob_devig": 0.4004,
+          "probability_before_calibration": 0.5527,
+          "calibrated_prob": 0.567,
+          "calibrated_edge_vs_market": 0.1666,
+          "conformal_band": {
+            "lower": 0.4501,
+            "upper": 0.684,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025:complement_symmetry",
+          "wilson_lower_90": 0.5445,
+          "confidence_score": "72/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1523 exceeds +12.0% Stage-5 divergence quarantine."
+        },
+        {
+          "market": "Moneyline",
+          "market_bucket": "MONEYLINE",
+          "selection": "TB ML",
+          "american_odds": -166,
+          "market_prob_devig": 0.5996,
+          "probability_before_calibration": 0.4376,
+          "calibrated_prob": 0.4231,
+          "calibrated_edge_vs_market": -0.1765,
+          "conformal_band": {
+            "lower": 0.3061,
+            "upper": 0.5401,
+            "q_hat": 0.117,
+            "coverage_target": 0.9,
+            "n_cal": 1084
+          },
+          "calibration_slope": 1.025079,
+          "calibration_intercept": -0.052933,
+          "calibration_protocol": "split_conformal_barber_vovk:MONEYLINE:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+          "wilson_lower_90": 0.4295,
+          "confidence_score": "51/100",
+          "decision": "PASS",
+          "publishAllowed": false,
+          "recommended_kelly_units": 0.0,
+          "gate_reason": "STAGE5_ML_GATE: TB ML (-166) post-sim win prob 43.76% vs 59.96% de-vigged market."
+        }
+      ],
+      "sniper_card_cross_check": {
+        "approved_selection": "PASS",
+        "environment": "outdoor",
+        "calibrated_sides": [
+          {
+            "selection": "TB -3",
+            "side": "HOME",
+            "probability_before_calibration": 0.4822,
+            "calibrated_prob": 0.4671,
+            "conformal_band": {
+              "lower": 0.3209,
+              "upper": 0.6133,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          },
+          {
+            "selection": "CAR +3",
+            "side": "AWAY",
+            "probability_before_calibration": 0.5178,
+            "calibrated_prob": 0.5027,
+            "conformal_band": {
+              "lower": 0.3565,
+              "upper": 0.6489,
+              "q_hat": 0.1462,
+              "coverage_target": 0.9
+            },
+            "calibration_slope": 1.0,
+            "calibration_intercept": -0.060608,
+            "calibration_protocol": "split_conformal_barber_vovk:SPREAD:CALIBRATED_SPLIT_CONFORMAL:cal=2022-2025",
+            "decision": null
+          }
+        ]
+      },
+      "unified_stack_audit": {
+        "matchup": "CAR@TB",
+        "environment": "outdoor",
+        "card_decision": "PASS",
+        "unified_decision": "PASS",
+        "best_side_evaluated": "CAR +3",
+        "posted_home_spread": -3.0,
+        "ml_home": -166.0,
+        "ml_away": 140.0,
+        "ml_implied_home_spread": -4.0,
+        "ml_vs_spread_gap_pts": -1.0,
+        "ml_spread_skew_flag": false,
+        "coherence_status": "ALIGNED",
+        "firewall_warnings": [],
+        "firewall_vetoes": [],
+        "effective_p_low_90": 0.4937,
+        "kelly_fraction": 0.0
+      },
+      "top_athlete_projections": [
+        {
+          "player": "Bryce Young",
+          "team": "CAR",
+          "position": "QB",
+          "gp": 10,
+          "stat": "pass_yds",
+          "mean": 258.04,
+          "p50": 256.0,
+          "p25": 195.12,
+          "p75": 319.65
+        },
+        {
+          "player": "Chuba Hubbard",
+          "team": "CAR",
+          "position": "RB",
+          "gp": 10,
+          "stat": "rush_yds",
+          "mean": 94.21,
+          "p50": 92.0,
+          "p25": 65.71,
+          "p75": 121.06
+        },
+        {
+          "player": "Trevor Etienne",
+          "team": "CAR",
+          "position": "RB",
+          "gp": 6,
+          "stat": "rush_yds",
+          "mean": 1.51,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 2.77
+        },
+        {
+          "player": "AJ Dillon",
+          "team": "CAR",
+          "position": "RB",
+          "gp": 4,
+          "stat": "rush_yds",
+          "mean": 10.78,
+          "p50": 9.0,
+          "p25": 4.85,
+          "p75": 15.92
+        },
+        {
+          "player": "Tetairoa McMillan",
+          "team": "CAR",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 64.15,
+          "p50": 60.0,
+          "p25": 39.25,
+          "p75": 87.67
+        },
+        {
+          "player": "Jalen Coker",
+          "team": "CAR",
+          "position": "WR",
+          "gp": 9,
+          "stat": "rec_yds",
+          "mean": 36.42,
+          "p50": 33.0,
+          "p25": 19.16,
+          "p75": 52.37
+        },
+        {
+          "player": "John Metchie III",
+          "team": "CAR",
+          "position": "WR",
+          "gp": 8,
+          "stat": "rec_yds",
+          "mean": 19.55,
+          "p50": 17.0,
+          "p25": 8.7,
+          "p75": 29.45
+        },
+        {
+          "player": "Brycen Tremayne",
+          "team": "CAR",
+          "position": "WR",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 5.93,
+          "p50": 0.0,
+          "p25": 0.0,
+          "p75": 13.84
+        },
+        {
+          "player": "Darren Waller",
+          "team": "CAR",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 35.77,
+          "p50": 33.0,
+          "p25": 17.78,
+          "p75": 50.99
+        },
+        {
+          "player": "Tommy Tremble",
+          "team": "CAR",
+          "position": "TE",
+          "gp": 10,
+          "stat": "rec_yds",
+          "mean": 23.1,
+          "p50": 21.0,
+          "p25": 11.31,
+          "p75": 33.45
+        }
+      ]
+    }
+  ]
+}

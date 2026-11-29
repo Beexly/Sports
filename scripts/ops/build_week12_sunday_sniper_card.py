@@ -1495,7 +1495,7 @@ def build_week12_sunday_sniper_card(
             started_sniper_items.append(sp_it)
 
     merkle_doc: Dict[str, Any] = {}
-    if pre_kickoff_sniper_items:
+    if pre_kickoff_sniper_items or not started_sniper_items:
         merkle_out_path.parent.mkdir(parents=True, exist_ok=True)
         merkle_doc = write_commitment_bundle(
             pre_kickoff_sniper_items,
@@ -1553,7 +1553,7 @@ def build_week12_sunday_sniper_card(
         "games": evaluations,
     }
     card_out_path.parent.mkdir(parents=True, exist_ok=True)
-    if pre_kickoff_sniper_items or not card_out_path.is_file():
+    if pre_kickoff_sniper_items or not started_sniper_items or not card_out_path.is_file():
         card_out_path.write_text(json.dumps(card_doc, indent=2) + "\n", encoding="utf-8")
 
     pack_doc = {
@@ -1600,7 +1600,7 @@ def build_week12_sunday_sniper_card(
                 ])
 
     # Publish strictly paywall-safe Stage-5 receipt stubs & manifest with exact Check-7 parity
-    if walkforward_verified and pre_kickoff_sniper_items:
+    if walkforward_verified and (pre_kickoff_sniper_items or not started_sniper_items):
         active_plays: List[Dict[str, Any]] = []
         for sp_item in pre_kickoff_sniper_items:
             active_plays.append({
@@ -1622,7 +1622,7 @@ def build_week12_sunday_sniper_card(
         active_payload = {
             "schema": "gse.sniper_card.v1",
             "generated_at_utc": now.astimezone(timezone.utc).isoformat(),
-            "status": "ACTIVE",
+            "status": "ACTIVE" if active_plays else "PASS",
             "unlocked": True,
             "max_plays_per_week": 5,
             "walkforward_summary": {

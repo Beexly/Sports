@@ -1,6 +1,6 @@
 {
   "schema_version": "gse_python_intelligence_and_datasets_v2.1",
-  "generated_at_utc": "2026-11-27T19:25:06.002003+00:00",
+  "generated_at_utc": "2026-11-29T15:26:53.084542+00:00",
   "datasets_connected_count": 33,
   "datasets_report": {
     "ftn_charting_2026": {
@@ -1692,8 +1692,8 @@
     }
   },
   "intelligence_31_subpackages": {
-    "subpackages_connected_count": 95,
-    "total_intelligence_python_files": 1083,
+    "subpackages_connected_count": 98,
+    "total_intelligence_python_files": 1187,
     "subpackage_inventory": {
       "adjustment-layer": {
         "python_files": 5,
@@ -1720,8 +1720,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "calibration": {
-        "python_files": 7,
-        "top_level_functions": 62,
+        "python_files": 9,
+        "top_level_functions": 81,
         "top_level_classes": 8,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1828,9 +1828,9 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "engine": {
-        "python_files": 2,
-        "top_level_functions": 19,
-        "top_level_classes": 0,
+        "python_files": 10,
+        "top_level_functions": 70,
+        "top_level_classes": 3,
         "status": "CONNECTED_AND_AUDITED"
       },
       "engines": {
@@ -1840,8 +1840,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "equations": {
-        "python_files": 4,
-        "top_level_functions": 71,
+        "python_files": 6,
+        "top_level_functions": 91,
         "top_level_classes": 11,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1929,6 +1929,12 @@
         "top_level_classes": 38,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "intel_plus_2026_11_27": {
+        "python_files": 72,
+        "top_level_functions": 336,
+        "top_level_classes": 3,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "introspection_s0s1": {
         "python_files": 11,
         "top_level_functions": 43,
@@ -1948,9 +1954,9 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "markets": {
-        "python_files": 2,
-        "top_level_functions": 7,
-        "top_level_classes": 0,
+        "python_files": 15,
+        "top_level_functions": 165,
+        "top_level_classes": 32,
         "status": "CONNECTED_AND_AUDITED"
       },
       "matchup": {
@@ -2004,6 +2010,12 @@
       "native_kernels": {
         "python_files": 2,
         "top_level_functions": 8,
+        "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "ncaaf": {
+        "python_files": 4,
+        "top_level_functions": 42,
         "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -2110,8 +2122,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "reasoning": {
-        "python_files": 62,
-        "top_level_functions": 395,
+        "python_files": 63,
+        "top_level_functions": 413,
         "top_level_classes": 51,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -2205,6 +2217,12 @@
         "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "storage": {
+        "python_files": 2,
+        "top_level_functions": 4,
+        "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "telemetry": {
         "python_files": 2,
         "top_level_functions": 0,
@@ -2295,7 +2313,7 @@
       "nfl_re_interception_probability": 0.15726,
       "markets_bg_nbd_p_alive": 0.7115,
       "markets_gamma_gamma_expected_spend": 29.51,
-      "jev_signal_ranker_status": "ok",
+      "jev_signal_ranker_status": "fail_open",
       "routing_zero_waste_tier": "TIER_0_LOCAL_VECTOR"
     }
   }

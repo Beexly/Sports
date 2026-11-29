@@ -18,7 +18,9 @@ import {
   POSITIVE_CLV_PLEDGE,
   MEMBERSHIP_PLANS,
 } from "./two-door-offers";
+import { ACTIVE_SLATE_META } from "./current-slate-meta";
 import { scrubPackageCopy } from "./copy-fence";
+import { resolveStorefrontPackCopy } from "./slate-aware-copy";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
 
 // Two-door storefront offers (Membership + Single-Slate Packs) are additive
@@ -99,10 +101,10 @@ export interface SpecialtyPackTier extends PickPackageOffering {
 }
 
 const WEEK11_SLATE_WINDOW_LABEL =
-  "Week 12 Black Friday & Sunday - DEN @ PIT + Thanksgiving Recap + Sunday Main";
+  `${ACTIVE_SLATE_META.slateLabel} - Sun Nov 29 Main (10 Games) + MNF CAR @ TB (Thanksgiving Holiday Recap at /record)`;
 
 export const WEEK8_GAME_DAY_CATALOG_METADATA = {
-  asOfCt: "2026-11-27T10:15:00-06:00",
+  asOfCt: "2026-11-29T09:00:00-06:00",
   kickoffCountdownMinutes: 90,
   slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
   verifiedRecordBanner: `${formatWlp(verifiedLedger.official.wlp)} - ${formatUnits(verifiedLedger.official.units.total)} - recomputed from the settlement database (see /record)`,
@@ -144,7 +146,7 @@ export const WEEK8_GAME_DAY_CATALOG_METADATA = {
     ],
   },
   pullListEnforced:
-    "All active Week 12 injury designations and IR statuses applied across Black Friday (DEN @ PIT) and the Sunday slate",
+    "All active Week 12 Sunday/MNF (Sun Nov 29 - Mon Nov 30) injury designations, inactive rulings, and Football Zebras crew profiles applied across all 11 matchups",
   expandedDfsCoreSpec: {
     optimalLineupsCount: 2,
     corePositions: { QB: 2, RB: 4, WR: 4, TE: 2, DST: 2 },
@@ -415,11 +417,11 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     id: "week8-defense-idp-pack",
     slug: "week8-defense-idp-pack",
     category: "DEFENSE_IDP",
-    title: "Week 12 Defense & IDP Tackle/Sack Pack (Black Friday & Sunday Slate)",
+    title: "Week 12 Sunday & MNF Defense & IDP Tackle/Sack Pack (11 Games)",
     subtitle:
-      "LB Tackle-Funnel & Edge Sack Plays + Core Week 12 DST Units Across DEN @ PIT & Sunday Main",
+      "LB Tackle-Funnel & Edge Sack Plays + Core Week 12 DST Units Across Sun Nov 29 Main (10 Games) + MNF CAR @ TB",
     description:
-      "Dedicated Defense, Special Teams & Individual Defensive Player (IDP) pack across Black Friday (DEN @ PIT) and the Sunday Slate. Built from opponent play-volume tackle funnels, offensive line pass-protection splits, and injury-audited active defender snap roles.",
+      "Dedicated Defense, Special Teams & Individual Defensive Player (IDP) pack across the Week 12 Sunday Main Slate (Sun Nov 29 - Mon Nov 30). Built from opponent play-volume tackle funnels, offensive line pass-protection splits, and injury-audited active defender snap roles.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 1900,
     creditBackPriceCents: null,
@@ -428,7 +430,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-defense-idp",
     gamesCount: 11,
     highlights: [
-      "LB Tackle-Funnel & Edge Sack Props Across Black Friday (DEN @ PIT) & Sunday Main",
+      "LB Tackle-Funnel & Edge Sack Props Across Sunday Main (10 Games) + MNF CAR @ TB",
       "Injury-Audited Pass-Rush & Tackle Reads Calibrated Below Strict Conjunction Ceilings (Up to 70/100)",
       "Includes Core Week 12 Defense/ST Units + Trench Protection Mismatch Notes",
     ],
@@ -446,11 +448,11 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     id: "week8-anytime-td-pack",
     slug: "week8-anytime-td-pack",
     category: "ANYTIME_TD",
-    title: "Week 12 Anytime Touchdown & Goal-Line Pack (Black Friday & Sunday Slate)",
+    title: "Week 12 Sunday & MNF Anytime Touchdown & Goal-Line Pack",
     subtitle:
-      "Inside-the-5 Bellcow & Red-Zone Target Anytime TD Plays Across Black Friday (DEN @ PIT) & Sunday Main",
+      "Inside-the-5 Bellcow & Red-Zone Target Anytime TD Plays Across Sun Nov 29 Main (10 Games) + MNF CAR @ TB",
     description:
-      "Dedicated Anytime Touchdown Scorer pack across Black Friday (DEN @ PIT) and the Sunday Slate. Isolates red-zone and inside-the-5 carry and target roles where goal-line volume is concentrated.",
+      "Dedicated Anytime Touchdown Scorer pack across the Week 12 Sunday Main Slate (Sun Nov 29 - Mon Nov 30). Isolates red-zone and inside-the-5 carry and target roles where goal-line volume is concentrated.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2400,
     creditBackPriceCents: null,
@@ -459,7 +461,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-anytime-td",
     gamesCount: 11,
     highlights: [
-      "Inside-the-5 Goal-Line & Red-Zone Anytime TD Plays Across Black Friday & Sunday Main",
+      "Inside-the-5 Goal-Line & Red-Zone Anytime TD Plays Across Sunday Main (10 Games) + MNF CAR @ TB",
       "Calibrated Anytime TD Confidence Ratings With Two-Sided Sportsbook Price Limits",
       "Includes Fair Price vs Sportsbook Price Thresholds & Red-Zone Play-Calling Splits",
     ],
@@ -477,11 +479,11 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     id: "week8-parlay-sgp-pack",
     slug: "week8-parlay-sgp-pack",
     category: "PARLAY_SGP",
-    title: "Week 12 Correlated Parlay & Same-Game Parlay Pack (Black Friday & Sunday)",
+    title: "Week 12 Sunday & MNF Correlated Parlay & Same-Game Parlay Pack",
     subtitle:
-      "Week 12 Black Friday (DEN @ PIT) & Sunday 2-Leg Correlated Game-Script Parlays",
+      "Week 12 Sunday Main (10 Games) + MNF CAR @ TB 2-Leg Correlated Game-Script Parlays",
     description:
-      "Built for correlated multi-leg tickets where every leg fits the exact same game script. Pairs Sides, Totals, Skill/QB Props, Anytime TDs, and 1Q/1H derivatives across Black Friday (DEN @ PIT) and the Sunday Slate.",
+      "Built for correlated multi-leg tickets where every leg fits the exact same game script. Pairs Sides, Totals, Skill/QB Props, Anytime TDs, and 1Q/1H derivatives across Sun Nov 29 Main and MNF CAR @ TB.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2900,
     creditBackPriceCents: null,
@@ -490,7 +492,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-parlay-sgp",
     gamesCount: 11,
     highlights: [
-      "Includes Week 12 Black Friday & Sunday Correlated SGP Card",
+      "Includes Week 12 Sunday Main (10 Games) + MNF CAR @ TB Correlated SGP Card",
       "Giveaway-Anchor x High-Conviction 2-Leg Plus-Money Parlay Baskets",
       "Zero Conflicting Legs - Every Ticket Built Around Matching Offensive & Defensive Game Scripts",
     ],
@@ -508,11 +510,11 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     id: "week8-kicking-1q-1h-pack",
     slug: "week8-kicking-1q-1h-pack",
     category: "KICKING_1Q_1H",
-    title: "Week 12 Kicking, Special Teams & 1Q / 1H Derivative Pack (Black Friday & Sunday)",
+    title: "Week 12 Sunday & MNF Kicking, Special Teams & 1Q / 1H Derivative Pack",
     subtitle:
       "1st-Quarter Totals, 1H/2Q Script Calls, Team Totals & Red-Zone Stall Kicker FGM Over 1.5",
     description:
-      "Attack early-script scoring and red-zone stalls across Black Friday (DEN @ PIT) and the Sunday Slate. Combines 1st-Quarter and 1st-Half scripted drive calls, Team Total derivatives, and Kicker Field Goals Made Over 1.5 reads.",
+      "Attack early-script scoring and red-zone stalls across Sun Nov 29 Main (10 Games) + MNF CAR @ TB. Combines 1st-Quarter and 1st-Half scripted drive calls, Team Total derivatives, and Kicker Field Goals Made Over 1.5 reads.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2400,
     creditBackPriceCents: null,
@@ -521,9 +523,9 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-kicking-1q-1h",
     gamesCount: 11,
     highlights: [
-      "Week 12 Black Friday & Sunday 1Q / 1H Scripted Drive Calls + Team Total Derivatives",
+      "Week 12 Sunday Main (10 Games) + MNF CAR @ TB 1Q / 1H Scripted Drive Calls + Team Total Derivatives",
       "Kicker Field Goals Made Over 1.5 Reads Powered by Red-Zone Stall & 4th-Down Field Goal Tendencies",
-      "Includes Fair Line Thresholds & Stadium Wind/Weather Notes for Every Outdoor Venue",
+      "Includes Fair Line Thresholds & Live Kickoff Wind/Weather Notes for Every Outdoor Venue",
     ],
     badge: "KICKING & 1Q/1H PACK - $24",
     includesProps: true,
@@ -539,11 +541,11 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     id: "week8-sun-mon-dfs-expanded-pack",
     slug: "week8-sun-mon-dfs-expanded-pack",
     category: "DFS_EXPANDED_CORE",
-    title: "RedZone Expanded Week 12 DFS Pack (Black Friday Showdown + Sunday Optimal)",
+    title: "RedZone Expanded Week 12 Sunday DFS Pack (Sunday Optimal + Core Pool)",
     subtitle:
-      "Week 12 Black Friday Showdown & Sunday Main Optimal Lineups + 14-Player Core",
+      "Week 12 Sunday Main Optimal Lineups + MNF CAR @ TB Showdown + 14-Player Core",
     description:
-      "Built for the Week 12 Black Friday Showdown (DEN @ PIT) and Sunday Main DFS builds. Delivers Optimal Lineups (Lineup #1 Cash High-Floor + Lineup #2 Tournament Ceiling), Expanded 14-Player Position Core, and full active player pool with OUT/IR players zeroed.",
+      "Built for the Week 12 Sunday Main DFS slate (Sun Nov 29 - Mon Nov 30). Delivers Optimal Lineups (Lineup #1 Cash High-Floor + Lineup #2 Tournament Ceiling), Expanded 14-Player Position Core, and full active player pool with OUT/IR players zeroed.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 3999,
     creditBackPriceCents: null,
@@ -552,7 +554,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-redzone-dfs-pro-pack",
     gamesCount: 11,
     highlights: [
-      "Complete Week 12 Black Friday Showdown & Sunday Main Optimal Lineups (Cash + GPP)",
+      "Complete Week 12 Sunday Main Optimal Lineups (Cash + GPP) + MNF CAR @ TB",
       "Expanded 14-Player Core Pool: 2 QBs, 4 RBs, 4 WRs, 2 TEs & 2 DSTs with Matchup Writeups",
       "Includes 150-Max Elite MME Portfolio + Active Pool (Injury Replacements & Role Shifts Audited)",
     ],
@@ -566,17 +568,17 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     pullListIntegrityNote: "All Week 12 OUT/IR players zeroed across every lineup and player pool",
     topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100"],
     dfsCoreSummary:
-      "Black Friday Showdown + Sunday Optimal Lineups + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
+      "Sunday Classic Optimal Lineups + MNF Showdown + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
   },
   {
     id: "week8-all-access-gameday-pass",
     slug: "week8-all-access-gameday-pass",
     category: "ALL_ACCESS_PASS",
-    title: "Week 12 All-Access Game-Day Pass (Black Friday + Sunday - All Packs Included)",
+    title: "Week 12 Sunday & MNF All-Access Game-Day Pass (All Packs Included)",
     subtitle:
-      "Black Friday (DEN @ PIT) & Sunday Main Lines + Props + IDP + Anytime TD + Parlays/SGPs + Kicking/1Q/1H + DFS",
+      "Sunday Main (10 Games) + MNF CAR @ TB Lines + Props + IDP + Anytime TD + Parlays/SGPs + Kicking/1Q/1H + DFS",
     description:
-      "Complete one-click access to every active Week 12 pack covering Black Friday (DEN @ PIT) and the Sunday Main Slate, including all specialty packs and the Expanded Week 12 DFS portfolio.",
+      "Complete one-click access to every active Week 12 Sunday & MNF pack covering Sun Nov 29 Main (10 Games) and MNF CAR @ TB, including all specialty packs and the Expanded Week 12 DFS portfolio.",
     windowSlot: "WEEKLY_PASS",
     standardPriceCents: 4900,
     creditBackPriceCents: null,
@@ -585,9 +587,9 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-all-access",
     gamesCount: 11,
     highlights: [
-      "Unlocks Active Week 12 Packs: Black Friday (DEN @ PIT) + Sunday Main Slate",
+      "Unlocks Active Week 12 Packs: Sunday Main (10 Games) + MNF CAR @ TB",
       "Main Lines + Skill/QB Props + Defense/IDP + Anytime TDs + Correlated SGPs + Kicking/1Q/1H Derivatives",
-      "Full RedZone DFS Included: Showdown + Sunday Main Optimal Lineups + 14-Player Core",
+      "Full RedZone DFS Included: Sunday Main Optimal Lineups + 14-Player Core",
     ],
     badge: "ALL-ACCESS GAME-DAY PASS - $49",
     includesProps: true,
@@ -600,7 +602,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
       "Record recomputed from the settlement database at /record; all active Week 12 injury reports applied",
     topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100", "62/100"],
     dfsCoreSummary:
-      "Thanksgiving Classic + Sunday Optimal Lineups + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
+      "Sunday Classic Optimal Lineups + MNF CAR @ TB + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
   },
 ];
 
@@ -692,11 +694,12 @@ export function buildStripePackageCheckoutPayload(
     );
   }
 
-  let unitAmount = pkg.standardPriceCents;
-  let productName = sanitizeStripeCheckoutText(pkg.title);
+  const resolved = resolveStorefrontPackCopy(pkg);
+  let unitAmount = resolved.standardPriceCents;
+  let productName = sanitizeStripeCheckoutText(resolved.title);
   // Public-copy fence: Stripe Checkout is customer-facing, so legacy record
   // banners / win rates are scrubbed and replaced with a /record pointer.
-  const productDescription = sanitizeStripeCheckoutText(scrubPackageCopy(pkg.description));
+  const productDescription = sanitizeStripeCheckoutText(scrubPackageCopy(resolved.description));
 
   if (creditBack) {
     if (pkg.creditBackPriceCents === null) {

@@ -127,7 +127,8 @@ export default async function PicksPage(): Promise<JSX.Element> {
   const sealedPacketKickedOff = sealedPacket === "KICKED_OFF";
   const sealedWeek = sealedSlate.board.week ?? 0;
   const displaySlateTitle = week12Sovereign
-    ? `2026 Week ${week12Sovereign.week} Holiday Window`
+    ? (week12Sovereign.window_label?.replace(/^Sealed Member Slate\s*\(|\)$/g, "").trim() ||
+      `2026 Week ${week12Sovereign.week} Sunday & MNF Slate`)
     : sealedWeek < activeSlate.week
       ? `${activeSlate.season} ${activeSlate.slateLabel}`
       : `${sealedSlate.board.season ?? activeSlate.season} Week ${sealedWeek}`;
@@ -136,7 +137,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
     <div className="min-h-screen bg-obsidian text-ion-white">
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <p className="eyebrow">Official plays · verified record</p>
+        <p className="eyebrow">Official plays - verified record</p>
         <h1 className="mt-4 font-display text-5xl uppercase tracking-tight sm:text-6xl">
           The Picks
         </h1>
@@ -146,7 +147,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-                Official settled record · recomputed from the database
+                Official settled record - recomputed from the database
               </div>
               <div className="mt-1 font-display text-3xl text-verify">
                 {formatWlp(ledger.official.wlp)}{" "}
@@ -209,12 +210,11 @@ export default async function PicksPage(): Promise<JSX.Element> {
             {sealedPacketKickedOff ? (
               <>
                 <p className="mt-2 text-xs leading-relaxed text-ion-2">
-                  This packet is complete. Its game kicked off, so the card is archived rather than
-                  repriced: nothing here is a live ticket any more. The open door is the Sunday
-                  Main Slate on /packages.
+                  This packet is complete. Its window has kicked off, so the card is archived rather than
+                  repriced: nothing here is a live ticket any more. Inspect completed results on /record or active packs on /packages.
                 </p>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ion-1">
-                  Archived packet {week12Sovereign ? week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12) : ""} · sealed pre-kickoff with 5/5 verification gates passed
+                  Archived packet {week12Sovereign ? week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12) : ""} - sealed pre-kickoff with 5/5 verification gates passed
                 </p>
               </>
             ) : (
@@ -226,7 +226,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
                 </p>
                 {week12Sovereign && (
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
-                    Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} · 5/5 verification gates passed
+                    Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} - 5/5 verification gates passed
                   </p>
                 )}
               </>
@@ -241,7 +241,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-verify">
-                Unlocked Member Sniper Card · Week 12 Black Friday & Holiday
+                Unlocked Member Sniper Card - Week 12 Sunday Main &amp; MNF Slate
               </p>
               {memberDelivery.merkleRoot ? (
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
@@ -257,14 +257,14 @@ export default async function PicksPage(): Promise<JSX.Element> {
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="font-display text-xl text-ion-white">
-                      {play.matchup} · {play.selection} ({play.americanOdds > 0 ? `+${play.americanOdds}` : play.americanOdds})
+                      {play.matchup} - {play.selection} ({play.americanOdds > 0 ? `+${play.americanOdds}` : play.americanOdds})
                     </span>
                     <span className="font-numerals text-xs uppercase tracking-[0.16em] text-verify">
-                      {play.confidence} · {play.units}
+                      {play.confidence} - {play.units}
                     </span>
                   </div>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
-                    {play.market} · {play.environment === "indoor_dome" ? "Indoor Dome" : play.environment} · Kickoff {play.kickoffUtc}
+                    {play.market} - {play.environment === "indoor_dome" ? "Indoor Dome" : play.environment} - Kickoff {play.kickoffUtc}
                   </p>
                 </div>
               ))}
@@ -283,7 +283,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
               href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
               className="btn btn-primary min-h-11"
             >
-              Black Friday DEN @ PIT · $14
+              Holiday &amp; Primetime Pack - $14
             </a>
           ) : null}
           <Link href="/packages" className="btn btn-primary min-h-11">

@@ -3,7 +3,7 @@
   "season": 2026,
   "week": 12,
   "season_type": "REG",
-  "generated_utc": "2026-11-28T00:26:15.009828+00:00",
+  "generated_utc": "2026-11-29T15:26:38Z",
   "mode": "live-consensus",
   "scoreboard_source": "espn_api_and_repo_artifacts",
   "events_count": 16,
@@ -318,13 +318,13 @@
     "WAS"
   ],
   "confirmed_qb1": {
-    "ARI": "Jacoby Brissett",
+    "ARI": "Josh Johnson",
     "ATL": "Michael Penix Jr.",
     "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
     "CAR": "Bryce Young",
     "CIN": "Joe Burrow",
-    "CLE": "Jameis Winston",
+    "CLE": "Deshaun Watson",
     "DAL": "Dak Prescott",
     "DET": "Jared Goff",
     "GB": "Jordan Love",
@@ -710,12 +710,6 @@
       "position": "DE",
       "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
       "status": "Out"
-    },
-    {
-      "name": "Deshaun Watson",
-      "team": "CLE",
-      "position": "QB",
-      "reason": "IR - Season-ending Achilles / Master-Plan Stage 0 Ban"
     },
     {
       "name": "Kalia Davis",
@@ -2196,12 +2190,6 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
-      "name": "Chris Godwin",
-      "team": "TB",
-      "position": "WR",
-      "reason": "IR - Season-ending dislocated ankle / Master-Plan Stage 0 Ban"
-    },
-    {
       "name": "Christian Rozeboom",
       "team": "TB",
       "position": "LB",
@@ -2312,6 +2300,66 @@
       "team": "WAS",
       "position": "WR",
       "reason": "IR - Season-ending ACL tear / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Elijah Campbell",
+      "team": "NYG",
+      "position": "S",
+      "reason": "ESPN Live 2026-11-29: Out"
+    },
+    {
+      "name": "Kiko Mauigoa",
+      "team": "NYJ",
+      "position": "LB",
+      "reason": "ESPN Live 2026-11-29: Injured Reserve"
+    },
+    {
+      "name": "Fernando Carmona",
+      "team": "TEN",
+      "position": "G",
+      "reason": "ESPN Live 2026-11-29: Injured Reserve"
+    },
+    {
+      "name": "Darrell Luter Jr.",
+      "team": "LV",
+      "position": "CB",
+      "reason": "ESPN Live 2026-11-29: Out"
+    },
+    {
+      "name": "Bill Murray",
+      "team": "LAR",
+      "position": "G",
+      "reason": "ESPN Live 2026-11-29: Injured Reserve"
+    },
+    {
+      "name": "Josh Hayes",
+      "team": "TB",
+      "position": "CB",
+      "reason": "ESPN Live 2026-11-29: Injured Reserve"
+    },
+    {
+      "name": "Benjamin Morrison",
+      "team": "TB",
+      "position": "CB",
+      "reason": "ESPN Live 2026-11-29: Injured Reserve"
+    },
+    {
+      "name": "Antoine Winfield Jr.",
+      "team": "TB",
+      "position": "S",
+      "reason": "ESPN Live 2026-11-29: Out"
+    },
+    {
+      "name": "Patrick Jones II",
+      "team": "CAR",
+      "position": "LB",
+      "reason": "ESPN Live 2026-11-29: Out"
+    },
+    {
+      "name": "Bobby Okereke",
+      "team": "CAR",
+      "position": "LB",
+      "reason": "ESPN Live 2026-11-29: Out"
     }
   ],
   "excluded_players_union": [
@@ -2677,15 +2725,6 @@
       "source": "nflverse_or_espn"
     },
     {
-      "name": "Bobby Okereke",
-      "team": "CAR",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Feleipe Franks",
       "team": "CAR",
       "position": "TE",
@@ -2920,29 +2959,11 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Bill Murray",
-      "team": "LAR",
-      "position": "G",
-      "report_status": "Questionable",
-      "injury": "Leg",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Tyler Higbee",
       "team": "LAR",
       "position": "TE",
       "report_status": "Questionable",
       "injury": "Chest",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Darrell Luter Jr.",
-      "team": "LV",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -3078,15 +3099,6 @@
       "position": "WR",
       "report_status": "Questionable",
       "injury": "Achilles",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Antoine Winfield Jr.",
-      "team": "TB",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Ankle",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -5725,5 +5737,23 @@
         "CAR"
       ]
     }
+  },
+  "referee_assignments_week12": {
+    "GB@LAR": "Alan Eck",
+    "CHI@DET": "Shawn Hochuli",
+    "PHI@DAL": "Adrian Hill",
+    "KC@BUF": "Alex Kemp",
+    "DEN@PIT": "Brad Allen",
+    "NO@CIN": "Scott Novak",
+    "BAL@HOU": "Brad Rogers",
+    "NYG@IND": "Ron Torbert",
+    "NYJ@MIA": "Clay Martin",
+    "ATL@MIN": "Shawn Smith",
+    "TEN@JAX": "Bill Vinovich",
+    "NE@LAC": "John Hussey",
+    "WAS@ARI": "Land Clark",
+    "SEA@SF": "Carl Cheffers",
+    "LV@CLE": "Craig Wrolstad",
+    "CAR@TB": "Clete Blakeman"
   }
 }

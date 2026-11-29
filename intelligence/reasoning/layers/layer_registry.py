@@ -303,9 +303,35 @@ def execute_single_layer(
             "weather_pass_penalty": round(-0.015 * max(0.0, wind_val - 12.0) + eq_delta * 0.15 + base_val * 0.05, 6),
         })
     elif l_num == 7:
-        ref = resolver.resolve_entity(game_ctx.get("referee_id", "OFF-REF-01"), entity_type="official", as_of_date=as_of_date)
-        resolved_ids.append(ref["canonical_id"])
-        signals.update({"referee_crew": ref["canonical_name"], "holding_call_rate_z": round(0.15 + eq_delta * 0.2 + base_val, 6)})
+        aw_u = "WAS" if str(away).upper() == "WSH" else ("LAR" if str(away).upper() == "LA" else str(away).upper())
+        hm_u = "WAS" if str(home).upper() == "WSH" else ("LAR" if str(home).upper() == "LA" else str(home).upper())
+        ref_file = REPO_ROOT / "data" / "engine" / "week12_referee_assignments_2026_11_29.json"
+        ref_nm = None
+        ref_prof: Dict[str, Any] = {}
+        if int(game_ctx.get("week", 0) or 0) == 12 and ref_file.is_file():
+            try:
+                rdoc = json.loads(ref_file.read_text(encoding="utf-8"))
+                rent = (rdoc.get("assignments") or {}).get(f"{aw_u}@{hm_u}") or {}
+                ref_nm = rent.get("referee")
+                ref_prof = rent.get("profile") or {}
+            except Exception:
+                pass
+        if ref_nm:
+            resolved_ids.append(f"OFFICIAL-{ref_nm.upper().replace(' ', '-')}")
+            signals.update({
+                "referee_crew": ref_nm,
+                "referee_source": "Football Zebras 2026 Week 12 + x_sweep_and_referee_team_profiles_2026.json",
+                "games_officiated_hist": ref_prof.get("games_officiated"),
+                "over_rate_hist": ref_prof.get("over_rate"),
+                "home_cover_rate_hist": ref_prof.get("home_cover_rate"),
+                "points_above_market_hist": ref_prof.get("points_above_market"),
+                "holding_call_rate_z": round(0.15 + eq_delta * 0.2 + base_val, 6),
+                "referee_status": "assigned_live_2026_w12_profiled_dark_edge_r_0.027",
+            })
+        else:
+            ref = resolver.resolve_entity(game_ctx.get("referee_id", "OFF-REF-01"), entity_type="official", as_of_date=as_of_date)
+            resolved_ids.append(ref["canonical_id"])
+            signals.update({"referee_crew": ref["canonical_name"], "holding_call_rate_z": round(0.15 + eq_delta * 0.2 + base_val, 6)})
     elif l_num == 8:
         rest_d = eq_inputs["rest_differential_days"]
         tz_d = eq_inputs["timezone_delta_hours"]

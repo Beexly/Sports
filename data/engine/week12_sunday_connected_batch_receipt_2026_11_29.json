@@ -1,0 +1,195 @@
+{
+  "schema": "gse_w12_sunday_connected_batch_receipt_v1",
+  "generated_at_utc": "2026-11-29T15:28:29.765502+00:00",
+  "total_games": 11,
+  "total_elapsed_sec": 104.03,
+  "games": [
+    {
+      "idx": 1,
+      "status": "cached_fresh",
+      "matchup": "NO@CIN",
+      "away_qb1": "Tyler Shough",
+      "home_qb1": "Joe Burrow",
+      "away_mean": 13.76,
+      "home_mean": 27.77,
+      "total_mean": 41.53,
+      "master_sha256": "57044a35fd9038627ee5fbc511bf3c5decd0133692b2a781d3ea0450cd2a091c",
+      "dossier_json": "data/engine/connected_workflow_dossier_no_cin_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-NO-AT-CIN-DOSSIER-2026-11-29.md",
+      "plays": [
+        "CIN ML"
+      ],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 2,
+      "status": "cached_fresh",
+      "matchup": "NYG@IND",
+      "away_qb1": "J.J. McCarthy",
+      "home_qb1": "Anthony Richardson Sr.",
+      "away_mean": 27.03,
+      "home_mean": 17.7,
+      "total_mean": 44.73,
+      "master_sha256": "363bd6466c3418188f93066a1ef95dc9ee736acb2e4baa41fc9c249f476d275a",
+      "dossier_json": "data/engine/connected_workflow_dossier_nyg_ind_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-NYG-AT-IND-DOSSIER-2026-11-29.md",
+      "plays": [
+        "Over 41.5",
+        "NYG ML"
+      ],
+      "elapsed_sec": 0.03
+    },
+    {
+      "idx": 3,
+      "status": "cached_fresh",
+      "matchup": "NYJ@MIA",
+      "away_qb1": "Geno Smith",
+      "home_qb1": "Kyle McCord",
+      "away_mean": 24.19,
+      "home_mean": 13.7,
+      "total_mean": 37.89,
+      "master_sha256": "ec30f6551c506ddc3d7a38e0025af62c64fa26db601f057c2e93524e8aa5a21b",
+      "dossier_json": "data/engine/connected_workflow_dossier_nyj_mia_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-NYJ-AT-MIA-DOSSIER-2026-11-29.md",
+      "plays": [
+        "Under 39.5",
+        "NYJ ML"
+      ],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 4,
+      "status": "cached_fresh",
+      "matchup": "ATL@MIN",
+      "away_qb1": "Michael Penix Jr.",
+      "home_qb1": "Kirk Cousins",
+      "away_mean": 15.45,
+      "home_mean": 20.52,
+      "total_mean": 35.96,
+      "master_sha256": "a901c43951de2a8c02700cf962b0f2c203a303693f362cb32d65363134954bfd",
+      "dossier_json": "data/engine/connected_workflow_dossier_atl_min_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-ATL-AT-MIN-DOSSIER-2026-11-29.md",
+      "plays": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 5,
+      "status": "cached_fresh",
+      "matchup": "TEN@JAX",
+      "away_qb1": "Cam Ward",
+      "home_qb1": "Trevor Lawrence",
+      "away_mean": 16.59,
+      "home_mean": 25.48,
+      "total_mean": 42.07,
+      "master_sha256": "36e50ebe9042094a0ce079d9b8a008904adad1bf7d4c8f0845c09cbe10449ce9",
+      "dossier_json": "data/engine/connected_workflow_dossier_ten_jax_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-TEN-AT-JAX-DOSSIER-2026-11-29.md",
+      "plays": [
+        "TEN ML"
+      ],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 6,
+      "status": "cached_fresh",
+      "matchup": "BAL@HOU",
+      "away_qb1": "Jacoby Brissett",
+      "home_qb1": "C.J. Stroud",
+      "away_mean": 21.21,
+      "home_mean": 23.11,
+      "total_mean": 44.32,
+      "master_sha256": "5b3ddb5b600eeaad6456a077ca6d4d11bf38009aeeff300e4b0d0b352c4a23e2",
+      "dossier_json": "data/engine/connected_workflow_dossier_bal_hou_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-BAL-AT-HOU-DOSSIER-2026-11-29.md",
+      "plays": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 7,
+      "status": "cached_fresh",
+      "matchup": "NE@LAC",
+      "away_qb1": "Tommy DeVito",
+      "home_qb1": "DJ Uiagalelei",
+      "away_mean": 26.26,
+      "home_mean": 18.4,
+      "total_mean": 44.66,
+      "master_sha256": "f3bbcb73a176216a4f1a176ad60fcab81721f07dda512e65cc50be0679b1abb2",
+      "dossier_json": "data/engine/connected_workflow_dossier_ne_lac_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-NE-AT-LAC-DOSSIER-2026-11-29.md",
+      "plays": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 8,
+      "status": "cached_fresh",
+      "matchup": "WAS@ARI",
+      "away_qb1": "Jayden Daniels",
+      "home_qb1": "Josh Johnson",
+      "away_mean": 25.79,
+      "home_mean": 17.34,
+      "total_mean": 43.13,
+      "master_sha256": "a14379215fc09e7f3efbdc0168d81200c68c2baf769f78f929400a9a9bbaa37a",
+      "dossier_json": "data/engine/connected_workflow_dossier_was_ari_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-WAS-AT-ARI-DOSSIER-2026-11-29.md",
+      "plays": [
+        "WAS -6.5",
+        "Over 41.5"
+      ],
+      "elapsed_sec": 0.02
+    },
+    {
+      "idx": 9,
+      "status": "cached_fresh",
+      "matchup": "SEA@SF",
+      "away_qb1": "Sam Darnold",
+      "home_qb1": "Mac Jones",
+      "away_mean": 17.61,
+      "home_mean": 21.13,
+      "total_mean": 38.74,
+      "master_sha256": "90fbaff85365338cb8ed697bdc5b66c95cc0c4f8b8ffd41a30c6a063d39e53b3",
+      "dossier_json": "data/engine/connected_workflow_dossier_sea_sf_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-SEA-AT-SF-DOSSIER-2026-11-29.md",
+      "plays": [
+        "Under 41.5"
+      ],
+      "elapsed_sec": 0.03
+    },
+    {
+      "idx": 10,
+      "status": "cached_fresh",
+      "matchup": "LV@CLE",
+      "away_qb1": "Fernando Mendoza",
+      "home_qb1": "Deshaun Watson",
+      "away_mean": 15.65,
+      "home_mean": 24.58,
+      "total_mean": 40.23,
+      "master_sha256": "290c24817ee9727fb7858ccaf84d8d27781b5691a9092929aea9a69f864b81f0",
+      "dossier_json": "data/engine/connected_workflow_dossier_lv_cle_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-LV-AT-CLE-DOSSIER-2026-11-29.md",
+      "plays": [
+        "CLE -6.0",
+        "Over 38.5",
+        "CLE ML"
+      ],
+      "elapsed_sec": 0.05
+    },
+    {
+      "idx": 11,
+      "status": "executed",
+      "matchup": "CAR@TB",
+      "away_qb1": "Bryce Young",
+      "home_qb1": "Baker Mayfield",
+      "away_mean": 22.12,
+      "home_mean": 20.21,
+      "total_mean": 42.33,
+      "master_sha256": "257f52199a6f66ed25e5d8073f684dcce8a60acc36f96a7f46a3858dbe41a8ce",
+      "dossier_json": "data/engine/connected_workflow_dossier_car_tb_week12.json",
+      "dossier_md": "docs\\predictions\\research\\2026-11-29\\WEEK12-SUNDAY-CAR-AT-TB-DOSSIER-2026-11-29.md",
+      "plays": [
+        "CAR +3.0",
+        "Under 43.5"
+      ],
+      "elapsed_sec": 103.76
+    }
+  ]
+}

@@ -3298,6 +3298,30 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
         or bdb_shell.get("shell_distribution")
         or bdb_shell,
     }
+    _v71 = stage1a.get("v71_damaged_series_behind_los_and_sweep")
+    if isinstance(_v71, dict):
+        _excl_low = {
+            str(ep.get("name") or "").strip().lower()
+            for ep in (stage0_allowlist.get("excluded_players") or [])
+            if isinstance(ep, dict) and ep.get("name")
+        }
+        _nov27 = _v71.get("nov27_morning_sweep_priors")
+        if isinstance(_nov27, dict):
+            for _side_k in ("away", "home"):
+                _sd = _nov27.get(_side_k)
+                if not isinstance(_sd, dict):
+                    continue
+                _rec_l = _sd.get("receiving_leaders")
+                if isinstance(_rec_l, list):
+                    _sd["receiving_leaders"] = [
+                        _r for _r in _rec_l
+                        if not any(_ex in str(_r.get("receiver", "") if isinstance(_r, dict) else _r).lower() for _ex in _excl_low)
+                    ]
+                _qbk = str(_sd.get("qb_key") or "").strip().lower()
+                if _qbk and any(_ex in _qbk for _ex in _excl_low):
+                    _sd["qb_key"] = ""
+                    _sd["composite_qb"] = {}
+                    _sd["blitz_vs_no_blitz"] = {}
     if is_cf_1a:
         stage1a["pure_coach_first_mode"] = True
     stage1a["stage1a_receipt_sha256"] = _sha256_obj(stage1a)
@@ -5135,8 +5159,13 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             execute_layers_l01_to_l25_coach_first,
         )
 
-        ko_cf = str(env_cfg.get("kickoff_utc") or "2026-11-26T01:00:00Z")
-        asof_cf = "2026-11-25T16:00:00Z" if ko_cf > "2026-11-25T16:00:00Z" else "2026-11-05T16:00:00Z"
+        ko_cf = str(env_cfg.get("kickoff_utc") or "2026-11-29T18:00:00Z")
+        if int(week) == 12 and ko_cf >= "2026-11-29T00:00:00Z":
+            asof_cf = "2026-11-29T15:00:00Z"
+        elif ko_cf > "2026-11-25T16:00:00Z":
+            asof_cf = "2026-11-25T16:00:00Z"
+        else:
+            asof_cf = "2026-11-05T16:00:00Z"
         l01_l25_out = execute_layers_l01_to_l25_coach_first(
             {
                 "game_id": f"2026_{int(week):02d}_{away}_{home}",
@@ -9260,6 +9289,17 @@ def render_connected_master_call_sheet_markdown(
     if not is_jax_bal:
         away_qb = stage0["confirmed_qb1"].get(away, "Verified QB1")
         home_qb = stage0["confirmed_qb1"].get(home, "Verified QB1")
+        live_ctx_md = _load_live_context_snapshot_matchup(away, home, week)
+        ref_ctx = dict(live_ctx_md.get("referee") or {})
+        ref_crew_name = str(ref_ctx.get("crew_name") or "").strip() or "Unassigned"
+        ref_pam = float(ref_ctx.get("points_above_market", 0.0) or 0.0)
+        ref_hc = float(ref_ctx.get("home_cover_rate", 0.50) or 0.50)
+        ref_over = float(ref_ctx.get("over_rate", 0.50) or 0.50)
+        wx_roof = str(live_ctx_md.get("roof") or "outdoors")
+        wx_temp = float(live_ctx_md.get("temp_f", 68.0) or 68.0)
+        wx_wind = float(live_ctx_md.get("wind_mph", 0.0) or 0.0)
+        wx_prec = float(live_ctx_md.get("precip_in", 0.0) or 0.0)
+        wx_stad = str(live_ctx_md.get("stadium") or "").strip()
         dyn_lines = [
             f"# Week {week} `{away} @ {home}` -- Connected 5-Stage Master Call-Sheet & Post-Simulation Projections",
             "",
@@ -9271,9 +9311,11 @@ def render_connected_master_call_sheet_markdown(
             f"- **Stage 3 & 4 Receipt (Conserved Team & `{len(ath_proj)}`-Athlete Post-Sim Projections + 6-Family Situational Overlay):** `{stage3_4['stage3_4_receipt_sha256']}`",
             f"- **Stage 5 Receipt (360-Degree Conjunction Gate):** `{stage5['stage5_receipt_sha256']}`",
             "",
-            "## 1. Stage 0 -- Verified 2026 Starters & Injury Gate",
+            "## 1. Stage 0 -- Verified 2026 Starters, Referee Crew, Weather & Injury Gate",
             f"- **`{away}` QB1:** **{away_qb}**",
             f"- **`{home}` QB1:** **{home_qb}**",
+            f"- **Referee Crew (`Football Zebras` W12):** **{ref_crew_name}** (`O/U delta: {ref_pam:+.2f} pts vs market`, `Over%: {ref_over*100:.1f}%`, `Home ATS%: {ref_hc*100:.1f}%`)",
+            f"- **Venue & Kickoff Weather:** `{wx_stad or home}` (`{wx_roof}`) — `{wx_temp:.1f}F`, Wind `{wx_wind:.1f} mph`, Precip `{wx_prec:.2f} in`",
             "",
             "## 2. Stage 2, 3 & 4 -- Post-Simulation Conserved Team & Athlete Projections",
             f"- **`{away}` Points Mean / P50:** `{b_a['away_score']['mean']:.2f}` / **`{b_a['away_score']['p50']:.2f}`**",

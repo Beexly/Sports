@@ -1,19 +1,19 @@
 {
   "week": 12,
-  "as_of": "2026-11-28T00:26:15.009828+00:00",
+  "as_of": "2026-11-29T15:26:38.086936+00:00",
   "source": {
     "qb1": "gse-unified-stage0-truth-v2 (authoritative single truth)",
     "injuries": "nflverse injuries_2026.csv (week 12 4-source consensus)",
     "banned": "4-source consensus IR state machine"
   },
   "confirmed_qb1": {
-    "ARI": "Jacoby Brissett",
+    "ARI": "Josh Johnson",
     "ATL": "Michael Penix Jr.",
     "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
     "CAR": "Bryce Young",
     "CIN": "Joe Burrow",
-    "CLE": "Jameis Winston",
+    "CLE": "Deshaun Watson",
     "DAL": "Dak Prescott",
     "DET": "Jared Goff",
     "GB": "Jordan Love",
@@ -85,7 +85,6 @@
     "Oren Burks",
     "Zack Moss",
     "Derek Barnett",
-    "Deshaun Watson",
     "Kalia Davis",
     "Michael Burton",
     "Raheim Sanders",
@@ -319,7 +318,6 @@
     "Colton McKivitz",
     "Jordan Watkins",
     "Nate Hobbs",
-    "Chris Godwin",
     "Christian Rozeboom",
     "Jalen McMillan",
     "Cor'Dale Flott",
@@ -336,7 +334,17 @@
     "Jeremy McNichols",
     "Laremy Tunsil",
     "Rachaad White",
-    "Stefon Diggs"
+    "Stefon Diggs",
+    "Elijah Campbell",
+    "Kiko Mauigoa",
+    "Fernando Carmona",
+    "Darrell Luter Jr.",
+    "Bill Murray",
+    "Josh Hayes",
+    "Benjamin Morrison",
+    "Antoine Winfield Jr.",
+    "Patrick Jones II",
+    "Bobby Okereke"
   ],
   "questionable_players": [
     {
@@ -401,15 +409,6 @@
       "injury": "Shoulder",
       "practice_status": "Limited Participation in Practice",
       "source": "nflverse_or_espn"
-    },
-    {
-      "name": "Bobby Okereke",
-      "team": "CAR",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
     },
     {
       "name": "Feleipe Franks",
@@ -646,29 +645,11 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Bill Murray",
-      "team": "LAR",
-      "position": "G",
-      "report_status": "Questionable",
-      "injury": "Leg",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Tyler Higbee",
       "team": "LAR",
       "position": "TE",
       "report_status": "Questionable",
       "injury": "Chest",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Darrell Luter Jr.",
-      "team": "LV",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -804,15 +785,6 @@
       "position": "WR",
       "report_status": "Questionable",
       "injury": "Achilles",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Antoine Winfield Jr.",
-      "team": "TB",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Ankle",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -1361,5 +1333,34 @@
     "TEN",
     "WAS"
   ],
-  "qb1_ban_conflicts": []
+  "qb1_ban_conflicts": [
+    {
+      "team": "ARI",
+      "qb1": "Josh Johnson",
+      "note": "Live ESPN W12 starter behind Out Carson Beck; W11 starter (34 atts); Jacoby Brissett moved to BAL"
+    },
+    {
+      "team": "CLE",
+      "qb1": "Deshaun Watson",
+      "note": "Live ESPN depth chart #1 & W10 starter (44 atts); zero W12 Out/IR row; legacy 2024 DFS ban overridden for sim"
+    }
+  ],
+  "referee_assignments_week12": {
+    "GB@LAR": "Alan Eck",
+    "CHI@DET": "Shawn Hochuli",
+    "PHI@DAL": "Adrian Hill",
+    "KC@BUF": "Alex Kemp",
+    "DEN@PIT": "Brad Allen",
+    "NO@CIN": "Scott Novak",
+    "BAL@HOU": "Brad Rogers",
+    "NYG@IND": "Ron Torbert",
+    "NYJ@MIA": "Clay Martin",
+    "ATL@MIN": "Shawn Smith",
+    "TEN@JAX": "Bill Vinovich",
+    "NE@LAC": "John Hussey",
+    "WAS@ARI": "Land Clark",
+    "SEA@SF": "Carl Cheffers",
+    "LV@CLE": "Craig Wrolstad",
+    "CAR@TB": "Clete Blakeman"
+  }
 }
