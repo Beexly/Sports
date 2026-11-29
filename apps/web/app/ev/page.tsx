@@ -5,10 +5,6 @@ import { Footer } from "@/components/ui/footer";
 import { SharpHoldComparisonPanel } from "@/components/intel/SharpHoldComparisonPanel";
 import { loadEvBoard } from "@/app/api/ev/route";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
-import { MEMBERSHIP_PRICING } from "@/lib/packages/two-door-offers";
-
-// One price source: /pricing and Whop both charge MEMBERSHIP_PRICING.
-const PRO_MONTHLY_LABEL = `$${MEMBERSHIP_PRICING.foundingMonthlyCents / 100}/mo`;
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
