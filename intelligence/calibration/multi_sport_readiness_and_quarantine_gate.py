@@ -113,11 +113,16 @@ def evaluate_sport_market_readiness(
     """Classify a sport x market family into TIER_A (sniper live), TIER_B (environment + paper), or TIER_C (quarantined)."""
     sport_u = (sport or "").strip().upper() or "UNKNOWN"
     policy = get_sport_policy(sport_u)
+    import math
     spine = dict(spine_status or {})
     raw_age = spine.get("spine_age_hours")
     spine_age_hours = float(raw_age) if raw_age is not None else 999.0
     starter_confirmed = bool(spine.get("starter_or_lineup_confirmed", False))
-    spine_healthy = bool(spine.get("spine_healthy", False)) and (0.0 <= spine_age_hours <= 18.0)
+    spine_healthy = (
+        bool(spine.get("spine_healthy", False))
+        and math.isfinite(spine_age_hours)
+        and (0.0 <= spine_age_hours <= 18.0)
+    )
 
     if not spine_healthy:
         return {
@@ -142,13 +147,15 @@ def evaluate_sport_market_readiness(
     eligible_flag = cal.get("eligible_for_play")
 
     reasons: list[str] = []
+    if not (math.isfinite(wf_brier) and math.isfinite(mkt_brier) and math.isfinite(wf_acc)):
+        reasons.append("Non-finite NaN/Inf metric supplied to calibration readiness gate.")
     if not strictly_causal:
         reasons.append("Calibration head lacks strictly_causal walk-forward verification.")
     if n_oos < int(policy["min_oos_samples"]):
         reasons.append(f"OOS sample {n_oos} < required {policy['min_oos_samples']} for {sport_u}.")
-    if wf_brier >= mkt_brier:
+    if not (wf_brier < mkt_brier):
         reasons.append(f"Walk-forward Brier {wf_brier:.5f} >= market baseline {mkt_brier:.5f}.")
-    if wf_acc < float(policy["min_walkforward_accuracy"]):
+    if not (wf_acc >= float(policy["min_walkforward_accuracy"])):
         reasons.append(f"OOS accuracy {wf_acc:.4f} < {sport_u} floor {policy['min_walkforward_accuracy']:.3f}.")
     if eligible_flag is not True:
         reasons.append("Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).")
@@ -221,8 +228,22 @@ def evaluate_extra_sport_candidate_ticket(
         }
 
     import math
-    o1 = float(over_odds)
-    o2 = float(under_odds)
+    try:
+        o1 = float(over_odds)
+        o2 = float(under_odds)
+        cal_p = float(cal_prob)
+        mkt_p = float(mkt_fair)
+    except (TypeError, ValueError):
+        return {
+            "sport": sport_u,
+            "athlete_or_side": candidate.get("athlete") or candidate.get("selection") or "unknown",
+            "market": candidate.get("market"),
+            "publishAllowed": False,
+            "decision": "PASS_INVALID_NUMERIC_INPUTS",
+            "paperLearningLogged": False,
+            "net_edge": 0.0,
+            "reason": "Non-numeric odds or probability values.",
+        }
     if not (math.isfinite(o1) and math.isfinite(o2)) or abs(o1) < 100.0 or abs(o2) < 100.0:
         return {
             "sport": sport_u,
@@ -234,10 +255,19 @@ def evaluate_extra_sport_candidate_ticket(
             "net_edge": 0.0,
             "reason": f"Invalid American odds (|odds| < 100): side_a={o1}, side_b={o2}.",
         }
+    if not (0.0 < cal_p < 1.0 and 0.0 < mkt_p < 1.0):
+        return {
+            "sport": sport_u,
+            "athlete_or_side": candidate.get("athlete") or candidate.get("selection") or "unknown",
+            "market": candidate.get("market"),
+            "publishAllowed": False,
+            "decision": "PASS_INVALID_PROBABILITY_RANGE",
+            "paperLearningLogged": False,
+            "net_edge": 0.0,
+            "reason": f"Probability outside open interval (0, 1): cal={cal_p}, mkt={mkt_p}.",
+        }
 
     be_prob = (-o1 / (-o1 + 100.0)) if o1 < 0.0 else (100.0 / (o1 + 100.0))
-    cal_p = float(cal_prob)
-    mkt_p = float(mkt_fair)
     min_wilson_edge = float(policy["min_wilson_edge"])
     # Never let seasonal n_oos=5000 inflate single-game predictive certainty: prefer explicit p_low_90 or bounded eff_n<=120
     if candidate.get("p_low_90") is not None:

@@ -1,12 +1,12 @@
 {
   "schema": "gse.ncaaf_fbs_live_harvest.v1",
-  "harvested_at_utc": "2026-11-29T01:52:02.782314+00:00",
+  "harvested_at_utc": "2026-11-29T02:08:08.662882+00:00",
   "slate_date": "20261128",
   "total_2026_fbs_games": 901,
   "completed_2026_fbs_games": 877,
-  "scheduled_today_count": 16,
-  "action_network_games_matched": 6,
-  "team_stats_count": 29,
+  "scheduled_today_count": 14,
+  "action_network_games_matched": 4,
+  "team_stats_count": 25,
   "team_stats_by_id": {
     "167": {
       "games_played_stat": 12.0,
@@ -25,6 +25,23 @@
       "third_down_conv_pct": 40.76,
       "stat_ppg": 32.83
     },
+    "2084": {
+      "games_played_stat": 12.0,
+      "games_played_missing": false,
+      "plays_per_game": 70.08,
+      "yards_per_play": 4.9,
+      "pass_ypa": 5.588,
+      "completion_pct": 49.9,
+      "rush_ypc": 4.44,
+      "pass_rate": 0.4007,
+      "sacks_made_per_game": 1.583,
+      "sacks_allowed_per_game": 2.083,
+      "turnovers_committed_per_game": 0.5,
+      "turnovers_forced_per_game": 1.167,
+      "redzone_scoring_pct": null,
+      "third_down_conv_pct": 39.06,
+      "stat_ppg": 25.0
+    },
     "16": {
       "games_played_stat": 11.0,
       "games_played_missing": false,
@@ -42,6 +59,23 @@
       "third_down_conv_pct": 31.79,
       "stat_ppg": 16.09
     },
+    "154": {
+      "games_played_stat": 11.0,
+      "games_played_missing": false,
+      "plays_per_game": 66.82,
+      "yards_per_play": 7.525,
+      "pass_ypa": 10.542,
+      "completion_pct": 68.7,
+      "rush_ypc": 5.16,
+      "pass_rate": 0.4395,
+      "sacks_made_per_game": 2.273,
+      "sacks_allowed_per_game": 1.273,
+      "turnovers_committed_per_game": 0.091,
+      "turnovers_forced_per_game": 1.364,
+      "redzone_scoring_pct": null,
+      "third_down_conv_pct": 53.03,
+      "stat_ppg": 44.45
+    },
     "21": {
       "games_played_stat": 11.0,
       "games_played_missing": false,
@@ -58,6 +92,23 @@
       "redzone_scoring_pct": null,
       "third_down_conv_pct": 36.91,
       "stat_ppg": 26.36
+    },
+    "2348": {
+      "games_played_stat": 11.0,
+      "games_played_missing": false,
+      "plays_per_game": 65.91,
+      "yards_per_play": 6.13,
+      "pass_ypa": 8.713,
+      "completion_pct": 70.6,
+      "rush_ypc": 4.008,
+      "pass_rate": 0.451,
+      "sacks_made_per_game": 2.909,
+      "sacks_allowed_per_game": 2.182,
+      "turnovers_committed_per_game": 0.364,
+      "turnovers_forced_per_game": 2.545,
+      "redzone_scoring_pct": null,
+      "third_down_conv_pct": 42.36,
+      "stat_ppg": 37.55
     },
     "2335": {
       "games_played_stat": 11.0,
@@ -93,40 +144,6 @@
       "third_down_conv_pct": 44.85,
       "stat_ppg": 37.64
     },
-    "12": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 69.64,
-      "yards_per_play": 6.41,
-      "pass_ypa": 8.808,
-      "completion_pct": 71.3,
-      "rush_ypc": 3.691,
-      "pass_rate": 0.5313,
-      "sacks_made_per_game": 2.909,
-      "sacks_allowed_per_game": 2.818,
-      "turnovers_committed_per_game": 0.727,
-      "turnovers_forced_per_game": 1.273,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 48.37,
-      "stat_ppg": 34.73
-    },
-    "2084": {
-      "games_played_stat": 12.0,
-      "games_played_missing": false,
-      "plays_per_game": 70.08,
-      "yards_per_play": 4.9,
-      "pass_ypa": 5.588,
-      "completion_pct": 49.9,
-      "rush_ypc": 4.44,
-      "pass_rate": 0.4007,
-      "sacks_made_per_game": 1.583,
-      "sacks_allowed_per_game": 2.083,
-      "turnovers_committed_per_game": 0.5,
-      "turnovers_forced_per_game": 1.167,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 39.06,
-      "stat_ppg": 25.0
-    },
     "239": {
       "games_played_stat": 11.0,
       "games_played_missing": false,
@@ -143,74 +160,6 @@
       "redzone_scoring_pct": null,
       "third_down_conv_pct": 39.11,
       "stat_ppg": 27.64
-    },
-    "154": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 66.82,
-      "yards_per_play": 7.525,
-      "pass_ypa": 10.542,
-      "completion_pct": 68.7,
-      "rush_ypc": 5.16,
-      "pass_rate": 0.4395,
-      "sacks_made_per_game": 2.273,
-      "sacks_allowed_per_game": 1.273,
-      "turnovers_committed_per_game": 0.091,
-      "turnovers_forced_per_game": 1.364,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 53.03,
-      "stat_ppg": 44.45
-    },
-    "2348": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 65.91,
-      "yards_per_play": 6.13,
-      "pass_ypa": 8.713,
-      "completion_pct": 70.6,
-      "rush_ypc": 4.008,
-      "pass_rate": 0.451,
-      "sacks_made_per_game": 2.909,
-      "sacks_allowed_per_game": 2.182,
-      "turnovers_committed_per_game": 0.364,
-      "turnovers_forced_per_game": 2.545,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 42.36,
-      "stat_ppg": 37.55
-    },
-    "249": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 71.91,
-      "yards_per_play": 7.086,
-      "pass_ypa": 9.269,
-      "completion_pct": 68.3,
-      "rush_ypc": 5.118,
-      "pass_rate": 0.4741,
-      "sacks_made_per_game": 2.182,
-      "sacks_allowed_per_game": 1.182,
-      "turnovers_committed_per_game": 0.727,
-      "turnovers_forced_per_game": 1.545,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 48.68,
-      "stat_ppg": 40.18
-    },
-    "248": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 70.36,
-      "yards_per_play": 6.717,
-      "pass_ypa": 8.666,
-      "completion_pct": 65.7,
-      "rush_ypc": 5.23,
-      "pass_rate": 0.4328,
-      "sacks_made_per_game": 1.364,
-      "sacks_allowed_per_game": 1.273,
-      "turnovers_committed_per_game": 0.273,
-      "turnovers_forced_per_game": 1.364,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 57.43,
-      "stat_ppg": 35.0
     },
     "2390": {
       "games_played_stat": 11.0,
@@ -229,56 +178,39 @@
       "third_down_conv_pct": 53.91,
       "stat_ppg": 42.64
     },
-    "2440": {
+    "248": {
       "games_played_stat": 11.0,
       "games_played_missing": false,
-      "plays_per_game": 62.73,
-      "yards_per_play": 5.072,
-      "pass_ypa": 5.845,
-      "completion_pct": 51.4,
-      "rush_ypc": 4.532,
-      "pass_rate": 0.4116,
-      "sacks_made_per_game": 2.364,
-      "sacks_allowed_per_game": 1.727,
-      "turnovers_committed_per_game": 1.182,
-      "turnovers_forced_per_game": 0.727,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 34.46,
-      "stat_ppg": 21.0
-    },
-    "2439": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 65.18,
-      "yards_per_play": 5.64,
-      "pass_ypa": 7.444,
-      "completion_pct": 56.6,
-      "rush_ypc": 4.364,
-      "pass_rate": 0.4142,
-      "sacks_made_per_game": 2.0,
-      "sacks_allowed_per_game": 2.364,
-      "turnovers_committed_per_game": 0.909,
+      "plays_per_game": 70.36,
+      "yards_per_play": 6.717,
+      "pass_ypa": 8.666,
+      "completion_pct": 65.7,
+      "rush_ypc": 5.23,
+      "pass_rate": 0.4328,
+      "sacks_made_per_game": 1.364,
+      "sacks_allowed_per_game": 1.273,
+      "turnovers_committed_per_game": 0.273,
       "turnovers_forced_per_game": 1.364,
       "redzone_scoring_pct": null,
-      "third_down_conv_pct": 43.67,
-      "stat_ppg": 25.45
+      "third_down_conv_pct": 57.43,
+      "stat_ppg": 35.0
     },
-    "251": {
-      "games_played_stat": 12.0,
+    "249": {
+      "games_played_stat": 11.0,
       "games_played_missing": false,
-      "plays_per_game": 65.5,
-      "yards_per_play": 5.391,
-      "pass_ypa": 7.579,
-      "completion_pct": 65.7,
-      "rush_ypc": 3.532,
-      "pass_rate": 0.4593,
-      "sacks_made_per_game": 2.917,
-      "sacks_allowed_per_game": 2.75,
-      "turnovers_committed_per_game": 0.917,
-      "turnovers_forced_per_game": 1.583,
+      "plays_per_game": 71.91,
+      "yards_per_play": 7.086,
+      "pass_ypa": 9.269,
+      "completion_pct": 68.3,
+      "rush_ypc": 5.118,
+      "pass_rate": 0.4741,
+      "sacks_made_per_game": 2.182,
+      "sacks_allowed_per_game": 1.182,
+      "turnovers_committed_per_game": 0.727,
+      "turnovers_forced_per_game": 1.545,
       "redzone_scoring_pct": null,
-      "third_down_conv_pct": 40.83,
-      "stat_ppg": 30.25
+      "third_down_conv_pct": 48.68,
+      "stat_ppg": 40.18
     },
     "254": {
       "games_played_stat": 12.0,
@@ -314,6 +246,23 @@
       "third_down_conv_pct": 40.91,
       "stat_ppg": 31.58
     },
+    "251": {
+      "games_played_stat": 12.0,
+      "games_played_missing": false,
+      "plays_per_game": 65.5,
+      "yards_per_play": 5.391,
+      "pass_ypa": 7.579,
+      "completion_pct": 65.7,
+      "rush_ypc": 3.532,
+      "pass_rate": 0.4593,
+      "sacks_made_per_game": 2.917,
+      "sacks_allowed_per_game": 2.75,
+      "turnovers_committed_per_game": 0.917,
+      "turnovers_forced_per_game": 1.583,
+      "redzone_scoring_pct": null,
+      "third_down_conv_pct": 40.83,
+      "stat_ppg": 30.25
+    },
     "2641": {
       "games_played_stat": 12.0,
       "games_played_missing": false,
@@ -331,22 +280,22 @@
       "third_down_conv_pct": 38.16,
       "stat_ppg": 38.17
     },
-    "290": {
-      "games_played_stat": 11.0,
+    "2649": {
+      "games_played_stat": 12.0,
       "games_played_missing": false,
-      "plays_per_game": 67.45,
-      "yards_per_play": 6.092,
-      "pass_ypa": 7.525,
-      "completion_pct": 69.9,
-      "rush_ypc": 4.341,
-      "pass_rate": 0.5499,
-      "sacks_made_per_game": 2.727,
-      "sacks_allowed_per_game": 1.182,
-      "turnovers_committed_per_game": 0.364,
-      "turnovers_forced_per_game": 1.727,
+      "plays_per_game": 69.42,
+      "yards_per_play": 6.311,
+      "pass_ypa": 8.233,
+      "completion_pct": 63.9,
+      "rush_ypc": 4.848,
+      "pass_rate": 0.4322,
+      "sacks_made_per_game": 2.917,
+      "sacks_allowed_per_game": 1.417,
+      "turnovers_committed_per_game": 0.333,
+      "turnovers_forced_per_game": 1.5,
       "redzone_scoring_pct": null,
-      "third_down_conv_pct": 43.14,
-      "stat_ppg": 28.91
+      "third_down_conv_pct": 42.17,
+      "stat_ppg": 33.0
     },
     "278": {
       "games_played_stat": 11.0,
@@ -364,23 +313,6 @@
       "redzone_scoring_pct": null,
       "third_down_conv_pct": 40.91,
       "stat_ppg": 29.55
-    },
-    "2649": {
-      "games_played_stat": 12.0,
-      "games_played_missing": false,
-      "plays_per_game": 69.42,
-      "yards_per_play": 6.311,
-      "pass_ypa": 8.233,
-      "completion_pct": 63.9,
-      "rush_ypc": 4.848,
-      "pass_rate": 0.4322,
-      "sacks_made_per_game": 2.917,
-      "sacks_allowed_per_game": 1.417,
-      "turnovers_committed_per_game": 0.333,
-      "turnovers_forced_per_game": 1.5,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 42.17,
-      "stat_ppg": 33.0
     },
     "326": {
       "games_played_stat": 11.0,
@@ -416,23 +348,6 @@
       "third_down_conv_pct": 37.41,
       "stat_ppg": 17.18
     },
-    "61": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 61.91,
-      "yards_per_play": 7.308,
-      "pass_ypa": 9.715,
-      "completion_pct": 71.1,
-      "rush_ypc": 5.587,
-      "pass_rate": 0.417,
-      "sacks_made_per_game": 3.0,
-      "sacks_allowed_per_game": 1.091,
-      "turnovers_committed_per_game": 0.364,
-      "turnovers_forced_per_game": 2.0,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 51.24,
-      "stat_ppg": 41.09
-    },
     "55": {
       "games_played_stat": 11.0,
       "games_played_missing": false,
@@ -450,6 +365,40 @@
       "third_down_conv_pct": 42.52,
       "stat_ppg": 28.27
     },
+    "290": {
+      "games_played_stat": 11.0,
+      "games_played_missing": false,
+      "plays_per_game": 67.45,
+      "yards_per_play": 6.092,
+      "pass_ypa": 7.525,
+      "completion_pct": 69.9,
+      "rush_ypc": 4.341,
+      "pass_rate": 0.5499,
+      "sacks_made_per_game": 2.727,
+      "sacks_allowed_per_game": 1.182,
+      "turnovers_committed_per_game": 0.364,
+      "turnovers_forced_per_game": 1.727,
+      "redzone_scoring_pct": null,
+      "third_down_conv_pct": 43.14,
+      "stat_ppg": 28.91
+    },
+    "61": {
+      "games_played_stat": 11.0,
+      "games_played_missing": false,
+      "plays_per_game": 61.91,
+      "yards_per_play": 7.308,
+      "pass_ypa": 9.715,
+      "completion_pct": 71.1,
+      "rush_ypc": 5.587,
+      "pass_rate": 0.417,
+      "sacks_made_per_game": 3.0,
+      "sacks_allowed_per_game": 1.091,
+      "turnovers_committed_per_game": 0.364,
+      "turnovers_forced_per_game": 2.0,
+      "redzone_scoring_pct": null,
+      "third_down_conv_pct": 51.24,
+      "stat_ppg": 41.09
+    },
     "62": {
       "games_played_stat": 11.0,
       "games_played_missing": false,
@@ -466,23 +415,6 @@
       "redzone_scoring_pct": null,
       "third_down_conv_pct": 37.43,
       "stat_ppg": 18.55
-    },
-    "9": {
-      "games_played_stat": 11.0,
-      "games_played_missing": false,
-      "plays_per_game": 69.36,
-      "yards_per_play": 5.511,
-      "pass_ypa": 7.235,
-      "completion_pct": 60.4,
-      "rush_ypc": 3.853,
-      "pass_rate": 0.4902,
-      "sacks_made_per_game": 2.364,
-      "sacks_allowed_per_game": 2.636,
-      "turnovers_committed_per_game": 0.545,
-      "turnovers_forced_per_game": 1.182,
-      "redzone_scoring_pct": null,
-      "third_down_conv_pct": 32.08,
-      "stat_ppg": 28.09
     },
     "68": {
       "games_played_stat": 11.0,
@@ -32099,7 +32031,7 @@
       "home_rank": null,
       "home_wins": 3,
       "home_losses": 8,
-      "home_score": 21,
+      "home_score": 28,
       "venue_name": "Canvas Stadium",
       "city": "Fort Collins",
       "state": "CO",
@@ -32127,7 +32059,7 @@
       "away_rank": null,
       "away_wins": 4,
       "away_losses": 7,
-      "away_score": 24,
+      "away_score": 31,
       "home_id": "197",
       "home_abbr": "OKST",
       "home_name": "Oklahoma State Cowboys",
@@ -32188,7 +32120,7 @@
       "week": 13,
       "date_utc": "2026-11-29T00:00Z",
       "short_name": "TENN @ VAN",
-      "status": "STATUS_HALFTIME",
+      "status": "STATUS_IN_PROGRESS",
       "completed": false,
       "neutral_site": false,
       "conference_competition": true,
@@ -32224,7 +32156,7 @@
       "week": 13,
       "date_utc": "2026-11-29T00:00Z",
       "short_name": "PUR @ IU",
-      "status": "STATUS_HALFTIME",
+      "status": "STATUS_IN_PROGRESS",
       "completed": false,
       "neutral_site": false,
       "conference_competition": true,
@@ -32243,7 +32175,7 @@
       "home_rank": 14,
       "home_wins": 9,
       "home_losses": 2,
-      "home_score": 13,
+      "home_score": 20,
       "venue_name": "Memorial Stadium (Bloomington, IN)",
       "city": "Bloomington",
       "state": "IN",
@@ -32271,7 +32203,7 @@
       "away_rank": null,
       "away_wins": 7,
       "away_losses": 4,
-      "away_score": 14,
+      "away_score": 21,
       "home_id": "333",
       "home_abbr": "ALA",
       "home_name": "Alabama Crimson Tide",
@@ -32279,7 +32211,7 @@
       "home_rank": 6,
       "home_wins": 9,
       "home_losses": 2,
-      "home_score": 3,
+      "home_score": 10,
       "venue_name": "Bryant-Denny Stadium",
       "city": "Tuscaloosa",
       "state": "AL",
@@ -32315,7 +32247,7 @@
       "home_rank": null,
       "home_wins": 3,
       "home_losses": 8,
-      "home_score": 6,
+      "home_score": 13,
       "venue_name": "California Memorial Stadium",
       "city": "Berkeley",
       "state": "CA",
@@ -32343,7 +32275,7 @@
       "away_rank": 24,
       "away_wins": 7,
       "away_losses": 4,
-      "away_score": 10,
+      "away_score": 13,
       "home_id": "2483",
       "home_abbr": "ORE",
       "home_name": "Oregon Ducks",
@@ -32351,7 +32283,7 @@
       "home_rank": 12,
       "home_wins": 8,
       "home_losses": 3,
-      "home_score": 3,
+      "home_score": 6,
       "venue_name": "Autzen Stadium",
       "city": "Eugene",
       "state": "OR",
@@ -32397,307 +32329,6 @@
         "spread": -8.5,
         "over_under": 52.5,
         "provider": "DraftKings"
-      },
-      "live_enrichment": {
-        "summary": {
-          "dk_spread_home": -8.5,
-          "dk_total": 52.5,
-          "dk_over_odds": -112.0,
-          "dk_under_odds": -108.0,
-          "dk_home_spread_odds": -112.0,
-          "dk_away_spread_odds": -108.0,
-          "dk_home_ml": -310.0,
-          "dk_away_ml": 250.0,
-          "espn_predictor_home_wp": 0.779,
-          "grass": false,
-          "indoor": null,
-          "injury_news_flags": []
-        },
-        "weather": {
-          "source": "open_meteo_live",
-          "weather_available": true,
-          "lat": 32.22174,
-          "lon": -110.92648,
-          "elevation_ft": 2490.2,
-          "forecast_hour_utc": "2026-11-29T02:00",
-          "temp_f": 60.0,
-          "wind_mph": 4.3,
-          "gust_mph": 8.9,
-          "precip_prob": 0.0,
-          "precip_mm": 0.0
-        },
-        "action_network": {
-          "an_game_id": 290241,
-          "status": "scheduled",
-          "start_time": "2026-11-29T02:00:00.000Z",
-          "away_abbr": "ASU",
-          "home_abbr": "ARI",
-          "away_name": "arizona state sun devils",
-          "home_name": "arizona wildcats",
-          "away_display": "arizona st",
-          "home_display": "arizona",
-          "books_count": 7,
-          "spread_by_book": {
-            "15": {
-              "away": {
-                "line": 9.5,
-                "odds": -109.0,
-                "tickets_pct": 32.0,
-                "money_pct": 37.0
-              },
-              "home": {
-                "line": -9.5,
-                "odds": -109.0,
-                "tickets_pct": 68.0,
-                "money_pct": 67.0
-              }
-            },
-            "30": {
-              "home": {
-                "line": -8.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              },
-              "away": {
-                "line": 8.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              }
-            },
-            "49": {
-              "away": {
-                "line": 9.5,
-                "odds": -113.0,
-                "tickets_pct": 32.0,
-                "money_pct": 33.0
-              },
-              "home": {
-                "line": -9.5,
-                "odds": -108.0,
-                "tickets_pct": 68.0,
-                "money_pct": 67.0
-              }
-            },
-            "69": {
-              "away": {
-                "line": 9.5,
-                "odds": -110.0,
-                "tickets_pct": 32.0,
-                "money_pct": 33.0
-              },
-              "home": {
-                "line": -9.5,
-                "odds": -110.0,
-                "tickets_pct": 68.0,
-                "money_pct": 67.0
-              }
-            },
-            "71": {
-              "away": {
-                "line": 8.5,
-                "odds": -105.0,
-                "tickets_pct": 32.0,
-                "money_pct": 33.0
-              },
-              "home": {
-                "line": -8.5,
-                "odds": -118.0,
-                "tickets_pct": 68.0,
-                "money_pct": 67.0
-              }
-            },
-            "75": {
-              "away": {
-                "line": 9.0,
-                "odds": -110.0,
-                "tickets_pct": 32.0,
-                "money_pct": 33.0
-              },
-              "home": {
-                "line": -9.0,
-                "odds": -110.0,
-                "tickets_pct": 68.0,
-                "money_pct": 67.0
-              }
-            }
-          },
-          "total_by_book": {
-            "15": {
-              "under": {
-                "line": 52.5,
-                "odds": -108.0,
-                "tickets_pct": 27.0,
-                "money_pct": 11.0
-              },
-              "over": {
-                "line": 52.5,
-                "odds": -112.0,
-                "tickets_pct": 73.0,
-                "money_pct": 89.0
-              }
-            },
-            "30": {
-              "under": {
-                "line": 52.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              },
-              "over": {
-                "line": 52.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              }
-            },
-            "49": {
-              "over": {
-                "line": 52.5,
-                "odds": -113.0,
-                "tickets_pct": 73.0,
-                "money_pct": 89.0
-              },
-              "under": {
-                "line": 52.5,
-                "odds": -107.0,
-                "tickets_pct": 27.0,
-                "money_pct": 11.0
-              }
-            },
-            "68": {
-              "under": {
-                "line": 52.5,
-                "odds": -108.0,
-                "tickets_pct": 27.0,
-                "money_pct": 12.0
-              },
-              "over": {
-                "line": 52.5,
-                "odds": -112.0,
-                "tickets_pct": 73.0,
-                "money_pct": 88.0
-              }
-            },
-            "69": {
-              "under": {
-                "line": 52.5,
-                "odds": -112.0,
-                "tickets_pct": 27.0,
-                "money_pct": 11.0
-              },
-              "over": {
-                "line": 52.5,
-                "odds": -108.0,
-                "tickets_pct": 73.0,
-                "money_pct": 89.0
-              }
-            },
-            "71": {
-              "under": {
-                "line": 53.5,
-                "odds": -120.0,
-                "tickets_pct": 27.0,
-                "money_pct": 11.0
-              },
-              "over": {
-                "line": 53.5,
-                "odds": -104.0,
-                "tickets_pct": 73.0,
-                "money_pct": 89.0
-              }
-            },
-            "75": {
-              "under": {
-                "line": 52.5,
-                "odds": -108.0,
-                "tickets_pct": 27.0,
-                "money_pct": 11.0
-              },
-              "over": {
-                "line": 52.5,
-                "odds": -110.0,
-                "tickets_pct": 73.0,
-                "money_pct": 89.0
-              }
-            }
-          },
-          "ml_by_book": {
-            "15": {
-              "away": {
-                "odds": 262.0,
-                "tickets_pct": 3.0,
-                "money_pct": 9.0
-              },
-              "home": {
-                "odds": -340.0,
-                "tickets_pct": 96.0,
-                "money_pct": 91.0
-              }
-            },
-            "30": {
-              "home": {
-                "odds": -310.0,
-                "tickets_pct": null,
-                "money_pct": null
-              },
-              "away": {
-                "odds": 250.0,
-                "tickets_pct": null,
-                "money_pct": null
-              }
-            },
-            "49": {
-              "away": {
-                "odds": 255.0,
-                "tickets_pct": 4.0,
-                "money_pct": 9.0
-              },
-              "home": {
-                "odds": -320.0,
-                "tickets_pct": 96.0,
-                "money_pct": 91.0
-              }
-            },
-            "69": {
-              "home": {
-                "odds": -350.0,
-                "tickets_pct": 96.0,
-                "money_pct": 91.0
-              },
-              "away": {
-                "odds": 280.0,
-                "tickets_pct": 4.0,
-                "money_pct": 9.0
-              }
-            },
-            "71": {
-              "home": {
-                "odds": -360.0,
-                "tickets_pct": 96.0,
-                "money_pct": 91.0
-              },
-              "away": {
-                "odds": 265.0,
-                "tickets_pct": 4.0,
-                "money_pct": 9.0
-              }
-            },
-            "75": {
-              "home": {
-                "odds": -325.0,
-                "tickets_pct": 96.0,
-                "money_pct": 91.0
-              },
-              "away": {
-                "odds": 260.0,
-                "tickets_pct": 4.0,
-                "money_pct": 9.0
-              }
-            }
-          }
-        }
       }
     },
     {
@@ -32705,7 +32336,7 @@
       "week": 13,
       "date_utc": "2026-11-29T02:00Z",
       "short_name": "NEV @ UNLV",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "completed": false,
       "neutral_site": false,
       "conference_competition": true,
@@ -32730,333 +32361,10 @@
       "state": "NV",
       "indoor": true,
       "espn_odds": {
-        "details": "UNLV -4",
-        "spread": -4.0,
-        "over_under": 44.5,
-        "provider": "DraftKings"
-      },
-      "live_enrichment": {
-        "summary": {
-          "dk_spread_home": -4.0,
-          "dk_total": 44.5,
-          "dk_over_odds": -110.0,
-          "dk_under_odds": -110.0,
-          "dk_home_spread_odds": -108.0,
-          "dk_away_spread_odds": -112.0,
-          "dk_home_ml": -180.0,
-          "dk_away_ml": 150.0,
-          "espn_predictor_home_wp": 0.678,
-          "grass": true,
-          "indoor": null,
-          "injury_news_flags": []
-        },
-        "weather": {
-          "source": "indoor_dome",
-          "elevation_ft": 600.0,
-          "temp_f": 72.0,
-          "wind_mph": 0.0,
-          "gust_mph": 0.0,
-          "precip_prob": 0.0,
-          "precip_mm": 0.0
-        },
-        "action_network": {
-          "an_game_id": 290236,
-          "status": "scheduled",
-          "start_time": "2026-11-29T02:00:00.000Z",
-          "away_abbr": "NEV",
-          "home_abbr": "UNLV",
-          "away_name": "nevada wolf pack",
-          "home_name": "unlv rebels",
-          "away_display": "nevada",
-          "home_display": "unlv",
-          "books_count": 7,
-          "spread_by_book": {
-            "15": {
-              "away": {
-                "line": 3.5,
-                "odds": -110.0,
-                "tickets_pct": 25.0,
-                "money_pct": 40.0
-              },
-              "home": {
-                "line": -3.5,
-                "odds": -108.0,
-                "tickets_pct": 75.0,
-                "money_pct": 60.0
-              }
-            },
-            "30": {
-              "away": {
-                "line": 4.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              },
-              "home": {
-                "line": -4.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              }
-            },
-            "49": {
-              "away": {
-                "line": 4.0,
-                "odds": -113.0,
-                "tickets_pct": 25.0,
-                "money_pct": 40.0
-              },
-              "home": {
-                "line": -4.0,
-                "odds": -107.0,
-                "tickets_pct": 75.0,
-                "money_pct": 60.0
-              }
-            },
-            "68": {
-              "home": {
-                "line": -3.5,
-                "odds": -105.0,
-                "tickets_pct": 75.0,
-                "money_pct": 60.0
-              },
-              "away": {
-                "line": 3.5,
-                "odds": -115.0,
-                "tickets_pct": 25.0,
-                "money_pct": 40.0
-              }
-            },
-            "69": {
-              "home": {
-                "line": -3.5,
-                "odds": -116.0,
-                "tickets_pct": 75.0,
-                "money_pct": 60.0
-              },
-              "away": {
-                "line": 3.5,
-                "odds": -104.0,
-                "tickets_pct": 25.0,
-                "money_pct": 40.0
-              }
-            },
-            "71": {
-              "home": {
-                "line": -4.0,
-                "odds": -109.0,
-                "tickets_pct": 75.0,
-                "money_pct": 60.0
-              },
-              "away": {
-                "line": 4.0,
-                "odds": -115.0,
-                "tickets_pct": 25.0,
-                "money_pct": 40.0
-              }
-            },
-            "75": {
-              "home": {
-                "line": -3.5,
-                "odds": -108.0,
-                "tickets_pct": 75.0,
-                "money_pct": 60.0
-              },
-              "away": {
-                "line": 3.5,
-                "odds": -110.0,
-                "tickets_pct": 25.0,
-                "money_pct": 40.0
-              }
-            }
-          },
-          "total_by_book": {
-            "15": {
-              "over": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 80.0,
-                "money_pct": 70.0
-              },
-              "under": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 20.0,
-                "money_pct": 30.0
-              }
-            },
-            "30": {
-              "under": {
-                "line": 45.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              },
-              "over": {
-                "line": 45.5,
-                "odds": -110.0,
-                "tickets_pct": null,
-                "money_pct": null
-              }
-            },
-            "49": {
-              "under": {
-                "line": 44.5,
-                "odds": -115.0,
-                "tickets_pct": 20.0,
-                "money_pct": 28.0
-              },
-              "over": {
-                "line": 44.5,
-                "odds": -105.0,
-                "tickets_pct": 80.0,
-                "money_pct": 72.0
-              }
-            },
-            "68": {
-              "under": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 20.0,
-                "money_pct": 30.0
-              },
-              "over": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 80.0,
-                "money_pct": 70.0
-              }
-            },
-            "69": {
-              "over": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 80.0,
-                "money_pct": 72.0
-              },
-              "under": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 20.0,
-                "money_pct": 28.0
-              }
-            },
-            "71": {
-              "over": {
-                "line": 44.5,
-                "odds": -112.0,
-                "tickets_pct": 80.0,
-                "money_pct": 72.0
-              },
-              "under": {
-                "line": 44.5,
-                "odds": -112.0,
-                "tickets_pct": 20.0,
-                "money_pct": 28.0
-              }
-            },
-            "75": {
-              "under": {
-                "line": 44.5,
-                "odds": -108.0,
-                "tickets_pct": 20.0,
-                "money_pct": 28.0
-              },
-              "over": {
-                "line": 44.5,
-                "odds": -110.0,
-                "tickets_pct": 80.0,
-                "money_pct": 72.0
-              }
-            }
-          },
-          "ml_by_book": {
-            "15": {
-              "away": {
-                "odds": 149.0,
-                "tickets_pct": 8.0,
-                "money_pct": 61.0
-              },
-              "home": {
-                "odds": -180.0,
-                "tickets_pct": 92.0,
-                "money_pct": 39.0
-              }
-            },
-            "30": {
-              "away": {
-                "odds": 154.0,
-                "tickets_pct": null,
-                "money_pct": null
-              },
-              "home": {
-                "odds": -185.0,
-                "tickets_pct": null,
-                "money_pct": null
-              }
-            },
-            "49": {
-              "home": {
-                "odds": -182.0,
-                "tickets_pct": 92.0,
-                "money_pct": 39.0
-              },
-              "away": {
-                "odds": 152.0,
-                "tickets_pct": 8.0,
-                "money_pct": 61.0
-              }
-            },
-            "68": {
-              "away": {
-                "odds": 150.0,
-                "tickets_pct": 7.0,
-                "money_pct": 62.0
-              },
-              "home": {
-                "odds": -180.0,
-                "tickets_pct": 93.0,
-                "money_pct": 38.0
-              }
-            },
-            "69": {
-              "away": {
-                "odds": 150.0,
-                "tickets_pct": 8.0,
-                "money_pct": 61.0
-              },
-              "home": {
-                "odds": -178.0,
-                "tickets_pct": 92.0,
-                "money_pct": 39.0
-              }
-            },
-            "71": {
-              "home": {
-                "odds": -186.0,
-                "tickets_pct": 92.0,
-                "money_pct": 39.0
-              },
-              "away": {
-                "odds": 148.0,
-                "tickets_pct": 8.0,
-                "money_pct": 61.0
-              }
-            },
-            "75": {
-              "home": {
-                "odds": -175.0,
-                "tickets_pct": 92.0,
-                "money_pct": 39.0
-              },
-              "away": {
-                "odds": 145.0,
-                "tickets_pct": 8.0,
-                "money_pct": 61.0
-              }
-            }
-          }
-        }
+        "details": "",
+        "spread": null,
+        "over_under": null,
+        "provider": ""
       }
     },
     {
@@ -33110,16 +32418,16 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 29.76328,
           "lon": -95.36327,
           "elevation_ft": 39.4,
-          "forecast_hour_utc": "2026-11-29T02:00",
-          "temp_f": 66.2,
-          "wind_mph": 8.3,
-          "gust_mph": 19.9,
-          "precip_prob": 1.0,
+          "forecast_hour_utc": "2026-11-29T02:00:00+00:00",
+          "temp_f": 67.0,
+          "wind_mph": 10.0,
+          "gust_mph": 10.0,
+          "precip_prob": 0.0,
           "precip_mm": 0.0
         },
         "action_network": {
@@ -33138,14 +32446,14 @@
               "home": {
                 "line": -3.5,
                 "odds": -105.0,
-                "tickets_pct": 74.0,
-                "money_pct": 69.0
+                "tickets_pct": 73.0,
+                "money_pct": 64.0
               },
               "away": {
                 "line": 3.5,
                 "odds": -115.0,
-                "tickets_pct": 26.0,
-                "money_pct": 31.0
+                "tickets_pct": 27.0,
+                "money_pct": 36.0
               }
             },
             "30": {
@@ -33180,14 +32488,14 @@
               "home": {
                 "line": -3.5,
                 "odds": -105.0,
-                "tickets_pct": 74.0,
-                "money_pct": 69.0
+                "tickets_pct": 73.0,
+                "money_pct": 64.0
               },
               "away": {
                 "line": 3.5,
                 "odds": -115.0,
-                "tickets_pct": 26.0,
-                "money_pct": 31.0
+                "tickets_pct": 27.0,
+                "money_pct": 36.0
               }
             },
             "69": {
@@ -33221,13 +32529,13 @@
             "75": {
               "home": {
                 "line": -3.5,
-                "odds": -105.0,
+                "odds": -102.0,
                 "tickets_pct": 73.0,
                 "money_pct": 64.0
               },
               "away": {
                 "line": 3.5,
-                "odds": -115.0,
+                "odds": -118.0,
                 "tickets_pct": 27.0,
                 "money_pct": 36.0
               }
@@ -33238,13 +32546,13 @@
               "under": {
                 "line": 56.5,
                 "odds": -108.0,
-                "tickets_pct": 72.0,
+                "tickets_pct": 70.0,
                 "money_pct": 67.0
               },
               "over": {
                 "line": 56.5,
                 "odds": -112.0,
-                "tickets_pct": 28.0,
+                "tickets_pct": 30.0,
                 "money_pct": 33.0
               }
             },
@@ -33265,13 +32573,13 @@
             "49": {
               "under": {
                 "line": 56.5,
-                "odds": -114.0,
+                "odds": -108.0,
                 "tickets_pct": 70.0,
                 "money_pct": 67.0
               },
               "over": {
                 "line": 56.5,
-                "odds": -106.0,
+                "odds": -112.0,
                 "tickets_pct": 30.0,
                 "money_pct": 33.0
               }
@@ -33280,13 +32588,13 @@
               "under": {
                 "line": 56.5,
                 "odds": -108.0,
-                "tickets_pct": 72.0,
+                "tickets_pct": 70.0,
                 "money_pct": 67.0
               },
               "over": {
                 "line": 56.5,
                 "odds": -112.0,
-                "tickets_pct": 28.0,
+                "tickets_pct": 30.0,
                 "money_pct": 33.0
               }
             },
@@ -33321,13 +32629,13 @@
             "75": {
               "over": {
                 "line": 56.5,
-                "odds": -110.0,
+                "odds": -112.0,
                 "tickets_pct": 30.0,
                 "money_pct": 33.0
               },
               "under": {
                 "line": 56.5,
-                "odds": -108.0,
+                "odds": -105.0,
                 "tickets_pct": 70.0,
                 "money_pct": 67.0
               }
@@ -33336,12 +32644,12 @@
           "ml_by_book": {
             "15": {
               "home": {
-                "odds": -162.0,
+                "odds": -166.0,
                 "tickets_pct": 95.0,
                 "money_pct": 96.0
               },
               "away": {
-                "odds": 135.0,
+                "odds": 138.0,
                 "tickets_pct": 5.0,
                 "money_pct": 4.0
               }
@@ -33372,12 +32680,12 @@
             },
             "68": {
               "home": {
-                "odds": -162.0,
+                "odds": -166.0,
                 "tickets_pct": 95.0,
                 "money_pct": 96.0
               },
               "away": {
-                "odds": 136.0,
+                "odds": 140.0,
                 "tickets_pct": 5.0,
                 "money_pct": 4.0
               }
@@ -33463,8 +32771,8 @@
           "dk_total": 53.5,
           "dk_over_odds": -110.0,
           "dk_under_odds": -110.0,
-          "dk_home_spread_odds": -118.0,
-          "dk_away_spread_odds": -102.0,
+          "dk_home_spread_odds": -110.0,
+          "dk_away_spread_odds": -110.0,
           "dk_home_ml": 225.0,
           "dk_away_ml": -278.0,
           "espn_predictor_home_wp": 0.293,
@@ -33473,15 +32781,15 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 41.73549,
           "lon": -111.83439,
           "elevation_ft": 4775.0,
-          "forecast_hour_utc": "2026-11-29T02:00",
-          "temp_f": 35.7,
-          "wind_mph": 3.2,
-          "gust_mph": 3.1,
+          "forecast_hour_utc": "2026-11-29T02:00:00+00:00",
+          "temp_f": 33.0,
+          "wind_mph": 3.0,
+          "gust_mph": 3.0,
           "precip_prob": 0.0,
           "precip_mm": 0.0
         },
@@ -33501,14 +32809,14 @@
               "home": {
                 "line": 7.0,
                 "odds": -118.0,
-                "tickets_pct": 36.0,
-                "money_pct": 64.0
+                "tickets_pct": 35.0,
+                "money_pct": 63.0
               },
               "away": {
                 "line": -7.0,
                 "odds": -105.0,
-                "tickets_pct": 64.0,
-                "money_pct": 36.0
+                "tickets_pct": 65.0,
+                "money_pct": 37.0
               }
             },
             "30": {
@@ -33542,15 +32850,15 @@
             "68": {
               "away": {
                 "line": -7.0,
-                "odds": -102.0,
-                "tickets_pct": 64.0,
-                "money_pct": 36.0
+                "odds": -108.0,
+                "tickets_pct": 65.0,
+                "money_pct": 37.0
               },
               "home": {
                 "line": 7.0,
-                "odds": -118.0,
-                "tickets_pct": 36.0,
-                "money_pct": 64.0
+                "odds": -112.0,
+                "tickets_pct": 35.0,
+                "money_pct": 63.0
               }
             },
             "69": {
@@ -33601,14 +32909,14 @@
               "over": {
                 "line": 53.5,
                 "odds": -110.0,
-                "tickets_pct": 54.0,
-                "money_pct": 52.0
+                "tickets_pct": 55.0,
+                "money_pct": 56.0
               },
               "under": {
                 "line": 53.5,
                 "odds": -110.0,
-                "tickets_pct": 46.0,
-                "money_pct": 48.0
+                "tickets_pct": 45.0,
+                "money_pct": 44.0
               }
             },
             "30": {
@@ -33643,14 +32951,14 @@
               "under": {
                 "line": 53.5,
                 "odds": -110.0,
-                "tickets_pct": 46.0,
-                "money_pct": 48.0
+                "tickets_pct": 45.0,
+                "money_pct": 44.0
               },
               "over": {
                 "line": 53.5,
                 "odds": -110.0,
-                "tickets_pct": 54.0,
-                "money_pct": 52.0
+                "tickets_pct": 55.0,
+                "money_pct": 56.0
               }
             },
             "69": {
@@ -33701,12 +33009,12 @@
               "away": {
                 "odds": -275.0,
                 "tickets_pct": 97.0,
-                "money_pct": 95.0
+                "money_pct": 94.0
               },
               "home": {
                 "odds": 220.0,
                 "tickets_pct": 3.0,
-                "money_pct": 5.0
+                "money_pct": 6.0
               }
             },
             "30": {
@@ -33737,12 +33045,12 @@
               "away": {
                 "odds": -278.0,
                 "tickets_pct": 97.0,
-                "money_pct": 95.0
+                "money_pct": 94.0
               },
               "home": {
                 "odds": 225.0,
                 "tickets_pct": 3.0,
-                "money_pct": 5.0
+                "money_pct": 6.0
               }
             },
             "69": {
@@ -33836,15 +33144,15 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 36.74773,
           "lon": -119.77237,
           "elevation_ft": 308.4,
-          "forecast_hour_utc": "2026-11-29T03:00",
-          "temp_f": 50.5,
-          "wind_mph": 4.1,
-          "gust_mph": 9.6,
+          "forecast_hour_utc": "2026-11-29T03:00:00+00:00",
+          "temp_f": 48.0,
+          "wind_mph": 0.0,
+          "gust_mph": 0.0,
           "precip_prob": 0.0,
           "precip_mm": 0.0
         },
@@ -33864,14 +33172,14 @@
               "home": {
                 "line": -1.5,
                 "odds": -109.0,
-                "tickets_pct": 40.0,
-                "money_pct": 33.0
+                "tickets_pct": 41.0,
+                "money_pct": 38.0
               },
               "away": {
                 "line": 1.5,
                 "odds": -111.0,
-                "tickets_pct": 60.0,
-                "money_pct": 67.0
+                "tickets_pct": 59.0,
+                "money_pct": 62.0
               }
             },
             "30": {
@@ -33906,14 +33214,14 @@
               "home": {
                 "line": -1.5,
                 "odds": -102.0,
-                "tickets_pct": 40.0,
-                "money_pct": 33.0
+                "tickets_pct": 41.0,
+                "money_pct": 38.0
               },
               "away": {
                 "line": 1.5,
                 "odds": -118.0,
-                "tickets_pct": 60.0,
-                "money_pct": 67.0
+                "tickets_pct": 59.0,
+                "money_pct": 62.0
               }
             },
             "69": {
@@ -33964,14 +33272,14 @@
               "under": {
                 "line": 59.5,
                 "odds": -115.0,
-                "tickets_pct": 48.0,
-                "money_pct": 19.0
+                "tickets_pct": 47.0,
+                "money_pct": 15.0
               },
               "over": {
                 "line": 56.5,
                 "odds": -110.0,
-                "tickets_pct": 52.0,
-                "money_pct": 81.0
+                "tickets_pct": 53.0,
+                "money_pct": 85.0
               }
             },
             "30": {
@@ -34006,14 +33314,14 @@
               "under": {
                 "line": 59.5,
                 "odds": -115.0,
-                "tickets_pct": 48.0,
-                "money_pct": 19.0
+                "tickets_pct": 47.0,
+                "money_pct": 15.0
               },
               "over": {
                 "line": 59.5,
                 "odds": -105.0,
-                "tickets_pct": 52.0,
-                "money_pct": 81.0
+                "tickets_pct": 53.0,
+                "money_pct": 85.0
               }
             },
             "69": {
@@ -34063,13 +33371,13 @@
             "15": {
               "away": {
                 "odds": -102.0,
-                "tickets_pct": 49.0,
-                "money_pct": 51.0
+                "tickets_pct": 50.0,
+                "money_pct": 58.0
               },
               "home": {
                 "odds": -119.0,
-                "tickets_pct": 51.0,
-                "money_pct": 49.0
+                "tickets_pct": 50.0,
+                "money_pct": 42.0
               }
             },
             "30": {
@@ -34099,13 +33407,13 @@
             "68": {
               "home": {
                 "odds": -120.0,
-                "tickets_pct": 51.0,
-                "money_pct": 49.0
+                "tickets_pct": 50.0,
+                "money_pct": 42.0
               },
               "away": {
                 "odds": 100.0,
-                "tickets_pct": 49.0,
-                "money_pct": 51.0
+                "tickets_pct": 50.0,
+                "money_pct": 58.0
               }
             },
             "69": {
@@ -34199,16 +33507,16 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 21.30694,
           "lon": -157.85834,
           "elevation_ft": 16.4,
-          "forecast_hour_utc": "2026-11-29T04:00",
-          "temp_f": 71.3,
-          "wind_mph": 7.1,
-          "gust_mph": 20.6,
-          "precip_prob": 0.0,
+          "forecast_hour_utc": "2026-11-29T04:00:00+00:00",
+          "temp_f": 75.0,
+          "wind_mph": 13.0,
+          "gust_mph": 13.0,
+          "precip_prob": 21.0,
           "precip_mm": 0.0
         },
         "action_network": {
@@ -34227,14 +33535,14 @@
               "home": {
                 "line": -13.5,
                 "odds": -108.0,
-                "tickets_pct": 63.0,
-                "money_pct": 75.0
+                "tickets_pct": 64.0,
+                "money_pct": 70.0
               },
               "away": {
                 "line": 13.5,
                 "odds": -112.0,
-                "tickets_pct": 37.0,
-                "money_pct": 25.0
+                "tickets_pct": 36.0,
+                "money_pct": 30.0
               }
             },
             "30": {
@@ -34269,14 +33577,14 @@
               "away": {
                 "line": 13.5,
                 "odds": -112.0,
-                "tickets_pct": 37.0,
-                "money_pct": 25.0
+                "tickets_pct": 36.0,
+                "money_pct": 30.0
               },
               "home": {
                 "line": -13.5,
                 "odds": -108.0,
-                "tickets_pct": 63.0,
-                "money_pct": 75.0
+                "tickets_pct": 64.0,
+                "money_pct": 70.0
               }
             },
             "69": {
@@ -34327,13 +33635,13 @@
               "over": {
                 "line": 39.5,
                 "odds": -111.0,
-                "tickets_pct": 79.0,
+                "tickets_pct": 78.0,
                 "money_pct": 77.0
               },
               "under": {
                 "line": 39.5,
                 "odds": -109.0,
-                "tickets_pct": 21.0,
+                "tickets_pct": 22.0,
                 "money_pct": 23.0
               }
             },
@@ -34369,13 +33677,13 @@
               "under": {
                 "line": 39.5,
                 "odds": -108.0,
-                "tickets_pct": 21.0,
+                "tickets_pct": 22.0,
                 "money_pct": 23.0
               },
               "over": {
                 "line": 39.5,
                 "odds": -112.0,
-                "tickets_pct": 79.0,
+                "tickets_pct": 78.0,
                 "money_pct": 77.0
               }
             },
@@ -34427,12 +33735,12 @@
               "away": {
                 "odds": 425.0,
                 "tickets_pct": 7.0,
-                "money_pct": 76.0
+                "money_pct": 72.0
               },
               "home": {
-                "odds": -580.0,
+                "odds": -575.0,
                 "tickets_pct": 93.0,
-                "money_pct": 24.0
+                "money_pct": 28.0
               }
             },
             "30": {
@@ -34463,12 +33771,12 @@
               "away": {
                 "odds": 410.0,
                 "tickets_pct": 7.0,
-                "money_pct": 76.0
+                "money_pct": 72.0
               },
               "home": {
                 "odds": -550.0,
                 "tickets_pct": 93.0,
-                "money_pct": 24.0
+                "money_pct": 28.0
               }
             },
             "69": {
@@ -34562,17 +33870,17 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 37.41375,
           "lon": -79.14225,
           "elevation_ft": 629.9,
-          "forecast_hour_utc": "2026-12-05T00:00",
-          "temp_f": 58.5,
-          "wind_mph": 6.0,
-          "gust_mph": 32.4,
-          "precip_prob": 56.0,
-          "precip_mm": 0.0
+          "forecast_hour_utc": "2026-12-05T00:00:00+00:00",
+          "temp_f": 58.0,
+          "wind_mph": 3.0,
+          "gust_mph": 3.0,
+          "precip_prob": 64.0,
+          "precip_mm": 0.4
         },
         "action_network": null
       }
@@ -34628,17 +33936,17 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 32.44879,
           "lon": -81.78317,
           "elevation_ft": 252.6,
-          "forecast_hour_utc": "2026-12-05T00:00",
-          "temp_f": 70.5,
-          "wind_mph": 8.2,
-          "gust_mph": 22.6,
-          "precip_prob": 32.0,
-          "precip_mm": 0.6
+          "forecast_hour_utc": "2026-12-05T00:00:00+00:00",
+          "temp_f": 71.0,
+          "wind_mph": 6.0,
+          "gust_mph": 6.0,
+          "precip_prob": 43.0,
+          "precip_mm": 0.0
         },
         "action_network": null
       }
@@ -34756,16 +34064,16 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 43.6135,
           "lon": -116.20345,
           "elevation_ft": 2700.1,
-          "forecast_hour_utc": "2026-12-05T01:00",
-          "temp_f": 42.0,
-          "wind_mph": 0.2,
-          "gust_mph": 2.7,
-          "precip_prob": 6.0,
+          "forecast_hour_utc": "2026-12-05T01:00:00+00:00",
+          "temp_f": 44.0,
+          "wind_mph": 2.0,
+          "gust_mph": 2.0,
+          "precip_prob": 12.0,
           "precip_mm": 0.0
         },
         "action_network": null
@@ -34822,16 +34130,16 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
+          "source": "nws_live",
           "weather_available": true,
           "lat": 35.08449,
           "lon": -106.65114,
           "elevation_ft": 5100.0,
-          "forecast_hour_utc": "2026-12-05T02:00",
-          "temp_f": 49.5,
-          "wind_mph": 17.3,
-          "gust_mph": 23.9,
-          "precip_prob": 7.0,
+          "forecast_hour_utc": "2026-12-05T02:00:00+00:00",
+          "temp_f": 45.0,
+          "wind_mph": 0.0,
+          "gust_mph": 0.0,
+          "precip_prob": 11.0,
           "precip_mm": 0.0
         },
         "action_network": null
@@ -34888,17 +34196,16 @@
           "injury_news_flags": []
         },
         "weather": {
-          "source": "open_meteo_live",
-          "weather_available": true,
-          "lat": 35.22709,
-          "lon": -80.84313,
+          "source": "weather_unavailable_fail_closed",
+          "weather_available": false,
           "elevation_ft": 751.3,
-          "forecast_hour_utc": "2026-12-05T17:00",
-          "temp_f": 67.2,
-          "wind_mph": 6.6,
-          "gust_mph": 12.1,
-          "precip_prob": 14.0,
-          "precip_mm": 0.0
+          "wind_mph": 0.0,
+          "gust_mph": 0.0,
+          "temp_f": 55.0,
+          "precip_prob": 0.0,
+          "precip_mm": 0.0,
+          "lat": 35.22709,
+          "lon": -80.84313
         },
         "action_network": null
       }

@@ -154,3 +154,25 @@ def test_quarantine_gate_blocks_negative_ev_and_missing_eligibility() -> None:
     assert cls_one["status"] == "INSUFFICIENT_CLUSTERS"
     assert cls_one["statistically_better_brier"] is False
 
+    # Round-3 P1/P2 regressions: NaN/Inf in readiness gate MUST fail closed; non-numeric/out-of-range ticket inputs return PASS_*
+    nan_gate = evaluate_sport_market_readiness(
+        "NCAAF",
+        "GAME_LINE",
+        {"n_oos": 500, "walkforward_brier": float("nan"), "market_baseline_brier": 0.23, "walkforward_accuracy": float("nan"), "strictly_causal": True, "eligible_for_play": True},
+        {"spine_healthy": True, "spine_age_hours": 0.5, "starter_or_lineup_confirmed": True},
+    )
+    assert nan_gate["publish_official_picks_allowed"] is False
+
+    bad_str = evaluate_extra_sport_candidate_ticket(
+        {"sport": "NCAAF", "selection": "X", "market": "SPREAD", "over_odds": "abc", "under_odds": -110, "market_fair_prob": 0.50, "calibrated_prob": 0.58},
+        tier_a_gate,
+    )
+    assert bad_str["publishAllowed"] is False and bad_str["decision"] == "PASS_INVALID_NUMERIC_INPUTS"
+
+    bad_prob = evaluate_extra_sport_candidate_ticket(
+        {"sport": "NCAAF", "selection": "X", "market": "SPREAD", "over_odds": -110, "under_odds": -110, "market_fair_prob": 0.50, "calibrated_prob": 1.05},
+        tier_a_gate,
+    )
+    assert bad_prob["publishAllowed"] is False and bad_prob["decision"] == "PASS_INVALID_PROBABILITY_RANGE"
+
+

@@ -98,7 +98,10 @@ def _parse_dt(iso_str: str) -> Optional[datetime]:
     if not iso_str:
         return None
     try:
-        return datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+        dt = datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
     except Exception:
         return None
 
@@ -657,6 +660,9 @@ def evaluate_ncaaf_slate(
 
     cal_params = (walkforward_cal or {}).get("market_splits_calibrator") or {}
     temp_t = float(max(0.75, min(1.15, float(cal_params.get("temperature") or 0.92))))
+    raw_cw = cal_params.get("causal_model_logit_weight")
+    internal_w = float(max(0.05, min(0.28, float(raw_cw) if raw_cw is not None else 0.12)))
+    market_w = round(1.0 - internal_w, 4)
 
     # Pre-kickoff enforcement: strictly STATUS_SCHEDULED and valid commence time in the future (fail closed on bad timestamps)
     upcoming: List[Dict[str, Any]] = []
@@ -738,7 +744,7 @@ def evaluate_ncaaf_slate(
             p_hm_internal = min(0.95, max(0.05, 0.55 * dist_kn["p_home_cover"] + 0.45 * p_hm_sim_raw))
             p_hm_mkt_fair, p_aw_mkt_fair, sp_hold = _devig_two_way(mkt["pin_home_spread_odds"], mkt["pin_away_spread_odds"])
             sp_gap_logit = float(np.clip((mkt["sp_money_gap_home"] / 100.0) * 0.12, -0.10, 0.10))
-            p_hm_final = min(0.95, max(0.05, _sigmoid(0.72 * _logit(p_hm_mkt_fair) + 0.28 * temp_t * _logit(p_hm_internal) + 0.22 * ortho_logit_nudge + sp_gap_logit)))
+            p_hm_final = min(0.95, max(0.05, _sigmoid(market_w * _logit(p_hm_mkt_fair) + internal_w * temp_t * _logit(p_hm_internal) + 0.22 * ortho_logit_nudge + sp_gap_logit)))
 
             for side, sel, p_raw_side, p_fair_side, am_odds, opp_am_odds, book_nm in (
                 ("HOME", f"{g['home_abbr']} {home_sp:+g}", p_hm_final, p_hm_mkt_fair, mkt["home_spread_odds"], mkt["pin_away_spread_odds"], mkt["home_spread_book"]),
@@ -767,7 +773,7 @@ def evaluate_ncaaf_slate(
             p_ov_internal = min(0.95, max(0.05, 0.55 * dist_kn["p_over"] + 0.45 * p_ov_sim_raw))
             p_ov_mkt_fair, p_un_mkt_fair, tot_hold = _devig_two_way(mkt["pin_over_odds"], mkt["pin_under_odds"])
             tot_gap_logit = float(np.clip((mkt["tot_money_gap_over"] / 100.0) * 0.12, -0.10, 0.10))
-            p_ov_final = min(0.95, max(0.05, _sigmoid(0.72 * _logit(p_ov_mkt_fair) + 0.28 * temp_t * _logit(p_ov_internal) + 0.18 * ortho_logit_nudge + tot_gap_logit)))
+            p_ov_final = min(0.95, max(0.05, _sigmoid(market_w * _logit(p_ov_mkt_fair) + internal_w * temp_t * _logit(p_ov_internal) + 0.18 * ortho_logit_nudge + tot_gap_logit)))
 
             for side, sel, p_raw_side, p_fair_side, am_odds, opp_am_odds, book_nm in (
                 ("OVER", f"Over {tot_line:g}", p_ov_final, p_ov_mkt_fair, mkt["over_odds"], mkt["pin_under_odds"], mkt["over_book"]),
@@ -934,12 +940,15 @@ def evaluate_ncaaf_slate(
     per_game_counts: Dict[str, int] = {}
     for qp in qualified_plays:
         gid_q = str(qp["game_id"])
-        if per_game_counts.get(gid_q, 0) >= max_per_game:
-            continue
-        capped_qualified.append(qp)
-        per_game_counts[gid_q] = per_game_counts.get(gid_q, 0) + 1
-        if len(capped_qualified) >= max_per_slate:
-            break
+        if len(capped_qualified) < max_per_slate and per_game_counts.get(gid_q, 0) < max_per_game:
+            capped_qualified.append(qp)
+            per_game_counts[gid_q] = per_game_counts.get(gid_q, 0) + 1
+        else:
+            qp["publishAllowed"] = False
+            qp["kelly_fraction"] = 0.0
+            qp["decision"] = "PASS_SLATE_CAP_EXCEEDED"
+            qp["vetoes"] = sorted(set(list(qp.get("vetoes") or []) + ["NCAAF_SLATE_OR_GAME_CAP_EXCEEDED"]))
+            passed_plays.append(qp)
     qualified_plays = capped_qualified
     paper_candidates.sort(key=lambda r: (-r["edge_vs_fair"], -r["ev_per_unit"]))
     card_payload = {

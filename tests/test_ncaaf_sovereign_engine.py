@@ -289,10 +289,18 @@ def test_weather_nws_timezone_wind_range_zero_temp_and_fail_closed(monkeypatch) 
 def test_geocoding_exact_state_prevents_in_illinois_collision(monkeypatch) -> None:
     def _fake_geo(url: str, timeout: int = 8):
         if "geocoding-api.open-meteo.com" in url:
+            if "Bloomington" in url:
+                return {
+                    "results": [
+                        {"country_code": "US", "admin1": "Illinois", "latitude": 40.484, "longitude": -88.993, "elevation": 243},
+                        {"country_code": "US", "admin1": "Indiana", "latitude": 39.165, "longitude": -86.526, "elevation": 235},
+                    ]
+                }
+            # Simulate Open-Meteo returning only Athens GR + Athens GA when caller asked for ("Athens", "OH")
             return {
                 "results": [
-                    {"country_code": "US", "admin1": "Illinois", "latitude": 40.484, "longitude": -88.993, "elevation": 243},
-                    {"country_code": "US", "admin1": "Indiana", "latitude": 39.165, "longitude": -86.526, "elevation": 235},
+                    {"country_code": "GR", "admin1": "Attica", "latitude": 37.98, "longitude": 23.72, "elevation": 70},
+                    {"country_code": "US", "admin1": "Georgia", "latitude": 33.96, "longitude": -83.37, "elevation": 200},
                 ]
             }
         return {"hourly": {"time": ["2026-11-28T17:00"], "temperature_2m": [34.0], "wind_speed_10m": [8.0], "wind_gusts_10m": [12.0], "precipitation_probability": [10.0], "precipitation": [0.0]}}
@@ -302,6 +310,11 @@ def test_geocoding_exact_state_prevents_in_illinois_collision(monkeypatch) -> No
     assert wx["source"] == "open_meteo_live"
     assert abs(wx["lat"] - 39.165) < 1e-3
     assert abs(wx["lon"] - (-86.526)) < 1e-3
+
+    # Athens, OH MUST resolve via Ohio fallback (39.329, -82.101), NEVER Athens, GA (33.96, -83.37)!
+    wx_oh = _fetch_city_weather("Athens", "OH", "2026-11-28T17:00:00Z")
+    assert abs(wx_oh["lat"] - 39.329) < 1e-3
+    assert abs(wx_oh["lon"] - (-82.101)) < 1e-3
 
 
 def test_ncaaf_dossier_strict_7bit_ascii() -> None:

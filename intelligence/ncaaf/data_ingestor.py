@@ -425,8 +425,8 @@ def _parse_action_network_games(an_json: Optional[Dict[str, Any]]) -> List[Dict[
 
 _DISCRIMINATING_SCHOOL_WORDS = {
     "state", "tech", "northern", "southern", "eastern", "western", "central",
-    "a", "m", "atlantic", "international", "oh", "monroe", "north", "south",
-    "east", "west", "coastal", "middle",
+    "a", "m", "atlantic", "international", "oh", "ohio", "monroe", "north", "south",
+    "east", "west", "coastal", "middle", "miss", "pine", "bluff",
 }
 
 _US_STATE_NAMES: Dict[str, str] = {
@@ -572,6 +572,9 @@ def _fail_closed_weather(elev_ft: float, *, lat: Optional[float] = None, lon: Op
 
 
 _FALLBACK_CITY_COORDS: Dict[Tuple[str, str], Tuple[float, float]] = {
+    ("ATHENS", "OH"): (39.329, -82.101),
+    ("ATHENS", "GA"): (33.950, -83.373),
+    ("BLOOMINGTON", "IN"): (39.165, -86.526),
     ("COLUMBUS", "OH"): (40.001, -83.019),
     ("SALT LAKE CITY", "UT"): (40.760, -111.849),
     ("LOGAN", "UT"): (41.751, -111.812),
@@ -593,7 +596,7 @@ def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, An
     fallback_elev_ft = _HIGH_ALT_CITIES_FT.get((city_u, state_u), 600.0)
 
     q = urllib.parse.quote(city.strip())
-    geo = _fetch_json(f"https://geocoding-api.open-meteo.com/v1/search?name={q}&count=5&language=en&format=json", timeout=8)
+    geo = _fetch_json(f"https://geocoding-api.open-meteo.com/v1/search?name={q}&count=10&language=en&format=json", timeout=8)
     results = (geo or {}).get("results") or []
     pick = None
     expected_admin1 = _US_STATE_NAMES.get(state_u, state_u)
@@ -603,7 +606,8 @@ def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, An
             if not state_u or admin1 == expected_admin1 or admin1 == state_u:
                 pick = r
                 break
-    if pick is None and results:
+    # Never fall back to a DIFFERENT US state or foreign country when state_u was explicitly requested!
+    if pick is None and not state_u and results:
         pick = next((r for r in results if str(r.get("country_code") or "").upper() == "US"), results[0])
 
     if pick is not None:

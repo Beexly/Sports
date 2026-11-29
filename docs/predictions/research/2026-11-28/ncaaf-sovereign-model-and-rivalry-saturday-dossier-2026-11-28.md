@@ -1,8 +1,8 @@
 # NCAAF / CFB Sovereign Model, Walk-Forward OOS Calibration & Pre-Kickoff Slate Dossier
 
-- **Generated UTC:** `2026-11-29T01:52:10.138927+00:00`
-- **Pre-Kickoff Slate Receipt SHA-256:** `809513dc38244f4ac8657bc455dccf900dfce13ddb3a11cfb8f5b542b4958964`
-- **Live FBS Dataset:** `901` total games (`877` completed, `16` pre-kickoff scheduled, `29` ESPN team stat profiles, `6` Action Network multi-book splits matched)
+- **Generated UTC:** `2026-11-29T02:08:16.758016+00:00`
+- **Pre-Kickoff Slate Receipt SHA-256:** `255feaf7796669bd43dd6e0d556d72aee5df998bfbb80364ff716a7d017ddadc`
+- **Live FBS Dataset:** `901` total games (`877` completed, `14` pre-kickoff scheduled, `25` ESPN team stat profiles, `4` Action Network multi-book splits matched)
 - **Fitted College Parameters (Zero NFL Constants):** `sigma = 15.9508` pts (never NFL 13.45), `HFA = 3.8227` pts, `league_ppg = 26.3666` pts
 
 ## 1. Benchmark A -- Expanding 2026 FBS Season Walk-Forward (Weeks 4-13 OOS)
@@ -23,7 +23,7 @@
 - **Honest Readiness Gate Verdict:** `TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING` (`publish_official_picks_allowed = False`; reasons: `Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF.`)
 - **Proper Scoring Corpus Audit (Clustered by game_id):** `Spiegelhalter Z = -0.7931`, `Siegert BSS = 0.002737`, `Merkle-Flores dBrier 95% CI = [-0.000852, 0.002022]`, `Stratified Placebo p = 0.12935`
 
-## 3. Pre-Kickoff Evaluations (13 Games Audited | Published Paid Edges: 0 | Quarantined Paper Candidates: 0)
+## 3. Pre-Kickoff Evaluations (11 Games Audited | Published Paid Edges: 0 | Quarantined Paper Candidates: 0)
 
 | Matchup | Kickoff UTC | Market | Selection | Model Prob | Fair Prob | Best Price | Edge vs Fair | EV/1u | Kelly | Publish Allowed | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|
