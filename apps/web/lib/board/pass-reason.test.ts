@@ -43,19 +43,34 @@ describe("publicGateReason", () => {
     expect(out).toMatch(/[.!]$/);
   });
 
-  it("keeps the most specific honest cause when one is present", () => {
+  it("names the global cause when release is paused, not a per-game data gap", () => {
+    // Production 2026-11-29: 13 held NFL rows carried this exact shape and were
+    // publicly told "we don't have a final pregame call on this game yet" while
+    // still shipping an edgeIndex of 52-80 — the model HAD scored them. The
+    // pause is site-wide; the individual game is not the deficiency.
     expect(publicGateReason(LIVE_SELECTION_LEAK)).toBe(
-      "Held before publication: we don't have a final pregame call on this game yet.",
-    );
-    expect(publicGateReason("Pick held unpublished (TOTAL OVER 6.5): walk-forward emission gate has not passed")).toBe(
-      "Held before publication: this market hasn't cleared our final release check.",
-    );
-    expect(publicGateReason('Pick held unpublished (SPREAD X -1.5): fiveStageReceipt.schemaVersion must be 2026-11')).toBe(
-      "Held before publication: the pregame receipt for this market isn't finalized.",
+      "Held before publication: public release is paused right now.",
     );
     expect(publicGateReason('publication blocked: PUBLIC_PICKS_ENABLED is not "true"')).toBe(
       "Held before publication: public release is paused right now.",
     );
+  });
+
+  it("keeps the per-game cause when a global pause is not cited", () => {
+    expect(
+      publicGateReason(
+        "Pick held unpublished (SPREAD WAS -6.5): no sealed pregame verdict for this game; walk-forward emission gate has not passed",
+      ),
+    ).toBe("Held before publication: this market hasn't cleared our final release check.");
+    expect(
+      publicGateReason("Pick held unpublished (TOTAL OVER 6.5): no sealed pregame verdict for this game"),
+    ).toBe("Held before publication: we don't have a final pregame call on this game yet.");
+    expect(
+      publicGateReason("Pick held unpublished (TOTAL OVER 6.5): walk-forward emission gate has not passed"),
+    ).toBe("Held before publication: this market hasn't cleared our final release check.");
+    expect(
+      publicGateReason("Pick held unpublished (SPREAD X -1.5): fiveStageReceipt.schemaVersion must be 2026-11"),
+    ).toBe("Held before publication: the pregame receipt for this market isn't finalized.");
   });
 
   it("falls back to generic customer copy for unrecognised operator text", () => {
