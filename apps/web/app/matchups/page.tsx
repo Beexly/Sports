@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
-import { loadPublicNflPostgameFeed, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES } from "@/lib/nfl-postgame/public-feed";
+import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES } from "@/lib/nfl-postgame/public-feed";
 
 export const revalidate = 300;
 
@@ -22,6 +22,9 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
     g.status.toUpperCase().includes("FINAL"),
   ).length;
   const isMnfPhase = feed.activeSlate.phase === "WEEK_11_MNF";
+  // Page-level clock for schedule badges. revalidate=300 keeps this within 5
+  // minutes of truth; the badge only ever claims "kicked off", never a score.
+  const now = new Date();
   const holidayFinals = feed.week12HolidayGames.filter((g) => WEEK12_FINAL_SCORES[g.matchup]);
   const heroSubtitle = isMnfPhase
     ? "Official Week 11 completed finals, the Monday Night Football matchup, and the upcoming Week 12 Holiday & Thanksgiving schedule."
@@ -43,7 +46,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             board.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-ion-2">
-            <span>Updated: {feed.asOf}</span>
+            <span>Feed as of: {feed.asOf}</span>
             <span>·</span>
             <span>
               {isMnfPhase
@@ -177,25 +180,34 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {feed.week12SundayGames.map((game) => (
-              <div
-                key={`w12sun-${game.date}-${game.matchup}`}
-                className="border border-mineral bg-eclipse/60 p-5"
-              >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-plasma">
-                  <span>{game.label}</span>
-                  <span className="inline-flex rounded border border-plasma/40 bg-plasma/10 px-1.5 py-0.5 text-plasma">
-                    {game.day} · {game.date}
-                  </span>
+            {feed.week12SundayGames.map((game) => {
+              const kickedOff = isSlateGameKickedOff(game, now);
+              return (
+                <div
+                  key={`w12sun-${game.date}-${game.matchup}`}
+                  className="border border-mineral bg-eclipse/60 p-5"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-plasma">
+                    <span>{game.label}</span>
+                    <span
+                      className={`inline-flex rounded border px-1.5 py-0.5 ${
+                        kickedOff
+                          ? "border-plasma/60 bg-plasma/15 text-plasma"
+                          : "border-plasma/40 bg-plasma/10 text-plasma"
+                      }`}
+                    >
+                      {kickedOff ? "KICKED OFF" : `${game.day} · ${game.date}`}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-lg font-semibold text-ion-white">
+                    {game.away} @ {game.home}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-ion-2">
+                    {game.matchup} · {game.timeEt}
+                  </p>
                 </div>
-                <p className="mt-2 text-lg font-semibold text-ion-white">
-                  {game.away} @ {game.home}
-                </p>
-                <p className="mt-1 font-mono text-xs text-ion-2">
-                  {game.matchup} · {game.timeEt}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
