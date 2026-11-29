@@ -617,7 +617,33 @@ async function loadBoardStateInner(
         // Key built beside the row it belongs to. A parallel-index lookup
         // into `decisions` would break silently the day anyone filters this
         // list, and the failure would be a silently merged pick.
-        key: boardDedupeKey(decision.gameId, decision.pick?.pickType),
+        //
+        // ONE FIXTURE, ONE PASS (C-176).
+        //
+        // A gated row is a statement about a FIXTURE - "we did not find a play
+        // on this game" - but this key was built from `pick.pickType`, and a
+        // gate decision can carry a DRAFT pick (`isPublished` false) for the
+        // market it declined. A model that declines SPREAD and then TOTAL on
+        // the same game therefore produced two keys, and the fixture listed
+        // twice with two different edge indexes. Add a market-less gated
+        // evaluation and it listed three times.
+        //
+        // Measured on production 2026-11-29T04:45Z: /api/board/state returned
+        // 29 gatedTodayRows for 25 fixtures. Washington Commanders @ Arizona
+        // Cardinals appeared three times (`cmx13sxms...` TOTAL/U41.5,
+        // `cmwzofcmt...` SPREAD/WAS -6.5, `cmx12q2qe...` no pick at all),
+        // Carolina @ Tampa Bay and Queens @ Houston twice each. /slate
+        // concatenates this lane, so the duplicates rendered there too.
+        //
+        // Only a LIVE publication is per-market. `displayableDecisions` above
+        // already drops a PUBLISHED decision whose pick is not published, so
+        // every PUBLISHED row reaching here is a live fact and keeps its real
+        // pickType - "multiple genuine published markets on one game are
+        // preserved" is unchanged.
+        key: boardDedupeKey(
+          decision.gameId,
+          decision.status === "PUBLISHED" ? decision.pick?.pickType : null,
+        ),
         row: {
           id: decision.id,
           gameId: decision.gameId,
