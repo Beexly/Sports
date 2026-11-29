@@ -175,4 +175,26 @@ def test_quarantine_gate_blocks_negative_ev_and_missing_eligibility() -> None:
     )
     assert bad_prob["publishAllowed"] is False and bad_prob["decision"] == "PASS_INVALID_PROBABILITY_RANGE"
 
+    # Round-4 regressions: infinite/inconsistent p_low_90 blocked, non-numeric readiness blocked
+    bad_plow_inf = evaluate_extra_sport_candidate_ticket(
+        {"sport": "NCAAF", "selection": "X", "market": "SPREAD", "over_odds": -110, "under_odds": -110, "market_fair_prob": 0.50, "calibrated_prob": 0.56, "p_low_90": float("inf")},
+        tier_a_gate,
+    )
+    assert bad_plow_inf["publishAllowed"] is False and bad_plow_inf["decision"] == "PASS_INVALID_PREDICTIVE_LOWER_BOUND"
+
+    bad_plow_gt = evaluate_extra_sport_candidate_ticket(
+        {"sport": "NCAAF", "selection": "X", "market": "SPREAD", "over_odds": -110, "under_odds": -110, "market_fair_prob": 0.50, "calibrated_prob": 0.55, "p_low_90": 0.90},
+        tier_a_gate,
+    )
+    assert bad_plow_gt["publishAllowed"] is False and bad_plow_gt["decision"] == "PASS_INVALID_PREDICTIVE_LOWER_BOUND"
+
+    bad_str_readiness = evaluate_sport_market_readiness(
+        "NCAAF",
+        "GAME_LINE",
+        {"n_oos": 500, "walkforward_brier": "abc", "market_baseline_brier": 0.23, "walkforward_accuracy": 0.60, "strictly_causal": True, "eligible_for_play": True},
+        {"spine_healthy": True, "spine_age_hours": 0.5, "starter_or_lineup_confirmed": True},
+    )
+    assert bad_str_readiness["publish_official_picks_allowed"] is False
+
+
 

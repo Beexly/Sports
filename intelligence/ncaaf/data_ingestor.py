@@ -426,7 +426,8 @@ def _parse_action_network_games(an_json: Optional[Dict[str, Any]]) -> List[Dict[
 _DISCRIMINATING_SCHOOL_WORDS = {
     "state", "tech", "northern", "southern", "eastern", "western", "central",
     "a", "m", "atlantic", "international", "oh", "ohio", "monroe", "north", "south",
-    "east", "west", "coastal", "middle", "miss", "pine", "bluff",
+    "east", "west", "coastal", "middle", "miss", "pine", "bluff", "christian", "utah",
+    "baptist", "methodist", "lutheran", "poly", "valley",
 }
 
 _US_STATE_NAMES: Dict[str, str] = {
@@ -711,11 +712,7 @@ def harvest_2026_fbs_and_live_slate(
     for g in all_games:
         if g["status"] != "STATUS_SCHEDULED":
             continue
-        raw_dt = str(g.get("date_utc") or "")
-        try:
-            gdt = datetime.fromisoformat(raw_dt.replace("Z", "+00:00"))
-        except Exception:
-            gdt = None
+        gdt = _parse_utc_dt(g.get("date_utc"))
         if gdt is not None and gdt > now_utc:
             scheduled_today.append(g)
 

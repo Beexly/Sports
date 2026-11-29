@@ -82,7 +82,10 @@ def _american_to_decimal(o: float) -> float:
 def _devig_two_way(o_a: Optional[float], o_b: Optional[float]) -> Optional[Tuple[float, float, float]]:
     if o_a is None or o_b is None:
         return None
-    fa, fb = float(o_a), float(o_b)
+    try:
+        fa, fb = float(o_a), float(o_b)
+    except (TypeError, ValueError):
+        return None
     if not (math.isfinite(fa) and math.isfinite(fb)) or abs(fa) < 100.0 or abs(fb) < 100.0:
         return None
     pa = _american_to_implied(fa)

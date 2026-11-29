@@ -26,6 +26,8 @@ def _validate_binary_probs(probs: Sequence[float] | np.ndarray, ys: Sequence[flo
     if len(p_raw) > 0:
         if not np.all(np.isfinite(p_raw)) or not np.all(np.isfinite(y)):
             raise ValueError("Non-finite values in probs or ys")
+        if np.any(p_raw < 0.0) or np.any(p_raw > 1.0):
+            raise ValueError("probs must lie inside [0.0, 1.0]")
         if not np.all((y == 0.0) | (y == 1.0)):
             raise ValueError("ys must contain strictly binary 0/1 outcomes")
     p = np.clip(p_raw, 1e-6, 1.0 - 1e-6)
@@ -176,9 +178,12 @@ def siegert_brier_decomposition(
     if n < 2:
         return {"n": n, "status": "INSUFFICIENT_SAMPLES"}
     if baseline_probs is not None:
-        pb = np.clip(np.asarray(baseline_probs, dtype=np.float64), 1e-6, 1.0 - 1e-6)
-        if pb.ndim != 1 or len(pb) != n or not np.all(np.isfinite(pb)):
+        pb_raw = np.asarray(baseline_probs, dtype=np.float64)
+        if pb_raw.ndim != 1 or len(pb_raw) != n or not np.all(np.isfinite(pb_raw)):
             raise ValueError("baseline_probs must be finite 1D sequence matching probs length")
+        if np.any(pb_raw < 0.0) or np.any(pb_raw > 1.0):
+            raise ValueError("baseline_probs must lie inside [0.0, 1.0]")
+        pb = np.clip(pb_raw, 1e-6, 1.0 - 1e-6)
     else:
         pb = None
 
@@ -405,7 +410,10 @@ def manokhin_csp_adaptive_quantile(
         raise ValueError(f"alpha must be in (0, 1), got {alpha}")
     if not (0.0 < decay <= 1.0):
         raise ValueError(f"decay must be in (0, 1], got {decay}")
-    res = np.abs(np.asarray(residuals, dtype=np.float64))
+    res_raw = np.asarray(residuals, dtype=np.float64)
+    if res_raw.ndim != 1:
+        raise ValueError(f"residuals must be 1D, got ndim={res_raw.ndim}")
+    res = np.abs(res_raw)
     n = int(len(res))
     if n == 0:
         return {"n": 0, "alpha": alpha, "decay": decay, "quantile": None, "infinite_prediction_set": True}

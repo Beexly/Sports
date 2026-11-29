@@ -651,7 +651,12 @@ def evaluate_ncaaf_slate(
       Phase I 10k-world sealed sim -> Canonical 21,419-Eq Spine -> Empirical NCAAF Key-Number Dist ->
       OOS Temp & Market-Splits Calibrator -> Stage 5 Conjunction Gate + Baker-McHale Kelly.
     """
-    eval_dt = now_utc or datetime.now(timezone.utc)
+    if now_utc is None:
+        eval_dt = datetime.now(timezone.utc)
+    elif now_utc.tzinfo is None:
+        eval_dt = now_utc.replace(tzinfo=timezone.utc)
+    else:
+        eval_dt = now_utc.astimezone(timezone.utc)
     games = bundle.get("games") or []
     team_stats = bundle.get("team_stats_by_id") or {}
 
@@ -661,8 +666,7 @@ def evaluate_ncaaf_slate(
     cal_params = (walkforward_cal or {}).get("market_splits_calibrator") or {}
     temp_t = float(max(0.75, min(1.15, float(cal_params.get("temperature") or 0.92))))
     raw_cw = cal_params.get("causal_model_logit_weight")
-    internal_w = float(max(0.05, min(0.28, float(raw_cw) if raw_cw is not None else 0.12)))
-    market_w = round(1.0 - internal_w, 4)
+    internal_w = float(max(0.0, min(0.28, float(raw_cw) if raw_cw is not None else 0.12)))
 
     # Pre-kickoff enforcement: strictly STATUS_SCHEDULED and valid commence time in the future (fail closed on bad timestamps)
     upcoming: List[Dict[str, Any]] = []
@@ -744,7 +748,7 @@ def evaluate_ncaaf_slate(
             p_hm_internal = min(0.95, max(0.05, 0.55 * dist_kn["p_home_cover"] + 0.45 * p_hm_sim_raw))
             p_hm_mkt_fair, p_aw_mkt_fair, sp_hold = _devig_two_way(mkt["pin_home_spread_odds"], mkt["pin_away_spread_odds"])
             sp_gap_logit = float(np.clip((mkt["sp_money_gap_home"] / 100.0) * 0.12, -0.10, 0.10))
-            p_hm_final = min(0.95, max(0.05, _sigmoid(market_w * _logit(p_hm_mkt_fair) + internal_w * temp_t * _logit(p_hm_internal) + 0.22 * ortho_logit_nudge + sp_gap_logit)))
+            p_hm_final = min(0.95, max(0.05, _sigmoid(temp_t * _logit(p_hm_mkt_fair) + internal_w * (_logit(p_hm_internal) - _logit(p_hm_mkt_fair)) + 0.22 * ortho_logit_nudge + sp_gap_logit)))
 
             for side, sel, p_raw_side, p_fair_side, am_odds, opp_am_odds, book_nm in (
                 ("HOME", f"{g['home_abbr']} {home_sp:+g}", p_hm_final, p_hm_mkt_fair, mkt["home_spread_odds"], mkt["pin_away_spread_odds"], mkt["home_spread_book"]),
@@ -773,7 +777,7 @@ def evaluate_ncaaf_slate(
             p_ov_internal = min(0.95, max(0.05, 0.55 * dist_kn["p_over"] + 0.45 * p_ov_sim_raw))
             p_ov_mkt_fair, p_un_mkt_fair, tot_hold = _devig_two_way(mkt["pin_over_odds"], mkt["pin_under_odds"])
             tot_gap_logit = float(np.clip((mkt["tot_money_gap_over"] / 100.0) * 0.12, -0.10, 0.10))
-            p_ov_final = min(0.95, max(0.05, _sigmoid(market_w * _logit(p_ov_mkt_fair) + internal_w * temp_t * _logit(p_ov_internal) + 0.18 * ortho_logit_nudge + tot_gap_logit)))
+            p_ov_final = min(0.95, max(0.05, _sigmoid(temp_t * _logit(p_ov_mkt_fair) + internal_w * (_logit(p_ov_internal) - _logit(p_ov_mkt_fair)) + 0.18 * ortho_logit_nudge + tot_gap_logit)))
 
             for side, sel, p_raw_side, p_fair_side, am_odds, opp_am_odds, book_nm in (
                 ("OVER", f"Over {tot_line:g}", p_ov_final, p_ov_mkt_fair, mkt["over_odds"], mkt["pin_under_odds"], mkt["over_book"]),

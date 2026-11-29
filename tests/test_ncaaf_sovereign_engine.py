@@ -213,7 +213,9 @@ def test_proper_scoring_calibration_and_strict_tier_b_quarantine_gate() -> None:
     assert gate["readiness_tier"] == "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING"
     assert gate["publish_official_picks_allowed"] is False
 
-    slate = evaluate_ncaaf_slate(bundle, walkforward_cal=cal)
+    from datetime import datetime
+
+    slate = evaluate_ncaaf_slate(bundle, walkforward_cal=cal, now_utc=datetime(2026, 11, 28, 20, 0, 0))
     assert slate["qualified_edges_count"] == 0
     assert slate["qualified_plays"] == []
     all_candidates = [c for g in slate["games"] for c in g.get("candidates", [])]
