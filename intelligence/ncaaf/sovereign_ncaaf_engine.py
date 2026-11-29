@@ -124,7 +124,7 @@ def fit_chronological_college_ratings(
             continue
         if cutoff_dt is not None:
             gdt = _parse_dt(g.get("date_utc") or "")
-            if gdt is not None and gdt >= cutoff_dt:
+            if gdt is None or gdt >= cutoff_dt:
                 continue
         hist.append(g)
 
@@ -286,12 +286,12 @@ def _compute_situational_priors(
     hm_st = team_stats.get(hm_id) or {}
 
     # 1. Weather & Altitude (Alam 15+ mph crosswind drag + freezing + Denver/Wyoming/Boulder elevation)
-    wind = float(wx.get("wind_mph") or 0.0)
-    gust = float(wx.get("gust_mph") or 0.0)
-    temp_f = float(wx.get("temp_f") or 60.0)
-    precip_prob = float(wx.get("precip_prob") or 0.0)
-    precip_mm = float(wx.get("precip_mm") or 0.0)
-    elev_ft = float(wx.get("elevation_ft") or 600.0)
+    wind = float(wx["wind_mph"]) if wx.get("wind_mph") is not None else 0.0
+    gust = float(wx["gust_mph"]) if wx.get("gust_mph") is not None else 0.0
+    temp_f = float(wx["temp_f"]) if wx.get("temp_f") is not None else 60.0
+    precip_prob = float(wx["precip_prob"]) if wx.get("precip_prob") is not None else 0.0
+    precip_mm = float(wx["precip_mm"]) if wx.get("precip_mm") is not None else 0.0
+    elev_ft = float(wx["elevation_ft"]) if wx.get("elevation_ft") is not None else 600.0
 
     eff_wind = max(wind, 0.72 * gust)
     wind_total_pen = -max(0.0, (eff_wind - 12.0) * 0.38) if eff_wind >= 12.0 else 0.0
@@ -330,15 +330,18 @@ def _compute_situational_priors(
     )
 
     # 3. Live Efficiency Blend & 80-Rule Misleading-Stat Firewall (Regress Raw Turnovers by 60%)
-    aw_ypp = float(aw_st.get("yards_per_play") or 5.65)
-    hm_ypp = float(hm_st.get("yards_per_play") or 5.65)
-    aw_rz = float(aw_st.get("redzone_scoring_pct") or 82.0)
-    hm_rz = float(hm_st.get("redzone_scoring_pct") or 82.0)
+    aw_ypp = float(aw_st["yards_per_play"]) if aw_st.get("yards_per_play") is not None else 5.65
+    hm_ypp = float(hm_st["yards_per_play"]) if hm_st.get("yards_per_play") is not None else 5.65
+    aw_rz = float(aw_st["redzone_scoring_pct"]) if (aw_st.get("redzone_scoring_pct") is not None and float(aw_st["redzone_scoring_pct"]) > 0.0) else None
+    hm_rz = float(hm_st["redzone_scoring_pct"]) if (hm_st.get("redzone_scoring_pct") is not None and float(hm_st["redzone_scoring_pct"]) > 0.0) else None
+    aw_3d = float(aw_st["third_down_conv_pct"]) if aw_st.get("third_down_conv_pct") is not None else 40.0
+    hm_3d = float(hm_st["third_down_conv_pct"]) if hm_st.get("third_down_conv_pct") is not None else 40.0
+    rz_or_3d_delta = ((hm_rz - aw_rz) * 0.08) if (hm_rz is not None and aw_rz is not None) else ((hm_3d - aw_3d) * 0.06)
     aw_to_margin = float(aw_st.get("turnovers_forced_per_game") or 1.3) - float(aw_st.get("turnovers_committed_per_game") or 1.3)
     hm_to_margin = float(hm_st.get("turnovers_forced_per_game") or 1.3) - float(hm_st.get("turnovers_committed_per_game") or 1.3)
     reg_frac = 1.0 - NCAAF_CANONICAL_CONSTANTS["turnover_luck_regression"]  # keep only 40% sticky skill
     to_firewall_margin_delta = float(np.clip((hm_to_margin - aw_to_margin) * reg_frac * 1.4, -2.0, 2.0))
-    eff_margin_delta = float(np.clip((hm_ypp - aw_ypp) * 3.1 + (hm_rz - aw_rz) * 0.08, -4.5, 4.5))
+    eff_margin_delta = float(np.clip((hm_ypp - aw_ypp) * 3.1 + rz_or_3d_delta, -4.5, 4.5))
 
     # 4. Rest Differential & Week-13 Bowl Eligibility / Motivation Spot
     last_utc_map = ratings.get("last_game_utc") or {}
@@ -467,29 +470,26 @@ def simulate_ncaaf_game_10k(
     exp_home_pts = float(np.clip(0.5 * (mu_total + mu_margin), 6.5, 58.0))
     exp_away_pts = float(np.clip(0.5 * (mu_total - mu_margin), 6.5, 58.0))
 
-    # Vectorized 10,000-World Overdispersed Negative-Binomial Drive Simulation (VMR = 1.85)
+    # Vectorized 10,000-World Correlated-Possession Binomial/Multinomial Drive Simulator (Mean-Preserving & Sigma-Calibrated)
     seed = (int(game.get("game_id") or 20261128) + seed_offset) % (2**31 - 1)
     rng = np.random.default_rng(seed)
-    vmr = NCAAF_CANONICAL_CONSTANTS["drive_vmr"]
-    p_nb = 1.0 / vmr
-    # Discrete drive outcomes {0=punt/TO absorbed via rate, scoring drives: FG=3, TD-miss=6, TD+XP=7, TD+2pt=8}
     drive_vals = np.array([3, 6, 7, 8], dtype=np.int64)
     drive_probs = np.array([0.27, 0.04, 0.65, 0.04], dtype=np.float64)
     e_pts_per_score = float(np.sum(drive_vals * drive_probs))
 
-    # Game-level correlated pace & weather regime shock (~12% total variance)
-    pace_factor = np.clip(rng.normal(1.0, 0.11, size=n_sims), 0.72, 1.32)
-    # Matchup relative strength uncertainty (~3.2 pts)
-    hm_shock = rng.normal(0.0, 0.09, size=n_sims)
-    aw_shock = rng.normal(0.0, 0.09, size=n_sims)
+    # Shared game possession tempo across both teams (pace variance shifts total without inflating margin SD)
+    mean_poss = 12.2
+    n_poss = np.clip(np.rint(rng.normal(mean_poss, 1.05, size=n_sims)).astype(np.int64), 8, 17)
+    # Calibrate independent team scoring shocks strictly to empirical college sigma (default ~16-18 pts)
+    sigma_scale = max(0.85, min(1.30, sigma_college / 16.0))
+    team_shock_sd = 0.085 * sigma_scale
+    hm_shock = rng.normal(0.0, team_shock_sd, size=n_sims)
+    aw_shock = rng.normal(0.0, team_shock_sd, size=n_sims)
 
-    lam_hm = np.clip((exp_home_pts / e_pts_per_score) * pace_factor * np.exp(hm_shock), 0.6, 12.0)
-    lam_aw = np.clip((exp_away_pts / e_pts_per_score) * pace_factor * np.exp(aw_shock), 0.6, 12.0)
-
-    r_hm = np.maximum(1.0, lam_hm / (vmr - 1.0))
-    r_aw = np.maximum(1.0, lam_aw / (vmr - 1.0))
-    n_hm_scores = rng.negative_binomial(r_hm, p_nb)
-    n_aw_scores = rng.negative_binomial(r_aw, p_nb)
+    p_score_hm = np.clip(((exp_home_pts / mean_poss) / e_pts_per_score) * np.exp(hm_shock - 0.5 * team_shock_sd * team_shock_sd), 0.03, 0.90)
+    p_score_aw = np.clip(((exp_away_pts / mean_poss) / e_pts_per_score) * np.exp(aw_shock - 0.5 * team_shock_sd * team_shock_sd), 0.03, 0.90)
+    n_hm_scores = rng.binomial(n_poss, p_score_hm)
+    n_aw_scores = rng.binomial(n_poss, p_score_aw)
 
     # Multinomial realization per simulated world for exact discrete score paths
     hm_counts = np.vstack([rng.multinomial(int(k), drive_probs) if k > 0 else np.zeros(4, dtype=np.int64) for k in n_hm_scores])
@@ -654,21 +654,21 @@ def evaluate_ncaaf_slate(
     ratings = fit_chronological_college_ratings(games, before_utc=eval_dt.isoformat())
 
     cal_params = (walkforward_cal or {}).get("market_splits_calibrator") or {}
-    temp_t = float(cal_params.get("temperature") or 0.78)
-    splits_w = list(cal_params.get("logistic_weights") or [0.0, 0.92, 0.12, 0.05, 0.0])
+    temp_t = float(max(0.75, min(1.15, float(cal_params.get("temperature") or 0.92))))
 
-    # Pre-kickoff enforcement: strictly STATUS_SCHEDULED and commence time in the future
+    # Pre-kickoff enforcement: strictly STATUS_SCHEDULED and valid commence time in the future (fail closed on bad timestamps)
     upcoming: List[Dict[str, Any]] = []
     for g in games:
         if g.get("status") != "STATUS_SCHEDULED":
             continue
         gdt = _parse_dt(g.get("date_utc") or "")
-        if gdt is not None and gdt <= eval_dt:
+        if gdt is None or gdt <= eval_dt:
             continue
         upcoming.append(g)
 
     evaluated_games: List[Dict[str, Any]] = []
     qualified_plays: List[Dict[str, Any]] = []
+    paper_candidates: List[Dict[str, Any]] = []
     passed_plays: List[Dict[str, Any]] = []
 
     for g in upcoming:
@@ -683,9 +683,10 @@ def evaluate_ncaaf_slate(
         qb_inj = sit["qb_injury_portal"]
         eff_fw = sit["efficiency_firewall"]
 
-        # Map college features into the canonical 21,419-equation spine
+        # Map college features cleanly into canonical spine with explicit sport="NCAAF" (zero NFL bleed)
         norm_epa_diff = float(np.clip((eff_fw["home_ypp"] - eff_fw["away_ypp"]) * 0.25, -0.45, 0.45))
         ctx_spine = {
+            "sport": "NCAAF",
             "away_team": g["away_abbr"],
             "home_team": g["home_abbr"],
             "commence_time_utc": g["date_utc"],
@@ -721,24 +722,25 @@ def evaluate_ncaaf_slate(
             sigma_param=2.2,
         )
 
-        # Simulated 10k spread cover / total over probs (push-excluded)
+        # Simulated 10k spread cover / total over probs (push-excluded) + real predictive band sensitivity (+/- 1.5 pt shift)
         sim_m = sim["_sim_margin"]
         sim_t = sim["_sim_total"]
 
         candidates_for_game: List[Dict[str, Any]] = []
         if mkt["home_spread"] is not None:
             p_hm_sim_raw = float(np.mean(sim_m + home_sp > 1e-6)) / max(1e-6, 1.0 - float(np.mean(np.abs(sim_m + home_sp) < 1e-6)))
+            p_hm_sim_lo = float(np.mean(sim_m + (home_sp - 1.5) > 1e-6)) / max(1e-6, 1.0 - float(np.mean(np.abs(sim_m + (home_sp - 1.5)) < 1e-6)))
+            p_hm_sim_hi = float(np.mean(sim_m + (home_sp + 1.5) > 1e-6)) / max(1e-6, 1.0 - float(np.mean(np.abs(sim_m + (home_sp + 1.5)) < 1e-6)))
+            sp_half_band = max(0.015, 0.5 * abs(p_hm_sim_hi - p_hm_sim_lo))
+
             p_hm_internal = min(0.95, max(0.05, 0.55 * dist_kn["p_home_cover"] + 0.45 * p_hm_sim_raw))
             p_hm_mkt_fair, p_aw_mkt_fair, sp_hold = _devig_two_way(mkt["pin_home_spread_odds"], mkt["pin_away_spread_odds"])
-            # THE STACK: Layer-1 Pinnacle close prior + bounded Layer-2 situational/internal logit overlay
-            p_hm_cal_raw = _sigmoid(0.68 * _logit(p_hm_mkt_fair) + 0.32 * temp_t * _logit(p_hm_internal) + 0.25 * ortho_logit_nudge)
-            # Stage-4 NCAAF positive money-gap confirmation (bounded conservatively)
-            sp_gap_nudge = float(np.clip((mkt["sp_money_gap_home"] / 100.0) * (splits_w[2] if len(splits_w) > 2 else 0.10), -0.025, 0.025))
-            p_hm_final = min(0.95, max(0.05, p_hm_cal_raw + sp_gap_nudge))
+            sp_gap_logit = float(np.clip((mkt["sp_money_gap_home"] / 100.0) * 0.12, -0.10, 0.10))
+            p_hm_final = min(0.95, max(0.05, _sigmoid(0.72 * _logit(p_hm_mkt_fair) + 0.28 * temp_t * _logit(p_hm_internal) + 0.22 * ortho_logit_nudge + sp_gap_logit)))
 
-            for side, sel, p_raw_side, p_fair_side, am_odds, book_nm in (
-                ("HOME", f"{g['home_abbr']} {home_sp:+g}", p_hm_final, p_hm_mkt_fair, mkt["home_spread_odds"], mkt["home_spread_book"]),
-                ("AWAY", f"{g['away_abbr']} {-home_sp:+g}", 1.0 - p_hm_final, p_aw_mkt_fair, mkt["away_spread_odds"], mkt["away_spread_book"]),
+            for side, sel, p_raw_side, p_fair_side, am_odds, opp_am_odds, book_nm in (
+                ("HOME", f"{g['home_abbr']} {home_sp:+g}", p_hm_final, p_hm_mkt_fair, mkt["home_spread_odds"], mkt["pin_away_spread_odds"], mkt["home_spread_book"]),
+                ("AWAY", f"{g['away_abbr']} {-home_sp:+g}", 1.0 - p_hm_final, p_aw_mkt_fair, mkt["away_spread_odds"], mkt["pin_home_spread_odds"], mkt["away_spread_book"]),
             ):
                 candidates_for_game.append({
                     "market": "SPREAD",
@@ -747,22 +749,27 @@ def evaluate_ncaaf_slate(
                     "p_model_internal": round(p_hm_internal if side == "HOME" else 1.0 - p_hm_internal, 5),
                     "p_model_calibrated": round(p_raw_side, 5),
                     "p_market_fair": round(p_fair_side, 5),
+                    "half_band_90": round(sp_half_band, 5),
                     "hold": round(sp_hold, 4),
                     "best_odds": float(am_odds),
+                    "opp_odds": float(opp_am_odds),
                     "best_book": book_nm,
                 })
 
         if mkt["total_line"] is not None:
             p_ov_sim_raw = float(np.mean(sim_t > tot_line + 1e-6)) / max(1e-6, 1.0 - float(np.mean(np.abs(sim_t - tot_line) < 1e-6)))
+            p_ov_sim_lo = float(np.mean(sim_t > (tot_line + 1.5) + 1e-6)) / max(1e-6, 1.0 - float(np.mean(np.abs(sim_t - (tot_line + 1.5)) < 1e-6)))
+            p_ov_sim_hi = float(np.mean(sim_t > (tot_line - 1.5) + 1e-6)) / max(1e-6, 1.0 - float(np.mean(np.abs(sim_t - (tot_line - 1.5)) < 1e-6)))
+            tot_half_band = max(0.015, 0.5 * abs(p_ov_sim_hi - p_ov_sim_lo))
+
             p_ov_internal = min(0.95, max(0.05, 0.55 * dist_kn["p_over"] + 0.45 * p_ov_sim_raw))
             p_ov_mkt_fair, p_un_mkt_fair, tot_hold = _devig_two_way(mkt["pin_over_odds"], mkt["pin_under_odds"])
-            p_ov_cal_raw = _sigmoid(0.68 * _logit(p_ov_mkt_fair) + 0.32 * temp_t * _logit(p_ov_internal) + 0.20 * ortho_logit_nudge)
-            tot_gap_nudge = float(np.clip((mkt["tot_money_gap_over"] / 100.0) * 0.10, -0.025, 0.025))
-            p_ov_final = min(0.95, max(0.05, p_ov_cal_raw + tot_gap_nudge))
+            tot_gap_logit = float(np.clip((mkt["tot_money_gap_over"] / 100.0) * 0.12, -0.10, 0.10))
+            p_ov_final = min(0.95, max(0.05, _sigmoid(0.72 * _logit(p_ov_mkt_fair) + 0.28 * temp_t * _logit(p_ov_internal) + 0.18 * ortho_logit_nudge + tot_gap_logit)))
 
-            for side, sel, p_raw_side, p_fair_side, am_odds, book_nm in (
-                ("OVER", f"Over {tot_line:g}", p_ov_final, p_ov_mkt_fair, mkt["over_odds"], mkt["over_book"]),
-                ("UNDER", f"Under {tot_line:g}", 1.0 - p_ov_final, p_un_mkt_fair, mkt["under_odds"], mkt["under_book"]),
+            for side, sel, p_raw_side, p_fair_side, am_odds, opp_am_odds, book_nm in (
+                ("OVER", f"Over {tot_line:g}", p_ov_final, p_ov_mkt_fair, mkt["over_odds"], mkt["pin_under_odds"], mkt["over_book"]),
+                ("UNDER", f"Under {tot_line:g}", 1.0 - p_ov_final, p_un_mkt_fair, mkt["under_odds"], mkt["pin_over_odds"], mkt["under_book"]),
             ):
                 candidates_for_game.append({
                     "market": "TOTAL",
@@ -771,23 +778,31 @@ def evaluate_ncaaf_slate(
                     "p_model_internal": round(p_ov_internal if side == "OVER" else 1.0 - p_ov_internal, 5),
                     "p_model_calibrated": round(p_raw_side, 5),
                     "p_market_fair": round(p_fair_side, 5),
+                    "half_band_90": round(tot_half_band, 5),
                     "hold": round(tot_hold, 4),
                     "best_odds": float(am_odds),
+                    "opp_odds": float(opp_am_odds),
                     "best_book": book_nm,
                 })
 
-        # Pass every candidate through Stage-5 Canonical Spine + Shopping Law
+        # Pass every candidate through Stage-5 Canonical Spine + Shopping Law + Quarantine Gate
         starter_ok = not qb_inj["qb_or_coach_shock_detected"]
         shop_policy = evaluate_sport_calibration_and_shopping_law("NCAAF", books_shopped_count=mkt["books_count"])
         game_play_results: List[Dict[str, Any]] = []
 
+        readiness_gate = ((walkforward_cal or {}).get("market_splits_calibrator") or {}).get("benchmark_b", {}).get("readiness_gate")
+        if not isinstance(readiness_gate, dict):
+            readiness_gate = evaluate_sport_market_readiness("NCAAF", "GAME_LINE", None, {"spine_healthy": False})
+
         for c in candidates_for_game:
             p_m = float(c["p_model_calibrated"])
             p_f = float(c["p_market_fair"])
+            half_b = float(c["half_band_90"])
             raw_edge = p_m - p_f
-            opp_odds = -110.0 if c["best_odds"] < 0 else -115.0
+            opp_odds = float(c["opp_odds"])
 
             play_ctx = {
+                "sport": "NCAAF",
                 "game_spine": game_spine,
                 "game_id": g["game_id"],
                 "matchup": f"{g['away_abbr']} @ {g['home_abbr']}",
@@ -797,11 +812,11 @@ def evaluate_ncaaf_slate(
                 "side_american": c["best_odds"],
                 "opp_american": opp_odds,
                 "p_situational_raw": p_m,
-                "p_sit_low_90": max(0.02, p_m - 0.025),
-                "p_sit_high_90": min(0.98, p_m + 0.025),
+                "p_sit_low_90": max(0.02, p_m - half_b),
+                "p_sit_high_90": min(0.98, p_m + half_b),
                 "p_coach_sim": float(c["p_model_internal"]),
-                "p_coach_low_90": max(0.02, float(c["p_model_internal"]) - 0.032),
-                "p_coach_high_90": min(0.98, float(c["p_model_internal"]) + 0.032),
+                "p_coach_low_90": max(0.02, float(c["p_model_internal"]) - half_b * 1.15),
+                "p_coach_high_90": min(0.98, float(c["p_model_internal"]) + half_b * 1.15),
                 "posted_home_spread": home_sp,
                 "market_total": tot_line,
                 "environment": "indoor" if g.get("indoor") else "outdoor",
@@ -810,7 +825,7 @@ def evaluate_ncaaf_slate(
                 "wind_mph": wx["wind_mph"],
                 "precipitation_active": bool(wx.get("precip_mm", 0.0) >= 0.4),
                 "max_claimed_edge": 0.14,
-                "min_low_ci_edge": 0.008,
+                "min_low_ci_edge": 0.015,
                 "single_book_unshopped_nhl_nba_veto": bool(shop_policy["blocked"]),
             }
             spine_verdict = evaluate_play_on_canonical_spine(play_ctx, repo_root=repo_root)
@@ -828,14 +843,16 @@ def evaluate_ncaaf_slate(
                 local_vetoes.append("INSUFFICIENT_BOOKS_FOR_SHOPPING")
             if raw_edge < 0.022 or edge_vs_posted < 0.015:
                 local_vetoes.append("EDGE_BELOW_CONJUNCTION_FLOOR")
-            if abs(sim["mu_margin_internal"] - (-home_sp if c["market"] == "SPREAD" else sim["mu_margin_internal"])) > 16.0:
+            if c["market"] == "SPREAD" and abs(sim["mu_margin_internal"] - (-home_sp)) > 16.0:
                 local_vetoes.append("MODEL_MARKET_DIVERGENCE_SANITY_CAP")
+            if c["market"] == "TOTAL" and abs(sim["mu_total_internal"] - tot_line) > 16.0:
+                local_vetoes.append("MODEL_MARKET_DIVERGENCE_SANITY_CAP")
+            if not spine_approved and not local_vetoes:
+                spine_reasons = list(((spine_verdict.get("unified_play_eval") or {}).get("layer5_stage5_gate") or {}).get("reasons") or [])
+                local_vetoes.extend([str(r) for r in spine_reasons] or ["CANONICAL_SPINE_STAGE5_VETO"])
 
-            # Conjunction gate for live candidate surfacing
+            # Fail-closed readiness quarantine gate governs official publication, decision, and Kelly
             publish_ok = spine_approved and len(local_vetoes) == 0
-            readiness_gate = ((walkforward_cal or {}).get("market_splits_calibrator") or {}).get("benchmark_b", {}).get("readiness_gate")
-            if not isinstance(readiness_gate, dict):
-                readiness_gate = evaluate_sport_market_readiness("NCAAF", "GAME_LINE", None, {"spine_healthy": False})
             quarantine_verdict = evaluate_extra_sport_candidate_ticket(
                 {
                     "sport": "NCAAF",
@@ -845,11 +862,21 @@ def evaluate_ncaaf_slate(
                     "side_b_odds": opp_odds,
                     "market_fair_prob": p_f,
                     "calibrated_prob": p_m,
+                    "p_low_90": max(0.02, p_m - half_b),
                 },
                 readiness_gate,
             )
             publish_allowed_paid = bool(quarantine_verdict.get("publishAllowed")) and publish_ok
-            kelly_stake = min(0.03, max(0.0, 0.25 * (ev_per_unit / max(0.10, dec - 1.0)))) if publish_ok else 0.0
+            if not publish_allowed_paid and not quarantine_verdict.get("publishAllowed"):
+                local_vetoes.append(str(quarantine_verdict.get("decision") or "QUARANTINE_GATE_BLOCK"))
+
+            kelly_stake = min(0.03, max(0.0, 0.25 * (ev_per_unit / max(0.10, dec - 1.0)))) if publish_allowed_paid else 0.0
+            if publish_allowed_paid:
+                decision_label = "QUALIFIED_EDGE"
+            elif publish_ok:
+                decision_label = "PASS_QUARANTINED_PAPER_ONLY"
+            else:
+                decision_label = "PASS"
 
             rec = {
                 "game_id": g["game_id"],
@@ -863,14 +890,16 @@ def evaluate_ncaaf_slate(
                 "ev_per_unit": round(ev_per_unit, 5),
                 "kelly_fraction": round(kelly_stake, 5),
                 "starter_ok": starter_ok,
-                "decision": "QUALIFIED_EDGE" if publish_ok else "PASS",
+                "decision": decision_label,
                 "publishAllowed": publish_allowed_paid,
                 "quarantine_gate": quarantine_verdict,
                 "vetoes": sorted(set(local_vetoes)),
             }
             game_play_results.append(rec)
-            if publish_ok:
+            if publish_allowed_paid:
                 qualified_plays.append(rec)
+            elif publish_ok:
+                paper_candidates.append(rec)
             else:
                 passed_plays.append(rec)
 
@@ -886,6 +915,7 @@ def evaluate_ncaaf_slate(
             "conservation_residual": sim["conservation_residual"],
             "mu_margin_internal": sim["mu_margin_internal"],
             "mu_total_internal": sim["mu_total_internal"],
+            "sim_sd_margin": sim["sim_sd_margin"],
             "sim_p_home_win": sim["sim_p_home_win"],
             "espn_predictor_home_wp": (g.get("live_enrichment") or {}).get("summary", {}).get("espn_predictor_home_wp"),
             "market_snapshot": mkt,
@@ -895,8 +925,9 @@ def evaluate_ncaaf_slate(
         })
 
     qualified_plays.sort(key=lambda r: (-r["edge_vs_fair"], -r["ev_per_unit"]))
+    paper_candidates.sort(key=lambda r: (-r["edge_vs_fair"], -r["ev_per_unit"]))
     card_payload = {
-        "schema": "gse.ncaaf_sovereign_slate_card.v1",
+        "schema": "gse.ncaaf_sovereign_slate_card.v2",
         "generated_at_utc": eval_dt.isoformat(),
         "sport": "NCAAF",
         "constants": NCAAF_CANONICAL_CONSTANTS,
@@ -909,8 +940,10 @@ def evaluate_ncaaf_slate(
         },
         "pre_kickoff_games_evaluated": len(evaluated_games),
         "qualified_edges_count": len(qualified_plays),
+        "paper_candidates_count": len(paper_candidates),
         "passed_candidates_count": len(passed_plays),
         "qualified_plays": qualified_plays[:15],
+        "paper_candidates": paper_candidates[:15],
         "games": evaluated_games,
     }
     card_sha = hashlib.sha256(

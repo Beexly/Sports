@@ -1,6 +1,6 @@
 {
-  "schema": "gse.ncaaf_sovereign_slate_card.v1",
-  "generated_at_utc": "2026-11-29T00:46:39.305628+00:00",
+  "schema": "gse.ncaaf_sovereign_slate_card.v2",
+  "generated_at_utc": "2026-11-29T01:35:57.958153+00:00",
   "sport": "NCAAF",
   "constants": {
     "sport": "NCAAF",
@@ -23,79 +23,12 @@
     "fitted_margin_sigma": 15.9508,
     "league_ppg": 26.3666
   },
-  "pre_kickoff_games_evaluated": 12,
-  "qualified_edges_count": 2,
-  "passed_candidates_count": 46,
-  "qualified_plays": [
-    {
-      "game_id": "401869533",
-      "matchup": "TTU @ UTAH",
-      "away_name": "Texas Tech Red Raiders",
-      "home_name": "Utah Utes",
-      "kickoff_utc": "2026-12-05T01:00Z",
-      "market": "SPREAD",
-      "side": "HOME",
-      "selection": "UTAH +7",
-      "p_model_internal": 0.6916,
-      "p_model_calibrated": 0.571,
-      "p_market_fair": 0.51083,
-      "hold": 0.0471,
-      "best_odds": -112.0,
-      "best_book": "book_75",
-      "edge_vs_posted": 0.0427,
-      "edge_vs_fair": 0.06017,
-      "ev_per_unit": 0.08082,
-      "kelly_fraction": 0.02263,
-      "starter_ok": true,
-      "decision": "QUALIFIED_EDGE",
-      "publishAllowed": false,
-      "quarantine_gate": {
-        "sport": "NCAAF",
-        "athlete_or_side": "UTAH +7",
-        "market": "SPREAD",
-        "publishAllowed": false,
-        "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
-        "paperLearningLogged": true,
-        "net_edge": 0.0,
-        "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
-      },
-      "vetoes": []
-    },
-    {
-      "game_id": "401860928",
-      "matchup": "TXST @ USU",
-      "away_name": "Texas State Bobcats",
-      "home_name": "Utah State Aggies",
-      "kickoff_utc": "2026-11-29T02:30Z",
-      "market": "SPREAD",
-      "side": "HOME",
-      "selection": "USU +7",
-      "p_model_internal": 0.58449,
-      "p_model_calibrated": 0.54873,
-      "p_market_fair": 0.51083,
-      "hold": 0.0471,
-      "best_odds": -112.0,
-      "best_book": "book_75",
-      "edge_vs_posted": 0.02043,
-      "edge_vs_fair": 0.0379,
-      "ev_per_unit": 0.03867,
-      "kelly_fraction": 0.01083,
-      "starter_ok": true,
-      "decision": "QUALIFIED_EDGE",
-      "publishAllowed": false,
-      "quarantine_gate": {
-        "sport": "NCAAF",
-        "athlete_or_side": "USU +7",
-        "market": "SPREAD",
-        "publishAllowed": false,
-        "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
-        "paperLearningLogged": true,
-        "net_edge": 0.0,
-        "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
-      },
-      "vetoes": []
-    }
-  ],
+  "pre_kickoff_games_evaluated": 13,
+  "qualified_edges_count": 0,
+  "paper_candidates_count": 0,
+  "passed_candidates_count": 52,
+  "qualified_plays": [],
+  "paper_candidates": [],
   "games": [
     {
       "game_id": "401856873",
@@ -105,11 +38,12 @@
       "kickoff_utc": "2026-11-29T02:00Z",
       "venue": "Casino Del Sol Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "8e5943db63e53ba28efd4defd3ecbe98a6b5a6f37624c8f9f30b713f98758bcd",
+      "phase1_internal_sha256": "f439e5edf0a381cc751c8a2341e5c3ae1bed00c142cf9b688b67c73abd0db737",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 10.033,
+      "mu_margin_internal": 10.473,
       "mu_total_internal": 56.35,
-      "sim_p_home_win": 0.6563,
+      "sim_sd_margin": 15.56,
+      "sim_p_home_win": 0.7459,
       "espn_predictor_home_wp": 0.779,
       "market_snapshot": {
         "books_count": 7,
@@ -121,7 +55,7 @@
         "away_spread_book": "book_75",
         "pin_home_spread_odds": -110.0,
         "pin_away_spread_odds": -109.0,
-        "sp_money_gap_home": -3.0,
+        "sp_money_gap_home": -5.0,
         "total_line": 52.5,
         "over_odds": -108.0,
         "over_book": "book_75",
@@ -129,15 +63,15 @@
         "under_book": "book_49",
         "pin_over_odds": -112.0,
         "pin_under_odds": -112.0,
-        "tot_money_gap_over": 14.0,
+        "tot_money_gap_over": 15.0,
         "home_ml": -332.0,
         "away_ml": 262.0
       },
       "situational_overlay": {
         "weather_altitude": {
-          "wind_mph": 5.5,
-          "gust_mph": 10.3,
-          "temp_f": 59.0,
+          "wind_mph": 4.3,
+          "gust_mph": 8.9,
+          "temp_f": 60.0,
           "precip_prob": 0.0,
           "elevation_ft": 2490.2,
           "weather_total_delta": 0.0,
@@ -162,7 +96,7 @@
         "efficiency_firewall": {
           "away_ypp": 5.511,
           "home_ypp": 6.41,
-          "eff_margin_delta": 2.787,
+          "eff_margin_delta": 3.764,
           "to_luck_regressed_60pct_delta": -0.051
         },
         "qb_injury_portal": {
@@ -175,7 +109,7 @@
           "home_plays_per_game": 69.64,
           "pace_total_delta": 1.4
         },
-        "net_situational_margin_pts": 3.1577,
+        "net_situational_margin_pts": 4.1351,
         "net_situational_total_pts": 1.4
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -189,15 +123,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "ARIZ -9.5",
-          "p_model_internal": 0.48832,
-          "p_model_calibrated": 0.49552,
+          "p_model_internal": 0.50992,
+          "p_model_calibrated": 0.50207,
           "p_market_fair": 0.50109,
+          "half_band_90": 0.03945,
           "hold": 0.0453,
           "best_odds": -108.0,
+          "opp_odds": -109.0,
           "best_book": "book_49",
-          "edge_vs_posted": -0.02371,
-          "edge_vs_fair": -0.00557,
-          "ev_per_unit": -0.04567,
+          "edge_vs_posted": -0.01716,
+          "edge_vs_fair": 0.00098,
+          "ev_per_unit": -0.03305,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -210,10 +146,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -225,15 +162,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "ASU +9.5",
-          "p_model_internal": 0.51168,
-          "p_model_calibrated": 0.50448,
+          "p_model_internal": 0.49008,
+          "p_model_calibrated": 0.49793,
           "p_market_fair": 0.49891,
+          "half_band_90": 0.03945,
           "hold": 0.0453,
           "best_odds": -108.0,
+          "opp_odds": -110.0,
           "best_book": "book_75",
-          "edge_vs_posted": -0.01475,
-          "edge_vs_fair": 0.00557,
-          "ev_per_unit": -0.02841,
+          "edge_vs_posted": -0.0213,
+          "edge_vs_fair": -0.00098,
+          "ev_per_unit": -0.04102,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -246,10 +185,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -261,15 +201,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 52.5",
-          "p_model_internal": 0.56023,
-          "p_model_calibrated": 0.52562,
+          "p_model_internal": 0.58737,
+          "p_model_calibrated": 0.52928,
           "p_market_fair": 0.5,
+          "half_band_90": 0.037,
           "hold": 0.0566,
           "best_odds": -108.0,
+          "opp_odds": -112.0,
           "best_book": "book_75",
-          "edge_vs_posted": 0.00639,
-          "edge_vs_fair": 0.02562,
-          "ev_per_unit": 0.01231,
+          "edge_vs_posted": 0.01005,
+          "edge_vs_fair": 0.02928,
+          "ev_per_unit": 0.01935,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -282,10 +224,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -297,15 +240,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 52.5",
-          "p_model_internal": 0.43977,
-          "p_model_calibrated": 0.47438,
+          "p_model_internal": 0.41263,
+          "p_model_calibrated": 0.47072,
           "p_market_fair": 0.5,
+          "half_band_90": 0.037,
           "hold": 0.0566,
           "best_odds": -107.0,
+          "opp_odds": -112.0,
           "best_book": "book_49",
-          "edge_vs_posted": -0.04253,
-          "edge_vs_fair": -0.02562,
-          "ev_per_unit": -0.08227,
+          "edge_vs_posted": -0.04619,
+          "edge_vs_fair": -0.02928,
+          "ev_per_unit": -0.08935,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -318,10 +263,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -334,22 +280,23 @@
       "kickoff_utc": "2026-11-29T02:00Z",
       "venue": "Allegiant Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "bd0909acb7c97342ac75248bda2d6382c633de1f744f7c7d0a498dc2cd4da624",
+      "phase1_internal_sha256": "66df2dfa304eec9ba46eccc998fba6d4e39a0316608b2bb7b875705118480978",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 7.397,
+      "mu_margin_internal": 7.645,
       "mu_total_internal": 45.527,
-      "sim_p_home_win": 0.62725,
+      "sim_sd_margin": 14.734,
+      "sim_p_home_win": 0.6913,
       "espn_predictor_home_wp": 0.678,
       "market_snapshot": {
         "books_count": 7,
         "has_pinnacle": true,
         "home_spread": -4.0,
-        "home_spread_odds": -110.0,
-        "home_spread_book": "pinnacle",
-        "away_spread_odds": -105.0,
+        "home_spread_odds": -107.0,
+        "home_spread_book": "book_49",
+        "away_spread_odds": -110.0,
         "away_spread_book": "book_75",
-        "pin_home_spread_odds": -110.0,
-        "pin_away_spread_odds": -110.0,
+        "pin_home_spread_odds": -108.0,
+        "pin_away_spread_odds": -112.0,
         "sp_money_gap_home": -16.0,
         "total_line": 44.5,
         "over_odds": -105.0,
@@ -359,8 +306,8 @@
         "pin_over_odds": -110.0,
         "pin_under_odds": -110.0,
         "tot_money_gap_over": -10.0,
-        "home_ml": -192.0,
-        "away_ml": 160.0
+        "home_ml": -182.0,
+        "away_ml": 151.0
       },
       "situational_overlay": {
         "weather_altitude": {
@@ -391,7 +338,7 @@
         "efficiency_firewall": {
           "away_ypp": 5.072,
           "home_ypp": 5.64,
-          "eff_margin_delta": 1.761,
+          "eff_margin_delta": 2.313,
           "to_luck_regressed_60pct_delta": 0.51
         },
         "qb_injury_portal": {
@@ -404,7 +351,7 @@
           "home_plays_per_game": 65.18,
           "pace_total_delta": -1.705
         },
-        "net_situational_margin_pts": 2.4424,
+        "net_situational_margin_pts": 2.995,
         "net_situational_total_pts": -1.7052
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -418,15 +365,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "UNLV -4",
-          "p_model_internal": 0.55515,
-          "p_model_calibrated": 0.49476,
-          "p_market_fair": 0.5,
-          "hold": 0.0476,
-          "best_odds": -110.0,
-          "best_book": "pinnacle",
-          "edge_vs_posted": -0.02905,
-          "edge_vs_fair": -0.00524,
-          "ev_per_unit": -0.05546,
+          "p_model_internal": 0.57687,
+          "p_model_calibrated": 0.51386,
+          "p_market_fair": 0.49567,
+          "half_band_90": 0.04095,
+          "hold": 0.0475,
+          "best_odds": -107.0,
+          "opp_odds": -112.0,
+          "best_book": "book_49",
+          "edge_vs_posted": -0.00305,
+          "edge_vs_fair": 0.01819,
+          "ev_per_unit": -0.0059,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -439,10 +388,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -454,15 +404,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "NEV +4",
-          "p_model_internal": 0.44485,
-          "p_model_calibrated": 0.50524,
-          "p_market_fair": 0.5,
-          "hold": 0.0476,
-          "best_odds": -105.0,
+          "p_model_internal": 0.42313,
+          "p_model_calibrated": 0.48614,
+          "p_market_fair": 0.50433,
+          "half_band_90": 0.04095,
+          "hold": 0.0475,
+          "best_odds": -110.0,
+          "opp_odds": -108.0,
           "best_book": "book_75",
-          "edge_vs_posted": -0.00696,
-          "edge_vs_fair": 0.00524,
-          "ev_per_unit": -0.01358,
+          "edge_vs_posted": -0.03767,
+          "edge_vs_fair": -0.01819,
+          "ev_per_unit": -0.07191,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -475,10 +427,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -490,15 +443,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 44.5",
-          "p_model_internal": 0.49958,
-          "p_model_calibrated": 0.48992,
+          "p_model_internal": 0.51947,
+          "p_model_calibrated": 0.50248,
           "p_market_fair": 0.5,
+          "half_band_90": 0.04171,
           "hold": 0.0476,
           "best_odds": -105.0,
+          "opp_odds": -110.0,
           "best_book": "book_49",
-          "edge_vs_posted": -0.02228,
-          "edge_vs_fair": -0.01008,
-          "ev_per_unit": -0.04349,
+          "edge_vs_posted": -0.00972,
+          "edge_vs_fair": 0.00248,
+          "ev_per_unit": -0.01897,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -511,10 +466,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -526,15 +482,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 44.5",
-          "p_model_internal": 0.50042,
-          "p_model_calibrated": 0.51008,
+          "p_model_internal": 0.48053,
+          "p_model_calibrated": 0.49752,
           "p_market_fair": 0.5,
+          "half_band_90": 0.04171,
           "hold": 0.0476,
           "best_odds": -108.0,
+          "opp_odds": -110.0,
           "best_book": "book_75",
-          "edge_vs_posted": -0.00915,
-          "edge_vs_fair": 0.01008,
-          "ev_per_unit": -0.01762,
+          "edge_vs_posted": -0.02171,
+          "edge_vs_fair": -0.00248,
+          "ev_per_unit": -0.04181,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -547,10 +505,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -563,11 +522,12 @@
       "kickoff_utc": "2026-11-29T02:30Z",
       "venue": "TDECU Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "13cafd36aef8f3c6a2cc1e0e0e3affe74d3896cfb1a985c4e869d25c3f0ba99f",
+      "phase1_internal_sha256": "833c34643cfe87014cd88217c6313039229bacdd80fe930d7c2534ec6079228d",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 6.656,
-      "mu_total_internal": 52.448,
-      "sim_p_home_win": 0.6097,
+      "mu_margin_internal": 6.834,
+      "mu_total_internal": 52.163,
+      "sim_sd_margin": 15.212,
+      "sim_p_home_win": 0.67205,
       "espn_predictor_home_wp": 0.595,
       "market_snapshot": {
         "books_count": 7,
@@ -579,7 +539,7 @@
         "away_spread_book": "book_75",
         "pin_home_spread_odds": -105.0,
         "pin_away_spread_odds": -115.0,
-        "sp_money_gap_home": -16.0,
+        "sp_money_gap_home": -5.0,
         "total_line": 56.5,
         "over_odds": -106.0,
         "over_book": "book_49",
@@ -587,18 +547,18 @@
         "under_book": "pinnacle",
         "pin_over_odds": -112.0,
         "pin_under_odds": -108.0,
-        "tot_money_gap_over": 1.0,
+        "tot_money_gap_over": 5.0,
         "home_ml": -162.0,
         "away_ml": 135.0
       },
       "situational_overlay": {
         "weather_altitude": {
           "wind_mph": 8.3,
-          "gust_mph": 18.3,
-          "temp_f": 66.1,
+          "gust_mph": 19.9,
+          "temp_f": 66.2,
           "precip_prob": 1.0,
           "elevation_ft": 39.4,
-          "weather_total_delta": -0.447,
+          "weather_total_delta": -0.885,
           "altitude_home_edge": 0.0
         },
         "trench_pressure": {
@@ -620,7 +580,7 @@
         "efficiency_firewall": {
           "away_ypp": 5.393,
           "home_ypp": 6.717,
-          "eff_margin_delta": 4.104,
+          "eff_margin_delta": 4.5,
           "to_luck_regressed_60pct_delta": 0.0
         },
         "qb_injury_portal": {
@@ -633,8 +593,8 @@
           "home_plays_per_game": 70.36,
           "pace_total_delta": 2.976
         },
-        "net_situational_margin_pts": 2.2704,
-        "net_situational_total_pts": 2.5295
+        "net_situational_margin_pts": 2.666,
+        "net_situational_total_pts": 2.0918
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
       "candidates": [
@@ -647,15 +607,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "HOU -3.5",
-          "p_model_internal": 0.54941,
-          "p_model_calibrated": 0.48628,
+          "p_model_internal": 0.56817,
+          "p_model_calibrated": 0.50998,
           "p_market_fair": 0.48917,
+          "half_band_90": 0.04166,
           "hold": 0.0471,
           "best_odds": -105.0,
+          "opp_odds": -115.0,
           "best_book": "pinnacle",
-          "edge_vs_posted": -0.02592,
-          "edge_vs_fair": -0.00289,
-          "ev_per_unit": -0.0506,
+          "edge_vs_posted": -0.00222,
+          "edge_vs_fair": 0.02081,
+          "ev_per_unit": -0.00432,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -668,10 +630,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -683,15 +646,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "BAY +3.5",
-          "p_model_internal": 0.45059,
-          "p_model_calibrated": 0.51372,
+          "p_model_internal": 0.43183,
+          "p_model_calibrated": 0.49002,
           "p_market_fair": 0.51083,
+          "half_band_90": 0.04166,
           "hold": 0.0471,
           "best_odds": -112.0,
+          "opp_odds": -105.0,
           "best_book": "book_75",
-          "edge_vs_posted": -0.01458,
-          "edge_vs_fair": 0.00289,
-          "ev_per_unit": -0.0276,
+          "edge_vs_posted": -0.03828,
+          "edge_vs_fair": -0.02081,
+          "ev_per_unit": -0.07246,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -704,10 +669,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -719,15 +685,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 56.5",
-          "p_model_internal": 0.39496,
-          "p_model_calibrated": 0.48348,
+          "p_model_internal": 0.38883,
+          "p_model_calibrated": 0.47287,
           "p_market_fair": 0.50433,
+          "half_band_90": 0.03398,
           "hold": 0.0475,
           "best_odds": -106.0,
+          "opp_odds": -108.0,
           "best_book": "book_49",
-          "edge_vs_posted": -0.03108,
-          "edge_vs_fair": -0.02085,
-          "ev_per_unit": -0.06041,
+          "edge_vs_posted": -0.04169,
+          "edge_vs_fair": -0.03146,
+          "ev_per_unit": -0.08103,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -740,10 +708,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -755,15 +724,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 56.5",
-          "p_model_internal": 0.60504,
-          "p_model_calibrated": 0.51652,
+          "p_model_internal": 0.61117,
+          "p_model_calibrated": 0.52713,
           "p_market_fair": 0.49567,
+          "half_band_90": 0.03398,
           "hold": 0.0475,
           "best_odds": -108.0,
+          "opp_odds": -112.0,
           "best_book": "pinnacle",
-          "edge_vs_posted": -0.00271,
-          "edge_vs_fair": 0.02085,
-          "ev_per_unit": -0.00522,
+          "edge_vs_posted": 0.0079,
+          "edge_vs_fair": 0.03146,
+          "ev_per_unit": 0.01521,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -776,10 +747,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -792,11 +764,12 @@
       "kickoff_utc": "2026-11-29T02:30Z",
       "venue": "Maverik Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "d1dceea5dd33e4ee9cba3ab9534480a5e59200fd2b971c7349d2eacc53367654",
+      "phase1_internal_sha256": "b2978fa0bdfc113625d0e3207217192a124bffb69ef5f758582f55b46572a77b",
       "conservation_residual": 0.0,
       "mu_margin_internal": -4.118,
       "mu_total_internal": 52.425,
-      "sim_p_home_win": 0.43775,
+      "sim_sd_margin": 15.318,
+      "sim_p_home_win": 0.3839,
       "espn_predictor_home_wp": 0.293,
       "market_snapshot": {
         "books_count": 7,
@@ -806,7 +779,7 @@
         "home_spread_book": "book_75",
         "away_spread_odds": -104.0,
         "away_spread_book": "book_49",
-        "pin_home_spread_odds": -115.0,
+        "pin_home_spread_odds": -118.0,
         "pin_away_spread_odds": -105.0,
         "sp_money_gap_home": 28.0,
         "total_line": 53.5,
@@ -816,14 +789,14 @@
         "under_book": "pinnacle",
         "pin_over_odds": -110.0,
         "pin_under_odds": -110.0,
-        "tot_money_gap_over": 11.0,
+        "tot_money_gap_over": -2.0,
         "home_ml": 220.0,
         "away_ml": -275.0
       },
       "situational_overlay": {
         "weather_altitude": {
-          "wind_mph": 2.9,
-          "gust_mph": 5.4,
+          "wind_mph": 3.2,
+          "gust_mph": 3.1,
           "temp_f": 35.7,
           "precip_prob": 0.0,
           "elevation_ft": 4775.0,
@@ -876,18 +849,20 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "USU +7",
-          "p_model_internal": 0.58449,
-          "p_model_calibrated": 0.54873,
-          "p_market_fair": 0.51083,
-          "hold": 0.0471,
+          "p_model_internal": 0.5888,
+          "p_model_calibrated": 0.54346,
+          "p_market_fair": 0.51381,
+          "half_band_90": 0.04005,
+          "hold": 0.0535,
           "best_odds": -112.0,
+          "opp_odds": -105.0,
           "best_book": "book_75",
-          "edge_vs_posted": 0.02043,
-          "edge_vs_fair": 0.0379,
-          "ev_per_unit": 0.03867,
-          "kelly_fraction": 0.01083,
+          "edge_vs_posted": 0.01516,
+          "edge_vs_fair": 0.02965,
+          "ev_per_unit": 0.02869,
+          "kelly_fraction": 0.0,
           "starter_ok": true,
-          "decision": "QUALIFIED_EDGE",
+          "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
@@ -897,9 +872,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
-          "vetoes": []
+          "vetoes": [
+            "FAIL_DROPCONNECT_CI_GATE:0.5211<0.5433",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
         },
         {
           "game_id": "401860928",
@@ -910,15 +888,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "TXST -7",
-          "p_model_internal": 0.41551,
-          "p_model_calibrated": 0.45127,
-          "p_market_fair": 0.48917,
-          "hold": 0.0471,
+          "p_model_internal": 0.4112,
+          "p_model_calibrated": 0.45654,
+          "p_market_fair": 0.48619,
+          "half_band_90": 0.04005,
+          "hold": 0.0535,
           "best_odds": -104.0,
+          "opp_odds": -118.0,
           "best_book": "book_49",
-          "edge_vs_posted": -0.05853,
-          "edge_vs_fair": -0.0379,
-          "ev_per_unit": -0.11482,
+          "edge_vs_posted": -0.05326,
+          "edge_vs_fair": -0.02965,
+          "ev_per_unit": -0.10448,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -931,10 +911,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -946,15 +927,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 53.5",
-          "p_model_internal": 0.45449,
-          "p_model_calibrated": 0.50224,
+          "p_model_internal": 0.46583,
+          "p_model_calibrated": 0.48978,
           "p_market_fair": 0.5,
+          "half_band_90": 0.03504,
           "hold": 0.0476,
           "best_odds": -108.0,
+          "opp_odds": -110.0,
           "best_book": "book_75",
-          "edge_vs_posted": -0.01699,
-          "edge_vs_fair": 0.00224,
-          "ev_per_unit": -0.03272,
+          "edge_vs_posted": -0.02945,
+          "edge_vs_fair": -0.01022,
+          "ev_per_unit": -0.05672,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -967,10 +950,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -982,15 +966,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 53.5",
-          "p_model_internal": 0.54551,
-          "p_model_calibrated": 0.49776,
+          "p_model_internal": 0.53417,
+          "p_model_calibrated": 0.51022,
           "p_market_fair": 0.5,
+          "half_band_90": 0.03504,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "pinnacle",
-          "edge_vs_posted": -0.02605,
-          "edge_vs_fair": -0.00224,
-          "ev_per_unit": -0.04973,
+          "edge_vs_posted": -0.01359,
+          "edge_vs_fair": 0.01022,
+          "ev_per_unit": -0.02594,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1003,10 +989,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -1019,23 +1006,24 @@
       "kickoff_utc": "2026-11-29T03:00Z",
       "venue": "Valley Children's Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "60f28c12307a040fb8339e06aa55e6e98ff30f1e251dd517e23d5d96c8db8c5b",
+      "phase1_internal_sha256": "749c834f5b4a6e77800f52a2bcce80cba4742fb5ab23f7b8ba9bf53d28a1ac34",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 2.767,
+      "mu_margin_internal": 2.66,
       "mu_total_internal": 58.131,
-      "sim_p_home_win": 0.5437,
+      "sim_sd_margin": 15.752,
+      "sim_p_home_win": 0.5687,
       "espn_predictor_home_wp": 0.512,
       "market_snapshot": {
         "books_count": 7,
         "has_pinnacle": true,
         "home_spread": -1.5,
-        "home_spread_odds": -108.0,
-        "home_spread_book": "book_49",
+        "home_spread_odds": -102.0,
+        "home_spread_book": "book_68",
         "away_spread_odds": -110.0,
         "away_spread_book": "book_30",
         "pin_home_spread_odds": -109.0,
         "pin_away_spread_odds": -111.0,
-        "sp_money_gap_home": -8.0,
+        "sp_money_gap_home": -7.0,
         "total_line": 56.5,
         "over_odds": -110.0,
         "over_book": "pinnacle",
@@ -1043,15 +1031,15 @@
         "under_book": "book_30",
         "pin_over_odds": -110.0,
         "pin_under_odds": -115.0,
-        "tot_money_gap_over": 31.0,
-        "home_ml": -118.0,
+        "tot_money_gap_over": 29.0,
+        "home_ml": -119.0,
         "away_ml": -102.0
       },
       "situational_overlay": {
         "weather_altitude": {
-          "wind_mph": 4.3,
-          "gust_mph": 8.5,
-          "temp_f": 49.4,
+          "wind_mph": 4.1,
+          "gust_mph": 9.6,
+          "temp_f": 50.5,
           "precip_prob": 0.0,
           "elevation_ft": 308.4,
           "weather_total_delta": 0.0,
@@ -1076,7 +1064,7 @@
         "efficiency_firewall": {
           "away_ypp": 6.81,
           "home_ypp": 5.902,
-          "eff_margin_delta": -2.815,
+          "eff_margin_delta": -3.051,
           "to_luck_regressed_60pct_delta": 0.203
         },
         "qb_injury_portal": {
@@ -1089,7 +1077,7 @@
           "home_plays_per_game": 60.27,
           "pace_total_delta": -0.638
         },
-        "net_situational_margin_pts": -2.6428,
+        "net_situational_margin_pts": -2.8792,
         "net_situational_total_pts": -0.6384
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -1103,15 +1091,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "FRES -1.5",
-          "p_model_internal": 0.5239,
-          "p_model_calibrated": 0.49518,
+          "p_model_internal": 0.52868,
+          "p_model_calibrated": 0.50441,
           "p_market_fair": 0.49784,
+          "half_band_90": 0.03892,
           "hold": 0.0476,
-          "best_odds": -108.0,
-          "best_book": "book_49",
-          "edge_vs_posted": -0.02405,
-          "edge_vs_fair": -0.00266,
-          "ev_per_unit": -0.04632,
+          "best_odds": -102.0,
+          "opp_odds": -111.0,
+          "best_book": "book_68",
+          "edge_vs_posted": -0.00054,
+          "edge_vs_fair": 0.00657,
+          "ev_per_unit": -0.00107,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1124,10 +1114,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1139,15 +1130,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "ORST +1.5",
-          "p_model_internal": 0.4761,
-          "p_model_calibrated": 0.50482,
+          "p_model_internal": 0.47132,
+          "p_model_calibrated": 0.49559,
           "p_market_fair": 0.50216,
+          "half_band_90": 0.03892,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -109.0,
           "best_book": "book_30",
-          "edge_vs_posted": -0.01899,
-          "edge_vs_fair": 0.00266,
-          "ev_per_unit": -0.03625,
+          "edge_vs_posted": -0.02822,
+          "edge_vs_fair": -0.00657,
+          "ev_per_unit": -0.05387,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1160,10 +1153,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1175,15 +1169,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 56.5",
-          "p_model_internal": 0.5165,
-          "p_model_calibrated": 0.52461,
+          "p_model_internal": 0.53441,
+          "p_model_calibrated": 0.51462,
           "p_market_fair": 0.49477,
+          "half_band_90": 0.03492,
           "hold": 0.0587,
           "best_odds": -110.0,
+          "opp_odds": -115.0,
           "best_book": "pinnacle",
-          "edge_vs_posted": 0.0008,
-          "edge_vs_fair": 0.02984,
-          "ev_per_unit": 0.00153,
+          "edge_vs_posted": -0.00919,
+          "edge_vs_fair": 0.01985,
+          "ev_per_unit": -0.01754,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1196,10 +1192,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1211,15 +1208,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 56.5",
-          "p_model_internal": 0.4835,
-          "p_model_calibrated": 0.47539,
+          "p_model_internal": 0.46559,
+          "p_model_calibrated": 0.48538,
           "p_market_fair": 0.50523,
+          "half_band_90": 0.03492,
           "hold": 0.0587,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "book_30",
-          "edge_vs_posted": -0.04842,
-          "edge_vs_fair": -0.02984,
-          "ev_per_unit": -0.09244,
+          "edge_vs_posted": -0.03843,
+          "edge_vs_fair": -0.01985,
+          "ev_per_unit": -0.07337,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1232,10 +1231,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -1248,11 +1248,12 @@
       "kickoff_utc": "2026-11-29T04:00Z",
       "venue": "Clarence T.C. Ching Athletics Complex",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "ff84485d94346e4a37b8a08626eb00fa7d3ecd1b0a3f6d28dc226b8b8eea6aec",
+      "phase1_internal_sha256": "ed11146d6dc3aed9bf98a216dbf039798c524643c14ed0a015c4420743ccf0c3",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 8.903,
+      "mu_margin_internal": 9.055,
       "mu_total_internal": 43.991,
-      "sim_p_home_win": 0.6595,
+      "sim_sd_margin": 14.467,
+      "sim_p_home_win": 0.7316,
       "espn_predictor_home_wp": 0.939,
       "market_snapshot": {
         "books_count": 7,
@@ -1260,11 +1261,11 @@
         "home_spread": -13.5,
         "home_spread_odds": -100.0,
         "home_spread_book": "book_69",
-        "away_spread_odds": -108.0,
-        "away_spread_book": "pinnacle",
-        "pin_home_spread_odds": -112.0,
-        "pin_away_spread_odds": -108.0,
-        "sp_money_gap_home": 14.0,
+        "away_spread_odds": -109.0,
+        "away_spread_book": "book_49",
+        "pin_home_spread_odds": -108.0,
+        "pin_away_spread_odds": -112.0,
+        "sp_money_gap_home": 12.0,
         "total_line": 39.5,
         "over_odds": -110.0,
         "over_book": "book_49",
@@ -1272,7 +1273,7 @@
         "under_book": "book_68",
         "pin_over_odds": -111.0,
         "pin_under_odds": -109.0,
-        "tot_money_gap_over": -6.0,
+        "tot_money_gap_over": -2.0,
         "home_ml": -580.0,
         "away_ml": 425.0
       },
@@ -1305,7 +1306,7 @@
         "efficiency_firewall": {
           "away_ypp": 4.49,
           "home_ypp": 4.879,
-          "eff_margin_delta": 1.206,
+          "eff_margin_delta": 1.544,
           "to_luck_regressed_60pct_delta": 0.0
         },
         "qb_injury_portal": {
@@ -1318,7 +1319,7 @@
           "home_plays_per_game": 70.64,
           "pace_total_delta": -0.176
         },
-        "net_situational_margin_pts": 0.4057,
+        "net_situational_margin_pts": 0.7441,
         "net_situational_total_pts": -1.2526
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -1332,15 +1333,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "HAW -13.5",
-          "p_model_internal": 0.37469,
-          "p_model_calibrated": 0.49226,
-          "p_market_fair": 0.50433,
+          "p_model_internal": 0.37052,
+          "p_model_calibrated": 0.46331,
+          "p_market_fair": 0.49567,
+          "half_band_90": 0.0404,
           "hold": 0.0475,
           "best_odds": -100.0,
+          "opp_odds": -112.0,
           "best_book": "book_69",
-          "edge_vs_posted": -0.00774,
-          "edge_vs_fair": -0.01207,
-          "ev_per_unit": -0.01548,
+          "edge_vs_posted": -0.03669,
+          "edge_vs_fair": -0.03236,
+          "ev_per_unit": -0.07338,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1353,10 +1356,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1368,15 +1372,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "SAC +13.5",
-          "p_model_internal": 0.62531,
-          "p_model_calibrated": 0.50774,
-          "p_market_fair": 0.49567,
+          "p_model_internal": 0.62948,
+          "p_model_calibrated": 0.53669,
+          "p_market_fair": 0.50433,
+          "half_band_90": 0.0404,
           "hold": 0.0475,
-          "best_odds": -108.0,
-          "best_book": "pinnacle",
-          "edge_vs_posted": -0.01149,
-          "edge_vs_fair": 0.01207,
-          "ev_per_unit": -0.02213,
+          "best_odds": -109.0,
+          "opp_odds": -108.0,
+          "best_book": "book_49",
+          "edge_vs_posted": 0.01516,
+          "edge_vs_fair": 0.03236,
+          "ev_per_unit": 0.02907,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1389,10 +1395,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "FAIL_DROPCONNECT_CI_GATE:0.4889<0.5365",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1404,15 +1411,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 39.5",
-          "p_model_internal": 0.57672,
-          "p_model_calibrated": 0.51031,
+          "p_model_internal": 0.60844,
+          "p_model_calibrated": 0.53189,
           "p_market_fair": 0.50216,
+          "half_band_90": 0.03832,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -109.0,
           "best_book": "book_49",
-          "edge_vs_posted": -0.0135,
-          "edge_vs_fair": 0.00815,
-          "ev_per_unit": -0.02577,
+          "edge_vs_posted": 0.00808,
+          "edge_vs_fair": 0.02973,
+          "ev_per_unit": 0.01543,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1425,10 +1434,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1440,15 +1450,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 39.5",
-          "p_model_internal": 0.42328,
-          "p_model_calibrated": 0.48969,
+          "p_model_internal": 0.39156,
+          "p_model_calibrated": 0.46811,
           "p_market_fair": 0.49784,
+          "half_band_90": 0.03832,
           "hold": 0.0476,
           "best_odds": -108.0,
+          "opp_odds": -111.0,
           "best_book": "book_68",
-          "edge_vs_posted": -0.02954,
-          "edge_vs_fair": -0.00815,
-          "ev_per_unit": -0.05689,
+          "edge_vs_posted": -0.05112,
+          "edge_vs_fair": -0.02973,
+          "ev_per_unit": -0.09845,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1461,10 +1473,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -1477,16 +1490,17 @@
       "kickoff_utc": "2026-12-05T00:00Z",
       "venue": "Williams Stadium (VA)",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "60fd6109223bb1482387570db757b5ca5dc51dec22a54910b28ca5a173a0b859",
+      "phase1_internal_sha256": "ee2f74baee424e138b3770c648e4f07b9a87c0e5acc3b5f1181b7e5003f70dcd",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 9.736,
+      "mu_margin_internal": 9.886,
       "mu_total_internal": 44.432,
-      "sim_p_home_win": 0.6797,
+      "sim_sd_margin": 14.409,
+      "sim_p_home_win": 0.7496,
       "espn_predictor_home_wp": 0.824,
       "market_snapshot": {
         "books_count": 1,
         "has_pinnacle": false,
-        "home_spread": -12.5,
+        "home_spread": -13.5,
         "home_spread_odds": -110.0,
         "home_spread_book": "draftkings",
         "away_spread_odds": -110.0,
@@ -1502,8 +1516,8 @@
         "pin_over_odds": -110.0,
         "pin_under_odds": -110.0,
         "tot_money_gap_over": 0.0,
-        "home_ml": -485.0,
-        "away_ml": 370.0
+        "home_ml": -550.0,
+        "away_ml": 410.0
       },
       "situational_overlay": {
         "weather_altitude": {
@@ -1534,7 +1548,7 @@
         "efficiency_firewall": {
           "away_ypp": 6.402,
           "home_ypp": 6.64,
-          "eff_margin_delta": 0.738,
+          "eff_margin_delta": 1.07,
           "to_luck_regressed_60pct_delta": 0.763
         },
         "qb_injury_portal": {
@@ -1547,7 +1561,7 @@
           "home_plays_per_game": 64.09,
           "pace_total_delta": -2.596
         },
-        "net_situational_margin_pts": 1.8102,
+        "net_situational_margin_pts": 2.1426,
         "net_situational_total_pts": -7.7002
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -1560,33 +1574,36 @@
           "kickoff_utc": "2026-12-05T00:00Z",
           "market": "SPREAD",
           "side": "HOME",
-          "selection": "LIB -12.5",
-          "p_model_internal": 0.41597,
-          "p_model_calibrated": 0.48372,
+          "selection": "LIB -13.5",
+          "p_model_internal": 0.3868,
+          "p_model_calibrated": 0.46767,
           "p_market_fair": 0.5,
+          "half_band_90": 0.04263,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.04009,
-          "edge_vs_fair": -0.01628,
-          "ev_per_unit": -0.07653,
+          "edge_vs_posted": -0.05614,
+          "edge_vs_fair": -0.03233,
+          "ev_per_unit": -0.10718,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "LIB -12.5",
+            "athlete_or_side": "LIB -13.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1597,33 +1614,36 @@
           "kickoff_utc": "2026-12-05T00:00Z",
           "market": "SPREAD",
           "side": "AWAY",
-          "selection": "JXST +12.5",
-          "p_model_internal": 0.58403,
-          "p_model_calibrated": 0.51628,
+          "selection": "JXST +13.5",
+          "p_model_internal": 0.6132,
+          "p_model_calibrated": 0.53233,
           "p_market_fair": 0.5,
+          "half_band_90": 0.04263,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.00753,
-          "edge_vs_fair": 0.01628,
-          "ev_per_unit": -0.01437,
+          "edge_vs_posted": 0.00852,
+          "edge_vs_fair": 0.03233,
+          "ev_per_unit": 0.01627,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "JXST +12.5",
+            "athlete_or_side": "JXST +13.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1635,15 +1655,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 52.5",
-          "p_model_internal": 0.31524,
-          "p_model_calibrated": 0.46283,
+          "p_model_internal": 0.29436,
+          "p_model_calibrated": 0.43887,
           "p_market_fair": 0.5,
+          "half_band_90": 0.02993,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.06098,
-          "edge_vs_fair": -0.03717,
-          "ev_per_unit": -0.11642,
+          "edge_vs_posted": -0.08494,
+          "edge_vs_fair": -0.06113,
+          "ev_per_unit": -0.16216,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1656,11 +1678,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1672,15 +1695,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 52.5",
-          "p_model_internal": 0.68476,
-          "p_model_calibrated": 0.53717,
+          "p_model_internal": 0.70564,
+          "p_model_calibrated": 0.56113,
           "p_market_fair": 0.5,
+          "half_band_90": 0.02993,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": 0.01336,
-          "edge_vs_fair": 0.03717,
-          "ev_per_unit": 0.02551,
+          "edge_vs_posted": 0.03732,
+          "edge_vs_fair": 0.06113,
+          "ev_per_unit": 0.07125,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -1693,11 +1718,11 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -1710,33 +1735,34 @@
       "kickoff_utc": "2026-12-05T00:00Z",
       "venue": "Allen E. Paulson Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "a32365a65e6cb09c4ca5ea0551a668968827fa91a346f8068e2c0841650fc744",
+      "phase1_internal_sha256": "ec63d3e6e9ee87f82691fdd26bee8c54ca74e64a5ab3314b2f60823441f65e19",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 4.576,
+      "mu_margin_internal": 4.597,
       "mu_total_internal": 49.794,
-      "sim_p_home_win": 0.57495,
+      "sim_sd_margin": 15.321,
+      "sim_p_home_win": 0.6163,
       "espn_predictor_home_wp": null,
       "market_snapshot": {
-        "books_count": 7,
-        "has_pinnacle": true,
-        "home_spread": -1.5,
+        "books_count": 1,
+        "has_pinnacle": false,
+        "home_spread": -3.5,
         "home_spread_odds": -105.0,
-        "home_spread_book": "book_30",
-        "away_spread_odds": -112.0,
-        "away_spread_book": "pinnacle",
-        "pin_home_spread_odds": -106.0,
-        "pin_away_spread_odds": -112.0,
-        "sp_money_gap_home": -23.0,
-        "total_line": 52.5,
-        "over_odds": -108.0,
-        "over_book": "book_75",
-        "under_odds": -110.0,
-        "under_book": "pinnacle",
-        "pin_over_odds": -110.0,
-        "pin_under_odds": -110.0,
-        "tot_money_gap_over": 16.0,
-        "home_ml": -115.0,
-        "away_ml": -105.0
+        "home_spread_book": "draftkings",
+        "away_spread_odds": -115.0,
+        "away_spread_book": "draftkings",
+        "pin_home_spread_odds": -105.0,
+        "pin_away_spread_odds": -115.0,
+        "sp_money_gap_home": 0.0,
+        "total_line": 50.5,
+        "over_odds": -120.0,
+        "over_book": "draftkings",
+        "under_odds": 100.0,
+        "under_book": "draftkings",
+        "pin_over_odds": -120.0,
+        "pin_under_odds": 100.0,
+        "tot_money_gap_over": 0.0,
+        "home_ml": -155.0,
+        "away_ml": 130.0
       },
       "situational_overlay": {
         "weather_altitude": {
@@ -1767,7 +1793,7 @@
         "efficiency_firewall": {
           "away_ypp": 6.13,
           "home_ypp": 6.092,
-          "eff_margin_delta": -0.118,
+          "eff_margin_delta": -0.071,
           "to_luck_regressed_60pct_delta": -0.458
         },
         "qb_injury_portal": {
@@ -1780,7 +1806,7 @@
           "home_plays_per_game": 67.45,
           "pace_total_delta": -0.179
         },
-        "net_situational_margin_pts": -1.226,
+        "net_situational_margin_pts": -1.1792,
         "net_situational_total_pts": -4.0026
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -1793,32 +1819,36 @@
           "kickoff_utc": "2026-12-05T00:00Z",
           "market": "SPREAD",
           "side": "HOME",
-          "selection": "GASO -1.5",
-          "p_model_internal": 0.55914,
-          "p_model_calibrated": 0.48411,
-          "p_market_fair": 0.49341,
-          "hold": 0.0429,
+          "selection": "GASO -3.5",
+          "p_model_internal": 0.51432,
+          "p_model_calibrated": 0.49622,
+          "p_market_fair": 0.48917,
+          "half_band_90": 0.04148,
+          "hold": 0.0471,
           "best_odds": -105.0,
-          "best_book": "book_30",
-          "edge_vs_posted": -0.02809,
-          "edge_vs_fair": -0.0093,
-          "ev_per_unit": -0.05483,
+          "opp_odds": -115.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.01598,
+          "edge_vs_fair": 0.00705,
+          "ev_per_unit": -0.03119,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "GASO -1.5",
+            "athlete_or_side": "GASO -3.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1829,32 +1859,36 @@
           "kickoff_utc": "2026-12-05T00:00Z",
           "market": "SPREAD",
           "side": "AWAY",
-          "selection": "LT +1.5",
-          "p_model_internal": 0.44086,
-          "p_model_calibrated": 0.51589,
-          "p_market_fair": 0.50659,
-          "hold": 0.0429,
-          "best_odds": -112.0,
-          "best_book": "pinnacle",
-          "edge_vs_posted": -0.01241,
-          "edge_vs_fair": 0.0093,
-          "ev_per_unit": -0.02349,
+          "selection": "LT +3.5",
+          "p_model_internal": 0.48568,
+          "p_model_calibrated": 0.50378,
+          "p_market_fair": 0.51083,
+          "half_band_90": 0.04148,
+          "hold": 0.0471,
+          "best_odds": -115.0,
+          "opp_odds": -105.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.0311,
+          "edge_vs_fair": -0.00705,
+          "ev_per_unit": -0.05815,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "LT +1.5",
+            "athlete_or_side": "LT +3.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1865,32 +1899,36 @@
           "kickoff_utc": "2026-12-05T00:00Z",
           "market": "TOTAL",
           "side": "OVER",
-          "selection": "Over 52.5",
-          "p_model_internal": 0.42012,
-          "p_model_calibrated": 0.50054,
-          "p_market_fair": 0.5,
-          "hold": 0.0476,
-          "best_odds": -108.0,
-          "best_book": "book_75",
-          "edge_vs_posted": -0.01869,
-          "edge_vs_fair": 0.00054,
-          "ev_per_unit": -0.036,
+          "selection": "Over 50.5",
+          "p_model_internal": 0.47544,
+          "p_model_calibrated": 0.50875,
+          "p_market_fair": 0.52174,
+          "half_band_90": 0.03957,
+          "hold": 0.0455,
+          "best_odds": -120.0,
+          "opp_odds": 100.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.0367,
+          "edge_vs_fair": -0.01299,
+          "ev_per_unit": -0.06729,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "Over 52.5",
+            "athlete_or_side": "Over 50.5",
             "market": "TOTAL",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -1901,32 +1939,36 @@
           "kickoff_utc": "2026-12-05T00:00Z",
           "market": "TOTAL",
           "side": "UNDER",
-          "selection": "Under 52.5",
-          "p_model_internal": 0.57988,
-          "p_model_calibrated": 0.49946,
-          "p_market_fair": 0.5,
-          "hold": 0.0476,
-          "best_odds": -110.0,
-          "best_book": "pinnacle",
-          "edge_vs_posted": -0.02435,
-          "edge_vs_fair": -0.00054,
-          "ev_per_unit": -0.04649,
+          "selection": "Under 50.5",
+          "p_model_internal": 0.52456,
+          "p_model_calibrated": 0.49125,
+          "p_market_fair": 0.47826,
+          "half_band_90": 0.03957,
+          "hold": 0.0455,
+          "best_odds": 100.0,
+          "opp_odds": -120.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.00875,
+          "edge_vs_fair": 0.01299,
+          "ev_per_unit": -0.0175,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "Under 52.5",
+            "athlete_or_side": "Under 50.5",
             "market": "TOTAL",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -1939,33 +1981,34 @@
       "kickoff_utc": "2026-12-05T01:00Z",
       "venue": "AT&T Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "c788500e57fa07ae5564a4658b33f84237e8b252c285055082e6a04b24b00b9a",
+      "phase1_internal_sha256": "dc04403363711b71de75a90d2a3bf3628cbf82250f46ebf439df228d2ce7d37f",
       "conservation_residual": 0.0,
-      "mu_margin_internal": 2.047,
+      "mu_margin_internal": 2.438,
       "mu_total_internal": 60.473,
-      "sim_p_home_win": 0.51875,
+      "sim_sd_margin": 15.92,
+      "sim_p_home_win": 0.56065,
       "espn_predictor_home_wp": 0.527,
       "market_snapshot": {
-        "books_count": 7,
-        "has_pinnacle": true,
-        "home_spread": 7.0,
-        "home_spread_odds": -112.0,
-        "home_spread_book": "book_75",
-        "away_spread_odds": -104.0,
-        "away_spread_book": "book_49",
+        "books_count": 1,
+        "has_pinnacle": false,
+        "home_spread": -2.5,
+        "home_spread_odds": -115.0,
+        "home_spread_book": "draftkings",
+        "away_spread_odds": -105.0,
+        "away_spread_book": "draftkings",
         "pin_home_spread_odds": -115.0,
         "pin_away_spread_odds": -105.0,
-        "sp_money_gap_home": 28.0,
-        "total_line": 53.5,
-        "over_odds": -108.0,
-        "over_book": "book_75",
-        "under_odds": -110.0,
-        "under_book": "pinnacle",
-        "pin_over_odds": -110.0,
-        "pin_under_odds": -110.0,
-        "tot_money_gap_over": 11.0,
-        "home_ml": 220.0,
-        "away_ml": -275.0
+        "sp_money_gap_home": 0.0,
+        "total_line": 60.5,
+        "over_odds": -115.0,
+        "over_book": "draftkings",
+        "under_odds": -105.0,
+        "under_book": "draftkings",
+        "pin_over_odds": -115.0,
+        "pin_under_odds": -105.0,
+        "tot_money_gap_over": 0.0,
+        "home_ml": -135.0,
+        "away_ml": 114.0
       },
       "situational_overlay": {
         "weather_altitude": {
@@ -1996,7 +2039,7 @@
         "efficiency_firewall": {
           "away_ypp": 6.609,
           "home_ypp": 6.875,
-          "eff_margin_delta": 0.825,
+          "eff_margin_delta": 1.693,
           "to_luck_regressed_60pct_delta": -0.093
         },
         "qb_injury_portal": {
@@ -2009,7 +2052,7 @@
           "home_plays_per_game": 68.67,
           "pace_total_delta": 0.585
         },
-        "net_situational_margin_pts": 0.0254,
+        "net_situational_margin_pts": 0.8936,
         "net_situational_total_pts": 0.5852
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -2022,31 +2065,37 @@
           "kickoff_utc": "2026-12-05T01:00Z",
           "market": "SPREAD",
           "side": "HOME",
-          "selection": "UTAH +7",
-          "p_model_internal": 0.6916,
-          "p_model_calibrated": 0.571,
+          "selection": "UTAH -2.5",
+          "p_model_internal": 0.50241,
+          "p_model_calibrated": 0.50848,
           "p_market_fair": 0.51083,
+          "half_band_90": 0.03762,
           "hold": 0.0471,
-          "best_odds": -112.0,
-          "best_book": "book_75",
-          "edge_vs_posted": 0.0427,
-          "edge_vs_fair": 0.06017,
-          "ev_per_unit": 0.08082,
-          "kelly_fraction": 0.02263,
+          "best_odds": -115.0,
+          "opp_odds": -105.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.0264,
+          "edge_vs_fair": -0.00235,
+          "ev_per_unit": -0.04936,
+          "kelly_fraction": 0.0,
           "starter_ok": true,
-          "decision": "QUALIFIED_EDGE",
+          "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "UTAH +7",
+            "athlete_or_side": "UTAH -2.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
-          "vetoes": []
+          "vetoes": [
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
         },
         {
           "game_id": "401869533",
@@ -2056,32 +2105,36 @@
           "kickoff_utc": "2026-12-05T01:00Z",
           "market": "SPREAD",
           "side": "AWAY",
-          "selection": "TTU -7",
-          "p_model_internal": 0.3084,
-          "p_model_calibrated": 0.429,
+          "selection": "TTU +2.5",
+          "p_model_internal": 0.49759,
+          "p_model_calibrated": 0.49152,
           "p_market_fair": 0.48917,
+          "half_band_90": 0.03762,
           "hold": 0.0471,
-          "best_odds": -104.0,
-          "best_book": "book_49",
-          "edge_vs_posted": -0.0808,
-          "edge_vs_fair": -0.06017,
-          "ev_per_unit": -0.1585,
+          "best_odds": -105.0,
+          "opp_odds": -115.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.02068,
+          "edge_vs_fair": 0.00235,
+          "ev_per_unit": -0.04037,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "TTU -7",
+            "athlete_or_side": "TTU +2.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2092,31 +2145,37 @@
           "kickoff_utc": "2026-12-05T01:00Z",
           "market": "TOTAL",
           "side": "OVER",
-          "selection": "Over 53.5",
-          "p_model_internal": 0.62021,
-          "p_model_calibrated": 0.53452,
-          "p_market_fair": 0.5,
-          "hold": 0.0476,
-          "best_odds": -108.0,
-          "best_book": "book_75",
-          "edge_vs_posted": 0.01529,
-          "edge_vs_fair": 0.03452,
-          "ev_per_unit": 0.02945,
+          "selection": "Over 60.5",
+          "p_model_internal": 0.49463,
+          "p_model_calibrated": 0.50629,
+          "p_market_fair": 0.51083,
+          "half_band_90": 0.03405,
+          "hold": 0.0471,
+          "best_odds": -115.0,
+          "opp_odds": -105.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.02859,
+          "edge_vs_fair": -0.00454,
+          "ev_per_unit": -0.05346,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "Over 53.5",
+            "athlete_or_side": "Over 60.5",
             "market": "TOTAL",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
-          "vetoes": []
+          "vetoes": [
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
         },
         {
           "game_id": "401869533",
@@ -2126,32 +2185,36 @@
           "kickoff_utc": "2026-12-05T01:00Z",
           "market": "TOTAL",
           "side": "UNDER",
-          "selection": "Under 53.5",
-          "p_model_internal": 0.37979,
-          "p_model_calibrated": 0.46548,
-          "p_market_fair": 0.5,
-          "hold": 0.0476,
-          "best_odds": -110.0,
-          "best_book": "pinnacle",
-          "edge_vs_posted": -0.05833,
-          "edge_vs_fair": -0.03452,
-          "ev_per_unit": -0.11136,
+          "selection": "Under 60.5",
+          "p_model_internal": 0.50537,
+          "p_model_calibrated": 0.49371,
+          "p_market_fair": 0.48917,
+          "half_band_90": 0.03405,
+          "hold": 0.0471,
+          "best_odds": -105.0,
+          "opp_odds": -115.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.01849,
+          "edge_vs_fair": 0.00454,
+          "ev_per_unit": -0.03609,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "Under 53.5",
+            "athlete_or_side": "Under 60.5",
             "market": "TOTAL",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
-            "EDGE_BELOW_CONJUNCTION_FLOOR"
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -2164,16 +2227,17 @@
       "kickoff_utc": "2026-12-05T01:00Z",
       "venue": "Albertsons Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "4356567a1f9c11050b624dbdf84784e1ab4c4f5b5e549b870b02b1e1120320ac",
+      "phase1_internal_sha256": "3c23a43dccd90d023e905e887e3946a4f6ad8bf31d8f2185b0379bf103147ea6",
       "conservation_residual": 0.0,
       "mu_margin_internal": 13.439,
       "mu_total_internal": 58.955,
-      "sim_p_home_win": 0.7028,
+      "sim_sd_margin": 15.65,
+      "sim_p_home_win": 0.8057,
       "espn_predictor_home_wp": 0.908,
       "market_snapshot": {
         "books_count": 1,
         "has_pinnacle": false,
-        "home_spread": -15.5,
+        "home_spread": -14.5,
         "home_spread_odds": -112.0,
         "home_spread_book": "draftkings",
         "away_spread_odds": -108.0,
@@ -2189,8 +2253,8 @@
         "pin_over_odds": -115.0,
         "pin_under_odds": -105.0,
         "tot_money_gap_over": 0.0,
-        "home_ml": -800.0,
-        "away_ml": 550.0
+        "home_ml": -700.0,
+        "away_ml": 500.0
       },
       "situational_overlay": {
         "weather_altitude": {
@@ -2247,33 +2311,36 @@
           "kickoff_utc": "2026-12-05T01:00Z",
           "market": "SPREAD",
           "side": "HOME",
-          "selection": "BOIS -15.5",
-          "p_model_internal": 0.43169,
-          "p_model_calibrated": 0.48975,
+          "selection": "BOIS -14.5",
+          "p_model_internal": 0.45063,
+          "p_model_calibrated": 0.4892,
           "p_market_fair": 0.50433,
+          "half_band_90": 0.04081,
           "hold": 0.0475,
           "best_odds": -112.0,
+          "opp_odds": -108.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.03855,
-          "edge_vs_fair": -0.01458,
-          "ev_per_unit": -0.07297,
+          "edge_vs_posted": -0.0391,
+          "edge_vs_fair": -0.01513,
+          "ev_per_unit": -0.07401,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "BOIS -15.5",
+            "athlete_or_side": "BOIS -14.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2284,33 +2351,36 @@
           "kickoff_utc": "2026-12-05T01:00Z",
           "market": "SPREAD",
           "side": "AWAY",
-          "selection": "SDSU +15.5",
-          "p_model_internal": 0.56831,
-          "p_model_calibrated": 0.51025,
+          "selection": "SDSU +14.5",
+          "p_model_internal": 0.54937,
+          "p_model_calibrated": 0.5108,
           "p_market_fair": 0.49567,
+          "half_band_90": 0.04081,
           "hold": 0.0475,
           "best_odds": -108.0,
+          "opp_odds": -112.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.00898,
-          "edge_vs_fair": 0.01458,
-          "ev_per_unit": -0.0173,
+          "edge_vs_posted": -0.00843,
+          "edge_vs_fair": 0.01513,
+          "ev_per_unit": -0.01624,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
           "publishAllowed": false,
           "quarantine_gate": {
             "sport": "NCAAF",
-            "athlete_or_side": "SDSU +15.5",
+            "athlete_or_side": "SDSU +14.5",
             "market": "SPREAD",
             "publishAllowed": false,
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2322,15 +2392,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 57.5",
-          "p_model_internal": 0.51189,
-          "p_model_calibrated": 0.50965,
+          "p_model_internal": 0.52683,
+          "p_model_calibrated": 0.51534,
           "p_market_fair": 0.51083,
+          "half_band_90": 0.03939,
           "hold": 0.0471,
           "best_odds": -115.0,
+          "opp_odds": -105.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.02523,
-          "edge_vs_fair": -0.00118,
-          "ev_per_unit": -0.04718,
+          "edge_vs_posted": -0.01954,
+          "edge_vs_fair": 0.00451,
+          "ev_per_unit": -0.03654,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2343,11 +2415,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2359,15 +2432,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 57.5",
-          "p_model_internal": 0.48811,
-          "p_model_calibrated": 0.49035,
+          "p_model_internal": 0.47317,
+          "p_model_calibrated": 0.48466,
           "p_market_fair": 0.48917,
+          "half_band_90": 0.03939,
           "hold": 0.0471,
           "best_odds": -105.0,
+          "opp_odds": -115.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.02185,
-          "edge_vs_fair": 0.00118,
-          "ev_per_unit": -0.04265,
+          "edge_vs_posted": -0.02754,
+          "edge_vs_fair": -0.00451,
+          "ev_per_unit": -0.05376,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2380,11 +2455,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -2397,11 +2473,12 @@
       "kickoff_utc": "2026-12-05T17:00Z",
       "venue": "Bank of America Stadium",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "c1e41ac2588ab938011e581a8edfada6079d290dd6f3a209f90f2178bbc0a2a9",
+      "phase1_internal_sha256": "e5ccc5ce75dfb2a208fbf7f65f756005a6ba70ba99025e332e867a9cd5aa066a",
       "conservation_residual": 0.0,
-      "mu_margin_internal": -1.58,
+      "mu_margin_internal": -1.556,
       "mu_total_internal": 61.714,
-      "sim_p_home_win": 0.47855,
+      "sim_sd_margin": 15.98,
+      "sim_p_home_win": 0.4557,
       "espn_predictor_home_wp": 0.604,
       "market_snapshot": {
         "books_count": 1,
@@ -2454,7 +2531,7 @@
         "efficiency_firewall": {
           "away_ypp": 7.525,
           "home_ypp": 7.215,
-          "eff_margin_delta": -0.961,
+          "eff_margin_delta": -0.908,
           "to_luck_regressed_60pct_delta": -0.408
         },
         "qb_injury_portal": {
@@ -2467,7 +2544,7 @@
           "home_plays_per_game": 70.27,
           "pace_total_delta": 0.865
         },
-        "net_situational_margin_pts": -1.2968,
+        "net_situational_margin_pts": -1.244,
         "net_situational_total_pts": 0.8652
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -2481,15 +2558,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "MIA -2.5",
-          "p_model_internal": 0.42496,
-          "p_model_calibrated": 0.50324,
+          "p_model_internal": 0.40487,
+          "p_model_calibrated": 0.49173,
           "p_market_fair": 0.52609,
+          "half_band_90": 0.03637,
           "hold": 0.0446,
           "best_odds": -122.0,
+          "opp_odds": 102.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.04631,
-          "edge_vs_fair": -0.02285,
-          "ev_per_unit": -0.08427,
+          "edge_vs_posted": -0.05782,
+          "edge_vs_fair": -0.03436,
+          "ev_per_unit": -0.10521,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2502,11 +2581,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2518,15 +2598,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "WAKE +2.5",
-          "p_model_internal": 0.57504,
-          "p_model_calibrated": 0.49676,
+          "p_model_internal": 0.59513,
+          "p_model_calibrated": 0.50827,
           "p_market_fair": 0.47391,
+          "half_band_90": 0.03637,
           "hold": 0.0446,
           "best_odds": 102.0,
+          "opp_odds": -122.0,
           "best_book": "draftkings",
-          "edge_vs_posted": 0.00171,
-          "edge_vs_fair": 0.02285,
-          "ev_per_unit": 0.00346,
+          "edge_vs_posted": 0.01322,
+          "edge_vs_fair": 0.03436,
+          "ev_per_unit": 0.02671,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2539,11 +2621,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2555,15 +2638,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 57.5",
-          "p_model_internal": 0.57025,
-          "p_model_calibrated": 0.51358,
+          "p_model_internal": 0.5977,
+          "p_model_calibrated": 0.52779,
           "p_market_fair": 0.5,
+          "half_band_90": 0.03479,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.01023,
-          "edge_vs_fair": 0.01358,
-          "ev_per_unit": -0.01953,
+          "edge_vs_posted": 0.00398,
+          "edge_vs_fair": 0.02779,
+          "ev_per_unit": 0.0076,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2576,11 +2661,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2592,15 +2678,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 57.5",
-          "p_model_internal": 0.42975,
-          "p_model_calibrated": 0.48642,
+          "p_model_internal": 0.4023,
+          "p_model_calibrated": 0.47221,
           "p_market_fair": 0.5,
+          "half_band_90": 0.03479,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.03739,
-          "edge_vs_fair": -0.01358,
-          "ev_per_unit": -0.07138,
+          "edge_vs_posted": -0.0516,
+          "edge_vs_fair": -0.02779,
+          "ev_per_unit": -0.09851,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2613,11 +2701,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
@@ -2630,11 +2719,12 @@
       "kickoff_utc": "2026-12-05T17:00Z",
       "venue": "Ford Field",
       "phase1_sealed": true,
-      "phase1_internal_sha256": "a9949b73578138e5b96c3c13572cdaa2fc91b0e925ba70808ee50ca016d0de27",
+      "phase1_internal_sha256": "f1a3e7765342767abb95b686737275d2e02efd70e1af0e10cf066b5409f19136",
       "conservation_residual": 0.0,
-      "mu_margin_internal": -5.796,
+      "mu_margin_internal": -5.853,
       "mu_total_internal": 53.058,
-      "sim_p_home_win": 0.4106,
+      "sim_sd_margin": 15.555,
+      "sim_p_home_win": 0.3561,
       "espn_predictor_home_wp": 0.284,
       "market_snapshot": {
         "books_count": 1,
@@ -2687,7 +2777,7 @@
         "efficiency_firewall": {
           "away_ypp": 6.311,
           "home_ypp": 4.9,
-          "eff_margin_delta": -4.374,
+          "eff_margin_delta": -4.5,
           "to_luck_regressed_60pct_delta": -0.28
         },
         "qb_injury_portal": {
@@ -2700,7 +2790,7 @@
           "home_plays_per_game": 70.08,
           "pace_total_delta": 1.54
         },
-        "net_situational_margin_pts": -5.0215,
+        "net_situational_margin_pts": -5.1474,
         "net_situational_total_pts": 1.54
       },
       "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
@@ -2714,15 +2804,17 @@
           "market": "SPREAD",
           "side": "HOME",
           "selection": "BUFF +7",
-          "p_model_internal": 0.54959,
-          "p_model_calibrated": 0.50955,
+          "p_model_internal": 0.54848,
+          "p_model_calibrated": 0.51366,
           "p_market_fair": 0.5,
+          "half_band_90": 0.0395,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.01426,
-          "edge_vs_fair": 0.00955,
-          "ev_per_unit": -0.02722,
+          "edge_vs_posted": -0.01015,
+          "edge_vs_fair": 0.01366,
+          "ev_per_unit": -0.01938,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2735,11 +2827,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2751,15 +2844,17 @@
           "market": "SPREAD",
           "side": "AWAY",
           "selection": "TOL -7",
-          "p_model_internal": 0.45041,
-          "p_model_calibrated": 0.49045,
+          "p_model_internal": 0.45152,
+          "p_model_calibrated": 0.48634,
           "p_market_fair": 0.5,
+          "half_band_90": 0.0395,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.03336,
-          "edge_vs_fair": -0.00955,
-          "ev_per_unit": -0.06369,
+          "edge_vs_posted": -0.03747,
+          "edge_vs_fair": -0.01366,
+          "ev_per_unit": -0.07153,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2772,11 +2867,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2788,15 +2884,17 @@
           "market": "TOTAL",
           "side": "OVER",
           "selection": "Over 49.5",
-          "p_model_internal": 0.55313,
-          "p_model_calibrated": 0.51024,
+          "p_model_internal": 0.5831,
+          "p_model_calibrated": 0.52356,
           "p_market_fair": 0.5,
+          "half_band_90": 0.03383,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.01357,
-          "edge_vs_fair": 0.01024,
-          "ev_per_unit": -0.02591,
+          "edge_vs_posted": -0.00025,
+          "edge_vs_fair": 0.02356,
+          "ev_per_unit": -0.00048,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2809,11 +2907,12 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         },
         {
@@ -2825,15 +2924,17 @@
           "market": "TOTAL",
           "side": "UNDER",
           "selection": "Under 49.5",
-          "p_model_internal": 0.44687,
-          "p_model_calibrated": 0.48976,
+          "p_model_internal": 0.4169,
+          "p_model_calibrated": 0.47644,
           "p_market_fair": 0.5,
+          "half_band_90": 0.03383,
           "hold": 0.0476,
           "best_odds": -110.0,
+          "opp_odds": -110.0,
           "best_book": "draftkings",
-          "edge_vs_posted": -0.03405,
-          "edge_vs_fair": -0.01024,
-          "ev_per_unit": -0.065,
+          "edge_vs_posted": -0.04737,
+          "edge_vs_fair": -0.02356,
+          "ev_per_unit": -0.09043,
           "kelly_fraction": 0.0,
           "starter_ok": true,
           "decision": "PASS",
@@ -2846,15 +2947,260 @@
             "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
             "paperLearningLogged": true,
             "net_edge": 0.0,
-            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. OOS accuracy 0.5456 < NCAAF floor 0.555.; Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).; Starter / lineup / injury confirmation pending for NCAAF."
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
           },
           "vetoes": [
             "EDGE_BELOW_CONJUNCTION_FLOOR",
-            "INSUFFICIENT_BOOKS_FOR_SHOPPING"
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
+        }
+      ]
+    },
+    {
+      "game_id": "401869532",
+      "matchup": "UNT @ UTSA",
+      "away_name": "North Texas Mean Green",
+      "home_name": "UTSA Roadrunners",
+      "kickoff_utc": "2026-12-06T01:00Z",
+      "venue": "Alamodome",
+      "phase1_sealed": true,
+      "phase1_internal_sha256": "e8f97d608a03f7b40ace126645bb03338ba97e193246a37c69da876533aede3a",
+      "conservation_residual": 0.0,
+      "mu_margin_internal": 2.405,
+      "mu_total_internal": 63.49,
+      "sim_sd_margin": 16.142,
+      "sim_p_home_win": 0.56155,
+      "espn_predictor_home_wp": null,
+      "market_snapshot": {
+        "books_count": 1,
+        "has_pinnacle": false,
+        "home_spread": -7.5,
+        "home_spread_odds": -110.0,
+        "home_spread_book": "draftkings",
+        "away_spread_odds": -110.0,
+        "away_spread_book": "draftkings",
+        "pin_home_spread_odds": -110.0,
+        "pin_away_spread_odds": -110.0,
+        "sp_money_gap_home": 0.0,
+        "total_line": 53.5,
+        "over_odds": -110.0,
+        "over_book": "draftkings",
+        "under_odds": -110.0,
+        "under_book": "draftkings",
+        "pin_over_odds": -110.0,
+        "pin_under_odds": -110.0,
+        "tot_money_gap_over": 0.0,
+        "home_ml": -270.0,
+        "away_ml": 220.0
+      },
+      "situational_overlay": {
+        "weather_altitude": {
+          "wind_mph": 0.0,
+          "gust_mph": 0.0,
+          "temp_f": 72.0,
+          "precip_prob": 0.0,
+          "elevation_ft": 600.0,
+          "weather_total_delta": 0.0,
+          "altitude_home_edge": 0.0
+        },
+        "trench_pressure": {
+          "home_trench_sack_adv": -0.197,
+          "trench_margin_delta": -0.108,
+          "home_sack_rate_est": 0.0493,
+          "away_sack_rate_est": 0.0329,
+          "bk528_home_ncaa_sack_deduction": -14.8376,
+          "bk528_away_ncaa_sack_deduction": -10.2
+        },
+        "rest_travel_rivalry": {
+          "away_rest_days": 7.17,
+          "home_rest_days": 8.33,
+          "rest_margin_delta": 0.175,
+          "away_bowl_bubble_5w": false,
+          "home_bowl_bubble_5w": false,
+          "motivation_margin_delta": 0.0
+        },
+        "efficiency_firewall": {
+          "away_ypp": 7.086,
+          "home_ypp": 6.018,
+          "eff_margin_delta": -3.777,
+          "to_luck_regressed_60pct_delta": 0.102
+        },
+        "qb_injury_portal": {
+          "news_flags_count": 0,
+          "news_flags": [],
+          "qb_or_coach_shock_detected": false
+        },
+        "pace_script": {
+          "away_plays_per_game": 71.91,
+          "home_plays_per_game": 67.58,
+          "pace_total_delta": 1.537
+        },
+        "net_situational_margin_pts": -3.6084,
+        "net_situational_total_pts": 1.5372
+      },
+      "spine_3engine_verdict": "ENGINE1_CALIBRATED_PRIMARY",
+      "candidates": [
+        {
+          "game_id": "401869532",
+          "matchup": "UNT @ UTSA",
+          "away_name": "North Texas Mean Green",
+          "home_name": "UTSA Roadrunners",
+          "kickoff_utc": "2026-12-06T01:00Z",
+          "market": "SPREAD",
+          "side": "HOME",
+          "selection": "UTSA -7.5",
+          "p_model_internal": 0.35383,
+          "p_model_calibrated": 0.45778,
+          "p_market_fair": 0.5,
+          "half_band_90": 0.03816,
+          "hold": 0.0476,
+          "best_odds": -110.0,
+          "opp_odds": -110.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.06603,
+          "edge_vs_fair": -0.04222,
+          "ev_per_unit": -0.12606,
+          "kelly_fraction": 0.0,
+          "starter_ok": true,
+          "decision": "PASS",
+          "publishAllowed": false,
+          "quarantine_gate": {
+            "sport": "NCAAF",
+            "athlete_or_side": "UTSA -7.5",
+            "market": "SPREAD",
+            "publishAllowed": false,
+            "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
+            "paperLearningLogged": true,
+            "net_edge": 0.0,
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
+          },
+          "vetoes": [
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
+        },
+        {
+          "game_id": "401869532",
+          "matchup": "UNT @ UTSA",
+          "away_name": "North Texas Mean Green",
+          "home_name": "UTSA Roadrunners",
+          "kickoff_utc": "2026-12-06T01:00Z",
+          "market": "SPREAD",
+          "side": "AWAY",
+          "selection": "UNT +7.5",
+          "p_model_internal": 0.64617,
+          "p_model_calibrated": 0.54222,
+          "p_market_fair": 0.5,
+          "half_band_90": 0.03816,
+          "hold": 0.0476,
+          "best_odds": -110.0,
+          "opp_odds": -110.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": 0.01841,
+          "edge_vs_fair": 0.04222,
+          "ev_per_unit": 0.03515,
+          "kelly_fraction": 0.0,
+          "starter_ok": true,
+          "decision": "PASS",
+          "publishAllowed": false,
+          "quarantine_gate": {
+            "sport": "NCAAF",
+            "athlete_or_side": "UNT +7.5",
+            "market": "SPREAD",
+            "publishAllowed": false,
+            "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
+            "paperLearningLogged": true,
+            "net_edge": 0.0,
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
+          },
+          "vetoes": [
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
+        },
+        {
+          "game_id": "401869532",
+          "matchup": "UNT @ UTSA",
+          "away_name": "North Texas Mean Green",
+          "home_name": "UTSA Roadrunners",
+          "kickoff_utc": "2026-12-06T01:00Z",
+          "market": "TOTAL",
+          "side": "OVER",
+          "selection": "Over 53.5",
+          "p_model_internal": 0.72721,
+          "p_model_calibrated": 0.56846,
+          "p_market_fair": 0.5,
+          "half_band_90": 0.03042,
+          "hold": 0.0476,
+          "best_odds": -110.0,
+          "opp_odds": -110.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": 0.04465,
+          "edge_vs_fair": 0.06846,
+          "ev_per_unit": 0.08524,
+          "kelly_fraction": 0.0,
+          "starter_ok": true,
+          "decision": "PASS",
+          "publishAllowed": false,
+          "quarantine_gate": {
+            "sport": "NCAAF",
+            "athlete_or_side": "Over 53.5",
+            "market": "TOTAL",
+            "publishAllowed": false,
+            "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
+            "paperLearningLogged": true,
+            "net_edge": 0.0,
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
+          },
+          "vetoes": [
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
+          ]
+        },
+        {
+          "game_id": "401869532",
+          "matchup": "UNT @ UTSA",
+          "away_name": "North Texas Mean Green",
+          "home_name": "UTSA Roadrunners",
+          "kickoff_utc": "2026-12-06T01:00Z",
+          "market": "TOTAL",
+          "side": "UNDER",
+          "selection": "Under 53.5",
+          "p_model_internal": 0.27279,
+          "p_model_calibrated": 0.43154,
+          "p_market_fair": 0.5,
+          "half_band_90": 0.03042,
+          "hold": 0.0476,
+          "best_odds": -110.0,
+          "opp_odds": -110.0,
+          "best_book": "draftkings",
+          "edge_vs_posted": -0.09227,
+          "edge_vs_fair": -0.06846,
+          "ev_per_unit": -0.17615,
+          "kelly_fraction": 0.0,
+          "starter_ok": true,
+          "decision": "PASS",
+          "publishAllowed": false,
+          "quarantine_gate": {
+            "sport": "NCAAF",
+            "athlete_or_side": "Under 53.5",
+            "market": "TOTAL",
+            "publishAllowed": false,
+            "decision": "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE",
+            "paperLearningLogged": true,
+            "net_edge": 0.0,
+            "reason": "Quarantined (TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING): NCAAF official paid pick blocked to prevent uncalibrated volume. Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).; Starter / lineup / injury confirmation pending for NCAAF."
+          },
+          "vetoes": [
+            "EDGE_BELOW_CONJUNCTION_FLOOR",
+            "INSUFFICIENT_BOOKS_FOR_SHOPPING",
+            "PASS_EXTRA_SPORT_CALIBRATION_QUARANTINE"
           ]
         }
       ]
     }
   ],
-  "pre_kickoff_slate_receipt_sha256": "7cb9fcf6ed339b4e2807039bd231b917eeac92da94ddcc7f03650be121d7640d"
+  "pre_kickoff_slate_receipt_sha256": "c6db3456d3234e58450fddadea9e75e57439efa1d488e233b718bad95097f4f9"
 }

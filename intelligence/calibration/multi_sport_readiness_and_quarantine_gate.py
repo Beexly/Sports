@@ -114,9 +114,10 @@ def evaluate_sport_market_readiness(
     sport_u = (sport or "").strip().upper() or "UNKNOWN"
     policy = get_sport_policy(sport_u)
     spine = dict(spine_status or {})
-    spine_age_hours = float(spine.get("spine_age_hours", 999.0))
+    raw_age = spine.get("spine_age_hours")
+    spine_age_hours = float(raw_age) if raw_age is not None else 999.0
     starter_confirmed = bool(spine.get("starter_or_lineup_confirmed", False))
-    spine_healthy = bool(spine.get("spine_healthy", False)) and spine_age_hours <= 18.0
+    spine_healthy = bool(spine.get("spine_healthy", False)) and (0.0 <= spine_age_hours <= 18.0)
 
     if not spine_healthy:
         return {
@@ -149,8 +150,8 @@ def evaluate_sport_market_readiness(
         reasons.append(f"Walk-forward Brier {wf_brier:.5f} >= market baseline {mkt_brier:.5f}.")
     if wf_acc < float(policy["min_walkforward_accuracy"]):
         reasons.append(f"OOS accuracy {wf_acc:.4f} < {sport_u} floor {policy['min_walkforward_accuracy']:.3f}.")
-    if eligible_flag is False:
-        reasons.append("Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).")
+    if eligible_flag is not True:
+        reasons.append("Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).")
     if policy["requires_starter_confirmation"] and not starter_confirmed:
         reasons.append(f"Starter / lineup / injury confirmation pending for {sport_u}.")
 
@@ -219,13 +220,34 @@ def evaluate_extra_sport_candidate_ticket(
             "reason": "Missing two-sided de-vigged American odds (`INV-5`).",
         }
 
+    o1 = float(over_odds)
+    o2 = float(under_odds)
+    if abs(o1) < 100.0 or abs(o2) < 100.0:
+        return {
+            "sport": sport_u,
+            "athlete_or_side": candidate.get("athlete") or candidate.get("selection") or "unknown",
+            "market": candidate.get("market"),
+            "publishAllowed": False,
+            "decision": "PASS_INVALID_AMERICAN_ODDS",
+            "paperLearningLogged": False,
+            "net_edge": 0.0,
+            "reason": f"Invalid American odds (|odds| < 100): side_a={o1}, side_b={o2}.",
+        }
+
+    be_prob = (-o1 / (-o1 + 100.0)) if o1 < 0.0 else (100.0 / (o1 + 100.0))
     cal_p = float(cal_prob)
     mkt_p = float(mkt_fair)
     min_wilson_edge = float(policy["min_wilson_edge"])
-    w_lb = float(wilson_lower_bound(cal_p * max(1, n_oos), max(1, n_oos)))
+    # Never let seasonal n_oos=5000 inflate single-game predictive certainty: prefer explicit p_low_90 or bounded eff_n<=120
+    if candidate.get("p_low_90") is not None:
+        w_lb = float(candidate["p_low_90"])
+    else:
+        eff_n = min(120, max(1, n_oos))
+        w_lb = float(wilson_lower_bound(cal_p * eff_n, eff_n))
     net_edge = cal_p - mkt_p
+    ev_edge_vs_breakeven = cal_p - be_prob
     wilson_edge = w_lb - mkt_p
-    passes = bool(net_edge >= min_wilson_edge and wilson_edge >= min_wilson_edge)
+    passes = bool(ev_edge_vs_breakeven >= 0.005 and net_edge >= min_wilson_edge and wilson_edge >= min_wilson_edge)
 
     return {
         "sport": sport_u,

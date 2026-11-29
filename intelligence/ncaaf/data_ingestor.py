@@ -10,6 +10,7 @@ Sources:
 from __future__ import annotations
 
 import json
+import logging
 import re
 import urllib.parse
 import urllib.request
@@ -17,6 +18,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
+_FETCH_WARNINGS: List[str] = []
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FBS_DATA_PATH = REPO_ROOT / "data" / "ncaaf" / "fbs_games_2026_live.json"
@@ -115,6 +119,23 @@ def _fetch_json(url: str, timeout: int = 12) -> Optional[Dict[str, Any]]:
         req = urllib.request.Request(url, headers=_UA)
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        msg = f"fetch_json failed for {url[:120]}: {type(exc).__name__}: {exc}"
+        logger.warning(msg)
+        if len(_FETCH_WARNINGS) < 50:
+            _FETCH_WARNINGS.append(msg)
+        return None
+
+
+def _parse_utc_dt(raw: Any) -> Optional[datetime]:
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
     except Exception:
         return None
 
@@ -246,7 +267,9 @@ def _fetch_espn_team_stats(team_id: str) -> Tuple[str, Dict[str, Any]]:
             val = _parse_float(st.get("value"))
             if val is not None:
                 flat[f"{cname}.{sname}"] = val
-    gp = max(1.0, flat.get("general.gamesPlayed") or flat.get("miscellaneous.gamesPlayed") or 10.0)
+    raw_gp = flat.get("general.gamesPlayed") or flat.get("passing.teamGamesPlayed") or flat.get("miscellaneous.gamesPlayed")
+    gp_missing = raw_gp is None or raw_gp <= 0.0
+    gp = max(1.0, float(raw_gp) if not gp_missing else 10.0)
     # Derive normalized per-game / per-play metrics
     pass_att = flat.get("passing.passingAttempts") or 0.0
     pass_yds = flat.get("passing.passingYards") or 0.0
@@ -261,11 +284,12 @@ def _fetch_espn_team_stats(team_id: str) -> Tuple[str, Dict[str, Any]]:
     fumbles_lost = flat.get("general.fumblesLost") or 0.0
     ints_forced = flat.get("defensiveInterceptions.interceptions") or 0.0
     fumbles_rec = flat.get("defensive.fumblesRecovered") or flat.get("general.fumblesRecovered") or 0.0
-    rz_pct = flat.get("miscellaneous.redzoneScoringPct") or 0.0
+    rz_pct = flat.get("miscellaneous.redzoneScoringPct")
     third_pct = flat.get("miscellaneous.thirdDownConvPct") or 0.0
     pts_for = flat.get("scoring.totalPoints") or 0.0
     return team_id, {
         "games_played_stat": gp,
+        "games_played_missing": gp_missing,
         "plays_per_game": round(total_plays / gp, 2),
         "yards_per_play": round(total_yds / total_plays, 3),
         "pass_ypa": round(pass_yds / max(1.0, pass_att), 3),
@@ -276,7 +300,7 @@ def _fetch_espn_team_stats(team_id: str) -> Tuple[str, Dict[str, Any]]:
         "sacks_allowed_per_game": round(sacks_allowed / gp, 3),
         "turnovers_committed_per_game": round((ints_thrown + fumbles_lost) / gp, 3),
         "turnovers_forced_per_game": round((ints_forced + fumbles_rec) / gp, 3),
-        "redzone_scoring_pct": round(rz_pct, 2),
+        "redzone_scoring_pct": round(float(rz_pct), 2) if (rz_pct is not None and float(rz_pct) > 0.0) else None,
         "third_down_conv_pct": round(third_pct, 2),
         "stat_ppg": round(pts_for / gp, 2),
     }
@@ -399,33 +423,53 @@ def _parse_action_network_games(an_json: Optional[Dict[str, Any]]) -> List[Dict[
     return out
 
 
+_DISCRIMINATING_SCHOOL_WORDS = {"state", "tech", "northern", "southern", "eastern", "western", "central", "a", "m"}
+
+
+def _names_conflict_on_qualifier(name_a: str, name_b: str) -> bool:
+    wa = set(_norm_name(name_a).split()) & _DISCRIMINATING_SCHOOL_WORDS
+    wb = set(_norm_name(name_b).split()) & _DISCRIMINATING_SCHOOL_WORDS
+    return bool(wa != wb)
+
+
 def _match_an_game(espn_g: Dict[str, Any], an_games: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    e_aw_abbr = _norm_abbr(espn_g["away_abbr"])
-    e_hm_abbr = _norm_abbr(espn_g["home_abbr"])
-    e_aw_name = _norm_name(espn_g["away_name"])
-    e_hm_name = _norm_name(espn_g["home_name"])
-    e_aw_words = set(e_aw_name.split()) - {"state", "university", "of", "the"}
-    e_hm_words = set(e_hm_name.split()) - {"state", "university", "of", "the"}
+    e_aw_abbr = _norm_abbr(espn_g.get("away_abbr") or "")
+    e_hm_abbr = _norm_abbr(espn_g.get("home_abbr") or "")
+    e_aw_name = _norm_name(espn_g.get("away_name") or "")
+    e_hm_name = _norm_name(espn_g.get("home_name") or "")
+    e_dt = _parse_utc_dt(espn_g.get("date_utc"))
     for ag in an_games:
-        if ag["away_abbr"] == e_aw_abbr and ag["home_abbr"] == e_hm_abbr:
-            return ag
-        if (ag["away_abbr"] == e_hm_abbr and ag["home_abbr"] == e_aw_abbr) and e_aw_abbr and e_hm_abbr:
-            # Guard swapped order in AN team array
-            continue
-        if ag["away_name"] and ag["home_name"]:
-            aw_tok = ag["away_name"].split()[0]
-            hm_tok = ag["home_name"].split()[0]
-            if aw_tok in e_aw_name and hm_tok in e_hm_name:
+        # Strict temporal proximity check (prevents matching Week 13 completed games to Week 14 rematches)
+        a_dt = _parse_utc_dt(ag.get("start_time"))
+        if e_dt is not None and a_dt is not None:
+            if abs((a_dt - e_dt).total_seconds()) > 18.0 * 3600.0:
+                continue
+        if (
+            e_aw_abbr
+            and e_hm_abbr
+            and ag.get("away_abbr") == e_aw_abbr
+            and ag.get("home_abbr") == e_hm_abbr
+        ):
+            if not _names_conflict_on_qualifier(e_aw_name, ag.get("away_name") or "") and not _names_conflict_on_qualifier(
+                e_hm_name, ag.get("home_name") or ""
+            ):
                 return ag
-            a_aw_words = set((ag.get("away_display") or ag["away_name"]).split()) - {"state", "university", "of", "the"}
-            a_hm_words = set((ag.get("home_display") or ag["home_name"]).split()) - {"state", "university", "of", "the"}
-            if (e_aw_words & a_aw_words) and (e_hm_words & a_hm_words):
+        if (ag.get("away_abbr") == e_hm_abbr and ag.get("home_abbr") == e_aw_abbr) and e_aw_abbr and e_hm_abbr:
+            continue
+        a_aw_name = _norm_name(ag.get("away_name") or "")
+        a_hm_name = _norm_name(ag.get("home_name") or "")
+        a_aw_disp = _norm_name(ag.get("away_display") or "")
+        a_hm_disp = _norm_name(ag.get("home_display") or "")
+        if a_aw_name and a_hm_name:
+            if (e_aw_name == a_aw_name or (a_aw_disp and e_aw_name.startswith(a_aw_disp + " ") and not _names_conflict_on_qualifier(e_aw_name, a_aw_disp))) and (
+                e_hm_name == a_hm_name or (a_hm_disp and e_hm_name.startswith(a_hm_disp + " ") and not _names_conflict_on_qualifier(e_hm_name, a_hm_disp))
+            ):
                 return ag
     return None
 
 
 def _fetch_nws_hourly_weather(lat: float, lon: float, kickoff_iso: str, elev_ft: float) -> Optional[Dict[str, Any]]:
-    """Fallback to US National Weather Service (`api.weather.gov`) when Open-Meteo is unavailable."""
+    """Fallback to US National Weather Service (`api.weather.gov`) converting local NWS offset timestamps to UTC."""
     headers = {"User-Agent": "GalaxySportsEdge/1.0 (ops@galaxysportsedge.com)", "Accept": "application/geo+json, application/json"}
     try:
         req = urllib.request.Request(f"https://api.weather.gov/points/{float(lat):.4f},{float(lon):.4f}", headers=headers)
@@ -440,27 +484,87 @@ def _fetch_nws_hourly_weather(lat: float, lon: float, kickoff_iso: str, elev_ft:
         periods = (fc.get("properties") or {}).get("periods") or []
         if not periods:
             return None
-        target_prefix = kickoff_iso[:13] if len(kickoff_iso) >= 13 else ""
-        chosen = next((p for p in periods if str(p.get("startTime") or "")[:13] == target_prefix), periods[0])
-        wind_raw = str(chosen.get("windSpeed") or "0").split()[0]
-        wind_val = _parse_float(wind_raw) or 0.0
-        precip_val = _parse_float(((chosen.get("probabilityOfPrecipitation") or {}).get("value"))) or 0.0
-        temp_val = _parse_float(chosen.get("temperature")) or 55.0
+
+        k_dt = _parse_utc_dt(kickoff_iso)
+        chosen = None
+        chosen_dt = None
+        if k_dt is not None:
+            best_diff = float("inf")
+            for p in periods:
+                p_dt = _parse_utc_dt(p.get("startTime"))
+                if p_dt is None:
+                    continue
+                diff = abs((p_dt - k_dt).total_seconds())
+                if diff < best_diff:
+                    best_diff = diff
+                    chosen = p
+                    chosen_dt = p_dt
+            if chosen is None or best_diff > 5400.0:
+                return None
+        else:
+            chosen = periods[0]
+            chosen_dt = _parse_utc_dt(chosen.get("startTime"))
+
+        wind_text = str(chosen.get("windSpeed") or "")
+        wind_nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", wind_text)]
+        if wind_nums:
+            wind_val = sum(wind_nums) / len(wind_nums)
+            gust_val = max(wind_nums)
+        else:
+            wind_val = 0.0
+            gust_val = 0.0
+        raw_precip = _parse_float((chosen.get("probabilityOfPrecipitation") or {}).get("value"))
+        precip_val = float(raw_precip) if raw_precip is not None else 0.0
+        raw_temp = _parse_float(chosen.get("temperature"))
+        temp_val = float(raw_temp) if raw_temp is not None else 55.0
         return {
             "source": "nws_live",
             "weather_available": True,
             "lat": lat,
             "lon": lon,
             "elevation_ft": elev_ft,
-            "forecast_hour_utc": chosen.get("startTime"),
-            "temp_f": float(temp_val),
-            "wind_mph": float(wind_val),
-            "gust_mph": float(wind_val),
-            "precip_prob": float(precip_val),
+            "forecast_hour_utc": chosen_dt.isoformat() if chosen_dt is not None else str(chosen.get("startTime") or ""),
+            "temp_f": temp_val,
+            "wind_mph": round(wind_val, 2),
+            "gust_mph": round(gust_val, 2),
+            "precip_prob": precip_val,
             "precip_mm": 0.4 if precip_val >= 50.0 else 0.0,
         }
-    except Exception:
+    except Exception as exc:
+        logger.warning("NWS weather fetch failed: %s: %s", type(exc).__name__, exc)
         return None
+
+
+def _fail_closed_weather(elev_ft: float, *, lat: Optional[float] = None, lon: Optional[float] = None) -> Dict[str, Any]:
+    out: Dict[str, Any] = {
+        "source": "weather_unavailable_fail_closed",
+        "weather_available": False,
+        "elevation_ft": elev_ft,
+        "wind_mph": 0.0,
+        "gust_mph": 0.0,
+        "temp_f": 55.0,
+        "precip_prob": 0.0,
+        "precip_mm": 0.0,
+    }
+    if lat is not None:
+        out["lat"] = lat
+    if lon is not None:
+        out["lon"] = lon
+    return out
+
+
+_FALLBACK_CITY_COORDS: Dict[Tuple[str, str], Tuple[float, float]] = {
+    ("COLUMBUS", "OH"): (40.001, -83.019),
+    ("SALT LAKE CITY", "UT"): (40.760, -111.849),
+    ("LOGAN", "UT"): (41.751, -111.812),
+    ("STANFORD", "CA"): (37.434, -122.161),
+    ("BERKELEY", "CA"): (37.871, -122.251),
+    ("HONOLULU", "HI"): (21.296, -157.817),
+    ("BOISE", "ID"): (43.603, -116.196),
+    ("LAS VEGAS", "NV"): (36.091, -115.183),
+    ("ORLANDO", "FL"): (28.609, -81.193),
+    ("JACKSONVILLE", "FL"): (30.324, -81.637),
+}
 
 
 def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, Any]:
@@ -482,22 +586,20 @@ def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, An
                 break
     if pick is None and results:
         pick = next((r for r in results if str(r.get("country_code") or "").upper() == "US"), results[0])
-    if not pick:
-        return {
-            "source": "weather_unavailable_fail_closed",
-            "weather_available": False,
-            "elevation_ft": fallback_elev_ft,
-            "wind_mph": 0.0,
-            "gust_mph": 0.0,
-            "temp_f": 55.0,
-            "precip_prob": 0.0,
-            "precip_mm": 0.0,
-        }
 
-    lat = pick.get("latitude")
-    lon = pick.get("longitude")
-    elev_m = _parse_float(pick.get("elevation")) or 0.0
-    elev_ft = max(fallback_elev_ft if (city_u, state_u) in _HIGH_ALT_CITIES_FT else 0.0, round(elev_m * 3.28084, 1))
+    if pick is not None:
+        lat = _parse_float(pick.get("latitude"))
+        lon = _parse_float(pick.get("longitude"))
+        elev_m = _parse_float(pick.get("elevation")) or 0.0
+        elev_ft = max(fallback_elev_ft if (city_u, state_u) in _HIGH_ALT_CITIES_FT else 0.0, round(elev_m * 3.28084, 1))
+    else:
+        coords = _FALLBACK_CITY_COORDS.get((city_u, state_u))
+        lat, lon = (coords[0], coords[1]) if coords else (None, None)
+        elev_ft = fallback_elev_ft
+
+    if lat is None or lon is None:
+        return _fail_closed_weather(elev_ft)
+
     wx = _fetch_json(
         f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
         "&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,precipitation"
@@ -506,25 +608,36 @@ def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, An
     )
     hourly = (wx or {}).get("hourly") or {}
     times = hourly.get("time") or []
-    target_hour = kickoff_iso[:13] + ":00" if len(kickoff_iso) >= 13 else ""
-    idx = times.index(target_hour) if target_hour in times else 0
-    if not times:
-        if lat is not None and lon is not None:
-            nws = _fetch_nws_hourly_weather(float(lat), float(lon), kickoff_iso, elev_ft)
-            if nws is not None:
-                return nws
-        return {
-            "source": "weather_unavailable_fail_closed",
-            "weather_available": False,
-            "lat": lat,
-            "lon": lon,
-            "elevation_ft": elev_ft,
-            "wind_mph": 0.0,
-            "gust_mph": 0.0,
-            "temp_f": 55.0,
-            "precip_prob": 0.0,
-            "precip_mm": 0.0,
-        }
+    k_dt = _parse_utc_dt(kickoff_iso)
+    idx: Optional[int] = None
+    if times:
+        if k_dt is not None:
+            best_i = None
+            best_diff = float("inf")
+            for i_t, t_raw in enumerate(times):
+                t_dt = _parse_utc_dt(str(t_raw))
+                if t_dt is None:
+                    continue
+                diff = abs((t_dt - k_dt).total_seconds())
+                if diff < best_diff:
+                    best_diff = diff
+                    best_i = i_t
+            if best_i is not None and best_diff <= 5400.0:
+                idx = best_i
+        else:
+            idx = 0
+
+    if idx is None:
+        nws = _fetch_nws_hourly_weather(float(lat), float(lon), kickoff_iso, elev_ft)
+        if nws is not None:
+            return nws
+        return _fail_closed_weather(elev_ft, lat=float(lat), lon=float(lon))
+
+    def _idx_val(arr: Any, default: float) -> float:
+        if not isinstance(arr, list) or idx >= len(arr) or arr[idx] is None:
+            return default
+        return float(arr[idx])
+
     return {
         "source": "open_meteo_live",
         "weather_available": True,
@@ -532,11 +645,11 @@ def _fetch_city_weather(city: str, state: str, kickoff_iso: str) -> Dict[str, An
         "lon": lon,
         "elevation_ft": elev_ft,
         "forecast_hour_utc": times[idx],
-        "temp_f": float((hourly.get("temperature_2m") or [55.0])[idx] or 55.0),
-        "wind_mph": float((hourly.get("wind_speed_10m") or [0.0])[idx] or 0.0),
-        "gust_mph": float((hourly.get("wind_gusts_10m") or [0.0])[idx] or 0.0),
-        "precip_prob": float((hourly.get("precipitation_probability") or [0.0])[idx] or 0.0),
-        "precip_mm": float((hourly.get("precipitation") or [0.0])[idx] or 0.0),
+        "temp_f": _idx_val(hourly.get("temperature_2m"), 55.0),
+        "wind_mph": _idx_val(hourly.get("wind_speed_10m"), 0.0),
+        "gust_mph": _idx_val(hourly.get("wind_gusts_10m"), 0.0),
+        "precip_prob": _idx_val(hourly.get("precipitation_probability"), 0.0),
+        "precip_mm": _idx_val(hourly.get("precipitation"), 0.0),
     }
 
 
@@ -583,14 +696,21 @@ def harvest_2026_fbs_and_live_slate(
         if gdt is not None and gdt > now_utc:
             scheduled_today.append(g)
 
-    # Action Network live odds + sharp ticket/money splits across slate date & UTC rollover next day
+    # Action Network live odds + sharp ticket/money splits across ALL scheduled kickoff dates
+    an_dates = {slate_date_yyyymmdd, now_utc.strftime("%Y%m%d")}
     try:
-        an_next_day = (datetime.strptime(slate_date_yyyymmdd, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
+        an_dates.add((datetime.strptime(slate_date_yyyymmdd, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d"))
     except Exception:
-        an_next_day = (now_utc + timedelta(days=1)).strftime("%Y%m%d")
+        pass
+    for g in scheduled_today:
+        g_dt = _parse_utc_dt(g.get("date_utc"))
+        if g_dt is not None:
+            an_dates.add(g_dt.strftime("%Y%m%d"))
+            an_dates.add((g_dt - timedelta(days=1)).strftime("%Y%m%d"))
+
     an_games: List[Dict[str, Any]] = []
     seen_an_ids = set()
-    for d_str in sorted({slate_date_yyyymmdd, now_utc.strftime("%Y%m%d"), an_next_day}):
+    for d_str in sorted(an_dates):
         an_raw = _fetch_json(f"https://api.actionnetwork.com/web/v2/scoreboard/ncaaf?date={d_str}", timeout=15)
         for ag in _parse_action_network_games(an_raw):
             aid = ag.get("an_game_id") or f"{ag.get('away_abbr')}@{ag.get('home_abbr')}"
@@ -640,7 +760,8 @@ def harvest_2026_fbs_and_live_slate(
                 "precip_mm": 0.0,
             }
         else:
-            wx = weather_by_game.get(gid) or {"source": "fallback", "elevation_ft": 600.0, "temp_f": 55.0, "wind_mph": 6.0, "gust_mph": 10.0, "precip_prob": 0.0, "precip_mm": 0.0}
+            elev_fb = _HIGH_ALT_CITIES_FT.get((str(g.get("city") or "").upper(), str(g.get("state") or "").upper()), 600.0)
+            wx = weather_by_game.get(gid) or _fail_closed_weather(elev_fb)
         g["live_enrichment"] = {
             "summary": summ,
             "weather": wx,
