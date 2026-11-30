@@ -1,0 +1,2118 @@
+SOURCE: C:\Users\Garrett\Downloads\ssrn-5400018.pdf
+NAME: ssrn-5400018.pdf
+SHA256: 1e7473020495fd5e1f587e96601dd064ddf3658b61b81042c058c6d4f12924b3
+TOPIC: other
+PAGES_IN_MANIFEST: 51
+EXTRACTED_CHARS: 82745
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Probability and Machine Learning Methods in
+Predictive Modelling: Applications to
+Alternative Data (Sports Analytics)
+SRI SAI ROSHAN REDDY ATLURI
+Date: MAY 2021
+
+
+===== PAGE 2 =====
+
+Contents
+1
+Introduction
+4
+2
+Basic Probability Concepts and Notions
+4
+2.1
+Brieﬂy on Probabilities . . . . . . . . . . . . . . . . . . . . . . . .
+4
+2.2
+Sample Space and Events . . . . . . . . . . . . . . . . . . . . . .
+5
+2.3
+Probabilities and Experiments . . . . . . . . . . . . . . . . . . . .
+5
+2.4
+Conditional Probability
+. . . . . . . . . . . . . . . . . . . . . . .
+5
+2.5
+Independence . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.6
+Total Law of Probability . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.7
+Random Variables and Probability Distributions
+. . . . . . . . .
+7
+2.8
+Moments of Interest
+. . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3
+Relating Notions to Football
+8
+3.1
+Random Variables and Distributions . . . . . . . . . . . . . . . .
+8
+3.2
+Simple Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3
+Analytically Deriving Expressions . . . . . . . . . . . . . . . . . .
+9
+3.4
+Monte-Carlo Simulations with the Simple Model
+. . . . . . . . .
+11
+3.5
+Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13
+4
+DataFrames
+14
+4.1
+Introduction to Variables
+. . . . . . . . . . . . . . . . . . . . . .
+14
+4.2
+DataFrames . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+4.3
+Loading Data Frames Into Python . . . . . . . . . . . . . . . . .
+15
+4.4
+Basic Results From DataFrames
+. . . . . . . . . . . . . . . . . .
+15
+4.5
+Skellam
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+4.6
+The Attacking Strength . . . . . . . . . . . . . . . . . . . . . . .
+20
+4.7
+Summary of Basic Results . . . . . . . . . . . . . . . . . . . . . .
+21
+5
+Regression and Multi-Linear Regression
+22
+5.1
+Predictors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+22
+5.2
+Response
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+22
+5.3
+Collecting Data for Predictors . . . . . . . . . . . . . . . . . . . .
+22
+5.4
+Multi-linear Regression . . . . . . . . . . . . . . . . . . . . . . . .
+26
+5.5
+Regression with Multiple Seasons . . . . . . . . . . . . . . . . . .
+29
+5.6
+Lasso and Ridge Regression . . . . . . . . . . . . . . . . . . . . .
+30
+5.7
+Ridge Regression with Cross-Validation
+. . . . . . . . . . . . . .
+30
+5.8
+Lasso Regression with Cross-Validation
+. . . . . . . . . . . . . .
+31
+5.9
+Optimal Number of Variables . . . . . . . . . . . . . . . . . . . .
+32
+5.10 Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+6
+Random Forest Regressor Model
+33
+6.1
+Training and Test Data
+. . . . . . . . . . . . . . . . . . . . . . .
+34
+6.2
+Random Forest Regressor Model
+. . . . . . . . . . . . . . . . . .
+34
+6.3
+Why did the model perform poorly? . . . . . . . . . . . . . . . .
+34
+6.4
+Solutions and Alternative Approaches? . . . . . . . . . . . . . . .
+35
+1
+
+
+===== PAGE 3 =====
+
+7
+Random Forest Classiﬁcation
+35
+7.1
+New approach . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+36
+7.2
+Preparing Data for Random Forest Classiﬁer
+. . . . . . . . . . .
+36
+7.3
+Performing Random Forest Classiﬁcation
+. . . . . . . . . . . . .
+36
+7.4
+Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+7.5
+Can the model scores be improved? . . . . . . . . . . . . . . . . .
+38
+7.6
+Testing Test Data and Final Results . . . . . . . . . . . . . . . .
+38
+8
+Conclusion
+39
+8.1
+Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+39
+8.2
+Work Appraisal . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+40
+8.3
+Further Improvements . . . . . . . . . . . . . . . . . . . . . . . .
+40
+9
+Appendix
+42
+.A
+Code that is used to extract column names
+. . . . . . . . . . . .
+42
+.B
+Image output which displays the result of the matches . . . . . .
+42
+.C
+Code for the 2019 Poisson Graph . . . . . . . . . . . . . . . . . .
+43
+.D
+Code For How skellam can be used . . . . . . . . . . . . . . . . .
+44
+.E
+Code for the Skellam Graph . . . . . . . . . . . . . . . . . . . . .
+45
+.F
+Output For the Lambda Parameters 2019 . . . . . . . . . . . . .
+45
+.G
+Output For the Lambda Parameters 2020 . . . . . . . . . . . . .
+46
+.H
+Final Merger dataframe . . . . . . . . . . . . . . . . . . . . . . .
+46
+.I
+Code For The Regression For the Larger Data Set
+. . . . . . . .
+47
+.J
+Beta Coeﬃcients For Lasso Regression Before Cross-Validation .
+47
+.K
+Training data for 2018 . . . . . . . . . . . . . . . . . . . . . . . .
+48
+.L
+Training data for 2019 . . . . . . . . . . . . . . . . . . . . . . . .
+49
+.M
+Code For Merging 2019 and 2018 Training data . . . . . . . . . .
+49
+.N
+Merging Data frames for the RTC
+. . . . . . . . . . . . . . . . .
+50
+.O
+Preparing Splitting Process . . . . . . . . . . . . . . . . . . . . .
+50
+2
+
+
+===== PAGE 4 =====
+
+Abstract
+This study applies machine learning techniques to alternative markets, using
+football statistics as a case study in predictive modelling. Beginning with a
+probabilistic framework, we extend the analysis through regression, Ridge and
+Lasso regularisation, and classiﬁcation approaches. Probability theory and sta-
+tistical inference are used to evaluate predictors, quantify uncertainty, and as-
+sess robustness under limited sample conditions. Using Python and large-scale
+football datasets, the project demonstrates how mathematical foundations and
+modern machine learning methods can be combined to extract predictive signals
+from alternative data, oﬀering transferable insights for broader market applica-
+tions.
+3
+
+
+===== PAGE 5 =====
+
+1
+Introduction
+Statistical analysis has been used in a plethora of areas from scientiﬁc studies
+in physics, mathematics and social sciences.
+Used for hypotheses testing, it provides an approximation for unknowns. Statis-
+tical analysis is concerned with interpreting and collecting data across a range
+of topics, using distributions and statistical methods such as regression which
+uses numerical data sets. Regression is classiﬁed as ’supervised’ machine learn-
+ing. There are two types of machine learning, ’supervised’ and ’unsupervised’
+machine learning. However, machine learning and statistics diﬀer and the dif-
+ference is often nuanced, statistical methods are used to make inferences about
+the relationship between the variables and response, whereas machine learning
+models are devised to produce accurate predictions.
+These methods traverse further than just academic study, ﬁnancial institutions
+such as banks are reliant on statistics. Furthermore, the analysis of data extends
+to sports such as football. In this context, it is an industry in its own right;
+which many refer to it as sports betting. The probability of events occurring
+is calculated iteratively by sports betting companies regularly, it is important
+to note that this industry heavily relies on machine learning techniques and
+statistical methods as well.
+But this is not as simple as it may seem, when striving to make accurate predic-
+tions many variables are to be considered. We often may ask questions such as,
+is this model eﬀective? How many variables are required to make an accurate
+prediction? What machine learning techniques should be used? Does the model
+overﬁt the data? The aim of the project is to answer these questions and explore
+the machine learning techniques within Python, while simultaneously building
+on our previous understanding. Firstly we will deﬁne the basis of probability.
+2
+Basic Probability Concepts and Notions
+2.1
+Brieﬂy on Probabilities
+Before any predictions can be made, it is important to understand that the fun-
+damental building blocks for predictions arise from probabilities. The notion of
+probabilities is thought to arise from a random experiment, for example, a coin
+toss or rolling a die. Let us consider an experiment with a coin with two faces
+heads and tails; the outline of the experiment could be to investigate the prob-
+ability of rolling heads or tails. However, we know that on a fair two-sided coin
+the probabilities are P(H) = 1
+2, P(T) = 1
+2 where H = Heads and T = Tails,
+and P denotes the probability. In order to properly deﬁne the probabilities, we
+require a sample space Ω, that is, the set of all possible outcomes. To illustrate
+this, we can re-visit our previous example with the fair coin, in this case, our
+sample space would be deﬁned as the following Ω= {H, T} this is intuitive as
+the only possible outcomes on a fair two-sided coin are just heads or tails. The
+4
+
+
+===== PAGE 6 =====
+
+probabilities are functions whose argument is a subset of Ωso that a number
+p ∈[0, 1] is assigned to this subset. For further details, we can refer to [18].
+2.2
+Sample Space and Events
+What are events? An event is a subset of the sample space Ω, it is usually de-
+noted by a capital letter. The set of all event of the experiment will be denoted
+as ∆. It is required for ∆to contain ∅and Ω, it also must be closed under
+(countable inﬁnite) union and complement. A typical example of ∆is a power
+set of Ω, that is, the set of all the subsets of Ω, often denoted by 2Ω. An event
+A is said to occur if the outcome of the experiment is an element of that subset.
+When A is an event it holds that A ∈∆and so is the event Ac (meaning A does
+not occur). To further illustrate this, we can look at an example with six-sided
+dice where the sample space is deﬁned as Ω= {1, 2, 3, 4, 5, 6} and ∆= 2Ω. We
+can deﬁne A to be an event of rolling an even number, hence set A would be
+deﬁned as follows A = {2, 4, 6} which is the set containing all the even numbers
+from Ω. For more details regarding the sample space and events, we refer the
+reader to [18].
+2.3
+Probabilities and Experiments
+When thinking about probability, one can use the frequentist interpretation of
+probability, namely, assuming an experiment, the probability P of an event A is
+interpreted as the relative frequency of occurrence of this event observed in the
+number of independent trials of this experiment. For example, let n(E) be the
+number of times event E occurs in n independent trials in an experiment, where
+the experiment is not dependent on any future or past experiments. Then we
+can deﬁne the probability of E to be
+P(E) = lim
+n→∞
+n(E)
+n
+,
+so as the number of n trials converges to inﬁnity the number of times the event
+E occurs in the n trials is P(E). For further detail, on the frequentist theory of
+probability, we can refer to [12].
+2.4
+Conditional Probability
+We can now discuss the concept of conditional probability (see also[18]). We
+will discuss the probability of an event given that another event has occurred.
+For example, we can deﬁne the event A = The event of slipping and the event
+B = The event that the ﬂoor is slippery. We can ask the question; what is the
+5
+
+
+===== PAGE 7 =====
+
+probability of the event A given (conditioned on) event B? This is deﬁned as
+P(A|B) = P(A ∩B)
+P(B)
+where P(A ∩B) is the probability of the event A and B both occurring, in our
+case, this is the event of slipping and the ﬂoor being slippery.
+We can also extend the deﬁnition of conditional probability using the frequentist
+interpretation of probability similarly as before,
+P(A|B) = limx→∞
+n(A ∩B)
+n(B)
+= limx→∞
+n(A ∩B)
+n(B)
+= P(A|B)
+P(B)
+we can see here that we derived the conditional probability using this frequentist
+approach.
+2.5
+Independence
+It is important to understand what independence is and how it may aﬀect our
+previous derivations. Firstly, independence can be written as ⊥. If two events
+A and B are independent we can denote this as A ⊥B, it is to say that there
+is no event that is a subset of A and B. This means that the set of A ∩B = ∅
+is an empty set. When this is true the P(A ∩B) = P(A)P(B).
+We say that two events A and B are independent, denoted A ⊥B whenever
+P(A ∩B) = P(A)P(B). If we considered the conditional probability of A given
+B, we would recover the probability of A as it is independent from B, namely
+P(A|B) = P(A ∩B)
+P(B)
+= P(A)P(B)
+P(B)
+= P(A).
+2.6
+Total Law of Probability
+We will brieﬂy state the total law of probability.
+Let A1, A2, . . . , An be a sequence of mutually disjoint events, that is, Ai∩Aj = ∅
+whenever i̸ = j so that Sn
+i=1 Ai = Ω. We also assume that P(Ai) > 0 for each
+i. Such a sequence of events is often referred to as the partition of the sample
+space. Then we can represent the probability of some other event B as
+P(B) =
+n
+X
+k=1
+P(B|Ak)P(Ak).
+The simplest example of a partition of Ωis to take some event A so that P(A) >
+0, and its complement Ac then
+P(B) = P(B|A)P(A) + P(B|Ac)P(Ac)
+We can refer the reader to for further detail[18].
+6
+
+
+===== PAGE 8 =====
+
+2.7
+Random Variables and Probability Distributions
+In this section, we will informally discuss random variables. We are often in-
+terested in a real-valued function of the result of an experiment, this type of
+function can be interpreted as a random variable. A random variable is a func-
+tion X : Ω→R. It is important to distinguish between the type of random
+variables, if the range (image) of this function X is a countable set, then X is
+said to be a discrete random variable; if this is not the case, meaning that the
+range is uncountable, then the random variable X is said to be a continuous
+random variable.
+In discrete random variables we study, so-called, probability mass functions
+deﬁned as
+fX(x) = P(X = x).
+To illustrate this clearly we can look at a classic probability distribution known
+as the Bernoulli distribution, this explores the success and failure of the sample
+space Ω. The PMF (probability mass function) of the Bernoulli distribution
+(with a probability of success is p ∈[0, 1]) is given by px(1 −p)1−x, where X is
+either 1 or 0 denoting success and failure respectively. An important property
+of a discrete random variable is that the sum of all the probabilities is 1, that
+is, P
+x fx(x) = 1.
+Distributions such as Poisson, Bernoulli, Binomial and Geometric distributions
+are thought to be "classical distributions", these are only some of the few "clas-
+sical" distributions.
+In this project, we will particularly concentrate on the
+Poisson distribution.
+We will also discuss Skellam distribution, which is obtained via a diﬀerence of
+two independent Poisson random variables, see also [17].
+2.8
+Moments of Interest
+What are moments? Moments relate to the shape of a function’s graph and these
+are sometimes referred to as shape parameters. In our case, we are interested in
+the ﬁrst-central moment which is the mean written as µ and the second-central
+moment σ2 known as the variance.
+However, it is possible to derive higher
+moments or generally named the kth central moment if needed, where k is an
+integer constant greater than or equal to 1.
+In the case of the simple model we will have ﬁxed values for λX,Y and when
+we explore individual predictors the ﬁrst central moment will be the attacking
+strength of each team, similarly referred to in [5]. For greater detail, on moments
+we can refer to [13].
+Moments such as the ﬁrst and second central moment have key properties. The
+expectation or an average of the random variable X is deﬁned as µ = E[x] this
+is a linear operator which means we can treat constants as scalar multipliers.
+7
+
+
+===== PAGE 9 =====
+
+For example, E[aX] can be expressed as a E[X]. However, on the contrary, the
+variance is not a linear operator for example, V[aX + b] we instead get a2 V[X]
+we can see the constant b, simply put disappears and the constant a transforms
+to a2. This can also be found in [18] greater detail.
+3
+Relating Notions to Football
+3.1
+Random Variables and Distributions
+One can deﬁne a single match to be two discrete random variables X and Y .
+Additionally, we can interpret the random variable X as the home team and the
+random variable Y as the away team. For example, in the context of football,
+the random variable X and Y are deﬁned over the set of integers, which can be
+written as Z. However, negative scores do not arise in football, which requires
+constraints on the integer set; which should only generate positive integer values
+deﬁned as Z+. Lastly, the range of the random variables X and Y is a countable
+set hence, discrete random variables.
+Football scores can be illustrated as independent Poisson distributed random
+variables. The parameter λ quantiﬁes how often an event occurs in relation to
+time. These variables are also independent since the goals scored by team X
+and Y are independent of one another, that is to say, that X⊥Y . The Poisson
+distribution seems to be the most appropriate which concurs with the notions
+in the [5] paper as well.
+The variable λ is the rate at which goals are scored or the mean number of goals
+scored. We can see that the variable λX represents the rate or mean of goals
+scored by the home team and similarly, the variable λY represents the rate or
+mean of goals scored by the away team.
+3.2
+Simple Model
+The simple model will aim to illustrate the most primitive form of score predic-
+tion. Pythonic code will be used to simulate a scoreline between the random
+variable X and the random variable Y . This simulation will produce simple re-
+sults which will help us cement the idea of probabilities, subsequently allowing
+us to analyse the results obtained from these simulations.
+Below, we deﬁned a simulation with variables ’lamX and ’lamY’, where ’lamX’
+represents λX and ’lamY’ represents λY . These are the average goals scored
+by each team, home and away respectively. The simple model distributes the
+variables randomly with Poisson distribution, values for our parameters λX,Y
+are ﬁxed. Each time we execute this code the predicted values for the simulated
+scoreline change, this is due to the function "np.random". Here, we captured
+one particular realization of the model with the given parameters.
+8
+
+
+===== PAGE 10 =====
+
+INPUT:
+import NumPy as np
+def
+simulation (lamX , lamY ) :
+X = np . random . poisson (lamX)
+Y = np . random . poisson (lamY)
+return
+f " Result : X vs Y:
+{X}
+:
+{Y}"
+lamX = 3.0
+lamY = 2.5
+simulation (lamX , lamY)
+OUTPUT:
+Result : X vs Y:
+4: 2
+In this particular realization, the random variable X has an average goal scoring
+rate of 3.0 per match whereas the random variable Y averages a goal scoring rate
+of 2.5 per match. Before, the simulation is conducted we could say on average
+that the random variable X is more likely to win due to a slightly higher average
+rate of goals.
+However, we can explore deﬁned events in the sample space and produce simu-
+lations for these events using the simple model.
+We will have three distinct events, the ﬁrst will be the probability of the random
+variable X scoring more goals than the random variable Y , denoted as the
+following P(X > Y ). The second is the probability that the random variable
+Y scoring more goals than the random variable X, denoted as P(X < Y ). The
+third is the probability that the random variable X scores the same number
+of goals as the random variable Y , denoted as P(X = Y ). Simply, this can
+be interpreted as the event that the random variable X winning, losing and
+drawing (the event of a draw is possible since these are domestic matches).
+3.3
+Analytically Deriving Expressions
+We can derive one of the three events deﬁned above analytically, additionally,
+we will be simulating this event in Python. Firstly, we can revisit the theorem
+of the total law of probability in section 2.6 and the expression is shown below:
+P(A) =
+X
+k
+P(A|Bk)P(Bk)
+given that Bk is a sequence of disjoint events we can recover the whole sample
+space by taking the union of these disjoint events, namely S
+k Bk = Ω.
+9
+
+
+===== PAGE 11 =====
+
+We are going to derive the probability that the random variable X loses or that
+the random variable Y wins, using probability mass functions of the Poisson
+distribution.
+P(Y > X) =
+∞
+X
+k=0
+P(Y > X|X = k)P(X = k) =
+∞
+X
+k=0
+P(Y > k)
+PMF of X
+z
+}|
+{
+P(X = k)
+Now we can make use of the probability mass functions (PMFs) for X and Y .
+P(Y > X) =
+∞
+X
+k=0
+P(Y > X|X = k)P(X = k) =
+∞
+X
+k=0
+P(Y > k)
+PMF of X
+z
+}|
+{
+P(X = k)
+As we can see here the probability that the random variable X = k is simply
+the PMF of X.
+P(X = k) = λk
+Xe−λX
+k!
+P(Y > k) = 1 −P(Y ≤k) = 1 −
+k
+X
+j=0
+P(Y = j) = 1 −
+k
+X
+j=0
+λj
+Y e−λY
+j!
+{Y > k}c = {Y ≤k}
+Here we can see that these are equivalent using the complement notation. I can
+factor and simplify the complex summations to give a series expansion.
+P(Y > X) =
+∞
+X
+k=0
+P(X = k)
+
+1 −
+k
+X
+j=0
+λj
+Y e−λY
+j!
+
+
+=
+∞
+X
+k=0
+P(X = k) −
+∞
+X
+k=0
+P(X = k)
+k
+X
+j=0
+λj
+Y e−λY
+j!
+= 1 −
+∞
+X
+k=0
+P(X = k)
+k
+X
+j=0
+λj
+Y e−λY
+j!
+= 1 −
+∞
+X
+k=0
+
+λk
+Xe−λX
+k!
+k
+X
+j=0
+λj
+Y e−λY
+j!
+
+
+10
+
+
+===== PAGE 12 =====
+
+We can repeat the process for the other two events, but the derivation for these
+events will be omitted as they are very similar.
+3.4
+Monte-Carlo Simulations with the Simple Model
+Similarly, we can ﬁnd the probability of P(X > Y ), which will be simulated as
+well, the function below shows us the probability of this particular event in the
+sample space. As we can see the output to three decimal points is 0.497 so the
+probability that P(X > Y ) = 0.497.
+INPUT:
+def prob_2 (lamX , lamY ,
+l i m i t = 100):
+output_n = [ lamY∗∗k ∗np . exp(−lamY) /
+np . math . f a c t o r i a l (k) ∗np . sum ( [ lamX∗∗j ∗
+np . exp(−lamX) / np . math . f a c t o r i a l ( j )
+fo r
+j
+in
+range (0 , k+1)])
+fo r k in
+range (0 ,
+l i m i t ) ]
+output_n_o = 1 −np . sum( output_n )
+return output_n_o
+lamX = 3.0
+lamY = 2.5
+prob_2 (lamX , lamY)
+OUTPUT:
+0.49706335348290476
+We would also like to illustrate and verify our previous answer. One way of doing
+this is by utilizing Monte-Carlo simulations. How? Monte-Carlo simulations
+perform n ’trials’ where n is a large integer value in this case 100, 000, if done
+correctly the output should be converging to the output from the simple model
+approach above. In the code below, we can see that the Monte-Carlo simulation
+does in fact converge to the output above.
+11
+
+
+===== PAGE 13 =====
+
+INPUT:
+def
+monte_carl (lamX , lamY ,
+n_trails = 100000):
+x = np . random . poisson (lamX ,
+s i z e = n_trails )
+y = np . random . poisson (lamY ,
+s i z e = n_trails )
+r e s u l t =
+x > y
+s = r e s u l t [ r e s u l t == True ] . s i z e
+prb = s / n_trails
+return prb
+monte_carl (lamX , lamY)
+OUPUT:
+0.49716
+The ﬁnal case, this the case that the two random variables are equal to one
+another. We can express this as a probability P(X = Y ).
+INPUT:
+def
+poisson_pmf (k , lam ) :
+return lam∗∗k ∗np . exp(−lam ) / np . math . f a c t o r i a l (k)
+def
+prob_equal (lamX , lamY ) :
+output = [ poisson_pmf (k , lamX)∗poisson_pmf (k , lamY)
+f or k in
+range (100)]
+return np . sum( output )
+lamX = 4.5
+lamY = 4.2
+prob_equal (lamX , lamY)
+OUTPUT:
+0.13667487060143407
+As shown above, we have deﬁned our initial function as a mathematical expres-
+sion this is done with the aid of ’numpy’ a package in the Pythonic environment
+which allows us to deﬁne complex mathematical equations.
+The second function deﬁnes the probability of our two random variables X and
+Y being equal to one another. Here, we used slightly diﬀerent values for λX
+and λY , the output or the probability of the random variables to three decimal
+points is 0.137 or 13.7%. In other words, the probability of the home team X
+drawing with the away team Y is 13.7%. For completeness, we will perform a
+Monte-Carlo simulation for this ﬁnal case as well, shown below.
+12
+
+
+===== PAGE 14 =====
+
+INPUT:
+def
+monte_carl (lamX , lamY ,
+n_trails = 1000000):
+x = np . random . poisson (lamX ,
+s i z e = n_trails )
+y = np . random . poisson (lamY ,
+s i z e = n_trails )
+r e s u l t =
+x == y
+s = r e s u l t [ r e s u l t == True ] . s i z e
+prb = s / n_trails
+return prb
+monte_carl (lamX , lamY)
+OUTPUT:
+0.13704
+This is the Monte-Carlo simulation for our ﬁnal case. We can see that the two
+values are the same to three decimal points being 0.137 and 13.7% . These two
+values do not contradict each other, which means we have done this correctly.
+3.5
+Summary
+We have previously discussed the mathematical building blocks of probabilities,
+sample spaces and events. Additionally, we extended these notions to the sim-
+ple model. The simple model has helped us understand probability in a closed
+and heavily simpliﬁed system. As the project progresses, the major diﬀerences
+between the simple model and the regression models will become apparent.
+Firstly, the regression and machine learning models can process data sets; al-
+ready surpassing the simple model in terms of prediction strength and explaining
+correlations between variables. The simple model explored singular realizations
+and simulated the outcomes based on two random variables with their respec-
+tive parameters, λX, λY . Often, observing variables individually impacts the
+model negatively as correlations between predictors may be lost. Subsequently,
+the lack of dimensionality with the simple model is one of the many reasons why
+this type of model is not suitable to make accurate predictions.
+Additionally, in our case dimensionality can be referred to as P where P is the
+number of variables that we are analyzing within a model. When P is low some-
+times the relationship between the response and the predictors may be lost as
+we mentioned previously. The failure to capture the relationship due to low P
+is not unique to low dimensionality this can happen due to many other reasons
+such as the ﬂexibility of the model. To be brief, we can use the example of a
+K-Nearest Neighbour; what is the K-Nearest Neighbour classiﬁer? It is a simple
+machine learning algorithm based on supervised learning techniques. How does
+it work? ’K-Nearest Neighbour algorithm assumes the similarity between the
+new case/data and available cases and put the new case into the category that
+is most similar to the available categories’. For further detail, we can refer to
+[14]. When K is low the model produces very simple decision boundaries, thus
+failing to capture systematic relationships
+13
+
+
+===== PAGE 15 =====
+
+4
+DataFrames
+4.1
+Introduction to Variables
+To increase complexity, one can add data sets to the models, thus allowing
+us to increase dimensionality and explore correlations.
+This is a signiﬁcant
+improvement, as the simple model produced simulations of singular events, but
+we could not analyze any data as none was used. Introducing data will allow
+us to understand correlations with multiple variables/predictors as opposed to
+one.
+We can collect statistics for a plethora of variables when considering seasons
+play in the premier league. For example, one can sample data regarding the
+number of red cards or yellow cards each team receives. This can be categorised
+further, by considering yellow and red cards for individual players in each team
+instead of the team as a whole. Additionally, we can sample data regarding
+the number of goals each team scores and concedes which can be divided into
+two predictors/variables namely ’Goals Conceded’ and ’Goals Scored’. Subse-
+quently, these two predictors can be divided into home/away allowing us to
+analyze data for ’Home Goals Scored’, ’Home Goals Conceded’, ’Away Goals
+Scored’ and lastly, ’Away Goals Conceded’. This leads to the question why?
+What is the purpose? By doing this we can see how home advantage aﬀects
+the result of matches, we can compare the attacking strength λX,Y to when a
+team plays at home and away. Intuitively, we can make the argument that the
+attacking strength of a team is greater at home than away. In other words,
+we are saying that the average rate of goals or the number of goals scored is
+greater at home than away. Why can we not calculate home advantage? It is
+very diﬃcult to quantify and give home advantage a value for each match as
+it is complex. However, it is imperative that we acknowledge the existence of
+home advantage which is discussed in greater detail in [7].
+4.2
+DataFrames
+What are data frames? "A data frame is the most common way of storing data
+in Python and generally, is the data structure most often used for data analyses.
+A data frame is essentially a list of equal-length vectors. Each element of the
+list can be thought of as a column and the length of each element of the list
+is the number of rows. As a result, data frames can store diﬀerent classes of
+objects in each column (i.e. numeric, character, factor). In essence, the easiest
+way to think of a data frame is as an Excel worksheet that contains columns
+of diﬀerent types of data but are all of the equal length rows" [1]. Why are
+data frames important? As we discussed previously there are a lot of diﬀerent
+variables that can be considered. One can store all of these predictors in a con-
+cise and compact form with the use of data frames. Furthermore, ’Pandas’ are
+14
+
+
+===== PAGE 16 =====
+
+employed within the Pythonic environment allowing the user to manipulate the
+data frames with ease.
+4.3
+Loading Data Frames Into Python
+Now we know what data frames are and why we use them. But how do we
+use them in Python? How do data frames allow us to perform data analysis
+eﬃciently?
+The code included below illustrates how we can import data sets into Python.
+Firstly, the initial line of code allows us to upload CSV ﬁles which are our data
+frames that contain data from a given season. Previously we mentioned ’Pan-
+das’, we can see in the subsequent line of code, ’pd’ is employed to load our
+desired data from the previous three seasons which should given us enough data
+to make a viable predictive model. (pd is an abbreviation of ’Pandas’ used in
+Python)
+INPUT:
+data_to_load = f i l e s . upload ()
+EPL_2020 = pd . read_csv ( ’ epl2020 . csv ’ )
+EPL_2019 = pd . read_csv ( ’ season −1918_csv . csv ’ )
+EPL_2018 = pd . read_csv ( ’ season −1817_csv . csv ’ )
+The data that is imported into Python for each season of the premier league
+and can be referenced to in[2], [3] and [4].
+If we wish to display all the available variables within a given season we can
+use the function ’.columns’. We can see that in .A there are a vast amount of
+predictors which are available to us within the 2020 premier league season. It is
+important to note that we do not need all these variables. One can extract data
+for any given predictor, we can perform very basic data analysis which can be
+done visually through graphs and distributions. By doing so, we may be able
+to quantify the degree of importance each variable may have when predicting
+the points of each team, corresponding to their position in the league table.
+4.4
+Basic Results From DataFrames
+Firstly, we can show the inherent diﬀerences between a prediction and the ac-
+tual result. The data frame corresponding to the 2020 season [4] contains the
+expected number of points for each team and the actual number of points earned
+by each of these teams also.
+The graph below illustrates the diﬀerence between the expected and actual num-
+ber of points earned by each team at the end of the season. Here, the blue point
+15
+
+
+===== PAGE 17 =====
+
+represents the actual points, while the orange point denotes the expected num-
+ber of points respectively. This graph is similarly shown in [8].
+We can see that the dotted line illustrates the disparity between the expected
+number of points and the points earned by each team. Although, the points
+earned by Chelsea, Aston Villa, Manchester United (Man Utd) and Norwich are
+very close to the expected; there are still many teams for which the expected
+number of points are not close to the actual number of points.
+For example, Southampton, Wolves, West Ham, Manchester City (Man City)
+and Leicester to name a few have large diﬀerences from the expected number
+of points and the actual points earned. The question remains why is this? This
+can be due to many factors, as we mentioned before the variable red cards could
+be a factor, red cards can weaken a team the more they accumulate.
+Why is the case? The starting eleven as many refer to it is the ﬁrst team which
+is also the strongest eleven players a club has, if players receive a red card they
+are banned from playing the next 1-3 games depending on the nature of the
+red card. This leads to a team being weaker, thus increasing the likelihood of
+conceding a greater amount of goals than scoring. For example, if a defender
+receives a red card the team in question has a weaker defence; increasing the
+probability of conceding goals.
+On the opposite side of the spectrum, if an
+attacking player receives a red card, the attacking strength may decrease thus
+leading to fewer goals being scored.
+As we mentioned, one can inspect the teams attacking strength or the average
+number of goals scored by each team per game. It was stated earlier that the
+team with the higher attack strength λX,Y home team or away team respectively
+will more likely be victorious. The methodology of quantifying the attacking
+16
+
+
+===== PAGE 18 =====
+
+strength of a team can be referred back to [5].
+Lastly, ’Home advantage’ [7] can be a signiﬁcant factor as stated previously. This
+can aﬀect the rate at which goals are scored by a team, but also aﬀect where
+teams place within the league table. When the choices of variables are plentiful,
+it can be diﬃcult to distinguish between the predictors that are contributing
+signiﬁcantly as opposed to the variables that may not play an important role
+within a model.
+Here, we will be analyzing some of the variables we have mentioned earlier.
+Firstly, we will explore the variable ’Goals’, to be speciﬁc we will look at the
+’FTAG’ and the ’FTHG’ columns within the 2019 season which are abbrevi-
+ations for ’Full Time Away Goals’ and ’Full Time Home Goals’ respectively.
+The aim is to illustrate a diﬀerence in goals for a team that plays at home in
+comparison to when the team plays away.
+INPUT:
+EPL_2019 = EPL_2019 [ [ ’ HomeTeam’ ,
+’AwayTeam’ ,
+’FTHG’ ,
+’FTAG’ ] ]
+#Here we are renaming the Columns :
+EPL_2019 = EPL_2019 . rename ( columns={’FTHG’ :
+’HomeGoals ’
+,
+’FTAG’ :
+’AwayGoals ’ } )
+EPL_2019 . head ()
+The code above illustrates the process in which the data was extracted. The ini-
+tial line of code extracts the desired columns ’HomeTeam’, ’AwayTeam’, ’FTHG’
+and ’FTAG’. In the second line of code, we have decided to rename the abbre-
+viated variables, to labels that are ﬁtting. The third line of code utilises the
+function ’.head()’, which displays the column variables and data for our speciﬁc
+data frame in this case it is the 2019 season. Here, we wanted home and away
+goals since each game played has a home and an away team. How do we inter-
+pret the data? The image of the output above can be referenced to as.B, the
+ﬁrst row in the image displays the home team ’Man United’ and the away team
+’Leicester’. This is interpreted as 2-1, 2 goals scored by the home team ’Man
+United’ and 1 goal scored by the away team ’Leicester’.
+We will make use of this modiﬁed data frame by ﬁnding the overall mean goal
+rate of all the teams as a general λX where X is every team that has played at
+the home ﬁeld. Additionally, we will perform an overall average for the rate of
+goals scored away denoted as λY where the random variable Y is every team
+that has played away. This is a simpliﬁcation of the attacking strength of a
+17
+
+
+===== PAGE 19 =====
+
+team studied in [5].
+INPUT:
+EPL_2019 . mean ()
+OUTPUT:
+HomeGoals
+1.568421
+AwayGoals
+1.252632
+dtype :
+f l o a t 6 4
+We can refer back to our previous argument made at the end of section 4.1, we
+stated that the presence of a greater mean goal rate at home suggests ’Home
+advantage’. The results above do in fact concur with our previous argument,
+we can see that the rate at which goals are scored at home are greater than
+the rate at which goals are scored away. λX = 1.57 represents that goal rate
+at home and λY denotes the goal rate away. We can see that there is roughly
+a 26% increase in the average rate of goals at home than away this is over a
+1
+4 which is signiﬁcantly more. Additionally, this implies that ’Home advantage’
+has the inﬂuence of aﬀecting games drastically.
+Below, we are going to be illustrating the predictors mentioned above by plotting
+against the Poisson prediction of home and away goals on average.
+We observe that the Poisson prediction is very similar to the reality of goals
+scored however, this is ﬂawed as the Poisson prediction is based on the data we
+have thus not being a representative prediction. However, it still provides us
+with information about the distribution of goals.
+18
+
+
+===== PAGE 20 =====
+
+Additionally, we yield similar points even when mapping against the average
+goals from a previous season (2018). This could mean the average goals scored
+by each team is consistent among varied seasons, this is promising as it can
+allow us to make accurate predication’s about the future. Intuitively speaking,
+a predictor that is constant is preferable is it easier to predict than a predictor
+that is volatile. We can see that using average goals may be useful when trying to
+forecast an accurate response value; with regression models later in the project.
+The Pythonic code for the graph above can be referred to in.C.
+4.5
+Skellam
+In .D we utilised the Skellam distribution to produce a range of scoreline sim-
+ulations. This displayed a collection of probabilities of the home team winning
+by a number of goals. Simulations of this type were performed to illustrate
+that victories by a large diﬀerence of goals are very rare. This also justiﬁes our
+choice for the number system within the simple model, being the ﬁnite positive
+integer set seen in section 3.1. Additionally, Skellam can be used to explore the
+diﬀerence between the goals scored by the home team and the number of goals
+scored by the away team.
+We can see below that the actual and Skellam is approximately a normal distri-
+bution curve. This suggests that there is a greater propensity for games to be
+equally matched, where matches only diﬀer by one goal. Of course, this is not
+the case, as we can see from season-to-season the disparity in points between
+the teams in the lower portion of the league table is very large when compared
+to the teams in the upper portion of the league table. This is an example of a
+scenario where a systematic relationship is lost when making assumptions with
+limited variables. The code for the graph below can be referred to in .E
+19
+
+
+===== PAGE 21 =====
+
+4.6
+The Attacking Strength
+As mentioned before the attacking strength is a quantitative measure of deﬁning
+how good a team is, for further reading, we can refer to [5], but in our case,
+we will calculate just the λX,Y of each team at home and away. We can then
+analyze any diﬀerences in the average rate of goals scored when teams play
+home or away. Earlier, we found the attacking strength for the home teams and
+away teams together, now we are ﬁnding the attacking strength of every team at
+home and away. As we can see, these are slightly diﬀerent and it is imperative
+we understand the diﬀerence as they are not the same.
+Firstly we can look at the 2018 season.
+EPL_2018 = EPL_2018 . rename ( columns={’FTHG’ :
+’HomeGoals ’ ,
+’FTAG’ :
+’AwayGoals ’ } )
+#here we are renaming Columns
+EPL_2018 . head ()
+The code displayed above follows a similar process to organizing data as we have
+done in section 4.4.
+We will now rearrange the team names alphabetically, but we also need to use
+the ’np.unique()’ function, this will allow us to return the names of the teams
+once since the data frame consists of a series of scores; meaning a team name
+will be repeated multiple times. To avoid returning the same team name several
+times this function will be employed, as it will return the diﬀerent team names
+once.
+teams_2 = EPL_2018 .HomeTeam. unique ()
+teams_2 . sort ()
+teams_2
+df_model_params_1 = pd . DataFrame ()
+df_model_params_1 [ ’ Teams ’ ] = teams_2
+lamHOME = np . empty_like ( teams_2)
+f or k ,
+team in
+enumerate ( teams_2 ) :
+lamHOME[ k ] = EPL_2018 [ EPL_2018 .HomeTeam == team ]
+[ ’ HomeGoals ’ ] . mean ()
+df_model_params_1 [ ’ LambdaHome ’ ] = lamHOME
+lamAWAY = np . empty_like ( teams_2 )
+f or k ,
+team in
+enumerate ( teams_2 ) :
+lamAWAY[ k ] = EPL_2018 [ EPL_2018 .AwayTeam == team ]
+[ ’ AwayGoals ’ ] . mean ()
+df_model_params_1 [ ’LambdAway ’ ] = lamAWAY
+df_model_params_1 . head (20)
+20
+
+
+===== PAGE 22 =====
+
+The code above is used to deﬁne a variable that encloses the list of ’unique’
+teams in the data frame.
+Then we can create a for loop to ﬁnd the mean
+home goals of each team for every game, this is labelled as ’lamHOME’. We
+then create a data frame that includes a new column vector with the label
+’lamHome’. Additionally, we can employ a similar approach when ﬁnding the
+’lamAWAY’ parameter. To clarify, ’lamHOME’ and ’lamAWAY’ are the lambda
+home parameter and lambda away parameter respectively, these were written
+as λX and λY previously. The output from the code that we executed above
+can be referred to in .F.
+We can see in .F the new data frame with the ’LambdaHome’ and ’LambdaAway’
+for each team in the 2018 Season. The notion of ’Home Advantage’ is evident
+as every team has scored more goals at the home ﬁeld in comparison to when
+they play at the away ﬁeld. This is to be expected due to many reasons, such
+as the atmosphere which can not be quantiﬁed accurately. We will do the same
+for the season of 2019 and 2020. Now we collected the λX,Y for each team in
+each season.
+It is also important to note that even though, ’Home Advantage’ exists as stated
+in [7] it is not always the case for every team. If we look at the 2020 season we
+can see that for ’Crystal Palace’ their ’LamHome’ is lower than the ’LamAway’
+as seen in .G. Although one can make relatively accurate predictions purely
+based on attacking strength, it is not the optimal way of doing so.
+4.7
+Summary of Basic Results
+We have explored the diﬀerent variables in a given data frame for the three
+seasons of data.
+As we have found out in isolation none of these variables
+provides us with accurate predictions. Although, some variables may be better
+than others, for example, the attacking strength of a team is a good indicator
+when trying to predict whether a team will win or lose. On the contrary, when
+using the number of red cards to make a prediction we ﬁnd that we are left with
+poor results. However, as discovered we cannot base our model on a singular
+parameter, with the use of data frames we can perform regression with multiple
+variables in the next section.
+21
+
+
+===== PAGE 23 =====
+
+5
+Regression and Multi-Linear Regression
+What is regression analysis?
+It is a way of ﬁnding trends within our data,
+we can also quantify this relationship using regression.
+But what is multi-
+linear regression? It is similar to linear regression, with the addition of multiple
+variables as opposed to a singular variable.
+In regression, we have the variable Y which is known as the response or target
+in machine learning and we will deﬁne this later as we progress. We have a list
+of predictors deﬁned to be X in our case of a multi-linear regression we have
+more than one predictor. This can be represented in a condensed form below
+where n is the number of predictors we want to explore.
+Y = β0 + β1X1 + β2X2 + · · · + βnXn
+5.1
+Predictors
+We will tabulate the list of the predictors we are going to be exploring.
+X1
+Market Value of each team
+X2
+Millions Spent Buying Players in the Transfer Market
+X3
+Millions Made From Selling Players In The Transfer Market
+X4, X5
+Goals Scored, Goals Conceded
+X6, X7
+Average Shots On Target Home, Average Shots On Target Away
+X8
+Number Of Red Cards Accumulated Over The Season
+5.2
+Response
+The response, in this case, is the total points at the end of each season Y , it is
+important to note that when we perform the linear regression, the total points
+predicted may be slightly higher than what is possible. In this case, we are not
+enforcing a constraint on the number of games played. Essentially, we are going
+to use all the predictors to predict the variable Y or the number of points each
+team could get relative to one another at the end of the season.
+5.3
+Collecting Data for Predictors
+The Market Value of each team can be referred back to [11]. Due to the data
+spanning over multiple seasons (in our case three seasons) we will be construct-
+ing data frames, which will store the market value of each team. It is important
+to note that we will be using millions as the standard unit, this is because some
+teams exceed the market value of one billion such as ’Liverpool’ and ’Man City’.
+On the contrary, a few teams have a market value under one million hence, em-
+ploying this as a standard unit will be sensible. To clarify, we will be converting
+the market values of each team into the millions.
+22
+
+
+===== PAGE 24 =====
+
+Below we have the output of the executed code above, this shows us the ﬁrst
+seven teams in alphabetical order. We see that for the season of 2020 we have
+the market values of each team. How would we interpret the data? Keeping the
+units in mind we see that the team ’Arsenal’ has a market value of £612,500,000
+and ’Brighton’ has the market value of £203,240,000. This is an important vari-
+able as the market value of a team has an impact on where the team places
+within the league table. Therefore, this may suggest a positive correlation be-
+tween the market value of a team and the number of points accumulated by
+these teams. This will be done for the remaining seasons of 2019 and 2018.
+The second and the third variable follow the same process, now we will explore
+the amount spent buying and selling players in the transfer market. Why is this
+important? This is important, as a team that has greater ﬁnancial ﬂexibility
+are more likely to strengthen the current team by purchasing players of greater
+value. In football, the value of a player is dictated by the ability and impact
+23
+
+
+===== PAGE 25 =====
+
+of the player on the game. Therefore, a team that utilises a greater amount
+of resources in the market are more likely to succeed in placing higher in the
+league table as the team will be strengthened hence more valuable.
+The code displayed above was executed to produce a data frame with our fourth
+and ﬁfth variable, which are the goals conceded as well as the goals scored.
+For these two variables, we will take care to consider the factor of ’Home Ad-
+vantage’ as it will be an important factor when trying to predict the placing of
+each team in the league table. How does this highlight ’Home Advantage’? To
+re-iterate our ﬁndings in section 4.0, when teams consistently score a greater
+amount of goals at home than they do away, it may provide evidence of ’Home
+Advantage’ as teams have a greater win rate at home than they do away. How
+does the number of goals scored by a particular team aﬀect the win rate? If
+team X score a greater amount of goals than team Y then we can be sure that
+team X will have a greater win rate than team Y . If this consistently occurs at
+home for the great majority of teams we can be sure of ’Home Advantage’ being
+a signiﬁcant factor, but this notion is not exclusive to just football, this expands
+to the vast majority of sports. We can refer back to itepollard2008home in order
+to understand why it is diﬃcult to quantify this. Hence, considering home and
+away goals separately may be a sensible approach for our regression model when
+’Home Advantage’ is present.
+Now, the sixth and seventh variable the shots on target at home and shots
+on target away. What is the signiﬁcance of shots on target and shots? The
+distinction between shots made and shots that are on target needs to be high-
+lighted. Shots, in general, show us the attacking opportunities the teams have
+but adding the extra nuance that we should consider shots on a target allows
+us to separate the chances into good attacking opportunities and bad attacking
+opportunities. For example, a shot made that has been missed would be con-
+24
+
+
+===== PAGE 26 =====
+
+sidered a bad attacking opportunity but, a shot that is made on target from an
+attack would be considered a good attacking opportunity. This is important as
+the shots on target are far more likely to be goals than the shots that are not on
+target. To conclude, the team with more shots on target is more likely to win
+since there are more opportunities to score. The reason I am considering home
+and away; is to consider ’Home Advantage’ as we have previously done before.
+Above we have the input and the output for the 2019 season, with the average
+shots on target at home and away. Similarly, with the other variables, this will
+be done for all three seasons as well.
+The ﬁnal variable is the number of red cards each team has accumulated at the
+end of each season. This is important as it considers how harsh a team plays,
+but it can also provide an insight into how weak a team can be due to their
+play style or lack of ability. To re-iterate, when a player receives a red card
+they are unable to play for 1-3 matches depending on the nature of the red card
+oﬀensive. This means a team with a greater amount of red cards in the season
+could theoretically have a weaker team with respects to their counterparts; this
+is due to certain players who are unable to play in matches, which may impact
+their probability of winning. Below, we have the data frame and the output for
+the number of red cards for each team in the 2019 season. As mentioned before,
+this is done for the other two seasons as well.
+25
+
+
+===== PAGE 27 =====
+
+We will now merge all these variables into one data frame and this will be done
+for all the other seasons also. This will give us three large data frames with our
+eight variables. We can refer to the larger data frame in .H.
+5.4
+Multi-linear Regression
+In this section, we are going to be performing a multi-linear regression for the
+2018 season. We will also compare this with combined data from the 2018 and
+the 2019 season to observe any changes in correlations between variables, in the
+case of greater data points.
+We will begin with the 2018 season, in which the Pythonic code is shown below.
+Starting with the initial line of code, we deﬁned the logistic regression itself. In
+the Second line, we deﬁned X to be the list of predictors/variables we found pre-
+viously, then our Y is the response which is the total points. The function ’reg’
+is deﬁned to be the regression in which we will use our X, Y to ﬁt the model.
+In the ﬁnal line of code, we have the coeﬃcients of the predictors. However,
+we can see that this does not highlight the relationship immediately. To clearly
+illustrate the relationships between one another we can use a correlation matrix,
+using a heat map to graphical represent the correlations between variables.
+We can use the coeﬃcients below to show the multi-linear model mathematically
+to three decimal points,
+26
+
+
+===== PAGE 28 =====
+
+Y = b0 + b1X1 + b2X2 + b3X3 + b4X4 + b5X5 + b6X6 + b7X7 + b8X8
+where bn is the coeﬃcients of each variable, the Xn will be the number of vari-
+ables we have which in our case is eight.
+Y = 55.884 + 0.03026X1 + 0.0044X2 + 0.00326X3 + 0.55774X4 −0.63392X5 −
+2.02122X6 + 1.5334X7 −0.2622X8
+We can inspect the correlation matrix (below on page 28), here we will display
+the correlation as a heat map with colours corresponding to the strength of the
+relationship between predictors to one another. We can explore the relationship
+between some of the variables. For example, the variable ’Total Market Value
+in Millions’ is highly correlated to our response ’Total Points’, but what does
+this mean? This suggests that there is a positive correlation between the value
+of a team and their ability to earn points across all domestic competitions. Our
+ﬁndings justify our argument we made previously in section 5.3. Additionally,
+this is intuitive as teams with a greater market value are more likely to be
+successful as the teams are considered more valuable.
+We can see that the goals conceded does not have any strong correlations to any
+of the variables, but there is a slight correlation with the variable ’Red cards’
+this may be the case as a red card causes a team to weaken, which could increase
+the likelihood of conceding goals. As we mentioned earlier.
+In addition to correlation matrices, we can also inspect model scores. Firstly,
+the R2 value is referred to as the coeﬃcient of multiple determination for our
+case of a multi-linear regression. The score or value of R2 describes how much
+of the variability the model explains in response to data. A score of 1 or 100%
+indicates that the model explains all the variability around the mean. We can
+perform this in Python, by doing so it will help us identify if the variables we
+selected are appropriate or not. As we can see below, we printed the key values
+that describe the model, we can see that the R2 = 0.9807 which means that the
+model explains 98.07% of the variability in the model. This suggests that we
+27
+
+
+===== PAGE 29 =====
+
+have chosen an ideal set of variables as a baseline and thus will be appropriate
+variables for the rest of our model.
+The MSE or also written as the mean squared error is the average squared
+diﬀerence between the estimated values and the actual value, here we have a
+relatively small MSE which is promising.
+Finally, the root MSE is straightforward as this is the square root of the MSE
+value we discovered for the linear multiple regression. Overall, the model ex-
+plains the variability to near 100% however, this is to be expected since we
+are not predicting any values, we are simply ﬁnding correlations and deducing
+whether the model is explaining the variability accurately or not.
+28
+
+
+===== PAGE 30 =====
+
+5.5
+Regression with Multiple Seasons
+As we discussed earlier we are going to be repeating some of the techniques
+we used for the 2018 season again. In addition, we will be performing Ridge
+and Lasso regression with cross-validation scores to assess the variables and the
+model score. We will be deploying all these techniques with a merged data frame
+of the 2018 season and the 2019 season. It is important to note that some of the
+teams will have poor prediction scores as there will only be one season of data
+available. Why is this the case? It is because every season we have three teams
+that are relegated from the premier league and have three teams promoted into
+the premier league. Below we included short code, which was used to perform a
+merge of the large data frames into a singular larger data frame. We can refer
+to [6] for more information regarding the merging of data frames.
+Now, we will perform the multiple-linear regression on this larger data set. We
+can see the code in .I, which deﬁnes the predictors X, this contains all of our
+predictors. The Y variable is our response/target which is the ’Total Points’.
+The second line of code ﬁts the regression with the data set X, Y . Just as before,
+we will look at the correlation matrix again, by doing so we can see if there is
+any change in the relationship between variables when more data is available.
+29
+
+
+===== PAGE 31 =====
+
+We can see diﬀerences in the matrix above. Consider the variable ’Redcards’. In
+the presence of more data, there seems to be a decrease in correlation between
+the variable ’Redcards’ and the other variables.
+We can also quote exact values to four decimal points, allowing us to see the
+increase or decrease in correlation between variables numerically. The correla-
+tion matrix seems to have been roughly the same overall, with the exception of
+’Redcards’. For the season of 2018 data, the correlation between the variable
+’Redcards’ and ’Goals Scored’ was ’0.2343’ and the correlation matrix values
+for the 2018 and 2019 season for the same two variables is ’0.0951’ which shows
+a signiﬁcant decrease. This is an example, where the relationship/correlation
+of the two variables has drastically changed with the increase of more data.
+The highly correlated pair of variables in the 2018 season such as ’Total Points’-
+’Total Market Value in Millions’, ’Goals Scored’-’Total Market Value in Millions’
+and ’AVG SHOTS AT HOME’-’Goals Scored’. These have all slightly decreased
+with more data as well. It is quite possible, that these values can stabilize when
+we have a signiﬁcant amount of data.
+5.6
+Lasso and Ridge Regression
+What is Lasso regression and what is Ridge regression? [10] Let us start with
+Ridge regression, it is a technique for analyzing multiple regression data that
+may have a lot of multicollinearity between the predictors. Often this may not
+be apparent with basic linear regression. We can add a degree of bias to the
+regression estimates, by doing so Ridge regression reduces the standard errors.
+This should allow us to produce more reliable estimates. Lasso regression [15],
+unlike Ridge regression Lasso attempts to eliminate certain parameters and re-
+duce the beta coeﬃcients to 0, by doing so we can avoid overﬁtting to the data.
+Overﬁtting, in many cases, fails to capture the relationship between variables,
+in the long run, it will produce very large errors when making predictions. Fi-
+nally cross-validation, ’the aim of cross-validation is to estimate any quantitative
+measure of ﬁt that is reasonable for the data and the model’. [9].
+5.7
+Ridge Regression with Cross-Validation
+30
+
+
+===== PAGE 32 =====
+
+Ridge regression was performed on the merged data sets, why?
+In general,
+having more information to produce a result is beneﬁcial as the power of the
+model increases, as opposed to having smaller data sets where outliers and
+patterns may not be as clear.
+Here, we ﬁt the model, with our X and Y variables we extracted from the larger
+data set. Where X is our list of predictors and Y is our response. We can look
+at the model score which is ’0.981’ to three decimal points, which tells us that
+the model is very good as the maximum score is ’1.0’.
+Now, we can see how the model score is aﬀected with a range of alphas, as well as
+performing the Ridge regression once more while implementing cross-validation.
+The image below shows us the model score with cross-validation is ’0.978’ which
+is ever so slightly lower than our previous model score. What does this tell us?
+It tells us that we are not overﬁtting to the data as the scores are very close.
+5.8
+Lasso Regression with Cross-Validation
+Now, we are going to be looking at the model scores for the Lasso regression,
+this will be done with cross-validation and without cross-validation. By doing
+so, we can identify any diﬀerences within the model scores when using diﬀerent
+techniques.
+We used the same alpha for Ridge regression and the Lasso in the case without
+cross-validation this is done to keep parameters as consistent as possible. Here,
+31
+
+
+===== PAGE 33 =====
+
+we have ﬁtted the data for the predictors X and the response Y . The model
+score for the Lasso regression is ’0.979’ to three decimal points. Comparing, the
+model score for the Ridge regression we see that they are very close to being
+virtually the same values, this tells us that the model score is consistent be-
+tween the two techniques. Additionally, illustrates the notion of choosing ideal
+variables for the model.
+Here, we will perform the Lasso regression once more but with cross-validation,
+this may reduce some of our parameters to zero so we will compare the coeﬃ-
+cients from the two cases separately.
+Above, we see the output for the Lasso regression with cross-validation. We can
+start with the model score which in this case is ’0.978’, which is virtually the
+same as the model score that was produced from the Lasso regression without
+cross-validation. Additionally, we see that the best alpha/lambda from a range
+of 1 to 5 is 4, which is also known as the shrinkage penalty. We also see that some
+beta coeﬃcients have been eliminated or reduced to zero after we used cross-
+validation. We can refer to .J which are the coeﬃcients before performing the
+Lasso regression with cross-validation, therefore we can refer to the output above
+as the beta coeﬃcients after performing cross-validation. We can see between
+the two that Lasso has eliminated some variables, what does this mean? It
+implies that the variables that were eliminated were insigniﬁcant in the model
+when trying to predict Y .
+5.9
+Optimal Number of Variables
+Another question we may ask is how many variables is optimal for a model? This
+may vary from data to data but we can perform recursive feature elimination.
+What is recursive feature elimination? "This is a technique used in machine
+learning, it is a feature selection method that ﬁts a model and removes the
+weakest feature or features" [?]. As with many cases we do not know in advance
+how many features will be valid.
+We can see from the previous result obtained from Lasso regression with cross-
+validation we were left with four beta coeﬃcients.
+We may infer this result
+32
+
+
+===== PAGE 34 =====
+
+that four is the optimal number of variables. This is where recursive feature
+elimination will prove to be useful.
+Here, we have the graph suggesting that four is the optimal number of predic-
+tors/features. If we look at this graph closely we can see after three, including
+three up to four the R2 score does not change. It is also plausible to see that
+the four could also be a viable number of features, this is also supported by the
+Lasso regression with cross-validation as four beta coeﬃcients remained.
+5.10
+Summary
+In this section, we discussed what linear and multi-linear regression is and how
+it is used to explore a set of variables. We collected our chosen predictors and
+a response variable ’Total Points’. we see that we have made vast improve-
+ments over the simple model, we are now using a range of machine learning
+techniques to assess our chosen variables. Additionally, we veriﬁed our regres-
+sion techniques Lasso and Ridge with cross-validation to avoid overﬁtting to the
+data. In the short section in 5.9, we have shown brieﬂy how recursive feature
+elimination may be able to beneﬁt our model as this helps choose the optimal
+number of variables/predictors. Furthermore, we have discovered that the use
+of many machine learning techniques in unison is an optimal method of ﬁnding
+appropriate models and producing accurate results.
+6
+Random Forest Regressor Model
+What is the Random Forest Regressor model and how does it work? Simply
+put, the random forest builds multiple decision trees and these are all merged
+together to get more accurate and stable predictions. The random forest regres-
+sor is another regression technique used in machine learning, but with diﬀerent
+parameters, as we can produce out of bag scores. The out of bag scores can be
+abbreviated to OOB score, what is the OOB score? It is the average error for
+each calculation using predictions from the decision trees that are in their re-
+33
+
+
+===== PAGE 35 =====
+
+spective bootstrap sample. What is a bootstrap sample? When we are training
+the random forest regressor model, each tree in the random forest ’learns’ from
+a random sample of data points. Then the samples are drawn with replacement
+and this is known as bootstrapping, hence these samples are known as bootstrap
+samples. (This explanation of the RFR model is paraphrased from [16])
+6.1
+Training and Test Data
+Training data is the data we use to train the model, which in our case is the
+random forest regressor. We have three seasons of data from the premier league,
+we will be using the 2018 and the 2019 season data as the training data. The
+2021 season will be the test data. The code for the training data and the test
+data can be referred to in .K,.L,.M.
+6.2
+Random Forest Regressor Model
+Here, we are ﬁtting the merged training data from the 2018 season and the 2019
+season, to the random forest regressor. It is important to note that we dropped
+the following variables from the merged training data; ’AVG SHOTS AT AWAY’
+and ’AVG SHOTS AT HOME’. This is due to the lack of credible information
+for these variables regarding our test data (the 2021 season), additionally, for
+test data to be used we need to have variables that are consistent across the
+test and training data set. Hence, the removal of these is a sensible approach.
+The X train data now contains all the predictors we have mentioned previously
+except for the ’AVG SHOTS AT HOME’ and ’AVG SHOTS AT AWAY’. Our
+Y train remains the same as it is the ’Total points’ which is the response.
+We are going to start with the R2 score for the model, in this case, it is good but
+the cross-validation score or the OOB score is negative. This shows us that the
+random forest regressor ﬁtted very poorly to our data. Additionally, this shows
+that the model was unable to accurately predict points for the given teams.
+6.3
+Why did the model perform poorly?
+The random tree regressor provided a poor OOB score but why? Firstly, the
+size of the training data may not be large enough; meaning the model has not
+34
+
+
+===== PAGE 36 =====
+
+been trained properly hence the relationship between the predictors and the
+response was failed to be captured. Furthermore, the eﬀect of negating the two
+variables we had originally may have contributed to the poor OOB score and
+a lower R2 score. Additionally, the model overﬁtted to the training data which
+further contributed to the poor OOB score.
+6.4
+Solutions and Alternative Approaches?
+We could perform classiﬁcation on the placements of each team relative to one
+another in the league however, this would give poor model scores as well since
+the positions of each team are relative to the ’Total Points’. The solution for
+these drawbacks would be to increase sample size, in this case, we are unable to
+do so.
+We will now take a new approach, we will be performing a random tree classi-
+ﬁcation to whether a team is promoted to the champions league or not. This
+should provide us with better results, hopefully increasing the OOB score. The
+model needs to only predict the top four teams or teams placing above ﬁve,
+this should increase the prediction accuracy of the model. In addition, we can
+take this intuitive approach in the absence of large data sets/samples by using
+a random tree classiﬁcation or generally a classiﬁcation approach in place of the
+regression model.
+7
+Random Forest Classiﬁcation
+What is a random forest classiﬁer? It shares the same mechanical processes
+as the random forest regression however, the output is a class hence a random
+tree classiﬁer. It is important to note, that the model score in the random tree
+classiﬁer is based on the metric ’accuracy’ instead of the usual R2 score used
+in regression models. The diﬀerence is that the metric ’accuracy’ is simply the
+score given for the correct proportion of classes predicted, whereas the R2 is the
+correlation coeﬃcient described previously in section 5.4.
+35
+
+
+===== PAGE 37 =====
+
+7.1
+New approach
+As we have expressed previously, there is not enough data to provide us with
+accurate predictions when we use regression techniques. Our new approach aims
+to provide us with better accuracy in predictions. In this case, our variables
+will slightly change. The classiﬁcation approach produces an output of a class,
+we are going to change the response from ’Total Points’, to a class. The aim
+of the new approach is to predict whether a team will qualify to the champions
+league or not, the criteria to qualify for the champions league is to place rank 4
+and above in the premier league table.
+Our X or the list of predictors will remain the same however, the response Y
+will now be a binary output. Binary outputs have the values of 0, 1 where 1
+generally is represented as a success. In this case, 1 will be deﬁned as teams that
+are ranking four and above in the premier league table for each season and 0
+otherwise. The implication, of course, is that the teams ranking four and above
+qualify for the champions league, having an output of 1 and 0 otherwise.
+7.2
+Preparing Data for Random Forest Classiﬁer
+Preparing the data for the random forest classiﬁer. Firstly, we need to rank the
+teams with the use of ’Total Points’ for the two individual season as these are
+the training data or training seasons. After these are ranked we need to reset
+the index numbers, then we need to deﬁne Y to be assigning the value 1 for
+teams that are rank four and above additionally, 0 otherwise. We can see in the
+image below that this process is repeated for the two training seasons.
+7.3
+Performing Random Forest Classiﬁcation
+In order to perform the random forest classiﬁcation, we need to merge the data
+frame as seen in .N, which is our training data. We need to design the parameters
+and the splitting process for the random forest classiﬁer as shown in.O. Finally,
+we will perform the random forest classiﬁer and analyze the result.
+36
+
+
+===== PAGE 38 =====
+
+áááÁ
+7.4
+Results
+We can see in the image above we performed the search on the X train and the
+Y train data from the merged data set seen in.N. The model score here is ’0.76’
+to two decimal points, in the random forest classiﬁer, our metric is ’accuracy’
+instead of R2 as we mentioned previously. The random forest classiﬁed the data
+with 76% accuracy, this is a vast improvement when compared to the regression
+model.
+INPUT:
+print ( c l f . oob_score_ )
+OUTPUT:
+0.7288235211765
+Although the above code may be short, it is the most important as it illustrates
+a good OOB score. Previously, in the random forest regressor, we found that the
+OOB score was negative. The implication, of this result, is that the model we
+performed with the random regressor and our original Y provided a poor ﬁt for
+our data points. Additionally, we ﬁnd that using this new approach and outline
+for the response variable Y produced a signiﬁcantly improved OOB score. We
+can see here that in this case, regression models was a poor choice, as we did
+37
+
+
+===== PAGE 39 =====
+
+not have very large data samples.
+7.5
+Can the model scores be improved?
+Can we achieve better model scores when we are exploring the classiﬁcation
+approach as opposed to the regressor approach? To achieve better model scores
+and accuracy for the classiﬁcation or regressor approach, we can use the function
+’best params’. By doing so, we can use optimal splits and iterations in the search
+parameters.
+Through our ﬁrst iteration of the random forest classiﬁer shown in section 7.2,
+we see that the selection with the given criteria of parameters produces a score
+of 0.76 to two decimal points. In the image above, the criteria regarding the
+selection of parameters have now changed from the original parameters seen in
+.O. Additionally, we can use ’GridSearchCV’ as opposed to ’RandomSearchCV’
+which does not explore all possible combinations. However, despite revisiting the
+random forest classiﬁer with stronger parameter selection criteria and preferable
+search methods we are greeted with the same model score of ’0.76’. This is the
+case as we do not have large data samples.
+7.6
+Testing Test Data and Final Results
+The test data for our model is the 2020/2021 season for the premier league,
+we will be testing data from this season as of 16/05/2021 this may change as
+the season is not yet completed. Additionally, the season is drawing to an end,
+despite the season not being concluded we do not expect large changes in league
+positions.
+Now, we will use the random forest classiﬁer once more to test our test data
+shown below. We can see here that we performed the random tree classiﬁer on
+the test data. The parameters inside the argument for the random search are X
+Test and Y Test. As we mentioned before, our X Test is the predictors we had
+previously in the X train and now our Y Test is the same response as we had
+in the Y train.
+In the image below, the random forest classiﬁer produced a score of 0.85 to two
+decimal points. This is signiﬁcantly better than the scores we achieved from the
+38
+
+
+===== PAGE 40 =====
+
+training data with the classiﬁer. We can see here that the model predicted the
+teams qualifying for the champions league correctly with an accuracy of 85%.
+Realistically, it is not possible to get 100% accuracy, due to noise and human
+error.
+8
+Conclusion
+8.1
+Summary
+The project covered most if not all the mathematical notions required to under-
+stand probability, which provides the tools to work with probability distributions
+as well as probability models. We discussed how sample spaces and events are
+deﬁned under the context of a simple model with the addition of Monte-Carlo
+simulations. We derived mathematical expressions in section 3 and produced
+simulations using the simple model, while simultaneously verifying our results
+with the Monte-Carlo processes. We introduced data frames and deﬁned their
+uses in relation to machine learning techniques in section 4, we also discussed
+the drawbacks of making predictions with the limited number of predictors. We
+further increased the complexity over the simple model by using regression mod-
+els in section 5. Additionally, we discovered some of the limiting factors when
+using multi-linear regression and the advantages of using Lasso and Ridge with
+cross-validation scores. In section 6 we performed a regression with the random
+39
+
+
+===== PAGE 41 =====
+
+forest regressor model discussing what training and test data sets are. We also
+provided intuitive approaches to challenges we encountered in section 6 which
+may often occur in the real world. In section 7, we performed the random forest
+classiﬁcation and how it can be used in the absence of an ideal number of data
+points to perform regression techniques. Furthermore, we discussed how we can
+tune parameter selections in order to improve model scores for regression and
+classiﬁcation approaches in section 7.5.
+8.2
+Work Appraisal
+The project required a fair amount of theory and understanding of statistical
+methods, as well as understanding statistical deﬁnitions such as random vari-
+ables. We discussed probability theory, sample space, events and the theorems
+in probability such as independence, conditional probability and the total law of
+probability to name a few. The project illustrated the signiﬁcant strides made
+from the simple model, which was the most primitive form of a prediction model.
+We successfully explored a range of machine learning techniques, additionally,
+we expressed the uses of each as well as the advantages they provided over the
+basic statistical methods such as linear regression. Moreover, we devised an
+intuitive solution to a poorly performing regressor model by changing the out-
+line and adapting it to a classiﬁcation model, eventually, our model produced
+adequate model scores vastly improving over the regressor model in section 7.
+Overall, we showcased the machine learning techniques and their uses and found
+solutions to setbacks we have faced during the project.
+8.3
+Further Improvements
+As improvements, we could use a greater amount of data, instead of using just
+three seasons of data which proved to be inadequate. In the addition of larger
+data points, we are able to train the regressor models with more success, this will
+mitigate the poor model scores from regression models. Additionally, we could
+use machine learning techniques that can eliminate outliers within our data set
+so when models are trained the data is optimal. We could have implemented
+the ’best features’ in our models, this can be done by using the recursive feature
+elimination discussed in section 5.9, once more with the addition of producing
+a list of best features while verifying this with Lasso regression. Additionally,
+we can perform the random forest regression once more with the new set of
+features, by doing so we have prepared the data optimally so when the regressor
+is performed we ensure the model is trained adequately providing good model
+scores as well as producing improved cross-validation scores. Furthermore, we
+could quantify ’Home advantage’ as a factor when predicting scores as this
+impact results greatly. Lastly, we could divide the attacking strength discussed
+in section 4.6 into three partitions, the ﬁrst being the attacking strength of the
+strikers only, secondly, the attacking strength of the midﬁelders, thirdly, the
+defensive strength of a team. Moreover, with the addition of these metrics, we
+can assess whether a team is likely to win, lose or draw with greater accuracy.
+40
+
+
+===== PAGE 42 =====
+
+References
+[1] Github. What is a data frame. link.
+[2] Kaggle. Kaggle data from 2018/2017 season. https://www.kaggle.com/
+andrewsundberg/premier-league-20172018.
+[3] Kaggle. Kaggle data from 2019/2018 season. https://www.kaggle.com/
+thesiff/premierleague1819.
+[4] Kaggle. Kaggle data from 2020/2019 season. https://www.kaggle.com/
+idoyo92/epl-stats-20192020.
+[5] M.J. Maher. Modelling associations football score. Statistica Neerlandica,
+36(3), 1982.
+[6] Pandas.
+How to merge data frames.
+https://pandas.pydata.org/
+pandas-docs/stable/user_guide/merging.html.
+[7] Richard Pollard.
+Home advantage in football: A current review of an
+unsolved puzzle. The open sports sciences journal, 1(1), 2008.
+[8] Towards Data Science. Premier league with matplotlib and pandas. link.
+[9] Towards
+Data
+Science.
+What
+is
+cross-
+validation.
+https://towardsdatascience.com/
+cross-validation-in-machine-learning-72924a69872f.
+[10] NCSS
+Statistical
+Software.
+What
+is
+ridge
+regression.
+https:
+//ncss-wpengine.netdna-ssl.com/wp-content/themes/ncss/pdf/
+Procedures/NCSS/Ridge_Regression.pdf.
+[11] TransferMarkt.
+Transfer data.
+https://www.transfermarkt.co.uk/
+premier-league/marktwerte/wettbewerb/GB1.
+[12] Wikipedia.
+Frequetist probability.
+https://en.wikipedia.org/wiki/
+Frequentistprobability.
+[13] Wikipedia:. https://en.wikipedia.org/wiki/moment(mathematics). https:
+//en.wikipedia.org/wiki/Moment(mathematics).
+[14] Wikipedia. K-nearest neighbour classiﬁer. https://en.wikipedia.org/
+wiki/K-nearest_neighbors_algorithm.
+[15] Wikipedia. Lasso regression in machine learning. https://en.wikipedia.
+org/wiki/Lasso_(statistics).
+[16] Wikipedia. Random forest. link.
+[17] Wikipedia:.
+Skellam distribution.
+https://en.wikipedia.org/wiki/
+Skellamdistribution.
+[18] Li Zhening and Burridge James. Lecture Notes - Discrete Time Processes.
+41
+
+
+===== PAGE 43 =====
+
+9
+Appendix
+.A
+Code that is used to extract column names
+INPUT:
+EPL_2020 . columns
+OUTPUT:
+Index ( [ ’ Unnamed :
+0 ’ ,
+’h_a’ ,
+’xG’ ,
+’xGA’ ,
+’npxG ’ ,
+’npxGA’ ,
+’ deep ’ ,
+’ deep_allowed ’ ,
+’ scored ’ ,
+’ missed ’ ,
+’ xpts ’ ,
+’ result ’ ,
+’ date ’ ,
+’ wins ’ ,
+’ draws ’ ,
+’ loses ’ ,
+’ pts ’ ,
+’npxGD’ ,
+’ teamId ’ ,
+’ ppda_cal ’ ,
+’ allowed_ppda ’ ,
+’ matchtime ’ ,
+’ tot_points ’ ,
+’ round ’ ,
+’ tot_goal ’ ,
+’ tot_con ’ ,
+’ Referee . x ’ ,
+’HS. x ’ ,
+’HST. x ’ ,
+’HF. x ’ ,
+’HC. x ’ ,
+’HY. x ’ ,
+’HR. x ’ ,
+’AS. x ’ ,
+’AST. x ’ ,
+’AF. x ’ ,
+’AC. x ’ ,
+’AY. x ’ ,
+’AR. x ’ ,
+’B365H . x ’ ,
+’B365D . x ’ ,
+’B365A . x ’ ,
+’ HtrgPerc ’ ,
+’ AtrgPerc ’ ,
+’matchDay ’ ] ,
+dtype=’ object ’ )
+.B
+Image output which displays the result of the matches
+42
+
+
+===== PAGE 44 =====
+
+.C
+Code for the 2019 Poisson Graph
+poisson_pred = np . column_stack ( [ [ poisson . pmf( i ,
+EPL_2019 . mean ( ) [ j ] )
+f or
+i
+in
+range ( 8 ) ]
+f o r
+j
+in
+range ( 2 ) ] )
+plt . f i g u r e ( f i g s i z e =(7 ,5))
+plt . h i s t (EPL_2019 [ [ ’ HomeGoals ’ ,
+’AwayGoals ’ ] ] . values ,
+range (9) ,
+alpha =0.7 ,
+l a b e l =[ ’Home’ ,
+’Away ’ ] , density=True )
+Poisson_Home , = plt . plot ( [ i −0.5
+f or
+i
+in
+range ( 1 , 9 ) ] ,
+poisson_pred [ : , 0 ] ,
+l i n e s t y l e =’−’, marker=’o ’ , l a b e l="Home")
+pois2 , = plt . plot ( [ i −0.5
+f or
+i
+in
+range ( 1 , 9 ) ] ,
+poisson_pred [ : , 1 ] ,
+l i n e s t y l e =’−’, marker=’o ’ , l a b e l="Away")
+leg=plt . legend ( loc =’upper
+right ’ ,
+f o n t s i z e =9, ncol =2)
+leg . s e t _ t i t l e (" Poisson
+Prediction
+Actual
+f or
+2019
+" ,
+prop = { ’ size ’ : ’ 1 1 ’ } )
+plt . xticks ( [ i −0.5
+f or
+i
+in
+range ( 1 , 9 ) ] ,
+[ i
+fo r
+i
+in
+range ( 9 ) ] )
+plt . xlabel (" Goals per Match" , s i z e =13)
+plt . ylabel (" Proportion
+of
+Matches " , s i z e =13)
+plt . t i t l e ("Number of
+Goals per Match
+in EPL_2019 Season " , s i z e =14)
+plt . show ()
+43
+
+
+===== PAGE 45 =====
+
+.D
+Code For How skellam can be used
+INPUT:
+f or
+i
+in
+range ( 0 , 1 0 ) :
+Y = skellam . pmf( i ,
+EPL_2019 . mean ( ) [ 0 ] ,
+EPL_2019 . mean ( ) [ 1 ] )
+print ( f ’ Probability
+of Home Team Winning by
+{ i }
+i s
+{Y} ’)
+OUTPUT:
+Probability
+of Home Team Winning
+by 0
+i s
+0.24819290664621496
+Probability
+of Home Team Winning
+by 1
+i s
+0.2206005790578273
+Probability
+of Home Team Winning
+by 2
+i s
+0.13465284100665895
+Probability
+of Home Team Winning
+by 3
+i s
+0.061222239397908204
+Probability
+of Home Team Winning
+by 4
+i s
+0.021974244383095243
+Probability
+of Home Team Winning
+by 5
+i s
+0.006486561384135497
+Probability
+of Home Team Winning
+by 6
+i s
+0.0016222332404775917
+Probability
+of Home Team Winning
+by 7
+i s
+0.0003514680602013627
+Probability
+of Home Team Winning
+by 8
+i s
+6.711338485088088 e−05
+Probability
+of Home Team Winning
+by 9
+i s
+1.145015532213166 e−05
+44
+
+
+===== PAGE 46 =====
+
+.E
+Code for the Skellam Graph
+skellam_pred = [ skellam . pmf( i ,
+EPL_2019 . mean ( ) [ 0 ] ,
+EPL_2019 . mean ( ) [ 1 ] )
+f or
+i
+in
+range ( −6 ,8)]
+plt . h i s t (EPL_2019 [ [ ’ HomeGoals ’ ] ] . values −
+EPL_2019 [ [ ’ AwayGoals ’ ] ] . values ,
+range ( −6 ,8) ,
+alpha =0.7 ,
+l a b e l =’Actual ’ , density=True )
+plt . plot ( [ i +0.5
+f o r
+i
+in
+range ( −6 ,8)] ,
+skellam_pred ,
+l i n e s t y l e =’−’, marker=’o ’ ,
+l a b e l="Skellam ")
+plt . legend ( loc =’upper
+right ’ ,
+f o n t s i z e =13)
+plt . xticks ( [ i +0.5
+f o r
+i
+in
+range ( −6 ,8)] ,
+[ i
+fo r
+i
+in
+range ( −6 ,8)])
+plt . xlabel ("Home Goals −Away Goals " ,
+s i z e =13)
+plt . ylabel (" Proportion
+of
+Matches " , s i z e =13)
+plt . t i t l e (" Difference
+in
+Goals Scored
+(Home Team vs Away Team)" , s i z e =14)
+plt . show ()
+.F
+Output For the Lambda Parameters 2019
+45
+
+
+===== PAGE 47 =====
+
+.G
+Output For the Lambda Parameters 2020
+.H
+Final Merger dataframe
+46
+
+
+===== PAGE 48 =====
+
+.I
+Code For The Regression For the Larger Data Set
+INPUT:
+X = df [ [ ’ Ms Spent Total Trans ’ ,
+’Ms Made Total Trans ’ ,
+’ Total Market Value
+in
+Millions ’
+,
+’ Goals Scored ’ ,
+’ Goals Conceded ’ ,
+’AVG SHOTS AT HOME’ ,
+’AVG SHOTS AT AWAY’ ,
+’ Redcards ’ ] ]
+Y = df [ [ ’ Total
+Points ’ ] ]
+reg = lm . f i t (X,Y)
+print ( f "beta_0 = { reg . intercept_ }")
+print ( f "beta_1 ,
+beta_2 , beta_3 , beta_4 , beta_5 ,
+beta_6 , beta_7 ,
+beta_8 = { reg . coef_ }")
+OUTPUT:
+beta_0 = [ 8 . 4 3 7 4 8 ]
+beta_1 ,
+beta_2 , beta_3 , beta_4 , beta_5 , beta_6
+, beta_7 ,
+beta_8 = [ [
+0.01911
+−0.04034
+0.01343
+0.65578
+−0.1081
+0.0273
+3.62806
+0 . 4 4 3 9 2 ] ]
+.J
+Beta Coeﬃcients For Lasso Regression Before Cross-
+Validation
+47
+
+
+===== PAGE 49 =====
+
+.K
+Training data for 2018
+48
+
+
+===== PAGE 50 =====
+
+.L
+Training data for 2019
+.M
+Code For Merging 2019 and 2018 Training data
+49
+
+
+===== PAGE 51 =====
+
+.N
+Merging Data frames for the RTC
+.O
+Preparing Splitting Process
+50

@@ -1,0 +1,1921 @@
+SOURCE: C:\Users\Garrett\Downloads\Chen_et_al_2026_A_simulator-based_quantum_framework_for_molecular_dynamics_AcadQuant8550.pdf
+NAME: Chen_et_al_2026_A_simulator-based_quantum_framework_for_molecular_dynamics_AcadQuant8550.pdf
+SHA256: 21ea2892a2af2b6c269c6d484ab5394b7224f95d488d1f08c82aa9bd9405dd75
+TOPIC: physics_other
+PAGES_IN_MANIFEST: 34
+EXTRACTED_CHARS: 83841
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Academia
+Quantum
+10.20935/AcadQuant8550
+Research Article
+A simulator-based quantum framework for molecular
+dynamics and multiscale materials modeling
+Yingbin Chen1,*, Shaoping Xiao1
+1 Department of Mechanical Engineering, University of Iowa, Iowa City, IA, USA
+* Correspondence: yingbin-chen@uiowa.edu
+Received: 11 July 2026 | Accepted: 17 September 2026 | Published: 29 September 2026
+Abstract
+Introduction: Quantum computing has the potential to transform scientific computing by providing efficient
+algorithms for solving large-scale numerical problems that arise in engineering and materials science. However,
+integrating quantum algorithms into multiscale mechanics remains largely unexplored due to the complexity
+of coupling atomistic and continuum models and the nonlinear nature of molecular dynamics. In this work,
+we develop a unified hybrid classical–quantum framework for molecular dynamics and multiscale materials
+modeling based on the Variational Quantum Linear Solver (VQLS).
+Materials and methods: The proposed framework reformulates three representative mechanics problems as
+quantum-compatible linear systems: static atomistic–continuum coupling through reduced stiffness equations,
+dynamic atomistic–continuum coupling using a boundary-reduced Berry–Childs–Ostrander–Wang formu-
+lation, and nonlinear molecular dynamics through Carleman linearization. These systems are solved using
+shot-free quantum-circuit simulations within a common VQLS framework.
+Results: For the static problem with 1024 free displacement degrees of freedom, the VQLS solution achieves
+𝑅2 = 0.99784 and a relative 𝐿2 error of 2.70%. For the dynamic problem, the five-qubit restarted systems
+produce maximum final-time displacement and velocity differences of 1.39 × 10−4 nm and 6.74 × 10−5 nm/ps,
+respectively. For the nonlinear problem, comparison of the six-qubit VQLS trajectory with a high-accuracy
+integration of the full Lennard–Jones equations over 150 time steps gives maximum displacement and velocity
+differences of 4.09 × 10−4 nm and 2.87 × 10−3 nm/ps, respectively. The reported velocities are reconstructed
+from the displacement histories using a common backward-difference rule with the prescribed zero initial
+velocity. The numerical comparisons quantify agreement with classical reference trajectories and distinguish
+selected modeling, temporal-discretization, and variational-solution errors.
+Conclusions: By providing a unified quantum linear-system formulation for representative multiscale mechanics
+problems, this deterministic, shot-free, simulator-based study establishes a methodological proof of concept
+for integrating VQLS formulations with computational materials models, rather than demonstrating near-term
+hardware performance or scalable quantum computational advantage.
+Keywords: quantum computing; variational quantum linear solver; hybrid classical–quantum computing;
+multiscale modeling; molecular dynamics
+Academia Quantum
+1
+
+
+===== PAGE 2 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+1. Introduction
+Considerable effort has been dedicated to advancing next-generation materials and structures to address
+multiscale and multiphysical challenges [1, 2]. Advanced materials enable engineering designs with enhanced
+mechanical, thermal, and functional properties; however, understanding such complex behavior requires high-
+fidelity modeling capable of accurately capturing material responses across multiple length and time scales.
+Multiscale modeling has emerged as an efficient framework for studying material phenomena by accounting for
+interactions across spatial and temporal scales [3–6].
+Multiscale methods are commonly organized into hierarchical (sequential) and concurrent frameworks, with
+applications spanning composites, fracture, and polymer systems [7–9]. Concurrent methods couple models
+across multiple length and time scales, enabling simultaneous simulations, often through atomistic–continuum
+coupling with overlapping molecular and continuum domains [10–13]. In contrast, hierarchical approaches
+avoid direct scale coupling or overlapping and instead emphasize systematic information transfer between
+scales [14]. Recent examples of property transfer and homogenization include carbon-nanotube-reinforced
+polymer models informed by coarse-grain molecular dynamics [15] and studies of the variables governing the ef-
+fective properties of representative volume elements (RVEs) in carbon-nanotube-based nanocomposites [16].
+Homogenization-based techniques, including RVE methods, are widely used to derive effective material prop-
+erties for cross-scale integration [17–19]. In recent years, novel multiscale modeling techniques have continued
+to emerge, with state-of-the-art developments documented in some comprehensive reviews [20, 21].
+With the rapid advancement of AI, data-driven approaches have become powerful tools for scientific discovery
+and engineering applications, and multiscale modeling has increasingly incorporated machine learning (ML)
+and deep learning (DL) methods, particularly artificial neural networks (ANNs) [22–27]. Recent reviews provide
+insights into these advancements [28, 29]. Nevertheless, state-of-the-art multiscale methods, particularly
+concurrent multiscale approaches, remain severely limited by their computational intensity. Fully resolving
+strong coupling among atomistic, mesoscale, and continuum processes requires repeated solutions of large,
+numerically stiff, and high-dimensional systems over long time horizons, rendering many practically important
+simulations computationally prohibitive.
+Quantum computing (QC) offers a promising opportunity to fundamentally enhance concurrent multiscale
+modeling and simulation in the study of mechanics of materials. Quantum superposition provides a large state
+space for computation [30, 31]. Quantum algorithms for structured linear systems can offer favorable complexity
+under assumptions on data access, state preparation, matrix conditioning, and the required output [32]. The
+extent to which these benefits can be realized in practical concurrent multiscale mechanics remains to be
+established. Despite this promise, current QC hardware is limited by finite qubit counts, noise, and error
+accumulation, and is therefore categorized as Noisy Intermediate-Scale Quantum (NISQ) technology [33, 34].
+These constraints motivate the development of hybrid classical–quantum computing strategies that integrate
+QC selectively within multiscale simulation workflows.
+Quantum algorithms have been developed for linear and nonlinear differential equations (DEs), including
+algorithms with favorable complexity under specified assumptions on the problem, input access, and requested
+output [35, 36]. Variational quantum methods have also been applied to nonlinear partial differential equations
+(PDEs), including the Burgers equation [37]. Two primary quantum approaches have been explored: gate-based
+QC, which employs quantum logic gates to emulate the arithmetic operations of classical solvers, and quantum
+annealing, which reformulates DEs as optimization problems and seeks low-energy solutions on quantum
+annealers [38–41]. Gate-based quantum algorithms have been used to accelerate linear solvers in implicit Euler
+Academia Quantum
+2
+
+
+===== PAGE 3 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+schemes, achieving exponential speedup through specialized quantum data structures for efficient memory
+updates and classical input–output handling [42]. Quantum annealing has also been explored for solving
+differential equations [43]. Continuous-variable quantum algorithms address nonhomogeneous linear PDEs [44],
+while recent Hamiltonian-simulation approaches treat broader classes of linear PDEs and nonunitary dynamics
+[45, 46]. More generally, discretized PDEs can be mapped to Schrödinger equations or linear systems, which
+may be addressed using Hamiltonian simulations or quantum linear solvers, leading to a broad class of proposed
+quantum solution strategies [47–50].
+Quantum algorithms offer new opportunities to advance numerical modeling and simulation in computational
+mechanics and materials science, with particular relevance to molecular dynamics (MD) and finite element
+method (FEM) applications. MD has been formulated as a quadratic unconstrained binary optimization (QUBO)
+problem and solved using quantum annealers, with related efforts mapping ground-state variational problems to
+Ising or QUBO representations [51, 52]. QC has also been used to evaluate gradients of molecular potential energy
+(i.e., interatomic forces), while atomic motion along the potential energy surface is propagated classically in a
+hybrid quantum-classical framework. More recent studies employ variational quantum algorithms to compute
+atomic forces for ab initio MD, introducing noise-mitigation strategies to address statistical errors in energy and
+force measurements as well as hardware-induced noise [53, 54].
+On the other hand, Tosti Balducci et al. provided a comprehensive review of QC approaches for solving PDEs
+in structural mechanics [55]. Variational quantum eigensolver-based methods have been applied to solve first-
+order modal problems in solid mechanics and structural engineering [56]. To preserve the polynomial speedup
+advantage of QC in linear system solvers, oracle-based state encoding and preparation strategies have been
+introduced [57]. Quantum linear equation algorithms have also been applied within the FEM framework to solve
+boundary value problems, with existing studies primarily focused on static formulations [58, 59]. In addition,
+FEM models have been reformulated as Ising Hamiltonians to enable the solution of second-order DEs using
+quantum annealers [60]. Similar hybrid approaches have been proposed, in which the FEM problem is formulated
+classically, and the residual is minimized using a quantum annealer [61, 62].
+While recent advances demonstrate the potential of QC for MD and FEM simulations, existing efforts have
+largely addressed these methods in isolation and at a single scale, leaving multiscale integration unaddressed.
+QC-based MD studies have primarily focused on small molecular systems, limiting their applicability to realistic
+materials and engineering problems. In FEM, prior work has predominantly emphasized static formulations, with
+fundamental challenges remaining in the efficient update of internal forces and state variables on quantum hard-
+ware. In addition, much of the existing literature relies on optimization-based quantum annealing approaches
+rather than gate-based quantum computation, restricting generality and scalability. Quantum optimization
+methods may introduce significant errors and suffer from degraded convergence as problem dimensionality
+increases due to barren plateaus and local minima in the optimization landscape [56, 59, 62].
+To address the limitations of existing quantum approaches, this work develops a unified hybrid classical–
+quantum framework in which representative MD and MD–finite element (FE) coupling problems are organized
+around the common linear-system form Ax = b and solved using Variational Quantum Linear Solver (VQLS).
+Rather than designing an unrelated quantum procedure for each mechanics model, the proposed framework
+retains the established classical discretizations and concentrates the quantum computation on the solution of
+the resulting linear systems. The operator construction, variational objective, and trial-state representation are
+then adapted to the mathematical structure of each problem.
+Academia Quantum
+3
+
+
+===== PAGE 4 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+The VQLS algorithm, Berry–Childs–Ostrander–Wang (BCOW) time embedding, Carleman linearization,
+backward-Euler integration, and variational state-preparation strategies employed in this work are established
+computational components. The contribution of the present study lies in adapting and integrating these
+components into a common mechanics-to-linear-system workflow for three distinct problem classes: a static
+MD–FE coupling problem expressed as a symmetric positive-definite stiffness system, a dynamic MD–FE
+problem represented through a restarted boundary-reduced BCOW system, and a nonlinear Lennard–Jones MD
+problem converted into sequential linear systems through a second-order Carleman lift and backward-Euler
+integration. In contrast to prior quantum FEM studies focused primarily on static boundary-value problems
+and quantum MD studies centered on molecular energy, force evaluation, or annealing-based formulations,
+the present work examines static, dynamic, and nonlinear mechanics within a common VQLS-based computa-
+tional framework. These formulations are evaluated using shot-free quantum-circuit simulations and classical
+reference solutions, representing a simulator-based methodological proof of concept without demonstrating
+quantum computational advantage.
+2. Materials and methods
+2.1. Overall workflow
+This work develops a hybrid classical–quantum workflow for three mechanics model problems: a static
+atomistic–continuum coupling problem, a dynamic atomistic–continuum coupling problem, and a nonlinear
+molecular-dynamics problem. The central methodological step is to reformulate each problem as a linear system
+suitable for a VQLS [63]. The mechanics models are assembled classically, and the resulting linear systems are
+solved through shot-free PennyLane quantum-circuit simulations [64].
+The proposed workflow consists of five stages. First, a mechanics model is assembled from its atomistic, or
+finite-element description. Second, the governing equations are converted into a linear system, as shown in
+Equation (1):
+Ax = b,
+(1)
+where the matrix A, unknown x, and right-hand side b have different physical meanings in the three cases. In the
+static coupling problem, A is the reduced stiffness matrix and x is the vector of displacements. In the dynamic
+coupling problem, A is a BCOW linear-system matrix and x is a time-history vector. In the nonlinear molecular-
+dynamics problem, A is the backward-Euler matrix associated with the Carleman-lifted system, and x is the
+Carleman-lifted state vector at the next time step, containing the original displacement and velocity variables
+together with the lifted nonlinear variables. Third, the linear system is mapped to Hermitian operators whose
+expectation values define a VQLS objective. Fourth, a parameterized quantum circuit prepares a normalized
+trial state |𝜓(𝜃)⟩, and a classical optimizer updates the trainable parameters 𝜃. Fifth, the optimized state is
+converted back to a physical vector, rescaled, and compared with a classical reference. In compact notation
+shown in Equation (2):
+mechanics model ⟶Ax = b ⟶{Hnum, Hden} ⟶min
+𝜃𝐶(𝜃) ⟶xVQLS.
+(2)
+This pipeline is used for all three cases, while the construction of Ax = b and the trial-state embedding are
+adapted to the mathematical structure of each problem. The case-specific reformulations reflect the role of the
+linear-system solver in each problem: direct equilibrium solution in the static case, linear-system embedding of
+Academia Quantum
+4
+
+
+===== PAGE 5 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+time propagation in the dynamic case, and linearization of nonlinear dynamics before sequential solution in the
+nonlinear case.
+Figure 1 provides a visual overview of this workflow, highlighting the transition from classical mechanics
+formulation and linear-system construction to the hybrid quantum–classical VQLS solution and subsequent
+classical physical post-processing.
+Figure 1. Classical–quantum workflow for Variational Quantum Linear Solver (VQLS)-based mechanics simu-
+lations. The blue background denotes classical mechanics and post-processing stages, whereas the orange
+background denotes hybrid quantum–classical computation. Gray arrows indicate the sequential flow of
+information and computation between stages.
+All quantum computations in this study are ideal, shot-free PennyLane simulations. Devices are created
+in analytic mode, so probability and expectation-value queries return exact simulator quantities without
+finite-shot samples. The Pauli decompositions, sparse or dense operator assembly, and reference solutions
+are performed classically.
+2.2. Variational quantum linear solver
+For a generic linear system in Equation (1), the VQLS seeks a normalized quantum state whose coordinate vector
+is parallel to the solution. The normalized right-hand side is defined in Equation (3):
+|̂𝑏⟩=
+|𝑏⟩
+‖b‖2
+(3)
+The residual objective is defined through the two Hermitian positive-semidefinite operators in Equation (4):
+Hden = A†A,
+Hnum = A†|̂𝑏⟩⟨̂𝑏|A.
+(4)
+Academia Quantum
+5
+
+
+===== PAGE 6 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+For a trial state |𝜓(𝜃)⟩, the VQLS cost is shown in Equation (5):
+𝐶(𝜃) = 1 −⟨𝜓(𝜃)|Hnum|𝜓(𝜃)⟩
+⟨𝜓(𝜃)|Hden|𝜓(𝜃)⟩= 1 −
+|⟨̂𝑏|A|𝜓(𝜃)⟩|2
+⟨𝜓(𝜃)|A†A|𝜓(𝜃)⟩.
+(5)
+This cost measures the misalignment between A|𝜓(𝜃)⟩and |̂𝑏⟩.
+The generic VQLS objective in Equation (5) does not impose a nonnegativity constraint on the solution
+amplitudes; the admissible sign or phase structure is determined by the chosen variational ansatz.
+After optimization, the state gives the solution direction rather than the solution magnitude. The scalar
+coefficient is recovered by a one-dimensional least-squares projection, as shown in Equation (6):
+𝛼∗=
+(A𝜓)†b
+(A𝜓)†(A𝜓),
+xVQLS = 𝛼∗𝜓,
+(6)
+where 𝜓is the coordinate vector of |𝜓(𝜃∗)⟩. The algebraic residual used for validation is defined in Equation (7):
+𝑟rel =
+ฮAxVQLS −bฮ2
+‖b‖2
+.
+(7)
+For the direct residual formulations used in Cases II and III, the scalar recovery in Equation (6) minimizes
+the residual along the optimized state direction, so that 𝑟2
+rel = 𝐶(𝜃∗) for the ideal analytic evaluation used
+here. Consequently, the VQLS-cost histories reported for these two cases are equivalent to squared relative
+algebraic-residual histories. Case I instead employs the mechanics-specific energy objective in Equation (20);
+its solution accuracy is therefore characterized primarily using the relative displacement error and the difference
+from the classical minimum energy.
+The Hermitian operators in Equation (4) are evaluated using Pauli Hamiltonian expectation values [39]. For a
+𝑞-qubit Hermitian operator H ∈ℂ2𝑞×2𝑞, the simulator writes Equation (8):
+H = ෍
+𝓁
+𝑐𝓁P𝓁,
+P𝓁∈{I, X, Y, Z}⊗𝑞,
+(8)
+with coefficients defined in Equation (9):
+𝑐𝓁= 2−𝑞Tr (P𝓁H) .
+(9)
+The expectation value is then evaluated in Equation (10):
+⟨𝜓(𝜃)|H|𝜓(𝜃)⟩= ෍
+𝓁
+𝑐𝓁⟨𝜓(𝜃)|P𝓁|𝜓(𝜃)⟩.
+(10)
+The ansatz and the exact definition of the physical trial vector are case-dependent and are introduced in the
+following subsections.
+This global Pauli-expansion strategy is convenient for small and moderate simulator studies, but its cost scales
+exponentially with qubit number [63]. Larger implementations would require scalable quantum-linear-system
+constructions [32, 65]. Designing those problem-specific encodings is beyond the scope of this paper.
+Academia Quantum
+6
+
+
+===== PAGE 7 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+2.3. Static MD–FE coupling linear system
+The first problem is a one-dimensional static atomistic–continuum coupling model. The atomistic region is rep-
+resented by nearest-neighbor springs, whereas the continuum region is modeled using one-dimensional finite
+elements whose stiffness is derived from the atomistic spring energy through the Cauchy–Born rule [10, 11, 17, 66].
+The two descriptions overlap in a handshake region. In this overlap, the last atomistic bond and the first contin-
+uum element are both included with half weights, so that the atomistic and continuum stiffness contributions
+are blended.
+For an atomistic bond connecting nodes 𝑖and 𝑗, the linear-spring energy leads to the local stiffness matrix
+defined in Equation (11):
+KMD
+𝑖𝑗
+= 𝑤𝑖𝑗𝑘൥1
+−1
+−1
+1 ൩,
+(11)
+where 𝑘is the atomistic bond stiffness and 𝑤𝑖𝑗is the handshake weight. For a finite element with reference
+length 𝓁𝑒, the corresponding continuum stiffness matrix is shown in Equation (12):
+KFE
+𝑖𝑗= 𝑤𝑒
+𝑘ℎ𝑎
+𝓁𝑒
+൥1
+−1
+−1
+1 ൩,
+(12)
+where 𝑤𝑒is the continuum handshake weight and ℎ𝑎is the atomistic reference spacing used in the Cauchy–Born
+approximation. Assembly of all atomistic bonds, continuum elements, and overlap contributions gives the global
+quadratic potential in Equation (13):
+Π(u) = 1
+2u𝑇Ku −f𝑇u + Π0,
+(13)
+where Π0 is an additive constant independent of u. Prescribed displacement boundary conditions are imposed
+at the two ends of the chain. The displacement vector is split into the unknown free components u𝑓and the
+known constrained components u𝑐, giving Equation (14):
+൥K𝑓𝑓
+K𝑓𝑐
+K𝑐𝑓
+K𝑐𝑐
+൩൥u𝑓
+u𝑐
+൩= ൥fraw
+𝑓
+fraw
+𝑐
+൩.
+(14)
+Eliminating the prescribed displacement vector u𝑐gives the reduced system in Equation (15):
+K𝑓𝑓u𝑓= f𝑓,
+f𝑓= fraw
+𝑓
+−K𝑓𝑐u𝑐.
+(15)
+This equation is the Ax = b system for the static case, with A = K𝑓𝑓, x = u𝑓, and b = f𝑓. The matrix K𝑓𝑓is
+symmetric positive definite after the boundary conditions remove rigid-body modes.
+Because K𝑓𝑓is symmetric positive definite, the static case uses an energy-based VQLS objective rather than the
+generic residual form in Equation (5). For the particular loading considered in Case I, the displacement field is
+monotonic and one-signed. We therefore intentionally exploit this known solution structure using a controlled-
+𝑅𝑦amplitude-tree ansatz [67] that prepares a nonnegative normalized trial direction, as shown in Equation (16):
+|𝜓+(𝜃)⟩=
+2𝑞−1
+෍
+𝑖=0
+𝑥𝑖(𝜃)|𝑖⟩,
+𝑥𝑖(𝜃) ≥0,
+෍
+𝑖
+𝑥𝑖(𝜃)2 = 1.
+(16)
+Academia Quantum
+7
+
+
+===== PAGE 8 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+For 𝑞qubits this tree contains 2𝑞−1 trainable rotations. The circuit returns computational-basis probabilities
+𝑝𝑖(𝜃) = |⟨𝑖|𝜓+(𝜃)⟩|2. Because the controlled-𝑅𝑦tree prepares nonnegative real amplitudes, the physical
+trial direction is recovered as 𝑥𝑖(𝜃) = ඥ𝑝𝑖(𝜃). This nonnegative-amplitude construction is a Case-I-specific
+specialization and cannot represent a displacement field containing components of both signs. For a general
+static problem with mixed-sign displacements, the generic residual VQLS formulation in Equation (5) can
+instead be combined with a variational ansatz capable of representing signed real amplitudes.
+For a fixed direction x(𝜃), write the scaled displacement as u𝑓
+= 𝛼x(𝜃). Substitution into the reduced
+potential gives Equation (17):
+Π𝑓(𝛼, 𝜃) = 1
+2𝛼2 x(𝜃)𝑇K𝑓𝑓x(𝜃)
+ᇣᇧᇧᇧᇤᇧᇧᇧᇥ
+𝜂𝐾(𝜃)
+−𝛼f𝑇
+𝑓x(𝜃)
+ᇣᇧᇤᇧᇥ
+𝜂𝑓(𝜃)
+.
+(17)
+The stiffness expectation is evaluated in Equation (18):
+𝜂𝐾(𝜃) = ⟨𝜓+(𝜃)|H𝐾|𝜓+(𝜃)⟩,
+H𝐾≡K𝑓𝑓= ෍
+𝓁
+𝑐𝐾
+𝓁P𝓁,
+(18)
+while 𝜂𝑓(𝜃) is obtained from the recovered positive amplitude vector and the classical load vector. Minimizing
+Equation (17) analytically with respect to 𝛼gives Equation (19):
+𝛼∗(𝜃) = 𝜂𝑓(𝜃)
+𝜂𝐾(𝜃).
+(19)
+Therefore, the trainable objective is defined in Equation (20):
+𝐸(𝜃) = −1
+2
+𝜂𝑓(𝜃)2
+𝜂𝐾(𝜃) = −1
+2
+ቀf𝑇
+𝑓x(𝜃)ቁ
+2
+x(𝜃)𝑇K𝑓𝑓x(𝜃).
+(20)
+The final VQLS displacement is defined in Equation (21):
+u𝑓,VQLS = 𝛼∗(𝜃∗)x(𝜃∗).
+(21)
+2.4. Dynamic MD–FE coupling via boundary-reduced BCOW systems
+The second problem is a dynamic one-dimensional MD–FE coupling model. Let u and v be the displacement
+and velocity vectors for all atomistic and finite-element nodes. After spatial discretization of the atomistic and
+finite-element regions, the coupled dynamics are governed by Equation (22):
+𝑑y
+𝑑𝑡= Adyny,
+y = ൥u
+v൩,
+Adyn = ൥
+0
+I
+−M−1K
+0൩.
+(22)
+Here M is the diagonal mass matrix and K is the stiffness matrix associated with the coupled atomistic–
+continuum force model. The interface force is obtained by averaging atomistic and continuum contributions
+in the handshake region.
+Academia Quantum
+8
+
+
+===== PAGE 9 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+The time-evolution problem is converted into a linear system using the Berry–Childs–Ostrander–Wang
+(BCOW) [68] construction. Over a time interval [0, 𝑇], the interval is divided into 𝑚segments of length ℎ= 𝑇/𝑚.
+For each segment 𝑖= 0, … , 𝑚−1, the Taylor-history variables satisfy Equations (23), (24), and (25):
+x0,0 = y0,
+(23)
+x𝑖,𝑗−ℎ
+𝑗Adynx𝑖,𝑗−1 = 0,
+𝑗= 1, … , 𝑘,
+(24)
+x𝑖+1,0 −
+𝑘
+෍
+𝑗=0
+x𝑖,𝑗= 0.
+(25)
+Additional final-copy blocks satisfy Equation (26):
+x𝐹
+𝑚,𝑟−x𝐹
+𝑚,𝑟−1 = 0,
+𝑟= 1, … , 𝑝,
+(26)
+with x𝐹
+𝑚,0 = x𝑚,0. Collecting all blocks into Equation (27):
+|history⟩=
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+x0,0
+x0,1
+⋮
+x0,𝑘
+x1,0
+⋮
+x𝑚,0
+x𝐹
+𝑚,1
+⋮
+x𝐹
+𝑚,𝑝
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎦
+(27)
+produces the standard BCOW linear system in Equation (28):
+C𝑚,𝑘,𝑝(ℎAdyn)|history⟩= |rhs⟩.
+(28)
+For homogeneous dynamics, the right-hand side contains y0 only in the first system block.
+A key simplification used in this work is a time-segment-boundary-reduced BCOW system. Here, “boundary”
+refers to the states at the ends of the BCOW time segments, not to the spatial boundaries of the MD–FE domain.
+Since Equation (22) is homogeneous, the internal Taylor variables in Equation (24) can be eliminated exactly
+at the level of the truncated Taylor model as shown in Equation (29):
+x𝑖,𝑗=
+(ℎAdyn)𝑗
+𝑗!
+x𝑖,0,
+𝑗= 0, 1, … , 𝑘.
+(29)
+Substitution into Equation (25) gives the boundary recurrence in Equation (30):
+y𝑖+1 = P𝑘(ℎAdyn)y𝑖,
+P𝑘(ℎAdyn) =
+𝑘
+෍
+𝑗=0
+(ℎAdyn)𝑗
+𝑗!
+,
+(30)
+Academia Quantum
+9
+
+
+===== PAGE 10 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+where y𝑖= x𝑖,0. The unknown is therefore reduced to the boundary-history vector given by Equation (31):
+|boundary⟩=
+⎡
+⎢
+⎢
+⎢
+⎣
+y0
+y1
+⋮
+y𝑚
+⎤
+⎥
+⎥
+⎥
+⎦
+.
+(31)
+It satisfies Equation (32):
+Cred|boundary⟩= |rhsred⟩,
+|rhsred⟩=
+⎡
+⎢
+⎢
+⎢
+⎣
+y0
+0
+⋮
+0
+⎤
+⎥
+⎥
+⎥
+⎦
+,
+(32)
+where Cred is defined in Equation (33):
+Cred =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+I
+0
+0
+⋯
+0
+−P𝑘(ℎAdyn)
+I
+0
+⋯
+0
+0
+−P𝑘(ℎAdyn)
+I
+⋯
+0
+⋮
+⋮
+⋱
+⋱
+⋮
+0
+0
+⋯
+−P𝑘(ℎAdyn)
+I
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎦
+= I −
+𝑚−1
+෍
+𝑖=0
+|𝑖+ 1⟩⟨𝑖| ⊗P𝑘(ℎAdyn).
+(33)
+For one segment, Equation (33) becomes the two-block system shown in Equation (34):
+൥
+I
+0
+−P𝑘(ℎAdyn)
+I ൩൥y𝑠
+y𝑠+1
+൩= ൥y𝑠
+0 ൩.
+(34)
+For the present restarted implementation with 𝑚= 1, Equation (34) is algebraically equivalent to the direct
+truncated-Taylor recurrence shown in Equation (35):
+y𝑠+1 = P𝑘(ℎAdyn)y𝑠.
+(35)
+Therefore, solving the resulting two-block system with VQLS does not provide a computational advantage over
+direct classical Taylor propagation for this benchmark. Its role here is to retain the time-evolution problem in
+the same linear-system form used by the VQLS framework and to demonstrate the boundary-reduced BCOW
+formulation as a quantum-linear-solver proof of concept. More generally, the boundary reduction decreases the
+full BCOW unknown from [𝑚(𝑘+ 1) + 𝑝+ 1]𝑛𝑦components to (𝑚+ 1)𝑛𝑦components by eliminating the internal
+Taylor and final-copy padding blocks.
+After constructing Equation (32), the dynamic case uses the residual VQLS objective. With A = Cred and
+b = |rhsred⟩, the Hamiltonians are defined in Equation (36):
+HB
+den = C†
+redCred,
+HB
+num = C†
+red|̂𝑟⟩⟨̂𝑟|Cred,
+(36)
+where |̂𝑟⟩= |rhsred⟩/ ‖|rhsred⟩‖2. The trial state is prepared as in Equation (37):
+|𝜓B(𝜃)⟩= UB(𝜃)|𝜓init⟩,
+(37)
+where |𝜓init⟩is a normalized initial state, typically the normalized right-hand side, and UB is a real 𝑅𝑦-based
+identity-preserving ansatz. The identity-preserving ansatz is constructed so that UB(0) = I. Therefore, when all
+Academia Quantum
+10
+
+
+===== PAGE 11 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+trainable angles are initialized to zero, the circuit leaves |𝜓init⟩unchanged, and the optimization starts from the
+normalized initial state. The optimized boundary-history vector is defined in Equation (38):
+|boundary⟩VQLS = 𝛼∗|𝜓B(𝜃∗)⟩,
+𝛼∗= (Cred𝜓B)†|rhsred⟩
+(Cred𝜓B)†(Cred𝜓B).
+(38)
+The final state y𝑚is extracted from the last boundary block and then separated into displacement and velocity
+components.
+The boundary-reduced formulation in Equation (32) can be applied to the entire time interval if the resulting
+VQLS instance is computationally feasible. In the long-time simulator runs, the interval is optionally divided into
+shorter windows and Equation (32) is solved successively. This restart procedure is an implementation strategy
+for keeping the Pauli-expanded VQLS systems small; it is not an essential part of the BCOW transformation. When
+restarting is used, the final block from one window becomes the initial condition for the next.
+2.5. Carleman linearization for nonlinear MD
+The third problem is a nonlinear one-dimensional molecular-dynamics model based on a Lennard–Jones chain.
+Let 𝑥0
+𝑖= 𝑖𝑎denote the reference position of atom 𝑖, let 𝑞𝑖= 𝑥𝑖−𝑥0
+𝑖be its displacement, and let 𝑣𝑖=̇ 𝑞𝑖be its
+velocity. The first-order atomistic state is defined in Equation (39):
+z = ൥q
+v൩∈ℝ2𝑁.
+(39)
+The Lennard–Jones potential is defined in Equation (40):
+𝑈(𝑟) = 4𝜖ቈ൬𝜎
+𝑟൰
+12
+−൬𝜎
+𝑟൰
+6
+቉,
+𝜎=
+𝑎
+21/6 ,
+(40)
+so that the equilibrium spacing is 𝑎. For bond extension 𝛿𝑖= 𝑞𝑖+1 −𝑞𝑖, a Taylor expansion about 𝑟= 𝑎gives the
+quadratic force approximation that can be expressed in Equation (41):
+𝐹(𝛿𝑖) ≈𝑐1𝛿𝑖+ 𝑐2𝛿2
+𝑖,
+𝑐1 = 𝑈″(𝑎),
+𝑐2 = 1
+2𝑈‴(𝑎).
+(41)
+Let T ∈ℝ(𝑁−1)×𝑁be the incidence matrix such that (Tq)𝑖= 𝑞𝑖+1 −𝑞𝑖, and let S𝑏= −T𝑇. The linear and quadratic
+force operators are defined in Equation (42):
+L1 = S𝑏T,
+L2 =
+𝑁−1
+෍
+𝑖=1
+S𝑏[∶, 𝑖] (T[𝑖, ∶] ⊗T[𝑖, ∶]) ,
+(42)
+where L2 maps q ⊗q to the quadratic internal-force contribution. The nonlinear first-order system can then be
+written as Equation (43):̇
+z = B1z + B2(z ⊗z),
+(43)
+with Equation (44):
+B1 = ൥
+0
+I
+(𝑐1/𝑚𝑎)L1
+0൩,
+B2 = ൥
+0
+(𝑐2/𝑚𝑎)L2P𝑞𝑞
+൩.
+(44)
+Academia Quantum
+11
+
+
+===== PAGE 12 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Here 𝑚𝑎is the atom mass, P𝑞𝑞= (E𝑞⊗E𝑞), and E𝑞= [I𝑁0] extracts q from z = [q; v].
+A second-order Carleman lift [69, 70] converts Equation (43) into a linear system in an enlarged space. The
+lifted state is defined in Equation (45):
+Y = ൥Y1
+Y2
+൩= ൥
+z
+z ⊗z൩.
+(45)
+Neglecting cubic and higher-order lifted variables yields Equation (46):̇
+Y = ACY,
+AC = ൥B1
+B2
+0
+I ⊗B1 + B1 ⊗I൩.
+(46)
+Backward-Euler time integration gives the linear system shown in Equation (47):
+MCY𝑛+1 = Y𝑛,
+MC = I −Δ𝑡AC.
+(47)
+This is the Ax = b system for each nonlinear-MD time step. Before quantum-state encoding, MC is padded to
+the next power-of-two dimension. With padded dimension 𝑛𝑝, the padded system is defined in Equation (48):
+෥MC෥Y𝑛+1 = ෥b𝑛,
+෥MC = ൥MC
+0
+0
+I ൩,
+෥b𝑛= ൥Y𝑛
+0 ൩.
+(48)
+The identity block forces the dummy padded variables to remain zero when the padded right-hand side is zero.
+The VQLS formulation for Equation (48) follows the generic residual-based linear-system objective introduced
+in Equation (5). A normalized trial state Equation (49):
+|𝜓C(𝜃)⟩= UC(𝜃)|𝜓init⟩=
+𝑛𝑝−1
+෍
+𝑖=0
+𝑦𝑖(𝜃)|𝑖⟩
+(49)
+represents a signed direction in the padded Carleman space. Here, the amplitudes 𝑦𝑖(𝜃) are allowed to take
+both positive and negative real values. Because the padded backward-Euler system in this study is real-valued,
+a real-amplitude ansatz is sufficient. Defininĝ b𝑛= ෥b𝑛/‖෥b𝑛‖2, the direct Carleman VQLS Hamiltonians are defined
+in Equation (50):
+HC
+den = ෥M𝑇
+C ෥MC,
+HC
+num = ෥M𝑇
+Ĉb𝑛̂b𝑇
+𝑛෥MC.
+(50)
+The corresponding residual cost is defined in Equation (51):
+𝐶C(𝜃) = 1 −
+|̂b𝑇
+𝑛෥MCy(𝜃)|2
+y(𝜃)𝑇෥M𝑇
+C ෥MCy(𝜃).
+(51)
+After optimization, the normalized solution scale is defined in Equation (52):
+𝛼∗=
+( ෥MCy)𝑇̂b𝑛
+( ෥MCy)𝑇( ෥MCy),
+ෝY𝑛+1,VQLS = 𝛼∗y(𝜃∗).
+(52)
+The physical update restores the original right-hand-side norm, as shown in Equation (53):
+෥Y𝑛+1,VQLS = ฮ෥b𝑛ฮ2 ෝY𝑛+1,VQLS.
+(53)
+Academia Quantum
+12
+
+
+===== PAGE 13 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+The complete unpadded part of ෥Y𝑛+1,VQLS, including both Y1,𝑛+1 and Y2,𝑛+1, is retained directly as the next
+Carleman state. No re-lifting or projection is applied in the reported Case III propagation; in particular, Y2,𝑛+1 is
+not replaced by Y1,𝑛+1 ⊗Y1,𝑛+1 after each time step. The resulting Carleman consistency defect and its relative
+form are quantified by Equation (54):
+𝜂𝑛= ฮY2,𝑛−Y1,𝑛⊗Y1,𝑛ฮ2 = ฮY2,𝑛−z𝑛⊗z𝑛ฮ2 ,
+𝜂rel
+𝑛=
+ฮY2,𝑛−Y1,𝑛⊗Y1,𝑛ฮ2
+ฮY1,𝑛⊗Y1,𝑛ฮ2
+.
+(54)
+To assess the influence of this choice, an additional classical sensitivity trajectory is generated by applying the
+same backward-Euler update and then re-lifting after every step, Y2,𝑛+1 ←Y1,𝑛+1 ⊗Y1,𝑛+1, before advancing to
+the next time step. For this trajectory, the pre-projection consistency defect is evaluated immediately after the
+backward-Euler solve and before the re-lifting operation.
+The nonlinear validation distinguishes five solution levels so that the approximations preceding the VQLS solve
+are not absorbed into a single “classical” reference. First, the full Lennard–Jones equations are integrated directly
+using the bond force 𝑈′(𝑎+𝛿𝑖). Second, the quadratic-force nonlinear equations in Equation (43) are integrated
+without Carleman truncation. Both nonlinear systems are solved using the eighth-order DOP853 method with
+relative and absolute tolerances of 10−12 and 10−14, respectively. Third, the continuous second-order truncated
+Carleman reference is evaluated as YC(𝑡𝑛) = exp(𝑡𝑛AC)Y0. Fourth, the classical time-discrete trajectory is
+generated using the backward-Euler recurrence YBE
+𝑛+1 = M−1
+C YBE
+𝑛. Fifth, the retained VQLS trajectory YV
+𝑛is
+used without repeating the variational optimizations. Consecutive comparisons isolate the force-expansion
+error (quadratic-force nonlinear versus full Lennard–Jones), Carleman-truncation error (continuous 𝐾= 2
+Carleman versus quadratic-force nonlinear), time-discretization error (backward-Euler versus continuous
+𝐾= 2 Carleman), and VQLS/optimization error (VQLS versus classical backward-Euler), while the VQLS–full
+Lennard–Jones comparison gives the total discrepancy across all approximation levels. All five trajectories are
+evaluated at the same 151 frames over 0 ≤𝑡≤0.300 ps.
+For consistency across the five solution levels, all velocity histories used in the validation were reconstructed
+from the corresponding displacement histories using the same backward-difference rule. For atom 𝑖and solution
+level 𝑠, we have Equation (55):
+෥𝑣(𝑠)
+𝑖,𝑛= ൞
+0,
+𝑛= 0,
+𝑞(𝑠)
+𝑖,𝑛−𝑞(𝑠)
+𝑖,𝑛−1
+Δ𝑡
+,
+𝑛= 1, … , 150,
+Δ𝑡= 0.002 ps.
+(55)
+At 𝑡= 0, the prescribed initial velocity was set to zero, and backward differences were used for all subsequent
+frames, including the final frame. For comparisons between two solution levels, Δ෥𝑣denotes the difference
+between their reconstructed velocities. Maximum absolute and root-mean-square (RMS) velocity differences
+were evaluated over all 3 × 151 = 453 atom–frame samples, including the three zero initial-frame differences.
+2.6. Disclosure of AI tools use
+During the preparation of this manuscript, ChatGPT 5.5 was used to assist with coding and modeling tasks.
+All AI-assisted outputs were critically reviewed and verified by the authors, who take full responsibility for the
+accuracy, integrity, and final content of the manuscript.
+Academia Quantum
+13
+
+
+===== PAGE 14 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+3. Results
+3.1. Benchmark configurations and VQLS dimensions
+The numerical results are organized around the three linear-system formulations developed in Section 2. In all
+cases, the mechanics models were assembled classically, and the resulting linear systems were solved using
+shot-free PennyLane VQLS simulations with Pauli-Hamiltonian expectation values. The benchmark configura-
+tions and reproduction parameters are summarized in Table 1, Table 2 and Table 3.
+Table 1. Benchmark configurations and VQLS problem dimensions.
+Item
+Case I
+Case II
+Case III
+Benchmark
+configuration
+Static one-dimensional
+MD–FE coupling with 850
+MD atoms and 177 FE
+elements, with a prescribed
+right-end displacement of
+𝑢𝑅= 87 nm.
+Dynamic one-dimensional
+MD–FE coupling with 5 MD
+atoms, 2 FE elements, and
+8 mechanical nodes. Three
+atoms are initially pulsed, and
+the final time is 𝑇= 5 ps.
+Nonlinear one-dimensional
+three-atom Lennard–Jones
+chain. The simulation uses
+150 backward-Euler steps with
+Δ𝑡= 0.002 ps, corresponding
+to a final time of 𝑇= 0.300 ps.
+Linear-system
+formulation and
+dimension
+The reduced equilibrium
+system K𝑓𝑓u𝑓= f𝑓contains
+1024 free degrees of
+freedom, corresponding to
+210 amplitudes.
+The first-order state y = [u; v]
+contains 16 components. With
+𝑚= 1 and 𝑘= 4, each
+boundary-reduced BCOW
+system contains
+(𝑚+ 1)16 = 32 = 25 unknowns.
+The time interval is divided into
+50 restart windows of width
+Δ𝑇= 0.1 ps.
+The first-order state has
+dimension 𝑑= 2𝑁= 6. The
+second-order Carleman state
+contains 𝑑+ 𝑑2 = 42
+components and is padded to
+64 = 26 amplitudes for each
+backward-Euler solve.
+Quantum
+representation
+Positive controlled-𝑅𝑦
+amplitude-tree ansatz on
+10 qubits with
+1023 trainable angles;
+Pauli-Hamiltonian energy
+estimator.
+Direct residual VQLS for the
+boundary-reduced BCOW
+matrix C on 5 qubits, with an
+eight-layer real-valued 𝑅𝑦
+ansatz and 80 parameters
+per window.
+Direct residual VQLS on 6
+qubits, with a controlled-𝑅𝑦
+amplitude-tree ansatz and
+63 trainable angles.
+Reference and
+optimizer
+Dense classical solution of
+the reduced stiffness
+system; L-BFGS-B with a
+maximum of 100 iterations.
+Boundary-recurrence solution
+and exact matrix-exponential
+reference; L-BFGS-B with a
+maximum of 300 iterations
+per window.
+Full Lennard–Jones,
+quadratic-force nonlinear,
+continuous 𝐾= 2 Carleman,
+and backward-Euler 𝐾= 2
+classical reference trajectories;
+L-BFGS-B with a maximum of
+300 iterations per VQLS step.
+MD: molecular dynamics; FE: finite element; BCOW: Berry–Childs–Ostrander–Wang; VQLS: variational quantum linear solver; L-BFGS-B:
+limited-memory Broyden–Fletcher–Goldfarb–Shanno algorithm with box constraints.
+Academia Quantum
+14
+
+
+===== PAGE 15 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Table 2. Complete physical and discretization parameters.
+Parameter
+Case I: static MD–FE
+Case II: dynamic MD–FE
+Case III: nonlinear MD
+Atomic spacing and
+stiffness
+ℎ𝑎= 1 nm;
+nearest-neighbor
+𝑘= 10 aJ/nm2;
+displacement offset 𝑑0 = 0
+𝑎= 1 nm; 𝑘= 1 aJ/nm2
+Equilibrium spacing 𝑎= 1 nm;
+no harmonic spring parameter
+FE and interface
+parameters
+First overlapping FE
+element: length 1 nm and
+weight 0.5; remaining 176
+elements: length 5 nm and
+weight 1; last MD bond
+weight 0.5
+Two FE elements of length
+5 nm; area 1 nm2;
+𝜌= 1 𝑚0/nm3; 𝐸= 1 aJ/nm3;
+𝑘FE = 1 aJ/nm2; interface force
+weights 0.5/0.5 for MD/FE
+Not applicable
+Masses
+Not used in static
+equilibrium
+Atomic masses (1, 1, 1, 1, 1)𝑚0;
+lumped FE nodal masses
+(0.5, 1, 0.5)𝑚0
+Atomic masses
+(1.993, 1.993, 1.993)𝑚0
+Boundary
+conditions
+𝑢0 = 0 and 𝑢1025 = 87 nm;
+no body force; the reduced
+load is induced by the right
+Dirichlet value
+No Dirichlet constraints;
+natural free outer ends; the last
+MD atom is coupled to the first
+FE node
+Free outer atoms, no
+prescribed displacements or
+velocities, and no periodic
+boundary
+Initial displacement
+Static problem; not
+applicable
+(0.01, 0.0035, 0, 0, 0, 0, 0, 0) nm
+q0 = (0.01, 0, 0) nm;
+x(0) = (0.01, 1, 2) nm
+Initial velocity
+Static problem; not
+applicable
+(0, 0, 0, 0, 0, 0, 0, 0) nm/ps
+(0, 0, 0) nm/ps
+Pulse definition
+None
+Three-atom cosine/Hann
+window; amplitude 0.01 nm,
+wavelength 8 nm, and phase 0
+Two-atom cosine/Hann
+window; amplitude 0.01 nm,
+wavelength 80 nm, and phase
+0; the second window value
+is zero
+Lennard–Jones
+parameters
+Not applicable
+Not applicable
+𝜖= 1.65 aJ;
+𝜎= 𝑎/21/6 = 0.8908987181 nm;
+𝑐1 = 118.8 aJ/nm2;
+𝑐2 = −1247.4 aJ/nm3
+Unit system
+1 nm = 10−9 m,
+1 ps = 10−12 s,
+1 aJ = 10−18 J, and
+𝑚0 = 10−24 kg
+Same
+Same
+MD: molecular dynamics; FE: finite element.
+Academia Quantum
+15
+
+
+===== PAGE 16 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Table 3. Complete circuit, optimization, software, and hardware parameters.
+Item
+Specification
+Case I circuit
+Positive controlled-𝑅𝑦hierarchical amplitude tree on 10 qubits with 1023 parameters. At level
+𝓁, wire 𝓁is targeted and wires 0, … , 𝓁−1 control all branch patterns.
+Case II circuit
+Normalized-RHS StatePrep, followed by eight layers on five qubits. Each layer applies 𝑅𝑦to
+every qubit and controlled-𝑅𝑦on ring edges (0, 1), (1, 2), (2, 3), (3, 4), (4, 0), giving
+80 parameters.
+Case III circuit
+Signed controlled-𝑅𝑦hierarchical amplitude tree on six qubits with 63 parameters and the
+same levelwise control pattern as Case I.
+Parameter initialization
+Case I: normalized index ramp 𝑣𝑖= 𝑖+ 1, converted exactly to tree angles. Case II:
+first-window circuit angles are zero; later windows use the preceding optimum plus
+𝒩(0, 0.012) jitter, while the normalized right-hand side is the prepared input state. Case III: a
+uniform 64-component vector is converted to tree angles at the first step, followed by
+previous-step warm starts without jitter.
+Optimizer tolerances
+ftol = 10−12, gtol = 10−8, and maxls = 50 in all cases. maxfun is 409,200 (Case I), 96,000 per
+window (Case II), and 150,000 per step (Case III).
+Differentiation
+SciPy uses forward finite differences. The default finite-difference step is not overridden.
+Precision and shots
+NumPy float64 for real mechanics data, complex128 for complex BCOW/state data, and
+double-precision analytic PennyLane state vectors; shots=None.
+Random seeds
+Case I: global/probability-device seed 7 and Hamiltonian-device seed 1016. Case II: global
+seed 1234; expectation-device seed 𝑠= 1234 + 10,000𝑤+ 101𝑟for window 𝑤and retry 𝑟, and
+state-device seed 𝑠+ 7919. Case III: global/expectation-device seed 7 and state-device
+seed 24.
+Reproduction software
+Python 3.12.13; NumPy 2.4.6; SciPy 1.17.1; h5py 3.16.0; PennyLane 0.45.0; PennyLane-Lightning
+and Lightning-GPU 0.45.0.
+Accuracy-run
+hardware
+NVIDIA RTX 5000 Ada Generation, 32,760 MiB, driver 581.80.
+RHS: right-hand side; BCOW: Berry–Childs–Ostrander–Wang; SciPy: Python library for scientific computing; NumPy: Python library for
+numerical computing.
+Table 4 and Table 5 provide a computational-resource audit of the present VQLS implementation. The reported
+quantities include the Pauli representation, variational-circuit resources, optimizer evaluations, simulator timing
+and memory measurements, classical reference-solver timings, and dimension-dependent resource growth.
+Academia Quantum
+16
+
+
+===== PAGE 17 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Table 4. Resource audit for the three benchmark cases.
+Quantity
+Case I
+Case II
+Case III
+Linear-system dimension
+1024
+32 per window; 50 windows
+64 per step; 150 steps
+Qubits
+10
+5
+6
+Trainable parameters
+1023
+80 per window
+63 per step
+Nonzero Pauli terms
+𝐾𝑓𝑓: 4800
+𝐻den: 413; 𝐻num: 48–272
+𝐻den: 1610; 𝐻num: 352–1968
+Matrix condition number
+𝜅2(𝐾𝑓𝑓) = 7.83 × 105
+𝜅2(𝐶) = 3.007; 𝜅2(𝐻den) = 9.043
+𝜅2(𝑀pad) = 16.287;
+𝜅2(𝐻den) = 265.267
+Logical gates/depth
+1023/1023
+81/49, including StatePrep
+63/63
+Logical entangling
+operations
+1022
+41
+62
+Decomposed gates/depth
+621,579/464,485
+246/173
+8459/6349
+Decomposed CNOT count
+199,044
+110
+2436
+Ungrouped Pauli
+expectations per cost
+4800 plus one
+probability query
+461–685
+1962–3578
+Saved optimizer iterations
+100
+14,538 total
+2449 total
+Optimizer function
+evaluations
+108,544
+1,257,363
+242,944
+Finite-difference gradient
+evaluations
+106
+15,523
+3796
+Total ungrouped Pauli
+expectations
+5.21568 × 108
+8.84521 × 108
+8.68552 × 108
+GPU first/steady cost time
+0.530/0.351 s
+0.153/0.0123 s
+0.190/0.0371 s
+Peak GPU-memory
+increase, full run
+2694 MiB
+540 MiB
+928 MiB
+Optimization/complete
+solve time
+51,186.45/51,312.09 s
+30,356.74/30,375.97 s
+23,367.88/23,419.03 s
+Dense classical solve,
+median
+0.0202 s
+1.60 × 10−5 s per window;
+7.98 × 10−4 s for 50 solves
+2.47 × 10−5 s per step;
+3.71 × 10−3 s for 150 solves
+CNOT: controlled-NOT quantum gate; GPU: graphics processing unit.
+Academia Quantum
+17
+
+
+===== PAGE 18 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Table 5. Endpoints of the non-optimizing dimension-dependent resource audit.
+Case
+Dimension range
+𝜅2 (A) range
+Energy/denominator Pauli terms
+Parameter range
+I
+32–1024
+7.94 × 102–7.83 × 105
+96–4800
+31–1023
+II
+16–128
+2.969–3.020
+120–1995
+64–112
+III
+32–256
+14.624–16.341
+168–15,267
+31–255
+The audit shows that the present globally Pauli-decomposed variational implementation does not provide
+a computational speedup over direct classical solution for these benchmark systems. For example, the
+1024-dimensional static problem uses 1023 trainable parameters, 4800 nonzero Pauli terms, a decomposed
+circuit depth of 464,485, and 5.22 × 108 ungrouped Pauli-expectation evaluations, whereas the median dense
+classical solve requires 0.0202 s. Similar differences are observed for the dynamic and nonlinear cases. The
+present calculations provide simulator-based demonstrations of the mechanics-to-VQLS formulations without
+establishing quantum computational speedup.
+The dimension audit further quantifies the growth of the implemented representations. In Case I, increasing the
+linear-system dimension from 32 to 1024 increases the energy-Hamiltonian Pauli count from 96 to 4800 and the
+number of trainable parameters from 31 to 1023. In Case III, increasing the dimension from 32 to 256 increases the
+denominator-Hamiltonian Pauli count from 168 to 15,267. The associated matrix condition numbers are reported
+in Table 5. For Case II, the boundary-reduced coefficient matrix is unchanged across all 50 restart windows
+because the system matrix and time-integration parameters remain fixed and only the right-hand side changes;
+therefore, the reported 𝜅2(𝐶) = 3.007 applies to every restart window. Likewise, the padded backward-Euler
+matrix in Case III is unchanged across all 150 time steps, so the reported 𝜅2(𝑀pad) = 16.287 applies throughout
+the trajectory. The corresponding denominator-Hamiltonian condition numbers, 𝜅2(𝐻den) = 9.043 and 265.267
+for Cases II and III, respectively, are also reported in Table 4. These results characterize resource growth and
+numerical conditioning across the audited systems, but the dimension audit is not an isolated conditioning-
+convergence study because changing the dimension simultaneously changes the operator representation and
+variational resources. A controlled conditioning-sensitivity analysis and quantum-compatible preconditioning
+study are therefore left for future work.
+3.2. Case I: static MD–FE coupling
+The static MD–FE case solves the stiffness system restricted to 1024 free displacement degrees of freedom.
+Figure 2a compares the VQLS displacement field with the classical solution over the full coupled atomistic–
+continuum domain, while Figure 2b shows the absolute displacement error at each atom and FE node. The
+VQLS reconstruction closely follows the classical displacement profile, with 𝑅2 = 0.99784 and a relative 𝐿2 error
+of 2.70%. The maximum absolute error is 1.2404 nm at 𝑥= 525 nm in the MD region, corresponding to 1.43% of
+the prescribed right-end displacement of 87 nm.
+Academia Quantum
+18
+
+
+===== PAGE 19 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Figure 2. Static MD–FE displacement validation for Case I. (a) Classical and VQLS displacement fields over
+the coupled domain. (b) Absolute displacement error at each atom and FE node between the VQLS and
+classical solutions; the blue line shows the pointwise absolute displacement error, and the light blue shaded
+area highlights the area between the error curve and zero. VQLS: variational quantum linear solver; MD: molecular
+dynamics; FE: finite element.
+The energy convergence in Figure 3 shows the optimization history of the energy-based VQLS objective. The
+objective decreased from −7537.2288 aJ at the initial ansatz to −7547.0766 aJ after 100 optimizer iterations.
+The classical reference minimum energy is −7547.1116 aJ, giving a final absolute energy gap of 0.0351 aJ. The
+energy gap decreased from 9.8829 aJ at initialization to 0.0351 aJ at the final iteration, corresponding to a 99.65%
+reduction in the energy gap.
+Academia Quantum
+19
+
+
+===== PAGE 20 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Figure 3. Energy-objective convergence for the static MD–FE VQLS solve in Case I. MD: molecular dynamics; FE:
+finite element; VQLS: variational quantum linear solver.
+3.3. Case II: dynamic MD–FE coupling
+The dynamic MD–FE case advances a 16-component displacement–velocity state using a boundary-reduced
+restarted BCOW linear system. For each restart window, the reduced BCOW unknown contains only the initial
+and final boundary blocks, producing a 32-dimensional VQLS target. The run used 50 restart windows to reach
+𝑇= 5 ps, with 𝑚= 1 segment and Taylor order 𝑘= 4 in each window.
+The displacement and velocity fields at selected times are shown in Figure 4a,b. At 𝑡= 0 ps, the VQLS and
+classical states are identical because both start from the same initial condition. At 𝑡= 2.5 ps, the maximum
+absolute displacement difference over the eight nodes is 4.63 × 10−5 nm, and the maximum absolute velocity
+difference is 7.57 × 10−5 nm/ps. At the final time 𝑡= 5 ps, the maximum absolute displacement difference is
+1.39 × 10−4 nm, and the maximum absolute velocity difference is 6.74 × 10−5 nm/ps.
+To separate the two numerical error sources, three trajectories were evaluated at all 51 retained restart states
+from 𝑡= 0 to 5 ps: the exact solution of the semi-discrete linear dynamics, yexp(𝑡𝑗) = exp(𝑡𝑗Adyn)y0; the classical
+recurrence yT
+𝑗+1 = P4(ℎAdyn)yT
+𝑗; and the retained VQLS restart trajectory yV
+𝑗. Table 6 reports the maximum
+componentwise differences over the full interval.
+Academia Quantum
+20
+
+
+===== PAGE 21 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Figure 4. Dynamic MD–FE field comparison for Case II. (a) Displacement fields at selected times. (b) Velocity
+fields at selected times. MD: molecular dynamics; FE: finite element; VQLS: variational quantum linear solver.
+The fourth-order Taylor-truncation errors are more than three orders of magnitude smaller than the VQLS–
+Taylor differences. Thus, for the selected ℎ= 0.1 ps and 𝑘= 4, the discrepancy from the exact solution of the
+semi-discrete linear dynamics is dominated by the variational linear-solve error rather than by truncation of the
+Taylor propagator.
+Academia Quantum
+21
+
+
+===== PAGE 22 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Table 6. Error decomposition for Case II over the 51 retained states on 0 ≤𝑡≤5 ps.
+Comparison
+Error isolated
+Maximum |Δu| (nm)
+Maximum |Δv| (nm/ps)
+Taylor recurrence vs. exact
+exponential
+Taylor truncation
+3.98 × 10−8
+6.08 × 10−8
+VQLS vs. Taylor recurrence
+Variational
+linear-solve error
+1.39 × 10−4
+8.43 × 10−5
+VQLS vs. exact exponential
+Total
+1.39 × 10−4
+8.42 × 10−5
+VQLS: variational quantum linear solver.
+Figure 5 shows the optimized VQLS cost at the end of each restart window. The cost 𝐶(𝜃) did not exceed
+7.55 × 10−6 over the 50 windows and had a mean value of 7.13 × 10−7. The maximum occurred in window 16,
+while the cost in the final window decreased to 3.09 × 10−11.
+Figure 5. Optimized VQLS residual cost at the end of each boundary-reduced restart window for Case II. The
+blue line connects the final VQLS cost values across restart windows, the blue circles denote the individual
+optimized cost values for each restart window, and the gray dashed horizontal line indicates the average VQLS
+cost over all plotted windows. VQLS: variational quantum linear solver.
+Academia Quantum
+22
+
+
+===== PAGE 23 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+3.4. Case III: nonlinear Lennard–Jones MD
+The nonlinear Lennard–Jones case uses a Carleman-based VQLS formulation. Each backward-Euler step solves
+a padded 64-dimensional linear system obtained from the second-order Carleman lift of the three-atom chain.
+The amplitudes of the six-qubit trial state represent the padded Carleman solution direction, and the complete
+unpadded 42-component Carleman state, containing both the first- and second-order variables, is retained for
+the next time step without re-lifting or projection.
+The nonlinear validation uses 151 frames, including the initial condition and 150 time steps on 0 ≤𝑡≤0.300 ps.
+Table 7 compares the five solution levels defined in Section 2.5. Maximum absolute and RMS differences are
+taken over all frames and all three atoms.
+Table 7. Error decomposition for Case III over 151 frames on 0 ≤𝑡≤0.300 ps.
+Comparison
+Error isolated
+Maximum |Δq|
+(nm)
+RMS Δq (nm)
+Maximum |Δ෥v|
+(nm/ps)
+RMS Δ෥v (nm/ps)
+Quadratic
+nonlinear vs. full
+Lennard–Jones
+Force expansion
+1.94 × 10−5
+1.09 × 10−5
+2.71 × 10−4
+1.27 × 10−4
+Continuous 𝐾= 2
+Carleman vs.
+quadratic
+nonlinear
+Carleman
+truncation
+1.80 × 10−5
+7.92 × 10−6
+5.39 × 10−4
+1.83 × 10−4
+Backward-Euler
+𝐾= 2 vs.
+continuous 𝐾= 2
+Carleman
+Time
+discretization
+1.40 × 10−4
+6.19 × 10−5
+1.50 × 10−3
+7.16 × 10−4
+VQLS vs.
+backward-Euler
+𝐾= 2
+VQLS/optimization
+2.81 × 10−4
+1.30 × 10−4
+1.96 × 10−3
+1.11 × 10−3
+VQLS vs. full
+Lennard–Jones
+Total
+4.09 × 10−4
+1.68 × 10−4
+2.87 × 10−3
+1.48 × 10−3
+VQLS: variational quantum linear solver; RMS: root mean square.
+The force-expansion and Carleman-truncation displacement errors are 1.94 × 10−5 and 1.80 × 10−5 nm,
+respectively. For this benchmark and time interval, both are smaller than the backward-Euler time-discretization
+error of 1.40 × 10−4 nm and the VQLS/optimization error of 2.81 × 10−4 nm. The maximum accumulated
+displacement difference between the retained VQLS trajectory and the high-accuracy full Lennard–Jones
+trajectory is 4.09 × 10−4 nm. Thus, the original VQLS–backward-Euler comparison validates the variational
+solution of the selected truncated, time-discrete linear system, whereas the additional comparisons separately
+assess the force approximation, Carleman truncation, and temporal discretization.
+Academia Quantum
+23
+
+
+===== PAGE 24 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+The second-order consistency of the lifted variables is evaluated using Equation (54). Table 8 compares
+the continuous truncated Carleman dynamics, the unprojected backward-Euler propagation used in the
+reported calculation, and a sensitivity trajectory in which the second-order state is re-lifted after every
+backward-Euler step.
+Table 8. Second-order Carleman consistency for Case III.
+Trajectory/evaluation point
+Maximum 𝜂n
+Terminal 𝜂n
+Maximum 𝜂rel
+n
+Terminal 𝜂rel
+n
+Continuous truncated 𝐾= 2 Carleman
+5.85 × 10−4
+3.28 × 10−4
+0.163
+0.0878
+Backward-Euler 𝐾= 2, unprojected
+5.38 × 10−4
+3.24 × 10−4
+0.154
+0.0932
+Backward-Euler 𝐾= 2, re-lifted, immediately
+before projection
+9.12 × 10−6
+7.01 × 10−6
+0.0323
+0.00205
+Backward-Euler 𝐾= 2, re-lifted, after projection
+0
+0
+0
+0
+Table 8 shows that even continuous propagation of the truncated 𝐾= 2 Carleman system does not remain
+exactly on the nonlinear manifold Y2 = z ⊗z. The unprojected backward-Euler trajectory used in the reported
+calculation exhibits a comparable consistency defect, whereas stepwise re-lifting substantially reduces the
+pre-projection defect and enforces zero post-projection defect.
+Over 0 ≤𝑡≤0.300 ps, stepwise re-lifting changes the unprojected classical backward-Euler displacement
+by at most 2.50 × 10−5 nm. Relative to the full Lennard–Jones reference, the maximum displacement error is
+1.33 × 10−4 nm without projection and 1.52 × 10−4 nm with stepwise re-lifting. Thus, re-lifting enforces algebraic
+consistency but does not improve physical accuracy in this benchmark, because projection modifies the finite-
+order truncated dynamics rather than merely removing numerical roundoff.
+Figure 6 retains the detailed comparison of the last two validation levels: VQLS and classical backward-Euler
+applied to the same 𝐾= 2 Carleman system. Across all frames and atoms, their maximum displacement
+difference is 2.81 × 10−4 nm. The corresponding maximum and RMS reconstructed-velocity differences are
+1.96 × 10−3 and 1.11 × 10−3 nm/ps, respectively.
+Figure 7 shows the optimized VQLS cost for each backward-Euler step. The cost is 5.37 × 10−6 at the first step,
+5.89 × 10−9 at the final step, and 1.77 × 10−7 on average over the 150 VQLS solves.
+Academia Quantum
+24
+
+
+===== PAGE 25 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Figure 6. Carleman-lifted nonlinear Lennard–Jones trajectory for Case III. (a) Atomic displacement histories
+from VQLS and the classical backward-Euler reference. (b) Atomic velocity histories reconstructed from the
+corresponding displacement data using Equation (55), with the prescribed zero initial velocity at 𝑡= 0. VQLS:
+variational quantum linear solver; BE: backward Euler.
+Academia Quantum
+25
+
+
+===== PAGE 26 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Figure 7. Optimized VQLS cost for each Carleman backward-Euler solve in Case III. The blue line connects the
+optimized VQLS cost values over the time-step index, the blue circles denote the individual optimized cost
+values at each time step, and the dashed horizontal line indicates the average VQLS cost over all plotted steps.
+VQLS: variational quantum linear solver.
+4. Discussion
+This work demonstrates that several mechanics problems central to molecular dynamics and multiscale
+materials modeling can be expressed within a common quantum linear-system workflow. The three benchmark
+cases were selected to represent complementary mathematical structures: a symmetric positive-definite static
+equilibrium problem, a time-dependent atomistic–continuum coupling problem, and a nonlinear molecular-
+dynamics problem converted to a sequence of linear solves through Carleman lifting. Across these cases, the
+workflow in Equation (2) provides a consistent route from classical mechanics assembly to a VQLS objective,
+quantum-state optimization, scalar recovery, and comparison with classical reference solutions.
+The static MD–FE result highlights the benefit of matching the VQLS formulation to the structure of the
+mechanics problem. Because the reduced stiffness matrix is symmetric positive definite, the energy objective in
+Equation (20) directly mirrors the classical variational statement of equilibrium. As a result, the optimized VQLS
+solution closely follows the classical displacement profile over 1024 free degrees of freedom, while the energy
+objective approaches the classical minimum with a final gap of only 0.0351 aJ after 100 optimizer iterations. This
+case illustrates how prior knowledge of the physical solution structure can be incorporated into the ansatz and
+objective function, thereby providing a more specialized VQLS formulation than generic residual minimization.
+Academia Quantum
+26
+
+
+===== PAGE 27 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+The dynamic MD–FE case demonstrates how time evolution can be embedded into a VQLS-compatible linear
+system without solving a large full-history BCOW system. The boundary-reduced formulation in Equation (32)
+removes the internal Taylor blocks and final-copy padding blocks from the optimized unknown, reducing each
+restart-window solve to the two boundary states needed to advance the dynamics. The resulting five-qubit
+VQLS problems reproduced the displacement and velocity fields with maximum final-time differences of
+1.39 × 10−4 nm and 6.74 × 10−5 nm/ps, respectively. The optimized costs remained below 7.55 × 10−6 over
+all 50 restart windows. For the present 𝑚= 1 restart implementation, this formulation is not computationally
+preferable to directly applying the truncated Taylor propagator; rather, it provides a compact linear-system
+representation for evaluating time evolution within the common VQLS framework.
+The nonlinear Lennard–Jones example extends the framework beyond linear mechanics by using Carleman lin-
+earization. The expanded validation separates the approximations introduced before and during the VQLS solve. For
+the selected three-atom benchmark and 0.300 ps time interval, the maximum displacement differences associated
+with the quadratic force expansion and 𝐾= 2 Carleman truncation are 1.94 × 10−5 and 1.80 × 10−5 nm,
+respectively, compared with 1.40 × 10−4 nm from backward-Euler time discretization and 2.81 × 10−4 nm
+between VQLS and the backward-Euler reference. The resulting maximum displacement difference between the
+final VQLS trajectory and the high-accuracy full Lennard–Jones trajectory is 4.09 × 10−4 nm. The corresponding
+maximum reconstructed-velocity difference is 2.87 × 10−3 nm/ps. This decomposition clarifies that agreement
+between VQLS and backward-Euler assesses the variational linear solve, whereas comparison with the full Lennard–
+Jones and intermediate reference trajectories additionally quantifies the preceding physical-model and numerical
+approximations. The consistency analysis additionally shows that finite-order unprojected Carleman propagation
+can depart from the nonlinear manifold Y2 = z ⊗z. Stepwise re-lifting enforces this algebraic constraint exactly
+but does not improve agreement with the full Lennard–Jones dynamics in the present benchmark, illustrating that
+projection changes the truncated dynamics rather than providing an unambiguously more accurate propagation
+scheme. Taken together, the three cases illustrate a useful division of labor between classical and quantum
+computation. Classical preprocessing remains responsible for assembling the mechanical operators, applying
+boundary conditions, constructing reduced or lifted systems, and preparing reference diagnostics. The quantum
+component is concentrated on the linear-system solve, where amplitudes encode the solution direction and
+the physical scale is recovered through the least-squares projection in Equation (6). This hybrid organization
+is important for NISQ-era mechanics applications because it allows existing MD and FEM discretizations to be
+retained while replacing selected linear-algebra kernels with quantum-circuit subroutines.
+4.1. Limitations and future work
+Several limitations should be addressed. First, the benchmark problems are intentionally low dimensional in
+physical complexity. Case I contains a relatively large amplitude vector for the present simulator study, but
+it is still a one-dimensional static system with a smooth displacement field. Case II uses a small dynamic
+MD–FE chain and relies on restarts to keep each VQLS instance at 32 unknowns. Case III uses a three-atom
+Lennard–Jones chain and a second-order Carleman lift. Larger atomistic systems, two- and three-dimensional
+finite-element meshes, more realistic interatomic potentials, defects, fracture, thermal fluctuations, and strongly
+nonlinear deformation will introduce larger state spaces, stronger conditioning challenges, and more compli-
+cated sign and phase structures than those considered here. Validation against experimental measurements is
+also an important future step for assessing the applicability of the proposed framework to realistic materials
+and multiscale-mechanics problems. In particular, the nonnegative amplitude-tree ansatz used in Case I is
+restricted to the one-signed displacement field of that benchmark and does not constitute a general static
+Academia Quantum
+27
+
+
+===== PAGE 28 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+VQLS ansatz. Static systems with mixed-sign displacement components require a signed-amplitude variational
+representation, for which the generic VQLS objective in Equation (5) remains applicable.
+Second, the present VQLS implementation does not demonstrate computational scalability or quantum
+speedup. As quantified in Table 4 and Table 5, the current implementation uses highly parameterized variational
+states together with global Pauli decompositions of the relevant Hamiltonians. Both the circuit resources and the
+number of Pauli terms increase rapidly with system dimension, and the resulting shot-free simulator calculations
+are substantially more expensive than direct classical solution for the benchmark sizes considered here. The
+present results provide a proof of concept for mapping representative mechanics problems to compatible
+VQLS formulations without establishing an end-to-end quantum computational advantage. The use of exact
+simulator expectation values also removes the finite-shot measurement cost that would arise on physical
+quantum hardware. A hardware implementation would additionally require repeated measurements, Pauli
+grouping or related measurement-reduction strategies, noise mitigation, and careful treatment of circuit depth
+and connectivity. Reading out a complete displacement or trajectory vector from quantum amplitudes would
+likewise require substantial measurement effort; practical quantum-mechanics applications should therefore
+emphasize selected observables, local quantities, energies, stresses, or coarse variables whenever full-state
+tomography is unnecessary.
+The present numerical validation is deterministic and does not constitute a statistical assessment. Each
+reported benchmark uses the prescribed initialization, warm-start strategy, and random seed documented in
+Table 3; independent ensembles of randomly reinitialized optimizations were not generated, and confidence
+intervals or interquartile ranges are therefore not assigned to the reported single-run trajectories. The present
+research includes selected sensitivity information through the dimension-and-conditioning audit and the
+Carleman re-lifting comparison, but they do not constitute a comprehensive multidimensional sweep over
+Taylor order, restart-window size, time step, Carleman order, ansatz depth, and optimizer tolerances. Likewise, all
+quantum calculations use analytic expectation values with shots=None, so finite-shot uncertainty and hardware
+noise are absent. Systematic multi-initialization robustness studies, parameter sweeps, finite-shot simulations,
+and representative noise models are therefore retained for future work aimed at assessing hardware-level
+performance. Spatial-discretization error is not independently quantified in the present comparisons because
+each VQLS solution and its corresponding classical comparison use the same spatially discretized mechanics
+operators; finite-shot and hardware errors are likewise absent because all quantum calculations use analytic,
+shot-free simulation.
+Future development should proceed along several directions. Algorithmically, the most important step is
+to replace dense Pauli-expanded residual Hamiltonians with scalable block-encoding, sparse-Hamiltonian,
+local-cost, or QSVT-inspired linear-system constructions that preserve the structure of MD–FE and Carleman
+operators. Controlled conditioning-sensitivity studies, quantum-compatible preconditioning, and mechanics-
+informed ansatz design should also be explored to characterize conditioning effects and reduce optimizer
+stagnation. From a hardware perspective, finite-shot studies and noisy-device experiments are needed to
+assess measurement cost, gate depth, error mitigation, and robustness under realistic NISQ constraints.
+5. Conclusions
+This study presented a simulator-based VQLS framework for three representative mechanics formulations:
+static MD–FE coupling, dynamic MD–FE coupling through a boundary-reduced BCOW system, and nonlinear
+Lennard–Jones dynamics through second-order Carleman linearization. For the selected idealized, shot-free
+Academia Quantum
+28
+
+
+===== PAGE 29 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+benchmark problems, the numerical results demonstrate that the proposed formulations can reproduce their
+corresponding classical reference solutions, while the expanded validation distinguishes Taylor-truncation
+and variational-solution errors in the dynamic case and force-expansion, Carleman-truncation, temporal-
+discretization, and variational-solution errors in the nonlinear case. The resource analysis further shows that
+the present highly parameterized, globally Pauli-decomposed, shot-free implementation does not demonstrate
+computational speedup or scalable quantum advantage over classical solvers. Accordingly, the present work
+provides a methodological proof of concept for formulating representative multiscale-mechanics problems
+within a common VQLS-compatible framework. Future work should address more scalable operator represen-
+tations and state preparation, conditioning and preconditioning, larger and more realistic mechanics problems,
+optimization robustness, and finite-shot and noisy-hardware performance.
+Acknowledgments
+The authors acknowledge the use of the AI tool ChatGPT 5.5 for language editing, as well as for coding and
+modeling tasks as declared in the Materials and methods section. The tool was applied to enhance clarity and
+scholarly tone, and all edits were carefully reviewed and validated by the authors to ensure accuracy, compliance
+with academic standards, and research integrity. The authors fully support Academia.edu Journals’ adherence
+to COPE guidelines on AI in publication ethics and confirm that this use has been managed responsibly and
+ethically.
+Funding
+This research received no external funding.
+Author contributions
+Conceptualization, Y.C. and S.X.; methodology, Y.C. and S.X.; software, Y.C.; validation, Y.C.; formal analysis, Y.C.;
+investigation, Y.C.; writing—original draft preparation, Y.C.; writing—review and editing, S.X.; visualization, Y.C.;
+supervision, S.X.; project administration, S.X. All authors have read and agreed to the published version of the
+manuscript.
+Conflict of interest
+The authors declare that they have no competing interests.
+Data availability statement
+The data supporting the findings of this publication has been made available within a publicly accessible
+repository at https://github.com/my-ori/quantum-computing-in-multiscale-modeling.
+Academia Quantum
+29
+
+
+===== PAGE 30 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+Publisher’s note
+Academia.edu Journals stays neutral regarding jurisdictional claims in published maps and institutional affilia-
+tions. All claims expressed in this article are solely those of the authors and do not necessarily represent those
+of their affiliated organizations, or those of the publisher, the editors, and the reviewers. Any product that may
+be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by
+the publisher.
+Copyright
+© 2026 copyright by the authors. This article is an open access article distributed under the terms and
+conditions of the Creative Commons Attribution (CC BY) license.
+References
+1.
+Peng HJ, Huang JQ, Cheng XB, Zhang Q. Review on high-loading and high-energy lithium–sulfur batteries.
+Adv Energy Mater. 2017; 7 (24): 1700260. doi: 10.1002/aenm.201700260
+2.
+Ray S, Cooney RP. Thermal degradation of polymer and polymer composites. In: Kutz M, editor. Handbook
+of environmental degradation of materials. 3rd ed. Cambridge, MA, USA: William Andrew Publishing; 2018.
+p. 185–206. doi: 10.1016/B978-0-323-52472-8.00009-5
+3.
+Tadmor EB, Miller RE. Benchmarking, validation and reproducibility of concurrent multiscale methods are
+still needed. Modell Simul Mater Sci Eng. 2017; 25 (7): 071001. doi: 10.1088/1361-651x/aa834f
+4.
+Agarwal M, Pasupathy P, Wu X, Recchia SS, Pelegri AA. Multiscale computational and artificial intelligence
+models of linear and nonlinear composites: a review. Small Sci. 2024; 4 (5): 2300185. doi: 10.1002/smsc.
+202300185
+5.
+Mianroodi JR, Shanthraj P, Liu C, Vakili S, Roongta S, Siboni NH, et al. Modeling and simulation of microstructure
+in metallic systems based on multi-physics approaches. npj Comput Mater. 2022; 8 (1): 93. doi: 10.1038/
+s41524-022-00764-0
+6.
+Lin K, Wang Z. Multiscale mechanics and molecular dynamics simulations of the durability of fiber-reinforced
+polymer composites. Commun Mater. 2023; 4 (1): 66. doi: 10.1038/s43246-023-00391-2
+7.
+Elmasry A, Azoti W, El-Safty SA, Elmarakbi A. A comparative review of multiscale models for effective prop-
+erties of nano- and micro-composites. Prog Mater Sci. 2023; 132: 101022. doi: 10.1016/j.pmatsci.2022.101022
+8.
+Urata S, Hirobe S, Oguni K, Li S.
+Atomistic to continuum simulations of fracture and damage evolutions
+in oxide glass and glass-ceramic materials: a critical review. J Non-Cryst Solids X. 2022; 15: 100102. doi:
+10.1016/j.nocx.2022.100102
+9.
+Schmid F. Understanding and modeling polymers: the challenge of multiple scales. ACS Polym Au. 2023; 3
+(1): 28–58. doi: 10.1021/acspolymersau.2c00049
+10. Xiao SP, Belytschko T. A bridging domain method for coupling continua with molecular dynamics. Comput
+Methods Appl Mech Eng. 2004; 193 (17–20): 1645–69. doi: 10.1016/j.cma.2003.12.053
+11.
+Wagner GJ, Liu WK. Coupling of atomistic and continuum simulations using a bridging scale decomposition.
+J Comput Phys. 2003; 190 (1): 249–74. doi: 10.1016/s0021-9991(03)00273-0
+12. Miller RE, Tadmor EB.
+A unified framework and performance benchmark of fourteen multiscale atom-
+istic/continuum coupling methods. Modell Simul Mater Sci Eng. 2009; 17 (5): 053001. doi: 10.1088/0965-
+0393/17/5/053001
+Academia Quantum
+30
+
+
+===== PAGE 31 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+13. Rahman MM, Feng Y, Yankeelov TE, Oden JT. A fully coupled space–time multiscale modeling framework for
+predicting tumor growth. Comput Methods Appl Mech Eng. 2017; 320: 261–86. doi: 10.1016/j.cma.2017.03.021
+14. Tadmor EB, Phillips R, Ortiz M. Hierarchical modeling in the mechanics of materials. Int J Solids Struct. 2000;
+37 (1–2): 379–89. doi: 10.1016/s0020-7683(99)00095-5
+15. Venkatesan KR, Koo B, Khafagy KH, Chattopadhyay A. Multiscale modeling of carbon nanotube-reinforced
+polymer with coarse-grain molecular dynamics informed morphology.
+Compos Sci Technol. 2022; 223:
+109412. doi: 10.1016/j.compscitech.2022.109412
+16. Choi CW, Kang KW, Jin JW. Identification of variables and determination of the mechanism affecting the
+effective properties of representative volume elements of unidirectionally aligned CNT-based nanocom-
+posites. Appl Sci. 2022; 12 (8): 4000. doi: 10.3390/app12084000
+17.
+Ericksen JL. The Cauchy and Born hypotheses for crystals. In: Gurtin ME, editor. Phase transformations and
+material instabilities in solids. Orlando, FL, USA: Academic Press; 1984. p. 61–77.
+18. Arroyo M, Belytschko T. A finite deformation membrane based on inter-atomic potentials for the transverse
+mechanics of nanotubes. Mech Mater. 2003; 35 (3–6): 193–215. doi: 10.1016/s0167-6636(02)00270-3
+19. Subramanian N, Rai A, Chattopadhyay A.
+Atomistically informed stochastic multiscale model to pre-
+dict the behavior of carbon nanotube-enhanced nanocomposites.
+Carbon. 2015; 94: 661–72. doi:
+10.1016/j.carbon.2015.07.051
+20. Jha PK, Marshall J, Knap J, Dayal K. Atomic-to-continuum multiscale modeling of defects in crystals with
+nonlocal electrostatic interactions. J Appl Mech. 2022; 90 (2): 021003. doi: 10.1115/1.4056111
+21. Kovachki N, Liu B, Sun X, Zhou H, Bhattacharya K, Ortiz M, et al.
+Multiscale modeling of materials:
+computing, data science, uncertainty and goal-oriented optimization. Mech Mater. 2022; 165: 104156. doi:
+10.1016/j.mechmat.2021.104156
+22. Alber M, Buganza Tepole A, Cannon WR, De S, Dura-Bernal S, Garikipati K, et al. Integrating machine learning
+and multiscale modeling—perspectives, challenges, and opportunities in the biological, biomedical, and
+behavioral sciences. npj Digit Med. 2019; 2 (1): 115. doi: 10.1038/s41746-019-0193-y
+23. Liu Z, Wu CT, Koishi M.
+A deep material network for multiscale topology learning and accelerated
+nonlinear modeling of heterogeneous materials. Comput Methods Appl Mech Eng. 2019; 345: 1138–68. doi:
+10.1016/j.cma.2018.09.020
+24. Su TH, Huang SJ, Jean JG, Chen CS. Multiscale computational solid mechanics: data and machine learning.
+J Mech. 2022; 38: 568–85. doi: 10.1093/jom/ufac037
+25. Gajek S, Schneider M, Böhlke T.
+An FE-DMN method for the multiscale analysis of thermomechanical
+composites. Comput Mech. 2022; 69 (5): 1087–113. doi: 10.1007/s00466-021-02131-0
+26. Liu B, Kovachki N, Li Z, Azizzadenesheli K, Anandkumar A, Stuart AM, et al.
+A learning-based multiscale
+method and its application to inelastic impact problems.
+J Mech Phys Solids. 2022; 158: 104668. doi:
+10.1016/j.jmps.2021.104668
+27. Li S, Hou S. A machine learning method of accelerating multiscale analysis for spatially varying microstruc-
+tures. Int J Mech Sci. 2024; 266: 108952. doi: 10.1016/j.ijmecsci.2023.108952
+28. Anand G, Ghosh S, Zhang L, Anupam A, Freeman CL, Ortner C, et al. Exploiting machine learning in multiscale
+modelling of materials. J Inst Eng India Ser D. 2022; 104: 867–77. doi: 10.1007/s40033-022-00424-z
+29. Choudhary K, DeCost B, Chen C, Jain A, Tavazza F, Cohn R, et al. Recent advances and applications of deep
+learning methods in materials science. npj Comput Mater. 2022; 8 (1): 59. doi: 10.1038/s41524-022-00734-6
+30. Khrennikov A. Roots of quantum computing supremacy: superposition, entanglement, or complementarity?
+Eur Phys J Spec Top. 2021; 230 (4): 1053–7. doi: 10.1140/epjs/s11734-021-00061-9
+Academia Quantum
+31
+
+
+===== PAGE 32 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+31. Friedman JR, Patel V, Chen W, Tolpygo SK, Lukens JE. Quantum superposition of distinct macroscopic states.
+Nature. 2000; 406 (6791): 43–6. doi: 10.1038/35017505
+32. Costa PCS, An D, Sanders YR, Su Y, Babbush R, Berry DW. Optimal scaling quantum linear-systems solver via
+discrete adiabatic theorem. PRX Quantum. 2022; 3 (4): 040303. doi: 10.1103/prxquantum.3.040303
+33. Preskill J. Quantum computing in the NISQ era and beyond. Quantum. 2018; 2: 79. doi: 10.22331/q-2018-08-
+06-79
+34. Chen S, Cotler J, Huang HY, Li J. The complexity of NISQ. Nat Commun. 2023; 14 (1): 6001. doi: 10.1038/s41467-
+023-41217-6
+35. Krovi H. Improved quantum algorithms for linear and nonlinear differential equations. Quantum. 2023; 7: 913.
+doi: 10.22331/q-2023-02-02-913
+36. Babbush R, Berry DW, Kothari R, Somma RD, Wiebe N. Exponential quantum speedup in simulating coupled
+classical oscillators. Phys Rev X. 2023; 13 (4): 041041. doi: 10.1103/physrevx.13.041041
+37. Jaksch D, Givi P, Daley AJ, Rung T. Variational quantum algorithms for computational fluid dynamics. AIAA J.
+2023; 61 (5): 1885–94. doi: 10.2514/1.j062426
+38. Zanger B, Mendl CB, Schulz M, Schreiber M. Quantum algorithms for solving ordinary differential equations
+via classical integration methods. Quantum. 2021; 5: 502. doi: 10.22331/q-2021-07-13-502
+39. Nielsen MA, Chuang IL. Quantum computation and quantum information. 10th ed. Cambridge, UK: Cambridge
+University Press; 2010.
+40. Yarkoni S, Raponi E, Bäck T, Schmitt S. Quantum annealing for industry applications: introduction and review.
+Rep Prog Phys. 2022; 85 (10): 104001. doi: 10.1088/1361-6633/ac8c54
+41. Finnila AB, Gomez MA, Sebenik C, Stenson C, Doll JD. Quantum annealing: a new method for minimizing
+multidimensional functions. Chem Phys Lett. 1994; 219 (5): 343–8. doi: 10.1016/0009-2614(94)00117-0
+42. Chen ZY, Xue C, Chen SM, Lu BH, Wu YC, Ding JC, et al. Quantum approach to accelerate finite volume
+method on steady computational fluid dynamics problems.
+Quantum Inf Process. 2022; 21 (4): 137. doi:
+10.1007/s11128-022-03478-w
+43. Criado JC, Spannowsky M. Qade: solving differential equations on quantum annealers. Quantum Sci Technol.
+2023; 8 (1): 015021. doi: 10.1088/2058-9565/acaa51
+44. Ricardo AC, Fernandes GPLM, Duzzioni EI, Campo VL, Villas-Boas CJ. Alternatives to a nonhomogeneous
+partial differential equation quantum algorithm.
+Phys Rev A. 2022; 106 (5): 052431. doi: 10.1103/phys-
+reva.106.052431
+45. Jin S, Liu N, Yu Y. Quantum simulation of partial differential equations: applications and detailed analysis.
+Phys Rev A. 2023; 108 (3): 032603. doi: 10.1103/physreva.108.032603
+46. An D, Liu JP, Lin L. Linear combination of Hamiltonian simulation for nonunitary dynamics with optimal state
+preparation cost. Phys Rev Lett. 2023; 131 (15): 150603. doi: 10.1103/physrevlett.131.150603
+47. Suau A, Staffelbach G, Calandra H. Practical quantum computing: solving the wave equation using a quantum
+approach. ACM Trans Quantum Comput. 2021; 2 (1): 2. doi: 10.1145/3430030
+48. Low GH, Chuang IL. Hamiltonian simulation by qubitization. Quantum. 2019; 3: 163. doi: 10.22331/q-2019-07-
+12-163
+49. Harrow AW, Hassidim A, Lloyd S. Quantum algorithm for solving linear systems of equations. Phys Rev Lett.
+2009; 103 (15): 150502. doi: 10.1103/physrevlett.103.150502
+50. Barthe A, Grossi M, Tura J, Dunjko V.
+Continuous variables quantum algorithm for solving ordinary
+differential equations. In: Proceedings of the 2023 IEEE International Conference on Quantum Computing
+and Engineering (QCE); 17–22 September 2023; Bellevue, WA, USA. Piscataway, NJ, USA: IEEE; 2023. p. 48–53.
+doi: 10.1109/QCE57702.2023.10183
+Academia Quantum
+32
+
+
+===== PAGE 33 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+51. Gaidai I, Babikov D, Teplukhin A, Kendrick BK, Mniszewski SM, Zhang Y, et al. Molecular dynamics on quantum
+annealers. Sci Rep. 2022; 12 (1): 16824. doi: 10.1038/s41598-022-21163-x
+52. Teplukhin A, Kendrick BK, Babikov D. Calculation of molecular vibrational spectra on a quantum annealer. J
+Chem Theory Comput. 2019; 15 (8): 4555–63. doi: 10.1021/acs.jctc.9b00402
+53. Fedorov DA, Otten MJ, Gray SK, Alexeev Y. Ab initio molecular dynamics on quantum computers. J Chem
+Phys. 2021; 154 (16): 164103. doi: 10.1063/5.0046930
+54. Sokolov IO, Barkoutsos PK, Moeller L, Suchsland P, Mazzola G, Tavernelli I.
+Microcanonical and finite-
+temperature ab initio molecular dynamics simulations on quantum computers. Phys Rev Res. 2021; 3 (1):
+013125. doi: 10.1103/physrevresearch.3.013125
+55. Tosti Balducci G, Chen B, Möller M, Gerritsma M, De Breuker R.
+Review and perspectives in quantum
+computing for partial differential equations in structural mechanics. Front Mech Eng. 2022; 8: 914241. doi:
+10.3389/fmech.2022.914241
+56. Liu Y, Liu J, Raney JR, Wang P.
+Quantum computing for solid mechanics and structural engineering—
+a demonstration with variational quantum eigensolver.
+Extreme Mech Lett. 2024; 67: 102117. doi:
+10.1016/j.eml.2023.102117
+57. Clader BD, Jacobs BC, Sprouse CR. Preconditioned quantum linear system algorithm. Phys Rev Lett. 2013;
+110 (25): 250504. doi: 10.1103/physrevlett.110.250504
+58. Montanaro A, Pallister S. Quantum algorithms and the finite element method. Phys Rev A. 2016; 93 (3):
+032324. doi: 10.1103/physreva.93.032324
+59. Trahan CJ, Loveland M, Davis N, Ellison E. A variational quantum linear solver application to discrete finite-
+element methods. Entropy. 2023; 25 (4): 580. doi: 10.3390/e25040580
+60. Srivastava S, Sundararaghavan V.
+Box algorithm for the solution of differential equations on a quantum
+annealer. Phys Rev A. 2019; 99 (5): 052355. doi: 10.1103/physreva.99.052355
+61. Raisuddin OM, De S. FEqa: finite element computations on quantum annealers. Comput Methods Appl Mech
+Eng. 2022; 395: 115014. doi: 10.1016/j.cma.2022.115014
+62. Arora A, Ward BM, Oskay C. An implementation of the finite element method in hybrid classical/quantum
+computers. arXiv. 2025. doi: 10.48550/arXiv.2411.09038
+63. Bravo-Prieto C, LaRose R, Cerezo M, Subasi Y, Cincio L, Coles PJ. Variational quantum linear solver. Quantum.
+2023; 7: 1188. doi: 10.22331/q-2023-11-22-1188
+64. Bergholm V, Izaac J, Schuld M, Gogolin C, Ahmed S, Ajith V, et al. PennyLane: automatic differentiation of
+hybrid quantum-classical computations. arXiv. 2018. doi: 10.48550/arXiv.1811.04968
+65. Gilyén A, Su Y, Low GH, Wiebe N.
+Quantum singular value transformation and beyond: exponential
+improvements for quantum matrix arithmetics. In: Proceedings of the 51st Annual ACM SIGACT Symposium
+on Theory of Computing; 23–26 June 2019; Phoenix, AZ, USA. New York, NY, USA: Association for Computing
+Machinery; 2019. p. 193–204. doi: 10.1145/3313276.3316366
+66. Belytschko T, Xiao SP. Coupling methods for continuum model with molecular model. Int J Multiscale Comput
+Eng. 2003; 1 (1): 115–26. doi: 10.1615/intjmultcompeng.v1.i1.100
+67. Möttönen M, Vartiainen JJ, Bergholm V, Salomaa MM. Transformation of quantum states using uniformly
+controlled rotations. Quantum Inf Comput. 2005; 5 (6): 467–73. doi: 10.26421/qic5.6-5
+68. Berry DW, Childs AM, Ostrander A, Wang G.
+Quantum algorithm for linear differential equations with
+exponentially improved dependence on precision.
+Commun Math Phys. 2017; 356 (3): 1057–81. doi:
+10.1007/s00220-017-3002-y
+69. Carleman T.
+Application de la théorie des équations intégrales linéaires aux systèmes d’équations
+différentielles non linéaires. Acta Math. 1932; 59 (1): 63–87. doi: 10.1007/bf02546499
+Academia Quantum
+33
+
+
+===== PAGE 34 =====
+
+2026, Vol 3
+10.20935/AcadQuant8550
+70. Liu JP, Kolden HØ, Krovi HK, Loureiro NF, Trivisa K, Childs AM.
+Efficient quantum algorithm for dis-
+sipative nonlinear differential equations.
+Proc Natl Acad Sci USA. 2021; 118 (35): e2026805118. doi:
+10.1073/pnas.2026805118
+Academia Quantum
+34

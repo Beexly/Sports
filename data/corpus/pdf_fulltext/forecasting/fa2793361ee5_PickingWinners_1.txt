@@ -1,0 +1,3333 @@
+SOURCE: C:\Users\Garrett\Downloads\PickingWinners (1).pdf
+NAME: PickingWinners (1).pdf
+SHA256: fa2793361ee58627c5561ec90d40ae5be47cd6bbe85c4ea1f07a0e73b0e6a62d
+TOPIC: forecasting
+PAGES_IN_MANIFEST: 33
+EXTRACTED_CHARS: 90351
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+See discussions, stats, and author profiles for this publication at: https://www.researchgate.net/publication/370125883
+Picking Winners: Diversiﬁcation through Portfolio Optimization
+Article  in  Production and Operations Management · April 2023
+DOI: 10.1111/poms.14013
+CITATION
+1
+READS
+220
+3 authors, including:
+Liu Changchun
+National University of Singapore
+37 PUBLICATIONS   766 CITATIONS   
+SEE PROFILE
+All content following this page was uploaded by Liu Changchun on 21 April 2023.
+The user has requested enhancement of the downloaded file.
+
+
+===== PAGE 2 =====
+
+Production and Operations Management
+Picking Winners: Diversification through Portfolio
+Optimization
+Ju Liu
+Modern Logistics, NUS (Chongqing) Research Institute, Chongqing 401120, China, ju.liu@nusricq.cn,
+Changchun Liu*
+School of Management, Xi’an Jiaotong University, Xi’an 710049, China; SIA-NUS Digital Aviation Corporate Laboratory,
+National University of Singapore, Singapore, oralc@nus.edu.sg,
+Chung Piaw Teo
+SIA-NUS Digital Aviation Corporate Laboratory and Institute of Operations Research and Analytics, National University of
+Singapore, Singapore, 117602, bizteocp@nus.edu.sg,
+We develop a general framework for selecting a small pool of candidate solutions to maximize the chances
+that one will be optimal to a combinatorial optimization problem, under a linear and additive random payoff
+function. We formulate this problem using a two-stage distributionally robust model, with a mixed 0-1
+semidefinite program. This approach allows us to exploit the “diversification” effect inherent in the problem,
+to address how different candidate solutions can be selected to improve the chances that one will attain a
+high ex-post payoff. More interestingly, using this distributionally robust optimization approach, our model
+recovers the “evil twin” strategy, well-known in the field of football pool betting, under appropriate settings.
+We also address the computational challenges of scaling up our approach to construct a moderate number
+of candidate solutions to increase the chances of finding one that performs well. To this end, we develop
+a sequential optimization approach based on a compact semidefinite programming reformulation of the
+problem. Extensive numerical results show the superiority of our approach over existing methods.
+Key words: Picking winners problem, conic reformulation, convex relaxation, mixed 0-1 semidefinite
+program, sports betting pool, daily fantasy sport
+History: This paper was first submitted on March 21, 2022 and was accepted by Jasin Stefanus, after four
+revisions.
+1
+Introduction
+In the Picking Winners Problem, the goal is to select a portfolio of candidate solutions to maximize
+the expected “score” of the ex-post best-performing solution (Hunter et al. 2016). The score of each
+solution is determined by a linear and additive random payoff function, which is based on the solution
+selected, and the realized payoffs/outcomes in a series of (random) events. This framework can be
+used to model a variety of problems in “high reward, low probability” winner-take-all contests. For
+example, a venture capital fund selects a set of start-up companies to invest in, hoping that one of
+* Corresponding author
+1
+
+
+===== PAGE 3 =====
+
+Article submitted to: Production and Operations Management
+2
+Author: Article Short Title
+them will achieve huge success in the market. In a similar vein, a contestant in a daily fantasy sports
+contest chooses multiple lineups (of players) and hopes that one of the lineups selected will obtain
+a sufficiently high aggregate score to win the contest. Similarly, a contestant enters a sports betting
+pool with predictions on the outcomes of a series of games, hoping to have the highest number of
+correct predictions. In all these problems, an ensuing question is to construct a portfolio of candidate
+solutions so that the ex-post performance of the best-performing candidate is optimal. To this end, we
+develop a new approach in this paper to capture the “diversification effect” inherent in the portfolio
+selection problem, overcoming the technical difficulties of performance evaluation using a convex
+reformulation to approximate the problem.
+DeStefano et al. (1993) studied a related problem in football pool betting. The goal is to predict
+the outcome in a series of games (win or lose for the home team), and the punter in the pool with
+the most number of correct predictions wins the contest. By submitting two entries ($1 for each
+entry), with the second being the “evil twin” of the first (i.e., bet on the opposite outcome in each
+game), DeStefano et al. (1993) found that under the i.i.d. setting (i.e., outcomes in each game are
+independent and equally likely), the evil twin strategy can reap significant advantage - when m other
+punters choose their bets independently in each game with equal probability, the expected return
+to the evil-twin strategy is $ 2(m+2)
+m+1
+(
+1 −
+1
+2m+1
+)
+> $2. By exploiting the diversification effect in this
+portfolio with two candidate solutions, the evil twin strategy is able to improve the expected returns
+from a naive strategy (choosing the outcome in each game randomly).
+However, this evil twin strategy does not work well in general situations, especially when the
+utilities/payoffs for the items are non-identical and possibly correlated. For the more general case,
+by assuming that the random payoffs are normally distributed, Hunter et al. (2016) constructed a
+portfolio guided by a mixed-integer linear programming model. The goal of this model is to maximize
+the probability that one of the candidate solutions will win the contest. They used a sequential
+integer program to construct the portfolio based on the following heuristic: “First, the entries’ scores
+should have a large expected value and variance, which increases the marginal probability of an entry
+winning. Second, the entries should also have a low correlation with each other to make sure that they
+cover a large number of possible outcomes.” This inspired the recent work of Bergman et al. (2019),
+who focused on the construction of two candidate solutions in a portfolio. Under the assumption of
+normality, they used an associated closed-form expression of the expected maximum of two (normal)
+random variables to solve the problem. Based on this result, they designed a branch-and-cut algorithm
+to construct the optimal portfolio in this special case.
+The normality assumption helped simplify the problem and resulted in elegant structural prop-
+erties. However, extending these insights beyond two candidate solutions appears to be intractable.
+Furthermore, this assumption may not hold in practice. Take fantasy sports for example. As shown
+in Figure 1, which plots the fitting probability distributions of the fantasy scores for players using
+
+
+===== PAGE 4 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+3
+real data. Unfortunately, the best-fit distribution (colored blue) is clearly different from the normal
+distribution (colored red).
+Figure 1
+The fitting distribution of the scores for athletes (whole athletes and the athletes under different
+positions, including center, defensemen, winger, and goalie) using data from October 2, 2019, to January 31, 2021
+(https://fantasydata.com/). The blue and red lines correspond to the best-fit distribution and normal distribution.
+In this study, we use a more direct moment-based distributionally robust optimization method to
+construct candidate solutions. This allows us to tap into recent results in the theory of moments by
+constructing a convex approximation for the problem. More specifically, we use a completely positive
+cross-moment model (CPCMM) based on Natarajan et al. (2011). Using this model, we obtain a tight
+upper bound for the expected value of the stochastic order statistic problem for a given portfolio.
+Interestingly, this distributionally robust optimization problem can be formulated as a generalized
+completely positive program (CPP). This approach decomposes the moments matrix (with given
+means and covariances) into a convex combination of a finite number of rank-one matrices. This can
+be viewed as a set of scenarios (with probabilities given by coefficients in the convex combination) that
+gives rise to the “best case” performance of the portfolio. The diversification effect arises because we
+are constructing a portfolio of solutions that work well in a diverse set of scenarios. This is analogous
+to Scarf’s famous approach to the robust newsvendor solution. By fixing the mean and variance of the
+demand distribution, Scarf obtained the robust newsvendor solution based on a 2-point distribution
+in the worst case (Scarf 1958). The difference here is that instead of searching for the worst case
+performance (conservative), we solve for the best case performance. More importantly, this naturally
+leads to a tractable mixed 0-1 semidefinite programming (SDP) approximation algorithm, which is
+used to construct a good portfolio for the picking winners problem.
+Notation. We use bold letters to denote the vectors, such as x ∈Rn, and use bold capital letters
+to denote the matrices, such as A ∈Rm×n; xi denotes the ith element of vector x and Aij represents
+the element in the ith row, jth column of the matrix A. We use Ai,· (or A·,j) to denote the ith row
+(or jth column) of the matrix A. A random variable or random vector is denoted by a letter with the
+
+
+===== PAGE 5 =====
+
+Article submitted to: Production and Operations Management
+4
+Author: Article Short Title
+tilde notation, such as ˜x and ˜x. Specifically, let 0 and 1 denote a vector of all zeros and ones with
+appropriate size; let ei represent a vector with one in the ith entry and zeros elsewhere. We use O and
+J to denote a matrix of zeros and ones, respectively. In denotes an n×n identity matrix. Let xT and
+AT denote the transpose of a vector x and matrix A. We use Diag(x) to denote a diagonal matrix
+with the entries of x along the diagonal. Let diag(A) represent a vector formed by the diagonal entries
+of the matrix A. The trace of a matrix A is denoted by Tr(A). Let vec(A) denote the vector obtained
+by stacking the columns of matrix A. Let A • B denote the inner product between matrices A and
+B, which is also equivalent to Tr(ATB). We use the notation ◦, such as A ◦B and x ◦x to denote
+the Hadamard product between two matrices or two vectors. The cardinality of a set is denoted by
+| · |. For any integer n ∈N, [n] is shorthand for set {1,··· ,n}. We use A ⪰cp O to represent that A
+is a completely positive matrix, and A ⪰O to denote that A is a positive semidefinite matrix.
+2
+Literature Review
+Our problem is related to the picking winners problem, sports betting pools, fantasy sports, and
+SDP-based approximation methods. We provide a brief review of literature related to these issues.
+The Picking Winners Problem. Our study is inspired by the work of Hunter et al. (2016).
+They used a greedy heuristic to construct the candidate solutions in a sequential manner, based on
+the following design principles: maximize the mean and variance of the performance of a solution,
+and minimize the covariance between any two solutions. Hunter et al. (2017) applied this framework
+to evaluate and choose portfolios of start-up companies, maximizing the probability that at least
+one company succeeds. They showed that the objective function in the picking winners problem is
+submodular, and then designed an efficient greedy algorithm to solve the problem. Related applica-
+tions are discussed in El-Arini et al. (2009), Khuller et al. (1999). All the methods proposed thus
+far exploit properties of normal distribution in the analysis. Our work is different as we relax the
+assumption of normality for the resources’ payoffs, and also obtain the diversification effect in the
+solutions naturally instead of using constraints to enforce this effect.
+The problem is also related to the order statistic optimization problem. We refer the interested
+readers to Ahsanullah and Nevzorov (2005), Bertsimas et al. (2006), Mehta et al. (2020) for details.
+More recently, Bergman et al. (2019) focused on the case with two solutions, and used results in order
+statistics (for two normal random variables) to devise cutting plane algorithms for these problems.
+Our framework is more versatile and can be extended to handle problems with more than two
+candidate solutions.
+Sports Betting Pools. Kvam and Sokol (2006) and Brown and Sokol (2010) both built linear
+regression Markov chain models to forecast the outcome of each game in a sports betting pool.
+Caudill (2003) adopted a maximum score estimator to predict the game outcomes of the NCAA
+men’s basketball tournament. We use these as input in our model to investigate the performance of
+
+
+===== PAGE 6 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+5
+different sports betting pool strategies. Interestingly, DeStefano et al. (1993) observed that the evil
+twin strategy has significant advantages when the games in the pool are fair and independent. Kaplan
+and Garstka (2001) showed how to calculate the mean and variance of the number of accurate guesses
+for single-elimination tournaments. They designed a sports betting prediction strategy to maximize
+the expected total score in an office pool, and they found that the strategy could predict winners in
+about 58% of games in actual basketball tournaments. Clair and Letscher (2007) developed a new
+prediction model incorporating pool participant behavior to maximize the expected return in both
+football pools and tournament-style pools.
+Fantasy Sports. A branch of this literature focuses on developing a prediction methodology to
+estimate player performance based on historical data (see King et al. (2017) and Robinson (2020)).
+Multiple studies have sought to provide an optimization method for sports league drafts. Fry et al.
+(2007) employed a stochastic program to model the team decision-making process. Becker and Sun
+(2016) provided a methodology for predicting athlete and team performance, and they then formu-
+lated a mixed 0-1 integer optimization model for draft selection. Readers can refer to Beliën et al.
+(2017), Summers et al. (2007) for more details. There are relatively few studies trying to construct
+portfolios for daily fantasy sports. One notable work is Hunter et al. (2016) mentioned above, which
+provided a greedy heuristic to construct lineups and achieved great success in actual contests. On
+this basis, Haugh and Singal (2021) provided an optimization framework to account for an oppo-
+nents’ team selection behavior in daily fantasy sports (DFS). Bergman et al. (2019) also applied their
+methodology, namely maximizing the expectation of the largest order statistics, to select lineups for
+DFS.
+SDP-based Approximation Methods for Solving a Two-stage Distributionally Robust
+Optimization Problem. Algorithms for solving a two-stage distributionally robust optimization
+problem have been widely studied. Here, we focus specifically on the SDP-based approximation
+method, which is closely related to our study. The basic idea of this method is to equivalently
+reformulate the infinite-dimensional optimization problem into a finite-dimensional linear conic pro-
+gram. This method further approximates this cone as a positive semidefinite cone, thus leading to a
+tractable SDP. For example, Xu and Burer (2018) constructed a copositive reformulation to equiv-
+alently express the two-stage robust optimization problem with uncertain right-hand sides under
+certain conditions and provided a tractable SDP-based approximation method to address this prob-
+lem. Hanasusanto and Kuhn (2018) demonstrated that a two-stage distributionally robust linear
+program can be equivalent to a copositive program when the ambiguity set is constructed based
+on a 2-Wasserstein ball, leading to a natural SDP approximation. Xu et al. (2018) studied a max–
+max formulation and proved that it also can be equivalent to a copositive program under certain
+conditions.
+
+
+===== PAGE 7 =====
+
+Article submitted to: Production and Operations Management
+6
+Author: Article Short Title
+Our study focuses on a moment-based ambiguity set instead of a distance-based ambiguity set.
+Applying a moment-based ambiguity set, Bertsimas et al. (2010) proposed an SDP-based model
+for the class of two-stage minimax distributionally robust linear optimization problems given the
+first and second moments. Natarajan et al. (2011) proposed a CPCMM to address a two-stage
+distributionally robust framework. Their model focuses on a distribution that attains the best-case
+expected performance. This model proved that the best-case expected value of the maximum of a
+mixed 0-1 linear program was equivalent to a CPP when the decision-maker knows the first and
+second moments of the non-negative uncertain parameters. Since then, the CPCMM model has been
+applied to many topics (see Yan et al. (2018), Gao et al. (2019), Kong et al. (2020)). Note that
+reformulating into a CPCMM does not immediately make this problem tractable, but it shifts the
+problem complexity into understanding the facial structure of the completely positive cone or its dual
+cone (copositive cone). We refer readers to Berman and Shaked-Monderer (2003) for more information
+about the two convex cones. One common method is to approximate the completely positive cone
+as a positive semi-definite cone with non-negative entries. Therefore, the two-stage distributionally
+robust optimization problem can be reduced to a tractable SDP.
+We contribute to this literature in two ways. First, we apply the CPCMM to address the port-
+folio optimization problem in the context of the picking winners problem, which can help naturally
+exploit the diversification effect via cross-moments. Second, to overcome the computational ineffi-
+ciency caused by the high-dimensional generalized completely positive cone, we collapse the whole
+optimization problem into a more compact form with a low-dimensional generalized completely pos-
+itive cone, thus leading to a tractable mixed 0-1 SDP.
+3
+Basic Framework
+In this section, we first formally define the picking winners problem and reformulate it into a mixed
+0-1 SDP by using a distributionally robust optimization approach. Then we reformulate the basic
+model using a conic reformulation.
+3.1
+Picking Winners: A Distributionally Robust Optimization Approach
+Consider the problem of constructing a portfolio that includes m solutions from n potential resources
+- the payoff/utilities of which are random and possibly correlated (denoted by ˜u = [˜u1,..., ˜un]
+T). We
+denote the ith solution by a binary decision vector xi = [xi1,...,xin]
+T, where xij = 1 if resource j is
+selected in solution i; and 0 otherwise. The payoff is determined by the sum of payoffs of the resources
+selected, defined as,
+˜zi (xi) =
+n
+∑
+j=1
+˜ujxij.
+
+
+===== PAGE 8 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+7
+Let x = vec([x1,...,xm]) ∈Rmn be a binary vector and let ˜z(x) = [˜z1 (x1),..., ˜zm (xm)]T ∈Rm. The
+uncertain maximum-valued solution can be represented as,
+f (x, ˜u) = max{˜z1 (x1),··· , ˜zm (xm)}.
+Let ˜u ∼P˜u ∈P0(Rn). This means that the n-dimensional random variable, ˜u, is governed by a
+probability distribution P˜u, where P0(Rn) represents the set of all probability distributions in Rn.
+Assume that only the first-two moments information of ˜u is known. Let P˜u denote a set of all feasible
+distributions of ˜u supported on D with finite mean µ˜u and second moment matrix Σ˜u, i.e.,
+P˜u =
+
+
+P˜u ∈P0(Rn)
+˜u ∼P˜u
+P˜u(˜u ∈D) = 1
+E[˜u] = µ˜u
+E[˜u˜uT] = Σ˜u
+
+
+.
+Under this assumption, the picking winners problem of our interest is to optimize the selection
+decision x for constructing m solutions so that the best-case expected performance of the maximum-
+valued solution f (x, ˜u) is maximized. The picking winners problem is formulated as follows,
+Z = max
+x∈Ωx sup
+P˜u∈P˜u
+EP˜u [f (x, ˜u)],
+(1)
+where Ωx denotes the feasible region of x that can be written in terms of x through a set of linear
+constraints, represented by,
+Ωx = {x|Ax ≤b,x ∈{0,1}
+mn}.
+(2)
+Note that if we restrict P˜u further to contain only the family of normal distributions, and D = Rn,
+then P˜u is a singleton set. This is because the normal distribution is uniquely determined by the
+means and covariance conditions. The problem, therefore, reduces to the one studied in the literature.
+However, with only moments conditions, in general P˜u is not a singleton.
+For a fixed distribution P˜u, there is no closed-form expression for EP˜u [f (x, ˜u)], which makes the
+analysis of the picking winners problem intractable. That is, the main challenge of addressing the
+problem (1) lies in its inner problem sup
+P˜u∈P˜u
+EP˜u [f (x, ˜u)].
+3.1.1
+Why Max-sup Over Max-inf
+Problem (1) is different from the standard robust optimization approach, where the focus is on
+constructing a “safe” solution that will works well in most scenarios. Instead, the problem in (1)
+focuses on finding an “optimistic” solution to encourage risk-taking and diversification of the solutions
+constructed. Hence, rather than using a inf formulation to model the second stage performance (as
+in the traditional robust approach), we use a sup formulation instead. In the following, we show
+that the inf formulation does not work in this picking winners problem because it does not result in
+diversification. First, two assumptions are introduced.
+
+
+===== PAGE 9 =====
+
+Article submitted to: Production and Operations Management
+8
+Author: Article Short Title
+Assumption 1. The distribution ambiguity set is defined as,
+Ps
+˜u =
+{
+P˜u ∈P0(Rn)
+˜u ∼P˜u
+P˜u(˜u ∈D) = 1
+E[˜u] = µ˜u
+}
+.
+Assumption 2. Ωx = Πm
+k=1Ω′, where Ω′ ⊆{0,1}
+n.
+Note that the distribution ambiguity set Ps
+˜u is the same as P˜u we study later, except that it relaxes
+the second moment condition. Assumption 2 ensures that solutions like (x0,...,x0) belong to Ωx.
+Theorem 1. Under the Assumptions 1 and 2, the max-inf formulation reduces to
+max
+x∈Ωx inf
+P˜u∈Ps
+˜u
+EP˜u [f (x, ˜u)] = max
+x∈Ωx f (x,µ˜u).
+Furthermore, the optimal portfolio strategy for constructing m solutions satisfies x∗= vec([x0,...,x0]),
+where x0 ∈arg max
+x′∈Ω′ µ˜u • x′.
+Theorem 1 shows that a max-inf formulation always generates the same m candidate solutions, where
+any one feasible candidate solution is obtained by maximizing the mean of a portfolio. Therefore, this
+validates that a max-inf formulation does not result in diversification. As such, there is no incentive
+to diversify the portfolio with this model.
+On the other hand, the sup formulation has some inherent advantages for this class of problems.
+For any P˜u ∈P˜u, it is easy to see that,
+sup
+P˜u∈P˜u
+EP˜u [f (x, ˜u)] ≥EP [f (x, ˜u)].
+As will be shown later, the left-hand side can be modeled by a class of conic programs with nice
+properties - the extremal distribution is obtained from a convex combination of a finite number of
+outcome “scenarios.” By seeking an “optimistic” solution in this formulation, the diversification effect
+comes naturally from the risk seeking tendency to find a better portfolio. In fact, in the case of sports
+betting, this model can recover the “evil twin” strategy, where two directly opposing strategies are
+used to hedge against bad outcomes in a series of sporting contests. For further justifications for
+using the sup framework, we refer readers to Natarajan et al. (2011), Natarajan and Teo (2017).
+3.1.2
+Sports Betting Pool: Discrete Payoffs
+In a sports betting pool, each punter places bets based on the outcome of each sporting event in the
+pool. There are two types of betting pools (Bender 2013). One is an office pool, where the participants
+with the maximum number of correct predictions on the outcomes win the entire pool (i.e., a winner-
+take-all payoff structure). The other is a for-profit pool, where the amount of prize money awarded
+depends on the number of correct predictions and the payoff structure. In this study, we focus on
+the office pool version.
+
+
+===== PAGE 10 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+9
+Consider n upcoming sports games, in which each game involves two teams (i.e., a home team
+and an away team). Only one of three outcomes - win, draw, or lose - can occur in each game. Let
+k ∈K = {−1,0,1} denote the possible outcomes of a game. Specifically, if k = −1 (or 1), the home
+team loses (wins resp.); otherwise, k = 0 indicates a draw. Note that the possible outcomes may only
+include −1 and 1 in some cases, such as basketball games. In a sports betting pool, punters can
+submit multiple m (m ≥1) entries, and the entry with the most correct guesses wins the game.
+In the first stage, the punter chooses the outcome of each game, denoted by {xi}
+m
+i=1, where xijk =
+1 (j ∈[n],k ∈K) implies that the ith bet of the punter is outcome k in game j. Let ujk ∈{0,1},j ∈
+[n],k ∈K, denote the realized outcome, where ujk = 1 if the actual result of game j is outcome
+k, and 0 otherwise. Thus, the realized correct guesses of each entry can be depicted as zi(xi) =
+n∑
+j=1
+∑
+k∈K
+ujkxijk and the corresponding realized correct guesses of the maximum-valued entry from a
+punter is f (x,u) = max{z1 (x1),··· ,zm (xm)}.
+3.2
+Reformulation of f (x,u)
+Given x and realized utilities u, the second stage problem aims to select the maximum-valued solution
+among m solutions. Let yi = 1 imply that the ith solution is the maximum-valued solution; and 0
+otherwise. For linearization purposes, let us introduce the auxiliary variables wij = xijyi,∀i ∈[m],j ∈
+[n]. Then we can equivalently reformulate f (x,u) as follows,
+f (x,u) = max
+y,w
+m
+∑
+i=1
+uTwi
+(3a)
+s.t.
+m
+∑
+i=1
+yi = 1,
+(3b)
+wij ≤xij,
+∀i ∈[m],j ∈[n],
+(3c)
+wij ≤yi,
+∀i ∈[m],j ∈[n],
+(3d)
+wij ≥xij + yi −1,
+∀i ∈[m],j ∈[n],
+(3e)
+yi ∈{0,1},
+i ∈[m],
+(3f)
+wij ∈{0,1},
+∀i ∈[m],j ∈[n].
+(3g)
+Constraint (3b) assures that only one maximum-valued solution can be selected. Inequalities (3c)–
+(3e) are introduced to equivalently express wij = xijyi.
+For better computational efficiency (and to ensure tractable formulations later), we further refor-
+mulate the above model into a quadratic-constrained binary program by introducing binary slack
+variables sij,∀i ∈[m],j ∈[n]. Note that the reformulations that will be developed later will require
+f(x,u) to be representable as a quadratic binary program with only equality constraints. By reformu-
+lating the linear constraints into a quadratic form, we not only reduce the scale of model constraints
+
+
+===== PAGE 11 =====
+
+Article submitted to: Production and Operations Management
+10
+Author: Article Short Title
+in the reformulated conic program, but also avoid introducing more slack variables. Specifically, if
+we solve problem (3) directly, we need to introduce 3mn slack variables (constraints (3c)–(3e) all
+require mn slack variables). However, for the quadratic-constrained binary program below, we only
+introduce mn slack variables. Thus, the equivalent quadratic-constrained binary program is given
+by,
+f (x,u) = max
+y,s,w
+m
+∑
+i=1
+uTwi
+(4a)
+s.t.
+Constraints
+(3b),(3f),(3g)
+wij + sij = xij,
+∀i ∈[m],j ∈[n],
+(4b)
+wij(1 −yi) = 0,
+∀i ∈[m],j ∈[n],
+(4c)
+si,jyi = 0,
+∀i ∈[m],j ∈[n],
+(4d)
+sij ∈{0,1}.
+∀i ∈[m],j ∈[n].
+(4e)
+We have equivalently transformed the inequality constraints (3c)-(3e) into linear and quadratic con-
+straints (4b)-(4d).
+3.3
+Conic Reformulation
+This section aims to reformulate the problem (1) into a mixed-integer conic program with a tractable
+SDP relaxation. The main challenge of addressing this problem lies in its inner problem:
+ZI(x) = sup
+P˜u∈P˜u
+EP˜u [f (x, ˜u)].
+(5)
+The above formulation aims to find a distribution, P˜u, for the random variable ˜u supported on D
+that satisfies the given first-two moments (i.e., EP˜u(˜u) = µ˜u,EP˜u(˜u˜uT) = Σ˜u). It must satisfy the
+corresponding optimal solution, (˜y(˜u), ˜w(˜u),˜s(˜u)), of the quadratic-constrained binary program,
+f (x, ˜u), so that the term EP˜u [f (x, ˜u)] achieves the maximum, or to find a sequence of distributions
+to asymptotically achieve the maximum. Here, we define ˜y(˜u) = vec([˜y1(˜u),..., ˜ym(˜u)]) ∈Rm, ˜w(˜u) =
+vec([ ˜w1(˜u),..., ˜wm(˜u)]) ∈Rmn, and ˜s(˜u) = vec([˜s1(˜u),...,˜sm(˜u)]) ∈Rmn as binary vectors.
+In the following, we consider random vector ˜u supported on Rn (i.e., D = Rn). In this case, it
+has been established that the inner optimization problem for a set of distributions with prescribed
+moments is equivalent to a generalized CPP, where the objective function can be written as a linear
+function of the (conditional) moments and the linear conic constraints are enforced to define the
+feasible region in the space of moments (Natarajan et al. 2011, Yan et al. 2018, Gao et al. 2019). The
+advantage of this transformation is that it shifts the difficulty into the convex generalized completely
+positive cone so that more knowledge about the cone can be applied to multiple types of nondeter-
+ministic polynomial time (NP)-hard problems (Burer 2009). Specific definitions and properties of the
+
+
+===== PAGE 12 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+11
+cones of interest, such as generalized completely positive cone and explicit formulations of the CPP,
+are provided in Appendix EC.1.1.
+Define the following rank-one matrix consisting of the random vector ˜u and the corresponding
+uncertain non-negative optimal decision vector (˜y(˜u), ˜w(˜u),˜s(˜u)) as,
+˜M(˜u, ˜y(˜u), ˜w(˜u),˜s(˜u)) =
+
+
+
+
+1
+˜u
+˜y(˜u)
+˜w(˜u)
+˜s(˜u)
+
+
+
+
+
+
+
+
+1
+˜u
+˜y(˜u)
+˜w(˜u)
+˜s(˜u)
+
+
+
+
+T
+,
+which is a generalized cone of completely positive matrices, i.e., ˜M(˜u, ˜y(˜u), ˜w(˜u),˜s(˜u)) ∈C(Rn ×
+R2mn+m
++
+), since ˜u ∈Rn and ˜y(˜u), ˜w(˜u),˜s(˜u) ≥0. We take the expectation of ˜M(˜u, ˜y(˜u), ˜w(˜u),˜s(˜u))
+as,
+¯M = E
+[
+˜M(˜u, ˜y(˜u), ˜w(˜u),˜s(˜u))
+]
+=
+
+
+1
+E[˜u]
+T
+E[˜y(˜u)]
+T
+E[ ˜w(˜u)]
+T
+E[˜s(˜u)]
+T
+E[˜u]
+E[˜u˜uT]
+E
+[
+˜u˜y(˜u)
+T]
+E
+[
+˜u ˜w(˜u)
+T]
+E
+[
+˜u˜s(˜u)
+T]
+E[˜y(˜u)] E[˜y(˜u)˜uT] E
+[
+˜y(˜u)˜y(˜u)
+T]
+E
+[
+˜y(˜u) ˜w(˜u)
+T]
+E
+[
+˜y(˜u)˜s(˜u)
+T]
+E[ ˜w(˜u)] E[ ˜w(˜u)˜uT] E
+[
+˜w(˜u)˜y(˜u)
+T]
+E
+[
+˜w(˜u) ˜w(˜u)
+T]
+E
+[
+˜w(˜u)˜s(˜u)
+T]
+E[˜s(˜u)] E[˜s(˜u)˜uT] E
+[
+˜s(˜u)˜y(˜u)
+T]
+E
+[
+˜s(˜u) ˜w(˜u)
+T]
+E
+[
+˜s(˜u)˜s(˜u)
+T]
+
+
+,
+(6)
+which is used as the decision variable for building the conic program. Note that the decision variable
+¯M still preserves the property of the generalized completely positive cone due to its convexity.
+Following the reformulation process of Natarajan et al. (2011), Yan et al. (2018) and Gao et al.
+(2019), we can get an equivalent generalized completely positive program (CPP) for the inner problem
+(5) of picking winners in terms of decision variable ¯M, shown in the following problem (7). For the
+detailed reformulation process, we refer the readers to Appendix EC.1.2.
+ZCP(x) :=max
+¯
+M
+In×mn • E
+[
+˜u ˜w(˜u)
+T]
+(7a)
+s.t.
+¯M ∈C(Rn × R2mn+m+1
++
+),
+(7b)
+E[˜u] = µ˜u,
+(7c)
+E
+[˜u˜uT]
+= Σ˜u,
+(7d)
+1TE[˜y(˜u)] = 1,
+(7e)
+1TE
+[
+˜y(˜u)˜y(˜u)
+T]
+1 = 1,
+(7f)
+E[ ˜w(˜u)] + E[˜s(˜u)] = x,
+(7g)
+diag
+(
+E
+[
+˜w(˜u) ˜w(˜u)
+T])
++ diag
+(
+E
+[
+˜s(˜u)˜s(˜u)
+T])
++ 2diag
+(
+E
+[
+˜w(˜u)˜s(˜u)
+T])
+= x,
+(7h)
+E[ ˜wi(˜u)] = E
+[
+eT
+i ˜y(˜u) ˜wi(˜u)
+]
+,∀i ∈[m],
+(7i)
+E
+[
+eT
+i ˜y(˜u)˜si(˜u)
+]
+= 0,∀i ∈[m],
+(7j)
+
+
+===== PAGE 13 =====
+
+Article submitted to: Production and Operations Management
+12
+Author: Article Short Title
+E[˜y(˜u)] = diag
+(
+E
+[
+˜y(˜u)˜y(˜u)
+T])
+,
+(7k)
+E[ ˜w(˜u)] = diag
+(
+E
+[
+˜w(˜u) ˜w(˜u)
+T])
+,
+(7l)
+E[˜s(˜u)] = diag
+(
+E
+[
+˜s(˜u)˜s(˜u)
+T])
+,
+(7m)
+where the matrix In×mn =
+
+In,...,In
+|
+{z
+}
+m
+
+∈Rn×mn. Note that all the expected terms, includ-
+ing E[˜u], E[˜y(˜u)], E[ ˜w(˜u)], E[˜s(˜u)], E[˜u˜uT], E
+[
+˜y(˜u)˜y(˜u)
+T]
+, E
+[
+˜w(˜u) ˜w(˜u)
+T]
+, E
+[
+˜w(˜u)˜s(˜u)
+T]
+,
+E
+[
+˜w(˜u)˜y(˜u)
+T]
+, E
+[
+˜s(˜u)˜y(˜u)
+T]
+, and E
+[
+˜u ˜w(˜u)
+T]
+, are the elements of the decision variable ¯M.
+Proposition 1. For a given x, ZI(x) = ZCP(x).
+Proposition 1 indicates the equivalence between problems (5) and (7). Based on Proposition 1,
+we can directly solve the problem (7) instead of solving the problem (5), which leads to a convex
+optimization problem.
+However, formulating this problem as a generalized CPP (7) does not resolve the difficulty of the
+problem. Solving the problem (7) is still NP-hard (Natarajan and Teo 2017). The difficulty of this
+problem lies in characterizing the generalized completely positive cone C(Rn × R2mn+m+1
++
+) (Bomze
+et al. 2000, Dür and Still 2008). A simple relaxation method is to approximate the completely positive
+cone as a “Doubly Non-negative Cone”, which is defined as a positive semi-definite cone with non-
+negative entries, i.e., A ⪰cp O ≈A ⪰O,A ≥O. Then by replacing the constraint (7b) with (8b)-(8c)
+and combining it with the first-stage optimization problem, the whole picking winners problem (1)
+can be approximated as a mixed 0-1 SDP program as follows:
+ˆZ :=max
+¯
+M,x In×mn • E
+[˜u ˜w(˜u)T]
+(8a)
+s.t.
+Constraints
+(2),(7c) −(7m)
+¯M ⪰O,
+(8b)
+¯M[n+2:,n+2:] ≥O.
+(8c)
+Clearly, every completely positive cone is doubly non-negative, but the converse is not necessarily
+true. Hence, this brings us to the following key result.
+Proposition 2. Problem (8) provides an upper bound of problem (1), i.e., Z ≤ˆZ.
+Note that the equation Z = ˆZ holds when the dimension of the matrix ¯M is less than four (Berman
+and Shaked-Monderer 2003). The performance of this relaxation has been shown to work well using
+simulation (Natarajan et al. 2011). The above framework can also be extended to consider a case
+with more general support, such as the binary payoff structure in the sports betting pool problem of
+Subsection 3.1.2. Please refer to Appendix EC.1.3 for more specific details.
+
+
+===== PAGE 14 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+13
+4
+Compact Reformulation
+In many cases, the number of entries submitted by a punter in a contest is relatively small, compared
+to the number of resources/players available for selection. For example, there are thousands of startup
+companies every year, but venture capitalists invest in a dozen at most because of cost constraints
+(Hunter et al. 2017). This motivates us to collapse the above conic program into a more compact
+form by directly modeling the first and second moment of the payoff of each entry, rather than that
+of the resources/players.
+More specifically, the compact reformulation of interest is defined as follows,
+Zc = max
+x∈Ωx sup
+P˜z∈P˜z
+EP˜z [max{˜z1 (x1),..., ˜zm (xm)}],
+(9)
+where
+P˜z =
+
+
+
+
+
+P˜z ∈P0(Rm)
+˜z(x) ∼P˜z
+P˜z(˜z(x) ∈Rm) = 1
+E[˜zi(xi)] = µT
+˜uxi,∀i ∈[m]
+E[˜zi(xi)˜zj(xj)] = xT
+i Σ˜uxj,∀i,j ∈[m]
+
+
+
+
+
+.
+(10)
+Note that in the above compact reformulation, we actually focus on the ambiguity set, P˜z, of the
+utilities of entries ˜z(x) rather than P˜u of the resources, ˜u. To avoid confusion, it is worth emphasizing
+that in Section 3, the uncertainty always comes from the distribution of ˜u, and the distribution of
+˜u is described by moment-based ambiguity set P˜u. However, the setup of this section is somewhat
+different. Namely, rather than modeling the distribution of ˜u, the goal of this section is to model the
+distribution of ˜z(x), which is described by the above moment-based ambiguity set P˜z(x) in (10). The
+following proposition further provides the relationship between the original optimizing problem, (1),
+and ambiguity set P˜u as well as the relationship between compact formulation (9) over ambiguity
+set P˜z(x).
+Proposition 3. Problem (9) provides an upper bound to the original problem (1), i.e., Zc ≥Z.
+To better understand the motivation of our compact formulation, we take the following sports
+betting pool with only two outcomes k ∈K = {−1,1} (i.e., ignoring k = 0) as an example in the next
+subsection.
+4.1
+Evil Twin Strategy: Two Outcomes per Game
+The evil twin strategy is to avoid betting on the same outcome in two different entries submitted by
+the same punter. In this way, one of the entries will always get at least n/2 bets correct. This simple
+strategy raises the chances that one of the two bets will ultimately win the office pool. DeStefano
+et al. (1993) verified the significant advantage of the evil twin strategy in their probability model by
+calculating the associated expected profit of the evil twin strategy. We take this one step further and
+show that the evil twin strategy is actually the optimal solution in a related distributionally robust
+optimization model. In the following, we focus on a case of m = 2.
+
+
+===== PAGE 15 =====
+
+Article submitted to: Production and Operations Management
+14
+Author: Article Short Title
+4.1.1
+Special Case: Equal Chance
+We consider a special case of the sports betting pool problem that has the following characteristics.
+For the definition of notations, please refer Subsection 3.1.2. There are n sport games indexed by
+j ∈[n], and each game j has only two different outcomes (i.e., |K| = 2): win or lose. Recall that
+˜ujk ∈{0,1},∀j ∈[n],k ∈K indicates the uncertain outcomes of each game, where ˜ujk = 1 denotes that
+the outcome of game j is k, and 0 otherwise. We assume that each team has an equal chance of being
+the winner for each game (i.e., P˜u (˜ujk = 1) = 1
+2,∀j ∈[n],k ∈K). We also assume that the outcomes in
+different sports games are independent. In addition, regarding the requirements for betting selection
+x, according to realistic rules for sports betting pools, in each bet, the punter can only bet on exactly
+one outcome per game (i.e., Ωx =
+{
+x ∈Rmn|K|| ∑
+k∈K
+xijk = 1,xijk ∈{0,1},∀i ∈[m],j ∈[n]
+}
+).
+Under the above problem settings and based on general compact formulation (9), we can formulate
+the compact formulation for this special case of the sports betting pool problem. Note that here
+we actually focus on modeling the joint distribution P˜z of the number of correct guesses ˜z(x) =
+[˜z1(x1), ˜z2(x2)]
+T, where ˜zi(xi) =
+n∑
+j=1
+∑
+k∈K
+˜ujkxijk,∀i = 1,2. More precisely, we assume that the distri-
+bution P˜z of ˜z lies in a set of potential joint distributions supported on R2, with the finite first
+moment and second moment.
+Since ˜z(x) is determined by ˜u and x, the first-two moment conditions on ˜z(x) are also determined
+by the moments conditions on ˜u and the feasible decision x ∈Ωx. Thus, given x, the first and second
+moment of ˜zi(xi), ∀i ∈{1,2}, can be expressed as,
+E[˜zi(xi)] =
+n
+∑
+j=1
+∑
+k∈K
+E[˜ujk]xijk = n
+2 ,
+(11a)
+E
+[
+˜zi(xi)2]
+=
+( n
+∑
+j=1
+∑
+k∈K
+E[˜ujk]xijk
+)2
++
+n
+∑
+j1=1
+n
+∑
+j2=1
+∑
+k∈K
+∑
+k′∈K
+Cov(˜uj1k, ˜uj2k′)xij1kxij2k′ = n2 + n
+4
+,
+(11b)
+E[˜z1(x1)˜z2(x2)] =
+( n
+∑
+j=1
+∑
+k∈K
+E[˜ujk]x1jk
+)( n
+∑
+j=1
+∑
+k∈K
+E[˜ujk]x2jk
+)
++
+n
+∑
+j1=1
+n
+∑
+j2=1
+∑
+k∈K
+∑
+k′∈K
+Cov(˜uj1k, ˜uj2k′)x1j1kx2j2k′
+= n2 −n
+4
++ 1
+2
+n
+∑
+j=1
+∑
+k∈K
+x1jkx2jk,
+(11c)
+where Cov(˜uj1k, ˜uj2k′),∀j1,j2 ∈[n],k,k′ ∈K denotes the covariance between ˜uj1k and ˜uj2k′. For the
+detailed derivation, we refer the readers to Appendix EC.2.10. We must point out that independence
+assumption is not required in Subsection 3.1.2. However, here, the independence assumption for ˜u
+is added to further simplify the first and second moments of ˜z(x). This allows us to derive the evil
+twin strategy as the optimal solution in this special case.
+Therefore, based on the above analysis, in this special case, the compact formulation of the sports
+betting pool problem can be reduced to the following optimization problem:
+max
+x∈Ωx sup
+P˜z∈P˜z
+EP˜z [max{˜z1 (x1), ˜z2 (x2)}],
+(12)
+
+
+===== PAGE 16 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+15
+where
+P˜z =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+P˜z ∈P0(R2)
+˜z(x) ∼P˜z
+P˜z(˜z(x) ∈R2) = 1
+E[˜z(x)] =
+[ n
+2n
+2
+]
+E[˜z(x)˜z(x)T] =
+
+
+n2+n
+4
+n2−n
+4
++ 1
+2
+n∑
+j=1
+∑
+k∈K
+x1jkx2jk
+n2−n
+4
++ 1
+2
+n∑
+j=1
+∑
+k∈K
+x1jkx2jk
+n2+n
+4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+(13)
+Due to the basic settings of an equal chance of winning and independent outcomes, it is intuitive
+that the correct guesses for two bets (i.e., ˜z1 (x1) and ˜z2 (x2)) will have the same mean and standard
+deviation. Lemma 1 demonstrates the performance of the evil twin strategy in our moment-based
+model.
+Lemma 1. Optimal betting solution x∗to problem (12) satisfies |x∗
+1jk −x∗
+2jk| = 1,∀j,k, and the
+corresponding best-case expected performance of the maximum-valued bet equals
+sup
+P˜z∈P˜z
+EP˜z [max{˜z1 (x∗
+1), ˜z2 (x∗
+2)}] = n + √n
+2
+,
+which can be exactly achieved by the following extreme two-point distribution:
+
+
+
+
+
+
+
+P∗
+˜z
+(
+(˜z1 (x∗
+1), ˜z2 (x∗
+2)) =
+(n + √n
+2
+, n −√n
+2
+))
+= 1
+2
+P∗
+˜z
+(
+(˜z1 (x∗
+1), ˜z2 (x∗
+2)) =
+(n −√n
+2
+, n + √n
+2
+))
+= 1
+2
+.
+The above result indicates that under this special case, evil twin is the optimal strategy, namely,
+the optimal solution to problem (12). This affirms the importance of the diversification effect on
+the performance of the portfolio solution. Even though our moment-based model is less refined com-
+pared to the probability model provided by DeStefano et al. (1993), it still obtains the strategically
+interesting evil twin strategy as the optimal solution.
+4.1.2
+General Case: Unequal Chance
+In a more general case, suppose the two outcomes are labeled a and b, i.e., K = {a,b}, with winning
+probability ujk,∀j ∈[n],k ∈K, for each game j, where uja + ujb = 1,∀j ∈[n], and uja > ujb. Thus,
+we have the following optimal betting strategy in this general case.
+Theorem 2. If each game has two outcomes per game, and the outcomes are independent across
+games, then the optimal strategy to problem (9) is to sort the games based on (2µja −1) in non-
+increasing order:
+• x∗
+1 places a bet on the most likely outcome in each game,
+
+
+===== PAGE 17 =====
+
+Article submitted to: Production and Operations Management
+16
+Author: Article Short Title
+• x∗
+2 bets the same as x∗
+1 in the first n −l games while then bets against x∗
+1 in the last l games,
+for some l ≤n.
+Theorem 2 shows that the optimal betting strategy is a “partial” evil twin, balancing between
+exploitation (for higher winning probabilities) and diversity (evil twin). Note that the complexity
+of this problem is polynomial-time O(n) solvable since we can compute the optimal l∗by a simple
+search in non-increasing order of µja.
+4.2
+Continuous Outcomes
+It is useful to compare the results obtained above to the continuous outcome case. Suppose that
+the outcome ˜uj,∀j ∈[n], of each game is continuous, which follows the standard normal distribution
+˜uj ∼N(0,1), then the similar problem is defined to solve max
+x∈Ωx E[max{˜z1(x1), ˜z2(x2)}], where ˜zi(xi) =
+˜uTxi,i = 1,2. Assuming Ωx = {0,1}
+2n, Bergman et al. (2019) has shown that this optimization
+problem is equivalent to,
+max
+x∈Ωx E[˜z1(x1) −˜z2(x2)]
+2 = σ2(˜z1(x1)) + σ2(˜z2(x2)) −2Cov(˜z1(x1), ˜z2(x2)),
+(14)
+where σ2(˜zi(xi)) denotes the variance of the payoff of the ith solution and Cov(˜z1(x1), ˜z2(x2)) repre-
+sents the covariance between ˜z1(x1) and ˜z2(x2). Furthermore, under a special covariance structure,
+the problem above reduces to a general cut minimization problem (and is therefore NP-hard!), as
+the optimal solution satisfies x∗
+1j + x∗
+2j = 1 for all j ∈[n] (Bergman et al. 2019). In the following, we
+show that our compact formulation can still obtain the same result.
+Using the same moment condition with that of Bergman et al. (2019), we set µj = 0 and σj =
+1,∀j ∈[n]. In this problem setting, similar to the problem (12), the compact formulation for the case
+of continuous outcomes can be described by,
+max
+x∈Ωx sup
+P˜z∈P˜z
+EP˜z [max{˜z1 (x1), ˜z2 (x2)}],
+(15)
+where
+P˜z =
+
+
+
+
+
+
+
+
+
+
+
+P˜z ∈P0(R2)
+˜z(x) ∼P˜z
+P˜z(˜z(x) ∈R2) = 1
+E[˜z(x)] =
+[0
+0
+]
+E[˜z(x)˜z(x)T] =
+[
+σ2(˜z1(x1))
+Cov(˜z1(x1), ˜z2(x2))
+Cov(˜z1(x1), ˜z2(x2))
+σ2(˜z2(x2))
+]
+
+
+
+
+
+
+
+
+
+
+
+.
+(16)
+Before analyzing this compact formulation (15), we first give the following important result.
+Proposition 4. For the problem (15), ∀P˜z ∈P˜z, given x1 and x2, we have,
+EP˜z
+[
+max
+{
+˜z1(x1), ˜z2(x2)
+}]
+= EP˜z|˜z1(x1) −˜z2(x2)|
+2
+≤
+√
+σ2(˜z1(x1)) + σ2(˜z2(x2)) −2Cov(˜z1(x1), ˜z2(x2))
+2
+(17)
+
+
+===== PAGE 18 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+17
+Moreover, the right-hand side (RHS) of the inequality (17) is tight since there exists a sequence of
+random vectors that asymptotically achieves this upper bound, i.e.,
+sup
+P˜z∈P˜z
+EP˜z [max{˜z1 (x1), ˜z2 (x2)}] =
+√
+σ2(˜z1(x1)) + σ2(˜z2(x2)) −2Cov(˜z1(x1), ˜z2(x2))
+2
+.
+Proposition 4 indicates that our compact formulation reduces to solving problem (14). Therefore,
+by referring to Bergman’s result mentioned above, the problem of finding the optimal diversification
+strategy for a portfolio of two or more lineups is NP-hard in compact reformulation (9), which is
+formally stated in the following theorem.
+Theorem 3. Problem (9) is NP-hard.
+This analysis shows that the solution under distributionally robust model (9) is at least as rich as the
+version considered by Bergman et al. (2019), who used a closed-form expression for the maximum
+of two normal random variables to develop a cutting plane algorithm. Our distributionally robust
+model transforms the problem into a mixed 0-1 SDP, and this allows us to construct a portfolio with
+three or more lineups, overcoming a key limitation in Bergman et al. (2019). The above also shows a
+drastic difference in complexity when the outcomes across games changes from independent to highly
+correlated. The latter holds especially for fantasy sports games. We expect that the ability of our
+model to capture this correlational structure will be extremely valuable for these types of games.
+In the case of m = 2, we want to pick two solutions, each with cardinality L (i.e., |x1| = |x2| = L).
+Assume that n ≥2L. The outcomes are independent and have different means but identical variance.
+The problem then becomes tractable. The optimal solution follows Theorem 4.
+Theorem 4. If the outcomes are independent and continuous with different means but the same
+variance across resources, the optimal strategy for solving Problem (9) is to sort the resources based
+on µj in non-increasing order:
+• x∗
+1 places a bet on L resources with the highest mean outcome,
+• x∗
+2 bets the same as x∗
+1 in the first L −l resources, while x∗
+2 differs from x∗
+1 in the last l (l ≤L)
+resources and bets on the last l resources with the highest mean outcomes outside of those chosen by
+x∗
+1.
+Theorem 4 extends the conclusion in Theorem 2 to the case of continuous payoffs, that partial
+evil twin is the optimal betting strategy under this special case. Note that the optimal l∗can be
+computed in polynomial-time O(L) by a simple line search in non-increasing order of µj.
+Furthermore, we consider another special case in which the outcomes for each game have identical
+mean, but have different variances. The optimal betting strategy is formally stated as follows.
+Corollary 1 Assume n ≥2L, If the outcomes are independent and continuous with the same mean
+and different variance across resources, then the optimal strategy to problem (9) is to sort the resources
+based on σj in non-increasing order:
+
+
+===== PAGE 19 =====
+
+Article submitted to: Production and Operations Management
+18
+Author: Article Short Title
+• x∗
+1 bets on L resources, which are randomly selected from the first 2L highest variance outcome,
+• x∗
+2 bets on the remaining L resources, which are outside of those chosen by of x∗
+1.
+Corollary 1 shows that full evil twin betting on the resources with the highest variances is the
+best betting strategy in this special case. Recall that the previous evil twin strategies in Theorems 1
+and 4 mainly utilize the heterogeneous mean information of each resource (or game) to capture the
+diversification effect. However, in this case of equal means, the heterogeneous variance is considered
+to reap the diversification effect.
+4.3
+Reformulation
+Note that we have shown the effectiveness of the compact formulation for m = 2 in the previous
+subsection, which can recover the evil twin strategy in both discrete and continuous cases under
+appropriate settings. In this subsection, we attempt to solve the more general compact formulation (9)
+for m ≥2. To do this, by applying similar techniques in Subsection 3.3, we can further approximate
+the compact formulation (9) as a low-dimensional mixed 0-1 SDP.
+For a fixed x = vec([x1,...,xm]), based on the result of Proposition 1, we can equivalently reformu-
+late the inner problem Zc
+I(x) = sup
+P˜z∈P˜z
+EP˜z [max{˜z1 (x1),..., ˜zm (xm)}] of problem (9) as a generalized
+CPP in terms of the decision variable W, shown as below:
+Zc
+I(x) :=max
+W
+EP˜z [˜z1(x1)˜y1(˜z)] + ... + EP˜z [˜zm(xm)˜ym(˜z)]
+(18a)
+s.t.
+W ∈C(Rm × Rm+1
++
+),
+(18b)
+E[˜zi(xi)˜zi′(xi′)] = Σ˜u • xixT
+i′, ∀i,i′ ∈[m],
+(18c)
+E[˜zi(xi)] = µT
+˜uxi, ∀i ∈[m],
+(18d)
+m
+∑
+i=1
+E[˜yi(˜z)] = 1,
+(18e)
+m
+∑
+i=1
+E
+[
+˜yi(˜z)2]
++ 2
+m
+∑
+i,i′=1,i<i′
+E[˜yi(˜z)˜yi′(˜z)] = 1,
+(18f)
+E[˜yi(˜z)] = E
+[
+˜yi(˜z)2]
+, ∀i ∈[m],
+(18g)
+where
+˜yi(˜z) ∈{0,1},∀i ∈[m]
+is
+defined
+as
+the
+stochastic
+optimal
+decision
+of
+problem
+max{˜z1 (x1),..., ˜zm (xm)}, and
+W =
+
+
+1
+E[˜z1(x1)]
+...
+E[˜zm(xm)]
+E[˜y1(˜z)]
+...
+E[˜ym(˜z)]
+E[˜z1(x1)]
+E[˜z1(x1)2]
+... E[˜z1(x1)˜zm(xm)] E[˜z1(x1)˜y1(˜z)] ... E[˜z1(x1)˜ym(˜z)]
+:
+:
+:
+:
+:
+:
+:
+E[˜zm(xm)] E[˜zm(xm)˜z1(x1)] ...
+E[˜zm(xm)2]
+E[˜zm(xm)˜y1(˜z)] ... E[˜zm(xm)˜ym(˜z)]
+E[˜y1(˜z)]
+E[˜z1(x1)˜y1(˜z)]
+E[˜zm(xm)˜y1(˜z)]
+E[˜y1(˜z)2]
+E[˜ym(˜z)˜y1(˜z)]
+:
+:
+:
+:
+:
+:
+:
+E[˜ym(˜z)]
+E[˜z1(x1)˜ym(˜z)] ... E[˜zm(xm)˜ym(˜z)]
+E[˜y1(˜z)˜ym(˜z)] ...
+E[˜ym(˜z)2]
+
+
+.
+
+
+===== PAGE 20 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+19
+In
+the
+formulation
+above,
+similar
+to
+problem
+(7),
+all
+the
+expected
+terms,
+including
+E[˜zi(xi)],E[˜yi(˜z)],E[˜zi(xi)˜zi′(xi′)],E[˜yi(˜z)2],E[˜yi(˜z)˜yi′(˜z)],E[˜zi(xi)˜yi(˜z)],∀i,i′ ∈[m], are the ele-
+ments of the decision variable W. Compared with the high dimensional (2mn+m+n+1)×(2mn+
+m + n + 1) generalized completely positive cone of problem (7), here the inner problem of the com-
+pact formulation (18) leads to a low dimensional (2m+1)×(2m+1) generalized completely positive
+program. The corresponding SDP relaxation (i.e., W ∈C(Rm × Rm+1
++
+) ≈W ⪰O,W[m+2:,m+2:] ≥O)
+can now be solved efficiently.
+We note that the first stage decisions x ∈Ωx appear in a bilinear form xixT
+i′,∀i,i′(i̸ = i′) ∈[m]
+in the above formulation (18). The overall compact formulation (9) is therefore non-convex in the
+first stage decision. To speed up the computation further, we convexify the bilinear term based
+on a semidefinite program. Specifically, the problem is first lifted into a higher dimensional space
+R =
+( 1 xT
+x X
+)
+by setting X = xxT and then relax the rank-one constraint by imposing X ⪰xxT. But
+in our first-stage problem, in order to obtain binary candidate decision, we retain the binary property
+of x. Thus, the constraint X = xxT,xi ∈{0,1},∀i ∈[mn] can be equivalently expressed as follows:
+R =
+( 1 xT
+x X
+)
+⪰O,diag(X) = x,xi,Xij ∈{0,1},∀i,j ∈[mn].
+(19)
+Based on the above conic reformulation to the inner problem and the adoption of convexification
+technique, we can further approximate the overall compact formulation (9) as the following mixed
+0-1 SDP,
+ˆZc :=max
+W,R EP˜z [˜z1(x1)˜y1(˜z)] + ... + EP˜z [˜zm(xm)˜ym(˜z)]
+(20a)
+s.t.
+Constraints (2),(18d) −(18g),(19)
+E[˜zi(xi)˜zi′(xi′)] = Σ˜u • X[ii′], ∀i,i′ ∈[m],
+(20b)
+W ⪰O,
+(20c)
+W[m+2:,m+2:] ≥O,
+(20d)
+where the matrix X can be partitioned into m × m blocks, and X[ii′] ∈Rn×n,∀i,i′ ∈[m] is the (i,i′)
+entry of the original matrix X.
+Proposition 5. Problem (20) provides an upper bound to the problem (9), i.e., ˆZc ≥Zc.
+The quality of this compact formulation has been examined in Appendix EC.4.1 compared to the
+original formulation.
+4.4
+A Sequential Optimization Algorithm
+Although formulation (20) provides a lower-dimensional SDP relative to the original formulation (8),
+it is still computational costly when we need to construct a large number of entries (i.e., candidate
+solutions) for the pool. To overcome this issue, we design a sequential optimization algorithm for
+multiple solutions.
+
+
+===== PAGE 21 =====
+
+Article submitted to: Production and Operations Management
+20
+Author: Article Short Title
+• For the first solution, we solve problem (20) by setting m = 1, which is reduced to a 0-1 integer
+program, i.e., max
+x∈Ωx µTx1.
+• We calculate the ith (2 ≤i ≤m) solution x = xi based on the first i −1 solutions {x∗
+l }
+i−1
+l=1. By
+substituting {xl}
+i−1
+l=1 = {x∗
+l }
+i−1
+l=1 into the problem (20), we obtain the following formulation to obtain
+xi. For notational convenience, we use x in place of xi in the rest of discussion.
+ˆZs := max
+Ws,R EP˜z [˜z1(x∗
+1)˜y1(˜z)] + ... + EP˜z [˜zi(x)˜yi(˜z)]
+(21a)
+s.t.
+Constraints (2),(19)
+Ws ⪰O,
+(21b)
+Ws
+[m+2:,m+2:] ≥O,
+(21c)
+E[˜zl(x∗
+l )] = µT
+˜ux∗
+l , ∀l ∈[i −1],
+(21d)
+E
+[
+˜zl(x∗
+l )˜zl′(x∗
+l′)T]
+= Σ˜u • x∗
+l x∗T
+l′ , ∀l,l′ ∈[i −1],
+(21e)
+E[˜zi(x)] = µT
+˜ux,
+(21f)
+E
+[
+˜zi(x)2]
+= Σ˜u • X,
+(21g)
+E[˜zi(x)˜zl(x∗
+l )] = xTΣ˜ux∗
+l , ∀l ∈[i −1],
+(21h)
+i
+∑
+l=1
+E[˜yl(˜z)] = 1,
+(21i)
+i
+∑
+l=1
+E
+[
+˜yl(˜z)2]
++ 2
+i
+∑
+l,l′=1,l<l′
+E[˜yl(˜z)˜yl′(˜z)] = 1,
+(21j)
+E[˜yl(˜z)] = E
+[
+˜yl(˜z)2]
+, ∀l ∈[i],
+(21k)
+where
+Ws =
+
+
+1
+E[˜z1(x∗
+1)]
+...
+E[˜zi(x)]
+E[˜y1(˜z)]
+...
+E[˜yi(˜z)]
+E[˜z1(x∗
+1)]
+E[˜z1(x∗
+1)2]
+... E[˜z1(x∗
+1)˜zi(x)] E[˜z1(x∗
+1)˜y1(˜z)] ... E[˜z1(x∗
+1)˜yi(˜z)]
+:
+:
+:
+:
+:
+:
+:
+E[˜zi(x)] E[˜zi(x)˜z1(x∗
+1)] ...
+E[˜zi(x)2]
+E[˜zi(x)˜y1(˜z)] ... E[˜zi(x)˜yi(˜z)]
+E[˜y1(˜z)] E[˜z1(x∗
+1)˜y1(˜z)]
+E[˜zi(x)˜y1(˜z)]
+E[˜y1(˜z)2]
+E[˜yi(˜z)˜y1(˜z)]
+:
+:
+:
+:
+:
+:
+:
+E[˜yi(˜z)] E[˜z1(x∗
+1)˜yi(˜z)] ... E[˜zi(x)˜yi(˜z)]
+E[˜y1(˜z)˜yi(˜z)] ...
+E[˜yi(˜z)2]
+
+
+,
+and ˜yl(˜z) ∈{0,1},∀l ∈[i], is defined as the optimal solution of problem max{˜z1 (x∗
+1),..., ˜zi (x)}.
+In order to further improve the computational efficiency, we introduce a set of valid inequali-
+ties based on a reformulation-linearization technique (RLT) (Sherali and Adams 2013). Note that
+an inequality is said to be valid if it is satisfied by all the feasible solutions of the problem (21)
+(Ashraphijuo et al. 2016).
+The idea of generating valid inequalities based on RLT is to first generate valid non-convex
+quadratic inequalities and then relax them to valid convex inequalities in a lifted space. For exam-
+ple, if qT
+1 x ≥t1 and qT
+2 x ≥t2 are two valid inequalities, then the redundant non-convex quadratic
+constraint (qT
+1 x −t1)(qT
+2 x −t2) ≥0 can be relaxed to the following valid convex inequalities
+qT
+1 Xq2 −t1qT
+2 x −t2qT
+1 x + t1t2 ≥0,
+( 1 xT
+x X
+)
+⪰O,
+
+
+===== PAGE 22 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+21
+which is obtained by relaxing X = xxT to X ⪰xxT. Similar treatments can be done for the linear
+constraints on the original decision variable x in our problem (21). The difference is that in our case,
+under the constraint (19), X = xxT always holds.
+• For linear equality constraints A1x = b1, a set of lifting equalities are valid, which is given by
+A1x ◦A1x = b1 ◦b1 =⇒diag
+(
+A1XAT
+1
+)
+= b1 ◦b1,
+(A1x −b1)(A1x −b1)
+T = O =⇒A1XAT
+1 −b1xTAT
+1 −A1xbT
+1 + b1bT
+1 = O.
+(22)
+• For linear inequality constraints A2x ≤b2, the redundant non-convex quadratic constraint
+(A2x −b2)(A2x −b2)
+T ≥O can be relaxed to
+A2XAT
+2 −b2xTAT
+2 −A2xbT
+2 + b2bT
+2 ≥O.
+(23)
+Thus, the resulting mixed 0-1 SDP formulation for the ith (i ≥2) iteration is shown as follows,
+ˆZrs := max
+Ws,R EP˜z [˜z1(x∗
+1)˜y1(˜z)] + ... + EP˜z [˜zi(x)˜yi(˜z)]
+s.t.
+Constraints (2),(19),(21b) −(21k),(22) −(23)
+(24)
+4.5
+Comparison between Sequential Optimization and Compact Formulation (20)
+We use a simple sports betting pool to examine the performance of our sequential optimization
+method proposed in Section 4.4. We use a dataset of NBA games from November 12 to November
+16, 2020 to obtain the odds for each team, which are used as input for our model. We assume the
+outcomes of each game are independent to simulate the performance of the solutions obtained. For
+more details related to the dataset and input estimation, we refer readers to Appendix EC.5.1.
+In the test, we vary the number of games (n) from 2 to 6 and the sizes of bets (m) from 1 to 4.
+Figure 2 reports the results of the objective values and computational times obtained by the two
+methods (sequential optimization versus compact formulation) under different circumstances. We can
+observe that the gaps in the objective values obtained by the two methods are quite small, while the
+computational advantage of our method is significant. Specifically, most of the gaps are within 1%,
+and the largest gap is 2.82% when n = 3 and m = 4. Furthermore, the sequential optimization method
+obtains the same solution as the compact formulation when m = 1 or 2. This is because the sequential
+optimization method will bet on the most likely outcome in each game in the first iteration, which is
+one of the optimal solutions when m = 2 (as proved in Theorem 2). For the computational time, the
+sequential optimization method can solve all the scenarios within half a minute, while solving using
+the compact formulation directly requires an exceedingly long time. For example, it takes more than
+36 hours to solve n = 6,m = 4 to optimality. Overall, the sequential optimization method can provide
+a good approximation for the compact formulation while greatly reducing computational time.
+
+
+===== PAGE 23 =====
+
+Article submitted to: Production and Operations Management
+22
+Author: Article Short Title
+0
+2
+4
+6
+1
+2
+3
+4
+ m
+Objective Value
+Compact
+Sequential
+(a1) n=2
+0
+2
+4
+6
+1
+2
+3
+4
+ m
+Objective Value
+(b1) n=3
+0
+2
+4
+6
+1
+2
+3
+4
+ m
+Objective Value
+(c1) n=4
+0
+2
+4
+6
+1
+2
+3
+4
+ m
+Objective Value
+(d1) n=5
+0
+2
+4
+6
+1
+2
+3
+4
+ m
+Objective Value
+(e1) n=6
+3
+10
+30
+1
+2
+3
+4
+ m
+Seconds
+(a2) n=2
+3
+10
+30
+100
+1
+2
+3
+4
+ m
+Seconds
+(b2) n=3
+10
+100
+1000
+1
+2
+3
+4
+ m
+Seconds
+(c2) n=4
+10
+100
+1000
+10000
+1
+2
+3
+4
+ m
+Seconds
+(d2) n=5
+1e+01
+1e+03
+1e+05
+1
+2
+3
+4
+ m
+Seconds
+(e2) n=6
+Figure 2
+Comparisons between sequential optimization and compact formulation. The top and bottom five
+figures show the results of objective values and computational times, respectively.
+4.6
+Comparison with Hunter’s Method
+To validate the effectiveness of our method, we also compare the performance of sequential optimiza-
+tion in sports betting with a benchmark proposed by Hunter et al. (2016).
+• Sequential optimization method. We obtain the betting solution {xi}m
+i=1 by applying sequen-
+tial optimization method (21).
+• Hunter’s method. We apply the framework in Appendix EC.3.2 to obtain benchmark solution
+{xB
+i }m
+i=1.
+In the numerical experiments, we assume the outcomes of each game are independent. This is the
+setting in which heuristics like those in the Hunter method are expected to perform well. Before
+reporting the results, we first introduce two metrics, the average top performing bets and winning
+probability, to evaluate the out-of-sample performance of the solutions obtained. More specifically,
+we randomly generate S = 50,000 runs of the games in the sports betting pool using the outcomes of
+each game determined by the prescribed odds in the dataset. Each run s is represented by us. Based
+on us, we can calculate the top performing bet (i.e., the maximum number of correct guesses in the
+solutions submitted) under the two methods as,
+ˆZs = max
+i∈[m] uT
+s xi,
+ˆZB
+s = max
+i∈[m] uT
+s xB
+i .
+Then, we can compute the two metrics as follows:
+• Average top performing bets. Let Ave(ˆZ) and Ave(ˆZB) denote the average number of the
+top performing bet for our method and the benchmark, which can be calculated as,
+Ave( ˆZ) = 1
+S
+S
+∑
+s=1
+ˆZs,
+Ave( ˆZB) = 1
+S
+S
+∑
+s=1
+ˆZB
+s .
+We use ∆Z = Ave(ˆZ)−Ave(ˆZB) to measure the improvement of our solution compared to the bench-
+mark.
+
+
+===== PAGE 24 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+23
+• Winning probability. We use P1, P2, and P3 to denote the probability that our maximum-
+valued bet is equal to, better, and worse than that of benchmark solutions, which is calculated as,
+P1 = 1
+S
+S
+∑
+s=1
+I ˆ
+Zs= ˆ
+ZB
+s ,
+P2 = 1
+S
+S
+∑
+s=1
+I ˆ
+Zs> ˆ
+ZB
+s ,
+P3 = 1
+S
+S
+∑
+s=1
+I ˆ
+Zs< ˆ
+ZB
+s .
+We define ∆P = P2−P3 to measure the improvement in the winning probability of our top-performing
+bet over the benchmark solution. Note that the larger ∆P, the better our solution is vis-a-vis the
+benchmark.
+In this test, we vary the number of games (n) from 2 to 7 and the different number of bets (m)
+from 1 to 8. From Figure 3, we observe that the sequential optimization algorithm performs as well,
+if not better, than the benchmark in terms of the two metrics. We refer the readers to Appendices
+EC.5.2 and EC.5.3 for details on more numerical experiments with this sports betting problem.
+0
+2
+4
+6
+2
+4
+6
+8
+ m
+Average Score
+Sequential
+Hunter
+(a) Correct guesses: n=2
+0
+2
+4
+6
+2
+4
+6
+8
+ m
+Average Score
+(b) Correct guesses: n=3
+0
+2
+4
+6
+2
+4
+6
+8
+ m
+Average Score
+(c) Correct guesses: n=4
+0
+2
+4
+6
+2
+4
+6
+8
+ m
+Average Score
+(d) Correct guesses: n=5
+0
+2
+4
+6
+2
+4
+6
+8
+ m
+Average Score
+(e) Correct guesses: n=6
+0
+2
+4
+6
+2
+4
+6
+8
+ m
+Average Score
+(f) Correct guesses: n=7
+ 
+−0.1
+0.0
+0.1
+0.2
+2
+4
+6
+8
+ m
+Average Score improvement
+Method
+n=2
+n=3
+n=4
+n=5
+n=6
+n=7
+(g) Correct guesses improvement
+−0.1
+0.0
+0.1
+0.2
+0.3
+2
+4
+6
+8
+ m
+Probability improvement
+Method
+n=2
+n=3
+n=4
+n=5
+n=6
+n=7
+(h) Winning probability improvement
+Figure 3
+The results of the comparison between sequential optimization and Hunter’s method using NBA
+games. The top six figures show the average top performing bets under the different values of n for the two
+methods. The bottom two figures report the improvement in the top performing bet and the winning probability.
+5
+Daily Fantasy Sport
+In this section, we solve the lineup construction problem for Daily Fantasy Hockey Sports (DraftK-
+ings), using data from fantasydata.com. We use data from October 2, 2019 to January 31, 2021 as
+the training set to estimate the parameters for our models. We then use contests from March 1,
+2021 to March 10, 2021 as the test set to validate the effectiveness of our method. Specific contest
+information is shown in Table EC.4 in the Appendix.
+
+
+===== PAGE 25 =====
+
+Article submitted to: Production and Operations Management
+24
+Author: Article Short Title
+5.1
+Problem Statement and Input Estimation
+In DraftKings, nearly all winnings go to the top-performing entry. In the game, each participant can
+submit multiple hockey lineups (candidate solutions) and the total fantasy score of a lineup is equal
+to the sum of the real-world athletes’ actual fantasy scores. Each hockey lineup is required to select 9
+nine athletes: 2 centers, 3 wingers, 2 defensemen, 1 goalie, and 1 utility athlete. Note that the utility
+athlete can be selected from any of the skaters. Moreover, all the selected athletes of in each hockey
+lineup must be from at least 3 three different teams, with a budget limit of 50,000 fantasy dollars.
+While it is natural to submit as many entries (lineups) as possible in the game, we note that there
+is a trade-off between the entry fee and the number of lineups. Hence, it is useful to find a smaller
+number of lineups with competitive performance. This is particularly relevant, especially for contests
+with a maximum number of multiple lineup restrictions and high entry fees. As shown in Figure 4,
+games may restrict the maximum number of lineups . The left one only allows four entries, while the
+right one allows at most 20 entries. In this case, the ability to generate a moderate number of lineups
+with high-quality performance in a reasonable amount of time becomes critical. More examples can
+be found via https://www.draftkings.com/. For the model formulation and parameters estimations
+parts, we refer the readers to Appendix EC.6.2.
+Figure 4
+Two examples which set a maximum number of multiple lineup restrictions
+5.2
+Preprocessing Technique
+In practice, because there are often hundreds of potential athletes in each contest, it is time-consuming
+and not practical to use the sequential optimization method to construct the lineups directly using
+this universal set of athletes. As shown in Table EC.4, the universal set includes from 123 to 474
+athletes for the 10 scenarios we tested. To overcome this problem, we use a simple preprocessing
+
+
+===== PAGE 26 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+25
+technique to reduce the number of candidate athletes for our method; that is, we simply select the
+top n athletes based on their projected scores. The reason we do not select players proportionally
+is that the size of the universal set is different for different contests, which would lead to a huge
+difference in computation time if we were submitting the same number of lineups in every contest.
+Here, we describe how we tune parameter n based on both the solution quality (i.e., objective
+function) and computational efficiency (i.e., CPU times). In other words, we want to determine an
+appropriate n that will allow us to generate good solutions with minimal computational time. To do
+this, we first solve ten scenarios with n ∈{30,35,40,45,50,55} to construct a solution with m = 5
+lineups. Experiments with other choices of m show a similar trend. We use “BNB” in YALMIP to
+solve the mixed 0-1 SDP. In YALMIP, the gap is defined as UB−LB
+UB+LB, where UB and LB represent the
+upper and lower bounds in the branch-and-bound algorithm. We set the termination gap as 5% to
+reduce the CPU times in each iteration of the sequential optimization algorithm.
+Figure 5(a) reports the average performance, i.e., objective and CPU times, for obtaining 5 lineups
+across 10 instances. The objective value increases gradually up till n = 45, after which adding more
+players to the candidate set no longer improves the performance. This is caused by the 5% gap in the
+termination criterion in each iteration. As shown in Figure 5(b), the optimality gaps in each iteration
+obtained under the case n = 50,55 are larger than those achieved under the case of n = 45 or lower.
+We, therefore, select n = 45 for the computational experiments performed later. This helps to reduce
+the computational times, without adversely affecting the solution quality. In practice, as mentioned
+in Hunter et al. (2017), the goalie information may only be made available about 30 minutes before
+games begin, and ideally one should be able to select all the lineups within that time window. This
+pre-processing technique helps to ensure that our method can generate sufficient lineups within 1800
+seconds. For the detailed results on the ten instances, we refer the readers to Appendix EC.6.3.
+Figure 5
+Results of preprocessing technique. The left one reports the average objective and total CPU times for
+5 lineups across 10 instances with n ∈{30,35,40,45,50,55}. The right shows the optimality gaps in each iteration.
+
+
+===== PAGE 27 =====
+
+Article submitted to: Production and Operations Management
+26
+Author: Article Short Title
+5.3
+Comparison with Two Benchmarks
+We compare the performance of our method with two existing benchmarks. The first one is the
+Hunter’s method (Hunter et al. 2016) (see Appendix EC.3.3 for more details). The second one is
+a genetic algorithm (GA) proposed by Jarvis Nederlof (see https://levelup.gitconnected.com/dfs-
+lineup-optimizer-with-python-296e822a5309). We solve the solutions for the two benchmarks using
+all the athletes in the ground set. For our method, we select the 45 athletes with the highest projected
+scores.
+We vary the size of lineups m from 1 to 20 in each scenario. When calculating the out-of-sample
+performance, we assume the true distribution is a multivariate normal distribution, N(µ,Γ). Note
+that here the estimated mean of each selected athlete is set as the mean µ of the true distribution.
+Similarly, the estimated standard deviation of each selected athlete and the estimated correlation
+matrix together form covariance matrix Γ of the true distribution. 50,000 samples are generated to
+calculate the average score of the top performing lineup and winning probability.
+Figures 6 and 7 respectively report the results of the fantasy score comparisons and the improve-
+ment in the winning probability. Our method significantly outperforms the other two benchmarks in
+terms of various metrics. Specifically, our method produces solutions with the highest score among
+the three methods in all the ten scenarios tested when m = 20. Interestingly, the improvement in the
+fantasy score actually increases as the portfolio size increases. This indicates that the advantage of
+our sequential optimization method becomes more significant as m increases.
+90
+100
+110
+120
+5
+10
+15
+20
+m
+Score
+Method
+Sequential
+Hunter
+GA
+Instance 1
+100
+110
+120
+130
+5
+10
+15
+20
+m
+Score
+Instance 2
+90
+100
+110
+120
+130
+5
+10
+15
+20
+m
+Score
+Instance 3
+100
+110
+120
+130
+140
+5
+10
+15
+20
+m
+Score
+Instance 4
+100
+110
+120
+5
+10
+15
+20
+m
+Score
+Instance 5
+100
+110
+120
+130
+5
+10
+15
+20
+m
+Score
+Instance 6
+100
+110
+120
+130
+5
+10
+15
+20
+m
+Score
+Instance 7
+90
+100
+110
+120
+5
+10
+15
+20
+m
+Score
+Instance 8
+90
+100
+110
+120
+5
+10
+15
+20
+m
+Score
+Instance 9
+100
+110
+120
+130
+5
+10
+15
+20
+m
+Score
+Instance 10
+Figure 6
+Results of fantasy score comparisons using daily fantasy hockey contests.
+To ensure that the outstanding performance of our method originates from the model itself, rather
+than the selection of the candidate athlete set, we also restrict the ground set for the two benchmarks
+to the same athlete set as ours (i.e., 45 athletes). Figure 8 plots the fantasy scores obtained by the
+three methods using 20 lineups. Our method dominates the two benchmarks comprehensively. Note
+
+
+===== PAGE 28 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+27
+0.0442
+−0.0794
+−0.0478
+0.10784
+0.1568
+0.13712
+0.13132
+0.09284
+0.11944
+0.15592
+0.15088
+0.15964
+0.16348
+0.15752
+0.14968
+0.14292
+0.13188
+0.12756
+0.13568
+0.1421
+.19932
+−0.0054
+0.02776
+0.20212
+0.19168
+0.148
+0.18092
+0.16804
+0.2262
+0.28336
+0.28996
+0.31272
+0.2752
+0.27476
+0.26256
+0.24316
+0.23728
+0.2356
+0.23708
+0.2499
+0.0
+0.1
+0.2
+0.3
+5
+10
+15
+20
+m
+Probability
+Method
+Seq−Hun
+Seq−GA
+Instance 1
+.11374
+0.07012
+0.2032
+0.19572
+0.236
+0.2244
+0.2252
+0.28848
+0.31368
+0.33536
+0.3386
+0.30868
+0.29968
+0.27724
+0.286
+0.25356
+0.2536
+0.25544
+0.24764
+0.2346
+.16682
+0.16824
+0.27236
+0.24488
+0.28896
+0.2798
+0.29908
+0.33164
+0.32896
+0.33612
+0.35656
+0.33628
+0.33972
+0.354
+0.32732
+0.32252
+0.31484
+0.32032
+0.321
+0.296
+0.0
+0.1
+0.2
+0.3
+5
+10
+15
+20
+m
+Probability
+Instance 2
+.10856
+0.21512
+0.28596
+0.3148
+0.30936
+0.3798
+0.4012
+0.41948
+0.41652
+0.4148
+0.39856
+0.37408
+0.40228
+0.39332
+0.4034
+0.3978
+0.38416
+0.37184
+0.37608
+0.3844
+.19836
+0.24968
+0.30436
+0.33016
+0.2474
+0.2904
+0.3102
+0.33268
+0.38216
+0.3876
+0.37316
+0.37288
+0.36944
+0.38972
+0.37616
+0.3752
+0.35256
+0.35692
+0.37544
+0.393
+0.0
+0.1
+0.2
+0.3
+0.4
+5
+10
+15
+20
+m
+Probability
+Instance 3
+0.1344
+0.23996
+0.36848
+0.382
+0.40348
+0.45364
+0.40952
+0.43136
+0.43772
+0.43576
+0.4198
+0.41456
+0.42144
+0.43064
+0.41268
+0.42772
+0.43304
+0.44808
+0.4446
+0.4231
+0.1012
+0.33404
+0.43252
+0.38192
+0.3476
+0.35792
+0.38964
+0.42984
+0.47164
+0.4704
+0.455
+0.44912
+0.46336
+0.46088
+0.45316
+0.454
+0.4664
+0.46968
+0.46584
+0.4298
+0.0
+0.1
+0.2
+0.3
+0.4
+5
+10
+15
+20
+m
+Probability
+Instance 4
+.13612
+−0.0078
+−0.09656
+−0.05304
+−0.0682
+−0.09888
+−0.12108
+−0.124
+−0.01212
+0.04516
+0.08088
+0.11272
+0.12668
+0.11152
+0.10072
+0.0848
+0.05848
+0.08296
+0.07708
+0.0773
+.23932
+0.13768
+0.00572
+−0.01684
+−0.0362
+−0.03804
+−0.0702
+−0.06816
+0.03456
+0.1048
+0.1252
+0.15324
+0.12984
+0.11144
+0.10296
+0.0972
+0.0996
+0.10752
+0.10924
+0.1215
+−0.1
+0.0
+0.1
+0.2
+5
+10
+15
+20
+m
+Probability
+Instance 5
+.06576
+0.04684
+0.04756
+0.0856
+0.0708
+0.0954
+0.13304
+0.14992
+0.17844
+0.18872
+0.17736
+0.17084
+0.16232
+0.19152
+0.20964
+0.22104
+0.22016
+0.22772
+0.20928
+0.2045
+.28744
+0.29948
+0.2786
+0.34868
+0.36832
+0.3738
+0.4098
+0.39948
+0.39096
+0.4214
+0.3958
+0.44252
+0.41248
+0.4316
+0.43956
+0.464
+0.42888
+0.41348
+0.4074
+0.3928
+0.0
+0.1
+0.2
+0.3
+0.4
+5
+10
+15
+20
+m
+Probability
+Instance 6
+.14884
+0.10152
+0.02252
+−0.03232
+0.074
+0.10644
+0.15568
+0.13348
+0.07452
+0.06428
+0.04904
+0.03548
+0.06784
+0.0602
+0.0594
+0.05992
+0.06452
+0.0286
+0.01828
+0.0202
+.15964
+0.084
+0.05892
+0.00264
+0.18272
+0.20768
+0.26292
+0.26292
+0.24172
+0.25436
+0.25752
+0.22756
+0.26448
+0.23032
+0.22912
+0.233
+0.2442
+0.25196
+0.2146
+0.2132
+0.0
+0.1
+0.2
+5
+10
+15
+20
+m
+Probability
+Instance 7
+.07644
+0.06564
+0.179
+0.24184
+0.29444
+0.29456
+0.2918
+0.33028
+0.32648
+0.31208
+0.32364
+0.36464
+0.3698
+0.3776
+0.38396
+0.36344
+0.37532
+0.36596
+0.36264
+0.3496
+.07692
+0.1074
+0.22792
+0.23812
+0.36136
+0.33508
+0.31672
+0.34608
+0.33924
+0.32156
+0.3428
+0.37456
+0.38736
+0.37848
+0.35812
+0.37944
+0.36684
+0.36088
+0.36848
+0.3503
+0.0
+0.1
+0.2
+0.3
+0.4
+5
+10
+15
+20
+m
+Probability
+Instance 8
+.15296
+0.22624
+0.18272
+0.18668
+0.20332
+0.256
+0.23424
+0.22356
+0.30216
+0.3284
+0.34428
+0.35504
+0.3314
+0.33716
+0.34848
+0.34392
+0.33732
+0.34404
+0.34456
+0.3268
+0.1558
+0.2172
+0.21612
+0.27556
+0.19256
+0.21456
+0.22376
+0.20624
+0.24368
+0.31004
+0.34588
+0.32608
+0.31688
+0.35812
+0.37156
+0.37164
+0.37368
+0.37116
+0.37272
+0.3793
+0.0
+0.1
+0.2
+0.3
+5
+10
+15
+20
+m
+Probability
+Instance 9
+.11736
+0.1788
+0.19928
+0.16984
+0.17736
+0.15452
+0.15932
+0.16196
+0.15352
+0.14924
+0.16668
+0.16792
+0.1594
+0.135
+0.12928
+0.13736
+0.15164
+0.1596
+0.15392
+0.1526
+.25128
+0.35184
+0.37368
+0.33436
+0.30956
+0.29044
+0.29308
+0.32008
+0.29672
+0.2876
+0.3136
+0.31264
+0.3074
+0.30064
+0.31212
+0.3164
+0.32532
+0.34524
+0.328
+0.3275
+0.0
+0.1
+0.2
+0.3
+5
+10
+15
+20
+m
+Probability
+Instance 10
+Figure 7
+Results of winning probability improvement (%) using daily fantasy hockey contests.
+that the Hunter method cannot obtain 20 lineups in some instances because of the hard-coded overlap
+constraint used in their approach to diversify the portfolio of solutions. For the detailed results, we
+refer readers to Appendix EC.6.5.
+Figure 8
+Results of fantasy score comparisons between our method and two benchmarks with m = 20. Here we
+solve the two benchmarks using the whole athlete set and 45 athletes, respectively.
+To show the competitiveness of our model, we also compare our method for m = 20, with the
+other two benchmarks using more than 20 lineups. That is, we solve the two benchmarks for
+m ∈{20,30,40,50,60,70,80,90,100} lineups. Figure 9 reports the average performance across 10
+instances. For the average fantasy score, we observe that our method with 20 lineups can outperform
+the Hunter’s method with 50 lineups, and is on par with GA with about 70 lineups. Furthermore,
+our average score is 5.37 points higher than that of Hunter’s method with 20 lineups and only 2.60
+points smaller than that of Hunter’s method with m = 100.
+We observe that the initial set of lineups can be augmented easily with other lineups to deliver
+superior performance in this problem. To this end, we develop a hybrid algorithm that combines our
+sequential optimization algorithm and the GA method. Specifically, we generate the first 20 solutions
+using the sequential optimization algorithm and add the other solutions using the GA proposed by
+Jarvis Nederlof. In this way, we can obtain many solutions in a reasonable time. We compare this
+
+
+===== PAGE 29 =====
+
+Article submitted to: Production and Operations Management
+28
+Author: Article Short Title
+110
+115
+120
+125
+130
+135
+20
+40
+60
+80
+100
+ m
+Score
+Sequential (m=20)
+Hunter
+GA
+(a) Fantasy score
+−20
+0
+20
+20
+40
+60
+80
+100
+ m
+Probability
+Seq (m=20) − Hunter
+Seq (m=20) − GA
+(b) Winning probability
+Figure 9
+Comparisons between our sequential optimization method with m = 20 and two benchmarks with
+m ∈{20,30,40,50,60,70,80,90,100}. The left figure reports the average score and the right one presents the average
+winning probability improvement (%), i.e., ∆P, across 10 instances.
+hybrid method with the other two benchmarks with m ∈{20,30,40,50,60,70,80,90,100}. Figure 10
+reports the average performance across 10 scenarios. We observe that the hybrid algorithm outper-
+forms the other two benchmarks in a comprehensive manner—the initial set of lineups is fundamental
+to the performance of any algorithm that constructs the full lineups using an incremental method.
+Our sequential optimization algorithm is particularly useful in this regard. In fact, using an addi-
+tional 20 lineups constructed using the GA, our hybrid method using 40 lineups can already perform
+as well as the two benchmarks using 100 lineups.
+110
+120
+130
+140
+20
+40
+60
+80
+100
+ m
+Score
+Sequential+GA
+Hunter
+GA
+Fantasy score
+Figure 10
+Comparisons between the hybrid algorithm (sequential optimization method + GA) and two
+benchmarks with m ∈{20,30,40,50,60,70,80,90,100}.
+5.4
+Solution Structure Analysis: Diversification Effect
+We use the concept of cosine similarity between two bets to measure the diversity effect. This approach
+is widely used in the machine learning field. Formally, if the candidate set contains n athletes, for
+any two lineups i and i′, their similarity is defined as, ∑
+i′<i
+n∑
+j=1
+xi′jxij. Based on this, we can define
+the diversity of ith lineup in the portfolio as 1 −
+∑
+i′<i
+n
+∑
+j=1
+xi′jxij
+9(i−1)
+, where ‘9’ denotes the total number of
+athletes selected in each lineup.
+
+
+===== PAGE 30 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+29
+Figure 11 shows the average scores and diversity results for each added lineup. Remarkably, each
+of our added lineups attains (i) a higher degree of diversity (with the previous lineups) compared
+with that of the two benchmarks, but (ii) each achieves a smaller average fantasy score. This result
+shows that the existing benchmarks focus more on the marginal score of a lineup for selection, at the
+expense of diversity, whereas our method focuses more on exploiting the diversification effect, at the
+expense of individual scores. The former leads to a higher average fantasy score for each added lineup,
+but the latter has better out-of-sample performance for the picking winners problem. In other words,
+our method improves the portfolio’s performance by better exploiting the diversification effect.
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Sequential
+Hunter
+GA
+Instance 1
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 2
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 3
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 4
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 5
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 6
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance7
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 8
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 9
+70
+80
+90
+100
+110
+5
+10
+15
+20
+ m
+Average Score
+Instance 10
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 1
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 2
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 3
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 4
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 5
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 6
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 7
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 8
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 9
+0.00
+0.25
+0.50
+0.75
+1.00
+5
+10
+15
+20
+ m
+Diversity
+Instance 10
+Figure 11
+The results of average scores and diversity for each added lineup. The top ten graphs report the
+individual out-of-sample performance of each added lineup and the bottom ten to show the diversity between the
+lineup added each time and the lineups already in the portfolio.
+Note that the method in Hunter et al. (2016) handles diversification using a constraint to limit
+the amount of overlap with previous lineups selected. For current lineup i (i ≥2), and any previous
+lineup from 1 to i −1, they add the constraint,
+n
+∑
+j∈1
+xijx∗
+lj ≤γ,
+2 ≤i ≤m,l = 1,2,...,i −1.
+(25)
+They control the degree of diversification effect by adjusting γ. Next, we vary γ from 2 to 8 in
+game scenario 3, to investigate how the Hunter method captures the diversification effect. This
+demonstrates the advantage of our method, in which the diversification effect comes naturally from
+the model setup. Figure 12 shows the comparison results between our method and the Hunter method
+with different overlap levels. We can observe that no matter how we control the overlap level, the
+Hunter method cannot beat our method with the same lineup size.
+
+
+===== PAGE 31 =====
+
+Article submitted to: Production and Operations Management
+30
+Author: Article Short Title
+100
+110
+120
+130
+5
+10
+15
+20
+m
+Score
+Sequential
+HunterOverlap 2
+HunterOverlap 3
+HunterOverlap 4
+HunterOverlap 5
+HunterOverlap 6
+Hunter
+Overlap 7
+Hunter
+Overlap 8
+(a) Fantasy score
+0.0
+0.2
+0.4
+0.6
+5
+10
+15
+20
+m
+Probability
+Overlap =  2  
+Overlap =  3
+Overlap = 4
+Overlap = 5
+Overlap = 6
+Overlap = 7
+Overlap = 8
+(b) Winning probability
+Figure 12
+Comparisons between our sequential optimization method and Hunter’s method with different
+overlaps, i.e., γ. The left figure reports the average score and the right one presents the winning probability
+improvement, i.e., ∆P.
+6
+Concluding Remarks
+In this study, we examine portfolio construction under the picking winners framework. Motivated
+by the good performance of the evil twin strategy in the construction of two-solution portfolios, we
+derive a general approach to exploit the diversification effect using a moment-based two-stage distri-
+butionally robust model. Although this basic framework can be relaxed as a mixed 0-1 SDP, solving
+an optimal portfolio is still intractable because of the SDP’s high dimensionality . To address this
+issue, we provide a compact reformulation with a lower-dimensional SDP. We used these models to
+“recover” the (partial) evil twin strategy under appropriate settings. To scale up the performance
+of our approach, we design a sequential optimization method based on the compact formulation.
+Extensive numerical experiments for sports betting pools and daily fantasy sports using real data
+demonstrate the superiority of our method compared to the existing benchmarks. The computational
+results for daily fantasy sports show that our moment-based model can better exploit the diversifi-
+cation effect compared with other heuristics, thus yielding better out-of-sample performance. This
+implies that adding the diversification effect in building portfolio solutions can help to reduce the
+risk of uncertainty, and thus improve the chances of winning under the framework of the picking
+winners problem.
+The method we propose is not limited to sports betting pools and daily fantasy sports but can
+be applied to any industry facing a similar portfolio construction problem with a “high reward,
+low probability” winner-take-all structure. Our work can be extended in several directions. One
+direction is to consider the opponents’ behavior when building multiple solutions under the picking
+winners framework (Haugh and Singal 2021). This would provide additional insights into the portfolio
+construction problem and help in building better solutions. Furthermore, the techniques developed
+in this study can contribute to other related fields, such as product line (Bertsimas and Mišić 2017)
+and bundle design (Li et al. 2022). Specifically, the sequential optimization framework based on a
+low-dimensional mixed 0-1 SDP can also be applied to the design of product lines or product bundles
+under appropriate problem settings. We leave these extensions for future research.
+
+
+===== PAGE 32 =====
+
+Article submitted to: Production and Operations Management
+Author: Article Short Title
+31
+Acknowledgments
+The authors gratefully thank the review teams for their constructive comments to improve the
+paper. This research is supported by the Natural Science Foundation of Chongqing, China (Grant
+No. CSTB2022NSCQ-MSX1667), National Research Foundation, Singapore and A*STAR, under
+its RIE2020 Industry Alignment Fund – Industry Collaboration Projects grant call (Grant No.
+I2001E0059), and the National Natural Science Foundation of China (Grant No. 71904021).
+References
+Ahsanullah, Mohammad, Valery B Nevzorov. 2005. Order statistics: examples and exercises. Nova Publishers.
+Ashraphijuo, Morteza, Salar Fattahi, Javad Lavaei, Alper Atamtürk. 2016. A strong semidefinite program-
+ming relaxation of the unit commitment problem. 2016 IEEE 55th Conference on Decision and Control
+(CDC). IEEE, 694-701.
+Becker, Adrian, Xu Andy Sun. 2016. An analytical approach for fantasy football draft and lineup manage-
+ment. Journal of Quantitative Analysis in Sports, 12 (1), 17-30.
+Beliën, Jeroen, Dries Goossens, Daam Van Reeth. 2017. Optimization modelling for analyzing fantasy sport
+games. INFOR: Information Systems and Operational Research, 55 (4), 275-294.
+Bender, Edward A. 2013. Betting on football pools, .
+Bergman, David, Carlos Cardonha, Jason Imbrogno, Leonardo Lozano. 2019. Optimization for maximizing
+the expected value of order statistics. Working Paper, .
+Berman, Abraham, Naomi Shaked-Monderer. 2003. Completely positive matrices. World Scientific.
+Bertsimas, Dimitris, Xuan Vinh Doan, Karthik Natarajan, Chung-Piaw Teo. 2010. Models for minimax
+stochastic linear optimization problems with risk aversion. Mathematics of Operations Research, 35
+(3), 580-602.
+Bertsimas, Dimitris, Velibor V Mišić. 2017. Robust product line design. Operations Research, 65 (1), 19-37.
+Bertsimas, Dimitris, Karthik Natarajan, Chung-Piaw Teo. 2006. Tight bounds on expected order statistics.
+Probability in the Engineering and Informational Sciences, 20 (4), 667.
+Bomze, Immanuel M, Mirjam Dür, Etienne De Klerk, Cornelis Roos, Arie J Quist, Tamás Terlaky. 2000. On
+copositive programming and standard quadratic optimization problems. Journal of Global Optimiza-
+tion, 18 (4), 301-320.
+Brown, Mark, Joel Sokol. 2010.
+An improved lrmc method for ncaa basketball prediction.
+Journal of
+Quantitative Analysis in Sports, 6 (3),.
+Burer, Samuel. 2009. On the copositive representation of binary and continuous nonconvex quadratic pro-
+grams. Mathematical Programming, 120 (2), 479-495.
+Caudill, Steven B. 2003. Predicting discrete outcomes with the maximum score estimator: The case of the
+ncaa men’s basketball tournament. International Journal of Forecasting, 19 (2), 313-317.
+Clair, Bryan, David Letscher. 2007. Optimal strategies for sports betting pools. Operations Research, 55
+(6), 1163-1177.
+DeStefano, Joseph, Peter Doyle, J Laurie Snell. 1993.
+The evil twin strategy for a football pool.
+The
+American Mathematical Monthly, 100 (4), 341-343.
+Dür, Mirjam, Georg Still. 2008. Interior points of the completely positive cone. The Electronic Journal of
+Linear Algebra, 17 48-53.
+El-Arini, Khalid, Gaurav Veda, Dafna Shahaf, Carlos Guestrin. 2009. Turning down the noise in the blogo-
+sphere. Proceedings of the 15th ACM SIGKDD international conference on Knowledge discovery and
+data mining. 289-298.
+Fry, Michael J, Andrew W Lundberg, Jeffrey W Ohlmann. 2007. A player selection heuristic for a sports
+league draft. Journal of Quantitative Analysis in Sports, 3 (2), 1-35.
+Gao, Sarah Yini, David Simchi-Levi, Chung-Piaw Teo, Zhenzhen Yan. 2019. Disruption risk mitigation in
+supply chains: The risk exposure index revisited. Operations Research, 67 (3), 831-852.
+Hanasusanto, Grani A, Daniel Kuhn. 2018. Conic programming reformulations of two-stage distributionally
+robust linear programs over wasserstein balls. Operations Research, 66 (3), 849-869.
+
+
+===== PAGE 33 =====
+
+Article submitted to: Production and Operations Management
+32
+Author: Article Short Title
+Haugh, Martin B, Raghav Singal. 2021. How to play fantasy sports strategically (and win). Management
+Science, 67 (1), 72-92.
+Hunter, David Scott, Ajay Saini, Tauhid Zaman. 2017. Picking winners: A data driven approach to evaluating
+the quality of startup companies. arXiv preprint arXiv:1706.04229, .
+Hunter, David Scott, Juan Pablo Vielma, Tauhid Zaman. 2016. Picking winners in daily fantasy sports using
+integer programming. arXiv preprint arXiv:1604.01455, .
+Kaplan, Edward H, Stanley J Garstka. 2001. March madness and the office pool. Management Science, 47
+(3), 369-382.
+Khuller, Samir, Anna Moss, Joseph Seffi Naor. 1999. The budgeted maximum coverage problem. Information
+processing letters, 70 (1), 39-45.
+King, Nicholas Aaron, et al. 2017. Predicting a quarterback’s fantasy football point output for daily fantasy
+sports using statistical models. Ph.D. thesis, University of Texas at Arlington.
+Kong, Qingxia, Shan Li, Nan Liu, Chung-Piaw Teo, Zhenzhen Yan. 2020. Appointment scheduling under
+time-dependent patient no-show behavior. Management Science, 66 (8), 3480-3500.
+Kvam, Paul, Joel S Sokol. 2006. A logistic regression/markov chain model for ncaa basketball. Naval Research
+Logistics (NrL), 53 (8), 788-803.
+Li, Xiaobo, Hailong Sun, Chung Piaw Teo. 2022. Convex optimization for bundle size pricing problem.
+Management Science, 68 (2), 1095-1106.
+Loewy, Raphael, Bit-Shun Tam. 2003. Cp rank of completely positive matrices of order 5. Linear algebra
+and its applications, 363 161-176.
+Mehta, Aranyak, Uri Nadav, Alexandros Psomas, Aviad Rubinstein. 2020. Hitting the high notes: Subset
+selection for maximizing expected order statistics. Advances in Neural Information Processing Systems,
+33 15800-15810.
+Natarajan, Karthik, Chung-Piaw Teo. 2017. On reduced semidefinite programs for second order moment
+bounds with applications. Mathematical Programming, 161 (1), 487-518.
+Natarajan, Karthik, Chung Piaw Teo, Zhichao Zheng. 2011. Mixed 0-1 linear programs under objective
+uncertainty: A completely positive representation. Operations research, 59 (3), 713-728.
+Robinson, Chelsea. 2020. The prediction of fantasy football, .
+Scarf, Herbert. 1958. A min max solution of an inventory problem. Studies in the mathematical theory of
+inventory and production, .
+Sherali, Hanif D, Warren P Adams. 2013. A reformulation-linearization technique for solving discrete and
+continuous nonconvex problems, vol. 31. Springer Science & Business Media.
+Summers, Amy E, Tim B Swartz, Richard A Lockhart. 2007. Optimal drafting in hockey pools. Boca Raton:
+Chapman and Hall/CRC.
+Xu, Guanglin, Samuel Burer. 2018. A copositive approach for two-stage adjustable robust optimization with
+uncertain right-hand sides. Computational Optimization and Applications, 70 (1), 33-59.
+Xu, Huifu, Yongchao Liu, Hailin Sun. 2018.
+Distributionally robust optimization with matrix moment
+constraints: Lagrange duality and cutting plane methods. Mathematical Programming, 169 (2), 489-
+529.
+Yan, Zhenzhen, Sarah Yini Gao, Chung Piaw Teo. 2018. On the design of sparse but efficient structures in
+operations. Management Science, 64 (7), 3421-3445.
+View publication stats

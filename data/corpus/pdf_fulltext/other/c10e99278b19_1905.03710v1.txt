@@ -1,0 +1,571 @@
+SOURCE: C:\Users\Garrett\Downloads\1905.03710v1.pdf
+NAME: 1905.03710v1.pdf
+SHA256: c10e99278b1947942da7cea8cbdd3e2527cdec55c5c08e4892bdd5eeec11033d
+TOPIC: other
+PAGES_IN_MANIFEST: 2
+EXTRACTED_CHARS: 11676
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Bilinear discriminant feature line analysis for
+image feature extraction
+Lijun Yan, Jun-Bao Li, Xiaorui Zhu, Jeng-Shyang Pan and
+Linlin Tang✉
+A novel bilinear discriminant feature line analysis (BDFLA) is pro-
+posed for image feature extraction. The nearest feature line (NFL) is
+a powerful classiﬁer. Some NFL-based subspace algorithms were
+introduced recently. In most of the classical NFL-based subspace learn-
+ing approaches, the input samples are vectors. For image classiﬁcation
+tasks, the image samples should be transformed to vectors ﬁrst. This
+process induces a high computational complexity and may also lead
+to loss of the geometric feature of samples. The proposed BDFLA is
+a matrix-based algorithm. It aims to minimise the within-class scatter
+and maximise the between-class scatter based on a two-dimensional
+(2D) NFL. Experimental results on two-image databases conﬁrm the
+effectiveness.
+Introduction: The nearest feature line (NFL), proposed by Li and Lu in
+1999 [1], is a powerful classiﬁer for image classiﬁcation. Its kernel is a
+feature line (FL) metric. It measures the distance between a query
+sample and some class using the distance between the query sample
+and the FL of the corresponding class, rather than that between the
+query sample and the prototype sample in the corresponding class.
+Some NFL-based subspace learning algorithms were designed for
+feature extraction, including the NFL space (NFLS) [2], the uncorrelated
+discriminant NFL analysis (UDNFLA) [3] and so on. However, to use
+most of current NFL-based feature extraction algorithms, the image
+samples should be transformed into vectors ﬁrst. This will increase
+the computational complexity and may lead to loss of the geometric
+feature of the image samples. In this Letter, a novel image feature
+extraction algorithm called bilinear discriminant feature line analysis
+(BDFLA) is proposed. The proposed BDFLA can extract the feature
+from the image matrix directly.
+Uncorrelated discriminant NFL analysis: UDNFLA is a subspace
+learning method based on NFL. Given a prototype sample set, Π =
+{x1, x2, …, xN} ∈RD, denote xi
+m, n as the project point of sample xi to
+the FL lm,n spanned by xm and xn. The optimisation function of
+UDNFLA is
+W = arg min [tr(WT(A −B)W)]
+subject to WTStW = I
+(1)
+Then the optimisation problem can be transformed to the following
+eigenvalue problem:
+(A −B)W = lStW
+(2)
+where
+St = 1
+N
+
+N
+i=1
+(xi −EX)(xi −EX)T
+(3)
+EX = 1
+N
+
+N
+i=1
+xi
+(4)
+A =
+
+N
+i=1
+1
+NNi
+
+xm[P(xi)
+(xi −xi
+m, n)(xi −xi
+m, n)T
+(5)
+Here, Ni denotes the number of FLs in the same class with xi and xm ∈P
+(xi) means xm and xi are in the same class
+B =
+
+N
+i=1
+1
+NMi
+
+xmP(xi)
+(xi −xi
+m, n)(xi −xi
+m, n)T
+(6)
+where Mi denotes the number of FLs in the different class with xi and
+xm ∉P(xi) means xm and xi belong to two different classes, respectively.
+Proposed algorithm: In the classical NFL classiﬁer, the input samples
+should be vectors. In this Section, a two-dimensional (2D) NFL is pre-
+sented using the similar idea of NFL. In 2D NFL, all the matrices with
+the same size are viewed as the points of the linear space. Given two
+matrices A = [aij] and B = [bij], let
+A
+∥∥=
+
+
+ij
+aij
+
+2
+
+and
+kA, Bl =
+
+ij
+aijbij
+Given a prototype sample set, P = {X1, X2, . . . , XN} [ RD1×D2, the
+FL li,j is as follows:
+Y = Xi + m(Xj −Xi)
+(7)
+Using the same method in NFL, the nearest matrix between query
+sample Q and the FL li,j is Qp = X1 + μ0(X2 −X1) where
+m0 = kQ −X1, X2 −X1l
+kX2 −X1, X2 −X1l
+(8)
+Let
+dis2D NFL(Q, li, j) =
+Q −Qp
+
+
+If there exists an FL li0, j0 such that
+dis2D NFL(Q, i0, j0) = min
+lij
+dis2D NFL(Q, li, j)
+
+
+then the query image sample Q will be assigned to the class l(xi0).
+Given
+a
+prototype
+image
+sample
+set
+X = X1,
+X2, . . . , XN , RD1×D2, the between-class scatter based on 2D NFL
+SbFL and the within-class scatter based on 2D NFL SwFL are introduced
+as follows:
+SbFL = 1
+N
+
+N
+i=1
+1
+Mi
+
+XmP(Xi)
+LTXiR −LTXi
+m, nR
+
+2
+(9)
+and
+SwFL = 1
+N
+
+N
+i=1
+1
+Ni
+
+Xm[P(Xi)
+LTXiR −LTXi
+m, nR
+
+2
+(10)
+where Xi
+m, n is a matrix, which is also a project point of Xi to the FL gen-
+eralised by Xm and Xn in the matrix linear space, Ni is the number of FLs
+in the same class with Xi, l(Xm) denotes the class label of Xm and Nl(Xm) is
+the number of FLs in the l(Xm) class. Note that from the deﬁnition of 2D
+NFL, the class label of Xm equals the class label of Xn. SwNF computes
+the square sum of the distances between each prototype sample and the
+2D FLs in the same class with the corresponding prototype sample. SbNF
+calculates the square sum of the distances between each prototype
+sample and the 2D FLs in the different class. Therefore, SwNF can evalu-
+ate the within-class scatter of the prototype image samples and SbNF can
+measure the between-class scatter of the prototype samples.
+The proposed BDFLA aims to minimise the within-class scatter based
+on 2D NFL and maximise the between-class scatter based on 2D NFL.
+Therefore, to obtain two optimal maps, L [ RD1×d1 and R [ RD2×d2, the
+criterion of the proposed algorithm is deﬁned as follows:
+max J(L, R) = SbFL −SwFL
+(11)
+then
+SwFL = 1
+N
+
+N
+i=1
+1
+Ni
+
+Xm[P(Xi)
+RTXiL −RTXi
+m, nL
+
+2
+=
+
+N
+i=1
+1
+NNi
+
+Xm[P(Xi)
+tr RT(Xi −Xi
+m, n)LLT(Xi −Xi
+m, n)TR
+
+	
+= tr
+
+N
+i=1
+1
+NNi
+
+Xm[P(Xi)
+RT(Xi −Xi
+m,n)LLT(Xi −Xi
+m, n)TR
+
+	
+= tr RT 
+N
+i=1
+1
+NNi
+
+Xm[P(Xi)
+(Xi −Xi
+m, n)LLT(Xi −Xi
+m, n)T
+
+	
+
+
+R
+= tr RTSL
+wR
+(12)
+where tr denotes the trace of a matrix, and
+SL
+w =
+
+N
+i=1
+1
+NNi
+
+Xm[P(Xi)
+(Xi −Xi
+m, n)LLT(Xi −Xi
+m, n)T
+
+	
+(13)
+ELECTRONICS LETTERS
+19th February 2015
+Vol. 51
+No. 4
+pp. 336–338
+
+
+===== PAGE 2 =====
+
+At the same time
+SwFL = 1
+N
+
+N
+i=1
+1
+Ni
+
+Xm[P(Xi)
+RTXiL −RTXi
+m, nL
+
+2
+=
+
+N
+i=1
+1
+NNi
+
+Xm[P(Xi)
+tr LT(Xi −Xi
+m, n)TRRT(Xi −Xi
+m, n)L
+
+	
+= tr LTSR
+wL
+(14)
+where
+SR
+w =
+
+N
+i=1
+1
+NNi
+
+Xm[P(Xi)
+(Xi −Xi
+m, n)TRRT(Xi −Xi
+m, n)L
+
+	
+(15)
+Similar to the above matrix computation
+SbFL = tr(LTSR
+b L) = tr(RTSL
+bR)
+(16)
+where
+SR
+b = 1
+N
+
+N
+i=1
+1
+Mi
+
+XmP(Xi)
+LT(Xi −Xi
+m, n)RRT(Xi −Xi
+m, n)TL
+(17)
+SL
+b = 1
+N
+
+N
+i=1
+1
+Mi
+
+XmP(Xi)
+RT(Xi −Xi
+m, n)LLT(Xi −Xi
+m, n)TR
+(18)
+Finally
+J(L, R) = tr LT(SR
+b −SR
+w)L = tr RT(SL
+b −SL
+w)R
+(19)
+An iterative procedure is presented to solve the problem in (19). For a
+given Rt−1 [ RD2×d2, J can be rewritten as J t
+R = LT(SRt−1
+b
+−SRt−1
+w
+)L. An
+approximate solution of L can be calculated using eigenvalue decompo-
+sition
+J t
+Rlt
+i = lilt
+i
+(20)
+That is Lt = [lt
+1, lt
+2, . . . , lt
+d1], where lt
+1, lt
+2, . . . , lt
+d1 are eigenvectors
+corresponding to d1 biggest eigenvalues of J t
+L. Similarly, for a given
+Lt [ RD1×d1, J can be rewritten as J t
+L = RT(SLt
+b −SLt
+w )R. Using eigen-
+value decomposition again, an approximate solution can be obtained
+J t
+Lrt
+i = lirt
+i
+(21)
+Denote Rt = [rt
+1, rt
+2, . . . , rt
+d2], where rt
+1, rt
+2, . . . , rt
+d2 are eigenvectors
+corresponding to d2 biggest eigenvalues of J t
+R. The above procedure is
+repeated to ﬁnd the ﬁnal solution. The procedure of the algorithm is
+as follows.
+Algorithm 1 Proposed BDFLA
+Require: The prototype image samples X = {X1, X2, . . . , XN} ,
+RD1×D2, d1, d2, the iteration number TMax and the threshold ε.
+Ensure: L [ RD1×d1 and R [ RD2×d2
+t ←0
+Rt  ID2
+Lt  ID1
+while t < TMax do
+t ←t + 1
+Compute SRt−1
+b
+with (17)
+Compute SRt−1
+w
+with (15)
+Compute the projection matrix Lt by solving (20)
+Compute the projection matrix Rt by solving (21)
+if
+Lt −Lt−1
+
+2+ Rt −Rt−1
+
+2, 1 then
+Break
+end if
+end while
+Then, for an image sample I, F = LTIR [ Rd1×d2 is the feature
+extracted by BDFLA and is used for classiﬁcation.
+Experimental results: In this Section, the COIL20 database [4] and the
+FKP database [5] are used to evaluate the proposed algorithms. In the
+following experiments, NFL is used for classiﬁcation. The system
+runs 20 times. The average maximum recognition rate (AMRR) with
+a corresponding feature dimension is given. To evaluate the perform-
+ance of the proposed algorithms, BDFLA was compared with the
+principal component analysis (PCA) [6], the linear discriminant analysis
+(LDA) [7], the 2D-PCA [8], 2D-LDA [7], NFLS, UDNFLA and NFL
+embedding (NFLE) [9] in the experiments.
+To reduce the computation complexity, all the image samples in the
+COIL20 database were cropped to 48 × 48. About 10 image samples
+per class were selected randomly for training and the rest were for
+test. For the FKP database, instead of treating each person’s ﬁngers as
+one subject, each ﬁnger was treated as one subject in this experiment.
+Some duplicate samples were removed from the database. Each
+sample was cropped to 40 × 60. Five image samples per class were
+chosen randomly for training and the other samples were used for
+test. For vector-based algorithms, PCA was ﬁrst performed on the
+FKP database and 97% energy was preserved.
+Table 1 shows the experimental results on the COIL20 database and
+the FKP database. From the Table, BDFLA has higher AMRRs than the
+other algorithms.
+Table 1: Experimental results on two databases
+Algorithm
+COIL20 database
+FKP database
+AMRR (%)
+Dimension
+AMRR (%)
+Dimension
+PCA
+85.91
+100
+91.59
+160
+LDA
+88.23
+19
+93.73
+190
+NFLS
+87.96
+120
+90.84
+160
+UDNFLA
+89.32
+130
+90.16
+150
+NFLE
+91.14
+100
+92.38
+140
+2D-PCA
+90.57
+15 × 48
+93.15
+10 × 60
+2D-LDA
+92.18
+12 × 48
+93.96
+13 × 60
+BDFLA
+93.48
+14 × 8
+95.62
+15 × 10
+Conclusion: In this Letter, a novel algorithm called BDFLA is proposed
+for image feature extraction. It is a NFL-based feature extraction algo-
+rithm, which aims to minimise the within-class scatter and maximise
+the between-class scatter based on the 2D-FL metric. Different from
+the classical NFL-based approaches, the proposed BDFLA is a matrix-
+based algorithm. The experimental results on the COIL20 database and
+the FKP database show the effectiveness of the proposed algorithm.
+Acknowledgment: This work was supported in part by the National
+Natural Science Foundation of China (nos. 61371178, 61202456 and
+70903016).
+© The Institution of Engineering and Technology 2015
+10 November 2014
+doi: 10.1049/el.2014.3834
+Lijun Yan, Xiaorui Zhu, Jeng-Shyang Pan and Linlin Tang (Harbin
+Institute
+of
+Technology,
+Shenzhen
+Graduate
+School,
+Shenzhen,
+People’s Republic of China)
+✉E-mail: hittang@126.com
+Jun-Bao Li (Harbin Institute of Technology, Harbin, People’s Republic
+of China)
+References
+1
+Li, S.Z., and Lu, J.: ‘Face recognition using the nearest feature line
+method’, IEEE Trans. Neural Netw., 1999, 10, pp. 439–443
+2
+Pang, Y., Yuan, Y., and Li, X.: ‘Generalised nearest feature line for sub-
+space learning’, Electron. Lett., 2007, 43, pp. 1079–1080
+3
+Lu, J., and Tan, Y.P.: ‘Uncorrelated discriminant nearest feature line analysis
+for face recognition’, IEEE Signal Process. Lett., 2010, 17, pp. 185–188
+4
+Nene, S.A., Nayar, S.K., and Murase, H.: ‘Columbia object image library
+(coil-20)’. Technical Report, CUCS-005-96, 1996
+5
+Zhang, L., Zhang, D., and Guo, Z.: ‘Phase congruency induced local fea-
+tures for ﬁnger-knuckle-print recognition’, Pattern Recognit., 2012, 45,
+pp. 2522–2531
+6
+Jolliffe, I.: ‘Principal component analysis’ (John Wiley & Sons, Ltd, New
+York, USA, 2005)
+7
+Zheng, W.S., Lai, J.H., and Li, S.Z.: ‘1D-LDA vs. 2D-LDA: when is
+vector-based linear discriminant analysis better than matrix-based?’,
+Pattern Recognit., 2008, 41, pp. 2156–2172
+8
+Yang, J., Zhang, D., and Frangi, A.F.: ‘Two-dimensional PCA: a new
+approach to appearance-based face representation and recognition’,
+IEEE Trans. Pattern Anal. Mach. Intell., 2004, 26, pp. 131–137
+9
+Chang, Y.L., Liu, J.N., Han, C.C., and Chen, Y.N.: ‘Hyperspectral image
+classiﬁcation using nearest feature line embedding approach’, IEEE
+Trans. Geosci. Remote Sens., 2014, 52, pp. 278–287
+ELECTRONICS LETTERS
+19th February 2015
+Vol. 51
+No. 4
+pp. 336–338

@@ -1,0 +1,4195 @@
+SOURCE: C:\Users\Garrett\Downloads\2604.26099v1.pdf
+NAME: 2604.26099v1.pdf
+SHA256: ff6ae8d51a4208e7708f95bac72ca78d86b8405541f15ca83fe70183770d3046
+TOPIC: other
+PAGES_IN_MANIFEST: 61
+EXTRACTED_CHARS: 101956
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Mathematical Foundation
+for Quantum Computing
+of Electromagnetic Wave
+Propagation in Dielectric Media
+arXiv:2604.26099v1  [quant-ph]  28 Apr 2026
+
+
+===== PAGE 2 =====
+
+v
+Abhay K. Ram
+Plasma Science and Fusion Center
+Massachusetts Institute of Technology
+Cambridge, MA, USA
+abhay@mit.edu
+Efstratios Koukoutsis
+School of Electrical and Computer Engineering
+National Technical University of Athens
+Zographou, Greece
+stkoukoutsis@mail.ntua.gr
+George Vahala
+Department of Physics
+College of William & Mary
+Williamsburg, VA, USA
+gvahala@gmail.com
+Kyriakos Hizanidis
+School of Electrical and Computer Engineering
+National Technical University of Athens
+Zographou, Greece
+kyriakos@central.ntua.gr
+This chapter is part of the book
+Emerging Applications of Ions and Plasmas
+( Editors: Samar K. Guharay & Motoi Wada )
+DOI: https://doi.org/10.1007/978-3-031-84245-0
+
+
+===== PAGE 3 =====
+
+vi
+Abstract
+Can quantum computers effectively simulate the propaga-
+tion and scattering of electromagnetic waves in a classical
+plasma? This chapter introduces some of the basic concepts
+in mathematics and physics essential to answering that ques-
+tion. The numerical simulations of Maxwell equations for
+wave propagation in dielectrics are constrained by techno-
+logical limitations of the present-day computers. In contrast,
+there has been ample fanfare around quantum computers and
+their potential to far exceed the performance of traditional
+computers. Whether the enhanced capabilities of a quantum
+computer can be put to use for simulating topics in classical
+physics is a source of intrigue and curiosity.
+Abhay K. Ram
+Efstratios Koukoutsis
+George Vahala
+Kyriakos Hizanidis
+Keywords: Quantum computing, quantum information science, linear algebra, vector
+space and tensors, Hilbert space, Minkowski space, covariant form of Maxwell
+equations, electromagnetic wave propagation, quantum lattice algorithm.
+
+
+===== PAGE 4 =====
+
+0.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+0.2
+An Introduction to Vector Spaces, Tensors, and Hilbert Spaces. . . . .
+4
+0.2.1
+Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+0.2.2
+Linear Vector Spaces. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+0.2.3
+Finite Dimensional Vector Spaces . . . . . . . . . . . . . . . . . . . . .
+6
+0.2.4
+Linear Maps, Linear Operators, Linear Functionals, and
+Dual Spaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+0.2.5
+Direct Sum, Bilinear Maps, Tensor Product . . . . . . . . . . . . . 13
+0.2.6
+Multilinear Maps and Tensors . . . . . . . . . . . . . . . . . . . . . . . . . 17
+0.2.7
+Transforming Between Bases of Vector Spaces: Tensors
+and Matrix Representations . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+0.2.8
+Inner Product Space, Metric Space, Hilbert Space . . . . . . . 23
+0.3
+Dirac Bra-Ket Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+0.3.1
+Linear Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+0.4
+Postulates of Quantum Mechanics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+0.5
+Basic Aspects of Quantum Computing . . . . . . . . . . . . . . . . . . . . . . . . . 32
+0.5.1
+Bits Versus Qubits: Linear Superposition . . . . . . . . . . . . . . . 32
+0.5.2
+Entanglement of Qubits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+0.6
+Maxwell Equations and Their Covariant Form . . . . . . . . . . . . . . . . . . 37
+0.6.1
+Four Vectors, Minkowski Space, and Special Relativity. . . . 38
+0.6.2
+Covariant Form of Maxwell Equations . . . . . . . . . . . . . . . . . 40
+0.7
+Unitary Representation of Maxwell Equations in Vacuum . . . . . . . . . 41
+0.8
+Quantum Lattice Algorithm for Maxwell Equations . . . . . . . . . . . . . . 44
+0.9
+Concluding Thoughts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+0.10 Appendix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+0.10.1 Euclidean Space . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+0.10.2 Cartesian Space . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+0.10.3 Non-Euclidean Space, Tangent Space, and Local
+Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+0.11 Bibliography . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+vii
+
+
+===== PAGE 5 =====
+
+viii
+List of symbols
+𝜆
+Characteristic length scale
+𝑛
+Particle number density
+ℎ
+Planck constant
+𝑘𝐵
+Boltzmann constant
+𝑇
+Temperature
+𝑒
+Electron charge
+𝑚
+Particle mass
+𝜖
+Electric permeability
+F
+Field
+𝑎
+Field element
+×
+Cartesian product
+∈
+Belongs
+∃
+Exists
+R
+The field of real numbers
+C
+The field of complex numbers
+N
+The set of natural numbers {1, 2, 3, . . . }
+⊂
+Proper subset
+V
+Linear vector space
+v
+Vector space element
+e𝑖
+Contravariant basis element of vector space
+V ∗
+Linear dual vector space
+𝔤
+Dual vector space element
+f𝑖
+Covariant basis element of dual vector space
+∩
+Set-theoretic intersection
+T
+Tensor
+𝑔
+Metric tensor
+ℋ
+Hilbert space
+|𝜓⟩
+Ket vector
+⟨𝜓|
+Bra vector
+T
+Linear operator
+H
+Hamiltonian operator
+|Ψ⟩𝐵
+Bell quantum state
+CNOT
+Controlled NOT operation
+E
+Electric field
+B
+Magnetic field
+D
+Displacement electric field
+H
+Magnetic intensity
+𝜌
+Electric charge density
+j
+Current density
+𝜇
+Magnetic permeability
+P
+Polarization density
+M
+Magnetization density
+ℳ
+Minkowski real vector space
+
+
+===== PAGE 6 =====
+
+ix
+𝜂
+Minkowski metric
+Λ
+Lorentz transformation
+𝐹𝜇𝜈
+Covariant electromagnetic field tensor
+𝑐
+Speed of light in the vacuum
+RSW
+Riemann-Silberstein-Weber
+F
+Riemann-Silberstein-Weber vector
+𝜀
+Order parameter
+𝜔
+Characteristic frequency
+O
+Big-O asymptotic notation
+𝜒
+Electric susceptibility
+E
+Euclidean space
+
+
+===== PAGE 7 =====
+
+
+
+===== PAGE 8 =====
+
+0.1 Introduction
+1
+0.1 Introduction
+While major advances in the computational power of conventional computers have
+contributed to our understanding of laboratory and space plasmas, the potential
+impact of quantum information science on plasma physics is especially compelling
+and worthy of careful examination. In theory, quantum computers could perform
+some numerical simulations exponentially faster than classical computers, which
+is cause for much optimism. However, most plasmas of interest do not exhibit
+quantum-like behavior. The constituent particles can be treated as classical point
+particles since, as next illustrated, the interparticle distance in a plasma far exceeds
+the de Broglie wavelength of an electron.
+In an ionized gas, the average interparticle distance is,1
+⟨𝜆⟩𝑖𝑝≈
+ 6
+𝜋𝑛
+1/3
+,
+(0.1)
+where 𝑛is the number density of particles. For densities ranging from 103 to 1021
+particles per cubic meter, ⟨𝜆⟩𝑖𝑝is approximately between 0.1 m and 10−7 m. In
+contrast, the average de Broglie wavelength of an electron in an ideal gas is,
+⟨𝜆⟩𝑑𝐵≈
+ℎ
+√2𝑘𝐵𝑇𝑒𝑚𝑒
+,
+(0.2)
+where ℎis the Planck constant, 𝑘𝐵is the Boltzmann constant, 𝑇𝑒is the electron
+temperature in Kelvin, and 𝑚𝑒is the mass of an electron. For temperatures ranging
+from 104 K (≈1 eV) to 2 × 108 K (≈20 keV), ⟨𝜆⟩𝑑𝐵is approximately between 10−9
+m and 10−13 m. It is evident that ⟨𝜆⟩𝑖𝑝≫⟨𝜆⟩𝑑𝐵over a wide span of parameters.
+Another length scale of significance is the electron Debye length,
+𝜆𝐷=
+ 𝜖0
+𝑒2𝑛𝑒
+𝑘𝐵𝑇𝑒
+1/2
+,
+(0.3)
+where 𝜖0 is the permeability of vacuum, 𝑒is the electron charge, and 𝑛𝑒is the
+electron density. The Debye length is a measure of the distance over which the
+electrostatic field of a stationary electron is shielded. In three dimensional space,
+effective shielding requires many ions inside a Debye sphere (radius 𝜆𝐷) centered
+at the location of an electron; thus, 𝜆𝐷≫⟨𝜆⟩𝑖𝑝.2 In order to avoid studying plasma
+behavior on a basis of point particles, we assume that ⟨𝜆⟩𝑖𝑝≪𝜆𝐷≪𝐿𝑆where 𝐿𝑆
+is the system size. These inequalities are satisfied by a wide variety of laboratory and
+space plasmas. Consequently, we can transition from a single particle to a collective
+particle description of such plasmas. The collective behavior is well described by
+a statistical formulation in terms of particle distribution functions. Alongside the
+1 We will be using the SI (MKS) system of units.
+2 This inequality also implies that the electrostatic potential energy of an electron is small compared
+to its thermal energy.
+
+
+===== PAGE 9 =====
+
+2
+kinetic representation, we can also develop a fluid description of a plasma by taking
+a hierarchy of momentum space moments of the distribution function.
+Based on the information provided thus far, one can rightfully question the rele-
+vance of quantum computers for exploring physical properties of a classical plasma.
+This is where quantum information science becomes pertinent as it provides us an op-
+portunity to take on a broader, cross-disciplinary approach to developing algorithms
+for computational studies of plasma physics. These algorithms can be implemented
+and tested on existing supercomputers and, subsequently, primed for quantum com-
+puters while we await their general availability. In the meantime, there are several
+impediments to overcome before quantum computers can reliably simulate practical
+topics in classical physics. For example, quantum bits (qubits) are sensitive to noise
+within their environment. The ensuing errors can accumulate, leading to dubious
+results. Thus, development of error correction techniques for quantum computers
+is important. We estimate that typical simulations of plasma behavior will require
+quantum computers with thousands of qubits while maintaining coherence over time
+scales entailing a few thousand logical quantum operations. Beside overcoming the
+technology challenges, we still have to make advances in developing an interface for
+efficient interaction between the hardware and user-written software.
+In spite of the obstacles mentioned above, the underlying principles that gov-
+ern quantum computing provide a different perspective on developing algorithms for
+numerical computations of diverse phenomena in plasmas. While deferring a discus-
+sion on the basic requisites of a quantum computer to the next paragraph, we reflect
+on a particular topic of interest, namely, the propagation of electromagnetic waves
+in plasmas. The occurrence of waves is a manifestation of the collective particle, or
+fluid-like, behavior of a plasma. The waves are a consequence of instabilities excited
+by readily tappable sources of free energy inherent in a plasma. Remote observations,
+identifying different characteristics of the waves, provide useful information about
+the plasma itself, for example, electromagnetic emissions from the solar corona fur-
+nish details of the composition of coronal plasma. Furthermore, we can artificially
+generate electromagnetic waves by oscillating charges, and use them for a myriad
+of well-known applications, as in communication, medical imaging, remote sens-
+ing, and controlling the plasma environment inside a nuclear fusion reactor. The
+propagation of electromagnetic waves is described by Maxwell equations in which a
+plasma is characterized as a dielectric medium with its polarization density included
+in the electric displacement field. We will assume that the polarization density and,
+as a consequence, the electric displacement field is a linear function of the electric
+field amplitude. Physically, the linear relation, a core assumption of linear response
+theory, implies that the external electromagnetic field does not change the dielectric
+properties of a plasma. Linear response theory is widely used for analyzing the prop-
+agation, scattering, and damping of electromagnetic waves in a variety of laboratory
+and space plasmas. Consequently, Maxwell equations are linearly dependent on the
+electromagnetic fields and well suited for implementing in quantum computers.
+The operations of a quantum computer are based on the axioms of quantum
+physics. The prevailing theory of quantum mechanics is structured around linear
+operators acting on a state function whose time evolution is prescribed by the
+
+
+===== PAGE 10 =====
+
+0.1 Introduction
+3
+Schr¨odinger equation. Thus, for implementing in a quantum computer, the clas-
+sical Maxwell equations have to be converted to a form which is similar to the
+Schr¨odinger equation. The recasting has to preserve the physics, in particular, the
+conservation principles, of the original Maxwell equations. The tools of linear al-
+gebra provide the basic foundation for a systematic conversion of a classical system
+to a quantum-like structure. Following such a conversion, the reformulated Maxwell
+equations are amenable to quantum computing.
+This chapter is organized accordingly as follows: Section 0.2 covers topics in
+linear algebra which are necessary to repurpose a classical set of equations for
+implementation in a quantum computer. This section elucidates the symbiotic, and
+salient, relation between vector spaces and dual spaces that is essential in classical
+and quantum physics. Furthermore, the section includes a discussion on covariant
+and contravariant vectors, tensors as tensor product of vectors, the transformation
+between vectorsand covectors,and Hilbertvector spaces. InSection 0.3,we introduce
+Dirac’s notation and define operators in Hilbert space. The quantum postulates that
+govern quantum computers are enunciated in Section 0.4, which is followed by
+Section 0.5 on the basics of quantum computing. Section 0.6 details the covariant
+form of Maxwell equations and, in Section 0.7, their subsequent conversion to a
+unitary set of equations for electromagnetic wave propagation in vacuum. A quantum
+lattice algorithm for wave propagation in a dielectric medium is mapped out in
+Section 0.8. We conclude the chapter with some final thoughts in Section 0.9.
+A concise narrative on Euclidean, Cartesian, and non-Euclidean spaces is given
+in the Appendix, Section 0.10. There is substantial literature available on the topics
+we have covered in this chapter, and the Bibliography Section 0.11 contains selected
+references we have found useful in our studies.
+
+
+===== PAGE 11 =====
+
+4
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert
+Spaces
+L’alg`ebre est g´en´ereuse, elle donne
+souvent plus qu’on lui demande.
+Algebra is generous; she often gives
+more than is asked of her.
+Jean le Rond D’Alembert
+Quote from E. Kasner in
+Bull. Am. Math. Soc. 11, 283 (1905)
+This section is on some basic aspects of linear algebra which will be useful in
+formulating theoretical models and computational algorithms suitable for quantum
+computers.
+0.2.1 Fields
+In linear algebra, a field is the basic foundation on which we build vector spaces and
+tensor spaces – concepts which we will need later to formulate classical electromag-
+netism within the framework of a quantum description.
+A field, denoted by a triplet (F , +, ·), is a non-empty set F consisting of well-
+defined and distinct elements along with binary operations + (addition) and · (mul-
+tiplication),
++ : F × F →F
+(𝑎, 𝑏) ↦→𝑎+ 𝑏
+∀𝑎, 𝑏∈F
+(0.4)
+· : F × F →F
+(𝑎, 𝑏) ↦→𝑎· 𝑏
+∀𝑎, 𝑏∈F
+(0.5)
+The two operations have to satisfy certain axioms.3 For all 𝑎, 𝑏, 𝑐∈F , the axioms
+for + are,
+•
+𝑎+ 𝑏∈F
+(closure)
+•
+𝑎+ 𝑏= 𝑏+ 𝑎
+(commutative)
+•
+(𝑎+ 𝑏) + 𝑐= 𝑎+ (𝑏+ 𝑐)
+(associative)
+•
+∃an element
+
+0 ∈F
+ 𝑎+ 0 = 0 + 𝑎= 𝑎
+	
+(identity)
+•
+for any 𝑎∃
+
+𝑏
+ 𝑎+ 𝑏= 𝑏+ 𝑎= 0
+	
+(inverse)
+while the axioms for · are,
+•
+𝑎· 𝑏∈F
+(closure)
+3 The Cartesian product F × F is a set of all ordered pairs (𝑎, 𝑏) where 𝑎belongs to the first field
+and 𝑏to the second field.
+
+
+===== PAGE 12 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+5
+•
+𝑎· 𝑏= 𝑏· 𝑎
+(commutative)
+•
+(𝑎· 𝑏) · 𝑐= 𝑎· (𝑏· 𝑐)
+(associative)
+•
+∃an element
+
+1 ∈F \{0}
+ 𝑎· 1 = 1 · 𝑎= 𝑎
+	
+(identity)
+•
+for any 𝑎∈F \{0} ∃
+
+𝑏
+ 𝑎· 𝑏= 𝑏· 𝑎= 1
+	
+(inverse)
+Additionally, there are two distributive properties that combine + and ·,
+•
+𝑎· (𝑏+ 𝑐) = 𝑎· 𝑏+ 𝑎· 𝑐
+(left distributive)
+•
+(𝑎+ 𝑏) · 𝑐= 𝑎· 𝑐+ 𝑏· 𝑐
+(right distributive)
+In linear (abstract) algebra terminology, (F , +) and, (F \{0}, ·) are abelian groups,
+while (F , +, ·) is a commutative ring; (F \{0}) indicates the set F without the
+additive identity element.
+For a field F = R which is a set of real numbers, operations + and · represent
+the conventional addition and multiplication operations, respectively. The additive
+inverse is −𝑎for all 𝑎∈F , and the multiplicative inverse is 𝑎−1 for all 𝑎∈(F \{0}).
+For a field F = C which is a set of complex numbers, we write each element as
+an ordered pair,
+C =
+
+(𝑎, 𝑏)
+ 𝑎, 𝑏∈R
+	
+.
+(0.6)
+By an ordered pair we mean that (𝑎, 𝑏) ≠(𝑏, 𝑎) unless 𝑎= 𝑏. The two binary
+operations are,
++ : C × C →C
+=⇒
+ (𝑎, 𝑏) , (𝑐, 𝑑)
+↦→ (𝑎+ 𝑐) , (𝑏+ 𝑑),
+(0.7)
+· : C × C →C
+=⇒
+ (𝑎, 𝑏) , (𝑐, 𝑑)
+↦→ (𝑎𝑐−𝑏𝑑) , (𝑎𝑑+ 𝑏𝑐),
+(0.8)
+with 𝑐, 𝑑∈R.
+Henceforth, we will refer to elements in the field F as scalars. Furthermore,
+unless specified otherwise, F = R or F = C (R ⊂C).
+0.2.2 Linear Vector Spaces
+A vector space over a field F denoted by a triplet (V , +, ·), comprising of a non-
+empty set V with two binary operations, vector addition and scalar multiplication,
+is defined as,4,5
++ : V × V →V
+(u, v) ↦→u + v
+∀u, v ∈V
+(0.9)
+· : F × V →V
+(𝑎, u) ↦→𝑎· u
+∀𝑎∈F and ∀u ∈V
+(0.10)
+4 The Cartesian product V × V is a set of all ordered pairs of vectors (u, v) where u belongs to
+the first vector space and v to the second vector space.
+5 Even though we use the same symbols for binary operations for fields and vector spaces, their
+properties are different. However, the similarity in notation should not lead to any confusion.
+
+
+===== PAGE 13 =====
+
+6
+The binary operations have to satisfy the following axioms,
+•
+u + v = v + u ∈V
+(commutative)
+•
+u + (v + w) = (u + v) + w
+(associative)
+•
+∃a vector {0 ∈V | u + 0 = 0 + u = u}
+(null vector)
+•
+∃a vector {v ∈V | u + v = 0}
+(inverse)
+•
+𝑎· (𝑏· u) = 𝑎· 𝑏· (u)
+(scalar multiplication)
+•
+𝑎· (u + v) = 𝑎· u + 𝑎· v and (𝑎+ 𝑏) · u = 𝑎· u + 𝑏· u
+(distributive)
+•
+∃{1 ∈F | 1 · u = u}
+(multiplicative identity)
+While this is a purely abstract definition, it is easy to connect it to our conventional
+understanding of vectors in the Euclidean plane R2; that is, let V = R2. With respect
+to a prescribed origin and Cartesian coordinate system, we represent each vector by
+a 2 × 1 column vector,
+u =
+𝑢𝑥
+𝑢𝑦
+
+,
+v =
+𝑣𝑥
+𝑣𝑦
+
+,
+0 =
+0
+0
+
+,
+(0.11)
+where the upper (lower) entry is the 𝑥(𝑦) component of the vector. It is straightforward
+to realize the axioms stated above with 𝑎, 𝑏∈F = R. The scalar multiplication
+should not be confused with the vector dot product in conventional treatment of
+vectors.
+The importance of an abstract definition of a vector space is that we can work in
+any number of dimensions with any representation of the field F and of the vector
+space V , as long as the indicated axioms are satisfied.
+0.2.3 Finite Dimensional Vector Spaces
+In this subsection, we will assume that V is a non-empty vector space over a field
+F .
+0.2.3.1 Subspace
+If W is a subset of vectors taken from V , then W is also a vector space if and only
+if, for any u, v ∈W and 𝑎∈F ,
+•
+u + v ∈W
+•
+𝑎u ∈W .
+We refer to W as a subspace of V ; W ⊂V .
+
+
+===== PAGE 14 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+7
+0.2.3.2 Linear Independence
+Consider a subset of 𝑛∈N vectors from V ,
+S =
+n
+e1, e2, . . . , e𝑛
+ e𝑖∈V , 𝑖= 1, 2, . . . , 𝑛
+o
+.
+(0.12)
+The vectors in S are linearly independent if and only if the equation,
+𝑎1e1 + 𝑎2e2 + . . . · · · + 𝑎𝑛e𝑛= 0,
+{𝑎𝑖∈F | 𝑖= 1, 2, . . . , 𝑛} ,
+(0.13)
+has only the trivial solution 𝑎𝑖= 0, for all 𝑖= 1, 2, . . . , 𝑛. Otherwise, the vectors e𝑖
+are linearly dependent.
+0.2.3.3 Span, Coordinates, and Basis Set
+Let,
+B =
+n
+e1, e2, . . . . . . , e𝑛
+ e𝑖∈V , 𝑛∈N
+o
+,
+(0.14)
+be a set of ordered linearly independent vectors.6 We define the span of B to be a
+set of all linear combinations of {e1, e2, . . . , e𝑛},
+span (B) =
+n
+𝑥1e1 + 𝑥2e2 + · · · + 𝑥𝑛e𝑛
+ 𝑛∈N, 𝑥𝑖∈F , e𝑖∈V
+o
+.
+(0.15)
+While B is a subset of V , span(B) is a vector subspace; the conditions stated in
+Subsection 0.2.3.1 are certainly satisfied. In (0.15),
+𝑋=
+n
+𝑥1, 𝑥2, . . . . . . , 𝑥𝑛 𝑥𝑖∈F , 𝑖= 1, 2, . . . , 𝑛
+o
+,
+(0.16)
+is a set of coefficients referred to as coordinates. The superscripts are indices and not
+exponents.7 We refer to the set B as the basis set for the vector subspace span (B).
+The dimension of span (B) is defined to be 𝑛– the number of independent basis
+vectors that span the subspace. The abbreviated expression is dim (span (B)) = 𝑛.
+In the 𝑛-dimensional subspace, each element of the basis set is a 𝑛-tuple column
+vector,
+e𝑖=
+𝑒𝑖1 𝑒𝑖2 . . . 𝑒𝑖𝑛
+T ,
+(𝑒𝑖𝑗∈F for 𝑖, 𝑗= 1, 2, . . . 𝑛),
+(0.17)
+where the superscript T indicates the transpose of the row vector.
+If span (B) = V , that is, the span of B is the entire vector space V , then the
+elements of B are the basis vectors for the vector space V . The dimension of V is
+dim (V ) = 𝑛, and any vector u ∈V can be written uniquely as,
+6 We assume that B is a maximal linearly independent set – it is not a subset of any other linearly
+independent set.
+7 An explanation of this notation is given later in the section on contravariant and covariant vectors.
+
+
+===== PAGE 15 =====
+
+8
+u = 𝑢1e1 + 𝑢2e2 + . . . · · · + 𝑢𝑛e𝑛=
+𝑛
+∑︁
+𝑖=1
+𝑢𝑖e𝑖,
+(0.18)
+where 𝑢𝑖(𝑖= 1, 2, . . . , 𝑛) are the coordinates of u corresponding to the basis set B.
+Each vector in V has a unique set of coordinates with respect to the basis set B,
+and is an ordered set over a 𝑛-dimensional field F 𝑛= F × F · · · × F
+|             {z             }
+𝑛times
+. For a finite
+dimensional vector space there are an infinite number of basis sets; however, all of
+them have the same dimension as that of the vector space. Consequently, for a given
+physical situation, we can choose a basis set that is convenient for mathematical
+analysis.
+0.2.4 Linear Maps, Linear Operators, Linear Functionals, and Dual
+Spaces
+0.2.4.1 Linear maps and linear operators
+For two vector spaces V and W over the field F ,
+𝑓: V →W
+⇒
+v ↦→𝑓(v) ,
+v ∈V , 𝑓(v) ∈W ,
+(0.19)
+is a linear map or linear transformation if and only if,
+𝑓(u + v) = 𝑓(u) + 𝑓(v) ,
+and
+𝑓(𝑎v) = 𝑎𝑓(v) ,
+(0.20)
+for all u, v ∈V and 𝑎∈F . The set of all such linear maps is L (V , W ).
+The linear map 𝑓is injective or one-to-one if 𝑓(u) = 𝑓(v) implies u = v. The
+map is surjective or onto if for all w ∈W there exists v ∈V such that 𝑓(v) = w.
+The mapping is both injective and surjective, or bijective, if there exists a unique v
+such that 𝑓(v) = w for all w ∈W .
+A linear transformation,
+𝑓: V →V ⇒v ↦→𝑓(v) ,
+v, 𝑓(v) ∈V ,
+(0.21)
+is called a linear operator, or an endomorphism on V . If in the basis set (0.14),
+v = 𝑣1e1 + 𝑣2e2 + · · · + 𝑣𝑛e𝑛, where 𝑣1, 𝑣2, . . . , 𝑣𝑛∈F , then,
+𝑓(v) = 𝑓
+ 𝑛
+∑︁
+𝑖=1
+𝑣𝑖e𝑖
+!
+=
+𝑛
+∑︁
+𝑖=1
+𝑣𝑖𝑓(e𝑖) =
+𝑛
+∑︁
+𝑖=1
+𝑣𝑖𝑓𝑖.
+(0.22)
+Here we have used the linearity of the operator 𝑓and made the substittuion 𝑓𝑖=
+𝑓(e𝑖). Since 𝑓𝑖∈V , it can also be expanded in terms of the basis set (0.14),
+𝑓𝑖= 𝑓1
+𝑖e1 + · · · + 𝑓𝑛
+𝑖e𝑛where 𝑓𝑗
+𝑖∈F for 𝑗= 1, . . . , 𝑛. Subsequently,
+
+
+===== PAGE 16 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+9
+𝑓(v) =
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑣𝑖𝑓𝑗
+𝑖e 𝑗,
+(0.23)
+is an expansion of the action of a linear operator on a vector in the prescribed basis
+set.
+0.2.4.2 Linear Functional
+A mapping,
+𝑓: V →F
+=⇒
+u ↦→𝑓(u),
+𝑓(u) ∈F ∀u ∈V ,
+(0.24)
+is a linear functional on V over F if and only if,
+𝑓(𝑎u + 𝑏v) = 𝑎𝑓(u) + 𝑏𝑓(v),
+∀u, v ∈V , 𝑎, 𝑏∈F .
+(0.25)
+0.2.4.3 Dual Space
+Let V ∗be the set of all linear functionals from vector space V to F . If, for all
+𝔣, 𝔤∈V ∗, u ∈V , and 𝑎∈F , we satisfy,
+(𝔣+ 𝔤) (u) = 𝔣(u) + 𝔤(u) ,
+and (𝑎𝔣) (u) = 𝑎(𝔣(u)) ,
+(0.26)
+then V ∗is a vector space – it is the dual space of V . For the basis set B in (0.14),
+consider a set of linear functionals,
+B∗=
+n
+f1, f2, . . . , f𝑛 f𝑖∈V ∗for 𝑖= 1, 2, . . . , 𝑛
+o
+,
+(0.27)
+where f𝑖has the following functional property,
+f𝑖 e𝑗
+ = 𝛿𝑖
+𝑗=
+(
+0,
+if 𝑖≠𝑗
+1,
+if 𝑖= 𝑗,
+∀𝑖, 𝑗= 1, 2, . . . , 𝑛
+(0.28)
+with e 𝑗∈B, and 𝛿𝑖
+𝑗being the Kronecker delta. Subsequently, it is straightforward
+to prove that B∗is a basis set for V ∗– its elements are linearly independent and it
+spans V ∗. B∗is the dual basis for V with dim(V ∗) = dim(V ). The elements in V ∗
+are named covectors. Applying f𝑖to (0.18), we obtain,
+f𝑖(u) = f𝑖©­
+«
+𝑛
+∑︁
+𝑗=1
+𝑢𝑗e𝑗ª®
+¬
+=
+𝑛
+∑︁
+𝑗=1
+𝑢𝑗f𝑖 e 𝑗
+ =
+𝑛
+∑︁
+𝑗=1
+𝑢𝑗𝛿𝑖
+𝑗= 𝑢𝑖.
+(0.29)
+Thus, the functional f𝑖maps u into its 𝑖-th coordinate. Consequently,
+
+
+===== PAGE 17 =====
+
+10
+u =
+𝑛
+∑︁
+𝑖=1
+f𝑖(u) e𝑖,
+(0.30)
+and, any linear functional 𝔤∈V ∗can be expressed in terms of the dual basis,
+𝔤=
+𝑛
+∑︁
+𝑖=1
+𝔤(e𝑖) f𝑖.
+(0.31)
+The equality in (0.31) can be proven by applying 𝔤, on the left hand side, to any basis
+vector e𝑖. Alternatively, we can directly expand 𝔤in the dual basis,
+𝔤=
+𝑛
+∑︁
+𝑖=1
+𝜉𝑖f𝑖,
+{𝜉1, 𝜉2, . . . , 𝜉𝑛} ∈F ,
+(0.32)
+and, upon applying this expression to (0.18), obtain,
+𝔤(u) =
+𝑛
+∑︁
+𝑖=1
+𝜉𝑖𝑢𝑖.
+(0.33)
+This form is akin to the dot product of two vectors 𝔤and u.
+0.2.4.4 Contravariant and Covariant Vectors
+In the vector space V with dim (𝑉) = 𝑛, consider two different sets of basis vectors,
+B = {e1, e2, . . . , e𝑛} ,
+e
+B = {˜e1, ˜e2, . . . , ˜e𝑛} .
+(0.34)
+We can express each element in e
+B as a linear sum of the basis vectors in B,
+˜e𝑖=
+𝑛
+∑︁
+𝑗=1
+𝑎𝑗
+𝑖e𝑗,
+𝑎𝑗
+𝑖∈F ,
+𝑖, 𝑗= 1, 2, . . . , 𝑛.
+(0.35)
+This equation can be written in a compact form,
+e
+E = A E,
+(0.36)
+where
+e
+E =
+
+˜e1
+˜e2
+...
+˜e𝑛
+
+,
+E =
+
+e1
+e2
+...
+e𝑛
+
+,
+A =
+
+𝑎1
+1 𝑎2
+1 . . . 𝑎𝑛
+1
+𝑎1
+2 𝑎2
+2 . . . 𝑎𝑛
+2
+...
+...
+...
+...
+𝑎1
+𝑛𝑎2
+𝑛. . . 𝑎𝑛
+𝑛
+
+.
+(0.37)
+
+
+===== PAGE 18 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+11
+Let B∗and e
+B∗be two different sets of functional basis vectors belonging to the dual
+vector space V ∗,
+B∗=
+
+f1, f2, . . . , f𝑛	
+,
+e
+B∗=
+˜f1, ˜f2, . . . , ˜f𝑛	
+,
+(0.38)
+where, following (0.28),
+f𝑖 e𝑗
+ = 𝛿𝑖
+𝑗,
+˜f𝑖 ˜e𝑗
+ = 𝛿𝑖
+𝑗.
+(0.39)
+The two dual functional basis sets are related,
+˜f𝑖=
+𝑛
+∑︁
+𝑗=1
+𝑏𝑖
+𝑗f 𝑗,
+𝑏𝑖
+𝑗∈F ,
+𝑖, 𝑗= 1, 2, . . . , 𝑛,
+(0.40)
+which takes on the compact form,
+e
+F = B F ,
+(0.41)
+where,
+e
+F =
+
+˜f1
+˜f2
+...
+˜f𝑛
+
+,
+F =
+
+f1
+f2
+...
+f𝑛
+
+,
+B =
+
+𝑏1
+1 𝑏1
+2 . . . 𝑏1
+𝑛
+𝑏2
+1 𝑏2
+2 . . . 𝑏2
+𝑛
+...
+...
+...
+...
+𝑏𝑛
+1 𝑏𝑛
+2 . . . 𝑏𝑛
+𝑛
+
+.
+(0.42)
+From (0.35) and (0.40),
+˜f𝑖(˜e𝑘) =
+𝑛
+∑︁
+𝑗=1
+𝑏𝑖
+𝑗f 𝑗(˜e𝑘) =
+𝑛
+∑︁
+𝑗=1
+𝑏𝑖
+𝑗f 𝑗
+ 𝑛
+∑︁
+𝑙=1
+𝑎𝑙
+𝑘e𝑙
+!
+=
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑙=1
+𝑏𝑖
+𝑗𝑎𝑙
+𝑘f 𝑗(e𝑙)
+=
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑙=1
+𝑏𝑖
+𝑗𝑎𝑙
+𝑘𝛿𝑗
+𝑙=
+𝑛
+∑︁
+𝑙=1
+𝑏𝑖
+𝑙𝑎𝑙
+𝑘.
+(0.43)
+Combining (0.43) with (0.39), and using (0.37) and (0.42), we find,
+A BT = I𝑛
+⇒
+BT = A−1,
+(0.44)
+where I𝑛is a 𝑛× 𝑛identity matrix. This relationship between A and B is important
+in understanding the difference between covariant and contravariant vectors.
+An element 𝔤∈V ∗has the following representation in the two sets of basis
+vectors B∗and e
+B∗in the dual space,
+
+
+===== PAGE 19 =====
+
+12
+𝔤=
+
+f1 f2 . . . f𝑛
+
+𝑔1
+𝑔2
+...
+𝑔𝑛
+
+,
+𝔤=
+˜f1 ˜f2 . . . ˜f𝑛
+
+˜𝑔1
+˜𝑔2
+...
+˜𝑔𝑛
+
+,
+(0.45)
+where 𝑔𝑖∈F and ˜𝑔𝑖∈F (𝑖= 1, 2, . . . , 𝑛) are the appropriate coordinates of 𝔤in
+the corresponding basis sets. Substituting (0.42) into the first expression in (0.45),
+and using (0.44),
+𝔤=
+˜f1 ˜f2 . . . ˜f𝑛 
+BT−1
+
+˜𝑔1
+˜𝑔2
+...
+˜𝑔𝑛
+
+=
+˜f1 ˜f2 . . . ˜f𝑛
+A
+
+𝑔1
+𝑔2
+...
+𝑔𝑛
+
+.
+(0.46)
+Comparing with the second equation in (0.45), we note that the coordinates transform
+in the same way as the basis vectors in (0.36),
+
+˜𝑔1
+˜𝑔2
+...
+˜𝑔𝑛
+
+= A
+
+𝑔1
+𝑔2
+...
+𝑔𝑛
+
+.
+(0.47)
+Consequently, vectors in the dual space V ∗are referred to as covariant vectors –
+their coordinates transform in the same way as the basis vectors in V .
+For u ∈V having the following form in the two basis sets B and e
+B,
+u = 𝑢1e1 + 𝑢2e2 + · · · + 𝑢𝑛e𝑛,
+u = ˜𝑢1˜e1 + ˜𝑢2˜e2 + · · · + ˜𝑢𝑛˜e𝑛,
+(0.48)
+we can similarly show that,
+
+˜𝑢1
+˜𝑢2
+...
+˜𝑢𝑛
+
+=
+
+A−1T
+
+𝑢1
+𝑢2
+...
+𝑢𝑛
+
+.
+(0.49)
+The coordinates in V transform according to the reciprocal basis – inverse of the
+way in which the basis vectors in V transform. Thus, vectors in V are contravariant.
+For a covariant vector we will use subscripts for the coordinates while using
+superscripts for the coordinate of a contravariant vector. The covariant vectors are
+linear mappings on the space of contravariant vectors.
+
+
+===== PAGE 20 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+13
+0.2.5 Direct Sum, Bilinear Maps, Tensor Product
+0.2.5.1 Direct Sum
+A vector space V is a direct sum of its subspaces U and W , V = U ⊕W , if
+U ∩V = {0} and for all v ∈V there is a unique u ∈U and w ∈W such that
+v = u + w; V , U, and W , are vector spaces over the same field F . If dim(U) = 𝑚
+with basis set {e1, e2, . . . , e𝑚} and dim(W ) = 𝑛with basis set {˜e1, ˜e2, . . . , ˜e𝑛},
+then the combined basis set of 𝑚+ 𝑛elements {e1, e2, . . . , e𝑚, ˜e1, ˜e2, . . . , ˜e𝑛} spans
+V = U ⊕W . If,
+u =
+
+𝑎1 𝑎2 . . . 𝑎𝑚
+
+e1
+e2
+...
+e𝑚
+
+,
+w =
+
+𝑏1 𝑏2 . . . 𝑏𝑛
+
+˜e1
+˜e2
+...
+˜e𝑛
+
+,
+(0.50)
+where the coordinates
+
+𝑎𝑖, 𝑏𝑗∈F | 𝑖= 1, 2, . . . , 𝑚, 𝑗= 1, 2, . . . , 𝑛
+	
+, then,
+v = u ⊕w =
+
+𝑎1 𝑎2 . . . 𝑎𝑚𝑏1 𝑏2 . . . 𝑏𝑛
+
+e1
+e2
+...
+e𝑚
+˜e1
+˜e2
+...
+˜e𝑛
+
+.
+(0.51)
+0.2.5.2 Bilinear Maps and Bilinear Functionals
+For three vector spaces V , W , and U over F , consider the function,
+𝜙: V × W →U
+(0.52)
+(v, w) ↦→𝜙(v, w) ,
+(0.53)
+where (v, w) is an ordered pair,
+V × W =
+
+(v, w) | v ∈V , w ∈W
+	
+.
+(0.54)
+The function 𝜙is a bilinear map or bilinear transformation if and only if,
+(i) for all ˜v ∈V :
+w ↦→𝜙(˜v, w) is a linear map, and,
+(ii) for all ˜w ∈W :
+v ↦→𝜙(v, ˜w) is a linear map.
+
+
+===== PAGE 21 =====
+
+14
+Namely, a bilinear map is a function that is a linear map in each of its two arguments.
+It is important to note that the bilinear map acts on a Cartesian product of two vector
+spaces. There is no algebraic structure associated with a bilinear map. The Cartesian
+product of two vector spaces with an algebraic structure follows the rules in Section
+0.2.4.1
+In a manner similar to linear functionals, we define a bilinear functional,
+𝑓𝐵: V × W →F ⇒(v, w) ↦→𝑓𝐵(v, w) ,
+v ∈V , w ∈W ,
+(0.55)
+having the following properties,
+•
+𝑓𝐵(v + u, w) = 𝑓𝐵(v, w) + 𝑓𝐵(u, w), ∀u ∈V
+•
+𝑓𝐵(v, w + u) = 𝑓𝐵(v, w) + 𝑓𝐵(v, u), ∀u ∈W
+•
+𝑓𝐵(𝑎v, w) = 𝑎∗𝑓𝐵(v, w) and 𝑓𝐵(v, 𝑏w) = 𝑏𝑓𝐵(v, w), ∀𝑎, 𝑏∈F , where 𝑎∗is
+the complex conjugate of 𝑎.
+If V ∗and W ∗are the dual spaces corresponding to V and W , respectively, the
+bilinear functional on V ∗× W ∗is,
+V ∗× W ∗→F
+=⇒
+(𝔣, 𝔤) ↦→𝔣(v) 𝔤(w) ,
+(0.56)
+where 𝔣∈V ∗, 𝔤∈W ∗, v ∈V , and w ∈W . We denote the vector space of all
+bilinear functionals on V × W as ℬ(V , W , F ); that is, the bilinear functional on
+V × W is an element in ℬ(V , W , F ).
+0.2.5.3 Tensor Product
+Consider an algebraic structure V ⊗W that connects two vector spaces, V and W
+over F , through a binary operation ⊗with the following properties,
+(i) v ⊗(w1 + w2) = v ⊗w1 + v ⊗w2
+(ii) (v1 + v2) ⊗w = v1 ⊗w + v2 ⊗w
+(iii) 𝑎(v ⊗w) = (𝑎v) ⊗w = v ⊗(𝑎w),
+for all v, v1, v2 ∈V , w, w1, w2 ∈W , and 𝑎∈F . It follows that V ⊗W is a vector
+space, referred to as a tensor product of two vector spaces.
+It is particularly useful to assign the tensor product V ⊗W as an element in the
+vector space of bilinear functionals ℬ(V , W , F ) on V × W . Consequently, for
+every v ∈V and w ∈W , the tensor product v ⊗w ∈V ⊗W is such that,
+v ⊗w : V ∗× W ∗→F
+=⇒
+(𝔣, 𝔤) ↦→𝔣(v) 𝔤(w) ,
+(0.57)
+for all 𝔣∈V ∗and 𝔤∈W ∗. That this form is similar to (0.56) is not a coincidence;
+as we will later show, maps of the Cartesian product are related to the maps of the
+tensor product.
+For the vector spaces V and W leading to (0.50), the tensor product can be
+written in a compact form,
+
+
+===== PAGE 22 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+15
+v ⊗w =
+𝑚
+∑︁
+𝑖=1
+𝑛
+∑︁
+𝑗=1
+𝑎𝑖𝑏𝑗 e𝑖⊗˜e𝑗
+ .
+(0.58)
+The set
+
+e𝑖⊗˜e𝑗| 𝑖= 1, . . . , 𝑚; 𝑗= 1, . . . , 𝑛
+	
+is the basis set of, and spans, the
+vector space V ⊗W ; dim (V ⊗W ) = dim (V ) dim (W ). The association of this
+product with a tensor is due to the elements in the basis set having two indices.
+Any element u in the vector space V ⊗W will have a unique representation,
+u =
+𝑚
+∑︁
+𝑖=1
+𝑛
+∑︁
+𝑗=1
+𝑐𝑖𝑗 e𝑖⊗˜e𝑗
+ ,
+(0.59)
+where the coordinates 𝑐𝑖𝑗∈F . In general, 𝑐𝑖𝑗will not split into the product 𝑎𝑖𝑏𝑗
+in (0.58). Consequently, the tensor product is not surjective (onto). The following
+simple example illustrates this point.
+If dim(V ) = dim(W ) = 2, (0.58) has the general form,
+v ⊗w = 𝑎1𝑏1 (e1 ⊗˜e1) + 𝑎1𝑏2 (e1 ⊗˜e2) + 𝑎2𝑏1 (e2 ⊗˜e1) + 𝑎2𝑏2 (e2 ⊗˜e2) , (0.60)
+while (0.59) becomes,
+u = 𝑐11 (e1 ⊗˜e1) + 𝑐12 (e1 ⊗˜e2) + 𝑐21 (e2 ⊗˜e1) + 𝑐22 (e2 ⊗˜e2) .
+(0.61)
+Since the elements in the basis set are linearly independent, equating (0.60) and
+(0.61) leads to four equations for the coordinates,
+𝑐11 = 𝑎1𝑏1,
+𝑐12 = 𝑎1𝑏2,
+𝑐21 = 𝑎2𝑏1,
+𝑐22 = 𝑎2𝑏2.
+(0.62)
+Let us consider an element u with 𝑐11 = 0 and 𝑐12, 𝑐21, 𝑐22 ≠0. We cannot express
+u as a tensor product v ⊗w since 𝑐11 = 𝑎1𝑏1 = 0 implies either 𝑎1 = 0 or 𝑏1 = 0. If
+𝑎1 = 0, the element e1 ⊗˜e2 in (0.60) does not exist. If 𝑏1 = 0, the element e2 ⊗˜e1 is
+not present. Hence, the chosen u cannot be represented by any tensor product v ⊗w.
+Basis for the Tensor Product of Two Vector Spaces
+For the two vector spaces V and W with dim (V ) = 𝑛and dim (W ) = 𝑚, assume
+their basis sets are {e𝑣𝑖| 𝑖= 1, 2, . . . , 𝑛} and {e𝑤𝑖| 𝑖= 1, 2, . . . , 𝑚}, respectively. Let
+
+f𝑖
+𝑣
+𝑖= 1, 2, . . . , 𝑛
+	
+and
+
+f𝑖
+𝑤| 𝑖= 1, 2, . . . , 𝑚
+	
+be the basis sets of the dual vector
+spaces V ∗and W ∗, respectively. If (𝔣𝑣, 𝔣𝑤) ∈V ∗× W ∗and T ∈V ⊗W , then,
+T (𝔣𝑣, 𝔣𝑤) = T ©­
+«
+𝑛
+∑︁
+𝑖=1
+𝛼𝑣𝑖f𝑖
+𝑣,
+𝑚
+∑︁
+𝑗=1
+𝛼𝑤𝑗f 𝑗
+𝑤ª®
+¬
+=
+𝑛
+∑︁
+𝑖=1
+𝑚
+∑︁
+𝑗=1
+𝛼𝑣𝑖𝛼𝑤𝑗T
+
+f𝑖
+𝑣, f 𝑗
+𝑤
+
+,
+(0.63)
+where 𝛼𝑣𝑖and 𝛼𝑤𝑗are the respective coordinates, and we have made use of the
+bilinearity of T.
+
+
+===== PAGE 23 =====
+
+16
+Defining 𝑇𝑖𝑗= T
+
+f𝑖
+𝑣, f 𝑗
+𝑤
+
+, we find that,
+𝑛
+∑︁
+𝑖=1
+𝑚
+∑︁
+𝑗=1
+𝑇𝑖𝑗e𝑣𝑖⊗e𝑤𝑗
+
+f𝑘
+𝑣, f𝑙
+𝑤
+
+=
+𝑛
+∑︁
+𝑖=1
+𝑚
+∑︁
+𝑗=1
+𝑇𝑖𝑗f𝑘
+𝑣(e𝑣𝑖) f𝑙
+𝑤
+ e𝑤𝑗
+ =
+𝑛
+∑︁
+𝑖=1
+𝑚
+∑︁
+𝑗=1
+𝑇𝑖𝑗𝛿𝑘
+𝑖𝛿𝑙
+𝑗= 𝑇𝑘𝑙.
+(0.64)
+The first equality follows from (0.57), while the second equality is a property of dual
+spaces. Replacing 𝑇𝑖𝑗on the right hand side of (0.63) by the expression on the left
+hand side of (0.64), and realizing that the resulting equation is valid for any 𝔣𝑣and
+𝔣𝑤, we obtain,
+T =
+𝑛
+∑︁
+𝑖=1
+𝑚
+∑︁
+𝑗=1
+𝑇𝑖𝑗e𝑣𝑖⊗e𝑤𝑗.
+(0.65)
+Thus,
+
+e𝑣𝑖⊗e𝑤𝑗| 𝑖= 1, . . . 𝑛, 𝑗= 1, . . . 𝑚
+	
+forms the basis set of dimension 𝑛𝑚for
+the vector space V ⊗W .
+The Universal Property
+The map defined by,
+𝜙⊗: V × W →V ⊗W
+(0.66)
+(v, w) ↦→v ⊗w,
+(0.67)
+is a bilinear map taking into account properties of the tensor product ⊗. It turns out
+that, given the map 𝜙in (0.52), there exists a unique linear map,
+𝑓⊗: V ⊗W →U,
+(0.68)
+such that 𝜙= 𝑓⊗◦𝜙⊗.8 This connects the mapping of the Cartesian product (0.52)
+to the tensor product (0.66), and is referred to as the universal property of tensor
+products.
+We can reformulate the universal property to convert a bilinear map to a linear
+map. For the bilinear map 𝜙, (0.52), there exists a unique linear map 𝑓⊗, (0.68), such
+that,
+𝑓⊗(v ⊗w) = 𝜙(v, w) ,
+(0.69)
+for all v ∈V and w ∈W . Conversely, for the linear map 𝑓⊗, (0.68), there exists a
+unique bilinear map 𝜙, (0.52), such that,
+𝜙(v, w) = 𝑓⊗(v ⊗w) ,
+(0.70)
+for all v ∈V and w ∈W .
+8 ◦indicates function composition of maps.
+
+
+===== PAGE 24 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+17
+0.2.6 Multilinear Maps and Tensors
+The description of bilinear maps and functionals can be generalized to multilinear
+maps and functionals. For vector spaces W , {V1, V2, . . . , V𝑟},9 𝑟∈N, over the field
+F , the function,
+𝜙𝑀: V1 × V2 × · · · × V𝑟→W
+(0.71)
+(v1, v2, . . . , v𝑟) ↦→𝜙𝑀(v1, v2, . . . , v𝑟) ,
+(0.72)
+is a multilinear map if it is linear in each one of its variables while keeping the other
+variables unchanged; that is,
+𝜙𝑀(v1, v2, . . . , v𝑖−1, 𝑎v𝑖+ 𝑏u𝑖, v𝑖+1, . . . , v𝑟) =
+𝑎𝜙𝑀(v1, v2, . . . , v𝑖−1, v𝑖, v𝑖+1, . . . , v𝑟) +
+𝑏𝜙𝑀(v1, v2, . . . , v𝑖−1, u𝑖, v𝑖+1, . . . , v𝑟) ,
+(0.73)
+where u𝑖∈V𝑖, 𝑖∈N, 1 ≤𝑖≤𝑚, and 𝑎, 𝑏∈F .
+Analogously, we can define a multilinear functional or multilinear form,
+𝑓𝑀: V1 × V2 × · · · × V𝑟→F
+(0.74)
+(v1, v2, . . . , v𝑟) ↦→𝑓𝑀(v1, v2, . . . , v𝑟) .
+(0.75)
+We will usually be operating within a single vector space V and its dual space
+V ∗. Then,
+T : V × V × · · · × V
+|                 {z                 }
+r times
+× V ∗× V ∗× · · · × V ∗
+|                     {z                     }
+s times
+→F
+(0.76)
+is a tensor of order (𝑟, 𝑠) on V ; 𝑟, 𝑠∈N. The set of all tensors T is denoted by
+T 𝑟
+𝑠(V ). The rank of the tensor is 𝑟+ 𝑠, and is independent of the dimension of the
+underlying vector space V .
+A few remarks about tensors for some special cases,
+(1) 𝑟= 0, 𝑠= 0: by convention, 𝑇: F →F , which implies that a tensor of rank 0,
+T 0
+0 , is a scalar – a set of all elements ∈F .
+(2) 𝑟= 1, 𝑠= 0: from (0.24), the map T : V →F defines a linear functional on V
+– the dual space. Thus, T 1(V ) = V ∗is a covector – a covariant vector.
+(3) 𝑟= 0, 𝑠= 1: the map T : V ∗→F defines a linear functional on V ∗, denoted
+by V ∗∗.10 Thus, T1(V ) = V ∗∗ V is a vector – a contravariant vector.11
+From the above remarks, it follows that 𝑟is referred to as the covariant index and 𝑠
+as the contravariant index. For 𝑟= 0, the contravariant tensor is written as T𝑠(V ),
+9 The subscripts indicate different vector spaces.
+10 The dual of a vector space is a vector space in its own right. Consequently, it is reasonable to
+consider the dual of a dual space.
+11 A finite dimensional vector space V is isomorphic to its double dual vector space V ∗∗.
+
+
+===== PAGE 25 =====
+
+18
+while for 𝑠= 0, the covariant tensor is T 𝑟(V ). For 𝑟, 𝑠≠0, T 𝑟
+𝑠(V ) is referred to
+as a mixed tensor.
+Basis Set for a Tensor
+The discussion in Section 0.2.5.3 can be readily extended to multilinear maps. Since
+the tensor product is an element in the vector space of multilinear functionals on the
+dual vector space of the Cartesian product, (0.76) can be written as a tensor product,
+T : V ∗⊗V ∗⊗· · · ⊗V ∗
+|                     {z                     }
+r times
+⊗V ⊗V ⊗· · · ⊗V
+|                 {z                 }
+s times
+→F .
+(0.77)
+Following steps analogous to those in the latter part of Section 0.2.5.3, any tensor
+T ∈T 𝑟
+𝑠can be written as,
+T =
+𝑛
+∑︁
+𝑖1=1
+· · ·
+𝑛
+∑︁
+𝑖𝑟=1
+𝑛
+∑︁
+𝑗1=1
+· · ·
+𝑛
+∑︁
+𝑗𝑠=1
+𝑇𝑗1... 𝑗𝑠
+𝑖1...𝑖𝑟f𝑖1 ⊗· · · ⊗f𝑖𝑟⊗e 𝑗1 ⊗· · · ⊗e 𝑗𝑠,
+(0.78)
+where,
+
+f𝑖1 ⊗· · · ⊗f𝑖𝑟⊗e 𝑗1 ⊗· · · ⊗e𝑗𝑠| 𝑖1, . . . 𝑖𝑟, 𝑗1 . . . 𝑗𝑠= 1, . . . , 𝑛
+	
+,
+(0.79)
+is a basis set of dimension 𝑛𝑟+𝑠, with dim (V ) = 𝑛. The identification of each
+element in the basis set with the corresponding V ∗and V in (0.77) is quite clear.
+Note that,
+T  e𝑖1, . . . , e𝑖𝑟, f 𝑗1, . . . , f 𝑗𝑠 = 𝑇𝑗1... 𝑗𝑠
+𝑖1...𝑖𝑟.
+(0.80)
+At this stage, the analogy between covariant/contravariant vectors and tensors be-
+comes apparent. For a covariant vector the corresponding coordinates were repre-
+sented by subscripts. In (0.78), for 𝑠= 0, the “coordinates” 𝑇𝑖1...𝑖𝑟are represented
+by subscripts and the associated tensor T 𝑟is covariant. For contravariant vectors
+and tensors the coordinates are represented by superscripts, and T𝑠is a contravariant
+tensor.
+Rank 2 Mixed Tensor as an Operator
+Consider a tensor T ∈T 1
+1 (V ) with T : V ∗⊗V →F . Then (𝔣, v) ∈V ∗⊗V .
+Following the discussion in Section 0.2.5.3, given that,
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑇𝑗
+𝑖f𝑖⊗e 𝑗∈V ∗⊗V ,
+(0.81)
+we define a linear operator 𝑇by,
+
+
+===== PAGE 26 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+19
+𝑇(v) =
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑇𝑗
+𝑖f𝑖(v) e𝑗=
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑇𝑗
+𝑖𝑣𝑖e𝑗,
+(0.82)
+where v = 𝑣1e1 + · · · + 𝑣𝑛e𝑛∈V . This form of 𝑇is exactly the same as that of the
+linear operator (0.23) in Section 0.2.4.1.
+0.2.6.1 Metric Tensor: Transforming Between Vectors and Covectors
+In physics, at times it is convenient to “transform” tensors in a way that one or more
+of the indices are either raised or lowered, for example, replacing 𝑇𝑖𝑗by ¯𝑇𝑖
+𝑗. From
+(0.76), (0.77), (0.78), and (0.80), it is evident that lowering or raising a tensor index
+requires replacing of a vector space by its dual vector space or vice-versa.
+Consider a bilinear functional g : V × V →F ; that is, g is an element in
+the bilinear dual space. Note that g is also a rank 2 covariant tensor g ∈T 2 (V );
+g : V ∗⊗V ∗→F . Following the notation in Section 0.2.6,
+g =
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑔𝑖𝑗f𝑖⊗f 𝑗,
+(0.83)
+where 𝑔𝑖𝑗= g  e𝑖, e𝑗
+. Since, g is a bilinear map from identical vector spaces to F ,
+g is a symmetric bilinear form and 𝑔𝑖𝑗= 𝑔𝑗𝑖.
+For any v ∈V ,
+g (v) =
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑔𝑖𝑗f𝑖⊗f 𝑗
+ 𝑛
+∑︁
+𝑘=1
+𝑣𝑘e𝑘
+!
+|       {z       }
+= v
+=
+𝑛
+∑︁
+𝑖, 𝑗,𝑘=1
+𝑔𝑖𝑗𝑣𝑘f𝑖𝛿𝑗
+𝑘
+=
+𝑛
+∑︁
+𝑖=1
+©­
+«
+𝑛
+∑︁
+𝑗=1
+𝑔𝑖𝑗𝑣𝑗ª®
+¬
+|       {z       }
+define as 𝑣′
+𝑖
+f𝑖=
+𝑛
+∑︁
+𝑖=1
+𝑣′
+𝑖f𝑖
+|  {z  }
+define as v′
+∈V ∗
+(0.84)
+The tensor g is referred to as the metric tensor and its action transforms a vector into
+a covector in the dual space. By operating on a tensor (0.77) with g, we convert one
+V to V ∗, and the set of all tensors changes from T 𝑟
+𝑠to T 𝑟+1
+𝑠−1 . Then the right hand
+side of (0.78) becomes,
+𝑛
+∑︁
+𝑖1=1
+· · ·
+𝑛
+∑︁
+𝑖𝑟+1=1
+𝑛
+∑︁
+𝑗1=1
+· · ·
+𝑛
+∑︁
+𝑗𝑠−1=1
+𝑇𝑗1... 𝑗𝑠−1
+𝑖1...𝑖𝑟+1 f𝑖1 ⊗· · · ⊗f𝑖𝑟+1 ⊗e 𝑗1 ⊗· · · ⊗e𝑗𝑠−1.
+(0.85)
+We notice that one of the indices of 𝑇in (0.85) has been lowered. Each application
+of 𝑔transforms a vector space to its dual space thereby lowering another index.
+Similarly, we can show that a metric tensor ¯g : V ⊗V →F ,
+
+
+===== PAGE 27 =====
+
+20
+¯g =
+𝑛
+∑︁
+𝑖, 𝑗=1
+¯𝑔𝑖𝑗e𝑖⊗e 𝑗,
+(0.86)
+transforms a covector to its vector, thereby, raising the index of a tensor. Here
+¯𝑔𝑖𝑗= ¯𝑔 f𝑖, f 𝑗. For w′ ∈V ∗,
+¯g (w′) =
+𝑛
+∑︁
+𝑖, 𝑗=1
+¯𝑔𝑖𝑗e𝑖⊗e𝑗
+ 𝑛
+∑︁
+𝑘=1
+𝑤′
+𝑘f𝑘
+!
+|       {z       }
+= w′
+=
+𝑛
+∑︁
+𝑖=1
+©­
+«
+𝑛
+∑︁
+𝑗=1
+¯𝑔𝑖𝑗𝑤′
+𝑗
+ª®
+¬
+|        {z        }
+define as 𝑤𝑖
+e𝑖=
+𝑛
+∑︁
+𝑖=1
+𝑤𝑖e𝑖
+|   {z   }
+define as w
+∈V . (0.87)
+The consistency condition ¯g (g (v)) = v implies that ¯g−1 = g. For the inverse to exist,
+it requires that the map g : V × V →F be non-degenerate; that is, for v, w ∈V ,
+𝑔(v, w) = 0 for all v implies w = 0.
+The rank 2 tensor g is covariant with its elements represented by g𝑖𝑗, while ¯g
+is a contravariant tensor with elements given by ¯g𝑖𝑗. Note that both tensors are
+symmetric. Furthermore, since ¯g−1 = g,
+𝑛
+∑︁
+𝑗=1
+g𝑖𝑗¯g 𝑗𝑘= 𝛿𝑘
+𝑖.
+(0.88)
+0.2.7 Transforming Between Bases of Vector Spaces: Tensors and Matrix
+Representations
+In classical electromagnetism and in plasma physics, we usually encounter tensors as
+matrices – for example, the Maxwell stress tensor for electromagnetic waves or the
+linear permittivity tensor for a magnetized plasma. However, tensors are more diverse
+and play an important role in physics. While we are free to choose the basis of a vector
+space that is convenient for a given situation, the laws of physics are independent
+of the basis functions. Furthermore, tensors are independent of reference frames. In
+transforming classical Maxwell equations to a form suitable for quantum computers,
+we need to make sure that the underlying physics, such as that associated with
+conservation laws, is preserved. Tensor algebra provides a convenient conduit for a
+wide range of vector space transformations while preserving the underlying physics.
+A tensor space is a generalization of a vector space with additional transformation
+properties. As we have shown, the roots of tensors are in multilinear algebra – linear
+algebra with multiple vector spaces or multiple replicates of the same vector space
+operating in unison.
+For a vector space V with dim(V ) = 𝑛, let {e1, e2, . . . , e𝑛} and {˜e1, ˜e2, . . . , ˜e𝑛}
+be two different sets of basis functions. In each set, a vector v ∈V takes on the form,
+
+
+===== PAGE 28 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+21
+v =
+𝑛Í
+𝑖=1
+𝑣𝑖e𝑖=
+
+𝑣1 𝑣2 . . . 𝑣𝑛
+
+e1
+e2
+...
+e𝑛
+
+,
+(0.89)
+v =
+𝑛Í
+𝑗=1
+˜𝑣𝑗˜e𝑗=
+
+˜𝑣1 ˜𝑣2 . . . ˜𝑣𝑛
+
+˜e1
+˜e2
+...
+˜e𝑛
+
+,
+(0.90)
+where
+
+𝑣1, 𝑣2, . . . , 𝑣𝑛	
+∈F and
+
+˜𝑣1, ˜𝑣2, . . . , ˜𝑣𝑛	
+∈F are sets of coordinates of v
+in the two sets of basis functions, respectively. Furthermore, based on the properties
+of basis functions, we can uniquely express one set of basis functions in terms of the
+other set,
+˜e𝑗=
+𝑛
+∑︁
+𝑖=1
+R𝑖
+𝑗e𝑖,
+(0.91)
+where R𝑖
+𝑗are elements of a mixed tensor R of rank 2; R =
+h
+R𝑖
+𝑗
+i
+with R : V →V .
+Equivalently, v ↦→R (v) with v ∈V . We can write (0.91) in a matrix form,12
+
+˜e1
+˜e2
+...
+˜e𝑛
+
+=
+
+R1
+1 R2
+1 . . . R𝑛
+1
+R1
+2 R2
+2 . . . R𝑛
+2
+...
+...
+...
+...
+R1
+𝑛R2
+𝑛. . . R𝑛
+𝑛
+
+
+e1
+e2
+...
+e𝑛
+
+.
+(0.92)
+The transformation of the coordinates is given by R−1 – the inverse of R,
+
+˜𝑣1 ˜𝑣2 . . . ˜𝑣𝑛
+=
+
+𝑣1 𝑣2 . . . 𝑣𝑛
+
+R1
+1 R2
+1 . . . R𝑛
+1
+R1
+2 R2
+2 . . . R𝑛
+2
+...
+...
+...
+...
+R1
+𝑛R2
+𝑛. . . R𝑛
+𝑛
+
+−1
+.
+(0.93)
+Note that (0.92) and (0.93) lead to
+𝑛Í
+𝑖=1
+˜𝑣𝑖˜e𝑖=
+𝑛Í
+𝑖=1
+𝑣𝑖e𝑖, as expected.
+The transformation of coordinates can be understood within the realm of the dual
+space V ∗. Let
+
+f1, f2, . . . , f𝑛	
+and
+˜f1, ˜f2, . . . , ˜f𝑛	
+be two basis sets in V ∗, which
+correspond to the basis sets {e1, e2, . . . , e𝑛} and {˜e1, ˜e2, . . . , ˜e𝑛} in V , respectively.
+From (0.28),
+f𝑖 e 𝑗
+ = 𝛿𝑖
+𝑗,
+˜f𝑖 ˜e𝑗
+ = 𝛿𝑖
+𝑗.
+(0.94)
+From (0.89) and (0.90),
+12 A rank 2 tensor can be written as a matrix but not all matrices are rank 2 tensors.
+
+
+===== PAGE 29 =====
+
+22
+f𝑖(v) = 𝑣𝑖,
+˜f 𝑗(v) = ˜𝑣𝑗,
+(0.95)
+where we have made use of (0.29). We can express one set of basis functions in V ∗
+in terms of the other set,
+˜f𝑖=
+𝑛
+∑︁
+𝑗=1
+R
+𝑖
+𝑗f 𝑗,
+(0.96)
+where R
+𝑖
+𝑗are elements of a mixed tensor R of rank 2; R =
+h
+R
+𝑖
+𝑗
+i
+with R : V ∗→V ∗.
+Then,
+˜f𝑖(v) = ˜𝑣𝑖=
+𝑛
+∑︁
+𝑗=1
+R
+𝑖
+𝑗f 𝑗(v) =
+𝑛
+∑︁
+𝑗=1
+R
+𝑖
+𝑗𝑣𝑗,
+(0.97)
+where we have made use of (0.95). It follows that,
+
+˜𝑣1 ˜𝑣2 . . . ˜𝑣𝑛
+=
+
+𝑣1 𝑣2 . . . 𝑣𝑛
+
+R
+1
+1 R
+2
+1 . . . R
+𝑛
+1
+R
+1
+2 R
+2
+2 . . . R
+𝑛
+2
+...
+...
+...
+...
+R
+1
+𝑛R
+2
+𝑛. . . R
+𝑛
+𝑛
+
+.
+(0.98)
+For the results in (0.98) and (0.93) to be consistent, we require that R−1 = R. Thus,
+the transformation of basis vectors is in vector space while the transformation of
+coordinates is in the dual space.
+There is a slightly different way to derive the relation between R and R. Given
+the transformation equations,
+˜e𝑖=
+𝑛
+∑︁
+𝑘=1
+R𝑘
+𝑖e𝑘,
+˜f 𝑗=
+𝑛
+∑︁
+𝑙=1
+R
+𝑗
+𝑙f𝑙,
+(0.99)
+we obtain,
+˜f 𝑗(˜e𝑖) =
+𝑛
+∑︁
+𝑙=1
+𝑛
+∑︁
+𝑘=1
+R
+𝑗
+𝑙R𝑘
+𝑖f𝑙(e𝑘) .
+(0.100)
+If we want to preserve the orthonormality relations, ˜f 𝑗(˜e𝑖) = 𝛿𝑗
+𝑖and f𝑙(e𝑘) = 𝛿𝑙
+𝑘,
+then,
+𝑛
+∑︁
+𝑙=1
+R𝑙
+𝑖R
+𝑗
+𝑙= 𝛿𝑗
+𝑖
+⇒
+RR = I𝑛.
+(0.101)
+Thus, R−1 = R.
+
+
+===== PAGE 30 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+23
+0.2.7.1 Transformation of a Rank 2 Contravariant Tensor
+Consider a rank 2 contravariant tensor T ∈T2 (V ) with T : V ∗× V ∗→F . From
+(0.78) and (0.79),
+T =
+𝑛
+∑︁
+𝑖, 𝑗=1
+T  ˜f𝑖, ˜f 𝑗 ˜e𝑖⊗˜e𝑗,
+(0.102)
+where we have chosen {˜e1, . . . , ˜e𝑛} and
+˜f1, . . . , ˜f𝑛	
+as the basis sets for V and
+V ∗, respectively. If we transform to the basis sets {e1, . . . , e𝑛} and
+
+f1, . . . , f𝑛	
+,
+respectively, using (0.91) and (0.96), then (0.102) leads to,
+T =
+𝑛
+∑︁
+𝑖, 𝑗=1
+ 
+𝑛
+∑︁
+𝑘′,𝑙′=1
+R
+𝑖
+𝑘′R
+𝑗
+𝑙′T
+
+f𝑘′, f𝑙′! 
+𝑛
+∑︁
+𝑘,𝑙=1
+R𝑘
+𝑖R𝑙
+𝑗e𝑘⊗e𝑙
+!
+.
+(0.103)
+From (0.101),
+𝑛
+∑︁
+𝑖=1
+R
+𝑖
+𝑘′R𝑘
+𝑖= 𝛿𝑘
+𝑘′,
+𝑛
+∑︁
+𝑗=1
+R
+𝑗
+𝑙′R𝑙
+𝑗= 𝛿𝑙
+𝑙′,
+(0.104)
+so that (0.103) reduces to,
+T =
+𝑛
+∑︁
+𝑘,𝑙=1
+T
+
+f𝑘, f𝑙
+e𝑘⊗e𝑙.
+(0.105)
+Upon comparing with (0.102), we note that tensors remain invariant under transfor-
+mations between two different basis sets and their duals. Consequently, it is useful
+to express physical laws in terms of tensors as we are not constrained to a particular
+choice of basis sets.
+0.2.8 Inner Product Space, Metric Space, Hilbert Space
+Let us extend the vector space V over the field F to include another binary operation
+⟨| ⟩, leading to the quartet ℋ=  V , +, ·, ⟨| ⟩. The inner product ⟨| ⟩is defined
+as,13
+⟨| ⟩: V × V →F
+=⇒
+⟨u | v⟩↦→𝑎,
+∀u, v ∈V , 𝑎∈F ,
+(0.106)
+and satisfies the following axioms,14
+1. ⟨u | u⟩≥0 and ∈R
+2. ⟨u | u⟩= 0 if and only if u = 0
+3. ⟨u + v | w⟩= ⟨u | w⟩+ ⟨v | w⟩
+13 In books on linear algebra, it is common to use the notation ⟨, ⟩for inner product.
+14 We will ignore · symbol for scalar multiplication.
+
+
+===== PAGE 31 =====
+
+24
+4. ⟨u | v + w⟩= ⟨u | v⟩+ ⟨u | w⟩
+5. ⟨𝑎u | v⟩= 𝑎∗⟨u | v⟩
+6. ⟨u | v⟩= ⟨v | u⟩∗
+7. ⟨𝑎u | 𝑏v⟩= 𝑎∗𝑏⟨u | v⟩
+where w ∈V , 𝑏∈F , and ∗in axioms 6 and 7 denotes the complex conjugate;15 for
+F = R axiom 6 is a symmetry relation. Then ℋis an inner product (vector) space.
+We define the norm or length of a vector u ∈ℋas,
+||u|| =
+√︁
+⟨u | u⟩,
+(0.107)
+which is a real quantity (axiom 1) in F , and has the following properties,
+•
+||u|| ≥0; ||u|| = 0 if and only if u = 0
+•
+||𝑎u|| = |𝑎| ||u||, where 𝑎∈F and | · · · | denotes the absolute value
+•
+the Cauchy-Schwarz inequality,
+⟨u | v⟩
+ ≤||u|| ||v||,
+for v ∈ℋ.
+Any inner product space is a normed linear space.
+If, for a sequence of elements {u1, u2, . . . , u𝑖, . . . } ∈ℋ, the sum,
+∞
+∑︁
+𝑖=1
+||u𝑖||,
+(0.108)
+is absolutely convergent, and all partial sums converge to an element in ℋ, then ℋ
+is a complete inner product space – it is a Hilbert space.
+Let us define a metric or distance function on ℋas,
+𝑑: ℋ× ℋ→R≥0
+=⇒
+(u, v) ↦→𝑑(u, v) = || (u −v) ||,
+(0.109)
+with these properties,
+•
+𝑑(u, v) = 0 if and only if u = v
+•
+symmetry: 𝑑(u, v) = 𝑑(v, u)
+•
+triangle inequality: 𝑑(u, v) + 𝑑(v, w) ≤𝑑(u, w).
+It is intuitively apparent that 𝑑(u, v) is a measure of the distance between two
+elements in ℋ. The pair (ℋ, 𝑑) is referred to as a metric space.
+A sequence of elements {u1, u2, . . . , u𝑚, . . . , u𝑛, . . . } ∈(ℋ, 𝑑) is a Cauchy
+sequence if, for all 𝜖> 0, there exists a positive integer 𝒩such that for 𝑛, 𝑚≥𝒩,
+𝑑(u𝑚, u𝑛) < 𝜖. A complete metric space is one in which every Cauchy sequence
+converges to an element in that space. Besides being a complete inner product space,
+a Hilbert space is also a complete metric space.
+15 Mathematicians tend to express axiom 7 as ⟨𝑎u | 𝑏v⟩= 𝑎𝑏∗⟨u | v⟩. This is not an issue as long
+as we remain consistent with this form used by physicists.
+
+
+===== PAGE 32 =====
+
+0.2 An Introduction to Vector Spaces, Tensors, and Hilbert Spaces
+25
+0.2.8.1 Orthogonality and Orthonormal Basis
+Two elements of ℋ, u and v, are orthogonal if ⟨u | v⟩= 0; it can also be written as
+u ⊥v. As a consequence, 0 ∈ℋis orthogonal to all u ∈ℋ. If W is a subspace of
+ℋand W⊥is a set of all vectors orthogonal to W,
+W⊥= {w ∈ℋ| ⟨w | u⟩= 0, ∀u ∈W} ,
+(0.110)
+then W⊥is a subspace and ℋ= W ⊕W⊥. A set of orthogonal vectors where each
+vector has a unit norm is an orthonormal set. Every non-empty Hilbert space has an
+orthonormal basis set.
+0.2.8.2 A Note on Metric tensor and Inner Product
+In this section, we combine the concepts of metric tensor (Section 0.2.6.1) and the
+inner product (Sections 0.2.8). If B = {e1, e2, . . . . . . , e𝑛} is a basis set for vector
+space V , then
+⟨u | v⟩=
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑢𝑖∗𝑣𝑗
+e𝑖| e𝑗
+
+,
+(0.111)
+where u, v ∈V and,
+u =
+𝑛
+∑︁
+𝑖=1
+𝑢𝑖e𝑖,
+v =
+𝑛
+∑︁
+𝑖=1
+𝑣𝑖e𝑖,
+𝑢𝑖, 𝑣𝑖∈F for 𝑖= 1, 2, . . . , 𝑛.
+(0.112)
+Using the definition of metric tensor in (0.83),
+⟨u | v⟩=
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑢𝑖∗𝑣𝑗𝑔𝑖𝑗.
+(0.113)
+If B is a set of orthonormal vectors, the metric tensor is the identity tensor 𝑔𝑖𝑗= 𝛿𝑖𝑗
+and,
+⟨u | v⟩=
+𝑛
+∑︁
+𝑖=1
+𝑢𝑖∗𝑣𝑖.
+(0.114)
+The form in (0.114) is similar to the dot product of two vectors in traditional vector
+analysis.
+If v = u,
+⟨u | u⟩=
+𝑛
+∑︁
+𝑖=1
+𝑢𝑖∗𝑢𝑖=
+𝑛
+∑︁
+𝑖=1
+|𝑢𝑖|2.
+(0.115)
+
+
+===== PAGE 33 =====
+
+26
+0.3 Dirac Bra-Ket Notation
+In the Dirac notation, a vector belonging to a Hilbert space is represented by a ket
+vector |𝜓⟩∈ℋ. The quantum state of a physical system, for example, the spin state
+of an electron belongs to a Hilbert space and can be denoted by |𝜓⟩. The ket vector
+satisfies the usual properties related to vectors,
+•
+if |𝜓⟩, |𝜙⟩∈ℋthen |𝜓⟩+ |𝜙⟩= |𝜙⟩+ |𝜓⟩∈ℋ
+•
+𝑎(𝑏|𝜓⟩) = (𝑎𝑏) |𝜓⟩,
+(𝑎+ 𝑏) |𝜓⟩= 𝑎|𝜓⟩+ 𝑏|𝜓⟩,
+𝑎(|𝜓⟩+ |𝜙⟩) = 𝑎|𝜓⟩+ 𝑎|𝜙⟩, for 𝑎, 𝑏∈F .
+•
+1 |𝜓⟩= |𝜓⟩
+•
+0 |𝜓⟩is the zero ket or null state vector16
+The bra vector denoted by ⟨𝜙| resides in the dual Hilbert space ℋ∗. The bra is a
+linear functional that maps the ket vector onto F through the inner product,
+⟨𝜙| : ℋ→F
+|𝜓⟩↦→⟨𝜙|𝜓⟩,
+(0.116)
+where |𝜓⟩∈ℋ. There is a one-to-one correspondence between the ket and bra
+vectors – for every |𝜓⟩∈ℋthere corresponds a unique ⟨𝜓| ∈ℋ∗, and vice-versa.17
+The two vectors describe the same state of a system. The relation between them is,
+|𝜓⟩= (⟨𝜓|)† ,
+(0.117)
+where † denotes the Hermitian adjoint or Hermitian conjugate of the bra vector. The
+ket is a column vector while the bra is a row vector.18 The following are various
+mappings of interest in the complex Hilbert space.
+(1) The mapping,
+ℋ∗× ℋ→C =⇒
+
+⟨𝜙| , |𝜓⟩
+
+↦→⟨𝜙|𝜓⟩
+where ⟨𝜙| ∈ℋ∗and |𝜓⟩∈ℋ,
+leads to the inner product.
+(2) In contrast,
+ℋ× ℋ∗→𝒦=⇒
+
+|𝜓⟩, ⟨𝜙|
+
+↦→|𝜓⟩⟨𝜙| ,
+is an outer product, or a linear operator. Here, 𝒦is another, different, Hilbert
+space with dim(𝒦) =  dim(ℋ)2. For |𝜁⟩∈𝒦,
+
+|𝜓⟩⟨𝜙|
+
+|𝜁⟩= |𝜓⟩
+
+⟨𝜙| |𝜁⟩
+
+= ⟨𝜙|𝜁⟩|𝜓⟩,
+illustrating that |𝜓⟩⟨𝜙| is an operator.
+16 |0⟩is a state vector, not zero ket or null state vector.
+17 This follows from the Riesz representation theorem.
+18 In linear algebra terms, the bra is a covector while the ket is a vector.
+
+
+===== PAGE 34 =====
+
+0.3 Dirac Bra-Ket Notation
+27
+(3) The mapping of the tensor product of two different Hilbert spaces ℋ1 and ℋ2, is
+defined as,
+𝑓: ℋ1 ⊗ℋ2 →𝒦⇒
+
+|𝜙⟩, |𝜓⟩
+
+↦→|𝜙⟩⊗|𝜓⟩
+where 𝒦is another Hilbert space with dim(𝒦) =  dim(ℋ1) ×  dim(ℋ2),
+|𝜙⟩∈ℋ1, |𝜓⟩∈ℋ2, and |𝜙⟩⊗|𝜓⟩∈𝒦. It is usual to drop the symbol for the
+tensor product and replace |𝜙⟩⊗|𝜓⟩by |𝜙⟩|𝜓⟩.
+The outer product of vectors in two different Hilbert spaces is defined in the same
+way as in (2) above. However, we cannot define an inner product with respect to
+two different Hilbert spaces.
+0.3.1 Linear Operators
+In the previous section we stated that |𝜓⟩⟨𝜙| is a linear operator. Here we will
+formalize the definition. A map,
+T : ℋ→ℋ⇒|𝜓⟩↦→T (|𝜓⟩) ∈ℋ,
+(0.118)
+is a linear operator if and only if,19
+T (𝑎|𝜓⟩+ 𝑏|𝜙⟩) = 𝑎T |𝜓⟩+ 𝑏T |𝜙⟩,
+|𝜓⟩, |𝜙⟩∈ℋ, and 𝑎, 𝑏∈C.
+(0.119)
+It is straightforward to show that the outer product mentioned in the previous section
+is a linear operator. If dim (ℋ) = 𝑛, then an operator in this Hilbert space is a
+complex rank 2 tensor, or a matrix, with 𝑛× 𝑛elements.
+If, in addition, there is a zero operator 0 ∈ℋand an identity operator I ∈ℋ
+such that,
+0 |𝜓⟩= 0,
+I |𝜓⟩= |𝜓⟩,
+∀|𝜓⟩∈ℋ,
+(0.120)
+then the space of all linear operators is a vector space. Consider a set of orthonormal
+basis vectors |𝑒𝑖⟩that span ℋwith ⟨𝑒𝑗| 𝑒𝑖⟩= 𝛿𝑖𝑗for 𝑖, 𝑗= 1, 2, . . . 𝑛. Any ket
+vector can be expressed as a linear sum over the basis set,
+|𝜓⟩=
+𝑛
+∑︁
+𝑖=1
+𝑐𝑖|𝑒𝑖⟩
+(0.121)
+where 𝑐𝑖∈C. The inner product of |𝜓⟩with ⟨𝑒𝑗| is,
+⟨𝑒𝑗| 𝜓⟩=
+𝑛
+∑︁
+𝑖=1
+𝑐𝑖⟨𝑒𝑗| 𝑒𝑖⟩= 𝑐𝑗.
+(0.122)
+Combining (0.121) and (0.122),
+19 Recall that the difference between a linear map and a linear operator is that the former is a map
+between any two vector spaces while the latter is a map between the same vector space.
+
+
+===== PAGE 35 =====
+
+28
+|𝜓⟩=
+𝑛
+∑︁
+𝑖=1
+⟨𝑒𝑖| 𝜓⟩|𝑒𝑖⟩=
+𝑛
+∑︁
+𝑖=1
+|𝑒𝑖⟩⟨𝑒𝑖| 𝜓⟩=
+𝑛
+∑︁
+𝑖=1
+ |𝑒𝑖⟩⟨𝑒𝑖| |𝜓⟩.
+(0.123)
+Since (0.123) is valid for any |𝜓⟩∈ℋ, we obtain the identity operator,
+I =
+𝑛
+∑︁
+𝑖=1
+|𝑒𝑖⟩⟨𝑒𝑖| .
+(0.124)
+By definition, T |𝑒𝑖⟩∈ℋis a ket vector. Thus,
+T |𝑒𝑖⟩=
+𝑛
+∑︁
+𝑘=1
+𝑇𝑘
+𝑖|𝑒𝑘⟩,
+(0.125)
+where 𝑇𝑘
+𝑖∈C. It follows that,
+⟨𝑒𝑗| T |𝑒𝑖⟩=
+𝑛
+∑︁
+𝑘=1
+𝑇𝑘
+𝑖⟨𝑒𝑗| 𝑒𝑘⟩=
+𝑛
+∑︁
+𝑘=1
+𝑇𝑘
+𝑖𝛿𝑗
+𝑘= 𝑇𝑗
+𝑖,
+(0.126)
+giving the elements of the operator T in the chosen basis set. From (0.124) and
+(0.126),
+T =
+𝑛
+∑︁
+𝑖, 𝑗=1
+𝑇𝑖
+𝑗|𝑒𝑖⟩⟨𝑒𝑗| .
+(0.127)
+Hermitian Conjugate of an Operator
+Since T |𝜓⟩∈ℋfor any |𝜓⟩∈ℋ, one of the properties of inner product leads to,
+⟨𝜙| T |𝜓⟩= ⟨𝜓| T † |𝜙⟩∗,
+|𝜙⟩∈ℋ.
+(0.128)
+Consequently, following (0.126),
+⟨𝑒𝑖| T † |𝑒𝑗⟩∗= 𝑇𝑖∗
+𝑗.
+(0.129)
+The matrix representation of T † is obtained by taking the complex conjugate of the
+transpose of T. An operator is Hermitian or self-adjoint if T † = T. As a result, in
+a matrix representation of T, 𝑇𝑖∗
+𝑗= 𝑇𝑗
+𝑖– the diagonal terms are real.
+Unitary Operator
+For a linear operator U : ℋ→ℋ, let |𝜙⟩= U |𝜓⟩where |𝜙⟩, |𝜓⟩∈ℋ. Then,
+⟨𝜙| = ⟨𝜓| U† and,
+⟨𝜙| 𝜙⟩= ⟨𝜓| U†U |𝜓⟩.
+(0.130)
+
+
+===== PAGE 36 =====
+
+0.3 Dirac Bra-Ket Notation
+29
+U is a unitary operator if and only if,
+U†U = I =⇒U† = U−1.
+(0.131)
+Then, from (0.130), ||𝜙||2 = ||𝜓||2. Thus, a unitary operator U transforms any vector
+in ℋin such a way as to preserve the norm.
+Projection Operator
+For the orthonormal basis vectors |𝑒𝑖⟩, 𝑖= 1, 2, . . . , 𝑛, mentioned in Section 0.3.1,
+define an operator,
+P𝑖= |𝑒𝑖⟩⟨𝑒𝑖| ,
+(0.132)
+which has the properties,
+P𝑖2 = |𝑒𝑖⟩⟨𝑒𝑖| 𝑒𝑖⟩
+|   {z   }
+= 1
+⟨𝑒𝑖| = |𝑒𝑖⟩⟨𝑒𝑖| = P𝑖,
+𝑛
+∑︁
+𝑖=1
+P𝑖= I.
+(0.133)
+For |𝜓⟩defined in (0.121),
+P𝑖|𝜓⟩= P𝑖
+𝑛
+∑︁
+𝑗=1
+𝑐𝑗|𝑒𝑗⟩=
+𝑛
+∑︁
+𝑗=1
+𝑐𝑗|𝑒𝑖⟩⟨𝑒𝑖| 𝑒𝑗⟩
+|   {z   }
+𝛿𝑖𝑗
+= 𝑐𝑖|𝑒𝑖⟩.
+(0.134)
+Thus, the operator P𝑖determines the component of |𝜓⟩in the |𝑒𝑖⟩direction; P𝑖is
+referred to as a projection operator.
+We can generalize the concept of a projection operator by defining,
+P = |𝜓⟩⟨𝜓| ,
+(0.135)
+with the normalization ⟨𝜓| 𝜓⟩= 1. Clearly, P2 = P. If |𝜙⟩∈ℋis another vector,
+then,
+P |𝜙⟩= ⟨𝜓| 𝜙⟩|𝜓⟩,
+(0.136)
+is a projection of |𝜙⟩along |𝜓⟩.
+
+
+===== PAGE 37 =====
+
+30
+0.4 Postulates of Quantum Mechanics
+There are four basic postulates of quantum physics which guide the development of
+quantum computers. We will state the essential aspects of these postulates without
+getting into finer details.
+Postulate 1
+The quantum state of a particle is described by a state vector |𝜓⟩which is an element
+belonging to a complex Hilbert space ℋ– the state space of quantum theory.
+Postulate 2
+Associated with each dynamical variable A, such as energy, position, momentum of
+a particle, there is a unique Hermitian (self-adjoint) operator bA which operates on the
+states in ℋ. The normalized eigenvectors of bA, |𝑒𝑖⟩, form a complete set which spans
+ℋ.20 Each of the corresponding eigenvalues 𝜆𝑖is a possible value of the observable
+A.21
+Postulate 3
+Any state can be expanded in terms of the eigenvectors of a Hermitian operator,
+|𝜓⟩=
+𝑛
+∑︁
+𝑗=1
+𝑐𝑗|𝑒𝑗⟩,
+(0.137)
+where 𝑐𝑗∈C, 𝑗= 1, 2, . . . , 𝑛. The probability P of observing a particular eigenvalue
+𝜆𝑖is obtained using the projection operator P𝑖= |𝑒𝑖⟩⟨𝑒𝑖|,
+P (𝜆𝑖) = ⟨𝜓| P𝑖| 𝜓⟩=
+𝑛
+∑︁
+𝑗,𝑘=1
+𝑐∗
+𝑘𝑐𝑗⟨𝑒𝑘| 𝑒𝑖⟩
+|    {z    }
+𝛿𝑖𝑘
+⟨𝑒𝑖| 𝑒𝑗⟩
+|   {z   }
+𝛿𝑖𝑗
+= |𝑐𝑖|2 .
+(0.138)
+When a measurement of |𝜓⟩yields 𝜆𝑖for A, the state |𝜓⟩collapses to the eigenstate
+|𝑒𝑖⟩.
+20 We assume that dim (ℋ) = 𝑛, and 𝑖= 1, 2, . . . , 𝑛.
+21 bA |𝑒𝑖⟩= 𝜆𝑖|𝑒𝑖⟩.
+
+
+===== PAGE 38 =====
+
+0.4 Postulates of Quantum Mechanics
+31
+Postulate 4
+The time evolution of the state vector |𝜓(𝑡)⟩is given by the Schr¨odinger equation,
+𝑖ℏ𝑑
+𝑑𝑡|𝜓(𝑡)⟩= H (𝑡) |𝜓(𝑡)⟩,
+(0.139)
+where ℏ= ℎ/2𝜋, |𝜓(𝑡)⟩is the state vector at time 𝑡, and H is a Hermitian operator,
+also referred to as a Hamiltonian. It should be noted that H has the same units
+as energy. The evolution equation is valid for a closed quantum system – in other
+words, the quantum system of interest is not a subset of a larger quantum system.
+From (0.139),
+𝑑
+𝑑𝑡⟨𝜓(𝑡) | 𝜓(𝑡)⟩=
+ 𝑑
+𝑑𝑡⟨𝜓(𝑡)|
+
+|𝜓(𝑡)⟩+ ⟨𝜓(𝑡)|
+ 𝑑
+𝑑𝑡|𝜓(𝑡)⟩
+
+=
+(
+⟨𝜓(𝑡)|
+ 1
+𝑖ℏH
+†)
+|𝜓(𝑡)⟩+ ⟨𝜓(𝑡)|
+ 1
+𝑖ℏH
+
+|𝜓(𝑡)⟩
+
+= 1
+𝑖ℏ⟨𝜓(𝑡)|
+
+−H† + H
+
+|𝜓(𝑡)⟩= 0,
+(0.140)
+since H is a Hermitian operator. The Schr¨odinger equation preserves the norm during
+the time evolution of the state vector. As shown above, unitary operators also preserve
+the norm. Suppose there exists a unitary operator U which maps |𝜓(𝑡0)⟩at time 𝑡0
+to |𝜓(𝑡)⟩at time t,
+U (𝑡, 𝑡0) : |𝜓(𝑡0)⟩→|𝜓(𝑡)⟩
+⇒
+|𝜓(𝑡0)⟩↦→|𝜓(𝑡)⟩= U (𝑡, 𝑡0) |𝜓(𝑡0)⟩.
+(0.141)
+Then,
+𝑖ℏ𝑑
+𝑑𝑡|𝜓(𝑡)⟩= 𝑖ℏ
+ 𝑑
+𝑑𝑡U (𝑡, 𝑡0)
+
+|𝜓(𝑡0)⟩.
+(0.142)
+From (0.142), and (0.139),
+𝑖ℏ
+ 𝑑
+𝑑𝑡U (𝑡, 𝑡0)
+
+|𝜓(𝑡0)⟩= H (𝑡) U (𝑡, 𝑡0) |𝜓(𝑡0)⟩.
+(0.143)
+Since this equation is valid for any |𝜓(𝑡0)⟩, we conclude that,
+𝑖ℏ𝑑
+𝑑𝑡U (𝑡, 𝑡0) = H (𝑡) U (𝑡, 𝑡0) .
+(0.144)
+When the Hamiltonian does not depend on time, (0.144) can be integrated and we
+obtain,
+U (𝑡, 𝑡0) = exp
+ 𝑖
+ℏH (𝑡−𝑡0)
+
+.
+(0.145)
+It follows that Hermitian operators are generators of unitary operators.
+
+
+===== PAGE 39 =====
+
+32
+0.5 Basic Aspects of Quantum Computing
+In this section, we will discuss some of the differences between classical computing
+and quantum computing. The discussion will also illustrate aspects of quantum
+computing which fuel the passion for developing quantum computers.
+0.5.1 Bits Versus Qubits: Linear Superposition
+In classical computers, the smallest unit of data storage is a bit. A bit takes on a
+single binary value – either 0 (off) or 1 (on). A two bit system can store data that,
+for example, is equivalent to either 0, 1, 2, or 3 in the decimal system. Three bits can
+represent integers ranging from 0 to 7 in the decimal system. Generalizing, 𝑛bits can
+store any one integer in the range [0, 2𝑛−1]. While bits “live” in a discrete binary
+space, the building blocks of a quantum computer qubits (quantum bits) belong
+to a two-dimensional Hilbert space ℋ2 over a field of complex numbers. Any two
+orthonormal vectors that span ℋ2 can be loosely thought of as being equivalent to
+the two states of a bit. However, there are important differences that are worth noting.
+Let us choose the two orthonormal vectors that span ℋ2 to be,
+|0⟩=
+1
+0
+
+,
+|1⟩=
+0
+1
+
+.
+(0.146)
+These two vectors can be considered as representing the two spin directions of
+an electron, or the two polarizations of an electromagnetic wave propagating in
+vacuum. Note that ⟨0 | 1⟩= ⟨1 | 0⟩= 0 and ⟨0 | 0⟩= ⟨1 | 1⟩= 1. The two vectors
+in (0.146) are sometimes referred to as the computational basis states. Any state
+vector |𝜓⟩∈ℋ2 has the form,
+|𝜓⟩= 𝑎1 |0⟩+ 𝑏1 |1⟩,
+(0.147)
+where 𝑎1, 𝑏1 ∈C. In other words, a qubit is a linear superposition of the two basis
+states that span ℋ2. In contrast, a classical bit can only be in one of two discrete
+states. The ability of a qubit to retain a linear superposition of two states distinguishes
+quantum computing from classical computing.
+There is a difference between the superposition principle in linear classical physics
+and in linear quantum physics. For example, the electrostatic force on a test charge
+by an accumulation of other field charges surrounding it, is a linear sum of the
+electrostatic force due to each field charge on the test charge. Since the electrostatic
+force betweenany pair ofcharges is a well-definedforce, so isthe linear superposition.
+In comparison, |0⟩and |1⟩correspond to physical entities, for example, spin up or
+spin down of an electron, but the superposition (0.147) is not a physically observable
+state. It prescribes a probability to observing any one of the two states. Consequently,
+following Postulate 3, the probability of observing the state |0⟩is,
+
+
+===== PAGE 40 =====
+
+0.5 Basic Aspects of Quantum Computing
+33
+𝑃(|0⟩) = |⟨0 | 𝜓⟩|2 = |𝑎1 ⟨0 | 0⟩+ 𝑏1 ⟨0 | 1⟩|2 = |𝑎1|2 ,
+(0.148)
+while that of observing the state |1⟩is |𝑏1|2. Since the system can be in only one of
+these two states,
+⟨𝜓| 𝜓⟩= 1
+⇒
+|𝑎1|2 + |𝑏1|2 = 1,
+(0.149)
+as expected. Thus, when subject to a measurement, a qubit contains one classical bit
+of information. It will be either in state 0 (off) with probability |𝑎1|2 or in state 1
+(on) with probability 1 −|𝑎1|2.
+The state space for a two qubit system is the tensor product ℋ(1)
+2
+⊗ℋ(2)
+2
+, where
+the superscript distinguishes the two isomorphic Hilbert spaces. Without loss of
+generality, we assume that the basis vectors for the two Hilbert spaces are the same.
+Consider the two state vectors,
+|𝜓⟩1 = 𝑎1 |0⟩+ 𝑏1 |1⟩∈ℋ(1)
+2
+,
+|𝜓⟩2 = 𝑎2 |0⟩+ 𝑏2 |1⟩∈ℋ(2)
+2
+,
+(0.150)
+with 𝑎1, 𝑏1, 𝑎2, 𝑏2 ∈C. Each qubit state is normalized,
+|𝑎1|2 + |𝑏1|2 = 1,
+|𝑎2|2 + |𝑏2|2 = 1.
+(0.151)
+Let us denote the two-qubit state |𝜓⟩1 ⊗|𝜓⟩2 ∈ℋ(1)
+2
+⊗ℋ(2)
+2
+by |𝜓1𝜓2⟩. Then,
+|𝜓1𝜓2⟩= 𝑎1𝑎2 |00⟩+ 𝑎1𝑏2 |01⟩+ 𝑏1𝑎2 |10⟩+ 𝑏1𝑏2 |11⟩,
+(0.152)
+where the basis vectors are,22
+|00⟩=
+©­­­
+«
+1
+0
+0
+0
+ª®®®
+¬
+,
+|01⟩=
+©­­­
+«
+0
+1
+0
+0
+ª®®®
+¬
+,
+|10⟩=
+©­­­
+«
+0
+0
+1
+0
+ª®®®
+¬
+,
+|11⟩=
+©­­­
+«
+0
+0
+0
+1
+ª®®®
+¬
+.
+(0.153)
+The normalization ⟨𝜓1𝜓2 | 𝜓1𝜓2⟩= 1 imposes the constraint,
+|𝑎1𝑎2|2 + |𝑎1𝑏2|2 + |𝑏1𝑎2|2 + |𝑏1𝑏2|2 = 1.
+(0.154)
+However, the three normalizations in (0.151) and (0.154) are not independent; (0.154)
+can be obtained from the two equations in (0.151).
+From (0.152), we note that a two qubit system is a superposition of four basis states.
+A classical two bit system can be in only one of four possible states. Generalizing,
+an 𝑛-bit classical system represents only one of 2𝑛distinct states, while a 𝑛-qubit
+system is a superposition of 2𝑛states. Consequently, it is expected that quantum
+computers will be able to manipulate exponentially larger data sets compared to
+classical computers.
+22 |0⟩⊗|0⟩= |00⟩, etc.
+
+
+===== PAGE 41 =====
+
+34
+0.5.2 Entanglement of Qubits
+The two-qubit state (0.152) results from a tensor product of two separate Hilbert
+spaces – each qubit “residing” in its own two-dimensional Hilbert space. Intrinsically,
+we treat each qubit as an isolated physical system. However, the qubits can be set up
+to interact with each other such that, in the language of linear algebra, the combined
+system is a state in a four dimensional Hilbert space ℋ4. We can still use the same
+formalism as in the preceding subsection. The basis vectors of ℋ4 are given in
+(0.153), and any state of the combined system has the form,
+|𝜓⟩= 𝛼1 |00⟩+ 𝛼2 |01⟩+ 𝛼3 |10⟩+ 𝛼4 |11⟩,
+(0.155)
+where {𝛼1, 𝛼2, 𝛼3, 𝛼4} ∈F , and
+|𝛼1|2 + |𝛼2|2 + |𝛼3|2 + |𝛼4|2 = 1.
+(0.156)
+Following the same steps as in Section 0.2.5.3, we illustrate the difference between
+a state vector of two isolated qubits (0.152) and the state vector of a combined two-
+qubit system (0.155). If we set, for example, 𝛼1 = 0, there does not exist any set
+{𝑎1, 𝑏1, 𝑎2, 𝑏2} ∈F for which (0.152) leads to the same result as (0.155). This is not
+surprising since ℋ2 ⊗ℋ2 ⊂ℋ4. Consequently, there exist state vectors in ℋ4 which
+are not part of the vector space ℋ2 ⊗ℋ2. Stated differently, there are state vectors
+in ℋ4 which cannot be factored as a tensor product of states in ℋ2. Such states are
+irreducible and are referred to as entangled states. For a two qubit system, there are
+four maximally entangled states – the Bell states – which are elements in ℋ4,23
+|Ψ⟩𝐵± = 1
+√
+2
+ |00⟩± |11⟩,
+|Φ⟩𝐵± = 1
+√
+2
+ |01⟩± |10⟩.
+(0.157)
+The four Bell states |Ψ⟩𝐵± and |Φ⟩𝐵± can also be chosen as the orthonormal basis
+set spanning ℋ4. It is worth noting that the Bell states are entangled, but not all
+entangled states are Bell states.
+Logic Gates for Entanglement
+There are two quantum logic gates – the controlled NOT (CNOT) gate and the
+Hadamard (H) gate – which connect the entangled Bell states with the basis states
+in (0.153). For our purposes, it is sufficient to give the matrix forms that represent
+the two logic gates,
+23 We will leave it as an exercise for the reader to ascertain the meaning of maximally entangled
+Bell states.
+
+
+===== PAGE 42 =====
+
+0.5 Basic Aspects of Quantum Computing
+35
+CNOT =
+
+1 0 0 0
+0 1 0 0
+0 0 0 1
+0 0 1 0
+
+,
+H = 1
+√
+2
+1 1
+1 −1
+
+.
+(0.158)
+It is useful to note that CNOT and H are unitary matrices and their own inverses.
+Also, CNOT operates on a two-qubit state, while H operates on a single qubit. Thus,
+CNOT |00⟩= |00⟩, CNOT |01⟩= |01⟩, CNOT |10⟩= |11⟩, CNOT |11⟩= |10⟩,
+H |0⟩= 1
+√
+2
+ |0⟩+ |1⟩,
+H |1⟩= 1
+√
+2
+ |0⟩−|1⟩.
+(0.159)
+If we first operate on (0.157) with CNOT and then operate on the first qubit with
+𝐻,24
+|Ψ⟩𝐵±
+CNOT
+←−−−→1
+√
+2
+ |00⟩± |10⟩
+H
+←−→1
+2
+
+|00⟩+ |10⟩±  |00⟩−|10⟩
+=
+(
++ :
+|00⟩
+−:
+|10⟩,
+(0.160)
+|Φ⟩𝐵±
+CNOT
+←−−−→1
+√
+2
+ |01⟩± |11⟩
+H
+←−→1
+2
+
+|01⟩+ |11⟩±  |01⟩−|11⟩
+=
+(
++ :
+|01⟩
+−:
+|11⟩.
+(0.161)
+As the arrows indicate, the process is completely reversible. Thus, we can connect
+irreducible Bell states to the basis set for the ℋ2 ⊗ℋ2 Hilbert space. For example, if
+a measurement gives the state |01⟩, then, with complete certainty, we know that the
+entangled state of two qubits is Φ𝐵+.
+Computational Advantage of Entanglement
+A single qubit |𝜓⟩= 𝑎|0⟩+ 𝑏|1⟩, 𝑎, 𝑏∈C, is defined by two complex numbers
+or, equivalently, an ordered set of two pairs of real numbers (Section 0.2.1). Thus,
+the set of all coefficients 𝑎and 𝑏is isomorphic to R4. The normalization constraint
+|𝑎|2+|𝑏|2 = 1 reduces the dimension to R3.25 In other words, the parameter space of a
+single qubit is three-dimensional real space. The set of all coefficients in the reducible
+form (0.152) of two qubits is isomorphic to R6 since there are two normalization
+constraints. In general, for a reducible state formed by the tensor product of 𝑛qubits,
+the set of all coefficients is isomorphic to R3𝑛.
+24 We will get the same results if we operate on the first qubit with H and then with CNOT on each
+two-qubit state.
+25 The dimension can be reduced to R2 by ignoring a global phase which does not affect the physical
+state. Nevertheless, it does not impact our overall line of reasoning.
+
+
+===== PAGE 43 =====
+
+36
+The parameter space of entangled states formed by two qubits (0.155) is isomor-
+phic to R7 as there is only one normalization constraint (0.156). For 𝑛qubits in an
+entangled state,26 subject to a single normalization constraint, the parameter space
+is isomorphic to R2𝑛+1−1. Thus, entangling of 𝑛qubits increases the state space from
+3𝑛real dimensions to 2𝑛+1 −1 dimensions; that is, the state space of entangled,
+or irreducible, states grows exponentially while that of the reducible states grows
+linearly with the number of qubits.
+Another advantage of entangled states can be illustrated by a simple example.
+Consider a two qubit reducible state,
+|𝜓⟩=
+ 1
+√
+2
+ |0⟩+ |1⟩
+⊗
+ 1
+√
+2
+ |0⟩+ |1⟩
+= 1
+2
+ |00⟩+ |01⟩+ |10⟩+ |11⟩. (0.162)
+Suppose we measure the first qubit to be in state |0⟩. The second qubit remains in its
+superposition of states and the probability of measuring the second qubit to be |0⟩is
+1/2. In comparison, for an entangled Bell state |Ψ⟩𝐵± from (0.157), if we measure the
+first qubit to be in state |0⟩, then the second qubit is also in state |0⟩with probability
+1. Thus, not only is the state space of entangled qubits exponentially larger than for
+reducible states, the access to information is also more efficient. Entanglement plays
+an essential role in quantum computations and in the speedup of quantum computers.
+26 {𝑛∈N | 𝑛≥2}.
+
+
+===== PAGE 44 =====
+
+0.6 Maxwell Equations and Their Covariant Form
+37
+0.6 Maxwell Equations and Their Covariant Form
+The macroscopic Maxwell equations in a medium are usually expressed as,
+∇· D (r, 𝑡) = 𝜌𝑒(r, 𝑡) ,
+(0.163)
+∇· B (r, 𝑡) = 0,
+(0.164)
+∇× E (r, 𝑡) = −𝜕
+𝜕𝑡B (r, 𝑡) ,
+(0.165)
+∇× H (r, 𝑡) = 𝜕
+𝜕𝑡D (r, 𝑡) + j𝑒(r, 𝑡) ,
+(0.166)
+where 𝜌𝑒(r, 𝑡) and j𝑒(r, 𝑡) are externally applied electric charge and current densi-
+ties, respectively. Additionally, E is the electric field, D is the displacement electric
+field, B is the magnetic induction or magentic field, and H is the magnetic intensity.
+We will refer to (0.163) as Gauss’ law, (0.164) as Gauss’ law for magnetism, (0.165)
+as the Faraday equation, and (0.166) as the Ampere-Maxwell equation.
+The system of equations (0.163)-(0.166) is not determinate; we have four vector
+equations with six vector unknowns. The two additional conditions needed to make
+the system determinate are the constitutive relations,
+D = 𝜖0E + P,
+B = 𝜇0 (H + M) ,
+(0.167)
+where P and M are the polarization and magnetization densities, respectively, of
+the medium, and 𝜖0 and 𝜇0 are the permittivity and permeability, respectively, of
+vacuum. The response of the medium to E and B determines P and M, and requires
+physics modeling that extends beyond Maxwell equations. In vacuum P = 0 and
+M = 0, while for a dielectric medium, such as a plasma, M = 0.
+If we take the divergence of (0.166) and the time derivative of (0.163), we obtain
+the charge conservation equation,
+𝜕
+𝜕𝑡𝜌𝑒(r, 𝑡) + ∇· j𝑒(r, 𝑡) = 0.
+(0.168)
+If we impose charge conservation, the divergence of (0.166) yields,
+𝜕
+𝜕𝑡[∇· D (r, 𝑡)] = 0.
+(0.169)
+The divergence of (0.165) leads to,
+𝜕
+𝜕𝑡[∇· B (r, 𝑡)] = 0.
+(0.170)
+Thus, if (0.163) and (0.164) are satisfied at time 𝑡= 0, (0.169) and (0.170) ensure that
+(0.163) and (0.164) are satisfied for all times. In effect, the two Gauss’ laws (0.163)
+and (0.164) are initial conditions for the Faraday and Ampere-Maxwell equations.
+However, this statement is only true in the continuum limit. In the discrete limit,
+
+
+===== PAGE 45 =====
+
+38
+appropriate for computations, this statement is not necessarily valid. Consequently,
+it is necessary to solve the four Maxwell equations simultaneously.
+0.6.1 Four Vectors, Minkowski Space, and Special Relativity
+The electromagnetic fields are functions of space r and time 𝑡and, thereby, residing in
+a four-dimensional space-time vector space. In this space a vector is referred to as a 4-
+vector with its first component being time-like and the other three components being
+space-like. The space-time 4-vector in terms of its components x =  𝑥0, 𝑥1, 𝑥2, 𝑥3
+is a contravariant vector, with 𝑥0 = 𝑐𝑡, and 𝑥1, 𝑥2, 𝑥3 being the usual Cartesian
+coordinates 𝑥, 𝑦, 𝑧, respectively. The corresponding vector space is the Minkowski
+space. We define a bilinear functional in real Minkowski vector space ℳ,
+𝜂: ℳ× ℳ→R.
+(0.171)
+From the discussion in Sections 0.2.6 and 0.2.6.1,
+𝜂: ℳ∗⊗ℳ∗→R,
+(0.172)
+is a covariant tensor – a metric tensor – of rank 2. It is usually referred to as Minkowski
+metric
+In what follows, we will adopt the convention that Greek indices (superscripts or
+subscripts) are 0, 1, 2, or 3, while Latin indices are 1, 2, or 3. Furthermore, 𝑥𝜇will
+represent the set  𝑥0, 𝑥1, 𝑥2, 𝑥3, 𝑒𝜈the set (𝑒0, 𝑒1, 𝑒2, 𝑒3), 𝑔𝜇𝜈a rank 2 covariant
+tensor, 𝑔𝜇𝜈a rank 2 contravariant tensor, and 𝑔𝜇
+𝜈a rank 2 mixed tensor. We will also
+use the Einstein summation convention for repeated indices; for example,
+𝑥𝜇𝑔𝜇𝜈=
+3
+∑︁
+𝜇=0
+𝑥𝜇𝑔𝜇𝜈,
+𝜈= 0, 1, 2, 3,
+𝑥𝑖𝑒𝑖=
+3
+∑︁
+𝑖=1
+𝑥𝑖𝑒𝑖.
+(0.173)
+The Minkowski space is a foundation for building the mathematical structure of
+special relativity and the Minkowski metric,
+𝜂𝜇𝜈=
+
+1
+0
+0
+0
+0
+−1
+0
+0
+0
+0
+−1
+0
+0
+0
+0
+−1
+
+(0.174)
+is an integral part of the formulation. 𝜂𝜇𝜈has the properties of a metric tensor
+discussed in Section 0.2.6.1. It is a symmetric tensor and its inverse 𝜂−1
+𝜇𝜈is 𝜂𝜇𝜈
+which is exactly the same as the right hand side of (0.174). The metric tensor does
+not depend on the choice of a coordinate system. The role of the metric tensor is
+to lower or raise the index of a vector, converting it from a contravariant vector to
+covariant vector, or vice-versa. The metric tensor is also used for raising or lowering
+
+
+===== PAGE 46 =====
+
+0.6 Maxwell Equations and Their Covariant Form
+39
+the indices of a tensor. For example,
+𝑥𝜇= 𝜂𝜇𝜈𝑥𝜈
+=⇒
+⟨𝑥𝜇| 𝑥𝜇⟩= 𝑐2𝑡2 −𝑥2 −𝑦2 −𝑧2,
+(0.175)
+for the Cartesian coordinate system. Note that the inner product can be negative;
+consequently, the Minkowski vector space is considered to be a pseudo inner product
+space. Compared to regular vector spaces discussed earlier, the Minkowski vector
+space does not have a unique zero (null) vector nor does it satisfy the triangle
+inequality.
+For two infinitesimally close events,
+𝑥𝜇= (𝑐𝑡, 𝑥, 𝑦, 𝑧) , and 𝑥𝜇+ 𝑑𝑥𝜇= (𝑐(𝑡+ 𝑑𝑡) , 𝑥+ 𝑑𝑥, 𝑦+ 𝑑𝑦, 𝑧+ 𝑑𝑧) ,
+(0.176)
+the square of the differential path length in Cartesian space is,
+𝑑𝑠2 = 𝑐2𝑑𝑡2 −𝑑𝑥2 −𝑑𝑦2 −𝑑𝑧2 = 𝑑𝑥𝜇𝜂𝜇𝜈𝑑𝑥𝜈.
+(0.177)
+The two events are spacelike if 𝑑𝑠2 < 0, timelike if 𝑑𝑠2 > 0, and lightlike if
+𝑑𝑠2 = 0. Timelike events and lightlike events can be connected causally; this is
+not true for spacelike events. In special relativity, 𝑑𝑠2 is invariant with respect to
+different inertial frames; the 4-vectors corresponding to the two events could be
+different for different inertial observers, but the space-time separation will be the
+same. Consider two different inertial observers 𝑂and 𝑂′ with 4-vectors 𝑥𝜇and 𝑥′𝜇,
+respectively, representing the same event. These two 4-vectors are connected by a
+linear transformation – Lorentz transformation Λ𝜇
+𝜈,
+𝑥′𝜇= Λ𝜇
+𝜈𝑥𝜈.
+(0.178)
+The Lorentz transformation is a linear map representing a coordinate transform in
+the 4-vector Minkowski space,
+Λ : ℳ→ℳ
+=⇒
+𝑥𝜇↦→𝑥′𝜈= Λ𝜈
+𝜇𝑥𝜇,
+(0.179)
+where 𝑥𝜇, 𝑥′𝜈∈ℳ. From (0.177) and (0.178), the invariance of 𝑑𝑠2 leads to,
+Λ𝜇
+𝜌𝜂𝜇𝜈Λ𝜈
+𝜉= 𝜂𝜌𝜉,
+(0.180)
+or, equivalently, the matrix form,
+ΛT𝜂Λ = 𝜂.
+(0.181)
+The determinant of (0.181) gives (det (Λ))2 = 1. Lorentz transformations with
+det (Λ) = 1 are referred to as proper while those with det (Λ) = −1 as improper
+transformations. From (0.180),
+𝜂00 = Λ𝜇
+0 𝜂𝜇𝜈Λ𝜈
+0
+=⇒
+
+Λ0
+0
+2
+= 1 +
+3
+∑︁
+𝑖=1
+ Λ𝑖
+0
+2 ≥1,
+(0.182)
+
+
+===== PAGE 47 =====
+
+40
+so that Λ0
+0 ≥1 or Λ0
+0 ≤−1. The former condition preserves the direction of time and
+is referred to as orthochronous; the latter does not preserve the direction of time and
+is non-orthochronous.
+Just for illustration, the Lorentz transformation (Lorentz boost) for an inertial
+frame 𝑂′ moving relative to 𝑂with a uniform speed 𝑣in the 𝑥-direction is,
+Λ𝜇
+𝜈=
+
+𝛾
+−𝛾𝛽
+0
+0
+−𝛾𝛽
+𝛾
+0
+0
+0
+0
+1
+0
+0
+0
+0
+1
+
+,
+(0.183)
+where 𝛾= 1/
+√︁
+1 −𝛽2 and 𝛽= 𝑣/𝑐.
+Any scalar function 𝜙of a 4-vector is invariant under coordinate transformations.
+Applying the chain rule for differentiation,
+𝜕𝜙
+𝜕𝑥′𝜈= 𝜕𝜙
+𝜕𝑥𝜇
+𝜕𝑥𝜇
+𝜕𝑥′𝜈
+=⇒
+𝜕
+𝜕𝑥′𝜈=
+
+Λ−1 𝜇
+𝜈
+𝜕
+𝜕𝑥𝜇.
+(0.184)
+Following the discussion in Section 0.2.4.4, we note that partial derivatives transform
+like covariant vectors. It is useful to write (0.184) in the form,
+𝜕𝜈=
+
+Λ−1 𝜇
+𝜈𝜕′
+𝜇,
+where 𝜕′
+𝜈=
+𝜕
+𝜕𝑥′𝜈, 𝜕𝜇=
+𝜕
+𝜕𝑥𝜇.
+(0.185)
+0.6.2 Covariant Form of Maxwell Equations
+The Maxwell equations in vacuum are,
+∇· E = 𝜌𝑒
+𝜖0
+,
+∇× B −1
+𝑐2
+𝜕
+𝜕𝑡E = 𝜇0j𝑒,
+(0.186)
+∇· B = 0,
+∇× E + 𝜕
+𝜕𝑡B = 0.
+(0.187)
+The right hand side of Gauss’ law and the Ampere-Maxwell equation in (0.186) have
+the source terms and are referred to as the inhomogeneous Maxwell equations. The
+Gauss’ law for magnetism and the Faraday equation in (0.187) are the homogeneous
+Maxwell equations.
+In the Cartesian Minkowski space, (0.186) can be written as,
+𝜕𝜇𝐹𝜇𝜈= 𝜇0𝐽𝜈,
+(0.188)
+where,
+
+
+===== PAGE 48 =====
+
+0.7 Unitary Representation of Maxwell Equations in Vacuum
+41
+𝐹𝜇𝜈=
+
+0
+−𝐸𝑥/𝑐
+−𝐸𝑦/𝑐
+−𝐸𝑧/𝑐
+𝐸𝑥/𝑐
+0
+−𝐵𝑧
+𝐵𝑦
+𝐸𝑦/𝑐
+𝐵𝑧
+0
+−𝐵𝑥
+𝐸𝑧/𝑐
+−𝐵𝑦
+𝐵𝑥
+0
+
+,
+(0.189)
+is an anti-symmetric, rank 2, contravariant electromagnetic field tensor,
+𝐽𝜈=
+
+𝑐𝜌𝑒, 𝑗𝑒𝑥, 𝑗𝑒𝑦, 𝑗𝑒𝑧
+
+,
+(0.190)
+is a contravariant 4-vector for charge and current densities.
+The two homogeneous Maxwell equations (0.187) are expressed in terms of
+elements of the covariant form of the electromagnetic field tensor 𝐹𝛼𝛽,
+𝜕𝜇𝐹𝜈𝜌+ 𝜕𝜈𝐹𝜌𝜇+ 𝜕𝜌𝐹𝜇𝜈= 0,
+(0.191)
+where,
+𝐹𝛼𝛽= 𝜂𝛼𝜇𝐹𝜇𝜈𝜂𝜈𝛽=
+
+0
+𝐸𝑥/𝑐
+𝐸𝑦/𝑐
+𝐸𝑧/𝑐
+−𝐸𝑥/𝑐
+0
+−𝐵𝑧
+𝐵𝑦
+−𝐸𝑦/𝑐
+𝐵𝑧
+0
+−𝐵𝑥
+−𝐸𝑧/𝑐−𝐵𝑦
+𝐵𝑥
+0
+
+.
+(0.192)
+In (0.191), 𝜇, 𝜈, and 𝜌are distinctly different, and lead to four equations (0.187).
+For example, if 𝜇= 1, 𝜈= 2, and 𝜌= 3, then (0.191) leads to the Gauss’ law
+for magnetism. The other values of the subscripts 𝜇, 𝜈, and 𝜌lead to the three
+components of the Faraday equation.
+Although it takes a bit of algebra, it is possible to show that Maxwell equations
+in vacuum are Lorentz invariant. However, at this stage, it is difficult to determine if
+the covariant form of Maxwell equations (0.188) and (0.191) can be put in a form
+similar to the non-relativistic Schr¨odinger equation. The time derivative terms from
+(0.188) and (0.191) lead to the state vector,
+|𝜓⟩=
+
+𝐸𝑥𝐸𝑦𝐸𝑧𝑐𝐵𝑥𝑐𝐵𝑦𝑐𝐵𝑧
+T .
+(0.193)
+Algebraic manipulations do not lead to the spatial variations having the form H |𝜓⟩
+as required by quantum postulate 3 in Section 0.4. But, all is not lost. The following
+section describes an insightful choice of electromagnetic field variables for which
+the Maxwell equations take on a form suitable for our purposes.
+0.7 Unitary Representation of Maxwell Equations in Vacuum
+Let us define a new set of field variables,
+F± (r, 𝑡) =
+1
+√
+2
+√𝜖0 E (r, 𝑡) ±
+𝑖
+√𝜇0
+B (r, 𝑡)
+
+,
+(0.194)
+
+
+===== PAGE 49 =====
+
+42
+which are usually referred to as Riemann-Silberstein-Weber (RSW) vectors. It should
+be noted that F+ and F−are not complex conjugate vectors since the electric and
+magnetic fields can be complex. The four Maxwell equations take on the following
+form in terms of the RSW vectors,
+∇· F± (r, 𝑡) =
+1
+√2𝜖0
+𝜌𝑒,
+(0.195)
+𝑖𝜕F± (r, 𝑡)
+𝜕𝑡
+= ± 𝑐∇× F± (r, 𝑡) −
+𝑖
+√2𝜖0
+j𝑒
+(0.196)
+If we choose the following state vector,
+|𝜓(r, 𝑡)⟩=
+
+−F+
+𝑥+ 𝑖F+
+𝑦
+F+
+𝑧
+F+
+𝑧
+F+
+𝑥+ 𝑖F+
+𝑦
+
+,
+(0.197)
+it follows from (0.195) and (0.196) that,
+𝛾𝜇𝜕𝜇|𝜓(r, 𝑡)⟩= J
+(0.198)
+where,
+𝛾0 =
+
+1 0 0 0
+0 1 0 0
+0 0 1 0
+0 0 0 1
+
+,
+𝛾1 =
+
+0
+0
+1
+0
+0
+0
+0
+1
+1
+0
+0
+0
+0
+1
+0
+0
+
+,
+𝛾2 =
+
+0 0 −𝑖
+0
+0 0
+0 −𝑖
+𝑖
+0
+0
+0
+0
+𝑖
+0
+0
+
+,
+𝛾3 =
+
+1
+0
+0
+0
+0
+1
+0
+0
+0
+0 −1 0
+0
+0
+0 −1
+
+,
+(0.199)
+and,
+J = −
+√︂
+𝜇0
+2
+
+−𝑗𝑒𝑥+ 𝑖𝑗𝑒𝑦
+𝑗𝑒𝑧−𝑐𝜌𝑒
+𝑗𝑒𝑧+ 𝑐𝜌𝑒
+𝑗𝑒𝑥+ 𝑖𝑗𝑒𝑦
+
+,
+(0.200)
+with j𝑒=   𝑗𝑒𝑥, 𝑗𝑒𝑦, 𝑗𝑒𝑧
+ in the Cartesian coordinate system. The matrices 𝛾𝜇are all
+Hermitian and unitary, and have the following properties,
+(𝛾𝜇)2 = I,
+𝛾1𝛾2 = −𝛾2𝛾1 = 𝑖𝛾3,
+𝛾2𝛾3 = −𝛾3𝛾2 = 𝑖𝛾1,
+𝛾3𝛾1 = −𝛾1𝛾3 = 𝑖𝛾2.
+(0.201)
+
+
+===== PAGE 50 =====
+
+0.7 Unitary Representation of Maxwell Equations in Vacuum
+43
+If we ignore the external charge and current densities, equation (0.198) can be cast
+in the form of a Schr¨odinger equation,27
+1
+𝑐
+𝜕
+𝜕𝑡|𝜓⟩= −𝛾𝑖
+𝜕
+𝜕𝑥𝑖|𝜓⟩.
+(0.202)
+This equation for wave propagation in vacuum is suitable for implementing on a
+quantum computer.
+If we want to describe wave propagation in a simple uniform dielectric, the speed
+of light in vacuum 𝑐is replaced by 𝑣– the speed of light in the dielectric medium.
+For a medium with permittivity 𝜖, 𝑣= 1/√𝜖𝜇0.
+27 The equation also resembles the Dirac equation for a massless particle.
+
+
+===== PAGE 51 =====
+
+44
+0.8 Quantum Lattice Algorithm for Maxwell Equations
+In this section, we will formulate a quantum lattice algorithm (QLA) which can be
+implemented on existing supercomputers and tested for accuracy and speed. The
+algorithm will be for propagation in the two-dimensional 𝑥−𝑦plane. The configu-
+ration space is covered by a uniform lattice of discrete points. The electromagnetic
+fields are prescribed at one edge of the spatial box at time 𝑡= 0, and the fields
+are evolved along the grid as a function of time. We will assume that there are no
+external sources of charge and current densities.
+The electromagnetic field vector is represented in terms of qubits,
+|𝜓(𝑥, 𝑦, 𝑡)⟩=
+
+𝑞0 (𝑥, 𝑦, 𝑡)
+𝑞1 (𝑥, 𝑦, 𝑡)
+𝑞2 (𝑥, 𝑦, 𝑡)
+𝑞3 (𝑥, 𝑦, 𝑡)
+
+.
+(0.203)
+The relation of the qubits with the electromagnetic fields is obtained from (0.197).
+The space-time evolution of the qubits is given by (0.202) which, along with (0.199),
+gives,
+𝜕
+𝜕𝑡
+
+𝑞0
+𝑞1
+𝑞2
+𝑞3
+
+= −𝜕
+𝜕𝑥
+
+𝑞2
+𝑞3
+𝑞0
+𝑞1
+
++ 𝑖𝜕
+𝜕𝑦
+
+𝑞2
+𝑞3
+−𝑞0
+−𝑞1
+
+.
+(0.204)
+In this equation we have replaced 𝑣𝑡by 𝑡, so that 𝑥, 𝑦, and 𝑡have the same dimensions.
+The evolution equation (0.202) is linear and, consequently, separable in the Cartesian
+coordinate system. In developing a QLA we can treat the 𝑥and 𝑦directions separately.
+There are two essential steps to a QLA; the first step streams the qubits from
+one lattice site to a neighboring site, and the second step “entangles” two qubits at
+a given lattice site. Consequently, we have a series of streaming and entanglement
+operators which propagate information about the electromagnetic fields along the
+two-dimensional lattice. In order to satisfy the quantum postulates, the streaming
+and entanglement operators have to be unitary. From (0.204), we note that there
+is coupling between the qubits in the time derivative and in the space derivatives:
+𝑞0 ↔𝑞2 and 𝑞1 ↔𝑞3. The unitary matrices that entangle the qubits at each lattice
+site are,
+𝐶𝑥=
+
+cos 𝜃
+0
+sin 𝜃
+0
+0
+cos 𝜃
+0
+sin 𝜃
+−sin 𝜃
+0
+cos 𝜃
+0
+0
+−sin 𝜃
+0
+cos 𝜃
+
+, 𝐶𝑦=
+
+cos 𝜃
+0
+𝑖sin 𝜃
+0
+0
+cos 𝜃
+0
+𝑖sin 𝜃
+𝑖sin 𝜃
+0
+cos 𝜃
+0
+0
+𝑖sin 𝜃
+0
+cos 𝜃
+
+, (0.205)
+where 𝜃is an entanglement angle that couples two qubits.
+The streaming operation in itself is a two-step process; the first step streams
+qubits 𝑞0 and 𝑞1 while leaving 𝑞2 and 𝑞3 unchanged, and the second step streams 𝑞2
+and 𝑞3 leaving 𝑞0 and 𝑞1 unchanged. The two pertinent streaming operators in the
+
+
+===== PAGE 52 =====
+
+0.8 Quantum Lattice Algorithm for Maxwell Equations
+45
+𝑥-direction are,
+𝑆01
+±𝑥
+
+𝑞0 (𝑥, 𝑦, 𝑡)
+𝑞1 (𝑥, 𝑦, 𝑡)
+𝑞2 (𝑥, 𝑦, 𝑡)
+𝑞3 (𝑥, 𝑦, 𝑡)
+
+=
+
+𝑞0 (𝑥± 𝑑𝑥, 𝑦, 𝑡)
+𝑞1 (𝑥± 𝑑𝑥, 𝑦, 𝑡)
+𝑞2 (𝑥, 𝑦, 𝑡)
+𝑞3 (𝑥, 𝑦, 𝑡)
+
+,
+𝑆23
+±𝑥
+
+𝑞0 (𝑥, 𝑦, 𝑡)
+𝑞1 (𝑥, 𝑦, 𝑡)
+𝑞2 (𝑥, 𝑦, 𝑡)
+𝑞3 (𝑥, 𝑦, 𝑡)
+
+=
+
+𝑞0 (𝑥, 𝑦, 𝑡)
+𝑞1 (𝑥, 𝑦, 𝑡)
+𝑞2 (𝑥± 𝑑𝑥, 𝑦, 𝑡)
+𝑞3 (𝑥± 𝑑𝑥, 𝑦, 𝑡)
+
+,
+(0.206)
+where ±𝑑𝑥corresponds to a step of one lattice site in the +𝑥or −𝑥direction. Similarly,
+we can set up the streaming operators in the 𝑦-direction: 𝑆01
+±𝑦and 𝑆23
+±𝑦.
+The interleaving of the entanglement and streaming operators in the 𝑥-direction
+is constructed as follows,
+𝑈𝑥= 𝑆01
+−𝑥𝐶𝑥𝑆01
++𝑥𝐶†
+𝑥· 𝑆23
++𝑥𝐶𝑥𝑆23
+−𝑥𝐶†
+𝑥,
+e
+𝑈𝑥= 𝑆01
++𝑥𝐶†
+𝑥𝑆01
+−𝑥𝐶𝑥· 𝑆23
+−𝑥𝐶†
+𝑥𝑆23
++𝑥𝐶𝑥.
+(0.207)
+Since the 𝑦-term in (0.204) has 𝑖multiplying it, the 𝑦sequence is a bit different,
+𝑈𝑦= 𝑆23
+−𝑦𝐶𝑦𝑆23
++𝑦𝐶†
+𝑦· 𝑆01
++𝑦𝐶𝑦𝑆01
+−𝑦𝐶†
+𝑦,
+e
+𝑈𝑦= 𝑆23
++𝑦𝐶†
+𝑦𝑆23
+−𝑦𝐶𝑦· 𝑆01
+−𝑦𝐶†
+𝑦𝑆01
++𝑦𝐶𝑦.
+(0.208)
+Finally, the time advancement from time 𝑡to 𝑡+ 𝛿𝑡(𝛿≪1) is given by,
+
+𝑞0
+𝑞1
+𝑞2
+𝑞3
+𝑡+𝛿𝑡
+= e
+𝑈𝑦𝑈𝑦e
+𝑈𝑥𝑈𝑥
+
+𝑞0
+𝑞1
+𝑞2
+𝑞3
+𝑡
+.
+(0.209)
+Continuum Limit of the Quantum Lattice Algorithm
+We need to verify that the discretization scheme used in the QLA is an appropriate
+representation of the continuum equation; in other words, is (0.209) approximately
+the same as (0.202)?
+If 𝜀≪1 is an ordering parameter, we approach the continuum limit by setting
+the entanglement angle 𝜃∼𝜀and 𝑑𝑥, 𝑑𝑦∼𝜀. Then,
+𝑈𝑥≈I4 −𝜀2
+2
+ 02
+I2
+I2
+02
+
+𝜕
+𝜕𝑥+ O
+
+𝜀3
+,
+(0.210)
+where I𝑛is the 𝑛-dimensional identity matrix and 02 is a two-dimensional null
+matrix. We symmetrize the sequence to get a second-order accurate algorithm,
+
+
+===== PAGE 53 =====
+
+46
+e
+𝑈𝑥𝑈𝑥≈I4 −𝜀2
+ 02
+I2
+I2
+02
+
+𝜕
+𝜕𝑥+ O
+
+𝜀4
+.
+(0.211)
+Similarly,
+e
+𝑈𝑦𝑈𝑦≈I4 + 𝑖𝜀2
+ 02
+I2
+−I2 02
+
+𝜕
+𝜕𝑦+ O
+
+𝜀4
+.
+(0.212)
+The small 𝜀expansions lead to,
+𝜕
+𝜕𝑡
+
+𝑞0
+𝑞1
+𝑞2
+𝑞3
+
+= −𝜕
+𝜕𝑥
+
+𝑞2
+𝑞3
+𝑞0
+𝑞1
+
++ 𝑖𝜕
+𝜕𝑥
+
+𝑞2
+𝑞3
+−𝑞0
+−𝑞1
+
++ O
+
+𝜀2
+,
+(0.213)
+which, to order 𝜀2 is the same as (0.204).28
+28 𝜀2 has been factored out to get (0.213).
+
+
+===== PAGE 54 =====
+
+0.9 Concluding Thoughts
+47
+0.9 Concluding Thoughts
+The Maxwell equations for electromagnetic waves in vacuum can be structured to be
+suitable for quantum computers by an appropriate choice of the field variables. While
+this choice of variables is not necessarily unique, the Riemann-Silberstein-Weber
+vectors are quite appropriate for waves in a uniform dielectric. Once we have Maxwell
+equations in the form of a Schr¨odinger equation, we are able to construct a quantum
+lattice algorithm in terms of qubits. The streaming and entanglement operators in
+the quantum lattice algorithm are unitary and reproduce Maxwell equations up to
+second order in the lattice spacing. The extension of this modeling to a magnetized
+plasma is of keen interest.
+The linear response of a magnetized plasma is dependent on the frequency of the
+electromagnetic wave. If the electromagnetic fields are oscillating in time with an
+angular frequency 𝜔, the time dependence of all the fields is of the form exp (−𝑖𝜔𝑡).
+Suppose that the plasma is immersed in an ambient magnetic field B0 = 𝐵0ˆz where
+𝐵0 is the magnitude of the magnetic field and ˆz is a unit vector along the Cartesian
+𝑧-direction. For a thermally cold plasma, the permittivity is a second rank tensor,
+𝜖𝑖𝑗= 𝜖0 ©­
+«
+1 + 𝜒11 −𝑖𝜒12
+0
+𝑖𝜒12
+1 + 𝜒11
+0
+0
+0
+1 + 𝜒33
+ª®
+¬
+,
+(0.214)
+where,
+𝜒11 (r, 𝜔) = −
+𝜔2
+𝑝𝑒
+𝜔2 −𝜔2𝑐𝑒
+−
+∑︁
+𝑖
+𝜔2
+𝑝𝑖
+𝜔2 −𝜔2
+𝑐𝑖
+,
+𝜒12 (r, 𝜔) = −𝜔𝑐𝑒
+𝜔
+𝜔2
+𝑝𝑒
+𝜔2 −𝜔2𝑐𝑒
++
+∑︁
+𝑖
+𝜔𝑐𝑖
+𝜔
+𝜔2
+𝑝𝑖
+𝜔2 −𝜔2
+𝑐𝑖
+,
+(0.215)
+𝜒33 (r, 𝜔) = −
+𝜔2
+𝑝𝑒
+𝜔2 −
+∑︁
+𝑖
+𝜔2
+𝑝𝑖
+𝜔2 .
+In this expression the summation is over all the ion species in the plasma; the 𝑖-th
+ion has charge 𝑍𝑖|𝑒| and mass 𝑚𝑖. The electron and ion angular plasma frequencies
+are 𝜔𝑝𝑒=
+√︁
+𝑒2𝑛𝑒/𝜖0𝑚𝑒and 𝜔𝑝𝑖=
+√︃
+𝑍2
+𝑖𝑒2𝑛𝑖/𝜖0𝑚𝑖, respectively; 𝑛𝑖is the density
+of the 𝑖-th ion species. The electron and ion angular cyclotron frequencies are
+𝜔𝑐𝑒= |𝑒|𝐵0/𝑚𝑒and 𝜔𝑐𝑖= 𝑍𝑖|𝑒|𝐵0/𝑚𝑖, respectively. The spatial dependence of
+the permittivity tensor is through the density. The electric displacement field is
+𝐷𝑖= 𝜖𝑖𝑗𝐸𝑗with 𝜖𝑖𝑗being a Hermitian matrix.
+If we could formulate an equivalent Schr¨odinger equation, it would be an eigen-
+value equation since the time dependence of the fields is prescribed. Consequently,
+we will not be able to study the temporal propagation of waves.
+In a plasma, electromagnetic waves exchange energy with electron and ions.
+From the perspective of a wave, its amplitude decreases if it imparts energy to the
+
+
+===== PAGE 55 =====
+
+48
+particles, while its amplitude grows if the energy flows from the particles to the wave.
+Concurrently, particles exchange energy through elastic collisions. Since quantum
+mechanics deals with closed systems in which total energy is conserved, developing
+a computational model with self-consistent interaction of electromagnetic waves
+and charged particles in a plasma is a difficult task. Is it possible to simplify the
+self-consistent interaction by a constructing a closed system made up of two parts;
+one part which solves Maxwell equations in a plasma while the other interacting part
+is either a sink or source of energy?
+We dealt with linear wave propagation by assuming that the response of the plasma
+– its permittivity – is a linear function of the electromagnetic field. This assumption
+allowed us to connect Maxwell equations with quantum mechanics as the Schr¨odinger
+equation is a linear equation. However, intense electromagnetic fields can modify
+the permittivity of a plasma and induce a nonlinear dependence on the intensity of
+the field. Such is the case, for example, in laser-plasma interactions. How can we
+incorporate nonlinear effects into a quantum representation of electromagnetic wave
+propagation in nonlinear dielectrics? Just to add to the challenge, the fluid description
+of a plasma, subject to electromagnetic fields, includes a convective derivative which
+is generally nonlinear. A quantum representation of the fluid model will be useful
+for implementing on a quantum computer.
+These are exciting times as we explore different and innovative strategies for
+molding classical plasma physics into a form suitable for quantum computations.
+By being able to implement and test the algorithms resulting from these studies
+in present-day classical computers, the wait for appropriate quantum computers is
+exhilarating.
+Acknowledgement
+We are deeply grateful to Ms. Julianna Mullen for a careful reading of this manuscript
+and proposing changes that have enhanced the clarity and flow of our narrative. We
+are also thankful to Professor Athanasios N. Yannacopoulos for his critical review
+of this chapter. We are grateful to Dr. Didier Benisti for reading through the chapter
+and identifying areas of improvement.
+A substantial fraction of our research on the application of quantum information
+science to classical wave propagation in plasmas is supported by the United States
+Department of Energy (Grant numbers DE-SC0021647, DE-FG02-91ER-54109,
+and DE-SC0021651), and by the EUROfusion Consortium, funded by the European
+Union via the Euratom Research and Training Programme (Grant Agreement No
+101052200 – EUROfusion).
+
+
+===== PAGE 56 =====
+
+0.10 Appendix
+49
+0.10 Appendix
+0.10.1 Euclidean Space
+The fundamental objects in a Euclidean 𝑛-space, E𝑛, are points which are 𝑛-tuples of
+real numbers 𝑋= {𝑥1, 𝑥2, . . . , 𝑥𝑛| 𝑥𝑖∈R, 𝑖= 1, 2, . . . , 𝑛}. As an example, points in
+a one-dimensional Euclidean space E1 lie on a line, while points in E2 lie in a plane.
+As is the case for physical laws, a Euclidean space is devoid of any standard origin or
+any standard basis. A Euclidean space is considered to be infinite and flat in which
+the axioms of Euclidean geometry are satisfied. Any two points in a Euclidean space
+are connected by a translation.
+If 𝑌= {𝑦1, 𝑦2, . . . , 𝑦𝑛| 𝑦𝑖∈R, 𝑖= 1, 2, . . . , 𝑛} ∈E𝑛, then
+•
+Equality: 𝑋= 𝑌if 𝑥𝑖= 𝑦𝑖for all 𝑖= 1, 2, . . . , 𝑛
+•
+Addition: 𝑋+𝑌= (𝑥1 + 𝑦1, 𝑥2 + 𝑦2, . . . , 𝑥𝑛+ 𝑦𝑛) where + is the usual arithmetic
+addition
+•
+Scalar multiplication: 𝑎𝑋= 𝑎(𝑥1, 𝑥2, . . . , 𝑥𝑛) = (𝑎𝑥1, 𝑎𝑥2, . . . , 𝑎𝑥𝑛), where 𝑎∈
+R and 𝑎𝑥𝑖is the usual arithmetic product of two real numbers
+•
+Dot product: 𝑋· 𝑌= 𝑥1𝑦1 + 𝑥2𝑦2 + · · · + 𝑥𝑛𝑦𝑛=
+𝑛Í
+𝑖=1
+𝑥𝑖𝑦𝑖
+•
+Distance function: 𝑑(𝑋,𝑌) =
+√︃
+(𝑥1 −𝑦1)2 + (𝑥2 −𝑦2)2 + · · · + (𝑥𝑛−𝑦𝑛)2.
+0.10.2 Cartesian Space
+A Cartesian space is essentially a coordinate system within a Euclidean space. In
+Cartesian space, there exists an origin and we can set up a basis set so that any point
+in the Euclidean space can be expressed in terms of the basis set. Thus, a Cartesian
+space in R𝑛is a vector space with the origin as the zero vector. The inner product
+of any two vectors in R𝑛, with an assigned basis set, is defined as in (0.113) for real
+vectors.
+0.10.3 Non-Euclidean Space, Tangent Space, and Local Description
+A non-Euclidean space is a space in which the rules of Euclidean space do not
+apply. We can essentially think of non-Euclidean spaces as spaces with curvature.
+For example, along the surface of a sphere we cannot have two parallel lines or a
+triangle whose three angles add up to 180◦– two of the basic postulates of Euclidean
+space. We will assume that any non-Euclidean space is a manifold which is locally
+Euclidean.29 For example, a small region around any given point on the surface of
+29 We will assume that the manifold is smooth and, hence, differentiable.
+
+
+===== PAGE 57 =====
+
+50
+a three-dimensional sphere (the manifold) is locally flat – the Euclidean space E2
+being the tangent plane at that point. The generalization of a tangent line at a point
+on a curve, or a tangent plane at a point on a curved surface, to higher dimensions
+is tangent space. For a 𝑛-dimensional manifold the tangent space is a 𝑛-dimensional
+vector space.
+For a locally Euclidean space we can use the machinery of the flat Cartesian
+space. However, each point on a manifold will have different basis set. In Cartesian
+space, the set of basis vectors is the same over all space. In Euclidean space, every
+coordinate system can be transformed into Cartesian coordinate system. In non-
+Euclidean space, the basis vectors can be quite different (unequal magnitudes and
+directions) along the manifold. For non-Euclidean spaces, it is convenient to consider
+differential elements within the tangent vector space just as in calculus when we
+analyze continuous functions and their derivatives, or evaluate integrals.
+Consider a vector x (𝜉) that depends on a parameter 𝜉.30 As 𝜉changes, x traces
+out a trajectory on a manifold in a 𝑛-dimensions. At some point 𝑃on the manifold,31
+any incremental changes in x, due to an incremental change in 𝜉, is in the tangent
+space at 𝑃. The local tangent space being Euclidean, we assume that the coordinates
+of x depend on 𝜉but the Cartesian basis set is independent of 𝜉. Thus,
+x (𝜉) = 𝑥1 (𝜉) e1 + 𝑥2 (𝜉) e2 + · · · + 𝑥𝑛(𝜉) e𝑛,
+(0.216)
+where {e1, e2, . . . , e𝑛} is a local Cartesian basis set. Then, for a small change 𝛿𝜉in
+𝜉within the tangent plane around 𝑃, the change in x is,
+𝛿x (𝜉) = x (𝜉+ 𝛿𝜉) −x (𝜉)
+≈
+ 𝛿𝑥1 (𝜉)
+𝛿𝜉
+e1 + 𝛿𝑥2 (𝜉)
+𝛿𝜉
+e2 + · · · + 𝛿𝑥𝑛(𝜉)
+𝛿𝜉
+e𝑛
+
+𝛿𝜉,
+(0.217)
+where 𝛿𝑥𝑖(𝜉)/𝛿𝜉is the derivative of 𝑥𝑖with respect to 𝜉. For a different set of
+Cartesian basis vectors, {˜e1, ˜e2, . . . , ˜e𝑛},
+x (𝜉) = ˜𝑥1 (𝜉) ˜e1 + ˜𝑥2 (𝜉) ˜e2 + · · · + ˜𝑥𝑛(𝜉) ˜e𝑛,
+(0.218)
+Following the notation in Section 0.2.7, the two basis sets are connected by a
+transformation tensor,32
+˜e𝑗= R𝑖
+𝑗e𝑖,
+e𝑖=
+
+R−1 𝑗
+𝑖˜e 𝑗,
+(0.219)
+˜𝑥𝑗=
+
+R−1 𝑗
+𝑖𝑥𝑖,
+𝑥𝑖= R𝑖
+𝑗˜𝑥𝑗,
+(0.220)
+where 𝑖, 𝑗= 1, 2, . . . , 𝑛. The partial derivatives of (0.220) yield,
+30 For example, 𝜉could represent time.
+31 Just as in Euclidean space, points are also fundamental objects in non-Euclidean space.
+32 We follow the Einstein summation convention.
+
+
+===== PAGE 58 =====
+
+0.10 Appendix
+51
+𝜕˜𝑥𝑗
+𝜕𝑥𝑖=
+
+R−1 𝑗
+𝑖,
+𝜕𝑥𝑘
+𝜕˜𝑥𝑙= R𝑘
+𝑙.
+(0.221)
+From the chain rule for partial derivatives,
+𝜕˜𝑥𝑗
+𝜕𝑥𝑖
+𝜕𝑥𝑖
+𝜕˜𝑥𝑙= 𝛿𝑗
+𝑙.
+(0.222)
+If we substitute the right hand side of the two equations (0.221) in the left hand side
+of (0.222), we obtain the same identity,
+
+R−1 𝑗
+𝑖R𝑖
+𝑙= 𝛿𝑗
+𝑙.
+(0.223)
+Thus, we can obtain the transformation operator from the partial derivates of the
+coordinates in the two basis sets.
+Consider a contravariant vector v (𝑋) in the basis set {e𝑖} (𝑖= 1, 2, . . . , 𝑛), with
+coordinates
+
+𝑣1 (𝑋) , 𝑣2 (𝑋) , . . . , 𝑣𝑛(𝑋)
+	
+that are functions of 𝑋=
+
+𝑥1, 𝑥2, . . . , 𝑥𝑛	
+.
+The corresponding coordinates of v in the basis set {˜e𝑖} are given by,
+˜𝑣𝑗
+e𝑋
+
+= 𝜕˜𝑥𝑗
+𝜕𝑥𝑖𝑣𝑖(𝑋) ,
+(0.224)
+where e𝑋=
+
+˜𝑥1, ˜𝑥2, . . . , ˜𝑥𝑛	
+. Equation (0.224) gives the transformation rule for con-
+travariant vectors. The transformation rule for contravariant vectors can be extended
+to a contravariant tensor of rank 𝑠,
+e𝑇𝑗1, 𝑗2,..., 𝑗𝑠
+
+e𝑋
+
+= 𝜕˜𝑥𝑗1
+𝜕𝑥𝑖1
+𝜕˜𝑥𝑗2
+𝜕𝑥𝑖2 . . . 𝜕˜𝑥𝑗𝑠
+𝜕𝑥𝑖𝑠𝑇𝑖1,𝑖2,...,𝑖𝑠,
+(0.225)
+where 𝑠≤𝑛is an integer and 𝑖𝑠, 𝑗𝑠= 1, 2, . . . , 𝑛.
+Covariant vectors are defined in dual vector space – dual to the vector space of
+contravariant vectors. Here we will follow the discussion in Sections 0.2.4.4 and
+0.2.7. For a covariant vector,
+𝔤(𝑋) = 𝑔1 (𝑋) f1 + 𝑔2 (𝑋) f2 + · · · + 𝑔𝑛(𝑋) f𝑛,
+(0.226)
+the transformation rule is,
+˜𝑔𝑗
+
+e𝑋
+
+= 𝜕𝑥𝑖
+𝜕˜𝑥𝑗𝑔𝑖(𝑋) .
+(0.227)
+From the chain rule (0.222), we notice that the transformation for the covariant vector
+(0.227) is the inverse of the transformation for the contravariant vector (0.224). This
+relationship is the same as in Section 0.2.7. The transformation of covariant and
+mixed tensors can be expressed in a form similar to that of (0.225).
+
+
+===== PAGE 59 =====
+
+52
+0.11 Bibliography
+For different topics addressed in this chapter we include a list of references. This is
+an abbreviated list as there are numerous books on each subject indicated below.
+Plasma Physics
+The material on plasma physics in Sections 0.1 and 0.9 is obtained
+•
+Abraham Bers, Plasma Physics and Fusion Plasma Electrodynamics, Volume 1,
+Oxford University Press (2016).
+Linear Algebra
+There are many superb books on linear algebra and functional analysis. Among them
+are the following,
+•
+Sheldon Axler, Linear Algebra Done Right , Fourth Edition, Springer, New York
+(2024).
+•
+Ray M. Bowen and Chow-Cheng Wang, Introduction to Vectors and Tensors,
+Volumes 1 & 2, Dover Publications, New York (2009).
+•
+P. K. Jain, O. P. Ahuja, and Khalil Ahmad, Functional Analysis, John Wiley, New
+York (1995).
+•
+Nadir Jeevanjee, An Introduction to Tensors and Group Theory for Physicists,
+Second Edition, Birkh¨auser, Boston (Springer International, New York) (2015).
+•
+Serge Lang, Linear Algebra, Addison-Wesley, Reading (Massachusetts), (1968).
+•
+Michael Reed and Barry Simon, Methods of Modern Mathematical Physics,
+Functional Analysis, Academic Press, San Diego (1980).
+•
+Steven Roman, Advanced Linear Algebra, Second Edition, Springer-Verlag, New
+York (2008).
+Quantum Mechanics
+For further reading on quantum postulates, Hilbert spaces, Dirac notation, and quan-
+tum mechanics,
+•
+Michel Le Bellac, Quantum Physics, Cambridge University Press, Cambridge
+(2006).
+•
+Robert B. Griffiths, Consistent Quantum Theory, Cambridge University Press,
+Cambridge (2002).
+•
+Chris J. Isham, Lectures on Quantum Theory: Mathematical and Structural Foun-
+dations, Imperial College Press, London (1995).
+
+
+===== PAGE 60 =====
+
+0.11 Bibliography
+53
+Quantum Computing
+•
+Michael A. Nielsen and Isaac L. Chuang, Quantum Computation and Quantum
+Information, 10𝑡ℎAnniversary Edition, Cambridge University Press, Cambridge
+(2010).
+•
+Eleanor Rieffel and Wolfgang Polak, Quantum Computing: A Gentle Introduction,
+Massachusetts Institute of Technology Press, Cambridge (2011).
+Electrodynamics and Relativity
+•
+Charles A. Brau, Modern Problems in Classical Electrodynamics, Oxford Uni-
+versity Press, Oxford (2004).
+•
+David J. Griffiths, Introduction to Electrodynamics, Fifth Edition, Cambridge
+University Press, Cambridge (2023).
+•
+John D. Jackson, Classical Electrodynamics, Third Edition, Wiley, New Jersey
+(1998).
+•
+Andrew Zangwill, Modern Electrodynamics, Cambridge University Press, Cam-
+bridge (2012).
+Unitary Representation of Maxwell Equations
+The material in Section 0.7 is based on,
+•
+Sameen Ahmed Khan, “An exact matrix representation of Maxwell’s equations,”
+Physica Scripta 71, 440-442 (2005).
+The following articles are on the Riemann-Silberstein-Weber vectors,
+•
+Iwo Bialynicki-Birula and Zofia Bialynicka-Birula, “The role of the Riemann-
+Silberstein vector in classical and quantum theories of electromagnetism,” Journal
+of Physics A: Mathematical and Theoretical 46, 053001-1-053001-32 (2013).
+•
+Michael K.-H. Kiessling and A. Shadi Tahvildar-Zadeh, “On the quantum-
+mechanics of a single photon,” Journal of Mathematical Physics 59, 112302-
+1-112303-33 (2018).
+•
+Charles T. Sebens, “Electromagnetism as Quantum Physics,” Foundations of
+Physics 49, 365-389 (2019).
+Quantum Lattice Algorithm
+The quantum lattice algorithm is discussed in the following papers and various
+references therein,
+•
+George Vahala, Linda Vahala, Min Soe, and Abhay K. Ram, “Unitary quantum
+lattice simulations for Maxwell equations in vacuum and in dielectric media,”
+Journal of Plasma Physics 86 905860518-1-905860518-17 (2020).
+
+
+===== PAGE 61 =====
+
+54
+•
+Linda Vahala, George Vahala, Min Soe, Abhay Ram, and Jeffrey Yepez, “Uni-
+tary qubit lattice algorithm for three-dimensional vortex solitons in hyperbolic
+self-defocusing media,” Communications in Nonlinear Science and Numerical
+Simulation 75, 152-159 (2019).
+Recent Publications
+The following publications are on our research related to electromagnetic wave
+propagation in plasma,
+•
+Efstratios Koukoutsis, Kyriakos Hizanidis, Abhay K. Ram, and George Vahala,
+“Quantum simulation of dissipation for Maxwell equations in dispersive media,”
+Future Generation Computer Systems 159, 221-229 (2024).
+•
+Efstratios Koukoutsis, Kyriakos Hizanidis, George Vahala, Min Soe, Linda Va-
+hala, and Abhay K. Ram, “Quantum computing perspective for electromagnetic
+wave propagation in cold magnetized plasmas,” Physics of Plasmas 30, 122108-
+1-122108-11 (2023).
+•
+Efstratios Koukoutsis, Kyriakos Hizanidis, Abhay K. Ram, and George Vahala,
+“Dyson maps and unitary evolution for Maxwell equations in tensor dielectric
+media,” Physical Review A 107, 042215-1-042215-10 (2023).
+•
+George Vahala, Min Soe, Linda Vahala, Abhay K. Ram, Efstratios Koukoutsis,
+and Kyriakos Hizanidis, “Qubit lattice algorithm simulations of Maxwell’s equa-
+tions for scattering from anisotropic dielectric objects,” Computers & Fluids 266
+106039-1-106039-9 (2023).
+•
+George Vahala, Min Soe, Linda Vahala, and Abhay K. Ram, “Two dimensional
+electromagnetic scattering from dielectric objects using quantum lattice algo-
+rithm,” available at SSRN: https://ssrn.com/abstract=3996913 or
+http://dx.doi.org/10.2139/ssrn.3996913 (2021).

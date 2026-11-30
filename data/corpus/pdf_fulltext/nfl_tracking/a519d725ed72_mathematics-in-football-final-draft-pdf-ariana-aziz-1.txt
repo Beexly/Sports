@@ -1,0 +1,114 @@
+SOURCE: C:\Users\Garrett\Downloads\mathematics-in-football-final-draft-pdf-ariana-aziz-1.pdf
+NAME: mathematics-in-football-final-draft-pdf-ariana-aziz-1.pdf
+SHA256: a519d725ed72de5be8248a8e5d680528456c91f86ab61ba9a72bfe75dafa3410
+TOPIC: nfl_tracking
+PAGES_IN_MANIFEST: 4
+EXTRACTED_CHARS: 6214
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Mathematics in Football: Modelling and Game Theory 
+ 
+ 
+Compared to more simple sports such as tennis, basketball and boxing, football is 
+much more complicated and unpredictable. Football has many different variables that 
+can affect each game, and this is why we often see a team that is considered ‘worse’ 
+than the other beating the better team in the game. Although it is an unpredictable 
+game and can be seen as quite random by the observer, football benefits from 
+mathematical models that help teams to create tactics to win future games, as well as 
+analyse previous games to improve in the next ones. These tactics are very often aided 
+by using mathematical models and statistics, which is what I’ll be exploring throughout 
+my essay.  
+ 
+Modelling: 
+The first statistic I will be exploring is expected goals, more commonly known as xG. xG 
+is one of the most common statistics used in football. It is a measure of how likely a 
+shot is to be converted into a goal. Since football is so complex, the xG model takes into 
+account a multitude of factors, which include where the goalkeeper is positioned, the 
+distance and angle to the goal, and what body part the shot was taken from. Some 
+models even take into account the position of the opponents around the shooter, as 
+this would affect the chances of the ball going in if the defender was right in front of the 
+shooter. Once considering all of these factors, the probability of scoring is generated 
+through similar shots in the past;  for example, when looking at a goal with goal angle of 
+50°, shots over a long period of time with this angle will be used to calculate the 
+probability of scoring. To show and explain a factor of the xG model further, I have 
+created a sketch of a football pitch, with a shot taken on the pitch. The green dot 
+represents where the player has taken the shot from. I have worked out the angle using 
+Pythagoras’ Theorem and the Cosine Rule. 
+ 
+ 
+
+
+===== PAGE 2 =====
+
+Rather than doing this, modellers will take into account all factors of the game, and 
+create an xG model according to the data found. All models of xG will vary slightly. One 
+example of an xG model would be using the logistic regression model. Once collecting 
+all the data, it would be inputted into a logistic regression model. Below is the logistic 
+regression model: 
+ 
+
+
+===== PAGE 3 =====
+
+This is a simpler version of the logistic regression model; when using it in football, it 
+would have a lot more variables accounted for, as I mentioned earlier. Nevertheless, it is 
+fascinating how a concept like this in mathematics is used in football for such an 
+important and commonly used statistic, the xG statistic. It is extremely relevant in 
+football, and all fans, no matter if they’re interested in maths or statistics, will be aware 
+of it. It is used on players, on teams in a single match, or on shots in a game. 
+ 
+Game Theory  
+Now, I will be discussing game theory. Game theory is a branch of mathematics that 
+studies decision making, and each decision is dependant on the actions of all players in 
+the game. As the definition explains, it links heavily with football. As I explained earlier, 
+about the xG model, each expected goal is dependent on all the players on the pitch; 
+the position of the goalkeeper, the position of the defenders and the pressure of the 
+other team. Football can be either considered a finite game, or an infinite game. A finite 
+game is a game which is played with the intention of winning and has set rules, which a 
+singular football match is. However, an infinite game is different, with rules not being 
+set, and the goal of the game is just to keep playing. This links to football as for example, 
+in the Premier League, it is very unlikely for a singular team to win each and every 
+season; they just keep playing. So, how is game theory more closely linked to football? 
+So, as most of us know, football is heavily based on tactics. So, I will be exploring game 
+theory in tactical decisions for penalties on the pitch. Penalties are very important in 
+football; a penalty could be a decider of a Champions League match, the Euros or even 
+something as big as the World Cup Final, which is coming up next year. So, is there a 
+real tactic and way to score every penalty, or is the shootout always completely 
+random? Below, there is a matrix for the shots made; whether the shooter goes left or 
+right, and whether the goalie goes left or right. We can see that when the shooter goes 
+the opposite way to the keeper, the shooter gets +1 while the keepers gets -1, and vice 
+versa.  
+
+
+===== PAGE 4 =====
+
+Since the penalty shootout is so simple, there is not much a shooter or goalie can do to 
+maximise their chances of scoring a goal. This is what we call a Nash equilibrium. A 
+Nash equilibrium is when a player can try to maximise their chances of winning through 
+strategies depending on the strategies and decisions the other players on the team 
+make. Hence, in this case, there is no Nash equilibrium because penalties are a game of 
+randomness. Overall, although penalties can be enhanced with physical characteristics 
+of a player such as their better foot or strength, the game is random, and this can be 
+shown through game theory. 
+To conclude, modelling and game theory are important areas of football that are 
+constantly used to maximise game play and to create the best tactics possible for the 
+team. In my opinion, it is incredible important to have statisticians or mathematicians 
+behind the scenes of a football team, as mathematical modelling aids teams so greatly 
+with its power to create xG statistics, and even more. 
+ 
+References: 
+ 
+Cornell.edu. (2015). The Game Theory of Soccer Penalty Kicks : Networks Course blog 
+for INFO 2040/CS 2850/Econ 2040/SOC 2090. [online] Available at: 
+https://blogs.cornell.edu/info2040/2022/09/21/the-game-theory-of-soccer-penalty-
+kicks/ [Accessed 26 Mar. 2025]. 
+Kanade, V. (2022). What Is Logistic Regression? Equation, Assumptions, Types, and Best 
+Practices. [online] Spiceworks. Available at: 
+https://www.spiceworks.com/tech/artificial-intelligence/articles/what-is-logistic-
+regression/. 
+ 
+ 

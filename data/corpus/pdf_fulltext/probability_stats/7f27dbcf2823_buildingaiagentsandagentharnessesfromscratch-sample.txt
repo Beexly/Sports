@@ -1,0 +1,2206 @@
+SOURCE: C:\Users\Garrett\Downloads\buildingaiagentsandagentharnessesfromscratch-sample.pdf
+NAME: buildingaiagentsandagentharnessesfromscratch-sample.pdf
+SHA256: 7f27dbcf2823034d7bcdcf273671afc31c49393cafb2f7a407cf6bd249de6908
+TOPIC: probability_stats
+PAGES_IN_MANIFEST: 74
+EXTRACTED_CHARS: 97201
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
+Building AI Agents and Agent Harnesses from
+Scratch
+Internals, Architecture, Algorithms and Production
+Implementation
+Steve Publications
+This book is available at
+https://leanpub.com/buildingaiagentsandagentharnessesfromscratch
+This version was published on 2026-10-29
+This is a Leanpub book. Leanpub empowers authors and publishers with the
+Lean Publishing process. Lean Publishing is the act of publishing an
+in-progress ebook using lightweight tools and many iterations to get reader
+feedback, pivot until you have the right book and build traction once you do.
+© 2026 Steve Publications
+
+
+===== PAGE 3 =====
+
+Table of Contents
+Internals, Architecture, Algorithms and Production Implementation
+1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+What You Are Really Building
+. . . . . . . . . . . . . . . . . . . . . . . . .
+2
+Why You Should Not Use a Black Box
+. . . . . . . . . . . . . . . . . . .
+3
+How This Book Is Structured
+. . . . . . . . . . . . . . . . . . . . . . . . .
+3
+What You Need to Know
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+What This Book Is Not
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+A Note on Examples and Code
+. . . . . . . . . . . . . . . . . . . . . . . .
+4
+The Central Thesis
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+Chapter 1: The Agent Mental Model
+. . . . . . . . . . . . . . . . . . . . . .
+6
+What an agent is not: dispelling the illusion of autonomous models
+6
+The harness as execution environment: orchestrating the loop
+. . .
+7
+Responsibility boundaries: model, inference runtime, harness, tools
+8
+A concrete mental model with a layered diagram
+. . . . . . . . . . . .
+10
+Why this architecture is necessary: the gap between generation and
+action
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+Chapter 2: How Large Language Models Actually Work
+. . . . . . . . .
+13
+Tokenization: how text becomes numbers the model sees
+. . . . . .
+13
+The context window: what the model “remembers” and its limits
+. .
+14
+Inference: forward passes, attention, sampling strategies
+. . . . . . .
+16
+Temperature, top-p, top-k: controlling randomness
+. . . . . . . . . .
+18
+Structured outputs and why they are difficult
+. . . . . . . . . . . . . .
+19
+The model as a stateless function: f(context) ￿tokens
+. . . . . . . . .
+21
+Chapter 3: The Model API as a Contract
+. . . . . . . . . . . . . . . . . . .
+23
+Chat completions API: the universal interface
+. . . . . . . . . . . . . .
+23
+Message roles: system, user, assistant and tool messages
+. . . . . . .
+23
+System instructions and their actual effect on behavior
+. . . . . . . .
+23
+
+
+===== PAGE 4 =====
+
+TABLE OF CONTENTS
+The OpenAI-compatible API standard and its spread
+. . . . . . . . . .
+23
+Provider-specific extensions: function calling, tool choice, reasoning
+models
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+Latency, rate limits and operational characteristics
+. . . . . . . . . . .
+24
+Chapter 4: From Prompt to Action: The Agent Execution Cycle
+. . . .
+25
+A complete execution trace of a simple agent request
+. . . . . . . . .
+25
+Step one: receiving the request and initializing state
+. . . . . . . . . .
+25
+Step two: assembling context from history, tools and prompt
+. . . .
+25
+Step three: invoking the model and receiving a response
+. . . . . . .
+25
+Step four: parsing the model response for actions
+. . . . . . . . . . .
+25
+Step five: executing tools and collecting observations
+. . . . . . . . .
+26
+Step six: feeding results back and deciding whether to continue
+. .
+26
+Step seven: the model generates the final answer
+. . . . . . . . . . . .
+26
+Termination: when the agent decides it is done
+. . . . . . . . . . . . .
+26
+What happens inside the model vs what happens inside the harness
+26
+Chapter 5: Tool Calling - From Model Output to Real Execution
+. . . .
+27
+Tool definitions: schemas, descriptions and parameters
+. . . . . . .
+27
+How models learn to generate tool calls
+. . . . . . . . . . . . . . . . . .
+27
+The tool call response format: structure and variants
+. . . . . . . . .
+27
+Parsing model outputs: JSON, function calls and structured formats
+27
+Argument validation and schema enforcement
+. . . . . . . . . . . . .
+27
+The dispatch mechanism: routing a tool name to handler code
+. . .
+28
+Returning observations to the model: formatting and context cost
+.
+28
+Chapter 6: The Prompt and Context Assembly Problem
+. . . . . . . . .
+29
+The components of agent context: system prompt, history, tools, state
+29
+Prompt templates and dynamic assembly
+. . . . . . . . . . . . . . . . .
+29
+Token budgeting: fitting everything into the window
+. . . . . . . . .
+29
+Truncation strategies: what to keep and what to drop
+. . . . . . . . .
+29
+Cost of tool schemas and history growth
+. . . . . . . . . . . . . . . . .
+29
+When the context window becomes a bottleneck
+. . . . . . . . . . . .
+30
+Chapter 7: State, Memory and Conversation Management
+. . . . . . .
+31
+Ephemeral state: the active execution context
+. . . . . . . . . . . . . .
+31
+Conversation history: storing and serializing message sequences
+. .
+31
+Message compression and summary strategies
+. . . . . . . . . . . . .
+31
+Working memory: scratchpad and intermediate state
+. . . . . . . . .
+31
+Long-term memory: vector stores and retrieval
+. . . . . . . . . . . . .
+31
+
+
+===== PAGE 5 =====
+
+TABLE OF CONTENTS
+Memory isolation: per-session vs shared knowledge
+. . . . . . . . . .
+32
+Chapter 8: Project Setup and First Contact
+. . . . . . . . . . . . . . . . .
+33
+Technology choices: why Python, why an OpenAI-compatible inter-
+face
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+Project structure: organization for a growing codebase
+. . . . . . . .
+33
+Dependency management: pinning versions
+. . . . . . . . . . . . . . .
+33
+Configuration: environment variables and config objects
+. . . . . . .
+33
+The minimal model invocation: first request and response
+. . . . . .
+33
+Error handling for model API calls
+. . . . . . . . . . . . . . . . . . . . .
+34
+Running and testing the initial setup
+. . . . . . . . . . . . . . . . . . . .
+34
+Chapter 9: The Core Message and State Types
+. . . . . . . . . . . . . . .
+35
+Message types:
+SystemMessage, UserMessage, AssistantMessage,
+ToolMessage
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+35
+Tool definitions: schema, parameters, descriptions as data structures
+35
+Agent state: history, active tools, configuration, limits
+. . . . . . . . .
+35
+Serialization: JSON, persistence and round-tripping
+. . . . . . . . . .
+35
+Type safety: using dataclasses and protocols
+. . . . . . . . . . . . . . .
+36
+Versioning: handling schema changes over time
+. . . . . . . . . . . .
+36
+Chapter 10: The Tool Registry and Dispatch System
+. . . . . . . . . . .
+37
+Tool registration: decorating or registering functions as tools
+. . . .
+37
+Schema generation: extracting JSON Schema from Python types
+. .
+37
+Tool description language: what makes a tool callable by a model
+. .
+37
+The registry data structure and lookup
+. . . . . . . . . . . . . . . . . .
+37
+Dispatch: matching tool names and routing to handlers
+. . . . . . . .
+38
+Result formatting:
+converting Python values to model-readable
+strings
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+38
+Chapter 11: The Agent Execution Loop
+. . . . . . . . . . . . . . . . . . . .
+39
+Loop design: the core while loop with exit conditions
+. . . . . . . . .
+39
+Iteration limits: preventing infinite execution
+. . . . . . . . . . . . . .
+39
+Token budgets: tracking and enforcing limits
+. . . . . . . . . . . . . .
+39
+Maximum tool calls per turn and overall
+. . . . . . . . . . . . . . . . . .
+39
+Response parsing: handling text-only, tool-call and mixed responses
+39
+Error handling within the loop
+. . . . . . . . . . . . . . . . . . . . . . . .
+40
+Graceful termination and timeout handling
+. . . . . . . . . . . . . . .
+40
+Chapter 12: Streaming, Concurrency and Async Operations
+. . . . . .
+41
+
+
+===== PAGE 6 =====
+
+TABLE OF CONTENTS
+Streaming model responses: chunked data and incremental parsing
+41
+Building streaming agents: yielding tokens and events as they arrive
+41
+Async tool execution: why some tools need await
+. . . . . . . . . . . .
+41
+Parallel tool calls: executing multiple tools concurrently
+. . . . . . .
+41
+Race conditions and ordering in parallel execution
+. . . . . . . . . . .
+42
+Cancellation: interrupting a running agent
+. . . . . . . . . . . . . . . .
+42
+Chapter 13: Persistence, Checkpoints and Durability
+. . . . . . . . . . .
+43
+Why persistence matters: crash recovery and resumption
+. . . . . .
+43
+State serialization: what to save and when
+. . . . . . . . . . . . . . . .
+43
+Checkpointing strategy: periodic vs event-driven
+. . . . . . . . . . . .
+43
+Database choices: SQLite, Postgres, key-value stores
+. . . . . . . . .
+43
+Resuming from checkpoints: restoring and continuing execution
+. .
+43
+Chapter 14: Error Handling, Retries and Fault Tolerance
+. . . . . . . .
+44
+Failure taxonomy:
+network errors, API errors, model errors, tool
+errors
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+44
+Retry policies: exponential backoff, jitter and limits
+. . . . . . . . . .
+44
+Idempotency: safe retries for tool execution
+. . . . . . . . . . . . . . .
+44
+Handling malformed model outputs
+. . . . . . . . . . . . . . . . . . . .
+44
+Fallback strategies and circuit breakers
+. . . . . . . . . . . . . . . . . .
+44
+Timeout handling at every layer
+. . . . . . . . . . . . . . . . . . . . . . .
+45
+Chapter 15: Observability, Logging and Tracing
+. . . . . . . . . . . . . .
+46
+Logging levels and what to log at each level
+. . . . . . . . . . . . . . .
+46
+Structured logging: JSON logs for machine readability
+. . . . . . . . .
+46
+Event streaming: execution events as a first-class concern
+. . . . . .
+46
+Distributed tracing: tracking requests across services
+. . . . . . . . .
+46
+Metrics: latency, token usage, error rates
+. . . . . . . . . . . . . . . . .
+46
+Debugging real agent runs: reconstructing what happened
+. . . . .
+47
+Chapter 16: Security, Sandboxing and Trust Boundaries
+. . . . . . . . .
+48
+The trust model: what is trusted and what is not
+. . . . . . . . . . . .
+48
+Prompt injection: how it works and defense strategies
+. . . . . . . .
+48
+Tool authorization: never trusting the model to respect permissions
+48
+Input validation and sanitization at every boundary
+. . . . . . . . . .
+48
+Sandboxing tool execution: containers, timeouts, resource limits
+. .
+48
+Secrets management and credential safety
+. . . . . . . . . . . . . . . .
+49
+Rate limiting and abuse prevention
+. . . . . . . . . . . . . . . . . . . . .
+49
+
+
+===== PAGE 7 =====
+
+TABLE OF CONTENTS
+Chapter 17: Performance, Cost and Resource Optimization
+. . . . . . .
+50
+Latency profiling: where time is spent in the agent loop
+. . . . . . .
+50
+Token cost optimization: concise prompts and selective context
+. .
+50
+Model selection strategies: smaller models for simpler tasks
+. . . . .
+50
+Caching strategies: prompt caching and response caching
+. . . . . .
+50
+Batch processing: running multiple agents efficiently
+. . . . . . . . .
+51
+Chapter 18: Planning, Decomposition and Control Strategies
+. . . . .
+52
+Simple reactive agents vs planning agents
+. . . . . . . . . . . . . . . .
+52
+Task decomposition: breaking problems into steps
+. . . . . . . . . . .
+52
+Plan-and-execute: generating and following a plan
+. . . . . . . . . . .
+52
+Self-reflection and self-correction patterns
+. . . . . . . . . . . . . . .
+52
+Tree-of-thoughts and graph search in agents
+. . . . . . . . . . . . . .
+52
+Chapter 19: Hierarchical Agents and Multi-Agent Systems
+. . . . . . .
+53
+Why multiple agents: specialization and isolation
+. . . . . . . . . . . .
+53
+Hierarchical architectures: manager and worker agents
+. . . . . . . .
+53
+Agent communication: protocols for inter-agent coordination
+. . .
+53
+Shared tools and shared context
+. . . . . . . . . . . . . . . . . . . . . .
+53
+Routing: choosing which agent handles which task
+. . . . . . . . . . .
+53
+Emergent complexity in multi-agent systems
+. . . . . . . . . . . . . .
+54
+Chapter 20: Retrieval-Augmented Generation and Knowledge Access
+55
+Why RAG: extending agents beyond training data
+. . . . . . . . . . . .
+55
+Chunking, embedding and indexing strategies
+. . . . . . . . . . . . . .
+55
+Retrieval as a tool vs embedded context
+. . . . . . . . . . . . . . . . . .
+55
+Reranking and relevance filtering
+. . . . . . . . . . . . . . . . . . . . . .
+55
+Grounded generation: constraining outputs to retrieved content
+. .
+55
+Evaluating retrieval quality
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+56
+Chapter 21: Long-Running Workflows and Human-in-the-Loop
+. . . .
+57
+Long-running agents vs request-response agents
+. . . . . . . . . . .
+57
+Workflow orchestration: state machines and DAGs
+. . . . . . . . . . .
+57
+Human approval gates: pausing and resuming with human input
+. .
+57
+Webhooks and callbacks for asynchronous workflows
+. . . . . . . . .
+57
+Timeout and staleness handling
+. . . . . . . . . . . . . . . . . . . . . . .
+57
+Idempotent workflow execution
+. . . . . . . . . . . . . . . . . . . . . .
+58
+Chapter 22: Evaluating Agents - Correctness, Reliability and Safety
+.
+59
+What to measure: correctness, reliability, latency, cost, safety
+. . . .
+59
+
+
+===== PAGE 8 =====
+
+Example-based evaluation: test suites for agent behaviors
+. . . . . .
+59
+Automated evaluation with model-as-judge
+. . . . . . . . . . . . . . .
+59
+Regression testing: catching breaking changes
+. . . . . . . . . . . . .
+59
+Safety evaluation: stress testing for injection and abuse
+. . . . . . . .
+60
+Observability-driven improvement
+. . . . . . . . . . . . . . . . . . . . .
+60
+Chapter 23: From Minimal Loop to Production Harness
+. . . . . . . . .
+61
+The minimal viable agent: what you can start with
+. . . . . . . . . . .
+61
+Capability tiers: what to add and when
+. . . . . . . . . . . . . . . . . .
+61
+Architecture review: the complete system
+. . . . . . . . . . . . . . . .
+61
+Common pitfalls and how to avoid them
+. . . . . . . . . . . . . . . . .
+61
+Making trade-offs: simplicity vs capability
+. . . . . . . . . . . . . . . .
+61
+Maintenance and evolution of agent systems
+. . . . . . . . . . . . . . .
+62
+Chapter 24: Open Problems and the Future of Agent Harnesses
+. . . .
+63
+Unsolved reliability problems
+. . . . . . . . . . . . . . . . . . . . . . . .
+63
+The role of improved models vs better harnesses
+. . . . . . . . . . . .
+63
+Standardization efforts and protocols
+. . . . . . . . . . . . . . . . . . .
+63
+Agent-to-agent communication and ecosystems
+. . . . . . . . . . . .
+63
+Integration with operating systems and infrastructure
+. . . . . . . .
+63
+Speculative directions and what to watch
+. . . . . . . . . . . . . . . . .
+64
+Conclusion
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+65
+References
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+66
+
+
+===== PAGE 9 =====
+
+Internals, Architecture, Algorithms and
+Production Implementation
+An AI agent is not a model. It is a harness that uses a model as a reasoning
+component within a larger execution system. This book teaches you, from first
+principles through full production implementation, what an agent harness is,
+why it exists, how it works internally and how to engineer one from the ground
+up in Python. By the end you will understand every layer of the stack, the trade-
+offs between architectural choices and you will have built a complete, runnable
+agent runtime that you can deploy, debug and extend.
+
+
+===== PAGE 10 =====
+
+Introduction
+The term AI agent is used for many different things. Sometimes it means a
+chatbot with tools. Sometimes it means a system that writes code, tests it and
+deploys it. Sometimes it means multiple specialized models talking to each
+other. Sometimes it means something that runs on your computer, reading
+your files and executing commands.
+All of these systems share one thing. None of them are just language models.
+They are systems that use language models.
+The model is a function. You give it context and it gives you tokens. It does
+not execute code. It does not call APIs. It does not manage state. It does not
+retry failed operations. It does not enforce permissions. If you want any of that
+to happen, you need to build a system around the model that does it.
+That system is the agent harness.
+What You Are Really Building
+When someone says they built an AI agent, what they actually built is:
+A loop that repeatedly calls a language model, parses its output and if the
+output contains a request to perform an action, executes that action, formats
+the result and sends it back to the model.
+This continues until the model
+produces a final answer or some limit is reached.
+Around this loop are layers of infrastructure: tools that the model can
+request, a memory system that preserves context across turns, safety guards
+that prevent unwanted actions, error handling that deals with model mistakes
+and network failures, observability that lets you see what the agent is doing
+and why and persistence that ensures the system survives crashes and can be
+audited later.
+The harness is everything except the model itself. And it is the harness, not
+the model, that determines whether your system works reliably in production.
+
+
+===== PAGE 11 =====
+
+Introduction
+3
+Why You Should Not Use a Black Box
+The AI agent landscape is full of frameworks. LangChain, LangGraph, CrewAI,
+AutoGen, Semantic Kernel, the OpenAI Agents SDK and dozens more. Each one
+wraps the core loop in abstractions, provides prebuilt integrations and lets you
+spin up a working prototype in minutes.
+There is nothing wrong with using frameworks for many tasks. But if your
+job is to design and maintain the systems your organization relies on, you need
+to understand what these frameworks are doing under the hood. You need
+to know where they add useful engineering and where they add unnecessary
+complexity.
+You need to be able to diagnose a broken agent loop, trace a
+runaway token spend, or explain why an agent made a particular decision.
+The only way to gain that understanding is to build the system yourself,
+from the ground up, without relying on someone else’s abstractions.
+That is what this book does.
+How This Book Is Structured
+The book is organized into six parts that build from foundation to production.
+Part I establishes the mental model. You will learn what an AI agent actually
+is, how large language models work at a level sufficient to reason about their
+behavior and what the model API contract looks like.
+Part II covers the core mechanics of the agent loop. You will trace through
+a complete execution lifecycle step by step, understand how tool calling works
+end to end and confront the practical challenges of context assembly, state
+management and conversation history.
+Part III is the implementation section. Starting from an empty directory,
+you will build a complete agent harness in Python. Each chapter adds a layer:
+message types, tool registry, the execution loop, streaming support, persis-
+tence and so on. Every chapter contains full, runnable code that integrates
+with the previous chapters.
+Part IV addresses production engineering.
+Error handling, retries, ob-
+servability, security, sandboxing, cost control and performance optimization.
+These are the things that separate a prototype that works in a notebook from
+a system that runs reliably for users.
+
+
+===== PAGE 12 =====
+
+Introduction
+4
+Part V explores advanced patterns. Planning and decomposition strategies,
+hierarchical and multi-agent architectures, retrieval augmented generation,
+long-running workflows with human approval gates and durable execution.
+Part VI covers evaluation and the future. How to systematically measure
+agent performance, what remains unsolved and where the field is heading.
+What You Need to Know
+This book assumes you are comfortable with programming and basic machine
+learning concepts. You should understand functions, data structures and how
+to write Python code. You should know what an API is and what JSON looks
+like. Familiarity with async programming is helpful but not required.
+You do not need to understand how transformers work in mathematical
+detail. The book explains the relevant aspects of LLMs from a user perspective:
+what the model can and cannot do, how it processes context, how it generates
+responses and what constraints you must work within.
+What This Book Is Not
+This book is not a framework tutorial.
+You will not learn the specific APIs
+of LangChain or CrewAI. You will learn the concepts that these frameworks
+implement, which will make it easier to understand any framework.
+This book is not a prompt engineering guide. While prompt design matters,
+the mechanical design of the harness matters more. A well-designed harness
+with a mediocre prompt will usually outperform a clever prompt with a broken
+harness.
+This book is not a research survey. It cites relevant research papers and
+explains their ideas, but the focus is on engineering, not on surveying the
+literature.
+A Note on Examples and Code
+The code in this book uses Python with an OpenAI-compatible API interface.
+This choice is intentional. Python is the dominant language for AI development
+
+
+===== PAGE 13 =====
+
+Introduction
+5
+and the OpenAI API format has become the de facto standard that many
+providers implement. The concepts transfer to any language and any provider.
+The code is written to be understandable, not minimal. Production code
+should be readable by other engineers who will maintain it. Every component
+is implemented explicitly rather than delegated to a library that hides how it
+works.
+The book includes full source files, not disconnected snippets. You can
+download the complete codebase, run the examples, modify them and use
+them as a starting point for your own projects.
+The Central Thesis
+The central thesis of this book is simple: the harness is the hard part.
+Models are improving rapidly. Tool calling works better. Context windows
+are larger. Response quality is higher. These improvements make individual
+model calls more reliable.
+But the system around the model does not get better automatically. Context
+limits still force hard decisions about what to keep and what to discard. Models
+still generate malformed tool calls. External APIs still fail. Prompts still get
+injected. Budgets still get exceeded. Crashes still happen.
+A production agent harness is a distributed system problem. It requires
+careful design of state management, error handling, security boundaries,
+observability and resource constraints. The more you rely on the model to
+do everything, the more fragile your system becomes. The more you enforce
+structure, validation and safety in the harness, the more robust it is.
+Understanding and building that harness is what this book is about.
+Let us begin.
+
+
+===== PAGE 14 =====
+
+Chapter 1: The Agent Mental Model
+What an agent is not: dispelling the illusion of
+autonomous models
+When a language model produces text that sounds like it is planning, deciding,
+or acting, it is tempting to attribute agency to it. The model says “I will search
+for this information” and you imagine it actually searching. It says “I should
+verify my answer” and you imagine it reflecting on its work. It says “I will call
+this function” and you imagine it executing code.
+None of this is happening.
+The model is not searching. It is not reflecting. It is not calling functions. It
+is generating the next token in a sequence based on patterns it learned during
+training.
+When you see tool calls in a model response, the model has not
+connected to any external system. It has produced text that follows a pattern
+indicating an intention to use a tool, but the actual execution happens entirely
+outside the model.
+This is not a limitation. It is by design. Language models are probabilistic
+text generators.
+They are excellent at pattern recognition, reasoning by
+analogy and producing structured outputs when prompted correctly. They
+are not execution environments. They do not have memory between calls, they
+cannot run code, they cannot access APIs and they cannot guarantee that their
+output is correct or safe.
+The confusion arises because modern models have been trained to use tools
+through function calling or tool use APIs. When you provide tool definitions,
+the model learns to generate structured requests that look like function calls.
+This makes the interaction feel more natural and the model appears more
+capable. But the mechanism is still the same: the model produces tokens and
+you interpret those tokens.
+Understanding this distinction is fundamental. Every architectural decision
+in agent design flows from the fact that the model is a reasoning component,
+not an autonomous actor.
+The harness exists precisely because the model
+cannot execute on its own.
+
+
+===== PAGE 15 =====
+
+Chapter 1: The Agent Mental Model
+7
+The harness as execution environment: orchestrating
+the loop
+An agent harness is the execution environment that sits between a user and
+a language model. It receives user requests, assembles context for the model,
+invokes the model, interprets its output, executes tools when requested, man-
+ages state across multiple turns and enforces safety constraints. The model is
+a component within this system, called repeatedly as part of a controlled loop.
+The core loop is conceptually simple:
+First, the harness receives a user request and adds it to the conversation
+history. Second, it assembles the context to send to the model, including the
+system prompt, conversation history and tool definitions. Third, it invokes the
+model API with this context. Fourth, it receives the model response. Fifth,
+it checks whether the response contains a tool call. If not, the response is
+returned to the user. If it does contain a tool call, the harness extracts the tool
+name and arguments, executes the corresponding function, formats the result,
+adds both the tool call and the result to the conversation history and repeats
+the loop from step two. This continues until the model produces a response
+without tool calls or until some limit is reached.
+This loop is the heart of every AI agent system, regardless of how sophis-
+ticated it appears. A simple chatbot with a single weather tool uses this exact
+pattern. A complex coding agent that writes, tests and deploys code uses the
+same pattern, only with more tools and more iterations. A multi-agent system
+uses this pattern in each agent, with additional mechanisms for coordination
+between agents.
+The sophistication of an agent comes from what surrounds this loop.
+Tools determine what actions the agent can perform.
+Memory determines
+what information is available across turns. Safety constraints determine what
+the agent is allowed to do.
+Planning strategies determine how the agent
+approaches complex tasks. The loop itself remains the same.
+Consider a concrete example.
+A user asks an agent to find the current
+weather in three cities and compare them. The harness sends this request to
+the model along with the tool definitions. The model generates three tool calls
+requesting weather data for each city. The harness executes all three calls,
+collects the results and sends them back to the model. The model receives the
+three weather reports and generates a comparison as text. The harness returns
+
+
+===== PAGE 16 =====
+
+Chapter 1: The Agent Mental Model
+8
+this text to the user. Three tool calls, four model invocations, one complete
+task.
+Now consider the same user asking a more complex question: research
+the history of a particular technology, find three recent developments and
+summarize their potential impact. The harness and model follow the same
+pattern, only the number of iterations and the complexity of the reasoning
+increase. The model might search for historical information, then search for
+recent developments, then search for expert analysis on each development,
+then synthesize everything into a summary. Each search is a tool call executed
+by the harness. Each synthesis step is a model invocation. The loop structure
+is identical.
+This consistency is why building a harness from scratch is practical. You
+implement the loop once, correctly, with proper error handling and safety
+constraints. Then you can give it any set of tools and any system prompt and
+it will work. The harness is general-purpose infrastructure. The tools and
+prompts are the application-specific pieces.
+Responsibility boundaries: model, inference runtime,
+harness, tools
+To design a correct agent system, you must understand where each component
+ends and the next begins. There are four distinct layers, each with specific
+responsibilities.
+The model is a stateless function that takes a sequence of tokens as input
+and produces a sequence of tokens as output. It knows nothing about the
+user, the conversation history, the tools, or the real world.
+It knows only
+the tokens it receives and the patterns it learned during training.
+Its sole
+responsibility is to generate text that is coherent and relevant to its input.
+All of its apparent capabilities, reasoning, tool use and domain knowledge, are
+emergent properties of pattern matching on its training data.
+The inference runtime is the software that executes the model. This in-
+cludes the hardware, the runtime library such as CUDA or vLLM, the tokenizer
+that converts text to tokens and back and the sampling logic that selects the
+next token based on the model’s probability distribution. The inference run-
+time handles batch processing, caching, memory management and throughput
+optimization.
+From the agent harness perspective, the inference runtime
+
+
+===== PAGE 17 =====
+
+Chapter 1: The Agent Mental Model
+9
+provides an API endpoint. You send a request and receive a response. The
+details of how the model executes are an implementation concern of the
+provider.
+The harness is the orchestration layer that implements the agent loop. It
+manages the conversation state, assembles prompts, invokes the model API,
+parses responses, executes tools, enforces limits and handles errors.
+It is
+responsible for everything except the actual text generation. The harness is
+deterministic code that implements your requirements. If you want the agent
+to respect certain constraints, they are enforced in the harness, not in the
+system prompt. If you want it to retry failed operations, the retry logic lives
+in the harness. If you want to limit token usage, the budget tracking is in the
+harness.
+The tools are the functions that give the agent the ability to interact
+with the world. Each tool has a name, a description, a schema defining its
+parameters and an implementation that performs the actual work. Tools might
+query a database, call an external API, read a file, run code, or perform any
+computation.
+The tool implementation is pure software logic.
+It does not
+know about the model or the conversation. It receives arguments and returns
+a result. The harness bridges the gap: it translates the model’s text output into
+a function call and formats the function’s result back into text for the model.
+These boundaries are not just conceptual. They define the architecture.
+Crossing them incorrectly leads to fragile systems. For example, relying on the
+model to enforce permissions, by putting “only delete files older than 30 days”
+in the system prompt, is a mistake. The model might follow this instruction,
+or it might not. The instruction should be enforced in the tool implementation
+or the harness authorization layer, where it is guaranteed to be checked every
+time.
+Similarly, relying on the model to validate its own tool arguments is a
+mistake. The harness should validate arguments against the tool schema before
+execution, returning structured errors to the model when validation fails. The
+model can generate invalid JSON, hallucinate parameters, or provide the wrong
+types. The harness catches these errors and lets the model try again.
+These boundaries also define the trust model. The harness is trusted code.
+The model is not. External data retrieved by tools is not. User input is not.
+Every piece of data that crosses from an untrusted source into a trusted
+component must be validated.
+The model’s output is untrusted data that
+
+
+===== PAGE 18 =====
+
+Chapter 1: The Agent Mental Model
+10
+happens to be highly structured and useful. It must be treated accordingly.
+A concrete mental model with a layered diagram
+Visualizing the system as layers helps clarify how the components interact.
+Here is the complete stack from bottom to top:
+The infrastructure layer at the bottom consists of hardware, networking
+and operating systems. This layer is managed by the deployment environment.
+The inference layer sits above infrastructure. It runs the model weights
+and provides an API endpoint. This might be a cloud provider API like OpenAI,
+Anthropic, or Google, or it might be a self-hosted model on your own hardware.
+The inference layer receives JSON requests containing tokens and returns
+JSON responses containing generated tokens.
+The harness layer sits above inference. This is your code. It implements the
+agent loop, manages state, executes tools and enforces policies. The harness
+makes requests to the inference API and handles the responses.
+The tools layer sits alongside the harness. Tools are functions registered
+with the harness. When the model requests a tool call, the harness looks up
+the tool by name and executes its handler function. Tools may interact with
+external services: databases, APIs, file systems, or other software systems.
+The application layer sits at the top. This is where the system interacts
+with users. The application layer receives user requests and passes them to
+the harness. It also receives the harness’s final response and presents it to the
+user. In some designs the application and harness are the same process. In
+others they are separate services communicating over an API.
+Here is what happens when a user request flows through this stack. The
+application layer receives a user message and passes it to the harness. The har-
+ness adds the message to the conversation history and assembles the context
+to send to the model, including the system prompt, conversation history and
+tool definitions. The harness sends this context to the inference layer via the
+model API. The inference layer runs the model and returns generated tokens.
+The harness receives these tokens and parses them. If the tokens contain only
+text, the harness returns the text to the application layer, which presents it
+to the user. If the tokens contain a tool call, the harness extracts the tool
+name and arguments, validates them, executes the corresponding tool handler,
+
+
+===== PAGE 19 =====
+
+Chapter 1: The Agent Mental Model
+11
+receives the result and formats it as a tool response message. The harness then
+repeats the loop, sending the updated conversation to the model.
+Each layer communicates with adjacent layers through well-defined inter-
+faces. The inference layer uses a standard API format such as the OpenAI Chat
+Completions API or the Anthropic Messages API. The tool interface is typically
+a typed function signature with a JSON Schema.
+The application interface
+depends on the deployment: a web API, a CLI, or a desktop application.
+This layered architecture makes the system modular and testable. You can
+swap models without changing harness code. You can add or remove tools
+without changing the loop. You can change the application interface without
+changing the harness. Each layer can be tested independently.
+Why this architecture is necessary: the gap between
+generation and action
+Why not let the model do everything? Why not give it direct access to tools
+and let it call them itself?
+Because the model cannot execute code. It cannot make HTTP requests. It
+cannot open files. It cannot interact with any system in the real world. All it
+can do is produce text.
+Some might argue that this distinction is artificial. After all, if the model
+generates a tool call and you execute it, is that not the same as the model
+executing it? No. The model has generated a request for execution. You, the
+harness, have chosen to honor that request. The harness is the component
+that actually performs the action and the harness can validate, reject, modify,
+or log the action. The model has no such authority.
+This gap between generation and action is the reason agent harnesses exist.
+Without a harness, a model is limited to producing text. With a harness, a
+model can drive actions in the real world. The harness is the bridge between
+the model’s generative capabilities and the deterministic logic required for
+reliable execution.
+Consider what would happen without this architecture.
+Suppose you
+could give a model direct access to your database, your file system and your
+deployment pipeline. The model could write SQL queries directly. It could
+create and delete files. It could trigger deployments. Sounds powerful. But
+
+
+===== PAGE 20 =====
+
+Chapter 1: The Agent Mental Model
+12
+what prevents it from generating a DROP TABLE statement? What prevents
+it from accidentally deleting the wrong file? What prevents it from deploying
+untested code? What prevents an attacker who manipulates the input from
+hijacking the model’s actions?
+The harness provides these protections.
+It mediates every action.
+It
+validates every request. It logs every execution. It enforces every constraint.
+The model proposes actions through generated text, but the harness decides
+whether to execute them, based on rules that are guaranteed to be followed.
+This is not a limitation imposed by technology. It is a fundamental property
+of how we should design systems that combine probabilistic components
+with deterministic requirements. The model is probabilistic. Its outputs are
+uncertain and occasionally wrong. The actions it drives might have real-world
+consequences. Therefore the component that executes those actions must be
+deterministic and reliable. That component is the harness.
+The harness architecture also solves practical problems that would be
+impossible to solve if the model executed directly. Token budgets must be
+tracked in code, not in prompts.
+Context windows must be managed by
+truncating or summarizing history. Retries must be implemented with backoff
+and idempotency checks.
+Errors must be caught and logged.
+These are
+engineering requirements that deterministic code handles well and language
+models handle poorly.
+The architecture is necessary not because models are weak, but because
+the requirements for production systems are strong. A model can generate
+plausible reasoning, but it cannot guarantee correctness.
+A harness can
+enforce correctness guarantees. The two work best when each does what it
+does well: the model reasons and proposes, the harness validates and executes.
+This division of labor defines modern AI agent design. Every production
+system that uses AI agents implements some form of this architecture, whether
+it calls it a harness, a runtime, an orchestrator, or a framework. Understanding
+this architecture, its boundaries and its necessity is the foundation for every-
+thing that follows.
+In the next chapter we will dive deeper into the language model itself,
+understanding the mechanics of inference, tokens and context windows that
+constrain and enable everything the harness does.
+
+
+===== PAGE 21 =====
+
+Chapter 2: How Large Language
+Models Actually Work
+Tokenization: how text becomes numbers the model
+sees
+Before a language model can process any text, that text must be converted
+into tokens.
+Tokens are the basic units the model operates on, analogous
+to words but not identical. Understanding tokenization is essential because
+it determines how context is represented, how much space different inputs
+consume and sometimes why the model behaves unexpectedly.
+Tokenization works by dividing text into subword units using a vocabulary
+learned during training.
+The vocabulary might contain fifty thousand to a
+hundred thousand tokens. Common words like “the” or “and” are usually single
+tokens. Rare words or complex technical terms are broken into smaller pieces.
+For example, “unhappiness” might become [“un”, “happi”, “ness”] and a technical
+term like “transformer” might become a single token or two depending on the
+vocabulary.
+Different models use different tokenizers. The most common algorithms
+are Byte Pair Encoding (BPE), WordPiece and SentencePiece. These algorithms
+work similarly: they start with individual characters and iteratively merge
+frequent character sequences into larger tokens. The result is a vocabulary
+that efficiently represents common patterns while remaining flexible enough
+to handle rare words.
+The tokenizer converts input text to a list of integer IDs, one per token.
+The model processes these IDs. When generating output, the model produces
+IDs and the tokenizer converts them back to text. This round-trip conversion
+happens in every model call and is fast enough that its cost is negligible
+compared to the inference itself.
+For agent harness engineers, tokenization matters in three ways. First, it
+determines context window usage. A sentence might use ten words but fifteen
+
+
+===== PAGE 22 =====
+
+Chapter 2: How Large Language Models Actually Work
+14
+tokens, or vice versa. Precise token counting requires using the same tokenizer
+the model uses. Second, token boundaries affect how the model processes text.
+If a word is split across tokens, the model sees the pieces separately. Third,
+special tokens have specific meanings. Models use special tokens to mark the
+beginning of text, the end of turns, the presence of tool definitions and other
+structural elements. Understanding these tokens helps you construct prompts
+that the model interprets correctly.
+Consider how tokenization affects context management. The OpenAI gpt-
+4o model uses a tokenizer where the average English word is about 1.3 tokens.
+A thousand-word document is roughly one thousand three hundred tokens.
+A context window of 128000 tokens can hold approximately 100000 words of
+text. This is a lot, but not infinite. An agent conversation with tool calls can
+consume tokens rapidly because tool call messages include structured data.
+Each tool definition in the context counts toward the limit. Each tool call and
+its result counts toward the limit. A long-running agent session can exhaust
+the context window after a few dozen iterations.
+The harness must manage this constraint. It needs to track token usage
+accurately, decide when to truncate history and ensure that critical infor-
+mation remains within the window.
+Token counting libraries like tiktoken
+provide functions to count tokens using the same tokenizer as specific models.
+Using the correct tokenizer is important. Counting tokens with a different
+tokenizer than the model uses can lead to incorrect estimates and context
+window violations.
+The context window: what the model “remembers” and
+its limits
+The context window is the maximum number of tokens the model can process
+in a single request. It includes all input tokens and all generated tokens. If your
+request exceeds the context window, the API returns an error. If the generated
+output would exceed it, the model stops generating.
+The context window is not memory in the human sense. The model does not
+“remember” things from one request to the next. Each request is independent.
+If you want the model to know something from a previous turn, you must
+include it in the current request’s context.
+This is why the agent harness
+
+
+===== PAGE 23 =====
+
+Chapter 2: How Large Language Models Actually Work
+15
+maintains conversation history and includes it in every API call: to give the
+model the appearance of continuity.
+Context windows vary widely across models and providers. Early GPT-3
+models had a limit of 4096 tokens. GPT-4 increased this to 8192 and later to
+128000. Anthropic Claude models started at 100000 tokens and now support
+up to 200000 tokens in some variants. Open source models like Llama 3.1
+support up to 128000 tokens. The trend is toward larger windows, but they
+are still bounded.
+A larger context window is not a free feature. It increases computational
+cost because attention mechanisms must process more tokens.
+The cost
+grows quadratically with context length in naive attention, though modern
+implementations use optimizations like flash attention to reduce this to near-
+linear.
+Providers charge more for larger context windows.
+For an agent
+harness, context size directly affects both latency and cost.
+The context window also has practical limitations beyond raw size. Long
+contexts dilute the model’s attention. When important information is buried
+thousands of tokens from the end of the context, the model may miss it or
+treat it as less relevant.
+This is sometimes called the “lost in the middle”
+phenomenon. Empirical studies have shown that models tend to pay more
+attention to content near the beginning and end of the context, with reduced
+attention to the middle section.
+This effect matters for agent design. If you place tool definitions at the
+beginning of the context and the conversation grows very long, the model may
+forget details about the tools or confuse them. Some providers address this by
+caching tool definitions separately or by providing mechanisms to keep certain
+content accessible regardless of context position. Understanding where your
+information sits in the context helps you predict how reliably the model will
+use it.
+For the harness, context management involves several decisions.
+How
+much history to keep? How to summarize older messages when the context
+grows too large? How to prioritize important information? A common strategy
+is to keep the system prompt and tool definitions intact, retain the most
+recent N messages in full and summarize or truncate older messages. More
+sophisticated strategies track which information is still relevant to the current
+task and evict information that is no longer needed.
+Context windows are one of the most significant constraints in agent design.
+
+
+===== PAGE 24 =====
+
+Chapter 2: How Large Language Models Actually Work
+16
+They force trade-offs between history depth, tool availability and response
+quality. A good harness manages context efficiently, ensuring that the model
+always has the information it needs while staying within limits.
+Inference: forward passes, attention, sampling strategies
+When the harness sends a request to a model, several things happen inside the
+inference runtime before tokens appear in the response. Understanding this
+process helps explain model behavior, latency characteristics and why certain
+prompt designs work better than others.
+The input tokens are first converted to embeddings, which are dense vec-
+tors that represent each token in a high-dimensional space. These embeddings
+capture semantic information: similar words have similar embeddings. The
+embeddings then pass through the model’s transformer layers.
+Each transformer layer applies self-attention, which allows every token
+to consider information from every other token. The attention mechanism
+computes a weighted combination of all token embeddings for each position.
+The weights determine how much each token “attends to” other tokens. For
+example, in the sentence “The cat sat on the mat because it was comfortable,”
+the word “it” attends strongly to “cat” because the attention weights encode
+that relationship.
+After attention, each position passes through a feed-forward network that
+transforms the representation further.
+This pattern repeats across many
+layers, typically dozens. Each layer refines the representation, allowing the
+model to build increasingly abstract features.
+The final layer produces logits, which are raw scores for every token in the
+vocabulary at each position. These logits are converted to probabilities using
+a softmax function. The probabilities represent the model’s estimate of how
+likely each token is to appear next in the sequence.
+For generation, the model is autoregressive: it generates one token at a time
+and each new token becomes part of the input for the next step. The process
+starts with the prompt tokens. The model computes probabilities for the next
+token. A token is selected using a sampling strategy. That token is appended
+to the sequence. The model then computes probabilities for the token after
+that, using the extended sequence. This continues until the model generates a
+special end-of-sequence token or reaches the maximum token limit.
+
+
+===== PAGE 25 =====
+
+Chapter 2: How Large Language Models Actually Work
+17
+This step-by-step process explains why inference is slow.
+Each token
+requires a full forward pass through all transformer layers. Generating a re-
+sponse of 500 tokens requires 500 forward passes. Providers optimize this with
+techniques like key-value caching, which stores intermediate attention results
+to avoid recomputing them for each new token.
+Even with optimizations,
+generating tokens takes measurable time.
+The sampling strategy determines how tokens are selected from the prob-
+ability distribution. The simplest strategy is greedy sampling: always choose
+the token with the highest probability. This produces deterministic output, but
+it can be repetitive and overly cautious because the model always follows the
+most likely path.
+Temperature controls how much randomness is introduced. At tempera-
+ture 0, the behavior is equivalent to greedy sampling. At higher temperatures,
+the probabilities are rescaled to make them more uniform, increasing the
+chance that less probable tokens are selected. A temperature of 0.7 is com-
+mon for general tasks. Higher temperatures produce more creative but less
+coherent output. Lower temperatures produce more focused but potentially
+repetitive output.
+Top-p (nucleus) sampling is another common strategy. Instead of sampling
+from all tokens, top-p sampling considers only the smallest set of tokens whose
+cumulative probability exceeds a threshold p. For example, with top-p of 0.9,
+the model samples from the tokens that together account for 90 percent of the
+probability mass. This focuses sampling on plausible tokens while still allowing
+variation.
+Top-k sampling limits the choice to the k most probable tokens, then
+samples uniformly or proportionally among them. This prevents extremely
+unlikely tokens from being selected while maintaining diversity.
+Many providers combine these strategies. A common configuration uses
+temperature of 0.7 with top-p of 0.9. For agent tasks that require reliability,
+lower temperatures (0.1 to 0.5) are often better because they reduce the chance
+of erratic behavior. When using tool calling, low temperature helps ensure that
+the model generates well-formed tool requests rather than creative variations
+that fail to parse.
+For the harness engineer, understanding inference means understanding
+latency characteristics. The first token takes longer to generate because the
+model must process the entire prompt.
+This is called time-to-first-token
+
+
+===== PAGE 26 =====
+
+Chapter 2: How Large Language Models Actually Work
+18
+latency. Subsequent tokens arrive more quickly because the model can reuse
+cached computations. This pattern matters for streaming responses, where
+the user sees tokens as they are generated.
+It also means that longer prompts are more expensive and slower. Each
+additional token in the context increases the computation for every generated
+token. An agent that accumulates hundreds of tool calls and responses in its
+context will see increasing latency and cost over time. This is another reason
+why context management is critical.
+Temperature, top‐p, top‐k: controlling randomness
+The sampling parameters are one of the few direct controls the harness has
+over model behavior. Using them correctly can significantly improve agent
+reliability.
+Temperature scales the logits before applying softmax.
+Mathematically,
+it divides each logit by the temperature value before exponentiation.
+At
+temperature 1.0, the original probabilities are preserved.
+At temperature
+below 1.0, high-probability tokens become relatively more likely, making the
+distribution sharper and the output more focused. At temperature above 1.0,
+the distribution flattens, making the output more diverse and less predictable.
+For agent tasks, temperature choice depends on the phase of execution.
+During planning phases where the model generates reasoning traces, a moder-
+ate temperature (0.5 to 0.7) can produce more creative reasoning paths. During
+tool call generation, a lower temperature (0.1 to 0.3) is safer because you want
+the model to generate valid, predictable tool requests. During final answer
+generation, a moderate temperature can make responses more natural.
+Some agents dynamically adjust temperature based on context. A common
+pattern is to use low temperature for structured outputs like tool calls and
+higher temperature for natural language generation. The harness can imple-
+ment this by setting the temperature parameter differently for each API call.
+Top-p sampling provides a complementary control.
+By focusing on the
+most probable tokens, it reduces the chance of generating nonsensical output
+while still allowing variation. A top-p of 0.95 is commonly used as a reasonable
+default. For very reliable behavior, top-p of 0.9 or lower further restricts the
+sampling space.
+
+
+===== PAGE 27 =====
+
+Chapter 2: How Large Language Models Actually Work
+19
+Top-k is less commonly adjusted by users because choosing a good k value
+requires understanding the token probability distribution. A k value of 40 to
+100 is common. Many providers use top-k internally as part of their default
+behavior.
+For structured output tasks, temperature and top-p interact with the
+model’s tendency to follow patterns. When the prompt clearly demonstrates a
+format, such as a tool call structure, low temperature helps the model adhere
+to that format. High temperature increases the chance that the model deviates
+from the expected structure, generating malformed JSON or incorrect tool
+names.
+This interaction is important for agent harness design. If your agent relies
+on the model generating parseable tool calls, you should use conservative
+sampling parameters. If the model frequently generates malformed output at
+a particular temperature, lowering the temperature is often the simplest fix.
+Some modern providers offer structured output modes that guarantee the
+response matches a specified schema. These modes effectively use very low
+temperature and additional internal constraints to ensure output correctness.
+When available, structured output modes can simplify harness logic by remov-
+ing the need for extensive post-generation validation.
+Structured outputs and why they are difficult
+One of the central challenges in agent harness design is getting the model to
+produce structured output that can be parsed and executed reliably. Tool calls
+are structured output. Any request for the model to generate JSON, a list, or a
+specific format is structured output.
+The fundamental difficulty is that language models are trained to generate
+free-form text, not structured data. Their training objective is to predict the
+next token, not to produce valid JSON or follow a schema. When you ask a
+model to generate structured output, you are relying on pattern matching and
+instruction following, which work well most of the time but not always.
+The model might generate invalid JSON due to missing quotes, trailing
+commas, or unbalanced brackets. It might use a field name that is similar but
+not identical to what you specified. It might omit required fields or include un-
+expected fields. These errors are common enough that any production harness
+must validate the model’s structured output and handle failures gracefully.
+
+
+===== PAGE 28 =====
+
+Chapter 2: How Large Language Models Actually Work
+20
+There are several techniques for improving structured output reliability.
+The first is careful prompt design. When defining tool schemas in the prompt,
+use clear, unambiguous names and descriptions. Provide examples of valid tool
+calls if the model supports few-shot prompting. The clearer the pattern, the
+more reliably the model will follow it.
+The second technique is sampling parameter tuning. As discussed, lower
+temperature reduces the chance of structural deviations. For critical struc-
+tured outputs, use temperature close to 0.1 or 0.2.
+The third technique is validation and recovery. The harness should validate
+the model’s output against the expected schema. When validation fails, the
+harness can return an error message to the model describing what went wrong
+and asking it to try again. Most modern models handle this correction well,
+producing valid output on the second attempt.
+The fourth technique is using structured output modes when available.
+OpenAI offers a “strict” mode for tool calling that enforces schema compliance.
+Anthropic offers similar capabilities through its tool use API. These modes
+use internal mechanisms to constrain the model’s output, providing stronger
+guarantees than prompt-based approaches alone.
+Even with all these techniques, structured output is not guaranteed to be
+perfect. The harness must be defensive. It should expect malformed output
+and handle it without crashing.
+A robust agent harness treats the model’s
+output as potentially incorrect input that must be validated before use.
+This reality shapes many design decisions. Tools should have simple, robust
+schemas that the model can reliably generate.
+Complex nested schemas
+increase the chance of errors. Required fields should have sensible defaults
+when possible. Parameter types should be simple: strings, numbers, booleans
+and arrays of these. Avoid complex type unions or conditional schemas that
+are difficult for the model to reason about.
+The difficulty of structured output is one reason why some agent architec-
+tures avoid direct tool calling entirely. Instead of asking the model to generate
+structured requests, these systems use specialized parsers or separate models
+for extraction tasks. While direct tool calling is convenient, understanding its
+limitations helps you design fallback strategies when it fails.
+
+
+===== PAGE 29 =====
+
+Chapter 2: How Large Language Models Actually Work
+21
+The model as a stateless function: f(context) →tokens
+All the details discussed so far converge on a single, fundamental insight: the
+model is a stateless function. Given the same input context, it produces output
+tokens based on probability distributions derived from its training. It does not
+maintain any internal state between calls.
+Formally, the model is f(context) ￿tokens, where context is a sequence
+of tokens and tokens is a sequence of generated tokens.
+Every time the
+harness calls the model, it is invoking this function with a new context. The
+model knows nothing about previous calls unless that information is explicitly
+included in the context.
+This has profound implications for agent design. It means the harness is
+responsible for all state management. Conversation history, tool execution
+results, user preferences, task progress: all of this must be tracked by the
+harness and included in the context when relevant.
+The model does not
+remember anything.
+It also means that agent behavior is deterministic with respect to context,
+up to the randomness introduced by sampling. If you use temperature 0 and
+send the same context to the model twice, you will get the same output both
+times (assuming the model weights have not changed). This property is useful
+for debugging and testing. If an agent produces unexpected behavior, you can
+inspect the context that was sent and the response that was received. You can
+reproduce the same interaction by sending the same context again.
+The stateless nature of the model also means that each call is independent.
+There is no risk of state leakage between users or sessions, provided the
+harness manages contexts correctly.
+If you accidentally include one user’s
+conversation in another user’s context, the model will treat that information
+as relevant and may incorporate it into its response. The harness must ensure
+that contexts are properly isolated.
+For agent persistence, the stateless model simplifies deployment.
+You
+can scale the number of model API calls horizontally because each call is
+independent. You do not need to maintain any state on the model side. All state
+lives in the harness, where it can be stored in databases, caches, or memory as
+needed.
+The function view also clarifies what information the model has access to.
+The model sees only what is in the context window. If the harness does not
+
+
+===== PAGE 30 =====
+
+Chapter 2: How Large Language Models Actually Work
+22
+include something in the context, the model cannot use it. This means the
+harness controls what the model knows at any given moment. Designing what
+information to include and exclude is a central task in agent engineering.
+Understanding the model as a stateless function is the key to designing
+correct, reliable agent systems.
+It reminds you that the model is a tool,
+not an autonomous system. Everything that makes the agent work reliably
+must be implemented in the harness:
+state management, error handling,
+safety constraints, retries, logging and every other piece of infrastructure that
+production systems require.
+The next chapter examines the interface through which the harness inter-
+acts with the model: the API contract that defines how requests are formatted,
+how responses are structured and how tool definitions and tool calls are
+communicated between the harness and the inference runtime.
+
+
+===== PAGE 31 =====
+
+Chapter 3: The Model API as a
+Contract
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Chat completions API: the universal interface
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Message roles: system, user, assistant and tool messages
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+System instructions and their actual effect on behavior
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The OpenAI‐compatible API standard and its spread
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Provider‐specific extensions: function calling, tool
+choice, reasoning models
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 32 =====
+
+Chapter 3: The Model API as a Contract
+24
+Latency, rate limits and operational characteristics
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 33 =====
+
+Chapter 4: From Prompt to Action: The
+Agent Execution Cycle
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+A complete execution trace of a simple agent request
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Step one: receiving the request and initializing state
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Step two: assembling context from history, tools and
+prompt
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Step three: invoking the model and receiving a response
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Step four: parsing the model response for actions
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 34 =====
+
+Chapter 4: From Prompt to Action: The Agent Execution Cycle
+26
+Step five: executing tools and collecting observations
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Step six: feeding results back and deciding whether to
+continue
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Step seven: the model generates the final answer
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Termination: when the agent decides it is done
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+What happens inside the model vs what happens inside
+the harness
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 35 =====
+
+Chapter 5: Tool Calling ‐ From Model
+Output to Real Execution
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Tool definitions: schemas, descriptions and parameters
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+How models learn to generate tool calls
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The tool call response format: structure and variants
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Parsing model outputs: JSON, function calls and
+structured formats
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Argument validation and schema enforcement
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 36 =====
+
+Chapter 5: Tool Calling - From Model Output to Real Execution
+28
+The dispatch mechanism: routing a tool name to handler
+code
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Returning observations to the model: formatting and
+context cost
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 37 =====
+
+Chapter 6: The Prompt and Context
+Assembly Problem
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The components of agent context: system prompt,
+history, tools, state
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Prompt templates and dynamic assembly
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Token budgeting: fitting everything into the window
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Truncation strategies: what to keep and what to drop
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Cost of tool schemas and history growth
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 38 =====
+
+Chapter 6: The Prompt and Context Assembly Problem
+30
+When the context window becomes a bottleneck
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 39 =====
+
+Chapter 7: State, Memory and
+Conversation Management
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Ephemeral state: the active execution context
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Conversation history: storing and serializing message
+sequences
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Message compression and summary strategies
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Working memory: scratchpad and intermediate state
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Long‐term memory: vector stores and retrieval
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 40 =====
+
+Chapter 7: State, Memory and Conversation Management
+32
+Memory isolation: per‐session vs shared knowledge
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 41 =====
+
+Chapter 8: Project Setup and First
+Contact
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Technology choices: why Python, why an
+OpenAI‐compatible interface
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Project structure: organization for a growing codebase
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Dependency management: pinning versions
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Configuration: environment variables and config objects
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The minimal model invocation: first request and
+response
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 42 =====
+
+Chapter 8: Project Setup and First Contact
+34
+Error handling for model API calls
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Running and testing the initial setup
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 43 =====
+
+Chapter 9: The Core Message and
+State Types
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Message types: SystemMessage, UserMessage,
+AssistantMessage, ToolMessage
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Tool definitions: schema, parameters, descriptions as
+data structures
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Agent state: history, active tools, configuration, limits
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Serialization: JSON, persistence and round‐tripping
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 44 =====
+
+Chapter 9: The Core Message and State Types
+36
+Type safety: using dataclasses and protocols
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Versioning: handling schema changes over time
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 45 =====
+
+Chapter 10: The Tool Registry and
+Dispatch System
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Tool registration: decorating or registering functions as
+tools
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Schema generation: extracting JSON Schema from
+Python types
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Tool description language: what makes a tool callable by
+a model
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The registry data structure and lookup
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 46 =====
+
+Chapter 10: The Tool Registry and Dispatch System
+38
+Dispatch: matching tool names and routing to handlers
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Result formatting: converting Python values to
+model‐readable strings
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 47 =====
+
+Chapter 11: The Agent Execution Loop
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Loop design: the core while loop with exit conditions
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Iteration limits: preventing infinite execution
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Token budgets: tracking and enforcing limits
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Maximum tool calls per turn and overall
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Response parsing: handling text‐only, tool‐call and
+mixed responses
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 48 =====
+
+Chapter 11: The Agent Execution Loop
+40
+Error handling within the loop
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Graceful termination and timeout handling
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 49 =====
+
+Chapter 12: Streaming, Concurrency
+and Async Operations
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Streaming model responses: chunked data and
+incremental parsing
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Building streaming agents: yielding tokens and events as
+they arrive
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Async tool execution: why some tools need await
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Parallel tool calls: executing multiple tools concurrently
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 50 =====
+
+Chapter 12: Streaming, Concurrency and Async Operations
+42
+Race conditions and ordering in parallel execution
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Cancellation: interrupting a running agent
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 51 =====
+
+Chapter 13: Persistence, Checkpoints
+and Durability
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Why persistence matters: crash recovery and
+resumption
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+State serialization: what to save and when
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Checkpointing strategy: periodic vs event‐driven
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Database choices: SQLite, Postgres, key‐value stores
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Resuming from checkpoints: restoring and continuing
+execution
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 52 =====
+
+Chapter 14: Error Handling, Retries
+and Fault Tolerance
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Failure taxonomy: network errors, API errors, model
+errors, tool errors
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Retry policies: exponential backoff, jitter and limits
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Idempotency: safe retries for tool execution
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Handling malformed model outputs
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Fallback strategies and circuit breakers
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 53 =====
+
+Chapter 14: Error Handling, Retries and Fault Tolerance
+45
+Timeout handling at every layer
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 54 =====
+
+Chapter 15: Observability, Logging and
+Tracing
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Logging levels and what to log at each level
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Structured logging: JSON logs for machine readability
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Event streaming: execution events as a first‐class
+concern
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Distributed tracing: tracking requests across services
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Metrics: latency, token usage, error rates
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 55 =====
+
+Chapter 15: Observability, Logging and Tracing
+47
+Debugging real agent runs: reconstructing what
+happened
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 56 =====
+
+Chapter 16: Security, Sandboxing and
+Trust Boundaries
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The trust model: what is trusted and what is not
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Prompt injection: how it works and defense strategies
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Tool authorization: never trusting the model to respect
+permissions
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Input validation and sanitization at every boundary
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Sandboxing tool execution: containers, timeouts,
+resource limits
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 57 =====
+
+Chapter 16: Security, Sandboxing and Trust Boundaries
+49
+Secrets management and credential safety
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Rate limiting and abuse prevention
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 58 =====
+
+Chapter 17: Performance, Cost and
+Resource Optimization
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Latency profiling: where time is spent in the agent loop
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Token cost optimization: concise prompts and selective
+context
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Model selection strategies: smaller models for simpler
+tasks
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Caching strategies: prompt caching and response
+caching
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 59 =====
+
+Chapter 17: Performance, Cost and Resource Optimization
+51
+Batch processing: running multiple agents efficiently
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 60 =====
+
+Chapter 18: Planning, Decomposition
+and Control Strategies
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Simple reactive agents vs planning agents
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Task decomposition: breaking problems into steps
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Plan‐and‐execute: generating and following a plan
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Self‐reflection and self‐correction patterns
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Tree‐of‐thoughts and graph search in agents
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 61 =====
+
+Chapter 19: Hierarchical Agents and
+Multi‐Agent Systems
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Why multiple agents: specialization and isolation
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Hierarchical architectures: manager and worker agents
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Agent communication: protocols for inter‐agent
+coordination
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Shared tools and shared context
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Routing: choosing which agent handles which task
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 62 =====
+
+Chapter 19: Hierarchical Agents and Multi-Agent Systems
+54
+Emergent complexity in multi‐agent systems
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 63 =====
+
+Chapter 20: Retrieval‐Augmented
+Generation and Knowledge Access
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Why RAG: extending agents beyond training data
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Chunking, embedding and indexing strategies
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Retrieval as a tool vs embedded context
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Reranking and relevance filtering
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Grounded generation: constraining outputs to retrieved
+content
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 64 =====
+
+Chapter 20: Retrieval-Augmented Generation and Knowledge Access
+56
+Evaluating retrieval quality
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 65 =====
+
+Chapter 21: Long‐Running Workflows
+and Human‐in‐the‐Loop
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Long‐running agents vs request‐response agents
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Workflow orchestration: state machines and DAGs
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Human approval gates: pausing and resuming with
+human input
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Webhooks and callbacks for asynchronous workflows
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Timeout and staleness handling
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 66 =====
+
+Chapter 21: Long-Running Workflows and Human-in-the-Loop
+58
+Idempotent workflow execution
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 67 =====
+
+Chapter 22: Evaluating Agents ‐
+Correctness, Reliability and Safety
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+What to measure: correctness, reliability, latency, cost,
+safety
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Example‐based evaluation: test suites for agent
+behaviors
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Automated evaluation with model‐as‐judge
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Regression testing: catching breaking changes
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 68 =====
+
+Chapter 22: Evaluating Agents - Correctness, Reliability and Safety
+60
+Safety evaluation: stress testing for injection and abuse
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Observability‐driven improvement
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 69 =====
+
+Chapter 23: From Minimal Loop to
+Production Harness
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The minimal viable agent: what you can start with
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Capability tiers: what to add and when
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Architecture review: the complete system
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Common pitfalls and how to avoid them
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Making trade‐offs: simplicity vs capability
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 70 =====
+
+Chapter 23: From Minimal Loop to Production Harness
+62
+Maintenance and evolution of agent systems
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 71 =====
+
+Chapter 24: Open Problems and the
+Future of Agent Harnesses
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Unsolved reliability problems
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+The role of improved models vs better harnesses
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Standardization efforts and protocols
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Agent‐to‐agent communication and ecosystems
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+Integration with operating systems and infrastructure
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 72 =====
+
+Chapter 24: Open Problems and the Future of Agent Harnesses
+64
+Speculative directions and what to watch
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 73 =====
+
+Conclusion
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.
+
+
+===== PAGE 74 =====
+
+References
+This content is not available in the sample book. The book can be purchased on
+Leanpub at https://leanpub.com/buildingaiagentsandagentharnessesfromscratch.

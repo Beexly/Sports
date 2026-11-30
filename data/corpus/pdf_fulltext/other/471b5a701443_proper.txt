@@ -1,0 +1,1306 @@
+SOURCE: C:\Users\Garrett\Downloads\proper.pdf
+NAME: proper.pdf
+SHA256: 471b5a701443b6fd62d1cd766991cbcf516de63f29597e62d86f214a26e26c50
+TOPIC: other
+PAGES_IN_MANIFEST: 26
+EXTRACTED_CHARS: 69405
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Forecaster evaluation as model comparison
+Edgar C. Merkle & Ronald D. Flores
+University of Missouri
+Abstract
+In applications involving human forecasters, proper scoring rules such as the
+Brier score or logarithmic score are the gold standards for forecaster eval-
+uation. They provide incentives for forecaster honesty; they are simple to
+compute; they are well studied; and they provide a mechanism for forecaster
+selection and aggregation. But these scoring rules are somewhat inflexible
+and cannot immediately handle various attributes of forecasting data, in-
+cluding missing forecasts and nested forecasts. In light of these issues, we
+consider the scoring of forecasters via statistical models that are grounded in
+the logarithmic scoring rule. We specifically discuss the connection between
+model log-likelihoods and the logarithmic scoring rule, which allows us to
+apply theoretical results from the statistics literature to human forecaster
+evaluation. We use publicly-available data from the Good Judgment Project
+to illustrate the flexibility of model-based evaluations and to compare these
+evaluations to traditional approaches. We also consider implications for fore-
+caster selection, recalibration, and aggregation.
+Introduction
+Strictly proper scoring rules, including the Brier score and logarithmic score, are com-
+monly used in practice to evaluate human forecasters (e.g., Bickel, 2007; Petropoulos et al.,
+2020). Gneiting and Raftery (2007) even remark that “propriety is essential in scientific
+and operational forecast evaluation.” The scoring rules result in one-number summaries of
+each forecaster, allowing us to weight, select, and order forecasters. But it is not always
+straightforward to adapt these scoring rules to situations commonly encountered in prac-
+tice, where, e.g., forecasters respond to the same question multiple times, forecasters fail
+to respond to certain questions, and forecasters respond to a small number of questions.
+Statistical models, on the other hand, are useful for handling all of these situations in a
+principled fashion, but they can be complex and difficult for decision makers to trust and
+understand.
+The authors acknowledge the IARPA ACE and HFC programs, as well as the Good Judgment Project,
+all of which influenced this work.
+Correspondence to Edgar Merkle, University of Missouri.
+Email:
+merklee@missouri.edu.
+
+
+===== PAGE 2 =====
+
+FORECASTER MODEL COMPARISON
+2
+The use of complex statistical methods in forecasting was recently considered by
+Goodwin (2022), who states that researchers “should consider whether their method and
+its output are likely to be acceptable and transparent to its intended users, who may not
+be mathematicians or statisticians.” Related to this line of thinking, Bo, Budescu, Lewis,
+Tetlock, and Mellers (2017) recently developed a model-based approach to evaluating fore-
+casters, where the specific evaluation was directly tied to the Brier score (via sufficient
+statistics). The idea is that a statistical model can be made more transparent when it is
+theoretically linked to the Brier score, because the Brier score is generally acceptable to
+forecast consumers.
+Here we pursue a similar idea, describing a model-based approach to forecast eval-
+uation that is more flexible than that of Bo et al. (2017), while remaining theoretically
+linked to simple scoring rules. We specifically study the fact that a statistical model’s log-
+likelihood can be viewed as an instantiation of the logarithmic scoring rule, allowing us to
+build models that are directly related to the popular logarithmic score. This result allows
+us to evaluate forecasters via statistical models while ensuring that the evaluations do not
+stray too far from strictly proper scoring rules. The result also allows us to draw from the
+statistical literature on model comparison in order to inform human forecaster evaluation,
+which is useful due to the depth of the statistical literature.
+Many technical details underlying forecasts and log-likelihoods have already received
+attention in the statistics literature, with Gneiting and Raftery (2007) being perhaps the
+most comprehensive and well known (also see Dawid & Musio, 2014). But that literature
+often considers a very general scenario that may involve, e.g., distributional forecasts of time
+series, whereas we focus here on human forecasters reporting probability judgments. We
+specifically focus on forecasters who report point estimates of the probability of discrete,
+non-repeatable events, as may be observed in geopolitical forecasting tournaments or in
+general knowledge tests. Forecaster evaluation via statistical models helps us examine the
+extent to which forecasters’ judgments are informative about event outcomes, while handling
+the practical limitations of traditional scoring rules that were mentioned in the introduction.
+In the following pages, we first define notation and mention relevant properties of
+proper scoring rules. We then describe how traditional forecaster evaluation via scoring
+rules can be viewed as a special case of statistical modeling. This allows us to segue to
+the statistical literature on model comparison, drawing on results and recommendations
+from that literature to inform human forecaster comparison.
+Finally, we illustrate the
+utility of our statistical modeling approach using data from the IARPA ACE forecasting
+tournament. We illustrate the model’s use in forecaster evaluation, selection, recalibration,
+and aggregation.
+Scoring rules
+Let f ∈[0, 1] be a point probability forecast of some event and let d ∈{0, 1} indicate
+whether or not the event in question was realized (1 if yes, 0 if no; for simplicity, we assume
+that there are only two possible outcomes). We further define p to be the “true” probability
+of the outcome. Then a strictly proper scoring rule g(f, d) is one whose expected value,
+Ed[g(f, d)], is minimized (or maximized) if and only if f = p. In other words, the forecaster
+can expect to receive the best score by reporting the true probability of occurrence. Thus,
+the forecaster is incentivized to report their honest belief of the true probability.
+
+
+===== PAGE 3 =====
+
+FORECASTER MODEL COMPARISON
+3
+A proper (not strictly proper) scoring rule is one where Ed[g(f, d)] is minimized (max-
+imized) if f = p. That is, a forecaster can expect to receive the best score by reporting
+the truth, but they can also receive the best score by reporting probabilities other than
+the truth. The incentives for honesty remain, but they may be viewed as weaker incen-
+tives than those associated with a strictly proper scoring rule. While an infinite number of
+proper scoring rules exist (e.g., Merkle & Steyvers, 2013), a few are very commonly used
+in practice, including the Brier, logarithmic, and misclassification scores (see Bickel, 2007).
+For a question with 2 possible outcomes, these rules can be defined as
+Brier = 2 × (f −d)2
+Log = −log(df + (1 −d)(1 −f))
+Misclass = d × 1(f < .5) + (1 −d) × 1(f ≥.5),
+where 1() is an indicator function that equals 1 if the condition in parentheses is satisfied
+and 0 otherwise.
+For all three of these scores, the best possible value is 0, and values
+larger than 0 are worse.
+The Brier and logarithmic scores are strictly proper, whereas
+the misclassification score is only proper: regardless of a forecaster’s closeness to the true
+probability, any forecasts on the same side of 50% will receive the same score (with varied
+handling of forecasts of exactly .5).
+The above scoring rules are asymptotically guaranteed to select a forecaster reporting
+“true” probabilities, but the number of questions required to achieve this asymptotic result
+can be large. Further, as mentioned in the introduction, these simple equations do not im-
+mediately work in practice when some forecasters have missing data, when some forecasters
+report judgments at different points in time, or when some forecasters update their original
+forecasts.
+An additional issue, arising from the psychology literature, involves the fact that
+scoring rules treat reported forecasts as probabilities, which is questionable when humans are
+making the judgments. For example, Wallsten (1974) considers axiomatic approaches that
+relate subjective probability to choice and concludes “it has not yet been established that
+human opinion can be properly represented by a probability function, and we expect that
+often that will not be the case” (p. 66). This result has been echoed by many others (e.g., de
+Zeeuw & Wagenaar, 1974; Erev, Wallsten, & Budescu, 1994; Kadane & Fischhoff, 2013; Por
+& Budescu, 2017; Powell, 2021; Wallsten & Budescu, 1983). A related literature shows that
+human probability judgments are often miscalibrated, sub-/super-additive, or otherwise
+incoherent (e.g., Lichtenstein & Fischhoff, 1977; Lichtenstein, Fischhoff, & Phillips, 1982;
+Mandel, 2008; McKenzie, 1998; Van Zandt, 2000; Vickers, Burt, Smith, & Brown, 1985;
+Wallsten & Budescu, 1983; Wallsten & González-Vallejo, 1994; Wright, Rowe, Bolger, &
+Gammack, 1994). Human judgments can be related to the probability of event occurrence,
+without being coherent probabilities themselves.
+Log scoring as a statistical model
+Considering these issues, we can use statistical models to provide flexibility in fore-
+caster evaluation.
+This leads us to focus on the logarithmic scoring rule, because it is
+directly related to the log-likelihoods that are used in statistical modeling.
+
+
+===== PAGE 4 =====
+
+FORECASTER MODEL COMPARISON
+4
+Adding subscripts to our earlier notation, let i index forecasters and let j index
+questions. Then the log scoring rule can be viewed as the log-likelihood associated with a
+Bernoulli model:
+dj ∼Bernoulli(fij) for all i, j,
+(1)
+where forecaster i’s overall score is then the sum (or average) of negative log-likelihoods
+across j.
+We propose to expand this basic model for the purposes outlined earlier in the paper.
+In general, the expanded family of models can be written as
+dj ∼Bernoulli(h(fij)) for all i, j,
+(2)
+for some function h() that is chosen for the data application at hand.
+The (negative)
+log score arising from this model is then −dj log(h(fij)) −(1 −dj) log(1 −h(fij)). This
+score is based on the reported forecasts fij but can also involve other covariates and model
+parameters through h().
+As a simple, initial example of the proposal, consider the idea of scoring forecast-
+ers based on the extent to which their judgments are predictive of outcomes in a simple
+linear model. This is in contrast to the traditional log score, which treats judgments as
+probabilities. Our simple linear model resembles a logistic regression:
+dj ∼Bernoulli(ˆpij) for all i, j
+(3)
+logit(ˆpij) = b0 + b1 × logit(fij),
+(4)
+where b0 and b1 are free parameters that adjust reported forecasts to be maximally predictive
+of outcomes. These parameters are estimated across all forecasters in the equation above,
+though they could also be unique to each individual forecaster.
+Model considerations
+Is it a good idea to score forecasters according to the model from Equation (3)?
+The model admits the viewpoint that forecaster judgments are related to outcomes, but
+do not correspond exactly to probabilities. For example, forecasters whose judgments are
+all restricted to the range (.8, .9) could achieve good scores, so long as they assign lower
+values to events with dj = 0 than to dj = 1. This may reduce forecaster burden, in that
+forecasters only need to worry about consistently assigning judgments to events, as opposed
+to assigning coherent probabilities to events.
+Aside from practical issues, there are some technical issues associated with use of
+the model from Equation (3). The intercept b0 can account for the base rate of dj = 1,
+which may lead all forecasters to achieve decent scores regardless of their judgments. But
+the general model from Equation (2) permits the flexibility to evaluate forecasters in any
+number of other manners. For example, we might assume that the forecaster is uncertain
+about their reported probabilities, and that their forecast for question j is related to the
+mean of an uncertainty distribution:
+dj ∼Bernoulli(ˆpij) for all j
+(5)
+logit(ˆpij) ∼N(bi × logit(fij), σ),
+(6)
+
+
+===== PAGE 5 =====
+
+FORECASTER MODEL COMPARISON
+5
+where bi is a free parameter that adjusts forecaster i’s judgments to better correspond to
+the outcomes. Related models have been used in the past for forecast aggregation (e.g.,
+Baron, Mellers, Tetlock, Stone, & Ungar, 2014; Merkle, 2010; Merkle, Saw, & Davis-Stober,
+2020; Satopää et al., 2014; Turner, Steyvers, Merkle, Budescu, & Wallsten, 2014) and for
+studying empirical results related to overconfidence and calibration (e.g., Attali, Budescu,
+& Arieli-Attali, 2020; Budescu & Johnson, 2011; Erev et al., 1994). For this model, if bi = 1
+and σ = 0, we are comparing forecasters via the simple logarithmic scoring rule. If these
+parameters are estimated, then the estimated model’s log-likelihood is a logarithmic score
+that has been adjusted for a forecaster’s distributional uncertainty. This adjustment for
+uncertainty/noise is especially relevant due to recent, related results from Satopää, Salikhov,
+Tetlock, and Mellers (2021), who find that noise reduction often leads to improved forecaster
+performance.
+Along with the models considered above, we could also imagine models that decom-
+pose σ to account for covariates such as question topic and temporal effects, or a joint
+model of all forecasters that has a unique variance component for each question. We do not
+endorse any one of these models as being preferable for all situations, but rather illustrate
+the possibilities of the general framework throughout the paper.
+Forecaster evaluation as model comparison
+The modeling framework allows us to more easily draw on the statistical model com-
+parison literature for forecaster evaluation. This literature even addresses use of the simple
+logarithmic scoring rule. For example, Gneiting and Raftery (2007) discuss the fact that the
+difference between the two forecasters’ log-scores is equivalent to the log of the Bayes factor
+(when the forecasters are equally plausible a priori). This is because the log score has no
+free parameters, so there is no need to worry about overfitting or cross-validation. In other
+words, the in-sample logarithmic scores can be expected to approximate the out-of-sample
+scores because we did not fit a model to the data in the first place.
+More generally, forecaster comparison under the framework from Equation (2) be-
+comes a model comparison problem. We noted earlier that, under strictly proper scoring
+rules, a forecaster reporting the true probabilities (i.e., an “oracle” forecaster) will receive
+the best score in the long run. In the model comparison literature, this focus on the oracle
+forecaster is sometimes called an “M-closed” scenario (Bernardo & Smith, 1994), which
+amounts to assuming that the true model is present among the pool of candidate models.
+If we assume M-closed, it is natural to evaluate the extent to which various metrics select
+the oracle forecaster, as opposed to other forecasters. But the model comparison literature
+makes the point that we seldom see M-closed in practice (e.g., Kelter, 2021; Navarro, 2019;
+Vehtari, Simpson, Yao, & Gelman, 2019), instead having an “M-open” scenario where the
+true model is not in the set of candidates. In this case, predictive accuracy and general-
+izability are often favored over selection of the true model. This may lead us to the use
+of cross-validation metrics and information criteria for forecaster evaluation, as opposed to
+traditional scoring rules.
+Models with free parameters specifically allow us to compute information criteria like
+WAIC (Watanabe, 2010) and PSIS-LOO (Vehtari, Gelman, & Gabry, 2017), which are
+based on leave-one-out cross-validation. As with simple scoring rules, each forecaster can
+receive a WAIC or PSIS-LOO score, and those scores are used to compare forecasters. An
+
+
+===== PAGE 6 =====
+
+FORECASTER MODEL COMPARISON
+6
+alternative option, which we do not consider here due to computational difficulty, is to
+compare forecasters via a log-likelihood that is marginal across all model parameters. This
+marginal log-likelihood is commonly used to compute the Bayes factor, and Dawid and
+Musio (2015) and Dawid, Musio, and Columbu (2017) have considered its use in forecasting
+as well as its relation to other proper scoring rules.
+Our metrics are computed via Bayesian models, which allow us to explicitly consider
+uncertainty in forecaster comparison. This uncertainty provides a mechanism for stating
+that forecasters are equally good, which is not immediately available when we use simple
+scoring rules.
+Bayesian information criteria like WAIC and PSIS-LOO, as well as their
+associated uncertainties, can be computed for general models via the loo package for R
+(Sivula, Magnusson, & Vehtari, 2020; Vehtari et al., 2017).
+Prior work on model-based scoring
+The connection between scoring rules and models has already been considered by Bo
+et al. (2017), who developed an item response model of forecasts that is directly connected
+to a strictly proper scoring rule. Their model was devised so that the sufficient statistics for
+the forecaster proficiency parameters (which are used to evaluate forecasters) involved the
+forecasters’ Brier scores. Thus, forecasters could be told that they would be evaluated via
+Brier scores, despite the fact that the evaluation was actually based on a statistical model.
+We use a similar idea here, with our approach differing because we evaluate forecasters via
+the model’s likelihood, as opposed to parameter estimates. This allows us to more easily
+make use of the model selection literature, and it provides flexibility because we do not
+require the parameters’ sufficient statistics to involve any specific quantities.
+We reiterate that our modeling framework is useful because simple scoring rules often
+require modifications to work in practice. For example, in the recent IARPA-sponsored
+ACE and HFC forecasting tournaments, the Brier score was the core metric. That score
+had to be adjusted to respect all the aspects of the forecasting tournament, such as the
+fact that forecasts for a single question were reported over multiple days, the fact that
+forecasters did not respond to all questions, and the fact that different questions were open
+for different periods of time (further details are in Example 2 below). Forecaster training
+modules from these tournaments (e.g., Chang, Chen, Mellers, & Tetlock, 2016; Warnaar et
+al., 2012) included discussion of the simple Brier score and ways to improve it, despite the
+fact that a modified version of the Brier score was ultimately used in scoring. We think
+that, under the model-based forecaster evaluations proposed here, the logarithmic score
+can play a similar role. Forecasters could be trained on the simple logarithmic score, with
+a model-based log score being used for the evaluation. We further explore this issue in
+Example 2 below. But first, we use a simpler dataset to illustrate the idea of our approach.
+Example 1: Noisy Judgments
+To illustrate and compare model-based forecaster evaluations to simple scoring rules,
+we use data from the Good Judgment Project that were collected during the IARPA ACE
+forecasting tournament (Good Judgment Project, 2016; Mellers et al., 2014). The data
+come from Year 2 of the tournament, which is the year that Good Judgment’s forecasts
+were so accurate that the other teams in the tournament were de-funded.
+The dataset
+
+
+===== PAGE 7 =====
+
+FORECASTER MODEL COMPARISON
+7
+contains a variety of “superforecasters” (e.g., Tetlock & Gardner, 2016), which are human
+forecasters whose reported forecasts were exceptionally accurate.
+This means that the
+human forecasters in this dataset are some of the best that we could hope to observe in any
+dataset. The data are publicly available at the link in the Computational Details section
+at the end of this paper.
+Method
+To make our model-based evaluations as similar as possible to evaluations via scoring
+rules, we subsetted the data to remove missing forecasts and forecasts that were updated
+over time. We specifically subsetted the data to 24 forecasters who responded to all 111
+two-alternative, “resolved” questions in the data (a resolved question is one with a definitive,
+verifiable outcome). Sixteen of these forecasters were designated as superforecasters during
+this year of the tournament.
+For forecasters who provided multiple forecasts on the same question (i.e., forecasters
+who update their forecasts over time), we kept only the first forecast reported. This subset-
+ting of the data surely means that the results will be different, as compared to scoring all
+forecasts for all forecasters in the data. But this is also the cleanest comparison, because we
+need to introduce extra assumptions (both in the model and in the scoring rule) to handle
+all the complexities associated with the full dataset. This is further considered in Example
+2 below.
+In the dataset, there are 26 instances where a forecaster incorrectly reports a proba-
+bility of 1 and receives a log score of ∞; 9 out of 24 forecasters receive one of these scores.
+This supports the idea that forecasters’ judgments should not be automatically treated as
+probabilities. We address the issue here by converting every judgment of 1 to a judgment of
+.999, and every judgment of 0 to a judgment of .001, which allows for scoring via both mod-
+els and the log scoring rule. But we mention in passing that more sophisticated model-based
+approaches have been proposed here (e.g., Kleinjans & Van Soest, 2014), which assume that
+the observed forecast is an “internal” judgment that has been rounded and censored. The
+log-likelihood underlying such a model then defines an alternative scoring method, relative
+to what has been proposed here.
+We fit the model from Equation (5) to the data, where the bi parameters had a
+hierarchical prior of
+bi ∼N(µb, σb).
+Our prior distributions on these hyperparameters and the remaining model parameter were
+then intended to be mildly informative, ruling out implausible parameter values:
+µb ∼N(1, 2)
+σb ∼Exponential(0.7)
+σ ∼Exponential(0.7)
+where the normal distributions are parameterized via standard deviations. For a sensitivity
+analysis of these prior distributions, see the appendix.
+We used the R package brms (Bürkner, 2017) to estimate the model via the Hamilto-
+nian Monte Carlo methods implemented in Stan (Stan Development Team, 2017), sampling
+
+
+===== PAGE 8 =====
+
+FORECASTER MODEL COMPARISON
+8
+Figure 1. Mean log score versus mean model log-likelihood for 24 Good Judgment fore-
+casters. Error bars depict 90% posterior intervals of each forecaster’s mean log-likelihood
+(taken across questions).
+0.5
+0.6
+0.7
+0.4
+0.6
+0.8
+1.0
+Mean log score
+Mean model log−likelihood
+4 chains of parameters for 1,000 iterations each, after 1,000 warmup iterations.
+Chain
+convergence was inspected via the usual routes, including trace plots, Rhat statistics, and
+effective sample sizes. All these metrics implied that the chains were stable and that they
+had converged to the posterior distribution.
+Results
+Our results focus on how the model-based scores compare to the simple logarithmic
+scores, and how various aspects of the model influence the resulting scores. We examine
+these ideas in separate sections below.
+Simple scores vs. model scores.
+We begin with Figure 1, which compares each
+forecaster’s mean logarithmic score (x-axis) to model-based score (log-likelihood; y-axis).
+Each point represents a forecaster, and the error bars represent posterior uncertainty in
+forecasters’ model-based scores (which is easily obtained from the MCMC samples). We
+observe a strong relationship between the simple scores and the model-based scores, which
+is to be expected from the discussion earlier in the paper. The model-based uncertainty esti-
+mates provide a mechanism for declaring forecasters to be approximately equal in accuracy;
+an example would be the two forecasters in Figure 1 with the best (lowest) scores.
+The model scores are more compressed than the simple scores because the model pa-
+rameters adjust the reported forecasts based on their relationships with the outcomes. That
+
+
+===== PAGE 9 =====
+
+FORECASTER MODEL COMPARISON
+9
+Figure 2. Model-based adjustments to reported probabilities, by forecaster.
+0.00
+0.25
+0.50
+0.75
+1.00
+0.00
+0.25
+0.50
+0.75
+1.00
+Reported probability
+Adjusted probability
+Figure 3.
+Forecaster judgments (y-axis) for each question (x-axis), for two forecasters
+whose evaluations changed when moving from a simple log score to a model-based log
+score. Questions are ordered along the x-axis from hard to easy.
+Forecaster 1
+Forecaster 2
+0.00
+0.25
+0.50
+0.75
+1.00
+P(Realized outcome)
+
+
+===== PAGE 10 =====
+
+FORECASTER MODEL COMPARISON
+10
+Figure 4.
+Comparison of model-based log scores for a model with intercept fixed to 0,
+versus a model with random intercepts. Error bars depict 90% posterior intervals of each
+forecaster’s mean log-likelihood (taken across questions).
+0.4
+0.5
+0.6
+0.7
+0.4
+0.5
+0.6
+0.7
+Log score, intercept fixed to 0
+Log score, random intercept
+is, the model adjusts the reported forecasts to better resemble probabilities. The estimated
+adjustments are shown in Figure 2, where each line represents a different forecaster. The x-
+axis represents reported forecasts, and the y-axis represents the adjusted forecasts. We see
+that some forecasters receive lines that are nearly straight and diagonal, meaning that their
+forecasts receive almost no adjustment. Other forecasters have inverse S-shaped curves,
+meaning that their extreme forecasts are adjusted to be less extreme. These curves are
+similar to the recalibration methods that have been proposed and studied in other papers
+(e.g., Baron et al., 2014; Turner et al., 2014).
+The simple and model-based log scores in Figure 1 show the largest differences for
+forecasters with the worst (largest) scores, which are the four points that are highest on the
+y-axis and furthest to the right on the x-axis. Focusing on those four points, we see that the
+person with the worst simple score jumped past the other three points in the model-based
+scores. We can also see that one forecaster has virtually no uncertainty in their model-based
+score. To further illustrate the model’s behavior here, Figure 3 shows the raw forecasts
+from both of these forecasters. In the figure, Forecaster 1 is the point from Figure 1 with
+virtually no uncertainty, while Forecaster 2 is the point from Figure 1 that has the worst
+simple log score. Both panels of Figure 3 are set up so that larger probabilities represent
+better forecasts. We see that Forecaster 1 consistently receives mediocre scores by reporting
+probabilities near .5, whereas Forecaster 2 uses the full probability scale and produces some
+
+
+===== PAGE 11 =====
+
+FORECASTER MODEL COMPARISON
+11
+Figure 5. Comparison of PSIS-LOO scores under the two models. Each point represents a
+forecaster.
+100
+120
+140
+160
+100
+120
+140
+160
+0−intercept model
+Free−intercept model
+forecasts that are exceptionally good, along with some forecasts that are exceptionally bad.
+The model is able to attribute some of Forecaster 2’s exceptional forecasts to noise, meaning
+that some of their worst log scores are not quite as bad under the model. In contrast,
+because Forecaster 1 nearly always reports judgments of .5, the model cannot account for
+this performance via noise.
+Scores under model variations.
+When we presented the model earlier in the
+paper, we mentioned that the intercept could account for the base rate of event occurrence,
+independently of the forecaster judgments. Here, we explicitly show how the logarithmic
+scores under our proposed model (with intercepts fixed to 0) compare to the scores under
+a model with a free intercept that varies by forecaster. Figure 4 provides a comparison of
+model scores, with scores from the “no-intercept” model on the x-axis and scores from the
+random intercept model on the y-axis. There are two error bars per point because both
+model-based scores have uncertainty associated with them. We see that the scores from
+both models are highly correlated, which implies that even the random intercept model
+provides evaluations that are similar to the simple logarithmic score. The points are more
+compressed along the y-axis than they are along the x-axis, reflecting the fact that the
+forecasters look more similar to one another when we allow an extra parameter to pick up
+the base rate of event occurrence.
+Figure 5 compares forecasters’ PSIS-LOO metrics, which were obtained by summing
+the pointwise PSIS-LOO values across the observations associated with each forecaster.
+
+
+===== PAGE 12 =====
+
+FORECASTER MODEL COMPARISON
+12
+These metrics provide an indication of whether the free-intercept model better characterizes
+the data, as compared to the model with intercept fixed to 0. The 0-intercept model scores
+are on the x-axis, the free-intercept model scores are on the y-axis, and the dashed diagonal
+line is the identity line. We see that all forecasters fall below the identity line, suggesting
+that the free-intercept model provides better predictions, even after accounting for its extra
+complexity. This implies that the intercept picks up some base rate information that is
+helpful for prediction. The forecaster scores are more compressed due to the help of the
+intercept, and the scores of bad forecasters receive the most improvement. This illustrates
+our hesitance in using free intercepts to evaluate forecasters.
+In conclusion, our first example illustrates how the model provides scores that can for-
+mally account for different aspects of the forecaster response process, while simultaneously
+providing scores that can be viewed as adjustments of simple logarithmic scores. The model
+scores were similar to the simple logarithmic scores because we used a balanced dataset with
+complete data. In the next example, we consider a more realistic dataset.
+Example 2: Messy Data
+We now apply our model to a much larger subset of the data that was used for Example
+1, which includes forecasters choosing the questions to which they respond, as well as
+forecasters responding to the same question at multiple time points. The dataset specifically
+consisted of 1039 forecasters who responded to at least two questions, excluding people
+who were explicitly designated superforecasters. We excluded superforecasters because we
+wished to study differences between scoring methods (including forecaster selection), and all
+reasonable scoring methods lead to the result that superforecasters are considerably better
+than other forecasters.
+It is challenging to apply simple scoring rules to this dataset because we cannot imme-
+diately compare forecasters who have responded to different sets of questions. Additionally,
+questions often become easier over their lifespans. This means that we may not wish to
+compare a forecast that is reported when a question opens, to a forecast that is reported
+just before a question closes. For example, if we were using simple Brier scoring, the best
+strategy would be to wait until the answer to a question is obvious, then report a certain
+forecast just before the question resolves.
+To address these issues, recent forecasting tournament researchers have devised vari-
+ations of the simple Brier score. One variation involves scoring every forecaster on every
+day that a question is open. For a given question and forecaster, the scoring occurs in three
+steps:
+1. Initialize with a forecast that is equally likely across all alternatives.
+2. For each day k from opening to closing
+• If the forecaster makes a response on day k, score that response.
+• If the forecaster does not make a response on day k, carry over their score from
+the previous day.
+3. Compute the average question score across all days.
+
+
+===== PAGE 13 =====
+
+FORECASTER MODEL COMPARISON
+13
+A forecaster’s overall score is then their average across all questions.
+We will call this
+the imputing-and-averaging approach; for more technical details, see Merkle and Hartman
+(2018). This approach punishes nonresponse, because forecasters are being scored every
+day, regardless of whether they report a forecast. This leads less-active forecasters to obtain
+scores that are indistinguishable from those of complete uncertainty.
+A second approach involves standardizing the Brier scores of reported forecasts within
+each question, then computing each forecaster’s average standardized Brier score across all
+questions (e.g., Atanasov et al., 2017; Chang, Atanasov, Patil, Mellers, & Tetlock, 2017;
+Himmelstein, Atanasov, & Budescu, 2021; Merkle, Steyvers, Mellers, & Tetlock, 2016).
+This has the benefit of adjusting Brier scores for question difficulty, so that forecasters
+cannot “cherry pick” easy questions. That is, if forecasters attempt a difficult question and
+provide bad forecasts, they can still receive good scores if other forecasters provided worse
+forecasts.
+Conversely, if forecasters attempt easy questions and provide good forecasts,
+they may receive bad scores if other forecasters provided exceptionally-good forecasts. The
+standardized Brier scores do not address within-question changes in difficulty, where a
+question that starts out difficult becomes easy in light of new information (or vice versa).
+In the example here, we show how our model-based scores compare to the Brier score
+variations. We specifically compare the forecaster scores, as well as how the scores can be
+used for forecaster selection and for simple aggregation.
+Method
+Because our modeling approach outputs logarithmic scores for each forecaster, we
+immediately encounter the issue that it is difficult to compare forecasters who have made
+different numbers of forecasts for different questions at different points in time. For example,
+a forecaster who only contributes a single, accurate forecast just before a question closes
+will receive a score that other, frequent forecasters will be unable to beat. We address these
+issues by adding a “time” covariate to the model, and by imputing scores on questions to
+which a forecaster did not respond. These are described in more detail below.
+Model.
+Let dij equal 1 if forecaster i’s “most likely” alternative on question j was
+realized, and 0 otherwise (if alternatives were assessed to be equally likely, we randomly
+choose 0 or 1). Let fij be the probability that forecaster i assigned to their most likely
+alternative on question j.
+Additionally, let tij be the time at which this forecast was
+reported, measured as days before the question closes (and scaled by 100 to aid in model
+convergence). Then the core of the model is
+dij ∼Bernoulli(ˆpij) for all i, j
+(7)
+logit(ˆpij) = (β0 + b0j) + (β1 + b1j)tij + b2ilogit(fij).
+(8)
+The intercept and the slope associated with tij account for changes in forecast difficulty
+over time. More precisely, at a given point in time, they estimate the proportion of fore-
+casters who correctly deem the realized outcome to be most likely. The slope associated
+with logit(fij) adjusts this proportion up or down, depending on the extent to which the
+forecaster’s judgments are predictive of outcomes. We obtain the simple logarithmic scoring
+rule when β0 = b0j = β1 = b1j = 0 and when b2i = 1. In words, this means that the simple
+logarithmic scoring rule is obtained when there are no effects of time on forecast accuracy,
+
+
+===== PAGE 14 =====
+
+FORECASTER MODEL COMPARISON
+14
+and when a forecaster’s reported judgment is taken to be their final probability. The scores
+from this model vary from the simple logarithmic score when there are changes in forecast
+accuracy over the life of a question, and when forecasters’ judgments are differentially re-
+lated to outcomes. In this case, we obtain forecast adjustments related to those that were
+displayed in Figure 2 from Example 1. The adjustments become more difficult to visualize
+in the current case, though, because we must also consider the specific question and the
+time at which the forecast was reported.
+To complete the model, we require prior distributions and hyperprior distributions
+on model parameters. The hyperprior distributions on random effects are
+ 
+b0j
+b1j
+!
+∼N(0, Σ01)
+(9)
+b2i ∼N(0, σ2
+2),
+(10)
+where Σ01 is a 2 × 2 covariance matrix containing (co-)variances of the question intercepts
+and slopes. The prior distributions are then taken to be N(1, 2) for β0, N(0, 2) for β1, and
+uniform for the correlation between b0j and b1j. Priors on the standard deviation parameters
+(related to diagonal entries of Σ01 and to σ2) are Exponential(0.7).
+The model was estimated by MCMC via the brms package, running 4 chains with
+1,000 warm-up iterations per chain, followed by 1,000 posterior samples per chain.
+We
+monitored convergence via Rhat and effective sample size metrics (calculated via the rstan
+package), all of which indicated model convergence.
+Missing Forecasts.
+While the model handles changes in question difficulty over
+time, it does not immediately handle the fact that forecasters respond to different subsets of
+questions, which can make it difficult to compare forecaster scores. On one hand, because
+our model adjusts for time of reported forecast and question difficulty, we should be able to
+compare forecasters across unique sets of questions. On the other hand, because forecasters
+respond to vastly different numbers of questions, we may wish to make their scores more
+comparable. To address this issue, we use the model to impute scores on questions to which
+forecasters did not respond. We first fit the model to all observed data. We then use the
+model’s parameter estimates (posterior means) to impute responses on questions to which
+each forecaster did not respond.
+As shown by Equation (7), the model requires two inputs in order to produce a
+prediction: tij, the time at which a forecast was reported, and fij, the reported forecast.
+To impute a forecaster’s score on a question to which they did not respond, we take tij to
+be the first day that question j was open, and we take fij to be a forecast that represents
+equal probability across all alternatives. This leads to forecasters being penalized for not
+responding to a question (because an equally-likely forecast will never receive a great score),
+but the penalty is not as heavy as the one from the impute-and-average approach (which
+imputes a forecast every day that a question is open).
+To summarize, our model accounts for changes in difficulty over the life of a question,
+along with the fact that forecaster judgments can be related to outcomes even if they are
+not calibrated probabilities. The model is also used to impute scores on questions to which
+forecasters did not respond, so that we can compare scores across forecasters (note that
+standardized Brier scores take a different approach here, avoiding any imputations). In
+
+
+===== PAGE 15 =====
+
+FORECASTER MODEL COMPARISON
+15
+Figure 6. Example 2, comparison of four forecaster scoring approaches: simple Brier scoring
+of observed forecasts, standardized (within question) Brier scoring of observed forecasts,
+impute-and-average scoring, and model-based scoring.
+Corr:
+0.857
+Corr:
+0.273
+Corr:
+0.404
+Corr:
+0.562
+Corr:
+0.582
+Corr:
+0.549
+brier
+std_bri
+impute_avg
+model
+brier
+std_bri
+impute_avg
+model
+0.0
+0.5
+1.0
+−1
+0
+1
+2
+0.2
+0.4
+0.6
+0.8
+0.5
+1.0
+0.0
+0.5
+1.0
+1.5
+2.0
+−1
+0
+1
+2
+0.2
+0.4
+0.6
+0.8
+0.5
+1.0
+the sections below, we examine how the model-based scores compare to the Brier score
+variations, along with how the scores can be used for forecaster selection.
+Results
+We first compare model-based scores to three others: the impute-and-average scores
+mentioned earlier, the simple average Brier score for each forecaster (ignoring time of fore-
+cast and missing questions), and the average standardized Brier score for each forecaster.
+Scatterplots and correlations for these comparisons are shown in Figure 6. We see that the
+standardized Brier scores are highly correlated with the simpler Brier scores, suggesting
+that forecasters do not often (or cannot often) select easy questions while avoiding difficult
+questions.
+Turning to the model, the resulting scores are about equally correlated with the three
+other scores.
+Further, the model-based scores are more correlated with the simple and
+standardized Brier scores than are the impute-and-average scores (correlation of .56 versus
+.27), which is important when considering that forecasters were trained on simple Brier
+scores. While both the model-based and impute-and-average scores differ from the simple
+Brier score, the model scores can be viewed as a compromise between impute-and-average
+and simple Briers.
+The model-based scores have a similar correlation with all three other metrics. Look-
+
+
+===== PAGE 16 =====
+
+FORECASTER MODEL COMPARISON
+16
+ing at the Figure 6 scatterplots, there especially appears to be disagreement across metrics
+about the best forecasters (i.e., the forecasters with the lowest scores). This is potentially
+interesting because it suggests that, if we were to select the top forecasters, we would select
+different people under the two scoring methods.
+To begin to examine this issue, we selected the top 20 forecasters under impute-and-
+average scoring, standardized Brier scoing, and model-based scoring. We found that only
+one forecaster was in the top 20 under all three scoring methods.
+The best forecasters
+under the impute-and-average score reported a median of 360 forecasts across the 111
+questions (which includes multiple forecasts for one question), the best forecasters under
+standardized Brier score reported a median of 42.5 forecasts, and the best forecasters under
+the model-based score reported a median of 264 forecasts. As stated earlier, the impute-and-
+average score heavily penalizes inactive forecasters, as compared to model-based scoring.
+Standardized Brier scores, on the other hand, involve no incentives for active forecasting
+because only the reported forecasts are scored. So a forecaster could achieve a very good
+score without providing many responses.
+For these three scoring methods, we then selected the best forecaster who appeared
+in the top 20 under that metric but not under the other metrics. Following on the results
+from the previous paragraph, the best model-based forecaster responded to 75 questions,
+the best standardized Brier forecaster responded to 23 questions, and the best impute-and-
+average forecaster responded to all 111 questions. In Figure 7, we compare these forecasters
+on the 75 questions that the best model-based forecaster answered. The x-axis orders the
+questions from easiest to hardest (as judged by the simple, average Brier score on each
+question), so that the hardest questions appear on the left sides of the plots. The y-axis
+depicts the average probability assigned to each question’s realized outcome, so that values
+closer to 1 are better.
+We see that the model-based forecaster (bottom panel) generally assigns higher prob-
+abilities to most questions, as compared to the other two forecasters. The model-based
+forecaster exhibits bad performance on two questions that appear on the far left side, which
+are some of the hardest questions. But the model accounts for the fact that these ques-
+tions were hard, so “forgives” the forecaster for their bad performance there. In contrast,
+the impute-and-average forecaster is not quite as bad on these two questions, but exhibits
+worse performance on many other questions. Finally, the standardized Brier forecaster is
+generally good, but their data are very sparse. In the following section, we examine the
+implications of these results for forecaster selection.
+Forecaster Selection
+The results in the previous section all involved “in-sample” data, where forecaster
+scores and selections were based on a single dataset.
+In this section, we use the same
+dataset as above. We score forecasters on questions from the start of the tournament year
+and use those scores to select forecasters on subsequent questions. This provides information
+about how model-based scoring compares to other scoring, if we wish to use the scores to
+select forecasters.
+
+
+===== PAGE 17 =====
+
+FORECASTER MODEL COMPARISON
+17
+Figure 7. Comparison of top forecasters under impute-and-average (top panel), standard-
+ized Brier score (middle panel), and model-based scoring (bottom panel). Questions are
+ordered along the x-axis by difficulty, with harder questions appearing on the left side.
+0
+20
+40
+60
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Impute−and−average
+Question ID
+ (ordered by difficulty)
+P(realized outcome)
+10
+20
+30
+40
+50
+60
+70
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Standardized Brier
+Question ID
+ (ordered by difficulty)
+P(realized outcome)
+0
+20
+40
+60
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Model
+Question ID
+ (ordered by difficulty)
+P(realized outcome)
+
+
+===== PAGE 18 =====
+
+FORECASTER MODEL COMPARISON
+18
+Method
+Our dataset consisted of forecasts that were reported between May, 2012 and April,
+2013. We fit the model described in the previous section to data from questions that resolved
+before October 1, 2012. This data consisted of 1030 forecasters supplying 9544 forecasts
+across 16 questions. Next, we computed model-based forecaster scores in the way that was
+described in the previous section, as well as impute-and-average scores and standardized
+Brier scores. Finally, we used all three types of scores to select forecasters, then examined
+the selected forecasters’ performance on the remaining 95 questions that resolved after
+October 1, 2012.
+For each scoring method, we selected the top n forecasters, with n assumes each of
+{10, 20, . . . , 100}. For questions after October 1, 2012, we computed a simple average of
+their forecasts on each question and scored these averages via a simple Brier score. We used
+the simple Brier score to avoid circularity in the other scores (for example, model scores in
+the training and test sets may be highly correlated with one another while also measuring
+forecaster attributes that are unrelated to accuracy). We then compared the simple Brier
+score of forecasters selected under each of the three scoring methods. As a baseline com-
+parison, we computed the Brier score associated with a simple, unweighted average of all
+forecasters’ judgments on each question (e.g., without performing any forecaster selection).
+Results
+The primary results are shown in Figure 8, with the x-axis being the number of
+forecasters selected and the y-axis being the simple Brier score of the selected forecasters’
+aggregate. The solid red line is the Brier score of forecasters selected by impute-and-average;
+the green dashed line is the Brier score of forecasters selected by the model; the blue dashed
+line is the Brier score of forecasters selected by standardized Briers; and the black dashed
+line at the top is the Brier score of the unweighted average of all forecasters.
+We see that all three forecaster selection methods consistently beat the Brier score of
+the unweighted average forecast. The impute-and-average and model-based scores exhibit
+the best performance and are virtually indistinguishable when selecting 10 and 20 fore-
+casters. Standardized Brier scoring is noticeably worse for selecting 10 forecasters; this is
+because the standardized Briers select forecasters who are accurate but relatively inactive,
+so that forecast sparsity is problematic when few forecasters are selected. When select-
+ing 30–100 forecasters, standardized Brier scoring becomes better, followed by model-based
+scores and then impute-and-average scores. The error bars suggest that noise may influence
+this finding, though the ordering of the three methods is consistent across the 30–100 range.
+The results here lead us to consider the extent to which frequent forecasting should
+influence the scores. We saw that impute-and-average places high value on frequent fore-
+casting, while standardized Briers do not. The former can lead us to select forecasters who
+frequently respond but who are relatively inaccurate, while the latter can lead us to select
+accurate forecasters who infrequently respond. The models can help us to consider the
+issue of nonresponse more formally, and the modeling literature provides specific guidance
+about nonresponse issues.
+For example, while our model scores involved imputed fore-
+casts on questions to which forecasters did not respond, we could omit this aspect of the
+model or build a larger model of nonresponse. We further conside model advantages and
+
+
+===== PAGE 19 =====
+
+FORECASTER MODEL COMPARISON
+19
+Figure 8. Average Brier scores of forecasters selected by out-of-sample model scores, impute-
+and-average scores, and standardized Brier scores. Error bars depict one standard error
+above and below the mean. The dashed, horizontal line depicts the Brier score of a simple
+average of all forecasters’ judgments.
+0.07
+0.08
+0.09
+0.10
+0.11
+0.12
+0
+25
+50
+75
+100
+Number of selected forecasters
+Average Brier
+imp/avg
+model
+std_bri
+disadvantages in the General Discussion.
+General Discussion
+In this paper, we discussed and illustrated relationships between proper scoring rules
+and statistical models. This allowed us to use ideas from the model comparison/selection
+literature when evaluating human forecasters. It also allowed us to take advantage of statis-
+tical models to capture aspects of forecasting tournaments (and other forecasting scenarios)
+that cannot be captured by simple scoring rules. We built a model around the logarithmic
+score while also addressing the times at which forecasts were reported, the relative difficulty
+of each question, and forecast nonresponse. In the paragraphs below, we further consider
+how our modeling framework can be extended, along with disadvantages and objections to
+the use of models for forecast evaluation.
+Model Uses.
+This paper was motivated by our experiences with applied forecast-
+ing researchers and practitioners. These individuals were very familiar with the Brier score
+and logarithmic score, and they were happy to employ a variety of adhoc adjustments to
+these scores in order to apply them in practice. The researchers were also reluctant to
+use statistical methods because the methods were more complicated to explain to decision
+makers, and because their theoretical properties were more difficult to understand. We view
+
+
+===== PAGE 20 =====
+
+FORECASTER MODEL COMPARISON
+20
+our modeling framework as a compromise between scoring rules, which are popular with
+applied researchers, and statistical models, which can better handle various characteristics
+of applied forecasting data. The model scores can be used for evaluation, selection, and
+aggregation, in the same way that simple scoring rules are used for these purposes. The-
+oretical results related to both scoring rules and statistical model comparison are relevant
+to the model, which may also lead to new combinations of the statistical literature and the
+forecasting literature.
+Model Extensions.
+As shown in Example 2, the model-based approach to evalu-
+ating forecasters is flexible and allows us to address the unique attributes of each forecasting
+scenario. In addition to the extensions considered in this paper, it may be worthwhile to
+explicitly model nonresponse alongside the forecasts (for related ideas, see Himmelstein et
+al., 2021; Merkle, Steyvers, Mellers, & Tetlock, 2017).
+This could be an alternative to
+imputing forecasts, as was done in Example 2.
+We may also use the modeling framework to explore scoring rule decompositions of
+forecast accuracy, including concepts such as calibration and discrimination. Budescu and
+Johnson (2011) employed a model similar to ours in order to do this, using the model pre-
+dictions to replace the bin base rates (probabilities of event occurrence) that are required in
+traditional Brier score decompositions. In contrast, we have used the model predictions to
+represent forecasters’ adjusted judgments. Calibration and sharpness of these adjusted judg-
+ments might be accomplished by newer metrics based on the probability integral transform
+(e.g., Gneiting, Balabdaoui, & Raftery, 2007; Lichtendahl, Grushka-Cockayne, & Winkler,
+2013) or on the CORP approach of Dimitriadis, Gneiting, and Jordan (2021).
+Model Cautions.
+While there are many possible model extensions, we advise re-
+searchers to be cautious about how these extensions can influence forecaster scores. Other
+covariates may be more strongly correlated with outcomes than the reported forecasts, so
+that the reported forecasts end up having little influence on the resulting model scores. This
+would lead to all forecasters having similar scores, even when their reported forecasts differ
+extensively. From a modeling perspective, such a result might indicate that the reported
+forecasts for some questions were useless once we had other information about the question
+being forecasted. But this result is not satisfactory to analysts who want to distinguish
+individual forecasters from one another.
+Model Objections.
+Further objections to the model-based approach include the
+facts that (i) the models can be complicated for people who do not study statistics, and (ii)
+we must make subjective decisions about the likelihood and prior in order to fit a model.
+We view (i) as an issue for which no full solution exists (also see, e.g., Goodwin, 2022). We
+again think that the connection between the log-likelihood and the logarithmic scoring rule
+is relevant, allowing us to present models as extensions of the traditional logarithmic scoring
+rule. We view (ii) as less of an issue because, as shown in the second example, even simple
+scoring rules require subjective modifications to handle data characteristics such as missing
+forecasts, clustered forecasts, and updated forecasts. In these scenarios, it is a mistake to
+view any scoring rule as objective.
+Whenever one is using a single metric to compare forecasters, it is natural to be con-
+cerned about how these subjective decisions influence the comparison. The concerns could
+be addressed by considering multiple metrics simultaneously, including sensitivity analyses
+(see, e.g., Winkler, Grushka-Cockayne, Lichtendahl, & Jose, 2019). We could also consider
+
+
+===== PAGE 21 =====
+
+FORECASTER MODEL COMPARISON
+21
+model averaging approaches to simultaneously include multiple models of forecasters (e.g.,
+Hoeting, Madigan, Raftery, & Volinsky, 1999; Kaplan, 2021) in our evaluation. This is
+yet another way that we might leverage the statistical literature to address common issues
+associated with human forecaster evaluation.
+Computational Details
+All results were obtained using the R system for statistical computing (R Core Team,
+2021), Version 4.3.0. Data from the Good Judgment Project are available at https://
+dataverse.harvard.edu/dataverse/gjp. Scripts to reproduce the results from this paper
+are available at https://osf.io/7swu2/.
+References
+Atanasov, P., Rescober, P., Stone, E., Swift, S. A., Servan-Schreiber, E., Tetlock, P., . . . Mellers, B.
+(2017). Distilling the wisdom of crowds: Prediction markets vs. prediction polls. Management
+Science, 63(3), 691–706. doi: 10.1287/mnsc.2015.2374
+Attali, Y., Budescu, D., & Arieli-Attali, M. (2020). An item response approach to calibration of
+confidence judgments. Decision, 7(1), 1–19.
+Baron, J., Mellers, B. A., Tetlock, P. E., Stone, E., & Ungar, L. H.
+(2014).
+Two reasons to
+make aggregated probability forecasts more extreme. Decision Analysis, 11, 133–145. doi:
+10.1287/deca.2014.0293
+Bernardo, J., & Smith, A. (1994). Bayesian theory. New York: Wiley.
+Bickel, J. E. (2007). Some comparisons among quadratic, spherical, and logarithmic scoring rules.
+Decision Analysis, 4(2), 49–65. doi: 10.1287/deca.1070.0089
+Bo, Y. E., Budescu, D. V., Lewis, C., Tetlock, P. E., & Mellers, B. (2017). An IRT forecasting
+model: Linking proper scoring rules to item response theory. Judgment and Decision Making,
+12(2), 90–103.
+Budescu, D. V., & Johnson, T. R. (2011). A model-based approach for the analysis of the calibration
+of probability judgments. Judgment and Decision Making, 6, 857–869.
+Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. Journal of
+Statistical Software, 80, 1–28. doi: 10.18637/jss.v080.i01
+Chang, W., Atanasov, P., Patil, S., Mellers, B. A., & Tetlock, P. E. (2017). Accountability and
+adaptive performance under uncertainty: A long-term view. Judgment and Decision Making,
+12(6), 610–626. doi: 10.1017/S1930297500006732
+Chang, W., Chen, E., Mellers, B., & Tetlock, P. (2016). Developing expert political judgment:
+The impact of training and practice on judgmental accuracy in geopolitical forecasting tour-
+naments. Judgment and Decision Making, 11(5), 509–526.
+Dawid, A. P., & Musio, M. (2014). Theory and applications of proper scoring rules. Metron, 72(2),
+169–183.
+Dawid, A. P., & Musio, M. (2015). Bayesian model selection based on proper scoring rules. Bayesian
+Analysis, 10, 479–499. doi: 10.1214/15-BA942
+Dawid, A. P., Musio, M., & Columbu, S. (2017). A note on Bayesian model selection for discrete
+data using proper scoring rules. Statistics & Probability Letters, 129, 101–106.
+de Zeeuw, G., & Wagenaar, W. A.
+(1974).
+Are subjective probabilities probabilities?
+In C.-
+A. S. Staël Von Holstein (Ed.), The concept of probability in psychological experiments (pp.
+73–101). Dordrecht: Springer Netherlands. doi: 10.1007/978-94-010-2288-0_5
+Dimitriadis, T., Gneiting, T., & Jordan, A. I. (2021). Stable reliability diagrams for probabilistic
+classifiers.
+Proceedings of the National Academy of Sciences, 118(8).
+doi: 10.1073/pnas
+.2016191118
+
+
+===== PAGE 22 =====
+
+FORECASTER MODEL COMPARISON
+22
+Erev, I., Wallsten, T. S., & Budescu, D. V. (1994). Simultaneous over- and underconfidence: The
+role of error in judgment processes. Psychological Review, 101, 519–527.
+Gneiting, T., Balabdaoui, F., & Raftery, A. E.
+(2007).
+Probabilistic forecasts, calibration and
+sharpness. Journal of the Royal Statistical Society B, 69, 243–268.
+Gneiting, T., & Raftery, A. E.
+(2007).
+Strictly proper scoring rules, prediction, and estima-
+tion.
+Journal of the American Statistical Association, 102(477), 359–378.
+doi: 10.1198/
+016214506000001437
+Good Judgment Project. (2016). GJP Data. Harvard Dataverse. Retrieved from https://doi.org/
+10.7910/DVN/BPCDH5 doi: 10.7910/DVN/BPCDH5
+Goodwin, P. (2022). Commentary on “Transparent modelling of influenza incidence”: The need to
+justify complexity. International Journal of Forecasting, 38(2), 628–629. doi: https://doi.org/
+10.1016/j.ijforecast.2021.02.004
+Himmelstein, M., Atanasov, P., & Budescu, D. V. (2021). Forecasting forecaster accuracy: Con-
+tributions of past performance and individual differences. Judgment & Decision Making, 16,
+323–362.
+Hoeting, J. A., Madigan, D., Raftery, A. E., & Volinsky, C. T. (1999). Bayesian model averaging:
+A tutorial. Statistical Science, 14, 382–417.
+Kadane, J. B., & Fischhoff, B. (2013). A cautionary note on global recalibration. Judgment and
+Decision Making, 8(1), 25–27.
+Kaplan, D. (2021). On the quantification of model uncertainty: A Bayesian perspective. Psychome-
+trika, 86, 215–238.
+Kelter, R. (2021). Bayesian model selection in the M-open setting – Approximate posterior infer-
+ence and subsampling for efficient large-scale leave-one-out cross-validation via the difference
+estimator. Journal of Mathematical Psychology, 100, 102474. doi: https://doi.org/10.1016/
+j.jmp.2020.102474
+Kleinjans, K. J., & Van Soest, A. (2014). Rounding, focal point answer and nonresponse to subjective
+probability questions. Journal of Applied Econometrics, 29, 567–585.
+Lichtendahl, K. C., Grushka-Cockayne, Y., & Winkler, R. L. (2013). Is it better to average proba-
+bilities or quantiles? Management Science, 59(7), 1594–1611.
+Lichtenstein, S., & Fischhoff, B. (1977). Do those who know more also know more about how much
+they know? The calibration of probability judgments. Organizational Behavior and Human
+Performance, 20, 159–183.
+Lichtenstein, S., Fischhoff, B., & Phillips, L. D. (1982). Calibration of probabilities: The state of the
+art to 1980. In D. Kahneman, P. Slovic, & A. Tversky (Eds.), Judgment under uncertainty:
+Heuristics and biases (pp. 306–334). Cambridge, England: Cambridge University Press.
+Mandel, D. R.
+(2008).
+Violations of coherence in subjective probability:
+A representational
+and assessment processes account. Cognition, 106, 130–156. doi: https://doi.org/10.1016/
+j.cognition.2007.01.001
+McKenzie, C. R. M. (1998). Taking into account the strength of an alternative hypothesis. Journal
+of Experimental Psychology: Learning, Memory, and Cognition, 24, 771–792.
+Mellers, B., Ungar, L., Baron, J., Ramos, J., Gurcay, B., Fincher, K., . . . Tetlock, P. E. (2014). Psy-
+chological strategies for winning a geopolitical forecasting tournament. Psychological Science,
+25(5), 1106–1115.
+Merkle, E. C.
+(2010).
+Calibrating subjective probabilities using hierarchical Bayesian models.
+In S.-K. Chai, J. J. Salerno, & P. L. Mabry (Eds.), Social computing, behavioral modeling,
+and prediction (SBP) 2010 (pp. 13–22).
+Lecture Notes in Computer Science 6007.
+doi:
+10.1007/978-3-642-12079-4_4
+Merkle, E. C., & Hartman, R. (2018). Weighted Brier score decompositions for topically heterogenous
+forecasting tournaments. Judgment and Decision Making, 13, 185–201.
+Merkle, E. C., Saw, G., & Davis-Stober, C. (2020). Beating the average forecast: Regularization
+based on forecaster attributes. Journal of Mathematical Psychology, 98, 102419. doi: https://
+
+
+===== PAGE 23 =====
+
+FORECASTER MODEL COMPARISON
+23
+doi.org/10.1016/j.jmp.2020.102419
+Merkle, E. C., & Steyvers, M. (2013). Choosing a strictly proper scoring rule. Decision Analysis,
+10, 292–304. doi: 10.1287/deca.2013.0280
+Merkle, E. C., Steyvers, M., Mellers, B., & Tetlock, P. E. (2016). Item response models of probability
+judgments: Application to a geopolitical forecasting tournament. Decision, 3, 1–19.
+Merkle, E. C., Steyvers, M., Mellers, B., & Tetlock, P. E.
+(2017).
+A neglected dimension of
+good forecasting judgment: The questions we choose also matter. International Journal of
+Forecasting, 33, 817–832.
+Navarro, D. J.
+(2019).
+Between the devil and the deep blue sea: Tensions between scientific
+judgement and statistical model selection. Computational Brain & Behavior, 2, 28–34.
+Petropoulos, F., Apiletti, D., Assimakopoulos, V., Babai, M. Z., Barrow, D. K., Bergmeir, C., . . .
+Ziel, F. (2020). Forecasting: Theory and practice. arXiv preprint 2012.03854.
+Por, H.-H., & Budescu, D. V. (2017). Eliciting subjective probabilities through pair-wise compar-
+isons. Journal of Behavioral Decision Making, 30, 181–196. doi: https://doi.org/10.1002/
+bdm.1929
+Powell, D. (2021). Comparing probabilistic accounts of probability judgments. PsyArXiv 10.234.
+Retrieved from https://doi.org/10.31234/osf.io/2bk6f
+R Core Team. (2021). R: A language and environment for statistical computing [Computer software
+manual]. Vienna, Austria. Retrieved from http://www.R-project.org/
+Satopää, V. A., Baron, J., Foster, D. P., Mellers, B. A., Tetlock, P. E., & Ungar, L. H. (2014).
+Combining multiple probability predictions using a simple logit model. International Journal
+of Forecasting, 30, 344–356.
+Satopää, V. A., Salikhov, M., Tetlock, P. E., & Mellers, B. (2021). Bias, information, noise: The
+BIN model of forecasting. Management Science. doi: 10.1287/mnsc.2020.3882
+Sivula, T., Magnusson, M., & Vehtari, A. (2020). Uncertainty in Bayesian leave-one-out cross-
+validation based model comparison. arXiv preprint arXiv:2008.10296.
+Stan Development Team. (2017). Stan modeling language users guide and reference manual, version
+2.17.0 [Computer software manual]. Retrieved from http://mc-stan.org/
+Tetlock, P. E., & Gardner, D. (2016). Superforecasting: The art and science of prediction. Random
+House.
+Turner, B. M., Steyvers, M., Merkle, E. C., Budescu, D. V., & Wallsten, T. S. (2014). Forecast
+aggregation via recalibration. Machine Learning, 95, 261–289. doi: 10.1007/s10994-013-5401
+-4
+Van Zandt, T. (2000). ROC curves and confidence judgments in recognition memory. Journal of
+Experimental Psychology: Learning, Memory, and Cognition, 26, 582–600.
+Vehtari, A., Gelman, A., & Gabry, J. (2017). Practical Bayesian model evaluation using leave-one-
+out cross-validation and waic. Statistics and Computing, 27, 1413–1432.
+Vehtari, A., Simpson, D. P., Yao, Y., & Gelman, A. (2019). Limitations of “limitations of bayesian
+leave-one-out cross-validation for model selection”. Computational Brain & Behavior, 2(1),
+22–27.
+Vickers, D., Burt, J., Smith, P., & Brown, M. (1985). Experimental paradigms emphasising state
+or process limitations: II. Effects on confidence. Acta Psychologica, 59, 163–193.
+Wallsten, T. S.
+(1974).
+The psychological concept of subjective probability: A measurement-
+theoretic view. In C.-A. S. Staël von Holstein (Ed.), The concept of probability in psychological
+experiments (pp. 49–72). Dordrecht: Springer Netherlands. doi: 10.1007/978-94-010-2288-0
+_4
+Wallsten, T. S., & Budescu, D. V. (1983). Encoding subjective probabilities: A psychological and
+psychometric review. Management Science, 29, 152–173.
+Wallsten, T. S., & González-Vallejo, C.
+(1994).
+Statement verification: A stochastic model of
+judgment and response. Psychological Review, 101, 490–504.
+
+
+===== PAGE 24 =====
+
+FORECASTER MODEL COMPARISON
+24
+Warnaar, D. B., Merkle, E. C., Steyvers, M., Wallsten, T. S., Stone, E. R., Budescu, D. V., . . .
+Carter, J. N. (2012). The aggregative contingent estimation system: Selecting, rewarding,
+and training experts in a wisdom of crowds approach to forecasting. In Proceedings of the 2012
+Association for the Advancement of Artificial Intelligence Spring Symposium Series (AAAI
+Technical Report SS-12-06) (pp. 75–76). Retrieved from http://www.aaai.org/ocs/index
+.php/SSS/SSS12/paper/view/4290
+Watanabe, S.
+(2010).
+Asymptotic equivalence of Bayes cross validation and widely applicable
+information criterion in singular learning theory. Journal of Machine Learning Research, 11,
+3571–3594.
+Winkler, R. L., Grushka-Cockayne, Y., Lichtendahl, K. C., & Jose, V. R. R. (2019). Probability
+forecasts and their combination: A research perspective. Decision Analysis, 16, 239–260. doi:
+10.1287/deca.2019.0391
+Wright, G., Rowe, G., Bolger, F., & Gammack, J. (1994). Coherence, calibration, and expertise in
+judgmental probability forecasting. Organizational Behavior and Human Decision Processes,
+57, 1–25. doi: https://doi.org/10.1006/obhd.1994.1001
+Appendix
+Sensitivity Analysis
+The prior distributions in the paper were intended to be mildly informative, keeping model
+parameters in sensible ranges while allowing the data to inform the specific parameter values.
+In this section, we present key results using alternative prior distributions. In general, our
+datasets are large enough that the prior distributions have a small influence on results.
+Our alternative prior distributions come from the brms defaults, which represent
+those authors’ best attempt to supply a reasonable set of general-purpose priors.
+The
+specific priors are improper uniform for all intercept and slope parameters, half-t3(0, 2.5)
+for standard deviation parameters, and uniform for the correlation parameter. The half-
+t distribution looks informative here, but it is important to remember that the standard
+deviations for this model are on the logit scale. Otherwise, the priors are flat.
+Figure A1 is for Example 1, comparing forecaster scores under the model from the
+main text to forecaster scores under the model with alternative priors. Each point represents
+a forecaster. It is seen that the scores, along with the uncertainty values, are very similar
+across the two models.
+Figure A2 is for Example 2, and it is laid out similarly to Figure 6. The only difference
+is that we have added an extra row/column to the scatterplot matrix, which represents the
+forecaster scores obtained under the model with alternative priors. The lower right corner
+of the matrix shows that forecaster scores are nearly identical, regardless of which priors
+we use, with a correlation above .99. This similarity means that the model scores are also
+similarly related to the other scores (simple Brier score, and impute-and-average).
+
+
+===== PAGE 25 =====
+
+FORECASTER MODEL COMPARISON
+25
+Figure A1. Model scores using the priors from the main text (x-axis) versus alternative,
+non-informative priors (y-axis) for 24 Good Judgment forecasters. Error bars depict 90%
+posterior intervals.
+0.5
+0.6
+0.7
+0.5
+0.6
+0.7
+Model score from main text
+Model score with alt priors
+
+
+===== PAGE 26 =====
+
+FORECASTER MODEL COMPARISON
+26
+Figure A2.
+Example 2, comparison of five forecaster scoring approaches: simple Brier
+scoring of observed forecasts, standardized (within question) Brier scoring of observed fore-
+casts, impute-and-average scoring, model-based scoring using priors from the main text,
+model-based scoring using alternative, non-informative priors.
+Corr:
+0.8566
+Corr:
+0.2729
+Corr:
+0.4036
+Corr:
+0.5618
+Corr:
+0.5820
+Corr:
+0.5490
+Corr:
+0.5649
+Corr:
+0.5797
+Corr:
+0.5375
+Corr:
+0.9998
+brier
+std_bri
+impute_avg
+model
+model_alt
+brier
+std_bri
+impute_avg
+model
+model_alt
+0.0
+0.5
+1.0
+−1
+0
+1
+2
+0.2 0.4 0.6 0.8 0.5
+1.0
+0.5
+1.0
+0.0
+0.5
+1.0
+1.5
+2.0
+−1
+0
+1
+2
+0.2
+0.4
+0.6
+0.8
+0.5
+1.0
+0.5
+1.0

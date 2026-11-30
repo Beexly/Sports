@@ -1,0 +1,1724 @@
+SOURCE: C:\Users\Garrett\Downloads\Sinkhorn_rate.pdf
+NAME: Sinkhorn_rate.pdf
+SHA256: f8fe22384426c3f6789817fcb22898412110bd310e018be350658b8f83d686a8
+TOPIC: other
+PAGES_IN_MANIFEST: 30
+EXTRACTED_CHARS: 56473
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+On the Convergence Rate of Sinkhorn’s Algorithm∗
+Promit Ghosal†
+Marcel Nutz‡
+April 5, 2025
+Abstract
+We study Sinkhorn’s algorithm for solving the entropically regu-
+larized optimal transport problem. Its iterate πt is shown to satisfy
+H(πt|π∗)+H(π∗|πt) = O(t−1) where H denotes relative entropy and π∗
+the optimal coupling. This holds for a large class of cost functions and
+marginals, including quadratic cost with subgaussian marginals. We
+also obtain the rate O(t−1) for the dual suboptimality and O(t−2)
+for the marginal entropies. More precisely, we derive non-asymptotic
+bounds, and in contrast to previous results on linear convergence that
+are limited to bounded costs, our estimates do not deteriorate expo-
+nentially with the regularization parameter. We also obtain a stability
+result for π∗as a function of the marginals, quantified in relative en-
+tropy.
+Keywords Entropic Optimal Transport; Sinkhorn’s Algorithm; IPFP; Stability
+AMS 2010 Subject Classification 90C25; 49N05
+1
+Introduction
+Let (X, µ) and (Y, ν) be Polish probability spaces and c : X × Y →R a mea-
+surable and nonnegative (or suitably integrable) cost function. The entropic
+optimal transport problem with regularization parameter ε ∈(0, ∞) is
+inf
+π∈Π(µ,ν)
+Z
+X×Y
+c(x, y) π(dx, dy) + εH(π|µ ⊗ν),
+(1.1)
+where H( · |µ ⊗ν) denotes relative entropy (Kullback–Leibler divergence)
+with respect to the product measure µ ⊗ν of the marginals,
+H(π|µ ⊗ν) :=
+(R
+log
+dπ
+d(µ⊗ν) dπ,
+π ≪µ ⊗ν,
+∞,
+π̸ ≪µ ⊗ν,
+∗The authors thank Stephan Eckstein and Flavien Léger for helpful discussions.
+†Department of Statistics, University of Chicago, promit@uchicago.edu. Research sup-
+ported by NSF Grant DMS-2153661.
+‡Depts. of Statistics and Mathematics, Columbia University, mnutz@columbia.edu.
+Research supported by NSF Grants DMS-1812661, DMS-2106056, DMS-2407074.
+1
+
+
+===== PAGE 2 =====
+
+and Π(µ, ν) the set of all couplings; i.e., probability measures π on X×Y with
+marginals (µ, ν). Entropic optimal transport traces back to Schrödinger’s
+thought experiment [52] on the most likely evolution of a particle system
+and its mathematical formalization as the Schrödinger bridge (see [29, 39]
+for surveys). Nowadays, following [22], entropic optimal transport is widely
+used as an approximation of the (unregularized) Monge–Kantorovich opti-
+mal transport problem corresponding to ε = 0, especially for computing
+the Wasserstein distance in high-dimensional applications such as machine
+learning, statistics, image and language processing (e.g., [2, 4, 16, 50]). As a
+result, the cost function of principal interest is c(x, y) = |x −y|p on Rd × Rd,
+especially for p = 2, and the convergence properties as ε →0 are an active
+area of research (early contributions are [15, 19, 38, 42, 43], current ones are
+[1, 6, 8, 13, 21, 28, 34, 44, 46, 48, 57]). The main appeal of (1.1) in this
+applied context is that it can be solved efficiently by Sinkhorn’s algorithm,
+also called iterative proportional fitting procedure or IPFP; see [49] and its
+numerous references.
+Sinkhorn’s algorithm can be stated equivalently in primal or dual terms.
+In the primal formulation, it is initialized at the probability measure π−1 ∝
+e−c/εd(µ ⊗ν) and the iterates are defined for t ≥0 by
+π2t := arg min
+Π(∗,ν)
+H( · |π2t−1),
+π2t+1 := arg min
+Π(µ,∗)
+H( · |π2t),
+(1.2)
+where Π(∗, ν) is the set of measures on X × Y with second marginal ν (and
+arbitrary first marginal), and Π(µ, ∗) is defined analogously. The dual for-
+mulation produces two sequences of functions φt : X →R and ψt : Y →R.
+Namely, we initialize at φ0 := 0 and define for t ≥0 the iterates
+ψt(y) := −log
+Z
+X
+eφt(x)−c(x,y)/ε µ(dx),
+φt+1(x) := −log
+Z
+Y
+eψt(y)−c(x,y)/ε ν(dy).
+(1.3)
+The primal and dual formulations are related by dπ2t = eφt⊕ψt−c/ε d(µ ⊗ν)
+where (φ ⊕ψ)(x, y) := φ(x) + ψ(y), and similarly for π2t−1 with ψt−1. To
+wit, the minimization in (1.2) is solved in closed form by (1.3). The latter
+boils down to a simple matrix-vector multiplication in a discretized setting,
+whence the suitability for high-dimensional problems.
+Our main result is the convergence of the algorithm in the sense of rel-
+ative entropy and its rate, under general conditions including unbounded
+costs. Methodologically, we proceed in two steps. First, we show that certain
+2
+
+
+===== PAGE 3 =====
+
+(exponential) moment estimates for the iterates φt, ψt imply a convergence
+rate. Second, we show how to obtain the necessary estimates for important
+classes of cost functions c and marginals (µ, ν). The following illustrates
+the main findings by giving a simplified statement for powers of the distance
+cost, covering in particular quadratic cost with subgaussian marginals (µ, ν).
+We denote by π∗∈Π(µ, ν) the unique solution of (1.1) and by (φ∗, ψ∗) the
+associated dual potentials; see Section 2 for the pertinent definitions.
+Example 1.1. Let X = Y = Rd and c(x, y) = |x −y|p where p ∈[0, ∞).
+Suppose that
+Z
+eλ|x|p µ(dx) +
+Z
+eλ|y|p ν(dy) < ∞
+for some λ > 0.
+Let πt and (φt, ψt) be the Sinkhorn iterates (1.2)–(1.3), and let (µt, νt) denote
+the marginals of πt. We have
+H(π∗|πt) + H(πt|π∗) = O(t−1),
+(1.4)
+Z
+(φ∗−φt) dµ +
+Z
+(ψ∗−ψt) dν = O(t−1),
+(1.5)
+H(µt|µ) + H(µ|µt) + H(νt|ν) + H(ν|νt) = O(t−2).
+(1.6)
+The constants implicit in O(·) above are detailed in Sections 4 and 5; their
+dependence on the regularization parameter ε is a scaling by ε−2p.
+Note that convergence rates for total variation follow immediately from
+the above rates via Pinsker’s inequality, with constants scaling like ε−p. More
+generally, we also cover costs c(x, y) = d(x, y)p for an arbitrary (measurable)
+distance d on a Polish space and differentiable costs c with |Dc(x, y)| ≤
+C(1 + |x| + |y|)p−1 on a Banach space, or any measurable costs with similar
+growth properties. Indeed, our rates depend only on an a priori estimate of
+the form
+C1 := sup
+t≥0
+inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|φt−φ∗| dµ
+
+< ∞.
+(1.7)
+Our key result (Theorem 4.4) is a non-asymptotic bound of the form
+H(π∗|π2t) ≤
+C
+t −t1
+,
+t > t1
+where t1 ∈N is bounded explicitly and C depends at most quadratically
+on ε−p. By a bootstrap-type argument, this turns out to imply similar non-
+asymptotic bounds for the other quantities in (1.4)–(1.6); cf. Corollaries 4.6
+and 4.7.
+3
+
+
+===== PAGE 4 =====
+
+To provide (1.7), we establish that |φt(x)| ≤C(1 + |x|p) for a general
+class of costs whenever
+R
+eλ|y|pν(dy) < ∞for some λ > 0. This implies (1.7)
+under the symmetric condition
+R
+eλ|x|pµ(dx) < ∞.
+Moreover, we obtain
+a linear dependence of (1.7) on ε−p.
+Mirroring a priori estimates for c-
+convex functions in optimal transport theory [32, 56], our approach applies
+to arbitrary “biconjugate” functions, including Sinkhorn iterates and dual
+potentials (cf. Section 5).
+In particular, it provides a reasonably general
+solution to the vexing problem of bounding potentials from below.
+A key innovation for our convergence analysis is to use the “weighted
+Csiszár–Kullback–Pinsker” inequality of Bolley–Villani [9]. On the strength
+of bounds like (1.7), the Bolley–Villani inequality allows us to estimate the
+relative entropy between certain couplings by the (symmetric) relative en-
+tropy of their marginals, with constants depending on the moments of the
+potentials of the couplings.
+This also gives rise to a new stability result
+(Theorem 3.3) for the optimal coupling π∗of (1.1) wrt. the marginals (µ, ν)
+which is of independent interest. For the convergence results, the second
+key innovation uses the finer details of Sinkhorn’s algorithm and its mono-
+tonicity properties: we relate the improvement H(π∗|π2t) −H(π∗|π2t+2) to
+a marginal entropy and deduce a difference equation enabling us to analyze
+H(π∗|π2t) through elementary arguments.
+Sinkhorn’s algorithm dates back as far as [24]; see also [30, 40] for Fortet’s
+(related but different) iteration. Early contributions to the analysis include
+[35, 36, 53, 54]. Introduced by [31] in the discrete (matrix scaling) case and
+generalized to the continuous setting by [14], a contraction argument can
+be used to show linear (i.e., geometric) convergence in the Hilbert–Birkhoff
+metric when the cost c is uniformly bounded. A different avenue, viable also
+in the multi-marginal problem, is taken in [10] where the algorithm is seen
+as a dual block-coordinate ascent. Here, boundedness of c is responsible for
+the strong concavity which yields linear convergence of the iterates φt, ψt
+in L2 and of their suboptimality gap.
+A common feature of all previous
+(but see the end of this section) arguments for linear convergence is that (a)
+bounded cost is crucial and (b) the constants deteriorate exponentially in the
+regularization parameter ε. For instance, the suboptimality gap decays like
+βt in [10], where β = 1 −e−24∥c∥∞/ε. As ε is taken to be small in practice,
+β is extremely close to 1, arguably failing to explain the fast convergence
+observed in computational practice.
+Using weak∗compactness, [51] obtained a qualitative convergence result
+(in relative entropy) relaxing the boundedness condition on the cost. How-
+ever, several other conditions are introduced, including one (see (B1) in [51])
+that essentially forces c to be bounded from above in one variable and thus
+4
+
+
+===== PAGE 5 =====
+
+excludes quadratic cost with unbounded marginal supports. A different form
+of compactness, in the space of dual potentials, was used in [47] to show con-
+vergence πt →π∗in total variation under the condition
+R
+eλc d(µ ⊗ν) < ∞
+for some λ > 0. Yet this approach does not yield convergence in relative
+entropy, and more importantly, does not yield a rate. Another qualitative
+result, on weak convergence πt →π∗, was stated in [45] for a very general
+continuous cost c, where it was observed that Sinkhorn convergence can be
+deduced from the weak stability of (1.1) wrt. the marginals (µ, ν). The lat-
+ter was established in [33] using the geometric approach of [7] which avoids
+integrability conditions on c. Again, the result is purely qualitative.
+The same link with stability was exploited in [27] whose main result is
+the quantitative stability of the optimal coupling π∗wrt. the marginals (µ, ν)
+in the p-Wasserstein distance Wp, under certain continuity and integrabil-
+ity conditions on the cost and marginals. By a general result of [37], the
+marginals (µt, νt) of the Sinkhorn iterate πt converge to (µ, ν) in relative
+entropy at rate O(t−1). Combining the two results, [27] shows in particular
+that for subgaussian marginals (µ, ν) and costs c which are the product of
+two Lipschitz functions, W2(πt, π∗) = O(t−1/16). While the approach of [27]
+does not yield strong convergence (total variation or even relative entropy),
+it is the closest convergence result in that it covers (some) unbounded costs
+and is quantitative. We note that the rate in (1.4) is significantly faster and
+that the marginal rate of [37] is improved to O(t−2) in (1.6) in our context.
+Stability of entropic optimal transport wrt. the marginals has also been
+studied independently of Sinkhorn’s algorithm, in addition to the aforemen-
+tioned works.
+The first stability result is due to [12], for a setting with
+bounded cost and marginals equivalent to a common reference measure with
+densities uniformly bounded above and below. The authors showed by a
+differential approach that the potentials are continuous in Lp relative to
+the marginal densities. Very recently, a differential approach was also used
+in [11] to show uniform continuity of the potentials and their derivatives
+in Wasserstein distance W2, in a compact (possibly multi-marginal) setting.
+For two marginals, uniform continuity of the potentials in W1 was previously
+obtained by [23] using the Hilbert–Birkhoff projective metric. Also very re-
+cently, [5] showed a stability result in Wasserstein distance for unbounded
+marginals which extends to divergences other than relative entropy.
+Fi-
+nally, in the setting of dynamic Schrödinger bridges satisfying a logarithmic
+Sobolev inequality for the underlying dynamics and marginal distributions
+with finite Fisher information, [17] used a negative order weighted homoge-
+neous Sobolev norm to give a stability result for the relative entropy of the
+Schrödinger bridges wrt. their marginals. While in the dynamic setting, this
+5
+
+
+===== PAGE 6 =====
+
+result is closest to the spirit of our Theorem 3.3 as the estimate is in relative
+entropy and costs may be unbounded.
+Since this paper was completed, several results on Sinkhorn’s algorithm
+have been obtained, tackling some of the aforementioned issues. For quadratic
+cost and unbounded continuous marginals satisfying a log-concavity condi-
+tion, [20] proves linear convergence based on a fine analysis of the gradients
+of Schrödinger potentials and Sinkhorn iterates.
+Meanwhile, [26] adapts
+Hilbert’s projective metric to unbounded functions and obtains linear con-
+vergence for a general class of unbounded costs functions and sufficiently in-
+tegrable marginals. For bounded and sufficiently regular cost and marginals,
+[18] shows that linear convergence holds with a constant depending polyno-
+mially (rather than exponentially) on the regularization parameter.
+The remainder of this paper is organized as follows. Section 2 introduces
+the necessary background and notation. Section 3 provides basic estimates
+for the relative entropy between certain couplings in terms of their marginals,
+including the stability result for the optimal couplings. Section 4 establishes
+the main results on Sinkhorn’s algorithm, taking for granted an a priori
+estimate for the dual iterates. Finally, Section 5 shows how to obtain those
+estimates for arbitrary biconjugate functions, for a large class of costs and
+marginals.
+2
+Background and Notation
+In the entropic optimal transport problem (1.1), we may divide by ε to reduce
+to the case ε = 1, at the expense of changing the cost function to c/ε. In
+what follows, we will thus assume that ε = 1, yet keep an eye on the scaling
+behavior of the results. Our problem then reads
+C1(µ, ν) :=
+inf
+π∈Π(µ,ν)
+Z
+c dπ + H(π|µ ⊗ν).
+(2.1)
+Throughout, (X, µ) and (Y, ν) are Polish probability spaces and c : X×Y →R
+is a measurable function such that e−c ∈L1(µ ⊗ν) and (2.1) is finite. We
+write ∼for measure-theoretic equivalence (having the same nullsets) and
+a± = max{±a, 0} for a ∈R.
+The following facts can be found, e.g., in [45, Section 4].
+The prob-
+lem (2.1) admits a unique minimizer π∗∈Π(µ, ν); moreover, π∗∼µ ⊗ν
+with density
+dπ∗= eφ∗⊕ψ∗−c d(µ ⊗ν)
+(2.2)
+6
+
+
+===== PAGE 7 =====
+
+for some measurable functions φ∗: X →R and ψ∗: Y →R called potentials.
+The potentials are a.s. unique up an additive constant; i.e., (φ∗−α, ψ∗+ α)
+is another pair of potentials for any α ∈R. The fact that π∗∈Π(µ, ν) is
+equivalent to the Schrödinger system
+ψ∗(y) = −log
+Z
+eφ∗(x)−c(x,y) µ(dx),
+φ∗(x) = −log
+Z
+eψ∗(y)−c(x,y) ν(dy).
+(2.3)
+Occasionally it is convenient to absorb the cost into the “reference” mea-
+sure R ∈P(X × Y),
+dR = ξ−1e−cd(µ ⊗ν),
+ξ :=
+Z
+e−c d(µ ⊗ν)
+(2.4)
+which allows us to state (2.1) as the entropy minimization
+C1(µ, ν) =
+inf
+π∈Π(µ,ν) H(π|R) −log ξ.
+(2.5)
+Here P(Z) denotes the set of Borel probability measures on a topological
+space Z.
+Recall that the primal iterates πt ∈P(X × Y) of Sinkhorn’s algorithm
+were stated in (1.2) and the dual iterates (φt, ψt) in (1.3), where we now
+have ε = 1. We remark in passing that (1.3) can be seen as the Gauss–Seidel
+algorithm for the system (2.3); this will be relevant in Section 5. Recall also
+that φ0 := 0. With the conventions that π−1 := R and ψ−1 := −log ξ as
+defined in (2.4), the primal and dual iterates are related for all t ≥0 by
+dπ2t = eφt⊕ψt−c d(µ ⊗ν),
+dπ2t−1 = eφt⊕ψt−1−c d(µ ⊗ν);
+(2.6)
+see [45, Algorithm 6.2]. By construction, π2t has marginals (µ2t, ν) while
+π2t−1 has marginals (µ, ν2t−1), where
+dµ2t
+dµ = eφt−φt+1,
+dν2t−1
+dν
+= eψt−1−ψt,
+t ≥0.
+(2.7)
+We recall from [45, Lemma 6.4 (i)] that φt ∈L1(µ) and ψt ∈L1(ν). More-
+over, writing µ(φ) :=
+R
+φ dµ for brevity,
+0 ≤µ(φt) ≤µ(φt+1) ≤C1(µ, ν) + log ξ,
+t ≥0,
+(2.8)
+−log ξ ≤ν(ψt) ≤ν(ψt+1) ≤C1(µ, ν),
+t ≥−1.
+(2.9)
+7
+
+
+===== PAGE 8 =====
+
+Here the first two inequalities in each line hold by [45, Lemma 6.4 (iii)] while
+the last inequality follows from µ(φt) + ν(ψt) ≤C1(µ, ν) via the first in-
+equality in the other line. The inequality µ(φt) + ν(ψt) ≤C1(µ, ν), in turn,
+holds by [45, Lemma 6.4 (ii) and Proposition 6.5] or, more directly, by du-
+ality. In most applications, c is nonnegative and thus log ξ ≤0, so that the
+inequalities also hold with that term omitted.
+3
+Auxiliary Entropy Estimates
+In this section, we derive several auxiliary results that bound the relative
+entropy of couplings in terms of their marginals and potentials.
+For our
+analysis of Sinkhorn’s algorithm in Section 4, Lemma 3.2 below will be used
+to estimate the relative entropy between the Sinkhorn iterate πt and the
+optimal coupling π∗(cf. (4.2)), whereas Lemma 3.6 will be used to bound
+the dual suboptimality of πt (cf. Corollary 4.7). As a by-product, our con-
+siderations yield a stability result for the optimal coupling with respect to
+the marginals, reported in Theorem 3.3.
+Lemma 3.1. Consider µ, µ′ ∈P(X) with H(µ′|µ) < ∞and let F : X →R
+be measurable. Then
+
+Z
+F d(µ′ −µ)
+ ≤C(F)
+p
+H(µ′|µ) + 1
+2H(µ′|µ)
+
+where
+C(F) := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|F| dµ
+
+.
+Proof. The weighted CKP inequality of Bolley–Villani [9, Theorem 2.1] states
+that for any measurable ϕ : X →[0, ∞],
+∥ϕ d(µ′ −µ)∥TV ≤Cϕ
+p
+H(µ′|µ) + 1
+2H(µ′|µ)
+
+where Cϕ = 3
+2 + log
+R
+e2ϕ dµ. The claim follows by choosing ϕ = α
+2 |F| and
+optimizing over α > 0.
+Lemma 3.2. Consider µ, µ′ ∈P(X) with H(µ′|µ) < ∞and ν, ν′ ∈P(Y)
+with H(ν′|ν) < ∞, as well as measurable functions f, f′ : X →R and
+g, g′ : Y →R with
+C1 := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|f′−f| dµ
+
+< ∞,
+C2 := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|g′−g| dν
+
+< ∞.
+8
+
+
+===== PAGE 9 =====
+
+Let π ∈Π(µ, ν) be of the form dπ = ef⊕g−c d(µ ⊗ν).
+(a) If π′ ∈Π(µ′, ν′) and dπ′ = ef′⊕g′−c d(µ′ ⊗ν′), then
+H(π′|π) + H(π|π′) ≤C1
+p
+H(µ′|µ) + (1 + C1/2)H(µ′|µ) + H(µ|µ′)
++ C2
+p
+H(ν′|ν) + (1 + C2/2)H(ν′|ν) + H(ν|ν′).
+(b) If π′ ∈Π(µ′, ν′) and dπ′ = ef′⊕g′−c d(µ ⊗ν), then
+H(π′|π) + H(π|π′) ≤C1
+p
+H(µ′|µ) + 1
+2H(µ′|µ)
+
++ C2
+p
+H(ν′|ν) + 1
+2H(ν′|ν)
+
+.
+If ν = ν′, the requirement that C2 < ∞can be dropped.
+Proof. (a) In view of C1 < ∞and H(µ′|µ) < ∞, we have |f′−f| ∈L1(µ′) by
+the variational representation of H(µ′|µ); cf. [45, Equation (1.4)]. Similarly,
+|g′ −g| ∈L1(ν′). Using the definition of relative entropy and π′ ∈Π(µ′, ν′),
+H(π′|π)
+=
+Z
+log
+
+dπ′
+d(µ′ ⊗ν′)
+d(µ ⊗ν)
+dπ
+d(µ′ ⊗ν′)
+d(µ ⊗ν)
+
+dπ′
+=
+Z
+(f′ −f) dπ′ +
+Z
+(g′ −g) dπ′ +
+Z
+log
+dµ′
+dµ
+
+dπ′ +
+Z
+log
+dν′
+dν
+
+dπ′
+=
+Z
+(f′ −f) dµ′ +
+Z
+(g′ −g) dν′ + H(µ′|µ) + H(ν′|ν).
+A symmetric expression holds for H(π|π′); note that |f′ −f| ∈L1(µ) and
+|g′ −g| ∈L1(ν) due to C1 +C2 < ∞and thus H(µ|µ′)+H(ν|ν′) = ∞if and
+only if H(π|π′) = ∞. Adding the two expressions and applying Lemma 3.1,
+H(π′|π) + H(π|π′) = H(µ′|µ) + H(µ|µ′) + H(ν′|ν) + H(ν|ν′)
++
+Z
+(f′ −f) d(µ′ −µ) +
+Z
+(g′ −g) d(ν′ −ν)
+≤C1
+p
+H(µ′|µ) + (1 + C1/2)H(µ′|µ) + H(µ|µ′)
++ C2
+p
+H(ν′|ν) + (1 + C2/2)H(ν′|ν) + H(ν|ν′).
+9
+
+
+===== PAGE 10 =====
+
+(b) Similarly as in (a),
+H(π′|π) =
+Z
+log
+
+dπ′
+d(µ ⊗ν)
+d(µ ⊗ν)
+dπ
+
+dπ′
+=
+Z
+(f′ −f) dπ′ +
+Z
+(g′ −g) dπ′
+=
+Z
+(f′ −f) dµ′ +
+Z
+(g′ −g) dν′
+leads to
+H(π′|π) + H(π|π′) =
+Z
+(f′ −f) d(µ′ −µ) +
+Z
+(g′ −g) d(ν′ −ν),
+and now the claim again follows via Lemma 3.1.
+Regarding the last assertion, suppose that ν = ν′. The above calculations
+go through (with 0 ∗∞:= 0) if we can ensure that g′ −g ∈L1(ν). For a
+function G depending only on y ∈Y, clearly G ∈L1(ν) is equivalent to
+G ∈L1(π) and to G ∈L1(π′).
+In general, note that if π′ ≪π, then
+log(dπ′/dπ)−∈L1(π′) as x 7→x log x is bounded from below.
+Consider
+first (b). Here π′ ∼π and log(dπ′/dπ) = (f′ −f)⊕(g′ −g), and as (f′ −f) ∈
+L1(µ + µ′) thanks to C1 < ∞, it follows that (g′ −g)−∈L1(π′) and hence
+(g′ −g)−∈L1(ν) as g′, g depend only on y ∈Y. Interchanging the roles of
+π, π′ yields (g −g′)−∈L1(π) and hence (g′ −g)+ ∈L1(ν). In summary,
+g′ −g′ ∈L1(ν) as desired. The argument for (a) is similar after noting that
+we may assume H(µ|µ′) < ∞without loss of generality.
+In view of (2.2), Lemma 3.2 entails the following stability result for the
+optimal coupling which is of independent interest.
+Theorem 3.3 (Stability). Consider (µ, ν), (µ′, ν′) ∈P(X) × P(Y) such that
+the associated EOT problems (2.1) are finite. Let π ∈Π(µ, ν), π′ ∈Π(µ′, ν′)
+be the respective solutions and (φ, ψ), (φ′, ψ′) associated potentials. Then
+H(π′|π) + H(π|π′) ≤C1
+p
+H(µ′|µ) + (1 + C1/2)H(µ′|µ) + H(µ|µ′)
++ C2
+p
+H(ν′|ν) + (1 + C2/2)H(ν′|ν) + H(ν|ν′)
+where
+C1 := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|φ′−φ| dµ
+
+,
+C2 := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|ψ′−ψ| dν
+
+.
+Remark 3.4. Lemma 3.2 and Theorem 3.3 generalize to the multi-marginal
+context where (µ, ν), (µ′, ν′) are replaced by (µ1, . . . , µN), (µ′
+1, . . . , µ′
+N) with
+corresponding constants C1, . . . , CN.
+10
+
+
+===== PAGE 11 =====
+
+Remark 3.5. This is an informal remark about the general approach. Ne-
+glecting higher-order terms, Theorem 3.3 is a Hölder-type estimate where the
+left-hand side is a relative entropy and the right-hand is the square-root of a
+relative entropy with some constant in front. To obtain a Lipschitz estimate
+along these lines, one would need to replace the constant by a term involving
+another square-root of relative entropy. That additional step is indeed pos-
+sible in the bounded setting of [23]. There, it is shown that the potentials
+are Lipschitz continuous with respect to the marginals as a map from 1-
+Wasserstein space to the space of continuous functions with uniform metric,
+and by Pinsker’s inequality, the 1-Wasserstein distance is further bounded
+by a square-root of relative entropy. In our more general setting, that step
+is not available, and we shall merely estimate the constant to be finite. At a
+high level, that is why we obtain Hölder stability and (in the next section)
+sublinear convergence, rather than Lipschitz stability and linear convergence.
+The following lemma is based on a similar calculation as Lemma 3.2; it
+will be used to bound the dual suboptimality in Corollary 4.7. We recall the
+notation (2.4).
+Lemma 3.6. Consider µ, µ′ ∈P(X) with H(µ′|µ) < ∞and ν, ν′ ∈P(Y)
+with H(ν′|ν) < ∞, as well as measurable functions f, f′ : X →R and
+g, g′ : Y →R with
+˜C1 := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|f′| dµ
+
+< ∞,
+˜C2 := inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|g′| dν
+
+< ∞.
+Let π ∈Π(µ, ν) and π′ ∈Π(µ′, ν′) be of the form
+dπ = ef⊕g−c d(µ ⊗ν),
+dπ′ = ef′⊕g′−c d(µ ⊗ν).
+Then we have H(π′|R) < ∞and
+H(π|R) −H(π′|R) ≤H(π|π′) + ˜C1
+p
+H(µ′|µ) + 1
+2H(µ′|µ)
+
++ ˜C2
+p
+H(ν′|ν) + 1
+2H(ν′|ν)
+
+.
+If ν = ν′ and (f, g) ∈L1(µ) × L1(ν), the requirement that ˜C2 < ∞can be
+dropped.
+11
+
+
+===== PAGE 12 =====
+
+Proof. In view of H(µ′|µ) < ∞and H(ν′|ν) < ∞, the finiteness of ˜C1, ˜C2
+implies f′ ∈L1(µ + µ′) and g′ ∈L1(ν + ν′), and in particular H(π′|R) < ∞.
+Using the definition of relative entropy, (2.4), the stated form of dπ and dπ′,
+and π′ ∈Π(µ′, ν′),
+H(π′|R) + H(π|π′) = log ξ +
+Z
+f′ ⊕g′ dπ′ +
+Z
+(f −f′) ⊕(g −g′) dπ
+=
+Z
+f′ ⊕g′ d(π′ −π) + log ξ +
+Z
+f ⊕g dπ
+=
+Z
+f′ d(µ′ −µ) +
+Z
+g′ d(ν′ −ν) + H(π|R).
+We see that H(π|π′) = ∞if and only if H(π|R) = ∞, and in that case the
+claim is trivial. In the finite case, the claim follows by rearranging the above
+and using Lemma 3.1 to estimate the integrals.
+Turning to the last assertion, let ν = ν′ and (f, g) ∈L1(µ) × L1(ν). As
+f′ ∈L1(µ + µ′) due to ˜C1 < ∞, the fact that log(dπ′/dR)−∈L1(π′) implies
+(g′)−∈L1(π′) and hence (g′)−∈L1(ν). Whereas log(dπ/dπ′)−∈L1(π)
+implies (−g′)−∈L1(π) and hence (g′)+ ∈L1(ν). Thus g′ ∈L1(ν) and now
+the above calculation goes through as stated.
+4
+Analysis of Sinkhorn’s Algorithm
+Recall that the entropic optimal transport problem (2.1) was assumed to be
+finite for the given marginals (µ, ν), that π∗∈Π(µ, ν) denotes its unique
+optimizer and that (φ∗, ψ∗) are associated potentials (2.2). Recall also the
+primal Sinkhorn iterates πt defined in (1.2), especially that π2t ∈Π(µ2t, ν)
+for t ≥0, and the definitions of the dual iterates (φt, ψt) in (1.3).
+The following lemma records two important monotonicity properties; the
+first one well known and the second due to [37]. See [45, Proposition 6.5]
+and [45, Proposition 6.10] for proofs in our setting.
+Lemma 4.1.
+(i) The sequence {H(π∗|πt)}t≥−1 is decreasing.
+(ii) For all t ≥0,
+H(µ2t|µ) ≥H(ν|ν2t+1) ≥H(µ2t+2|µ) ≥H(ν|ν2t+3) ≥. . . ,
+H(µ|µ2t) ≥H(ν2t+1|ν) ≥H(µ|µ2t+2) ≥H(ν2t+3|ν) ≥. . . .
+In particular, {H(µ2t|µ)}t≥0 and {H(µ|µ2t)}t≥0 are decreasing.
+Our main results hinge on the following simple yet crucial observation.
+12
+
+
+===== PAGE 13 =====
+
+Lemma 4.2. For all t ≥0,
+H(π∗|π2t+2) −H(π∗|π2t) = −[H(µ|µ2t) + H(ν|ν2t+1)]
+≤−[H(µ2t+2|µ) + H(µ|µ2t+2)]
+≤−H(µ2t+2|µ).
+Proof. Using the definitions of π2t+2, π2t followed by π∗∈Π(µ, ν) and (2.7),
+−H(π∗|π2t+2) + H(π∗|π2t)
+=
+Z
+(φt+1 ⊕ψt+1) −(φ∗⊕ψ∗) dπ∗+
+Z
+(φ∗⊕ψ∗) −(φt ⊕ψt) dπ∗
+= µ(φt+1 −φt) + ν(ψt+1 −ψt) = H(µ|µ2t) + H(ν|ν2t+1),
+which is the claimed identity. By Lemma 4.1 we have H(µ|µ2t) ≥H(µ|µ2t+2)
+and H(ν|ν2t+1) ≥H(µ2t+2|µ), showing the first inequality.
+The second
+inequality is trivial.
+While we have not addressed the convergence of H(π∗|π2t) yet, Lemma 4.2
+entails that the convergence rate of the marginals is at least one order faster.
+This remarkable fact holds in full generality, without the moment conditions
+to be imposed below for our main results.
+Proposition 4.3. For all t ≥0,
+H(µ2t|µ) + H(µ|µ2t) ≤2H(π∗|π2⌊t/2⌋)
+t
+.
+Proof. Lemma 4.2 shows that a2s := H(µ2s|µ) + H(µ|µ2s) satisfies
+a2s ≤H(π∗|π2s−2) −H(π∗|π2s),
+s ≥1.
+As (a2s) is decreasing by Lemma 4.1, it follows for any m ≥0 that
+ma4m ≤
+2m
+X
+s=m+1
+a2s ≤H(π∗|π2m) −H(π∗|π4m) ≤H(π∗|π2m),
+showing the claim for t = 2m. Similarly,
+(m + 1)a4m+2 ≤
+2m+1
+X
+s=m+1
+a2s ≤H(π∗|π2m) −H(π∗|π4m+2) ≤H(π∗|π2m)
+implies the claim for t = 2m + 1.
+13
+
+
+===== PAGE 14 =====
+
+In view of H(π∗|π2⌊t/2⌋) ≤H(π∗|R) < ∞, Proposition 4.3 already in-
+cludes that the marginal entropies converge at least with rate O(t−1). This
+will be improved to O(t−2) in Corollary 4.6 below.
+From now on, suppose that
+C1 := sup
+t≥0
+inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|φt−φ∗| dµ
+
+< ∞;
+(4.1)
+sufficient conditions will be given in Section 5 (especially Corollary 5.8).
+As π2t and π∗have the common second marginal ν, Lemma 3.2 then yields
+H(π2t|π∗) + H(π∗|π2t) ≤C1
+p
+H(µ2t|µ) + 1
+2H(µ2t|µ)
+
+,
+t ≥0.
+(4.2)
+We can now state our main result. Its presentation includes a slight nuisance:
+to state a non-asymptotic bound, we need to account for both terms in (4.2),
+even though the square-root is clearly the asymptotically dominating one.
+This is the reason for the time t1 below. While the geometric convergence (a)
+holds in the first few iterations before t1, the key result is (b) establishing
+the O(t−1) rate. See Remark 4.5 for more details on the constants and in
+particular their dependence on the regularization parameter ε.
+Theorem 4.4. Let t0 = inf{t ≥0 : H(µ2t|µ) ≤1} and t1 = (t0 −1) ∨0 and
+κ = (3
+2C1)−1 ∧(2H(π∗|R))−1/2.
+Then t1 admits the bound t1 ≤((t2 ∧t3) −1)+, where
+t2 := ⌈H(π∗|R) −H(π0|R)⌉,
+t3 := inf{t ∈N : ⌊t/2⌋log(1 + κ) + log t ≥log(2H(π∗|π0))}.
+(a) For 0 ≤t < t1,
+H(π∗|π2t) ≤H(π∗|π0)(1 + κ)−t
+≤H(π∗|R)(1 + κ)−t.
+(b) For t ≥t1,
+H(π∗|π2t) ≤
+1
+H(π∗|π2t1)−1 + 1
+2κ2(t −t1)
+≤
+1
+H(π∗|R)−1 + 1
+2κ2(t −t1)
+≤5C2
+1 ∨H(π∗|R)
+t −t1
+.
+(4.3)
+14
+
+
+===== PAGE 15 =====
+
+Remark 4.5 (On the Constants). Recall that the general problem (1.1)
+involves a regularization parameter ε > 0. While we have assumed ε = 1 in
+the above results, the general case is readily recovered by applying the results
+to the cost c/ε instead of c. In particular, we can track the dependence of
+the constants on ε as follows.
+(a) Suppose for simplicity that c ≥0. Then (2.5) yields the explicit upper
+bound
+H(π∗|R) = C1(µ, ν) + log ξ ≤C1(µ, ν) ≤
+Z
+c d(µ ⊗ν)
+as π := µ ⊗ν is an admissible control in (2.1). Translating back to (1.1), we
+observe that this bound scales linearly in the regularization ε−1.
+(b) When using the bounds for φt, φ∗from Section 5, the constant C1
+of (4.1) scales at most linearly in ε−p for typical examples of costs; e.g.,
+c(x, y) = d(x, y)p with p ≥1 (see Theorem 5.7). In particular, when ε is
+small, C1 is the dominating term in C2
+1 ∨H(π∗|R) and in the definition of κ.
+And most importantly, the constant in (4.3) grows at most like ε−2p.
+Proof of Theorem 4.4. We first prove the upper bounds for H(π∗|π2t). As
+H(µ2t|µ) is monotone (Lemma 4.1), we have H(µ2t|µ) ≤1 for t ≥t0 and
+H(µ2t|µ) ≥1 for 0 ≤t < t0. Consequently, (4.2) yields
+H(π2t|π∗) + H(π∗|π2t) ≤
+(
+3
+2C1H(µ2t|µ),
+0 ≤t < t0,
+3
+2C1
+p
+H(µ2t|µ),
+t ≥t0.
+With t1 := (t0 −1) ∨0 it follows that for any 0 < κ ≤(3
+2C1)−1,
+H(µ2t+2|µ) ≥
+(
+κH(π∗|π2t+2),
+0 ≤t < t1,
+κ2H(π∗|π2t+2)2,
+t ≥t1.
+Combining this with the last inequality in Lemma 4.2 yields
+H(π∗|π2t+2) −H(π∗|π2t) ≤−
+(
+κH(π∗|π2t+2),
+0 ≤t < t1,
+κ2H(π∗|π2t+2)2,
+t ≥t1
+(4.4)
+which we can analyze through the lens of difference equations.
+(a) Consider 0 ≤t < t1 and set F(t) := H(π∗|π2t). As κ ≤(3
+2C1)−1,
+(4.4) shows
+F(t + 1) −F(t) ≤−κF(t + 1).
+15
+
+
+===== PAGE 16 =====
+
+We see by induction that F is dominated by the unique solution G of the
+difference equation
+G(t + 1) −G(t) = −κG(t + 1),
+0 ≤t < t1;
+G(0) = F(0).
+This solution is explicitly given by
+G(t) = F(0)(1 + κ)−t,
+0 ≤t < t1.
+The second inequality follows as F(0) = H(π∗|π0) ≤H(π∗|π−1) = H(π∗|R)
+by Lemma 4.1.
+(b) Let t ≥t1. Now (4.4) reads
+F(t + 1) −F(t) ≤−κ2F(t + 1)2,
+t ≥t1.
+By an elementary analysis and induction, we see that F(t), t ≥t1 is domi-
+nated by the unique nonnegative solution G of the difference equation
+G(t + 1) −G(t) = −κ2G(t + 1)2,
+t ≥t1;
+G(t1) = F(t1).
+Clearly G is decreasing: G(t + 1) ≤G(t) ≤G(t1) = F(t1) and hence
+G(t + 1) = G(t) −κ2G(t + 1)2 ≥G(t) −κ2F(t1)G(t) = βG(t)
+where β := 1 −κ2F(t1) > 0 due to κ2 ≤[2H(π∗|R)]−1 ≤[2F(t1)]−1. It
+follows that G is in turn dominated by the unique solution S of
+S(t + 1) −S(t) = −γS(t)S(t + 1),
+t ≥t1;
+S(t1) = F(t1)
+with γ := κ2β = κ2(1 −κ2F(t1)), namely
+S(t) =
+1
+F(t1)−1 + γ(t −t1),
+t ≥t1.
+Using again κ2 ≤[2F(t1)]−1, we have γ = κ2(1 −κ2F(t1)) ≥κ2/2, yielding
+the first claim. The other inequalities follow with F(t1)−1 ≥H(π∗|R)−1 ≥0,
+again by Lemma 4.1.
+(c) It remains to prove the bounds for t1. With A := H(π∗|R)−H(π0|R),
+it holds that H(µ2t|µ) ≤A/t for all t ≥1; cf. [45, Corollary 6.12]. Hence
+t0 ≤⌈A⌉= t2 and thus t1 ≤(t2 −1)+. On the other hand, suppose for
+contradiction that t3 < t0. As t3 ≥2, this implies ⌊t3/2⌋< t0−1 ≤t1. Using
+Proposition 4.3, the bound H(π∗|π2t) ≤H(π∗|π0)(1 + κ)−t for 0 ≤t ≤t0 as
+proved in (a), and the definition of t3, we deduce
+H(µ2t3|µ) ≤2t−1
+3 H(π∗|π2⌊t3/2⌋) ≤2t−1
+3 H(π∗|π0)(1 + κ)−⌊t3/2⌋≤1,
+contradicting t3 < t0.
+16
+
+
+===== PAGE 17 =====
+
+While the above analysis crucially depended on the particular monotonic-
+ity properties of H(π∗|π2t), we can now deduce rates for the other expres-
+sions: the obtained rate O(t−1) for H(π∗|π2t) implies the rate O(t−2) for
+the marginals entropies H(µ2t|µ) and H(µ|µ2t), and through the latter, we
+can further deduce that the reverse entropy H(π2t|π∗) admits the same rate
+O(t−1) as H(π∗|π2t).
+Corollary 4.6. For t ≥2t1,
+H(µ2t|µ) + H(µ|µ2t) ≤10C2
+1 ∨H(π∗|R)
+(⌊t/2⌋−t1)t = O(t−2),
+H(π2t|π∗) + H(π∗|π2t) ≤5C2
+1 ∨(H(π∗|R)1/2C1)
+p
+(⌊t/2⌋−t1)t
+= O(t−1).
+Proof. The first claim follows by combining Proposition 4.3 and Theorem 4.4,
+and then the second claim follows via (4.2).
+We can state a similar result for
+R
+(φ∗⊕ψ∗−φt ⊕ψt) d(µ⊗ν), measuring
+the “suboptimality” of (φt, ψt) in the dual problem of (2.1).
+Corollary 4.7. Let
+˜C1 := sup
+t≥0
+inf
+α>0
+2
+α
+3
+2 + log
+Z
+eα|φt| dµ
+
+< ∞
+(4.5)
+and ¯C1 := C1 + ˜C1. Then for all t ≥2t1,
+0 ≤
+Z
+(φ∗⊕ψ∗−φt ⊕ψt) d(µ ⊗ν) ≤5C1 ¯
+C1 ∧(H(π∗|R)1/2 ¯
+C1)
+p
+(⌊t/2⌋−t1)t
+= O(t−1).
+Proof. Let t ≥0. Using (2.2), (2.6) and the fact that φ∗⊕ψ∗is the maximizer
+of the dual problem (e.g., [45]), we have
+H(π∗|R) −H(π2t|R) =
+Z
+φ∗⊕ψ∗d(µ ⊗ν) −
+Z
+φt ⊕ψt d(µ ⊗ν) ≥0.
+On the other hand, note that C1 < ∞implies φ∗∈L1(µ), and then also
+ψ∗∈L1(ν) as H(π∗|R) < ∞. Lemma 3.6 and (4.2) thus yield
+H(π∗|R) −H(π2t|R) ≤H(π∗|π2t) + ˜C1
+p
+H(µ2t|µ) + 1
+2H(µ2t|µ)
+
+≤¯C1
+p
+H(µ2t|µ) + 1
+2H(µ2t|µ)
+
+.
+The claim now follows from Corollary 4.6.
+17
+
+
+===== PAGE 18 =====
+
+Recall that the potentials (φ∗, ψ∗) are unique only up to an additive
+constant.
+To state any result on the convergence φt →φ∗, we need to
+choose a particular constant. Indeed, by the monotonicity (2.8), the limit
+m := limt→∞µ(φt) exists, and we choose the constant such that µ(φ∗) = m.
+Then, the following holds.
+Corollary 4.8. We have φt →φ∗in Lp(µ) for every p ∈[1, ∞).
+Proof. We have H(π∗|π2t) →0 by Theorem 4.4 and hence ∥π2t −π∗∥TV →0
+by Pinsker’s inequality. The latter is equivalent to the convergence of the
+densities, eφt⊕ψt−c →eφ∗⊕ψ∗−c in L1(µ ⊗ν). As a consequence, φt ⊕ψt →
+φ∗⊕ψ∗in measure µ ⊗ν. After passing to a subsequence, we deduce that
+φt ⊕ψt →φ∗⊕ψ∗pointwise on a Borel set A ⊂X × Y with (µ ⊗ν)(A) = 1.
+By Fubini’s theorem, µ{x ∈X : (x, y0) ∈A} = 1 for ν-a.a. y0 ∈Y. Fix any
+such y0, then we deduce φt(x) + ψt(y0) →φ∗(x) + ψ∗(y0) for µ-a.a. x ∈X.
+To wit, there are finite constants at such that φt + at →φ∗µ-a.s. In view
+of the uniform integrability implied by C1 < ∞, this convergence also holds
+in Lp(µ) for any p ∈[1, ∞). In particular, µ(φt) + at →µ(φ∗). Recalling
+that φ∗was chosen such that µ(φ∗) = limt µ(φt), we see that limt at = 0
+and φt →φ∗in Lp(µ) for every p. As φ∗was fixed from the beginning, this
+must hold for the original sequence (φt)t≥0.
+5
+Estimates for Conjugate Functions
+The main goal of this section is to provide uniform (in t) bounds for the
+Sinkhorn iterates φt, and thus enable the application of Theorem 4.4 to a
+broad class of cost functions. Our bounds are based on general considerations
+around (bi)conjugate functions, which will simultaneously yield bounds for
+Sinkhorn iterates and potentials. While upper bounds are direct from the
+integrability of the cost function c(x, y), lower bounds use more details about
+the interaction between the two variables (x, y). More precisely, our results
+are based on its asymptotic properties, hence are robust with respect to
+measurable perturbations that are bounded or of lower order growth.
+A priori estimates for conjugate (c-convex) functions are very familiar in
+optimal transport (e.g., [56]). In the context of entropic optimal transport,
+such ideas have been used in the context of bounded or Lipschitz costs (e.g.,
+[10, 25]); that line of argument is generalized by Lemma 5.9 below but does
+not apply in the setting of main interest to us.
+For quadratic cost, [41]
+bounds the dual potentials in order to bound certain empirical processes.
+While the quadratic cost is special as it is separable up to an inner product,
+those bounds are the closest precursors that we are aware of.
+18
+
+
+===== PAGE 19 =====
+
+Given a measurable function f : X →[−∞, ∞], we define its conjugate
+fc : Y →[−∞, ∞] and its biconjugate fcc : X →[−∞, ∞] by
+fc(y) = −log
+Z
+ef(x)−c(x,y) µ(dx),
+y ∈Y,
+fcc(x) = −log
+Z
+efc(y)−c(x,y) ν(dy),
+x ∈X,
+provided that the integrals are well defined. We note the abuse of notation:
+the first conjugation involves c(·, y) and µ while the second involves c(x, ·)
+and ν.1 The results of this section will be applied in two situations:
+• The Sinkhorn iterates satisfy ψt = φc
+t and φt+1 = φcc
+t
+for t ≥0, by
+their definition (1.3).
+• If (φ∗, ψ∗) are potentials, they solve2 the Schrödinger system (2.3)
+which can be restated as ψ∗= φc
+∗and φ∗= φcc
+∗.
+In both situations, the involved integrals are well defined. The common fea-
+ture is that φt+1, φ∗are biconjugates of some function f (either φt or φ∗).
+Moreover, we have a priori bounds on quantities such as µ(f) and ν(fc),
+cf. (2.8)–(2.9), whence we do not mind having such expressions in our esti-
+mates below.
+Throughout this section, (X, dX) and (Y, dY) are metric spaces with ar-
+bitrary but fixed reference points x0 ∈X, y0 ∈Y. In the case of normed
+spaces, those are usually taken to be the origins. For brevity, we denote
+|x| := dX(x, x0) for x ∈X and |y| := dY(y, y0) for y ∈Y, even in the metric
+case.
+Our estimates are based on the interplay of growth properties of c with
+integrability properties of the marginals.
+Our main interest is with cost
+functions of superlinear growth; most practical examples with (sub)linear
+growth can be covered by a more direct argument detailed in Section 5.1
+below.
+To fix ideas, consider the example that c(x, y) = |y −x|2 is the quadratic
+cost on R × R and ν is Gaussian. Then
+R
+eλ|y|2ν(dy) is infinite for some
+λ > 0 yet finite for small enough λ. Thus, the natural growth of the cost
+may fail to be exponentially integrable (especially once we recall that the cost
+may be scaled by a large constant ε−1 corresponding to the regularization
+1Moreover, an abuse of terminology: to distinguish from optimal transport theory, one
+might want to call f c a soft conjugate or soft c-transform, but we have opted for brevity.
+2To be precise, while the potentials are only defined up to nullsets, we choose versions
+satisfying (2.3) everywhere.
+19
+
+
+===== PAGE 20 =====
+
+parameter in (1.1)). In the example, c(x, y) = y2 −2xy + x2, so that we
+can easily isolate the term y2 having the critical growth.
+In general, we
+will assume that
+R
+eλ|y|pν(dy) < ∞for some λ > 0, and while natural costs
+then have growth of order p, we will aim to isolate a function c2(y) such that
+c(x, y)−c2(y) has growth of order < p in y. The following is a representative
+example of what we aim to prove.
+Example 5.1. Let p ∈[1, ∞) and
+R
+eλ|y|p ν(dy) < ∞for some λ > 0.
+Suppose there exists a measurable function c2 : Y →R such that
+|c(x, y) −c2(y)| ≤C(1 + |x||y|p−1 + |x|p),
+|c2(y)| ≤C(1 + |y|p)
+(5.1)
+for some C > 0. Then, with a constant K independent of f,
+|fcc(x)| ≤|µ(f)| + |ν(fc)| + K(1 + |x|p).
+Condition (5.1) is only a special case of the bounds to be handled below,
+but it already covers the most important examples, as shown by the next
+two lemmas.
+Lemma 5.2. Let p ∈[1, ∞), let (X, | · |X), (Y, | · |Y) be Banach spaces, and
+consider X × Y with a compatible norm | · |. Let c : X × Y →R be Gateaux
+differentiable with Gateaux derivative satisfying |Duc(z)| ≤C(1 + |z|p−1) for
+all u, z ∈X × Y. Then for all (x, y) ∈X × Y,
+|c(x, y) −c(0, y)| ≤2p−1C(1 + |x|X|y|p−1
+Y
++ |x|p
+X),
+|c(0, y)| ≤|c(0, 0)| + C(1 + |y|p
+Y).
+Proof. Fix (x, y) ∈X × Y and write x′ := (x, 0), y′ := (0, y). A version of
+the mean value theorem (cf. the proof of [3, Theorem 1.8, p. 13]) shows that
+for some λ ∈[0, 1],
+|c(x, y) −c(0, y)| = |c(y′ + x′) −c(y′)| ≤|Dx′c(y′ + λx′)||x′|.
+As |y′ + λx′| ≤|y′| + |x′| = |y|Y + |x|X, the assumption then yields
+|c(x, y) −c(0, y)| ≤C(1 + (|y|Y + |x|X)p−1)|x|X
+≤2p−1C(1 + |x|X|y|p−1
+Y
++ |x|p
+X).
+Similarly, |c(0, y) −c(0, 0)| ≤|Dy′c(λy′)||y′| ≤C(1 + |y|p
+Y).
+20
+
+
+===== PAGE 21 =====
+
+The second example concerns the case X = Y; exponents p ≤1 are
+handled in Section 5.1 below.
+Lemma 5.3. Let p ∈[1, ∞), let d be a metric on X and |x| := d(x, x0) for
+some x0 ∈X. Then for all x, y ∈X,
+d(x, y)p −|y|p ≤p2p−1(|x||y|p−1 + |x|p).
+Proof. The mean value theorem on R shows that for any a, h ∈R with a ≥0
+and a + h ≥0 there exists λ ∈[0, 1] with
+|(a+h)p −ap| ≤|p(a+λh)p−1h| ≤(Cap−1 +C|h|p−1)|h| ≤Cap−1|h|+C|h|p
+where C = p2p−1. Noting that d(x, y) ≤|x| + |y|, the above with a = |y|
+and h = |x| yields
+d(x, y)p −|y|p ≤(|y| + |x|)p −|y|p ≤C|x||y|p−1 + C|x|p,
+which is the desired upper bound. For the lower bound, suppose first that
+|x| ≤|y| and note that d(x, y) + |x| ≥d(y, x0) = |y|. Then we can apply the
+above with a = |y| and h = −|x| to find
+d(x, y)p −|y|p ≥(|y| −|x|)p −|y|p ≥−C|x||y|p−1 −C|x|p.
+Whereas if |x| ≥|y|, then trivially d(x, y)p −|y|p ≥−|y|p ≥−|x|p.
+Having justified a condition like (5.1), let us now focus on how to obtain
+the bounds for fcc. We first record an auxiliary result on the equivalence be-
+tween certain exponential moments and a bound on the moment-generating
+function, extending a familiar relationship for subgaussian measures (corre-
+sponding to p = 2 and q = 1).
+Lemma 5.4. Let 0 < q < p. The existence of λ > 0 such that
+K :=
+Z
+eλ|y|pν(dy) < ∞
+(5.2)
+is equivalent to the existence of C0, C > 0 such that
+Z
+et|y|qν(dy) ≤C0 eCtp/(p−q),
+t ≥0.
+(5.3)
+Moreover, C and C0 depend only on λ, K, p, q.
+21
+
+
+===== PAGE 22 =====
+
+Proof. Assuming (5.2), Hölder’s inequality yields
+Z
+et|y|qν(dy) ≤
+ Z
+e2t|y|q−λ|y|pν(dy)
+1/2 Z
+eλ|y|pν(dy)
+1/2
+≤
+√
+K
+ Z
+e2t|y|q−λ|y|pν(dy)
+1/2
+and calculus shows that the exponent under the integral satisfies
+sup
+ξ≥0
+(2tξq −λξp) = 2Ct
+p
+p−q
+for
+C := (2q/λp)
+q
+p−q (1 −q/p).
+Setting C0 =
+√
+K, it follows that (5.3) holds. Conversely, if (5.3) holds and
+a random variable Y has distribution ν under P, then
+P{|Y | ≥s} = P{et|Y |q ≥etsq} ≤e−tsqE[et|Y |q]
+≤e−tsqC0eCtp/(p−q) = C0eCtp/(p−q)−tsq.
+Optimizing the choice of t yields
+inf
+t≥0 (Ctp/(p−q) −tsq) = −C′sp
+for
+C′ := (p/q)((p −q)/Cp)p/q−1.
+Thus P{|Y | ≥s} ≤C0e−C′sp, or equivalently P{|Y |p/2 ≥u} ≤C0e−C′u2.
+That is, Y ′ := |Y |p/2 is subgaussian, which is equivalent to (5.2); see for
+instance [55, Proposition 2.5.2, p. 22].
+We can now state the main tool.
+As we have opted for a symmetric
+presentation, its condition involves functions c1, a± that are partially redun-
+dant. The main idea is, still, to isolate a well-chosen function c2(y) from the
+cost such as to improve the integrability.
+Lemma 5.5. Fix p > 0 and suppose that
+Z
+eλ|y|p ν(dy) < ∞
+(5.4)
+for some λ > 0. Fix N ≥0 and let αi ∈[0, p], βi ∈[0, p), 1 ≤i ≤N be such
+that αi + βi ≤p. Set ˜αi := p −βi ≥αi. On the strength of Lemma 5.4, there
+are C, C0 > 0 with
+Z
+et|y|βiν(dy) ≤C0 eCtp/˜αi,
+t ≥0
+(5.5)
+22
+
+
+===== PAGE 23 =====
+
+for all 1 ≤i ≤N. Let c be of the form
+c(x, y) = c1(x) + c2(y) + ˆc(x, y)
+where c1 ∈L1(µ), c2 ∈L1(ν) and
+ˆc(x, y) ≤a+(x) +
+N
+X
+i=1
+Ki
++|x|αi|y|βi,
+(5.6)
+ˆc(x, y) ≥−a−(x) −
+N
+X
+i=1
+Ki
+−|x|αi|y|βi
+(5.7)
+with Ki
+± ∈R+ and a± nonnegative measurable functions such that
+A+ =
+Z
+a+(x) µ(dx) < ∞.
+(5.8)
+Finally, set Aαi :=
+R
+|x|αi µ(dx). Let f ∈L1(µ) be such that fc, fcc are well
+defined. Then
+fc(y) −c2(y) ≤A+ −µ(f −c1) +
+N
+X
+i=1
+Ki
++Aαi|y|βi,
+(5.9)
+fcc(x) −c1(x) ≥µ(f −c1) −A+ −log C0 −a−(x)
+−C
+N
+X
+i=1
+N
+p
+˜αi −1(Ki
++Aαi + Ki
+−|x|αi)p/˜αi.
+(5.10)
+Proof. We may assume that c1 = 0 = c2 and c = ˆc. By Jensen’s inequality,
+fc(y) ≤−log
+Z
+ef(x)−c(x,y) µ(dx)
+≤
+Z
+(c(x, y) −f(x)) µ(dx)
+≤
+Z 
+a+(x) +
+N
+X
+i=1
+Ki
++|x|αi|y|βi
+
+µ(dx) −µ(f)
+≤A+ +
+N
+X
+i=1
+Ki
++Aαi|y|βi −µ(f),
+23
+
+
+===== PAGE 24 =====
+
+proving the upper bound. Using it in the definition of fcc then yields
+−fcc(x) = log
+Z
+efc(y)−c(x,y) ν(dy)
+≤A+ −µ(f) + a−(x)
++ log
+Z
+exp
+ N
+X
+i=1
+Ki
++Aαi|y|βi +
+N
+X
+i=1
+Ki
+−|x|αi|y|βi
+
+ν(dy).
+We then apply Hölder’s inequality and (5.5) to obtain
+Z
+e
+PN
+i=1(Ki
++Aαi+Ki
+−|x|αi)|y|βi ν(dy)
+≤
+N
+Y
+i=1
+ Z
+eN(Ki
++Aαi+Ki
+−|x|αi)|y|βi ν(dy)
+ 1
+N
+≤C0
+N
+Y
+i=1
+eCNp/˜αi−1(Ki
++Aαi+Ki
+−|x|αi)p/˜αi,
+completing the proof.
+Remark 5.6. One can generalize Lemma 5.5 by allowing additional func-
+tions b±(y) in (5.6)–(5.7). The upper bound (5.9) then has an additional
+term +b+(y). In the proof of the lower bound, an application of Hölder’s
+inequality adds a term −log[(
+R
+e2(b−(y)+b+(y)) ν(dy))1/2] in (5.10) and also
+changes N to 2N. We have chosen the simpler statement above as the ex-
+amples of our main interest do not necessitate these additional functions.
+The next theorem summarizes our bounds for biconjugate functions.
+Theorem 5.7. Let c and ν satisfy (5.4)–(5.8). Suppose in addition that
+c1, c2, a± have growth of order at most p and that
+R
+|x|p µ(dx) < ∞. Then
+|fcc(x)| ≤µ(f−) + ν((fc)−) + K(1 + |x|p)
+where K is independent of f. If c is replaced by ˜c := c/ε with ε ∈(0, 1), we
+have a corresponding bound with constant
+˜K := ε−max{p/α,1}K,
+where
+α := min
+i
+˜αi = p −max
+i
+βi.
+(5.11)
+Proof. The lower bound (5.10) already states
+fcc(x) −c1(x) ≥µ(f −c1) −K(1 + |x|p).
+24
+
+
+===== PAGE 25 =====
+
+If we replace c with ˜c := c/ε for ε ∈(0, 1), the constants in (5.10) change
+by a factor ε−1 (except C, C0, A+, Aαi that do not depend on the cost func-
+tion).
+Thus by inspection of (5.10), an analogous bound holds with the
+constant ˜K := ε−max{p/α,1}K.
+Set B+ =
+R
+b+(x) µ(dx) and Bβi =
+R
+|y|βi ν(dy), then the upper bound
+in Lemma 5.5 (applied to fc instead of f) translates to
+fcc(x) −c1(x) ≤B+ −ν(fc −c2) + a+(x) +
+N
+X
+i=1
+Ki
++Bβi|x|αi.
+This can be stated as
+fcc(x) −c1(x) ≤−ν(fc −c2) + K′(1 + |x|p)
+and here K′ scales linearly in ε−1. As c1, c2 have growth of order at most p,
+the theorem follows.
+We note that Example 5.1 is a special case of Theorem 5.7; here α = 1
+and a±(x) = C(1 + |x|p) while c1 = 0.
+In view of the a priori bounds (2.8)–(2.9), we deduce the following.
+Corollary 5.8. Under the conditions of Theorem 5.7, the Sinkhorn iterates
+(φt)t≥0 and the dual potential φ∗satisfy
+|φt(x)| + |φ∗(x)| ≤K(1 + |x|p)
+with K independent of t.
+In particular, if
+R
+eλ|x|p µ(dx) < ∞for some
+λ > 0, then the constants C1 of (4.1) and ˜C1 of (4.5) are finite. If c ≥0,
+then K, C1, ˜C1 all admit the scaling behavior (5.11).3
+5.1
+Results for Linear and Sublinear Growth
+While the above results hold for general p ≥0, an easier route is often
+available for p ∈[0, 1], at least with some additional structure. The following
+is a generalization of a familiar result for Lipschitz costs. In contrast to the
+above, a single conjugation is sufficient to obtain upper and lower bounds
+in this setting. No exponential integrability is necessary, and the bounds
+scale linearly in the regularization ε−1. We recall that W1 denotes the 1-
+Wasserstein distance.
+3The condition c ≥0 guarantees that log ξ ≤0 in (2.8)–(2.9). If costs can be negative,
+the scaling behavior of ξ needs to be examined separately.
+25
+
+
+===== PAGE 26 =====
+
+Lemma 5.9. Let ω : R+ →R+ be concave and nondecreasing.4 Suppose
+|c(x, y1) −c(x, y2)| ≤ω(dY(y1, y2))
+for all
+y1, y2 ∈Y,
+x ∈X.
+(5.12)
+Then |fc(y1) −fc(y2)| ≤ω(dY(y1, y2)) and, with B1 :=
+R
+|y| ν(dy),
+|fc(y) −ν(fc)| ≤ω(W1(δy, ν)) ≤ω(B1 + |y|) ≤ω(B1) + ω(|y|).
+Proof. Let y1, y2 ∈Y. As |c(x, y1) −c(x, y2)| ≤ω(dY(y1, y2)),
+−fc(y2) = log
+Z
+ef(x)−c(x,y2) µ(dx)
+≤log
+Z
+ef(x)−c(x,y1)+ω(dY(y1,y2)) µ(dx)
+= ω(dY(y1, y2)) −fc(y1).
+The first claim follows as y1 and y2 are interchangeable.
+Using Jensen’s
+inequality, we deduce that
+fc(y) −
+Z
+fc dν
+ ≤
+Z
+|fc(y) −fc(y′)| ν(dy′) ≤
+Z
+ω(dY(y, y′)) ν(dy′)
+which, by concavity and monotonicity of ω, is bounded by
+ω
+Z
+dY(y, y′) ν(dy′)
+
+= ω(W1(δy, ν)) ≤ω(B1 + |y|).
+Note that ω is subadditive by concavity and ω(0) ≥0.
+Corollary 5.10. Let µ, ν have finite first moments and let c satisfy (5.12).
+Then the Sinkhorn iterates (φt)t≥0 and the dual potential φ∗satisfy
+|φt(x)| + |φ∗(x)| ≤K + ω(|x|)
+with K independent of t. In particular, if
+R
+eλω(|x|) µ(dx) < ∞for some
+λ > 0, then the constants C1 of (4.1) and ˜C1 of (4.5) are finite. If c ≥0,
+then K, ω, C1, ˜C1 scale at most linearly with the cost c.
+The following complements Lemma 5.3 for p ≤1.
+4Note that ω need not be a modulus of continuity: it is not assumed that ω(0) = 0.
+For instance, all bounded costs satisfy the condition (5.12).
+26
+
+
+===== PAGE 27 =====
+
+Example 5.11. Let d be a measurable metric on X = Y and |x| := d(x, x0)
+for some x0 ∈X. Let A1 :=
+R
+|x| µ(dx) < ∞, B1 :=
+R
+|y| ν(dy) < ∞and
+c(x, y) = d(x, y)p,
+where
+p ∈[0, 1].
+By Lemma 5.9, any (bi)conjugate function admits the modulus of continuity
+ω(s) = sp and
+|fc(y) −ν(fc)| ≤Bp
+1 + |y|p,
+|fcc(x) −µ(fcc)| ≤Ap
+1 + |x|p.
+If
+R
+eλ|x|p µ(dx) < ∞for some λ > 0, Corollary 5.10 implies that C1 of (4.1)
+and ˜C1 of (4.5) are finite with bounds growing at most linearly in the regu-
+larization ε−1.
+Funding, Conflicts and Data Availability.
+Promit Ghosal was sup-
+ported by NSF Grant DMS-2153661. Marcel Nutz was supported by NSF
+Grants DMS-1812661 and DMS-2106056. The authors have no relevant fi-
+nancial or non-financial interests to disclose. Data and code sharing is not
+applicable to this article as no data or code were generated or analyzed.
+References
+[1] J. M. Altschuler, J. Niles-Weed, and A. J. Stromme. Asymptotics for semidis-
+crete entropic optimal transport.
+SIAM J. Math. Anal., 54(2):1718–1741,
+2022.
+[2] D. Alvarez-Melis and T. Jaakkola. Gromov-Wasserstein alignment of word em-
+bedding spaces. In Proceedings of the 2018 Conference on Empirical Methods
+in Natural Language Processing, pages 1881–1890, 2018.
+[3] A. Ambrosetti and G. Prodi. A primer of nonlinear analysis, volume 34 of
+Cambridge Studies in Advanced Mathematics. Cambridge University Press,
+1995.
+[4] M. Arjovsky, S. Chintala, and L. Bottou. Wasserstein generative adversarial
+networks.
+volume 70 of Proceedings of Machine Learning Research, pages
+214–223, 2017.
+[5] E. Bayraktar, S. Eckstein, and X. Zhang. Stability and sample complexity of
+divergence regularized optimal transport. Bernoulli, 31(1):213–239, 2025.
+[6] R. J. Berman. The Sinkhorn algorithm, parabolic optimal transport and geo-
+metric Monge-Ampère equations. Numer. Math., 145(4):771–836, 2020.
+[7] E. Bernton, P. Ghosal, and M. Nutz. Entropic optimal transport: Geometry
+and large deviations. Duke Math. J., 171(16):3363–3400, 2022.
+[8] J. Blanchet, A. Jambulapati, C. Kent, and A. Sidford. Towards optimal run-
+ning times for optimal transport. Oper. Res. Lett., 52:Paper No. 107054, 8,
+2024.
+[9] F. Bolley and C. Villani. Weighted Csiszár-Kullback-Pinsker inequalities and
+applications to transportation inequalities. Ann. Fac. Sci. Toulouse Math. (6),
+14(3):331–352, 2005.
+27
+
+
+===== PAGE 28 =====
+
+[10] G. Carlier. On the linear convergence of the multi-marginal Sinkhorn algo-
+rithm. SIAM J. Optim., 32(2):786–794, 2022.
+[11] G. Carlier, L. Chizat, and M. Laborde. Displacement smoothness of entropic
+optimal transport. ESAIM Control Optim. Calc. Var., 30:Paper No. 25, 24,
+2024.
+[12] G. Carlier and M. Laborde. A differential approach to the multi-marginal
+Schrödinger system. SIAM J. Math. Anal., 52(1):709–717, 2020.
+[13] G. Carlier, P. Pegon, and L. Tamanini. Convergence rate of general entropic
+optimal transport costs. Calc. Var. Partial Differential Equations, 62(4):Paper
+No. 116, 28, 2023.
+[14] Y. Chen, T. Georgiou, and M. Pavon. Entropic and displacement interpo-
+lation: a computational approach using the Hilbert metric. SIAM J. Appl.
+Math., 76(6):2375–2396, 2016.
+[15] Y. Chen, T. T. Georgiou, and M. Pavon. On the relation between optimal
+transport and Schrödinger bridges: a stochastic control viewpoint. J. Optim.
+Theory Appl., 169(2):671–691, 2016.
+[16] V. Chernozhukov, A. Galichon, M. Hallin, and M. Henry. Monge-Kantorovich
+depth, quantiles, ranks and signs. Ann. Statist., 45(1):223–256, 2017.
+[17] A. Chiarini, G. Conforti, G. Greco, and L. Tamanini. Gradient estimates for
+the Schrödinger potentials: convergence to the Brenier map and quantitative
+stability. Comm. Partial Differential Equations, 48(6):895–943, 2023.
+[18] L. Chizat, A. Delalande, and T. Vaškevičius.
+Sharper exponential con-
+vergence rates for Sinkhorn’s algorithm in continuous settings.
+Preprint
+arXiv:2407.01202v1, 2024.
+[19] R. Cominetti and J. San Martín.
+Asymptotic analysis of the exponential
+penalty trajectory in linear programming.
+Math. Programming, 67(2, Ser.
+A):169–187, 1994.
+[20] G. Conforti, A. Durmus, and G. Greco. Quantitative contraction rates for
+Sinkhorn algorithm: beyond bounded costs and compact marginals. Preprint
+arXiv:2304.04451v1, 2023.
+[21] G. Conforti and L. Tamanini. A formula for the time derivative of the entropic
+cost and applications. J. Funct. Anal., 280(11):108964, 2021.
+[22] M. Cuturi. Sinkhorn distances: Lightspeed computation of optimal transport.
+In Advances in Neural Information Processing Systems 26, pages 2292–2300.
+2013.
+[23] G. Deligiannidis, V. de Bortoli, and A. Doucet. Quantitative uniform sta-
+bility of the iterative proportional fitting procedure.
+Ann. Appl. Probab.,
+34(1A):501–516, 2024.
+[24] W. E. Deming and F. F. Stephan. On a least squares adjustment of a sampled
+frequency table when the expected marginal totals are known. Ann. Math.
+Statistics, 11:427–444, 1940.
+[25] S. Di Marino and A. Gerolin.
+An optimal transport approach for the
+Schrödinger bridge problem and convergence of Sinkhorn algorithm. J. Sci.
+Comput., 85(2):Paper No. 27, 28, 2020.
+[26] S.
+Eckstein.
+Hilbert’s
+projective
+metric
+for
+functions
+of
+bounded
+growth and exponential convergence of Sinkhorn’s algorithm.
+Preprint
+arXiv:2311.04041v1, 2023.
+28
+
+
+===== PAGE 29 =====
+
+[27] S. Eckstein and M. Nutz.
+Quantitative stability of regularized optimal
+transport and convergence of Sinkhorn’s algorithm. SIAM J. Math. Anal.,
+54(6):5922–5948, 2022.
+[28] S. Eckstein and M. Nutz. Convergence rates for regularized optimal transport
+via quantization. Math. Oper. Res., 49(2):1223–1240, 2024.
+[29] H. Föllmer. Random fields and diffusion processes. In École d’Été de Prob-
+abilités de Saint-Flour XV–XVII, 1985–87, volume 1362 of Lecture Notes in
+Math., pages 101–203. Springer, Berlin, 1988.
+[30] R. Fortet. Résolution d’un système d’équations de M. Schrödinger. J. Math.
+Pures Appl., 19:83–105, 1940.
+[31] J. Franklin and J. Lorenz. On the scaling of multidimensional matrices. Linear
+Algebra Appl., 114/115:717–735, 1989.
+[32] W. Gangbo and R. J. McCann. The geometry of optimal transportation. Acta
+Math., 177(2):113–161, 1996.
+[33] P. Ghosal, M. Nutz, and E. Bernton. Stability of entropic optimal transport
+and Schrödinger bridges. J. Funct. Anal., 283(9):Paper No. 109622, 2022.
+[34] N. Gigli and L. Tamanini.
+Second order differentiation formula on
+RCD∗(K, N) spaces. J. Eur. Math. Soc. (JEMS), 23(5):1727–1795, 2021.
+[35] C. T. Ireland and S. Kullback.
+Contingency tables with given marginals.
+Biometrika, 55(1):179–188, 1968.
+[36] S. Kullback. Probability densities with given marginals. Ann. Math. Statist.,
+39:1236–1243, 1968.
+[37] F. Léger. A gradient descent perspective on Sinkhorn. Appl. Math. Optim.,
+84(2):1843–1855, 2021.
+[38] C. Léonard. From the Schrödinger problem to the Monge-Kantorovich prob-
+lem. J. Funct. Anal., 262(4):1879–1920, 2012.
+[39] C. Léonard. A survey of the Schrödinger problem and some of its connections
+with optimal transport. Discrete Contin. Dyn. Syst., 34(4):1533–1574, 2014.
+[40] C. Léonard.
+Revisiting Fortet’s proof of existence of a solution to the
+Schrödinger system. Preprint arXiv:1904.13211v1, 2019.
+[41] G. Mena and J. Niles-Weed. Statistical bounds for entropic optimal transport:
+sample complexity and the central limit theorem.
+In Advances in Neural
+Information Processing Systems 32, pages 4541–4551. 2019.
+[42] T. Mikami. Optimal control for absolutely continuous stochastic processes and
+the mass transportation problem. Electron. Comm. Probab., 7:199–213, 2002.
+[43] T. Mikami. Monge’s problem with a quadratic cost by the zero-noise limit of
+h-path processes. Probab. Theory Related Fields, 129(2):245–260, 2004.
+[44] L. Nenna and P. Pegon.
+Convergence rate of entropy-regularized multi-
+marginal optimal transport costs. Canad. J. Math., pages 1–21, 2024.
+[45] M. Nutz.
+Introduction to Entropic Optimal Transport.
+Lecture notes,
+Columbia University,
+2021.
+https://www.math.columbia.edu/~mnutz/
+docs/EOT_lecture_notes.pdf.
+[46] M. Nutz and J. Wiesel. Entropic optimal transport: convergence of potentials.
+Probab. Theory Related Fields, 184(1-2):401–424, 2022.
+[47] M. Nutz and J. Wiesel. Stability of Schrödinger potentials and convergence
+of Sinkhorn’s algorithm. Ann. Probab., 51(2):699–722, 2023.
+29
+
+
+===== PAGE 30 =====
+
+[48] S. Pal. On the difference between entropic cost and the optimal transport
+cost. Ann. Appl. Probab., 34(1B):1003–1028, 2024.
+[49] G. Peyré and M. Cuturi. Computational optimal transport: With applications
+to data science. Foundations and Trends in Machine Learning, 11(5-6):355–
+607, 2019.
+[50] Y. Rubner, C. Tomasi, and L. J. Guibas. The earth mover’s distance as a
+metric for image retrieval. Int. J. Comput. Vis., 40:99–121, 2000.
+[51] L. Rüschendorf. Convergence of the iterative proportional fitting procedure.
+Ann. Statist., 23(4):1160–1174, 1995.
+[52] E. Schrödinger.
+Über die Umkehrung der Naturgesetze. Sitzungsberichte
+Preuss. Akad. Wiss. Akad. Wiss., Berlin. Phys. Math., 144:144–153, 1931.
+[53] R. Sinkhorn. A relationship between arbitrary positive matrices and doubly
+stochastic matrices. Ann. Math. Statist., 35:876–879, 1964.
+[54] R. Sinkhorn and P. Knopp.
+Concerning nonnegative matrices and doubly
+stochastic matrices. Pacific J. Math., 21:343–348, 1967.
+[55] R. Vershynin. High-dimensional probability, volume 47 of Cambridge Series in
+Statistical and Probabilistic Mathematics. Cambridge University Press, Cam-
+bridge, 2018.
+[56] C. Villani. Optimal transport, old and new, volume 338 of Grundlehren der
+Mathematischen Wissenschaften. Springer-Verlag, Berlin, 2009.
+[57] J. Weed. An explicit analysis of the entropic penalty in linear programming.
+volume 75 of Proceedings of Machine Learning Research, pages 1841–1855,
+2018.
+30

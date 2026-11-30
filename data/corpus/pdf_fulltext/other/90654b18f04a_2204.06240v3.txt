@@ -1,0 +1,2476 @@
+SOURCE: C:\Users\Garrett\Downloads\2204.06240v3.pdf
+NAME: 2204.06240v3.pdf
+SHA256: 90654b18f04a2c195044c50d4e793e1db38ddb9c3c52703295ce03fd63d7bb8a
+TOPIC: other
+PAGES_IN_MANIFEST: 18
+EXTRACTED_CHARS: 74093
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+CowClip: Reducing CTR Prediction Model Training Time from 12 hours to 10
+minutes on 1 GPU
+Zangwei Zheng1*
+Pengtai Xu1∗
+Xuan Zou2
+Da Tang2
+Zhen Li2
+Chenguang Xi2
+Peng Wu2
+Leqi Zou2
+Yijie Zhu2
+Ming Chen2
+Xiangzhuo Ding2
+Fuzhao Xue1
+Ziheng Qin1
+Youlong Cheng2
+Yang You1†
+1 Department of Computer Science, National University of Singapore
+2 Bytedance Inc.
+{zangwei, pengtai, f-xue, zihengq, youy}@comp.nus.edu.sg
+{zouxuan, da.tang, zhen.li1, chenguang.xi, peng.wu, leqi.zou,
+yijie.zhu, ming.chen, xiangzhuo.ding, youlong.cheng}@bytedance.com
+Abstract
+The click-through rate (CTR) prediction task is to predict
+whether a user will click on the recommended item. As mind-
+boggling amounts of data are produced online daily, acceler-
+ating CTR prediction model training is critical to ensuring
+an up-to-date model and reducing the training cost. One ap-
+proach to increase the training speed is to apply large batch
+training. However, as shown in computer vision and natural
+language processing tasks, training with a large batch eas-
+ily suffers from the loss of accuracy. Our experiments show
+that previous scaling rules fail in the training of CTR predic-
+tion neural networks. To tackle this problem, we ﬁrst theo-
+retically show that different frequencies of ids make it chal-
+lenging to scale hyperparameters when scaling the batch size.
+To stabilize the training process in a large batch size setting,
+we develop the adaptive Column-wise Clipping (CowClip).
+It enables an easy and effective scaling rule for the embed-
+dings, which keeps the learning rate unchanged and scales
+the L2 loss. We conduct extensive experiments with four CTR
+prediction networks on two real-world datasets and success-
+fully scaled 128 times the original batch size without accu-
+racy loss. In particular, for CTR prediction model DeepFM
+training on the Criteo dataset, our optimization framework
+enlarges the batch size from 1K to 128K with over 0.1%
+AUC improvement and reduces training time from 12 hours
+to 10 minutes on a single V100 GPU. Our code locates at
+github.com/bytedance/LargeBatchCTR.
+Introduction
+With the development of the Internet and the e-economy,
+numerous clicking happens in online shopping (Ma et al.
+2020; Zhou et al. 2019), video apps (Gomez-Uribe and Hunt
+2016; Xie et al. 2020) and web advertisements (Covington,
+Adams, and Sargin 2016; Zhao et al. 2019). Click-through
+Rate (CTR) prediction is to predict whether a user will click
+on the recommended item. It is a fundamental task in adver-
+tising and recommendation systems. An accurate CTR pre-
+diction can directly improve user experience (Kaasinen et al.
+*Work done during an internship at Bytedance.
+†Yang You is the corresponding author.
+b=1K
+b=8K
+b=1K
+b=8K
+Forward
+Backward
+Update
+Others
+(a) Relative time in a step
+(b) Relative time in an epoch
+Figure 1: Relative time of training DeepFM model on Criteo
+dataset with one V100 GPU.
+2009) and enhance ads proﬁt (Wang 2020).
+In a typical industrial dataset, the number of click samples
+has grown up to hundreds of billion (Zhao et al. 2019; Xie
+et al. 2020) and keeps increasing on a daily basis. The click-
+through rate (CTR) prediction task is to predict whether a
+user will click on the recommended item. It is a fundamen-
+tal task in advertising and recommendation systems. Since
+CTR prediction is a time-sensitive task (Zhao et al. 2019)
+(e.g., latest topics, hottest videos, and new users’ hobbies),
+it is necessary to shorten the time needed for re-training on
+a massive dataset to maintain an up-to-date CTR prediction
+model. In addition, given a constant computing budget, de-
+creasing the training time also reduces the training cost, giv-
+ing rise to a high return-to-investment ratio.
+Recent years have witnessed rapid growth in GPU pro-
+cessing ability (Baji 2018). With the growth of GPU mem-
+ory and FLOPS, a larger batch size can take better advantage
+of the parallel processing capability of GPUs. As shown in
+Figure 1 (a), the time of one forward and backward pass is
+almost the same when scaling 8 times batch size, indicat-
+ing GPU with a small batch size is extremely underused.
+Since the number of training epochs remains the same, large
+batch training reduces the number of steps and thus signiﬁ-
+cantly shortens the total training time (Figure 1 (b)). In ad-
+dition, a large batch beneﬁts more in a multi-GPUs setting,
+where gradients of the large embedding layer need to be ex-
+changed between different GPUs and machines, resulting in
+arXiv:2204.06240v3  [cs.LG]  30 Nov 2022
+
+
+===== PAGE 2 =====
+
+Field 1
+Input
+Dense Input
+Embedding
+Field 2
+Field m
+Wide or Cross Part
+Concat
+Layer 1
+Layer 2
+Layer k
+Logistic Regression [20]
+Factorization Machine [8]
+Cross Layer [55]
+Network
+Compressed Interatcion [56]
+Output
+MLP
+Figure 2: A simple illustration of a Wide/Cross-and-Deep
+style of CTR prediction model. The green data denotes a
+dense one, while brown input in a categorical ﬁeld stands
+for a selected id.
+Table 1: Number of parameters for different layers.
+Network
+Embedding (Dataset)
+Name
+W&D
+DeepFM
+DCN
+DCNv2
+Criteo
+Avazu
+#Params
+0.431M
+0.431M
+0.433M
+0.655M
+372M
+104M
+high communication costs. To avoid distraction from sys-
+tem optimization in reducing communication costs (Mudi-
+gere et al. 2021; Zhao et al. 2019; Xie et al. 2020), we fo-
+cus on designing an accuracy-preserving algorithm for scal-
+ing batch size on a single GPU, which can be easily ex-
+tended for multi-node training. The challenge of applying
+large batch training is an accuracy loss when naively increas-
+ing the batch size (He et al. 2021), especially considering
+that CTR prediction is a very sensitive task and cannot bear
+the accuracy loss. Hyperparameter scaling rules (Krizhevsky
+2014; Goyal et al. 2017) and carefully designed optimization
+methods (You, Gitman, and Ginsburg 2017; You et al. 2020)
+in CV and NLP tasks are not directly suitable for CTR pre-
+diction. This is because, in CTR prediction, the inputs are
+more sparse and frequency-unbalanced, and the embedding
+layers dominate the parameters of the whole network (e.g.,
+99.9%, see Table 1). In this paper, we identiﬁed the failure
+reason behind previous scaling rules on CTR prediction and
+proposed an effective algorithm and scaling rule for large
+batch training.
+In conclusion, our contributions are as follows:
+• To the best of our knowledge, we are the ﬁrst to investi-
+gate the stability of the training CTR prediction model in
+very large batch sizes. We attribute the hardship in scal-
+ing the batch size to the difference in id frequencies.
+• With rigorous mathematical analysis, we prove that the
+learning rate for infrequent features should not be scaled
+when scaling up the batch size. With CowClip, we can
+adopt an easy and effective scaling strategy for scaling
+up the batch size.
+• We propose an effective optimization method of adaptive
+Column-wise Clipping (CowClip) to stabilize the train-
+ing process of the CTR prediction task. We successfully
+scale up 128 times batch size for four models on two pub-
+lic datasets. In particular, we train the DeepFM model
+with 72 times speedup and 0.1% AUC improvement on
+the Criteo dataset.
+
+
+
+
+
+-DQ -DQ -DQ -DQ -DQ -DQ
+17
+16
+18
+19
+20
+21
+AUC
+Year
+Figure 3: Progress on AUC of CTR prediction models on
+Criteo dataset in the past six years.
+Related Work
+Embeddings of CTR Prediction model
+The input of
+the CTR prediction model is high-dimensional, sparse, and
+frequent-unbalanced. As we will discuss the frequency in the
+Section 3, we focus on the fact that the input feature space
+for CTR prediction is high-dimensional and sparse, which
+is an essential difference between the CTR prediction model
+and other deep learning models.
+A typical industrial CTR prediction model (Zhao et al.
+2019; Xie et al. 2020; Zhou et al. 2019) has a high-
+dimensional input space with 108 to 1012 dimensions after
+one-hot encoding of the categorical features. At the same
+time, a single clicking log may contain only hundreds of
+non-zero entries. As a result, when we create the embed-
+ding for each feature, the whole embedding layer can be
+extremely large, and the parameters of the CTR prediction
+model are dominated (e.g., 99.9%) by the embedding part
+instead of the deep network part (Miao et al. 2021; Ginart
+et al. 2021). Table 1 shows the case under our experimental
+setting.
+As the number of parameters in the embedding layer over-
+whelms the one of the dense networks, the difﬁculty of large
+batch optimization lies in the embedding layers. This paper
+focuses on addressing the training instability caused by the
+properties of embedding layers in the CTR prediction model.
+No matter how the dense part, e.g., MLP, LSTM (Chen and
+Li 2021), Transformer (Chen et al. 2019), changes, the train-
+ing instability caused by the embedding part still exists.
+CTR prediction network
+A thread of work started
+from (Cheng et al. 2016; Wang et al. 2017) occupies a ma-
+jority of the above networks. They focused on designing a
+two-stream network, as shown in Figure 6. Following W&D
+model (Cheng et al. 2016), there are many designs on the
+wide/cross-stream. The details of DeepFM (Guo et al. 2018),
+W&D, DCN (Wang et al. 2017), and DCN-v2 (Wang et al.
+2021) used in our experiments are presented in the Ap-
+pendix .
+Large batch training methods.
+To preserve the perfor-
+mance of deep models at a large batch size, we need a good
+scaling rule and a stable optimization strategy. The scaling
+rule tells us how to scale the hyperparameters when scaling
+up the batch size. The two most important hyperparameters
+
+
+===== PAGE 3 =====
+
+Table 2: AUC (%) changes at different batch sizes on Criteo
+with DeepFM and a modiﬁed version. Previous scaling rules
+fail on Criteo but work for a revised version.
+No Scale
+Sqrt Scale
+Linear Scale
+Criteo
+1k
+80.76
+80.76
+80.76
+2k
+–0.15
+–0.01
+–0.01
+4k
+–1.35
+–0.06
+–0.11
+8k
+–3.21
+–0.21
+–0.20
+Criteo (Top 3 frequent ids)
+1k
+74.97
+74.97
+74.97
+2k
+–0.10
+–0.01
++0.04
+4k
+–0.20
+–0.02
+–0.02
+8k
+–0.28
+–0.01
+–0.01
+when scaling the batch size are learning rate and regular-
+ization weight. Based on different assumptions, linear scal-
+ing (Goyal et al. 2017) and square root scaling (Krizhevsky
+2014; Hoffer, Hubara, and Soudry 2017) are the two most
+common scaling rules in the deep learning community. Be-
+sides, optimization strategies such as warmup (Gotmare
+et al. 2019) and gradient clipping (Zhang et al. 2020) can
+help stabilize the large batch training process. LARS (You,
+Gitman, and Ginsburg 2017) and LAMB (You et al. 2020)
+are two optimizers designed for large batch training, which
+adopt different adaptive learning rates for each layer. Al-
+though they achieve good results in CV and NLP tasks, they
+are ineffective in the CTR prediction task because it is un-
+necessary to use a layer-wise optimizer with a shallow net-
+work (e.g., three or four layers). This paper re-designs the
+scaling rule and optimization strategy for the embedding
+layer, which can successfully scale up the batch size for CTR
+prediction.
+Additional related work can be found in Appendix , in-
+cluding sensitiveness of CTR prediction and works utilizing
+different frequencies.
+Method
+In CTR prediction, we have the training dataset D
+=
+{xi, yi}N
+i=1, where y ∈{0, 1} denotes whether the user
+clicked or not. The x contains information about the user,
+the product, and the interaction, which can be categorical or
+continuous. The categorical ﬁeld is one-hot encoded to be a
+vector xfj
+i of dfj length, where dfj is the number of possible
+values (ids) in this ﬁeld. To represent the frequency of each
+id, we denote the k-th id in ﬁeld j as idfj
+k . The frequency and
+occurrence probability of the id is:
+count(idfj
+k ) =
+N
+X
+i=1
+δ(xfj
+i [k] = 1),
+P(idfj
+k ∈x) = count(idfj
+k )
+N
+,
+where δ(·) equals 1 if the boolean condition holds and 0 oth-
+erwise.
+C6
+C1
+C15
+Figure 4: Distribution of different ids in three ﬁelds of the
+Criteo dataset. The y-axis is in logarithm scale. The total
+number of samples is 4.13 × 107.
+Given the predicting network f, the prediction is made
+from f(x). The network and embeddings weights are de-
+noted as w, and the training loss is L. This paper focuses on
+the Wide/Cross-and-Deep kind of CTR prediction model, as
+brieﬂy described in Figure 2, one of the state-of-the-art net-
+works in CTR prediction (Wang et al. 2021; Zhang, Huang,
+and Zhang 2019).
+In training the network, we use a batch size of b = |B|,
+where B is a speciﬁc batch. The learning rate and L2-
+regularization weight are denoted as η and λ. The total num-
+ber of steps in an epoch is N
+b .
+Failure cause of traditional scaling rules
+When training a neural network, at step t, an optimizer
+Opt(·) takes in the weights and gradients, and output the
+updated weights. With the L2-regularization, the update pro-
+cess can be formulated as:
+gt =
+X
+x∈Bt
+∇L(w, x) + λ
+2 · ∥w∥2
+2
+wt+1 = η · Opt(wt, gt).
+When changing the batch size, the hyper-parameter learning
+rate η and L2-regularization weight λ should be adjusted for
+maintaining the same performance as the original batch size.
+Square root scaling (Krizhevsky 2014; Hoffer, Hubara,
+and Soudry 2017) and linear scaling (Goyal et al. 2017) are
+two widely used scaling rules in deep learning. The moti-
+vation for sqrt scaling is to keep the covariance matrix of
+the parameters update the same, while for linear scaling, the
+motivation is to keep the update in a large batch equal to up-
+dates from s small batches when scaling s times the batch
+size (details in Appendix ). The two scaling rules have been
+shown effective in CV and NLP tasks, and they are shown
+as follows:
+Scaling Rule 1 (Sqrt Scaling) When scaling batch size
+from b to s · b, do as follows:
+η →√s · η,
+λ →√s · λ
+Scaling Rule 2 (Linear Scaling) When scaling batch size
+from b to s · b, do as follows:
+η →s · η,
+λ →λ
+
+
+===== PAGE 4 =====
+
+Our ﬁrst attempt at large batch training of the CTR predic-
+tion model is to apply the above classic scaling rules: no
+scaling, linear scaling (Goyal et al. 2017), and square root
+scaling (Krizhevsky 2014). However, as seen in experiments
+on the Criteo dataset with DeepFM model in Table 2 left,
+the above rules fail in a CTR prediction model. We claim
+that the reason for the failure lies in the different frequencies
+of ids.
+The product id of a popular item or ids in ﬁelds with a few
+options (e.g., male and female in gender ﬁeld) are frequent,
+while the id of an inactive user seldom appears. In Figure 4,
+we visualize the distribution of different ids’ frequencies in
+three ﬁelds. The exponential distribution reveals different
+frequencies among different ids. For the dense weights (e.g.,
+kernel weights), their gradients appear for each sample while
+embedding does not have gradients if the corresponding ids
+do not show up. In CTR prediction, the embedding layers
+dominate the parameters of the whole network, and differ-
+ent occurrences of gradients make a great difference from
+other deep neural networks.
+First, we empirically verify our claim by the following
+experiment. We keep the top three frequent ids in each ﬁeld
+and label the rest as a fourth id. In this way, all four ids
+are very frequent and variations in frequencies are ablated in
+this modiﬁed version of Criteo. As shown in Table 2 right,
+both scaling rules successfully apply to the modiﬁed dataset,
+which means the traditional scaling rule does not work in
+CTR prediction due to the presence of infrequent ids.
+Next, we provide the theoretical analysis for the failure of
+sqrt and linear scaling. Different frequencies lead to vary-
+ing occurrences of ids in batches. Only when the id appears
+in the batch can the corresponding embedding be updated.
+They only occur in a small fraction of batches for ids with a
+low frequency. Suppose we draw the training samples with
+replacement from the dataset, the probability of an id idfj
+k in
+the batch B is:
+P(idfj
+k ∈B) = 1 −(1 −P(idfj
+k ∈x))b.
+For frequent ids, and also dense weights whose frequency
+rate is 1, we have (1 −P(idfj
+k ∈x))b ≈0; while for the
+infrequent ids, when p ≪1
+B , we can use binomial approxi-
+mation and obtain:
+P(idfj
+k ∈B) ≈
+(
+1
+idfj
+k is frequent
+b · P(idfj
+k ∈x)
+idfj
+k is infrequent . (1)
+Now, reconsider the linear scaling motivation for an id’s em-
+bedding w. Denote the weight update as ∆w = wt −wt+1.
+Consider the expected update in a large batch B′ = Ss
+i=1 Bi
+with b′ = |B′| = s · b, we have
+E[∆w] = E[η′ · δ(idfj
+k ∈B′) · 1
+b′
+X
+x∈B′
+∇L(w, x)]
+= η′ · P(idfj
+k ∈B′) · E[∇L(w, x)].
+With the assumption that E[∇L(wi, x)] ≈E[∇L(w, x)], the
+expected update in small batches Bi is:
+E[∆w] = E[η ·
+s
+X
+i=1
+δ(idfj
+k ∈Bi) · 1
+b
+X
+x∈Bi
+∇L(wi, x)]
+≈η · s · P(idfj
+k ∈B) · E[∇L(w, x)].
+For dense weight or embeddings of frequent id, the term
+P(idfj
+k ∈B) equals 1, making no difference to the original
+linear scaling rule. However, with an infrequent id, it shows
+that the new scaling strategy should be using the same learn-
+ing rate when scaling the batch size due to the following fact
+for infrequent ids:
+P(idfj
+k ∈B′) ≈s · P(idfj
+k ∈B).
+A similar discussion based on sqrt scaling motivation (see
+Appendix ) shows that under a very strong assumption can
+we obtain the same conclusion. However, without the as-
+sumption, we cannot even choose hyperparameters main-
+taining the same covariance matrix after scaling the batch
+size.
+When using a relatively small batch size we ﬁnd most ids
+satisﬁed p <
+1
+B . Thus, we propose to use no scaling on the
+whole embedding layers, which suits infrequent ids. In ad-
+dition, a smaller learning rate for layers at the bottom leads
+to a smooth learning process. Experiments show this scaling
+rule leads to a better result.
+After the discussion of learning rate scaling, now let’s turn
+to the L2-regularization weight λ. In CTR prediction, an un-
+suitable λ can easily lead to overﬁtting. For the scaling of
+λ, we ﬁrst consider the embedding vector w of idfj
+k , the ex-
+pected gradient of which in a batch is:
+E[g] = 1
+b E[δ(idfj
+k ∈B)
+X
+x∈B
+∇L(w, x)]
+= P(idfj
+k ∈B) · E[∇L(w, x)].
+(2)
+The term P(idfj
+k ∈B) still has no effect with dense weight
+and embeddings of frequent ids as the probability equals to
+1. However, for the infrequent ids, there is a scaling multi-
+plier before the expectation of the gradient as some ids may
+not appear in a certain batch. When using an adaptive op-
+timizer such as Adam, this scaling multiplier results in a
+different behaviour, which is equivalent to adjusting the L2-
+regularization weight λ as follows (see Appendix for the
+proof):
+λ
+P(idfj
+k ∈B)
+=
+λ
+b · P(idfj
+k ∈x)
+.
+Thus, to maintain the same L2-regularization strength, we
+scale up the λ by n. Combined with the learning rate scaling
+rule, we have the following one.
+Scaling Rule 3 (CowClip Scaling) When
+scaling
+batch
+size from b to s · b, use sqrt scaling for the dense weights,
+and do as follows for embeddings:
+ηe →ηe,
+λ →s · λ
+
+
+===== PAGE 5 =====
+
+10
+4
+10
+3
+10
+2
+0
+50
+100
+150
+200
+250
+300
+350
+Figure 5: L2-norm distribution of different columns gra-
+dients at 1000th step of DeepFM on Criteo dataset. Only
+columns with existing ids in the batch are shown. The x-axis
+is the L2 norm value and y-axis is the count of columns.
+However, we ﬁnd directly applying the above rule leads
+to overﬁtting due to s times less application of L2-
+regularization when scaling up batch size by s times. If
+no additional regularization technique is introduced, L2-
+regularization should be strengthened further with a large
+batch size. In the case of an SGD optimizer, we have (de-
+tails in Appendix ):
+η′λ′ ≈sηλ.
+Hence, we need to further scale up the λ by s times when the
+learning rate is unchanged. Although the behavior of adap-
+tive optimizers such as Adam is different from SGD, we ﬁnd
+a larger λ prevents overﬁtting. Thus, we have the following
+scaling rule which can scale up the batch size to 4K without
+additional optimization strategy.
+Scaling Rule 4 (n2–λ Scaling) When scaling batch size
+from b to s · b, use sqrt scaling for the dense weights, and
+do as follows for embeddings:
+ηe →ηe,
+λe →s2 · λe
+CowClip algorithm
+Although the Scaling Rule 4 helps us scale to 4 times the
+original batch size, it fails on a larger batch size. The chal-
+lenge in choosing the proper learning rate η and L2-weight
+λ mentioned above impairs the performance for larger batch
+sizes. To enable large batch training, the gradient norm clip-
+ping (Zhang et al. 2020) can smooth the process of training
+and alleviate the sensitiveness of hyperparameters. Given a
+clip threshold clip t, gradient norm clipping does follows:
+g →min{1, clip t
+∥g∥
+} · g
+Gradient norm clipping smoothes the training process by re-
+ducing the norm of a large gradient greater than a thresh-
+old. However, it is hard to choose an appropriate thresh-
+old for clipping the norm. Besides, as one column of the
+embedding matrix represents the embedding vector for an
+id, Figure 5 shows that the magnitude of gradients for dif-
+ferent columns varies. We denote the column for an id as
+w[idfj
+k ]. Clipping on the whole embeddings whose gradient
+norm is dominated by gradients of columns with large gra-
+dients impairs the ones with normal but smaller gradients.
+Algorithm 1: Adaptive Column-wise Clipping(CowClip)
+Input: CowClip coefﬁcient r and lower-bound ζ, number
+of steps T, batch size b, learning rate for dense and em-
+bedding η, ηe, optimizer Opt(·)
+1: for t ←1 to T do
+2:
+Draw b samples B from D
+3:
+gt, ge
+t ←1
+b
+P
+x∈B ∇L(x, wt, we
+t )
+4:
+wt+1 ←η · Opt(wt, gt)
+// Update dense weights
+5:
+for each ﬁeld and each column in the ﬁeld do
+6:
+ng ←∥ge
+t [idfj
+k ]∥
+7:
+cnt ←|{x ∈B|idfj
+k ∈x}|
+8:
+// Calculate the number of occurrence cnt
+9:
+clip t ←cnt · max{r · ∥we
+t [idfj
+k ]∥, ζ}
+10:
+// Clip norm threshold
+11:
+gc ←min{1, clip t
+ng
+} · ge
+t [idfj
+k ]
+12:
+// Gradient clipping
+13:
+we
+t [idfj
+k ] ←ηe · Opt(we
+t [idfj
+k ], gc)
+14:
+// Update the id embedding
+15:
+end for
+16: end for
+In addition, according to Equation (2), since we want to clip
+on 1 · ∇L(w, x), the different frequencies of ids lead to the
+scaler of P(idfj
+k ∈B) on the expected gradients.
+To tackle the above problems, inspired by LAMB opti-
+mizer (You et al. 2020), which normalizes the norm of gra-
+dients of each kernel to be proportional to the norm of the
+kernel weight, we relate the clip threshold with the norm of
+id embedding vectors. The difference between our clipping
+method and the gradient norm clipping is three-fold: First,
+every id embedding vector has a unique clipping threshold
+for more ﬂexible clipping. Second, the clipping threshold is
+multiplied by the occurrence number of the id to make sure
+the bound is based on 1·∇L(w, x). Last but not the least, the
+clipping threshold is calculated by the norm of the id vector
+in consideration of different magnitudes:
+clip(idfj
+k ) = cnt(idfj
+k ) · max{r · ∥we
+t [idfj
+k ]∥, ζ}
+where cnt(idfj
+k ) is the number of occurence of the id in a
+batch.
+As the weights grow larger in the training process, the
+beneﬁt of a threshold proportional to the norm of the weight
+is that the clipping value adaptively grows with the network.
+As some infrequent id embedding vectors become too small
+due to the continual application of L2-regularization with
+no id occurrence in steps, we restrict the clipping norm by a
+lower-bound ζ to avoid a too strong clipping.
+The network training with CowClip is summarized in the
+Algorithm 1. In practice, tensor multiplication instead of for-
+loop is adopted for less computational overhead. Since Cow-
+Clip stabilizes the training process, it is possible to use the
+CowClip scaling 3 rule to 128× batch size, leaving ηe un-
+changed and linear scaling the λ. We give a proof sketch
+on the convergence of CowClip method in Appendix . Our
+large batch training framework contains the CowClip gradi-
+ent clipping and scaling strategy.
+
+
+===== PAGE 6 =====
+
+Table 3: Performance comparison between Cowclip and previous scaling methods with different batch size.
+1K
+8K
+128K
+Prev. best
+CowClip
+Prev. best
+CowClip
+Prev. best
+Cowclip
+Criteo
+80.76
+80.86
+80.55
+80.97
+–
+80.90
+Criteo-seq
+80.48
+80.50
+80.03
+80.50
+–
+80.49
+Avazu
+78.84
+78.83
+76.69
+79.06
+–
+78.80
+Table 4: Performance of different scaling methods on Criteo dataset from 1K to 8K on DeepFM.
+1K (1024)
+2K (2048)
+4K (4096)
+8K (8192)
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+No Scaling
+80.76
+0.4438
+80.66
+0.4456
+80.48
+0.4518
+80.31
+0.4530
+Sqrt Scaling
+80.76
+0.4438
+80.71
+0.4430
+80.59
+0.4450
+80.28
+0.4582
+Sqrt Scaling∗
+80.76
+0.4438
+80.75
+0.4444
+80.69
+0.4449
+80.55
+0.4547
+LR Scaling
+80.76
+0.4438
+80.77
+0.4434
+80.65
+0.4434
+80.46
+0.4542
+n2–λ Scaling (Ours)
+80.76
+0.4438
+80.86
+0.4432
+80.90
+0.4426
+80.73
+0.4441
+CowClip (Ours)
+80.86
+0.4430
+80.93
+0.4427
+80.97
+0.4422
+80.97
+0.4425
+Experiment
+Experimental setting
+Datasets.
+We evaluate our algorithms on the following
+public datasets which are widely adopted by the commu-
+nity (Cheng et al. 2016; Li et al. 2019; Deng et al. 2021;
+Wang et al. 2021; Miao et al. 2021). Criteo (Labs 2014)
+is a real-world CTR prediction dataset. It collects 45M
+records on ad display information, and the corresponding
+user clicks feedback. There are 13 continuous ﬁelds and
+26 categorical ﬁelds, which are all anonymized to protect
+users’ privacy. Following (Guo et al. 2018; Zhang, Huang,
+and Zhang 2019), the data is split into training and test sets
+by 90%:10%. Criteo-seq is a sequential learning setting of
+Criteo dataset. The ﬁrst six days’ data are used for train-
+ing and the last day’s data for testing. This setting evalu-
+ates the performance of the algorithm in a sequential learn-
+ing setting. Avazu (Avazu 2015) is another ad click-through
+dataset containing 32M training samples. It has 24 anony-
+mous categorical ﬁelds. According to (Zhang, Huang, and
+Zhang 2019), we split the dataset into training and test sets
+by 80%:20%.
+Implementation details. We use two popular met-
+rics (Mattson et al. 2020) in CTR prediction: AUC (Area
+Under ROC) and Logloss (Logistic loss). Our implemen-
+tation is based on Tensorﬂow (Abadi et al. 2015) and
+DeepCTR (Shen 2017) framework. The experiments are
+conducted on one Tesla V100 GPU. We use Adam (Kingma
+and Ba 2015) optimizer and an L2-regularization on embed-
+ding layers. The base learning rate and L2-regularization
+weight on batch size 1024 are 10−4 and 10−5. Scaling
+rules are performed based on the 1024 batch size. For Cow-
+Clip, we use r = 1 and tune ζ ∈{10−5, 10−4} due to
+a different initialization weight norm. We also use learn-
+ing rate warmup (Gotmare et al. 2019) and larger initializa-
+tion weights. More discussion on hyperparameter choice and
+techniques can be found in the Appendix . We run our exper-
+iments with three random seeds, and the standard deviation
+among all experiments for AUC is less than 0.012%.
+Baselines. Four CTR prediction models are considered in
+our experiments: Wide-and-Deep Network (W&D) (Cheng
+et al. 2016), DeepFM (Guo et al. 2018), Deep-and-Cross
+Network (DCN) (Wang et al. 2017), DCN v2 (Wang et al.
+2021). The architectures of these networks are detailed in
+Appendix ). For the scaling strategy, No Scaling means we
+use the same hyper-parameters as the ones in batch size
+1K. Sqrt Scaling and LR Scaling are described in Sec-
+tion 3. Sqrt Scaling∗is a variant version of Sqrt Scaling
+used in (Guo et al. 2018), which does not scale up the L2-
+regularization. For batch size from 1K to 8K, we also do
+a grid search on learning rate and the weight decay, but it
+turns out no simple combination yields better results than
+the above scaling methods. DLRM (Naumov et al. 2019)
+uses model parallelism on the embedding table to acceler-
+ate the training. XDL (Adnan et al. 2021) is a highly op-
+timized implementation of the above model. FAE (Adnan
+et al. 2021) takes the frequency of embeddings into consid-
+eration as well and uses a hot-embedding aware data lay-
+out in the memory. Hotline (Adnan 2021) better organizes
+the frequent and infrequent embeddings in the GPU and
+main memory. CowClip denotes training with the CowClip
+method and the CowClip scaling rule 3.
+Large batch training results
+First, as shown in Table 3, previous scaling strategy fails to
+maintain the performance at batch size 8K, and fails to con-
+verge at batch size 128K. In contrast, CowClip methods can
+achieve a better accuracy at 8K batch size and almost no per-
+formance loss at batch size 128K, which shows the CowClip
+method successfully stablizes the training processes.
+Then, we compare different scaling strategies on the
+DeepFM model. The results on Criteo dataset are presented
+in Table 4, and the results on Criteo-seq and Avazu are at-
+tached in Appendix. As we can see, traditional scaling rules
+fail to meet the AUC requirement with a large gap when the
+batch size grows up to 4K. This is consistent with results
+in (Guo et al. 2018), where results with 4K batch size are
+worse than those with 1K. With n2–λ Scaling rule 4, it can
+
+
+===== PAGE 7 =====
+
+Table 5: Performance of CowClip methods on Criteo dataset from 1K to 128K on four models.
+Baseline
+1K
+2K
+4K
+8K
+16K
+32K
+64K
+128K
+DeepFM (Guo et al. 2018)
+AUC (%)
+80.76
+80.86
+80.93
+80.97
+80.97
+80.94
+80.95
+80.96
+80.90
+Logloss
+0.4438
+0.4430
+0.4427
+0.4422
+0.4425
+0.4424
+0.4423
+0.4429
+0.4430
+W&D (Cheng et al. 2016)
+AUC (%)
+80.75
+80.86
+80.94
+80.96
+80.96
+80.95
+80.94
+80.96
+80.89
+Logloss
+0.4439
+0.4430
+0.4424
+0.4422
+0.4425
+0.4422
+0.4428
+0.4429
+0.4434
+DCN (Wang et al. 2017)
+AUC (%)
+80.76
+80.86
+80.93
+80.96
+80.97
+80.98
+80.95
+80.99
+80.91
+Logloss
+0.4438
+0.4429
+0.4424
+0.4422
+0.4428
+0.4419
+0.4426
+0.4426
+0.4428
+DCN v2 (Wang et al. 2021)
+AUC (%)
+80.78
+80.87
+80.94
+80.97
+80.98
+80.97
+80.95
+80.97
+80.89
+Logloss
+0.4437
+0.4429
+0.4425
+0.4422
+0.4423
+0.4420
+0.4424
+0.4427
+0.4427
+Table 6: The training time of different methods on Criteo
+dataset. Last four are trained with CowClip.
+Time (minutes)
+AUC (%)
+Logloss
+1K
+2K
+4K
+8K
+16K
+32K
+64K
+128K
+XDL
+80.2
+0.452
+196
+179†
+160‡
+–
+–
+–
+–
+–
+FAE
+80.2
+0.452
+122
+116†
+104‡
+–
+–
+–
+–
+–
+DLRM
+79.8
+0.456
+196
+133†
+76‡
+–
+–
+–
+–
+–
+Hotline
+79.8
+0.456
+53
+45†
+39‡
+–
+–
+–
+–
+–
+DeepFM
+80.87
+0.4428
+768
+390
+204
+102
+48
+27
+15
+9
+W&D
+80.86
+0.4430
+768
+390
+204
+102
+48
+27
+15
+10
+DCN
+80.86
+0.4429
+768
+390
+204
+102
+48
+28
+17
+11
+DCN v2
+80.87
+0.4429
+822
+408
+210
+108
+60
+40
+34
+30
+Speedup (DeepFM)
+1×
+1.96×
+3.76×
+7.52×
+16.00×
+28.44×
+51.2×
+76.8×
+† Trained with 2 GPUs ‡ Trained with 4 GPUs.
+scale batch size to 4K but fails with 8K. When we success-
+fully scale the batch size, there is a performance gain in the
+AUC, which is also observed in (Zhu et al. 2021). For our
+CowClip algorithm, it outperforms the original optimization
+method by 0.1% AUC on the Criteo dataset at a small batch
+size. When scaling to a large batch size in Table 5 and Ta-
+ble 12, instead of AUC loss, our algorithm achieves a further
+performance gain of about 0.1% in the Criteo. For Criteo-
+seq and Avazu, CowClip can scale up to 128× and 64×
+batch size without performance loss respectively. Equipped
+with CowClip, it can scale all four models to a large batch
+size with performance improvement, as shown in Table 5
+and Table 12. This shows that CowClip is a model-agnostic
+optmization technique.
+Training with large batches can signiﬁcantly reduce the
+training time. As shown in Table 6 for the Criteo dataset and
+Table 13 in Appendix for the Avazu dataset, the speedup
+achieved by scaling up the batch size is almost linear when
+the batch size is under 16K. We can still accomplish a sub-
+linear speedup when continuing to scale up the batch size
+and achieve a 76.8× speed up with 128K batch size on the
+Criteo dataset. The compared four methods take advantage
+of different system optimization, such as reducing the com-
+munication and computational cost, so they achieve a much
+faster training speed with a 1K batch size. However, these
+methods have a low AUC performance and can only scale
+up to a 4K batch size due to performance loss in a larger
+batch size. Besides, they scale the batch size by using more
+GPUs, with 2 and 4 GPUs for 2K and 4K batch sizes, re-
+sulting in 2× and 4× cost in the GPU hours. In contrast, our
+method takes the advantage of large batch training, which
+can achieve a much shorter training time within only one
+GPU resource and obtain a higher AUC score.
+Table 7: Ablation study of CowClip on Criteo with DeepFM.
+b = 8K
+b = 128K
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+Gradient Clipping (GC)
+80.63
+0.4452
+77.24
+0.4953
+Field-wise GC
+80.63
+0.4453
+80.62
+0.4454
+Column-wise GC
+80.65
+0.4095
+80.75
+0.4432
+Adaptive Field-wise GC
+80.62
+0.4453
+77.90
+0.4824
+Adaptive Column-wise GC
+80.97
+0.4425
+80.90
+0.4430
+Ablation study
+Next, we show the superiority of CowClip over other clip-
+ping method designs with DeepFM on the Criteo dataset at
+batch size 8K and 128K. Table 7 gives the ablation of dif-
+ferent gradient clipping designs. GC means the traditional
+gradient norm clipping. While it can help boost the perfor-
+mance when batch size equals 8K, it fails with b=128K. For
+the embedding table, we have two granularity: ﬁeld and col-
+umn (e.g., ”Device” is a ﬁeld, and ”Mobile”, ”Computer”
+are columns). Field-wise GC and Column-wise GC show
+that gradient clipping on ﬁne-grained granularity yields bet-
+ter results. The next two lines add the adaptive design to
+the clipping on the above two granularities, which adap-
+tively decide the clipping values for each column (line 8
+in Alg. 1). The reason that Field-wise adaptive GC fails to
+achieve a good result is because magnitudes of column gra-
+dients are different even in a ﬁeld. Thus, Gradient clipping
+applied to a smaller unit yields better performance. CowClip
+(Adaptive Column-wise GC) outperforms all other methods
+in both settings. Hyperparameters for these clipping variants
+and more ablation study into the effectiveness of each com-
+ponent of CowClip can be found in the Appendix , which
+shows each component contributes to the ﬁnal results.
+Conclusion
+To accelerate the training of CTR prediction models on one
+GPU, we have explored large batch training and found that
+different frequencies hinder the scaling of learning rate and
+L2-regularization weight when scaling the batch size. Since
+previous scaling rules used in CV and NLP fail, we propose
+a novel optimization strategy CowClip with a simple scaling
+rule to stabilize the training process for large batch train-
+ing in CTR prediction system. Experiments show that our
+method successfully scales the batch size to the state-of-the-
+art number and achieves signiﬁcant training speedup. Our
+CowClip algorithm is also applicable to other tasks with a
+large embedding table such as NLP tasks.
+
+
+===== PAGE 8 =====
+
+Acknowledgement
+We thank Google TFRC for supporting us to get access to
+the Cloud TPUs. This work is supported NUS startup grant,
+the Singapore MOE Tier-1 grant, and the ByteDance grant.
+References
+Abadi, M.; Agarwal, A.; Barham, P.; Brevdo, E.; Chen, Z.;
+Citro, C.; Corrado, G. S.; Davis, A.; Dean, J.; Devin, M.;
+Ghemawat, S.; Goodfellow, I.; Harp, A.; Irving, G.; Isard,
+M.; Jia, Y.; Jozefowicz, R.; Kaiser, L.; Kudlur, M.; Leven-
+berg, J.; Man´e, D.; Monga, R.; Moore, S.; Murray, D.; Olah,
+C.; Schuster, M.; Shlens, J.; Steiner, B.; Sutskever, I.; Tal-
+war, K.; Tucker, P.; Vanhoucke, V.; Vasudevan, V.; Vi´egas,
+F.; Vinyals, O.; Warden, P.; Wattenberg, M.; Wicke, M.; Yu,
+Y.; and Zheng, X. 2015. TensorFlow: Large-Scale Machine
+Learning on Heterogeneous Systems.
+Software available
+from tensorﬂow.org.
+Adnan, M. 2021. Accelerating input dispatching for deep
+learning recommendation models training.
+Ph.D. thesis,
+University of British Columbia.
+Adnan, M.; Maboud, Y. E.; Mahajan, D.; and Nair, P. J.
+2021. Accelerating Recommendation System Training by
+Leveraging Popular Choices. In Proceedings of the VLDB
+Endowment, volume 15, 127–140.
+Agarap, A. F. 2018. Deep learning using rectiﬁed linear units
+(relu). arXiv, abs/1803.08375.
+Avazu. 2015. Avazu Click-Through Rate Prediction.
+Baji, T. 2018. Evolution of the GPU Device widely used
+in AI and Massive Parallel Processing. In 2018 IEEE 2nd
+Electron Devices Technology and Manufacturing Confer-
+ence (EDTM), 7–9. IEEE.
+Brock, A.; De, S.; Smith, S. L.; and Simonyan, K. 2021.
+High-performance large-scale image recognition without
+normalization.
+In International Conference on Machine
+Learning, 1059–1071. PMLR.
+Chen, Q.; and Li, D. 2021. Improved CTR Prediction Algo-
+rithm based on LSTM and Attention. In Proceedings of the
+5th International Conference on Control Engineering and
+Artiﬁcial Intelligence, 122–125.
+Chen, Q.; Zhao, H.; Li, W.; Huang, P.; and Ou, W. 2019.
+Behavior sequence transformer for e-commerce recommen-
+dation in alibaba. In Proceedings of the 1st International
+Workshop on Deep Learning Practice for High-Dimensional
+Sparse Data, 1–4.
+Cheng, H.-T.; Koc, L.; Harmsen, J.; Shaked, T.; Chandra,
+T.; Aradhye, H. B.; Anderson, G.; Corrado, G. S.; Chai, W.;
+Ispir, M.; Anil, R.; Haque, Z.; Hong, L.; Jain, V.; Liu, X.;
+and Shah, H. 2016.
+Wide & Deep Learning for Recom-
+mender Systems. In Proceedings of the 1st Workshop on
+Deep Learning for Recommender Systems.
+Covington, P.; Adams, J. K.; and Sargin, E. 2016. Deep Neu-
+ral Networks for YouTube Recommendations. In Proceed-
+ings of the 10th ACM Conference on Recommender Systems.
+Deng, W.; Pan, J.; Zhou, T.; Flores, A.; and Lin, G. 2021.
+DeepLight: Deep Lightweight Feature Interactions for Ac-
+celerating CTR Predictions in Ad Serving. In Proceedings
+of the 14th ACM International Conference on Web Search
+and Data Mining.
+Duchi, J. C.; Hazan, E.; and Singer, Y. 2010. Adaptive Sub-
+gradient Methods for Online Learning and Stochastic Opti-
+mization. Journal of Machine Learning Research.
+Ginart, A. A.; Naumov, M.; Mudigere, D.; Yang, J.; and
+Zou, J. Y. 2021. Mixed Dimension Embeddings with Appli-
+cation to Memory-Efﬁcient Recommendation Systems. In
+2021 IEEE International Symposium on Information Theory
+(ISIT), 2786–2791.
+Gomez-Uribe, C.; and Hunt, N. 2016. The Netﬂix Recom-
+mender System: Algorithms, Business Value, and Innova-
+tion. ACM Transactions on Management Information Sys-
+tems (TMIS), 6: 13:1–13:19.
+Gotmare, A. D.; Keskar, N. S.; Xiong, C.; and Socher,
+R. 2019.
+A Closer Look at Deep Learning Heuristics:
+Learning rate restarts, Warmup and Distillation.
+arXiv,
+abs/1810.13243.
+Goyal, P.; Doll´ar, P.; Girshick, R. B.; Noordhuis, P.;
+Wesolowski, L.; Kyrola, A.; Tulloch, A.; Jia, Y.; and He, K.
+2017. Accurate, Large Minibatch SGD: Training ImageNet
+in 1 Hour. arXiv, abs/1706.02677.
+Guo, H.; Tang, R.; Ye, Y.; Li, Z.; He, X.; and Dong, Z. 2018.
+DeepFM: An End-to-End Wide & Deep Learning Frame-
+work for CTR Prediction. arXiv, abs/1804.04950.
+He, K.; Zhang, X.; Ren, S.; and Sun, J. 2015. Delving Deep
+into Rectiﬁers: Surpassing Human-Level Performance on
+ImageNet Classiﬁcation. In 2015 IEEE International Con-
+ference on Computer Vision (ICCV), 1026–1034.
+He, X.; Xue, F.; Ren, X.; and You, Y. 2021. Large-Scale
+Deep Learning Optimizations: A Comprehensive Survey.
+arXiv, abs/2111.00856.
+Hoffer, E.; Hubara, I.; and Soudry, D. 2017. Train longer,
+generalize better: closing the generalization gap in large
+batch training of neural networks. arXiv, abs/1705.08741.
+Kaasinen, E.; Roto, V.; Roloff, K.; V¨a¨an¨anen-Vainio-
+Mattila, K.; Vainio, T.; Maehr, W.; Joshi, D.; and Shrestha,
+S. 2009. User experience of mobile internet: analysis and
+recommendations. International Journal of Mobile Human
+Computer Interaction (IJMHCI), 1(4): 4–23.
+Kingma, D. P.; and Ba, J. 2015.
+Adam: A Method for
+Stochastic Optimization. arXiv, abs/1412.6980.
+Krizhevsky, A. 2014. One weird trick for parallelizing con-
+volutional neural networks. arXiv, abs/1404.5997.
+Kumar, S.; Bitorff, V.; Chen, D.; Chou, C.-H.; Hechtman,
+B. A.; Lee, H.; Kumar, N.; Mattson, P.; Wang, S.; Wang, T.;
+Xu, Y.; and Zhou, Z. 2019. Scale MLPerf-0.6 models on
+Google TPU-v3 Pods. arXiv, abs/1909.09756.
+Labs, C. 2014. Display Advertising Challenge.
+Li, M.; Liu, Z.; Smola, A.; and Wang, Y.-X. 2016. DiFacto:
+Distributed Factorization Machines. In Proceedings of the
+Ninth ACM International Conference on Web Search and
+Data Mining.
+Li, Z.; Cui, Z.; Wu, S.; Zhang, X.; and Wang, L. 2019.
+Fi-GNN: Modeling Feature Interactions via Graph Neural
+
+
+===== PAGE 9 =====
+
+Networks for CTR Prediction. In Proceedings of the 28th
+ACM International Conference on Information and Knowl-
+edge Management.
+Lian, J.; Zhou, X.; Zhang, F.; Chen, Z.; Xie, X.; and zhong
+Sun, G. 2018. xDeepFM: Combining Explicit and Implicit
+Feature Interactions for Recommender Systems. In Proceed-
+ings of the 24th ACM SIGKDD International Conference on
+Knowledge Discovery & Data Mining.
+Lyu, F.; Tang, X.; Guo, H.; Tang, R.; He, X.; Zhang, R.; and
+Liu, X. 2021. Memorize, Factorize, or be Na¨ıve: Learning
+Optimal Feature Interaction Methods for CTR Prediction.
+arXiv, abs/2108.01265.
+Ma, Y.; Narayanaswamy, B.; Lin, H.; and Ding, H. 2020.
+Temporal-Contextual Recommendation in Real-Time.
+In
+Proceedings of the 26th ACM SIGKDD International Con-
+ference on Knowledge Discovery & Data Mining.
+Mai, V. V.; and Johansson, M. 2021. Stability and conver-
+gence of stochastic gradient clipping: Beyond lipschitz con-
+tinuity and smoothness. In International Conference on Ma-
+chine Learning, 7325–7335. PMLR.
+Mattson, P.; Cheng, C.; Coleman, C. A.; Diamos, G. F.; Mi-
+cikevicius, P.; Patterson, D.; Tang, H.; Wei, G.-Y.; Bailis,
+P.; Bittorf, V.; Brooks, D. M.; Chen, D.; Dutta, D.; Gupta,
+U.; Hazelwood, K. M.; Hock, A.; Huang, X.; Jia, B.; Kang,
+D.; Kanter, D.; Kumar, N.; Liao, J.; Ma, G.; Narayanan, D.;
+Oguntebi, T.; Pekhimenko, G.; Pentecost, L.; Reddi, V. J.;
+Robie, T.; John, T. S.; Wu, C.-J.; Xu, L.; Young, C.; and Za-
+haria, M. A. 2020. MLPerf Training Benchmark. arXiv,
+abs/1910.01500.
+McMahan, H. B.; Holt, G.; Sculley, D.; Young, M.; Ebner,
+D.; Grady, J.; Nie, L.; Phillips, T.; Davydov, E.; Golovin,
+D.; Chikkerur, S.; Liu, D.; Wattenberg, M.; Hrafnkelsson,
+A. M.; Boulos, T.; and Kubica, J. 2013. Ad click prediction:
+a view from the trenches. In Proceedings of the 19th ACM
+SIGKDD international conference on Knowledge discovery
+and data mining.
+Miao, X.; Zhang, H.; Shi, Y.; Nie, X.; Yang, Z.; Tao, Y.; and
+Cui, B. 2021. HET: Scaling out Huge Embedding Model
+Training via Cache-enabled Distributed Framework. In Pro-
+ceedings of the VLDB Endowment, volume 15, 312–320.
+Mudigere, D.; Hao, Y.; Huang, J.; Jia, Z.; Tulloch, A.; Srid-
+haran, S.; Liu, X.; Ozdal, M.; Nie, J.; Park, J.; Luo, L.;
+Yang, J. A.; Gao, L.; Ivchenko, D.; Basant, A.; Hu, Y.;
+Yang, J.; Ardestani, E. K.; Wang, X.; Komuravelli, R.; Chu,
+C.-H.; Yilmaz, S.; Li, H.; Qian, J.; Feng, Z.; Ma, Y.-A.;
+Yang, J.; Wen, E.; Li, H.; Yang, L.; Sun, C.; Zhao, W.;
+Melts, D.; Dhulipala, K.; Kishore, K. G.; Graf, T.; Eisen-
+man, A.; Matam, K. K.; Gangidi, A.; Chen, G. J.; Krish-
+nan, M.; Nayak, A.; Nair, K.; Muthiah, B.; khorashadi,
+M.; Bhattacharya, P.; Lapukhov, P.; Naumov, M.; Mathews,
+A. S.; Qiao, L.; Smelyanskiy, M.; Jia, B.; and Rao, V. 2021.
+Software-Hardware Co-design for Fast and Scalable Train-
+ing of Deep Learning Recommendation Models.
+arXiv,
+abs/2104.05158.
+Naumov, M.; Mudigere, D.; Shi, H.-J. M.; Huang, J.; Sun-
+daraman, N.; Park, J.; Wang, X.; Gupta, U.; Wu, C.-J.; Az-
+zolini, A. G.; Dzhulgakov, D.; Mallevich, A.; Cherniavskii,
+I.; Lu, Y.; Krishnamoorthi, R.; Yu, A.; Kondratenko, V.;
+Pereira, S.; Chen, X.; Chen, W.; Rao, V.; Jia, B.; Xiong, L.;
+and Smelyanskiy, M. 2019. Deep Learning Recommenda-
+tion Model for Personalization and Recommendation Sys-
+tems. arXiv, abs/1906.00091.
+Qu, Y.; Cai, H.; Ren, K.; Zhang, W.; Yu, Y.; Wen, Y.; and
+Wang, J. 2016. Product-Based Neural Networks for User
+Response Prediction. In 2016 IEEE 16th International Con-
+ference on Data Mining (ICDM), 1149–1154.
+Rendle, S. 2010. Factorization Machines. In 2010 IEEE In-
+ternational Conference on Data Mining (ICDM), 995–1000.
+Shen, W. 2017. DeepCTR: Easy-to-use,Modular and Ex-
+tendible package of deep-learning based CTR models. https:
+//github.com/shenweichen/deepctr.
+Song, W.; Shi, C.; Xiao, Z.; Duan, Z.; Xu, Y.; Zhang, M.;
+and Tang, J. 2019. AutoInt: Automatic Feature Interaction
+Learning via Self-Attentive Neural Networks. In Proceed-
+ings of the 28th ACM International Conference on Informa-
+tion and Knowledge Management.
+Soroush.
+2019.
+What’s
+the
+effect
+of
+scaling
+a
+loss
+function
+in
+deep
+learning?
+Cross
+Validated.
+URL:https://stats.stackexchange.com/q/395443
+(version:
+2019-09-07).
+Srivastava, N.; Hinton, G. E.; Krizhevsky, A.; Sutskever, I.;
+and Salakhutdinov, R. 2014. Dropout: a simple way to pre-
+vent neural networks from overﬁtting. Journal of Machine
+Learning Research, 15: 1929–1958.
+Wang, R.; Fu, B.; Fu, G.; and Wang, M. 2017. Deep & Cross
+Network for Ad Click Predictions. In Proceedings of the
+ADKDD’17.
+Wang, R.; Shivanna, R.; Cheng, D. Z.; Jain, S.; Lin, D.;
+Hong, L.; and Chi, E. H. 2021. DCN V2: Improved Deep &
+Cross Network and Practical Lessons for Web-scale Learn-
+ing to Rank Systems. In Proceedings of the Web Conference
+2021.
+Wang, X. 2020.
+A Survey of Online Advertising Click-
+Through Rate Prediction Models. In 2020 IEEE Interna-
+tional Conference on Information Technology, Big Data and
+Artiﬁcial Intelligence (ICIBA), volume 1, 516–521.
+Wang, Z.; She, Q.; and Zhang, J. 2021. MaskNet: Introduc-
+ing Feature-Wise Multiplication to CTR Ranking Models by
+Instance-Guided Mask. arXiv, abs/2102.07619.
+Wang, Z.; She, Q.; Zhang, P.; and Zhang, J. 2020. Correct
+Normalization Matters: Understanding the Effect of Nor-
+malization On Deep Neural Network Models For Click-
+Through Rate Prediction. arXiv, abs/2006.12753.
+Xie, M.; Ren, K.; Lu, Y.; Yang, G.; Xu, Q.; Wu, B.; Lin,
+J.; Ao, H.; Xu, W.; and Shu, J. 2020.
+Kraken: memory-
+efﬁcient continual learning for large-scale real-time recom-
+mendations. In International Conference for High Perfor-
+mance Computing, Networking, Storage, and Analysis (SC).
+You, Y.; Gitman, I.; and Ginsburg, B. 2017.
+Large
+Batch Training of Convolutional Networks.
+arXiv,
+abs/1708.03888.
+You, Y.; Li, J.; Reddi, S. J.; Hseu, J.; Kumar, S.; Bhojana-
+palli, S.; Song, X.; Demmel, J.; Keutzer, K.; and Hsieh, C.-J.
+
+
+===== PAGE 10 =====
+
+2020. Large Batch Optimization for Deep Learning: Train-
+ing BERT in 76 minutes. arXiv, abs/1904.00962.
+Zhang, J.; He, T.; Sra, S.; and Jadbabaie, A. 2020. Why
+Gradient Clipping Accelerates Training: A Theoretical Jus-
+tiﬁcation for Adaptivity. arXiv, abs/1905.11881.
+Zhang, J.; Huang, T.; and Zhang, Z. 2019. FAT-DeepFFM:
+Field Attentive Deep Field-aware Factorization Machine. In
+ICDM.
+Zhang, S.; Yao, L.; Sun, A.; and Tay, Y. 2019. Deep learning
+based recommender system: A survey and new perspectives.
+ACM Computing Surveys (CSUR), 52(1): 1–38.
+Zhang, W.; Du, T.; and Wang, J. 2016. Deep Learning over
+Multi-ﬁeld Categorical Data – A Case Study on User Re-
+sponse Prediction. In European Conference on Information
+Retrieval (ECIR).
+Zhao, W.; Zhang, J.; Xie, D.; Qian, Y.; Jia, R.; and Li, P.
+2019. AIBox: CTR Prediction Model Training on a Single
+Node. In Proceedings of the 28th ACM International Con-
+ference on Information and Knowledge Management.
+Zhou, G.; Mou, N.; Fan, Y.; Pi, Q.; Bian, W.; Zhou, C.; Zhu,
+X.; and Gai, K. 2019. Deep Interest Evolution Network for
+Click-Through Rate Prediction. arXiv, abs/1809.03672.
+Zhu, J.; Liu, J.; Yang, S.; Zhang, Q.; and He, X. 2021. Open
+Benchmarking for Click-Through Rate Prediction. In Pro-
+ceedings of the 30th ACM International Conference on In-
+formation & Knowledge Management.
+
+
+===== PAGE 11 =====
+
+Appendix
+More Related Work
+Details on Wide/Cross stream of CTR prediction models
+Deep learning has been widely used by the community to boost
+CTR prediction performance. CTR prediction networks (Zhang, Du, and Wang 2016; Cheng et al. 2016; Qu et al. 2016; Guo
+et al. 2018; Wang et al. 2017; Lian et al. 2018; Song et al. 2019; Li et al. 2019; Deng et al. 2021; Wang et al. 2021, 2020;
+Wang, She, and Zhang 2021; Lyu et al. 2021; Zhang, Huang, and Zhang 2019; Zhang et al. 2019) have outperformed traditional
+methods such as Logistic Regression (LR) (McMahan et al. 2013) and Factorization Machine (FM) (Rendle 2010). The progress
+of AUC of CTR prediction models on the Criteo dataset is shown in Figure 3.
+Here we illustrate the architecture of models used in our experiment. After one-hot encoding of every categorical ﬁeld, the
+input is embedded into a dense vector in the network. The wide or cross-stream serves to model the feature interactions explic-
+itly. For instance, the LR model is a ﬁrst-order predictor, FM models the second-order interactions, and n cross layers (Wang
+et al. 2017) models n-th-order interactions. The ﬁrst two methods are called “wide” for only one layer is used. The other stream
+is a feed-forward neural network to compensate for the ability to learn higher-order interactions.
+The DeepFM (Guo et al. 2018) adopts a factorization machine for the wide part, which is also the cross-stream for it explicitly
+models the second-order relationship between different features. After embedding each column into a d-dimensional vector v,
+the factorization machine models ˆy as follows:
+ˆy = w0 +
+n
+X
+i=1
+wixi +
+n
+X
+i=1
+n
+X
+j=i+1
+⟨vi, vj⟩xixj.
+For the W&D model, the wide part is logistic regression. Denote the output of the network as ˆy, the predicted probability of
+clicking is obtained by sigmoid(ˆy). After one-hot encoding of input x, the vector is a n-dimensional x. The logistic regression
+considers each feature independently and lets the DNN captures high-order relations in the data.
+ˆy = w0 +
+n
+X
+i=1
+wixi.
+For DCN (Wang et al. 2017), it introduces the cross-layer to automatically learns a high-order interaction. With L cross layers,
+it can model interactions from 2 to L + 1 order. Denote the x0 as input vector and xℓas the output of the ℓ-th layer. The ℓ-th
+cross-layer does as follows:
+xℓ+1 = x0x⊤
+ℓwℓ+ bℓ+ xℓ.
+The DCN-v2 (Wang et al. 2021) proposed a new cross-layer to model high-order interaction. Speciﬁcally, with Wℓ∈Rd×d,
+the ℓ-th layer is:
+xℓ+1 = x0 ⊙(Wℓxℓ+ bℓ) + xℓ.
+Sensitiveness of CTR prediction.
+Preserving the CTR prediction model’s performance with a large batch size is a great
+challenge in that the CTR model is very sensitive. In accelerating the training of ResNet-50, an accuracy loss within 1% is
+tolerable (You, Gitman, and Ginsburg 2017; You et al. 2020; Kumar et al. 2019). However, considering the tremendous amounts
+of clicking happening every day, a 0.1% loss in AUC will cost a company too much to bear. As shown in Figure 3, a continuous
+effort to develop new CTR prediction models only improved the AUC by less than 2% on the Criteo (Labs 2014) dataset in
+the past six years., and an improvement in a month of 0.02% is considered signiﬁcant in Criteo dataset in this paper. In our
+experiments, a tiny shift in learning rate results in a signiﬁcant 0.02% drop in model performance at batch size 1K (Figure 6),
+indicating the task is sensitive to hyperparameters.
+Methods utilizing embedding frequency in CTR prediction
+Many works have shed light on the importance of different
+frequencies in embeddings to accelerate or improve the accuracy of CTR prediction models. (Miao et al. 2021; Adnan et al.
+2021) ﬁnds that most access to the embedding layer happens in a small fraction of embeddings. They both propose to cache
+the most frequent embeddings to reduce the communication bottleneck. (Ginart et al. 2021) proposed a mixed dimension
+embedding where the embedding vector’s dimension scales with its query frequency to reduce the memory cost. To improve
+the performance of the CTR prediction models, (Zhou et al. 2019) shows a regularization by ﬁltering out ids with a low
+occurrence frequency. (Li et al. 2016) proposes to apply stronger regularization on more frequent ids for better generalization
+performance. In this paper, we show that the different frequencies of ids result in the failure of previous scaling rules when
+scaling up the batch size.
+Traditional Scaling Rules Derivation
+The deduction of scaling rules is mostly based on the SGD optimizer. However, many experimental results (He et al. 2021;
+You et al. 2020; Hoffer, Hubara, and Soudry 2017) show they are also effective when applied to adaptive optimizers such as
+Adam. We consider the case batch size is scaled from B to B′, where b′ = |B′| = s|B| = sb. For a given big batch B′
+t, the
+corresponding s small batches are {Bt,i}s
+i=1.
+
+
+===== PAGE 12 =====
+
+
+
+
+
+
+
+
+
+
+
+
+AUC
+±0.02%
+LR (x10  )
+-4
+Figure 6: AUC performance of DeepFM on Criteo dataset with different learning rates. The one-year improvement is about
+0.3%. The accuracy drops a lot when a slight disturbance is made.
+Linear Scaling.
+For Linear Scaling, when scaling up s times the batch size, the motivation is to keep the update by a big
+batch equivalent to the update made within s small batches. Denote the update made by SGD update as ∆w = wt −wt+1, for
+the small batches. We have the expected update:
+E[∆w] = η
+s
+X
+i=1
+E[1
+b ·
+X
+x∈Bt,i
+∇L(wt,i, x)] = η
+s
+X
+i=1
+E[∇L(wt,i, x)],
+while for the big batch:
+E[∆w] = η′ E[ 1
+b′ ·
+X
+x∈B′
+t
+∇L(wt, x)] = η′ E[∇L(wt, x)].
+(3)
+Under the assumption that E[∇L(wt,i, x)] ≈E[∇L(wt, x)] for i = 1 to s, to make the two update equal, we need to scale the
+learning rate η′ →sη.
+Sqrt Scaling.
+For Sqrt Scaling, its motivation is to keep the covariance matrix of the parameters updates ∆w the same.
+The derivation comes from ,(Hoffer, Hubara, and Soudry 2017) and we only consider the case that samples are randomly
+drawn from a dataset with replacement. According to (Hoffer, Hubara, and Soudry 2017), with minibatch gradient denoted as
+ˆg = 1
+b
+P
+x∈B gx, we have
+cov(ˆg, ˆg) = (1
+b −1
+N ) 1
+N
+N
+X
+i=1
+ˆgiˆg⊤
+i .
+Since 1
+N is small, the update of SGD has covariance:
+cov(∆w, ∆w) = cov(ηˆg, ηˆg) ≈
+η2
+b · N
+N
+X
+i=1
+ˆgiˆg⊤
+i .
+(4)
+When scaling b →sb, to keep the covariance matrix to be the same, we need to scale η →√sη.
+Scaling the L2-regularization weight.
+We follow the discussion in (Krizhevsky 2014) to scale the L2-regularization weight
+with batch size. Consider the case only L2-regularization is applied, under a large batch we have:
+wt+1 = wt(1 −η′λ′w),
+while for small batches:
+wt+1 = wt(1 −ηλw)s = wt(1 −sηλw).
+To make the L2-regularization strength at the same level, when scaling the batch size, we have the equation:
+η′λ′ ≈sηλ.
+Therefore, considering the learning rate scaling in linear scaling and sqrt scaling, it is easy to calculate the scaling strategy for
+the λ.
+
+
+===== PAGE 13 =====
+
+Sqrt Scaling Motivation with Different Frequencies
+In Section , we have discussed the scaling rules for columns with different frequencies. Here, we consider the sqrt scaling rule.
+The derivation is inspired by (Hoffer, Hubara, and Soudry 2017). Similar to Equation 2, we have
+g = 1
+b δ(idfj
+k ∈B)
+X
+x∈B
+∇L(w, x) = δ(idfj
+k ∈B)ˆg.
+With Equation 4, since mini-batches are uncorrelated, the covariance is
+cov(∆g, ∆g) = E[gg⊤] −E[g] E[g⊤]
+= 1
+b2
+b
+X
+i=1
+b
+X
+j=1
+E[δ(idfj
+k ∈B)δ(idfj
+k ∈B′)]ˆgiˆgj −P(idfj
+k ∈B)2 E[ˆg] E[ˆg⊤]
+= P(idfj
+k ∈B) E[ˆgˆg⊤] −P(idfj
+k ∈B)2 E[ˆg] E[ˆg⊤].
+As we can see, the frequency differently scales the two parts in covariance. It is impossible to correct to the original behavior by
+multiplying a scaler to the learning rate. Only under a strong assumption that E[ˆgˆg⊤] ≪E[ˆg] E[ˆg⊤] can we make the following
+approximation:
+cov(∆g, ∆g) ≈P(idfj
+k ∈B)cov(∆ˆg, ∆ˆg).
+The assumption may not hold in practice, which adds to the problem’s difﬁculty. Under the hypothesis, we have the covariance
+matrix for the ∆w is:
+cov(∆w, ∆w) = cov(ηˆg, ηˆg) ≈P(idfj
+k ∈B) ·
+η2
+b · N
+N
+X
+i=1
+ˆgiˆg⊤
+i .
+For dense weight and frequent ids, with P(idfj
+k ∈B) ≈1, it is the same to the sqrt scaling. However, for infrequent ids, the
+covariance matrix becomes:
+cov(∆w, ∆w) = cov(ηˆg, ηˆg) ≈
+η2
+P(idfj
+k ∈x) · N
+N
+X
+i=1
+ˆgiˆg⊤
+i .
+Hence, there is no need to scale the learning rate to keep the same covariance matrix.
+Effect of Loss Scaling
+In training the network, the gradient of weights w on one sample x concerning the training loss L is ∇wL(w, x). When training
+with batch size b, we take the average of gradients on the samples and thus have the expected gradients as follows:
+E[G] = E[1
+b
+b
+X
+i=1
+∇wL(w, xi)] = E[∇wL(w, x)].
+As discussed in Equation 2, in training with weights of different frequencies, there is a case a constant multiplier is applied to
+the expected gradients. We consider the case gradients are scaled by c and show different behaviors with SGD and Adam with
+L2-regularization following discussion in (Soroush 2019):
+E[G] = c · E[∇wL(w, x)].
+First, for SGD optimizer with learning rate η and L2-regularization weight λ, the expected update is:
+E[∆w] = E[wt −wt+1] = η · (E[∇wtL(wt, x)] −λ
+2 wt).
+When the gradients are scaled by c, we have
+E[∆w] = η · (c · E[∇wtL(wt, x)] −λ
+2 wt) = cη · (· E[∇wtL(wt, x)] −λ
+2cwt).
+So the effect is using a new learning rate of cη and new L2-regularization weight of λ
+c .
+For Adam optimizer with (β1, β2) without L2-regularization, the expected update is:
+E[∆w] = η E[
+mt
+√vt + ϵ].
+(5)
+
+
+===== PAGE 14 =====
+
+Table 8: hyperparameters for square root scaling, linear scaling and empirical scaling.
+Sqrt Scaling
+Linear Scaling
+Empirical Scaling
+Batch Size
+LR
+L2
+LR
+L2
+LR (Embed)
+L2
+LR (Dense)
+1K (1024)
+1 × 10−4
+1 × 10−4
+1 × 10−4
+1 × 10−4
+1 × 10−4
+1 × 10−4
+1 × 10−4
+2K (2048)
+√
+2 × 10−4
+√
+2 × 10−4
+2 × 10−4
+1 × 10−4
+1 × 10−4
+4 × 10−4
+2 × 10−4
+4K (4096)
+2 × 10−4
+2 × 10−4
+4 × 10−4
+1 × 10−4
+1 × 10−4
+1.6 × 10−3
+4 × 10−4
+8K (8192)
+2
+√
+2 × 10−4
+2
+√
+2 × 10−4
+8 × 10−4
+1 × 10−4
+1 × 10−4
+1.28 × 10−2
+8 × 10−4
+Table 9: hyperparameters for CowClip scaling on Criteo and Avazu dataset.
+Criteo
+Avazu
+Batch Size
+LR (Embed)
+L2
+LR (Dense)
+(r, ζ)
+LR (Embed)
+L2
+LR (Dense)
+(r, ζ)
+1K (1024)
+1 × 10−4
+1 × 10−4
+8 × 10−4
+(1, 10−5)
+1 × 10−4
+1 × 10−4
+1 × 10−4
+(10, 10−3)
+2K (2048)
+1 × 10−4
+2 × 10−4
+8
+√
+2 × 10−2
+(1, 10−5)
+1 × 10−4
+2 × 10−4
+√
+2 × 10−4
+(10, 10−3)
+4K (4096)
+1 × 10−4
+4 × 10−3
+16 × 10−4
+(1, 10−5)
+1 × 10−4
+4 × 10−3
+2 × 10−4
+(1, 10−4)
+8K (8192)
+1 × 10−4
+8 × 10−4
+16
+√
+2 × 10−4
+(1, 10−5)
+1 × 10−4
+8 × 10−4
+2
+√
+2 × 10−4
+(1, 10−4)
+16K (16384)
+1 × 10−4
+1.6 × 10−3
+32 × 10−4
+(1, 10−5)
+1 × 10−4
+1.6 × 10−3
+4 × 10−4
+(1, 10−4)
+32K (32768)
+1 × 10−4
+3.2 × 10−3
+32
+√
+2 × 10−4
+(1, 10−5)
+1 × 10−4
+3.2 × 10−3
+4
+√
+2 × 10−4
+(1, 10−4)
+64K (65536)
+1 × 10−4
+6.4 × 10−3
+64 × 10−4
+(1, 10−5)
+1 × 10−4
+6.4 × 10−3
+8 × 10−4
+(1, 10−4)
+128K (131072)
+1 × 10−4
+1.28 × 10−2
+64
+√
+2 × 10−4
+(1, 10−5)
+1 × 10−4
+9.6 × 10−3
+16 × 10−4
+(1, 10−4)
+If we omit the ϵ term and bias correction for simplicity, when the gradients are scaled by c, the momentum term mt has:
+E[mt] = β1 E[mt] + (1 −β1) · c · E[∇wtL(wt, x)] = c ·
+t
+X
+i=1
+(1 −β1)βi−1
+1
+E[∇wiL(wi, x)].
+which is c times the original E[mt]. The similar deduction ﬁnds vt →c2vt. Thus,
+E[∆w] =
+c · mt
+√c2 · vt + ϵ ≈
+mt
+√vt + ϵ,
+so the behaviour of Adam without regularization is not changed. However, with L2-regularization, we have:
+E[mt] = c ·
+t
+X
+i=1
+(1 −β1)βi−1
+1
+(E[∇wiL(wi, x)] + λ
+2cwt),
+and the same deduction applies to v2. This shows that when the gradients are scaled by c, it is equivalent to using a new
+L2-regularization weight of λ
+c .
+Additional Implementation Details
+In this paper, “K” means ×1024, so 1K means 1024 batch size. Following the common network setting (Guo et al. 2018),
+the dimension of categorical ﬁeld embedding is 10, the depth of hidden layers for MLP is 3, and the number of neurons is
+400 per layer. All models are trained with 10 epochs, and the ﬁnal model is evaluated at the test set. The detailed learning
+rate, L2-regularization weights, and other hyperparameters are listed in Table 8 and Table 9, square roots are round to four
+decimal places in practice. The hyperparameter r is not sensitive, so we set it directly to 1, and the choice of ζ is related to
+the initialization weight in the next paragraph. LR denotes the learning rate η, and L2 denotes the L2-regularization weight λ
+(no L2-regularization is imposed on dense weights). All activation functions are ReLU (Agarap 2018), and dropout (Srivastava
+et al. 2014) is not used as we do not see its improvement. For DCN and DCNv2, the number of cross-layer is 3, and we only
+adopt the cross-layer form from the DCNv2 paper. The CowClip method is performed on id vector embeddings (columns),
+but is not applied to LR method for DeepFM and W&D, whose biases can be viewed as a 1-dimension embedding. For the
+continuous ﬁeld, they do not involve in the wide or cross stream and are directly sent into the DNN stream.
+One technique to train with CowClip is that as the learning process of embedding becomes more smooth and stable, we can
+ﬁx the learning rate for the embeddings and scale up the learning rate for the dense layer until the training process diverges
+for better performance. As the batch size grows beyond a threshold, the proposed scaling rule may face accuracy loss (8K for
+empirical scaling rules and 128K for the CowClip scaling rule in the Avazu dataset). In that case, we do a little hyperparameter
+ﬁne-tuning by scaling some of the hyperparameters to twice or half of their supposed value. Basically, we increase the L2 λ
+when the network is overﬁtting and increase ζ when the network is underﬁtting. These values are underlined in the table.
+
+
+===== PAGE 15 =====
+
+1K
+2K
+4K
+8K
+16K
+32K
+64K
+128K
+AUC
+0.785
+0.79
+0.795
+0.8
+0.805
+0.81
+0.815
+0.82
+1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+1
+Epoch
+0.43
+0.435
+0.44
+0.445
+0.45
+0.455
+0.46
+0.465
+0.47
+1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+1
+Epoch
+Loss
+Figure 7: Training AUC (left) and Loss (right) at different epochs with different batch sizes during the training.
+0.801
+0.803
+0.805
+0.807
+0.809
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+1K
+2K
+4K
+8K
+16K
+32K
+64K
+128K
+AUC
+Epoch
+0
+2
+4
+6
+8
+Loss
+0.448
+0.452
+0.456
+0.46
+Epoch
+Figure 8: Test AUC (left) and Loss (right) at different epochs with different batch sizes during the training.
+For large batch training with CowClip, there are two additional techniques. Warmup on learning rate has been widely used in
+training CV and NLP networks (Gotmare et al. 2019). It helps the network start smoothly for a more stable training process. We
+ﬁnd warmup on the learning rate of the embeddings has little improvement, so we only apply one-epoch learning rate warmup to
+the dense weights of the CTR prediction model. Weight initialization is also important for a good starting state. We use Kaiming
+initialization (He et al. 2015) for all dense weights. The original initialization for embeddings is w ∼N(0, σ), σ = 10−4. With
+a dimension of d, the initial weight norm is
+√
+d · σ. To allow for a greater gradient norm bound in CowClip, we use a larger
+initial weight by setting the σ to 10−2 for training with CowClip. To avoid a too strong clipping value, we lower bound the
+clipping value with 10−4, which is the original initial weight norm, and in Criteo 10−5, which yields a better result.
+Additional Experimental Results
+We run our experiments with three random seeds (1234, 1235, 1236), and the standard deviation among all experiments for
+AUC is less than 0.012%. The performance comparisons between previous scaling methods and CowClip for Criteo-seq and
+Avazu dataset are shown in Table 10 and Table 11 respectively. The performance of CowClip methods at different batch size
+with four different network architectures on Avazu is presented in Table 12. As we can see, Cowclip maintains the performance
+at a large batch size on both dataset and achieves a fast speedup (for Criteo-seq, the speedup is the same as Criteo). The training
+time comparison and speedup for the Avazu dataset are shown in Table 13.The training and testing AUC and loss curve at
+different epochs with different batch sizes are shown in Figure 7 and Figure 8 respectively.
+More Ablation Study
+More ablation study is shown in Table 14. The ﬁrst two rows verify the effectiveness of our scaling rule. Warmup on the dense
+weights is critical when the batch size is very large, while large initialization weights prevent the network from underﬁtting
+when the batch size is not that large.
+We decide the hyperparameters for variants of gradient clipping in Table 7 as follows, which may be helpful if a simple
+version of gradient clipping is adopted for a complex system. First, we run the experiment and log out the gradients of interested
+
+
+===== PAGE 16 =====
+
+Table 10: AUC (%) of different scaling methods on Criteo-seq dataset from 1K to 8K on DeepFM.
+1K
+2K
+4K
+8K
+128K
+No Scaling
+80.48
+80.25
+79.79
+79.04
+–
+Sqrt Scaling
+80.48
+80.26
+79.82
+79.91
+–
+LR Scaling
+80.48
+80.29
+80.29
+80.03
+–
+CowClip (Ours)
+80.48
+80.50
+80.50
+80.49
+80.49
+Table 11: Performance of different scaling methods on Avazu dataset from 1K to 8K on DeepFM.
+1K (1024)
+2K (2048)
+4K (4096)
+8K (8192)
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+No Scaling
+78.84
+0.3748
+78.79
+0.3775
+77.69
+0.3952
+75.85
+0.4411
+Sqrt Scaling
+78.84
+0.3748
+78.88
+0.3761
+77.78
+0.3926
+76.23
+0.4299
+Sqrt Scaling∗
+78.84
+0.3748
+78.88
+0.3759
+77.98
+0.3976
+76.23
+0.4140
+LR Scaling
+78.84
+0.3748
+78.78
+0.3763
+77.72
+0.3883
+76.69
+0.4043
+n2–λ Scaling (Ours)
+78.84
+0.3748
+78.84
+0.3754
+78.26
+0.3815
+77.24
+0.3912
+CowClip (Ours)
+78.83
+0.3748
+78.82
+0.3752
+78.90
+0.3752
+79.06
+0.3740
+Table 12: Performance of CowClip methods on Avazu dataset from 1K to 128K on four models.
+Baseline
+1K
+2K
+4K
+8K
+16K
+32K
+64K
+128K
+DeepFM (Guo et al. 2018)
+AUC (%)
+78.84
+78.83
+78.82
+78.90
+79.06
+79.01
+78.82
+78.82
+78.80
+Logloss
+0.3748
+0.3751
+0.3752
+0.3752
+0.3740
+0.3759
+0.3780
+0.3781
+0.3758
+W&D (Cheng et al. 2016)
+AUC (%)
+78.80
+78.80
+78.81
+78.90
+79.06
+79.03
+78.82
+78.81
+78.79
+Logloss
+0.3752
+0.3754
+0.3752
+0.3752
+0.3744
+0.3754
+0.3782
+0.3784
+0.3758
+DCN (Wang et al. 2017)
+AUC (%)
+78.82
+78.80
+78.81
+78.91
+79.05
+78.97
+78.74
+78.78
+78.79
+Logloss
+0.3749
+0.3754
+0.3752
+0.3751
+0.3744
+0.3760
+0.3787
+0.3780
+0.3758
+DCN v2 (Wang et al. 2021)
+AUC (%)
+78.84
+78.83
+78.82
+78.89
+79.07
+78.97
+78.80
+78.81
+78.75
+Logloss
+0.3748
+0.3750
+0.3754
+0.3751
+0.3742
+0.3760
+0.3778
+0.3779
+0.3760
+Table 13: The training time of different methods on Avazu dataset. . Last four are trained with CowClip.
+Time (minutes)
+AUC (%)
+Logloss
+1K
+2K
+4K
+8K
+16K
+32K
+64K
+128K
+XDL (Adnan et al. 2021)
+75.8
+0.390
+108
+84
+74
+–
+–
+–
+–
+–
+FAE (Adnan et al. 2021)
+77.8
+0.391
+72
+62
+61
+–
+–
+–
+–
+–
+DLRM (Naumov et al. 2019)
+76.6
+0.387
+163
+141
+54
+–
+–
+–
+–
+–
+Hotline (Adnan 2021)
+76.8
+0.386
+70
+28
+24
+–
+–
+–
+–
+–
+DeepFM
+78.84
+0.3748
+210
+108
+54
+30
+17
+10
+6.7
+4.8
+W&D
+78.80
+0.3750
+210
+108
+54
+30
+17
+10
+6.7
+5.0
+DCN
+78.82
+0.3749
+210
+108
+54
+30
+18
+11
+7.2
+5.7
+DCN v2
+78.84
+0.3748
+234
+126
+66
+37
+25
+19
+18.5
+19.5
+Speedup (DeepFM)
+1×
+1.94×
+3.89×
+7.00×
+12.3×
+21×
+31.3×
+43.7×
+† Trained with 2 GPUs ‡ Trained with 4 GPUs.
+units (i.e., global, ﬁeld, column). For gradient clipping, the upper bound is 25, and after searching in {25, 20, 10, 1}, we ﬁnd
+the performance is not sensitive to the clipping value. For ﬁeld-wise and column-wise, we search in {10−3, 10−2, 10−1, 1, 10}
+and {10−5, 10−4, 10−3} respectively.
+For the gradient clipping with constant value clip t for the global embedding or a ﬁeld, note that when scaling the batch
+size, we also need to scale this value. Take the ﬁeld-wise gradient clipping for example. Consider scaling the batch size from b
+to s · b. The scaling rule for the embedding layers is as follows. First, consider the case all ids are frequent, then doubling the
+batch size doubles the occurrence of these ids in the batch. Thus, the gradients are also doubled. This indicates a linear scaling
+on the gradient clipping value.
+
+
+===== PAGE 17 =====
+
+Table 14: More Ablation study of CowClip on Criteo with DeepFM.
+b = 8K
+b = 128K
+AUC (%)
+LogLoss
+AUC (%)
+LogLoss
+CowClip w./ Linear Scale on Dense
+diverge
+diverge
+diverge
+diverge
+CowClip w./ Empirical Scale
+80.85
+0.4430
+79.83
+0.4539
+CowClip w.o. ζ
+80.96
+0.4426
+80.88
+0.4438
+CowClip w.o. warmup
+80.97
+0.4422
+80.52
+0.4463
+CowClip w.o. large init weight
+80.92
+0.4432
+80.90
+0.4431
+CowClip
+80.97
+0.4425
+80.90
+0.4430
+However, if all the ids are infrequent, considering the process of merging s small batches into a big batch. For a speciﬁc id,
+the probability that it occurs in two of s batches is small. Thus, with the assumption that no colliding ids occur in the s small
+batches, we have the gradient g′ for the large batch B′ (g for the small batch B):
+g′ =
+v
+u
+u
+t
+s
+X
+i=1
+gs = √sg.
+This indicates we should use a square root scaling for the gradient clipping value. In practice, although both frequent and
+infrequent ids exist, we ﬁnd the sparse one dominates the gradients. We ﬁnd that the scaling in the norm of gradients is
+approximately √s when scaling the batch size and suggest square root scaling on gradient clipping value on the embedding
+layer is a better choice.
+Proof Sketch for Convergence of CowClip
+To see the convergence property of our algorithm, we go through the following steps to get the CowClip optimizer, and the
+convergence of CowClip is ensured by each component.
+First, the CowClip algorithm only applies to the embedding layers (the ﬁrst layer) of the whole model. The convergence of
+the dense part is guaranteed by the Adam optimizer (Kingma and Ba 2015). Next, if we change the gradient clipping operation
+in CowClip to gradient normalization, our algorithm can be viewed as a variant of the LAMB optimizer (You et al. 2020),
+which also ensures convergence. The differences between this version of CowClip and LAMB are as follows. CowClip focuses
+on a smaller granularity, which has been studied in the AGC optimizer (Brock et al. 2021) CowClip also scales the threshold
+by the occurrence time, but this is to correct the reduce-mean from each ﬁeld’s perspective. Finally, we relax CowClip from
+normalization to gradient clipping. The convergence of gradient clipping has been fully understood according to (Zhang et al.
+2020; Mai and Johansson 2021). A clipping method is a weak form of the normalization method (leaving the gradients below
+the threshold unchanged). Thus the relaxation does not change the convergence of the CowClip algorithm.
+Discussion and Future Work
+With CowClip, we can scale the batch size of the CTR prediction model to 128 times larger than the original size on one GPU.
+Despite the great power of our method, there are more works to be done for large batch CTR prediction training, which we
+leave as future works.
+First, as mentioned in the introduction, many works have been devoted to designing a sound system for a multi-node CTR
+prediction model. Due to the computational resource, we veriﬁed our method on a single GPU setting. Although it seems
+straightforward to integrate our approach into a multi-GPU training setting, system optimization is still needed for fast dis-
+tributed training. It is also interesting to know how much can our method accelerate the training in a communication and
+memory-efﬁcient multi-node CTR prediction system.
+Second, when scaling to a very large batch size (e.g., 256K or even larger), the AUC still drops even with CowClip. One
+possible reason for this is that as the batch size grows, the assumption most ids are infrequent may not be held. One possible way
+to deal with the problem is to design an id-wise scaling strategy, which may not be computational-efﬁcient. Another possibility
+lies in the loss of generalization ability of models trained at a large batch, as found and discussed in CV and NLP areas. Since
+our experiments are conducted on only one GPU, a larger batch size is needed when scaling to a multi-GPU setting.
+In addition, our experiments use the setting of adam optimizer and L2-regularization on all weights. In this setting, every
+weight and embeddings, along with their optimization states in the optimizer, are updated in each step. In some modern CTR
+prediction systems, a ’lazy’ optimizer (e.g., adagrad (Duchi, Hazan, and Singer 2010), lazy-adam) updates the state of embed-
+dings only when the corresponding id appears in the batch, and an L2-regularization only imposed on these ids is used for fast
+computation. In addition, sparse representation of embedding matrix also makes a difference to the optimization process (e.g.,
+sparse optimizer update of tensor in Tensorﬂow). The clipping strategy should be modiﬁed to suit these methods. Combining
+our method with these variants of optimization strategies is also an interesting problem for practical deployment.
+
+
+===== PAGE 18 =====
+
+Our experiments follow previous work and train the network with 10 epochs. In reality, when the training dataset is huge, it is
+unaffordable or too slow to do multi-epoch training. In this case, one-epoch training is the choice to train an update-to-date CTR
+prediction model. As shown in the training curve in Figure 8, although we achieve better results when ﬁnishing the training, the
+AUC at the ﬁrst epoch drops compared to the small-batch setting. We also ﬁnd that to maintain the ﬁrst epoch AUC value, a
+much smaller L2-regularization should be adopted. The reason may be that in the ﬁrst training epoch, overﬁtting is not likely to
+occur and thus requires a weaker regularization. We believe an investigation into one-epoch large batch training will be valuable
+work.
+Apart from CTR prediction, there are other tasks with a large embedding table, such as NLP tasks. For instance, in the
+Chinese embedding table, an unbalanced-frequency exists among different characters. Even if the frequencies of different ids
+are not as varied as those in CTR prediction, a simpliﬁed version of CowClip (e.g., remove the occurrence count) may help to
+stabilize the training of models in these tasks.
+With the growth of hardware and modern CTR prediction systems, we believe a trend is to adopt a larger and larger batch
+size for fast CTR prediction model training. To use a large batch size, apart from a robust system, a suitable algorithm is also
+needed to maintain the performance. As there are many works on large batch training in CV and NLP, few works discuss the
+problem of large batch training in the CTR prediction model. We think it is worthwhile to investigate this problem.
+Broader Impact
+Accelerating the training speed of the CTR prediction model by large batch training is directly beneﬁcial to the ad-tech and e-
+commerce practicians. Time and cost are reduced for re-training a model, contributing to faster product development iterations.
+In addition, the personalized recommendation could be more accurate and up-to-date, which potentially improves the user
+experience.

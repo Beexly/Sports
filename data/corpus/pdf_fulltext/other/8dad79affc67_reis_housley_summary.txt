@@ -1,0 +1,3067 @@
+SOURCE: C:\Users\Garrett\Downloads\gse_needed_books_2026_11_29\reis_housley_summary.pdf
+NAME: reis_housley_summary.pdf
+SHA256: 8dad79affc6777f45e40a3f8d1317b43b21fa5ddd8efead032c453e8fa888204
+TOPIC: other
+PAGES_IN_MANIFEST: 153
+EXTRACTED_CHARS: 109370
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Fundamentals of Data
+Engineering PDF
+Joe Reis
+
+
+===== PAGE 2 =====
+
+Fundamentals of Data Engineering
+Mastering the Data Engineering Lifecycle for
+Enhanced Decision-Making.
+Written by Bookey
+Check more about Fundamentals of Data Engineering
+Summary
+Listen Fundamentals of Data Engineering Audiobook
+
+
+===== PAGE 3 =====
+
+About the book
+In the fast-evolving field of data engineering, professionals
+often seek a comprehensive guide to navigate the complexities
+of their practice. "Fundamentals of Data Engineering" by Joe
+Reis and Matt Housley offers a practical approach, showcasing
+how to effectively plan and construct systems tailored to meet
+organizational and customer needs. The authors guide readers
+through the entire data engineering lifecycle, emphasizing the
+integration of various cloud technologies to support
+downstream data consumers. By exploring essential concepts
+such as data generation, ingestion, orchestration,
+transformation, storage, governance, and deployment, this
+book equips you with the tools to tackle data engineering
+challenges with confidence. You'll gain insights on evaluating
+technological choices free from marketing biases, designing
+resilient architectures, and ensuring data governance and
+security throughout the process.
+
+
+===== PAGE 4 =====
+
+About the author
+Joe Reis is a seasoned data professional and co-founder of the
+data consultancy firm Pythian, where he specializes in helping
+organizations harness the power of data to drive strategic
+decision-making. With a rich career that spans over a decade
+in various roles within the data engineering and analytics
+space, Reis combines technical expertise with a deep
+understanding of industry needs. He is also an advocate for
+data literacy and community building, actively participating in
+conferences and workshops to share his insights and
+knowledge. Reis's commitment to advancing the field of data
+engineering is evident through his writing and mentorship,
+making him a respected voice in the industry.
+
+
+===== PAGE 5 =====
+
+
+
+===== PAGE 6 =====
+
+Summary Content List
+Chapter 1 : Data Engineering Described
+Chapter 2 : The Data Engineering Lifecycle
+Chapter 3 : Designing Good Data Architecture
+Chapter 4 : Choosing Technologies Across the Data
+Engineering Lifecycle
+Chapter 5 : Data Generation in Source Systems
+Chapter 6 : Storage
+Chapter 7 : Ingestion
+Chapter 8 : Queries, Modeling, and Transformation
+Chapter 9 : Serving Data for Analytics, Machine Learning,
+and Reverse ETL
+Chapter 10 : Security and Privacy
+Chapter 11 : The Future of Data Engineering
+
+
+===== PAGE 7 =====
+
+Chapter 1 Summary : Data Engineering
+Described
+Chapter 1: Data Engineering Described
+The emergence of data engineering is recognized as a vital
+discipline in the fields of data and technology, underpinning
+data science and analytics. This chapter delves into the nature
+of data engineering, its evolution, essential skills, and
+collaborative dynamics with other roles.
+What Is Data Engineering?
+Data engineering involves creating systems and processes
+that manage raw data, converting it into high-quality
+
+
+===== PAGE 8 =====
+
+information for data scientists and analysts. Despite varied
+definitions and the confusion surrounding the term, data
+engineering primarily focuses on the management and
+movement of data.
+Data Engineering Defined
+Data engineering is the development and maintenance of
+systems that prepare raw data for consumption in analyses
+and machine learning, blending aspects of security, data
+management, software engineering, and data architecture.
+The Data Engineering Lifecycle
+The chapter outlines the data engineering lifecycle, which
+includes generation, storage, ingestion, transformation, and
+serving. Important undercurrents like security and data
+management are foundational across all lifecycle stages.
+Evolution of the Data Engineer
+The evolution of data engineering traces back to the
+emergence of data warehousing in the 1980s, moving to the
+web boom and then transitioning into the big data era. This
+
+
+===== PAGE 9 =====
+
+transformation highlighted the necessity for dedicated data
+engineering roles as data volume increased dramatically.
+Data Engineering and Data Science
+Data engineering complements and differs from data science,
+primarily providing data inputs essential for data scientists to
+perform analyses and build models. Data engineers focus on
+lower-level data tasks that allow data scientists to operate
+effectively at higher analytical levels.
+Data Engineering Skills and Activities
+Essential skills for data engineers include security awareness,
+data management, DataOps, and software engineering. They
+need to balance complexity with usability, focusing on
+effective and simple solutions.
+Data Maturity and the Data Engineer
+Data maturity refers to an organization's ability to leverage
+data effectively. This section introduces a model comprising
+three stages: starting with data, scaling with data, and leading
+with data, each presenting different challenges for data
+
+
+===== PAGE 10 =====
+
+engineers.
+Types of Data Engineers
+The distinction between Type A (abstraction-focused) and
+Type B (build-focused) data engineers highlights the varying
+responsibilities and skill sets in data engineering roles
+depending on organizational needs and maturity.
+Data Engineers Inside an Organization
+Data engineers collaborate with both internal (analysts,
+scientists) and external (customers, stakeholders) users,
+navigating through various technical and business roles. This
+involves balancing both data consumption and production
+needs.
+Conclusion
+The chapter provides a foundational understanding of data
+engineering, its roles, and the skills necessary to succeed in
+this evolving field. It prepares readers for deeper exploration
+in subsequent chapters focusing on the data engineering
+lifecycle and specific technologies.
+
+
+===== PAGE 11 =====
+
+Critical Thinking
+Key Point:The complexity and evolving nature of
+data engineering roles can lead to misinterpretations
+of its value.
+Critical Interpretation:While Reis emphasizes the
+critical role of data engineering as foundational to data
+science and analytics, readers should approach this
+notion with skepticism. The portrayal of data
+engineering as merely a support function for
+higher-level data science activities may overlook its
+unique contributions and emerging innovations. By
+placing data engineers in a supporting role, one risks
+undervaluing their expertise and the increasing
+importance of their skill sets in a data-driven world. As
+noted by experts in the field, such as Buchan and Dey
+(2021), the interplay between data science and
+engineering is more collaborative and symbiotic than
+the presented hierarchy suggests, indicating the need for
+a more nuanced understanding.
+
+
+===== PAGE 12 =====
+
+Chapter 2 Summary : The Data
+Engineering Lifecycle
+Section
+Content
+Chapter Title
+Chapter 2: The Data Engineering Lifecycle
+Goal
+Shift perception of data engineering to broader data lifecycle management; evolve data engineers to "data
+lifecycle engineers."
+Key Stages
+            
+                Generation
+                Storage
+                Ingestion
+                Transformation
+                Serving data
+            
+        
+Differences
+The data engineering lifecycle is a subset of the overall data lifecycle focusing on stages controlled by data
+engineers.
+Generation
+Source systems are the origin of data; engineers must communicate with system owners for data quality.
+Storage
+Storage choices are influenced by reading/writing speeds and data access frequency, categorized as hot,
+lukewarm, or cold.
+Ingestion
+Critical for moving data to storage; strategies must be optimized to avoid bottlenecks.
+Transformation
+Converts data into usable formats; aligned with business logic for deriving value.
+Serving Data
+Focuses on meaningful consumption of data; includes analytics, machine learning, and reverse ETL.
+Undercurrents
+            
+                Security
+                Data Management
+                DataOps
+
+
+===== PAGE 13 =====
+
+Section
+Content
+                Data Architecture
+                Software Engineering
+            
+        
+Conclusion
+The importance of understanding the data lifecycle and its supporting concepts will be elaborated in future
+chapters.
+Chapter 2: The Data Engineering Lifecycle
+The goal of this chapter is to shift the perception of data
+engineering from merely a collection of technologies to a
+broader understanding of data lifecycle management, as data
+engineers evolve into "data lifecycle engineers." This chapter
+outlines the 
+data engineering lifecycle
+, a framework that describes the various stages of handling
+data from inception to utilization.
+What Is the Data Engineering Lifecycle?
+The data engineering lifecycle consists of five key stages:
+- 
+Generation
+- 
+
+
+===== PAGE 14 =====
+
+Storage
+- 
+Ingestion
+- 
+Transformation
+- 
+Serving data
+These stages represent the journey from obtaining raw data to
+delivering it for analysis and consumption. While the stages
+can overlap and vary in flow, they are supported by essential 
+undercurrents
+ such as security, data management, DataOps, and data
+architecture, which run through all phases of the lifecycle.
+The Data Lifecycle Versus the Data Engineering
+Lifecycle
+The data engineering lifecycle is a subset of the overall data
+lifecycle, concentrating specifically on the stages that data
+engineers control.
+
+
+===== PAGE 15 =====
+
+Generation: Source Systems
+Source systems are the origin of data. Data engineers must
+understand these systems, their data generation methods, and
+the diversity of data produced. Close communication with
+source system owners is essential for maintaining data
+quality and system integrity.
+Storage
+Once data is ingested, it needs storage. The choice of storage
+solutions is complex due to various factors, including
+compatibility with reading/writing speeds and potential
+bottlenecks in subsequent data processes. Data access
+frequency influences the categorization of data as hot,
+lukewarm, or cold.
+Ingestion
+Ingestion is crucial for bringing data from source systems
+into storage. It can often present bottlenecks due to source
+system reliability. Data engineers must determine the best
+strategies for ingestion, whether through batch or streaming
+
+
+===== PAGE 16 =====
+
+methods.
+Transformation
+Transformation processes data from its original form into
+usable formats for analysis. Effective transformations are
+crucial for deriving business value from the data and need to
+align with business logic.
+Serving Data
+The final stage focuses on how data is utilized. Meaningful
+data consumption is essential; data that isn’t used doesn't
+provide value. Analytics, machine learning applications, and
+reverse ETL are among the ways data is served.
+Major Undercurrents Across the Data Engineering
+Lifecycle
+Data engineering incorporates several undercurrents that
+enhance the lifecycle:
+- 
+Security
+: Engineers must prioritize data security and access control.
+
+
+===== PAGE 17 =====
+
+- 
+Data Management
+: Emphasizes structured practices around data governance,
+lineage, and quality.
+- 
+DataOps
+: Applies Agile practices to streamline data processes.
+- 
+Data Architecture
+: Involves designing data systems that meet current and
+future organizational needs.
+- 
+Software Engineering
+: Essential for developing and maintaining effective data
+processing code.
+Conclusion
+The chapter wraps up by reiterating the importance of
+understanding the data lifecycle, supported by its underlying
+concepts and practices. Future chapters will delve into how
+these elements shape architecture and technology choices
+within data engineering.
+
+
+===== PAGE 18 =====
+
+Example
+Key Point:Understanding the importance of each
+stage in the data engineering lifecycle is crucial for
+success.
+Example:Imagine you are a data engineer working on a
+project for a large e-commerce platform. As you gather
+data from various sources, you realize the significance
+of each step in the lifecycle. If you neglect the initial
+generation stage, you might end up with unreliable data,
+which can skew your analytics. You prioritize storage
+solutions to ensure quick access for the subsequent
+transformation phase, optimizing for both speed and
+data quality. When presenting the transformed data to
+stakeholders, you comprehend that their decisions
+depend on how effectively you serve data, illustrating
+how the entire lifecycle impacts business outcomes.
+This holistic approach transforms you into a key player
+in data-driven decision-making.
+
+
+===== PAGE 19 =====
+
+Critical Thinking
+Key Point:The evolution of data engineers into 'data
+lifecycle engineers' reflects a broader, integrated
+approach to data management.
+Critical Interpretation:This key point suggests that data
+engineering should be viewed as an overarching
+discipline, rather than just a technological skill set
+focused on data handling and processing. Such a
+perspective has merit, as it highlights the importance of
+holistic data lifecycle management in organizational
+success. However, it is crucial for readers to consider
+the potential oversimplification of this idea; data
+engineers may still face challenges that are inherently
+technical, and not merely managerial or holistic. Some
+may argue that shifting too much focus towards
+lifecycle management can lead to a neglect of
+foundational technical skills that are equally essential.
+Supporting this discourse, sources such as 'Data
+Management for Researchers' by Kristin Briney
+emphasize the nuanced and often technical nature of
+handling data effectively, which may not be fully
+captured by a lifecycle perspective alone.
+
+
+===== PAGE 20 =====
+
+Chapter 3 Summary : Designing Good
+Data Architecture
+Chapter 3: Designing Good Data Architecture
+Overview
+Good data architecture is crucial for effective data lifecycle
+management. This chapter provides definitions of data
+architecture, discusses its components, and explores various
+architectural patterns including batch and streaming
+processes while highlighting cloud capabilities for scalability
+and reliability.
+What Is Data Architecture?
+Data architecture serves as the foundation for successful data
+engineering. Due to the evolving nature of the field, a precise
+definition can be elusive. This chapter aims to establish an
+opinionated yet pragmatic definition relevant to diverse
+business contexts.
+
+
+===== PAGE 21 =====
+
+Enterprise Architecture Defined
+Enterprise architecture includes several subsets, with data
+architecture being a pivotal component. Various frameworks
+like TOGAF and Gartner provide definitions emphasizing
+change management and effective system design.
+Our Definition of Enterprise Architecture
+An organization's architecture should support change through
+flexible and reversible decision-making, tailored to meet
+evolving data requirements.
+Data Architecture Defined
+Data architecture is a subset of enterprise architecture,
+focusing on designing systems that adapt to the data needs of
+an enterprise through careful evaluation of trade-offs.
+Characteristics of Good Data Architecture
+Effective data architecture should prioritize flexibility,
+agility, and continuous evolution, serving both current and
+Install Bookey App to Unlock Full Text and
+Audio
+
+
+===== PAGE 22 =====
+
+
+
+===== PAGE 23 =====
+
+Chapter 4 Summary : Choosing
+Technologies Across the Data
+Engineering Lifecycle
+Chapter 4: Choosing Technologies Across the Data
+Engineering Lifecycle
+Data engineering faces a plethora of technology options that
+can complicate the decision-making process. The primary
+objective of data engineering is to create reliable systems that
+effectively manage data throughout its lifecycle. Decisions
+on technology should be aligned with business needs rather
+than chasing the latest trends, emphasizing the importance of
+strategic architecture over mere tool selection.
+Key Considerations for Technology Choices
+- 
+Team Size and Capabilities
+: Understand the strengths and limitations of your team
+regarding technology adoption. Smaller teams should focus
+on simpler, managed technologies to maximize their
+
+
+===== PAGE 24 =====
+
+effectiveness.
+- 
+Speed to Market
+: Selecting technologies that enable quick delivery of features
+is crucial. Prolonged deliberations on technology choices can
+hinder team productivity and output.
+- 
+Interoperability
+: Ensure chosen technologies can seamlessly integrate with
+existing systems. Compatibility with various platforms is
+vital for efficient operations.
+- 
+Cost Optimization and Business Value
+: Evaluate technology through lenses such as total cost of
+ownership, opportunity cost, and financial operations
+(FinOps) to ensure a positive return on investment.
+  
+  
+Total Cost of Ownership
+: Considers all direct and indirect costs associated with a
+technology.
+  
+  
+Total Opportunity Cost
+
+
+===== PAGE 25 =====
+
+: Involves understanding the trade-offs and potential loss of
+benefits from not choosing alternative technologies.
+  
+  
+FinOps
+: Focuses on fiscal responsibility and driving business value
+through optimized cloud spending.
+- 
+Today vs. Future
+: Balance immediate technology requirements with future
+adaptability. Distinguish between immutable technologies
+that provide stability and transitory technologies that may be
+subject to rapid change.
+Deployment Locations
+- 
+On-premises
+: Suitable for established businesses with existing
+infrastructure but may hinder agility.
+- 
+Cloud
+: Offers flexibility and scalability. It allows dynamic resource
+adjustment but requires a shift in operational practices.
+
+
+===== PAGE 26 =====
+
+- 
+Hybrid and Multicloud
+: Combines the benefits of cloud and on-premises setups,
+with careful management to minimize complexity and data
+egress costs.
+Build vs. Buy
+- Evaluate whether to create custom solutions or leverage
+existing technologies based on competitive advantages and
+resource constraints. Generally, leveraging open source or
+commercial tools is preferred unless building can provide a
+distinct benefit.
+Architectural Approaches
+- 
+Monolithic vs. Modular
+: Monolithic systems offer simplicity but are rigid and prone
+to challenges with upgrades and maintenance. Modular
+systems allow flexibility and the ability to integrate various
+best-of-breed technologies but can introduce complexity in
+management.
+  
+
+
+===== PAGE 27 =====
+
+Serverless vs. Server-Based Architectures
+- Serverless technologies provide convenience and
+cost-effectiveness for specific use cases, while traditional
+servers allow for more control and customization when
+necessary.
+Optimization and Benchmarking
+- Be cautious of misleading benchmarking comparisons that
+do not reflect real-world scenarios. Evaluate performance and
+cost effectiveness based on authentic usage patterns relevant
+to your operations.
+Conclusion
+Choosing the right technologies requires a thorough
+understanding of your current needs, future considerations,
+and available resources. Data engineers should prioritize
+building upon strong architectural foundations, focusing on
+flexibility and adaptability while remaining aware of the
+rapid evolution in technology.
+
+
+===== PAGE 28 =====
+
+Example
+Key Point:Align technology choices with business
+goals instead of trends.
+Example:Imagine you're leading a small data
+engineering team at a startup. Your boss is eager to use
+the latest data processing tool that's trending in the
+market. However, instead of getting swept up in the
+excitement, you focus on the team's existing skills and
+the ultimate goal: to deliver a reliable analytics
+dashboard for a client within three months. You choose
+a simpler, managed technology that your team can adopt
+efficiently. This not only accelerates your development
+cycle but also ensures that the solution aligns seamlessly
+with business objectives. In this way, your
+decision-making is driven by a strategic vision rather
+than the latest fads.
+
+
+===== PAGE 29 =====
+
+Chapter 5 Summary : Data Generation
+in Source Systems
+The Data Engineering Lifecycle in Depth
+Chapter 5: Data Generation in Source Systems
+This chapter introduces the initial stage of the data
+engineering lifecycle: data generation in source systems.
+Data engineers are responsible for extracting data from these
+systems, processing it, and facilitating its use in downstream
+applications. Understanding the origins, generation
+processes, and characteristics of data is crucial before
+working with raw data.
+Sources of Data: How Is Data Created?
+Data can be categorized into analog and digital forms.
+Analog data is generated in real-world scenarios, while
+digital data primarily comes from digital interactions, such as
+transactions on e-commerce platforms. This section
+
+
+===== PAGE 30 =====
+
+emphasizes the need to familiarize oneself with source
+systems and their data generation processes.
+Source Systems: Main Ideas
+Source systems generate data through various means,
+including:
+Files and Unstructured Data
+Files serve as a common medium for data exchange, with
+formats including Excel, CSV, JSON, and XML. Data
+engineers often encounter both structured and unstructured
+file types in their workflows.
+APIs
+APIs provide a standardized way for systems to exchange
+data, simplifying data ingestion while hiding some
+complexities. Engineers need to maintain custom
+connections to ensure effective data transfer.
+Application Databases (OLTP systems)
+
+
+===== PAGE 31 =====
+
+These databases support high transaction rates and are
+designed for transactional tasks. They are essential for
+applications with numerous simultaneous users, although
+they are limited in their capabilities for large-scale analytics.
+Online Analytical Processing System (OLAP)
+OLAP systems contrast with OLTP by being optimized for
+large-scale analytics queries rather than transactional queries.
+Engineers often need to interact with OLAP systems for
+analyzing data generated in source systems.
+Change Data Capture
+CDC is essential for tracking changes in databases, allowing
+real-time data replication or event streaming.
+Logs
+Logs document system events and are valuable for analysis
+and monitoring. Data engineers must understand different log
+types, encoding methods, and resolutions.
+Database Logs
+
+
+===== PAGE 32 =====
+
+Crucial for database recovery and change tracking, logs are
+vital tools for data engineers.
+CRUD and Patterns
+Understanding CRUD (Create, Read, Update, Delete) is
+essential for managing data operations, whereas insert-only
+and messaging patterns lead to more complex data
+architectures.
+Types of Time
+The chapter highlights the importance of tracking various
+timestamps (event time, ingestion time, process time) during
+data engineering.
+Source System Practical Details
+Understanding database types and characteristics is vital for
+data engineers. Notable areas include:
+- Major Considerations for Database Technologies: Insight
+into DBMS, lookups, and consistency models is crucial.
+- Relational databases (RDBMS) are widespread, with ACID
+
+
+===== PAGE 33 =====
+
+compliance ensuring data integrity.
+- Nonrelational databases (NoSQL) cater to diverse use cases
+and require understanding of their unique characteristics.
+APIs
+The chapters cover various API paradigms, including REST,
+GraphQL, webhooks, and gRPC, which play significant roles
+in data sharing and access.
+Data Sharing and Third-Party Sources
+Data sharing is enhanced in cloud environments with
+multitenant systems, enabling greater collaboration and
+access to data.
+Message Queues and Event-Streaming Platforms
+These tools are foundational in event-driven architectures,
+facilitating data movement and processing between systems.
+Collaboration with Stakeholders
+Fostering strong relationships with source system
+
+
+===== PAGE 34 =====
+
+stakeholders is essential. Establishing data contracts and
+service-level agreements (SLAs) can create clarity on data
+access and quality.
+Undercurrents Impacting Source Systems
+Understanding security, data management practices, and
+DataOps within source systems is vital for data engineers to
+ensure data quality and accessibility.
+Conclusion
+Data engineers must actively engage with source system
+teams to improve data quality and facilitate better outcomes
+in data engineering. Collaborating on analytics and feedback
+loops can enhance data products and streamline workflows.
+Understanding various source systems and their
+characteristics will lay the groundwork for effective data
+storage in subsequent chapters.
+
+
+===== PAGE 35 =====
+
+Chapter 6 Summary : Storage
+Section
+Summary
+Chapter Title
+Chapter 6: Storage
+Introduction
+Storage is crucial in the data engineering lifecycle for ingestion, transformation, and serving,
+requiring an understanding of use cases and retrieval methods.
+Raw Ingredients of
+Data Storage
+Storage technologies include Magnetic Disk Drives, SSDs, RAM, Networking, CPU, Serialization,
+Compression, and Caching, each having unique performance, cost, and durability characteristics.
+Magnetic Disk Drive
+Offers low cost per gigabyte but slower access speeds.
+Solid-State Drive
+(SSD)
+Faster access and higher IOPS but more expensive than magnetic disks.
+Random Access
+Memory (RAM)
+Volatile memory for high-speed retrieval that loses data when powered off.
+Networking and CPU
+Essential for enhancing performance and durability in distributed storage systems.
+Serialization
+Converts data for storage/transmission, affecting query performance.
+Compression
+Reduces data size to save space and enhance speed but may slow processing.
+Caching
+Stores frequently accessed data for quicker access, pivotal for processing efficiency.
+Data Storage Systems
+Abstract raw components for data management, comparing single machine vs distributed storage.
+Single Machine vs
+Distributed Storage
+Distributed systems improve scaling, performance, and redundancy.
+Eventual vs Strong
+Consistency
+Trade-offs between performance and data accuracy in distributed systems.
+File Storage
+Local and network-attached storage options for managing files.
+Block Storage and
+RAID
+Manages data in addressable units with improvements in performance and redundancy.
+Object Storage
+Stores data as immutable objects, critical for scalability and cloud integration.
+Cache and
+Memory-Based
+Storage Systems
+Provides fast data retrieval but requires careful management to prevent data loss.
+Data Engineering
+Storage Abstractions
+Focus on use cases like data warehousing and lakes, evaluating storage by purpose and cost.
+Big Ideas and Trends
+in Storage
+Key focuses include data catalogs, security, data sharing, schema design, and decoupling compute and
+storage.
+Conclusion
+Understanding storage's role is vital for optimizing performance and cost; exploring cloud solutions
+enhances data accessibility.
+
+
+===== PAGE 36 =====
+
+Chapter 6: Storage
+Storage is fundamental to the data engineering lifecycle,
+supporting key stages such as ingestion, transformation, and
+serving. Effective storage enables data persistence until its
+use, necessitating understanding of data use cases and
+retrieval methods for optimal storage solutions.
+Raw Ingredients of Data Storage
+Storage technologies vary from hard drives to solid-state
+drives (SSDs) and memory. Awareness of the underlying
+components’ characteristics—such as performance,
+durability, and cost—is essential. Key storage components
+include:
+Magnetic Disk Drive
+  
+Utilizes spinning platters for data storage, offering low costs
+per gigabyte but slower access speeds compared to SSDs.
+Solid-State Drive (SSD)
+  
+Install Bookey App to Unlock Full Text and
+Audio
+
+
+===== PAGE 37 =====
+
+
+
+===== PAGE 38 =====
+
+Chapter 7 Summary : Ingestion
+Chapter 7: Ingestion
+In this chapter, the focus is on data ingestion, which is the
+process of moving data from source systems into storage
+within the data engineering lifecycle. The chapter outlines
+key engineering considerations, major patterns for both batch
+and streaming ingestion, technologies involved, and the
+importance of collaboration with various stakeholders in
+developing effective data ingestion pipelines.
+What Is Data Ingestion?
+Data ingestion refers to loading data from source systems to
+storage, serving as an intermediate step in the data
+engineering lifecycle. It is essential to differentiate data
+ingestion from data integration, which combines data from
+multiple sources into a new dataset. Ingestion can also be
+contrasted with internal data flow within systems.
+Data Pipelines Defined
+
+
+===== PAGE 39 =====
+
+A data pipeline encompasses the architecture, systems, and
+processes that transport data throughout the data engineering
+lifecycle. It can take various forms, including traditional ETL
+and modern ELT patterns, and should be adaptable to meet
+specific data needs.
+Key Engineering Considerations for the Ingestion
+Phase
+Several critical considerations arise when designing an
+ingestion system, including:
+- Use case and reuse of data
+- Data destination and update frequency
+- Expected data volume and format
+- Data quality and necessary post-processing
+- In-flight processing for streaming sources
+Bounded Versus Unbounded Data
+Data can be classified as bounded (fixed, set limits) or
+unbounded (real-time, continuous). Understanding this
+distinction helps engineers approach the streaming ingestion
+process effectively.
+
+
+===== PAGE 40 =====
+
+Frequency of Ingestion
+Data ingestion can occur in batch, micro-batch, or real-time,
+with "real-time" ingestion often understood as near real-time
+due to inherent system latencies.
+Synchronous Versus Asynchronous Ingestion
+Synchronous ingestion entails tightly coupled dependencies
+between stages, while asynchronous ingestion allows
+processes to operate independently and in parallel, enhancing
+efficiency.
+Serialization and Deserialization
+During data movement, it is vital to correctly serialize
+(encode) and deserialize (decode) data to ensure successful
+transfer and accessibility.
+Throughput and Scalability
+Designing ingestion systems to handle fluctuating data
+volumes and bursty processing demands is crucial to prevent
+bottlenecks.
+
+
+===== PAGE 41 =====
+
+Reliability and Durability
+Ensuring high uptime and the persistence of data during
+ingestion is fundamental to protecting against data loss and
+maintaining system integrity.
+Payload Characteristics
+A payload comprises various aspects such as kind, shape,
+size, schema, and metadata. Understanding these
+characteristics is key to successful data ingestion and
+processing.
+Push Versus Pull Versus Poll Patterns
+Ingestion can follow push (data sent to destination), pull
+(data retrieved from source), or polling (periodic checks for
+data changes) strategies.
+Batch Ingestion Considerations
+Batch ingestion involves processes based on time intervals or
+data size and includes techniques such as snapshot extraction
+
+
+===== PAGE 42 =====
+
+and file-based ingestion.
+Message and Stream Ingestion Considerations
+Ingesting event data entails understanding schema evolution,
+handling late-arriving data, and ensuring message ordering
+and delivery reliability.
+Ways to Ingest Data
+Different methods include direct database connections
+(JDBC/ODBC), Change Data Capture (CDC), APIs, message
+queues, file exports, and more. Understanding each method’s
+nuances and strengths is essential for effective data ingestion
+strategy.
+Whom You’ll Work With
+Data engineers collaborate with upstream (data producers)
+and downstream (data consumers) stakeholders. Establishing
+clear communication channels, including software engineers
+and business stakeholders, is critical to successful data
+ingestion outcomes.
+
+
+===== PAGE 43 =====
+
+Undercurrents in Data Ingestion
+Key undercurrents affecting ingestion include security
+(ensuring safe data transfers), data management (establishing
+lineage and compliance), and operational practices
+(monitoring and quality assurance processes).
+Conclusion
+Data ingestion is a foundational aspect of the data
+engineering lifecycle, laying the groundwork for subsequent
+analytics and machine learning applications. Embracing new
+technologies and methodologies in streaming and batch
+ingestion is essential for modern data engineers.
+Additional Resources
+- Google Cloud’s “Streaming Pipelines” webpage
+- Microsoft’s “Snapshot Window (Azure Stream Analytics)”
+documentation
+- Airbyte’s “Connections and Sync Modes” webpage
+
+
+===== PAGE 44 =====
+
+Chapter 8 Summary : Queries,
+Modeling, and Transformation
+Chapter 8: Queries, Modeling, and Transformation
+This chapter emphasizes the pivotal role of queries, data
+modeling, and transformations in data engineering. Previous
+chapters focused on data movement and storage, while this
+chapter aims to illustrate how to utilize data effectively for
+stakeholders.
+Queries
+Queries are essential for data retrieval and manipulation.
+Understanding what a query is will lay the groundwork for
+further topics. The chapter explains different types of SQL
+commands: 
+- 
+Data Definition Language (DDL)
+: Commands for creating and managing database structures.
+- 
+Data Manipulation Language (DML)
+
+
+===== PAGE 45 =====
+
+: Commands for handling actual data such as SELECT,
+INSERT, UPDATE, DELETE.
+- 
+Data Control Language (DCL)
+: Commands that manage permissions and access to data.
+- 
+Transaction Control Language (TCL)
+: Commands for managing transactions within the database.
+It covers the life cycle of a query, discussing how databases
+execute queries, emphasizing performance enhancement
+strategies, including optimizing joins and schema design,
+understanding query performance via explain plans, and
+avoiding full table scans.
+Data Modeling
+Data modeling involves creating a structured representation
+of how data interacts within an organization. The chapter
+reviews essential data modeling frameworks:
+- 
+Conceptual
+: High-level overview focusing on business logic.
+- 
+Logical
+
+
+===== PAGE 46 =====
+
+: Details regarding tables and relationships to implement the
+conceptual model.
+- 
+Physical
+: Actual database implementation with specifics.
+Techniques of normalization that remove redundancy and
+ensure integrity are discussed along with popular modeling
+methodologies like Kimball and Inmon. The Data Vault
+method is introduced, emphasizing the need for flexibility in
+modern, agile data environments.
+Transformations
+Transformations encompass the processes of altering and
+improving data for use. The chapter outlines techniques for:
+- Batch Transformations: Analyzing and modifying discrete
+data sets.
+- Streaming Transformations: Processing data continuously
+as it arrives.
+Several transformation patterns, such as distributed joins
+(broadcast and shuffle hash joins), ETL vs. ELT processes,
+and handling data updates are covered. The importance of
+data wrangling in cleaning and organizing messy data is
+highlighted, alongside the exploration of emerging
+
+
+===== PAGE 47 =====
+
+techniques like materialized views and data virtualization.
+Whom You’ll Work With
+Data engineers collaborate closely with stakeholders across
+various levels. Upstream stakeholders focus on controlling
+business definitions, while downstream stakeholders—like
+analysts and data scientists—ensure the usefulness and
+performance of the data provided.
+Undercurrents
+Several undercurrents crucial to this stage include security,
+data management, and orchestration. Data engineering
+practices must ensure secure and quality transformations
+while efficiently managing system performance. DataOps
+and observability are emphasized to monitor data inputs and
+outputs effectively.
+Conclusion
+Transformations are central to deriving value from data in
+engineering processes. Emphasizing the synergy between
+technology and business goals, the chapter encourages
+
+
+===== PAGE 48 =====
+
+engineers to continuously adapt and improve their strategies
+for better outcomes. Future developments will likely focus on
+integrating real-time data processes and enhancing
+transformation methodologies to serve stakeholder needs
+effectively.
+
+
+===== PAGE 49 =====
+
+Chapter 9 Summary : Serving Data for
+Analytics, Machine Learning, and
+Reverse ETL
+Chapter 9: Serving Data for Analytics, Machine
+Learning, and Reverse ETL
+Congratulations on reaching the final stage of the data
+engineering lifecycle—serving data for downstream use
+cases. This chapter covers three main use cases for serving
+data: analytics and business intelligence (BI), machine
+learning (ML) applications, and reverse ETL.
+General Considerations for Serving Data
+- 
+Trust
+: It’s critical that users trust the data being served.
+High-quality data and clear Service Level Agreements
+(SLAs) ensure reliability and foster trust.
+- 
+Use Cases and Users
+
+
+===== PAGE 50 =====
+
+: Understanding what action data will trigger and who will
+use it is essential for effective data serving.
+- 
+Data Products
+: A data product should facilitate an end goal and require
+involvement from stakeholders to ensure it meets user needs.
+- 
+Self-Service vs. Not
+: Assessing whether users can interact with data directly
+influences user engagement and the success of the data
+product.
+- 
+Data Definitions and Logic
+: Clear definitions and logic must be integrated into data
+serving to maintain data correctness and user understanding.
+- 
+Data Mesh
+: This concept promotes decentralized data serving where
+domain teams are responsible for preparing data for
+consumption and self-service analytics.
+Analytics
+1. 
+Install Bookey App to Unlock Full Text and
+Audio
+
+
+===== PAGE 51 =====
+
+
+
+===== PAGE 52 =====
+
+Chapter 10 Summary : Security and
+Privacy
+Security, Privacy, and the Future of Data
+Engineering
+Chapter 10: Security and Privacy
+Security is essential in data engineering, often overlooked,
+yet it is crucial from the outset of any data engineering
+project. Handling sensitive data responsibly is a fundamental
+duty, as breaches can severely impact companies and careers.
+Privacy, closely linked to security, is vital for maintaining
+trust and is legally mandated in many contexts.
+People
+The weakest link in security is often human behavior. Being
+aware and vigilant about potential breaches is crucial.
+Adopting a "negative thinking" approach helps anticipate
+security threats. Data engineers should assess all data
+
+
+===== PAGE 53 =====
+
+scenarios and limit the ingestion of sensitive data to only
+what’s necessary.
+Processes
+Incorporating regular security processes can transform
+security into a habitual practice. Instead of following security
+policies that merely comply with regulations (referred to as
+"security theater"), organizations should foster a genuine
+security culture. The principle of least privilege should guide
+access permissions to minimize risks, and ensuring regular
+backups is also essential for recovery and business
+continuity.
+Technology
+Once security practices are integrated through people and
+processes, technology plays a significant role in ensuring
+data protection:
+- 
+Patch and Update Systems:
+ Regular updates and patches to software and operating
+systems are vital to prevent vulnerabilities.
+  
+
+
+===== PAGE 54 =====
+
+- 
+Encryption:
+ Implementing encryption at rest and in transit protects data
+but should not solely be relied upon against human error.
+  
+- 
+Logging, Monitoring, and Alerting:
+ Establishing effective monitoring systems helps detect
+irregularities early and improve overall security awareness.
+  
+- 
+Network Access:
+ Proper network security practices must be adopted to
+prevent unauthorized access and vulnerabilities, particularly
+in cloud environments.
+Conclusion
+Security should be ingrained into daily practices, likened to
+safeguarding personal belongings. While specific roles may
+oversee security, all employees should maintain a basic
+understanding of security principles to mitigate breaches
+effectively.
+
+
+===== PAGE 55 =====
+
+Additional Resources
+- [OWASP Publications](https://owasp.org)
+- *Building Secure and Reliable Systems* by Heather Adkins
+et al.
+- *Practical Cloud Security* by Chris Dotson
+
+
+===== PAGE 56 =====
+
+Critical Thinking
+Key Point:The urgency of integrating security and
+privacy measures into data engineering workflows.
+Critical Interpretation:The emphasis on embedding
+security practices into data engineering from the start
+highlights a crucial reality; however, this viewpoint may
+oversimplify the complexities of implementing these
+measures effectively across diverse organizational
+cultures. Organizations vary significantly in resources
+and readiness to prioritize security, which may lessen
+the feasibility of the author's recommendations for all.
+Relying solely on a framework without accommodating
+individual organizational contexts could lead to
+superficial compliance rather than a meaningful shift in
+security culture (Huang, 2022; Radack, 2021). Thus, it
+is essential to critically evaluate the practicality of these
+security practices in real-world scenarios.
+
+
+===== PAGE 57 =====
+
+Chapter 11 Summary : The Future of
+Data Engineering
+Chapter 11: The Future of Data Engineering
+This chapter explores the rapidly evolving field of data
+engineering, emphasizing the significant knowledge gap
+faced by current professionals and newcomers due to
+continuous technological advancements. The authors address
+the core ideas that are expected to remain relevant for years
+and discuss the future of data engineering.
+The Data Engineering Lifecycle Isn't Going Away
+Data engineering is becoming increasingly recognized as a
+distinct field, essential for building foundational data systems
+before advancing to technologies like AI and machine
+learning. Despite concerns about simplified tools reducing
+the need for data engineers, their roles will evolve rather than
+disappear, focusing on higher-value work in a stable lifecycle
+framework.
+
+
+===== PAGE 58 =====
+
+The Decline of Complexity and the Rise of
+Easy-to-Use Data Tools
+There is a trend towards simplified tools that lower barriers
+to entry in data engineering. The shift towards SaaS-managed
+services enables all companies, regardless of size, to engage
+in data engineering, democratizing access to powerful
+technologies that were previously reserved for large
+organizations.
+The Cloud-Scale Data OS and Improved
+Interoperability
+The emergence of cloud data operating systems that simplify
+data services is predicted to foster better interoperability
+between data applications. A push for standardized data APIs
+and improved metadata catalogs will enhance data
+integration, supporting the increasing complexity of data
+management processes and fostering innovation.
+“Enterprisey” Data Engineering
+With the maturation of tools and best practices, data
+engineering is becoming more structured and systematic.
+
+
+===== PAGE 59 =====
+
+While the term "enterprisey" may evoke negative images,
+this development represents an opportunity for better data
+governance, management, and operations, allowing engineers
+to focus on higher-level challenges.
+Titles and Responsibilities Will Morph
+As the data landscape evolves, the boundaries between
+various roles like software engineering, data engineering, and
+machine learning engineering will blur, leading to new
+hybrid roles. Data scientists will increasingly take on data
+engineering responsibilities and software engineers will need
+deeper data skill sets.
+Moving Beyond the Modern Data Stack, Toward the
+Live Data Stack
+The traditional modern data stack (MDS) is seen as
+inadequate for real-time applications. The emergence of a
+"live data stack," which integrates real-time data
+applications, streaming technologies, and analytics, is
+anticipated. This transition will enhance data processes,
+making them more efficient and instantaneous.
+
+
+===== PAGE 60 =====
+
+The Live Data Stack
+The live data stack will integrate real-time analytics and
+machine learning into applications, laying the groundwork
+for sophisticated, automated decision-making based on
+continuous data flow. This embrace of real-time capabilities
+signifies a powerful shift in how businesses leverage data.
+Streaming Pipelines and Real-Time Analytical
+Databases
+Streaming technologies will transform organizational
+processes, allowing real-time handling of data. This
+evolution encompasses a shift towards continuous data
+ingestion and transformation (STL), emphasizing the
+advantages of low-latency data handling through advanced
+analytical databases.
+The Fusion of Data with Applications
+A key advancement will be the merging of application and
+data layers, allowing for more seamless interactions and
+reducing the complexity of data management in applications.
+
+
+===== PAGE 61 =====
+
+The Tight Feedback Between Applications and ML
+The integration of machine learning into applications
+promises to enhance their responsiveness and sophistication,
+creating intelligent systems capable of adjusting to real-time
+data changes.
+Dark Matter Data and the Rise of... Spreadsheets?!
+Despite the focus on advanced technologies, spreadsheets
+remain a ubiquitous and crucial data platform. Future
+innovations may blend sophisticated back-end cloud systems
+with the accessibility of spreadsheets, allowing for more
+interactive data applications.
+Conclusion
+The chapter concludes with a call to embrace the accelerating
+changes in data engineering while also acknowledging the
+potential future transformations that are yet to unfold. The
+authors encourage continued exploration, community
+engagement, and a focus on the lifecycle and real-world
+applications of data engineering.
+
+
+===== PAGE 62 =====
+
+
+
+===== PAGE 63 =====
+
+Best Quotes from Fundamentals of Data
+Engineering by Joe Reis with Page
+Numbers
+View on Bookey Website and Generate Beautiful Quote Images
+Chapter 1 | Quotes From Pages 26-56
+1.Data engineering is one of the hottest fields in data
+and technology, and for a good reason.
+2.When we unpack the common threads of how various
+people define data engineering, an obvious pattern
+emerges: a data engineer gets data, stores it, and prepares it
+for consumption by data scientists, analysts, and others.
+3.The data engineering lifecycle shifts the conversation away
+from technology and toward the data itself and the end
+goals that it must serve.
+4.What’s old is new again. While 'enterprisey' stuff like data
+management was common for large enterprises, it wasn’t
+widely adopted in smaller companies.
+5.Today, data is moving faster than ever and growing ever
+larger, but big data processing has become so accessible
+
+
+===== PAGE 64 =====
+
+that it no longer merits a separate term; every company
+aims to solve its data problems, regardless of actual data
+size.
+Chapter 2 | Quotes From Pages 57-93
+1.The major goal of this book is to encourage you to
+move beyond viewing data engineering as a
+specific collection of data technologies.
+2.The data engineering lifecycle is our framework describing
+'cradle to grave' data engineering.
+3.Although we split out the distinct parts of the data
+engineering lifecycle, it’s not always a neat, continuous
+flow.
+4.Acting as a bedrock are undercurrents that cut across
+multiple stages of the data engineering lifecycle: security,
+data management, DataOps, data architecture,
+orchestration, and software engineering.
+5.Data has value when it’s used for practical purposes.
+6.A data engineer needs a broader perspective of data’s
+utility across the organization, from the source systems to
+
+
+===== PAGE 65 =====
+
+the C-suite, and everywhere in between.
+7.Data is a silent killer.
+8.DataOps maps the best practices of Agile methodology,
+DevOps, and statistical process control (SPC) to data.
+9.The advent of data lakes encouraged organizations to
+ignore data archival and destruction.
+10.Ethical behavior is doing the right thing when no one else
+is watching.
+Chapter 3 | Quotes From Pages 94-137
+1.Good data architecture is a living, breathing thing.
+It’s never finished. In fact, per our definition,
+change and evolution are central to the meaning
+and purpose of data architecture.
+2.Flexible and reversible decisions are essential for two
+reasons. First, the world is constantly changing, and
+predicting the future is impossible. Reversible decisions
+allow you to adjust course as the world changes and you
+gather new information.
+3.Architects are not simply mapping out IT processes and
+
+
+===== PAGE 66 =====
+
+vaguely looking toward a distant, utopian future; they
+actively solve business problems and create new
+opportunities.
+4.Never shoot for the best architecture, but rather the least
+worst architecture.
+5.The data landscape is changing rapidly. Today’s hot
+technology or stack is tomorrow’s afterthought. You should
+aim for reversible decisions, as these tend to simplify your
+architecture and keep it agile.
+6.Data engineers must account for trade-offs at every step to
+design an optimal system while minimizing high-interest
+technical debt.
+7.Good data architecture serves business requirements with a
+common, widely reusable set of building blocks while
+maintaining flexibility and making appropriate trade-offs.
+
+
+===== PAGE 67 =====
+
+
+
+===== PAGE 68 =====
+
+Chapter 4 | Quotes From Pages 138-175
+1.Architecture is strategic; tools are tactical.
+2.We strongly advise against choosing technology before
+getting your architecture right. Architecture first,
+technology second.
+3.Perfect is the enemy of good.
+4.Choose technologies for the present, but look toward the
+future.
+5.Be aware of how simple it will be to connect your various
+technologies across the data engineering lifecycle.
+Chapter 5 | Quotes From Pages 176-213
+1.Get familiar with your source system and how it
+generates data. Put in the effort to read the source
+system documentation and understand its patterns
+and quirks.
+2.The basic plumbing tasks of data engineering—moving
+data from A to B—will simplify dramatically. On the other
+hand, it will remain critical to understand the nature of data
+as it’s created in source systems.
+
+
+===== PAGE 69 =====
+
+3.All engineers (data or otherwise) must understand
+operating with and without ACID.
+4.If there’s a stick, there’s also a carrot. Better collaboration
+with source system teams can lead to higher-quality data,
+more successful outcomes, and better data products.
+5.A data contract is a written agreement between the owner
+of a source system and the team ingesting data from that
+system for use in a data pipeline.
+Chapter 6 | Quotes From Pages 214-259
+1.Storage is the cornerstone of the data engineering
+lifecycle and underlies its major stages—ingestion,
+transformation, and serving.
+2.Knowing the use case of the data and the way you will
+retrieve it in the future is the first step to choosing the
+proper storage solutions for your data architecture.
+3.As a result, we see storage used in some pretty...interesting
+ways.
+4.Data engineers still need to be aware of underlying
+components’ essential characteristics, performance
+
+
+===== PAGE 70 =====
+
+considerations, durability, and costs.
+5.Most practical data systems rely on many cache layers
+assembled from storage with varying performance
+characteristics.
+6.The core idea of caching is to store frequently or recently
+accessed data in a fast access layer.
+7.A challenge with distributed systems is that your data is
+spread across multiple servers.
+8.Data is an asset, so you should know the value of the data
+you’re storing.
+9.Data catalogs are often used to provide a central place
+where people can view their data, queries, and data storage.
+10.Data engineers must monitor storage in a variety of ways.
+
+
+===== PAGE 71 =====
+
+
+
+===== PAGE 72 =====
+
+Chapter 7 | Quotes From Pages 260-295
+1.All data is unbounded until it’s bounded.
+2.A data pipeline is the combination of architecture, systems,
+and processes that move data through the stages of the data
+engineering lifecycle.
+3.Communication is critical for understanding source data.
+4.Don’t reinvent the data ingestion wheel if you don’t have
+to.
+5.Involvement of product managers in the outcome
+encourages them to allocate scarce software development
+to collaboration with data engineers.
+Chapter 8 | Quotes From Pages 296-366
+1.Transformations sit at the heart of data pipelines.
+Frankly, transformations are the 'sexy' part of
+data engineering. It’s critical to keep in mind the
+purpose of transformations. Ultimately, engineers
+are not hired to play with the latest technological
+toys but to serve their customers.
+2.The rise of analytics engineering brings software
+
+
+===== PAGE 73 =====
+
+engineering practices to end users, with the notion of
+'analytics as code.'
+3.When modeling data, it’s critical to focus on translating the
+model to business outcomes. A good data model should
+correlate with impactful business decisions.
+4.If you’re a working data engineer, think about how
+improvements in transformation systems could help you to
+serve your end customers better.
+5.A well-constructed data architecture must reflect the goals
+and business logic of the organization that relies on this
+data.
+6.Transformation inherently creates new datasets that need to
+be managed.
+7.Transformations manipulate, enhance, and save data for
+downstream use, increasing its value in a scalable, reliable,
+and cost-effective manner.
+Chapter 9 | Quotes From Pages 367-395
+1.It takes 20 years to build a reputation and five
+minutes to ruin it. If you think about that, you’ll
+
+
+===== PAGE 74 =====
+
+do things differently." - Warren Buffett
+2.Trust is everything. It takes a long time to earn, and it’s
+easy to lose.
+3.The use case for data goes well beyond viewing reports and
+dashboards. Data is at its best when it leads to action.
+4.A good definition of a data product is a product that
+facilitates an end goal through the use of data." - DJ Patil
+5.Data definitions and logic must be baked into data through
+all lifecycle stages, from source systems to data pipelines to
+BI tools and much more.
+6.Building data products that people will use and love is
+critical. Nothing will ruin the adoption of a data product
+more than unwanted utility and loss of trust in the data
+outputs.
+7.The same security principles apply whether sharing data
+with people or systems.
+8.As you learn to serve data throughout this chapter, we’ll
+reinforce the idea of baking trust into your data and discuss
+pragmatic ways to accomplish this.
+
+
+===== PAGE 75 =====
+
+9.Feedback loops must be fast and tight. Users should be able
+to access the data they need as quickly as possible when
+they need it.
+10.Data is a silent killer, and the undercurrents come to a
+head in the serving stage.
+
+
+===== PAGE 76 =====
+
+
+
+===== PAGE 77 =====
+
+Chapter 10 | Quotes From Pages 396-405
+1.Security is vital to the practice of data engineering.
+2.The weakest link in security and privacy is you.
+3.In a world obsessed with positive thinking, negative
+thinking is distasteful.
+4.Always exercise caution when someone asks you for your
+credentials.
+5.Security needs to be a habit of mind and action; treat data
+like your wallet or smartphone.
+Chapter 11 | Quotes From Pages 406-416
+1.Data engineering is rapidly maturing into a
+distinct and visible field. It’s one of the
+fastest-growing careers in technology, with no
+signs of losing momentum.
+2.If tooling becomes easier to use, data engineers will move
+up the value chain to focus on higher-level work.
+3.The simplification of managed tooling and the rise of
+'enterprisey' data engineering have proceeded day by day as
+we’ve written this book.
+
+
+===== PAGE 78 =====
+
+4.The live data stack will soon be accessible and pervasive.
+The live data stack ... will fuse real-time analytics and ML
+into applications by using streaming technologies.
+5.Applications will integrate real-time automation and
+decision making, powered by the streaming pipelines and
+ML.
+6.A good deal of data analytics runs in spreadsheets and
+never makes its way into the sophisticated data systems
+that we describe in this book. In many organizations,
+spreadsheets handle financial reporting, supply-chain
+analytics, and even CRM.
+
+
+===== PAGE 79 =====
+
+
+
+===== PAGE 80 =====
+
+Fundamentals of Data Engineering
+Questions
+View on Bookey Website
+Chapter 1 | Data Engineering Described| Q&A
+1.Question
+What is the significance of data engineering in relation to
+data science?
+Answer:Data engineering is fundamental to data
+science as it lays the vital groundwork by managing
+data flow, storage, and quality. It ensures that data
+scientists have reliable, high-quality data to analyze,
+enabling accurate predictions and data-driven
+insights.
+2.Question
+How has the role of data engineers evolved over time?
+Answer:Initially rooted in data warehousing and business
+intelligence, the role of data engineers has expanded to
+include working with big data technologies, cloud services,
+and a focus on the entire data lifecycle, from ingestion to
+
+
+===== PAGE 81 =====
+
+serving. Today, they are not just data custodians but also
+facilitate advanced analytics by ensuring data is readily
+available and usable.
+3.Question
+What is the data engineering lifecycle and its importance?
+Answer:The data engineering lifecycle consists of five
+stages: generation, storage, ingestion, transformation, and
+serving. It is crucial as it provides a framework for data
+engineers to manage data effectively from its raw state to a
+level where it can be consumed by analysts and systems,
+ensuring data quality and accessibility.
+4.Question
+Why is it important for data engineers to have a mix of
+technical and business skills?
+Answer:Data engineers need technical skills to design and
+implement systems that handle data efficiently. However,
+business acumen is equally important because they must
+understand the company's goals and how data can provide
+value, thereby aligning technical solutions with business
+
+
+===== PAGE 82 =====
+
+needs.
+5.Question
+What are Type A and Type B data engineers, and how do
+they differ?
+Answer:Type A data engineers focus on abstraction and use
+off-the-shelf tools to manage data engineering tasks,
+prioritizing simplicity and efficiency. Type B data engineers,
+on the other hand, build custom solutions tailored to the
+unique needs or competitive advantages of their
+organizations. This distinction highlights how varying levels
+of complexity and customization meet different business
+demands.
+6.Question
+How do modern data tools impact the day-to-day
+responsibilities of data engineers?
+Answer:Modern data tools, which offer greater abstraction
+and simplified workflows, allow data engineers to focus
+more on strategic tasks related to data governance, quality,
+and architecture rather than solely on low-level programming
+
+
+===== PAGE 83 =====
+
+and infrastructure maintenance.
+7.Question
+What challenges do data engineers face when working
+with both internal and external data?
+Answer:Data engineers encounter unique challenges such as
+managing data security, ensuring data quality, and handling
+the concurrency loads from external applications, which
+require robust systems that accommodate numerous users
+while maintaining performance.
+8.Question
+In what ways do data engineers collaborate with data
+scientists and analysts?
+Answer:Data engineers enable data scientists and analysts by
+building reliable data pipelines that provide the necessary
+data for analysis, ensuring data prototypes are
+production-ready. This collaboration helps streamline the
+analytics process, allowing data scientists to focus on
+modeling and insights rather than data cleansing.
+9.Question
+What role do external data engineers play in e-commerce
+
+
+===== PAGE 84 =====
+
+platforms or IoT applications?
+Answer:External-facing data engineers design and implement
+systems that collect, process, and analyze user data in
+real-time, focusing on creating scalable solutions that can
+efficiently handle high volumes of concurrent users while
+ensuring data privacy and security.
+10.Question
+How important is communication for a data engineer, and
+why?
+Answer:Communication is critical for data engineers as they
+must bridge the gap between technical teams and business
+stakeholders. Clear articulation of data projects, needs, and
+potential impacts fosters collaboration and ensures that data
+engineering efforts align with overall business goals.
+Chapter 2 | The Data Engineering Lifecycle| Q&A
+1.Question
+What is the major goal of the book 'Fundamentals of
+Data Engineering'?
+Answer:To encourage readers to move beyond
+
+
+===== PAGE 85 =====
+
+viewing data engineering as merely a collection of
+data technologies and to embrace a broader
+perspective of data lifecycle management.
+2.Question
+Can you explain the data engineering lifecycle?
+Answer:The data engineering lifecycle is a framework that
+describes the stages turning raw data into a usable end
+product. It consists of five major stages: Generation, Storage,
+Ingestion, Transformation, and Serving Data.
+3.Question
+What are the challenges faced by data engineers
+regarding source systems?
+Answer:Data engineers face challenges such as navigating a
+variety of source systems, ensuring data quality, and
+maintaining communication with source system owners to
+handle schema changes or system upgrades that may disrupt
+data pipelines.
+4.Question
+How does storage intersect with other stages of the data
+engineering lifecycle?
+
+
+===== PAGE 86 =====
+
+Answer:Storage is intertwined with all stages; it supports
+ingestion, transformation, and serving data. Choices made
+during the storage phase impact how data is handled and
+utilized throughout the lifecycle.
+5.Question
+What is a key consideration when evaluating storage
+systems?
+Answer:One key consideration is whether the storage
+solution can handle anticipated future scale regarding total
+available storage, read/write speed, and performance impacts
+from downstream processes.
+6.Question
+How should data quality be assessed throughout the data
+engineering lifecycle?
+Answer:Data quality should be evaluated by checking for
+accuracy, completeness, and timeliness, ensuring the data
+aligns with business expectations and requirements.
+7.Question
+Why is DataOps important in data engineering?
+Answer:DataOps applies Agile and DevOps principles to
+
+
+===== PAGE 87 =====
+
+improve the quality and speed of data products, fostering
+collaboration across teams and enabling rapid innovation in
+data processes.
+8.Question
+What does the principle of least privilege in data security
+entail?
+Answer:It involves granting users access only to the data and
+resources necessary for their tasks, minimizing the risk of
+unauthorized access and potential data breaches.
+9.Question
+What role do undercurrents play in the data engineering
+lifecycle?
+Answer:The undercurrents—such as security, data
+management, DataOps, data architecture, orchestration, and
+software engineering—support and enhance all aspects of the
+data engineering lifecycle, ensuring robust and efficient
+processes.
+10.Question
+What is the significance of transformation in the data
+engineering lifecycle?
+
+
+===== PAGE 88 =====
+
+Answer:Transformation alters raw ingested data into useful
+formats, applying business logic and structures necessary for
+meaningful analytics and machine learning, thereby creating
+value from data.
+11.Question
+How has cloud technology influenced data architecture?
+Answer:Cloud technology has enabled flexible, scalable
+storage solutions that adjust to changing data demands,
+making data architecture design more critical for optimal
+performance and cost management.
+12.Question
+What is the difference between batch and streaming
+ingestion?
+Answer:Batch ingestion processes data in large chunks at
+scheduled intervals, while streaming ingestion allows for
+continuous processing and immediate accessibility of data as
+it is generated.
+13.Question
+Why is understanding metadata crucial for data
+engineers?
+
+
+===== PAGE 89 =====
+
+Answer:Metadata provides context for data management,
+including data ownership, definitions, lineage, and usage
+patterns, which are essential for effective governance and
+facilitating data discoverability.
+14.Question
+What are the risks of vanity data projects, and how can
+they be avoided?
+Answer:Vanity data projects that collect massive amounts of
+data without clear purpose can waste resources. They can be
+avoided by ensuring each data initiative has a well-defined
+business purpose and practical use cases.
+15.Question
+How can data engineers ensure data privacy and
+compliance with regulations?
+Answer:Data engineers must implement practices such as
+anonymization of personally identifiable information,
+thorough data governance frameworks, and adherence to
+stringent privacy laws like GDPR and CCPA.
+16.Question
+What is the importance of business logic in data
+
+
+===== PAGE 90 =====
+
+transformation?
+Answer:Business logic is critical in data transformation as it
+translates raw data into meaningful information that aligns
+with organizational goals, enabling accurate reporting and
+informed decision-making.
+17.Question
+How do data governance practices enhance overall data
+quality?
+Answer:Effective data governance establishes clear
+ownership, accountability, and standards for data
+management that promote high quality, integrity, and
+compliance, ultimately enhancing the data's trustworthiness.
+18.Question
+What practices can help cultivate a culture of security in
+data engineering?
+Answer:Implementing robust security training, access
+controls, regular audits, and fostering awareness about data
+sensitivity among all staff members can build a culture of
+security within the organization.
+
+
+===== PAGE 91 =====
+
+19.Question
+Why is orchestration essential in data engineering?
+Answer:Orchestration coordinates various data tasks
+efficiently, manages dependencies, and automates
+workflows, ensuring timely and reliable data processing
+across the entire engineering lifecycle.
+20.Question
+How can data engineers leverage automation to improve
+their processes?
+Answer:By adopting automation tools, data engineers can
+streamline workflows, enhance reliability and speed of data
+pipeline delivery, and reduce the resource overhead
+associated with manual tasks.
+21.Question
+What factors should data engineers consider before
+deciding on a storage solution?
+Answer:Factors include required read/write speeds, expected
+data growth, compatibility with existing data architectures,
+processes support, and the ability to scale effectively over
+time.
+
+
+===== PAGE 92 =====
+
+22.Question
+How does the concept of 'temperatures' apply to data
+management?
+Answer:Data 'temperatures', classified as hot, lukewarm, or
+cold, determine how often specific data is accessed and
+influence decisions regarding storage solutions and retrieval
+efficiencies.
+Chapter 3 | Designing Good Data Architecture|
+Q&A
+1.Question
+What defines good data architecture?
+Answer:Good data architecture serves business
+requirements with a widely reusable set of building
+blocks while maintaining flexibility and appropriate
+trade-offs. It is agile, adaptable to change, avoids
+rigid or tightly coupled systems, and evolves in
+response to new business needs and technology
+advancements.
+2.Question
+How would you explain the concept of reversible
+
+
+===== PAGE 93 =====
+
+decisions in data architecture?
+Answer:Reversible decisions, also termed 'two-way doors',
+empower organizations to pivot or backtrack from choices
+without incurring significant costs. This allows teams to
+explore options with low stakes, facilitating iterations and
+improvements while minimizing risk. For example, adopting
+a new data storage strategy can be reversed if it doesn't yield
+expected results.
+3.Question
+Why is planning for failure crucial in designing data
+architecture?
+Answer:Planning for failure ensures that systems are robust
+and resilient. This involves defining key metrics such as
+availability and reliability and preparing recovery strategies
+to minimize downtime and data loss. Recognizing that
+failures are inevitable allows architects to build systems
+capable of maintaining operations under stress.
+4.Question
+What role does security play in data architecture?
+
+
+===== PAGE 94 =====
+
+Answer:Security is paramount in data architecture, focusing
+on adopting a zero-trust model where no entities are
+inherently trusted. This means implementing strong access
+controls and continuously assessing vulnerabilities to protect
+sensitive data against breaches. Every data engineer should
+consider themselves a security engineer, as configuring
+systems correctly is vital.
+5.Question
+How do principles like 'architecture is leadership' and
+'always be architecting' shape data architecture
+approaches?
+Answer:These principles emphasize the importance of
+architectural vision and the importance of ongoing
+collaboration and adaptation in response to technology and
+business changes. Data architects should lead through
+mentoring, facilitate cross-team communication, and
+embrace a mindset of continuous improvement, ensuring
+architecture evolves rather than stagnates.
+6.Question
+What distinguishes a data lake from a data warehouse?
+
+
+===== PAGE 95 =====
+
+Answer:A data warehouse is primarily structured for
+analytics and reporting, designed to store refined, processed
+data for specific business intelligence uses. In contrast, a data
+lake stores vast amounts of raw, unstructured, or
+semi-structured data, allowing for a broader and more
+flexible approach to data storage but often lacking the
+stringent data governance frameworks seen in data
+warehouses.
+7.Question
+What key characteristics define a microservices
+architecture in the context of data engineering?
+Answer:Microservices architecture is characterized by
+decentralized, loosely coupled services, each designed to
+perform a specific function independently. This allows teams
+to develop, deploy, and scale services quickly and separately,
+improving agility and reducing the impact of changes across
+the system.
+8.Question
+What is the significance of the term 'data mesh'?
+
+
+===== PAGE 96 =====
+
+Answer:The data mesh is a decentralized approach to data
+architecture that emphasizes domain-oriented ownership and
+self-serve data infrastructure. This means that individual
+teams are responsible for managing their own data as a
+product, fostering collaboration and reducing bottlenecks
+typically seen in centralized data platforms.
+9.Question
+How can cloud-based architectures enhance data
+management?
+Answer:Cloud architectures allow for scalable, flexible, and
+cost-effective data storage solutions, where resources can be
+adjusted based on demand. They separate compute and
+storage, enabling organizations to optimize costs and
+improve performance dynamically. Cloud platforms also
+facilitate easier collaboration through shared resources and
+accessibility.
+10.Question
+What are the foundational undercurrents of good data
+architecture?
+
+
+===== PAGE 97 =====
+
+Answer:The foundational undercurrents include security,
+data management, DataOps, orchestration, software
+engineering, and the overall data architecture itself. These
+elements must align to support a resilient, efficient, and
+scalable data infrastructure that meets evolving business
+needs.
+
+
+===== PAGE 98 =====
+
+
+
+===== PAGE 99 =====
+
+Chapter 4 | Choosing Technologies Across the Data
+Engineering Lifecycle| Q&A
+1.Question
+What is the core purpose of data engineering according to
+Joe Reis?
+Answer:The core purpose of data engineering is to
+design robust and reliable systems to carry data
+through its full lifecycle and serve it according to the
+needs of end users.
+2.Question
+How should data engineers approach technology selection
+in relation to architecture?
+Answer:Data engineers should prioritize architecture over
+technology when selecting tools; they need to get the
+architecture right first before choosing the appropriate
+technologies to realize that architecture.
+3.Question
+What is 'cargo-cult engineering' in the context of data
+engineering?
+Answer:'Cargo-cult engineering' refers to teams that try to
+
+
+===== PAGE 100 =====
+
+emulate complex technologies from larger companies
+without having the necessary skills or context, which often
+leads to wasted time and resources.
+4.Question
+What factors should data engineers consider when
+choosing technologies across the data engineering
+lifecycle?
+Answer:Factors include team size and capabilities, speed to
+market, interoperability, cost optimization, future planning
+considerations, location (cloud/on-prem/hybrid), build vs.
+buy, monolith vs. modular, and serverless vs. servers.
+5.Question
+What role does interoperability play in technology choice
+for data engineers?
+Answer:Interoperability is crucial because rarely will you use
+just one technology; technologies need to interact and
+exchange information seamlessly, affecting how easily new
+tools can be integrated into existing systems.
+6.Question
+What is the concept of Total Cost of Ownership (TCO)?
+
+
+===== PAGE 101 =====
+
+Answer:Total Cost of Ownership (TCO) encompasses all
+direct and indirect costs associated with an initiative,
+including both operational expenses and capital expenses.
+7.Question
+How should organizations view cloud spending according
+to the principles of FinOps?
+Answer:Organizations should view cloud spending not just
+as a cost-saving measure but as a way to drive revenue and
+enhance operational agility, allowing for rapid adjustments to
+business needs.
+8.Question
+What is the difference between immutable and transitory
+technologies?
+Answer:Immutable technologies are those that have proven
+reliability and longevity, such as SQL and cloud object
+storage, whereas transitory technologies are short-lived, often
+emerging with hype, but can fade into obscurity.
+9.Question
+What is a significant caution when adopting cloud
+solutions mentioned in the text?
+
+
+===== PAGE 102 =====
+
+Answer:Data egress costs can be extremely high;
+organizations must carefully consider how easily they can
+extract their data once it is in the cloud.
+10.Question
+What should guide data engineers' decisions regarding
+build vs. buy solutions?
+Answer:Data engineers should invest in building and
+customizing solutions only when it provides a competitive
+advantage; otherwise, they should leverage existing solutions
+available in the market.
+11.Question
+How does the monolithic approach compare to a modular
+approach in system architecture?
+Answer:Monolithic systems offer simplicity and reduce
+cognitive load but are often brittle, while modular systems
+allow for greater flexibility, enabling companies to adapt and
+integrate various best-of-breed technologies.
+12.Question
+What is a 'distributed monolith' and what is a key
+challenge associated with it?
+
+
+===== PAGE 103 =====
+
+Answer:A distributed monolith is an architecture that runs
+different microservices but shares common dependencies,
+leading to issues such as dependency conflicts and
+challenging upgrades.
+13.Question
+When might selecting a serverless architecture be less
+advantageous?
+Answer:Choosing a serverless architecture may be less
+advantageous for complex workloads requiring substantial
+resources or when events are processed at a high frequency,
+leading to escalating costs.
+14.Question
+What should data engineers do to maximize the
+effectiveness of cloud services?
+Answer:Data engineers should understand and optimize
+cloud pricing models, leveraging cloud capabilities such as
+autoscaling and ephemeral resources to create significant
+business value without incurring excessive costs.
+15.Question
+What overall conclusion can be drawn from Chapter 4
+
+
+===== PAGE 104 =====
+
+regarding technology choices in data engineering?
+Answer:Choosing the right technologies requires balancing
+trade-offs, understanding use cases, and being mindful of
+costs, all while maintaining flexibility to adapt to future
+changes.
+Chapter 5 | Data Generation in Source Systems|
+Q&A
+1.Question
+What are the two main types of data generation discussed
+in this chapter?
+Answer:Analog data creation and digital data
+creation. Analog data occurs in the physical world
+(like speech or writing), while digital data can be
+generated either from analog sources being
+converted into digital formats or directly by digital
+systems (like credit card transactions).
+2.Question
+Why is it important for data engineers to understand the
+characteristics of source systems?
+Answer:Understanding the characteristics of source systems
+
+
+===== PAGE 105 =====
+
+helps data engineers effectively extract and manage data.
+Each system has its own quirks and documentation, which,
+when well understood, enables data engineers to optimize
+ingestion, transformation, and integration processes.
+3.Question
+What is the significance of Change Data Capture (CDC)
+in data engineering?
+Answer:CDC is crucial as it allows for near real-time
+replication of changes (inserts, updates, deletes) from a
+database, enabling efficient data synchronization and
+updating downstream databases or systems without
+overwhelming the source.
+4.Question
+How do logs act as a valuable data source for engineers?
+Answer:Logs capture event metadata (who, what, when),
+allowing for detailed analysis, error tracking, and
+understanding system behavior over time, which can inform
+decision-making and improve system performance.
+5.Question
+What role do APIs play in data engineering?
+
+
+===== PAGE 106 =====
+
+Answer:APIs enable seamless data exchange between
+systems, allowing data engineers to programmatically access
+and transfer data. Understanding how to work with APIs is
+vital as they simplify ingestion tasks.
+6.Question
+What is the difference between message queues and
+event-streaming platforms?
+Answer:Message queues primarily route discrete messages
+between producers and consumers with delivery guarantees,
+while event-streaming platforms retain data in an ordered log
+for later processing and allow for replaying events.
+7.Question
+Why should data engineers establish effective
+communication with source system stakeholders?
+Answer:Establishing communication ensures that data
+engineers are informed of any changes or issues that arise
+with the source systems, leading to higher data quality and
+smoother integration processes.
+8.Question
+What is an insert-only pattern in data storage, and what
+
+
+===== PAGE 107 =====
+
+is its purpose?
+Answer:An insert-only pattern retains historical records by
+inserting new entries for data changes instead of updating
+existing records. This method allows for auditing and
+tracking changes over time.
+9.Question
+How do data contracts and SLAs facilitate smoother data
+engineering processes?
+Answer:Data contracts outline the data exchange specifics
+between source systems and engineering teams, while SLAs
+set expected performance metrics, ensuring that data
+availability and quality standards are maintained.
+10.Question
+What should data engineers consider regarding security
+when accessing source systems?
+Answer:Data engineers need to ensure data is encrypted
+during transmission and at rest, securely manage credentials,
+and verify the trustworthiness of source systems to prevent
+vulnerability points.
+
+
+===== PAGE 108 =====
+
+Chapter 6 | Storage| Q&A
+1.Question
+Why is storage considered the cornerstone of the data
+engineering lifecycle?
+Answer:Storage underlies all major stages of data
+engineering, including ingestion, transformation,
+and serving. It must persist until it's ready for
+further processing or transmission, making it
+critical for ensuring data availability and
+accessibility throughout its lifecycle.
+2.Question
+What are the trade-offs between using Magnetic Disk
+Drives (HDDs) and Solid-State Drives (SSDs) for data
+storage?
+Answer:HDDs are significantly cheaper, typically costing
+around 3 cents per gigabyte, making them suitable for bulk
+data storage. However, they have slower data transfer speeds
+(200–300 MB/s) and higher latency due to mechanical
+moving parts. In contrast, SSDs offer superior speed and
+lower latency (often under 0.1 ms) but are much more
+
+
+===== PAGE 109 =====
+
+expensive (20–30 cents per gigabyte), making them ideal for
+transactional databases but less suitable for high-scale
+analytics.
+3.Question
+What role does caching play in data storage systems?
+Answer:Caching stores frequently accessed data in a
+fast-access layer to improve retrieval times and system
+performance. It helps bridge the speed gap between slower
+storage types (like HDDs or cloud object storage) and the
+requirements of rapidly accessed data, enhancing the overall
+efficiency of data serving and querying processes.
+4.Question
+How does the concept of 'separation of compute from
+storage' benefit data engineering?
+Answer:This separation allows engineers to scale processing
+resources up and down as needed without affecting data
+storage. It enhances durability and availability, as data is
+stored in reliable cloud object stores, reducing the risk of
+loss. Moreover, it optimizes cost management by allowing
+
+
+===== PAGE 110 =====
+
+the utilization of ephemeral compute resources.
+5.Question
+In what situations is data versioning crucial in object
+storage systems?
+Answer:Data versioning is vital for data recovery in case of
+corruption, enabling tracking of historical datasets for model
+performance analysis. It plays a role similar to version
+control in software, allowing data engineers to identify and
+rectify issues stemming from changes in datasets, ensuring
+data integrity and reliability.
+6.Question
+What is the significance of choosing the right storage tier
+for data based on access frequency?
+Answer:Selecting the appropriate storage tier (hot, warm, or
+cold) based on how frequently data is accessed can optimize
+cost-efficiency while maintaining performance. Hot data,
+which requires immediate access, is stored in more
+expensive, high-performance storage. Conversely, cold data
+is stored cheaply, acknowledging that infrequent access will
+
+
+===== PAGE 111 =====
+
+incur higher retrieval costs.
+7.Question
+What are the challenges associated with data consistency
+in distributed storage systems?
+Answer:In distributed systems, ensuring data consistency is
+challenging due to the time required to replicate changes
+across nodes. This often leads to eventual consistency, where
+reads may return outdated data temporarily. Strong
+consistency can be achieved but often at the cost of higher
+latency, making it necessary for data engineers to balance
+performance and accuracy based on use cases.
+8.Question
+Why is understanding serialization and compression
+important for data engineers?
+Answer:Serialization influences how data is formatted for
+storage and access, affecting interoperability and query
+performance. Compression reduces storage requirements and
+improves throughput but adds overhead for decompressing
+data when accessed. Knowing how to effectively apply these
+
+
+===== PAGE 112 =====
+
+techniques can greatly enhance storage efficiency and system
+performance.
+9.Question
+Why is a data catalog essential in modern data storage
+management?
+Answer:A data catalog centralizes metadata and enhances
+data discoverability, lineage tracking, and governance. It
+allows various stakeholders across an organization to
+efficiently locate and understand available datasets,
+streamlining collaboration and improving data management
+practices.
+10.Question
+What issues can arise from hoarding data without proper
+retention policies?
+Answer:Failing to implement data retention strategies can
+lead to data swamps—unmanageable amounts of
+disorganized or irrelevant data. This not only complicates
+data processing and retrieval but can also violate compliance
+regulations and hinder effective decision-making due to the
+
+
+===== PAGE 113 =====
+
+overwhelming noise in data systems.
+
+
+===== PAGE 114 =====
+
+
+
+===== PAGE 115 =====
+
+Chapter 7 | Ingestion| Q&A
+1.Question
+What is the difference between data ingestion and data
+integration?
+Answer:Data ingestion is the process of moving data
+from source systems (point A) to storage (point B),
+whereas data integration combines data from
+different sources into a new dataset. For example,
+integrating CRM data, advertising analytics, and
+web analytics to create a comprehensive user profile
+is data integration, whereas ingesting raw data from
+those systems for storage is data ingestion.
+2.Question
+What should data engineers consider when preparing to
+architect an ingestion system?
+Answer:Data engineers should ask several important
+questions: What is the use case for the data? Where is the
+data going? How often should the data be updated? What is
+the expected data volume? What format is the data in? Is the
+
+
+===== PAGE 116 =====
+
+source data of good quality? Does the data require in-flight
+processing?
+3.Question
+What are the key engineering considerations for ingestion
+architecture?
+Answer:Key considerations include bounded versus
+unbounded data, frequency of ingestion (batch, micro-batch,
+real-time), synchronous versus asynchronous processing,
+serialization and deserialization, throughput and scalability,
+reliability and durability, as well as the nature of the payload.
+4.Question
+How can data engineers handle schema changes
+effectively?
+Answer:Data engineers should automate the detection of
+schema changes whenever possible and implement strategies
+to respond to changes automatically. Communication with
+downstream stakeholders is also crucial to ensure they are
+aware of any schema changes that might affect their systems
+and practices.
+
+
+===== PAGE 117 =====
+
+5.Question
+What is a dead-letter queue and why is it important in
+data ingestion?
+Answer:A dead-letter queue is a mechanism for capturing
+events that could not be successfully ingested. Instead of
+blocking other messages, problematic messages are routed to
+the dead-letter queue, allowing data engineers to investigate
+the issues without disrupting the flow of valid data.
+6.Question
+What role does serialization play in data ingestion?
+Answer:Serialization is the process of encoding data
+structures for transmission and intermediate storage during
+data ingestion. Ensuring that the destination can properly
+deserialize the ingested data is crucial; otherwise, the data
+may become unusable after ingestion.
+7.Question
+What is the significance of monitoring in the ingestion
+stage?
+Answer:Monitoring is critical in the ingestion stage as it
+helps track the performance of data pipelines, including
+
+
+===== PAGE 118 =====
+
+uptime, latency, and data volumes processed. Proper
+monitoring enables data engineers to respond quickly to
+ingestion failures, maintaining the integrity of downstream
+operations.
+8.Question
+What strategies can data engineers apply to deal with
+late-arriving data?
+Answer:Data engineers should set a cutoff time for
+late-arriving data, ensuring that any data arriving after this
+time will not be processed, which helps to maintain the
+accuracy and integrity of analyses that depend on timely
+data.
+9.Question
+How can managed data connector platforms benefit data
+engineers?
+Answer:Managed data connector platforms can automate the
+process of connecting to various data sources, significantly
+reducing the workload involved in custom connector
+development, accelerating deployment, and allowing
+
+
+===== PAGE 119 =====
+
+engineers to focus on higher-value tasks instead.
+10.Question
+What is the importance of communication between data
+engineers and software developers?
+Answer:Effective communication fosters collaboration
+between software engineers and data engineers, enhancing
+data quality and shaping data for better usability. By
+including software engineers as stakeholders in data
+engineering outcomes, the overall effectiveness of data
+pipelines can be improved.
+11.Question
+How does the concept of event streaming differ from
+traditional batch processes?
+Answer:Event streaming involves real-time or near real-time
+data processing where data is continuously ingested,
+processed, and made available. In contrast, traditional batch
+processes involve ingesting and processing data in static,
+discrete batches, often leading to delays and less immediate
+insights.
+
+
+===== PAGE 120 =====
+
+Chapter 8 | Queries, Modeling, and Transformation|
+Q&A
+1.Question
+What is the meaning of a successful data transformation
+in data engineering?
+Answer:A successful data transformation integrates
+raw data into a coherent structure, enhancing its
+usability and value by converting it into a format
+suitable for analysis, ensuring that it can be
+effectively accessed and utilized by downstream
+stakeholders.
+2.Question
+How does query optimization impact data engineering?
+Answer:Query optimization is crucial as it can significantly
+reduce execution time and resource consumption, ensuring
+that complex queries run efficiently, which directly enhances
+user experience and operational cost-effectiveness.
+3.Question
+What is the role of data models in data engineering?
+Answer:Data models provide a framework for structuring
+
+
+===== PAGE 121 =====
+
+data in a way that reflects business logic and meets
+operational needs, thus enabling efficient data retrieval and
+ensuring consistency of interpretation across the
+organization.
+4.Question
+What are the major challenges when working with
+streaming data?
+Answer:The major challenges include handling continuous
+data flows, ensuring data integrity amidst changing schemas,
+managing real-time processing without overwhelming
+systems, and using appropriate architectures to support
+low-latency requirements.
+5.Question
+Why is normalization critical in data modeling?
+Answer:Normalization is essential to eliminate data
+redundancy, maintain data integrity, and improve database
+efficiency, thus ensuring that any changes in data are
+accurately reflected across all dependent data entities.
+6.Question
+What is the difference between a query and a
+
+
+===== PAGE 122 =====
+
+transformation?
+Answer:A query retrieves data based on specific conditions,
+while a transformation alters and persists data for further use,
+often aggregating or combining data from multiple sources
+for complex analyses.
+7.Question
+How do different data storage systems affect query
+performance?
+Answer:Each storage system, whether optimized for speed
+(like columnar databases) or flexibility (like NoSQL
+systems), has unique characteristics that influence how
+queries are executed—thus, choosing the right system can
+greatly enhance performance based on specific query needs.
+8.Question
+What does the term 'business logic' refer to in data
+modeling?
+Answer:Business logic encompasses the rules and algorithms
+that govern how data is processed and interpreted within a
+business context, ensuring that the data accurately reflects the
+
+
+===== PAGE 123 =====
+
+realities and requirements of the business operations.
+9.Question
+What are the benefits of using materialized views in
+database systems?
+Answer:Materialized views can significantly improve query
+performance by precomputing and storing the results of
+expensive join operations, allowing analysts to access
+ready-to-query data instantly instead of recalculating every
+time.
+10.Question
+How can data lineage tools enhance data management?
+Answer:Data lineage tools enhance data management by
+allowing stakeholders to trace the journey of data through
+various transformations, providing insights into data origins,
+dependencies, and changes, which ensures transparency and
+quality assurance.
+Chapter 9 | Serving Data for Analytics, Machine
+Learning, and Reverse ETL| Q&A
+1.Question
+What is the most important factor when serving data to
+
+
+===== PAGE 124 =====
+
+users?
+Answer:Trust is the most critical factor. Users must
+trust that the data they receive accurately represents
+their business and is of high quality; if trust is
+compromised, the value of the data is significantly
+diminished.
+2.Question
+How does trust in data affect a data engineering project?
+Answer:A loss of trust can lead to a data project’s silent
+downfall, making it difficult for stakeholders to fully utilize
+data, while also harming the credibility of the data team and
+possibly resulting in dissolution.
+3.Question
+What are the key areas of focus for a data engineer when
+serving data?
+Answer:Data engineers should focus on understanding the
+use case, the needs of users, ensuring data quality,
+availability, and aligning with SLAs (Service Level
+Agreements) to build and maintain user trust.
+
+
+===== PAGE 125 =====
+
+4.Question
+What key questions should data engineers ask when
+starting a new data project?
+Answer:Consider who will use the data, how they will use it,
+what stakeholders expect, and how to collaborate with data
+stakeholders to ensure the data meets their needs.
+5.Question
+What defines a good data product?
+Answer:A good data product is one that facilitates achieving
+an end goal through the effective use of data, tailored to meet
+the needs of its users.
+6.Question
+What are some common challenges with self-service data
+products?
+Answer:Self-service data products often fail due to a lack of
+understanding of the end users’ needs and the complexity of
+implementing effective self-service options. Identifying the
+right audience and the tasks they wish to accomplish is
+crucial.
+7.Question
+
+
+===== PAGE 126 =====
+
+How should data definitions and logic be handled in data
+engineering?
+Answer:Data definitions and logic must be explicitly defined
+and documented throughout the organization to ensure
+consistency and trust in data quality. This can be facilitated
+through a semantic layer that maintains business definitions.
+8.Question
+What role does Data Mesh play in data serving?
+Answer:Data Mesh allows decentralized teams to take
+responsibility for serving data to other teams, facilitating a
+peer-to-peer sharing approach and increasing the efficiency
+and quality of data usage across the organization.
+9.Question
+How can data engineers maintain data trust and quality?
+Answer:Data engineers can ensure data validation,
+observability, and clear communication with stakeholders.
+Implementing feedback loops and proactively addressing
+data quality issues are also vital for maintaining trust.
+10.Question
+In what ways can data be served for analytics and
+
+
+===== PAGE 127 =====
+
+machine learning applications?
+Answer:Data can be served through direct database queries,
+file exchanges, real-time streaming, embedded analytics, and
+using reverse ETL to feed data back into source systems.
+11.Question
+What are the pitfalls of implementing reverse ETL?
+Answer:Reverse ETL can create feedback loops that may
+result in runaway processes, such as inflated bids in
+advertising models, leading to unnecessary costs; therefore,
+monitoring and guardrails must be established.
+12.Question
+How can increased collaboration enhance the role of data
+engineers?
+Answer:Collaboration with data scientists, analysts, and
+end-users ensures that data products are effectively tailored
+to meet user needs, thus improving usability, trust, and
+driving higher adoption rates.
+13.Question
+Why is it essential to monitor data usage and access
+regularly?
+
+
+===== PAGE 128 =====
+
+Answer:Regular monitoring can reveal unused data products
+that can be retired, reducing security vulnerabilities and
+ensuring that only relevant data is being shared.
+14.Question
+What are the benefits of using a metrics layer in data
+serving?
+Answer:A metrics layer helps maintain and compute business
+logic consistently across analytics applications, ensuring that
+users have access to accurate and reliable metric definitions.
+15.Question
+How should security considerations be integrated into
+data serving processes?
+Answer:Security must be prioritized by ensuring that access
+controls are flexible yet strict, adhering to the principle of
+least privilege while enabling users to access the data they
+need without exposing sensitive information.
+16.Question
+What is the ultimate goal of serving data in the context of
+the data engineering lifecycle?
+Answer:The goal of serving data is to provide stakeholders
+
+
+===== PAGE 129 =====
+
+with timely, trustworthy, and actionable data that enhances
+business decision-making and supports operational
+efficiency.
+17.Question
+How can data engineers utilize feedback loops in their
+processes?
+Answer:By actively encouraging user feedback on data
+quality and functionality, data engineers can continuously
+improve their data products and take corrective actions based
+on real-world usage and needs.
+18.Question
+What is the impact of machine learning on data serving
+roles?
+Answer:With the rise of ML, data engineers must now
+collaborate closely with ML engineers and data scientists,
+understanding ML processes and supporting their
+requirements for high-quality and well-structured data for
+model training.
+19.Question
+How does an organization’s data architecture influence
+
+
+===== PAGE 130 =====
+
+data serving?
+Answer:The architecture should facilitate fast and efficient
+access to data, ensuring that users can quickly retrieve the
+data they need, thereby enhancing the operational efficiency
+of data serving.
+20.Question
+Why is it important for data engineers to stay open to
+feedback?
+Answer:Maintaining an open attitude toward stakeholder
+feedback allows data engineers to adapt and enhance their
+processes and products, ultimately resulting in better
+alignment with user needs and increased satisfaction.
+
+
+===== PAGE 131 =====
+
+
+
+===== PAGE 132 =====
+
+Chapter 10 | Security and Privacy| Q&A
+1.Question
+Why is security considered a vital aspect of data
+engineering?
+Answer:Security is vital in data engineering because
+engineers handle sensitive data that can significantly
+impact an organization's trust and reputation if
+mishandled. A single security breach or data leak
+can lead to catastrophic consequences for both the
+business and the careers of individuals, making it
+essential for data engineers to prioritize security in
+every task and throughout the data lifecycle.
+2.Question
+How can data engineers become the weakest link in
+security practices?
+Answer:Data engineers can become the weakest link in
+security by failing to follow security protocols or by being
+careless with credentials and sensitive information. Since
+human error is often the cause of security breaches, engineers
+
+
+===== PAGE 133 =====
+
+must maintain a cautious and proactive approach to protect
+against threats, treating themselves as potential targets at all
+times.
+3.Question
+What does the 'Power of Negative Thinking' mean in the
+context of data security?
+Answer:The 'Power of Negative Thinking' encourages data
+engineers to actively consider potential risks and disastrous
+scenarios that could arise from data usage. Instead of being
+overly optimistic, engineers should think critically about the
+dangers associated with data collection and processes, aiming
+to prevent issues by not collecting unnecessary sensitive data
+in the first place.
+4.Question
+What is the principle of least privilege and why is it
+important?
+Answer:The principle of least privilege dictates that users
+and systems should only be granted the minimal access
+necessary to perform their tasks. This is crucial for both
+
+
+===== PAGE 134 =====
+
+security and privacy, as it limits the exposure of sensitive
+data and reduces the risk of unauthorized access. By adhering
+to this principle, organizations can protect user data more
+effectively.
+5.Question
+What are some key elements of an effective security
+training program for organizations?
+Answer:An effective security training program should
+include regular updates on security practices, hands-on
+exercises to recognize phishing attempts, and clear
+communication about the importance of the principle of least
+privilege. It ought to foster an organizational culture that
+prioritizes security through monthly reviews and a focus on
+real, actionable security habits rather than mere compliance
+with policies.
+6.Question
+Why is encryption not considered a complete security
+solution?
+Answer:Encryption is a baseline requirement for security, as
+
+
+===== PAGE 135 =====
+
+it protects data at rest and in transit. However, it does not
+safeguard against human error or breaches that occur when
+someone has legitimate access to sensitive information.
+Therefore, while encryption adds a layer of protection, it
+should be complemented with robust security practices,
+regular audits, and training.
+7.Question
+How can monitoring, logging, and alerting improve
+security in data engineering?
+Answer:By implementing robust monitoring, logging, and
+alerting systems, organizations can detect unusual patterns of
+access or resource use that may indicate a security breach.
+Automated anomaly detection helps to quickly identify
+potential threats so that security incidents can be addressed
+promptly, thereby minimizing damage and strengthening
+overall data security.
+8.Question
+What role does shared responsibility play in cloud
+security?
+
+
+===== PAGE 136 =====
+
+Answer:In cloud security, shared responsibility means that
+while the cloud vendor is accountable for the physical
+security of the data center and infrastructure, the users are
+responsible for securing their applications and
+configurations. This shared model emphasizes the need for
+data engineers to implement proper security measures and
+not solely rely on the cloud provider's security.
+9.Question
+What proactive steps can engineers take regarding their
+systems’ vulnerability assessments?
+Answer:Engineers should adopt an active security approach
+by regularly assessing their systems for vulnerabilities,
+staying updated on security trends, and being involved in
+security discussions. They can identify potential risks in their
+environment and take initiative in implementing mitigations
+before vulnerabilities can be exploited.
+10.Question
+What is the significance of disaster recovery and data
+backup in data engineering?
+
+
+===== PAGE 137 =====
+
+Answer:Disaster recovery and data backup are crucial as they
+ensure business continuity in the face of data loss, whether
+from hardware failures, accidental deletions, or cyber attacks
+like ransomware. Regularly backing up data and testing
+restoration processes help organizations recover quickly and
+mitigate the impact of such incidents.
+Chapter 11 | The Future of Data Engineering| Q&A
+1.Question
+What are the core beliefs guiding the authors in
+discussing the future of data engineering?
+Answer:The authors believe that although the field
+of data engineering is rapidly evolving, its
+fundamental principles and lifecycle will remain
+intact for the foreseeable future. They emphasize the
+importance of understanding the data engineering
+lifecycle and its enduring relevance amidst changing
+technologies and practices.
+2.Question
+How has the perception of data engineering changed in
+recent years?
+
+
+===== PAGE 138 =====
+
+Answer:Data engineering has matured into a distinct and
+vital field, experiencing accelerated growth in demand as
+companies recognize the necessity of solid data foundations
+before pursuing advanced technologies such as AI and ML.
+3.Question
+What role do simplified tools play in the future of data
+engineering?
+Answer:Simplified tools will lower barriers to entry,
+enabling more companies to engage in data engineering. As
+tools become easier to use, data engineers will be able to
+focus on higher-level, strategic tasks rather than routine
+operations.
+4.Question
+What is meant by the term 'enterprisey' data
+engineering?
+Answer:'Enterprisey' data engineering refers to the adoption
+of best practices and robust data management strategies
+typically found in larger corporations, making these
+processes accessible to smaller organizations and promoting
+
+
+===== PAGE 139 =====
+
+effective data governance.
+5.Question
+How will the roles and responsibilities of data engineers
+evolve?
+Answer:Data engineers will see their traditional boundaries
+blur with software engineering and data science roles,
+increasingly collaborating with other technical disciplines
+and focusing on higher-order tasks as tools simplify.
+6.Question
+What is the live data stack, and why is it significant?
+Answer:The live data stack represents a shift from the
+traditional batch processing model towards real-time data
+applications. It combines real-time analytics with streaming
+technologies, enabling businesses to respond dynamically to
+data changes and providing enhanced user experiences.
+7.Question
+What impact do the authors anticipate from the fusion of
+applications and data?
+Answer:The authors expect that as applications and data
+systems converge, data will be integrated directly into
+
+
+===== PAGE 140 =====
+
+application workflows, leading to real-time automation and
+more intelligent systems that adapt based on incoming data.
+8.Question
+What does the term 'dark matter data' refer to in the
+context of spreadsheets?
+Answer:'Dark matter data' refers to the vast amount of
+analytics work conducted in spreadsheets, a widely used
+platform that holds significant, often unacknowledged, value
+and power in business settings despite not being integrated
+into formal data systems.
+9.Question
+How do the authors suggest data engineers prepare for
+the future?
+Answer:Data engineers are encouraged to stay informed
+about emerging trends, engage with communities, and
+continually adapt their skills and practices to embrace new
+technologies that can enhance data workflows and improve
+business outcomes.
+10.Question
+What overarching message do the authors convey about
+
+
+===== PAGE 141 =====
+
+the future of data engineering?
+Answer:The authors convey an optimistic view of data
+engineering's evolution, stressing that while the field will
+transform significantly, the role of data engineers will remain
+crucial as they navigate this dynamic landscape and leverage
+technology to drive value.
+
+
+===== PAGE 142 =====
+
+
+
+===== PAGE 143 =====
+
+Fundamentals of Data Engineering Quiz
+and Test
+Check the Correct Answer on Bookey Website
+Chapter 1 | Data Engineering Described| Quiz and
+Test
+1.Data engineering primarily focuses on the
+management and movement of data.
+2.Data engineers are responsible for high-level analytical
+tasks typically performed by data scientists.
+3.The data engineering lifecycle includes generation, storage,
+ingestion, transformation, and serving.
+Chapter 2 | The Data Engineering Lifecycle| Quiz
+and Test
+1.The data engineering lifecycle consists of five key
+stages: Generation, Storage, Ingestion,
+Transformation, and Serving data.
+2.Data engineering is completely independent of the overall
+data lifecycle.
+3.Data security is considered a major undercurrent across the
+
+
+===== PAGE 144 =====
+
+data engineering lifecycle.
+Chapter 3 | Designing Good Data Architecture| Quiz
+and Test
+1.Data architecture is a crucial component for
+effective data lifecycle management.
+2.Data architecture only focuses on the current needs of an
+enterprise and does not consider future scalability.
+3.Collaboration among data architects, engineers, and
+business stakeholders is essential in creating robust data
+architecture.
+
+
+===== PAGE 145 =====
+
+
+
+===== PAGE 146 =====
+
+Chapter 4 | Choosing Technologies Across the Data
+Engineering Lifecycle| Quiz and Test
+1.Data engineering primarily focuses on the latest
+technology trends rather than aligning with
+business needs.
+2.Smaller teams in data engineering should focus on more
+complex technologies to enhance their effectiveness.
+3.Cost optimization in technology choices is only concerned
+with direct costs without considering opportunity costs or
+financial operations.
+Chapter 5 | Data Generation in Source Systems|
+Quiz and Test
+1.Data can only be generated in digital forms and
+has no analog counterpart.
+2.APIs provide a standardized way for systems to exchange
+data, simplifying data ingestion.
+3.Relational databases do not ensure data integrity through
+ACID compliance.
+Chapter 6 | Storage| Quiz and Test
+1.Storage is only important for the data ingestion
+
+
+===== PAGE 147 =====
+
+stage and not for transformation or serving.
+2.SSDs provide faster data access compared to magnetic disk
+drives, but they are also more expensive.
+3.Data storage systems abstract raw components into
+higher-level constructs, making data management easier.
+
+
+===== PAGE 148 =====
+
+
+
+===== PAGE 149 =====
+
+Chapter 7 | Ingestion| Quiz and Test
+1.Data ingestion refers to moving data from source
+systems into storage and is separate from data
+integration.
+2.Synchronous ingestion allows processes to run
+independently and in parallel, enhancing efficiency.
+3.Data ingestion can occur in batch, micro-batch, and
+real-time modes, with real-time ingestion often being near
+real-time due to system latencies.
+Chapter 8 | Queries, Modeling, and Transformation|
+Quiz and Test
+1.Queries are only concerned with data storage and
+not with data retrieval.
+2.Data modeling frameworks include conceptual, logical, and
+physical models.
+3.Transformations in data engineering only refer to batch
+processing of data.
+Chapter 9 | Serving Data for Analytics, Machine
+Learning, and Reverse ETL| Quiz and Test
+1.Trust in data serving is only about using
+
+
+===== PAGE 150 =====
+
+high-quality data without any other
+considerations.
+2.Reverse ETL refers to sending processed data back to
+source systems to optimize workflows.
+3.Data engineers do not need to collaborate with business
+stakeholders when serving data.
+
+
+===== PAGE 151 =====
+
+
+
+===== PAGE 152 =====
+
+Chapter 10 | Security and Privacy| Quiz and Test
+1.Security is often overlooked in data engineering
+projects.
+2.Establishing effective monitoring systems is optional for
+improving security awareness.
+3.All employees should understand security principles to
+help mitigate breaches effectively.
+Chapter 11 | The Future of Data Engineering| Quiz
+and Test
+1.The Data Engineering Lifecycle will disappear due
+to simplified tools.
+2.The emergence of cloud data operating systems will
+improve interoperability between data applications.
+3.Data engineers will not need to develop new skill sets as
+their roles evolve in the future of data engineering.
+
+
+===== PAGE 153 =====
+

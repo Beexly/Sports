@@ -1,0 +1,1317 @@
+SOURCE: C:\Users\Garrett\Downloads\Computational and Mathematical Methods in Medicine - 2022 - Li - Retracted  Research on Application of Sports Training.pdf
+NAME: Computational and Mathematical Methods in Medicine - 2022 - Li - Retracted  Research on Application of Sports Training.pdf
+SHA256: ccf7e4a9cce0481fd09eeccb1db7e7de9b3dd2f0a63e4c7619d8a5877349e1ec
+TOPIC: sports_analytics
+PAGES_IN_MANIFEST: 12
+EXTRACTED_CHARS: 45518
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Retraction
+Retracted: Research on Application of Sports Training
+Performance Prediction Based on Convolutional Neural Network
+Computational and Mathematical Methods in Medicine
+Received 14 November 2022; Accepted 14 November 2022; Published 8 December 2022
+Copyright © 2022 Computational and Mathematical Methods in Medicine. This is an open access article distributed under the
+Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium,
+provided the original work is properly cited.
+Computational and Mathematical Methods in Medicine has
+retracted the article titled “Research on Application of Sports
+Training Performance Prediction Based on Convolutional
+Neural Network” [1] due to concerns that the peer review
+process has been compromised.
+Following an investigation conducted by the Hindawi
+Research Integrity team [2], signiﬁcant concerns were iden-
+tiﬁed with the peer reviewers assigned to this article; the
+investigation has concluded that the peer review process
+was compromised. We therefore can no longer trust the peer
+review process and the article is being retracted with the
+agreement of the Chief Editor.
+References
+[1] Y. Li, H. Z. Zhao, and J. Y. Gao, “Research on Application of
+Sports Training Performance Prediction Based on Convolu-
+tional Neural Network,” Computational and Mathematical
+Methods in Medicine, vol. 2022, Article ID 7295833, 2022.
+[2] L. Ferguson, “Advancing Research Integrity Collaboratively and
+with Vigour,” 2022, https://www.hindawi.com/post/advancing-
+research-integrity-collaboratively-and-vigour/.
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2022, Article ID 9830750, 1 page
+https://doi.org/10.1155/2022/9830750
+
+
+===== PAGE 2 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+Research Article
+Research on Application of Sports Training Performance
+Prediction Based on Convolutional Neural Network
+Yunlong Li
+,1 HaoZhen Zhao,2 and JiaYu Gao
+1
+1Shenyang Sport University, Shenyang 110102, China
+2Handan University, Handan, 056005, China
+Correspondence should be addressed to JiaYu Gao; 1627406073@stu.suda.edu.cn
+Received 28 November 2021; Accepted 1 March 2022; Published 25 March 2022
+Academic Editor: Osamah Ibrahim Khalaf
+Copyright © 2022 Yunlong Li et al. This is an open access article distributed under the Creative Commons Attribution License,
+which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+In order to improve the prediction eﬀect of sports training performance and improve the eﬀect of sports training, this paper
+classiﬁes the sports training image area, reﬁnes the image into diﬀerent areas, ﬁnds suspicious areas, and completes the error
+prediction. Moreover, this paper calculates the regional similarity of sports training images in the fully connected layer of the
+convolutional neural network and introduces the local linear weighting method for analysis. In addition, this paper gives a
+certain weight to each prediction point near the area to be predicted and selects the suspicious area feature based on the
+multievaluation standard fusion method. Finally, this paper combines the convolutional neural network algorithm to construct
+a sports training performance prediction system to improve the eﬀect of sports training and design experiments to verify the
+system proposed in this paper. From the experimental research results, we can see that the sports training performance
+prediction system based on the convolutional neural network proposed in this paper has good practical eﬀects.
+1. Introduction
+With the increasing signiﬁcance of mass athletic sports and
+high-performance athletic sports, it is of great signiﬁcance
+to improve the athlete training process and control the tech-
+nological issues of these processes with a scientiﬁc basis for
+the theory and practice of athletic sports. Increasing the
+intensity of training load, reaching the limit close to biolog-
+ical standards, balancing the quantitative indicators of train-
+ing, and improving the skill level of outstanding athletes
+determine that we must rely on optimizing the training
+structure to develop the best method of controlling the pro-
+cess of competition [1].
+In the process of theoretical research, the tasks that
+determine the diagnosis process as a whole are divided into
+three basic types. The ﬁrst type determines the current train-
+ing level of the athlete at a certain moment and the task of
+pedagogy supervision to evaluate the state and level of the
+athlete’s training level under the actual situation today [2].
+The second type is an expert’s assessment of the level of
+training the athlete has been in at a certain time in the past.
+The third type foresees the future state of the athlete’s train-
+ing level at certain facing moments. In the diagnosis process,
+the degree of agreement between the actual evaluation result
+of the training level and the preset prediction value is tested
+[3]. Since athletic performance is a complex and multicom-
+ponent phenomenon, one of the most important diagnostic
+tasks is to compress the number of indicators as much as
+possible and seek the most informative diagnostic parame-
+ters, so that as much information as possible for the conclu-
+sion of the conclusion can be obtained with the least amount
+of testing.
+Starting from the maximum approximation to the actual
+conditions and the greatest impact on the results, the index
+group is optimized. The actual state of the level of training
+at a given time depends not only on the previous state but
+also on the training eﬀect applied during the study period.
+Studies have proved that the level of the constituents of the
+training level system and the nature of the interrelationships
+have undergone certain changes during the diﬀerent periods
+of athlete training. Therefore, when assessing the state of
+training
+degree
+in
+each
+speciﬁc
+period,
+the
+special
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2022, Article ID 7295833, 11 pages
+https://doi.org/10.1155/2022/7295833
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 3 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+comprehensive mode diagnosis for that period must be
+made, which will be used as the basic standard for evaluating
+the degree of training. For this reason, it is necessary to
+choose a set of minimum indicators to assess the main
+aspects of the training level. Here, “minimum” is understood
+as a clear goal to select the minimum number of indicators,
+which can provide enough information even when the
+amount of information available is compressed, so that
+the research parameters of the training level can be
+expressed credibly. For this purpose, the following methods
+can be used: according to the principle of optimized statisti-
+cal analysis and logical analysis, the amount of information
+is compressed through mathematical methods. The model-
+diagnosis algorithm developed by us is universal, because it
+is suitable for the speciﬁc task to be solved without destroy-
+ing its algorithm value. Solving analysis tasks include
+methods that can form an initial description of the analyzed
+phenomenon. This establishes the realistic possibility of
+accomplishing pedagogical tasks, such as obtaining suﬃcient
+objective information about the status of the athlete, the
+training level of the athlete, the relationship between
+the indicators, and the characteristics of the degree of
+integration.
+This paper classiﬁes the sports training image area,
+reﬁnes the image into diﬀerent areas, ﬁnds out suspicious
+areas, and completes the error prediction. Moreover, this
+paper combines the convolutional neural network algorithm
+to construct a sports training performance prediction system
+to improve the eﬀect of sports training, which provides a
+theoretical reference for subsequent related research.
+2. Related Work
+The collection, transmission, and storage of audio and video
+signals in the analog monitoring system are all in analog
+form. After decades of development, the technology and
+functions of the system are mature and perfect, but the ana-
+log monitoring system has many obvious shortcomings,
+such as more equipment, large investment and low reliabil-
+ity, high maintenance costs and nonupgradeable, point-to-
+point use, and poor system expansion capabilities, Mainte-
+nance work is cumbersome, monitoring is limited to the
+monitoring center, the transmission distance is short and
+remote access is diﬃcult, it is diﬃcult to eﬀectively integrate
+with other security systems, the reliability and management
+of video data are poor, and the video quality will decline over
+time, etc. [4].
+With the improvement of computer processing capabili-
+ties and the development of video technology, people use the
+high-speed data processing capabilities of computers to col-
+lect and process video and use the high resolution of the
+monitor to achieve multiscreen display of images, thereby
+greatly improving image quality and enhancing the function
+of video surveillance; this kind of PC-based multimedia con-
+sole system is called the second-generation digital local video
+surveillance system [5]. The form of the information ﬂow in
+the system has not changed, and it is still an analog video
+signal. The network structure of the system is mainly a sin-
+gle-function, single-directional, and bus-based information
+collection. All these have determined that the system is only
+suitable for single buildings, small residential areas, and
+other small-scale places, and the system has poor scalability.
+With the rapid improvement of network bandwidth, com-
+puter processing power and storage capacity, as well as the
+emergence of various practical video processing technolo-
+gies, video surveillance has entered the era of all-digital net-
+works,
+known
+as
+the
+third-generation
+remote
+video
+surveillance system [6]. The remote video surveillance sys-
+tem is a video surveillance system with computer technology
+as the core, combined with advanced multimedia technol-
+ogy, network communication technology, and digital image
+compression technology. The remote video monitoring sys-
+tem can transmit the monitoring information of the moni-
+toring site to other computers in the network through the
+computer network and integrate it with the information
+management system to achieve the purpose of remote mon-
+itoring. The remote video surveillance system breaks the
+structure of the closed-circuit television system simulation
+mode and fundamentally changes the way and structure of
+the video surveillance system information collection, trans-
+mission processing, and system control [7].
+Literature [8] studied the JPEG2000 standard and
+the region of interest coding technology and applied it to
+the compression of moving images. Compared with the
+application eﬀect of the JPEG standard, the JPEG2000 stan-
+dard is feasible and superior for moving image compression.
+Literature [9] proposed a hybrid compression algorithm for
+CT images, which can take advantage of the correlation
+between CT images.
+2.1. Redundancy. Literature [10] proposed a hierarchical
+compression method for the regions of interest and non-
+interest regions of moving images. Diﬀerent compression
+ratios are adopted for diﬀerent regions, and the regions of
+interest are compressed losslessly.
+2.2. Lossy Compression. This method does not only aﬀect the
+diagnosis but also improves the compression rate, which is
+suitable for telemedicine. In reference to the inherent short-
+comings of the coeﬃcient-enhancing ROI algorithm; the lit-
+erature [11] proposed an embedded coding based on rate-
+distortion optimization interception (EBCOT) algorithm,
+which can control the quality of image regions of interest
+and background regions through adaptive error tracking. It
+has better ﬂexibility than the wavelet coeﬃcient bit-plane
+shift and can be used in real-time telemedicine systems. Lit-
+erature [12] proposed a motion image transmission method
+based on streaming media technology, which can break
+through network bandwidth limitations and make full use
+of medical resources. It is convenient to apply in the PACS
+system.
+3. Sports Training Recognition Algorithm
+Based on Convolutional Neural Network
+Before the error prediction of the sports training image, this
+paper ﬁrst classiﬁes the sports training image area, reﬁnes
+2
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 4 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+the image into diﬀerent areas, ﬁnds the suspicious area, and
+completes the error prediction.
+First, we initialize the multiclassiﬁer to obtain the image
+area from the original image and preprocess the image
+area. Generally, abnormal data points and isolated data
+points are prone to exist in sports training images, which
+reduces the image quality. In this paper, the distance
+method is used to detect abnormal data points and isolated
+data points in the image area. If they exist, the algorithm
+keeps the database connection and closes the image ﬁle,
+eliminating anomalies and isolated data points. If they do
+not exist, the algorithm does not close the output ﬁle and
+continues to the next step until the output of multiple clas-
+siﬁers is obtained.
+Then, this paper looks for an eﬀective integration rule
+and merges the classiﬁcation results according to the inte-
+gration rule. At present, the existing multiple ensemble rules
+can only express the output results of multiple classiﬁers,
+and the classiﬁcation performance of a single classiﬁer is
+not taken into consideration. Therefore, this paper gives a
+certain classiﬁcation weight to each classiﬁer and designs
+a more comprehensive integration rule. If it is assumed that
+the sports training image data set is Di = fd1, d2, d3, ⋯, dig
+and contains m categories, the class label can be expressed
+as C = fc1, c2, c3, ⋯, cmg. We assume that among the base
+classiﬁers selected in this paper, the weight of the ith classi-
+ﬁer is Careai, and the probability that its classiﬁcation result
+is Cj is Pij. After processing according to the ensemble rules,
+the probability results ﬁnally obtained by the ith classiﬁer is
+assigned to Cj. The ﬁve integration rules used in this paper
+can be expressed as [13]
+Gcj = max
+1≤i≤5 Careai ⋅Pij
+À
+Á,
+ð1Þ
+Gcj = max
+1≤i≤5 Careai ⋅Pij
+À
+Á,
+ð2Þ
+Gcj =
+Y
+5
+i=1
+Careai ⋅Pij
+À
+Á,
+ð3Þ
+Gcj = count
+1≤i≤5 Pij × arg max Careai ⋅Pij
+À
+Á,
+ð4Þ
+Gcj = 〠
+1≤i≤5
+Careai ⋅Pij
+À
+Á:
+ð5Þ
+In formula (4), count
+1≤i≤5 Pij represents the counting func-
+tion of the classiﬁcation probability Pij in the sports training
+image data set [14].
+Among them, the calculation formula of the classiﬁca-
+tion weight Careai is as follows [15]:
+Careai = eGain Z
+ð Þ:
+ð6Þ
+In the formula, e represents the base of natural loga-
+rithm, Z represents the feature value of the image classiﬁca-
+tion attribute, and GainðZÞ represents the gain value of the
+attribute feature value Z.
+By processing the results of diﬀerent classiﬁers according
+to
+the
+above
+ﬁve
+integration
+rules,
+comprehensive
+classiﬁcation results can be obtained, and the construction
+of adaptive multiclassiﬁers for sports training image regions
+can be completed, and the optimal integration method for
+sports training image regions can be selected to achieve bet-
+ter classiﬁcation.
+The abovementioned multiclassiﬁer training process is
+shown in Figure 1.
+The convolutional neural network is a multilayer feed-
+forward neural network that classiﬁes and recognizes images
+through local perception and sampling. Therefore, in the
+construction of the convolutional neural network model, it
+directly inputs the original image data and does not need
+to consider the shape and type of the image and does not
+need to preprocess the image. The convolutional neural net-
+work is mainly composed of input layer, convolution layer,
+excitation layer, pooling layer, fully connected layer, output
+layer, and so on. Among them, the convolutional layer is
+composed of multiple feature maps. After the image is proc-
+essed by the upper layer features and the convolution kernel,
+the lower layer features can be obtained. The excitation layer
+mainly completes the transformation of image and data
+space through nonlinear processing of data. The pooling
+layer is mainly responsible for compressing the image,
+avoiding excessive data generated during the operation of
+the convolutional neural network, which may lead to data
+overﬁtting. The fully connected layer can classify images or
+data patterns.
+This article ﬁrst trains the neural network and uses the
+trained network model to extract features of sports training
+images. Convolutional neural network training is a back-
+propagation process, which uses the error function for
+back-propagation and adjusts the parameters of the convo-
+lutional neural network until the maximum number of iter-
+ations is reached. The error function calculation formula is
+[16]
+E = 1
+2 〠
+m
+n=1
+〠
+m
+k=1
+wn
+k −sn
+k
+ð
+Þ2:
+ð7Þ
+In the formula, n represents the number of training sam-
+ples, k represents the number of outputs, wn
+k represents the k
+th output label corresponding to the nth training sample,
+and sn
+k represents the kth network calculation value corre-
+sponding to the nth training sample.
+The error function is used to complete the back propaga-
+tion of the network, adaptively adjust the network parame-
+ters, and iterate this process until it converges to complete
+the convolutional neural network training. There are diﬀer-
+ences in the size of the diﬀerent layers of the convolutional
+neural network, so when performing error transfer; upsam-
+pling is required to make the sizes of the front and back
+layers consistent.
+The trained convolutional neural network is used to
+locate suspicious areas in the sports training image. In order
+to reduce the amount of calculation of the convolutional
+neural network, the algorithm ﬁrst performs the feature
+3
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 5 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+extraction and analysis of the sports training image and then
+calculates the distance between the sports training image
+area and ﬁnds the area with the smallest similarity to com-
+plete the suspicious area location of the sports training
+image.
+The scan scale is the target area motion training image of
+A × B, and the image block U with the size of exe is selected
+as the research object, and the data set of the image block U
+and the actual motion training image is established to form a
+mapping
+relationship.
+Moreover,
+this
+paper
+uses
+the
+mapping function f ðUÞ to extract the image block to obtain
+the M features of the target research object within the win-
+dow range. The expression of the mapping process is
+f U
+ð Þ ⟶MRN:
+ð8Þ
+In the formula, RN represents a real number vector.
+The dimension of the sports training image obtained by
+the mapping is
+W = χ e + 1
+ð
+Þ × e + 1
+ð
+Þ:
+ð9Þ
+In the formula, χ represents the dimension vector.
+The calculation formula of the mapped sports training
+image data vector is [17]
+y = Wf U
+ð Þ × Vi U
+ð Þ:
+ð10Þ
+In the formula, χ represents the ith image feature.
+By analogy, convolution operations are performed on all
+data sets of sports training images, and batch convolutions
+with a dimension of MW can be obtained to complete image
+feature extraction.
+After the feature extraction of the sports training image,
+the similarity of the sports training image area is calculated
+in the fully connected layer of the convolutional neural net-
+work. According to the classiﬁcation results of the sports
+training image, a certain ﬁxed area is randomly selected as
+the reference area, the other areas are numbered, and the
+distance between the diﬀerent areas and the reference area
+is calculated, respectively. The reference area is deﬁned as
+Fi, the target area is deﬁned as F, and the area distance
+can be expressed as [18]
+Ji = yϕ
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+Fi −F
+j
+j
+p
+:
+ð11Þ
+In the formula, ϕ represents the weight vector.
+In this paper, each area obtained by classiﬁcation is used
+as an object in turn to obtain multiple results, and the area
+with the largest distance is selected as the initial distance
+greater than the set threshold (the threshold value in this paper
+is 3.0). Then, this paper merges these regions to generate new
+regions, repeats this process continuously, and ﬁnally locates
+the region with the least similarity, and regards it as a suspi-
+cious region.
+The motion training image features extracted by the con-
+volutional neural network generally have certain redun-
+dancy and other problems, that is, the feature selection is
+not clear, and it is easy to cause errors in the positioning
+results of suspicious regions. To this end, this paper innova-
+tively proposes a feature selection method, which is com-
+bined with the convolutional neural network to make up
+for the shortcomings of the convolutional neural network.
+This paper uses a multievaluation standard fusion method
+to select suspicious area features. The speciﬁc process is as
+follows.
+Start
+Enter the image area
+Output multiple
+classifier
+Give classification
+weight
+Integrate classifier
+output results
+Introduce integration
+rules
+Initialize the multi-
+classifier
+Complete the
+classification
+End
+Figure 1: Multiclassiﬁer training ﬂowchart.
+4
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 6 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+First of all, this paper selects three diﬀerent evaluation
+standards, including the Chi-square test standard, linear
+regression weight standard, and AW-SVM (absolute weight
+of support vector machine). Each evaluation standard corre-
+sponds to a feature sequence, and each sequence is merged
+to generate the ﬁnal feature sequence. According to the fea-
+ture selection criteria, votes are counted and scored for each
+feature by voting. The features are sorted according to the
+score. The feature with the highest score is J, followed by J
+−1, and so on. The ﬁnal score calculation formula for each
+feature is [19]
+S = Ji 〠
+I
+i=1
+〠
+J
+j=1
+Sij:
+ð12Þ
+In the formula, S represents the ﬁnal score of each
+feature.
+When the feature scores are calculated using formula
+(12), they are arranged in order of high and low to obtain
+the feature ranking and realize the feature fusion of multiple
+evaluation criteria.
+In this paper, the feature combination obtained by the
+fusion calculation is a feature subset, denoted as Z. In order
+to select an optimal feature subset, it is necessary to integrate
+multiple feature subsets and then search from them to
+obtain the optimal feature subset. The speciﬁc steps are as
+follows:
+(1) The algorithm generates a feature subset based on
+the result of feature fusion and initializes it
+(2) The algorithm calculates the importance of the orig-
+inal feature subset Z according to formula (12) and
+ranks the elements in the feature subset in turn
+(3) The algorithm selects the worst-ranked feature and
+deletes it. At this time, the feature subset is denoted
+as Z0
+(4) The algorithm repeats the previous step until the
+number
+of
+elements
+in
+the
+feature
+subset
+is
+minimized
+(5) The algorithm outputs the features ﬁnally selected
+After completing the feature selection of the suspicious
+area, the error prediction of the sports training image is car-
+ried out. The selected feature area is used as the target area,
+and the multiple linear regression matrix between the pre-
+diction sample and the training sample is established to real-
+ize the multiple regression prediction of the sports training
+image error. The theoretical derivation process is as follows.
+The feature selection result of the suspicious area of the
+sports training image is used as the target area, and 3 char-
+acteristic pixels in the target area are randomly selected as
+the prediction samples. The algorithm takes these 3 pixels
+as the target and obtains each of the 3 pixels connected to
+the characteristic pixels according to the same prediction
+sample selection method and collectively serves as the train-
+ing sample [20].
+f a,b represents the prediction target pixel, which consti-
+tutes the target prediction sample set, and Y = fy1, y2, y3,
+⋯, yng, f a,b−1′f a−1,b−1′f a−1,b is the training sample pixel con-
+nected to the target pixel, which constitutes the training
+sample set X. The algorithm establishes a multiple linear
+regression matrix between the target prediction sample and
+the training sample, which is expressed as
+f a,b−1
+f a−1,b−1
+f a−1,b
+2
+664
+3
+775 =
+f a,b−2
+f a−1,b−2
+f a−1,b
+f a−1,b−2
+f a−2,b−2
+f a−1,b−1
+f a−1,b−1
+f a−2,b−1
+f a−1,b
+2
+664
+3
+775
+λ1
+λ2
+λ3
+2
+664
+3
+775 +
+σ1
+σ2
+σ3
+2
+664
+3
+775:
+ð13Þ
+In the formula, λi represents diﬀerent multiple linear
+regression coeﬃcients and σi represents diﬀerent residual
+values, which is the approximate replacement value of the
+random disturbance term in the regression calculation.
+Among them, the calculation formula of λi is
+λi = XTX
+À
+Á−1XTY:
+ð14Þ
+In the formula, T is the transpose symbol.
+(6) The algorithm uses f a,b−1, f a−1,b−1, f a−1,b as a new tar-
+get prediction sample, and then the predicted value
+f a,b
+′
+of the target pixel can be obtained
+f a,b
+′
+= S λ1f a,b−1 + λ2f a−1,b−1 + λ3f a−1,b
+À
+Á
+ð15Þ
+(7) The algorithm compares the original target predic-
+tion sample with the new sample prediction value
+and can obtain the error prediction value of the
+sports training image. The calculation formula is as
+follows:
+E1 = round f a,b −f a,b
+′
+
+
+ð16Þ
+(8) Because of the fact that linear regression cannot ﬁt
+the error prediction points well under actual condi-
+tions, the prediction results are prone to certain devi-
+ations. For this reason, the local linear weighting
+method is introduced for analysis, and each predic-
+tion point is given a certain weight near the area to
+be predicted. At this time, the partial derivative of
+the vector formed by the regression coeﬃcient iŝ
+v = XTψX
+À
+Á−1XTψY
+ð17Þ
+In the formula, ψ is the weight matrix.
+5
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 7 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+In the calculation process, a Gaussian kernel is used to
+give each predicted point a certain weight. The correspond-
+ing weight of the Gaussian kernel is [21]
+w = exp
+xT −x
+  
+  
+−2̂v2ϑ
+ 
+!
+:
+ð18Þ
+There is only one parameter ϑ to be determined in the
+Gaussian kernel. The size of the parameter ϑ directly deter-
+mines the weight of the predicted point, so that a more accu-
+rate error prediction value can be obtained. The currently
+commonly used method for determining the Gaussian ker-
+nel parameter ϑ is the cross-validation method, but this
+method cannot handle large-scale data sample calculations.
+Therefore, this paper uses the nature of the kernel function
+and geometric distance to determine the parameter ϑ. This
+method does not need to solve the kernel function and can
+well solve the calculation under a large number of data
+samples.
+In summary, the error prediction algorithm for sports
+training images can be completed. The ﬂow of the algorithm
+proposed in this paper is shown in Figure 2.
+4. Sports Training Performance Prediction
+System Based on Convolutional
+Neural Network
+The sports training performance prediction system of the
+convolutional neural network constructed in this paper is
+shown in Figure 3.
+Based on the above analysis of the functions required by
+the remote cooperative communication module, this paper
+divides the speciﬁc functions of this module, as shown in
+Figure 4. First, it is necessary to set up a server and realize
+the synchronization of information between each client
+through functional modules such as audio, video, and scene
+information synchronization corresponding to the server
+and the client. In addition, a user account management sys-
+tem needs to be set up on the server side to store and man-
+age user account information and to screen and standardize
+the synchronization process of information between clients.
+For example, in VR collaborative training, by recording and
+real-time traversal of member account sequences in the same
+collaborative group, it is ensured that information is only
+transmitted within the collaborative group, thereby ensuring
+information security and saving bandwidth resources.
+In the long-distance communication system, the trans-
+mission of data and ﬁles is realized based on the TCP/IP
+protocol, so it is necessary to have a certain understanding
+of it ﬁrst. The TCP/IP protocol is a collection of protocols.
+Because TCP and IP are the two most important protocols,
+they are collectively referred to as TCP/IP. An important
+concept in the TCP/IP protocol suite is layering, which can
+be divided into the following four layers according to the
+layer: application layer, transport layer, network layer, and
+data link layer. This is similar to the principle of encapsula-
+tion and interface isolation in object-oriented thinking, and
+the purpose is to maintain good maintainability and
+HMD
+Frequency divider
+Topographic database
+Cabin instrument
+A/d changer
+Video splitter
+Video collection card
+Video collection card
+Figure 3: Mixed reality simulator system.
+Start
+Adaptive
+multiclassifier
+construction
+Image area
+classification
+Image region features
+extraction
+Suspicious area
+positioning
+Complete error
+prediction
+Multivariate linear
+regression matrix
+Characteristic subset
+element ranking
+Multiple
+evaluation
+indicators
+The optimal subset of
+features is obtained
+Suspect area image
+feature selection
+Repeated iterations
+End
+Convolutional
+neural network
+training
+Figure 2: Error prediction algorithm of sports training images.
+6
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 8 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+Account management system
+Scene synchronization module
+Audio transmission module
+Video transmission module
+Client telecommunication module
+Video processing
+Audio processing
+Scene information processing
+Server
+end
+Client
+end
+Training function module
+AR guidance subsystem
+VR training subsystem
+Figure 4: System function module division.
+Consumer
+process
+UDP
+ARP
+Hardware
+interface
+RARP
+Consumer
+process
+Consumer
+process
+Consumer
+process
+Socket abstraction layer
+Application
+layer
+Transfer layer
+Network layer
+Link layer
+TCP
+ICMP
+IP
+IGMP
+Figure 5: TCP/IP protocol workﬂow.
+7
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 9 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+START
+Get native IP
+Fill in the IP structure
+Bind socket
+Establish listening
+Be queued for
+connection
+There is a
+connection
+request?
+Accept the
+connection
+Wait for the message
+Processing messages
+Disconnect the
+message?
+Disconnected
+Is there any
+news?
+Have
+disconnected
+message?
+End
+Yes
+No
+Yes
+No
+No
+Yes
+Yes
+(a) Server side
+START
+Get native IP
+Fill in the IP structure
+(Native and server)
+Bind socket
+Link server
+Save the socket
+(use when a message is
+required)
+Wait for the message
+Processing messages
+Disconnected
+Is there any news?
+Have
+disconnected
+message?
+End
+No
+Yes
+No
+Yes
+Yes
+(b) Client
+Figure 6: Application layer socket communication process.
+8
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 10 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+scalability between layers. As shown in Figure 5, the work-
+ﬂow is as follows. The application layer, that is, the applica-
+tion program based on the operating system transmits
+information such as data and requests to the transmission
+layer through the programming interface socket encapsu-
+lated by the system. The transport layer converts it into the
+corresponding message format through the deﬁnition in
+the TCP or UDP protocol, and then, the network layer adds
+a source port and a destination port to the message, that is,
+the endpoint address representing the sending location and
+the endpoint address representing the receiving location.
+Finally, through the link layer network hardware link, such
+as network cable and router, the information is sent to the
+information receiver, and the receiver uses the reverse pro-
+cess to interpret it.
+In the four-layer model of the TCP/IP protocol, the
+transport layer, network layer, and data link layer have
+existed as hardware or system drive environments for system
+development. Therefore, we only need to deﬁne and imple-
+ment the communication process between the server and
+the client based on the application layer. In the remote com-
+munication system based on the C/S architecture, the trans-
+mission of data and ﬁles is usually established on socket to
+realize data communication. The speciﬁc operation ﬂow of
+the two in the communication process is shown in
+Figure 6. First, the server establishes a socket and starts lis-
+tening. When it hears a connection request from a client, it
+establishes a connection and enters the thread function at
+the same time. In the thread function, the server receives
+the message sent from the client and processes it according
+to its type. After the client creates the socket, it sends a con-
+nection request to the server. After the connection is suc-
+cessful, the socket descriptor is saved.
+This paper conducts regression analysis on the model of
+this paper and calculates the prediction eﬀect of sports train-
+ing performance based on the convolutional neural network.
+First of all, this paper conducts regression analysis on the
+model of this paper in two dimensions and counts the rela-
+tionship between sports training and time, and the results
+are shown in Figure 7.
+From the above research, the sports training perfor-
+mance prediction application model based on the convolu-
+tional neural network proposed in this paper meets the
+requirements of time series, so it has certain feasibility in
+time series. On this basis, the model proposed in this paper
+is extended to spatial prediction, that is, the input video
+70
+100
+90
+80
+60
+800
+700
+600
+500
+400
+300
+200
+100
+0
+Figure 7: The eﬀect of the sports training performance prediction system based on convolutional neural network (time dimension).
+70
+100
+90
+80
+60
+800
+700
+600
+500
+400
+300
+200
+100
+0
+Figure 8: The eﬀect of the sports training performance prediction system based on the convolutional neural network (spatial dimension).
+9
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 11 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+sequence is combined with the time sequence for prediction,
+and the result is shown in Figure 8.
+Through the above research, we can see that the sports
+training performance prediction system based on the convo-
+lutional neural network proposed in this paper basically
+meets the basic requirements of system operation. On this
+basis, the practical eﬀect of the system model of this paper
+is veriﬁed. Through multiple sets of experiments, this
+paper evaluates the sports training feature recognition and
+the sports training performance prediction eﬀect of the
+sports training performance prediction system based on
+the convolutional neural network. The results are shown in
+Tables 1 and 2.
+From the above research, we can see that the sports
+training performance prediction system based on the convo-
+lutional neural network proposed in this paper has good
+practical eﬀects.
+5. Conclusion
+In recent years, with the continuous development of com-
+munication, artiﬁcial intelligence, and robotics, various
+robots have appeared in people’s daily lives, and the ways
+of interacting with robots are becoming more and more
+diverse. The traditional method adopts the contact method
+and conﬁgures the mouse, keyboard, or touch screen for
+the user. However, with the development of computer vision
+and speech recognition technology, the interaction method
+has become more natural. People can use limbs, voice, ges-
+tures, etc. to control the robot to complete the corresponding
+work. The sports training process can also be assisted by
+intelligent methods and can be combined with actual condi-
+tions for performance prediction. Before the error prediction
+of the sports training image, this paper classiﬁes the sports
+training image area, reﬁnes the image into diﬀerent areas,
+ﬁnds the suspicious area, and completes the error prediction.
+Finally, this paper combines the convolutional neural net-
+work algorithm to construct a sports training performance
+prediction system to improve the eﬀect of sports training
+and provide a theoretical reference for subsequent related
+research.
+Data Availability
+The data used to support the ﬁndings of this study are
+included within the article.
+Conflicts of Interest
+The authors declare that they have no conﬂicts of interest.
+References
+[1] J. Xu, K. Tasaka, and M. Yamaguchi, “Fast and accurate whole-
+body pose estimation in the wild and its applications,” ITE
+Transactions on Media Technology and Applications, vol. 9,
+no. 1, pp. 63–70, 2021.
+[2] G. Szűcs and B. Tamás, “Body part extraction and pose estima-
+tion method in rowing videos,” Journal of Computing and
+Information Technology, vol. 26, no. 1, pp. 29–43, 2018.
+[3] R. Gu, G. Wang, Z. Jiang, and J. N. Hwang, “Multi-person
+hierarchical 3d pose estimation in natural videos,” IEEE Trans-
+actions on Circuits and Systems for Video Technology, vol. 30,
+no. 11, pp. 4245–4257, 2020.
+[4] M. Nasr, H. Ayman, N. Ebrahim, R. Osama, N. Mosaad, and
+A. Mounir, “Realtime multi-person 2D pose estimation,”
+International Journal of Advanced Networking and Applica-
+tions, vol. 11, no. 6, pp. 4501–4508, 2020.
+[5] N. T. Thành and P. T. Công, “An evaluation of pose estimation
+in video of traditional martial arts presentation,” Journal of
+Research and Development on Information and Communica-
+tion Technology, vol. 2019, no. 2, pp. 114–126, 2019.
+[6] I. Petrov, V. Shakhuro, and A. Konushin, “Deep probabilistic
+human pose estimation,” IET Computer Vision, vol. 12, no. 5,
+pp. 578–585, 2018.
+Table 2: The prediction eﬀect of sports training performance of the
+system proposed in this paper.
+No.
+Forecast
+accuracy
+No.
+Forecast
+accuracy
+No.
+Forecast
+accuracy
+1
+91.51
+15
+88.53
+29
+83.46
+2
+80.69
+16
+84.20
+30
+91.04
+3
+85.60
+17
+83.05
+31
+92.28
+4
+90.58
+18
+91.87
+32
+89.57
+5
+91.51
+19
+85.14
+33
+87.93
+6
+86.76
+20
+90.78
+34
+88.78
+7
+92.56
+21
+92.26
+35
+86.92
+8
+85.22
+22
+83.64
+36
+80.14
+9
+84.55
+23
+92.87
+37
+80.27
+10
+82.51
+24
+87.38
+38
+92.98
+11
+87.73
+25
+86.45
+39
+90.18
+12
+91.40
+26
+80.77
+40
+80.46
+13
+86.24
+27
+86.16
+14
+90.57
+28
+90.80
+Table 1: The sports training feature recognition eﬀect of the system
+proposed in this paper.
+No.
+Recognition
+accuracy
+No.
+Recognition
+accuracy
+No.
+Recognition
+accuracy
+1
+96.85
+15
+92.39
+29
+92.46
+2
+96.28
+16
+95.36
+30
+95.91
+3
+94.61
+17
+96.67
+31
+92.07
+4
+93.16
+18
+93.63
+32
+95.46
+5
+93.03
+19
+92.33
+33
+96.63
+6
+91.29
+20
+95.74
+34
+92.97
+7
+94.60
+21
+95.02
+35
+95.48
+8
+95.12
+22
+93.69
+36
+92.22
+9
+95.94
+23
+92.60
+37
+96.28
+10
+91.76
+24
+91.21
+38
+92.47
+11
+95.07
+25
+96.20
+39
+94.64
+12
+91.82
+26
+94.56
+40
+94.92
+13
+91.66
+27
+93.42
+14
+93.39
+28
+94.75
+10
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 12 =====
+
+RETRACTED
+RETRACTED
+RETRACTED
+[7] G. Hua, L. Li, and S. Liu, “Multipath aﬃnage stacked—hour-
+glass networks for human pose estimation,” Frontiers of Com-
+puter Science, vol. 14, no. 4, pp. 1–12, 2020.
+[8] K. Aso, D. H. Hwang, and H. Koike, “Portable 3D human pose
+estimation for human-human interaction using a chest-
+mounted ﬁsheye camera,” in In Augmented Humans Confer-
+ence 2021, pp. 116–120, Association for Computing Machin-
+ery, New York, NY, United States, 2021.
+[9] D. Mehta, S. Sridhar, O. Sotnychenko et al., “VNect: real-time
+3D human pose estimation with a single RGB camera,” ACM
+Transactions on Graphics (TOG), vol. 36, no. 4, pp. 1–14, 2017.
+[10] S. Liu, Y. Li, and G. Hua, “Human pose estimation in video via
+structured space learning and halfway temporal evaluation,”
+IEEE Transactions on Circuits and Systems for Video Technol-
+ogy, vol. 29, no. 7, pp. 2029–2038, 2019.
+[11] S. Ershadi-Nasab, E. Noury, S. Kasaei, and E. Sanaei, “Multiple
+human 3D pose estimation from multiview images,” Multime-
+dia Tools and Applications, vol. 77, no. 12, pp. 15573–15601,
+2018.
+[12] X. Nie, J. Feng, J. Xing, S. Xiao, and S. Yan, “Hierarchical con-
+textual reﬁnement networks for human pose estimation,” IEEE
+Transactions on Image Processing, vol. 28, no. 2, pp. 924–936,
+2019.
+[13] Y. Nie, J. Lee, S. Yoon, and D. S. Park, “A multi-stage convolu-
+tion machine with scaling and dilation for human pose estima-
+tion,” KSII Transactions on Internet and Information Systems
+(TIIS), vol. 13, no. 6, pp. 3182–3198, 2019.
+[14] A. Zarkeshev and C. Csiszár, “Rescue method based on V2X
+communication and human pose estimation,” Periodica Poly-
+technica Civil Engineering, vol. 63, no. 4, pp. 1139–1146, 2015.
+[15] W. McNally, A. Wong, and J. McPhee, “Action recognition
+using deep convolutional neural networks and compressed
+spatio-temporal pose encodings,” Journal of Computational
+Vision and Imaging Systems, vol. 4, no. 1, pp. 3–3, 2018.
+[16] R. G. Díaz, F. Laamarti, and A. El Saddik, “DTCoach: your dig-
+ital twin coach on the edge during COVID-19 and beyond,”
+IEEE Instrumentation & Measurement Magazine, vol. 24,
+no. 6, pp. 22–28, 2021.
+[17] A. Bakshi, D. Sheikh, Y. Ansari, C. Sharma, and H. Naik, “Pose
+estimate based yoga instructor,” International Journal of
+Recent Advances in Multidisciplinary Topics, vol. 2, no. 2,
+pp. 70–73, 2021.
+[18] S. L. Colyer, M. Evans, D. P. Cosker, and A. I. Salo, “A review
+of the evolution of vision-based motion analysis and the inte-
+gration of advanced computer vision methods towards devel-
+oping a markerless system,” Sports Medicine-Open, vol. 4,
+no. 1, pp. 1–15, 2018.
+[19] I. Sárándi, T. Linder, K. O. Arras, and B. Leibe, “MeTRAbs:
+metric-scale truncation-robust heatmaps for absolute 3D
+human pose estimation,” IEEE Transactions on Biometrics,
+Behavior, and Identity Science, vol. 3, no. 1, pp. 16–30, 2021.
+[20] A. Azhand, S. Rabe, S. Müller, I. Sattler, and A. Heimann-Stei-
+nert, “Algorithm based on one monocular video delivers
+highly valid and reliable gait parameters,” Scientiﬁc Reports,
+vol. 11, no. 1, pp. 1–10, 2021.
+[21] J. Xu and K. Tasaka, “[Papers] Keep your eye on the ball:
+detection of kicking motions in multi-view 4K soccer videos,”
+ITE Transactions on Media Technology and Applications,
+vol. 8, no. 2, pp. 81–88, 2020.
+11
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/7295833, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

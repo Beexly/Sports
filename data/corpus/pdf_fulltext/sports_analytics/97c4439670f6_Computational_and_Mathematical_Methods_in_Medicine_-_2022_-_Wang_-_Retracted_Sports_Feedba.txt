@@ -1,0 +1,1329 @@
+SOURCE: C:\Users\Garrett\Downloads\Computational and Mathematical Methods in Medicine - 2022 - Wang - Retracted  Sports Feedback System Based on Video Digital.pdf
+NAME: Computational and Mathematical Methods in Medicine - 2022 - Wang - Retracted  Sports Feedback System Based on Video Digital.pdf
+SHA256: 97c4439670f61331898905a62f30f31636abf7370ace33c860614192286a2397
+TOPIC: sports_analytics
+PAGES_IN_MANIFEST: 11
+EXTRACTED_CHARS: 45890
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Retraction
+Retracted: Sports Feedback System Based on Video
+Digital Processing
+Computational and Mathematical Methods in Medicine
+Received 11 July 2023; Accepted 11 July 2023; Published 12 July 2023
+Copyright © 2023 Computational and Mathematical Methods in Medicine. This is an open access article distributed under the
+Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium,
+provided the original work is properly cited.
+This article has been retracted by Hindawi following an investi-
+gation undertaken by the publisher [1]. This investigation has
+uncovered evidence of one or more of the following indicators
+of systematic manipulation of the publication process:
+(1) Discrepancies in scope
+(2) Discrepancies in the description of the research
+reported
+(3) Discrepancies between the availability of data and
+the research described
+(4) Inappropriate citations
+(5) Incoherent, meaningless and/or irrelevant content
+included in the article
+(6) Peer-review manipulation
+The presence of these indicators undermines our conﬁ-
+dence in the integrity of the article’s content and we cannot,
+therefore, vouch for its reliability. Please note that this notice
+is intended solely to alert readers that the content of this arti-
+cle is unreliable. We have not investigated whether authors
+were aware of or involved in the systematic manipulation
+of the publication process.
+Wiley and Hindawi regrets that the usual quality checks did
+not identify these issues before publication and have since put
+additional measures in place to safeguard research integrity.
+We wish to credit our own Research Integrity and
+Research Publishing teams and anonymous and named
+external researchers and research integrity experts for con-
+tributing to this investigation.
+The corresponding author, as the representative of all
+authors, has been given the opportunity to register their
+agreement or disagreement to this retraction. We have kept
+a record of any response received.
+References
+[1] L. Wang, “Sports Feedback System Based on Video Digital Pro-
+cessing,” Computational and Mathematical Methods in Medi-
+cine, vol. 2022, Article ID 2859567, 10 pages, 2022.
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2023, Article ID 9830141, 1 page
+https://doi.org/10.1155/2023/9830141
+
+
+===== PAGE 2 =====
+
+RETRACTED
+Research Article
+Sports Feedback System Based on Video Digital Processing
+Lei Wang
+Department of Physical Education, Tangshan Normal University, Tangshan, 063000 Hebei, China
+Correspondence should be addressed to Lei Wang; tsgzq8875@tstc.edu.cn
+Received 25 March 2022; Revised 22 April 2022; Accepted 3 May 2022; Published 16 June 2022
+Academic Editor: Ahmed Faeq Hussein
+Copyright © 2022 Lei Wang. This is an open access article distributed under the Creative Commons Attribution License, which
+permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+The current sports feedback system has high application value and is widely used in physical education courses, but it has
+problems such as large feedback error, long response time, and incomplete data, leading to poor eﬀect of sports feedback
+system. In order to improve the eﬀectiveness of sports feedback system, a sports feedback system based on video digital
+processing is designed. By constructing the overall architecture of video digital sports feedback system, the positioning module,
+interface module, power supply circuit module, sampling module, input module, signal extraction module, and video digital
+processing
+module
+are
+designed.
+Using
+information
+communication
+mechanism,
+TCP/IP
+network
+protocol,
+serial
+communication, and shared memory to improve video digital processing, experimental results show that the designed system
+has good error convergence of 0.1, short response time of 32 s, and high data integrity of 94%, which has strong practicability.
+1. Introduction
+Physical education curriculum is an important carrier for
+students to learn various physical education skills. However,
+due to the professional characteristics of physical education
+curriculum, no matter how to improve the blood adding
+classroom links, it cannot change the relatively monotonous
+current situation of physical education teaching content. The
+national physical education curriculum standard requires
+the combination of information technology and physical
+education teaching, which is the general trend of physical
+education teaching reform. I do not think physical education
+teachers should conduct in-depth research and practice in
+this direction [1]. At present, information technologies
+closely related to physical education include Internet of
+things technology, wearable intelligent technology, VR tech-
+nology, and sports feedback system. However, software plat-
+form developers in education pay more attention to the
+research of other disciplines and invest less in the research
+of information technology in the ﬁeld of sports. Generally
+[2], the traditional sports model has the characteristics of
+“one size ﬁts all.” Teachers are used to guiding students to
+participate in sports in the form of gymnastics and running,
+and then aﬀected by the diﬀerence of students’ physical
+quality, this sports model is often diﬃcult to eﬀectively
+supervise the sports behavior of diﬀerent students, students’
+sports are only limited to the classroom, and it is diﬃcult to
+give full play to the eﬀectiveness of sports. Therefore, a
+sports feedback system based on video digital processing is
+proposed and designed.
+2. Overall System Structure
+In the design of the sports feedback system, ﬁrstly, the overall
+architecture of the system is designed and shows the overall
+architecture of the system in the overall architecture design.
+The design of the whole sports feedback system is realized
+by using the system development method of multiprocess
+and multithread on the computer. It includes user information
+database, data logging/storage, feature extraction and classiﬁ-
+cation algorithms, writing and testing, control and feedback
+interface display. The interface framework of the sports feed-
+back system is shown in Figure 1. The black arrow in the ﬁgure
+indicates the calling direction, and the double-line summary
+arrow represents the control and data transmission direction
+between modules [3–7]. When sports feedback is carried out,
+the process of data acquisition, storage and signal processing,
+feedback, and control will be started. These three processes
+constitute the whole sports feedback system. In the process
+of data recording, storage, and signal processing, CPU
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2022, Article ID 2859567, 10 pages
+https://doi.org/10.1155/2022/2859567
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 3 =====
+
+RETRACTED
+multithreading mechanism is used to start an EEG data
+recording, storage thread, and signal processing thread. The
+data acquisition thread accumulates and collects data and pro-
+vides accurate sports feedback timing function for the feed-
+back system through the sampling time interval of the
+ampliﬁer, including preparation time, task time, and rest time.
+When the data acquisition reaches the accumulation of task
+time window, the data will be shared to the signal processing
+thread by the method of synchronization between sports
+threads to extract the features and classify the sports data.
+According to the selected feedback mode, in the feedback
+and control process, the classiﬁer output results and collected
+sports data are transmitted to the feedback and control process
+through the message mechanism of the computer and the
+communication mode of shared memory [8–11]. The feed-
+back mode and device control process are responsible for the
+presentation of graphics interface and the transmission of con-
+trol commands. When the training is over, close the whole
+program, and all processes and threads in the program will
+be destroyed. The feedback system will automatically save
+the data during the training and store it in the disk for oﬄine
+analysis.
+The block diagram shown in Figure 1 shows the sports
+feedback system interface. The speciﬁc task ﬂow of each
+experiment includes sports oﬄine feedback and sports
+online feedback test training. The oﬄine training is mainly
+to obtain the sports parameters, ﬁlter parameters, and LDA
+model parameters of the tested speciﬁc frequency band and
+then load these parameters for test training during online
+test [12]. Among them, the oﬄine training will carry out
+the transmission sports feedback task, and the online test
+training will carry out the sports tasks under diﬀerent feed-
+back modes.
+3. Hardware Design
+3.1. Positioner Module. The positioner uses a large capacity
+mobile battery of 6000 Ma and can work for 6000 days with
+the support of MM32L073PF low-power single-chip micro-
+computer. In addition, the positioner has 4 relocation cali-
+bration function, with an accuracy of 99.99%, so as to
+avoid wrong positioning and ensure the high eﬃciency of
+the positioning system [13–15]. The positioner has built-in
+IPX5 waterproof and antielectric function, which can elimi-
+nate all external interference and ensure the accuracy of
+positioning information. The most important thing is that
+the locator has 5.4 million full network coverage of the base
+station and can provide full wireless signal coverage for any
+remote area. The circuit diagram of the positioner is shown
+in Figure 2 below.
+3.2. Interface Design. In the hardware design, the access of
+diﬀerent modules is very important. Therefore, the interface
+is designed to facilitate the eﬀective access of other hardware.
+In the hardware area of the wide area real-time precision
+positioning system, the correlation of various devices is very
+important. Therefore, this paper specially designs diﬀerent
+types of interfaces to complete the device connection, so as
+to ensure the eﬃciency of the system and the security of
+information transmission [16]. In the device interface, con-
+sidering the requirements of hardware and software area,
+this paper mainly designs mobile interface, intelligent inter-
+face, and RTCM interface. The mobile port is e-SATA,
+which has a high transmission speed. The smart port is an
+HDMI port. The model is TEVA0R4V05D4X. The junction
+capacitance is 0.4 pF,
+and
+the package
+is DFN2510.
+ADG333ABRSZ-REEL multiplexer is selected for RTCM
+interface. The interface is shown in Figure 3 below.
+According to Figure 3, all interfaces comply with the dif-
+ferential parameter broadcasting protocol. In order to facili-
+tate the information call between various devices, all
+interfaces have the authority to automatically change the
+data format, and the format is uniﬁed. Mobile interface
+and intelligent interface are the most common interfaces.
+The main diﬀerence is that they are reasonably allocated
+according to the functions of devices [17, 18]. The data
+transmission rate of this interface can reach 700 bps. The
+interface transmission frequency band adopts B3 frequency
+band, and the working frequency of the interface is
+3700 MHz. RTCM interface is used for wireless hopping in
+hardware area and software area. The modulation mode of
+the interface is BPSK, the transmission bandwidth is
+20 MHz,
+and
+the
+information
+transmission
+rate
+is
+2000 BPS, which is used for precision positioning service.
+3.3. Power Module Circuit. The power module of the system
+is mainly composed of rectiﬁer circuit, coil, and power chip.
+There is a power module NAMO3S06-A non-isolated DC-
+DC module with high density, high eﬃciency and high inte-
+gration. In the process of system operation, it has the advan-
+tages of input undervoltage protection, output overvoltage
+protection, output overcurrent protection, output short cir-
+cuit protection, and overtemperature protection. The circuit
+of the power module is shown in Figure 4.
+As shown in Figure 4, the input of the power module is
+directly connected with AC voltage. AC voltage ﬁrst passes
+through the rectiﬁer bridge. After AC passes through the
+rectiﬁer bridge, DC voltage with uneven waveform is gener-
+ated. The DC voltage is connected to the wire package. The
+transformer is composed of three wire packages [19]. The
+decibels are wire package 1, wire package 2, and wire pack-
+age 3. The working cycle is divided into two parts: on and
+HDMI port
+Interface 
+module
+Signal extraction
+module 
+Input module
+PC
+Positioning 
+module
+Power
+circuit
+module 
+DC-DC
+module 
+RS232 serial port
+Sampling
+module 
+Video digital
+processing module 
+Server module
+Figure 1: Structure block diagram of the sports feedback system.
+2
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 4 =====
+
+RETRACTED
+oﬀ. Conduction cycle: when wire package 1 is connected for
+the ﬁrst time, electromagnetic induction is generated due to
+DC from scratch. The electromotive force causes wire pack-
+age 2 and wire package 3 to generate a voltage. The induced
+voltage generated by wire package 2 is connected to the
+VDD end of VIPER22A chip to supply power to the chip.
+At the same time, the induced electromotive force generated
+by wire package 3 generates a DC voltage with good wave-
+form after secondary tube and π rectiﬁcation. One end of
+the voltage is connected to the input end of the optocoupler,
+and the other end is matched with the resistance on TL431
+to form a zener diode. The input voltage of the optocoupler
+is compared with the voltage value of the input terminal of
+TL431. If the voltage value of the former is relatively large,
+the optocoupler is on, and the optocoupler is not on alone.
+The output end of the optocoupler is connected to the FB
+end of vip22a to control the conduction of the drain. Thus,
+the input end of the input wire package 1 is grounded and
+can be turned on [20]. This is a complete conduction. In
+addition, when the voltage value generated by electromag-
+netic induction is greater than the target output voltage,
+the voltage at the output end of TL431 will be greater than
+the output voltage of wire package 3, so that the optocoupler
+is turned oﬀ. At this time, the feedback input FB voltage of
+vip22a is 0, and the chip cannot be used. The wire package
+1 cannot be turned on; so, the induced electromotive force
+cannot be generated, and the output voltage of the wire
+package 3 decreases. Let us talk about the shutdown cycle.
+When wire package 1 completes a voltage input, at this time,
+the induced electromotive force generated by wire package 2
+and wire package 3 gradually attenuates because the DC
+voltage cannot generate electromagnetic induction in the
+transformer coil. When package 2 attenuates, the VDD
+power supply voltage of vip22a attenuates. When package
+3 attenuates, the voltage at the feedback input FB terminal
+of vip22a also attenuates accordingly. At this time, the wire
+package 1 cannot realize the path with the ground wire,
+and the voltage of the wire package 1 is turned oﬀ. After
+turning oﬀfor a moment, the transformer package returns
+to the initial state. At this time, the output voltage of the rec-
+tiﬁer bridge is connected to package 1 again, and the starting
+work is repeated [21]. Repeat the operation at a certain range
+of frequencies to form a self-excitation circuit. Thus, the
+source end of the wire package passes through π rectiﬁcation
+to produce stable 12VDC. 12VDC is converted into 5VDC
+through the voltage transformation of 7805 chip.
+Moreover, the input voltage of the voltage regulator is a
+0-300 V converted AC, and the working range of the voltage
+regulator is 90v-280v. Therefore, the power rectiﬁer circuit
+must stably supply power to the single chip microcomputer
+control circuit at the lowest 90 V. The self-excited oscillation
+circuit can meet the secondary requirements.
+3.4. Sampling Circuit. The sampling circuit chooses embed-
+ded ﬁreﬂy-RK3399 ARM motherboard, which has the char-
+acteristics of high performance, low-cost, and ground power
+consumption.
+ARM
+embedded
+motherboard
+has
+fast
+computing speed and short development cycle. High-end
+embedded motherboard based on ARM architecture greatly
+improves
+the
+computing
+speed
+and
+can
+meet
+the
+INPUT
+ADJ/GND
+VOUT
+GND
+Vm
+Vout
+VIN
+ON/OFF
+NC
+Feccback
+Cboost
+VOUT
+LM2676
+2
+1
+3
+4
+5
+6
+7
+8
+9
+SS14
+SS14
+D7
+SS14
+D5
+D6
+R1
+4.7K
+VCC
+C6
+10𝜇F
+GND
+GND
+GND
+GND
+GND
+GND
+GND
+GND
+GND
+C2
+47𝜇F/16V
+C3
+47𝜇F/16V
+C4
+47𝜇F/16V
+C5
+47𝜇F/16V
+C7
+47𝜇F/16V
+C8
+47𝜇F/16V
+C9
+47𝜇F/16V
+L1
+10
+11
+3.3V/3A
+Figure 2: Circuit diagram of positioner.
+STM-N
+AUG
+AU-4
+VC-4
+AU-3
+VC-5
+TUG
+TUG
+TU-3
+TU-2
+TU-1
+VC-3
+VC-2
+VC-1
+TUG
+TU-5
+TU-6
+VC-6
+VC-7
+Mobile interface
+Intelligent interface
+RTCM interface
+Figure 3: Hardware interface.
+3
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 5 =====
+
+RETRACTED
+requirements of sports feedback system. The sampling cir-
+cuit is shown in Figure 5.
+Figure 5 shows the A/D sampling circuit of the voltage
+regulator composed of two-stage operational ampliﬁer. The
+ﬁrst stage is the voltage follower. After resistance voltage
+division, 5 V DC voltage becomes 3 V DC voltage input oper-
+ational ampliﬁer, and the output voltage is still 3 V. The volt-
+age is used as the voltage reference and input to the “+”
+terminal of the second stage operational ampliﬁer. The sec-
+ond stage operational ampliﬁer is negative feedback. The
+output voltage of the operational ampliﬁer and the wallpaper
+of the input voltage at the “+” end can be matched according
+to the resistance [22]. After resistance matching, take
+220 V AC input as an example, the output voltage is
+1 V AC after the proportion is reduced. Then, due to the ris-
+ing DC voltage of “+” stage, the output voltage is ﬁnally the
+AC voltage with 1.5 V as the horizontal axis. After ﬁltering, it
+is input into the A/D sampling port of single chip micro-
+computer. This voltage is completely within the readable
+range of stc15 single chip microcomputer.
+In addition, in the sampling process, an external AC
+transformer is connected to convert the input AC current
+value into AC voltage value, which is input into the A/D
+sampling inlet of single chip microcomputer after opera-
+tional ampliﬁer ﬁltering [23]. However, it is ﬁltered before
+entering the A/D port.
+3.5. Input Module. Input module choose OMron PLC com-
+munication module CP1W-CIF01, 232 communication
+port, equipped with master station and slave station func-
+tion, each master station control up to 32000 points. In the
+input module, it is necessary to complete eﬀective video cap-
+ture, light color separation, parity ﬁeld judgment [24], sys-
+tem judgment, and so on. The frame diagram of input
+module is shown in Figure 6.
+The function of video input is clock domain isolation to
+complete the clock domain conversion of the input clock
+domain video clock. After the clock domain isolation is
+completed, the synchronous extraction of data signals is car-
+ried out, because the video information is in the synchroni-
+zation byte, that is, the timing reference byte. After
+extracting the synchronization byte, the state judgment
+module judges that it is a pal or NTSC TV signal and com-
+pletes the judgment of base pair ﬁeld. The test screen module
+is actually a ﬁxed array, which stores a user-deﬁned test
+image for detecting and debugging the system [25]. MUX
+multiplexer judges whether to output video signal or test sig-
+nal according to the control signal, and its output is sent to
+the eﬀective data extraction module. The extraction module
+extracts the eﬀective video signal according to the informa-
+tion of TV system and parity ﬁeld, separates the brightness
+data and chroma data, and transmits it to the back-end pro-
+cessing module [26].
+3.6. Synchronous Signal Extraction Module. The synchro-
+nous signal extraction module includes SN74LS194N shift
+register and LM293ADR TI diﬀerential comparator. The
+synchronization signal extraction module synchronizes
+according to the timing reference signal carried in the stan-
+dard video data. The timing reference byte in the synchroni-
+zation byte contains important video information, such as
+the real point of each frame and the starting point of a
+new line [27]. The extracted synchronization bytes are char-
+acterized by synchronization ﬂag and then sent to the back-
+end state analysis module for analysis. For most video
+decoding chips, the output format uses 656 formats [28].
+CND
+f/280V
+CND
+DCI
+10aF400V
+100K
+102KV
+FR107
+D5
+SCURCE
+SCURCE
+FB
+VDO
+DRAIN
+DRAIN
+DRAIN
+DRAIN
+CND
+CND
+C3
+102
+CND
+C4
+104
+BC4
+10aF50V
+R2
+100R
+D4
+FR107
+CND
+T1
+Trase3
+SB_3100
+D2
+470UF/35V
+FC2
++
+9.1K
+R10
+CND
+CND
+C5
+102
+U1
+R3
+R4
+R8
+104
+270R
+13C
+ZD1
+TL431
+2.7K
+R6
+10K
+ZD1
+GND
+1C2
+1M7305
+CND
+CND
+EC5
+1aF
++5V
++BC3
+420UFG5V
++12V
+CND
+R1
+C1
+VIN
+Vell
+Figure 4: Power module circuit diagram.
+4
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 6 =====
+
+RETRACTED
+656 format is a kind of video output format of international
+Telecommunication Union protocol, which is less than the
+bit output of 601 format for decoding video signal of sports
+feedback system, and can reduce the response time of the
+system. 656 format does not need synchronization signal,
+through serial data transmission, ﬁrst Y, then UV, line ﬁeld
+synchronization signal embedded in the data stream, and the
+output rate is twice as fast as 601.
+4. Software Design of Feedback System Based
+on Video Digital Processing
+Since the goal of sports feedback system is to improve the
+subjects’ sports performance ability and acceleration ability,
+the corresponding characteristics will be reﬂected in the
+design of feedback interface and the way of sports control
+[29]. Therefore, after the collection and processing of sports
+data, the system needs to transmit the sports data and clas-
+siﬁcation results to diﬀerent feedback modes, so as to intui-
+tively and vividly show the sports state, so that the
+participants can independently adjust the changes of their
+own sports laws, so as to achieve the purpose of sports feed-
+back system. In order to improve the adaptability of the sys-
+tem, the sports feedback system develops and reserves a
+variety of ﬂexible feedback scenarios and control modes
+[30]. Therefore, the sports feedback system uses interprocess
+information communication mechanism, TCP/IP network
+protocol, serial port communication, and shared memory
+to design and reserve the receiving channel of the system
+to realize the real-time communication of feedback and con-
+trol process [31]. Diﬀerent feedback modes in the sports
+feedback system will select diﬀerent feedback modes and
+classiﬁer output results as feedback information according
+to the needs of the actual scene; so, this information is
+closely related to the sports ability of participants [32].
+As a feedback system widely describing objective objects,
+it is generally expressed as follows:
+_xi = f i xi+1, Xi
+ð
+Þ,
+_xn = f n u, Xn
+ð
+Þ, i = 1, ⋯, n,
+(
+ð1Þ
+where x = ½x1, x2,: ⋯, xnT is the system state, Xi = ðx1,
+x2,: ⋯, xnÞ, and can be detected: f i is the known smooth
+function, f n is a continuous function, and u ∈R is the con-
+trol input to be designed. Compared with the general non-
+linear strict feedback system, the system state and control
+input u are aﬃne structure, while the system state and con-
+trol input u of sports feedback system are nonaﬃne struc-
+ture, and the processor is more complex. Therefore, many
+controller design schemes applied to feedback system cannot
+be directly applied to feedback system [33].
+Therefore, this paper designs the software with the help of
+video digital processing technology. During video digitization,
+the image is obtained by sampling and digitizing the tradi-
+tional image or video tape analog signal. If the plane image
+is expressed as a continuous two-dimensional function,
+f x, y
+ð
+Þ =
+f red x, y
+ð
+Þ, f green x, y
+ð
+Þ, f blue x, y
+ð
+Þ
+n
+o
+:
+ð2Þ
++5V
+R11
+15K
+GND
+R12
+10K
+C11
+106
+C12
+104
++
+2
+3
+4
+GND
+=
+U11A
+1
++5V
+LM324
+Vref_2
+Vref_2
+R35
+7151
+N
+R34
+R33
+1004
+100410
+L-out
+R32
+R31
+1004
+1004 9
+R36
+7151
++
+U11C
+LM324
+1K
+R37
+8
+C31
+473
+1
+2
+ZD31
+4.7V
+AD_Lout
+GND
+AD Lout
+Vref_2
+R25
+7151
+N
+R24
+R23
+1004
+1004 5
+L-in
+R22
+R21
+1004
+1004 6
+R26
+7151
++
+U11B
+LM324
+1K
+R27
+7
+C21
+473
+1
+2
+ZD21
+4.7V
+AD_Lin
+GND
+AD Lin
+Vref_2
+R44
+1502
+R43
+150212
+R42
+1502 13
+R45
+1502
++
+U11D
+LM324
+1K
+R46
+14
+C31
+473
+1
+2
+ZD31
+4.7V
+AD_Corrent
+GND
+AD_Current
+1
+2
+H2
+Current
+R41
+51
+−
+−
+−
+−
+Figure 5: sampling circuit diagram.
+5
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 7 =====
+
+RETRACTED
+Then, the video digitized image is an approximate repre-
+sentation of continuous images, which is usually represented
+by a matrix composed of the values of sampling points:
+f x, y
+ð
+Þ =
+f 0, 0
+ð
+Þ
+f 1, 0
+ð
+Þ
+⋮
+f N −1, 0
+ð
+Þ
+f 0, 1
+ð
+Þ
+f 1, 1
+ð
+Þ
+⋮
+f N −1, 1
+ð
+Þ
+⋯
+⋯
+⋯
+⋯
+f 0, M −1
+ð
+Þ
+f 1, M −1
+ð
+Þ
+⋮
+f N −1, M −1
+ð
+Þ
+2
+666664
+3
+777775
+:
+ð3Þ
+Each sampling unit is called a pixel, and the brightness of
+the pixel is expressed in gray value. The gray value is divided
+into 256 levels, the darkest is 0, and the brightest is 255. A
+video is digitized into image elements composed of square
+grids. Each grid has a pile of coordinates, one representing
+its row value and the other representing its column value
+[34]. The line value starts from the leftmost side of the video,
+and the marker word 0~n represents the maximum value in
+the line value. Similarly, the column value is set to 0 from
+the top. Move down to the m value, and M represents the
+number of all columns of the image.
+The so-called video digital processing is the behavior of
+processing video information to meet people’s visual psychol-
+ogy or application needs. It uses a series of operations to
+change the pixels of the video to achieve a speciﬁc goal [35].
+It includes video transformation, video enhancement, video
+restoration, video coding, video registration, video analysis
+and video feature extraction, and video segmentation.
+Assuming that the video is N × M dimensional array, X
+and Y represent the video signals represented by two types
+of tasks A and B, respectively, where m is the derivative of
+video signal acquisition and N is the number of sampling
+time points. Therefore, the video signal represented by each
+time point is represented as a point in m-dimensional ﬁnite
+real inner product space, which can also be called a spatial
+pattern. For the video signal X represented by task A, we
+can conclude that its standardized spatial covariance matrix
+is as follows:
+RX =
+XXT
+trace XXT
+À
+Á :
+ð4Þ
+Therefore, the standardized spatial covariance matrix RY
+of the video signal Y reached by task B can also be obtained.
+So, their average spatial covariance matrices RX and RY can
+be calculated, and then the coincidence spatial covariance
+RX + RY of the two types of tasks can be obtained. Then,
+the composite covariance matrix RX + RY is whitened, that
+is, ﬁnd the reversible matrix Q, similarly diagonalize the
+composite covariance matrix, and convert it into the video
+digitization unit matrix:
+QT = RX + RY
+À
+ÁQ = E,
+ð5Þ
+where E is the identity matrix. At this time, the whiten-
+ing matrix P can be expressed as P = UD−1/2, U is the matrix
+composed of the eigenvector of RX + RY, and D is the diago-
+nal matrix composed of the eigenvalue of RX + RY. When
+RX + RY is whitened by P, there are GX = PTRXP and GY =
+PTRYP;so, GX = PTRXP and GY = PTRYP have the same
+eigenvectors.
+To sum up, in the process of software design, digital pro-
+cessing of video can eﬀectively improve the deﬁnition of
+sports feedback interface, shorten the system feedback
+response time, and improve the use eﬃciency of the system.
+5. Analysis of Experimental Results
+In order to verify the eﬀectiveness of the improved design
+feedback system, the error convergence, response time, and
+data integrity of the system were compared and analyzed.
+The error calculation of the feedback system is evaluated
+by the following three methods:
+Start
+Test screen output
+Whether the video 
+signal data is valid
+N
+Y
+Extract video signal
+Separate brightness data from
+concentration data 
+End
+Collect system video signals
+Synchronizing system data
+Output result
+ 
+Figure 6: Input module workﬂow ﬂow chart.
+6
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 8 =====
+
+RETRACTED
+The calculation formula of standard error is as follows:
+δ X
+À Á
+∧
+= δ z
+ð Þ
+∧
+ﬃﬃﬃn
+p
+:
+ð6Þ
+The calculation formula of the maximum possible error
+is as follows:
+λ = 3δ z
+ð Þ
+∧
+ﬃﬃﬃn
+p
+:
+ð7Þ
+The calculation formula of probability error is as follows:
+R = 0:6745 δ z
+ð Þ
+∧
+/
+ﬃﬃﬃn
+p :
+ð8Þ
+In the formula, n represents the number of measure-
+ments and is a constant term, and the value range is
+20~100. δðzÞ∧is the overall standard deviation of the evalu-
+ation, which can be calculated by Bessel formula, Bessel
+function is the general name of a special kind of function
+in mathematics, the general Bessel function is the standard
+solution function of ordinary diﬀerential equation, and its
+formula is to replace true error with residual error, which
+can reduce error convergence and improve the eﬀectiveness
+of the sports feedback system, as shown in formula (9):
+δ z
+ð Þ
+∧
+=
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+∑n
+i=1vi
+n −1
+r
+,
+ð9Þ
+where vi = Xi −X represents residual error or residual
+error, X represents the i assessment result, and X is the
+average.
+5.1. Comparison and Analysis of Error Convergence Curves.
+To sum up, the existence of error makes the sports feedback
+Iterations/time
+0
+300
+600
+900
+1200
+1500
+1800
+–0.05
+0.05
+0.10
+015
+0.20
+Target curve
+0
+Error value
+Maximum possible error
+Standard deviation
+Probability difference
+(a) Error convergence curve of the reference [1] system
+Target curve
+Maximum possible error
+Standard deviation
+Probability difference
+Iterations/time
+0
+300
+600
+900
+1200
+1500
+1800
+–0.05
+0.05
+0.10
+0.15
+0.20
+0
+Error value
+(b) Error convergence curve of the reference [2] system
+Probability difference
+Target curve
+Standard deviation
+Maximum possible error
+Iterations (time)
+0
+300
+600
+900
+1200
+1500
+1800
+–0.05
+0.05
+0.10
+0.15
+0.20
+0
+Error value
+(c) The error convergence curve of the system is adopted in this paper
+Figure 7: Comparison diagram of error convergence curve before and after system operation.
+7
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 9 =====
+
+RETRACTED
+data have a certain dispersion. After using the system in this
+paper, the experimental results are shown in Figure 7.
+It can be seen from Figure 7 that although the error con-
+vergence curve has a downward trend when using the sys-
+tem in reference [1], the overall decline is not obvious.
+When using the system in reference [2], although the error
+convergence curve decreases, it ﬂuctuates greatly and has
+poor stability. When using this system for sports feedback,
+the error convergence curve begins to decline with an obvi-
+ous trend, which increases the accuracy of sports feedback
+system and provides reliable data support for the sports
+feedback system.
+5.2. Analysis of Response Time Comparison Results. Next, the
+response time of the sports feedback system under the three
+methods is compared. 1332 pieces of sports feedback data
+are randomly selected from SQL Server 2000 database, and
+the browsing interface and operation response time of the
+feedback system are used as evaluation criteria. The response
+time results of the system under the three methods are
+shown in Figure 8.
+It can be seen from Figure 8 that the response time of
+this system is signiﬁcantly lower than that of literature [1]
+and literature [2], especially when the number of sports feed-
+back information is 1000, and the diﬀerence is the largest. At
+this time, the response time of this system is 23S, while that
+of literature [1] system is 37 s and that of literature [2] sys-
+tem is 42s. This is because this method uses video digital
+processing to control the error value of sports information
+input, which improves the accuracy of the system and
+reduces the interference caused by the error value, so as to
+make the response speed of the system faster.
+5.3. Comparison and Analysis of Data Integrity. Through the
+iterative method, the data integrity of the overall standard
+deviation δðzÞ∧evaluated in Formula (6) is obtained. The
+larger the value of δðzÞ∧is, the more complete the data is
+and the higher the application value of the method is. The
+calculation formula is as follows:
+δ z
+ð Þ
+∧
+= R
+K × 100%,
+ð10Þ
+where R is the feedback data, and K is the total amount
+of data. With data integrity as the test index, the test results
+of three diﬀerent methods are shown in Figure 9.
+It can be seen from Figure 9 that δðzÞ∧values are above 84
+when feedback data are obtained by using the method in this
+paper. When literature [1] and literature [2] were used to
+obtain the data of major hazard sources, the δðzÞ∧value
+System response 
+time (S)
+Information 
+quantity (piece)
+0
+200
+400
+600
+800
+1000
+1200
+10
+20
+30
+40
+50
+Paper system
+Document [1] system
+Document [2] system
+1400
+Figure 8: Comparison of system response time of three methods.
+Iterations (times)
+Population standard deviation
+0
+40
+20
+80
+100
+60
+0
+20
+40
+60
+80
+100
+120
+140
+Paper system
+Document [1] system
+Document [2] system
+Figure 9: Data integrity test results.
+8
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 10 =====
+
+RETRACTED
+ﬂuctuated between 17 and 82. Compared with the test results
+of the above methods, it can be seen that the feedback data
+obtained by the proposed method has higher integrity, because
+the proposed method uses the shift register to store eﬀective
+feedback information and improves the data integrity.
+6. Conclusion
+The sports feedback system can play a guiding role in phys-
+ical education curriculum planning. Based on the hardware
+and software design of the system, this paper improves the
+problems existing in the traditional sports feedback system,
+such as large feedback error, long response time, and incom-
+plete data. The positioning module, interface module, power
+supply circuit module, sampling module, input module, sig-
+nal extraction module, and video digital processing module
+are designed, which successfully reduce the error conver-
+gence of the feedback system. At the same time, accurate
+analysis of sports eﬀect is realized through information com-
+munication mechanism, TCP/IP network protocol, serial
+communication, and shared memory. Experimental results
+show that the designed system has good error convergence
+of 0.1, short response time of 32 s, and high data integrity
+of 94% and achieved diversiﬁed research results. But due to
+the limited time and research conditions, the experiment
+range selection of broad enough, the results still have limita-
+tions, data lack of universality; therefore, after the selection
+of experiment can be more thorough, select the multidimen-
+sional, in order to strengthen the experimental results, for
+the future of the sport feedback system design to provide
+theoretical support.
+Data Availability
+The data used to support the ﬁndings of this study are avail-
+able from the corresponding author upon request.
+Conflicts of Interest
+The author declares that he/she has no competing interests.
+References
+[1] Y. Xia and Y. Fan, “Security analysis of sports injury medical
+system based on internet of health things technology,” IEEE
+Access, vol. 8, pp. 211358–211370, 2020.
+[2] B. Zhang, C. Y. Chen, L. C. Chan, and W. Fok, “Intelligent
+sports performance scoring and analysis system based on deep
+learning network[C],” 2020 3rd International Conference on
+Artiﬁcial Intelligence and Big Data (ICAIBD), vol. 91, no. 58,
+pp. 54–57, 2020.
+[3] M. A. Yan, H. Deng, and University X J, “Design of sports
+training correction system based on virtual reality,” Informa-
+tion Technology, vol. 57, no. 9, pp. 59–64, 2019.
+[4] B. Cao, J. Zhao, Z. Lv, and P. Yang, “Diversiﬁed personalized
+recommendation optimization based on mobile data,” IEEE
+Transactions on Intelligent Transportation Systems, vol. 22,
+no. 4, pp. 2133–2139, 2021.
+[5] Y. Zhou, G. Xu, K. Tang, L. Tian, and Y. Sun, “Video coding
+optimization in AVS2,” Information Processing & Manage-
+ment, vol. 59, no. 2, article 102808, 2022.
+[6] F. Meng, W. Cheng, and J. Wang, “Semi-supervised software
+defect prediction model based on tri-training,” KSII Transac-
+tions on Internet and Information Systems, vol. 15, no. 11,
+pp. 4028–4042, 2021.
+[7] A. Li, D. Spano, J. Krivochiza et al., “A tutorial on interference
+exploitation via symbol-level precoding: overview, state-of-
+the-art and future directions,” IEEE Communication Surveys
+and Tutorials, vol. 22, no. 2, pp. 796–839, 2020.
+[8] Y. Y. Wang, “Design and development of sports video analysis
+system based on sports training,” Techniques of Automation
+and Applications, vol. 69, no. 18, pp. 27–32, 2019.
+[9] Z. Liu, L. Fang, D. Jiang, and R. Qu, “A machine-learning
+based fault diagnosis method with adaptive secondary sam-
+pling for multiphase drive systems,” IEEE Transactions on
+Power Electronics, vol. 37, no. 8, pp. 8767–8772, 2022.
+[10] T. Sui, D. Marelli, X. Sun, and M. Fu, “Multi-sensor state esti-
+mation over lossy channels using coded measurements,” Auto-
+matica (Oxford), vol. 111, article 108561, 2020.
+[11] Y. Tang, S. Liu, Y. Deng, Y. Zhang, L. Yin, and W. Zheng, “An
+improved method for soft tissue modeling,” Biomedical Signal
+Processing and Control, vol. 65, p. 102367, 2021.
+[12] S. Wolf, F. Biral, and D. Saupe, “Adaptive feedback system for
+optimal pacing strategies in road cycling,” Sports Engineering,
+vol. 22, no. 1, p. 6, 2019.
+[13] Y. Ai, “Withdrawn: embedded hardware system and sensor
+robot used in goal tracking technology of sports football goal-
+keeper,” Microprocessors and Microsystems, vol. 9, article
+104063, 2021.
+[14] W. Zheng, X. Tian, B. Yang et al., “A few shot classiﬁcation
+methods based on multiscale relational networks,” Applied Sci-
+ences, vol. 12, no. 8, p. 4059, 2022.
+[15] J. Li, K. Xu, S. Chaudhuri, E. Yumer, H. Zhang, and L. Guibas,
+“GRASS,” ACM Transactions on Graphics, vol. 36, no. 4, pp. 1–
+14, 2017.
+[16] S. Zhao, “Application of a clustering algorithm in sports video
+image extraction and processing,” The Journal of Supercom-
+puting, vol. 14, pp. 69–72, 2019.
+[17] Y. Xu and X. Guo, “Withdrawn: application of FPGA and
+complex embedded system in sports health data monitoring
+system,” Microprocessors and Microsystems, vol. 103445,
+p. 103445, 2020.
+[18] J. Zhang, C. Zhu, L. Zheng, and K. Xu, “Antithetic sampling for
+Monte Carlo diﬀerentiable rendering,” ACM Transactions on
+Graphics, vol. 40, no. 4, pp. 1–12, 2021.
+[19] A. L. S. Orozco, C. Q. Huamán, D. P. Álvarez, and L. J. G. Vil-
+lalba, “A machine learning forensics technique to detect post-
+processing in digital videos,” Future Generation Computer Sys-
+tems, vol. 111, no. 8, pp. 199–212, 2020.
+[20] T. Fujita, K. Fujibe, H. Uchida et al., “Variable load resistance
+by using CdS analog linear optical coupler for automated mea-
+surement of capacitive energy harvester,” Sensors and Actua-
+tors, A: Physical, vol. 321, article ???, 2021.
+[21] Y. Yang, H. Jung, C. Dorn, G. Park, C. Farrar, and
+D. Mascareñas, “Estimation of full-ﬁeld dynamic strains from
+digital video measurements of output-only beam structures by
+video motion processing and modal superposition,” Structural
+Control and Health Monitoring, vol. 26, no. 10, pp. 83–89,
+2019.
+9
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 11 =====
+
+RETRACTED
+[22] I. Garcia and E. Guzmán-Ramírez, “A FPGA-based experi-
+mentation system for designing, implementing, and evaluating
+real-time video processing and analysis algorithms at under-
+graduate level,” Computer Applications in Engineering Educa-
+tion, vol. 27, no. 2, pp. 387–405, 2019.
+[23] P. Düking, C. Zinner, J. L. Reed, H. C. Holmberg, and
+B. Sperlich, “Predeﬁned vs data-guided training prescription
+based on autonomic nervous system variation: a systematic
+review,” Scandinavian Journal of Medicine and Science in
+Sports, vol. 30, no. 12, pp. 2291–2304, 2020.
+[24] Y. W. Zhou, H. Li, E. Y. Cho, H. Cai, G. Covert, and S. A.
+Cybart, “A contactless self-regulating HTS ﬂux pump,” IEEE
+Transactions on Applied Superconductivity, vol. 30, no. 4,
+pp. 1–6, 2020.
+[25] T. Salmi, T. Tarhasaari, and S. Izquierdo-Bermudez, “A data-
+base for storing magnet parameters and analysis of quench test
+results in hl-lhc nb3sn short model magnets,” IEEE Transac-
+tions on Applied Superconductivity, vol. 30, no. 4, pp. 1–5,
+2020.
+[26] T. Man, N. A. Zhukova, A. M. Thaw, and S. A. Abbas, “A deci-
+sion support system for DM algorithm selection based on
+module extraction,” Procedia Computer Science, vol. 186,
+no. 3, pp. 529–537, 2021.
+[27] X. Tan, Y. Hou, Z. Wu, and G. Xia, “Parallel information pro-
+cessing by a reservoir computing system based on a VCSEL
+subject to double optical feedback and optical injection,”
+Optics Express, vol. 27, no. 18, pp. 26070–26079, 2019.
+[28] M. Wang, Y. Zou, and C. Yang, “System transformation-based
+neural control for full-state-constrained pure-feedback sys-
+tems via disturbance observer,” IEEE Transactions on Cyber-
+netics, vol. 36, no. 9, pp. 1–11, 2020.
+[29] N. Amiri, V. Fakhari, and S. Sepahvand, “Motion control of a
+caterpillar robot using optimized feedback linearization and
+sliding mode controllers,” Dynamics and Control, vol. 9,
+no. 3, p. 1107, 2021.
+[30] H. Hayashi, K. Hayashi, K. Kouzai, A. Seko, and I. Tanaka,
+“Recommender system of successful processing conditions for
+new compounds based on a parallel experimental data set,”
+Chemistry of Materials, vol. 31, no. 24, pp. 9984–9992, 2019.
+[31] T. B. Hartwig, B. del Pozo‐Cruz, R. L. White et al., “A monitor-
+ing system to provide feedback on student physical activity
+during physical education lessons,” Scandinavian Journal of
+Medicine and Science in Sports, vol. 29, no. 9, pp. 1305–1312,
+2019.
+[32] T. Mitsumoto, R. Minamimoto, F. Sunaoka, S. Kishimoto,
+K. Inoue, and M. Fukushi, “The clinical utility of phase-
+based respiratory gated PET imaging based on visual feedback
+with a head-mounted display system,” British Journal of Radi-
+ology, vol. 65, no. 3, pp. 42–46, 2019.
+[33] S. Shahnawazuddin, N. Adiga, B. T. Sai, W. Ahmad, and H. K.
+Kathania, “Developing speaker independent ASR system using
+limited data through prosody modiﬁcation based on fuzzy
+classiﬁcation of spectral bins,” Digital Signal Processing,
+vol. 93, no. 36, pp. 34–42, 2019.
+[34] I. S. Badr, A. G. Radwan, E. S. M. EL-Rabaie et al., “Cancellable
+face recognition based on fractional-order Lorenz chaotic sys-
+tem and Haar wavelet fusion,” Digital Signal Processing,
+vol. 116, no. 7, pp. 103103–103106, 2021.
+[35] A. Garg, M. R. Bhatnagar, O. Berder, and B. Vrigneau, “Perfor-
+mance analysis of erroneous feedback based MIMO system
+over Nakagami-m fading channels,” IEEE Transactions on
+Communications, vol. 63, no. 16, pp. 1–10, 2019.
+10
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/2859567, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

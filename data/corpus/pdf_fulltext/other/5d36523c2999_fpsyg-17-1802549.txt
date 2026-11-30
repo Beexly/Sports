@@ -1,0 +1,930 @@
+SOURCE: C:\Users\Garrett\Downloads\fpsyg-17-1802549.pdf
+NAME: fpsyg-17-1802549.pdf
+SHA256: 5d36523c299995eb4dfdcb7f345333512faff7f9f0e85f8bd6915f34de02d6dc
+TOPIC: other
+PAGES_IN_MANIFEST: 9
+EXTRACTED_CHARS: 54773
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Frontiers in Psychology
+01
+frontiersin.org
+TYPE  Review
+PUBLISHED  25 May 2026
+DOI  10.3389/fpsyg.2026.1802549
+OPEN ACCESS
+EDITED BY
+Paul Larkin, 
+Victoria University, Australia
+REVIEWED BY
+Niveen Farid, 
+National Institute of Standards, Egypt
+Hannah Dimmick, 
+University of Colorado, Anschutz 
+Medical Campus, United States
+*CORRESPONDENCE
+Antonia Cattle 
+ nina.cattle@utoronto.ca
+RECEIVED 03 February 2026
+REVISED 29 April 2026
+ACCEPTED 05 May 2026
+PUBLISHED 25 May 2026
+CITATION
+Cattle A, Johnston K, McAuley ABT, 
+Kelly A and Baker J (2026) Machine 
+learning applications in sport: a scoping 
+review.
+Front. Psychol. 17:1802549.
+doi: 10.3389/fpsyg.2026.1802549
+COPYRIGHT
+© 2026 Cattle, Johnston, McAuley, Kelly 
+and Baker. This is an open-access article 
+distributed under the terms of the 
+Creative Commons Attribution License 
+(CC BY). The use, distribution or 
+reproduction in other forums is 
+permitted, provided the original 
+author(s) and the copyright owner(s) are 
+credited and that the original publication 
+in this journal is cited, in accordance 
+with accepted academic practice. No 
+use, distribution or reproduction is 
+permitted which does not comply with 
+these terms.
+Machine learning applications in 
+sport: a scoping review
+Antonia Cattle 1*, Kathryn Johnston 1, Alexander B. T. McAuley 2, 
+Adam Kelly 2 and Joseph Baker 1
+1Tanenbaum Institute for Science in Sport, University of Toronto, Toronto, ON, Canada, 2Research for 
+Athlete and Youth Sport Development (RAYSD) Lab, Research Centre for Life and Sport Sciences 
+(CLaSS), School of Health Sciences, Birmingham City University, Birmingham, West Midlands, United 
+Kingdom
+Machine learning (ML) applications continue to grow in popularity across the 
+sport industry, offering new opportunities for performance enhancement, injury 
+prevention, and decision-making. The present scoping review examined the 
+landscape of ML applications in sport by analyzing 270 peer-reviewed studies 
+published between 2002 and 2024. ML was applied across 12 broad subject areas, 
+with computer science, biomechanics, and sport psychology emerging as the 
+most common domains of application. Key applications included action recog­
+nition, injury prediction/prevention, and athlete selection/talent identification. 
+While ML models have demonstrated promising accuracy, their practical utility 
+was often limited by issues of data quality, interpretability, and accessibility for 
+end users such as athletes, coaches, and sport interest-holders. Given the issues 
+surrounding the practical usability of ML, the ultimate goal of ML should be to 
+support – not replace – human expertise, as its integration may enhance sport 
+and athlete experience at all levels of engagement and development.
+KEYWORDS
+artificial intelligence, deep learning, machine learning, neural networks, sport
+Introduction
+From using global positioning systems to find the best route to your destination, to track­
+ing activities with wearable technologies (e.g., smart watches), artificial intelligence (AI) tech­
+nologies are now seamlessly integrated into daily routines. Alongside this widespread adoption 
+in daily contexts, AI has gained significant traction in the realm of sport. A high-profile exam­
+ple is Major League Baseball’s introduction of the automated strike zone system, or “robo 
+umps”, currently in its first year of use in major league baseball. Similarly, the National Football 
+League (NFL) is preparing to replace the traditional “first down” chain with an AI-driven 
+Hawk-Eye (i.e., video surveillance and measurement system) camera – a change expected to 
+enhance accuracy and game pace by saving up to 40 s per play (ESPN, 2025). In Formula 1 
+racing (F1), teams increasingly employ AI to forecast weather, optimize pit stop strategies, and 
+predict competitor behaviour (Marr, 2023). F1 has also started using simulators powered by 
+neural networks (NN) to train drivers off track, reducing costs and risks. These technological 
+developments reflect a growing movement to reduce human error and increase efficiency 
+through AI. While AI is reshaping how sports are played, analyzed, and experienced by ath­
+letes, coaches, officials, and fans, its adoption has not been without controversy and resistance. 
+For instance, in baseball, some have described the introduction of these automated officiating 
+systems as “…one of the most drastic structural changes in the Major Leagues…”, and while 
+praised for improving consistency of strike and ball calls, these systems have also drawn criti­
+cism from both fans and officials (Perry, 2024). Similarly, critics of F1’s technological expansion 
+
+
+===== PAGE 2 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+02
+frontiersin.org
+argue these changes come at the expense of the sport’s cultural identity 
+(Marr, 2023).
+Despite the breadth of applications, the term ‘artificial intelligence’ 
+often masks the complexity of the underlying technologies. This review 
+focuses on Machine Learning (ML) – a branch of AI that allows sys­
+tems to learn from data, adapt over time, and generate predictions or 
+decisions. ML can be seen as a dynamic AI, where it continues to learn 
+through patterns in input data, similar to how humans learn informa­
+tion, through inductive learning (Chmait and Westerbeek, 2021). ML 
+represents the dominant and most widely used branch of AI in sport 
+contexts and is the focus chosen for this review. While these technolo­
+gies offer benefits like efficiency and personalization, their practical use 
+may not live up to expectations. For instance, ML methods used for 
+injury prediction show promise for identifying athletes at elevated 
+injury risk, but the overall methodological quality of this work is low 
+and clinical applications have been hindered by wide prediction win­
+dows and broad injury definitions (Claudino et al., 2019; Leckey et al., 
+2025; Pillitteri et al., 2023; Van Eetvelde et al., 2021). Beyond athlete 
+monitoring, ML is being used to promote fairness in judged sports. At 
+the 2023 Gymnastics World Championships, for example, Fujitsu’s 
+computer vision based judging support system aimed to reduce bias by 
+providing “unbiased and error free” scores (Mazurova et al., 2022; 
+Taylor Price, 2024). However, such systems struggle to capture the 
+artistic and expressive elements central to many sports, raising con­
+cerns about diminishing the richness and authenticity of the sport.
+AI is also being used in the areas of talent identification, athlete 
+development, and performance prediction. In the past, talent identi­
+fication heavily relied on the capabilities and intuition of coaches and 
+scouts. Now AI has the ability to analyze player performance data, 
+physical metrics, and even psychological traits for athlete selection 
+purposes (McAuley et al., 2024). A recent study examined how base­
+ball players’ strength, speed, and anthropometric data could be used 
+to predict in game batting performance. The authors used a random 
+forest regression coupled with a feature importance analysis to identify 
+physical traits that were most influential in predicting batting outcome 
+(i.e., speed, strength, and body size), demonstrating how ML can 
+translate these physical attributes into tangible performance insights 
+(Kohn et al., 2024). This work reflects the growing abilities of ML 
+applications, but also highlights critical issues. As Bunker and Susnjak 
+(2022) argue, while ML models show promise in predicting match 
+outcomes, their accuracy depends on the quality of the input data, 
+which continues to be an ongoing challenge. Kilkenny and Robinson 
+(2018) emphasize a foundational rule of statistical analysis – “garbage 
+in = garbage out”; if the data fed into these systems are flawed or 
+biased, any insights produced will be unreliable and/or inaccurate.
+Given these strengths and limitations, ML was chosen as the focus 
+of this review because of its capacity to manage complexity, variability, 
+and high volumes of data, commonly encountered in sporting contexts. 
+Moreover, this specific topic was chosen due to its recent application in 
+sport contexts and the growing number of empirical studies in this area. 
+While other reviews on ML and AI applications have used a systematic 
+approach to predict match results, examine athlete biomechanics and 
+performance improvement (e.g., Bunker and Susnjak, 2022; Cruz et al., 
+2024; Krstić et al., 2023) or focused on specific sports (e.g., soccer; see 
+Pillitteri et al., 2024; Rico-González et al., 2023) or research areas (e.g., 
+injury; see Leckey et al., 2025; Van Eetvelde et al., 2021; Wang, 2024); to 
+the research team’s knowledge, no other review has synthesized the 
+broader landscape to identify key trends and highlight knowledge gaps 
+to facilitate future research avenues. Therefore, the aim of this scoping 
+review was to clarify ML’s evolving role in sport and examine its impact 
+on athletes, coaches, and sport stakeholders. Importantly, researchers 
+must remain mindful of how these tools can complement and support 
+decision-making by providing insights that inform, rather than dictate, 
+actions. This paper explores research across multiple disciplines to high­
+light: (a) the expanding role of intelligent systems, (b) where challenges 
+persist, and (c) what opportunities may lie ahead.
+Methods
+This scoping review followed a 6-step process as outlined by 
+Arksey and O’Malley (2005) and Colquhoun et al. (2014): (1) identify­
+ing the research question, (2) identifying relevant studies, (3) study 
+selection, (4) charting the data, (5) collating, summarizing, and report­
+ing results, and (6) consultation. Reporting followed the Preferred 
+Reporting Items for Systematic Reviews and Meta -Analyses extension 
+for Scoping Reviews (PRISMA-ScR) guidelines (Tricco et al., 2018).
+Identifying the research question
+After discussions with the research team, we were intrigued by the 
+rapid growth and integration of ML systems in sport. While these 
+technologies can offer new insights and opportunities, they raise ques­
+tions about reliability, practical applications, and the potential for 
+these technologies to replace or augment human decision-making. 
+With this in mind, the goal for this scoping review was to clarify ML’s 
+evolving role in sport and examine their potential application for ath­
+letes, coaches, and sport stakeholders. A secondary goal was to iden­
+tify the key research areas, highlight areas that may benefit from 
+further investigation, and examine the challenges and opportunities 
+associated with ML technologies and approaches.
+Identifying relevant studies
+As this is a continuously evolving field of study, we opted to first 
+conduct a pilot study to gain insight into this field and to test search 
+terms and various databases as a way to refine our search strategy. 
+After reviewing the results of our pilot study and consulting our insti­
+tution’s research librarian, we determined three preferred databases 
+for our search, including Scopus, SPORTDiscus, and MEDLINE. These 
+databases were chosen due to their extensive indexing and subject 
+headings in sport and ML. Other databases were considered during 
+our pilot study (e.g., IEEE Xplore and Web of Science); however, these 
+were excluded as they have subject and indexing bias (i.e., limited 
+subject coverage, exclusion of grey literature, and missed interdisci­
+plinary work) (van Bellen et al., 2025) and are better used for back­
+ward searching (i.e., tracing the evolution of a concept).
+Relevant literature was identified using each database’s indexing 
+and search strategy functions. Final search terms were determined 
+based on results from the pilot study, which demonstrated their effec­
+tiveness in retrieving articles related to ML in sport while minimizing 
+the number of unrelated articles (i.e., unrelated topics or subject 
+areas). The search terms used were “machine learning”, “deep learn­
+ing”, and “neural networks.” To ensure inclusion of sport specific con­
+tent, these ML specific terms were searched in conjunction with 
+“sport”, “sports”, and “sporting” followed by a list of roughly 50 
+Olympic sports. For an overview of the search strategy, including 
+Boolean search operators, database indexing and subject headings, 
+please see Supplementary material 1.
+
+
+===== PAGE 3 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+03
+frontiersin.org
+Study selection
+Once our databases and search terms were selected, the date range 
+of January 1st 1900 to October 17th 2024 was used to search all three 
+databases and the resulting articles were extracted into the reference 
+manager, Covidence©.1 Two members (AC & SK) of the research team 
+screened for title and abstract eligibility and full text eligibility, using 
+the following inclusion criteria: (1) must include some aspect of ML, 
+deep learning, and/or neural networks; (2) must focus on sport; (3) 
+must include a human athlete population (i.e., not trained robots or 
+digital twins), either as a dataset or a recruited sample; (4), athletes 
+must have been competitive for a minimum of 1 year and levels could 
+range from beginner to Olympic; (5) must be published in English; 
+and (6) must be a peer reviewed journal article, book chapter, or con­
+ference proceeding.2
+Several exclusion criteria were also used to help narrow our full-
+text inclusions. From our initial list, articles were excluded if they: (1) 
+had un-specified athlete samples or datasets that were not available to 
+confirm the level of the athletes; (2) were methodological or theoreti­
+cal papers without a sample; (3) only used ML for statistical analysis 
+(e.g., regression analyses conducted in R Studio or Python); (4) 
+focused on E-games, video games, virtual reality, dance, or breaking/
+break dancing; and/or (5) were a type of review (e.g., scoping, system­
+atic, meta, or narrative), commentary, or full book. If any conflicts 
+arose during the screening process, a third member of the research 
+team (KJ) who was not actively screening, made the final decision on 
+whether to include or exclude the article.
+Charting the data
+Once screening was complete, articles were exported into excel for 
+variable extraction, where the primary screener extracted variables of 
+interest for each study. As the goal was to gain insight into the current 
+landscape, in-depth analysis of each study was not necessary. Instead, 
+variable extraction focused on characteristics of value to our review, 
+including country of origin, subject area (broad and specific), type of 
+athlete sample (dataset or sample), sample size, sport, level of athlete (as 
+defined by the authors), and athlete age. These variables were chosen to 
+provide insight into the most popular applications of ML in sport, clarify 
+which areas need more attention, and identify niche applications.
+During variable extraction, studies coded as “grey areas” or 
+“tentative inclusion” were discussed amongst the research team. 
+Some examples of articles that fell into these categories and were 
+subsequently removed were those with unclear athlete populations 
+(e.g., indicating they have an athlete population without identifying 
+the sport or level of the athletes), unclear level of athlete, and arti­
+cles using ‘athlete’ as a descriptor for the sample when discussing 
+participants in physical fitness programs or students in physical 
+education classes. Finally, some articles used unclear datasets taken 
+from previous studies without a description of the population (i.e., 
+level of the athlete and sport[s]). After discussions with the research 
+team these articles were removed prior to variable extraction.
+When coding variables, metadata including country of origin 
+by the authorship was identified first. If there were multiple 
+1  https://www.covidence.org/
+2  Conference proceedings were included in this review as technology sci­
+ences and engineering rely heavily on conferences to share their work.
+countries in the authorship list, we reported the country of the first 
+author. If there were many authors from the same continent, but 
+from different countries, it was coded as mixed (for example, 
+Europe or North America). When identifying the subject area, the 
+specific topic area was first identified by examining the title and 
+abstract. We then proceeded to identify the broader subject area by 
+determining the primary goal of the article, the academic or medi­
+cal positions held by the authorship, the journal title/focus, and 
+keywords (e.g., specific area: Orthopedics; broad area: Medicine).
+When looking at the sample type used by the authors, if articles 
+specified that they recruited a certain number of athletes or they had 
+collected measures from athletes over time, this type of data was 
+coded as “sample”. When authors indicated they used publicly avail­
+able data (e.g., player statistics, professional sport data, Olympic 
+results), this type of data was coded as “dataset”. Finally, when authors 
+identified actions or athletes using videos and images, this was coded 
+as “dataset – images and videos” to distinguish them from numerical 
+datasets. The competition level of the athletes was initially coded 
+based on how the authors of the article identified the athletes in the 
+paper (i.e., professional, youth, NCAA, international), which was fur­
+ther categorized into five skill level groups (i.e., Basic, Intermediate, 
+Advanced, Expert, and Mixed) based on the taxonomy proposed by 
+Baker et al. (2015). Athlete age was recorded based on the information 
+provided by the authors (e.g., college aged, high school aged, and 
+mean and standard deviation of the sample). Finally, when coding for 
+sport, most papers focused on a single sport; however, when a paper 
+looked at more than one sport it was coded as “mixed”.
+Given that ML applications are a central focus of this review, the 
+research team initially intended to categorize and organize various ML 
+methodologies reported within the included studies. Several 
+approaches were explored, including broad classifications (e.g., super­
+vised vs. unsupervised), specific algorithm types (e.g., decision trees, 
+neural networks, support vector machines), and subject-specific 
+groupings (e.g., injury prediction, image recognition). However, 
+through various attempts and team discussions, it became clear that 
+the diversity and inconsistency in how ML methods were reported, 
+combined with the interdisciplinary nature of this field, made catego­
+rization challenging. As a result, any type of classification would not 
+accurately reflect the complexity of the literature. Therefore, method­
+ologies were not grouped into classifications.
+Collating, summarizing, and reporting
+Once all articles were finalized and variables extracted, the fre­
+quency of each variable was recorded. The findings were then analyzed 
+and discussed within the scope of the review and relative to how they 
+inform future research and practical applications. As is typical for 
+scoping reviews, none of the studies were evaluated for quality and all 
+reporting was based on the direct presentation of the results as 
+reported by the authors of each article.
+Consultation
+Consultation with key interest-holders is an optional step in this 
+review process; however, we felt it necessary to ensure we gained as 
+much insight as possible into this ever-growing body of literature. To 
+identify experts, a search was conducted on Web of Science using the 
+key words “machine learning AND sport” to identify individuals who 
+had published five or more articles on the topic. Roughly 100 experts 
+
+
+===== PAGE 4 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+04
+frontiersin.org
+were contacted via email. Of these, 18 responded, the majority turn­
+ing down our invitation; however, five experts shared articles they 
+believed might meet our inclusion criteria, and one provided a link 
+to their website of relevant publications. In total, 20 articles were sub­
+mitted, four were already included in our database, and the remain­
+ing articles did not meet our inclusion criteria. No experts were 
+available to directly consult during this process.
+Results
+Initially, our search yielded 5,419 articles. After duplicate removal, 
+5,052 articles remained for title and abstract screening. After the first 
+round of screening 666 articles remained to be assessed for full text 
+eligibility. Once all articles were assessed, conflicts were resolved, and 
+grey areas and tentative inclusions were discussed, 270 articles met our 
+final inclusion criteria. A summary of this process is presented in 
+Figure 1 and our article database can be viewed via this link: http://bit.
+ly/44Jyk8X.
+A total of 44 countries were represented in these articles, with 
+China having the largest number of studies (n = 33), representing 
+12.22%, followed by the United States of America (n = 31; 11.48%), 
+Germany (n = 27; 10%), Australia (n = 26; 9.63%), and Canada 
+(n = 15; 5.55%). When looking at the types of samples used across the 
+270 articles, athlete samples represented 46.26% (n = 125) of studies, 
+datasets represented 45.18% (n = 122), and dataset images and videos 
+represented 6.66% (n = 18).
+Forty different sports were represented, including both team 
+(n = 176; 65.18%) and individual (n = 94; 34.81%) sports. Soccer was 
+the most popular (n = 69; 25.55%), followed by samples from mixed 
+sports (n = 24; 8.88%), marathon/running (n = 22; 8.15%), basketball 
+(n = 16; 5.9%), and tennis (n = 11; 4.07%). Athlete skill level was clas­
+sified into five groups, including: (1) Basic (n = 19; 7.04%), which 
+FIGURE 1
+Flow chart of scoping review screening process.
+
+
+===== PAGE 5 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+05
+frontiersin.org
+accounted for club and regional level sport participation, (2) 
+Intermediate (n = 28; 10.37%), which accounted for college/NCAA/
+Division 1 and state/provincial athletes, (3) Advanced (n = 73; 
+27.04%), which accounted for National level athletes, (4) Expert 
+(n = 116; 42.96%), which accounted for International/Olympic and 
+professional athletes, and (5) Mixed (n = 23, 8.51%), which contains 
+a combination of two or more levels of athletes. There were also 20 
+studies (7.40%) that did not fit into this taxonomy, as the athletes’ 
+levels were not specified and were officially coded as “other”. Ages of 
+athletes were not able to be categorized due to inconsistent reporting 
+(e.g., often vague descriptors like ‘college athletes’ were used); how­
+ever, athletes ranging from youth (aged 12 years) to master’s athletes 
+(aged 88 years) were represented.
+A total of 12 broad subject areas were identified. Computer Science 
+made up the largest portion of studies at 41.85% (n = 113), followed by 
+Biomechanics (n = 46; 17.03%), Sport Psychology (n = 42; 15.55%), 
+Physiology (n = 24; 8.88%), and Sport Medicine (n = 24; 8.88%). When 
+considered relative to the specific subject areas (n = 35), Biomechanics 
+(n = 46; 17.03%) made up a large portion of the articles, followed by 
+Performance Predictors (n = 29; 10.74%), Physiology (n = 24; 8.88%), 
+Injury/Concussion (n = 24; 8.88%), and Miscellaneous3 (n = 17; 6.29%).
+Discussion
+This scoping review aimed to summarize the evolving application 
+of ML in sport and examine its potential value for athletes, coaches, 
+and sport interest-holders. A secondary objective was to identify key 
+research areas, highlight gaps in the literature, and explore the chal­
+lenges and opportunities associated with ML technologies. The find­
+ings from the 270 included articles reflect a broad and growing interest 
+in ML applications across diverse sporting contexts. The following 
+sections synthesize prominent and emerging research areas, discuss 
+implications for practice and identify priorities for future research.
+General trends
+The results of the scoping review demonstrate the diversity of ML 
+applications across sports. Demographically, studies included athletes 
+of all ages, from youth athletes at a club level to elite professional and 
+Olympic level athletes, illustrating the breadth of contexts in which 
+ML is being tested and integrated across various stages of an athlete’s 
+developmental pathway. This demographic diversity was mirrored by 
+the geographic diversity with research conducted across multiple con­
+tinents, denoting a global interest in these technologies. Among the 
+40 sports represented, soccer emerged as the most frequently studied 
+(over a quarter of the studies), likely due to its global popularity and 
+the availability of large, publicly accessible datasets from professional 
+leagues and clubs. Within soccer alone, ML has been applied to 
+diverse tasks, such as predicting injury risk using classification-based 
+ML algorithms (Tsilimigkras et al., 2024), talent identification using 
+cross-validated lasso regression (Kelly et al., 2022), and training load 
+monitoring via comparative ML approaches (Vallance et al., 2023). 
+3  Miscellaneous was the subject area given to a number of articles that did 
+not fit into a specific subject area but were still considered important applica­
+tions of machine learning in the area of sport.
+Although team sports seem to be a large focus (nearly two thirds of 
+the studies), potentially due to their easily accessed data, individual 
+sports were also represented in this review (accounting for the remain­
+ing third of studies).
+Injury prediction
+A large portion of the included studies (17%) focused on injury 
+related applications of ML, including prediction, prevention, diagno­
+sis, and risk assessment, which were investigated through a variety of 
+subject areas (e.g., biomechanics, sport medicine and computer sci­
+ence). This emphasis reflects both the increasing availability of athlete 
+monitoring data and the growing prioritization of athlete health and 
+safety (Bergeron et al., 2015; Carter and Micheli, 2011; Mountjoy et 
+al., 2011; Reardon et al., 2019). Consistent with recent reviews (e.g., 
+Leckey et al., 2025; Van Eetvelde et al., 2021; Wang, 2024), supervised 
+ML models, such as random forest, SVM, and NNs, have been 
+employed to predict injury risk based on variables such as training 
+load, biomechanical data, and injury history. Reviews in this area indi­
+cate these models have moderate predictive accuracy (e.g., Area Under 
+the Curve (AUC) values ranged from 0.52 to 0.87 across 11 papers 
+predicting injury risk in Van Eetvelde et al., 2021). To improve model 
+performance, researchers have recommended enhancing data and 
+analysis quality, incorporating more diverse athlete populations, and 
+expanding on variables of investigation. The studies included in our 
+review reinforce these earlier critques (e.g., Hecksteden et al., 2023; 
+Martínez-Gramage et al., 2020; Oliver et al., 2020; Rommers et al., 
+2020), for example, Hecksteden et al. (2023) analyzed injury data from 
+88 professional soccer players to evaluate ML’s ability to predict injury 
+occurrence from monitoring and screening data. A gradient boosting 
+model achieved moderate discrimination (AUC = 0.61), and perfor­
+mance remained similar on a holdout test set (i.e., introducing unseen 
+data into the model) (AUC = 0.62), suggesting potential for generaliz­
+ability beyond the training sample. However, the small number of 
+injuries (n = 51) led to variability in predictive accuracy and feature 
+importance across data splits, highlighting the limitations of this 
+smaller data set and underscoring the need for external validation and 
+model refinement.
+Action recognition
+ML has also been prominently used in action recognition 
+research, to classify and interpret athletic movements, this is also 
+known as human activity recognition (HAR). Within this subject area, 
+it is worth distinguishing two related, but meaningfully different, areas 
+of inquiry. The first is activity recognition, which classifies discrete 
+movement types, determining, for example whether an athlete is 
+jumping, running, or changing direction (Bulling et al., 2014). The 
+second is form and biomechanical measurement, which, in contrast, 
+focuses on determining subtle differences in how that movement is 
+performed, either within the same individual or between different 
+individuals (Cust et al., 2019). This distinction is important as the first 
+area is concerned with what an athlete is doing, while the second is 
+concerned with how well or how consistently they are doing it. Both 
+approaches are represented in the included literature and share a 
+common methodology, frequently relying on wearable sensors or 
+computer vision to capture movement data.
+Perri et al. (2022), for instance, used SVMs and random forests to 
+identify and classify tennis strokes with up to 98% accuracy – this is a 
+
+
+===== PAGE 6 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+06
+frontiersin.org
+clear example of action recognition, where the goal is to correctly label 
+the type of stroke being performed. Similarly, Liu et al. (2024) 
+employed support vector machines (SVM) and decision trees to clas­
+sify Taekwondo kicks using accelerometer data, demonstrating how 
+wearable technologies can be applied to discrete classification for skill 
+refinement and performance feedback. On the other hand, Ramos 
+Félix et al. (2019) developed SwimBIT, a wearable system using 
+Attitude and Heading Reference System (AHRS) with ML workflows 
+to analyze swim strokes and body dynamics. This study demonstrates 
+a biomechanical measurement approach, where the activity is fixed 
+and the focus shifts to the quality and consistency of movement rec­
+ognition. While these applications show promise for real-time feed­
+back, skill acquisition, and coaching support, broader validation 
+across diverse sport populations and contexts is necessary.
+Performance prediction and talent 
+identification
+ML applications have also been widely used in performance pre­
+diction, where models are used to forecast outcomes based on physi­
+ological, biomechanical, and contextual data. In swimming, Bayesian 
+networks have been used to optimize relay team composition, revealing 
+that swimmer order (i.e., the position each swimmer will take for the 
+relay) significantly influences performance outcomes (Wu et al., 2021). 
+This information may be helpful to coaches and other support staff in 
+organizing and strategizing team orders. In running, a multitasking 
+deep learning model enabled the classification of performance levels 
+while simultaneously analyzing biomechanical patterns from wearable 
+sensors, enabling real-time performance monitoring (Liu et al., 2020). 
+Gaining this level of precision when measuring performance level may 
+have implications for coaching, injury prevention and determining 
+where an athlete stands in their developmental timeline.
+In a similar vein, ML has been used to support talent identifica­
+tion across various sports. Owen et al. (2022) demonstrated that psy­
+chosocial traits were as predictive as physical metrics for athlete 
+selection using SVMs and decision trees. In gymnastics, ensemble 
+models and logistic regression were used to identify high potential 
+female athletes early in their development (Pion et al., 2017). 
+Furthermore, Jennings et al. (2024) found that NNs outperformed 
+logistic regression in predicting successful draft outcomes in 
+Australian Rules football. These findings suggest ML can complement 
+traditional scouting methods by integrating diverse data sources and 
+identifying latent predictors of success.
+Outcome prediction
+The ability to predict match and game outcomes is a growing area 
+of investigation, offering a theoretical avenue to bring greater cer­
+tainty to situations that are inherently uncertain. Across sports, 
+researchers have started to adopt more advanced techniques, moving 
+beyond descriptive analyses, to capture the multifaceted nature of 
+sports and performance. For example, a study on elite Australian 
+football utilized ML to analyze a wide range of performance and con­
+text indicators, such as player movement, scoring patterns, and envi­
+ronmental conditions to understand their impact and ultimately how 
+these indicators impact the ability to predict match outcomes (Fahey-
+Gilmour et al., 2019). This approach reflects the growing understand­
+ing that match results are based on complex, interacting variables 
+rather than isolated metrics.
+Similar trends are evident in other sports, in American football, 
+Beal et al. (2020) conducted a critical comparison of machine learning 
+classifiers to predict NFL game outcomes. Rather than relying on a 
+single model, the authors tested nine algorithms (e.g., decision trees, 
+random forest, and neural network), to determine which most accu­
+rately classified wins and losses based on information from 42 features 
+for each team (e.g., points scored, yards gained, offensive plays) and 
+situational factors (e.g., home advantage). In contrast, research on 3 × 
+3 basketball emphasized contextual variables such as possession struc­
+ture, defensive rebounds and turnovers and opponent quality (Chen 
+et al., 2024). In this context, machine learning was used to weigh the 
+relative importance of these factors and uncover patterns unique to 
+the fast paced and small sided format of the game. Collectively, these 
+studies demonstrate that although predictive analytics is a shared goal 
+across sports, game and match outcome prediction can no longer be 
+based on a win:loss ratio.
+Emerging and niche applications
+Several studies explored novel or less conventional uses of ML, 
+highlighting the versatility of these methods. For instance, Garnica-
+Caparrós and Memmert (2021) applied explainable ML models to 
+examine gender differences in professional European soccer, identify­
+ing distinct patterns in passing intensity, passing behaviour, and spa­
+tial occupation between men’s and women’s performances. In 
+endurance sport, Thuany et al. (2023) used XGBoost – a high perfor­
+mance ensemble learning algorithm – to analyze Ironman 70.3 race 
+data, identifying the fastest global racecourse and revealing how 
+course characteristics and environmental factors influenced elite 
+endurance performance. These applications differ meaningfully from 
+areas that currently dominate ML in sport research, such as injury 
+prediction, action recognition, performance and talent identification 
+and predicting match outcomes (Dindorf et al., 2023; Reis et al., 2024). 
+Furthermore, the studies mentioned are consistent with bibliometric 
+analyses of AI and ML research in sport, which has identified the 
+emergence of new research clusters beyond the traditionally studied 
+areas (Dindorf et al., 2023; Reis et al., 2024).
+The snapshot of studies included in this review illustrates the 
+breadth of ML applications in sport, highlighting both their promise 
+and limitations. While many models demonstrate promising accuracy 
+and utility, challenges related to data quality, interpretability, and 
+implementation remain. These considerations are particularly impor­
+tant when evaluating how ML technologies influence roles, responsi­
+bilities, and experiences of athletes, coaches, and sport interest-holders. 
+Across the 270 studies in this review a consistent gap emerged between 
+technical development and practical utility. Many of the studies 
+reviewed focus on model development and validation, offering limited 
+guidance on real-world implementation. For instance, it remains 
+unclear whether coaches or athletes could meaningfully apply injury 
+prediction or action recognition models without specialist training in 
+data science of biomechanics. Without clear applications for findings 
+or user-friendly interfaces, even the most innovative models risk going 
+unused. This raises issues regarding the purpose and direction of cur­
+rent research, which is often driven more by novelty than practical 
+relevance, underscoring the need for interdisciplinary collaboration 
+to ensure ML tools are designed with end users in mind. Inconsistency 
+in reporting standards also warrants attention. A considerable number 
+of included studies failed to adequately report their populations by 
+age, sex or competitive level, which limits the transferability of 
+
+
+===== PAGE 7 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+07
+frontiersin.org
+findings. For example a model developed and validated on elite adult 
+male athletes may not be applicable in youth, female, or recreational 
+populations. Clearer and more consistent population reporting would 
+substantially improve the field’s ability to identify for whom, and 
+under what conditions, these tools are actually useful.
+It is clear that ML technologies are already being implemented in 
+sport, whether or not those affected (e.g., athletes, coaches, and offi­
+cials) fully understand them. Bridging the gap between technical 
+development and meaningful use will require progress in several 
+areas, such as (a) developing models that are interpretable and 
+explainable by users, (b) building educational resources and training 
+programs to equip coaches, athletes, officials, and administrators to be 
+able to engage and understand these tools, and (c) fostering collabora­
+tion between data scientists, sport researchers and practitioners 
+throughout the development process. Ultimately, the goal of this field 
+should not be to model accuracy alone, but whether these tools mean­
+ingfully support the people who use them, preserving athlete welfare, 
+enhancing coach decision-making and upholding sport integrity. The 
+question is not only what ML can do, but how, where, and for who it 
+can be meaningfully applied.
+Limitations
+Although the research team attempted to make this review as 
+inclusive as possible, there are a few limitations that can be improved 
+upon by future reviews in this area. For example, this review only 
+focused on three databases, and although they were comprehensive in 
+their ability to categorize articles, and focused on sport, it is possible 
+some articles were missed. Furthermore, the present review focused 
+solely on competitive athletes, meaning studies with applications for 
+coaches, referees, judges, and recreational sport were removed. 
+Another limitation was our challenge in categorizing ML applications. 
+It may be helpful for future studies to develop a reporting guideline so 
+that researchers and practitioners, especially those outside of the field, 
+have a better understanding of the methodologies used. Finally, our 
+research team was comprised of only English speakers, and therefore 
+articles not available in English had to be excluded.
+Conclusion
+This scoping review revealed the expansive role of ML in sport, 
+with applications spanning athlete monitoring and performance pre­
+diction to injury prevention and talent identification. The breadth of 
+research across disciplines and sport types reflects the growing global 
+interest in utilizing ML to enhance sport outcomes. However, despite 
+promising methodological advancements, the practical implementa­
+tion of ML tools appears limited with more focus on development 
+and validation of these models rather than offering applications for 
+end users, such as coaches, athletes, and sport interest holders. This 
+disconnect highlights the needs for interdisciplinary collaboration 
+and user centered design to ensure ML technologies are both effec­
+tive and usable in real world sport settings. Importantly, ML should 
+be seen as a tool to support human decision-making (not replace) 
+and should be guided by transparency and a commitment to preserv­
+ing human elements that define sport performance and experience. 
+Finally, future research should prioritize stakeholder engagement 
+and the development of frameworks to translate these complex 
+models into actionable insights as ML has the power to trans­
+form sport.
+Author contributions
+AC: Writing – original draft, Data curation, Writing – review & 
+editing, Investigation, Formal analysis, Methodology. KJ: Writing – 
+original draft, Conceptualization, Supervision, Writing – review & 
+editing, Methodology. AM: Writing – review & editing, Writing – 
+original draft. AK: Writing – review & editing, Writing – original 
+draft. JB: Conceptualization, Methodology, Writing – review & edit­
+ing, Supervision, Writing – original draft.
+Funding
+The author(s) declared that financial support was not received for 
+this work and/or its publication.
+Conflict of interest
+The author(s) declared that this work was conducted in the 
+absence of any commercial or financial relationships that could be 
+construed as a potential conflict of interest.
+Generative AI statement
+The author(s) declared that Generative AI was not used in the 
+creation of this manuscript.
+Any alternative text (alt text) provided alongside figures in this 
+article has been generated by Frontiers with the support of artificial 
+intelligence and reasonable efforts have been made to ensure accuracy, 
+including review by the authors wherever possible. If you identify any 
+issues, please contact us.
+Publisher’s note
+All claims expressed in this article are solely those of the authors 
+and do not necessarily represent those of their affiliated organizations, 
+or those of the publisher, the editors and the reviewers. Any product 
+that may be evaluated in this article, or claim that may be made by its 
+manufacturer, is not guaranteed or endorsed by the publisher.
+Supplementary material
+The Supplementary material for this article can be found online 
+at: https://www.frontiersin.org/articles/10.3389/fpsyg.2026.1802549/
+full#supplementary-material
+
+
+===== PAGE 8 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+08
+frontiersin.org
+References
+Arksey, H., and O’Malley, L. (2005). Scoping studies: towards a methodological frame­
+work. Int. J. Soc. Res. Methodol. 8, 19–32. doi: 10.1080/1364557032000119616
+Baker, J., Wattie, N., and Schorer, J. (2015). ‘’Defining expertise,’’ in Routledge handbook 
+of sport expertise (1st ed.). eds. J. Baker and D. Farrow (Routledge), 145–155. doi: 
+10.4324/9781315776675-13
+Beal, R., Norman, T. J., and Ramchurn, S. D. (2020). A critical comparison of machine 
+learning classifiers to predict match outcomes in the NFL. Int. J. Comput. Sci. Sport. 19, 
+36–50. doi: 10.2478/ijcss-2020-0009
+Bergeron, M. F., Mountjoy, M., Armstrong, N., Chia, M., Côté, J., Emery, C. A., et al. 
+(2015). International Olympic Committee consensus statement on youth athletic develop­
+ment. Br. J. Sports Med. 49, 843–851. doi: 10.1136/bjsports-2015-094962
+Bulling, A., Blanke, U., and Schiele, B. (2014). A tutorial on human activity recogni­
+tion using body-worn inertial sensors. ACM Comput. Surv. 46, 1–33. doi: 
+10.1145/2499621
+Bunker, R., and Susnjak, T. (2022). The application of machine learning techniques for 
+predicting match results in team sport: a review. J. Artif. Intell. Res. 73, 1285–1322. doi: 
+10.1613/jair.1.13509
+Carter, C. W., and Micheli, L. J. (2011). Training the child athlete: physical fitness, 
+health 
+and 
+injury. 
+Br. 
+J. 
+Sports 
+Med. 
+45, 
+880–885. 
+doi: 
+10.1136/
+bjsports-2011-090201
+Chen, K., Memmert, D., and Garnica Caparrós, M. (2024). The emerging basketball dis­
+cipline: unpacking game outcomes in the 3 × 3 basketball professional league based on 
+performance indicators and contextual variables. Int. J. Perform. Anal. Sport 24, 314–330. 
+doi: 10.1080/24748668.2023.2296804
+Chmait, N., and Westerbeek, H. (2021). Artificial intelligence and machine learning in 
+sport research: an introduction for non-data scientists. Front Sports Act Living 3:682287. 
+doi: 10.3389/fspor.2021.682287
+Claudino, J. G., Capanema, D. O., de Souza, T. V., Serrao, J. C., Machado Pereira, A. C., 
+and Nassis, G. P. (2019). Current approaches to the use of artificial intelligence for injury 
+risk assessment and performance prediction in team sports: a systematic review. Sports 
+Med Open 5:28. doi: 10.1186/s40798-019-0202-3
+Colquhoun, H. L., Levac, D., O’Brien, K. K., Straus, S., Tricco, A. C., Perrier, L., et al. 
+(2014). Scoping reviews: time for clarity in definition, methods, and reporting. J. Clin. 
+Epidemiol. 67, 1291–1294. doi: 10.1016/j.jclinepi.2014.03.013
+Cruz, M. I., Sarmento, H., Amaro, A. M., Roseiro, L., and Gomes, B. B. (2024). 
+Advancements in performance monitoring: a systematic review of sensor 
+Technologies in Rowing and Canoeing Biomechanics. Sports 12:254. doi: 10.3390/
+sports12090254
+Cust, E. E., Sweeting, A. J., Ball, K., and Robertson, S. (2019). Machine and deep 
+learning for sport-specific movement recognition: a systematic review of model 
+development 
+and 
+performance. 
+J. 
+Sports 
+Sci. 
+37, 
+568–600. 
+doi: 
+10.1080/02640414.2018.1521769
+Dindorf, C., Bartaguiz, E., Gassmann, F., and Fröhlich, M. (2023). Conceptual structure 
+and current trends in artificial intelligence, machine learning, and deep learning research 
+in sports: a bibliometric review. Int. J. Environ. Res. Public Health 20:173. doi: 10.3390/
+ijerph20010173
+ESPN. NFL to use camera system to measure first downs. (2025) Available online at: 
+https://www.espn.com/nfl/story/_/id/44493002/nfl-implementing-hawk-eye-system-
+measure-first-downs (Accessed June 12, 2025)
+Fahey-Gilmour, J., Dawson, B., Peeling, P., Heasman, J., and Rogalski, B. (2019). 
+Multifactorial analysis of factors influencing elite australian football match outcomes: a 
+machine learning approach. Int. J. Comput. Sci. Sport 18, 100–124. doi: 10.2478/
+ijcss-2019-0020
+Garnica-Caparrós, M., and Memmert, D. (2021). Understanding gender differences in 
+professional European football through machine learning interpretability and match 
+actions data. Sci. Rep. 11:10805. doi: 10.1038/s41598-021-90264-w
+Hecksteden, A., Schmartz, G. P., Egyptien, Y., Aus Der Fünten, K., Keller, A., and 
+Meyer, T. (2023). Forecasting football injuries by combining screening, monitoring 
+and machine learning. Sci. Med. Footb. 7, 214–228. doi: 10.1080/24733938.2022.2095006
+Jennings, J., Perrett, J. C., Wundersitz, D. W., Sullivan, C. J., Cousins, S. D., and 
+Kingsley, M. I. (2024). Predicting successful draft outcome in Australian rules football: 
+model sensitivity is superior in neural networks when compared to logistic regression. 
+PLoS One 19:e0298743. doi: 10.1371/journal.pone.0298743
+Kelly, A. L., Williams, C. A., Cook, R., Sáiz, S. L. J., and Wilson, M. R. (2022). A 
+multidisciplinary investigation into the talent development processes at an English 
+football academy: a machine learning approach. Sports 10:159. doi: 10.3390/
+sports10100159
+Kilkenny, M. F., and Robinson, K. M. (2018). Data quality: “garbage in – garbage out.”. 
+Health Inf. Manag. J 47, 103–105. doi: 10.1177/1833358318774357
+Kohn, J. N., Lochhead, L., Feng, J., Bobb, R., and Appelbaum, L. G. (2024). Strength, 
+speed, and anthropometric predictors of in-game batting performance in baseball. J. 
+Sports Sci. 42, 720–727. doi: 10.1080/02640414.2024.2363679
+Krstić, D., Vučković, T., Dakić, D., Ristić, S., and Stefanović, D. (2023). The application 
+and impact of artificial intelligence on sports performance improvement: a systematic 
+literature review. 2023 4th International Conference on Communications, Information, 
+Electronic and Energy Systems (CIEES), 1–8.
+Leckey, C., Van Dyk, N., Doherty, C., Lawlor, A., and Delahunt, E. (2025). Machine learn­
+ing approaches to injury risk prediction in sport: a scoping review with evidence synthe­
+sis. Br. J. Sports Med. 59, 491–500. doi: 10.1136/bjsports-2024-108576
+Liu, Q., Mo, S., Cheung, V. C. K., Cheung, B. M. F., Wang, S., Chan, P. P. K., et al. (2020). 
+Classification of runners’ performance levels with concurrent prediction of biomechanical 
+parameters using data from inertial measurement units. J. Biomech. 112:110072. doi: 
+10.1016/j.jbiomech.2020.110072
+Liu, Z., Yang, M., Li, K., and Qin, X. (2024). Recognition of TaeKwonDo kicking tech­
+niques based on accelerometer sensors. Heliyon 10:e32475. doi: 10.1016/j.heli­
+yon.2024.e32475
+Marr, B. (2023). How artificial intelligence, data and analytics are transforming formula 
+one 
+in 
+2023. 
+Available 
+online 
+at: 
+https://www.forbes.com/sites/bernard­
+marr/2023/07/10/how-artificial-intelligence-data-and-analytics-are-transforming-
+formula-one-in-2023/ (Accessed June 12, 2025)
+Martínez-Gramage, J., Albiach, J. P., Moltó, I. N., Amer-Cuenca, J. J., Huesa 
+Moreno, V., and Segura-Ortí, E. (2020). A random Forest machine learning framework 
+to reduce running injuries in young triathletes. Sensors 20:Article 21. doi: 10.3390/
+s20216388
+Mazurova, E., Standaert, W., Penttinen, E., and Tan, F. T. C. (2022). Paradoxical tensions 
+related to AI-powered evaluation Systems in Competitive Sports. Inf. Syst. Front. 24, 
+897–922. doi: 10.1007/s10796-021-10215-8
+McAuley, A. B. T., Baker, J., Johnston, K., and Kelly, A. L. (2024). “Artificial intelligence in 
+talent identification and development in sport,” in Artificial Intelligence in Sports, 
+Movement, and Health, eds. C. Dindorf, E. Bartaguiz, F. Gassmann and M. Fröhlich 
+(Cham: Springer Nature), 255–270.
+Mountjoy, M., Andersen, L. B., Armstrong, N., Biddle, S., Boreham, C., Bedenbeck, H.-P. 
+B., et al. (2011). International Olympic Committee consensus statement on the health and 
+fitness of young people through physical activity and sport. Br. J. Sports Med. 45, 839–848. 
+doi: 10.1136/bjsports-2011-090228
+Oliver, J. L., Ayala, F., De Ste Croix, M. B. A., Lloyd, R. S., Myer, G. D., and Read, P. J. 
+(2020). Using machine learning to improve our understanding of injury risk and predic­
+tion in elite male youth football players. J. Sci. Med. Sport 23, 1044–1048. doi: 10.1016/j.
+jsams.2020.04.021
+Owen, J., Owen, R., Hughes, J., Leach, J., Anderson, D., and Jones, E. (2022). Psychosocial 
+and physiological factors affecting selection to regional age-grade Rugby union squads: a 
+machine learning approach. Sports 10:35. doi: 10.3390/sports10030035
+Perri, T., Reid, M., Murphy, A., Howle, K., and Duffield, R. (2022). Prototype machine 
+learning algorithms from wearable technology to detect tennis stroke and movement 
+actions. Sensors 22:Article 22. doi: 10.3390/s22228868
+Perry, D. (2024). Baseball’s “robo umps” explained: How automated strike zone works 
+with challenge system expanding in minors—CBSSports.com. Available online at: 
+https://www.cbssports.com/mlb/news/baseballs-robo-umps-explained-how-auto­
+mated-strike-zone-works-with-challenge-system-expanding-in-minors/ (Accessed June 
+12, 2025)
+Pillitteri, G., Petrigna, L., Ficarra, S., Giustino, V., Thomas, E., Rossi, A., et al. (2024). 
+Relationship between external and internal load indicators and injury using machine 
+learning in professional soccer: a systematic review and meta-analysis. Res. Sports Med. 
+32, 902–938. doi: 10.1080/15438627.2023.2297190
+Pillitteri, G., Rossi, A., Simonelli, C., Leale, I., Giustino, V., and Battaglia, G. (2023). 
+Association between internal load responses and recovery ability in U19 professional 
+soccer players: a machine learning approach. Heliyon 9:e15454. doi: 10.1016/j.heli­
+yon.2023.e15454
+Pion, J., Hohmann, A., Liu, T., Lenoir, M., and Segers, V. (2017). Predictive models reduce 
+talent development costs in female gymnastics. J. Sports Sci. 35, 806–811. doi: 
+10.1080/02640414.2016.1192669
+Ramos Félix, E., da Silva, H. P., Olstad, B. H., Cabri, J., and Lobato Correia, P. (2019). 
+SwimBIT: a novel approach to stroke analysis during swim training based on attitude 
+and heading reference system (AHRS). Sports 7:Article 11. doi: 10.3390/
+sports7110238
+Reardon, C. L., Hainline, B., Aron, C. M., Baron, D., Baum, A. L., Bindra, A., et al. (2019). 
+Mental health in elite athletes: International Olympic Committee consensus statement 
+(2019). Br. J. Sports Med. 53, 667–699. doi: 10.1136/bjsports-2019-100715
+Reis, F. J. J., Alaiti, R. K., Vallio, C. S., and Hespanhol, L. (2024). Artificial intelligence and 
+machine learning approaches in sports: concepts, applications, challenges, and future 
+perspectives. Braz. J. Phys. Ther. 28:101083. doi: 10.1016/j.bjpt.2024.101083
+Rico-González, M., Pino Ortega, J., Mendez, A., Clemente, F., and Baca, A. (2023). 
+Machine learning application in soccer: a systematic review. Biol. Sport 40, 249–263. doi: 
+10.5114/biolsport.2023.112970
+
+
+===== PAGE 9 =====
+
+Cattle et al.
+10.3389/fpsyg.2026.1802549
+Frontiers in Psychology
+09
+frontiersin.org
+Rommers, N., Rössler, R., Verhagen, E., Vandecasteele, F., Verstockt, S., Vaeyens, R., et al. 
+(2020). A machine learning approach to assess injury risk in elite youth football players. 
+Med. Sci. Sports Exerc. 52, 1745–1751. doi: 10.1249/mss.0000000000002305
+Taylor Price, J. (2024). How AI is Changing Gymnastics Judging. Cambridge: MIT 
+Technology Review.
+Thuany, M., Valero, D., Villiger, E., Forte, P., Weiss, K., Nikolaidis, P. T., et al. (2023). A 
+machine learning approach to finding the fastest race course for professional athletes 
+competing in ironman® 70.3 races between 2004 and 2020. Int. J. Environ. Res. Public 
+Health 20:Article 4. doi: 10.3390/ijerph20043619
+Tricco, A. C., Lillie, E., Zarin, W., O’Brien, K. K., Colquhoun, H., Levac, D., et al. (2018). 
+PRISMA extension for scoping reviews (PRISMA-ScR): checklist and explanation. Ann. 
+Intern. Med. 169, 467–473. doi: 10.7326/M18-0850
+Tsilimigkras, T., Kakkos, I., Matsopoulos, G. K., and Bogdanis, G. C. (2024). Enhancing 
+sports injury risk assessment in soccer through machine learning and training load analy­
+sis. J. Sports Sci. Med. 23, 537–547. doi: 10.52082/jssm.2024.537
+Vallance, E., Sutton-Charani, N., Guyot, P., and Perrey, S. (2023). Predictive modeling of 
+the ratings of perceived exertion during training and competition in professional soccer 
+players. J. Sci. Med. Sport 26, 322–327. doi: 10.1016/j.jsams.2023.05.001
+van Bellen, S., Alperin, J. P., and Larivière, V. (2025). Scholarly publishing’s hidden diver­
+sity: how exclusive databases sustain the oligopoly of academic publishers. PLoS One 
+20:e0327015. doi: 10.1371/journal.pone.0327015
+Van Eetvelde, H., Mendonça, L. D., Ley, C., Seil, R., and Tischer, T. (2021). Machine learn­
+ing methods in sport injury prediction and prevention: a systematic review. J. Exp. Orthop 
+8:27. doi: 10.1186/s40634-021-00346-x
+Wang, L. (2024). Injury Prediction in Sports: A Survey on Machine Learning 
+Methods. The National High School Journal of Science.
+Wu, P. P.-Y., Babaei, T., O’Shea, M., Mengersen, K., Drovandi, C., McGibbon, K. E., et al. 
+(2021). Predicting performance in 4 × 200-m freestyle swimming relay events. PLoS One 
+16:e0254538. doi: 10.1371/journal.pone.0254538

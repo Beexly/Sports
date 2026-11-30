@@ -1,0 +1,756 @@
+SOURCE: C:\Users\Garrett\Downloads\The Quantitative Analysis and Visualization of NFL Passing Routes.pdf
+NAME: The Quantitative Analysis and Visualization of NFL Passing Routes.pdf
+SHA256: e92fc1232fcb9bdbfba6cb04bf4c8456663c48109be8adc00f21283444da9f9f
+TOPIC: nfl_tracking
+PAGES_IN_MANIFEST: 26
+EXTRACTED_CHARS: 43507
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+University of Arkansas, Fayetteville 
+University of Arkansas, Fayetteville 
+ScholarWorks@UARK 
+ScholarWorks@UARK 
+Computer Science and Computer Engineering 
+Undergraduate Honors Theses 
+Computer Science and Computer Engineering 
+5-2024 
+The Quantitative Analysis and Visualization of NFL Passing 
+The Quantitative Analysis and Visualization of NFL Passing 
+Routes 
+Routes 
+Sandeep Chitturi 
+University of Arkansas, Fayetteville 
+Follow this and additional works at: https://scholarworks.uark.edu/csceuht 
+ Part of the Databases and Information Systems Commons, Data Science Commons, Other Statistics 
+and Probability Commons, and the Software Engineering Commons 
+Click here to let us know how this document benefits you. 
+Citation 
+Citation 
+Chitturi, S. (2024). The Quantitative Analysis and Visualization of NFL Passing Routes. Computer Science 
+and Computer Engineering Undergraduate Honors Theses Retrieved from https://scholarworks.uark.edu/
+csceuht/132 
+This Thesis is brought to you for free and open access by the Computer Science and Computer Engineering at 
+ScholarWorks@UARK. It has been accepted for inclusion in Computer Science and Computer Engineering 
+Undergraduate Honors Theses by an authorized administrator of ScholarWorks@UARK. For more information, 
+please contact uarepos@uark.edu. 
+
+
+===== PAGE 2 =====
+
+The Quantitative Analysis and Visualization of NFL Passing Routes 
+ 
+ 
+ 
+An Undergraduate Honors College Thesis 
+ 
+in the 
+ 
+Department of Computer Science and Computer Engineering 
+College of Engineering 
+University of Arkansas 
+Fayetteville, AR 
+04, 2024 
+ 
+ 
+by 
+ 
+ 
+Sandeep Chitturi 
+
+
+===== PAGE 3 =====
+
+1 
+ 
+Abstract 
+ 
+The strategic planning of offensive passing plays in the NFL incorporates numerous 
+variables, including defensive coverages, player positioning, historical data, etc. This project 
+develops an application using an analytical framework and an interactive model to simulate and 
+visualize an NFL offense's passing strategy under varying conditions. Using R-programming and 
+data management, the model dynamically represents potential passing routes in response to 
+different defensive schemes. The system architecture integrates data from historical NFL league 
+years to generate quantified route scores through designed mathematical equations. This allows 
+for the prediction of potential passing routes for offensive skill players in response to the varied 
+defensive schemes. Through a user-friendly Shiny interface, users can adjust player positions and 
+defensive presets to observe changes in route planning. Evaluations using historical play data 
+demonstrate the model's capacity to accurately reflect real-world play outcomes, with 
+implications for coaching strategies and game preparation. The project connects theoretical data 
+analysis and practical application in sports strategy, offering an innovative tool for a wide 
+spectrum of football enthusiasts. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 4 =====
+
+2 
+ 
+1. Introduction 
+1.1 Background 
+In the highly strategic domain of professional football, decision-making is paramount, not 
+only during the game but also in its meticulous preparation. The National Football League 
+(NFL), known for its intricate offensive and defensive plays, presents a rich ground for analytical 
+exploration. Offensive pass play-planning, a critical component for a team's success, involves 
+numerous factors including the analysis of defensive setups, player positioning, and historical 
+player data. This project aims to create an application that can translate vast amounts of player 
+data into predictive insights using data analysis and visualization techniques.  
+The intersection of data analytics and sports strategy opens up new avenues for teams to 
+optimize their play-calling decisions. While the league has historically leaned toward a defensive 
+and run-oriented philosophy under the notion that defenses win championships, this is no longer 
+considered to be norm. The significance of offensive strategy, specifically passing, in the sport 
+has never been greater, reaching unprecedented levels of importance in today’s game. This shift 
+has been evident with the deliberate focus on fortifying offensive play, as demonstrated by the 
+appointment of head coaches with an offensive pedigree, strategic allocation of large salary 
+resources towards skilled offensive players, and the integration of analytics as a cornerstone for 
+strategic decisions.  
+Given the heightened focus on offensive passing execution, this project aims to develop 
+an application that can explore the dynamics of route running by offensive skill position players, 
+analyzing their movements against a backdrop of measurable factors. 
+
+
+===== PAGE 5 =====
+
+3 
+ 
+1.2 Objectives 
+This project can be described as pursuing two primary objectives. First, we will develop 
+an analytical framework built to determine the offensive passing routes run by players, based on 
+a synthesis of various influencing factors as selected by the user. The project aims to deconstruct 
+the complex decision-making process in offensive play-calling through the application, utilizing 
+different data sources, including historical offensive data, defensive coverages, and individual 
+player positions. Our goal is to quantify route calculation scores and select a route decision that 
+reflects the intricacies of NFL strategies. This requires the creation of sample equations that 
+would score different routes under varying defensive coverages, thus allowing the program to 
+demonstrate which routes players are most successful with against differing coverage scenarios. 
+By analyzing the data, the generated scores can inform the application by identifying the 
+preferred routes taken by offensive players, placing these insights within an interactive display. 
+Next, the quantitative findings of the project will be translated into an interactive, user-
+centered model that can dynamically demonstrate offensive route possibilities through the route 
+scoring done with the first objective. The goal is to encapsulate the mathematical and data-driven 
+insights into an intuitive interface that allows for real-time visualizations of play route designs 
+under different scenarios. This interactive model enables users to manipulate variables such as 
+player positions and defensive strategies to observe the subsequent changes in suggested 
+offensive routes for each player. Practically, the visualization tool serves as an application for the 
+broader football community, including fans, coaches, and analysts, offering a means to visually 
+strategize and plan by directly seeing the implications of various offensive and defensive setups. 
+ 
+
+
+===== PAGE 6 =====
+
+4 
+ 
+2. Related Works  
+Data-driven analysis has increasingly become a staple in sports science, particularly 
+within the realm of American football. The interactions of players, especially between receivers 
+and cornerbacks, have sparked numerous analytical studies aimed at enhancing the 
+understanding of game dynamics. In one instance, Bradlow et al. [1] devised a method to 
+evaluate the performance of NFL cornerbacks and wide receivers, distinct from whether they 
+were targeted in a play. This project uses player tracking data and statistical models to generate a 
+Bradley-Terry Elo Aggregate Rating (BEAR) metric for player evaluations. In a different paper, 
+Dutta et al. [2] developed unsupervised methods to identify defensive back pass coverage from 
+NFL player tracking data. They crafted a feature set from this data to distinguish between man 
+and zone coverage without the need for training data, using mixture models to probabilistically 
+assign coverage types.   
+These contrast with the current thesis work, which concentrates on pre-snap play 
+conditions and football strategy to anticipate the most advantageous routes for receivers against 
+varied defensive scenarios. While Bradlow et al.’s project seeks precision in player ratings, this 
+thesis prioritizes a flexible, strategic framework, providing adaptable route scores to reflect 
+defensive adjustments. The focus here is on constructing an application that can interpret how 
+defensive variability influences offensive player strategies, rather than precise player evaluations. 
+3. Approach 
+3.1 Overview 
+ 
+This project necessitated tools adept at data management and manipulation, making the R 
+programming language an ideal choice. Considering the alternatives, R stood out due to its 
+
+
+===== PAGE 7 =====
+
+5 
+ 
+extensive libraries dedicated to data processing and visualization, positioning it as the preferred 
+method from the onset. In recent years, Python and JavaScript have also emerged as popular 
+choices for projects involving data manipulation and visualization. Python holds many libraries, 
+such as Pandas for data manipulation and Matplotlib for visualization, catering to a broad 
+spectrum of data science applications. Meanwhile, JavaScript offers advanced web-based 
+integration capabilities, with libraries like D3.js combined with react enabling interactive 
+visualizations directly in the browser. However, R maintains a unique balance, excelling in both 
+comprehensive data handling through packages such as dplyr and visualization capabilities 
+created by ggplot2 and Shiny, making it a particularly well-rounded choice for functions 
+requiring both data analysis and dynamic visual representation. 
+3.2 Pilot Work 
+ 
+Upon selecting R as the main implementation platform for the project, research was 
+conducted in order to understand the effectiveness and practicality of the tasks through the 
+different libraries. With feasibility, the dynamic interface for user interaction was explored for 
+potential issues. Initially, smaller R class projects using libraries such as dplyr and tidyr were 
+created to the study the way the libraries can perform mathematical operations with regard to the 
+data. While the mathematical components of the project seemed to be fully practical due to the 
+surplus of R libraries available assisting in data cleaning, manipulation, and analysis, the second 
+portion of the project showcasing the results found was to be explored further to understand the 
+scope of user interaction. As a result, small projects using R’s visual libraries were created in 
+order to gauge which strategy was best to serve this project’s purposes. The next preparatory 
+activity was to understand what type of data was needed as well as what was available given 
+these needs. Online resources such as Kaggle (https://www.kaggle.com) [3] and Pro Football 
+
+
+===== PAGE 8 =====
+
+6 
+ 
+Focus (https://www.pff.com) [4] were researched to understand what types of data they possess 
+and their specifics. The eventual data including route scores, player positions, and rankings 
+would need to be stored in a database schema. PostgreSQL was chosen as the software for this 
+necessity.  
+3.3 Module 1 – Data Cleaning and Preparation  
+An important portion of the project was choosing the data to use and processing it to be 
+effective for analysis. Given the focus on offensive NFL players, it was imperative that their 
+coverage tendencies from a statistical perspective were considered. Initially, Hernandez’s dataset 
+[3] on Kaggle was used. This dataset contained individual entries of game data for each offensive 
+position from 2019 to 2021. While this fit the need of the project, Pro Football Focus’s (PFF) 
+premium service called PFF+ contains data [4] tailored toward offensive players and their 
+statistics against different coverage concepts. The data, presented as annual aggregates, enables 
+users to compare and examine the changes of potential routes, offering a year-over-year 
+analytical perspective. For example, the user could see how the different offensive skill positions 
+on a team would run routes in 2020 and then compare this with the 2023 season. For the initial 
+test runs of the application, data from the 2019 season was used to check the functionality of the 
+route calculations, which then led to the creation of the subsequent visualization.  
+The actual processing and cleaning of the data chosen was the first thing that utilized R 
+and its libraries. Firstly, a class (data_cleaning.R) was created to clean the dataset using the 
+libraries dplyr, scales, and readr. As the PFF data is initially in comma-separated values (csv) 
+form, readr allows for the reading of “rectangular” data. In the initial dataset cleaning program, 
+the main mathematical cleanup was performed mostly by dplyr. It was primarily used for its 
+filter(), mutate(), and summarize() functions to clean the data, calculate new variables, and look 
+
+
+===== PAGE 9 =====
+
+7 
+ 
+for trends, respectively. For example, one statistic that was created was yards per catch. This 
+essentially took the number of yards total divided by the total number of catches for the player 
+on the season to understand their average yards gained on each catch. Additionally, another 
+important function was quantile() which allowed for the removal of outliers in the data. As PFF+ 
+includes even the barest of data for players who, for instance, played one play over the course of 
+a season, it was important to remove these instances on the lower end of the spectrum. Finally, 
+the library scales was used for the function rescale() which allowed for the normalization of 
+particular data fields in order to understand how players fair when measuring different metrics 
+against each other.  
+Once the data was “clean”, free from outliers, missing values, and so on, the final 
+necessary method of preparation was the aggregation of data by team. The initial PFF+ data 
+included individual player data with the team as a field. This enabled data aggregation by the 32 
+teams. Essentially, this would create 32 rows of data for each statistical field from the PFF+ csv 
+as well as fields added during the data processing. These rows would contain the totals of each 
+numerical data, where applicable. In order to produce this, dpylr was used again in a separate 
+class (aggregateTeam.R). The group_by() function in particular made this processing simple 
+because it used the team field as the main attribute. Additionally, dpylr’s methods sum() and 
+mean() allowed for getting totals and averages, respectively, for each numerical field of the 
+dataset. This approach added an additional statistic for variability within the player scores. Once 
+every field was totaled, a normalization strategy also was initiated on the new data in a different 
+class (dataNormalization.R). Normalization for this new data was paramount because it would 
+show how a player performs in a statistic compared to the others in the league. Eventually, the 
+
+
+===== PAGE 10 =====
+
+8 
+ 
+normalized values would also be utilized for the route calculations later in the project for data 
+analysis. Below, in Equation 1, the normalization strategy is shown. 
+൤𝑐𝑜𝑙𝑢𝑚𝑛𝑉𝑎𝑙𝑢𝑒𝐹𝑜𝑟𝑃𝑙𝑎𝑦𝑒𝑟−𝑚𝑖𝑛𝐶𝑜𝑙𝑢𝑚𝑛𝑉𝑎𝑙𝑢𝑒
+𝑚𝑎𝑥𝐶𝑜𝑙𝑢𝑚𝑛𝑉𝑎𝑙𝑢𝑒 −𝑚𝑖𝑛𝐶𝑜𝑙𝑢𝑚𝑛𝑉𝑎𝑙𝑢𝑒
+൨ 
+Equation 1: Normalization strategy of Min-Max Scaling applied to each numerical value  
+After using this normalization strategy, each value gathered from the aggregate program is 
+rescaled between the fixed range of 0 and 1. Eventually, this procedure outputted a separate csv 
+file for the normalized aggregated team data. This normalization effort was also applied to the 
+cleaned individual player data in the same class. Once finished, the test data consisted of the two 
+csv files for each year: individual player data (e.g., 2019_receiving_normalized.csv) and 
+aggregated team data (e.g., 2019team_data_normalized.csv). 
+3.4 Module 2 – Exploratory Data Analysis 
+ 
+Once the test data was compiled, the implementation of the route scoring and calculations 
+could be developed to analyze how different players run routes given the situational 
+circumstances. While this development would consist of quantified data to acquire quantified 
+results in the form of route scores, there was conceptual work to be done with the inner workings 
+of offensive football in mind. In other words, the potential routes must be established in advance 
+to identify the specific route each skill position player will execute. In football, different 
+personnel packages can be used on the field. For example, a team can have 2 wide receivers, 2 
+tight ends, and 1 running back as positions on the field known as 12 personnel.  This does not 
+include the 5 base offensive linemen and 1 quarterback for a total of 11 players on the field. For 
+this project, however, 11 personnel was used as the package for calculations and visual 
+representation. Unlike 12 personnel, this includes 3 wide receivers, 1 tight end, and 1 running 
+
+
+===== PAGE 11 =====
+
+9 
+ 
+back as positions on the field. Below, in Image 1, is a game representation of offensive 
+alignment in 11 personnel found in a Bleacher Report article [5]. 
+ 
+Image 1: Representation of 11 personnel  
+In Image 1, the Kansas City Chiefs on offense deploy an 11 personnel formation, featuring three 
+wide receivers executing slant routes, a tight end on a flat route, and a running back performing a 
+check release route. Given the frequent use of this personnel grouping in the league, it was 
+chosen as the representation for calculations and visualization. For this project, the analysis did 
+not include offensive and defensive linemen, as the emphasis was on receiving and coverage 
+aspects rather than quarterback pass rush dynamics. 
+The subsequent phase involved identifying the viable routes for each skill position 
+against various defensive coverages. Despite the complexity and diversity of defensive 
+formations, this project focused primarily on cover 2 zone, cover 3 zone, cover 4 zone, man 
+coverage, and blitz strategies. These particular types of coverage were selected as they are the 
+most commonly applied defensive schemes in the league. After the positions and coverages were 
+
+
+===== PAGE 12 =====
+
+10 
+ 
+defined, viable routes for each position in each coverage type were to be conceptually 
+determined. Traditional “coverage-beaters” were chosen for each coverage type. For example, in 
+Image 2 is a game representation of the Tampa 2 defense, a traditional scheme of the cover 2 
+zone.  
+ 
+Image 2: Representation of the Tampa 2 (a type of cover 2 zone) 
+In Image 2, Glickman’s work found in a Sports Illustrated article [6] shows yellow arrows where 
+each defensive player is supposed to play their zone of the defensive coverage. The added yellow 
+ovals denote historically vulnerable spots within this specific coverage. To this effect, there are 
+routes which are highly effective against this concept for each skill position in 11 personnel. As a 
+result, 3 or 4 routes were used for each skill position on each coverage type. For example, the 
+corner and post route indicated in Image 2 were two of the routes chosen for cover 2 as the 
+coverage is highly susceptible to them.  
+After assembling the example routes for each position under the specified coverages, the 
+route scoring equations could be created. These equations aim to assess the effectiveness of each 
+Corner 
+Post 
+
+
+===== PAGE 13 =====
+
+11 
+ 
+route across different players. A separate R class (routeScores.R) was created in order to 
+calculate the route scores. In the route scoring program, statistical fields were selected from the 
+cleaned and aggregated datasets to develop the route equations. A simple right join using the 
+right_join() function provides the combining of the individual player and aggregated team data 
+by team name. This allows for the fields from both datasets to be used for the route scoring. The 
+selection of statistics for calculating route effectiveness is predicated on identifying the attributes 
+that best capture a player's performance for specific routes under given defensive coverages. For 
+example, attributes such as zone catch percentage, average depth of target, first downs, and 
+contested catch rate are among the key indicators used. These metrics offer a comprehensive 
+view of a player's efficiency and effectiveness in route execution, providing insights into how 
+well they exploit defensive gaps, their reliability in securing catches under pressure, and their 
+ability to generate additional downs. The scoring equations, therefore, integrate these chosen 
+statistics to yield a quantifiable measure of each route's success potential across different 
+defensive strategies. However, this process is designed to allow users to adjust the scoring 
+equations based on their own criteria for evaluating route effectiveness against various 
+coverages, providing a customizable framework for analysis. Additionally, the route equations 
+are also weighted to allow for the modification of influence on the analysis. Within a route, if a 
+user believes that a scoring metric is more important than the other metrics used, this can be 
+reflected this in the weighting of the equations. 
+After these route scores are compiled, an additional field is created to distinguish the 
+positions on the field. Currently, the datasets only specify the positions as WR (wide receiver), 
+RB (running back), and TE (tight end). However, because there will be 3 wide receivers, a new 
+positional field replaced the old field which included the positions WR1, WR2, WR3, RB1, and 
+
+
+===== PAGE 14 =====
+
+12 
+ 
+TE1. This ranking was done with the initial PFF+ data and it’s ordering by the base targets field. 
+Base targets are the number of times a player is thrown to over the course of a season. Given 
+this, the first wide receiver row to appear in the dataset is considered the WR1 for the team while 
+the second to appear is considered WR2 and so on. This data was outputted to a separate file 
+(e.g., routes_scores_2019). This distinguishment is vital for separation of wide receiver routes as 
+it pertains to the development of the route visualizer in the interactive portion of the project. 
+Finally, the player’s name, position, and route scores are inserted into the database schema as a 
+table based on the year. This is possible because of R’s DBI and RPostgreSQL libraries. A 
+connection to the PostgreSQL database is initiated with the configuration stored in a YAML file. 
+Whereby, a write to the schema is made with the function dbWriteTable() to create fields for the 
+data created in this program.  
+While the approach in routeScores.R yielded normalized route scores, the route decision-
+making process was further refined by considering the route disturbance, assessed based on pre-
+snap play positioning on the field. This portion of the analysis to determine the player’s route 
+was done by factoring in the offensive player's position, their route traversal, and the placement 
+of opposing defensive players. This method employs a systematic analysis where different 
+equidistant points along a player's proposed route are assessed for proximity to defensive 
+players, thus quantifying the likelihood of defensive obstruction. By computing the minimum 
+distance between the offensive player at each route point and all defensive opponents, a set of 
+minimum distances are derived. The average of these distances forms a single metric 
+representing the average minimum clearance from defenders throughout the route. A higher 
+value of average minimum distance denotes a lower chance of defensive player disturbance 
+through the route. This calculation is done in a separate class (route_calculation.R). Afterwards, 
+
+
+===== PAGE 15 =====
+
+13 
+ 
+this decision-making process incorporates both the calculated route scores and the defensive 
+disturbance metrics to establish a comprehensive route selection strategy. By normalizing the 
+defensive disturbance metrics to ensure comparability, these efficiencies are combined with the 
+route scores through a weighted total. The resulting combined metric thus encapsulates a holistic 
+assessment of each route's viability and the route with the highest combined value is ultimately 
+selected.  
+3.5 Module 3 – Visual Interface 
+ 
+After completing the route calculations, the program was capable of determining a 
+player's preferred route using the designated route equations and defensive disturbance system. 
+This insight could subsequently be converted into an interactive visualization. For the interactive 
+visualization, a separate R class (fieldView.R) was created which was mainly comprised of the 
+libraries ggplot2, plotly, and Shiny. The ggplot2 library is used for its versatile graphing 
+capabilities to illustrate the routes, Shiny for creating the web application framework, and plotly 
+for adding interactivity to ggplot2 outputs. Before delving into the user interface (UI) and server 
+architecture of the Shiny app, the class sources route_calculations.R and player_data.R for route 
+calculation functionalities and prepares the initial data setup. It fetches connection values from a 
+YAML configuration file (dbConfig.yml), establishing a PostgreSQL database connection to 
+retrieve and preprocess team and player data. This step ensures that the application has access to 
+the latest, clean, and structured data necessary for visualization and analysis. Another important 
+aspect of route_calculations.R for fieldView.R is the fetching of visual route data to know how 
+to draw the line segments to the field. Within another class (routes.R), the calculated route data 
+frames sequence of coordinates that form the basis for plotting the player's movement. These 
+coordinates detail the starting and ending points of each segment within a route, effectively 
+
+
+===== PAGE 16 =====
+
+14 
+ 
+mapping out the path a player would take across the field. Upon receiving these coordinates, 
+fieldView.R incorporates them into a graphical representation using ggplot2. 
+Shiny provides both the UI and server logic for the visual application. The UI component 
+defines the layout and elements of the application, including dropdown menus for selecting the 
+year and team, a plotly output for the football field visualization, and sliders for adjusting 
+defensive presets and cornerback press adjustments. Utilizing plotly and ggplot2 within the Shiny 
+server function, the program renders a dynamic visualization of the football field. This 
+visualization not only displays player positions but also dynamically updates to show potential 
+routes based on user selections for defensive presets and adjustments. Through reactive 
+programming principles, the Shiny app responds to user inputs, such as year and team selection, 
+defensive preset changes, and manual adjustments to player positions. For example, on manual 
+player position adjustments, event listeners detect user interactions, like dragging a player to a 
+new location on the visualization. The application captures these events using event_data() from 
+plotly, identifying which player was moved and to where. The observeEvent() function reacts to 
+these changes, updating the internal data frames with new player positions and recalculating 
+routes as necessary. Similar to this, team, year, and defensive preset changes (e.g., from cover 2 
+to cover 3) call the database to query for the new relevant information using the dbGetQuery() 
+function. As input values are reactive in Shiny, this means that whenever a user changes the 
+selection in the selectInput() for the team, Shiny automatically notices this change. The input 
+variable, which represents the currently selected team, gets updated to the new value. When the 
+input changes, any reactive expression or observer that uses this value will automatically re-
+execute with the new value. This dynamic interaction is pivotal not only for the user interface 
+interactions but also for the underlying route calculations. The interface, specifically the field 
+
+
+===== PAGE 17 =====
+
+15 
+ 
+view module, relays the selected team, year, and player parameters to the route calculations 
+layer. This enables the route calculation logic to determine the appropriate defensive coverage 
+and ensures that player data is accurately retrieved based on the selected team. 
+This reactivity is crucial for providing a user-centered experience that allows for the 
+exploration of different scenarios and their impact on route strategies. By sourcing and utilizing 
+functions from route_calculations.R, the program calculates potential routes for players based on 
+the selected team, year, and defensive strategies. This integration showcases the collaborative 
+nature of the project's components, where data preparation, route calculation, and visualization 
+work cohesively to produce insightful analyses. The proposed system's architecture, illustrating 
+the flow of data through various processing modules, is depicted in Diagram 1 below.  
+ 
+Diagram 1: Architecture process flow in the application 
+This schematic outlines the project from initial data input to final visual output (fieldView.R), 
+highlighting the steps of data cleaning, analysis, and visualization that are crucial to the 
+functionality of the application. Each property in the diagram and their function are briefly 
+explained in Table 1 below. 
+
+
+===== PAGE 18 =====
+
+16 
+ 
+Property 
+Functionality 
+player/team data (csv) 
+- 
+Initially obtained PFF data 
+data_cleaning, 
+aggregrationTeam, 
+dataNormalization (R) 
+- 
+Modules to clean data of outliers, aggregate player data by teams, and 
+normalize team and player data 
+normalized 
+player/team data (csv) 
+- 
+Normalized individual player dataset and normalized aggregated team 
+dataset 
+dbConfig (yaml) 
+- 
+Database configuration file with connection properties (used by 
+routeScores, player_data, and fieldView) 
+routeScores (R) 
+- 
+Uses the normalized datasets created and fields within to create 
+equations for different routes (outputted to database) 
+- 
+Can be used for each year of scores 
+yearly route scores 
+(postgres database) 
+- 
+Stores the route scores created in the routeScores module 
+player positions 
+(postgres database) 
+- 
+Stores initial player positions on the field on loadup and for each 
+coverage type 
+player_data (R) 
+- 
+Establishes initial database connection and gets player preset positions 
+and initial data 
+- 
+Relays this information to fieldView  
+route_config (R) 
+- 
+Carries route score names and associated route possibilities for each 
+positions under each coverage type 
+routes (R) 
+- 
+Holds route data frames to calculate initial and final segments  
+- 
+Returns this information to fieldView to draw route segments on field 
+- 
+Also returns this information to route_calculation for route disturbance 
+calculation 
+route_calculation (R) 
+- 
+Uses information in route_config and routes to calculate routes and 
+route disturbance for each position on call 
+- 
+fieldView provided the player positions and routes to this layer upon 
+the call for route calculation 
+fieldView (R) 
+- 
+Holds UI and server elements to dynamically calculate routes and move 
+players to their respective positions 
+- 
+Provide field visual through route data calculated from 
+route_calculation 
+Table 1: Architecture properties and their functions in the application 
+3.6 Testing Approach 
+Validation of completed modules was vital. Much of testing effort was concentrated on 
+the interactive layer, wherein user inputs trigger a cascade of events leading to dynamic route 
+
+
+===== PAGE 19 =====
+
+17 
+ 
+visualization. This layer, being the most visible to the end-user, required meticulous verification 
+to ensure a seamless user experience. Testing here was iterative, focusing on verifying that all 
+event listeners were correctly activated upon user interaction and that the corresponding visual 
+updates occurred as intended. 
+For instance, when integrating the functionality to adjust player positions manually, a 
+variety of scenarios for player movement were simulated to validate the feature's responsiveness 
+and accuracy. This involved moving players to different positions on the field and ensuring the 
+route recalculations reflected these changes accurately. Through this targeted testing, potential 
+edge case issues were identified and addressed, such as the handling of invalid user inputs or the 
+performance impact of querying data and rendering complex visualizations in the reactive 
+environment. 
+4. Evaluation  
+4.1  Results 
+The primary goal of the calculation efforts and route visualizations was to ascertain the 
+efficacy of the developed application in producing predictions and visualizing potential passing 
+routes in NFL offensive plays. Given the project's focus on harnessing data-driven insights to 
+showcase offensive player strategies against various defensive setups, the essence of the work 
+depended on how effectively the system's module architecture could collaborate to retrieve data, 
+identify the optimal route decision, and communicate it through an interactive interface. These 
+patterns would reflect what offensive skill players might execute in game situations against 
+coverage schemes.  
+
+
+===== PAGE 20 =====
+
+18 
+ 
+Ultimately, the results drawn from this project can be structured to reflect back on the 
+two initial objectives. Firstly, the analytical framework was able to take historical offensive data, 
+clean the data, and normalize it to produce the new data for both the aggregated team and 
+individual player data. After this, the sample equations, created in routeScores.R using varying 
+fields in the normalized datasets, produced the sample route scores for the possible routes 
+selected. One might suggest that segregating player positions into distinct classifications to 
+enable normalized comparisons within each category could be a more appropriate approach. 
+However, within the context of this application's construction, such differentiation was not 
+deemed crucial, as the variability of routes, influenced by combined normalized scores, was 
+sufficient for the intended analysis and functionality. Subsequentially, these route scores were 
+accurately stored in a Postgres schema within the associated year table. Afterwards, to finalize 
+the route decision within route_calcuation.R, the developed route disturbance function used the 
+player positions and generated route data frame to find the average minimum distance between 
+all the defensive opponents for the offensive player. At this point, the application could select the 
+highest weighted value, combining the route scores and route disturbance quantities, to relay the 
+information to the interface layer.  
+ 
+For the visual interface, the UI elements functioned as intended. These elements would 
+be accurately altered when the user inputted new choices as it pertains to the coverage type, year, 
+team, or cornerback press adjuster. The initial preset of positions gathered from the database 
+table produced player points on the visual in their respective positions. As a result, the server 
+calls the calculate_route function within the route_calculation.R layer to fetch the route 
+information for each player under the specified conditions. On the same account, positional point 
+changes in location trigger the server once again with the new factors. With these functionalities, 
+
+
+===== PAGE 21 =====
+
+19 
+ 
+the application is able to recalculate the route decisions based on the offensive route scores and 
+route disturbance with the updated positions on the field. In this particular setup, with the sample 
+data, created equations, and scores, the architecture shows variations in the route behavior under 
+different coverage adjustments and factors. For instance, in 2019, the model illustrates JuJu 
+Smith-Schuster, classified as WR3 for the Steelers based on targets, favoring a hook route in 
+response to cover 3 defense as seen in Diagram 2. Meanwhile, TE1 Vance McDonald's route 
+choice, an out, is also shown. 
+ 
+Diagram 2: Sample visualization of routes (Pittsburgh Steelers under cover 3, 2019) 
+Transitioning to 2020, Smith-Schuster, now WR2 based on targets, adapts his strategy to a flat 
+route against the same defense, differing from his predecessor, James Washington, who preferred 
+the seam route. In the same way, the Steelers' new TE1 Eric Ebron's preference for a hook route 
+over McDonald's prior out route against cover 3 is also demonstrated on the left of Diagram 3.  
+
+
+===== PAGE 22 =====
+
+20 
+ 
+ 
+ 
+Diagram 3: Sample visualization of routes (Pittsburgh Steelers under cover 3, 2020) 
+However, when Ebron's position is adjusted to the opposite side of the field near S2, as depicted 
+on the right in Diagram 3, he then shows a preference for an out route. This change in route 
+choice, despite consistent route scores, suggests that the calculation of route disturbance—
+considering the proximity to defensive players—has an impact. Such examples highlight the 
+application's responsiveness in presenting tactical options based on the defensive configurations 
+presented. 
+4.2  Results Discussion 
+The evaluation of the project's deliverables has shown a successful fulfillment of both 
+primary objectives: establishing an analytical framework and developing an interactive visual 
+interface. This outcome was assessed through the lens of both functionality and efficiency. 
+Starting with the analytical framework, the architecture of the application was designed to 
+
+
+===== PAGE 23 =====
+
+21 
+ 
+facilitate a seamless transition from raw data input to actionable route scores. The routeScores.R 
+and route_calculation.R components were pivotal, functioning as the core processing units where 
+raw data was transformed using specified equations into these valuable scores. Although the 
+route equations and selected fields were foundational and illustrative in nature, the flexibility of 
+this architecture is a cornerstone of the application. The modular design ensures that it can be 
+easily adapted or expanded, incorporating more sophisticated data into equations to cater to a 
+wide array of strategic scenarios.  
+The route_calculation.R module efficiently computed routes for each skill player using a 
+uniform function, then consolidated the output into a cohesive list of data frames. This 
+uniformity and efficiency extended to the dynamic elements of the application, where changes in 
+player positioning and defensive strategies were handled properly. Adjustments made by the user 
+were reflected in real-time, offering the ability to demonstration how strategic decisions can alter 
+route patterns—an integral aspect of this project. User interactivity, facilitated by the Shiny 
+framework, was tested to ensure responsiveness and stability. During this phase initially, a 
+critical issue was encountered with the handling of click data, which occasionally led to 
+application crashes when adjusting player positions. This was resolved by implementing checks 
+for null or invalid values, validating the existence of data points, and providing console output 
+for debugging. These enhancements have not only cleansed the application against data-related 
+errors but have also allowed for smoother user experiences. After this testing, all functions of the 
+application performed the necessary tasks as expected. 
+5. Conclusion 
+5.1  Conclusions  
+
+
+===== PAGE 24 =====
+
+22 
+ 
+ 
+This project successfully achieved its objectives of constructing a robust analytical 
+framework and an interactive visual interface for NFL offensive pass play analysis. The 
+application effectively integrates complex data manipulation with user-driven interaction, 
+enabling the exploration of strategic offensive decisions within a simulated environment. 
+Resolved technical challenges and user-centered design considerations have resulted in a tool 
+that is not only functional but also adaptable to future enhancements. The combination of data 
+analytics and sports embodies a significant step forward in the strategic study of football, with 
+potential applications extending beyond theoretical analysis into real-world tactical planning. 
+The project’s architecture promises scalability, inviting opportunities for further refinement and 
+broader application across different strategic facets of the game. 
+5.2  Future Work 
+ 
+ Although these results created an application to provide some insight into how players’ 
+routes are affected by changes in defensive schemes, there are still ways that this work could be 
+improved upon in the future. Looking forward, this project opens up a plethora of options in the 
+analytical advancement of the project. The current system's foundation on pre-snap formations 
+presents an opportunity to integrate pre-snap motions and adjustments that are pivotal in the real-
+world scenarios of football. This enhancement would necessitate a dynamic calculation of route 
+disturbance, factoring in the defensive movements and potential offensive player motion at the 
+snap. Moreover, broadening the scope to include various personnel packages beyond the 11 
+personnel used here would provide a more comprehensive analysis platform, reflecting the 
+diversity of tactical setups employed during games. The inclusion of these elements would not 
+only enrich the analytical depth but also closely mimic the complexities and unpredictability 
+inherent in football strategy.  
+
+
+===== PAGE 25 =====
+
+23 
+ 
+Future work could also scale the application's measures, including an array of years, an 
+expanded set of route options, and a more diverse range of defensive coverages. This scalability, 
+present in the app's architecture, would enhance its utility as a strategic tool. A user interface 
+improvement such as drag-and-drop functionality could improve the interactivity of the 
+application, enabling users to simulate and visualize the impact of positional changes on route 
+dynamics. The user would be able to perceive the changes of the route as the dragging of the 
+icon is taking place. Perhaps the most ambitious enhancement would be the simulation of actual 
+plays under user-defined conditions, utilizing historical data to predict outcomes like completion 
+probabilities, touchdown chances, or the likelihood of achieving first downs. Such predictive 
+capabilities would transform the application from a strategic planning tool to an immersive 
+simulation platform, offering valuable foresight into the probable outcomes of play calls. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 26 =====
+
+24 
+ 
+6. References 
+[1] Drapkin, Z., Bradlow, Z., Gross, R., & Hu, S. (2021). Target-Agnostic Evaluation of CBs & 
+WRs. Kaggle. https://www.kaggle.com/code/zachdrapkin/target-agnostic-evaluation-of-
+cbs-wrs. 
+[2] Dutta, R., Yurko, R. & Ventura, S. (2020). Unsupervised methods for identifying pass 
+coverage among defensive backs with NFL player tracking data. Journal of Quantitative 
+Analysis in Sports. https://doi.org/10.1515/jqas-2020-0017  
+[3] Fernandez. D. (2022). NFL Offensive Stats 2019 – 2022 [Data set]. 
+https://www.kaggle.com/datasets/dtrade84/nfl-offensive-stats-2019-2022 
+[4] Pro Football Focus. (2019-2021). Receiving vs Scheme [Data set]. 
+https://premium.pff.com/nfl/positions/2019/REGPO/receiving-scheme  
+[5] Bowen, M. (2017). NFL 101: Introducing the basic route combinations. Bleacher Report. 
+https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-
+combinations  
+[6] Benoit, A. (2013). How cover 2 became an endangered species. Sports Illustrated. 
+https://www.si.com/nfl/2013/09/25/bears-lions-preview-cover-2-endangered-species  
+ 
+ 

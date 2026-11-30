@@ -1,0 +1,1196 @@
+SOURCE: C:\Users\Garrett\Downloads\Computational and Mathematical Methods in Medicine - 2022 - Chang - The Application of Transcranial Electrical Stimulation.pdf
+NAME: Computational and Mathematical Methods in Medicine - 2022 - Chang - The Application of Transcranial Electrical Stimulation.pdf
+SHA256: de2ae95059f3041f37854d974be63af435f606870588cd4604885b8759888ec8
+TOPIC: other
+PAGES_IN_MANIFEST: 11
+EXTRACTED_CHARS: 51418
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Research Article
+The Application of Transcranial Electrical Stimulation in
+Sports Psychology
+Shuzhi Chang
+1,2
+1Teaching Laboratory and Training Center, Tianjin University of Sport, Tianjin 301617, China
+2Key Laboratory of Competitive Psychological and Physiological Regulation of General Administration of Sport, Tianjin University
+of Sport, Tianjin 301617, China
+Correspondence should be addressed to Shuzhi Chang; zhizi@tjus.edu.cn
+Received 2 June 2022; Revised 24 June 2022; Accepted 27 June 2022; Published 13 July 2022
+Academic Editor: Naeem Jan
+Copyright © 2022 Shuzhi Chang. This is an open access article distributed under the Creative Commons Attribution License,
+which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+The problem of sports psychological fatigue has become one of the focal points of common concern among scholars at home and
+abroad. Athletes will face many problems and challenges in competition or training, and if they are not handled properly, they will
+have negative experiences, which will aﬀect the training beneﬁts and develop psychological fatigue. Transcranial electrical
+stimulation (TES), which contains transcranial direct current stimulation, transcranial alternating current stimulation, and
+transcranial random noise stimulation, is a noninvasive brain stimulation method. By applying speciﬁc patterns of
+low-intensity electrical currents to speciﬁc brain regions through electrodes of diﬀerent sizes, it modulates cortical
+neural activity and/or excitability and enhances the connections between the brain and nerves and muscles to achieve improved
+motor performance. TES technology is currently making the transition from laboratory research to applied research in sports
+science. In this paper, we ﬁrst describe the neural mechanisms of TES action on the cerebral cortex, including ﬁve aspects of
+body balance, endurance performance, exercise fatigue, muscle strength, and motor learning ability; then, we review the relevant
+studies on the application of TES in functional connectivity of brain networks and explore the importance of this ﬁeld for TES
+to improve athletic performance. This research provides a machine learning-based and transcranial electrical stimulation model
+for the locomotor psychological fatigue problem in rock climbers since rock climbing is a sport that places great demands on
+athletes’ psychological quality. The research on the factors inﬂuencing the psychological fatigue of climbers and the intervention
+measures is beneﬁcial to the early diagnosis and the prevention and intervention of it.
+1. Introduction
+In modern high water competitive sports, the physical and
+technical and tactical abilities of the participating athletes
+are getting closer and closer, and the stable psychological
+quality becomes an important factor to achieve the victory
+of the competition, especially the climbing sports competi-
+tion has a greater consumption of the athletes’ psychological
+energy; if the athletes do not have good psychological qual-
+ity, even if they have strong physical quality, technical, and
+tactical ability, it is diﬃcult to achieve excellent sports per-
+formance. As the American scholar Grubaugh pointed out
+for junior athletes, 80% is biomechanical factors, 20% is
+psychological factors, senior athletes are the opposite, 80%
+is psychological factors, and 20% is biomechanical factors.
+Therefore, in the process of physical and technical and
+tactical training for rock climbers, it is crucial to strengthen
+the psychological quality training of athletes.
+In rock climbing sport characteristics and climbing
+psychological training, climbing site, and the sport form of
+special, climbing site mainly rock cliﬀface ﬁssure rock face
+boulder and artiﬁcial rock wall, etc., the rock face mostly
+has a certain elevation angle and pitch angle, and the shape
+of the rock wall and rock point of the shape of a thousand
+changes, thus forming the form of rock-climbing sport
+diversity unconventional work at height and the complexity
+of technical operations and other characteristics [1–3].
+Figure 1 depicts the diagram for using rock climbing to
+enhance psychological quality. A set of diﬃcult and beautiful
+sports, rock climbing is demanding and risky. Its core traits
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2022, Article ID 1008346, 11 pages
+https://doi.org/10.1155/2022/1008346
+
+
+===== PAGE 2 =====
+
+can be summed up as dangerous, diﬃcult, and beautiful. The
+angle and shape of the rock wall, the diﬃculty of the climb-
+ing route, the size and shape of the pivot points, and the
+ever-changing weather are all huge obstacles to climbing;
+so, athletes are required to have strong resilience and adjust
+their physical and mental state to better complete the com-
+petition. If you make a mistake, you may have the danger
+of slipping and falling, and you are prone to casualties.
+Rock-climbing psychological training refers to the process
+of rock-climbing training, purposely and systematically
+exerts inﬂuence on the psychological process and personality
+psychological characteristics of athletes, and through special
+methods and means to make athletes learn to regulate and
+control their own psychological state, and then regulates
+and controls their own climbing behavior process due to
+the speciﬁcity of the rock-climbing site the variability of
+the wall pivot points the diversity of equipment preparation
+the complexity of technical actions, and it can promote the
+perfection of athletes’ psychological process, form good
+personality and psychological characteristics compatible
+with rock climbing, obtain a high level of psychological
+energy reserves, enable athletes to adapt to the thrilling
+climbing activities, and lay a good psychological foundation
+for the victory of the climbing competition. The climbing
+competition is carried out under the condition of indepen-
+dent combat without guidance, and in the application of
+techniques and tactics in the process of the competition,
+the athletes should make timely self-adjustment according
+to the diﬃculty angle of the line pivot point and personal
+advantages and disadvantages of the competition. Good
+psychological quality makes athletes conﬁdent of victory,
+energetic, vigorous, muscular strength, and increased resil-
+ience, so that they can give full play to their existing skills
+and tactics, and even play beyond the level of psychological
+training is generally divided into psychological training
+and psychological training in preparation for speciﬁc com-
+petitions. General psychological training aims to improve
+the psychological factors of athletes related to special sports
+and is also called long-term psychological training because it
+can be arranged throughout the training process. Psycholog-
+ical training in preparation for speciﬁc competitions is
+mainly for the speciﬁc competition and psychological prep-
+aration, generally in the two or three months before the
+competition to start practicing, and continues until the
+competition period pregame special psychological training
+aims to enable athletes to master and use the method of
+self-regulation of mental state in a relatively short period
+of time, in order to form the best competitive state [4–6].
+Human motor control ability is one of the important
+motor abilities of the human body. Motor control not only
+aﬀects the athletes’ performance but also has a signiﬁcant
+impact on the quality of life of healthy people in general,
+especially the elderly and patients with motor control deﬁ-
+cits. Previous approaches to improve motor control in
+humans have focused on enhancing motor control through
+interventional training to modify the function of the skeletal
+muscle system. However, the nervous system plays a very
+important role in the process of motor control. In recent
+years, research on motor control has focused more on the
+eﬀects of neurological interventions on human motor
+control [7]. Transcranial electrical stimulation (TES) is a
+noninvasive transcranial electrical stimulation technique
+that generates a weak current (1 to 2 mA) in the superﬁcial
+layers of the skull through paired electrodes placed on the
+scalp, which aﬀects neural activity in the cerebral cortex
+and alters brain function to promote motor performance
+in humans. The main transcranial electrical stimulation
+techniques used today are transcranial direct current stimu-
+lation (tDCS), transcranial alternating current stimulation
+(tACS), and transcranial random noise stimulation (TRS).
+These electrical stimulation techniques can be used to
+achieve diﬀerent stimulation eﬀects by changing the position
+of electrodes, the intensity of current, the duration of stimu-
+lation, and the frequency of stimulation. As a noninvasive
+and safe brain stimulation technique, TES has been gradu-
+ally announced into sports science applications from the
+treatment of neurological or psychiatric disorders. In this
+paper, we focus on the research and application of TES in
+improving sports mental performance, especially in rock
+climbing. A machine learning algorithm-based transcranial
+electrical stimulation in sports psychology is proposed for
+applications including improving mental balance, enhancing
+Mental training to
+promote technical mastery
+Climbing sports to improve
+the training of mental qualities
+Development of the
+quality of will
+Training of
+attention quality
+Development of
+thinking skills
+Regulation of
+psychological disorders
+Figure 1: Rock climbing to enhance the psychological quality of the schematic diagram.
+2
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 3 =====
+
+mental endurance performance and/or relieving exercise
+fatigue, improving muscle strength, and enhancing sports
+psychological learning ability, which provides theoretical
+references for better understanding and application of TES
+techniques. The eﬀectiveness of the proposed method was
+demonstrated in relevant experiments [8].
+The usefulness of transcranial electrical stimulation in
+enhancing psychomotor balance, psychomotor endurance
+performance, psychomotor strength, and decreasing motor
+fatigue is further examined in this paper.
+The arrangements of the paper are as follows: Section 2
+discusses the related work. Section 3 examines the various
+methods. Section 4 analyzes the experiments and results.
+Section 5 concludes the article.
+2. Related Work
+2.1. Transcranial Electrical Stimulation and Sports. Cur-
+rently, TES is more frequently used in the rehabilitation of
+patients with neurological impairment or psychiatric disor-
+ders and has good belongings on the recovery of brain
+injury, mood regulation, and improvement of cognitive
+function. In recent years, some researchers have gradually
+applied TES to the ﬁeld of sports science to improve human
+muscle coordination in sports and enhance human sports
+performance by increasing the connection between the brain
+and nerves and muscles, such as improving body balance,
+enhancing endurance performance, relieving sports fatigue,
+and improving muscle strength and motor learning ability.
+Improve body balance ability is one of the main physical
+qualities of humans, which refers to the ability to maintain
+body posture even during exercise or under external forces,
+and it is related to body structure, muscle coordination,
+and the regulation of brain tissue involved in balance
+[9–12]. It was found that 1 mA tDCS anodal stimulation of
+the motor cortex of healthy elderly people for 20 min per
+day resulted in improved gait and dynamic balance after
+5 d of continuous intervention and was maintained for
+1 week. Stimulation of the sensorimotor area of healthy
+adults with high precision tDCS for 20min better the static
+balance ability of the subjects. Body balance is one of the
+basic abilities that athletes possess, especially in nonperiodic
+events, and directly aﬀects the performance of athletes’ skills
+and physical abilities, etc. Whether tDCS can improve
+dynamic and static balance in elite athletes needs further
+study. Enhance endurance performance and/or relieve
+exercise and fatigue. Endurance is the body’s ability to per-
+form muscle activity for long periods of time and is the basis
+for improving qualities such as speed and strength. The
+goodness of endurance directly aﬀects human athletic perfor-
+mance. Currently, some studies have investigated whether
+tDCS intervention in the cerebral cortex has a positive eﬀect
+on neurological and muscular fatigue recovery [13].
+The exact neurophysiological mechanisms of transcra-
+nial direct current action can be divided into the following
+mainstream views: altering cortical excitability, increasing
+synaptic plasticity, altering local cerebral blood ﬂow, and
+regulating local cortical and brain network connections.
+Changing cortical excitability is as follows: tDCS changes
+the excitability of the brain by stimulating the membrane
+potential of neurons, causing depolarization of the anode
+to lower the threshold of action potential generation, and
+increasing the excitability of the anodal cortex; [14–16].
+Increase synaptic plasticity is as follows: tDCS performs sub-
+threshold stimulation of the resting membrane potential of
+neurons, which induces the expression of N-methyl aspar-
+tate receptors and the release of y-aminobutyric acid, while
+NMDA is involved in synapse formation, increasing synap-
+tic plasticity, which in turn produces long-duration inhibi-
+tory or enhancing eﬀects. Alteration of local cerebral blood
+ﬂow is as follows: when the tDCS anode acts on the dorsolat-
+eral prefrontal cortex, it increases cerebral blood ﬂow in the
+stimulated area and decreases cerebral blood ﬂow under the
+cathode, which is highly correlated with the MEP amplitude
+at the stimulation location. Modulation of local cortical and
+brain network connectivity is as follows: EEG and functional
+magnetic resonance imaging studies revealed that anodal
+tDCS stimulation of area M1 signiﬁcantly increased func-
+tional connectivity in the premotor, motor, and sensorimo-
+tor areas within the stimulated hemisphere and induced
+changes in connectivity between the left and right hemi-
+spheres, further corroborating that tDCS induces functional
+brain connectivity. tACS stimulation is dependent on the
+stimulation. The mechanisms of tACS action can be classi-
+ﬁed as follows: exogenous oscillations induce endogenous
+oscillations in the brain, aﬀecting synaptic plasticity to regu-
+late brain function. When tACS acts on the brain, part of the
+current reaches the cerebral cortex and changes the
+membrane potential of dendrites or axons in an oscillatory
+manner, making it possible for neurons to develop action
+potentials. When the frequency of tACS is the same as the
+endogenous frequency, resonance occurs, causing excitation
+of neurons in the brain; when tACS is stimulated at a higher
+frequency, it can trigger neuronal oscillations in a wider
+frequency range. Stimulation at speciﬁc frequencies can also
+drive oscillatory frequencies within the brain and induce
+synchronous oscillations in neurons with rhythms imposed
+by tACS on speciﬁc cortices. tACS modulates brain function
+by aﬀecting synaptic plasticity. When tACS causes presynap-
+tic action potentials to precede postsynaptic action poten-
+tials, it produces long-lasting excitation of brain function,
+and when it causes postsynaptic potentials to precede pre-
+synaptic potentials, it causes long-lasting inhibition of brain
+function, a phenomenon that has been conﬁrmed by many
+studies.
+2.2. Psychological Analysis of Rock Climbing. Rock climbing
+is a kind of mountaineering sport, which fully exploits
+the human body’s climbing potential, and the climber
+relies on the coordination of hands, feet, waist, and muscle
+functions and uses gouging, grasping, bracing, and other
+means to operate the body upward. Both man-made and
+natural rock walls can be climbed, with man-made rock
+walls having the most participants. According to the psy-
+chological requirements of rock climbing, climbers must
+perform well in specialized psychological quality training
+to improve their capacity for psychological adjustment
+and obstacle surmounting [17–19]. The sport of rock
+3
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 4 =====
+
+climbing demands exceptional physical, intellectual, and
+psychological qualities.
+Rock climbing is a sport with long time, high density,
+and large volume of transportation. The process of rock
+climbing puts forward extremely high requirements on
+athletes’ physical ability, and athletes need strong physical
+ability, intelligence, and good psychological quality to com-
+plete a complete climb. In the process of rock climbing, the
+athletes’ psychological ability is extremely important. In
+the process of rock climbing, due to the rapid consumption
+of physical energy, it often causes a rapid decline in the
+athletes’ functional reserve and central nervous fatigue,
+which leads to a series of bad emotions such as inattention,
+irritability, and decrease in the level of will. If these bad
+emotions deteriorate further, it will cause the athletes to
+move slowly, have stiﬀmuscles, and panic in their hands
+and feet. These bad emotions, if further worsened, will cause
+the athletes to move slowly, muscle stiﬀness, and hands and
+feet panic, aﬀecting the completion of rock climbing. In
+serious cases, it will lead to sports injury or even danger.
+Therefore, the special psychological training for rock
+climbers is extremely important, through eﬀective psycho-
+logical training, so that athletes can eﬀectively psychologi-
+cally regulate themselves in the process of rock climbing
+and help them maintain emotional stability [20, 21]. We
+know that rock climbing has a certain degree of danger,
+and the psychology of fear in the procedure of rock climbing
+is caused by a variety of reasons. One of the most important
+factors is the climber’s understanding of the degree of obsta-
+cles and the climber’s level of trust in protective events and
+protection personnel. To train and improve climbers to
+overcome psychological barriers, it is necessary to ﬁnd the
+cause and prescribe the right remedy: ﬁrst, to make climbers
+fully understand the degree of diﬃculty of this climb and
+some related knowledge and second, to make climbers do
+good communication with staﬀto enhance their trust in
+protection workers and safety measures.
+Concentration training is extremely important for rock
+climbers. Only by concentrating on one goal can the climber
+not be disturbed by the external environment and internal
+factors during the climbing process, not be distracted during
+the climbing, and reach the summit successfully. The con-
+centration of attention training generally has two forms:
+one is the muzzle training method: the so-called muzzle
+training refers to the trainer in the usual training by issuing
+some volume weak, just can barely hear the sound, and let
+the trainee to complete the task, and such a weak voice muz-
+zle needs athletes to focus on a high degree of attention to
+complete. Second is the stopwatch training method [22].
+The so-called stopwatch training is to allow athletes to focus
+on the rotation of the stopwatch, record the time of each
+attentiveness, in the training time lengthened one by one,
+until the end of inattention, and then repeat the training in
+accordance with this time standard. Training regulates
+arousal level in rock climbing; there are two kinds of training
+to regulate arousal level in rock climbing: one is to increase
+the arousal level of AH, and the other is to decrease, the
+arousal level of sex. Arousal level refers to the physiological
+activation of the muscles in diﬀerent degrees and states,
+and the state of arousal level is directly related to the level
+of athletes. The human body can change and maintain the
+excitability of the brain’s nervous system through arousal
+and use this state of arousal to maintain a high level of con-
+centration and provide conscious energy to the muscles. In
+general, in sports that are mainly speed and strength-based,
+a higher level of arousal is required, while in sports that are
+mainly regulated by small muscle groups and have complex
+tasks. Exercise classes that require coordinated coordination
+require a lower level of arousal [23].
+The so-called representational training refers to the
+training to promote the athletes to improve their climbing
+skills and technical level of play; in the representational
+training, coaches can make the athletes form the representa-
+tional movement in the brain consciousness through verbal
+explanation, video images, video materials, and other means,
+so that the athletes can train through the full imagination.
+The main purpose of representational training is to allow
+athletes to train in actual combat before. In addition, repre-
+sentational movement also includes the reproduction of
+previously learned technical movements after training,
+through the recollection and reproduction of movements
+in the brain, the wrong movements can be corrected, and
+the correct movements can be consolidated. In the process
+of representational training, athletes can categorize and
+organize the decomposed movements one by one in their
+mind and make corrections and improvements, so that they
+can complete the whole climbing process independently in
+their own mind. Representation training not only makes
+the athletes get twice the result with half the eﬀort in the
+climbing process but also increases the information reserve
+and develops their intelligence.
+3. Methods
+3.1. Model Architecture. Decoding and analyzing the event-
+related
+desynchronization/event-related
+synchronization
+generated by the conceptual activity of rock climbing to
+determine the user’s motor intention and brain state are
+the basis for the implementation of a brain-machine inter-
+face based on the psychology of rock-climbing. Users gain
+the ability to actively regulate their sensorimotor rhythms
+to give control commands in the psychological brain-
+machine interface based on rock climbing. The modulation
+patterns induced by psychomotor rhythms in the brain can
+be used as control input signals for the BCI, and through
+learning and training, climbers can autonomously generate
+the corresponding EEG patterns. The model structure
+diagram of the psycho-brain-computer interface for rock
+climbing is shown in Figure 2. The system is similar to other
+brain-computer interface systems and is generally composed
+of the following parts: signal acquisition part, signal prepro-
+cessing, feature extraction, pattern classiﬁcation, and output
+module. Signal acquisition part is as follows: the main role is
+to record the EEG signals that the subjects go through the
+psychological experiment paradigm of rock-climbing exer-
+cise and thus generate. Signal preprocessing is as follows:
+the preprocessing stage is mainly to remove the noise from
+the EEG signal, usually using a band-pass ﬁlter, and to
+4
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 5 =====
+
+remove the electrooculography and motion artifacts using
+various methods as needed. Feature extraction is as follows:
+since the EEG signals of climbers during the mental activity
+of rock-climbing sports are mixed with those generated by
+other neural activities and are overwhelmed by a large
+amount of spontaneous EEG, the feature signals related to
+the mental activity of rock-climbing sports need to be
+extracted from these mixed EEG signals by reducing the
+dimensionality of the EEG signals so as to extract the
+relevant features. Pattern classiﬁcation is as follows: the
+extracted to feature information is analyzed and judged, so
+that these features can be decoded into various instructions
+or parsed into the user’s intention of rock-climbing sports
+psychology. Output module includes two parts: control sys-
+tem and feedback system. There are some brain-machine
+interfaces based on rock-climbing psychology aiming at
+helping paralyzed climbers to perform some daily activities,
+and then the extracted feature information will be decoded
+into various control commands to control external devices,
+such as robots, wheelchairs, and mice. There are also some
+brain-machine interfaces based on the psychology of rock
+climbing, whose purpose is to help climbers with neurologi-
+cal damage to carry out neural pathway rehabilitation or
+healthy climbers to improve their athletic ability through
+the psychological training of rock-climbing, without control-
+ling external devices, and then the decoded commands will
+be analyzed and returned to the climbers through the feed-
+back system.
+3.2. Preprocessing. In this paper, after the EEG data are
+acquired, the calculation of subject-speciﬁc band r2 is per-
+formed in the preprocessing stage for the determination of
+the subject’s band-pass ﬁlter. r2 is calculated as follows.
+r2 =
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+N1N2
+p
+N1 + N2
+MEAN P1
+ð
+Þ −MEAN P2
+ð
+Þ
+STD P1 ∪P2
+ð
+Þ
+
+2
+:
+ð1Þ
+In the equation, N1 and N2 are the number of tasks
+included in the EEG data, respectively, N1 represents the
+number of trails for the left-hand motor imagery task, and
+N2 represents the number of trails for the left-hand motor
+imagery task. P1 and P2 are the power spectra of the EEG
+data for the motor imagery task, P1 represents the power
+spectrum of the left-hand motor imagery EEG data, and P2
+represents the power spectrum of the right-hand motor
+imagery EEG data. The larger the value of r2, the greater
+the energy diﬀerence between the EEG data of left- and
+right-handed motor imagery tasks in that frequency band.
+According to the value of r2, a suitable band-pass ﬁltering
+band is selected to perform speciﬁc band-pass ﬁltering on
+the motor imagery EEG data, followed by CSP feature
+extraction and LDA pattern classiﬁcation.
+3.3. Feature Extraction. The ﬂow of signal data feature
+extraction is shown in Figure 3. For the together EEG sig-
+nals, there are three main features: time domain features,
+frequency domain features, and spatial domain features,
+and we need to choose the corresponding feature extraction
+methods for dissimilar features. For example, spatial domain
+features are usually extracted by choosing spatial domain
+ﬁlters—Common Spatial Pattern (CSP), while frequency
+domain features are generally extracted by power spectrum
+analysis and some other wavelets transform, sample entropy
+method, etc. Each of these methods has its own advantages
+and disadvantages, as shown in Table 1.
+In this study, the purpose is to extract the two character-
+istic signals of left-handed motion and right-handed motion
+generated by the user’s motion imagination, and using the
+CSP algorithm is more in line with our requirements. The
+CSP algorithm is to calculate all channels, and we know that
+the variance represents the energy, due to the phenomenon
+of ERD/ERS generated by motion imagination, and it is eas-
+ier to use the CSP algorithm. Because of the ERD/ERS phe-
+nomenon, it is easier to extract the features with the greatest
+diﬀerence in energy to classify the motor imagery intention.
+Signal acquisition
+Signal processing
+Pre-processing
+Feature extraction
+Pattern classification
+Feedback system
+Control system
+W2
+Input layer
+Hidden layer
+Output layer Softmax layer
+New output
+Back propagation
+e𝜂i
+Σjk = 1 e𝜂i
+–Σyilog(pi)
+k
+i = 1
+Loss
+W1
+Signal acquisition
+Figure 2: Model structure.
+5
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 6 =====
+
+3.4. CSP Algorithm. The CSP algorithm is a feature extrac-
+tion algorithm for two arrangement tasks. The computa-
+tional procedure of the CSP algorithm is as follows: assume
+that X1 and X2 are the matrices of the single evoked EEG
+signals under the same experimental conditions of the left
+and right handed two motor imagery responsibilities,
+respectively, and the matrix dimension N∗T, N is the num-
+ber of channels of EEG signals, and T is the number of sam-
+pling points of EEG signals, as the number of channels of
+EEG signals commonly used is 8 conductors, 16 conductors,
+32 conductors, 64 conductors, and 128 conductors. N must
+be less than T to satisfy the condition of calculating the
+covariance matrix. Specify that Y1 and Y2 are two types of
+tasks for left-handed motion and right-handed motion,
+and X1 and X2 are represented as follows, respectively, when
+noise interference is ignored.
+X1 = A1Am
+½
+
+Y1
+YM
+"
+#
+, X2 = A2Am
+½
+
+Y2
+YM
+"
+#
+:
+ð2Þ
+Assume that the source signals of the two tasks, Y1 for
+left-handed motion and Y2 for right-handed motion, are lin-
+early independent of each other, Yu represents the common
+source signal possessed by these two tasks, Y1 consisting of
+m1 sources and Y2 consisting of m2 sources, then A1 consists
+of m1 covariance patterns associated with X1, A2 consists of
+m2 covariance patterns associated with X2. The purpose of
+the CSP algorithm is to design a spatial ﬁlter parameter to
+obtain the best projection matrix W. The EEG signals are
+passed through this spatial ﬁlter to obtain new signals where
+one has the largest variance, the other has the smallest vari-
+ance, and then the two types of signals are classiﬁed by a
+classiﬁcation algorithm. Calculate the covariance matrix of
+X1 and X2, respectively.
+R1 =
+X1X1
+T
+tr X1XT
+1
+À
+Á ,
+R2 =
+X2XT
+2
+tr X2XT
+2
+À
+Á ,
+ð3Þ
+r denotes the trace of the matrix, which is the sum of the
+diagonal elements of the matrix X1X1
+T. Here, R1 and R2 are
+the covariance matrices for a single trial, and then the
+respective average covariance matrices R1 and R2 are calcu-
+lated based on the total number of trials for each of the left-
+and right-hand tasks, denoted as n1 and n2:
+R1 = 1
+n1
+〠
+n1
+i=1
+R1i,
+R2 = 1
+n2
+〠
+n2
+i=1
+R2i:
+ð4Þ
+Calculate the mixed-space covariance matrix R.
+R = R1 + R2:
+ð5Þ
+Since the obtained mixed-space covariance matrix R is a
+positive deﬁnite matrix, the eigenvalue decomposition of the
+obtained mixed-space covariance matrix R is performed
+according to the singular value theorem as follows.
+R = UλUT:
+ð6Þ
+Power spectrum
+calculation
+ 
+Pattern
+recognition
+Raw data
+Band-pass
+filtering
+Removal of eye-
+electricity, artifacts
+Calculate r2 specificity band
+for bandpass filtering
+Feature extraction
+Figure 3: Signal data feature extraction process.
+Table 1: Advantages and disadvantages of diﬀerent feature extraction methods.
+Feature extraction method
+Advantages
+Disadvantages
+Power spectrum
+analysis method
+Simple algorithm, easy to operate
+Low resolution, inability to display brain
+telecommunication nonlinear information of the number
+Wavelet transform
+Multiple resolutions for more detailed characterize
+the signal
+Inﬂexible algorithm
+Sample entropy method
+Stable algorithm, low computational eﬀort
+Cannot express the time-frequency characteristics of
+the signal
+Common spatial
+pattern method
+Good performance in feature extraction for
+binary classiﬁcation
+Requires multiple leads for analysis and is susceptible to
+noise interference
+6
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 7 =====
+
+λ denotes the diagonal matrix composed of eigenvalues
+arranged in descending order, and U denotes the matrix
+composed of eigenvectors corresponding to the decomposed
+eigenvalues, resulting in the whitening transformation
+matrix P.
+P =
+1ﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+λUT
+p
+:
+ð7Þ
+For the formal experimental data, to avoid transient
+abrupt changes in the EEG signal caused by body move-
+ments, its variance is calculated and normalized for the
+eigensignal obtained through the spatial ﬁlter, and then the
+eigenvectors are extracted as follows.
+Zi = WXi,
+f i = var Zi
+ð
+Þ
+∑var Zi
+ð
+Þ :
+8
+>
+<
+>
+:
+ð8Þ
+3.5. Pattern Classiﬁcation. To interpret the subject’s motor
+imagery intention and to diﬀerentiate the brain activity
+caused by left-handed and right-handed motor imagery
+activities, the recovered features from the EEG signal must
+be sent to a classiﬁer for pattern classiﬁcation after the signal
+has been retrieved. The algorithms used to categorize the
+extracted features into patterns are both linear and nonlin-
+ear, and the linear algorithms include linear discriminant
+classiﬁers and linear classiﬁers of Marxian distance, among
+others. Based on the above mentioned and the characteris-
+tics of motor imagery EEG signals.
+LDA is an eﬀective feature extraction method that can
+classify data and compress the feature space dimension. This
+section introduces the basic principle of LDA starting from
+the simpler class II LDA. First assume that there are m sam-
+ples in the dataset, denoted as
+D =
+x1, y1
+ð
+Þ, x2, y2
+ð
+Þ,⋯, xm, ym
+ð
+Þ
+f
+g,
+ð9Þ
+where x is an n-dimensional vector and yi ∈f0, 1g. We
+deﬁne N jðj ∈f0, 1gÞ as the number of samples of the j-th
+class and N jðj ∈f0, 1gÞ as the set of samples of the j-th class,
+and then the mean vector of samples of the j-th class can be
+expressed as
+μj = 1
+N j
+〠
+x∈X j
+x, j ∈0, 1
+f
+g:
+ð10Þ
+The covariance matrix of the j-th class of samples can be
+expressed as
+Σj = 〠
+x∈X j
+x −μj
+
+
+x −μj
+
+T
+, j ∈0, 1
+f
+g:
+ð11Þ
+The projection vector is denoted by w. Then, any sample
+x becomes wTxi after projection. As mentioned above, the
+purpose of the LDA algorithm is to make the distance
+between similar data as small as possible, and the distance
+between diﬀerent classes of data as large as possible.
+G1 = wTΣ0w + wTΣ1w:
+ð12Þ
+The distance between samples of diﬀerent categories is
+expressed as the square of the second parametric number,
+as follows:
+G2 = wTμ0 −wTμ1
+2
+2:
+ð13Þ
+In summary, the optimization objective of the LDA
+algorithm is
+w∗= arg max
+w
+G2
+G1
+=
+wTμ0 −wTμ1
+2
+2
+wTΣ0w + wTΣ1w
+= wT μ0 −μ1
+ð
+Þ μ0 −μ1
+ð
+ÞTw
+wT Σ0 + Σ1
+ð
+Þw
+:
+ð14Þ
+4. Experiments and Results
+In this section, it discusses the various experimental setups
+and deﬁne the transcranial electrical stimulation. They ana-
+lyze the experimental results.
+4.1. Experimental Setup. This chapter investigates the eﬀects
+of transcranial electrical stimulation on motor imagery task
+ability based on the motor imagery brain-machine interface.
+In the ERD/ERS data, changes in classiﬁcation accuracy
+before and after transcranial electrical stimulation were ana-
+lyzed separately to investigate the electrophysiological eﬀects
+Stimulator
+Negative
+Positive
+Figure 4: Stimulation electrode location map.
+Table 2: Experimental parameter setting.
+Parameter name
+Parameter value
+Initial learning rate
+0.002
+Optimizer
+Adam
+Initial momentum
+0.5
+Batch size
+30
+Maximum number of training sessions
+40
+7
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 8 =====
+
+of transcranial electrical stimulation on motor imagery. This
+experiment was a single-blind experiment, subjects were
+required to perform a total of four experiments, and the
+sequence of stimulation and control experiments was ran-
+domly arranged by the main subjects. To avoid the after-
+eﬀects of transcranial electrical stimulation, the time interval
+between each group of stimulation and control experiments
+was ensured to be at least 24 hours.
+Ten rock climbers (age range 23-25 years, mean age
+24:4 ± 0:44 years) were recruited for this experiment, and
+all participants were active climbers and received monetary
+compensation. During the experiment, subjects would
+receive a total of four MI task experiments and three trans-
+cranial electrical stimulations. The subjects ﬁrst underwent
+the ﬁrst MI task experiment to determine the baseline level
+of each outcome for comparison and analysis with the sub-
+sequent experiments, followed by three randomized trans-
+cranial electrical stimulation sessions with corresponding
+MI task experiments and EEG recordings. The duration of
+the after-eﬀects of transcranial direct current stimulation is
+not more than 10 min, and the duration of the after-eﬀects
+of transcranial alternating current stimulation has not been
+systematically studied, but the duration of the after-eﬀects
+of 10 Hz, 1 mA alternating current stimulation, is 30min;
+so, the interval between each stimulation is guaranteed to
+be more than 24 h to avoid the after-eﬀects from aﬀecting
+the results of the subsequent experiments. The experimental
+parameters are set as shown in Table 2.
+4.2. Transcranial Electrical Stimulation
+(1) Electrical stimulation equipment: publicly available
+transcranial electrical stimulation equipment. It
+is capable of three stimulation modes tACS, and
+pseudostimulation
+(2) Stimulation intensity: (a) tDCS: all subjects uni-
+formly use 1 mA current intensity, and the stimulat-
+ing electrodes use 5∗7 cm saline soaked sponge
+electrodes. (b) tACS: The stimulation intensity was
+determined according to the subject’s stimulation
+threshold speciﬁcity as described, and the stimula-
+tion electrode was a 5∗7 cm saline-soaked sponge
+electrode
+(3) Stimulation position: the electrode placement was as
+shown in Figure 4, with the anode placed at the loca-
+tion of the motor sensory M1 area and the cathode
+electrode located at the forehead area
+(4) Stimulation frequency: 10 Hz (mean of μ rhythm)
+was used to stimulate the subjects during the tACS
+experiment. (5) Stimulation time: for both tACS
+and tDCS, a current stimulation lasting 10min was
+applied to the subjects
+After the raw EEG data were collected and pre-proc-
+essed, the LDA algorithm was used to calculate the classiﬁca-
+tion accuracy of the EEG data for the two motor imagery
+tasks, as well as to calculate the power spectrum of the
+EEG data in the prestimulation and poststimulation phases
+to observe the changes in ERD/ERS, respectively. The dia-
+gram of the training process performance improvement is
+shown in Figure 5.
+4.3. Experimental Results. For motor mental classiﬁcation
+accuracy, this paper used one-way frequent measures
+ANOVA to test the signiﬁcance of the classiﬁcation accuracy
+of subjects’ motor imagery before and after diﬀerent experi-
+mental conditions. p < 0:05 was considered to be a signiﬁ-
+cant diﬀerence. Among the ten subjects, one subject’s data
+was eliminated for excessive noise, and the EEG data of the
+remaining nine subjects were ﬁnally used for the analysis.
+Fitting
+Epoch
+0
+20
+40
+60
+80
+100
+120
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+Validation set
+Training set
+Figure 5: Schematic diagram of the performance improvement of the training process.
+8
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 9 =====
+
+Recognition accuracy
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+Subject1
+Subject2
+Subject3
+Subject4
+Subject5
+Subject6
+Subject7
+Subject8
+Subject9
+Before stimulation
+After pseudo-arousal
+Figure 7: Accuracy of mental recovery in rock climbing sports without transcranial electrical stimulation.
+Table 3: Accuracy of subjects’ psychological recovery from rock climbing exercise.
+Before stimulation
+After pseudoarousal
+After tACS
+After tDCS
+Subject 1
+91.25
+93.21
+98.75
+96.88
+Subject 2
+83.83
+85.84
+92.50
+97.50
+Subject 3
+74.68
+76.25
+86.25
+80.00
+Subject 4
+85.00
+85.00
+89.74
+90.06
+Subject 5
+82.49
+85.00
+80.00
+86.25
+Subject 6
+77.50
+78.64
+85.05
+82.68
+Subject 7
+77.61
+71.25
+81.27
+87.49
+Subject 8
+77.49
+77.50
+75.11
+81.27
+Subject 9
+88.77
+91.28
+94.93
+96.31
+Mean ± standard deviation
+82:07 ± 5:67
+82:66 ± 7:25
+87:07 ± 7:63
+88:71 + 6:88
+Recognition accuracy
+78
+80
+82
+84
+86
+88
+90
+Before stimulation
+Pseudo-stimulation group
+TACS group
+TDCS group
+Figure 6: Average accuracy of task classiﬁcation.
+9
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 10 =====
+
+The accuracy of subjects’ psychological recovery during rock
+climbing exercise is shown in Table 3.
+The average accuracy of task classiﬁcation is shown in
+Figure 6. A one-way repeated measures ANOVA was per-
+formed on the four experimental groups, F ð3, 24Þ = 10:436,
+p < 0:05, indicating a signiﬁcant main eﬀect. The following
+results were obtained from a two-by-two comparison of the
+four experimental groups: tACS group compared to tDCS
+compared to the prestimulus group experiment, p1 = 0:08 >
+0:05 and p2 = 0:002 < 0:05, respectively, and tACS group
+compared to tDCS compared to the pseudostimulus group
+experiment, p3 = 0:193 > 0:05 and p4 = 0:02 < 0:05, respec-
+tively. From the classiﬁcation accuracy of the MI task in the
+four groups, it can be seen that the accuracy of the subjects
+after the tDCS inspiration was signiﬁcantly improved com-
+pared to the prestimulation and pseudostimulation groups,
+and the accuracy of the subjects after the tACS stimulation
+was better quality compared to the prestimulation and pseu-
+dostimulation groups but was not signiﬁcant. In terms of the
+overall level of accuracy improvement, tDCS was more
+eﬀective in improving classiﬁcation accuracy than the tACS
+group.
+The visualization results of the accuracy of mental recov-
+ery in rock climbing without and with transcranial electrical
+stimulation are shown in Figures 7 and 8, respectively. From
+the individual subjects’ point of view, the accuracy of motor
+imagery was eﬀectively improved in all nine subjects after
+tDCS stimulation. For tACS, subjects 5 and 8 showed a
+decrease in accuracy after tACS compared to the prestimula-
+tion period, and subjects 1, 3, and 6 showed a better increase
+in accuracy after tACS than they did after tDCS. Among all
+the subjects in the experimental group, the highest accuracy
+rate was that of subject 1 after tACS inspiration, with an
+accuracy rate of 98.75%. Among all subjects in the experi-
+mental group, the lowest accuracy rate was for subject 8 after
+tACS stimulation, with an accuracy rate of 75.11%.
+5. Conclusion
+Rock climbing requires climbers to have good psychological
+quality, and these psychological qualities include the ability
+to overcome anxiety, fear, and obstacles, but also includes
+the level of the athlete’s will, the degree of concentration,
+etc. The psychological training of climbers should be tar-
+geted according to the speciﬁc characteristics of each ath-
+lete to improve their psychological mechanisms through
+training.
+The brain controls most of the human learning and
+movement. Although sports training focuses on physical
+performance and motor abilities, its fundamental nature still
+depends on the cerebral cortex to create neural connections
+that help the nervous system better govern muscles. There is
+a transcranial electrical stimulation’s eﬃciency in enhancing
+human motor performance. This paper further analyzes the
+eﬀectiveness of transcranial electrical stimulation in improv-
+ing psychomotor balance, psychomotor endurance per-
+formance, and psychomotor strength and reducing motor
+fatigue.
+Data Availability
+The datasets used during the current study are available
+from the corresponding author on reasonable request.
+Conflicts of Interest
+The author declares that he has no conﬂict of interest.
+Acknowledgments
+This work was supported by the Scientiﬁc Research
+Plan Project of Tianjin Municipal Education Commission
+(Project Number: 2018KJ234).
+Recognition accuracy
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+Subject1 Subject2 Subject3 Subject4 Subject5 Subject6 Subject7 Subject8 Subject9
+After tACS
+After tDCS
+Figure 8: Accuracy of psychological recovery in rock climbing with transcranial electrical stimulation.
+10
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 11 =====
+
+References
+[1] S. Ding, S. Qu, Y. Xi, and S. Wan, “A long video caption
+generation algorithm for big video data retrieval,” Future
+Generation Computer Systems, vol. 93, pp. 583–595, 2019.
+[2] Z. Gao, Y. Li, and S. Wan, “Exploring deep learning for
+view-based 3D model retrieval,” ACM transactions on mul-
+timedia computing, communications, and applications (TOMM),
+vol. 16, no. 1, pp. 1–21, 2020.
+[3] Z. Gao, H. Xue, and S. Wan, “Multiple discrimination and
+pairwise CNN for view-based 3D object retrieval,” Neural Net-
+works, vol. 125, pp. 290–302, 2020.
+[4] S. Ding, S. Qu, Y. Xi, and S. Wan, “Stimulus-driven and
+concept-driven analysis for image caption generation,” Neuro-
+computing, vol. 398, pp. 520–530, 2020.
+[5] J. Pei, Z. Yu, J. Li, M. Jan, and K. Lakshmanna, “TKAGFL: a
+federated communication framework under data heterogene-
+ity,” IEEE Transactions on Network Science and Engineering,
+2022.
+[6] I. Evans, S. Palmisano, and J. Croft, “Eﬀect of ambient light-
+ing on frequency dependence in transcranial electrical
+stimulation-induced phosphenes,” Scientiﬁc Reports, vol. 12,
+no. 1, pp. 1–9, 2022.
+[7] S. Sharma and N. Vandana, “Osteopathic uterus manipulation
+and cranial stimulation inﬂuence on anterior uterocervical
+angle in primary dysmenorrhea: a randomized controlled trial
+protocol,” Journal of Positive School Psychology, vol. 6, no. 2,
+pp. 5451–5455, 2022.
+[8] E. Ghanbari, P. Asgari, and N. Seraj-Khorrami, “Eﬀectiveness
+of transcranial direct current stimulation on cravings in over-
+weight individuals,” International Journal of Body, Mind and
+Culture, vol. 9, no. 2, 2022.
+[9] R. Mohammadi, H. Javanmard, A. Alipour, and H. Zare,
+“Eﬀects of mindful breath awareness and muscle relaxation
+and transcranial electrical stimulation techniques on improv-
+ing blood pressure status in patients with type 2 diabetes,”
+Explore, vol. 18, no. 2, pp. 200–204, 2022.
+[10] I. Pozdniakov, “Transcranial electrical stimulation: possibili-
+ties and limitations,” The Russian Journal of Cognitive Science,
+vol. 5, no. 3, 2018.
+[11] A. Indahlastari, A. Albizu, A. O’Shea et al., “Modeling trans-
+cranial electrical stimulation in the aging brain,” Brain Stimu-
+lation, vol. 13, no. 3, pp. 664–674, 2020.
+[12] H. Mehrsafar, S. Rosa, M. Zadeh, and P. Gazerani, “A feasibil-
+ity study of application and potential eﬀects of a single session
+transcranial direct current stimulation (tDCS) on competitive
+anxiety, mood state, salivary levels of cortisol and alpha amy-
+lase in elite athletes under a real-world competition,” Physiol-
+ogy & Behavior, vol. 227, p. 113173, 2020.
+[13] M. Majdi, M. Bakhtiyari, R. Rostami, A. M. Arani, and
+M. Saberi, “Eﬀect of repetitive transcranial magnetic stimula-
+tion on meta-worry and neuropsychological functions among
+patients with depression,” Iranian Red Crescent Medical Jour-
+nal, vol. 23, no. 2, 2021.
+[14] I. Diéguez-Pérez and R. Leirós-Rodríguez, “Eﬀectiveness of
+diﬀerent application parameters of neuromuscular electrical
+stimulation for the treatment of dysphagia after a stroke: a sys-
+tematic Review,” Journal of Clinical Medicine, vol. 9, no. 8,
+p. 2618, 2020.
+[15] H. Ekhtiari, P. Ghobadi-Azbari, A. Thielscher et al., “A check-
+list for assessing the methodological quality of concurrent tES-
+fMRI studies (ContES checklist): a consensus study and state-
+ment,” Nature Protocols, vol. 17, no. 3, pp. 596–617, 2022.
+[16] R. Nayak and K. Banik, “Current innovations in peripheral
+nerve stimulation,” Pain Research and Treatment, vol. 2018,
+Article ID 9091216, 5 pages, 2018.
+[17] M. Kamali, M. Kazemiha, B. Keshtkarhesamabadi et al.,
+“Simultaneous transcranial and transcutaneous spinal direct
+current stimulation to enhance athletic performance outcome
+in experienced boxers,” Scientiﬁc Reports, vol. 11, no. 1, pp. 1–
+10, 2021.
+[18] X. Sun, X. Dong, Q. Yuan et al., “Eﬀects of transcranial direct
+current stimulation on patients with post-stroke fatigue: a
+study protocol for a double-blind randomized controlled
+trial,” Trials, vol. 23, no. 1, pp. 1–10, 2022.
+[19] F. Nieuwhof, I. Toni, G. Buijink, A. F. van Rootselaar, B. P. C.
+van de Warrenburg, and R. C. Helmich, “Phase-locked trans-
+cranial electrical brain stimulation for tremor suppression in
+dystonic tremor syndromes,” Clinical Neurophysiology, 2022.
+[20] V. Schöﬄ, C. Lutter, K. Woollings, and I. Schöﬄ, “Pediatric
+and adolescent injury in rock climbing,” Research in Sports
+Medicine, vol. 26, supplement 1, pp. 91–113, 2018.
+[21] M. Boggess, R. Harrison, and G. Bishop, “Impacts of rock
+climbing on cliﬀvegetation: a methods review and best prac-
+tices,” Applied Vegetation Science, vol. 24, no. 2, article
+e12583, 2021.
+[22] E. A. Rogers, M. E. Carney, S. H. Yeon, T. R. Clites, D. Solav,
+and H. M. Herr, “An ankle-foot prosthesis for rock climbing
+augmentation,” IEEE Transactions on Neural Systems and
+Rehabilitation Engineering, vol. 29, pp. 41–51, 2021.
+[23] Y. Zheng and H. Ke, “The adoption of scale space hierarchical
+cluster analysis algorithm in the classiﬁcation of rock-climbing
+teaching evaluation system,” Journal of Ambient Intelligence
+and Humanized Computing, pp. 1–9, 2020.
+11
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/1008346, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

@@ -1,0 +1,2916 @@
+SOURCE: C:\Users\Garrett\Downloads\2112.07002v1.pdf
+NAME: 2112.07002v1.pdf
+SHA256: 30d85ef989a196ed880d5a59f640f829af5b8bece70ad9997fef5f23edecc05f
+TOPIC: other
+PAGES_IN_MANIFEST: 29
+EXTRACTED_CHARS: 81606
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Optimizing the expected maximum of two linear functions deﬁned
+on a multivariate Gaussian distribution
+David Bergman
+Department of Operations and Information Management, School of Business, University of Connecticut
+Carlos Cardonha
+Department of Operations and Information Management, School of Business, University of Connecticut
+Jason Imbrogno
+Department of Finance, Economics, and Data Analytics, University of North Alabama
+Leonardo Lozano
+Operations, Business Analytics & Information Systems, University of Cincinnati
+Abstract
+We study stochastic optimization problems with objective function given by the expectation
+of the maximum of two linear functions deﬁned on the component random variables of a multi-
+variate Gaussian distribution. We consider random variables that are arbitrarily correlated, and
+we show that the problem is NP-hard even if the space of feasible solutions is unconstrained.
+We exploit a closed-form expression for the objective function from the literature to construct
+a cutting-plane algorithm that can be seen as an extension of the integer L-shaped method for
+a highly nonlinear function, which includes the evaluation of the c.d.f and p.d.f of a standard
+normal random variable with decision variables as part of the arguments. To exhibit the model’s
+applicability, we consider two featured applications. The ﬁrst is daily fantasy sports, where the
+algorithm identiﬁes entries with positive returns during the 2018-2019 National Football League
+season. The second is a special case of makespan minimization for two parallel machines and
+jobs with uncertain processing times; for the special case where the jobs are uncorrelated, we
+prove the equivalence between its deterministic and stochastic versions and show that our algo-
+rithm can deliver a constant-factor approximation guarantee for the problem. The results of our
+computational evaluation involving synthetic and real-world data suggest that our discretization
+and upper bounding techniques lead to signiﬁcant computational improvements and that the
+proposed algorithm outperforms sub-optimal solutions approaches.
+1
+Introduction
+Consider two zero-mean jointly normal random variables, and the expectation of their maximum.
+Should they be uncorrelated, the expectation of the maximum is
+1
+√𝜋. With correlation 1
+2 the
+expectation is
+1
+√
+2𝜋, and with correlation −1
+2 the expectation is
+√
+3
+√
+2𝜋. For arbitrary jointly normal
+random variables 𝑍1, 𝑍2 the maximum is as follows (see Nadarajah and Kotz (2008)):
+E [max{𝑍1, 𝑍2}] =
+E [𝑍1] Φ
+
+E[𝑍1]−E[𝑍2]
+√
+𝜎2(𝑍1)+𝜎2(𝑍2)−2cov(𝑍1,𝑍2)
+
++
+E [𝑍2] Φ
+
+E[𝑍2]−E[𝑍1]
+√
+𝜎2(𝑍1)+𝜎2(𝑍2)−2cov(𝑍1,𝑍2)
+
++
+√︁
+𝜎2(𝑍1) + 𝜎2(𝑍2) −2cov(𝑍1, 𝑍2)𝜙
+
+𝐸[𝑍1]−𝐸[𝑍2]
+√
+𝜎2(𝑍1)+𝜎2(𝑍2)−2cov(𝑍1,𝑍2)
+
+,
+1
+arXiv:2112.07002v1  [math.OC]  13 Dec 2021
+
+
+===== PAGE 2 =====
+
+where Φ and 𝜙are the c.d.f. and p.d.f. of a standard normal random variable, respectively.
+The evaluation of the expectation requires the calculation of the highly nonlinear c.d.f. and
+p.d.f. with arguments that are composed of ratios of linear expressions over square roots of
+linear expressions (and even the product of these expressions). Consider now an optimization
+problem, where the objective function consists of the expression above, but the selection of
+𝑍1 and 𝑍2 are subject to decisions in the problem. This paper studies this decision making
+setting, describes real-world problems that can be modeled within this context, and explores an
+eﬃcient algorithm for solving the resulting optimization problems. More formally, we investigate
+a class of stochastic optimization problems deﬁned over a multivariate Gaussian distribution. In
+particular, we study the problem of optimizing the expected value of the maximum of two linear
+functions deﬁned on the component random variables of a multivariate Gaussian distribution,
+allowing for correlation among the component random variables.
+Real-world problems that can be modelled within this context abound, especially if we con-
+sider the connection to order statistics, which is used to model types of auctions where the ﬁnal
+prices are determined by the ﬁrst- or second-highest bidder (Brown and Brown 1986); insurance
+premium determination, where companies use order statistics to determine policies for joint-life
+insurance (Dimitrova et al. 2018); failure models for wireless communication networks (Yang and
+Alouini 2011); and risk management (Koutras and Koutras 2018). We study two applications in
+this paper—(1) expected score maximization in Daily Fantasy Sports (DFS) and (2) makespan
+minimization for 2 parallel machines with stochastic processing times. These two applications
+highlight how both objectives (maximizing and minimizing) are important in diﬀerent contexts.
+Exact algorithms for optimizing expressions composed of the maximum of two diﬀerent
+stochastic functions is challenging due to the complexity of evaluating or even estimating the
+expectation of order statistics (David and Nagaraja 2004, Bertsimas et al. 2006, Evans et al.
+2006).
+Speciﬁc to the problem class studied in this paper, closed-form expressions for the
+expected value of the maximum and the minimum are known (see Nadarajah and Kotz (2008)).
+We show how one can formulate the problem as a binary optimization problem and investigate
+exact computational approaches for solving the model. Our approach consists of an extension of
+the integer L-shaped method combined with linearization and discretization techniques tailored
+for the problem.
+Our contributions are the following:
+• We show that the underlying optimization problem is NP-hard even in scenarios where
+the set of solutions is unconstrained;
+• We develop an exact optimization algorithm that allows for the incorporation of linear
+constraints and establish theoretical results on the quality of the upper bounds obtained;
+• We study two featured applications, aimed at exhibiting the generality of the class of
+problems and to showcase the scalability of the proposed algorithms.
+• For 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑗, 𝑗′ = 0|E[𝐶𝑚𝑎𝑥], a machine scheduling problem investigated in this
+article, we show that a single iteration of our algorithm can deliver a solution with constant-
+factor approximation guarantees, and we also prove that this problem is equivalent to
+its deterministic counterpart (where processing times are replaced by the mean of the
+respective distributions); and
+• We conduct a comprehensive computational study both on synthetic problem instances
+and real-world data in order to show the computational performance and the quality of
+the results delivered by our algorithms.
+The paper is organized as follows. Section 2 formally deﬁnes the class of problems we study.
+Section 3 presents computational complexity results. In Section 4 we present an exact cutting-
+plane algorithmic framework. Numerical experiments on synthetic instances are presented and
+discussed in Section 5.
+Sections 6 and 7 present our two featured applications.
+Section 8
+concludes the paper and discusses future work.
+2
+
+
+===== PAGE 3 =====
+
+2
+Problem Description and Featured Applications
+We consider a collection of random variables 𝑌= (𝑌1, . . . ,𝑌𝑛)𝑇following a multivariate Gaussian
+distribution 𝑌∼N (𝜇,Σ). The random variables 𝑌1, . . . ,𝑌𝑛will be referred to as component
+random variables which have component-wise expectations 𝜇1, . . . , 𝜇𝑛. The 𝑛× 𝑛covariance
+matrix Σ has elements Σ𝑖, 𝑗= Cov(𝑌𝑖,𝑌𝑗).
+We study the class of problems
+max
+𝑥∈Ω⊆{0,1}2×𝑛(or min)
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ,
+(P)
+where for 𝑖= 1, 2, 𝑍𝑖(𝑥) = Í𝑛
+𝑗=1 𝑌𝑗𝑥𝑖, 𝑗with 𝑥𝑖, 𝑗∈{0, 1} for 𝑗= 1, . . . , 𝑛. The set Ω deﬁnes
+the feasible region for the decision variables, assumed in this paper to be composed solely of
+linear constraints. In order to exhibit the expansive generalizability of this class of problems,
+we present two featured applications.
+Featured Application 1: Daily Fantasy Sports
+In certain DFS competitions, participants select up to 2 fantasy entries, with each entry
+being composed of a set of players who will participate in upcoming sporting events.
+The
+selection of players is subject to roster and budget constraints; more details about these and
+other constraints are presented in Section 6. Each fantasy entry receives points based on the
+actual performance of the players selected in the sporting events. Entries are ranked according
+to the total fantasy points scored, and the payout of each entry depends on its position in
+this rank. The payout structures are top-heavy, with a small fraction of the entries receiving
+substantial amounts, including the top-scoring entry receiving approximately 25% of the total
+entry fees paid.
+Suppose there are 𝑛players that can be selected for any of a participant’s 2 entries. Each
+player will score a random number of fantasy points 𝑌𝑗. Letting 𝑥𝑖, 𝑗indicate the selection of
+player 𝑗for entry 𝑖, for 𝑖= 1, 2 and 𝑗= 1, . . . , 𝑛, one can model the selection problem for a
+participant as
+max
+E [max {𝑍1(𝑥), 𝑍2(𝑥)}]
+(DFS)
+s.t.
+𝑍𝑖(𝑥) =
+𝑛
+∑︁
+𝑗=1
+𝑌𝑗𝑥𝑖, 𝑗
+𝑖= 1, 2
+𝑥∈Ω
+The correlation between the points received for a pair of players can be signiﬁcant, for example
+between a quarterback and a wide receiver in football, since most fantasy points that a wide
+receiver receives will generally be associated with fantasy points for the quarterback on the same
+team. The constraints in Ω deﬁne conditions which enforce what conﬁgurations of players make
+a legal entry, which will be explained in more detail later and can be modeled through linear
+constraints.
+Algorithmic sports betting recently became a topic of interest in the operations management
+and operations research literature (Kaplan and Garstka 2001, Clair and Letscher 2007, Haugh
+and Singal 2021). Some examples involve selecting multiple entries for maximizing the expected
+score of the maximum scoring entry in both National Football League (NFL) survival pools
+(Bergman and Imbrogno (2017)) and DFS (Hunter et al. (2016), Haugh and Singal (2021)).
+Featured Application 2: Makespan Minimization with Stochastic Processing Times
+Consider a set of 𝑛jobs with processing times 𝑌𝑗drawn from a multivariate Gaussian dis-
+tribution to be partitioned for execution on 2 parallel (identitical) machines such that the
+makespan (the time at which the last job completes) is minimized; this problems is represented
+by 𝑃2|𝑝∼N (𝜇, Σ)|E[𝐶𝑚𝑎𝑥] in the notation of Graham et al. (1979). Letting binary variable
+𝑥𝑖, 𝑗indicate if job 𝑗is assigned to machine 𝑖for 𝑖= 1, 2 and 𝑗= 1, . . . , 𝑛, the problem can be
+3
+
+
+===== PAGE 4 =====
+
+formulated as
+min
+E [max {𝑍1(𝑥), 𝑍2(𝑥)}]
+(MS)
+s.t.
+𝑍𝑖(𝑥) =
+𝑛
+∑︁
+𝑗=1
+𝑌𝑗𝑥𝑖, 𝑗
+𝑖= 1, 2
+𝑥1, 𝑗+ 𝑥2, 𝑗= 1
+𝑗= 1, . . . , 𝑛
+𝑥𝑖, 𝑗∈{0, 1}
+𝑖= 1, 2, 𝑗= 1, . . . , 𝑛.
+The objective seeks to minimize the maximum expected completion time of all machines. Note
+that no assumption is presumed on the correlation between the processing time of the jobs.
+We incorporate 𝜌𝑗, 𝑗′ = 0 to the notation to represent scenarios where processing times are
+uncorrelated.
+There is a vast literature on stochastic scheduling (see Nino-Mora (2009)). In particular,
+Coﬀman Jr et al. (1987) characterize optimal solutions for makespan minimization in scenarios
+involving 2 or 3 machines and jobs with exponentially distributed processing times. Pinedo
+(2005) shows the connection between a stochastic ﬂow shop scheduling problem and a determin-
+istic traveling salesman problem; we present a similar result involving 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑗, 𝑗′ =
+0|E[𝐶𝑚𝑎𝑥] in this work.
+3
+Computational Complexity
+Consider random variables 𝑌= (𝑌1, . . . ,𝑌𝑛)𝑇following a multivariate Gaussian distribution
+𝑌∼N (𝜇,Σ) and note that all component random variables 𝑌𝑗are normally distributed and
+potentially correlated, i.e., 𝑌𝑗∼N (𝜇𝑗, 𝜎2
+𝑗), with mean 𝜇𝑗and variance 𝜎2
+𝑗= Σ 𝑗, 𝑗, for all 𝑗∈
+{1, . . . , 𝑛}.
+Theorem 1. Optimization problem P is NP-hard even if Ω = {0, 1}2×𝑛.
+Before proceeding with the proof, we recall some known results that will be relevant in this
+section and throughout the manuscript. Since 𝑌follows a multivariate Gaussian distribution,
+𝑍𝑖(𝑥) =
+𝑛Í
+𝑗=1
+𝑌𝑗𝑥𝑖, 𝑗is normally distributed for all 𝑖= 1, 2. Moreover, for any 𝑥∈{0, 1}2×𝑛, the mean
+and variance of 𝑍1(𝑥) and 𝑍2(𝑥), as well as their covariances (and correlations), are given by:
+E [𝑍𝑖(𝑥)] =
+𝑛
+∑︁
+𝑗=1
+𝜇𝑗𝑥𝑖, 𝑗
+∀𝑖∈{1, 2}
+(1)
+𝜎2 (𝑍𝑖(𝑥)) =
+𝑛
+∑︁
+𝑗=1
+𝜎2
+𝑗𝑥𝑖, 𝑗+ 2
+∑︁
+1≤𝑗< 𝑗′≤𝑛
+cov(𝑌𝑗,𝑌𝑗′)𝑥𝑖, 𝑗𝑥𝑖, 𝑗′
+∀𝑖∈{1, 2}
+(2)
+cov (𝑍1(𝑥), 𝑍2(𝑥)) =
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1
+cov  𝑌𝑗,𝑌𝑗′ 𝑥1, 𝑗𝑥2, 𝑗′.
+(3)
+Let 𝜙(·) and Φ(·) be the probability density function (p.d.f.) and the cumulative distribution
+function (c.d.f.), respectively, of standard normal random variables; i.e., for 𝑤∈(−∞, ∞),
+𝜙(𝑤) =
+1
+√
+2𝜋
+𝑒
+−𝑤2
+2 ,
+Φ(𝑤) =
+∫
+𝑤
+−∞
+𝜙(𝑢)𝑑𝑢.
+An exact expression is known for E [max{𝑍1(𝑥), 𝑍2(𝑥)}] (see Nadarajah and Kotz (2008)
+and Clark (1961)):
+E [𝑍1(𝑥)] Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ E [𝑍2(𝑥)] Φ
+−𝛿(𝑥)
+𝜃(𝑥)
+
++ 𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+,
+(4)
+4
+
+
+===== PAGE 5 =====
+
+where
+𝛿(𝑥) = E [𝑍1(𝑥)] −E [𝑍2(𝑥)] ,
+and
+𝜃(𝑥) =
+√︁
+𝜎2(𝑍1(𝑥)) + 𝜎2(𝑍2(𝑥)) −2cov (𝑍1(𝑥), 𝑍2(𝑥)).
+(5)
+In order to simplify notation, we assume without loss of generality that E [𝑍1(𝑥)] ≥E [𝑍2(𝑥)].
+As we can see from Expression 4, due to the (possible) dependency among the random
+variables 𝑍1(𝑥) and 𝑍2(𝑥), the expectation of their maximum is a highly nonlinear function.
+Note that if 𝜃(𝑥) is 0, the ratio in the argument of the c.d.f.
+may be undeﬁned, but the
+expression holds true if we assume Φ   𝑎
+0
+ to be 0 if 𝑎< 0, 1
+2 if 𝑎= 0, and 1 if 𝑎> 0.
+Equipped with this expression, we proceed with the proof of Theorem 1.
+Proof. Proof of Theorem 1. The result follows from a reduction from the minimum weighted
+cut problem, which is known to be NP-hard (McCormick et al. (2003)). Let 𝐺= (𝑉, 𝐸) be an
+undirected graph with integer weights 𝑤𝑒on each edge 𝑒∈𝐸. An (𝑆,𝑇)-cut of 𝐺is a 2-partition
+of 𝑉, and its weight 𝑤(𝑆,𝑇) is the sum of the weights of the edges “crossing” the cut, i.e.,
+𝑤(𝑆,𝑇) =
+Í
+𝑒:𝑒∩𝑆,𝑒∩𝑇≠∅
+𝑤𝑒. In the decision version of the problem, we are also given a constant 𝐾
+and wish to know if there exists a (𝑆,𝑇)-cut of 𝐺such that 𝑤(𝑆,𝑇) ≤𝐾.
+We create an instance of P as follows. Assuming there are 𝑛vertices in 𝐺, every vertex
+𝑗∈𝑉is associated with a normally distributed random variable 𝑌𝑗∼N (0, 1), for 𝑗= 1, . . . , 𝑛.
+The covariance between 𝑌𝑗and 𝑌𝑗′ is cov(𝑌𝑗,𝑌𝑗′) =
+𝑤{ 𝑗, 𝑗′}
+4𝑀+1 , where 𝑀= Í
+𝑒∈𝐸
+|𝑤𝑒|. As a result, we
+have that
+𝑛Í
+𝑗=1
+𝑛Í
+𝑗′=1
+𝑗′≠𝑗
+cov(𝑌𝑗,𝑌𝑗′) ≤
+2𝑀
+4𝑀+1 < 1
+2 and |𝜎2
+𝑗| ≥Í
+𝑗′≠𝑗
+|cov(𝑌𝑗,𝑌𝑗′)| for all 𝑗= 1, . . . , 𝑛. One
+can then construct a symmetric and diagonally dominant (consequently, positive semi-deﬁnite)
+matrix Σ whose columns and rows are indexed by variables 𝑌𝑗. It follows that Σ is a valid
+covariance matrix. Finally, let Ω = {0, 1}2×𝑛, i.e., the set of feasible solutions is unconstrained.
+By construction, E[𝑍1(𝑥)] = E[𝑍2(𝑥)] = 0, so the expression for E[𝑍(2) (𝑥)] reduces to 𝜃(𝑥)
+1
+√
+2𝜋.
+As 𝑛≥1 and all variances are equal to 1, it follows that at optimality 𝜃(𝑥) ≥1 (this value is
+achieved if we assign one item to the ﬁrst set and leave the second set empty), so any 𝑥that
+maximizes 𝜃(𝑥)2 also maximizes 𝜃(𝑥). Therefore, our problem is equivalent to
+max
+𝑥∈Ω 𝜃(𝑥)2 = 𝜎2(𝑍1(𝑥)) + 𝜎2(𝑍2(𝑥)) −2cov(𝑍1(𝑥), 𝑍2(𝑥)).
+By expanding the terms of the last expression and replacing all variances for 1, 𝜃(𝑥)2 becomes
+𝑛
+∑︁
+𝑗=1
+(𝑥1, 𝑗+ 𝑥2, 𝑗−2𝑥1, 𝑗𝑥2, 𝑗) +
+2
+
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=𝑗+1
+cov(𝑌𝑗,𝑌𝑗′)(𝑥1, 𝑗𝑥1, 𝑗′ + 𝑥2, 𝑗𝑥2, 𝑗′) −
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1
+𝑗′≠𝑗
+cov(𝑌𝑗,𝑌𝑗′)𝑥1, 𝑗𝑥2, 𝑗′
+
+(6)
+Claim 1. In any optimal solution for max𝑥∈Ω 𝜃(𝑥)2, 𝑥1, 𝑗+ 𝑥2, 𝑗= 1 for 𝑗= 1, . . . , 𝑛.
+Proof Let 𝐴(𝑥) denote the sum within the brackets in 6; 𝐴(𝑥) belongs to the interval deﬁned by
+±
+𝑛Í
+𝑗=1
+Í𝑛
+𝑗′=1, 𝑗′≠𝑗cov(𝑌𝑗,𝑌𝑗′), because each covariance term appears at most twice with a positive
+coeﬃcient and at most twice with a negative coeﬃcient. By construction,
+𝑛Í
+𝑗=1
+Í𝑛
+𝑗′=1
+𝑗′≠𝑗
+cov(𝑌𝑗,𝑌𝑗′) <
+1
+2, so we have that −1 < 2𝐴(𝑥) < 1. Therefore, any optimal solution to max𝑥∈Ω 𝜃(𝑥)2 also
+optimizes
+max
+𝑥∈Ω
+( 𝑛
+∑︁
+𝑗=1
+𝑥1, 𝑗+
+𝑛
+∑︁
+𝑗=1
+𝑥2, 𝑗−2
+𝑛
+∑︁
+𝑗=1
+𝑥1, 𝑗𝑥2, 𝑗
+)
+,
+5
+
+
+===== PAGE 6 =====
+
+since the absolute value of each of the coeﬃcients in this expression is greater than or equal to
+1. Finally, note that this expression is maximized if and only if 𝑥1, 𝑗+ 𝑥2, 𝑗= 1, as desired. ■
+It follows from Claim 1 that
+𝑛Í
+𝑗=1
+(𝑥1, 𝑗+ 𝑥2, 𝑗−2𝑥1, 𝑗𝑥2, 𝑗) = 𝑛, so the problem reduces to
+max
+𝑥∈Ω
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=𝑗+1
+cov(𝑌𝑗,𝑌𝑗′)(𝑥1, 𝑗𝑥1, 𝑗′ + 𝑥2, 𝑗𝑥2, 𝑗′) −
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1
+𝑗′≠𝑗
+cov(𝑌𝑗,𝑌𝑗′)𝑥1, 𝑗𝑥2, 𝑗′
+(7)
+s.t.
+𝑥1, 𝑗+ 𝑥2, 𝑗= 1
+𝑗∈[𝑛]
+(8)
+𝑥𝑖, 𝑗∈{0, 1}
+𝑖∈[2], 𝑗∈[𝑛].
+(9)
+Consider the following optimization problem:
+min
+ℎ(𝑥) =
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1, 𝑗′≠𝑗
+cov(𝑌𝑗,𝑌𝑗′)𝑥1, 𝑗𝑥2, 𝑗′
+s.t.
+𝑥1, 𝑗+ 𝑥2, 𝑗= 1
+𝑗∈[𝑛]
+𝑥𝑖, 𝑗∈{0, 1}
+𝑖∈[2], 𝑗∈[𝑛].
+(10)
+Claim 2. An optimal solution to optimization problem (10) is also optimal to problem (7).
+Proof Both optimization problems have the same set of feasible solutions Ω′. Let 𝑥′ and 𝑥′′ be
+two feasible solutions with ℎ(𝑥′) < ℎ(𝑥′′). Showing that 𝜃(𝑥′)2 > 𝜃(𝑥′′)2 establishes the claim.
+To show this, we ﬁrst note that for any feasible solution ˜𝑥,
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=𝑗+1
+cov(𝑌𝑗,𝑌𝑗′)˜𝑥1, 𝑗˜𝑥1, 𝑗′ +
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′= 𝑗+1
+cov(𝑌𝑗,𝑌𝑗′)˜𝑥2, 𝑗˜𝑥2, 𝑗′
++
+𝑛
+∑︁
+𝑗=1
+𝑝
+∑︁
+𝑗′≠𝑗
+cov(𝑌𝑗,𝑌𝑗′)˜𝑥1, 𝑗˜𝑥2, 𝑗′ =
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′= 𝑗+1
+cov(𝑌𝑗,𝑌𝑗′).
+(11)
+This follows because for any two indices 𝑗≠𝑗′, the covariance term cov(𝑌𝑗,𝑌𝑗′) is counted in
+exactly one of the three terms in the left-hand size of equation (11):
+1. If ˜𝑥1, 𝑗= ˜𝑥1, 𝑗′ = 1 →cov(𝑌𝑗,𝑌𝑗′) is counted only in the ﬁrst term;
+2. If ˜𝑥2, 𝑗= ˜𝑥2, 𝑗′ = 1 →cov(𝑌𝑗,𝑌𝑗′) is counted only in the second term;
+3. If ˜𝑥1, 𝑗= 1, ˜𝑥2, 𝑗′ = 1 →cov(𝑌𝑗,𝑌𝑗′) is counted only in the third term; and
+4. If ˜𝑥2, 𝑗= 1, ˜𝑥1, 𝑗′ = 1 →cov(𝑌𝑗,𝑌𝑗′) is counted only in the third term.
+Finally, because ˜𝑥1, 𝑗+ ˜𝑥2, 𝑗= 1 and ˜𝑥1, 𝑗′ + ˜𝑥2, 𝑗′ = 1, it follows that the list above is exhaustive
+and contains all possible assignments of 𝑗and 𝑗′. Therefore,
+ℎ(𝑥′) < ℎ(𝑥′′)
+=⇒
+−ℎ(𝑥′) > −ℎ(𝑥′′) =⇒
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=𝑗+1
+cov(𝑌𝑗,𝑌𝑗′) −ℎ(𝑥′)
+>
+𝑛−1
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=𝑗+1
+cov(𝑌𝑗,𝑌𝑗′) −ℎ(𝑥′′),
+which implies that 𝜃(𝑥′)2 > 𝜃(𝑥′′)2, as desired. ■
+We conclude that an optimal solution to (10) is also optimal to the original problem.
+We
+now show a one-to-one mapping between solutions of (10) and (𝑆,𝑇)-cuts of 𝐺. Namely, for a
+feasible solution 𝑥′, we associate it with the (𝑆(𝑥′),𝑇(𝑥′))-cut deﬁned by 𝑥′
+1, 𝑗= 1 ↔𝑗∈𝑆(𝑥′)
+6
+
+
+===== PAGE 7 =====
+
+and 𝑥′
+2, 𝑗= 1 ↔𝑗∈𝑇(𝑥′). Additionally, 𝑤(𝑆(𝑥′),𝑇(𝑥′)) ≤𝐾if and only if ℎ(𝑥′) ≤
+𝐾
+4𝑀+1. This
+follows because
+𝑤(𝑆(𝑥′),𝑇(𝑥′)) =
+∑︁
+𝑗∈𝑆(𝑥′)
+∑︁
+𝑗′∈𝑇(𝑥′)
+𝑤{ 𝑗, 𝑗′} =
+∑︁
+𝑗∈𝑆(𝑥′)
+∑︁
+𝑗′∈𝑇(𝑥′)
+(4𝑀+ 1) cov  𝑌𝑗,𝑌𝑗′
+= (4𝑀+ 1)
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1, 𝑗′≠𝑗
+cov  𝑌𝑗,𝑌𝑗′ = (4𝑀+ 1) ℎ(𝑥′).
+It follows that (10) is equivalent to the minimum weighted cut problem, as desired. ■
+4
+Exact Solution Algorithm
+We propose an exact solution algorithm for problem P and focus on the maximization of the
+objective function. We discuss in the Appendix how to adapt the algorithm for the minimization
+case. Omitted proofs can be found in the Appendix.
+4.1
+A Cutting-Plane Framework
+The objective function presented in (4) is highly nonlinear, thus making the application of direct
+formulations combined with oﬀ-the-shelf solvers unlikely to be successful. We present an exact
+cutting-plane algorithm based on a mixed-integer linear program (MILP) referred to as the
+relaxed master problem. This MILP provides upper bounds on the optimal objective value and
+is iteratively updated through the inclusion of cuts. Lower bounds are obtained through the
+evaluation of E [max{𝑍1(𝑥), 𝑍2(𝑥)}] on the feasible solutions obtained from the optimization of
+the relaxed master problem. The algorithm stops once it ﬁnds a provable optimal solution.
+Our approach to solve the problem is presented in Algorithm 1. A key component of our
+algorithm is the construction of an upper-bounding function for E [max{𝑍1(𝑥), 𝑍2(𝑥)}] deﬁned
+over the set Ω of feasible solutions. Namely, we wish to work with a function 𝑔(𝑥) such that
+𝑔(𝑥) ≥E [max{𝑍1(𝑥), 𝑍2(𝑥)}] for each 𝑥in Ω. Given 𝑔(𝑥), the relaxed master problem can be
+stated as
+¯𝑧= max
+𝑥∈Ω 𝑔(𝑥),
+(RMP)
+and ¯𝑧provides an upper bound on the optimal objective value of problem P.
+Algorithm 1 solves problem RMP iteratively, adding no-good constraints (or simply cuts) to
+a set C, which are incorporated to RMP in order to prune previously explored solutions (Balas
+and Jeroslow 1972). RMP(C) denotes RMP further constrained by C, so that a solution 𝑥for
+RMP(C) belongs to Ω and satisﬁes all no-good constraints of C. In each iteration, after ﬁnding
+an optimal solution ˆ𝑥for RMP(C), Algorithm 1 adds the following cut 𝑐(ˆ𝑥) to C.
+∑︁
+𝑖∈{1,2}
+∑︁
+𝑗∈{1,...,𝑛}:ˆ𝑥𝑖, 𝑗=1
+𝑥𝑖, 𝑗−
+∑︁
+𝑖∈{1,2}
+∑︁
+𝑗∈{1,...,𝑛}:ˆ𝑥𝑖, 𝑗=0
+𝑥𝑖, 𝑗≤
+∑︁
+𝑖∈{1,2}
+∑︁
+𝑗∈{1,...,𝑛}
+ˆ𝑥𝑖, 𝑗−1.
+(12)
+The only solution in Ω that violates 𝑐(ˆ𝑥) is ˆ𝑥. Therefore, every solution in Ω is explored at most
+once, and as Ω is ﬁnite, Algorithm 1 terminates after a ﬁnite number of steps.
+Our cutting-plane algorithm keeps a lower bound LB and an upper bound UB for E [max{𝑍1(𝑥), 𝑍2(𝑥)}],
+which are iteratively updated based on solutions ˆ𝑥of RMP(C).
+Upper bounds are given
+by 𝑔(ˆ𝑥); these bounds are non-decreasing, as any solution 𝑥′ such that 𝑔(𝑥′) > 𝑔(ˆ𝑥) must
+have been explored in a previous iteration of Algorithm 1. Similarly, lower bounds are obtained
+through the exact evaluation of E [max{𝑍1(ˆ𝑥), 𝑍2(ˆ𝑥)}] (i.e., using Equation (4)). Observe that
+E [max{𝑍1(ˆ𝑥), 𝑍2(ˆ𝑥)}] may be smaller than E [max{𝑍1(𝑥′), 𝑍2(𝑥′)}] for some previously explored
+solution 𝑥′, so Algorithm 1 needs to store the largest 𝐿𝐵found in previous iterations. Algo-
+rithm 1 terminates when LB becomes equal to UB or when RMP(C) becomes infeasible.
+Algorithm 1 can be seen as an extension of the integer L-shaped method (Laporte and
+Louveaux 1993), dealing with the added diﬃculty of a highly nonlinear objective function. Sim-
+ilar cutting-plane algorithms have been extensively used in the context of two-stage stochastic
+7
+
+
+===== PAGE 8 =====
+
+programming with integer recourse (Sen and Sherali 2006, Angulo et al. 2016) and are closely
+related to the logic-based Benders’ decomposition algorithm (Hooker and Ottosson 2003). As a
+result, our main contribution lies in the proposed linear upper bounding function described in
+Section 4.3.
+Algorithm 1 A Cutting-Plane Algorithm
+1: Set LB= −∞, UB= ∞, C = ∅, and incumbent solution ¯𝑥= 0.
+2: Optimize RMP(C) to obtain ˆ𝑥; if the problem is infeasible, go to Step 6.
+3: Set UB = 𝑔(ˆ𝑥).
+4: If E [max{𝑍1(ˆ𝑥), 𝑍2(ˆ𝑥)}] > LB, set LB = E [max{𝑍1(ˆ𝑥), 𝑍2(ˆ𝑥)}] and update incumbent ¯𝑥= ˆ𝑥.
+5: If LB = UB, go to Step 6. Otherwise, set C = C ∪{𝑐(ˆ𝑥)} and return to Step 2.
+6: If LB = −∞, original problem is infeasible. Otherwise, terminate with optimal solution ¯𝑥.
+4.2
+Baseline Approach for Obtaining Upper Bounds on the Objective
+Function
+The performance of our cutting-plane algorithm is directly tied to the quality of the bounds
+obtained from 𝑔(𝑥) and the diﬃculty of solving the RMP. A bounding function that delivers
+accurate overestimations of E [max{𝑍1(𝑥), 𝑍2(𝑥)}] but requires an impractical amount of time to
+solve the resulting RMP is likely to result in poor performance of the cutting-plane algorithm, as
+the RMP is solved at every iteration of the algorithm. On the other hand, a bounding function
+for which the resulting RMP is easily solved but provides poor quality upper bounds is likely
+to result in a large number of iterations before closing the optimality gap.
+We remark that E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≠max{E [𝑍1(𝑥)] , E [𝑍2(𝑥)]}, and in our setting it
+holds that E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≥max{E [𝑍1(𝑥)] , E [𝑍2(𝑥)]}. As a result, a simple bounding
+function is given by the following linear expression:
+max{E [𝑍1(𝑥)] , E [𝑍2(𝑥)]} + 𝑀,
+(13)
+where 𝑀is a suﬃciently large constant such that
+𝑀≥𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+.
+We formulate the corresponding RMP as a linear mixed-integer program (MIP) that can be
+solved with any oﬀ-the-shelf optimization software. Unfortunately, such a simple function yields
+poor quality bounds and virtually requires a complete enumeration of the solution space. In
+preliminary computational experiments, the cutting-plane algorithm is not able to solve to
+optimality a single problem instance from our test bed using (13) as the bounding function,
+resulting in high optimality gaps at the end of the time limit. As a result, we investigate more
+complex linear bounding functions, aiming to achieve a balance between the diﬃculty of solving
+the RMP (which we cast as a linear MIP) and the quality of the upper bounds obtained.
+A challenging task involved in obtaining bounds on the optimal objective is the evaluation
+of 𝜃(𝑥), a nonlinear expression that appears in all terms of (4), including the denominators of
+the c.d.f. and the p.d.f. of the standard normal distribution. To avoid the technical issues
+involved in the evaluation of 𝜃(𝑥), we propose a baseline approach that evaluates 𝜃(𝑥)2 exactly
+and deﬁnes an upper bounding function for E [max{𝑍1(𝑥), 𝑍2(𝑥)}], based on a discretization of
+𝜃(𝑥)2, where the value of 𝜃(𝑥)2 is
+𝜃(𝑥)2 = 𝜎2(𝑍1(𝑥)) + 𝜎2(𝑍2(𝑥)) −2cov (𝑍1(𝑥), 𝑍2(𝑥)) .
+(14)
+The exact value of 𝜃(𝑥)2 is computed via a McCormick linearization technique (McCormick
+1976). Let function 𝑢𝜃(𝑥) be such that 0 ≤𝜃(𝑥) ≤𝑢𝜃(𝑥). Our baseline upper-bounding function
+is given in Proposition 1.
+8
+
+
+===== PAGE 9 =====
+
+Proposition 1. For every 𝑥∈Ω,
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}] = E[𝑍1(𝑥)]Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ E[𝑍2(𝑥)]Φ
+−𝛿(𝑥)
+𝜃(𝑥)
+
++ 𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+≤E [𝑍1(𝑥)] + 𝑢𝜃(𝑥) 1
+√
+2𝜋
+.
+(15)
+Proof From the symmetry of the c.d.f. of the normal distribution follows that
+Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ Φ
+−𝛿(𝑥)
+𝜃(𝑥)
+
+= 1.
+Since E [𝑍1(𝑥)] ≥E [𝑍2(𝑥)] by assumption, we have
+E [𝑍1(𝑥)] ≥Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+E [𝑍1(𝑥)] + Φ
+−𝛿(𝑥)
+𝜃(𝑥)
+
+E [𝑍2(𝑥)] ,
+(16)
+which constitutes an upper bounding expression for the ﬁrst two terms of E [max{𝑍1(𝑥), 𝑍2(𝑥)}].
+Noting that 𝜙
+
+𝛿(𝑥)
+𝜃(𝑥)
+
+≤
+1
+√
+2𝜋, and 𝜃(𝑥) ≤𝑢𝜃(𝑥) by assumption, we have
+𝑢𝜃(𝑥) 1
+√
+2𝜋
+≥𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+.
+(17)
+Finally, Inequality (15) follows from the addition of Inequality (16) with Inequality (17). ■
+We propose a discretization approach to obtain 𝑢𝜃(𝑥) in Section 4.3.1 and present the mathemat-
+ical model for the baseline RMP in the Appendix. We use this baseline bounding function as a
+benchmark to measure the improvements in computational performance added by the proposed
+enhanced bounding techniques in the following sections.
+4.3
+Enhanced Upper-Bounding Function
+Our enhanced approach is based on a joint discretization of 𝜃(𝑥)2 and 𝛿(𝑥).
+The proposed
+enhanced RMP formulation relies on the following proposition, which is valid for any functions
+𝑢𝜃(𝑥), 𝑙𝜃(𝑥), 𝑢𝛿(𝑥), and 𝑙𝛿(𝑥) such that 0 ≤𝑙𝜃(𝑥) ≤𝜃(𝑥) ≤𝑢𝜃(𝑥) and 0 ≤𝑙𝛿(𝑥) ≤𝛿(𝑥) ≤𝑢𝛿(𝑥):
+Proposition 2. For every 𝑥∈Ω,
+E [𝑍1(𝑥)] Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++ E [𝑍2(𝑥)]
+
+1 −Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++ 𝑢𝜃(𝑥)𝜙
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+≥E [max{𝑍1(𝑥), 𝑍2(𝑥)}] .
+(18)
+Proof This follows because
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≤E [𝑍1(𝑥)] Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ E [𝑍2(𝑥)]
+
+1 −Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ 𝑢𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+≤E [𝑍1(𝑥)] Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++ E [𝑍2(𝑥)]
+
+1 −Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++ 𝑢𝜃(𝑥)𝜙
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+.
+The ﬁrst inequality follows from the symmetry of the c.d.f. and because 𝑢𝜃(𝑥) ≥𝜃(𝑥). For the
+second inequality, ﬁrst note that, for any constants 𝑎, 𝑏with 𝑎≥𝑏, 𝑎𝜆1+𝑏(1−𝜆1) ≤𝑎𝜆2+𝑏(1−𝜆2),
+for every 0 ≤𝜆1 ≤𝜆2 ≤1. As the c.d.f. is non-decreasing on its domain and 𝛿(𝑥)
+𝜃(𝑥) ≤𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) , and
+as 𝜙(𝑦) is non-increasing for 𝑦≥0 and 𝛿(𝑥)
+𝜃(𝑥) ≥𝑙𝛿(𝑥)
+𝑢𝜃(𝑥) , the result follows. ■
+Suppose we are given 𝑑intervals
+n
+[𝜃2
+𝑞, 𝜃2
+𝑞+1]
+o𝑑
+𝑞=1 and 𝑙intervals {[𝛿ℎ, 𝛿ℎ+1]}𝑙
+ℎ=1, with 𝜃(𝑥)2 ∈
+[𝜃2
+1, 𝜃2
+𝑑+1] and 𝛿(𝑥) ∈[𝛿1, 𝛿𝑙+1] for every 𝑥∈Ω. Furthermore, let 𝜃𝑞and 𝜃𝑞+1 denote a lower and
+9
+
+
+===== PAGE 10 =====
+
+upper bound of 𝜃(𝑥), respectively, for 𝜃(𝑥)2 ∈
+h
+𝜃2
+𝑞, 𝜃2
+𝑞+1
+i
+. Using these intervals we construct the
+following enhanced RMP formulation:
+max
+𝑈+ 𝑈′
+(19)
+s.t. 𝑢1 =
+𝑛
+∑︁
+𝑗=1
+𝜇𝑗𝑥1, 𝑗; 𝑢2 =
+𝑛
+∑︁
+𝑗=1
+𝜇𝑗𝑥2, 𝑗; 𝑢1 ≥𝑢2
+(20)
+𝑠=
+2
+∑︁
+𝑖=1
+ 𝑛
+∑︁
+𝑗=1
+𝜎2
+𝑗𝑥𝑖, 𝑗+ 2
+∑︁
+1≤𝑗< 𝑗′≤𝑛
+cov(𝑌𝑗,𝑌𝑗′)𝑣𝑖, 𝑗, 𝑗′
+!
+−2
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1
+cov  𝑌𝑗,𝑌𝑗′ 𝑟𝑗, 𝑗′
+(21)
+𝑣𝑖, 𝑗, 𝑗′ ≤𝑥𝑖, 𝑗; 𝑣𝑖, 𝑗, 𝑗′ ≤𝑥𝑖, 𝑗′
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛} , 𝑖∈{1, 2}
+(22)
+𝑣𝑖, 𝑗, 𝑗′ ≥𝑥𝑖, 𝑗+ 𝑥𝑖, 𝑗′ −1
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛} , 𝑖∈{1, 2}
+(23)
+𝑟𝑗, 𝑗′ ≤𝑥1, 𝑗; 𝑟𝑗, 𝑗′ ≤𝑥2, 𝑗′
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛}
+(24)
+𝑟𝑗, 𝑗′ ≥𝑥1, 𝑗+ 𝑥2, 𝑗′ −1
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛}
+(25)
+𝑑
+∑︁
+𝑞=1
+𝑤𝑞= 1;
+𝑙∑︁
+ℎ=1
+𝑦ℎ= 1; 𝑠′ =
+𝑑
+∑︁
+𝑞=1
+𝜃𝑞+1𝑤𝑞
+(26)
+𝜃2
+𝑞𝑤𝑞≤𝑠≤𝜃2
+𝑞+1 + 𝜃2
+𝑑+1(1 −𝑤𝑞)
+𝑞= 1, . . . , 𝑑
+(27)
+𝛿ℎ𝑦ℎ≤𝑢1 −𝑢2 ≤𝛿ℎ+1 + 𝛿𝑙+1(1 −𝑦ℎ)
+ℎ= 1, . . . , 𝑙
+(28)
+𝑈≤𝑢1Φ
+ 𝛿ℎ+1
+𝜃𝑞
+
++ 𝑢2
+
+1 −Φ
+ 𝛿ℎ+1
+𝜃𝑞
+
++ 𝑀 2 −𝑤𝑞−𝑦ℎ
+
+𝑞= 1, . . . , 𝑑, ℎ= 1, . . . , 𝑙
+(29)
+𝑈′ ≤𝜃𝑞+1𝜙
+ 𝛿ℎ
+𝜃𝑞+1
+
++ 𝑀 2 −𝑤𝑞−𝑦ℎ
+
+𝑞= 1, . . . , 𝑑, ℎ= 1, . . . , 𝑙
+(30)
+𝑣∈{0, 1}𝑛×𝑛×2 ; 𝑟∈{0, 1}𝑛×𝑛; 𝑤∈{0, 1}𝑑; 𝑦∈{0, 1}𝑙; 𝑥∈Ω.
+(31)
+Binary variables 𝑤𝑞, 𝑞= 1, . . . , 𝑑, and 𝑦ℎ, ℎ= 1, . . . , 𝑙, indicate which interval 𝜃(𝑥)2 and 𝛿(𝑥)
+belong to, respectively. Variable 𝑢1 (𝑢2) denotes E [𝑍1(𝑥)] (E [𝑍2(𝑥)]) and 𝑠(𝑠′) represents 𝜃(𝑥)2
+(𝑢𝜃(𝑥)). Binary variable 𝑣𝑖, 𝑗, 𝑗′ takes a value of 1 iﬀ𝑥𝑖, 𝑗= 𝑥𝑖, 𝑗′ = 1. Similarly, 𝑟𝑗, 𝑗′ equals 1 iﬀ
+𝑥1, 𝑗= 𝑥2, 𝑗′ = 1. Variable 𝑈captures the ﬁrst two terms of expression (18) and 𝑈′ captures the
+third term.
+The objective function (19) maximizes the upper bounding function deﬁned by Proposition
+2. Constraints (20) deﬁne the 𝑢-variables according to equation (1) and impose the symmetry
+breaking condition 𝑢1 ≥𝑢2. Constraint (21) imposes 𝑠= 𝜃(𝑥)2 as described by equation (14),
+where 𝜎2(𝑍1(𝑥)), 𝜎2(𝑍2(𝑥)), and cov (𝑍1(𝑥), 𝑍2(𝑥)) are computed according to equations (2)
+and (3), respectively. Constraints (22)–(25) are the McCormick linearization constraints. Con-
+straints (26) ensure that exactly one interval is chosen for 𝜃(𝑥)2 and 𝛿(𝑥), and set 𝑠′ equal to
+the upper bound of 𝜃(𝑥) for the interval that 𝜃(𝑥)2 belongs to. Constraints (27)–(28) select the
+right interval for 𝜃(𝑥)2 and 𝛿(𝑥). Constraints (29) are only active for the selected intervals and
+enforce that 𝑈is bounded by a linear combination of 𝑢1 and 𝑢2, deﬁned by the evaluation of the
+c.d.f. at appropriately chosen constants associated with the intervals that 𝜃(𝑥)2 and 𝛿(𝑥) lie in;
+where 𝑀is a suﬃciently large value. Similarly, constraints (30) enforce 𝑈′ to equal the third
+term of expression (18) for the corresponding intervals. Constraints (31) deﬁne the domains of
+the variables appropriately.
+4.3.1
+Discretization of 𝜃(𝑥)2
+We obtain an upper bound 𝜃2
+𝑑+1 for 𝜃(𝑥)2 by solving max{𝑠| (𝑥, 𝑣, 𝑟, 𝑢1, 𝑢2, 𝑠) ∈Ψ}, where Ψ is the
+space deﬁned by constraints (20)–(25) and (31). This problem is computationally challenging
+10
+
+
+===== PAGE 11 =====
+
+(NP-hard from Theorem 1), so our strategy consists of solving the resulting MILP for a limited
+amount of time in order to obtain a relatively reﬁned upper bound.
+We deﬁne 𝑑intervals for 𝜃(𝑥)2 as follows: 𝜃2
+1 = 0, 𝜃2
+2 = 1, and 𝜃2
+𝑞= 𝜃2
+𝑞−1 +
+𝜃2
+𝑑+1−1
+𝑑−1
+for
+𝑞= 3, . . . , 𝑑+1. The ﬁrst interval is diﬀerent from the others since
+√
+𝑎2 ≥𝑎2 for 0 ≤𝑎≤1. Note
+that for any 𝑥in Ω, 0 ≤𝜃(𝑥)2 ≤𝜃2
+𝑑+1, so 𝜃(𝑥)2 must belong to [𝜃2
+𝑞, 𝜃2
+𝑞+1] for some 𝑞= 1, ..., 𝑑.
+Given these intervals, upper bounds and lower bounds for 𝜃(𝑥) are given by
+𝜃𝑞+1 =
+(
+1,
+𝑞= 1
+√︃
+𝜃2
+𝑞+1,
+𝑞= 2, . . . , 𝑑,
+𝜃𝑞=
+(
+0,
+𝑞= 1
+√︃
+𝜃2𝑞,
+𝑞= 2, . . . , 𝑑.
+4.3.2
+Discretization of 𝛿(𝑥)
+The procedure is analogous to the one described in 4.3.1. Namely, we obtain an upper bound 𝛿𝑙+1
+for all 𝛿(𝑥) by solving problem max{𝑢1 −𝑢2 | (𝑥, 𝑣, 𝑟, 𝑢1, 𝑢2, 𝑠) ∈Ψ} for a limited amount of time.
+Given 𝛿𝑙+1, we generate 𝑙discretization intervals deﬁned by 𝛿ℎ= ℎ−1
+𝑙ˆ𝛿for ℎ= 1, . . . 𝑙+ 1. By
+construction, 𝛿(𝑥) belongs to one of the intervals deﬁned by the values 𝛿ℎ, as desired.
+4.4
+Tightness of the Upper-Bounding Function
+We investigate now Δ(𝑥) = 𝑔(𝑥)−E [max{𝑍1(𝑥), 𝑍2(𝑥)}], the diﬀerence between the upper bound
+𝑔(𝑥) = E [𝑍1(𝑥)] Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++ E [𝑍2(𝑥)]
+
+1 −Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++ 𝑢𝜃(𝑥)𝜙
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+,
+(32)
+and the exact expression for E [max{𝑍1(𝑥), 𝑍2(𝑥)}], which is given by
+Δ(𝑥)
+=
+E [𝑍1(𝑥)]
+
+Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
+−Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ E [𝑍2(𝑥)]
+
+Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+−Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
++
+𝑢𝜃(𝑥)𝜙
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+−𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+=
+𝛿(𝑥)
+
+Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
+−Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++ 𝑢𝜃(𝑥)𝜙
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+−𝜃(𝑥)𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+.
+The inﬂection points of Φ and 𝜙are 0 and ±1, respectively, so their ﬁrst derivatives are bounded
+by
+1
+√
+2𝜋and
+1
+√
+2𝑒𝜋, respectively. As 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥) ≤𝛿(𝑥)
+𝜃(𝑥) ≤𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) , we have
+Φ
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
+≤Φ
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++
+1
+√
+2𝜋
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) −𝛿(𝑥)
+𝜃(𝑥)
+
+.
+Similarly,
+𝜙
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+≤𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
++
+1
+√
+2𝑒𝜋
+ 𝛿(𝑥)
+𝜃(𝑥) −𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+.
+Therefore, we have
+Δ(𝑥)
+≤
+𝛿(𝑥)
+√
+2𝜋
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) −𝛿(𝑥)
+𝜃(𝑥)
+
++ 𝜃(𝑥)
+√
+2𝑒𝜋
+ 𝛿(𝑥)
+𝜃(𝑥) −𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
++ (𝑢𝜃(𝑥) −𝜃(𝑥))𝜙
+ 𝛿(𝑥)
+𝜃(𝑥)
+
+≤
+𝛿(𝑥)
+√
+2𝜋
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) −𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
++ 𝜃(𝑥)
+√
+2𝑒𝜋
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) −𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
++ 𝑢𝜃(𝑥) −𝜃(𝑥)
+√
+2𝑒𝜋
+=
+ 𝛿(𝑥)
+√
+2𝜋
++ 𝜃(𝑥)
+√
+2𝑒𝜋
+ 𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) −𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
++ 𝑢𝜃(𝑥) −𝜃(𝑥)
+√
+2𝑒𝜋
+(33)
+11
+
+
+===== PAGE 12 =====
+
+First, note that if 𝑙𝜃(𝑥) = 𝜃(𝑥) = 𝑢𝜃(𝑥) and 𝑙𝛿(𝑥) = 𝛿(𝑥) = 𝑢𝛿(𝑥), Δ(𝑥) = 0, as expected. For the
+element of the ﬁrst expression above that does not depend on the discretization, we have for
+every 𝑥
+𝛿(𝑥)
+√
+2𝜋
++ 𝜃(𝑥)
+√
+2𝑒𝜋
+≤
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}]
+√
+2𝜋
++ E [max{𝑍1(𝑥), 𝑍2(𝑥)}]
+√𝑒
+≤
+√
+2𝜋+ √𝑒
+√
+2𝜋𝑒
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≈1.005E [max{𝑍1(𝑥), 𝑍2(𝑥)}]
+(34)
+Therefore, the quality of 𝑔(𝑥) as an estimator of E [max{𝑍1(𝑥), 𝑍2(𝑥)}] depends on
+
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥) −𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
+and 𝑢𝜃(𝑥) −𝜃(𝑥). We leverage this result in order to obtain an approximation guarantee deliv-
+ered by the enhanced RMP for a special case of our featured machine scheduling application in
+Section 7.
+4.5
+Strengthening Inequalities for the RMP
+We show next how estimates on 𝛿(𝑥) and 𝜃(𝑥) can be coupled via supervalid inequalities (SVIs),
+which potentially eliminate integer solutions without removing all the optimal ones (Israeli and
+Wood 2002). We propose SVIs of the form
+𝛿(𝑥) ∈[𝛿ℎ, 𝛿ℎ+1] =⇒𝜃(𝑥) ≥𝜃ℎ
+∀ℎ= 1, . . . , 𝑙,
+(35)
+where 𝜃ℎestablishes a lower bound on 𝜃(𝑥) for every 𝑥such that 𝛿(𝑥) ∈[𝛿ℎ, 𝛿ℎ+1]. First, we
+show in Proposition 3 how to obtain a lower bound 𝜃(𝛿, 𝑧𝐿𝐵) for 𝜃(𝑥) for all solutions 𝑥such
+that 𝛿(𝑥) = 𝛿when 𝑧𝐿𝐵is a known lower bound for the exact problem, which can be obtained
+using any primal heuristic. Proposition 4 extends this result to the case in which 𝛿(𝑥) belongs
+to a given interval. Both propositions use value ¯𝜇= max𝑥∈Ω E[𝑍1(𝑥)], which typically can be
+quickly computed.
+Proposition 3. Given 𝛿and 𝑧𝐿𝐵, let Ω  𝛿, 𝑧𝐿𝐵 be the set of solutions 𝑥such that 𝛿(𝑥) = 𝛿
+and E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≥𝑧𝐿𝐵. A lower bound 𝜃(𝛿, 𝑧𝐿𝐵) of 𝜃(𝑥) for all 𝑥in Ω  𝛿, 𝑧𝐿𝐵 is
+given by
+𝜃(𝛿, 𝑧𝐿𝐵) = min
+𝜃≥0
+
+𝜃| ¯𝑢+ 𝜃𝜙
+ 𝛿
+𝜃
+
+≥𝑧𝐿𝐵
+
+.
+(36)
+Proposition 4. Given 𝛿1, 𝛿2, and 𝑧𝐿𝐵such that 𝛿1 ≤𝛿2, we have 𝜃(𝛿1, 𝑧𝐿𝐵) ≤𝜃(𝛿2, 𝑧𝐿𝐵).
+Corollary 1. If 𝛿(𝑥) ∈[𝛿ℎ, 𝛿ℎ+1] and E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≥𝑧𝐿𝐵, we have 𝜃 𝛿ℎ, 𝑧𝐿𝐵 ≤𝜃(𝑥).
+By setting 𝜃ℎ= 𝜃 𝛿ℎ, 𝑧𝐿𝐵, we obtain the following valid inequality to RMP:
+𝑠≥
+
+𝜃ℎ2
+𝑦ℎ,
+∀ℎ= 1, . . . , 𝑙.
+These inequalities tighten the bounds by relating the choices of ℎfor 𝑦ℎ= 1 to the best-known
+solution. Similarly to 𝑧𝐿𝐵, each 𝜃ℎis computed at the initialization of Algorithm 1.
+5
+Performance Evaluation
+We present results of an extensive evaluation on synthetic instances to assess the performance
+of the enhanced algorithm compared to the baseline approach. The models and algorithms are
+implemented in CPLEX version 12.7.1 (ILOG 2018) through the Java API. We utilize Python
+3.6 with Scikit-learn functions (Pedregosa et al. 2011) to generate the random instances. All
+experiments are conducted on an Intel(R) Xeon(R) CPU E5-1650 v4 at 3.60GHz with 32GB
+of memory, and we impose a maximum time limit of 10 minutes. Source code and synthetic
+instances are available upon request.
+12
+
+
+===== PAGE 13 =====
+
+The problem used for evaluation is the following:
+min
+E [max {𝑍1(𝑥), 𝑍2(𝑥)}]
+(KP)
+s.t.
+𝑍𝑖(𝑥) =
+𝑛
+∑︁
+𝑗=1
+𝑌𝑗𝑥𝑖, 𝑗
+𝑖= 1, 2
+𝑛
+∑︁
+𝑗=1
+𝑎𝑗𝑥𝑖, 𝑗≤𝑏𝑖
+𝑖= 1, 2
+𝑥1, 𝑗+ 𝑥2, 𝑗≤1
+𝑗= 1, . . . , 𝑛
+𝑥𝑖, 𝑗∈{0, 1}
+𝑖= 1, 2, 𝑗= 1, . . . , 𝑛.
+We generate random problem instances by considering two knapsack constraints deﬁned
+over a set of 𝑛items. Each item has an integer weight 𝑎𝑗, which is drawn independently from
+U(1, 19), and the proﬁt associated to each item, 𝑌𝑗, follows a normal distribution, with mean
+sampled also from U(15, 25). The right-hand side of the constraints is ﬁxed to 𝑏1 = 𝑏2 = 40.
+The objective function is to maximize the expected value of the knapsack with maximum proﬁt,
+where the component random variables 𝑌𝑗correspond to the uncertain proﬁt of each item.
+To generate variances and correlations for the proﬁts, we use Scikit-learn functions to
+generate a random, positive semideﬁnite matrix (PSD), which is then multiplied by a constant
+factor 𝛼. We generate 5 instances for each conﬁguration of (𝑛, 𝛼), where 𝑛∈{15, 20, 25, 30} and
+𝛼in {50, 100, 150, 200, 250}, for a total of 100 instances. The 𝛼multiplier allows us to evaluate
+how sensitive the algorithms are to increasing variance and correlation.
+Figure 1 presents a performance plot comparing solution times and optimality gaps for the
+baseline and enhanced algorithm. On the left half of the graph, the line plots report the number
+of instances solved by a given time limit, up to 600 seconds. On the right half of the graph, the
+line plots report the number of instances solved to within an optimality gap threshold, up to
+18.3%.
+Figure 1: Cumulative distribution plot of performance comparing the baseline and the enhanced
+optimization algorithms.
+Figure 1 provides strong evidence for (1) the eﬃcacy of the proposed enhancements and
+(2) the complexity of solving these problems to optimality. The baseline model solves only 3
+instances within 10 minutes, and results in signiﬁcant optimality gaps at time limit for the re-
+maining 96 instances, at 9.3% on average and up to 18.3%. With our proposed enhancements,
+55 instances are solved within 10 minutes, with 32 solved within 100 seconds, and much smaller
+optimality gaps for those instances that are not solved to optimality, at 0.9% on average and
+13
+
+
+===== PAGE 14 =====
+
+3% at most. Regarding the number of cuts required to prove optimality, the baseline algo-
+rithm generates on average 270.5 cuts, while the enhanced algorithm generates 18.3 cuts, thus
+demonstrating the superior quality of the upper bounds obtained by the enhanced bounding
+function.
+Table 1: Tabular comparison of solution times and gaps for baseline and enhanced algorithm.
+Baseline
+Enhanced
+𝑛
+𝛼
+Time (s)
+Gap (%)
+Time (s)
+Gap (%)
+15
+50
+254(2)
+1.7
+28(5)
+0.0
+15
+100
+81(1)
+2.6
+44(5)
+0.0
+15
+150
+−(0)
+4.7
+102(5)
+0.0
+15
+200
+−(0)
+4.6
+49(5)
+0.0
+15
+250
+−(0)
+4.8
+28(5)
+0.0
+20
+50
+−(0)
+7.5
+132(5)
+0.0
+20
+100
+−(0)
+9.4
+87(2)
+0.5
+20
+150
+−(0)
+9.8
+109(4)
+0.2
+20
+200
+−(0)
+10.6
+201(4)
+0.1
+20
+250
+−(0)
+10.8
+111(5)
+0.0
+25
+50
+−(0)
+10.6
+−(0)
+1.0
+25
+100
+−(0)
+11.3
+−(0)
+0.8
+25
+150
+−(0)
+12.2
+415(2)
+0.6
+25
+200
+−(0)
+12.5
+367(1)
+0.5
+25
+250
+−(0)
+11.9
+213(3)
+0.3
+30
+50
+−(0)
+10.5
+30(1)
+0.9
+30
+100
+−(0)
+11.0
+71(1)
+0.7
+30
+150
+−(0)
+13.4
+−(0)
+1.4
+30
+200
+−(0)
+13.3
+391(1)
+1.1
+30
+250
+−(0)
+12.7
+306(1)
+0.5
+Table 1 reports more detailed information concerning the comparison of the baseline and
+enhanced algorithms. For each conﬁguration of (𝑛, 𝛼) and for both the baseline and enhanced
+algorithms, we report the average solution time for those instances solved to optimality within
+10 minutes, with the number of instances solved to optimality in superscript, and the average
+percent gap over all instances. This table makes it even more clear that the enhanced algorithm
+provides signiﬁcant improvement and suggests that instances become signiﬁcantly harder to
+solve for larger values of the variance and correlation.
+6
+Daily Fantasy Sports
+In daily fantasy football, contests are arranged based on the starting times of each week’s slate
+of NFL games, and only players in those games are eligible for inclusion on a fantasy roster.
+Further, not all players are eligible for rosters because the fantasy scoring system only rewards
+points for speciﬁc tasks. Namely, only the quarterbacks (QB), kickers (K), and oﬀensive “skill
+position” players—wide receivers (WR), running backs (RB), and tight ends (TE)—are eligible
+as single players; other players can be selected collectively as “team” defenses (DEF).
+Generally the individual players receive points for gaining yardage and scoring points in the
+actual game (via touchdowns, extra points, two-point conversions, and ﬁeld goals) and the team
+defense earns points by preventing the opposing team from scoring or by scoring game points
+itself.
+DraftKings is one of the two major DFS providers. Diﬀerent types of contests are oﬀered
+on the betting platform, including showdowns, classics, tiers, and others. We focus exclusively
+on showdown contests in this application. Showdown contests only include the players in a
+14
+
+
+===== PAGE 15 =====
+
+single NFL game, and entries consist of six players, regardless of position, with one designated
+as the captain. The captain costs 1.5 times the normal salary and earns 1.5 times the normal
+points. Each player may appear no more than once on a given entry, and diﬀerent contests
+allow a diﬀerent number of entries per participant (some as high as 150). Additionally, each
+entry requires at least one player from each team in the contest. We focus here on smaller,
+high-entry-fee contests that limit each participant to two or three entries (we always enter just
+two).
+DFS contests align directly with the focus of this paper. First, when assembling a collection
+of entries, a natural goal for a participant would be to have one of his entries score very high.
+This is because of the payout structure—most of the payout goes to the highest few entries
+in the competitions, as we will discuss below. This therefore can be modeled as a problem of
+maximizing the expected value of the higher of the two entries.
+6.1
+Problem deﬁnition
+We model the two-entry selection problem in a showdown contest as a special case of Problem P.
+Let 𝑛′ be the number of players, and 𝑛= 2𝑛′. The ﬁrst 𝑛′ players represent standard versions
+of the players (“ﬂex” in the lingo used by DraftKings), whereas the next 𝑛′ represent their
+“captain” versions, in a common order. As shown in formulation (DFS), the uncertain player
+scores correspond to the random variables in P. We deﬁne the feasible space Ω via the following
+constraints. Let I1 and I2 be the sets containing the players from the ﬁrst and second team,
+respectively. For 𝑖∈{1, 2} and 𝑗∈[𝑛], binary variable 𝑥𝑖, 𝑗indicates the selection of player 𝑗for
+roster 𝑖. The following constraints apply to each roster:
+• Exactly 5 ﬂex players and 1 captain must be selected:
+𝑛′
+∑︁
+𝑗=1
+𝑥𝑖, 𝑗= 5,
+𝑛
+∑︁
+𝑗=𝑛′+1
+𝑥𝑖, 𝑗= 1,
+𝑖= 1, 2.
+• The same player cannot be selected both for a ﬂex and the captain positions:
+𝑥𝑖, 𝑗+ 𝑥𝑖, 𝑗+𝑛′ ≤1,
+𝑖= 1, 2, 𝑗= 1, . . . , 𝑛′.
+• At least one player from each team appears on each roster:
+∑︁
+𝑗∈I𝑖
+𝑥𝑖, 𝑗≥1,
+𝑖= 1, 2.
+We also limit the set of players under consideration to include only those with an expected
+score of at least 5 fantasy points. Players with expectation below this threshold are never selected
+by our algorithm anyway. However, as previously mentioned, the assumption of normality in
+player scores becomes less likely to be rejected as projected scores increase.
+6.2
+Data Sources and Estimation
+There are several parameters that need to be estimated—in particular, ∀𝑗∈[𝑛′], parameters
+𝜇𝑗and 𝜎𝑗, deﬁning the normal distribution for the points scored by player 𝑗; and, ∀𝑗, 𝑗′ ∈[𝑛′],
+the covariance 𝜌𝑗, 𝑗′ of the performance of players 𝑗and 𝑗′. We used a training set consisting
+of historical data from four NFL seasons (2014–2017) to estimate those parameters. We brieﬂy
+discuss the process for each in turn below.
+We then compare our algorithm’s performance
+against a heuristic over 16 competitions in the 2018 season. More details on the evaluation can
+be found in the Appendix.
+15
+
+
+===== PAGE 16 =====
+
+6.2.1
+Expected Value Estimation
+Due to the growth of the fantasy sports industry, estimated DFS points for players is the topic of
+many non-academic articles and websites (e.g., https://rotogrinders.com). For the purposes
+of this paper, we do not generate our own player points projections, but rather use the data
+from https://fantasydata.com. Their projections are consistent and reliable across the years
+analyzed.
+6.2.2
+Variance, Correlation, and Covariance Estimation
+We also used the data from https://fantasydata.com in order to learn variances, correlations,
+and covariances for player scores using a nearest-neighbor-like algorithm. For a player 𝑗, his
+variance is estimated as the variance of the actual scores of the 50 players that share a common
+position with player 𝑗in the training set data and whose expected value is as close as possible
+(in terms of squared diﬀerence) to player 𝑗. For example, if a RB is projected to score 20.5
+fantasy points, we select the 50 RBs in the training set with projected fantasy score as close as
+possible to 20.5 measured by squared diﬀerence, and use the actual fantasy scores of those 50
+players to calculate the variance of that player’s fantasy score.
+We estimate the correlation of players 𝑗and 𝑗′ in a similar way to our single-player variance
+estimates. Since we are only reporting results for showdown contests, all available player pairs
+are either on the same or opposing teams. For teammates, we ﬁnd the 50 pairs of players and
+games in the training set for which the players play on the same team, played the same positions
+as 𝑗and 𝑗′, and have expected values as close as possible to that of 𝑗and 𝑗′, and we use the
+sample correlation of their actual game scores to estimate their correlation. For example, if a
+QB and WR pair are on the same team and are expected to score 30 and 15 points, respectively,
+we ﬁnd the 50 instances in the training set of QB and WR teammates with the sum of squared
+diﬀerences from 30 and 15 in expected values as low as possible. We follow the same process
+for players on opposing teams. Finally, a small correction is made to ensure that the covariance
+matrix is PSD, if needed.
+6.2.3
+Normality Assumption
+The assumption for normality of fantasy points production for players is well-grounded. Using
+the Shapiro-Wilk test (Shapiro and Wilk 1965), the null hypothesis of a normal distribution of
+player scores cannot be rejected for 76% of the QBs (by far the most valuable position) from the
+2016-2018 seasons. In addition, the null hypothesis of a normal distribution cannot be rejected
+nearly half the time when considering players from any position over that same time frame
+with an expected score of at least 10 points. As the expected score increases, the likelihood
+of rejecting the assumption of normally distributed actual scores falls across all players. So
+while some of the less important positions, which score fewer points, may not follow a normal
+distribution, we cannot reject the normal distribution for the vast majority of the QBs and in
+general for the players projected to score a reasonably high number of points. These and other
+results regarding the normal distribution of player scores are available from the authors, by
+request.
+6.3
+Benchmark Heuristic
+We used entries generated by a simple heuristic that would select a ﬁrst entry with maximum
+expected value and a second entry that diﬀers from the ﬁrst by at least one player and otherwise
+again maximizes the expected value. The set of players available was the same for both our
+algorithm and the heuristic. Note that this heuristic is similar to the online tools many fantasy
+participants pay to use, such as https://www.fantasycruncher.com/.
+16
+
+
+===== PAGE 17 =====
+
+6.4
+Results
+Over a collection of 16 contests in the 2018 NFL season, the net realized proﬁt of employing our
+exact two-entry model using the inputs described above would have been over $5,000. On the
+same collection of contests, employing the heuristic and the same inputs would have resulted
+in a net loss of over $4,000.
+This application therefore highlights how important the joint
+decision-making over the entries is in order to get a high scoring entry.
+We provide detailed results in the Appendix.
+One important takeaway is that the two
+entries selected often score on opposite sides of their expectation, showing how correlation is
+exploited to elevate the expected score of the maximum. As an example, in the game Redskins
+vs.
+Saints played on 10-8 the two entries selected had expectation of 104.74 and 102.74,
+respectively. Their actual scores were 65.55 and 140.80, where the second entry would have won
+the competition and resulted in substantial payout. When we use the heuristic, the two entries
+selected have expectation 109.51 and 108.88, and scored 78.95 and 114.20. The score of 114.20
+would have resulted in a positive payout, but a very marginal one. This example shows how
+important optimizing exactly can be in practice.
+7
+Makespan Minimization with Stochastic Processing Times
+We applied our theoretical and algorithmic results to 𝑃2|𝑝∼N (𝜇, Σ), |E[𝐶𝑚𝑎𝑥], a machine
+scheduling problem involving the minimization of makespan on two parallel machines for jobs
+with processing times drawn from a multivariate gaussian distribution. We present two theo-
+retical results for the case where the processing times of the jobs are uncorrelated. First, we
+show that 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑗, 𝑗′ = 0|E[𝐶𝑚𝑎𝑥] is equivalent to 𝑃2|𝑝𝑗= 𝜇𝑗|𝐶𝑚𝑎𝑥, the deterministic
+version of the problem where the means are used as processing times.
+Theorem 2. 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑗, 𝑗′ = 0|E[𝐶𝑚𝑎𝑥] is equivalent to 𝑃2|𝑝𝑖, 𝑗= 𝜇𝑖, 𝑗|𝐶𝑚𝑎𝑥.
+Proof Because there is no correlation between the random variables, we have 𝜃(𝑥) =
+√︁
+𝜎2(𝑍1(𝑥)) + 𝜎2(𝑍2(𝑥)).
+Similarly, we have 𝜎2(𝑍𝑖) =
+𝑛Í
+𝑗=1
+𝜎2
+𝑗𝑥𝑖, 𝑗, 𝑖= 1, 2, and as 𝑥1, 𝑗+ 𝑥2, 𝑗= 1 for each 𝑗∈[𝑛], we
+have 𝜃(𝑥) =
+√︄
+𝑛Í
+𝑗=1
+𝜎2
+𝑗, i.e., 𝜃(𝑥) is actually constant and can simply be written as 𝜃.
+If we
+set 𝛿𝜃= 𝛿𝜃(𝑥) = 𝛿(𝑥)
+𝜃, we can rewrite E [max{𝑍1(𝑥), 𝑍2(𝑥)}] as follows:
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}] = E [𝑍1(𝑥)] Φ (𝛿𝜃) + E [𝑍2(𝑥)] Φ (𝛿𝜃) + 𝜃𝜙(𝛿𝜃) .
+The c.d.f. of the standard normal distribution can be written as
+Φ(𝑥) = 1
+2 +
+1
+√
+2𝜋
+𝑒
+−𝑥2
+2
+
+𝑥+ 𝑥3
+3 + 𝑥5
+5 · 3 + . . . +
+𝑥2𝑛+1
+(2𝑛+ 1)!! + . . .
+
+,
+where 𝑛!! = 𝑛(𝑛−2)(𝑛−4) . . . (((𝑛−1) mod 2) + 1) is the double factorial of 𝑛. Therefore,
+E [max{𝑍1(𝑥), 𝑍2(𝑥)}]
+=
+E [𝑍1(𝑥)]
+ 
+1
+2 +
+1
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+𝛿𝜃+ 𝛿3
+𝜃
+3!! + 𝛿5
+𝜃
+5!! + . . .
+#!
++
+E [𝑍2(𝑥)]
+ 
+1
+2 −
+1
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+𝛿𝜃+ 𝛿3
+𝜃
+3!! + 𝛿5
+𝜃
+5!! + . . .
+#!
++
+𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+=
+E [𝑍1(𝑥)] + E [𝑍2(𝑥)]
+2
++
+ 
+𝜃𝛿𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+𝛿𝜃+ 𝛿3
+𝜃
+3!! + 𝛿5
+𝜃
+5!! + . . .
+#!
++
+𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+=
+E [𝑍1(𝑥)] + E [𝑍2(𝑥)]
+2
++
+ 
+𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+1 + 𝛿2
+𝜃+ 𝛿4
+𝜃
+3!! + 𝛿6
+𝜃
+5!! + . . .
+#!
+.
+17
+
+
+===== PAGE 18 =====
+
+By taking the ﬁrst derivative in 𝛿𝜃, we obtain
+𝑑E [max{𝑍1(𝑥), 𝑍2(𝑥)}]
+𝑑𝛿𝜃
+=
+ 
+𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+2𝛿𝜃+ 4𝛿3
+𝜃
+3!! + 6𝛿5
+𝜃
+5!! + . . .
+#!
+−
+ 
+𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+𝛿𝜃+ 𝛿3
+𝜃+ 𝛿5
+𝜃
+3!! + 𝛿7
+𝜃
+5!! + . . .
+#!
+=
+𝜃
+√
+2𝜋
+𝑒
+−𝛿2
+𝜃
+2
+"
+𝛿𝜃+ 𝛿3
+𝜃
+3!! + 𝛿5
+𝜃
+5!! + . . .
+#
+,
+which is strictly positive for 𝛿𝜃≥0. Therefore, we conclude that E [max{𝑍1(𝑥), 𝑍2(𝑥)}] attains
+its minimum (maximum) for every 𝑥such that 𝛿𝜃(𝑥) is minimum (maximum). ■
+This framing of 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑖, 𝑗= 0|E[𝐶𝑚𝑎𝑥] allows one to see that the minimization of
+makespan is equivalent to maximization of the idlest machine’s load. Similar arguments hold if
+one wishes to optimize E [min{𝑍1(𝑥), 𝑍2(𝑥)}]; in the machine scheduling setting, this problem
+consists of minimizing the load of the idlest machine (or maximizing the load of the busiest
+machine), which admits a trivial optimal solution, where all jobs are assigned to one machine.
+The next result leverages our results in Section 4.4 involving the tightness of the upper-bound
+function to shows that RMP delivers solutions with constant-factor approximation guarantees
+for 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑖, 𝑗= 0|E[𝐶𝑚𝑎𝑥].
+Theorem 3. RMP delivers a 2.005-approximation for 𝑃2|𝑝∼N (𝜇, Σ), 𝜌𝑗, 𝑗′ = 0|E[𝐶𝑚𝑎𝑥].
+Proof As 𝜃(𝑥) = 𝜃if variables are uncorrelated, the second term in (33) vanishes and we have
+Δ(𝑥) =
+ 𝛿(𝑥)
+√
+2𝜋
++
+𝜃
+√
+2𝑒𝜋
+ 𝑢𝛿(𝑥) −𝑙𝛿(𝑥)
+𝜃
+
+.
+Also, because variances play no role in this setting (from Theorem 2), one may set all discretiza-
+tion intervals of 𝛿to have the same length and scale the variances such that 𝜃= 𝑢𝛿(𝑥) −𝑙𝛿(𝑥) for
+every 𝑥. Therefore, 𝑔(𝑥) ≤E [max{𝑍1(𝑥), 𝑍2(𝑥)}]
+
+1 +
+√
+2𝜋+√𝑒
+√
+2𝜋𝑒
+
+≈2.005E [max{𝑍1(𝑥), 𝑍2(𝑥)}]. ■
+We also conducted a computational evaluation of our algorithm using synthetic instances
+of 𝑃2|𝑝∼N (𝜇, Σ)|E[𝐶𝑚𝑎𝑥] that were generated using the same procedures as Ranjbar et al.
+(2012) and Stec et al. (2019); details about the generation of these instances are presented in the
+Appendix (see Section B). Overall, our algorithm had a solid performance, achieving an average
+optimality gap of approximately 0.12% within the time limit of 10 minutes; in particular, 98
+out of 180 instances were solved to optimality. In a comparison with a deterministic heuristic
+that ignores correlations and uses the averages as the execution times of the jobs, the average
+improvements are roughly 1.7%; slightly larger diﬀerences were observed when the processing
+times had higher variances.
+8
+Conclusion
+We investigate a class of challenging discrete stochastic optimization problems for which the
+objective function is given as the expected value of the maximum of two functions of the com-
+ponent random variables of a multivariate Gaussian distribution. We show that our problem is
+NP-hard and provide two real-world applications that can be modeled within our settings.
+From a computational perspective, the main diﬃculty for solving these problems comes from
+the highly nonlinear expression describing the objective function, which contains the evaluation
+of both the c.d.f and p.d.f of a standard normal distribution with arguments given as functions of
+the decision variables. We propose an exact cutting-plane algorithm based on a linear function
+that provides upper bounds on the nonlinear objective. We investigate strengthening techniques
+for the bounding function and our computational results show a considerable improvement in
+performance as a result of the proposed techniques.
+18
+
+
+===== PAGE 19 =====
+
+For the featured applications, computational results show that our algorithm provides a clear
+advantage over deterministic heuristics that do not consider correlations and covariances. We
+also present results of theoretical relevance for an stochastic makespan minimization problem
+with two machines. We prove the equivalence of 2|𝑝𝑖, 𝑗∼N (𝜇𝑖, 𝑗, 𝜎2
+𝑖, 𝑗), 𝜌𝑗, 𝑗′ = 0|E[𝐶𝑚𝑎𝑥] and its
+deterministic counterpart and show that optimizing over our bounding function gives a 2.005-
+approximation for the stochastic version. Real-world settings of the problem, such as DFS,
+allow for scenarios where three or more functions (entries, in this case) can be selected. The
+resulting problems are challenging from both a mathematical and computational perspective,
+and investigating them is an exciting possibility for future work.
+References
+Gustavo Angulo, Shabbir Ahmed, and Santanu S Dey. Improving the integer l-shaped method.
+INFORMS Journal on Computing, 28(3):483–499, 2016.
+Egon Balas and Robert Jeroslow. Canonical cuts on the unit hypercube. SIAM Journal on
+Applied Mathematics, 23(1):61–69, 1972.
+Jacob Benesty, Jingdong Chen, Yiteng Huang, and Israel Cohen. Pearson correlation coeﬃcient.
+In Noise reduction in speech processing, pages 37–40. Springer, 2009.
+David Bergman and Jason Imbrogno. Surviving a national football league survivor pool. Oper-
+ations Research, 65(5):1343–1354, 2017.
+Dimitris Bertsimas, Karthik Natarajan, and Chung-Piaw Teo. Tight bounds on expected order
+statistics. Probab. Eng. Inf. Sci., 20(4):667–686, October 2006. ISSN 0269-9648. doi:
+10.1017/S0269964806060414. URL http://dx.doi.org/10.1017/S0269964806060414.
+Keith C Brown and Deborah J Brown. Using order statistics to estimate real estate bid distri-
+butions. Management science, 32(3):289–297, 1986.
+Bryan Clair and David Letscher.
+Optimal Strategies for Sports Betting Pools.
+Operations
+Research, 55(6):1163–1177, 2007. doi: 10.1287/opre.1070.0448. URL http://dx.doi.org/
+10.1287/opre.1070.0448.
+Charles E Clark. The greatest of a ﬁnite set of random variables. Operations Research, 9(2):
+145–162, 1961.
+EG Coﬀman Jr, L Flatto, MR Garey, and RR Weber.
+Minimizing expected makespans on
+uniform processor systems. Advances in Applied Probability, pages 177–201, 1987.
+H.A. David and H.N. Nagaraja. Order Statistics. Wiley Series in Probability and Statistics.
+Wiley, 2004.
+D. S. Dimitrova, V. K. Kaishev, and Z. G. Ignatov. Ruin and deﬁcit under claim arrivals with the
+order statistics property. Methodology and Computing in Applied Probability, September
+2018.
+Diane L Evans, Lawrence M Leemis, and John H Drew. The distribution of order statistics
+for discrete random variables with applications to bootstrapping. INFORMS Journal on
+Computing, 18(1):19–30, 2006.
+Ronald L Graham, Eugene L Lawler, Jan Karel Lenstra, and AHG Rinnooy Kan. Optimization
+and approximation in deterministic sequencing and scheduling: a survey. In Annals of
+discrete mathematics, volume 5, pages 287–326. Elsevier, 1979.
+Martin B Haugh and Raghav Singal. How to play fantasy sports strategically (and win). Man-
+agement Science, 67(1):72–92, 2021.
+John N Hooker and Greger Ottosson. Logic-based benders decomposition. Mathematical Pro-
+gramming, 96(1):33–60, 2003.
+David Scott Hunter, Juan Pablo Vielma, and Tauhid Zaman. Picking winners in daily fantasy
+sports using integer programming. arXiv preprint arXiv:1604.01455, 2016.
+IBM ILOG. Cplex optimization studio, 2018. URL http://www.cplex.com.
+19
+
+
+===== PAGE 20 =====
+
+E. Israeli and R. K. Wood. Shortest-path network interdiction. Networks, 40(2):97–111, 2002.
+Edward H. Kaplan and Stanley J. Garstka. March Madness and the Oﬃce Pool. Management
+Science, 47(3):pp. 369–382, 2001. ISSN 00251909. URL http://www.jstor.org/stable/
+2661505.
+Vasileios M. Koutras and Markos V. Koutras. Exact distribution of random order statistics and
+applications in risk management. Methodology and Computing in Applied Probability, Aug
+2018. ISSN 1573-7713.
+Gilbert Laporte and Fran¸cois V Louveaux. The integer l-shaped method for stochastic integer
+programs with complete recourse. Operations research letters, 13(3):133–142, 1993.
+Garth P. McCormick. Computability of global solutions to factorable nonconvex programs: Part
+i — convex underestimating problems. Mathematical Programming, 10(1):147–175, Dec
+1976. ISSN 1436-4646.
+S Thomas McCormick, M Rammohan Rao, and Giovanni Rinaldi. Easy and diﬃcult objective
+functions for max cut. Mathematical programming, 94(2-3):459–466, 2003.
+Saralees Nadarajah and Samuel Kotz.
+Exact distribution of the max/min of two gaussian
+random variables. IEEE Transactions on very large scale integration (VLSI) systems, 16
+(2):210–212, 2008.
+Jos´e Nino-Mora. Stochastic scheduling. Encyclopedia of optimization, 5:367–372, 2009.
+F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel, P. Pret-
+tenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher,
+M. Perrot, and E. Duchesnay. Scikit-learn: Machine learning in Python. Journal of Ma-
+chine Learning Research, 12:2825–2830, 2011.
+Michael L Pinedo. Planning and scheduling in manufacturing and services. Springer, 2005.
+Mohammad Ranjbar, Morteza Davari, and Roel Leus. Two branch-and-bound algorithms for
+the robust parallel machine scheduling problem. Computers & Operations Research, 39
+(7):1652–1660, 2012.
+Skipper Seabold and Josef Perktold. statsmodels: Econometric and statistical modeling with
+python. In 9th Python in Science Conference, 2010.
+Suvrajeet Sen and Hanif D Sherali. Decomposition with branch-and-cut approaches for two-
+stage stochastic mixed-integer programming. Mathematical Programming, 106(2):203–223,
+2006.
+S. S. Shapiro and M. B. Wilk. An analysis of variance test for normality (complete samples).
+Biometrika, 52(3/4):591–611, Dec. 1965.
+Richard Stec, Antonin Novak, Premysl Sucha, and Zdenek Hanzalek.
+Scheduling jobs with
+stochastic processing time on parallel identical machines. In International Joint Conference
+on Artiﬁcial Intelligence, pages 5628–5634. AAAI Press, 2019.
+Hong-Chuan Yang and Mohamed-Slim Alouini. Distributions of order statistics, page 40–71.
+Cambridge University Press, 2011.
+20
+
+
+===== PAGE 21 =====
+
+A
+Daily Fantasy Sports Estimation Details and Details of
+Results
+Further details of Section 6 are shown below.
+A.1
+Expected Value Estimation
+The community of DFS participants puts tremendous resources into calculating reliable and
+accurate estimates for how a player will perform. Although there is potentially room to im-
+prove upon published estimates, for this paper we use estimated player data from https:
+//fantasydata.com, which is updated frequently for upcoming games and contains historical
+NFL game data since 2014, including projected fantasy points for players, actual fantasy points
+for players, and player salaries on the DraftKings platform, all for a monthly fee.
+The projected points estimates used for this paper are the ﬁnal https://fantasydata.com
+estimates set just before game time (changes leading up to game time may occur due to weather,
+injury updates, or a myriad of other reasons). This data therefore provides 𝜇𝑗, for 𝑗= 1, . . . 𝑝′,
+and, because E[1.5𝑋] = 1.5E[𝑋], we have 𝜇𝑗= 1.5𝜇𝑗−𝑝′, for 𝑗≥𝑝′ + 1.
+These https://
+fantasydata.com estimates are consistent, and therefore reliable for future use, from the 2014-
+2017 seasons.
+We fail to reject the null hypothesis that the diﬀerence between the https:
+//fantasydata.com estimates and the actual fantasy scores across all players (with projected
+points above 5) and all games from 2014-2017 is equal to 0 (the 95% conﬁdence interval on those
+11,785 observations is [-0.211, 0.071]).
+A.2
+Variance, Correlation, and Covariance Estimation
+Due to the nature of the sport itself and the way fantasy scoring works, players on the same
+(or opposing) teams often have correlated scoring. For example, if a QB throws a touchdown to
+a WR, both players receive a number of fantasy points (and the opposing DEF would possibly
+lose some). But since that QB had to have completed the pass to someone, fantasy points for
+individual players rarely exist in a vacuum. Rather, we would expect that players at certain po-
+sitions would have signiﬁcantly correlated scores with teammates, and even opponents, at other
+positions. Therefore, given the heavily skewed payoﬀstructure of most DraftKings showdown
+contests, when trying to maximize the expected value of the maximum score of the entries, par-
+ticipants must take into account these correlations. The DFS betting community is well aware
+of this strategy of choosing teammates (or opponents) whose scores should correlate by design;
+the strategy is termed “stacking.” It should also be noted that opponents may see their actual
+scores correlate even if the players are not on the ﬁeld at the same time due to the nature of the
+game of football. For example, the actual fantasy scores of the QBs on opposing teams (who
+are never on the ﬁeld at the same time) are positively correlated because higher-scoring NFL
+games tend to generate more fantasy points for the QBs. As one QB scores fantasy points (as
+his on-ﬁeld team scores lots of points in the game itself), the other team tends to throw more
+to try and catch up, and this tends to raise the opponent QB’s fantasy scores as a result.
+Once the correlations for players on the same and opposing teams have been estimated as
+previously described, one can then set the correlation to 0 if the signiﬁcance of the Pearson’s
+correlation test (Benesty et al. (2009)) is above some threshold 𝜂. Further, there are instances
+in which the correlation identiﬁes values that are incompatible because of the way the estima-
+tion is done and the actual scores achieved by certain player pairs. Formally, the estimated
+covariance matrix Σ for a multivariate normal distribution must be PSD. Correlation estimates,
+multiplied by the corresponding standard deviations, are found only to provide an estimate for
+Σ, and the estimation procedure previously described often yields correlations for which Σ is
+not PSD. There are several ways to correct for this. One is to use packages available in com-
+mon statistical software to adjust the covariances, like the function cov nearest in Python’s
+statsmodels module (Seabold and Perktold (2010)). Another is to dampen the correlations by
+a ﬁxed constant (i.e., set 𝜌𝑗, 𝑗′ :=
+𝜌𝑗, 𝑗′
+𝜒, with 𝜒> 0, for all 𝑗,𝑗′). Yet another way is to apply
+21
+
+
+===== PAGE 22 =====
+
+the PSD condition and, whenever a solution is found for which 𝜃< 0, redeﬁne 𝜃:= 0. We tried
+several procedures, though our reported results use the cov nearest function, using 𝜂= 0.25
+and cov nearest for correcting Σ; i.e., setting to 0 any correlation whose 𝑝-value is above 0.25.
+A.3
+Results
+In Table 2, we report results from actual competitions on the DraftKings platform that would
+have been obtained on 16 showdown contests from the 2018 season by our exact algorithm
+with the parameters estimated as described in the Appendix. In Table 3, we report the same
+information for the heuristic. These 16 speciﬁc contests were selected because we have actual
+output from real contests for these competitions. They include 2-entry and 3-entry competitions.
+The content of the ﬁrst seven columns of Tables 2 and 3 is as follows. The ﬁrst column
+indicates the game and the date when it took place. The second indicates the total number of
+entries in the contest. The third indicates the price paid by participants per entry. The fourth
+and ﬁfth indicate the results obtained by showing the winnings and the proﬁt that the entries
+identiﬁed by the algorithm would have yielded, respectively. Columns six and seven indicate
+the best score and the minimum score for entries in the money (i.e., those obtaining any payout
+from the competition). Columns eight and nine contain the expected values of the ﬁrst and
+the second entry obtained, respectively. Finally, columns ten and eleven represent the actual
+scores of the selected entries. The values in columns ten and eleven are bolded if the entry
+would have ﬁnished in a position receiving payout in that particular contest. The total entry
+fees, winnings, and proﬁt for each method are computed in the last row of each table. Note,
+however, that the money won shown in Tables 2 and 3 is an approximation in the sense that
+if our two entries from the algorithms in this paper were actually included in the contests, two
+other entries that were in the contest necessarily would have been excluded, since these contests
+ﬁlled up to capacity. If, for example, the two “eliminated” entries were top-scoring ones, the
+payoﬀs for the remaining entries, and ours, would necessarily be the same or larger. There is no
+way to account for this game of elimination in a reasonable way, so we report results as if our
+entries were simply added to the contest without changing any other details about other entries
+and the payout structure.
+There are two initial takeaways from Tables 2 and 3. First, the contests diﬀer in cost and
+number of entries considerably, though the most common version of this contest features 100
+total entries at a cost of $444 per entry. Second, the scores needed to win, or even place in the
+money, diﬀer tremendously by game. Namely, higher-scoring NFL games result in more fantasy
+points for the involved players; for instance, in the game Vikings vs.
+Rams played on 9-27,
+which ﬁnished with a score of 38-31, the minimum payout score would have been the winner
+score in every single other contest shown. Because of the vast discrepancy in contest results, it
+is diﬃcult to say a priori what score is going to be necessary to win or place in a given contest.
+The comparison of overall results across the methods reveals the power of our algorithm, so the
+more important takeaway is the following: our exact algorithm would result in a positive return
+of over 50% and the heuristic in a loss of nearly 50%.
+In nearly all contests, across both speciﬁcations, the winner score is signiﬁcantly higher than
+the expected value scores of our entries (the only major exception being the contest featuring
+the game Falcons vs.
+Saints played on 11-22).
+The players on the winning entry, as a
+whole, signiﬁcantly outperform their projections in nearly every contest. Something akin to the
+heuristic method is what we expect many participants in these contests are using as their DFS
+strategy. Although it unsurprisingly outperforms our entries in expected value, its actual results
+are inferior. As we have observed in our experiments with the other featured applications, in
+general, the maximum expected value entry does not necessarily belong to an optimal conﬁgu-
+ration of entries, and it also will not necessarily result in a payout, so bettors need to exploit
+joint decision-making across multiple entries in order to elevate their actual scores above the
+threshold needed to win money.
+Table 4 further illustrates the power of our algorithm for P. We again compare to the
+heuristic by evaluating Expression (4) using the solution that the heuristic obtains with the
+22
+
+
+===== PAGE 23 =====
+
+same covariance matrix we use. In this case, “EV” represents the single highest expected value
+entry, “AV” represents the single highest actual score of the entries, and “OF”, the evaluation
+of the objective function at the solution obtained. Notice that while EV for the heuristic is
+in most cases higher than EV for the exact approach, the evaluation of the objective function
+is considerably higher for the exact method in all the instances.
+The last row of the table
+considers the average values above it. Over these contests, the average EV is 1.19 points higher
+for the heuristic but the average objective function is 6.68 points higher for the exact method,
+once again showing that our approach can exploit correlation in a way that a common heuristic
+cannot.
+23
+
+
+===== PAGE 24 =====
+
+Table 2: Results from real-world betting scenarios using P and corrected covariance
+Game
+Entrants
+Entry Fee
+Winnings
+Proﬁt
+Winner Score
+Min. Pay Score
+EV E1
+EV E2
+AV E1
+AV E2
+Jets vs. Browns on 9-20
+100
+$666
+$0
+-$666
+96.51
+67.96
+77.97
+76.55
+64.07
+42.02
+Seahawks vs. Cowboys on 9-23
+1,189
+$8
+$0
+-$8
+109.78
+76.78
+79.63
+77.97
+75.22
+61.57
+Vikings vs. Rams on 9-27
+83
+$800
+$0
+-$800
+205.28
+175.13
+98.50
+95.90
+159.28
+150.13
+Ravens vs. Steelers on 9-30
+294
+$40
+$0
+-$40
+111.01
+96.73
+93.40
+89.16
+84.66
+86.17
+Broncos vs. Chiefs on 10-1
+69
+$800
+$0
+-$800
+110.36
+90.69
+106.88
+106.46
+79.69
+71.50
+Colts vs. Patriots on 10-4
+100
+$888
+$700
+-$188
+148.09
+131.85
+93.13
+92.75
+114.19
+132.34
+Redskins vs. Saints on 10-8
+100
+$888
+$10,000
+$9,112
+134.97
+99.67
+104.74
+102.74
+65.55
+140.80
+Giants vs. Falcons on 10-22
+100
+$888
+$2,700
+$1,812
+143.56
+120.70
+103.03
+101.08
+133.76
+123.26
+Raiders vs.49ers on 11-1
+100
+$888
+$1,200
+$312
+95.81
+78.61
+77.54
+77.35
+86.72
+43.61
+Panthers vs. Steelers on 11-8
+100
+$888
+$0
+-$888
+149.93
+118.70
+103.03
+99.76
+107.00
+115.49
+Giants vs. 49ers on 11-12
+100
+$888
+$0
+-$888
+120.60
+95.18
+91.00
+90.61
+81.52
+81.37
+Packers vs. Seahawks on 11-15
+100
+$888
+$0
+-$888
+126.53
+114.43
+91.12
+88.11
+107.43
+96.68
+Steelers vs. Jaguars on 11-18
+70
+$66
+$0
+-$66
+115.86
+96.49
+92.96
+88.87
+94.45
+81.31
+Falcons vs. Saints on 11-22
+151
+$150
+$450
+$300
+122.22
+106.52
+130.90
+129.62
+110.94
+114.12
+Redskins vs. Eagles on 12-3
+100
+$888
+$0
+-$888
+111.36
+84.29
+88.60
+83.49
+82.74
+64.14
+Jaguars vs. Titans on 12-6
+882
+$40
+$0
+-$40
+134.60
+74.83
+78.30
+77.25
+54.93
+47.83
+TOTALS
+$9,674
+$15,050
+$5,376
+24
+
+
+===== PAGE 25 =====
+
+Table 3: Results from real-world betting scenarios using heuristic
+Game
+Entrants
+Entry Fee
+Winnings
+Proﬁt
+Winner Score
+Min. Pay Score
+EV E1
+EV E2
+AV E1
+AV E2
+Jets vs. Browns on 9-20
+100
+$666
+$0
+-$666
+96.51
+67.96
+78.79
+78.50
+63.82
+60.81
+Seahawks vs. Cowboys on 9-23
+1,189
+$8
+$0
+-$8
+109.78
+76.78
+80.93
+80.91
+64.20
+66.70
+Vikings vs. Rams on 9-27
+83
+$800
+$0
+-$800
+205.28
+175.13
+98.50
+97.91
+159.28
+147.68
+Ravens vs. Steelers on 9-30
+294
+$40
+$0
+-$40
+111.01
+96.73
+94.07
+93.40
+73.80
+84.66
+Broncos vs. Chiefs on 10-1
+69
+$800
+$1,200
+$400
+110.36
+90.69
+109.91
+109.85
+99.60
+72.75
+Colts vs. Patriots on 10-4
+100
+$888
+$0
+-$888
+148.09
+131.85
+94.25
+93.59
+119.44
+112.11
+Redskins vs. Saints on 10-8
+100
+$888
+$1,000
+$112
+134.97
+99.67
+109.51
+108.88
+78.95
+114.20
+Giants vs. Falcons on 10-22
+100
+$888
+$2,700
+$1,812
+143.56
+120.70
+103.03
+103.03
+133.76
+123.96
+Raiders vs.49ers on 11-1
+100
+$888
+$0
+-$888
+95.81
+78.61
+80.21
+80.21
+71.49
+76.79
+Panthers vs. Steelers on 11-8
+100
+$888
+$0
+-$888
+149.93
+118.70
+103.93
+103.59
+118.50
+99.00
+Giants vs. 49ers on 11-12
+100
+$888
+$0
+-$888
+120.60
+95.18
+93.45
+93.30
+80.72
+88.72
+Packers vs. Seahawks on 11-15
+100
+$888
+$0
+-$888
+126.53
+114.43
+92.54
+92.26
+105.43
+105.08
+Steelers vs. Jaguars on 11-18
+70
+$66
+$0
+-$66
+115.86
+96.49
+95.26
+94.92
+80.25
+82.67
+Falcons vs. Saints on 11-22
+151
+$150
+$400
+$250
+122.22
+106.52
+130.90
+130.02
+110.94
+113.06
+Redskins vs. Eagles on 12-3
+100
+$888
+$0
+-$888
+111.36
+84.29
+88.70
+88.60
+78.94
+82.74
+Jaguars vs. Titans on 12-6
+882
+$40
+$0
+-$40
+134.60
+74.83
+79.53
+79.38
+49.17
+36.73
+TOTALS
+$9,674
+$5,300
+-$4,374
+25
+
+
+===== PAGE 26 =====
+
+Table 4: Comparing the exact approach with the benchmark heuristic on 16 DFS competitions.
+Exact
+Heuristic
+Game
+EV
+OF
+AV
+EV
+OF
+AV
+Jets vs. Browns on 9-20
+77.97
+93.30
+64.07
+78.79
+88.35
+63.82
+Seahawks vs. Cowboys on 9-23
+79.63
+96.81
+75.22
+80.93
+88.69
+66.70
+Vikings vs. Rams on 9-27
+98.50
+115.53
+159.28
+98.50
+105.93
+159.28
+Ravens vs. Steelers on 9-30
+93.40
+110.12
+86.17
+94.07
+109.82
+84.66
+Broncos vs. Chiefs on 10-1
+106.88
+133.03
+79.69
+109.91
+125.27
+99.60
+Colts vs. Patriots on 10-4
+93.13
+107.85
+132.34
+94.25
+107.29
+119.44
+Redskins vs. Saints on 10-8
+104.74
+131.43
+140.80
+109.51
+119.91
+114.20
+Giants vs. Falcons on 10-22
+103.03
+119.65
+133.76
+103.03
+107.43
+133.76
+Raiders vs.49ers on 11-1
+77.54
+94.74
+86.72
+80.21
+85.07
+76.79
+Panthers vs. Steelers on 11-8
+103.03
+118.79
+115.49
+103.93
+108.71
+118.50
+Giants vs. 49ers on 11-12
+91.00
+109.97
+81.52
+93.45
+96.02
+88.72
+Packers vs. Seahawks on 11-15
+91.12
+110.23
+107.43
+92.54
+102.43
+105.43
+Steelers vs. Jaguars on 11-18
+92.96
+110.96
+94.45
+95.26
+109.91
+82.67
+Falcons vs. Saints on 11-22
+130.90
+146.04
+114.12
+130.90
+145.32
+113.06
+Redskins vs. Eagles on 12-3
+88.60
+102.29
+82.74
+88.70
+94.51
+82.74
+Jaguars vs. Titans on 12-6
+78.30
+93.68
+54.93
+79.53
+92.93
+49.17
+AVERAGES
+94.65
+112.15
+100.09
+95.84
+105.47
+97.41
+B
+Instances used in the Experiments of the Makespan
+Minimization Application
+We evaluate our algorithms for 𝑃2|𝑝∼N (𝜇, Σ)|E[𝐶𝑚𝑎𝑥] using a set of synthetic instances that
+follow the same generation procedure proposed by Ranjbar et al. (2012) and Stec et al. (2019).
+These papers consider a related objective of maximizing the number of jobs completed within a
+pre-speciﬁed time limit and assume pairwise independence between the processing time of the
+jobs.
+We generated instances with 𝑛= 15, 20, 25, and 30, where 𝑛denotes the number of jobs. The
+processing time of each job 𝑗follows a normal distribution N (𝜇𝑗, 𝜎2
+𝑗), where 𝜇𝑗is a positive
+value drawn from N (20, 9) and 𝜎2
+𝑗is drawn from U(0, 0.1·𝜇2
+𝑗·𝜂) for 𝜂∈{0.25, 0.5, 0.75}. To gen-
+erate covariance matrices, for each job, we assign uniformly at random a number from {1, 2, 3},
+representing one of three clusters, and we assume that the execution time of jobs assigned to the
+same cluster have a correlation of one; otherwise, jobs in diﬀerent clusters have correlation of
+zero. These correlation matrices are suitable for scenarios where processing times are strongly
+aﬀected by features shared by several jobs; for example, processing times of computational ex-
+periments originating from a same batch are expected to be highly correlated. We generated 5
+instances for each combination of values of 𝑛and 𝜂, so our data set for this application consists
+of 180 instances.
+C
+Adapting the Optimization Algorithm for Minimization
+In the minimization case, the objective function is still given by expression (4); however, in con-
+trast to the maximization case, our RMP should yield lower bounds on the objective. Proposition
+5 presents our proposed enhanced lower-bounding function 𝑔.
+Proposition 5. For every 𝑥∈Ω,
+E [𝑍1(𝑥)] Φ
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
++E [𝑍2(𝑥)]
+
+1 −Φ
+ 𝑙𝛿(𝑥)
+𝑢𝜃(𝑥)
+
++𝑙𝜃(𝑥)𝜙
+𝑢𝛿(𝑥)
+𝑙𝜃(𝑥)
+
+≤E [max{𝑍1(𝑥), 𝑍2(𝑥)}] . (37)
+Proof The proof follows the same arguments as the proof of Proposition 2 . ■
+Using this lower bounding function it is straightforward to modify the RMP to yield lower
+bounds. The modiﬁed cutting algorithm for the minimization case is as follows:
+26
+
+
+===== PAGE 27 =====
+
+Algorithm 2 A Cutting-Plane Algorithm for Minimization Problems
+1: Set LB= −∞, UB= ∞, C = ∅, and incumbent solution ¯𝑥= 0.
+2: Optimize RMP(C) to obtain ˆ𝑥; if the problem is infeasible, go to Step 6.
+3: Set LB = 𝑔(ˆ𝑥)
+4: If E [max{𝑍1(𝑥), 𝑍2(𝑥)}] < UB, set UB = E [max{𝑍1(𝑥), 𝑍2(𝑥)}], and update incumbent ¯𝑥= ˆ𝑥.
+5: If LB = UB, go to Step 6. Otherwise, set C = C ∪{𝑐(ˆ𝑥)} and return to Step 2.
+6: If UB = ∞, original problem is infeasible. Otherwise, terminate with optimal solution ¯𝑥.
+D
+Formulation for the Baseline Approach
+Suppose we are given 𝑑intervals
+n
+[𝜃2
+𝑞, 𝜃2
+𝑞+1]
+o𝑑
+𝑞=1 with 𝜃(𝑥)2 ∈[𝜃2
+1, 𝜃2
+𝑑+1] for every 𝑥∈Ω. Further-
+more, let 𝜃𝑞and 𝜃𝑞+1 denote a lower and upper bound of 𝜃(𝑥), respectively, for 𝜃(𝑥)2 ∈[𝜃2
+𝑞, 𝜃2
+𝑞+1].
+Using these intervals we construct the following RMP formulation, where binary variables 𝑤𝑞,
+𝑞= 1, . . . , 𝑑indicate which interval 𝜃(𝑥)2. Variable 𝑢1 (𝑢2) denotes E [𝑍1(𝑥)] (E [𝑍2(𝑥)]) and
+𝑠(𝑠′) represents 𝜃(𝑥)2 (𝑢𝜃(𝑥)).
+Binary variable 𝑣𝑖, 𝑗, 𝑗′ takes a value of 1 iﬀ𝑥𝑖, 𝑗= 𝑥𝑖, 𝑗′ = 1.
+Similarly, 𝑟𝑗, 𝑗′ equals 1 iﬀ𝑥1, 𝑗= 𝑥2, 𝑗′ = 1. We formulate the baseline RMP as:
+max
+𝑢1 + 𝑠′ 1
+√
+2𝜋
+(38)
+s.t. 𝑢1 =
+𝑛
+∑︁
+𝑗=1
+𝜇𝑗𝑥1, 𝑗; 𝑢2 =
+𝑛
+∑︁
+𝑗=1
+𝜇𝑗𝑥2, 𝑗; 𝑢1 ≥𝑢2
+(39)
+𝑠=
+2
+∑︁
+𝑖=1
+ 𝑛
+∑︁
+𝑗=1
+𝜎2
+𝑗𝑥𝑖, 𝑗+ 2
+∑︁
+1≤𝑗< 𝑗′≤𝑛
+cov(𝑌𝑗,𝑌𝑗′)𝑣𝑖, 𝑗, 𝑗′
+!
+−2
+𝑛
+∑︁
+𝑗=1
+𝑛
+∑︁
+𝑗′=1
+cov  𝑌𝑗,𝑌𝑗′ 𝑟𝑗, 𝑗′
+(40)
+𝑣𝑖, 𝑗, 𝑗′ ≤𝑥𝑖, 𝑗; 𝑣𝑖, 𝑗, 𝑗′ ≤𝑥𝑖, 𝑗′
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛} , 𝑖∈{1, 2}
+(41)
+𝑣𝑖, 𝑗, 𝑗′ ≥𝑥𝑖, 𝑗+ 𝑥𝑖, 𝑗′ −1
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛} , 𝑖∈{1, 2}
+(42)
+𝑟𝑗, 𝑗′ ≤𝑥1, 𝑗; 𝑟𝑗, 𝑗′ ≤𝑥2, 𝑗′
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛}
+(43)
+𝑟𝑗, 𝑗′ ≥𝑥1, 𝑗+ 𝑥2, 𝑗′ −1
+∀𝑗, 𝑗′ ∈{1, . . . , 𝑛}
+(44)
+𝑑
+∑︁
+𝑞=1
+𝑤𝑞= 1; 𝑠′ =
+𝑑
+∑︁
+𝑞=1
+𝜃𝑞+1𝑤𝑞
+(45)
+𝜃2
+𝑞𝑤𝑞≤𝑠≤𝜃2
+𝑞+1 + 𝜃2
+𝑑+1(1 −𝑤𝑞)
+𝑞= 1, . . . , 𝑑
+(46)
+𝑣∈{0, 1}𝑛×𝑛×2 ; 𝑟∈{0, 1}𝑛×𝑛; 𝑤∈{0, 1}𝑑; 𝑥∈Ω.
+(47)
+The objective function (38) maximizes the upper bounding function deﬁned by Proposition 1.
+Constraints (39) deﬁne the 𝑢-variables according to equation (1) and impose the symmetry
+breaking condition 𝑢1 ≥𝑢2. Constraint (40) imposes 𝑠= 𝜃(𝑥)2 as described by equation (14).
+Constraints (41)–(44) are the McCormick linearization constraints. Constraints (45) ensure that
+exactly one interval is chosen for 𝜃(𝑥)2 and set 𝑠′ equal to the upper bound of 𝜃(𝑥) for the interval
+that 𝜃(𝑥)2 belongs to. Constraints (46) select the right interval for 𝜃(𝑥)2. Constraints (47) deﬁne
+the domains of the variables appropriately.
+E
+Proofs of Propositions for the Strong Valid Inequalities
+The statements of the propositions are reproduced here for ease of reference.
+27
+
+
+===== PAGE 28 =====
+
+Proposition 2. Given 𝛿and 𝑧𝐿𝐵, let Ω  𝛿, 𝑧𝐿𝐵 be the set of solutions 𝑥such that 𝛿(𝑥) = 𝛿
+and E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≥𝑧𝐿𝐵. A lower bound 𝜃(𝛿, 𝑧𝐿𝐵) of 𝜃(𝑥) for all 𝑥in Ω  𝛿, 𝑧𝐿𝐵 is given
+by
+𝜃(𝛿, 𝑧𝐿𝐵) = min
+𝜃≥0
+
+𝜃| ¯𝑢+ 𝜃𝜙
+ 𝛿
+𝜃
+
+≥𝑧𝐿𝐵
+
+.
+(48)
+Proof Assume by contradiction that there exists an 𝑥∈Ω  𝛿, 𝑧𝐿𝐵 such that 𝜃(𝑥) < 𝜃(𝛿, 𝑧𝐿𝐵).
+Since E [max{𝑍1(𝑥), 𝑍2(𝑥)}] ≥𝑧𝐿𝐵we have that
+E [𝑍1(𝑥)] Φ
+
+𝛿
+𝜃(𝑥)
+
++ E [𝑍2(𝑥)] Φ
+ −𝛿
+𝜃(𝑥)
+
++ 𝜃(𝑥)𝜙
+
+𝛿
+𝜃(𝑥)
+
+≥𝑧𝐿𝐵.
+Because ¯𝑢= max𝑥∈Ω E[𝑍1(𝑥)], we have
+E [𝑍1(𝑥)] Φ
+
+𝛿
+𝜃(𝑥)
+
++ E [𝑍2(𝑥)] Φ
+ −𝛿
+𝜃(𝑥)
+
+≤¯𝑢.
+As a result,
+¯𝑢+ 𝜃(𝑥)𝜙
+
+𝛿
+𝜃(𝑥)
+
+≥𝑧𝐿𝐵,
+thus contradicting the optimality of 𝜃(𝛿, 𝑧𝐿𝐵). ■
+Proposition 3. Given 𝛿1, 𝛿2, and 𝑧𝐿𝐵such that 𝛿1 ≤𝛿2, we have 𝜃(𝛿1, 𝑧𝐿𝐵) ≤𝜃(𝛿2, 𝑧𝐿𝐵).
+Proof For 𝜃≥0 and ﬁxed 𝛿, both 𝜃and 𝜙  𝛿
+𝜃
+ are continuous and non-decreasing functions
+of 𝜃, so we have that 𝜃𝜙  𝛿
+𝜃
+ is also a continuous and non-decreasing function of 𝜃. Therefore,
+at optimality we have 𝜃 𝛿1, 𝑧𝐿𝐵 𝜙
+
+𝛿1
+𝜃( 𝛿1,𝑧𝐿𝐵)
+
+= 𝜃(𝛿2, 𝑧𝐿𝐵)𝜙
+
+𝛿2
+𝜃( 𝛿2,𝑧𝐿𝐵)
+
+= 𝑧𝐿𝐵−¯𝑢.
+Assume
+by contradiction that 𝜃(𝛿2, 𝑧𝐿𝐵) < 𝜃 𝛿1, 𝑧𝐿𝐵; if this holds, we must also have 𝜙
+
+𝛿2
+𝜃( 𝛿2,𝑧𝐿𝐵)
+
+<
+𝜙
+
+𝛿1
+𝜃( 𝛿1,𝑧𝐿𝐵)
+
+, and, consequently, that 𝜃(𝛿2, 𝑧𝐿𝐵)𝜙
+
+𝛿2
+𝜃( 𝛿2,𝑧𝐿𝐵)
+
+< 𝜃 𝛿1, 𝑧𝐿𝐵 𝜙
+
+𝛿1,𝑧𝐿𝐵
+𝜃( 𝛿1,𝑧𝐿𝐵)
+
+, thus
+contradicting the optimality of 𝜃 𝛿1, 𝑧𝐿𝐵. ■
+F
+Parameters Used in the Computational Implementation
+The following are the parameters used in our implementation for the exact algorithm, after
+ﬁne-tuning with a small subset of instances:
+• The number of intervals for the discretizations of 𝜃(𝑥) and 𝛿(𝑥) are 𝑑= 25 and 𝑙= 15 for
+the synthetic instances, 𝑑= 𝑙= 50 for the machine scheduling application, and 𝑑= 50 and
+𝑙= 10 for the DFS application.
+• To obtain upper bounds on 𝜃(𝑥) and 𝛿(𝑥) we use the MILP described in Section 4 with a
+time limit of 120 seconds.
+• The large 𝑀constant used for constraints (29) is the expected makespan of assigning all
+the jobs to one machine and leaving the other one idle for the scheduling problem. For
+the other applications we use the maximum proﬁt (score) that can be obtained by a single
+knapsack (team entry), which we exactly compute via an MILP that solves in less than a
+second over our testbed.
+• The large 𝑀constant used for constraints (30) is 𝜃2
+𝑑+1
+
+1
+√
+2𝜋
+
+. Recall that 𝜃2
+𝑑+1 is an upper
+bound on 𝜃(𝑥).
+• The primal heuristic used to obtain a starting feasible solution and lower bound on the
+objective is as follows. We use the RMP formulation with an additional constraint that
+requires the model to only select items within the top 90% expected proﬁt or score. We
+run this MILP for 60 seconds and recover the best feasible solution found within the time
+limit.
+28
+
+
+===== PAGE 29 =====
+
+• We include the proposed SVIs for solving the synthetic instances and the fantasy football
+problem. We do not include them in the scheduling application.
+• We stop the algorithm with a tolerance of 0.001, i.e., once 𝑈𝐵−𝐿𝐵
+𝑈𝐵
+< 0.001 for maximization
+or 𝑈𝐵−𝐿𝐵
+𝐿𝐵
+< 0.001 for minimization.
+29

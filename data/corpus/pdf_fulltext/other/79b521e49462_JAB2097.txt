@@ -1,0 +1,818 @@
+SOURCE: C:\Users\Garrett\Downloads\JAB2097.pdf
+NAME: JAB2097.pdf
+SHA256: 79b521e49462fc72073adcf327ee5eaa595083f9c895613e3791d026f2f74b3d
+TOPIC: other
+PAGES_IN_MANIFEST: 7
+EXTRACTED_CHARS: 32821
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+JOURNAL OF APPLIED BIOANALYSIS, December 2025 p. 428-434 
+http://doi.org/10.53555/jab.v11si5.2097 (ISSN 2405-710X)  
+Vol. 11, No. 5s 
+ 
+428 
+Understanding Football Ball Trajectories: A Review Of Influential 
+Factors 
+ 
+Mithilesh Khandwala1*,  Sreenath Nair2 
+ 
+1*Adani International School, Ahmedabad, India, mithilesh.khandwala09@gmail.com 
+2Silver Oak Institute of Science, Silver Oak University, Ahmedabad, India , 1581989sn@gmail.com 
+ 
+*Corresponding author: Mithilesh Khandwala 
+Email :- mithilesh.khandwala09@gmail.com 
+ 
+Abstract 
+A complicated interaction between a soccer ball's physical characteristics, the surrounding 
+environment, and player technique shapes its trajectory. Understanding these dynamics is 
+crucial for optimizing player performance, improving game strategies, and advancing 
+sports engineering. This paper synthesizes existing research to identify important 
+knowledge gaps and highlight key elements influencing football trajectories. By analysing 
+various factors affecting ball behaviour, the study aims to provide a foundation for further 
+research in sports science and biomechanics. The analysis explores how environmental 
+factors such as wind and humidity, along with forces like drag, lift, and the Magnus effect, 
+influence ball motion. Additionally, player-specific tactics and skill levels are examined to 
+determine their impact on trajectory, emphasizing the role of individualized training and 
+tactical adjustments. An improved understanding of these dynamics can enhance game 
+performance, refine coaching techniques, optimize training regimens, and guide 
+advancements in sports engineering, including field equipment and ball design. This 
+comprehensive approach underscores the necessity of multidisciplinary studies that 
+integrate sports science, biomechanics, and physics to bridge theoretical knowledge with 
+real-world football applications. 
+ 
+ 
+Key Words: Physical properties, Environmental conditions, Player techniques, Football ball trajectories, Football 
+Design 
+ 
+Introduction: 
+One of the most popular sports in the world, 
+football—or football, as it is known in some places— 
+captivates millions of people worldwide. Millions of 
+players and billions of spectators worldwide are 
+drawn to the thrilling sport of football, sometimes 
+known as football. According to Wikipedia, football 
+is a team sport in which two teams of eleven players 
+compete using a spherical ball. The pitch, which is a 
+rectangular surface with goals at either end, is where 
+the game is played. To score by advancing the ball 
+past the goal line and into the opposition goal is the 
+aim of the game [1]. The ball's trajectory is a 
+fundamental aspect of the game that affects strategy, 
+gameplay, and frequently the result of the match. A 
+better grasp of the dynamics influencing a football's 
+trajectory can help players, coaches, and sports 
+scientists enhance performance and strategy. 
+Identifying distinct performance indicators and 
+reporting on their occurrences using descriptive 
+metrics like data frequencies and action sequence 
+chains have often been the primary emphasis of 
+scientific study of team sports. These approaches' 
+primary goal has been to describe sports behavior, 
+usually by stating who does the action, what kind of 
+action is created, where the action is noticed on the 
+playing field, and when it is taken [2]. 
+This study aims to examine the existing literature on 
+football trajectory, classify the most influential 
+aspects, and suggest directions for future study. 
+Researchers may learn a lot about game dynamics by 
+examining ball trajectory, which can assist players in 
+improving their accuracy, predictability, and strategic 
+thinking. The study also incorporates recent 
+advancements in aerodynamics, computer modelling, 
+and data analytics to offer a more refined 
+understanding of football trajectory. 
+ 
+Aerodynamic Forces: Air resistance, or drag, which 
+alters the ball's speed and direction, is one of the 
+main factors influencing trajectory. Understanding 
+aerodynamics is essential because the ball encounters 
+resistance as it moves, which could cause it to 
+decelerate or deflect. The ball's form and surface 
+
+
+===== PAGE 2 =====
+
+MITHILESH KHANDWALA ET AL.  
+J. APPL. BIOANAL 
+ 
+429 
+texture are two other variables that can change 
+trajectory; smoother surfaces reduce drag, while 
+rougher textures increase it. 
+ 
+• Player Techniques and Impact Forces: Aerial 
+trajectory analysis is crucial for a sport that involves 
+complex interactions between players, the ball, and 
+ambient conditions. Initial velocity, spin, air 
+resistance, projection angle, and environmental 
+factors like wind and humidity are important 
+factors that affect a ball's flight  [3]. 
+• Technological Advances: Recent developments 
+in computer vision and artificial intelligence have 
+facilitated automated sports video analysis. 
+Statistics on player positions during games are 
+frequently gathered using sports video analytics, 
+which also extracts individual player paths and team 
+formation trends [4-6]. These technologies have 
+opened new avenues for studying football 
+aerodynamics beyond traditional experimental 
+methods. 
+This review aims to bridge these gaps by providing a 
+more detailed overview of the factors that affect the 
+trajectories of footballs. Trajectory analysis offers 
+fresh insights into parameter ranges that were 
+previously 
+unattainable 
+using 
+conventional 
+approaches, allowing for the study of aerodynamic 
+coefficients in ways that go beyond the constraints of 
+conventional wind tunnels [7]. Our knowledge of 
+football aerodynamics has significantly increased in 
+recent years due to developments in computer 
+modelling and wind tunnel equipment [8]. By 
+synthesizing information from multiple disciplines, 
+this review provides a comprehensive overview of 
+the critical aspects that influence football ball 
+velocity, including aerodynamic forces, weather, and 
+player technique. Furthermore, this study aims to 
+promote football science by using cutting-edge 
+simulations and empirical data, providing practical 
+insights for improving practice, performance, and 
+accuracy in the game[9]. One of the fundamental 
+tools frequently employed by coaches at all levels of 
+athletic proficiency is the analysis of game 
+performance. Presently accessible technologies, like 
+video tracking systems or Global Positioning System 
+(GPS) devices, provide precise assessment of both 
+technical-tactical and physical performance [10]. 
+ 
+Review Methodology: 
+Physical Properties of the Ball 
+The football's materials and design have a big impact 
+on how it moves. Size, weight, and air pressure are 
+some of the variables that affect how the ball reacts 
+when kicked or headed:  Size and Weight: A 
+football's size and weight are outlined in standard 
+FIFA specifications. Research has indicated that 
+departures from these guidelines may change the 
+properties of flight [11]. A standard football weighs 
+between 410 to 450 grams and has a circumference 
+of 68 to 70 centimeters at the start of the match, as 
+outline by FIFA rules [12]. The Adidas  Jabulani ball 
+was heavily critiqued for the unpredictable flight 
+trajectory it followed in the 2010 FIFA World Cup. 
+Many athletes, such as goalkeepers Gianluigi Buffon 
+and Iker Casillas, noted its unconventional 
+movement. This was partially owing to the ball's 
+smoother surface and lighter weight in comparison 
+to that of earlier models. [13]. 
+ 
+Material Composition: Footballs now come in a 
+variety of textures and materials thanks to 
+developments in polymer technology. Smoother 
+surfaces have been shown to minimise drag, which 
+can impact aircraft stability [11]. 
+A football's aerodynamic behaviour is largely 
+determined by its design and material composition, 
+which impact flight path, stability, and general 
+predictability while in play. FIFA has standardised 
+football weight and dimensions, which are closely 
+monitored because variations can change flight 
+characteristics and add unpredictability to the game's 
+dynamics. Research demonstrates that even minor 
+weight or size variations from these norms can have 
+a big effect on the ball's motion in the air, affecting 
+its stability and speed. In mid-air likewise changes in 
+surface 
+texture 
+brought 
+about 
+by 
+material 
+advancements—particularly in polymers—have an 
+impact on a football's aerodynamics. The ball may 
+vary considerably from its expected flight path, 
+leading to a bent and unpredictable flight trajectory, 
+depending on aerodynamic characteristics. football 
+(soccer) include notable examples of lateral deviation 
+in flight, which is often referred to as swing, swerve, 
+or curve. The ball is spun along an axis perpendicular 
+to the path of flight in the majority of these sports to 
+create the lateral deflection. As a result, a sport ball's 
+aerodynamic qualities are essential for players, 
+coaches (trainers), authorities, ball makers, and even 
+fans. Without a doubt, the most popular game in the 
+world is football [14]. During the UEFA Euro 2016 
+tournament, the stability issues on the Jabulani used 
+on previous tournaments were addressed on the 
+Adidas Beau Jeu ball by deepening the seams and 
+increasing the texture on its surface. Free kick takers 
+especially noted improvements on their curving free 
+kicks [15] Smoother surfaces can lower drag, which 
+is good for stability, according to research on ball 
+materials. However, by increasing drag and reducing 
+the ball's propensity to stray abruptly, textured 
+surfaces may increase turbulence around the ball, 
+which could improve player control. Such Federlines 
+highlight the crucial role that material qualities and 
+design play, which has consequences for the creation 
+of better tools and standards as well as game rules. 
+ 
+ 
+
+
+===== PAGE 3 =====
+
+MITHILESH KHANDWALA ET AL.  
+J. APPL. BIOANAL 
+ 
+430 
+Environmental Conditions: 
+The ball's behaviour during play is greatly influenced 
+by the following environmental factors:  Wind 
+Direction and Speed: The effect of wind on ball 
+trajectory has been extensively studied; research 
+indicates that high winds may make ball movement 
+unpredictable [11]. 
+ 
+Temperature and Altitude: At higher altitudes, the 
+air pressure is lower, which can impact the 
+trajectories of the modified balls. Furthermore, 
+temperature may cause airborne density to change, 
+which may alter flight paths as well [16]. 
+Natural elements like wind, temperature or altitude 
+affect the dynamics of football and at times 
+introduces a factor that players have to manage in the 
+moment. Especially, wind speed and its direction can 
+considerably change the trajectory of the projectile. 
+Too much wind can make a ball change its course 
+resulting in having a hard time striking it. Research 
+shows that players might have to modify their 
+strategies in order to accommodate for the effects of 
+wind. For example, they may have to change their 
+shot strength and angle to counter the effects of the 
+wind. Air density is influenced by temperature as 
+well; when temperature increases, air density 
+decreases, which can change how the ball behaves in 
+the course of flight. A perfect understanding of these 
+components and the ability to cope with them, is 
+necessary for in-order control, and is more 
+participative during competitive international league 
+matches played in the contexts of different locations 
+and heights. Environmental elements, such as 
+extreme heat, precipitation, or altitude have a major 
+effect on football performance and results. For 
+instance, a 2014 FIFA World Cup game between 
+Italy and Costa Rica was played in the humidity and 
+heat of Recife and the players were severely fatigued, 
+which impeded Italy's high-tempo game [17]. 
+Likewise, the heavy rain during the World Cup game 
+between Argentina and Iceland in 2018 resulted in a 
+slower game and less accurate passing [18]. The 
+competition took place at high altitude, which also 
+contributed to Bolivia's 6-1 victory over Argentina in 
+2009, since Argentina's players clearly struggled with 
+breathing and fitness levels. [19]. 
+ 
+Kinematic Variables: 
+In order to comprehend trajectory, player tactics and 
+biomechanics are essential:  Kicking Techniques: 
+Different types of kicks, such as volleys and instep 
+drives, can be used to modify ball spin and angle. As 
+it has been proved, both the impact angle and the 
+approach angle have a great effect on trajectory [20]. 
+Steven Gerrard was famous for his ability to use the 
+instep drive to score strong long-range goals. One 
+noteworthy instance is his goal in the 2004 UEFA 
+Champions League match against Olympiakos, 
+where he hit the ball cleanly and with little spin, 
+sending it into the top corner [21]. 
+ 
+Body Mechanics: 
+Strength, 
+agility, 
+and 
+coordination 
+are 
+the 
+physiological characteristics of a player, which affect 
+the effectiveness of their striking strategies [20]. 
+Player technique and the mechanics of how one 
+moves their body also greatly influence the trajectory 
+of the ball. Before contact with the ball, the speed of 
+the kicking foot is mainly determined by the hip 
+rotations, hip extension and ankle flexion. The 
+different spin rates and launch angles generated by 
+different kicking techniques, such as side-foot passes, 
+volleys and instep drives, have a direct impact on ball 
+behaviours through the air. Even minor adjustments 
+with respect to how the club is set to the ball (the 
+approach angle and contact point with the ball) create 
+dramatically different trajectory results, underscoring 
+just how difficult it is to control the direction and 
+speed of the ball when the ball–club interaction is 
+dynamic. Beyond technique, strength, coordination 
+and agility are the dominant factors in a player’s 
+ability to control the ball. Air is the most common 
+material—many hardcore players will choose a 
+heavier rating to resist the penalty of said speed—a 
+stronger player may hit harder and start at higher 
+velocities. These traits demonstrate the importance 
+of conditioning and targeted training since better 
+biomechanics enable players to precisely control ball 
+movement even in challenging situations. 
+Cristiano Ronaldo’s Free Kick Vs. Portsmouth 
+(2008, Premier League) Ronaldo’s body mechanics 
+during this iconic goal is a flawless demonstration of 
+goal scoring robotics Reality captures precision 
+impossible for human endeavor to replicate. His pre 
+kick movement (run up) was meticulously calculated 
+and slightly before contact, his ankle or planter flex 
+foot (plant foot) was securely placed right next to the 
+ball. Hip flexion and extension is rapidly achieving 
+maximum velocity for the kicking leg and the ankle 
+is, once again, rigidly in a solid position of plantar 
+flexion in order to deliver a clean and solid strike 
+using the instep. The outcome? A supersonic 
+“knuckleball” freekick. Unlike other kick s the ball in 
+this shot moves with very little rotational spin and 
+with a very high velocity. This makes the shot 
+trajectory dip abruptly in the middle of the flight very 
+difficult for goalkeepers or anyone else watching to 
+take a guess at. This 
+“goal scoring magic.” As always captured in goal 
+robotics 
+machines 
+demonstrates 
+unmatched 
+mechanical precision and is a reason why so many 
+consider sports a form of art. 
+In biomechanics courses, this moment serves as case 
+study example, as it illustrates the combination of 
+supreme explosive strength, coordination, and joint 
+
+
+===== PAGE 4 =====
+
+MITHILESH KHANDWALA ET AL.  
+J. APPL. BIOANAL 
+ 
+431 
+movement, particularly of the hips and ankles in 
+relation to the kicking technique at an elite level. 
+ 
+Interaction of Physical and Environmental 
+Factors: 
+The exchange between outside components and a 
+ball's physical properties uncovers a multifactorial 
+show of direction examination. A lightweight ball 
+uncovered to tall winds, for illustration, may move in 
+unforeseen ways that make control challenging. In 
+any case, beneath blustery conditions, heavier, 
+finished balls may be steadier, giving players with 
+more noteworthy control. Given that players must be 
+prepared to alter their approaches in reaction to 
+changes within the ball and the encompassing 
+conditions, these flows emphasize the need of 
+adaptable 
+preparing 
+strategies 
+and 
+inventive 
+materials. According to ecological dynamics, the core 
+of any study of human conduct is "the functionality 
+of the individual–environment relationship. This 
+relationship is specifically regarded as dynamic [22]. 
+Example: Brazil vs. Colombia – 2014 FIFA World 
+Cup (Quarterfinal, Fortaleza) This contest is an 
+excellent example of how the environment matters, 
+specifically heat and humidity. Fortaleza experienced 
+all of it, as residents do enjoy high heat (over 30°C / 
+86°F) and humidity [23]. So, it was the conditions 
+were in play during this contest. 
+• Impact on Players: Such sweltering temperatures 
+led to a slower tempo and accumulated tiredness, 
+which factored into players' decision-making and 
+fatigue levels. Resulting in less longer runs and 
+more short, controlled passes vs. long balls or high-
+tempo pressing [23]. 
+• Impact on Ball Movement: The inertia from the 
+heated air and tiredness of the players dictated the 
+number of long-distance shots but encouraged 
+more technical play in midfield. The ball travelled 
+slightly slower than expected as players attempted 
+fewer long-range and swerving balls, and hence 
+kicks to-go became lesser in these conditions than 
+would typically be to cooler climates [23]. 
+• Incident Highlight: In the 7th minute, Thiago 
+Silva scored an easy goal due to the deflection of a 
+corner kick from close range. Moments later in the 
+same game, we see set pieces like corners more 
+benefitting due to less repeat situations shouldering 
+reactive modes from the players, versus previous 
+full-court runs [23]. 
+ 
+Impact of Technique on Outcome: 
+The significance of technique is clarified by analysing 
+player mechanics. Skill development is essential for 
+successful play, as evidenced by the relationship 
+between an athlete's biomechanical efficiency and 
+their capacity to control the trajectory of the ball [24]. 
+The significance of technique in controlling ball 
+trajectory is further highlighted by an analysis of 
+player biomechanics. Athletes' technical skill and 
+ball-direction abilities are clearly correlated in studies, 
+indicating that skill development has a direct effect 
+on game results. Let us take an example the ability to 
+kick is crucial for both scoring goals and passing the 
+ball to teammates. A player transmits a variety of 
+flight characteristics that eventually influence the 
+kick's outcome by striking the ball with their foot. 
+The properties of ball flight include spin, trajectory, 
+and velocity. While a great kick requires control over 
+all flight qualities, there are numerous advantages to 
+increasing ball velocity while playing [25]. Even in the 
+face of erratic environmental stimuli, players can 
+perfectly control the movement of the ball thanks to 
+efficient biomechanics and perfected technique. The 
+idea that continuous skill improvement, especially in 
+response to a variety of circumstances, is essential for 
+competitive success is supported by the link between 
+skill and outcome. A relevant case in which tactics 
+changed the outcome of the match, is five days ago 
+in the Merseyside derby between Liverpool and 
+Everton. Diogo Jota's winning goal for Liverpool 
+was born out of a controversial offside decision 
+about Luis Díaz and James Tarkowski, the Everton 
+defender. While Díaz was adjudged offside when the 
+ball was played, he was not guilty of actually 
+becoming involved in active play, and that is why the 
+goal was allowed under the law [26]. This illustrates 
+the technical knowledge and application of the rules 
+that have an effect on the outcomes of matches. 
+ 
+Implications for Practice: Coaching: 
+The amount of research on performance analysis 
+(PA) has significantly increased, and PA is firmly 
+established as a crucial component of the coaching 
+process. PA "is now widely accepted among coaches, 
+athletes, and sport scientists as a valuable input into 
+the feedback process" as a result of the use of video 
+and computer technology in sports and the 
+incorporation of video review sessions into weekly 
+training regimens[27]. Player performance can be 
+improved by incorporating player biomechanics and 
+ball physics information into training regimens. The 
+development of varied kicking methods suited to 
+various climatic situations must be emphasised by 
+coaches. Players are better prepared to perform more 
+reliably by coaches who stress a variety of kicking 
+methods and modify training to account for various 
+environmental circumstances. Players who have been 
+coached to control ball spin may be more accurate in 
+high-stakes situations, while players who have been 
+educated to modify shot angles and force to offset 
+wind may be better able to handle challenging 
+circumstances. These specialized coaching methods, 
+which are grounded in scientific knowledge, can 
+improve players' abilities and increase their 
+adaptability in a variety of situations. A noteworthy 
+example from real life can be seen in José Mourinho's 
+
+
+===== PAGE 5 =====
+
+MITHILESH KHANDWALA ET AL.  
+J. APPL. BIOANAL 
+ 
+432 
+tactical decisions that day in Manchester United's 2–
+0 victory over Chelsea on April 16, 2017. Mourinho's 
+instruction for Ander Herrera to man-mark Eden 
+Hazard stifled Chelsea's main playmaker. He made 
+the bold decision to introduce an inexperienced 
+pairing of Marcus Rashford and Jesse Lingard up 
+front as a tactical substitute to pull Chelsea defenders 
+out of position and the tactical decisions contributed 
+to the overall win. Regardless of personal feelings 
+towards Mourinho, what stood out was his ability to 
+adjust tactics in the game situation to exploit his 
+opponent's weaknesses and immediately affect the 
+outcome of the match [28]. 
+ 
+Sports Engineering: 
+Footballs may now be designed to fit various playing 
+situations thanks to technological improvements. 
+Sports scientists and engineers working together can 
+produce breakthroughs that increase ball behaviour 
+predictability. The ball may vary considerably from 
+its expected flight path, leading to a bent and 
+unpredictable flight trajectory, depending on 
+aerodynamic characteristics [29]. Cricket, baseball, 
+golf, tennis, volleyball, and football (soccer) all 
+include notable examples of lateral deviation in flight, 
+which is often referred to as swing, swerve, or curve. 
+The ball is spun along an axis perpendicular to the 
+path of flight in the majority of these sports to create 
+the lateral deflection.  As a result, a sport ball's 
+aerodynamic qualities are essential for players, 
+coaches (trainers), authorities, ball makers, and even 
+fans. Without a doubt, the most popular game in the 
+world 
+is 
+football. 
+For 
+example, 
+Goal-Line 
+Technology (GLT) consists of high-speed cameras 
+or magnetic sensors to check if the ball has crossed 
+the goal line and provide immediate feedback to 
+referees. One meaningful example of GLT occurred 
+during the 2014 FIFA World Cup; during a group-
+stage match between France and Honduras on June 
+15, 2014, GLT played a central role in awarding a 
+goal to France when Karim Benzema's shot hit the 
+post and resulted in an own goal to Honduras's 
+goalkeeper, Noel Valladares, who the technology 
+confirmed had crossed the line. The goal was 
+awarded, and without GLT, this goal would've 
+caused much of a dispute [30]. 
+ 
+Discussion: 
+Researchers have used a variety of analytical 
+techniques to examine football trajectories in order 
+to comprehend how physical forces affect ball 
+movement. In order to better understand how forces 
+like drag and lift affect a soccer ball's trajectory, the 
+study uses trajectory analysis to analyze lift 
+coefficients. Their investigation suggests that the 
+Magnus effect, where spin influences the path of an 
+object, plays an essential role in curve shots 
+frequently used in football. This study underscores 
+the importance of precise lift coefficients in 
+forecasting ball behavior and creating training 
+programs that enable players to leverage the physics 
+of the ball effectively [7]. Additionally, another 
+research examines trajectory analysis to assess how 
+differences in ball speed and spin rate can affect the 
+results of a shot.  Their findings indicate that higher 
+speeds 
+reduce 
+the 
+effects 
+of 
+aerodynamic 
+interference, thereby perhaps stabilizing the path of 
+the ball. At least in their approach, design 
+characteristics such as surface texture and seam 
+orientation contribute to a predictable trajectory [8]. 
+ 
+Results and Findings 
+Another area of research is modeling and simulating 
+the movement of the ball, akin to the kinetic models 
+that were investigated [9]. Their results indicate that 
+even highly trained players experience significant 
+variability in outcomes for shots thrown due to small 
+changes in the mechanics of the ball. This focus on 
+interaction and biomechanics among players 
+complements general research findings in soccer-
+specific biomechanics, emphasizing how complex 
+dynamics and player skills work together to achieve 
+specific goals. Collectively, these works contribute to 
+a sophisticated understanding of football ball 
+mechanics that guides coaching strategies and player 
+training. 
+ 
+This review aims to bridge these gaps by providing a 
+more detailed overview of the factors that affect the 
+trajectories of footballs. By synthesizing information 
+from multiple disciplines, this review provides a 
+comprehensive overview of the critical aspects that 
+influence 
+football 
+ball 
+velocity, 
+including 
+aerodynamic forces, weather, and player technique. 
+Furthermore, this study aims to promote football 
+science by using cutting-edge simulations and 
+empirical data, providing practical insights for 
+improving practice, performance, and accuracy in the 
+game. 
+ 
+Conclusions: 
+The complexity of football ball trajectories and the 
+necessity of a thorough comprehension of the 
+numerous variables influencing a ball's flight path are 
+highlighted in this research. The report encourages 
+further investigation into the complex relationships 
+that determine the behavior of the ball, by 
+synthesizing existing research and highlighting 
+significant knowledge gaps. Specifically, it calls for an 
+increased understanding of the interplay between 
+player techniques, environmental conditions, and 
+physical forces that shapes the trajectory of the ball. 
+Future research should aim to reveal deeper insights 
+into these interactions by studying how factors such 
+as temperature, 
+
+
+===== PAGE 6 =====
+
+MITHILESH KHANDWALA ET AL.  
+J. APPL. BIOANAL 
+ 
+433 
+humidity, 
+wind 
+speed, 
+and 
+pitch 
+surface 
+characteristics influence ball dynamics during 
+competitive  
+matches. 
+ 
+The study also highlights player-specific factors such 
+as strength, skill level, and playing style that affect the 
+ball's trajectory. While focusing on these player-
+centric variables, it may be revealed how players 
+inherently change their approach to exploit specific 
+phenomena such as the Magnus effect or adapt to 
+changing conditions. These results will not only 
+contribute to the development of theoretical 
+frameworks within sports science but also have 
+practical implications towards enhancing equipment 
+design, game strategy, and training programs. 
+ 
+Due to the intrinsic unpredictability of the 
+phenomenon, ambient conditions and player 
+variability at such a fine scale cannot be measured 
+accurately. However, the present body of research 
+provides 
+valuable 
+baseline 
+information 
+and 
+approaches that may be useful in the enhancement of 
+player performance and in the guidance of coaching 
+strategies. Innovations in data analysis, simulation, 
+and biomechanics will continue to influence this 
+research area—improving models and improving our 
+understanding of football dynamics with respect to 
+the ball. 
+ 
+References: 
+1. G. Andrienko et al., “Constructing Spaces and 
+Times for Tactical Analysis in Football,” IEEE 
+Trans Vis Comput Graph, vol. 27, no. 4, pp. 2280–
+2297, 
+Apr. 
+2021, 
+doi: 
+10.1109/TVCG.2019.2952129. 
+2. B. Travassos, D. Araújo, L. Vilar, and T. 
+McGarry, “Interpersonal coordination and ball 
+dynamics in futsal (indoor football),” Hum Mov 
+Sci, vol. 30, no. 6, pp. 1245–1259, Dec. 2011, doi: 
+10.1016/j.humov.2011.04.003. 
+3. S. Choppin, “Calculating football drag profiles 
+from simulated trajectories,” Sports Engineering, 
+vol. 16, no. 3, pp. 189–194, Sep. 2013, doi: 
+10.1007/s12283-013-0124-0. 
+4. F. Turchini, L. Seidenari, and A. Del Bimbo, 
+“Understanding 
+Sport 
+Activities 
+from 
+Correspondences of Clustered Trajectories.” 
+5. J. Liu, P. Carr, R. T. Collins, and Y. Liu, “Tracking 
+sports players with contextconditioned motion 
+models,” in Proceedings of the IEEE Computer Society 
+Conference on Computer Vision and Pattern Recognition, 
+2013, 
+pp. 
+1830–1837. 
+doi: 
+10.1109/CVPR.2013.239. 
+6. I. Atmosukarto, B. Ghanem, S. AhujA, K. 
+Muthuswamy, and N. Ahuja, “Automatic 
+recognition of offensive team formation in 
+american football plays,” in IEEE Computer Society 
+Conference on Computer Vision and Pattern Recognition 
+Workshops, 
+2013, 
+pp. 
+991–998. 
+doi: 
+10.1109/CVPRW.2013.144. 
+7. J. E. Goff and M. J. Carré, “Soccer ball lift 
+coefficients via trajectory analysis,” Eur J Phys, 
+vol. 31, no. 4, pp. 775–784, 2010, doi: 
+10.1088/0143-0807/31/4/007. 
+8. J. E. Goff and M. J. Carré, “Trajectory analysis of 
+a soccer ball,” Am J Phys, vol. 77, no. 11, pp. 
+1020–1027, Nov. 2009, doi: 10.1119/1.3197187. 
+9. M. Zi and D. Gao, “A study of football goal 
+trajectories of trained players through a kinetic 
+model,” The Journal of Engineering, vol. 2023, no. 4, 
+Apr. 2023, doi: 10.1049/tje2.12264. 
+10. T. Chamera, M. Prończuk, P. Smok, M. Drozd, 
+M. Michalczyk, and A. Maszczyk, “The effects of 
+resistance training on jumping and selected power 
+variables of the lower limbs in female soccer 
+players,” Balt J Health Phys Act, vol. 15, no. 3, 
+2023, doi: 0.29359/BJHPA.15.3.07. 
+11. Ying Li, Motion Analysis of Soccer Ball. 
+12. “FIFA. (2023). Laws of the Game 2023/24. 
+Fédération 
+Internationale 
+de 
+Football 
+Association.” 
+13. S. Barber and M. J. Carré, “The effect of surface 
+geometry on soccer ball trajectories,” Sports 
+Engineering, vol. 13, no. 1, pp. 47–55, 2010, doi: 
+10.1007/s12283-010-0048-x. 
+14. F. Alam, H. Chowdhury, H. Moria, and F. 
+Konstantin Fuss, “A comparative study of 
+football aerodynamics,” Procedia Eng, vol. 2, no. 2, 
+pp. 
+2443–2448, 
+2010, 
+doi: 
+10.1016/j.proeng.2010.04.013. 
+15. “https://football-balls.com/ball-details/beau-
+jeu-official-match-ball-of-euro-cup-2016-
+infrance.” 
+16. F. Alam, H. Chowdhury, H. Moria, and F. 
+Konstantin Fuss, “A comparative study of 
+football aerodynamics,” in Procedia Engineering, 
+Elsevier Ltd, 2010, pp. 2443–2448. doi: 
+10.1016/j.proeng.2010.04.013. 
+17. “FIFA. (2014). Weather conditions in Brazil 
+2014. Fédération Internationale de Football 
+Association.” 
+18. “BBC Sport (2018).” 
+19. “The Guardian.” 
+20. M. Gildersleeve, “Place, Ecological Dynamics 
+and Football,” Sport Ethics Philos, vol. 15, no. 1, 
+pp. 
+139–155, 
+2021, 
+doi: 
+10.1080/17511321.2019.1702712. 
+21. “UEFA. (2004).” 
+22. M. Gildersleeve, “Place, Ecological Dynamics 
+and Football,” Sport Ethics Philos, vol. 15, no. 1, 
+pp. 
+139–155, 
+2021, 
+doi: 
+10.1080/17511321.2019.1702712. 
+23. N. Watanabe, P. Wicker, and G. Yan, “Weather 
+conditions, travel distance, rest, and running 
+performance: The 2014 fifa world cup and 
+implications for the future,” Journal of Sport 
+
+
+===== PAGE 7 =====
+
+MITHILESH KHANDWALA ET AL.  
+J. APPL. BIOANAL 
+ 
+434 
+Management, vol. 31, no. 1, pp. 27–43, 2017, doi: 
+10.1123/jsm.2016-0077. [ 
+24. Bram Swinnen, Strength Training for Soccer. 
+25. J. C. A. Peacock and K. Ball, “Strategies to 
+improve impact efficiency in football kicking,” 
+Sports Biomech, vol. 18, no. 6, pp. 608–621, 2019, 
+doi: 10.1080/14763141.2018.1452970. 
+26. “Technique.” 
+27. R. Mackenzie and C. Cushion, “Performance 
+analysis in football: A critical review and 
+implications for future research,” J Sports Sci, vol. 
+31, 
+no. 
+6, 
+pp. 
+639–676, 
+2013, 
+doi: 
+10.1080/02640414.2012.746720. 
+28. “https://en.wikipedia.org/wiki/Jos%C3%A9_M
+ourinho?” 
+29. W. G. Gray, “Viewpoint: Education and Football: 
+a Multiphase Flow Approach,” International Journal 
+of Engineering Education, vol. 13, no. 4, pp. 241–247, 
+1997. 
+30. https://en.wikipedia.org/wiki/Goal-
+line_technology? 
+https://en.wikipedia.org/wiki/Goalline_technol
+ogy?” 

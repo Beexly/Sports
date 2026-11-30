@@ -1,0 +1,857 @@
+SOURCE: C:\Users\Garrett\Downloads\3703323.3703743.pdf
+NAME: 3703323.3703743.pdf
+SHA256: e17a5056cc8b41650de322bb313bd91f92c8fa807162bc61b36cfc621a4e551a
+TOPIC: other
+PAGES_IN_MANIFEST: 8
+EXTRACTED_CHARS: 41516
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Optimizing Fantasy Sports Team Selection with Deep
+Reinforcement Learning
+Shamik Bhattacharjee
+Data Science
+Dream11
+Mumbai, IN
+shamik.bhattacharjee@dream11.com
+Nilesh Patil
+Data Science
+Dream11
+Mumbai, IN
+nilesh.patil@dream11.com
+Kamlesh Marathe
+Data Science
+Dream11
+Mumbai, IN
+kamlesh.marathe@dream11.com
+Hitesh Kapoor
+Data Science
+Dream11
+Mumbai, IN
+hitesh.kapoor@dream11.com
+Abstract
+Fantasy sports, particularly fantasy cricket, have garnered immense
+popularity in India in recent years, offering enthusiasts the oppor-
+tunity to engage in strategic team-building and compete based on
+the real-world performance of professional athletes. In this paper,
+we address the challenge of optimizing fantasy cricket team selec-
+tion using reinforcement learning (RL) techniques. By framing the
+team creation process as a sequential decision-making problem, we
+aim to develop a model that can adaptively select players to max-
+imize the team’s potential performance. Our approach leverages
+historical player data to train RL algorithms, which then predict
+future performance and optimize team composition. This not only
+represents a huge business opportunity by enabling more accurate
+predictions of high-performing teams but also enhances the overall
+user experience. Through empirical evaluation and comparison
+with traditional fantasy team drafting methods, we demonstrate
+the effectiveness of RL in constructing competitive fantasy teams.
+Our results show that RL-based strategies provide valuable insights
+into player selection in fantasy sports.
+Keywords
+Fantasy Sports, Machine Learning, Reinforcement Learning, Deep
+Learning, DQN, PPO
+ACM Reference Format:
+Shamik Bhattacharjee, Nilesh Patil, Kamlesh Marathe, and Hitesh Kapoor.
+2024. Optimizing Fantasy Sports Team Selection with Deep Reinforcement
+Learning. In 8th International Conference on Data Science and Management
+of Data (12th ACM IKDD CODS and 30th COMAD) (CODS-COMAD Dec ’24),
+December 18–21, 2024, Jodhpur, India. ACM, New York, NY, USA, 8 pages.
+https://doi.org/10.1145/3703323.3703743
+This work is licensed under a Creative Commons Attribution International
+4.0 License.
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+© 2024 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1124-4/24/12
+https://doi.org/10.1145/3703323.3703743
+1
+Introduction
+Cricket is one of the most popular sports globally, boasting a fan
+base exceeding a billion individuals. The Indian sub-continent alone
+constitutes the vast majority of these fans, underscoring the region’s
+deep-rooted passion for the sport [9]. This immense popularity has
+fueled a significant rise in the fantasy sports domain within In-
+dia, particularly highlighted by the success of our company. Our
+company, a leading fantasy sports platform, boasts a user base ex-
+ceeding 200 million, illustrating the substantial online engagement
+where fans create and manage their dream teams.
+India is currently the fastest-growing fantasy sports market
+worldwide, with projections indicating a compound annual growth
+rate (CAGR) of 33%, reaching 500 million users by FY27 [6]. Within
+this burgeoning market, cricket stands out as the leading sport,
+capturing the largest proportion of registered users. In 2023, an
+estimated 130 million users participated in fantasy cricket, account-
+ing for 85% of the total fantasy sports user base in India [5]. This
+dramatic growth highlights the transformative impact of fantasy
+sports on the cricket economy in India, creating significant busi-
+ness opportunities and paving the way for new innovations in this
+domain.
+Fantasy sports is a type of online game where participants create
+virtual teams composed of real-life athletes from professional sports
+leagues. Participants compete against each other by joining contests,
+which can range from head-to-head matchups with two users to
+large-scale contests involving several million users. The success
+of a participant’s fantasy team depends on the performance of the
+selected players in actual sporting events.
+Participants begin by creating their fantasy teams, selecting
+players from the actual teams competing in a particular sporting
+event. These selections are made based on the expected perfor-
+mance of the players, while adhering to a budget constraint and/or
+following player-type-based restrictions. Once the fantasy teams
+are created, participants enter contests, which are structured com-
+petitions in which users play against one another. Contests vary
+in size, with smaller contests hosting as few as two participants
+and larger contests accommodating millions of users. During the
+sporting event, each player’s performance is tracked, and fantasy
+points are awarded based on their contributions on the field. Points
+284
+
+
+===== PAGE 2 =====
+
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+Shamik Bhattacharjee, Nilesh Patil, Kamlesh Marathe, and Hitesh Kapoor
+can be earned from various actions such as runs scored, wickets
+taken, and other sport-specific achievements. The user with the
+highest total fantasy points at the end of the contest emerges as
+the winner. Contest rankings determine the distribution of prize
+amounts among participants. Winners of contests receive prize
+money, which is typically distributed according to the final rank-
+ings. Larger contests may offer higher prize pools, attracting more
+participants and increasing the level of competition.
+Overall, fantasy sports combine elements of sports knowledge,
+statistical analysis, and strategic decision-making. Participants use
+their knowledge of players and teams to construct fantasy teams
+that maximize potential points within the constraints set by the
+game’s rules. The outcome of a contest hinges on the performance
+of the chosen players in the real sporting event, creating a dynamic
+and engaging experience for users. This form of interactive gaming
+has become increasingly popular worldwide, offering opportunities
+for sports enthusiasts to test their knowledge and compete against
+others in a virtual environment.
+As mentioned, the task of creating a fantasy team demands
+deep analysis and a thorough understanding of various elements
+such as player performance histories, tournament dynamics, venue
+specifics, and pitch conditions. Research indicates that the formula-
+tion of a competitive fantasy squad is far from arbitrary. Empirical
+data suggests a stark underperformance of teams assembled ran-
+domly compared to those crafted with strategic insight by seasoned
+users, highlighting the complex skills needed to do well in fantasy
+sports leagues. This particularly affects new users or those with less
+up-to-date knowledge of player or match/tournament statistics.
+Figure 1: Our proposed fantasy team prediction system
+To address this challenge, we created a reinforcement learning
+[11, 14–16] based fantasy team creation agent to autonomously con-
+struct optimal cricket teams. By leveraging historical performance
+data, this research aims to provide a systematic framework for team
+composition, capable of adapting to changing match conditions
+and maximizing team performance. Key challenges to be addressed
+include the design of an RL framework capable of learning optimal
+team composition strategies, the development of effective state rep-
+resentations that capture the nuances of team dynamics and player
+performance, the definition of reward structures that incentivize
+desirable team compositions, and the evaluation of the effectiveness
+of the proposed methodology in enhancing team performance and
+competitiveness.
+Through the exploration of these challenges and the develop-
+ment of a robust methodology, this research seeks to contribute
+to the advancement of data-driven decision-making in the fantasy
+sports industry. By providing our company users with valuable
+insights and systematic approaches to team composition, this re-
+search aims to enhance the overall competitiveness and success of
+cricket teams in fantasy contests.
+In the next section, we will discuss some of the recent works
+related to our current research. This is followed by the Methodology
+section, where we detail the reinforcement learning algorithms
+employed, as well as the processes involved in data creation and
+pre-processing. Subsequent to this, we present our Experimental
+Results.
+Once validated, the trained RL models can be deployed in real-
+world cricket scenarios to assist coaches and team selectors in
+making informed decisions regarding team composition. The RL-
+based approach offers a data-driven framework for optimizing team
+selection strategies, potentially enhancing team performance and
+competitiveness in professional cricket matches.
+By leveraging RL techniques, this research aims to automate
+the process of team composition in cricket matches, offering teams
+valuable insights into crafting optimal lineups for improved perfor-
+mance. The proposed approach has the potential to revolutionize
+team selection strategies in cricket and other sports domains, paving
+the way for more data-driven decision-making and enhanced team
+competitiveness.
+2
+Related Work
+In this section, we review the existing literature related to our work,
+focusing on three main areas: the evolution of fantasy sports, the
+application of machine learning in fantasy sports, and the use of
+reinforcement learning for team composition.
+Fantasy sports have grown significantly since their inception
+in the 1960s with fantasy baseball. Over the years, the advent of
+the internet and advancements in technology have fueled the rapid
+growth and popularity of fantasy sports across various disciplines,
+including football, basketball, and cricket. Platforms like our com-
+pany have capitalized on this growth, providing users with a sophis-
+ticated environment to create virtual teams and compete against
+each other.
+When it comes to existing literature, although there has been
+some recent work on the application of machine learning for op-
+timizing fantasy teams, the literature is scarce when it comes to
+reinforcement learning (RL) applications for this purpose. Machine
+learning techniques, such as regression analysis, decision trees, and
+285
+
+
+===== PAGE 3 =====
+
+Optimizing Fantasy Sports Team Selection with Deep Reinforcement Learning
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+neural networks, have been widely used to predict player perfor-
+mance and optimize fantasy sports teams. For instance, the review
+article [4] provided a comprehensive review of machine learning
+approaches used in predicting match results in team sport. In the
+paper [1], the authors used the players’ past performance data us-
+ing the linear regression, LSTM, radial basis functions (RBFs) and
+random forrest models. In the paper [13], the authors used ML tech-
+niques for making informed decisions in fantasy premiere league.
+In the article [2] the authors incorporated external data sources
+other than just player performance features to create a better player
+performance prediction model.
+Reinforcement learning (RL) has achieved remarkable success
+in tackling sequential decision-making problems across various
+fields. Examples include game playing [15], robotics control [7],
+and resource management [16]. In these domains, RL agents learn
+optimal strategies through interaction with the environment and
+by receiving rewards for desired actions. Combining fantasy sports
+with reinforcement learning techniques has been relatively unex-
+plored and for that reason, the literature is extremely scarce. In the
+recent work, the authors [8] proposed a deep RL-based approach for
+optimizing fantasy football team selection in Daily Fantasy Sports
+(DFS), demonstrating the potential of RL to outperform traditional
+methods.
+Our work builds on these foundations by applying RL to the prob-
+lem of team composition in fantasy cricket. By leveraging historical
+performance data and RL algorithms like DQN and PPO, we aim to
+develop an autonomous agent capable of creating optimal cricket
+teams. Our research contributes to the growing body of knowledge
+in both fantasy sports and reinforcement learning, demonstrating
+the effectiveness of RL in enhancing team selection strategies and
+overall competitiveness in fantasy sports leagues. These recent
+advancements in RL, such as Proximal Policy Optimization (PPO)
+or Soft Actor-Critic (SAC), offer promising directions for further
+research in this area. These algorithms provide stable and efficient
+learning frameworks that can be leveraged to handle the complexi-
+ties and uncertainties inherent in fantasy sports optimization.
+3
+Methodology
+Historical performance data of individual players from both com-
+peting teams over the past ninety days is collected. This dataset
+includes metrics such as batting averages, bowling strike rates, field-
+ing statistics, and other relevant performance indicators. The raw
+data is pre-processed to handle missing values, normalize numerical
+features, and encode categorical variables. This ensures uniformity
+and compatibility with the reinforcement learning models.
+3.1
+Data Curation
+The datasets we used contain round-level player performance data.
+We focused on major T20 international matches, including the T20
+World Cup, the Indian Premier League (IPL), and significant bilateral
+and trilateral T20 series. For any given round, there are a total of
+twenty-two playing members, eleven from each team. The data
+includes fantasy scores for each of the twenty-two players, with
+the eleven players having the most fantasy points constituting the
+dream team. The dream team may or may not be associated with a
+real user. Our task is to predict a team as close as possible to the
+dream team for each round.
+Each round constitutes a single environment state. For each
+player, we consider the past ninety days of playing history, includ-
+ing the fantasy points scored. We then average these scores over the
+past ninety days to create a data point for each round. This results
+in a data shape of (22, 10), where we use a total of ten features for
+each of the twenty-two players.
+The training data comprises matches from January 2021 to Janu-
+ary 2023, covering numerous high-stakes matches across various
+tournaments. For the test data, we use matches from March 2023 to
+January 2024, further splitting this period into validation and test
+sets. This temporal division ensures the evaluation of the model on
+data representative of real-world conditions, thereby enhancing its
+reliability and performance.
+To address variability in scoring between different matches, we
+normalize the data at a match level. This normalization step ensures
+that the model treats high-scoring and low-scoring matches with
+equal importance, reducing bias towards higher-scoring matches
+and creating a balanced and fair representation of player perfor-
+mance across various matches.
+3.2
+Reinforcement Learning Framework
+Reinforcement learning deals with optimal policy learning under
+uncertainty. The sequential decision-making problem is formulated
+as a Markov Decision Process (MDP). We collect data in the form
+of a tuple (𝑆,𝐴, 𝑅,𝑆′,𝐴′), where 𝑆represents the current state of
+the environment, 𝐴represents the action taken by the agent, 𝑅
+represents the reward received after taking action 𝐴in state 𝑆, 𝑆′
+represents the new state of the environment after the action is
+taken and 𝐴′ represents the action taken in the new state 𝑆′.
+3.2.1
+State Space. At each decision point 𝑡, the agent observes the
+current state 𝑂𝑡∈𝑆, which provides all the necessary information
+for making a decision at that specific moment. The state encapsu-
+lates recent performance data of all the players available in the cur-
+rent round. Specifically, the state 𝑂𝑡is expressed as 𝑂𝑡= (𝑡,𝑆𝑡, 𝑅𝑡),
+where 𝑡denotes the current time-step, 𝑆𝑡signifies the currently
+selected team, and 𝑅𝑡represents the players in reserve. The state
+space is thus defined by the composition of the current team, which
+includes both the selected eleven players 𝑆𝑡and the reserved play-
+ers 𝑅𝑡, with each player characterized by their performance metrics
+over the previous ninety days.
+3.2.2
+Action Space. The action space is composed of all possible
+player exchanges between the selected team and the reserve team.
+Let 𝐴represent the set of all possible actions, and 𝐴𝑡denote the
+action taken by the agent at an instant 𝑡. Here, 𝐴𝑡is expressed as
+the tuple (𝑟𝑚𝑡,𝑎𝑑𝑡). In this tuple, 𝑟𝑚𝑡refers to the player being
+removed from the selected team, while 𝑎𝑑𝑡refers to the player
+being added to the selected team. Thus, each action corresponds
+to a player swap between the selected and reserve teams. The
+objective of the agent is to identify an optimal policy that allows
+it to choose an action (a player exchange) from the current state
+𝑂𝑡that leads to an improved state (an optimal team). Starting with
+a randomly selected team, at each step, the RL agent will swap
+two players between the selected team 𝑆𝑡and the reserve team
+286
+
+
+===== PAGE 4 =====
+
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+Shamik Bhattacharjee, Nilesh Patil, Kamlesh Marathe, and Hitesh Kapoor
+𝑅𝑡, thereby creating a new state 𝑂𝑡+1. The agent will receive an
+immediate reward depending on the action 𝐴𝑡at the current state
+𝑂𝑡. The ultimate goal of the RL agent is to discover an optimal
+policy that maximizes the total cumulative reward. This action
+selection process is guided by the RL policy learned through either
+the DQN or PPO model.
+3.2.3
+Reward Design. At each instant 𝑡, the agent takes an action
+𝐴𝑡∈𝐴from a state 𝑂𝑡∈𝑂. In the process the agent gets an
+immediate reward 𝑅𝑡. The reward structure is crucial for guiding
+the agent’s learning process. In our approach, the reward design is
+as follows:
+• Step Reward: At each step, the agent receives a reward of
+−1. The −1 reward for each swap encourages the agent to
+minimize the number of swaps it takes to find the optimal
+team. This is necessary to prevent the agent from taking
+unnecessary swaps too much.
+• Soft Terminal State: We introduce a soft terminal state at
+𝛼× the maximum possible score, where 𝛼is a hyperparame-
+ter chosen from the range [0.7, 1.0]. This soft terminal state
+helps in shaping the reward function and guiding the agent
+towards high-performing states even before reaching the
+actual goal state. More details about this hyperparameter is
+presented in the experimental evaluation section.
+• Goal State Reward: When the agent reaches the goal state,
+it receives a substantial reward of 10. This large positive
+reward is designed to reinforce the importance of reaching
+the goal state. The +10 reward value was chosen heuristi-
+cally. This was to ensure that, during inference, the episodic
+reward for an ideal agent remains positive. In the worst-
+case scenario, the ideal agent would need to make eleven
+swaps to move from the least optimal team to the dream
+team. Therefore, by providing a +10 reward, the ideal agent
+will still maintain a positive cumulative reward after making
+the maximum number of necessary swaps. For any interme-
+diate team, the ideal agent would require fewer than eleven
+swaps to reach the dream team, thus accumulating a positive
+reward.
+The maximum possible selected team score represents the goal
+state, which is the desired outcome for the agent. There are no other
+terminal states in this setup, simplifying the reward structure and
+focusing the agent’s learning towards achieving the goal state. This
+reward design encourages efficient exploration while motivating the
+agent to reach the goal state quickly while also providing guidance
+through the soft terminal state.
+3.2.4
+Transition Function. At every decision epoch 𝑡, the agent
+takes an action 𝐴𝑡from the current state 𝑂𝑡depending on the cur-
+rent policy 𝜋𝜃(𝐴𝑡|𝑂𝑡). Due to this action by the agent 𝐴𝑡at the
+current state𝑂𝑘, the environment transitions to a new state depend-
+ing on the state transition matrix 𝑇(𝑂𝑡+1|𝑂𝑡,𝐴𝑡). For our current
+problem setup, the transition function is deterministic, meaning
+that taking an action 𝐴𝑡from a state 𝑂𝑡will always change the
+environment state to a deterministic state 𝑂𝑡+1.
+3.2.5
+Environment. To facilitate the interaction between the rein-
+forcement learning (RL) agent and the task at hand, we created a
+Figure 2: The RL-agent environment interaction process
+OpenAI Gym [3] compatible environment. This custom environ-
+ment enables the agent to generate experience points by interacting
+with it iteratively. At the start of each episode, the environment
+returns a randomly selected team to the agent. Based on the cur-
+rently selected state, the agent decides on an action to modify the
+team. This iterative process continues until the goal state criteria
+are met, indicating that the desired team configuration has been
+achieved. Upon reaching the goal state, the environment resets and
+provides a new randomly selected team for the agent to engage
+with in a subsequent episode.
+3.3
+RL architectures
+Two distinct reinforcement learning algorithms, namely Deep Q-
+Networks (DQN) [10] and Proximal Policy Optimization (PPO) [14],
+are employed to tackle the team composition problem.
+3.3.1
+Deep Q-Networks (DQN). DQN utilizes a Q-learning approach
+to estimate the optimal action-value function 𝑄(𝑠,𝑎), where 𝑠rep-
+resents the state (current team composition) and 𝑎represents the
+action (player swap). The Q-network is trained to minimize the tem-
+poral difference error [16] between predicted and target Q-values:
+𝐿𝐷𝑄𝑁=
+
+𝑟+ 𝛾max
+𝑎′ 𝑄(𝑠′,𝑎′) −𝑄(𝑠,𝑎)
+2
+where 𝐿𝐷𝑄𝑁is the loss function for DQN, 𝑟is the reward, 𝛾is
+the discount factor, and 𝑠′ is the next state.
+3.3.2
+Policy-Based Methods. Policy-based methods [14, 16, 17] op-
+timize the policy 𝜋(𝑎|𝑠) directly, aiming to find the best action
+287
+
+
+===== PAGE 5 =====
+
+Optimizing Fantasy Sports Team Selection with Deep Reinforcement Learning
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+distribution given a state. The objective is to maximize the ex-
+pected return by updating the policy parameters 𝜃to increase the
+probability of taking better actions:
+𝐽(𝜃) = E𝑠∼𝑑𝜋,𝑎∼𝜋𝜃
+" ∞
+∑︁
+𝑡=0
+𝛾𝑡𝑟(𝑠𝑡,𝑎𝑡)
+#
+where 𝐽(𝜃) is the objective function for policy-based methods,
+𝑑𝜋represents the state distribution under policy 𝜋, and 𝛾is the
+discount factor.
+In this work, we use a specific policy-based algorithm called
+Proximal Policy Optimization (PPO) [14]. PPO optimizes the policy
+function while ensuring the policy update stays within a specified
+range to avoid drastic changes, which is achieved through a clipped
+surrogate objective.
+The neural network architecture used in our PPO model consists
+of a custom feature extractor and a policy network. The feature ex-
+tractor first flattens the input observations and then processes them
+through three fully connected layers with 256, 512, and 1024 units,
+respectively, each followed by a Tanh activation. This generates a
+rich latent feature representation. The policy network further pro-
+cesses these features through two fully connected layers with 256
+and 512 units, respectively, again using Tanh activations. The final
+layer produces logits corresponding to the action space size, which
+are converted into action probabilities using a softmax function.
+This architecture efficiently maps high-dimensional observations to
+action probabilities, ensuring smooth training and effective policy
+learning.
+Both the RL algorithms use neural network architectures to
+optimize the policy for our task, and these architectures are crucial
+for determining the agent’s performance. The 𝑃𝑃𝑂model utilizes
+a single neural network with two output heads: one for the policy
+(actor) and one for the value function (critic). This shared network
+is responsible for both selecting actions and evaluating the value of
+the current state. The shared network acts as the feature extraction
+layer. This layer processes input data through three fully connected
+layers with 256, 512, and 1024 units, respectively, each followed by
+a ReLU activation function. The policy network further processes
+these features through two fully connected layers with 512 and
+256 units, respectively, each followed by ReLU activation function.
+The final layer of the policy head produces logits corresponding to
+the action space size, which are converted into action probabilities
+using a softmax function. The value network uses the same feature
+extractor network, after which it uses a single dense layer to project
+the features to a single output value. This output layer of the value
+function network uses a linear activation function.
+The DQN model uses a separate neural network to approximate
+the 𝑄-values for each action in a given state. The architecture for
+the DQN model includes an input layer with neurons corresponding
+to the state representation, followed by two hidden layers with 256
+neurons each, using ReLU activation functions. The output layer
+produces 𝑄-values for each action in the action space using a linear
+activation function.
+For both the PPO and DQN models, we employ the Adam opti-
+mizer for training, with a learning rate of 1 × 10−3. A batch size of
+128 is used to ensure computational efficiency and training stability.
+The networks are trained over 10000 episodes, with each episode
+consisting of a variable number of time steps, depending on task
+complexity. A discount factor (𝛾) of 0.99 is used to balance immedi-
+ate and future rewards. Table 1 details all the key settings used for
+training both the DQN and PPO models.
+Table 1: Training setup for DQN and PPO Models
+Parameter
+DQN
+PPO
+Number of Time-steps
+2,000,000
+2,000,000
+Learning Rate
+0.0001
+0.0001
+Gamma (𝛾)
+0.99
+0.99
+Batch Size
+128
+128
+Replay Buffer Size
+10,000
+-
+Target Network Update Frequency
+5,000 steps
+-
+Exploration Fraction
+0.1
+-
+Exploration Final 𝜖
+0.02
+-
+Number of Environments
+-
+8
+Number of Epochs
+-
+10
+Clip Range
+-
+0.2
+Value Function Coefficient
+-
+0.5
+Entropy Coefficient
+-
+0.01
+Figure 3: Training Progress of PPO Model. The plot shows
+the cumulative reward over 10,000 episodes of training. The
+cumulative reward initially starts at a negative value and
+gradually increases as the training progresses. Eventually,
+the reward stabilizes, demonstrating the convergence of the
+PPO model towards optimal behavior.
+4
+Experimental Evaluation
+Algorithm 1 outlines the procedure for training our RL agents to
+create a fantasy cricket team. The algorithm starts by preparing a
+list of 22 players, which are divided into two groups: the initially
+selected team of 11 players and the reserved team of the remaining
+288
+
+
+===== PAGE 6 =====
+
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+Shamik Bhattacharjee, Nilesh Patil, Kamlesh Marathe, and Hitesh Kapoor
+Figure 4: This plot illustrates the relationship between the al-
+pha values and the corresponding performance of the model.
+The shaded area represents the error bounds for each alpha
+value obtained using the cross-validation datasets
+Figure 5: Density plots showing the distribution of the ratio
+between the predicted team score and the best team score be-
+fore and after training across four different cross-validation
+datasets (a, b, c, and d). In each plot, the solid line represents
+the distribution of the ratio before training, while the dotted
+line represents the distribution of the ratio after training.
+Each plot illustrates how the density shifts towards higher
+ratios post-training, indicating an improved performance of
+the agent in selecting teams with scores closer to the best
+possible team score
+11 players. During each episode, the agent recursively swaps players
+between the selected and reserved teams. The agent receives a
+reward of −1 for each step to encourage efficient convergence and
+Table 2: Percentile scores comparing fantasy teams predicted
+by the trained RL agent with those created by other common
+team creation strategies, relative to real user teams
+Test set result
+(cv1)
+(cv2)
+(cv3)
+(cv4)
+Previous Performance
+0.54
+0.51
+0.57
+0.54
+Player % selection
+0.55
+0.56
+0.54
+0.51
+RF classifier
+0.57
+0.54
+0.51
+0.56
+SVM classifier
+0.55
+0.56
+0.54
+0.55
+DQN agent
+0.61
+0.58
+0.59
+0.52
+PPO agent
+0.67
+0.62
+0.64
+0.62
+Algorithm 1 PPO for Fantasy Team Creation
+1: Input: Players: List of 22 players with historical scores
+2: Input: SelectedTeam: Randomly selected team of 11 players
+3: Input: ReservedTeam: Remaining 11 players
+4: Input: 𝑇: Maximum number of steps per episode
+5: Input: 𝜃: Parameters of RL agent
+6: Initialize parameters 𝜃of RL agent
+7: for episode = 1, 2, ... do
+8:
+𝜏←∅
+9:
+for 𝑡= 0, 1, . . . ,𝑇−1 do
+10:
+Select a player 𝑝sel from SelectedTeam
+11:
+Select a player 𝑝res from ReservedTeam
+12:
+Interchange 𝑝sel and 𝑝res between SelectedTeam and
+ReservedTeam
+13:
+Calculate reward 𝑟𝑡
+14:
+if SelectedTeam has high historical scores then
+15:
+𝑟𝑡←10
+16:
+else
+17:
+𝑟𝑡←−1
+18:
+end if
+19:
+Add {SelectedTeam, 𝑝sel, 𝑝res,𝑟𝑡} to 𝜏
+20:
+end for
+21:
+Update model parameters 𝜃
+22: end for
+23: return trained policy
+a reward of +10 when it reaches a team configuration with high
+historical scores, defined as the goal state. This process is repeated
+over multiple episodes to optimize the agent’s policy.
+We use the hyperparameter 𝛼to control how close a predicted
+team’s score must be to the best team’s score in order to be classi-
+fied as a goal state. When 𝛼is close to 1, the agent is required to
+predict teams that perform almost as well as the best possible team,
+making it difficult to reach the goal state. This leads to slower train-
+ing progress and potentially lower accuracy after a fixed number of
+training timesteps. However, teams close to the dream team score
+should also be considered goal states, which effectively reduces
+noise and creates more goal states for the agent to learn from. By
+lowering 𝛼, we make it easier for the agent to receive rewards by
+accepting teams that perform 𝛼times the score of the best team.
+289
+
+
+===== PAGE 7 =====
+
+Optimizing Fantasy Sports Team Selection with Deep Reinforcement Learning
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+This results in the agent more frequently reaching the goal state,
+leading to an improvement in cumulative episodic reward and en-
+abling faster learning with improved accuracy within a limited
+training duration. However, lowering 𝛼too much allows subop-
+timal teams to be classified as goal states, which can reduce the
+quality of the teams selected by the agent. Thus, there is a trade-off
+between cumulative reward and team selection accuracy. To study
+this behavior, we observed the accuracy of team selections at fixed
+training intervals for different values of 𝛼(see Fig. 4). Our goal is
+to select an 𝛼as close as possible to 1 without degrading the RL
+agent’s training performance, and accordingly, we selected 0.8 as
+the value for the hyperparameter 𝛼.
+In this study, we used the Stable-Baselines3 [12] library to create
+and train our reinforcement learning (RL) agents. The computa-
+tional tasks were executed on the Databricks platform, employing
+multiple GPUs to facilitate distributed training. A four-fold cross-
+validation approach was adopted to train and validate the models.
+We ensure that both the training and validation sets respect the
+temporal ordering of the data. In each fold of cross-validation, the
+validation data consists of rounds that occur after the rounds in the
+training data. A suitable temporal gap between the training and
+validation data is maintained. This is done to ensure that no future
+data is used to train the model, thereby avoiding data leakage. For
+example, in a given validation-fold, if rounds from timesteps 𝑡0 to 𝑡4
+are used for training, then rounds from 𝑡5 to 𝑡6 are used for valida-
+tion. A suitable gap (timesteps 𝑡4 to 𝑡5) is maintained between the
+training and validation rounds. In the next fold, rounds 𝑡0 to 𝑡5 are
+used for training, and rounds from 𝑡6 to 𝑡7 are used for validation,
+and so on.
+Figure 3 shows the cumulative reward received by the Proxi-
+mal Policy Optimization (PPO) agent across 10000 episodes during
+training. The y-axis represents the cumulative reward, while the
+x-axis represents the number of episodes. The cumulative reward
+is low initially and as training progresses, the cumulative reward
+steadily increases and stabilizes, demonstrating that the agent is
+effectively learning to maximize the reward. The fluctuations in
+the reward during training indicates the variability in the quality
+of the initial teams.
+To validate the performance of the trained agents, we compared
+the agent-predicted teams with baseline machine learning models,
+specifically Support Vector Machine (SVM) and Random Forest (RF)
+classifiers. The SVM classifier was trained using an RBF kernel with
+the default regularization parameter value of 𝐶= 1. The Random
+Forest model was trained using 100 trees with a maximum depth of
+10. For both baseline models, hyperparameters were chosen using
+the grid-search method on cross-validation datasets. We also com-
+pared the performance of the RL agent-predicted teams with other
+popular team creation strategies. These strategies included creating
+teams based on the best-performing players from the last match
+and selecting players with the highest selection percentage by fan-
+tasy users in the current round (at the time of prediction, before
+round-lock). The comparative results are detailed in Table ??. The
+table shows a comparison of team performance using traditional
+team creation methods (Previous Performance and Player
+The comparison reveals that while the SVM and Random Forest
+models generally outperform traditional methods like Previous Per-
+formance and Player % Selection, their performance is still inferior
+to the RL agents. In general, users in the top 40th percentile win
+some rewards in the game. Notably, the teams generated by our RL
+agents consistently placed above the 60th percentile, on average,
+suggesting that users have a higher likelihood of winning if they
+utilize the RL agent for team creation in any round. The results
+also indicate that the PPO agent consistently outperforms both the
+baseline models and the DQN agent, demonstrating its effectiveness
+in selecting higher-performing teams.
+This suggests that while machine learning models can capture
+some aspects of optimal team selection, reinforcement learning
+agents are better equipped to handle the complexity of sequential
+decision-making and long-term planning. The PPO agent consis-
+tently achieved the highest scores across all cross-validation sets,
+followed closely by the DQN agent, demonstrating the advantage
+of using RL for dynamic team selection.
+To further validate the model performance, we checked the pre-
+dicted team scores wrt the actual dream team scores for any given
+test round(Figure 5). The figure shows the density plots for the ratio
+of the predicted team score to the actual dream team score for the
+corresponding round. The different plots (a, b, c, and d) in the figure
+represents four different cross-validation datasets. Each plot in the
+figure show the distribution of the ratio generated by a random
+agent (green-shaded curve) and by the trained agent (blue-shaded
+curve). Each plot illustrates how the density shifts towards higher
+ratios post-training, indicating an improved performance of the
+agent in selecting teams with scores closer to the best possible team
+score.
+5
+Conclusions & Discussions
+In this paper, we presented a novel approach to fantasy team cre-
+ation using deep reinforcement learning, specifically focusing on
+the application of the Deep Q-Learning (DQN) and the Proximal
+Policy Optimization (PPO) agents. Our method effectively lever-
+ages historical player performance data to create teams with a
+higher likelihood of winning. Through extensive experimentation,
+our results indicate a significant shift in the distribution of team
+scores towards higher percentiles post-training, demonstrating an
+increased likelihood of the teams selected by our model ending
+within the winning zone (above the 60th percentile). This trend
+is consistently observed across multiple cross-validation datasets,
+suggesting that the agent’s training has effectively improved its
+ability to select higher-performing teams.
+Our model’s performance was benchmarked against traditional
+team creation techniques, which are widely used in the fantasy
+sports community. Our model have shown significant improve-
+ment over these traditional team creation techniques. This improve-
+ment can be attributed to the agent’s ability to recognize patterns
+in player performance and make unbiased team selections. Unlike
+human users who might have inherent biases towards or against cer-
+tain players, ML models can evaluates players purely based on their
+potential to maximize the team’s success. This not only removes
+the emotional component of team selection but also enhances the
+overall quality of the team.
+One of the key implications of our work is its potential to engage
+new users in fantasy sports. By providing new users with a strong
+baseline team, they can have an improved gaming experience, which
+290
+
+
+===== PAGE 8 =====
+
+CODS-COMAD Dec ’24, December 18–21, 2024, Jodhpur, India
+Shamik Bhattacharjee, Nilesh Patil, Kamlesh Marathe, and Hitesh Kapoor
+could enhance user retention and satisfaction. Additionally, our
+model serves as a useful tool for less experienced users, providing
+them with a competitive edge in fantasy leagues. While this paper
+has focused primarily on cricket, the underlying principles of our
+method have broader applicability across various fantasy sports.
+This flexibility makes our model a versatile tool for the fantasy
+sports domain.
+Future work could explore several avenues for enhancing the
+model’s performance further. For instance, integrating real-time
+player performance data could enable dynamic team adjustments,
+allowing for even more responsive and accurate team selections.
+Additionally, exploring other reinforcement learning techniques or
+hybrid models could potentially yield even better results.
+References
+[1] Ryan Beal, Timothy J Norman, and Sarvapali D Ramchurn. 2020. Optimising
+daily fantasy sports teams with artificial intelligence. International Journal of
+Computer Science in Sport 19, 2 (2020), 21–35.
+[2] Nicholas Bonello, Joeran Beel, Seamus Lawless, and Jeremy Debattista. 2019.
+Multi-stream data analytics for enhanced performance prediction in fantasy
+football. arXiv preprint arXiv:1912.07441 (2019).
+[3] Greg Brockman, Vicki Cheung, Ludwig Pettersson, Jonas Schneider, John
+Schulman, Jie Tang, and Wojciech Zaremba. 2016.
+OpenAI Gym.
+arXiv:arXiv:1606.01540 http://arxiv.org/abs/1606.01540
+[4] Rory Bunker and Teo Susnjak. 2022. The application of machine learning tech-
+niques for predicting match results in team sport: A review. Journal of Artificial
+Intelligence Research 73 (2022), 1285–1322.
+[5] Team CredAble. 2023. IPL to Drive a Surge in Revenue for Fantasy Gaming
+Platforms. https://www.credable.in/insights-by-credable/business-insights/how-
+ipls-growing-popularity-has-transformed-indian-cricket-economics/. Accessed:
+November 18, 2024.
+[6] Deloitte. 2023.
+India’s Fantasy Sports Industry to Grow at 33%
+CAGR.
+https://www2.deloitte.com/in/en/pages/technology-media-and-
+telecommunications/articles/Fantasy-Sports-2023.html. Accessed: November 18,
+2024.
+[7] Timothy P Lillicrap, Jonathan J Hunt, Alexander Pritzel, Nicolas Heess, Tom Erez,
+Yuval Tassa, David Silver, and Daan Wierstra. 2015. Continuous control with
+deep reinforcement learning. arXiv preprint arXiv:1509.02971 (2015).
+[8] Ian MacDow. 2018. Deep Reinforcement Learning for Drafting My Fantasy Foot-
+ball Team. web.stanford.edu/class/archive/cs/cs221/cs221.1192/2018/restricted/
+posters/macdow/poster.pdf. Stanford CS221 Class Archive.
+[9] Niall McCarthy. 2017.
+The Most Popular Spectator Sports World-
+wide. https://www.statista.com/chart/10042/the-most-popular-spectator-sports-
+worldwide/. Accessed: November 18, 2024.
+[10] Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis
+Antonoglou, Daan Wierstra, and Martin Riedmiller. 2013. Playing atari with deep
+reinforcement learning. arXiv preprint arXiv:1312.5602 (2013).
+[11] Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A Rusu, Joel Veness,
+Marc G Bellemare, Alex Graves, Martin Riedmiller, Andreas K Fidjeland, Georg
+Ostrovski, et al. 2015. Human-level control through deep reinforcement learning.
+nature 518, 7540 (2015), 529–533.
+[12] Antonin Raffin, Ashley Hill, Adam Gleave, Anssi Kanervisto, Maximilian Ernestus,
+and Noah Dormann. 2021. Stable-baselines3: Reliable reinforcement learning
+implementations. Journal of Machine Learning Research 22, 268 (2021), 1–8.
+[13] Vimal Rajesh, P Arjun, Kunal Ravikumar Jagtap, CM Suneera, and Jay Prakash.
+2022. Player recommendation system for fantasy premier league using machine
+learning. In 2022 19th International Joint Conference on Computer Science and
+Software Engineering (JCSSE). IEEE, 1–6.
+[14] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+2017. Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347
+(2017).
+[15] D Silver et al. 2016. Mastering the game of go with deep reinforcement learning
+and tree search. Nature 529, 7587 (2016), 484–504.
+[16] Richard S Sutton and Andrew G Barto. 2018. Reinforcement learning: An intro-
+duction. MIT press.
+[17] Richard S Sutton, David McAllester, Satinder Singh, and Yishay Mansour. 1999.
+Policy gradient methods for reinforcement learning with function approximation.
+Advances in neural information processing systems 12 (1999).
+291

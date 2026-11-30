@@ -1,0 +1,2666 @@
+SOURCE: C:\Users\Garrett\Downloads\fcomp-8-1883327.pdf
+NAME: fcomp-8-1883327.pdf
+SHA256: 870dfacab5a19dcbcf0d3efe5032d7f9b17cd097973b4b3d775f3b8bd69b193f
+TOPIC: other
+PAGES_IN_MANIFEST: 20
+EXTRACTED_CHARS: 120936
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+TYPE Systematic Review
+PUBLISHED 18 September 2026
+DOI 10.3389/fcomp.2026.1883327
+OPEN ACCESS
+EDITED BY
+Ekaterina Glebova,
+Université Paris-Saclay, France
+REVIEWED BY
+Yan Zhou,
+Hohai University, China
+Dejan Ratomir Daši´c,
+Union Nikola Tesla University, Serbia
+*CORRESPONDENCE
+David Escobar-Castillejos
+descobarc@up.edu.mx
+RECEIVED 16 May 2026
+REVISED 19 August 2026
+ACCEPTED 21 August 2026
+PUBLISHED 18 September 2026
+CITATION
+Gregori A, Reyes-Pedroza I,
+Barrera-Animas AY, Noguez J and
+Escobar-Castillejos D (2026) Forecasting
+sports outcomes through machine
+learning. Front. Comput. Sci. 8:1883327.
+doi: 10.3389/fcomp.2026.1883327
+COPYRIGHT
+© 2026 Gregori, Reyes-Pedroza,
+Barrera-Animas, Noguez and
+Escobar-Castillejos. This is an
+open-access article distributed under the
+terms of the Creative Commons
+Attribution License (CC BY). The use,
+distribution or reproduction in other
+forums is permitted, provided the
+original author(s) and the copyright
+owner(s) are credited and that the
+original publication in this journal is
+cited, in accordance with accepted
+academic practice. No use, distribution
+or reproduction is permitted which does
+not comply with these terms.
+Forecasting sports outcomes
+through machine learning
+Andres Gregori1, Ivan Reyes-Pedroza1, Ari Yair Barrera-Animas1,
+Julieta Noguez2 and David Escobar-Castillejos1*
+1Facultad de Ingeniería, Universidad Panamericana, México City, Mexico, 2Facultad de Ingeniería,
+Universidad Nacional Autónoma de México, México City, Mexico
+Introduction: Machine learning has increasingly been applied to forecast sports
+outcomes, assess player performance, estimate injury risk, and model in-
+game events, yet the reported evidence remains fragmented across sports and
+validation practices.
+Methods: To address this fragmentation, this systematic review followed PRISMA
+2020 reporting principles and analyzed 118 English-language journal articles
+published between 2020 and 2025 in Scopus and Web of Science, coding each
+study by prediction domain, sport discipline, algorithm family, dataset type,
+evaluation metric, and validation approach.
+Results:
+Match outcome prediction and player performance assessment
+accounted for most studies, whereas injury prediction and in-game event
+forecasting were less frequent and drew on smaller per-domain samples.
+Random Forest, Gradient Boosting, XGBoost, Support Vector Machines, Neural
+Networks, and Logistic Regression were the most common methods: ensemble
+models predominated in structured tabular datasets, whereas deep learning
+was concentrated in video, tracking, temporal, and multimodal contexts.
+Reported performance was diﬃcult to compare directly because studies used
+heterogeneous metrics, partitions, datasets, and validation schemes.
+Discussion: These patterns indicate that data access, task design, and validation
+quality matter as much as algorithm choice; future work should therefore
+prioritize open benchmarks, external validation, and causal modeling, while
+privacy-aware data governance, uncertainty estimation, and interpretability
+remain underdeveloped priorities for the ﬁeld.
+KEYWORDS
+injury prediction, machine learning, outcome prediction, player performance prediction,
+predictive modeling, sports analytics, sports forecasting, systematic review
+1 Introduction
+Over the past two decades, data-driven decision-making has changed how sports
+organizations interpret performance and strategy. Early work in sports analytics
+was largely descriptive, focusing on collecting performance indicators and match
+statistics to support tactical and managerial decisions (Mondello and Kamke, 2014;
+Passﬁeld and Hopker, 2017; Boulier and Stekler, 1999; Boulier et al., 2010). Later studies
+introduced data mining and predictive methods as tools for turning sport data
+into operational knowledge (Passﬁeld and Hopker, 2017; Delen et al., 2012). Subsequent
+work extended analytics into performance optimization, dynamic pricing, and fan
+engagement (Mondello and Kamke, 2014; Boulier et al., 2006; Hubáˇcek and Šír, 2023). The
+research problem now concerns the reliability of these models under small samples,
+Frontiers in Computer Science
+01
+frontiersin.org
+
+
+===== PAGE 2 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+uneven data access, and a sport-speciﬁc context, rather than the
+feasibility of modeling sports data.
+Wearable sensors, tracking systems, and mobile platforms
+now produce continuous performance data (Morgulev et al., 2018).
+These systems allow continuous monitoring beyond laboratory
+settings and into training and competition. However, the same
+expansion has made it harder to evaluate model development.
+Wearable sensors, tracking systems, social media data, contextual
+metadata, and manually coded events diﬀer in scale, reliability,
+and sampling frequency. Recent studies, therefore, emphasize
+data integration, validity checks, and interpretability as persistent
+barriers to useful sports analytics (Mˇanescu, 2025; Meyer et al.,
+2024). These barriers matter because models used by coaches,
+medical staﬀ, and analysts are often judged by reported accuracy
+even when the underlying data pipeline is only partly visible.
+Methodological development in sports research parallels
+work
+in
+epidemiology
+and
+performance
+science,
+where
+quantitative models address injury incidence and workload
+(Wasserman et al., 2018). Structured surveillance systems and
+longitudinal performance data have expanded the evidence base
+for identifying risk factors and optimizing athlete health, linking
+sports medicine and applied AI.
+Recent studies have increasingly used artiﬁcial intelligence
+(AI)
+and
+machine
+learning
+(ML)
+to
+model
+performance,
+forecast
+outcomes,
+and
+estimate
+injury
+susceptibility
+(Chmait and Westerbeek, 2021; Leckey et al., 2025). ML methods
+can represent nonlinear and multivariate relationships that are
+diﬃcult to capture with traditional statistical models. Deep learning
+has been used for video, sensor, and contextual inputs, especially
+when the task requires temporal or multimodal representation
+learning
+(Jia et al.,
+2025).
+As
+Apostolou and Tjortjis
+(2019)
+observed, ML algorithms can model interdependencies between
+players and teams that linear models miss.
+Nevertheless, persistent methodological issues continue to limit
+the robustness and generalizability of current research. Many ML
+studies rely on small, domain-speciﬁc datasets and inconsistent
+validation strategies. Simultaneously, model evaluation practices
+often conﬂate the assessment of algorithms with the evaluation
+of the sports indicators derived from them. Davis et al. (2024)
+emphasizes that sports data possess challenges that require
+specialized evaluation protocols distinct from those used in other
+ML domains. Similarly, Morgulev and Lebed (2024) argues that the
+traditional reliance on key performance indicators is insuﬃcient
+to capture the multidimensional and situational aspects of athletic
+behavior, calling for conceptual models that integrate context,
+cognition, and dynamics of sports performance.
+The integration of wearable technologies and Internet of Things
+systems introduces new opportunities and challenges for data
+acquisition, privacy, and model interpretability (Seckin et al., 2023).
+As noted by Singh (2020), the practical value of sports analytics
+depends on aligning model development with athlete privacy,
+health, and consent.
+These concerns about consent, interpretability, and athlete
+welfare sit at the center of how recent work frames the sport
+industry as a whole. Glebova and Madsen (2024) describe a twin
+transformation in sport management, in which digitalization and
+sustainability advance as a single strategic problem rather than as
+parallel programs, and argue that digital tools produce value only
+when their social and environmental consequences are planned
+alongside their technical performance. Madsen and Glebova (2025)
+extend that reasoning into Sports Industry 5.0, a framework that
+moves past the eﬃciency and automation emphasis of Sports
+4.0 and treats human-centricity, resilience, and equitable access
+as design requirements rather than as corrections applied after
+deployment. Predictive models are one of the settings in which
+those requirements are tested, since an injury-risk model informs
+return-to-play decisions, a performance model can shape selection
+and contract negotiations, and both are built from data collected on
+athletes. Whether such systems can be trusted therefore depends on
+validation quality, uncertainty reporting, and data governance as
+much as on reported accuracy. Mapping how those practices are
+currently handled across prediction tasks, sports disciplines, and
+algorithm families is a precondition for judging whether machine
+learning in sport meets the human-centered standard that this
+literature proposes.
+Several prior reviews have already mapped parts of this
+literature, but each is narrower in scope than the synthesis
+attempted here. Wunderlich and Memmert (2021) produced one of
+the earliest structured overviews of sports outcome forecasting, but
+that review is conceptual and pre-dates the widespread adoption
+of machine learning, focusing instead on classical statistical rating
+systems and the distinction between systematic and unsystematic
+variance in results. van Eetvelde et al. (2021) and Jiang et al. (2022)
+reviewed machine learning applications speciﬁcally for injury
+risk, the former cataloging tree-based, support-vector, and neural-
+network classiﬁers for injury prediction across sports, and the latter
+narrowing further to workload-injury relationships in professional
+soccer; neither considers match outcome, player performance, or
+in-game event prediction. Glattke et al. (2022) and Dolson et al.
+(2022) are clinically oriented reviews of rehabilitation protocols
+and wearable sensor technology, respectively, and do not evaluate
+predictive modeling pipelines or algorithmic benchmarking at
+all. To the authors’ knowledge, no existing review synthesizes
+machine learning applications across match outcome, player
+performance, injury, and in-game event prediction within a
+single, journal-restricted evidence base spanning 2020 to 2025.
+The present review addresses this gap by using a shared
+coding scheme, comparable across the four domains, to trace
+how algorithm choice, dataset modality, and validation practice
+vary by prediction task and sport discipline (see Section 4.3,
+“Comparison with prior work,” for a detailed contrast with each of
+these reviews).
+This systematic review aims to analyze recent applications
+of
+machine
+learning
+in
+sports
+forecasting,
+identify
+the
+predominant
+prediction
+tasks,
+algorithmic
+techniques,
+and
+represented
+disciplines,
+and
+highlight
+methodological
+gaps
+and emerging trends. The following research questions guided
+this synthesis:
+Frontiers in Computer Science
+02
+frontiersin.org
+
+
+===== PAGE 3 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+1. RQ1: What types of machine learning models have been
+applied to predictive tasks in sports, including match outcomes,
+in-game events, injury prediction, and player performance?
+2. RQ2:
+Which
+machine
+learning
+models
+demonstrate
+consistent
+predictive
+performance
+across
+diﬀerent
+sports disciplines?
+3. RQ3: What performance metrics are most frequently used to
+evaluate predictive models within each assessment category?
+The remainder of the paper is organized as follows. Section 2
+outlines the review protocol, search strategy, inclusion criteria, and
+data extraction process. Section 3 presents the results across four
+analytical dimensions: research topics, temporal publication trends,
+sports disciplines, and algorithmic techniques. Section 4 interprets
+the ﬁndings in relation to the research questions, compares them
+with prior literature, and discusses implications for both research
+and practice. Finally, Section 5 summarizes the main insights and
+outlines priorities for advancing reproducibility, transparency, and
+cross-disciplinary collaboration in sports forecasting research.
+2 Methods
+This systematic review was conducted in accordance with the
+Preferred Reporting Items for Systematic Reviews and Meta-Analyses
+(PRISMA 2020) statement (Page et al., 2021). The procedure
+followed the PRISMA 2020 phases (identiﬁcation, screening,
+eligibility, and inclusion) to ensure a replicable and transparent
+selection process. This framework was chosen for its emphasis
+on methodological transparency, reproducibility, and complete
+reporting in evidence-based research. The review protocol was
+deﬁned by the authors before the searches were executed and
+is reported in full in Sections 2.1–2.4; it was not deposited in
+PROSPERO or another prospective registry.
+The review aimed to identify and analyze the most frequently
+used machine learning algorithms applied to predictive modeling
+in sports across four primary categories: (a) match outcome
+prediction, (b) in-game event prediction, (c) injury prediction, and
+(d) player performance prediction. These categories were selected
+for their methodological distinctiveness and relevance to the ﬁeld
+of sports analytics. Match outcome prediction is a foundational area
+of study within predictive modeling. Injury prediction contributes
+directly to athlete health management and the development
+of eﬀective prevention strategies. Player performance prediction
+supports data-driven talent evaluation and optimization of athletic
+capabilities. In contrast, in-game event prediction reﬂects recent
+advancements in real-time data processing and event modeling
+enabled by large-scale data collection systems.
+2.1 Information sources and search
+strategy
+Two databases, Scopus and Web of Science, were selected
+because both function as multi-publisher citation indexes covering
+peer-reviewed journal literature across computer science, sports
+analytics, and machine learning. Scopus and Web of Science are
+not single-publisher repositories; both aggregate journal output
+TABLE 1 Search strings used across databases.
+Database
+Search string
+Scopus
+TITLE-ABS-KEY(“machine learning” AND sports AND
+prediction) AND PUBYEAR > 2019 AND PUBYEAR < 2026
+AND DOCTYPE(ar) AND LANGUAGE(english)
+Web of
+Science
+TS = (“machine learning” AND sports AND prediction) AND
+PY = (2020–2025) AND DT = (Article) AND LA = (English)
+from the major scientiﬁc publishers active in this ﬁeld, including
+Elsevier, Springer Nature, Wiley, Taylor & Francis, SAGE, MDPI,
+Frontiers, IEEE, and ACM. Journal articles published in IEEE titles
+(for example, IEEE Transactions on Pattern Analysis and Machine
+Intelligence and IEEE Access) and in ACM titles (for example,
+ACM Transactions on Intelligent Systems and Technology) were
+therefore eligible for retrieval through the search strings reported
+in Table 1. The journal-only scope of this review introduced
+two speciﬁc exclusions. Conference proceedings indexed primarily
+through IEEE Xplore, ACM Digital Library, or DBLP fall outside
+the eligibility criteria of this review, which restricted the corpus to
+peer-reviewed journal articles with full methodological reporting.
+Preprints hosted on arXiv and clinical studies indexed only in
+PubMed without cross-listing in Scopus or Web of Science may
+also be absent. Google Scholar was not used as a primary source
+because it includes gray literature and duplicates that complicate
+reproducible retrieval. Two complementary Boolean search strings
+were applied, each adapted to the syntax of the corresponding
+database (see Table 1). The complete process of searching for
+articles and processing them was carried out from July 1 to
+September 16, 2025.
+2.2 Eligibility criteria
+All records retrieved from the initial search were reviewed for
+alignment with the research questions and compliance with the
+predeﬁned eligibility criteria.
+The inclusion criteria for this systematic review were:
+• Studies published between January 2020 and June 2025
+(inclusive), reﬂecting all articles available in the databases at
+the time of the search conducted on July 1, 2025.
+• Full-text
+journal
+articles
+written
+in
+English,
+allowing
+assessment of research methods and ﬁndings.
+• Peer-reviewed publications that apply machine learning or
+predictive analytics techniques to forecast sports-related
+outcomes, including match results, in-game events, injury
+likelihood, or player performance.
+• Studies that provide suﬃcient methodological detail to
+enable evaluation of model design, data characteristics, and
+validation procedures.
+• Articles reporting quantitative performance results using
+recognized evaluation metrics (e.g., accuracy, precision, recall,
+F1-score, RMSE, or equivalent measures).
+These inclusion standards were designed to ensure that
+all
+selected
+studies
+provided
+methodological
+transparency,
+Frontiers in Computer Science
+03
+frontiersin.org
+
+
+===== PAGE 4 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+quantitative validation, and empirical relevance to the predictive
+modeling of sports outcomes.
+The exclusion criteria were:
+• Studies that are not centered on predictive modeling or
+machine learning applications within sports contexts.
+• Publications outside the deﬁned time frame (pre-2020 or post-
+2025) or published in languages other than English.
+• Non-peer-reviewed
+works,
+including
+preprints,
+theses,
+reports, book chapters, and conference abstracts, that lack
+complete methodological documentation.
+• Studies without predictive modeling relevance, that is, those
+that do not implement machine learning techniques to
+forecast observable sports outcomes such as match results,
+in-game events, injury occurrences, or player performance.
+• Studies
+focusing
+primarily
+on
+economic,
+ﬁnancial,
+or
+administrative forecasting (e.g., revenues, ticket sales, or
+expenditures) were excluded.
+• Studies lacking quantitative performance evaluation or
+model validation metrics, including those that do not
+report
+accuracy,
+precision,
+recall,
+F1-score,
+RMSE,
+or
+equivalent measures, or that fail to describe validation and
+comparison procedures in suﬃcient detail to support cross-
+study reproducibility.
+2.3 Data extraction and synthesis
+For each included study, relevant data were systematically
+extracted and organized using a predeﬁned coding structure.
+Extracted variables included: (a) prediction category (match
+outcome,
+in-game
+event,
+injury
+prediction,
+or
+player
+performance), (b) machine learning algorithm(s) applied, (c)
+dataset characteristics, (d) performance metrics, and (e) sport
+discipline analyzed.
+The extracted data were synthesized through descriptive
+and thematic analysis to identify recurring methodological
+patterns, algorithmic preferences, and performance trends across
+studies. The explanatory synthesis summarized the distribution of
+publications by topic, year, and sport discipline, while the thematic
+analysis focused on the most frequently used machine learning
+algorithms and evaluation metrics across categories. A quantitative
+meta-analysis was not conducted because the included studies
+diﬀered in their prediction targets, sports disciplines, sampling
+units, validation designs, and metric deﬁnitions. In several cases,
+the same metric was calculated across diﬀerent train-test splits,
+season partitions, or class-balance conditions, making pooled
+estimates diﬃcult to interpret.
+2.4 Methodological appraisal
+The methodological appraisal was embedded in the eligibility
+and extraction process rather than implemented as a separate
+numerical risk-of-bias score. Each full-text article was checked
+for the presence of a clearly deﬁned prediction task, suﬃcient
+description of the data source, identiﬁcation of the algorithm or
+algorithms used, reporting of at least one quantitative performance
+metric, and description of validation or comparison procedures.
+Studies that did not provide suﬃcient information to assess these
+elements were excluded during the full-text assessment.
+This appraisal should be interpreted as a methodological
+screening procedure, not as a formal risk-of-bias instrument. The
+review did not assign study-level quality scores, did not weight
+ﬁndings by risk of bias, and did not pool model performance
+statistically. The synthesis therefore emphasizes patterns in model
+use, reported metrics, and validation practices rather than deﬁnitive
+comparative eﬀect estimates.
+A formal, validated risk-of-bias instrument was deliberately
+not applied, for three reasons. First, established tools such as
+PROBAST were developed for clinical prediction models with a
+single outcome type and a comparatively homogeneous set of
+design choices; they do not map cleanly onto a corpus that spans
+four distinct prediction tasks (match outcome, player performance,
+injury, and in-game events), heterogeneous label types (binary,
+multi-class, and continuous), and data modalities ranging from
+season-level tabular statistics to video and sensor streams. Applying
+a single generic checklist across this range risked producing scores
+that looked precise but were not meaningfully comparable across
+domains. Second, no risk-of-bias instrument speciﬁcally validated
+for machine learning sports-prediction studies currently exists in
+the methodological literature, so any instrument used would itself
+require ad hoc adaptation and validation, which was outside the
+scope of this review. Third, retrospectively scoring 118 studies
+against even an adapted instrument would require re-reading
+each full text for design details, such as validation/cross-validation
+procedure, class balance, and external validation, that are not
+uniformly reported and, in many cases, are not extractable from
+the published text alone; a partially completed or inconsistently
+applied instrument would risk conveying false precision rather
+than genuine quality discrimination. This absence is a substantive
+limitation of the current evidence base as much as of this review;
+the issue is revisited, together with concrete recommendations for
+reproducibility, external validation, and bias reporting, in Section 4.
+3 Results
+3.1 Search results and study selection
+The search and review procedures followed the predeﬁned
+protocol. Table 2 summarizes the timeline of key stages in
+the review process, while Figure 1 illustrates the document
+identiﬁcation, screening, and inclusion process following the
+PRISMA 2020 structure.
+The systematic search yielded 978 records, of which 531 were
+retrieved from Scopus and 447 from Web of Science. After removing
+18 retracted publications and 580 duplicate records, 380 unique
+studies remained for screening. Nineteen review articles were
+excluded, leaving 361 records for title and abstract screening.
+During this phase, 213 records were excluded for failing to meet
+the inclusion criteria, leaving 148 articles for full-text assessment.
+After applying the methodological eligibility checks and verifying
+alignment with the deﬁned research questions, 30 additional
+Frontiers in Computer Science
+04
+frontiersin.org
+
+
+===== PAGE 5 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+studies were excluded. Consequently, 118 articles met all eligibility
+standards and were included in the ﬁnal synthesis.
+The full extraction table for the 118 included studies is
+provided as Supplementary Table S1. It reports the sport discipline,
+prediction target, algorithm, metric, result, and dataset type for
+TABLE 2 Timeline of the search and review process.
+Stage
+Description
+Period
+Search string
+formulation
+Pilot testing of keywords and
+Boolean operators
+27 June 2025
+Database
+querying
+Scopus and Web of Science
+searches
+1 July 2025
+Screening
+Title and abstract relevance check
+15 July 2025
+Full-text review
+Eligibility and quality appraisal
+1 August 2025
+Data extraction
+Coding and thematic synthesis
+16
+September
+2025
+each study, with continuation rows used when a study reports
+multiple algorithms.
+3.2 Findings and interpretation
+3.2.1 Research focus areas
+The analysis of research topics revealed four primary areas
+of focus across the included studies: match outcome prediction,
+player performance analysis, injury prediction, and in-game event
+forecasting (Table 3). Among these, match outcome prediction
+emerged as the dominant theme, accounting for 42% of the
+reviewed literature (n = 50). This prominence reﬂects the centrality
+of outcome forecasting in sports analytics, where predictive models
+estimate the probability of victory or defeat based on historical,
+contextual, and team-level variables. Studies in this category
+typically employ classiﬁcation algorithms on tabular or event-based
+datasets, often emphasizing model accuracy, interpretability, and
+adaptability across diﬀerent leagues and seasons.
+FIGURE 1
+PRISMA 2020 ﬂow diagram of the document identiﬁcation and selection process.
+Frontiers in Computer Science
+05
+frontiersin.org
+
+
+===== PAGE 6 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+TABLE 3 Distribution of research topics across the reviewed studies (n = 118).
+Category
+Number of
+reports
+Proportion (%)
+Match outcome prediction
+50
+42%
+Player performance
+34
+29%
+Injury prediction
+25
+21%
+In-game events
+9
+8%
+Categories follow the coding scheme described in Section 2. Match outcome prediction
+covers studies that forecast binary or multi-class match outcomes. Player Performance covers
+studies estimating individual indicators such as workload, eﬃciency, fatigue, or expected
+contribution. Injury prediction encompasses studies that estimate injury risk or occurrence
+using biomechanical, physiological, or workload variables. In-game events covers studies
+that forecast within-match events, such as scoring actions, possession changes, or tactical
+sequences, using spatiotemporal or video data.
+Player performance analysis was the second most prevalent
+topic, accounting for 29% of the included studies (n = 34). This
+category explores the use of machine learning to assess or forecast
+athlete-speciﬁc indicators such as physical workload, positional
+eﬃciency, tactical contribution, or expected performance rating.
+Such models frequently incorporate multimodal data streams,
+including physiological, biomechanical, and positional features, to
+identify talent, predict fatigue, and guide individualized training
+interventions. The growing use of player tracking and sensor-based
+systems has accelerated this research direction, enabling more
+granular, personalized analytics.
+Injury prediction accounted for 21% of the reviewed corpus
+(n = 25), a share that shows sustained attention to athlete
+safety and workload management. These studies integrate variables
+such as biomechanical load, heart rate, acceleration metrics, or
+match frequency to identify risk patterns and support preventive
+interventions. Despite its growing consistency, methodological
+diversity remains high, reﬂecting diﬀerences in data quality and
+labeling standards across sports disciplines.
+Finally, in-game event forecasting was the least represented
+topic (8%, n = 9). This area focuses on predicting dynamic events
+in a match, such as goal events, possession changes, or tactical
+sequences, using spatiotemporal or video-derived data. The scarcity
+of studies in this category likely reﬂects the computational demands
+and real-time constraints of sequence modeling, which require
+extensive labeled datasets and specialized architectures.
+Table 4 shows that sports analytics research remains primarily
+focused on performance and outcomes. At the same time,
+emerging work on in-game events and player-centered models
+indicates
+a
+shift
+toward
+frameworks
+that
+link
+contextual,
+tactical, and physiological information to performance and
+strategic decision-making.
+3.2.2 Temporal distribution of publications
+The temporal distribution of publications between 2020 and
+2025 revealed a consistent upward trajectory in research output,
+culminating in a clear peak in 2024 (Figure 2). Overall, the
+number of studies increased from 12 in 2020 to 26 in 2025,
+with moderate ﬂuctuations reﬂecting evolving research priorities,
+data accessibility, and funding trends within the global sports
+analytics community.
+In 2020, publications were primarily concentrated on match
+outcome prediction (n = 6), with smaller contributions addressing
+player performance (n = 2), injury prediction (n = 2), and in-
+game events (n = 2). Exploratory studies and baseline comparisons
+of traditional machine learning models characterized the early
+phase of the decade. By 2021, research activity expanded to 17
+total studies, driven mainly by outcome prediction (n = 8) and
+a growing number of injury modeling investigations (n = 4).
+These studies began incorporating contextual and workload-based
+variables, reﬂecting an early convergence of machine learning and
+sports science.
+Output decreased slightly in 2022 (n = 13), but the range
+of prediction tasks diversiﬁed, suggesting that the ﬁeld was
+transitioning from conceptual exploration to methodological
+specialization. In 2023, the number of studies increased again (n =
+19), with match outcome prediction (n = 9) and injury forecasting
+(n = 4) remaining the most prominent areas of focus. The most
+notable surge occurred in 2024 (n = 31), with expansions in player
+performance studies (n = 14) and match outcome modeling (n =
+11). This sharp rise coincided with the proliferation of accessible
+open datasets, the growth of sports data competitions, and the
+increased adoption of athlete-tracking technologies.
+Although publication frequency slightly declined in 2025 (n
+= 26), the relative balance among categories stabilized. Player
+performance (n = 6), match outcome (n = 11), and injury
+prediction (n = 7) continued to show strong representation,
+while in-game event forecasting sustained a modest but steady
+presence. Across all years, injury prediction showed the most
+consistent trend, with an average of four studies per year,
+reﬂecting ongoing concern about athlete health and preventive
+modeling. Table 5 illustrates a research domain that has moved
+from outcome-centered modeling toward broader applications of
+machine learning in performance, health, and in-game analysis.
+3.2.3 Historical evolution of predictive methods
+Beyond the volume of publications, the reviewed corpus also
+shows a discernible progression in which algorithms were used to
+address match outcome and related prediction tasks, consistent
+with broader trends in applied machine learning. In the earliest
+years covered by this review (2020–2021), studies concentrated
+on classical statistical and simple supervised-learning approaches:
+Logistic Regression, Naive Bayes, and single Decision Trees
+appear disproportionately among the studies published in this
+period (Table 5), often used as transparent, low-data-requirement
+baselines for outcome classiﬁcation, in line with the rating-
+based and regression-oriented forecasting tradition described by
+Wunderlich and Memmert (2021). As larger and better-curated
+match- and event-level datasets became available from 2021
+onward, ensemble methods, particularly Random Forest and,
+increasingly from around 2022, Gradient Boosting and XGBoost,
+became the dominant choice, reﬂecting their favorable balance
+of predictive accuracy, tolerance for mixed and noisy tabular
+predictors, and moderate computational cost (Section 3.2.5). This
+Frontiers in Computer Science
+06
+frontiersin.org
+
+
+===== PAGE 7 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+TABLE 4 References by topic.
+Topic
+References
+Match outcome
+prediction
+Wunderlich et al., 2025; Madan et al., 2025; Lee and Kim, 2025; Guan, 2025; Yue et al., 2022; Zhao et al., 2025; Song et al., 2024; Yuan et al., 2024;
+Sudasinghe et al., 2025; Knoll and Stübinger, 2020; Chen and Cui, 2024; Huang and Li, 2021; Agrawal and Kandhway, 2024; Li et al., 2024;
+Felice and Ley, 2025; Chen et al., 2020; Bendiaf et al., 2025; Bunker et al., 2024; Men, 2022; Gao and Kowalczyk, 2021; Odet et al., 2025;
+Walsh and Joshi, 2024; Wilkens, 2021; Saw et al., 2020; Bhutada et al., 2020; Tekade et al., 2020; Migliorati, 2020; Rodrigues and Pires, 2025;
+Ceﬁs and Carpita, 2025; Awan et al., 2021; Hodge et al., 2021; Sharma et al., 2021; Ballı and Özdemir, 2021; Noel et al., 2024a; Kholkine et al., 2021;
+Gupta and Singh, 2024; Ishi et al., 2022; Shi et al., 2022; Yüceba¸s, 2022; Chitayat et al., 2024; Bai et al., 2023; Ma Y. et al., 2023; Zhao et al., 2023;
+Choi et al., 2023; Chang et al., 2023; Hitar-Garcia et al., 2023; Bahrololloomi et al., 2023; Srivastava et al., 2023; Tangniyom and Boonma, 2024;
+Yeung et al., 2024
+Player performance
+Manage et al., 2020; Zhang et al., 2025; Arık, 2023; Patil et al., 2020; Sanjaykumar et al., 2025; Chau, 2021; Mahmood et al., 2021; Liu et al., 2022;
+Xia et al., 2025; Khan et al., 2021; Ahmad et al., 2021; Albert et al., 2022; Mutawa et al., 2025; Medina-Romero et al., 2023; Chandru et al., 2025;
+Sharma et al., 2024; Ma B. et al., 2023; Tirtho et al., 2022; Srinivasan et al., 2022; Bozdˇech and Zhán˜el, 2023; Vostrikov et al., 2024; Dong, 2024;
+Gu et al., 2024; Nagovitsyn et al., 2024; Chowdhury et al., 2025; Papageorgiou et al., 2024; Oytun et al., 2024; Lakshmi et al., 2024; Noel et al., 2024b;
+Taber et al., 2024; Tam and Yao, 2024; Malikov and Kim, 2024; Markopoulou et al., 2024; Sanjaykumar et al., 2024
+Injury prediction
+Haller et al., 2023; Hecksteden et al., 2023; Lisca et al., 2021; Tsilimigkras et al., 2024; Duarte and Coppini, 2021; Pogson et al., 2020; Luu et al., 2020;
+Taborri et al., 2021; Ruiz-Pérez et al., 2021; Moore et al., 2025; Niu et al., 2025; Lyubovsky et al., 2022; Wu et al., 2022; Zilin et al., 2025;
+Mansouri et al., 2022; Huang et al., 2022; Jacob et al., 2023; Xu et al., 2023; Ackland et al., 2025; Li, 2024; Wang and Pei, 2024; Cordeiro et al., 2025;
+Ma and Guo, 2024; Lang et al., 2025; Tamimi and Tran, 2025
+In-game events
+Lampis et al., 2023; Guo et al., 2020; Ahmadalinezhad and Makrehchi, 2020; Ötting, 2021; Ogasawara et al., 2023; Macrì Demartino et al., 2025;
+Wang, 2024; Alves, 2025; Atta Mills et al., 2024
+FIGURE 2
+Temporal distribution of publications across prediction categories (2020–2025).
+shift coincides with the movement from conceptual exploration
+toward methodological specialization already noted for the
+2022 literature above. From 2023 onward, the corpus shows
+the clearest uptake of Neural Networks and their specialized
+variants, convolutional networks for video and image data, LSTMs
+and temporal convolutional networks for sequential data, and
+Transformer-style attention architectures for multimodal fusion,
+concentrated in studies with access to tracking, video, or sensor data
+rather than season-level statistics alone (Section 3.2.5).
+This progression, from statistics-based and simple classiﬁers,
+to tabular ensembles, to deep and multimodal architectures, tracks
+the growing availability of high-resolution sports data at least as
+closely as it tracks advances in modeling technique. Ensemble
+methods did not disappear as deep learning emerged; rather, they
+remained the default for tabular, season-level problems while deep
+learning was adopted selectively where richer positional, visual,
+or sensor data justiﬁed the added complexity (Section 3.2.5). The
+most recent development visible at the boundary of this review’s
+eligibility window is the emergence of large language models
+and multimodal foundation models applied to sports contexts.
+Because peer-reviewed journal studies applying these models to the
+four prediction domains examined here were not yet indexed in
+suﬃcient number in Scopus or Web of Science by the close of the
+search window (June 2025), this emerging direction is discussed
+Frontiers in Computer Science
+07
+frontiersin.org
+
+
+===== PAGE 8 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+TABLE 5 References by year published.
+Year
+References
+2020
+Luu et al., 2020; Ahmadalinezhad and Makrehchi, 2020; Pogson et al., 2020; Migliorati, 2020; Guo et al., 2020; Tekade et al., 2020; Bhutada et al., 2020;
+Patil et al., 2020; Saw et al., 2020; Chen et al., 2020; Knoll and Stübinger, 2020; Manage et al., 2020
+2021
+Ötting, 2021; Lisca et al., 2021; Duarte and Coppini, 2021; Taborri et al., 2021; Ruiz-Pérez et al., 2021; Huang and Li, 2021; Gao and Kowalczyk, 2021;
+Wilkens, 2021; Awan et al., 2021; Hodge et al., 2021; Sharma et al., 2021; Ballı and Özdemir, 2021; Kholkine et al., 2021; Chau, 2021; Mahmood et al.,
+2021; Khan et al., 2021; Ahmad et al., 2021
+2022
+Srinivasan et al., 2022; Huang et al., 2022; Mansouri et al., 2022; Tirtho et al., 2022; Wu et al., 2022; Lyubovsky et al., 2022; Yüceba¸s, 2022; Shi et al., 2022;
+Ishi et al., 2022; Albert et al., 2022; Liu et al., 2022; Men, 2022; Yue et al., 2022
+2023
+Xu et al., 2023; Srivastava et al., 2023; Bahrololloomi et al., 2023; Hitar-Garcia et al., 2023; Jacob et al., 2023; Chang et al., 2023; Choi et al., 2023;
+Bozdˇech and Zhán˜el, 2023; Zhao et al., 2023; Ogasawara et al., 2023; Ma Y. et al., 2023; Bai et al., 2023; Ma B. et al., 2023; Medina-Romero et al., 2023;
+Agrawal and Kandhway, 2024; Arık, 2023; Lampis et al., 2023; Hecksteden et al., 2023; Haller et al., 2023
+2024
+Wang, 2024; Yuan et al., 2024; Sharma et al., 2024; Bunker et al., 2024; Atta Mills et al., 2024; Taber et al., 2024; Malikov and Kim, 2024;
+Markopoulou et al., 2024; Noel et al., 2024a; Gupta and Singh, 2024; Ma and Guo, 2024; Sanjaykumar et al., 2024; Wang and Pei, 2024; Chitayat et al.,
+2024; Tam and Yao, 2024; Noel et al., 2024b; Lakshmi et al., 2024; Oytun et al., 2024; Papageorgiou et al., 2024; Li, 2024; Nagovitsyn et al., 2024;
+Yeung et al., 2024; Gu et al., 2024; Tangniyom and Boonma, 2024; Dong, 2024; Vostrikov et al., 2024; Walsh and Joshi, 2024; Li et al., 2024;
+Tsilimigkras et al., 2024; Chen and Cui, 2024; Song et al., 2024
+2025
+Wunderlich et al., 2025; Zhang et al., 2025; Lee and Kim, 2025; Guan, 2025; Sanjaykumar et al., 2025; Zhao et al., 2025; Xia et al., 2025; Moore et al.,
+2025; Niu et al., 2025; Mutawa et al., 2025; Zilin et al., 2025; Chandru et al., 2025; Bendiaf et al., 2025; Ackland et al., 2025; Odet et al., 2025;
+Cordeiro et al., 2025; Alves, 2025; Chowdhury et al., 2025; Tamimi and Tran, 2025; Macrì Demartino et al., 2025; Rodrigues and Pires, 2025;
+Ceﬁs and Carpita, 2025; Lang et al., 2025; Felice and Ley, 2025; Sudasinghe et al., 2025; Madan et al., 2025
+qualitatively as a forward-looking trend in Section 4 rather than
+quantiﬁed within the main synthesis.
+3.2.4 Sports disciplines analyzed
+The disciplinary distribution revealed that sports analytics
+research remains concentrated in a limited number of sports, with
+soccer emerging as the most extensively studied discipline (n =
+28), accounting for 24% of the total sample (Table 6). Basketball
+followed closely with 21 studies (18%), while cricket ranked third
+with 14 reports (12%). Together, these three sports account for
+more than half of all included studies, a concentration that reﬂects
+their status as data-rich, globally popular disciplines.
+A smaller body of literature addressed esports (n = 10, 8%),
+which indicates growing academic recognition of competitive
+gaming within sports analytics. Multi-sport analyses (n = 8,
+7%) often compared model transferability across disciplines
+and oﬀered evidence on algorithmic generalization and cross-
+domain feature relevance. Tennis accounted for seven studies
+(6%), while running and American football each contributed four
+(3%). The representation of these individual and niche sports
+highlights expanding eﬀorts to apply predictive frameworks beyond
+traditional team contexts.
+Less frequently represented disciplines included baseball,
+volleyball, handball, hockey, badminton, weightlifting, combat
+sports, rugby, horse racing, archery, and cycling, each represented
+by one to three studies. This distribution reveals a clear imbalance
+in favor of team-based sports, which generate extensive, structured
+datasets amenable to supervised learning and performance
+benchmarking. The scarcity of research in individual sports
+TABLE 6 Distribution of sports disciplines across the reviewed studies.
+Discipline
+Number of
+reports
+Proportion (%)
+Soccer
+28
+24%
+Basketball
+21
+18%
+Cricket
+14
+12%
+Esports
+10
+8%
+Multiple sports
+8
+7%
+Tennis
+7
+6%
+Running
+4
+3%
+American football
+4
+3%
+Athletics
+3
+3%
+Weightlifting
+2
+2%
+Badminton
+2
+2%
+Handball
+2
+2%
+Baseball
+2
+2%
+Hockey
+2
+2%
+Shooting
+1
+<1%
+Horse racing
+1
+<1%
+Rugby
+1
+<1%
+Gaelic football
+1
+<1%
+Yoga
+1
+<1%
+Cycling
+1
+<1%
+Combat sports
+1
+<1%
+Archery
+1
+<1%
+Volleyball
+1
+<1%
+Frontiers in Computer Science
+08
+frontiersin.org
+
+
+===== PAGE 9 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+likely reﬂects limited data availability, smaller sample sizes, and
+inconsistent performance metrics across events or athletes.
+These
+discrepancies
+show
+how
+data
+accessibility
+and
+standardization shape research patterns. Team sports such as
+soccer and basketball beneﬁt from event-capture systems, publicly
+available
+databases,
+and
+commercial
+analytics
+partnerships,
+which support reproducible model development. In contrast,
+individual sports often rely on proprietary sensor systems or
+manually curated datasets, which restrict reproducibility and
+cross-sport generalization. The growing inclusion of esports
+provides
+an
+illustrative
+counterexample,
+as
+standardized
+digital
+telemetry
+and
+open-access
+data
+pipelines
+have
+accelerated algorithmic experimentation and benchmarking in
+this domain.
+Table 7 shows that the disciplinary distribution of sports
+analytics mirrors broader diﬀerences in data infrastructure
+and
+technology
+adoption.
+If
+dataset
+access
+improves
+and
+tracking
+systems
+become
+standardized
+across
+more
+sports,
+the
+methodological
+diversity
+currently
+concentrated
+in
+soccer and basketball may extend to a broader range of
+athletic domains.
+3.2.5 Machine learning algorithms applied
+The analysis of machine learning algorithms revealed a clear
+concentration around a small set of dominant methods (Figure 3).
+Random Forest was the most frequently employed technique,
+appearing in 45 studies (38% of the total). Gradient Boosting
+and XGBoost followed, reported together in 36 studies (31%).
+Support Vector Machines (SVMs) ranked third, used in 33 studies
+(28%), followed by Logistic Regression, with 31 studies (26%),
+and Neural Networks, with 30 studies (25%). Traditional classiﬁers
+such as Decision Trees (n = 19), Naive Bayes (n = 15), and k-
+Nearest Neighbors (k-NN; n = 13) were moderately represented.
+In contrast, Linear Regression (n = 4) and time series models
+TABLE 7 References grouped by sports discipline, sorted by number of reports.
+Discipline
+References
+Soccer
+Wunderlich et al., 2025; Bendiaf et al., 2025; Atta Mills et al., 2024; Alves, 2025; Tamimi and Tran, 2025; Macrì Demartino et al., 2025;
+Ceﬁs and Carpita, 2025; Malikov and Kim, 2024; Markopoulou et al., 2024; Yeung et al., 2024; Gu et al., 2024; Jacob et al., 2023; Chang et al., 2023;
+Choi et al., 2023; Bai et al., 2023; Wu et al., 2022; Yüceba¸s, 2022; Ruiz-Pérez et al., 2021; Khan et al., 2021; Saw et al., 2020; Duarte and Coppini, 2021;
+Tsilimigkras et al., 2024; Knoll and Stübinger, 2020; Song et al., 2024; Lisca et al., 2021; Hecksteden et al., 2023; Madan et al., 2025; Haller et al., 2023
+Basketball
+Guan, 2025; Chandru et al., 2025; Sharma et al., 2024; Rodrigues and Pires, 2025; Taber et al., 2024; Wang and Pei, 2024; Papageorgiou et al., 2024;
+Zhao et al., 2023; Ma Y. et al., 2023; Srinivasan et al., 2022; Huang et al., 2022; Ma B. et al., 2023; Shi et al., 2022; Albert et al., 2022; Ballı and Özdemir,
+2021; Taborri et al., 2021; Mahmood et al., 2021; Ahmadalinezhad and Makrehchi, 2020; Migliorati, 2020; Walsh and Joshi, 2024; Lampis et al., 2023
+Cricket
+Mutawa et al., 2025; Sanjaykumar et al., 2024; Lakshmi et al., 2024; Srivastava et al., 2023; Tirtho et al., 2022; Ishi et al., 2022; Ahmad et al., 2021;
+Awan et al., 2021; Tekade et al., 2020; Bhutada et al., 2020; Patil et al., 2020; Agrawal and Kandhway, 2024; Sudasinghe et al., 2025; Manage et al., 2020
+Esports
+Lee and Kim, 2025; Chowdhury et al., 2025; Chitayat et al., 2024; Tangniyom and Boonma, 2024; Bahrololloomi et al., 2023; Hitar-Garcia et al., 2023;
+Hodge et al., 2021; Chen et al., 2020; Arık, 2023; Chen and Cui, 2024
+Multiple sports
+Zhang et al., 2025; Niu et al., 2025; Zilin et al., 2025; Noel et al., 2024b; Li, 2024; Liu et al., 2022; Men, 2022; Li et al., 2024
+Tennis
+Xia et al., 2025; Bunker et al., 2024; Dong, 2024; Bozdˇech and Zhán˜el, 2023; Wilkens, 2021; Gao and Kowalczyk, 2021; Yue et al., 2022
+Running
+Wang, 2024; Ackland et al., 2025; Lang et al., 2025; Pogson et al., 2020
+American football
+Zhao et al., 2025; Mansouri et al., 2022; Lyubovsky et al., 2022; Ötting, 2021
+Athletics
+Tam and Yao, 2024; Xu et al., 2023; Vostrikov et al., 2024
+Weightlifting
+Medina-Romero et al., 2023; Chau, 2021
+Badminton
+Yuan et al., 2024; Sharma et al., 2021
+Handball
+Oytun et al., 2024; Felice and Ley, 2025
+Baseball
+Moore et al., 2025; Huang and Li, 2021
+Hockey
+Noel et al., 2024a; Luu et al., 2020
+Shooting
+Guo et al., 2020
+Horse racing
+Gupta and Singh, 2024
+Rugby
+Odet et al., 2025
+Gaelic football
+Cordeiro et al., 2025
+Yoga
+Ma and Guo, 2024
+Cycling
+Kholkine et al., 2021
+Combat sports
+Nagovitsyn et al., 2024
+Archery
+Ogasawara et al., 2023
+Volleyball
+Sanjaykumar et al., 2025
+Frontiers in Computer Science
+09
+frontiersin.org
+
+
+===== PAGE 10 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+FIGURE 3
+Top 10 machine learning algorithms used across the reviewed studies (n = 118).
+such as ARIMA (n = 2) were infrequently used. Table 8 shows
+that ensemble-based methods such as Random Forest, Gradient
+Boosting, and XGBoost accounted for more than half of all
+implementations, mainly because they handle structured sports
+data with limited preprocessing and provide interpretable feature-
+level summaries.
+A comparative breakdown by prediction category reinforces
+this dominance (Figure 4). Random Forest led player performance
+prediction (n = 14) and ranked second in match outcome
+forecasting (n = 19), behind Logistic Regression (n = 20),
+with additional applications in injury prediction (n = 6) and
+in-game event modeling (n = 6). Gradient Boosting and
+XGBoost exhibited similar trends, with prominent patterns in
+analyses of match outcomes (n = 17), player performance (n
+= 10), and injuries (n = 5). Neural Networks were used most
+often in tasks involving high-dimensional or temporal data,
+especially injury prediction (n = 6) and match outcome modeling
+(n = 16). SVMs and Logistic Regression remained common
+baselines because they are comparatively transparent and useful
+for benchmarking.
+The main algorithm families can be distinguished by the type
+of structure they impose on the data. Logistic Regression models
+the log-odds of a class as a linear combination of predictors and
+is commonly used as an interpretable baseline, as in Madan et al.
+(2025) for soccer outcome prediction. SVMs separate classes by
+maximizing the margin between decision boundaries and can
+use kernels for nonlinear classiﬁcation, illustrated by the multi-
+kernel comparison reported in Lee and Kim (2025) for esports
+outcomes. Random Forest combines many decision trees trained
+on resampled data and is used, for instance, by Knoll and Stübinger
+(2020) in soccer outcome modeling. Gradient Boosting and
+XGBoost build trees sequentially to correct previous errors and
+were applied by Wunderlich et al. (2025) for tennis match-result
+regression and by Hecksteden et al. (2023) for injury risk in team
+sports. Neural Networks learn layered nonlinear representations
+and are often extended into CNNs for image or video features,
+LSTMs and temporal convolutional networks for sequences
+[see Wu et al. (2022) for time-resolved football modeling], and
+Transformer-style attention architectures for multimodal inputs
+(e.g., Bendiaf et al., 2025; Sudasinghe et al., 2025). Graph-based
+models, including graph convolutional networks, appear less
+frequently in the reviewed corpus but are relevant when
+relationships among players, teams, or events are represented
+as networks.
+This pattern suggests that algorithmic choice in sports
+analytics
+is
+more
+strongly
+inﬂuenced
+by
+data
+scale
+and
+structure than by the type of sport. Ensemble and boosting
+techniques are well-suited to tabular or event-level datasets
+because
+they
+tolerate
+mixed
+predictors
+and
+can
+perform
+competitively with limited feature engineering. Neural and
+hybrid architectures such as CNNs, LSTMs, Transformers, and
+graph convolutional models are more visible in data-rich contexts
+involving video, positional, relational, or sequence data, but they
+remain less common than tree-based methods in the reviewed
+journal literature.
+Overall, ensemble-based algorithms currently form the main
+empirical baseline for predictive sports analytics. Deep learning is
+present, but its use is concentrated in settings where the available
+data justify the added complexity. Future work should therefore
+compare newer architectures against strong tabular baselines under
+shared validation protocols before attributing performance gains to
+model novelty alone.
+The preceding paragraphs describe how algorithm families
+diﬀer mechanically. Table 8, together with its continuation panel,
+provides the underlying reference list for readers who want to
+trace a given algorithm to the speciﬁc studies that used it, and
+Table 9 translates the mechanical diﬀerences into practical selection
+guidance by summarizing, for each family, its main strengths, its
+Frontiers in Computer Science
+10
+frontiersin.org
+
+
+===== PAGE 11 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+TABLE 8 References grouped by algorithm (top algorithms).
+Algorithm
+References
+Random forest
+Sanjaykumar et al., 2025; Yuan et al., 2024; Xia et al., 2025; Mutawa et al., 2025; Bunker et al., 2024; Atta Mills et al., 2024; Alves, 2025;
+Chowdhury et al., 2025; Macrì Demartino et al., 2025; Rodrigues and Pires, 2025; Taber et al., 2024; Gupta and Singh, 2024; Sanjaykumar et al., 2024;
+Wang and Pei, 2024; Tam and Yao, 2024; Noel et al., 2024b; Papageorgiou et al., 2024; Srivastava et al., 2023; Jacob et al., 2023; Choi et al., 2023;
+Zhao et al., 2023; Ogasawara et al., 2023; Huang et al., 2022; Tirtho et al., 2022; Bai et al., 2023; Lyubovsky et al., 2022; Medina-Romero et al., 2023;
+Shi et al., 2022; Ahmad et al., 2021; Luu et al., 2020; Hodge et al., 2021; Migliorati, 2020; Guo et al., 2020; Patil et al., 2020; Wilkens, 2021;
+Walsh and Joshi, 2024; Gao and Kowalczyk, 2021; Duarte and Coppini, 2021; Felice and Ley, 2025; Li et al., 2024; Agrawal and Kandhway, 2024;
+Knoll and Stübinger, 2020; Lampis et al., 2023; Manage et al., 2020; Madan et al., 2025
+Gradient
+boosting/XGBoost
+Wunderlich et al., 2025; Lee and Kim, 2025; Guan, 2025; Sanjaykumar et al., 2025; Yuan et al., 2024; Chandru et al., 2025; Sharma et al., 2024;
+Atta Mills et al., 2024; Alves, 2025; Chowdhury et al., 2025; Rodrigues and Pires, 2025; Taber et al., 2024; Markopoulou et al., 2024; Oytun et al., 2024;
+Yeung et al., 2024; Srivastava et al., 2023; Bahrololloomi et al., 2023; Vostrikov et al., 2024; Hitar-Garcia et al., 2023; Choi et al., 2023;
+Ogasawara et al., 2023; Huang et al., 2022; Mansouri et al., 2022; Ma B. et al., 2023; Kholkine et al., 2021; Luu et al., 2020; Hodge et al., 2021; Wilkens,
+2021; Felice and Ley, 2025; Arık, 2023; Chen and Cui, 2024; Lampis et al., 2023; Sudasinghe et al., 2025; Lisca et al., 2021; Yue et al., 2022;
+Hecksteden et al., 2023
+SVM
+Lee and Kim, 2025; Guan, 2025; Yuan et al., 2024; Bunker et al., 2024; Atta Mills et al., 2024; Odet et al., 2025; Noel et al., 2024a; Lakshmi et al., 2024;
+Li, 2024; Choi et al., 2023; Ogasawara et al., 2023; Tirtho et al., 2022; Lyubovsky et al., 2022; Ishi et al., 2022; Ruiz-Pérez et al., 2021; Taborri et al.,
+2021; Ahmad et al., 2021; Mahmood et al., 2021; Tekade et al., 2020; Saw et al., 2020; Wilkens, 2021; Walsh and Joshi, 2024; Li et al., 2024;
+Huang and Li, 2021; Arık, 2023; Tsilimigkras et al., 2024; Chen and Cui, 2024; Manage et al., 2020; Song et al., 2024; Lisca et al., 2021; Yue et al., 2022;
+Madan et al., 2025; Haller et al., 2023
+Neural network
+Wunderlich et al., 2025; Lee and Kim, 2025; Moore et al., 2025; Niu et al., 2025; Bendiaf et al., 2025; Bunker et al., 2024; Atta Mills et al., 2024; Alves,
+2025; Tamimi and Tran, 2025; Macrì Demartino et al., 2025; Chitayat et al., 2024; Tam and Yao, 2024; Gu et al., 2024; Xu et al., 2023;
+Hitar-Garcia et al., 2023; Wu et al., 2022; Ma B. et al., 2023; Yüceba¸s, 2022; Ballı and Özdemir, 2021; Khan et al., 2021;
+Ahmadalinezhad and Makrehchi, 2020; Wilkens, 2021; Walsh and Joshi, 2024; Chen et al., 2020; Felice and Ley, 2025; Agrawal and Kandhway, 2024;
+Huang and Li, 2021; Chen and Cui, 2024; Sudasinghe et al., 2025; Lisca et al., 2021
+Logistic
+regression
+Zhao et al., 2025; Bunker et al., 2024; Atta Mills et al., 2024; Chowdhury et al., 2025; Rodrigues and Pires, 2025; Ceﬁs and Carpita, 2025; Noel et al.,
+2024a; Gupta and Singh, 2024; Noel et al., 2024b; Tangniyom and Boonma, 2024; Choi et al., 2023; Ogasawara et al., 2023; Srinivasan et al., 2022;
+Lyubovsky et al., 2022; Ishi et al., 2022; Ballı and Özdemir, 2021; Ahmad et al., 2021; Luu et al., 2020; Hodge et al., 2021; Tekade et al., 2020; Wilkens,
+2021; Walsh and Joshi, 2024; Li et al., 2024; Agrawal and Kandhway, 2024; Arık, 2023; Chen and Cui, 2024; Lampis et al., 2023; Manage et al., 2020;
+Song et al., 2024; Yue et al., 2022; Madan et al., 2025
+Decision tree
+Yuan et al., 2024; Mutawa et al., 2025; Bunker et al., 2024; Rodrigues and Pires, 2025; Oytun et al., 2024; Tangniyom and Boonma, 2024; Jacob et al.,
+2023; Ogasawara et al., 2023; Tirtho et al., 2022; Lyubovsky et al., 2022; Ahmad et al., 2021; Mahmood et al., 2021; Migliorati, 2020; Tekade et al.,
+2020; Patil et al., 2020; Li et al., 2024; Agrawal and Kandhway, 2024; Song et al., 2024; Madan et al., 2025
+Naive Bayes
+Atta Mills et al., 2024; Alves, 2025; Gupta and Singh, 2024; Hitar-Garcia et al., 2023; Ogasawara et al., 2023; Tirtho et al., 2022; Ballı and Özdemir,
+2021; Sharma et al., 2021; Ahmad et al., 2021; Luu et al., 2020; Mahmood et al., 2021; Bhutada et al., 2020; Li et al., 2024; Agrawal and Kandhway,
+2024; Manage et al., 2020
+k-NN
+Mutawa et al., 2025; Alves, 2025; Gupta and Singh, 2024; Tangniyom and Boonma, 2024; Ogasawara et al., 2023; Tirtho et al., 2022; Lyubovsky et al.,
+2022; Ballı and Özdemir, 2021; Luu et al., 2020; Li et al., 2024; Agrawal and Kandhway, 2024; Chen and Cui, 2024; Madan et al., 2025
+Linear regression
+Sanjaykumar et al., 2025; Chandru et al., 2025; Ma B. et al., 2023; Awan et al., 2021
+Algorithm names follow common machine learning usage.
+CNN, convolutional neural network; GBM, gradient boosting machine; k-NN, k-nearest neighbors; LSTM, long short-term memory; SVM, support vector machine; SVR, support vector
+regression; XGBoost, extreme gradient boosting.
+main limitations, and the prediction scenarios in which it was
+most frequently and most successfully applied within the reviewed
+corpus.
+4 Discussion
+This section interprets the review ﬁndings in relation to
+the research questions and the limits of the evidence base. The
+review mapped journal literature on ML for sports prediction
+across topics, sports disciplines, algorithms, and validation
+practices. The results show that predictive modeling is most
+frequently applied in structured, data-rich settings, particularly
+match outcome and player performance prediction, and that
+ensemble models, notably Random Forest and Gradient Boosting,
+dominate model selection. These results follow from the wide
+availability of tabular event data and the practical demand for
+interpretable models.
+Across applications, models typically combine historical
+performance, contextual variables, and tracking features to
+forecast results, player eﬃciency, or injury risk. Some studies
+Frontiers in Computer Science
+11
+frontiersin.org
+
+
+===== PAGE 12 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+FIGURE 4
+Distribution of the top 10 algorithms across prediction categories.
+combine physiological, tactical, and spatiotemporal information,
+but multimodal modeling is not yet evenly distributed across
+sports or tasks. Single-source datasets are gradually being
+replaced by integrated pipelines, though local data availability,
+custom preprocessing, and study-speciﬁc validation still drive
+most decisions.
+4.1 Principal ﬁndings in relation to the
+research questions
+4.1.1 RQ1: What types of machine learning
+models have been applied to predictive tasks in
+sports, including match outcomes, in-game
+events, injury prediction, and player
+performance?
+Research remains concentrated in four main categories:
+match outcome prediction, player performance prediction, injury
+prediction, and in-game event analysis. Match outcome prediction
+accounts for the largest share of studies (Table 4), conﬁrming
+its foundational role. These studies typically use historical
+match data, team statistics, and contextual variables to model
+probabilities of winning or scoring diﬀerences. Player performance
+prediction reﬂects growing interest in individualized modeling,
+where machine learning is used to estimate workload, fatigue,
+or expected contribution (Table 4). Injury prediction emphasizes
+biomechanical and physiological variables to assess risk and inform
+preventive strategies (Table 4). In-game event prediction remains
+less common but is an emerging area that draws on positional and
+video data for spatiotemporal forecasting (Table 4).
+A relevant observation from the synthesis is that predictive
+diﬃculty varies substantially across sports, and these diﬀerences
+cannot be attributed solely to the number of available observations
+per season. Sports with larger schedules, such as baseball, might
+be expected to yield more stable predictive models than sports
+with fewer observations, such as American football. However, this
+pattern does not consistently appear in the reviewed literature.
+Basketball and soccer, which often fall within an intermediate
+range of 60–80 matches per season, frequently report higher or
+more stable predictive performance. This suggests that prediction
+diﬃculty is shaped by event randomness, contextual volatility,
+competitive parity, and the degree to which individual actions
+accumulate toward outcomes. Apparent diﬀerences in model
+accuracy across disciplines should therefore be interpreted in
+relation to sport-speciﬁc dynamics rather than as sample-size
+eﬀects alone (Table 7).
+4.1.2 RQ2 and RQ3: model performance across
+disciplines and the metrics used to evaluate it
+Ensemble-based methods, particularly Random Forest and
+Gradient Boosting, frequently outperformed or matched deep
+learning approaches on small-to-medium structured datasets
+(Table 8). Logistic Regression and SVMs remained useful baselines
+for transparent classiﬁcation tasks, while Neural Networks and
+hybrid architectures were used mainly in data-intensive sports
+where tracking, video, or sequence data were available. Across the
+reviewed studies, model performance appeared to depend less on
+algorithmic novelty alone than on data scale, signal complexity,
+validation design, and task deﬁnition. Evaluation practices reﬂected
+this same heterogeneity. Accuracy, precision, recall, and F1-
+score dominated classiﬁcation studies, whereas regression tasks
+relied on RMSE, MAE, or R-squared. The choice of metric
+generally aligned with task type, but validation protocols and data
+partitions remained inconsistent: only a subset of studies used
+standardized benchmarks or reported enough detail to support
+exact replication. Publications after 2023 more often used multi-
+metric evaluation and reproducible workﬂows, but this practice is
+not yet universal.
+Frontiers in Computer Science
+12
+frontiersin.org
+
+
+===== PAGE 13 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+TABLE 9 Comparative summary of the main algorithm families: strengths, limitations, and the prediction scenarios in which each was most applicable within the reviewed corpus.
+Algorithm
+family
+Key strengths
+Key limitations
+Most applicable scenarios in the
+reviewed corpus
+Logistic regression
+Highly interpretable coeﬃcients; low data
+requirements; fast to ﬁt and audit; strong
+baseline for binary outcomes
+Assumes a linear decision boundary in
+the log-odds; struggles with complex
+nonlinear interactions and
+high-dimensional or highly correlated
+predictors
+Binary match outcome prediction with a small
+set of well-understood contextual predictors,
+and as a transparent benchmark against which
+more complex models are compared (e.g.,
+Madan et al., 2025)
+Decision tree
+Simple to interpret and visualize; handles
+mixed categorical/numeric features without
+scaling; captures basic nonlinear interactions
+Prone to overﬁtting on small samples;
+unstable to small changes in training
+data; usually outperformed by
+ensembles of trees
+Exploratory or small-sample studies and as a
+component/benchmark within ensemble
+comparisons rather than as a stand-alone
+deployed model
+Naive Bayes
+Computationally cheap; performs adequately
+with limited training data; robust to
+irrelevant features
+Assumes conditional independence
+between predictors, which rarely holds
+for correlated match or performance
+statistics; probability estimates are often
+poorly calibrated
+Fast baseline classiﬁcation in cricket and
+esports outcome studies with categorical or
+discretized inputs
+k-nearest neighbors
+No explicit training phase; naturally captures
+local, nonlinear structure; simple to
+implement
+Sensitive to feature scaling and the curse
+of dimensionality; slow at inference on
+larger datasets; sensitive to class
+imbalance
+Small, low-dimensional tabular datasets,
+typically as one baseline among several rather
+than the primary model
+Random forest
+Robust to noisy and mixed-type predictors
+with minimal preprocessing; resistant to
+overﬁtting relative to single trees; provides
+feature-importance rankings that support
+interpretability
+Less eﬀective on very high-dimensional,
+sequential, or unstructured
+(video/sensor) data; large forests can be
+slow to score in real time;
+feature-importance rankings can be
+unstable under correlated predictors
+The dominant choice for match outcome and
+player performance prediction from structured,
+tabular, season/match-level statistics (e.g.,
+Knoll and Stübinger, 2020), where it was the
+single most frequently applied algorithm in the
+corpus
+Gradient
+boosting/XGBoost
+Often the strongest predictive accuracy
+among tabular methods; handles missing
+values and mixed feature types natively;
+ﬂexible loss functions support both
+classiﬁcation and regression tasks
+More hyperparameter-sensitive and
+slower to tune than Random Forest; can
+overﬁt small datasets without careful
+regularization; feature interactions are
+less transparent than a single tree
+Match outcome regression/classiﬁcation and
+injury-risk modeling with moderate-to-large
+structured datasets where marginal accuracy
+gains justify additional tuning eﬀort (e.g.,
+Wunderlich et al., 2025; Hecksteden et al.,
+2023)
+Support vector
+machines
+Eﬀective in moderate-dimensional feature
+spaces; kernel functions allow nonlinear
+decision boundaries; margin-based
+formulation is robust to outliers
+Scales poorly to very large sample sizes;
+kernel and regularization
+hyperparameters require careful tuning;
+provides no natural probability output
+or feature-importance measure
+Binary outcome classiﬁcation with a moderate
+number of engineered features, and
+multi-kernel comparisons in esports and
+individual-sport prediction (e.g., Lee and Kim,
+2025)
+Neural networks (incl.
+CNN/LSTM/
+transformer variants)
+Learns hierarchical, nonlinear
+representations directly from raw or
+minimally processed inputs; CNNs suit
+image/video, LSTMs and temporal
+convolutional networks suit sequential data,
+and transformer-style attention suits
+multimodal fusion
+Requires substantially more data and
+compute than tabular baselines; less
+interpretable without post-hoc
+explanation tools; higher risk of
+overﬁtting on the small, sport-speciﬁc
+samples common in this corpus
+Video-, tracking-, and sensor-based tasks
+(in-game event prediction, biomechanical
+injury risk) and multimodal fusion problems,
+where the added representational capacity is
+justiﬁed by richer input data (e.g., Wu et al.,
+2022; Bendiaf et al., 2025; Sudasinghe et al.,
+2025)
+“Most applicable scenarios” reﬂects the settings in which each family was most frequently and most successfully reported within the 118 included studies, not a universal ranking; see Table 8 and
+its continuation panel ABOVE for the complete reference list per algorithm and Section 4 for cross-domain performance caveats regarding confounding by task, dataset, and validation design.
+4.2 Interpretation and implications
+Machine learning in sports analytics is shaped primarily by data
+structure and accessibility. Ensemble and tree-based algorithms
+dominate because they accommodate mixed data types, small
+sample sizes, and limited feature engineering while remaining
+interpretable. Deep learning approaches are increasingly adopted
+in data-rich contexts involving tracking or video-based tasks.
+The concentration of research in soccer, basketball, and cricket
+reﬂects both dataset maturity and the global reach of these sports.
+Frontiers in Computer Science
+13
+frontiersin.org
+
+
+===== PAGE 14 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+Conversely, individual sports remain underrepresented due to
+limited open data. Esports show how standardized telemetry can
+improve reproducibility and support cross-domain comparison.
+Predictive modeling in sports is no longer limited to
+proof-of-concept
+studies,
+but
+the
+evidence
+base
+remains
+fragmented.
+Validation
+practices,
+dataset
+transparency,
+and
+benchmarking vary widely. These issues limit reproducibility
+and make it diﬃcult to judge whether a reported performance
+gain would transfer to another season, league, population,
+or sport.
+4.3 Comparison with prior work
+Previous systematic and narrative reviews have examined
+speciﬁc facets of predictive analytics and injury modeling in
+sports science. The present review diﬀers in that it organizes
+recent journal literature across four application domains and
+compares algorithms, data types, metrics, and sport disciplines
+within a single synthesis. For example, Wunderlich and Memmert
+(2021) oﬀered one of the earliest structured overviews of
+forecasting methods in sport, emphasizing rating-based models
+and outcome prediction across traditional team sports. Their
+work
+introduced
+methodological
+taxonomies
+but
+remained
+largely conceptual, focusing on classical statistical forecasting
+and on the distinction between systematic and unsystematic
+eﬀects. In contrast, the present review extends this scope by
+incorporating machine learning and deep learning algorithms
+applied to outcome forecasting, performance estimation, and
+in-game
+event
+prediction
+across
+multiple
+sports
+and
+data
+sources.
+Injury-related reviews, such as van Eetvelde et al. (2021)
+and Jiang et al. (2022), narrowed their scope to the predictive
+modeling of injury risk. van Eetvelde et al. (2021) cataloged
+early machine learning eﬀorts for injury prediction, reporting
+primarily tree-based, support vector, and neural network classiﬁers,
+but that review excluded non-injury performance prediction
+models. Similarly, Jiang et al. (2022) synthesized evidence on the
+relationship between workload and injury risk in professional
+soccer, highlighting inconsistencies in GPS-derived load metrics
+and the role of artiﬁcial intelligence in risk estimation. The current
+review complements these works by placing injury prediction
+alongside performance and tactical prediction, thereby enabling
+cross-domain comparisons of model choice and data types (e.g.,
+match statistics, sensor data, and video-derived data).
+From a methodological standpoint, earlier reviews such as
+Glattke et al. (2022) and Dolson et al. (2022) remained clinically
+focused, evaluating rehabilitation protocols and wearable sensor
+technologies, respectively, and did not assess predictive modeling
+pipelines or algorithmic benchmarking. Including clinical and
+physiological data streams in the current review helps contextualize
+the use of sensor- and workload-based predictors in injury
+and fatigue models. Unlike prior works that examined medical
+rehabilitation (Glattke et al., 2022) or environmental physiology
+(Dolson et al., 2022) in isolation, this analysis situates these
+domains within a broader machine learning workﬂow spanning
+data acquisition to prediction.
+The current review provides a cross-domain perspective that
+complements earlier discipline-speciﬁc analyses. By evaluating
+118 studies spanning outcome forecasting, performance analysis,
+injury prediction, and in-game event recognition, it identiﬁes how
+algorithm choice, data modality, and validation practice vary by
+problem type. The synthesis remains descriptive, but it provides a
+clearer basis for comparing where model evidence is strongest and
+where methodological reporting remains weak.
+4.4 Strengths and limitations
+This review provides a cross-disciplinary synthesis of machine
+learning applications in sports prediction. It follows PRISMA 2020
+reporting principles, applies explicit inclusion and exclusion
+criteria, and codes studies by topic, algorithm, metric, dataset type,
+and sport discipline. The combination of descriptive and thematic
+synthesis oﬀers quantitative mapping and qualitative interpretation
+of trends.
+Several limitations must be acknowledged. The search was
+restricted to English-language journal articles indexed in Scopus
+and Web of Science. Although both databases function as multi-
+publisher citation indexes that include IEEE and ACM journal
+output, conference proceedings indexed primarily in IEEE Xplore,
+ACM Digital Library, and DBLP fall outside the journal-only
+eligibility criterion of this review. Preprints on arXiv and clinical
+studies indexed only in PubMed without cross-listing in Scopus
+or Web of Science may also be absent. The journal-only scope
+was selected to keep the corpus consistent and peer-reviewed,
+but it likely underrepresents fast-moving AI work that ﬁrst
+appears at conferences or in preprint repositories, which is a
+particularly relevant gap in a ﬁeld, such as machine learning,
+where methodological advances frequently appear at venues such
+as NeurIPS, ICML, or sport-analytics workshops before journal
+publication. In addition, the review used methodological eligibility
+checks but did not apply a formal study-level risk-of-bias or
+quality-scoring instrument, for the reasons detailed in Section 2.4.
+This limits the strength of any claim about comparative model
+performance and means that methodologically stronger and weaker
+studies contribute equally to the descriptive patterns reported here.
+The heterogeneity of reporting practices also limited direct
+comparison of metrics and validation methods across studies.
+Accuracy, AUC, F1-score, RMSE, and related metrics were often
+reported under diﬀerent sampling designs, class distributions,
+season splits, and benchmark conditions. For this reason, the
+review used descriptive and thematic synthesis rather than a
+quantitative meta-analysis. Most studies relied on structured
+tabular datasets, which may restrict the generalizability of
+conclusions to multimodal or unstructured data. These limitations
+do not invalidate the patterns identiﬁed, but they mean the ﬁndings
+should be read as a map of current journal evidence rather than a
+pooled estimate of model superiority.
+Reproducibility
+and
+external
+validation
+deserve
+speciﬁc
+comment because they bear directly on how much weight the
+reported performance ﬁgures should be given. Across the included
+studies, external validation, testing a model on data from a
+diﬀerent season, league, or population than the one used for
+Frontiers in Computer Science
+14
+frontiersin.org
+
+
+===== PAGE 15 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+training, was reported far less often than internal validation (a
+single train-test split or in-sample cross-validation), and code or
+trained-model availability was inconsistently reported and was not
+systematically extracted as a coded variable in this review. This
+asymmetry means that many of the accuracy ﬁgures summarized
+in Section 3 describe how well a model ﬁt the data it was tuned
+on, rather than how well it would transfer to a new competitive
+context; where the two are conﬂated in the primary literature,
+this review reproduces that conﬂation rather than resolving it.
+Dataset heterogeneity compounds this problem: studies varied in
+sample size (from single-season, single-league datasets of a few
+hundred matches to multi-season, multi-league corpora), in class
+balance (particularly for injury and rare in-game events, where
+positive cases are a small minority of observations), and in whether
+performance was reported on held-out data at all. Because these
+design characteristics were not uniformly reported, it was not
+possible to test systematically whether they explain the apparent
+performance diﬀerences between algorithm families discussed in
+Section 4.1; readers should therefore treat cross-study performance
+comparisons in this review as descriptive rather than causal or
+deﬁnitive. Sources of bias likely include publication bias toward
+studies reporting favorable accuracy, selective metric reporting
+(favoring the metric on which a proposed model performs best),
+and inconsistent handling of class imbalance, none of which this
+review could quantify given the extraction ﬁelds available. These
+are ﬂagged as priorities for the ﬁeld’s own reporting standards, not
+only for future reviews, in Section 4.5.
+4.5 Future research recommendations
+Four directions stand out for future work. The ﬁrst three are
+grounded directly in patterns observed across the 118 included
+studies; the fourth is a forward-looking direction that falls outside
+the journal-only, 2020–2025 eligibility criteria applied in this
+review (Section 2.2) and is therefore discussed qualitatively rather
+than quantiﬁed.
+The ﬁrst direction is multimodal data integration combined
+with stronger external validity. Most of the studies in this review
+relied on structured match statistics, yet the most promising
+applications for coaching and sports medicine require models
+that can process continuous sensor data, event streams, and
+annotated video. This implies methods that align data collected
+at diﬀerent sampling rates, handle missing or noisy observations,
+and adapt to domain shifts across competitions and seasons.
+Many existing studies evaluate models on a single league or
+a limited time window, which restricts the ability to judge
+whether reported performance persists under diﬀerent competitive
+conditions. Future designs should therefore combine multimodal
+pipelines with explicit tests across multiple seasons, leagues, levels
+of play, and subgroups such as age category, sex, or playing
+position. Transfer learning, domain adaptation, and hierarchical
+modeling are appropriate tools for this goal because they can
+draw on related contexts while accounting for sport- and team-
+speciﬁc eﬀects. Multimodal benchmarks require shared annotation
+protocols across clubs, leagues, and technology providers; publicly
+available resources such as event- and tracking-data releases from
+providers like StatsBomb and Wyscout, together with sport-speciﬁc
+competitions on platforms such as Kaggle, already provide a
+partial foundation for this kind of shared benchmarking in soccer
+and basketball, but comparable open resources remain scarce
+for injury prediction and for most individual sports. Attention
+to generalization is particularly important in underrepresented
+sports, where sample sizes are smaller, and the risk of overﬁtting
+is higher.
+The second direction is the standardization of evaluation
+practices. Current work often uses custom train-test splits, diﬀerent
+performance metrics, and non-comparable experimental settings,
+which complicate cross-study synthesis. Future studies should
+report data partitioning strategies in detail, employ repeated
+or nested cross-validation when sample sizes are small, and
+adopt evaluation schemes that mirror the intended deployment
+scenario, such as rolling-origin validation for temporal data.
+Shared reference datasets, baselines, and open-source code would
+distinguish methodological progress from dataset-speciﬁc tuning.
+The systematic use of multiple metrics, including calibration and
+probabilistic scoring rules, would improve transparency of model
+behavior beyond a single accuracy value. Journals and conference
+venues in sports analytics could accelerate this standardization
+directly, for example by adopting reporting checklists modeled
+on the TRIPOD+AI statement for regression- and machine-
+learning-based prediction models (Collins et al., 2024), adapted
+to the sport-speciﬁc validation designs (rolling-origin, leave-one-
+season-out) that this review’s descriptive synthesis suggests are still
+inconsistently used; this would give future systematic reviews the
+structured ﬁelds needed to support the kind of formal risk-of-bias
+appraisal that the present review could not retrospectively apply
+(Section 2.4).
+Beyond these two methodological directions, the practical
+implications for sports organizations are direct. Coaches and
+performance staﬀgain the most from models that report
+uncertainty alongside a point prediction, since a single accuracy or
+RMSE value does not indicate whether a speciﬁc upcoming match
+or athlete falls inside or outside the conditions under which the
+model was validated. Medical and conditioning staﬀevaluating
+injury-risk models should treat within-sample accuracy ﬁgures
+cautiously in the persistent absence of external validation, given the
+pattern documented in Section 4.4, and should prefer models, or
+model reports, that specify sensitivity to class imbalance and that
+have been tested on athletes outside the original training cohort.
+Analytics departments deciding between an interpretable baseline
+(Logistic Regression, Decision Trees) and a higher-capacity model
+(Gradient Boosting, Neural Networks) can use Table 9 as a starting
+point for that trade-oﬀ, but should weight the choice by data
+volume and by whether a human decision-maker needs to audit
+individual predictions, rather than by benchmark accuracy alone.
+The third direction concerns ethical, legal, and interpretability
+requirements, which belong in the model design phase rather
+than as post-hoc additions. The increasing use of tracking
+technologies and wearable sensors raises concerns about player
+privacy, data ownership, and the potential misuse of predictive
+models in contract decisions, team selection, and return-to-play
+timelines. Future studies should therefore include clear statements
+regarding consent procedures, data governance, and compliance
+with privacy regulations. At the methodological level, research
+Frontiers in Computer Science
+15
+frontiersin.org
+
+
+===== PAGE 16 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+should prioritize explanatory techniques that allow coaches,
+medical staﬀ, and athletes to understand why a prediction is
+made, which factors drive risk estimates, and the uncertainty
+associated with each recommendation. Explainable AI tools, model
+auditing, and fairness assessments help preserve practitioner trust
+in model outputs.
+Causal inference and uncertainty quantiﬁcation deserve more
+attention across all three directions. Causal machine learning and
+counterfactual modeling help distinguish correlational patterns
+from mechanisms that are relevant to intervention in injury
+prevention, training load management, and tactical decision-
+making. Bayesian methods and simulation-based estimation
+techniques, including Markov Chain Monte Carlo, oﬀer ways to
+explicitly represent uncertainty and work eﬀectively with the small
+and imbalanced datasets typical of elite sport.
+The fourth direction is the emerging use of large language
+models (LLMs) and multimodal foundation models in sports
+prediction and understanding tasks. This literature falls outside
+the formal search protocol and eligibility criteria of the present
+review, which restricted the corpus to peer-reviewed journal
+articles indexed in Scopus or Web of Science through June
+2025 (Sections 2.1, 2.2); consequently, none of the 118 included
+studies applies an LLM or foundation model to the four
+prediction domains synthesized here, and no claim of prevalence
+or comparative performance is made. It is nonetheless a direction
+worth ﬂagging for future systematic work. Xia et al. (2024b)
+survey the broader integration of natural language processing
+and multimodal models in sports, cataloging applications from
+game summarization and tactical question-answering to fan
+engagement, and note that dedicated benchmarks for sports-
+speciﬁc reasoning, such as Xia et al. (2024a), show that general-
+purpose LLMs can approach expert-level performance on some
+sports-knowledge tasks while still lagging on complex, scenario-
+based reasoning. Closer to the predictive tasks reviewed here,
+Felice (2024) combined a conventional deep learning model with
+an LLM layer to generate human-readable explanations of match
+predictions for the 2024 Olympic handball tournament, illustrating
+a plausible role for foundation models as an interpretability
+and communication layer on top of, rather than a replacement
+for, the tabular and deep learning methods that dominate the
+current corpus. Two implications follow for the domains covered
+by this review. First, LLMs may oﬀer a low-training-cost route
+to incorporating unstructured, text-based context, such as team
+news, injury reports, or commentary, that structured tabular
+models in this corpus rarely use, but this comes with open
+questions about data leakage, hallucinated statistics, and evaluation
+protocols that remain unresolved even in the exploratory literature
+identiﬁed here. Second, multimodal foundation models trained
+across video, tracking, and language may eventually reduce the
+need for the sport-speciﬁc feature engineering that currently limits
+cross-sport generalization (Section 3.2.4), though evidence for this
+within peer-reviewed, journal-indexed sports-prediction research
+is not yet available. Future systematic reviews with a search
+window extending beyond 2025, and one that is not restricted
+to journal articles, would be needed to evaluate this direction
+with the same rigor applied to the four domains synthesized
+here.
+5 Conclusion
+This systematic review synthesizes journal literature on
+machine learning applications in predictive sports modeling
+from 2020 to 2025. The ﬁndings show the dominance of
+ensemble-based
+algorithms
+such
+as
+Random
+Forest
+and
+Gradient Boosting, the continued use of Logistic Regression
+and SVMs as transparent baselines, and the selective adoption
+of deep learning in data-rich contexts. The review identiﬁes
+four central application domains: match outcome prediction,
+player
+performance,
+injury
+prediction,
+and
+in-game
+event
+forecasting.
+Across
+these
+domains,
+data
+accessibility
+and
+validation quality appear to shape model choice as much as
+algorithmic novelty.
+Future work should place greater emphasis on causal machine
+learning. Correlational models estimate associations, but they are
+often less useful when practitioners need to assess whether changes
+in training load, tactical structure, or recovery protocols would alter
+an outcome. Causal inference and counterfactual modeling connect
+prediction with intervention, especially in injury prevention and
+tactical evaluation.
+Sampling and generalization challenges also require stronger
+uncertainty
+estimation.
+Markov
+Chain
+Monte
+Carlo
+and
+related simulation-based techniques can support uncertainty
+quantiﬁcation, model calibration, and sensitivity analysis in
+settings with limited, imbalanced, or biased data. These methods
+are particularly relevant for injury prediction and rare in-
+game events, where class imbalance can make single accuracy
+values misleading.
+Methodological progress in sports analytics is bounded as
+much by data openness and reproducibility as by algorithmic
+novelty.
+Open
+multimodal
+benchmarks,
+clearer
+reporting
+of
+validation
+protocols,
+and
+privacy-aware
+auditing
+would
+make it easier to determine which models transfer across
+seasons, leagues, sports, and athlete populations. Without those
+conditions, predictive accuracy will remain diﬃcult to compare
+across studies.
+These priorities align with the direction that recent work sets
+for the sport industry more broadly. The twin transformation
+framework of Glebova and Madsen (2024) treats digital capability
+and sustainability as one strategic problem rather than as separate
+initiatives, and Madsen and Glebova (2025) carry that reasoning
+into Sports Industry 5.0, where human-centricity, resilience, and
+equitable access deﬁne what technology in sport is for. Predictive
+models are one of the places where that deﬁnition is tested, since
+they convert athlete data into decisions about selection, workload,
+and return to play. Read against that agenda, the gaps documented
+in this review are governance problems as much as statistical ones.
+A model validated only on the season it was trained on has not
+been shown to transfer to the athletes or competitions where it
+would be used, and a model reporting a single accuracy value gives
+medical and coaching staﬀno way to recognize when it is operating
+outside the conditions it was tested under. The concentration
+of published work in a small group of data-rich professional
+leagues also leaves grassroots participation, women’s competitions,
+and most individual sports without comparable evidence, which
+is diﬃcult to reconcile with a commitment to inclusive sport.
+Frontiers in Computer Science
+16
+frontiersin.org
+
+
+===== PAGE 17 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+Future research directions in sports forecasting therefore extend
+past model accuracy to open benchmarks, external validation,
+explicit uncertainty, and privacy-aware data governance. Those
+conditions determine how much weight a published accuracy
+ﬁgure can carry for the athlete, coach, or clinician who has to act
+on it.
+Data availability statement
+The original contributions presented in the study are included
+in the article/Supplementary material, further inquiries can be
+directed to the corresponding author.
+Author contributions
+AG:
+Conceptualization,
+Data
+curation,
+Formal
+analysis,
+Investigation, Methodology, Software, Visualization, Writing –
+original draft, Writing – review & editing. IR-P: Methodology,
+Visualization, Writing – original draft, Writing – review &
+editing,
+Data
+curation,
+Formal
+analysis,
+Software.
+AYB-A:
+Investigation, Methodology, Supervision, Validation, Visualization,
+Writing – original draft, Writing – review & editing. JN:
+Investigation, Methodology, Visualization, Writing – original
+draft, Writing – review & editing, Supervision, Validation. DE-C:
+Conceptualization, Data curation, Formal analysis, Investigation,
+Methodology, Software, Visualization, Writing – original draft,
+Writing – review & editing.
+Funding
+The author(s) declared that ﬁnancial support was not received
+for this work and/or its publication.
+Acknowledgments
+The authors thank the Vicerrectoría General de Investigación,
+the Engineering Faculty, the NexEd Hub Research Group, and
+the Computing Department of Universidad Panamericana, Mexico
+City Campus.
+Conﬂict of interest
+The author(s) declared that this work was conducted in the
+absence of any commercial or ﬁnancial relationships that could be
+construed as a potential conﬂict of interest.
+Generative AI statement
+The
+author(s)
+declared
+that
+Generative
+AI
+was
+used
+in the creation of this manuscript. Generative AI (Claude,
+Anthropic; Grammarly, Grammarly Inc.) was used to improve
+the text’s grammar and readability. All AI-assisted edits were
+reviewed and approved by the author(s), who retain full
+responsibility for the content, accuracy, and conclusions of
+the manuscript.
+Any alternative text (alt text) provided alongside ﬁgures
+in this article has been generated by Frontiers with the
+support of artiﬁcial intelligence and reasonable eﬀorts have
+been
+made
+to
+ensure
+accuracy,
+including
+review
+by
+the
+authors wherever possible. If you identify any issues, please
+contact us.
+Publisher’s note
+All claims expressed in this article are solely those of the
+authors and do not necessarily represent those of their aﬃliated
+organizations, or those of the publisher, the editors and the
+reviewers. Any product that may be evaluated in this article, or
+claim that may be made by its manufacturer, is not guaranteed or
+endorsed by the publisher.
+Supplementary material
+The Supplementary Material for this article can be found
+online
+at:
+https://www.frontiersin.org/articles/10.3389/fcomp.
+2026.1883327/full#supplementary-material
+FIGURE S1
+Full extraction table for the 118 studies included in the systematic review -
+sport discipline, prediction target, algorithm, evaluation metric, reported
+result and dataset type for each study.
+References
+Ackland, D. C., Fang, Z., and Senanayake, D. (2025). A machine learning
+approach to real-time calculation of joint angles during walking and running
+using
+self-placed
+inertial
+measurement
+units.
+Gait
+Posture
+118,
+85–91.
+doi: 10.1016/j.gaitpost.2025.01.028
+Agrawal, Y., and Kandhway, K. (2024). Winner prediction in an ongoing one
+day international cricket match. J. Sports Anal. 9, 305–318. doi: 10.3233/JSA-22
+0735
+Ahmad,
+H.,
+Ahmad,
+S.,
+Asif,
+M.,
+Rehman,
+M.,
+Alharbi,
+A.,
+and
+Ullah,
+Z.
+(2021).
+Evolution-based
+performance
+prediction
+of
+star
+cricketers.
+Comput.
+Mater.
+Contin.
+69,
+1215–1232.
+doi:
+10.32604/cmc.2021.01
+6659
+Ahmadalinezhad, M., and Makrehchi, M. (2020). Basketball lineup performance
+prediction using edge-centric multi-view network analysis. Soc. Netw. Anal. Min. 10:72.
+doi: 10.1007/s13278-020-00677-0
+Albert,
+A.
+A.,
+de
+Mingo
+López,
+L.
+F.,
+Allbright,
+K.,
+and
+Gómez
+Blas,
+N.
+(2022).
+A
+hybrid
+machine
+learning
+model
+for
+predicting
+USA
+NBA
+All-Stars.
+Electronics
+11:97.
+doi:
+10.3390/electronics110
+10097
+Frontiers in Computer Science
+17
+frontiersin.org
+
+
+===== PAGE 18 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+Alves, R. (2025). SCORE: a convolutional approach for football event forecasting. Int.
+J. Forecast. 41, 1636–1652. doi: 10.1016/j.ijforecast.2025.02.004
+Apostolou, K., and Tjortjis, C. (2019). “Sports analytics algorithms for performance
+prediction,” in Proceedings of the 10th International Conference on Information,
+Intelligence,
+Systems
+and
+Applications
+(IISA)
+(Piscataway,
+NJ:
+IEEE),
+1–4.
+doi: 10.1109/IISA.2019.8900754
+Arık, K. (2023). Machine learning models on MOBA gaming: league of legends winner
+prediction. Acta Infologica 7, 139–151. doi: 10.26650/acin.1180583
+Atta Mills, E. F. E., Deng, Z., Zhong, Z., and Li, J. (2024). Data-driven prediction of
+soccer outcomes using enhanced machine and deep learning techniques. J. Big Data
+11:170. doi: 10.1186/s40537-024-01008-2
+Awan, M. J., Gilani, S. A. H., Ramzan, H., Nobanee, H., Yasin, A., Zain, A. M., et
+al. (2021). Cricket match analytics using the big data approach. Electronics 10:2350.
+doi: 10.3390/electronics10192350
+Bahrololloomi, F., Klonowski, F., Sauer, S., Horst, R., and Dörner, R. (2023). E-sports
+player performance metrics for predicting the outcome of league of legends matches
+considering player roles. SN Comput. Sci. 4:238. doi: 10.1007/s42979-022-01660-6
+Bai, L., Gedik, R., and Egilmez, G. (2023). What does it take to win or lose a
+soccer game? A machine learning approach to understand the impact of game and
+team statistics. J. Oper. Res. Soc. 74, 1690–1711. doi: 10.1080/01605682.2022.211
+0001
+Ballı, S., and Özdemir, E. (2021). A novel method for prediction of EuroLeague game
+results using hybrid feature extraction and machine learning techniques. Chaos Solitons
+Fractals 150:111119. doi: 10.1016/j.chaos.2021.111119
+Bendiaf, M., Kheliﬁ, H., Mohdeb, D., Belazzoug, M., and Saiﬁ, A. (2025). A deep
+learning approach based on interpretable feature importance for predicting sports
+results. Int. J. Comput. Sci. Sport 24, 56–72. doi: 10.2478/ijcss-2025-0004
+Bhutada, S., Shaik, S., Nethi, A. L., Adeeshwar, P., and Parshi, S. (2020). IPL match
+prediction using machine learning. Int. J. Adv. Sci. Technol. 29, 3438–3448.
+Boulier, B. L., and Stekler, H. O. (1999). Are sports seedings good predictors? An
+evaluation. Int. J. Forecast. 15, 83–91. doi: 10.1016/S0169-2070(98)00067-3
+Boulier, B. L., Stekler, H. O., and Amundson, S. (2006). Testing the eﬃciency
+of
+the
+national
+football
+league
+betting
+market.
+Appl.
+Econ.
+38,
+279–284.
+doi: 10.1080/00036840500368904
+Boulier, B. L., Stekler, H. O., Coburn, J., and Rankins, T. (2010). Evaluating
+national football league draft choices: the passing game. Int. J. Forecast. 26, 589–605.
+doi: 10.1016/j.ijforecast.2009.10.009
+Bozdˇech, M., and Zhán˜el, J. (2023). Analyzing game statistics and career trajectories of
+female elite junior tennis players: a machine learning approach. PLoS ONE 18, 1–16.
+doi: 10.1371/journal.pone.0295075
+Bunker, R., Yeung, C., Susnjak, T., Espie, C., and Fujii, K. (2024). A comparative
+evaluation of Elo ratings- and machine learning-based methods for tennis match
+result prediction. Proc. Inst. Mech. Eng. P J. Sports Eng. Technol. 238, 305–316.
+doi: 10.1177/17543371231212235
+Ceﬁs, M., and Carpita, M. (2025). A new xG model for football analytics. J. Oper. Res.
+Soc. 76, 1–13. doi: 10.1080/01605682.2024.2323669
+Chandru, R., Kaushik, A., and Jaiswal, P. (2025). Enhancing basketball team
+strategies through predictive analytics of player performance. Electronics 14:2177.
+doi: 10.3390/electronics14112177
+Chang, V., Hall, K., and Doan, L. (2023). Football results prediction and machine
+learning techniques. Int. J. Bus. Syst. Res. 17, 565–586. doi: 10.1504/IJBSR.2023.133178
+Chau, V. (2021). Powerlifting score prediction using a machine learning method. Math.
+Biosci. Eng. 18, 1040–1050. doi: 10.3934/MBE.2021056
+Chen, J., and Cui, P. (2024). The application of deep learning in sports competition data
+prediction. Scal. Comput. Pract. Exp. 25, 5322–5330. doi: 10.12694/scpe.v25i6.3307
+Chen, Y., Mei, J., and Huang, S. (2020). Machine learning and data mining
+on the innovation of e-sports industry. Int. J. Educ. Inf. Technol. 14, 121–132.
+doi: 10.46300/9109.2020.14.15
+Chitayat, A., Block, F., Walker, J., and Drachen, A. (2024). How could they win? An
+exploration of win condition for esports narratives in Dota 2. Proc. ACM Hum. Comput.
+Interact. 8, 1–22. doi: 10.1145/3677079
+Chmait, N., and Westerbeek, H. (2021). Artiﬁcial intelligence and machine learning
+in sport research: an introduction for non-data scientists. Front. Sports Act. 3:682287.
+doi: 10.3389/fspor.2021.682287
+Choi, B., Foo, L., and Chua, S.-L. (2023). Predicting football match outcomes with
+machine learning approaches. Mendel. 29, 229–236. doi: 10.13164/mendel.2023.2.229
+Chowdhury, S., Ahsan, M., and Barraclough, P. (2025). Applications of linear and
+ensemble-based machine learning for predicting winning teams in league of legends.
+Appl. Sci. 15:5241. doi: 10.3390/app15105241
+Collins, G. S., Moons, K. G. M., Dhiman, P., Riley, R. D., Beam, A. L., Van Calster,
+B., et al. (2024). TRIPOD+AI statement: updated guidance for reporting clinical
+prediction models that use regression or machine learning methods. BMJ 385:e078378.
+doi: 10.1136/bmj-2023-078378
+Cordeiro, M., Cathain, C., Daly, L., Kelly, D., and Rodrigues, T. (2025). A
+synthetic data-driven machine learning approach for athlete performance attenuation
+prediction. Front. Sports Act. Living. 7:1607600. doi: 10.3389/fspor.2025.1607600
+Davis, J., Bransen, L., Devos, L., Jaspers, A., Meert, W., Robberechts, P., et al. (2024).
+Methodology and evaluation in sports analytics: challenges, approaches, and lessons
+learned. Mach. Learn. 113, 6977–7010. doi: 10.1007/s10994-024-06585-0
+Delen, D., Cogdell, D., and Kasap, N. (2012). A comparative analysis of data
+mining methods in predicting NCAA bowl outcomes. Int. J. Forecast. 28, 543–552.
+doi: 10.1016/j.ijforecast.2011.05.002
+Dolson, C. M., Harlow, E. R., Phelan, D. M., Gabbett, T. J., Gaal, B. T., McMellen,
+C. J., et al. (2022). Wearable sensor technology to predict core body temperature: a
+systematic review. Sensors 22:7639. doi: 10.3390/s22197639
+Dong, Y. (2024). Intelligent analysis and predictive modeling of tennis match data.
+Appl. Math. Nonlinear Sci. 9:20241593. doi: 10.2478/amns-2024-1593
+Duarte, D., and Coppini, J. (2021). Machine learning approaches to predict the match
+result: Brazilian futsal league case. Rev. Bras. Futsal Futebol. 13, 275–283.
+Felice, F. (2024). AI for handball: Predicting and explaining the 2024 Olympic
+games tournament with deep learning and large language models. arXiv [Preprint].
+doi: 10.48550/arXiv.2407.15987
+Felice, F., and Ley, C. (2025). Predicting handball matches with machine learning
+and statistically estimated team strengths. J. Sports Anal. arXiv [Preprint]. 11,
+22150218251313937. doi: 10.1177/22150218251313937
+Gao, Z., and Kowalczyk, A. (2021). Random forest model identiﬁes serve strength
+as a key predictor of tennis match outcome. J. Sports Anal. 7, 255–262.
+doi: 10.3233/JSA-200515
+Glattke, K. E., Tummala, S. V., and Chhabra, A. (2022). Anterior cruciate ligament
+reconstruction recovery and rehabilitation: a systematic review. J. Bone Joint Surg. 104,
+739–754. doi: 10.2106/JBJS.21.00688
+Glebova, E., and Madsen, D. Ø. (2024). Twin transformation as a strategic approach
+in sport management: the synergy of digitalization and sustainability in sports. Front.
+Sports Act. Living 6:1403793. doi: 10.3389/fspor.2024.1403793
+Gu, C., De Silva, V., and Caine, M. (2024). A machine learning framework for
+quantifying in-game space-control eﬃciency in football. Knowl. Based Syst. 283:111123.
+doi: 10.1016/j.knosys.2023.111123
+Guan, Z. (2025). Scalable framework for basketball game prediction combining image
+processing XGBoost and enhanced support vector machine. Scal. Comput. 26, 1727–
+1739. doi: 10.12694/scpe.v26i4.4684
+Guo, J., Yang, L., Umek, A., Bie, R., Tomažiˇc, S., and Kos, A. (2020). A random forest-
+based accuracy prediction model for augmented biofeedback in a precision shooting
+training system. Sensors 20:4512. doi: 10.3390/s20164512
+Gupta, M., and Singh, L. (2024). Horse race results prediction using machine learning
+algorithms with feature selection. Int. J. Intell. Syst. Appl. Eng. 12, 132–139. Available
+online at: https://ijisae.org/index.php/IJISAE/article/view/3565
+Haller, N., Kranzinger, S., Kranzinger, C., Blumkaitis, J., Strepp, T., Simon, P., et al.
+(2023). Predicting injury and illness with machine learning in elite youth soccer: a
+comprehensive monitoring approach over 3 months. J. Sports Sci. Med. 22, 476–487.
+doi: 10.52082/jssm.2023.476
+Hecksteden, A., Schmartz, G., Egyptien, Y., Fünten, K., Keller, A., and Meyer, T.
+(2023). Forecasting football injuries by combining screening, monitoring and machine
+learning. Sci. Med. Football. 7, 214–228. doi: 10.1080/24733938.2022.2095006
+Hitar-Garcia, J., Moran-Fernandez, L., and Bolon-Canedo, V. (2023). Machine learning
+methods for predicting league of legends game outcome. IEEE Trans. Games. 15,
+171–181. doi: 10.1109/TG.2022.3153086
+Hodge, V., Devlin, S., Sephton, N., Block, F., Cowling, P., and Drachen, A. (2021).
+Win prediction in multiplayer Esports: live professional match prediction. IEEE Trans.
+Games. 13, 368–379. doi: 10.1109/TG.2019.2948469
+Huang, M., and Li, Y. (2021). Use of machine learning and deep learning
+to predict the outcomes of major league baseball matches. Appl. Sci. 11:4499.
+doi: 10.3390/app11104499
+Huang, Y., Huang, S., Wang, Y., Li, Y., Gui, Y., and Huang, C. (2022).
+A novel lower extremity non-contact injury risk prediction model based on
+multimodal fusion and interpretable machine learning. Front. Physiol. 13:937546.
+doi: 10.3389/fphys.2022.937546
+Hubáˇcek, O., and Šír, G. (2023). Beating the market with a bad predictive model. Int. J.
+Forecast. 39, 691–719. doi: 10.1016/j.ijforecast.2022.02.001
+Ishi,
+M.,
+Patil,
+J.,
+Patil,
+N.,
+and
+Patil,
+V.
+(2022).
+Winner
+prediction
+in
+one
+day
+international
+cricket
+matches
+using
+machine
+learning
+framework:
+an
+ensemble
+approach.
+Indian
+J.
+Comput.
+Sci.
+Eng.
+13,
+628–641.
+doi: 10.21817/indjcse/2022/v13i3/221303043
+Jacob, D., Tievant, R., Cervoni, L., and Roudesli, M. (2023). A machine learning
+approach to predict injury in ﬁve-a-side-football. J. Traumatol. Sport. 40, 261–269.
+doi: 10.1016/j.jts.2023.06.001
+Jia, Y., Abdullah, N. A., Eliza, H., Lu, Q., Si, D., Guo, H., et al. (2025). A
+narrative review of deep learning applications in sports performance analysis: current
+Frontiers in Computer Science
+18
+frontiersin.org
+
+
+===== PAGE 19 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+practices, challenges, and future directions. BMC Sports Sci. Med. Rehabil. 17:249.
+doi: 10.1186/s13102-025-01294-0
+Jiang, Z., Hao, Y., Jin, N., and Li, Y. (2022). A systematic review of the relationship
+between workload and injury risk of professional male soccer players. Int. J. Environ.
+Res. Public Health 19:13237. doi: 10.3390/ijerph192013237
+Khan, M., Habib, M., Saqib, S., Alyas, T., Khan, K., Al Ghamdi, M., et al. (2021).
+Analysis of the smart player’s impact on the success of a team empowered with machine
+learning. Comput. Mater. Contin. 66, 691–706. doi: 10.32604/cmc.2020.012542
+Kholkine, L., Servotte, T., de Leeuw, A.-W., De Schepper, T., Hellinckx, P., Verdonck,
+T., et al. (2021). A learn-to-rank approach for predicting road cycling race outcomes.
+Front. Sports Act. Living. 3:714107. doi: 10.3389/fspor.2021.714107
+Knoll, J., and Stübinger, J. (2020). Machine-learning-based statistical arbitrage football
+betting. Kunstl. Intell. 34, 69–80. doi: 10.1007/s13218-019-00610-4
+Lakshmi, P., Sanjaykumar, S., Dharuman, M., and Elangovan, A. (2024). Using
+support vector regression kernel models for cricket performance prediction in
+the Womens Premier League 2024. Phys. Educ. Theory Methodol. 24, 72–78.
+doi: 10.17309/tmfv.2024.1.09
+Lampis, T., Ioannis, N., Vasilios, V., and Stavrianna, D. (2023). Predictions of European
+basketball match results with machine learning algorithms. J. Sports Anal. 9, 171–190.
+doi: 10.3233/JSA-220639
+Lang, S., Yang, J., Zhang, Y., Li, P., Gou, X., Chen, Y., et al. (2025). Application of
+wearable insole sensors in in-place running: estimating lower limb load using machine
+learning. Biosensors. 15:83. doi: 10.3390/bios15020083
+Leckey, C., van Dyk, N., Doherty, C., Lawlor, A., and Delahunt, E. (2025). Machine
+learning approaches to injury risk prediction in sport: a scoping review with evidence
+synthesis. Br. J. Sports Med. 59, 491–500. doi: 10.1136/bjsports-2024-108576
+Lee, J., and Kim, N. (2025). Development of machine learning-based indicators
+for predicting comeback victories using the bounty mechanism in MOBA games.
+Electronics. 14:1445. doi: 10.3390/electronics14071445
+Li, W. (2024). A big data approach to forecast injuries in professional sports using
+support vector machine. Mob. Netw. Appl. doi: 10.1007/s11036-024-02377-x
+Li, Y., Hsieh, C., and Fan, S. (2024). A social selection mechanism for sports betting
+market. Decis. Support Syst. 178:114119. doi: 10.1016/j.dss.2023.114119
+Lisca, G., Prodaniuc, C., Grauschopf, T., and Axenie, C. (2021). Less is more: learning
+insights from a single motion sensor for accurate and explainable soccer goalkeeper
+kinematics. IEEE Sens. J. 21, 20375–20387. doi: 10.1109/JSEN.2021.3094929
+Liu, T., Zheng, Q., and Tian, L. (2022). Application of distributed probability model
+in sports based on deep learning: deep belief network (DL-DBN) algorithm for human
+behaviour analysis. Comput. Intell. Neurosci. 2022, 1–8. doi: 10.1155/2022/7988844
+Luu, B. C., Wright, A. L., Haeberle, H. S., Karnuta, J. M., Schickendantz, M. S., Makhni,
+E. C., et al. (2020). Machine learning outperforms logistic regression analysis to predict
+next-season NHL player injury: an analysis of 2322 players from 2007 to 2017. Orthop.
+J. Sports Med. 8:2325967120953404. doi: 10.1177/2325967120953404
+Lyubovsky, A., Liu, Z., Watson, A., Kuehn, S., Korem, E., and Zhou, G. (2022). A
+pain free nociceptor: predicting football injuries with machine learning. Smart Health
+24:100262. doi: 10.1016/j.smhl.2021.100262
+Ma, B., Wang, Y., and Li, Z. (2023). Application of data mining in basketball statistics.
+Appl. Math. Nonlinear Sci. 8, 2179–2188. doi: 10.2478/amns.2021.2.00182
+Ma, W., and Guo, B. (2024). Construction of neural network model for exercise load
+monitoring based on yoga training data and rehabilitation therapy. Heliyon. 10:e32679.
+doi: 10.1016/j.heliyon.2024.e32679
+Ma, Y., Guo, H., Sun, Y., and Liu, F. (2023). Real-time prediction algorithm and
+simulation of sports results based on internet of things and machine learning. Int. J.
+Inf. Technol. Manag. 22, 386–406. doi: 10.1504/IJITM.2023.131845
+Macrì Demartino, R., Egidi, L., and Torelli, N. (2025). Alternative ranking
+measures to predict international football results. Comput. Stat. 40, 1899–1917.
+doi: 10.1007/s00180-024-01585-z
+Madan, K., Taneja, K., and Taneja, H. (2025). Intelligent strategic planning method
+based algorithm (ISPMA) for estimation of soccer sports match outcome. Int. J. Math.
+Eng. Manag. Sci. 10, 249–264. doi: 10.33889/IJMEMS.2025.10.1.014
+Madsen, D. Ø., and Glebova, E. (2025). Sports industry 5.0: reimagining sport
+through technology, humanity, and sustainability. Front. Sports Act. Living 7:1640362.
+doi: 10.3389/fspor.2025.1640362
+Mahmood,
+Z.,
+Daud,
+A.,
+and
+Abbasi,
+R.
+(2021).
+Using
+machine
+learning
+techniques for rising star prediction in basketball. Knowl. Based Syst. 211:106506.
+doi: 10.1016/j.knosys.2020.106506
+Malikov, D., and Kim, J. (2024). Beyond xG: a dual prediction model for analyzing
+player performance through expected and actual goals in European soccer leagues.
+Appl. Sci. 14:10390. doi: 10.3390/app142210390
+Manage, A., Kaﬂe, R., and Wijekularathna, D. (2020). Classiﬁcation of all-rounders
+in limited over cricket - a machine learning approach. J. Sports Anal. 6, 295–306.
+doi: 10.3233/JSA-200467
+Mˇanescu, D. C. (2025). Big data analytics framework for decision-making in sports
+performance optimization. Data 10:116. doi: 10.3390/data10070116
+Mansouri,
+M.,
+Roland,
+J.,
+Rahmati,
+M.,
+Sartipi,
+M.,
+and
+Wilkerson,
+G.
+(2022). A predictive paradigm for identifying elevated musculoskeletal injury
+risks
+after
+sport-related
+concussion.
+Sports
+Orthop.
+Traumatol.
+38,
+66–74.
+doi: 10.1016/j.orthtr.2021.11.006
+Markopoulou, C., Papageorgiou, G., and Tjortjis, C. (2024). Diverse machine learning
+for forecasting goal-scoring likelihood in elite football leagues. Mach. Learn. Knowl.
+Extr. 6, 1762–1781. doi: 10.3390/make6030086
+Medina-Romero, J., Mora, A., Valenzuela-Valdés, J., and Castillo, P. (2023). Applying
+Data Mining and Machine Learning Techniques to Predict Powerlifting Results†.
+Engineering Proceedings 39:20. doi: 10.3390/engproc2023039020
+Men, Y. (2022). Intelligent sports prediction analysis system based on improved
+Gaussian fuzzy algorithm. Alex. Eng. J. 61, 5351–5359. doi: 10.1016/j.aej.2021.08.084
+Meyer, V., Wiese, L., and Al-Ghezi, A. (2024). “An information system for
+training assessment in sports analytics,” in Proceedings of the 26th international
+conference on enterprise information systems (ICEIS) (Setúbal: SciTePress), 149–160.
+doi: 10.5220/0012724200003690
+Migliorati, M. (2020). Detecting drivers of basketball successful games: An exploratory
+study with machine learning algorithms. Electron. J. Appl. Stat. Anal. 13:454.
+Mondello, M., and Kamke, C. (2014). The introduction and application of
+sports analytics in professional sport organizations. J. Appl. Sport Manage. 6:11.
+doi: 10.7290/jasm06ldmv
+Moore, R., Gurchiek, R., and Avedesian, J. (2025). A context-enhanced deep learning
+approach to predict baseball pitch location from ball tracking release metrics. Sports
+Eng. 28:16. doi: 10.1007/s12283-025-00497-5
+Morgulev, E., Azar, O. H., and Lidor, R. (2018). Sports analytics and the big-data era.
+Int. J. Data Sci. Anal. 5, 213–222. doi: 10.1007/s41060-017-0093-7
+Morgulev, E., and Lebed, F. (2024). Beyond key performance indicators. Ger. J. Exerc.
+Sport Res. 54, 335–340. doi: 10.1007/s12662-024-00944-8
+Mutawa, A., Rajesh Kumar, K., K, H., and Murugappan, M. (2025). Using artiﬁcial
+intelligence to predict the next deceptive movement based on video sequence analysis:
+a case study on a professional cricket player’s movements. J. Eng. Res. 13, 3176–3190.
+doi: 10.1016/j.jer.2025.01.007
+Nagovitsyn, R., Valeeva, R., and Latypova, L. (2024). Artiﬁcial intelligence usage in
+prediction of the sports results of athletes competing in Greco-Roman wrestling. J. Sib.
+Fed. Univ. Humanit. Soc. Sci. 11:196.
+Niu, Y., Fan, X., and Xue, R. (2025). A proximal policy optimisation algorithm-based
+algorithm for cardiovascular disorders detection. J. Med. Eng. Technol. 49, 45–64.
+doi: 10.1080/03091902.2025.2471332
+Noel, J., da Fonseca, V., and Soares, A. (2024a). The use of momentum-inspired
+features in pre-game prediction models for the sport of ice hockey. Int. J. Comput. Sci.
+Sport. 23, 1–21. doi: 10.2478/ijcss-2024-0001
+Noel, J., Prado da Fonseca, V., and Soares, A. (2024b). A comprehensive data
+pipeline for comparing the eﬀects of momentum on sports leagues. Data. 9:29.
+doi: 10.3390/data9020029
+Odet, A., Bechard, T., Moretto, P., Dejean, S., and Pasquaretta, C. (2025). A machine
+learning and explainability-driven methodology for identifying winning strategies in
+Rugby union. Decis. Anal. J. 15:100568. doi: 10.1016/j.dajour.2025.100568
+Ogasawara, T., Fukamachi, H., Aoyagi, K., Kumano, S., Togo, H., Oka, K., et al. (2023).
+Automatic shooting detection in archery from acceleration data for score prediction.
+Sports Eng. 26:9. doi: 10.1007/s12283-023-00402-y
+Ötting, M. (2021). Predicting play calls in the national football league using hidden
+Markov models. IMA J. Manag. Math. 32, 535–545. doi: 10.1093/imaman/dpab005
+Oytun, M., Yavuz, H., and Sekeroglu, B. (2024). The performance analysis of male
+handball players using tree-based machine learning models. Int. J. Hum. Mov. Sports
+Sci. 12, 571–579. doi: 10.13189/saj.2024.120313
+Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoﬀmann, T. C., Mulrow,
+C. D., et al. (2021). The PRISMA 2020 statement: an updated guideline for reporting
+systematic reviews. Syst. Rev. 10:89. doi: 10.31222/osf.io/v7gm2_v1
+Papageorgiou, G., Sarlis, V., and Tjortjis, C. (2024). An innovative method for accurate
+NBA player performance forecasting and line-up optimization in daily fantasy sports.
+Int. J. Data Sci. Anal. 20, 1215–1238. doi: 10.1007/s41060-024-00523-y
+Passﬁeld, L., and Hopker, J. G. (2017). A mine of information: can sports analytics
+provide wisdom from your data? Int. J. Sports Physiol. Perform. 12, 851–855.
+doi: 10.1123/ijspp.2016-0644
+Patil, N., Sequeira, B., Gonsalves, N., and Singh, A. (2020). Cricket team prediction
+using machine learning techniques. Int. J. Adv. Sci. Technol. doi: 10.2139/ssrn.3572740
+Pogson,
+M.,
+Verheul,
+J.,
+Robinson,
+M.,
+Vanrenterghem,
+J.,
+and
+Lisboa,
+P.
+(2020).
+A
+neural
+network
+method
+to
+predict
+task-
+and
+step-speciﬁc
+ground reaction force magnitudes from trunk accelerations during running
+activities.
+Med.
+Eng.
+Phys.
+78,
+82–89.
+doi:
+10.1016/j.medengphy.2020.
+02.002
+Rodrigues, F., and Pires, F. (2025). NBA results forecast: from league dynamics
+analysis to predictive model implementation. Int. J. Comput. Sci. Sport. 24, 94–115.
+doi: 10.2478/ijcss-2025-0006
+Frontiers in Computer Science
+19
+frontiersin.org
+
+
+===== PAGE 20 =====
+
+Gregori et al.
+10.3389/fcomp.2026.1883327
+Ruiz-Pérez, I., López-Valenciano, A., Hernández-Sánchez, S., Puerta-Callejón, J., De Ste
+Croix, M., Sainz de Baranda, P., et al. (2021). A ﬁeld-based approach to determine soft
+tissue injury risk in elite futsal using novel machine learning techniques. Front. Psychol.
+12:610210. doi: 10.3389/fpsyg.2021.610210
+Sanjaykumar, S., Natarajan, S., Lakshmi, P., and Boby, F. (2024). Predicting team
+success in the Indian Premier League cricket 2024 season using random forest analysis.
+Phys. Educ. Theory Methodol. 24, 304–309. doi: 10.17309/tmfv.2024.2.16
+Sanjaykumar, S., Natarajan, S., Lakshmi, P., Kalmykova, Y., Lobo, J., Pavlovi´c,
+R., et al. (2025). Machine learning analysis for predicting performance in female
+volleyball players in India: implications for talent identiﬁcation and player development
+strategies. J. Hum. Sport Exerc. 20:207. doi: 10.55860/cn2vdj44
+Saw, R., Dhanuka, A., Das, S., Suganya, G., and Premalatha, M. (2020). Ligue-Result
+Prediction Using Machine Learning. J. Adv. Res. Dyn. Control Syst. 12, 788–794.
+doi: 10.5373/JARDCS/V12SP5/20201817
+Seckin, A. C., Ates, B., and Seckin, M. (2023). Review on wearable technology in sports:
+concepts, challenges and opportunities. Appl. Sci. 13:10399. doi: 10.3390/app131810399
+Sharma, M., Kumar, N., and Kumar, P. (2021). Badminton Match Outcome Prediction
+Model Using Naïve Bayes and Feature Weighting Technique. J. Ambient Intell.
+Humaniz. Comput. 12, 8441–8455. doi: 10.1007/s12652-020-02578-8
+Sharma, S., Divakaran, S., Kaya, T., and Raval, M. (2024). Athletic signature: predicting
+the next game lineup in collegiate basketball. Neural Comput. Appl. 36, 21761–21780.
+doi: 10.1007/s00521-024-10383-z
+Shi, Z., Li, M., Wang, M., Shen, J., Chen, W., and Luo, X. (2022). NPIPVis:
+a visualization system involving NBA visual analysis and integrated learning
+model prediction. Virtual Real. Intell. Hardw. 4, 444–458. doi: 10.1016/j.vrih.2022.
+08.008
+Singh, N. (2020). Sport analytics: a review. Int. Technol. Manag. Rev. 9, 64–69.
+doi: 10.2991/itmr.k.200831.001
+Song, Y., Sun, G., Wu, C., Pang, B., Zhao, W., and Zhou, R. (2024). Construction of
+2022 Qatar World Cup match result prediction model and analysis of performance
+indicators. Front. Sports Act. Living. 6:1410632. doi: 10.3389/fspor.2024.1410632
+Srinivasan, R., Balasubramanian, V., and Vidyasagar, A. (2022). A supervised learning
+model to identify the star potential of a basketball player. Expert Syst. 39:e12772.
+doi: 10.1111/exsy.12772
+Srivastava, P., Eachempati, P., Kumar, A., Jha, A., and Dhamotharan, L. (2023).
+Best strategy to win a match: an analytical approach using hybrid machine
+learning-clustering-association rule framework. Ann. Oper. Res. 325, 319–361.
+doi: 10.1007/s10479-022-04541-6
+Sudasinghe, P., Viswakula, S., and Lakraj, P. (2025). Can social media opinions
+add
+value
+to
+historical
+data?:
+A
+study
+for
+T20I
+cricket
+match
+outcome
+prediction
+using
+machine
+learning.
+J.
+Sports
+Anal.
+11:22150218251342185.
+doi: 10.1177/22150218251342185
+Taber, C., Sharma, S., Raval, M., Senbel, S., Keefe, A., Shah, J., et al. (2024). A holistic
+approach to performance prediction in collegiate athletics: player, team, and conference
+perspectives. Sci. Rep. 14:1162. doi: 10.1038/s41598-024-51658-8
+Taborri, J., Molinaro, L., Santospagnuolo, A., Vetrano, M., Vulpiani, M., and Rossi, S.
+(2021). A machine-learning approach to measure the anterior cruciate ligament injury
+risk in female basketball players. Sensors. 21:3141. doi: 10.3390/s21093141
+Tam, C., and Yao, Z.-F. (2024). Advancing 100m sprint performance prediction: a
+machine learning approach to velocity curve modeling and performance correlation.
+PLoS ONE. 19:e0303366. doi: 10.1371/journal.pone.0303366
+Tamimi, M., and Tran, T. (2025). Players’ performance prediction for Fantasy Premier
+League, using transformer-based sentiment analysis on news and statistical data. Int. J.
+Comput. Sci. Sport. 24, 133–147. doi: 10.2478/ijcss-2025-0008
+Tangniyom, N., and Boonma, P. (2024). A study on using machine learning to predict
+winner in multiplayer online battle arena (MOBA) game. ASEAN J. Sci. Technol. Rep.
+27:e252289. doi: 10.55164/ajstr.v27i5.252289
+Tekade, P., Markad, K., A A., and Natekar, B. (2020). Cricket match outcome prediction
+using machine learning techniques Int. J. Adv. Sci. Res. Eng. Trends 5, 44–50.
+Tirtho, D., Rahman, S., and Mahbub, M. (2022). Cricketer’s tournament-wise
+performance prediction and squad selection using machine learning and multi-
+objective
+optimization
+[formula
+presented].
+Appl.
+Soft
+Comput.
+129:109526.
+doi: 10.1016/j.asoc.2022.109526
+Tsilimigkras, T., Kakkos, I., Matsopoulos, G., and Bogdanis, G. (2024). Enhancing
+sports injury risk assessment in soccer through machine learning and training load
+analysis. J. Sports Sci. Med. 23, 537–547. doi: 10.52082/jssm.2024.537
+van Eetvelde, H., de Michelis Mendonça, L., Ley, C., Seil, R., and Tischer, T. (2021).
+Machine learning methods in sport injury prediction and prevention: a systematic
+review. J. Exp. Orthop. 8:27. doi: 10.1186/s40634-021-00346-x
+Vostrikov, S., Ingolfsson, T., Hafthorsdottir, S., Leitner, C., Magno, M., Benini, L.,
+et al. (2024). A muscle pennation angle estimation framework from raw ultrasound
+data for wearable biomedical instrumentation. IEEE Trans. Instrum. Meas. 73, 1–12.
+doi: 10.1109/TIM.2023.3335535
+Walsh, C., and Joshi, A. (2024). Machine learning for sports betting: should model
+selection be based on accuracy or calibration? Mach. Learn. Appl. 16:100539.
+doi: 10.2139/ssrn.4705918
+Wang, C. (2024). Low-cost badminton trajectory recognition and landing point
+prediction based on M-YOLOv2 and Kalman ﬁlter for optimizing the coordinate
+system transformation of sites. Informatica. 48. doi: 10.31449/inf.v48i23.6741
+Wang, M., and Pei, Z. (2024). Injury prediction analysis of college basketball
+players
+based
+on
+FMS
+scores.
+Int.
+J.
+Wirel.
+Mob.
+Comput.
+27,
+346–355.
+doi: 10.1504/IJWMC.2024.142087
+Wasserman, E. B., Herzog, M. M., Collins, C. L., Morris, S. N., and Marshall,
+S. W. (2018). Fundamentals of sports analytics. Clin. Sports Med. 37, 387–400.
+doi: 10.1016/j.csm.2018.03.007
+Wilkens, S. (2021). Sports prediction and betting models in the machine learning age:
+the case of tennis. J. Sports Anal. 7, 99–117. doi: 10.3233/JSA-200463
+Wu, X., Zhou, J., Zheng, M., Chen, S., Wang, D., Anajemba, J., et al. (2022). Cloud-
+based deep learning-assisted system for diagnosis of sports injuries. J. Cloud Comput.
+11:82. doi: 10.1186/s13677-022-00355-w
+Wunderlich, F., Biermann, H., Yang, W., Bassek, M., Raabe, D., Elbert, N., et al. (2025).
+Assessing machine learning and data imputation approaches to handle the issue of data
+sparsity in sports forecasting. Mach. Learn. 114:48. doi: 10.1007/s10994-024-06651-7
+Wunderlich, F., and Memmert, D. (2020). Forecasting the outcomes of sports events:
+A review. Eur. J. Sport Sci. 21, 944–957. doi: 10.1080/17461391.2020.1793002
+Xia, H., Yang, Z., Wang, Y., Tracy, R., Zhao, Y., Huang, D., et al. (2024a).
+Sportqa:
+A
+benchmark
+for
+sports
+understanding
+in
+large
+language
+models.
+doi: 10.48550/arXiv.2402.15862
+Xia, H., Yang, Z., Zhao, Y., Wang, Y., Li, J., Tracy, R., et al. (2024b). Language and
+multimodal models in sports: A survey of datasets and applications. arXiv [Preprint].
+doi: 10.48550/arXiv.2406.12252
+Xia, Y., Li, C., and Zhang, T. (2025). Analyzing momentum shifts in tennis:
+a machine-learning approach to predicting match outcomes. Appl. Sci. 15:2018.
+doi: 10.3390/app15042018
+Xu, D., Zhou, H., Quan, W., Gusztav, F., Wang, M., Baker, J., et al. (2023).
+Accurately and eﬀectively predict the ACL force: utilizing biomechanical landing
+pattern before and after-fatigue. Comput. Methods Programs Biomed. 241:107761.
+doi: 10.1016/j.cmpb.2023.107761
+Yeung, C., Bunker, R., Umemoto, R., and Fujii, K. (2024). Evaluating soccer match
+prediction models: a deep learning approach and feature optimization for gradient-
+boosted trees. Mach. Learn. 113, 7541–7564. doi: 10.1007/s10994-024-06608-w
+Yuan, H., Wang, Y., Yang, K., and Bin, Y. (2024). Prediction model and technical and
+tactical decision analysis of women’s badminton singles based on machine learning.
+PLoS ONE. 19:e0312801. doi: 10.1371/journal.pone.0312801
+Yüceba¸s,
+S.
+(2022).
+A
+deep
+learning
+analysis
+for
+the
+eﬀect
+of
+individual
+player performances on match results. Neural Comput. Appl. 34, 12967–12984.
+doi: 10.1007/s00521-022-07178-5
+Yue, J., Chou, E., Hsieh, M., and Hsiao, L. (2022). A study of forecasting tennis matches
+via the Glicko model. PLoS ONE. 17:e0266838. doi: 10.1371/journal.pone.0266838
+Zhang, X., Lin, Z., and Gu, S. (2025). A machine learning model the prediction
+of athlete engagement based on cohesion, passion and mental toughness. Sci. Rep.
+15:3220. doi: 10.1038/s41598-025-87794-y
+Zhao, K., Du, C., and Tan, G. (2023). Enhancing basketball game outcome prediction
+through fused graph convolutional networks and random forest algorithm. Entropy.
+25:765. doi: 10.3390/e25050765
+Zhao, T., Cabral, J., and Zhu, G. (2025). A novel explainable artiﬁcial intelligence
+framework using knockoﬀs techniques with applications to sports analytics. Ann. Oper.
+Res. 363, 455–476. doi: 10.1007/s10479-025-06575-y
+Zilin, Z., Yun, X., and Baghei, S. (2025). A new approach to bioceramics based on tissue
+reaction of tricalcium phosphate for biomedical and sport applications using machine
+learning modeling. Tissue Cell. 95:102899. doi: 10.1016/j.tice.2025.102899
+Frontiers in Computer Science
+20
+frontiersin.org

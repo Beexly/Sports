@@ -1,0 +1,4656 @@
+SOURCE: C:\Users\Garrett\Downloads\preview-9781400850556_A23703988.pdf
+NAME: preview-9781400850556_A23703988.pdf
+SHA256: 5e94f22865cd6c12580d4f4df416882c85b1cde488dc0c6b6627f354cf671234
+TOPIC: other
+PAGES_IN_MANIFEST: 86
+EXTRACTED_CHARS: 150782
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
+
+
+===== PAGE 3 =====
+
+
+
+===== PAGE 4 =====
+
+INTRODUCTION TO  
+COMPUTATIONAL SCIENCE
+Second Edition
+
+
+===== PAGE 5 =====
+
+
+
+===== PAGE 6 =====
+
+INTRODUCTION TO 
+COMPUTATIONAL SCIENCE
+MODELING AND SIMULATION  
+FOR THE SCIENCES
+Second Edition
+Angela B. Shiflet and George W. Shiflet
+P R I N C E T O N U N I V E R S I T Y P R E S S
+P R I N C E T O N A N D O X F O R D
+
+
+===== PAGE 7 =====
+
+Copyright © 2014 by Princeton University Press
+Published by Princeton University Press, 41 William Street,  
+Princeton, New Jersey 08540
+In the United Kingdom: Princeton University Press, 6 Oxford Street,  
+Woodstock, Oxfordshire OX20 1TW
+press.princeton.edu
+Cover art by Linda Stoudt, Untitled 2005 (detail), 4 3/16 × 3, oil on paper
+All Rights Reserved
+Library of Congress Cataloging-in-Publication Data
+Shiflet, Angela B.
+ Introduction to computational science : modeling and simulation for the sciences / 
+Angela B. Shiflet and George W. Shiflet. — Second edition.
+ pages cm
+ Includes bibliographical references and index.
+ ISBN 978-0-691-16071-9 (hardcover : alk. paper) 1. Computer sci-
+ence. 2. Computer simulation. 3. Mathematical models. 4. Computational 
+complexity. I. Shiflet, George W. II. Title. 
+ QA76.6.S54143 2014
+ 004—dc23
+ 
+2013024877
+The epigraph in module 7.15 is © Woody Allen
+British Library Cataloging-in-Publication Data is available
+This book has been composed in Times Roman
+Printed on acid-free paper. ∞
+Printed in the United States of America
+10 9 8 7 6 5 4 3 2 1
+
+
+===== PAGE 8 =====
+
+Dedicated to
+Robert K. Cralle, Theodore H. Einwohner, and George A. Michael  
+Lawrence Livermore Laboratory  
+and  
+Robert M. Panoff  
+The Shodor Education Foundation,  
+whose friendship and guidance we have treasured
+
+
+===== PAGE 9 =====
+
+
+
+===== PAGE 10 =====
+
+CONTENTS
+Preface 
+xxiii
+1  OVERVIEW
+Module 1.1 Overview of Computational Science 
+3
+Projects 
+6
+References 
+6
+Module 1.2 The Modeling Process 
+7
+Introduction 
+7
+Model Classifications 
+8
+Steps of the Modeling Process 
+9
+Exercises 
+11
+References 
+12
+2  SYSTEM DYNAMICS PROBLEMS WITH RATE PROPORTIONAL  
+TO AMOUNT
+Module 2.1 System Dynamics Tool—Tutorial 1 
+15
+Download 
+15
+Introduction  
+15
+Module 2.2 Unconstrained Growth and Decay 
+17
+Introduction 
+17
+Rate of Change 
+17
+Differential Equation 
+19
+Difference Equation 
+20
+Simulation Program 
+24
+Analytical Solution: Introduction 
+25
+Analytical Solution: Explanation with Indefinite Integrals (Optional) 
+26
+Analytical Solution: Explanation with Derivatives (Optional) 
+26
+Completion of the Analytical Solution 
+27
+Further Refinement 
+28
+Unconstrained Decay 
+28
+Reports for System Dynamics Models 
+30
+Exercises 
+31
+Projects 
+32
+Answers to Quick Review Questions 
+33
+Reference 
+33
+Module 2.3 Constrained Growth 
+34
+Introduction 
+34
+Carrying Capacity 
+35
+Revised Model 
+36
+Equilibrium and Stability 
+39
+
+
+===== PAGE 11 =====
+
+viii 
+Contents
+Exercises 
+39
+Projects 
+41
+Answers to Quick Review Questions 
+42
+References 
+43
+Module 2.4 System Dynamics Tool—Tutorial 2 
+44
+Download 
+44
+Introduction  
+44
+Module 2.5 Drug Dosage 
+45
+Downloads 
+45
+Introduction 
+45
+One-Compartment Model of Single Dose 
+46
+One-Compartment Model of Repeated Doses 
+48
+Mathematics of Repeated Doses 
+50
+Sum of Finite Geometric Series 
+53
+Two-Compartment Model 
+54
+Exercises 
+54
+Projects 
+55
+Answers to Quick Review Questions 
+56
+References 
+57
+3  FORCE AND MOTION
+Module 3.1 Modeling Falling and Skydiving 
+61
+Downloads 
+61
+Introduction 
+61
+Acceleration, Velocity, and Position 
+62
+Physics Background 
+65
+Friction during Fall 
+68
+Modeling a Skydive 
+70
+Assessment of the Skydive Model 
+72
+Exercises 
+72
+Projects 
+73
+Answers to Quick Review Questions 
+76
+References 
+77
+Module 3.2 Modeling Bungee Jumping 
+78
+Downloads 
+78
+Introduction 
+78
+Physics Background 
+79
+Vertical Springs 
+81
+Modeling a Bungee Jump 
+84
+Exercises 
+86
+Projects 
+87
+Answers to Quick Review Questions 
+88
+References 
+88
+Module 3.3 Tick Tock—The Pendulum Clock 
+90
+Download 
+90
+Introduction 
+90
+
+
+===== PAGE 12 =====
+
+Contents 
+ix
+Simple Pendulum 
+91
+Linear Damping 
+94
+Pendulum Clock 
+94
+Exercises 
+95
+Projects 
+96
+Answers to Quick Review Questions 
+97
+References 
+97
+Module 3.4 Up, Up, and Away—Rocket Motion 
+99
+Download 
+99
+Introduction 
+99
+Physics Background 
+100
+System Dynamics Model 
+102
+Exercises 
+104
+Projects 
+105
+Answers to Quick Review Questions 
+107
+References 
+107
+4  SYSTEM DYNAMICS MODELS WITH INTERACTIONS
+Module 4.1 Competition 
+111
+Download 
+111
+Community Relations 
+111
+Introduction to Competition 
+111
+Modeling Competition 
+112
+Exercises 
+115
+Projects 
+116
+Answers to Quick Review Questions 
+117
+References 
+117
+Module 4.2 Predator-Prey Models 
+118
+Download 
+118
+Introduction 
+118
+Lotka-Volterra Model 
+119
+Particular Situations 
+121
+Exercises 
+125
+Projects 
+125
+Answers to Quick Review Questions 
+129
+References 
+130
+Module 4.3 Modeling the Spread of SARS— 
+Containing Emerging Disease 
+131
+Downloads 
+131
+Introduction 
+131
+SIR Model 
+132
+SARS Model 
+136
+Reproductive Number 
+141
+Exercises 
+142
+Projects 
+143
+Answers to Quick Review Questions 
+145
+References 
+146
+
+
+===== PAGE 13 =====
+
+x 
+Contents
+Module 4.4 Modeling a Persistent Plague—Malaria 
+147
+Download 
+147
+Introduction 
+147
+Background Information 
+148
+Analysis of Problem 
+149
+Formulating a Model: Gather Data 
+150
+Formulating a Model: Make Simplifying Assumptions 
+150
+Formulating a Model: Determine Variables and Units 
+151
+Formulating a Model: Establish Relationships 
+152
+Formulating a Model: Determine Equations and Functions 
+153
+Solving the Model 
+155
+Verifying and Interpreting the Model’s Solution 
+157
+Exercises 
+159
+Projects 
+159
+Answers to Quick Review Questions 
+161
+References 
+162
+Module 4.5 Enzyme Kinetics—A Model of Control 
+164
+Download 
+164
+Introduction 
+164
+Enzymatic Reactions 
+165
+Differential Equations 
+166
+Model 
+167
+Moles vs. Molar 
+167
+Results  
+168
+Michaelis-Menten Equation 
+169
+Modeling Inhibition 
+172
+Exercises 
+173
+Projects 
+174
+Answers to Quick Review Questions 
+176
+References 
+177
+5  COMPUTATIONAL ERROR
+Module 5.1 Computational Toolbox—Tools of the Trade:  
+Tutorial 1 
+181
+Download 
+181
+Introduction 
+181
+Module 5.2 Errors 
+182
+Introduction 
+182
+Data Errors 
+182
+Modeling Errors 
+182
+Implementation Errors 
+183
+Precision 
+183
+Absolute and Relative Errors 
+185
+Round-off Error 
+186
+Overflow and Underflow 
+187
+Arithmetic Errors 
+188
+Error Propagation 
+189
+
+
+===== PAGE 14 =====
+
+Contents 
+xi
+Violation of Numeric Properties 
+192
+Comparison of Floating-Point Numbers 
+193
+Truncation Error 
+194
+Exercises 
+196
+Projects 
+197
+Answers to Quick Review Questions 
+199
+References 
+200
+6  SIMULATION TECHNIQUES
+Module 6.1 Computational Toolbox—Tools of the Trade: Tutorial 2 
+203
+Download 
+203
+Introduction 
+203
+Module 6.2 Euler’s Method 
+204
+Download 
+204
+Introduction 
+204
+Reasoning behind Euler’s Method 
+204
+Algorithm for Euler’s Method 
+206
+Error 
+207
+Exercises 
+209
+Projects 
+209
+Answers to Quick Review Questions 
+210
+References 
+211
+Module 6.3 Runge-Kutta 2 Method 
+212
+Introduction 
+212
+Euler’s Estimate as a Predictor 
+212
+Corrector 
+212
+Runge-Kutta 2 Algorithm 
+215
+Error 
+216
+Exercises 
+217
+Projects 
+217
+Answers to Quick Review Questions 
+217
+References 
+217
+Module 6.4 Runge-Kutta 4 Method 
+218
+Introduction 
+218
+First Estimate, ∂1, Using Euler’s Method 
+218
+Second Estimate, ∂2 
+219
+Third Estimate, ∂3 
+221
+Fourth Estimate, ∂4 
+223
+Using the Four Estimates 
+225
+Runge-Kutta 4 Algorithm 
+226
+Error 
+227
+Exercises 
+228
+Projects 
+228
+Answers to Quick Review Questions 
+228
+References 
+229
+
+
+===== PAGE 15 =====
+
+xii 
+Contents
+7  ADDITIONAL SYSTEM DYNAMICS PROJECTS 
+Overview 
+231
+Module 7.1 Radioactive Chains—Never the Same Again 
+233
+Introduction 
+233
+Modeling the Radioactive Chain 
+233
+Projects 
+235
+Answers to Quick Review Questions 
+236
+Reference 
+236
+Module 7.2 Turnover and Turmoil—Blood Cell Populations 
+237
+Introduction 
+237
+Formation and Destruction of Blood Cells 
+237
+Basic Model 
+238
+Model Parameters 
+238
+Projects 
+240
+Answers to Quick Review Questions 
+241
+References 
+242
+Module 7.3 Deep Trouble—Ideal Gas Laws and Scuba Diving 
+243
+Pressure 
+243
+Ideal Gas 
+244
+Dalton’s Law 
+244
+Boyle’s Law 
+245
+Charles’s Law 
+246
+Henry’s Law 
+247
+Rate of Absorption 
+248
+Decompression Sickness 
+249
+Projects  
+249
+Answers to Quick Review Questions 
+250
+References 
+251
+Module 7.4 What Goes Around Comes Around—The Carbon Cycle 
+252
+Introduction 
+252
+Flow between Systems 
+252
+Fossil Fuels 
+253
+Projects 
+254
+References 
+255
+Module 7.5 A Heated Debate—Global Warming 
+256
+Greenhouse Effect 
+256
+Global Warming 
+257
+Greenhouse Gases 
+257
+Consequences 
+257
+Projects 
+258
+References 
+259
+Module 7.6 Plotting the Future—How Will the Garden Grow? 
+261
+The Problem 
+261
+Project 
+262
+Reference 
+263
+
+
+===== PAGE 16 =====
+
+Contents 
+xiii
+Module 7.7 Cardiovascular System—A Pressure-Filled Model 
+264
+Circulation 
+264
+Blood Pressure 
+265
+Nervous Systems 
+265
+Stroke Volume 
+265
+Venous Return 
+266
+Systemic Vascular Resistance 
+266
+Blood Flow 
+266
+Projects 
+267
+References 
+268
+Module 7.8 Electrical Circuits—A Complete Story 
+270
+Defibrillators 
+270
+Current and Potential 
+270
+Resistance 
+272
+Capacitance 
+273
+Inductance 
+274
+Circuit for Defibrillator 
+274
+Kirchhoff’s Voltage Law 
+275
+Kirchhoff’s Current Law 
+277
+Projects 
+278
+Answers to Quick Review Questions 
+279
+References 
+279
+Module 7.9 Transmission of Nerve Impulses— 
+Learning from the Action Potential Heroes  
+281
+Introduction 
+281
+The Neuron—Basic Structure and Function 
+282
+Initiating an Action Potential 
+283
+Hodgkin and Huxley Model 
+285
+Projects 
+286
+References 
+288
+Module 7.10 Feeding the Problem—Antibiotic Resistance 
+290
+Introduction 
+290
+Projects 
+291
+References 
+295
+Module 7.11 Fueling Our Cells—Carbohydrate Metabolism 
+297
+Glycolysis 
+297
+Recycling NAD+s 
+298
+Aerobic Respiration 
+299
+Projects 
+299
+References 
+300
+Module 7.12 Mercury Pollution—Getting on Our Nerves  
+301
+Introduction 
+301
+Projects 
+302
+References 
+305
+
+
+===== PAGE 17 =====
+
+xiv 
+Contents
+Module 7.13 Managing to Eat—What’s the Catch? 
+307
+Introduction 
+307
+Economics Background 
+308
+Gordon-Schaefer Fishery Production Function 
+312
+Projects 
+313
+Answers to Quick Review Questions 
+315
+References 
+315
+Module 7.14 Control Issues—The Operon Model  
+317
+Proteins 
+317
+Nucleic Acids 
+317
+From Genes to Proteins 
+321
+Projects  
+324
+References 
+324
+Module 7.15 Troubling Signals—Colon Cancer 
+326
+Introduction 
+326
+Colon Cancer 
+327
+Modeling Crypt Dynamics 
+327
+Projects  
+332
+References 
+332
+8  DATA-DRIVEN MODELS
+Module 8.1 Computational Toolbox—Tools of the  
+Trade: Tutorial 3 
+337
+Download 
+337
+Introduction 
+337
+Module 8.2 Function Tutorial 
+338
+Download 
+338
+Introduction 
+338
+Linear Function 
+339
+Quadratic Function 
+340
+Polynomial Function 
+342
+Square Root Function 
+343
+Exponential Function 
+343
+Logarithmic Functions 
+345
+Logistic Function 
+347
+Trigonometric Functions 
+348
+Module 8.3 Empirical Models 
+352
+Downloads 
+352
+Introduction 
+353
+Linear Empirical Model 
+353
+Predictions 
+355
+Linear Regression 
+356
+Nonlinear One-Term Model 
+357
+Solving for y in a One-Term Model 
+363
+Multiterm Models 
+366
+Advanced Fitting with Computational Tools 
+368
+
+
+===== PAGE 18 =====
+
+Contents 
+xv
+Exercise 
+368
+Projects  
+368
+Answers to Quick Review Questions 
+370
+References 
+370
+9  SIMULATING WITH RANDOMNESS
+Module 9.1 Computational Toolbox—Tools of the Trade: Tutorial 4 
+375
+Download 
+375
+Introduction 
+375
+Module 9.2 Simulations  
+376
+Download 
+376
+Introduction 
+376
+Disadvantages of Computer Simulations 
+377
+Element of Chance 
+377
+Measure of Quality 
+380
+Simulation Development 
+380
+Multiplicative Linear Congruential Method (Optional) 
+382
+Different Ranges of Random Numbers 
+383
+Exercises 
+385
+Projects 
+386
+Answers to Quick Review Questions 
+388
+References 
+388
+Module 9.3 Random Numbers from Various Distributions 
+390
+Downloads 
+390
+Introduction 
+390
+Statistical Distributions 
+390
+Discrete Distributions 
+393
+Normal Distributions 
+396
+Exponential Distributions 
+398
+Rejection Method 
+400
+Exercises 
+401
+Projects 
+402
+Answers to Quick Review Questions 
+403
+References 
+403
+Module 9.4 Computational Toolbox—Tools of the Trade:  
+Tutorial 5 
+404
+Downloads 
+404
+Introduction 
+404
+Module 9.5 Random Walk 
+405
+Downloads 
+405
+Introduction 
+405
+Algorithm for Random Walk 
+406
+Animate Path 
+408
+Average Distance Covered 
+410
+Relationship between Number of Steps and Distance Covered 
+412
+Exercises 
+412
+
+
+===== PAGE 19 =====
+
+xvi 
+Contents
+Projects 
+413
+Answers to Quick Review Questions 
+414
+References 
+414
+10  CELLULAR AUTOMATON DIFFUSION SIMULATIONS
+Module 10.1 Computational Toolbox—Tools of the Trade:  
+Tutorial 6 
+417
+Download 
+417
+Introduction 
+417
+Module 10.2 Diffusion—Overcoming Differences 
+418
+Downloads 
+418
+Introduction 
+418
+Problem 
+419
+Initializing the System 
+419
+Heat Diffusion 
+421
+Boundary Conditions 
+423
+Applying a Function to Each Grid Point 
+426
+Simulation Program 
+428
+Display Simulation 
+429
+Exercises 
+431
+Projects 
+431
+Answers to Quick Review Questions 
+434
+References 
+434
+Module 10.3 Spreading of Fire  
+435
+Downloads 
+435
+Introduction 
+435
+Problem 
+436
+Initializing the System 
+436
+Updating Rules 
+437
+Periodic Boundary Conditions 
+439
+Applying a Function to Each Grid Point 
+441
+Simulation Program 
+441
+Display Simulation 
+442
+Exercises 
+443
+Projects 
+445
+Answers to Quick Review Questions 
+446
+References 
+446
+Module 10.4 Movement of Ants—Taking the Right Steps 
+448
+Downloads 
+448
+Introduction 
+448
+Analysis of Problem 
+449
+Formulating a Model: Gather Data 
+449
+Formulating a Model: Make Simplifying Assumptions 
+450
+Formulating a Model: Determine Variables 
+450
+Formulating a Model: Establish Relationships and Submodels 
+451
+Formulating a Model: Determine Functions—Sensing  
+452
+Formulating a Model: Determine Functions—Walking  
+454
+
+
+===== PAGE 20 =====
+
+Contents 
+xvii
+Solving a Model—A Simulation 
+455
+Verifying and Interpreting the Model’s Solution—Visualizing  
+ the Simulation 
+456
+Exercises 
+458
+Projects 
+458
+Answers to Quick Review Questions 
+460
+References 
+460
+Module 10.5 Biofilms—United They Stand,  
+Divided They Colonize 
+462
+Downloads 
+462
+Introduction 
+462
+The Problem 
+463
+Nutrient Grid 
+464
+Nutrient Boundary Conditions 
+465
+Biofilm Initialization 
+465
+Biofilm Boundary Conditions 
+466
+Biofilm Growth 
+467
+Consumption of Nutrients 
+471
+Simulation Program 
+472
+Display Simulation 
+473
+Example Problem 
+474
+Assessment of the Model 
+474
+Computing Power 
+479
+Projects 
+479
+Answers to Quick Review Questions 
+482
+References 
+482
+11  AGENT-BASED MODELS
+Module 11.1 Agent-Based Tool: Tutorial 1 
+487
+Download 
+487
+Introduction 
+487
+Module 11.2 Agents of Interaction: Steering a  
+Dangerous Course 
+488
+Downloads 
+488
+Introduction 
+488
+Problem 
+489
+Agent-Based Modeling 
+489
+Formulating the Simulation Model 
+490
+Overall Design of the Simulation 
+491
+Model Environment 
+492
+Agents and Their States 
+494
+Agent Behaviors 
+495
+Example Problem 
+502
+Repeated Simulations 
+503
+Model Refinement 
+505
+Exercise 
+508
+Projects 
+508
+
+
+===== PAGE 21 =====
+
+xviii 
+Contents
+Answers to Quick Review Questions 
+509
+References 
+510
+Module 11.3 Agent-Based Tool: Tutorial 2  
+511
+Download 
+511
+Introduction 
+511
+Module 11.4 Introducing the Cane Toad— 
+Able Invader 
+512
+Download 
+512
+Introduction 
+512
+The Problem 
+514
+Grid-Based Individual-Based Model 
+514
+Model of Environment 
+515
+Agents  
+516
+Toad’s State 
+516
+Toad Behavior 
+517
+Constants and Global Simulation Variables 
+518
+Initial Environment 
+518
+Simulation Driver 
+520
+Phase 0: Initialization 
+520
+Phase 1: Consumption 
+522
+Phase 2: Movement 
+524
+Phase 3: Complete Cycle 
+527
+Visualization of Example Problem 
+528
+Multiple Simulations 
+529
+Assessment of Model 
+529
+Exercise 
+532
+Projects 
+532
+Answers to Quick Review Questions 
+537
+References 
+538
+12  HIGH-PERFORMANCE COMPUTING 
+Module 12.1 Concurrent Processing 
+543
+Introduction 
+543
+Analogy 
+545
+Types of Processing 
+547
+Communication 
+548
+Metrics 
+550
+Exercises 
+552
+Project 
+552
+Answers to Quick Review Questions 
+552
+References 
+553
+Module 12.2 Parallel Algorithms 
+555
+Introduction 
+555
+Embarrassingly Parallel Algorithm: Adding Two Vectors 
+556
+Data Partitioning: Adding Numbers 
+558
+Divide and Conquer: Adding Numbers 
+561
+
+
+===== PAGE 22 =====
+
+Contents 
+xix
+Parallel Random Number Generator 
+564
+Sequential Algorithm for the N-Body Problem 
+566
+Barnes-Hut Algorithm for the N-Body Problem 
+570
+Exercises 
+574
+Projects 
+576
+Answers to Quick Review Questions 
+577
+References 
+579
+13  MATRIX MODELS
+Module 13.1 Computational Toolbox—Tools of the Trade:  
+Tutorial 7 
+583
+Download 
+583
+Introduction 
+583
+Module 13.2 Matrices for Population Studies—Linked for Life  
+584
+Downloads 
+584
+Population Matrices and High-Performance Computing 
+584
+Vectors 
+586
+Vector Addition 
+588
+Multiplication by a Scalar 
+588
+Dot Product 
+589
+Matrices 
+590
+Scalar Multiplication and Matrix Sums 
+591
+Matrix Multiplication 
+592
+Square Matrices 
+595
+Matrices and Systems of Equations 
+596
+Exercises 
+598
+Projects 
+603
+Answers to Quick Review Questions 
+605
+References 
+606
+Module 13.3 Time after Time—Age- and Stage-Structured Models 
+608
+Downloads 
+608
+Introduction 
+608
+The Problem 
+610
+Age-Structured Model 
+611
+Leslie Matrices 
+613
+Age Distribution over Time 
+614
+Projected Population-Growth Rate 
+615
+Stage-Structured Model 
+619
+Algorithms 
+620
+Sensitivity Analysis for the Age-Structured Example 
+621
+Sensitivity Analysis for the Stage-Structured Example 
+622
+Applicability of Leslie and Lefkovitch Matrices 
+622
+Need for High-Performance Computing 
+623
+Exercises 
+624
+Projects 
+626
+Answers to Quick Review Questions 
+637
+References 
+637
+
+
+===== PAGE 23 =====
+
+xx 
+Contents
+Module 13.4 Probable Cause—Modeling with Markov Chains 
+640
+Introduction 
+640
+Problems from Psychology to Genetics 
+642
+Probability 
+642
+Transition Matrix 
+645
+Exercises 
+650
+Projects 
+651
+Answers to Quick Review Questions 
+656
+References 
+657
+Module 13.5 The Next Flu Pandemic—Old Enemy, New Identity 
+659
+Downloads 
+659
+Introduction 
+659
+The Problem 
+660
+Graphs 
+661
+Paths 
+665
+Clustering 
+666
+Bipartite Graphs 
+668
+Matrix Representation of Graphs 
+669
+People-Location Graphs  
+671
+Minimal Dominating Set 
+674
+Degree Distribution 
+677
+Clustering Coefficient 
+680
+Example Problems 
+681
+Assessment of Model 
+682
+Computing Power 
+682
+Projects 
+683
+Answers to Quick Review Questions 
+689
+References 
+689
+14  ADDITIONAL CELLULAR AUTOMATA,  
+AGENT-BASED AND MATRIX PROJECTS
+Overview  
+691
+Module 14.1 Polymers—Strings of Pearls 
+693
+Introduction 
+693
+Simulations 
+695
+Projects 
+696
+References 
+697
+Module 14.2 Solidification—Let’s Make It Crystal Clear! 
+699
+Introduction 
+699
+Projects 
+700
+References 
+702
+Module 14.3 Foraging—Finding a Way to Eat 
+703
+Introduction 
+703
+Simulations 
+704
+Projects 
+705
+References 
+708
+
+
+===== PAGE 24 =====
+
+Contents 
+xxi
+Module 14.4 Pit Vipers—Hot Bodies, Dead Meat 
+709
+Introduction 
+709
+Projects 
+709
+References 
+710
+Module 14.5 Mushroom Fairy Rings—Growing in Circles 
+711
+Introduction 
+711
+What Are Fungi? 
+712
+What Do Fungi Look Like? 
+712
+How Do Fungi Feed Themselves? 
+713
+How Do Fungi Reproduce? 
+713
+How Do Fungi Grow? 
+713
+The Problem 
+713
+How Do Fairy Rings Get Started? 
+714
+Initializing the System 
+715
+Updating Rules  
+716
+Display the Simulation  
+717
+Projects 
+718
+References 
+719
+Module 14.6 Spread of Disease—Sharing Bad News 
+720
+Introduction 
+720
+Exercise  
+720
+Projects 
+720
+Module 14.7 HIV—The Enemy Within 
+723
+The Developing Epidemic 
+723
+Attack on the Immune System 
+724
+Plan of Attack 
+725
+Simulation of the Attack 
+726
+Projects 
+726
+References 
+728
+Module 14.8 Predator-Prey—“Catch Me If You Can” 
+730
+Introduction 
+730
+Projects 
+731
+References 
+734
+Module 14.9 Clouds—Bringing It All Together 
+736
+Introduction 
+736
+Projects 
+737
+References 
+740
+Module 14.10 Fish Schooling—Hanging Together, Not Separately 
+741
+Introduction 
+741
+Simulations 
+742
+Projects 
+742
+References 
+743
+Module 14.11 Spaced Out—Native Plants Lose to Exotic Invasives 
+745
+Introduction 
+745
+Competition for Space 
+747
+
+
+===== PAGE 25 =====
+
+xxii 
+Contents
+Projects 
+748
+References 
+750
+Module 14.12 Re-Solving the Problems with  
+Cellular Automaton Simulations 
+751
+Introduction 
+751
+Projects 
+751
+Module 14.13 Re-Solving the Problems with  
+Agent-Based Simulations 
+753
+Introduction 
+753
+Projects 
+753
+Module 14.14 Computational Code-Breaking— 
+Deciphering Our Own Mysteries 
+757
+Bioinformatics 
+757
+Mutations 
+758
+Locating Genes with Markov Models 
+758
+GeneMark 
+762
+Projects 
+763
+Answers to Quick Review Questions 
+768
+References 
+768
+Module 14.15 Social Networks—Value in Being Well Connected 
+770
+Introduction 
+770
+Projects 
+772
+References 
+775
+Glossary 
+777
+Answers to Selected Exercises 
+801
+Index 
+807
+ 
+
+
+===== PAGE 26 =====
+
+PREFACE
+Although only recently thought of as an emerging field of study, computational sci-
+ence has now become a fundamental and integrated aspect of almost every type of 
+scientific research. Without question, the power of our computers and computational 
+tools has advanced rapidly, but the complexity of the problems we face and the ques-
+tions we ask may seem to be more than a match. The astounding volume of data 
+generated in our pursuit to understand ourselves and our surroundings demands all 
+the computational power we can muster. Without scientists who can appreciate and 
+manage this power, we will not be able to apply our computational capabilities to 
+their best advantage. We need scientists who are able to see things from a variety of 
+perspectives and who can talk with those from other disciplines. In fact, boundaries 
+between disciplines are less defined than traditionally thought, and many of the most 
+important scientific questions are at crossroads of various disciplines. For the fore-
+seeable future, it is essential to have scientists who can work at those intersections. 
+At our institution, we have used this text for our course, Modeling and Simulation 
+for the Sciences, which is one of the required courses in an Emphasis in Computa-
+tional Science program. Established at Wofford in 1998, this program requires four 
+courses besides Modeling and Simulation—Calculus I, Programming and Problem-
+Solving, Data Structures, and one of the following: Data and Visualization, High-
+Performance Computing, or Bioinformatics. Additionally, to qualify for the Empha-
+sis, students must major in a science, mathematics, or computer science with a 
+bachelor of science and complete an internship that employs computational meth-
+ods. We designed the program and the text to be a launching pad for computationally 
+literate scientists who will fearlessly work in interdisciplinary efforts to solve scien-
+tific problems.
+As with the first edition, Introduction to Computational Science: Modeling and 
+Simulation for the Sciences (2nd ed.) is designed to help the student to comprehend 
+and exploit essential concepts of computational science, the modeling process, com-
+puter simulations, and scientific applications. Modeling and simulation are now cru-
+cial to the exploration of complex systems. These techniques enable scientists to 
+conduct large numbers of experiments more quickly and cheaply than at the bench 
+and to select promising research paths for their laboratories. Insights and discoveries 
+made through modeling augment our understanding and can promote novel experi-
+mental approaches. 
+The first edition considered three major approaches to computational science 
+problems: system dynamics models, empirical modeling, and cellular automa-
+ton simulations. The second edition includes two additional computational ap-
+proaches: agent-based simulations and modeling with matrices.
+System dynamics models afford global views of major systems that change with 
+time. For example, such a model could include changes over time in the numbers of 
+predator (e.g., wolf spider) and prey species (e.g., cricket). For system dynamics 
+modeling, as with all approaches, the text employs a nonspecific tool, or generic, 
+approach—to model such dynamic systems, students using the text can employ any 
+
+
+===== PAGE 27 =====
+
+xxiv 
+Preface
+one of several tools, such as STELLA®, Vensim®, Personal Learning Edition (PLE) 
+(free for personal and educational use), Berkeley Madonna®, NetLogo (free), Python 
+(free), and R (free). With many of these tools, the student can create visual represen-
+tations of models, develop relationships, run simulations, and generate graphical 
+results.
+Unlike system dynamics, cellular automaton simulations present local views of 
+individuals affecting individuals. Such a world is represented as a rectangular grid of 
+cells, with each cell having a state that can change with time according to set rules. 
+For example, the state of one cell could represent the presence of a cricket and the 
+state of an adjacent cell could correspond to a wolf spider. One rule could be that, 
+when adjacent, a spider captures a cricket with a probability of 25%. Thus, on the 
+average at the next time step, a 25% chance exists that a particular cricket next to a 
+spider will not chirp again. The text employs a generic approach for cellular automa-
+ton simulations and scientific visualizations of the results, so that students can em-
+ploy any one of a variety of computational tools, such as Maple®, Mathematica®, 
+MATLAB®, Python, and R.
+Agent-based simulations are similar to cellular automaton simulations. Agents, 
+such as spiders and crickets, often reside on a grid. Each autonomous, decision-
+making agent has a state represented by a set of state variables and behaviors that 
+control its actions. Moreover, at each time step, the simulation sweeps through all 
+the agents, each updating its state based on its location and what is nearby. By con-
+trast, a cellular automaton simulation updates the states of all the cells in a grid at 
+each time step. With both cellular automaton and agent-based simulations, individ-
+ual actions and local interactions can help us to access their effects on the whole 
+system. Both simulation techniques can be effective in modeling dynamic, spatially 
+complex situations. With a generic approach in the text, tutorials and files associated 
+with the modules are available on the text’s website for various agent-based tools, 
+such as AgentSheets and NetLogo.
+Simulating with agents or a cellular automaton or modeling with system dynam-
+ics, we seek to develop a computational representation that explains a situation. On 
+the other hand, with an empirical model, data, such as the prevalence of crickets in 
+an area over several years, are our only source of information about the system. We 
+find a function that captures the trend of the data and use this mathematical model to 
+make predictions. The same computational tools employed in cellular automaton 
+simulations can be used for empirical models and modeling with matrices. 
+Matrix models incorporate certain probabilities and averages, such as the proba-
+bility that a cricket exhibits a certain behavior at the next time step or the probability 
+that it matures to the next life cycle stage and its average number of offspring. Using 
+matrix models, we can make long-term predictions about system behaviors and pop-
+ulations. Moreover, we can use matrices to represent contact networks that track the 
+simulated behavior of individuals in a variety of situations from the spread of a dis-
+ease to the strength of social connections. 
+Modules presented in Chapter 13 on modeling with matrices include sections that 
+discuss the utility of high-performance computing (HPC) in computational sci-
+ence. Moreover, Chapter 12 provides an introduction to some of the hardware and 
+algorithms for HPC, which is becoming increasingly important with the advent of 
+“big data” and massive computational problems. The text’s website includes addi-
+tional related material and programs in C and MPI.
+
+
+===== PAGE 28 =====
+
+Preface 
+xxv
+Tutorials, package-specific Quick Review Questions with answers, and files to 
+accompany the text material are available from the text’s website in various sys-
+tem dynamics tools (including STELLA®, Vensim®, Berkeley Madonna®, NetLogo, 
+Python, and R), in several computational tools (including Maple®, Mathematica®, 
+MATLAB®, Python, and R) and in assorted agent-based tools (including Agent-
+Sheets and NetLogo). Typically, an instructor selects one system dynamics tool, one 
+computational tool, and one agent-based tool, depending on the types of models cov-
+ered, for class use during the term. The variety of tools and examples of their use 
+employed in this text provides an instructor with many options. Note that at least 
+one tool from each type is available as open source.
+Text Prerequisites
+Prerequisites for Introduction to Computational Science are minimal. The text does 
+not require computer-programming experience. Although the concept of rate of 
+change, or derivative, from a first course in calculus is used throughout the text, the 
+necessary background is contained in Module 2.2, “Unconstrained Growth and 
+Decay.” Otherwise, students do not need to know how to take derivatives in order to 
+understand the material or develop the models. For those who would like additional 
+discussions of the material, two modules on fundamental calculus concepts, “Rate of 
+Change” and “Fundamental Concepts of Integral Calculus,” are available on the 
+text’s website. 
+Learning Features
+While the interdisciplinary nature of computational science is distinctive, it is also 
+challenging, particularly for students with limited experience in computer science, 
+mathematics, and various areas of the sciences. To mitigate this challenge, the text 
+provides the background that is necessary for the student to understand the material, 
+work the problems/projects, and confidently succeed in the course. Each module in-
+volving a scientific application covers the prerequisite science without over-
+whelming the reader with excessive detail. Furthermore, the text provides a wide 
+variety of application areas for examples, exercises, and projects, including as-
+tronomy, biology, chemistry, economics, engineering, environmental science, fi-
+nance, geology, medicine, physics, psychology, and the social sciences. 
+Introduction to Computational Science has chapters that consist of several mod-
+ules each. The text’s website contains two tutorials on system dynamics tools, 
+seven tutorials on computational tools, and two tutorials on agent-based tools. 
+The text presents the tutorials in a just-in-time fashion, covering the requisite in-
+formation for the subsequent material. 
+Module 1.2 introduces the modeling process, and the text consistently uses the 
+process to guide the user through numerous scientific examples. For instance, after 
+covering the prerequisite scientific background, Module 4.4 develops a model of 
+malaria by following the modeling process in a step-by-step fashion. Also, Module 
+
+
+===== PAGE 29 =====
+
+xxvi 
+Preface
+9.2 introduces the development of computer simulations along with their utilities 
+in the sciences. Thus, the text is structured to help students to learn how modelers 
+model and to develop their own modeling skills.
+The text presents material in a clear manner with generous use of examples and 
+figures. Most sections of a module end with Quick Review Questions that provide 
+an assessment of the student’s comprehension of the material, and the text includes 
+more than 230 such questions, averaging about three parts each. Answers, often 
+with explanations, at the end of the module give immediate feedback and reinforce-
+ment to the student. In the case of system dynamics, computational, or agent-based 
+tool-dependent questions, the questions and answers are on the text’s website in PDF 
+files for a variety of tools, as appropriate.
+To further aid in understanding the material, most modules include a number of 
+exercises (about 275 in the text) that correlate directly to the material and that the 
+student is to complete for the most part with pencil and paper and occasionally with 
+a computer. Answers to selected problems, whose exercise numbers are in color, ap-
+pear in an appendix. 
+A subsequent “Projects” section provides numerous project assignments for stu-
+dents to develop individually or in teams. The text contains approximately 650 proj-
+ects. While a module, such as “Modeling Malaria,” might develop one model for an 
+application area, the projects section suggests many other refinements, approaches, 
+and applications. The ability to work well with an interdisciplinary team is important 
+for a computational scientist. Chapters 7 and 14 provide modules of additional, 
+substantial projects from a variety of scientific areas that are particularly appropri-
+ate for teams of students. These modules indicate prerequisite text material, and the 
+projects sections of earlier modules refer to appropriate projects from Chapters 7 and 
+14 that the instructor can assign at that point in the term.
+A “References” section occurs at the end of most modules. It provides a list of 
+hyperlinks, books, and articles for further study. 
+A glossary of scientific, modeling, and simulation terms is provided for quick 
+reference. The text’s website provides links to downloadable tutorials, models, 
+PDF files, and datasets for various tool-dependent quick review questions and an-
+swers, examples, and projects. 
+Using the Material
+Because the area is emerging, a variety of departments offer introductory computa-
+tional science courses, and instructors approach the material in diverse ways. The 
+first edition has been used at various levels (undergraduate, graduate, and high 
+school) and in different types of courses. The second edition provides two additional 
+modeling approaches, agent-based and matrix modeling, and more than enough ma-
+terial so that an instructor can select one or more of the methodologies. Thus, Intro-
+duction to Computational Science provides several pathways through the mate-
+rial. For example, one could choose to start a course in any of a variety of 
+places—with an overview of the modeling process (Chapter 1) and system dynamics 
+modeling (Chapters 2–4); Chapter 8, “Data-Driven Models”; Chapter 9, “Monte 
+Carlo Simulations”; Chapter 11, “Agent-Based Modeling”; or Chapter 13, “Matrix 
+
+
+===== PAGE 30 =====
+
+Preface 
+xxvii
+Models.” Moreover, Chapter 5, “Computational Error,” can be covered or not cov-
+ered any time during the course. The same options are true for Chapter 6, “Simula-
+tion Techniques,” after consideration of Module 2.2. For those who wish to cover 
+Chapter 13 before (or instead of) cellular automaton simulations, a tutorial for vari-
+ous computational tools, primarily covering matrix operations, is available on the 
+text’s website. One possible course outline is described shortly, and the website 
+gives alternative syllabi and a prerequisite structure for the modules. Moreover, the 
+text provides an abundance of discipline-specific applications, so that the text is suit-
+able either for an introductory course generally in computational science or, with 
+appropriate selection of applications, specifically in computational applications 
+for biology. 
+The text begins with an introduction to computational science and the modeling 
+process. Chapter 2 commences with a discussion of system dynamics and models 
+where the rate of change of a quantity is proportional to that quantity. Two tutorials 
+available in a choice of several tools lead the student step by step through the process 
+of implementing a model with the software. “Unconstrained Growth and Decay” 
+discusses models that exhibit exponential growth or decay and introduces concepts 
+of time-driven simulations. The module also develops the analytical solution to un-
+constrained growth and decay problems for students who have had integral calculus 
+and for those who have not. The module “Constrained Growth” considers situations 
+in which the quantity under change, such as a population, has a maximum value, or 
+carrying capacity. In this context, we introduce the concepts of equilibrium and sta-
+bility. The module “Drug Dosage,” which includes geometric series, provides other 
+examples where rate is proportional to amount.
+For those interested in physics models, Chapter 3, “Force and Motion,” provides 
+modules on falling and skydiving, bungee jumping (springs), pendulum clocks, and 
+rocket motion. However, the instructor can choose to skip this chapter or to assign its 
+modules and projects for work outside of class.
+Numerous system dynamics models involve interactions, such as with population 
+dynamics or chemical reactions. Chapter 4 considers such models with discussions 
+of competition, predator-prey models, spread of SARS, modeling malaria, and en-
+zyme kinetics. 
+With computational estimates, the modeler should always be aware of sources of 
+computational error. Thus, after a beginning tutorial on a tool we can use for compu-
+tation, empirical models, and cellular automaton simulations (tutorial versions on 
+the text’s website), Chapter 5, “Computational Error,” contains a module “Errors.” 
+However, an instructor can delay coverage of the first two computational tool tutori-
+als until considering material from Chapters 8–10.
+After a second computational tool tutorial from the text’s website, Chapter 6 cov-
+ers three simulation techniques: Euler’s, Runge-Kutta 2 (Euler’s Predictor-Correc-
+tor), and Runge-Kutta 4. One or more of these techniques can be covered at any time 
+after Chapter 2’s module “Unconstrained Growth and Decay.” For example, the in-
+structor may choose to discuss Euler’s Method immediately after that module and 
+delay consideration of the other two techniques until later in the term.
+Chapter 7 provides opportunities for students to learn system dynamics modeling 
+by completing additional extensive projects. Unlike earlier chapters, the modules of 
+this chapter do not include examples. Instead, each module contains sufficient back-
+ground in a scientific application area for students to develop their own system dy-
+
+
+===== PAGE 31 =====
+
+xxviii 
+Preface
+namics models, as suggested by project descriptions. Each module lists the prerequi-
+site material so that students can do Chapter 7’s projects at any time after covering 
+the earlier material. These projects and some of the more extensive projects in previ-
+ous chapters provide excellent opportunities for teamwork. The chapter includes the 
+following topics: radioactive chains, blood cell populations, scuba diving, carbon 
+cycle, global warming, growth of a garden, cardiovascular system, electrical circuits, 
+transmission of nerve impulses, antibiotic resistance, carbohydrate metabolism, mer-
+cury pollution, economics of commercial fishing, biochemical pathways, and colon 
+cancer.
+Chapter 8 shifts away from system dynamics modeling. After a third tutorial on a 
+computational tool, an optional tutorial covers functions that often appear in model-
+ing. With this background, empirical models, which are based only on data and are 
+used to predict and not to explain a system, are considered. 
+Monte Carlo simulations of Chapter 9 form the basis for modules in this and the 
+next chapter. After an appropriate tutorial, the chapter considers simulation develop-
+ment and area estimation using this technique. An instructor interested in doing so 
+can also cover how to generate random numbers in other probability distributions for 
+computer simulations and details of the multiplicative linear congruential method to 
+generate uniformly distributed random numbers. After an additional computational 
+tutorial, the chapter concludes with the random walk method that occurs in numer-
+ous computer simulations.
+Chapter 10 considers many applications of cellular automata. A computational 
+tool tutorial leads into a module involving applications, such as spreading heat 
+through an iron bar, as well as fundamental concepts, such as periodic boundary con-
+ditions. An instructor can choose to cover one or more additional in-depth cellular 
+automaton simulations on spreading of fire, movement of ants, or growth of biofilms. 
+On the text’s website, two tutorials in various tools are associated with Chapter 
+11 on agent-based modeling. After the first tutorial, the student can consider the 
+spread of disease in beef cattle as the animals reside on and travel to various loca-
+tions. Movement of an invasive species, the cane toad, from one artificial watering 
+point to another and attempts to contain their spread can be modeled in a subsequent 
+module after completing a second tutorial.
+Some modeling and simulation projects require massive computational power be-
+yond the capabilities of present-day sequential computers. Thus, Chapter 12 pro-
+vides an introduction to high-performance computing (HPC). The chapter covers the 
+basic concepts and hardware configurations of HPC as well as some parallel-pro-
+cessing algorithms. With this background, the student can gain an appreciation of 
+some of HPC’s potential and challenges.
+The utility of HPC is discussed in several sections of the following chapter, “Ma-
+trix Models.” After a computational tool tutorial involving matrix operations, Mod-
+ule 13.2 covers various vector and matrix operations in the context of population 
+applications. An instructor can then cover one or several applications in any order. 
+When we can divide the life of an organism into ages/stages, Module 13.3 shows 
+how we can often employ age-structured/stage-structured models to determine in-
+trinsic growth rates (eigenvalues), stable distributions, threats of extinction, and how 
+sensitive the long-term population growth rates and predicted times of extinction are 
+to small changes in parameters. Covering the necessary background in probability 
+
+
+===== PAGE 32 =====
+
+Preface 
+xxix
+theory, Module 13.4 develops a Markov chain model, which employs the probability 
+of passing from one state to another and can solve a large variety of problems from 
+predicting the behavior of animals to examining forest succession to locating genes 
+in DNA. The last module covers individual-based (or network-based) epidemiology 
+simulations that track the simulated behavior of individuals. Such a model involves a 
+contact network, and the module covers the basics of graph theory, implementation 
+of graphs with matrices, and characteristics of social networks.
+As with Chapter 7, Chapter 14 provides opportunities for students, perhaps in 
+teams, to enhance their computational science problem-solving abilities through 
+completion of additional extensive projects that they can do at any time after cover-
+ing prerequisite material. The modules do not have examples but do have sufficient 
+scientific background for the projects. The applications of computational science 
+empirical models, random walks, cellular automaton simulations, agent-based simu-
+lations, and modeling with matrices in Chapter 14 include the following: polymers, 
+solidification, foraging, pit vipers and heat diffusion, mushroom fairy rings, spread 
+of disease, HIV in the body, predator-prey relationships, clouds, fish schooling, in-
+vasive plants, numerous cellular automaton simulations originally considered with 
+agent-based models, and vice versa, bioinformatics, and social science networks.
+A Possible Course Outline
+As with most courses, an instructor is likely to vary material coverage from term to 
+term. Alterative approaches are on the text’s website. With project assignments en-
+compassing one to two weeks, the following is a possible schedule covering system 
+dynamics and empirical modeling and cellular automaton simulations:
+Week 1: Chapter 1, 2.1 (System Dynamics Tutorial 1) in a lab if possible, start 
+2.2 (project assignments from module)
+Week 2: 2.2, 2.3, assign 2.4 (System Dynamics Tutorial 2)
+Week 3: 2.5; project assignments from 2.5 or Chapter 3 and 7.1–7.6; 4.1, 4.2
+Week 4: 4.3, project work in lab if possible, project assignments from 7.7–7.15
+Week 5: 5.2 (exercises assigned to be graded), 6.2, 6.3
+Week 6: In lab if possible—project work, 5.1 (Computational Tool Tutorial 1), 
+and 6.2 (Computational Tool Tutorial 2)
+Week 7: Project presentations, midterm
+Week 8: Assign 8.1 (Computational Tool Tutorial 3), 8.3 (project assignments 
+from module), review assignment on Computational Tool Tutorials 1–3
+Week 9: Assign 9.1 and 9.5 (Computational Tool Tutorials 4 and 5), 9.2, 9.6, 
+project assignments from 14.1 and 14.2
+Week 10: Work on projects, assign 10.1 (Computational Tool Tutorial 6)
+Week 11: 10.2, 10.3, project assignments from 14.3–14.12
+Week 12: 10.3, work on projects
+Week 13: 12.1, 12.2
+Week 14: Project work and presentations
+Week 15: Final exam
+
+
+===== PAGE 33 =====
+
+xxx 
+Preface
+Students have found it helpful to have short quizzes taken directly from the Quick 
+Review Questions. Other graded assignments include tutorials, selected exercises, 
+projects, a midterm, and a final exam.
+Supplementary Materials
+Instructors and students can link to the text’s website through the Princeton Univer-
+sity Press’ website (http://pup.princeton.edu/) or Wofford College’s Computa-
+tional Science website (http://www.wofford.edu/ecs/). The following resources 
+are available on the text’s site: 
+• Two system dynamics tool tutorials in several tools, such as STELLA, Vensim 
+PLE, Berkeley Madonna, Python, and R
+• Seven computational toolbox tutorials in several tools, such as Maple®, Math-
+ematica®, MATLAB®, Python, and R
+• For a variety of tools, PDF files that contain system-dependent Quick Review 
+Questions and answers
+• In a variety of tools, files that contain models, as indicated in the “Download” 
+sections of modules
+• Datasets
+• References with links to other websites
+The text’s website also has an online Instructor’s Manual, which contains the 
+following material:
+• Solutions to all exercises in the text
+• Solutions to the two system dynamics tool tutorials using several tools, such 
+as STELLA®, Vensim PLE®, Berkeley Madonna®, NetLogo, Python, and R
+• Solutions to the seven computational toolbox tutorials and a function tutorial 
+using several tools, such as Maple®, Mathematica®, MATLAB®, Python, and 
+R
+• Solutions to the two agent-based tool tutorials using several tools, such as 
+NetLogo and AgentSheets
+• Test problems with answers
+• Model solutions and suggested approaches for selected projects
+• PowerPoint files of key figures and algorithms
+• Suggested pathways through the material
+• Prerequisite structure of the modules
+Instructors who adopt the text may obtain a password from Princeton University 
+Press to access the online Instructor’s Manual.
+Acknowledgments
+The first edition of this text was published in 2006, and much in the world and our 
+lives has changed. We are still eternally grateful for the support and encouragement 
+
+
+===== PAGE 34 =====
+
+Preface 
+xxxi
+of our colleagues and students, but we have also had enormously important input 
+from many external users of the book. The development of the second edition has 
+been no less a labor of love than the first, but we have written it with significantly 
+more experience professionally. Colleagues at Wofford College have been espe-
+cially accommodating in their willingness to class-test many of the new modules and 
+to provide us with extraordinarily constructive suggestions for improvement. In par-
+ticular, we would like to thank Drs. Anne J. Catllá, Joseph D. Sloan, and David A. 
+Sykes. Drs. Catllá and Sloan used the first edition and new materials in their model-
+ing and simulation classes, and Dr. Sykes meticulously reviewed most of the new 
+modules and projects. Drs. Ted Monroe and Joseph Spivey also gave very helpful 
+feedback on several of the new modules they utilized in their upper-level mathemat-
+ics courses. 
+We are privileged to teach in an institution that attracts a remarkably talented 
+group of science, computer science, and mathematics students, several of whom have 
+contributed directly and indirectly to the development of various modules and associ-
+ated files. We would like to recognize particularly Mayfield Reynolds, Shay Ellison, 
+Jesse Hanley, and Whitney Sanders for their dedication, creativity, and diligence. 
+Additionally, we would like to acknowledge the generous comments and contri-
+butions, including R files, from Dr. Stephen Davies, computer scientist at Mary 
+Washington University. Dr. Davies has not only shared excellent feedback for the 
+first edition, but he has contributed directly to this edition by allowing us to incorpo-
+rate an interesting module he developed (Module 7.6, “Plotting the Future—How 
+Will Your Garden Grow”) and a clever Project 10 on paratroopers in Module 3.1, 
+“Modeling Falling and Skydiving.” 
+This revised text has been significantly improved by experience we have gained 
+from teaching with the material in various courses and through the sabbatical leave 
+we were granted by Wofford College in 2010–11. Dr. David Wood, Senior Vice-
+President and Academic Dean at Wofford, has been very understanding of our work 
+and the need for time to do research and writing. He and the college Committee on 
+Non-Curricular Faculty Concerns were most munificent in accommodating this 
+leave. The experiences we gained during the year changed our personal and profes-
+sional lives immeasurably, and they continue to inspire us in our teaching, research, 
+and writing. 
+We are unable to stress adequately the value of our time working abroad to the 
+development of this work. For five months we worked with some extremely talented 
+scholars of the Computational Biology Group, the University of Oxford, and we 
+would like to acknowledge the graciousness of Professor David Gavaghan, who 
+agreed to host us. Our focus at Oxford was the modeling of colon cancer, as part of a 
+subgroup concentrating on projects in soft tissue mechanics and cancer. We worked 
+most closely with a then-D.Phil. student in mathematics, Ornella Cominetti, who 
+delighted us with her brilliance, her enthusiasm, and her wonderful sense of humor. 
+The time there broadened our experience in modeling and programming (with MAT-
+LAB® and Chaste®).
+This yearlong adventure was really enabled by a computer scientist we met at a 
+meeting of the International Conference on Computational Science in Krakow, Po-
+land, in 2008. Professor David Abramson, then of Monash University in Melbourne 
+and more recently of the University of Queensland, Australia, was undoubtedly sur-
+prised by our queries about sabbatical positions in Australia and England. Thank-
+
+
+===== PAGE 35 =====
+
+xxxii 
+Preface
+fully, he agreed to help us, even providing the essential contact at Oxford. David 
+gave us the opportunity to work within the eResearch and Grid Engineering Labora-
+tory at Monash, where we had five months to do research and write. He encouraged 
+us to present two workshops for graduate students and faculty in computational sci-
+ence at Monash, which provided us with invaluable experiences. Subsequently, one 
+of the participants in the workshop, Dr. Valerie Maxville, who leads the Education 
+Program at iVEC, Western Australia’s supercomputing and eResearch facility, in-
+vited us to give a talk and workshop in Perth. Hopefully, our efforts have encouraged 
+more computational applications at Monash and other Australian institutions. 
+We are indebted to the following reviewers, who offered many valuable construc-
+tive criticisms as we prepared the first edition:
+Rob Cole, Evergreen State University
+Richard Hull, Lenoir-Rhyne College
+James Noyes, Wittenberg College
+Bob Panoff, The Shodor Foundation
+Sylvia Pulliam, Western Kentucky University
+Joseph Sloan, Wofford College
+Chuck Swanson, University of Minnesota
+David Sykes, Wofford College
+Peter Turner, Clarkson University
+Ignatios Vakalis, Capital University
+Second Edition Table of Contents and/or Module Reviewers:
+Anne Catllá, Wofford College
+Melanie Correll, University of Florida at Gainesville
+Stephen Davies, Mary Washington University
+Charles Epstein, University of Pennsylvania
+David Joiner, Kean University
+Hong Liu, Embry-Riddle
+Richard Salter, Oberlin College
+Joseph Sloan, Wofford College 
+David Sykes, Wofford College
+Carlo Tomasi, Duke University
+Vickie Kearn, Senior Editor at Princeton University Press, unfailingly supported 
+us in the preparation of the first edition, which was a novel project in an emerging 
+discipline. She has always had a clear understanding of the project and provided ex-
+cellent guidance. In the same spirit, Vickie has been enthusiastic in the revision of 
+that project. Her vision and trust have been remarkable, and we reiterate our grati-
+tude for all that she has done to facilitate our latest efforts. 
+We are so grateful to the extraordinarily capable team at Princeton University 
+Press who helped craft the second edition of this text. Quinn Fusting was always our 
+“go to” person for answers and logistics. Debbie Tegarden very ably guided produc-
+tion, encouraging everyone else in the process. We were delighted to work again 
+with Dimitri Karetnikov, who continues to transform mere figures into art, and Lor-
+raine Doneker, who fashioned another attractive design. We were so fortunate to 
+have Bytheway Publishing Services, directed by Lori Holland, working so carefully 
+and capably again on the typesetting and composition of this very technical and 
+
+
+===== PAGE 36 =====
+
+Preface 
+xxxiii
+complex project. Thanks also go to Linda Thompson, who skillfully copyedited this 
+edition.
+Linda Stoudt, George’s cousin, has been so generous in allowing us to display 
+some of her talent on the covers of both editions of our text. Everything that she does 
+is done with loving care and powerful intellect. 
+There is no person more responsible for our writing this text than Dr. Robert M. 
+Panoff of the Shodor Education Foundation/National Computational Science Insti-
+tute. From the first Shodor workshop we attended to the present, Bob has been the 
+source—ideas, encouragement and support. Bob has helped us in countless ways, 
+including traveling to Australia to make the first workshop on computational think-
+ing a resounding success. Moreover, the NSF-funded Blue Waters Undergraduate 
+Petascale Education Program, for which he was a co-PI, funded development of six 
+educational modules, which were preliminary versions of modules in this second 
+edition, and internships for three students, who assisted us with HPC materials. He is 
+passionate about computational science and computational science education, and he 
+is enormously generous with his time and ideas. We are indebted to him for our pro-
+fessional transformation that has facilitated the development of the computational 
+science program at Wofford and the creation of this book.  
+Our parents Isabell and Carroll Buzzett and Douglas and George Shiflet, Sr., 
+worked so tirelessly to make our lives intense, joyful, and stimulating. We were 
+blessed and inspired by their living efforts, and we miss them. Hopefully, they would 
+be pleased by what we have been doing with our lives. 
+
+
+===== PAGE 37 =====
+
+
+
+===== PAGE 38 =====
+
+1
+OVERVIEW
+
+
+===== PAGE 39 =====
+
+
+
+===== PAGE 40 =====
+
+MODULE 1.1
+Overview of Computational Science
+Scientific revolutions are “those non-cumulative developmental episodes 
+in which in an older paradigm is replaced in whole or in part by an 
+incompatible new one.”
+—Thomas Kuhn, The Structure of Scientific Revolutions
+Normally, “the scientific revolution” refers to the discoveries of the sixteenth and 
+seventeenth centuries in Europe, which changed the western view of the natural 
+world. This revolution began with the sun-centered universe of Copernicus and con-
+tinued until Newton proposed universal gravitation and laws of motion. Nature was 
+the object of much interest, and the exploration of the New World with all its discov-
+eries continued to feed the desire to understand nature. 
+During the twentieth century, according to the eminent string-theory physicist 
+Michio Kaku, there were three scientific revolutions—the quantum revolution, the 
+biomolecular revolution, and the computer revolution (Kaku 1998). Few can doubt 
+the rapidity with which recent scientific advances have been made with each new 
+discovery or insight changing our view of our planet, its inhabitants, and often the 
+universe. The accomplishments of that century augurs very well for the current one.
+Early in the twenty-first century, Microsoft Research convened a workshop of 
+international authorities to devise a “vision and roadmap of the evolution, challenges 
+and potential of computer science and computing in scientific research during the 
+next fifteen years.” The outcome was “Towards 2020 Science.” What they predicted 
+marks the beginnings of a new scientific revolution, where computation will become 
+more than an adjunct supporter of scientific research. Computational principles and 
+tools will become integrated into science, changing the fundamental way that sci-
+ence is practiced. Computational science in both theoretical and experimental sci-
+ences will greatly augment the rates of scientific advances that will benefit the planet 
+and our species (Microsoft Research 2006). For example, the results of the human 
+genome project, which depended upon large-scale computational science, have en-
+couraged a myriad of new research and development in government, university, and 
+
+
+===== PAGE 41 =====
+
+4 
+Module 1.1
+commercial laboratories. One significant outcome from these projects will be a far 
+better understanding of molecular mechanisms that underlie human diseases and 
+their more effective treatments.
+In 2005, the President’s Information Technology Advisory Committee released 
+the report “Computational Science: Ensuring America’s Competiveness” (Report to 
+the President 2005). They concluded that computational science and high-perfor-
+mance computing could be integral to innovations in all of the sciences (biological/
+biomedical, physical, and social), engineering, industry, and defense. Advances in 
+computation allow us to acquire and analyze enormous streams of data, making it 
+possible to consider and solve problems heretofore unapproachable. Computational 
+science also allows us to build models, visualize phenomena, and conduct experi-
+ments difficult or impossible in the laboratory. We can now examine interactions in 
+systems that involve more than one discipline, encouraging us to collaborate with 
+specialists in other fields. Such collaboration should lead to solutions that are crea-
+tive, synergistic, sustainable, and economically favorable.
+Computational science, the fast-growing interdisciplinary field that is at the inter-
+section of the sciences, computer science, and mathematics, will require scientists 
+who are appropriately trained. The experts who produced “Towards 2020 Science” 
+predicted that future scientists who are not computationally and mathematically lit-
+erate will be unable to do science. Chemistry professor Robert Harrison, director of 
+the Joint Institute for Computational Sciences at the University of Tennessee, states 
+in the JICS Mission webpage, “To translate even the most elementary theories into 
+useful tools for physical chemistry discovery, you have to do large-scale computa-
+tion.”  He states further, “If you look at students coming into our graduate program 
+from the undergraduate world, those that haven’t already had some exposure to com-
+putation, such as thinking algorithmically, solving problems on the computer, and 
+the little bits of applied math that you need to understand all of that, . . . have lost a 
+year or two of productivity at the graduate level. But it’s not only the undergraduate 
+students coming into graduate school that have this issue; it’s also our undergrads 
+going off into the larger world. Industry and many other aspects of the commercial 
+world use simulation and computation in diverse ways” (JICS).
+Computational science, which combines computer simulation, scientific visuali-
+zation, mathematical modeling, computer programming, data structures, network-
+ing, database design, symbolic computation, and high-performance computing, can 
+transform practices in a diverse range of disciplines. Its computer models and simu-
+lations offer valuable approaches to problems in many areas, as the following exam-
+ples indicate.
+1. Scientists at Los Alamos National Laboratory and the University of Minnesota 
+wrote, “Mathematical modeling has impacted our understanding of HIV pathogene-
+sis. Before modeling was brought to bear in a serious manner, AIDS was thought to 
+be a slow disease in which treatment could be delayed until symptoms appeared, and 
+patients were not monitored very aggressively. In the large, multicenter AIDS cohort 
+studies aimed at monitoring the natural history of the disease, blood typically was 
+drawn every six months. There was a poor understanding of the biological processes 
+that were responsible for the observed levels of virus in the blood and the rapidity at 
+which the virus became drug resistant. Modeling, coupled with advances in technol-
+ogy, has changed all of this.” Dynamic modeling has not only revealed important 
+
+
+===== PAGE 42 =====
+
+Overview 
+5
+features of HIV pathogenesis but has advanced the drug treatment regime for AIDS 
+patients (Perelson and Nelson 1999). Since then, Perelson and other researchers 
+have applied modeling to enhance our understanding of the hepatitis C virus, which 
+causes widespread infections and is the primary cause of liver cancer in the United 
+States. Such models have already revealed much about the pathogenesis of the virus, 
+the effectiveness of treatments (interferon/ribavirin and direct antiviral agents), and 
+the influence of genetic variants in the kinetics of the virus (Dahari et al. 2011).
+2. From the 1960s, numerical weather prediction has revolutionized forecasting. 
+“Since then, forecasting has improved side by side with the evolution of computing 
+technology, and advances in computing continue to drive better forecasting as 
+weather researchers develop improved numerical models” (Pittsburgh Supercomput-
+ing Center 2001). A Weather Research and Forecasting (WRF) Model was released 
+in 2000. The latest version of this model utilizes “multiple dynamical cores, a 3- 
+dimensional variational data assimilation system, and a software architecture allow-
+ing for computational parallelism and system extensibility.” This sophisticated, mes-
+oscale [horizontal scale of 2 to 2000 kilometers (km)] numerical weather-prediction 
+system is useful for forecasting and research. An array of partners, including the 
+National Center for Atmospheric Research (NCAR), the National Oceanic and At-
+mospheric Administration (NOAA), other governmental and military organizations, 
+universities, plus some international groups, continuously revise the WRF model. 
+With this efficient, adaptable model for forecasting, researchers can conduct simula-
+tions using real data or idealized designs. In 2007, a specialized version of WRF was 
+initiated for forecasting and research on hurricanes (WRF).
+3. A multidisciplinary team at the University of Tennessee’s Institute for Envi-
+ronmental Modeling is using computational ecology to study complex options for 
+ecological management of the Everglades. Louis Gross, Director of the Institute, 
+says that “computational technology, coupled with mathematics and ecology, will 
+play an ever-increasing role in generating vital information society needs to make 
+tough decisions about its surroundings” (Lymn 2003). South Florida has a well-
+known history of disruptions to normal water flow. The UT group has developed a 
+parallelized landscape population model (ALFISH) to integrate with other models in 
+a multiscale ecological multimodel (Across-Trophic Level System Simulation, 
+ATLSS). ALFISH is used to model the effects on freshwater fish (planktivorous and 
+piscivirous) of different water-management plans. These fish populations represent 
+food resources for wading birds, and researchers can link the fish model with wading 
+bird models to help sustain the higher-level multimodel (Wang et al. 2006).
+4. Application of computer modeling has fueled the debate in another, rather un-
+expected area—linguistics. The origin of the Indo-European family of languages is 
+rather hotly debated between proponents of two hypotheses—Eurasian steppes, 
+6000 years (yr) ago versus Anatolia (mostly in present-day Turkey), 8000 to 9500 yr 
+ago. This family of languages has given rise to more than 400 modern languages, 
+spoken by about three billion people. Recently, Quentin Atkinson and colleagues 
+utilized evolutionary models, often employed to ascertain the origin of viruses that 
+lead to epidemics, to analyze this problem. Based on common vocabulary words 
+from various languages in the family, the model supports Anatolian origin, as agri-
+cultural techniques were broadcast. Although certainly not resolving the argument, 
+the results have given experts in this field something to consider carefully. (Bouck-
+aert et al. 2012)
+
+
+===== PAGE 43 =====
+
+6 
+Module 1.1
+Projects
+1. Investigate three applications of computational science involving different 
+scientific areas and write at least a paragraph on each. List references.
+2. Investigate an application of computational science and write a three-page, 
+typed, double-spaced paper on the topic. List references.
+References
+Bouckaert, Remco, Philippe Lemey, Michael Dunn, Simon J. Greenhill, Alexander 
+V. Alekseyenko, Alexei J. Drummond, Russell D. Gray, Marc A. Suchard, and 
+Quentin D. Atkinson. 2012. “Mapping the Origins and Expansion of the Indo-
+European Language Family.” Science 337(6097): 957–960. 
+Dahari, H., J. Guedj, A. Perelson, and T. Layden. 2011. “Hepatitis C Viral Kinetics 
+in the Era of Direct Acting Antiviral Agents and IL28B.” Curr Hepat Rep. 10(3): 
+214–227. http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3237049/pdf/nihms341 
+709.pdf (accessed August 12, 2012)
+JICS (Joint Institute for Computational Science). University of Tennessee and Oak 
+Ridge National Laboratory. “Harrison Discusses JICS Mission.” http://www.jics.
+tennessee.edu/jics-mission  (accessed August 20, 2012)
+Kaku, Michio. 1998. Visions: How Science Will Revolutionize the 21st Century. 
+New York: Anchor.
+Kuhn, Thomas. 1962. The Structure of Scientific Revolutions. Chicago: University 
+of Chicago Press.
+Lymn, Nadine. 2003. “Computational Ecology.” Math & Bio 2010: Linking Under-
+graduate Disciplines, Kickoff Meeting—Articles and Reports. http://www.maa.
+org/mtc/Computational-Ecology.pdf (accessed January 7, 2013) 
+Microsoft Research. 2006. “Towards 2020 Science.” http://research.microsoft.com/
+en-us/um/cambridge/projects/towards2020science/ (accessed August 12, 2012)
+Perelson, Alan S., and Patrick W. Nelson. 1999. “Mathematical Analysis of HIV-1 
+Dynamics in Vivo.” SIAM REVIEW, 41(1): 3–44.
+Pittsburgh Supercomputing Center. 2001. “Pittsburgh System Marks a Watershed in 
+Weather Prediction.” News Release, December 4, 2001. http://www.psc.edu/pub-
+licinfo/news/2001/weather-12-04-01.html (accessed January 7, 2013)
+Report to the President. June 2005. “Computational Science: Ensuring America’s 
+Competitiveness.” President’s Information Technology Advisory Committee. Na-
+tional Coordination Office for Information Technology Research and Develop-
+ment (NCO/IT R&D). http://www.nitrd.gov/pitac/reports/20050609_computa 
+tional/computational.pdf (accessed January 7, 2013)
+Wang, D., M. W. Berry, E. A. Carr, and L. J. Gross. 2006. “A Parallel Fish Land-
+scape Model for Ecosystem Modeling.” SIMULATION 2006, 82: 451.
+WRF (The Weather Research and Forecasting Model). http://wrf-model.org/index.
+php (accessed August 23, 2012) 
+
+
+===== PAGE 44 =====
+
+MODULE 1.2
+The Modeling Process
+Introduction
+The process of making and testing hypotheses about models and then revising designs 
+or theories has its foundation in the experimental sciences. Similarly, computational 
+scientists use modeling to analyze complex, real-world problems in order to predict 
+what might happen with some course of action. For instance, Professor Muneo Hori 
+and colleagues from the Earthquake Research Institute, the University of Tokyo, 
+Japan, use high-performance computation with sophisticated models to simulate 
+earthquakes, making quantitative predictions of infrastructural damages, response, 
+and recovery to help minimize damage, death, and injury (Lalith and Hori 2012). Pro-
+fessor Liming Liang, statistical geneticist at Harvard School of Public Health, uses 
+computational and statistical tools to better understand the genetic variation in com-
+plex human diseases, such as dyslipidemia, cancer, and type 2 diabetes (Liang). Cog-
+nitive scientists, such as Professor Ken Koedinger at the Human-Computer Interac-
+tion Institute, Carnegie-Mellon University, develop computer models of student 
+reasoning and learning to aid in the design educational software and to guide teaching 
+practices (Koedinger). Both civilian and military organizations commonly employ 
+drones (unmanned aerial vehicles, UAVs). Whether to monitor air quality or super-
+vise combat forces, this technology is becoming more and more important, but the 
+operation of the drones is quite complex. While a postdoctoral fellow at MIT, Dr. 
+Luca Bertuccelli worked with a team using models to develop new decision support 
+systems, enabling the operators of these craft to make better decisions (Bertuccelli). 
+Arboviruses are arthropod-borne viruses that cause diseases, such as West Nile en-
+cephalitis, dengue fever, and yellow fever. A mathematical modeling team at the Uni-
+versidad Nacional Autónoma de México has been modeling the dynamics of such in-
+fections. A better understanding of these viruses will improve outbreak predictions, 
+interventions, and responses (Vargus and Cruz-Pacheco 2010). 
+Definition  Modeling is the application of methods to analyze complex, 
+real-world problems in order to make predictions about what 
+might happen with various actions.
+
+
+===== PAGE 45 =====
+
+8 
+Module 1.2
+Model Classifications
+Several classification categories for models exist. A system we are modeling exhib-
+its probabilistic, or stochastic, behavior if it appears that an element of chance ex-
+ists. For example, the path of a hurricane is probabilistic. In contrast, a behavior can 
+be deterministic, such as the position of a falling object in a vacuum. Similarly, 
+models can be deterministic or probabilistic. A probabilistic, or stochastic, model 
+exhibits random effects, while a deterministic model does not. The results of a de-
+terministic model depend on the initial conditions; and in the case of computer im-
+plementation with particular input, the output is the same for each program execu-
+tion. As we see in Module 9.2, “Simulations,” and other modules, we can have a 
+probabilistic model for a deterministic situation, such as a model that uses random 
+numbers to estimate the area under a curve.
+We can also classify models as static or dynamic. In a static model, we do not 
+consider time, so that the model is comparable to a snapshot or a map. For example, 
+a model of the weight of a salamander as being proportional to the cube of its length 
+has variables for weight and length but not for time. By contrast, in a dynamic 
+model, time changes, so that such a model is comparable to an animated cartoon or 
+a movie. For example, the number of salamanders in an area undergoing develop-
+ment changes with time; hence, a model of such a population is dynamic. Many of 
+the models we consider in this text are dynamic and employ a static component as 
+part of the dynamic model.
+When time changes continuously and smoothly, the model is continuous. If time 
+changes in incremental steps, the model is discrete. A discrete model is analogous to 
+a movie. A sequence of frames moves so quickly that the viewer perceives motion. 
+However, in a live play, the action is continuous.  Just as a discrete sequence of 
+movie frames represents the continuous motion of actors, we often develop discrete 
+computer models of continuous situations. 
+Definitions  A system exhibits probabilistic, or stochastic, behavior if an 
+element of chance exists. Otherwise, the system exhibits deter-
+ministic behavior. A probabilistic, or stochastic, model exhib-
+its random effects, while a deterministic model does not.
+Definitions  A static model does not consider time, while a dynamic model 
+changes with time.
+ Definitions  In a continuous model, time changes continuously, while in a 
+discrete model, time changes in incremental steps. 
+
+
+===== PAGE 46 =====
+
+Overview 
+9
+Steps of the Modeling Process
+The modeling process is cyclic and closely parallels the scientific method and the 
+software life cycle for the development of a major software project. The process is 
+cyclic because at any step we might return to an earlier stage to make revisions and 
+continue the process from that point. 
+The steps of the modeling process are as follows:
+1. Analyze the problem.
+ 
+We must first study the situation sufficiently to identify the problem pre-
+cisely and understand its fundamental questions clearly. At this stage, we 
+determine the problem’s objective and decide on the problem’s classifica-
+tion, such as deterministic or stochastic. Only with a clear, precise problem 
+identification can we translate the problem into mathematical symbols and 
+develop and solve the model.
+2. Formulate a model.
+ 
+In this stage, we design the model, forming an abstraction of the system we 
+are modeling. Some of the tasks of this step are as follows:
+a. Gather data.
+  We collect relevant data to gain information about the system’s behavior.
+b. Make simplifying assumptions and document them.
+  In formulating a model, we should attempt to be as simple as reasona-
+bly possible. Thus, we frequently decide to simplify some of the fac-
+tors and to ignore other factors that do not seem as important. Most 
+problems are entirely too complex to consider every detail, and doing 
+so would only make the model impossible to solve or to run in a rea-
+sonable amount of time on a computer. Moreover, factors often exist 
+that do not appreciably affect outcomes. Besides simplifying factors, 
+we may decide to return to Step 1 to restrict further the problem under 
+investigation.
+c. Determine variables and units.
+  We must determine and name the variables. An independent variable 
+is the variable on which others depend. In many applications, time is an 
+independent variable. The model will try to explain the dependent var-
+iables. For example, in simulating the trajectory of a ball, time is an 
+independent variable; and the height and the horizontal distance from 
+the initial position are dependent variables whose values depend on the 
+time. To simplify the model, we may decide to neglect some variables 
+(such as air resistance), treat certain variables as constants, or aggregate 
+several variables into one. While deciding on the variables, we must 
+also establish their units, such as days as the unit for time.
+d. Establish relationships among variables and submodels.
+   If possible, we should draw a diagram of the model, breaking it into 
+submodels and indicating relationships among variables. To simplify 
+the model, we may assume that some of the relationships are simpler 
+than they really are. For example, we might assume that two variables 
+are related in a linear manner instead of in a more complex way.
+e. Determine equations and functions.
+
+
+===== PAGE 47 =====
+
+10 
+Module 1.2
+  While establishing relationships between variables, we determine equa-
+tions and functions for these variables. For example, we might decide that 
+two variables are proportional to each other, or we might establish that a 
+known scientific formula or equation applies to the model. Many compu-
+tational science models involve differential equations, or equations in-
+volving a derivative.
+3. Solve the model.
+ 
+ This stage implements the model. It is important not to jump to this step be-
+fore thoroughly understanding the problem and designing the model. Other-
+wise, we might waste much time, which can be most frustrating. Some of the 
+techniques and tools that the solution might employ are algebra, calculus, 
+graphs, computer programs, and computer packages. Our solution might pro-
+duce an exact answer or might simulate the situation. If the model is too 
+complex to solve, we must return to Step 2 to make additional simplifying 
+assumptions or to Step 1 to reformulate the problem. 
+4. Verify and interpret the model’s solution.
+ 
+Once we have a solution, we should carefully examine the results to make 
+sure that they make sense (verification) and that the solution solves the ori-
+ginal problem (validation) and is usable. The process of verification de-
+termines if the solution works correctly, while the process of validation 
+establishes whether the system satisfies the problem’s requirements. Thus, 
+verification concerns “solving the problem right,” and validation concerns 
+“solving the right problem.” Testing the solution to see if predictions agree 
+with real data is important for verification. We must be careful to apply our 
+model only in the appropriate ranges for the independent data. For example, 
+our model might be accurate for time periods of a few days but grossly inac-
+curate when applied to time periods of several years. We should analyze the 
+model’s solution to determine its implications. If the model solution shows 
+weaknesses, we should return to Step 1 or 2 to determine if it is feasible to 
+refine the model. If so, we cycle back through the process. Hence, the cyclic 
+modeling process is a trade-off between simplification and refinement. For 
+refinement, we may need to extend the scope of the problem in Step 1. In 
+Step 2, while refining, we often need to reconsider our simplifying assump-
+tions, include more variables, assume more complex relationships among the 
+variables and submodels, and use more sophisticated techniques. 
+5. Report on the model.
+ 
+Reporting on a model is important for its utility. Perhaps the scientific report 
+will be written for colleagues at a laboratory or will be presented at a scien-
+tific conference. A report contains the following components, which parallel 
+the steps of the modeling process:
+a. Analysis of the problem 
+  Usually, assuming that the audience is intelligent but not aware of the 
+situation, we need to describe the circumstances in which the problem 
+arises. Then, we must clearly explain the problem and the objectives of 
+the study.
+b. Model design
+  The amount of detail with which we explain the model depends on the 
+situation. In a comprehensive technical report, we can incorporate 
+
+
+===== PAGE 48 =====
+
+Overview 
+11
+much more detail than in a conference talk. In either case, we should 
+state the simplifying assumptions and the rationale for employing them. 
+Clearly labeled diagrams of the relationships among variables and sub-
+models are usually very helpful in understanding the model.
+c. Model solution
+  In this section, we describe the techniques for solving the problem and 
+the solution. We should give as much detail as necessary for the audi-
+ence to understand the material without becoming mired in technical 
+minutia. For a written report, appendices may contain more detail, such 
+as source code of programs and additional information about the solu-
+tions of equations.
+d. Results and conclusions
+  Our report should include results, interpretations, implications, recom-
+mendations, and conclusions of the model’s solution. Usually, we pre-
+sent some of the data and results in tables or graphs. Such figures should 
+contain titles, sources, and labels for columns and axes. We may also 
+include suggestions for future work.
+6. Maintain the model.
+ 
+As the model’s solution is used, it may be necessary or desirable to make 
+corrections, improvements, or enhancements. In this case, the modeler again 
+cycles through the modeling process to develop a revised solution.
+Although we described the modeling process as a sequence or series of steps, we 
+may be developing two or more steps simultaneously. For example, it is advisable to 
+be compiling the report from the beginning. Otherwise, we can forget to mention 
+significant points, such as reasons for making certain simplifying assumptions or for 
+needing particular refinements. Moreover, within modeling teams, individuals or 
+groups frequently work on different submodels simultaneously. Having completed a 
+submodule, a team member might be verifying the submodule while others are still 
+working on solving theirs.
+The modeling process is a creative, scientific endeavor. As such, a problem we 
+are modeling usually does not have one correct answer. The problems are complex, 
+and many models provide good, although different, solutions. Thus, modeling is a 
+challenging, open-ended, and exciting venture.
+Exercises
+1. Compare and contrast the modeling process with the scientific method: Make 
+observations; formulate a hypothesis; develop a testing method for the hy-
+pothesis; collect data for the test; using the data, test the hypothesis; accept or 
+reject the hypothesis.
+ Definitions  The process of verification determines if the solution works 
+correctly, while the process of validation establishes if the sys-
+tem satisfies the problem’s requirements. 
+
+
+===== PAGE 49 =====
+
+12 
+Module 1.2
+2. Compare and contrast the modeling process with the software life cycle: 
+analysis, design, implementation, testing, documentation, maintenance.
+References
+Bertuccelli, Luca F. Personal webpage. http://web.mit.edu/lucab/www/publications 
+.html (accessed August 29, 2012)
+Giordano, Frank R., Maurice D. Weir, and William P. Fox. 2003.  A First Course in 
+Mathematical Modeling. 3rd ed. Pacific Grove, CA: Brooks/Cole-Thompson 
+Learning. 
+Koedinger. K. Personal webpage. http://www.hcii.cmu.edu/people/faculty/ken-koe 
+dinger (accessed August 28, 2012)
+Lalith, Maddegedara and Muneo Hori. 2012. “Application of High Performance 
+Computation for the Prediction of Urban Area Earthquake Disaster.” Presented to 
+the 8th International Symposium on Social Management Systems SSMS2012 
+(May), Kaohsiung, Taiwan. http://management.kochi-tech.ac.jp/ssms_papers/sms11 
+-4706_4a089987c005e671dd603ce4162e6704.pdf (accessed August 28, 2012)
+Liang, Liming. My Research, personal webpage. http://www.hsph.harvard.edu/fac 
+ulty/liming-liang/index.html (accessed August 28, 2012)
+Vargus, C., L. Esteva, and G. Cruz-Pacheco. 2010. “Mathematical Modelling of Ar-
+bovirus Diseases.” Electrical Engineering Computing Science and Automatic 
+Control (CCE), 2010 7th International Conference (September 8–10, 2010, Mex-
+ico City). pp. 205–209.
+
+
+===== PAGE 50 =====
+
+2
+SYSTEM DYNAMICS PROBLEMS WITH RATE 
+PROPORTIONAL TO AMOUNT
+
+
+===== PAGE 51 =====
+
+
+
+===== PAGE 52 =====
+
+MODULE 2.1
+System Dynamics Tool—Tutorial 1
+Download
+From the textbook’s website, download Tutorial 1 in PDF format for your system 
+dynamics tool. We recommend that you work through the tutorial and answer all 
+Quick Review Questions using the corresponding software.
+Introduction
+Dynamic systems, which change with time, are usually very complex, having many 
+components, with involved relationships. Two examples are systems involving com-
+petition among different species for limited resources and the kinetics of enzymatic 
+reactions. 
+With a system dynamics tool, we can model complex systems using diagrams and 
+equations. Thus, such a tool helps us perform Step 2 of the modeling process—for-
+mulate a model—by helping us document our simplifying assumptions, variables, 
+and units; establish relationships among variables and submodels; and record equa-
+tions and functions. Then, a system dynamics tool can help us solve the model—
+Step 3 of the modeling process—by performing simulations using the model and 
+generating tables and graphs of the results. We use this output to perform Step 4 of 
+the modeling process—verify and interpret the model’s solution. Often such exami-
+nation leads us to change a model. With its graphical view and built-in functions, a 
+system dynamics tool facilitates cycling back to an earlier step of the modeling pro-
+cess to simplify or refine a model. Once we have verified and validated a model, the 
+tool’s diagrams and equations from the design and the results from the simulation 
+should be part of our report, which we do in Step 5 of the modeling process. The tool 
+can even help us as we maintain the model (Step 6) by making corrections, improve-
+ments, or enhancements.
+
+
+===== PAGE 53 =====
+
+16 
+Module 2.1
+This first tutorial is available for download from the textbook’s website for sev-
+eral different system dynamics tools. Tutorial 1 in your system of choice prepares 
+you to perform basic modeling with such a tool, including the following:
+• Diagramming a model
+• Entering equations and values
+• Running a simulation
+• Constructing graphs 
+• Producing tables
+The module gives examples and Quick Review Questions for you to complete and 
+execute with your desired tool. 
+
+
+===== PAGE 54 =====
+
+MODULE 2.2
+Unconstrained Growth and Decay
+Introduction
+Many situations exist where the rate at which an amount is changing is proportional 
+to the amount present. Such might be the case for a population of people, deer, or 
+bacteria, for example. When money is compounded continuously, the rate of change 
+of the amount is also proportional to the amount present. For a radioactive element, 
+the amount of radioactivity decays at a rate proportional to the amount present. Simi-
+larly, the concentration of a chemical pollutant decays at a rate proportional to the 
+concentration of pollutant present.
+Rate of Change
+We deal with rate of change every time we drive a car. Suppose our position (y) is a 
+function (s) of time (t), so we write y = s(t). Suppose also that we start driving on a 
+straight road at time t = 0 hours (h) at position marker s(0) = 10 miles (mi; about 
+16.1 km), and at time t = 2 h we are at position s(2) = 116 mi (about 186.7 km). Our 
+average velocity, or average rate of change of position with respect to time, is the 
+change in position (∆s) over the change in time (∆t) and incorporates average 
+speed as well as direction by its sign:
+average velocity = ∆
+∆
+s
+t
+ = 116
+106
+53
+ mi
+10 mi
+2 h
+0 h
+ mi
+2 h
+ mi/h
+−
+−
+=
+=
+or 
+average velocity = ∆
+∆
+s
+t
+ = 186 7
+170 6
+85 3
+.
+.
+.
+ km
+16.1 km
+2 h
+0 h
+ km
+2 h
+ km/h
+−
+−
+=
+=
+ 
+We probably are not driving at a constant rate of 53 mi/h (85.3 km/h), but sometimes 
+we are moving faster and other times, slower. To obtain a more accurate measure of 
+
+
+===== PAGE 55 =====
+
+18 
+Module 2.2
+our velocity at time t = 1 h, we can use a smaller interval. For instance, at time t = 1 
+h, our position might be at marker s(1) = 51.2 mi, while a short time before at t = 0.98 
+h, our position was s(0.98) = 50.0 mi. As the following calculation shows, over this 
+interval of 0.02 h (1.2 min), our average velocity is faster, 60 mi/h:
+average velocity = ∆
+∆
+s
+t
+ = 51 2
+1 2
+60
+.
+.
+ mi
+50 mi
+1.00 h
+0.98 h
+ mi
+0.02 h
+ mi/h
+−
+−
+=
+=
+or about 96.6 km/h. 
+Quick Review Question 1
+Suppose on a windless day someone standing on a bridge holds a ball over the side 
+and tosses the ball straight up into the air. After reaching its highest point, the ball 
+falls, eventually landing in the water. The ball’s height in meters (m) above the water 
+(y) is a function (s) of time (t) in seconds (s), or y = s(t). 
+a. Determine the average velocity with units of the ball from t = 1 s to t = 2 s if 
+s(1) = 21.1 m and s(2) = 21.4 m.
+b. Determine the average velocity with units of the ball from t = 1 s to t = 3 s if 
+s(1) = 21.1 m and s(3) = 11.9 m.
+c. Using the notation of the definition of average velocity, for Part b determine 
+the following, including units: b, s(b), ∆t, b – ∆t, s(b – ∆t), ∆s.
+By making the interval smaller and smaller around the time t = 1 h, the average 
+velocity calculation approaches our precise velocity at t = 1 h, or our instantaneous 
+rate of change of position with respect to time, which is our odometer’s reading. 
+This instantaneous rate of change of s with respect to t is the derivative of s with 
+respect to t, written as sʹ(t), or dy
+dt
+, or dy/dt; and sʹ(1), or ds
+dt t=1
+, indicates the deriva-
+tive at time t = 1 h.
+Definition  Suppose s(t) is the position of an object at time t, where 
+a ≤ t ≤ b. Then the change in time, ∆t, is ∆t = b – a; and the 
+change in position, ∆s, is ∆s = s(b) – s(a). Moreover, the aver-
+age velocity, or the average rate of change of s with respect to 
+t, of the object from time a = b – ∆t to time b is
+average velocity
+change in position
+change in time
+=
+= ∆
+∆
+s
+t
+(
+= s b)
+( )
+−
+−
+=
+−
+−
+s a
+b
+a
+s b
+s b
+t
+t
+( )
+(
+)
+∆
+∆
+
+
+===== PAGE 56 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+19
+A function, such as y = s(t), can represent many things other than position. More-
+over, we are not restricted to using symbols, such as s. For example, Q(t) might 
+represent a quantity (mass) of radioactive carbon-14 at time t, and the instantaneous 
+rate of change of Q with respect to t, Qʹ(t) = dQ/dt, is the instantaneous rate of decay. 
+As another example, P(t) might symbolize a population at time t, so that Pʹ(t) = dP/
+dt, is the rate of change of the population with respect to t.
+Differential Equation
+Continuing with the population example, suppose we have a population in which no 
+individuals arrive or depart; the only change in the population comes from births and 
+deaths. No constraints, such as competition for food or a predator, exist on growth of 
+the population. When no limiting factor exists, we have the Malthusian model for 
+unconstrained population growth, where the rate of change of the population is di-
+rectly proportional (∝) to the number of individuals in the population. If P repre-
+sents the population and t represents time, then we have the following proportion:
+dP
+dt
+P
+∝
+For a positive growth rate, the larger the population, the greater the change in the 
+population. With the same positive growth rate in two cities, say New York City and 
+Spartanburg, S.C., the population of the larger New York City increases more in 
+magnitude in a year than that of Spartanburg. In a later section of this module, “Un-
+constrained Decay,” we consider a situation in which the rate is negative.
+We write the preceding proportion in equation form as follows:
+dP
+dt
+rP
+=
+The constant r is the growth rate, or instantaneous growth rate, or continuous 
+growth rate, while dP/dt is the rate of change of the population.
+Definition  The instantaneous velocity, or the instantaneous rate of 
+change of s with respect to t, at t = b is the number the average 
+velocity, s b
+s b
+t
+t
+( )
+(
+)
+−
+−∆
+∆
+, approaches as ∆t comes closer and 
+closer to 0 (provided the ratio approaches a number). In this case, 
+the derivative of y = s(t) with respect to t at t = b, written sʹ(b) 
+or dy
+dt
+t b
+=
+, is the instantaneous velocity at t = b. In general, the 
+derivative of y = s(t) with respect to t is written as sʹ(t), or dy
+dt
+, 
+or dy/dt.
+
+
+===== PAGE 57 =====
+
+20 
+Module 2.2
+In “System Dynamics Tool—Tutorial 1” (Module 2.1), we started with a bacte-
+rial population of size 100, an instantaneous growth rate of 10% = 0.10, and time 
+measured in hours. Thus, we had
+dP
+dt
+P
+= 0 10
+.
+with P0 = 100. The equation dP
+dt
+P
+= 0 10
+.
+ with the initial condition P0 = 100 is a 
+differential equation because it contains a derivative. A solution to this differential 
+equation is a function, P(t), whose derivative is 0.10P(t), with P(0) = 100. We begin 
+by reconsidering this example from Tutorial 1 for reinforcement and a more in-depth 
+examination of the concepts. 
+Difference Equation
+Each diagram in Figure 2.2.1, developed with a choice of modeling tools and with 
+the generic format employed by the text, depicts the situation with population indi-
+cating P, growth_rate representing r, and growth meaning dP/dt. A stock (box vari-
+able, or reservoir), such as population, accumulates with time. By contrast, a con-
+verter (variable-auxiliary/constant, or formula), such as growth_rate, does not 
+accumulate but stores an equation or a constant. The growth is the additional number 
+of organisms that join the population. Thus, a flow (rate), such as growth, is an ac-
+tivity that changes the magnitude of a stock and represents a derivative. Because 
+both population and growth rate are necessary to determine the growth, we have ar-
+rows (connectors, or arcs) from these quantities to the flow indicator. 
+For a simulation with a system dynamics tool or a program we write, we consider 
+time advancing in small, incremental steps. For time, t, and length of a time step, ∆t, 
+the previous time is t – ∆t. Thus, if t is 7.75 s and ∆t is 0.25 s, the previous time is 
+7.50 s. A system dynamics tool might call the change in time dt, DT, or something 
+else instead of ∆t. As some tools do to avoid confusion, we replace each blank in a 
+diagram component name with an underscore when using the name in equations and 
+discussions. For example, we employ growth rate in the diagrams of Figure 2.2.1 
+and the corresponding growth_rate in the following discussion.  Regardless of the 
+notation, with initial population = 100, growth_rate = 0.1, and growth = growth_
+rate * population, as in Figure 2.2.1, a system dynamics tool generates an equation 
+similar to the following, where population(t) is the population at time t and 
+population(t – ∆t) is the population at time t – ∆t:
+population(t) = population(t – ∆t) + (growth) * ∆t
+Definitions  A differential equation is an equation that contains one or 
+more derivatives. An initial condition is the value of the depend-
+ent variable when the independent variable is zero. A solution to 
+a differential equation is a function that satisfies the equation and 
+initial condition(s).
+
+
+===== PAGE 58 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+21
+This equation, called a finite difference equation, indicates that the population at 
+one time step is the population at the previous time step plus the change in popula-
+tion over that time interval:
+(new population) = (old population) + (change in population)
+or
+population(t) = population(t – ∆t) + ∆population
+where ∆population is a notation for the change in population. We approximate the 
+change in the population over one time step, ∆population or (growth) * ∆t, as the 
+finite difference of the populations at one time step and at the previous time step, 
+ population(t) – population(t – ∆t). Thus, solving for growth, we have an approxima-
+tion of the derivative dP/dt as follows:
+growth = ∆
+∆
+∆
+∆
+population
+t
+population t
+population t
+t
+t
+=
+−
+−
+( )
+(
+)
+Computer programs and system dynamics tools employ such finite difference equa-
+tions to solve differential equations.
+population
+growth
+growth rate
+population
+growth
+growth rate
+growth rate
+growth
+population
+a
+b
+c
+d
+growth
+growth rate
+population
+•
+Figure 2.2.1 Diagrams of population models where growth rate is proportional to popula-
+tion: (a) Berkeley Madonna®  (b) STELLA® (c) Vensim PLE® (d) Text’s format
+
+
+===== PAGE 59 =====
+
+22 
+Module 2.2
+Quick Review Question 2
+Consider the differential equation dQ/dt = – 0.0004Q, with Q0 = 200. 
+a. Using delta notation, give a finite difference equation corresponding to the 
+differential equation.
+b. At time t = 9.0 s, give the time at the previous time step, where ∆t = 0.5 s.
+c. If Q(t – ∆t) = 199.32 and Q(t) = 199.28, give ∆Q.
+The growth is the growth_rate (r previously) times the current population (P pre-
+viously). For example, we can show that the population at time t = 0.025 h is ap-
+proximately population(0.025) = 100.250250 bacteria, so that growth is about 
+growth_rate * population(0.025) = 0.1 * 100.250250 = 10.025025 bacteria per hour 
+at that instant. For ∆t = 0.005 h, the change in the population of bacteria to the next 
+time step, 0.025 + 0.005 = 0.030 h, is approximately growth * ∆t = 10.025025 * 
+0.005 = 0.050125 bacteria1. We calculate the population at time 0.030 h as follows:
+population(0.030) = population(0.025) + (growth at time 0.025 h) * ∆t
+ 
+= 100.250250 + 10.025025 * 0.005
+ 
+= 100.250250 + 0.050125
+ 
+= 100.300375
+Thus, we compute the value at the line t = 0.030 h of Table 2.2.1 using the previous line.
+Quick Review Question 3
+Evaluate population(0.045), the population at the next time interval after the end of 
+Table 2.2.1, to six decimal places. 
+1 Computations in this model use Euler's Method for estimating values of a function. In Chapter 6, we examine 
+this and two other techniques for numeric integration.
+Table 2.2.1 
+Table of Estimated Populations, Where the Initial Population is 100, the Continuous Growth 
+Rate is 10% per Hour, and the Time Step is 0.005 h
+t 
+population(t) 
+= 
+population(t − ∆t) 
++ 
+(growth) 
+* 
+∆t
+0.000 
+100.000000
+0.005 
+100.050000 
+= 
+100.000000 
++ 
+10.000000 
+* 
+0.005
+0.010 
+100.100025 
+= 
+100.050000 
++ 
+10.005000 
+* 
+0.005
+0.015 
+100.150075 
+= 
+100.100025 
++ 
+10.010003 
+* 
+0.005
+0.020 
+100.200150 
+= 
+100.150075 
++ 
+10.015008 
+* 
+0.005
+0.025 
+100.250250 
+= 
+100.200150 
++ 
+10.020015 
+* 
+0.005
+0.030 
+100.300375 
+= 
+100.250250 
++ 
+10.025025 
+* 
+0.005
+0.035 
+100.350525 
+= 
+100.300375 
++ 
+10.030038 
+* 
+0.005
+0.040 
+100.400701 
+= 
+100.350525 
++ 
+10.035053 
+* 
+0.005
+Definition  A finite difference equation is of the following form:
+ 
+(new value) = (old value) + (change in value)
+Such an equation is a discrete approximation to a differential equation.
+
+
+===== PAGE 60 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+23
+Table 2.2.2 
+Table of Estimated Growths and Populations, Reported on the Hour, 
+Where the Initial Population is 100, the Growth Rate is 10%, and the 
+Time Step is 0.005 h
+t (h) 
+growth 
+population
+ 0.000 
+10.00 
+100.00
+ 1.000 
+11.05 
+110.51
+ 2.000 
+12.21 
+122.13
+ 3.000 
+13.50 
+134.98
+ 4.000 
+14.92 
+149.17
+ 5.000 
+16.49 
+164.85
+ 6.000 
+18.22 
+182.18
+ 7.000 
+20.13 
+201.34
+ 8.000 
+22.25 
+222.51
+ 9.000 
+24.59 
+245.90
+10.000 
+27.18 
+271.76
+11.000 
+30.03 
+300.33
+12.000 
+33.19 
+331.91
+13.000 
+36.68 
+366.81
+14.000 
+40.54 
+405.38
+15.000 
+44.80 
+448.00
+16.000 
+49.51 
+495.11
+17.000 
+54.72 
+547.16
+18.000 
+60.47 
+604.69
+19.000 
+66.83 
+668.27
+20.000 
+ 
+738.54
+Because of compounding, the number of bacteria at t = 1 h is slightly more than 
+10% of 100, namely, 110.51. Table 2.2.2 lists the growth and the population on the 
+hour for 20 h, and Figure 2.2.2 graphs the population versus time. The model states 
+and the table and figure illustrate that as the population increases, the growth does, too.
+The model gives an estimate of the population at various times. If the model is 
+analytically correct, a simulation estimates the values for growth and population. 
+Until computer round-off error (discussed in Module 5.2) causes the step size to be 
+zero, it is usually the case that the smaller the step size, the more accurate will be the 
+results. (In Exercise 9, we explore a situation where the smaller step size does not 
+produce better results.) Because the additional computations resulting from a 
+smaller step size cause the simulation to run longer, we often use a larger ∆t during 
+development and switch to a smaller ∆t for more accurate results when the project 
+is close to completion.
+Rule of Thumb  Although the simulation takes longer because of more 
+computation, it is usually more accurate to use a small step size 
+(∆t), say, 0.01 or less.
+
+
+===== PAGE 61 =====
+
+24 
+Module 2.2
+Simulation Program
+In developing a simulation program, we use statements similar to the preceding fi-
+nite difference equations. We initialize constants, such as growthRate, population, 
+∆t, and the length of time the simulation is to run (simulationLength), and we update 
+the population repeatedly in a loop. The calculation for the total number of iterations 
+(numIterations) of this loop is simulationLength/∆t. For example, if the simulation 
+length is 10 h and ∆t is 0.25 h, then the number of loop iterations is numItera-
+tions = 10/0.25 = 40. We have a loop index (i) go from 1 through numIterations. In-
+side the loop, we calculate time t as the product of i and ∆t. For example, if ∆t is 0.25 
+h, during the first iteration, the index i becomes 1 and the time is 1 * ∆t = 0.25 h. On 
+loop iteration i = 8, the time gets the value 8 * ∆t = 8 * 0.25 h = 4.00 h. 
+Algorithm 1 contains pseudocode, or a structured English outline of the design, 
+for generating and displaying the time, growth, and population at each time step. In 
+the algorithm, a left-facing arrow (←) indicates assignment of the value of the ex-
+pression on the right to the variable on the left. For example, numIterations ← 
+simulationLength/∆t represents an assignment statement in which numIterations 
+gets the value of simulationLength/∆t.
+Algorithm 1  Algorithm for simulation of unconstrained growth
+initialize simulationLength
+initialize population
+initialize growthRate
+initialize length of time step ∆t 
+numIterations ← simulationLength/∆t
+for i going from 1 through numIterations do the following:
+growth ← growthRate * population
+population ← population + growth * ∆t
+t ← i * ∆t
+display t, growth, and population
+5
+10
+15
+20
+t
+100
+200
+300
+400
+500
+600
+700
+population
+Figure 2.2.2 Graph of population versus time (hours) for the data in Table 2.2.2
+
+
+===== PAGE 62 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+25
+If we do not need to display growth (derivative) at each step and the length of a 
+step (∆t) is constant throughout the simulation, we can calculate the constant growth 
+rate per step (growthRatePerStep) before the loop, as follows:
+growthRatePerStep ← growthRate * ∆t
+Within the loop, we do not compute growth but estimate population as follows:
+population ← population + growthRatePerStep * population
+Thus, within the loop, we have two assignments instead of three and two multiplica-
+tions instead of three, saving time in a lengthy simulation. The revised algorithm 
+appears as Algorithm 2.
+Analytical Solution: Introduction
+We can solve the preceding model analytically for unconstrained growth, which is 
+the differential equation dP
+dt
+P
+= 0 10
+.
+ with initial condition P0 = 100, as follows:
+P = 100 e0.10t
+The next three sections develop the analytical solution. The first section starts the 
+explanation using indefinite integrals, while the second section begins the discussion 
+using derivatives without using integrals. Thus, you may select the section that 
+matches your calculus background. The third section completes the development of 
+the analytical solution for both tracks. Those without calculus background may go 
+immediately to the section “Completion of the Analytical Solution.”
+When it is possible to solve a problem analytically, we should usually do so. We 
+have employed simulation of unconstrained growth with a system dynamic tool as 
+an introduction to fundamental concepts and as a building block to more complex 
+problems for which no analytical solutions exist.
+Algorithm 2  Alternative algorithm to Algorithm 1 for simulation of uncon-
+strained growth that does not display growth
+initialize simulationLength
+initialize population
+initialize growthRate
+initialize ∆t
+growthRatePerStep ← growthRate * ∆t
+numIterations ← simulationLength/∆t
+for i going from 1 through numIterations do the following:
+population ← population + growthRatePerStep * population
+t ← i * ∆t
+display t and population
+
+
+===== PAGE 63 =====
+
+26 
+Module 2.2
+Analytical Solution: Explanation with Indefinite  
+Integrals (Optional)
+We can solve the differential equation dP
+dt
+P
+= 0 10
+.
+ using a technique called separa-
+tion of variables. First, we move all terms involving P to one side of the equation 
+and all those involving t to the other. Leaving 0.10 on the right, we have the 
+following:
+1
+0 10
+P dP
+dt
+= .
+Then, we integrate both sides of the equation, as follows:
+1
+0 10
+P dP
+dt
+∫
+= ∫.
+ 
+ln |P| = 0.10t + C for an arbitrary constant C
+We solve for |P| by taking the exponential function of both sides and using the fact 
+that the exponential and natural logarithmic functions are inverses of each other.
+e
+e
+P
+e
+e
+A e
+P
+t C
+t
+C
+t
+ln| |
+.
+.
+.
+=
+=
+=
++
+0 10
+0 10
+0 10
+ 
+where A = eC. Solving for P, we have
+P = (±A)e0.10t 
+or
+P = ke0.10t 
+where k = (±A) is a constant.
+Analytical Solution: Explanation with Derivatives (Optional)
+We can solve the differential equation dP
+dt
+P
+= 0 10
+.
+ for P analytically by finding a 
+function whose derivative is 0.10 times the function itself. The only functions that 
+are their own derivative are exponential functions of the following form:
+f(t) = ket,  where k is a constant
+For example, the derivative of 5et is 5et. To obtain a factor of 0.10 through use of the 
+chain rule, we have the general solution
+P = ke0.10t
+
+
+===== PAGE 64 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+27
+For example, if P = 5e0.10t, we have
+dP
+dt
+d
+e
+dt
+d e
+dt
+e
+e
+t
+t
+t
+t
+=
+=
+=
+=
+(
+)
+(
+)
+( .
+)
+.
+(
+)
+.
+.
+.
+.
+5
+5
+5 0 10
+0 10 5
+0 10
+0 10
+0 10
+0 10
+= 0 10
+.
+P
+Completion of the Analytical Solution
+Thus, the general solution to dP
+dt
+P
+= 0 10
+.
+ is P = ke0.10t for a constant k. Using the 
+initial condition that P0 = 100, we can determine a particular value of k and, thus, a 
+particular solution of the form P = ke0.10t. Substituting 0 for t and 100 for P, we have 
+the following:
+100 = ke0.10(0) = ke0 = k(1) = k
+The constant is the initial population. For this example, 
+P = 100e0.10t
+Figure 2.2.3 displays the dramatic increase in the bacterial population as time advances.
+In general, the solution to
+dP
+dt
+rP
+=
+ with initial population P0
+is
+P = P0ert
+10
+20
+30
+40
+50
+Time
+Bacteria
+5000
+10000
+15000
+Figure 2.2.3 Bacterial population with a continuous growth rate of 10% per hour and an 
+initial population of 100 bacteria
+
+
+===== PAGE 65 =====
+
+28 
+Module 2.2
+Quick Review Question 4
+Give the solution of the differential equation 
+dP
+dt
+P
+= 0 03
+.
+, where P0 = 57
+The simulated values for the bacterial population are slightly less than those the 
+model P = 100e0.10t determines. For example, after 20 h, a simulation may display, to 
+two decimal places, a population of 738.54. However, 100e0.10(20), expressed to two 
+decimal places, is 738.91. The simulation compounds the population every step, and, 
+in this case, the step size is ∆t = 0.005 h. The analytic model compounds the popula-
+tion continuously; that is, as the step size goes to zero and the number of steps goes 
+to infinity approaches, the simulated values approach the analytic solution.
+Both the analytic model and simulation produce valid estimates of the population 
+of bacteria. After 20 h, the number of bacteria will be an integer, not a decimal num-
+ber, such as 738.54 or 738.91. Moreover, the population probably does not grow in 
+an ideal fashion with a 10%-per-hour growth rate at every instant. Both the analytic 
+model and the simulation produce estimates of the population at various times.
+Further Refinement
+We can refine the model further by having separate parameters for birth rate and 
+death rate instead of the combined growth rate. Thus,
+growth_rate = birth_rate – death_rate
+Unconstrained Decay
+The rate of change of the mass of a radioactive substance is proportional to the mass 
+of the substance, and the constant of proportionality is negative. Thus, the mass de-
+cays with time. For example, the constant of proportionality for radioactive car-
+bon-14 is approximately –0.000120968. The continuous decay rate is about 
+0.0120968% per year, and the differential equation is as follows, where Q is the 
+quantity (mass) of carbon-14: 
+dQ
+dt
+Q
+= −0.000120968
+As indicated in the section “Completion of the Analytical Solution,” the analytical 
+solution to this equation is
+Q = Q0e-0.000120968t
+After 10,000 yr, only about 29.8% of the original quantity of carbon-14 remains, as 
+the following shows:
+Q = Q0e-0.000120968(10,000) = 0.298292Q0
+
+
+===== PAGE 66 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+29
+Figure 2.2.4 displays the decay of carbon-14 with time.
+Carbon dating uses the amount of carbon-14 in an object to estimate the age of 
+an object. All living organisms accumulate small quantities of carbon-14, but accu-
+mulation stops when the organism dies. For example, we can compare the proportion 
+of carbon-14 in living bone to that in the bone of a mummy and estimate the age of 
+the mummy using the model.
+Example 1
+Suppose the proportion of carbon-14 in a mummy is only about 20% of that in a liv-
+ing human. To estimate the age of the mummy, we use the preceding model with the 
+information that Q = 0.20Q0. Substituting into the analytical model, we have
+0.20Q0 = Q0e-0.000120968t
+After canceling Q0, we solve for t by taking the natural logarithm of both sides of the 
+equation. Because the natural logarithm and the exponential functions are inverses 
+of each other, we have the following:
+ln(0.20) = ln( e-0.000120968t) = –0.000120968t
+t = ln(0.20)/(–0.000120968) ≈ 13,305 yr
+We often express the rate of decay in terms of the half-life of the radioactive sub-
+stance. The half-life is the period of time that it takes for the substance to decay to 
+half of its original amount. Figure 2.2.5 illustrates that the half-life of radioactive 
+carbon-14 is about 5730 yr. We can determine this value analytically as we did in 
+Example 1 using 50% instead of 20%; Q = 0.50Q0.
+5730
+20000
+40000
+t
+Fraction of Q 0
+0.25
+0.50
+0.75
+1.00
+Figure 2.2.4 Exponential decay of radioactive carbon-14 as a fraction of the initial quantity 
+Q0, with time (t) in years
+
+
+===== PAGE 67 =====
+
+30 
+Module 2.2
+Quick Review Question 5
+Radium-226 has a continuous decay rate of about 0.0427869% per year. Determine 
+its half-life in whole years.
+Reports for System Dynamics Models
+The fifth step of the modeling process discussed in Module 1.2 is to “Report on the 
+model.” The following summarizes the items that would be included in a report for a 
+system dynamics model:
+a. Analysis of the problem: We begin by describing the problem, such as to 
+model the growth of bacteria in media.
+b. Model design: In this section, we should list simplifying assumptions, such 
+as those in the section “Differential Equation”; equations, such as dP
+dt
+P
+= 0 10
+.
+ 
+with P0 = 100; reasoning for choices of constants, such as an instantaneous 
+growth rate of 10%; the basic time step, such as hour; and other units. A dia-
+gram of the model, such as in Figure 2.2.1, is also appropriate to include. 
+c. Model solution: This part should contain the analytical solution or an algo-
+rithm, such as Algorithm 1. 
+d. Results and conclusions: Part d should include simulation tables, such as 
+Table 2.2.2, and graphs, such as Figure 2.2.2. Moreover, the section should 
+contain an explanation of verification accomplished by comparing the results 
+to real data when available, descriptions of the outcomes of various scenar-
+Definition The half-life is the period of time that it takes for a radioactive 
+substance to decay to half of its original amount.
+5730
+20000
+40000
+t
+Fraction of Q 0
+0.25
+0.50
+0.75
+1.00
+Figure 2.2.5 The half-life of radioactive carbon-14 indicated as 5730 yr
+
+
+===== PAGE 68 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+31
+ios, a discussion of our conclusions with support from the results, and sug-
+gestions for model refinement.
+e. Appendices: Usually, a copy of the file created with a system dynamics tool 
+should be submitted with this report. Besides the model, this file should con-
+tain appropriate documentation, such as a text box with the authors’ names, 
+date, module and problem number, and problem description.
+Exercises
+Answers to marked exercises appear in the appendix “Answers to Selected Exercises.”
+1. a.  For an initial population of 100 bacteria and a continuous growth rate of 
+10% per hour, determine the number of bacteria at the end of one week.
+ 
+b. How long will it take the population to double?
+2. a.  Suppose the initial population of a certain animal is 15,000 and its con-
+tinuous growth rate is 2% per year. Determine the population at the end of 
+20 yr.
+ 
+b.  Suppose we are performing a simulation of the population using a step 
+size of 0.083 yr. Determine the growth and the population at the end of the 
+first three time steps.
+3. Adjust the model in Figure 2.2.1 to accommodate birth rate and death rate 
+instead of just growth rate.
+4. a.  Newton’s Law of Heating and Cooling states that the rate of change of 
+the temperature (T) with respect to time (t) of an object is proportional to 
+the difference between the temperatures of the object and of its surround-
+ings. Suppose the temperature of the surroundings is 25 ˚C. Write the dif-
+ferential equation that models Newton’s Law.
+ 
+b. Solve this equation for T as a function of time t.
+ 
+c.  Suppose cold water at 6 ˚C is placed in a room that has temperature 25 ˚C. 
+After 1 h, the temperature of the water is 20 ˚C. Determine all constants in 
+the equation for T.
+ 
+d. What is the temperature of the water after 15 minutes (min)?
+ 
+e. How long will it take for the water to warm to room temperature?
+5. a.  Suppose someone, whose temperature is originally 37 ˚C, is murdered in a 
+room that has constant temperature 25 ˚C. The temperature is measured as 
+28 ˚C when the body is found and at 27 ˚C 1 h later. How long ago was the 
+murder committed from discovery of the body? See Exercise 4 for New-
+ton’s Law of Heating and Cooling.
+ 
+b.  Suppose we are performing a simulation using a step size of 0.004 h. 
+Using the decay rate from Part a, determine the temperature at the end of 
+the first three time steps after discovery of the body.
+6. a.  What proportion of the original quantity of carbon-14 is left after 30,000 
+yr?
+ 
+b. If 60% is left, how old is the item?
+7. a.  The half-life of radioactive strontium-90 is 29 yr. Give the model for the 
+quantity present as a function of time.
+ 
+b. What proportion of strontium-90 is present after 10 yr?
+
+
+===== PAGE 69 =====
+
+32 
+Module 2.2
+ 
+c. After 50 yr?
+ 
+d. How long will it take for the quantity to be 15% of the original amount?
+8. Suppose an investment has approximately a continuous growth rate of 9.3%. 
+Calculate analytically the value of an initial investment of $500 after 
+ 
+a. 10 yr   b. 20 yr   c. 30 yr   d. 40 yr 
+ 
+d. How long will it take for the value to double?
+ 
+e. How long to quadruple?
+9. Suppose the amount of deposited ash, A, in millimeters (mm) is a function of 
+time t in days. Suppose the model states that the rate of change of ash with 
+respect to time is 4 mm/day and the initial quantity is 3 mm.
+ 
+a.  Using a step size of 0.5 days (da), estimate the amount of ash when t = 1 
+da.
+ 
+b. Repeat Part a using a step size of 0.25 da.
+ 
+c. Does the smaller step size change the result?
+ 
+d. Solve the model for A.
+ 
+e. What kind of function do you obtain?
+Projects
+For additional projects, see Module 7.1, “Radioactive Chains—Never the Same 
+Again”; Module 7.2, “Turnover and Turmoil—Blood Cell Populations”; Module 
+7.3, “Deep Trouble—Ideal Gas Laws and Scuba Diving”; Module 7.4, “What Goes 
+Around Comes Around—The Carbon Cycle”; after completion of “System Dynam-
+ics Tool: Tutorial 2,” Module 7.9, “Transmission of Nerve Impulses: Learning from 
+the Action Potential Heroes”; Module 7.12 “Mercury Pollution—Getting on Our 
+Nerves.” 
+1. Develop a model for Newton’s Law of Heating and Cooling (see Exercise 4). 
+Using this model, answer the questions of Exercises 4 and 5.
+2. In 1854, Dr. John Snow, the father of epidemiology, identified a particular 
+London water pump as the point source of the Broad Street cholera epidemic, 
+which spread in a radial fashion from the pump. Model such a spread of dis-
+ease assuming that the rate of change of the number of cases of cholera is 
+proportional to the square root of the number of cases.
+3. Develop a model for Exercise 8. 
+4. A young professional would like to save enough money to pay cash for a new 
+car. Develop a model to determine when such a purchase will be possible. 
+Take into account the following issues: The price of a new car is rising due to 
+inflation. The buyer plans to trade in a car, which is depreciating. This person 
+already has some savings and plans to make regular monthly payments. 
+Thus, use a ∆t value of 1 mo. Assume appropriate rates and values.
+Develop a spreadsheet for each of Projects 5–8.
+5. Exercise 2
+6. Exercise 4
+7. Exercise 5
+8. Exercise 8
+
+
+===== PAGE 70 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+33
+Answers to Quick Review Questions
+1. a. Average velocity from 1 to 2 s = 
+s
+s
+( )
+( )
+.
+.
+3
+1
+3
+1
+11 9
+21 1
+2
+−
+−
+=
+−
+ = 0.3 m/s
+ 
+b. Average velocity from 1 to 3 s = 
+s
+s
+( )
+( )
+.
+.
+2
+1
+2
+1
+21 4
+21 1
+1
+−
+−
+=
+−
+ = –4.6 m/s
+ 
+c. b = 3 s, s(b) = 11.9 m, ∆t = 2 s, b – ∆t = 1 s, s(b – ∆t) = 21.1 m, ∆s = 11.9 – 
+21.1 = –9.2 m
+2. a. Q(t) = Q(t – ∆t) + ∆Q, where ∆Q = –0.0004Q(t – ∆t)∆t and Q(0) = 200
+ 
+b. t – ∆t = 9.0 – 0.5 = 8.5 s
+ 
+c. ∆Q = 199.28 – 199.32 = –0.04
+3. 100.450901
+ 
+growth = 100.400701 * 0.10 = 10.040070
+ 
+Thus, population(0.045) = 100.400701 + 10.040070 * 0.005 = 100.450901
+4. P = 57e0.03t
+5. 1620. Reasoning:
+Q = Q0 e -0.000427869t 
+For Q = 0.50Q0, 0.50Q0 = Q0 e -0.000427869t or 0.50 = e -0.000427869t 
+ln(0.50) = –0.000427869t
+t = ln(0.50)/(–0.000427869) = 1620
+Reference
+Zill, Dennis G. 2013.  A First Course in Differential Equations with Modeling Ap-
+plications, 10th ed. Belmont, CA. Brooks-Cole Publishing (Cengage Learning).
+
+
+===== PAGE 71 =====
+
+MODULE 2.3
+Constrained Growth
+Introduction
+An animal introduced to a new environment will often reproduce at a very high rate. 
+That is what happened when the Eurasian perch, called the ruffe (Gymnocephalus 
+cernuus), was introduced to Lake Superior from an ocean-going ship’s ballast. A 
+small fish, usually 4 to 6 inches (in.) long, with sharp, menacing spines on its gill 
+covers and dorsal fin, ruffe is a meal of last resort for most predators. Moreover, the 
+Eurasian perch has little or no value as a fishery and is a formidable competitor. 
+Vying with other benthivorous fish (e.g., yellow perch), they have the advantage of 
+being more adaptable in their dietary choices, including rotifers, microcrustaceans, 
+immature insects, larval, and small, adult fish. Interestingly, they are preyed upon on 
+by very few species of larger fish and then only if other prey are scarce. Ruffe not 
+only tolerate wide ranges of temperature and pH, they are also prolific breeders 
+(6000 to 200,000 eggs/batch), spawning on a variety of substrates.
+People involved in fisheries in the Great Lakes have every right to be alarmed by 
+this intruder. When introduced to Loch Lomond, Scotland, ruffe populations in-
+creased exponentially and decimated the eggs of local salmon (Adams 1998). Al-
+though there has been no established causal association, McLean (1993) found that 
+populations of native North American fish like yellow perch, perch-trout, and emer-
+ald shiners have all declined since the ruffe were introduced. It is hypothesized that 
+ruffe either predate on their competitors eggs or decrease their food resources.
+Because births exceed the numbers maturing and reproducing, all populations, 
+theoretically, have the potential for exponential growth. Endemic populations in-
+crease rapidly at first, but they eventually encounter resistance from the environ-
+ment—competitors, predators, limited resources, and disease. Thus, the environ-
+ment tends to limit the growth of populations, so that they usually increase only to a 
+certain level and then do not increase or decrease drastically unless a change in the 
+environment occurs. This maximum population size that the environment can sup-
+port indefinitely is termed the carrying capacity. Many introduced species that be-
+come pests, such as the ruffe in the Great Lakes, have a very high reproductive po-
+
+
+===== PAGE 72 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+35
+tential in their new environments because they are very adaptable to habitat and food 
+sources, they have few or less-fit competitors, and few to no predators. 
+Carrying Capacity
+In Module 2.2, “Unconstrained Growth and Decay,” we considered a population 
+growing without constraints, such as competition for limited resources. For such a 
+population, P, with instantaneous growth rate, r, the rate of change of the population 
+has the following differential equation model:
+dP
+dt
+rP
+=
+ 
+With initial population P0, we saw that the analytical solution is P = P0ert. In that 
+module, we also developed the following finite difference equation for the change in 
+P from one time to the next, which we used in simulations:
+∆P = P(t) – P(t – ∆t)
+ 
+= (r P(t – ∆t)) ∆t 
+Simulation and analytical solution graphs in Figures 2.2.2 and 2.2.3, respectively, of 
+Module 2.2 display the exponential growth of unconstrained growth. 
+After developing such a model in Step 2 of the modeling process and solving the 
+model (Step 3) as before, we should verify that the solution (Step 4) agrees with real 
+data. However, as the introduction indicates, no confined population can grow with-
+out bound. Competition for food, shelter, and other resources eventually limits the 
+possible growth. For example, suppose a deer refuge can support at most 1000 deer. 
+We say that the carrying capacity (M) for the deer in the refuge is 1000. 
+Quick Review Question 1
+Cycling back to Step 2 of the modeling process, this question begins refinement of 
+the population model to accommodate descriptions of population growth from the 
+“Introduction” of this module. 
+a. Determine any additional variable and its units. 
+b. Consider the relationship between the number of individuals (P) and carry-
+ing capacity (M) as time (t) increases. List all the statements below that apply 
+to the situation where the population is much smaller than the carrying 
+capacity.
+ 
+A. P appears to grow almost proportionally to t.
+Definition  The carrying capacity for an organism in an area is the maxi-
+mum number of organisms that the area can support.
+
+
+===== PAGE 73 =====
+
+36 
+Module 2.3
+ 
+B. P appears to grow almost without bound.
+ 
+C. P appears to grow faster and faster.
+ 
+D. P appears to grow more and more slowly.
+ 
+E. P appears to decline faster and faster.
+ 
+F. P appears to decline more and more slowly.
+ 
+G. P appears to grow almost linearly with slope M.
+ 
+H. P is appears to be approaching M asymptotically.
+ 
+I. P appears to grow exponentially.
+ 
+J. dP/dt appears to be almost proportional to P.
+ 
+K. dP/dt appears to be almost zero.
+ 
+L. The birth rate is about the same as the death rate.
+ 
+M. The birth rate is much greater than the death rate.
+ 
+N. The birth rate is much less than the death rate.
+c. List all the choices from Part b that apply to the situation where the popula-
+tion is close to but less than the carrying capacity.
+d. List all the choices from Part b that apply to the situation where the popula-
+tion is close to but greater than the carrying capacity.
+Revised Model
+In the revised model, for an initial population much lower than the carrying capacity, 
+we want the population to increase in approximately the same exponential fashion as 
+in the earlier unconstrained model. However, as the population size gets closer and 
+closer to the carrying capacity, we need to dampen the growth more and more. Near 
+the carrying capacity, the number of deaths should be almost equal to the number of 
+births, so that the population remains roughly constant. To accomplish this dampen-
+ing of growth, we could compute the number of deaths as a changing fraction of the 
+number of births, which we model as rP. When the population is very small, we 
+want the fraction to be almost zero, indicating that few individuals are dying. When 
+the population is close to the carrying capacity, the fraction should be almost 
+1 = 100%. For populations larger than the carrying capacity, the fraction should be 
+even larger so that the population decreases in size through deaths. Such a fraction 
+is P/M. For example, if the population P is 10 and the carrying capacity M is 1000, 
+then P/M = 10/1000 = 0.01 = 1%. For a population P = 995 close to the carrying 
+capacity, P/M = 995/1000 = 0.995= 99.5%; and for the excessive P = 1400, P/M = 
+1400/1000 = 1.400 = 140%.
+Thus, we can model the instantaneous rate of change of the number of deaths (D) 
+as the fraction P/M times the instantaneous rate of change of the number of births (r), 
+as the following differential equation indicates:
+dD
+dt
+r P
+M P
+= 
+
+
+
+The differential equation for the instantaneous rate of change of the population sub-
+tracts this value from the instantaneous rate of change of the number of births, as 
+follows:
+
+
+===== PAGE 74 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+37
+dP
+dt
+rP
+r P
+M P
+births
+deaths
+=
+−
+
+
+
+(
+)
+
+ 
+
+
+
+or
+ 
+dP
+dt
+r
+P
+M P
+=
+−
+
+
+
+
+1
+ 
+(1)
+For the discrete simulation, where P(t – 1) is the population estimate at time t – 1, 
+the number of deaths from time t – 1 to time t is
+∆
+∆
+D
+r P t
+M
+P t
+t
+=
+−
+(
+)
+
+
+
+
+−
+(
+)
+=
+1
+1
+1
+   for 
+In general, we approximate the number of deaths from time (t – ∆t) to time t by mul-
+tiplying the corresponding value by ∆t, as follows:
+∆
+∆
+∆∆
+D
+r P t
+t
+M
+P t
+t
+t
+=
+−
+(
+)
+
+
+
+
+−
+(
+)
+where P(t – ∆t) is the population estimate at (t – ∆t). Thus, the change in population 
+from time (t – ∆t) to time t is the difference of the number of births and the number 
+of deaths over that period:
+∆P = births – deaths
+∆
+∆
+∆
+∆
+∆∆
+P
+rP t
+t
+t
+r P t
+t
+M
+P t
+t
+t
+=
+−
+(
+)
+(
+)
+−
+−
+(
+)
+
+
+
+
+−
+(
+)
+births
+death
+
+
+
+
+
+s
+
+
+
+
+
+= (
+)
+−
+−
+(
+)
+
+
+
+
+−
+(
+)
+r t
+P t
+t
+M
+P t
+t
+∆
+∆
+∆
+1
+or
+ 
+∆
+∆
+∆
+∆
+P
+k
+P t
+t
+M
+P t
+t
+k r t
+=
+−
+−
+(
+)
+
+
+
+
+−
+(
+)
+1
+, where =
+ 
+(2)
+Differential equation (1) and difference equation (2) are called logistic equa-
+tions. Figure 2.3.1 displays the S-shaped curve characteristic of a logistic equation, 
+where the initial population is less than the carrying capacity of 1000. Figure 2.3.2 
+shows how the population decreases to the carrying capacity when the initial popula-
+tion is 1500. Thus, the model appears to match observations from the “Introduction” 
+qualitatively. To verify a particular model, we should estimate parameters, such as 
+birth rate, and compare the results of the model to real data.
+
+
+===== PAGE 75 =====
+
+38 
+Module 2.3
+Quick Review Question 2
+a. Complete the difference equation to model constrained growth of a popula-
+tion P with respect to time t over a time step of 0.1 units, given that the popu-
+lation at time t – ∆t is p ≤ 1000, the carrying capacity is 1000, the instanta-
+neous rate of change of births is 105%, and the initial population is 20. 
+ 
+∆P = ___(___ ___ _____)(p)(0.1)
+b. What is the maximum population?
+c. Suppose the population at time t = 5 yr is 600 individuals. What is the popu-
+lation, rounded to the nearest integer, at time 5.1 yr?
+2
+4
+6
+8
+10
+12
+14
+t
+200
+400
+600
+800
+1000
+P
+Figure 2.3.1 Graph of logistic equation, where initial population is 20, carrying capacity is 
+1000, and instantaneous rate of change of births is 50%, with time (t) in years
+2
+4
+6
+8
+10
+12
+14
+t
+200
+400
+600
+800
+1000
+1200
+1400
+1600
+P
+Figure 2.3.2 Graph of logistic equation, where initial population is 1500, carrying capacity 
+is 1000, and instantaneous rate of change of births is 50%, with time (t) in years
+
+
+===== PAGE 76 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+39
+Equilibrium and Stability
+The logistic equation with carrying capacity M = 1000 has an interesting property. If 
+the initial population is less than 1000, as in Figure 2.3.1, the population increases to 
+a limit of 1000. If the initial population is greater than 1000, as in Figure 2.3.2, the 
+population decreases to the limit of 1000. Moreover, if the initial population is 1000, 
+we see from Equation (1) that P/M = 1000/1000 = 1 and dP/dt = r(1 – 1)P = 0. In 
+discrete terms, ∆P = 0. A population starting at the carrying capacity remains there. 
+We say that M = 1000 is an equilibrium size for the population because the popula-
+tion remains steady at that value or P(t) = P(t – ∆t) = 1000 for all t > 0.
+Quick Review Question 3
+Give another equilibrium size for the logistic differential equation (1) or logistic dif-
+ference equation (2).
+Even if an initial positive population does not equal the carrying capacity 
+M = 1000, eventually, the population size tends to that value. We say that the solution 
+P = 1000 to the logistic equation (1) or (2) is stable. By contrast, for a positive carry-
+ing capacity, the solution P = 0 is unstable. If the initial population is close to but not 
+equal to zero, the population does not tend to that solution over time. For the logistic 
+equation, any displacement of the initial population from the carrying capacity exhib-
+its the limiting behavior of Figure 2.3.1 or 2.3.2. In general, we say that a solution is 
+stable if for a small displacement from the solution, P tends to the solution. 
+Exercises
+1. Using calculus, solve the following: 
+ 
+a. The differential equation (1), 
+ 
+ 
+dP
+dt
+r
+P
+M P
+=
+−
+
+
+
+
+1
+Definitions An equilibrium solution for a differential equation is a solution 
+where the derivative is always zero. An equilibrium solution for a 
+difference equation is a solution where the change is always zero. 
+Definition   Suppose that q is an equilibrium solution for a differential equa-
+tion dP/dt or a difference equation ∆P. The solution q is stable if 
+there is an interval (a, b) containing q, such that if the initial pop-
+ulation P(0) is in that interval, then
+1. P(t) is finite for all t > 0;
+2. As time, t, becomes larger and larger, P(t) approaches q.
+The solution q is unstable if no such interval exists.
+
+
+===== PAGE 77 =====
+
+40 
+Module 2.3
+ 
+ 
+ where the carrying capacity, M, is 1000, P0 = 20, and the instantaneous 
+rate of change of the number of births, r, is 50%
+ 
+b. The differential equation (1) in general
+2. Consider dy/dt = cos(t). 
+ 
+a. Give all the equilibrium solutions.
+ 
+b. Using calculus, find a function y(t) that is a solution.
+ 
+c. Give the most general function y that is a solution.
+3. It has been reported that a mallard must eat 3.2 ounces (oz) of rice each day 
+to remain healthy. On the average, an acre of rice in a certain area yields 110 
+bushels (bu) per year; and a bushel of rice weighs 45 lb. Assuming that in the 
+area 100 acres (ac) of rice are available for mallard consumption and mal-
+lards eat only rice, determine the carrying capacity for mallards in the area 
+(Reinecke).
+4. The Gompertz differential equation, which follows, is one of the best mod-
+els for predicting the growth of cancer tumors:
+dN
+dt
+kN
+M
+N
+N
+N
+=
+
+
+
+
+=
+ln
+,
+( )
+0
+0
+ 
+where N is the number of cancer cells and k and M are constants.
+ 
+a. As N approaches M, what does dN/dt approach?
+ 
+b.  Make the substitution u = ln(M/N) in the Gompertz equation to eliminate 
+N and convert the equation to be in terms of u.
+ 
+c. Using calculus, solve the transformed differential equation for u.
+ 
+d.  Using the relationship between u and N from Part b, convert your answer 
+from Part c to be in terms of N. The result is the solution to the Gompertz 
+differential equation.
+ 
+e.  Using calculus, verify that N(t) = M e
+N
+M
+e kt
+ln
+0
+
+
+
+
+−
+ is the solution to the Gom p -
+ertz differential equation.
+ 
+f. Using the solution in Part e, what does N approach as t goes to infinity?
+5. a. Graph y = e-t.
+ 
+ Match each of the following scenarios to a differential equation that might 
+model it.
+ 
+ 
+A. dP/dt = 0.05P 
+B. dP/dt = 0.05P + e-t
+ 
+ 
+C. dP/dt = 0.05(1 – e-t)P 
+D. dP/dt = 0.05P – 0.0003P2 – 400
+ 
+ 
+E. dP/dt = 0.05e-tP 
+F. dP/dt = 0.05P – 0.0003P2
+ 
+b.  At first, a bacteria colony appears to grow without bound; but because of 
+limited nutrients and space, the population eventually approaches a limit.
+ 
+c.  Because of degradation of nutrients, the growth of a bacterial colony be-
+comes dampened.
+ 
+d.  A bacterial colony has unlimited nutrients and space and grows without 
+bound.
+ 
+e.  Because of adjustment to its new setting, a bacterial colony grows slowly 
+at first before appearing to grow without bound.
+ 
+f. Each day, a scientist removes a constant amount from the colony.
+6. Write an algorithm for simulation of constrained growth similar to Algo-
+rithm 1 for simulation of unconstrained growth in Module 2.2.
+
+
+===== PAGE 78 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+41
+Projects
+For additional projects, see Module 7.4, “What Goes Around Comes Around—The 
+Carbon Cycle”; Module 7.5, “A Heated Debate—Global Warming”; and Module 
+7.6, “Plotting the Future: How Will the Garden Grow.”
+1. Develop a model for constrained growth.
+2. Develop a model for the mallard population in Exercise 3. Have a converter 
+or variable for the number of acres of rice available for mallard consumption, 
+and from this value, have the model compute the carrying capacity. Report 
+on the effect of decreasing the number of acres of rice available (Reinecke).
+3. In some situations, the carrying capacity itself is dynamic. For example, the 
+performance of airplanes had one carrying capacity with piston engines and 
+a higher limit with the advent of jet engines. Many think that human popula-
+tion growth over a limited period of time follows such a pattern as techno-
+logical changes enable more people to live on the available resources. In 
+such cases, we might be able to model the carrying capacity itself as a logis-
+tic. Suppose M1 is the first carrying capacity, and M1 + M2 is the second. The 
+differential equation for the carrying capacity M(t) as a function of time t 
+would be as follows:
+ 
+dM t
+dt
+a M t
+M
+M t
+M
+M
+( )
+(
+( )
+)
+( )
+=
+−
+−
+−
+
+
+
+
+1
+1
+2
+1
+ for some constant a > 0
+ By using M(t), we have a logistic for the carrying capacity as well as a logis-
+tic for the population. Figure 2.3.3 displays population, P(t), in black and 
+M(t) in color with the first carrying capacity M1 = 20; the second, 
+M1 + M2 = 70; and an inflection point for M at t = 450. Notice that we get a 
+“bilogistic,” or “doubly logistic,” model for P(t).
+ 
+ 
+Develop a model for the following scenario. First, generate an appropriate 
+logistic carrying capacity, M(t). Then, use this dynamic carrying capacity to 
+limit the population.
+200
+400
+600
+800
+t
+10
+20
+30
+40
+50
+60
+70
+M
+P
+Figure 2.3.3 Graphs of functions for carrying capacity, M(t), and population, P(t), with 
+time (t) in years
+
+
+===== PAGE 79 =====
+
+42 
+Module 2.3
+In a population study of England from 1541 to 1975, starting with a popu-
+lation of about 1 million, early islanders appear to have a carrying capacity of 
+around 5 million people. However, beginning about 1800 with the advent of 
+the Industrial Revolution, the carrying capacity appears to have increased to 
+about 50 million people. The change in the concavity from concave up to 
+concave down for this new logistic appears to occur in about 1850 (Meyer 
+and Ausubel 1999).
+4. Refer to Project 3 for a description of a logistic carrying-capacity function. 
+Using that information, develop a model for the Japanese population from 
+the year 1100 to 2000. With an initial population of 5 million, the island 
+population was mainly a feudal society that leveled off to about 35 million. 
+The industrial revolution came to Japan in the latter part of the nineteenth 
+century, and the population rose rapidly over a 77-yr period, with the inflec-
+tion point occurring about 1908 (Meyer and Ausubel 1999). 
+5. Develop a model for the number of trout in a lake initially stocked with 400 
+trout. These fish increase at a rate of 15%, and the lake has a carrying capac-
+ity of 5000 trout. However, vacationers catch trout at a rate of 8%.
+6. It has been estimated that for the Antarctic fin whale, r = 0.08, M = 400,000, 
+and P0 = 70,000 in 1976. Model this population. Then, revise the model to 
+consider harvesting the whales as a percentage of rM. Give various values 
+for this percentage that lead to extinction and other values that lead to in-
+creases in the population. Estimate the maximum sustainable yield, or the 
+percentage of rM that gives a constant population in the long term (Zill 
+2013).
+7. Army ants on a 17-km2 island forage at a rate of 1500 m2/day, clearing the 
+area almost completely of other insects. Once the ants have departed, it takes 
+about 150 days for the number of other insects to recover in the area. Assume 
+an initial number of 1million army ants and a growth rate of 3.6%, where the 
+unit of time is a week. Model the population.
+Answers to Quick Review Questions
+1. a.  carrying capacity, say M, in units of the population, such as deer or 
+bacteria
+ 
+b. B. P appears to grow almost without bound.
+ 
+ 
+C. P appears to grow faster and faster.
+ 
+ 
+I. P appears to grow exponentially.
+ 
+ 
+J. dP/dt appears to be almost proportional to P.
+ 
+ M. The birth rate is much greater than the death rate.
+ 
+c. D. P appears to grow more and more slowly.
+ 
+ 
+H. P is appears to be approaching M asymptotically.
+ 
+ 
+K. dP/dt appears to be almost zero.
+ 
+ 
+L. The birth rate is about the same as the death rate.
+ 
+d. F. P appears to decline more and more slowly.
+ 
+ 
+H. P is appears to be approaching M asymptotically.
+ 
+ 
+K. dP/dt appears to be almost zero.
+
+
+===== PAGE 80 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+43
+ 
+ 
+L. The birth rate is about the same as the death rate.
+2. a. ∆P = 1.05(1 – p/1000)(p)(0.1)
+ 
+b. 1000 individuals
+ 
+c.  625 individuals because P + ∆P = 600 + 1.05(1 – 600/1000) 600(0.1) = 
+625.2 individuals 
+3. 0 because dP/dt = r(1 – P/M)P = r(1 – 0)0 = 0
+References
+Adams, C. E., and P. S. Maitland. 1998. “The Ruffe Population in Loch Lomond, 
+Scotland: Its Introduction, Population Expansion, and Interaction with Native 
+Species.” Journal of Great Lakes Research, 24: 249–262.
+Fuller, P. G., J. Jacobs, J. Larson, and A. Fusaro. 2012. “Gymnocephalus cernuus.” 
+USGS Nonindigenous Aquatic Species Database. Gainesville, FL. http://nas.er 
+.usgs.gov/queries/FactSheet.aspx?speciesID=7  (accessed November 11, 2012)
+Hajjar, R. 2002. “Introduced Species Summary Project: Ruffe (Gymnocephalus cer-
+nuus).” Columbia University. http://www.columbia.edu/itc/cerc/danoffburg/inva 
+sion_bio/inv_spp_summ/Gymnocephalus cernuus.html (accessed November 11, 
+2012)
+McLean, M. 1993. “Ruffe (Gymnocephalus cernuus) Fact Sheet.” Minnesota Sea 
+Grant Program, Great Lakes Sea Grant Network, Duluth, MN. http://www.dnr 
+.state.mn.us/invasives/aquaticanimals/ruffe/index.html (accessed January 7, 2013)
+Meyer, Perrin S., and Jesse H. Ausubel. 1999. “Carrying Capacity: A Model with 
+Logistically Varying Limits.” Technological Forecasting and Social Change, 
+61(3): 209–214.
+Reinecke, Kenneth J. Personal communication. USGS, Pantuxent Wildlife Research 
+Center. Beltsville Laboratory, 308-10300 Baltimore Avenue, Beltsville, MD 
+20705. 
+Sea Grant Pennsylvania. “Eurasian Ruffe: Gymnocephalus cernuus.” http://www 
+.paseagrant.org/wp-content/uploads/2012/09/Ruffe2012.pdf (accessed January 7, 
+2013)
+Zill, Dennis G. 2013.  A First Course in Differential Equations with Modeling Ap-
+plications, 10th ed. Belmont, CA. Brooks-Cole Publishing (Cengage Learning). 
+
+
+===== PAGE 81 =====
+
+MODULE 2.4
+System Dynamics Tool: Tutorial 2
+Prerequisite: Module 2.1,“System Dynamics Tool: Tutorial 1”
+Download
+From the textbook’s website, download Tutorial 2 in PDF format and the uncon-
+strained file for your system dynamics tool. We recommend that you work through 
+the tutorial and answer all Quick Review Questions using the corresponding 
+software.
+Introduction
+This tutorial introduces the following functions and concepts, which subsequent 
+modules employ for model formulation and solution using your system dynamics 
+tool: 
+• Built-in functions and constants, such as the if-then-else construct, absolute 
+value, initial value, exponential function, sine, pulse function, time, time step, 
+and π
+• Relational and logical operators
+• Comparative graphs
+• Graphical input
+• Conveyors, an optional topic useful for some of the later projects
+
+
+===== PAGE 82 =====
+
+MODULE 2.5
+Drug Dosage
+Downloads
+The text’s website has OneCompartAspirin and OneCompartDilantin files, which 
+contain models for examples in this module, available for download in various sys-
+tem dynamics systems.
+Introduction
+Errors in the dispensing and administration of medications occur frequently. Although 
+most do not result in great harm, some do. For instance, a Florida pharmacy dispensed 
+10 times the prescribed dose of a blood thinner to a mother of four, which resulted in 
+her suffering a cerebral hemorrhage (Patel and Ross 2010). In other tragedies, a 
+10-mo-old infant died after receiving a 10-fold overdose of the chemotherapy agent 
+Cisplatin (Fitzgerald and Wilson 1998), and three nurses were prosecuted for adminis-
+tering a 10-fold (fatal) overdose of penicillin to an infant (Ellis and Hartley 2004). 
+The National Quality Forum, a nonprofit whose mission involves enabling “pri-
+vate- and public-sector stakeholders to work together to craft and implement cross-
+cutting solutions to drive continuous quality improvement in the American health-
+care system,” has estimated that medication errors account for a conservative 
+estimate of $21 billion in costs. This financial expenditure corresponds to serious 
+preventable medication errors for 3.8 million hospital inpatients and 3.3 million out-
+patients per year (NQF 2010). These cases comprise an extraordinary amount of 
+human suffering and, in some cases, death. 
+How do these errors occur? According to the Institute of Medicine, medication 
+errors can be classified as errors in
+ordering—incorrect drug or dosage;
+transcribing—incorrect frequency of administration or missed dosages;
+dispensing—incorrect drug, dosage, or timing;
+
+
+===== PAGE 83 =====
+
+46 
+Module 2.5
+administering—wrong dosage, technique;
+monitoring—not observing effects of medication. 
+Whether these errors result from poor communication of orders, poor product label-
+ing, or some other cause, the patients and their families suffer the consequences 
+(IOM 2007).
+It is not only health-care professionals who make mistakes in drug administra-
+tion. On June 28, 2003, an Oklahoma teenager died from an overdose of Tylenol 
+(acetaminophen). Suffering from a migraine headache, she took twenty 500-mg cap-
+sules, two and one-half times the maximum dosage recommended in 24 h. Appar-
+ently, the quantity was enough of the drug to cause liver and kidney failure. Assum-
+ing that an over-the-counter analgesic was safe, she apparently did not read the label 
+and made a fatal dosage error (Robert 2004). 
+There are prescribed dosages for various drugs, but how do we determine what 
+the correct/effective dosage is?  There are quite a number of factors that are consid-
+ered, including drug absorption, distribution, metabolism, and elimination. These 
+factors are components of the quantitative science of pharmacokinetics.
+One-Compartment Model of Single Dose
+Metabolism of a drug in the human body is a complex system to represent in a 
+model. Thus, in Step 2 of the modeling process, particularly for our first attempt, we 
+should make simplifying assumptions about the drug and the body. A one-compart-
+ment model is a simplified representation of how a body processes a drug. In this 
+model, we consider the body to be one homogeneous compartment, where distribu-
+tion is instantaneous, the concentration of the drug in the system (amount of drug/
+volume of blood) is proportional to the drug dosage, and the rate of elimination is 
+proportional to the amount of drug in the system. The concentration of a drug instead 
+of the absolute quantity is important because a quantity that might be appropriate for 
+a small child could be ineffective for a large adult. A drug has a minimum effective 
+concentration (MEC), which is the least amount of drug that is helpful, and a maxi-
+mum therapeutic concentration, or minimum toxic concentration (MTC), which 
+is the largest amount that is helpful without having dangerous or intolerable side ef-
+fects. The therapeutic range for a drug consists of concentrations between the MEC 
+and MTC. A drug’s half-life, or the amount of time for half the drug to be eliminated 
+from the system, is useful for modeling as well as patient treatment. Often concen-
+trations and half-life are expressed in relationship to the drug in the plasma or blood 
+serum. The total amount of blood in an adult’s body is approximately 5 liters (L), 
+while the amount of plasma, or fluid that contains the blood cells, is about 3 L. 
+Blood serum is the clear fluid that separates from blood when it clots, and an adult 
+human has about 3 L of blood serum.
+We begin by modeling the concentration in the body of aspirin (acetylsalicylic 
+acid). For adults and children over the age of 12, the dosage for a headache is one or 
+two 325-mg tablets every 4 h as necessary, up to 12 tablets/da. Analgesic effective-
+ness occurs at plasma levels of about 150 to 300 micrograms/milliliter (µg/mL), while 
+toxicity may occur at plasma concentrations of 350 µg/mL. The plasma half-life of a 
+dose from 300 to 650 mg is 3.1 to 3.2 h, with a larger dose having a longer half-life.
+
+
+===== PAGE 84 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+47
+For simplicity, we assume a one-compartment model with the aspirin immedi-
+ately available in the plasma. A stock (box variable), aspirin_in_plasma, represents 
+the mass of aspirin in the compartment, which is the person’s system, and has an ini-
+tial value of the mass of two aspirin, (2)(325 mg)(1000 µg/mg), where 1 milligram 
+(mg) is equivalent to 1000 µg. 
+The flow from aspirin_in_plasma (elimination) is proportional to the amount pre-
+sent in the system, aspirin_in_plasma. Thus, the rate of change of the drug leaving 
+the system is proportional to the quantity of drug in the system (aspirin_in_plasma, 
+or Q in the following equation):
+dQ/dt = –KQ
+As Module 2.2, “Unconstrained Growth and Decay,” shows, the solution to this dif-
+ferential equation is as follows:
+Q = Q0e-Kt
+Using this solution, as Exercise 1 shows, the constant of proportionality K given 
+earlier and elimination_constant in the system dynamics software model have the 
+following relationship to the drug’s half-life (t1/2):
+K = –ln(0.5)/t1/2
+Pharmaceutical sources widely report a drug’s half-life.
+Quick Review Question 1
+Determine the elimination constant with units for aspirin, assuming a half-life of 3.2 h.
+To compute aspirin’s plasma concentration (plasma_concentration) in a con-
+verter (variable), we have another converter for the volume of the system (plasma_
+volume) with a value of 3000 mL and appropriate connectors and equation. Figure 
+2.5.1 contains a one-compartment model for one dose of a drug, where the initial 
+value of plasma_concentration is the dosage; and Equation Set 2.5.1 gives the cor-
+responding equations and values explicitly entered for the model of aspirin. 
+Quick Review Question 2
+In terms of the variables in the model of Figure 2.5.1, give the equation for plasma_ 
+concentration.
+Equation Set 2.5.1
+Explicitly entered equations and values for one-compartment model of aspirin:
+half_life = 3.2 h
+plasma_volume = 3000 mL
+aspirin_in_plasma(0) = 2 * 325 * 1000 µg
+elimination_constant = –ln(0.5)/half_life
+
+
+===== PAGE 85 =====
+
+48 
+Module 2.5
+elimination = elimination_constant * aspirin_in_plasma
+plasma_concentration = aspirin_in_plasma/plasma_volume
+Running the simulation for 8 h and plotting plasma_concentration, the resulting 
+graph in Figure 2.5.2 indicates that the concentration of the drug in the plasma is ini-
+tially approximately 217 µg/mL, which is a safe, therapeutic dose. Subsequently, the 
+concentration decreases exponentially. 
+One-Compartment Model of Repeated Doses
+As another example, we model the concentration in the body of the drug Dilantin, a 
+treatment for epilepsy that the patient takes on a regular basis. Adult dosage is often 
+one 100-mg capsule three times daily. The effective serum blood level is 10 to 20 µg/
+mL, which may take 7 to 10 da to achieve. Although individual variations occur, 
+elimination
+aspirin in plasma
+plasma volume
+plasma concentration
+elimination
+constant
+half life
+Figure 2.5.1 One-compartment model of aspirin
+2
+4
+6
+8
+t
+108
+217
+plasma concentration
+Figure 2.5.2 Graph of plasma_concentration (µg/mL) for aspirin versus time, t (h)
+
+
+===== PAGE 86 =====
+
+System Dynamics Problems with Rate Proportional to Amount 
+49
+serious side effects can appear at a serum level of 20 µg/mL. The half-life of Dilantin 
+ranges from 7 to 42 h but averages 22 h.
+For simplicity, we assume a one-compartment model with instantaneous absorp-
+tion. A stock (box variable), drug_in_system, represents the mass of Dilantin in the 
+compartment, which is the person’s blood serum. A flow, ingested, into drug_in_
+system is for the drug absorbed into the system. Because of the periodic nature of the 
+dosage, we employ a pulse function with converters/variables for the dose (dosage), 
+time of the initial dose (start), and time interval between doses (interval). Presuming 
+that only a fraction (absorption_fraction) actually enters the system, we multiply 
+this constant (say, 0.12, from experimental evidence) and the pulse value together 
+for the equation of entering. We can estimate the value of absorption_fraction by 
+plotting actual data of drug concentration versus time and employing techniques of 
+curve fitting, which Module 8.3, “Empirical Models,” discusses.
+Quick Review Question 3
+Give the equation for entering.
+The flow from drug_in_system (elimination) is proportional to the amount pre-
+sent in the system, drug_in_system. Thus, between doses of a drug, the rate of change 
+of the drug leaving the system is proportional to the quantity of drug in the system. 
+As for the preceding aspirin example, we use a constant of proportionality (elimina-
+tion_constant) of –ln(0.5)/t1/2, where t1/2 is Dilantin’s half-life.
+For comparison purposes, we have converters (variables) for MEC, MTC, and the 
+concentration of the drug in the system (concentration). To compute the latter, we 
+have a converter (variable) for the volume of the blood serum (volume) with a pos-
+sible value of 3000 mL and appropriate connectors and equation. Figure 2.5.3 con-
+tains a one-compartment model, and Equation Set 2.5.2 gives the corresponding ex-
+plicitly entered equations and constants for Dilantin. Note that, except for name 
+Figure 2.5.3 One-compartment model of Dilantin
+MEC
+MTC
+dosage
+start
+interval
+absorption
+fraction
+drug in
+system
+concentration
+volume
+elimination
+constant
+half life
+ingested
+eliminated

@@ -1,0 +1,2433 @@
+SOURCE: C:\Users\Garrett\Downloads\2211.02219v3.pdf
+NAME: 2211.02219v3.pdf
+SHA256: 10a1cc2de486d026f6a1f1332490d310109d7087d46f8b68b254c894c4f71730
+TOPIC: other
+PAGES_IN_MANIFEST: 13
+EXTRACTED_CHARS: 71440
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+1
+Understanding and Mitigating Overﬁtting in
+Prompt Tuning for Vision-Language Models
+Chengcheng Ma∗, Yang Liu, Jiankang Deng, Student Member, IEEE, Lingxi Xie,
+Weiming Dong†, Member, IEEE, Changsheng Xu, Fellow, IEEE
+Abstract—Pretrained vision-language models (VLMs) such as
+CLIP have shown impressive generalization capability in down-
+stream vision tasks with appropriate text prompts. Instead of
+designing prompts manually, Context Optimization (CoOp) has
+been recently proposed to learn continuous prompts using task-
+speciﬁc training data. Despite the performance improvements
+on downstream tasks, several studies have reported that CoOp
+suffers from the overﬁtting issue in two aspects: (i) the test
+accuracy on base classes ﬁrst improves and then worsens during
+training;(ii) the test accuracy on novel classes keeps decreasing.
+However, none of the existing studies can understand and mitigate
+such overﬁtting problems. In this study, we ﬁrst explore the
+cause of overﬁtting by analyzing the gradient ﬂow. Comparative
+experiments reveal that CoOp favors generalizable and spurious
+features in the early and later training stages, respectively,
+leading to the non-overﬁtting and overﬁtting phenomena. Given
+those observations, we propose Subspace Prompt Tuning (SubPT)
+to project the gradients in back-propagation onto the low-rank
+subspace spanned by the early-stage gradient ﬂow eigenvectors
+during the entire training process and successfully eliminate the
+overﬁtting problem. In addition, we equip CoOp with a Novel
+Feature Learner (NFL) to enhance the generalization ability of
+the learned prompts onto novel categories beyond the training
+set, needless of image training data. Extensive experiments on 11
+classiﬁcation datasets demonstrate that SubPT+NFL consistently
+boost the performance of CoOp and outperform the state-of-
+the-art CoCoOp approach. Experiments on more challenging
+vision downstream tasks, including open-vocabulary object de-
+tection and zero-shot semantic segmentation, also verify the
+effectiveness of the proposed method. Codes can be found at
+https://tinyurl.com/mpe64f89.
+Index Terms—Vision-language model, prompt tuning, over-
+ﬁtting, subspace learning, gradient projection.
+I. INTRODUCTION
+W
+ITH the recent advances in vision-language pretrain-
+ing, such as CLIP [1] and ALIGN [2], there has
+been a growing interest in developing multimodal foundation
+models for downstream tasks [3]–[5]. These vision-language
+models (VLMs) are pretrained on millions of image-text data
+pairs to align the vision and language modalities in the same
+feature space, and the resulting models can obtain impressive
+performances on downstream tasks in a zero-shot manner with
+∗This work was done during an internship in Huawei Inc.
+Chengcheng Ma, Weiming Dong, and Changsheng Xu are with Na-
+tional Lab of Pattern Recognition (NLPR), Institute of Automation, Chinese
+Academy of Sciences (CASIA), Beijing, 100190, China.
+Chengcheng Ma is also with School of Artiﬁcial Intelligence, University
+of Chinese Academy of Sciences (UCAS), Beijing, 100049, China.
+Yang Liu is with Alibaba DAMO Academy, Hangzhou, 310024, China.
+JianKang Deng and Lingxi Xie are with Huawei Inc., Shenzhen 518129,
+China.
+†Corresponding author (weiming.dong@ia.ac.cn).
+0
+10
+20
+30
+40
+50
+83
+84
+85
+86
+87
+88
+89
+90
+91
+Base class test set accuracy
+ CoOp    
+ CoCoOp    
+ Our Method
+0
+10
+20
+30
+40
+50
+82
+84
+86
+88
+90
+92
+94
+Epochs
+Novel class test set accuracy
+zero-shot CLIP
+zero-shot CLIP
+Fig. 1. Illustrations of two aspects of the overﬁtting issue in CoOp and
+CoCoOp. The dataset is Caltech101. (a) Top: The test accuracy on base
+classes ﬁrst improves and then worsens during the training processes of CoOp
+and CoCoOp. (b) Bottom: The test accuracy on novel classes keeps decreasing
+and become far below that of the zero-shot CLIP. Our proposed SubPT and
+NFL can successfully mitigate the overﬁtting problem.
+a properly designed text prompt only, instead of any task-
+related training data. Early works such as [1] and [2] adopted
+handcrafted prompt templates like “a photo of a [CLASS]”,
+which usually lack task-speciﬁc heuristics and are non-robust
+across different target domains. Inspired by the recent works
+in the NLP community [6], [7], Zhou et al. [8] proposed a
+prompt tuning method named Context Optimization (CoOp)
+to address this problem, in which the prompt can be optimized
+in a continuous space. CoOp can learn machine-favorable
+prompts and signiﬁcantly improve CLIP’s performance on the
+classiﬁcation task compared with handcrafted prompts.
+Although effective, some recent studies such as [9]–[11]
+found that CoOp suffers from the overﬁtting issue in two
+aspects. First, Zhu et al. [10] found that the test accuracy
+on base classes ﬁrst improves and then worsens, and heavily
+drops by at most 4% when training ends. We also observe such
+common failure across many datasets in our experiments (see
+Fig. 1(a) for an example). Second, Zhou et al. [9] found that
+the learned prompt is not applicable to novel classes beyond
+the training set, indicating that CoOp hurts the generalization
+capability of CLIP. As displayed in Fig. 1(b), the test accuracy
+on novel classes keeps decreasing during training, far below
+that of the zero-shot CLIP baseline with the handcrafted
+arXiv:2211.02219v3  [cs.CV]  14 Feb 2023
+
+
+===== PAGE 2 =====
+
+2
+prompt.
+Unfortunately, none of the existing works can effectively
+mitigate the overﬁtting problem in CoOp. For instance, Zhou
+et al. [9] introduced Conditional CoOp (CoCoOp) and de-
+signed image-speciﬁc prompts by adding prompt embedding
+with MLP-transformed image features. However, as shown
+in Figs. 1(a) and (b), CoCoOp [9] still fails to prevent base
+class test set accuracy from decreasing in the later training
+stage, and the novel class test accuracy is still below that
+of the zero-shot CLIP baseline. Furthermore, we notice that
+the conventional anti-overﬁtting strategies, e.g., early stopping
+and data augmentation, do not work in CoOp. Concretely,
+CoOp is based on a few-shot setting, so collecting a validation
+set for applying early stopping is unrealistic. Besides, data
+augmentation is not always robust across various downstream
+datasets and tasks. Additionally, overﬁtting cannot be detected
+during the entire training process, because the accuracy/loss on
+training set always keeps increasing/decreasing. This situation
+suggests the need to ﬁrst understand the cause of overﬁtting
+and then address the problem accordingly.
+In this study, we ﬁrst manage to understand the cause of
+overﬁtting in CoOp. According to the no free lunch theorem
+[12], [13], an intuitive understanding is that CoOp favors the
+generalizable/spurious feature in the early/later training stage,
+leading to an increase/decrease in the test set accuracy. To
+investigate the learned features, we measure the gradient ﬂows
+in early and later training stages, and utilize the dominant
+eigenvectors of the corresponding checkpoint trajectories to
+approximate the gradient ﬂow for computational convenience.
+We observe the same phenomenon across several datasets
+simultaneously in that the two eigenvectors representing early-
+stage and later-stage gradient ﬂows are almost orthogonal,
+revealing that CoOp does favor different feature directions in
+different training stages. To further identify the effects of these
+two feature directions, we conduct comparative experiments
+to rerun CoOp twice from the same initial point, and project
+the gradients in back-propagation onto the subspace spanned
+by the early-stage and later-stage eigenvectors during the
+whole training process, respectively. The large performance
+gap demonstrates that CoOp indeed favors the generaliz-
+able/spurious feature in the early/later training stage.
+On the basis of the aforementioned observations, we pro-
+pose Subspace Prompt Tuning (SubPT) to mitigate the overﬁt-
+ting problem in prompt tuning. In particular, we ﬁrst conduct
+CoOp and collect the saved checkpoints within the early
+training stage to compute the dominant eigenvectors. Then we
+rerun CoOp from the same initial point and project the gradi-
+ents onto the subspace spanned by the precomputed early-stage
+eigenvectors during the entire training process. The rationale
+behind SubPT lies in that the spurious components in gradients
+can be eliminated by projection since they are orthogonal to
+the early-stage gradient ﬂow. Moreover, we design a Novel
+Feature Learner (NFL) to enhance the generalization capability
+towards novel classes with no need for any image training data.
+NFL maximizes the similarity between text features generated
+from learnable prompt embeddings and an ensemble of hand-
+crafted prompts. Extensive experiments on three downstream
+vision tasks, i.e., image classiﬁcation, open-vocabulary object
+detection, and zero-shot semantic segmentation, verify the
+effectiveness of the proposed approach.
+The contributions of this work are summarized as follows:
+• We manage to analyze the cause of the overﬁtting prob-
+lem in CoOp by measuring the gradient ﬂow in the early
+and later training stage.
+• We propose Subspace Prompt Tuning (SubPT) to elimi-
+nate the spurious components in gradients during back-
+propagation and successfully mitigate overﬁtting.
+• We propose Novel Feature Learner (NFL) to enhance
+the generalization ability of the learned prompts towards
+novel categories with no need for any image training data.
+• Extensive experiments on three downstream vision tasks,
+including image classiﬁcation, open-vocabulary object
+detection, and zero-shot semantic segmentation, verify the
+effectiveness of the proposed approach.
+II. RELATED WORK
+In this section, we brieﬂy revisit the vision-language models
+and existing prompt tuning methods. Then we review the rep-
+resentative studies on the generalization under data distribution
+shifts between the training and test set.
+A. Vision-Language Models
+During the last decades, vision-language models (VLMs)
+[4], [5], [14], [15] have received great research attention
+because they show more potential for understanding real-world
+data and activities than unimodal learning [16]. Limited by
+costly training data, previous VLMs can usually handle only
+one task and one dataset, showing less zero-shot capabilities.
+Inspiringly, CLIP [1], pretrained on 400 million image-caption
+pairs scratched from the web, has been recently proposed to
+address this problem. By design, CLIP consists of an image
+encoder and a text encoder, and can be applied to any image
+classiﬁcation dataset by simply ﬁlling the names of categories
+to be recognized into a properly designed prompt template,
+such as “a photo of a [CLASS]”. Other VLMs, such as ALIGN
+[2] and LiT [17], have been concurrently proposed towards
+the same goal and can be extended to more challenging visual
+recognition tasks [18]–[22]. This research is orthogonal to the
+aforementioned works, aiming to enhance the adaptation of
+CLIP to downstream tasks.
+B. Prompt Tuning for Vision-Language Models
+Many recent works have explored efﬁcient and effective
+approaches for adapting VLMs to downstream vision tasks.
+As a pioneer work, Zhou et al. [8] were inspired by a
+recent advance in the NLP ﬁeld [6] and proposed Context
+Optimization (CoOp) to improve the performance of CLIP
+towards the downstream image classiﬁcation task. Instead of
+using handcrafted prompt templates, CoOp is introduced to
+learn the machine-favorable prompt embeddings with only a
+few training samples from the downstream dataset. Following
+CoOp, some other prompt tuning methods [23]–[25] have also
+been proposed towards the same goal. However, some recent
+studies [9]–[11] report that the CoOp training suffers from
+
+
+===== PAGE 3 =====
+
+3
+severe overﬁtting issue, which hurts the generalization ability
+on novel categories and out-of-distribution data. To address
+this issue, Conditional CoOp (CoCoOp) [9] presents image-
+speciﬁc prompt tuning by introducing a Meta-Net. ProGrad
+[10] follows PCGrad [26] to utilize the supervision signal from
+zero-shot CLIP to conduct gradient surgery during training.
+VPT [11] upgrades CoCoOp with the variational framework.
+However, all of the aforementioned works increase the compu-
+tational burden by introducing additional network components,
+and fail to understand the cause of overﬁtting issue. Thus, how
+to mitigate the overﬁtting remains an open question.
+Besides, we note that some other works aim at studying
+vision prompts, such as tip-adapter [27], colorful prompt
+tuning [28], visual prompt tuning [29], and neural prompt
+search [30]. However, the vision modality is naturally more
+complex than the language modality due to the diversity of
+illumination, viewpoint, domain, etc., suggesting that vision
+prompts may be less generalizable than text prompts across
+tasks and datasets. Thus, we only study prompt tuning on the
+text branch in this work.
+C. Generalization under Data Distribution Shifts
+In the machine learning community, the conventional goal
+is to minimize the total error on the test set, which shares an
+identical distribution and is independent of the training set.
+However, such an i.i.d assumption is usually unsatisfactory in
+real-world scenario due to changes in the environment [31]
+and the occurrence of novel categories [32], and the data
+distribution shifts refer to the mismatch of distribution between
+training and test data. How to train reliable and robust models
+under data distribution shifts has been studied differently in
+various research areas. For domain generalization [33]–[35],
+researchers focus on learning domain-invariant features across
+training datasets from multiple source domains. For meta-
+learning and few-shot learning [36]–[38], researchers have
+access to a large training set to learn a similarity function,
+and conduct inference on the query set with the help of a
+small support set. However, prompt tuning is different from
+all mentioned works because only a few training samples from
+a single domain are provided, and only prompt embeddings
+(classiﬁer) rather than visual and text encoders (feature ex-
+tractor) are trainable.
+III. PRELIMINARY
+A. Contrastive Language-Image Pre-training (CLIP)
+CLIP [1] is composed of two independent encoders, in
+which the visual encoder f(·) maps the input image x into
+the feature vector f(x), and the text encoder g(·) maps the
+input sentence t into g(t). For clarity, we denote the ℓ2-
+normalized feature as z =
+f(x)
+∥f(x)∥and w =
+g(t)
+∥g(t)∥sharing
+the same dimensionality. The inner product z⊺w stands for
+the semantic similarity between x and t.
+We revisit the method of utilizing CLIP on zero-shot image
+classiﬁcation. In the baseline setting, the prompt is manually
+designed as “a photo of a [CLASS]”. Given a C-way task, we
+ﬁrst prepare C category descriptions by feeding each of the
+category names (already known) into the prompt, and obtain
+C text features {wi}C
+i=1 using the text encoder g(·). Then,
+given an input image x, we compute similarity scores between
+the encoded image feature z and all text features, and ﬁnally
+obtain the prediction probability on class y via the softmax
+function as
+p(y|x) =
+exp(z⊺wy/τ)
+PC
+i=1 exp(z⊺wi/τ)
+.
+(1)
+We omit the temperature τ (default as 1.0) in the following
+sections for simplicity. As CLIP is pretrained on millions of
+noisy image-text pairs, zero-shot CLIP can be directly applied
+to downstream classiﬁcation task and achieve satisfying ac-
+curacy without any task-related training data (for example,
+86.29% on Caltech101 with ResNet-50 [39] visual encoder).
+B. Overﬁtting Issue in CoOp
+Formally, Context Optimization (CoOp) [8] ﬁrst initializes
+a total of M learnable word embeddings v = [v1, ..., vM] ∈
+Rd×M. Then, ti = [v, ci] concatenating the learnable prompt
+v and the ﬁxed category name embedding ci is fed to the
+encoder g(·) and mapped to the text feature wi. Under the
+few-shot setting, CoOp learns the embedding v on the labeled
+data {(xj, yj)} by minimizing the cross entropy loss:
+Lce(v) = −
+X
+j
+log p(yj|xj).
+(2)
+As reported in [8], CoOp boosts the classiﬁcation accuracy on
+the Caltech101 dataset [40] from 86.29% to 87.53% under the
+1-shot setting, with visual encoder being ResNet-50. However,
+as reported in [9]–[11] and our experimental results, two
+aspects of overﬁtting problem limit the effectiveness of CoOp
+on base classes and novel classes. As shown in Fig. 1(a), the
+test accuracy on base categories ﬁrst improves in the early
+training stage (from 1st to 10th epoch) and then worsens in the
+later training stage (from 11th to 50th epoch). Fig. 1(b) shows
+that the test accuracy on novel categories keeps declining.
+Then, Conditional Context Optimization (CoCoOp) [9] is
+proposed to overcome the overﬁtting issue in CoOp using the
+image-speciﬁc prompt. In particular, the prompt embedding
+v is added with a residual vector, which is generated by a
+learnable encoder fed with the image feature z. However,
+CoCoOp cannot effectively eliminate overﬁtting in CoOp.
+C. Gradient Flow
+Gradient ﬂow [41]–[44] is a deterministic model of stochas-
+tic gradient descent (SGD), deﬁned by the total gradient
+differential equation:
+˙Φt = dΦ
+dt = −g(Φ),
+g(Φ) = E(x,y)∼T rain∇ΦL(Φ, x, y),
+(3)
+where Φ(t) denotes the evolution of model parameters, and
+g(Φ) is the average gradient over the entire training set.
+Consider the update ∆Φ = −g(Φ) · ∆t, where ∆t represents
+the sum of learning rate over time. Thus, SGD can be viewed
+as a discretization of gradient ﬂow.
+
+
+===== PAGE 4 =====
+
+4
+IV. METHODOLOGY
+In this section, we ﬁrst study the overﬁtting problem in
+prompt tuning by observing the gradient ﬂows (Sec. IV-A), and
+then conduct comparative experiments to identify the cause of
+the overﬁtting phenomenon (Sec. IV-B). Finally, we propose
+Subspace Prompt Tuning (SubPT) to eliminate the overﬁtting
+problem (Sec. IV-C), and introduce Novel Feature Learner
+(NFL) to enhance the generalization performance on novel
+categories (Sec. IV-D).
+A. Analyzing Gradient Flow in Prompt Tuning
+The no free lunch theorem [12], [13] states that it is
+impossible to learn without making proper assumptions on the
+distribution of training set and test set, so the i.i.d. assump-
+tion and empirical risk minimization have become the most
+popular in the machine learning community. However, the
+i.i.d. assumption does not hold in many practical applications,
+leading to the learned parameters not being generalizable from
+the training set to the test set. Therefore, an intuitive idea to
+understand the overﬁtting problem in prompt tuning is that
+CoOp favors the generalizable/spurious feature direction in the
+early/later training stage.
+To investigate the training direction, we formulate the
+gradient ﬂow of the learnable prompt v as
+˙vt = −∇Lce(vt)
+= −∇vg([vt, C])⊺· ∇g([vt,C])Lce(Z, g([vt, C])),
+(4)
+where C and Z stand for the set of category names and image
+features appeared in the training process, respectively, and Lce
+refers to the softmax cross entropy loss. The second term can
+be conﬁrmed as a constant matrix1 since both C and Z are
+ﬁxed, so the gradient ﬂow ˙vt is governed by the ﬁrst term
+∇vg([vt, C]), which denotes the gradient from output to input
+on the text encoder g(·) and varies over time t. However,
+computing ∇vg([vt, C]) is still a laborious task. Recalling the
+recent work [45], Li et al. prove that both ∇vg([vt, C]) and
+˙vt can be approximated by low-rank matrices, because only
+a small part of eigenvalues dominates the spectrum of neural
+tangent kernel (NTK) under the inﬁnite-width assumption [46],
+and NTK is deﬁned as Θt = ∇vg([vt, C]) · ∇vg([vt, C])⊺.
+In practice, we follow [45] to ﬁrst conduct an entire process
+of CoOp training and save the embedding checkpoint when
+every epoch ends. Then, we sample a trajectory of checkpoints
+V = {vt1, ..., vt2} ∈R(t2−t1)×(d×M) and conduct princi-
+pal component analysis (PCA) to compute the eigenvectors
+U = {u1, ..., ur} ∈Rr×(d×M) characterizing the gradient
+ﬂow ˙vt, because the checkpoint trajectory can be viewed as
+a discretization of ˙vt with some certain afﬁne transformation.
+The PCA procedure is formulated as
+max
+U
+∥V −V U ⊺U∥2
+F ,
+s.t. UU ⊺= I.
+(5)
+Each checkpoint in V is centralized, and the eigenvectors in
+U are sorted in descending order with respect to eigenvalues.
+We test with two trajectories within a total of 50 epochs: the
+1It is because that ∇z⊺wLce = y−σ(z⊺w) and ∇wz⊺w = z. (y denotes
+the labels in training set, σ(·) denote the softmax function, and z ∈Z).
+98.35%
+1.4%
+0.18%
+0.05%
+0.01%
+1
+2
+3
+4
+5
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Ratio of total variance
+(a) Early stage
+84.64%
+12.45%
+1.68%
+0.57%
+0.24%
+1
+2
+3
+4
+5
+0.0
+0.2
+0.4
+0.6
+0.8
+Ratio of total variance
+(b) Later stage
+Fig. 2.
+Variance distribution of PCA components. The dataset is Cal-
+tech101. The spectrum of gradient ﬂow is dominated by only a few com-
+ponents. (a) The early training stage (from 1st to 10th epoch). (b) The later
+training stage (from 31st to 50th epoch).
+TABLE I
+DISPLAY ON THE INNER PRODUCT BETWEEN TWO DOMINANT
+EIGENVECTORS ACROSS VARIOUS DATASETS.
+Dataset
+Caltech101
+Oxford Pets
+Stanford Cars
+DTD
+Inner product
+-0.0099
+-0.0124
+-0.0547
+-0.0559
+early training stage (from 1st to 10th epoch) and the later
+training stage (from 31st to 50th epoch). As shown in Fig. 2,
+the ﬁrst eigenvector always occupies approximately 90% of
+total variance, agreeing with the aforementioned analysis. As
+a result, we can characterize the gradient ﬂow of each training
+stage ˙vt with its ﬁrst eigenvector u1.
+Regarding our initial idea, we measure the inner product
+between the dominant eigenvectors of gradient ﬂows in the
+early and later training stage across different datasets. As
+shown in Table I, the inner product is always close to zero,
+meaning that the two gradient ﬂows are almost orthogonal.
+Such experimental results reveal that CoOp does learn different
+features in early and later training stages.
+B. Cause of Overﬁtting
+We design experiments to investigate whether CoOp favors
+generalizable/spurious features in the early/later training stage,
+leading to the non-overﬁtting/overﬁtting phenomenon. For
+clarity, we ﬁrst provide the experiment details and then provide
+an explanation. In particular, we ﬁrst conduct an entire process
+of CoOp training and save the embedding checkpoint at the
+end of each epoch. On the basis of the observations presented
+in Sec. IV-A, we compute two sets of eigenvectors (U early and
+U later) from the checkpoints sampled in early and later training
+stages ({vt}10
+t=1 and {vt}50
+t=31) to represent the corresponding
+gradient ﬂows, respectively. Then, we rerun CoOp twice from
+the same initial embedding, and force two training processes
+towards the main components of these two gradient ﬂows.
+Similar to [45] and [47], we multiply the gradient in each
+training step by the projection matrix U ⊺U ∈R(d×M)×(d×M),
+and the update formula of CoOp can be rewritten as
+v ←v −α · U ⊺U ∂Lce(v)
+∂v
+.
+(6)
+Note that we slightly abuse the notations here as both v and
+∂Lce(v)/∂v are vectorized. We omit the superscript of U
+
+
+===== PAGE 5 =====
+
+5
+image
+encoder
+text
+encoder
+Cat
+Dog
+…
+Goat
+Base
+classes
+Bird
+Wolf
+Novel
+classes
+…
+Fox
+…
+…
+…
+…
+learnable
+prompt 𝒗
+v1 v2
+v𝑀
+z
+w1
+w2
+1
+2
+𝐶
+w𝐶
+𝐶+1
+𝐶+2
+𝐶+𝑛
+min 𝐿𝑐𝑒(𝒗)
+…
+softmax score
+…
+w𝐶+1 w𝐶+2
+w𝐶+𝑛
+…
+w𝐶+1
+∗
+w𝐶+2
+∗
+w𝐶+𝑛
+∗
+zero-shot 
+CLIP features
+NFL
+back-propagation
+min 𝐿𝑐𝑠(𝒗)
++
+SubPT
+multiply gradient by 𝑼T𝑼
+Fig. 3. Overview of the proposed Subspace Prompt Tuning (SubPT) and Novel Feature Learner (NFL), surrounded by the black dotted box. To eliminate
+spurious components and mitigate overﬁtting, we project the gradient onto the low-rank subspace spanned by the dominant eigenvectors U of early-stage
+gradient ﬂow during back-propagation. NFL learns text features towards zero-shot CLIP features on novel categories to enhance the generalization ability of
+the learned prompt embedding beyond the training set.
+0
+10
+20
+30
+40
+50
+80
+82
+84
+86
+88
+90
+Test Accuracy
+Epochs
+ CoOp under Uearly
+ CoOp under Ulater
+Fig. 4. Comparison of the base class test set accuracy during the training pro-
+cess with U being Uearly and Ulater, respectively. The dataset is Caltech101.
+The overﬁtting phenomenon occurs when U is Ulater, and can be mitigated
+using Uearly.
+without loss of generality. α denotes the learning rate. In fact,
+the gradient vector ∂Lce(v)/∂v is projected onto the low-
+rank subspace spanned by eigenvectors. In this manner, the
+components in the directions orthogonal to eigenvectors U
+can be eliminated. Thus, when we specify U in Eq. (6) as
+U early or U later, the entire training process is forced towards
+the corresponding direction.
+We take the Caltech101 [40] dataset under 1-shot setting as
+an example. As shown in Fig. 4, with U being U early, the test
+set performance increases to the best and never drops during
+the whole training process. By contrast, with U being U later,
+the test set performance shares the similar trend with that of
+the original CoOp. Such experimental results indicates that
+CoOp does favor spurious features in the later training stage,
+leading to the overﬁtting phenomenon.
+Remark. We emphasize the fact about the above experiment
+that when specifying U as U later, the test performance ﬁrst
+improves and then worsens, instead of keeping decreasing
+as the original CoOp does from 31st to 50th epoch. This
+can be explained as the PCA procedure (refer to Eq. (5))
+takes an unordered set of embedding checkpoints as inputs.
+Consequently, the computed eigenvectors U later reﬂect the
+gradient flow
+init
+end
+checkpoint trajectory
+later-stage subspace
+(a)  CoOp training
+(b)  CoOp + SubPT training
+checkpoint trajectory
+gradient projection
+end
+init
+Fig. 5. An intuitive understanding on Subspace Prompt Tuning (SubPT).
+We ﬁrst construct the subspace spanned by prompt embedding checkpoints
+in early training stage, then we rerun CoOp from the same initial point
+and project gradients onto the constructed subspace in back-propagation to
+eliminate the spurious components. The rationale behind SubPT is that the
+spurious components are orthogonal to the early-stage subspace.
+learned feature direction instead of the trajectory direction.
+C. Subspace Prompt Tuning (SubPT)
+On the basis of the aforementioned observations and anal-
+ysis, it is then easy and straightforward to mitigate the over-
+ﬁtting issue in prompt tuning in three steps.
+Step 1: Conduct prompt tuning and save the embedding
+checkpoint vt at the end of every epoch.
+Step 2: Compute dominant eigenvectors U early = {u1, . . . , ur}
+of the saved checkpoints V early = {v1, ..., vtearly} in
+the speciﬁed early training stage (refer to Eq. (5)).
+tearly denotes the last epoch of the early training stage.
+r represents the number of eigenvectors (r ⩽tearly).
+Step 3: Rerun prompt tuning from the same initial point, and
+project the gradients in back-propagation onto the
+low-rank subspace spanned by U early during the entire
+training process (refer to Eq. (6)).
+We name this approach Subspace Prompt Tuning (SubPT), in
+which the generalizable/spurious components in gradients are
+maintained/eliminated during the multiplication process (see
+Figs. 3 and 5 for the overview of proposed method and the
+
+
+===== PAGE 6 =====
+
+6
+intuitive understanding). Figs. 1(a) and 1(b) demonstrate that
+SubPT can address the overﬁtting issue effectively.
+D. Novel Feature Learner (NFL)
+As CoOp only optimizes for the base categories within the
+training set, CoOp inevitably hurts the zero-shot capability
+towards novel categories. Thus, zero-shot CLIP can still be
+a good teacher to regularize CoOp training. In this section,
+we present the Novel Feature Learner (NFL) to enhance the
+generalization ability, with no need for any image training
+data. Concretely, NFL encourages the text feature similarity on
+novel categories between CoOp and zero-shot CLIP. As shown
+in Fig. 3, NFL contains three components: text features on
+novel categories generated from learnable prompts, zero-shot
+CLIP features in correspondence, and a feature similarity loss
+function Lcs. We ﬁrst encode the learnable prompt embedding
+combining novel category name embeddings into text features
+{wi}C+n
+i=C+1 with the text encoder g(·). Then, we utilize zero-
+shot CLIP to obtain corresponding text features {w∗
+i }C+n
+i=C+1
+with the handcrafted prompts, and further optimize the feature
+similarities between them with Lcs. We give more details in
+the following part.
+Novel category selection. We consider the following two
+scenes. If the novel category names are unknown during
+training (such as the few-shot classiﬁcation), then we randomly
+select n categories from 1000 ImageNet [48] categories,
+disjoint from the base categories within the training set. In the
+experiments, as the performance gain brought by NFL remains
+similar as n increases from 100 to 1000, we ﬁx n as 100 for
+computational convenience. Moreover, if the novel category
+names are known during training (such as the base-to-novel
+classiﬁcation), then we directly utilize these novel category
+names for NFL.
+Zero-shot CLIP features. To obtain corresponding zero-shot
+CLIP features, we select 80 handcrafted prompt templates
+provided by [1], such as “a good photo of the [CLASS]” and
+“an origami [CLASS]”, and further compute the averaged text
+feature for each category.
+Feature similarity loss. As the zero-shot CLIP has great
+generalization capability, we propose to minimize the feature
+similarities between {wi}C+n
+i=C+1 and {w∗
+i }C+n
+i=C+1 to enhance
+the performance of learned prompt embeddings towards novel
+categories. We choose the cosine similarity as the feature loss
+function, and the NFL is formulated as
+Lcs(v) = 1
+n
+C+n
+X
+i=C+1
+(1 −w⊺
+i w∗
+i ).
+(7)
+As NFL does not require any image training data, we can
+conveniently apply it as an extra loss term, and the total loss
+is written as
+L(v) = Lce(v) + λ · Lcs(v).
+(8)
+V. EXPERIMENTS
+In this section, we evaluate our proposed SubPT and NFL
+on three downstream vision tasks: image classiﬁcation, open-
+vocabulary object detection, and zero-shot semantic segmen-
+tation. We describe the datasets and evaluation metrics in
+detail, along with baselines and implementation details. We
+also conduct ablation studies on all the hyper-parameters in
+the proposed approach.
+A. Image Classiﬁcation
+We consider three problem settings for the image classiﬁca-
+tion task: few-shot classiﬁcation, base-to-novel generalization,
+and domain generalization.
+Datasets. For few-shot classiﬁcation and base-to-novel gener-
+alization, we follow CoOp [8] and CoCoOp [9] to rely on 11
+classiﬁcation datasets, including generic object classiﬁcation
+datasets (i.e. ImageNet [48] and Caltech101 [40]), ﬁne-grained
+visual classiﬁcation (i.e. Oxford Pets [49], Stanford Cars [50],
+Flowers 102 [51], Food 101 [52] and FGVC Aircraft [53]),
+scene recognition (i.e. SUN 397 [54]), texture classiﬁcation
+(i.e. DTD [55]), satellite imagery recognition (i.e. EuroSAT
+[56]), and action recognition (i.e. UCF 101 [57]). For base-
+to-novel generalization, we split the ﬁrst half of categories
+as base classes and the second half as novel classes within
+each dataset. For domain generalization, we choose ImageNet
+as source domain dataset and evaluate performance on four
+target domain datasets: ImageNet-V2 [58], ImageNet-Sketch
+[59], ImageNet-A [60], and ImageNet-R [61].
+Evaluation Metrics. For all problem settings, we report the
+average accuracy over three different random seeds. We also
+report the harmonic mean HM=2×(base×new)/(base+new) for
+base-to-novel generalization.
+Baselines. We compare our proposed approach with both
+zero-shot CLIP [1] (based on the handcrafted prompt) and
+CoOp [8]. As CoCoOp [9] can degrade the base accuracy
+of CoOp as reported in [9] and is only designed to improve
+the generalization ability of learned prompt, we only compare
+with CoCoOp on the base-to-novel generalization, cross-data
+transfer, and domain generalization settings.
+Implementation Details. We follow the ofﬁcial implementa-
+tion of CoOp2 [8] and CoCoOp3 [9] to adopt few-shot learning
+for all problem settings. For few-shot classiﬁcation, we con-
+duct prompt tuning with 1, 2, 4, 8, and 16 shots respectively
+and evaluate performance on the entire test set. For base-to-
+novel generalization, cross-data transfer, and domain gener-
+alization, we adopt the 4-shots training. The prompt length
+M is ﬁxed as 16 and the prompt embedding is initialized with
+Gaussian distribution N(0, 0.02). We follow the same training
+schedule and data augmentation strategies in CoOp [8]. The
+visual encoder is speciﬁed as ResNet-50 for all experiments.
+The only two hyper-parameters in SubPT are tearly and r (we
+will study the dependency on them in the ablations later). Here,
+we set (tearly, r) as (10, 5) for 1 shot, (20, 10) for 2 shots, (30,
+10) for 4 shots, (40, 10) for 8 shots, and (50, 10) for 16 shots.
+We observe in the experiments that the overﬁtting problem
+does not occur on the Flowers 102 and EuroSAT datasets, so
+we set tearly as the total epoch for these two datasets. For NFL,
+we set the loss weight λ as 1.0.
+2https://github.com/KaiyangZhou/CoOp/blob/main/COOP.md
+3https://github.com/KaiyangZhou/CoOp/blob/main/COCOOP.md
+
+
+===== PAGE 7 =====
+
+7
+0
+1
+2
+4
+8
+16
+58
+60
+62
+64
+66
+68
+70
+72
+74
+76
+Average over 11 datasets
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+54
+56
+58
+60
+62
+64
+66
+68
+70
+72
+74
+Stanford Cars
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+56
+57
+58
+59
+60
+61
+62
+63
+64
+ImageNet
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+85
+86
+87
+88
+89
+90
+91
+92
+93
+Caltech101
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+82
+83
+84
+85
+86
+87
+88
+89
+90
+Oxford Pets
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+65
+70
+75
+80
+85
+90
+95
+Flowers 102
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+72
+73
+74
+75
+76
+77
+78
+Food 101
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+8
+12
+16
+20
+24
+28
+32
+FGVC Aircraft
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+58
+60
+62
+64
+66
+68
+70
+SUN 397
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+40
+44
+48
+52
+56
+60
+64
+DTD
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+32
+40
+48
+56
+64
+72
+80
+88
+EuroSAT
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+0
+1
+2
+4
+8
+16
+60
+62
+64
+66
+68
+70
+72
+74
+76
+78
+UCF 101
+Accuracy (%)
+Number of labeled training samples per class
+ Zero-shot CLIP
+ CoOp
+ CoOp+SubPT
+ CoOp+SubPT+NFL
+Fig. 6.
+Comparison with zero-shot CLIP and CoOp on few-shot classiﬁcation of 11 datasets. Our proposed approaches “CoOp+SubPT” and
+“CoOp+SubPT+NFL” can consistently improve the performances of CoOp.
+Few-Shot Classiﬁcation Results. Fig. 6 shows the comparison
+with baseline approaches on 11 classiﬁcation datasets. The
+average accuracies over all datasets are also displayed in the
+ﬁrst subﬁgure. Compared with the zero-shot CLIP baseline, the
+proposed SubPT can consistently and substantially outperform
+the average accuracy by 2.37% with 1 training sample per class
+and 15.45% with 16 training samples per class. Then, NFL can
+further increase the accuracy by 0.11% to 0.73%. In addition,
+SubPT plus NFL can also boost the average performance of
+CoOp with a 3.14% relative gain in the 1-shot scenario and
+a 1.23% relative gain in the 16-shot scenario. For example,
+on Food 101 dataset, the performance of CoOp+SubPT+NFL
+can surpass that of CoOp by 3.57% in the 1-shot scenario
+and 3.84% in the 16-shot scenario. These results validates
+the effectiveness of both SubPT and NFL in mitigating the
+overﬁtting issue in CoOp.
+Base-to-Novel Generalization Results. Table II presents the
+performance of SubPT and NFL in the base-to-novel gener-
+alization setting on 11 classiﬁcation datasets. The overﬁtting
+problem in CoOp is reﬂected by the divergence of test set
+accuracies between base and novel classes. For example, CoOp
+can boost the average performance of zero-shot CLIP on
+base classes with an absolute 6.93% margin over 11 datasets,
+but can also degrade CLIP’s performance on novel classes
+by an absolute 10.30% margin. CoCoOp can remedy the
+CoOp’s novel class accuracy with 1.67% by changing the static
+prompts into dynamic ones, but the remedied accuracy is still
+far below that of zero-shot CLIP (60.42% vs 69.05%). By con-
+trast, adding SubPT to CoOp mitigates the overﬁtting problem
+on both base and novel classes, as the base accuracy improves
+from 72.10% to 72.57% and novel accuracy improves from
+58.75% to 62.30%. Furthermore, NFL can further raise the
+novel accuracy up to 66.91%, illustrating the effectiveness
+of NFL. In detail, Fig. 7 depicts the absolute performance
+improvement of SubPT and NFL over CoOp and CoCoOp in
+terms of the harmonic mean accuracy. Our proposed approach
+can consistently improve CoOp over 11 datasets and surpass
+CoCoOp expect for the EuroSAT dataset.
+Cross-Dataset Transfer Results.
+We compare our method
+with CoOp and CoCoOp by transferring prompt embeddings
+learned from ImageNet to 10 other datasets. As shown in
+Table III, on the source dataset, CoCoOp outperforms CoOp
+by a 1.27% margin, whereas CoOp equipped with SubPT can
+surpass CoCoOp by a margin of 1.47%. In addition, NFL
+can further boost the classiﬁcation accuracy to 62.58% and
+achieve the best performances, indicating the effectiveness
+of our method on base classes. The performances show the
+similar trends on 10 target datasets, as our CoOp+SubPT+NFL
+can always beat CoCoOp (e.g., ours at 61.72% vs CoCoOp
+at 57.96% on the UCF 101 dataset), which suggests the
+impressive generalization ability onto novel classes.
+Domain Generalization Results.
+As discussed in Sec.
+IV-A, CoOp learns both generalizable and spurious features
+during the entire training process, whereas the latter can de-
+grade the generalization ability of learned prompt embeddings
+onto the out-of-distribution and adversarial datasets. As shown
+in Table IV, CoOp’s test set accuracies on four target domain
+datasets are always below that of the original ImageNet, al-
+
+
+===== PAGE 8 =====
+
+8
+TABLE II
+COMPARISON WITH STATE-OF-THE-ART APPROACHES ON BASE-TO-NOVEL GENERALIZATION. HM STANDS FOR HARMONIC MEAN. BEST AND
+SECOND BEST RESULTS ARE HIGHLIGHTED.
+Average
+ImageNet
+Caltech101
+Base
+Novel
+HM
+Base
+Novel
+HM
+Base
+Novel
+HM
+Zero-shot CLIP
+65.17
+69.05
+66.94
+64.39
+60.05
+62.14
+90.77
+91.05
+90.91
+CoOp
+72.10
+58.75
+63.90
+64.25
+54.99
+59.26
+94.00
+87.37
+90.56
+CoCoOp
+71.91
+60.42
+65.19
+66.49
+58.54
+62.26
+94.36
+86.10
+90.04
+CoOp + SubPT
+72.57
+62.30
+66.37
+66.91
+60.32
+63.44
+94.35
+89.27
+91.74
+CoOp + SubPT + NFL
+72.96
+66.91
+69.32
+66.14
+61.16
+63.55
+94.77
+92.10
+93.42
+Oxford Pets
+Stanford Cars
+Flowers 102
+Base
+Novel
+HM
+Base
+Novel
+HM
+Base
+Novel
+HM
+Zero-shot CLIP
+90.06
+94.18
+92.07
+55.32
+66.65
+60.46
+69.14
+73.97
+71.47
+CoOp
+89.67
+92.34
+90.99
+62.57
+55.24
+58.68
+86.80
+63.55
+73.38
+CoCoOp
+87.75
+90.16
+88.94
+61.32
+56.97
+59.07
+87.08
+62.62
+72.85
+CoOp + SubPT
+90.96
+92.60
+91.77
+62.67
+58.83
+60.69
+88.75
+63.22
+73.84
+CoOp + SubPT + NFL
+91.65
+95.32
+93.45
+61.08
+65.82
+63.36
+88.19
+71.68
+79.08
+Food 101
+FGVC Aircraft
+SUN 397
+Base
+Novel
+HM
+Base
+Novel
+HM
+Base
+Novel
+HM
+Zero-shot CLIP
+83.59
+85.01
+84.29
+18.79
+25.97
+21.80
+66.78
+70.51
+68.59
+CoOp
+78.59
+77.86
+78.22
+22.63
+16.92
+19.36
+71.16
+62.20
+66.38
+CoCoOp
+78.53
+78.31
+78.42
+21.67
+16.68
+18.85
+70.18
+64.29
+67.11
+CoOp + SubPT
+80.76
+80.85
+80.80
+19.09
+21.78
+20.35
+72.37
+68.14
+70.19
+CoOp + SubPT + NFL
+82.20
+84.14
+83.16
+22.99
+25.13
+24.01
+73.35
+71.44
+72.38
+DTD
+EuroSAT
+UCF 101
+Base
+Novel
+HM
+Base
+Novel
+HM
+Base
+Novel
+HM
+Zero-shot CLIP
+54.17
+56.16
+55.15
+54.83
+66.18
+59.97
+69.03
+69.82
+69.42
+CoOp
+66.09
+42.75
+51.92
+85.10
+35.67
+50.27
+72.23
+57.33
+63.92
+CoCoOp
+65.74
+41.55
+50.92
+85.74
+51.97
+64.71
+72.13
+57.44
+63.95
+CoOp + SubPT
+66.28
+46.50
+54.66
+81.98
+40.79
+54.48
+74.10
+63.01
+68.11
+CoOp + SubPT + NFL
+63.73
+52.33
+57.47
+85.71
+49.26
+62.56
+72.71
+67.59
+70.06
+though all of these datasets share the same categories. Similar
+to the base-to-novel generalization setting, CoCoOp can still
+enhance the generalization ability of CoOp but with insignif-
+icant improvements. In comparison, adding SubPT to CoOp
+can persistently increase the performance of CoOp and even
+outperform that of zero-shot CLIP over four target datasets (for
+example, 57.58% vs 56.00% on ImageNet-R), which veriﬁes
+that our proposed SubPT can eliminate the spurious features
+during training. In addition, adding NFL to CoOp plus SubPT
+further boosts the performances, conﬁrming that as a regu-
+larization term, NFL can enhance the domain generalization
+ability of the learned prompt embeddings (i.e.we set tearly to
+10 due to a more severe overﬁtting issue on ImageNet).
+B. Open-Vocabulary Object Detection
+Here, we consider the more challenging downstream vision
+task, that is open-vocabulary object detection (OVOD).
+Datasets and Evaluation Metrics.
+We follow the state-
+of-the-art work PromptDet [62] to conduct experiments on
+the LVIS dataset [63], which is annotated with bounding
+boxes and divided into 866 base categories and 337 novel
+categories. For evaluation on LVIS v1.0 minival set, we report
+the mask Average Precision for novel categories APnovel, in
+which a higher score indicates a better generalization onto
+novel category objects beyond the training set.
+Baselines. In terms of the prompts utilized in OVOD, we select
+both the zero-shot CLIP baseline with manual prompt “a photo
+of [CLASS]” and the Regional Prompt Learning (RPL) [62] as
+baselines, where RPL learns continuous prompt embedding on
+the cropped object patches within base categories in the CoOp
+manner. To examine the ability of SubPT against over-ﬁtting
+problem, we equip RPL with SubPT to learn better prompt
+embeddings for OVOD.
+Implementation Details. Similar with the RPL process in
+PromptDet [62], we choose ViT-B/32 as the visual encoder
+backbone and conduct 1-shot training. We randomly crop the
+input image within the range (40%, 100%), and follow the
+same training settings in CoOp [8], with batch size being 32
+and base learning rate being 2e-3 (adjusted by cosine annealing
+schedule). After RPL, we conduct object detector training
+over the Mask-RCNN [64] architecture with a ResNet-50-FPN
+backbone and train 12 epochs for all baselines, based on the
+ofﬁcial implementation of PromptDet4. Here, we omit the self-
+training procedure in PromptDet [62] for fair comparisons.
+Open-Vocabulary Object Detection Results. As reported
+in Table V, RPL in the 1-shot setting can decrease the
+APnovel score from 7.4% to 6.4% compared with the zero-
+shot baseline, indicating the ineffectiveness of RPL under low-
+shots condition, whereas our proposed SubPT can boost RPL’s
+4https://github.com/fcjian/PromptDet
+
+
+===== PAGE 9 =====
+
+9
+6.14
+12.29
+5.55
+6.00
+4.65
+4.94
+5.70
+4.68
+2.46
+2.86
+4.29
+5.42
+UCF 101
+EuroSAT
+DTD
+SUN 397
+FGVC Aircraft
+Food 101
+Flowers 102
+Stanford Cars
+Oxford Pets
+Caltech101
+ImageNet
+Average
+6.11
+-2.15
+6.55
+5.27
+5.16
+4.74
+6.23
+4.29
+4.51
+3.38
+1.29
+4.13
+a ∆HM = HM CoOp + 𝑆𝑢𝑏PT + NFL −HM(CoOp)
+b ∆HM = HM CoOp + 𝑆𝑢𝑏PT + NFL −HM(CoCoOp)
+Fig. 7. Absolute performance improvement of the proposed approach over CoOp and CoCoOp in terms of harmonic mean accuracy over 11 classiﬁcation
+datasets. SubPT and NFL can always enhance the performance of CoOp and surpass that of CoCoOp in 10 out of 11 datasets.
+TABLE III
+COMPARISON WITH STATE-OF-THE-ART APPROACHES ON CROSS-DATASET TRANSFER. BEST AND SECOND BEST RESULTS ARE HIGHLIGHTED.
+Source
+Target
+ImageNet
+Caltech101
+Oxford Pets
+Stanford Cars
+Flowers 102
+Food 101
+FGVC Aircraft
+SUN 397
+DTD
+EuroSAT
+UCF 101
+Average
+CoOp
+59.74
+84.89
+81.32
+53.50
+56.88
+73.59
+13.43
+54.83
+32.05
+25.52
+54.72
+53.68
+CoCoOp
+61.01
+87.32
+86.42
+53.47
+62.50
+76.52
+14.28
+57.91
+37.31
+20.66
+57.96
+55.93
+CoOp + SubPT
+62.48
+88.37
+87.14
+55.59
+64.26
+77.37
+16.17
+60.85
+38.34
+28.74
+60.01
+58.12
+CoOp + SubPT + NFL
+62.58
+88.28
+87.35
+56.21
+63.38
+77.83
+16.68
+61.81
+39.66
+29.06
+61.72
+58.58
+TABLE IV
+COMPARISON WITH STATE-OF-THE-ART APPROACHES ON DOMAIN GENERALIZATION. BEST AND SECOND BEST RESULTS ARE HIGHLIGHTED.
+Source
+Target
+ImageNet
+ImageNet-V2
+ImageNet-Sketch
+ImageNet-A
+ImageNet-R
+Zero-shot CLIP
+58.18
+51.34
+33.32
+21.65
+56.00
+CoOp
+59.74
+52.52
+31.42
+22.25
+53.51
+CoCoOp
+61.01
+53.87
+32.65
+22.56
+54.31
+CoOp + SubPT
+62.48
+55.36
+34.73
+23.95
+57.58
+CoOp + SubPT + NFL
+62.58
+55.44
+35.30
+24.52
+58.64
+TABLE V
+PERFORMANCE ON OPEN-VOCABULARY OBJECT DETECTION. BEST
+RESULTS ARE HIGHLIGHTED.
+Model
+RPL
+SubPT
+shots
+APnovel
+Baseline (manual prompt)
+0
+7.4
+PromptDet R 50 FPN 1x
+✓
+1
+6.4
+PromptDet R 50 FPN 1x
+✓
+✓
+1
+9.7 (+3.3)
+detection performance up to 9.7%, surpassing the zero-shot
+baseline.
+C. Zero-Shot Semantic Segmentation
+Finally, we consider the challenging downstream vision
+task, that is zero-shot semantic segmentation.
+TABLE VI
+PERFORMANCE ON ZERO-SHOT SEMANTIC SEGMENTATION. BEST
+RESULTS ARE HIGHLIGHTED.
+Text prompt
+mIoU
+mACC
+mIoU-novel
+pACC-novel
+Manual
+36.99
+50.97
+27.29
+29.48
+Learnt
+35.88
+50.68
+29.61
+39.83
+Learnt + SubPT
+37.89
+51.36
+32.84
+42.13
+Datasets and Evaluation Metrics. We follow the recent
+work ZSSEG [65] and rely on the COCO stuff [66] dataset
+containing 171 annotated categories, further divided into 156
+base categories and 15 novel categories. We consider four
+evaluation metrics on 5k validation images, i.e., mean inter-
+section over union across all categories (mIoU) and only novel
+categories (mIoU-novel), mean pixel accuracy averaged across
+all categories (mACC), and pixelwise classiﬁcation accuracy
+
+
+===== PAGE 10 =====
+
+10
+TABLE VII
+ABLATION STUDY ON tEARLY IN SubPT. BEST RESULTS ARE HIGHLIGHTED.
+Dataset
+shots epoch
+tearly
+Caltech101
+1
+50
+0
+10
+20
+30
+40
+50
+87.37
+88.72
+88.76
+88.80
+88.48
+88.19
+2
+100
+0
+20
+40
+60
+80
+100
+87.99
+89.52
+88.46
+88.15
+88.03
+87.79
+4
+100
+0
+30
+40
+60
+80
+100
+89.48
+90.39
+90.10
+89.17
+89.21
+89.49
+Food 101
+1
+50
+0
+10
+20
+30
+40
+50
+74.52
+77.18
+75.83
+75.52
+75.02
+74.45
+2
+100
+0
+20
+40
+60
+80
+100
+72.48
+76.34
+73.69
+72.93
+72.58
+72.28
+4
+100
+0
+30
+40
+60
+80
+100
+73.54
+77.69
+77.41
+76.32
+75.97
+75.71
+TABLE VIII
+ABLATION STUDY ON THE SUBSPACE RANK r IN SubPT. BEST RESULTS
+ARE HIGHLIGHTED.
+CoOp + SubPT
+subspace rank r
+5
+10
+15
+20
+25
+30
+Caltech101
+90.22
+90.39
+90.26
+90.39
+90.55
+90.51
+Food 101
+77.62
+77.69
+77.93
+78.04
+78.02
+78.00
+on novel categories (pACC-novel).
+Baselines and Implementation Details.
+To conduct zero-
+shot semantic segmentation, we follow the pipeline proposed
+in ZSSEG5 [65] containing two procedures: mask proposal
+generation and region classiﬁcation via prompt-tuned CLIP.
+For the latter procedure, we implement our proposed SubPT
+into conventional prompt tuning, in which we conduct 2-shots
+training and follow the same training settings in ZSSEG, with
+batch size being 32 and base learning rate being 0.02 (adjusted
+by cosine annealing schedule).The ViT-B/16 visual encoder is
+utilized in CLIP, and the MaskFormer [67] model with ResNet-
+50 is selected as backbone for semantic segmentation.
+Zero-Shot Semantic Segmentation Results. Table VI illus-
+trates that learnable prompts can improve the classiﬁcation
+accuracy on image pixels within novel categories (mIoU-novel
+and pACC-novel) compared with manual prompts, whereas
+our SubPT can further enhance the performances with large
+margins, 32.84% vs 29.61% on mIoU-novel, for example.
+These results verify the effectiveness of SubPT across various
+downstream tasks.
+D. Ablative Study
+In this section, we ablate all the hyper-parameters in the
+proposed method. Moreover, we compare the training time
+among baseline methods and our proposed method.
+Effect of tearly on SubPT.
+SubPT only has two hyper-
+parameters, namely tearly and r, in which tearly denotes the
+last epoch of the early training stage. As presented in Sec.
+IV-B, we propose to eliminate the overﬁtting problem by
+multiplying the gradient by eigenvectors representing the
+5https://github.com/MendelXu/zsseg.baseline
+TABLE IX
+ABLATION STUDY ON THE NUMBER OF NOVEL CATEGORY NAMES IN NFL.
+CoOp + NFL
+number of novel category names in NFL
+1
+10
+100
+200
+500
+Caltech101
+88.32
+88.82
+88.80
+88.56
+88.69
+Food101
+74.91
+75.85
+76.02
+75.99
+76.09
+TABLE X
+COMPARISON ON AVERAGE TIME COST IN A SINGLE ITERATION UNDER
+1-SHOT SETTING.
+Method
+SubPT
+NFL
+Training time (s)
+CoOp
+0.19
+CoOp
+✓
+0.20
+CoOp
+✓
+0.20
+CoOp
+✓
+✓
+0.22
+CoCoOp
+1.40
+early-stage gradient ﬂow during back-propagation. As tearly
+deﬁnes the range of early training stage, it can decide the
+quality of computed U early and further inﬂuence the effect
+of SubPT. Here, tearly = 0 indicates the original CoOp for
+comparison. As depicted in Table VII, a larger tearly leads to
+less satisfying few-shot classiﬁcation performance. When tearly
+equals the total epoch, the performance approximates that of
+the original CoOp, indicating that the computed eigenvectors
+U early represent the gradient ﬂow of the entire training process
+and lose the ability to mitigate overﬁtting.
+Effect of subspace rank r on SubPT. We investigate how the
+subspace rank r, which is the number of eigenvectors in U early,
+affects the performance of SubPT. As shown in Table VIII,
+the performance of CoOp+SubPT on few-shot classiﬁcation
+is robust across different values of subspace rank r. This
+scenario can be explained by the spectrum of gradient ﬂow
+being dominated by only a few components, as presented in
+Sec. IV-A.
+Effect of the number of novel category names on NFL.
+Table IX shows the effect of the number of novel category
+names in NFL. Increasing the number from 100 to 500 will
+not bring obvious performance improvements. Thus, we ﬁx
+the number n as 100 by default if it is unspeciﬁed.
+Computational efﬁciency.
+We compare the average time
+cost in a single iteration under 1-shot setting over the Cal-
+tech101 dataset, trained on an Nvidia RTX A6000 GPU. We
+observe from Table X that both SubPT and NFL will not
+burden the efﬁciency of CoOp and are much more effective
+than CoCoOp (0.22s vs 1.40s).
+Quantitative analysis of the gradient norm. As SubPT
+eliminates the spurious components in gradients during back-
+propagation, it is reasonable for the gradient norm in the later
+training stage to be smaller than that in the early stage. We
+record the gradient norms during the entire training process
+and observe the corresponding results, as shown in Fig. 8.
+Effect of token number.
+We further investigate how the
+number of learnable word embeddings affects the perfor-
+mances on both base and novel categories. We repeat the base-
+
+
+===== PAGE 11 =====
+
+11
+TABLE XI
+ABLATION STUDY ON TOKEN NUMBER IN TERMS OF BASE-TO-NOVEL
+GENERALIZATION.
+Dataset
+Method
+# Token
+Base
+Novel
+HM
+Caltech101
+CoOp
+4
+93.78
+86.17
+89.81
+16
+94.00
+87.37
+90.56
+60
+93.22
+87.08
+90.05
+CoOp + SubPT
+4
+94.34
+89.34
+91.77
+16
+94.35
+89.27
+91.74
+60
+94.25
+89.85
+92.00
+CoOp + SubPT + NFL
+4
+94.79
+91.48
+93.11
+16
+94.77
+92.10
+93.42
+60
+94.77
+91.34
+93.02
+Food 101
+CoOp
+4
+76.82
+75.42
+76.11
+16
+78.59
+77.86
+78.22
+60
+74.77
+75.05
+74.91
+CoOp + SubPT
+4
+79.69
+79.44
+79.56
+16
+80.76
+80.85
+80.80
+60
+79.20
+80.43
+79.81
+CoOp + SubPT + NFL
+4
+79.47
+83.47
+81.42
+16
+82.20
+84.14
+83.16
+60
+80.33
+83.16
+81.72
+TABLE XII
+ABLATION STUDY ON MANUAL TEMPLATE IN NFL. COLORED ROWS
+REFER TO THE DEFAULT SETTING IN MAIN EXPERIMENTS.
+Dataset
+Method
+Base
+Novel
+HM
+Caltech101
+CoOp
+94.00
+87.37
+90.56
+CoOp + SubPT + NFL (T1)
+94.73
+91.08
+92.92
+CoOp + SubPT + NFL (T2)
+94.79
+91.38
+93.05
+CoOp + SubPT + NFL (T3)
+94.77
+92.10
+93.42
+Food 101
+CoOp
+78.59
+77.86
+78.22
+CoOp + SubPT + NFL (T1)
+80.84
+83.94
+82.36
+CoOp + SubPT + NFL (T2)
+81.87
+83.99
+82.92
+CoOp + SubPT + NFL (T3)
+82.20
+84.14
+83.16
+to-novel generalization experiments with different token num-
+ber M ∈{4, 16, 60}. As shown in Table XI, the performances
+on both base and novel categories slightly drop within 1.5%
+with M not being 16 (default), and this trend always holds
+among different methods.
+Effect of different manual templates on NFL.
+We repeat
+the base-to-novel generalization experiments with three dif-
+ferent manual templates T1/T2/T3. T1 is the classical one
+“a photo of a [CLASS]”. T2 is the ensemble of 7 selected
+handcrafted provided by [8], including “itap of a [CLASS]”,
+“a bad photo of the [CLASS]”, “a origami [CLASS]”, “a photo
+of the large [CLASS]”, “a [CLASS] in a video game”, “art of
+the [CLASS]”, and “a photo of the small [CLASS]”. T3 is the
+ensemble of 80 handcrafted templates provided by [1], which
+is the default setting in this paper. As shown in Table XII, T3
+can slightly boost the performances on both base and novel
+categories with approximately 1% margins compared with T1.
+E. Further Analysis
+Effect of NFL on base/novel/whole categories.
+We provide
+more discussions on the design of NFL. We attempt to reg-
+ularize the feature similarity on base/novel/whole categories
+TABLE XIII
+ABLATION STUDY ON SPECIFIED CATEGORIES IN NFL. COLORED ROWS
+REFER TO THE DEFAULT SETTING IN MAIN EXPERIMENTS.
+Dataset
+Method
+Base
+Novel
+HM
+Caltech101
+CoOp
+94.00
+87.37
+90.56
+CoOp + SubPT
+94.35
+89.27
+91.74
+CoOp + SubPT + NFL (base)
+95.09
+89.12
+92.01
+CoOp + SubPT + NFL (novel)
+94.77
+92.10
+93.42
+CoOp + SubPT + NFL (whole)
+94.88
+90.36
+92.56
+ProGrad [10]
+94.45
+87.99
+91.11
+Food 101
+CoOp
+78.59
+77.86
+78.22
+CoOp + SubPT
+80.76
+80.85
+80.80
+CoOp + SubPT + NFL (base)
+82.35
+82.15
+82.25
+CoOp + SubPT + NFL (novel)
+82.20
+84.14
+83.16
+CoOp + SubPT + NFL (whole)
+82.22
+83.56
+82.88
+ProGrad [10]
+81.50
+83.23
+82.36
+0
+10
+20
+30
+40
+50
+0
+2
+4
+6
+8
+10
+12
+Gradient Norm
+Epochs
+ CoOp
+ CoOp+SubPT
+Fig. 8. Comparison of the gradient norm between the CoOp training and the
+CoOp+SubPT training.
+respectively, and the base-to-novel performances are shown in
+Table XIII.
+Clearly, NFL (novel), our default setting in the main ex-
+periments, can always contribute to the best novel accuracy
+and the best harmonic mean accuracy among all methods.
+The reason lies in the ability of NFL (novel) to directly
+optimize novel categories. Although the base/novel trade-off
+in NFL (novel) slightly affects the base accuracy, it can still
+outperform the CoOp baseline and CoOp+SubPT by large
+margins (e.g., 82.20% vs 78.59% and 80.76% on the Food101
+dataset).
+Furthermore, NFL (base) can also enhance the base and
+novel performances. This ﬁnding is reasonable, as regulariza-
+tion on base categories can prevent CoOp training from forget-
+ting the general knowledge learned from zero-shot CLIP and
+further mitigate overﬁtting. Such a point is also considered by
+the concurrent work ProGrad [10], which conducts knowledge
+distillation on the predicted softmax scores for base categories.
+For completeness, we also make an experimental comparison
+with ProGrad in Table XIII.
+The performances of NFL (whole) are between those of
+NFL (base) and NFL (novel).
+Failure cases.
+As our SubPT strategy is designed for miti-
+gating overﬁtting, its performance improvements will be not
+
+
+===== PAGE 12 =====
+
+12
+2009 Spyker C8 Coupe
+Zero-shot CLIP: 
+2009 Spyker C8 Convertible (0.441)
+CoOp:
+2009 Spyker C8 Coupe (0.563)
+CoOp + SubPT + NFL: 
+2009 Spyker C8 Convertible (0.515)
+Fig. 9. A failure classiﬁcation case. Figures in parentheses are the predicted
+conﬁdence scores. Zero-shot CLIP and our method cannot classify correctly,
+while CoOp can instead.
+obvious enough for some rare datasets in which the vanilla
+CoOp does not encounter the overﬁtting problem. For exam-
+ple, under the 1-shot setting, CoOp+SubPT can boost the base
+class accuracy over CoOp with only a 0.33% absolute margin
+over the Flowers 102 dataset (66.14% vs 65.81%).
+Regarding NFL, Fig. 9 shows a failure case where both
+zero-shot CLIP and our CoOp+SubPT+NFL fail to classify
+the test image correctly, but CoOp can achieve the opposite.
+The reason behind this is that the NFL term introduces an
+incorrect supervision signal from zero-shot CLIP and misleads
+the CoOp training. Such a trend can also be observed on a
+few datasets such as DTD and UCF 101, under the base-to-
+novel generalization setting (see Table II). Despite this ﬁnding,
+NFL can still largely boost the novel class accuracies and
+ﬁnally lead to better harmonic mean accuracies over the vanilla
+CoOp, which enhances the generalization capability of learned
+prompts.
+VI. CONCLUSION
+In this research, we ﬁrst revisit two aspects of overﬁtting
+problem appeared in the well-known prompt tuning approach
+CoOp. Then, we explore the cause of overﬁtting by measuring
+the gradient ﬂow, and observe through experiments that CoOp
+learns orthogonal features at the early and later training stage,
+which leads to the non-overﬁtting and overﬁtting phenomenon,
+respectively. On this basis, we propose Subspace Prompt
+Tuning (SubPT). During the whole training process, SubPT
+projects the gradients in back-propagation onto the low-rank
+subspace spanned by the eigenvectors representing the early-
+stage gradient ﬂow, and successfully mitigate the overﬁtting
+problem. In addition, we equip CoOp with the specially
+designed Novel Feature Learner (NFL) to improve the general-
+ization ability of the learned prompt towards the novel classes
+out of the training set, needless of image training data. Ex-
+tensive experiments on image classiﬁcation, open-vocabulary
+object detection, and zero-shot semantic segmentation verify
+the effectiveness of the proposed method. Our future work
+will include designing a more robust and general subspace for
+multimodal prompt tuning.
+REFERENCES
+[1] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal,
+G. Sastry, A. Askell, P. Mishkin, J. Clark et al., “Learning transferable
+visual models from natural language supervision,” in International
+Conference on Machine Learning.
+PMLR, 2021, pp. 8748–8763.
+[2] C. Jia, Y. Yang, Y. Xia, Y.-T. Chen, Z. Parekh, H. Pham, Q. Le, Y.-H.
+Sung, Z. Li, and T. Duerig, “Scaling up visual and vision-language
+representation learning with noisy text supervision,” in International
+Conference on Machine Learning.
+PMLR, 2021, pp. 4904–4916.
+[3] R. Bommasani, D. A. Hudson, E. Adeli, R. Altman, S. Arora, S. von
+Arx, M. S. Bernstein, J. Bohg, A. Bosselut, E. Brunskill et al.,
+“On the opportunities and risks of foundation models,” arXiv preprint
+arXiv:2108.07258, 2021.
+[4] T. Mei, J. J. Corso, G. Kim, J. Luo, C. Shen, and H. Zhang, “Guest
+editorial introduction to the special section on video and language,” IEEE
+Transactions on Circuits and Systems for Video Technology, vol. 32,
+no. 1, pp. 1–4, 2022.
+[5] W. Zhang, C. Ma, Q. Wu, and X. Yang, “Language-guided navigation
+via cross-modal grounding and alternate adversarial learning,” IEEE
+Transactions on Circuits and Systems for Video Technology, vol. 31,
+no. 9, pp. 3469–3481, 2020.
+[6] B. Lester, R. Al-Rfou, and N. Constant, “The power of scale for
+parameter-efﬁcient prompt tuning,” in Proceedings of the 2021 Con-
+ference on Empirical Methods in Natural Language Processing, 2021,
+pp. 3045–3059.
+[7] X. L. Li and P. Liang, “Preﬁx-tuning: Optimizing continuous prompts
+for generation,” in Proceedings of the 59th Annual Meeting of the
+Association for Computational Linguistics and the 11th International
+Joint Conference on Natural Language Processing (Volume 1: Long
+Papers), 2021, pp. 4582–4597.
+[8] K. Zhou, J. Yang, C. C. Loy, and Z. Liu, “Learning to prompt for vision-
+language models,” International Journal of Computer Vision, vol. 130,
+no. 9, pp. 2337–2348, 2022.
+[9] K. Zhou, J. Yang, C. C. Loy, and Z. Liu., “Conditional prompt learning
+for vision-language models,” in Proceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition, 2022, pp. 16 816–
+16 825.
+[10] B. Zhu, Y. Niu, Y. Han, Y. Wu, and H. Zhang, “Prompt-aligned gradient
+for prompt tuning,” arXiv preprint arXiv:2205.14865, 2022.
+[11] M. M. Derakhshani, E. Sanchez, A. Bulat, V. G. T. da Costa, C. G.
+Snoek, G. Tzimiropoulos, and B. Martinez, “Variational prompt tuning
+improves generalization of vision-language models,” arXiv preprint
+arXiv:2210.02390, 2022.
+[12] D. H. Wolpert, “The lack of a priori distinctions between learning
+algorithms,” Neural computation, vol. 8, no. 7, pp. 1341–1390, 1996.
+[13] M. Pezeshki, O. Kaba, Y. Bengio, A. C. Courville, D. Precup, and G. La-
+joie, “Gradient starvation: A learning proclivity in neural networks,”
+Advances in Neural Information Processing Systems, vol. 34, pp. 1256–
+1272, 2021.
+[14] J. Yu, J. Li, Z. Yu, and Q. Huang, “Multimodal transformer with multi-
+view visual representation for image captioning,” IEEE transactions on
+circuits and systems for video technology, vol. 30, no. 12, pp. 4467–
+4480, 2019.
+[15] Z. Yang, T. Kumar, T. Chen, J. Su, and J. Luo, “Grounding-tracking-
+integration,” IEEE Transactions on Circuits and Systems for Video
+Technology, vol. 31, no. 9, pp. 3433–3443, 2020.
+[16] D. Cheng, J. Zhou, N. Wang, and X. Gao, “Hybrid dynamic contrast
+and probability distillation for unsupervised person re-id,” IEEE Trans-
+actions on Image Processing, vol. 31, pp. 3334–3346, 2022.
+[17] X. Zhai, X. Wang, B. Mustafa, A. Steiner, D. Keysers, A. Kolesnikov,
+and L. Beyer, “Lit: Zero-shot transfer with locked-image text tuning,”
+in Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2022, pp. 18 123–18 133.
+[18] C. Liang, W. Wang, T. Zhou, and Y. Yang, “Visual abductive reasoning,”
+in Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2022, pp. 15 565–15 575.
+[19] M. Tsimpoukelli, J. L. Menick, S. Cabi, S. Eslami, O. Vinyals, and
+F. Hill, “Multimodal few-shot learning with frozen language models,”
+Advances in Neural Information Processing Systems, vol. 34, pp. 200–
+212, 2021.
+[20] P. Wang, A. Yang, R. Men, J. Lin, S. Bai, Z. Li, J. Ma, C. Zhou, J. Zhou,
+and H. Yang, “Ofa: Unifying architectures, tasks, and modalities through
+a simple sequence-to-sequence learning framework,” in International
+Conference on Machine Learning.
+PMLR, 2022, pp. 23 318–23 340.
+[21] C. Liang, W. Wang, T. Zhou, J. Miao, Y. Luo, and Y. Yang, “Local-global
+context aware transformer for language-guided video segmentation,”
+arXiv preprint arXiv:2203.09773, 2022.
+[22] H. Wang, W. Liang, J. Shen, L. Van Gool, and W. Wang, “Counterfactual
+cycle-consistent learning for instruction following and generation in
+vision-language navigation,” in Proceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition, 2022, pp. 15 471–
+15 481.
+
+
+===== PAGE 13 =====
+
+13
+[23] Y. Lu, J. Liu, Y. Zhang, Y. Liu, and X. Tian, “Prompt distribution
+learning,” in Proceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, 2022, pp. 5206–5215.
+[24] Y. Xing, Q. Wu, D. Cheng, S. Zhang, G. Liang, and Y. Zhang, “Class-
+aware visual prompt tuning for vision-language pre-trained model,”
+arXiv preprint arXiv:2208.08340, 2022.
+[25] Y. Yao, Q. Chen, A. Zhang, W. Ji, Z. Liu, T.-S. Chua, and M. Sun, “Pevl:
+Position-enhanced pre-training and prompt tuning for vision-language
+models,” in Proceedings of the 2022 Conference on Empirical Methods
+in Natural Language Processing, 2022.
+[26] T. Yu, S. Kumar, A. Gupta, S. Levine, K. Hausman, and C. Finn, “Gra-
+dient surgery for multi-task learning,” Advances in Neural Information
+Processing Systems, vol. 33, pp. 5824–5836, 2020.
+[27] R. Zhang, R. Fang, P. Gao, W. Zhang, K. Li, J. Dai, Y. Qiao, and
+H. Li, “Tip-adapter: Training-free clip-adapter for better vision-language
+modeling,” arXiv preprint arXiv:2111.03930, 2021.
+[28] Y. Yao, A. Zhang, Z. Zhang, Z. Liu, T.-S. Chua, and M. Sun, “Cpt:
+Colorful prompt tuning for pre-trained vision-language models,” arXiv
+preprint arXiv:2109.11797, 2021.
+[29] M. Jia, L. Tang, B.-C. Chen, C. Cardie, S. Belongie, B. Hariharan, and
+S.-N. Lim, “Visual prompt tuning,” arXiv preprint arXiv:2203.12119,
+2022.
+[30] Y. Zhang, K. Zhou, and Z. Liu, “Neural prompt search,” arXiv preprint
+arXiv:2206.04673, 2022.
+[31] P. W. Koh, S. Sagawa, H. Marklund, S. M. Xie, M. Zhang, A. Balsub-
+ramani, W. Hu, M. Yasunaga, R. L. Phillips, I. Gao et al., “Wilds: A
+benchmark of in-the-wild distribution shifts,” in International Confer-
+ence on Machine Learning.
+PMLR, 2021, pp. 5637–5664.
+[32] C. Geng, S.-j. Huang, and S. Chen, “Recent advances in open set
+recognition: A survey,” IEEE transactions on pattern analysis and
+machine intelligence, vol. 43, no. 10, pp. 3614–3631, 2020.
+[33] J. Wang, C. Lan, C. Liu, Y. Ouyang, T. Qin, W. Lu, Y. Chen,
+W. Zeng, and P. Yu, “Generalizing to unseen domains: A survey on
+domain generalization,” IEEE Transactions on Knowledge and Data
+Engineering, 2022.
+[34] K. Zhou, Z. Liu, Y. Qiao, T. Xiang, and C. C. Loy, “Domain general-
+ization: A survey,” IEEE Transactions on Pattern Analysis and Machine
+Intelligence, 2022.
+[35] Y. Wang, L. Qi, Y. Shi, and Y. Gao, “Feature-based style randomization
+for domain generalization,” IEEE Transactions on Circuits and Systems
+for Video Technology, 2022.
+[36] S. Yang, L. Liu, and M. Xu, “Free lunch for few-shot learning:
+Distribution calibration,” in International Conference on Learning Rep-
+resentations, 2020.
+[37] W. Jiang, K. Huang, J. Geng, and X. Deng, “Multi-scale metric learning
+for few-shot learning,” IEEE Transactions on Circuits and Systems for
+Video Technology, vol. 31, no. 3, pp. 1091–1102, 2020.
+[38] M. Cheng, H. Wang, and Y. Long, “Meta-learning-based incremental
+few-shot object detection,” IEEE Transactions on Circuits and Systems
+for Video Technology, vol. 32, no. 4, pp. 2158–2169, 2021.
+[39] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image
+recognition,” in Proceedings of the IEEE conference on computer vision
+and pattern recognition, 2016, pp. 770–778.
+[40] L. Fei-Fei, R. Fergus, and P. Perona, “Learning generative visual models
+from few training examples: An incremental bayesian approach tested
+on 101 object categories,” in 2004 conference on computer vision and
+pattern recognition workshop.
+IEEE, 2004, pp. 178–178.
+[41] F. Santambrogio, “{Euclidean, metric, and Wasserstein} gradient ﬂows:
+an overview,” Bulletin of Mathematical Sciences, vol. 7, no. 1, pp. 87–
+154, 2017.
+[42] Q. Liu, “Stein variational gradient descent as gradient ﬂow,” Advances
+in neural information processing systems, vol. 30, 2017.
+[43] M. Arbel, A. Korba, A. Salim, and A. Gretton, “Maximum mean
+discrepancy gradient ﬂow,” Advances in Neural Information Processing
+Systems, vol. 32, 2019.
+[44] A. Liutkus, U. Simsekli, S. Majewski, A. Durmus, and F.-R. St¨oter,
+“Sliced-wasserstein ﬂows: Nonparametric generative modeling via opti-
+mal transport and diffusions,” in International Conference on Machine
+Learning.
+PMLR, 2019, pp. 4104–4113.
+[45] T. Li, L. Tan, Z. Huang, Q. Tao, Y. Liu, and X. Huang, “Low dimensional
+trajectory hypothesis is true: Dnns can be trained in tiny subspaces,”
+IEEE Transactions on Pattern Analysis and Machine Intelligence, 2022.
+[46] J. Lee, L. Xiao, S. Schoenholz, Y. Bahri, R. Novak, J. Sohl-Dickstein,
+and J. Pennington, “Wide neural networks of any depth evolve as linear
+models under gradient descent,” in Advances in Neural Information
+Processing Systems, vol. 32, 2019, pp. 8572–8583.
+[47] B. W. Larsen, S. Fort, N. Becker, and S. Ganguli, “How many degrees
+of freedom do we need to train deep networks: a loss landscape
+perspective,” in International Conference on Learning Representations,
+2022.
+[48] J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, “Imagenet:
+A large-scale hierarchical image database,” in 2009 IEEE conference on
+computer vision and pattern recognition.
+IEEE, 2009, pp. 248–255.
+[49] O. M. Parkhi, A. Vedaldi, A. Zisserman, and C. Jawahar, “Cats and
+dogs,” in 2012 IEEE conference on computer vision and pattern recog-
+nition.
+IEEE, 2012, pp. 3498–3505.
+[50] J. Krause, M. Stark, J. Deng, and L. Fei-Fei, “3d object representations
+for ﬁne-grained categorization,” in Proceedings of the IEEE interna-
+tional conference on computer vision workshops, 2013, pp. 554–561.
+[51] M.-E. Nilsback and A. Zisserman, “Automated ﬂower classiﬁcation over
+a large number of classes,” in 2008 Sixth Indian Conference on Computer
+Vision, Graphics & Image Processing.
+IEEE, 2008, pp. 722–729.
+[52] L. Bossard, M. Guillaumin, and L. V. Gool, “Food-101–mining dis-
+criminative components with random forests,” in European conference
+on computer vision.
+Springer, 2014, pp. 446–461.
+[53] S. Maji, E. Rahtu, J. Kannala, M. Blaschko, and A. Vedaldi, “Fine-
+grained visual classiﬁcation of aircraft,” arXiv preprint arXiv:1306.5151,
+2013.
+[54] J. Xiao, J. Hays, K. A. Ehinger, A. Oliva, and A. Torralba, “Sun
+database: Large-scale scene recognition from abbey to zoo,” in 2010
+IEEE computer society conference on computer vision and pattern
+recognition.
+IEEE, 2010, pp. 3485–3492.
+[55] M. Cimpoi, S. Maji, I. Kokkinos, S. Mohamed, and A. Vedaldi,
+“Describing textures in the wild,” in Proceedings of the IEEE conference
+on computer vision and pattern recognition, 2014, pp. 3606–3613.
+[56] P. Helber, B. Bischke, A. Dengel, and D. Borth, “Eurosat: A novel
+dataset and deep learning benchmark for land use and land cover classi-
+ﬁcation,” IEEE Journal of Selected Topics in Applied Earth Observations
+and Remote Sensing, vol. 12, no. 7, pp. 2217–2226, 2019.
+[57] K. Soomro, A. R. Zamir, and M. Shah, “Ucf101: A dataset of 101 human
+actions classes from videos in the wild,” arXiv preprint arXiv:1212.0402,
+2012.
+[58] B. Recht, R. Roelofs, L. Schmidt, and V. Shankar, “Do imagenet
+classiﬁers generalize to imagenet?” in International Conference on
+Machine Learning.
+PMLR, 2019, pp. 5389–5400.
+[59] H. Wang, S. Ge, Z. Lipton, and E. P. Xing, “Learning robust global
+representations by penalizing local predictive power,” Advances in
+Neural Information Processing Systems, vol. 32, 2019.
+[60] D. Hendrycks, K. Zhao, S. Basart, J. Steinhardt, and D. Song, “Natural
+adversarial examples,” in Proceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition, 2021, pp. 15 262–15 271.
+[61] D. Hendrycks, S. Basart, N. Mu, S. Kadavath, F. Wang, E. Dorundo,
+R. Desai, T. Zhu, S. Parajuli, M. Guo et al., “The many faces of
+robustness: A critical analysis of out-of-distribution generalization,” in
+Proceedings of the IEEE/CVF International Conference on Computer
+Vision, 2021, pp. 8340–8349.
+[62] C. Feng, Y. Zhong, Z. Jie, X. Chu, H. Ren, X. Wei, W. Xie, and L. Ma,
+“Promptdet: Expand your detector vocabulary with uncurated images,”
+arXiv preprint arXiv:2203.16513, 2022.
+[63] A. Gupta, P. Dollar, and R. Girshick, “Lvis: A dataset for large
+vocabulary instance segmentation,” in Proceedings of the IEEE/CVF
+conference on computer vision and pattern recognition, 2019, pp. 5356–
+5364.
+[64] K. He, G. Gkioxari, P. Doll´ar, and R. Girshick, “Mask r-cnn,” in 2017
+IEEE International Conference on Computer Vision (ICCV), 2017, pp.
+2980–2988.
+[65] M. Xu, Z. Zhang, F. Wei, Y. Lin, Y. Cao, H. Hu, and X. Bai, “A simple
+baseline for zero-shot semantic segmentation with pre-trained vision-
+language model,” arXiv preprint arXiv:2112.14757, 2021.
+[66] H. Caesar, J. Uijlings, and V. Ferrari, “Coco-stuff: Thing and stuff classes
+in context,” in Proceedings of the IEEE conference on computer vision
+and pattern recognition, 2018, pp. 1209–1218.
+[67] B. Cheng, A. Schwing, and A. Kirillov, “Per-pixel classiﬁcation is not all
+you need for semantic segmentation,” Advances in Neural Information
+Processing Systems, vol. 34, pp. 17 864–17 875, 2021.

@@ -1,0 +1,2271 @@
+SOURCE: C:\Users\Garrett\Downloads\2504.13939v1.pdf
+NAME: 2504.13939v1.pdf
+SHA256: 121ea6bca1dc0b3d6fae8701a11b3975161576109ce1abd623c2da025565795d
+TOPIC: other
+PAGES_IN_MANIFEST: 53
+EXTRACTED_CHARS: 120376
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Compendium of Advances in Game Theory:
+Classical, Differential, Algorithmic,
+Non-Archimedean and Quantum Games
+Bourama Toni
+Department of Mathematics
+Howard University, Washington DC 20059
+E-mail: bourama.toni@howard.edu
+April 2025
+Abstract
+This compendium features advances in Game Theory, to include:
+• Classical Game Theory: Cooperative and non-cooperative. Zero-sum and non-
+zero sum games. Potential and Congestion games. Mean Field games. Nash
+Equilibrium, Correlated Nash Equilibrium and Approximate Nash Equilibrium.
+Evolutionary Game Theory
+• Intelligent Game: Differential Game Theory. Algorithm Game Theory and Se-
+curity Games.
+• Quantum Games and Quantumization of classical games such as the Battle of
+the Sexes
+• Non-Archimedean and p-adic game theory and its growing relevancy as the do-
+mains of game-theoretic application expands.
+• p-adic quantum game to leverage and combine the distinguishing features of
+non-Archimedean analysis and quantum information theory. This is a novel
+game-theoretic approach with great potential of application.
+In times of exponential growth of artificial intelligence and machine learning and the
+dawn of post-human mathematical creativity, this compendium is meant to be a refer-
+ence of choice for all game theory researchers.
+Keywords: Game Theory. Non-cooperative games. Nash Equilibrium. Approximate
+Nash Equilibrium. Mean Field Game. Evolution Matrix Game. Battle of the Sexes. Dif-
+ferential Game. Algorithmic Game. Security Games. Non-Archimedean Game. Quantum
+1
+arXiv:2504.13939v1  [math.OC]  15 Apr 2025
+
+
+===== PAGE 2 =====
+
+Advances in Game Theory
+2
+Game. Superposition and Entanglement. Complex Hilbert space. p-adic Hilbert space.
+p-adic quantum game.
+
+
+===== PAGE 3 =====
+
+Advances in Game Theory
+3
+In Memoriam: John F. Nash (1928-2015)
+Towards a concept of Nash Limit Cycle, Stony Book July 2013
+At the July 2013 International Conference on Game Theory at Stony Brook, we were
+fortunate to meet and discuss with the late John Nash some of our game-theoretic ideas, in
+particular, the concept of Nash Limit cycles and its application to socio-cultural evolution.
+His inputs were valuable to us then, as they are today, and we dedicate this work and what
+it is worth to his memory and his everlasting contributions to this old age Theory of Games.
+It has been a privilege to get to know John Nash. His genuine kindness and keen show of
+interest in our game-theoretical work and the STEAM-H series is fondly remembered: he
+so kindly autographed our first two early books.
+
+
+===== PAGE 4 =====
+
+Advances in Game Theory
+4
+OUTLINE
+1. Introduction and Background
+2. Evolutionary Game Theory
+3. Intelligent Game
+4. Differential Game Theory
+5. Algorithmic Game Theory and Security Games
+6. Quantum Game Theory
+7. Non-Archimedean Game Theory
+8. p-Adic Quantum Game Theory
+9. A socio-cultural game model
+10. Concluding Remarks
+11. References
+1
+Introduction and Background
+1.1
+Raison d’ˆetre
+Game Theory has evolved from an intuitive to a formal analysis and understanding of
+interacting entities, be it, organism, animals, programs, social norms, etc. Its underlying
+ideas and raison d’ˆetre transpired throughout history: from the biblical game-theoretic
+story of the Babylonian Talmud 1 Estate Division Problem 2 to the works of Descartes, 3
+1The Talmud, more precisely the Babylonian Talmud, comprises of The Mishna (c. 200 CE), a written
+compendium of Judaism’s Oral Law and The Gemara (c. 500 CE), which is a record of discussions by rabbis
+about the Mishna. It is subdivided into 60 books with the first printed version appearing around 1520. A
+modern English translation has 73 volumes. The Mishna is in Hebrew, but the Gemara is Aramaic; The
+Talmud is thought to be largely incomprehensible without the commentary of the French rabbi Rashi.
+2According to the Babylonian Talmud, a man dies without paying all his three creditors but leaves an
+estate too small to pay his debts. Creditor 1 is owed 100, Creditor 2 is owed 200 and Creditor 3 is owed
+300. If the estate is 100, each creditor gets 33 1/3, If the estate is 200, Creditor 1 gets 50, Creditors 2 and
+3 get 75 each, And finally if the estate is 300, Creditor 1 gets 50, Creditor 2 gets 100, and Creditor 3 gets
+150. The estate division algorithm is based on the legal system’s principles and precedents. The problem was
+completely solved by the mathematician Robert Aumann and Michael Maschler in the 1980s at the Hebrew
+University of Jerusalem.(Brams 1980 and Aumann and Mashler, 1985, Schecter 2012).
+3Descartes’ Cogito ergo sum or ”I Think therefore I am” is connected to the idea of rational decision
+making central to Game Theory: an individual’s choice based on own understanding and assessment of a
+
+
+===== PAGE 5 =====
+
+Advances in Game Theory
+5
+Darwin4, and the teachings of the Chinese warrior philosopher Sun Tzu (Sun Tzu, 1988).
+5.
+Most societies, past and present, have been and are fascinated by game playing and
+gambling, in particular, games of chance or of strategies.
+6 (i.e., outcomes determined
+by chance or by skills and abilities): Dice, Cards, Roulette, Poker, Craps, Lotteries, Spin-
+to-win, Random Prize draws. Useful and practical examples for experiments, games and
+gambling have also contributed to the development of the mathematical theory of Probabil-
+ity. Indeed, there has been some serious scientific excitements and achievements strongly
+related to Games and Gambling; notably, the work of Girolamo Cardano in his The Book
+on Games of Chance around 1520, who also excelled in Chess and Backgammon and other
+dice games; Blaise Pascal and Pierre de Fermat have made foundational contributions to
+probability and gambling questions around 1654, encouraged by their compulsive gentle-
+man gambler friend, Antoine Gombaud, a.k.a the Chevalier de M´er´e7. This has later led
+to the famous Pascal’s wager, considered a game-theoretic approach to the belief in God:
+that is, it is ”probabilistically prudent” to believe in God. (See Packel 2006). More notably,
+Christiaan Huygens around 1657 introduced the concept of expectation in his treatise On
+reasoning in Games of Chance (De Ratiociniis in ludo aleae,
+What exactly is game theory? In essence, Game Theory8 is a mathematical framework
+(American Mathematical Classification code 91A) that allows analysis of strategic decision
+making between multiple entities called the Players. It has all the features of a mathemat-
+ical construct: a concise set of concepts and assumptions, many fundamental theorems,
+and many real-life applications where human and social behaviors are mathematically an-
+alyzed. It has traditionally carries a rationality assumption, however, more concerned with
+the ”pursuit of happiness” by the decision-makers (i.e., not necessarily altruists).
+Game theory or Interactive decision-making was first initiated in the field of microe-
+situation.
+4Evolution ´a la Darwin has been combined with Game Theory to explore and understand how organisms
+evolve and adapt.
+5Sun Tzu, circa 544-496 BCE is mostly known for The Art of War stating:
+Knowing the other and knowing oneself, In one hundred battle no danger
+Not knowing the other and knowing oneself, One victory for one loss
+Not knowing the other and not knowing oneself, In every battle certain defeat
+(S. Tzu in the Denma Translation, Shambala Library 2002)
+6Playing cards appeared in Europe around the tenth century. A precursor of the six-faced die, called
+Astragalus, was found on Sumerian, Assyrian and Egyptian archaeological sites, circa 3600 BCE. Lotteries
+are from the first century Roman Empire.
+7Self-knighted Chevalier de M´er´e, he is a typical french salon theorist known for his essays ”L’honnˆete
+homme” and ”Discours de la vraie honnˆetet´e”
+8Game Theory has been popularized by various means and is the theme of the 2001 Best Picture and Best
+Director, Beautiful Mind, featuring Russell Crowe playing John Nash, the nerdy Princeton student who’s,
+alledgedly, life and dating experience led him to the Nash Equilibrium solution concept that ultimately ended
+in a 1994 Noble Price Award in Economics. (Nasar, 1998)
+
+
+===== PAGE 6 =====
+
+Advances in Game Theory
+6
+conomics. See Theory of Games and Economic Behavior by the mathematician John Von
+Neumann9 and the economist Oscar Morgenstern. The book has a seismic effect on quan-
+titative social sciences (economics, political science and psychology), providing the long-
+awaited mathematical equivalency of mathematical physics.
+Interactive strategic decision-making schemes prevail across most disciplines, leading
+to the expansion of the applicability of game-theoretic methodology over the years to areas
+such as Stock Markets and Financial Management, Military War Games, National Security
+and Anti-terrorism, Bridge games, Hunting Party, Politics, Evolutionary Biology, Com-
+puter Science. The actions/strategies of the players should result in the best possible con-
+sequences or outcomes according to their preferences. (Axelrod, 1984. Bisin et al., 2001.
+Bowles et al. 2004).
+First, let us agree on what a decision-making is. A good related reading is found in the
+book ”Game Theory” by James Webb. (Webb, 2007)
+1.1.1
+Optimum and Rational Decision Making
+In a game play, Decision making actually refers to making optimum decision-making. That
+is, from an available set of courses of action or possible behaviors one first determines the
+outcome of each one of these actions, and then chooses the preferred one, in the sense of
+the one that maximizes a personal utility or payoff, numerical or otherwise (e.g. something
+of great value to one, be it monetary, social norms, etc.). Maximizing/minimizing easily
+translates in a mathematical framework (extremum of a function in basic calculus). There-
+fore, decision-making sets in motion a course of action that leads to an outcome, which is
+certain in the absence of randomness. A payoff function is then determined to associate a
+numerical value with each action. The decision-maker strives to maximize/optimize such
+a payoff. Note that a payoff is ”invariant” under certain changes, the so-called affine trans-
+formation or rule assigning the same value of a payoff π(x) to its affine transformed payoff
+aπ(x)+b. In general, payoffs model individual preferences during the social interactions.
+The so-called Darwinian fitness in Evolutionary game models.
+Uncertainty is an inherent part of any decision-making. We then talk about expected
+outcome/expected payoff, to be represented as a random variable and its associated prob-
+ability distribution. For example, decision-making with respect to the performance of the
+stock market. An uncertain outcome is also called a lottery, which implies a finite proba-
+bility distribution over the set of all payoffs. Of course, randomization is not required to
+maximize one’s payoff; but it can serve as a tie-breaker as seen below in the case of multi-
+ple acceptable outcomes or equilibria. We will refer to a plan of action as a strategy, pure
+in the absence of randomization, and mixed otherwise.
+9Von Neumann’s 1928 paper founded the theory of two-person zero-sum games, making him the mathe-
+matician most closely related to the creation of the theory of games. However, Emile Borel preceded him in
+formulating a theory of games.
+
+
+===== PAGE 7 =====
+
+Advances in Game Theory
+7
+1.2
+Variation on the nature of Games
+A player could be any decision-making entity such as an automaton, a machine, a program,
+a person or an animal, a living cell or a molecule. The term Game refers to in any interac-
+tive situation leading to the sharing of clearly quantifiable benefits, the payoffs/utilities and
+costs. Traditionally, a fundamental premise has been the assumed rationality of all players.
+The strategies may be tightly coupled, strongly correlated (i.e., entangled as in quantum
+strategies), allow superposition (e.g., quantum game) or may allow a probability distribu-
+tion for a random selection (mixed strategies). Strategies termed pure refer to simple and
+consistent action plans specific to a given player (acting with certainty) during a game (e.g.,
+playing rock in the popular rock-paper-scissors game). The continuity of probabilities en-
+sure an infinitely many mixed strategies for the player. A totally mixed strategy implies the
+assignment of strictly positive probability to every pure strategy (also called a degenerate
+mixed strategy with probability one).
+Along with the rationality assumption for every player, goes also the selfishness as-
+sumption. That is, players strive to maximize their self-interest, i.e., the individual payoffs
+during a game. Preferences in game theory may include altruistic motivations, moral prin-
+ciples, social constraints. Oftentimes, any perceived cooperative behavior is transient and
+driven by selfish objectives. However, we distinguish such game called a noncoopera-
+tive/competitive game from cooperative or coalitional game. In the latter game, players
+form coalitions or groups, with sometimes external enforcement, and focusing on, e.g.,
+surplus or profit-sharing among the coalitions.
+Competitive games may also describe the so-called zero-sum games in which the sum
+of the payoffs of all players is zero regardless of their actions/moves/strategies: in its two-
+person version one player’s loss corresponds to another player’s gain. A so-called payoff
+matrix is often used to represent a two-player zero-sum game. In solving such a game, one
+seeks a set of strategies to minimize the maximum loss, the Minimax Theorem or, inversely
+to maximize the minimum payoff, the Maximin Theorem. The solution or outcome is called
+a pure saddle point. The antithesis of such games is the common interest game: players
+have perfectly aligned interests. A particular class of zero-sum games or win-loss game
+scenarios is that of Combinatorial Games.10 in which players alternate in moving. This
+class of games is also benefiting from the blooming development of artificial intelligence
+and deep neural networks. It is typically a two-player game with no hidden information
+(i.e., full disclosure of the game’s position) and no chance elements (i.e., the next position
+of the game is totally determined by a player’s move). There are in general two winning
+conditions along the ”divide and conquer” approach: ”Last move wins” called the Normal
+play or ”last move loses” called the Mis`ere play. See Winning Ways for your Mathematical
+10Initiated around 1901 by Charles Leonard Bouton, the theory of combinatorial game was further devel-
+oped by Roland Percival Sprague and Patrick Michael Grundy in the 1930s, continued with John Milnor and
+Olof Hanner in the 1950s.
+
+
+===== PAGE 8 =====
+
+Advances in Game Theory
+8
+Plays, Berlekamp et al., 1982. Combinatorial Game is rooted in ancient board games (e..g,
+Go, Chess, Checkers) and in the so-called recreational mathematics such as The Tower of
+Hanoi.11. Indeed, mathematically the Tower of Hanoi corresponds to a Hamiltonian Circuit
+on the n-dimensional cube. Other well-known recreational mathematics include the Chi-
+nese Rings, aka Baguenaudier, Cardan’s suspension, Cardano’s rings, Devil’s needle, five
+pillars puzzle and the Chinese I-Ching Hexagrams12. Well-known Combinatorial Games
+include Chess, Checkers, Tic-Tac-Toe, Go and Connect Four. Well-known games but not
+considered combinatorial are Bridge, Backgammon, Poker, Snakes and Ladders.
+Some competitive games such as Chess may feature perfect information to refer to the
+fact that each player is perfectly aware of the previous actions of all other players, including
+of course the initial state of the game in a sequential game (with predefined order). On the
+other hand the game may be an imperfect information one, with some players not accessing
+the entirety of other players’ actions.
+In classical game theory, there are typically three dominant mathematical forms(1) Nor-
+mal Form or Strategic Form Game (SFG) (2) Extensive Form Game (EFG) (3) Coalition
+Form Game (CFG) dealing with options for subsets of players. The SFG consists of play-
+ers making the relevant decisions with the strategies available, the payoffs are the rewards
+contingent upon the actions of all the players in the game. The EFG places the emphasis
+on the timing of the decisions to be made, as well as the information available, and is rep-
+resentable by a decision or game tree. See more details in Fudenberg et al. 1991; Webb
+2007.
+1.2.1
+Normal or Standard Form Game
+The most common form of classical games is the so-called Normal Form/Standard Form:
+all players make decision simultaneously without knowledge of other players’ actions. A
+player controls only their own actions, and is interested only in action profiles that maxi-
+mize their own payoff/utility.
+A formal definition or representation of a Normal Form game is as follows, using the
+terms action and strategy interchangeably, as well as utility and payoff.
+Definition 1.1. A Strategic Normal Form Game is described by a triplet G =
+⟨P,(Si)i∈In,(ui)i∈In⟩, where In = {1,...,n}, and
+1. P is a finite set of the n players Pi=1,...,n
+11Francois-Edouard Anatole Lucas, 1842-1891, is seen as the greatest French recreational mathematician
+and invented the Tower of Hanoi game in 1883 and whose original is the Conservatoire National des Arts et
+M´etiers-Mus´ee National des Techniques. n discs require 2n −1 moves to solve the problem
+12Book of Changes with 64 hexagrams corresponding to nature fundamental forces: the Yin for the 6
+broken lines and the Yang for the 6 unbroken ones.
+
+
+===== PAGE 9 =====
+
+Advances in Game Theory
+9
+2. Si is the non-empty set of pure strategies or available actions for player Pi. The set
+Si can be written as Si = {s1
+1,s2
+i ,...,sα
+i ,...,sni
+i }, where the sα
+i are the pure strategies
+player pi has access to, and ni is the finite number of these pure strategies. (Tradi-
+tionally the payoff functions are real-valued.)
+3. ui : S = ∏Si∈In →F is the utility or payoff function for player Pi. Thus a tuple of
+payoff functions u = (u1,...,un). For u = (u1,...,un) the set of payoffs is given by
+u(S) = (ui(S))i=1,...,n.
+4. The vector s = (s1,...,sn) ∈S denotes the pure strategy/ action profile or outcome
+5. We denote by s−i = (s1,...,si−1,si+1,...,sn) the vector of strategies taken by all
+other players except player Pi. That is, s = (si,s−i). And accordingly S−i = ∏j̸=i Sj
+describes all action profiles for all players except for Pi.
+A ”play” of the game refers to the n-tuple strategy profile or pure state
+G := sα = (sα1
+1 ,...,sαn
+n )
+where player Pi chooses to play the strategy sαi
+i ∈Si, and received a reward or payoff com-
+puted by the payoff function
+ui(sα) = ui(sα1
+1 ,...,sαn
+n )
+The reward or payoff, in general, depends on the strategies played by all the players, un-
+der the rational assumption that each tries to maximize their payoff. Thus a need of a
+compromise or an equilibrium or solution of the game.
+For games of ”complete information” players know the strategy and payoff spaces of
+each other.
+Remark 1.2. Note that, classically, the utility or payoff function is real-valued. The co-
+domain R is endowed with the Euclidean/Archimedean norm/absolute value |.|∞. A recent
+advance, described below, is to consider p-adic/non-Archimedean valued payoff function
+to more effectively address nuances and the possible hierarchy in the payoffs structures.
+That is, the co-domain is the payoff function ui is Qp, the set of p-adic numbers defined
+below, endowed with p-adic norm |.|p. See Gouvˆea 1997.
+Definition 1.3. (Dominant Strategy) A pure strategy/action or value α ∈Si is said to be
+(strictly) dominated by a strategy β ∈Si, ∀i = 1,...,n denoted by α < β when ui(α,s−i) <
+ui(β,s−i).
+Remark 1.4. Dominated strategies/actions/profiles are rationally unjustifiable. However
+removing them in a given game may lead to the emergence of other dominated strategies
+in the subgame, which results inductively in the so-called iteratively dominated strategies.
+Iteratively undominated strategies survive all rounds of elimination by dominance, result-
+ing sometimes in instances of games called dominance solvable where the undominated
+strategies form a singleton.(see Fisher 1922, Fudenberg and Tirole 1991).
+
+
+===== PAGE 10 =====
+
+Advances in Game Theory
+10
+1.2.2
+Solution Concepts
+Most of the time games cannot be solved just by removing dominated strategies. The
+solution concept or equilibrium refers to a balance of players’ strategies in such a way that
+no player has a motive to change unilaterally. The equilibrium is strong if it does not allow
+any group deviation, and it is Pareto efficient or optimal13 if there is no other outcome to
+make all players better off. The rationality assumption indeed forces the appearance of an
+equilibrium solution.
+We then refer to the fundamental solution concept that is needed to capture the steady
+state of play with each player acting optimally given a ”conjecture” about the behavior
+of other players. It is the Nash Equilibrium of the game to characterize strategy profiles
+resilient to unilateral deviations. It is akin to a compromise in a game where every player
+endeavors to maximize their own selfish payoff. Formally
+Definition 1.5. A strategy profile s∗= (s∗
+1,...,s∗
+n) = (s∗
+i ,s∗
+−i) ∈S is a Nash Equilibrium
+(NE) if
+ui(s∗) = ui(s∗
+i ,s∗
+−i) ≥ui(si,s∗−i),
+∀si ∈Si.
+(3.1)
+Remark 1.6.
+• The Nash Equilibrium must be strategically stable to unilateral deviations: No player
+can unilaterally profitably deviate. It is strong if it is stable to group deviations, as to
+mitigate mutation and the impact of mutant players.
+• The Nash Equilibrium exists for a broad class of games as proved by the Nash’s
+famous theorem below. See Nash 1950, 1951, 1953.
+• Some instances of games may be described by admissible mechanisms for coordi-
+nation to ensure emergence of desirable collective behavior with respect to a given
+objective, thus leading to a Nash Equilibrium.
+For example, consider the simple game of the commuting time to get home from
+work which depends not only on the chosen route but also on decisions taken by
+other drivers. A solution concept or a Nash Equilibrium (NE) is: In traffic everyone
+is driving on the right. No single driver (rational) has an interest in driving on the
+left.
+• A NE may result from repeated interactions, even in a game with partial informa-
+tion and primitive decision-making as in the Harper’s 33 Ducks Experiment we here
+recall. (Harper 1982)
+13Vilfredo Pareto, Italian mathematician, defines the efficiency as ”A situation where there is no way to
+rearrange things to make at least one person better off without making anyone else worse off”.
+
+
+===== PAGE 11 =====
+
+Advances in Game Theory
+11
+In the botanic garden of Cambridge University, UK, the biologist David harper ex-
+perimented with a flock of 33 ducks and 2 bread tossers, 20 meters apart feeding the
+ducks at regular intervals. Tosser 1 (the least profitable site) has a frequency of sup-
+ply of 12 pieces of bread per minute whereas Tosser 2 (the most profitable site) has
+a frequency of 24 pieces per minute. After about a minute, the number of ducks at
+the least profitable site stabilizes around 11, with thus 22 ducks at the most profitable
+site, which indicates a Nash equilibrium has been reached: Switching unilaterally to
+another site for a duck would result in getting less food. Indeed the amount of food
+a duck gets does not depend on its choice but also on others’ choice. During a tran-
+sient period, behaving as a typical optimizer most of the ducks rushed to the most
+profitable site, for some to realize they could get more food at the least profitable
+site, and therefore switched site. After switching a few times the ducks stick to a
+given choice. Repeated interactions has led to a Nash Equilibrium in a game where
+the entities, the duck, could hardly qualified as rational players. Such a process has
+been termed ”tˆatonnement. (Iterative adjustments in strategies until equilibrium is
+reached). (Cournot 1838)
+Remark 1.7 (Historical Comments).
+• An intuitive explanation of the concept of Nash equilibrium could be traced back
+to Antoine Augustin Cournot in his Recherches into the Principles of the Theory of
+Wealth in 1838 in which one could find as well an evolutionary or dynamic idea of
+the best response correspondence. From Cournot’s works Francis Ysidro Edgeworth
+in his Mathematical Psychics derived the concept of competitive equilibria in a two-
+players economy. Then Emile Borel, in Alg`ebre et calcul des probabilit´es published
+in Comptes Rendus de l’Acad´emie des Sciences, vol. 185(1927), dealt with mixed
+strategies, probability distributions leading to stable game.
+• However the modern analysis, a milestone in the history of game theory, is accepted
+to have been initiated by John von Neumann (1928) and Oskar Morgenstern in their
+book Theory of Games and Economic Behavior, drawing from which John Nash
+provides us with the modern methodological framework. Von Neumann proved there
+his famous Minimax Theorem for zero-sum games.
+Other seminal works include that of Nash on Nash Equilibrium (Nash, 1951) and on
+Nash Barganining (Nash, 1950), and Shapley on the Shapley Value and games with
+transferable utility (Shapley, 1953, 1967). The work by Luce and Raiffa (1958) is
+by now classical, as many examples traced back to this source, such as Prisoners’
+Dilemma and the Battle of the Sexes. However one of the first formal treatise on
+game theory is by Zermelo (1913), a logician who proved that in the game of Chess
+either White always wins or Black always wins or either a player can always force a
+draw.
+
+
+===== PAGE 12 =====
+
+Advances in Game Theory
+12
+• Classical applications of game theory were in Economics, Behavioral sciences and
+Biology. Game Theory and its impact on the theory of Economics has led to several
+Nobel Prize winnings, starting with the 1072 Nobel Prize to Ken Arrow; followed
+by the 1994 to John Nash, Reinhard Selter, John Harsanyi; then Mirrlees and Vick-
+rey (1996), Sen (1998), Akerlof, Spence and Stiglitz (2001), Aumann and Schelling
+(2005) Hurwicz, Maskin and Myerson (2007) and Roth and Shapley (2012). As a
+consequence, ideas, concepts and formal language of game theory form large parts
+of economics.
+• The most recent applications are related to networked systems as reflected in Online
+advertisement on the Internet, Information evolution, Belief propagation in social
+networks; deployment of distributed passive and active sonars for underwater sensor
+field design. Game can be used indeed to model the interactions taking place in a
+network, with the network nodes, largely interdependent, acting as players competing
+or forming coalition to maximize their quality of service. For instance in the field of
+Signal Processing for communication networks one may design a game to address
+issues such as data security, spectrum sensing in cognitive radio, multimedia resource
+management and image segmentation.
+1.2.3
+Existence and Computation of Equilibrium
+Nash (1951) famously proves that Every finite, noncooperative strategic game of two or
+more players has at least a (possibly mixed) Nash Equilibrium.
+However, this is only an existence result; that is, it does not present the steps to find an
+equilibrium. The best response correspondence is one way for finding a NE.
+For any s−i ∈S−i define the best response correspondence of player Pi as
+Bi(s−i := {si ∈Si
+|
+ui(si,s−i) ≥ui(s′
+i,s−i)
+∀s′
+i ∈Si}
+(1.1)
+A strategy profile s∗is a NE if
+s∗
+i ∈Bi(s−i)
+∀i = 1,...,n.
+In other words, the Nash Equilibria are the fixed points of best-correspondence mapping
+B(s) := (Bi(s−i)i=1,...,n.
+1.2.4
+Mixed Strategy Nash Equilibrium
+Let consider a probability distribution ∆(Si) over the pure strategy set Si. We call σi ∈∆(Si)
+the mixed strategy of player Pi., and σ = (σi)i=1,...,n is the mixed strategy profile. That is,
+σ(si) is the probability assigned to each strategy si.
+
+
+===== PAGE 13 =====
+
+Advances in Game Theory
+13
+The expected payoff/utility is defined as
+˜ui(σi,σ−i) := E(ui) = ∑
+s∈S
+( ∏
+i=1,...,n
+σi(si))ui(s)
+(1.2)
+Therefore
+Definition 1.8. (Mixed NE) A mixed strategy profile σ∗is a Mixed Nash Equilibrium
+(MNE) if
+˜ui(σ∗) ≥˜ui(σi,σ∗
+−i)
+∀i = 1,...,n
+∀σi ∈∆(Si)
+(1.3)
+Remark 1.9. (Pareto-Optimality)
+The NE or any equilibrium is said to be Pareto-inefficient whenever there is another
+strategy profile in the game providing a payoff greater than the equilibrium payoff. This
+constitutes a drawback for considering a NE.
+A strategy profile s∗is therefore considered Pareto-Optimum if there is no other strategy
+profile s such that ui(s) ≥ui(s∗)
+∀i = 1,...,n and ui0(s) > ui0(s∗) for some i0.
+That is to say that at a Pareto-Optimum NE, the payoff to one player cannot be in-
+creased without decreasing the payoff to at least one other player. A classic example of an
+inefficient NE is in the well-known Prisoner’s Dilemma: The unique NE is Pareto inferior:
+indeed, if both players choose (cooperate, cooperate), they would both get a higher payoff.
+In addition to these characteristics an equilibrium solution may well feature other so-
+cially sounding characteristics, such as a maximizer of social welfare, originated in the
+application of game theory to economics. (Debreu 1952). Indeed
+Definition 1.10. A strategy profile s∗is called social optimum if it satisfies s∗∈
+argmaxs∈S ∑i=1,...,n ui(s)
+As one of the most important solution concepts, the efficiency of the Nash Equilibrium
+has to be constantly assessed. It can also be measured using the following concept of Price
+of Anarchy (PoA) defined as
+PoA := maxs∈S ∑i=1,...,n ui(s)
+mins∈S∗∑i=1,...,n ui(s),
+(1.4)
+where S∗is the set of all Nash Equilibria in the game.
+That is to say that the Price of Anarchy measures the performance loss of the worse
+NE when compared to a socially optimum strategy. The efficiency of the NE is higher
+whenever the PoA is closer to 1.
+Mechanism Design refers to a process of improving the NE efficiency by transforming
+the game while keeping the NE, noting, for instance, that payoffs are invariant under affine
+transformation. Of course, one may also improve efficiency by modifying the solution
+
+
+===== PAGE 14 =====
+
+Advances in Game Theory
+14
+concept with the game unchanged, Such modification may refer to equilibrium concept
+such as Correlated Equilibrium (CE) or the Nash Bargaining Solution(NBS), both here
+recalled, See also Nash 1951 and Aumann 1959 in the references.
+Definition 1.11. (Correlated Equilibrium)
+A Correlated Equilibrium is a joint probability distribution σ∗∈∆(S) satisfying
+∑
+s−i∈S−i
+σ∗(si,si)ui(si,s−i) ≥∑
+s−i∈S−i
+σ∗(s′
+i,si)ui(s′
+i,s−i),
+(1.5)
+where i = 1,...,n and s′
+i ∈Si.
+See more details in Aumann’s work.(Aumann 1959): A Traffic light with its 3 distinct
+alternating colors of red, yellow and green, acts as a trusted neutral third party coordinat-
+ing device, is considered as a simple example of correlated equilibrium: no driver has an
+incentive to disobey a traffic light while everyone else is following it. It serves as a joint
+probability distribution correlating the actions of all drivers, with a high probability of one
+driver seeing green while the other driver sees red.
+The CE is said to be Coarse if it requires an a-priori commitment to follow the given
+recommendation, e.g., getting a driving license implies an a-priori commitment to obey
+a traffic light while driving. We indicate below how entanglement of quantum strategies
+could be considered strong non-classical correlation between strategies.
+Seeking an alternate efficient may also lead to the so-called Nash Bargaining Solu-
+tion(NBS) defined here for a two-player game as
+Definition 1.12. (Nash Bargaining Solution) (NBS)
+The Nash Bargaining Solution is the unique Pareto-Optimal solution to
+max
+(u1,u2)∈U |(u1 −λ1)(u2 −λ2)
+(1.6)
+subject to
+u1 ≥λ1,
+u2 ≥λ2,
+(1.7)
+where U is a closed convex set of utility points. The product (u1 −λ1)(u2 −λ2) is called
+the Nash product.
+1.2.5
+Potential and Congestion games
+Many game scenarios are concerned with finding a pure Nash equilibrium. There are two
+well-known classes of games which always possess at least one pure Nash equilibrium. We
+recall the following result in the case of infinite strategy set games,
+Theorem 1.13. (Debreu, Fan, Glicksberg) Consider a strategic form game with an infinite
+strategy set such that
+
+
+===== PAGE 15 =====
+
+Advances in Game Theory
+15
+1. Si is convex and compact
+2. ui(si,s−i) is continuous in s−i, continuous and quasiconcave in si.
+Then the game has a pure Nash Equilibrium.
+See proof and more details in Debreu, Fan or Glickberg 1952
+Definition 1.14. (Potential Games)
+A game is a potential game if there exists a potential function Φ, real-valued over the
+strategy set S such that for every player Pi and for every strategy profile s = (si,s−i) and
+every strategy s′
+i we have
+Φ(si,s−i)−Φ(s′
+i,s−i) = ui(si,s−i)−(s′
+i,s−i)
+(1.8)
+That is, in potential games the change in the player’s utility upon switching of strategy
+remains the same as the change in the potential function. (Rosenthal 1973).
+It was then proved that
+Theorem 1.15. Every potential game has at least one pure Nash equilibrium, namely the
+strategy that maximizes the potential function Φ.
+Here also there is no indication on how to determine that pure equilibrium. However,
+the proof of this theorem reveals that the best response dynamics leads to finding the pure
+Nash equilibrium, without saying much about the number of steps. That is
+Theorem 1.16. In any finite potential game, best-response dynamics always converge to a
+pure Nash equilibrium.
+Definition 1.17. (Congestion Games)
+A congestion game is defined by a finite set P of n players, a finite set S of resources.
+Each player Pi has a set Si ⊂S of allowable strategies. For each resource ri ∈S and assuming
+xj players using r j, there is a load dependent cost function cj(xj) so that the total cost to a
+player Pi is ∑j∈Si cj(xj).
+The simplest example of congestion game is the non-atomic network routing game. It
+was proved that
+Theorem 1.18. (Rosenthal 1973) Every congestion game is a potential game
+The implication is, therefore, that every congestion game has a pure Nash found using
+best response dynamics.
+
+
+===== PAGE 16 =====
+
+Advances in Game Theory
+16
+1.2.6
+Mean Field Game
+The study of decision-making in large population of interacting agents is much more in-
+volved than in the above scenarios, and it is the subject of the sub-game theory of Mean
+Field Game (MFG), introduced by Jean-Michel Lasry and Pierre-Louis Lions and others in
+the 2000s. (Lions and Lasry, 2007). Its focus is on the collective or average behavior of the
+game population rather than the individual one.
+The Hamilton-Jacobi-Bellam equation and the Fokker-Planck equations are some of
+the most common equations studied in MFG, respectively addressing the optimal control
+of every single player and the evolution over time of the distribution of players. (Djehiche
+et al., 2017). These fundamental equations of MFG have led to some interesting insights
+on existence and uniqueness conditions for equilibria. They are respectively
+−∂tu(x,t)+H(x,∇u) = f(x,m)
+(Hamilton-Jacobi-Bellam)
+where u(x,t) is the value function, H the Hamiltonian and f(x,m) the cost function in
+terms of population density m(x,t). It is considered a ”backward PDE”.
+∂tm−∇×(m∇Hp(x,∇u)) = 0,
+((Fokker-Planck)
+with Hp the gradient of the Hamiltonian with respect to momentum accounting for
+the drift in the players dynamics. It is considered a ”forward PDE” on the population
+distribution.
+Solutions methods are varied, and oftentimes ad hoc, and include: fixed-point tech-
+niques. Variational schemes (convex optimization), and of course, Numerical schemes
+(Finite Difference, Finite Elements, neural-network-based solvers).
+The following Fixed Point Theorems are widely used in MFG:
+Theorem 1.19. (Schauder Fixed Point Theorem)(Schauder, 1930)
+If X is a Banach space and T : X →X is a compact, continuous operator mapping a
+convex, closed, and bounded subset of X into itself, then T has a fixed point.
+and also
+Theorem 1.20. (Banach Fixed Point Theorem) (Banach, 1922)
+If (X,d) is a complete metric space and T : X →X is a contraction mapping (i.e., there
+exists 0 ≤c < 1 such that d(T(x),T(y)) ≤cd(x,y) for all x,y ∈X), then T has a unique
+fixed point x∗such that T(x∗) = x∗.
+In some notable recent developments, MFG provides an ideal framework for modeling
+financial markets and resource allocation, traffic flow and communication networks, epi-
+demics, and multi-agent reinforcement learning and swarm intelligence. (Yves, 2020 and
+Carmona, 2020).
+
+
+===== PAGE 17 =====
+
+Advances in Game Theory
+17
+MFG has been experiencin growing relevance in analyzing and proposing equilibrium
+solutions for complex systems with large numbers of interactive decision-makers, lever-
+aging powerful computational algorithms. It has been extended to the so-called Ergodic
+MFG to investigate long-term behavior in large population interactive decision-making,
+with time-independent solution equilibrium.
+1.2.7
+Approximate Nash Equilibrium
+Recall that Nash’s famous theorem is only an existence theorem about Nash Equilibrium
+(NE), based on Brouwer and Kakutani’s fixed point theorems, respectively recalled as
+Theorem 1.21. (Kakutani Fixed Point Theorem) (Kakutani, 1941)
+Let K ⊂Rn be a compact and convex subset and F : K →2K a mapping into the set of
+compact and convex subsets of K which is upper semi-continuous14 in every x ∈K, then F
+possesses a fixed point, i.e., there is some ˆx ∈K with ˆx ∈F(ˆx).
+It is a generalization of the Brouwer Fixed Point Theorem stating:
+Theorem 1.22. (Brouwer, 1911)
+Every continuous mapping of a convex and compact subset of an n-dimensional Eu-
+clidean space into itself.
+The computation of the NE remains challenging and complex even with the advances
+in computational methods assisted by AI/ML. To date no efficient algorithm is known.
+Known algorithms include:
+• Regret Minimization15 (no-regret learning): strategies are adjusted taking into ac-
+count players past performance to minimize regret
+• Reinforcement Learning: Decision-making through interactions with environment to
+include merit-based rewards/penalties to maximize cumulative rewards over time.
+• Linear Programming, in particular, for zero-sum games, in an attempt to compute
+near-optimal strategies: determine optimal solution to problems with linear relation-
+ships, constraints and objective function (e.g., maximize profit and minimize cost)
+As it is often the case in mathematics, one way around the problem has been the notion of
+Approximate Nash Equilibrium (ANE) to some ε accuracy. That is, for a game in a pure or
+14F is upper semi-continuous in x ∈K, if ∀(xk)k∈N ∈K
+xk →x and ∀(yk)k∈N ∈K,
+yk ∈F(xk),
+yk →y
+then y ∈F(x).
+15Popularized by Jeff Bezos after leaving his well-paid hedge fund job to start Amazon, as he might have
+regretted not pursuing his entrepreneurial vision.
+
+
+===== PAGE 18 =====
+
+Advances in Game Theory
+18
+mixed normal form, one would like to evaluate a minimal tolerance value to express how
+far a strategy profile ˆs is from the exact NE s∗whose existence is guaranteed in the Nash
+Existence Theorem. In other words,
+Definition 1.23. A strategy profile ˆs = (ˆsi, ˆs=i) is an ε−Nash Equilibrium (ε ≥0) if no
+unilateral deviation for the exact NE s∗leads to an expected payoff gain of more that ε.
+Mathematically,
+ui(ˆs) ≥ui(si, ˆs−i)−ε,
+∀i = 1,...,n
+∀si ∈Si
+(1.9)
+Due to the intractability of computing Nash equilibria, approximations seem more prac-
+tical and feasible, as it is in general in numerical analysis or approximation theory. More-
+over, in real-world scenarios, games of chance or games of strategy, agents/players act
+optimally within a ”reasonable” margin error, despise the ”rationality” assumption.
+We now turn to one of the most important class of games.
+2
+Evolutionary Game Theory
+2.1
+Introduction and Tenets of EGT
+Evolutionary Game Theory (EGT)16 was adapted from the biological evolution theory and
+developed the mathematical theory of Darwinian evolution, providing the most promising
+applications of the theory of games: it has a profound impact on social and behavioral
+sciences from economics to psychology to linguistics and language evolution to learning
+and cooperation in agent-based systems (origin of social norms and cultural trends). EGT
+contributes to addressing questions such as whether a fly, a fig tree or the Harper experi-
+ment ducks, all be decision-makers evaluating all possible outcomes to select their optimal
+strategy for ”success”.
+From the early works of Smith and Price statements, the subsequent theory of evolution
+was based on games of selfish genes rather than considering organisms acting for the good
+of the species. (Smith, 1982)
+We complete this introduction of EGT with some quotes from Malthus and Darwin T.R.
+Malthus:Through the animal and vegetable kingdom, nature has scattered the seeds of life
+abroad with the most profuse and liberal hand; but has been comparatively sparing in the
+room and nourishment necessary to rear them.
+To which, Darwin reacted: Fifteen months after I had begun my systematic enquiry,
+I happened to read for amusement ”Malthus on Population”... it at once struck me that
+16EGT first appeared in the work ”The Logic of Animal Conflict” of Maynard Smith, a mathematical
+biologist and George Smith, attempting to understand ritualized animal behavior.
+
+
+===== PAGE 19 =====
+
+Advances in Game Theory
+19
+... favorable variation would tend to be preserved and unfavorable ones to be destroyed.
+Here, then, I had at last got a theory by which to work
+Remark 2.1. EGT mainly considers a large population of individuals, the players in the
+broader sense. These players Pi have a finite number N of strategies si=1,...,n each of which
+has a frequency or a probability of occurrence that changes over time in response to the de-
+cisions of all the other players under the principle that individuals switch to those strategies
+with better payoffs from poorly performing strategies.
+The changes in frequency of the strategies in the population are described by a proba-
+bility distribution ∆(S) on the finite set S = (si=1,...,n) of the strategies.
+2.2
+Evolution Matrix Game
+Consider a large population whose individuals have n strategies si ∈S for interaction with
+each other, together with a probability distribution ∆(S) over the finite set of strategies.
+That is, let pi ∈[0,1] ⊂R, be the probability for strategic value si to be chosen. The
+vector of probabilities or frequencies p = (p1,...,sn) ∈[0,1]n ⊂Rn describes a state of the
+population as well as a behavioral strategy profile , with the components si satisfying the
+probability constraint ∑i pi = 1. The state vectors p = (pi=1,...,n lies on the (n-1) simplex
+space of strategies
+∆= {s = (p1,..., pn) ∈Rn
+|
+0 ≤pi ≤1, ∑
+i
+pi = 1}
+(2.1)
+compact and convex spanned by the set of vectors ei of the standard basis of the Eu-
+clidean space Rn.
+ei = (0,...,0,1i,0,...,0),
+i = 1,...,n.
+(2.2)
+Remark 2.2.
+• Pure populations states are given by the corners vectors of the standard Euclidean ba-
+sis ei = (0,...,0,1i,0,...,0),i = 1,...,n. These states are also called homogeneous.
+• Note that the probability pi assigned to strategy si changes with respect to payoffs by
+learning, copying, inheriting etc. And in turn payoffs are function of the probabilities
+yielding a feedback loop dynamic. The difference hi(s) has been identified in certain
+”game dynamics” with a relative increase of the frequency.
+• Strategies with higher payoffs reproduce faster. Consequently individuals have a
+tendency to vary the probability assigned to a core value based on some perceived
+relative advantage.
+
+
+===== PAGE 20 =====
+
+Advances in Game Theory
+20
+• Subscribing to competing strategic values lead to the emergence of mutant sub-
+groups, with the by-products of the appearance of a variety of life forms, beliefs,
+cultures, languages, practices or techniques.
+• In contrast to other types of dynamics such as Replicator, Replicator-Mutator, or
+Logit Dynamics, any kind of revision protocol is described by changes in the values
+of the probability assigned to each strategy, not by switching of strategy. Successful
+strategies are represented by ”successful individuals” and could be learned (imitated),
+possibly inherited. (Hofbauer et al., 1979, 1998, 2003).
+The interaction between an si-individual and an s j-individual results in a pay-
+off/reward/utility denoted by ai j ∈R. Therefore all the payoffs form the evolution payoff
+matrix
+A = (ai j)1≤i,j≤n
+(2.3)
+defining the game as an evolution matrix game. Based on the context, the real entries
+of this n×n matrix could be assumed to satisfy various properties of matrices. That is, the
+matrix A could be symmetric, i.e., A = AT; skew-symmetric, A = −AT; cyclic symmetric
+(Toeplitz circulant with indices counted cyclically modulo n); or a banded matrix (sparse
+with non-zero entries confined to a diagonal band). These features may help to further
+analyze the matrix
+Accordingly we define a payoff or utility function u = (u1,...,un) : ∆⊂[0,1]n →Rn,
+also called the payoff vector field.
+Definition 2.3.
+1. Given a population state determined by the probability vector p = (p1,..., pn) ∈∆,
+the expected payoff of an si-player is defined as
+ui(p) = eiApT =
+n
+∑
+j=1
+ai jpj = (Ap)i.
+(2.4)
+The payoff functions ui are continuous linear functions.
+2. The average payoff/utility in the population state p is given by
+¯u(p) = pApT = ∑
+1≤i,j≤n
+piAp j.
+(2.5)
+
+
+===== PAGE 21 =====
+
+Advances in Game Theory
+21
+3. We denote by
+hi(p) = ui(p)−¯u(p),
+(2.6)
+that is, the excess payoff between the individual expected payoff and the average pay-
+off in the population state, which actually impacts the frequency and the probability
+value of a given strategy.
+Note that the sign of excess payoff hi(p) for the strategy si in the population state p
+determine its variation in frequency as well as its corresponding probability. In the standard
+or regular population state p each strategy si receives a nonzero probability, that is, pi ∈
+(0,1). We denote for a general n the support of a state p by
+supp(p) = {i ∈{1,...,n}|
+pi > 0}
+We now define the equilibrium of such an evolutionary game.
+Definition 2.4. A population state p∗= (p∗
+1,..., p∗
+n) ∈∆is called a Nash Equilibrium,
+denoted NE, if
+¯u(p∗) = p∗Ap∗T ≥pAp∗T,
+∀p ∈∆.
+(2.7)
+Equivalently we have
+¯u(p∗) = p∗Ap∗= maxi=1,...,nui(p∗)
+ui(p∗) = ui(p∗
+i , p∗
+−i) ≥u(pi, p∗
+−i)
+where again
+ui(pi, p∗
+−i) = ui(p∗
+1,..., p∗
+i−1, pi, p∗
+i+1,..., p∗
+n),
+∀pi ∈∆i = [0,1].
+Remark 2.5 (Interpretation). In the Nash Equilibrium state p∗the unilateral change of the
+probability of a single strategy does not lead to a higher payoff. Under the rationality
+assumption of the game one would expect such a state to be maintained. That is not in
+general the case because individuals do not always behave rationally. Deviations are ex-
+pected dictated by changes in preferences, and the stability of the Nash Equilibrium state
+p∗is not guaranteed. We are therefore interested in dynamic conditions that could ensure
+the evolutionary stability of that equilibrium as defined next.
+Definition 2.6 (Evolutionary Stability). A Nash Equilibrium state p∗∈∆is evolutionarily
+stable if
+¯u(p∗) = p∗Ap∗= p0Ap∗T
+for some p0 ∈∆, p0̸ = p∗
+(2.8)
+implies
+¯u(p0) = p0Ap0 < p∗ApT
+0 .
+(2.9)
+
+
+===== PAGE 22 =====
+
+Advances in Game Theory
+22
+That is, if the same payoff of the NE state p∗could be achieved in some other state
+p0, then this other state cannot be a NE state. Conditions are needed to characterize dy-
+namically both states, necessary and/or sufficient conditions. Here are some results widely
+proved in the literature on Evolutionary Game Theory. See for instance Hofbauer and Sig-
+mund 1998 or Hofbauer and Sigmund 2003.
+• Let p∗∈∆be a NE state with support supp(p∗). Then we get
+ui(p∗) = ¯u(p∗)
+∀i ∈supp(p∗)
+In a NE state, the individual expected payoff is the same as the average in the state
+for the nonzero probabilities making the NE state.
+• As indicated above the payoff functions ui are continuous linear functions on the (n-
+1)-simplex ∆, a convex compact subset of Rn. This ensures ∀p∗∈∆, ∃˜pi ∈∆i = [0,1],
+such that
+ui( ˜pi, p∗
+−i) ≥ui(pi, p∗
+−i)
+|
+∀pi ∈∆i
+Remark 2.7. The population game as described above is so far in a static form. Players
+as rational decision-makers adapt their strategies over time by varying the probabilities
+assigned to each strategy for a more efficient distribution of their preferences and behaviors.
+Indeed strategies with higher payoff/rewards spread quickly in the population through, e.g.,
+learning, copying/imitating. Payoffs depend on the frequencies/probabilities of strategy in
+the population, which themselves change according to the payoffs/rewards, resulting in
+a feedback loop dynamic characterizing the evolution of the population. We therefore
+introduce a dynamic in the game to account for the changes over time of the probability
+distribution p(t) = (pi(t))i=1,...,n
+2.2.1
+Towards the Replicator Dynamics
+The per capita growth rate of the time-continuous dependent probability pi(t) is the loga-
+rithm derivative
+d(log(pi(t)))
+dt
+= ˙pi
+pi
+(2.10)
+is determined by the difference between the expected payoff to the core value Ai and the
+average payoff to the population state, leading to the time-continuous dynamical system or
+Replicator Dynamics (RD)
+˙pi(t)
+pi
+= hi(p) = ui(p)−¯u(p),
+(2.11)
+
+
+===== PAGE 23 =====
+
+Advances in Game Theory
+23
+or equivalently
+˙pi(t) = pi(ui(p)−¯u(p)) = pi((Ap)i −pAPT) = gi(p),
+(2.12)
+Remark 2.8.
+1. This is a system of differential equations for i = 1,...,n It appears in various ar-
+eas such as population genetics, chemical networks, and is famously known as the
+replicator dynamics17 introduced by Taylor and Jonker (1978) and coined as such by
+Schuster and Sigmund (1983).
+2. Under the constraint ∑n
+i=1 pi(t) = 1 the system of equations actually reduces to (n-1)
+differential equations we analyze on a (n-1)-simplex.
+3. Moreover adding a constant to a column entries of the payoff matrix A does not
+change the equations and its dynamic properties. One may then set the diagonal
+entries to zeros, or set the last row of A to zero in analyzing the dynamics. Such
+simplifications are indeed undertaken in practice.
+4. The well-defined power product V(p) = ∏i pαi
+i satisfies
+˙V = V ∑αi[(Ap)i −pApT].
+(2.13)
+5. The frequency of a pure strategy in the society as given by the probability in-
+creases when it has above average utility/payoff. Individuals have limited and lo-
+calized knowledge of the whole system, according to the distribution of information.
+Some strategies or core values could become extinct as time goes to infinity. In-
+deed whenever a core value si is recursively strongly dominated as defined above, it
+will not survive the evolution. That is, for the assigned probability pi(t), we have
+limt→∞pi(t) = 0. The corresponding core value therefore goes extinct. This process
+might explain the steady variation of strategic values and norms.
+Fundamentally it is shown, e.g., in Weibull, 1995 that the mean average payoff or utility
+of a population state increases along any trajectory of the evolution equation (RD) giving
+by the equation
+˙¯u = 2
+n
+∑
+i=1
+pi(ui(p)−¯u)2.
+(2.14)
+17A replicator is an entity with the means to make accurate copies of itself. It can be a gene, an organism,
+a belief, a technique, a convention, a cultural norm.
+
+
+===== PAGE 24 =====
+
+Advances in Game Theory
+24
+It is similar to a result by the biologist Fisher with respect to Natural Selection. (Fisher
+1922)
+We analyze the system on the unit (n-1)-simplex subset of Rn, and the state space of the
+vectors of probabilities. It is actually a cubic polynomial dynamic, whose class has been
+extensively investigated. We denoted ˙∆= int(∆) the interior of the simplex given by the
+set
+˙∆:= int(∆) = {p = (p1,..., pn)|
+pi > 0
+∀i = 1,...,n}.
+(2.15)
+The boundary faces are denoted by ∂∆and defined as
+∂∆(J) = {p ∈∆: pi = 0,
+∀i ∈J},
+(2.16)
+where J is any nontrivial subset of {1,...,n}. Note that the hyperplanes ∑pi = 1 and xi = 0
+are invariant, as well as the simplex faces. See Weibull 1995, Hofbauer et al. 2003.
+The rest points are the zeros of g(p) = (gi(p)) = 0. That is, points p ∈∆such that
+(Ap)i = pApT, for all i ∈supp(x). Thus an interior rest point is a solution of the system of
+linear equations
+(Ap)1 = (Ap)2 = ... = (Ap)n.
+(2.17)
+The following so-called Folk Theorem of Evolutionary Game Theory contains all relevant
+results of the Replicator Dynamics.
+Theorem 2.9.
+1. If p∗is a Nash Equilibrium then it is a rest point for (RD)
+2. If p∗is an evolutionarily stable NE then it is asymptotically stable for (RD) globally
+if p∗is interior.
+3. If the rest point ˆp is stable then it is a Nash Equilibrium
+4. Every interior rest point ˆp ∈˙∆is a Nash Equilibrium
+5. If a rest point ˆp for (RD) is also the forward limit point of an interior orbit x(t) of
+(RD), i.e., x(t) ∈˙∆= int(∆) then ˆp is a Nash Equilibrium.
+Remark 2.10. The converse is not true in the Folk Theorem of Evolutionary Game Theory.
+Additional important well-known results (Hofbauer et al. 2003) of EGT are summa-
+rized as follows.
+Remark 2.11. For a boundary rest point ˆp the difference hi( ˆp) = (A ˆp)i −ˆpA ˆpT is also an
+eigenvalue λ ˆp for the Jacobian J( ˆp) with an eigenvector transversal to the face ˆpi = 0. That
+entails A rest point ˆp for the evolution equation (RD)is a Nash Equilibrium if and only if
+its transversal eigenvalues are non-positive.
+
+
+===== PAGE 25 =====
+
+Advances in Game Theory
+25
+Another important question is the following: Are these strategies permanent and resis-
+tant to shocks of any nature and size, random or otherwise? It amounts to the notion of
+permanence or self-sustained for the replicator dynamics in the sense:
+Definition 2.12. The evolution equation (A ) is self-sustained if ∃a compact set K ⊂int(∆)
+such that ∀x ∈int(∆) ∃a real time T such that p(t) ∈K
+∀t > T.
+It then results
+Theorem 2.13. If the evolution equation (RD) is self-sustained then it has a unique rest
+p∗in the interior ˙∆which is therefore the unique national Nash Equilibrium NEA.
+Moreover along each interior orbit p(t) the time averages converge to p∗
+¯ai := 1
+T
+Z T
+0 pi(t)dt −→p∗
+i ,
+(2.18)
+as T →∞, and i = 1,...,n.
+The system is said to be ergodic. See again Hofbauer et al. 2003
+Consequently, if an interior orbit p(t) has a boundary ω−limit point the time average
+need not converge. And every orbit converges to the boundary ∂∆in the absence of an
+interior rest point.
+It will be very interesting to analyze the dynamics of these subgames (i.e., using a
+reduced number of pure strategies) and their relation to the overall dynamics, with the
+possibility of appearance of special dynamics such as limit cycles.
+Remark 2.14. Before presenting in the following sections on the most recent advances in
+game theory, we summarize here the most salient characteristics of the Classical Game
+Theory
+2.3
+Principles of Classical Game Theory
+We recall first the three most common models of classical game theory, widely described
+and studied in most books on game theory:
+1. The Prisoner’s Dilemma (PD): This is a paradigm of noncooperative game, which
+mathematically models how players’ mutual cooperation with a better collective
+outcome/payoff is not a Nash Equilibrium of the game. But instead, mutual be-
+trayal/defection leads to the unique Nash Equilibrium, which is not event Pareto-
+optimal. That is, the tension between individual rationality and collective benefits.
+Its applications include Price Wars and Trade Agreements, Cartels operations, Arms
+races, Plea Bargains, Machine Learning and Artificial Intelligence Ethics. The PD
+has the following general payoff matrix
+
+
+===== PAGE 26 =====
+
+Advances in Game Theory
+26
+Column Prisoner
+C
+D
+Row Prisoner
+C
+(R,R)
+(S,T)
+D
+(T,S)
+(P,P)
+with T > R > P > S, and classically, T is the temptation to defect, R the reward for
+mutual cooperation, P the punishment for defection, and S the so-called ”sucker”’s
+payoff to the player who defects while the other cooperates.
+2. Matching Pennies: This models zero-sum games with no pure Nash Equilibrium,
+with the typicall payoff
+Column Player
+H
+T
+Row Player
+H
+(1,−1)
+(−1,1)
+T
+(−1,1)
+(−1,−1)
+The optimal strategy is mixed, i.e., randomization with equal probability, leading
+a mixed Nash Equilibrium. Its applications include Markets Competition, Bidding
+Wars, Hacker Vs. Defender, Submarine warfare, and Soccer Penalty Kicks.
+3. The Battle of the Sexes: A paradigm for coordination games, with a payoff matrix
+such as Players with conflicting individual preferences benefits from being together.
+Husband
+O
+F
+Wife
+O
+(3,2)
+(0,0)
+F
+(0,0)
+(2,3)
+It has two pure Nash Equilibria and one mixed Nash Equilibrium. It can be applied
+to Communication and Negotiation scenarios, Trade Agreements Military Alliances,
+Business and Technology Standards,
+Remark 2.15. As presented in the subsequent sections, these games will greatly benefit
+from straight quantumization and p-adic quantumization as described below.
+Classical game theory, in particular, in its multi-player strategic form, mathematically
+describes the strategic interaction, the game, conflictual or cooperative, between two or
+more entities, the players. A player’s pure strategies refer to their ability to interact with the
+
+
+===== PAGE 27 =====
+
+Advances in Game Theory
+27
+other players, and their stakes in the game are their payoffs or utilities, which, as rational
+entity, they seek to optimize/maximize, consistent with some preferences ordering over
+their payoffs.
+A game play calls for the choice of a pure strategy by each player, leading to a tuple of
+pure strategies, the pure strategy profile, which determines the player’s payoff, under the
+assumption that each player’s choice of pure strategy is indeed their best response to the
+others’ choice. The outcome of choosing and using such pure best response strategy is the
+pure strategy Nash Equilibrium (PNE), a fundamental goal of multi-player game theory.
+Importantly, the appearance, if any, (as it may not even exist) of a PNE does not imply
+uniqueness or optimality. Players may (and in general, they must) therefore extend their
+strategy set to include mixed strategies, (von Neumann) a randomization between their
+pure strategies through an efficient probability distribution over the pure strategy set, and
+yielding expected payoffs.
+A fundamental result for the strategic form (with a finite strategy set) multi-player game
+is Nash’s famous theorem, we recall as
+Theorem 2.16. (Nash Existence Theorem) If each player in a multiplayer game (two or
+more players) has a finite number of pure strategies, then the game has a Nash Equilibrium
+(not necessarily unique) in (possibly) mixed strategies.
+The extension of a game strategy or payoff profile can take several possible directions.
+In the classical case, the co-domain of the payoff function is the real numbers field, R,
+which can be switched to the p-adic numbers field Qp described below. Another possible
+extension, exposed below, is the use of quantum strategies, initiated by Meyer in 1999.
+Additional extensions are also presented below in the sections on Intelligent Games and
+Non-Archimedean or p-adic Games.
+3
+Intelligent Game Theory
+In addition to the above categories of games, the so-called Intelligent Game Theory (IGT)
+is a fairly recent extension. It combines game theory with the advancement of machine
+learning (ML), artificial intelligence (AI) and computational methods to improve decision-
+making in strategic environments, to learn, adapt and optimize accordingly. This leads to
+applications in robotics, autonomous systems, multi-agents systems and cybersecurity and
+many other emerging areas.
+3.1
+Multi-Agents Systems and Learning in Game theory
+Constructing agents that exhibit intelligent behavior is an expanding endeavor in research
+on computer systems, artificial intelligence, agent-based software development. So intelli-
+
+
+===== PAGE 28 =====
+
+Advances in Game Theory
+28
+gent agents refer to smart programs able to learn from their environments and user interac-
+tions to perform tasks and make their own decisions in order to maximize overall benefits
+(utility-based agents), to achieve a common goal (multi agents in transportation systems,
+robotics, social networks, ...).
+Intelligent Game Theory aims at designing efficient strategies for such agents to lever-
+age their own decisions against the actions of other agents in a dynamic and potentially
+adversarial environment.
+Through Reinforcement Learning, these agents learn optimal strategies using trials and
+errors, rewards and penalty in order to continuously adapt their strategies and optimize
+outcomes. This is especially useful in competitive games, traffic management, network
+optimization.
+To handle high-dimensional state spaces and higher order complexity the intelligent
+agents approximate complex game-theoretic models using advanced ML techniques such
+as deep neural networks.
+It goes without saying that intelligent agents operate under conditions of uncertainty
+or incomplete information. Bayesian game theory, approximate inference methods, belief-
+based learning assist these agents to optimize tier strategies in such environments. AI-
+driven strategies can help predict and optimize outcomes including in iterated, repeated
+and incomplete games,
+This is to say that there are ample and varied opportunities to apply Intelligent Game
+Theory. We name here the following:
+• Social Networks: we now live in the age of expanding social networks on platforms
+such as YouTube, Instagram, Facebook, X/Twitter, Tik-Tok. AI assisted Game The-
+ory is used to model interactions such as the so-called reputation systems where
+the actions and behaviors of others influence and impact sometimes negatively most
+users’ behavior. Combining game-theoretic models with AI assisted recommenda-
+tion systems and sentiment analysis will help predict and influence user behavior.
+• Healthcare: This is one important area of application of Intelligent Game Theory.
+Decision-making systems involve a variety of stakeholders: patients, doctors and
+their medical assistants, medical insurers.
+Here intelligent agents learn optimal
+strategies for resource allocation in medical treatments. This will lead to a com-
+plete and positive overhaul of the healthcare system, in particular, in countries with
+no universal efficient healthcare system.
+• Economic markets: Game theory is being assisted by machine learning (ML) and AI
+to analyze auctions, pricing strategies, market competition for fairness and efficiency,
+prediction of market movements and optimization of resource distribution in supply
+chains.
+
+
+===== PAGE 29 =====
+
+Advances in Game Theory
+29
+• Cybersecurity: This is certainly a timely area of application. IGT efficiently models
+interactions between attackers and defenders, with optimal defense strategies against
+potential cyber attacks to predict and mitigate threats in intrusion detection systems.
+Of particular importance is the design of effective protocols and decision-making
+mechanisms in adversarial security settings, including airport and seaport patrols on
+the models of algorithmic game-theoretic models for K9-patrols at LAX and national
+parks protection against poachers.
+• Autonomy: Game-theoretic models are definitely useful for autonomous vehicles to
+avoid collision, optimize traffic flow, negotiate with other vehicles. Task allocation
+and path planning problems for multi-robot systems can be solved through intelligent
+cooperative game theory. Overall, coordination and decision-making of autonomous
+agents in multi-agent environments greatly benefit from the development of intelli-
+gent game theory.
+3.2
+Testing the Efficiency of Intelligent Game Theory
+• Computing equilibrium solution and in particular Nash Equilibrium involves some
+intractable computational complexity. Approximate Nash Equilibrium can be com-
+puted using some learning algorithms such as Q-learning or deep Q-networks with
+intelligent agents.
+• in Intelligent Cooperative Game Theory, AI is an efficient tool to compute the well-
+known solution concept of Shapley Value which allocates payout based on contribu-
+tions, in particular, in distributed systems or collaborative robotics with intelligent
+agents working together to complete a target task while deciding on fair compensa-
+tion for each contribution.
+• Computational complexity is inherent to very large scale problems, which neces-
+sitates the use of efficient computation methods such as deep learning and neural
+networks to find optimal strategies for game-theoretic solution in multi-agents envi-
+ronments.
+• Scalability presents another challenge as the number of intelligent agents increases,
+along with an exponential growth of the complexity of intelligent game-theoretic
+models.
+• Another critical challenge is of course coordination and cooperation of intelligent
+with any central authority to achieve specified goals.
+
+
+===== PAGE 30 =====
+
+Advances in Game Theory
+30
+• We should note here also the importance of ethics considerations in all these applica-
+tions from market design, to autonomous systems to healthcare systems all requiring
+fairness and transparency.
+4
+Differential Game Theory
+Classical game theory has been extended to the dynamic systems modeled by differential
+equations with strategies evolving over time. Differential Game Theory (DGT)18 deals
+with the study of dynamic interactions between players in continuous time, and models sit-
+uations where players have a certain level of control over the rate of change (differential) of
+certain variables over time, such as the speed of a vehicle or the flow of resources in a net-
+work. Therefore such a game theoretical approach is often used in engineering, economics,
+and ecology to analyze optimal control problems, resource management, and environmen-
+tal policy. That is, whenever there is a dynamical optimization or optimal control with
+strategic interaction. For example
+• Aerospace Engineering: The design of optimal guidance and control systems for
+spacecraft and aircraft will draw from differential game theory taking into account
+factors such as fuel consumption, aerodynamic performance. and environmental con-
+straints. For example, an aircraft landing subject to wind disturbance. Air traffic
+control.
+• Control Systems and Robotics including autonomous vehicle coordination.
+• Ecology: the study of the dynamics of populations and ecosystems, assuming in-
+dividuals have control over their reproductive rates or foraging behaviors. The dif-
+ferential game theoretic approach would contribute to identity optimal management
+strategies for conservation, pest control, or fisheries.
+• Military and Defense where there is a need to model competitive strategies between
+adversaries in conflict situations.
+• Economics and Management Science: Differential Game Theory is effective in an-
+alyzing strategic interactions between firms in dynamic market, where production
+rates, pricing strategies, and investments in research and development are tradition-
+ally controlled by the firms.
+18The introduction of Dynamics Games is due to Rufus Isaacs, 1951, followed with the 1965 book Dif-
+ferential Games: A Mathematical theory with applications to warfare and pursuit, control and optimization,
+Other later contributors include A. Merz and Breakwell, T. Basar et al.
+
+
+===== PAGE 31 =====
+
+Advances in Game Theory
+31
+Differential game theory can be seen indeed as an extension of optimal control where
+game theory provides equilibrium concepts including Nash equilibrium and Stackelberg
+equilibrium. See Dockner et al. 2000. Solution techniques in optimal control include the
+maximum principle (Pontryagin et al. 1962) and dynamic programming. See Bellman’s
+principle of optimality, Belleman et al. 1957. The theory of differential game adds the
+concept of information structure: open loop to mean strategies are function of time only,
+and correspond to the maximum principle, closed loop no memory shows up in dynamic
+programming for strategies function of time and the current state, and closed loop memory
+for strategies function of time, current and past states.
+The types of differential games are determined by the information patterns ηi(t) avail-
+able to player Pi at time t and the payoff structures: open-loop information or closed loop
+information. To illustrate, in a n-players differential game with infinite horizon and state x
+each player Pi has a control ui and optimizes an objective function subject to a differential
+equation. For instance
+max
+y(.)
+Z ∞
+0 e−rt[βγ(t)−0.5y2(t)−0.5γs2(t)]dt,
+(4.1)
+subject to
+˙
+s(t) = y(t)−δs(t),
+s(0) = s0
+with r the discount rate and δ the natural assimilation rate.
+5
+Algorithmic Game Theory
+A rapidly developing sub-game theory, Algorithmic Game Theory (AGT) refers to games
+involving the use of algorithms or any computational protocol or mechanism for decision-
+making. That is, the study of game-theoretic problems for the ”algorithm” and ”compu-
+tational” perspectives: computing equilibria in an efficient, fast, possibly distributed and
+centralized manner; thus the question: what is the complexity of computing a Nash Equi-
+librium? In other words, how long does it take until selfish, however rational, players
+converge to an equilibrium? Daskalakis, Goldberg, and Papadimitrion, Chen and Deng
+showed in 2006 that convergence to equilibrium can be prohibitively long. In particular
+under Nash’s fundamental theorem stating that Every finite non-cooperative strategic game
+of two or more players has a (mixed) Nash equilibrium.
+Algorithmic methods have been used extensively for potential and congestion games to
+compute their pure Nash equilibria. However, in most experiments the running time has
+been :exponential”. See in reference Nisan et Al. 2007.
+The key in AGT is on understanding how computational algorithms interact with game-
+theoretic frameworks:
+
+
+===== PAGE 32 =====
+
+Advances in Game Theory
+32
+• Computing Nash equilibria in large scale systems. This can be computational diffi-
+cult, leading to research on approximation algorithms and efficient mechanisms
+• Driving bidding strategies and optimization in Auction systems19 (e.g.
+eBay or
+Google Ads auctions)
+• Managing traffic routing by selecting the best routes or service allocation strategies
+• Determining the assignments of resources on platforms such as online marketplaces,
+ride-sharing apps matching drivers with riders in order to reach a computational.
+equilibrium
+We now present one of the most prominent applications of Algorithmic Game Theory,
+Security Games.
+5.1
+Security Games
+Game-theoretic methods are applied to the modeling and analysis of security scenarios,
+involving mostly attacker and defenders interacting strategically with the goal to optimize
+security measures while accounting for adversarial behaviors. The scenarios include: cy-
+bersecurity, military defense, counter-terrorism, patrolling seaports and airports, protection
+of critical infrastructures and resources, protecting wildlife and forest form poacher and
+smugglers, curtailing the illegal flow of weapons, drugs and money across international
+borders.
+The science of security games amounts to designing game-theoretic models to predict
+and counteract the actions of attackers and optimize the use of available resources for de-
+fense. Here a Nash equilibrium is reached whenever neither the attacker nor the defender
+can improve their payoff by changing their strategy/plan given the strategy/plan put in place
+by the other, under the rationality assumption.
+Mixed strategies are of great importance in this class of games, in particular, for large
+and complex systems. Actions or plans are chosen or design with certain probabilities,
+e.g., random patrolling of different routes in order to make it harder for the attacker to
+predict where security is strongest. Indeed, one of the central questions is how to efficiently
+allocate finite resources to maximize protection against potential attackers (e.g. security
+personnel, budget, sensors), in order to balance the cost of security measures with the
+potential losses from a successful attack.
+We distinguish two main classes:
+19A fundamental process of buying and selling goods and services, an auction transfers/exchanges goods
+and services through taking bids as follows: seller wants to sell an item; bidder Pi has a valuation vi. utility
+of Pi is vi−price paid, and 0 if loses auction. submit bid to maximize utility. Seller selects the higher bidder.
+
+
+===== PAGE 33 =====
+
+Advances in Game Theory
+33
+• Stackelberg security games20 with asymmetric relationship between player and most
+common in the real-world: Defender commits first to strategy, a course of action
+before any attack (e.g., allocate security resources) and then the attacker reacts to
+the defender’s strategy, by endeavoring to exploit the vulnerabilities in the defensive
+strategy.
+For example the Stackelberg model has led to the development of new algorithms
+providing randomized patrolling and inspecting strategies. Examples include AR-
+MOR deployed at LAX in 2007 to randomized checkpoints; IRIS for randomized
+deployment of US Federal Air Marshals since 2009; PROTECT for randomized pa-
+trolling of ports by US Coast Guard (port of Boston since 2011 and port of New
+York since 2012, spreading to other ports in the nation). PAWS tested by rangers in
+Uganda for protesting wildlife in national parks. MIDAS for the US Coast Guard for
+the protection of fisheries.
+• Bayesian security games in which players have totally incomplete information about
+the other players’ strategies or payoffs. Mixed strategies are therefore determinant as
+defender and attacker consider the probabilities of various types of attack and make
+decisions based on the belief about the adversary’s actions
+This is to say that the science of security seeks to effectively combine game theory,
+in particular algorithmic game theory, optimization, strategic thinking oftentimes through
+”war gaming” and regular drills, to model and solve real-world security issues. This field
+of research endeavors is crucial in modern days for cybersecurity, military defense, infras-
+tructure protection, counter-terrorism, and strives to leverage the advent of artificial intel-
+ligence, machine learning and quantum computing. The most relevant challenges include:
+complexity, uncertainty, oftentimes due to incomplete information. Dynamics nature of
+threats requiring constant updates of strategies over time. Ethical implications: for in-
+stance, surveillance overreach compromising individuals’ privacy, counter-terrorism’s im-
+pact of civil liberties.
+6
+Quantum Game Theory
+Recall that ”mixed games” resulted from extending the domain of ”pure” payoff profile to
+include probability distributions. The idea of such extension can be pursued in other direc-
+tions, including in the non-Archimedean/p-adic and the quantum directions. Game Theory
+is being extended to include the so-called Quantum games in which players have access to
+quantum systems or quantum effects while deciding on their strategies. The most important
+20First introduce to model leadership and commitment by Kiekintveld et al.
+
+
+===== PAGE 34 =====
+
+Advances in Game Theory
+34
+quantum effects include superposition and entanglement and/or the randomness of quan-
+tum measurements. Strategies subjected to these effects cannot be emulated in classical
+games. It should be mentioned here some of the pioneering works: first, the 1999 seminal
+paper by Myers showed that a ”quantum player” always wins against a classical player. The
+Pareto-optimality of a Nash equilibrium compared to the classical Nash equilibrium was
+showed by Eisert, Wilkens and Lewenstein in 2000 by quantumizing a two-person game
+with both players having access to quantum effects. And according to Dahl and Landsburg,
+(2011) a quantum payoff resulting from using quantum strategies is at least as great as the
+payoff using classical strategies
+6.1
+Quantum Strategy profile
+Meyer first extended players’ pure strategies to include pure quantum strategies, i.e., the
+”quantumization” of the game, with the appearance of ”new” (almost) optimal Nash Equi-
+libria in terms of quantum strategy profiles. A further extension may be considered to
+include mixed quantum strategies, i.e., a probability distribution over the pure quantum
+strategies.
+6.1.1
+A Quantum Primer
+Superposition and entanglement are the most distinguishing features on quantum sys-
+tems: Superposition refers to a system’ ability to appear in multiples states simultaneously
+whereas entanglement describes a strong (non-classical) correlation between quantum sys-
+tems with no classical analogue.
+We first present some of the key principles of quantum information
+1. Principle 1: A quantum physical system corresponds a complex Hilbert space H, that
+is, a complete Inner Product space ⟨H,< .,. >⟩over the complex number C
+2. Principle 2: The state |ψ⟩of a quantum system is given by a unit vector v ∈H. of the
+associated Hilbert space.
+3. Principle 3: For every orthonormal basis B =(bi)i=1,...,n in the Hilbert space, there
+is an associated measurement:21 the outcomes of the measurement are in B. The
+probability of outcome x = ∑n
+i=1 < bi,x > bi ∈B when the system is state v ∈H is
+∥< x,v > ∥2 (Born rule). If the outcome of the measurement is x then after measure-
+ment the system will be in state
+<x,v>
+∥<x,v>∥x. (Wave function collapse)
+21A measurement can be thought of as an abstract physical process implemented to always return an
+outcome O, depending on the state in which the system is. It is probabilistic.
+
+
+===== PAGE 35 =====
+
+Advances in Game Theory
+35
+4. Principle 4: Time Evolution E :
+S(H) →S(H) is linear, with S(H) the set of states
+in H. (E is the operator). The linearity implies the preservation of superposition, e.g.,
+E(a|0⟩+b|1⟩) = aE(|0⟩)+bE(|1⟩).
+5. Principle 5: There is a measurement associated with every complete family of or-
+thogonal projections.22
+6. Principle 6: For H1 and H2 two Hilbert spaces representing tow quantum physical
+systems, the Hilbert space of the join system is the tensor product H1⊗H2. The above
+family is a projective measurement if the projections are also self-adjoint P∗= P.
+The quantum state of an isolated system is described by a vector in a complex Hilbert
+space H((C), usually finite dimensional. qubits are 2-dimensional systems, and the quan-
+tum analog of the classical ”bits”, represented, using Dirac’s famous braket notation
+|ψ⟩=
+ α
+β
+
+,
+α,β ∈C.
+The particular states of qubits are
+|1⟩=
+ 0
+1
+
+|0⟩=
+ 1
+0
+
+leading to the general quantum of a qubit as a complex linear combination of these canon-
+ical states
+|ψ⟩= α |0⟩+β |1⟩,
+that is, a superposition state, a defining characteristic of a quantum system with non classi-
+cal analogue.
+We label {|0⟩,|1⟩} a set of two normalized, mutually orthogonal states, for qubit, defin-
+ing these states:
+|1⟩=
+ 0
+1
+
+|0⟩=
+ 1
+0
+
+The state of the qubit is represented either in a classical or a superposition state
+||Ψclassical⟩=γ |n⟩,
+n = 0,1
+|γ|2 = 1
+(6.1)
+||Ψsuperposition⟩=α |0⟩+β |1⟩
+|α|2 +|β|2 = 1
+(6.2)
+Note that when observed the superposition collapses in the state in which it is observed.
+22A Projection P is a linear operator with P2 = P. A set of projections {P1,...,Pn} such that PiPj = 0 and
+∑Pi = 1 is called a complete family of orthogonal projections.
+
+
+===== PAGE 36 =====
+
+Advances in Game Theory
+36
+A system state can be also represented by positive, semi-definite, Hermitian matrices
+of trace 1 called density matrices.
+The probability distribution is separable when each player can choose their mixed strat-
+egy (i.e., through probabilities) independently of each other. However, there are game
+scenarios in which the probability distribution is not separable, with strategies correlated.
+These are the so-called correlated game.
+6.1.2
+Quantum Game Play: Quantumizing The Battle of the Sexes
+Below we illustrate using one of well-know classical games, the Battle of the Sexes.23
+The game play: A married couple, Husband (H) and Wife (W) are planning a weekend
+outing ”together” (keyword). Madame prefers to go to the Opera (O) while Monsieur (H)
+would prefer to go a football game (F). We also assume the following utility increment: 1
+if they go to the event of their preference and 0 otherwise. Each gets an increment of 2
+for going to the event together and 0 for going separately. Therefore the game play has: a
+set of 2 players {W,H}; a set of 2 pure strategies {F,O}. and the following payoff/utility
+matrix
+Husband
+O
+F
+Wife
+O
+(3,2)
+(0,0)
+F
+(0,0)
+(2,3)
+We then proceed with solving the game.
+1. This game has clearly two pure Nash Equilibria at (F,F) and (O,O). This prompts
+the need to randomize.
+2. We look for a mixed Nash Equilibrium: The Wife chooses Football with probability
+p and the husband with probability q., leading to the updated mixed matrix
+Upon randomization by both Wife and Husband to reach indifference between going
+to Football and Opera (i.e., equal payoff for going to either event), we then solve to
+obtain p = 2
+5 and q = 3
+5. As these are independent probabilities, the probability that
+both go to the football game is the product, i.e., 6
+25.
+Similarly, we have both at the opera with the same probability 6
+25, but husband at the
+football while wife at the opera has the probability of
+9
+25 and husband at the opera
+while wife at the football has the probability of 4
+25.
+23The game first appeared in the book ”Games and Decisions” by Duncan Luce and Howard Raiffa in
+1957.
+
+
+===== PAGE 37 =====
+
+Advances in Game Theory
+37
+Therefore the mixed Nash Equilibrium σ∗= (σ∗
+1,σ∗
+2) is given by
+(2
+5, 3
+5);
+(3
+5, 2
+5).
+Consequently this game exhibits three Nash Equilibria, consisting of 2 pure and 1
+mixed, prompting the concern of how the players should decide. This indicates that
+simple solutions are not always available even in the simplest game play. The most
+likely outcome is (F,O) if both decide to randomize with a probability of 9
+25. Coor-
+dination would be a better outcome for the married couple.
+3. This game play may be extended to an evolutionary game scenario.
+4. We now consider the extension to this game to a quantumization of the play
+In the quantum version the players Husband and Wife use quantum strategies that are
+superposition and entanglement of classical strategies The game is quantumized by choos-
+ing quantum qubits systems given by 2 dimensional Hilbert spaces Hw and Hh associated
+with the players wife and husband.
+Then we consider their tensor product Hw⊗Hh with it orthonormal basis denoted using
+the classical pure strategies O and F, now considered as vector states |o⟩and |F⟩
+B = (|OO⟩,|OF⟩,|OO⟩,|FO⟩,|FF⟩
+We proceed using the quantum formalism recalled above in the primer. In particular, we
+deal with density matrices associated with the strategies. For example, wife and husband
+have now at their disposal the following entangled state
+|ψ⟩= α |OO⟩+β |F⟩,
+|α|2 +|β|2 = 1
+with the associated density matrix ρ
+ρ = |α|2 |OO⟩|OO⟩+α ¯β |OO⟩|FF⟩+ ¯αβ |FF⟩|OO⟩+|β|2 |FF⟩|FF⟩
+In this particular game of the Battle of the Sexes, one exploits the entangled strategies to
+obtain a Nash Equilibrium Pareto-optimal as the unique viable solution of the game (giving
+an even higher reward to both wife and husband than any other solution): in summary, a
+quantum strategy exhibit a more attractive solution than the classical strategy. However, it
+should be noted that only using entangled strategies allow the players wife and husband to
+reach a unique solution, both getting the same expected payoff. The interpretation is that
+entanglement of the strategies O and F actually represents a strong correlation, directing
+wife and husband to act the same way. That is, wife and husband, by entangling their
+strategies, must now play the same strategy with the option to choose sometimes opera
+
+
+===== PAGE 38 =====
+
+Advances in Game Theory
+38
+(O) and sometimes football (F), obtaining the best reward playing O one-half of the times
+and playing one-half F. This is indeed more realistic for a married couple, as if marriage,
+a strong correlation, is here ”quantumized into entanglement”! See more details on the
+computation in references Marinatto and Weber, 2000, Sowmitra 2023.
+Remark 6.1. (Commnents) There is a considerable literature on quantum game. Classical
+game theory has been applied for various modern decision-making processes from diplo-
+macy to economics to cultural dynamics to national security and to agricultural and biolog-
+ical sciences. For example, the game of chicken and the cuban missile crisis. As a recent
+extension of the classical game theory. quantum game theory is seeing many practical
+applications, leveraging the superposition and entanglement features available in quantum
+games. One can also mention work on quantum routing game.
+7
+Non-Archimedean Game Theory
+Non-Archimedean refers to the violation of the Archimedean Principle 24. It suffices to
+verify that there are no infinitesimals elements to confirm the Archimedean Principle. In
+other words, a valued field < K,|.| > is Archimedean if
+∀x ∈K∗,∃
+n ∈N
+|
+|x+...+x
+|
+{z
+}
+n−times
+| = |nx| > 1.
+Classical game theory is studied in an Archimedean/Euclidean space. Therefore Non-
+Archimedean game theory is studied using non-archimedean spaces, in particular, through
+p-adic analysis.25 Archimedean absolute value |.| satisfies the Triangle Inequality, whereas
+the p-adic absolute value satisfies the ultrametric (strong) inequality
+|x+y| ≤max(|x|,|y|).
+Such an inequality leads to a peculiar geometric space where among other things, all
+triangles are isosceles, every point in a disc is also a center of the disc, all open balls are
+also closed (clopen balls). Here also there are non-constant functions with zero derivatives
+(called pseudo-constants). The p-adic space is totally disconnected. The non-archimedean
+or p-adic approach handles beautifully hierarchical and fractal-like structures. It goes with-
+out saying that applying p-adic analysis to game theory requires a strong understanding of
+p-adic number system and all game theory concepts.
+24Given by Otto Stolz in the 1880s in honor of the ancient Greek Geometer and Physicist Archimedes of
+Syracuse who stated the principle as Axiom V in his On the Sphere and Cylinder
+25p-adic numbers, ultrametric spaces, non-archimedean numbers, isosceles spaces all express the same
+idea. Kurt Hensel initiated the p-adic analysis in 1897.
+
+
+===== PAGE 39 =====
+
+Advances in Game Theory
+39
+7.1
+p-adic Primer
+Here is a p-adic refresher sufficient for this compendium. The set of real numbers R =
+R∞is indeed a completion of the rational numbers Q with respect to the Euclidean or
+Archimedean norm denoted here |.|∞which satisfies the well-known Triangle Inequality
+|x+y|∞≤|x|∞+|y|∞
+From the canonical representation of a positive integer n = ∏s
+i=1 pki
+i and the normalized
+form of a non-zero rational r = pk a
+b, p prime with a and b co-prime, the p-adic absolute
+|.|p is defined as
+|r|p =
+
+p−k
+for
+r̸ = 0
+0
+for
+r = 0
+(7.1)
+The p-adic absolute value |.|p or ultra-norm and its induced p-adic distance dp(x,y) =
+|x−y|p satisfy the Ultrametric or Strong Inequality
+|x+y|p ≤max(|x|p,|y|p)
+(7.2)
+dp(x,z) ≤maxdp(x,y)+dp(y,z)
+(7.3)
+The inequality changes to equality for |x|pne|y|p or dp(x,y)̸ = dp(y,z) In other words,
+all triangles in the p-adic space are isosceles.
+The completion of Q with respect to the p-adic norm |.|p gives the set of p-adic numbers
+Qp with its associated series expansion form
+Qp ∋r =
+∞
+∑
+k=ν
+rkpk|
+rk ∈{0,1,... p−1} ⊂Z.
+The expansion is also symbolically represented using the ”decimal” or radix point (as
+in the real case) by r = rν ···r−1 •x0x1 ···xn ···.
+The set {0,1,... p −1} is the set Dp of digits in the representation of p-adic numbers.
+The set Qp is the field of fractions of Zp the space of p-adic integers, the compact unit disk
+Zp = {x ∈Qp|
+|x|p ≤1}
+Other peculiarities on the p-adic analysis include
+• The set Qp is locally compact and totally disconnected: That is, calculus is performed
+with no expectation of ”reasonable” analyticity.
+• While a natural geometric ordering for the usual Euclidean metric is given by the real
+number line, in the ultrametric case a hierarchical tree provides such an ordering.
+
+
+===== PAGE 40 =====
+
+Advances in Game Theory
+40
+• Given a p-adic infinite expansion Zp ∋x = x0 + ··· + xn−1pn−1 + O(pn), we have
+¯x = x0 +···+xn−1pn−1 as its p-adic approximation, i.e., x ≡¯x
+mod
+pn.
+And |x −¯x|p ≤pn ensuring convergence. n is the order or absolute precision of ¯x,
+with the relative precision given by n = min{i ∈Z,ni̸ = 0}.
+• Relevant to game theory, in particular, the computation of Nash Equilibria, is the fact
+that p-adic errors do not add:
+That is, x + O(pk1) + (y + O(pk1) = x + y + O(pmin(k1,k2)). This is a tremendous
+advantage over the real precision with its compounding of round-off errors. (Gregory,
+1980. Krishnamurty, 1977. Dixon, 1982. Ruffa et al. 2016))
+• For νp(x) := max{k ∈Z : pk|x} called the p-adic valuation of x, we also have x +
+O(pk1)×(y+O(pk1) = x×y+O(pmin(k1,νp(y)k2,k2+νp(x)))
+• p-adic computation also involves the so-called Hensel Code originated from the
+Hensel’s Lifting Lemma. (Gouvˆea, 1997. Katok, 2007, Robert, 2000)
+7.2
+Applying p-Adic Analysis to Game Theory
+In light of all the above applying p-adic analysis to game theory is indeed justified.
+• For one, preferences in decision-making are modeled by utility/payoff functions,
+which are traditionally real-valued, but can, alternatively, be expressed using p-adic
+numbers, to account for a different scale of the idea of ”closeness” or ”distance” be-
+tween choices or strategies, in particular, in situations where relative versus absolute
+difference between strategies proves more relevant.
+That is, to leverage the ultrameticity of p-adic topology, i.e., using the ultramet-
+ric distance between strategies instead of the Triangle Inequality distance. In some
+instances, p-adic valuations may provide a better working framework for decision-
+making processes with imperfect information.
+• As recalled, p-adic or ultrametric spaces have peculiar geometry and topology, which
+could be more suitable to analyze the strategy space in games; indeed, the ways
+strategies are related to each other certainly influences the equilibrium or any out-
+come of the game. Note that p-adics are closely tied to local structures, thereby
+emphasizing local differences in payoffs.
+• Evolutionary Game Theory (EGT) is classically studied in Euclidean spaces. One
+may now consider a p-adic evolutionary game theory: mutations, which play impor-
+tant role in EGT can now be thought as discrete steps appearing according to some
+
+
+===== PAGE 41 =====
+
+Advances in Game Theory
+41
+p-adic valuations, with impactful changes and dramatic evolutionary shifts resulting
+from very small mutations in the close vicinity of the strategies.
+• In EGT, there is a potential of players refining their strategies to improve their rel-
+ative payoffs. A p-adic evolution could model such refinement process, to include
+a player’s strategy that evolves in a p-adic neighborhood with gradual adjustment to
+optimal and desirable strategies.
+• Notably, an evolutionarily stable strategy (ESS) can be evaluated through an ultra-
+metric distance instead of the classical Euclidean/Archimedean metric, recalling that
+p-adic closeness differs for the Euclidean one. For example, 2 is 7-adically closer to
+51 than it is to 1 because d7(2,51) = i/19 whereas d7(1,2) = 1.
+Or 3-adically one can express −1 as −1 = 2+2.3+2.32 +···+2.3n +···
+Therefore p-analysis may lead to new evolutionary equilibria with a Nash Equilib-
+rium.
+• Recall the hierarchical structures of p-adic spaces. This could be indeed used to
+describe different layers of strategy evolution, contrasting localized evolutionary
+changes within smaller subgroups in large populations with the broader evolution-
+ary dynamics of the entire population. This will better describe the real-life interplay
+between local and global evolutionary pressures, For examples, in the socio-cultural-
+economic scenario below, the interplay between local Nash Equilibria and the central
+Nash Equilibrium: Small changes in local subpopulations of a highly stratified so-
+ciety, such as the American society, may easily propagate across the entire society,
+possibly directing or redirecting overall strategy shifts in a highly nonlinear manner
+(not excluding chaotic one).
+• p-Adic Probability Distribution: In classical game theory and its related EGT, mixed
+strategies are considered using a classical probability distribution of the state vec-
+tors. p-adic analysis leads to a development of a theory of p-adic probability taking
+values in the p-adic numbers.: frequencies, relative or otherwise, take place in the
+set [0,1] ⊂Q whose closure is the same set in the Archimedean topology but whose
+closure in the p-adic topology is the whole set Qp of p-adic numbers. Consequently,
+all possible sequences in Qp summing up to 1 are considered legitimate p-adic prob-
+ability distributions. For example, a sequence such as {1,−5,−1,6} which is cer-
+tainly not a standard probability distribution. That is, in the p-adic probability values
+greater than 1 or even negative are allowable.
+
+
+===== PAGE 42 =====
+
+Advances in Game Theory
+42
+8
+p-Adic Quantum Game
+The p-adic analysis has received many concrete applications in recent years, in particular,
+applications to physical theories; due to the existence of the Planck length lp ≈10−35 in
+quantum gravity, many non-Riemannian model were being considered, to include the mod-
+els based on the non-Archimedean field Qp of p-adic numbers, which exhibits a fractal-like,
+ultrametric and hierarchical structure, as recalled above. A particular important application
+has been in computer science and cryptography pertaining to the generation of the so-called
+pseudorandom numbers and uniform distribution of sequences.
+There is also a great interest in developing a p-adic quantum information theory along-
+side the quantum information theory. However, we present here some preliminary ideas
+and work on p-Adic Quantum Game Theory, a theory we are actively developing draw-
+ing from all the above combining the quantum and p-aidc primers, with the goal to leverage
+the distinguishing features of the p-adic analysis and the quantum approach.
+To recap, quantum game features superposition and entanglement of players’ strategies,
+leading oftentimes to a ”better” and more efficient Nash equilibrium as in the case of the
+quantum Battle of the Sexes.
+On the other hand, there is a tremendous advantage in considering a p-adic analysis
+of games, in which players’ payoff function has now a co-domain in the p-adic number
+system Qp. A p-adic neighborhood of players’ strategy accommodates best some gradual
+adjustment to optimal strategies in evolutionary game theory, as well as the consideration
+of different layers of strategy time-evolution. Let also mention that one could successfully
+leverage the p-adic probability and a p-adic time in evolutionary game theory. Note that
+in classical evolution theory, time is Euclidean/Archimedean, i.e. classical time is merely
+statistical (topologically and metrically like the real line), whereas a p-adic time could
+better describe the circularity of time periods (the non-linearity of time viewed as a series
+of repeating cycles.).
+8.0.1
+Tenets of p-adic quantum game
+The formulation of standard quantum theory relies fundamentally on the field C of complex
+numbers, which can also be regarding as a quadratic extension of the real field R. The com-
+plex conjugation is the natural involution on the complex numbers field. The fundamental
+requirement of the p-adic quantum game, is to replace the field C with a quadratic exten-
+sion of Qp. We follow here the approach taken by Aniello et al. See Aniello, 2023 for more
+details. That is, we consider a non-quadratic element in Qp, i.e., µ ∈Qp
+|
+µ /∈(Qp)2
+to finally define
+Qp(µ) := {z = x+y√µ
+|
+x,y ∈Qp}
+(8.1)
+
+
+===== PAGE 43 =====
+
+Advances in Game Theory
+43
+Qp(µ) is a field extension of Qp, a 2-dimensional Qp vector space, endowed with a
+non-Archimedean valuation
+|z|p,µ :=
+q
+|z¯z|p
+(8.2)
+with z = z = x+y√µ,
+¯z = x−y√µ,
+z¯z = x2 −µy2 ∈Qp
+There are many non-isomorphic quadratic extensions of Qp; for example, for η = −1
+and prime p ≡3(mod4) is a non-quadratic element of Qp. (e.g., for p=7, take µ ∈
+{−1,7,−7}. For p = 2 take any µ ∈{2,3,5,7,10,14}.
+Once a quadratic extension has been determined, we then define a p-adic Hilbert space
+⟨Hp,∥.∥,,< .,. >⟩where, < .,. > is a non-Archimedean inner product and ∥.∥is an ultra-
+norm such that, in general, the ultranorm does not stem directly from the inner product.
+Armed with such a definition of p-adic Hilbert space, for example, a p-adic qubit is a
+quantum system described by a 2-dimensional p-adic Hilbert space.
+Remark 8.1.
+• In addition to the fact that for p-adic Hilbert space, the ultranorm is not directly
+coming from the inner product, i.e., in general we have ∥z∦ =
+p
+| < z,z > |, the space
+may contain non-vectors z with < z,z >= 0, i.e., z is an isotropic vector. For example,
+z = b1 +√−1b2, where b1,b2 are in an orthonormal basis of H.
+• Here p-adic quantum states are p-adic statistical operators defined as linear operator
+ρ ∈L (H) such that ρ = ρ∗and trace(ρ) = tr(ρ) = 1, i.e., a trace one self-adjoint
+linear operator forming the set S (H).
+• The description of p-adic quantum measurement (i.e., the observables,) is given by
+self-adjoint operator valued measures (SOVM), a family M = (M⟩)⟩∈I (I a finite
+index set) of self-adjoint operators in H such that ∑I Mi = I.
+• We also define a linear functional ω ∈L (H) for any fixed ρ ∈S (H as
+ωρ(σ) := tr(ρσ) ∈Qp(µ)
+σ ∈L (H).
+That is, ωρ is a normalized involution preserving linear functional on L (H).
+• Therefore the sequence {ωρ(Mi) = tr(ρMi)}i∈I serves as p-adic probability distribu-
+tion.
+
+
+===== PAGE 44 =====
+
+Advances in Game Theory
+44
+8.0.2
+p-adically quantumizing a game
+We summarize by describing a procedure to p-adically quantumize a strategic game: we
+first leverage the salient features of the p-adic probability in the following sense:
+• We implement the states of an n-dimensional p-adic quantum system, associated with
+an n-pure strategies game, say, the 2-strategy game of the Battle of the Sexes S =
+{O,F}, representing the options of an Opera outing and an evening football game.
+Initially, we solve the game to identify two pure Nash Equilibria (PNE) at (O,O) and
+(F,F), which is not quite helpful for the wife and husband players decision-making.
+• Then the players randomize the O and F strategies via a classical probability dis-
+tribution, which yields a single Mixed Nash Equilibrium (MNE) at σ∗= (σw,σh),
+with σ∗
+w = (p∗,1−p∗), and σ∗
+h = (q∗,1−q∗). Having now three Nash Equilibria is
+not ideal for the married couple decision-making, which prompts a need of a better
+coordination; being in a marriage could stand for some type of correlation between
+the couple’s pure strategies.
+• A strong, non-classical correlation might be required to generate an improved Nash
+Equilibrium. The pure strategies are therefore quantumized as described above, lead-
+ing to the superposition and entanglement of the pure strategies; the entangled strate-
+gies produce a much better Nash Equilibrium, one that is Pareto-Optimal.
+• The efficiency of this unique Pareto-Optimal Nash Equilibrium may be greatly im-
+proved by leveraging the distinguishing features of p-adic analysis:
+• Expressing the payoffs in the p-adic numbers system Qp to allow the ultranorm to
+estimate, for example, the distance between the payoffs, in particular following the
+entanglement of the strategies.
+• The evolution of the strategies may have multiple layers which can be analyzed
+through the hierarchical structure of the p-adic analysis
+• This process of p-adically quantumizing this particular game of the Battle of Sexes
+may therefore result in a single Pareto-Optimal Nash Equilibrium with high effi-
+ciency.
+9
+A socio-cultural-economical game theoretic model
+We present an example of how an advanced game-theoretic approach, such as a p-adic
+quantum game-theoretic one, can be used in the least expected area: the socio-cultural-
+economical dynamic of a society: modeling the strategic interactions of American using
+ten (10) pure strategies representing the ten core values in the American society
+
+
+===== PAGE 45 =====
+
+Advances in Game Theory
+45
+9.1
+Game Theoretical approach to America cultural evolution
+Culture26 consists of preference distribution along with equilibrium behavior distribution,
+but also individuals in any given culture are multidimensional. Immigration has been a
+major driving and defining factor of American culture. The behavior and choices of im-
+migrants are influenced by many factors, e.g., home country traditions, in interaction with
+other American, while the preferences and equilibrium behaviors are shaped by socializa-
+tion and self-persuasion and vary continuously, impacted by cross-cultural contacts, lead-
+ing as a result, to some type of cultural hybridization. Discrepancies between the ideal
+and actual choices increase with time and fuel discontent. One would like to make choices
+in agreement with personal preferences, but the gains and payoffs are dependent upon the
+degree of choice coordination. The interactions, while seemingly random, are enhanced
+by factors such as common language, shared symbols and meanings, communication rules,
+down to culinary habits, family size.
+America, as a social entity, has been experiencing rapidly changing demographics, with
+varying cultural norms and values. An American culture distinctly emerged as a compro-
+mise, a modus vivendi and modus operandi out of multiple early immigrant cultures, be-
+haviors and preferences. These cross-cultural interactions generate a single hybrid culture,
+with its own peculiar language and rules of laws. The basic beliefs, assumptions and values
+by which most American live could be comprehensively described by some ten core values,
+we here recall, deeply ingrained in most Americans.
+1. Individualism and Privacy. (A1) : Each person is seen as unique, special and inde-
+pendent. Such belief put a premium on individual initiative, expression, orientation
+and values privacy. Other cultures emphasize group orientation, conformity as a way
+to societal harmony. American believe they control their own destiny. Other cultures’
+focus is on extended family, and its corollary of loyalty and responsibility to family,
+with age given status and respect.
+2. Equality/Egalitarianism. (A2) : Each person expects to be treat equally, with a
+minimum sense of hierarchy, leading to a directness in relations with others, informal
+sense of self and space. One by-product is to allow the challenging of authority as
+opposed to respect for authority and social order at all cost prevalent in other cultures.
+Gender equity rather than different roles for men and women. In other countries
+people seem to draw a sense of security and certainty from Class and Authority,
+Rank and Status, considering it reassuring to know, from birth, who you are and
+where you fit in the complex social system.
+26Some view culture as a vehicle for providing generally accepted solutions to problems. Others define
+it as part of the knowledge owned by a substantial segment of a group but not necessarily by the general
+population.
+
+
+===== PAGE 46 =====
+
+Advances in Game Theory
+46
+3. Materialism. (A3) : Each person enjoys the right to be ”well off” and to ”pursuit
+material happiness”. People are often judged by their possessions. An undesirable
+by-product is the well-documented American Greed. It is a higher priority to obtain,
+maintain and protect material objects rather than developing and enjoying interper-
+sonal relationships for instance.
+4. Science and Technology. (A4) : This value is seen as the driving force for changes
+and the primary source of goods. Scientific and technological approaches are highly
+valued, and lead to a problem-solving focus, with a mental process and learning style
+that are linear, logical and sequential.
+5. Progress and Change. (A5) :This leads to a great national optimism and the so-
+called ”Manifest Destiny”: nothing is impossible and greatness is ours, as opposed
+to just accepting life’s difficulties. Other societies value stability, tradition, continuity
+and rich and ancient heritage, seeing change as disruptive and potentially destructive.
+6. Work and Leisure. (A6) : This refers to a strong work ethic, and work for its intrinsic
+values and as the basis of recognition and power. Idleness is seen as a threat to society
+while leisure should be a reward for hard work and individual achievement. In other
+cultures, work is seen as a necessity of life, and rewards are based on seniority and
+relationships.
+7. Competition. (A7) : That is, the ”Be always First” mentality, encouraging an aggres-
+sive and competitive nature. It has led to Free Enterprise as an economic system, in
+the belief that competition fosters rapid progress. Cooperation is instead promoted
+in other cultures.
+8. Mobility. (A8) : This refers to a vertical social, economic and physical mobility, in a
+society with people on the move to better self.
+9. Volunteerism. (A9) : Philanthropy is highly valued as a personal choice not a com-
+munal expectation, involving associations or denominations rather than kin-groups
+as in other cultures.
+10. Action and Achievement Oriented. (A10) : That is, a practical mind set with em-
+phasis on getting things done, a focus of function and pragmatism and a tendency to
+be brief and business-like through an explicit and direct communication style, with
+emphasis on content and meaning found in the choice of words. In other cultures
+the emphasis is on context, meaning is found around the words, and communication
+is implicit and indirect. Formal handshakes rather than hugs and bows! Dress for
+success rather than as a sign of position, wealth, prestige or religious rules.
+
+
+===== PAGE 47 =====
+
+Advances in Game Theory
+47
+Some of these core values, in particular Individualism, Materialism, and Competition, are
+perceived sometimes by individuals from other cultural identities, at least during an initial
+period, with a negative and derogatory connotation. However, a complete cultural integra-
+tion and economic success in America is for newcomers to be familiarized as quickly and
+efficient as possible with these values. We consider the cultural evolution strategies to be
+associated with these ten core values, and we define a probability distribution, Archimedean
+and Non-Archimedean, for each strategy Ai, i = 1,...,10. We are interested in determining
+the conditions for social stability and progress, and in designing a mathematical framework
+to understand the American social dynamics, by analyzing the interactive decision-making
+of all American in relation these ten core values. See Toni, 2017.
+All the above aspects of game theoretic approach are applied to decipher the American
+socio-cultural evolution:
+• Americans as players randomize the 10 pure strategies {A1,...,A10}, assigning in
+their daily and random mutual interactions a probability to each one of the core val-
+ues, leading to an evolutionary matrix game, as described above. The main Nash
+Equilibrium, represented by the American Constitution, is indeed a mixed Nash
+Equilibrium co-existing with many local Nash Equilibria, e.g., resulting from strate-
+gic interactions e.g., along party lines, socio-economics, religious, ethnic identities,
+gender, age, etc.... These mixed sub-Nash equilibria are enclosed by limit cycles,
+we previously called Nash Limit Cycles, i.e., self-sustained oscillations in decision-
+making by American individuals, before converging to or diverging from the equi-
+librium points.
+• These 10 American pure strategies/core values may also be quantumized, realisti-
+cally, using superposition of these values, as well as entanglement of these values.
+Indeed, these American values are correlated, strongly correlated as times, possibly
+with some non-classical correlation (entangled American core values). This may re-
+sult in more efficient Nash Equilibrium, Pareto-Optimal, abstract representation of,
+e.g., a socially optimum American Constitution with necessary amendments for so-
+cial stability and progress.
+• p-adically quantumizing these strategies/core values will certainly lead to an even
+more optimum Nash Equilibrium leveraging the nuances and hierarchy of the payoff
+layers. This is indeed the topic of an upcoming research work.
+10
+Concluding Remarks
+This comprehensive compendium on advances in game theory provides a deep insight into
+the directions of game theory methodologies permeating all aspects of human knowledge.
+
+
+===== PAGE 48 =====
+
+Advances in Game Theory
+48
+Machine Learning (ML) and Artificial Intelligence (AI) techniques and their unparal-
+leled computational power are expanding at a lightning speed: OpenAI and its ChatGPT,
+the Chinese DeepSeek are the dominant ones. Algorithmic Game Theory has been aggres-
+sively pursuing the design of efficient algorithms for the computing of the Nash Equilib-
+rium. Combining all these techniques with classical, quantum and non-Archimedean/p-
+adic Game Theory is opening new frontiers in interactive strategic decision-making and
+predictive analysis across all fields on human knowledge. We are indeed witnessing the
+emerging of a very powerful tool integrating learning, adaptation and complex decision-
+making under uncertainty to model and solve real-world problems and beyond: artificial
+general intelligence, life extension, uploading of consciousness or mind uploading, people
+and their environment (e.g., food security and biodiversity), and more importantly post-
+human mathematics (i.e., artificial mathematical creativity). (Ruelle 2013). Game Theory,
+Artificial Intelligence and Quantum Computing are rapidly converging to generate a pro-
+found impact on how we understand, address and solve complex strategic problems.
+References
+[1] Adler, S.S. (1995) Quaternionic Quantum Mechanics and Quantum Fields. Oxford.
+[2] Aumann, R.J. 1974 Subjectivity and correlation in randomized strategies. Journal of
+Mathematical Economics, vol 1(1) 67-96
+[3] Aumann, R.J.. Acceptable points in general cooperative n-person games in Contribu-
+tions to the Theory of Games, ser. Annals of Mathematics Studies 40, Luce, R.D. and
+Tucker, A.W., Eds. Princeton Univ. Press, Princeton, NJ vol IV, pp 287-324 (1959)
+[4] Aumann, R.J. and Maschler, M. Game theoretic analysis of a bankruptcy proble for
+the Talmud Journal of Economic Theory, 36 195-213 (1985)
+[5] Aniello, P., Mancinin, S., Parisi, V. 2023. a p-Adic Model of Quantum States and the
+p-adic Qubit. Entropy 25, 86
+[6] Aniello, P., Mancinin, S., Parisi, V. 2022. Trace class operators adn states in p-adic
+quantum mechanics. arXiv:2210.01566v2[math-ph]
+[7] Axelrod, R.: The Evolution of Cooperation, New York: Basic Books. (1984)
+[8] Balkenborg, D., Schlag, K., Evolutionarily stable sets, Int.J.Game Theory 29,571-
+595(2000)
+[9] Banach, S. (1922). Sur les op´erations dans les ensembles abstraits et leur application
+aux ´equations int´egrales. Fundamenta Mathematicae, 3, 133–181
+
+
+===== PAGE 49 =====
+
+Advances in Game Theory
+49
+[10] Bellman, R. (1957) Dynamic programming. Princeton University Press, Princeton.
+[11] Benaim, M. and Hirsch, M.W.: Mixed Equilibria and dynamical systems arising from
+repeated games, Games Econ. Behav. 29, 36-72(1999)
+[12] Berlekamp, E., Conway, JH, Guy, RK. 1982. Winning Ways for your Mathematical
+Plays. Volume 4. AK Peters/CRC Recreational Mathematics Series
+[13] Binmore, K. 2007. Palying for real: a Text on Game Theory. Oxford University Press
+[14] Bisin, A. and Verdier, T.: The Economics of Cultural Transmission and the Dynamics
+of Preferences, Journal of Economic Theory, 97,298-319(2001)
+[15] Bomze, I.M.: Lotka-Volterra equation and relicator dynamics: a two-dimensional
+classification, Biological Cybernetics, 48, 201-211(1983)
+[16] Bowles, S. S., and Gintis, H. (2004). The Moral Economy of Communities: Adapting
+to Market Liberalism and the New Economy. Springer.
+[17] Brafman, R.I., and Tennenholtz, M. (2003) Rational and Efficient Interaction in
+Multi-Agent Systems. Proceedings of the International Joint Conference on Artificial
+Intelligence (IJCAI)
+[18] Brams, S.J. Biblical Games: A strategic analysis of stories in the Old Testament.
+Cambridge: MIT Press.
+[19] Brouwer, L. E. J. (1911). ¨Uber Abbildungen von Mannigfaltigkeiten. Mathematische
+Annalen, 71, 97–115.
+[20] Cournot, A. Recherches sur les principes math´ematiques de la th´eorie des richesses.
+New York: Macmillan (1838)
+[21] Das, Sowmitra 2023. Quantumizing Classical Games: An Introduction to Quantum
+Game Theory. arXiv:2305.00368v1[quant-ph]
+[22] Debreu, D. A social equilibrium existence theorem. Proceedings of the National
+Academy of Sciences 38(1952), 886-893.
+[23] (1982) Exact Solution of linear equations using p-adic expansion. Numer. Math. 40,
+137-141
+[24] Djehiche, B., Tcheukam, A., Tembine, H. (2017), Mean-Field-Type Games in Engi-
+neering. AIMS Electronics and E;ectrical Engineering. 1(1), 18-73.
+
+
+===== PAGE 50 =====
+
+Advances in Game Theory
+50
+[25] Dockner, E., Jorgensen S., Van Long N., Sorger G. (2000) Differential games in eco-
+nomics and management science. Cambridge University Press, Cambridge, UK
+[26] Eisert, J. and Wilkesn, M. 2000. Quantum games Journal of Modern Optics, vol
+47,(14-15), pp 2543-2556
+[27] Eisert, J., Wilkens, Lewenstein, M. 1999. Quantum games and quantum strategies.
+Phys. Rev. Lett. vol 83, 3077-3080.
+[28] Fan, K. Fixed point and minimax theorems in locally convex topological linear spaces.
+Proceedings of the National Academy of Sciences 38(1952), 121-126.
+[29] Farell, J. and Ware, R.: Evolutionary Stability in the repeated prisoner’s dilemma,
+Theor. Popul. Biol. 36, 161-166(1989)
+[30] Fisher, R.A.: On the dominance ratio, Proc.R.Soc. Edinburgh, 42, 321-341(1922)
+[31] Fudenberg, D. and Tirole, J.: Game Theory, MIT Press. (1991)
+[32] Gilboa, I. and Matsui, A.: Social Stability and Equilibrium, Econometrica, 59, 859-
+867(1991)
+[33] Glicksberg, I.L. A further generalization of the Kakutani fixed point theorem with
+applications to Nash equilibrium points. Proceedings of the National Academy of
+Sciences 38(1952), 170-174
+[34] Gouvˆe a, F.Q. 1997. p-adic Numbers, an Introduction. Springer: Berlin, Germany.
+[35] Gregory, R.T., (1980) Error-free Computatation. Krieger, Huntington
+[36] Harper, D.G.: Competitive foraging in mallards: ”Ideal free” ducks, Anim.Behav.
+30(2), 575-584(1982)
+[37] Harsanyi, J,C, and Selten, R. A General Theory of Equilibrium Selection in Games.
+Cambridge, MA. MIT Press (2003)
+[38] Hofbauer, J.: On the occurence of limit cycles in the Lotka-Volterra differential equa-
+tion, J.Nonlinear Analysis 5, 1003-1007(1981)
+[39] Hofbauer, J., Schuster, P., Sigmund, K.: A note on evolutionary stable strategies and
+game dynamics, J. Theor.Biol., 81, 609-612(1979)
+[40] Hofbauer, J. and Sigmund, K.: Evolutionary Games and Replicator Dynamics, Cam-
+bridge University Press, Cambridge, (1998)
+
+
+===== PAGE 51 =====
+
+Advances in Game Theory
+51
+[41] Hofbauer, J. and Sigmund, K.: Evolutionary game dynamics, Bull.Am.Math.Soc., 40,
+479-519(2003)
+[42] Iqbal, A. and Toor, A, 2001. Evolutionary stable strategies in quantum games. Physics
+Letters A, vol 280 no.5-6, pp 249-256
+[43] Kakutani, S. (1941). A generalization of Brouwer’s fixed-point theorem. Duke Math-
+ematical Journal, 8(3), 457–459.
+[44] Katok, S. (2007) P-adic Analysis Compared with Real. AMS Student Math Library,
+vol. 37. American Mathematical Society, Providence. RI.
+[45] Khan, F.S., Phoenix, S. 2013. Gaming the quantum, Quantum Information and Com-
+putation, vol 13, pp 231-244
+[46] Khrennikov, A. 1997. Non-Archimedean Analysis: Quantum Paradoxes, Dynamical
+Systems and Biological Models. 1st ed.; Kluwer Academic Publishers. Alphen aan
+den Rijn, the Netherlands.
+[47] Khrennikov, A. 1993. p-adic probability theory and its applications. The principle of
+statistical stabilization of frequencies. Theor.Math.Phys., 97, 1340-1348
+[48] Koblitz, N. (1984) p-adic Numbers, p-adic Analysis, and Zeta-Functions. Springer
+[49] Krabs, W., and Pickl, S., 2010, Dynamical Systems, Stability, Controllability and
+Chaotic Behavior, Springer-Verlag Berlin Heidelberg
+[50] Krishnamurty, E.V. (1977) Matrix processors using p-adic arithmetic for exact linear
+computations IEEE Tarns. Comput. 26)7), 633-639.
+[51] Lasry, M, Lions, PL, 2007. Mean Field games. Japanese Journal of Mathematics 2(1),
+229-260.
+[52] Luce, R.D. and Raiffa, H. Games and decisions: Introduction and critical survey.
+New York: Wiley. (1957)
+[53] Marinatto, L. and Weber, T. 2000. A quantum approach to static games of complete
+information. Physics Letters A. vol 272(5), pp 291-303
+[54] Meyer, D.A. Quantum Strategies. Phys. Rev. Lett. vol 82. pp 1052-1055 (1999)
+[55] Nasar, S. A beautiful mind. London: Faber and Faber Ltd (1998
+[56] Nash, J., 1950 Equilibrium points in n-person games, Proc.Natl.Acad.Sci. USA, 36,
+48-49
+
+
+===== PAGE 52 =====
+
+Advances in Game Theory
+52
+[57] Nash, J., 1951 Non-cooperative games, Ann.Math., 54(2), 287-295
+[58] Nash, J.F. (1953) Two-person cooperative games. Econometria 21, 128-140.
+[59] Nash, J.F. (1950) The Bargaining problem. Econometria, 18, 155-162.
+[60] Neeman, A. (2014) Non-Archimedean Analysis. Springer
+[61] Nowak, M.A.: Evolutionary Dynamics, Harvard University Press, Cambridge, USA
+(2006)
+[62] Packel, E. 2006. The Mathematics of Games and Gambling. The Mathematical Asso-
+ciation of America, vol. 28
+[63] Robert, A.M., (2000) A course in p-adic Analysis, Springer
+[64] Rosenthal, RW. 1973. A Class of games possessing pure-strategy Nash Equilibrium.
+Springer
+[65] Roughgarten, T. (2016) Twenty Lectures on Algorithmic Game Theory. Cambridge
+University Press.
+[66] Ruelle, D. 2013, Post-human mathematics. ArXiv 1308.4678[Math.Ho] https:
+//doi.org/10.48550/arXiv.1378.4
+[67] Ruffa, A, Jandron, M., Toni, B. (2016) Parallelized Solution of Banded Linear Sys-
+tems with an Introduction to p-adic computation. in Mathematical Sciences with Mul-
+tidisciplinary Applications. Springer PROMS 157, 431-464
+[68] Sandholm, W.H.: Preference Evolution, Two-Speed Dynamics, and Rapid Social
+Change, Review of Economic Dynamics, 4, 637-679(2001)
+[69] Schauder, J. (1930). ¨Uber lineare, vollst¨andig kontinuierliche Operatoren. Studia
+Mathematica, 2, 1–6.
+[70] Schuster, P. and Sigmund, K.: Replicator Dynamics, J.Theor.Biology, 100, 533-
+538(1983)
+[71] Shapley, L.S. (1967) on balanced sets and cones. Naval Research Logistics Quaterly,
+14, 453-460
+[72] Shoham, Y., and Leyton-Brown, K. (2009) Multiagent systems: Algorithms, Game-
+Theoretic and Logical Foundation. Cambridge University Press
+
+
+===== PAGE 53 =====
+
+Advances in Game Theory
+53
+[73] Smith, M.J.: Evolution and the Theory of Games,Cambridge University Press, Cam-
+bridge. (1982)
+[74] Sun Tzu (1988) The Art of War [Translated by Thomas Cleary]. Boston: Shambala
+[75] Toni, B (2017) Nash Limit Cycles: A Game-Theoretical Analysis of Cultural Integra-
+tion in America, in New Trends and Advanced Methods in Interdisciplinary Mathe-
+matical Sciences. Springer STEAM-H, pp 321-356.
+[76] Taylor, P.D. and Jonker, L.B.: Evolutionary stable strategies and game dynamics,
+Mathematical Biosciences, 40, 145-156(1978)
+[77] Vladomirov, V.S., Volovich, I.V., Zelenov, E.I. 1994. p-adic Analysis and Mathemat-
+ical Physics. World Scientific: Singapore
+[78] von Neumann, J. and Morgenstern, O.: Theory of Games and Economic Behaviour,
+Princeton UP (1947)
+[79] Webb, J. 2007. Game Theory: Decisions, Interaction and Evolution. Springer Nature.
+[80] Weibull, J.: Evolutionary Game Theory, MIT Press, Cambridge, USA (1995)
+[81] Zeeman, E., 1980, Population dynamics from game theory, In: Global Theory of
+Dynamical Systems. Lecture Notes in Mathematics 819. New York. Springer
+[82] Zeeman, E., 1981, Dynamics of the evolution of animal conflicts, J.Theor.Biol.,, 89,
+248-270
+[83] Zermelo, E. (1913) Uber eine anwendung der mengenlehre auf die theorie des
+schachspiels. In Proceedings Fifth International Congress of Mathematicians, vol 2,
+pp 501-504

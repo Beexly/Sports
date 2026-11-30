@@ -1,0 +1,2022 @@
+SOURCE: C:\Users\Garrett\Downloads\ssrn-7197889.pdf
+NAME: ssrn-7197889.pdf
+SHA256: 323252ac215869916457c95d388345bd527755aac3f0b65a7e2fb464063081a9
+TOPIC: other
+PAGES_IN_MANIFEST: 45
+EXTRACTED_CHARS: 119595
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Physics-Informed Neural Networks 
+for Fluid Mechanics: Architectures, 
+Challenges, and Emerging Solutions 
+— A Comprehensive Review
+Abstract
+Physics-informed neural networks (PINNs) have emerged as a powerful framework for integrating deep 
+learning (DL), a branch of artificial intelligence (AI), with the governing equations of fluid mechanics. By 
+embedding the Navier-Stokes equations, boundary conditions, and physical constraints directly into the 
+neural network loss function, PINNs offer a mesh-free and differentiable alternative to conventional 
+computational fluid dynamics (CFD) methods. Their ability to fuse sparse data with physics makes them 
+particularly attractive for inverse problems, flow reconstruction, and high-dimensional parameter 
+identification. However, applying PINNs to fluid dynamics remains challenging due to multiscale flow 
+structures, nonlinear pressure-velocity coupling, stiffness in the partial differential equation PDE residuals, 
+and the high computational cost of automatic differentiation. Recent advances—including domain-
+decomposition networks, spectral and adaptive activation functions, hybrid CFD-PINN models, and 
+improved sampling and optimization strategies—have significantly expanded the range of achievable 
+fluid-mechanics applications. This review provides a unified taxonomy of PINN methods, a detailed 
+analysis of their capabilities and failure modes in laminar, turbulent, compressible, and multiphase flows, 
+and a systematic synthesis of key architectural and training innovations. The review also outlines open 
+challenges and future research directions needed for scalable, robust, and physically faithful PINN-based 
+fluid-mechanics solvers.
+Physics-informed neural networks ,Navier–Stokes equations ,Computational fluid 
+dynamics ,Scientific machine learning ,Partial differential equations
+1
+Introduction
+1.1
+ Motivation
+Fluid mechanics plays a central role in aerospace design, energy systems, biomedical 
+flows, and environmental modeling. Traditional computational fluid dynamics (CFD) 
+solvers-such as finite-volume and finite-element methods-require extensive mesh 
+generation, iterative pressure-velocity coupling, and high computational cost, especially 
+for unsteady or high-Reynolds number flows. These limitations become more severe in 
+inverse problems where only sparse or noisy measurements exist. Physics-informed 
+neural networks PINNs were formally introduced in 2017 in a two-part study by Rasissi 
+et al. (Raissi et al. 2017a, 2017b) published in a merged version afterwards in 2019 (M. 
+Raissi et al. 2019). Raissi et al (M. Raissi et al. 2019) introduce and illustrate the PINN 
+approach for solving nonlinear PDEs, like Schrödinger, Burgers, and Allen–Cahn 
+equations. They created physics-informed neural networks (PINNs) that can handle 
+both forward problems of estimating the solutions of governing mathematical models 
+and inverse problems, where the model parameters are learnt from observable data. In 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 2 =====
+
+Lagaris et al (Lagaris et al. 1998a), the solution of a differential equation is expressed 
+as a constant term and an adjustable term with unknown parameters, the best 
+parameter values are determined via a neural network. However, their method only 
+works for problems with regular borders. Lagaris et al (Lagaris et al. 2000) extends the 
+method to problems with irregular borders. Recent advances in physics-informed neural 
+networks (PINNs) have introduced a data-efficient, mesh-free alternative by embedding 
+governing PDEs directly into a neural network’s loss function. Foundational studies such 
+as (Kharazmi et al. 2021; Raissi et al. 2017a) demonstrated PINNs’ capability to 
+reconstruct velocity and pressure fields from sparse data. Subsequent works expanded 
+to laminar flow prediction, inverse parameter identification, and reconstruction of flow 
+fields in complex geometries, as seen in (Gou et al. 2024; Jia et al. 2024; Mahesh 
+2023). Various review papers involving PINN have been published. About the 
+potentials, limitations, and applications for forward and inverse problems (Karniadakis et 
+al. 2021) for three-dimensional flows (Cai et al. 2021a), or a comparison with other ML 
+techniques (Blechschmidt and Ernst 2021). An introductory course on PINNs that 
+covers the fundamentals of Machine Learning and Neural Networks can be found from 
+Kollmannsberger et al (Kollmannsberger et al. 2021). PINN is also compared against 
+other methods that can be applied to solve PDEs, like the one based on the Feynman-
+Kac theorem (Blechschmidt and Ernst 2021). Finally, PINNs have also been extended 
+to solve integrodifferential equations (IDEs) (Pang et al. 2019; Yuan et al. 2022) or 
+stochastic differential equations (SDEs) (Yang et al. 2020) (Zhang et al. 2019). Fig. 1 
+illustrates the high-level contrast between Classical CFD and PINN-based solving 
+pipelines.
+High-level comparison between classical CFD solvers and PINN-based solution 
+pipelines.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 3 =====
+
+1.2
+Background and Context
+PINNs approximate fluid-mechanical solutions by minimizing a composite loss 
+combining PDE residuals, boundary conditions, and measurement data. Their 
+differentiable, mesh-free formulation enables continuous representation of flow 
+variables and seamless assimilation of experimental or simulation data. Early 
+formulations (Kim et al. 2022; Maziar Raissi et al. 2019) were applied to incompressible 
+Navier-Stokes equations, while later works extended PINNs to convection-dominated 
+problems, vortex shedding, and multiphase systems (Mao et al. 2020; Shukla et al. 
+2021; Wang et al. 2022). The concept of incorporating prior knowledge into a machine 
+learning algorithm is not entirely novel. In fact Dissanayake and Phan-Thien 
+(Dissanayake and Phan-Thien 1994) can be considered one of the first PINNs. This 
+paper followed the results of the universal approximation achievements of the late 
+1980s, (Hornik et al. 1989) ; then in the early 90s several methodologies were proposed 
+to use neural networks to approximate PDEs, like the work on constrained neural 
+networks (Lagaris et al. 1998b; Psichogios and Ungar 1992; Lee and Kang 1990). In 
+particular Dissanayake and Phan-Thien (Dissanayake and Phan-Thien 1994) employed 
+a simple neural networks to approximate a PDE, where the neural network’s output was 
+a single value that was designed to approximate the solution value at the specified input 
+position. As computing power increased during the 2000s , increasingly sophisticated 
+models with more parameters and numerous layers become the standard (Özbay et al. 
+2021). Different deep models using MLP, were introduced, also using Radial Basis 
+Function (Kumar and Yadav 2011). Research into the use of NNs to solve PDEs 
+continued to gain attraction in the late 2010s, thanks to advancements in the hardware 
+used to run NN training, the discovery of better practices for training NNs, and the 
+availability of open-source packages, such as Tensorflow (Haghighat and Juanes 
+2021), and the availability of Automatic differentiation in such packages (Paszke et al. 
+2017). Adaptations such as Fourier feature PINNs, trainable-sine activation PINNs, and 
+attention-weighted PINNs have been introduced to address multiscale behavior and 
+improve flow reconstruction in high-gradient regions (Hu et al. 2024; Raissi and 
+Karniadakis 2018; Penwarden, Zhe, et al. 2023). Domain-decomposition strategies, 
+including XPINNs and cPINNs, were later developed to enable parallelization and 
+improve accuracy in discontinuous and turbulent regimes (Psaros et al. 2022; 
+Penwarden, Jagtap, et al. 2023). In (Taghibakhshi et al. 2023), a new multigrid GNN 
+(MG-GNN) architecture is introduced to learn the optimized parameters in two-level 
+DDMs. In particular, the new MG-GNN model is used to learn the Robin-type 
+subdomain boundary conditions in a two-level optimized Schwarz method and the 
+overall coarse-to-fine interpolator. In a way, the work in (Taghibakhshi et al. 2023) can 
+thus be seen as an extension of the method in (Taghibakhshi et al. 2022), where also 
+GNNs are used to learn optimal interface conditions in a Schwarz method optimized at 
+a one-level. Beyond these foundational developments, a broad body of recent work has 
+substantially expanded the scope and maturity of PINNs for fluid-mechanics 
+applications. Studies spanning (Jin et al. 2024; Anagnostopoulos et al. 2024; Jagtap et 
+al. 2020) investigated improved formulations for laminar and weakly nonlinear flows, 
+emphasizing robustness under sparse data and irregular geometries. Concurrently, 
+several works focused on domain-decomposition and scalable PINN frameworks 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 4 =====
+
+(Zacchei et al. 2024; Zhang et al. 2021; Mitusch et al. 2021; Khademi and Dufour 2024; 
+Eivazi et al. 2022; Song et al. 2024), demonstrating that partitioned learning strategies 
+significantly alleviate optimization stiffness and enable parallel training for large-scale 
+fluid domains A growing subset of the literature has addressed turbulent and transitional 
+flow regimes, where standard PINNs struggle due to multiscale dynamics and spectral 
+bias. Representative studies (Hofmann-Wellenhof et al. 2022; Cai et al. 2021b; 
+Khademi et al. 2025; Xu et al. 2023; Hanrahan et al. 2023), explored PINN-based 
+turbulence modeling, including Reynolds-stress inference, turbulence super-resolution, 
+and data-assisted RANS correction, highlighting both the promise and limitations of 
+physics-informed learning in high-Reynolds-number flows. In parallel, advances in 
+compressible and shock-dominated flows were reported in (Hu and McDaniel 2023; 
+Khademi and Dufour 2025; Liu et al. 2025; Wang et al. 2024), where conservative 
+formulations, discontinuous Galerkin PINNs, and adaptive sampling were shown to 
+improve stability near discontinuities. More recent contributions have emphasized hybrid 
+CFD-PINN architectures and operator-augmented models (Lu et al. 2026; Wang et al. 
+2023; Farea and Celebi 2024; Wong et al. 2024; Song et al. 2024), in which neural 
+networks act as physics-aware correction or closure models embedded within classical 
+solvers. These approaches reflect a shift from replacing CFD toward augmenting it, 
+particularly for industrially relevant flows. Finally, studies focusing on inverse problems, 
+uncertainty quantification, and experimental data assimilation (Daby-Seesaram et al. 
+2025; Xiang et al. 2024; Balachandar and al. 2020; Ghosh et al. 2023; Abbasi and 
+Andersen 2024; Xu et al. 2021; Luo et al. 2025) have demonstrated the effectiveness of 
+PINNs in reconstructing flow fields, identifying hidden parameters, and integrating noisy 
+measurements, thereby positioning PINNs as powerful tools for data-driven fluid 
+diagnostics. Furthermore, similarly in (Yang and Kim 2023), an iterative training 
+algorithm for the decomposed PINN model is presented to enhance training efficiency in 
+the parallel computing environment. Collectively, these works illustrate the rapid 
+evolution of PINNs from proof-of-concept solvers toward versatile, hybrid, and scalable 
+frameworks for fluid mechanics. The diversity of methodologies and applications across 
+these studies motivates the systematic taxonomy, critical analysis, and application-
+focused synthesis presented in the remainder of this review. Fig. 2 depicts the PINN 
+workflow: inputs → neural network → PDE residuals → total loss → optimization loop.
+Notation used in this paper.
+Symbol
+Description
+𝑥,𝑦,𝑧
+Spatial coordinates
+𝑡
+Time
+𝒖(𝑥,𝑡)
+Velocity vector field
+𝑝(𝑥,𝑡)
+Pressure field
+𝜌
+Fluid density
+𝜈
+Kinematic viscosity
+𝑇
+Temperature
+Ω
+Computational domain
+∂Ω
+Domain boundary
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 5 =====
+
+Symbol
+Description
+𝒖(𝑥,𝑡)
+PINN-predicted solution
+𝜃
+Trainable neural-network parameters
+ℒPDE
+PDE residual loss
+ℒBC
+Boundary-condition loss
+ℒIC
+Initial-condition loss
+ℒdata
+Data mismatch loss
+𝜆𝑓,𝜆𝑏,𝜆0,𝜆𝑑
+Loss-weighting coefficients
+𝑅𝑒
+Reynolds number
+1.3
+Scope of This Review
+This review provides a comprehensive and up-to-date synthesis of physics-informed 
+neural networks for fluid mechanics. The key contributions of this review are 
+summarized as follows:
+1. A unified taxonomy of PINN methodologies for fluid dynamics. 
+We categorized PINN advances into architectural models e.g., standard PINNs, 
+cPINNs, XPINNs; (Mahesh 2023; Kim et al. 2022), activation function innovations 
+(sine-based, Fourier-feature, and physical activations;(Maziar Raissi et al. 2019; 
+Mao et al. 2020), and training-stability methods (self-adaptive loss, residual-
+based weighting;(Shukla et al. 2021; Wang et al. 2022), and hybrid CFD-PINN 
+approaches (Hu et al. 2024)).
+2. A detailed examination of failure modes specific to fluid flows. We analyzed 
+why PINNs often struggle in high-Re turbulence (Liu et al. 2023), compressible 
+shocks (Cho et al. 2023), pressure-velocity coupling (Raissi and Karniadakis 
+2018), boundary-layer resolution (Penwarden, Zhe, et al. 2023), and data-sparse 
+reconstructions (Psaros et al. 2022; Penwarden, Jagtap, et al. 2023). For each 
+failure mode, we consolidate the mitigation strategies proposed in the literature.
+3. A comprehensive comparison of applications across flow regimes. This 
+includes laminar incompressible PINNs (Kharazmi et al. 2021; Gou et al. 2024). 
+turbulent and transitional PINNs (Liu et al. 2023; Cho et al. 2023), 
+compressible/supersonic flows (Cho et al. 2023), and multiphase or FSI 
+problems (Jin et al. 2024; Anagnostopoulos et al. 2024). Each study is analyzed 
+by architecture, accuracy, computational cost, and physical fidelity.
+4. A forward-looking research agenda. 
+Based on recurring limitations across the studies, we outline future directions 
+including turbulence-specific architectures, scalable domain decomposition, 
+hybrid CFD-PINN solvers, operator-learning integration, and standardized 
+benchmarks.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 6 =====
+
+Schematic of the physics-informed neural network (PINN) workflow. Input variables are 
+processed by a neural network, physics-based PDE residuals are computed, combined 
+into a total loss function, and minimized through an optimization loop.
+2
+Fundamentals of Fluid Mechanics and PINNs
+Physics-informed neural networks (PINNs) integrate the governing physics of fluid flow 
+directly into a neural-network training objective, offering a mesh-free alternative to 
+classical CFD. To understand their behavior and limitations, it is necessary to examine 
+(i) the governing equations of fluid mechanics, (ii) the mathematical formulation of 
+PINNs, and (iii) the fluid-dynamical challenges that arise when embedding PDEs inside 
+neural networks. Fig. 3 provides a high-level overview of the complete PINN 
+architecture, including the neural network block, the automatic differentiation pipeline, 
+and the full loss structure used in most studies.
+2.1
+Governing Equations of Fluid Mechanics
+Fluid motion is described by the Navier-Stokes equations (NSE), which express 
+conservation of mass, momentum, and, in compressible cases, energy. These nonlinear 
+PDEs are the backbone of all PINN-based flow solvers.
+2.1.1 Incompressible Navier-Stokes Equations
+∇⋅𝒖= 0,
+∂𝒖
+∂𝑡+ (𝒖⋅∇)𝒖= ―∇𝑝+ 𝜈∇2𝒖+ 𝒇
+These equations govern canonical laminar flows, vortex shedding, lid-driven cavities, 
+and channel flows, many of which appear in PINN benchmark papers. Solving them 
+requires approximating both the velocity and pressure fields while simultaneously 
+satisfying strict divergence-free constraints. Fig. 4 visually decomposes these equations 
+into their constituent term-pressure gradients, convective nonlinearity, viscous diffusion, 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 7 =====
+
+and forcing, highlighting the components that make these PDEs difficult for PINNs to 
+learn.
+2.1.2 Compressible Navier-Stokes
+Compressible flow introduces density and temperature fields, along with an additional 
+energy equation. PINNs must compute derivatives of tightly coupled variables, which 
+makes automatic differentiation computationally intensive and prone to instability. Unlike 
+incompressible formulations, errors in one variable (e.g., density) can rapidly propagate 
+through the momentum and energy equations, amplifying training instability and slowing 
+convergence. High-speed flows involve:
+
+shock waves,
+
+contact discontinuities,
+
+steep temperature gradients,
+
+nonlinear thermodynamic coupling.
+These phenomena violate the smoothness assumptions of neural networks and require 
+specialized PINN variants or domain-decomposition strategies. In particular, standard 
+PINNs tend to smear shocks and underestimate gradients magnitude, leading to 
+nonphysical oscillations or excessive numerical diffusion. To address these issues, 
+recent studies increasingly rely on conservative formulations, discretization-aided 
+PINNs, adaptive sampling near shock fronts, or hybrid CFD-PINN approaches that 
+stabilize training while preventing sharp flow features.
+2.1.3 Turbulent Flow Modeling
+Multiscale vortical structures characterize turbulence. PINNs cannot directly reproduce 
+DNS-level turbulence because the underlying solution manifolds are highly complex and 
+span a wide range of spatial and temporal scales that are difficult to approximate with a 
+single neural representation. In turbulent regimes, the governing equations generate 
+rapidly varying gradients and chaotic dynamics that fundamentally challenge standard 
+physics-informed learning. PINNs cannot directly reproduce DNS-level turbulence 
+because:
+
+the PDE residual contains dynamics across widely separated scales,
+
+classical activations (e.g., tanh) impose low-frequency bias,
+
+gradients explode or vanish during optimization.
+As a consequence, direct end-to-end learning of fully developed turbulence remains 
+beyond the practical capabilities of current PINN formulations. Instead, most successful 
+applications position PINNs as auxiliary tools within the turbulence modeling pipeline. 
+Thus, PINNs are mainly used for turbulence sub-tasks, such as Reynolds-stress 
+inference, super-resolution, or pressure reconstruction, rather than full DNS.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 8 =====
+
+2.1.4 Boundary and Initial Conditions
+Boundary conditions (BCs) and initial conditions (ICs) are included in the PINN loss 
+function as separate terms to ensure physical consistency at domain boundaries and at 
+the initial time. In fluid mechanics problems, these constraints are significant because 
+wall effects and inflow conditions strongly influence velocity and pressure fields. 
+However, near-wall regions often exhibit substantial velocity and pressure gradients, 
+especially in high-Reynolds-number flows, and uniform collocation sampling cannot 
+resolve the thin boundary layers that form there. As a result, PINNs may satisfy 
+boundary constraints in an averaged sense while failing to accurately capture local wall 
+physics, leading to errors in shear stress and pressure gradients. This limitation 
+motivates the use of adaptive sampling strategies, dynamic loss balancing, and region-
+specific weighting schemes, which are discussed in later sections as essential 
+components for improving PINN accuracy in realistic fluid-flow applications.
+2.1.5 Summary of Governing Equations
+Table [tab:governing_equations] consolidates the central PDE systems encountered in 
+fluid mechanics, ranging from incompressible and compressible NSE to vorticity form, 
+advection-diffusion equations, and fluid-structure interaction (FSI) models. It also 
+summarizes the specific challenges each PDE family poses for PINNs, such as 
+nonlinear coupling, shock discontinuities, spectral bias, and stiff diffusion terms.
+Overview of the physics-informed neural network architecture, including the neural 
+network module, automatic differentiation pipeline, and composite loss formulation.
+2.2
+Mathematical Formulation of PINNs
+PINNs represent the state variables (velocity, pressure, density, vorticity, etc.) as 
+outputs of a neural network:
+𝑢(𝑥,𝑡) = 𝑢𝜃(𝑥,𝑡),
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 9 =====
+
+Where 𝜃 denotes the trainable parameters. In this formulation, the neural network 
+serves as a continuous function approximator over the space-time domain, enabling 
+direct evaluation of solution fields at arbitrary locations without a computational mesh. 
+This mesh-free representation is particularly advantageous for complex geometries, 
+moving boundaries, and sparse-data scenarios commonly encountered in fluid 
+mechanics applications. The core idea is to enforce the PDE physics through a 
+composite loss function:
+𝐿= 𝜆𝑓𝐿PDE + 𝜆𝑏𝐿BC + 𝜆𝜃𝐿IC + 𝜆𝑑𝐿data
+Here, 𝐿PDE penalizes violations of the governing equations (e.g., the Navier-Stokes 
+equations), while 𝐿BC and 𝐿IC enforce boundary and initial conditions, respectively. The 
+optional element is directly integrated into the learning process. The weighting 
+coefficients 𝜆𝑓, 𝜆𝑏, 𝜆𝜃, and 𝜆𝑑 control the relative influence of each constraint and play a 
+critical role in training stability and convergence. Unlike classical numerical solvers, 
+which enforce the governing equations discretely, PINNs embed the physics 
+continuously through automatic differentiation of the network outputs. While this enables 
+exact derivative computation, it also introduces stiffness in the optimization landscape, 
+especially for nonlinear, multiscale fluid systems. Consequently, careful balancing of the 
+loss terms and appropriate training strategies are essential for achieving accurate and 
+stable solutions.
+2.2.1 PDE Residual Loss via Automatic Differentiation
+ℒPDE = 1
+𝑁𝑓
+𝑁𝑓
+𝑖=1
+|𝒩(𝑢𝜃(𝑥𝑖,𝑡𝑖)) ― 𝑓(𝑥𝑖,𝑡𝑖)|2
+Automatic differentiation (AD) computes the spatial and temporal derivatives used in 
+$\L_{\text{PDE}}$. By leveraging the chain rule at machine precision, AD enables 
+PINNs to enforce governing equations directly, without numerical discretization or 
+truncation errors. This capability is one of PINNs’ defining strengths, as it allows 
+continuous evaluation of differential operators at arbitrary collocation points within the 
+domain. However, the cost of this exactness becomes significant as problem complexity 
+increases. In fluid-mechanics applications, particularly those involving the Navier-Stokes 
+equations, AD must evaluate first- and second-derivatives for multiple coupled 
+variables. As a result, several practical limitations arise:
+
+high memory consumption for large networks,
+
+expensive computation in 3D flows,
+
+training instability when PDEs contain stiff nonlinear terms.
+These challenges are exacerbated in turbulent or compressible flows, where higher-
+order derivatives and tightly coupled nonlinear terms dominate the residual 
+computation. In such cases, the computational graph generated by AD grows rapidly, 
+leading to prohibitive memory requirements and slower backpropagation. This limitation 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 10 =====
+
+has directly motivated recent research into discretized-aided PINNs, domain-
+decomposed formulations, and hybrid strategies that reduce reliance on complete 
+automatic differentiation. Fig. 3 illustrates when AD fits in the computational pipeline, 
+showing how the neural-network-predicted solution fields are differentiated to compute 
+PDE residuals, which are then combined with boundary and data losses to guide 
+optimization.
+2.2.2 Boundary, Initial, and Data Losses
+ℒBC = 1
+𝑁𝑏
+𝑁𝑏
+𝑖=1
+|𝑢𝜃(𝑥𝑖,𝑡𝑖) ― 𝑔(𝑥𝑖,𝑡𝑖)|2
+ℒIC = 1
+𝑁𝑖𝑐
+𝑁𝑖𝑐
+𝑖=1
+|𝑢𝜃(𝑥𝑖,𝑡0) ― 𝑢0(𝑥𝑖)|2
+ℒdata = 1
+𝑁𝑑
+𝑁𝑑
+𝑖=1
+|𝑢𝜃(𝑥𝑖,𝑡𝑖) ― 𝑢data
+𝑖
+|
+2
+The boundary/initial conditions are enforced via explicit penalty terms in the PINN loss 
+function. These constraints ensure that the learned solution remains physically 
+admissible and consistent with known flow behavior at domain boundaries and initial 
+time instances. Such enforcement is particularly critical in fluid-mechanics problems, 
+where incorrect boundary treatment can lead to nonphysical velocity gradients, pressure 
+drift, or violation of conservation laws. These loss terms are essential for problems 
+involving sparse or noisy observational data, such as PIV-based flow reconstruction or 
+inverse parameter estimation, where measurements alone are insufficient to determine 
+the solution uniquely. By embedding boundary and initial conditions directly into the 
+optimization process, PINNs effectively regularize the learning task and reduce 
+sensitivity to data sparsity, while still allowing flexibility in regions where measurements 
+are unavailable. However, near-wall regions often exhibit steep gradients and thin 
+boundary layers, making accurate enforcement challenging. This motivates the use of 
+adaptive sampling strategies, loss reweighting, and region-specific penalty scaling, 
+which are discussed in later sections of this review.
+2.2.3 Optimization Landscape
+The neural network loss surface becomes highly nonconvex due to the combination of 
+PDE, BC, IC, and data losses. This creates training bottlenecks, such as:
+
+stagnation in poor local minima,
+
+highly unbalanced gradients magnitudes,
+
+oscillatory convergence behavior.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 11 =====
+
+These issues motivate the training-stability methods analyzed in Section 3. (adaptive 
+loss weighting, curriculum learning, residual-based sampling).
+2.3
+Challenges of Applying PINNs to Fluid Mechanics
+Fluid systems expose the intrinsic weakness of neural network solvers.PINNs struggle 
+when PDE stiffness or multiphase features exceed the capacity of a fully connected 
+network.
+2.3.1 Multiscale Phenomena and Spectral Bias
+Turbulent flows and convection-dominated systems contain high-frequency structures. 
+Standard PINNs preferentially learn low frequencies, causing:
+
+oversmoothing of vortices,
+
+inaccurate wake structures,
+
+failure to capture near-wall turbulence dynamics.
+This behavior is a direct consequence of the spectral bias inherent in neural networks 
+with smooth activation functions, such as tanh. During training, these networks tend to 
+approximate low-frequency components of the solution first. At the same time, higher-
+frequency modes associated with turbulence, shear layers, and small-scale vortical 
+motion are learned slowly or not at all. As a result, PINNs often reproduce only the 
+large-scale flow features while suppressing fine-scale dynamics that are essential for an 
+accurate representation of turbulent flow. This limitation becomes more pronounced as 
+the Reynolds number increases, where sharp gradients and broadband energy spectra 
+dominate the solution. Consequently, without activation-function engineering, adaptive 
+sampling, or domain decomposition, standard PINNs remain fundamentally constrained 
+in their ability to model high-frequency fluid-mechanical phenomena.
+2.3.2 Pressure-Velocity Coupling
+For incompressible flows, enforcing both momentum and continuity simultaneously is 
+difficult. PINNs frequently exhibit:
+
+divergence errors,
+
+pressure drift,
+
+unrealistic pressure-velocity coupling.
+These issues arise because the pressure field enters the Navier-Stokes equations only 
+through its gradient, which makes it weakly constrained relative to the velocity 
+components. As a result, slight imbalances in the loss function can lead to physically 
+inconsistent pressure predictions, even when velocity fields appear accurate. The 
+problem becomes more pronounced at higher Reynolds numbers, where strong 
+coupling between velocity and pressure is required to maintain incompressibility. Recent 
+studies address this challenge through improved loss balancing, divergence-free 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 12 =====
+
+network designs, and domain decomposition strategies that localize pressure learning 
+to smaller regions with more uniform flow behavior.
+2.3.3 Boundary Layer and Sharp Gradient Resolution
+These boundary layers require dense sampling, while PINNs typically use uniform 
+interior-point sampling. As a result, the neural network receives insufficient training 
+signals in regions where velocity and pressure gradients change rapidly over tiny spatial 
+scales. This mismatch between physical complexity and sampling strategy leads to 
+systematic degradation of near-wall accuracy, particularly in high-Reynolds-number 
+flows and wall-bounded turbulence. Consequently, PINNs often fail to enforce the 
+correct wall shear stress and velocity profiles unless additional stabilization strategies 
+are employed. This deficiency manifests in several well-documented numerical artifacts:
+
+inaccurate shear stresses that deviate from theoretical or DNS benchmarks,
+
+nonphysical velocity overshoots near solid boundaries,
+
+training instability caused by locally stiff PDE residuals near walls.
+To address these issues, recent studies emphasize adaptive collocation strategies, 
+boundary-focused residual weighting, and region-specific loss scaling, which selectively 
+increase resolution near walls without excessively increasing global computational cost. 
+Such approaches improve boundary-layer fidelity while maintaining feasible training 
+times, and they have become essential components of modern PINN formulations for 
+wall-bounded and convection-dominated flows.
+2.3.4 Shock and Discontinuity Handling
+Compressible flows introduce discontinuities that violate the smoothness assumptions 
+of neural networks. PINNs without domain-decomposition or adaptive learning sampling 
+fail to converge in such cases.
+2.3.5 AD and Computational Burdens
+The cost of AD grows rapidly with PDE order and dimensionality. Memory usage 
+becomes prohibitive for 3D problems unless reduced-order modeling or hybrid methods 
+are employed.  
+Fig. 4 contextualizes these failure modes by linking each NSE component to the 
+associated PINN difficulty, highlighting why PINNs struggle with stiffness, 
+discontinuities, and nonlinearity.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 13 =====
+
+Mapping of Navier–Stokes equation terms to corresponding physics-informed neural 
+network (PINN) challenges, highlighting the causes of stiffness, discontinuities, and 
+nonlinear training behavior.
+3
+Taxonomy of PINN Methods for Fluid Mechanics
+Physics-informed neural networks (PINNs) have expanded into a diverse family of 
+architectures, training strategies, and hybrid formulations explicitly designed to handle 
+the challenges of fluid dynamics. This section introduces a unified taxonomy of PINN 
+methodologies, structured into four pillars: (i) architecture level variants, (ii) activation 
+function innovation, (iii) optimization and sampling strategies, and (iv) domain-
+decomposition and hybrid CFD-PINN frameworks. A high-level taxonomy diagram is 
+shown in Fig. 5, organizing these methods into a coherent hierarchy.
+3.1
+Architecture-Level PINN Variants
+3.1.1 Standard Fully Connected PINNs
+The earliest physics-informed neural network formulations employed deep, fully 
+connected feedforward architectures with smooth activation functions (typically tanh) to 
+simultaneously approximate all solution variables, including velocity components, 
+pressure, and auxiliary scalar fields. In this classical setup, a single monolithic neural 
+network is trained to minimize a composite loss that enforces the governing partial 
+differential equations, boundary conditions, and any available observational data 
+through automatic differentiation (AD). The mesh-free and continuous nature of this 
+formulation represented a fundamental departure from traditional grid-based numerical 
+solvers. Early studies such as (Kharazmi et al. 2021; Gou et al. 2024; Maziar Raissi et 
+al. 2019) demonstrated that standard fully connected PINNs are highly effective for 
+laminar, low-Reynolds-number flows and steady-state problems, where the solution 
+fields are smooth and dominated by low-frequency components. In these regimes, 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 14 =====
+
+PINNs were shown to accurately recover velocity and pressure fields from sparse 
+measurements, perform inverse parameter identification, and satisfy incompressibility 
+constraints without the need for explicit pressure-velocity coupling schemes. Their 
+differentiable structure further enabled seamless integration with optimization and data-
+assimilation pipelines, making them particularly attractive for inverse and data-scarce 
+problems. 
+From a numerical perspective, the success of standard PINNs in these applications can 
+be attributed to the alignment between the smooth functional bias of fully connected 
+networks and the regularity of low-Reynolds-number flow solutions. The use of smooth 
+activation functions facilitates stable gradient propagation when enforcing second-order 
+differential operators, such as viscous diffusion terms in Navier-Stokes equations. 
+Moreover, the absence of spatial discretization enables standard PINNs to handle 
+irregular geometries and sparse data locations without the need for mesh refinement or 
+remeshing. Despite these advantages, the expressive power of monolithic fully 
+connected PINNs becomes a limiting factor as flow complexity increases. When applied 
+to unsteady, convection-dominated, or multiscale flows, the network must 
+simultaneously resolve large-scale structures and fine-scale features using a single 
+global approximation. This leads to well-documented shortcomings, including excessive 
+training time and suboptimal accuracy. However, the limitations of standard PINNs 
+include:
+
+slow convergence for multiscale flows due to spectral bias toward low-frequency 
+modes,
+
+difficulty resolving high-frequency vortex structures and sharp gradients,
+
+weak pressure-velocity coupling, particularly in incompressible and turbulent 
+regimes,
+
+scalability issues in 3D domains, where automatic differentiation becomes 
+computationally prohibitive.
+These deficiencies are further exacerbated in high-Reynolds-number flows, where 
+nonlinear advection dominates diffusion and solution manifolds become increasingly 
+complex. In such cases, standard PINNs often converge to overly smooth or physically 
+inconsistent solutions, even with large numbers of collocation points. Increasing network 
+depth or width alone has been shown to yield only limited improvement, as optimization 
+difficulties and memory constraints quickly emerge. As a result, while standard fully 
+connected PINNs remain an important baseline and are still widely used for 
+benchmarking, inverse problems, and proof-of-concept studies, their limitations in 
+realistic fluid-dynamics applications have motivated the development of extended 
+architectures. These include domain-decomposed PINNs, activation-enhanced 
+networks, adaptive training strategies, and hybrid CFD–PINN formulations, all of which 
+seek to overcome the representational and optimization bottlenecks inherent in 
+monolithic fully connected models.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 15 =====
+
+Taxonomy of PINN-based methods illustrating architectures, training strategies, and 
+hybrid formulations.
+3.1.2 Conservative PINNs (cPINNs)
+Conservative PINNs (cPINNs) enforce flux continuity across subdomain interfaces, 
+making them particularly suitable for conservative laws arising in compressible and 
+convection-dominated flows. In this formulation, the computational domain is partitioned 
+into multiple subdomains, each governed by an independent neural network. Physical 
+consistency is maintained by explicitly constraining solution continuity and flux balance 
+at shared interfaces through additional loss terms. This localized enforcement of 
+conservation laws alleviates several limitations of monolithic PINNs, especially in 
+problems with sharp gradients or discontinuities. By restricting each network to a 
+smaller spatial region, cPINNs reduce approximation stiffness and improve numerical 
+stability without sacrificing physical fidelity. In practice, cPINNs consistently outperform 
+standard PINNs when:
+
+Shocks or discontinuities are present,
+
+the computational domain is large or highly nonuniform,
+
+strong gradients arise near interfaces or boundaries.
+A schematic showing flux-matching constraints across subdomains is presented in Fig. 
+6. Representative applications of cPINNs include laminar and compressible flow 
+problems reported in (Mahesh 2023; Raissi and Karniadakis 2018), as well as shock-
+dominated compressible-flow studies such as (Jin et al. 2024). These works 
+demonstrate that explicit conservation enforcement at interfaces is critical for 
+maintaining accuracy and stability in complex flow regimes.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 16 =====
+
+3.1.3 Extended PINNs (xPINNs)
+XPINNs generalize conservative PINNs by introducing greater flexibility in how the 
+computational domain and learning tasks are partitioned. Unlike cPINNs, which 
+primarily rely on non-overlapping spatial subdomains with strict flux continuity, XPINNs 
+allow more sophisticated decomposition strategies that better align with the 
+heterogeneous nature of fluid flows. XPINNs generalize cPINNs by enabling:
+
+non-overlapping or overlapping spatial decomposition,
+
+temporal domain decomposition,
+
+assigning different architectures to different subdomains.
+This flexibility allows XPINNs to allocate representational capacity where it is most 
+needed. For example, subdomains containing sharp gradients, vortical structures, or 
+shock interactions can be assigned deeper or activation-enhanced networks, while 
+smoother regions can be modeled with lighter architectures. Temporal decomposition 
+further enables long-time simulations to be split into manageable learning intervals, 
+reducing optimization stiffness. XPINNs offer:
+
+improved scalability,
+
+faster convergence through parallel training,
+
+robustness for discontinuous or multi-regime flows,
+
+flexibility in dealing with complex geometries.
+From a computational perspective, XPINNs naturally support parallel training across 
+subdomains, significantly reducing wall-clock time for large-scale problems. Interface 
+losses ensure consistency of solutions across subdomain boundaries while allowing 
+each network to focus on its local physics. This makes XPINN particularly attractive for 
+problems where different flow regimes coexist within the same domain. XPINNs are 
+widely used in turbulent-channel flows, shock-dominated flows, and inverse inference 
+tasks (Psaros et al. 2022; Liu et al. 2023). In these settings, XPINNs consistently 
+demonstrate superior stability and accuracy compared to monolithic PINNs, especially 
+when combined with adaptive loss weighting or spectral activation functions. A domain-
+partition illustration is shown in Fig. 7.
+3.1.4 Discretization-aided PINNs (DG-PINN, FD-PINN, DD-PINN)
+Recent approaches integrate numerical-discretization principles into the PINN 
+framework to address fundamental scalability and stability limitations associated with 
+purely automatic-differentiation-based formulations. By embedding concepts from 
+classical numerical methods directly into the learning process, these discretization-
+aided PINNs aim to combine the physical rigor of traditional solvers with the flexibility of 
+neural networks.
+
+DG-PINN uses discontinuous Galerkin fluxes for better shock resolution.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 17 =====
+
+
+FD-PINN replaces AD with finite-difference stencils to reduce derivative cost.
+
+DD-PINN applies numerical interface constraints that mimic classical solvers.
+These approaches explicitly incorporate numerical fluxes, stencil-based derivatives, or 
+interface constraints into the PINN loss formulation, thereby helping stabilize training in 
+regimes with strong gradients, discontinuities, or stiff PDE operators. In particular, DG-
+PINNs are well-suited for compressible and shock-dominated flows, where enforcing 
+weak-form flux continuity improves robustness. At the same time, FD-PINNs 
+significantly reduce the computational and memory overhead associated with higher-
+order automatic differentiation. Advantages include:
+
+reduce memory and AD cost,
+
+better stability for high-Re and compressible flows,
+
+more accurate pressure solutions.
+By partially shifting derivative evaluation and interface handling back to numerically 
+inspired formulations, discretization-aided PINNs achieve improved convergence 
+behavior and better pressure-velocity coupling compared to standard PINNs, especially 
+in large-scale or high-Reynolds-number simulations. Representative papers include 
+(Penwarden, Jagtap, et al. 2023; Jin et al. 2024; Anagnostopoulos et al. 2024), which 
+demonstrate that such hybrid formulations consistently outperform purely monolithic 
+PINNs in challenging fluid-mechanics scenarios.
+3.1.5 Hybrid CFD-PINN Architectures
+PINNs are increasingly integrated with classical computational fluid dynamics solvers to 
+overcome the well-known limitations of purely physics-informed learning in complex flow 
+regimes. In these hybrid formulations, the role of the neural network is no longer to 
+replace CFD entirely, but rather to augment, correct, or regularize existing numerical 
+solvers. This combination allows hybrid models to retain the robustness, stability, and 
+physical grounding of classical methods while leveraging the flexibility and data-driven 
+capabilities of neural networks. PINNs are increasingly integrated with classical solvers. 
+The hybrid model includes:
+
+PINN-enhanced RANS solution (Liu et al. 2023),
+
+PINNs coupled with DNS snapshots for turbulence super-resolution (Cho et al. 
+2023),
+
+PINN-regularized CFD solvers where neural networks correct discretization 
+errors.
+In PINN-enhanced RANS frameworks, the neural network is typically trained to model 
+discrepancies in turbulence closures or Reynolds-stress terms, while the baseline 
+RANS equations remain intact. This preserves numerical stability while improving 
+predictive accuracy for complex turbulent flows. Similarly, DNS-assisted PINNs 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 18 =====
+
+leverage high-fidelity snapshots to guide learning of unresolved scales, enabling super-
+resolution and reconstruction of turbulent structures from coarse or sparse data. In 
+PINN-regularized solvers, neural networks act as corrective operators that compensate 
+for numerical diffusion, grid-induced errors, or model-form uncertainties without altering 
+the core discretization scheme. These methods deliver superior accuracy and 
+convergence compared with pure PINNs, especially in turbulent and compressible 
+regimes, where standalone physics-informed models often struggle with stiffness, 
+multiscale dynamics, and long training times. Hybrid CFD-PINN architectures, therefore, 
+represent a pragmatic and increasingly popular direction for applying PINNs to realistic 
+engineering-scale fluid-mechanics problems.
+Schematic illustrating the flux-matching constraints imposed across adjacent sub-
+domains.
+3.2
+Activation-Function Innovations
+Activation design directly affects the spectral expressivity of PINNs.
+3.2.1 Sine-Based Activation (SIREN, TSA-PINN, sf-PINN)
+Sine activations improve the representation of oscillatory or turbulent structures. Studies 
+such as (Hu et al. 2024; Psaros et al. 2022) demonstrated that sine-based PINNs 
+capture:
+
+vortex shedding,
+
+transitional vortical structures,
+
+fine-scale fluctuations.
+Unlike standard tanh or ReLU activations, sine-based activations introduce an explicit 
+periodic basis into the neural representation, allowing the network to encode high-
+frequency content with significantly fewer layers or parameters. This is particularly 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 19 =====
+
+advantageous in fluid mechanics problems where energy is distributed across a wide 
+range of spatial and temporal scales, such as unsteady wakes and transitional flows. 
+Training-frequency variants, such as TSA-PINNs, further adapt the network’s spectral 
+response during training, enabling improved convergence and robustness across 
+different flow regimes. These methods reduce spectral bias and significantly outperform 
+tanh-based PINNs in high-frequency flows. As a result, sine-based activations are 
+increasingly adopted in turbulence-aware PINN formulations and in problems where 
+conventional PINNs fail to resolve small-scale dynamics despite extensive training.
+3.2.2 Fourier-Feature and Positional Embeddings
+Fourier features and positional embeddings have been introduced to address the 
+spectral expressiveness limitations of standard neural networks when modeling fluid 
+flows with sharp gradients or multi-frequency content. By explicitly mapping input 
+coordinates into a higher-dimensional space using sinusoidal basis functions, these 
+approaches allow PINNs to represent both low- and high-frequency solution 
+components more efficiently without exponentially increasing network depth. Fourier-
+feature PINNs inject periodic components into the input space. This enhances 
+multiscale representation and has been applied successfully to shear layers, 
+compressible shocks, and large-domain problems (Raissi and Karniadakis 2018; Cho et 
+al. 2023). In fluid mechanics applications, this embedding strategy is particularly 
+effective at mitigating spectral bias, enabling faster convergence and improved 
+accuracy in regions with sharp transitions or oscillatory behavior. Compared to purely 
+activation-based remedies, Fourier-feature embeddings modify the input representation 
+itself, making them complementary to architectural and training-level enhancements. As 
+a result, they are often combined with domain decomposition strategies or adaptive 
+sampling schemes to improve robustness in complex flow regimes further.
+3.2.3 Physics-Inspired Activations
+Physical activation functions embed known flow behavior (e.g., exponential decay near 
+boundaries). These activations are designed to encode prior physical knowledge 
+directly into the neural network’s architecture, rather than relying solely on data-driven 
+learning. By shaping the functional form of the network outputs, physical activations 
+guide the approximation toward physically admissible solutions, particularly in regions 
+where sharp gradients or asymptotic behavior are expected. These improve:
+
+near-wall accuracy,
+
+decay rates in convection-diffusion problems,
+
+model stability under sparse data.
+In fluid-mechanics applications, physical activation functions are especially beneficial for 
+boundary-layer-dominated flows, where standard smooth activations often fail to 
+capture exponential velocity or temperature profiles. By incorporating physically 
+motivated response characteristics, these methods reduce the burden on loss-function 
+tuning and collocation density near walls. Such approaches have been shown to 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 20 =====
+
+enhance robustness and generalization when training data are limited or unevenly 
+distributed. Such methods appeared in (Mao et al. 2020; Penwarden, Zhe, et al. 2023).
+3.3
+Training, Optimization, and Sampling Strategies
+PINNs face optimization difficulties, especially in fluid mechanics. Several strategies 
+have been proposed.
+3.3.1 Adaptive Loss Weighting
+Because PDE, boundary, and data loss operate at different scales, adaptive weighting 
+is crucial. In fluid-mechanics PINNs, the imbalance between these loss components 
+often leads to premature convergence toward trivial solutions or poor satisfaction of 
+specific physical constraints, particularly in regions with steep gradients or sparse data. 
+To address this issue, several adaptive loss-balancing strategies have been proposed. 
+Methods such as:
+
+Self-Adaptive (SA-PINN),
+
+Residual-based Attention (RBA),
+
+Gradient-balancing networks
+dynamically adjust the contribution of individual loss terms during training, allowing the 
+network to focus on under-resolved physics without manual tuning. These techniques 
+have been shown to significantly reduce error imbalance, improve convergence stability, 
+and enhance robustness when solving stiff or multiscale flow problems, especially in 
+turbulence reconstruction and inverse inference tasks (Shukla et al. 2021; Wang et al. 
+2022). A consolidated taxonomy of PINN variants is in Table 3.
+3.3.2 Curriculum and Multi-Stage Training
+PINN optimization often suffers from instability when complex physical constraints are 
+enforced simultaneously from the start of training. To alleviate this issue, several studies 
+adopt curriculum learning and multi-stage training strategies, inspired by continuation 
+methods in numerical analysis and staged optimization in deep learning. The central 
+idea is to gradually increase the difficulty of the learning task so that the neural network 
+first captures coarse, low-frequency solution components before being exposed to the 
+complete nonlinear structure of the governing equations. PINNs improve stability by 
+training:
+
+first on simplified PDE components,
+
+then progressively introducing full complexity.
+In practice, this may involve initially neglecting the nonlinear convection terms, reducing 
+the Reynolds number, or enforcing only boundary and initial conditions before activating 
+the full Navier-Stokes residual. As training progresses, additional physics terms are 
+introduced, allowing the network to adapt smoothly without being overwhelmed by stiff 
+gradients or competing loss components. This helps in convection-dominated and 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 21 =====
+
+compressible flows, where sharp gradients, shocks, or strong nonlinear couplings often 
+cause direct end-to-end training to diverge or converge to nonphysical solutions. 
+Curriculum-based strategies have been shown to improve convergence robustness, 
+reduce sensitivity to initialization, and shorten overall training time, particularly when 
+combined with adaptive loss weighting and residual-based sampling.
+3.3.3 Adaptive Collocation Sampling
+Uniform collocation fails near:
+
+boundary layers,
+
+shock fronts,
+
+vortical structures.
+This limitation arises because fluid-mechanics solutions often exhibit highly localized 
+gradients that uniformly distributed collocation points cannot resolve. In boundary 
+layers, velocity and shear stresses vary sharply over tiny spatial scales, while shock 
+fronts introduce near-discontinuous changes in flow variables. Similarly, vortical 
+structures concentrate energy at specific locations, requiring higher spatial resolution to 
+accurately satisfy the governing equations. Adaptive sampling places more points in 
+regions with high residuals, thereby improving flow reconstruction (Raissi and 
+Karniadakis 2018; Cho et al. 2023). By dynamically reallocating collocation points 
+toward areas with the most significant PDE residuals, adaptive sampling allows PINNs 
+to focus computational effort on physically critical regions without unnecessarily 
+increasing the total number of training points. This strategy significantly improves 
+convergence speed, reduces global approximation error, and enhances the accuracy of 
+pressure and velocity fields in challenging flow regimes.
+Domain-partitioning strategy for physics-informed neural networks, showing the 
+decomposition of the computational domain into subdomains.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 22 =====
+
+3.4
+Domain-Decomposition and Parallelization Methods
+In (Park et al. 2011), the idea of domain decomposition is not transferred to a special 
+type of neural network but, instead, to Gaussian Process (GP) regression (Williams and 
+Rasmussen 2006). In (Gu et al. 2022a, 2022b), the idea of Domain Decomposition 
+Methods (DDMs) is transferred to the training of Convolutional Neural Networks (CNNs) 
+for different image recognition problems. A slightly similar but different parallel training 
+approach also for CNNs in image recognition has been proposed in (Klawonn et al. 
+2023). With respect to the aim of applying neural operators to large, complex domains 
+with arbitrary boundary conditions, some efforts have been made to combine neural 
+operators with ideas from DDMs to enable the efficient solution of complex boundary 
+value problems and a scalable training of these models; see, for example, 
+(Kopanicáková and Karniadakis 2024; Li et al. 2023; Mao et al. 2024; Yin et al. 2022; 
+Feeney et al. 2023) . In (Li and Cai 2024), DDMs are applied to linear discriminant 
+analysis (LDA) (Fisher 1936), a supervised classification method based on a low-
+dimensional projection of the data with maximum separability. Another model parallel 
+training approach based on domain decomposition, that is, a layer-parallel training 
+approach has been suggested in (Günther et al. 2020) for ResNet (He et al. 2016). 
+Another work on the combination of DD and a special type of neural network is 
+presented in (Mai-Duy and Tran-Cong 2002). The author combines different types of 
+radial basis function networks (RBFNs) (Schwenker et al. 2001), which typically use 
+only one hidden layer, with the concept of domain decomposition to approximate 
+nonlinear functions or to solve Poisson’s equation on a rectangular domain. In (Dong 
+and Li 2021), the idea of extreme learning machines (ELMs) (Huang et al. 2006) is 
+combined with domain decomposition and local neural networks. Basically, to compute 
+the solution of PDEs, the author of (Dong and Li 2021) divide the domain into 
+nonoverlapping subdomains and represents the solution on each of these subdomains 
+by a local feedforward neural networks. Domain decomposition is one of the most 
+successful strategies for scaling PINNs.
+DDMs (Quarteroni and Valli 2008; Toselli and Widlund 2005) are highly scalable, 
+iterative methods for the solution of sparse, linear systems of equations as, for example, 
+arising from the discretization of PDEs.
+3.4.1 Non-Overlapping Decomposition (cPINN)
+Subdomains are strictly partitioned. Each neural network solves a region, and interface 
+constraints enforce continuity across areas. In conservative PINNs (cPINNs), the 
+computational domain is divided into non-overlapping subdomains, with a separate 
+neural network assigned to each. The governing equations are enforced locally within 
+each region, while additional interface loss terms penalize discontinuities in solution 
+variables and physical fluxes across shared boundaries. This formulation aligns 
+naturally with the conservative structure of fluid-dynamics equations and is particularly 
+effective for problems governed by conservation laws. By isolating different flw regions, 
+cPINNs reduce the representational burden on individual networks and allow localized 
+learning of sharp gradients or discontinuities. This is especially advantageous in 
+compressible or convection-dominated flows, where shocks or contact discontinuities 
+are confined to limited regions of the domain. The explicit enforcement of interface 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 23 =====
+
+conditions ensures global physical consistency while maintaining local flexibility. 
+Benefits:
+
+improved accuracy for local physics,
+
+natural parallel training,
+
+ideal for flows with discontinuities.
+Overall, non-overlapping decomposition provides a principled way to scale PINNs to 
+large domains while preserving conservation properties, making cPINNs a foundational 
+building block for more advanced domain-decomposed and hybrid PINN frameworks.
+3.4.2 Overlapping Decomposition (XPINN)
+Subdomains overlap; interface enforcement becomes smoother. XPINNs achieve:
+
+improved convergence,
+
+better handling of turbulence,
+
+high scalability for large fluid-mechanics domains.
+In contrast to strictly partitioned domain-decomposition strategies, overlapping 
+decomposition allows neighboring subdomains to share common regions. This overlap 
+reduces the severity of interface discontinuities and relaxes the enforcement of 
+continuity constraints, leading to smoother solution transitions across subdomain 
+boundaries. As a result, XPINNs exhibit more stable optimization behavior compared to 
+non-overlapping methods, particularly when solving highly nonlinear or multiscale flow 
+problems. The overlapping structure is especially beneficial in turbulent and transitional 
+flows, where coherent structures such as vortices and shear layers extend across 
+multiple spatial regions. By allowing overlapping subdomains, XPINNs enable local 
+neural networks to capture shared flow features without forcing abrupt matching 
+conditions, which often destabilize training in conservative formulations. This property 
+significantly improves convergence rates and solution robustness in high-Reynolds-
+number regimes. Furthermore, XPINNs support heterogeneous network architectures 
+across subdomains, enabling adaptive allocation of computational resources based on 
+local flow complexity. This flexibility makes XPINNs highly scalable for large-scale fluid-
+mechanics domains, including problems involving complex geometries, localized 
+turbulence, or spatially varying physics. A structural overview of the XPINN 
+decomposition (Anonymous 2024) is presented in Fig. 8.
+3.4.3 Temporal Decomposition
+PINNs learn time windows independently, then stitch them together. This is highly 
+effective for:
+
+long-time transient flows,
+
+vortex evolution problems,
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 24 =====
+
+
+shock motion tracking.
+In temporal decomposition strategies, the full simulation time horizon is partitioned into 
+multiple sub-intervals, and a dedicated neural network is trained for each time window. 
+By localizing learning in time, these methods significantly reduce long-range error 
+propagation, which is a standard failure mode in monolithic time-dependent PINNs. This 
+approach also alleviates optimization stiffness caused by long-term temporal 
+dependencies and enables parallel or sequential training across time segments. 
+Temporal XPINN methods appear in (Psaros et al. 2022) (Cho et al. 2023), where they 
+demonstrate improved stability and accuracy for unsteady flow problems compared to 
+single-network formulations. Such methods are particularly beneficial when simulating 
+flows with evolving coherent structures, intermittent dynamics, or moving discontinuities, 
+where maintaining accuracy over long time horizons is critical.
+3.5
+Summary and Taxonomy Table
+A consolidated taxonomy of PINN variants-standard, activation-enhanced, training-
+enhanced, discretized-aided, and hybrid methods was presented in Fig5. I have 
+included a detailed comparison of architectural classes, strengths, weaknesses, and 
+typical flow regimes in Table [tab:taxonomy], referenced here for completeness.
+4
+Application of PINNs in Fluid Mechanics
+Physics-Informed Neural Networks have rapidly become a prominent tool for modeling a 
+broad spectrum of fluid-mechanical systems. Their mesh-free formulation and ability to 
+assimilate sparse or noisy measurements make them attractive alternatives or 
+complements to conventional CFD solvers. This section reviews major application 
+categories, synthesizes results from the referenced studies, and highlights the 
+capabilities and limitations of PINN-based fluid modeling.
+4.1
+Laminar and Canonical Flow Benchmarks
+Early PINN research predominantly focused on laminar and low-Reynolds-number flows 
+due to their smooth solution manifolds and analytical tractability. Representative studies 
+(Kharazmi et al. 2021; Gou et al. 2024; Jia et al. 2024; Mahesh 2023; Maziar Raissi et 
+al. 2019; Wang et al. 2022) demonstrated that standard PINNs can accurately 
+approximate a wide range of canonical benchmark problems, including:
+
+Lid-driven cavity flow
+
+Poiseuille and Couette channel flows
+
+Taylor-Green vortex
+
+2D cylinder wake in early vortex-shedding stages
+
+Unsteady diffusion-dominated transport problems
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 25 =====
+
+These studies consistently report convergence to CFD-level accuracy when the PDE 
+residual is well-balanced against boundary losses. A conceptual workflow for these 
+canonical applications was previously shown in Fig. 4, illustrating how momentum and 
+continuity constraints are enforced simultaneously within a single neural network. A 
+concise application-wise comparison of PINN methodologies, including their typical use 
+cases, advantages, and limitations, is provided in Table [tab:applications].  
+Strengths 
+For laminar and low-Re regimes, PINNs exhibit several clear advantages:
+
+Excellent performance in smooth, laminar, low-Re regimes
+
+Fast training compared to turbulence cases
+
+Suitable for inverse takes with sparse sensor data
+Limitations 
+Nevertheless, even in these simpler regimes, limitations persist:
+
+Sensitivity to boundary-condition weighting parameters
+
+Difficulty handling significant disparities between velocity and pressure scales
+
+Convergence behavior that depends intensely on the choice of activation 
+functions (Raissi and Karniadakis 2018; Penwarden, Zhe, et al. 2023)
+These observations underscore that, while laminar flows represent the most mature 
+application domain for PINNs, careful model design and tuning remain essential even in 
+ostensibly simple fluid-mechanics problems.
+XPINN decomposition architecture showing subdomain-wise PINNs, local PDE, 
+boundary, and data losses, interface consistency enforcement, and global loss 
+formulation.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 26 =====
+
+4.2
+Flow Reconstruction and Inverse Parameter Estimation
+One of the most compelling strengths of physics-informed neural networks lies in their 
+ability to solve inverse problems by seamlessly integrating sparse, noisy, or indirect 
+measurements into the learning process. Unlike classical CFD solvers, which typically 
+require well-posed boundary conditions and complete parameter specifications, PINNs 
+can infer unknown quantities by embedding physics laws as soft constraints within the 
+loss function. Several studies (Raissi et al. 2017a; Kim et al. 2022; Mao et al. 2020; Hu 
+et al. 2024; Psaros et al. 2022)have demonstrated the effectiveness of PINNs for 
+inverse modeling tasks such as:
+
+reconstruction of full velocity and pressure fields from particle-image velocimetry 
+(PIV) or sparse sensor data,
+
+identification of unknown forcing terms, source distributions, or viscosity 
+coefficients,
+
+inference of hidden obstacles, boundary deformations, or geometric 
+modifications within a flow domain
+These inverse problems are notoriously ill-posed when addressed using classical CFD 
+methods, as minor measurement errors can lead to significant deviations in inferred 
+quantities. By contrast, PINNs regularize the solution space via embedded governing 
+equations, significantly reducing ambiguity and enabling physically consistent 
+reconstructions even under limited data. Fig 9 depicts a representative inverse-PINN 
+workflow, illustrating how sparse sensor measurements are assimilated into a physics-
+informed network to reconstruct full-field velocity and pressure distributions across the 
+domain. Challenges 
+Despite their advantages, inverse PINNs face several practical limitations. When sensor 
+coverage is extremely sparse or unevenly distributed, especially near walls or within 
+boundary layers, reconstruction accuracy deteriorates markedly. Moreover, noise 
+amplification is a recurring issue, as automatic differentiation propagates measurement 
+noise through higher-order spatial and temporal derivatives used to evaluate the PDE 
+residual. This sensitivity often necessitates careful data preprocessing, noise-aware 
+loss formulations, or hybrid regularization strategies. Ongoing research seeks to 
+address these issues through uncertainty-aware PINNs, noise robust loss functions, 
+and multi-fidelity data integration, positioning inverse PINNs as powerful tools for 
+experimental fluid mechanics and data-driven flow diagnostics.
+4.3
+Turbulent and Transitional Flows
+Turbulent and transitional flows represent one of the most demanding frontiers for 
+physics-informed neural networks due to their intrinsic multiscale dynamics, strong 
+nonlinearity, and sensitivity to small perturbations. Unlike laminar regimes, turbulence is 
+characterized by a wide separation of spatial and temporal scales, posing fundamental 
+challenges for neural network-based PDE solvers. Several recent studies, including 
+(Penwarden, Zhe, et al. 2023; Cho et al. 2023; Eivazi et al. 2022; Hofmann-Wellenhof et 
+al. 2022), have investigated the applicability of PINNs to turbulence-related problems, 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 27 =====
+
+primarily focusing on reduced-order modeling, inverse inference, and data-assisted 
+reconstruction rather than full direct numerical simulation. Existing work has explored 
+PINN formulations for a range of turbulent and transitional scenarios, including
+
+transitional cylinder wakes
+
+RANS equation correction
+
+inference of unresolved subgrid stresses
+
+turbulence super-resolution from sparse or coarse data
+In these studies, PINNs are rarely tasked with resolving the complete turbulent cascade 
+directly. Instead, they are employed as physics-aware interpolators or correction models 
+that leverage limited data while enforcing conservation laws. This positioning reflects a 
+practical recognition that standard PINNs lack the representational capacity and training 
+robustness required for fully turbulent flows at high Reynolds numbers. Despite 
+methodological improvements, performance gaps relative to classical CFD baselines 
+remain substantial. Even when domain-decomposition strategies such as cPINNs and 
+XPINNs are employed to localize learning and reduce stiffness, accuracy often 
+deteriorates as the Reynolds number increases. Errors tend to accumulate near shear 
+layers, wake regions, and pressure-gradient-dominated zones, including those 
+turbulence introduces failure modes not encountered in laminar PINN benchmarks. 
+Key Difficulties 
+The persistent limitations of PINNs in turbulent regimes stem from several intertwined 
+factors:
+
+High-frequency structures conflict with the spectral bias of neural networks
+
+Pressure velocity coupling error increases with Re
+
+Training requires millions of collocation points, leading to high memory cost
+These challenges suggest that turbulence exposes fundamental weaknesses in 
+monolithic PINN formulations, particularly when uniform collocation and fixed activation 
+functions are used. 
+Opportunities 
+Despite these difficulties, recent advances indicate promising pathways forward. 
+Activation function engineering and adaptive training strategies have demonstrated 
+measurable gains:
+
+Fourier-feature and sine-based activations (Penwarden, Zhe, et al. 2023) show 
+significant improvements
+
+Adaptive sampling and residual-based refinement strategies enable focused 
+resolution of turbulent zones and shear layers
+Furthermore, hybrid formulations that combine PINNs with RANS solvers, LES data, or 
+neural operators offer a pragmatic compromise between physics fidelity and 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 28 =====
+
+computational feasibility. Rather than replacing classical solvers, PINNs increasingly 
+function as turbulence-aware correction or closure models embedded within established 
+CFD pipelines. A structural overview of XPINN decomposition was previously 
+referenced in Fig 8, highlighting that flux-matching constraints at subdomain interfaces 
+enable localized learning while preventing global conservative properties. Such domain-
+partitioned approaches are likely to remain central to future PINN developments 
+targeting turbulent and transitional flows.
+5
+Critical Analysis of PINNs For Fluid Mechanics
+Despite rapid methodological advances, physics-informed neural networks remain far 
+from a universal replacement for classical computational fluid dynamics. Their 
+performance is highly problem-dependent, and fluid-mechanics applications expose 
+fundamental limitations related to representation capacity, optimization stability, and 
+computational scalability. This section critically analyzes the observed strengths, failure 
+modes, and unresolved challenges of PINNs in fluid dynamics, synthesizing insights 
+from the reviewed studies.
+5.1
+Accuracy and Reliability Across Flow Regimes
+The reliability of PINNs varies significantly across flow regimes. For laminar, low-
+Reynolds-number flows, most studies report excellent agreement with analytical or CFD 
+reference solutions. In such cases, the smoothness of the solution manifold aligns well 
+with the inductive biases of standard neural networks, allowing PINNs to converge 
+rapidly and stably. However, as flow complexity increases, accuracy degrades sharply. 
+Turbulent, transitional, and convection-dominated flows introduce multiscale dynamics 
+that challenge both the representational capacity of neural networks and the numerical 
+stability of physics-informed training. Even when PINNs converge, they often reproduce 
+only large-scale flow structures while under-resolving fine-scale vortices, shear layers, 
+and near-wall dynamics. This behavior is consistent across studies addressing turbulent 
+channels, wake flows, and high-Reynolds-number boundary layers. 
+Compressible flows further amplify these issues. Shock waves and contact 
+discontinuities violate the smoothness assumptions implicit in standard PINN 
+formulations, leading to oscillatory artifacts, smeared shocks, or complete training 
+failure. Domain-decomposition strategies and discretization-aided PINNs partially 
+mitigate these problems, but performance still lags behind high-resolution finite-volume 
+or discontinuous Galerkin solvers in strongly nonlinear regimes.
+5.2
+Optimization Pathologies and Training Instability
+A central challenge in PINNs for fluid mechanics lies in optimization rather than 
+expressiveness alone. The composite lass function combines PDE residuals, boundary 
+conditions, initial conditions, and data fidelity terms, each operating at different physical 
+scales. This imbalance produces highly stiff, non-convex loss landscapes that are 
+difficult to navigate using gradient-based optimizers. 
+Common optimization pathologies observed across the literature include:
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 29 =====
+
+
+premature convergence to trivial or low-energy solutions,
+
+stagnation where PDE residuals decrease but physical accuracy does not 
+improve,
+
+sensitivity to initialization and optimizer hyperparameters,
+
+unstable oscillations in loss components during training.
+These issues are particularly severe for Navier-Stokes systems, where pressure-
+velocity coupling and incompressibility constraints must be satisfied simultaneously. As 
+illustrated conceptually in Fig 3, minor errors in velocity gradients propagate through 
+automatic differentiation and amplify residual errors, destabilizing training. Adaptive 
+loss-weighting strategies alleviate some of these issues by dynamically balancing 
+competing objectives. Methods summarized in Table [tab:taxonomy] demonstrate 
+consistent improvements in convergence stability, especially for inverse problems and 
+high-gradient flows. Nevertheless, no universally robust training strategies have 
+emerged, and extensive tuning remains necessary for complex applications.
+5.3
+Computational Cost and Scalability Limitations
+Although PINNs eliminate the need for mesh generation, they do not eliminate 
+computational cost. In fact, for many fluid-mechanics problems, PINN training is 
+significantly more expensive than classical CFD simulations. The dominant cost drivers 
+include:
+
+automatic differentiation of high-order spatial derivatives,
+
+large numbers of collocation points required for stability,
+
+deep and wide networks needed to represent multiscale solutions,
+
+repeated backpropagation through stiff PDE constraints.
+These costs scale poorly with spatial dimensionality. Although two-dimensional 
+problems are manageable, three-dimensional flows quickly become prohibitive in terms 
+of memory consumption and wall-clock time. This limitation is repeatedly highlighted in 
+studies attempting to reconstruct 3D Navier-Stokes or turbulent flows. Domain 
+decomposition, as illustrated in Fig 7 and Fig 8, offers the most promising route toward 
+scalability by localizing computation and enabling parallel training. However, interface 
+enforcement introduces additional hyperparameters and constraints, shifting rather than 
+eliminating complexity.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 30 =====
+
+Schematic of the inverse reconstruction pipeline, highlighting the role of physics 
+constraints in regularizing an ill-posed inverse problem. 
+5.4
+Pressure-Velocity Coupling and Physical Consistency
+Pressure reconstruction remains one of the most persistent weaknesses of PINNs for 
+incompressible flows. Because pressure appears only through gradients in the 
+momentum equations, it is weakly constrained compared to velocity. As a result, PINNs 
+frequently exhibit:
+
+pressure drift over time,
+
+nonphysical pressure oscillations,
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 31 =====
+
+
+violation of divergence-free constraints.
+These errors become more pronounced at higher Reynolds numbers and in geometries 
+with complex boundary conditions. Conservative formulations and domain-decomposed 
+approaches improve pressure stability by enforcing flux continuity, but entirely 
+consistent pressure-velocity coupling remains unresolved. This limitation highlights a 
+deeper issue: PINNs enforce physics only weakly through loss minimization rather than 
+strongly through discrete conservation laws. As a result, physical invariants such as 
+mass conservation or kinetic-energy balance are satisfied approximately rather than 
+exactly.
+5.5
+Strengths Unique to PINNs
+Despite these limitations, PINNs offer capabilities that are difficult or impossible to 
+achieve with traditional solvers. Their greatest strengths emerge in inverse problems, 
+data assimilation, and scenarios with sparse or noisy measurements. PINNs naturally 
+integrate experimental data into the solution process without requiring adjoint solvers or 
+repeated forward simulations. This makes them particularly effective for:
+
+pressure reconstruction from velocity-only measurements,
+
+inference of unknown boundary conditions,
+
+identification of material parameters or forcing terms,
+
+flow-field reconstruction from sparse sensors.
+In such cases, PINNs often outperform classical CFD approaches, not in raw accuracy 
+but in feasibility and flexibility. The inverse reconstruction pipeline, illustrated 
+conceptually in Fig. 9, highlights how physics constraints regularize ill-posed problems.
+5.6
+Comparative Assessment Against Classical CFD
+From a practical standpoint, PINNs should not be viewed as replacements for CFD, but 
+rather as complementary tools. Classical solvers remain superior for:
+
+high-Reynolds-number turbulence,
+
+shock-dominated compressible flows,
+
+large-scale three-dimensional simulations,
+
+problems requiring strict conservation guarantees.
+PINNs, in contrast, excel in regimes where data is scarce, geometry is complex, or 
+inverse inference is required.
+5.7
+Summary of Critical Insights
+Across the reviewed literature, several consistent conclusions emerge:
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 32 =====
+
+
+PINN performance is limited more by optimization and scalability than by 
+theoretical formulation.
+
+Architectural innovations alone are insufficient without adaptive training 
+strategies.
+
+Domain decomposition is essential for significant or multiscale fluid problems.
+
+Hybrid CFD-PINN approaches consistently outperform pure PINNs in realistic 
+flow regimes.
+
+Inverse problems remain the most compelling application domain for PINNs.
+The observations motivate the need for standardized benchmarks, reproducible 
+evaluation protocols, and tighter integration and numerical methods, topics addressed in 
+the following section.
+6
+Comparative Analysis and Synthesis Across 
+PINN Approaches
+The rapid evolution of physics-informed neural networks for fluid mechanics has 
+produced a broad spectrum of methodologies that differ significantly in architectural 
+design, training strategy, physical fidelity, and computational cost. While individual 
+studies often report strong performance on selected benchmarks, a comparative 
+synthesis across the reviewed literature reveals consistent patterns regarding where 
+PINNs succeed and fail, and which methodological choices most strongly influence 
+robustness and scalability. This section consolidates these findings into a unified 
+analysis, emphasizing trade-offs rather than isolated performance claims. 
+At a high level, PINN performance is governed by three tightly coupled factors: (i) 
+representation capability, (ii) optimization stability, and (iii) physical constraint 
+enforcement. Standard fully connected PINNs perform adequately when these factors 
+are naturally aligned, such as in laminar, low-Reynolds-number flows with smooth 
+solutions. However, as flow complexity increases, deficiencies in any one of these 
+dimensions quickly dominate the solution quality.
+6.1
+Architectural Choices and Their Impact 
+Architectural design plays a decisive role in determining whether a PINN formulation 
+scales beyond simple benchmark problems. Monolithic PINNs, while elegant and mesh-
+free, consistently exhibit poor scalability in large spatial domains in flows with localized 
+multiscale features. In contrast, domain-decomposed formulations, particularly cPINNs 
+and XPINNs, systematically outperform single-network models in terms of accuracy and 
+convergence for large or heterogeneous domains. The flux-matching and interface 
+constraints illustrated previously in Fig. 6 explain these advantages: by localizing 
+learning and enforcing physics at subdomain boundaries, domain decomposition 
+reduces approximation burden and mitigates error propagation. Discretization-aided 
+PINNs further shift this balance by partially reintroducing numerical structure into the 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 33 =====
+
+learning process. Methods such as DG-PINN and FD-PINN trade some mesh-free 
+flexibility for substantial gains in stability and computational efficiency, especially in 
+compressible or shock-dominated regimes. Across studies involving high-Reynolds-
+number or compressible flows, these hybridized formulations consistently report lower 
+residual errors and more reliable pressure fields than purely AD-based PINNs.
+6.2
+Role of Activation Functions and Feature Embeddings
+Across nearly all application domains, representation limitations are a primary 
+bottleneck for PINNs. Classical tanh-based networks exhibit strong low-frequency bias, 
+which directly conflicts with the multiscale nature of fluid flows. Activation engineering, 
+particularly sine-based activations and Fourier-feature embeddings, has therefore 
+become one of the most impactful innovations. 
+Comparative results indicate that activation enhancements often yield larger accuracy 
+improvements than increasing network depth or collocation density alone. In turbulent 
+and transitional flows, sine-based PINNs demonstrate superior vortex resolution and 
+reduced oversmoothing, while Fourier-feature PINNs improve convergence in large or 
+periodic domains. These trends align with the failure-mode analysis discussed earlier 
+and are summarized visually in the taxonomy overview shown in Fig. 5.
+6.3
+Training Stability and Optimization Behavior
+Optimization remains one of the most fragile aspects of PINN-based solvers. The 
+composite loss structure, combining PDE residuals, boundary conditions, and data 
+terms, introduces stiffness that standard gradient-based optimizers struggle to resolve. 
+Adaptive loss-weighting strategies, including self-adaptive weighting and residual-based 
+attention, consistently improve convergence robustness across diverse flow regimes. A 
+cross-paper comparison shows that nearly all successful PINN implementations for 
+nontrivial flows employ some form of adaptive weighting or sampling. Uniform 
+collocation strategies rarely suffice beyond laminar regimes. The effectiveness of these 
+stabilization mechanisms is summarized in Table [tab:training_stability], which highlights 
+how different strategies target specific optimization pathologies, such as gradient 
+imbalance or residual localization.
+6.4
+Application-Dependent Performance Trends
+The comparative analysis also reveals strong dependence on application class. PINNs 
+achieve their most reliable performance in inverse problems and flow reconstruction 
+tasks, where physical constraints augment sparse data. In these settings, PINN often 
+outperforms classical CFD-based inverse methods, particularly when measurement 
+noise or incomplete boundary information is present, as illustrated conceptually in Fig. 
+9. In contrast, for fully resolved turbulent or compressible simulations, PINNs typically 
+do not match the accuracy of DNS or LES baselines. Instead, their role shifts toward 
+auxiliary tasks, such as pressure inference, turbulence closure correction, or super-
+resolution, rather than full forward simulation. Hybrid CFD-PINN pipelines emerge as 
+the most effective compromise, leveraging neural networks where data or modeling 
+gaps exist while retaining numerical solvers for stiff physics. Mathews et al (Mathews et 
+al. 2021) observe the possibility to infer 3D turbulent field from only 2D data.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 34 =====
+
+Xiao et al (Xiao et al. 2020) examine existing turbulent flow databases and propose 
+benchmark datasets by methodologically changing flow conditions.
+In the context of high-speed aerodynamic flows, Mao et al (Mao et al. 2020) , 
+investigate Euler equations solution approximated by PINN. The authors study both 
+forward and inverse, 1D and 2D, problems. Projecting solutions in time beyond the 
+temporal area used in training is hard to address with the vanilla version of PINN, and 
+such problems is discussed and tested in (Kim et al. 2021).
+6.5
+Comparative Summary Across the Literature 
+Synthesizing results across the reviewed studies leads to several consistent 
+conclusions:
+
+Pure PINNs are best suited for laminar flows and inverse problems, where 
+smoothness and limited scale separation dominate.
+
+Domain decomposition is essential for scalability, particularly in large domains or 
+flows with localized features.
+
+Activation and feature engineering are critical for multiscale and turbulent flows.
+
+Adaptive training strategies are no longer optional; they are required for stability 
+in complex regimes.
+
+Hybrid methods consistently outperform standalone PINNs for high-Reynolds-
+number, compressible, or multiphase flows.
+These trends explain why no single PINN formulation has emerged as universally 
+optimal. Instead, successful applications combine multiple enhancements, architectural, 
+representational, and training related to tailor the method to the underlying fluid physics.
+7
+Open Challenges and Future Research 
+Directions
+Despite substantial progress, physics-informed neural networks for fluid mechanics 
+remain an evolving methodology with several unresolved challenges. This section 
+consolidates the most critical limitations identified across the literature and outlines 
+promising research directions required to advance PINNs toward robust, large-scale, 
+and industrially relevant fluid-dynamics applications. The primary challenge lies in the 
+scalability of PINNs for high-Reynolds-number flows. While architectural advances such 
+as XPINNs and discretization-aided PINNs improve stability, most existing approaches 
+remain limited to moderate Reynolds numbers or simplified geometries. Turbulent flows 
+exhibit strong multiscale interactions and chaotic dynamics that fundamentally challenge 
+gradient-based optimization under PDE constraints. Developing turbulence-aware 
+architectures, multiscale loss formulations, and physics-guided regularization strategies 
+remains an open research frontier. One drawback of PINNs and also other neural 
+network architectures, in general, is the large computational complexity of the related 
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 35 =====
+
+optimization problem for large problem domains and multi-scale problems as well as the 
+resulting long training times. Hence, a wide range of attempts have been made to 
+distribute and parallelize the training of different network architectures; see (Ben-Nun 
+and Hoefler 2020; Peteiro-Barral and Guijarro-Berdiñas 2013; Zhang and Lu 2004) for a 
+comprehensive overview. Optimization tasks are required to improve the performance 
+of NNs, which also holds for PINN. However, given the physical integration, this new 
+PINN methodology will require additional theoretical foundations on optimization and 
+numerical analysis, and dynamical system theory. According to (Wang, Teng, et al. 
+2021; Wang, Yu, et al. 2021), a key issue is understanding the relationship between 
+PDE stiffness and the impact of algorithms are the gradient descent on the PINNs. 
+Another major limitation concerns the computational cost of automatic differentiation. 
+For three-dimensional, time-dependent Navier-Stokes systems, the cost of computing 
+higher-order derivatives dominates training time and memory usage. This restricts the 
+practical deployment of PINNs to low-dimensional problems. Hybrid strategies that 
+partially replace AD with numerical discretization, reduced-order modeling, or operator 
+learning are promising but require deeper theoretical understanding to ensure 
+consistency, stability, and accuracy. Loss balancing and optimization stability also 
+remain unresolved issues. Although adaptive loss-weighting techniques have 
+demonstrated improvements, no universally robust strategy exists across flow regimes. 
+Many PINNs remain highly sensitive to initialization, learning-rate schedules, and 
+sampling distributions. Future research should focus on principled optimization 
+frameworks that explicitly account for PDE stiffness, physical scaling, and gradient flow 
+behavior. From a modeling perspective, pressure-velocity coupling remains a critical 
+weakness in incompressible flow PINNs. Divergence errors and pressure drift persist 
+even in advanced formulations, particularly in turbulent or under-resolved regimes. 
+Enforcing incompressibility through constrained optimization, divergence-free 
+architectures, or mixed formulations represents an essential direction for improving 
+physical fidelity. Data assimilation and uncertainty quantification represent 
+underexplored but highly impactful research directions. Most PINN studies treat 
+observational data deterministically, neglecting measurement uncertainty and model-
+form error. Integrating Bayesian inference, probabilistic PINNs, and uncertainty-aware 
+training could significantly enhance reliability for experimental fluid mechanics and real-
+world sensing applications. In general, PINN can fail to approximate a solution, not due 
+to the lack of expressivity in the NN architecture but due to soft PDE constraint 
+optimization problems (Krishnapriyan et al. 2021). Finally, the field lacks standardized 
+benchmarks and evaluation protocols. Comparisons across PINN variants are often 
+inconsistent due to differences in datasets, geometries, loss formulations, and error 
+metrics. Establishing open benchmark suites for laminar, turbulent, compressible, and 
+multiphase flows, along with reproducible training protocols, will be essential for fair 
+evaluation and systematic progress. In summary, while PINNs offer a powerful 
+framework for physics-guided learning in fluid mechanics, their transition from academic 
+prototypes to practical solvers depends on advances in scalability, optimization theory, 
+turbulence modeling, uncertainty quantification, and benchmarking. Addressing these 
+challenges will define the next generation of physics-informed learning methods for fluid 
+dynamics.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 36 =====
+
+8
+Conclusion 
+The brilliance of the first PINN articles (Raissi et al. 2017a) (Raissi et al. 2017b) lies in 
+resurrecting the concept of optimizing a problem with a physical constraint by 
+approximating the unknown function with the neural network (Dissanayake and Phan-
+Thien 1994) and then extending this concept to a hybrid data-equation driven approach 
+within modern research. Countless studies in previous years have approximated the 
+unknown function using ways different than neural networks, such as the kernel 
+approaches (Owhadi and Yoo 2019), or other approaches that have used PDE 
+functions as constraints in an optimization problem (Hinze et al. 2008). This review has 
+presented a comprehensive and critical examination of physics-informed neural 
+networks for fluid mechanics, synthesizing developments across architectures, 
+activation functions, training strategies, and application domains. By analyzing more 
+than fifty representative studies, we highlighted how PINNs have evolved from proof-of-
+concept solvers for laminar benchmark problems into a broad family of physics-aware 
+learning frameworks capable of addressing inverse problems, data assimilation, and 
+selected multiscale flow phenomena.  
+This review has presented a comprehensive and critical examination of physics-
+informed neural networks for fluid mechanics, synthesizing developments across 
+architectures, activation functions, training strategies, and application domains. By 
+analyzing more than fifty representative studies, we highlighted how PINNs have 
+evolved from proof-of-concept solvers for laminar benchmark problems into a broad 
+family of physics-aware learning frameworks capable of addressing inverse problems, 
+data assimilation, and selected multiscale flow phenomena.  
+The survey demonstrates that PINNs are particularly effective for laminar and low-
+Reynolds-number flows, inverse parameter estimation, and flow reconstruction from 
+sparse or noisy measurements, where their mesh-free formulation and physics 
+regularization offer clear advantages over classical CFD. However, the review also 
+reveals persistent limitations in turbulent, compressible, and convection-dominated 
+regimes, where spectral bias, pressure–velocity coupling errors, loss imbalance, and 
+scalability constraints hinder performance. These challenges explain why pure PINNs 
+have not yet replaced traditional DNS, LES, or RANS solvers in high-fidelity fluid 
+simulations.  
+Recent advances reviewed in this paper—including domain decomposition (cPINNs, 
+XPINNs), activation-function engineering, adaptive loss weighting, residual-based 
+sampling, and hybrid CFD–PINN formulations—represent meaningful progress toward 
+overcoming these limitations. In particular, hybrid approaches that integrate PINNs with 
+established numerical solvers appear to be the most promising path forward for realistic 
+engineering-scale applications, balancing physical fidelity, computational efficiency, and 
+data-driven flexibility.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 37 =====
+
+9
+Declaration of generative AI and AI-assisted 
+technologies in the manuscript preparation process
+During the preparation of this manuscript, the authors used ChatGPT (OpenAI) to assist 
+with language editing and structural refinement. All outputs were carefully reviewed and 
+revised by the authors, who take full responsibility for the content of the published 
+article.
+Abbasi, Jassem, and Pal O. Andersen. 2024. “Physical Activation Functions (PAFs): An 
+Approach for More Efficient Induction of Physics into Physics-Informed Neural Networks 
+(PINNs).” Neurocomputing 608: 128352.
+Anagnostopoulos, Sokratis J., Juan Diego Toscano, Nikolaos Stergiopulos, and George 
+Em Karniadakis. 2024. “Residual-Based Attention in Physics-Informed Neural 
+Networks.” Computer Methods in Applied Mechanics and Engineering 421: 116805.
+Anonymous. 2024. “Machine Learning and Domain Decomposition Methods – a 
+Survey.” Research 1: 2. https://doi.org/10.XXXX/xxxxx.
+Balachandar, S., and et al. 2020. “Generative Adversarial Networks for Particle-
+Resolved Fluid Flow.” Journal of Computational Physics.
+Ben-Nun, Tal, and Torsten Hoefler. 2020. “Demystifying Parallel and Distributed Deep 
+Learning: An in-Depth Concurrency Analysis.” ACM Computing Surveys 52 (4): 1–43.
+Blechschmidt, Jan, and Oliver G. Ernst. 2021. “Three Ways to Solve Partial Differential 
+Equations with Neural Networks – a Review.” GAMM-Mitteilungen 44 (2): e202100006. 
+https://doi.org/10.1002/gamm.202100006.
+Cai, Shengze, Zhiping Mao, Zhicheng Wang, Minglang Yin, and George Em 
+Karniadakis. 2021b. “Physics-Informed Neural Networks (PINNs) for Fluid Mechanics: A 
+Review.” Acta Mechanica Sinica 37 (12): 1727–38.
+Cai, Shengze, Zhiping Mao, Zhicheng Wang, Minglang Yin, and George Em 
+Karniadakis. 2021a. “Physics-Informed Neural Networks (PINNs) for Fluid Mechanics: A 
+Review.” Acta Mechanica Sinica 37 (12): 1727–38. https://doi.org/10.1007/s10409-021-
+01148-1.
+Cho, Junwoo, Seungtae Nam, Hyunmo Yang, Seok-Bae Yun, Youngjoon Hong, and 
+Eunbyung Park. 2023. “Separable Physics-Informed Neural Networks.” Advances in 
+Neural Information Processing Systems 36.
+Daby-Seesaram, Alexandre, K. Škardová, and M. Genet. 2025. “Finite Element Neural 
+Network Interpolation: Part i.” Computational Mechanics.
+Dissanayake, Mudiyanselage Waththegedara Mudiyanselage Gayan, and Nhan Phan-
+Thien. 1994. “Neural-Network-Based Approximations for Solving Partial Differential 
+Equations.” Communications in Numerical Methods in Engineering 10 (3): 195–201. 
+https://doi.org/10.1002/cnm.1640100303.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 38 =====
+
+Dong, Suchuan, and Zongyi Li. 2021. “Local Extreme Learning Machines and Domain 
+Decomposition for Solving Linear and Nonlinear Partial Differential Equations.” 
+Computer Methods in Applied Mechanics and Engineering 387: 114129. 
+https://doi.org/10.1016/j.cma.2021.114129.
+Eivazi, Hamidreza, Mojtaba Tahani, Philipp Schlatter, and Ricardo Vinuesa. 2022. 
+“Physics-Informed Neural Networks for Solving Reynolds-Averaged Navier–Stokes 
+Equations.” Physics of Fluids 34: 075117.
+Farea, Afrah, and Mustafa Serdar Celebi. 2024. “Learnable Activation Functions in 
+Physics-Informed Neural Networks for Solving Partial Differential Equations.” Journal of 
+Computational Physics.
+Feeney, Andrew, Zongyi Li, Reza Bostanabad, and Aparna Chandramowlishwaran. 
+2023. Breaking Boundaries: Distributed Domain Decomposition with Scalable Physics-
+Informed Neural PDE Solvers. https://arxiv.org/abs/2308.14258.
+Fisher, Ronald A. 1936. “The Use of Multiple Measurements in Taxonomic Problems.” 
+Annals of Eugenics 7 (2): 179–88. https://doi.org/10.1111/j.1469-1809.1936.tb02137.x.
+Ghosh, Shinjan, Amit Chakraborty, Georgia Olympia Brikis, and Biswadip Dey. 2023. 
+“RANS-PINN Based Simulation Surrogates for Predicting Turbulent Flows.” Preprint.
+Gou, Zheming, Xiaohui Tu, Sergey V. Lototsky, and Roger Ghanem. 2024. “Switching 
+Diffusions for Multiscale Uncertainty Quantification.” International Journal of Non-Linear 
+Mechanics 165: 104793.
+Gu, L., W. Zhang, J. Liu, and X. C. Cai. 2022a. “Decomposition and Composition of 
+Deep Convolutional Neural Networks and Training Acceleration via Sub-Network 
+Transfer Learning.” Electronic Transactions on Numerical Analysis 56: 157–86.
+Gu, L., W. Zhang, J. Liu, and X. C. Cai. 2022b. “Decomposition and Preconditioning of 
+Deep Convolutional Neural Networks for Training Acceleration.” In Domain 
+Decomposition Methods in Science and Engineering XXVI, vol. 145. Lecture Notes in 
+Computational Science and Engineering. Springer International Publishing.
+Günther, Stephan, Lars Ruthotto, Jens B. Schröder, Eric C. Cyr, and Nicolas R. 
+Gauger. 2020. “Layer-Parallel Training of Deep Residual Neural Networks.” SIAM 
+Journal on Mathematics of Data Science 2 (1): 1–23. 
+https://doi.org/10.1137/19M1247620.
+Haghighat, Ehsan, and Ruben Juanes. 2021. “SciANN: A Keras/Tensorflow Wrapper for 
+Scientific Computations and Physics-Informed Deep Learning Using Artificial Neural 
+Networks.” Computer Methods in Applied Mechanics and Engineering 373: 113552. 
+https://doi.org/10.1016/j.cma.2020.113552.
+Hanrahan, S., M. Kozul, and R. D. Sandberg. 2023. “Studying Turbulent Flows with 
+Physics-Informed Neural Networks and Sparse Data.” International Journal of Heat and 
+Fluid Flow 104: 109232.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 39 =====
+
+He, Kaiming, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. 2016. “Deep Residual 
+Learning for Image Recognition.” Proceedings of the IEEE Conference on Computer 
+Vision and Pattern Recognition (CVPR) (Las Vegas, NV, USA), 770–78. 
+https://doi.org/10.1109/CVPR.2016.90.
+Hinze, Michael, Roland Pinnau, Michael Ulbrich, and Stefan Ulbrich. 2008. Optimization 
+with PDE Constraints. Vol. 23. Springer Science & Business Media.
+Hofmann-Wellenhof, Martin, Alexander Fuchs, and Franz Pernkopf. 2022. “On Training 
+Physics-Informed Neural Networks for Oscillating Problems.” Christian Doppler 
+Laboratory for Dependable Intelligent Systems Preprint.
+Hornik, Kurt, Maxwell Stinchcombe, and Halbert White. 1989. “Multilayer Feedforward 
+Networks Are Universal Approximators.” Neural Networks 2 (5): 359–66. 
+https://doi.org/10.1016/0893-6080(89)90020-8.
+Hu, Beichao, and Dwayne McDaniel. 2023. “Applying Physics-Informed Neural 
+Networks to Solve Navier–Stokes Equations for Laminar Flow Around a Particle.” 
+Mathematical and Computational Applications 28 (102).
+Hu, Shuang, Meiqin Liu, Senlin Zhang, Shanling Dong, and Ronghao Zheng. 2024. 
+“Physics-Informed Neural Network Combined with Characteristic-Based Split for Solving 
+Navier–Stokes Equations.” Engineering Applications of Artificial Intelligence 128: 
+107453.
+Huang, Guang-Bin, Qin-Yu Zhu, and Chee-Kheong Siew. 2006. “Extreme Learning 
+Machine: Theory and Applications.” Neurocomputing 70 (1–3): 489–501. 
+https://doi.org/10.1016/j.neucom.2005.12.126.
+Jagtap, Ameya D., Ehsan Kharazmi, and George Em Karniadakis. 2020. “Conservative 
+Physics-Informed Neural Networks on Discrete Domains for Conservation Laws: 
+Applications to Forward and Inverse Problems.” Computer Methods in Applied 
+Mechanics and Engineering 365: 113028.
+Jia, Wantao, Menglin Hu, Wanrong Zan, and Fei Ni. 2024. “Data-Driven Methods for the 
+Inverse Problem of Suspension System Excited by Jump and Diffusion Stochastic Track 
+Excitation.” International Journal of Non-Linear Mechanics 166: 104819.
+Jin, Ge, Jian Cheng Wong, Abhishek Gupta, Shipeng Li, and Yew-Soon Ong. 2024. 
+“Fourier Warm Start for Physics-Informed Neural Networks.” Engineering Applications of 
+Artificial Intelligence 132: 107887.
+Karniadakis, George Em, Ioannis G. Kevrekidis, Lu Lu, Paris Perdikaris, Sifan Wang, 
+and Liu Yang. 2021. “Physics-Informed Machine Learning.” Nature Reviews Physics 3 
+(6): 422–40. https://doi.org/10.1038/s42254-021-00314-5.
+Khademi, Amirhossein, and Steven Dufour. 2024. “A Novel Discretized Physics-
+Informed Neural Network Model Applied to the Navier–Stokes Equations.” Physica 
+Scripta 99: 076016.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 40 =====
+
+Khademi, Amirhossein, and Steven Dufour. 2025. “Physics-Informed Neural Networks 
+with Trainable Sinusoidal Activation Functions for Approximating the Solutions of the 
+Navier-Stokes Equations.” Computer Physics Communications 314: 109672.
+Khademi, Amirhossein, Erfan Salari, and Steven Dufour. 2025. “Simulation of 3D 
+Turbulent Flows Using a Discretized Generative Model Physics-Informed Neural 
+Networks.” International Journal of Non-Linear Mechanics 170: 104988.
+Kharazmi, Ehsan, Zhongqiang Zhang, and George Em Karniadakis. 2021. “VPINNs: 
+Variational Physics-Informed Neural Networks for Solving Partial Differential Equations.” 
+SIAM Journal on Scientific Computing.
+Kim, Jaewook, Kookjin Lee, Dongjun Lee, and et al. 2021. “DPM: A Novel Training 
+Method for Physics-Informed Neural Networks in Extrapolation.” Proceedings of the 
+AAAI Conference on Artificial Intelligence 35: 8146–54. 
+https://ojs.aaai.org/index.php/AAAI/article/view/16992.
+Kim, Youngkyu, Youngsoo Choi, David Widemann, and Tarek Zohdi. 2022. “A Fast and 
+Accurate Physics-Informed Neural Network Reduced Order Model with Shallow Masked 
+Autoencoder.” Journal of Computational Physics 451: 110841.
+Klawonn, Andreas, Matthias Lanser, and Jens Weber. 2023. A Domain Decomposition-
+Based CNN-DNN Architecture for Model Parallel Training Applied to Image Recognition 
+Problems. https://arxiv.org/abs/2302.06564.
+Kollmannsberger, Stefan, Danilo D’Angella, Michael Jokeit, et al. 2021. “Physics-
+Informed Neural Networks.” In Deep Learning in Computational Mechanics, edited by 
+Stefan Kollmannsberger, Danilo D’Angella, Michael Jokeit, and Markus Herrmann, vol. 
+930. Studies in Computational Intelligence. Springer International Publishing. 
+https://doi.org/10.1007/978-3-030-76587-3_5.
+Kopanicáková, A., and G. E. Karniadakis. 2024. DeepOnet Based Preconditioning 
+Strategies for Solving Parametric Linear Systems of Equations. 
+https://arxiv.org/abs/2401.02016.
+Krishnapriyan, Aditi, Amir Gholami, Shandian Zhe, Robert M. Kirby, and Michael W. 
+Mahoney. 2021. “Characterizing Possible Failure Modes in Physics-Informed Neural 
+Networks.” Advances in Neural Information Processing Systems 34: 26548–60. 
+https://proceedings.neurips.cc/paper/2021/file/df438e5206f31600e6ae4af72f2725f1-
+Paper.pdf.
+Kumar, M., and N. Yadav. 2011. “Multilayer Perceptrons and Radial Basis Function 
+Neural Network Methods for the Solution of Differential Equations: A Survey.” 
+Computers & Mathematics with Applications 62 (10): 3796–811. 
+https://doi.org/10.1016/j.camwa.2011.09.028.
+Lagaris, I. E., A. C. Likas, and D. G. Papageorgiou. 2000. “Neural-Network Methods for 
+Boundary Value Problems with Irregular Boundaries.” IEEE Transactions on Neural 
+Networks 11 (5): 1041–49. https://doi.org/10.1109/72.870037.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 41 =====
+
+Lagaris, I. E., A. Likas, and D. I. Fotiadis. 1998a. “Artificial Neural Networks for Solving 
+Ordinary and Partial Differential Equations.” IEEE Transactions on Neural Networks 9 
+(5): 987–1000. https://doi.org/10.1109/72.712178.
+Lagaris, I. E., A. Likas, and D. I. Fotiadis. 1998b. “Artificial Neural Networks for Solving 
+Ordinary and Partial Differential Equations.” IEEE Transactions on Neural Networks 9 
+(5): 987–1000. https://doi.org/10.1109/72.712178.
+Lee, H., and I. S. Kang. 1990. “Neural Algorithm for Solving Differential Equations.” 
+Journal of Computational Physics 91 (1): 110–31. https://doi.org/10.1016/0021-
+9991(90)90007-N.
+Li, J., and Xiao-Chuan Cai. 2024. “Domain Decomposed Classification Algorithms 
+Based on Linear Discriminant Analysis: An Optimality Theory and Applications.” 
+Neurocomputing 575: 127261. https://doi.org/10.1016/j.neucom.2023.127261.
+Li, Zongyi, Dezhao Huang, Bo Liu, and Anima Anandkumar. 2023. “Fourier Neural 
+Operator with Learned Deformations for PDEs on General Geometries.” Journal of 
+Machine Learning Research 24 (388): 1–26.
+Liu, Shiyu, Haiou Wang, Kun Luo, and Jianren Fan. 2025. “Neural Network-Based 3D 
+Reconstruction of Temperature and Velocity for Turbulent Flames from 2D 
+Measurements.” Combustion and Flame 281: 114454.
+Liu, Yang, Wen Liu, Xunshi Yan, Shuaiqi Guo, and Chen-an Zhang. 2023. “Adaptive 
+Transfer Learning for PINN.” Journal of Computational Physics 490: 112291.
+Lu, Zekai, Bingfeng Qian, Mingming Guo, Ming Yang, and Lei Zhang. 2026. “AMPD: 
+Parameterized Mask Generation Mechanism for Multi-Airfoil Adaptability.” Aerospace 
+Science and Technology 168: 110966.
+Luo, Kuang, Jingshang Zhao, Yingping Wang, et al. 2025. “Physics-Informed Neural 
+Networks for PDE Problems: A Comprehensive Review.” Artificial Intelligence Review 
+58 (323).
+Mahesh, Vinyas. 2023. “Artificial Neural Network (ANN) Based Investigation on the 
+Static Behaviour of Piezo-Magneto-Thermo-Elastic Nanocomposite Sandwich Plate with 
+CNT Agglomeration and Porosity.” International Journal of Non-Linear Mechanics 153: 
+104406.
+Mai-Duy, Nam, and Tan Tran-Cong. 2002. “Mesh-Free Radial Basis Function Network 
+Methods with Domain Decomposition for Approximation of Functions and Numerical 
+Solution of Poisson’s Equations.” Engineering Analysis with Boundary Elements 26 (2): 
+133–56. https://doi.org/10.1016/S0955-7997(01)00043-0.
+Mao, Chao, Radu Lupoiu, Tian Dai, Ming Chen, and Jianping A. Fan. 2024. Towards 
+General Neural Surrogate Solvers with Specialized Neural Accelerators. 
+https://arxiv.org/abs/2405.02351.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 42 =====
+
+Mao, Zhiping, Ameya D. Jagtap, and George Em Karniadakis. 2020. “Physics-Informed 
+Neural Networks for High-Speed Flows.” Computer Methods in Applied Mechanics and 
+Engineering 360: 112789.
+Mathews, Alexander, Maria Francisquez, John W. Hughes, and et al. 2021. “Uncovering 
+Turbulent Plasma Dynamics via Deep Learning from Partial Observations.” Physical 
+Review E 104 (2): 025205. https://doi.org/10.1103/PhysRevE.104.025205.
+Mitusch, Sebastian K., Simon W. Funke, and Miroslav Kuchta. 2021. “Hybrid FEM-NN 
+Models: Combining Artificial Neural Networks with the Finite Element Method.” Journal 
+of Computational Physics 446: 110651.
+Owhadi, Houman, and Grant R. Yoo. 2019. “Kernel Flows: From Learning Kernels from 
+Data into the Abyss.” Journal of Computational Physics 389: 22–47. 
+https://doi.org/10.1016/j.jcp.2019.03.040.
+Özbay, A. G., A. Hamzehloo, S. Laizet, et al. 2021. “Poisson CNN: Convolutional Neural 
+Networks for the Solution of the Poisson Equation on a Cartesian Mesh.” Data-Centric 
+Engineering 2. https://doi.org/10.1017/dce.2021.7.
+Pang, Guofei, Lu Lu, and George Em Karniadakis. 2019. “fPINNs: Fractional Physics-
+Informed Neural Networks.” SIAM Journal on Scientific Computing 41 (4): A2603–26. 
+https://doi.org/10.1137/18M1229845.
+Park, C., J. Z. Huang, and Y. Ding. 2011. “Domain Decomposition Approach for Fast 
+Gaussian Process Regression of Large Spatial Data Sets.” Journal of Machine Learning 
+Research 12 (47): 1697–728.
+Paszke, Adam, Sam Gross, Soumith Chintala, et al. 2017. Automatic Differentiation in 
+PyTorch. Technical Report. PyTorch. https://openreview.net/forum?id=BJJsrmfCZ.
+Penwarden, Michael, Ameya D. Jagtap, Shandian Zhe, George Em Karniadakis, and 
+Robert M. Kirby. 2023. “A Unified Scalable Framework for Causal Sweeping Strategies 
+for Physics-Informed Neural Networks (PINNs) and Their Temporal Decompositions.” 
+Journal of Computational Physics 493: 112464.
+Penwarden, Michael, Shandian Zhe, Akil Narayan, and Robert M. Kirby. 2023. “A 
+Metalearning Approach for Physics-Informed Neural Networks (PINNs): Application to 
+Parameterized PDEs.” Journal of Computational Physics 477: 111912.
+Peteiro-Barral, D., and B. Guijarro-Berdiñas. 2013. “A Survey of Methods for Distributed 
+Machine Learning.” Progress in Artificial Intelligence 2: 1–11.
+Psaros, Apostolos F., Kenji Kawaguchi, and George Em Karniadakis. 2022. “Meta-
+Learning PINN Loss Functions.” Journal of Computational Physics 458: 111121.
+Psichogios, D. C., and L. H. Ungar. 1992. “A Hybrid Neural Network–First Principles 
+Approach to Process Modeling.” AIChE Journal 38 (10): 1499–511. 
+https://doi.org/10.1002/aic.690381003.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 43 =====
+
+Quarteroni, Alfio, and Alfio Valli. 2008. Numerical Approximation of Partial Differential 
+Equations. 2nd ed. Springer Series in Computational Mathematics. Springer Berlin 
+Heidelberg.
+Raissi, Maziar, and George Em Karniadakis. 2018. “Hidden Physics Models: Machine 
+Learning of Nonlinear Partial Differential Equations.” Journal of Computational Physics 
+357: 125–41.
+Raissi, Maziar, Paris Perdikaris, and George Em Karniadakis. 2017a. “Physics Informed 
+Deep Learning (Part i): Data-Driven Solutions of Nonlinear Partial Differential 
+Equations.” Preprint Submitted to Journal Name.
+Raissi, Maziar, Paris Perdikaris, and George Em Karniadakis. 2017b. Physics Informed 
+Deep Learning (Part II): Data-Driven Discovery of Nonlinear Partial Differential 
+Equations. https://arxiv.org/abs/1711.10566.
+Raissi, Maziar, Paris Perdikaris, and George Em Karniadakis. 2019. “Physics-Informed 
+Neural Networks: A Deep Learning Framework for Solving Forward and Inverse 
+Problems Involving Nonlinear Partial Differential Equations.” Journal of Computational 
+Physics 378: 686–707.
+Raissi, M., P. Perdikaris, and G. E. Karniadakis. 2019. “Physics-Informed Neural 
+Networks: A Deep Learning Framework for Solving Forward and Inverse Problems 
+Involving Nonlinear Partial Differential Equations.” Journal of Computational Physics 
+378: 686–707. https://doi.org/https://doi.org/10.1016/j.jcp.2018.10.045.
+Schwenker, Friedhelm, Hans A. Kestler, and Günther Palm. 2001. “Three Learning 
+Phases for Radial-Basis-Function Networks.” Neural Networks 14 (4-5): 439–58. 
+https://doi.org/10.1016/S0893-6080(01)00027-2.
+Shukla, Khemraj, Ameya D. Jagtap, and George Em Karniadakis. 2021. “Parallel 
+Physics-Informed Neural Networks via Domain Decomposition.” Journal of 
+Computational Physics 447: 110683.
+Song, Yanjie, He Wang, He Yang, Maria Luisa Taccari, and Xiaohui Chen. 2024. “Loss-
+Attentional Physics-Informed Neural Networks.” Journal of Computational Physics 501: 
+112781.
+Taghibakhshi, Ali, Nicolas Nytko, Tareq Uz Zaman, Scott MacLachlan, Luke Olson, and 
+Matthew West. 2023. MG-GNN: Multigrid Graph Neural Networks for Learning Multilevel 
+Domain Decomposition Methods. https://arxiv.org/abs/2301.11378.
+Taghibakhshi, Ali, Nicolas Nytko, Tareq Zaman, Scott MacLachlan, Luke Olson, and 
+Matthew West. 2022. Learning Interface Conditions in Domain Decomposition Solvers. 
+https://arxiv.org/abs/2205.09833.
+Toselli, Andrea, and Olof B. Widlund. 2005. Domain Decomposition Methods—
+Algorithms and Theory. Vol. 34. Springer Series in Computational Mathematics. 
+Springer-Verlag.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 44 =====
+
+Wang, He, Lu Lu, Shiji Song, and Gao Huang. 2023. “Learning Specialized Activation 
+Functions for Physics-Informed Neural Networks.” Computer Physics Communications.
+Wang, Sifan, Shyam Sankaran, and Paris Perdikaris. 2024. “Physics-Informed Neural 
+Networks for the Simulation of Fully Turbulent Flows.” Preprint (PirateNet and SOAP 
+Optimizer Study).
+Wang, Sifan, Yujun Teng, and Paris Perdikaris. 2021. “Understanding and Mitigating 
+Gradient Flow Pathologies in Physics-Informed Neural Networks.” SIAM Journal on 
+Scientific Computing 43 (5): A3055–81. https://doi.org/10.1137/20M1318043.
+Wang, Sifan, Hanwen Wang, and Paris Perdikaris. 2022. “Improved Architectures and 
+Training Algorithms for Deep Operator Networks.” Journal of Scientific Computing 92 
+(35).
+Wang, Sifan, Xinling Yu, and Paris Perdikaris. 2021. “When and Why PINNs Fail to 
+Train: A Neural Tangent Kernel Perspective.” Journal of Computational Physics 449: 
+110768. https://doi.org/10.1016/j.jcp.2021.110768.
+Williams, Christopher K. I., and Carl E. Rasmussen. 2006. Gaussian Processes for 
+Machine Learning. Vol. 2. MIT Press.
+Wong, Jian Cheng, Chinchun Ooi, Abhishek Gupta, and Yew-Soon Ong. 2024. 
+“Learning in Sinusoidal Spaces with Physics-Informed Neural Networks.” IEEE 
+Transactions on Artificial Intelligence 5 (3): 985–1000.
+Xiang, Zixue, Wei Peng, Weien Zhou, and Wen Yao. 2024. “Hybrid Finite Difference 
+with the Physics-Informed Neural Network for Solving PDE in Complex Geometries.” 
+Computer Methods in Applied Mechanics and Engineering.
+Xiao, Heng, Jian Ling Wu, Sylvain Laizet, Lian Duan, and Yifan Fan. 2020. “Flows over 
+Periodic Hills of Parameterized Geometries: A Dataset for Data-Driven Turbulence 
+Modeling from Direct Simulations.” Computers & Fluids 200: 104431. 
+https://doi.org/10.1016/j.compfluid.2020.104431.
+Xu, Hui, Wei Zhang, and Yong Wang. 2021. “Explore Missing Flow Dynamics by 
+Physics-Informed Deep Learning: The Parameterized Governing Systems.” Physics of 
+Fluids 33: 095116.
+Xu, Shengfeng, Zhenxu Sun, Renfang Huang, Dilong Guo, Guowei Yang, and Shengjun 
+Ju. 2023. “A Practical Approach to Flow Field Reconstruction with Sparse or Incomplete 
+Data Through Physics Informed Neural Network.” Acta Mechanica Sinica 39: 322302.
+Yang, Hee Jun, and Hyea Hyun Kim. 2023. Iterative Algorithms for Partitioned Neural 
+Network Approximation to Partial Differential Equations. 
+https://arxiv.org/abs/2211.00225.
+Yang, Liu, Da Zhang, and George Em Karniadakis. 2020. “Physics-Informed Generative 
+Adversarial Networks for Stochastic Differential Equations.” SIAM Journal on Scientific 
+Computing 42 (1): A292–317. https://doi.org/10.1137/18M1225409.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed
+
+
+===== PAGE 45 =====
+
+Yin, Min, Enze Zhang, Yuyang Yu, and George E. Karniadakis. 2022. “Interfacing Finite 
+Elements with Deep Neural Operators for Fast Multiscale Modeling of Mechanics 
+Problems.” Computer Methods in Applied Mechanics and Engineering 402: 115027. 
+https://doi.org/10.1016/j.cma.2021.115027.
+Yuan, Luning, Ying Qing Ni, Xiaoyu Deng, and et al. 2022. “A-PINN: Auxiliary Physics 
+Informed Neural Networks for Forward and Inverse Problems of Nonlinear Integro-
+Differential Equations.” Journal of Computational Physics 462: 111260. 
+https://doi.org/10.1016/j.jcp.2022.111260.
+Zacchei, Filippo, Francesco Rizzini, Gabriele Gattere, Attilio Frangi, and Andrea 
+Manzoni. 2024. “Neural Networks Based Surrogate Modeling for Efficient Uncertainty 
+Quantification and Calibration of MEMS Accelerometers.” International Journal of Non-
+Linear Mechanics 167: 104902.
+Zhang, Da, Lu Lu, Lin Guo, and George Em Karniadakis. 2019. “Quantifying Total 
+Uncertainty in Physics-Informed Neural Networks for Solving Forward and Inverse 
+Stochastic Problems.” Journal of Computational Physics 397: 108850. 
+https://doi.org/10.1016/j.jcp.2019.07.048.
+Zhang, D., and Z. Lu. 2004. “An Efficient, High-Order Perturbation Approach for Flow in 
+Random Porous Media via Karhunen-Loeve and Polynomial Expansions.” Journal of 
+Computational Physics 194 (2): 773–94.
+Zhang, Yu, Richard P. Dwight, Martin Schmelzer, Javier F. Gómez, Zhong-hua Han, 
+and Stefan Hickel. 2021. “Customized Data-Driven RANS Closures for Bi-Fidelity LES–
+RANS Optimization.” Journal of Computational Physics 432: 110153.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7197889
+Preprint not peer reviewed

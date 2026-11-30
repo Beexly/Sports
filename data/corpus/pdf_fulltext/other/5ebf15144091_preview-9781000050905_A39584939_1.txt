@@ -1,0 +1,1973 @@
+SOURCE: C:\Users\Garrett\Downloads\preview-9781000050905_A39584939 (1).pdf
+NAME: preview-9781000050905_A39584939 (1).pdf
+SHA256: 5ebf15144091f4e598ffdbda819efbeccf39281fe2602309bbb67c98860ed16c
+TOPIC: other
+PAGES_IN_MANIFEST: 38
+EXTRACTED_CHARS: 64765
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
+Analytic Methods
+in Sports
+
+
+===== PAGE 3 =====
+
+
+
+===== PAGE 4 =====
+
+Analytic Methods
+in Sports
+Using Mathematics and Statistics
+to Understand Data from
+Baseball, Football, Basketball,
+and Other Sports
+Second Edition
+Thomas A. Severini
+Northwestern University
+
+
+===== PAGE 5 =====
+
+CRC Press
+Taylor & Francis Group
+6000 Broken Sound Parkway NW, Suite 300
+Boca Raton, FL 33487-2742
+c
+⃝2020 by Taylor & Francis Group, LLC
+CRC Press is an imprint of Taylor & Francis Group, an Informa business
+No claim to original U.S. Government works
+Printed on acid-free paper
+International Standard Book Number-13: 978-0-367-25207-6 (Hardback)
+978-0-367-46938-2 (Paperback)
+This book contains information obtained from authentic and highly regarded sources. Reasonable
+eﬀorts have been made to publish reliable data and information, but the author and publisher
+cannot assume responsibility for the validity of all materials or the consequences of their use. The
+authors and publishers have attempted to trace the copyright holders of all material reproduced
+in this publication and apologize to copyright holders if permission to publish in this form has
+not been obtained. If any copyright material has not been acknowledged please write and let us
+know so we may rectify in any future reprint.
+Except as permitted under U.S. Copyright Law, no part of this book may be reprinted, repro-
+duced, transmitted, or utilized in any form by any electronic, mechanical, or other means, now
+known or hereafter invented, including photocopying, microﬁlming, and recording, or in any infor-
+mation storage or retrieval system, without written permission from the publishers.
+For permission to photocopy or use material electronically from this work, please access
+www.copyright.com (http://www.copyright.com/) or contact the Copyright Clearance Center,
+Inc. (CCC), 222 Rosewood Drive, Danvers, MA 01923, 978-750-8400. CCC is a not-for-proﬁt
+organization that provides licenses and registration for a variety of users. For organizations that
+have been granted a photocopy license by the CCC, a separate system of payment has been
+arranged.
+Trademark Notice: Product or corporate names may be trademarks or registered trademarks,
+and are used only for identiﬁcation and explanation without intent to infringe.
+Library of Congress Cataloging-in-Publication Data
+Names: Severini, Thomas A. (Thomas Alan), 1959- author.
+Title: Analytic methods in sports : using mathematics and statistics to under-
+stand data from baseball, football, basketball, and other sports / Thomas A.
+Severini.
+Description: 2nd edition. | Boca Raton, Florida : CRC Press, 2020. | Includes
+bibliographical references and index. | Summary: “Analytic Methods in Sports:
+Using Mathematics and Statistics to Understand Data from Baseball, Football,
+Basketball, and Other Sports, 2nd Edition provides a concise yet thorough intro-
+duction to the analytic and statistical methods that are useful in studying sports.
+It explains how to apply the methods to sports data and interpret the results,
+demonstrating that the analysis of sports data is often diﬀerent from standard
+statistical analyses. The book integrates a large number of motivating sports
+examples throughout and oﬀers guidance on computation and suggestions for
+further reading in each chapter”--Provided by publisher.
+Identiﬁers: LCCN 2019056013 (print) | LCCN 2019056014 (ebook) | ISBN
+9780367252076 (hardback) | ISBN 9780367252090 (ebook)
+Subjects: LCSH: Sports--Data processing. | Sports--Mathematical models. |
+Sports--Statistical methods.
+Classiﬁcation: LCC GV568 .S48 2020 (print) | LCC GV568 (ebook) | DDC
+796.02/1--dc23
+LC record available at https://lccn.loc.gov/2019056013
+LC ebook record available at https://lccn.loc.gov/2019056014
+Visit the Taylor & Francis Web site at
+http://www.taylorandfrancis.com
+and the CRC Press Web site at
+http://www.crcpress.com
+
+
+===== PAGE 6 =====
+
+To Kate, Tony, Joe, and Lisa
+
+
+===== PAGE 7 =====
+
+
+
+===== PAGE 8 =====
+
+Contents
+Preface
+xi
+Preface to the First Edition
+xiii
+Author
+xv
+1
+Introduction
+1
+1.1
+Analytic Methods
+. . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+Organization of the Book
+. . . . . . . . . . . . . . . . . . . .
+2
+1.3
+Data
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.4
+Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.5
+Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+6
+2
+Describing and Summarizing Sports Data
+7
+2.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.2
+Types of Data Encountered in Sports
+. . . . . . . . . . . . .
+7
+2.3
+Frequency Distributions . . . . . . . . . . . . . . . . . . . . .
+10
+2.4
+Summarizing Results by a Single Number: Mean and Median
+16
+2.5
+Measuring the Variation in Sports Data . . . . . . . . . . . .
+21
+2.6
+Measuring the Variation in a Qualitative Variable Such as
+Pitch Type
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+24
+2.7
+Using Transformations to Improve Measures of Team and
+Player Performance
+. . . . . . . . . . . . . . . . . . . . . . .
+26
+2.8
+Home Runs per At Bat or At Bats per Home Run?
+. . . . .
+31
+2.9
+Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+2.10 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+44
+2.11 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+45
+3
+Probability
+47
+3.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+47
+3.2
+Applying the Rules of Probability to Sports
+. . . . . . . . .
+47
+3.3
+Modeling the Results of Sporting Events as Random Variables
+50
+3.4
+Summarizing the Distribution of a Random Variable . . . . .
+53
+3.5
+Point Distributions and Expected Points
+. . . . . . . . . . .
+55
+3.6
+Relationship between Probability Distributions and Sports
+Data
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+56
+vii
+
+
+===== PAGE 9 =====
+
+viii
+Contents
+3.7
+Tailoring Probability Calculations to Speciﬁc Scenarios:
+Conditional Probability
+. . . . . . . . . . . . . . . . . . . . .
+58
+3.8
+Relating Unconditional and Conditional Probabilities:
+The Law of Total Probability . . . . . . . . . . . . . . . . . .
+61
+3.9
+The Importance of Scoring First in Soccer
+. . . . . . . . . .
+63
+3.10 Win Probabilities
+. . . . . . . . . . . . . . . . . . . . . . . .
+65
+3.11 Using the Law of Total Probability to Adjust Sports Statistics
+66
+3.12 Comparing NFL Field Goal Kickers
+. . . . . . . . . . . . . .
+68
+3.13 Two Important Distributions for Modeling Sports Data:
+The Binomial and Normal Distributions . . . . . . . . . . . .
+69
+3.14 Using Z-Scores to Compare Top NFL Season
+Receiving Performances
+. . . . . . . . . . . . . . . . . . . . .
+73
+3.15 Applying Probability Theory to Streaks in Sports
+. . . . . .
+77
+3.16 Using Probability Theory to Evaluate
+“Statistical Oddities”
+. . . . . . . . . . . . . . . . . . . . . .
+80
+3.17 Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+83
+3.18 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+85
+3.19 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+86
+4
+Statistical Methods
+89
+4.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+89
+4.2
+Using the Margin of Error to Quantify the Variation in Sports
+Statistics
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+89
+4.3
+Calculating the Margin of Error of Averages and Related
+Statistics
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+93
+4.4
+Using Simulation to Measure the Variation in More
+Complicated Statistics . . . . . . . . . . . . . . . . . . . . . .
+97
+4.5
+The Margin of Error of the NFL Passer Rating . . . . . . . .
+100
+4.6
+Comparison of Teams and Players
+. . . . . . . . . . . . . . .
+102
+4.7
+Could This Result Be Attributed to Chance? Understanding
+Statistical Signiﬁcance . . . . . . . . . . . . . . . . . . . . . .
+104
+4.8
+Comparing the American and National Leagues
+. . . . . . .
+106
+4.9
+Margin of Error and Adjusted Statistics . . . . . . . . . . . .
+108
+4.10 Important Considerations When Applying Statistical Methods
+to Sports
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+111
+4.11 Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+112
+4.12 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+118
+4.13 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+118
+5
+Using Correlation to Detect Statistical Relationships
+121
+5.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+121
+5.2
+Linear Relationships: The Correlation Coeﬃcient
+. . . . . .
+121
+5.3
+Can the “Pythagorean Theorem” Be Used to
+Predict a Team’s Second-Half Performance?
+. . . . . . . . .
+128
+5.4
+Using Rank Correlation for Certain Types of
+Nonlinear Relationships . . . . . . . . . . . . . . . . . . . . .
+129
+
+
+===== PAGE 10 =====
+
+Contents
+ix
+5.5
+The Importance of a Top Running Back in the NFL
+. . . . .
+130
+5.6
+Recognizing and Removing the Eﬀect of a Lurking Variable .
+131
+5.7
+The Relationship between Earned Run Average and
+Left-on-Base Average for MLB Pitchers
+. . . . . . . . . . . .
+133
+5.8
+Using Autocorrelation to Detect Patterns in Sports Data
+. .
+134
+5.9
+Quantifying the Eﬀect of the NFL Salary Cap
+. . . . . . . .
+137
+5.10 Measures of Association for Categorical Variables
+. . . . . .
+138
+5.11 Measuring the Eﬀect of Pass Rush on Brady’s Performance .
+144
+5.12 What Does Nadal Do Better on Clay? . . . . . . . . . . . . .
+145
+5.13 A Caution on Using Team-Level Data
+. . . . . . . . . . . . .
+146
+5.14 Are Batters More Successful If They See More Pitches?
+. . .
+148
+5.15 Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+150
+5.16 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+157
+5.17 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+157
+6
+Modeling Relationships Using Linear Regression
+161
+6.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+161
+6.2
+Modeling the Relationship between Two Variables Using
+Simple Linear Regression
+. . . . . . . . . . . . . . . . . . . .
+161
+6.3
+The Uncertainty in Regression Coeﬃcients: Margin of Error
+and Statistical Signiﬁcance
+. . . . . . . . . . . . . . . . . . .
+167
+6.4
+The Relationship between Wins Above Replacement and
+Team Wins . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+169
+6.5
+Regression to the Mean: Why the Best Tend to Get Worse
+and the Worst Tend to Get Better
+. . . . . . . . . . . . . . .
+171
+6.6
+Trying to Detect Clutch Hitting
+. . . . . . . . . . . . . . . .
+174
+6.7
+Do NFL Coaches Expire? A Case of Missing Data
+. . . . . .
+177
+6.8
+Using Polynomial Regression to Model Nonlinear Relationships 178
+6.9
+The Relationship between Passing and Scoring in the English
+Premier League
+. . . . . . . . . . . . . . . . . . . . . . . . .
+183
+6.10 Models for Variables with a Multiplicative Eﬀect on
+Performance Using Log Transformations
+. . . . . . . . . . .
+185
+6.11 An Issue to Be Aware of When Using Multiyear Data
+. . . .
+191
+6.12 Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+193
+6.13 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+201
+6.14 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+202
+7
+Regression Models with Several Predictor Variables
+207
+7.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+207
+7.2
+Multiple Regression Analysis
+. . . . . . . . . . . . . . . . . .
+207
+7.3
+Interpreting the Coeﬃcients in a Multiple Regression Model
+208
+7.4
+Modeling Strikeout Rate in Terms of Pitch Velocity and
+Movement
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+212
+7.5
+Another Look at the Relationship between Passing and Scoring
+in the English Premier League
+. . . . . . . . . . . . . . . . .
+213
+
+
+===== PAGE 11 =====
+
+x
+Contents
+7.6
+Multiple Correlation and Regression . . . . . . . . . . . . . .
+214
+7.7
+Measuring the Oﬀensive Contribution of Players in La Liga .
+216
+7.8
+Models for Variables with a Synergistic or Antagonistic Eﬀect
+on Performance Using Interaction
+. . . . . . . . . . . . . . .
+218
+7.9
+A Model for 40-Yard Dash Times in Terms of Weight and
+Strength
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+220
+7.10 Interaction in the Model for Strikeout Rate in Terms of Pitch
+Velocity and Movement
+. . . . . . . . . . . . . . . . . . . . .
+222
+7.11 Using Categorical Variables, Such as League or Position, as
+Predictors
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+224
+7.12 The Relationship between Rebounding and Scoring in the NBA 227
+7.13 Identifying the Factors that Have the Greatest Eﬀect on
+Performance: The Relative Importance of Predictors . . . . .
+230
+7.14 Factors Aﬀecting the Scores of PGA Golfers
+. . . . . . . . .
+233
+7.15 Choosing the Predictor Variables: Finding a Model for Team
+Scoring in the NFL
+. . . . . . . . . . . . . . . . . . . . . . .
+235
+7.16 Using Regression Models for Adjustment
+. . . . . . . . . . .
+240
+7.17 Adjusted Goals-Against Average for NHL . . . . . . . . . . .
+241
+7.18 Computation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+243
+7.19 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+249
+7.20 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+250
+8
+Some Advanced Methods
+255
+8.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+255
+8.2
+Evaluating Statistical Models Using Cross-Validation and
+Resampling . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+256
+8.3
+Regression Models for a Binary Response
+. . . . . . . . . . .
+264
+8.4
+Modeling Complex Relationships Using Tree-Based Methods
+273
+8.5
+Classifying Observations Using a Random Forest . . . . . . .
+279
+8.6
+Analyzing Variation
+. . . . . . . . . . . . . . . . . . . . . . .
+282
+8.7
+Using Pooling to Improve Estimation of Team- and Player-
+Speciﬁc Parameters
+. . . . . . . . . . . . . . . . . . . . . . .
+289
+8.8
+Modeling Correlation in Regression Models Using Random
+Eﬀects
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+294
+8.9
+Using Spline Functions to Model Highly Nonlinear
+Relationships . . . . . . . . . . . . . . . . . . . . . . . . . . .
+298
+8.10 Summarizing Multivariate Data Using Principal Components
+Analysis
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+310
+8.11 Suggestions for Further Reading
+. . . . . . . . . . . . . . . .
+320
+8.12 Exercises
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+321
+Bibliography
+325
+Available Datasets
+329
+Index
+349
+
+
+===== PAGE 12 =====
+
+Preface
+As expected, in the ﬁve years since the ﬁrst edition of this book was published
+the use of mathematical and statistical methods in sports has continued to
+grow. Methodology that was once reserved for those sports fans with a back-
+ground and interest in mathematics now inﬂuences nearly all sports analyses.
+My goal in the second edition is to better reﬂect this current state of analytic
+methods in sports.
+Speciﬁcally, there are three important additions to the second edition. In
+the ﬁrst edition, all calculations are performed using Excel, because of its
+wide availability and ease of use. However, the use of R for sports analyses
+has greatly increased over the past few years. Hence, the second edition uses
+both Excel and R. This will be more convenient for readers who are familiar
+with R and, for those who are not, this material can serve as an introduction
+to the use of R.
+The ﬁrst edition focuses on those core topics in probability and statis-
+tics that play a central role when analyzing and understanding sports data.
+However, as sports analysts become more familiar with statistical method-
+ology, they naturally turn to more sophisticated methods. Thus, a chapter
+discussing several more advanced methods has been added, covering topics
+such as regression models for a binary response, the use of random eﬀects to
+model and understand variation, multilevel models, spline methods, and prin-
+cipal components analysis, among others. Because of the specialized software
+needed for such methods, this chapter uses R exclusively.
+Finally, with interest in the use of analytic methods in sports at an all-time
+high, many colleges oﬀer courses in sports statistics. To enhance the value of
+this book for such courses, as well as to aid those engaged in independent
+study, exercises have been added to the end of each chapter.
+I would like to thank a number of readers who sent comments and correc-
+tions on the ﬁrst edition, as well as reviewers who provided recommendations
+for the second edition. I would also like to thank Rob Calver for continued
+useful advice and Karla Engel for her help in preparing the manuscript.
+Thomas A. Severini
+severini@northwestern.edu
+Evanston, Illinois
+xi
+
+
+===== PAGE 13 =====
+
+
+
+===== PAGE 14 =====
+
+Preface to the First Edition
+One of the greatest changes in the sports world over the past 20 years or so
+has been the use of mathematical methods, together with the vast amounts of
+data now available, to analyze performances, recognize trends and patterns,
+and predict results. Starting with the “sabermetricians” analyzing baseball
+statistics, both amateur and professional statisticians have contributed to our
+knowledge of a wide range of sports.
+There is no shortage of books, articles, and blogs that analyze data, develop
+new statistics, and provide insights on athletes and teams. Although there are
+exceptions (such as The Book, by Tango, Lichtman, and Dolphin [2007] and
+much of the work presented on FanGraphs at http://www.fangraphs.com),
+in many cases the analyses are ad hoc, developed by those with a knack for
+numbers and a love of sports. The fact that their methods have worked so well,
+and their results have been so useful, is a testament to the skill and ingenuity
+of the analysts.
+However, just as formal methods of statistical analysis have contributed to,
+and improved, nearly every ﬁeld of science and social science, these methods
+can also improve the analysis of sports data. Even when such methods are
+used in the context of sports, rarely is enough detail given for the beginner to
+understand the methodology. Although such methods are routinely covered
+in university courses on statistics, a student might need to take three or more
+courses before techniques that are useful in analyzing sports data are covered.
+Furthermore, the analysis of sports data has special features that generally
+are not covered in standard statistics courses and texts.
+The goal of this book is to provide a concise but thorough introduction
+to the analytic and statistical methods that are useful in studying sports. It
+focuses on the application of the methods to sports data and the interpretation
+of the results; the book is designed for readers who are comfortable with
+mathematics but who have no previous background in statistics.
+It is sometimes said that the key to an interesting and useful analysis in
+sports is asking the right questions. That may be true, but it is also important
+to know how to answer the questions. In this book, I try to give the reader
+the tools needed to answer questions of interest.
+I would like to thank Karla Engel, who suggested the project and who
+helped in preparing the manuscript, including making many useful comments
+xiii
+
+
+===== PAGE 15 =====
+
+xiv
+Preface to the First Edition
+and corrections. I would also like to thank Rob Calver for several suggestions
+that greatly improved the book.
+Thomas A. Severini
+severini@northwestern.edu
+Evanston, Illinois
+
+
+===== PAGE 16 =====
+
+Author
+Thomas A. Severini is currently professor of statistics at Northwestern
+University. His research areas include likelihood inference, nonparametric and
+semiparametric methods, and applications to econometrics. He is also the
+author of Likelihood Methods in Statistics, Elements of Distribution Theory,
+and Introduction to Statistical Methods for Financial Models. He received his
+PhD in statistics from the University of Chicago. He is a fellow of the American
+Statistical Association.
+xv
+
+
+===== PAGE 17 =====
+
+
+
+===== PAGE 18 =====
+
+1
+Introduction
+1.1
+Analytic Methods
+Analytic methods use data to draw conclusions and make decisions. The chal-
+lenge in using these methods is that the messages of the data are not always
+clear, and it is often necessary to ﬁlter out the noise to see the underly-
+ing relationships. Therefore, one distinguishing feature of analytic methods is
+that they recognize the inherent randomness of data and they are designed to
+extract useful information in the presence of this randomness.
+This is particularly important when analyzing sports data because we all
+know that the results of a game or other sporting event depend not only on the
+skill of the participants but also on “luck” and randomness, and separating the
+contribution of skill from that of luck is not always easy. A second diﬃculty
+in analyzing sports data is that a sporting event is a type of “observational
+study,” a study in which important aspects are not under the control of the
+analyst; that is, we simply observe the data as they are generated, and in
+contrast to a controlled experiment, we cannot choose which players or teams
+participate in a particular event or in a given situation.
+Given the emphasis on data analysis, it is not surprising that statistical
+concepts are central to methods presented in this book. Although statistical
+methodology is a vast topic, fortunately, there are a few central concepts and
+basic methods that can greatly improve our understanding of data and the
+processes that generated them. Knowledge in this area will be beneﬁcial to all
+serious sports fans, whether they simply want to better understand the “new
+statistics” that have been proposed or whether they want to conduct their
+own statistical analyses.
+There are at least two important roles of statistics in analytic methods. One
+is the use of statistical methodology designed to eﬃciently extract relevant
+information about measurements and their relationships. Statistical models
+are essential in this process. The models used to analyze sports data are
+generally empirical rather than based on some underlying theory. That is, the
+models used describe general features of relationships between variables; such
+models have been found useful in many ﬁelds and form the core of statistical
+methodology. What distinguishes statistical models from other types of models
+is the use of the concept of probability in describing relationships; such models
+are often described as “stochastic,” as opposed to a “deterministic” model,
+1
+
+
+===== PAGE 19 =====
+
+2
+Introduction
+in which probability does not play a role. However, statistical methods do
+more than recognize randomness; they ﬁlter it out, exposing the meaningful
+relationships in data.
+When using statistical models of any type, it is important to keep in mind
+that they involve some idealization and simpliﬁcation of complicated physical
+relationships. However, this does not diminish their usefulness; in fact, it is
+an essential part of it. Appropriate simpliﬁcation is a crucial step in stripping
+away the randomness that often clouds our perception of the salient factors
+driving sports results.
+A second role of statistical concepts in analytic methods is to give a frame-
+work for using probability to describe uncertainty. Given the random nature of
+the results of sporting events, any conclusions we draw from analyzing sports
+data will naturally have some uncertainty associated with them. Statistical
+methodology is designed to assess this uncertainty and express it in a useful
+and meaningful way. Explicit recognition of the random nature of sports is
+one of the primary contributions of analytic methods, such as those used in
+sabermetrics, to the analysis of sports data.
+1.2
+Organization of the Book
+Although a central theme of the book is the use of statistical models in under-
+standing and interpreting sports data, before presenting the details of these
+methods, it is important to understand the basic properties of data. These
+properties are the subject of Chapter 2, which covers the fundamental meth-
+ods of describing and summarizing data.
+As noted in the previous section, the use of probability theory and statisti-
+cal methodology to describe relationships and express conclusions is a crucial
+part of analytic methods. Chapter 3 covers those aspects of probability the-
+ory that are necessary to understand the randomness inherent in sports data.
+These concepts are applied to a number of scenarios in sports in which con-
+sideration of the underlying probabilities leads to useful insights. As noted
+previously, appreciating and understanding randomness is one of the main
+contributions of analytic methods.
+Chapter 4 has several goals. One is to describe the statistical reasoning
+that underlies the analytic methods described in this book. Another is to
+present some basic statistical concepts, such as the margin of error and sta-
+tistical signiﬁcance, that play a central role in dealing with the randomness of
+sports data. Finally, Chapter 4 covers some basic statistical methods that are
+essential in studying sports data.
+Chapters 5 through 7 develop the core statistical procedures for analyzing
+data based on sports results. Chapter 5 is concerned with detecting the pres-
+ence of a relationship between variables and measuring the strength of such
+
+
+===== PAGE 20 =====
+
+Data
+3
+relationships. Several diﬀerent methods are presented, designed to deal with
+diﬀerent types of data and diﬀerent goals for the analysis.
+Chapter 6 takes the basic theme of Chapter 5—the relationship between
+variables—and goes a step further, covering methods for summarizing the
+relationship between two variables in a concise and useful way. These methods,
+known collectively as linear regression, use statistical methodology to ﬁnd a
+function relating the two variables. The simplest method of this type yields
+a linear function for the variables; Chapter 6 also covers more sophisticated
+methods that are used when the relationship is nonlinear.
+In Chapter 7, these methods are extended to the case of several variables
+when we wish to describe one of the variables, known as the response variable,
+in terms of the others, known as predictors. These methods, also known as
+linear regression, are perhaps the most commonly used statistical procedures,
+with applications in a wide range of scientiﬁc ﬁelds. Chapter 7 contains a
+detailed discussion of the basic methodology, along with more advanced top-
+ics such as the use of categorical variables as predictors, methods for ﬁnding
+the most important predictor, and interaction, which occurs when the eﬀect
+of one of the predictors depends on the values of other predictors. In addi-
+tion to the descriptions of the relevant statistical methodology, Chapters 6
+and 7 include important information on the strengths and limitations of these
+methods as well as on the implementation of the methodology and the inter-
+pretation of the results.
+Chapter 8 discusses some more advanced methods that build on the topics
+covered in Chapters 5 through 7. Many of these methods are extensions of the
+regression methodology covered in Chapters 6 and 7, such as logistic regression
+for modeling the relationship between a binary response variable and predic-
+tor variables, and spline models for modeling highly nonlinear relationships.
+Other methods, such as using pooling to estimate team- and player-speciﬁc
+parameters, principal components analysis for summarizing data, and the use
+of random eﬀects to analyze variability, introduce new concepts.
+The topics covered in this book are similar to those that would be cov-
+ered in courses on statistical methodology. However, they have been chosen
+speciﬁcally because of their importance and usefulness in analyzing sports
+data. Therefore, statistical methods that are not useful in analyzing sports
+data are not covered. Furthermore, many of the topics that are discussed are
+fairly advanced in the sense that they would not typically be covered in an
+introductory statistics course.
+1.3
+Data
+The analytic methods described in this book have as their ultimate goal the
+analysis of data. Therefore, throughout the book, the methodology presented
+
+
+===== PAGE 21 =====
+
+4
+Introduction
+is illustrated on genuine data drawn from a wide variety of sports. Readers are
+encouraged to replicate these analyses, as well as to conduct related analyses
+using their own data.
+There is no shortage of data available on the internet. Some sites that
+have been found useful include sites operated by sports leagues or organiza-
+tions (e.g., MLB.com, NFL.com, PGA.com, etc.); the sites operated by news
+organizations (e.g., ESPN.com, SI.com, yahoo.sports.com, etc.); the sports
+reference sites (e.g., Baseball-Reference.com, Pro-Football-Reference.com);
+and independent sites such as FanGraphs.com. The “Reference.com” sites
+(e.g., Baseball-Reference.com and Pro-Football-Reference.com) are particu-
+larly noteworthy for the detailed data available and for their search engines,
+which are invaluable for ﬁnding data relevant to a speciﬁc question. Although
+some of these features require a modest subscription fee, for serious study of
+sports, the cost is minor.
+For many of the examples given in this book, there are several possible
+sources for the data, and a speciﬁc source is not given. This is generally the
+case when the data analyzed are based directly on game results. Although
+all sites for a given sport contain the same basic data, diﬀerent sites often
+contain diﬀerent specialized data, such as “splits,” data for speciﬁc situations,
+or “advanced statistics” that have been calculated from the basic data. Also, it
+is sometimes easier to retrieve or download data from some sites than others,
+depending on the user’s software and experience. Therefore, it might be helpful
+to check a number of sources to ﬁnd the ones that are most useful. When the
+data under consideration are more site speciﬁc, a reference to the source of
+the data is given.
+Many of the datasets analyzed in this book are available in Excel format
+by following the link on my website (http://www.taseverini.com). When a
+dataset is available, it is denoted in the text by a label of the form Dataset
+C.x, where C denotes the relevant chapter and x denotes the dataset within
+that chapter; for example, the ﬁrst available dataset in Chapter 2 is denoted
+as Dataset 2.1. A list of all available datasets, together with a description of
+the variables in the Excel spreadsheet and the source of the data, is given at
+the end of the book.
+1.4
+Computation
+Nearly all the methods presented in this book require computation, and for the
+vast majority, some type of software is needed. Two options are discussed here.
+One is Excel and Chapters 2 through 7 each contain a section outlining how
+to perform the calculations in Excel, enabling readers to repeat the analyses
+given in the book. These sections assume that the reader has basic knowledge
+of standard Excel functions; for others, there are many excellent books on
+
+
+===== PAGE 22 =====
+
+Computation
+5
+Excel available. The commands listed in these sections are based on the 2010
+version of Excel.
+Statistical calculations in Excel require the Analysis ToolPak, which is
+available but is not automatically loaded when Excel is started. To load the
+Analysis ToolPak, use the following procedure, which is taken from the Excel
+help ﬁle.
+1. Click the File tab, click Options, and then click the Add-Ins category.
+2. In the Manage box, select Excel Add-Ins and then click Go.
+3. In the Add-Ins available box, select the Analysis ToolPak check box
+and then click OK.
+Tip: If Analysis ToolPak is not listed in the Add-Ins available box,
+click Browse to locate it. If you are prompted that the Analysis ToolPak is
+not currently installed on your computer, click Yes to install it. The Data
+Analysis button will now be available under the Data tab.
+A second option is R, a comprehensive computing environment that can be
+used for a wide range of numerical calculations, including all of the statistical
+analyses described in this book. It can also be used to produce graphs and
+it can function as a programming language. One author describes R as an
+“overgrown calculator” (Daalgaard, 2008) and, for the way R is used in this
+book, that is a good way to think about it. R is available, free of charge, for a
+wide range of platforms, including Microsoft Windows and Apple macOS, at
+https://www.r-project.org. Many R users ﬁnd it convenient to run R using
+RStudio, an open source Integrated Development Environment that has a
+number of useful features. RStudio is available at https://www.rstudio.com,
+free of charge. Implementation of the methodology discussed in this book using
+R is discussed in each of Chapters 2 through 8.
+Although the use of R in this book is aimed at those without much
+R experience, it does not contain the type of detailed information on the
+basics of R which beginners will ﬁnd useful. Hence, such readers will bene-
+ﬁt from a more extensive introduction. Fortunately, there are several useful
+references available on the internet, including https://www.statmethods.
+net/r-tutorial/index.html, which contains an R tutorial; a useful begin-
+ner’s guide is available on https://www.computerworld.com, easily found
+by googling “computerworld introduction to R.” There are also many good
+books available on using R for statistical analysis, including Introductory
+Statistics with R by Peter Dalgaard (Dalgaard, 2008) and R for Data Sci-
+ence by Garrett Grolemund and Hadley Wickham, which is available at
+https://r4ds.had.co.nz/index.html.
+
+
+===== PAGE 23 =====
+
+6
+Introduction
+1.5
+Suggestions for Further Reading
+Each chapter concludes with a section containing references and suggestions
+for further reading, as well as some occasional comments on the material
+covered in the main text.
+Analysis of sports data is a rapidly growing ﬁeld, and there are many
+books describing speciﬁc analyses. Here I give a few examples; there are many
+others. The work of Tango, Lichtman, and Dolphin (2007) contains a detailed
+treatment of how analytic methods can be used to answer speciﬁc questions
+about baseball strategy. Keri’s (2006) work is a collection of interesting essays
+in which analytic methods are used to study issues ranging from a comparison
+of Babe Ruth to Barry Bonds (Silver, 2006a) to what baseball statistics can
+tell us about steroids (Silver, 2006c). Joyner (2008) provides similar analyses
+for football-related questions. The works of Moskowitz and Wertheim (2011)
+and Winston (2009) both show how analytic methods can be used to address
+a wide range of sports issues.
+The mathematical and statistical topics discussed in this book are covered
+in many books on math and statistics; speciﬁc references are given in the rel-
+evant chapters. The work of Cox and Donnelly (2011, Chapter 6) contains a
+detailed discussion of the role of statistical models, expanding on the discus-
+sion in Section 1.1. Freedman (2009) discusses the theory and application of
+statistical models, paying particular attention to the analysis of observational
+data; much of that discussion is relevant to the analysis of sports data. Silver
+(2012) gives an entertaining, nontechnical introduction to analytic methods
+from the point of view of prediction; many of the points raised by Silver are
+useful in the analysis of sports data.
+
+
+===== PAGE 24 =====
+
+2
+Describing and Summarizing Sports Data
+2.1
+Introduction
+Analytic methods use data, together with mathematical and statistical mod-
+eling, to gain information and make decisions. A vast amount of data is col-
+lected about sports, and this data collection can only be expected to grow in
+the future. The goal of this book is to describe methods that can be used to
+extract useful information from such data.
+Although extracting information in this way generally involves sophisti-
+cated statistical techniques, before describing such methods it is important to
+have a good understanding of the basic properties of data. Such properties
+are the subject of this chapter.
+In describing data, it is useful to think in terms of subjects and variables. A
+subject is an object on which data are collected; for sports data, the subjects
+are often players, but they might also be teams, games, seasons, or coaches.
+In some analyses, there is some subjectivity in how subjects are deﬁned. For
+instance, suppose that we are studying the performance of NFL (National
+Football League) quarterbacks in the 2011 and 2012 seasons. We might treat
+each speciﬁc quarterback, such as Tom Brady, as a subject, with two sets of
+performance measures per quarterback, one for each year. On the other hand,
+we might treat the 2011 and 2012 versions of Brady as two diﬀerent subjects.
+The choice depends on the goals of the analysis.
+A variable is a characteristic of a subject that can be measured. For
+instance, if the subjects are MLB (Major League Baseball) players in the
+2011 season, games played, at bats, hits, and assists are all examples of vari-
+ables. The set of all variables for the subjects under consideration makes up
+the data to be analyzed. The appropriate type of analysis depends on the
+properties of these data.
+2.2
+Types of Data Encountered in Sports
+An important property of a variable is the set of values it can take, called
+its measurement scale. A measurement scale is often a set of numbers. For
+7
+
+
+===== PAGE 25 =====
+
+8
+Describing and Summarizing Sports Data
+instance, if our subjects are NFL running backs in the 2011 season and our
+variable is the number of carries in that season, then the measurement scale
+is the set of integers 0, 1, 2, . . . . Note that, although there is a practical limit
+to the number of carries that a running back might have in a season, it is
+not usually necessary to specify that maximum in advance. A variable with a
+measurement scale consisting of numbers is said to be quantitative.
+However, not all variables are numerical in nature. For instance, if our
+subjects are MLB players in the 2011 season and our variable is the way in
+which the player bats, then the set of all possible values is left (L), right (R),
+and switch hitter (S). Such a variable is said to be qualitative or categorical.
+Although categorical variables are often important and useful, there are
+limitations to the type of statistical methods that can be used on such vari-
+ables. For instance, in the batting example described, it does not make sense
+to refer to an “average batting style”; however, it would make sense to say
+that right-handed batters are most common or that 13% of players are switch
+hitters.
+The measurement scale of a categorical variable might be ordered or
+unordered. For instance, in the batting example, there is no natural order-
+ing of R, L, and S. Such a measurement scale is said to be nominal, and the
+variable is said to be a nominal variable. In other cases, the possible values
+of a categorical variable might have a natural ordering. For instance, suppose
+that the subject is a batter in baseball and the variable is the outcome of
+an at bat, with possible values single (S), double (D), triple (T), home run
+(HR), and no hit (NH), which includes outs as well as reaching base on an
+error or ﬁelder’s choice. Note that it is possible to divide NH into more spe-
+ciﬁc outcomes (such as strikeout, ﬂy out, etc.), resulting in a slightly diﬀerent
+variable.
+The ﬁve possible values S, D, T, HR, and NH are ordered, in the sense that
+NH is the least preferable, followed by S, D, T, and HR in order. Although
+this is a nominal variable, it has a little more structure than the variable
+measuring batting style. A nominal variable in which the possible values are
+ordered is said to be ordinal, and it is said to have an ordinal scale.
+An ordinal variable can be converted to a quantitative variable by assign-
+ing numerical values to each possible value. For instance, in a total bases
+calculation, NH is assigned 0, S is assigned 1, D is assigned 2, T is assigned 3,
+and HR is assigned 4. Although there is some obvious logic to these choices, it
+is important to keep in mind that they are, to a large extent, arbitrary. Once
+such a numerical assignment is made, the resulting quantitative variable can
+be analyzed using the same methods used for other quantitative variables.
+One way to think about the appropriateness of such a numerical assign-
+ment is to consider the distances between levels corresponding to the assign-
+ment. For instance, using the “total bases” variable, the diﬀerence between a
+single and a double is the same as the diﬀerence between a triple and a home
+run, and the diﬀerence between a single and a home run is the same as the
+diﬀerence between an out and a triple.
+
+
+===== PAGE 26 =====
+
+Types of Data Encountered in Sports
+9
+Of course, a diﬀerent weighting system could be used, leading to a diﬀerent
+quantitative variable. Consider the “isolated power” measurement, which is
+slugging average (often called slugging percentage) minus batting average. For
+a given player, let NS, ND, NT , NHR denote the number of singles, doubles,
+triples, and home runs, respectively, and let N denote the number of at bats.
+The formula for slugging percentage is
+NS + 2ND + 3NT + 4NHR
+N
+and the formula for batting average is
+NS + ND + NT + NHR
+N
+.
+It follows that the formula for isolated power is
+NS + 2ND + 3NT + 4NHR
+N
+−NS + ND + NT + NHR
+N
+= ND + 2NT + 3NHR
+N
+.
+Thus, isolated power uses an implicit weighting system of 0 for NH and S, 1
+for D, 2 for T, and 3 for HR.
+Any weighting system that respects the ordering NH ≤S ≤D ≤T ≤HR
+is valid. The challenge in converting an ordinal variable to a quantitative
+variable is to choose a weighting system that is meaningful for the goals of
+the analysis. For instance, both slugging average and isolated power are valid
+ways to summarize a player’s oﬀensive performance.
+Quantitative variables are often classiﬁed as either discrete or continuous.
+Discrete variables are those whose set of possible values can be written as a list.
+For instance, suppose our subjects are NFL quarterbacks and we are analyzing
+performance in a given game. The variable “number of interceptions” takes
+values 0, 1, 2, . . . and, hence, would be considered discrete.
+A continuous variable is one that takes any value in a range. For instance,
+consider the quarterback example and the variable “completion percentage”
+measured for each game. Completion percentage takes any value between 0
+and 100 and hence is a continuous variable.
+All categorical variables are discrete. Quantitative variables might be either
+discrete or continuous. In some cases, a variable might be modeled as either
+discrete or continuous. Consider the quarterback example and the variable
+“completion percentage.” A completion percentage of exactly 63.1% in a given
+game is technically impossible because it would require at least 1000 passing
+attempts; note that the fraction 631/1000 cannot be simpliﬁed. However, the
+concept of completion percentage is clearly a continuous one, and it would be
+treated as a continuous variable. That is, a completion percentage in a game of
+63.1% makes sense, even if it is technically impossible, while 2.4 interceptions
+in a game does not.
+In some cases, a discrete variable might be treated as continuous if the
+number of possible values is relatively large. For instance, in the quarterback
+example, the variable “passing attempts” is technically discrete but would
+often be treated as continuous.
+
+
+===== PAGE 27 =====
+
+10
+Describing and Summarizing Sports Data
+2.3
+Frequency Distributions
+The ﬁrst step in analyzing a set of data is often some type of summarization.
+Consider the New York Yankees’ 2011 season. If we are interested in the
+overall performance in the regular season, we could look at their game results,
+as presented in Table 2.1, where W denotes a win and L denotes a loss. The
+results are in the order that the games were played, across the rows, so that
+the ﬁrst two games were wins, followed by a loss, for example. However, for
+many purposes this list contains too much detail; thus, we might summarize
+it by noting that in 2011 the Yankees won 97 games and lost 65 (see Table
+2.2).
+This is a simple example of a frequency table, and the information contained
+in the table is a frequency distribution. In statistical terminology, the number
+of wins is called the frequency of wins, and the percentage of wins is its relative
+frequency.
+The frequency distribution of a categorical variable is deﬁned in a similar
+manner: simply count the number of occurrences of each possible value of
+the variable to obtain the frequencies. The relative frequencies are found by
+dividing these counts by the total number of observations; relative frequencies
+can be reported as either proportions or percentages. If the variable is an
+ordinal one, the categories are generally placed in increasing order. A simple
+TABLE 2.1
+Wins and losses for the 2011 Yankees
+W W
+L
+W
+L
+W
+L
+W
+L
+W W
+L
+W W
+L
+W
+W W
+L
+L
+W W
+L
+W
+W W
+L
+L
+L
+W
+L
+W
+W
+L
+L
+L
+L
+L
+L
+W
+W W
+L
+W W
+L
+W
+W
+L
+L
+W
+W W
+W
+L
+W W
+L
+L
+L
+W
+W W
+L
+W W W
+L
+W W W W
+L
+L
+W W W W W W W
+L
+L
+W
+L
+L
+W W
+L
+L
+W W W
+L
+W
+L
+W
+L
+W W W
+L
+L
+W W W
+W W
+W W W
+L
+L
+L
+W W
+L
+W W
+W
+L
+W
+W
+L
+W
+L
+L
+W
+L
+L
+W W W
+L
+W W W
+W W W
+L
+L
+L
+L
+W W W
+L
+L
+W
+L
+W
+W W W
+L
+W W
+L
+L
+L
+L
+TABLE 2.2
+Yankees Win–Loss Record in
+2011
+Outcome
+Number Percentage
+Win
+97
+59.9
+Loss
+65
+40.1
+Total
+162
+
+
+===== PAGE 28 =====
+
+Frequency Distributions
+11
+TABLE 2.3
+Braun’s hits in 2011
+Result
+Count
+Percentage
+S
+110
+58.8
+D
+138
+20.3
+T
+6
+3.2
+HR
+33
+17.6
+Total
+187
+example is given in Table 2.3, which contains the results of Ryan Braun’s 187
+hits in 2011.
+The frequency table for a discrete quantitative variable is handled in the
+same manner. For a continuous quantitative variable, the construction of a
+frequency table is a little more complicated because we cannot simply list
+the possible values of the variables. In these cases, we divide the range of
+the variable into nonoverlapping classes so that each observation falls into
+exactly one class. Then, the frequency and relative frequency of each class are
+determined as for a categorical variable. Table 2.4 contains a frequency table
+of Tom Brady’s passing yards per game in games started from 2001 through
+the 2011 season (Dataset 2.1).
+Therefore, there is some subjectivity in determining the frequency distri-
+bution of a continuous variable because of the subjectivity in how the classes
+are chosen. For example, in the Brady passing yards example, Table 2.5 gives
+another valid frequency table. The goal in choosing classes is to make the table
+useful for the analysis in mind.
+In many cases, it is best to choose classes that are of equal length, as in
+the previous examples. However, in some cases it might be preferable to make
+some classes longer than others. One situation in which this occurs is when
+there are particular reference values of interest for the variable. For instance,
+in the Brady passing yards example, we might be interested in the classes less
+than 200, 200–299, 300–399, and at least 400 because these are values that
+TABLE 2.4
+Brady’s passing yards in
+games started, 2001 to 2011
+Class
+Count
+Percentage
+0–100
+5
+3.1
+101–200
+37
+23.3
+201–300
+72
+45.3
+301–400
+42
+26.4
+401–500
+2
+1.3
+501–600
+1
+0.6
+Total
+159
+
+
+===== PAGE 29 =====
+
+12
+Describing and Summarizing Sports Data
+TABLE 2.5
+Brady’s passing yards in
+games started, 2001 to 2011
+Class
+Count
+Percentage
+0–50
+1
+0.6
+51–100
+4
+2.5
+101–150
+13
+8.2
+151–200
+24
+15.1
+201–250
+39
+24.5
+251–300
+33
+20.8
+301–350
+23
+14.5
+351–400
+19
+11.9
+401–450
+2
+1.3
+451–500
+0
+0.0
+501–550
+1
+0.6
+Total
+159
+are commonly used when discussing passing performance. The frequency table
+using these classes is given in Table 2.6.
+Another situation in which classes of unequal length are often useful is
+when the variable analyzed is distributed unequally across its range. Consider
+the yards gained on Jamaal Charles’s rushing attempts in 2010 (Dataset 2.2);
+these values are taken from the game play-by-play given on ESPN.com. The
+range of values is −6 to 80, but over 70% of the values are between 1 and
+10 yards. A frequency table with equal-length classes, like the one in Table
+2.7, either has many classes with relatively few observations or has very long
+classes. Although such a frequency table is still valid, it is diﬃcult to choose
+the number of classes to summarize the data adequately without losing infor-
+mation. Table 2.8, which uses classes of varying length, seems to be better at
+summarizing the data.
+Frequency tables are often presented graphically. Consider the data in
+Table 2.3, on Braun’s hits in 2011. A graphical form of that table is given in
+Figure 2.1. This is just a bar chart of the class percentages; in statistics, such
+a table is called a histogram.
+TABLE 2.6
+Brady’s passing yards in games
+started, 2001 to 2011
+Class
+Count
+Percentage
+less than 200
+42
+26.4
+200–299
+72
+45.3
+300–399
+42
+26.4
+400 of more
+3
+1.9
+Total
+159
+
+
+===== PAGE 30 =====
+
+Frequency Distributions
+13
+TABLE 2.7
+Results of Charles’s rushing
+attempts in 2010
+Class
+Count
+Percentage
+–10 to –5
+2
+0.9
+–4 to 0
+22
+9.6
+1–5
+106
+46.1
+6–10
+63
+27.4
+11–15
+20
+8.7
+16–20
+9
+3.9
+21–25
+1
+0.4
+26–30
+2
+0.9
+31–35
+1
+0.4
+36–40
+1
+0.4
+41–45
+0
+0.0
+46–50
+1
+0.4
+51–55
+0
+0.0
+56–60
+1
+0.4
+61–65
+0
+0.0
+66–70
+0
+0.0
+71–75
+0
+0.0
+76–80
+1
+0.4
+Total
+230
+For continuous numerical data, the bars in the histogram are often shown
+to be touching to emphasize that the scale is continuous. For instance, a
+histogram for Brady’s passing yards per game, based on the data in Table 2.5,
+is given in Figure 2.2.
+If the classes are of unequal length, an adjustment is needed in construct-
+ing the histogram. The basic idea is that the area of the bars should be
+proportional to the frequency of the class. If the classes are of equal length,
+then this can be achieved by making the bar heights proportional to the fre-
+quency, but this does not work if the classes are of unequal length.
+If we are interested in the values of frequencies or relative frequencies, then
+the frequency table is more useful than a histogram because these values are
+clearly presented. However, the histogram is useful for conveying the general
+pattern of frequencies, often referred to as the shape of the distribution.
+The shape can be thought of as the information contained in the histogram
+if the X and Y scales are not given. In many respects, the “ideal” shape for
+a distribution is the familiar bell-shaped curve of the normal distribution; an
+example of such a histogram is given in Figure 2.3. Of course, it is unrealistic
+to expect that any set of data will have a distribution that is exactly normal.
+However, the normal distribution can be used as a guide when assessing the
+distribution of a variable.
+
+
+===== PAGE 31 =====
+
+14
+Describing and Summarizing Sports Data
+0
+10
+20
+30
+40
+50
+60
+70
+Percent 
+S
+D
+T
+HR
+Result
+FIGURE 2.1
+Histogram of Braun’s hits in 2011.
+An important aspect of shape is symmetry; note that the normal distribu-
+tion is exactly symmetric about its peak. The histogram in Figure 2.2, based
+on Brady’s passing data, shows that these data are roughly symmetrically
+distributed with the peak of the distribution at about 250 yards with roughly
+the same number of observations near 300 yards as there is near 200 yards.
+The shape of this histogram can be contrasted with the one based on
+Charles’s rushing attempts data, given in Figure 2.4, based on the frequency
+table in Table 2.7. In this histogram, the peak of the distribution is at about
+4 or 5 yards; however, there are several values much greater than 5 yards,
+and the minimum yardage on a carry is −6. Such a distribution is said to be
+skewed, and this property can be important in analyzing the data.
+Another important property of the normal distribution is that it has only
+one peak or mode; such a distribution is said to be unimodal. The histograms
+TABLE 2.8
+Results of Charles’s rushing
+attempts in 2010
+Class
+Count
+Percentage
+–1 or less
+16
+7.0
+0–2
+51
+22.2
+3–5
+63
+27.4
+6–10
+63
+27.4
+11–15
+20
+8.7
+16–30
+12
+5.2
+31–49
+3
+1.3
+50 or more
+2
+0.9
+Total
+230
+
+
+===== PAGE 32 =====
+
+Frequency Distributions
+15
+0.0
+5.0
+10.0
+15.0
+20.0
+25.0
+30.0
+25
+525
+425
+475
+5
+7
+5
+2
+1
+5
+7
+1
+5
+2
+2
+5
+7
+2
+5
+2
+3
+5
+7
+3
+Percent 
+Passing Yards 
+FIGURE 2.2
+Brady’s passing yards by game for 2001–2011.
+in Figures 2.2 and 2.4 are both unimodal. A bimodal distribution has two
+peaks, separated by a “valley”; note that the two peaks do not have to be the
+same height. More generally, a distribution might have several modes.
+For example, consider data on the shooting percentages of NBA (National
+Basketball Association) players for the 2010–2011 season; only “qualifying
+players,” those with at least 300 ﬁeld goals, are included (Dataset 2.3). A
+histogram of the shooting percentages is given in Figure 2.5. Note that this
+histogram has a peak around 44% and a second, smaller, peak at around
+50%. A bimodal distribution often occurs when two subgroups, with diﬀerent
+distributions for the variable under consideration, are combined.
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Percent
+FIGURE 2.3
+Shape of the normal distribution.
+
+
+===== PAGE 33 =====
+
+16
+Describing and Summarizing Sports Data
+0
+10
+20
+30
+40
+50
+–7 –2
+3
+8
+13
+18
+23
+28
+33
+38
+43
+48
+53
+58
+63
+68
+73
+78
+Percent
+Yards
+FIGURE 2.4
+Charles’s 2010 rushing yards by attempt.
+Because the presence of a mode is sensitive to small changes in the data and
+to the exact intervals used in constructing a histogram, it is often diﬃcult to
+say with certainty if a distribution is unimodal or bimodal simply by examining
+a histogram. However, if a bimodal distribution is suspected, it is generally a
+good idea to investigate further to see if a bimodal distribution is a possibility.
+In the NBA shooting percentage example, we might expect diﬀerent dis-
+tributions of shooting percentage for guards and for forwards, which we
+take to include centers as well. The players’ positions are those assigned by
+ESPN.com. Figure 2.6 gives histograms of shooting percentages for these two
+subgroups. The distribution of shooting percentage for guards is unimodal
+and fairly symmetric.
+However, the distribution for forwards does not have the classic unimodal
+shape. This is not surprising because there are many diﬀerent styles of play
+for forwards; therefore, we could consider subdividing the forwards into small
+forwards and power forwards/centers. Figure 2.7 gives histograms of shooting
+percentages for these two groups.
+Clearly, the distributions for small forwards and power forwards/centers
+are distinctly diﬀerent. The distribution for power forwards/centers is still not
+exactly unimodal, although it is close. The lesson from the histograms is that
+any analysis of shooting percentages of NBA players will likely need to address
+the fact that shooting percentage is position dependent.
+2.4
+Summarizing Results by a Single Number: Mean
+and Median
+Although a frequency distribution provides some summarization of a set of
+data, in many cases a single-number summary is more useful. For quantitative
+
+
+===== PAGE 34 =====
+
+Summarizing Results by a Single Number: Mean and Median
+17
+0
+5
+10
+15
+20
+25
+30
+40
+42
+44
+46
+48
+50
+52
+54
+56
+58
+60
+62
+Percent 
+Shooting Percentage 
+FIGURE 2.5
+Shooting percentages of 2010–2011 NBA players.
+data, the mean and median are the most commonly used summaries of this
+type. The mean of a set of data is simply the average, computed by ﬁnding
+the total of all observations and dividing by the number of observations. For
+example, for the data on Brady’s passing yards in his 159 starts, the mean
+is 251.1 yards per game. Averages are commonly used in traditional sports
+statistics. Some examples are points per game, yards per carry, and so on.
+The median is often a useful alternative to the mean. The median is found
+by putting the data values in order and then ﬁnding the “middle value.” Thus,
+the median has the interpretation that half the data values are above the
+median and half the data values are less than the median, roughly speaking.
+For the Brady passing yard data, the median value is 249 yards.
+The mean and median are two diﬀerent ways to summarize a set of data,
+and which is better in a given situation depends on the goals of the analysis.
+If the distribution is approximately symmetric, then the mean and median
+tend to be about the same. For example, we saw that the distribution of
+the Brady data is approximately symmetric, and the mean and median are
+close, 251.1 and 249, respectively. For a skewed distribution, however, the
+mean and median might be distinctly diﬀerent because very large (or very
+small) observations have a greater eﬀect on the mean than on the median,
+which depends primarily on the order of the data. In these cases, careful
+consideration should be given to the question of which measure to use.
+For instance, consider the data on the yards gained on Charles’s rushing
+attempts; the histogram in Figure 2.4 shows that this is a skewed distribution.
+
+
+===== PAGE 35 =====
+
+18
+Describing and Summarizing Sports Data
+0
+5
+10
+15
+20
+25
+30
+35
+39
+41
+43
+45
+47
+49
+51
+53
+55
+57
+59
+61
+Percent 
+Shooting Percentage
+Guards 
+0
+5
+10
+15
+20
+25
+39
+41
+43
+45
+47
+49
+51
+53
+55
+57
+59
+61
+Percent 
+Shooting Percentage
+Forwards 
+FIGURE 2.6
+Shooting percentages of 2010–2011 NBA players by position.
+The mean gain per attempt is 6.16 yards; the median is 4 yards. Therefore,
+about half the time, Charles gains 4 yards or less on a carry.
+For most sports statistics, the mean and median are fairly close. Table 2.9
+gives the mean and median for several oﬀensive statistics for the set of 2011
+MLB players with at least 502 plate appearances (Dataset 2.4). An exception
+is stolen bases, with a mean of 12.1 and a median of 8.0. This is not surprising
+because many players have few stolen bases but relatively few players have
+many stolen bases; that is, the distribution of stolen bases is highly skewed.
+One diﬀerence between the mean and median is that the mean requires less-
+detailed data than does the median. For instance, consider the yards gained
+on Charles’s rushing attempts. We can calculate the average yards per carry
+using only his total yards gained and his total rushing attempts; calculation
+of the median requires the results of all 230 attempts. Another diﬀerence is
+
+
+===== PAGE 36 =====
+
+Summarizing Results by a Single Number: Mean and Median
+19
+0
+5
+10
+15
+20
+25
+30
+35
+40
+39
+41
+43
+45
+47
+49
+51
+53
+55
+57
+59
+61
+Percent
+Shooting Percentage
+Small Forwards 
+0
+5
+10
+15
+20
+25
+30
+39
+41
+43
+45
+47
+49
+51
+53
+55
+57
+59
+61
+Percent 
+Shooting Percentage
+Power Forwards and Centers
+FIGURE 2.7
+Shooting percentages of 2010–2011 NBA players by position.
+that the mean is appropriate only for quantitative data. Strictly speaking, the
+median can be calculated from ordinal data because we only need to be able
+to order the data values; that is, we do not need to be able to add data values
+in a meaningful way.
+When analyzing ordinal data, often numerical values are assigned to the
+categories, as discussed in Section 2.2, and the mean can be calculated from
+the new, quantitative, variable. A simple example of this is batting average,
+in which any hit is assigned the value 1 and any nonhit is assigned the value
+0. The batting average is simply the average of these values. More generally,
+any proportion can be viewed as an average of 0–1 variables.
+A more complicated example is slugging average, in which the at-bat out-
+comes NH, S, D, T, and HR are assigned the values 0, 1, 2, 3, and 4, respec-
+
+
+===== PAGE 37 =====
+
+20
+Describing and Summarizing Sports Data
+TABLE 2.9
+Oﬀensive statistics for 2011 MLB
+qualifying players
+Statistic
+Mean
+Median
+Hits
+146.6
+142.0
+Doubles
+29.1
+27.0
+Triples
+3.2
+2.0
+Home runs
+18.6
+18.0
+Walks
+53.0
+51.0
+Strikeouts
+101.7
+97.0
+Stolen bases
+12.1
+8.0
+Batting average
+.272
+.269
+Slugging average
+.442
+.446
+tively; the slugging average is the average of these assigned values over a
+player’s at bats.
+It is important to keep in mind that any such weighting system is some-
+what arbitrary, and the properties of the weighting system are reﬂected in the
+resulting mean value. One way to think about the appropriateness of such a
+numerical assignment for calculating averages is to consider sets of outcomes
+that yield equivalent averages under the assignment.
+For example, consider two batters, each of whom has 500 at bats. Suppose
+that the ﬁrst batter has 150 singles, 10 doubles, and 10 triples; the second
+batter has 50 singles, 15 doubles, and 30 home runs. According to the total
+base calculation used in slugging average, each of these batters has 200 total
+bases; hence, they have the same slugging average. If this seems reasonable for
+the goals of the analysis, then the weighting system used in slugging average
+may be appropriate; if it does not, perhaps another weighting system would
+be preferable.
+The median at-bat outcome can be calculated directly, without using any
+such weighting system. However, often the result is not particularly interest-
+ing. For instance, in 2011, Joey Votto had 599 at bats, which resulted in 113
+singles, 40 doubles, 3 triples, 29 home runs, and 414 no hits. Therefore, his
+median result is no hit. In fact, this is true for any player with a batting
+average less than .500.
+Rate statistics are closely related to averages. For example, consider runs
+allowed by 9 innings pitched for MLB pitchers. To calculate this, we can ﬁrst
+compute runs allowed per inning by dividing runs allowed by innings pitched
+and then multiply this result by 9 to obtain runs allowed per 9 innings pitched.
+If pitchers always pitch complete innings, this is simply a rescaled version of
+the average value of a pitcher’s runs allowed by inning. Because pitchers can
+pitch a fraction of an inning, the run average is not exactly an average, but it
+is similar to one.
+
+
+===== PAGE 38 =====
+
+Measuring the Variation in Sports Data
+21
+2.5
+Measuring the Variation in Sports Data
+Variation is an important part of all sports. The players in a league have
+varying skill sets, and their game performances vary. If two teams play each
+other several times, the outcomes will vary. Understanding, and accounting for,
+variation is a central goal of analytic methods. In this section some numerical
+measures of variability are presented; much of Chapters 4–8 is devoted to
+models used to describe and understand the variation that is inherent in all
+sports.
+Consider the analysis of a quantitative variable. The variation of that
+variable refers to how the observed values of that variable diﬀer from one
+another. One approach to measuring variation is to choose a reference value
+for the data and consider how the values diﬀer from that reference value. A
+commonly used choice for the reference value is the mean of the data, although
+the median could also be used in this context.
+The standard deviation (SD) of a set of data is, roughly speaking, the
+average distance from an observation to the mean of the data values. The
+formal deﬁnition of the standard deviation is a little more complicated – to
+compute the standard deviation, we ﬁrst average the squared distances of
+the data values from the mean value; this is called the variance of the data.
+Although variances are sometimes used directly (see, e.g., Section 8.6), they
+have the drawback that the units are the square of the units of the observations
+themselves. For instance, if the measurement is in yards, the units of the
+variance will be yards squared. Therefore, we typically use the square root of
+the variance, which is called the standard deviation. The standard deviation
+may be viewed as the “typical” distance of a data value to the mean of the
+dataset. Note that the units of the standard deviation are the same as the
+units of the variable under consideration.
+For example, consider the runs scored per game of the 30 MLB teams
+for the 2011 season. The standard deviation of these 30 values is 0.509; the
+standard deviation of the runs allowed per game of MLB teams for the 2011
+season is 0.460. Table 2.10 contains the standard deviations of the points
+scored and points allowed per games of MLB, NFL, NBA, and NHL (National
+Hockey League) teams for the 2011, or 2010–2011, season. Note that for the
+NFL and MLB, there is more oﬀensive than defensive variation in teams; for
+the NBA and NHL, the opposite is true.
+One drawback of the standard deviation is that it is diﬃcult to interpret
+directly. For instance, in Table 2.10, the standard deviation of points scored
+per game of NFL teams is more than 10 times greater than the standard
+deviation of runs scored of MLB teams, suggesting that NFL team oﬀensive
+performance is much more variable than that of MLB teams. However, scoring
+in baseball is much lower than in football, in which most scoring plays are
+worth either 3 or 6 points. Therefore, we would expect the standard deviation

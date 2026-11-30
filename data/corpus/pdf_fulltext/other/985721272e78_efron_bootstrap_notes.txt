@@ -1,0 +1,477 @@
+SOURCE: C:\Users\Garrett\Downloads\gse_needed_books_2026_11_29\efron_bootstrap_notes.pdf
+NAME: efron_bootstrap_notes.pdf
+SHA256: 985721272e786b88a27eefee9d60ebda53534e363223feec1f73341be16c623f
+TOPIC: other
+PAGES_IN_MANIFEST: 31
+EXTRACTED_CHARS: 12752
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+STATS 200: Introduction to Statistical Inference
+Lecture 19: The bootstrap
+
+
+===== PAGE 2 =====
+
+What is the bootstrap?
+The bootstrap (Efron, 1979) refers to a simulation-based
+approach to understand the accuracy of statistical estimates.
+There are many variants of the bootstrap; it is more of an idea
+underlying a collection of methods, rather than one single method.
+
+
+===== PAGE 3 =====
+
+Simulating the standard error
+Typical question of interest: Given X1, . . . , Xn
+IID
+∼f (x|θ), what is
+the standard error of an estimator ˆθ for θ?
+Previous lectures: Use asymptotic theory to study the sampling
+distribution and variance of ˆθ, when n is large.
+The simulation approach: Repeatedly simulate
+X ∗
+1 , . . . , X ∗
+n
+IID
+∼f (x|θ), compute ˆθ∗from X ∗
+1 , . . . , X ∗
+n , and take the
+empirical standard deviation of ˆθ∗across simulations.
+
+
+===== PAGE 4 =====
+
+The bootstrap principle
+We can’t actually simulate X ∗
+1 , . . . , X ∗
+n
+IID
+∼f (x|θ) in practice,
+because we don’t know θ to begin with.
+
+
+===== PAGE 5 =====
+
+The bootstrap principle
+We can’t actually simulate X ∗
+1 , . . . , X ∗
+n
+IID
+∼f (x|θ) in practice,
+because we don’t know θ to begin with.
+The bootstrap idea: Simulate X ∗
+1 , . . . , X ∗
+n from an estimate of the
+true data distribution.
+This is a plugin principle analogous to how we use I(ˆθ) for I(θ)
+when estimating the standard error of the MLE. Here, we “plug in”
+an estimate of the data distribution for the true data distribution,
+and then simulate new data from this estimate.
+The name comes from the English saying, “To pull oneself up by
+one’s own bootstraps”
+
+
+===== PAGE 6 =====
+
+Example: Bootstrap standard error in the Poisson model
+Numbers of alpha particles emitted by a sample of Americium-241
+in 10-second intervals (Rice Chapter 8):
+Number of alpha particles
+Frequency
+0
+5
+10
+15
+0
+50
+100
+150
+
+
+===== PAGE 7 =====
+
+Example: Bootstrap standard error in the Poisson model
+Fitting a Poisson(λ) model to this data, the MLE is ˆλ = ¯X = 8.37.
+What is the standard error of this estimate?
+
+
+===== PAGE 8 =====
+
+Example: Bootstrap standard error in the Poisson model
+Fitting a Poisson(λ) model to this data, the MLE is ˆλ = ¯X = 8.37.
+What is the standard error of this estimate?
+Using asymptotic theory (either by CLT or Fisher information):
+√n(ˆλ −λ) →N(0, λ).
+We can estimate the standard error as
+p
+8.37/n = 0.083.
+
+
+===== PAGE 9 =====
+
+Example: Bootstrap standard error in the Poisson model
+Fitting a Poisson(λ) model to this data, the MLE is ˆλ = ¯X = 8.37.
+What is the standard error of this estimate?
+Using asymptotic theory (either by CLT or Fisher information):
+√n(ˆλ −λ) →N(0, λ).
+We can estimate the standard error as
+p
+8.37/n = 0.083.
+Using the bootstrap: Repeatedly simulate
+X ∗
+1 , . . . , X ∗
+n
+IID
+∼Poisson(8.37),
+compute ˆλ∗= ¯X ∗for each simulation, and compute the empirical
+standard deviation of ˆλ∗across simulations.
+
+
+===== PAGE 10 =====
+
+Example: Bootstrap standard error in the Poisson model
+# Input: Data vector X
+lambda_hat = mean(X)
+n = length(X)
+# Perform 100000 bootstrap simulations
+B=100000
+lambda_hat_star = numeric(B)
+for (i in 1:B) {
+X_star = rpois(n,lambda_hat)
+lambda_hat_star[i] = mean(X_star)
+}
+print(sd(lambda_hat_star))
+We obtain the same answer, 0.083.
+
+
+===== PAGE 11 =====
+
+The parametric bootstrap
+The method on the preceding slides is called the parametric
+bootstrap. Suppose, more generally, we are interested in the
+standard error of some statistic T := T(X1, . . . , Xn).
+1. Fit a parametric model f (x|θ) to X1, . . . , Xn using an estimate
+ˆθ (say, the MLE)
+2. For i = 1, 2, . . . , B:
+a. Simulate X ∗
+1 , . . . , X ∗
+n
+IID
+∼f (x|ˆθ)
+b. Compute the statistic T ∗:= T(X ∗
+1 , . . . , X ∗
+n ) on the data
+X ∗
+1 , . . . , X ∗
+n
+3. Return the empirical standard deviation of T ∗across the B
+simulations
+This is called the parametric bootstrap because the estimated
+distribution from which we simulate new data is obtained by ﬁtting
+a parametric model f (x|θ).
+
+
+===== PAGE 12 =====
+
+The nonparametric bootstrap
+A diﬀerent method of performing the bootstrap is to “estimate”
+the true data distribution by the empirical distribution of the
+data, which is the discrete distribution that places mass 1
+n at each
+of the observed data values X1, . . . , Xn.
+I.e., given the observed data X1, . . . , Xn, this is the distribution of
+a random variable that can equal each of these observed values
+with probability 1
+n.
+Q: What is the CDF of this empirical distribution?
+
+
+===== PAGE 13 =====
+
+The nonparametric bootstrap
+−3
+−2
+−1
+0
+1
+2
+3
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+A: The empirical CDF Fn(t) = 1
+n
+Pn
+i=1 1{Xi ≤t}, which equals
+the fraction of data values ≤t. This estimates the true CDF F(t).
+
+
+===== PAGE 14 =====
+
+The nonparametric bootstrap
+Simulating IID samples X ∗
+1 , . . . , X ∗
+n from the empirical distribution
+of the data amounts to sampling, with replacement, n values from
+X1, . . . , Xn.
+(Note that it is highly likely for some of the values X ∗
+1 , . . . , X ∗
+n to
+be the same, even if the original values X1, . . . , Xn were all
+distinct.)
+This method of simulation is called the nonparametric bootstrap.
+
+
+===== PAGE 15 =====
+
+The nonparametric bootstrap
+Suppose we are interested in the standard error of a statistic
+T := T(X1, . . . , Xn). The nonparametric bootstrap does the
+following:
+1. For i = 1, 2, . . . , B:
+a. Simulate X ∗
+1 , . . . , X ∗
+n as n samples with replacement from the
+original data X1, . . . , Xn.
+b. Compute the statistic T ∗= T(X ∗
+1 , . . . , X ∗
+n ) on the data
+X ∗
+1 , . . . , X ∗
+n
+2. Return the empirical standard deviation of T ∗across the B
+simulations
+There is no assumption of a parametric model!
+
+
+===== PAGE 16 =====
+
+Example: Bootstrap standard error in the Poisson model
+# Input: Data vector X
+n = length(X)
+# Perform 100000 bootstrap simulations
+B=100000
+lambda_hat_star = numeric(B)
+for (i in 1:B) {
+X_star = sample(X, size=n, replace=TRUE)
+lambda_hat_star[i] = mean(X_star)
+}
+print(sd(lambda_hat_star))
+We obtain an estimated standard error of 0.085.
+
+
+===== PAGE 17 =====
+
+MLE in a misspeciﬁed model, revisited
+Let’s consider what happens when we ﬁt the Poisson(λ) model to
+data X1, . . . , Xn that do not follow a Poisson distribution. We
+compute the MLE ˆλ = ¯X.
+
+
+===== PAGE 18 =====
+
+MLE in a misspeciﬁed model, revisited
+Let’s consider what happens when we ﬁt the Poisson(λ) model to
+data X1, . . . , Xn that do not follow a Poisson distribution. We
+compute the MLE ˆλ = ¯X.
+The true standard error of this MLE is σ/√n where σ is the
+standard deviation of the true distribution for the Xi’s.
+The Fisher information is 1/λ, so the plugin Fisher information
+estimate of the standard error is
+q
+ˆλ/n =
+p ¯X/n. This is incorrect
+if the mean of the distribution of Xi’s is not the same as its
+variance.
+
+
+===== PAGE 19 =====
+
+MLE in a misspeciﬁed model, revisited
+The sandwich estimate of the standard error of ˆλ estimates
+separately Var[z(X, λ)] and E[z′(X, λ)]:
+log f (x|λ) = x log λ −λ −log x!
+z(x, λ) = ∂
+∂λ log f (x|λ) = x
+λ −1
+z′(x, λ) = ∂2
+∂λ2 log f (x|λ) = −x
+λ2
+
+
+===== PAGE 20 =====
+
+MLE in a misspeciﬁed model, revisited
+The sandwich estimate of the standard error of ˆλ estimates
+separately Var[z(X, λ)] and E[z′(X, λ)]:
+log f (x|λ) = x log λ −λ −log x!
+z(x, λ) = ∂
+∂λ log f (x|λ) = x
+λ −1
+z′(x, λ) = ∂2
+∂λ2 log f (x|λ) = −x
+λ2
+Sample variance of z(X1, ¯X), . . . , z(Xn, ¯X): S2
+X/ ¯X 2
+Sample mean of z′(X1, ¯X), . . . , z′(Xn, ¯X): −1/ ¯X
+So the sandwich estimate of the standard error of ˆλ is SX/√n,
+which is a correct estimate of σ/√n.
+
+
+===== PAGE 21 =====
+
+MLE in a misspeciﬁed model, revisited
+For a simulated sample X1, . . . , X100
+IID
+∼Geometric(0.3):
+Fisher information estimate
+p ¯X/n:
+0.14
+Sandwich estimate SX/√n:
+0.22
+Parametric bootstrap:
+0.14
+Nonparametric bootstrap:
+0.22
+Even if the statistic T of interest is motivated by a parametric
+model (for example, T = ˆθ is the MLE in this model), the
+nonparametric bootstrap may be used to estimate the standard
+error of T to guard against model misspeciﬁcation.
+
+
+===== PAGE 22 =====
+
+The real world and the bootstrap world
+Image from Efron and Tibshirani, An Introduction to the Bootstrap, 1993.
+
+
+===== PAGE 23 =====
+
+Bootstrap conﬁdence intervals
+There are many ways of using the bootstrap to construct a
+conﬁdence interval for θ, using an estimator ˆθ. We will discuss
+three simple methods in this class.
+1. The normal interval:
+Let ˆθ := ˆθ(X1, . . . , Xn) be the estimate computed on the original
+data, and let bse be the bootstrap estimate of the standard error of
+ˆθ. Construct a 100(1 −α)% conﬁdence interval as
+ˆθ ± z(α/2) bse.
+Rationale: This is the procedure discussed last lecture, except
+replacing an asymptotic estimate of the standard error of ˆθ by a
+bootstrap estimate. It is valid if the distribution of ˆθ is
+approximately normal around θ.
+
+
+===== PAGE 24 =====
+
+Bootstrap conﬁdence intervals
+2. The percentile interval:
+Let ˆθ∗(α/2) and ˆθ∗(1−α/2) be the α/2 and 1 −α/2 quantiles of the
+simulated values of ˆθ∗. (If we performed B bootstrap simulations,
+these are the (α/2 × B)th and ((1 −α/2) × B)th ordered values of
+ˆθ∗.) Construct a 100(1 −α)% conﬁdence interval as
+[ˆθ∗(α/2), ˆθ∗(1−α/2)].
+Rationale: If ˆθ is close to θ, then the simulated distribution of ˆθ∗
+should be close to the theoretical distribution of ˆθ.
+
+
+===== PAGE 25 =====
+
+Bootstrap conﬁdence intervals
+3. The “basic bootstrap” interval:
+Estimate the distribution of ˆθ −θ by the simulated distribution of
+ˆθ∗−ˆθ: The simulated α/2 and (1 −α/2) quantiles of ˆθ∗−ˆθ are
+qα/2 := ˆθ∗(α/2) −ˆθ and q1−α/2 := ˆθ∗(1−α/2) −ˆθ. Since
+θ = ˆθ −(ˆθ −θ), construct a 100(1 −α)% conﬁdence interval for θ
+as
+[ˆθ −q1−α/2, ˆθ −qα/2] = [2ˆθ −ˆθ∗(1−α/2), 2ˆθ −ˆθ∗(α/2)].
+Rationale: The deviations of ˆθ∗from ˆθ in the “Bootstrap World”
+should approximate the deviations of ˆθ from θ in the “Real World”.
+
+
+===== PAGE 26 =====
+
+Comparison of intervals
+▶If the distribution of ˆθ∗around ˆθ is symmetric, then the basic
+bootstrap interval and the percentile interval are equivalent
+(because ˆθ∗(α/2) + ˆθ∗(1−α/2) ≈2ˆθ).
+
+
+===== PAGE 27 =====
+
+Comparison of intervals
+▶If the distribution of ˆθ∗around ˆθ is symmetric, then the basic
+bootstrap interval and the percentile interval are equivalent
+(because ˆθ∗(α/2) + ˆθ∗(1−α/2) ≈2ˆθ).
+▶If in addition, the distribution of ˆθ∗around ˆθ is normal, then
+these are equivalent to the normal interval.
+▶If the sampled values of ˆθ∗do not appear normally distributed
+around ˆθ, then the normal interval should not be used.
+
+
+===== PAGE 28 =====
+
+Comparison of intervals
+▶If the distribution of ˆθ∗around ˆθ is symmetric, then the basic
+bootstrap interval and the percentile interval are equivalent
+(because ˆθ∗(α/2) + ˆθ∗(1−α/2) ≈2ˆθ).
+▶If in addition, the distribution of ˆθ∗around ˆθ is normal, then
+these are equivalent to the normal interval.
+▶If the sampled values of ˆθ∗do not appear normally distributed
+around ˆθ, then the normal interval should not be used.
+▶Rice sticks to the “basic bootstrap” interval, and says of the
+percentile interval: “Although this direct equation of quantiles
+of the bootstrap sampling distribution with conﬁdence limits
+may seem initially appealing, its rationale is somewhat
+obscure.”
+
+
+===== PAGE 29 =====
+
+Comparison of intervals
+▶Argument for the basic bootstrap interval: Suppose ˆθ is a
+positively biased estimate of θ. Then we expect ˆθ∗to be a
+positively biased estimate of ˆθ. Hence the percentile interval
+“worsens” the bias of ˆθ, whereas the basic bootstrap interval
+corrects for it.
+
+
+===== PAGE 30 =====
+
+Comparison of intervals
+▶Argument for the basic bootstrap interval: Suppose ˆθ is a
+positively biased estimate of θ. Then we expect ˆθ∗to be a
+positively biased estimate of ˆθ. Hence the percentile interval
+“worsens” the bias of ˆθ, whereas the basic bootstrap interval
+corrects for it.
+▶Argument for the percentile interval: It is invariant under
+reparametrization—let η = g(θ) where g is an increasing
+function. If we compute the percentile interval
+[θ∗(α/2), θ∗(1−α/2)] and then reparametrize, we get the interval
+[g(θ∗(α/2)), g(θ∗(1−α/2))] for η. If we reparametrize ﬁrst by
+η∗= g(θ∗) and then compute the interval, we get
+[η∗(α/2), η∗(1−α/2)], which is the same thing. This doesn’t hold
+for the basic bootstrap interval: The quantiles of g(2ˆθ −ˆθ∗)
+are not the same as the quantiles of 2g(ˆθ) −g(ˆθ∗).
+
+
+===== PAGE 31 =====
+
+Other intervals
+There are other bootstrap intervals with theoretical and empirical
+support for having more accurate coverage:
+▶Studentized bootstrap intervals—estimate the distribution of
+ˆθ−θ
+bse(ˆθ) using the simulated distribution of
+ˆθ∗−ˆθ
+bse∗(ˆθ∗).
+▶Bias-corrected and accelerated intervals—explicitly adjust for
+the bias and skewness of the bootstrap distribution.
+We won’t discuss these procedures in this class.

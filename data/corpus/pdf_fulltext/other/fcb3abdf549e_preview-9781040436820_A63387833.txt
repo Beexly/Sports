@@ -1,0 +1,1359 @@
+SOURCE: C:\Users\Garrett\Downloads\preview-9781040436820_A63387833.pdf
+NAME: preview-9781040436820_A63387833.pdf
+SHA256: fcb3abdf549e4702cef1934cc174503471ff08ea784f8bc35a746eb72eb6e89e
+TOPIC: other
+PAGES_IN_MANIFEST: 27
+EXTRACTED_CHARS: 53633
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
+Predictive Modelling for 
+Football Analytics 
+Predictive Modelling for Football Analytics discusses the most well-known 
+models and the main computational tools for the football analytics domain. It 
+further introduces the footBayes R package that accompanies the reader through 
+all the examples proposed in the book. It aims to be both a practical guide and a 
+theoretical foundation for students, data scientists, sports analysts, and football 
+professionals who wish to understand and apply predictive modelling in a foot-
+ball context.
+Key Features
+•  Discusses various modelling strategies and predictive tools related to football 
+analytics
+•  Introduces algorithms and computational tools to check the models, make pre-
+dictions, and visualize the final results
+•  Showcases some guided examples through the use of the footBayes R package 
+available on CRAN
+•  Walks the reader through the full pipeline: from data collection and prepro-
+cessing, through exploratory analysis and feature engineering, to advanced 
+modelling techniques and evaluation
+•  Bridges the gap between raw football data and actionable insights
+This text is primarily for senior undergraduate, graduate students, and academic 
+researchers in the fields of mathematics, statistics, and computer science will-
+ing to learn about the football analytics domain. Although technical in nature, 
+the book is designed to be accessible to readers with a background in statistics, 
+programming, or a strong interest in sports analytics. It is well-suited for use in 
+academic courses on sports analytics, data science projects, or professional de-
+velopment within football clubs, agencies, and media organizations.
+
+
+===== PAGE 3 =====
+
+CHAPMAN & HALL/CRC DATA SCIENCE SERIES
+Reflecting the interdisciplinary nature of the field, this book series brings together re-
+searchers, practitioners, and instructors from statistics, computer science, machine learn-
+ing, and analytics. The series will publish cutting-edge research, industry applications, and 
+textbooks in data science.
+The inclusion of concrete examples, applications, and methods is highly encouraged. The 
+scope of the series includes titles in the areas of machine learning, pattern recognition, 
+predictive analytics, business analytics, Big Data, visualization, programming, software, 
+learning analytics, data wrangling, interactive graphics, and reproducible research. 
+Recently Published Titles
+Soccer Analytics
+An Introduction Using R
+Clive Beggs
+Spatial Statistics for Data Science
+Theory and Practice with R
+Paula Moraga
+Research Software Engineering
+A Guide to the Open Source Ecosystem
+Matthias Bannert
+The Data Preparation Journey
+Finding Your Way With R
+Martin Hugh Monkman
+Getting (more out of) Graphics
+Practice and Principles of Data Visualisation
+Antony Unwin
+Introduction to Data Science
+Data Wrangling and Visualization with R Second Edition
+Rafael A. Irizarry
+Data Science
+A First Introduction with Python
+Tiffany Timbers, Trevor Campbell, Melissa Lee, Joel Ostblom and Lindsey Heagy
+Mathematical Engineering of Deep Learning
+Benoit Liquet, Sarat Moka, and Yoni Nazarathy
+Introduction to Classifier Performance Analysis with R
+Sutaip L.C. Saw
+Predictive Modelling for Football Analytics 
+Leonardo Egidi, Dimitris Karlis, and Ioannis Ntzoufras
+For more information about this series, please visit: https://www.routledge.com/Chap-
+man--HallCRC-Data-Science-Series/book-series/CHDSS
+
+
+===== PAGE 4 =====
+
+Predictive Modelling for 
+Football Analytics 
+Leonardo Egidi, Dimitris Karlis, and 
+Ioannis Ntzoufras
+
+
+===== PAGE 5 =====
+
+First edition published 2026 
+by CRC Press
+2385 NW Executive Center Drive, Suite 320, Boca Raton FL 33431
+and by CRC Press
+4 Park Square, Milton Park, Abingdon, Oxon, OX14 4RN
+CRC Press is an imprint of Taylor & Francis Group, LLC
+© 2026 Leonardo Egidi, Dimitris Karlis, and Ioannis Ntzoufras
+Reasonable efforts have been made to publish reliable data and information, but the author and pub-
+lisher cannot assume responsibility for the validity of all materials or the consequences of their use. 
+The authors and publishers have attempted to trace the copyright holders of all material reproduced 
+in this publication and apologize to copyright holders if permission to publish in this form has not 
+been obtained. If any copyright material has not been acknowledged, please write and let us know so 
+we may rectify in any future reprint.
+Except as permitted under U.S. Copyright Law, no part of this book may be reprinted, reproduced, 
+transmitted, or utilized in any form by any electronic, mechanical, or other means, now known or 
+hereafter invented, including photocopying, microfilming, and recording, or in any information stor-
+age or retrieval system, without written permission from the publishers.
+For permission to photocopy or use material electronically from this work, access www.copyright.com 
+or contact the Copyright Clearance Center, Inc. (CCC), 222 Rosewood Drive, Danvers, MA 01923, 
+978-750-8400. For works that are not available on CCC, please contact mpkbookspermissions@tandf.co.uk
+Trademark notice: Product or corporate names may be trademarks or registered trademarks and are 
+used only for identification and explanation without intent to infringe.
+ISBN: 978-1-032-03064-7 (hbk)
+ISBN: 978-1-032-03063-0 (pbk)	
+ISBN: 978-1-003-18649-6 (ebk)
+DOI: 10.1201/9781003186496 
+Typeset in CMR10 font 
+by KnowledgeWorks Global Ltd.
+Publisher’s note: This book has been prepared from camera-ready copy provided by the authors.
+
+
+===== PAGE 6 =====
+
+To our families
+and the football fans in love with statistics.
+
+
+===== PAGE 7 =====
+
+
+
+===== PAGE 8 =====
+
+Contents
+Preface
+xi
+About the Authors
+xiii
+1
+A short introduction to football analytics
+1
+1.1
+Introduction
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+The early years of statistical analysis of football data
+. . . .
+4
+1.3
+Modelling approaches
+. . . . . . . . . . . . . . . . . . . . . .
+4
+1.4
+Modelling the outcome
+. . . . . . . . . . . . . . . . . . . . .
+6
+1.5
+ELO type ranking
+. . . . . . . . . . . . . . . . . . . . . . . .
+8
+1.6
+Modelling the score: Issues to consider . . . . . . . . . . . . .
+9
+1.6.1
+Poisson or not Poisson . . . . . . . . . . . . . . . . . .
+9
+1.6.2
+Correlated outcomes or not?
+. . . . . . . . . . . . . .
+10
+1.6.3
+Which covariates to use? . . . . . . . . . . . . . . . . .
+13
+1.6.4
+Temporal correlation or constant across time? . . . . .
+13
+1.7
+Models, models, models . . .
+. . . . . . . . . . . . . . . . . . .
+14
+1.7.1
+Basic models for the number of goals . . . . . . . . . .
+14
+1.7.2
+Dynamic models . . . . . . . . . . . . . . . . . . . . .
+15
+1.7.3
+Models for the goal-difference . . . . . . . . . . . . . .
+16
+1.7.4
+In-play models . . . . . . . . . . . . . . . . . . . . . .
+16
+1.7.5
+Survival analysis models . . . . . . . . . . . . . . . . .
+17
+1.7.6
+More information about predictive models . . . . . . .
+17
+1.8
+Other modelling aspects . . . . . . . . . . . . . . . . . . . . .
+18
+1.8.1
+The home advantage . . . . . . . . . . . . . . . . . . .
+18
+1.8.2
+Card modelling and the red card effect . . . . . . . . .
+20
+1.8.3
+The contribution of the video assisted referee (VAR) .
+20
+1.8.4
+The use of tracking data
+. . . . . . . . . . . . . . . .
+21
+1.8.5
+Planning the optimal time for substitutions . . . . . .
+21
+1.8.6
+Competitive balance: A key factor in fan engagement
+22
+1.8.7
+Concluding thoughts and discussion
+. . . . . . . . . .
+22
+1.9
+Organization of the book
+. . . . . . . . . . . . . . . . . . . .
+23
+2
+Methods, algorithms and computational tools
+25
+2.1
+Model formulation . . . . . . . . . . . . . . . . . . . . . . . .
+25
+2.1.1
+The double Poisson model . . . . . . . . . . . . . . . .
+26
+2.1.2
+The vanilla model structure . . . . . . . . . . . . . . .
+27
+vii
+
+
+===== PAGE 9 =====
+
+viii
+Contents
+2.1.3
+Additional features for prediction or interpretation of
+the game
+. . . . . . . . . . . . . . . . . . . . . . . . .
+29
+2.1.4
+Performance features vs team abilities . . . . . . . . .
+29
+2.1.5
+Models for international and European club
+tournaments
+. . . . . . . . . . . . . . . . . . . . . . .
+31
+2.2
+How to setup the data . . . . . . . . . . . . . . . . . . . . . .
+31
+2.2.1
+Game-arranged data . . . . . . . . . . . . . . . . . . .
+31
+2.2.2
+Univariate-arranged data
+. . . . . . . . . . . . . . . .
+32
+2.2.3
+Model formulation for univariate-arranged data . . . .
+33
+2.3
+Methods of estimation Part I: The classical approach and the
+maximum likelihood estimation
+. . . . . . . . . . . . . . . .
+34
+2.3.1
+The likelihood function
+. . . . . . . . . . . . . . . . .
+34
+2.3.2
+Maximizing the likelihood . . . . . . . . . . . . . . . .
+36
+2.4
+Illustration: Fitting the double Poisson model with MLE
+approach
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+39
+2.5
+Methods of estimation Part II: A short introduction to
+model-based Bayesian inference
+. . . . . . . . . . . . . . . .
+43
+2.5.1
+Markov Chain Monte Carlo methods . . . . . . . . . .
+43
+2.5.2
+Tools for fitting Bayesian models . . . . . . . . . . . .
+48
+2.6
+Illustration (continued): Fitting the double Poisson model with
+the Bayesian approach
+. . . . . . . . . . . . . . . . . . . . .
+49
+2.6.1
+Results
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+52
+2.6.2
+Prediction of future games. . . . . . . . . . . . . . . .
+54
+2.7
+Tools for fitting football models in R . . . . . . . . . . . . . .
+56
+2.8
+Basic model assumptions and model checking issues
+. . . . .
+59
+2.8.1
+Dependence in the number of goals . . . . . . . . . . .
+59
+2.8.2
+Over-dispersion . . . . . . . . . . . . . . . . . . . . . .
+60
+2.8.3
+Excess of draws . . . . . . . . . . . . . . . . . . . . . .
+61
+2.8.4
+Dynamic abilities . . . . . . . . . . . . . . . . . . . . .
+61
+2.9
+How to compare and select models: Criteria, assumptions
+. .
+63
+2.9.1
+Goodness of fit and significance tests . . . . . . . . . .
+63
+2.9.2
+Model comparison using information criteria
+. . . . .
+67
+2.9.3
+Bayesian predictive measures . . . . . . . . . . . . . .
+68
+2.9.4
+Bayesian model comparison and variable selection
+. .
+71
+2.9.5
+Training and testing our model . . . . . . . . . . . . .
+75
+2.9.6
+Out-of-sample prediction
+. . . . . . . . . . . . . . . .
+75
+2.9.7
+Prediction evaluation metrics . . . . . . . . . . . . . .
+76
+2.10 Summary and closing remarks of Chapter 2 . . . . . . . . . .
+77
+3
+Tournament and game prediction via simulation
+81
+3.1
+Game score and outcome prediction
+. . . . . . . . . . . . . .
+81
+3.1.1
+Final score prediction using point estimates . . . . . .
+81
+3.1.2
+Plug-in Monte Carlo method
+. . . . . . . . . . . . . .
+82
+3.1.3
+Prediction using Bootstrap
+. . . . . . . . . . . . . . .
+83
+3.1.4
+Bayesian prediction via MCMC . . . . . . . . . . . . .
+85
+
+
+===== PAGE 10 =====
+
+Contents
+ix
+3.2
+Game outcome prediction from outcome-based models . . . .
+86
+3.3
+Tournament regeneration and prediction
+. . . . . . . . . . .
+87
+3.3.1
+League regeneration and prediction . . . . . . . . . . .
+88
+3.3.2
+Calculating expected points and other league metrics .
+89
+3.3.3
+League prediction scenarios . . . . . . . . . . . . . . .
+93
+3.3.4
+Hybrid tournaments . . . . . . . . . . . . . . . . . . .
+95
+3.4
+Measures of goodness of fit and predictive performance
+. . .
+98
+3.4.1
+Root mean absolute error and mean absolute error . .
+99
+3.4.2
+Coefficient of determination . . . . . . . . . . . . . . .
+101
+3.4.3
+Brier score
+. . . . . . . . . . . . . . . . . . . . . . . .
+102
+3.4.4
+Ranked probability score
+. . . . . . . . . . . . . . . .
+105
+3.4.5
+Average of correct probability . . . . . . . . . . . . . .
+106
+3.4.6
+Pseudo-R2
+. . . . . . . . . . . . . . . . . . . . . . . .
+106
+3.4.7
+Measures for assessing predictive performance for
+binary outcomes
+. . . . . . . . . . . . . . . . . . . . .
+107
+3.4.8
+Cohen’s Kappa for measuring agreement
+. . . . . . .
+110
+3.5
+Summary and closing remarks of Chapter 3 . . . . . . . . . .
+111
+4
+Implementation of basic models in R via footBayes
+115
+4.1
+The installation of the footBayes package
+. . . . . . . . . . .
+115
+4.2
+Available models . . . . . . . . . . . . . . . . . . . . . . . . .
+116
+4.3
+Basic syntax and functions
+. . . . . . . . . . . . . . . . . . .
+116
+4.4
+Basic models in footBayes . . . . . . . . . . . . . . . . . . . .
+119
+4.4.1
+Double Poisson . . . . . . . . . . . . . . . . . . . . . .
+119
+4.4.2
+Bivariate Poisson . . . . . . . . . . . . . . . . . . . . .
+124
+4.4.3
+Dynamic models . . . . . . . . . . . . . . . . . . . . .
+127
+4.4.4
+Weighting function in the likelihood
+. . . . . . . . . .
+128
+4.5
+Case-study: Italian Serie A 2009/2010 . . . . . . . . . . . . .
+132
+4.5.1
+Static models . . . . . . . . . . . . . . . . . . . . . . .
+134
+4.5.2
+Dynamic models . . . . . . . . . . . . . . . . . . . . .
+140
+4.5.3
+Changing default prior distributions . . . . . . . . . .
+142
+4.5.4
+Predictions and predictive accuracy
+. . . . . . . . . .
+145
+4.5.5
+Rank-league reconstruction . . . . . . . . . . . . . . .
+148
+4.5.6
+Model checking . . . . . . . . . . . . . . . . . . . . . .
+149
+4.5.7
+Model comparison with the loo package
+. . . . . . . .
+156
+4.6
+Summary and closing remarks of Chapter 4 . . . . . . . . . .
+158
+5
+Additional statistical models for the scores
+160
+5.1
+Other models available in footBayes
+. . . . . . . . . . . . . .
+160
+5.1.1
+Diagonal-inflated bivariate Poisson . . . . . . . . . . .
+160
+5.1.2
+Skellam . . . . . . . . . . . . . . . . . . . . . . . . . .
+163
+5.1.3
+Zero-Inflated Skellam
+. . . . . . . . . . . . . . . . . .
+168
+5.1.4
+Student-t model
+. . . . . . . . . . . . . . . . . . . . .
+170
+5.2
+Model comparison between goal-difference models
+. . . . . .
+172
+5.3
+Adding covariates
+. . . . . . . . . . . . . . . . . . . . . . . .
+175
+
+
+===== PAGE 11 =====
+
+x
+Contents
+5.4
+Additional models
+. . . . . . . . . . . . . . . . . . . . . . . .
+180
+5.4.1
+Scaled double Poisson from Dixon and Coles (1997)
+.
+180
+5.4.2
+The count Weibull model
+. . . . . . . . . . . . . . . .
+182
+5.4.3
+The Copula model . . . . . . . . . . . . . . . . . . . .
+184
+5.5
+Summary and closing remarks of Chapter 5 . . . . . . . . . .
+187
+6
+Modelling international matches: The Euro and World Cups
+experience
+189
+6.1
+Data and modelling a knock-out tournament
+. . . . . . . . .
+189
+6.2
+Euro Cup 2020 and World Cup 2022 . . . . . . . . . . . . . .
+190
+6.2.1
+Data . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+191
+6.2.2
+Tournaments scheme . . . . . . . . . . . . . . . . . . .
+194
+6.2.3
+The rankings . . . . . . . . . . . . . . . . . . . . . . .
+195
+6.2.4
+The DIBP model . . . . . . . . . . . . . . . . . . . . .
+195
+6.2.5
+Ability estimation
+. . . . . . . . . . . . . . . . . . . .
+196
+6.2.6
+Ahead probabilistic predictions . . . . . . . . . . . . .
+199
+6.2.7
+Winning probabilities
+. . . . . . . . . . . . . . . . . .
+202
+6.2.8
+Expected goals . . . . . . . . . . . . . . . . . . . . . .
+203
+6.2.9
+What happened, what we predicted
+. . . . . . . . . .
+206
+6.3
+Comparison with odds forecasters
+. . . . . . . . . . . . . . .
+207
+6.4
+Future research
+. . . . . . . . . . . . . . . . . . . . . . . . .
+208
+6.5
+Summary and closing remarks of Chapter 6 . . . . . . . . . .
+208
+7
+Compare statistical models’ performance with the
+bookmakers
+210
+7.1
+How odds relate to probabilities
+. . . . . . . . . . . . . . . .
+210
+7.1.1
+Basic normalization
+. . . . . . . . . . . . . . . . . . .
+211
+7.1.2
+Shin’s procedure . . . . . . . . . . . . . . . . . . . . .
+211
+7.1.3
+Regression analysis . . . . . . . . . . . . . . . . . . . .
+213
+7.2
+The bookmaker market: Expected profit, fairness, and margin
+213
+7.2.1
+Market with one bookmaker and one event
+. . . . . .
+214
+7.2.2
+Market with one bookmaker and more events . . . . .
+215
+7.2.3
+Market with more bookmakers and more events . . . .
+217
+7.2.4
+Bookmaker’s gain in football
+. . . . . . . . . . . . . .
+218
+7.3
+Strategies on betting in football
+. . . . . . . . . . . . . . . .
+219
+7.3.1
+Dixon and Coles approach . . . . . . . . . . . . . . . .
+219
+7.3.2
+Highest expected return . . . . . . . . . . . . . . . . .
+219
+7.3.3
+Kelly approach . . . . . . . . . . . . . . . . . . . . . .
+220
+7.3.4
+Expected profit optimization
+. . . . . . . . . . . . . .
+222
+7.4
+Case Study: Italian Serie A 2009–2010 . . . . . . . . . . . . .
+223
+7.5
+Summary and closing remarks of Chapter 7 . . . . . . . . . .
+228
+Bibliography
+229
+Index
+245
+
+
+===== PAGE 12 =====
+
+Preface
+In recent years, football—known globally as the beautiful game—has under-
+gone a profound transformation shaped by the rise of data and analytics. What
+was once the exclusive domain of scouts’ intuition and coaches’ experience has
+been augmented, and in many ways revolutionized, by the advent of predictive
+modelling and data-driven decision-making. Predictive Modelling for Football
+Analytics emerges at this intersection, where the love for the game meets the
+rigour of statistical science.
+The impetus for this book stems from a growing demand to bridge the gap
+between raw football data and actionable insights. While statistics have long
+been used in other sports such as baseball and basketball, the inherently fluid
+and low-scoring nature of football has posed unique challenges for analysts and
+modellers. Our motivation in writing this book was to provide a structured
+approach to tackling these challenges using a comprehensive suite of predictive
+tools and methodologies—grounded in machine learning, statistical inference,
+and domain-specific knowledge.
+This book aims to be both a practical guide and a theoretical foundation
+for students, data scientists, sports analysts, and football professionals who
+wish to understand and apply predictive modelling in a football context. It
+walks the reader through the full pipeline: from data collection and prepro-
+cessing, through exploratory analysis and feature engineering, to advanced
+modelling techniques and evaluation. Emphasis is placed on reproducibility,
+interpretability, and real-world application, with each chapter grounded in
+examples and datasets reflective of contemporary football.
+Although technical in nature, the book is designed to be accessible to
+readers with a background in statistics, programming, or a strong interest
+in sports analytics. It is well-suited for use in academic courses on sports
+analytics, data science projects, or professional development within football
+clubs, agencies, and media organizations.
+A work of this nature is never a solitary effort. We would like to express
+our gratitude to the many individuals and institutions that supported us
+throughout this journey. Special thanks go to our colleague, professor Nicola
+Torelli, and to some researchers and practitioners in the football analytics
+community, Roberto Macr`ı Demartino and Vasilis Palaskas, whose insights,
+footBayes R package development, and critical discussions have shaped much
+of the field—and this book.
+xi
+
+
+===== PAGE 13 =====
+
+xii
+Preface
+We also extend our appreciation to friends and mentors who provided
+feedback during the writing process, and to our families for their patience and
+encouragement.
+It is our hope that this book not only informs but inspires further explo-
+ration and innovation in football analytics. Whether you are building models
+for match outcomes, scouting promising talent, or optimizing team perfor-
+mance, may this work serve as a valuable resource in your pursuit of insight.
+Leonardo Egidi, Ioannis Ntzoufras, and Dimitris Karlis
+
+
+===== PAGE 14 =====
+
+About the Authors
+Leonardo Egidi is a distinguished statistician and academic, recognized for
+his significant contributions to the fields of Bayesian statistics, sports analyt-
+ics, and statistical modeling. He is an associate professor of statistics at the
+University of Trieste, where his research primarily focuses on applying ad-
+vanced statistical methods to real-world problems, with a particular emphasis
+on sports data analysis, genomics, and predictive modeling.
+Professor Egidi is well-known for his work in theoretical Bayesian inference
+and in football analytics, particularly in the development of models to predict
+match outcomes, assess player performance, and optimize team strategies. His
+research includes the application of machine learning algorithms and Bayesian
+methods to enhance the accuracy of predictions and provide insights into var-
+ious aspects of the game. He has published extensively in leading academic
+journals and has collaborated with both academic researchers and sports or-
+ganizations to advance the field of sports data science.
+In addition to his work on football, Professor Egidi has also contributed to sta-
+tistical methodology in other domains, including economics, biostatistics, and
+social sciences. His expertise lies in the integration of complex data structures,
+such as hierarchical models, into practical solutions that can drive decision-
+making processes.
+Beyond his research, Leonardo Egidi is actively involved in teaching and men-
+toring, fostering the next generation of statisticians and data scientists. His
+work has made a substantial impact on both the academic community and the
+sports industry, cementing his reputation as a leading figure in the application
+of statistics to sports analytics.
+He is an associate editor for the Journal of Quantitative Analysis in Sports
+and the creator and the maintainer of the CRAN R package footBayes.
+Dimitris Karlis is a distinguished statistician and academic widely recog-
+nized for his contributions to the fields of statistical modeling, discrete valued
+time series analysis, model-based clustering and sports analytics. He is a full
+professor at the Athens University of Economics and Business, where his re-
+search focuses on the development and application of advanced statistical
+methods for various problems and disciplines. He has served as director of the
+xiii
+
+
+===== PAGE 15 =====
+
+xiv
+About the Authors
+MSc in Statistics program at AUEB, (2019-today), Director of the Laboratory
+of Computational and Bayesian Statistics (2017–today) and vice-president of
+the Research Committee of AUEB (2019 -today). Professor Karlis has made
+significant contributions to the statistical analysis of sports data, especially
+in football (soccer), basketball, handball, and other team sports. His work on
+modeling match outcomes, player performance, and team strategies has had
+a substantial impact on both academic research and practical applications in
+the sports industry. He is known for pioneering methods such as the use of
+generalized linear models and mixed-effects models for analyzing sports data
+as well as the development of innovative models for various sports.
+Professor Karlis has served as Editor-in-chief for Journal of Quantitative Anal-
+ysis in Sports. He has been an Associate Editor in other journals including
+Stochastic Environmental Research and Risk Assessment, Metron, and Risks.
+He has been a Guest Editor in a special issue on Mathematics in Sports in
+IMA Mathematics for Management Journal.
+Throughout his career, Professor Karlis has authored more than 120 peer-
+reviewed journal articles in leading statistical journals, and he has collabo-
+rated with various sports organizations, data analysts, and bookmakers to
+apply statistical methods to real-world problems. His research has improved
+predictive modeling in sports, offering valuable insights into game outcomes,
+player behavior, and tactical decisions.
+Beyond his research, he is actively involved in teaching and mentoring.
+He has authored two textbooks in Statistics. In addition to his academic work,
+Dimitris Karlis is an active advisor for the use of data science and statistics in
+decision-making processes across different industries, including sports, finance,
+real estate, and healthcare. His academic and professional achievements have
+made him a key figure in the development of statistical techniques and their
+applications in both research and industry.
+Ioannis Ntzoufras is a distinguished statistician and academic, widely rec-
+ognized for his contributions to statistical modeling, Bayesian analysis, and
+sports analytics. He is a full professor in the Department of Statistics at the
+Athens University of Economics and Business (AUEB). He is particularly
+known for his work in Bayesian statistics, including the development and
+application of Markov Chain Monte Carlo (MCMC) methods and Bayesian
+variable selection techniques. His research also addresses computational strate-
+gies and prior formulation for Objective Bayesian model comparison. These
+methodologies have been applied across various domains, with a strong em-
+phasis on sports analytics—especially in football (soccer).
+
+
+===== PAGE 16 =====
+
+About the Authors
+xv
+He served as Head of the Department of Statistics at AUEB from 2020 to 2025.
+He was awarded the Lefkopoulion Award by the Greek Statistical Institute
+in 2000 and is the author of the acclaimed book Bayesian Modeling Using
+WinBUGS (Wiley), which received an honorable mention in Mathematics at
+the 2009 PROSE Awards. In addition, he has authored a Greek-language text-
+book titled Introduction to Programming and Statistical Data Analysis with
+R, and he has served as the scientific editor for the Greek translations of two
+influential texts: Andy Field’s Discovering Statistics with R and Bernard Ros-
+ner’s Fundamentals of Biostatistics.
+Professor Ntzoufras has served as an associate editor for several journals, in-
+cluding the Journal of the Royal Statistical Society C, Statistics, and the Jour-
+nal of Quantitative Analysis in Sports. As of April 2025, Professor Ntzoufras
+has authored 76 peer-reviewed journal articles, accumulating over 6100 cita-
+tions and an h-index of 29 on Google Scholar. He remains actively engaged
+in research, with current projects focusing on Bayesian methodology, variable
+selection, applied statistics, biostatistics, psychometrics, and sports analytics.
+His contributions to sports analytics have led to the creation of models that
+enhance performance prediction and strategic planning in football, basketball,
+and volleyball.
+
+
+===== PAGE 17 =====
+
+
+
+===== PAGE 18 =====
+
+1
+A short introduction to football analytics
+1.1
+Introduction
+Football is the most popular sport in the world, with an estimated amount
+of 3.5 billion fans and 250 million players worldwide; see for example in Szy-
+manski (2003) and Giulianotti and Robertson (2004). The sport is played in
+almost every part of the world, and major football events such as the World
+Cup attract enormous numbers of spectators and media attention possibly
+more than any other sport event in the world. The football-related industry
+has a significant impact, and its economic role is also relevant; among the
+others, betting results in football matches are also very popular, while the
+value of the soccer betting market is growing.
+This growing impact on the economy and also on the daily life of the world
+has also increased interest for scientific and academic study of football. Apart
+from being a popular entertainment, football is still a sport which also attracts
+a large global athlete community. A thriving scientific field has resulted from
+the necessity for academic study, research, and comprehension of sports, and
+football in particular.
+One of the most important aspects about football is its inherent uncer-
+tainty leading to unpredictability (Scarf et al., 2022), which is the result of
+the fact that football is, in fact, a low-score sport. Typically we expect, de-
+pending on the tournament or league, around two or three goals per match,
+while other popular sports like basketball have scores up to 200 per match in
+total. The small expected number of goals per match and the high uncertainty
+of the final football outcome lead to more unexpected or surprising results,
+and, therefore, increase the excitement and thrill among fans. For this pur-
+pose, there have been many efforts to comprehend and model the result of a
+football match along with the interest of modelling other, specific, aspects of
+the game. Thus, the literature on football modelling is growing rapidly. Cur-
+rently, the application of machine learning methods and statistical models for
+predicting football match results is very popular among researchers, in both
+academic and industrial settings, not only for the possibility of financial gains
+but also for the difficulties that such modelling or prediction exercise poses.
+Football modelling involves various stakeholders. To start with, the ath-
+letic teams are interested in evaluating their performances, detecting their
+weaknesses and identifying the factors that contribute to their success based
+DOI: 10.1201/9781003186496-1
+1
+
+
+===== PAGE 19 =====
+
+2
+Predictive modelling for football analytics
+on data. Football tactics are also crucial, as well as using data to assess the
+performance of players or to devise better strategies during the game. For
+instance, there is considerable debate about the optimal substitution strategy
+(Silva and Swartz, 2016; Myers, 2012). Furthermore, injury prevention is cru-
+cial in professional soccer (and sports, more generally) due to the high cost of
+recovery for players and the significant impact of injuries on a club’s perfor-
+mance (Rossi et al., 2017). Not all trainers or teams are willing to invest in
+data analytic methods, but it is evident that as time passes, more and more
+teams are adopting such a data-based holistic approach to generate insights
+that may help improve their performance
+Another target group for the implementation and use of athletic data an-
+alytics is represented by the football spectators and fans. They are interested
+in understanding the game, predicting the outcome of their team and also
+engaging in betting activities for fun or for profit. Therefore, they require to
+have access to a deeper analysis of the sport based on the generated data and
+facts. Often, they also enjoy following and evaluating the performance and the
+career of specific (usually their favourite) players, as well as to get involved in
+fantasy football games. Fantasy football is a popular game in which the fan
+can act as the owner of a team. Under this role, he is invited to select his own
+roster from a list of actual players in the league of interest under a specific
+budget. After the selection of his team roster, he competes against other fan-
+tasy players by collecting score points based on the performance of the chosen
+players in real football games. This can also involve betting in some countries.
+As you may understand, fantasy football has its own modelling techniques
+(Egidi and Gabry, 2018) with the analysis focused on the collected points
+by each player or on smaller events (such as yellow or red cards) that may
+attribute or remove points from the score of each player.
+A third relevant stakeholder is represented by the betting companies. They
+require models to set their betting odds, although the betting market itself
+will influence their decisions later on. Typically, one game can generate a
+large number of different and sometimes unrelated bets, which demand very
+specialized modelling approaches, different in nature, from predicting the score
+or only the outcome of the score difference.
+Another group consists of journalists—including TV broadcasters—who
+need to examine deeper the data to comprehend the performances of teams
+or individual players, visualize them in a clear and appealing way, and create
+a more holistic view of the teams. Moreover, the academia, perhaps wearing
+many of the previous hats, is especially interested in developing new models
+and creating new insights based on football data. For the end, we have left
+the sports-related market that needs to gain insights from the game in order
+to create new products and services. All the above constitute the general
+ecosystem of users of football models and also highlight the reasons for their
+growing popularity in the academic agenda. Over the last 50 years, there
+has been a considerable qualitative improvement regarding the football data
+availability. Scores of football matches have been widely available, in several
+
+
+===== PAGE 20 =====
+
+A short introduction to football analytics
+3
+sources, shortly after the matches. However, since then, the available data
+have become more detailed and comprehensive. A rough timeline of the data
+availability development is as follows:
+• The first attempt to collect specific football data was by Reep and Ben-
+jamin (1968) who used manual and personal observation methods. How-
+ever, such data are likely to be incomplete and inaccurate. Moreover, by
+this way, it is difficult to cover a large number of matches or a large variety
+of events.
+• Later on, the wide broadcasting of football has led to a growing interest
+of the analysis of the data related to this sport. Hence, more detailed data
+were collected and were made available after the end of each match in
+the form of box-scores. A typical box-score can include various measures
+that capture specific playing characteristics of each team (or player) such
+as minutes played, ball possession time, cards received, fouls and corners
+committed, among others.
+• The next step in the development of recorded football data was the avail-
+ability of specific, specialized, in-play event data including their timestamp
+(i.e. the exact time that each event appeared in the match); see for exam-
+ple in Anzer et al. (2021). Event data and positional data from football
+matches aim to record all events and movements on the football pitch and
+are extensively studied in sports science. Event data provide a detailed
+and ordered sequence of all the player’s actions during the match, such
+as passes, shots, or tackles. Each event is characterized by the time and
+location where the action occurred on the field as well as the event type.
+Depending on the data provider, additional information such as a subtype
+or the outcome of the event may be given. Data are mostly collected man-
+ually by video analysis, but, lately, there are attempts to automatically
+detect them through artificial intelligence (AI) visualization tools.
+• Recently, tracking data are available from devices that can record the
+exact location of the players and the ball almost 20 times per second.
+Such data can reveal detailed information about the players, the distance
+run by them, their performance and the tactical elements of players and
+teams, providing an extremely detailed picture of the team and its fitness
+condition at each point of the game. Such data, although not yet widely
+available, can transform the way we view the sport, and they can offer new
+exciting opportunities for implementing sophisticated statistical models
+algorithms (Goes, 2021).
+This kind of data is often accompanied with data related to the odds of-
+fered by betting companies, which can largely be interpreted as implied prob-
+abilities for the outcome. Such information can be used, mainly in Bayesian
+learning methods, as a source of information from experts about the match
+which can increase the accuracy of the implemented methods and which can
+
+
+===== PAGE 21 =====
+
+4
+Predictive modelling for football analytics
+increase the accuracy of the implemented methods and improve the matches’
+understanding. algorithms
+It is evident that football analytics research is growing rapidly. In the
+following section, we will attempt to provide some general directions of the
+relevant cutting-edge research in the field.
+1.2
+The early years of statistical analysis of football data
+Research on football has a much shorter history than other sports like baseball
+and basketball. An early attempt was made by Moroney (1956), who used the
+Poisson distribution to fit the number of goals scored in a football match. This
+was rather an illustration about the use of Poisson distribution on football data
+rather than a deep data-based study of the game. The underlying assumption
+was that if pure chance governed the outcome of a football game, the Poisson
+distribution would be able to fit the number of goals. This assumption seems
+rather simplistic and unrealistic for football, as it implies that all teams in
+a league have the same strength/ability and also that there is no correlation
+between the two teams competing during the game, which is counter-intuitive
+since the two teams interact. However, the use of the Poisson distribution has
+been a very important first step for football research, since, nowadays, it is
+the initial starting point from which we can build more sophisticated models.
+Reep and Benjamin (1968) is perhaps the first paper that attempts to
+provide insights into football by using models beyond the Poisson for certain
+aspects of the game. The paper studied the number of successful passes for
+one team, which are followed by (a) a shot either a shot at the goalpost, (b)
+an infringement, or (c) an intercepted pass attempt. The negative binomial
+distribution was used as an indication that other factors besides chance affect
+the mechanism, such as individual abilities. The negative binomial was also
+implemented to the number of goals in Reep et al. (1971). Nowadays, this
+distribution complements the Poisson distribution as one of the initial points
+of statistical research in football. These papers are the two pioneering research
+works on the notational skill in football, which also initiated discussion about
+direct game versus positional game (i.e. trying to attack as fast as possible
+versus waiting for an opportunity to arise in order to attack).
+1.3
+Modelling approaches
+Modelling approaches for football were developed early in the research agenda.
+There are different approaches for this task, depending on the level of infor-
+mation that one aims to model or predict. Do we only focus on modelling or
+
+
+===== PAGE 22 =====
+
+A short introduction to football analytics
+5
+predicting the outcome of the game (win/draw/loss) or the score itself? Or
+do we wish to predict the half-time score only, or both the final and half-time
+scores simultaneously? Thus, before providing more details, we need to ask two
+specific questions that their answer will lead to different categories of models.
+1.
+Outcome or score: The first question we need to answer is
+whether the match outcome (win/draw/loss) or the detailed score
+(i.e. number of goals) should be modelled as the main outcome or
+response variable. The latter carries richer information since the
+goal difference also captures the volume of the dominance of the
+winner while the sum of the goals may imply a poor or more excit-
+ing game with respect to the main events of the game, which are
+the goals scored. Moreover, the final match outcome can be derived
+directly by the score. Scarf and Rangel Jr (2017) introduced the
+terms direct and indirect models for the two alternative modelling
+approaches. In Egidi and Torelli (2021a), this distinction is referred
+to as result-based versus goal-based models. The debate about the
+most appropriate approach is still ongoing and depends largely on
+the objective of such models. Note that there are models that aim
+to predict the score difference (Karlis and Ntzoufras, 2009) or even
+the time between goals. Such models may fall in a grey area be-
+tween the above-mentioned broad categories of direct/indirect or
+result/goal-based models (Dixon and Robinson, 1998).
+2.
+prediction versus Exploration: A second way to distinguish the
+published research work on football analysis is based on whether
+the aim is to predict the outcome beforehand or to identify the
+important factors that influence the outcome after the game. Pre-
+dictive models usually rely on information which is available before
+the game based on the abilities of the teams up to that point—or
+some proxy like a rating score—and possibly some game-specific
+information such as betting odds. For the latter case, we can fit ex-
+planatory models that use information from the match itself, such
+as team statistics from the match box-score or even some socio-
+economic factors. For instance, Schauberger et al. (2018a) used on-
+field statistics from each match as covariates, such as the distance
+covered by players, ball possession, tackling success rate, shots on
+goal, completion rate, fouls suffered, offsides, and so on. Such vari-
+ables are only available after the match, so they cannot be used
+prediction but they may reveal the features of the game that make
+a team successful. On the other hand, predictive models should use
+similar variables but from information gathered from the previous
+games (usually 5–10 previous games). The structure of the models
+is more or less the same, but the scope is different and therefore
+different information in incorporated as inputs/covariates.
+
+
+===== PAGE 23 =====
+
+6
+Predictive modelling for football analytics
+In this section, we briefly discuss some of the most important models,
+their rationale, and their historical development. A more detailed and more
+mathematical description of the models will be given in Chapters 4 and 5.
+1.4
+Modelling the outcome
+The match/game outcome is defined as a variable with three possible values:
+win, draw, or loss for the home team.
+One of the earliest attempts to predict the match outcome was made by
+Stefani (1980), who used a least squares approach. This model was a simple
+normal regression with the goal difference as the response variable and the
+team ranking difference as the explanatory variable. The model predicted a
+win/draw/loss by considering positive values greater than 0.5 as a home win,
+values between −0.5 and 0.5 as a draw, and negative values below −0.5 as
+an away win. Although they model ignored certain characteristics of football,
+it was quite sufficient and important progress at that time. The logic of the
+models can be connected with a multinomial probit regression assuming a
+normal latent variable as response.
+Related types of models are the paired comparison models, such as the
+Bradley-Terry model (Bradley and Terry, 1952). The Bradley-Terry paired
+comparison model was originally developed to associate the subjective prefer-
+ence of a set of objects when compared in pairs by one or more judges. This
+model has been applied to studies of preference and choice behaviour, as well
+as to the ranking of competitors and the prediction outcomes in sports such as
+chess, tennis, and soccer. The original model does not account for ties (draws).
+Given a pair of individuals i and j drawn from some population, the model
+estimates the probability that team i will win against team j using
+Pij = Pr(i > j) =
+Bi
+Bi + Bj
+,
+where Pij = Pr(i > j) is the probability of i team winning j team, and Bi is
+a positive real-valued score assigned to team i to represent its latent ability.
+This can be expressed as
+Pr(i > j) =
+eβi
+eβi + eβj
+or
+log Pr(i > j)
+Pr(j > i) = βi −βj.
+(1.1)
+To apply the model two real data, one needs to estimate the parameters
+βi that represent the abilities of the teams. The β’s need to be constrained
+for identifiability purposes. It model provides a rating of the teams through
+the different estimated β’s.
+This model is essentially just a logistic regression. model Another ap-
+proach, mainly used in chess, is the Thurstone-Mosteller model (Henery, 1992),
+
+
+===== PAGE 24 =====
+
+A short introduction to football analytics
+7
+which replaces the assumption of an underlying logistic distribution with a
+Gaussian distribution.
+The Bradley-Terry (BT) model is suitable for binary outcomes and hence
+sports that always have a winner. Nevertheless, it needs to be modified for
+football in order to account for the possibility of a draw. There are various
+ways to do this. One possible model that allows for draws assumes is the one
+proposed by Rao and Kupper (1970), which introduces an extra parameter
+θ > 0 in the following way
+Pij = Pr(i > j)
+=
+Bi
+Bi + θBj
+,
+Pji = Pr(j > i)
+=
+Bj
+Bj + θBi
+,
+Pr(i = j)
+=
+BiBj(θ2 −1)
+(Bj + θBi)(Bi + θBj),
+or alternatively, the model ties introduced by Davidson (1970) given by
+Pij = Pr(i > j)
+=
+Bi
+Bi + Bj + ν
+p
+BiBj
+,
+Pji = Pr(j > i)
+=
+Bj
+Bi + Bj + ν
+p
+BiBj
+,
+Pr(i = j)
+=
+ν
+p
+BiBj
+Bi + Bj + ν
+p
+BiBj
+for ν ≥0. These two models introduce an additional parameter (θ or ν) to
+reduce the probability of the two outcomes (win/loss) and attribute it to the
+third outcome of draw. Note that we can obtain the original Bradley-Terry
+model (without a draw) for θ = 1 and ν = 0.
+Before these two extensions, Glenn and David (1960) modified the
+Thurstone-Mosteller model to allow small differences to become ties, while
+many years later, Kuk (1995) applied the approach model to football. For
+more extensions of the Bradley-Terry models, see Baker and Scarf (2020).
+Moreover, Tsokos et al. (2019a) provided details for a variety of Bradley-Terry
+and additional outcome-based models implemented in football data.
+A home advantage can be incorporated into the model (Davidson and
+Beaver, 1977). The match outcome for the home team i competed against
+team j is represented by the random variable Yij, which takes the values zero,
+one, and two (0, 1, 2) corresponding to a loss, draw or win, respectively. Under
+this perspective, the probabilities of the outcomes are defined by the equation
+Pr(Yij ≤k) =
+exp (δk + η + ai −aj)
+1 + exp (δk + η + ai −aj),
+k ∈{0, 1, 2},
+(1.2)
+
+
+===== PAGE 25 =====
+
+8
+Predictive modelling for football analytics
+where δ0 < δ1 < δ2 are cut-point parameters satisfying differentiability
+conditions, η is the common home advantage, and aj is the ability of the
+team j—similar to parameters βj of the original Bradley-Terry model; see
+Equation 1.1. In the above formulation, the sum-to-zero constraint P aj = 0
+is implemented for identifiability reasons. The above model is nothing more
+than an ordinal multinomial logistic regression model assuming proportional
+odds; see for details in Agresti (2013, Section 8.2.2).
+The models described above measure the strength of each team j by using
+log-odds parameters, denoted by βj for the BT model and by aj for the ordered
+multinomial model specified by (1.2). In these models, the team abilities are
+treated as fixed effects over the entire season, implying that the variation in
+the match outcomes is attributed to other game-specific factors. However, this
+assumption of constant team strength is unrealistic and inconsistent with the
+views of sports experts and fans, especially for football. It is evident that
+teams experience different phases of performance throughout the season, and
+their ability parameters should reflect these changes.
+Hence, these fixed ability models are extended as suggested by Cattelan
+et al. (2013) in order to allow for time-varying abilities. These dynamic ability
+models are extensions of the logistic and ordinal logistic regression models,
+which have been applied to sports data by Brillinger (2008, 2009). Goddard
+(2005a) employed an ordered probit regression model to forecast the outcome
+of a football match. In this model, the match result between teams i and j,
+denoted by Rij, is determined by a latent variable y∗
+ij and a Gaussian error
+term eij, which are assumed to be independent and identically distributed.
+The relationship between Rij and y∗
+ij is given by
+Rij =
+
+
+
+1
+if δ2 < y∗
+ij + eij
+0.5 if δ1 < y∗
+ij + eij < δ2
+0
+if y∗
+ij + eij < δ1
+In the above equation, one stands for the home win, 0.5 for the draw and zero
+for the loss of the home team (or the win of the away team). The parame-
+ters δ1 and δ2 are thresholds that are estimated from the data. The latent
+variable y∗
+ij can be modelled as a function of match-specific characteristics,
+whose coefficients are also estimated from the data. In the above specifica-
+tion, if we replace the Gaussian distribution of the error term with the logistic
+distribution, we obtain a multinomial logistic model—see Equation 1.2. A
+generalization of this model can be obtained by using a multinomial Dirichlet
+approach Diniz et al. (2019).
+1.5
+ELO type ranking
+Given that paired comparison models are focusing on the analysis of ratings, it
+is reasonable use as predictors rankings or ratings generated by other models
+
+
+===== PAGE 26 =====
+
+A short introduction to football analytics
+9
+or mechanisms. For example, Hvattum and Arntzen (2010) used ELO ratings
+as covariates in a ordered logistic regression model. In football, this kind of
+rating system and its variations are widely used for the FIFA rankings1 for
+national teams and the UEFA rankings2 for club teams representing Europe.
+The general idea is the following: each team i is assigned an initial rating
+represented by a real number Xi. When team i plays against team j, the rat-
+ings of both teams are updated by implementing a function Φ(·) that depends
+on the difference between the current ratings, i.e. Φ(Xi −Xj). Note that the
+sum of all ratings remains constant; it is mathematically reasonable to centre
+these ratings in way that their sum equals zero—by this way, when a team
+wins some points, the other loses the same number of points. Practically, this
+rating scheme is adapted to the characteristics of each specific sport; for ex-
+ample in international football we have the FIFA/Coca-Cola World Ranking.
+Ratings can be used for predictive purposes. Thus, we can answer questions
+like what is the probability of a team rated X to win a team rated Y ? In
+tournaments which do not have a full round-robin format such as the World
+Cup or the Champions League, it becomes of primary importance to consider
+information which can make different groups comparable. Such information
+may be available via rankings which will leverage for the lack of games with
+all pair of teams competing to each other.
+Finally, when we consider match outcomes in terms of home win/draw/away
+win, a variety of artificial intelligence and machine learning algorithms are
+available for direct implementation. However, this may come at the cost of
+reduced interpretability of the results and the potential risk of over-fitting in
+certain cases (Carpita et al., 2019; Tsokos et al., 2019a; Baboota and Kaur,
+2019a).
+1.6
+Modelling the score: Issues to consider
+An alternative and more detailed approach is based on modelling the score
+of the game. The term “score” we refer to the number of goals scored by
+each team and, therefore, it refers to a bivariate count. Alternatively one may
+consider just the goal difference between the two teams and hence work with
+an integer valued random variable defined in Z.
+1.6.1
+Poisson or not Poisson
+The selection of an appropriate statistical distribution is the first ques-
+tion which arises when modelling the final score in football. If pure chance
+1https://www.fifa.com/fifa-world-ranking/men
+2https://www.uefa.com/nationalassociations/uefarankings/
+
+
+===== PAGE 27 =====
+
+10
+Predictive modelling for football analytics
+dominates the game, a Poisson distribution would be the obvious choice.
+However, football involves more than pure randomness. Each team possesses
+varying offensive capabilities, while defensive strategies and game-specific con-
+ditions can further influence the potential score.
+Initial empirical investigations often reveal evidence of overdispersion in
+goal scored in a football match. This implies that the observed variance in
+goals scored in each match exceeds the expected variance under a Poisson as-
+sumption. This leads to the need for alternative models that can accommodate
+overdispersion, such as the negative binomial distribution. Additionally, rele-
+vant covariates, which can be considered as explanatory variables, can further
+alleviate this extra variability.
+The presence of overdispersion has been acknowledged in the literature;
+see, for example, in Baxter and Stevenson (1988). While any mixed Poisson
+distribution can handle overdispersed data, the negative binomial distribution
+remains a popular choice due to its widespread use and established theoretical
+foundation. It is crucial to recognize that most models incorporating covariates
+estimate the mean of a Poisson distribution for each unique combination of
+covariates. This effectively utilizes multiple Poisson distributions rather than
+a single one, thereby mitigating the issue of overdispersion to some extent. In
+cases where observed overdispersion is relatively minor, this approach may be
+sufficient.
+To illustrate this concept, consider Figure 1.1. Data from the English Pre-
+mier League (EPL) spanning over 2000–2001 to 2020–2021 seasons. Each data
+point represents the mean and variance of goals scored by a specific team in
+a particular year. The diagonal line signifies equi-dispersion, while the dot-
+ted lines represent 95% confidence intervals for the variance given the mean.
+These confidence intervals depict the expected distribution under a Poisson
+model. As can be observed, a Poisson model appears reasonably adequate for
+describing the number of goals scored by individual teams within the EPL.
+It is important to note that due to the inherent variation in team strength,
+a single Poisson rate may not be sufficient to capture goal-scoring patterns
+across the entire league. Consequently, a slight degree of overdispersion might
+be expected.
+While Figure 1.1 utilizes EPL data, similar trends are generally observed in
+other leagues. Conversely, international matches between national teams often
+exhibit higher level of overdispersion, potentially attributable to the greater
+differences in the strength of the teams at this level.
+1.6.2
+Correlated outcomes or not?
+A second consideration regards the potential dependence between the goals
+scored by each team in the same match. Intuitively, when one team scores a
+goal, the opposing team is likely to increase its offensive efforts, potentially
+leading to a correlation between the number of goals scored by each side. This

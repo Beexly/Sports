@@ -1,0 +1,339 @@
+SOURCE: C:\Users\Garrett\Downloads\mawrld003-endmatter.pdf
+NAME: mawrld003-endmatter.pdf
+SHA256: 5b4c44af6d772032370b11bca1aa436b69723cf2f7ed4e9f7ccda86dbe4a3937
+TOPIC: other
+PAGES_IN_MANIFEST: 12
+EXTRACTED_CHARS: 7392
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
+Titles in This Series 
+3 L . E. Sadovskii and A. L. Sadovskii, Mathematic s and sports, 199 3 
+2 Yu . A. Shashkin, Fixe d points, 199 1 
+1 V . M. Tikhomirov, Storie s about maxima and minima, 199 0 
+
+
+===== PAGE 3 =====
+
+This page intentionally left blank
+
+
+===== PAGE 4 =====
+
+Mathematical World • Volum e 3 
+Mathematics 
+and Sport s 
+L. E. Sadovskii an d A. L. Sadovskii 
+Translated from the Russian by 
+S. Makar-Limanov 
+American Mathematical Society 
+http://dx.doi.org/10.1090/mawrld/003
+
+
+===== PAGE 5 =====
+
+JI. E. CA^OBCKHft 
+A. JI. CAAOBCKHH 
+MATEMATHKA H CnOP T 
+«HAYKA», MocKBa, 1985 
+Translated fro m th e Russian by S. Makar-Limanov 
+Translation edite d by Simeon Ivano v 
+2000 Mathematics Subject Classification. Primar y 91F99; 
+Secondary 91B99, 90C05, 91A80. 
+Library of Congress Cataloging-in-Publicatio n Dat a 
+Sadovskii, Leoni d Efimovich . 
+[Matematika i sport. English ] 
+Mathematics an d sports/L. E . Sadovskii, A. L. Sadovskii; translate d fro m th e Russian b y S. 
+Makar-Limanov. 
+p. cm.—(Mathematica
+l world ; v. 3) 
+Translation of : Matematik a i sport . 
+Includes bibliographica l references . 
+ISBN 0-8218-9500- 1 (alk . paper) 
+1. Sports—Mathematics. I
+. Sadovskii, A. L. (Aleksei Leonidovich ) II
+. Title. III
+. Series. 
+GV706.8.S2313 199
+3 93-2302
+4 
+796'.02-dc20 CI
+P 
+Copying an d reprinting . Materia l i n this boo k ma y be reproduced b y any means fo r edu -
+cational an d scientific purpose s withou t fe e or permission wit h th e exception o f reproduction b y 
+services tha t collec t fee s fo r delivery o f documents an d provided tha t th e customary acknowledg -
+ment o f the source i s given. Thi s consen t doe s no t exten d t o othe r kind s o f copying fo r genera l 
+distribution, fo r advertisin g o r promotiona l purposes , o r fo r resale . Request s fo r permissio n fo r 
+commercial us e o f materia l shoul d b e addresse d t o th e Assistan t t o th e Publisher , America n 
+Mathematical Society , P . O. Box 6248, Providence , Rhod e Islan d 02940-6248 . Request s ca n als o 
+be mad e b y e-mail t o reprint-permissionQams.org . 
+Excluded fro m thes e provision s i s material i n articles fo r which th e author hold s copyright . I n 
+such cases , request s fo r permission t o use or reprint shoul d b e addressed directl y t o the author(s). 
+(Copyright ownershi p i s indicated i n the notice i n the lower right-han d corne r o f the first pag e of 
+each article. ) 
+© Copyrigh t 199 3 by the American Mathematica l Society . Al l rights reserved . 
+Translation authorize d b y the 
+Ail-Union Agenc y fo r Authors' Rights , Mosco w 
+The America n Mathematica l Societ y retain s al l rights 
+except thos e grante d t o the United State s Government . 
+Printed i n the United State s of Americ a 
+© Th e paper use d i n this boo k i s acid-free an d falls withi n th e guideline s 
+established t o ensure permanenc e an d durability . 
+This publicatio n wa s typeset usin g AMS-T^X, 
+the America n Mathematica l Society' s T£ X macro system . 
+Visit th e AMS home pag e a t URL : http://www.ams.org/ 
+10 9 8 7 6 5 4 0
+5 04 03 02 01 0 0 
+
+
+===== PAGE 6 =====
+
+Table of Contents 
+Preface i
+x 
+Chapter 1. Mathematic s and Sports (in Place of a Foreword) 1 
+Chapter 2. Wha t is Applied Mathematics? 5 
+Section 2. 1 Wha
+t ar e th e distinctiv e feature s o f applie d 
+mathematics? 5 
+Section 2.2 Mathematica
+l model s 8 
+Section 2.3 Operation
+s research 9 
+Chapter 3. Wh y Five Sets? (Mathematica l Modeling of Tennis) 1
+3 
+Section 3. 1 A
+ little history 1
+3 
+Section 3. 2 Th
+e arithmetic of tennis 1
+4 
+Section 3. 3 Ho
+w long should one play? 1
+5 
+Section 3. 4 Elementar
+y concepts of probability theory . . 1
+6 
+Section 3. 5 Th
+e model of a game is a Markov chain . . . . 1
+8 
+Section 3. 6 Play
+! 1
+9 
+Section 3. 7 Finishin
+g the game 2
+0 
+V 
+
+
+===== PAGE 7 =====
+
+vi TABL
+E OF CONTENTS 
+Section 3. 8 Vecto
+r operations 2
+1 
+Section 3. 9 No
+w let us go on to complete the set 2
+2 
+Section 3.1 0 Let'
+s have it out 2
+4 
+Section 3.1 1 Practic
+e makes perfect 2
+5 
+Section 3.1 2 Mode
+l of a tiebreaker 2
+6 
+Section 3.1 3 Marko
+v chains and basketball 2
+7 
+Chapter 4. Thos e Judges! 3
+5 
+Section 4.1 Wha
+t is an examination by experts? 3
+5 
+Section 4.2 Ranking
+s 3
+6 
+Section 4.3 Shortcoming
+s of the majority principl e 3
+7 
+Section 4.4 Judgin
+g figure skating 4
+0 
+Section 4.5 Multiroun
+d examination s b y expert s an d thei r 
+modeling 4
+5 
+Section 4.6 Hierarchi
+c examinatio n (judgin g competitiv e 
+gymnastics) 4
+7 
+Section 4.7 Examinatio
+n b y experts. A n overview 4
+9 
+Chapter 5. Records ! Records! 5
+3 
+Section 5. 1 Rando
+m variables 5
+3 
+Section 5. 2 Faster
+! 5
+6 
+Section 5. 3 Higher
+! 5
+8 
+Section 5. 4 Stronger
+! 6
+4 
+Section 5. 5 A
+ jump into the twenty-first century? 6
+7 
+
+
+===== PAGE 8 =====
+
+TABLE OF CONTENTS vi
+i 
+Chapter 6. Linea r Programming and Sports 7
+1 
+Section 6. 1 Positionin
+g players on a basketball team . . . . 7
+1 
+Section 6.2 Socce
+r clubs and players 7
+5 
+Section 6. 3 Som
+e basic concepts and facts 7
+8 
+Section 6. 4 Th
+e problem of an athlete's diet 8
+4 
+Section 6.5 Linea
+r programming problems 8
+6 
+Section 6. 6 Corne
+r points and convex combinations . . . . 9
+0 
+Section 6.7 Corne
+r points and feasible solution s 9
+3 
+Section 6. 8 Th
+e simplex method 9
+5 
+Section 6.9 Indoor
+s or out? 9
+6 
+Section 6.10 Som
+e general inferences 9
+9 
+Chapter 7. Gam e Models 10
+3 
+Section 7. 1 Meteor
+s vs. Pennant s (o n a soccer theme) . . 10
+3 
+Section 7. 2 Matri
+x games 10
+7 
+Section 7.3 Proble
+m o f the final spurt 11
+4 
+Section 7. 4 Game
+s against nature 11
+8 
+Section 7. 5 Ho
+w to wax skis 11
+8 
+Section 7. 6 Th
+e iron game 12
+1 
+Section 7. 7 Matri
+x games and linear programming 12
+6 
+Section 7.8 Zan
+y Zebra s a t Mayappl e Leaf s (o n a hocke y 
+theme) 12
+7 
+Section 7. 9 Ho
+w to form a swimming team 12
+9 
+
+
+===== PAGE 9 =====
+
+viii TABL
+E OF CONTENTS 
+Chapter 8 . Organizin g Competition s i s a n Operation s Plannin g 
+Problem 13
+1 
+Section 8. 1 Th
+e Olympic system 13
+1 
+Section 8. 2 Roun
+d robin 13
+2 
+Section 8. 3 Th
+e Scheveningen syste m and Latin squares . 13
+4 
+Chapter 9. Classification s in Sports 13
+9 
+Section 9.1 Classificatio
+n principle s 13
+9 
+Section 9.2 Th
+e international tennis classification 14
+4 
+Section 9.3 Domesti
+c tennis ranking systems 14
+5 
+Chapter 10. Conclusio n 14
+7 
+Section 10. 1 D
+o not get carried away 14
+7 
+Section 10. 2 Inducement
+s to research 14
+8 
+Section 10. 3 A
+ brief surve y of applications 14
+8 
+Section 10. 4 Th
+e real conclusion 15
+0 
+References 15
+1 
+
+
+===== PAGE 10 =====
+
+Preface 
+This book was written seven years ago in the former Soviet Union for high 
+school an d colleg e students . A t tha t tim e som e o f th e mos t popula r sport s 
+in the USA—such as football, baseball, and golf—were practicall y unknow n 
+over there . No w ther e i s a footbal l team , th e Mosco w Bears , forme d b y 
+students of the Moscow State University. Basebal l and golf have also become 
+popular. 
+In this volume you will find some examples of possible mathematical ap -
+plications in tennis, swimming, track and field, and so on. 
+I would lik e to expres s my thanks t o the translator an d t o the edito r fo r 
+their helpful remark s and for their time and attention . 
+Alex Sadovskii 
+April 199 2 
+Kingsville, Texas 
+
+
+===== PAGE 11 =====
+
+This page intentionally left blank
+
+
+===== PAGE 12 =====
+

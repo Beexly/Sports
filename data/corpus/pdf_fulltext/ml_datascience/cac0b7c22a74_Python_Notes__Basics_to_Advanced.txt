@@ -1,0 +1,603 @@
+SOURCE: C:\Users\Garrett\Downloads\Python Notes_ Basics to Advanced.pdf
+NAME: Python Notes_ Basics to Advanced.pdf
+SHA256: cac0b7c22a74424e18db7494fbad4bc36dc259a41a6f441ce48b97afe5279af3
+TOPIC: ml_datascience
+PAGES_IN_MANIFEST: 15
+EXTRACTED_CHARS: 19187
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Python Notes: Basics to Advanced
+Page 1
+Python Notes: Basics to Advanced
+
+
+===== PAGE 2 =====
+
+Python Notes: Basics to Advanced
+Page 2
+Contents
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3
+1. Getting Started
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3
+2. Variables, Types and Operators
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4
+3. Control Flow
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 5
+4. Data Structures
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+5. Functions
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 7
+6. Object-Oriented Programming
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+7. Modules, Packages and Project Layout
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+8. Files and Context Managers
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10
+9. Errors and Exceptions
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10
+10. Iterators, Generators and Itertools
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 11
+11. Decorators
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 12
+12. Typing and Modern Syntax
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 12
+13. Concurrency and Parallelism
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 13
+14. Testing, Debugging and Performance
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 13
+15. Practical Idioms and Best Practices
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 14
+16. Quick Reference
+
+
+===== PAGE 3 =====
+
+Python Notes: Basics to Advanced
+Page 3
+A complete study reference: language fundamentals through advanced features, with runnable
+snippets and expected output written as comments.
+1. Getting Started
+Python is interpreted, dynamically typed, garbage-collected and multi-paradigm (procedural,
+object-oriented, functional).
+PYTHON
+print("Hello, Python")     # Hello, Python
+# single-line comment
+"""docstring / multi-line note"""
+Key habits from the start:
+•
+Run a script with python file.py; explore interactively with python or IPython/Jupyter.
+•
+Indentation IS syntax. Use 4 spaces per level and never mix tabs with spaces.
+•
+PEP 8 naming: snake_case for variables and functions, CONSTANT_CASE for constants, PascalCase for
+classes.
+Isolate dependencies per project with a virtual environment:
+BASH
+python -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install requests
+pip freeze > requirements.txt
+2. Variables, Types and Operators
+Variables are names bound to objects; the object carries the type, not the name.
+PYTHON
+x = 10              # int
+pi = 3.14           # float
+name = "Dipanshu"   # str
+flag = True         # bool
+nothing = None      # NoneType
+c = 2 + 3j          # complex
+print(type(x), isinstance(pi, float))   # <class 'int'> True
+Core operators:
+
+
+===== PAGE 4 =====
+
+Python Notes: Basics to Advanced
+Page 4
+Category
+Operators
+Note
+Arithmetic
++ - * / // % **
+/ is float division, // floors
+Comparison
+== != < > <= >=
+chainable: 1 < x < 10
+Logical
+and or not
+short-circuiting
+Identity / membership
+is, in
+is compares identity, == compares value
+Bitwise
+`& \
+^ ~ << >>`
+integers only
+PYTHON
+print(7 / 2, 7 // 2, 7 % 2, 2 ** 10)   # 3.5 3 1 1024
+print(int("42") + 1, float("2.5"), str(99) + "!")   # 43 2.5 99!
+Strings are immutable sequences; f-strings are the modern way to format.
+PYTHON
+s = "python"
+print(s.upper(), s[0], s[-1], s[1:4], s[::-1])   # PYTHON p n yth nohtyp
+print(f"{name} scored {93.456:.2f}%")            # Dipanshu scored 93.46%
+print(", ".join(["a", "b", "c"]).split(","))     # ['a', ' b', ' c']
+3. Control Flow
+PYTHON
+age = 20
+if age >= 60:
+    tier = "senior"
+elif age >= 18:
+    tier = "adult"
+else:
+    tier = "minor"
+print(tier)                     # adult
+for i in range(1, 6):
+    if i == 3:
+        continue                # skip this iteration
+    if i == 5:
+        break                   # exit the loop
+    print(i, end=" ")           # 1 2 4
+n = 3
+while n:
+    n -= 1
+else:
+    print("loop finished without break")
+Useful loop helpers: enumerate for index+value, zip for parallel iteration, reversed, sorted.
+
+
+===== PAGE 5 =====
+
+Python Notes: Basics to Advanced
+Page 5
+PYTHON
+for i, ch in enumerate("abc", start=1):
+    print(i, ch)                # 1 a / 2 b / 3 c
+print(list(zip([1, 2], "ab")))  # [(1, 'a'), (2, 'b')]
+Structural pattern matching (Python 3.10+):
+PYTHON
+def describe(point):
+    match point:
+        case (0, 0):            return "origin"
+        case (x, 0):            return f"on x-axis at {x}"
+        case (_, _):            return "somewhere"
+        case _:                 return "not a point"
+print(describe((3, 0)))         # on x-axis at 3
+4. Data Structures
+Type
+Ordered
+Mutable
+Duplicates
+Typical use
+list
+yes
+yes
+yes
+ordered collection you change
+tuple
+yes
+no
+yes
+fixed record, dict key
+set
+no
+yes
+no
+membership, dedupe
+dict
+insertion order
+yes
+unique keys
+key to value mapping
+PYTHON
+nums = [3, 1, 2]
+nums.append(4); nums.sort(); nums.remove(1)
+print(nums, len(nums), 3 in nums)     # [2, 3, 4] 3 True
+point = (1, 2)
+x, y = point                          # unpacking
+first, *rest = [1, 2, 3, 4]
+print(x, y, first, rest)              # 1 2 1 [2, 3, 4]
+tags = {"a", "b"} | {"b", "c"}
+print(tags & {"b"}, tags - {"a"})     # {'b'} {'b', 'c'}
+user = {"name": "Dipanshu", "city": "Indore"}
+user["age"] = 21
+print(user.get("email", "n/a"))       # n/a
+for k, v in user.items():
+    print(k, "=", v)
+merged = {**user, "city": "Bhopal"}   # later key wins
+Comprehensions build collections declaratively:
+
+
+===== PAGE 6 =====
+
+Python Notes: Basics to Advanced
+Page 6
+PYTHON
+squares = [n * n for n in range(6)]                 # [0, 1, 4, 9, 16, 25]
+evens = [n for n in range(10) if n % 2 == 0]        # [0, 2, 4, 6, 8]
+lengths = {w: len(w) for w in ["hi", "there"]}      # {'hi': 2, 'there': 5}
+unique = {c for c in "banana"}                      # {'b', 'a', 'n'}
+gen = (n * n for n in range(10 ** 6))               # lazy, memory-cheap
+High-value standard containers:
+PYTHON
+from collections import Counter, defaultdict, deque, namedtuple
+print(Counter("banana").most_common(1))   # [('a', 3)]
+g = defaultdict(list); g["a"].append(1)   # no KeyError
+q = deque([1, 2]); q.appendleft(0)        # O(1) at both ends
+Pt = namedtuple("Pt", "x y"); print(Pt(1, 2).x)   # 1
+5. Functions
+PYTHON
+def area(w: float, h: float = 1.0) -> float:
+    """Return rectangle area."""
+    return w * h
+print(area(3), area(h=2, w=3))        # 3.0 6.0
+def stats(*args, **kwargs):
+    return len(args), sorted(kwargs)
+print(stats(1, 2, mode="fast", n=3))  # (2, ['mode', 'n'])
+Rules and gotchas:
+•
+Arguments are passed by object reference: mutating a list inside a function is visible outside.
+•
+Never use a mutable default (def f(items=[])) — it is created once and shared. Use None and build inside.
+•
+lambda is a one-expression anonymous function: sorted(words, key=lambda w: len(w)).
+•
+Scope follows LEGB (Local, Enclosing, Global, Built-in); global and nonlocal rebind outer names.
+PYTHON
+def counter():
+    n = 0
+    def inc():
+        nonlocal n
+        n += 1
+        return n
+    return inc                        # closure keeps n alive
+c = counter(); c(); print(c())        # 2
+Functional helpers:
+
+
+===== PAGE 7 =====
+
+Python Notes: Basics to Advanced
+Page 7
+PYTHON
+from functools import reduce, lru_cache, partial
+print(list(map(str.upper, ["a", "b"])))            # ['A', 'B']
+print(list(filter(lambda n: n > 1, [1, 2, 3])))    # [2, 3]
+print(reduce(lambda a, b: a * b, [1, 2, 3, 4]))    # 24
+@lru_cache(maxsize=None)
+def fib(n): return n if n < 2 else fib(n - 1) + fib(n - 2)
+print(fib(50))                                     # 12586269025
+6. Object-Oriented Programming
+PYTHON
+class Animal:
+    kingdom = "Animalia"                 # class attribute, shared
+    def __init__(self, name):
+        self.name = name                 # instance attribute
+        self._secret = 1                  # convention: internal
+    def speak(self):
+        return "..."
+    def __repr__(self):
+        return f"Animal({self.name!r})"
+class Dog(Animal):
+    def speak(self):                      # override
+        return f"{self.name} says Woof"
+d = Dog("Rex")
+print(d.speak(), isinstance(d, Animal))   # Rex says Woof True
+Four pillars: encapsulation (_x, __x name mangling), inheritance, polymorphism (same call, different
+behaviour), abstraction (abc.ABC with @abstractmethod).
+Method kinds and properties:
+
+
+===== PAGE 8 =====
+
+Python Notes: Basics to Advanced
+Page 8
+PYTHON
+class Temp:
+    def __init__(self, c): self._c = c
+    @property
+    def f(self): return self._c * 9 / 5 + 32
+    @f.setter
+    def f(self, value): self._c = (value - 32) * 5 / 9
+    @classmethod
+    def from_f(cls, f): return cls((f - 32) * 5 / 9)
+    @staticmethod
+    def unit(): return "celsius"
+t = Temp(100); print(t.f)                 # 212.0
+Common dunder methods:
+Dunder
+Triggered by
+__init__, __new__
+construction
+__repr__, __str__
+repr(), print()
+__len__, __getitem__, __iter__
+len(), indexing, for
+__eq__, __lt__, __hash__
+comparison, dict/set keys
+__add__, __mul__
++, * operator overloading
+__enter__, __exit__
+with blocks
+__call__
+calling the instance
+Dataclasses remove boilerplate:
+PYTHON
+from dataclasses import dataclass, field
+@dataclass(frozen=True, order=True)
+class Point:
+    x: int
+    y: int = 0
+    tags: list = field(default_factory=list)
+print(Point(1, 2))                        # Point(x=1, y=2, tags=[])
+Multiple inheritance resolves by MRO (C3 linearization): print(Dog.__mro__).
+7. Modules, Packages and Project Layout
+
+
+===== PAGE 9 =====
+
+Python Notes: Basics to Advanced
+Page 9
+PYTHON
+import math
+from math import sqrt, pi as PI
+import numpy as np                        # aliasing
+if __name__ == "__main__":
+    print(sqrt(16), PI)                   # 4.0 3.141592653589793
+•
+A module is one .py file; a package is a directory (usually with __init__.py).
+•
+Prefer absolute imports; avoid from module import *.
+•
+__name__ == "__main__" guards code that should run only when the file is executed directly.
+•
+Batteries included: os, sys, pathlib, json, csv, re, datetime, math, random, itertools,
+collections, typing, logging, unittest.
+PYTHON
+from pathlib import Path
+import json, datetime as dt
+Path("out").mkdir(exist_ok=True)
+print(json.dumps({"ok": True}))                     # {"ok": true}
+print(dt.date.today().strftime("%d %b %Y"))         # e.g. 02 Sep 2026
+8. Files and Context Managers
+PYTHON
+with open("data.txt", "w", encoding="utf-8") as f:
+    f.write("line 1\nline 2\n")
+with open("data.txt", encoding="utf-8") as f:
+    for line in f:                        # streams, memory-safe
+        print(line.rstrip())
+Modes: r read, w truncate-write, a append, x create-only, b binary, + read-write. with closes the file
+even on exception.
+Write your own context manager:
+
+
+===== PAGE 10 =====
+
+Python Notes: Basics to Advanced
+Page 10
+PYTHON
+from contextlib import contextmanager
+import time
+@contextmanager
+def timer(label):
+    start = time.perf_counter()
+    try:
+        yield
+    finally:
+        print(f"{label}: {time.perf_counter() - start:.3f}s")
+with timer("work"):
+    sum(range(10 ** 6))                   # work: 0.02s
+9. Errors and Exceptions
+PYTHON
+try:
+    value = int(input_str := "abc")
+except ValueError as e:
+    print("bad input:", e)                # bad input: invalid literal for int()...
+except (TypeError, KeyError):
+    raise
+else:
+    print("parsed", value)                # runs only if no exception
+finally:
+    print("always runs")
+PYTHON
+class InsufficientFunds(Exception):
+    """Raised when a withdrawal exceeds the balance."""
+def withdraw(balance, amount):
+    if amount > balance:
+        raise InsufficientFunds(f"need {amount - balance} more")
+    return balance - amount
+Practice: catch the narrowest exception you can, never write a bare except:, add context with
+raise NewError(...) from err, and use assert only for internal invariants (it is stripped
+under -O).
+10. Iterators, Generators and Itertools
+
+
+===== PAGE 11 =====
+
+Python Notes: Basics to Advanced
+Page 11
+PYTHON
+class Countdown:
+    def __init__(self, n): self.n = n
+    def __iter__(self): return self
+    def __next__(self):
+        if self.n <= 0: raise StopIteration
+        self.n -= 1
+        return self.n + 1
+print(list(Countdown(3)))                 # [3, 2, 1]
+def fib_gen():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+import itertools as it
+print(list(it.islice(fib_gen(), 8)))      # [0, 1, 1, 2, 3, 5, 8, 13]
+print(list(it.chain([1], [2, 3])))        # [1, 2, 3]
+print(list(it.combinations("abc", 2)))    # [('a','b'), ('a','c'), ('b','c')]
+Generators are lazy: they hold one value at a time, so they scale to huge or infinite streams. yield
+from delegates to a sub-generator.
+11. Decorators
+PYTHON
+from functools import wraps
+def retry(times=3):
+    def decorator(fn):
+        @wraps(fn)                        # preserves __name__ and docstring
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return fn(*args, **kwargs)
+                except Exception as e:
+                    if attempt == times:
+                        raise
+                    print(f"retry {attempt} after {e}")
+        return wrapper
+    return decorator
+@retry(times=2)
+def flaky(): raise RuntimeError("boom")
+A decorator is just fn = decorator(fn). Common built-ins: @property, @staticmethod,
+@classmethod, @functools.lru_cache, @dataclass.
+
+
+===== PAGE 12 =====
+
+Python Notes: Basics to Advanced
+Page 12
+12. Typing and Modern Syntax
+PYTHON
+from typing import Optional, Iterable, Callable, TypedDict, Protocol
+def total(prices: list[float], tax: float = 0.0) -> float:
+    return sum(prices) * (1 + tax)
+def find(name: str) -> Optional[dict]:            # dict | None
+    return None
+class User(TypedDict):
+    id: int
+    name: str
+class Renderable(Protocol):                        # structural typing
+    def render(self) -> str: ...
+Hints are not enforced at runtime; check them with mypy or pyright. Modern syntax worth
+knowing: walrus assignment if (n := len(s)) > 3:, X | Y unions (3.10+), positional-only /
+and keyword-only * parameters.
+13. Concurrency and Parallelism
+Approach
+Best for
+Why
+threading
+I/O-bound waiting
+threads share memory; the GIL blocks CPU speedup
+multiprocessing
+CPU-bound work
+separate processes, one GIL each
+asyncio
+thousands of I/O tasks
+single thread, cooperative await
+PYTHON
+import asyncio
+async def fetch(n):
+    await asyncio.sleep(0.1)
+    return n * 2
+async def main():
+    results = await asyncio.gather(*(fetch(i) for i in range(3)))
+    print(results)                        # [0, 2, 4]
+asyncio.run(main())
+PYTHON
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+with ThreadPoolExecutor(max_workers=4) as ex:
+    print(list(ex.map(str, range(3))))    # ['0', '1', '2']
+
+
+===== PAGE 13 =====
+
+Python Notes: Basics to Advanced
+Page 13
+Use a Lock around shared mutable state; prefer queue.Queue for producer/consumer hand-off.
+14. Testing, Debugging and Performance
+PYTHON
+import unittest
+class TestArea(unittest.TestCase):
+    def test_basic(self):
+        self.assertEqual(area(2, 3), 6)
+    def test_raises(self):
+        with self.assertRaises(TypeError):
+            area("a", 1)
+PYTHON
+# pytest style: plain asserts, fixtures, parametrize
+import pytest
+@pytest.mark.parametrize("w,h,expected", [(2, 3, 6), (5, 1, 5)])
+def test_area(w, h, expected):
+    assert area(w, h) == expected
+Tooling: logging instead of print in real code, pdb / breakpoint() to step through, timeit
+for micro-benchmarks, cProfile to find hot spots, black + ruff for formatting and linting.
+PYTHON
+import logging, timeit
+logging.basicConfig(level=logging.INFO)
+logging.info("started")                   # INFO:root:started
+print(timeit.timeit("sum(range(100))", number=10000))
+15. Practical Idioms and Best Practices
+
+
+===== PAGE 14 =====
+
+Python Notes: Basics to Advanced
+Page 14
+PYTHON
+# swap without a temp
+a, b = 1, 2
+a, b = b, a
+# safe dict access and grouping
+counts = {}
+for word in "a b a".split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)                             # {'a': 2, 'b': 1}
+# sort by multiple keys
+people = [{"n": "x", "age": 30}, {"n": "y", "age": 25}]
+print(sorted(people, key=lambda p: (p["age"], p["n"]))[0]["n"])   # y
+# truthiness: prefer `if items:` over `if len(items) > 0:`
+# string building: "".join(parts) beats += in a loop
+Checklist for good Python:
+•
+Write small functions that do one thing and return values rather than mutating globals.
+•
+Prefer built-ins and the standard library before writing your own loop.
+•
+Handle errors where you can act on them; log the rest.
+•
+Add type hints and docstrings to anything another person will call.
+•
+Test behaviour, not implementation details; keep tests fast.
+•
+Pin dependencies in a virtual environment so results reproduce.
+16. Quick Reference
+Task
+Snippet
+Read a file into a list of lines
+Path("f.txt").read_text().splitlines()
+Dedupe, keep order
+list(dict.fromkeys(items))
+Flatten one level
+[x for sub in nested for x in sub]
+Invert a dict
+{v: k for k, v in d.items()}
+Max by a field
+max(rows, key=lambda r: r["score"])
+Chunk a list
+[xs[i:i+n] for i in range(0, len(xs), n)]
+Current time (UTC)
+datetime.datetime.now(datetime.UTC)
+Random sample
+random.sample(pop, k=3)
+Regex find all
+re.findall(r"\\d+", text)
+Pretty JSON
+json.dumps(obj, indent=2)
+
+
+===== PAGE 15 =====
+
+Python Notes: Basics to Advanced
+Page 15
+Next steps: pick one project (CLI tool, small web API with FastAPI, or a data analysis notebook with
+pandas), and use these notes as the lookup layer while you build it.

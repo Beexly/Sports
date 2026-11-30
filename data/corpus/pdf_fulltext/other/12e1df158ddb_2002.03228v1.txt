@@ -1,0 +1,1177 @@
+SOURCE: C:\Users\Garrett\Downloads\2002.03228v1.pdf
+NAME: 2002.03228v1.pdf
+SHA256: 12e1df158ddbe6ce00d0f2cdd5a2f184d0e840c049c9c17807d9a7ddd41bd0a2
+TOPIC: other
+PAGES_IN_MANIFEST: 19
+EXTRACTED_CHARS: 42197
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+INTRINSIC DIMENSION ESTIMATION VIA NEAREST
+CONSTRAINED SUBSPACE CLASSIFIER
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+Abstract. We consider the problems of classiﬁcation and intrinsic dimension esti-
+mation on image data. A new subspace based classiﬁer is proposed for supervised
+classiﬁcation or intrinsic dimension estimation. The distribution of the data in each
+class is modeled by a union of of a ﬁnite number of aﬃne subspaces of the feature
+space. The aﬃne subspaces have a common dimension, which is assumed to be much
+less than the dimension of the feature space. The subspaces are found using regression
+based on the ℓ0-norm. The proposed method is a generalisation of classical NN (Near-
+est Neighbor), NFL (Nearest Feature Line) classiﬁers and has a close relationship to
+NS (Nearest Subspace) classiﬁer. The proposed classiﬁer with an accurately estimated
+dimension parameter generally outperforms its competitors in terms of classiﬁcation
+accuracy. We also propose a fast version of the classiﬁer using a neighborhood repre-
+sentation to reduce its computational complexity. Experiments on publicly available
+datasets corroborate these claims.
+keywords. Intrinsic dimension estimation, Nearest constrained subspace classiﬁer,
+Image classiﬁcation, Sparse representation
+1. Introduction
+The concept of data manifold plays a vital role in pattern recognition. Brieﬂy speak-
+ing, a data manifold is a topological space which contains the data samples, and which
+serves as an ideal geometric description of the data. In this description, all data points,
+including the observed and unobserved, lie in a data manifold, whose dimension is often
+much lower than the dimension of the feature space which contains it.
+In previous work, the manifold model has been used as a powerful analytical approx-
+imation tool for nonparametric signal classes such as human face images or handwritten
+digits [1, 2, 3]. If the data manifold is learned, then it can be exploited for classiﬁer
+design. The manifold learning usually involves constructing a mapping from the fea-
+ture space to a lower-dimensional space that is adapted to the training data and that
+preserves the proximity of data points to each other.
+There have been many works on manifold learning. For example, methods such as
+ISOMAP (ISOmetric Mapping) [4], Hessian Eigenmaps (also known as HLLE, Hessian
+Locally Linear Embedding) [5], LLE (Local Linear Embedding) [6], Maximum Variance
+1
+LIAOLIANGIS@126.COM (L. LIAO), SJMAYBANK@DCS.BBK.AC.UK (S. J. MAYBANK)
+arXiv:2002.03228v1  [cs.CV]  8 Feb 2020
+
+
+===== PAGE 2 =====
+
+2
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+Unfolding (MVU) [7], Local Tangent Space Alignment (LTSA) [8] and Laplacian Eigen-
+map [9] have been introduced. These methods learn a low-dimensional manifold under
+the constraint that the proximity properties of the nearby data are preserved.
+We propose a novel supervised classiﬁer framework in which each class is modeled by
+a union of a ﬁnite number of aﬃne subspaces. The proposed algorithm is superior to
+the traditional classiﬁers such as NN (Nearest Neighbor), NFL (Nearest Feature Line,
+proposed by S. Z. Li [10]), NS (Nearest Subspace), etc., because the use of ﬁnite aﬃne
+subspaces allows a more accurate description of the distribution of the data.
+The reminder of this paper is organized as follows. In Section 2, some background
+and related works about the classical classiﬁers including NN (Nearest Neighbor), NFL
+(Nearest Feature Line) and NS (Nearest Subspace) are brieﬂy revisited. In Section 3,
+the classiﬁcation model of NM (Nearest Manifold) and some classiﬁer design principles
+are presented. Then, a novel constrained subspace framework named NCSC and its fast
+version are proposed in Section 4. Section 5 gives the experimental results on several
+publicly available datasets. In Section 6, some concluding remarks are given.
+2. Background and Related Works
+We argue that the NN, NFL and NS classiﬁers can be incorporated into a uniﬁed
+framework. Before the detailed discussion, let’s ﬁrst brieﬂy revisit the theoretical back-
+ground.
+2.1. NN and NFL. The NN, NFL and NS classiﬁers base the classiﬁcation of a sample
+y on the distances measured in the feature space.
+For NN and NFL, there exists a convenient geometrical interpretation — given Ni
+training samples in a given class (say, the i-th class), the distances are obtained as
+illustrated in Figure 1 where to simplify the explanations, we set Ni = 3.
+r(1)
+i
+y
+ 
+r(3)
+i
+r(2)
+i
+v(3)
+i
+v(2
+ri(y) = r(1)
+i 
+)
+i
+v(1)
+i
+(a) NN
+v(3
+y 
+ 
+)
+i
+v(2)
+i
+v(1)
+i
+ 
+r(1)
+i
+r(3)
+i
+ 
+r(2)
+i
+ 
+ri(y) = r(2)
+i 
+ 
+(b) NFL
+Figure 1. The distances of a query sample y in NN and NFL to a class
+(the i-th, as shown), where Ni = 3.
+
+
+===== PAGE 3 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+3
+In Figure 1(a), the distance from y to the i-th class is the minimum ri(y) of the
+distances from y to the training samples in the i-th class. In Figure 1(b), each pair of
+training samples deﬁnes a line. The distance from y to the i-th class is deﬁned as the
+minimum ri(y) of the distances from y to the diﬀerent lines.
+More generally, given the training samples v(1)
+i , · · · , v(Ni)
+i
+of the i-th class, in NN,
+ri(y) is written as
+ri(y) = minj∈{1,··· ,Ni}
+y −v(j)
+i
+
+2.
+(2.1)
+In NFL, ri(y) is deﬁned as
+ri(y) = minλ∈R,a,b∈{1,··· ,Ni}
+y −λv(a)
+i
+−(1 −λ)v(b)
+i
+
+2.
+(2.2)
+2.2. NS. In NS, the minimum distance ri(y) is the projection distance from y to the
+subspace linearly spanned by all the training samples in the i-th class.
+More speciﬁcally, given Ni training samples in the i-th class, deﬁne
+Vi =
+h
+v(1)
+i , · · · , v(Ni)
+i
+i
+(2.3)
+where v(j)
+i
+∈RD is the j-th training sample and D is the feature dimension.
+Note that we assume that the training samples v(1)
+i , · · · , v(Ni)
+i
+are linearly indepen-
+dent. Namely, Vi ∈RD×Ni is a full rank matrix, satisfying D ⩾Ni. Henceforth, unless
+otherwise stated, we assume that the given training samples are linearly independent.
+This assumption is satisﬁed in many pattern recognition problems in which the feature
+space has a high dimension.
+Then, in NS, ri(y) is deﬁned as
+ri(y) = minαi∈RNi ∥y −Viαi∥2
+(2.4)
+where αi .=
+h
+α(1)
+i , · · · , α(Ni)
+i
+iT
+is the coeﬃcient vector.
+If the Ni training samples are linearly independent, the spanned subspace is Ni-
+dimensional.
+After the distances from y to K classes are obtained, NN, NFL and NS, using the
+same scheme, determine the class of y by
+class(y) = argmini∈{1,··· ,K} ri(y).
+(2.5)
+3. NM: Nearest Manifold
+The NM (Nearest Manifold) classiﬁer is a generalization of the NN, NFL and NS
+classiﬁers. It also determines the class of a query sample based on the minimum distance.
+
+
+===== PAGE 4 =====
+
+4
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+In NM, the manifold associated with a given class is a topological space such that all
+the data points (including the observed ones and unobserved ones) of the class are lying
+on or near to it. Thus, the manifold dimension is actually the intrinsic dimension of the
+dataset and is usually much less than the dimension of feature space. If a query data
+sample is near to a data manifold, then it is assigned to the corresponding class.
+3.1. Model. For a given a class, we deﬁne its universal dataset to be the “conceptual”
+set containing all the observed and unobserved data of this class. It is assumed that
+this universal data set forms a manifold in the feature space, and that the dimension of
+the manifold is much less than the dimension of the feature space.
+Given K data manifolds denoted by M1, · · · , MK, y is assigned to the class whose
+data manifold is the nearest to y. More speciﬁcally, ri(y) is written as follows.
+ri(y) = minz∈Mi ∥y −z∥2, ∀i = 1, · · · , K.
+(3.1)
+After that, NMC (Nearest Manifold Classiﬁer) uses Equation (2.5) to classify y.
+3.2. Classiﬁer Design Based on the Least Distance. Although it is diﬃcult to
+implement the NM classiﬁer primarily due to the diﬃculty of deducing the K data
+manifolds from the given training samples, the NM model gives us some clues for de-
+signing a good classiﬁer based on the nearest distance.
+Given the training sets for each of K classes, a good classiﬁer can be obtained by
+adding new derived points to the training sets.
+In NFL, the derived points consist
+of points on the feature lines of the class. In NS, the derived points consist of the
+subspaces spanned by the training samples of the class. The solution of NM is to use
+data manifolds M1, · · · , MK to replace the training sets.
+From this point of view, NFL, and NS are approximations to NM in that the training
+sets and the derived points approximate the data manifolds. But these approximations
+are not necessarily the best.
+4. Nearest Constrained Subspace Classifier
+We propose a novel classiﬁer called the nearest constrained subspace classiﬁer (NCSC),
+which generalizes NN, NFL and has a close relationship to NS. The proposed classiﬁer
+is formulated as the solution to a problem of constrained least-squares regression, i.e.
+ℓ2-norm minimization.
+
+
+===== PAGE 5 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+5
+4.1. Coeﬃcient Constraints. Given Ni training samples v(1)
+i , · · · , v(Ni)
+i
+in the i-th
+class (∀i = 1, · · · , K), NCSC deﬁnes ri(y) as
+ri(y) = minαi∈RNi ∥y −Viαi∥2
+subject to PNi
+j=1 α(j)
+i
+= 1 and ∥αi∥0 ⩽κ ⩽Ni
+(4.1)
+where α(j)
+i
+is the j-th entry of αi and Vi is of full rank and deﬁned in Equation (2.3).
+If the columns in Vi and y are linearly independent, then the constraint PNi
+j=1 α(j)
+i
+= 1
+ensures that the aﬃne space spanned by Viαi as αi varies does not include the origin.
+Since the ℓ0-norm of αi is equal to the number of nonzero entries in αi, the inequal-
+ity ∥αi∥0 ⩽κ ⩽Ni ensures that there are at most κ columns in Vi which contribute
+to Viαi. Since αi has Ni entries, there are
+ Ni
+κ
+
+κ-combinations of the valid columns
+(training samples) in Vi. Note that as
+ Ni
+κ
+
+can be very large, we use a strategy de-
+scribed in Section 4.4, for reducing the number of κ-combinations of columns that are
+considered.
+For the m-th training sample combination of the i-th class, we deﬁne the base matrix
+as follows.
+Wi,m .=
+h
+w(1)
+i , · · · , w(κ)
+i
+i
+subject to
+n
+w(1)
+i , · · · , w(κ)
+i
+o
+⊆
+n
+v(1)
+i , · · · , v(Ni)
+i
+o
+.
+(4.2)
+Using Equation (4.2), the subproblem of Equation (4.1) for the above mentioned
+κ-combination can be rewritten as follows.
+r(m)
+i
+(y) = argmin
+β∈Rκ ∥y −Wi,mβ∥2 subject to
+Pκ
+j=1 β(j) = 1
+(4.3)
+where β(j) is the j-th entry of β.
+Note that there are very mature algorithms for Equation (4.3). Interested readers
+are referred to [11, 12] for more details.
+Using Equation (4.3), the solution of Equation (4.1) is obtained from the
+ Ni
+κ
+
+sub-
+solutions in that the distance ri(y) is deﬁned by
+ri(y) = min
+m r(m)
+i
+(y).
+(4.4)
+
+
+===== PAGE 6 =====
+
+6
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+4.2. NCSC. Based on Equation (4.1), our proposed Nearest Constrained Subspace
+Classiﬁer (NCSC) is summarized as Algorithm 1.
+Algorithm 1: Nearest Constrained Subspace Classiﬁer
+Input
+: A query sample y, training vectors partitioned to K classes and
+parameter κ.
+Output: Class ID of y.
+for i ←1 to K do
+for m ←1 to
+ Ni
+κ
+
+do
+Obtain Wi,m as in Equation (4.2);
+Calculate r(m)
+i
+(y) as in Equation (4.3);
+end
+Calculate ri(y) as in Equation (4.4);
+end
+return class(y) ←argmini ri(y);
+Note, when κ = 1, Equation (4.1) becomes Equation (2.1) and when κ = 2, Equation
+(4.1) becomes Equation (2.2). This shows that NN and NFL are just two special cases of
+NCSC. Furthermore, we observe that the training sets used in NN are zero-dimensional
+aﬃne subspaces, and the sets of feature lines used in NFL are one-dimensional aﬃne
+subspaces.
+If κ = 3, the NCSC becomes the NFP (Nearest Feature Plane) method.
+More
+mathematically, for the NFP method, when Ni ⩾3, Equation (4.1) can also be rewritten
+as follows.
+ri(y) = minλ1,λ2∈R
+y −λ1v(a)
+i
+−λ2v(b)
+i
+−(1 −λ1 −λ2)v(c)
+i
+
+2
+subject to {a, b, c} ⊆{1, · · · , Ni} .
+(4.5)
+In Equation (4.5), when λ1 > 0, λ2 > 0 and 1−λ1 −λ2 > 0, the corresponding points
+are inside the triangle determined by v(a)
+i , v(b)
+i
+and v(c)
+i , otherwise the subspace points
+are outside the triangle or on its edges.
+In Algorithm 1, the dimension of the aﬃne subspaces is κ −1. For convenience, we
+denote Dm, Dc, Ds, D, respectively as the dimensions of the data manifold, the aﬃne
+subspace, the subspace used in NS and the feature space.
+The value of Dc is
+Dc = κ −1 ⩾0.
+(4.6)
+In NN, Dc = 0 and in NFL, Dc = 1. In NS, there is no constraint on the Ds, then,
+given Ni linearly independent training samples of a class, the dimension of subspace is
+the largest, namely,
+Ds = Ni.
+(4.7)
+
+
+===== PAGE 7 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+7
+4.3. Union of Aﬃne Hulls and Data Manifold Approximation. Given K classes,
+there are K constrained subspaces in NCSC. Each constrained subspace is a union of
+aﬃne hulls. Here we give the explanation as follows. The i-th constrained subspace
+SNCSC
+i
+is written as follows.
+SNCSC
+i
+=
+
+Viα| α ∈RNi, ∥α∥0 ⩽κ ⩽Ni and 1Tα = 1
+	
+.
+(4.8)
+Since the problem of Equation (4.1) can be divided into the
+ Ni
+κ
+
+subproblems of
+Equation (4.3), it is not diﬃcult to show that SNCSC
+i
+can be rewritten as a union of
+aﬃne hulls. Namely
+
+
+
+SNCSC
+i
+= S(Ni
+κ )
+m=1 Hi,m
+Hi,m =
+
+Wi,mβ| β ∈Rκ and 1Tβ = 1
+	
+(4.9)
+where Hi,m is the aﬃne hull of the column vectors in Wi,m.
+Note that aﬃne hull (i.e., aﬃne subspace) is also referred to as linear manifold. This
+means that SNCSC
+i
+can be viewed as an approximation to Mi by using a series of linear
+manifolds.
+Let SNS
+i
+denote the linear subspace spanned by the Ni training samples of the i-th
+class. SNS
+i
+is written as follows.
+SNS
+i
+=
+
+Viα| α ∈RNi	
+.
+(4.10)
+From Equations (4.8) and (4.10), it is not diﬃcult to ﬁnd that SNCSC
+i
+is a subset of
+SNS
+i
+and in NCSC, the constrained subspaces deﬁned as κ increases are nested. Namely
+SNCSC
+i
+|κ=1 ⊂SNCSC
+i
+|κ=2 ⊂· · · ⊂SNCSC
+i
+|κ=Ni ⊂SNS
+i .
+(4.11)
+Note that SNCSC
+i
+|κ=1, · · · , SNCSC
+i
+|κ=Ni and SNS
+i
+can be regarded as some approxima-
+tions to the data manifold Mi. In this sense, we argue that NCSC/NS is an approxima-
+tion to NMC (Nearest Manifold Classiﬁer) and among SNCSC
+i
+|κ=1, · · · , SNCSC
+i
+|κ=Ni, SNS
+i ,
+only one is the best approximation to Mi. The approximation degree can be measured
+by the classiﬁcation accuracies of NCSC with a variety of κ (or equivalently Dc) and
+NS.
+In order to make SNCSC
+i
+the best approximation to Mi, we argue that the common
+dimension of the aﬃne subspaces in SNCSC
+i
+should be equal to the dimension of Mi.
+Otherwise the eﬀectiveness of the linear approximation to a nonlinear manifold can not
+be guaranteed. Namely, we have
+Dc = Dm.
+(4.12)
+In many applications, D is far larger than Ds, Dc and Dm, namely,
+Dm = Dc < Ds = Ni ≪D.
+(4.13)
+
+
+===== PAGE 8 =====
+
+8
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+Although there are lots of techniques of feature dimension reduction for improving
+the algorithm eﬃciency, we argue that if the feature dimension D is near to Ds, or
+equivalently, D is near to Ni (the Ni training samples of the i-th class are linearly
+independent), the eﬀectiveness of NS can not be guaranteed because r1(y), · · · , rK(y)
+are all near to 0.
+Also of particular note in Equation (4.13) is that, for a guaranteed performance of
+NCSC (and other classiﬁers), there exists a lower bound on Ni, which is also crucial for
+estimating Dm. More speciﬁcally, the lower bound should not be less than Dm. Namely,
+we have
+Ni > Dm, ∀i = 1, · · · , K.
+(4.14)
+Otherwise, the training samples are insuﬃcient to guarantee an accurate estimate of
+Dm and high classiﬁcation accuracy.
+4.4. Computational Complexity and Fast NCSC. Given Ni training samples in
+the i-th class, the problem of Equation (4.1) is decomposed to
+ Ni
+κ
+
+subproblems of
+Equation (4.3). If Ni is large and κ ≃
+Ni
+2 , then
+ Ni
+κ
+
+can be huge. This makes the
+computational complexity of Algorithm 1 very high.
+To reduce the computational complexity of Algorithm 1, one simple strategy is to
+reduce
+ Ni
+κ
+
+to a smaller number.
+To do this, we assume that the nearest (κ −1)
+neighbors of a data point x and the data point itself in the same class are suﬃcient to
+capture the local manifold dimension at x. Note that the neighborhood strategy is also
+employed in [13, 14] to estimate the intrinsic dimension of a dataset under the same
+assumption. We deﬁne the base matrix, whose columns vectors are x and its (κ −1)
+neighbors in the same class, as follows.
+V(x) .= [v1, · · · , vκ]
+(4.15)
+where x ∈{v1, · · · , vκ}.
+We implement fast NCSC, i.e., the NCSC via κ-neighbor representation, called
+NCSC-II, using Algorithm 2.
+Algorithm 2: NCSC-II — fast NCSC via κ-neighbor representation
+Input
+: A query sample y, training vectors {x1, · · · , xN} partitioned to K classes
+and parameter κ.
+Output: Class ID of y.
+for k ←1 to N do
+Calculate V(xk) as in Equation (4.15);
+r(y, xk) ←minβ∈Rκ ∥y −V(xk)β∥2 subject to 1Tβ = 1;
+end
+m ←argmink r(y, xk)
+return class(y) ←class(xm);
+
+
+===== PAGE 9 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+9
+Given parameter κ and training samples x(1)
+i , · · · , x(Ni)
+i
+of the i-th class, SNCSC
+i
+is
+formulated as the union of
+ Ni
+κ
+
+aﬃne hulls. Since the complexity of Algorithm 1 depends
+on the κ-combinations of training samples, Algorithm 1 is NP-hard. In NCSC-II, most
+of the aﬃne hulls are removed and the remaining ones deﬁne SNCSC-II
+i
+, based on Equation
+(4.15) as follows.
+
+
+
+SNCSC-II
+i
+= SNi
+m=1 Hi,m
+Hi,m =
+n
+V(x(m)
+i
+)β| β ∈Rκ and 1Tβ = 1
+o
+(4.16)
+By using the neighborhood representation, the computational complexity of Algo-
+rithm 2 is reduced to O(N). We note that the properties/deﬁnitions of (4.6), (4.11),
+(4.12), (4.13) and (4.14) in NCSC still hold in NCSC-II.
+4.5. Intrinsic Dimension Estimation. We argue that NCSC or NCSC-II with the
+ﬁne-tuned parameter is expected to be the closest in performance to NMC (Nearest
+Manifold Classiﬁer), which is believed to have the optimal classiﬁcation accuracy. Fur-
+thermore, we contend that the classiﬁcation accuracy of NCSC/NCSC-II is a function
+of Dc. We denote the function as f(Dc).
+We now have a scheme for estimating Dm of a labeled dataset. Dm is given on the
+assumption as follows.
+Dm = argmax
+Dc
+f(Dc).
+(4.17)
+Equation (4.17) gives rise to two observations. First, given a labeled dataset, Dm is
+estimated by NCSC/NSCS-II. The second is that when Dm is learned, we have a tuned
+NCSC/NCSC-II, which outperforms many of its rivals such as NN, NFL, NS.
+Note the NCSC/NCSC-II only has one parameter Dc (or equivalently, κ). This as-
+sumes that all the classes have the same (local) intrinsic dimension. We call a dataset
+homogeneous, if the data classes are of the same (local) dimension, and a dataset in-
+homogeneous, if the data classes are of diﬀerent dimension.
+For an inhomogeneous
+dataset, query samples can be classiﬁed by NCSC/NCSC-II if Dc is equal to the aver-
+age (rounded) intrinsic dimension.
+5. Experimental Results
+In this section, we apply the NCSC/NCSC-II to several publicly available image
+datasets. Note that the feature extraction usually serves as an important step for image
+classiﬁcation. Eﬀective features are beneﬁcial to improve the classiﬁcation accuracy.
+But it is not the focus of this study, thus, we keep the feature extraction simple.
+
+
+===== PAGE 10 =====
+
+10
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+In the following experiments, for feature extraction, we subtract the mean from each
+vectorized image and normalize the feature vectors to have a unit ℓ2-norm. Vectorization
+is carried out by concatenating the columns of each image.
+5.1. Evaluation of NCSC as Dimension Estimator.
+5.1.1. PICS Dataset. First, we present the results on the PICS/PES dataset [15]. The
+PICS/PES dataset is relatively small and contains 84 cropped facial images belonging
+to 12 subjects (7 images/subject × 12 subjects) with ﬁxed eye location and diﬀerent
+expressions. The image size is 241 × 181 pixels.
+Figure 2 shows the images of two subjects.
+Figure 2. Image examples of the PICS/PES dataset. First row: images
+of one subject. Second row: images of another subject.
+In order to get the classiﬁcation accuracy from suﬃcient tests, the experiment con-
+tains multiple rounds of classiﬁcations. In each round of classiﬁcation, we randomly
+select one image from each subject as the query samples (i.e., 1 image/subject × 12
+subjects). The remaining 6 images of the same subject are chosen as the training sam-
+ples (i.e., 6 images/subject × 12 subjects).
+Figure 3 gives the classiﬁcation rates of NCSC on the PICS/PES data with varying
+intrinsic dimension. Each classiﬁcation accuracy in Figure 3 is obtained as the classi-
+ﬁcation accuracy of 2016 query samples in 168 rounds (12 query images/round × 168
+rounds).
+After one round is complete, we randomly select the query and training samples
+for another round of classiﬁcations.
+After 168 rounds, the classiﬁcation accuracy is
+calculated. The classiﬁcation accuracy is given as follows.
+f(Dc) = w
+W
+(5.1)
+where w is the number of the correctly classiﬁed query samples and W is the total
+number of query samples. In this experiment, W = 2016.
+
+
+===== PAGE 11 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+11
+0
+1
+2
+3
+4
+5
+6
+0.83
+0.84
+0.85
+0.86
+0.87
+0.88
+0.89
+0.9
+0.91
+Intrinsic Dimension 
+ 
+Dc
+Classi¯cation Accuracy
+Figure 3. Classiﬁcation accuracy of NCSC on the PICS/PES dataset
+over varying Dc.
+Note that since the largest parameter κ of NCSC on the 72 training samples (6
+training images/subject × 12 subjects) is 6 and Dc = κ−1, the largest value of Dc is 5.
+In order to make a comprehensive comparison in Figure 3, we also give the classiﬁcation
+accuracy of NS. When Dc = 6, it actually means the result of NS with Ds = 6.
+In order to avoid unnecessary perturbations in the accuracies, the same random
+selections of training and query sets are preserved and repeated for diﬀerent Dc. It is
+clear that none of NN (Dc = 0), NFL (Dc = 1) and NS (Dc = 6) achieves the optimal
+classiﬁcation.
+According to the highest classiﬁcation accuracies in Figure 3, our estimate of the
+intrinsic dimension of the PICS/PES dataset is Dm = 4.
+5.1.2. ORL Dataset. Second, we give the experimental results on the ORL face dataset
+[16]. The dataset contains 400 images (10 images/subject × 40 subjects). The image
+size is 112 × 92 pixels. The dimension of the data manifold of each subject is believed
+to be larger than one since the images were taken at diﬀerent times, with variations in
+the lighting, facial expressions, facial details and poses.
+Figure 4 shows the image examples of one subject from the ORL dataset.
+Since the ORL dataset (400 images) is larger than the PICS/PES dataset (84 images),
+in order to avoid to the computational complexity problem of NCSC, we use NCSC-II
+for this experiment.
+In order to be able to estimate Dm, we set Ni = 9 for each class. In this setting, in
+one round of classiﬁcations, we have 360 training images (i.e., 9 training images/subject
+× 40 subjects) and 40 query images (i.e., 1 query image/subject × 40 subjects). After
+one round is completed, we randomly select the query and training samples for another
+round.
+
+
+===== PAGE 12 =====
+
+12
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+Figure 4. Image examples of a subject, with varying imaging conditions,
+such as illumination, facial expressions, details and orientations.
+The range of Dc = 0, · · · , 9 is traversed. Note that when Dc = 9, the result is actually
+the accuracy of NS with Ds = 9.
+Figure 5 shows the classiﬁcation accuracies of NCSC-II for the diﬀerent Dc. Each
+accuracy is obtained as the result of 8000 query samples from 200 classiﬁcation rounds
+(i.e., 40 query samples/round × 200 rounds). The classiﬁcation accuracy is given by
+Equation (5.1) with W = 8000.
+As in the ﬁrst classiﬁcation experiment, the random selections of training and query
+sets are preserved and repeated for classiﬁcations using diﬀerent Dc.
+Figure 5 shows that the highest classiﬁcation accuracy appears at Dc = 6.
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0.966
+0.968
+0.97
+0.972
+0.974
+0.976
+0.978
+0.98
+0.982
+0.984
+Intrinsic Dimension Dc
+ 
+Classi¯cation Accuracy
+Figure 5. Classiﬁcation accuracy on the ORL dataset for varying Dc.
+5.1.3. Comparison with Other Intrinsic Dimension Estimators. Some well-known di-
+mension estimators include MLE (Maximum Likelihood Estimation) [13], Correlation
+Dimension (hereafter referred to as Corr.Dim in this paper) [17, 18], PCA [19, 20] and
+their recent variations [21, 22, 14], etc. The statistical properties of these estimators,
+the best ways of evaluating them and the comprehensive comparisons of them are still
+open research areas.
+
+
+===== PAGE 13 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+13
+In this part, we make a brief comparison between NCSC/NCSC-II and other estima-
+tors of PCA, MLE and Corr.Dim.
+Among them, the PCA estimator, from its early proposal [19], to its later vari-
+ants [20], is based on the classical principle component analysis, in which the estimate
+of dimension is determined by the number of eigenvalues not less than a predeﬁned
+threshold.
+The Corr.Dim estimator is summarized as follows. Given a dataset {x1, · · · , xNi},
+the following function is deﬁned.
+C(r) =
+2
+Ni(Ni −1)
+Ni
+X
+i=1
+Ni
+X
+j=i+1
+H(r −∥xi −xj∥2)
+(5.2)
+where H(·) is a unit step function satisfying if υ > 0, then H(υ) = 1, otherwise,
+H(υ) = 0. The intrinsic dimension is estimated by plotting log C(r) against log r and
+calculating the slope of its linear part. Interested readers are referred to [17, 18] for
+more details.
+The MLE estimator determines its estimate from {x1, · · · , xNi} under the assumption
+that the closest k (where k is a ﬁxed number and k > 2) neighbors to a given point xi
+lie on the same manifold. The intrinsic dimension ˆCm is estimated as follows.
+
+
+
+
+
+
+
+
+
+
+
+
+
+ˆCk(xi) =
+"
+1
+k −1
+k−1
+X
+j=1
+logTk(xi)
+Tj(xi)
+#−1
+ˆCm =
+1
+Ni(k2 −k1 + 1)
+Ni
+X
+i=1
+k2
+X
+k=k1
+ˆCk(xi)
+(5.3)
+where Tk(xi) is the distance from xi to its k-th nearest neighbor. Interested readers are
+referred to [13] for more details.
+Table ?? gives the intrinsic dimensions estimated by PCA, MLE, Corr.Dim and
+NCSC/NCSC-II. Note the tabulated estimates are given as the average over all classes.
+The PCA estimate is an integer for each class but its class average can be fractional
+while MLE and Corr.Dim only give fractional estimates for each class.
+Since NCSC only gives integer estimates, for comparison purpose, we check the
+rounded estimates of PCA, MLE and Corr.Dim, namely 6 (PCA), 4 (MLE) and 6
+(Corr.Dim) for the PICS dataset. For the ORL dataset, the rounded estimates are 9
+(PCA), 4 (MLE) and 5 (Corr.Dim).
+It has been widely accepted that the PCA estimator is not satisfactory for nonlinear
+manifolds, such as face image datasets.
+From Table ??, it is easy to see that the
+estimates of MLE and Corr.Dim are much closer to ours than those of PCA. For the
+PICS dataset, the rounded estimate of MLE (Dc = 4) is equal to ours (by NCSC).
+
+
+===== PAGE 14 =====
+
+14
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+For the ORL dataset, the estimate of Corr.Dim (Dc = 5) is closer to ours (Dc = 6 by
+NCSC-II) than the estimate of MLE (Dc = 4).
+Table 1. Comparison of intrinsic dimension estimates by diﬀerent estimators.
+Dataset
+Estimator
+PCA
+MLE
+Corr.Dim
+NCSC (proposed)
+PICS
+6
+4.32
+5.55
+4 †
+ORL
+8.9250
+4.34
+5.09
+6 ‡
+† Estimated by NCSC.
+‡ Estimated by NCSC-II.
+5.2. Evaluation of NCSC as Classiﬁer. If the intrinsic dimension of a given dataset
+is accurately estimated, NCSC/NCSC-II using the estimate can outperform many of its
+rivals.
+In this experiment, we compare the classiﬁcation performance of NCSC/NCSC-II
+with other related classiﬁers. The classiﬁers are evaluated by classifying the samples of
+the MNIST dataset. The MNIST dataset of handwritten digits contains 60000 training
+images and 10000 test images [23]. The digit images have been size-normalized and
+centered in a ﬁxed-size image. The image size is 28 × 28 pixels. Figure 6 shows some
+examples.
+Figure 6. Examples of the MNIST dataset
+Since the MNIST dataset is quite large, we use NCSC-II rather than NCSC to classify
+the query samples. In this experiment, we use the 10% MNIST samples for evaluation.
+More speciﬁcally, the training set contains the ﬁrst 6000 images (600 images/class × 10
+classes) and the query set contains the ﬁrst 1000 images (100 images/class × 10 classes).
+In the experiment, a variety of classiﬁers are used to classify the above mentioned
+1000 query samples. The accuracies of the diﬀerent classiﬁers are compared. Since the
+NCSC/NCSC-II framework depends on the intrinsic dimension Dc, we use the estimator
+of MLE or Corr.Dim to ﬁrst estimate it.
+
+
+===== PAGE 15 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+15
+Table ?? gives the dimensions estimated from the 10 training class (each contains 600
+samples) by MLE and Corr.Dim. Since currently only the homogenous NCSC classiﬁer
+is our interest, we have the rounded average estimate of 4 (over the 10 classes) by Corr.
+Dim and 8 (over the 10 classes) by MLE.
+Table 2. Intrinsic dimension estimates by Corr.Dim and MLE.
+Class Index
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Corr.Dim*
+3.16
+2.58
+4.24
+3.78
+4.08
+4.43
+3.47
+3.54
+3.94
+3.43
+MLE†
+6.86
+4.46
+9.12
+8.75
+8.42
+7.89
+7.39
+7.08
+8.99
+7.35
+* The rounded average estimate of Corr.Dim over the 10 classes is 4.
+† The rounded average estimate of MLE over the 10 classes is 8.
+To obtain the classiﬁcation accuracies of related classiﬁers, we evaluate them on the
+uncorrupted query data and corrupted query data with the noise level ρ respectively
+equal to 10%, 20% and 30%.
+The corrupted pixels are uniformly chosen in a target image. Since an MNIST image
+sample contains 28×28 = 784 pixels, for the noise level ρ, the number of corrupted pixels
+is a rounded integer of 784 × ρ. The intensities of the corrupted pixels are uniformly
+distributed in {imin, · · · , imax}, where imin and imax are respectively the minimum and
+maximum intensity of the uncorrupted image. Figure 7 gives some MNIST samples and
+their corrupted versions.
+Figure 7. Some MNIST test samples and their corrupted versions with
+diﬀerent noise levels. First row: uncorrupted samples. Second row: cor-
+rupted samples with noise level ρ = 10%. Third row: corrupted samples
+with noise level ρ = 20%. Bottom row: corrupted samples with noise
+level ρ = 30%.
+Table 3 gives the accuracies of NN, NFL, NS and NCSC-II with Dc respectively
+equal to 1, 4 and 8 for classifying the 1000 query samples (100 query samples/class ×
+10 classes) respectively corrupted by diﬀerent noise levels.
+Note each training class contains 600 samples, which in fact are too many for NFL
+to deal with. In order to obtain the distance of a query sample to a given class, NFL
+computes the projection distances of a query sample to
+ 600
+2
+
+= 179700 feature lines.
+The computational cost is very high. Thus, we could not obtain in an acceptable time
+the classiﬁcation accuracy of NFL, which happens to be NCSC with Dc = 1.
+For
+
+
+===== PAGE 16 =====
+
+16
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+comparison purpose, we give the classiﬁcation accuracy of NCSC-II with Dc = 1, which
+is the fast version of NFL.
+We are particularly interested in the classiﬁcation accuracies of NCSC-II using the Dc
+respectively estimated by Corr.Dim and MLE, i.e., Dc = 4 and Dc = 8. Table 3 shows
+the results using the estimates by Corr.Dim and MLE. It is easy to see that NCSC-II
+using the estimate by MLE yields better classiﬁcation accuracies than those associated
+with Corr.Dim. It also shows that the highest accuracy (96.0%) is obtained by NCSC-II
+with the estimate by MLE (Dc = 8) on the uncorrupted MNIST data samples.
+From this point of view, we contend that for the MNIST dataset, the estimate by
+MLE is better than the estimate by Corr.Dim.
+The NS algorithm fails in this experiment, yielding the classiﬁcation accuracies not
+larger than 54.7%. As mentioned in previous sections, NS can be viewed as a high
+dimensional extreme of NCSC and NCSC-II. In this experiment on the MNIST dataset
+(600 × 10 training samples), the 10 subspaces (corresponding to the 10 training classes)
+employed by NS are intrinsically nearly 600 dimensional1.
+The intrinsic dimension
+is unnecessarily high and there is a high probability that the various subspaces have
+signiﬁcant overlaps. See Expression (4.11) for more on this issue.
+Furthermore, note, as another extreme, NN yields the second lowest accuracy in this
+experiment.
+Table 3. Comparison of classiﬁcation accuracies of several subspace-
+based classiﬁers.
+Noise Level
+0%
+10%
+20%
+30%
+NN
+92.3%
+91.6%
+91.9%
+91.6%
+NFL #
+—
+NCSC-II
+Dc = 1 †
+93.4%
+93.0%
+93.4%
+92.1%
+Dc = 4 (Corr.Dim)
+94.9%
+94.1%
+94.0%
+91.9%
+Dc = 8 (MLE) *
+96.0% ‡ 94.6%
+94.0%
+92.1%
+NS
+54.7%
+12.7%
+12.5%
+10.5%
+# Unable to obtain experimental results in an acceptable time.
+† Corresponding to the fast NFL classiﬁer, i.e., NCSC-II with κ =
+2.
+* Corresponding to the optimal classiﬁcation performance, using
+Dc estimated by MLE.
+‡ The highest classiﬁcation accuracy in this experiment.
+Table 3 supports to our claim that with appropriately estimated dimension param-
+eter, NCSC (or NCSC-II as demonstrated in this experiment) as a parameterized clas-
+siﬁer, can outperform its rivals. Its classiﬁcation accuracy depends on the accuracy of
+the estimated dimension.
+1The intrinsic dimension is equal to the rank of the matrix whose columns are the 600 training
+vectors of a target class.
+
+
+===== PAGE 17 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+17
+5.3. Comparison of Run Time. Table 4 gives the comparison of the run time of
+classifying one query sample by a variety of classiﬁers, including NN, NFL NS and
+NCSC-II, respectively on the MNIST data with a small training set of 6000 images,
+(i.e., 600 images/class × 10 classes) and a large training set of 60000 images (i.e., the
+complete MNIST training set of 10 classes, each approximately having 6000 images).2
+Table 4. Comparison of run time of diﬀerent classiﬁers.
+Traing Set Size
+Run Time (second)
+NN
+NS
+NFL
+NCSC-II
+Dc = 1
+Dc = 4
+Dc = 8
+6000
+0.05
+1.53
+> 35 minutes
+7.03
+8.47
+8.64
+60000
+0.49
+10.70
+> 50 hours
+70.70
+83.51
+88.32
+The classiﬁcations on the large training set yield a similar classiﬁcation accuracy
+comparison to that given in Table 3, where the classiﬁcation accuracies of NN and NS
+are less than those of NCSC respectively with Dc = 1, 4 and 8.3
+The run time in Table 4 is given as the average time of 100 independent classiﬁca-
+tions.4
+Among the evaluated classiﬁers, NFL is the most time-consuming.
+The time of
+classifying a query sample by NFL is larger than 35 minutes with the small training set
+and 50 hours with the large training set.
+Using the small training set, NCSC (with Dc = 1, 4 and 8) yields moderate run time
+between 7 −9 seconds. Using the large training set, whose size is 10 times that of the
+small training set, NCSC-II yields the run time between 70 −90 seconds.5 It is shown
+that the time complexity of NCSC-II is proportional to the size of training set.
+6. Conclusion
+We propose a novel classiﬁer, called NCSC, and a fast version NCSC-II. The proposed
+algorithms can be used as an intrinsic dimension estimator for a labeled dataset or a
+classiﬁer when the dimension parameter is given.
+The proposed NCSC/NCSC-II generalizes some classical classiﬁers including NN
+(Nearest Neighbor), NFL (Nearest Feature Line) and has a close relation to NS (Near-
+est Subspace). We proved that NN and NFL are two special cases of low-dimensional
+2 The environment for this experiment is MATLAB on an x64 PC with 32GB memory and an Intel
+CPU at 3.2 GHz.
+3 NS fails to accurately classify query samples, yielding a classiﬁcation accuracy of approximate 55%
+for the small training set and approximate 23% for the large training set.
+4In the run time experiments for NCSC-II, we assume that the neighborhood information of each
+training sample is obtained before classiﬁcation.
+5 With the help of parallel computing, the run time can be signiﬁcantly reduced for practical uses.
+
+
+===== PAGE 18 =====
+
+18
+LIANG LIAO, YANNING ZHANG, STEPHEN JOHN MAYBANK, ZHOUFENG LIU
+NCSC (with the dimension parameter Dc respectively equal to 0 and 1) while NS is
+closely associated with the highest dimensional NCSC.
+The NCSC framework is a constrained linear regression problem under the least
+squares principle. First, the regression coeﬃcients are regularized to ensure that the
+sum of all coeﬃcients is equal to 1. Second, the regression coeﬃcient vector is sparse
+under the assumption that the data manifold has a relatively low dimension.
+We use ℓ0-norm to ensure the sparsity of the coeﬃcient vector. Then, we deﬁne the
+constrained subspace dimension given the bound on the ℓ0-norm of coeﬃcient vector.
+We contend that as an approximation to the target data manifold, the constrained
+subspaces should all have a dimension equal to the manifold dimension in order to
+approximate the manifold more accurately.
+In order to reduce the computational complexity of NCSC, which depends heavily
+on the number of subsets of the training samples, we further propose a fast version of
+NCSC, called NCSC-II. Under the assumption that the nearest neighbors of a target
+data point of the same class can capture the local intrinsic dimension, NCSC-II employs
+a κ-neighbors representation to model the sparsity of coeﬃcient vector. Using the κ-
+neighbors representation, the computational complexity is signiﬁcantly reduced.
+We evaluate NCSC/NCSC-II respectively as an estimator and a classiﬁer on sev-
+eral publicly available datasets and compare the results of NCSC/NCSC-II with those
+obtained by the MLE, Corr.Dim estimators and the NN, NFL, NS classiﬁers.
+Experiments show NCSC/NCSC-II can serve either as an estimator or a classiﬁer with
+good performance. NCSC/NCSC-II can serve as a benchmark in terms of classiﬁcation
+accuracy to evaluate the performances of other estimators . On the other hand, when an
+appropriate dimension parameter is given, NCSC/NCSC-II outperforms a wide range
+of its subspace-based rivals.
+Acknowledgments
+This work was partly supported by the National Natural Science Foundation of
+China.
+References
+[1] G. E. Hinton, P. Dayan, and M. Revow, “Modeling the manifolds of images of handwritten digits,”
+IEEE Transactions on Neural Networks, vol. 8, pp. 65–74, 1997.
+[2] M. Turk and A. Pentland, “Eigenfaces for recognition,” Journal of Cognitive Neuroscience, vol. 3,
+no. 1, pp. 71–86, 1991.
+[3] D. Broomhead and M. Kirby, “The Whitney reduction network: A method for computing autoas-
+sociative graphs,” Neural Computation, vol. 13, no. 11, pp. 2595–2616, 2001.
+[4] J. Tenenbaum, V. Silva, and J. Langford, “A global geometric framework for nonlinear dimension-
+ality reduction,” Science, vol. 290, no. 5500, pp. 2319–2323, 2000.
+
+
+===== PAGE 19 =====
+
+NEAREST CONSTRAINED SUBSPACE CLASSIFIER
+19
+[5] D. L. Donoho and C. Grimes, “Hessian eigenmaps: Locally linear embedding techniques for high-
+dimensional data,” Proceedings of the National Academy of Sciences of the United States of Amer-
+ica, vol. 100, no. 10, p. 5591, 2003.
+[6] S. Roweis and L. Saul, “Nonlinear dimensionality reduction by locally linear embedding,” Science,
+vol. 290, no. 5500, pp. 2323–2326, 2000.
+[7] K. Weinberger and L. Saul, “Unsupervised learning of image manifolds by semideﬁnite program-
+ming,” in Proceedings of the 2004 IEEE Computer Society Conference on Computer Vision and
+Pattern Recognition, 2004. CVPR 2004., vol. 2.
+IEEE, 2004, pp. II–988.
+[8] Z. Zhang and H. Zha, “Principal manifolds and nonlinear dimensionality reduction via tangent
+space alignment,” Journal of Shanghai University (English Edition), vol. 8, no. 4, pp. 406–424,
+2004.
+[9] M. Belkin and P. Niyogi, “Laplacian eigenmaps and spectral techniques for embedding and cluster-
+ing,” in Advances in Neural Information Processing Systems 14.
+MIT Press, 2001, pp. 585–591.
+[10] S. Z. Li and J. Lu, “Face recognition using the nearest feature line method,” IEEE Transactions
+on Neural Networks, vol. 10, pp. 439–443, 1999.
+[11] T. Coleman and Y. Li, “A reﬂective newton method for minimizing a quadratic function subject
+to bounds on some of the variables,” SIAM Journal on Optimization, vol. 6, no. 4, pp. 1040–1058,
+1996.
+[12] W. M. Gill P.E. and M. Wright, Practical Optimization.
+London, UK: Academic Press, 1981.
+[13] E. Levina and P. J. Bickel, “Maximum likelihood estimation of intrinsic dimension,” in Advances in
+Neural Information Processing Systems 17, L. K. Saul, Y. Weiss, and l. Bottou, Eds., Cambridge,
+MA, December 2005, pp. 777–784.
+[14] K. Carter, R. Raich, and A. Hero, “On local intrinsic dimension estimation and its applications,”
+IEEE Transactions on Signal Processing, vol. 58, no. 2, pp. 650–663, 2010.
+[15] Stirling,
+“Psychological
+image
+collection
+at
+Stirling
+(PICS),”
+http://pics.psych.stir.ac.uk/2D face sets.htm.
+[16] AT&T, “The database of faces,” 2002 , http://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html.
+[17] P. Grassberger and I. Procaccia, “Measuring the strangeness of strange attractors,” Physica D:
+Nonlinear Phenomena, vol. 9, no. 1, pp. 189–208, 1983.
+[18] F. Camastra and A. Vinciarelli, “Estimating the intrinsic dimension of data with a fractal-based
+method,” IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 24, no. 10, pp.
+1404–1407, 2002.
+[19] K. Fukunaga and D. Olsen, “An algorithm for ﬁnding intrinsic dimensionality of data,” IEEE
+Transactions on Computers, vol. 100, no. 2, pp. 176–183, 1971.
+[20] J. Bruske and G. Sommer, “Intrinsic dimensionality estimation with optimally topology preserving
+maps,” IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 20, no. 5, pp. 572–
+575, 1998.
+[21] A. massoud Farahmand, C. Szepesv´ari, and J. Audibert, “Manifold-adaptive dimension estima-
+tion,” in Proceedings of the 24th international conference on Machine learning, 2007, pp. 265–272.
+[22] M. Fan, H. Qiao, and B. Zhang, “Intrinsic dimension estimation of manifolds by incising balls,”
+Pattern Recognition, vol. 42, no. 5, pp. 780–787, 2009.
+[23] Y. LeCun and C. Cortes, “The MNIST database of handwritten digits,”
+http://yann.lecun.com/exdb/mnist/.

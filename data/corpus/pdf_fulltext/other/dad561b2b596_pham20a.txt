@@ -1,0 +1,1711 @@
+SOURCE: C:\Users\Garrett\Downloads\pham20a.pdf
+NAME: pham20a.pdf
+SHA256: dad561b2b596ffdeb19f1c33c7d5c194c89440b992722293d50bf1177d4d9b94
+TOPIC: other
+PAGES_IN_MANIFEST: 10
+EXTRACTED_CHARS: 37355
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Khiem Pham * 1 Khang Le * 1 Nhat Ho 2 Tung Pham 1 3 Hung Bui 1
+Abstract
+We provide a computational complexity analysis
+for the Sinkhorn algorithm that solves the entropic
+regularized Unbalanced Optimal Transport (UOT)
+problem between two measures of possibly differ-
+ent masses with at most n components. We show
+that the complexity of the Sinkhorn algorithm
+for ﬁnding an ε-approximate solution to the UOT
+problem is of order e
+O(n2/ε). To the best of our
+knowledge, this complexity is better than the best
+known complexity upper bound of the Sinkhorn
+algorithm for solving the Optimal Transport (OT)
+problem, which is of order e
+O(n2/ε2). Our proof
+technique is based on the geometric convergence
+rate of the Sinkhorn updates to the optimal dual
+solution of the entropic regularized UOT problem
+and scaling properties of the primal solution. It
+is also different from the proof technique used
+to establish the complexity of the Sinkhorn algo-
+rithm for approximating the OT problem since the
+UOT solution does not need to meet the marginal
+constraints of the measures.
+1. Introduction
+The Optimal Transport (OT) problem has a long history
+in mathematics and operation research, originally used to
+ﬁnd the optimal cost to transport masses from one distri-
+bution to the other distribution (Villani, 2003). Over the
+last decade, OT has emerged as one of the most important
+tools to solve interesting practical problems in statistics and
+machine learning (Ho et al., 2017; Arjovsky et al., 2017;
+Courty et al., 2017; Srivastava et al., 2018; Peyr´e & Cuturi,
+2019). Recently, the Unbalanced Optimal Transport (UOT)
+problem between two measures of possibly different masses
+has been used in several applications in computational biol-
+*Equal contribution
+1VinAI Research 2Department of EECS,
+University of California, Berkeley 3Faculty of Mathematics, Me-
+chanics and Informatics, Hanoi University of Science, Vietnam
+National University.
+Correspondence to: Nhat Ho <minhn-
+hat@berkeley.edu>.
+Proceedings of the 37 th International Conference on Machine
+Learning, Online, PMLR 119, 2020. Copyright 2020 by the au-
+thor(s).
+ogy (Schiebinger et al., 2019), computational imaging (Lee
+et al., 2019), deep learning (Yang & Uhler, 2019) and ma-
+chine learning and statistics (Frogner et al., 2015; Janati
+et al., 2019a).
+The UOT problem is a regularized version of Kantorovich
+formulation which places penalty functions on the marginal
+distributions based on some given divergences (Liero et al.,
+2018). When the two measures are the probability distribu-
+tions, the standard OT is a limiting case of the UOT. Under
+the discrete setting of the OT problem where each probabil-
+ity distribution has at most n components, the OT problem
+can be recast as a linear programming problem. The bench-
+mark methods for solving the OT problem are interior-point
+methods of which the most practical complexity is e
+O(n3)
+developed by (Pele & Werman, 2009). Recently, (Lee & Sid-
+ford, 2014) used Laplacian linear system algorithms to im-
+prove the complexity of interior-point methods to e
+O(n5/2).
+However, the interior-point methods are not scalable when
+n is large.
+In order to deal with the scalability of computing the
+OT, (Cuturi, 2013) proposed to regularize its objective func-
+tion by the entropy of the transportation plan, which results
+in the entropic regularized OT. One of the most popular
+algorithms for solving the entropic regularized OT is the
+Sinkhorn algorithm (Sinkhorn, 1974), which was shown by
+(Altschuler et al., 2017) to have a complexity of e
+O(n2/ε3)
+when used to approximate the OT within an ε-accuracy.
+In the same article, (Altschuler et al., 2017) developed
+a greedy version of the Sinkhorn algorithm, named the
+Greenkhorn algorithm, that has a better practical perfor-
+mance than the Sinkhorn algorithm. Later, the complexity of
+the Greenkhorn algorithm was improved to e
+O(n2/ε2) by a
+deeper analysis in (Lin et al., 2019b). In order to accelerate
+the Sinkhorn and Greenkhorn algorithms, (Lin et al., 2019a)
+introduced Randkhorn and Gandkhorn algorithms that have
+complexity upper bounds of O(n7/3/ε4/3). These com-
+plexities are better than those of Sinkhorn and Greenkhorn
+algorithms in terms of the desired accuracy ε. A different
+line of algorithms for solving the OT problem is based on
+primal-dual algorithms. These algorithms include acceler-
+ated primal-dual gradient descent algorithm (Dvurechensky
+et al., 2018), accelerated primal-dual mirror descent algo-
+rithm (Lin et al., 2019b), and accelerated primal-dual coordi-
+nate descent algorithm (Guo et al., 2019). These primal-dual
+
+
+===== PAGE 2 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+algorithms all have complexity upper bounds of e
+O(n2.5/ε),
+which are better than those of Sinkhorn and Greenkhorn
+algorithms in terms of ε. Recently, (Jambulapati et al., 2019;
+Blanchet et al., 2018) developed algorithms with complexity
+upper bounds of e
+O(n2/ε), which are believed to be optimal,
+based on either a dual extrapolation framework with area-
+convex mirror mapping or some black-box and specialized
+graph algorithms. However, these algorithms are quite difﬁ-
+cult to implement. Therefore, they are less competitive than
+Sinkhorn and Greenkhorn algorithms in practice.
+Our Contribution. While the complexity theory for OT has
+been rather well-understood, that for UOT is still nascent.
+In the paper, we establish the complexity of approximating
+UOT between two discrete measures with at most n compo-
+nents. We focus on the setting when the penalty functions
+are Kullback-Leiber (KL) divergences. Similar to the en-
+tropic regularized OT, in order to account for the scalability
+of computing UOT, we also consider an entropic version
+of UOT, which we refer to as entropic regularized UOT.
+The Sinkhorn algorithm is widely used to solve the entropic
+regularized UOT (Chizat et al., 2016); however, its complex-
+ity for approximating the UOT has not been studied. Our
+contribution is to prove that the Sinkhorn algorithm has a
+complexity of
+O
+τ(α + β)n2
+ε
+log(n)
+
+log(∥C∥∞) + log(log(n))
++ log
+1
+ε
+
+,
+where C is a given cost matrix, α, β are total masses of the
+measures, and τ is a regularization parameter with the KL
+divergences in the UOT problem. This complexity is close
+to the probably optimal one by a factor of logarithm of n
+and 1/ε.
+The main difference between ﬁnding an ε-approximation
+solution for OT and UOT by the Sinkhorn algorithm is that
+the Sinkhorn algorithm for OT knows when it is close to the
+solution because of the constraints on the marginals, while
+the UOT does not have that advantage. Despite lacking that
+useful property, the Sinkhorn algorithm for UOT enjoys
+more freedom in its updates resulting in some interesting
+equations that relate the optimal value of the primal objec-
+tive function of UOT to the masses of two measures (see
+Lemma 4). Those equations together with the geometric
+convergence rate of the dual solution of the UOT prove the
+almost optimal convergence of Sinkhorn algorithm to an
+ε-approximation solution of the UOT.
+Organization. The remainder of the paper is organized as
+follows. In Section 2, we provide a setup for the regular-
+ized UOT with KL divergences in primal and dual forms,
+respectively. Based on the dual form, we show that the
+dual solution has a geometric convergence rate in Section 3.
+We also show in Section 3 that the Sinkhorn algorithm for
+the UOT has a complexity of order ˜O(n2/ε). Section 4
+presents some empirical results conﬁrming the complexity
+of the Sinkhorn algorithm. Finally, we conclude in Sec-
+tion 5 while deferring the proofs of remaining results in the
+supplementary material.
+Notation. We let [n] stand for the set {1, 2, . . . , n} while
+Rn
++ stands for the set of all vectors in Rn with nonnega-
+tive components for any n ≥2. For a vector x ∈Rn and
+1 ≤p ≤∞, we denote ∥x∥p as its ℓp-norm and diag(x)
+as the diagonal matrix with x on the diagonal. The natu-
+ral logarithm of a vector a = (a1, ..., an) ∈Rn is denoted
+log a = (log a1, ..., log an). 1n stands for a vector of length
+n with all of its components equal to 1. ∂xf refers to a par-
+tial gradient of f with respect to x. Lastly, given the dimen-
+sion n and accuracy ε, the notation a = O (b(n, ε)) stands
+for the upper bound a ≤C · b(n, ε) where C is independent
+of n and ε. Similarly, the notation a = e
+O(b(n, ε)) indi-
+cates the previous inequality may depend on the logarithmic
+function of n and ε, and where C > 0.
+2. Unbalanced Optimal Transport with
+Entropic Regularization
+In this section, we present the primal and dual forms of
+the entropic regularized UOT problem and deﬁne an ε-
+approximation for the solution of the unregularized UOT.
+For any two positive vectors a = (a1, . . . , an) ∈Rn
++ and
+b = (b1, . . . , bn) ∈Rn
++, the UOT problem takes the form
+minX∈Rn×n
++
+f(X) where
+f(X) := ⟨C, X⟩+ τKL(X1n||a)
+(1)
++ τKL(X⊤1n||b).
+Here, C is a given cost matrix, X is a transportation plan,
+τ > 0 is a given regularization parameter, and the KL
+divergence between vectors x and y is deﬁned as
+KL(x∥y) :=
+n
+X
+i=1
+xi log
+xi
+yi
+
+−xi + yi.
+When a⊤1n = b⊤1n and τ →∞, the UOT problem be-
+comes the standard OT problem. Similar to the original OT
+problem, the exact computation of UOT is expensive and not
+scalable in terms of the number of supports n. Inspired by
+the recent success of the entropic regularized OT problem
+as an efﬁcient approximation of the OT problem, we also
+consider the entropic version of the UOT problem (Frogner
+et al., 2015) , which we refer to as entropic regularized UOT,
+of ﬁnding minX∈Rn×n
++
+g(X), where
+g(X) := ⟨C, X⟩−ηH(X) + τKL(X1n||a)
++τKL(X⊤1n||b).
+(2)
+
+
+===== PAGE 3 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Here, η > 0 is a given regularization parameter and H(X)
+is an entropic regularization given by
+H(X) := −
+n
+X
+i,j=1
+Xij(log(Xij) −1).
+(3)
+For each η > 0, we can check that the entropic regularized
+UOT problem is strongly convex in X. Therefore, it is
+convenient to solve for the optimal solution of the entropic
+regularized UOT and uses it to approximate the original
+value of UOT.
+Deﬁnition 1. For any ε > 0, we call X an ε-approximation
+transportation plan if the following holds
+⟨C, X⟩+ τKL(X1n||a) + τKL(X⊤1n||b)
+≤
+D
+C, b
+X
+E
++ τKL( b
+X1n||a) + KL( b
+X⊤1n||b) + ε,
+where b
+X is an optimal transportation plan for the UOT
+problem (1).
+We aim to develop an algorithm to obtain ε-approximation
+transportation plan for the UOT problem (1). In order to
+do that, we consider the Fenchel-Legendre dual form of the
+entropic regularized UOT, which is given by
+max
+u,v∈Rn −F ∗(−u) −G∗(−v) −η
+X
+i,j
+exp
+ui + vj −Cij
+η
+
+,
+where the functions F ∗(.) and G∗(.) take the following
+forms:
+F ∗(u) = max
+z∈Rn z⊤u −τKL(z||a) = τ
+D
+eu/τ, a
+E
+−a⊤1n,
+G∗(v) = max
+x∈Rn x⊤v −τKL(x||b) = τ
+D
+ev/τ, b
+E
+−b⊤1n.
+Since a and b are given non-negative vectors, ﬁnding the
+optimal solution for the above objective is equivalent to
+ﬁnding the optimal solution for the following objective
+min
+u,v∈Rn h(u, v) := η
+n
+X
+i,j=1
+exp
+ui + vj −Cij
+η
+
++ τ
+D
+e−u/τ, a
+E
++ τ
+D
+e−v/τ, b
+E
+.
+(4)
+Problem (4) is referred to as the dual entropic regularized
+UOT.
+3. Complexity Analysis of Approximating
+Unbalanced Optimal Transport
+In this section, we provide a complexity analysis of the
+Sinkhorn algorithm for approximating UOT solution. We
+start with some notations and useful quantities followed by
+the lemmas and main theorems.
+3.1. Notations and Assumptions
+We ﬁrst denote Pn
+i=1 ai = α, Pn
+j=1 bj = β. For each
+u, v ∈Rn, its corresponding optimal transport in the
+dual form (4) is denoted by B(u, v), where B(u, v) :=
+diag(eu/η) e−C
+η diag(ev/η). The corresponding solution
+in (2) is denoted by X = B(u, v). Let a = B(u, v)1n,
+b = B(u, v)⊤1n and Pn
+i,j=1 Xij = x.
+Let (uk, vk) be the solution returned at the k-th iteration
+of the Sinkhorn algorithm and (u∗, v∗) be the optimal so-
+lution of (4). Following the above scheme, we also deﬁne
+Xk, ak, bk, xk and X∗, a∗, b∗, x∗correspondingly. Ad-
+ditionally, we deﬁne b
+X to be the optimal solution of the
+unregularized objective (1) and Pn
+i,j=1 b
+Xij = bx.
+Different from the standard OT problem, the optimal solu-
+tions of the entropic regularized UOT and our complexity
+analysis overall also depend on the masses α, β and the KL
+regularization parameter τ. Given that, we will assume the
+following simple and standard regularity conditions through-
+out the paper.
+Regularity Conditions:
+(A1) α, β, τ are positive constants.
+(A2) C is a matrix of non-negative entries.
+Before presenting the main theorem and analysis, we deﬁne
+some quantities that will be used in our analysis and quantify
+their magnitudes under the above regularity conditions.
+List of Quantities:
+R = max
+n
+∥log(a)∥∞, ∥log(b)∥∞
+o
++ max
+
+log(n), 1
+η ∥C∥∞−log(n)
+
+,
+(5)
+∆k = max
+n
+∥uk −u∗∥∞, ∥vk −v∗∥∞
+o
+,
+(6)
+Λk = τ
+
+τ
+τ + η
+k
+R.
+(7)
+S = 1
+2(α + β) + 1
+2 +
+1
+4 log(n),
+(8)
+T =
+α + β
+2
+ 
+log
+α + β
+2
+
++ 2 log(n) −1
+
++ log(n) + 5
+2,
+(9)
+U = max
+n
+S + T, 2ε, 4ε log(n)
+τ
+, 4ε(α + β) log(n)
+τ
+o
+. (10)
+As we shall see, the quantities ∆k and Λk are used to es-
+tablish the convergence rate of (uk, vk). We now consider
+the order of R, S and T. Since the order of the penalty
+function ηH(X) is O(η log(n)) and should be small for a
+good approximation, η is often chosen such that η log(n) is
+sufﬁciently small (see our choice of η = ε
+U in Theorem 2).
+
+
+===== PAGE 4 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Algorithm 1 UNBALANCED SINKHORN(C, ε)
+Input: k = 0 and u0 = v0 = 0 and η = ε/U
+while k ≤
+
+τU
+ε + 1
+h
+log(8ηR
+
++ log(τ(τ + 1)) + 3 log( U
+ε )
+i
+do
+ak = B(uk, vk)1n.
+bk = B(uk, vk)⊤1n.
+if k is even then
+uk+1 =
+uk
+η + log (a) −log
+ ak ητ
+η + τ
+vk+1 = vk
+else
+vk+1 =
+vk
+η + log (b) −log
+ bk ητ
+η + τ
+uk+1 = uk.
+end if
+k = k + 1.
+end while
+Output: B(uk, vk).
+Therefore, we can assume the dominant factor in the second
+term of R is 1
+η∥C∥∞. If α = Pn
+i=1 ai is a positive con-
+stant, then we can expect that ai is as small as O(n−κ) for a
+constant κ ≥1. In this case, ∥log(a)∥∞= O(log(n)).
+Overall, we can assume that R = O
+  1
+η∥C∥∞
+
+and if
+α, β and τ are positive constants, then S = O
+ 1
+
+and
+T = O
+ log(n)
+
+.
+3.2. Sinkhorn Algorithm
+The Sinkhorn algorithm (Chizat et al., 2016) alternatively
+minimizes the dual function in (4) with respect to u and v.
+Suppose we are at iteration k + 1 for k ≥0 and k even, by
+setting the gradient to 0 we can see that given ﬁxed vk, the
+update uk+1 that minimizes the function in (4) satisﬁes
+exp
+ 
+uk+1
+i
+η
+!
+n
+X
+j=1
+exp
+ 
+vk
+j −Cij
+η
+!
+= exp
+ 
+−uk+1
+i
+τ
+!
+ai.
+Multiplying both sides by exp
+
+uk
+i
+η
+
+, we get:
+exp
+uk+1
+i
+η
+
+ak
+i = exp
+uk
+i
+η
+
+exp
+ 
+−uk+1
+i
+τ
+!
+ai.
+Similarly with uk ﬁxed and k is odd:
+exp
+vk+1
+j
+η
+
+bk
+j = exp
+ 
+vk
+j
+η
+!
+exp
+ 
+−
+vk+1
+j
+τ
+!
+bj.
+These equations translate to the pseudocode of Algorithm
+1, in which we have included our stopping condition stated
+in Theorem 2. We now present the main theorems.
+Theorem 1. For any k ≥0, the update (uk+1, vk+1) from
+Algorithm 1 satisﬁes the following bound
+∆k+1 ≤Λk,
+(11)
+where ∆k and Λk are deﬁned in (6) and (7), respectively.
+Remark 1. Theorem 1 establishes a geometric convergence
+rate for the dual solution (uk, vk) under ℓ∞norm. Its ge-
+ometric convergence is similar to the work of (S´ejourn´e
+et al., 2019) while it is different from the work of (Chizat
+et al., 2016), which used the Thompson metric. The differ-
+ence between the result of Theorem 1 and that in (S´ejourn´e
+et al., 2019) is that we obtain a speciﬁc upper bound for the
+convergence rate of the Sinkhorn updates, which depends
+explicitly on the number of components n and all other pa-
+rameters of masses and penalty functions. The convergence
+rate of Theorem 1 plays an important role in the complexity
+analysis of the Sinkhorn algorithm in the next theorem.
+Theorem 2. Under the regularity conditions (A1-A2), with
+R and U deﬁned in (5) and (10) respectively, for η =
+ε
+U
+and
+k ≥1 +
+τU
+ε + 1
+
+log(8ηR
+
++ log(τ(τ + 1))
++ 3 log(U
+ε )
+
+,
+the update Xk from Algorithm 1 is an ε-approximation of
+the optimal solution b
+X of (1).
+The next corollary sums up the complexity of Algorithm 1.
+Corollary 1. Under conditions (A1-A2) and assume that
+R = O
+
+1
+η∥C∥∞
+
+, S = O(1) and T = O(log(n)). Then
+the complexity of Algorithm 1 is
+O
+τ(α + β)n2
+ε
+log(n)
+
+log(∥C∥∞) + log(log(n))
++ log
+1
+ε
+
+.
+Proof of Corollary 1. By the assumptions on the order of
+R, S, T, we have
+R = O(1
+η ∥C∥∞), S = O(α + β), T = O((α + β) log(n)).
+Plugging the above results into the deﬁnition of U in (10),
+we ﬁnd that
+U = O(S) + O(T) + εO(log(n)) = O((α + β) log(n)).
+Overall, we obtain
+k = O
+τ(α + β) log(n)
+ε
+
+log(∥C∥∞) + log(log(n))
++ log
+1
+ε
+
+.
+By multiplying the above bound of k with O(n2) arithmetic
+operations per iteration, we obtain the desired ﬁnal com-
+plexity of the Sinkhorn algorithm as being claimed in the
+conclusion of the corollary.
+
+
+===== PAGE 5 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Remark 2. Since α, β and τ are positive constants, we
+obtain the complexity e
+O
+ n2/ϵ
+
+as stated in the abstract.
+In comparison to the best known OT’s complexity of the
+similar order of n, i.e., (Dvurechensky et al., 2018; Lin
+et al., 2019b), our complexity for the UOT is better by a
+factor of ε. Meanwhile, among the practical algorithms
+for OT which have complexity of the order of n7/3, i.e.,
+Gankhorn and Randkhorn algorithms (Lin et al., 2019a),
+our bound is better by a factor of n1/3.
+3.3. Proof of Theorem 1
+The analysis of Sinkhorn algorithm for approximating un-
+balanced optimal transport is different from that of optimal
+transport, since a and b need not be probability measures.
+Our proof of Theorem 1 requires the geometric convergence
+rate of (uk, vk) and an upper bound on the supremum norm
+of the optimal dual solution (u∗, v∗). The latter result is
+presented in Lemma 3. Before stating that result formally,
+we need the following lemmas.
+Lemma 1. The optimal solution (u∗, v∗) of dual entropic
+regularized UOT (4) satisﬁes the following equations:
+u∗
+τ = log(a) −log(a∗), and v∗
+τ = log(b) −log(b∗).
+Proof. Since (u∗, v∗) is a ﬁxed point of the updates in the
+Algorithm 1, we get
+u∗=
+u∗
+η + log(a) −log(a∗)
+
+ητ
+η + τ .
+This directly leads to the stated equality for u∗, and that for
+v∗can be obtained similarly.
+Lemma 2. Assume that the regularity conditions (A1-A2)
+hold. Then, the following are true:
+(a)
+ log
+a∗
+i
+ak
+i
+
+−u∗
+i −uk
+i
+η
+ ≤max
+1≤j≤n
+|v∗
+j −vk
+j |
+η
+,
+(b)
+ log
+ 
+b∗
+j
+bk
+j
+!
+−v∗
+j −vk
+j
+η
+ ≤max
+1≤i≤n
+|u∗
+i −uk
+i |
+η
+.
+The proof is given in the supplementary material.
+Lemma 3. The sup norms of the optimal solution ∥u∗∥∞
+and ∥v∗∥∞are bounded by:
+max{∥u∗∥∞, ∥v∗∥∞} ≤τR,
+where R is deﬁned in equation (5).
+Proof. We start with the equations for the solution u∗in
+Lemma 1, i.e., we have
+u∗
+i
+τ = log(ai) −log
+
+
+n
+X
+j=1
+exp
+u∗
+i + v∗
+j −Cij
+η
+
+,
+which can be rewritten as
+u∗
+i
+1
+τ + 1
+η
+
+= log(ai) −log
+
+
+n
+X
+j=1
+exp
+v∗
+j −Cij
+η
+
+.
+The second term in the above display can be lower bounded
+as follows
+log
+" n
+X
+j=1
+exp
+v∗
+j −Cij
+η
+#
+≥log(n) + min
+1≤j≤n
+v∗
+j −Cij
+η
+
+≥log(n) −∥v∗∥∞
+η
+−∥C∥∞
+η
+.
+Additionally, we also have
+log
+" n
+X
+j=1
+exp
+v∗
+j −Cij
+η
+#
+≤log(n) + max
+1≤j≤n
+v∗
+j −Cij
+η
+
+≤log(n) + ∥v∗∥∞
+η
+.
+Collecting the above results, we ﬁnd that
+
+log
+
+
+n
+X
+j=1
+exp
+v∗
+j −Cij
+η
+
+
+
+≤∥v∗∥∞
+η
++ max
+
+log(n), ∥C∗∥∞
+η
+−log(n)
+
+.
+Hence, we obtain that
+|u∗
+i |
+1
+τ + 1
+η
+
+≤| log(ai)| + ∥v∗∥∞
+η
++
+max
+
+log(n), ∥C∗∥∞
+η
+−log(n)
+
+.
+By choosing an index i such that |u∗
+i |
+=
+∥u∗∥∞
+and
+combining
+with
+the
+fact
+that
+| log(ai)|
+≤
+max{∥log(a)∥∞, ∥log(b)∥∞}, we have
+∥u∗∥∞
+1
+τ + 1
+η
+
+≤∥v∗∥∞
+η
++ R.
+WLOG assume that ∥u∗∥∞≥∥v∗∥∞. Then, we obtain the
+stated bound in the conclusion.
+Proof of Theorem 1
+We ﬁrst consider the case when k is
+even. From the update of uk+1 in Algorithm 1, we have:
+uk+1
+i
+=
+uk
+i
+η + log ai −log ak
+i
+ ητ
+τ + η
+=
+uk
+i
+η + [log(ai) −log(a∗
+i )] +
+h
+log(a∗
+i ) −log(ak
+i )
+i
+ητ
+τ + η .
+
+
+===== PAGE 6 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Using Lemma 1, the above equality is equivalent to
+uk+1
+i
+−u∗
+i =
+
+η log
+a∗
+i
+ak
+i
+
+−(u∗
+i −uk
+i )
+
+τ
+τ + η .
+Using Lemma 2, we get
+uk+1
+i
+−u∗
+i
+ ≤max
+1≤j≤n
+vk
+j −v∗
+j
+
+τ
+τ + η .
+This leads to ∥uk+1 −u∗∥∞≤
+τ
+τ+η∥vk −v∗∥∞. Similarly,
+we obtain ∥vk −v∗∥∞≤
+τ
+τ+η∥uk−1 −u∗∥∞. Combining
+the two inequalities yields
+∥uk+1 −u∗∥∞≤
+
+τ
+τ + η
+2
+∥uk−1 −u∗∥∞.
+Repeating all the above arguments alternatively, we have
+∥uk+1 −u∗∥∞≤
+
+τ
+τ + η
+k+1
+∥v0 −v∗∥∞
+=
+
+τ
+τ + η
+k+1
+∥v∗∥∞.
+Note that vk+1 = vk for k even. Therefore, we ﬁnd that
+∥vk+1 −v∗∥∞≤
+τ
+τ + η ∥uk−1 −u∗∥∞
+≤
+
+τ
+τ + η
+k
+∥v∗∥∞.
+These two results lead to ∆k+1 ≤
+
+τ
+τ+η
+k
+∥v∗∥∞. Simi-
+larly, for k odd we obtain ∆k+1 ≤
+
+τ
+τ+η
+k
+∥v∗∥∞. Thus
+the above inequality is true for all k. Using the fact that
+∥v∗∥∞≤max{∥u∗∥∞, ∥v∗∥∞} and Lemma 3, we obtain
+the conclusion of Theorem 1.
+3.4. Proof of Theorem 2
+The proof is based on the upper bound for the convergence
+rate in Theorem 1 and an upper bound for the solutions bx
+and x∗of functions in equations (1) and (2), respectively,
+which are direct consequences of the following lemmas.
+Lemma 4. Assume that the function g attains its minimum
+at X∗, then
+g(X∗) + (2τ + η)x∗= τ(α + β).
+(12)
+Similarly, assume that f attains its minimum at b
+X, then
+f( b
+X) + 2τbx = τ(α + β),
+(13)
+where Pn
+i,j=1 X∗= x∗and Pn
+i,j=1 b
+X = bx.
+Both equations in Lemma 4 establish the relationships be-
+tween the optimal solutions of functions in equations (1)
+and (2) with other parameters. Those relationships are very
+useful for analysing the behaviour of the optimal solution
+of UOT, because the UOT does not have any conditions on
+the marginals as the OT does. Consequences of Lemma 4
+include Corollary 2 which provides the upper bounds for bx
+and x∗as well as bounds for the entropic functions in the
+proof of Theorem 2. The key idea of the proof surprisingly
+comes from the fact that the UOT solution does not have
+to meet the marginal constraints. We note that equation
+(12) could also be proved by using the ﬁxed point equations
+in Lemma 1 as in (Janati et al., 2019b). Here we offer an
+alternative proof that can be applied to the unregularized
+case as well. We now present the proof of Lemma 4.
+Proof. Consider the function g(tX∗), where t ∈R+,
+g(tX∗) = ⟨C, tX∗⟩+ τKL(tX∗1n∥a)
++ τKL((tX∗)⊤1n∥b) −ηH(tX∗).
+For the KL term of g(tX∗), we have:
+KL(tX∗1n∥a)
+=
+n
+X
+i=1
+(ta∗
+i ) log
+ta∗
+i
+ai
+
+−
+n
+X
+i=1
+(ta∗
+i ) +
+n
+X
+i=1
+ai
+=
+n
+X
+i=1
+(ta∗
+i )
+
+log
+a∗
+i
+ai
+
++ log(t)
+
+−tx∗+ α
+= t
+n
+X
+i=1
+
+a∗
+i log
+a∗
+i
+ai
+
+−x∗+ ai
+
++ (1 −t)α
++ x∗t log(t)
+= tKL(X∗1n∥a) + (1 −t)α + x∗t log(t).
+Similarly, we get
+KL(t(X∗)⊤1n∥b) = tKL
+ (X∗)⊤1n∥b
+
++ (1 −t)β + x∗t log(t).
+For the entropic penalty term, we ﬁnd that
+−H(tX∗) =
+n
+X
+i,j=1
+tX∗
+ij
+ log(tX∗
+ij) −1
+
+=
+X
+i,j
+tX∗
+ij
+ log(X∗
+ij) −1
+
++ x∗t log(t)
+= −tH(X∗) + x∗t log(t).
+Putting all results together, we obtain
+g(tX∗) = tg(X∗) + τ(1 −t)(α + β)
++ (2τ + η)x∗t log(t).
+
+
+===== PAGE 7 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Taking the derivative of g(tX∗) with respect to t,
+∂g(tX∗)
+∂t
+= g(X∗) −τ(α + β) + (2τ + η)x∗(1 + log(t)).
+The function g(tX∗) is well-deﬁned for all t ∈R+. We
+know that g(tX∗) attains its minimum at t = 1. Replace
+t = 1 into the above equation, we obtain
+g(X∗) −τ(α + β) + (2τ + η)x∗= 0
+g(X∗) + (2τ + η)x∗= τ(α + β).
+The second claim is proved in the same way.
+Corollary 2. Assume that conditions (A1-A2) hold and
+η log(n) is sufﬁciently small. We have the following bounds
+on x∗and bx:
+(a)
+x∗≤
+1
+2 +
+η log(n)
+2τ −2η log(n)
+
+(α + β) +
+1
+6 log(n),
+(b)
+bx ≤α + β
+2
+.
+We defer the proof of Corollary 2 to the appendix. Next, we
+use the condition for k in Theorem 2 to bound some relevant
+quantities at the k-th iteration of the Sinkhorn algorithm.
+Lemma 5. Assume that the regularity conditions (A1-A2)
+hold and k satisﬁes the inequality in Theorem 2. The follow-
+ing are true
+(a)
+Λk−1 ≤
+η2
+8(τ + 1),
+(b)
+|xk −x∗| ≤3
+η ∆k min
+
+x∗, xk	
+,
+(c)
+xk ≤S,
+where S is deﬁned in equation (8).
+We are now ready to construct a proof for Theorem 2.
+Proof of Theorem 2
+From the deﬁnitions of f and g, we
+have
+f(Xk) −f( b
+X)
+= g(Xk) + ηH(Xk) −g( b
+X) −ηH( b
+X)
+= g(Xk) + ηH(Xk) −g( b
+X) −ηH( b
+X) −g(X∗) + g(X∗)
+≤
+h
+g(Xk) −g(X∗)
+i
++ η
+h
+H(Xk) −H( b
+X)
+i
+,
+(14)
+since g(X∗) −g( b
+X) ≤0, as X∗is the optimal solution of
+function (2). The above two terms can be bounded sepa-
+rately as follows:
+Upper Bound of H(Xk) −H( b
+X).
+We ﬁrst show the following inequalities
+x −x log(x) ≤H(X) ≤2x log(n) + x −x log(x) (15)
+for any X that Xij ≥0 and x = P
+ij Xij.
+Indeed, rewriting −H(X) as
+−H(X) = x
+h
+n
+X
+i,j=1
+Xij
+x log
+Xij
+x
+
+−1
+i
++ x log(x),
+and using −2 log(n) ≤Pn
+i,j=1
+Xij
+x log
+
+Xij
+x
+
+≤0, we
+thus obtain equation (15).
+Now apply the lower bound of (15) to −H( b
+X)
+−H( b
+X) ≤bx log(bx) −bx
+≤max
+
+0, α + β
+2
+
+log(α + β
+2
+) −1
+	
+≤α + β
+2
+log(α + β
+2
+) −α + β
+2
++ 1,
+where the second inequality is due to x log x −x being
+convex and 0 ≤bx ≤1
+2(α + β) by Corollary 2 and the third
+inequality is due to α+β
+2
+
+log( α+β
+2 ) −1
+
++ 1 ≥0.
+Similarly, apply the upper bound of equation (15) to H(Xk)
+H(Xk) ≤2xk log(n) + xk −xk log(xk)
+≤2xk log(n) + 1
+≤
+
+α + β + 1 +
+1
+2 log(n)
+
+log(n) + 1,
+where the last inequality is due to Lemma 5(c). By combin-
+ing the two results, we have
+H(Xk) −H( b
+X) ≤T,
+(16)
+where T is deﬁned in equation (9).
+Upper Bound of g(Xk) −g(X∗).
+WLOG we assume that k is odd. At step k −1 of Algorithm
+1, we ﬁnd uk by minimizing the dual function (4) given
+a and ﬁxed vk−1, and simply keep vk = vk−1. Hence,
+Xk = B(uk, vk) is the optimal solution of
+min
+X∈Rn×n
++
+gk(X) := ⟨C, X⟩−ηH(X)
++ τKL(X1n||a) + τKL(X⊤1n||bk),
+where bk = exp
+
+vk
+τ
+
+⊙
+
+(Xk)T 1n
+
+with ⊙denoting
+element-wise multiplication.
+Denote Pn
+i=1 bk
+i = βk. By Lemma 4,
+gk(Xk) = τ
+ α + βk
+−(2τ + η)xk,
+g(X∗) = τ
+ α + β
+
+−(2τ + η)x∗.
+
+
+===== PAGE 8 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+Writing g(Xk) −g(X∗)
+=
+
+g(Xk) −gk(Xk)
+
++
+
+gk(Xk) −g(X∗)
+
+, following some derivations using the
+above equations of gk(Xk) and g(X∗) and the deﬁnitions
+of g(Xk) and gk(Xk), we get
+g(Xk) −g(X∗) =
+h
+−(2τ + η)(xk −x∗)
+i
++ τ
+" n
+X
+j=1
+bk
+j log
+ 
+bk
+j
+bj
+!#
+.
+(17)
+By part (b) of Lemma 5, the ﬁrst term is bounded by
+(2τ + η) 3
+η∆kxk.
+Note that bk
+j = exp
+
+vk
+j
+τ
+
+bk
+j and bj = exp
+ v∗
+j
+τ
+
+b∗
+j. Use
+part (b) of Lemma 2, we ﬁnd that
+log
+ 
+bk
+j
+bj
+!
+=
+"
+−log
+ 
+b∗
+j
+bk
+j
+!#
++ 1
+τ (vk
+j −v∗
+j ),
+log
+ 
+bk
+j
+bj
+! ≤
+2
+η ∆k
+
++
+1
+τ ∆k
+
+=
+2
+η + 1
+τ
+
+∆k.
+Note that bk
+j ≥0 for all j. The above inequality leads to
+
+n
+X
+j=1
+bk
+j log
+ 
+bk
+j
+bj
+!
+≤
+
+
+n
+X
+j=1
+bk
+j
+
+max
+1≤j≤n
+log
+ 
+bk
+j
+bj
+!
+≤xk
+2
+η + 1
+τ
+
+∆k.
+We have
+g(Xk) −g(X∗) ≤[(2τ + η) + 3(2τ + η)]
+∆k
+η
+
+xk
+≤8(τ + 1)
+Λk−1
+η
+
+S,
+where the ﬁrst inequality is obtained by combining the
+bounds for two terms of (17) while the second inequality
+results from the fact that η = ε
+U ≤
+ε
+2ε = 1
+2 with U deﬁned
+in (10), part (c) of Lemma 5, and Theorem 1.
+Using part (a) of Lemma 5, this leads to
+g(Xk) −g(X∗) ≤ηS.
+(18)
+Combining (14), (16), (18) and the fact that η = ε
+U ≤
+ε
+S+T ,
+we get
+f(Xk) −f( b
+X) ≤ηS + ηT ≤ε.
+As a consequence, we obtain the conclusion of Theorem 2.
+4. Experiments
+In this section, we provide empirical evidence to illustrate
+our proven complexity on both synthetic data and real im-
+ages. In both examples, we vary ε such that it is small
+relative to the minimum value of the unregularized UOT
+function in equation (1) which is computed in advance by
+using the cvxpy library (Agrawal et al., 2018) with the split-
+ting conic solver option. We then report the two k values:
+• The ﬁrst k, denoted by kf, follows the stopping rule in
+Algorithm 1.
+• The second k, denoted by kc, is deﬁned as the minimal
+kc such that for all later known iterations k′ ≥kc in the
+experiment, Algorithm 1 returns an ε-approximation
+solution of the UOT problem.
+4.1. Synthetic Data
+For the simulated example, we choose n = 100 and τ = 5.
+The elements of the cost matrix C are drawn uniformly
+from the closed interval [1, 50] while those of the marginal
+vectors a and b are drawn uniformly from [0.1, 1] and then
+normalized to have masses 2 and 4, respectively. By varying
+ε from 1.0 to 10−4 (here we uniformly vary log( 1
+ε) in the
+corresponding range for visualization purpose), we follow
+the scheme presented in the beginning of the section, and
+report values of kf and kc in Figure 1.
+0
+2
+4
+6
+8
+6
+8
+10
+12
+14
+16
+18
+log iteration
+log kf
+log kc
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+ratio
+kf / kc
+log (1/epsilon)
+Figure 1. Comparison between kc and kf on the synthetic data
+when varying ε from 1 to 10−4 (and η from 3.7(10)−2 to
+3.7(10)−6 as computed from Theorem 2). The optimal value
+here is f( b
+X) = 17.28, yielding a relative error from 5.8(10)−2
+to 5.8(10)−6. Both x-axes represent log( 1
+ε); the y-axis of the left
+plot is the natural logarithm of the numbers of iteration (i.e. kf, kc)
+and the y-axis of the right plot is the ratio between them.
+Figure 1 shows the log values of kf, kc stated above when
+varying ε. When ε becomes smaller, the left plot indicates
+that the gap between kf and kc becomes narrower, while
+the right plot shows that the ratio kf
+kc decreases ( kf
+kc ≈18 at
+ε = 1, going down to about 8 at ε = 10−4). We hypothesize
+from this trend that our bound becomes more and more
+accurate as ε approaches 0.
+
+
+===== PAGE 9 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+4.2. MNIST Data
+For the MNIST dataset1, we follow similar settings in
+(Dvurechensky et al., 2018; Altschuler et al., 2017). In
+particular, the marginals a, b are two ﬂattened images in
+a pair and the cost matrix C is the matrix of ℓ1 distances
+between pixel locations. We also add a small constant 10−6
+to each pixel with intensity 0, except we do not normalize
+the marginals. We average the results over 10 randomly
+chosen image pairs and plot the results in Figure 2. The
+results on MNIST dataset conﬁrm our theoretical results on
+the bound of k in Theorem 2. It also shows that the smaller
+ε in the approximation, the closer the empirical result to the
+theoretical result.
+1
+2
+3
+4
+5
+2.1
+2.2
+2.3
+2.4
+2.5
+2.6
+log iteration
+log kf
+log kc
+1
+2
+3
+4
+5
+18
+20
+22
+24
+26
+28
+30
+ratio
+kf / kc
+epsilon
+Figure 2. Comparison between log(kf) and log(kc) on MNIST
+when varying ε from 5 to 0.5. We used higher ε to keep the
+relative error similar to the ﬁrst experiment, due to a higher optimal
+value (among 10 chosen pairs, the minimum was 117.524 and the
+maximum was 459.297.)
+4.3. A Further Analysis for Synthetic Data
+In order to investigate how challenging it is to improve the
+theoretical bound for the number of required iterations, we
+carry out a deeper analysis on the synthetic example. In
+particular, we set η = 0.5, τ = 5 and compute the ratios
+∥vk−v∗∥∞
+∥uk+1−u∗∥∞and ∥uk−1−u∗∥∞
+∥vk−v∗∥∞
+for even k in range [0, 100]
+and plot them in Figure 3. As has been proved in Theorem 1,
+these ratios are no less than τ+η
+τ . The main reason for
+this choice is that these differences are used to construct
+bounds for many key quantities in lemmas and theorems.
+These ratios, which are extremely close to 1.1 for most
+of the iterations, are consistent with the ratio τ+η
+τ
+= 1.1.
+Consequently, it is difﬁcult to improve our inequalities in
+Theorem 1.
+5. Discussion
+In this paper, we prove the near-optimal upper bound of
+order e
+O(n2/ε) of the complexity of the Sinkhorn algorithm
+for approximating the unbalanced optimal transport prob-
+lem. That complexity is better than the complexity of the
+1http://yann.lecun.com/exdb/mnist/
+0
+20
+40
+60
+80
+100
+iteration
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+ratio
+||v k −v * ||∞
+||u k + 1 −u * ||∞
+||u k −1 −u * ||∞
+||v k −v * ||∞
+τ + η
+τ
+Figure 3. The ratios as observed empirically remain close to our
+geometric factor for most of the iterations.
+Sinkhorn algorithm for approximating the OT problem. In
+our analysis, some inequalities might not be tight, since we
+prefer to keep them in simple forms for easier presentation.
+These sub-optimalities perhaps lead to the inclusion of the
+logarithmic terms of ε and n in our complexity upper bound
+of the Sinkhorn algorithm. We now discuss a few future
+directions that can serve as natural follow-ups of our work.
+First, our analysis could be used in the multi-marginal case
+of UOT by applying Algorithm 1 repeatedly to every pair
+of marginals. Second, since the UOT barycenter problem
+has found several applications in recent years (Janati et al.,
+2019a; Schiebinger et al., 2019), it is desirable to establish
+the complexity analysis of algorithms for approximating it.
+Finally, similar to the OT problem, the Sinkhorn algorithm
+for solving UOT also suffers from the curse of dimensional-
+ity, namely, when the supports of the measures lie in high
+dimensional spaces. An important direction is to study efﬁ-
+cient dimension reduction scheme with the UOT problem
+and optimal algorithms for solving it.
+
+
+===== PAGE 10 =====
+
+On Unbalanced Optimal Transport: An Analysis of Sinkhorn Algorithm
+References
+Agrawal, A., Verschueren, R., Diamond, S., and Boyd, S.
+A rewriting system for convex optimization problems.
+Journal of Control and Decision, 5(1):42–60, 2018.
+Altschuler, J., Weed, J., and Rigollet, P. Near-linear time ap-
+proximation algorithms for optimal transport via sinkhorn
+iteration. In Advances in Neural Information Processing
+Systems, pp. 1964–1974, 2017.
+Arjovsky, M., Chintala, S., and Bottou, L. Wasserstein gen-
+erative adversarial networks. In International conference
+on machine learning, pp. 214–223, 2017.
+Blanchet, J., Jambulapati, A., Kent, C., and Sidford, A. To-
+wards optimal running times for optimal transport. ArXiv
+Preprint: 1810.07717, 2018.
+Chizat, L., Peyr´e, G., Schmitzer, B., and Vialard, F. Scaling
+algorithms for unbalanced transport problems. ArXiv
+Preprint: 1607.05816, 2016.
+Courty, N., Flamary, R., Tuia, D., and Rakotomamonjy, A.
+Optimal transport for domain adaptation. IEEE Transac-
+tions on Pattern Analysis and Machine Intelligence, 39
+(9):1853–1865, 2017.
+Cuturi, M. Sinkhorn distances: Lightspeed computation
+of optimal transport. In Advances in Neural Information
+Processing Systems, pp. 2292–2300, 2013.
+Dvurechensky, P., Gasnikov, A., and Kroshnin, A. Com-
+putational optimal transport: Complexity by accelerated
+gradient descent is better than by Sinkhorn’s algorithm. In
+International conference on machine learning, pp. 1367–
+1376, 2018.
+Frogner, C., Zhang, C., Mobahi, H., Araya, M., and Poggio,
+T. A. Learning with a wasserstein loss. In Advances in
+Neural Information Processing Systems, pp. 2053–2061,
+2015.
+Guo, W., Ho, N., and Jordan, M. I. Accelerated primal-dual
+coordinate descent for computational optimal transport.
+ArXiv Preprint: 1905.09952, 2019.
+Ho, N., Nguyen, X., Yurochkin, M., Bui, H., Huynh, V.,
+and Phung, D. Multilevel clustering via Wasserstein
+means. In Proceedings of the International Conference
+on Machine Learning, 2017.
+Jambulapati, A., Sidford, A., and Tian, K. A direct eO(1/ε)
+iteration parallel algorithm for optimal transport. ArXiv
+Preprint: 1906.00618, 2019.
+Janati, H., Cuturi, M., and Gramfort, A. Wasserstein regu-
+larization for sparse multi-task regression. In AISTATS,
+2019a.
+Janati, H., Cuturi, M., and Gramfort, A. Spatio-temporal
+alignments: Optimal transport through space and time.
+arXiv preprint arXiv:1910.03860, 2019b.
+Lee, J., Bertrand, N. P., and Rozell, C. J. Parallel unbalanced
+optimal transport regularization for large scale imaging
+problems. arXiv preprint arXiv:1909.00149, 2019.
+Lee, Y. T. and Sidford, A. Path ﬁnding methods for linear
+programming: Solving linear programs in eO(
+√
+rank)
+iterations and faster algorithms for maximum ﬂow. In
+FOCS, pp. 424–433. IEEE, 2014.
+Liero, M., Mielke, A., and Savar´e, M. I. Optimal entropy-
+transport problemsand a new Hellinger–Kantorovich dis-
+tance between positive measures. Inventiones Mathemati-
+cae, 211:969–1117, 2018.
+Lin, T., Ho, N., and Jordan, M. I. On the acceleration
+of the Sinkhorn and Greenkhorn algorithms for optimal
+transport. ArXiv Preprint: 1906.01437, 2019a.
+Lin, T., Ho, N., and Jordan, M. I. On efﬁcient optimal
+transport: An analysis of greedy and accelerated mirror
+descent algorithms. ArXiv Preprint: 1901.06482, 2019b.
+Pele, O. and Werman, M. Fast and robust earth mover’s
+distance. In ICCV. IEEE, 2009.
+Peyr´e, G. and Cuturi, M. Computational optimal transport.
+Foundations and Trends R⃝in Machine Learning, 11(5-6):
+355–607, 2019.
+Schiebinger, G. et al. Optimal-transport analysis of single-
+cell gene expression identiﬁes developmental trajectories
+in reprogramming. Cell, 176:928–943, 2019.
+S´ejourn´e, T., Feydy, J., Vialard, F.-X., Trouv´e, A., and
+Peyr´e, G. Sinkhorn divergences for unbalanced optimal
+transport. arXiv preprint arXiv:1910.12958, 2019.
+Sinkhorn, R. Diagonal equivalence to matrices with pre-
+scribed row and column sums. Proceedings of the Ameri-
+can Mathematical Society, 45(2):195–198, 1974.
+Srivastava, S., Li, C., and Dunson, D. Scalable Bayes via
+barycenter in Wasserstein space. Journal of Machine
+Learning Research, 19(8):1–35, 2018.
+Villani, C. Topics in Optimal Transportation. American
+Mathematical Society, 2003.
+Yang, K. D. and Uhler, C. Scalable unbalanced optimal
+transport using generative adversarial networks. In ICLR,
+2019.

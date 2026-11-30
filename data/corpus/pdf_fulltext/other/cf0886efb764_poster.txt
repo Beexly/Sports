@@ -1,0 +1,194 @@
+SOURCE: C:\Users\Garrett\Downloads\poster.pdf
+NAME: poster.pdf
+SHA256: cf0886efb76469aae8867faac86605ded2298c034cdcd7db4fbd39d5c6c2ccee
+TOPIC: other
+PAGES_IN_MANIFEST: 1
+EXTRACTED_CHARS: 4318
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+~450 players  
+Reinforcement Learning of Optimal Strategies
+in Fantasy Football
+What is DFS (Daily Fantasy Sports):
+not Depth-first search J
+• Daily fantasy sports are a subset of fantasy sport 
+games.
+• Participants compete against others by building a 
+team of professional athletes from a particular league 
+while remaining under a salary cap.
+• Earn points based on the actual performance metrics 
+of players in real-world competitions. 
+How to Play:
+An example for Draftkings (DFS platform)
+• Select 9 players
+– 1 x Quarterback
+– 2 x Running back
+– 3 x Wide receiver
+– 1 x Tight end
+– 1 x Flex (RB, WR or TE)
+– 1 x Team defense
+• Salary cap of 9 players combined is $50,000 
+Our Challenges:
+Easy to play, hard to win…
+• Draftkings itself uses machine learning to assign 
+salary, aiming to create equal values across players.
+• Individual performance prediction using ML is bad.
+– Avg. error is ~5 pts, while avg. score is ~9 pts.
+• Each player only plays 10-15 games per season, so 
+there is limited data available.
+Provide artificially 
+generated unique 
+tournament 
+environment at each 
+learning iteration
+Constraints: 
+-Keep the match-up while 
+player duplication is not 
+allowed in each environment
+Data Collection
+We scraped and 
+cleaned statistical data 
+from the 2014-2016 
+NFL seasons.  Per 
+season there are 17 
+weeks of game data. 
+web-scraping
+•
+Game log
+•
+Player stats
+•
+Team defense stats
+•
+Snap count
+•
+Vegas money line
+•
+Fantasy salary 
+assigned
+•
+Fantasy points 
+prediction
+•
+Fantasy points actual
+Tournament 
+Environment
+To overcome limited data 
+availability, we constructed 
+thousands of artificial 
+weeks consisting of 
+individual games from 
+other weeks across all three 
+seasons, assumed all 
+games played across weeks 
+were independent of each 
+other. 
+s
+~40 players  
+s’
+a
+High Salary?
+High Pred?
+High Value?
+(value = Pred/salary)
+QB
+RB
+WR
+TE
+DST
+Generate 20 line-up 
+using Genetic 
+algorithm
+binary encoding with 
+1000 pop, 100 generations
+Constraints:
+-Salary < 50k w/ 9 players
+-Stacking strategy
+-Penalize selecting players 
+from same team
+Optimization
+Create 20 unique line-ups 
+which maximize sum of 
+prediction while meeting 
+given constraints. Used 
+genetic algorithm to 
+provide randomness
+Line-up
+$
+Reward
+Agent
+Update Q based,
+20,000 iterations
+(total 400,000 line-up)
+Leveraged AWS with parallel 
+computing algorithm structure
+Why Q-learning?
+•
+Previous action is 
+dependent to the future 
+action.
+•
+Reward can be determined 
+only at final status.
+•
+Flexible to more complex 
+actions going forward.
+Q
+Three types of Reward
+[1] Median pts of 20 line-ups
+Evaluate general performance
+[2] ROI on double-up
+Assuming 135 points is cut-
+line of winning the 
+tournament, calculate ROI
+[3] Max pts of 20 line-ups
+Evaluate GPP performance 
+Q-Learning & Outcome
+What if we played 20,000, what we could’ve learn from that experience.
+[BEST policy for Double-Up tournament] 122% ROI
+QB(Value)+RB(Value)+WR(Pred)+TE(Value)+DST(Value)
+[WORST policy for Double-Up tournament] 87% ROI
+QB(Salary)+RB(Salary)+WR(Value)+TE(Value)+DST(Pred)
+[BEST policy for GPP tournament] 177 highest point average
+QB(Pred)+RB(Pred)+WR(Salary)+TE(Pred)+DST(Value)
+[WORST policy for GPP tournament] 162 highest pts.
+QB(Salary)+RB(Value)+WR(Value)+TE(Salary)+DST(Salary)
+Limitations & Next Steps
+How to improve further
+v Limitation of existing model
+– Assumed tournament winning cut-off
+– Decisions are too simple
+– Use outsourced player projection
+– Used only 20 line-up
+v Performance improvement direction
+– Add more sophisticated actions using stats 
+(player, team, opponents, weather, etc.)
+– Continue improving with weekly game results
+– Generate more line-ups (100+) with player 
+ownership control
+– Improve/adjust fitness function for genetic 
+algorithm
+– Use average (or median) projection from multiple 
+experts
+CS221 AI project | Young Gun You, Warren MacDonald
+∆35%p
+Warren MacDonald 
+macdow@stanford.edu
+YoungGun You 
+younggun@stanford.edu
+Contact Us
+Q value iteration by policy
+Best vs Worst comparison
+15pts
+Our Objective:
+Find a way to win the tournament!
+• Median value of the score of
+tournament participants is 129.
+• To win double-up tournament,
+we need ~135 points.
+• The ultimate goal is to find an optimal strategy for 
+building a team of 9 players that maximizes ROI. 

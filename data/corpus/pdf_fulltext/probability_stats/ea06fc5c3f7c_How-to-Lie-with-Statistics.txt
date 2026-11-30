@@ -1,0 +1,4220 @@
+SOURCE: C:\Users\Garrett\Downloads\How-to-Lie-with-Statistics.pdf
+NAME: How-to-Lie-with-Statistics.pdf
+SHA256: ea06fc5c3f7c7fed521d53e837ed866bd31a328a992dd21cf3ac9a12f4c02df1
+TOPIC: probability_stats
+PAGES_IN_MANIFEST: 141
+EXTRACTED_CHARS: 159911
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+S
+tatistics
+How to Lie with
+By
+DARRELL   HUFF
+Pictures by IRVING GELS
+
+
+===== PAGE 2 =====
+
+How to Lie with
+By
+DARRELL
+HUFF
+Pictures by LRVING GElS
+w· W' NORTON & COl\·fPANY· INC· New York
+
+
+===== PAGE 3 =====
+
+
+
+===== PAGE 4 =====
+
+Contents
+Acknowledgments
+6
+Introduction
+'1
+1.
+The Sample with the Built-in Bias
+II
+2.
+The Well·Chosen Average
+27
+3.
+The Little Figures That Are Not There
+37
+4.
+Much Ado about Practically Nothing
+53
+5.
+The Gee-Whiz Graph
+60
+6.
+The One-Dimensional Picture
+66
+7.
+The Semiattached Figure
+74
+8.
+Post Hoc Rides Again
+87
+9.
+How to Statisticulate
+100
+10.
+How to Talk Back to a Statistic
+122
+
+
+===== PAGE 5 =====
+
+Acknowledgments
+THE PRETIY little
+jn~tances of bumbling and chicanery
+with which this book is peppered have been gathered
+widely and not without assistance. Following an appeal
+of mine through the American Statistical Association, a
+number of professional statIsticians-who, believe me, de-
+plore the misuse of statistIcs as heartily as anyone alive-
+sent me items from their own collections. These people,
+I guess, will be just as glad to remain nameless here. I
+found valuable specimens in a number of books too, pri-
+marily these: Business Statistics, by Martin A. Brumbaugh
+and Lester S. Kellogg; Gauging Public Opinion, by Hadley
+Cantril; Graphtc Presentation. by Willard Cope Brinton;
+Practical Business Statistics, by Frederick E. Croxton and
+Dudley J. Cowden; Basic Statistics, by George Simpson
+and Fritz Kafka; and Elementary Statistical Methods, by
+Helen M. Walker.
+6
+
+
+===== PAGE 6 =====
+
+Introduction
+"THERE·s a xpighty lot of crime around here,- said my
+father-in-law a little while after he moved from Iowa to
+California. And so there was-in the newspaper he read.
+It is one that overlooks no crime in its own area and has
+been known to give more attention to an Iowa murder
+than was given by the principal daily in the region in
+which it took place.
+My father-in-Iaw's conclusion was statistical in an in-
+7
+
+
+===== PAGE 7 =====
+
+I
+BOW TO LIE WITH STATISTICS
+fonnal way. It was based on a sample, a remarkably biased
+one. Like many a more sophisticated statistic it was guilty
+of semiattachment: It assumed that newspaper space
+given to crime reporting is a measure of crime rate.
+A few winters ago a dozen investi~ators independently
+reported figures on antihistamine pills. Each showed that
+a considerable percentage of colds cleared up after treat-
+ment. A great fuss ensued, at least in the advertisements,
+and a medical-product boom was on. It was based on an
+eternally springing hope and also on a curious refusal to
+look past the statistics to a fact that has been known for
+a long time. As Henry G. Felsen, a humorist and no medi-
+ca! authority, pointed out quite a while ago, proper treat-
+ment will cure a cold in seven days, but left to itself a cold
+will hang on for a week.
+So it is with much that you read and hear. Averages
+and relationships and trends and graphs are not always
+what they seem. There may be more in them than meets
+the eye, and there may be a good deal less.
+The secret language of statistics, so appealing in a fact-
+minded culture, is employed to sensationalize, inflate,
+confuse, and oversimplify. Statistical methods and statis-
+tical terms are necessary in reporting the mass data of
+social and economic trends, business conditions, "opinion"
+polls, the census. But without writers who use the words
+with honesty and understanding and readers who know
+what they mean, the result can only be semantic nonsense.
+In popular writing on scientific matters the abused statis~
+tic is almost crowding out the picture of the white-jacketed
+
+
+===== PAGE 8 =====
+
+INTRODUCTION
+9
+hero laboring overtime without time-and~a-half in an ill·
+lit laboratory. Like the "little dash of powder, little pot
+of paint," statistics are making many an important fact
+"look like what she ain't." A wen-~~p'p~~ statistic is
+better than Hitler's "big lie"; it misleads, yet it cannot be
+e.i.~¢ on you.
+This book IS a sort of primer in ways to use statistics to
+deceive. It may seem altogether too much like a manual
+for sWindlers. Perhaps I can justify it in the manner of the
+retired burglar whose published reminiscences amounted
+to a graduate course in how to pick a lock and mume a
+footfall: The crooks already know these tricks; honest
+men must learn them in self·defense.
+
+
+===== PAGE 9 =====
+
+to
+HOW TO LIE WITH STATISTICS
+
+
+===== PAGE 10 =====
+
+CHAPTER 1
+The Sample with
+the Built...in Bias
+"THE
+AVERAGE Yaleman, Class of "24," Time magazinE'
+noted once, commenting on something in the New York
+Sun, rcmakes $25,111 a year:'
+Well, good for himI
+But wait a minute. What does this impressive figure
+mean? Is it, as it appears to be, evidence that if you send
+your boy to Yale you won't have to work in your old age
+and neither will heP
+Two things about the figure stand out at first suspicious
+glance. It is surprisingly precise. It is quite improbably
+salubrious.
+There is small likelihood that the averagp. income of any
+far-8ung group is ever going to be known down to the
+dollar. It is not particularly probable that you know your
+II
+
+
+===== PAGE 11 =====
+
+HOW TO LIE wmJ STATISTICS
+own income for last year so precisely as that unless it was
+all derived from salary. And $25,000 incomes are not often
+all salary; people in that bracket are likely to have weD-
+scattered investments.
+Furthennore, this lovely average is undoubtedly calcu-
+lated from the amounts the Yale men said they earned.
+Even if they had the honor system in New Haven in '24,
+we cannot be sure that it works so well after a quarter of
+a century that all these reports are honest ones. Some
+people when asked their incomes exaggerate out of vanity
+or optimism. Others minimize, especially, it is to be feared,
+on income-tax returns; and having done this may hesitate
+to contradict themselves on any other paper. Who knows
+what the revenuers may seeP It is poSSible that these two
+tendencies, to boast and to understate, cancel each other
+out, but it is unlikely. One tendency may be far stronger
+than the other, and we do not know which one.
+We have begun then to account for a figure that com-
+mon sense tells us can hardly represent the truth. Now
+let us put our finger on the likely source of the biggest
+error, a source that can produce $25,111 as the "average
+income» of some men whose actual average may well be
+nearer half that amount.
+
+
+===== PAGE 12 =====
+
+THE SAMPLE wmI THE Sun.T-IN BIAS
+13
+This is the sampling procedure, which is the heart of the
+greater part of the statistics you meet on all sorts of sub-
+jects. Its basis is simple enough, although its refinements
+in practice have led into all sorts of by-ways, some less
+than respectable. If you have a barrel of beans, some red
+and some white, there is only one way to find out exactly
+how many of each color you have: Count 'em. However,
+you can find out approximately how many are red in m~ch
+easier fashion by pulling out a handful of beans and count-
+ing just those, figuring that the proportion will be the same
+all through the barrel. If your sample is large enough and
+selected properly, it will represent the whole well enough
+for most purposes. If it is not, it may be far less accurate
+than an intelligent guess and have nothing to recommend
+it but a spurious air of scientific precision. It is sad truth
+that conclusions from such samples, biased or too small or
+both, lie behind much of what we read or think we know.
+The report on the Yale men comes from a sample. We
+can be pretty sure of that because reason tells us that no
+one can get hold of all the living members of that class of
+'24. There are bound to be many whose addresses are un·
+known twenty-five years lat~r.
+
+
+===== PAGE 13 =====
+
+HOW TO LIE WITH STATISTICS
+And) of those whose addresses are known, many win not
+reply to a questionnaire, particularly a rather personal
+one. With §ome kinds of mail questionnaire, a .five or ten
+per cent response is quite high. This one should have
+done better than that. but nothing like one hundred per
+cent.
+So we find that the income figure is based on a sample
+composed of all class members whose addresses are known
+and who replied to the questionnaire. Is this a representa-
+tive sample? That is, can this group be assumed to be
+equal in income to the unrepresented group. those who
+cannot be reached or who do not reply?
+Who are the little lost sheep down in the Yale rolls as
+"address unknown"? Are they the big-income eamers-
+the Wall Street men, the corporation directors, the manu·
+facturing and utility executives? No; the addresses of
+the rich will not be hard to come by. Many of the most
+prosperous members of the class can be found through
+Who's Who in America and other reference volumes even
+if they have neglected to keep in touch with the alumni
+office. It is a good guess that the lost names are those of
+
+
+===== PAGE 14 =====
+
+THE SAMPLE WITH THE Bun.T-IN BIAS
+15
+the men who. twenty-Bve years or so after becoming Yale
+bachelors of arts. have not fulfilled any shining promise.
+They are clerks, mechanics, tramps, unemployed alco-
+holics. barely surviving writers and artists . . . people of
+whom it would take half a dozen or more to add up to an
+income of $25,111. These men do not so often register at
+class reunions, if only because they cannot afford the trip.
+~rartyoor little Ia.tn1s
+S~olfve Jost otU"way
+Who are those who chucked the questionnaire into the
+nearest wastebasket? We cannot be so sure about these.
+but it is at least a fair guess that many of them are just
+not making enough money to brag about. They are a
+little like the fellow who found a note clipped to his first
+pay check suggesting that he consider the amount of his
+salary confldential and not material for the interchange of
+office confidences. "Don't worry." he told the boss. "I'm
+lust as ashamed of it as you are:"
+
+
+===== PAGE 15 =====
+
+16
+HOW TO LIE WITH STATISTICS
+It becomes pretty clear that the sample has omitted two
+groups most likely to depress the average. The $25,111
+figure is beginning to explain itself. If it is a true figure
+for anything it is one merely for that special group of the
+class of '24 whose addresses are known and who are willing
+to stand up and tell how much they earn. I£ven that re--
+quires an asswnption that the gentlemen are telling the
+truth.
+Such an asswnption is not to be made lightly. Experi-
+ence from one breed of sampling study, that called market
+research, suggests that it can hardly ever be made at all.
+A house-to.house survey purporting to study magazine
+readership was once made in which a key question was:
+What magazines does your household read? When the
+results were tabulated and analyzed it appeared that a
+great many people loved Harper's and not very many read
+True Story. Now there were publishers' figures around at
+the time that showed very clearly that True Story had
+more millions of circulation than Harper'8 had hundreds
+of thousands. Perhaps we asked the wrong kind of people,
+the designers of the survey said to themselves. But no,
+the questions had been asked in all sorts of neighborhoods
+all around the country. The only reasonable conclusion
+then was that a good many of the respondents, as people
+are called when they answer such questions, had not told
+the truth. About all the survey had uncovered was snob-
+bery.
+In the end it was found that if you wanted to know
+what certain people read it was no use asking them. You
+
+
+===== PAGE 16 =====
+
+THE SAMPLE WITH THE BUILT-IN BIAS
+r'J
+could learn a good deal more by going to their houses and
+saying you wanted to buy old magazines and what could
+be had? Then all you had to do was count the Yale Re..
+views and the Love Romances. Even that dubious device.
+of course. does not tell you what people read, only what
+they have been exposed to.
+Similarly, the next time you learn from your reading
+that the average American (you hear a good deal about
+him these days, most of it faintly improbable) brushes his
+teeth 1.02 times a day-a figure I have just made up. but
+it may be as good as anyolltl t:lst:'s-ask yourself a ques-
+tion. How can anyone have found out such a thing? Is a
+woman who has read in countless advertisements that DOn-
+brushers are social offenders going to confess to a stranger
+that she does not brush her teeth regularly? The statistic
+o
+1
+
+
+===== PAGE 17 =====
+
+J8
+BOW TO LIE WITH STATISTICS
+may have meaning to one who wants to know only what
+people say about tooth-brushing but it does not tell a
+great deal about the frequency with which bristle is ap-
+plied to incisor.
+A river cannot, we are told, rise above its source. Well,
+it can seem to if there is a pumping station concealed
+somewhere about. It is equally true that the result of a
+sampling study is no better than the sample it is based on.
+By the time the data have been filtered through layers of
+statistical manipulation and reduced to a decimal-pointed
+average, the result begins to take on an aura of conviction
+that a closer look at the sampling would deny.
+Does early discovery of cancer save lives? Probably.
+But of the figures commonly used to prove it the best that
+can be said is that they don·t. These, the records of the
+Connecticut Tumor Registry, go back to 1935 and appear
+to show a substantial increase in the five-year survival rate
+from that year till 1941. Actually those records were be~
+gun in 1941, and everything earlier was obtained by
+tracing back.
+Many patients had left Connecticut, and
+whether they had lived or died could not be learned.
+According to the medical reporter Leonard Engel, the
+built-in bias thus created is "enough to account for nearly
+the whole of the claimed improvement in survival rate."
+To be worth much, a report based on sampling must
+use a representative sample, which is one from which
+every source of bias has been remove~ That is where our
+Yale figure shows its worthlessness. It is also where a great
+many of the things you can read in newspapers and maga-
+
+
+===== PAGE 18 =====
+
+THE SAMPLE WITH THE BunT-IN BIAS
+J9
+zines reveal their inherent lack of meaning.
+A psychiatrist reported once that practically everybody
+is neurotic. Aside from the fact that such use destroys any
+meaning in the word "neurotic," take a look at the man's
+sample. That is. whom has the psychiatrist been observ-
+ing? It turns out that he has reached this edifying con-
+clusion from studying his patients, who are a long, long
+way from being a sample of the population. If a man were
+nonnaL our psychiatrist would never meet him.
+Give that kind of second look to the things you read,
+and you can avoid learning a whole lot of things that are
+not so.
+lt is worth keeping in mind also that the dependability
+of a sample can be destroyed just as easily by invisible
+sources of bias as by these visible Ones. That is, even if
+you can't :Bud a source of demonstrable bias, allow your-
+self some degree of skepticism about the results as long as
+there is a possibility of bias somewhere. There always is.
+
+
+===== PAGE 19 =====
+
+HOW TO LIE WITH STATISTICS
+The presidential elections in 1948 and 1952 were enough to
+prove that, if there were any doubt.
+For further evidence go back to 1936 and the Literary
+Digest"s famed fiasco.
+The ten million telephone and
+Digest subscribers who assured the editors of the doomed
+magazine that it would be Landon 370. Roosevelt 161
+came from the list that had accurately predicted the 1932
+election. How could there be bias in a list already so
+tested? There was a bias, of course, as college theses and
+other post mortems found: People who could afford tele-
+phones and magazine subsCriptions in 1936 were Dut a
+cross section of voters. Economically they were a special
+kind of people, a sample biased because it was loaded
+with what turned out to be Republican voters. The sample
+elected Landon, but the voters thought otherwise.
+The basic sample i~ the kind called "random:' It is se-
+lected by pure chance from the "universe," a word
+by
+which the statistician means the whole of which the
+
+
+===== PAGE 20 =====
+
+THE SAMPLE WITH THE BUILT-IN BIAS
+21
+sample is a part. Every tenth name is pulled from a flIe
+of index cards. Fifty slips of paper are taken from a hat-
+ful. Every twentieth person met on Market Street is in-
+terviewed. (But remember that this last is not a sample
+of the population of the world. or of the United States, or
+of San Francisco, but only of the people on Market Street
+at the time. One interviewer for an opinion poll said that
+she got her people in a railroad station because "all kinds
+of people can be found in a station.'" It had to be pointed
+out to her that mothers of small children, for instance,
+might be underrepresented there.)
+The test of the random sample is this: Does every name
+or thing in the whole group have an equal chance to be in
+the sample?
+The purely random sample is the only kind that can be
+examined ""ith entire confidence by means of slalislical
+theory> but there is one thing wrong with it. It is so diffi-
+cult and expensive to obtain for many uses that sheer cost
+eliminates it. A more economical substitute, which is al-
+most universally used in such Belds as opinion polling and
+market research, is called stratified random sampling.
+To get this stratified sample you divide your universe
+into several groups in proportion to their known preva-
+lence. And right there your trouble can begin: Your in-
+fonnation about their proportion may not be correct. You
+instruct your interviewers to see to it that they talk to so
+many Negroes and such-and-such a percentage of people
+in each of several income brackets, to a specified number
+of farmers. and so on. All the while the group must be
+
+
+===== PAGE 21 =====
+
+HOW TO LIE WITH STATISTICS
+divided equally between persons over forty and under
+forty years of age.
+That sounds fine-but what happens? On the question
+of Negro or white the interviewer will judge correctly
+most of the time. On income he will make more mistakes.
+As to farmers-how do you classify a man who farms part
+time and works in the city too? Even the question of age
+can pose some problems which are most easily settled by
+choosing only respondents who obviously are well under
+or well over forty. In that case the sample will be biased
+by the virtual absence of the late-thIrties and early-forties
+age groups. You can't win.
+On top of all this. how do you get a random sample
+within the stratification? The obvious thing is to start
+with a list of everybody and go after names chosen from
+it at random: but that is too expensive. So you go into the
+streets-and bias your sample against stay-at-homes. You
+go from door to door by day-and miss most of the em-
+ployed people.
+You switch to evening interviews-and
+neglect the movie-goors and night-clubbers.
+The operation of a poll comes down in the end to a
+running battle against sources of bias, and this battle is
+conducted all the time by all the reputable polling organi-
+zations. 'Vhat the reader of the reports must remember is
+that the battle is never won. No conclusion that "sixty-
+seven per cent of the American people are against" some-
+thing or other should be
+1tlad without the lingering
+question. Sixty-seven per cent of which American people?
+So with Dr. Alfred C. Kinsey's "female volume:' The
+
+
+===== PAGE 22 =====
+
+TIlE SAMPLE WITH THE BUlLT~IN BIAS
+:l3
+problem, as with anything based on sampling. is how to
+read it (or a popular summary of it) without learning too
+much that is not necessarily so. There are at least three
+levels of sampling involved. Dr. Kinsey's samples of the
+population (one level) are far from random ones and may
+not be particularly representative, but they are enormous
+samples by comparison with anything done in his field be-
+fore and his figures must be accepted as revealing and im-
+portant if not necessarily on the nose. It is possibly more
+important to remember that any questionnaire is only a
+sample (another level) of the possible questions and that
+the answer the lady gives is DO more than a sample (third
+level) of her attitudes and experiences on each question.
+
+
+===== PAGE 23 =====
+
+HOW TO LIE WITH STATISTICS
+The kind of people who make up the interviewing staff
+can shade the result in an interesting fashion. Some years
+ago, during the war, the National Opinion Research Center
+sent out two staffs of interviewers to ask three questions
+of five hundred Negroes in a Southern city. White inter-
+viewers made up one staH, Negro the other.
+One question was. "Would Negroes be treated better
+or worse here if the Japanese conquered the U.S.A.?"
+Negro interviewers reported that nine per cent of those
+they asked said "better:' White interviewers found only
+two per cent of such responses. And while Negro inter-
+viewers found only twenty-Bve per cent who thought
+Negroes would be treated worse, white interviewers turned
+up forty~Bve per cent.
+When "Nazis" was substituted for "Japanese"' in the
+question, the results were similar.
+The third question probed attitudes that might be based
+on feelings revealed by the first two. "Do you think it is
+more important to concentrate on beating the Axis, or tt)
+make democracy work better here at home?" "Beat Axis"
+was the reply of thirty-nine per cent, according to the
+Negro interviewers; of sixty-two per cent, according to
+the white.
+Here is bias introduced by unknown factors. It seems
+likely that the most effective factor was a tendency that
+must always be allowed for in reading poll results, a desire
+to give a pleasing answer. Wouhl iL be any wonder if,
+when answering a question with connotations of disloyalty
+in wartime, a Southern Negro would tell a white man what
+
+
+===== PAGE 24 =====
+
+THE SAMPLE WITH THE BUll.T-IN BLU
+25
+sounded good rather than what he actually believed? It:is
+also possible that the different groups of' interviewers
+chose diHerent kinds of people to talk. to.
+In any case the results are obviously so biased as to be
+worthless. You can judge for yourself how many other
+poll-based conclusions are just as biased, just as worthless
+-but with no check available to show them up.
+
+
+===== PAGE 25 =====
+
+HOW TO LIE WlTB STATISTICS
+You have pretty fair evidence to go on if you suspect
+that polls in general are biased in one specific direction~
+the direction of the Literary Digest error. This bias is
+toward the person with more money, more
+education~
+more iqformation and alertness. better appearance. more
+conventional behavior~ and more settled habits than the
+average of the population he is chosen to represent.
+You can easily see what produces this. Let us say that
+you are an interviewer assigned to a street corner. with
+one interview to get. You spot two men who seem to fit
+the category you must complete: over forty. Negro~ urban.
+One is in clean overalls, decently patched, neat. The other
+is dirty and he looks sm-Iy. With a job to get done. you
+approach the more likely-looking fellow, and your col·
+leagues allover the country are making similar decisions.
+Some of the strongest feeling against public-opinion
+polls is found in liberal or left~wing circles, where it is
+rather commonly believed that polls are generally rigged.
+Behind this view is the fact that poll results so often fail
+to square with the opinions and desires of those whose
+thinking is not in the conservative direction. Polls. they
+point out. seem to elect Republicans even when voters
+shortly thereafter do otherwise.
+Actually, as we have seen. it is not necessary that a poll
+be rigged-that is. that the results be deliberately twisted
+in order to create a false impression. The tendency of the
+sample to be biased in this consistent direction can rig
+it automatically.
+
+
+===== PAGE 26 =====
+
+CHAPTER 2
+The Well,- Chosen Average
+~
+You. I trust. are not a snob, and I certainly am not in the
+real-estate business. But let's say that you are and I am.
+and that you are looking for property to buy along a road
+that is not far from the California valley in which I live.
+Having sized you up. I take pains to tell you that the
+average income in this neighborhood is some $15,000 a
+year. Maybe that chnches your interest in living here;
+anyway, you buy and that handsome figure sticks in your
+mind. More than likely, since we have agreed that for the
+purposes of the moment you are a bit of a snob, you ~ ,
+it in casually when telling your friends about where you
+live.
+A year or so later we meet again. As a member of some
+taxpayers' committee I am circulating a petition to keep
+
+
+===== PAGE 27 =====
+
+,
+HOW TO LIE wtrH..StATISTICS
+the tax rate down or i!!!~essmentsdown or bus fa.re down.
+My plea is that we cannot afford the increase: After
+all~
+the average income in this neighborhood is only $3,500 a
+year. Perhaps you go along with me and my co~~ittee
+in this-you're not only a snob, you're ~tingy_too":OOt 'you
+can't help being surprised to hear about that measly
+$8,500.
+Am I lying now, or was] lying last year?
+You can't pin it on me either time. That is the essential
+beauty of doing your lying with statistics. Both those
+figures are legitimate averages, legally arrived at.
+Both
+represent the same data, the same people, the same in-
+comes. All the same it is obvious that at least one of
+them must be so misleading as to rival an out-and-out lie.
+My trick was to use a different kind of average each
+time, the word "average" having a very loose meaning. It
+is a trick commonly used, sometimes in innocence but
+often in guilt. by fellows wishing to influence public opin-
+ion or sell advertising space. When you are told that
+something is an average you still don't know very much
+about it unless you can find out which of the common
+kinds of average it is-mean, median. or mode.
+The $15,000 figure I used when I wanted a big one is a
+mean, the arithmetic average of the incomes of all the
+families in the neighborhood. You get it by adding up
+all tHe incomes and dividing by the number there are.
+The smaller figure is a median, and so it tells you that
+half the families in question havp. morp. than $3,500 a
+year and half have less. I might also have used the mode,
+which is the most frequently met-with figure in a series.
+
+
+===== PAGE 28 =====
+
+THE WELLooOHOSEN AVERAGE
+H in this neighborhood there are more families with in-
+comes of $5,000 a year than with any other amount,
+$5JOOO a year is the modal income.
+In this case, as usually is true with income figures, an
+unqualified "average" is virtually meaningless. One factor
+that adds to the confusion is that with some kinds of in-
+formation all the averages fall so close together that, for
+casual purposes, it may not be vital to distinguish among
+them.
+H you read that the average height of the men of some
+primitive tribe is only Bve feet, you get a fairly good idea
+of the statme of these people. You don't have to ask
+whether that average is a mean, median. or mode; it
+would come out about the same. (Of course, if you are in
+the business of manufacturing overalls for Mricans you
+
+
+===== PAGE 29 =====
+
+HOW TO LIE WITH STATISTICS
+would want more information than can be found in any
+average. This has to do with ranges and deviations, and
+we11 tackle that one in the next chapter.)
+The different averages come out close together when
+you deal with data, such as those having to do with many
+human characteristics, that have the grace to fall close
+to what is called the normal distribution. If you draw a
+curve to represent it you get something shaped like a bell,
+and mean, median, and mode fall at the same point.
+Consequently one kind of average is as good as another
+for tip.~(,Tibingthe heights of men, but for describing their
+pocketbooks it is not. If you should list the annual incomes
+of all the families in a given city you might find that they
+ranged from not much to perhaps $50,000 or so, and you
+might Bnd a few very large ones. More than ninety-five
+per cent of the incomes would be under $10,000, putting
+them way over toward the left-hand side of the curve.
+Instead of being symmetrical, like a bell, it would be
+skewed. Its shape would be a little like that of a child's
+slide, the ladder rising sharply to a peak, the working part
+sloping gradually down. The mean would be quite a dis·
+tance from the median. You can see what this would do
+to the validity of any comparison made between the
+"average" (mean) of one year and the
+C<average" (median)
+of another.
+In the neighborhood where I sold you some property the
+two averages are particularly far apart because the distri·
+bution is markedly skewed. It happens that most of your
+neighbors are small farmers or wage earners employed in
+
+
+===== PAGE 30 =====
+
+THE WELL-CHOSEN AVERAGE
+31
+a near-by village or elderly retired people on pensions. But
+three of the inhabitants are millionaire week-enders and
+these three boost the total income, and therefore the arith-
+metic average, enormously. They boost it to a figure that
+practically everybody in the neighborhood has a good deal
+less than. You have in reality the case that sounds like a
+joke or a figure of speech: Nearly everybody is below
+average.
+That's why wlltm you read an announcement by a cor-
+poration executive or a business proprietor that the aver-
+age pay of the people who work in his establishment is so
+much, the figure may mean something and it may not.
+If the average is a median, you can learn something sig-
+nificant from it: Half the employees make more than that;
+half make less. But if it is a mean (and believe me it may
+be that if its nature is unspecified) you may be getting
+nothing more revealing than the average of one $45,000
+income-the proprietor's-and the salaries of a crew of un-
+derpaid workers. "Average annual pay of $5,700" may
+conceal both the $2,000 salaries and the owner's profits
+taken in the fonn of a whopping salary.
+
+
+===== PAGE 31 =====
+
+HOW TO LIE WI'IH STATISTICS
+Let"s take a longer look at that one. The facing page
+shows how many people get how much. The boss might
+like to express the situation as "'average wage $5,700"-
+using that deceptive mean. The mode, however, is more
+revealing: most common rate of pay in this business is
+$2,000 a year. As usual, the modian tolls moro about the
+situation than any other single figure does; half the people
+get more than $3,000 and half get less.
+How neatly this can be worked into a whipsaw device
+in which the worse the story, the better it looks is illus-
+trated in some company statements. Lefs try our hand at
+one in a small way.
+You are one of the three partners who own a small
+manufacturing business. It is now the end of a very good
+year. You have paid out $198,000 to the ninety employees
+who do the work of making and shipping the chairs Or
+whatever it is that you manufacture. You and your part-
+ners have paid yourselves $11,000 each in salaries. You
+find there are profits for the year of $45,000 to be divided
+equally among you. How are you going to describe this?
+To make it easy to understand, you put it in the fonn of
+averages. Since all the employees are doing about the
+same kind of work for similar pay. it won't make much
+difference whether you use a mean or a median. This is
+what you corne out with:
+Average wage of employees
+$ 2,200
+Avemgc salary and pront of owners .,
+26,000
+That looks terrible. doesn't it? Let's try it another way.
+
+
+===== PAGE 32 =====
+
+Itt
+$45,000
+f
+$15,000
+'I
+$10,000
+4.+ARn1fMmcAL AVERAG6
+$5,700
+«1-
+$5,000
+fiii
+$3,700
+'iii M
+....,(~CM4~~~\
+~..
+£OJnN~2~1W..'12~)
+$3,000
+ffflfjiifflr~~
+S2,000
+(~
+
+
+===== PAGE 33 =====
+
+HOW TO LIE WITH STATIS'fICS
+Take $30,000 of the profits and distribute it among the
+three partners as bonuses. And this time when you aver~
+age up the wages, include yourself and your partners. And
+be sure to use a mean.
+Average wage or salary
+$2,806.45
+Average profit of owners
+5,000.00
+Ah. That looks better. Not as good as you could make it
+look, but good enough. Less than six per cent of the
+money available for wages and profits has gone into
+profits, and you can go further and show that too if you
+like. Anyway, you've got figures now that you can pub-
+lish, post on a bulletin board, or use in bargaining.
+This is pretty crude because the example is simplified.
+but it is nothing to what has been done in the name of
+accounting. Given a complex corporation with hierarchies
+
+
+===== PAGE 34 =====
+
+THE WELL-<:HQSEN AVERAGE
+35
+of employees ranging all the way from beginning typist
+to president with a several-hundred-thousand-dollar bonus,
+all sorts of things can he covered up in this manner.
+So when you see an avera~e-pay figure. first ask: Aver~
+age of what? who's included? The United States Steel
+Corporation once said that its employees average weekly
+earnings went up 107 per cent between 1940 and 1948.
+So they did-but some of the punch goes out of the magni-
+ficent increase when you note that the 1940 figure includes
+a much larger number of partially employed people. If
+you work half-time one year and full~time the next, your
+earnings will double, but that doesn't indicate anything at
+all about your wage rate.
+You may have read in the paper that the income of the
+average American family was $3,100 in 1949. You should
+not try to make too much out of that figure unless you al~o
+know what "family" has been used to mean, as well as
+what kind of average this is. (And who says so and how
+he knows and how accurate the figure is.)
+This one happens to have come from the Bureau of the
+Census. If you have the Bureau's report you'll have no
+trouble finding the rest of the infonnation you need right
+there: This is a median; "family" signifies "two or more
+persons related to each other and living together:' (If
+persons living alone are included in the group the median
+slips to $2,700, which is quite diHerent.) You will also
+learn if you read back into the tables that the figure is
+based on a sample of such size that there are nineteen
+chances out of twenty that the estimate-$3,l07 before it
+
+
+===== PAGE 35 =====
+
+HOW TO LIE WITH STA'TISTlCS
+was rounded-is correct within a margin of $59 plus or
+minus.
+That probability and that margin add up to a pretty
+good estimate. The Census people have both skill enough
+and money enough to bring their sampling studies down
+to a fair degree of precision. Presumably they have no
+particular axes to grind. Not all the figures you see are
+bom under such happy circumstances, nor are all of them
+accompanied by any information at all to show how pre-
+cise or unprecise they may be. We'll work that one over
+in the next chapter.
+Meanwhile you may want to try your skepticism on
+some items £rom "A Letter from the Publisher" in Time
+magazine. Of new subscribers it said, "Their median age
+is 34 years and their average family income is $7,CZlO a
+year." An earlier survey of "old TIMErs" had found that
+their "median age was 41 years.•.• Average income was
+$9,535. . •." The natural question is why, when median
+is given for ages both times, the kind of average for in-
+comes is carefully unspecified. Could it be that the mean
+was used instead because it is bigger, thus seeming to
+dangle a richer readership before advertisers?
+~ ... ~ ----.A4~.~.-~
+~
+~~
+~~-
+You might also try a game of what-kind-<lf-average-are-
+you on the alleged prosperity of the 1924 Yales reported at
+the beginning of Chapter 1.
+
+
+===== PAGE 36 =====
+
+CHAPTER 3
+The Little Figures
+That Are Not There
+USERS report 23% fewer cavities with Doakes' tooth paste,
+the big type says. You could do with twenty-three per
+cent fewer aches so you read on. These results~ you find.
+come from a reassuringly "independent" laboratory~ and
+the account is certified by a certified public accountant.
+What more do you want?
+Yet if you are not outstandingly gullible or optimistic.
+you will recall from experience that one tooth paste is
+seldom much better than any other. Then how can the
+Doakes people report such results? Can they get away
+with telling lies, and in such big type at that? No, and
+they don't have to. There are easier ways and more efIec.
+tive ones.
+The principal joker in this one is the inadequate sample
+31
+
+
+===== PAGE 37 =====
+
+HOW TO LIE Wn-R STATISTICS
+-statistically inadequate, that is; for Doakes' purpose it
+is just right. That test group of users, you discover by
+reading the small type, consisted of just a dozen persons.
+(You have to hand it to Doakes, at that, for giving you a
+sporting chance. Some advertisers would omit this infor-
+mation and leave even the statistically !lophic;ticated only
+a guess as to what species of chicanery was afoot. His
+sample of a dozen isn't so bad either, as these things go.
+Something called Dr. Cornish's Tooth Powder came onto
+the market a few years ago with a claim to have shown
+"considerable success in correction of ... dental caries."
+The idea was that the powder contained urea, which
+laboratory work was supposed to have demonstrated to
+be valuable for the purpose. The pointlessness of this was
+that the experimental work had been purely preliminary
+and had been done ~n precisely six cases.)
+But let's get back to how easy it is for Doakes to get a
+headline without a falsehood-in it and everything certified
+at that. Let any small group of persons keep count of
+cavities for six months, then switch to Doakes'. One of
+three things is bound to happen: distinctly more cavities,
+distinctly fewer. or about the same number. If the first
+or last of these possibilities occurs, Doakes & Company
+flIes the figures (well out of sight somewhere) and tries
+again. Sooner or later, by the operation of chance, a test
+group is going to show a big improvement worthy of a
+headline and perhaps a whole advertising campaign. This
+will happen whether they adopt Doakes' or baking soda
+or just keep on using their same old dentifrice.
+
+
+===== PAGE 38 =====
+
+THE Li.TrLE FICUIDjS THAT ARE NOT THERE
+39
+The importance of using a small group is this: 'With a
+large group any difference produced by chance is likely to
+be a small One and unworthy of big type. A two-per-cent·
+improvement claim is not going to sell much tooth paste.
+How results that are not indicative of anything can be
+produced by pure chance-given a small enough number
+of cases-is something you can test for yourself at small
+cost. Just start tossing a penny. How often will it cOIn.e
+up heads? Half the time, of course. Everyone knows that.
+Well, let's check that and see.... I have just tried ten
+tosses and got heads eight times, which proves that pennies
+BY ACTUAL TEST{one test)
+Science proves that tossed
+pennies come up heads
+80 per ce ot of the time.
+come up heads eighty per cent of the time. Well, by tooth
+paste statistics they do. Now try it yourself. You may get
+a fifty-fifty result, but probably you won't; your result,
+Uke mine, stands a good chance of being quite a ways
+away from fifty-fifty. But if your patience holds out for
+a thousand tosses you are ahnost (though not quite) eer-
+
+
+===== PAGE 39 =====
+
+HOW 1"0 LIE WrrH STATISnCS
+fOUR
+POSSIBII.ITI-ES ~
+4
+a J ~j
+tain to come out with a result very close to half heads-a
+result. that is. which represents the real probability. Only
+when there is a substantial number of trials involved is
+the law of averages a useful description or prediction.
+How IllallY ill euough? That"s a tricky one too. It de-
+pends among other things on how large and how varied
+a population you are studying by sampling. And some-
+times the number in the sample is not what it appears
+to be.
+A remarkable instance of this came out in connection
+with a test of a polio vaccine a few years ago. It appeared
+to be an impressively large-scale experiment as medical
+ones go: 450 children were vaccinated in a community
+and 680 were left unvaccinated. as controls.
+Shortly
+thereafter the community was visited by an epidemic.
+Not one of the vaccinated children contracted a recog-
+nizable case of polio.
+Neither did any of the controls. What the experimenters
+had overlooked or not understood in setting up their
+project was the low incidence of paralytic polio. At the
+usual rate. only two cases would have been expected in
+a group this size. and so the test was doomed from the
+
+
+===== PAGE 40 =====
+
+'IHE Ll'ITLE FICUBES THAT ARE NOT ~
+41
+start to have no meaning. Something like fifteen to twenty.
+five times this many children would have been needed to
+obtain an answer signifying anything.
+Many a great, if Heeting, medical discovery has been
+launched Similarly. "Make haste," as one physician put it,
+"to use a new remedy before it is too late,"
+The guilt does not always lie with the medical pro--
+fession alone. Public pressure and hasty journalism often
+launch a treabnent that is unproved, particularly when
+the demand is great and the statistical background hazy.
+So it was with the cold vaccines that were popular some
+years back and the antihistamines more recently. A good
+
+
+===== PAGE 41 =====
+
+HOW TO UE WITH STATISTICS
+deal of the popularity of these unsuccessful "cures" sprang
+from the unreliable nature of the ailment and from a de-
+fect of logic. Given time, a cold will cure itself.
+How can you avoid being fooled by unconclusive
+results? Must every man be his own statistician and study
+the raw data for himself? It is not that Lad; thtlrt: is a test
+of significance that is easy to understand. It is Simply a
+way of reporting how likely it is that a test figure repre-
+sents a real result rather than something produced by
+chance. This is the little figure that is not there-on the
+assumption that yOll, the lay rMoef, wouldn't understand
+it. Or that, where there's an axe to grind, you would.
+If the source of your information gives you also the
+degree of significance, you'll have a better idea of where
+you stand. This degree of significance is most Simply
+expressed as a probability, as when the Bureau of the
+Census tells you that there are nineteen chances out of
+twenty that their figures have a specified degree of preci-
+sion. For most purposes nothing poorer than this five per
+cent level of significance is good enough. For some the
+demanded level is one per cent, which means that there
+are ninety-nine chances out of a hundred that an apparent
+difference, Or whatnot, is real.
+Anything this likely is
+sometimes described as «practically certain:'
+There's anothcr kind of little figure that is not there, one
+whose absence can be just as damaging. It is the one that
+tells the range of things or their deviation from the aver-
+age that is given. Often an average-whether mean or.
+median, speci6ed or unspeci6ed-is such an oversimplifica-
+
+
+===== PAGE 42 =====
+
+THE LITI'LE FIGURES THAT ARE Nor THERE
+43
+tion that it is worse than useless. Knowing nothing about
+a subject is frequently healthier than knowing what is not
+so. and a little learning may be a dangerous thing.
+Altogether too much of recent American housing, for
+instance, has been planned to fit the statistically average
+family of 3.6 persons. Translated into reality this mcans
+three or four persons, which, in turn, means two bedrooms.
+And this size family, "average" though it is, actually makes
+up a minority of aU families. "We build average houses
+for average families," say the builders-and neglect the
+mUJority that are larger or smaner. Some areas, in con-
+sequence of this, have been overbuilt with two-bedroom
+houses, underbuilt in respect to smaller and larger units.
+So here is a statistic whose misleading incompleteness has
+had expensive consequences. Of it the American Public
+Health Association says: "When we look beyond the arith-
+metical average to the actual range which it misrepresents,
+we find that the three-person and four-person families
+make up only 45 per cent of the total. Thirty-five per cent
+are one-person and two-person; 20 per cent have more
+than four persons:'
+Common sense has somehow failed in the face of the
+convincingly precise and authoritative 3.6. It has some-
+
+
+===== PAGE 43 =====
+
+HOW TO LIE WITH STATISTICS
+how outweighed what everybody knows from observation:
+that many families are smaIl and quite a few are large.
+In somewhat the same fashion those little figures that
+are missing from what are called "Gesell's norms" have
+produced pain in papas and mamas. Let a parent read,
+as many have done in such places as Sunday rotogravure
+sections, that "a child" learns to sit erect at the age of so
+many months and he thinks at once of his own child. Let
+his child fail to sit by the specified age and the parent must
+conclude that his offspring is "retarded" or "subnonnal"
+or something equally invidious. Since half the children
+are bound to fail to sit by the time mentioned, a good
+many parents are made unhappy.
+Of
+course~ speaking
+mathematically~ this unhappiness is balanced by the joy
+
+
+===== PAGE 44 =====
+
+'IHE LITI1..E FIGURES THAT AIlE NOT THERE
+45
+of the other 6£ty per cent of parents in discovering that
+their children are "advanced." But harm can come of the
+efforts of the unhappy parents to force their children to
+conform to the norms and thus be backward no longer.
+All this does not reRect on Dr. Arnold Gesell or his
+methods. The fault is in the filtering-down process from
+the researcher through the sensational or ill-informed
+v...riter to the reader who fails to miss the figures that have
+disappeared in the process. A good deal of the misunder-
+standing can be avoided if to the &<nomt or average is
+added an mdication of the range. Parents seeing that their
+youngsters fall within the normal range will quit worrying
+about small and meaningless differences. Hardly anybody
+is exactly normal in any way, just as one hundred tossed
+pennies will rarely come up exactly fifty heads and 6.fty
+tails.
+Confusing "normal" with "desirable" makes it all the
+\\-"Ol'se. Dr. Gesell Simply stated some observed facts; it
+was the parents who, in reading the books and articles,
+wncluded that a child who walks late by a day or a month
+must be inferior.
+A good deal of the stupid criticism of Dr. Alfred Kinsey's
+well-known (if hardly well-read) report came from taking
+normal to be equivalent to good, right, desirable. Dr.
+Kinsey was accused of corrupting youth by giving them
+ideas and particularly by calling all sorts of popular but
+unapproved sexual practices nonnal. But he simply said
+that he had found these activities to be usual, which is
+what nonnal means, and he did not stamp them with any
+
+
+===== PAGE 45 =====
+
+HOW TO LIE WITH STATISTICS
+seal of approval. Whether they were naughty or not did
+not come within what Dr. Kinsey considered to be his
+province. So he ran up against something that has plagued
+many
+anoth~r observer: It is dangerous to mention any
+subject having high emotional content without hastily
+~ayiJlg wlJer~ you are fur ur agiu it.
+The deceptive thing about the little figure that is not
+there is that its absence so often goes unnoticed. That, of
+course, is the secret of its success. Critics of journalism as
+practiced today have deplored the paucity of good old-
+fashioned leg work and spoken harshly of "Washington's
+armchair correspondents," who live by uncritically re-
+writing government handouts. For a sample of unenter-
+prising journalism take this item from a list of "new
+
+
+===== PAGE 46 =====
+
+'I1IE Ll1TLE FIGtrnES THAT ARE NOT THERE
+47
+industrial developments" in the news magazine Fortnight:
+"a new cold temper bath which triples the hardness of
+steel, from Westinghouse."
+No~ that sounds like quite a development ... until you
+try to put your finger on what it means. And then it be-
+comes as elusive as a baIl of quicksilver. Does the new
+bath make just any kind of steel three times as hard as it
+was before treatment? Or does it produce a steel three
+times as hard as any previous steel? Or what does it do?
+It appears that the reporter has passed along some word!.
+without inquilillg what tLey mean, and you are expected
+to read them just as uncritically for the happy illusion
+they give you of having learned something. It is all too
+reminiscent of an old definition of the lecture method of
+classroom instruction: a process by which the contents of
+the texthook of thA instmdoT aTe tmnsferred to the note-
+book of the student without passing through the heads of
+either party.
+A few minutes ago, while looking up something about
+Dr. Kinsey in Time. I came upon another of those state-
+ments that collapse under a second look. It appeared in
+an advertisement by a group of electric companies in 1948.
+«Today, electric power is available to more than three-
+quarters of U. S. farms... :' That sounds pretty good.
+Those power companies are really on the job. Of course,
+jf you wanted to be ornery you could paraphrase it into
+"Almost one-quarter of U. S. farms do nol have electric
+power available today." The real gimmick, however, is in
+that word "available." and by using it the companies have
+
+
+===== PAGE 47 =====
+
+HOW TO LIE WITH STATIS'11CS
+been able to say just about anything they please. Obvi-
+ously this does not mean that all those fanners actually
+have power, or the advertisement surely would have said
+so. They merely have it "available'"-and that. for all I
+know, could mean that the power lines go past their farms
+or merely within ten or a hundred miles of them.
+~
+.
+WORLD WIDE AVAILABILITY of How10 Lie with Statistics
+_
+Areas withi" 25 mi'es of a rai'road, motorah'e road,
+port or "aviga"'. waterwa,. (dog sI.d rollteS "0' sltown)
+Let me quote a title from an article published in Collier's
+in 1952: "You Can Tell Now HOW TALL YOUR CHILD
+WILL GROW:' With the article is conspicuously dis-
+played a pair of charts, one for boys and one for girls,
+showing what percentage of his ultimate height a child
+reaches at each year of age. "To detennine yoW' child's
+height at maturity," says a caption, "check present meas-
+urement against chart."
+The funny thing about this is that the article itself-if
+you read on-tells you what the fatal weakness in the chart
+
+
+===== PAGE 48 =====
+
+THE LITTLE FIGURES THAT ARE NOT THERE
+<f.)
+is. Not all children grow in the same way. Some start
+slowly and then speed up; others shoot up quickly for a
+while, then level off slowly; for still others growth is a
+relatively steady process. The chart. as you might guess,
+is based on averages taken from a large number of meas-
+urements. For the total, Or average, heights of a hundred
+youngsters taken at random it is no doubt accurate enough,
+but a parent is interested in only one height at a time, a
+purpose for which such a chart is virtually worthless. n
+you wish to know how tall your child is going to be. you
+can probably make a better guess by taking a look at his
+ill
+.:
+.. :
+.:::.;~:~
+,"
+·~i;;,):.
+parents and grandparents. That method isn"t scientific
+and precise like the chart, but it is at least as accurate.
+I am amused to note that. taking my height as recorded
+when I enrolled in high-school military training at four-
+teen and ended up in the rear rank of the smallest squad.
+I should eventually have grown to a bare five feet eight.
+I am five feet eleven. A three-inch error in human height
+come.. down to a poor grade of lJUess.
+
+
+===== PAGE 49 =====
+
+HOW TO LIE WITH STATISTICS
+Before me are wrappers £rom two boxes of Grape-Nuts
+Flakes. They are slightly different editions, as indicated
+by their testimonials: one cites Two-Gun Pete and the
+other says, "1£ ),ou want to be like Hoppy ... you've got
+to eat like Hoppy'" Both oHer charts to show ("Scientists
+proved it's truer') that these flakes "'start giving you
+energy in 2 minutesl" In one case the chert hidden in these
+forests of exclamation points has numbers up the side; in
+the other case the numbers have been omitted. This is
+just as well, since there is no hint of what the numbers
+mean. Both show a steeply climbing red line ("energy
+'0• •
+~<.
+(@f!#-
+5
+~~~
+~,~~
+.\'f....~
+(1.....1':'#1{)aAimt
+olIMIOf EAtiNG
+1MIIlUU unR
+2liN UTES LAJEIl ~
+~& •••11
+~2 (jtJr.:::' f1.,0F ''''''
+I.'"'' ..,,, ,.",'" lA'"
+release"), but one has it starting one minute after eating
+Grape-Nuts Flakes, the other two minutes later. One line
+climbs about twice as fast as the other, too, suggesting
+that even the draftsman didJit think these graphs meant
+mvthing.
+
+
+===== PAGE 50 =====
+
+THE LlTTI...E FIGt....RES THAT ARE NOT TllERI:
+51
+Such foolishness could be found only on material meant
+for the eye of a juvenile or his morning-weary parent, of
+course. No one would insult a big bu!!.inessman's intel-
+ligence with such statistical tripe ... or would he? Let me
+tell you about a graph used to advertise an advertising
+agency (I hope this isn't getting confusing) in the rather
+special colwnns of Fortune magazine. The line on this
+graph showed the impressive upward trend of the agency's
+business year by year. There were nO numbers. With
+equal honesty this chart could have represented a tremen-
+dous growth. with business doubling or increasing by
+1923
+1924
+1925
+1926
+1'27
+1928
+1929
+1930
+1931
+millions of dollars a year, or the snail-like progress of a
+static concern adding only a dollar or two to its annual
+bilHng'l. It made a striking picture, though.
+Place little faith in an average or a graph or a trend
+when those important figures are missing. Otherwise you
+
+
+===== PAGE 51 =====
+
+HOW TO LIE W1TB STA'DSTICS
+are as blind as a man choosing a camp site from a report
+of mean temperature alone. You might take 61 degrees as
+a comfortable annual me~ giving you a choice in Cali-
+fornia between such areas as the inland desert and San
+Nicolas Island off the south coast. But you can freeze or
+roast if you ignore the range. For San Nicolas it is 41 to
+87 degrees but for the desert it is 15 to 104.
+Oklahoma City can claim a similar average temperature
+for the last sixty years: 60.2 degrees. But as you can see
+from the chart below. that cool and comfortable figure
+conceals a range of 130 degrees.
+lJA.
+~I~--
+~ ~
+~
+RecDrd
+Hil~S
+r-
+~
+~
+..
+• • .
+...
+~~
+~
+, ,
+II
+~
+'j
+,
+-..
+Recard LDws- -
+,
+\
+IJ
+1"
+lowest
+-J~
+-20
+J f .. A• J J ASO.. --'
+o
+20
+Record Temperatures in Oklahoma City
+1890-1952
+120
+0
+w, .'" V_+:. 1.•
+Higlles'
+'1~~
+liZ'
+,.
+~
+l :
+(-z:;;;.~
+Rang.
+1300
+
+
+===== PAGE 52 =====
+
+CHAPTER 4
+Much Ado about
+Practically Nothing
+IF YOU don't mind, we will begin by endowing you with
+two children. Peter and Linda (we might as well give
+them modish names while VI-"e're about it) have been given
+intelligence tests, as a great many children are in the-
+course of their schooling. Now the mental test of any
+variety is one of the prime voodoo fetishes of our time,
+so you may have to argue a little to Bnd out the results of
+the tests; this is information so esoteric that it is often held
+to be safe only in the hands of pSy<'hologists and educators,
+and they ma.y be right at that. Anyway, you learn some-
+how that Peter's IQ is 98 and Linda's is 101. You know,
+of course, that the IQ is based on 100 as average or
+"nonnal,"
+Aha. Linda is your brighter child. She is, furthermore,
+53
+
+
+===== PAGE 53 =====
+
+54
+HOW TO LIE WITH STATISTICS
+above averag~. Peter is below average. but let's not dwell
+on that.
+Any such conclusions as these are sheer nonsense.
+Just to clear the air, let's note first of all that whatever
+an intelligence test measures it is not qUite the same thing
+as we usually mean by intelligence. It neglects such im-
+portant things as leadership and creative imagination.
+o
+})
+It takes nO account of social judgment or musical or artistic
+or other aptitudes, to say nothing of such personality
+matters as diligence and emotional balance. On top of
+that. the tests most often given in schools are the quick-
+and-cheap group kind that depend a good deal upon
+reading facility; bright or not. the poor reader hasn't a
+chance.
+Let's say that we have recognized all that and agree
+to regard the IQ simply as a measure of some vaguely
+
+
+===== PAGE 54 =====
+
+MUCH ADO ABOUT PRAcrlCALLY NOTWNG
+55
+defined capacity to handle canned abstractions. And Peter
+and Linda have been given what is generally regarded as
+the best of the tests, the Revised Stanford-Binet, which is
+administered individually and doesn't call for any par-
+ticular reading ability.
+Now what an IQ test purports to be is a sampling of the
+intellect. Like any other product of the sampling method,
+the IQ is a figure with a statistical error, which expresses
+the precision or reliability of that figure.
+Asking these test questions is something like what you
+might do in p.stimating the quality of the corn in a fiold
+by going about and pulling off an ear here and an ear
+there at random. By the time you had stripped down and
+looked at a hundred ears, say, you would have gained a
+pretty good idea of what the whole field was like. Your
+infomlution would be exact enough for use in comparing
+this field with another field-provided the two fields were
+not very similar. If they were, you might have to look
+at many more ears, rating them all the while by some pre-
+cise standard of quality.
+How accurately your sample can be taken to represent
+the whole field is a measure that can be represented in
+figures: the probable error and the standard error.
+Suppose that you had the task of measuring the size of a
+good many fields by pacing off the fence lines. The first
+thing you might do is check the accuracy of your measur-
+ing system by pacing off what you took to be a hundred
+yards, doing this a number of times. You might find that
+on the average you were off by three yards. That is, you
+
+
+===== PAGE 55 =====
+
+..J
+c
+y
+100 "
+...... R os
+carne within three yards of hitting the exact one hundred
+in half your trials, and in the other half of them you missed
+by more than three yards.
+Your probable error then .."ould be three yards in one
+hundred, or three per cent. From then on, each fence line
+that measured one hundred yards by your pacing might
+be recorded as 100 ± 3 yards.
+(Most statisticians now prefer to use another, but com~
+parable. measurement called the standard enor. It takes
+in about two-thirds of the cases instead of exactly half and
+is considerably handier in a mathematical way. For our
+purposes we can stick to the probable error, which is the
+one still used in connection with the Stanford·Binet.)
+A3 with our hypothetical pacing. the probable error ot
+the Stanford-Binet IQ has been found to be three per
+cent. This has nothing to do with how good the test is
+basically, only with how consistently it measures what-
+ever it measures. So Peter's indicated IQ might be more
+fully expressed as 98 ± 3 and Linda's as 101 ± 3.
+This says that there is no more than an even chance that
+Peter's IQ falls anywhere between 95 and 101; it is just
+s6
+HOW TO LIE WITH STATISTICS
+d
+~
+',"@
+~
+--.._ _-.."
+~.....-....- -..._... ----~--- --- - - - - ------ ----
+
+
+===== PAGE 56 =====
+
+MUCH ADO ABOUT PRAcrICALLY NO'IHINC
+'JJ
+as likely that it is above or below that figure. Similarly
+Linda's has no better than a fifty-fifty probability of being
+within the range of 98 to 104. From this you can quickly
+see that there is one chance in four that Peter's IQ is really
+above 101 and a similar chance that Linda's is below 98.
+nlt:Il Pt:ter is not inferior but superior, and by a margin of
+anywhere from three points up.
+What this comes down to is that the only way to think
+about IQs and many other 5arnpling results is in ranges.
+"Nonnal" is not 100, but the range of 90 to 110, say, and
+there would be some point in comparing a child in this
+range with a child in a lower or higher range. But com-
+parisons between figures with small differences are mean-
+ingless. You must always keep that plus-or-minus in mind,
+even (or especially) when it is not stated.
+Ignoring these errors, which are implicit in all sampling
+studies, has led to some remarkably silly behavior. There
+are magazine editors to whom readership surveys are
+gospel. mainly because they do not understand them.
+With forty per cent male readership reported for one
+article and only thirty-five per cent for another, they
+demand more articles like the first.
+The difference between thirty-five and forty per cent
+readership can be of importance to a magazine, but a
+survey diHerence may not be a real one. Costs often hold
+reader...hip samples down to a few hundred persons, par-
+ticularly after those who do not read the magazine at all
+have been eliminated.
+For a magazine that appeals
+primarily to women the number of men in the sample may
+
+
+===== PAGE 57 =====
+
+HOW TO LIE WITH STADSTIC3
+be very small. By the time these have been di\ided among
+those who say they "read all:' "read most~" "read some,"
+or "didn't read" the article in question, the thirty-five per
+cent conclusion may be based on only a handful. The
+probable error hidden behind the impressively presented
+figure may be so large that the editor who relies On it is
+grasping at a thin straw.
+Somc;;times the big ado is made about a difference that
+is mathematically real and demonstrable but so tiny as to
+have no importance. This is in defiance of the fine old
+saying that a difference is a difIelence only if it makes a
+difference. A case in point is the hullabaloo over prac-
+tically nothing that was raised so effectively, and so profit-
+ably> by the Old Gold cigarette people.
+It started innocently with the editor of the Readers
+Digest) who smokes cigarettes but takes a dim view of
+them all the same. His magazine went to work and had
+a battery of laboratory folk analyze the smoke from sev-
+eral brands of cigarettes. The magazine published the
+results, giving the nicotine and whatnot content of the
+smoke by brands. The conclusion stated by the magazine
+and borne out in its detailed figures was that all the brands
+were virtually identical and that it didn't make any dif-
+ference which one you smoked.
+Now you might think this was a blow to cigarette
+manufacturers and to the fellows who think up the new
+copy angles in the advertising agencies. It would seem
+to explode all advertising claims about soothing throats
+and kindness to T-zones.
+
+
+===== PAGE 58 =====
+
+MUCH ADO ABOUT PRACI1CALLY NOTHING
+59
+But somebody spotted something. In the lists of almost
+identical amounts of poisons, one cigarette had to be at
+the bottom, and the one was Old Gold. Out went the
+telegrams, and big advertisements appeared in news-
+papers at once in the biggest type at hand. The headlines
+and the copy simply said that of all cigarettes tested by
+this great national magazine Old Cold had the least of
+these undesirable things in its smoke. Excluded were all
+figures and any hint that the difference was negligible.
+In the end, the Old Cold people were ordered to "cease
+and desist" from such misleading advprtio;:ing. That didn't
+make any difference; the good had been milked from the
+i.dea long before. As the New Yorker says, there'll always
+be an ad man.
+-
+:v
+
+
+===== PAGE 59 =====
+
+CHAPTER 5
+ee -- Whiz Graph
+I-
+f;
+1
+et
+-!/~
+I
+....--
+I
+-
+....
+-
+".
+--
+I
+II The G
+I
+"I
+.-
+~
+II
+<••
+~
+"Of
+~
+Tli
+-OJ'
+THERE is terror in numbers. Humpty Dumptis confidence
+in telling Alice that he was master of the words he used
+wo\dd not be extended by many people to numbers. Per-
+haps we suHer from a trawna induced by grade-school
+arithmetic.
+Whatever the cause. it creates a real problem for the
+writer who yeams to be read. the advertising man who
+expects his copy to sell goods. the publisher who wan~
+his books or magazines to be popular. When numbers
+in tabular form are taboo and words will not do the work
+well. as is often the case. there is one ans",er left: Draw
+a picture.
+About the Simplest kind of statistical picture. or graph,
+is the line variety. It is very useful for showing trends.
+60
+
+
+===== PAGE 60 =====
+
+THE GEE-WHIZ GRAPH
+61
+something practically everybody is interested in showing
+or knowing about or spotting or deploring or forecasting.
+Well let our graph show how national income increased
+ten per ('ent in a year.
+Begin with paper ruled into squares.
+~aU1e the mouths
+along the bottom. Indicate billions of dollars up the side.
+Plot your points and draw your linel and your graph will
+look like this:
+~~-
+,~ ,~P<.J~
+", rJ
+~ ..
+~,
+~/'
+Il1o..
+-"iW ~..
+~
+l3 \
+\ ,
+"
+i~
+~ o'l
+,1.,/
+~(" j
+I
+~,'
+1
+:5 ~
+L.A
+1
+t --
+""
+I
+i
+~
+~ ,
+.2+
+2.2-
+2.0
+,8
+II)
+16
+..
+~ Ii'
+~
+12.
+C
+0
+10
+--
+a
+cCl
+6
+4
+.2.
+o JfMA
+MJJ
+ASOIIIO
+Now that's clear enough. It shows what happened
+during the year and it shows it month by month. He who
+runs may see and understand, because the whole graph
+is in proportion and there is a zero line at the bottom for
+
+
+===== PAGE 61 =====
+
+HOW TO LIE WITH STATISTICS
+comparison. Your ten per cent looks like ten per cent-an
+upward trend that is substantial but perhaps not over-
+whelming.
+That is very well if all )'ou want to do is convey infonna-
+tion. But suppose you wish to win an argument, shock :l
+reader, move him into action, sell him somethiug. For
+that, this chart lacks schmaltz. Chop off the bottom.
+!~+§iiEE
+G
+~ 2.2.
+j
+2.0
+.0
+18
+"
+J
+fM
+AMJ
+J
+ASOND
+Now that's more like it. (You've saved paper too, some-
+thing to point out if any carping fellow objects to your
+misleading graphics.) The figures are the same and so is
+the curve. It is the same graph. Nothing has been falsi-
+fied-except the impression that it gives. But what the
+hasty reader sees now is a national-income line that has
+climbed halfway up the paper in twelve months, all be-
+cause most of the chart isn't there any more. Like the miss-
+ing parts of speech in sentences that you met in grammar
+classes, it is ·'understood." Of course, the eye doesn't ·'un·
+derstand" what isn't there. and a small rise has become.
+visually, a big one.
+Now that you have practiced to deceive, why stop with
+truncating? You have a further trick available that's worth
+a dozen of that. It will make your modest rise of ten per
+cent look livelier than one hundred per cent is entitled to
+
+
+===== PAGE 62 =====
+
+TIm GEE-WHIZ GRAPH
+look. Simply change the proportion between the ordinate
+and the abscissa. There's no role against it, and it does
+give your graph a prettier shape. All you have to do is let
+each mark up the side stand for only one-tenth as many
+Jollars as before_
+I~
+~
+,
+'L
+~,\
+R
+I
+. II
+LIi-
+W
+1/-
+~
+t-
+: l
+iI ,-
+~,
+,-.
+lj/ ,
+~
+~
+l
+.
+0
+;jJ
+....
+' 'liE
+'.
+jIIII ~ rill
+~'I 1
+I" .
+,
+~
+j ~ t Ii ~1
+. I
+, iJ
+,
+jl
+!
+,
+;
+:1,
+I
+I
+Ii;'
+J
+ri
+Ii:
+I/tl
+il'
+22.0
+.2.1.8
+II)
+2.1·6
+~
+~
+21,Jt
+--0a
+2.1-1,
+C
+0
+2.1.0
+----.-
+20.8
+co
+2,0.6
+20.4
+2,0.'2.
+20.0
+J
+FMAMJ-'
+ASONO
+That is impressive, isn't it? Anyone looking at it can just
+feel prosperity throbbing in the arteries of the country.
+It is a subtler equivalent of editing «National income rOse
+ten per cent" into "... climbed a whopping ten per cent."
+It is vastly more effective, however, because it contains
+no adjectives or adverbs to spoil the illusion of objectivity.
+There's nothing anyone can pin on you.
+
+
+===== PAGE 63 =====
+
+HOW TO LIE WITH STATISTICS
+And you"re in good, or at least respectable, company.
+Newsweek magazine used this method to show that
+"Stocks Hit a 21-Year High"' in 1951, truncating the graph
+at the eighty mark. A Columbia Gas System advertise-
+ment in Time in 1952 reproduced a chart "from our ne"'.
+Annunl Report:' If you read the little numbers and an-
+alyzed them you found that during a ten-year period
+living costs went up about sixty per cent and the cost ot
+gas dropped four per cent. This is a favorable picture,
+but it apparently was not favorable enough for Columbia
+Gas. They chopped off their
+~hart at ninety per cent
+(with no gap or other indication to warn you) so that this
+was what your eye told you: Living costs have more than
+tripled, and gas has gone down one-third!
+Steel companies have used similarly misleading graphic
+methods in attempts to line up public opinion against
+wage increases. Yet the method is far from new, and its
+impropriety was shown up long ago-not just in technical
+publications for statisticians either. An editorial writer
+in Dun"s Review in 1938 reproduced a chart from an
+advertisement
+advocating advertising in Washington.
+D. C., the argument being nicely expressed in the head-
+line over the chart: GOVERKMENT PAY ROLLS UP!
+The line in the graph went along with the exclamation
+point even though the figures behind it did not. What they
+showed was an increase from about $19,500,000 to $20,-
+200,000. But thp. reclline shot from near the bottom of the
+graph clear to the top, making an increase of under four
+per cent look like more than 400. The magazine gave its
+own graphic version of the same figures alongside-an
+
+
+===== PAGE 64 =====
+
+Tlll: GEE-WHIl. GUAPH
+honest red line that rOse just four per
+c~nt, under this
+caption: GOVERNMENT PAY ROLLS STABLE.
+i
+I
+I
+I
+I
+I
+I
+no. 000.000 r :
+I
+- __--r-4--+-4-.
+I i I I
+r
+f i I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+•
+$19~~O~
+.1
+•
+I
+II
+I
+I
+I
+I
+I
+J
+I
+I
+I
+I
+I
+I ---1--""'-*_±_ ..J.~
+•
+,
+•
+•
+I
+I
+I
+I
+I
+I
+J I
+I
+I
+I
+I
+I
+I
+•
+t
+r
+I
+:
+:
+t
+I
+I
+J
+I
+•
+I --+-+-+-+-+--
+•
+I
+I
+I
+I
+I
+I
+I
+:
+II
+I
+I
+I
+I
+I
+I
+I
+r
+I
+,
+I
+I
+I
+I
+I
+I
+I
+I
+I
+,
+I
+I
+Colliers has used this same treatment with a bar chart
+in newspaper advertisements.
+Note especially that the
+middle of the chart has been cut out:
+fin! qua""
+t953
+e.tquarW
+\952
+3,150,0001-----
+3.205.000 ....
+3,200,OOOr---------
+From an April 24, 1953, news-
+papet' adverlisement for COLl.IF.Il'S
+
+
+===== PAGE 65 =====
+
+CHAPTER 6
+The One'" Dimensional Picture
+A DECADE or so ago you heard a good deal about the little
+people. meaning practically all of us. When this began to
+sound too condescending, we became the common man.
+Pretty soon that was forgotten too. which was probably
+just as well. But the little man is still with us. He is the
+character on the chart.
+A chart on which a little man represents a million men,
+a moneybag or stack of coins a thousand or a billion
+dollars. an outline of a steer your beef supplyfor next year.
+is a pictorial graph. It is a useful device. It has what I am
+afraid is known as eye-appeal. And it is capnble of be-
+coming a fluent, devious. and successful liar.
+The daddy of the pictorial chart. or pictograph, is the
+66
+
+
+===== PAGE 66 =====
+
+THE ONE-DIMENSIONAL PIC'I'URB
+ordinary bar chart, a simple and popular method of repre-
+senting quantities when two or more are to be compared.
+A bar chart is capable of deceit too. Look with suspicion
+on any version in which the bars change their widths as
+well as their lengths while representing a single factor
+or in which they picture three-dimensional objects the vol-
+umes of which are not easy to compare. A truncated bar
+chart has, and deserves, exactly the same reputation as the
+truncated line graph we have been talking about. The
+habitat of the bar chart is the geography book, the COr-
+poration statement, and the news magazine. This is true
+also of its eye-appealing offspring.
+Perhaps I wish to show a comparison of two ligures-the
+average weekly wage of carpenters in the United States
+and Rotundia, let's say. The sums might be $60 and $80.
+I wish to catch your eye with this, so I am not satisfied
+merely to print the numbers. I make a bar chart.
+(By
+the way, if that $60 figure doesn't square with the huge
+sum you laid out when your porch needed a new railing
+last summer, remember that your carpenter may not have
+done as well every week as he did while working for you.
+And anyway I didn't say what kind of average I have in
+mind or how I arrived at it, so it isn't going to get you
+anywhere to qUibble. You see how easy it is to hide behind
+the most disreputable statistic if you don't include any
+other infonnation with it? You probably guessed I just
+made this one up for purposes of illustration, hut 111 bet
+you wouldn't have if I'd used $59.83 instead.)
+
+
+===== PAGE 67 =====
+
+68
+HOW ro LJE WITH STATISTICS
+6Q--------
+~60--------
+W
+III
+~ 40--------:
+IiII
+0.
+SO
+=
+(
+10
+..
+.Jo
+SO
+Q
+0 __'"
+ROTUNOI"
+""·S·A.
+There it is. with dollars-per-week indicated up the left
+side. It is a clear and honest picture. Twice as much
+money is twice as big on the chart and looks it.
+The chart lacks that eye-appeal though, doesn't it? I
+can easily supply that by using something that looks more
+like money than a bar does: moneybags. One moneybag
+for the unfortunate Rotundian's pittance, two for the
+American's wage. 01' three for the Rotundian, six for the
+American.
+Either way, the chart remains honest and
+clear, and it will not deceive your hasty glance. That is
+the way an honest pictograph is made.
+That would satisfy me if all I wanted was to communi-
+cate infonnation. But I want more. I want to say that the
+American v/orkingman is vastly better off than the Rotun-
+
+
+===== PAGE 68 =====
+
+THE ONE-DlMENSlOl'oOAL PlcnmE
+dian, and the more I can dramatize the difference between
+thirty and sixty the better it will be for my argument. To
+tell the truth (which, of course, is what I am planning
+not to Jo), I want you to infer something, to come away
+with an exaggerated impression, but I don't want to be
+caught at my tricks. There is a way, and it is one that
+is being used every day to fool you.
+I simply draw a moneybag to represent the Rotundian's
+thirty dollars, and then I draw another one twice as tall
+to represent the American's sixty, That's in proportion,
+isn't it?
+Now that gives the impression I'm after. The American's
+wage now dwarfs the foreigner's.
+The catch, of course, is this. Because the second bag
+is twice as high as the first, it is also twice as wide. It
+occupits not twice but four times as much area on the
+page
+The numbers still say two to one, but the visual
+impl'ession, which is the dominating one most of the lime,
+says the ratio is four to one. Or worse. Since these are
+
+
+===== PAGE 69 =====
+
+HOW TO LIE WrrH STATISTICS
+pictures of objects having in reality three dimensions, the
+second must also be twice as thick as the first. As your
+geometry book put it, the volumes of similar solids vary
+as the cube of any like dimension. Two times two times
+two is eight. If one moneybag holds $30, the other, having
+eigLt tilUes the volume, must hold not $60 but $240.
+And that indeed is the impression my ingenious little
+chart gives. While saying "twice," I have left the lasting
+impression of an overwhelming cight-to-one ratio.
+You'll have trouble pinning any criminal intent on me,
+too. I am only doing what a great many other people do.
+Newsweek magazine has done it-with moneybags at that.
+The American Iron and Steel Institute has done it, with
+a pair of blast furnaces. The idea was to show how the
+industn/s steelmaking capacity had boomed between the
+1930s and the 19405 and so indicate that the industry was
+doing such a job on its own hook that any governmental
+interference was uncalled for. There is more merit in the
+principle than in the way it was presented. The blast
+furnace representing the ten-million-ton capacity added in
+the '30s was drawn jlL'lt over two-thirds as tall as the one
+for the fourteen and a quarter million tons added in the
+•40s.
+The eye saw two furnaces, one of them close to
+three times as big as the other. To say "almost one and
+one·half" and to be heard as <Othree"-that's what the one-
+dimensional picture can accomplish.
+This piece of art work by the steel Pp.oflh'l had some
+other points of interest. Somehow the second furnace had
+fattened out horizontally beyond the proportion of its
+
+
+===== PAGE 70 =====
+
+THE ONE~DIMENSIONALPICroBE
+,Vft,
+.......
+..
+N""~"'-:';'
+"""
+~, .
+,•• :;.>:::" '.r
+•
+.'
+I
+;1940'S'
+•
+•
+,
+I
+f.l.
+,:
+1I~~"!
+14 \II II LLiON TONS
+STEEL CAPACITY ADDED
+AdiJpted by courtesy of STEELWA"YS.
+neighbor, and a black bar, suggesting molten iron, had
+become two and one-half times as long as in the earlier
+decade.
+Here was a 50 per cent increase given, then
+drawn as 150 per cent to give a visual impression of-
+unless my slide rule and I are getting out of their depth
+-over 1500 per cent. Arithmetic becomes fantasy.
+(It is almost too unkind to mention that ,the same glossy
+four-color page offers a fair-to-prime specimen of the
+tmnC'.ated line graph. A curve exaggerates the per-capita
+growth of steelmaking capacity by getting along with the
+lower half of its graph missing.
+This saves paper and
+doubles the rate of climb.)
+Some of this may be no more than sloppy draftsmanship.
+But it is rather like being short-changed: When all the
+mistakes are in the cashier's favor, you can't help wonder-
+ing.
+
+
+===== PAGE 71 =====
+
+HOW TO LIE WITH STATISTICS
+Newsweek once showed how "U. S. Old Folks Grow
+Older" by means of a chart on which appeared two male
+figures, one representing the 68.2-year life expectancy of
+today, the other the 34-year life expectancy of 1879-1889.
+It was the same old story: One figure was twice as tall as
+the other and so would have had eight times the bulk or
+weight. This picture sensationalized facts in order to make
+a better story. I would call it a form of yellow journalism.
+The same issue of the magazine contained a truncated, or
+gee-whiz, line graph.
+THE CRESCIVE COW
+W
+1860
+There is still another kind of danger in varying the size
+of objects in a chart. It seems that in 1860 there were
+somethin~ OVl:::l dght million milk cows in the United
+States and by 1936 there were more than twenty-five
+million
+Showing this increase by drawing two cows,
+one three times the height of the other, will exaggerate
+the impresslon in the manner we have been discussing.
+Rnt the effect on the hasty scanner of the page may be even
+stranger: He may easily come away with the idea that
+cows are bigger now than they used to be.
+
+
+===== PAGE 72 =====
+
+THE ONE·DlMENSlONAL PICTURE
+THE DIMINISHING RHINOCEROS
+Apply the same deceptive technique to what has hap-
+pened to the rhinoceros population and this is what you
+get. Ogden Nash once rhymed rhinosterous with prepos-
+terous. That's the word for the method too.
+
+
+===== PAGE 73 =====
+
+CHAPTER 7
+The Semiattached
+Figure
+IF YOU can't prove what you want to prove, demonstrate
+something else and pretend that they are the same thing.
+In the daze that follows the collision of statistics with the
+human mind, hardly anybody will notice the difference.
+The semiattached figure is a device guaranteed to stand
+you in good stead. It always has.
+You can't prove that your nostnun cures colds, but you
+can publish (in large type) a sworn laboratory report
+that half an ounce of the stuff killed 31,108 genus in a
+test tube in eleven seconds. While you are about it, make
+sure that the laboratory is reputable or has an impressive
+name. Rep1'Oduce the report in full. Photograph II doctor-
+type model in white clothes and put his picture alongside.
+But don't mention the several gimmicks in your story.
+74
+
+
+===== PAGE 74 =====
+
+11IE SEMIATI'ACHED FIGURE
+75
+It is not up to you-is itP-to point out that an antiseptic
+that works well in a test tube may not perfonn in the
+human throat, especially after it has been diluted ac-
+cording to instructions to keep it from burning throat
+tissue. Don't confuse the issue by telling what kind of
+germ you killed. Who knows what germ causes colds.
+particularly since it probably isn't a germ at all?
+In fact, there is no known connection between assorted
+germs in a test tube and the whatever-it-is that produces
+colds, but people aren't going to reason that sharply,
+especiaBy while snilHing.
+Maybe that one is too obvious, and people are beginning
+to catch on, although it would not appear so from the
+advertising pages. Anyway, here is a trickier version.
+Let us say that during a period in which race prejudice
+is growing you are employed to "prove" otherwic;e. It is
+not a difficult assignment. Set up a poll or, better yet, have
+the polling done for you by an organization of good
+reputation. Ask that usual cross section of the population
+if they think Negroes have as good a chance as white
+people to get jobs. Repeat your polling at intervals so that
+you will have a trend to report.
+Princeton's Office of Public Opinion Research tested
+this question once. What turned up is interesting evidence
+that things, especially in opinion polls, are not always
+what they seem. Each person who was asked the ques·
+tion about jobs was also asked some questions designed
+to discover if he was strongly prejudiced against Negroes.
+It turned out that people most strongly prejudiced were
+
+
+===== PAGE 75 =====
+
+HOW TO LIE WITH STATISTICS
+most likely to answer Yes to the question about job op-
+portunities. (It worked out that about tv.'O-thirds of those
+who were sympathetic toward ~egroes did not think the
+Negro had as good a chance at a job as a white person did,
+and about tV\'O-thirds of those showing prejudice said that
+Negroes were getting as good breaks as whites.) It was
+pretty evident that from this poll you would learn very
+little about employment conditions for Negroes, although
+you might learn some intereSting things about a man's
+racial attitudes.
+You can l>ee, lhen, that if prejudice is mounting during
+your polling period you will get an increasing number ot
+answers to tile effect th'lt 1\egroes have as good a chance
+at jobs as y,.hites.
+So you announce }'OUI results: Your
+poll shows that Negroes are getting a fairer shake all the
+time_
+You have achieved something remarkable by carefuJ
+use of a semiattached figure. The worse things get, the
+better your poll maloes them look.
+Or take this oner. "27 pel cent of a large sample of
+eminent physiciam smoke Throaties-morc than any other
+
+
+===== PAGE 76 =====
+
+THE SEMIATI'ACHED FIGURE
+'brand." The figure itself may be phony, of course, in an)
+of several ways, but that really doesn't make any differ-
+ence. The only answer to a figure so irrelevant is "So
+what?"
+With all proper respect toward the medical
+profession, do doctors know any more about tobacco
+brands than you do? Do they have any inside information
+that pennits them to choose the least harmful among
+cigarettes? Of course they don't, and your doctor would
+be the first to say so. Yet that "27 per cent" somehow
+manages to sound as if it me~mt something.
+Now slip ha~k one per cent and (,'onsider the case of the
+juice extractor. It was widely advertised as a device that
+·'extracts 26 per cent more juice" as "proved hy laborator:-
+test" and "vouched for by Good Housekeeping Institute,"
+That sounds right good. If you can buy a jUicer that is
+twenty-six per cent more effective, why buy any other
+kind? Well now, without going into the fact that "labora-
+tory tests" (especially '·independent laboratory tests")
+have proved some of the darndest things, just what doe:.
+that figure mean? Twenty-six per cent more than what?
+When it was finally pinned down it was found to mean
+only that thi:. juicer got out that much more juice than
+an old-fashioned hand reamer could. It had absolutely
+nothing to do with the data you would want before
+purchasing; this juicer might be the poore:)t 011 the market.
+Besides being suspiCiously precise, that twenty-six pel
+cent figure is totally irrelevant.
+Advertisers aren't the only people who will too) you with
+numbers if you let them.
+An article on driving safety,
+
+
+===== PAGE 77 =====
+
+HOW TO LIE WITH STATISTICS
+published by This Week magazine undoubtedly with your
+best intere!>ts at heart, told you what might happen to you
+if you went "hurtling down the highway at 70 miles au
+hour. careening from side to side." You would !'lave, the
+article said. four times as good a chance of staying alive
+if the time were seveu ill the morning than if it wcn~ seVen
+at night. The evidence: "Four times more fatalities occur
+on the highways at 7 P.M. than at 7 A.M," Now that is
+approximately true, but the conclusion doesn't follow.
+More people are killed in the evening than in the morning
+simply beCJIl1~e more people are on the highways then to
+be killed. You, a single driver, may be in greater danger
+in the evening, but there is nothing in the figures to prove
+it either way.
+By the same kind of nonsense that the article writer used
+you can sbow that clear weather is more dangerous than
+---
+s"-
+-;-
+
+
+===== PAGE 78 =====
+
+THE SEMIA'ITACHED InGVRE
+79
+foggy weather. More accidents occur in clear weather)
+because there is more clear weather than foggy weather.
+All the same, fog may be much more dangerous to drive
+in.
+You can use accident statistics to scare yourself to death
+in connection with any kind of transportation . . . if you
+fail to note how poorly attached the figures are.
+More people were killed by airplanes last year than in
+1910.
+Therefore modern planes are more dangerous?
+Nonsense. There are hundreds of times mOre people Bying
+now, that's all.
+It was reported that the number of deaths chargeable
+to steam railroads in one recent year was 4,712. That
+sounds like a good argument for staying off trains, perhaps
+for sticking to your automobile instead. But when you
+investigatE' to find what the figure is all about, you learn
+it means something quite different.
+Nearly half those
+victims were people whose automobiles collided with
+trains at crossings. The greater part of the rest were riding
+the rods. Only 132 out of the 4,712 were passengers on
+trains. And even that figure is worth little for purposes of
+comparison unless it is attached to information on total
+passenger miles.
+H you are worried ahont your chances of being killed
+on a coast-to-coast trip, you won't get much relevant
+information by asking whether trains, planes. or cars
+killed the greatest number of people last year. Get the
+rate, by inqniring into the numher of fatalities for each
+million passenger miles. That will come closest to telling
+
+
+===== PAGE 79 =====
+
+80
+HOW 10 LIE WlTB STATISTICS
+you where your greatest risk lies.
+There are many other fonns of counting up something
+and then reporting it as something else.
+The general
+method is to pick two things that sound the same but are
+not. As personnel manager for a company that is scrapping
+'With a union you "make a survey of employees to find
+out how many have a complaint against the union. Unless
+the union is a band of angels with an archangel at their
+head you can ask and record with perfect honesty and
+come out with proof that the great~r part of the men do
+have SOme complaint or other. You issue your information
+as a report that "a vast majority-78 per cent-are opposed
+to the union:' What you have done is to add up a bunch of
+undifferentiated complaints and tiny gripes and then call
+them something else that sounds like the same thing. You
+haven't proved a thing, but it rather sounds as if you
+have, doesn't it?
+It is fair enough, though, in a way. The union can just
+as readily "prove" that practically all the workers object
+to the way the plant is being run.
+If you'd like to go on a hunt for semiattached figures,
+you might try running through corporation financial state-
+ments. 'Watch for profits that might look too big and SO
+are concealed under another name. The United Auto-
+mobile Workers' magazine Ammunition describes the
+device this way:
+The statement says, last year the company made $35 million
+in profits. Just one and a half cents out of every sales dollar.
+You feel sorry for the company.
+A bulb bums out in the
+
+
+===== PAGE 80 =====
+
+THE SEMIA'I"l'ACHED FIGURE
+III
+latrine. To replace it, the company has to spend 30 cents. Just
+like that, there is the proSt on 20 sales dollars. Makes a man
+want to go easy on the paper towels.
+But, of course. the truth is, what the company reports as
+profits is only a half or a third of the proSts. The part that isn't
+reported is hidden in depreciation, and special depreciation.
+and in reserves for contingencies.
+Equally gay fun is to be had with percentages. For a
+recent nine-month period General Motors was able to
+report a relatively modest profit (after taxes) of 12.6 per
+cent on sales. But for that same period CM's proBt on its
+invesbnent came to 44.8 per cent. which sounds a good
+deal worse-or better. depending on what kind of argu-
+ment you are trying to win.
+Similarly. a reader of Harper$ magazine came to the
+defense of the A & P stores in that magazine's letters
+colwnn by pointing to low net earnings of only 1.1 per cent
+on sales.
+He asked. "Would any American citizen fear
+public condemnation as a profiteer ... for realizing a little
+over $10 for every $1,000 invested dming a year?"
+Offhand this 1.1 per cent sounds almost distressingly
+small. Compare it with the four to six per cent or more
+interest that most of us are familiar with from FHA
+mortgages and bank loans and such. Wouldn't the A & P
+be better off if it went out of the grocery business and
+put its capital into the bank and lived off interest?
+The catch is that annual return on investment is not the
+same kettle of fish as earnings on total sales. .As another
+reader replied in a later issue of Harpers, "If I purchas<'"
+
+
+===== PAGE 81 =====
+
+HOW TO LIE WITH STATISTICS
+an article every morning for 99 cents and sell it each
+afternoon for one dollar, I will make only 1 per cent on
+total sales, but 365 per cent on invested money during the
+year."
+There are often many ways of expressing any figure.
+You can, for instance, express exactly the same fact by
+calling it a one per cent return on sales, a fifteen per cent
+return on investment, a ten-million-dollar profit, an in-
+crease in profits of forty per cent (compared with 1935-
+39 average), Or a decrease of sixty per cent from last year.
+The method is to choose the one that sounds best for the
+purpose at hand and trust that few who read it will
+recognize how imperfectly it reflects the situation.
+Not all semiattached figures are products of intentional
+deception. Many statistics, including medical ones that
+are pretty important to everybody, arc distorted by in-
+consistent reporting at the source. There are startlingly
+contradictory figures on such delicate matters as abortions.
+illegitimate births, and syphilis. If you should look up the
+latest available figures on inHuenza and pneumonia, you
+might come to the strange conclusion that these ailments
+are practically confined to three southern states, which
+account for about eighty per cent of the reported cases.
+What actually explains this percentage is the fact that
+these three states required reporting of the ailments after
+other states had stopped doing so.
+Some malaria figures mean as little. Where before 1940
+there were hundreds of thousands of cases a year in the
+Ameriean South there are now only a handful, a salubrious
+
+
+===== PAGE 82 =====
+
+THE SEMIATIACHED FIGURE
+and apparently important change that took place in just
+a few years. nut all that has happened in actuality is that
+cases are now recorded only when proved to he malaria,
+where fonnedv the word was used in much of the South
+.;
+as a colloquialism for a cold or chill.
+The death rate in the ~avy during the Spanish-Ameri-
+can War was nine per thousand. For civiliam in New York
+City during the same period it was sixteen per thousand.
+Navy recruiters later used these figures to show that it was
+safer to be in the Navy than out of it. Assume these figures
+to be al.'Curate, as they probably are. Stop for a moment
+and see if you can spot what makes them, or at least the
+conclusion the recruiting people drew from them, virtually
+meaningless.
+The groups are not comparable. The Kavy is made
+up mainly of young men in known good health. A civilian
+population includes infants, the old, and the ill. all of
+whom have a higher death rate wherever they are. These
+.figures UO Jlut at all prove that men meeting Navy stand-
+ards will live longer in the Navy than out. They do not
+prove the contrary either.
+
+
+===== PAGE 83 =====
+
+HOW TO LIE WITH STATISTICS
+You may have heard the discouraging news that 1952
+was the worst polio year in medical history. This conclu-
+sion was based on what might seem all the evidence any-
+one could ask for: There were far more cases reported in
+that year than ever before.
+But when experts went back of these figures they found
+a few things that were more encomaging. One was that
+there were so many children at the most susceptible age1
+in 1952 that cases were bound to be at a record numbel
+if the rate remained level. Another was that a general
+consciousness of polio was leading to more frequent diag
+nosis and recording of mild cases. Finally. there was
+a~
+increased financial incentive, there being more polio in·
+surance and more aid available from the National Founda·
+tion for Infantile Paralysis. All this threw considerable
+douht on the notion that polio had reached a new high,
+and the total number of deaths confirmed the doubt.
+It is an interesting fact that the death rate or number
+of deaths often is a better measure of the incidence of an
+ailment than direct incidence figures-simply because the
+quality of reporting and record-keeping is so much higher
+on fatalities. In this instance. the obviously semiattached
+figure is better than the one that on the face of it seems
+fully attached.
+In America the semiattached figure enjoys a big boom
+every fourth year
+This indicates not that the figure is
+cyclical in nature. but only that campaign time has ar-
+rived. A campaign statement issued by the Republican
+party in October of 1948 is built entirely on :figures that
+
+
+===== PAGE 84 =====
+
+THE SEMlATTACHED FIGURE
+appear to be attached to each other but are not:
+When Dewey was elected Governor in 1942, the minimum
+teacher's salary in some districts was as low as $900 a year.
+Today the school teachers in ~ew York State enjoy the high-
+est salaries in the world. Upon Governor Dewey's recommen-
+dation, ua!)l:d un the findings of a
+Commilt~tl he appoinled,
+the Legislature in 1947 appropriated $32,000,000 out of a state
+surplus to proVide an immediate increase in the salaries of
+school teachers. As a result the minimum salaries of teachers
+in New York City range from $2,500 to $5,325.
+It is entirely pOSSible that Mr. Dewey has proved him-
+self the teacher's friend, but these figures don't show it.
+It is the old before-and-after trick, with a number of un-
+mentioned factors introduced and made to appear what
+they are not. Here you have a "before" of $900 and an
+"after" of $2,500 to $5,325, which sounds like an improve-
+ment indeed. But the small figure is the lowest salary in
+any rural district of the state, and the big one is the range
+in New York City alone. There may have been an im-
+provement under Governor Dewey, and there may not.
+This statement illustrates a statistical fonn of the before-
+and-after photograph that is a familiar stunt in magazines
+and advertising. A living room is photographed twice to
+show you what a vast improvement a coat of paint can
+make. But between the two exposures new furniture has
+been added, and sometimes the "before" picture is a tiny
+one in poorly lighted black-and-white and the "after"
+version is a big photograph in full color. Or a pair of pie-
+tures shows you what happened when a girl began to use
+
+
+===== PAGE 85 =====
+
+B6
+HOW TO LIE WITH STATISTICS
+a hair rinse. By golly, she does look better afterwards at
+that. But most of the change, you note on careful inspec-
+tion, has been Wrought by persuading her to smile and
+throwing a back light 011 her hair. More credit belongs
+to the photographer than to the rinse.
+
+
+===== PAGE 86 =====
+
+.. :
+,
+I
+I i
+CHAPTER 8
+SOMEBODY once went to a good deal of trouble to lind out
+if cigarette smokers make lower college grades than non-
+smokers. It turned out that they did. This pleased a good
+many people and they have been making much of it ever
+since. The road to good grades, it would appear, lies in
+giving up smoking; and, to carry the conclusion one
+reasonable step further. smoking makes dull minds.
+This particular study was, I believe, properly done:
+sample big enough and honestly and carefully chosen,
+correlation having a high Significance, and so on.
+The fallacy is an ancient one which, however, has a
+powerful tendency to crop up in statistical material, where
+it is disguised by a welter of impressive figures. It is the
+one that says that if B follows A, then A has caused B.
+81
+
+
+===== PAGE 87 =====
+
+88
+BOW TO LIE WITII STATISTICS
+An unwarranted assumption is being.made that since
+smoking and low grades go together, smoking causes low
+grades. Couldn't it just as well be the other way around?
+Perhaps low marks drive students not to drink but to to--
+bacco. When it comes right down to it. this conclusion is
+about as likely as the other and just as well supported by
+the evidence. But it is not nearly so satisfactory to propa·
+gandists.
+It seems a good deal more probable, however, that
+neither of these things has produced the other, but both
+are a product of some third factor. Can it be that the
+sociable sort of fellow who takes his books less than seri·
+ously is also likely to smoke more? Or is there a clue :in
+the fact that somebody once established a correlation J.
+tween extroversion and low grades-a closer relationship
+
+
+===== PAGE 88 =====
+
+POST HOC RIDES AGAIN
+apparently than the one between grades and intelligence?
+Maybe extroverts smoke more than introverts. The point
+is that when there are many reasonable explanations you
+are hardly entitled to pick one that suits your taste and
+insist OD it. But many people do.
+To avoid falling for the post hoc fallacy and thus wind
+up believing many things that are not so, you need to put
+any statement of relationship through a sharp inspection.
+The correlation, that convincingly precise figure that seems
+to prove that something is because of something, can ac-
+Lually be any of several types.
+One is the correlation produced by chance. You may
+be able to get together a set of figures to prove some un--
+Jilcely thing in this way, but if you try again, your nen
+set may not prove it at all. .As with the manufacturer of
+the tooth paste that appeared to reduce decay, you simply
+throwaway the results you don't want and publish widely
+those you do. Given a small sample, you are likely to find
+some substantial correlation between any pair of charac-
+teristics or events that you can think of.
+A common kind of co-variation is one in which the re-
+lationship is real hut it is not possible to be sure which of
+the variables is the cause and which the effect. In some
+of these instances cause and effect may change places
+from time to time Or indeed both may be cause and effect
+at the same time.
+A correlation between income and
+ownership of stocks might be of that kind. The more
+money you make, the more stock you buy. and the more
+stock you buy, the more income you get; it is not accurate
+
+
+===== PAGE 89 =====
+
+HOW TO LIE WITH STATISTICS
+to say simply that one has produced the other.
+Perhaps the trickiest oE them all is the very common
+instance in which neither of the variables has any effect
+at all on the other, yet there is a real correlation. A good
+deal of dirty work has been done with this one. The poor
+grades among cigarette smokers is in this category. as are
+all too many medical statistics that are quoted without
+the qualification that although the relationship has been
+shown to be real, the cause-and-effect nature of it is only
+a matter of speculation. .As an instance of the nonsense
+or spurious correlation that is a real statistical fact, sOme-
+one has gleefully pointed to this: There is a close relation-
+ship between the salaries of Presbyterian ministers in
+Massachusetts and the price of rum in Havana.
+Which is the cause and which the effect? In other
+words. are the ministers benefiting from the rum trade or
+supporting it? All right. That's so farfetched that it is
+ridiculous at a glance. But watch out for other applica~
+tions of post hoc logic that differ from this one only in be-
+ing more subtle. In the case of the ministers and the rum
+it is easy to see that both figures are growing because of
+the influence of a third factor: the historic and world-wide
+rise in the price level of practically everything.
+And take the figures that show the suicide rate to be
+at its maximum in June. Do suicides produce June brides
+-or do June weddings precipitate suicides of the jilted? A
+somewhat more convincing (though equally unproved)
+explanation is that the fellow who licks his depreSSion aU
+through the winter with the thought that things will look
+
+
+===== PAGE 90 =====
+
+POST HOC RIDES AGAIN
+rosier in the spring gives up when June comes and he still
+feels terrible.
+Another lhiug to watch out for is a cunclusiun in which
+a correlation has been inferred to continue beyond the
+data with which it has been demonstrated. It is easy to
+sho)V that the more it rains in an area, the taller the corn
+grows or even the greater the crop. Rain, it seems, is a
+blessing. But a season of very heavy rainfall may damage
+or even ruin the crop_ The positive correlation holds up to
+a point and then quickly becomes a negative one. Above
+so·many inches, the more it rains the less com you get.
+We're going to pay a little attention to the evidence on
+the money value of education in a minute. But for now
+let's assume it has been proved that high-school graduates
+make more money than those who drop out, that each
+year of undergraduate work in college adds some more in-
+come. Watch out for the general conclusion that the more
+you go to school the more money you'll make. Note that
+this has not been shown to be true for the years beyond
+an undergraduate degree, and it may very well not apply
+to them either. People with Ph.D.s quite often become
+
+
+===== PAGE 91 =====
+
+HOW TO LIE WlTB STATISTICS
+college teachers and so do not become members of the
+highest income groups.
+A correlation of course shows a tendency which is not
+often the ideal relationship described as one-to-one. Tall
+boys weigh more than short boys on the average, so this
+is a positive correlation. But you can easily find a six-
+footer who weighs less than some Bve-footers, so the cor-
+relation is less than 1. A negative correlation is simply a
+statement that as one variable increases the other tend~
+to decrease. In physics this becomes an inverse ratio:
+The further you get from a light bulb the less light there
+is on your book; as distance increases light intensity de-
+creases. These physical relationships often have the kind-
+ness to produce perfect correlations, but figures from
+business or sociology or medicine seldom work out so
+neatly. Even if education generally increases incomes it
+
+
+===== PAGE 92 =====
+
+POST HOC IIIDES AGAIN
+93
+may easily tum out to be the financial ruination of Joe over
+there. Keep in mind that a correlation may be real and
+based on real cause and eHect-and still be almost worth-
+less in determining action in any single case.
+Reams of pages of figures have been collected to show
+the value in dollars of a college education, and stacks of
+pamphlets have been published to bring these 6gures-
+and conclusions more Or less based on them-to the atten-
+tion of potential students. I am not quarreling with the
+intention. I am in favor of education myself, particularly
+if it includes a course in elementary statistics. Now these
+figures have pretty conclusively demonstrated that people
+who have gone to college make more money than people
+who have not. The exceptions are numerous, of course,
+but the tendency is strong and clear.
+The only thing wrong is that along with the figures and
+facts goes a totally unwarranted conclusion. This is the
+post hoc fallacy at its best. It says that these 6gures show
+that if you (your son, your daughter) attend college you
+will probably earn more money than if you decide to
+spend the next four years in some other manner. This un-
+warranted conclusion has for its basis the equally unwar-
+ranted assumption that since college-trained folks make
+more money, they make it because they went to college.
+Achlally we don't know but that these are the people who
+would have made more money even if they had not gone
+to college. There are a couple of things that indicate
+rather strongly that this is so. Colleges get a dispropor-
+tionate number of two groups of kids: the bright and the
+
+
+===== PAGE 93 =====
+
+BOW TO LIE WITH STATISTICS
+rich. The bright might show good earning power without
+college knowledge. And as for the rich ones ... well,
+money breeds money in several obvious ways. Few sons
+of rich men are found in low-income brackets whether
+they go to college or not.
+The following passage is taken from an article in ques-
+tion-and-answer form that appeared in This Week maga-
+zine, a Sunday supplement of enonnous circulation.
+Maybe you will find it amusing, as I do, that the same
+writer once produced a piece called "Popular Notions:
+True or Falser"
+Q: What effect does going to coDege have on your chances
+of remaining unmarried?
+A: If you're a woman, it skyrockets your chances of becom-
+ing an old maid. But if you're a man. it has the opposite effect
+-it minimizes your chances of staying a bac11elor.
+Cornell University made a study of 1,500 typical middle-
+aged college graduates. Of the men, 93 per cent were mar-
+ried (compared to 83 per cent for the general population).
+But of the middle-aged women graduates only 65 per cent
+were married. Spinsters were relatively three times as numer-
+ous among college graduates as among women of the general
+population.
+When Susie Brown, age seventeen, reads this she learns
+that if she goes to college she will be less likely to get a
+man than if she doesn't. That is what the article says, and
+there are statistics from a reputable source to go with it.
+They go with it, but they don't back it up; and note also
+that while the statistics are Cornell's the conclusions are
+
+
+===== PAGE 94 =====
+
+POST HOC RIDES AGAlN
+95
+not, although a hasty reader may come away with the idea
+that they are.
+Here again a real correlation has heen used to bolster up
+an unproved cause-and-effect relationship. Perhaps it all
+works the other way around and those women would have
+remained unmarried even if they had not gone to college.
+Possibly even more would have failed to marry. If these
+possibilities are no better than the one the writer insists
+upon, they are perhaps just as valid conclusions: that is,
+guesses.
+Indeed there is one piece of evidence suggesting that
+a propensity for old-maidhood may lead to going to col-
+lege. Dr. Kinsey seems to have found some correlation
+between sexuality and education, with traits perhaps being
+fixed at pre-college age. That makes it all the more ques-
+tionahlf' to say that going to college gets in the way of
+marrying.
+Note to Susie Brown: It ain't necessarily so.
+A medical article once pointed with great alarm to an
+increase in cancer among milk drinkers. Cancer, it seems,
+was becoming increasingly frequent in New England.
+Minnesota, 'Wisconsin, and Switzerland, where a lot of
+milk is produced and consumed, while remaining rare in
+Cerlon, where milk is scarce. For further evidence it was
+pointed out that cancer was less frequent in some Southern
+states where less milk was consumed. Also, it was pointed
+out, milk-drinking English women get some kinds of can-
+cer eighteen times as frequently as Japanese women who
+seldom drink milk.
+
+
+===== PAGE 95 =====
+
+HOW TO LIE WITH STATISTICS
+A little digging might uncover quite a number of ways
+to account for these figures, but one factor is enough by
+itself to show them up. Cancer is predominantly a disease
+that strikes in middle life or after. Switzerland and the
+states mentioned first are alike in having populations with
+relatively long spans of life. English women at the time
+the study was made were living an average of twelve
+years longer than Japanese women.
+Professor Helen M. Walker has worked out an amusing
+illustration of the foUy in asswning there must be cause
+and effect whenever two things vlllJ' together. In iuvesU-
+.J
+.',
+J)
+., ,.J(
+\
+
+
+===== PAGE 96 =====
+
+POST HOC RWES AGAIN
+gating the relationship between age and some physical
+characteristics of women, begin by measuring the angle of
+the feet in walking. You will find that the angle tends to
+be greater among older women. You might first consider
+whether this indicates that women grow older because
+they toe out, and you can see immediately that this is
+ridiculous. So it appears that age increases the angle be.
+tween the feet, and most women must come to toe out
+more as they grow older.
+Any such conclusion is probably false and certainly un-
+warranted. You could only reach it legitimately by study-
+ing the same women-or possibly equivalent groups~ver
+a period of time. That would eliminate the factor re-
+sponSible here. Which is that the older women grew up at
+a time when a young lady was taught to toe out in walk-
+ing, while the members of the younger group were learn-
+ing posture in a day when that was discouraged.
+When you find somebody-usually an interested party
+-making a fuss about a correlation, look first of all to see
+if it is not one of this type, produced by the stream of
+events, the trend of the times. In our time it is P.:Jsy to
+show a positive correlation between any pair of things like
+these: number of students in college, number of inmates
+in mental institutions, consumption of cigarettes, incidence
+of heart disease, use of X-ray machines, production of
+false teeth. salaries of California school teachers, profits
+of Nevada gambling halls. To call some one of these the
+cause of some other is manifestly silly. But it is done
+every day.
+
+
+===== PAGE 97 =====
+
+HOW TO LIE 'WITH STATISTICS
+Permitting statistical treatment and the hypnotic pres-
+ence of numbcrs and decimal points to befog causal rela-
+tionships is little bettcr than superstition. And it is often
+more seriously misleading. It is rather like the conviction
+amon~ the people of the New Hebrides that body lice pro-
+duce good health. Observation over the centuries had
+taught them that people in good health usually had lice
+and sick pe(lple very often did not. The observation itself
+was accurate and sound, as observations made informallv
+~
+over the years surprisingly often are. Not so much can be
+said for the conclusion to which these primitive people
+came from their evidence: Lice make a man healthy.
+Everybody should have them.
+
+
+===== PAGE 98 =====
+
+POST HOC RIDES AGAIN
+99
+As we ha"e already noted, scantier evidence than this-
+treated in the statistical mill until commOll sense could no
+longer penetrate to it-has made many a medical fortune
+and many a medical article in magazines, including pro-
+fessional ones. More sophisticated observers finally got
+things straightened out in the New Hebrides. As it turned
+out, almost everybody in those circles had lice most of the
+time. It was, you might say, the nonnal condition of man.
+When, however, anyone took a fever (quite possibly car-
+ried to him by those same lice) and his body became too
+hot for comfortable habitation, the lice left. There you
+have cause and effect altogether confusingly distorted.
+reversed, and intemlingled.
+
+
+===== PAGE 99 =====
+
+CHAPTER 9
+How to
+Statisticulate
+MISINFORMING people by the use of statistical material
+might be called statistical manipulation; in a word (though
+Dot a very good one) I statisticulation.
+The title of this book and some of the things in it might
+seem to imply that all such operations are the product of
+intent to deceive. The president of a c11apter of the Ameri-
+can Statistical Association once called me down for that.
+Not chicanery much of the time, said he, but incompe-
+tence. There may be something in what he says,· but J
+.. Author Louis Bromfield js said to have a stO"!r rt>ply to critiCAl COr-
+respondents when his mail becomes too heavy for individual attention
+Without conceding anything and without encouraging further correspond-
+ence, it still satis6es almost everyone. The key sentence: "There may
+be something ill what you say."
+100
+
+
+===== PAGE 100 =====
+
+HOW TO STATISTICULATE
+101
+am not certain that one assumption will be less offensive
+to statisticians than the other. Possibly more important to
+keep in mind is that the distortion of statistical data and
+its manipulation to an end are not always the work of pro-
+fessional statisticians. \V'hat comes full of virtue from the
+statistician's desk may find itself twisted, exaggerated,
+oversimplified, and distorted-through-selection by sales-
+man, public-relations expert, jow-nalist, or advertising
+copywriter.
+But whoever the guilty party may be in any instance, it
+is hard to grant him the status of blundering mnocent.
+False charts in magazines and newspapers frequently
+sensationalize by exaggeration, rarely minimize anything.
+Those who present statistical arguments on behalf of in-
+dustry are seldom found, in my experience, giving labor
+or the customer a hetter break than the facts call for, and
+often they give him a worse one. When has a union em-
+ployed a statistical worker so incompetent that he made
+labor's case out weaker than it was?
+As long as the errors remain one-sided, it is not easy to
+attribute them to bungling or accident.
+One of the trickiest ways to misrepresent statistical data
+is by means of a map. A map introduces a fine bag of vari-
+ables in which facts can be concealed and relationships dis-
+It reminds me of the minister who achieved great popularity among
+mnthp.r~ In his C'.ongregation by his Battering comments onDahics hxou~bt
+in for clu·isl<Jning. But when the nlochers compared nOte5 not one could
+remember what the man had mid. 0DIy that it had been "something niee."
+Turned out his invariable remark was, "Myl" (beaming) "This if a baby,
+isn't it'"
+
+
+===== PAGE 101 =====
+
+102
+HOW TO LIE WITH STATISTICS
+torted. My favorite trophy in this field is "The Darkening
+Shadow," It was distributed not long ago by the First
+National Bank of Boston and reproduced very widely-by
+so-called taxpayers groups, newspapers, and litewsweek
+magazine,
+The map shows what portion of Ollr national income is
+now being taken, and spent, by the federal government.
+It does this by shading the areas of the states west of the
+Mississippi (excepting only Louisiana, Arkansas, and part
+of Missouri) to indicate that federal spending has become
+equal to the total incomes of the peopltl of those states.
+The deception lies in choosing states having large areas
+but, because of sparse population, relatively small in-
+comes. With equal honesty (and equal dishonesty) the
+map maker might have started shading in New York or
+New Englund and come out with a vastly smaller and less
+impressive shadow. Using the same data he would have
+produced quite a different impression in the mind of any-
+one who looked at his map. No one would have bothered
+to distribute that one, though. At least, I do not know of
+any lJ')werful group that is interested in making public
+spending appear to be smaller than it is.
+H the objective of the map maker had been simply to
+convey information he could have done so quite easily.
+He could have chosen a group of in-between states whose
+total area bears the same relation to the area of the coun-
+try that their total income does to the national income.
+The thing that makes this map a particularly flagrant
+effort to misguide is that it is not a new trick of propa-
+
+
+===== PAGE 102 =====
+
+HOW TO STATISTICULATE
+THE DARKENING SHADOW
+(Wester. Style)
+103
+
+
+===== PAGE 103 =====
+
+HOW TO LIE WITH STATISTICS
+ganda. It is something of a classic, or chestnut. The same
+bank long ago published versions of this map to show
+federal expenditures in 1929 and 1937, and these shortly
+cropped up in a standard book, Graphic Presentation, by
+Willard Cope Brinton, as horrible examples. This method
+"distorts the facts," said Brinton plainly. But the First
+National goes right on drawing its maps, and New,..
+week and other people wh~ should know better-and pas·
+sibly do-go right on reproducing them with neither
+warning nor apology.
+What is the average income of American families? As
+we noted earlier, for 1949 the Bureau of the Census says
+that the "income of the average family was $3,100." But
+if you read a newspaper story on "philanthropic giving
+N
+handed out by the Russell Sage Foundation you learned
+that, for the same year, it was a notable $5,004. Possibly
+
+
+===== PAGE 104 =====
+
+HOW TO STATISTICULATE
+lOS
+you were pleased to learn that folks were doing so well,
+but you may also have been struck by how poorly that
+figure squared with your own observations. Possibly yon
+know the wrong kind of people.
+Now how in the world can Russell Sage and the Bureau
+of the Census be so far apart? The Bureau is talking in
+medians, as of course it should be, but even if the Sage
+people are using a mean the difference should not be
+quite this great. The Russell Sage Foundation, it turns
+out, discovered this remarkable prosperity by producing
+what can only be described as a phony family. Their
+method, they explained (when asked for an explanation),
+was to divide the total personal income of the American
+people by 149,000,000 to get an average of $1,251 for
+each person. "Which." they added. "becomes $5,004 in
+a family of four."
+.$
++low +0 Make, 22,500 Q year(g",ss)
+;1.. Ac9......ire at leo.st leone) wife Qn~
+I~ ehi\dren .
+!Z..Co.lclAlo.ie the u..~.Eer CqpitQ ineome.
+'G.~~lUe",- :t 1.500 re r '1e.c..Y". Clrrro'(.)
+8. M41tirly by 15. (~\'ls. /SX 4'1,50 0,.;22,500)
+
+
+===== PAGE 105 =====
+
+106
+HOW TO LIE wrnI STATISTICS
+This odd piece of statistical manipulation exaggerates
+in two ways. It uses the kind of average called a mean
+instead of the smaller and more informative median •••
+something we worked over in an earlier chapter. And then
+it goes on to assume that the income of a family is in direct
+proportion to its size. Now I have four children, and I
+wish things were disposed in that way, but they are not.
+Families of four are by no means commonly twice as
+wealthy as families of two.
+In fairness to the Russell Sage statisticians, who may
+be presumed innocent of desire to deceive, it should be
+said that they were primarily interested in making a pic.
+ture of giving rather than of getting. The funny figure for
+family incomes was just a by-product. But it spread its
+deception no less effectively for that, and it remains a
+prime example of why little faith can be placed in an un-
+qualified statement of average.
+For a spurious air of precision that will lend all kinds of
+weight to the most disreputable statistic, consider the
+decimal. Ask a hundred citizens how many hours they slept
+last night. Come out with a total of, say, 783.1. Any such
+data are far from precise to begin with. Most people will
+miss their guess by fifteen minutes or morc, and there is
+no assurance that the errors will balance out. We all know
+someone who will recall five sleepless minutes as half a
+night of tossing insomnia. But go ahead, do your arith-
+metic, and announce that people sleep an average of 7.831
+hours a night. You will sound as if you knew precisely
+what you were talking about. If you had been so foolish
+
+
+===== PAGE 106 =====
+
+HOW TO STATISTICULATE
+10']
+as to declare only that people !jleep 7.8 (or "almost 8"')
+hours a night, there would have been nothing striking
+about it. It would have sounded like what it was, a poor
+approximation and no more instructive than almost any-
+body's guess.
+LABOR AND REST OF A PEASANT WOMAN
+1923
+1936
+Producing
+labor
+, h. 49 In.
+4h.43m.
+Other
+tabor
+8h.2m.
+Rest
+Sleep
+2h.26m. 5h.43m.
+7h.26m.
+
+
+===== PAGE 107 =====
+
+HOW TO LIE WlTB STATISTICI
+£510
+5!J-
+if 1~'2.
+~'1.
+-=so
+~
+Karl Marx was not above achieving a spurious air of
+precision in the same fashion.
+In figuring the "rate of
+surplus-value" in a mill he bep;an with a splendid collection
+of assumptions, guesses, and round numbers: "\Ve assume
+the waste to be 6% ••• the raw material
+costs in round
+numbers £,842. The 10,000 spindles
+cost, we will as-
+sume, £1 per spindle.... The wear and tear we put at 10$.
+. . . The rent of the building we suppose to be £300. . . :'
+He says, "The above data, which may be relied upon, were
+given me by a Manchester spinner.'"
+From these approximations Marx calculates that: "'The
+rate of surplus-value is therefore 80/n ~ 15311/18$.'" For a
+ten-hour day this gives him "necessary labour ...: S·l/..
+hours and sw:plus-Iabour ~ 62/53."
+There's a nice feeling of exactness to that two thirty-
+thirds of an hom. but it's aD bluff.
+
+
+===== PAGE 108 =====
+
+BOW TO STATISTICllLATE
+109
+Percentages offer a fertile field for confusion. And like
+the ever-impressive decimal they can lend an aura of
+precision to the inexact. The United States Department
+of Labor's Monthly Labor Review once stated that of the
+offers of part-time household employment with provisions
+for carfare, in Washington, D. C., during a specified
+month, 4.9 per cent were at $18 a week. This percentage,
+it turned out, was based on precisely two cases, there hav-
+ing been only forty-one offers altogether. Any percentage
+figure based on a small number of cases is likely to be mis-
+leading. It is more infonnative to give the figure itself.
+And when the percentage is carried out to decimal places
+you begin to run the scale from the silly to the fraudulent.
+"Buy your Christmas presents DOW and save 100 per
+cent," advises an advertisement. This sounds like an offer
+worthy of old Santa himself, but it lurns uut to be merely
+a confusion of base. The reduction i1l only fifty per cent.'
+The saving is one hundred per cent of the reduced or new
+price, it is true, but that isn't what the offer says.
+Likewise when the president of a flower grower~' asso-
+ciation said, in a newspapp.r interview, that "Bowers are
+100 per cent cheaper than four months ago."' he didn't
+mean that florists were nOw giving them awtq'. But that's
+what he said.
+In her History of the Standard Oil Company, Ida M.
+Tarbell went even further. She said that "price cutting in
+the southwest .•. ranged from 14 to 220 per <.-ent:' That
+would call for seller paying buyer a considerable sum to
+haul the oily mdf away.
+
+
+===== PAGE 109 =====
+
+no
+HOW TO LIE WITH STATISTICS
+The Columbus Dispatch declared that a manufactured
+product was selling at a profit of 3,800 per cent, basing
+this on a cost of $1.75 and a selling price of $40. In cal-
+culating percentage of profits you have a choice of
+methods (and you
+ar~ ohligated to indicate which you
+are using). If figured on cost, this one comes to a profit
+of 2,185 per cent; On selling price, 95.6 per cent. The
+Dispatch apparently used a method of its own and, as so
+often seems to happen, got an exaggerated figure to report.
+sot[;
+PAYeur
+Even The New York Times lost the Battle of the Shift·
+ing Base in publishing an Associated Press story from
+Indianapolis:
+The depression took a stiff wallop on the chin here today.
+Plumbers, plasterers, carpenters, painters and others affiliated
+
+
+===== PAGE 110 =====
+
+50%
+PAVC.UT
+RESTORED
+BOW TO STATISTICULATE
+III
+with the Indianapolis Building Trades Unions were given a
+5 per cent increase in wages. That gave back to the men one-
+fourth of the 20 per cent cut they took last winter.
+Sounds reasonable on the face of it-but the decrease has
+been figured on one base-the pay the men were getting in
+the first place-while the increase uses a smaller base, the
+pay level after the cut.
+You can check on this bit of statistical misfiguring by
+supposing, for simplicity, that the original wage was $1 an
+hour. Cut twenty per cent, it is down to 80 cents. A Dve
+per cent increase On that is 4 cents, which is not one-fourth
+but one-fifth of the cut. Like so many presumably honest
+mistakes, this one somehow managed to come out an ex-
+aggeration which mnde a better story.
+All this illustrates why to offset a pay cut of fifty per
+cent you must get a raise of one hundred per cent.
+
+
+===== PAGE 111 =====
+
+1(2
+HOW TO LIE WITH STA'I1STICS
+It was the Times also that once reported that, lor a ftscal
+year, air mail '10st through fire was 4.863 pounds. or a
+percentage of but 0.00063:' The story said that planes
+had carried 7,715,741 pounds of mail during the year.
+An insurance company basing its rates in that way could
+get into a pack of trouble. Figure the loss and you11 Hnd
+that it came to 0.063 per cent or one hundred times as
+great as the newspaper had it.
+It is the illusion of the shifting base that accounts for
+the trickiness of adding discounts. When a hardware job-
+ber offers "50$ and 20~ off list,N he doesn't mean a seventy
+per cent discount The cut is sixty per cent since the
+twenty per cent is figured on the smaller base left after
+taking off fifty per cent.
+A good deal of bumbling and chicanery have come from
+adding together things that don't add up but merely
+seem to. Children for generations have been using a form
+of this device to prove that they don't go to school.
+You probably recall it. Starting with 365 days to the
+year you can subtract 122 for the one--third of the time
+you spend in bed and another 45 for the three hours a day
+used in eating. From the remaining 108 take away 00 for
+summer vacation and 21 for Christmas and Easter vaca-
+tions. The days that remain are not even enough to pro-
+vide for Saturdays and Sundays.
+Too ancient and obvious a trick to use in serious busi-
+ness, you might say. But the United Automobile Workers
+insist in their monthly magazine. Ammunition, that it Is
+still being used against them.
+
+
+===== PAGE 112 =====
+
+HOW TO STAnsnct1LATE
+The wide, blue yonder lie also turns up during every strike.
+Every time there is a strike, the Chamber of Commerce ad-
+vertises that the strike is costing so many millions of dollars
+a day.
+They get the ngure by adding up all the cars that would
+have been made if the strikers had worked full time. They add
+in losses to suppliers in the same way. Everything possible is
+added in, including street car fares and the loss to merchants
+in sales.
+The similar and equally odd notion that percentages
+can be added together as freely as apples has been used
+against authors. See how convincing this one, from Th~
+New York Times Book Review. sounds.
+The gap between advancing book prices and authors' earn-
+ings, it appears, is due to substantially higher production and
+material costs. Item: plant and manufacturing expenses alone
+have risen as much as 10 to 12 per cent over the last decade.
+materials are up 6 to 9 per cent, selling and advertising ex-
+penses have climbed upwards of 10 per cent Combined boosts
+add up to a minimum of 33 per cent (for one company) and
+to nearly 40 per cent for some of the smaller houses.
+Actually, if each item making up the cost of publishing
+this book has risen around ten per cent, the total cost must
+have climbed by about that proportion also. The logic
+that permits adding those percentage rises together could
+
+
+===== PAGE 113 =====
+
+HOW TO LlE WITH STATISTICS
+lead to all sorts of Rights of fancy. Buy twenty things to-
+day and find that each has gone up five per cent over last
+year. That "adds up" to one hundred per cent, and the
+cost of living has doubled. Nonsense.
+It's all a little like the tale of f:,e roadside merchant who
+was asked to explain how he could sell rabbit sandwiches
+so cheap. "Well:' he said, "I have to put in some horse
+meat too. But I mix 'ern .6.fty~fifty: one horse, one rabbit."
+A union publication used a cartoon to object to another
+variety of unwarranted adding.up. It showed the boss
+adding one regular hour at $1.50 to one overtime hour at
+$2.25 to one double-time hour at $3 for an average hourly
+wage of $2.25. It would be hard to find an instance of an
+average with less meaning.
+Another fertile field for being fooled lies in the COD-
+fusion between percentage and percentage points. Ifyour
+
+
+===== PAGE 114 =====
+
+HOW TO STATISTICULATE
+115
+profits should climb from three per cent on investment
+one year to six per cent the next, you can make it sound
+quite modest by calling it a rise of three percentage points.
+With equal validity you can describe it as a one hundred
+per cent increase. For loose handling of this confusing
+pair watch particularly the public-opinion pollers.
+Percentiles are deceptive too. When you are told how
+Johnny stands compared to his classmates in algebra or
+some aptitude, the figure may be a percentile. It means
+his rank in each one hundred students. In a class of three
+hundred, for instanC'p., the top three will be in the 99 per-
+centile, the next three in the 98, and so on. The odd thing
+about percentiles is that a student with a 99-percentile
+rating is probably quite a bit superior to one standing at
+90, while those at the 40 and 60 percentiles may be of
+almost equal achievement. This comes from the habit
+that so many characteristics have of cluste}'ing about their
+own average. forming the "nonnal" bell curve we men-
+tioned in an early chapter.
+Occasionally a battle of the statisticians develops, and
+even the most unsophisticated observer cannot fail to smen
+a rat. Honest men get a break when statisticulators fall
+out. The Steel Industry Board has pointed out some of
+the monkey business in which both steel companies and
+unions have indulged. To show how good business had
+been in 1948 (as evidence that the companies could wen
+afford a raise), the union compared that yem-'s productiv.
+ity with that of 1939-a year of especially low volume.
+The companies, not to be out~one in the deception derby,
+
+
+===== PAGE 115 =====
+
+u6
+HOW TO LIE WITH STATISTICS
+insisted on making their comparisons on a basis of money
+received by the employees rather than average how-Iy
+earnings. The point to this was that so many workers
+had been on part time in the earlier year that their in-
+comes were bound to have grown even if wage rates had
+not risen at all.
+Time magazine, notable for the consistent excellence of
+its graphics~ published a chart that is an amusing example
+of how statistics can pull out of the bag ahnost anything
+that may be wanted. Faced with a choice of methods,
+equally valid, one favoring the managementviewpoint and
+the other favoring labor, Time simply used both.
+The
+chart was really two charts, one superimposed upon the
+other. They used the same data.
+One showed wages and profits in billions of dollars. It
+was evident that both were rising and by more or less the
+same amount. And that wages involved perhaps six times
+as many dollars as profits did.
+The great inHationary
+pressure, it appeared, came from wages.
+f
+The other part of the dual chart expressed the changes
+as percentages of increase. The wage line was relatively
+Hat. The profit line shot sharply upward. Profits, it might
+be inferred, were principally responsible for inHation.
+You could take yow- choice of conclusions.
+Or~ perhapE
+better, you could easily see that neither element could
+properly be singled out as the guilty one. It is sometimes
+a substantial service simply to point out that a subject in
+controversy is not as open-and-shut as it has been made to
+seem.
+
+
+===== PAGE 116 =====
+
+HOW TO STATISTICULATE
+11'1
+Redrawn with the kind permission of TIME
+magazine as an example of a non-lying chari.
+
+
+===== PAGE 117 =====
+
+u8
+HOW TO LIE WITH STATISTICS
+Index numbers are vital matters to millions of people
+now that wage rates are often tied to them. It is perhaps
+worth not(ng what can be done to make them dance to any
+.
+.
+mans mUSIC.
+Milk
+150
+100
+To take the simplest possible example, let"s say that
+milk cost twenty cents a quart last year and bread was a
+nickel a loaf. This year milk is down to a dime and bread
+has gone Up to a dime. Now what would you like to prove?
+Cost of living up? Cost of living down? Or no change?
+2001--+---+.:
+Last year
+This year
+Consider last year as the base period, making the prices
+of that time 100 per cent. Since the price of milk has since
+dropped to half (50 per cent) and the price of bread has
+doubled (200 per cent) and the average of 50 and 200 is
+125. prices have gone up 25 per cent.
+
+
+===== PAGE 118 =====
+
+200h;;::::+-:
+100
+BOW TO STATISTICULATB
+I.,
+Last year
+Tbis y.ar
+Try it again, taking this year as base period. Milk used
+to cost 200 per cent as much as it does now and bread was
+selling for 50 per cent as much. Average: 125 per cent.
+Prices,used to be 25 per cent higher than they are now.
+To !nove that the cost level hasn't changed at all we
+Simply switch to the geometric average and use either
+period as the base. This is a little different from the arith-
+metic average, or mean, that we have been using but it is
+a perfecliy legitimate kind of figure and in some cases the
+most useful and revealing. To get the geometric average
+of three numbers you multiply them together and derive
+the cube root. For four items, the fourth root; for two, the
+square root. Like that.
+Take last year as the base and call its price level 100.
+Actually you multiply the 100 per cent for each item to-
+gether and take the root, which is 100. For this yew, milk
+being at 50 per cent of last year and bread at 200 per cent,
+multiply 50 by 200 to get 10,000. The square root, whic.h is
+
+
+===== PAGE 119 =====
+
+BOW TO LIE WITH STATISTICS
+the geometric average. is 100. Prices have not gone up or
+down.
+The fact is that. despite its mathematical base, statistics
+is as much an art as it is a science. A great many manip-
+ulations and even distortions are possible within the
+bounds of propriety. Often the statistician must choose
+among methods, a subjective process, and find the one that
+he will use to represent the facts. In commercial practice
+h, is about as 1llllikely to select an unfavorable method as
+a copywriter is to call his sponsor's product flimsy and
+cheap when he might as well say light and economical.
+I JUST lOYEMY NEW
+MIKEDUP EGGBEA1ZR
+,
+Irs §9 FLIMSY
+-AND O/IEA'P
+
+
+===== PAGE 120 =====
+
+BOW TO STATISTICULATE
+J2J
+Even the man in academic work may have a bias
+(possibly unconscious) to favor, a point to prove, an axe
+to grind.
+This suggests giving statistical material, the facts and
+figures in newspapers and books, magazines and advertis-
+ing, a very sharp second look before accepting any of
+them. Sometimes a careful squint will sharpen the focus.
+But arbitrarily rejecting statistical methods makes no sense
+either. That is like refusing to read because writers some-
+times use words to hide facts and relationships rather than
+to reveal them. After all, a political candidate in Florida
+not long ago made considerable capital by accusing his
+opponent of "practicing celibacy." A New York exhibitor
+of the motion picture Quo Vadis used huge type to quote
+The Ney' York Times as calling it "'historical pretentious-
+ness:' Aiid the makers of Crazy Water Crystals, a pro-
+prietary medicine. have been advertising their product
+as providing '"quick, ephemeral relief."
+Howto LIE
+Howto UEy,ithout5tcdi,Sfilj.v-............._
+
+
+===== PAGE 121 =====
+
+10
+SO FAR. 1 have been addressing you rather as if you were
+a pirate with a yen for instruction in the finer points of
+cutlass work.
+In this concluding chapter 111 drop that
+literary device. 111 face up to the serious purpose that I
+like to think lurks just beneath the surface of this book:
+explaining how to look a phony statistic in the eye and face
+it down; alJd lJO less imporlant. bow to n:cognize sound
+and usable data in that wilderness of fraud to which the
+previous chapters have been largely devoted.
+Not aU the statistical in£onnation that you may come up-
+on can be tested with the sureness of chemical analysis
+or of what goes on in an assayer'$lahoratory. Rut you can
+prod the stuff with five Simple questions. and by finding
+the answers avoid learning a remarkable lot that isn't so.
+
+
+===== PAGE 122 =====
+
+HOW TO TALX BACK TO A STATISTIC
+About the first thing to look for is bias-the laboratory
+with something to prove for the sake of a theory. a reputa-
+tion, or a fee; the newspa?er whose aim is a good story;
+labor or management with a wage level at stake.
+Look for conscious bias. The method may be direct mis-
+statement or it may be ambiguous statement that serves
+as well and cannot be convicted. It may be selection of
+favorahle data and snppression of unfavorable. Units of
+measurement may be shifted, as with the practice of using
+one year for one comparison and sliding over to a more
+favorable year for another. An improper measure may be
+used: ~ lncan where a median would be more infonnative
+(perhaps all too infonnative), with the trickery covered
+by the unqualified word "average.-
+Look sharply for unconscious bias. It is often more
+dangerous. In the charts and predictions of many statis-
+ticians and economists in 1928 it operated to produce
+remarkable things. The cracks in the economic structure
+were joyonsly overlooked, and all sorts of evidence was
+adduced and statistically supported to show that we had
+no more than entered the stream of prosperity.
+It may take at least a second look to find out who-says-
+so. The who may be hidden by what Stephen Potter, the
+Lif8tno:tl8hip man. would probably call the "O.K. name."
+Anything smacking of the medical professiotl is an O.K.
+D8JD.e.
+Scientilic laboratories have O.K. names.
+So do
+
+
+===== PAGE 123 =====
+
+BOW TO LIE WITH STATISTICS
+~--a:.-,;
+BiG NO$S ........ 0
+.. THR~A.T MAN
+0
+..~-----~
+
+
+===== PAGE 124 =====
+
+HOW TO TALK BACK TO A STATISTIC
+125
+colleges, especially universities, more especially ones
+eminent in technical work. The writer who proved a few
+chapters back that higher education jeopardizes a girl's
+chance to marry made good use of the O.K. name of Cor-
+nell. Please note that while the data came from Cornell,
+the conclusions were entirely the writer's own.
+But the
+O.K. name helps you carry away a misimpression of
+"Cornell University says .. :'
+When an O.K. name is cited, make sure that the author-
+ity stands behind the infonnation, not merely somewhere
+alongside it.
+You may have read a proud announcement by the
+Chicago Journal of Commerce.
+That publication had
+made a survey. Of 169 corporations that replied to a poll
+on pricEll 60uging and hoarding, two-thirds declared that
+they were ahsorbing price increases produced by the
+Korean war. "The survey shows," said the Journal (look
+sharp whenever you meet those words!), "that corpora-
+tions have done exactly the opposite of what the enemies
+of the American business system have charged." This is
+an obvious place to ask, "Who says so?" since the Journal
+of Commerce mighl be regarded as an interested party.
+It is also a splendid place to ask our second test question:
+It turns out that the Journal had begun by sending its
+questionnaires to 1,200 large companies. Only fourteen
+
+
+===== PAGE 125 =====
+
+HOW TO LIE WITH STATISTICS
+per cent had replied. Eighty-six per cent had not cared
+to say anything in public on whether they were hoarding
+or price gouging.
+The Journal had put a remarkably good face On things,
+but the fact remains that there was little to brag about.
+It came down to this: Of 1,200 companies polled, nine
+per cent said they had not raised prices, five per cent said
+they had, and eighty-six per cent wouldn't say. Those
+that had replied constituted a sample in which bias might
+be suspected.
+Wat~h Ollt for evidence of 11 !>iased sample, one that
+has been selected improperly or-as with this one-has
+selected itself. Ask the question we dealt with in an early
+chapter: Is the sample large enough to pennit any reliable
+conclusion?
+Similarly with a reported correlation: Is it big enough
+to mean anything? Are there cnough cases to add up to
+any sign!ficance? You cannot, as a casual reader, apply
+tests of significance Or come to exact conclusions as to the
+adequacy of a sample. On a good many of the things you
+see reported, however, you will be able to tell at a glance
+-a good long glance, perhaps-that there just weren't
+enough cases to convince any reasoning person of any-
+thing.
+
+
+===== PAGE 126 =====
+
+BOW TO TALI: BACK TO A STATISTIC
+'IZJ
+'kI/ud'4. MJUi",?
+You won't al~'3Ys be told how many cases. The absence
+of such a figure. particularly when the source is an inter-
+ested one, is enough to throw suspicion on the whole thing.
+Similarly a correlation given without a measure of
+reliability (probable error, standard error) is not to be
+taken very seriously.
+Watch out for an average. variety unspecified, in any
+matter where mean and median might be expected to
+WHee substantially.
+Many figures lose meaning because a comparison is
+missing. An article in Look magazine says. in connection
+
+
+===== PAGE 127 =====
+
+HOW TO LIE WITH STATISTICS
+with Mongolism, that "one study shows that in 2,800 cases.
+Over haH of the mothers were 35 or over," Getting any
+meaning from this depends upon your knowing something
+about the ages at which women in general produce babies.
+Few of us know things like that.
+Here is an exb"act from the New Yor'ker magazine's
+"Letter from London" of January 31,1953.
+The Ministry of Health's recently published figures showing
+that in the week of the great fog the death rate for Greater
+London jumped by twenty-eight hundred were a shock to the
+public, which is used to regarding Britain's unpleasant climatic
+effects as nuisances rather than as killers... , The extraordinary
+lethal properties of this winter's prize visitation"
+,
+But how lethal was the visitation? Was it exceptional
+for the death rate to be that much higher than usual in a
+week? All such things do vary. And what about ensuing
+weeks? Did the death rate drop below average, indicating
+that if the fog killed people they were largely those who
+would have died shortly anyway?
+The figure sounds
+impressive, but the absence of other figures takes away
+most of its meaning.
+Sometimes it is percentages that are given and raw
+figures that are missing, and this can be deceptive too.
+Long ago, when Johns Hopkins University had Just begun
+to admit WOmen students, someone not particularly en-
+amored of coeducation reported a real shocker: Thirty-
+three and one-third per cent of the women at Hopkins
+had married faculty membersl The raw figures gave a
+clearer picture. There were three women enrolled at the
+
+
+===== PAGE 128 =====
+
+BOW TO TALIC BACK: TO A STATISTIC
+I~
+time. and one of them had married a faculty man.
+A couple of years ago the Boston Chamber ofCommerce
+ehose its American Women of Achievement. Of the six-
+teen among them who were also in Who's Who, it was
+announced that they had "sixty academic degrees and
+eighteen children:'
+That sounds like an infonnative
+picture of the group 1D1tn you discover that among the
+women were Dean Virginia Gildersleeve and Mrs. Lillian
+M. Gilbreth. Those two had a full third of the degrees
+between them. And Mrs.
+Gilbre~ ")f course, supplied
+two-thirds of the childrell.
+A corporation was able to announce that its stock was
+held by 3,003 persons, who had an average of 660 shares
+each. This was true. It was also true that of the two mn-
+lion shares of stock in the corporation three men held
+three-quarters and three thousand persons held the other
+one-fourth among them.
+If you are handed an index, you may ask what's missing
+there. It may be the base, a base chosen to give a distorted
+picture. A national labor organization once showed that
+indexes of profits and production had risen much more
+:rapidly after the depression than an index of wages had
+
+
+===== PAGE 129 =====
+
+13°
+HOW TO LIE WITH STATISTICS
+As an argument for wage increases this demonstration lost
+its potency when someone dug out the missing figures.
+It could be seen then that profits had been almost bound to
+rise more rapidly in percentage than wages simply because
+profits had reached a lower point, giving a smaller base.
+Sometimes what is missing is the factor that caused a
+change to occur. This omission leaves the implication that
+some other, more desired, factor is responsible. Figures
+published one year attempted to show that business was
+on the upgrade by pointing out that April retail sales were
+greater than in the year before. What was mlssing was
+the fact that Easter had come in March in the earlier year
+and in April in the later year.
+A report of a great increase in deaths from cancer in the
+last quarter-century is misleading unless you know how
+much of it is a product of such extraneous factors as these:
+Cancer is often listed now where "causes unlmown" was
+fonnerly used; autopsies are more frequent, giving surer
+diagnoses; reporting and compiling of medical statistics
+are more complete; and people more frequently reach the
+most susceptible ages now. And if you are looking at total
+deaths rather than the death rate, don't neglect the fact
+that there are more people now than there used to be.
+
+
+===== PAGE 130 =====
+
+HOW TO TALK BACK TO A STATISTIC
+131
+When assaying a statistic, watch out for a switch som~
+where between the raw figure and the conclusion. One
+thing is all too often reported as another.
+/" ~ just indicated, more reported cases of a disease are
+not always the same thing as more cases of the disease.
+A straw-vote victory for a candidate is not always negoti·
+able at the polIs. An expressed preference by a ··cross
+section" of a magazine's readers for arlicles on world
+affairs is no final proof that they would read the articles
+if they were published.
+Encephalitis cases reported in the central valley of Cali-
+fornia in 1952 were triple the figure for the worst previous
+year.
+Many alarmed residents shipped their
+~hi1rlren
+away. But when the reckoning was in, there had been no
+great increase in deaths from sleeping sickness.
+What
+had happened was that state and federal health people
+had come in in great numbers to tackle a long-time prob.
+lem; as a result of their efforts a great many low-grade
+cases were recorded that in other years would have been
+overlooked, possibly not even recognized.
+It is all reminiscent of the way that Lincoln Steffens and
+Jacob A. Riis, as New York newspapennen, once created
+a crime wave. Crime cases in the papers reached such
+proportions, both ill nUll1b~n and in space and big type
+given to them. that the public demanded action. Theodore
+Roosevelt, as president of the reform Police Board, was
+
+
+===== PAGE 131 =====
+
+HOW TO LIE WITH STATISTICS
+seriously embarrassed. He put an end to the crime wave
+simply by asking Steffens and Riis to layoff. It had all
+corne about Simply because the reporters, led by those
+two, had got into competition as to who could dig up the
+most burglaries and whatnot. The official police record
+showed no increase at all.
+"The British male over 5 years of age soaks himself in a
+hot tub on an average of 1.7 times a week in the winter
+and 2.1 times in the summer," says a newspaper story.
+"British women average 1.5 baths a week in the winter and
+2.0 in the 8ummer:" The source is a Ministry of Works
+hot-water survey of 4<6,000 representative British homes."
+The sample was representative, it says, and seems quite
+adequate in size to justify the conclusion in the San Fran-
+cisco Chronicle"s
+amusing headline:
+BRITISH
+HE'S
+BATHE MORE THAN SHE"S.
+a
+1
+I
+
+
+===== PAGE 132 =====
+
+HOW TO TALK BACK TO A STATISTIC
+133
+The figures would be more infonnative if there were
+some indication of whether they are means or medians.
+However~ the major weakness is that the subject has been
+changed. What the Ministry really found out is how often
+these people said they bathed, not how often they did so.
+W _.}n a subject is as intimate as this one is, with the
+British bath·taking tradition involved, saying and doing
+may not be the same thing at all. British he's mayor may
+not bathe oftener than she's; all that can safely be con-
+cluded is that they say they do.
+Here are some more varieties of change-of-subject to
+watch out for.
+A back-to-the-fann movement was discerned when a
+census showed half a million more farms in 1935 than five
+years earlier. But the two counts were not talking about
+the same thing.
+The definition of farm used by the
+Bureau of the Census had been changed; it took in at least
+800,000 fanos that would not have been so listed under the
+1930 definition.
+Strange things crop out when :figures are based on what
+people say-even about th£ngs that seem to be objective
+facts. Census reports have shown more people at thirty-
+tive years of age, for instance, than at either thirty-four
+or thirty-six. The false picture comes from one family
+member's reporting the ages of the others and, not being
+sure of the exact ages, tending to round them off to a
+familiar multiplE' of five.
+One way to get around this:
+ask birth dates instead.
+The "population» of a large area in China was 28million.
+
+
+===== PAGE 133 =====
+
+]34
+HOW TO LIE WITH STATISTICS
+Five years later it was 105 million. Very little of that in-
+crease was real; the great difference could be explained
+only by taking into account the purposes of the two enu-
+merations and the way people would be inclined to feel
+about being counted in each instance. The first census
+was for tax and military purposes, the second for famine
+relief.
+Something of the same sort has happened in the United
+States. The 1950 census found more people in the sixty-
+Bve-to-seventy age group than there were in the fifty-five-
+to-sixty group ten years before. The difference could not
+be accounted for by immigration. Most of it could be a
+product of large-scale falsifying of ages by people eager
+to collect social security. Also possible is that some of
+the earlier ages were understated out of vanity.
+Another kind of change-of-subjcct is represented by
+S~nator William Langer"s cry that "we could take a pris-
+oner from Alcatraz and board him at the Waldorf-Astoria
+
+
+===== PAGE 134 =====
+
+HOW TO TAUt BACK. TO A STATISTIC
+135
+cheaper....'" The North Dakotan was referring to earlier
+statements that it cost eight dollars a day to maintain a
+prisoner at Alcatraz, "thel_-Qst of a room at a good San
+Francisco hotel." The subject has been changed from
+total maintenance cost (Alcatraz) to hotel-room rent
+alone.
+The post hoc variety of pretentious nonsense is another
+way of changing the subject without seeming to. The
+change of something with something else is presented as
+because of. The magazine Electrical World once oHered
+a compOSite chart in an editorial on "What Electricity
+Means to America:' You could see from it that as -elec-
+trical horsepower in factories" climbed, so did "average
+wages per hour." At the same time "average hours per
+week" dropped. All these things are long-time trends, of
+course. and there is no evidence at all that anyone of them
+has produced any other.
+And then there are the firsters.
+Almost anybody can
+claim to be first in something if he is not too particular
+what it is. At the end of 1952 two New York newspapers
+were each insisting on first rank in grocery advertising.
+Both were right too, in a way. The World-Telegram went
+on to explain that it was first in full-run advertising, the
+kind that appears in all copies, which is the only kind it
+rons. The ]oumal-American insisted that total linage was
+what counted and that it was first in that. This is the kind
+of reaching for a superlative that leads the weather
+reporter on the radio to label a quite normal day "the
+hottest June second since 1949."
+
+
+===== PAGE 135 =====
+
+I~
+BOW '1'0 LIB wrm STATJSTICl!I
+Change-of-subject makes it difficult to compare east
+when you contemplate borrowing money either directly
+or in the fonn of installment buying. Six per cent sounds
+like six per cent-but it may not be at an.
+If yOll borrow $100 from a hank at llix per ('Pont interest
+and pay it back in equal monthly instalhnents for a year.
+the price you pay for the use of the money is about $3.
+But another 5ix per cent loan. on the basis sometimes
+called $6 on the $100, will cost you twice as much. That's
+the way most alltomohile loans are figured. It is very
+tricky.
+The point is that you don't have the $100 for a year. By
+the end of six months you have paid back half of it. If
+you are charged at $6 on the $100, or six per cent of the
+amount. you really pay interest at nearly twelve per cent.
+Even worse was what happened to some careless pur-
+chasers of freezer~foodplans in 1952 and 1953. They were
+quoted a figure of anywhere from six to twelve per cent.
+It sounded like interest, but it was not. It was an on-the-
+dollar figure and. worst of all, the time was often six
+months rather than a year.
+Now $12 on the $100 for
+money to be paid back regularly over half a year works
+out to something like forty.eight per cent real interest.
+It is no wonder that so many customers defaulted and so
+many food plans blew up.
+Sometimes the semantic approach will be used to
+change the subject. Here is aD item from Business Week
+magazine.
+
+
+===== PAGE 136 =====
+
+BOW TO TAU; BACK: TO A. STA'I'IS'I'IC
+I'J1
+Acoountants have decided that "surplus" is a nasty word.
+They propose eliminating it from corporate balance sheets.
+The Committee on Accounting Procedure of the American .In-
+stitute of accountants
+a':~'S: ... Use such descriptive terms
+as "retained earnings" 01' "appreciatioD of fixed assets."
+This one is from a DAWSpapel' story reporting Standard
+Oil's record-breaking revenue and net profit of a million
+dollars a day.
+Possibly the directors may be thinking some time of splitting
+the stock for there may be an advantage ••• if the profits per
+share do Dot look so large. • ••
+"'Does it make sense?" will often cut a statistic down to
+s-ize when the whole rigmarole is based on an unproved
+assumption. You may be familiar with the Rudolf Flesch
+readability formula. It purports to measure how easy a
+piece of prose is to read, by such simple and objective
+items as length of words and sentences. Like all devices
+for reducing the imponderable to a number and substitut-
+ing arithmetic for judgment, it is an appealing idea. At
+least it has appealed to people who employ writers, such
+as newspaper publishers, even if not to many writers them-
+selves. The assumption in the formula is that such things
+as word length detennine readability. This, to be omery
+about it, remains to be proved.
+A man named Robert A. Dufour put the Flesch fonnula
+to trial on some literature that he found handy. It showed
+-rhe Legend of Sleepy Hollow" to be haH again as hard
+
+
+===== PAGE 137 =====
+
+HOW 'IO LIE WITH Sl'ATISTICS
+to read as Plato's Republic. The Sinclair Lewis Dovel
+eMS TimberUlne was rated more difficult than an essay
+by Jacques Maritain. "The Spiritual Value of Art." A
+likely story.
+Many a statistic is false on its face. It gets by only
+because the magic of numbers brings about a suspension
+of common sense. Leonard Engel. in a Harpers article,
+has listed a few of the medical variety.
+An example is the calculation of a well-known urologist that
+there are eight million cases of cancer of the prostate gland
+fn the United States-which would be enough to provide 1.1
+carcinomatous prostate glands for every male in the susceptible
+age groupl Another is a prominent neurologisfs estimate that
+one American in twelve suffers from migraine; since migraine
+is responSible for a third of chronic headache cases, this would
+mean that a quarter of us must suller from disabling headaches.
+Still another is the :6gure of 250,000 often given for the number
+of multiple sclerosis cases; death data indicate that there can
+he, happily, no more than thirty to forty thousand cases of this
+paralytic disease in the country.
+Hearings on amendments to the Social Secmity Act
+have been haunted by various forms of a statement that
+makes sense only when not looked at closely. It is an
+argument that goes like this: Since life expectancy is only
+about Sixty-three years, it is a sham and a fraud to set up
+a social-security plan with a retirement age of sixty-Bve,
+because virtually everybody dies before that.
+You can rebut that one by looking around at people
+you know. The basic fallacy. however, is that the figure
+refers to expectancy at birth. and so about half the babies
+
+
+===== PAGE 138 =====
+
+BOW TO TALK BACK 'IO A STATISTIC
+139
+born can expect to live longer than that. The figure, in-
+cidentally, is from the latest official complete life table
+and is correct for the 1939-1941 period. An up·to-date
+estimate corrects it to
+sixty~five-plus.
+Maybe that will
+produce a new and equally silly argument to the effect
+that practically everybody now lives to be sixty-five.
+Postwar planning at a big electrical-appliance company
+was going great guns a few years ago on the basis of a
+declining birth rate, something that had been taken for
+granted for a long time.
+Plans called for emphasis on
+small-capacity appliances, apartment-size refrigerators.
+Then one of the planners had an attack of common sense:
+He came out of his graphs and charts long enough to
+notice that he and his co-workers and his friends and his
+neighbors and his fonner classmates with few exceptions
+either had three or four children or planned to. This led
+to some open-minded investigating and charting-and the
+company shortly turned its emphaSiS most profitably to
+big-family models.
+The impressively precise figure is something else that
+contradicts common sense. A study reported in New York
+City newspapers announced that a working woman living
+with her family needed a weekly pay check of $40.13 for
+adequate support. Anyone who has not suspended all
+logical processes while reading his paper will realize that
+the cost of keeping body and soul together cannot be
+calculated to the last cent. But there is a dreadful tempta-
+tion; "$40.13" sounds so much more knowing than «about
+$40."
+
+
+===== PAGE 139 =====
+
+HOW TO LIE wrrH STATIS'I1CS
+You are entitled to look with the same suspicion on the
+report, some years ago, by the American Petroleum Indus-
+tries Committee that the average yearly tax bill for auto-
+mobiles is $51.13.
+Extrapolations are useful, particularly in that form of
+soothsaying called forecasting trends. But in louking at
+the figures or the charts made from them, it is necessary
+to remember one thing constantly: The trend·to-now may
+be a fact, but the future trend represents no more than an
+educated guess. Implicit in it is "everything else being
+equal" and "present trends continuing.n
+And somehow
+everything e)se refuses to remain equal, else life would
+be dull indeed.
+For a sample of the nonsense inherent in uncontrolled
+extrapolation, consider the trend of television. The num-
+bE!r of sels in American homes increased around 10,OOOS
+&om 1947 to 1952. Project this for the next five years and
+you find that therell soon be a couple billion of the things,
+Heaven forbid, or forty sets per family. If you want to be
+even sillier, begin with a base year that is earlier in the
+television scheme of things than 1947 and you can just as
+well "prove" that each family will soon have not forty but
+forty thousand sets.
+A Government research man, Morris Hansen, called
+GaIlup's 1948 election forecasting "the mo~ publicized
+statistical error in human history." It was a paragon of
+accuracy, however, compared with some of our most
+widely used eStimates of future population, which have
+earned a nationwide horselaugh. As late as 1938 a presi-
+
+
+===== PAGE 140 =====
+
+BOW TO TALK BACK TO A STATISTIC
+141
+dential commission loaded with experts doubted that the
+U. S. population would ever reach
+14~) million; it was
+12 million more than that ju..t t\~·dve rears later. There
+are textbooks published so recently that they are still in
+college use that predict a peak population of not more
+than 150 million and figure it will take until about 1980
+
+
+===== PAGE 141 =====
+
+142
+HOW TO LIE WITH STATISTICS
+to reach it. These fearful underestimates came from as-
+suming that a trend would cOntinue without change. A
+similar assumption a century ago did as badly in the
+opposite direction because it assumed continuation of the
+population-increase rate of 1790 to 1860. In his second
+message to Congress. Abraham Lincoln predicted the
+U. s. population would reach 251,689,914 in 1930.
+Not long after that. in 1814, Mark Twain summed up
+the nonsense side of extrapolation in Life on the Missis-
+sippi:
+In the space of one hundred and seventy-six years the Lower
+Mississippi has shortened itself two hundred and forty-two
+miles. That is an average of a trifle over one mile and a third
+per year. Therefore, any calm person, who is not blind or
+idiotic, can see that in the Old Oolitic Silurian Period, just a
+million years ago next November, the Lower Mississippi River
+was upward of one millioll three hum.lred lhousand miles long,
+and stuck out over the Gulf of Mexico like a fishing-rod. And
+by the same token any person can see that seven hundred and
+forty-two years from now the Lower Mississippi wiU be only
+a mile and three-quarters long, and Cairo and New Orleans
+will have joined their streets together, and be plodding com-
+fortably alon~ under a single mayor and a mutual board of
+aldermen. There is something fascinating about science. One
+gets such wholesale returns of conjecture out of such a trilling
+investment of fact.

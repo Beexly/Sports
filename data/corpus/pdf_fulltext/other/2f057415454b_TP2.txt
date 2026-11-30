@@ -1,0 +1,114 @@
+SOURCE: C:\Users\Garrett\Downloads\TP2.pdf
+NAME: TP2.pdf
+SHA256: 2f057415454b1a2a4f401da53df5cfc26e2fc45bf41d3abbdacbfb2f4e52b12f
+TOPIC: other
+PAGES_IN_MANIFEST: 1
+EXTRACTED_CHARS: 2685
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Practical session 2: the Sinkhorn algorithm
+Luca Nenna
+March 17, 2021
+You may use the language of your choice (Python, Julia, Matlab,...) and return a short report
+as a jupyter notebook or pdf ﬁle (with concise and justiﬁed answers, full proofs are not required).
+The aim of this practical session is to solve the following problem by mean of the Sinkhorn algorithm
+,
+Pε = inf
+
+
+⟨γ|c⟩+ εEnt(γ) | γ ∈RX×Y ,
+X
+y∈Y
+γxy = µx,
+X
+x∈X
+γxy = νy
+
+
+,
+where ε > 0, X and Y are two ﬁnite sets with both cardinality N, ⟨γ|c⟩= P
+x,y γxyc(x, y), Ent(γ) =
+P
+x,y e(γxy) with
+e(r) =
+
+
+
+
+
+r(log r −1)
+if r > 0
+0
+if r = 0
++∞
+if r < 0
+We know form Lecture 3 that the optimal solution to Pε takes the following form
+γx,y = diag(Dϕ) exp −c(x, y)
+ε
+diag(Dψ),
+where diag(Dϕ) and diag(Dψ) are two diagonal matrices having the diagonal Dϕ and Dψ, respectively.
+The Sinkhorn algorithm is then deﬁned as
+Algorithm 1 Sinkhorn-Knopp algorithm
+1: function Sinkhorn(µ, ν, Kε, kmax)
+2:
+D0
+ϕ ←1X, D0
+ψ ←1Y
+3:
+for 0 ⩽k < kmax do
+4:
+Dk+1
+ϕ
+←µ./(KDk
+ψ)
+5:
+Dk+1
+ψ
+←ν./(KT Dk+1
+ϕ
+)
+6:
+end for
+7: end function
+where ./ stand for the element-wise division and Kx,y = e
+−c(x,y)
+ε
+.
+1. Write a function sinkhorn(mu,nu,Keps,kmax) that takes as input two vectors mu and nu, the
+kernel Keps deﬁned as Kx,y = exp −(x−y)2
+ε
+and the maximum number of iterations kmax. The
+function will return two vectors Dphi and Dpsi and a matrix gamma.
+2. Let X and Y two sets of N random points in [0, 1] (i.e in Python one can use the function
+np.random.rand) and consider two measures such that µx =
+1
+N ∀x ∈X and νy =
+1
+N ∀y ∈Y .
+Compute the optimal solution to Pε for diﬀerent values of ε, plot it and comment the results.
+What do you expect as ε →0?
+3. Modify the function sinkhorn(mu,nu,Keps,kmax) such that it also returns a vector err1 con-
+taining the constraints satisfaction at each step of the algorithm, that is errk
+1 =
+γk
+1 −µ
+
+1 where
+(γk
+1)x = P
+y γk
+x,y. Display err1 in log-scale by taking the same data as in question 2 and study the
+impact of ε on the convergence rate of the algorithm.
+4. Modify the function by using errk
+1 ⩽tol as a stopping criterion. The new function will take as
+input also a tolerance parameter tol: sinkhorn(mu,nu,Keps,kmax,tol).
+5. Let µ and ν be the discretization of truncated Gaussian distributions of (mean,variance) (0.2, 0.12)
+and (0.6, 0.22), as in the ﬁrst practical class, and compute the solution to Pε by choosing the
+smallest ε possible. Display the optimal transport plan.
+6. Compute an approximation of the transport plan between the two measure using the barycentric
+projection map and compare it with the results of the previous practical class.
+1

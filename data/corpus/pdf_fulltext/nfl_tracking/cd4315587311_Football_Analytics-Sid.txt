@@ -1,0 +1,582 @@
+SOURCE: C:\Users\Garrett\Downloads\Football Analytics-Sid.pdf
+NAME: Football Analytics-Sid.pdf
+SHA256: cd4315587311afb7ec9ca51d5404914aa5f1eeb80cd1f679ce7cd8cb678cb7af
+TOPIC: nfl_tracking
+PAGES_IN_MANIFEST: 21
+EXTRACTED_CHARS: 15388
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+1 | P a g e 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Reinventing Business with AI and ML 
+ 
+Reinventing Business with AI and ML 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Football Analytics 
+Using AI and ML to predict the outcome of a football 
+match 
+     
+ 
+ 
+ 
+ 
+ 
+ Piyush 
+
+
+===== PAGE 2 =====
+
+2 | P a g e 
+ 
+ 
+ 
+Summary 
+This report details step by step analysis of how supervised learning is used to extract full time result of football 
+(soccer) match scores and build a predictive model for forecasting future match results. Outline of this report: 
+1. Problem Understanding 
+2. Data Understanding 
+3. Data Preparation 
+4. Modeling 
+5. Validation 
+6. Impact 
+7. What’s Next 
+ 
+1. Problem Understanding 
+We are predicting the outcome of the football match on the basis of available data i.e. match scores and stats, 
+betting odds and team strength before each match 
+ 
+2. Data Understanding 
+ 
+Exploratory Data Analysis (EDA) is an observational step that allows us to understand the characteristics of 
+the data we are working with. This step helps us evaluate key drivers, develop KPIs, identify problems and 
+opportunities, and ultimately guide us to choose an appropriate approach for a project. 
+ 
+An observational step known as Exploratory Data Analysis (EDA) helps us to comprehend different features 
+of data we will be working on. It helps us assess key features, problems, develop KPIs, opportunities and 
+consequently helps in selecting suitable approach for the problem. 
+ 
+a. Dataset Overview: There are three main types of input data: 
+• 
+The first is the match scores and stats 
+• 
+The second is the betting odds before the match 
+• 
+The third is team strength before each match 
+ 
+b. Feature/Variable importance: 
+Feature/Variable importance is a group of ways or techniques that allocate a score to existing features (input) 
+based on how crucial they are for forecasting a target variable. It is determined by calculating each feature's 
+relative influence: whether that feature was selected during splitting in the process of building the tree and 
+overall how much the squared error improved. 
+We can directly use a model (e.g., GBM) to get the feature/variable importance for a dataset. Below is 
+the process on how we go about doing it. Using this strategy, we can reduce the existing 60+ variables that 
+we currently have to a third or less. We will use the top 20 features for this project that we get with the highest 
+weight contributions overall. 
+
+
+===== PAGE 3 =====
+
+3 | P a g e 
+ 
+ 
+We understand the importance of the features in the dataset by doing: 
+ 
+ 
+ 
+Step 1: We download the h2o library for python by using the pip command 
+ 
+ 
+Step 2: We load the relevant libraries and start the h2o cluster. 
+ 
+ 
+Step 3: We import the modified data set and load it into a variable to perform relevant operations 
+ 
+
+
+===== PAGE 4 =====
+
+4 | P a g e 
+ 
+ 
+Step 4: We remove the target column FTR in order to build the model and 
+also remove 2 other HomeWin and ScoreDraw columns due to the high 
+correlation we are getting and perform the analysis by training a model and 
+understanding the weights of the leader models. 
+ 
+ 
+ 
+ 
+Step 5: We retrieve the GBM (Gradient Boosting) Model as the other top models are either deep learning 
+models or stacked ensemble models and the weights would be extremely difficult to retrieve (Ensembles) or 
+completely impossible (Deep Learning). 
+ 
+
+
+===== PAGE 5 =====
+
+5 | P a g e 
+ 
+ 
+Step 6: Now, we look at the model and see the MSE, RMSE, and other values 
+that provide an insight into the GBM model that has been built. 
+ 
+ 
+
+
+===== PAGE 6 =====
+
+6 | P a g e 
+ 
+ 
+Step 7: Finally, we get the relevant features/variables in decreasing order of 
+their importance. To keep things efficient, we leverage the top 20 variables 
+for building the final predictive analytical model. 
+ 
+ 
+ 
+
+
+===== PAGE 7 =====
+
+7 | P a g e 
+ 
+ 
+c. Feature Variable Explanation 
+ 
+The below figure describes the count v/s Full Time Result of H: Home team 
+win, D: Draw, A: Away team win: 
+ 
+ 
+ 
+The below figures describe the distribution of the features selected for building the model: Plotting the data 
+in the ‘hum-readable’ format helps in better understanding the data. 
+ 
+ 
+
+
+===== PAGE 8 =====
+
+8 | P a g e 
+ 
+ 
+ 
+ 
+The below pairplot represent pairwise relationship between FTR and chosen features: 
+ 
+
+
+===== PAGE 9 =====
+
+9 | P a g e 
+ 
+ 
+The below chart represents correlation plot between chosen feature 
+variables in the project. The chart shows that some features are highly 
+correlated than others, either positively or negatively. For better feature 
+selections and modelling, knowing the correlations between feature 
+variables is essential. 
+The below table shows that there are zero missing values for the selected features: 
+ 
+
+
+===== PAGE 10 =====
+
+10 | P a g e 
+ 
+ 
+Key Takeaways From EDA 
+ 
+All features have the same scoring scale 
+ 
+Few responses are skewed and have practically zero variance 
+ 
+Certain variables are highly correlated than others 
+ 
+There are zero missing values for the selected features so no additional step required data preparation 
+ 
+AZURE Experiments 
+ 
+When do we choose classification models? 
+When there are multiple factors. Or more than two classes as we have in the Football dataset. As there Is an 
+effort to predict the home win against multiple factors which needs a fine tuning by the algorithms to give a 
+simplified picture of the probability of the occurrence which is treated as the labelled column in the algorithm. 
+ 
+The categorization required as per the dataset on the basis of labelled column FTR (H- home team Win, A- 
+Away Team Win, D Draw). To find the probabilities percentage with the most fitted option is the main 
+objective. We filter down the algorithm to suit the requirement of the mentioned objective. 
+ 
+Classification Algorithms deployed for the football data analysis: 
+1. Multiclass Logistic Regression 
+Logistics is a supervised learning method and requires labelled dataset. Module could be trained using the 
+labelled dataset as the input. The trained model can be used as the new input. 
+Another Important aspect is Regularisation for preventing overfitting by marking model with the extreme 
+coefficient values. M = x1, N=y2, ax + by = c defines the linear span of the regularisation terms. 
+For Single parameter, create a trainer mode and use the train model option. 
+For multiple the option is “Tune model Hyperparameters”. 
+2. Multiclass Decision forest 
+The process normalises the features for the predicted label. Some of its advantages are it normalises the 
+aggressive features, efficient feature calculation. There can be a Single Parameter training model and 
+Parameter Range. Number of the decision trees decides the computing time and coverage. More decision 
+trees mean better coverage but more computational time. 
+ 
+3. Multiclass Decision Jungle 
+Another classification model which is an extension for the decision Forests. A non-parametric decision models 
+which represent nonlinear decision boundaries. One of the striking features is it perform integrated feature 
+selection in presence of disturbing attributes. 
+ 
+4. Multiclass Neural Network 
+Neural is a supervised learning so it requires a tagged dataset that includes “label” column. 
+Brief Architectural overview: 
+
+
+===== PAGE 11 =====
+
+11 | P a g e 
+ 
+ 
+Neural network is a set of Interconnected layers. The input is the first layer, 
+the connection to output layer is mediated by acyclic graph comprising of 
+the weighted edges and notes. 
+Between the mentioned layers the user or the person creating the 
+experiment can insert any number of hidden layers. Relationship between the input and output can be 
+understood by executing the neural network on the input data. 
+Highlighted features of the Algorithms Used (The above-mentioned algorithms are used when we predict 
+between various categories): 
+ 
+Algorithms 
+Linear 
+Accuracy 
+Highlighted features 
+Multiclass 
+Logistic 
+Regression 
+Yes 
+Good 
+Linear Supervised model and Faster 
+training time 
+Multiclass 
+Neural 
+Network 
+No 
+(Input, 
+output, 
+Hidden layers) 
+Very High Accurate, takes lot of time to train 
+Multiclass 
+Decision 
+Forest 
+No (Independent trees, 
+segregated output) 
+High 
+Accurate, faster training models 
+Multiclass 
+Decision 
+Jungle 
+No (Independent trees, 
+segregated output) 
+High 
+Extension of Decision Forest 
+ 
+Factors while considering the selection of above-mentioned algorithms: 
+- 
+Multiple factors 
+- 
+Redundant datapoints 
+- 
+Correlation 
+- 
+Scalability 
+- 
+Labelled Column, decisive factor(yet generalized) 
+ 
+Data Modelling 
+The dataset set prepared after working on the correlated columns and important features: 
+ 
+
+
+===== PAGE 12 =====
+
+12 | P a g e 
+ 
+ 
+Results and Interpretation 
+Multiclass Logistic Regression and Multiclass Decision Forest 
+ 
+ 
+ 
+ 
+ 
+Multiclass Decision Jungle and Multiclass Neural Network 
+ 
+ 
+ 
+
+
+===== PAGE 13 =====
+
+13 | P a g e 
+ 
+ 
+Our interpretation of the results and thoughts on the Azure platform: 
+The overall accuracy level of decision forest a decision jungle being 
+comparative compels that there could be further corelation modifications 
+that could be added to these models by enhancing the appropriate feature 
+selection to bring accuracy in the predictions. 
+ 
+With the three models predicting the home win, multiclass logistic regression which has a supervised 
+approach depicts a different result which can be further evaluated by diversifying the feature set for the 
+correlation and other constraints, 
+ 
+Orange3 
+ 
+We use train and test file we obtain after doing EDA with python. Here use TransformedDate (obtained by 
+setting date column to general) instead of original date column which is to be skipped column in excel. This 
+helps orange identify column as datetime and also select FTR as Target 
+ 
+
+
+===== PAGE 14 =====
+
+14 | P a g e 
+ 
+ 
+If any correlations are remaining, we can also get by connecting correlations 
+option to file 
+ 
+ 
+The screenshot of table shows that SJD VCD has correlation of 0.961 while BbMx.2.5 and BbMx.2.5.1 has 
+correlation of -0.941 out of these high correlations columns one can be selected. 
+If we want to select only the important feature we use rank option where the no of feature could be specified 
+and values such as information gain and information gain ratio can be viewed. Scaling and Normalization of 
+feature is not needed as none of the columns have large digit numbers 
+ 
+
+
+===== PAGE 15 =====
+
+15 | P a g e 
+ 
+ 
+We proceed to build the model by selecting appropriate no of information 
+gain on rank. The model to be built is a classification model where we predict 
+which team among the two would win. Various algorithms in Orange for 
+Classification present are 
+ 
+Logistic Regression, 
+ 
+Naive Bayes Classifier. 
+ 
+KNN 
+ 
+Support Vector Machines. 
+ 
+AdaBoost. 
+ 
+Random Forest. 
+ 
+Neural Networks. 
+ 
+Hence forth we connect the Rank output node to Test and Score to input the test data and another input 
+node of Test and Score is connected to various classification algorithms as shown 
+ 
+ 
+
+
+===== PAGE 16 =====
+
+16 | P a g e 
+ 
+ 
+The model result are as shown 
+ 
+ 
+ 
+ 
+ 
+ 
+We have obtained the results for various algorithms in table above. We can use CA which is the classification 
+accuracy as benchmark. AdaBoost gives the best results of 97% 
+ 
+A little note about AdaBoost it is an ensemble method which can help form strong classifiers with 
+weak classifiers. First the training data model is built and then second model is added by improving 
+the errors from first 
+followed by Random forest (75% accuracy ) 
+ 
+Random Forest are Decision forest algo which works by forming many decision trees by determining 
+the information gain via each feature at each decision point 
+ 
+In categorical situations Random forest are better than SVM 
+ 
+Logistic regression (69%) accuracy . 
+Neural Network (31%) , KNN (34%) 
+ 
+Neural networks are algorithms which require large dataset which is unavailable here and hence the 
+lower accuracy results . 
+ 
+we can move to refine the results further. 
+First let’s try to change the Test and score parameters 
+ 
+Here we have few options 
+1. Switching the from 10 random samples split to 20-fold cross validation 
+2. Switching to separate test and train dataset 
+
+
+===== PAGE 17 =====
+
+17 | P a g e 
+ 
+ 
+Let us try both of these and see the results 
+ 
+1) Switching the from 10 random samples split to 20-fold cross 
+validation: This further increase accuracy of AdaBoost to 98% and Random 
+forest to 77% accuracy 
+ 
+ 
+2) Switching to separate test and train dataset 
+For testing with separate train and test data we have originally split the data and these can be used across 
+other ML platforms for further comparison 
+ 
+
+
+===== PAGE 18 =====
+
+18 | P a g e 
+ 
+ 
+The right-side File option has been connected to test dataset and then same 
+columns has been selected as in the train dataset on left File option. 
+ 
+The best of the model can also be saved as .pkcls extension and then trained 
+model can be loaded for prediction as shown in two screenshot below 
+ 
+ 
+The prediction probability is listed in predictions as shown below: 
+ 
+
+
+===== PAGE 19 =====
+
+19 | P a g e 
+ 
+ 
+The overall classification accuracy increases further as shown below 
+AdaBoost reaches to 99% while Random forest reaches to 85% accuracy 
+ 
+ 
+ 
+The results of Test and Score is connected to Confusion matrix the results are 
+ 
+ 
+Confusion matrix interpretation: 
+ 
+Random forest gives considerably much better prediction for Away and Home decision i.e. Win/loss situation 
+than the draw situations. When we look at AdaBoost it has reached 99.6% accuracy in Away and Home win 
+situations. At this point we might be cautious of Overfitting at that point we might have to switch back to our 
+K-fold cross validation to avoid that in real world scenario. 
+
+
+===== PAGE 20 =====
+
+20 | P a g e 
+ 
+ 
+Anaconda Python 
+Using H2O and python, we perform analysis of various kinds on the dataset 
+given as shown below. 
+ 
+Step 1: We import the h2o libraries and start the instance. 
+ 
+Step 2: We load the training and test data from h2o retrieved earlier from feature importance code. 
+ 
+Step 3: We remove the target/prediction variable and run the code to get the best models with minimal loss. 
+ 
+Step 4: Once we get the models, we run the trained model to get the predictions for test data 
+
+
+===== PAGE 21 =====
+
+21 | P a g e 
+ 
+ 
+Step 5: Post getting the test data predictions, we get the best model and 
+use the results from that. 
+ 
+ 
+ 
+ 
+ 
+Conclusion 
+The use of Azure, Orange, H2O, and python provides us an extremely easy-to-use platform for applying 
+different Machine Learning strategies on a given problem. They provide a number of statistical ways including 
+deep learning. 
+ 
+During validation and testing phases, we can also fine tune the parameters of these algorithms to get the 
+necessary results. These tools also supports AutoML (Automated Machine Learning) that gives the end user 
+ranking amongst the several machine learning techniques that have been used based on their performance. 
+ 
+ 
+ 
+References 
+https://docs.microsoft.com/en-us/azure/machine-learning/studio-module-reference/multiclass-neural-network 
+https://algorithmia.com/blog/multiclass-classification-in-machine-learning 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

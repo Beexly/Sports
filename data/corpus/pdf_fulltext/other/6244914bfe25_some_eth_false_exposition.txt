@@ -1,0 +1,1404 @@
+SOURCE: C:\Users\Garrett\Downloads\some_eth_false_exposition.pdf
+NAME: some_eth_false_exposition.pdf
+SHA256: 6244914bfe250a78aeb7f1919227d75f979e9215549caeed8449048d8f0a9b36
+TOPIC: other
+PAGES_IN_MANIFEST: 20
+EXTRACTED_CHARS: 47190
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Some exposition of
+“The Exponential Time Hypothesis Is False”∗
+October 29, 2026
+1 Goal and outline of the proof
+We explain the sparse-permanent approach to the supplied manuscript [OAI26]. The main result is an exact
+deterministic algorithm for the permanent of an 𝑛× 𝑛rational matrix with 𝑂(1) nonzero entries in each row and
+column, running in time
+2
+𝑂
+
+𝑛(log log 𝑛)2
+√
+log 𝑛
+
+.
+(1.1)
+Classical linear-size reductions give the same bound for counting satisfying assignments of a 3-CNF with 𝑛
+variables and 𝑂(𝑛) clauses. The main text proves this sparse case. Polynomial space and the extension to
+arbitrary 3-CNFs are treated in Appendices A and B.
+The algorithm will recover per(𝐴) by interpolating the univariate polynomial 𝑃(𝑡) = per(𝐴(𝑡)).
+The
+construction of 𝐴(𝑡) and the computation of its permanent are separate parts of the argument.
+1. Compute structured permanents. Ryser’s formula or subset dynamic programming computes an arbitrary
+permanent in 2𝑂(𝑛) time. For a rank-𝑟matrix, a dynamic program recording 𝑟type counts takes
+poly(𝑛, 𝑟)
+𝑛+ 𝑟
+𝑟
+
+= 𝑛𝑂(𝑟)
+time. The two ideas combine: if 𝐵has diagonal blocks with at most 𝑠rows and columns each, and
+rank(𝐸) ≤𝑟, then per(𝐵+ 𝐸) costs 2𝑂(𝑠)𝑛𝑂(𝑟), up to polynomial factors. The same bound holds for every
+square submatrix.
+2. Compute derivatives from submatrix permanents. Suppose every square submatrix permanent of 𝐴(𝑡0)
+costs at most 𝑇. For 1 ≤ℎ≤𝑛/2, we can compute
+𝑃(𝑡0), 𝑃′(𝑡0), . . . , 𝑃(ℎ−1) (𝑡0)
+in time
+𝑇poly(𝑛)(𝑛/ℎ)𝑂(ℎ).
+The derivative matrices need not be structured. The permanent addition formula keeps the large permanents
+inside submatrices of 𝐴(𝑡0).
+3. Construct a family with many easy points. For sparse 𝐴, construct a matrix polynomial satisfying
+𝐴(0) = 𝐴,
+deg 𝐴(𝑡) ≤𝑑= 𝑂(
+√︁
+log 𝑛).
+(1.2)
+At each of the ℓ= Θ(log 𝑛/log log 𝑛) points 𝑖= 1, . . . , ℓ, the permanent of every square submatrix of 𝐴(𝑖)
+should be computable in time 𝑇0 = 2𝑂(𝑛/log10 𝑛). Here the degree of a matrix polynomial is the maximum
+degree of an entry. The special-point algorithm comes from a decomposition 𝐴(𝑖) = 𝐵𝑖+ 𝐸out, with small
+blocks in 𝐵𝑖and low rank in 𝐸out.
+∗Produced by odonnell@cs.cmu.edu through interaction with LLMs. The idea of focusing the exposition on permanent came
+thanks to a Bluesky post of Nutan Limaye. Thanks to Bernardo Subercaseaux for telling me about his result on NTIME(𝑇). Thanks to
+Ewin Tang for discussions about notation.
+1
+
+
+===== PAGE 2 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+4. Interpolate using derivatives. Since deg 𝑃≤𝑛𝑑, derivative orders 0, . . . , ℎ−1 at ℓdistinct points determine
+𝑃whenever ℓℎ> 𝑛𝑑. Taking
+ℎ=
+𝑛𝑑
+ℓ
+
++ 1 = 𝑂
+ 
+𝑛log log 𝑛
+√︁
+log 𝑛
+!
+gives total time
+2𝑂(𝑛/log10 𝑛+ℎlog(𝑛/ℎ)) = 2
+𝑂
+
+𝑛(log log 𝑛)2
+√
+log 𝑛
+
+.
+The interpolation itself has only polynomial cost. Thus the saving comes from 𝑑/ℓ≪1, which keeps the
+required derivative order well below 𝑛.
+5. Give rows and columns word labels. Use labels in [𝑞]ℓ, where 𝑞= ⌈(log 𝑛)10⌉and 𝑄= 𝑞ℓis roughly √𝑛,
+up to a factor of 𝑞. A balanced greedy labeling ensures that each ordered pair of labels contains at most one
+nonzero entry, and that the two labels of every nonzero disagree in every coordinate.
+6. Factor through copies of the Boolean cube. The intermediate coordinates are ordered word pairs that
+disagree everywhere. Their number is
+𝑀= (𝑞(𝑞−1))ℓ≤𝑄2 = 𝑂(𝑛log20 𝑛).
+Fixing the unordered symbol pair at each position leaves ℓorientation bits. Hence the coordinates split into
+copies of {0, 1}ℓ, and
+𝐴= 𝐿J 𝑅′,
+J = 𝐼C ⊗𝑋⊗ℓ,
+𝑋=
+0
+1
+1
+0
+
+.
+The set C indexes the copies. We first explain the complete factorization when ℓ= 1, starting with 𝐴= 𝐿𝑅,
+inserting 𝐼, and only then reversing the labels in 𝑅.
+7. Leave one coordinate alone. Call 𝐾𝑖-nice if it has the form 𝐼2 ⊗𝐵after moving coordinate 𝑖to the first
+tensor factor. Replacing 𝑋⊗ℓby such a 𝐾makes
+𝐿(𝐼C ⊗𝐾)𝑅′
+block-diagonal after independently grouping rows and columns by their 𝑖th label symbol. There are 𝑞blocks,
+each with 𝑂(𝑛/𝑞) rows and columns.
+8. Allow a low-rank correction. It is enough to construct a local matrix polynomial 𝐽(𝑡) with
+𝐽(0) = 𝑋⊗ℓ,
+𝐽(𝑖) = 𝐾𝑖+ 𝐸,
+𝐾𝑖𝑖-nice,
+rank(𝐸) ≤2ℓ/ℓ100.
+Indeed, setting 𝐴(𝑡) = 𝐿(𝐼C ⊗𝐽(𝑡))𝑅′ gives an output correction of rank at most 𝑀/ℓ100. The same 𝐸
+works at every special point, and the correction is computed exactly, not discarded.
+9. Obtain the polynomial from parity. There is a rational polynomial 𝑝of degree 𝑑= 𝑂(
+√︁
+ℓlog ℓ) such that
+𝑝(𝑥1 + · · · + 𝑥ℓ) equals 𝑥1 · · · 𝑥ℓon all but an ℓ−100 fraction of {−1, 1}ℓ. Let 𝑋𝑗flip bit 𝑗. The required
+family is
+𝐽(𝑡) = 𝑋⊗ℓ+ 𝑝©­
+«
+ℓ
+∑︁
+𝑗=1
+(1 −𝑡/𝑗)𝑋𝑗ª®
+¬
+−𝑝©­
+«
+ℓ
+∑︁
+𝑗=1
+𝑋𝑗ª®
+¬
+.
+(1.3)
+At 𝑡= 𝑖, the middle term does not involve 𝑋𝑖, so it is 𝑖-nice. A Hadamard change of basis identifies the
+remaining error’s rank with the number of inputs where 𝑝fails to equal parity.
+2
+
+
+===== PAGE 3 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+2 Computing structured permanents
+We begin with the algorithms needed at the interpolation points. They do not use sparsity.
+Conventions. All logarithms are base two, except ln. In informal descriptions the exponent is 𝑛/
+√︁
+log 𝑛with
+powers of log log 𝑛suppressed; displayed running-time bounds retain them. All matrices in the algorithm have
+rational entries. Arithmetic-operation bounds suppress polynomial factors; for polynomial-bit input, the numbers
+used below have polynomial bit length. We work with sufficiently large 𝑛; bounded input sizes can be handled
+directly.
+2.1 Ordinary permanent and the addition formula
+The permanent is the weighted sum of perfect matchings in a bipartite graph:
+per(𝐴) =
+∑︁
+𝜋∈𝑆𝑛
+𝑛
+Ö
+𝑢=1
+𝐴𝑢, 𝜋(𝑢).
+The usual subset dynamic program processes the rows and records the set of columns already used. It takes
+𝑂(𝑛2𝑛) arithmetic operations. Ryser’s inclusion–exclusion formula gives the same bound [Rys63]:
+per(𝐴) =
+∑︁
+𝑆⊆[𝑛]
+(−1)𝑛−|𝑆|
+𝑛
+Ö
+𝑢=1
+∑︁
+𝑣∈𝑆
+𝐴𝑢𝑣.
+(2.1)
+For later use, expanding each selected entry of 𝐵+ 𝐶according to its source gives
+per(𝐵+ 𝐶) =
+∑︁
+𝑆,𝑇⊆[𝑛]
+|𝑆|=|𝑇|
+per(𝐵[𝑆𝑐,𝑇𝑐]) per(𝐶[𝑆,𝑇]).
+(2.2)
+Here 𝑆,𝑇are the rows and columns matched using 𝐶. The remaining endpoints are matched using 𝐵. The
+permanent of the empty matrix is 1.
+2.2 Low rank: count colors, not subsets
+Let 𝐸= 𝑈𝑉T have rank at most 𝑟, so
+𝐸𝑖𝑗=
+𝑟∑︁
+𝑎=1
+𝑈𝑖𝑎𝑉𝑗𝑎.
+Think of each selected edge as choosing one of 𝑟colors. For a fixed color, its weight factors into a left-endpoint
+weight and a right-endpoint weight. This lets us record color counts instead of endpoint subsets. A rank
+factorization can be found by rational Gaussian elimination; the following is the dynamic-programming form of
+the low-rank permanent algorithm [Bar96].
+Rank one. If 𝐸𝑖𝑗= 𝑢𝑖𝑣𝑗, every perfect matching has the same weight, so
+per(𝐸) = 𝑛!
+Ö
+𝑖
+𝑢𝑖
+Ö
+𝑗
+𝑣𝑗.
+Rank two: red and blue. Write 𝐸𝑖𝑗= 𝑢𝑖𝑣𝑗+ 𝑤𝑖𝑧𝑗. To see the counting interpretation, first suppose the four
+lists consist of nonnegative integers. Between left vertex 𝑖and right vertex 𝑗, place 𝑢𝑖𝑣𝑗red edges and 𝑤𝑖𝑧𝑗blue
+edges. A red edge is specified by a label from [𝑢𝑖] at its left endpoint and a label from [𝑣𝑗] at its right endpoint;
+blue edges are labeled analogously.
+3
+
+
+===== PAGE 4 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Let 𝐷𝐿( 𝑗, 𝑘) count the ways to color and label the first 𝑗left vertices, exactly 𝑘of them red. Then
+𝐷𝐿(0, 0) = 1,
+𝐷𝐿( 𝑗, 𝑘) = 𝑢𝑗𝐷𝐿( 𝑗−1, 𝑘−1) + 𝑤𝑗𝐷𝐿( 𝑗−1, 𝑘),
+(2.3)
+with invalid states zero. Define 𝐷𝑅( 𝑗, 𝑘) by the same recurrence with 𝑣𝑗, 𝑧𝑗. Once the endpoints have been
+colored and labeled, 𝑘red vertices on each side can be paired in 𝑘! ways, and the blue vertices in (𝑛−𝑘)! ways.
+Therefore
+per(𝐸) =
+𝑛
+∑︁
+𝑘=0
+𝑘!(𝑛−𝑘)! 𝐷𝐿(𝑛, 𝑘)𝐷𝑅(𝑛, 𝑘).
+(2.4)
+The two tables have 𝑂(𝑛2) states, so this takes 𝑂(𝑛2) arithmetic operations. The identities remain valid for
+arbitrary rational factors: the same computation is then a weighted sum, possibly with negative weights. Positivity
+of 𝐸itself is not an assumption about the signs of a chosen rank factorization.
+Rank 𝑟. For a vector 𝜈= (𝜈1, . . . , 𝜈𝑟) of nonnegative color counts, let 𝐷𝐿( 𝑗, 𝜈) be the total weight of colorings
+of the first 𝑗left vertices with counts 𝜈. The recurrence is
+𝐷𝐿( 𝑗, 𝜈) =
+𝑟∑︁
+𝑎=1
+𝑈𝑗𝑎𝐷𝐿( 𝑗−1, 𝜈−𝑒𝑎),
+𝐷𝐿(0, 0) = 1,
+and similarly on the right. Put 𝜈! = Î
+𝑎𝜈𝑎!. Matching separately within each color gives
+per(𝐸) =
+∑︁
+|𝜈|=𝑛
+𝜈! 𝐷𝐿(𝑛, 𝜈)𝐷𝑅(𝑛, 𝜈).
+(2.5)
+The number of states over all layers is
+𝑛
+∑︁
+𝑗=0
+ 𝑗+ 𝑟−1
+𝑟−1
+
+=
+𝑛+ 𝑟
+𝑟
+
+.
+Thus, given the factors, the algorithm takes 𝑂(𝑟 𝑛+𝑟
+𝑟
+) arithmetic operations. For fixed 𝑟this is 𝑂(𝑟𝑛𝑟); for 𝑟≤𝑛
+it is 𝑛𝑂(𝑟). Even 𝑟= 𝑛gives 2𝑂(𝑛) time, although not the 2𝑛base of Ryser’s formula.
+2.3 Small blocks plus low rank
+Say that 𝐵has corresponding diagonal blocks of size at most 𝑠if its rows are partitioned into 𝐼1, . . . , 𝐼𝑏and its
+columns into 𝐽1, . . . , 𝐽𝑏, with
+𝐵[𝐼𝑎, 𝐽𝑐] = 0
+(𝑎≠𝑐),
+|𝐼𝑎|, |𝐽𝑎| ≤𝑠.
+The corresponding row and column groups may have different sizes. If 𝐵alone has a nonsquare block, then
+per(𝐵) = 0; otherwise its permanent is the product of its block permanents.
+Lemma 2.1 (Structured permanents). Let 𝐴= 𝐵+ 𝐸, where 𝐵has corresponding diagonal blocks of size at
+most 𝑠and rank(𝐸) ≤𝑟. The permanent of 𝐴, and that of every square submatrix of 𝐴, can be computed in
+poly(𝑛) 2𝑂(𝑠)𝑛𝑂(𝑟)
+arithmetic operations.
+Proof. Factor 𝐸= 𝑈𝑉T and use the 𝑟colors above. In each block 𝐼𝑎× 𝐽𝑎, choose subsets 𝑆⊆𝐼𝑎, 𝑇⊆𝐽𝑎with
+|𝑆| = |𝑇|. Match these endpoints using 𝐵, contributing per(𝐵[𝑆,𝑇]). All remaining endpoints will be matched
+using 𝐸; assign them colors and their corresponding endpoint weights.
+4
+
+
+===== PAGE 5 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Let 𝑊𝑎(𝜈, 𝜉) be the total weight of these choices with left color counts 𝜈and right color counts 𝜉among the
+remaining endpoints. There are at most 22𝑠choices of 𝑆,𝑇. For each choice, use subset DP for per(𝐵[𝑆,𝑇]) and
+the color-count DP for the remaining endpoints. This computes 𝑊𝑎in 2𝑂(𝑠)𝑛𝑂(𝑟) operations.
+Combine the blocks by adding their count vectors, that is, by ordinary table convolution. Let 𝑊(𝜈, 𝜉) be the
+resulting table. Every table has at most (𝑛+ 1)2𝑟entries, so even naive convolutions take 𝑛𝑂(𝑟) operations per
+block. Finally,
+per(𝐵+ 𝐸) =
+∑︁
+𝜈
+𝜈!𝑊(𝜈, 𝜈).
+(2.6)
+The factorials pair the still-unmatched endpoints within each color. Each term in the expansion of per(𝐵+ 𝐸) is
+counted exactly once: its 𝐵-edges determine the local matchings, and its 𝐸-edges determine the endpoint colors
+and final pairings.
+Deleting rows and columns preserves the block partition and restricts the factors 𝑈,𝑉without increasing
+rank. Therefore the same algorithm works for every square submatrix. The rank-zero case is the ordinary block
+computation.
+□
+The two separately easy pieces 𝐵and 𝐸do not by themselves make their sum easy. The useful fact is that the
+color-count tables can be combined one block at a time.
+3 Derivatives and interpolation
+Let 𝐴(𝑡) be an 𝑛× 𝑛polynomial matrix and 𝑃(𝑡) = per(𝐴(𝑡)). The next lemma explains why efficient submatrix
+permanents are the right hypothesis.
+Lemma 3.1 (Derivatives from submatrix permanents). Fix 𝑡0 and suppose every square submatrix permanent of
+𝐴(𝑡0) is computable in time 𝑇. For 1 ≤ℎ≤𝑛/2, all values
+𝑃(𝑡0), 𝑃′(𝑡0), . . . , 𝑃(ℎ−1) (𝑡0)
+can be computed together in time 𝑇poly(𝑛)(𝑛/ℎ)𝑂(ℎ), provided the polynomial entries have polynomial-size
+descriptions and degree.
+Proof. Write 𝐴0 = 𝐴(𝑡0). The first derivative already displays the mechanism:
+𝑃′(𝑡0) =
+∑︁
+𝑢,𝑣
+𝐴′
+𝑢𝑣(𝑡0) per(𝐴0 with row 𝑢and column 𝑣deleted).
+Thus it is the submatrix permanents of 𝐴0, not the permanent of 𝐴′(𝑡0), that matter.
+For higher derivatives, put Δ(𝑧) = 𝐴(𝑡0 + 𝑧) −𝐴0. Every entry of Δ(𝑧) is divisible by 𝑧. The permanent
+addition formula gives
+𝑃(𝑡0 + 𝑧) =
+𝑛
+∑︁
+𝑎=0
+∑︁
+𝑆,𝑇⊆[𝑛]
+|𝑆|=|𝑇|=𝑎
+per(𝐴0[𝑆𝑐,𝑇𝑐]) per(Δ(𝑧)[𝑆,𝑇]).
+Since the last permanent is divisible by 𝑧𝑎, an order-𝑗derivative receives contributions only from 𝑎≤𝑗.
+Explicitly,
+𝑃( 𝑗) (𝑡0) = 𝑗!
+𝑗
+∑︁
+𝑎=0
+∑︁
+𝑆,𝑇⊆[𝑛]
+|𝑆|=|𝑇|=𝑎
+per(𝐴0[𝑆𝑐,𝑇𝑐]) [𝑧𝑗] per(Δ(𝑧)[𝑆,𝑇]).
+(3.1)
+5
+
+
+===== PAGE 6 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+For each 𝑎< ℎand each 𝑆,𝑇, compute the large structured permanent in time 𝑇. Compute the small 𝑎× 𝑎
+permanent by subset DP or Ryser over Q[𝑧]/(𝑧ℎ), costing 2𝑂(𝑎) poly(𝑛). Accumulate its contributions to all
+𝑗< ℎ. The total cost is at most
+𝑇poly(𝑛)
+∑︁
+𝑎<ℎ
+2𝑂(𝑎)
+𝑛
+𝑎
+2
+≤𝑇poly(𝑛)(𝑛/ℎ)𝑂(ℎ).
+□
+3.1 Recovering the value at zero
+If every entry of 𝐴(𝑡) has degree at most 𝑑, then deg 𝑃≤𝑛𝑑. A polynomial of degree less than ℓℎis determined
+by its derivatives of orders 0, . . . , ℎ−1 at ℓdistinct points: the difference of two candidates would be divisible
+by Îℓ
+𝑖=1(𝑡−𝑖)ℎ, and hence would be zero. Solving the resulting nonsingular linear system is ordinary Hermite
+interpolation.
+Proposition 3.2 (Recovery from structured values). Suppose 𝐴(0) = 𝐴and deg 𝐴(𝑡) ≤𝑑. For every 𝑖∈[ℓ],
+suppose 𝐴(𝑖) is a sum of a block matrix of block size at most 𝑠and a matrix of rank at most 𝑟.
+Let
+ℎ= ⌊𝑛𝑑/ℓ⌋+ 1 ≤𝑛/2. Then per(𝐴) can be computed in
+poly(𝑛) 2𝑂(𝑠)𝑛𝑂(𝑟) (𝑛/ℎ)𝑂(ℎ) = poly(𝑛) 2𝑂(𝑠+𝑟log 𝑛+ℎlog(𝑛/ℎ))
+(3.2)
+time, assuming ℓ, 𝑑and the exact input descriptions are polynomially bounded.
+Proof. Apply Lemma 2.1 to all square submatrices at a special point, and Lemma 3.1 to compute the first ℎ
+derivative values there. Repeat for all ℓpoints. Since ℓℎ> 𝑛𝑑, interpolate 𝑃and evaluate 𝑃(0). Polynomial
+factors cover the number of points and the final linear system.
+□
+We have now separated the algorithmic task from the algebraic one: construct 𝐴(𝑡) with many structured
+values and with 𝑑/ℓsmall.
+4 A factorization that turns coordinate identities into blocks
+The input is an 𝑛× 𝑛matrix with at most a fixed constant Δ nonzeros in each row and column. We first work
+with ordinary colors. This is the entire structural idea in its simplest form.
+4.1 One color per row and column
+For this subsection take 𝑞= Θ(√𝑛), with a sufficiently large constant depending on Δ. An elementary greedy
+procedure colors the rows and columns from [𝑞] so that each color occurs at most 𝑂(𝑛/𝑞) times on either side,
+every nonzero has distinct endpoint colors, and different nonzeros have different ordered pairs of endpoint colors.
+The proof is the ℓ= 1 case of Lemma 4.1 below.
+Order the rows and columns by color. Then
+𝐴=
+©­­­­­­
+«
+0
+𝐴12
+𝐴13
+· · ·
+𝐴1𝑞
+𝐴21
+0
+𝐴23
+· · ·
+𝐴2𝑞
+𝐴31
+𝐴32
+0
+· · ·
+𝐴3𝑞
+...
+...
+...
+...
+...
+𝐴𝑞1
+𝐴𝑞2
+𝐴𝑞3
+· · ·
+0
+ª®®®®®®
+¬
+.
+(4.1)
+6
+
+
+===== PAGE 7 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Each block has 𝑂(√𝑛) rows and columns and contains at most one nonzero entry. The entries need not be 0 or 1;
+only their locations matter for the coloring.
+First, 𝐴= 𝐿𝑅. Make one intermediate coordinate 𝑒for each nonzero 𝐴𝑢𝑣. Put 𝐴𝑢𝑣in position (𝑢, 𝑒) of 𝐿, and
+put 1 in position (𝑒, 𝑣) of 𝑅, leaving the rest of that column and row zero. Multiplying through 𝑒reproduces
+precisely this entry, so 𝐿𝑅= 𝐴.
+Now name each coordinate by its ordered pair of colors (𝑎, 𝑏). The names are distinct because each color
+block contains at most one nonzero. Include a zero column of 𝐿and a zero row of 𝑅for each empty block. The
+intermediate dimension becomes
+𝑀= 𝑞(𝑞−1),
+𝐿∈Q𝑛×𝑀,
+𝑅∈Q𝑀×𝑛.
+For an entry 𝐴𝑢𝑣= 𝑤in block (𝑎, 𝑏), our definitions say
+𝐿[𝑢, (𝑎, 𝑏)] = 𝑤,
+𝑅[(𝑎, 𝑏), 𝑣] = 1.
+(4.2)
+In particular, column (𝑎, 𝑏) of 𝐿uses rows of color 𝑎, while row (𝑎, 𝑏) of 𝑅uses columns of color 𝑏.
+Next, 𝐴= 𝐿𝐼𝑅. Insert the 𝑀× 𝑀identity and order the intermediate coordinates in pairs:
+(1, 2), (2, 1);
+(1, 3), (3, 1);
+. . . ;
+(𝑞−1, 𝑞), (𝑞, 𝑞−1).
+Thus 𝐼consists of 2 × 2 identity blocks, one for each unordered color pair. Nothing has changed yet.
+Then, 𝐴= 𝐿J 𝑅′. Let
+𝑋=
+0
+1
+1
+0
+
+,
+J = diag(𝑋, . . . , 𝑋).
+Reverse every consecutive pair of rows of 𝑅, obtaining 𝑅′ = J 𝑅. Since J 2 = 𝐼, we have
+𝐴= 𝐿𝑅= 𝐿𝐼𝑅= 𝐿J 𝑅′.
+(4.3)
+The entry in (4.2) now appears as 𝑅′[(𝑏, 𝑎), 𝑣] = 1. The middle matrix reverses the label back, so the product
+still reconstructs the same entry of 𝐴.
+Finally, replace J by 𝐼. Keep 𝐿and 𝑅′ fixed and define the new matrix 𝐵= 𝐿𝐼𝑅′. Its support is best read from
+the following table:
+Intermediate
+Column of 𝐿:
+Row of 𝑅:
+Row of 𝑅′:
+coordinate
+row color
+column color
+column color
+(𝑎, 𝑏)
+𝑎
+𝑏
+𝑎
+(𝑏, 𝑎)
+𝑏
+𝑎
+𝑏
+After the reversal, 𝐿and 𝑅′ both use the first color in a coordinate’s label. Therefore
+𝐵𝑢𝑣=
+∑︁
+𝑎≠𝑏
+𝐿[𝑢, (𝑎, 𝑏)]𝑅′[(𝑎, 𝑏), 𝑣]
+can be nonzero only when row 𝑢and column 𝑣have the same color. Hence
+𝐵= 𝐿𝐼𝑅′ =
+©­­­­
+«
+𝐵1
+0
+· · ·
+0
+0
+𝐵2
+· · ·
+0
+...
+...
+...
+...
+0
+0
+· · ·
+𝐵𝑞
+ª®®®®
+¬
+.
+(4.4)
+7
+
+
+===== PAGE 8 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+These are new blocks, not the zero diagonal blocks of the original 𝐴. Each has 𝑂(√𝑛) rows and columns, so
+per(𝐵) is computable in 2𝑂(√𝑛) time. If any corresponding row and column counts differ, its permanent is zero.
+One pair of colors, in ordinary matrix notation. Write 𝐴𝑎𝑏= 𝑢𝑎𝑏𝑣T
+𝑎𝑏and 𝐴𝑏𝑎= 𝑢𝑏𝑎𝑣T
+𝑏𝑎, using the weighted
+row indicator and column indicator of the unique entry, or zero vectors for an empty block. The pieces for {𝑎, 𝑏}
+are
+𝐿{𝑎,𝑏} =
+𝑢𝑎𝑏
+0
+0
+𝑢𝑏𝑎
+
+,
+𝑅{𝑎,𝑏} =
+ 0
+𝑣T
+𝑎𝑏
+𝑣T
+𝑏𝑎
+0
+
+,
+𝑅′
+{𝑎,𝑏} =
+𝑣T
+𝑏𝑎
+0
+0
+𝑣T
+𝑎𝑏
+
+.
+Consequently,
+𝐿{𝑎,𝑏}𝑋𝑅′
+{𝑎,𝑏} =
+
+0
+𝑢𝑎𝑏𝑣T
+𝑎𝑏
+𝑢𝑏𝑎𝑣T
+𝑏𝑎
+0
+
+,
+𝐿{𝑎,𝑏}𝐼2𝑅′
+{𝑎,𝑏} =
+𝑢𝑎𝑏𝑣T
+𝑏𝑎
+0
+0
+𝑢𝑏𝑎𝑣T
+𝑎𝑏
+
+.
+Summing these contributions over all unordered pairs gives (4.3) and (4.4). The identity pairs opposite blocks’
+row and column data, so a contribution may disappear when the reverse block is empty.
+One easy matrix is not enough. The permanent of 𝐵need not resemble that of 𝐴. A linear interpolation from
+one matrix to the other has a permanent polynomial of degree up to 𝑛, ordinarily requiring 𝑛+ 1 values. We
+have woefully too few easy points. We will obtain more by replacing each color with a word. The resulting easy
+blocks will be larger, but small enough for the algorithm.
+4.2 Balanced labels by words
+Now choose a smaller alphabet [𝑞] and assign row and column labels
+𝛼(𝑢), 𝛽(𝑣) ∈[𝑞]ℓ,
+𝑄= 𝑞ℓ.
+We require three properties:
+(i) Each word labels at most 𝐷= ⌈2𝑛/𝑄⌉rows and at most 𝐷columns.
+(ii) Different nonzeros have different ordered label pairs (𝛼(𝑢), 𝛽(𝑣)).
+(iii) If 𝐴𝑢𝑣≠0, then 𝛼(𝑢)𝑖≠𝛽(𝑣)𝑖for every 𝑖∈[ℓ].
+Thus 𝐴has a 𝑄× 𝑄grid of blocks with at most one nonzero per block. Moreover, a block is zero whenever its
+two word labels agree in even one coordinate.
+Lemma 4.1 (Balanced greedy labeling). For fixed Δ and sufficiently large 𝑛, the labels can be found determinis-
+tically in polynomial time provided
+4Δ√𝑛≤𝑄= 𝑞ℓ≤𝑛,
+𝑞≥4Δℓ.
+Proof. A word becomes unavailable on a side once it has been used 𝐷times; before the last vertex is labeled,
+fewer than 𝑄/2 words are full. Label the rows first, requiring any two rows sharing a nonzero column to have
+distinct labels. A row conflicts with at most Δ(Δ −1) earlier rows, leaving an available label.
+Next label the columns. A column meets at most Δ rows, whose labels are distinct. For each neighboring row
+label, at most Δ𝐷column labels have already been paired with it. Avoiding repeated ordered pairs therefore
+forbids at most Δ2𝐷labels. Coordinatewise disagreement with the neighboring row labels forbids at most
+Δℓ𝑄/𝑞≤𝑄/4 further labels. Our bounds imply Δ2𝐷≤𝑄/4 for sufficiently large 𝑛. Together with fewer than
+𝑄/2 full labels, the exclusions leave a valid choice. Choose the first available word.
+□
+8
+
+
+===== PAGE 9 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+For each position 𝑖and symbol 𝑎, define
+𝐼𝑖,𝑎= {𝑢: 𝛼(𝑢)𝑖= 𝑎},
+𝐽𝑖,𝑎= {𝑣: 𝛽(𝑣)𝑖= 𝑎}.
+There are 𝑄/𝑞words with a prescribed symbol at position 𝑖, so
+|𝐼𝑖,𝑎|, |𝐽𝑖,𝑎| ≤𝑄
+𝑞
+2𝑛
+𝑄
+
+≤2𝑛+ 𝑄
+𝑞
+≤3𝑛
+𝑞.
+(4.5)
+This coordinatewise balance, rather than the size of an individual word class, will control the easy blocks.
+4.3 The intermediate coordinates are copies of a Boolean cube
+Let
+Ω = {(𝑎, 𝑏) ∈[𝑞]ℓ× [𝑞]ℓ: 𝑎𝑖≠𝑏𝑖for every 𝑖},
+𝑀= |Ω| = (𝑞(𝑞−1))ℓ.
+As in the one-color construction, use one intermediate coordinate for every possible label pair, including unused
+pairs, and define
+𝐿[𝑢, (𝛼(𝑢), 𝛽(𝑣))] = 𝐴𝑢𝑣,
+𝑅[(𝛼(𝑢), 𝛽(𝑣)), 𝑣] = 1
+(𝐴𝑢𝑣≠0).
+All other entries are zero. Uniqueness of the ordered label pairs gives 𝐴= 𝐿𝑅.
+An element (𝑎, 𝑏) ∈Ω specifies ℓunordered pairs
+{𝑎1, 𝑏1}, . . . , {𝑎ℓ, 𝑏ℓ}
+and an orientation bit at each position. Give each unordered pair its increasing order; bit 0 uses that order and bit
+1 reverses it. Hence
+Ω  C × {0, 1}ℓ,
+C =
+[𝑞]
+2
+ℓ
+,
+|C| =
+𝑞
+2
+ℓ
+.
+(4.6)
+Fixing the unordered pairs gives one Boolean cube. Reversing the two words complements every orientation bit
+and never changes the cube.
+Let
+J = 𝐼C ⊗𝑋⊗ℓ,
+𝑅′ = J 𝑅.
+The notation 𝐼C ⊗𝐾simply means a block-diagonal matrix with one identical copy of 𝐾for each cube. Since
+J 2 = 𝐼, the same sequence of equalities gives
+𝐴= 𝐿𝑅= 𝐿𝐼𝑅= 𝐿J 𝑅′.
+(4.7)
+In particular, 𝐿stores an entry at its ordered word pair, while 𝑅′ stores the column indicator at the reversed pair.
+All input dependence lies in 𝐿, 𝑅′; the middle blocks are identical.
+4.4 The useful notion of 𝑖-niceness
+Definition 4.2. A matrix 𝐾indexed by {0, 1}ℓis 𝑖-nice if, after moving tensor factor 𝑖to the first position, it has
+the form 𝐼2 ⊗𝐵for some matrix 𝐵on the other ℓ−1 coordinates. Equivalently,
+𝐾[𝑥, 𝑦] = 1{𝑥𝑖= 𝑦𝑖} 𝐵[𝑥−𝑖, 𝑦−𝑖].
+(4.8)
+Thus 𝐾preserves bit 𝑖and its action on the other bits is independent of that bit’s value. Grouping indices by
+bit 𝑖gives two identical diagonal blocks:
+𝐾=
+𝐵
+0
+0
+𝐵
+
+.
+For ℓ= 1, these are exactly the scalar multiples of 𝐼2. In particular, 𝐼is 𝑖-nice for every 𝑖, while 𝑋⊗ℓis 𝑖-nice for
+none.
+9
+
+
+===== PAGE 10 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Lemma 4.3 (Niceness gives block structure). For every 𝑖-nice 𝐾, the matrix 𝐿(𝐼C ⊗𝐾)𝑅′ has corresponding
+diagonal blocks indexed by 𝑎∈[𝑞], with row groups 𝐼𝑖,𝑎and column groups 𝐽𝑖,𝑎. Each block has at most 3𝑛/𝑞
+rows and columns.
+Proof. A potentially nonzero contribution to entry (𝑢, 𝑣) uses a nonzero entry 𝐴𝑢𝑣′ from 𝐿and a nonzero entry
+𝐴𝑢′𝑣from 𝑅′. Their intermediate labels are
+(𝛼(𝑢), 𝛽(𝑣′))
+and
+(𝛽(𝑣), 𝛼(𝑢′)).
+The middle matrix stays within a cube, so at position 𝑖the unordered pairs agree. It preserves orientation bit 𝑖, so
+the ordered pairs agree. Comparing their first symbols gives
+𝛼(𝑢)𝑖= 𝛽(𝑣)𝑖.
+Thus an entry vanishes unless its row and column have the same 𝑖th symbol. The size bound is (4.5).
+□
+Only preservation of bit 𝑖was needed in this proof. The stronger identity-on-a-factor definition is convenient
+because it is exactly what the polynomial construction produces.
+Low rank survives the factorization. If 𝐾= 𝐾𝑖+ 𝐸, where 𝐾𝑖is 𝑖-nice and rank(𝐸) ≤𝜀2ℓ, then
+𝐿(𝐼C ⊗𝐾)𝑅′ = 𝐵𝑖+ 𝐸out,
+𝐸out = 𝐿(𝐼C ⊗𝐸)𝑅′,
+rank(𝐸out) ≤𝜀𝑀.
+(4.9)
+The rank bound follows by adding the ranks of the separate error blocks and then multiplying by 𝐿, 𝑅′. The
+useful structure belongs to 𝐵𝑖; only the correction has low rank.
+5 The matrix polynomial
+We now work entirely on a single copy of {0, 1}ℓ. The input matrix 𝐴plays no role in this section.
+5.1 Why an exact low-degree deformation is impossible
+An exact degree-ℓconstruction is easy:
+ℓ
+Ì
+𝑗=1
+ (1 −𝑡/𝑗)𝑋+ (𝑡/𝑗)𝐼2
+.
+At zero it is 𝑋⊗ℓ, and at 𝑡= 𝑖its 𝑖th factor is 𝐼2. But degree ℓwould require about 𝑛derivatives per interpolation
+point, giving no useful saving.
+In fact, exact niceness forces degree at least ℓ. For any fixed 𝑥, the entry indexed by (𝑥, ¯𝑥) must be 1 at zero and
+0 at every 𝑖= 1, . . . , ℓ. It therefore has at least ℓroots. The low-rank allowance is what lets us lower the degree.
+Theorem 5.1 (Low-degree deformation). For sufficiently large ℓ, there is an explicitly constructible matrix
+polynomial 𝐽(𝑡) ∈Q[𝑡]2ℓ×2ℓof degree
+𝑑= 𝑂(
+√︁
+ℓlog ℓ)
+with
+𝐽(0) = 𝑋⊗ℓ,
+𝐽(𝑖) = 𝐾𝑖+ 𝐸
+(𝑖= 1, . . . , ℓ),
+where each 𝐾𝑖is 𝑖-nice and the same matrix 𝐸satisfies
+rank(𝐸) ≤2ℓ
+ℓ100 .
+The construction takes polynomial time in 2ℓand uses polynomial-bit rational coefficients. The exponent 100
+may be replaced by any fixed constant, changing only the constant in the degree bound.
+10
+
+
+===== PAGE 11 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+5.2 Three elementary matrices
+Let
+𝑋=
+0
+1
+1
+0
+
+,
+𝑍=
+1
+0
+0
+−1
+
+,
+𝐻= 1
+√
+2
+1
+1
+1
+−1
+
+.
+Direct multiplication gives 𝐻2 = 𝐼2 and 𝐻𝑍𝐻= 𝑋. For 𝑗∈[ℓ], put
+𝑋𝑗= 𝐼⊗( 𝑗−1)
+2
+⊗𝑋⊗𝐼⊗(ℓ−𝑗)
+2
+,
+𝑍𝑗= 𝐼⊗( 𝑗−1)
+2
+⊗𝑍⊗𝐼⊗(ℓ−𝑗)
+2
+.
+The 𝑋𝑗commute; 𝑋𝑗flips bit 𝑗and leaves the others fixed. With 𝐻ℓ= 𝐻⊗ℓ,
+𝐻ℓ𝑍𝑗𝐻ℓ= 𝑋𝑗,
+𝐻ℓ𝑍⊗ℓ𝐻ℓ= 𝑋⊗ℓ.
+(5.1)
+Consequently, for any polynomial 𝑝and scalars 𝑐𝑗,
+𝐻ℓ𝑝
+ ∑︁
+𝑗
+𝑐𝑗𝑍𝑗
+!
+𝐻ℓ= 𝑝
+ ∑︁
+𝑗
+𝑐𝑗𝑋𝑗
+!
+.
+(5.2)
+This is just conjugation preserving addition and multiplication.
+Functions as diagonal matrices. For 𝑔: {−1, 1}ℓ→R, define 𝐷𝑔by
+𝐷𝑔[𝑏, 𝑏] = 𝑔((−1)𝑏1, . . . , (−1)𝑏ℓ),
+𝑏∈{0, 1}ℓ.
+The joint diagonal entries of 𝑍1, . . . , 𝑍ℓrun through {−1, 1}ℓexactly once. Hence 𝐷𝑔= 𝑔(𝑍1, . . . , 𝑍ℓ),
+interpreting 𝑔through its multilinear polynomial, and 𝐻ℓ𝐷𝑔𝐻ℓ= 𝑔(𝑋1, . . . , 𝑋ℓ).
+Two facts will be used. First, if 𝑔is independent of coordinate 𝑖, then, after placing that coordinate first,
+𝐷𝑔= 𝐼2 ⊗𝐷𝑔′. It follows that
+𝐻ℓ𝐷𝑔𝐻ℓ= 𝐼2 ⊗(𝐻ℓ−1𝐷𝑔′𝐻ℓ−1),
+(5.3)
+which is 𝑖-nice. Second, since 𝐻ℓis invertible,
+rank(𝐻ℓ(𝐷𝑔−𝐷ℎ)𝐻ℓ) = |{𝑥∈{−1, 1}ℓ: 𝑔(𝑥) ≠ℎ(𝑥)}|.
+(5.4)
+Thus agreement on most inputs becomes low-rank difference after a change of basis.
+5.3 A polynomial agreeing with parity on most inputs
+Let 𝜒(𝑥) = 𝑥1 · · · 𝑥ℓ. If 𝑥has exactly 𝑘negative coordinates, then
+𝑥1 + · · · + 𝑥ℓ= ℓ−2𝑘,
+𝜒(𝑥) = (−1)𝑘.
+Set 𝑑= ⌈100
+√︁
+ℓlog ℓ⌉. For sufficiently large ℓ, interpolate
+𝑝(ℓ−2𝑘) = (−1)𝑘
+(5.5)
+for 𝑑+ 1 consecutive integer values of 𝑘centered at ℓ/2. This gives 𝑝∈Q[𝑧] of degree at most 𝑑. The chosen
+interval contains every integer 𝑘with |𝑘−ℓ/2| ≤𝑑/4. For uniform 𝑥, its number of negative coordinates is
+distributed as Bin(ℓ, 1/2), so the elementary binomial tail bound gives
+P𝑥
+"
+𝑝
+ ∑︁
+𝑗
+𝑥𝑗
+!
+≠𝜒(𝑥)
+#
+≤2 exp
+
+−𝑑2
+8ℓ
+
+≤ℓ−100.
+(5.6)
+This is exact agreement away from a small exceptional set, not a uniform approximation in value. On the
+exceptional inputs, 𝑝may be large. Lagrange interpolation at the integer points in (5.5) yields rational coefficients
+with polynomial bit length.
+11
+
+
+===== PAGE 12 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+5.4 Make one coefficient disappear at each special point
+Define
+e𝐽(𝑡) = 𝑝©­
+«
+ℓ
+∑︁
+𝑗=1
+(1 −𝑡/𝑗)𝑋𝑗ª®
+¬
+,
+𝐸= 𝑋⊗ℓ−e𝐽(0),
+𝐽(𝑡) = e𝐽(𝑡) + 𝐸.
+(5.7)
+This is the formula (1.3). It immediately gives deg 𝐽(𝑡) ≤𝑑and 𝐽(0) = 𝑋⊗ℓ.
+At 𝑡= 𝑖, the coefficient of 𝑋𝑖vanishes. Every remaining 𝑋𝑗acts as the identity on tensor factor 𝑖, as does
+every polynomial in them. Therefore
+𝐾𝑖= e𝐽(𝑖) = 𝑝
+ ∑︁
+𝑗≠𝑖
+(1 −𝑖/𝑗)𝑋𝑗
+!
+is 𝑖-nice. More explicitly, if the 𝑖th tensor factor is placed first, the matrix inside 𝑝is 𝐼2 ⊗𝑆𝑖, so 𝐾𝑖= 𝐼2 ⊗𝑝(𝑆𝑖).
+It remains to bound the rank of 𝐸. Conjugating by 𝐻ℓgives
+𝐻ℓ𝐸𝐻ℓ= 𝑍⊗ℓ−𝑝
+ ∑︁
+𝑗
+𝑍𝑗
+!
+.
+(5.8)
+This matrix is diagonal, with one entry
+𝑥1 · · · 𝑥ℓ−𝑝(𝑥1 + · · · + 𝑥ℓ)
+for each 𝑥∈{−1, 1}ℓ. By (5.6), at most 2ℓ/ℓ100 of these entries are nonzero. This proves Theorem 5.1.
+The polynomial matrices can be formed directly from (5.7) by rational matrix arithmetic. The factors 1/
+√
+2
+appear only in the proof of the rank bound, not in the algorithm.
+6 Parameters and consequences
+We now combine the construction with the permanent algorithms. Fix the input maximum degree Δ = 𝑂(1) and
+choose
+𝑞= ⌈(log 𝑛)10⌉,
+ℓ=
+
+log𝑞(16Δ√𝑛)
+
+,
+𝑑= ⌈100
+√︁
+ℓlog ℓ⌉.
+(6.1)
+Then 16Δ√𝑛≤𝑄= 𝑞ℓ< 16Δ𝑞√𝑛, so the coloring lemma applies for sufficiently large 𝑛. In particular,
+ℓ= Θ
+
+log 𝑛
+log log 𝑛
+
+,
+𝑀≤𝑄2 = 𝑂(𝑛log20 𝑛),
+𝑑= Θ(
+√︁
+log 𝑛).
+Construct 𝐿, 𝑅′ and the local polynomial 𝐽(𝑡), and put
+𝐴(𝑡) = 𝐿(𝐼C ⊗𝐽(𝑡))𝑅′.
+(6.2)
+We have 𝐴(0) = 𝐴and deg 𝐴(𝑡) ≤𝑑. At every 𝑖∈[ℓ], Lemma 4.3 and (4.9) give
+𝐴(𝑖) = 𝐵𝑖+ 𝐸out,
+𝑠≤3𝑛
+𝑞,
+𝑟:= rank(𝐸out) ≤𝑀
+ℓ100 .
+The same output correction works at all points. The quantitative bounds are
+𝑠= 𝑂(𝑛/log10 𝑛),
+𝑟log 𝑛= 𝑂
+𝑛(log log 𝑛)100
+(log 𝑛)79
+
+= 𝑜(𝑛/log10 𝑛).
+12
+
+
+===== PAGE 13 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Hence every special-point square submatrix permanent costs 2𝑂(𝑛/log10 𝑛). For interpolation take
+ℎ=
+𝑛𝑑
+ℓ
+
++ 1 = Θ
+ 
+𝑛log log 𝑛
+√︁
+log 𝑛
+!
+.
+The derivative cost dominates, since
+ℎlog(𝑛/ℎ) = 𝑂
+ 
+𝑛(log log 𝑛)2
+√︁
+log 𝑛
+!
+.
+Proposition 3.2 now proves the main result.
+Theorem 6.1 (Sparse permanent). For every fixed Δ, the permanent of an 𝑛× 𝑛rational matrix with at most Δ
+nonzero entries per row and column, and polynomial-bit entries, can be computed exactly and deterministically
+in time (1.1).
+Exact arithmetic. The auxiliary dimensions and polynomial degrees are polynomial in 𝑛. The interpolant
+𝑝, its substitutions, and the factors 𝐿, 𝑅′ have polynomial-bit rational descriptions. Rank factorizations and
+Hermite interpolation use rational linear systems of polynomial dimension, whose determinant bounds give
+polynomial-bit solutions. The permanent DPs sum products of polynomially many such numbers; factorial
+weights add only polynomially many bits. Common denominators can be chosen with polynomial bit length
+throughout. Thus exact bit arithmetic contributes only polynomial overhead.
+From sparse 3-CNF to sparse permanent. The weighted permanent reductions of Valiant and Ben-Dor–
+Halevi [Val79, BH93] send a 3-CNF with 𝑛variables and 𝑂(𝑛) clauses to a matrix of dimension 𝑂(𝑛) with 𝑂(𝑛)
+nonzeros and bounded integer weights. Its permanent is a known nonzero multiple of the satisfying-assignment
+count.
+To bound individual degrees, view the support as a bipartite graph. Replace a degree-𝑘vertex by a path of
+2𝑘−1 vertices, placing its original incident edges at the odd positions and giving each path edge weight 1. In
+any perfect matching exactly one external edge is used: two used odd positions would leave an odd internal
+interval, and no used odd position would leave an odd path. For each choice there is a unique internal completion.
+Replacing vertices on both sides therefore preserves the weighted matching sum and gives maximum degree
+three with linear size. Theorem 6.1 consequently counts sparse 3-CNFs within (1.1).
+Standard counting sparsification already extends this to arbitrary 3-CNFs with a smaller logarithmic saving.
+Appendix B retains the full bound (1.1).
+A consequence for nondeterministic time. The schedule-conditioned encoding reported in [Sub26] reduces
+accepting computations of a fixed-tape nondeterministic multitape machine running in time 𝑇to at most
+2𝑂(𝑇log log 𝑇/log 𝑇) formulas, each with 𝑂(𝑇log log𝑇) variables and clauses. Applying the sparse-formula
+algorithm gives, for the usual time-constructible bounds,
+NTIME(𝑇) ⊆DTIME
+
+2 𝑂(𝑇(log log 𝑇)3/√
+log 𝑇)
+.
+The nontrivial ingredient in this consequence is that schedule-conditioned encoding; it is separate from the
+permanent algorithm proved here.
+13
+
+
+===== PAGE 14 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+A Polynomial space
+The color-count tables in Lemma 2.1 may require superpolynomial space. We can evaluate the same counting
+identity by numerical interpolation, one evaluation at a time. This preserves the time bound.
+A.1 The counting identity as a polynomial pairing
+Write 𝐴= 𝐵+ 𝑈𝑉T with 𝑟columns in 𝑈,𝑉. Introduce tuples 𝑧, 𝑤∈Q𝑟and linear forms
+𝑢𝑖(𝑧) =
+𝑟∑︁
+𝑎=1
+𝑈𝑖𝑎𝑧𝑎,
+𝑣𝑗(𝑤) =
+𝑟∑︁
+𝑎=1
+𝑉𝑗𝑎𝑤𝑎.
+For each corresponding block 𝐼𝑏× 𝐽𝑏, form
+𝐹𝑏(𝑧, 𝑤) =
+∑︁
+𝑆⊆𝐼𝑏, 𝑇⊆𝐽𝑏
+|𝑆|=|𝑇|
+per(𝐵[𝑆,𝑇])
+Ö
+𝑖∈𝐼𝑏\𝑆
+𝑢𝑖(𝑧)
+Ö
+𝑗∈𝐽𝑏\𝑇
+𝑣𝑗(𝑤).
+(A.1)
+The coefficient of 𝑧𝜈𝑤𝜉in 𝐹= Î
+𝑏𝐹𝑏is exactly the table entry 𝑊(𝜈, 𝜉) from (2.6). Define a linear functional by
+L𝑟(𝑧𝜈𝑤𝜉) =
+(
+𝜈!,
+𝜈= 𝜉,
+0,
+𝜈≠𝜉.
+(A.2)
+Then the structured-permanent identity is simply
+per(𝐵+ 𝑈𝑉T) = L𝑟(𝐹).
+(A.3)
+At fixed numerical 𝑧, 𝑤, evaluate 𝐹𝑏by enumerating 𝑆,𝑇in (A.1), using Ryser for the small permanent. There
+are at most 22𝑠pairs, so one evaluation of 𝐹costs 2𝑂(𝑠) poly(𝑛) time and polynomial space. It remains to apply
+L𝑟without storing the coefficients of 𝐹.
+A.2 Interpolate the functional, not the coefficient table
+Every individual variable of 𝐹has degree at most 𝑛. Let
+Λ𝑎(𝑡) =
+Ö
+0≤𝑐≤𝑛
+𝑐≠𝑎
+𝑡−𝑐
+𝑎−𝑐
+(𝑎= 0, . . . , 𝑛)
+be the univariate Lagrange basis, and precompute
+𝜅𝑎𝑏=
+𝑛
+∑︁
+𝑘=0
+𝑘! [𝑡𝑘]Λ𝑎(𝑡) [𝑡𝑘]Λ𝑏(𝑡).
+(A.4)
+Multivariate interpolation, followed by applying (A.2) separately in each coordinate, gives
+L𝑟(𝐹) =
+∑︁
+𝑎,𝑏∈{0,...,𝑛}𝑟
+ 𝑟
+Ö
+𝑐=1
+𝜅𝑎𝑐𝑏𝑐
+!
+𝐹(𝑎, 𝑏).
+(A.5)
+To verify this, expand 𝐹in the tensor-product Lagrange basis. The functional on Λ𝑎𝑐(𝑧𝑐)Λ𝑏𝑐(𝑤𝑐) is 𝜅𝑎𝑐𝑏𝑐, and
+the factorial pairing factors across coordinates.
+There are (𝑛+ 1)2𝑟grid points. For each point, compute its weight and 𝐹(𝑎, 𝑏), add the product to an
+accumulator, and discard the evaluation. The running time is 2𝑂(𝑠)𝑛𝑂(𝑟) poly(𝑛) and the space is polynomial. The
+weights, evaluations, and accumulated sums all have polynomial bit length by the same degree and denominator
+bounds used in the main algorithm.
+14
+
+
+===== PAGE 15 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+A.3 Space for the complete permanent algorithm
+Use (A.5) for each large submatrix permanent in (3.1). Enumerate the special points and the row and column
+subsets sequentially. The small perturbation permanent is computed by Ryser over Q[𝑧]/(𝑧ℎ), storing only
+polynomially many coefficients. Retain the ℓℎderivative values for the final interpolation, whose linear system
+also has polynomial size. Thus Theorem 6.1 holds in polynomial space.
+B Arbitrary #3SAT via sparse quartic gaps
+Write
+𝜌(𝑣) = 𝑣(log log 𝑣)2
+√︁
+log 𝑣
+.
+The main theorem directly handles formulas with 𝑂(𝑛) clauses. Quantitative counting sparsification produces at
+most 2𝜎𝑛disjoint leaves, each with 𝑂(𝑛𝜎−9) clauses [CIP06, DHMTW14]. Taking 𝜎= (log 𝑛)−1/32 already
+gives a 2𝑂(𝑛/log1/32 𝑛) algorithm: the number of leaves dominates the cost of counting each sparse-permanent
+instance.
+To retain 2𝑂(𝜌(𝑛)) time, use 𝜎= 1/⌈log 𝑛⌉instead. Each leaf then has 𝑛log𝑂(1) 𝑛clauses on the original 𝑛
+variables. We count such a leaf without introducing a number of variables proportional to its clause count. The
+additional ingredients are a counter for sparse quartic polynomials over F2, followed by deterministic compression
+of clause-violation checks.
+B.1 A counter for products of local polynomials
+We first extend the matrix-deformation argument to a sum of a product. This is the only new algorithmic
+primitive.
+Let 𝜙1, . . . , 𝜙𝑁be polynomial factors in 𝑣Boolean variables, each depending on at most (log 𝑣)𝑐of them.
+When an input variable occurs in different factors, regard those occurrences as independent formal inputs. Let Φ
+be the product in these independent inputs, and assume deg Φ ≤𝑎𝑣and 𝑁≤𝑎𝑣, for fixed 𝑎, 𝑐.
+The coefficients may lie in Q[𝑢]/(𝑢𝑏) for polynomially bounded 𝑏. Each factor is supplied by a polynomial-size
+division-free arithmetic circuit, with polynomial-bit coefficient arithmetic under the substitutions and truncations
+used below. The products used in the quartic application have this property.
+Lemma B.1 (Local-product counting). Under these assumptions, the sum of the product over {0, 1}𝑣can be
+computed deterministically in 2𝑂𝑎,𝑐(𝜌(𝑣)) arithmetic operations and polynomial space. The same bound holds
+when any subset of the Boolean variables is fixed in advance. Polynomial-bit arithmetic contributes only
+polynomial overhead.
+Proof. Let 𝐶be the copy matrix that sends the variable vector 𝑥to the independent input occurrences: the
+row for occurrence (𝑒, 𝑗) selects 𝑥𝑗. The target is Í
+𝑥Φ(𝐶𝑥). We construct a polynomial copy map 𝐶(𝜃) with
+𝐶(0) = 𝐶, evaluate derivatives of
+𝑃(𝜃) =
+∑︁
+𝑥∈{0,1}𝑣
+Φ(𝐶(𝜃)𝑥)
+at structured points, and interpolate. The degree is bounded by deg Φ times the degree of 𝐶(𝜃).
+Structured evaluations. Suppose at one point the copy map is 𝐶0 = 𝐶loc + 𝑈𝑉T, where the variables are
+partitioned into groups 𝐺𝑏of size at most 𝑠. Assume that for every factor, all its local inputs under 𝐶loc depend
+on just one variable group. The columns of 𝑈,𝑉give 𝑟shared linear forms 𝑉T𝑥.
+15
+
+
+===== PAGE 16 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Replace these shared forms by formal variables 𝑧∈Q𝑟. Let 𝐷= ⌈𝑎𝑣⌉and write 𝑒𝐷(𝑡) = Í𝐷
+𝑗=0 𝑡𝑗/𝑗!. The
+factorial pairing (A.2) has the substitution property
+L𝑟
+ 𝐹(𝑧)𝑒𝐷(𝑤· 𝑦) = 𝐹(𝑦)
+(deg 𝐹≤𝐷).
+(B.1)
+Indeed, the coefficient of 𝑤𝜈in the exponential polynomial is 𝑦𝜈/𝜈!.
+For each group, enumerate its assignments, multiply the factors assigned to it after substituting 𝐶loc𝑥+ 𝑈𝑧,
+and attach
+𝑒𝐷
+
+𝑤· 𝑉T
+𝐺𝑏𝑥𝐺𝑏
+
+.
+Multiply the resulting group polynomials and apply L𝑟. The product of these truncated exponentials agrees
+through total 𝑤-degree 𝐷with 𝑒𝐷(𝑤·𝑉T𝑥); higher 𝑤-degrees do not pair with the degree-at-most-𝐷polynomial
+in 𝑧. Thus (B.1) gives the desired sum.
+There are 2𝑠assignments per group, and the formal tuples have polynomial degree in 2𝑟variables. Explicit
+coefficient tables therefore cost 2𝑂(𝑠)𝑣𝑂(𝑟). Alternatively, use the numerical pairing from Appendix A. The
+degree in the 𝑤variables before discarding unused terms is at most 𝑂(𝑣𝐷), still polynomial, so a polynomial-size
+grid in each variable suffices. One numerical evaluation is computed group by group in polynomial space. Both
+methods also allow fixed variables and arbitrary additive shifts in the factors’ input occurrences.
+Constructing the deformed copy map. Use the factor–variable incidence graph. It has 𝑣log𝑂𝑎,𝑐(1) 𝑣edges.
+Fix the variables whose degree exceeds log 𝑣times the average variable degree. There are at most 𝑣/log 𝑣of
+them; enumerate their values at a cost of 2𝑂(𝑣/log 𝑣). In each branch, both sides of the remaining graph have
+maximum degree Δ = log𝑂𝑎,𝑐(1) 𝑣and 𝑂𝑎(𝑣) vertices.
+Apply the greedy word-labeling proof with this degree bound. Choose
+𝑞∗= (log 𝑣)𝐶rounded,
+ℓ∗= Θ(log 𝑣/log log 𝑣),
+𝑞ℓ∗∗= Θ𝑎(Δ√𝑣) up to a factor of 𝑞∗.
+Here 𝐶is a sufficiently large fixed constant. The excluded-label bounds in the greedy proof are 𝑂(Δ2) for row
+conflicts, 𝑂(Δ2𝑣/𝑞ℓ∗∗) for repeated pairs, and 𝑂(Δℓ∗𝑞ℓ∗∗/𝑞∗) for coordinate collisions. The chosen parameters
+leave valid labels exactly as before.
+For each incidence (𝑒, 𝑗), use its factor–variable word pair as an intermediate coordinate. The corresponding
+row of 𝐿selects that coordinate; column 𝑗of 𝑅′ selects its reverse. Thus
+𝐶= 𝐿(𝐼C∗⊗𝑋⊗ℓ∗)𝑅′.
+The intermediate dimension is 𝑀∗= 𝑣log𝑂𝑎,𝑐(1) 𝑣. Apply Theorem 5.1, with exceptional fraction ℓ−𝐴
+∗
+for a
+sufficiently large fixed 𝐴, to obtain
+𝐶(𝜃) = 𝐿(𝐼C∗⊗𝐽∗(𝜃))𝑅′,
+deg 𝐶≤𝑑∗= 𝑂𝑎,𝑐(
+√︁
+ℓ∗log ℓ∗).
+At 𝜃= 𝑖, the local part sends every input of factor 𝑒only to variables whose 𝑖th symbol matches the factor’s
+symbol. This gives precisely the group structure needed above, with
+𝑠= 𝑂𝑎(𝑣/𝑞∗),
+𝑟≤𝑀∗/ℓ𝐴
+∗.
+Choose 𝐶, 𝐴so that 𝑠+ 𝑟log 𝑣= 𝑜(𝜌(𝑣)).
+Derivatives by Boolean finite differences. Fix a special point 𝑖and let Δ𝑖(𝜏) = 𝐶(𝑖+ 𝜏) −𝐶(𝑖). For each fixed
+Boolean 𝑥,
+𝐹𝑥, 𝑗(𝑦) = [𝜏𝑗]Φ 𝐶(𝑖)𝑥+ Δ𝑖(𝜏)𝑦
+16
+
+
+===== PAGE 17 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+has degree at most 𝑗in 𝑦, because each occurrence of 𝑦brings a factor divisible by 𝜏. Multilinearize in 𝑦without
+changing its Boolean values. A multilinear polynomial of degree at most 𝑗satisfies
+𝐹(𝑥) =
+∑︁
+𝑆⊆[𝑣]
+|𝑆|≤𝑗
+ ∑︁
+𝑇⊆𝑆
+(−1)|𝑆|−|𝑇|𝐹(1𝑇)
+! Ö
+𝑎∈𝑆
+𝑥𝑎.
+Applying this for each fixed 𝑥and then summing over 𝑥gives
+𝑃( 𝑗) (𝑖)
+𝑗!
+=
+∑︁
+𝑆⊆[𝑣]
+|𝑆|≤𝑗
+∑︁
+𝑇⊆𝑆
+(−1)|𝑆|−|𝑇|
+∑︁
+𝑥∈{0,1}𝑣
+𝑥𝑎=1 (𝑎∈𝑆)
+[𝜏𝑗]Φ 𝐶(𝑖)𝑥+ Δ𝑖(𝜏)1𝑇
+.
+(B.2)
+For fixed 𝑆,𝑇, the perturbation is independent of the summed variables 𝑥. The inner sum is therefore a structured
+evaluation with some fixed variables and an additive shift. Compute it over the additional truncated polynomial
+ring Q[𝜏]/(𝜏ℎ).
+For all 𝑗< ℎ≤𝑣/2, the number of relevant pairs 𝑆,𝑇is at most
+∑︁
+𝑗<ℎ
+2𝑗
+𝑣
+𝑗
+
+= (𝑣/ℎ)𝑂(ℎ).
+Hence the derivatives through order ℎ−1 cost
+2𝑂(𝑠)𝑣𝑂(𝑟) (𝑣/ℎ)𝑂(ℎ)
+up to polynomial factors. They can be evaluated sequentially in polynomial space.
+Finally, deg 𝑃≤𝐷𝑑∗. Choose ℎ= ⌊𝐷𝑑∗/ℓ∗⌋+ 1. Since 𝑑∗= 𝑂(
+√︁
+log 𝑣),
+ℎ= 𝑂
+ 
+𝑣log log 𝑣
+√︁
+log 𝑣
+!
+,
+ℎlog(𝑣/ℎ) = 𝑂(𝜌(𝑣)).
+Hermite interpolation recovers 𝑃(0). The enumeration of high-degree variables is absorbed in the same bound.
+Fixed variables from outside the procedure can simply be substituted into the factors first.
+□
+B.2 Sparse quartic gaps
+For 𝑄∈F2[𝑥1, . . . , 𝑥𝑣], define
+gap(𝑄) =
+∑︁
+𝑥∈{0,1}𝑣
+(−1)𝑄(𝑥).
+Its number of Boolean zeros is (2𝑣+ gap(𝑄))/2.
+Theorem B.2 (Sparse quartic gap). For every fixed 𝑐, the gap of a degree-at-most-four polynomial over F2 with
+at most 𝑣(log 𝑣)𝑐explicitly listed monomials can be computed exactly and deterministically in 2𝑂𝑐(𝜌(𝑣)) bit
+operations and polynomial space.
+Proof. Cancel repeated monomials modulo two and list the remaining monomials as 𝑚1, . . . , 𝑚𝐿. On Boolean
+inputs,
+(−1)𝑄(𝑥) =
+𝐿
+Ö
+𝑒=1
+(1 −2𝑚𝑒(𝑥)).
+17
+
+
+===== PAGE 18 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+The difficulty is that this product can have degree proportional to 𝐿. Introduce a marker 𝑢and compute
+Φ(𝑢, 𝑥) =
+𝐿
+Ö
+𝑒=1
+(1 −2𝑢𝑚𝑒(𝑥))
+(mod 𝑢𝑏),
+𝑏= 𝑣+ 2.
+(B.3)
+Every omitted term has marker degree at least 𝑏, so its coefficient is divisible by 2𝑏on Boolean inputs. Evaluate
+the degree-less-than-𝑏representative at 𝑢= 1 after the truncated product has been computed. Summing over 𝑥
+then yields gap(𝑄) modulo 2𝑏. Since | gap(𝑄)| ≤2𝑣< 2𝑏−1, the centered residue is the exact answer.
+Every retained term has degree at most 4(𝑏−1) = 𝑂(𝑣) in the independent input occurrences. Partition
+the monomials into 𝑂(𝑣) groups of 𝑂((log 𝑣)𝑐) monomials. Each group contributes one polynomial factor,
+with polylogarithmic scope and a polynomial-size product circuit over Q[𝑢]/(𝑢𝑏). Lemma B.1 computes the
+coefficient vector of Í
+𝑥Φ(𝑢, 𝑥) in the desired time. Sum these coefficients and take the centered residue modulo
+2𝑏.
+□
+B.3 Dense checks exclude small violation sets
+Let 𝐹be a 3-CNF on 𝑛variables with 𝑚≤𝑛(log 𝑛)𝑐clauses. Write
+𝑣(𝑥) = (𝑣1(𝑥), . . . , 𝑣𝑚(𝑥)) ∈F𝑚
+2
+for its clause-violation vector. Each 𝑣𝑒is a degree-at-most-three polynomial with at most eight monomials. The
+satisfying assignments are exactly those with 𝑣(𝑥) = 0.
+We first impose a small number of possibly dense linear checks on 𝑣(𝑥) so that every surviving nonzero
+violation vector has large support. Set
+𝑤=
+
+𝑛
+(log(𝑛+ 𝑚))2
+
+.
+When 𝑚≤𝑤, simply check each violation bit; assume henceforth that 𝑚> 𝑤.
+Lemma B.3 (Vandermonde checks). There are ℎ0 = 𝑂(𝑛/log 𝑛) explicitly constructible binary linear checks on
+𝑚bits such that every nonzero vector passing them has weight greater than 𝑤.
+Proof. Let 𝑏= ⌈log2(𝑚+ 1)⌉and choose distinct nonzero 𝛼1, . . . , 𝛼𝑚∈F2𝑏. Impose the 𝑤field equations
+𝑚
+∑︁
+𝑒=1
+𝛼𝑗
+𝑒𝑣𝑒= 0,
+𝑗= 0, . . . , 𝑤−1.
+Expanding in a binary basis gives ℎ0 = 𝑏𝑤= 𝑂(𝑛/log 𝑛) checks. If a nonzero vector had support 𝑘≤𝑤, the first
+𝑘equations would give a homogeneous system with an invertible 𝑘× 𝑘Vandermonde matrix, a contradiction.
+The field can be constructed in polynomial time, for example by enumerating and testing degree-𝑏irreducible
+polynomials.
+□
+B.4 Count assignments passing mixed checks
+The dense checks will be followed by 𝑂(𝑛) short checks. We need to count surviving assignments while choosing
+them.
+Lemma B.4 (Mixed-check counting). Suppose ℎ0 = 𝑂(𝑛/log 𝑛) arbitrary binary linear checks and 𝑠= 𝑂(𝑛)
+further checks, each involving at most 𝐿= log𝑂(1) 𝑛clause-violation bits, are given. The number of assignments
+passing all checks can be computed in 2𝑂(𝜌(𝑛)) bit operations and polynomial space.
+18
+
+
+===== PAGE 19 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+Proof. Let 𝐶∈Fℎ0×𝑚
+2
+be the dense-check matrix and let 𝑎1, . . . , 𝑎𝑠∈F𝑚
+2 be the short-check rows. For 𝑢∈Fℎ0
+2 ,
+define
+𝑄𝑢(𝑥, 𝑧) = (𝑢T𝐶) · 𝑣(𝑥) +
+𝑠
+∑︁
+𝑗=1
+𝑧𝑗
+ 𝑎𝑗· 𝑣(𝑥)
+over F2,
+where 𝑧∈F𝑠
+2. The identity 1{𝑏= 0} = 1
+2
+Í
+𝑎∈F2(−1)𝑎𝑏, applied to each check, gives
+#{𝑥: all checks pass} = 2−ℎ0−𝑠∑︁
+𝑢∈Fℎ0
+2
+gap(𝑄𝑢).
+(B.4)
+Each 𝑄𝑢has 𝑛+ 𝑠= 𝑂(𝑛) variables and degree at most four. Its dense cubic part has at most 8𝑚monomials,
+and its remaining part at most 8𝑠𝐿, for a total of 𝑛log𝑂(1) 𝑛. Apply Theorem B.2 to each 𝑢. There are only
+2𝑂(𝑛/log 𝑛) choices of 𝑢, an absorbed overhead.
+□
+B.5 Choose short checks by exact counting
+After the dense checks, every false surviving assignment violates more than 𝑤clauses. Let 𝐿= ⌈𝑚/𝑤⌉= log𝑂(1) 𝑛.
+A candidate short check chooses a list of 𝐿clauses, with repetitions allowed, and an inclusion bit for each
+occurrence. It checks the parity of the included violation bits. There are (2𝑚)𝐿= 2(log 𝑛)𝑂(1) candidates.
+For a fixed false survivor, a random list hits a violated clause with probability greater than 1 −𝑒−1. Conditional
+on a hit, the independent inclusion bit of its first hit makes the checked parity uniform. Thus a random candidate
+rejects the assignment with probability greater than 1/4.
+For each candidate, use Lemma B.4 to count the assignments passing all existing checks and the candidate.
+Choose a candidate minimizing this count. Every genuine satisfying assignment passes every candidate.
+Therefore minimizing the total also minimizes the false survivors, and averaging guarantees a reduction by a
+factor less than 3/4. After 3𝑛rounds the number of false survivors is less than
+2𝑛(3/4)3𝑛< 1.
+A final count is exactly the number of satisfying assignments. We use at most 3𝑛(2𝑚)𝐿+ 1 mixed-check counts,
+and all overhead is absorbed in 2𝑂(𝜌(𝑛)). When 𝑚≤𝑤, the 𝑚individual violation checks are already short
+checks, and Lemma B.4 applies without the dense-check step.
+B.6 Counting sparsification and the final bound
+Apply the disjoint counting sparsification lemma with parameter 1/⌈log 𝑛⌉[CIP06, Section 6][DHMTW14,
+Appendix A]. It gives at most 2𝑂(𝑛/log 𝑛) formulas on the same 𝑛variables, each with 𝑛log𝑂(1) 𝑛clauses, whose
+satisfying assignments partition those of the original formula. Count each formula by the procedure above and
+sum the answers.
+Theorem B.5 (Arbitrary #3SAT). The satisfying assignments of an arbitrary 𝑛-variable 3-CNF can be counted
+exactly and deterministically in
+2
+𝑂
+
+𝑛(log log 𝑛)2
+√
+log 𝑛
+
+time and polynomial space, apart from polynomial input-reading overhead.
+No step discards a rank error or a counting error. The only probabilistic argument is an averaging proof used
+to select a short check deterministically by enumeration and exact counting.
+19
+
+
+===== PAGE 20 =====
+
+Some exposition of The Exponential Time Hypothesis Is False
+References
+[Bar96]
+Alexander I. Barvinok. Two Algorithmic Results for the Traveling Salesman Problem. Mathematics
+of Operations Research 21(1):65–84, 1996. Section 3, especially Algorithm 3.2 and Theorem 3.3.
+doi:10.1287/moor.21.1.65.
+[BH93]
+Amir Ben-Dor and Shai Halevi. Zero-One Permanent Is #P-Complete, A Simpler Proof. In ISTCS,
+pages 108–117, 1993. The linear-size signed construction is in Section 4. Author’s manuscript.
+[CIP06]
+Chris Calabro, Russell Impagliazzo, and Ramamohan Paturi. A Duality between Clause Width
+and Clause Density for SAT. In CCC, 2006. Section 6. Author’s manuscript.
+[DHMTW14] Holger Dell, Thore Husfeldt, Dániel Marx, Nina Taslaman, and Martin Wahlén. Exponential Time
+Complexity of the Permanent and the Tutte Polynomial. ACM Transactions on Algorithms 10(4),
+Article 21, 2014. Counting sparsification and weighted-permanent reductions. arXiv:1206.1775.
+[OAI26]
+OpenAI. The Exponential Time Hypothesis Is False. Supplied manuscript dated October 17, 2026;
+revised October 25, 2026.
+[Rys63]
+Herbert John Ryser. Combinatorial Mathematics. Carus Mathematical Monographs, volume 14.
+Mathematical Association of America, 1963.
+[Sub26]
+Bernardo Subercaseaux. Observation on nondeterministic time and schedule-conditioned SAT.
+Social media post, 2026. Source cited in the supplied exposition.
+[Val79]
+Leslie G. Valiant. The Complexity of Computing the Permanent. Theoretical Computer Science
+8(2):189–201, 1979. doi:10.1016/0304-3975(79)90044-6.
+20

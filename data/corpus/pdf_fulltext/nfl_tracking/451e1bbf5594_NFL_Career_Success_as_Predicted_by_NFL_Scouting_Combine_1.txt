@@ -1,0 +1,463 @@
+SOURCE: C:\Users\Garrett\Downloads\NFL Career Success as Predicted by NFL Scouting Combine (1).pdf
+NAME: NFL Career Success as Predicted by NFL Scouting Combine (1).pdf
+SHA256: 451e1bbf5594e009c585fe1876b417e37285b461037b3836bb2e2b57392d6983
+TOPIC: nfl_tracking
+PAGES_IN_MANIFEST: 16
+EXTRACTED_CHARS: 25107
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+NFL Career Success as Predicted by NFL Scouting
+Combine
+Brian Szekely1, Christian Sinnott1, Savannah Halow1, Gregory Ryan2
+1 Department of Psychology, University of Nevada, Reno, Reno
+2 College of Nursing & Health Sciences, Piedmont University, Demorest, Georgia
+1
+ABSTRACT
+The National Football League (NFL) Scouting Combine serves as a tool to evaluate the
+skills of prospective players and assess their readiness to play in the NFL. The develop-
+ment of machine learning brings new opportunities in assessing the utility of the Scouting
+Combine. Using machine and statistical learning, it may be possible to predict future suc-
+cess of prospective athletes, as well as predict which Scouting Combine tests are the most
+important. Results from statistical learning research have been contradicting whether the
+Scouting combine is a useful metric for player success. In this study, we investigate if ma-
+chine learning can be used to determine matriculation and future success in the NFL. Using
+Scouting Combine data, we evaluate six diﬀerent algorithms’ ability to predict whether a
+potential draft pick will play a single NFL snap (matriculation). If a player is drafted, we
+predict how many snaps they go on to play (success). We are able to predict matriculation
+with 83% accuracy; however, we are unable to predict later success. Our best performing
+1
+arXiv:2303.05774v1  [cs.LG]  10 Mar 2023
+
+
+===== PAGE 2 =====
+
+2
+algorithm returns large error and low explained variance (RMSE=1,210 snaps; R2=0.17).
+These ﬁndings indicate that while the Scouting Combine can predict NFL matriculation, it
+may not be a reliable predictor of long-term player success.
+2
+INTRODUCTION
+The NFL is a highly competitive American football league which generates billions of dollars
+in revenue annually [1]. As the NFL is the highest level of competition for American football,
+thousands of prospective players hope to enter its ranks every year via free agency or the
+NFL Draft. Roster spots for each of the 32 NFL teams are limited, however; teams begin
+with 90 players during the oﬀ-season, then reduce rosters to 53 players during the regular
+season. Given the extreme physical demand of the sport, the revenue each team is expected
+to generate, and the small number of players a team can employ; teams face high pressure
+to select the most skilled and physically talented players.
+To aid this, the NFL created the Scouting Combine in 1985: a week-long event where draft
+prospects showcase their abilities to NFL team management through completion of a series
+of physical drills. While it may seem obvious that potential NFL players need to be strong,
+fast, and otherwise physically capable of playing in the NFL [2], the Scouting Combine was
+the ﬁrst league-wide attempt at evaluating potential players in this way. While useful, the
+Scouting Combine is not perfect. Drills performed by players in the Scouting Combine do
+not always correspond with success in the NFL proper. In some cases, drills performed in
+the Scouting Combine can have poor correspondence with on-ﬁeld player outcomes [3].
+Previous research has attempted to rigorously model the relationship between Scouting Com-
+bine measures and career outcomes including career salary, draft location, and games played
+in a position-wise fashion [4]. Sparse research exists which models Scouting Combine perfor-
+
+
+===== PAGE 3 =====
+
+3
+mance and career outcome using machine learning methods, despite their growing utility in
+sports research. Furthermore, little research exists investigating the relationships between
+Scouting Combine metrics and career outcomes across all position groups. Using ﬁve years of
+NFL Scouting Combine, draft data, and career performance metrics, this work aims to deter-
+mine to what extent Scouting Combine performance can predict future career performance
+across all positions.
+More speciﬁcally, we ﬁrst aim to determine if Scouting Combine measures can predict
+whether a draftee will go on to play in the NFL at all. Around 260 players are drafted
+each year in the NFL, but drafting alone does not guarantee the player makes a roster.
+Many players who are drafted are later cut. Second, we seek to determine if Scouting Com-
+bine metrics can predict how many total snaps a player will play once they are in the NFL. It
+is unclear whether performance in the Scouting Combine matters once a player matriculates
+into the NFL.
+2.1
+Related Work
+Few studies have used similar methods to try and predict NFL player outcomes, despite high
+interest. This may be due to both the relatively recent use of machine learning methods
+in sports science broadly, as well as ”desirable” characteristics of athletes changing over
+time. Through our work we hope to add to extant literature studying player evaluation and
+forecasting, and establish clearer guidelines for predicting later player success. At time of
+writing our work will be the ﬁrst to try and establish relationships between NFL Scouting
+Combine performance, matriculation into the NFL, and the number of plays an NFL player
+later participates in.
+One study investigating correspondence between Scouting Combine performance and draft
+status was conducted by McGee and Burkett in 2003.
+In analyses conducted by player
+
+
+===== PAGE 4 =====
+
+4
+position, researchers observed relationships between Scouting Combine performance and
+draft status in three of seven positions evaluated [3]. In contrast, work conducted by Robbins
+and colleagues in 2010 showed little correspondence between Scouting Combine performance
+and draft position [5].
+Similar work conducted in 2013 by King showed inverse trends
+between draft position and NFL career performance: most wide receivers and running backs
+drafted between the 3rd and 7th rounds had greater average career statistics than their 1st
+and 2nd round contemporaries. Notably, relatively recent work conducted by Teramoto and
+colleagues in 2016 showed correspondence between performance in two Scouting Combine
+exercises (vertical jump, 40-yard dash) and in-game performance of NFL running backs and
+wide receivers [6]. Taken together, these works suggest that Scouting Combine performance
+may predict draft position for some, but not all players; furthermore, while Scouting Combine
+metrics may drive draft position, they may not predict future success.
+A thesis by Meil in 2018 attempted to establish relationships between Scouting Combine
+metrics, post-season performance, and years played in the NFL by NFL position [7]. Meil
+found that half of NFL player positions evaluated in this way had at least one Scouting Com-
+bine metric that signiﬁcantly predicted NFL longevity and post-season performance. While
+this work is not conclusive on its own, especially when considered in the context of other
+related work, Meil used multiple regression models to evaluate whether Scouting Combine
+metrics could predict future performance. In order to perform a more thorough evaluation
+we compare models constructed using ﬁve diﬀerent statistical and machine learning algo-
+rithms. Through this approach, we may better explain correspondence between Scouting
+Combine metrics and future NFL player performance, and glean additional insight into the
+applicability of these algorithms in sports science.
+
+
+===== PAGE 5 =====
+
+5
+3
+METHODS
+3.1
+Pre-Processing
+Data used in this study were obtained from NFL draft classes from the period of 2013-2017.
+We remove all samples with missing features, including players with incomplete or absent
+Scouting Combine data. Of the original 1,973 samples, 805 were used for further analysis.
+To evaluate performance of candidate models, we partition data into training and test sets
+using an 80/20 split.
+3.2
+Model Selection
+We use ﬁve common classiﬁcation models to predict matriculation into the NFL: support
+vector machine, multivariate logistic regression, gradient boosting, random forest, and deci-
+sion tree. We select these models as all have been used previously (with varying success) to
+classify or predict sports performance in the context of game outcomes [8–10] or player per-
+formance [6,10–12]. We use the same (support vector machine, gradient boosting, random
+forest, decision tree) or similar (multivariate linear regression) regression models in order to
+predict future NFL snaps. These models are evaluated based on accuracy for the classiﬁ-
+cation models and Root Mean Squared Error (RMSE) for the regression models; the model
+which performs best, e.g. has the greatest accuracy or the lowest RMSE, is used in our ﬁnal
+analysis.
+Our feature vector consists of measurements taken from athletes performing six exercises
+at the NFL Scouting Combine. These include the 40-yard dash, broad jump, bench press,
+vertical jump, shuttle run, and three cone drill. The 40-yard dash measures how quickly a
+player can sprint 40 yards, measured to the hundredth of a second. The broad jump measures
+the horizontal distance a player can leap from a standing position, while the vertical jump
+measures the vertical distance a player can jump from a standing position: both measure
+
+
+===== PAGE 6 =====
+
+6
+this distance in inches. Bench press performance is operationalized by counting the number
+of repetitions a player can complete when trying to bench press 225 pounds. The shuttle
+run and three cone drills are a set of agility drills where a player must run a pre-determined
+route. Performance for this drill is measured to the hundredth of a second.
+Our label is total snaps played in the NFL. This counts the total number of plays a player
+in the NFL participated in during the season. This does not distinguish during what phase
+of the game the player is playing (e.g. on the oﬀensive, defensive, or special teams portion of
+a game). Many players only play during one phase of the game, but if they do play multiple
+phases, it is almost always either oﬀense and special teams or defense and special teams.
+3.2.1
+Decision Tree
+The decision tree classiﬁcation model is a supervised learning approach that uses features
+to predict membership of a sample with a label through a series of binary decisions. These
+binary decisions are nodes that are bifurcated based on the ability for a feature to split the
+data. Decision tree regression works in a similar manner, but using a continuous, real value
+as a label (number of NFL snaps taken) rather than a binary label (whether or not a player
+took any NFL snaps). We chose to use this approach due to its simplicity, ease of human
+interpretation, and previous usage in athletics research [8]. This is particularly important
+because these results need to be interpretable by those in the sports medicine ﬁeld who are
+not as familiar with these algorithms. Having an algorithm that can successfully predict
+performance and can be easily understood is both novel and important to the ﬁeld.
+3.2.2
+Gradient Boosting
+Gradient boosted classiﬁcation, like the previous model, is a supervised machine learning
+method which ultimately provides a decision tree model. Unlike the previous model, gradient
+boosting uses multiple decision trees to construct a ﬁnal, ensemble model.
+Information
+
+
+===== PAGE 7 =====
+
+7
+from previous decision trees inform construction of subsequent decision trees that minimize
+prediction error through algorithms such as AdaBoost which up-weight strong learners and
+down-weight weak learners [13]. Gradient boosted regression uses a similar process to predict
+continuous, real-valued labels. Previous sports analytics research has used this to predict
+ﬁnal scores of professional basketball games [9]. By using this classiﬁer in this experiment,
+we provide additional insight into the use of these algorithms in sports medicine in general.
+3.2.3
+Random Forest
+Random forest classiﬁcation, like gradient boosted classiﬁcation, results in an ensemble de-
+cision tree model. In contrast to gradient boosting classiﬁcation that uses information from
+previous decision tree models to optimize future decision tree models, random forest clas-
+siﬁcation constructs all decision trees at once. These decision trees are constructed with
+bootstrapped training data, leading to slight diﬀerences between any set of individual de-
+cision trees. Other random forest methods may randomize the features by which a tree is
+constructed as well. Previous work has used random forest models to predict NFL game
+outcomes, tennis game outcomes [14].
+3.2.4
+Logistic and Linear Regression
+Logistic and linear regression are two basic approaches that can be used to classify or predict
+a binary or continuous label, respectively. Each of these models attempt to ﬁt a function to
+a set of data: either a logistic function which predicts membership in a binary class, or a
+linear function which predicts the value of a continuous label. Both of these models assume
+that the data are linear in nature. Both logistic and linear regression have been used in
+sports analytics, including previous attempts to predict NFL success [6, 11, 12]. As these
+prior attempts were largely unsuccessful, revisiting this topic with new features, metrics,
+and datasets demonstrates to the ﬁeld a better methodology of using logistic and linear
+regression for sports prediction.
+
+
+===== PAGE 8 =====
+
+8
+3.2.5
+Support Vector Machine
+Support vector machine classiﬁer is a supervised learning model that works as a non-
+probabilistic binary linear classiﬁer. This algorithm maps training samples in a space to
+maximize the distance between two features. Similar to Logistic Regression, support vector
+machine algorithms have been used to predict soccer game outcomes, with relatively low
+error [10]. The support vector machine’s goal is to ﬁnd the distance between two linearly
+separable points from multiple features that return the least amount of error, while main-
+taining perpendicular distance between the nearest points. This method of analysis in the
+context of sports analytics has demonstrated to have one of the highest amounts of error
+when predicting outcomes measures in soccer players [10]; However, this method has not
+been assessed in the context of football, and has had great success at being able to cat-
+egorize events from sports video data [15]. Given that this algorithm is more popular in
+the ﬁeld, applying it in this new context may demonstrate to the ﬁeld extended use cases,
+providing additional insight into its capabilities and potential usages.
+3.3
+Cross-Validation and Model Tuning
+We perform a 10-fold cross validation on all models determine which of the ﬁve classiﬁcation
+models has the best performance on the selected features and labels.
+We conﬁrm from
+this validation that the random forest classiﬁer returned the lowest error and bias of our
+classiﬁers, and that similarly, linear regression also returned the lowest bias and error of
+our regressions (Table
+1). The data and code are publicly available on GitHub (https:
+//github.com/bszek213/nﬂcombine/tree/publish)
+4
+RESULTS
+The cross-validation on the training data demonstrates that the random forest classiﬁer has
+the best accuracy for NFL matriculation prediction; this model has an accuracy of 0.81, with
+
+
+===== PAGE 9 =====
+
+9
+Table 1: Comparison of models on training data 10-fold cross validation.
+Model
+Classiﬁcation
+Regression
+Decision Tree
+0.73
+1731.3
+Gradient Booster
+0.77
+1289.3
+Support Vector Machine
+0.76
+1298.8
+Random Forest
+0.81
+1276
+Logistic Regression
+0.75
+-
+Linear Regression
+-
+1210.1
+the other models performing at 0.75, 0.77, 0.76, and 0.73 for multivariate logistic regression,
+gradient boosting, support vector machine, and decision tree, respectively (Table 1). For the
+prediction of NFL snaps linear regression performs the best with an RMSE of 1,210.1, with
+the other models performing at 1,298.87, 1,289.3, 1,276.0, and 1731.3 for support vector ma-
+chine, gradient boosting, random forest, and decision tree, respectively (Table 1). Following
+this conﬁrmation, we tune these models by evaluating the hyperparameters of the random
+forest classiﬁer. For the random forest model, the number of estimators, which is also known
+as the number of trees that were created, is 944. The number of samples that required to
+split each tree node is set to 2, while the number of samples that required to be in each leaf
+is set to two (binary tree). The number of max features was the square root of the total
+number of input features, which was 3. The max depth of the tree was 97, with sample
+with replacement bootstrapping occurring during the construction of each tree. Preliminary
+testing demonstrates that additional iterations did not help accuracy, but cost additional
+computational power.
+After tuning our models, we evaluate our model performance on the test data. We observe
+that the random forest classiﬁer had a 0.83 accuracy, while the multivariate linear regression
+has an RMSE of 904.6 and an R2 of 0.17.After analyzing the explained variance represented
+by the feature importances of the Random Forest model and the beta coeﬃcients obtained
+from the Linear Regressor, we found that the 3-cone drill and broad jump exhibit the highest
+importance, respectively (see Figures 1 and 2).
+
+
+===== PAGE 10 =====
+
+10
+Figure 1: Feature importance as explained by the support vector machine’s coeﬃcients.
+5
+DISCUSSION
+The goal of this study was to determine if machine learning techniques can be used to ef-
+fectively predict NFL matriculation and future NFL success using metrics from the NFL
+Scouting Combine. Results from tested classiﬁcation models demonstrate that we can eﬀec-
+tively predict matriculation using a random forest classiﬁer with an accuracy of 83%. This
+result is rather intuitive, as team management makes their initial draft decision based on
+the Combine performance. However, it is interesting that this performance appears to corre-
+spond with the player’s likelihood of not only being drafted, but also continuing on to play
+in the NFL. In terms of acceptance into the NFL, Scouting Combine performance appears
+to be an eﬀective predictor.
+The same cannot be said for future success of the NFL athlete overall. Of our regression
+algorithms, linear regression is the most eﬀective for predicting NFL snaps from the input
+NFL Scouting Combine metrics. However, given the large RMSE value of 1,210.1, we con-
+
+
+===== PAGE 11 =====
+
+11
+Figure 2: Feature importance as explained by the linear regression’s beta coeﬃcients.
+clude that we were unable to predict future NFL career success as quantiﬁed by snaps with
+the given features from the Combine. This is similar to previous literature which has demon-
+strated that the Combine is ineﬀective for predicting other metrics of career success [6,11,12].
+Taken together, this growing body of literature suggests a bleak outlook for the Combine;
+while performing well in the drills from the Combine may get a player into the NFL, their
+performance may have little to do with how successful their NFL career will be. If NFL
+team management wants to ﬁnd the best prospective athletes for their team, using addi-
+tional metrics or developing new drills that correspond better with prolonged NFL success
+could prove more eﬀective.
+Analysis of the feature importance of the random forest classiﬁer and linear regression mod-
+els yielded a discrepancy in importance between Scouting Combine metrics. Speciﬁcally,
+the 3-cone drill (Figure 1) carried the most weight in predicting matriculation, while the
+broad jump (Figure 2) carried the greatest weight in predicting NFL success. This would
+suggest that the 3-cone drill is the most important metric or the metric perceived as most
+
+
+===== PAGE 12 =====
+
+12
+important for being drafted into the NFL. Performance in the broad jump, however, seems
+to best determine how much an athlete will go on to play. In fact, the 3-cone drill may
+be the worst predictor of future success, as we found it had the least feature importance
+in our regression model (Figure 2). These ﬁndings are limited, however, by the overall low
+performance of the model. Nonetheless, our analyses suggest that NFL scouts and coaches
+may be over-weighting incorrect metrics when picking athletes for their teams. Future work
+should investigate best metrics for evaluating athletic potential, both in the context of NFL
+performance speciﬁcally as well as more generally.
+Using NFL snaps as a proxy for NFL success comes with limitations; while we cannot predict
+how often an athlete will play using the Combine alone, it’s possible that performance could
+be an eﬀective predictor of other “success” metrics such as yards, touchdowns, etc. which
+may be more relevant to evaluate performance in a position-wise context. We chose number
+of NFL snaps played speciﬁcally for its broad applicability to all players regardless of position,
+which to the best of our knowledge, had not been investigated before. Future research may
+explore this topic using other metrics of success. Furthermore, the addition of other features
+such as anthropometric measurements (e.g. height, limb length) or body composition (e.g.
+percentage of lean body mass), could yield higher accuracy and a greater ability to predict
+NFL success.
+6
+PRACTICAL APPLICATIONS
+The results of this study are of interest to NFL management and athletes alike. Our code,
+which is available for download from our GitHub repository, can serve as a guide for athletes
+interested in participating in the Scouting Combine. It is possible to use this algorithm
+to predict their own likelihood of matriculation using the classiﬁcation model with 84%
+accuracy. Additionally, the results of the feature importance analysis demonstrated that
+
+
+===== PAGE 13 =====
+
+13
+prospective athletes should be focusing most strongly on improving their performance in the
+3-cone drill and 40-yard dash. The results of our analysis of the connection between the
+Combine and later snaps suggests that the Combine is not an eﬀective metric for measuring
+an athlete’s abilities. However, using this same algorithm, it could be possible to evaluate
+new or future methods which better showcase ability.
+
+
+===== PAGE 14 =====
+
+14
+References
+[1] C.
+Gough.
+Total
+revenue
+of
+all
+national
+football
+league
+teams
+from
+2001
+to
+2020.
+[Online].
+Available:
+https://www.statista.com/statistics/193457/
+total-league-revenue-of-the-nﬂ-since-2005/
+[2] L. Garstecki and Cuppett, “Binocular rivalry and perceptual ambiguity,” Journal of
+Strength and Conditioning Research, vol. 18, no. 1, pp. 292–297, 2004.
+[3] K. McGee and L. Burkett, “The national football league combine: a reliable predictor
+of draft status?” Journal of Strength and Conditioning Research, vol. 17, no. 1, pp.
+6–11, 2003.
+[4] F. Kuzmits and A. Adams, “The nﬂcombine: does it predict performance in the national
+football league?” Journal of Strength and Conditioning Research, vol. 22, no. 4, pp.
+1721–1727, 2008.
+[5] M. Robbins, “The national football league NFL combine: does normalized data better
+predict performance in the nﬂdraft?” Journal of Strength and Conditioning Research,
+vol. 24, pp. 2888–2899, 2010.
+[6] M. Teramoto, C. Cross, and S. Willick, “Predictive value of national football league
+scouting combine on future performance of running backs and wide receivers,” Journal
+of Strength and Conditioning Research, vol. 30, p. 1379–1390, 2016.
+[7] A. Meil, “Predicting success using the nﬂscouting combine,” Computers and Industrial
+Engineering, vol. 2, p. 6, 2018.
+
+
+===== PAGE 15 =====
+
+15
+[8] M. Gomez, S. Ib´a˜nez, I. Parejo, and P. Furley, “The use of classiﬁcation and regression
+tree when classifying winning and losing basketball teams,” Kinesiology, vol. 8, pp.
+59–68, 2019.
+[9] W. Chen, M. Jhou, T. Lee, and C. Lu, “Hybrid basketball game outcome prediction
+model by integrating data mining methods for the national basketball association,”
+Entropy, vol. 23, p. 477, 2021.
+[10] K. Apostolou and C. Tjortjis, “Sports analytics algorithms for performance prediction,”
+2019 10th International Conference on Information, Intelligence, Systems and Applica-
+tions (IISA), pp. 1–4, 2019.
+[11] P. Sudhandradevi and V. Bhuvaneswari, “Sports analysis of ﬁfa football world cup tour-
+nament using logistic regression,” International Journal of Computational Intelligence
+and Informatics, vol. 8, pp. 59–68, 2019.
+[12] J. Mulholland and S. Jensen, “Predicting the draft and career success of tight ends in
+the national football league,” Journal of Quantitative Analysis in Sports, vol. 10, pp.
+381–396, 2014.
+[13] C.
+Maklin.
+Gradient
+boosting
+decision
+tree
+algorithm
+ex-
+plained.
+[Online].
+Available:
+https://towardsdatascience.com/
+machine-learning-part-18-boosting-algorithms-gradient-boosting-in-python-ef5ae6965be4
+[14] R. Youseﬁ, C. Ghobadi, and H. Eskandari, “Performance analysis of visible light
+communication using led and photodiode,” arXiv preprint arXiv:1910.03203, 2019.
+[Online]. Available: https://arxiv.org/abs/1910.03203
+
+
+===== PAGE 16 =====
+
+16
+[15] M. Xu, M. Park, S. Luo, and J. Jin, “Comparison analysis on supervised learning based
+solutions for sports video categorization,” 2008 IEEE 10th Workshop on Multimedia
+Signal Processing, pp. 526–529, 2008.

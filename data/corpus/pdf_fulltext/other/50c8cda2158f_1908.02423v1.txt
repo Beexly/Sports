@@ -1,0 +1,623 @@
+SOURCE: C:\Users\Garrett\Downloads\1908.02423v1.pdf
+NAME: 1908.02423v1.pdf
+SHA256: 50c8cda2158f68595f2835f3bad86e29d4132c442a98248b76e203480c91a0be
+TOPIC: other
+PAGES_IN_MANIFEST: 19
+EXTRACTED_CHARS: 31717
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+ROUTE IDENTIFICATION IN THE NATIONAL FOOTBALL LEAGUE
+A PREPRINT
+Dani Chu∗
+Department of Statistics & Actuarial Sciences
+Simon Fraser University
+Burnaby, BC V5A 1S6
+dani_chu@sfu.ca
+Matthew Reyers†
+Department of Statistics & Actuarial Sciences
+Simon Fraser University
+Burnaby, BC V5A 1S6
+matthew_reyers@sfu.ca
+James Thomson
+Department of Statistics & Actuarial Sciences
+Simon Fraser University
+Burnaby, BC V5A 1S6
+james_thomson_2@sfu.ca
+Lucas Wu
+Department of Statistics & Actuarial Sciences
+Simon Fraser University
+Burnaby, BC V5A 1S6
+yifan_wu@sfu.ca
+August 8, 2019
+ABSTRACT
+Tracking data in the NFL is a sequence of spatial-temporal measurements that vary in length depending
+on the duration of the play. In this paper, we demonstrate how model-based curve clustering of
+observed player trajectories can be used to identify the routes run by eligible receivers on offensive
+passing plays. We use a Bernstein polynomial basis function to represent cluster centers, and the
+Expectation Maximization algorithm to learn the route labels for each of the 34,698 routes run on the
+6,963 passing plays in the data set. We go on to suggest ideas for new potential receiver metrics that
+account for receiver deployment. The resulting route labels can also be paired with ﬁlm to enable
+streamlined queries of game ﬁlm.
+Keywords Model-based curve clustering · Route identiﬁcation · Functional data · Expectation Maximization algorithm
+1
+Introduction
+Curve clustering is the process of ﬁnding a latent class structure for observations of functional data and has wide applica-
+tions across industries such as biology, ﬁnance and environmental science [Aghabozorgi et al., 2015]. Many methodolo-
+gies have been developed to deal with such data [Dong et al., 2018]. These methodologies fall into four main methods;
+shape-based, compression based dissimilarity, feature based, and model-based clustering [Aghabozorgi et al., 2015].
+This paper will focus on a model-based route clustering methodology using Gaussian mixture methods. These have been
+used in previous literature to cluster gene expression [McNicholas and Murphy, 2010], recognize Arabic characters
+[AlShaher, 2018], and distinguish regions based on temperature data [Bouveyron and Jacques, 2011]. In sport literature,
+model-based clustering has been used to cluster swimming progression in competition [Leroy et al., 2018], and in
+basketball to cluster player trajectories in the National Basketball Association (NBA) [Miller and Bornn, 2017].
+The player trajectory data used by Miller and Bornn has been available to NBA teams since 2013 [Nba, 2013]. Similar
+data has recently been made available in the NFL by Next-Gen Stats and afﬁliate organizations [Nﬂ, 2019]. The player
+tracking data in the NFL is collected differently than in the NBA, utilizing a chip in the shoulder pads of players for the
+entirety of collection rather than computer vision tools. Although the data is collected in different ways, the player
+tracking data is fundamentally the same and allows for analysts in each sport to identify player movement over time.
+Capturing these insights has proven valuable in the NBA - leading the NFL to pursue the same approach.
+∗https://danichusfu.github.io/
+†https://matt-reyers.netlify.com/
+arXiv:1908.02423v1  [stat.AP]  7 Aug 2019
+
+
+===== PAGE 2 =====
+
+A PREPRINT - AUGUST 8, 2019
+For this reason, the NFL hosted the inaugural NFL Big Data Bowl, a competition that released player tracking data to
+the public for the ﬁrst time, in January of 2019 to help teams gain insights from this data. Previous work in football
+had relied on play-by-play event data which was popularized and made readily available by the nﬂscrapr package
+[Horowitz et al., 2018] for the R Project for Statistical Computing. This led to work such as Expected Points Added,
+Win Probability Added, and Wins Above Replacement models in football [Yurko et al., 2019] which had already been
+readily available in sports such as golf [Broadie, 2011], basketball [Stern, 1994] and baseball [Baumer et al., 2013].
+The data used in the NFL Big Data Bowl was NFL Next-Gen Stats tracking data which was gathered by Zebra
+Technologies and Wilson Sporting Goods through the use of radio-frequency identiﬁcation (RFID) chips. These chips
+measure the ﬁeld position (x, y) of each player and the ball at ten equally spaced points per second. Key events are
+listed at the moment they occur, such as a snap, a tackle, or a fumble. Using this information, the shape of each route
+run by every receiver can be considered a ﬁnite function, with a known start and ending point.
+1.1
+Routes in the NFL
+A route in football is the path or pattern that an eligible receiver runs on a passing play. Coaches and quarterbacks plan
+the route for every eligible receiver prior to the start of the play. In some cases receivers may have an option to run one
+of many predetermined routes where they decide on the speciﬁc route to run based on how the defense is set up. These
+are called option routes. Additionally, the predetermined routes are subject to change. A quarterback can communicate
+to his receivers new routes before the play begins or a receiver can make an adjustment while running the route.
+Football teams of all levels dedicate staff to tagging videos with the routes run by receivers on passing plays. Doing so
+is long and tedious work but it allows teams to query plays that meet certain search criteria. For example, to prepare for
+a playoff game, a coach may want video of all plays where a speciﬁc team has receivers run a three route combination
+including a ﬂat, in, and post route. The same coach may want to evaluate his own team’s success in all plays involving
+receivers on the same side of the ﬁeld that run an out route and a go route. Further, a defensive back in preparation for a
+marquee match-up with a top wide receiver may want to watch ﬁlm of all the plays where that wide receiver ran a post
+route.
+With the new player tracking data and the long amount of hours spent tagging ﬁlm, the automated detection and labeling
+of routes is of interest to football teams. It is of speciﬁc interest to not just detect and label these routes, but to be able
+to identify the known patterns that exist within the NFL. Although not restricted as a set, a relatively well deﬁned route
+tree exists in which many realized routes are variations of with the addition of in-play noise. Capturing this structure
+within the data would lend validity to the utilized method and provide a direct use case for the NFL and its afﬁliate
+organizations. Before the availability of this player tracking data, attempts were made to use computer vision and
+machine learning to identify routes and formations from game ﬁlm [Ajmeri and Shah, 2012]. Now that the NFL offers
+tracking data, machine learning techniques have been instead focused on route identiﬁcation through feature based
+supervised learning techniques [Hochstedler and Gagnon, 2017].
+We propose using a model-based unsupervised learning approach to clustering routes using the new player tracking
+data. We will implement this by using Bézier curves to deﬁne cluster means and then learn the cluster parameters and
+membership probabilities using the Expectation-Maximization algorithm. We will then label the clusters and provide
+direction for the use of these labels in further analysis.
+Labelling the routes run on a given play provides the information needed for a more nuanced analysis of receiver play
+in the NFL. Statistics like targets over expectation and air yards over expectation require information about receiver
+deployment on passing plays. Automating this labelling will help save hundreds of manual labour hours tagging plays
+and make querying plays of interest easier.
+This sharing of ideas and methodologies across sports and industries leads us to present our route identiﬁcation methods
+for routes in the NFL.
+2
+Bernstein Basis & Bézier Curves
+In pursuing a model-based approach to clustering routes, we will make speciﬁc use of Bézier curves. First established
+by Pierre Étienne Bézier, these curves are capable of representing complicated "free-form" shapes of inﬁnite points. The
+fundamentals of this approach originate in Bernstein basis polynomials [N. Bernstein, 1911]. The connection between
+Bernstein Basis Polynomials and Bézier curves is straightforward. First, we can deﬁne the basis polynomials for a
+degree P on t ∈[0, 1] by
+bP
+p (t) =
+P
+p
+
+tp(1 −t)P −p, p = 0, . . . , P
+(1)
+2
+
+
+===== PAGE 3 =====
+
+A PREPRINT - AUGUST 8, 2019
+Extending these polynomials to the Bézier setting is then done through applying a weight to each term of the polynomial,
+called control points, by
+B(t; θ) =
+P
+X
+p=0
+θpbP
+p (t), t ∈[0, 1],
+(2)
+with control points θ0, . . . , θP . The output for a given input t, given the control points θ, are the coordinates of the
+corresponding point on the Bézier curve. The collection of outputs over the inputs t then forms the Bézier curve.
+Bézier curves are parametric curves and are easy to implement. They generalize well to higher dimensions and make
+for an excellent general tool. Though their application has been extensively explored in computer graphics, groundwork
+has been started with player tracking data in the NBA [Miller and Bornn, 2017]. It is worth noting that a desirable
+property of these Bézier curves is that they naturally handle the comparing of routes that differ in duration. We will
+rely on this property frequently due to the variability in duration of NFL routes. Our work will look to expand this
+introductory work into the NFL for receiver routes.
+3
+Fitting Bézier Curves
+Adapting the work of [Gaffney, 2004], let Y be a set n observed player trajectories, {y1, . . . , yn}. Each observed curve
+yi has mi observations along its trajectory. These points describe the location at each observed time in two dimensional
+space. Therefore, yi is a mi × 2 matrix.
+Each observed trajectory is measured at times ti. We assume that each curve can be described by a Bézier curve with
+degree P, deﬁned by θ, which is a (P + 1) × 2 matrix, and an additive Gaussian error term ϵi, a mi × 2 matrix. The
+jth term of ϵi is ϵij ∼N(0, σ2I), and ϵij, σ2 which are both 1 × 2 matrices (i = 1, 2, . . . , n, j = 1, 2, . . . , mi).
+Since each trajectory can be described by a Bézier curve we are using a Bernstein polynomial basis expansion where the
+control points are the coefﬁcients or weights to the basis function. To ﬁt the control points of a Bézier curve, consider
+the form of Equation (2). The structure of this equation is similar to a regression model. Using this as motivation, we
+can then naturally summarize the relationship between time points and control points with the following regression
+equation:
+yi = Tiθ + ϵi
+(3)
+The regression matrix, Ti, has dimension mi × (P + 1) and is evaluated at tij, where tij ∈[0, 1].
+The ﬁtting of Bézier curves can then be seen as equivalently ﬁtting a multivariate linear regression.
+Ti =
+
+
+bP
+0 (ti1)
+bP
+1 (ti1)
+. . .
+bP
+P (ti1)
+bP
+0 (ti2)
+bP
+1 (ti2)
+. . .
+bP
+P (ti2)
+...
+...
+...
+...
+bP
+0 (timi)
+bP
+1 (timi)
+. . .
+bP
+P (timi)
+
+
+(4)
+Now that we have the tools to ﬁt a Bézier curve we will discuss how we use these curves to deﬁne cluster means and
+how to calculate how well an observed trajectory ﬁts to a Bézier curve.
+4
+Model Based Curve Clustering
+Assuming any route run by a player approximates one of the ﬁnite predeﬁned routes, the goal of our work then becomes
+to try and classify each observed route as a realization of one of the existing predeﬁned routes. This is equivalent to
+clustering the n routes into K clusters, which we will refer to as labeling the route. Labeling will be done iteratively
+with labels updated at each step. As such, we let z = (z1, . . . , zn) be the current label of a given route, such that
+zi ∈{1, . . . , K}. Our assumption claims that there exists some correct set of labels z∗for our collection of routes.
+The regression matrix deﬁned in (4) can be used to deﬁne the conditional Probability Density Function (PDF) of yi
+given ti as f(yi|ti) = N(yi|Tiθ, σ2I). Now we can consider a mixture of K of these conditional distributions. Then
+the probability of observing the ith curve can be deﬁned as:
+P(yi|Ti, θk, σ2
+k) =
+K
+X
+k=1
+αkN(yi|Tiθk, σ2
+kI)
+(5)
+3
+
+
+===== PAGE 4 =====
+
+A PREPRINT - AUGUST 8, 2019
+where αk is the mixing weights of the kth cluster, and PK
+k=1 αk = 1. The log-likelihood of observing all n curves is
+then deﬁned as the log of the product of the probability of observing each curve. Which in turn is the sum over all the
+curves of the log of the probability of observing the curve:
+log(P(Y|T, Θ)) =
+n
+X
+i=1
+log
+K
+X
+k=1
+αkN(yi|Tiθk, σ2
+kI)
+(6)
+We have that zi is the cluster membership for curve i. Then the joint density of yi and zi is
+P(yi, zi|ti) = αziN(yi|Tiθzi, σ2
+ziI)
+(7)
+This leads us to use the Expectation Maximization (EM) Algorithm introduced by Dempster [Dempster et al., 1977] to
+learn the Maximum Likelihood Estimates (MLE) for a model with a latent variable. The algorithm consists of three
+steps: Initialization, Expectation, and Maximization.
+We will ﬁrst discuss here the general process for the Expectation and Maximization steps. We will discuss the speciﬁcs
+of the data pre-processing and initialization procedure in the next section.
+4.1
+Expectation Step
+In this step, the current estimates are used to evaluate the conditional expectation. Based on Bayes’ rule, the membership
+probability πik that the ith curve was generated from cluster zi is deﬁned as
+πik = P(zi = k|yi, Ti)
+(8)
+It can be calculated by computing the probability that the ith curve is generated from cluster k
+πik = αk
+P(yi|Ti, zi = k)
+P(yi|Ti)
+(9)
+which is the product of the the probability of generating each mi observed points on the curve from cluster k.
+πik = αk
+Qmi
+j=1 N(yij|Tijθk, σ2
+kI)
+PK
+k=1
+Qmi
+j=1 N(yij|Tijθk, σ2
+kI)
+(10)
+In practice we can scale each N(yij|Tijθk, σ2
+kI) by a constant without changing πik to prevent underﬂow errors.
+With regards to implementation, the heaviest computational part of calculating πik is computing N(yij|Tijθk, σ2
+kI)
+for every observed point. In practice, this calculation is performed in parallel in order to efﬁciently implement the
+algorithm.
+4.2
+Maximization Step
+The updates rules for the parameters θk, σ2
+k, αk are found by maximizing the log-likelihood. ˆαk is the mean posterior
+probability that the ith curve was generated from cluster zi, and πik is obtained from the E-step:
+ˆαk = 1
+n
+n
+X
+i=1
+πik
+(11)
+ˆθk, ˆσ2
+k are found through weighted least squares where the weights matrix Wk is a diagonal matrix with the diagonal
+elements the elements of the vector wk, deﬁned as
+wk = [π1k, . . . , π1k
+|
+{z
+}
+m1 elements
+, π2k, . . . , π2k
+|
+{z
+}
+m2 elements
+, . . . πnk, . . . , πnk
+|
+{z
+}
+mn elements
+|
+{z
+}
+Pn
+i=1 mi elements
+]
+(12)
+This leads to the following weighted least squares solutions (see for example [Gaffney, 2004], [Chamroukhi, 2013],
+[Faria and Soromenho, 2010])
+ˆθk = (T⊺WkT)−1T⊺WkY
+(13)
+ˆσ2
+k =
+1
+Pn
+i=1 πik
+(Y −Tˆθk)⊺Wk(Y −Tˆθk)
+(14)
+Since we have assumed the variance covariance matrix of the Normal distribution is diagonal we take only the diagonal
+elements of ˆσ2
+k.
+In practice, the parameters ˆθk and ˆσ2
+k for different clusters can be computed in parallel and the Wk matrices can be
+stored as sparse matrices. This gives performance improvements when the number of clusters gets large.
+We repeat the E and M steps until the change in log likelihood reaches a pre-deﬁned tolerance (10−6 in our case).
+4
+
+
+===== PAGE 5 =====
+
+A PREPRINT - AUGUST 8, 2019
+5
+Route Identiﬁcation
+5.1
+NFL Tracking Data
+The data has a play ID variable that contains all players positional and directional data within each play. There is an
+event variable indicating the start, end, and key moment within each play. These events can be easily pulled from the
+data to identify the play ID for each passing play, which contains the corresponding position of each player on the ﬁeld
+for the play’s duration. We only looked at those events indicating a pass was attempted (6963 plays). Additionally only
+trajectories of offensive players who play Wide Receiver, Tight End, Running Back, or Full Back are analyzed (33967
+trajectories). While other players can be eligible receivers we have no clear way of identifying them in the data.
+5.2
+Pre-processing
+We now perform 3 transformations to the trajectory data.
+1. Cut Trajectories: Each player trajectory in its raw form starts before the event “ball snap”, and continues
+until the play is over, indicated by a number of possible events deﬁned in the appendix. We only consider
+trajectory data beginning from when the ball is snapped, and ending when the play is over; the rest is cut from
+our analysis. The shift before the snap is outside the scope of this paper.
+2. Standardize to Line of Scrimmage and Play Direction: Since offensive plays start at varying distances
+from the target end zone, and the target end zone shifts for a given team every quarter; trajectories that
+represent similar routes will appear to be different x y space. Therefore we move all routes to a common line
+of scrimmage and orient player trajectories so that all routes are moving towards a common end zone.
+3. Flip Trajectories: We would expect any route run from one side of the quarterback to be approximately the
+mirror of the same route run from the other side (see Figure 3). All receiver routes are ﬂipped to start from the
+same side of the quarterback, and translated to a single point of origin (see Figure 1)
+These pre-processing steps make it easier to identify common patterns and route labels. A shallow "in" route should
+look approximately the same now regardless of who ran it, and from where on the ﬁeld they started from at the snap.
+These simpliﬁcations make it easier to identify common patterns and route labels. An example of what the pre-processed
+data looks like is available in Figure 1. After the clustering process we use the features of the non-transformed data for
+further investigation.
+5.3
+Initialization
+Finally, in order to run the EM algorithm we need initial values for the curve centers. We determine these curve centers
+by assigning each observed curve to an initial cluster and then calculating initial control points, variance parameters,
+and cluster weights based on the curves in each cluster.
+We use k-means clustering on the last observed point on each observed trajectory to use for the initialization of the
+cluster centers. This is a sensible idea since each trajectory has already been transformed to start at the same point, so
+much of the information about what route was run on the play is available in the last observed point.
+This is implemented on K = 30 clusters. After getting our initial weights and parameters, the EM algorithm is run for
+four steps. Unfortunately the data does not include the true route run by each player, so labelling the curves was done
+manually.
+5.4
+Implementation
+We implemented the curve clustering algorithm on the data for K = 30 clusters. This data consists of 33,967 routes
+from 6,963 passing plays. In total there are 1,438,133 measurements for an average of 42 measurements per route.
+We used a computer with 8 CPUs and 52 GB of RAM. On average each Expectation step takes 1,910 seconds and each
+Maximization step takes 19 seconds. We run the algorithm for 4 steps. The log likelihood at each step is -6090879,
+-6077207, -6069274, -6064259. The total run time was 7,745 seconds.
+5.5
+Route Labelling
+We have identiﬁed routes with similar structure but it is now our goal to add football context to our work by labelling
+the clusters. The cluster means obtained from our curve clustering process resemble those of route trees in football see
+5
+
+
+===== PAGE 6 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 3. We use labels provided by Ben Minaker formerly of the Simon Fraser University Football Team to manually
+label the mean curve of each cluster. Some clusters end up representing similar routes so we end up condensing the 30
+clusters into 12 route groups. These route groups can be plotted back in “football space” and are displayed in Figure 5.
+This then leads us to perform brief sanity checks that our labelling process worked. In Figure 6 we can compare the
+route distribution across positions. Despite, the algorithm having limited indicators of a player’s position the routes
+assigned to each position align with our intuition of player positions. Finally, we can look at very basic trends about
+route usage. For example we could look at Figure 7 to see which players run which routes most often or Figure 8 to see
+which 3 WR design play concepts are run most often. These plots provide basic information provided by our labelled
+routes. However, we believe that there is much more that can be discovered by using route labels in analysis. We have
+implemented basic versions of them but leave it to future work to develop them fully.
+6
+Future Work
+There are 2 main directions for future work in this space. The ﬁrst is to improve the clustering process. One way in
+which this can be achieved is by improving the computational efﬁciency of the clustering process. This would allow for
+more clusters to be ﬁt. We’ve considered that perhaps clustering based on derivatives and second derivatives of the
+position vectors may yield improved results. A major drawback is the ability to identify a comeback vs. a go route as
+the functions look nearly identical to our clustering algorithm. Derivatives of the function will show velocity over time,
+and second derivatives acceleration. Finally, there are more complex models in [Gaffney, 2004] that may yield better
+clustering results.
+The second is to augment the analysis of football players. As mentioned in the previous section, we see major
+opportunities to use these labelled routes to understand and account for player usage across receiver statistics.
+Additionally, the results obtained thus far cannot be proven to work without knowing the true route name for each of
+the passing plays in our data set. Our only method for checking the results is to compare to our intuition of player
+tendencies. In the future we hope to work with teams to calibrate our algorithm for accuracy route labelling.
+6.1
+Potential Uses
+The automated labelling of routes provides potential avenues for more in depth analysis, e.g. with labelled routes on each
+play we can build models to understand player deployment, receiver statistics that account for usage [Rossler, 2019],
+and build better defensive statistics for coverage players.
+We can calculate statistics like type of route run over expectation per 100 plays (see Figure 9) to understand player
+usage compared to an average player while accounting for position and game situation. These can then be further used
+to cluster players based on their usages above expectation of an average player. This can then be extended to replicate
+the work of [Rossler, 2019] to compute targets over expectation for various wide receivers. This can be broken down in
+a number of different ways. In Figure 10 we break down Targets Over Expectation by 4 different routes to see which
+receivers are being targeted more often then expected on speciﬁc route types. This methodology can be extended to
+the concept of Air Yards. As provided in [Horowitz et al., 2018], Air Yards can be used to contextualize and quantify
+receiving opportunities. We plot in Figure 11 the top players for Air Yards Over Expectation per 100 Routes from a
+preliminary model. As we have demonstrated brieﬂy here there is a large array of applications that can use route labels.
+One that we did not provide an example for is improving the evaluation of defensive players. The labelling of routes
+from tracking data is therefore valuable for further analysis as it is for automated ﬁlm tagging.
+7
+Conclusion
+In this work we demonstrate a method for labelling routes for player trajectory data of varying lengths in the National
+Football League. We do so by using a model based clustering approach and the Expectation Maximization algorithm.
+The probabilistic model works as a mixture of Gaussian distributions centered at Bézier curves. This provides the
+potential to understand player usages, efﬁciencies, and improve defensive evaluation.
+8
+Acknowledgements
+We would like to thank Coco Liu, Barinder Thind and Cherlene Lin for their helpful discussions around the EM
+algoirthm and functional data analysis, Michael Couture and Ben Minaker for their help with football interpretations and
+Tim Swartz for his guidance and supervision. To the developers of the tidyverse family of packages [Wickham, 2017]
+without which we would not have been able to perform this research. We would also like to thank the football analytics
+6
+
+
+===== PAGE 7 =====
+
+A PREPRINT - AUGUST 8, 2019
+community on twitter for their support and guidance throughout this project. Finally, we wanted to thank Michael
+Lopez and the NFL for hosting this competition and giving us this opportunity.
+References
+[Aghabozorgi et al., 2015] Aghabozorgi, S., Shirkhorshidi, A. S., and Wah, T. Y. (2015). Time-series clustering – a
+decade review. Information Systems, 53:16–38.
+[Ajmeri and Shah, 2012] Ajmeri, O. and Shah, A. (2012). Using computer vision and machine learning to automatically
+classify nﬂgame ﬁlm and develop a player tracking system. In Proceedings of the 2012 MIT Sloan Sports Analytics
+Conference.
+[AlShaher, 2018] AlShaher, A. A. (2018). Arabic character recognition using regression curves with the expectation
+maximization algorithm. International Journal of Computer, Electrical, Automation, Control and Information
+Engineering, 12(12):1087–1091.
+[Baumer et al., 2013] Baumer, B., Jensen, S., and Matthews, G. (2013). Openwar: An open source system for
+evaluating overall player performance in major league baseball. Journal of Quantitative Analysis in Sports, 11.
+[Bouveyron and Jacques, 2011] Bouveyron, C. and Jacques, J. (2011). Model-based clustering of time series in
+group-speciﬁc functional subspaces. Advances in Data Analysis and Classiﬁcation, 5(4):281–300.
+[Broadie, 2011] Broadie, M. (2011). Assessing golfer performance on the pga tour. Interfaces, 42.
+[Buccaneers.com, 2015] Buccaneers.com (2015). Red chalk talk: Route tree (3 of 4). [Online; posted 30-August-2015].
+[Chamroukhi, 2013] Chamroukhi, F. (2013). Robust em algorithm for model-based curve clustering. arXiv e-prints,
+page arXiv:1312.7022.
+[Dempster et al., 1977] Dempster, A. P., Laird, N. M., and Rubin, D. B. (1977). Maximum likelihood from incomplete
+data via the em algorithm. Journal of the Royal Statistical Society. Series B (Methodological), 39(1):1–38.
+[Dong et al., 2018] Dong, J. J., Wang, L., Gill, J., and Cao, J. (2018). Functional principal component analysis of
+glomerular ﬁltration rate curves after kidney transplant. Stat Methods Med Res, 27(12):3785–3796.
+[Faria and Soromenho, 2010] Faria, S. and Soromenho, G. (2010). Fitting mixtures of linear regressions. Journal of
+Statistical Computation and Simulation, 80(2):201–225.
+[Gaffney, 2004] Gaffney, S. (2004). Probabilistic Curve-Aligned Clustering and Prediction with Mixture Models. PhD
+thesis, University of California, Irvine.
+[Hochstedler and Gagnon, 2017] Hochstedler, J. and Gagnon, P. T. (2017). American football route identiﬁcation
+using supervised machine learning. In Proceedings of the 2017 MIT Sloan Sports Analytics Conference.
+[Horowitz et al., 2018] Horowitz, M., Yurko, R., and Ventura, S. (2018). nﬂscrapR: Compiling the NFL Play-by-Play
+API for easy use in R. R package version 1.8.1.
+[Leroy et al., 2018] Leroy, A., MARC, A., DUPAS, O., REY, J. L., and Gey, S. (2018). Functional data analysis in
+sport science: Example of swimmers’ progression curves clustering. Applied Sciences, 8(10):1766.
+[McNicholas and Murphy, 2010] McNicholas, P. D. and Murphy, T. B. (2010). Model-based clustering of microarray
+expression data via latent gaussian mixture models. Bioinformatics, 26(21):2705–2712.
+[Miller and Bornn, 2017] Miller, A. C. and Bornn, L. (2017). Possession sketches : Mapping nba strategies. In
+Proceedings of the 2017 MIT Sloan Sports Analytics Conference.
+[N. Bernstein, 1911] N. Bernstein, S. (1911). Démonstration du théorème de weierstrass fondée sur le calcul des
+probabilités. Communications de la Société Mathématique de Kharkov 2, 13.
+[Nba, 2013] Nba (2013). Nba partners with stats llc for tracking technology. [Online; posted Sep 5, 2013].
+[Nﬂ, 2019] Nﬂ(2019). Nﬂnext gen stats. https://operations.nﬂ.com/the-game/technology/nﬂ-next-gen-stats/. Accessed:
+2019-04-23.
+[Rossler, 2019] Rossler, B. (2019). Introducing targets above expectation.
+[Stern, 1994] Stern, H. S. (1994). A brownian motion model for the progress of sports scores. Journal of the American
+Statistical Association, 89(427):1128–1134.
+[Wickham, 2017] Wickham, H. (2017). tidyverse: Easily Install and Load the ’Tidyverse’. R package version 1.2.1.
+[Yurko et al., 2019] Yurko, R., Ventura, S., and Horowitz, M. (2019). nﬂwar: a reproducible method for offensive
+player evaluation in football. Journal of Quantitative Analysis in Sports.
+7
+
+
+===== PAGE 8 =====
+
+A PREPRINT - AUGUST 8, 2019
+List of Figures
+1
+A sample of 500 transformed curves according to our pre-processing steps . . . . . . . . . . . . . . .
+9
+2
+Cluster Means for 30 Clusters
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+3
+Example of a Route Tree [Buccaneers.com, 2015].
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+4
+Route tree (a) when compared to the results of the clustered means (b) . . . . . . . . . . . . . . . . .
+12
+5
+Labelled cluster means plotted with respect to the pre-transformed space . . . . . . . . . . . . . . . .
+13
+6
+Routes per Position . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+7
+Players who run the most of each route . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+8
+3 WR Designs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+9
+RB Routes Run Over Expectation per 100 Plays . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+10
+Targets Over Expectation per 100 of each Route by Route . . . . . . . . . . . . . . . . . . . . . . . .
+18
+11
+Air Yards Over Expectation per 100 Routes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+8
+
+
+===== PAGE 9 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 1: A sample of 500 transformed curves according to our pre-processing steps
+9
+
+
+===== PAGE 10 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 2: Cluster Means for 30 Clusters
+10
+
+
+===== PAGE 11 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 3: Example of a Route Tree [Buccaneers.com, 2015].
+11
+
+
+===== PAGE 12 =====
+
+A PREPRINT - AUGUST 8, 2019
+(a) Route tree for offensive receivers
+(b) Clustered means
+Figure 4: Route tree (a) when compared to the results of the clustered means (b)
+12
+
+
+===== PAGE 13 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 5: Labelled cluster means plotted with respect to the pre-transformed space
+13
+
+
+===== PAGE 14 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 6: Routes per Position
+14
+
+
+===== PAGE 15 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 7: Players who run the most of each route
+15
+
+
+===== PAGE 16 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 8: 3 WR Designs
+16
+
+
+===== PAGE 17 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 9: RB Routes Run Over Expectation per 100 Plays
+17
+
+
+===== PAGE 18 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 10: Targets Over Expectation per 100 of each Route by Route
+18
+
+
+===== PAGE 19 =====
+
+A PREPRINT - AUGUST 8, 2019
+Figure 11: Air Yards Over Expectation per 100 Routes
+19

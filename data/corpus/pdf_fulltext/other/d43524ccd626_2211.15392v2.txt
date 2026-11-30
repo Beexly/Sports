@@ -1,0 +1,4828 @@
+SOURCE: C:\Users\Garrett\Downloads\2211.15392v2.pdf
+NAME: 2211.15392v2.pdf
+SHA256: d43524ccd62609ee84619d24410b06bf2c859025cbcd3c419dd0817bdabbc960
+TOPIC: other
+PAGES_IN_MANIFEST: 50
+EXTRACTED_CHARS: 138337
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+arXiv:2211.15392v2  [math.RT]  6 Jan 2023
+THE DELANNOY CATEGORY
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Abstract. Let G be the group of all order-preserving self-maps of the real line. In previous
+work, the ﬁrst two authors constructed a pre-Tannakian category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) associated to G.
+The present paper is a detailed study of this category, which we name the Delannoy cate-
+gory. We classify the simple objects, determine branching rules to open subgroups, and give
+a combinatorial rule for tensor products. The Delannoy category has some remarkable fea-
+tures: it is semi-simple in all characteristics; all simples have categorical dimension ±1; and
+the Adams operations on its Grothendieck group are trivial. We also give a combinatorial
+model for Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) based on Delannoy paths.
+Contents
+1.
+Introduction
+1
+2.
+Generalities on oligomorphic groups
+6
+3.
+Automorphisms of the line
+12
+4.
+Simple representations
+16
+5.
+Invariants
+22
+6.
+Induction and restriction
+26
+7.
+Tensor products
+31
+8.
+Adams operations
+41
+9.
+The path model
+45
+References
+48
+1. Introduction
+Pre-Tannakian tensor categories provide a natural generalization of representation cate-
+gories of algebraic groups or supergroups. A topic of recent interest is to understand to what
+extent pre-Tannakian categories go beyond those coming from algebraic supergroups. An
+important theorem of Deligne [Del2] states that any pre-Tannakian category of moderate
+growth in characteristic zero comes from an algebraic supergroup, and there has been much
+work devoted to generalizing this result to positive characteristic [BE, BEO, Cou1, Cou2,
+CEO, CEOP, EHO, EO1, EOV, Ost]. Deligne [Del3] also introduced the ﬁrst examples of
+pre-Tannakian categories not associated to algebraic supergroups: the interpolation cate-
+gories Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(St), Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(GLt), Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(Ot); see [CO1, CO2, EAH, Har, Har2, Kno1, Kno2] for
+subsequent work.
+In recent work [HS], the ﬁrst two authors introduced a general construction of pre-
+Tannakian categories associated to oligomorphic groups with an appropriate measure. In the
+case of the inﬁnite symmetric group, this construction recovers Deligne’s category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(St).
+Date: January 6, 2023.
+1
+
+
+===== PAGE 2 =====
+
+2
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+The construction also applies to the oligomorphic group G = Aut(R, <) of order-preserving
+self-bijections of the real line. The resulting category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is a fundamentally new exam-
+ple of a tensor category: for example, in positive characteristic, it is the ﬁrst known example
+of a semi-simple pre-Tannakian category that is not of moderate growth. We note that [HS]
+is mostly concerned with developing the general theory of pre-Tannkian categories associated
+to oligomorphic groups, and proved little about Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) in particular.
+This paper is a detailed study of the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). We christen this the Delannoy
+category, for reasons that will be shortly apparent. Our results show that it is a remarkable
+object in possession of a number of features distinguishing it from other known pre-Tannakian
+categories. In the rest of the introduction, we brieﬂy describe what Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is, and then
+explain a number of our results about it.
+1.1. The Delannoy category. From here on, we ﬁx a ﬁeld k and write G for Aut(R, <).
+We now give a brief discussion of what Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is. We hope this provides the reader with
+enough of a sense of the category to appreciate our main results. A more detailed discussion
+of the construction of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is provided in §2 and §3.
+Let R(n) be the subset of Rn consisting of tuples (x1, . . . , xn) with x1 < · · · < xn. The
+group G acts transitively on R(n).
+We say that a function ϕ: R(n) →k is a Schwartz
+function if its level sets can be deﬁned by ﬁrst-order formulas using <, =, and ﬁnitely many
+real constants; equivalently, this means that the subgroup of G stabilizing ϕ is open, with
+respect to the natural topology on G.
+We deﬁne the Schwartz space C(R(n)) to be the
+k-vector space of all Schwartz functions.
+A concept of fundamental importance to this paper is integration with respect to Euler
+characteristic, as developed by Schapira and Viro (see, e.g., [Vir]).
+Precisely, if ϕ is a
+Schwartz function on R(n) that takes the values a1, . . . , ar then we deﬁne
+Z
+R(n) ϕ(x)dx =
+r
+X
+i=1
+ai · χc(ϕ−1(ai)),
+where χc is the Euler characteristic of compactly supported cohomology. For example, if
+ϕ ∈C(R) is the characteristic function of an open interval, its integral is −1.
+Suppose that Ψ is a Schwartz function on R(n) × R(m) (deﬁned in the obvious manner).
+We can then deﬁne an integral operator
+AΨ : C(R(m)) →C(R(n)),
+(AΨϕ)(x) =
+Z
+R(m) Ψ(x, y)ϕ(y)dy.
+The composition of two such integral operators is an integral operator of the same kind.
+We can use the above constructions to deﬁne a category Perm(G) of “permutation mod-
+ules.” The objects are formal direct sums of C(R(n))’s. The morphisms of basic objects are
+G-invariant integral operators. This category carries a symmetric tensor structure ⊗deﬁned
+on the basic objects by
+C(R(n)) ⊗C(R(m)) = C(R(n) × R(m)).
+The space R(n) × R(m) decomposes into G-orbits isomorphic to R(s) (for various s), and
+the right side above is deﬁned to be the corresponding sum of Schwartz spaces. The tensor
+category Perm(G) is rigid: in fact, every object is self-dual.
+The category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) of ﬁnite length objects in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is equivalent to the Karoubian
+envelope of Perm(G), and Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is equivalent to the ind-completion of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G); these
+
+
+===== PAGE 3 =====
+
+THE DELANNOY CATEGORY
+3
+Figure 1. The thirteen (2, 2)-Delannoy paths.
+statements rely on non-trivial results of [HS], but for the present purposes one can take
+them as deﬁnitions of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) and Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). As we have already indicated, Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) is a
+semi-simple pre-Tannakian tensor category; this is again a non-trivial result of [HS]. We
+emphasize that semi-simplicity holding in all characteristics is rather remarkable.
+1.2. The path model. Before stating our results, we give another description of the De-
+lannoy category that highlights the relevant combinatorics. This description is new to this
+paper, and developed in more detail in §9.
+An (n, m)-Delannoy path is a path in the plane from (0, 0) to (n, m) composed of steps of
+the form (1, 0), (0, 1), and (1, 1). The Delannoy number D(n, m) is the number of (n, m)-
+Delannoy paths, and the central Delannoy number D(n) is D(n, n). For example, D(2) = 13;
+see Figure 1. The Delannoy numbers are well-known in the literature; see, e.g., [BS].
+We introduce an algebra D(n), called the Delannoy algebra, which is modeled on Delannoy
+paths. The elements of D(n) are k-linear combinations of (n, n)-Delannoy paths; we write
+[p] for the basis element of D(n) corresponding to the path p. Suppose that p1, p2, and p3
+are three (n, n)-Delannoy paths. It turns out that there is at most one three-dimensional
+(n, n, n)-Delannoy path q whose three projections are p1, p2, and p3. We deﬁne
+ǫ(p1, p2, p3) =
+(
+(−1)ℓ(q)+ℓ(p3)
+if q exists
+0
+otherwise
+where ℓ(q) is the length of q. Multiplication in D(n) is then deﬁned by
+[p1] · [p2] =
+X
+p3
+ǫ(p1, p2, p3)[p3].
+This product is associative and unital. We show that D(n) is isomorphic to the endomor-
+phism algebra of C(R(n)) in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G); in particular, the dimension of this endomorphism alge-
+bra is the central Delannoy number D(n). The key point here is that G-orbits on R(n)×R(n)
+are naturally paremetrized by (n, n)-Delannoy paths; see Proposition 3.5.
+More generally, deﬁne D(n, m) to be the space spanned by (n, m)-Delannoy paths. A
+similar combinatorial rule to the above deﬁnes a composition
+D(n, m) × D(m, ℓ) →D(n, ℓ).
+We deﬁne a category with objects indexed by natural numbers and where the Hom sets are
+D(n, m). We show that the additive envelope of this category is Perm(G). We also explain
+how to construct the tensor product from the combinatorial point of view. See §9 for details.
+
+
+===== PAGE 4 =====
+
+4
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+1.3. Main results. Having given some sense of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), we now explain our results.
+(a) Classiﬁcation of simples. A weight is a word in the alphabet {•, ◦}. Given a weight
+λ of length n, we deﬁne a submodule Lλ of C(R(n)) by writing down an explicit family of
+Schwartz functions and taking the submodule they generate. We show that the Lλ’s are
+exactly the simple objects of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) (Theorem 4.3 and Corollary 4.12).
+(b) Decomposition of Schwartz space. We determine the simple decomposition of C(R(n))
+(Theorem 4.7). In particular, we ﬁnd that it has length 3n. This decomposition gives a
+representation-theoretic meaning to a classical formula for the central Delannoy number
+D(n) (Remark 4.9).
+(c) Projectors and dimension. Let λ be a weight of length n. From (b), it follows that
+Lλ has multiplicity one in C(R(n)). We determine the projection operator C(R(n)) →Lλ
+explicitly (Proposition 5.6). As a corollary, we compute the categorical dimension of Lλ:
+it is (−1)n (Corollary 5.7). It is a remarkable feature of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) that every simple object
+has dimension ±1. We do not know of any other “interesting” examples of pre-Tannakian
+category with this property.
+(d) Branching rules. Let G(0) ⊂G be the stabilizer of 0 ∈R, which is an open subgroup of
+G. There are induction and restriction operations between G and G(0). A thematic problem
+in this situation is to determine the branching rules, i.e., the simple decompositions of the
+induction or restriction of simple objects. We solve this problem completely. A convenient
+feature of the present situation is that G(0) is isomorphic to G × G, and so we know exactly
+what its irreducible representations are.
+To give a little more detail, we consider the induction
+IndG
+G×G(Lλ ⊠Lµ),
+and completely describe its decomposition into simples (Theorem 6.1); an interesting phe-
+nomenon here is that this induction always has length three. Similarly, we consider the
+restriction
+ResG
+G×G(Lλ),
+and completely determine its decomposition into simples (Theorem 6.9). We note that one
+can deduce the branching rules between G and any open subgroup from the G(0) case. The
+computation of restriction plays an especially important role in the remainder of the paper;
+see Example 6.11 for a demonstration of how it can be a powerful tool.
+(e) Tensor products. Another thematic problem throughout representation theory is to
+describe the tensor product of irreducible representations. We solve this problem completely
+for Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). Precisely, given weights λ and µ, we consider the tensor product
+Lλ ⊗Lµ
+and give an explicit combinatorial rule for its simple decomposition (Theorem 7.2). Roughly
+speaking, the simples that appear are indexed by weights obtained by shuﬄing the words
+λ and µ; however, in these shuﬄes we allow letters to collide, and there are some rules for
+what happens in this case.
+(f) The Grothendieck group. Let K be the Grothendieck group of the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G).
+We let aλ ∈K be the class of the simple Lλ; these elements form a Z-basis for K. The tensor
+product on Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) endows K with the structure of a commutative ring. The restriction
+functor
+Res: Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G(0)) ∼= Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G × G)
+
+
+===== PAGE 5 =====
+
+THE DELANNOY CATEGORY
+5
+deﬁnes a (non-co-commutative) co-multiplication on K.
+We show that this gives K the
+structure of a Hopf algebra (see §6.3). The Grothendieck group K carries a natural ascending
+ﬁltration, which is compatible with the Hopf algebra structure. We show that the associated
+graded is isomorphic (as a Hopf algebra) to the shuﬄe algebra (see §7.6). In particular, we
+ﬁnd that K ⊗Q is a polynomial ring on the aλ where λ is a Lyndon word (Corollary 7.21).
+(f) Adams operations. The Grothendieck group K naturally carries the structure of a
+λ-ring, and thus admits Adams operations ψn. We prove that these operations are trivial,
+i.e., ψn is the identity for all n (Theorem 8.2); this implies that K is a binomial ring (Corol-
+lary 8.3). As a consequence, it is particularly easy to compute the action of Schur functors
+on Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) (see §8.5). The triviality of all Adams operations is another remarkable feature
+of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G): the only semi-simple pre-Tannakian categories we know with this property are
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(Gn) with n ∈N, and Czenky has recently shown that ψ2 is non-trivial in any non-trivial
+symmetric fusion category of characteristic̸ = 2 [Cze, Theorem 4.8].
+(g) The path model. As stated above, we show that Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is equivalent to a category
+deﬁned using the combinatorics of Delannoy paths (Theorem 9.7).
+1.4. Connection to other work. This paper relates to a few other topics.
+• Representations of other oligomorphic groups, such as the inﬁnite symmetric group,
+coincide with Deligne’s interpolation categories. There is a substantial literature on
+them, such as [CO1, CO2, Del1, Del2, Del3, EAH, Har, Har2, Kno1, Kno2].
+• Let OI be the category of ﬁnite totally ordered sets and monotonic injections. There
+is a natural functor OIop →Perm(G) given on objects by [n] 7→C(R(n)). It follows
+that OI-modules, i.e., functors OI →Vec, are closely related to Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). These have
+been studied in [GL, GS, PSS, SS1].
+• This paper studies a modiﬁed notion of representation for the group G. Ordinary
+representations of G have been studied in [DLLX, Nek, Tsa].
+• The category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is closely connected to the combinatorics of Delannoy paths.
+These have been studied extensively in the literature, e.g., [BS, Cov, CDNS, OEIS,
+Sul1, Sul2, Tar].
+1.5. Outline. We give an outline of the paper:
+• In §2, we brieﬂy review the general theory developed in [HS].
+• In §3, we specialize the discussion from §2 to the case of Aut(R, <).
+• In §4, we classify the simple objects of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), and determine the simple decompo-
+sition of the Schwartz space C(R(n)).
+• In §5, we analyze the invariant spaces of simple objects under open subgroups, de-
+termine the projection operator from C(R(n)) to Lλ, and compute the categorical
+dimension of Lλ.
+• In §6, we study the induction and restriction operations between G and its open
+subgroup G(0) ∼= G × G. We also show that K is a Hopf algebra.
+• In §7, we give a combinatorial rule for the tensor product in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) and show that
+gr(K) is isomorphic to the shuﬄe algebra.
+• In §8, we prove that the Adams operations are trivial on the Grothendieck group.
+• In §9, we discuss the path model for Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G).
+1.6. Notation. We list some of the important notation here:
+k : the coeﬃcient ring (usually a ﬁeld)
+
+
+===== PAGE 6 =====
+
+6
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+1 : unit object of a tensor category (e.g., the trivial representation)
+1 : the one-point set
+D(n, m) : the (n, m)-Delannoy number (see §1.2)
+C(X) : the Schwartz space of X (see §2.2)
+Perm(G) : the category of permutation modules (see §2.3)
+A(G) : the completed group algebra of G (see §2.4)
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) : the category of smooth A(G)-modules (see §2.4)
+G : the group Aut(R, <) (from §3 onwards)
+G(A) : the subgroup of G ﬁxing the set A pointwise
+R(n) : the set of x ∈Rn with x1 < · · · < xn (see §3.1)
+vol(X) : the volume of X under the principal measure (see §3.2)
+G : another notation for A(G) (more or less; see §3.3)
+K : the Grothendieck group of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) (see §3.5)
+res : the restriction map on K (see §3.5)
+ind : the induction map on K (see §3.5)
+λ : a weight, i.e., a word in the alphabet {•, ◦} (see §4.1)
+Lλ : the simple of weight λ (see Deﬁnition 4.2)
+aλ : the class in K of the simple Lλ (see Deﬁnition 4.2)
+⊙: the concatenation product on K (see §4.6)
+λ[i, j] : a substring of λ (see §6.2)
+π(n) : the length n weight with all letters • (see §7.2)
+Acknowledgments. We thank Jordan Ellenberg, Victor Ostrik, and David Treumann for
+helpful discussions. We also thank Jeremy Miller, Peter Patzt, and Andrew Putman for
+organizing the conference “Stability in Topology, Arithmetic, and Representation Theory”
+at Purdue in March 2022, at which this project was conceived. NS was supported in part
+by NSF grant DMS-2000093.
+2. Generalities on oligomorphic groups
+In this section, we review the construction and basic properties of the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) for
+a general oligomorphic group G. This discussion is a summary of the main points of [HS],
+except for §2.5, which is new.
+2.1. Oligomorphic groups. An oligomorphic group is a pair (G, Ω) consisting of a group
+G and a set Ωequipped with a faithful action of G such that G has ﬁnitely many orbits on
+Ωn for all n. For a ﬁnite subset A of Ω, let G(A) be the subgroup of G ﬁxing each element
+of A. The G(A)’s form a neighborhood basis for a topology on G. This topology has the
+following three properties [HS, Proposition 2.4]:
+(a) It is Hausdorﬀ.
+(b) It is non-archimedean: open subgroups form a neighborhood basis of the identity.
+(c) It is Roelcke precompact: if U and V are open subgroups then U\G/V is ﬁnite.
+An admissible group is a topological group satisfying (a), (b), and (c). Thus every oligo-
+morphic group comes with an admissible topology.
+Although we are most interested in
+oligomorphic groups, our constructions depend only on the topology and not the particular
+set Ω. For this reason, it is most natural to work with admissible groups.
+Let G be an admissible group. We say that an action of G on a set is smooth if every
+stabilizer is open. We use the term G-set for a set equipped with a smooth action of G. We
+
+
+===== PAGE 7 =====
+
+THE DELANNOY CATEGORY
+7
+say that a G-set is ﬁnitary if it has ﬁnitely many orbits. See [HS, §2.3] for basic properties
+of G-sets.
+We deﬁne a ˆG-set to be a set X equipped with a smooth action of some open subgroup
+of G, which we call the group of deﬁnition of X. Shrinking the group of deﬁnition does
+not change the ˆG-set. The notion of ﬁnitary is well-deﬁned for ˆG-sets. The symbol ˆG does
+not have any rigorous meaning on its own, but intuitively we think of ˆG as an inﬁnitesimal
+neighborhood of the identity in G. See [HS, §2.5] for additional details.
+Example 2.1. Any ﬁnite group is admissible, under the discrete topoogy.
+□
+Example 2.2. Let S be the inﬁnite symmetric group, i.e., the group of all permutations of
+Ω= {1, 2, . . .}. This is oligomorphic. Let S(n) be the subgroup of S ﬁxing each of 1, . . . , n.
+The open subgroups of S are those that contain some S(n); in fact, every open subgroup
+is conjugate to one of the form H × S(n), where H is a subgroup of the ﬁnite symmetric
+group Sn [HS, Proposition 15.1]. The ˆS-subsets of Ωare the ﬁnite and coﬁnite subsets.
+More generally, the ˆS-subsets of Ωn are those that can be deﬁned by a ﬁrst-order formula
+using using equality and ﬁnitely many constants.
+□
+Example 2.3. Many oligomorphic groups can be constructed using Fra¨ıss´e limits; for in-
+stance, the automorphism group of the Rado graph is oligomorphic. See [HS, §6.2] for a
+quick summary, and [Cam] for a detailed treatment.
+□
+2.2. Measures and integration. Fix an admissible group G and a commutative ring k.
+We now come to a key concept introduced in [HS, §3.1]:
+Deﬁnition 2.4. A measure for G valued in k is a rule µ that assigns to every ﬁnitary ˆG-set
+a quantity µ(X) in k such that the following axioms hold (in which X and Y denote ﬁnitary
+ˆG-sets):
+(a) Isomorphism invariance: µ(X) = µ(Y ) if X ∼= Y .
+(b) Normalization: µ(1) = 1, where 1 is the one-point ˆG-set.
+(c) Conjugation invariance: µ(Xg) = µ(X), where Xg is the conjugate of the ˆG-set X
+by g ∈G (see [HS, §2.5] for the deﬁnition of Xg).
+(d) Additivity: µ(X ∐Y ) = µ(X) + µ(Y ).
+(e) Multiplicativity in ﬁbrations: if X →Y is a map of transitive U-sets, for some open
+subgroup U, with ﬁber F (over some point) then µ(X) = µ(F) · µ(Y ).
+□
+We note that a measure automatically satisﬁes µ(X × Y ) = µ(X) · µ(Y ). See [HS, §3.1]
+for additional details. There is a universal measure valued in a ring Θ(G). To construct
+Θ(G), start with the polynomial ring in symbols [X], where X is a ﬁnitary G-set (up to
+isomorphism), and impose relations corresponding to (b)–(e) above. See [HS, §4] for details.
+Computing Θ(G) is an important (and often diﬃcult) problem.
+Suppose now that we have a measure µ for G valued in k. We then obtain a theory of
+integration, as follows. Let X be a ˆG-set. We say that a function ϕ: X →k is smooth if
+it is invariant under some open subgroup of G (contained in the group of deﬁnition for X)
+and we say ϕ has ﬁnitary support if its support is a ﬁnitary ˆG-set. A Schwartz function on
+X is smooth k-valued functions on X with ﬁnitary support, and the space of all Schwartz
+functions is called Schwartz space and denoted C(X).
+Given a Schwartz function ϕ, let
+c1, . . . , cn be the distinct non-zero values it attains, and let Ai = ϕ−1(ci). We deﬁne the
+
+
+===== PAGE 8 =====
+
+8
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+integral of ϕ by
+Z
+X
+ϕ(x)dx =
+n
+X
+i=1
+ciµ(Ai).
+Integration deﬁnes a k-linear map C(X) →k. See [HS, §3.3] for more details.
+If f : X →Y is a smooth map of ˆG-sets then there is an associated push-forward map
+f∗: C(X) →C(Y ) given by integrating over ﬁbers. This satisﬁes the expected properties,
+e.g., if g : Y →Z is a second map then (gf)∗= g∗f∗. If X and Y are themselves ﬁnitary, then
+there is also a pull-back map f ∗: C(Y ) →C(X). See [HS, §3.4] for more on push-forwards.
+Example 2.5. A ﬁnite group G admits a unique Z-valued measure via µ(X) = #X. This
+identiﬁes Θ(G) with Z.
+□
+Example 2.6. For each complex number t, there is a unique C-valued measure µt for S
+with the property that µt(Ω) = t. This measure satisﬁes µt(Ω(n)) =
+ t
+n
+
+, where Ω(n) denotes
+the set of n-element subsets of Ω. A Schwartz function ϕ: Ω→C is simply one that is
+eventually constant. If ϕ(n) = a for all n > N then
+Z
+Ω
+ϕ(x)dx = (t −N)a +
+N
+X
+i=1
+ϕ(i).
+The ring Θ(G) is identiﬁed with the ring of integer-valued polynomials; in particular, the µt
+account for all complex measures. See [HS, §15] for more details on this case.
+□
+2.3. Permutation representations. Fix an admissible group G and a k-valued measure
+µ. If X and Y are ﬁnitary ˆG-sets, a Y × X-matrix A is a Schwartz function A: Y × X →k.
+We write MatY,X for the space of all Y × X matrices. We also write MatX for MatX,X, and
+VecX for MatX,1. If A is a Z × Y matrix and B is a Y × X matrix, we deﬁne the product
+matrix AB to be the Z × X matrix given by
+AB(z, x) =
+Z
+Y
+A(z, y)B(y, x)dy.
+Matrix multiplication gives MatX the structure of an associative and unital ring; the identity
+element is the identity matrix IX, which is simply the characteristic function of the diagonal.
+Much of ordinary linear algebra can be generalized to this setting; see [HS, §7] for details.
+We now introduce the category of “permutation modules” Perm(G); we refer to [HS, §8]
+for details. The category is deﬁned as follows:
+• The objects are VecX, for X a ﬁnitary G-set.
+• A morphism VecX →VecY is a G-invariant Y × X matrix.
+• Composition is given by matrix multiplication.
+The category Perm(G) depends on the measure µ, even though this is absent from the
+notation. The category Perm(G) is naturally k-linear. It is also additive: we have
+VecX ⊕VecY = VecX∐Y .
+The structure maps here are given by the usual projection matrices.
+The category Perm(G) carries a natural monoidal structure ⊗. On objects, it is given by
+VecX ⊗VecY = VecX×Y .
+
+
+===== PAGE 9 =====
+
+THE DELANNOY CATEGORY
+9
+On morphisms, it is given by the usual Kronecker product of matrices. The monoidal unit
+is 1 = Vec1. This monoidal structure is naturally symmetric; the symmetric structure is
+induced by the symmetric structure on the category of G-sets.
+The tensor category Perm(G) is rigid. Every object is self-dual. The evaluation and co-
+evaluation morphisms for VecX are both given by the characteristic function of the diagonal.
+The categorical trace of a morphism A ∈MatG
+X,X is the “usual” matrix trace
+Z
+X
+A(x, x)dx.
+In particular, the categorical dimension of VecX is µ(X). (See [EGNO, §4.7] for the deﬁnition
+of categorical trace and dimension.)
+Example 2.7. If G is a ﬁnite group then Perm(G) is equivalent the usual category of
+permutation G-modules.
+□
+2.4. General representations. Let G and µ be as above. The category Perm(G) is typi-
+cally not abelian. We now explain how we can produce an abelian representation category
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), which is well-behaved in certain circumstances.
+The completed group algebra of G, denoted A(G), is the inverse limit of the Schwartz
+spaces C(G/U) over open subgroups U. Convolution endows A(G) with the structure of an
+associative and unital algebra; see [HS, §10.3]. The algebra structure on A(G) depends on
+the measure µ, even though it is absent from the notation. An A(G)-module M is called
+smooth if for every element x there is an open subgroup U such that the action of A(G) on x
+factors through C(G/U). We deﬁne Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) to be the full subcategory of ModA(G) spanned
+by smooth modules. The category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is always a Grothendieck abelian category.
+In order for Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) to be well-behaved, we must make some assumptions on the measure
+µ. We say that µ regular if µ(X) is a unit in k for every transitive G-set X, and quasi-regular
+if there is an open subgroup U of G such that µ|U is regular. The measure µt in Example 2.6
+is quasi-regular for all t, and regular if and only if t̸ ∈N. There is another condition on
+measures used in [HS] called normal, which is weaker than quasi-regular, but we will not
+need it here. We assume in the following discussion that µ is quasi-regular.
+The most important objects of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) are the Schwartz spaces C(X), where X is a G-set.
+The A(G)-module structure on C(X) is deﬁned via convolution; see [HS, Proposition 10.11].
+The Schwartz spaces C(X) have a mapping property [HS, Corollary 11.19], and every object
+of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is a quotient of some C(X) [HS, Proposition 11.14]. There is a functor
+Φ: Perm(G) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G),
+VecX 7→C(X)
+that is fully faithful [HS, Proposition 11.12]. Note that VecX and C(X) are the same vector
+space; we use diﬀerent notation to emphasize that C(X) is thought of in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G).
+Although we will not precisely deﬁne the completed group algebra or its action on C(X),
+we can give a direct description of submodules of C(X). Let ϕ belong to C(X), and suppose
+that ϕ is invariant under the open subgroup U ⊂G. Given ψ ∈C(G/U), we deﬁne ψ ∗ϕ to
+be the function on X given by
+(ψ ∗ϕ)(x) =
+Z
+G/U
+ψ(g)ϕ(g−1x)dg.
+We then have the following criterion: a k-subspace V of C(X) is an A(G)-submodule if
+and only if it is closed under the above convolutions, i.e., given ϕ ∈V that is U-invariant
+
+
+===== PAGE 10 =====
+
+10
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+and ψ ∈C(G/U) the element ψ ∗ϕ belongs to V . This also describes how to form the
+A(G)-submodule of C(X) generated by a set of elements (take all such convolutions).
+Since the Schwartz spaces generate Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), there is at most one symmetric monoidal
+structure on Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) that is compatible with Φ and co-continuous in each variable. Such a
+symmetric monoidal structure is constructed in [HS, Theorem 12.9], and we denote it by ⊗.
+It satisﬁes C(X) ⊗C(Y ) = C(X × Y ) for arbitrary G-sets X and Y .
+In fact, ⊗satisﬁes a mapping property: giving a map from M ⊗N is equivalent to giving
+a G-equivariant bilinear map from M × N that commutes with certain integrals; see [HS,
+§12.2]. This permits us to give a more concrete description of the self-duality of C(X): the
+pairing C(X) ⊗C(X) →1 is induced from the bilinear form
+⟨, ⟩: C(X) × C(X) →k,
+⟨ϕ, ψ⟩=
+Z
+X
+ϕ(x)ψ(x)dx.
+This pairing will be used several times throughout this paper.
+Remark 2.8. We warn the reader that the forgetful functor from Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) to k-modules
+is not monoidal. For example, C(X) ⊗C(X) = C(X × X), which is typically larger than
+C(X) ⊗k C(X) since one usually cannot express the characteristic function of the diagonal
+as a ﬁnite sum of pure tensors. One should think of C(X) ⊗C(Y ) as a kind of completion of
+the algebraic tensor product.
+□
+We recall the following general deﬁnition:
+Deﬁnition 2.9. Suppose k is a ﬁeld. We say that a k-linear symmetric monoidal category
+C is pre-Tannakian if it is abelian, all objects have ﬁnite length, all Hom spaces are ﬁnite
+dimensional, all objects have duals, and EndC(1) = k, where 1 is the unit object.
+□
+The following is the most important general theorem on the structure of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). It uses
+the somewhat technical condition Property (P) on the measure µ. This property essentially
+means that µ is valued in a subring of k that maps to enough ﬁelds of positive characteristic.
+Since the property holds in all cases of interest to this paper, we do not bother to explain it
+in detail; see [HS, Deﬁnition 7.17] for details.
+Theorem 2.10 ([HS, Theorem 13.2]). Assume that k is a ﬁeld, µ is quasi-regular, and
+Property (P) holds.
+(a) Every object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is the union of its ﬁnite length subobjects.
+(b) The category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) of ﬁnite length objects is pre-Tannakian.
+(c) If µ is regular then Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) is semi-simple.
+Remark 2.11. One can view part (c) above as an analogue of Maschke’s theorem.
+□
+As a corollary of the theorem, we ﬁnd that in the regular case one can abstractly recover
+the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) without going through the completed group algebra:
+Corollary 2.12. If µ is regular and k is a ﬁeld then Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) is the Karoubian envelope of
+Perm(G).
+2.5. Induction and restriction. Let G be an admissible group equipped with a quasi-
+regular measure µ, and let U be an open subgroup of G. The measure µ restricts to a
+quasi-regular measure on U [HS, Proposition 3.23], and there is a restriction functor [HS,
+§10.5]
+ResG
+U : Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(U).
+
+
+===== PAGE 11 =====
+
+THE DELANNOY CATEGORY
+11
+This functor is simply restriction of scalars along the natural homomorphism A(U) →A(G).
+We now discuss induction (which was not treated in [HS]). Let N be an object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(U).
+We deﬁne IndG
+U(N) to be the space of all functions ϕ: G →N satisfying the following two
+conditions:
+• ϕ is left U-equivariant, i.e., ϕ(ug) = uϕ(g) for all u ∈U and g ∈G
+• ϕ is right G-smooth, i.e., there is an open subgroup V of G such that ϕ(gv) = ϕ(g)
+for all v ∈V and g ∈G.
+Given a ∈A(G) and ϕ ∈IndG
+U(N), we deﬁne a function aϕ: G →N by
+(aϕ)(g) =
+Z
+G/V
+aV (h)ϕ(gh)dh,
+where V is an open subgroup of G for which ϕ is right invariant. (Here aV is the component
+of a in C(G/V ); recall that A(G) is the inverse limit of these spaces.) The function aϕ is
+well-deﬁned (i.e., independent of the choice of V ), and belongs to IndG
+U(N); furthermore,
+this construction deﬁnes on IndG
+U(N) the structure of a smooth A(G)-module. We omit the
+veriﬁcation of these statements. We call IndG
+U(N) the induction of N from U to G. One
+easily sees that induction deﬁnes an additive functor
+IndG
+U : Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(U) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G).
+The following proposition gives its main properties.
+Proposition 2.13. We have the following:
+(a) The induction functor is both left and right adjoint to the restriction functor.
+(b) The induction functor is continuous and co-continuous (and thus exact).
+(c) For a U-set X, we have IndG
+U(C(X)) = C(IG
+U (X)), where IG
+U (X) = G ×U X is the
+induction of the U-set X to G.
+Proof. (a) Let M and N be objects of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) and Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(U) respectively.
+To show that
+induction is right adjoint to restriction, we must give a natural isomorphism
+Hom(M, IndG
+U(N)) = Hom(ResG
+U(M), N).
+Suppose α: M →IndG
+U(N) is given. We deﬁne α′: ResG
+U(M) →N by α′(m) = α(m)(1),
+where the right side indicates the value of the function α(m) at 1 ∈G. Now suppose that
+β : ResG
+U(M) →N is given. We deﬁne β′: M →IndG
+U(N) by β′(m)(g) = β(gm). We leave
+to the reader the veriﬁcation that these constructions are well-deﬁned and mutually inverse.
+To show that induction is left adjoint to restriction, we must give a natural isomorphism
+Hom(IndG
+U(N), M) = Hom(N, ResG
+U(M)).
+Suppose α: IndG
+U(N) →M is given. We deﬁne α′: N →ResG
+U(M) by α′(n) = α(γn), where
+γn : G →N is the function deﬁned by
+γn(g) =
+(
+gn
+if g ∈U
+0
+otherwise
+Now suppose that β : N →ResG
+U(M) is given. We deﬁne β′: IndG
+U(N) →M by β′(ϕ) =
+R
+G/U gϕ(g−1)dg, where here we are integrating a module-valued function (see [HS, §11.9]).
+We again leave the necessary veriﬁcations to the reader.
+(b) This follows from (a) and general properties of adjoints.
+
+
+===== PAGE 12 =====
+
+12
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+(c) Let M be an object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). We have
+HomA(G)(IndG
+U(C(X)), M) = HomA(U)(C(X), M) = HomU(X, M)
+= HomG(IG
+U (X), M) = HomA(G)(C(IG
+U (X)), M).
+In the ﬁrst step, we used (a); in the second, the mapping property for Schwartz space; in the
+third, adjunction for IG
+U (at the G-set level); and in the fourth, the property for Schwartz
+space again. The result now follows from Yoneda’s lemma.
+□
+There is one more general fact about induction we require, namely, the projection formula:
+Proposition 2.14. Let M and N be objects of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) and Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(U) respectively. Then there
+is a natural isomorphism
+IndG
+U(ResG
+U(M) ⊗N) ∼= M ⊗IndG
+U(N)
+Proof. This can be deduced from general considerations (see, e.g., [Hrg, Proposition 4.6]),
+but we will give a direct argument. There is a natural map (from the left side to the right
+side) coming from adjunctions; we must show that it is an isomorphism. Since all functors
+involved are right exact, it suﬃces (by choosing presentations) to verify this when M = C(X)
+and N = C(Y ), where X and Y are G- and U-sets. This follows from the projection formula
+at the set level, i.e., we have a natural isomorphism of G-sets
+IG
+U (RG
+U(X) × Y ) = X × IG
+U (Y ),
+where RG
+U is the restriction functor from G-sets to U-sets.
+□
+3. Automorphisms of the line
+In this section, we introduce the main group of interest: the automorphism group of the
+line. We recall some results about this case from [HS], and develop some additional basic
+theory.
+3.1. The group. Let G = Aut(R, <) be the group of all order-preserving bijections R →R.
+The symbol G will denote this group for the remainder of the paper. It is easy to see that
+G is oligomorphic with respect to its action on R.
+Let R(n) denote the set of n-element subsets of R. We identify R with the subset of
+Rn consisting of tuples (x1, . . . , xn) satisfying x1 < x2 < · · · < xn. One easily sees that G
+acts transitively on R(n). For a ∈R(n), we let G(a) denote the subgroup of G consisting of
+elements that ﬁx each ai (which is equivalent to ﬁxing the set a). Recall that a subgroup of
+G is open if it contains some G(a). In fact:
+Proposition 3.1. Every open subgroup of G is of the form G(a) for some a ∈R(n) and
+n ∈N.
+Proof. See [HS, Proposition 17.1].
+□
+Corollary 3.2. Every transitive G-set1 is isomorphic to R(n), for some n.
+1Recall our convention that “G-set” means “set with a smooth G-action.”
+
+
+===== PAGE 13 =====
+
+THE DELANNOY CATEGORY
+13
+For an open interval I ⊂R, let GI be the group of order-preserving bijections I →I.
+Choosing an order-preserving bijection i: I →R yields an isomorphism f : GI →G of
+topological groups. Diﬀerent choices of i lead to diﬀerent choices of f; however, the various
+f’s only diﬀer by an inner automorphisms of G. Thus we have a well-deﬁned identiﬁcation
+GI ∼= G up to inner automorphisms.
+For a ∈R(n), the set R \ a is a disjoint union of n+ 1 open intervals I0, . . . , In. The group
+G(a) preserves these intervals, and so there is an induced homomorphism
+G(a) →GI0 × · · · × GIn.
+One easily sees that this map is an isomorphism of topological groups. Thus G(a) is isomor-
+phic to Gn+1. This self-similarity present in the structure of G will play an important role
+in its representation theory.
+Since GI is isomorphic to G, Corollary 3.2 implies that every transitive GI-set is isomorphic
+to I(n) for some n. Combined with the above classiﬁcation and description of open subgroups
+of G, we obtain the following description of ˆG sets:
+Proposition 3.3. Every ﬁnitary ˆG-set is a ﬁnite union of sets of the form I(n1)
+1
+×· · ·×I(nr)
+r
+where the Ii are open intervals in R and the ni are natural numbers.
+3.2. Measure and integration. Let k be a commutative ring. By [HS, Theorem 17.7], the
+group G admits a unique k-valued measure µ satisfying
+µ(I(n1)
+1
+× · · · × I(nr)
+r
+) = (−1)n1+···+nr,
+where the Ii’s are disjoint open intervals of R and the ni’s are natural numbers. For a general
+ˆG-set X, we have µ(X) = χc(X), where χc is compactly supported Euler characteristic; one
+can deﬁne χc(X) by appealing to Proposition 3.3. Since µ(R(n)) = (−1)n, it follows that
+the measure µ is regular. We refer to µ as the principal measure on G, and it is the only
+measure for G that we will use. In what follows, we simply write vol(X) in place of µ(X),
+and we no longer use the symbol µ for a measure.
+Integration with respect to the principal measure, as deﬁned in §2.2, is essentially the
+Euler calculus of Schapira and Viro (see, e.g., [Vir]). Here are some important examples of
+integrals:
+Z
+R
+δp(x)dx = 1,
+Z
+R
+1(p,q)(x)dx = −1,
+Z
+R
+1(p,q](x)dx = 0.
+Here p < q are real numbers, δp is the point mass at p, and 1X is the characteristic function
+of the set X.
+Remark 3.4. The group G admits essentially four measures in total; more precisely, the
+universal ring Θ(G) (discussed after Deﬁnition 2.4) is isomorphic to Z4 [HS, Theorem 17.7].
+The three non-principal measures are not quasi-regular though.
+□
+3.3. Representation categories. We now come to the main object of study of this paper:
+the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), taken with respect to the principal measure on G over the ﬁeld k. One
+can consider this category over a general commutative ring, but we conﬁne our attention to
+the ﬁeld case. As discussed in §2.4, Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is a semi-simple Grothendieck abelian category
+equipped with a tensor product ⊗, and the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) of ﬁnite length objects is
+pre-Tannakian.
+Associated to each G-set X, we have the Schwartz space C(X) in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). By the classiﬁ-
+cation of transitive G-sets (Corollary 3.2), C(X) decomposes into a direct sum of C(R(n))’s.
+
+
+===== PAGE 14 =====
+
+14
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+1
+2
+3
+4
+5
+6
+7
+Figure 2. An illustration of the proof of Proposition 3.5, with x
+=
+(1, 2, 3, 5, 6) and y = (3, 4, 6, 7). The solid red dots are placed at lone xi’s,
+the open blue circles at lone yj’s, and yellow squares at points that are both
+of the form xi and yj.
+Thus every simple object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is a summand of some C(R(n)). The Schwartz spaces
+C(R(n)) will play a central role in our analysis of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G).
+We introduce one additional piece of notation/terminology: we use the term “G-module”
+or “representation of G” (or similar) for objects of the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), and “G-map” (or
+similar) for morphisms in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). Thus G is essentially synonymous with the completed
+group algebra A(G), with the convention that “G-module” means “smooth module over
+A(G).”
+This terminology makes the language closer to classsical representation theory,
+which we ﬁnd helpful.
+3.4. Orbits on products. We now arrive at the connection between Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) and Delannoy
+paths. For the moment, we establish a simple bijection; in §9, we will ﬁnd deeper connections.
+Proposition 3.5. The G-orbits on R(n)×R(m) are naturally in bijective correspondence with
+(n, m)-Delannoy paths. In particular, the number of orbits is the Delannoy number D(n, m).
+Proof. Let (x, y) be an element of R(n) × R(m). We associate to (x, y) an (n, m)-Delannoy
+path p(x, y) as follows. Put a red dot on the real line at each xi and a blue dot at each yj; a
+red and blue dot at the same point make a yellow dot. Now start in the plane at (0, 0) and
+read the real line from −∞to ∞. Whenever a red dot is encountered, take a (1, 0) step; for
+blue dots, take a (0, 1) step; and for yellow, a (1, 1) step. The resulting path is p(x, y). See
+Figure 2 for an example.
+Let (x′, y′) be a second element of R(n) × R(m). It is clear that if (x, y) and (x′, y′) belong
+to the same G-orbit then p(x, y) = p(x′, y′). Conversely, suppose that p(x, y) = p(x′, y′).
+Regarding x and y as subsets of R size n and m, let z be their union; similarly, let z′ be the
+union of x′ and y′. The cardinality of z is the length (=number of steps) of the path p(x, y),
+and similarly for z′. We thus see that z and z′ have the same cardinality, say ℓ. Since G acts
+transitively on R(ℓ), there is g ∈G such that gz = z′, i.e., gzr = z′
+r for all 1 ≤r ≤ℓ. Now,
+whether zr is an xi, yj, or both can be determined from p(x, y). Since p(x, y) = p(x′, y′), it
+follows that gx = x′ and gy = y′, and so (x, y) and (x′, y′) are in the same orbit.
+□
+Corollary 3.6. We have
+dim HomG(C(R(n)), C(R(m))) = D(n, m).
+Proof. Recall that G-maps C(R(n)) →C(R(m)) are given by G-invariant R(m)×R(n) matrices.
+Thus the space of maps is isomorphic to the space of k-valued functions on the orbit space
+G\(R(m) × R(n)), and so the result follows.
+□
+Remark 3.7. The G-orbits on R(n1) × · · · × R(nd) can similarly be parametrized by d-
+dimensional Delannoy paths, as deﬁned in §9.1.
+□
+
+
+===== PAGE 15 =====
+
+THE DELANNOY CATEGORY
+15
+3.5. The Grothendieck group. Let K be the Grothendieck group of the category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G).
+For a ﬁnite length G-representation V , we let [V ] denote its class in K. Classes of the form
+[V ] are called eﬀective. The classes [V ], with V a simple representation, form a basis of K;
+we will explicitly describe this basis in Corollary 4.13 below. We now explain a number of
+features of K.
+(a) The unit class. We let 1 ∈K be the class of the trivial representation.
+(b) The ring structure. The tensor product ⊗on Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) induces a product on K, which
+we call the standard product. (We use this term to distinguish it from two other products
+discussed below: the induction and concatenation products.) Under the standard product,
+K is an associative, unital, and commutative ring; the unit element is 1.
+(c) The Hom pairing. We let
+⟨, ⟩: K × K →Z
+be the Hom pairing, deﬁned on eﬀective classes by
+⟨[V ], [W]⟩= dimk HomG(V, W).
+It is symmetric since Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is semi-simple. The classes of simple objects form an orthogonal
+basis; in fact, it follows from Theorem 4.3 that the simples are absolutely simple and so the
+classes of simples form an orthonormal basis.
+(d) Induction and restriction. Let G(0) ⊂G be the stabilizer of the point 0 ∈R. By
+deﬁnition, G(0) is an open subgroup of G. We thus have functors
+Ind: Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G(0)) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G),
+Res: Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G(0))
+as in §2.5.
+The group G(0) is isomorphic to G × G, and so the Grothendieck group of
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G(0)) is isomorphic to K ⊗K. The above functors therefore induce additive maps
+ind: K ⊗K →K,
+res: K →K ⊗K.
+These maps are associative and co-associative, respectively (see below). The product ind is
+not unital or commutative. We will see that res is co-unital, but it is not co-commutative.
+We note that res is a ring homomorphism (with respect to the standard product), since Res
+is a tensor functor.
+[We brieﬂy sketch a proof of associativity. Let G(0, 1) ⊂G be the stabilizer of {0, 1} ∈
+R(2), which is isomorphic to G×G×G. Induction from G(0, 1) to G deﬁnes a map K⊗K⊗K →
+K. One can factor this induction in two ways: ﬁrst induce from G(0, 1) to G(0), and then
+to G; or ﬁrst induce to G(1), and then to G. These equivalent factorizations prove that ind
+is associative. We note that associativity also follows from our explicit computation of ind
+in Theorem 6.1.]
+(e) Frobenius reciprocity. For x, y, z ∈K, we have
+⟨ind(x ⊗y), z⟩= ⟨x ⊗y, res(z)⟩.
+On the right side, ⟨, ⟩is the Hom pairing on K⊗K, which is simply the tensor product of the
+Hom pairing on K with itself. This follows from Frobenius reciprocity at the representation
+level, as discussed in §2.5.
+(f) The projection formula. For x, y, z ∈K, we have
+ind(res(x) · (y ⊗z)) = x · ind(y ⊗z).
+This follows from Proposition 2.14.
+
+
+===== PAGE 16 =====
+
+16
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+(g) Mackey theory. For x, y ∈K, we have
+res(ind(x ⊗y)) = x ⊗y + ind1,2(x ⊗res(y)) + ind2,3(res(x) ⊗y),
+where ind1,2 denotes the induction product on the ﬁrst two tensor factors. Since we will not
+use this formula, we omit the proof.
+(h) The ﬁltration. We let K≤n be the Z-submodule of K spanned by the simple classes
+appearing in C(R(m)) for some 0 ≤m ≤n; see Remark 4.14 for an explicit basis of K≤n.
+The K≤n deﬁne an increasing exhaustive ﬁltration of K. This ﬁltration is compatible with
+multiplication in the sense that
+K≤n · K≤m ⊂K≤n+m.
+Indeed, if N and M are simple G-submodules of C(R(n)) and C(R(m)) then N ⊗M is a
+G-submodule of
+C(R(n)) ⊗C(R(m)) = C(R(n) × R(m)),
+and R(n) × R(m) decomposes into orbits of the form R(s) with s ≤n + m. The ﬁltration is
+also compatible with the co-multiplication res, in the sense that
+res(K≤n) ⊂
+X
+i+j=n
+K≤i ⊗K≤j.
+One can prove this directly by examining the restriction of C(R(n)), or deduce it from our
+explicit computation of res in Theorem 6.9.
+(i) Other structure. There is some other structure on K that we are not yet ready to deﬁne
+in detail, but we mention here. In §4.6, we deﬁne a third product on K, called the conca-
+tentation product, and denoted ⊙. We show that res admits a co-unit δ (Propositions 5.9
+and 6.12). We also show that K forms a Hopf algebra under the standard product and the
+restriction co-product (Proposition 6.13). Finally, we show that K has the structure of a
+λ-ring (see §8.1); in fact, it is a binomial ring (see Corollary 8.3).
+4. Simple representations
+In this section, we construct and classify the simple objects of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). We also determine
+the simple decomposition of the Schwartz space C(R(n)).
+4.1. Construction of simples. To begin, we construct certain simples, which will turn out
+to be all of them. To parametrize these objects, we introduce the following notion:
+Deﬁnition 4.1. A weight is a word λ in the alphabet {•, ◦}. We write ℓ(λ) for the length
+λ, and let Λ denote the set of all weights.
+□
+By a half-open interval in R, we mean a non-empty interval of the form (b, a] or [a, b),
+where a ∈R and b ∈R ∪{±∞}. We deﬁne the type of a half-open interval to be • if its
+right endpoint is included, and ◦if its left endpoint is included. For two subsets I and J
+of R, we write I < J to mean that every element of I is less than every element of J. For
+example, we have [a, b) < [b, c) if a < b < c.
+Now consider a tuple I = (I1, . . . , In) of half-open intervals. We deﬁne the type of I to be
+the weight λ1 · · · λn where λi is the type of Ii. We write I still for the hypercube I1 × · · · In
+in Rn, and we let ϕI ∈C(Rn) be its characteristic function. We say that I is ordered if
+I1 < · · · < In. In this case, I is contained in R(n), and we regard ϕI as an element of C(R(n)).
+We can now introduce some extremely important representations:
+
+
+===== PAGE 17 =====
+
+THE DELANNOY CATEGORY
+17
+Figure 3. Two (4, 4)-Delannoy paths. The ﬁrst is quasi-diagonal and turns
+left, diagonally, right, and diagonally. The second is not quasi-diagonal.
+Deﬁnition 4.2. For a weight λ of length n, we deﬁne Lλ to be the G-submodule of C(R(n))
+generated by the ϕI, where I is an ordered tuple of half-open intervals of type λ. We also
+let aλ be the class of Lλ in the Grothendieck group K.
+□
+The following is the main theorem of §4.1:
+Theorem 4.3. We have the following:
+(a) The module Lλ is simple, and EndG(Lλ) = k.
+(b) If λ and µ are distinct weights then Lλ and Lµ are non-isomorphic.
+We require two lemmas before proving the theorem. For an (n, n)-Delannoy path p, let
+Ap ∈MatR(n) be the indicator function of the orbit on R(n) × R(n) corresponding to p via
+Proposition 3.5. We say that p is quasi-diagonal if it passes through every vertex along
+the main diagonal. Suppose p is quasi-diagonal. At the ith square along along the main
+diagonal, p can behave in three possible ways:
+• p turns diagonally if it goes from (i −1, i −1) to (i, i);
+• p turns right if it goes from (i −1, i −1) to (i −1, i) and then to (i, i); or
+• p turns left if it goes from (i −1, i −1) to (i, i −1) and then to (i, i).
+See Figure 3 for an illustration.
+Lemma 4.4. Let λ ∈Λ have length n, let p be a (n, n)-Delannoy path, and let ϕI be a
+generator of Lλ. If p is not quasi-diagonal then Ap · ϕI = 0. Suppose p is quasi-diagonal.
+For 1 ≤i ≤n, deﬁne
+ǫi(λ, p) =
+
+
+
+
+
+
+
+
+
+1
+if p turns diagonally in the (i, i) square
+−1
+if λi = • and p turns right in the (i, i) square
+−1
+if λi = ◦and p turns left in the (i, i) square
+0
+otherwise
+and deﬁne ǫ(λ, p) = Qn
+i=1 ǫi(λ, p). Then
+Ap · ϕI = ǫ(λ, p) · ϕI.
+Proof. Let X ⊂R(n) × R(n) be the orbit corresponding to p. We have
+(ApϕI)(y) = vol({x ∈R(n) | x ∈I and (y, x) ∈X}).
+The set on the right side above factors as J1 × · · · × Jn, where Ji is a subset of Ii. To be a
+bit more precise, ﬁx y and i. Then the condition (y, x) ∈X puts us in one of two cases, as
+far as xi is concerned:
+• xi = yj for some j; in this case, Ji is {yj} ∩Ii.
+
+
+===== PAGE 18 =====
+
+18
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+• yj < xi < yj+1 for some j; in this case, Ji is (yj, yj+1) ∩Ii. (We use the convention
+y0 = −∞and yn+1 = +∞.)
+Suppose y̸ ∈I. We claim that (ApϕI)(y) = 0. Indeed, if any Ji is empty or all of Ii then
+the total volume is 0. To ensure Ji is non-empty and not all of Ii, it must contain some yj.
+If this holds for all i, then each Ii contains exactly one yj. Since the Ii’s and yj’s are both
+in increasing order, we must have yi ∈Ii for each i, that is, y ∈I.
+Now suppose y ∈I. First we claim that if y is not quasi-diagonal then (ApϕI)(y) = 0.
+Indeed if (ApϕI)(y)̸ = 0 then each Ii contains both an xi and yi, so before we enter the
+interval the path is at the vertex (i −1, i −1) and as we exit it is at (i, i). Second, if p is
+quasi-diagonal we want to show that ǫi(λ, p) = vol(Ji). We split into cases accordingly using
+the above description of Ji (with j = i or j = i + 1 according to how the path turns in the
+ith square):
+• If the path turns diagonally in the ith square, then ǫi(λ, p) = 1 and Ji = {yi} ∩Ii =
+{yi}, which has volume 1.
+• If λi = • and the path turns right in the ith square, then ǫi(λ, p) = −1 and Ji =
+(yi−1, yi) ∩(xi, xi+1] = (xi, yi) has volume −1.
+• If λi = ◦and the path turns right in the ith square, then ǫi(λ, w) = 0 and Ji =
+(yi−1, yi) ∩[xi, xi+1) = [xi, yi) has volume 0.
+• If λi = • and the path turns left in the ith square, then ǫi(λ, w) = 0 and Ji =
+(yi, yi+1) ∩(xi, xi+1] = (yi, xi+1] has volume 0.
+• If λi = ◦and the path turns right in the ith square, then ǫi(λ, w) = −1 and Ji =
+(yi, yi+1) ∩[xi, xi+1) = (yi, xi+1) has volume −1.
+□
+Lemma 4.5. Let p: R(n) →R(n−1) be the projection away from the last coordinate. Then
+p∗(Lλ) = 0.
+Proof. It suﬃces to show that p∗(ϕI) = 0 for all ϕI in Lλ. Fix (x1, . . . , xn−1) in R(n−1),
+and let X ⊂R be the set of xn’s such that (x1, . . . , xn) ∈I. Then the value of p∗(ϕI) at
+(x1, . . . , xn−1) is the volume of X. If xi̸ ∈Ii for some 1 ≤i ≤n −1 then X is empty and
+the volume is 0. If xi ∈Ii for all i then X = In, which also has volume 0.
+□
+Proof of Theorem 4.3. (a) Lemma 4.4 shows that Ap acts by a scalar on Lλ. Since the Ap’s
+form a basis of the endomorphism algebra of C(R(n)), it follows that every endomorphism
+acts as a scalar on Lλ. Since C(R(n)) is semi-simple, every endomorphism of Lλ is induced
+by an endomorphism of C(R(n)). We thus ﬁnd EndG(Lλ) = k. Since Lλ is semi-simple, it
+follows that Lλ is simple. Note that since every endomorphism of C(R(n)) preserves Lλ, it
+follows that Lλ has multiplicity one in C(R(n)). (We will prove a more general statement in
+Theorem 4.3.)
+(b) Let λ and µ be distinct weights; we show that Lλ and Lµ are non-isomorphic. Put
+n = ℓ(λ) and m = ℓ(µ), and assume m ≤n without loss of generality. First suppose that
+m = n. By Lemma 4.4, we see that Ap acts by distinct scalars on Lλ and Lµ for appropriate
+p: in fact, note that there is a unique quasi-diagonal path p having no diagonal turns for
+which Ap is non-zero on Lλ, and this path determines λ.
+Thus Lλ and Lµ are distinct
+subspaces of C(R(n)). Since each has multiplicity one in C(R(n)), it follows that they are
+non-isomorphic.
+Now suppose m < n. We ﬁrst claim that if L is a simple appearing in C(R(n−1)) then
+L is not isomorphic to Lλ. Indeed, let p be the projection in Lemma 4.5, and note that
+
+
+===== PAGE 19 =====
+
+THE DELANNOY CATEGORY
+19
+p∗: C(R(n−1)) →C(R(n)) is injective.
+If L were isomorphic to Lλ then we would have
+Lλ = p∗(L) since Lλ has multiplicity one in C(R(n)). But p∗(Lλ) = 0 by Lemma 4.5, while
+p∗p∗= −1 (since the ﬁbers of p are open intervals), a contradiction. This proves the claim.
+Now simply note that Lµ appears in C(R(n−1)), as the standard projection R(n−1) →R(m)
+gives an injection C(R(m)) →C(R(n−1)).
+□
+4.2. Evaluation maps. For a ∈R(n), deﬁne a map
+eva: C(R(n)) →k,
+eva(ϕ) = ϕ(a).
+We call eva the evaluation at a map. It is clear that eva is a map of G(a)-representations.
+We will require the following simple observation:
+Proposition 4.6. Let a1, . . . , ar ∈R(n) be distinct, and let λ be a weight of length n. Then
+eva1, . . . , evar restrict to linearly independent functionals on Lλ.
+Proof. Fix 1 ≤i ≤r. We can then ﬁnd I = (I1 < · · · < In) of type λ such that ai ∈I, but
+aj̸ ∈I for all j̸ = i. It follows that evai(ϕI) = 1, but evaj(ϕI) = 0 for j̸ = i. This completes
+the proof.
+□
+4.3. Decomposition of Schwartz space. We now determine the simple decomposition of
+Schwartz space:
+Theorem 4.7. For n ≥0, we have an isomorphism
+C(R(n)) =
+M
+ℓ(λ)≤n
+L⊕mλ
+λ
+,
+mλ =
+ n
+ℓ(λ)
+
+.
+Proof. Deﬁne mλ be the multiplicity of Lλ in C(R(n)), for any weight λ. We ﬁrst give a lower
+bound for mλ. Let a ∈R(n), and put s = ℓ(λ). We have
+mλ = dim HomG(Lλ, C(R(n))) = dim HomG(a)(Lλ, k),
+where the second step is Frobenius reciprocity. The functionals evb, with b ⊂a of cardinality
+s, are G(a)-equivariant and linearly independent by Proposition 4.6. Thus mλ ≥
+ n
+s
+
+.
+We have
+C(R(n)) =
+  M
+λ
+L⊕mλ
+λ
+
+⊕X
+where X contains the simples not of the form Lλ. We now compare the endomorphism rings
+of the two sides. The dimension of EndG(C(R(n))) is the central Delannoy number D(n)
+(Corollary 3.6), while EndG(Lλ) is one-dimensional (Theorem 4.3). We thus ﬁnd
+D(n) =
+X
+λ
+m2
+λ + d,
+where d is the dimension of EndG(X). We have
+X
+λ
+m2
+λ =
+X
+s≥0
+X
+ℓ(λ)=s
+m2
+λ ≥
+X
+s≥0
+2s
+n
+s
+2
+= D(n),
+where in the ﬁnal step we used a well-known formula for D(n) [Sul1, Example 2]. It follows
+that we must have mλ =
+ n
+s
+
+where s = ℓ(λ), and d = 0 (which implies X = 0).
+□
+
+
+===== PAGE 20 =====
+
+20
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Example 4.8. For n = 1, 2, the theorem gives the following:
+C(R) = L• ⊕L◦⊕1
+C(R(2)) = L•• ⊕L•◦⊕L◦• ⊕L◦◦⊕L⊕2
+•
+⊕L⊕2
+◦
+⊕1.
+Here 1 is the trivial representation. The ﬁrst decomposition above was obtained “by hand”
+in [HS, §17.6].
+□
+Remark 4.9. The following two quantities are equal to each other, and to D(n)
+n
+X
+k=0
+(2n −k)!
+(n −k)!(n −k)!k! =
+n
+X
+k=0
+n
+k
+2
+2k,
+see [Sul1, Examples 1,3]. In light of Theorem 4.7, the above equality can be seen as analogous
+to the Selberg trace formula. The left side is the geometric side, as one obtains it by counting
+the orbits of G on the geometric object R(n) × R(n). The right side is the spectral side, as
+one easily obtains it from the simple decomposition of C(R(n)).
+□
+The theorem has a number of corollaries.
+Corollary 4.10. The length of C(R(n)) is 3n.
+Proof. From the decomposition of C(R(n)) we ﬁnd that its length is
+X
+λ
+ n
+ℓ(λ)
+
+=
+X
+s≥0
+X
+ℓ(λ)=s
+n
+s
+
+=
+X
+s≥0
+n
+s
+
+2s = 3n,
+where in the third step we use that there are 2s weights of length s.
+□
+Corollary 4.11. Let λ be a weight of length s and let a ∈R(n). Then the dimension of the
+G(a)-invariants of Lλ is
+ n
+s
+
+.
+Proof. The dimension of LG(a)
+λ
+is the multiplicity of Lλ in C(R(n)) by Frobenius reciprocity,
+which is
+ n
+s
+
+. (We note that G-invariants and G-invariants coincide by [HS, §11.7].)
+□
+Corollary 4.12. Every simple object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is isomorphic to Lλ for some λ.
+Proof. Every object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is a quotient of a sum of C(R(n))’s, so all simples must appear
+in some Schwartz space C(R(n)). The theorem shows that the only simples in C(R(n)) are
+those of the form Lλ.
+□
+Recall that aλ is the class of the simple Lλ in the Grothendieck group K. We note one
+ﬁnal corollary, that we will use constantly (often without mention).
+Corollary 4.13. The elements {aλ}λ∈Λ are a Z-basis of K.
+Remark 4.14. We also see that the elements aλ with ℓ(λ) ≤n form a Z-basis of K≤n.
+□
+Remark 4.15. Write K(k) for the Grothendieck group, indicating the dependence on the
+ﬁeld k. If k′ is a second ﬁeld, Corollary 4.13 gives an isomorphism ι: K(k) →K(k′) via
+aλ 7→aλ. In fact, ι is canonical and respects the extra structure on K, as we now explain.
+There are two main cases to discuss. First, if k is the prime subﬁeld of k′ then it follows
+from the construction of Lλ that extension of scalars induces ι. Second, we have a natural
+map K(Q) →K(Fp) obtained by picking an integral lattice and reducing mod p. One can
+show that this induces ι; here one must use the existence of a good integral form of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G),
+and Proposition 4.20 is helpful too.
+□
+
+
+===== PAGE 21 =====
+
+THE DELANNOY CATEGORY
+21
+4.4. Duality. For a weight λ, let λ∨be the weight obtained by interchanging • and ◦.
+Proposition 4.16. Let λ be a weight of length n. The pairing
+⟨, ⟩: Lλ × Lλ∨→k,
+⟨ϕ, ψ⟩=
+Z
+R(n) ϕ(x)ψ(x)dx
+identiﬁes Lλ∨with the dual of Lλ.
+Proof. The pairing is clearly G-equivariant, and thus induces a map of G-modules Lλ∨→L∨
+λ.
+Since both objects are simple, this map is an isomorphism provided it is non-zero. It thus
+suﬃces to exhibit one non-zero pairing between functions in Lλ and Lλ∨.
+Choose real numbers
+a1 < b1 < c1 < d1 < · · · < an < bn < cn < dn.
+Deﬁne intervals Ii and Ji as follows:
+• If λi = • then Ii = (ai, ci] and Ji = [bi, di).
+• If λi = ◦then Ii = [bi, di) and Ji = (ai, ci].
+Then I = (I1 < · · · < In) and J = (J1 < · · · < Jn) have types λ and λ∨, and so ϕI and
+ϕJ belong to Lλ and Lλ∨. The pairing ⟨ϕI, ϕJ⟩is equal to the volume of I ∩J. By our
+construction, this set factors as Qn
+i=1(Ii ∩Ji), and Ii ∩Ji = [bi, ci] is a closed interval. Thus
+the volume is 1, which completes the proof.
+□
+Remark 4.17. The group G admits an outer automorphism σ obtained by reversing the
+real line. This induces an involution of K that is diﬀerent from the one induced by duality:
+we have aσ
+λ = aµ, where µ is the reverse of λ∨.
+□
+4.5. A dual description of the simples. We deﬁned Lλ as the subrepresentation of
+C(R(n)) generated by certain elements.
+We now give a dual description of Lλ, that is,
+we describe it as the subrepresentation of C(R(n)) consisting of elements satisfying certain
+linear equations. We ﬁx n ≥0 in what follows.
+To begin, we explicitly describe the embeddings of simple objects into Schwartz space.
+For a subset S of [n] of cardinality m, let pS : R(n) →R(m) be the projection onto the S
+coordinates. This map induces a map of representations p∗
+S : C(R(m)) →C(R(n)).
+Proposition 4.18. Let λ be a weight of length ≤n. For S ⊂[n] of cardinality m, let
+iS : Lλ →C(R(n)) be the restriction of p∗
+S to Lλ. Then the iS form a basis of the multiplicity
+space HomG(Lλ, C(R(n))).
+Proof. By Theorem 4.7, the multiplicity space in question has dimension
+ n
+m
+
+. It thus suﬃces
+to prove that the elements iS are linearly independent. To see this, pick a ∈R(n). Then the
+composition
+Lλ
+iS
+/ C(R(n))
+eva
+/ k
+is equal to evpS(a). Since these functionals are linearly independent on Lλ (Proposition 4.6),
+it follows that the iS are linearly independent.
+□
+For 1 ≤i ≤n, let pi : R(n) →R(n−1) be the projection away from the ith coordinate; this
+is just pS where S = [n] \ {i}.
+
+
+===== PAGE 22 =====
+
+22
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Proposition 4.19. Deﬁne subrepresentations X and Y of C(R(n)) by
+X =
+n\
+i=1
+ker((pi)∗),
+Y =
+n
+X
+i=1
+im(p∗
+i ).
+Then X (resp. Y ) is the sum of the Lλ-isotypic spaces of C(R(n)) where ℓ(λ) = n (resp.
+ℓ(λ) < n). In particular, C(R(n)) = X ⊕Y .
+Proof. It is clear that Y only contains simples Lλ with ℓ(λ) < n. Now, if S is proper subset
+of [n] then it does not contain some element i, and so pS factors through pi; it follows that
+im(p∗
+S) ⊂im(p∗
+i ). It thus follows from Proposition 4.18 that Y contains every copy of Lλ in
+C(R(n)) if ℓ(λ) < n. We have thus veriﬁed the statement about Y .
+The maps (pi)∗and p∗
+i are adjoint with respect to the standard pairings on C(R(n)) and
+C(R(n−1)). It follows that X is exactly the orthogonal complement of Y . This yields the
+statement about X.
+□
+We now come to the desired description of Lλ.
+Proposition 4.20. Let λ be a weight of length n. Then Lλ consists of those functions ϕ in
+C(R(n)) satisfying the following two conditions:
+(a) We have (pi)∗(ϕ) = 0 for all 1 ≤i ≤n.
+(b) For every weight µ̸ = λ∨of length n and every ψ ∈Lµ we have ⟨ϕ, ψ⟩= 0.
+Moreover, in (b) it is enough to consider functions ψ of the form ϕI.
+Proof. The ﬁrst statement follows immediately from Propositions 4.16 and 4.19. We now
+explain that the second statement (about the ϕI being enough). Suppose ϕ ∈C(R(n)) is
+orthogonal to all ϕI in some Lµ. Let U be an open subgroup of G such that ϕ is U invariant.
+The ϕI generate Lµ as a representation of U (see [HS, Corollary 11.23] and the preceeding
+discussion). It follows that ϕ is orthogonal to all functions in Lµ.
+□
+4.6. The concatenation product. We deﬁne the concatenation product to be the unique
+bilinear map
+⊙: K × K →K
+satisfying
+aλ ⊙aµ = aλµ
+for all weights λ and µ; here λµ simply denotes the concatenation of the words λ and µ. This
+deﬁnition is justiﬁed since the aλ’s form a Z-basis of K (Corollary 4.13). The concatenation
+product gives K the structure of an associative unital ring; it fact, it is simply the non-
+commutative polynomial ring on the variables a• and a◦.
+5. Invariants
+In the previous section, we computed the dimension of the space of G(a)-invariants on the
+simple Lλ (Corollary 4.11). In this section, we explicitly identify a basis of this space. Using
+this, we write down the projection operator for Lλ in C(R(n)), which allows us to compute
+the categorical dimension of Lλ (Corollary 5.7). We close this section by showing how one
+can determine the structure an arbitrary representation by analyzing its invariant spaces.
+
+
+===== PAGE 23 =====
+
+THE DELANNOY CATEGORY
+23
+5.1. The key set. Let λ be a weight of length n. We deﬁne
+Ψλ ⊂R(n) × R(n)
+to be the subset consisting of all pairs (x, y) satisfying the following conditions, for 1 ≤i ≤n:
+• If λi = • then xi ≤yi.
+• If λi = ◦then yi ≤xi.
+• If i < n then xi < yi+1 and yi < xi+1.
+Here are some examples:
+• For λ = •• we have x1 ≤y1 < x2 ≤y2.
+• For λ = •◦we have x1 ≤y1 < y2 ≤x2.
+• For λ = ◦• we have y1 ≤x1 < x2 ≤y2.
+• For λ = ◦◦we have y1 ≤x1 < y2 ≤x2.
+It is clear that Ψλ is a G-stable set; however, it is not a single orbit. The set Ψλ will play
+a key role in the rest of this section. Note that if τ is the map on R(n) × R(n) given by
+τ(x, y) = (y, x) then τ(Ψλ) = Ψλ∨.
+Remark 5.1. Let p be the quasi-diagonal (n, n)-Delannoy path where the ith turn is rigjt
+(resp. left) if λi = • (resp. λi = ◦). The the G-orbit on R(n) × R(n) corresponding to p in
+Proposition 3.5 is deﬁned just like Ψλ, except with all ≤changed to <.
+□
+5.2. Invariant functions. For a ∈R(n), deﬁne Ψa
+λ ⊂R(n) to be the set of points x such
+that (x, a) belongs to Ψλ, and let ψa
+λ ∈C(R(n)) be the characteristic function of Ψa
+λ. The
+main interest in these functions lies in the following result:
+Proposition 5.2. The space of G(a)-invariants in Lλ is spanned by ψa
+λ.
+Proof. Since Ψa
+λ is stable by G(a), it follows that ψa
+λ is a G(a)-invariant element of C(R(n)).
+Since we already know that that G(a)-invariants of Lλ are one-dimensional (Corollary 4.11),
+it is enough to show that ψa
+λ belongs to Lλ. For 1 ≤i ≤n, let pi : R(n) →R(n−1) be the
+projection away from the ith coordinate. Recall (Proposition 4.20) that an element θ of
+C(R(n)) belongs to Lλ if and only if the following two conditions hold:
+(a) (pi)∗(θ) = 0 for all 1 ≤i ≤n
+(b) θ is orthogonal to all Lµ’s with ℓ(µ) = n, except for µ = λ∨.
+We verify these two conditions for θ = ψa
+λ.
+(a) Fix (x1, . . . , ˆxi, . . . , xn) in R(n−1). Let X ⊂R be the set of xi’s such that (x1, . . . , xi, . . . , xn)
+belongs to Ψa
+λ. Then the value of (pi)∗ψa
+λ at (x1, . . . , ˆxi, . . . , xn) is the volume of X. We claim
+that X is a half-open interval (or empty); this will prove the statement as such a set has
+volume 0. First suppose that λi = •. There are three cases:
+• if i = 1 then X = (−∞, a1]
+• if i > 1 and λi−1 = • then X = (ai−1, ai]
+• if i > 1 and λi−1 = ◦then X = (xi−1, ai].
+The case λi = ◦is similar. This proves the claim.
+(b) Suppose µ is a weight of length n that is not equal to λ∨; this precisely means that there
+is some 1 ≤i ≤n such that µi = λi. To show that ψa
+λ is orthogonal to Lµ, it suﬃces to show
+that it is orthogonal to the generators ϕI. Thus let ϕI be given, where I = (I1 < · · · < In)
+
+
+===== PAGE 24 =====
+
+24
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+are intervals of type µ. By Fubini’s theorem, we have
+⟨ψa
+λ, ϕI⟩=
+Z
+R(n) ψa
+λ(x)ϕI(x)dx =
+Z
+I1
+· · ·
+Z
+In
+ψa
+λ(x1, . . . , xn)dx1 · · ·dxn.
+In fact, we can put the integrals on the right in whatever order we prefer. We do the ith
+integral ﬁrst. Thus ﬁx xj ∈Ij for all j̸ = i, and consider the integral
+Z
+Ii
+ψa
+λ(x1, . . . , xi, . . . , xn)dxi
+It suﬃces to show that this integral vanishes. Let X ⊂R be deﬁned as in (a). Then the
+above integral is simply the volume of X ∩Ii. Suppose λi = •. Then, as we saw in (a), X
+is a half-open interval containing its right endpoint (or empty). Since Ii has type µi = λi, it
+is a half-open interval containing its right endpoint. Thus X ∩Ii is also a half-open interval
+containing its right endpoint (or empty), and therefore has volume 0. The case λi = ◦is
+similar.
+□
+Since the G(a)-invariant space of Lλ is one-dimensional, it follows from semi-simplicity
+that the G(a)-co-invariant space is also one-dimensional, i.e., up to scalar multiples, there is
+a unique G(a)-equivariant functional Lλ →k. We know two such functionals, namely, the
+evaluation map eva (see §4.2), and the pairing ⟨−, ψa
+λ∨⟩. These two functionals are necessarily
+linearly dependent; in fact, they are equal:
+Proposition 5.3. For any ϕ ∈Lλ, we have
+ϕ(a) =
+Z
+R(n) ϕ(x)ψa
+λ∨(x)dx.
+In other words, eva = ⟨−, ψa
+λ∨⟩.
+Proof. By the above discussion, we have eva = β · ⟨−, ψa
+λ∨⟩, for some scalar β. Let I = (I1 <
+· · · < In) be intervals of type λ such that ai is the closed endpoint of Ii for all i. We have
+eva(ϕI) = 1. To show β = 1, it suﬃces to show that ⟨ϕI, ψa
+λ∨⟩= 1. The value of this pairing
+is the volume of X = Ψa
+λ∨∩I. We claim that X = {a}, which will complete the proof. It
+is clear that a ∈X. Conversely, suppose b ∈X. Say λi = •. Since bi ∈Ii, we have bi ≤ai,
+and since b ∈Ψa
+λ∨, we have ai ≤bi. Thus bi = ai. The case λi = ◦is similar. Thus a = b, as
+required.
+□
+Corollary 5.4. Let a1, . . . , ar be distinct elements of R(n). Then ψa1
+λ , . . . , ψar
+λ are linearly
+independent functions.
+Proof. This follows from the above proposition and the fact that eva1, . . . , evar are linearly
+independent functionals on Lλ∨(Proposition 4.6).
+□
+Corollary 5.5. Let m ≥n, and let b ∈R(m). Then the functions ψa
+λ, with a an n-element
+subset of b, form a basis of LG(b)
+λ
+.
+Proof. The ψa
+λ belong to LG(b)
+λ
+by Proposition 5.2. By Corollary 5.4, these functions are
+linearly independent. Since LG(b)
+λ
+has dimension
+ m
+n
+
+(Corollary 4.11), the result follows.
+□
+
+
+===== PAGE 25 =====
+
+THE DELANNOY CATEGORY
+25
+5.3. The projection map. Deﬁne
+πλ : R(n) × R(n) →k
+to be the characteristic function of Ψλ. We regard πλ as an R(n) × R(n) matrix; as such it
+deﬁnes an endomorphism of C(R(n)).
+Proposition 5.6. The matrix πλ deﬁnes the projection map C(R(n)) →Lλ, i.e., πλ is
+idempotent and its image is exactly Lλ.
+Proof. The “columns” of the matrix πλ are the functions ψa
+λ considered above. Since these
+belong to Lλ (Proposition 5.2), it follows that the image of πλ is contained in Lλ. To complete
+the proof, it suﬃces to show that πλ acts by the identity on elements of Lλ. This is exactly
+Proposition 5.3; note that ψa
+λ∨(x) = πλ(a, x).
+□
+Recall that an object in a pre-Tannakian category has a “categorical dimension” [EGNO,
+§4.7].
+Corollary 5.7. The categorical dimension of Lλ is (−1)ℓ(λ).
+Proof. The categorical dimension d of Lλ is equal to the categorical trace of πλ, which is just
+the integral of the diagonal of πλ [HS, Proposition 8.11]. Since Ψλ contains the diagonal, we
+ﬁnd d = vol(R(n)), which is (−1)n, as claimed.
+□
+Remark 5.8. Suppose k has positive characteristic p. The paper [EHO] deﬁnes a notion
+of “p-adic dimension” for objects in (certain) pre-Tannakian categories over k. The p-adic
+dimension of Lλ is (−1)ℓ(λ). One can see this by using the integral version of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), and
+the fact that Lλ exists there.
+□
+Proposition 5.9. There exists a unique ring homomorphism δ: K →Z satisfying δ(aλ) =
+(−1)ℓ(λ).
+Proof. Suppose k has characteristic 0. Then the map K →k assigning to each class its cate-
+gorical dimension is a ring homomorphism. Since this takes values in Z ⊂k by Corollary 5.7,
+the result follows. In positive characteristic, one can either use p-adic dimension, or simply
+appeal to the fact that K is independent of the ﬁeld k (see Remark 4.15).
+□
+5.4. Operators on invariants. Let V be a simple G-module. We know that V is iso-
+morphic to Lλ for some weight λ. By Corollary 4.11, the length of λ is the minimal n for
+which V G(a) is non-zero for a ∈R(n). We now show how one can recover λ itself via certain
+operators on this invariant space.
+Fix a G-module V and let a ∈R(n). We deﬁne an operator
+eλ: V G(a) →V G(a)
+as follows. Let x ∈V G(a) be given. Then
+eλ(x) =
+Z
+G/G(a)
+ψa
+λ(ga) gx dg.
+The element eλ(x) is G(a)-invariant since the function ψa
+λ is G(a)-invariant. The following
+is our main result:
+Proposition 5.10. The operator eλ is idempotent. Its rank is the multiplicity of Lλ in V .
+
+
+===== PAGE 26 =====
+
+26
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Proof. Since eλ is natural in V , it suﬃces to treat the case where V is simple. We show that
+eλ = 0 if V is not isomorphic to Lλ, and eλ is the identity if V = Lλ.
+First suppose that V is not isomorphic to Lλ. Let x ∈V G(a). There is a unique map of
+G-modules f : C(R(n)) →V satisfying f(δa) = x [HS, Corollary 11.19]. For ϕ ∈C(R(n)), we
+have
+f(ϕ) =
+Z
+G/G(a)
+ϕ(ga) gx dg.
+Thus eλ(x) = f(ψa
+λ). Since V is not isomorphic to Lλ, we see that f restricts to the zero
+map Lλ →V . Since ψa
+λ belongs to Lλ, it follows that eλ(x) = 0.
+Now suppose that V = Lλ. The space V G(a) is one-dimensional and spanned by ψa
+λ. It
+follows that eλ(ψa
+λ) = α · ψa
+λ for some scalar α, and we must show α = 1. Since ψa
+λ(a) = 1,
+we have α = (eλψa
+λ)(a). For g ∈G, we have gψa
+λ = ψga
+λ . Thus
+α =
+Z
+G/G(a)
+ψa
+λ(ga)ψga
+λ (a)dg =
+Z
+R(n) ψa
+λ(b)ψb
+λ(a)db =
+Z
+R(n) ψa
+λ(b)ψa
+λ∨(b)db = ψa
+λ(a) = 1,
+where in the fourth step we used Proposition 5.3.
+□
+6. Induction and restriction
+In this section, we study induction and restriction between G and its open subgroups. Our
+main results give explicit formulas for these operations. As applications, we show that K is
+a Hopf algebra and we classify its primitive elements.
+6.1. Induction. Recall (§3.5) the induction product
+ind: K ⊗K →K,
+which is induced by the induction functor from G(0) ∼= G × G to G. We sometimes write
+ind(x, y) in place of ind(x ⊗y) for readability. We now compute this operation explicitly, in
+terms of the concatenation product ⊙(see §4.6):
+Theorem 6.1. For x, y ∈K, we have
+ind(x, y) = x ⊙[C(R)] ⊙y,
+where [C(R)] = a• + a◦+ 1.
+See Example 4.8 for the formula for [C(R)]. We note two corollaries of the theorem:
+Corollary 6.2. For weights λ and µ, we have
+ind(aλ, aµ) = aλ•µ + aλ◦µ + aλµ
+Corollary 6.3. For x, y, z ∈K, we have
+ind(x ⊙y, z) = x ⊙ind(y, z),
+ind(x, y ⊙z) = ind(x, y) ⊙z
+Remark 6.4. The Schwartz space C(R(n)) is the induction to G of the trivial representation
+of G(a), where a ∈R(n). The theorem therefore gives [C(R(n))] = [C(R)]⊙n. This agrees
+with the decomposition of C(R(n)) given in Theorem 4.7.
+□
+Remark 6.5. We have deﬁned the concatenation product on the Grothendieck group, but
+not at the level of representations. Corollary 6.2 suggests a possible deﬁnition of Lλ ⊙Lµ,
+namely, it can be realized as the G-submodule of Ind(Lλ ⊠Lµ) generated by the G(a)-
+invariant, where a ∈R(n) with n = ℓ(λ) + ℓ(µ).
+□
+
+
+===== PAGE 27 =====
+
+THE DELANNOY CATEGORY
+27
+We now prove Theorem 6.1. The proof has essentially two steps. First, we show that
+Ind(Lλ ⊠Lµ) has length three by computing the dimensions of invariant spaces. Second, we
+identify the three simple constituents using the operators studied in §5.4.
+We begin by introducing a convenient device for counting invariants. Let V be a ﬁnite
+length object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). We deﬁne the Hilbert function hV of V by letting hV (n) be the
+dimension of the G(a)-invariants of V , for a ∈R(n); this is well-deﬁned since the various
+G(a) subgroups are all conjugate. We also deﬁne the Hilbert series of V by
+HV (t) =
+X
+n≥0
+hV (t)tn.
+The following result tells us what these invariants look like.
+Lemma 6.6. Let V be a ﬁnite length object of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G). Let mλ be the multiplicity of Lλ in
+V , and let mn = P
+ℓ(λ)=n mλ. Then
+HV (t) =
+X
+n≥0
+mn ·
+tn
+(1 −t)n+1.
+Proof. It suﬃces to treat the case where V is simple; this follows from Corollary 4.11.
+□
+Write R = R−⊔{0} ⊔R+ where R−= (−∞, 0) and R+ = (0, ∞), and let G± be the
+group of order-preserving automorphisms of R±. These groups are isomorphic to G, and
+we have G(0) = G−× G+. We the isomorphism G± ∼= G, we can apply concepts about
+G-representations to G±-representations, such as Hilbert series.
+Lemma 6.7. Let W1 and W2 be representations of G−and G+, and let V be the induction
+of W1 ⊠W2 from G(0) to G. Then
+HV (t) = (1 + t)HW1(t)HW2(t)
+Proof. Recall that hV (n) is the dimension of the invariant space V G(a), where a ∈R(n).
+By Frobenius reciprocity, this is equal to the dimension of HomG(C(R(n)), V ). Applying
+Frobenius reciprocity in the other argument, we ﬁnd
+hV (n) = dim HomG(0)(C(R(n)), W1 ⊠W2).
+Now, we have
+R(n) =
+G
+r+s+t=n,s=0,1
+R(r)
+−× R(t)
++ ,
+and so
+C(R(n)) =
+M
+r+s+t=n,s=0,1
+C(R(r)
+−) ⊠C(R(t)
++ ).
+Thus we have
+hV (n) =
+X
+r+t=n
+hW1(r)hW2(t) +
+X
+r+t=n−1
+hW1(r)hW2(t),
+where the second term is omitted if n = 0. This yields the stated formula.
+□
+Lemma 6.8. Let W1, W2, and V be as in the previous lemma, and suppose that W1 and W2
+are simple. Then V has length three.
+
+
+===== PAGE 28 =====
+
+28
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Proof. Suppose W1 and W2 are associated to weights of length n and m. By Lemmas 6.6
+and 6.7, we have
+HV (t) = (1 + t)HW1(t)HW2(t) = (1 + t) ·
+tn
+(1 −t)n+1 ·
+tm
+(1 −t)m+1
+= ((1 −t) + 2t) ·
+tn+m
+(1 −t)n+m+2
+=
+tn+m
+(1 −t)n+m+1 + 2
+tn+m+1
+(1 −t)n+m+2.
+By Lemma 6.6 again, we thus see that V has three simples, with one of length n + m and
+two of length n + m + 1.
+□
+Proof of Theorem 6.1. Write L+
+λ for the G+ version of Lλ. This is the G+-submodule of
+C(R(n)
++ ) generated by the ϕI’s, where I = (I1 < · · · < In) are intervals of type λ contains in
+R+ (here n is the length of λ). We similarly have L−
+λ
+Let W1 = L−
+λ and W2 = L+
+µ , and let V be the induction of W1 ⊠W2. We show that
+V = Lλµ ⊕Lλ•µ ⊕Lλ◦µ,
+and this will complete the proof. Since we know V has length three by Lemma 6.8, it is
+enough to show that each simple on the right appears in V . By Frobenius reciprocity, it is
+enough to show that L−
+λ ⊠L+
+λ appears in the restriction to G(0) of each of these simples.
+Let n = ℓ(λ) and m = ℓ(µ). We have natural maps
+L−
+λ ⊠L+
+µ →C(R(n)
+−) ⊠C(R(m)
++ ) →ResG
+G(0) C(R(n+m)),
+where the ﬁrst comes from the inclusions, and the second takes the product of the pullbacks of
+the two functions. This map carries ϕI⊠ϕJ to ϕ(I,J), where (I, J) means (I1, . . . , In, J1, . . . , Jn).
+Since ϕ(I,J) belongs to Lλµ, we thus have a non-zero G(0)-map L−
+λ ⊠L+
+µ →Lλµ, as desired.
+Let ν = λ•µ, and ﬁx a ∈R(n)
+−and b ∈R(m)
++ . Let e−
+λ be the operator on the G(a)-invariants
+of a G−-representation deﬁned in §5.4, and similarly deﬁne e+
+µ . To show that L−
+λ ⊠L+
+µ appears
+in ResG
+G(0)(Lν), it is enough (by Proposition 5.10) to show that e−
+λ e+
+µ is non-zero on the
+G−(a) × G+(b) invariants. Note that G−(a) × G+(b) = G(c), where c = (a, 0, b) ∈R(n+m+1).
+We must therefore show that e−
+λ e+
+µ is non-zero on LG(c)
+ν
+. This space is one-dimensional, and
+spanned by ψc
+ν (Proposition 5.2). Thus it is enough to show that e−
+λ and e+
+µ are separately
+non-zero on ψc
+ν.
+The argument here is similar to the ﬁnal paragraph of the proof of Proposition 5.10. We
+have e−
+λ (ψc
+ν) = α · ψc
+ν for some scalar α, and we must show α̸ = 0. We have
+α =
+Z
+R(n)
+−
+ψa
+λ(p) · ψ(p,0,b)
+ν
+(c)dp,
+and so α = vol(X), where
+X = {p ∈R(n)
+−| p ∈Ψa
+λ and (a, 0, b) ∈Ψ(p,0,b)
+ν
+}.
+One ﬁnds that X = {a}, and so α = 1. The case of e+
+µ is similar.
+We have thus shown that L−
+λ ⊠L+
+µ appears in the restriction of Lλ•ν. The case of Lλ◦ν is
+similar.
+□
+
+
+===== PAGE 29 =====
+
+THE DELANNOY CATEGORY
+29
+6.2. Restriction. Recall (§3.5) that we also have a map
+res: K →K ⊗K
+given by restricting from G to G × G. We now determine this map explicitly. We ﬁrst
+introduce a piece of notation: for a weight λ = λ1 · · · λn of length n, we let λ[i, j] denote the
+substring of λ between indices i and j (inclusively), i.e., λi · · · λj. As with intervals, we use
+parentheses to exclude the edge values, e.g., λ[i, j) = λi · · · λj−1.
+Theorem 6.9. Let λ be a word of length n. Then
+res(aλ) =
+n
+X
+i=0
+aλ[1,i] ⊗aλ(i,n] +
+n
+X
+i=1
+aλ[1,i) ⊗aλ(i,n].
+In words, the ﬁrst sum is over all ways of breaking λ into two between letters (or at the
+ends), while the second sum is over all ways of breaking λ into two by deleting letters.
+Proof. Let α and β be weights, and let i = ℓ(α). We have
+⟨res(aλ), aα ⊗aβ⟩= ⟨aλ, ind(aα ⊗aβ)⟩
+= ⟨aλ, aα•β⟩+ ⟨aλ, aα◦β⟩+ ⟨aλ, aαβ⟩
+where in the ﬁrst step we used Frobenius reciprocity (see §3.5), and in the second Corol-
+lary 6.2. The ﬁrst two terms above, counted together, give 1 if α = λ[1, i] and β = λ[i+ 2, n]
+and 0 ≤i ≤n −1, and 0 otherwise.
+The third term above gives 1 if α = λ[1, i] and
+β = λ[i + 1, n], and 0 otherwise. This yields the stated formula.
+□
+The theorem gives us the following very important corollary for how restriction interacts
+with the ﬁltration on K.
+Corollary 6.10. Let x ∈K≤n. Then
+res(x) = x ⊗1 + 1 ⊗x + y
+where y belongs to P
+i+j=n,i,j>0 K≤i ⊗K≤j.
+The point here is that y is built out of elements in smaller ﬁltration degree; thus res(x) has
+a very simple form up to an error that can be controlled. This observation is used in several
+proofs in the remainder of the paper; the following example illustrates the basic mechanism
+used in these arguments.
+Example 6.11. Theorem 6.9 gives an alternative approach to computing the categorical
+dimension of simple objects.
+Let λ of length n be given, and suppose we know aµ has
+dimension (−1)ℓ(µ) for ℓ(µ) < n. From the theorem, we have
+res(aλ) = (aλ ⊗1 + 1 ⊗aλ) +
+n−1
+X
+i=1
+aλ[1,i] ⊗aλ(i,n] +
+n
+X
+i=1
+aλ[1,i) ⊗aλ(i,n].
+Categorical dimension is invariant under restriction, and multiplicative for the external tensor
+product. Thus if d is the dimension of aλ then the above equation gives
+d = 2d + (n −1)(−1)n + n(−1)n−1,
+and so d = (−1)n.
+□
+
+
+===== PAGE 30 =====
+
+30
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+6.3. The Hopf algebra structure on K. Recall (Proposition 5.9) that we have an algebra
+homomorphism δ: K →Z deﬁned by δ(aλ) = (−1)ℓ(λ).
+Proposition 6.12. The map δ is a co-unit for res.
+Proof. We must show that the composition
+K
+res
+/ K ⊗K
+δ⊗1
+/ K
+is the identity, and similarly for 1⊗δ. Let λ be a weight of length n. Applying Theorem 6.9,
+we have
+(δ ⊗1)(res(aλ)) =
+n
+X
+i=0
+δ(aλ[1,i])aλ(i,n] +
+n
+X
+i=1
+δ(aλ[1,i))aλ(i,n]
+= aλ +
+n
+X
+i=1
+ δ(aλ[1,i]) + δ(aλ[1,i))
+
+aλ(i,n].
+The aλ here is the i = 0 term of the ﬁrst sum. Since the lengths of λ[1, i] and λ[1, i) diﬀer by
+one, the δ’s in the second line cancel, and so the ﬁnal result is simply aλ. This shows that
+(δ ⊗1) ◦res is the identity. The 1 ⊗δ case is similar.
+□
+We now know that K is a bi-algebra, under the standard multiplication m and the co-
+multiplication given by res; the unit is 1 and the co-unit is δ. In fact:
+Proposition 6.13. The bi-algebra K is a Hopf algebra.
+Proof. Recall that if f, g : K →K are additive maps, their convolution f ∗g is the composition
+K
+res
+/ K ⊗K
+f⊗g
+/ K ⊗K
+m
+/ K
+Convolution gives the set Hom(K, K) of all additive maps the structure of a unital and
+associative algebra; see [DNR, §4.2]. The unit is the composition ηδ, where η: Z →K is
+the unit map. An antipode is an additive map S : K →K that is a two-sided inverse to
+the identity map under convolution, that is, we have S ∗id = id ∗S = ηδ. To prove the
+proposition, we must show that K admits an antipode.
+Consider the equation id ∗S = ηδ on a map S. Let λ be a word of length n. Evaluating
+at aλ, this takes the form
+m((id ⊗S)(res(aλ))) = (−1)n.
+Appealing to our computation of res (Theorem 6.9), this becomes
+n
+X
+i=0
+aλ[1,i]S(aλ(i,n]) +
+n
+X
+i=1
+a[1,i)S(aλ(i,n]) = (−1)n.
+The i = 0 term in the ﬁrst sum is S(aλ). Every other input to S in the above equation
+has the form aµ where ℓ(µ) < n. Thus the above equation allows us to recursively solve for
+S(aλ).
+The above reasoning shows that there is a unique right inverse to id under convolution. A
+similar argument shows that there is a unique left inverse. Sinve convolution is associative,
+these two inverses are equal and are thus the antipode.
+□
+
+
+===== PAGE 31 =====
+
+THE DELANNOY CATEGORY
+31
+Example 6.14. Proposition 6.13 shows how to recursively compute the anitpode S. Here
+are a few examples:
+S(a•) = −a• −2
+S(a••) = a•• + 3a• + 3
+S(a•◦) = a◦• + 2a• + 2a◦+ 4.
+We do not know the general formula for S(aλ).
+However, the leading term is always
+(−1)ℓ(λ)aµ, where µ is the reverse of λ; see Remark 7.22.
+□
+6.4. Classiﬁcation of primitive elements. An element x ∈K is primitive if
+res(x) = (x ⊗1) + (1 ⊗x).
+The collection of primitive elements of K forms an additive subgroup, which we denote by
+Kprim. We now determine it.
+Proposition 6.15. The group Kprim has a Z-basis consisting of a• + 1 and a◦+ 1.
+Proof. From Theorem 6.9, we have
+res(a• + 1) = (a• ⊗1) + (1 ⊗a•) + 2;
+note that res(1) = 1. We also have
+(a• + 1) ⊗1 + 1 ⊗(a• + 1) = (a• ⊗1) + (1 ⊗a•) + 2.
+Thus a• + 1 is primitive, and similarly for a◦+ 1.
+Let γ : K⊗K →K be the concatentation product, i.e., γ(aλ⊗aµ) = aλµ. From Theorem 6.9,
+we have γ(res(aλ)) = (n+1)aλ+y where y belongs to K≤n−1. It follows that for any x ∈K≤n,
+we have γ(res(x)) = (n + 1)x + y for some y ∈K≤n−1. On the other hand, if x is primitive
+then clearly γ(res(x)) = 2x. We thus see that x can be primitive only if x belongs to K≤1;
+in other words, Kprim ⊂K≤1.
+Now, the Z-module K≤1 is free of rank three. Since no multiple of 1 is primitive, it follows
+that Kprim has rank ≤2. But we have already exhibited two independent elements, so Kprim
+has rank 2. Since these two elements generate a saturated Z-submodule of K≤1, they must
+generate all of Kprim.
+□
+Let ∆: K →K ⊗K be the map given by
+∆(x) = res(x) −x ⊗1 −1 ⊗x.
+Thus x is primitive if and only if ∆(x) = 0. Since there are very few primitive elements, ∆
+is nearly injective. On the other hand, ∆maps K≤n into K≤n−1 ⊗K≤n−1 by Corollary 6.10.
+This provides a very useful set-up for inductive arguments, which we employ a few times.
+7. Tensor products
+In this section, we give a combinatorial rule for the decomposition of a tensor product of
+two simple representations. As an application, we show that K ⊗Q is a polynomial ring
+with variables indexed by Lydon words (Corollary 7.21).
+
+
+===== PAGE 32 =====
+
+32
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+7.1. The tensor product formula. Let λ and µ be two weights of lengths n and m. A
+ruﬄe, or (n, m)-ruﬄe, is a surjective function let r: [n] ∐[m] →[ℓ] that is injective and
+order-preserving on [n] and on [m]. We think of a ruﬄe like a shuﬄe except that there can
+be collisions. Fix a ruﬄe r, and let r1 and r2 be the restrictions of r to [n] and [m]. We say
+there is a collision at i ∈[ℓ] if i belongs to the images of r1 and r2. Suppose i = r1(j) = r2(ℓ)
+is a collision. We say that the collision is positive if λj = µℓ= •, negative if λj = µℓ= ◦, and
+neutral otherwise. We deﬁne the pre-product of λ and µ with respect to r to be the length
+ℓword deﬁned as follows. At the ith spot, we put:
+• the letter λj if i = r1(j) is not a collision.
+• the letter µℓif i = r2(ℓ) is not a collision.
+• the letter • if i is a positive collision
+• the letter ◦if i is a negative collision.
+• the letter ? if i is a neutral collision.
+We now deﬁne a multiset Pr(λ, µ) by replacing each ? in the pre-product with either •, ◦,
+or the empty string (in which case the ? character is simply deleted), in all possible ways.
+Thus if there are q question marks then Pr(λ, µ) has cardinality 3q (as a multiset). Finally,
+we deﬁne
+m′(aλ, aµ) =
+X
+r
+X
+ν∈Pr(λ,µ)
+aν,
+where the outer sum is over all (n, m)-ruﬄes. We extend m′ bilinearly to a product on K.
+Example 7.1. Consider the two weights λ = • and µ = •◦. There are ﬁve ruﬄes. The
+corresponding pre-products are
+••◦,
+••◦,
+•◦•,
+•◦,
+•?
+We have underlined the position that λ occupies in the above words. In the ﬁrst three cases
+above there are no collisions (i.e., they are shuﬄes); in the fourth case there is a positive
+collision; and in the ﬁfth case there is a neutral collision. In the ﬁrst four cases, Pr(λ, µ)
+contains just the indicated word; in the ﬁnal case, Pr(λ, µ) = {•, ••, •◦}. Thus
+m′(a•, a•◦) = 2a••◦+ a•◦• + 2a•◦+ a•• + a•.
+□
+Throughout this section, we write m for the standard product on K, i.e., the one induced
+by tensor products. The following is our main result on tensor products:
+Theorem 7.2. We have m = m′.
+The theorem gives the following combinatorial rule for computing tensor products.
+Corollary 7.3. Let λ and µ be weights of lengths n and m. Then
+Lλ ⊗Lµ ∼=
+M
+r
+M
+ν∈Pr(λ,µ)
+Lν,
+where the outer sum is over all (n, m)-ruﬄes r.
+Example 7.4. Combining Example 7.1 and Corollary 7.3, we ﬁnd
+L• ⊗L•◦∼= L⊕2
+••◦⊕L•◦• ⊕L⊕2
+•◦⊕L•• ⊕L•.
+□
+To prove the theorem, we compute one special type of product for m (Proposition 7.5)
+and establish the projection formula for m′ (Proposition 7.14); this turns out to be enough
+to deduce that m = m′ (see Proposition 7.9).
+
+
+===== PAGE 33 =====
+
+THE DELANNOY CATEGORY
+33
+7.2. Some simple tensor products. We now compute a family of particularly simple
+products. Let π(n) be a string of length n consisting of all •’s.
+Proposition 7.5. For n ≥0, we have
+aπ(1) · aπ(n) = (n + 1)aπ(n+1) + naπ(n).
+We ﬁrst give a non-rigorous but illuminative argument. The tensor product Lπ(1) ⊗Lπ(n)
+is the subrepresentation of C(R × R(n)) generated by the functions ϕ(J,I1,...,In) where J and
+each Ii has type •, and I1 < · · · < In. The functions with J = Ii generate a copy of Lπ(n),
+while the functions with Ii < J < Ii+1 (or J < I1 or In < J) generate a copy of Lπ(n+1).
+This gives the stated decomposition.
+One can make the above argument rigorous; however, there are many details to handle.
+Instead, we give a diﬀerent proof simply by computing in the Grothendieck group, which
+avoids any subtleties. This proof is perhaps less insightful, but demonstrates how rigid the
+various structures on K are.
+Put xn = aπ(1)aπ(n) and yn = (n + 1)aπ(n+1) + naπ(n). Thus we must show xn = yn. We
+will eventually do this by induction. We prove two lemmas ﬁrst. Recall from §6.4 that
+∆(x) = res(x) −x ⊗1 −1 ⊗x.
+Lemma 7.6. Let n > 0 be given, and suppose xi = yi for 0 ≤i < n. Then ∆(xn) = ∆(yn).
+Proof. Put
+Σn =
+X
+i+j=n
+aπ(i) ⊗aπ(j),
+so that res(aπ(n)) = Σn + Σn−1 by Theorem 6.9. Since res is a ring homomorphism, we have
+res(xn) = (Σ1 + 1) · (Σn + Σn−1)
+We have
+(aπ(1) ⊗1) · Σn =
+X
+i+j=n
+xi ⊗aπ(j)
+= (xn −yn) ⊗1 +
+X
+i+j=n
+((i + 1)aπ(i+1) + iaπ(i)) ⊗aπ(j)
+= (xn −yn) ⊗1 +
+X
+i+j=n+1
+iaπ(i) ⊗aπ(j) +
+X
+i+j=n
+iaπ(i) ⊗aπ(j)
+There is a similar formula for (1 ⊗aπ(1)) · Σn. Summing these, we ﬁnd
+Σ1 · Σn = (xn −yn) ⊗1 + 1 ⊗(xn −yn) + (n + 1)Σn+1 + nΣn
+A similar computation gives
+Σ1 · Σn−1 = nΣn + (n −1)Σn−1
+Combining all the above, we ﬁnd
+res(xn) = (xn −yn) ⊗1 + 1 ⊗(xn −yn) + (n + 1)Σn+1 + (2n + 1)Σn + nΣn−1.
+We also have
+res(yn) = (n + 1)(Σn+1 + Σn) + n(Σn + Σn−1) = (n + 1)Σn+1 + (2n + 1)Σn + nΣn−1.
+Thus
+res(xn) −res(yn) = (xn −yn) ⊗1 + 1 ⊗(xn −yn),
+
+
+===== PAGE 34 =====
+
+34
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+and so ∆(xn) = ∆(yn), as required.
+□
+Lemma 7.7. We have
+a•a• = 2a•• + a•,
+a•a◦= a•◦+ a◦• + a• + a◦+ 1,
+a◦a◦= 2a◦◦+ a◦
+Proof. From Lemma 7.6, we have ∆(x1) = ∆(y1). It follows that x1 −y1 belongs to the
+kernel of ∆, and is therefore primitive. Thus by Proposition 6.15, we have
+a•a• = 2a•• + a• + p(a• + 1) + q(a◦+ 1)
+for integers p and q. Since this is an eﬀective class, we have p ≥−1 and q ≥0. We also have
+p + q = ⟨a•a•, 1⟩= ⟨a•, a◦⟩= 0,
+where in the second step we used adjunction. We thus have
+a•a• = 2a•• + (1 −q)a• + qa◦
+and q ∈{0, 1}. Next,
+a• · (a• + a◦+ 1) = a• · ind(1) = ind(res(a•))
+= ind(a• ⊗1 + 1 ⊗a• + 1)
+= 2a•• + a•◦+ a◦• + 3a• + a◦+ 1
+where we have used Theorems 6.1 and 6.9, and the projection formula. Thus
+a•a◦= a•◦+ a◦• + (1 + q)a• + (1 −q)a◦+ 1
+Since the above element is obviously self-dual, we must have q = 0. This yields the ﬁrst two
+formulas, while the third follows from the ﬁrst by duality.
+□
+Proof of Proposition 7.5. We must show that xn = yn for all n. The n = 0 case is trivial,
+while the n = 1 case follows from Lemma 7.7. Now let n ≥2 be given, and suppose xi = yi
+for 0 ≤i < n. By Lemma 7.6, we have ∆(xn) = ∆(yn). Thus xn −yn is primitive, and so by
+Proposition 6.15 we have
+xn = yn + p(a• + 1) + q(a◦+ 1)
+for integers p and q. We have
+p + q = ⟨xn, 1⟩= ⟨aπ(n), a◦⟩= 0
+where in the second step we used adjunction. We also have
+q = ⟨xn, a◦⟩= ⟨aπ(n), a◦a◦⟩
+where again we have used adjunction. From the computation of a◦a◦in Lemma 7.7, the
+above pairing vanishes. Thus p = q = 0, and so xn = yn as required.
+□
+Let Z⟨x⟩be the ring of integer-valued polynomials in the variable x. Put bn =
+ x
+n
+
+. The
+elements {bn}n≥0 form a Z-basis of Z⟨x⟩.
+Corollary 7.8. The additive map ϕ: Z⟨x⟩→K deﬁned by ϕ(bn) = aπ(n) is a ring homo-
+morphism.
+Proof. We have b1bn = (n + 1)bn+1 + nbn. Since b1 generates Z⟨x⟩⊗Q as a Q-algebra, it
+follows that ϕ ⊗Q is a ring homomorphism. Since K is torsion-free, it follows that ϕ is a
+ring homomorphism.
+□
+
+
+===== PAGE 35 =====
+
+THE DELANNOY CATEGORY
+35
+7.3. Characterization of m. Let
+q: K × K →K
+be a bilinear map, which we view as a product on K. We write q still for the induced product
+on K ⊗K. We consider the following conditions on µ:
+(a) The product q is commutative and unital with unit a∅.
+(b) The projection formula holds: for x, y, z ∈K, we have
+ind(q(res(x), y ⊗z)) = q(x, ind(y ⊗z)).
+(c) For any n ≥0, we have
+q(aπ(1), aπ(n)) = (n + 1)aπ(n+1) + naπ(n).
+We characterize the standard product m via these conditions:
+Proposition 7.9. The standard product is the unique product satisfying (a)–(c) above.
+We will ﬁrst require a lemma. Put
+I≤n =
+X
+i+j=n−1
+ind(K≤i ⊗K≤j).
+Note that I≤n is contained in K≤n by Theorem 6.1. We deﬁne the Hamming distance between
+two weights of the same length to be the number of positions at which they diﬀer.
+Lemma 7.10. Let λ and µ be two weights of length n with Hamming distance d. Then in
+the quotient
+K≤n/(K≤n−1 + I≤n)
+we have aλ = (−1)daµ. In particular, the above group is cyclic and generated by aπ(n).
+Proof. It suﬃces to treat the case d = 1. Thus, after swapping λ and µ if necessary, we have
+λ = α•β and µ = α◦β for two weights α and β whose lengths sum to n −1. In the quotient
+group we have
+ind(aα ⊗aβ) = aλ + aµ + aαβ = 0,
+and also aαβ = 0, and so the result follows.
+□
+Proof of Proposition 7.9. We have seen in §3.5 that m satisﬁes (a) and (b), while (c) follows
+is given by Proposition 7.5. Suppose now that q is an arbitrary product satisfying (a)–(c).
+We must show q = m. Consider the following statement:
+(Sn): If x ∈K≤r and y ∈K≤s with r + s ≤n then q(x, y) = m(x, y).
+We prove (Sn) by induction on n. The statement (S0) follows from (a), since K≤0 is spanned
+by 1. Suppose now that (Sn−1) holds, and let us prove (Sn).
+Let x and y as in (Sn) be given. We must show
+(7.11)
+q(x, y) = m(x, y)
+If y belongs to K≤s−1 then (7.11) holds by (Sn−1). Suppose now that y = ind(aα ⊗aβ) where
+ℓ(α) + ℓ(β) ≤s −1. We have
+q(x, y) = ind(q(res(x), aα ⊗aβ)),
+and similarly for m; this is where (b) is used. Note that res(x) is contained in (K ⊗K)≤r by
+Theorem 6.9. By (Sn−1), we thus have
+q(res(x), aα ⊗aβ) = m(res(x), aα ⊗aβ).
+
+
+===== PAGE 36 =====
+
+36
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Applying ind, we ﬁnd (7.11) holds. We thus see that (7.11) holds if y belongs to K≤s−1 +I≤s;
+of course, there is an analogous statement for x (since q is commutative).
+Applying Lemma 7.10, write
+x = uaπ(r) + x′,
+y = vaπ(s) + y′
+where u, v ∈Z and x′ ∈K≤r−1 + I≤r and y′ ∈K≤s−1 + I≤s. We have
+q(x, y) = uvq(aπ(i), aπ(j)) + uq(aπ(i), y′) + vq(x′, aπ(j)) + q(x′, y′).
+Call the four terms above q1, . . . , q4. We have a similar expression for m, yielding terms
+m1, . . . , m4. We have q1 = m1 by an easy inductive argument, or, more directly, by the
+reasoning in Corollary 7.8; in any case, this is where assumption (c) is used. In each of the
+remaining terms, we have qi = mi by the previous paragraph. Thus (7.11) holds, which
+completes the proof.
+□
+Example 7.12. The proof of Proposition 7.9 explains how to actually compute arbitrary
+products using the projection formula and Proposition 7.5. We illustrate the simplest case
+by computing a• ·a◦. First we express a◦in terms of inductions and aπ(n)’s. By Theorem 6.1,
+we have
+a◦= ind(1) −a• −1.
+Multiplying by a•, we ﬁnd
+a• · a◦= ind(res(a•)) −a• · a• −a•.
+We have a• · a• = 2a•• + a• by Proposition 7.5. We have
+res(a•) = (a• ⊗1) + (1 ⊗a•) + 1,
+by Theorem 6.9, and so
+ind(res(a•)) = 2a•• + a•◦+ a◦• + 3a• + a◦+ 1
+by Theorem 6.1. Combining the above, we thus ﬁnd
+a• · a◦= a•◦+ a◦• + a• + a◦+ 1.
+Note that we computed the above product in Lemma 7.7, which was used in the proof
+of Proposition 7.5, so the above computation is somewhat circular; it is just intended to
+illustrate the procedure provided by the proof of Proposition 7.9.
+□
+Remark 7.13. Lemma 7.10 implies that the elements aπ(n) generate K under the induction
+product (which is a non-unital ring).
+□
+7.4. The projection formula for m′. We would like to apply Proposition 7.9 to show that
+m′ = m. For this, we need to know that m′ satisﬁes the projection formula. We now prove
+this.
+Proposition 7.14. For x, y, z ∈K, we have
+m′(x, ind(y ⊗z)) = ind(m′(res(x), y ⊗z)).
+Before giving the proof, we require two lemmas. We begin by verifying the projection
+formula in a simple case.
+Lemma 7.15. For x ∈K we have m′(x, ind(1)) = ind(res(x)).
+
+
+===== PAGE 37 =====
+
+THE DELANNOY CATEGORY
+37
+Proof. It suﬃces to treat the case x = aλ. Let n = ℓ(λ). Deﬁne elements x2, x3, x4, x5 as
+follows:
+• x2 is the sum of all aµ’s where µ is obtained by inserting a • in between two letters
+of λ, or at the start or end of λ; this sum has n + 1 terms.
+• x3 is deﬁned like x2, except we insert ◦.
+• x4 is the sum of all aµ’s where µ is obtained by toggling a letter of λ; this sum has n
+terms.
+• x5 is the sum of all aµ’s where µ is obtained by deleting a letter from λ; this sum has
+n terms.
+We will show that each side of the equation in the statement of the lemma is equal to
+(7.16)
+(2n + 1)x + x2 + x3 + x4 + x5,
+which will complete the proof.
+We begin with the left side. From the computation of ind(1), we have
+m′(x, ind(1)) = m′(x, a•) + m′(x, a◦) + x.
+We claim that this is equal to (7.16). The terms in m′(x, a•) without collisions produces x2;
+similarly, the terms in m′(x, a◦) without collisions produces x3. We now consider collisions
+at the ith letter of λ, for both products at once. Together, these produce
+aλ[1,i) ⊙(2aλi + a∨
+λi + 1) ⊙aλ(i,n],
+where a∨
+λi just means that we toggle λi. Indeed, when we collide with λi, we just get λi,
+while in the other case we get a• + a◦+ 1, which is aλi + a∨
+λi + 1. Summing over i, we obtain
+2nx + x4 + x5. This proves the claim.
+We next claim that the right side of is also equal to (7.16). By Theroem 6.9, we have
+res(x) = y1 + y2, where
+y1 =
+n
+X
+i=0
+aλ[1,i] ⊗aλ(i,n],
+y2 =
+n
+X
+i=1
+aλ[1,i) ⊗aλ(i,n].
+Thus y1 is the sum of ways of breaking λ into two pieces between letters (or at the ends),
+while y2 is the sum of ways of breaking λ into two pieces by deleting letters. By Theorem 6.1,
+we have
+ind(y1) =
+n
+X
+i=0
+ aλ[1,i] ⊙(1 + a• + a◦) ⊙aλ(i,n]
+
+= (n + 1)x + x2 + x3.
+Similarly,
+ind(y2) =
+n
+X
+i=1
+ aλ[1,i) ⊙(1 + a• + a◦) ⊙aλ(i,n]
+
+= x5 + nx + x4.
+In each term in the above sum, one choice of a• or a◦will replace the deleted letter, and
+these terms amount to nx; the terms corresponding to the other choice amount to x4. This
+proves the claim, and completes the proof.
+□
+For α, β ∈{•, ◦}, we deﬁne a quantity c(α, β) ∈K as follows:
+c(α, β) =
+
+
+
+
+
+a•
+if α = β = •
+a• + a◦+ 1
+if α̸ = β
+a◦
+if α = β = ◦
+
+
+===== PAGE 38 =====
+
+38
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Note that c(α, β) is exactly the quantity used in the deﬁnition of m′ when a collision is
+encountered. The following lemma gives a recursive characterization of m′:
+Lemma 7.17. Let λ and ρ be weights of lengths r and 1, and let x ∈K. We then have
+m′(aλ, aρ ⊙x) =
+r
+X
+i=0
+aλ[1,i] ⊙aρ ⊙m′(aλ(i,r], x) +
+r
+X
+i=1
+aλ[1,i) ⊙c(λi, ρ) ⊙m′(aλ(i,r], x)
+There is a similar formula when the order of aρ ⊙x is reversed.
+Proof. The ﬁrst sum is the case where the ruﬄe has no collision and i is taken to be maximal
+such that [1, i] in the ﬁrst variable is mapped to [1, i] by the ruﬄe. The second sum is the
+case where the ruﬄe has a collision at i.
+□
+Proof of Proposition 7.14. Consider the following statement:
+(Sn) Given x ∈K and y ⊗z ∈(K ⊗K)≤n, we have
+m′(x, ind(y ⊗z)) = ind(m′(res(x), y ⊗z)).
+We prove (Sn) by induction on n. The n = 0 case was established in Lemma 7.15. Suppose
+now that n ≥1 and (Sn−1) holds; we will prove (Sn).
+It suﬃces to treat the case where x, y, and z are basis vectors. Moreover, we can assume
+that y and z are not both 1 since this is covered by (S0); by symmetry, we can assume that
+y̸ = 1. We can thus write x = aλ, y = aρα, and z = aβ, where ρ is a single letter, and
+ℓ(α) + ℓ(β) ≤n −1. Put w = ind(aα ⊗aβ) Note that y = aρ ⊙aα, and ind(y ⊗z) = aρ ⊙w
+by Corollary 6.3. Put
+A = m′(aλ, aρ ⊙w),
+B = m′(res(aλ), aρα ⊗aβ).
+We must prove A = ind(B).
+Computing res(aλ) via Theorem 6.9, we ﬁnd B = X + Y where
+X =
+r
+X
+j=0
+m′(aλ[1,j], aρ ⊙aα) ⊗m′(aλ(j,r], aβ)
+Y =
+r
+X
+j=1
+m′(aλ[1,j), aρ ⊙aα) ⊗m′(aλ(j,r], aβ)
+Applying Lemma 7.17 to the ﬁrst m′ in X, we obtain X = X1 + X2 where
+X1 =
+r
+X
+j=0
+j
+X
+i=0
+(aλ[1,i] ⊙aρ ⊙m′(aλ(i,j], aα)) ⊗m′(aλ(j,r], aβ)
+X2 =
+r
+X
+j=0
+j
+X
+i=1
+(aλ[1,i) ⊙c(λi, ρ) ⊙m′(aλ(i,j], aα)) ⊗m′(aλ(j,r], aβ).
+
+
+===== PAGE 39 =====
+
+THE DELANNOY CATEGORY
+39
+Similarly, we obtain Y = Y1 + Y2 where
+Y1 =
+r
+X
+j=1
+j−1
+X
+i=0
+(aλ[1,i] ⊙aρ ⊙m′(aλ(i,j), aα)) ⊗m′(aλ(j,r], aβ)
+Y2 =
+r
+X
+j=1
+j−1
+X
+i=1
+(aλ[1,i) ⊙c(λi, ρ) ⊙m′(aλ(i,j), aα)) ⊗m′(aλ(j,r], aβ).
+Reversing the order of the sums in X1 + Y1 and using Theorem 6.9, we obtain
+r
+X
+i=0
+((aλ[1,i] ⊙aρ) ⊗1) ⊙(
+r
+X
+j=i
+m′(aλ(i,j], aα)) ⊗m′(aλ(j,r], aβ) +
+r
+X
+j=i+1
+m′(aλ(i,j), aα)) ⊗m′(aλ(j,r], aβ))
+=
+r
+X
+i=0
+((aλ[1,i] ⊙aρ) ⊗1) ⊙m′(res(aλ(i,r]), aα ⊗aβ)
+Applying ind to this, and appealing to Corollary 6.3 and (Sn−1), we obtain
+ind(X1 + Y1) =
+r
+X
+i=0
+aλ[1,i] ⊙aρ ⊙m′(aλ(i,r], w)
+Similarly, we ﬁnd
+X2 + Y2 =
+r
+X
+i=1
+(aλ[1,i) ⊙c(λi, ρ)) ⊗1) ⊙m′(res(λ(i,r]), aα ⊗aβ),
+and so
+ind(X2 + Y2) =
+r
+X
+i=1
+aλ[1,i) ⊙c(λi, ρ) ⊙m′(λ(i,r], w),
+Putting this all together, we obtain
+ind(B) =
+r
+X
+i=0
+aλ[1,i] ⊙aρ ⊙m′(aλ(i,r], w) +
+r
+X
+i=1
+aλ[1,i) ⊙c(λi, ρ) ⊙m′(λ(i,r], w).
+This is equal to A by Lemma 7.17.
+□
+7.5. Proof of Theorem 7.2. We now prove m′ = m by showing that m′ satisﬁes conditions
+(a)–(c) of Proposition 7.9. It is clear that a∅is the unit for m′, and that m′ is commutative
+(since the notion of ruﬄe is symmetric); thus condition (a) holds. We have veriﬁed that m′
+satisﬁes the projection formula (Proposition 7.14), which gives (b). Finally, (c) is a simple
+combinatorially exercise, carried out in the following lemma:
+Lemma 7.18. We have m′(aπ(1), aπ(n)) = (n + 1)aπ(n+1) + naπ(n).
+Proof. Let λ = π(1) and µ = π(n). There are n + 1 shuﬄes (i.e., ruﬄes without collisions),
+and for each one r the set Pr(λ, µ) is the singleton containing π(n + 1). There are n ruﬄes
+where the letter from λ collides with one of the letters with µ; for such ruﬄes r, the set
+Pr(λ, µ) is the singleton containing π(n). We thus see that
+m(aλ, aµ) = (n + 1)aπ(n+1) + naπ(n),
+which veriﬁes (c).
+□
+
+
+===== PAGE 40 =====
+
+40
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+7.6. The structure of K as a ring. Now that we have an explicit formula for the product
+on K, we can describe K as ring. Recall that K is ﬁltered (as a ring) by the K≤n. We let
+gr(K) be the associated graded ring. For a weight λ of length n, we let aλ be the degree n
+element of gr(K) deﬁned by aλ; these elements form a Z-basis of gr(K).
+Recall that an (n, m)-shuﬄe is an (n, m)-ruﬄe s: [n] ∐[m] →[ℓ] with ℓ= n + m, i.e., s
+is bijective. If s is such a shuﬄe and λ and µ are words of lengths n and m, then Ps(λ, µ)
+contains a unique weight, which we denote by s(λ, µ); it has length n + m.
+Proposition 7.19. For weights λ and µ of lengths n and m, we have
+aλ · aµ =
+X
+s
+as(λ,µ),
+where the sum is over all (n, m)-shuﬄes s.
+Proof. According to Theorem 7.2, we have
+aλ · aµ =
+X
+r
+X
+ν∈Pr(λ,µ)
+aν,
+where the sum is over all (n, m)-ruﬄes r. We thus ﬁnd
+aλ · aµ =
+X
+r
+X
+ν∈Pr(λ,µ),
+ℓ(ν)=n+m
+aν,
+as all other terms in the ﬁrst formula become 0 in gr(K). If r is a ruﬄe that is not a shuﬄe,
+then there is necessarily a collision, and so ℓ(ν) < n + m for any ν ∈Pr(λ, µ). Thus in
+the above formula, it suﬃces to sum over shuﬄes. If r is a shuﬄe then Pr(λ, µ) contains a
+unique element r(λ, µ), and it has length n + m. This gives the stated result.
+□
+Recall that the shuﬄe algebra on an alphabet has a Z-basis consisting of all words, and
+the product of two words is the sum of all shuﬄes; see [Reu, §1.4]. The above proposition
+thus yields:
+Corollary 7.20. The ring gr(K) is the shuﬄe algebra on the alphabet {•, ◦}.
+Now, deﬁne an order on {•, ◦} by • < ◦, and use this to lexicographically order the set of
+weights Λ. We say that λ ∈Λ is a Lyndon weight if it is non-empty and lexicographically
+smaller than its proper suﬃxes, that is, whenever λ = µν with µ non-empty we have λ < ν.
+Corollary 7.21. The ring K ⊗Q is the polynomial algebra in the elements aλ with λ a
+Lyndon weight.
+Proof. It is a well-known property of the shuﬄe algebra that gr(K) ⊗Q is a polynomial ring
+in the elements aλ with λ a Lyndon weight [Reu, Theorem 6.1]. The stated result follows
+from this by a standard argument.
+□
+Remark 7.22. The restriction map is also compatible with ﬁlrations. By Theorem 6.9,
+the induced co-multiplication on gr(K) agrees with the usual one on the shuﬄe algebra
+[Reu, §1.5]. Thus gr(K) is isomorphic to the shuﬄe algebra as a bi-algebra, and hence as a
+Hopf algebra. In particular, writing S for the antipode on K, the leading term of S(aλ) is
+(−1)ℓ(λ)aµ, where µ is the reverse of λ, as this is the formula for the antipode on the shuﬄe
+algebra.
+□
+
+
+===== PAGE 41 =====
+
+THE DELANNOY CATEGORY
+41
+8. Adams operations
+In this section, we show that the Adams operations are trivial on the Grothendieck group
+K. As an application, we compute the action of Schur functors on K (Proposition 8.10).
+8.1. The λ- and Adams operations. Recall a λ-ring is a commutative ring R equipped
+with operations λi : R →R, for i ∈N, satisfying some conditions, and a special λ-ring is
+one satisfying some further conditions. These deﬁnitions are reviewed in [HS, §5.2], and
+general background can be found in [Die, §3] or [Knu, §I]. (Note: [Knu] uses the terminology
+“pre-λ-ring” and “λ-ring” in place of our “λ-ring” and “special λ-ring.”) Given a λ-ring R,
+one deﬁnes the Adams operations ψi : R →R in terms of the λj’s; see [Die, §3.4] or [Knu,
+§I.4].
+Suppose now that C is a k-linear pre-Tannakian category with k of characteristic 0. Then
+the Grothendieck group K(C) admits the structure of a special λ-ring, with λi([X]) =
+[Vi(X)]; see [EHO, §3.3]. In the case where C is the category of complex representations
+of a ﬁnite group, the Adams operations are given by χψi([V ])(g) = χ[V ](gi), where χ denotes
+virtual character. In positive characteristic, K(C) does not carry a natural λ-ring structure
+in general (see [EHO, Example 3.3]); it does if C is semi-simple, though even then the λ-ring
+structure may not be special (as the Verlinde category shows; see [EHO, §3.3]).
+By the above, we see that our Grothendieck group K is a special λ-ring via λi([V ]) = [ViV ]
+if k has characteristic 0. In fact, this is true in positive characteristic as well; one can prove
+this directly, or by appealing to the fact that K is independent of k (Remark 4.15). The
+tensor product K ⊗K carries a natural special λ-ring structure, as it is the Grothendieck
+group of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G × G).
+Proposition 8.1. The map res: K →K ⊗K is a map of λ-rings.
+Proof. The map res is induced by the restriction functor
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G(0)) ∼= Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G × G),
+which is a tensor functor; thus the result follows.
+□
+8.2. The main theorem. The following is the main result of this section:
+Theorem 8.2. The Adams operations are trivial, that is, ψi is the identity for all i.
+We again emphasize that this is an extremely special property of the Delannoy category:
+the only semi-simple categories we know with this property are Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(Gn) for n ∈N. In fact,
+the theorem is a formal consequence of results we have already proven, as the proof will
+show. The proof will take most of the remainder of the section.
+We observe one corollary of Theorem 8.2 here. Recall that a binomial ring is a commutative
+ring that is Z-torsionfree and closed under the operations x 7→
+ x
+n
+
+for all n ≥0.
+Corollary 8.3. K is a binomial ring, and λi(x) =
+ x
+i
+
+for all x ∈K.
+Proof. This follows from results of Elliott [Eli, Proposition 8.3] and Wilkerson [Wilk] relating
+binomial rings and λ-rings.
+□
+In particular, we see that one can compute the simple decomposition of exterior powers
+purely in terms of the ring structure on K. In fact, in §8.5 we will see that this is true for
+arbitrary Schur functors as well.
+
+
+===== PAGE 42 =====
+
+42
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Remark 8.4. Many elements of G are conjugate to their powers, and this perhaps provides
+some intuition for Theorem 8.2. To be a little more precise, suppose we had a character
+theory for G-modules that behaved like that for ﬁnite groups. Let V be a ﬁnite length G-
+module. If g ∈G is a piecewise linear map then g is conjugate to any power gi with i ≥1.
+Thus χψi([V ])(g) = χ[V ](gi) = χ[V ](g). Since the piecewise linear elements of G are dense, we
+ﬁnd χψi[V ](g) = χ[V ](g) for all g, and so ψi([V ]) = [V ]. We have not attempted to turn this
+argument into a rigorous proof.
+□
+8.3. A preliminary computation. We begin by verifying that the Adams operations are
+trivial on the elements a• and a◦. We deduce this from the following result.
+Proposition 8.5. We have Vn(L•) ∼= Lπ(n) for all n ≥0, and so λn(a•) = aπ(n).
+Proof. As with Proposition 7.5, there is an illuminative proof at the representation level
+(see Remark 8.7), but we opt for a proof in the Grothendieck group which involves fewer
+subtleties. Let zn = λn(a•). We must show that zn = aπ(n). This is clear for n ≤1. We
+proceed by induction on n. Thus let n ≥2 be given, and suppose that zi = aπ(i) holds for
+0 ≤i ≤n −1. We prove zn = aπ(n) by combining two constraints on zn.
+We have
+Vn−1(L•) ⊗L• ∼= Lπ(n−1) ⊗Lπ(1) ∼= L⊕n
+π(n) ⊕L⊕(n−1)
+π(n−1) ,
+where in the ﬁrst step we used the inductive hypothesis, and in the second step we used the
+tensor product rule (Theorem 7.2). Since Vn(L•) is a summand of the above, we ﬁnd
+zn = raπ(n) + saπ(n−1)
+for integers 0 ≤r ≤n and 0 ≤s ≤n −1. This is our ﬁrst constraint.
+Since res is a map of λ-rings (Proposition 8.1), we have
+res(zn) = λn(res(a•)) = λn(a• ⊗1 + 1 ⊗a• + 1) =
+X
+i+j=n
+zi ⊗zj +
+X
+i+j=n−1
+zi ⊗zj
+Recall that ∆(x) = res(x) −x ⊗1 −1 ⊗x. Applying the inductive hypothesis to the above
+formula, we ﬁnd
+∆(zn) =
+X
+i+j=n, i,j̸=0
+aπ(i) ⊗aπ(j) +
+X
+i+j=n−1
+aπ(i) ⊗aπ(j)
+The right side above is equal to ∆(aπ(n)) by the restriction formula (Theorem 6.9). Thus
+zn −aπ(n) is in the kernel of ∆, and therefore a primitive element. It thus follows from the
+classiﬁcation of primitive elements (Proposition 6.15) that
+zn = aπ(n) + p(a• + 1) + q(a◦+ 1)
+for integers p and q. This is our second constraint.
+The two constraints combined yield zn = aπ(n). Indeed, there is no a◦in the ﬁrst constraint,
+and so q = 0. Since n ≥2, there is no 1 in the ﬁrst constraint, and so p = 0. (In fact, even
+for n = 1 there is no 1 in the ﬁrst constraint as s ≤n −1.)
+□
+Corollary 8.6. We have ψi(a•) = a• and ψi(a◦) = a◦for all i ≥1.
+Proof. Recall that Z⟨x⟩is the ring of integer-valued polynomials, which has a Z-basis bn
+given by bn =
+ x
+n
+
+. This ring is a special λ-ring with λi(b1) = bi. We have already seen that
+the map ϕ: Z⟨x⟩→K given by ϕ(bn) = aπ(n) is a ring homomorphism (Corollary 7.8). By
+the previous corollary, we see that ϕ(λi(b1)) = λi(ϕ(b1)). This implies that ϕ is a λ-ring
+
+
+===== PAGE 43 =====
+
+THE DELANNOY CATEGORY
+43
+homomorphism (see [HS, Lemma 5.26, 5.27]). Since the Adams operations are trivial on
+Z⟨x⟩, it follows that they are trivial on a• as well. The case a◦follows from symmetry.
+□
+Remark 8.7. Here is the basic idea of how to prove Proposition 8.5 at the representation
+level (in characteristic̸ = 2). Identify L
+⊗n
+•
+with the submodule of C(Rn) generated by func-
+tions ϕI where I is an (unordered) tuple of type π(n). We thus see that Vn(L•) is generated
+by functions ϕI, subject to relations ϕσI = sgn(σ) · ϕI for σ ∈Sn. When the intervals in
+I are disjoint, we may as well put them in order, and we thus obtain a copy of Lπ(n). If
+two intervals in I are equal, then ϕI = 0 in Vn(L•). One can show that any ϕI can be
+decomposed into ϕJ’s with J disjoint or two components equal, which yields the result.
+□
+8.4. Proof of Theorem 8.2. We now prove the theorem. We begin with a few lemmas.
+For letters a, b ∈{•, ◦}, let Sa,b be the set of weights λ of length ≥2 that have ﬁrst letter a
+and ﬁnal letter b. Let Ka,b be the Z-submodule of K spanned by elements aλ with λ ∈Sa,b.
+Lemma 8.8. Ka,b is closed under multiplication.
+Proof. Consider a product aλaµ where λ and µ belong to Sa,b. We compute this product
+according to the combinatorial rule in Theorem 7.2. Consider a ruﬄe r and the pre-product
+of λ and µ associated to r. The ﬁrst letter of the pre-product is neccessarily a: indeed, it
+must be the ﬁrst letter of λ (which is a), the ﬁrst letter of µ (which is a), or the result of a
+collision of the ﬁrst letters of λ and µ (which can only yield a). Similarly, the ﬁnal letter of
+the pre-product is b. The length of the pre-product is always at least the minimum length
+of λ and µ, and thus at least 2 in this case. Thus the pre-product starts with a, ends with b,
+and has length at least 2. It follows that all elements of Pr(λ, µ) belong to Sa,b. Thus aλaµ
+is a sum of aν’s with ν ∈Sa,b, and therefore belongs to Ka,b.
+□
+Note that Ka,b is not a subring of K since it does not contain 1.
+Lemma 8.9. Ka,b is closed under the λi and ψi operators for i ≥1.
+Proof. Let λ be a non-empty weight in Sa,b. By Lemma 8.8, L
+⊗i
+λ decomposes into a sum of
+simples Lν with ν ∈Sa,b (here i ≥1). Since Vi(Lλ) is a quotient of L
+⊗i
+λ , the same is true
+for it. Thus λi(aλ) is contained in Ka,b. It now follows that Ka,b is closed under λi from
+Lemma 8.8 and the addition rule for λi. Finally, ψi is a homogeneous degree i polynomial
+in λ1, . . . , λi, and thus it too preserves Ka,b.
+□
+Proof of Theorem 8.2. Fix i ≥1. We show that ψi is trivial on K by inductively showing it
+is trivial on K≤n for all n. Triviality on K≤1 follows from Corollary 8.6.
+Suppose now that n ≥2 and ψi is trivial on K≤n−1. Let λ be a word of length ≥2. By
+Theorem 6.9, we have
+res(aλ) = aλ ⊗1 + 1 ⊗aλ + y
+where y belongs to K≤n−1 ⊗K≤n−1.
+We now applying ψi.
+This commutes with res by
+Proposition 8.1 and ﬁxes y by the inductive hypothesis. We thus ﬁnd
+res(ψi(aλ)) = ψi(aλ) ⊗1 + 1 ⊗ψi(aλ) + y.
+It therefore follows that ψi(aλ) −aλ is a primitive element.
+It thus belongs to K≤1 by
+Proposition 6.15. On the other hand, every basis vector appearing in ψi(aλ) −aλ is of the
+form aµ where ℓ(µ) ≥2 by Lemma 8.9. Thus ψi(aλ) −aλ must vanish. It follows that ψi is
+trivial on K≤n, which completes the proof.
+□
+
+
+===== PAGE 44 =====
+
+44
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+8.5. Application to Schur functors. We now assume k is a ﬁeld of characteristic 0. For
+a partition λ, let
+sλ : K →K
+be the action of the Schur functor Sλ on K. Thus if x = [V ] is an eﬀective class then sλ(x)
+is the class of Sλ(V ). We note that sλ is not linear, but is some polynomial expression in
+the λi operators. We now determine the action of sλ explicitly. To this end, let pλ be the
+integer-valued polynomial such that
+pλ(n) = dim Sλ(kn).
+Our main result is:
+Proposition 8.10. We have sλ(x) = pλ(x) for all x ∈K.
+We note that pλ(x) is simply the result of applying the polynomial pλ to the ring element
+x. In particular, the proposition implies that the action of sλ can be obtained from just the
+ring structure on K, which is not true for Grothendieck groups in general.
+Proof. Fix x ∈K and let S be the ring of symmetric functions. We have a homomorphism
+of Λ-rings
+ϕ: S →K,
+sλ 7→sλ(x).
+Let Pi ∈S denote the ith power sum symmetric function. We have ϕ(Pi) = ψi(x), essentially
+by deﬁnition of ψi. Since the Adams operations are trivial on K (Theorem 8.2), we thus see
+that ϕ(Pi) = x = ϕ(P1). Let S be the quotient of S by the ideal generated by the Pi −P1
+for i ≥1. Thus ϕ induces a ring homomorphism ϕ: S →K.
+We have a ring homomorphism ψ: S ⊗Q →Q[t] induced by ψ(sλ) = pλ(t). Explicitly,
+for s ∈S and n ∈N, we have
+(ψs)(n) = s(1, . . . , 1, 0, 0, . . .),
+where there are n 1’s.
+In particular, ψ(Pi) = t for all i ≥1.
+Thus ψ induces a ring
+homomorphism ψ : S ⊗Q →Q[t]. Since S ⊗Q is a polynomial ring in the Pi’s, it follows
+that S ⊗Q is a polynomial ring in P1, and so ψ is a ring isomorphism. We have
+ψ(pλ(P1)) = pλ(ψ(P1)) = pλ(x) = ψ(sλ),
+and so sλ = pλ(P1) in S ⊗Q.
+Applying ϕ to the identity just obtained, we see that sλ(x) = pλ(x) holds in K ⊗Q. Since
+K is torsion-free, this equality already holds in K.
+□
+We can use the proposition to decompose the action of a Schur functor on Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), as we
+now explain. Since pλ(t) is an integer-valued polynomial, we have an expression
+pλ(t) =
+X
+i≥0
+c(λ, i)
+t
+i
+
+for some integers c(λ, i), almost all of which vanish. Recall that π(n) ∈Λ is the weight
+consisting of n •’s.
+Corollary 8.11. We have an irreducible decomposition
+Sλ(L•) =
+M
+i≥0
+L⊕c(λ,i)
+π(i)
+.
+In particular, the c(λ, i) are non-negative and the length of Sλ(L•) is P
+i≥0 c(λ, i).
+
+
+===== PAGE 45 =====
+
+THE DELANNOY CATEGORY
+45
+Proof. We have λi(x) =
+ x
+i
+
+for x ∈K (Corollary 8.3), and λi(a•) = aπ(i) (Proposition 8.5).
+By Proposition 8.10, we thus have
+sλ(a•) =
+X
+i≥0
+c(λ, i) · aπ(i).
+Since the aπ(i)’s are distinct basis vectors of K and sλ(a•) is the class of the representation
+Sλ(L•), it follows that c(λ, i) is non-negative. The result follows.
+□
+Corollary 8.12. For any V in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G), we have
+Sλ(V ) ∼=
+M
+i≥0
+(ViV )⊕c(λ,i).
+Proof. It suﬃces to treat the ﬁnite length case. Again, we have λi(x) =
+ x
+i
+
+for x ∈K
+(Corollary 8.3). Applying the proposition to [V ] ∈K, we ﬁnd
+[Sλ(V )] =
+X
+i≥0
+c(λ, i) · [Vi(V )].
+Since Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) is semi-simple, this equality in K yields the stated isomorphism in Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G).
+□
+9. The path model
+9.1. Delannoy paths. Fix a vector a ∈Ns. A 0-1 vector in Rs is a vector whose coordinates
+are all either 0 or 1. An a-Delannoy path is a tuple p = (p1, . . . , pℓ) where each pi is a non-
+zero 0-1 vector and a = p1 + · · · + pℓ. We picture p as a path in Rs from 0 to a, composed
+of steps p1, . . . , pℓ. The length of the path p, denoted ℓ(p), is the number of steps, i.e., its
+length as a tuple. We write Γ(a) for the set of a-Delannoy paths.
+Example 9.1. When n = 2 there are three non-zero 0-1 vectors, namely, (1, 0), (0, 1), and
+(1, 1). Thus the above deﬁnition recovers the usual notion of planar Delannoy paths.
+□
+Remark 9.2. Combinatorially properties of higher dimensional Delannoy paths are studied
+in [CDNS, Tar].
+□
+Let i: [t] →[s] be an injection of ﬁnite sets, and let i∗: Rs →Rt be the corresponding
+projection. Given an a-Delannoy path p = (p1, . . . , pℓ), we deﬁnes its projection, denoted
+i∗(p), by taking the tuple (i∗(p1), . . . , i∗(pℓ)) and deleting any entries that are zero. This is an
+i∗(a)-Delannoy path, possibly of shorter length. We thus have a function i∗: Γ(a) →Γ(i∗(a)).
+9.2. The path category. We now deﬁne a k-linear category based on Delannoy paths. Let
+D(n, m) be the vector space with basis indexed by the set of paths Γ(n, m). We write [p] for
+the basis vector of D(n, m) corresponding to p ∈Γ(n, m). We will deﬁne a composition law
+on the D’s. Before doing so, we prove a proposition.
+Proposition 9.3. Let a = (a1, a2, a3) be a vector in N3, and suppose given
+p12 ∈Γ(a1, a2),
+p23 ∈Γ(a2, a3),
+p13 ∈Γ(a1, a3).
+Then there is at most one a-Delannoy path q such that
+π1,2(q) = p1,2,
+π2,3(q) = p2,3,
+π1,3(q) = p1,3,
+where πi,j is the usual projection map R3 →R2.
+
+
+===== PAGE 46 =====
+
+46
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+Proof. Let q and q′ be paths in Γ(a) such that πi,j(q) = πi,j(q′) for all (i, j) as in the
+proposition statement. We show that q = q′. It suﬃces to show that q1 = q′
+1, for then we
+can remove the ﬁrst step of each of q and q′ and continue by induction.
+First suppose that q1 = (1, 0, 0). We then know that the ﬁrst steps in π1,2(q) and π1,3(q)
+are (1, 0), and we have no information about the ﬁrst step of π2,3(q). At most one of π1,2(q′
+1)
+and π1,3(q′
+1) vanishes; suppose the ﬁrst one does not.
+Then π1,2(q′
+1) is the ﬁrst step in
+π1,2(q′) = π1,2(q), which we know to be (1, 0); it follows that q′ = (1, 0, x). We thus ﬁnd that
+π1,3(q′
+1) = (1, x) does not vanish, and so it is the ﬁrst step in π1,3(q′) = π1,3(q), which we
+know to be (1, 0); thus x = 0. We have therefore shown q′
+1 = (1, 0, 0) as required.
+The other possibilities for q1 are similar (or easier). Thus the result follows.
+□
+Now, let p1 ∈D(n, m), p2 ∈D(m, ℓ), and p3 ∈D(n, ℓ) be given. By the above proposition,
+there is at most one element q ∈D(n, m, ℓ) with π1,2(q) = p1, π2,3(q) = p2 and π1,3(q) = p3.
+Put
+ǫ(p1, p2, p3) =
+(
+(−1)ℓ(q)+ℓ(p3)
+if q exists
+0
+otherwise
+We deﬁne a k-bilinear composition law
+D(n, m) × D(m, ℓ) →D(n, ℓ)
+by
+[p1] ◦[p2] =
+X
+p3∈Γ(n,ℓ)
+ǫ(p1, p2, p3)[p3].
+We now come to the main deﬁnition of §9.
+Deﬁnition 9.4. We deﬁne a k-linear category D as follows. For each non-negative integer
+n there is an object Xn. The space of morphisms Xm →Xn is D(n, m). The composition
+law is as deﬁned above.
+□
+Deﬁnition 9.5. The Delannoy algebra D(n) is the algebra EndD(Xn).
+□
+Note that we have not yet shown that composition is associative or admits identity el-
+ements, so the above deﬁnition is somewhat incomplete. It is possible to establish these
+properties directly; however, we will deduce them in the course of proving Theorem 9.7.
+9.3. The equivalence theorem. Given an (n, m)-Delannoy path p, let Op ⊂R(n) × R(m)
+be the corresponding orbit, as deﬁned in Proposition 3.5, and let Ap be the characteristic
+function of Op, thought of as an R(n) × R(m) matrix. We thus have a natural k-linear map
+D(n, m) →HomG(C(R(m)), C(R(n))),
+[p] 7→Ap.
+As this map is a bijection on bases, it is an isomorphism of k-vector spaces. We now verify
+that it is compatible with composition.
+Lemma 9.6. Given p1 ∈D(n, m) and p2 ∈D(m, ℓ), we have
+A[p1]◦[p2] = Ap1Ap2,
+where on the right side we use matrix multiplication.
+
+
+===== PAGE 47 =====
+
+THE DELANNOY CATEGORY
+47
+Proof. Fix an (n, ℓ)-Delannoy path p3, and let us compute the coeﬃcient c of Ap3 in the
+matrix product Ap1Ap2. By deﬁnition, this is the value of Ap1Ap2 at a point (z, x) in Op3.
+Thus for such a point (z, x) we have
+c =
+Z
+R(m) Ap1(z, y)Ap2(y, x)dy.
+Integrating both sides over (z, x) ∈Op3, we ﬁnd
+c vol(Op3) =
+Z
+R(n)×R(m)×R(ℓ) Ap1(z, y)Ap2(y, z)Ap3(z, x)dxdydz.
+The right side above is vol(X), where X is the set of points (x, y, z) such that (z, y) ∈Op1,
+(y, z) ∈Op2, and (z, x) ∈Op3. In other words, X is the union of those orbits that project to
+Op1, Op2, and Op3 under the three projections.
+Now, the correspondence between orbits and Delannoy paths in Propsoition 3.5 extends
+naturally to orbits on a threefold product. Moreover, this classiﬁcation is compatible with
+projections, in the sense that a projeciton of an orbit is corresponds to the projection of the
+Delannoy path. Furthermore, the volume of an orbit is easily seen to be (−1)ℓ, where ℓis
+the length of the Delannoy path.
+It follows that if q as in the deﬁnition of ǫ(p1, p2, p3) exists then X = Oq, and otherwise
+X is empty. In the ﬁrst case, c = vol(Oq)/ vol(Op3) = (−1)ℓ(q)+ℓ(p3), and in the second case
+c = 0. In all cases, c = ǫ(p1, p2, p3), which completes the proof.
+□
+We can now prove our main result about D:
+Theorem 9.7. We have the following:
+(a) The composition law in D is associative and has identity elements.
+(b) There is a fully faithful functor Φ: D →Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) deﬁned on objects by Φ(Xn) =
+C(R(n)) and on morphisms by Φ([p]) = Ap.
+(c) Φ identiﬁes D with the full subcategory of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) spanned by the C(R(n))’s.
+(d) Φ identiﬁes the additive envelope of D with Perm(G).
+(e) Φ identiﬁes the additive–Karoubian envelope of D with Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G).
+Proof. (a) Lemma 9.6 shows that composition in D matches with composition of matrices
+in Perm(G), and is therefore associative and has identity elements.
+(b) Lemma 9.6 shows this is a functor, and we already know it induces isomorphism on
+Hom spaces.
+(c) Let C0 be the full subcategory of Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) spanned by the objects C(R(n)). As Φ: D →
+C0 is fully faithful and essentially surjective, it is an equivalence.
+(d) This follows since Perm(G) is the additive envelope of C0.
+(e) This follows since Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repf(G) is the additive–Karoubian envelope of C0.
+□
+Remark 9.8. The equivalence theorem, combined with results on Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(G) from [HS], implies
+that the Delannoy algebra D(n) is semi-simple, and, more generally, that the additive–
+Karoubian envelope of D is semi-simple. It is possible to prove these statements directly,
+without relying on [HS].
+□
+9.4. The tensor product. Let D+ be the additive envelope of D. We have seen in The-
+orem 9.7 that D+ is equivalent to Perm(G). We can thus transfer the tensor product from
+Perm(G) to D+. We now say a few words about this.
+
+
+===== PAGE 48 =====
+
+48
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+First of all, in Perm(G) we have
+C(R(n)) ⊗C(R(m)) = C(R(n) × R(m)) =
+M
+p∈Γ(n,m)
+C(Op),
+where here Op is the orbit corresponding to the Delannoy path p. It follows from the proof of
+Proposition 3.5 that Op is isomorphic to R(ℓ), where ℓ= ℓ(p). We thus obtain the following
+description of the tensor product on D+ at the level of objects:
+Xn ⊗Xm =
+M
+p∈Γ(n,m)
+Xℓ(p).
+One can describe ⊗on morphisms, as well as the associator for ⊗, directly in terms of
+Delannoy path but we will not do that here. We note that the associator is non-trivial.
+There is an alternate approach that is a bit more clean. We deﬁne a tensor category D′ as
+follows. The objects are symbols Xn where n is a tuple of non-negative integers; intuitively,
+Xn is the tensor product of the Xni’s. Morphisms Xn →Xm are given by linear combinations
+of nm Delannoy paths, where nm indicates concatenation of tuples. Composition is deﬁned
+analogously to D. The tensor product is deﬁned on objects by Xn ⊗Xm = Xnm, and by a
+simple formula on morphisms. The associator is trivial. One can then show that the additive
+envelopes of D and D′ agree, by decomposing Xn with explicit idempotents. This allows one
+to transfer the tensor product from D′ to D+.
+References
+[BS]
+Cyril Banderier, Sylviane Schwer. Why Delannoy numbers? J. Statis. Plann. Inference 135 (2005),
+no. 1, pp. 40–54. DOI:10.1016/j.jspi.2005.02.004 arXiv:math/0411128
+[BE]
+Dave Benson, Pavel Etingof. Symmetric tensor categories in characteristic 2. Adv. Math. 351 (2019),
+967–999. DOI:10.1016/j.aim.2019.05.020 arXiv:1807.05549
+[BEO]
+Dave Benson, Pavel Etingof, Victor Ostrik. New incompressible symmetric tensor categories in
+positive characteristic. arXiv:2003.10499
+[Cam]
+Peter J. Cameron. Oligomorphic permutation groups. London Mathematical Society Lecture Note
+Series, vol. 152, Cambridge University Press, Cambridge, 1990.
+[Cou1]
+Kevin Coulembier. Tannakian categories in positive characteristic. Duke Math. J., 169 (2020),
+no. 16, pp. 3167–3219. DOI:10.1215/00127094-2020-0026 arXiv:1812.02452
+[Cou2]
+Kevin Coulembier. Monoidal abelian envelopes. Compos. Math. 157 (2021), no. 7, pp. 1584–1609.
+DOI:10.1112/S0010437X21007399 arXiv:2003.10105
+[CEO]
+Kevin Coulembier, Pavel Etingof, Victor Ostrik. On Frobenius exact symmetric tensor categories.
+arXiv:2107.02372v2
+[CEOP] Kevin Coulembier, Pavel Etingof, Victor Ostrik, Bregje Pauwels. Monoidal abelian envelopes with
+a quotient property. arXiv:2103.00094
+[Cov]
+Michael A. Covington. The number of distinct alignments of two strings. J. Quantitative Linguistics
+11 (2004), no. 3, pp. 173–182. DOI:10.1080/0929617042000314921
+[Cze]
+Agustina Czenky. Remarks on symmetric fusion categories of low rank in positive characteristic.
+arXiv:2211.13631
+[CDNS] John S. Caughman, Charles L. Dunn, Nancy Ann Neudauer, Colin L. Starr. Counting lattice
+chains and Delannoy paths in higher dimensions. Discrete Math. 311 (2011), pp. 1803–1812.
+DOI:/10.1016/j.disc.2011.04.024
+[CO1]
+Jonathan Comes, Victor Ostrik. On blocks of Deligne’s category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep(St). Adv. Math. 226 (2011),
+no. 2, pp. 1331–1377. DOI:10.1016/j.aim.2010.08.010 arXiv:0910.5695
+[CO2]
+Jonathan Comes, Victor Ostrik. On Deligne’s category Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Rep
+Repab(Sd). Algebra Number Theory 8 (2014),
+pp. 473–496. DOI:10.2140/ant.2014.8.473 arXiv:1304.3491
+
+
+===== PAGE 49 =====
+
+THE DELANNOY CATEGORY
+49
+[CW]
+Jonathan Comes, Benjamin Wilson. Deligne’s category Rep(GLδ) and representations of general
+linear supergroups. Represent. Theory 16 (2012), pp. 568–609. DOI:10.1090/S1088-4165-2012-00425-3
+arXiv:1108.0652
+[Del1]
+P. Deligne. Categories Tannakiennes. In “The Grothendick Festschrift, Vol.II,” Prog. Math. 87
+(1990), pp. 111–195. DOI:10.1007/978-0-8176-4575-5 3
+[Del2]
+P. Deligne. Cat´egories tensorielles. Mosc. Math. J. 2 (2002), no. 2, pp. 227–248.
+DOI:10.17323/1609-4514-2002-2-2-227-248
+Available at: https://www.math.ias.edu/files/deligne/Tensorielles.pdf
+[Del3]
+P. Deligne. La cat´egorie des repr´esentations du groupe sym´etrique St, lorsque t n’est pas un entier
+naturel. In: Algebraic Groups and Homogeneous Spaces, in: Tata Inst. Fund. Res. Stud. Math.,
+Tata Inst. Fund. Res., Mumbai, 2007, pp. 209–273.
+Available at: https://www.math.ias.edu/files/deligne/Symetrique.pdf
+[Die]
+T. tom Dieck. Transformation groups and representation theory. Lecture Notes in Math., vol. 766,
+Springer–Verlag, 1979. DOI:10.1007/BFb0085965
+[DLLX] Zhenxing Di, Liping Li, Li Liang, Fei Xu. Sheaves of modules on atomic sites and discrete repre-
+sentations of topological groups. arXiv:2108.13600
+[DNR]
+Sorin D˘asc˘alescu, Constantin N˘ast˘asescu, S, erban Raianu. Hopf algebras: an introduction. Mono-
+graphs and Textbooks in Pure and Applied Mathematics 235. Marcel Dekker, New York, 2001.
+[Eli]
+Jesse Elliott. Binomial rings, integer-valued polynomials, and λ-rings. J. Pure Appl. Algebra 207
+(2006), no. 1, pp. 165–185. DOI:10.1016/j.jpaa.2005.09.003
+[Eti1]
+Pavel Etingof. Representation theory in complex rank, I. Transform. Groups 19 (2014), no. 2,
+pp. 359–381. DOI:10.1007/s00031-014-9260-2 arXiv:1401.6321
+[Eti2]
+Pavel Etingof. Representation theory in complex rank, II. Adv. Math. 300 (2016), pp. 473–504.
+DOI:10.1016/j.aim.2016.03.025 arXiv:1407.0373
+[EGNO] Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik. Tensor categories. Mathematical
+Surveys and Monographs, 205. American Mathematical Society, Providence, RI, 2015.
+[EHO]
+Pavel Etingof, Nate Harman, Victor Ostrik. p-adic dimensions in symmetric tensor categories in
+characteristic p. Quantum Topology 9 (2018), no. 1, pp. 119–140. DOI:10.4171/QT/104 arXiv:1510.04339
+[EO1]
+Pavel Etingof, Victor Ostrik. On the Frobenius functor for symmetric tensor categories in posi-
+tive characteristic. J. Reine Angew. Math. 773 (2021), pp. 165–198. DOI:10.1515/crelle-2020-0033
+arXiv:1912.12947
+[EOV]
+Pavel Etingof, Victor Ostrik, Siddharth Venkatesh. Computations in symmetric fusion cate-
+gories in characteristic p. Int. Math. Res. Not. IMRN (2017), p. 468–489. DOI:10.1093/imrn/rnw024
+arXiv:1512.02309
+[EAH]
+Inna Entova-Aizenbud, Thorsten Heidersdorf. Deligne categories for the ﬁnite general linear groups,
+part 1: universal property. arXiv:2208.00241
+[Har]
+Nate Harman. Stability and periodicity in the modular representation theory of symmetric groups.
+arXiv:1509.06414v3
+[Har2]
+Nate Harman. Deligne categories as limits in rank and characteristic. arXiv:1601.03426
+[Hrg]
+Jordyn Harriger. Categories related to the symmetric groups. Thesis, Indiana University, 2021.
+Available from ProQuest.
+[HS]
+Nate Harman, Andrew Snowden. Oligomorphic groups and tensor categories. arXiv:2204.04526
+[GL]
+Wee Liang Gan, Liping Li. An inductive method for OI-modules. J. Algebra 568 (2021), pp. 547–
+575. DOI:10.1016/j.jalgebra.2020.09.047 arXiv:1909.01261
+[GS]
+Sema G¨unt¨urk¨un, Andrew Snowden. The representation theory of the increasing monoid. Mem.
+Amer. Math. Soc., to appear. arXiv:1812.10242
+[Kno1]
+Friedrich Knop. A construction of semisimple tensor categories. C. R. Math. Acad. Sci. Paris C
+343 (2006), no. 1, pp. 15–18. DOI:10.1016/j.crma.2006.05.009 arXiv:math/0605126
+[Kno2]
+Friedrich Knop. Tensor envelopes of regular categories. Adv. Math. 214 (2007), pp. 571–617.
+DOI:10.1016/j.aim.2007.03.001 arXiv:math/0610552
+[Knu]
+Donald Knutson. λ-rings and the representation theory of the symmetric group. Lecture Notes in
+Math., vol. 308, Springer–Verlag, 1973. DOI:10.1007/BFb0069217
+[Mat]
+Akhil Mathew. Categories parametrized by schemes and representation theory in complex rank. J.
+Algebra 381 (2013), pp. 140–163. DOI:10.1016/j.jalgebra.2013.01.029 arXiv:1006.1381
+
+
+===== PAGE 50 =====
+
+50
+NATE HARMAN, ANDREW SNOWDEN, AND NOAH SNYDER
+[Nek]
+Ilia Nekrasov. Smooth representations of oligomorphic groups. In preparation.
+[OEIS]
+OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, Sequence A001850.
+https://oeis.org/A001850
+[Ost]
+Victor Ostrik. On symmetric fusion categories in positive characteristic. Selecta Math. (N.S.) 26
+(2020), no. 3. DOI:10.1007/s00029-020-00567-5 arXiv:1503.01492
+[PSS]
+Andrew Putman, Steven V Sam, Andrew Snowden. Stability in the homology of unipotent groups.
+Algebra Number Theory 14 (2020), no. 1, pp. 119–154. DOI:10.2140/ant.2020.14.119 arXiv:1711.11080
+[Reu]
+C. Reutenauer. Free Lie algebras. Oxford Univ. Press (1993).
+[Sul1]
+Robert A. Sulanke. Objects counted by the central Delannoy numbers. J. Integer Seq. 6 (2003),
+no. 1. https://cs.uwaterloo.ca/journals/JIS/VOL6/Sulanke/delannoy.html
+[Sul2]
+Robert A. Sulanke. Another description of the central Delannoy numbers. Amer. Math. Monthly
+110 (2003), no. 5, pp. 443–444. DOI:10.2307/3647842
+[SS1]
+Steven V Sam, Andrew Snowden. Gr¨obner methods for representations of combinatorial categories.
+J. Amer. Math. Soc. 30 (2017), pp. 159–203. DOI:10.1090/jams/859 arXiv:1409.1670v3
+[Tar]
+Marius T˘arn˘auceanu. The number of fuzzy subgroups of ﬁnite cyclic groups and Delannoy numbers.
+European J. Combin 30 (2009), no. 1, pp. 283–287. DOI:10.1016/j.ejc.2007.12.005
+[Tsa]
+Todor Tsankov. Unitary representations of oligomorphic groups. Geom. Funct. Anal. 22 (2012),
+no. 2, pp. 528–555. DOI:10.1007/s00039-012-0156-9 arXiv:1101.2194
+[Vir]
+O. Y. Viro. Some integral calculus based on Euler characteristic. In Topology and geometry—Rohlin
+Seminar, Lecture Notes in Math., vol. 1346, pp. 127–138. Springer, Berlin, 1988.
+DOI:10.1007/BFb0082775
+[Wilk]
+C. Wilkerson. λ-rings, binomial domains, and vector bundles over CP(∞). Comm. Algebra 10
+(1982), no. 3, pp. 311–328. DOI:10.1080/00927878208822717

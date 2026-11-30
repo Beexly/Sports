@@ -1,0 +1,2573 @@
+SOURCE: C:\Users\Garrett\Downloads\Exercises_in_Statistical_Reasoning.pdf
+NAME: Exercises_in_Statistical_Reasoning.pdf
+SHA256: e1d27bf7ee8b13fc5110bd1c79bbb46bd01200eec08021b01385a5546446b551
+TOPIC: probability_stats
+PAGES_IN_MANIFEST: 44
+EXTRACTED_CHARS: 103964
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+
+
+===== PAGE 2 =====
+
+Exercises in Statistical 
+Reasoning
+Students cultivate learning techniques in school that emphasize procedural problem solving and 
+rote memorization. This leads to efficient problem solving for familiar problems. However, con-
+ducting novel research is an exercise in creative problem solving that is at odds with a procedural 
+approach; it requires thinking deeply about the topic and crafting solutions to unique problems. It 
+is not easy to move from a topic-based, carefully curated curriculum to the daunting world of inde-
+pendent research, where solutions are unknown and may not even exist. In developing this book, 
+we considered our experience as graduate students who faced this transition.
+Exercises in Statistical Reasoning is a collection of exercises designed to strengthen creative prob-
+lem-solving skills. The exercises are designed to encourage readers to understand the key points of 
+a problem while seeking knowledge, rather than separating out these two activities. To complete the 
+exercises, readers may need to reference the literature, which is how research-based knowledge is 
+often acquired.
+Features of the Exercises
+•	 The exercises are self-contained, though several build upon concepts from previous 
+problems.
+•	 Each exercise opens with a brief introduction that emphasizes the relevance of the content. 
+Then, the problem statement is presented as a series of intermediate questions.
+•	 For each exercise, we suggest one possible solution, though many may exist.
+•	 Following each solution, we discuss the historical background of the content and points of 
+interest.
+•	 For many exercises, a brief demonstration is provided illustrating relevant concepts.
+There is an abundance of high-quality textbooks that cover a vast range of statistical topics. However, 
+there is also a lack of texts that focus on the development of problem-solving techniques that are 
+required for conducting novel statistical research. We believe that this book helps fill the gap. Any 
+reader familiar with graduate-level classical and Bayesian statistics may use this book. The goal is 
+to provide a resource that such students can use to ease their transition to conducting novel research.
+Michael R. Schwob, Yunshan Duan, Beatrice Cantoni, and Bernardo Flores-López are Ph.D. 
+candidates in the Department of Statistics and Data Sciences at The University of Texas at Austin. 
+Michael will join the Department of Statistics at the Virginia Polytechnic Institute and State 
+University as a faculty member in Fall 2025.
+Stephen G. Walker is a professor in the Department of Mathematics and the Department of 
+Statistics and Data Sciences at The University of Texas at Austin. He is the holder of the Paul D. and 
+Betty Robertson Meek and American Petrofina Foundation Centennial Professorship in Business in 
+the McCombs School of Business.
+
+
+===== PAGE 3 =====
+
+Taylor & Francis 
+Taylor & Francis Group 
+http://taylorandfrancis.com 
+
+
+===== PAGE 4 =====
+
+Exercises in Statistical 
+Reasoning
+Michael R. Schwob, Yunshan Duan,  
+Beatrice Cantoni, Bernardo Flores-López, 
+ and Stephen G. Walker
+ 
+ 
+ 
+
+
+===== PAGE 5 =====
+
+First edition published 2025
+by CRC Press
+2385 Executive Center Drive, Suite 320, Boca Raton, FL 33431, U.S.A.
+and by CRC Press
+4 Park Square, Milton Park, Abingdon, Oxon, OX14 4RN
+CRC Press is an imprint of Taylor & Francis Group, LLC
+© 2025 Michael R. Schwob, Yunshan Duan, Beatrice Cantoni, Bernardo Flores-Lopez, and Ste-
+phen G. Walker
+Reasonable efforts have been made to publish reliable data and information, but the author and 
+publisher cannot assume responsibility for the validity of all materials or the consequences of 
+their use. The authors and publishers have attempted to trace the copyright holders of all mate-
+rial reproduced in this publication and apologize to copyright holders if permission to publish 
+in this form has not been obtained. If any copyright material has not been acknowledged please 
+write and let us know so we may rectify in any future reprint.
+Except as permitted under U.S. Copyright Law, no part of this book may be reprinted, repro-
+duced, transmitted, or utilized in any form by any electronic, mechanical, or other means, now 
+known or hereafter invented, including photocopying, microfilming, and recording, or in any 
+information storage or retrieval system, without written permission from the publishers.
+For permission to photocopy or use material electronically from this work, access www.copy-
+right.com or contact the Copyright Clearance Center, Inc. (CCC), 222 Rosewood Drive, Danvers, 
+MA 01923, 978-750-8400. For works that are not available on CCC please contact mpkbook-
+spermissions@tandf.co.uk
+Trademark notice: Product or corporate names may be trademarks or registered trademarks 
+and are used only for identification and explanation without intent to infringe.
+ISBN: 978-1-032-79710-6 (hbk)
+ISBN: 978-1-032-78486-1 (pbk)
+ISBN: 978-1-003-49347-1 (ebk)
+DOI: 10.1201/9781003493471
+Typeset in URW Palladio font 
+by KnowledgeWorks Global Ltd.
+Publisher’s note: This book has been prepared from camera-ready copy provided by the authors.
+
+
+===== PAGE 6 =====
+
+Dedication
+Michael R. Schwob: “To my parents, whose love and support
+have fueled my pursuit of knowledge and happiness.”
+Yunshan Duan: “致我的家人，感谢你们始终如一
+的支持与鼓励。”
+Beatrice Cantoni: “A Enrico e Marialuisa, anime curiose.”
+Bernardo Flores-L´opez: “Para Migue; que nunca nadie te
+recuerde ausente.”
+Stephen G. Walker: “Ne chiege kod nyithinda mabeyo.”
+
+
+===== PAGE 7 =====
+
+Taylor & Francis 
+Taylor & Francis Group 
+http://taylorandfrancis.com 
+
+
+===== PAGE 8 =====
+
+Contents
+Preface
+xi
+1
+Probability
+1
+Q1.1 Questions – Probability Theory . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+Q1.1.1 Types of convergence of a sample mean . . . . . . . . . . . . . . . . .
+2
+Q1.1.2 Infinite divisibility of random variables . . . . . . . . . . . . . . . . .
+3
+Q1.1.3* A maximal inequality for a martingale sequence . . . . . . . . . . . .
+3
+S1.1 Solutions – Probability Theory . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+S1.1.1 Types of convergence of a sample mean . . . . . . . . . . . . . . . . .
+5
+S1.1.2 Infinite divisibility of random variables . . . . . . . . . . . . . . . . .
+8
+S1.1.3* A maximal inequality for a martingale sequence . . . . . . . . . . . .
+10
+Q1.2 Questions – Markov Processes . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13
+Q1.2.1* Random walk on the integers
+. . . . . . . . . . . . . . . . . . . . . .
+13
+Q1.2.2 Properties of random sums . . . . . . . . . . . . . . . . . . . . . . . .
+14
+Q1.2.3 Properties of a two-state discrete Markov chain
+. . . . . . . . . . . .
+14
+Q1.2.4* Properties of discrete Markov chains
+. . . . . . . . . . . . . . . . . .
+15
+Q1.2.5* The Poisson process from infinitesimal probabilities
+. . . . . . . . .
+16
+Q1.2.6 The Poisson process from exponential random variables . . . . . . .
+17
+S1.2 Solutions – Markov Processes . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+S1.2.1* Random walk on the integers
+. . . . . . . . . . . . . . . . . . . . . .
+18
+S1.2.2 Properties of random sums . . . . . . . . . . . . . . . . . . . . . . . .
+20
+S1.2.3 Properties of a two-state discrete Markov chain
+. . . . . . . . . . . .
+22
+S1.2.4* Properties of discrete Markov chains . . . . . . . . . . . . . . . . . . .
+26
+S1.2.5* The Poisson process from infinitesimal probabilities . . . . . . . . . .
+27
+S1.2.6 The Poisson process from exponential random variables . . . . . . .
+31
+2
+Likelihood Estimation
+34
+Q2.1 Questions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+35
+Q2.1.1 Lower bound of variance for unbiased/biased estimator . . . . . . .
+35
+Q2.1.2 Newton–Raphson algorithm for MLE . . . . . . . . . . . . . . . . . .
+36
+Q2.1.3 EM algorithm for a random effects model . . . . . . . . . . . . . . . .
+37
+Q2.1.4* Asymptotic behavior of MLE estimators . . . . . . . . . . . . . . . .
+38
+Q2.1.5* Maximum ordered statistics and the likelihood principle . . . . . . .
+38
+Q2.1.6 Estimation via Fisher information distance . . . . . . . . . . . . . . .
+39
+Q2.1.7 Estimation with intractable normalizing constants . . . . . . . . . . .
+40
+Q2.1.8* A sin kernel for density estimation
+. . . . . . . . . . . . . . . . . . .
+41
+Q2.1.9 Survival analysis with censored data . . . . . . . . . . . . . . . . . . .
+42
+S2.1 Solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+43
+S2.1.1 Lower bound of variance for unbiased/biased estimator . . . . . . .
+43
+S2.1.2 Newton–Raphson algorithm for MLE . . . . . . . . . . . . . . . . . .
+45
+S2.1.3 EM algorithm for a random effects model . . . . . . . . . . . . . . . .
+48
+S2.1.4* Asymptotic behavior of MLE estimators . . . . . . . . . . . . . . . . .
+50
+vii
+
+
+===== PAGE 9 =====
+
+viii
+Contents
+S2.1.5* Maximum ordered statistics and the likelihood principle . . . . . . .
+53
+S2.1.6 Estimation via Fisher information distance . . . . . . . . . . . . . . .
+57
+S2.1.7 Estimation with intractable normalizing constants . . . . . . . . . . .
+60
+S2.1.8* A sin kernel for density estimation . . . . . . . . . . . . . . . . . . . .
+62
+S2.1.9 Survival analysis with censored data . . . . . . . . . . . . . . . . . . .
+65
+3
+Exponential Family
+68
+Q3.1 Questions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+69
+Q3.1.1 MLE for the exponential family . . . . . . . . . . . . . . . . . . . . . .
+69
+Q3.1.2 Properties of the MLE for the exponential family . . . . . . . . . . . .
+69
+Q3.1.3 Likelihood-ratio test for the exponential density . . . . . . . . . . . .
+70
+Q3.1.4 Likelihood-ratio test for the exponential family . . . . . . . . . . . . .
+71
+Q3.1.5 Attaining the Cram´er–Rao lower bound . . . . . . . . . . . . . . . . .
+71
+Q3.1.6 Parameter estimation using a score-based divergence . . . . . . . . .
+72
+Q3.1.7 Bayesian predictives from the exponential family
+. . . . . . . . . . .
+73
+S3.1 Solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+74
+S3.1.1 MLE for the exponential family . . . . . . . . . . . . . . . . . . . . . .
+74
+S3.1.2 Properties of the MLE for the exponential family . . . . . . . . . . . .
+76
+S3.1.3 Likelihood-ratio test for the exponential density . . . . . . . . . . . .
+78
+S3.1.4 Likelihood-ratio test for the exponential family . . . . . . . . . . . . .
+80
+S3.1.5 Attaining the Cram´er–Rao lower bound . . . . . . . . . . . . . . . . .
+82
+S3.1.6 Parameter estimation using a score-based divergence . . . . . . . . .
+83
+S3.1.7 Bayesian predictives from the exponential family
+. . . . . . . . . . .
+85
+4
+Hypothesis Testing & Decision Theory
+87
+Q4.1 Questions – Classical Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+88
+Q4.1.1 Hypothesis testing for a distribution median . . . . . . . . . . . . . .
+88
+Q4.1.2 t-test and F-test for the linear model . . . . . . . . . . . . . . . . . . .
+89
+Q4.1.3 Likelihood-ratio asymptotics with relation to distances . . . . . . . .
+90
+Q4.1.4 Most powerful likelihood-ratio test
+. . . . . . . . . . . . . . . . . . .
+90
+Q4.1.5 Foundations for uniformly most powerful tests
+. . . . . . . . . . . .
+91
+Q4.1.6* Test for a variance . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+92
+S4.1 Solutions – Classical Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+93
+S4.1.1 Hypothesis testing for a distribution median . . . . . . . . . . . . . .
+93
+S4.1.2 t-test and F-test for the linear model . . . . . . . . . . . . . . . . . . .
+95
+S4.1.3 Likelihood-ratio asymptotics with relation to distances . . . . . . . .
+97
+S4.1.4 Most powerful likelihood-ratio test
+. . . . . . . . . . . . . . . . . . .
+101
+S4.1.5 Foundations for uniformly most powerful tests
+. . . . . . . . . . . .
+104
+S4.1.6* Test for a variance
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+106
+Q4.2 Questions – Bayesian Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+108
+Q4.2.1 Bayes factors and hypothesis testing . . . . . . . . . . . . . . . . . . .
+108
+Q4.2.2 Bayes factor for a linear regression model . . . . . . . . . . . . . . . .
+108
+Q4.2.3 Properties of a Bayes factor for a normal mean . . . . . . . . . . . . .
+109
+Q4.2.4* Invariance properties for Bayesian variable selection . . . . . . . . .
+110
+S4.2 Solutions – Bayesian Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+111
+S4.2.1 Bayes factors and hypothesis testing . . . . . . . . . . . . . . . . . . .
+111
+S4.2.2 Bayes factor for a linear regression model . . . . . . . . . . . . . . . .
+114
+S4.2.3 Properties of a Bayes factor for a normal mean . . . . . . . . . . . . .
+116
+S4.2.4* Invariance properties for Bayesian variable selection
+. . . . . . . . .
+118
+
+
+===== PAGE 10 =====
+
+Contents
+ix
+5
+Linear Models & Regression
+121
+Q5.1 Questions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+122
+Q5.1.1 Regularized linear regression . . . . . . . . . . . . . . . . . . . . . . .
+122
+Q5.1.2 Ridge regression for linear models . . . . . . . . . . . . . . . . . . . .
+123
+Q5.1.3 Highly correlated covariates in linear regression . . . . . . . . . . . .
+123
+Q5.1.4* Variable selection with the Hopfield network
+. . . . . . . . . . . . .
+124
+Q5.1.5 Variable selection with the value of the linear model . . . . . . . . . .
+125
+Q5.1.6 Variable selection: A form of AIC . . . . . . . . . . . . . . . . . . . . .
+125
+Q5.1.7 On the lasso estimator . . . . . . . . . . . . . . . . . . . . . . . . . . .
+126
+S5.1 Solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+128
+S5.1.1 Regularized linear regression . . . . . . . . . . . . . . . . . . . . . . .
+128
+S5.1.2 Ridge regression for linear models . . . . . . . . . . . . . . . . . . . .
+131
+S5.1.3 Highly correlated covariates in linear regression . . . . . . . . . . . .
+133
+S5.1.4* Variable selection with the Hopfield network . . . . . . . . . . . . . .
+134
+S5.1.5 Variable selection with the value of the linear model . . . . . . . . . .
+136
+S5.1.6 Variable selection: A form of AIC . . . . . . . . . . . . . . . . . . . . .
+138
+S5.1.7 On the lasso estimator . . . . . . . . . . . . . . . . . . . . . . . . . . .
+140
+6
+Asymptotics
+142
+Q6.1 Questions – Classical Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+143
+Q6.1.1 Different types of convergence . . . . . . . . . . . . . . . . . . . . . .
+143
+Q6.1.2 Strong law of large numbers from a backward martingale
+. . . . . .
+144
+Q6.1.3 Approximate distributions for MLEs . . . . . . . . . . . . . . . . . . .
+144
+Q6.1.4 Glivenko–Cantelli theorem . . . . . . . . . . . . . . . . . . . . . . . .
+145
+S6.1 Solutions – Classical Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+146
+S6.1.1 Different types of convergence . . . . . . . . . . . . . . . . . . . . . .
+146
+S6.1.2 Strong law of large numbers from a backward martingale
+. . . . . .
+148
+S6.1.3 Approximate distributions for MLEs . . . . . . . . . . . . . . . . . . .
+149
+S6.1.4 Glivenko–Cantelli theorem . . . . . . . . . . . . . . . . . . . . . . . .
+152
+Q6.2 Questions – Bayesian Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+153
+Q6.2.1* Posterior consistency for a normal model . . . . . . . . . . . . . . . .
+153
+Q6.2.2 Posterior consistency for a Poisson model . . . . . . . . . . . . . . . .
+154
+Q6.2.3 Posterior consistency with respect to the Hellinger distance
+. . . . .
+154
+Q6.2.4 Bootstrap, objective, and proper posteriors . . . . . . . . . . . . . . .
+155
+Q6.2.5* Asymptotic properties of a marginal likelihood ratio . . . . . . . . .
+156
+Q6.2.6 Bayesian consistency for a discrete parameter space . . . . . . . . . .
+157
+S6.2 Solutions – Bayesian Framework . . . . . . . . . . . . . . . . . . . . . . . . .
+158
+S6.2.1* Posterior consistency for a normal model . . . . . . . . . . . . . . . .
+158
+S6.2.2 Posterior consistency for a Poisson model . . . . . . . . . . . . . . . .
+161
+S6.2.3 Posterior consistency with respect to the Hellinger distance
+. . . . .
+163
+S6.2.4 Bootstrap, objective, and proper posteriors . . . . . . . . . . . . . . .
+165
+S6.2.5* Asymptotic properties of a marginal likelihood ratio
+. . . . . . . . .
+168
+S6.2.6 Bayesian consistency for a discrete parameter space . . . . . . . . . .
+171
+7
+Time Series
+173
+Q7.1 Questions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+174
+Q7.1.1* Constructing time series densities with copulas . . . . . . . . . . . .
+174
+Q7.1.2 Normal AR(1) models . . . . . . . . . . . . . . . . . . . . . . . . . . .
+175
+Q7.1.3 Poisson AR(1) models . . . . . . . . . . . . . . . . . . . . . . . . . . .
+175
+Q7.1.4 The DAR(1) model and the Dirichlet distribution
+. . . . . . . . . . .
+176
+
+
+===== PAGE 11 =====
+
+x
+Q7.1.5 Testing for dependence in a time series
+. . . . . . . . . . . . . . . . .
+177
+Q7.1.6 The Kalman filter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+177
+S7.1 Solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+179
+S7.1.1* Constructing time series densities with copulas
+. . . . . . . . . . . .
+179
+S7.1.2 Normal AR(1) models . . . . . . . . . . . . . . . . . . . . . . . . . . .
+182
+S7.1.3 Poisson AR(1) models . . . . . . . . . . . . . . . . . . . . . . . . . . .
+185
+S7.1.4 The DAR(1) model and the Dirichlet distribution
+. . . . . . . . . . .
+188
+S7.1.5 Testing for dependence in a time series
+. . . . . . . . . . . . . . . . .
+190
+S7.1.6 The Kalman filter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+194
+8
+Markov Chain Monte Carlo
+197
+Q8.1 Questions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+198
+Q8.1.1 Gibbs sampler for a Poisson regression model
+. . . . . . . . . . . . .
+198
+Q8.1.2 Reversibility for the Metropolis algorithm . . . . . . . . . . . . . . . .
+198
+Q8.1.3 Acceptance rate of a Metropolis–Hastings algorithm
+. . . . . . . . .
+199
+Q8.1.4* MCMC for a Gaussian finite mixture model . . . . . . . . . . . . . .
+200
+Q8.1.5* Estimating weights in an infinite mixture model . . . . . . . . . . . .
+201
+Q8.1.6 Monte Carlo integration . . . . . . . . . . . . . . . . . . . . . . . . . .
+202
+S8.1 Solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+203
+S8.1.1 Gibbs sampler for a Poisson regression model
+. . . . . . . . . . . . .
+203
+S8.1.2 Reversibility for the Metropolis algorithm . . . . . . . . . . . . . . . .
+206
+S8.1.3 Acceptance rate of a Metropolis–Hastings algorithm
+. . . . . . . . .
+209
+S8.1.4* MCMC for a Gaussian finite mixture model . . . . . . . . . . . . . . .
+211
+S8.1.5* Estimating weights in an infinite mixture model . . . . . . . . . . . .
+214
+S8.1.6 Monte Carlo integration . . . . . . . . . . . . . . . . . . . . . . . . . .
+218
+Notation
+223
+Bibliography
+227
+Index
+239
+Contents
+
+
+===== PAGE 12 =====
+
+Preface
+Students cultivate learning techniques in school that emphasize procedural problem solv-
+ing and rote memorization. This leads to efficient problem solving for familiar problems.
+However, procedural problem solving is troublesome when one is confronted with an un-
+familiar problem. Thus, when graduate students transition to conducting novel research,
+many are unequipped with the tools for autodidactic study. Research is an exercise in cre-
+ative problem solving, which is at odds with a procedural approach; it requires thinking
+deeply about the topic and crafting solutions to unique problems. It is not easy to move
+from a topic-based, carefully curated curriculum to the daunting world of independent
+research, where solutions are unknown and may not even exist. In developing this book,
+we considered our experience as graduate students facing this transition.
+This book is a collection of statistical exercises that train creative and holistic prob-
+lem solving. These exercises appeared on statistics preliminary exams that demarcated
+the transition from coursework to research activity. They were designed to encourage ex-
+ploratory thought and discourage rote mechanics and memorization. Exercises start with
+a seemingly trivial concept, which then develops into a significant topic in statistics. The
+path to some solutions may seem circuitous, while other paths may be elegantly simple.
+Each exercise is a practice of research methodology and encourages the reader to explore
+the true meaning and intuition behind many well-known statistical concepts.
+Expected Audience
+The expected readers are graduate or advanced undergraduate students that are interested
+in developing a research-oriented mindset. However, anyone with the appropriate prereq-
+uisites may benefit from this practice in creative problem solving. An understanding of
+graduate-level classical and Bayesian statistics is assumed. More specifically, we assume
+an intermediate understanding of the following topics: the exponential family, hypothesis
+testing, likelihood estimation, linear models, mathematical statistics, probability theory,
+Markov processes, and Markov chain Monte Carlo algorithms.
+Structure of This Book
+We grouped the exercises into eight chapters, which are named after particular statisti-
+cal topics. Though the ordering of the chapters may suggest a linear reading order, each
+chapter is self-contained, so the reader may explore the topics in whichever order they
+wish. The chapters concerning probability, hypothesis testing, and asymptotics are divided
+into two sections: the classical perspective and the Bayesian perspective. We structured
+these chapters this way to explicitly compare the two frameworks.
+The exercises are self-contained, though several build upon concepts from previous
+problems. Exercises that are particularly difficult have an asterisk next to their names.
+Many exercises bring several topics together to make progress on a single research prob-
+lem. Hence, being widely read is important; understanding ideas beyond any specific re-
+search agenda will always be useful.
+xi
+
+
+===== PAGE 13 =====
+
+xii
+Preface
+Each exercise opens with a brief introduction that emphasizes the relevance of the con-
+tent. Then, the problem statement is presented as a series of intermediate questions; so-
+lutions to these questions typically depend on the previous steps. For each exercise, we
+suggest one possible solution, though many may exist. These solutions can be found at
+the end of each section. However, the reader needs to understand concepts and ideas in
+their own way to ensure that they will feel comfortable adapting to different problems that
+they have not yet seen. This is, in fact, the nature of research. Following each solution, we
+discuss the historical background of the content and points of interest. For many exercises,
+we provide a brief demonstration that illustrates relevant concepts. Finally, there are “Mis-
+cellaneous” points for several exercises that provide details on mathematical or numerical
+techniques used to complete the exercises.
+The exercises in this book aim to check for an understanding of foundational statistical
+topics. Our approach does not heavily emphasize a theorem-proof structure nor does it
+focus on detailed regularity conditions upon which some technical result strictly holds. We
+do not argue over whether a function needs to be twice or thrice differentiable or debate
+the strict conditions under which a series expansion can be suitably stopped. Rather, this
+book explores how statistical concepts work, revisiting even the most basic ideas that may
+have been overlooked or omitted in previous coursework.
+How to Use This Book
+We recommend that readers mindfully work through this book, drafting solutions and
+deliberately noting any successes and obstacles. We encourage readers to attempt each ex-
+ercise on their own before reviewing the proposed solution. The aim of this book is to teach
+problem-solving skills – not content. We do not present all the material needed to answer
+the questions. To complete an exercise, readers may need to reference the literature, which
+is how research-based knowledge is often acquired. In fact, the exercises are designed to
+encourage readers to understand the key points of a problem while seeking knowledge,
+rather than separating out these two activities. Finally, we highly encourage readers to
+look through the further reading for exercises of particular interest.
+Why We Wrote This Book
+We collaborated on this book because we shared a singular vision – that actively solving
+problems unlocks a far deeper understanding of statistical concepts than simply memoriz-
+ing theorems, proofs, and definitions. The exercises in this book originally appeared as a
+series of preliminary exam questions for PhD students. The unique nature of the questions
+prompted us (the student authors) to compile a summary of solutions, along with points of
+interest containing further readings and research questions. The exam setter (Prof. Stephen
+Walker) was then brought in on the project to ensure that the solutions and questions were
+checked for full correctness. Hence, the original solutions were the students’, the original
+questions were the professors’, and all the rest a joint effort. To complete the book, we
+added brief backgrounds to each exercise and added figures to illustrate particular con-
+cepts of interest. Aside from correcting errors, the questions and answers remain as they
+were originally constructed.
+There is an abundance of high-quality textbooks that cover a vast range of statistical
+topics. However, there is also a lack of texts that focus on the development of problem-
+solving techniques that are required for conducting novel statistical research. We believe
+that this book helps fill the gap.
+
+
+===== PAGE 14 =====
+
+Preface
+xiii
+A Perspective from Prof. Walker
+Graduate students often learn advanced material and engage in research by participating
+in a structured master’s or PhD program. The term “program” suggests a hint of homo-
+geneity – that all students can learn in the same way. This assumption is likely not the case.
+In most graduate programs, the first year (possibly more) involves a regular schedule of
+courses, homework, and exams. If homework and exams shortly follow after a concept or
+idea is introduced, it is quite reasonable to ask, “where is the time to understand going to
+come from?” An alternative program design might check knowledge after students have
+had sufficient time to understand the material. From a practical experience, I attended an
+undergraduate program in which eight exams (three hours each) were administered over
+the final four days of the program, after 3 years. How was it possible to memorize all the
+material for these exams? The only way to deal with things was to understand the mate-
+rial. Some concepts took days to master, while others took weeks or even months. Given
+three years, there was more than enough time to deeply understand the content, and the
+most successful approach to this was to tackle relevant problems and seek help when get-
+ting stuck after sufficient time figuring it out. The idea of reading course materials may
+not be enough to fully understand or be able to move on. Hence, the book is designed to
+assist with the understanding through problem solving. This would involve self study and
+creating the time to do problems, not unlike my undergraduate and graduate programs.
+A Perspective from the Students
+The origins of this book can be traced back to Spring 2022, when we began to prepare for
+our preliminary exam. We initially struggled with the questions, finding them difficult to
+prepare for because they demanded a deeper level of understanding than the “reading,
+memorizing, and replicating” cycle that is prevalent in higher education. Success on the
+exam hinged on our ability to adapt to unfamiliar questions and apply our knowledge to
+new scenarios. Thus, we needed to move beyond memorization and cultivate the problem-
+solving skills necessary to tackle statistical problems that were new to us.
+To prepare for the exam, we deeply engaged with questions from past exams every
+week. We intentionally approached the questions with a slow pace to foster a deeper un-
+derstanding of the content and explore related concepts. After several weeks, all of us rec-
+ognized the value of the questions and our more profound understanding of the material.
+After a couple of months, our problem-solving skills felt sharper than ever before.
+Education often prioritizes breadth of knowledge over depth, leaving students with a
+superficial understanding of many topics. As a result, the learned content is quickly forgot-
+ten. The traditional learning-through-memorization paradigm indeed has a major flaw: its
+efficacy significantly decreases with time. An approach that aims to build problem-solving
+skills and a deeper understanding of content ages much better. The critical thinking and
+problem-solving skills that we strengthened have become essential tools in our broader
+academic and professional pursuits.
+Acknowledgments
+We are grateful to our professors and peers for their impacts on our academic journeys.
+In particular, we would like to thank Nhat Ho, Mevin Hooten, Peter M¨uller, Mary Parker,
+Abhra Sarkar, Purna Sarkar, James Scott, Cory Zigler, Tianqi Chen, Amber Day, Rosal´ıa
+Hern´andez, Emily Hsiao, Khai Nguyen, and Jack Xiao. We also thank Angelica Faye Al-
+cantara Mayor for designing the cover image and Denise Mayang Wong for designing the
+overall cover of our book.
+
+
+===== PAGE 15 =====
+
+Taylor & Francis 
+Taylor & Francis Group 
+http://taylorandfrancis.com 
+
+
+===== PAGE 16 =====
+
+1
+Probability
+Statisticians use an extensive amount of probability theory, both for constructing models
+and for finding properties of statistical procedures. For example, probability motivates
+the use of the sample mean for estimating a population mean; establishing properties of
+such estimators is done so by treating the sample as random variables. Many frequentist
+properties are based on the large sample behavior of an estimator. Thus, the convergence of
+random variables becomes important to statistical inference. In nonparametric problems,
+it is the convergence of random functions that is the focus of attention.
+In Bayesian analysis, probability underpins the prior and posterior distributions, which
+are fundamental for Bayesian inference. Recently, many Bayesian models have been esti-
+mated using sampling-based techniques, such as Markov chain Monte Carlo samplers. As
+a consequence, much work on the convergence properties of Markov chains appears in
+the Bayesian literature. New sampling ideas include the use of diffusion processes, such
+as Langevin diffusion, which may be defined to have a specific stationary distribution.
+Other samplers include Hamiltonian Monte Carlo or particle filters, which are suitable for
+hidden Markov models.
+Additionally, Bayesian nonparametrics is highly dependent on a strong knowledge of
+probability. Probability measures are constructed on spaces of functions, such as for den-
+sity and distribution functions. For example, the Dirichlet process relies on a suitable defi-
+nition of finite dimensional distributions but can also be understood directly via the use of
+stochastic processes behaving as a distribution function with probability one. Then, prob-
+ability serves an essential role for deriving the correct posterior distribution and establish-
+ing conditions for consistency.
+The questions in this chapter focus on the use of probability for statistics and stochastic
+processes. Special attention is given to the study of stochastic processes, which is often
+where statisticians meet probability for which they may not be so familiar.
+Question 1.1.1 investigates the central limit theorem and its convergence in probability,
+which are useful for looking at sample means. Question 1.1.2 considers infinitely divisible
+random variables, which can be represented as the sum of n independent and identically
+distributed random variables for all n; such variables include the gamma, Gaussian, and
+Poisson. Finally, Question 1.1.3 is on the maximal inequality for a martingale sequence,
+which could be seen as an extension of the well-known Markov inequality.
+The questions on stochastic processes mostly concern Markov processes. For example,
+Question 1.2.1 is on the simple random walk, whereby a walk on the integers goes up one
+or down one with equal probability. A primary interest is how long the process will take
+to return to the starting point while also reaching a given height. Question 1.2.2 includes
+a simple birth process, where any individual alive at a given generation gives birth to an
+independent set of a random number of offspring according to a probability mass function.
+The sum of these offspring determines the size of the next generation, and so on. The
+question of interest is the probability that the population goes extinct.
+Two questions are concerned with Markov chains in discrete time, which are repre-
+sented as transition matrices. Question 1.2.3 explains fundamental properties for a chain
+DOI: 10.1201/9781003493471-1
+1
+
+
+===== PAGE 17 =====
+
+2
+Exercises in Statistical Reasoning
+with just two states; the eigenvalues of the transition matrix determine how the chain be-
+haves and also establishes the rate of convergence to the stationary probability, assuming
+it exists. Question 1.2.4 explores a larger state space with focus placed on properties of the
+eigenvalues and the corresponding properties of the chain.
+Finally, there are two questions on the Poisson process. Question 1.2.5 concerns the
+construction of the Poisson process via changes in the process during an arbitrarily small
+amount of time. Describing changes of random mechanisms over a small interval of time
+is often reasonable in practice, as this is where the information would be available. The
+subsequent plan is to find how the changes then look over a larger interval of time. Ques-
+tion 1.2.6 concerns the construction of the Poisson process via independent exponential
+random variables, which determine how long the process remains at any given height.
+Q1.1 Questions – Probability Theory
+Q1.1.1 – Types of convergence of a sample mean
+Introduction. This question examines probabilistic properties of a sample mean. The first
+result is that the sample mean converges in distribution to a normal random variable when
+it is rescaled to have a fixed variance; this is regardless of the number of samples. The
+proof of this can be found using Laplace transforms. The next step is to show that the
+sample mean converges in probability to the mean of the population, which implies that
+a deterministic sequence of subsamples converges almost surely. The exercise does not
+include the almost sure convergence of Xn to the mean (and the conditions under which
+this happens) because it is quite difficult to prove.
+For a random sequence {Xn}, there are associated sequences: the sequence of prob-
+abilities on events {Pn(An)} and the sequence of distribution functions {FXn(x)}. These
+different types of sequences lead to the different types of convergence for {Xn}.
+Question. Suppose X1, . . . , Xn are independent and identically distributed random vari-
+ables with mean zero and variance 1. Define
+Xn = 1
+n
+n
+∑
+i=1
+Xi.
+(i) Show that E(Xn) = 0 and Var(Xn) = 1/n.
+(ii) By considering the Laplace transform ϕn(t) = E{exp
+ t√nXn
+} with t > 0, show
+why Zn = √nXn is approximately a standard normal random variable for large n.
+(iii) Prove the Markov inequality: if Y is a positive continuous random variable, then
+P(Y > a) < E(Y)/a for all a > 0.
+(iv) For all sequences εn →0 for which nε2
+n →∞, show that P(|Xn| > εn) →0.
+(v) Show there exists a deterministic sequence {ni}i≥1 for which |Xni| →0 almost surely
+as i →∞.
+
+
+===== PAGE 18 =====
+
+Probability
+3
+Q1.1.2 – Infinite divisibility of random variables
+Introduction. Introduced by Bruno de Finetti in 1929, the concept of infinitely divisible
+distributions plays an important role in modern probability theory and financial model-
+ing, where it has found applications in limit theorems and L´evy and additive processes.
+Many known distributions are infinitely divisible, such as the gamma, Gaussian, and Pois-
+son. Thus, the study of infinitely divisible distributions and their decompositions are of
+broad interest. This question concerns the use of moment generating functions to deter-
+mine whether distributions are infinitely divisible. In particular, the exercise investigates
+the gamma and Poisson distributions.
+Question. A random variable X is infinitely divisible if, for every integer n = 1, 2, 3, . . ., it
+is possible to write
+X =
+n
+∑
+i=1
+Xi,
+where the {Xi} are independent and identically distributed. The distribution of the {Xi}
+may depend on n. For example, if X is standard normal, then each Xi is normal with mean
+0 and variance 1/n.
+(i) Suppose X ∼Ga(a, 1). Find the moment generating function (Laplace transform) for
+X; i.e., ϕX(θ) = E (e−θX) for θ > 0.
+(ii) If X is infinitely divisible, explain why ϕX(θ) = {ϕXi(θ)}n for each i = 1, . . . , n.
+(iii) Determine whether the gamma variable is infinitely divisible, and if so, find the dis-
+tribution for each Xi.
+(iv) Show that Z = Pois(λ) is infinitely divisible.
+(v) If X is Ga(a, 1), Z is Pois(λX), and Y is Ga(a + Z, 1 + λ), show that Y is marginally
+infinitely divisible.
+Q1.1.3* – A maximal inequality for a martingale sequence
+Introduction. This question outlines a proof for the Doob martingale inequality, which
+provides an upper-bound for the probability that the maximum value of a martingale se-
+quence exceeds any given value over a particular interval of (discrete) time. This inequality
+may be viewed as an extension of the Markov inequality.
+Question. Suppose {Mn : n ∈N} is a non-negative martingale such that E (Mn+1 |
+M1:n) = Mn. Define the events
+En = {M1 < ϵ, . . . , Mn−1 < ϵ, Mn > ϵ}
+for n = 1, . . . , K.
+(i) Show that the set of events {En : n = 1, . . . , K} is mutually disjoint.
+
+
+===== PAGE 19 =====
+
+4
+Exercises in Statistical Reasoning
+(ii) Show that
+{max{M1, . . . , MK} > ϵ} ≡
+K
+[
+n=1
+En.
+(iii) Using the martingale property, show that
+Z
+En
+MK f (M1, . . . , MK) dM1 . . . dMK =
+Z
+En
+Mn f (M1, . . . , MK) dM1 . . . dMK
+for any n ≤K, where f (M1, . . . , MK) represents the joint density function for
+{M1, . . . , MK}.
+(iv) Show that R
+En Mn f (M1, . . . , MK) dM1 . . . dMK > ϵ P(En).
+(v) Show that P(max{M1, . . . , MK} > ϵ) ≤E(MK)/ϵ.
+
+
+===== PAGE 20 =====
+
+Probability
+5
+S1.1 Solutions & Further Reading – Probability Theory
+S1.1.1 – Types of convergence of a sample mean
+(i) The mean and variance are
+E(Xn) = E
+ 
+1
+n
+n
+∑
+i=1
+Xi
+!
+= E(X1) = 0,
+Var(Xn) = Var
+ 
+1
+n
+n
+∑
+i=1
+Xi
+!
+= 1
+nVar(X1) = 1
+n,
+which follow from the independence of the {Xi}. If the {Xi} are not independent,
+then covariances would need to be included.
+(ii) This can be solved through a Taylor expansion of ex (ignoring higher order terms of
+1/n) and then taking an expectation. This is a standard practice for establishing the
+central limit theorem:
+ϕn(t) = E
+
+exp(t√
+nXn)
+	 = E
+(
+exp
+ 
+t√
+n 1
+n
+n
+∑
+i=1
+Xi
+!)
+= E
+(
+exp
+ 
+t 1
+√n
+n
+∑
+i=1
+Xi
+!)
+=
+
+E
+
+exp
+
+t 1
+√n Xi
+n
+=
+n
+E
+
+1 + tXi/√
+n + 1
+2t2X2
+i /n + o(1/n)
+on
+=
+
+1 + 0 + 1
+2t2/n + o(1/n)
+n
+→exp
+
+1
+2t2
+,
+where the fourth equality is obtained because the {Xi} are independent and identi-
+cally distributed. The final line uses the exponential approximation (1 + x/n)n →ex.
+Note that o(1/n) represents the terms for which n o(1/n) →0, so (1 + a/n +
+1/n2)n →ea. By L´evy’s continuity theorem, pointwise convergence of the Laplace
+transform of Zn implies convergence in distribution to a standard normal random
+variable as n →∞.
+(iii) The key starting point is a 1(Y > a) ≤Y 1(Y > a) ≤Y. Taking expectations with
+respect to Y, it is seen that a P(Y > a) ≤E(Y), where E{1(Y > a)} = P(Y > a).
+(iv) To obtain a useful Markov inequality, consider
+P(|Xn| > ϵn) = P
+ |Zn| > √
+nϵn
+ = P(Z2
+n > nϵ2
+n) ≤E(Z2
+n)/(nϵ2
+n),
+which goes to 0 as nϵ2
+n →∞.
+
+
+===== PAGE 21 =====
+
+6
+Exercises in Statistical Reasoning
+(v) Because |Xn| converges in probability to 0, there exists a ni large enough such that
+P(|Xni| > 1/i) ≤1/i2 for any i ≥1. Hence, for any ϵ > 0,
+∑
+i>1/ϵ
+P(|Xni| > ϵ) < ∞.
+Thus, by the Borel–Cantelli lemma, |Xni| < ϵ for all large i. Because ϵ is arbitrary, it
+must be that |Xni| converges to 0 almost surely.
+Further Reading
+Historical Background. The law of large numbers states that the sample mean converges
+to the population mean, if it exists and E(|X1|) < ∞. The concept of the law of large
+numbers was first put forth by Italian mathematician Gerolamo Cardano in the sixteenth
+century. A rigorous analysis was then provided by Swiss mathematician Jacob Bernoulli
+over the span of 20 years, eventually being published in 1713. Though Bernoulli named
+it the “Golden Theorem,” French mathematician Sim´eon D. Poisson later referred to the
+theorem as the law of large numbers in his native French: “la loi des grands nombres.”
+Points of Interest.
+1. The sample mean has a shrinking variance (i.e., 1/n), which drives the convergence to
+the mean in probability. A rescaling to √nXn maintains a level variance, resulting in a
+weaker form of convergence to a finite random variable. This is known as the central
+limit theorem, which can best be understood using Laplace transforms due to how
+easily it handles the independence of the variables.
+2. Sample means are closely related to random walks. Scaling limits of random walks (the
+random walk being represented by ∑n
+i=1 Xi at time n) is a common theme in modern
+probability theory (Pollard, 1984). For random walks, the key lies in the distribution of
+“jumps.” Consider the simple random walk on the non–negative integers {Sn}n≥0 with
+S0 = 0. The walk moves up or down by 1 with equal probability and independently of
+all other moves. Thus,
+Sn = X1 + · · · + Xn,
+where the {Xi} are mutually independent and P(Xi = −1) = P(Xi = 1) =
+1
+2. To
+extend this concept to a continuous time process, consider the time between jumps to
+shrink to 0 and the size of the jumps to be rescaled. To achieve a variance of t = nh at
+time t, define
+Sn(t) =
+√
+h (X1 + · · · + Xn),
+so the jumps have been rescaled to
+√
+h. Think of Sn(t) as being piecewise constant on
+intervals of length h, resulting in a continuous path as h →0; this is in fact Brownian
+motion. Fig. 1.1 shows two random paths; one is Brownian motion and the other is a
+simple random walk.
+3. The convergence of the finite dimensional distributions follows from the central limit
+theorem, and convergence of these processes in an appropriate function space follows
+from tightness (Billingsley, 1968). In general, a discrete process converging to a contin-
+uous process requires that the scaling sequence converges fast enough to 0 to compress
+the discontinuities. If the jump distribution is, for instance, any stable law, the random
+walk would jump too wildly, and the rescaled version would instead converge weakly
+to a discontinuous process.
+
+
+===== PAGE 22 =====
+
+Probability
+7
+4. There is typically interest in the almost sure convergence of the sample mean Xn.
+Consider the event that Xn converges to 0. To say Xn converges to 0 almost surely
+means that the event happens with probability one, which may be written as P(|Xn| >
+ϵ infinitely often) = 0 for all ϵ > 0.
+5. Following on from the previous point, if An is the event {Xn > ϵ}, then
+lim sup
+n→∞
+An = {An i.o.} =
+\
+n
+[
+m>n
+Am,
+where i.o. denotes “infinitely often.” The implication being that the elements in
+{An i.o.} are the events that occur in S
+m>n Am for all n. If P({An i.o}) = 0, then
+{An i.o.} = ∅, meaning that S
+m>n Am is empty for some n. Alternatively,
+lim inf
+n→∞An =
+[
+n
+\
+m>n
+Am,
+which is a subset of lim supn→∞An. The elements in this event are in all the {An}
+except for a finite number of them.
+FIGURE 1.1
+One of these images represents Brownian motion and the other a simple random walk. The
+overall pattern of these processes are indistinguishable from each other. The horizontal
+axis represents time, and the vertical axis is the height of the process which is unlabeled
+because it is arbitrary.
+
+
+===== PAGE 23 =====
+
+8
+Exercises in Statistical Reasoning
+Miscellaneous. This question made use of the Markov inequality, despite it being a rather
+blunt tool. For example, suppose Y is a standard exponential random variable. Then,
+P(Y > ϵ) ≈1 −ϵ for small ϵ. However, the Markov inequality yields the upper bound
+1/ϵ, which is useless as it is greater than 1. The Markov inequality does provide useful
+results (i.e., tighter upper bounds) in other situations. For example, if E(Yn) < e−nϵ, then
+∞
+∑
+n=1
+P(Yn > e−nϵ/2) < ∞.
+Consequently, the Borel–Cantelli lemma states that for all large n, it is that Yn < e−nϵ/2
+with probability 1 (Feller, 1966). The combined use of the Markov inequality and the
+Borel–Cantelli lemma is a standard technique in asymptotic studies of statistical proce-
+dures, notably in Bayesian consistency proofs. An interesting use of such techniques is to
+demonstrate that a likelihood ratio converges almost surely to 0 at an exponential rate.
+S1.1.2 – Infinite divisibility of random variables
+(i) This question asks for a Laplace transform, which in this case is a moment-generating
+function with a negative parameter:
+ϕX(θ)
+= E (e−θX) = R ∞
+0
+1
+Γ(a) xa−1e−xe−θxdx
+= R ∞
+0
+1
+Γ(a) xa−1e−x(1+θ)
+|
+{z
+}
+kernel of Ga(a,1+θ)
+dx
+= (1 + θ)−a,
+θ > −1.
+(ii) Let X be infinitely divisible, and write X = ∑n
+i=1 Xi. Because the {Xi} are indepen-
+dent and identically distributed,
+ϕX(θ) = E(e−θX) = E[exp{−θ(X1 + X2 + · · · + Xn)}]
+= E(e−θX1) · · · E(e−θXn)
+(independence)
+=
+n
+E(e−θX1)
+on
+(identically distributed)
+= {ϕX1(θ)}n.
+(iii) From part (i), ϕX(θ) = (1 + θ)−a, so
+ϕX(θ) = (1 + θ)−an/n =
+n
+(1 + θ)−a/non
+=
+
+ϕXi(θ)
+	n ,
+where Xi ∼Ga(a/n, 1) for i = 1, . . . , n. Thus, the gamma random variable is infinitely
+divisible.
+
+
+===== PAGE 24 =====
+
+Probability
+9
+(iv) The Laplace transform of Z is given by
+ϕZ(θ)
+= E(e−θZ) = ∑∞
+z=0 λze−λe−θz/z!
+= e−λ ∑∞
+z=0 (λe−θ)z/z! = e−λeλe−θ
+(exponential series)
+= exp{λ(e−θ −1)}.
+Therefore, a Poisson random variable with mean λ has the Laplace transform ϕZ(θ) =
+exp{λ(e−θ −1)}. Now, raise the Laplace transform to the power 1 = n/n, to give
+ϕZ(θ) =
+
+exp{λ(e−θ −1)}
+n/n =
+h
+exp
+n
+λ
+n (e−θ −1)
+oin
+=
+
+ϕZi(θ)
+	n ,
+where Zi ∼Pois(λ/n), for i = 1, . . . , n. Therefore, Z ∼Pois(λ) is infinitely divisible.
+(v) First, search for a relationship between X, Z, and Y using previously obtained results.
+The distributions pX(x) and pX|Z(x | z) are known, the latter of which is obtained
+using Bayes theorem:
+p(x | z) ∝p(z | x) p(x) ∝e−λx(λx)z
+z!
+· xa−1e−x ∝xa+z−1e−x(1+λ),
+which means p(x | z) ≡Ga(a + z, 1 + λ); this is the exact same distribution as Y.
+That is, pY|Z(· | z) = pX|Z(· | z). Because it was already shown that X is infinitely
+divisible, Y is also marginally infinitely divisible.
+An alternative approach would be to write the solution out by construction. For ex-
+ample, to find {Yi}i=1:n for which Y = ∑n
+i=1 Yi, consider Xi ∼Ga(a/n, 1), Zi ∼
+Pois(λXi), and Yi ∼Ga(a/n + Zi, 1 + λ).
+Further Reading
+Historical Background. Infinite divisibility was a concept introduced in a series of Ital-
+ian papers in 1929. Soviet mathematician Aleksandr Khintchine later provided a formal
+definition: an infinitely divisible random variable can be represented as the sum of n inde-
+pendent and identically distributed random variables for all non-negative integers n. Such
+variables form the basis of many stochastic processes, such as Brownian motion and the
+Poisson process.
+Several well-known distributions are infinitely divisible, including the Cauchy, chi-
+squared, gamma, Gaussian, inverse gamma, L´evy, log-normal, negative binomial, and
+t distributions. For all of them, infinite divisibility can be shown using the moment-
+generating function method. Two examples of known distributions that are not infinitely
+divisible are the uniform and binomial distributions. In fact, the only distribution with
+bounded support that is infinitely divisible is the one-point distribution (Steutel and van
+Harn, 2004).
+Points of Interest.
+1. Distributions that are infinitely divisible benefit from a broad generalization of the
+central limit theorem. That is, as n →∞, a sum Sn = Xn1 + · · · + Xnn of indepen-
+dent uniformly asymptotically negligible (UAN) random variables within a triangu-
+lar array approaches an infinitely divisible distribution. An array of random variables
+
+
+===== PAGE 25 =====
+
+10
+Exercises in Statistical Reasoning
+{Xnk}n, k≤n is UAN if it satisfies
+lim
+n→∞max
+1≤k≤n P(|Xnk| > ϵ) = 0
+for every ϵ > 0. If the UAN condition is satisfied with an appropriate scaling of identi-
+cally distributed random variables, weak convergence to a stable distribution is guar-
+anteed. In addition, if the variance is finite, weak convergence to the normal distribu-
+tion is guaranteed via the central limit theorem (Feller, 1966).
+2. Infinite divisibility is also a key component of L´evy processes. L´evy processes, includ-
+ing Brownian motion and Poisson processes, are continuous-time analogues of a ran-
+dom walk and are of great importance in probability theory. A L´evy process can exist
+solely with jumps. For example, the independent increment homogeneous gamma pro-
+cess has jumps over an interval (s, t] of size Ga(t −s, 1); this is true for all such intervals.
+The process exists for the simple reason that Ga(a, 1) + Ga(b, 1) =d Ga(a + b, 1). Thus,
+the distribution of the process at any time t is unambiguous and is a Ga(t, 1) random
+variable, assuming that the process starts at 0 at time 0. Further details are provided in
+Sato (1999).
+3. L´evy processes appear fundamentally in Bayesian nonparametric models. The idea is
+that the Bayesian prior is a probability on random functions that behaves with proba-
+bility one as either a distribution function, survival function, cumulative hazard func-
+tion, etc. The original class of such priors was based on independent increment pro-
+cesses without Gaussian components. For example, a classic Bayesian nonparametric
+prior, the Dirichlet process, can be viewed as a normalized gamma process, which is
+an independent increment process with gamma increments. This process can be char-
+acterized by Laplace transforms: if Zt is the process for t ≥0, then
+−log{E(e−θZt)} = t
+Z ∞
+0 (1 −e−θs)dN(s),
+where N is known as the L´evy measure and, in the case of the gamma process, is given
+by dN(s) = s−1 e−s ds. The infinite divisibility of the gamma distribution provides the
+properties and the existence of the process.
+S1.1.3* – A maximal inequality for a martingale sequence
+(i) For any n and n′ such that n > n′, En will have Mn′ < ϵ, whereas En′ has Mn′ > ϵ.
+Thus, the intersection of En and En′ is empty, and the set of events is mutually disjoint.
+(ii) The usual strategy to show that two sets A and B are equivalent is to show that A ⊆B
+and B ⊆A. For example, A ⊆B is proved by showing that if a ∈A, then a ∈B. Let
+A = (max{M1, . . . , MK} > ϵ) and B = ∪K
+n=1En. For an element {M1, . . . , MK} ∈A,
+define n to be the smallest integer for which Mn > ϵ. Such an n ∈{1, . . . , K} must
+exist and defines the event En, which is a member of B. To show B ⊆A, consider that
+any event En indicates that the maximum of {M1, . . . , MK} is larger than ϵ.
+
+
+===== PAGE 26 =====
+
+Probability
+11
+(iii) The left side of the given equality can be written as
+Z
+En
+Z
+MK f (MK | M1, . . . , Mn) f (M1, . . . , Mn) dMK dM1 . . . dMn,
+where the inner integral is Mn, using the martingale property:
+E(MK | M1, . . . , Mn) = Mn.
+The right side of the given equality can be written as
+Z
+En
+Mn f (M1, . . . , Mn) dM1 . . . dMn
+by integrating out Mn+1, . . . , MK.
+(iv) Because the integral is over En, it follows that Mn ≥ϵ. Having used this inequality,
+the left over term (i.e., having integrated out Mn+1, . . . , MK) is
+Z
+En
+f (M1, . . . , Mn) dM1 . . . dMn = P(En).
+(v) From parts (i) and (ii), it is that
+P(max{M1, . . . , MK} > ϵ) = ∑K
+n=1 P(En)
+< ϵ−1 ∑K
+n=1
+R
+En MK f (M1, . . . MK) dM1 . . . dMK
+= ϵ−1 R
+MK f (M1, . . . MK) dM1 . . . dMK = ϵ−1 E (MK).
+Further Reading
+Historical Background. Martingales are an important class of process, both in discrete
+and continuous time. There exists a continuous-time version of this question that would
+be interesting to pursue. Many common processes, such as centered Poisson processes or
+Brownian motion, are martingales. See Doob (1940a) for a review of martingale properties
+and Williams (1991) and Rogers and Williams (2000) for fundamental books on the topic.
+Doob discovered several fundamental results concerning martingales, including a con-
+vergence theorem: if {Mn} is a non-negative martingale as described in the question and
+supn E (Mn) < ∞, then Mn converges with probability one to a random variable M∞with
+a finite mean. Doob demonstrated this result on the consistency of a Bayesian model (Doob,
+1940b), and the results in Doob’s paper were recently developed by Fong et al. (2024) to
+provide an interpretation for Bayesian analysis.
+Points of Interest.
+1. Denote a standard Brownian motion {Bt}, which is a continuous-time martingale. Ap-
+plying Doob’s maximal inequality gives a maximal inequality for Brownian motion
+as
+P
+ 
+sup
+0≤t≤T
+Bt ≥λ
+!
+≤exp(−1
+2λ2/T)
+for any fixed T > 0. It is left as an exercise to get this result.
+
+
+===== PAGE 27 =====
+
+12
+Exercises in Statistical Reasoning
+2. An interesting application of martingales involves a proof of the strong law of large
+numbers under minimal assumptions. The sequence {Mn}, n = 1, 2, . . ., is a reverse
+martingale with respect to the filtration {Gn}∞
+n=1, where Gn = σ(Mn, Mn+1, . . .), if
+E (Mm | Gn) = Mn for all m ≤n. The reverse martingale theorem states the following:
+(i) there exits M∞such that Mn →M∞with probability 1; (ii) Mn →M∞in mean;
+and (iii) M∞= E(M1 | G∞). This theorem can be used to prove the law of large num-
+bers for an independent and identically distributed sample {Xn} with common mean
+µ because
+Mn = 1
+n
+n
+∑
+i=1
+Xi
+can be written as a reverse martingale with respect to
+Gn = σ{Mn, Mn+1, . . .} = σ{Mn, Xn+1, Xn+2, . . .}.
+Thus, E(X1 | Gn) = E(X1 | Mn) = Mn because the {Xi} are independent and iden-
+tically distributed. This is the topic of Question 6.1.2 and is covered in Stroock (2010).
+
+
+===== PAGE 28 =====
+
+Probability
+13
+Q1.2 Questions – Markov Processes
+Q1.2.1* – Random walk on the integers
+Introduction. A simple random walk on the integers is one of the most basic stochastic
+processes: at each time point, the process moves +1 or −1 with equal probability. This
+question studies the properties of the simple random walk, particularly the first time it re-
+turns to 0 if the process starts at 0. Regardless of where the process starts, it will eventually
+reach 0; this phenomenon is known as the gambler’s ruin. A gambler with a finite amount
+of money will eventually lose when playing a fair game against a bank with an infinite
+amount of money. The gambler’s money will perform a random walk, and it will reach
+zero at some point.
+Question. A simple random walk {Sn}∞
+n=0 is a Markov process such that S0 = 0 and
+P(Sn+1 = Sn + 1) = P(Sn+1 = Sn −1) = 1
+2.
+Alternatively, one can describe Sn via a sequence of independent Bernoulli random vari-
+ables {Xn} with probabilities P(Xn = +1) = P(Xn = −1) = 1
+2 and
+Sn =
+n
+∑
+i=1
+Xi.
+(i) Explain why
+P(Sn = 0) =
+
+
+
+( n
+n/2) ( 1
+2)n,
+n is even
+0,
+n is odd
+.
+(ii) Define T0 = minn≥1{Sn = 0}, the time at which the process first returns to 0. Show
+that it is possible to write
+P(Sn = 0) =
+n
+∑
+k=1
+P(Sn−k = 0) P(T0 = k)
+for n ≥1.
+(iii) By considering G(t) = ∑∞
+n=0 tn P(Sn = 0) for 0 < t < 1, prove that the generating
+function for T0, defined by
+G0(t) =
+∞
+∑
+k=1
+tk P(T0 = k),
+is equal to G0(t) = 1 −
+√
+1 −t2. Note that G(t) = (1 −t2)−1/2 for 0 < t < 1.
+(iv) What is the probability that the process returns to 0 at some point?
+(v) Now, suppose that P(Xn = +1) = p and P(Xn = −1) = q = 1 −p, where p̸ = 1
+2.
+What changes?
+
+
+===== PAGE 29 =====
+
+14
+Exercises in Statistical Reasoning
+Q1.2.2 – Properties of random sums
+Introduction. A random sum of independent random variables arises naturally in many
+contexts, such as branching processes. Working with sums of random variables is difficult
+even if the variables are independent because the distribution of the sum often involves
+multiple–fold convolutions. Fortunately, generating functions may be used to learn about
+the distribution of the sum. This question uses generating functions to obtain the expecta-
+tion, variance, and other properties of a random sum.
+Question. Let X1, X2, . . . be non–negative independent and identically distributed random
+variables with mean µ and variance σ2. For the positive integer-valued random variable
+N ∈{1, 2, . . .}, let E(N) = m and Var(N) = τ2. Define S = ∑N
+i=1 Xi.
+(i) Find E(S) and Var(S).
+(ii) Suppose E (ϕN) = H(ϕ) for 0 < ϕ < 1. Show that E (e−θS) = H(G(θ)), where
+G(θ) = E (e−θX).
+(iii) Suppose Z0 = 1 and
+Zn = X1 + · · · + XZn−1for n ≥1.
+If each Xi is an independent Bernoulli random variable with P(Xi = 1) = p, prove
+that Gn(s) = Gn−1(1 −p + ps) for 0 < s < 1, where Gn(s) = E (sZn).
+(iv) Prove that Gn(s) = 1 −pn + pns.
+(v) Use part (iv) to show that P(Zn = 0) →1.
+Q1.2.3 – Properties of a two-state discrete Markov chain
+Introduction. Linear algebra is used to analyze the matrices that describe the transition
+probabilities between states in a Markov chain; these matrices are known as transition or
+stochastic matrices. In particular, matrix algebra can be used to understand the behavior
+of the chain over time, which involves the spectrum of the transition matrix. This ques-
+tion uses linear algebra to explore results for a two-state discrete chain, the most simple
+example of a Markov process.
+Question. Suppose {Xn}n≥0 is a time–homogeneous Markov chain on {0, 1} with transi-
+tion matrix
+P =
+
+α
+1 −α
+1 −β
+β
+
+,
+where 0 ≤α, β ≤1. Thus, for all n, P(Xn+1 = 0 | Xn = 0) = α and P(Xn+1 = 1 | Xn =
+1) = β.
+(i) Without calculating the eigenvalues of P, demonstrate why λ = 1 is an eigenvalue.
+(ii) Find the value of the smallest eigenvalue and explain the special cases that arise.
+What does the process look like for these special cases?
+
+
+===== PAGE 30 =====
+
+Probability
+15
+(iii) If it exists, find the probability vector π satisfying π = π P. What is the interpretation
+of π?
+(iv) Suppose that v = (v1, v2)′ and v P = λ′ v, where λ′ < 1. Prove that v1 + v2 = 0.
+(v) Define the probability vector q(n) = (P(Xn = 0), P(Xn = 1))′ for n ≥0, and let
+−1 < λ′ < 1. Show that q(n) →π as n →∞. Consider starting with
+q(0) = aπ + b v
+for some scalars a and b. Discuss the implications with respect to the special cases in
+part (ii).
+Q1.2.4* – Properties of discrete Markov chains
+Introduction. Markov chains have become an important tool for Bayesian analysis. For
+example, sampling from the posterior distribution is a popular method for Bayesian in-
+ference given an intractable posterior distribution. Posterior sampling requires a Markov
+chain to have the posterior as the stationary distribution, which is usually not difficult to
+achieve. It then becomes necessary to determine convergence aspects, such as irreducibil-
+ity and ergodicity; ergodicity is a consequence of aperiodicity and irreducibility when the
+state space is finite. Further, how fast the chain converges to the stationary distribution is a
+matter of great importance. This question studies all of these phenomenon in a finite state
+space and shows that all the key ideas are related to the eigenvalues and corresponding
+eigenvectors of the transition probability matrix.
+Question. Let P = (pij) be a M × M transition matrix for a discrete Markov chain {Xn} on
+{1, . . . , M} for M > 1. Hence, for all n ≥1,
+P(Xn = j | Xn−1 = i) = pij.
+Let 1 = λ1 > λ2 > · · · > λM be the eigenvalues of P.
+(i) Show that all the eigenvalues of P lie between −1 and +1. Additionally, show that 1
+is the largest eigenvalue. Hint: For any vector v = (v1, . . . , vM)′ of dimension M,
+v(1) ≤
+M
+∑
+j=1
+pij vj ≤v(M),
+where v(1) and v(M) are the minimum and maximum of v, respectively.
+(ii) If P is reducible, why is the second largest eigenvalue of P also 1?
+(iii) Now, suppose that π is the unique stationary probability for P (i.e., π P = π), P is
+irreducible, and the smallest eigenvalue of P is greater than −1. Let (π, w2, . . . , wM)
+be the left eigenvectors of P. Prove that w′
+j 1 = 0, where 1 is the M–dimensional
+vector of 1’s.
+
+
+===== PAGE 31 =====
+
+16
+Exercises in Statistical Reasoning
+(iv) Denote the start of the chain as q(0), where P(X0 = j) = q(0)
+j
+. Indicate when
+q(0) = α π +
+M
+∑
+j=2
+αj wj,
+and show that α = 1 using part (iii).
+(v) Show that the probability mass function for Xn is
+q(n) = π +
+M
+∑
+j=2
+αj λn
+j wj,
+and explain why q(n) →π.
+Q1.2.5* – The Poisson process from infinitesimal probabilities
+Introduction. This question concerns the homogeneous Poisson process from an infinites-
+imal perspective. It is well-known that the Poisson process has jumps that are Poisson
+distributed; the number of jumps in intervals
+(0, t1), (t1, t2), . . . , (tm−1, tm)
+are independent Poisson random variables with means
+λ t1, λ (t2 −t1), . . . , λ (tm −tm−1)
+for some λ > 0. From a fundamental point of view, the existence of such a process is due to
+the following notion: the sum of two independent Poisson random variables with means
+λ and µ is a Poisson random variable with mean λ + µ.
+Question. Suppose Nt, for t ≥0, is a discrete-valued non-decreasing Markov process in
+continuous time with N0 = 0. For any n ≥0 and small h,
+P(Nt+h = n + 1 | Nt = n) = hλ + o(h),
+P(Nt+h = n | Nt = n) = 1 −hλ + o(h),
+P(Nt+h > n + 1 | Nt = n) = o(h).
+Define pt(n) = P(Nt = n).
+(i) Show that p′
+t(0) = −λ pt(0) and p′
+t(n) = −λ pt(n) + λ pt(n −1) for n ≥1, where ′
+denotes differentiation with respect to t.
+(ii) Find the matrix G = (gij)0≤i,j<∞such that P′
+t = Pt G, where P′
+t = (p′
+t(0), p′
+t(1), . . .)
+and Pt = (pt(0), pt(1), . . .).
+(iii) Show that the solution to the differential equation in parts (i) and (ii) is
+pt(n) = (tλ)n
+n!
+e−tλ,
+and explain why p0(0) = 1.
+
+
+===== PAGE 32 =====
+
+Probability
+17
+(iv) Show that the solution in part (iii) can be written as pt(n) = [exp(tG)]n, where
+exp(tG) is the matrix
+∞
+∑
+l=0
+tlGl
+l!
+and [·]n denotes the (1, n) element of the matrix. Pay special attention to the meaning
+of G0.
+(v) How long does the Poisson process stay at state 0? Work this out from the infinitesi-
+mal probabilities provided at the start of the question and then let h →0.
+Q1.2.6 – The Poisson process from exponential random variables
+Introduction. The Poisson process can be constructed from a sequence of independent
+exponential random variables. The process remains at each height for an independent
+exponential time before increasing by one. This question establishes that the height at a
+particular point in time is Poisson-distributed and that, for the process to be Markov, the
+exponential times spent at each height are necessary.
+Question. Suppose the {Xi}i≥1 are independent exponential random variables with mean
+1/λ. For some random integer N ≥0, define
+SN = X1 + · · · + XN
+with S0 = 0.
+(i) For a fixed n ≥1, show that
+E
+
+e−θSn
+
+=
+
+λ
+λ + θ
+n
+for any θ > 0.
+(ii) Show that Sn has a gamma distribution. Use E (e−θ G) to find the parameters for the
+gamma distribution, where G is a gamma random variable with mean a/b and vari-
+ance a/b2.
+(iii) Define the integer-valued random variable N ≥0 such that SN < t and SN+1 > t for
+some t > 0. Show that
+P(N = n) = (λt)n
+n!
+e−λt.
+(iv) Using the {Xi}, define a Markov stochastic process on time t > 0 that has a Poisson
+variable as the height gained between arbitrary time points s and t, where s < t.
+(v) Using the memoryless property of an exponential random variable, demonstrate the
+Markov property of the process; do this by finding the time remaining for the process
+to stay at height n if it is known to be there at time s.
+
+
+===== PAGE 33 =====
+
+18
+Exercises in Statistical Reasoning
+S1.2 Solutions & Further Reading – Markov Processes
+S1.2.1* – Random walk on the integers
+(i) Firstly, Sn = 0 is only possible if there are enough positive 1’s to cancel out the neg-
+ative 1’s, which can only happen if n is even. Thus, P(Sn = 0) = 0 for all odd n.
+For even n, there must be n/2 positive 1’s and n/2 negative 1’s. Consider the bino-
+mial distribution with n trials, probability parameter p = 1
+2, and n/2 successes, i.e.
+Y ∼Binom(n, 1
+2). Then,
+P(Sn = 0) = P(Y = n/2)
+and, for all even n,
+P(Sn = 0) =
+ n
+n/2
+
+( 1
+2)n/2( 1
+2)n−n/2 =
+ n
+n/2
+
+( 1
+2)n.
+(ii) Using the law of total probability,
+P(Sn = 0) =
+n
+∑
+k=1
+P(Sn = 0 | T0 = k) P(T0 = k).
+Now, P(Sn = 0 | T0 = k) = P(Sn−k = 0) from the homogeneity of the process. Note
+that P(Sn = 0 | T0 > n) = 0 for all n.
+(iii) Starting with G(t),
+G(t) =
+∞
+∑
+n=0
+tnP(Sn = 0)
+= 1 +
+∞
+∑
+n=1
+tnP(Sn = 0)
+(because P(S0 = 0) = 1)
+= 1 +
+∞
+∑
+n=1
+n
+∑
+k=1
+tnP(Sn−k = 0)P(T0 = k)
+(using part (ii) to get P(T0 = k) involved)
+= 1 +
+∞
+∑
+k=1
+∞
+∑
+n=k
+tnP(Sn−k = 0)P(T0 = k)
+(triangular sum property)
+= 1 +
+∞
+∑
+k=1
+P(T0 = k)
+∞
+∑
+m=0
+tm+kP(Sm = 0)
+(m = n −k)
+= 1 +
+∞
+∑
+k=1
+tkP(T0 = k)
+∞
+∑
+m=0
+tmP(Sm = 0)
+= 1 +
+∞
+∑
+k=1
+tkP(T0 = k)G(t)
+= 1 + G0(t)G(t).
+Because G(t) = 1/
+√
+1 −t2, it must be that G0(t) = 1 −
+√
+1 −t2.
+
+
+===== PAGE 34 =====
+
+Probability
+19
+(iv) Because G0(1) = 1, the outcome space for T0 is precisely the even numbers from 2
+onwards, so P(T0 ∈{2, 4, 6, · · · }) = 1. Thus, the probability that the process returns
+to 0 is 1.
+(v) The difference now is that G(t) = 1 −(1 −4pqt2)−1/2, which is left as an exercise to
+the reader. Thus,
+G0(t) = 1 −
+q
+1 −4pqt2.
+Now, G0(1) = 1 −
+p
+1 −4pq̸ = 1. Hence, T0 exists with probability G0(1). Thus, the
+probability that the path does not return to 0 is
+p
+1 −4pq.
+Further Reading
+Historical Background. The first random walks were introduced by Pearson, with the
+simple random walk being the most basic (Pearson, 1905). Grimmett and Stirzaker (1982)
+and Durrett (1999) are good books on the simple one–dimensional random walk on the
+integers. Modern extensions allow for random walks in all environments, most notably on
+graphs (Lawler and Limic, 2010).
+Points of Interest.
+1. There are a number of properties available to be discovered for the simple random
+walk. For example, the random time Ta at which the process first visits a > 0 is the
+sum of a independent copies of T1. Additionally, G1(t) is the generating function for
+T1, which is available from G0(t) via the law of total probability: for n ≥1,
+P(T0 = n) = 1
+2 P(T0 = n | S1 = 1) + 1
+2 P(T0 = n | S1 = −1)
+and P(T0 = n | S1 = 1) = P(Sn = 0 | S1 = −1) = P(T1 = n −1). Therefore,
+P(T0 = n) = P(T1 = n −1) for n ≥1, and G0(t) = t G1(t) provides the generating
+function for all Ta.
+2. Other properties of the simple random walk can be found from the reflection principle.
+If N0
+n(a, v) are the number of paths from a > 0 to v > 0 in a time n and which pass
+through 0, then
+N0
+n(a, v) = Nn(−a, v) = Nn(0, a + v).
+The last term is easily available because, in the time interval n, there must be u moves
+up and d moves down for each path with u + d = n and u −d = a + v. Therefore, there
+will be
+C(n, u) =
+
+n
+1
+2(n + a + v)
+
+such paths. This reflection principle assists with the finding of P(Mn ≥r), where Mn =
+max{S0, S1, . . . , Sn}.
+3. Direct access to the probabilities for T0 via combinatorics is difficult. However, they can
+be obtained from the generating function
+G0(t) =
+∞
+∑
+n=1
+P(T0 = 2n) t2n.
+
+
+===== PAGE 35 =====
+
+20
+Exercises in Statistical Reasoning
+To find P(T0 = 2n), consider the Taylor expansion for √
+1 −x:
+√
+1 −x = 1 −1
+2x −1
+2( 1
+2 −1)x2/2! −· · · −1
+2( 1
+2 −1) . . . ( 1
+2 −n + 1)xn/n! −· · · ,
+which implies that
+1 −
+√
+1 −x =
+∞
+∑
+n=1
+1
+2
+n 1
+n!1.3 . . . (2n −3) xn.
+Therefore,
+P(T0 = 2n) = 1
+2
+n 1
+n!1.3 . . . (2n −3).
+Note that the product of odd numbers can be expressed in terms of factorials.
+Miscellaneous. Random walks have been used in many disciplines to describe physical
+and biological phenomena. Codling et al. (2008) provides a brief overview of random walk
+processes in biology. Kempe (2003) lists several uses of random walks in physics. Finally,
+Weiss (1983) provides a historical glimpse into the adoption of the random walk in various
+scientific disciplines.
+S1.2.2 – Properties of random sums
+(i) The key is to notice that the expectation of ∑N
+i=1 Xi acts on all random variables: N and
+the {Xi}N
+i=1. Recall the law of total probability in the form of conditional expectations:
+E(S) = E
+ 
+N
+∑
+i=1
+Xi
+!
+= E
+(
+E
+ 
+N
+∑
+i=1
+Xi | N
+!)
+= E(N) µ = m µ.
+The variance is based on the conditional variance formula:
+Var(S) = Var
+ 
+N
+∑
+i=1
+Xi
+!
+= E
+(
+Var
+ 
+N
+∑
+i=1
+Xi | N
+!)
++ Var
+(
+E
+ 
+N
+∑
+i=1
+Xi | N
+!)
+= E(N) σ2 + Var(N)µ2 = mσ2 + µ2τ2.
+(ii) Reemploying conditional expectations,
+E
+
+e−θS
+= E
+
+e−θ ∑N
+i=1 Xi
+
+= E
+n
+E
+
+e−θ ∑N
+i=1 Xi | N
+o
+= E
+n
+E
+
+e−θX1
+oN
+(by independence of the X’s)
+= E
+h
+{G(θ)}Ni
+= H(G(θ)).
+
+
+===== PAGE 36 =====
+
+Probability
+21
+(iii) Using the answer to part (ii),
+Gn(s) = E(sZn)
+= E
+n
+E
+
+sX1+···+XZn−1 |Zn−1
+o
+(expectation is conditioned on Zn−1)
+= E
+n
+E(sX1) · · · E(sXZn−1 )
+o
+= E
+n
+(1 −p + ps)Zn−1
+o
+(because G(s) = E(sX) = (1 −p) + ps)
+= Gn−1(1 −p + ps).
+In the general case, Gn(s) = Gn−1(GX(s)).
+(iv) An important insight now is to see that Gn(s) = GX(Gn−1(s)). The solution can be
+obtained using induction. Clearly, the hypothesis is true for n = 1. Assume true for n
+and note that
+Gn+1(s) = 1 −p + sGn(s) = 1 −p + p(1 −pn + spn) = 1 −pn+1 + pn+1s
+as required.
+(v) In part (iv), it is shown that the probability generating function of the distribution of
+Zn is Gn(s) = 1 −pn + pns. Therefore,
+P(Zn = k) = 1
+k!
+dk
+dsk Gn(s)
+
+s=0
+.
+Because k = 0,
+P(Zn = 0) = 1
+0!
+d0
+ds0 Gn(s)
+
+s=0
+= Gn(s)
+
+s=0
+= 1 −pn →1
+as n →∞. So, P(Zn = 0) →1 as n →∞. Note that Zn ∼Bern(pn).
+Further Reading
+Historical Background. The simple branching process, also known as the simple birth
+process or the Galton–Watson process, is the most basic population model. Each individ-
+ual in a given generation gives birth to a random number of offspring, the sum of which
+forms the population size of the next generation. The question of interest is whether the
+population goes extinct or not. It is an interesting exercise to show that the probability of
+extinction is the smallest root of the equation η = GX(η). Harris (1964) and Grimmett and
+Stirzaker (1982) gave a comprehensive survey of branching processes. Finally, Athreya and
+Ney (2004) serves as a comprehensive monograph on branching processes; see chapter 1
+for their discussion on the Galton–Watson process, which is more flexible than the simple
+branching process considered here.
+Points of Interest.
+1. Because GX is a probability generating function, it is that GX(1) = 1, so 1 is always a
+root of the equation. Whether there is a smaller root depends on the gradient of GX(t)
+at 1. Because GX is a convex function and GX(0) = P(X = 0) > 0, there is at most one
+other root, which exists when G′
+X(1) > 1. The observant reader will know that G′
+X(1)
+is the first moment E(X). In short, if E(X) > 1, then the probability of extinction is
+greater than 0 but less than 1; if E(X) ≤1, the probability of extinction is 1.
+
+
+===== PAGE 37 =====
+
+22
+Exercises in Statistical Reasoning
+2. In this question, X is a Bernoulli random variable, so each generation has either a pop-
+ulation of 0 or 1. If 0, the population has gone extinct. To survive, a positive success
+is needed at each generation. The population size at generation n is Bernoulli with
+probability of success pn. It is impossible to keep getting a success with independent
+Bernoulli experiments; eventually a 0 must occur, so the population goes extinct with
+probability one. Also, note that E(X) = p < 1.
+FIGURE 1.2
+Plot of 1000 log-extinction times for Poisson-distributed offspring with mean 1.
+Demonstration. If the random number of offspring is Poisson-distributed with mean 1,
+then the population will go extinct. Extinction may take some time to occur. A plot of the
+log-extinction times are provided in Fig. 1.2 for 1000 processes; some of the times are very
+large. The mean extinction time is 13.1, and the variance is approximately 5796.1.
+S1.2.3 – Properties of a two-state discrete Markov chain
+(i) Because P is a stochastic matrix, P1 = 1, where 1 is a vector of ones. Thus, λ = 1 is
+an eigenvalue of P.
+(ii) Consider the characteristic equation det(P −λI) = 0, which can be expanded to
+obtain
+(α −λ)(β −λ) −(1 −α)(1 −β) = 0.
+
+
+===== PAGE 38 =====
+
+References
+ 
+Aalen, O. (1978). Nonparametric inference for a family of counting processes. Annals of Statistics, 6:701–726.
+ 
+Akaike, H. (1974). A new look at the statistical model identification. IEEE Transactions on Automatic Control,
+19:716–723.
+ 
+Al-Osh, M. A. and Aly, E. A. A. (1992). First order autoregressive time series with negative binomial and
+geometric marginals. Communications in Statistics, Series A, 21:2483–2492.
+ 
+Albert, J. H. and Chib, S. (1993). Bayesian analysis of binary and polychotomous response data. Journal of the
+American Statistical Association, 88(422):669–679.
+ 
+Aldous, D. J. (1985). Exchangeability and related topics. In École d’Été de Probabilités de Saint-Flour XIII —
+1983, volume 1117 of Lecture Notes in Mathematics, pages 1–198. Springer, Berlin.
+ 
+Aldrich, J. (1997). R. A. Fisher and the making of maximum likelihood (1912-1922). Statistical Science,
+12(3):162–176.
+ 
+Amari, S. (1972). Learning patterns and pattern sequences by self-organizing nets of threshold elements. IEEE
+Transactions on Computers, 100(11):1197–1206.
+ 
+Anderson, G. (2010). Polarization of the poor: Multivariate relative poverty measurement sans frontiers. Review
+of Income and Wealth, 56(1):84–101.
+ 
+Apostol, T. M. (1991). Calculus, volume 1. John Wiley & Sons.
+ 
+Arnak, D. and Olivier, C. (2012). Wilks phenomenon and penalized likelihood ratio tests for nonparametric
+curve registration. In Proceedings of the 15th International Conference on Artificial Intelligence and Statistics,
+pages 264–272.
+ 
+Arnold, B. C. , Balakrishnan, N. , and Nagaraja, H. N. (2008). A First Course in Order Statistics. Society for
+Industrial and Applied Mathematics.
+ 
+Asmussen, S. (2003). Applied Probability and Queues. Applications of Mathematics: Stochastic Modelling and
+Applied Probability. Springer.
+ 
+Athreya, K. B. and Lahiri, S. N. (2006). Measure Theory and Probability Theory, volume 19. Springer, New
+York.
+ 
+Athreya, K. B. and Ney, P. E. (2004). Branching Processes. Courier Corporation.
+ 
+Barron, A. , Schervish, M. J. , and Wasserman, L. (1999). The consistency of posterior distributions in
+nonparametric problems. The Annals of Statistics, 27(2):536–561.
+ 
+Barron, A. R. (1988). The exponential convergence of posterior probabilities with implications for Bayes
+estimators of density functions. Technical Report 7, University of Illinois, Urbana-Champaign.
+ 
+Bartlett, M. S. (1957). A comment on D. V. Lindley's statistical paradox. Biometrika, 44:533–534.
+ 
+Battiti, R. (1992). First- and second-order methods for learning: Between steepest descent and Newton's
+method. Neural computation, 4(2):141–166.
+ 
+Bayarri, M. J. et al. (2012). Criteria for Bayesian model choice with application to variable selection. Annals of
+Statistics, 40:1550–1577.
+ 
+Beran, R. (1977). Minimum Hellinger distance estimators for parametric models. Annals of Statistics,
+5:445–463.
+ 
+Berger, J. O. (2013). Statistical Decision Theory and Bayesian Analysis. Springer Science & Business Media.
+ 
+Berti, P. , Pratelli, L. , and Rigo, P. (2004). Limit theorems for a class of identically distributed random variables.
+Annals of Probability, 32:2029–2052.
+ 
+Bhattacharyya, A. (1943). On a measure of divergence between two statistical populations defined by their
+probability distribution. Bulletin of the Calcutta Mathematical Society, 35:99–110.
+ 
+Bickel, P. J. and Li, B. (2006). Regularization in statistics. Test, 15(2):271–344.
+ 
+Billingsley, P. (1968). Convergence of Probability Measures. Wiley Series in Probability and Statistics. Wiley,
+New York, second edition.
+ 
+Bock, R. D. and Aitkin, M. (1981). Marginal maximum likelihood estimation of item parameters: Application of
+an EM algorithm. Psychometrika, 46(4):443–459.
+ 
+Broniatowski, M. (2021). Minimum divergence estimators, maximum likelihood and the generalized bootstrap.
+Entropy, 23:185.
+ 
+Bruck, J. (1990). On the convergence properties of the Hopfield model. Proceedings of the IEEE,
+78:1579–1585.
+ 
+Casella, G. and Berger, R. L. (2021). Statistical Inference. Cengage Learning.
+ 
+Chandra, T. K. (2012). The Borel–Cantelli Lemma. Springer.
+ 
+Chapman, D. G. and Robbins, H. (1951). Minimum variance estimation without regularity assumptions. The
+Annals of Mathematical Statistics, 22(4):581–586.
+ 
+Chatterjee, A. and Lahiri, S. N. (2011). Strong consistency of lasso estimators. Sankhya A, 73:55–78.
+ 
+Chernoff, H. (1954). On the distribution of the likelihood ratio. The Annals of Mathematical Statistics,
+1:573–578.
+ 
+Chib, S. (1995). Marginal likelihood from the Gibbs output. Journal of the American Statistical Association,
+90(432):1313–1321.
+
+
+===== PAGE 39 =====
+
+Chib, S. and Jeliazkov, I. (2001). Marginal likelihood from the Metropolis–Hastings output. Journal of the
+American Statistical Association, 96:270–281.
+ 
+Choy, S. T. B. and Smith, A. F. M. (1997). On robust analysis of a normal location parameter. Journal of the
+Royal Statistical Society: Series B (Statistical Methodology), 59:463–474.
+ 
+Christensen, R. (2002). Plane Answers to Complex Questions. Springer.
+ 
+Codling, E. , Plank, M. , and Benhamou, S. (2008). Random walks in biology. Journal of the Royal Society
+Interface, 5:813–834.
+ 
+Costa, S. I. R. , Santos, S. A. , and Strapasson, J. E. (2015). Fisher information distance: A geometrical
+reading. Discrete Applied Mathematics, 197:59–69.
+ 
+Cox, D. R. (1972). Regression models and life–tables. Journal of the Royal Statistical Society, Series B,
+34:187–202.
+ 
+Cox, D. R. and Isham, V. I. (1980). Point Processes. Chapman & Hall, London.
+ 
+Cramer, H. (1946). Mathematical Methods of Statistics. Princeton University Press.
+ 
+Cressie, N. and Wikle, C. K. (2015). Statistics for Spatio-Temporal Data. John Wiley & Sons.
+ 
+Curry, H. B. (1994). The method of steepest descent for non-linear minimization problems. Quarterly of Applied
+Mathematics, 2:258–261.
+ 
+Darmois, G. (1935). Sur les lois de probabilité à estimation exhaustive. Comptes rendus de l'Académie des
+Sciences, 260(1265):85.
+ 
+David, H. A. and Nagaraja, H. N. (2004). Order Statistics. John Wiley & Sons.
+ 
+de Moivre, A. (1738). The Doctrine of Chances: or, a Method for Calculating the Probabilities of Events in Play.
+Woodfall.
+ 
+Del Moral, P. , Doucet, A. , and Jasra, A. (2006). Sequential Monte Carlo samplers. Journal of the Royal
+Statistical Society: Series B (Statistical Methodology), 68:411–436.
+ 
+Dempster, A. P. , Laird, N. M. , and Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM
+algorithm. Journal of the Royal Statistical Society, Series B, 39:1–22.
+ 
+Diaconis, P. and Stroock, D. (1991). Geometric bounds for eigenvalues of Markov chains. Annals of Applied
+Probability, 1(1):36–61.
+ 
+Diaconis, P. and Ylvisaker, D. (1979). Conjugate priors for exponential families. Annals of Statistics, 7:269–281.
+ 
+Diffey, S. M. et al. (2017). A new REML (parameter expanded) EM algorithm for linear mixed models.
+Australian & New Zealand Journal of Statistics, 59(4):433–448.
+ 
+Doob, J. L. (1940a). Application of the theory of martingales. In Le calcul des probabilités et ses applications,
+CNRS International Colloquia, pages 23–27. Centre National de la Recherche Scientifique, Paris.
+ 
+Doob, J. L. (1940b). Regularity properties of certain families of chance variables. Transactions of the American
+Mathematical Society, 47(3):455–486.
+ 
+Doob, J. L. (1953). Stochastic Processes. Wiley, New York.
+ 
+Dormann, C. F. et al. (2013). Collinearity: A review of methods to deal with it and a simulation study evaluating
+their performance. Ecography, 36(1):27–46.
+ 
+Dudley, R. M. (2014). Uniform Central Limit Theorems, volume 142. Cambridge University Press.
+ 
+Dudley, R. M. , Giné, E. , and Zinn, J. (1991). Uniform and universal Glivenko–Cantelli classes. Journal of
+Theoretical Probability, 4(3):485–510.
+ 
+Durrett, R. (1999). Essentials of Stochastic Processes. Springer.
+ 
+Efron, B. (2012). Bayesian inference and the parametric bootstrap. The Annals of Applied Statistics, 6(4):1971.
+ 
+Efron, B. (2022). Exponential Families in Theory and Practice. Cambridge University Press.
+ 
+Escobar, M. D. (1988). Estimating the Means of Several Normal Populations by Nonparametric Estimation of
+the Distribution of the Means. PhD thesis, Yale University.
+ 
+Escobar, M. D. and West, M. (1995). Bayesian density estimation and inference using mixtures. Journal of the
+American Statistical Association, 90:577–588.
+ 
+Etemadi, N. (1981). An elementary proof of the strong law of large numbers. Zeitschrift für
+Wahrscheinlichkeitstheorie und verwandte Gebiete, 55:119–122.
+ 
+Ethier, S. N. and Griffiths, R. C. (1993). The transition function of a Fleming–Viot process. Annals of Probability,
+21:1571–1590.
+ 
+Everitt, B. S. (2014). Finite mixture distributions. In Wiley StatsRef: Statistics Reference Online. Wiley.
+ 
+Fan, J. , Zhang, C.-H. , and Zhang, J. (2001). Generalized likelihood ratio statistics and Wilks phenomenon.
+Annals of Statistics, 29:153–193.
+ 
+Feller, W. (1966). An Introduction to Probability Theory and Its Applications, volume 1. Wiley.
+ 
+Ferguson, T. S. (1983). Bayesian density estimation by mixtures of normal distributions. In Recent Advances in
+Statistics, pages 287–302. Academic Press, New York.
+ 
+Finch, H. (2022). Regularized methods for generalized linear models. In Applied Regularization Methods for the
+Social Sciences. Chapman and Hall/CRC.
+ 
+Fischer, H. (2011). A History of the Central Limit Theorem: From Classical to Modern Probability Theory.
+Springer.
+ 
+
+
+===== PAGE 40 =====
+
+Fisher, R. A. (1922). On the mathematical foundations of theoretical statistics. Philosophical Transactions of the
+Royal Society of London: Series A, 222(594-604):309–368.
+ 
+Fleming, W. H. and Viot, M. (1979). Some measure valued Markov processes in population genetics theory.
+Indiana University Mathematics Journal, 28:817–843.
+ 
+Fong, E. , Holmes, C. , and Walker, S. G. (2024). Martingale posterior distributions. Journal of the Royal
+Statistical Society Series B: Statistical Methodology, 85(5):1357–1391.
+ 
+Fudenberg, D. , Romanyuk, G. , and Strack, P. (2017). Active learning with a misspecified prior. Theoretical
+Economics, 12:1155–1189.
+ 
+Gallager, R. G. (1997). Discrete stochastic processes. Journal of the Operational Research Society, 48(1):103.
+ 
+Galton, F. (1894). Natural Inheritance. Macmillan.
+ 
+Gelman, A. et al. (1995). Bayesian Data Analysis. Chapman and Hall/CRC.
+ 
+Gelman, A. and Meng, X. L. (1998). Simulating normalizing constants: From importance sampling to bridge
+sampling to path sampling. Statistical Science, 13:163–185.
+ 
+Gelman, A. , Roberts, G. O. , and Gilks, W. R. (1996). Efficient Metropolis jumping rules. In Bayesian Statistics
+5: Proceedings of the Fifth Valencia International Meeting. Oxford University Press. Online edition, Oxford
+Academic, 31 Oct. 2023.
+ 
+Geman, S. and Hwang, C. R. (1982). Nonparametric maximum likelihood estimation by the method of sieves.
+The Annals of Statistics, 10:401–414.
+ 
+Ghosal, S. , Ghosh, J. K. , and Ramamoorthi, R. V. (1999). Posterior consistency of Dirichlet mixtures in density
+estimation. The Annals of Statistics, 27(1):143–158.
+ 
+Ghosal, S. and van der Vaart, A. (2017). Fundamentals of Bayesian Nonparametric Inference. Cambridge
+Series in Statistical and Probabilistic Mathematics. Cambridge University Press.
+ 
+Giacoletti, K. E. and Heyse, J. (2015). Using proportion of similar response to evaluate correlates of protection
+for vaccine efficacy. Statistical Methods in Medical Research, 24(2):273–286.
+ 
+Gilks, W. and Roberts, G. (1996). Strategies for Improving MCMC. In Markov Chain Monte Carlo in Practice,
+pages 89–114. Chapman & Hall.
+ 
+Gilks, W. R. and Wild, P. (1992). Adaptive rejection sampling for Gibbs sampling. Journal of the Royal
+Statistical Society: Series C (Applied Statistics), 41(2):337–348.
+ 
+Godsill, S. J. (2001). On the relationship between Markov chain Monte Carlo methods for model uncertainty.
+Journal of Computational and Graphical Statistics, 10(2):230–248.
+ 
+Golub, G. H. , Heath, M. , and Wahba, G. (1979). Generalized cross-validation as a method for choosing a
+good ridge estimator. Technometrics, 21:215–223.
+ 
+Goodman, S. (2008). A dirty dozen: Twelve p-value misconceptions. In Seminars in Hematology, volume 45,
+pages 135–140. WB Saunders.
+ 
+Gordon, N. , Salmond, D. J. , and Smith, A. F. M. (1993). Novel approach to nonlinear/non-Gaussian Bayesian
+state estimation. IEEE Proceedings F – Radar and Signal Processing, 140:107–113.
+ 
+Green, P. J. (1995). Reversible jump Markov chain Monte Carlo computation and Bayesian model
+determination. Biometrika, 82(4):711–732.
+ 
+Greff, K. , van Steenkiste, S. , and Schmidhuber, J. (2017). Neural expectation maximization. In 31st
+Conference on Neurips.
+ 
+Grenander, U. (1981). Abstract Inference. Wiley.
+ 
+Grimmett, G. R. and Stirzaker, D. R. (1982). Probability and Random Processes. Clarendon Press, Oxford.
+ 
+Grunwald, G. K. , Hyndman, R. J. , and Tedesco, L. M. (1996). A unified view of linear AR(1) models. Research
+report, Department of Statistics, University of Melbourne.
+ 
+Hamilton, J. D. (2020). Time Series Analysis. Princeton University Press.
+ 
+Hammersley, J. M. (1950). On estimating restricted parameters. Journal of the Royal Statistical Society: Series
+B (Methodological), 12:192–229.
+ 
+Hammersley, J. M. and Handscomb, D. C. (2013). Monte Carlo Methods. Springer.
+ 
+Harris, T. E. (1964). The Theory of Branching Processes. Rand Corporation.
+ 
+Hastie, D. I. and Green, P. J. (2012). Model choice using reversible jump Markov chain Monte Carlo. Statistica
+Neerlandica, 66.
+ 
+Hastings, W. K. (1970). Monte Carlo sampling methods using Markov chains and their applications. Biometrika,
+57(1):97–109.
+ 
+Hatjispyros, S. J. , Merkatas, C. , and Walker, S. G. (2023). Mixture models with decreasing weights.
+Computational Statistics & Data Analysis, 179:107651.
+ 
+He, Y. and Liu, C. (2012). The dynamic “expectation conditional maximization either” algorithm. Journal of the
+Royal Statistical Society: Series B (Statistical Methodology), 74:313–336.
+ 
+Held, L. and Ott, M. (2018). On p–values and Bayes factors. Annual Review of Statistics and Its Application,
+5(1):419–593.
+ 
+Hjort, N. L. et al. (2010). Bayesian Nonparametrics. Cambridge University Press.
+ 
+Hoerl, A. E. and Kennard, R. W. (1970). Ridge regression: Applications to nonorthogonal problems.
+Technometrics, 12:69–82.
+
+
+===== PAGE 41 =====
+
+Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities.
+Proceedings of the National Academy of Sciences, 79:2554–2558.
+ 
+Hyvarinen, A. (2005). Estimation of non–normalized statistical models by score matching. Journal of Machine
+Learning Research, 6:695–709.
+ 
+Ibrahim, J. G. , Chen, M. H. , and Sinha, D. (2001). Bayesian Survival Analysis, volume 2. Springer, New York.
+ 
+Jacod, J. and Protter, P. (2000). Probability Essentials. Springer.
+ 
+Jeffreys, H. (1935). Some tests of significance, treated by the theory of probability. Proceedings of the
+Cambridge Philosophy Society, 31:203–222.
+ 
+Joe, H. (1996). Time series models with univariate margins in the convolution-closed infinitely divisible class.
+Journal of Applied Probability, 33:664–677.
+ 
+Joshi, V. M. (1976). On the attainment of the Cramér–Rao lower bound. The Annals of Statistics,
+4(5):998–1002.
+ 
+Joyce, J. M. (2011). Kullback–Leibler divergence. In International Encyclopedia of Statistical Science, pages
+720–722. Springer, Berlin.
+ 
+Jäntschi, L. (2020). Detecting extreme values with order statistics in samples from continuous distributions.
+Mathematics, 8(2):216.
+ 
+Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. Transactions of the ASME:
+Journal of Basic Engineering, 82:35–45.
+ 
+Kalman, R. E. (1961). New methods and results in linear filtering and prediction theory. ASME Journal of Basic
+Engineering, 83.
+ 
+Kalos, M. H. and Whitlock, P. A. (2009). Monte Carlo Methods. John Wiley & Sons.
+ 
+Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. Journal of the
+American Statistical Association, 53:457–481.
+ 
+Karlin, S. and Rubin, H. (1956). The theory of decision procedures for distributions with monotone likelihood
+ratio. Annals of Mathematical Statistics, 27:272–299.
+ 
+Kass, R. E. and Raftery, A. E. (1995). Bayes factors. Journal of the American Statistical Association,
+90:773–795.
+ 
+Kempe, J. (2003). Quantum random walks: An introductory overview. Contemporary Physics, 44(4):307–327.
+ 
+Klein, J. P. et al. (2014). Handbook of Survival Analysis. CRC Press.
+ 
+Koopman, B. O. (1936). On distributions admitting a sufficient statistic. Transactions of the American
+Mathematical Society, 39(3):399–409.
+ 
+Lafontaine, F. and White, K. J. (1986). Obtaining any Wald statistic you want. Economics Letters, 21(1):35–40.
+ 
+Lalley, S. P. (2009). Convergence rates of Markov chains.
+ 
+Laplace, P. S. (1812). Théorie analytique des probabilités. Courcier.
+ 
+Last, G. and Penrose, M. (2017). Lectures on the Poisson Process. IMS Textbooks, Ann Arbor.
+ 
+Lawler, G. F. and Limic, V. (2010). Random walk: A modern introduction, volume 123. Cambridge University
+Press.
+ 
+Lawrance, A. J. (1992). Uniformly distributed first-order autoregressive time series models and multiplicative
+congruential random number generators. Journal of Applied Probability, 29:896–903.
+ 
+Le Cam, L. (1986). The central limit theorem around 1935. Statistical Science, Institute of Mathematical
+Statistics, pages 78–91.
+ 
+Lehmann, E. L. (1998). Nonparametrics: Statistical Methods Based on Ranks. Prentice Hall.
+ 
+Lehmann, E. L. and Romano, J. P. (2005). Testing Statistical Hypotheses. Springer-Verlag, New York, 3rd
+edition.
+ 
+Lei, L. and Olson, K. (2010). Evaluating statistical methods to establish clinical similarity of two biologics.
+Journal of Biopharmaceutical Statistics, 20(1):62–74.
+ 
+Lewis, P. A. W. , McKenzie, E. , and Hugus, D. K. (1989). Gamma processes. Communications in Statistics:
+Stochastic Models, 5:1–30.
+ 
+Liang, F. et al. (2008). Mixtures of g priors for Bayesian variable selection. Journal of the American Statistical
+Association, 103:410–423.
+ 
+Lindley, D. V. (1957). A statistical paradox. Biometrika, 44:187–192.
+ 
+Little, W. A. (1974). The existence of persistent states in the brain. Mathematical Biosciences, 19(1-2):101–120.
+ 
+Liu, C. and Rubin, D. B. (1994). The ECME algorithm: A simple extension of EM and ECM with faster monotone
+convergence. Biometrika, 81:633.
+ 
+Ljung, G. M. and Box, G. E. (1978). On a measure of lack of fit in time series models. Biometrika,
+65(2):297–303.
+ 
+Lo, A. Y. (1984). On a class of Bayesian nonparametric estimates I: Density estimates. Annals of Statistics,
+12:351–357.
+ 
+Lobato, I. N. , Nankervis, J. C. , and Savin, N. E. (2002). Testing for zero autocorrelation in the presence of
+statistical dependence. Econometric Theory, 18(3):730–743.
+ 
+MacEachern, S. N. (1993). A characterization of some conjugate prior distributions for exponential families.
+Scandinavian Journal of Statistics, 20:77–82.
+
+
+===== PAGE 42 =====
+
+Machin, D. , Cheung, Y. B. , and Parmar, M. (2006). Survival Analysis: A Practical Approach. John Wiley &
+Sons.
+ 
+Mai, J. F. and Scherer, M. (2017). Simulating Copulas: Stochastic Models, Sampling Algorithms, and
+Applications. Imperial College Press, London.
+ 
+Mann, H. B. and Wald, A. (1943). On stochastic limit and order relationships. The Annals of Mathematical
+Statistics, 14:217–226.
+ 
+Mardia, K. V. and Jupp, P. E. (1999). Directional Statistics. John Wiley & Sons.
+ 
+Marin, J.-M. , Mengersen, K. , and Robert, C. P. (2005). Bayesian modelling and inference on mixtures of
+distributions. In Handbook of Statistics, volume 25, pages 459–507. Elsevier.
+ 
+Marrelec, G. and Giron, A. (2024). Estimating the concentration parameter of a von Mises distribution.
+Communications in Statistics: Simulation and Computation, 53:117–129.
+ 
+Mason, N. et al. (2011). Niche overlap reveals the effects of competition in experimental grassland
+communities. Journal of Ecology, 99:788–796.
+ 
+McKenzie, E. (1985). Some simple models for discrete variate time series. Water Resources Bulletin,
+21:645–650.
+ 
+McKenzie, E. (1988). Some ARMA models for dependent sequences of Poisson counts. Advances in Applied
+Probability, 20:822–835.
+ 
+Mclachlan, G. J. and Krishnan, T. (2007). The EM Algorithm and Extensions. Wiley & Sons.
+ 
+Meng, X. L. and Rubin, D. B. (1993). Maximum likelihood estimation via the ECM algorithm: A general
+framework. Biometrika, 80:267–278.
+ 
+Metropolis, N. et al. (1953). Equation of state calculations by fast computing machines. Journal of Chemical
+Physics, 21(6):1087–1092.
+ 
+Mitchell, A. F. S. (1994). A note on posterior moments for a normal mean with double exponential prior. Journal
+of the Royal Statistical Society: Series B (Statistical Methodology), 56:605–610.
+ 
+Moraes, C. P. A. , Fantinato, D. G. , and Neves, A. (2021). Epanechnikov kernel for PDF estimation applied to
+equalization and blind source separation. Signal Processing, 189:108251.
+ 
+Mukhopadhyay, N. (2014). Sufficient statistics. In International Encyclopedia of Statistical Science, pages
+1569–1572. Springer.
+ 
+Müller, P. et al. (2015). Bayesian Nonparametric Data Analysis. Springer.
+ 
+Murray, I. , Ghahramani, Z. , and MacKay, D. J. C. (2006). MCMC for doubly-intractable distributions. In
+Proceedings of the 22nd Annual Conference on Uncertainty in Artificial Intelligence.
+ 
+Nakano, K. (1972). Associatron: A model of associative memory. IEEE Transactions on Systems, Man, and
+Cybernetics, (3):380–388.
+ 
+Nelsen, R. B. (2007). An Introduction to Copulas. Springer Science.
+ 
+Newton, M. A. and Raftery, A. E. (1994). Approximate Bayesian inference with the weighted likelihood
+bootstrap. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 56(1):3–26.
+ 
+Neyman, J. and Pearson, E. S. (1933). On the problem of the most efficient tests of statistical hypotheses.
+Philosophical Transactions of the Royal Society of London, Series A, 231(694-706):289–337.
+ 
+Norris, J. R. (1997). Markov Chains. Cambridge Series in Statistical and Probabilistic Mathematics. Cambridge
+University Press.
+ 
+Parmigiani, G. and Inoue, L. Y. T. (2009). Decision Theory: Principles and Approaches. John Wiley & Sons.
+ 
+Parzen, E. (1962). On estimation of a probability density function and mode. The Annals of Mathematical
+Statistics, 33(3):1065–1076.
+ 
+Pearson, K. (1895). X. Contributions to the mathematical theory of evolution, II: Skew variation in homogeneous
+material. Philosophical Transactions of the Royal Society of London, Series A., 186:343–414.
+ 
+Pearson, K. (1896). VII. Mathematical contributions to the theory of evolution, III: Regression, heredity, and
+panmixia. Philosophical Transactions of the Royal Society of London, Series A., 187:253–318.
+ 
+Pearson, K. (1905). The problem of the random walk. Nature, 72(1867):342–342.
+ 
+Perrichi, L. R. and Smith, A. F. M. (1992). Exact and approximate posterior moments for a normal location
+parameter. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 54:793–804.
+ 
+Pitman, E. J. G. (1936). Sufficient statistics and intrinsic accuracy. In Mathematical Proceedings of the
+Cambridge Philosophical Society, volume 32, pages 567–579. Cambridge University Press.
+ 
+Pitt, M. K. , Chatfield, C. , and Walker, S. G. (2002). Constructing first order stationary autoregressive models
+via latent processes. Scandinavian Journal of Statistics, 29:657–663.
+ 
+Pollard, D. (1984). Convergence of Stochastic Processes. Springer, New York.
+ 
+Polson, N. G. (1996). Convergence of Markov Chain Monte Carlo Algorithms. Oxford University Press.
+ 
+Prokhorov, Y. V. (1956). Convergence of random processes and limit theorems in probability theory. Theory of
+Probability & Its Applications, 1(2):157–214.
+ 
+Raftery, A. E. et al. (1995). Hypothesis testing and model. In Markov Chain Monte Carlo in Practice, pages
+165–187. Chapman and Hall/CRC.
+ 
+Rao, C. R. (1945). Information and the accuracy attainable in the estimation of statistical parameters. Bulletin of
+the Calcutta Mathematical Society, 37:81–89.
+
+
+===== PAGE 43 =====
+
+Rao, C. R. (2005). Score test: Historical review and recent developments. Advances in Ranking and Selection,
+Multiple Comparisons, and Reliability: Methodology and Applications, pages 3–20.
+ 
+Rényi, A. (1961). On measures of information and entropy. In Proceedings of the Fourth Berkeley Symposium
+on Mathematics, Statistics and Probability 1960, pages 547–561. University of California Press.
+ 
+Richardson, S. and Green, P. J. (1997). On Bayesian analysis of mixtures with an unknown number of
+components (with discussion). Journal of the Royal Statistical Society: Series B (Statistical Methodology),
+59:731–792.
+ 
+Robert, C. P. (2007). The Bayesian Choice: From Decision-Theoretic Foundations to Computational
+Implementation, volume 2. Springer, New York.
+ 
+Robert, C. P. and Casella, G. (2004). Monte Carlo Statistical Methods. Springer.
+ 
+Roberts, G. O. , Gelman, A. , and Gilks, W. R. (1997). Weak convergence and optimal scaling of random walk
+Metropolis algorithms. The Annals of Applied Probability, 7(1):110–120.
+ 
+Rogers, L. C. G. and Williams, D. (2000). Diffusions, Markov Processes and Martingales. Cambridge
+Mathematical Library. Cambridge University Press.
+ 
+Rom, D. M. and Hwang, E. (1996). Testing for individual and population equivalence based on the proportion of
+similar responses. Statistics in Medicine, 15(14):1489–1505.
+ 
+Rosenbaum, P. R. (2005). An exact distribution-free test comparing two multivariate distributions based on
+adjacency. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 67(4):515–530.
+ 
+Rubin, D. B. (1981). The Bayesian bootstrap. The Annals of Statistics, pages 130–134.
+ 
+Rubinstein, R. Y. and Kroese, D. P. (2016). Simulation and the Monte Carlo Method. Wiley, 3rd edition.
+ 
+Sato, K. I. (1999). Lévy Processes and Infinitely Divisible Distributions. Cambridge Studies in Advanced
+Mathematics. Cambridge University Press.
+ 
+Schuster, E. F. (1974). Buffon's needle experiment. The American Mathematical Monthly, 81(1):26–29.
+ 
+Schwartz, L. (1965). On Bayes procedures. Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete,
+4:10–26.
+ 
+Shiryaev, A. N. (1999). Essentials of Stochastic Finance: Facts, Models, Theory. Advanced Series on Statistical
+Science & Applied Probability. World Scientific.
+ 
+Shumway, R. H. and Stoffer, D. S. (2000). Time Series Analysis and Its Applications, volume 3. Springer, New
+York.
+ 
+Sklar, A. (1959). Fonctions de répartition à n dimensions et leurs marges. Publications de l'Institut de
+Statistique de l'Université de Paris, 8:229–231.
+ 
+Stanton, J. M. (2001). Galton, Pearson, and the peas: A brief history of linear regression for statistics
+instructors. Journal of Statistics Education, 9(3):1–13.
+ 
+Steutel, F. and van Harn, K. (2004). Infinite Divisibility of Probability Distributions on the Real Line. Number 259
+in Pure and Applied Mathematics. CRC Press.
+ 
+Stigler, S. M. (2007). The epic story of maximum likelihood. Statistical Science, Institute of Mathematical
+Statistics, pages 598–620.
+ 
+Stroock, D. W. (2010). Probability Theory: An Analytic View. Cambridge University Press.
+ 
+Sundberg, R. (2019). Statistical Modelling by Exponential Families, volume 12. Cambridge University Press.
+ 
+Tanner, M. A. and Wong, W. H. (1987). The calculation of posterior distributions by data augmentation. Journal
+of the American Statistical Association, 82(398):528–540.
+ 
+Tarter, M. E. and Lock, M. (1993). Model-free curve estimation. Chapman & Hall, New York.
+ 
+Tavaré, S. (1984). Line of descent and genealogical processes and their applications in population genetic
+models. Theoretical Population Biology, 26:119–164.
+ 
+Tibshirani, R. O. (1996). Regression shrinkage and selection via the lasso. Journal of the Royal Statistical
+Society: Series B (Statistical Methodology), 58:267–288.
+ 
+Tierney, L. (1994). Markov chains for exploring posterior distributions. The Annals of Statistics, pages
+1701–1728.
+ 
+Tierney, L. and Kadane, J. B. (1986). Accurate approximations for posterior moments and marginal densities.
+Journal of the American Statistical Association, 81(393):82–86.
+ 
+van de Geer, S. (1993). Hellinger consistency of certain nonparametric maximum likelihood estimators. Annals
+of Statistics, 21:14–44.
+ 
+van der Vaart, A. W. (2000). Asymptotic Statistics. Cambridge University Press.
+ 
+Vuong, Q. H. (1989). Likelihood ratio tests for model selection and non-nested hypotheses. Econometrica:
+Journal of the Econometric Society, 57(2):307–333.
+ 
+Walker, A. M. (1969). On the asymptotic behaviour of posterior distributions. Journal of the Royal Statistical
+Society Series B: Statistical Methodology, 31(1):80–88.
+ 
+Walker, G. (1931). On periodicity in series of related terms. Proceedings of the Royal Society of London, Series
+A, 131:518–532.
+ 
+Walker, S. G. (2004). New approaches to Bayesian consistency. Annals of Statistics, 32:2028–2043.
+ 
+Walker, S. G. , Hatjispyros, S. J. , and Nicoleris, T. (2007). A Fleming–Viot process and Bayesian
+nonparametrics. Annals of Applied Probability, 17:67–80.
+
+
+===== PAGE 44 =====
+
+Wasserman, L. (2004). All of Statistics. Springer.
+ 
+Wasserstein, R. L. and Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose.
+The American Statistician, 70(2):129–133.
+ 
+Wei, G. C. G. and Tanner, M. A. (1990). A Monte Carlo implementation of the EM algorithm and the poor man's
+data augmentation algorithms. Journal of the American Statistical Association, 85:699–704.
+ 
+Weiss, G. H. (1983). Random walks and their applications: Widely used as mathematical models, random
+walks play an important role in several areas of physics, chemistry, and biology. American Scientist,
+71(1):65–71.
+ 
+Weitzman, M. S. (1970). Measures of Overlap of Income Distributions of White and Negro Families in the
+United States, volume 22. US Bureau of the Census.
+ 
+White, K. J. (1992). The Durbin–Watson test for autocorrelation in nonlinear models. The Review of Economics
+and Statistics, MIT Press, pages 370–373.
+ 
+Wilks, S. S. (1938). The large-sample distribution of the likelihood ratio for testing composite hypotheses.
+Annals of Mathematical Statistics, 9:60–62.
+ 
+Williams, D. (1991). Probability with Martingales. Cambridge University Press.
+ 
+Williams, J. (1973). Laplace Transforms: Problem Solvers. George Allen & Unwin.
+ 
+Young, K. D. S. and Pettit, L. I. (1996). On priors and Bayes factors. Journal of Econometrics, 75:113–119.
+ 
+Ypma, T. J. (1995). Historical development of the Newton–Raphson method. SIAM Review, 37(4):531–551.
+ 
+Yu, Q. (2021). The MLE of the uniform distribution with right censored data. Lifetime Data Analysis,
+27:662–678.
+ 
+Yule, G. U. (1927). On a method of investigating periodicities in disturbed series, with special reference to
+Wolfer's sunspot numbers. Philosophical Transactions of the Royal Society of London, Series A, 226:267–298.
+ 
+Zellner, A. (1986). On assessing prior distributions and Bayesian regression analysis with g prior distributions.
+In Bayesian Inference and Decision Techniques: Essays in Honor of Bruno de Finetti, volume 6 of Studies in
+Bayesian Econometrics and Statistics, pages 233–243. Elsevier, New York.
+ 
+Zhang, X. D. (2022). Modern Signal Processing. Walter de Gruyter GmbH & Co KG.
+ 
+Zou, H. and Hastie, T. (2005). Regularization and variable selection via the elastic net. Journal of the Royal
+Statistical Society: Series B (Statistical Methodology), 67:301–320.
+ 
+ 

@@ -1,0 +1,1025 @@
+SOURCE: C:\Users\Garrett\Downloads\2505.02170v1.pdf
+NAME: 2505.02170v1.pdf
+SHA256: 9fc664d10a3637feee83dd23666302ddc1ab4d2a15e9a41f42e389a4417114b6
+TOPIC: other
+PAGES_IN_MANIFEST: 18
+EXTRACTED_CHARS: 38047
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Data-Driven Team Selection in Fantasy Premier League Using
+Integer Programming and Predictive Modeling Approach
+Danial Ramezani ∗
+Abstract
+Fantasy football is a billion-dollar industry with millions of participants.
+Constrained by a fixed
+budget, decision-makers draft a squad whose players are expected to perform well in the upcoming weeks
+to maximize total points.
+This paper proposes novel deterministic and robust integer programming
+models that select the optimal starting eleven and the captain. A new hybrid scoring metric is constructed
+using an interpretable artificial intelligence framework and underlying match performance data. Several
+objective functions and estimation techniques are introduced for the programming model. To the best
+of my knowledge, this is the first study to approach fantasy football through this lens. The models’
+performance is evaluated using data from the 2023/24 Premier League season. Results indicate that the
+proposed hybrid method achieved the highest score while maintaining consistent performance. Utilizing
+the Monte Carlo simulation, the strategic choice of averaging techniques for estimating cost vectors, and
+the proposed hybrid approach are shown to be effective during the out-of-sample period. This paper
+also provides a thorough analysis of the optimal formations and players selected by the models, offering
+valuable insights into effective fantasy football strategies.
+Keywords: Fantasy Football, Data-Driven Optimization, Simulation, Time Series Forecasting, Machine
+Learning, Robust Optimization, XAI
+1
+Introduction
+Fantasy sports are a billion-dollar industry, with the market size expected to grow to 84.98 billion US
+dollars by 2032 [1]. Fantasy football (soccer) is an online game played by over 11 million users in 2025 in the
+Fantasy Premier League (FPL) alone [2]. The goal is to select 15 players—two goalkeepers, five defenders,
+five midfielders, and three forwards—while not spending more than 100 million pounds. Each football player
+has a transfer cost, which is dynamically determined based on historical performance. The team with the
+highest total points from the starting eleven is the winning team of the week. Generally, points earned by
+reserve players are not counted, although special cards, which can be used once per season, offer additional
+privileges and can increase the team score occasionally, including bench boost card. Players compete against
+each other for rewards. While there are numerous strategies to approach this game, the most straightforward
+one is to select a reliable team that has performed well and ranked in the top percentile in the past, hoping
+that it will continue to perform well in the future.
+Interestingly, fantasy football has attracted attention from researchers across different disciplines. These
+include qualitative studies, such as examining the impact of fantasy games on the sales of the underlying
+products [3], game attendance [4], and the mental health of gamers [5], as well as various quantitative studies.
+The emergence of publicly accessible datasets, facilitated by advancements in artificial intelligence and large
+language models, has significantly simplified the process of conducting quantitative research on this topic,
+allowing deeper insights into the impact of such games.
+1.1
+Literature Review
+Becker and Sun [6] presented a mixed-integer programming model for optimizing fantasy football draft
+selections and weekly lineup management in the NFL, using historical data and performance prediction. They
+∗danialramezani988@gmail.com
+1
+arXiv:2505.02170v1  [cs.CE]  4 May 2025
+
+
+===== PAGE 2 =====
+
+proposed a comprehensive strategy to enhance a fantasy team’s chances of winning throughout a season.
+Lutz [7] employed neural networks and support vector machines to predict NFL Quarterbacks’ scores and
+suggested approaches to increase the prediction accuracy. Matthews et al. [8] presented a sequential approach
+for the FPL, utilizing belief-state Markov decision process and tractable Bayesian Q-learning algorithm, while
+modeling the problem using a multi-dimensional knapsack packing problem. Their automated approach
+achieved competitive performance, ranking around the top percentile when pitted against millions of human
+players.
+Steenkiste [9] deployed linear regression, random forests, and multivariate adaptive regression
+splines to predict the performance of the NFL quarterbacks for next week based on historical data. Gupta
+[10] proposed a linear mathematical model to select the total number of players in the squad. However, the
+formulation is simplistic and does not account for all constraints or the optimal formation. A hybrid time
+series model, a combination of a recurrent neural network and an autoregressive integrated moving average,
+is used to estimate the cost vector of the objective function. Bangdiwala et al. [11] studied machine learning
+models to predict the score of each player. They stated that linear regression is superior to other models.
+Bhatt et al. [12] analyzed Twitter posts for captain selection. Results indicate that the wisdom of the crowd
+system performed superior to expert analysts. Pokharel et al. [13] studied players’ selection and transfer
+strategy, considering return on investment, using an xgboost regression model. They also analyzed the impact
+of the midweek cup fixtures on the performance of the teams. Lombu et al. [14] compared the performance
+of a convolutional neural network and a long short-term memory on predicting the performance of the
+players using the data from their last five games. They indicated that the latter network performed better.
+Presenting an optimization approach and forecasting methods, Venter and van Vuuren [15] performed among
+the top 4% ranking in the 2021/22 season. Khamsan and Maskat [16] investigated methods for handling
+highly imbalanced output classes when predicting FPL virtual player price changes, using machine learning
+techniques. They used FPL as a real-world case study, where player prices fluctuate based on real-game
+performance and transfer activity, creating a dataset heavily skewed toward unchanged prices. Aribo [17]
+studied the application of the genetic algorithm to optimize team selection and budget management in FPL.
+1.2
+Contribution of the Paper
+Even though various papers have studied fantasy football, the majority focus on predicting players’ points
+for the upcoming week(s). Rarely is a solid mathematical model introduced to realistically model the player
+selection process. In this paper, novel deterministic and robust integer programming models are presented
+to select the optimal starting eleven, accurately modeling constraints of FPL. This study also analyzes the
+impact of various objective functions on the performance of the optimal teams and systematically compares
+them. Furthermore, another key contribution of this paper is the development of a hybrid cost estimation
+approach using explainable artificial intelligence to define a better score metric. Finally, this study provides
+a thorough analysis of the formations and players selected by the mathematical models. To the best of my
+knowledge, this is the first study to approach fantasy football through such an integrated and data-driven
+optimization framework.
+1.3
+Structure of the Paper
+The rest of the paper is organized as follows:
+Section 2 provides insights about the dataset used in this study.
+Section 3 introduces the proposed
+mathematical models of the problem. Techniques used for cost vector estimation and alternative objective
+functions are discussed in Section 4. Section 5 presents and discusses the results and findings of this study,
+comparing techniques used along with the optimal teams selected by the models. Finally, Section 6 concludes
+the paper.
+2
+Dataset
+In each gameweek, points are awarded to players, depending on their roles, representing their performance
+in the match they played. Although there are some common features for all positions, the performance of
+players in each position is evaluated with different metrics, as stated on [18]. Playing for more than 60
+minutes, for example, grants two points to any player, regardless of the player’s position, or an equal amount
+2
+
+
+===== PAGE 3 =====
+
+of points will be deducted from players who scored own goals or received cards from referees. On the other
+hand, it is inappropriate to compare defenders with attackers using the same criteria; thus, each position is
+assessed using distinct metrics. The FPL dataset [19] is used in this study. All features are explained in [20].
+For instance, BPS is defined as follows: ”The Bonus Points System (BPS) uses a range of stats to create a
+BPS score for each player. The three best performing players in each match will be awarded bonus points.”
+Given this definition, it is clear that some features not only do not contribute to the total points target—the
+target variable of interest—but are also influenced by it; therefore, they should be removed. Some other
+features are also irrelevant or or represent a combination of other features, such as the ICT index, which is
+defined as ”a Statistical index developed specifically to assess a player as an FPL asset, combining Influence,
+Creativity and Threat scores”.
+Figure 1 illustrates the dataset features for each player that are separated based on their position. There
+are interesting points that are worth mentioning. While players will lose points if they receive yellow cards,
+there is a positive correlation between yellow cards and total points. This correlation is weaker for defenders
+and stronger for goalkeepers. There is a stronger relationship between the goalkeepers’ value and their total
+points compared to other positions, indicating that higher-priced goalkeepers tend to contribute more points
+to teams.
+Figure 1: Correlation of the features with points achieved
+3
+
+
+===== PAGE 4 =====
+
+3
+Mathematical Model
+From now on, for simplicity, gamers who select players will be referred to as team owners, while pro-
+fessional Premier League footballers are called players. As previously mentioned, the goal of this paper is
+to select players in a way that maximizes the total points in the upcoming weeks. Therefore, special and
+one-time cards are not taken into account. The selection process can be formulated as the following integer
+programming model:
+Parameter Definitions:
+• n: total number of players.
+• cj: expected points for player j.
+• b: total budget.
+• vj: value (cost of holding) of player j.
+• min limitk: Minimum number of players to be selected from position k.
+• max limitk: Maximum number of players to be selected from position k.
+• Teamt: Set of players from team t.
+Decision Variables:
+• xj ∈{0, 1} for j = 1, 2, . . . , n: Binary decision variable, where xj = 1 if player j is selected and xj = 0
+otherwise.
+• yj ∈{0, 1} for j = 1, 2, . . . , n: Binary decision variable, where yj = 1 if player j is selected as captain
+and yj = 0 otherwise.
+max Z =
+n
+X
+j=1
+cjxj +
+n
+X
+j=1
+cjyj
+(1)
+Subject to:
+n
+X
+j=1
+xj = 11
+(2)
+n
+X
+j=1
+vjxj ≤b
+(3)
+n
+X
+j=1
+yj = 1
+(4)
+yj ≤xj,
+∀j = 1, 2, . . . , n
+(5)
+X
+j∈Positionk
+xj ≥min limitk,
+∀k ∈{GK, DEF, MID, FWD}
+(6)
+X
+j∈Positionk
+xj ≤max limitk,
+∀k ∈{GK, DEF, MID, FWD}
+(7)
+X
+j∈Teamt
+xj ≤3,
+∀t = 1, 2, . . . , 20
+(8)
+The objective function maximizes the expected reward of the team. In fantasy football, team owners
+must select one player as a captain, whose score for a given gameweek is doubled. In this work, various
+methods are analyzed to estimate the best choice of cj for out-of-sample performance.
+4
+
+
+===== PAGE 5 =====
+
+Equation 2 ensures that 11 players are selected. Equation 3 ensures that the maximum budget is not
+exceeded. Although decision-makers are free to define any budget below 100, in this study b = 83.5. The
+rationale is straightforward: The model must also account for four reserve players, and in FPL, the cheapest
+players typically cost around four million pounds each, totaling 16 million. An additional 0.5 million is added
+as a buffer to prevent budget violations. Thus, the formulation focuses on selecting the best fixed starting
+squad, while team owners are free to choose four inexpensive reserve players for up to 16.5 million pounds
+in total.
+Equations 4 and 5 ensure that exactly one captain is selected, and that this captain is among the chosen
+starting players. Constraints 6 and 7 enforce a feasible team formation. The starting eleven must include
+one goalkeeper, three to five defenders, three to five midfielders, and one to three attackers. There are no
+formation restrictions on the reserve squad. The final constraint enforces a specific rule of the game: A
+maximum of three players may be selected from any single Premier League team.
+3.1
+Robust Optimization
+Robust optimization is a decision-making framework under uncertainty. Unlike stochastic programming,
+which requires perfect knowledge of the distribution of the uncertain parameters and scenario generation
+techniques, robust optimization focuses on ensuring that the model solution remain feasible under the worst-
+case realization of uncertainty.
+The general form of a robust optimization problem is:
+min
+x∈X max
+u∈U f(x, u)
+(9)
+Where x is the decision vector in a feasible set X, u ∈U represents the uncertain parameters within the
+uncertainty set U, and f(x, u) is the objective function affected by uncertainty.
+3.1.1
+Robust Formulation with Box Uncertainty
+Let the actual expected points be uncertain and lie in a box uncertainty set:
+U = {c ∈Rn : cj ∈[¯cj −dj, ¯cj + dj] ∀j} ,
+(10)
+Where ¯cj is the nominal expected score and dj ≥0 is the uncertainty margin for player j. In this setting,
+the goal is to maximize the worst-case total score under uncertain cj. The objective of the aforementioned
+model can be written as:
+max
+x,y min
+c∈U
+n
+X
+j=1
+cj(xj + yj).
+(11)
+This formulation ensures that the selected team maximizes the worst-case score, making the solution
+robust against possible overestimation in the expected scores.
+4
+Estimating Cost Vectors
+This section explains the methods and approaches used to estimate the cost vectors. The data used in
+subsections 4.1, 4.2, and 4.3 is a simplified version of the aforementioned dataset. For these methods, only
+the total points of each player in every gameweek are used, along with their value, position, name, and team.
+Additional features are incorporated in subsections 4.4 and 4.5, which are described in detail in subsection
+4.4.
+The dataset used in this study contains each player’s records for all 38 gameweeks. A breaking point is
+selected to divide the data into in-sample and out-of-sample sets: The model is trained on the in-sample
+data, and the resulting decisions are evaluated using the out-of-sample data. Since the model requires a
+single value for each player’s performance, the following methods aim to generate one representative value
+for each player based on their performance up to the breaking point.
+5
+
+
+===== PAGE 6 =====
+
+4.1
+Averaging Methods
+Three averaging methods are used to estimate the expected points based on historical data.
+Given a time series {p1, p2, . . . , pN} representing a player’s points in each week, two methods are consid-
+ered for computing an average:
+4.1.1
+Simple Average
+The simple average treats all weeks equally and is computed as:
+Simple Average = 1
+N
+N
+X
+i=1
+pi
+(12)
+Where N is the total number of weeks.
+4.1.2
+Weighted Average
+The weighted average assigns more importance to recent performances. The weights increase linearly
+from the oldest to the newest week. Specifically:
+The weight i is assigned to the i-th point (pi), where i = 1, 2, . . . , N. The weights are, then, normalized
+so that they sum to 1:
+wi =
+i
+PN
+j=1 j
+(13)
+Then, the weighted average is:
+Weighted Average =
+N
+X
+i=1
+wipi
+(14)
+In this implementation the most recent week (week N) receives the highest weight, and the oldest week
+(week 1) receives the lowest weight.
+4.1.3
+Exponential Smoothing
+The third method uses Holt-Winters Exponential Smoothing to estimate the expected points.
+This
+technique models the time series data by capturing level and trend components.
+Given a time series
+{p1, p2, . . . , pN} representing a player’s points in each week, an additive trend model is fitted.
+The ex-
+ponential smoothing model is applied as follows:
+ˆpt = ℓt−1 + bt−1
+(15)
+Where ℓt is the level at time t, bt is the trend at time t, and ˆpt is the predicted point at time t.
+The model updates the level and trend recursively:
+ℓt = αpt + (1 −α)(ℓt−1 + bt−1)
+(16)
+bt = β(ℓt −ℓt−1) + (1 −β)bt−1
+(17)
+Where α and β are smoothing parameters estimated from the data.
+After fitting the model, forecasts are generated for the remaining weeks (up to gameweek 38). The final
+expected points are computed as the mean of these forecasts:
+Expected Points =
+1
+38 −gameweek
+38−gameweek
+X
+i=1
+ˆpN+i
+(18)
+Where N is the last observed week, and ˆpN+i is the forecasted point at week N + i.
+The model uses an additive trend without a seasonal component; smoothing parameters and initial states
+are estimated automatically. Forecasts are generated for the remaining weeks until gameweek 38.
+6
+
+
+===== PAGE 7 =====
+
+4.1.4
+Simulation
+The performance of the players depends on their historical records. In this subsection, both parametric
+and non-parametric simulation techniques are employed to estimate total points. For the non-parametric
+approach, empirical bootstrapping is used to pick samples randomly with replacement from the historical
+scores to estimate future values. This method makes no assumptions about the underlying distribution of
+points. Alternatively, the Monte Carlo simulation is used as the parametric approach.
+4.2
+Autoregressive Integrated Moving Average
+This averaging method uses an AutoRegressive Integrated Moving Average (ARIMA) model to forecast
+future values of a player’s weekly point time series. Let p = [p1, p2, . . . , pt] represent the historical points
+achieved by a player up to the current gameweek t. An ARIMA model of order (p, d, q) is fitted:
+ϕ(B)(1 −B)dpt = θ(B)εt
+(19)
+Where B is the backshift operator, such that Bpt = pt−1, (1−B)d is the differencing operator of order d,
+ϕ(B) = 1 −ϕ1B −· · · −ϕpBp is the autoregressive polynomial of order p, θ(B) = 1 + θ1B + · · · + θqBq is the
+moving average polynomial of order q, and εt is white noise (i.i.d. with zero mean and constant variance).
+Forecasted values until the end of the season are:
+ˆpt+1, ˆpt+2, . . . , ˆp38
+(20)
+The mean of the forecasted values as cost vector are:
+¯ˆp =
+1
+38 −t
+38−t
+X
+k=1
+ˆpt+k
+(21)
+4.3
+Linear Regression
+This method uses a simple linear regression model to estimate future weekly points performance based
+on past gameweeks. Let p = [p1, p2, . . . , pt] denote the points earned by a player in the first t gameweeks.
+Each pi corresponds to week i. The relationship can be written as:
+pi = β0 + β1wi + εi,
+i = 1, 2, . . . , t
+(22)
+Where pi is the observed point in week wi, wi = i is the week number, β0 and β1 are the intercept and
+slope parameters, respectively, and εi is the residual error. The parameters β0 and β1 are estimated using
+ordinary least squares.
+The fitted model is used to predict points for future gameweeks wt+1, . . . , 38, and the mean of these
+forecasts are:
+ˆpt+1, ˆpt+2, . . . , ˆp38,
+¯ˆp =
+1
+38 −t
+38
+X
+k=t+1
+ˆpk
+(23)
+4.4
+Hybrid Methods
+This subsection differs from the previous estimation subsections. Here, the idea is to capture the con-
+nection between those features that are not directly reflected in the total points. Figure 2 explains the
+contribution of features, which are not defined in the scoring system, used by the XGBoost model for pre-
+dicting the total points. For this subsection, these features are considered to contribute to the total points.
+These figures explain that higher ICT values contribute more to total points. Although starting from minute
+one has a positive impact across all positions, it is particularly important for goalkeepers. The weighted
+average method is used to prepare the dataset with the expectation of these values for each player with these
+features.
+7
+
+
+===== PAGE 8 =====
+
+(a) Goalkeepers
+(b) Defenders
+(c) Midfielders
+(d) Attackers
+Figure 2: Shapely values for different positions.
+This method uses Ridge regression with feature normalization to predict player scores, and combines it
+with the actual total points in a weighted manner. Given a dataset with input matrix X and response vector
+y, ordinary least squares estimates the coefficient vector w by minimizing the residual sum of squares:
+ˆw = arg min
+w ∥y −Xw∥2
+2
+(24)
+4.4.1
+Ridge Regression Formulation
+Ridge regression adds an ℓ2-penalty term to the loss function to discourage large coefficients:
+ˆw = arg min
+w
+n
+∥y −Xw∥2
+2 + α ∥w∥2
+2
+o
+(25)
+Where ∥·∥2 denotes the Euclidean norm and α ≥0 is the regularization parameter that controls the
+strength of the penalty term.
+4.4.2
+Hybrid Scoring
+A hybrid score is computed using a:b weighting (2:1 and 1:2 in favor of actual total points and predicted
+ones, respectively):
+hybridi = a · ynorm
+i
++ b · ˆynorm
+i
+a + b
+(26)
+Where ynorm
+i
+and ˆynorm
+i
+are normalized actual and predicted values, respectively.
+8
+
+
+===== PAGE 9 =====
+
+4.5
+Other Cost Vectors
+In this subsection, two alternative objective functions are introduced as substitutes for estimating cost
+vectors (points). These two objectives are maximizing the total ICT index and maximizing the total ex-
+pected goal score while minimizing the team’s total expected goals conceded.
+They can be represented
+mathematically as follows:
+4.5.1
+Maximizing Expected ICT Index
+The objective is to maximize the total expected ICT index of selected players:
+max
+n
+X
+j=1
+ICTj · (xj + yj)
+(27)
+Where ICTj is the expected ICT index of player j,
+4.5.2
+Maximizing Expected Goal Involvements and Minimizing Expected Goals Conceded
+This objective balances attacking and defensive performance:
+max
+n
+X
+j=1
+(EGIj · (xj + yj) −EGCj · (xj + yj))
+(28)
+Where EGIj is the expected goal involvement of player j and EGCj is the expected goals conceded by
+player j.
+5
+Experimental Results and Discussion
+In this section, the optimal decision variables of the models are compared against each other. Models
+are optimized on the first 26 gameweeks of the 2023/24 season, and the rest of the gameweeks are used for
+out-of-sample performance evaluation. In the testing period, data for some players that were chosen by the
+model were missing for an unknown reason. If any player’s data were missing in a given week, the entire
+team’s data for that week was excluded. For all subsequent figures, the X axis represents the gameweeks
+and the Y axis shows the total score achieved by the selected team, without the use of any special card.
+To allow for a clear comparison across all methods, and to avoid the final figure being complicated, the
+top-performing variant of each method is chosen to compete against each other.
+Figure 3 represents the performance of averaging-based estimation methods.
+Although exponential
+smoothing techniques achieved the best performance in week 36, the weighted average outperformed both
+methods consistently throughout most gameweeks. Moreover, the exponential smoothing does not appear
+to be a reliable approach compared to the other two, as it often underperformed the others.
+Figure 4 compares each above-mentioned averaging methods with its robust optimization mathematical
+model. While no evidence supports the robust version of them performed better in the out-of-sample period,
+it is clear that the robust exponential smoothing method underperformed its deterministic formulation.
+Figure 5 illustrates the performance of simulation techniques with the simple average method. A number
+of 1000 runs is used to estimate for both simulation techniques. Although the performance of these methods
+is close and competitive, the figure indicates that the Monte Carlo simulation outperformed the other two
+techniques except for the last gameweek. This technique achieved the highest score of 82 in week 27.
+9
+
+
+===== PAGE 10 =====
+
+Figure 3: Out-of-Sample Performance of Averaging Methods
+Figure 4: Out-of-Sample Performance of Robust Optimization Models
+10
+
+
+===== PAGE 11 =====
+
+Figure 5: Out-of-Sample Performance of Simulation Techniques
+Figure 6: Performance of ARIMA Model
+11
+
+
+===== PAGE 12 =====
+
+Figure 6 illustrates the ARIMA models’ performance compared to one another. Four configurations are
+used: (0,1,1), (1,1,0), (2,1,2), and (1,1,1). The first setting is much more stable and performed better in most
+gameweeks, while (1,1,0) and (2,1,2) can, arguably, be considered the weakest. Figure 7 demonstrates the
+performance of the proposed hybrid techniques. This figure shows that giving more weight to total points,
+instead of predicted points, yields better results.
+Figure 8 compares the ICT index against the expected goal scored and conceded. The ICT index out-
+performs the other objective functions in most gameweeks by a clear margin. Figure 9 compares the ICT
+score with its robust formulation. Unlike previous robust formulations, which failed to demonstrate better
+results compared to their deterministic models, here, the robust ICT score performed much competitively
+and even achieved a higher score in most weeks.
+Figure 7: Performance of Hybrid Techniques
+Figure 10 compares all the winning techniques with each other.
+As shown in the figure, the weighted average method consistently ranked among the top-performing teams
+each week and outperformed all other techniques in five gameweeks (more often than any other technique),
+though it is closely followed by Monte Carlo simulation. Notably, the hybrid method recorded the highest
+score in this study, with 83 total points in gameweek 27. This was closely followed by the Monte Carlo
+simulation technique, which scored 82 points in the same week. Although these methods did not replicate
+that level of performance again, they remained competitive throughout the testing period. The Monte Carlo
+simulation model also achieved the highest score in gameweeks 30 and 33 again.
+The robust ICT index also performed at an average level. Except for gameweeks 30 and 37, where it
+showed the poorest performance among others, it generally maintained an average performance through-
+out. While no data is available for linear regression and hybrid teams for week 34, comparing with them
+neighboring gameweeks, it appears that robust ICT performed above average.
+Interestingly, there is no clear evidence to say whether ARIMA is better than linear regression or vice
+versa, as both of them fluctuate relatively with no clear pattern. Even though linear regression model scored
+the highest in the last gameweek, it can be considered as the weakest approaches alongside ARIMA.
+Even though the proposed hybrid technique achieved the highest score, the weighted average and Monte
+Carlo simulation teams appear to be safer choices for team owners.
+12
+
+
+===== PAGE 13 =====
+
+Figure 8: Performance of Alternative Objective Functions
+Figure 9: Performance of Alternative ICT vs Robust ICT
+13
+
+
+===== PAGE 14 =====
+
+Figure 10: Performance of Best Models
+The following tables show the output of the models presented in Figure 10, with captains indicated by
+“(c)” after their names.
+Table 1: Hybrid Team. Best Score Achieved: 83
+Name
+Team
+Position
+Value
+Alphonse Areola
+West Ham
+GK
+4.2
+Gabriel dos Santos Magalh˜aes
+Arsenal
+DEF
+5.2
+William Saliba
+Arsenal
+DEF
+5.7
+Kieran Trippier
+Newcastle
+DEF
+6.9
+Phil Foden
+Man City
+MID
+8.1
+Douglas Luiz Soares de Paulo
+Aston Villa
+MID
+5.5
+Pascal Groß
+Brighton
+MID
+6.5
+Richarlison de Andrade
+Spurs
+MID
+7.2
+Cole Palmer
+Chelsea
+MID
+5.8
+Ollie Watkins (c)
+Aston Villa
+FWD
+8.8
+Erling Haaland
+Man City
+FWD
+14.4
+Table 2: Robust ICT idnex. Best Score Achieved: 72
+Name
+Team
+Position
+Value
+Dorde Petrovi´c
+Chelsea
+GK
+4.5
+Antonee Robinson
+Fulham
+DEF
+4.5
+Daniel Mu˜noz
+Crystal Palace
+DEF
+4.5
+Kieran Trippier
+Newcastle
+DEF
+6.9
+Phil Foden
+Man City
+MID
+8.1
+Pascal Groß
+Brighton
+MID
+6.5
+Bruno Borges Fernandes
+Man Utd
+MID
+8.2
+Bukayo Saka (c)
+Arsenal
+MID
+9.1
+Martin Ødegaard
+Arsenal
+MID
+8.4
+Ollie Watkins
+Aston Villa
+FWD
+8.8
+Juli´an ´Alvarez
+Man City
+FWD
+6.7
+14
+
+
+===== PAGE 15 =====
+
+Table 3: Weighted Average Team. Best Score Achieved: 70
+Name
+Team
+Position
+Value
+Jordan Pickford
+Everton
+GK
+4.6
+Gabriel dos Santos Magalh˜aes
+Arsenal
+DEF
+5.2
+William Saliba
+Arsenal
+DEF
+5.7
+Virgil van Dijk
+Liverpool
+DEF
+6.4
+Phil Foden
+Man City
+MID
+8.1
+Pascal Groß
+Brighton
+MID
+6.5
+Bukayo Saka (c)
+Arsenal
+MID
+9.1
+Cole Palmer
+Chelsea
+MID
+5.8
+Mohamed Salah
+Liverpool
+MID
+13.0
+Ollie Watkins
+Aston Villa
+FWD
+8.8
+Dominic Solanke
+Bournemouth
+FWD
+7.0
+Table 4: Monte Carlo Team. Best Score Achieved: 70
+Name
+Team
+Position
+Value
+Dorde Petrovi´c
+Chelsea
+GK
+4.5
+Gabriel dos Santos Magalh˜aes
+Arsenal
+DEF
+5.2
+William Saliba
+Arsenal
+DEF
+5.7
+Kieran Trippier
+Newcastle
+DEF
+6.9
+Phil Foden
+Man City
+MID
+8.1
+Douglas Luiz Soares de Paulo
+Aston Villa
+MID
+5.5
+Son Heung-min
+Spurs
+MID
+9.6
+Bukayo Saka (c)
+Arsenal
+MID
+9.1
+Mohamed Salah
+Liverpool
+MID
+13.0
+Ollie Watkins
+Aston Villa
+FWD
+8.8
+Dominic Solanke
+Bournemouth
+FWD
+7.0
+Table 5: Linear Regression Team. Best Score Achieved: 69
+Name
+Team
+Position
+Value
+Ivo Grbic
+Sheffield Utd
+GK
+4.5
+Gabriel dos Santos Magalh˜aes
+Arsenal
+DEF
+5.2
+Conor Bradley
+Liverpool
+DEF
+4.1
+Daniel Mu˜noz (c)
+Crystal Palace
+DEF
+4.5
+Phil Foden
+Man City
+MID
+8.1
+Richarlison de Andrade
+Spurs
+MID
+7.2
+Bukayo Saka
+Arsenal
+MID
+9.1
+Cole Palmer
+Chelsea
+MID
+5.8
+Rasmus Højlund
+Man Utd
+FWD
+7.2
+Ollie Watkins
+Aston Villa
+FWD
+8.8
+Jayden Danns
+Liverpool
+FWD
+4.5
+15
+
+
+===== PAGE 16 =====
+
+Table 6: ICT Team. Best Score Achieved: 67
+Name
+Team
+Position
+Value
+James Trafford
+Burnley
+GK
+4.5
+Pedro Porro
+Spurs
+DEF
+5.8
+Kieran Trippier
+Newcastle
+DEF
+6.9
+Alfie Doughty
+Luton
+DEF
+4.6
+Phil Foden
+Man City
+MID
+8.1
+Pascal Groß
+Brighton
+MID
+6.5
+Bruno Borges Fernandes
+Man Utd
+MID
+8.2
+Bukayo Saka (c)
+Arsenal
+MID
+9.1
+Martin Ødegaard
+Arsenal
+MID
+8.4
+Ollie Watkins
+Aston Villa
+FWD
+8.8
+Dominic Solanke
+Bournemouth
+FWD
+7.0
+Table 7: ARIMA Team. Best Score Achieved: 60
+Name
+Team
+Position
+Value
+Ederson Santana de Moraes
+Man City
+GK
+5.5
+Chris Richards (c)
+Crystal Palace
+DEF
+3.9
+Jakub Kiwior
+Arsenal
+DEF
+4.3
+Emerson Palmieri dos Santos
+West Ham
+DEF
+4.4
+Daniel Mu˜noz
+Crystal Palace
+DEF
+4.5
+Manuel Akanji
+Man City
+DEF
+4.9
+Alexis Mac Allister
+Liverpool
+MID
+5.8
+Kai Havertz
+Arsenal
+MID
+7.1
+Luis D´ıaz
+Liverpool
+MID
+7.5
+Bukayo Saka
+Arsenal
+MID
+9.1
+Ollie Watkins
+Aston Villa
+FWD
+8.8
+It appears that the models tend to favor including as many midfielders as possible. The formations
+chosen by the hybrid, weighted average, Monte Carlo, ICT and robust ICT teams are all 3-5-2, while the
+linear regression team prefers 3-4-3 and, surprisingly, the ARIMA team opt for 5-4-1 formation. This is
+unexpected, given that defenders generally contribute the least value to a team. Interestingly, the teams
+using the 3-5-2 formation tend to choose expensive players or those with higher expected goal contributions
+as captains (Bukayo Saka was selected as captain more often than any other player), while the other two
+teams preferred to captain defenders.
+Notably, Ollie Watkins is selected in all teams, and he is also selected as a captain in the proposed
+hybrid method. The official Premier League website even posted an article about Watkins’ performance in
+gameweek 27 with the title ”GW27 stats: Brave FPL managers rewarded for captaining Watkins [21]”.
+Each model selects a different goalkeeper, except for the Monte Carlo simulation and the robust ICT
+team, both of which picked Chelsea’s goalkeeper. Keepers are generally selected from teams that conceded
+more goals and have a negative goal difference, except for the ARIMA team, for which Ederson is selected.
+This may be explained by the total number of saves, as goalkeepers from weaker defensive teams typically
+face more shots, assuming a positive correlation between shots on target and saves—which is not far-fetched.
+Defenders, on the other hand, are not selected from those teams in a radical manner, and models showed
+moderation in selection. Arsenal defenders were more interesting for models, and those who selected them
+performed better. Bukayo Saka and Phil Foden are also consistently picked by the models as midfielders.
+While most fantasy players tend to have Mohamed Salah or Erling Haaland on their team, it seems that
+these players are too expensive for models to select. Only the proposed hybrid method selected Haaland,
+whereas Salah is picked by both weighted average and Monte Carlo simulation teams.
+16
+
+
+===== PAGE 17 =====
+
+6
+Conclusion and Future Research
+In this study, a novel integer programming model, along with its robust formulation, is proposed that
+is capable of precisely modeling the team selection process in Fantasy Premier League. The integer model,
+by default, maximizes the expected score of players of the team, determining both players and the captain.
+In addition to the model, numerous forecasting, averaging, hybrid, and simulation methods—as well as two
+alternative functions—are presented to estimate or replace the objective function. The presented hybrid
+technique makes use of underlying features, identified using Shapley values, that are not included in the
+game’s official scoring and defines new scores based on them. Results indicate that the weighted average of
+expected points and Monte Carlo simulation technique (almost) consistently outperformed other methods in
+the out-of-sample period, and the novel hybrid approach produced the highest score throughout the period.
+Among various models, the 3-5-2 formation was the most favorable, and it appears that models prefer to
+pick more midfielders.
+The goal of this study was to draft a team that performs well above average without using transfers or
+special cards. In future studies, however, one can improve the model by modeling those cards. Additionally,
+it is possible to use a rolling horizon approach in combination with the model introduced in this paper to
+simulate transferring policies. This work did not account for dynamic captaincy approach as it was outside
+the defined scope; nevertheless, this may produce better results. More restrictive constraints for selecting
+goalkeepers might select better-performing goalkeepers. Last but not least, in this paper, the dataset is issued
+directly by the Fantasy Premier League. Additional third-party datasets containing match-level performance
+of players likely show great performance comparable to this paper, or even better, depending on the quality
+of the dataset. Therefore, it is strongly recommended to investigate the relationship between such external
+datasets and player point outcomes, using this paper’s hybrid method as a basis for comparison.
+References
+[1] skyquestt, Fantasy sports market, https://www.skyquestt.com/report/fantasy-sports-market/
+(2025).
+[2] F. P. League, Fantasy premier league official website, https://fantasy.premierleague.com/ (2025).
+[3] J. Drayer, S. L. Shapiro, B. Dwyer, A. L. Morse, J. White, The effects of fantasy football participation
+on nfl consumption: A qualitative analysis, Sport management review 13 (2) (2010) 129–141.
+[4] T. M. Nesbit, K. A. King, The impact of fantasy football participation on nfl attendance, Atlantic
+Economic Journal 38 (2010) 95–108.
+[5] L. Wilkins, R. Dowsett, Z. Zaborski, L. Scoles, P. M. Allen, Exploring the mental health of individuals
+who play fantasy football, Human Behavior and Emerging Technologies 3 (5) (2021) 1004–1022.
+[6] A. Becker, X. A. Sun, An analytical approach for fantasy football draft and lineup management, Journal
+of Quantitative Analysis in Sports 12 (1) (2016) 17–30.
+[7] R. Lutz, Fantasy football prediction, arXiv preprint arXiv:1505.06918 (2015).
+[8] T. Matthews, S. Ramchurn, G. Chalkiadakis, Competing with humans at fantasy football: Team for-
+mation in large partially-observable domains, in: Proceedings of the AAAI conference on artificial
+intelligence, Vol. 26, 2012, pp. 1394–1400.
+[9] P. Steenkiste, Finding the optimal fantasy football team (2015).
+[10] A. Gupta,
+Time series modeling for dream team in fantasy premier league,
+arXiv preprint
+arXiv:1909.12938 (2019).
+[11] M. Bangdiwala, R. Choudhari, A. Hegde, A. Salunke, Using ml models to predict points in fantasy
+premier league, in: 2022 2nd Asian Conference on Innovation in Technology (ASIANCON), IEEE,
+2022, pp. 1–6.
+17
+
+
+===== PAGE 18 =====
+
+[12] S. Bhatt, K. Chen, V. L. Shalin, A. P. Sheth, B. Minnery, Who should be the captain this week?
+leveraging inferred diversity-enhanced crowd wisdom for a fantasy premier league captain prediction,
+in: Proceedings of the international AAAI conference on Web and Social Media, Vol. 13, 2019, pp.
+103–113.
+[13] P. Pokharel, A. Timalsina, S. Panday, B. Acharya, Fantasy premier league-performance prediction 13
+(2022).
+[14] A. S. Lombu, I. V. Paputungan, C. K. Dewa, Predicting fantasy premier league points using convolu-
+tional neural network and long short term memory, Jurnal Teknik Informatika (JUTIF) 5 (1) (2024)
+263–272.
+[15] V. Venter, J. van Vuuren, An optimisation approach towards soccer fantasy premiere league team
+selection, ORiON 40 (1) (2024) 69–107.
+[16] M. M. Khamsan, R. Maskat, Handling highly imbalanced output class label: a case study on fantasy
+premier league (fpl) virtual player price changes prediction using machine learning, Malaysian Journal
+of Computing (MJoC) 4 (2) (2019) 304–316.
+[17] A. A. Aribo, Machine learning: Applying genetic algorithms for budget management & team composi-
+tion in fantasy premier league (fpl), Master’s thesis, Universidade NOVA de Lisboa (Portugal) (2024).
+[18] P. League, Fantasy premier league points, https://www.premierleague.com/news/2174909/ (2025).
+[19] V. Anand, FPL Historical Dataset, Retrieved August 2022 from https://github.com/vaastav/
+Fantasy-Premier-League/ (2022).
+[20] F. P. League, Fantasy premier league statistics, https://fantasy.premierleague.com/statistics/
+(2025).
+[21] P. League, Fantasy premier website 4 may 2024, https://www.premierleague.com/news/3917209
+(2025).
+18

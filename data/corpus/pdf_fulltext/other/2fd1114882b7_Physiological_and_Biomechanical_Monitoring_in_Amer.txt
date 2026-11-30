@@ -1,0 +1,2685 @@
+SOURCE: C:\Users\Garrett\Downloads\Physiological_and_Biomechanical_Monitoring_in_Amer.pdf
+NAME: Physiological_and_Biomechanical_Monitoring_in_Amer.pdf
+SHA256: 2fd1114882b7ece2b9d360ed001780ae5ee72de1f63d5a7759014b4157b63f55
+TOPIC: other
+PAGES_IN_MANIFEST: 31
+EXTRACTED_CHARS: 127861
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Citation: Nocera, A.; Sbrollini, A.;
+Romagnoli, S.; Morettini, M.; Gambi,
+E.; Burattini, L. Physiological and
+Biomechanical Monitoring in
+American Football Players: A
+Scoping Review. Sensors 2023, 23,
+3538. https://doi.org/10.3390/
+s23073538
+Academic Editor: Carlo Ricciardi
+Received: 7 March 2023
+Revised: 22 March 2023
+Accepted: 25 March 2023
+Published: 28 March 2023
+Copyright:
+© 2023 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed
+under
+the
+terms
+and
+conditions of the Creative Commons
+Attribution (CC BY) license (https://
+creativecommons.org/licenses/by/
+4.0/).
+sensors
+Review
+Physiological and Biomechanical Monitoring in American
+Football Players: A Scoping Review
+Antonio Nocera
+, Agnese Sbrollini
+, Soﬁa Romagnoli, Micaela Morettini
+, Ennio Gambi *
+and Laura Burattini
+Department of Information Engineering, Marche Polytechnic University, Via Brecce Bianche 12,
+60131 Ancona, Italy
+* Correspondence: e.gambi@univpm.it
+Abstract: American football is the sport with the highest rates of concussion injuries. Biomedical en-
+gineering applications may support athletes in monitoring their injuries, evaluating the effectiveness
+of their equipment, and leading industrial research in this sport. This literature review aims to report
+on the applications of biomedical engineering research in American football, highlighting the main
+trends and gaps. The review followed the PRISMA guidelines and gathered a total of 1629 records
+from PubMed (n = 368), Web of Science (n = 665), and Scopus (n = 596). The records were analyzed,
+tabulated, and clustered in topics. In total, 112 studies were selected and divided by topic in the
+biomechanics of concussion (n = 55), biomechanics of footwear (n = 6), biomechanics of sport-related
+movements (n = 6), the aerodynamics of football and catch (n = 3), injury prediction (n = 8), heat
+monitoring of physiological parameters (n = 8), and monitoring of the training load (n = 25). The
+safety of players has fueled most of the research that has led to innovations in helmet and footwear
+design, as well as improvements in the understanding and prevention of injuries and heat monitoring.
+The other important motivator for research is the improvement of performance, which has led to the
+monitoring of training loads and catches, and studies on the aerodynamics of football. The main
+gaps found in the literature were regarding the monitoring of internal loads and the innovation of
+shoulder pads.
+Keywords: American football; bioengineering; sport; injuries; wearable sensor; portable sensor
+1. Introduction
+Biomedical engineering is a wide discipline that aims to use engineering methods to
+solve health and ﬁtness issues. In the ﬁeld of sport application, biomedical engineering
+may support the prevention of injuries [1] (e.g., in sports with repetitive actions like
+tennis [2,3] and golf [4], or in contact-sports like rugby [5,6])), may improve the safety of
+sports equipment (e.g., by evaluating the structure of helmets and protection [7]), and may
+improve technology to monitor athletes’ performance (e.g., by designing new algorithms
+for the analysis of cardiac signals acquired by wearable sensors) [8,9]).
+American football is a sport of wide interest due to the high number of athletes
+involved, from youth to professionals. It is the most popular sport in the United States,
+with over 70,000 collegiate athletes in the last ﬁve years [10]. There is an increasing interest
+in American football outside of its country of origin. Indeed, there are examples in Europe,
+with 17 teams playing in a professional league (European League of Football) [11], in China,
+with 33 teams (China National Football League) [12], and in Japan, with 20 teams playing
+between the ﬁrst and second divisions of American football (X League) [13].
+This sport presents high rates of injuries [14], with a study reporting 5.5 injuries per
+1000 for practice and 37.2 injuries per game for competition [14,15]. One of the typical
+injuries reported in American football is a concussion, with a rate of occurrence of 2.9 and
+0.43 injuries per 1000 in games and practice, respectively [15]. A concussion is a form of
+Sensors 2023, 23, 3538. https://doi.org/10.3390/s23073538
+https://www.mdpi.com/journal/sensors
+
+
+===== PAGE 2 =====
+
+Sensors 2023, 23, 3538
+2 of 31
+mild traumatic brain injury, which is deﬁned as a head trauma that impairs brain functions
+for a limited duration and severity [16]. Subjects with mild traumatic brain injury can
+experience a wide variety of symptoms, such as headache, dizziness, confusion, loss of
+consciousness, and amnesia [17,18]. American football athletes exposed to different brain
+traumas during their careers may experience mood and behavioral alterations and small
+cognitive impairments [19]. For these reasons, concussions are a controversial topic with
+signiﬁcant research regarding their monitoring and prevention.
+Moreover, American football participation seems to have negative consequences on
+cardiovascular health due to risk factors [20] or pathological features [21,22]. Despite the
+evidence, the reasons for the occurrences of cardiovascular issues in American football
+players are not properly understood [23].
+Considering the many issues related to American football, biomedical engineering
+may be helpful in supporting the monitoring of athletes, evaluating used equipment, and
+leading industrial research on sports. Heart rate (HR) monitoring could be a non-invasive
+and simple solution to screen the internal loads of players in non-invasive and simple
+ways [9], aiming at preventing situations of overtraining, classifying training phases, or
+describing the cardiovascular ﬁtness of the athletes [24] or describing the cardiovascular
+ﬁtness of the athletes [25]. In recent years, research regarding heart rate monitoring has
+made signiﬁcant advancements, and contactless alternatives have gained attention thanks
+to the opportunity to remove cumbersome wearables [26,27]. On the other hand, external
+loads are monitored through global positioning systems (GPS) and inertial sensors, which
+integrate accelerometers and gyroscopes and aim at preventing injury and enhancing
+performance. Recently, new wearable technologies that integrate GPS and heart rate
+sensors have been proposed for contact sports to prevent excessive training loads, which
+can cause severe fatigue and stress in athletes [28]. Other applications of worn inertial
+sensors relating to performance improvement include the classiﬁcation of sports events
+and the evaluation of speciﬁc skills through kinematic description [29], such as a tennis
+stroke [30], a kick [31], or a tackle [32]. The possibility of instrumenting the entire team
+with wearables during practice and games could enable the collection of vital information
+for coaches to better analyze the development of a game [33]. Furthermore, biomechanical
+evaluations may support the prevention of injuries by monitoring physiological indexes or
+concussions [34–37].
+Despite many papers addressing issues related to American football, no review has
+speciﬁcally tackled the ﬁeld of biomedical engineering in this sport. Thus, the aim of this
+scoping review is to report on the applications of biomedical engineering research in the
+sport of American football, highlighting the main topics and possible challenges.
+2. Materials and Methods
+2.1. Information Sources and Literature Search Strategy
+A literature review was conducted on three electronic databases, i.e., PubMed, Web of
+Science, and Scopus, following the PRISMA guidelines [38] and the extended guidelines
+for scoping reviews [39]. Search terms were organized into three concepts; for each of them,
+the following keywords with the wildcard term ‘*’ were used:
+1.
+Population: American football, national collegiate athletic association football, college
+football, national football league, NCAA football, collegiate football
+2.
+Bioengineering applications: mech*, biomech*, monitor*, screen*, analysis, eval*,
+pred*, Global Position System, GPS, sensor*, wearable*, track*
+3.
+Outcomes of interest: ﬁtness, card*, load*, kinetic*, kinematic*, motion*, performance*,
+fatigue, recovery, safety, workload, velocit*, acceleration*, speed, movement*, heart
+rate, heart rate variability (HRV), sympathetic, parasympathetic, vagal.
+Search terms within each concept were combined with the Boolean operator ‘OR’ and
+then combined with the Boolean operator ‘AND’. The ﬁrst concept related to the population
+was limited to the title of the papers, whereas the other two concepts were limited to the
+
+
+===== PAGE 3 =====
+
+Sensors 2023, 23, 3538
+3 of 31
+title and abstract for greater inclusion. The English language was used as a limit to ﬁlter
+the documents. The literature was screened from 1 January 1995 to 20 July 2022.
+2.2. Exclusion Criteria and Selection Process
+The studies were imported into the Mendeley Reference Manager system for duplicate
+removal. Only research papers (review papers and the proceeding were excluded) with
+titles, abstracts, and full text were considered. The following exclusion criteria were applied
+to screen titles, abstracts, and full text:
+•
+Population, including retired players;
+•
+Population—age lower than 18 years;
+•
+Population, including sports other than American football;
+•
+Content related to sports ﬁnance, sports economics, and sports organizations;
+•
+Content related to diet, nutrition, drug usage, anthropometry, emergency, intervention,
+prevalence investigation, return to play, serum biomarkers, and cognitive tests.
+•
+Content related to strength training, plyometrics training, and/or track and field exercises.
+2.3. Data Collection Process and Synthesis Method
+The objectives, study designs, sample sizes, and outcomes were collected for each
+paper. Considering the content of the papers, they were divided according to their speciﬁc
+topics into the following categories and sub-categories:
+1.
+Biomechanics of concussion, which is subdivided into:
+(a)
+Laboratory reconstruction (LAB);
+(b)
+Monitoring with head impact telemetry system (HIT);
+(c)
+Wearable-sensor monitoring (WSM);
+(d)
+Computer modeling (CM);
+2.
+Biomechanics of foot-wearing, which is subdivided into:
+(a)
+Field–footwear interactions (FFI);
+(b)
+Footwear bending stiffness (FBS);
+3.
+Biomechanics of sport-related movements (SM);
+4.
+Aerodynamics of football and catch (AFC);
+5.
+Injury prediction (IP);
+6.
+Heat monitoring of physiological parameters (HM);
+7.
+Monitoring of the training load (TL).
+2.4. Study Risk of Bias Assessment
+The studies were divided into one of the following categories: sports science [40], case
+series [41], case-control [42], case report [43], longitudinal prospective cohort [42], before–
+after cohort with no control [44], descriptive laboratory design [45], quasi-experimental [46],
+randomized control trials [46], prediction models [47], and simulations [48]. The studies
+were appraised with a corresponding adequate quality of appraisal checklist.
+3. Results
+3.1. Study Selection
+Globally, 1629 studies were identiﬁed from PubMed (n = 368), Scopus (n = 596), and
+Web of Science (n = 665). After duplicate removal, the title screening procedure reduced the
+studies to 439; the abstract and full-text screening reduced the studies to 112. The selection
+procedure is summarized in Figure 1.
+
+
+===== PAGE 4 =====
+
+Sensors 2023, 23, 3538
+4 of 31
+Figure 1. Flow chart describing the selection process (modiﬁed from [38]).
+The bar chart of the study design analysis is reported in Figure 2. The tree chart of
+the distribution of the studies into categories and sub-categories is reported in Figure 3.
+Given the great amount of analyzed literature, the topics can be clustered into two macro-
+categories to facilitate the reading in Figure 4. The ﬁrst one is the monitoring of biome-
+chanical events; it contains the biomechanics of concussions and footwear, monitoring
+of sports motions, the aerodynamics of football, and the injury prediction model. The
+typical parameters analyzed in this category are related to the kinematics and kinetics
+of the motion (e.g., peak linear and rotational acceleration, force-time curves, torques,
+angles, and velocity). The second macro-category involves the monitoring of physiological
+parameters; it includes monitoring of the training load and monitoring in the heat. The
+training load can be divided into internal load monitoring, which focuses on parameters
+describing the internal state of stress (e.g., HR, HRV, and the session rating of the perceived
+exertion) and the external load, which are parameters connected to the external stress (e.g.,
+velocity/acceleration of running and player load). Monitoring in the heat instead focuses
+on monitoring the core temperature of the players and the time needed to reach exhaustion
+depending on the HR and %VO2. In Figure 5, we can observe how these two categories of
+studies developed throughout the years with increasing trends in the last ﬁve representing
+a general increase of interest in these topics.
+
+
+===== PAGE 5 =====
+
+Sensors 2023, 23, 3538
+5 of 31
+Figure 2. Bar chart of the study design analysis.
+Figure 3. Tree chart of the distribution of studies into categories and sub-categories.
+
+
+===== PAGE 6 =====
+
+Sensors 2023, 23, 3538
+6 of 31
+Figure 4. Summary of the topics and the typical parameters used for each topic.
+Figure 5. Development of the topics through the years.
+3.2. Biomechanics of Concussion
+A concussion is a severe injury with long-term outcomes, and the analysis of the biome-
+chanics of concussions aims to limit, prevent, and understand the biomechanical causes
+behind their occurrence. With the objective of studying the biomechanics of concussions,
+the main research sub-categories include laboratory reconstruction (LAB) [49–64], moni-
+toring with the head impact telemetry system (HIT) [65–82], wearable-sensor monitoring
+(WSM) [83–91], and computer modeling (CM) [92–103].
+3.2.1. Laboratory Reconstruction
+Studies on LAB aimed to compute the severity of concussive and sub-concussive
+head impacts [49,60–62], evaluate the performances, or develop new helmet technolo-
+gies [50–53,56,57,61,63], to develop new procedures, tools, and metrics for better simula-
+tions and reconstructions [54,55,58,59]. In Table 1, data regarding studies related to LAB
+are summarized.
+The ﬁrst experimental procedure on the biomechanics of concussion in professional
+American football athletes were based on video recordings of concussive or non-concussive
+impacts. These scenarios were then recreated in a laboratory using Hybrid III anthropo-
+morphic test devices. The typical laboratory conﬁguration was based on video analysis,
+which aimed to retrieve the initial kinematic description, including the impact location and
+
+
+===== PAGE 7 =====
+
+Sensors 2023, 23, 3538
+7 of 31
+velocity. The impact was then reconstructed using anthropomorphic test devices, which
+were instrumented with 9 accelerometers in a 3-2-2-2 conﬁguration, capable of acquiring
+both linear and rotational accelerations.
+Generally, the estimated errors ranged between 7% and 16% for linear acceleration
+and between 4% and 25% for rotational acceleration [49]. For this reason, Bailey et al. [55]
+proposed an optimized video analysis technique called videogrammetry, considering
+cameras with high frame rates. Videogrammetry was later employed in the reconstruction
+of helmet-to-helmet concussions [60] and helmet-to-ground concussions [61].
+Table 1. Studies regarding the biomechanics of concussions studied by LAB.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[49]
+Case-control
+31
+Limitations and errors of LAB
+magnitude: peak linear and rotational acceleration; impact
+location; impact kinematics
+0.62
+[50]
+Simulation
+120
+Testing performance of a helmet
+subcomponent
+measure of performance of a shock absorber
+0.85
+ine
+[51]
+Simulation
+195
+Comparison of performance
+between helmets
+magnitude: peak linear and rotational acceleration; angular
+velocity; injury metrics: the Gadd severity index
+0.83
+ine
+[52]
+Simulation
+1600
+Evaluation of helmet performance
+linear acceleration response curves
+0.77
+[53]
+Simulation
+120
+Testing performance of a helmet
+subcomponent
+peak force, time to peak force, peak temperature, step
+change temperatures, tensile modulus, yield stress,
+ultimate tensile stress
+0.75
+[54]
+Simulation
+24
+Development of a test protocol for
+helmet performance
+magnitude: peak linear acceleration; injury metrics: the
+Gadd severity index, head injury criterion
+0.71
+[55]
+Simulation
+10
+Evaluation of the
+videogrammetry technique
+pre- and post-impact kinematics
+0.83
+[56]
+Simulation
+96
+Evaluation of performance of a
+new tech
+magnitude: peak linear and rotation acceleration; injury
+metrics: the Gadd severity index, head injury criterion
+0.81
+[57]
+Simulation
+1116
+Evaluation of helmet performance
+injury metrics: head acceleration response metric, diffuse
+axonal multi-axis general evaluation, head injury criterion,
+helmet performance score
+0.79
+[58]
+Simulation
+1512
+Development of a metric for
+helmet performance
+same as [57]
+0.89
+[59]
+Case series
+57
+Videogrammetry
+impact location; changes in velocities, impact velocity,
+change in rotational velocity vector component, closing
+velocities
+0.78
+[60]
+Case-control
+100
+Videogrammetry
+magnitude: peak linear and rotational acceleration; impact
+location; closing velocity; composite input and output
+kinematics error score; injury metrics: head injury criterion,
+diffuse axonal multi-axis general evaluation
+0.88
+[61]
+Case-control
+16
+Videogrammetry
+initial kinematics, linear velocity changes, angular velocity
+changes, the ratio between linear velocity change and
+horizontal linear velocity, the ratio between angular
+velocity change and initial angular velocity
+0.75
+[62]
+Simulation
+56
+Evaluation of the shell products
+for linemen
+performance metrics: same as [57]
+0.85
+[63]
+Simulation
+27
+Evaluation of folding patterns
+geometries for new helmet design
+magnitude: peak linear acceleration; a performance score
+computed as a weighted average of peak linear
+acceleration values for three tested velocities
+0.79
+[64]
+Simulation
+1104
+Estimation of strain measures
+through neural network
+deformation: peak maximal principal strain and peak
+cumulative damage strain measure
+0.81
+* QoA stands for the quality of appraisal.
+The study of helmet performance has been conducted at both the component
+level [50,53,63] and considering the helmet as a whole unit [52,56]. Speciﬁcally, researchers
+have analyzed the response curve of materials under stress at the component level [50,53]
+or the ability of new geometric designs of the helmet shell to minimize the measured peak
+linear acceleration [63].
+
+
+===== PAGE 8 =====
+
+Sensors 2023, 23, 3538
+8 of 31
+Other papers analyzed current test protocols [71] or proposed new test
+procedures [54] and metrics [57,58,62] to evaluate helmet performance.
+3.2.2. Monitoring with Head Impact Telemetry System
+In order to reduce the main issues related to LAB (such as time-consumption and a
+limited number of trials), wearable sensors were exploited (to collect large amounts of data
+in vivo during training and games). HIT is the most commonly used technology that is ﬁt
+inside helmets; it is composed of spring-mounted accelerometers and telemetry hardware.
+Studies
+on
+HIT
+collected
+data
+about
+the
+magnitude
+[65–71,73–79,81,87],
+frequency [72,73,75,79–82,84] and impact locations [67,76,78,81] of head impacts. In Table 2,
+data regarding studies related to HIT are summarized.
+The magnitude of most experienced head impacts by players was skewed toward low
+severities, with a median peak linear acceleration of 20.5 g and a median peak rotational
+acceleration of 1400 rad/s2 [73].
+For mild traumatic brain injury cases, the largest cohort using HIT with 51 cases re-
+ported a median peak linear acceleration of 66.7 g and a median peak rotational acceleration
+of 2963 rad/s2, whereas the largest cohort of LAB reported a mean peak linear acceleration
+of 72.2 g for concussions with loss of consciousness and 46.8 g for concussions without
+loss of consciousness. Moreover, the median peak rotational accelerations are 5247 rad/s2
+concussions with loss of consciousness and 3457 rad/s2 for concussions without loss of con-
+sciousness. Concerning the frequency of impacts, in the cohort studied by Crisco et al. [72],
+the median number of seasons of head impacts experienced by a single player ranged from
+257 to 438, and the maximum number of seasons of impacts ranged from 1022 to 1444
+across 3 enrolled teams. The median impacts per game varied from 12.1 to 16.3, and the
+median impacts per practice varied from 4.8 to 6.6. In the largest reported cohort recently
+studied by Mccrea et al. [82], the median number of head impacts experienced by a player
+in a given season was 415 (interquartile range of 190–727), with the majority occurring
+during practices instead of games.
+Table 2. Studies regarding the biomechanics of concussions studied by HIT.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[65]
+Sports science
+38
+Monitoring head impacts
+magnitude: peak linear and rotational acceleration; injury
+metrics: the Gadd severity index, head injury criterion
+0.71
+[66]
+Sports science
+38
+Monitoring head impacts
+magnitude: peak linear and rotational acceleration
+0.67
+[67]
+pre-post
+observational
+no control
+88
+How severity affects the outcome
+of concussion
+magnitude: peak linear and rotational acceleration; impact
+location; scores for symptoms, balance, memory;
+concussion history
+0.7
+[68]
+Prospective
+longitudinal
+cohort
+43
+How severity affects the brain
+functions
+magnitude: peak linear acceleration; scores for symptoms,
+balance, and memory
+0.73
+[69]
+Sports science
+72
+Monitoring of head impacts
+magnitude: peak linear acceleration; injury metrics: the
+Gadd severity index, head injury criterion
+0.76
+[70]
+Sports science
+10
+Monitoring head impacts
+magnitude: peak linear acceleration; injury metrics: the
+Gadd severity index
+0.67
+[71]
+Sports science
+40
+Evaluation of a test protocol
+magnitude: peak linear and rotational acceleration; injury
+metrics: the Gadd severity index, head injury criterion
+0.71
+[72]
+Sports science
+188
+Monitoring head impacts
+frequency: total impacts in season, practice, game and
+impacts per practice, game
+0.67
+[73]
+Sports science
+314
+Monitoring head impacts
+magnitude: peak linear and rotational acceleration, head
+impact severity; frequency: same as [72]
+0.67
+[74]
+Sports science
+98
+Development of concussion risk
+curve
+magnitude: peak linear acceleration; concussion risk curve;
+injury metric: head injury criterion
+High
+Bias
+
+
+===== PAGE 9 =====
+
+Sensors 2023, 23, 3538
+9 of 31
+Table 2. Cont.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[75]
+Before–after
+study with no
+control
+46
+How severity affects brain
+impairment
+magnitude: total cumulative magnitude of impacts;
+frequency: total number of impacts, total number of
+impacts greater than 90 g, total impacts to the top of the
+helmet; concussion history, years in college football,
+sensory organization test, graded symptoms checklist
+0.7
+[76]
+Sports science
+254
+Monitoring head impacts
+magnitude: peak linear and rotational acceleration, head
+impact severity; impact location
+0.67
+[77]
+Before–after
+study with no
+control
+38
+Relationship between visual or
+sensory performance and severity
+magnitude: peak linear and rotational acceleration, head
+impact severity
+0.64
+[78]
+Sports science
+33
+Monitoring of head impact
+location
+magnitude: peak linear and rotational acceleration; impact
+location; injury metrics: the Gadd severity index, head
+injury criterion
+0.89
+[79]
+Sports science
+340
+Monitoring of head impacts
+magnitude: peak linear and rotational acceleration;
+frequency: total number of head impacts during practice,
+the number of head impacts per practice
+0.76
+[80]
+Sports science
+342
+Monitoring of head impacts after
+elimination of 2-a-day practices
+frequency: head impacts per week and per day, total
+number of head impacts, contact intensity deﬁned as the
+number of head impacts per day; number of contact
+practice days, number of contact practice sessions, duration
+of contact practice sessions, number of two-a-day practice
+sessions
+0.76
+[81]
+Before–after
+study with no
+control
+45
+Relationship between concussion
+biomechanics and symptoms,
+clinical recovery, and
+return-to-play
+magnitude: peak linear and rotational acceleration;
+frequency: season and injury day repetitive head impact
+exposure, computed as the number of impacts sustained by
+the players in the considered period; impact location;
+symptom severity score, error score from balance error
+scoring system, score from standardized assessment of
+concussion; complete symptom resolution time,
+return-to-play time
+0.8
+[82]
+Sports science
+658
+Investigation of head impact
+exposure during one season
+frequency: head impact exposure as the number of impacts
+in games and practices
+0.81
+* QoA stands for the quality of appraisal.
+Regarding impact location, front impacts seem to be the most frequent [71,72] and
+are related to the highest peak rotational acceleration [76] and the lowest Gadd severity
+index [71]. Impacts to the top of the head are occurring at lower percentages and are
+related to higher peak linear acceleration [69,73,76] and the Gadd severity index [71].
+Furthermore, the biomechanics of concussive and sub-concussive events is not associated
+with the clinical outcomes of concussions [67,68,75] or the trajectory of clinical recovery
+in terms of symptom resolution time and return-to-play time [81]. Sensory organization
+tests, automated neurophysiological assessments, and graded symptom checklists do not
+appear to be valid methods to discriminate between concussive and sub-concussive head
+impacts. Moreover, Harpham et al. [77] investigated the effect of visual performance
+on head impact severity and demonstrated how high performers in visual tests are less
+likely to be subjected to high-severity impacts, likely due to the higher level of awareness
+on the ﬁeld.
+3.2.3. Wearable-Sensor Monitoring
+Alternative wearable sensors are instrumented mouthguard sensors [83,85–88,90,91]
+and skin path sensors [89]. Regarding instrumented mouthguards, four papers dealt
+with the validation and development of instrumented mouthguard sensors [83,88,90,91],
+whereas the remaining papers from 2017 to 2019 [85–87] used mouthguard sensors to
+study and understand the relationship between the biomechanics of sub-concussive head
+impacts and variations in blood biomarkers. Two blood biomarkers, s100-beta [85] and
+neuroﬁlament ligaments [87], were found to be related to head impact severity. A skin
+
+
+===== PAGE 10 =====
+
+Sensors 2023, 23, 3538
+10 of 31
+patch sensor was used in vivo to collect the biomechanical data about head impacts and to
+characterize different events, such as blocking, being blocked, tackling, being tackled, and
+ground contact [89]. In Table 3, data regarding studies related to HIT are summarized.
+Table 3. Studies regarding the biomechanics of concussions studied by WSM.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[83]
+Simulation
+5
+Evaluation of a
+novel-instrumented mouthguard
+magnitude: peak linear and rotational acceleration; impact
+location; angular velocity
+0.83
+[84]
+Sports science
+16
+Monitoring head impacts
+magnitude: cumulative impact load per event and season,
+peak linear and rotational acceleration; frequency: number
+of hits per practice type, number of impacts over a
+threshold of peak linear and rotational acceleration
+0.81
+[85]
+Before–after
+study with no
+control
+22
+Plasma S100-beta as a biomarker
+of subconcussive hits
+magnitude: peak linear and rotational acceleration;
+frequency: number of hits; s100-beta concentration,
+symptoms score
+0.73
+[86]
+Before–after
+study with no
+control
+23
+Plasma Tau as a biomarker of
+subconcussive hits
+magnitude: peak linear and rotational acceleration;
+frequency: number of hits; s100-beta concentration; Tau
+concentration; symptom score; near point of convergence
+0.8
+[87]
+Before–after
+study with no
+control
+18
+Plasma neuroﬁlament light chain
+as a biomarker of concussive hits
+magnitude: peak linear and rotational acceleration;
+frequency: number of hits; s100-beta concentration; Tau
+concentration; neuroﬁlament light chain concentration;
+symptom score; near point of convergence
+0.8
+[88]
+Sports science
+21
+Development, evaluation of
+mouthguard with integrated
+machine learning for head
+impacts detection
+magnitude: peak linear and rotational acceleration; angular
+velocity; features of pulse size, power spectral density
+measures and kinematic-based measures; injury metrics:
+head injury criterion, diffuse axonal multi-axis general
+evaluation
+0.76
+[89]
+Sports science
+7
+Comparison between head
+kinematics of different contact
+events
+magnitude: peak linear and rotational acceleration, peak
+angular velocity
+0.52
+[90]
+Simulation
+60
+Comparison between head
+kinematics of different contact
+events
+magnitude: peak linear and rotational acceleration, peak
+angular velocity
+0.77
+[91]
+Sports science
+18
+Development of a mouthguard
+sensor
+peaks of head kinematics, peak occurrence times;
+deformation: 95% maximal principal strain, 95% maximal
+principal strain rate; relative error in each truncated
+kinematic case
+0.57
+* QoA stands for the quality of appraisal.
+3.2.4. Computer Modeling
+LAB, HIT, and WSM are useful for providing descriptions of the kinematics of head
+impacts, but they cannot be used to extract measures of the consequences of impacts on the
+brain. Therefore, the consequences of concussion are usually evaluated by CM.
+Studies on CM aimed to create new test protocols and metrics to screen the safety of
+equipment [92,93,97,102], develop and validate new tools and technologies [91,96,98,99],
+study the interaction between neck muscle activation and head impacts [95,100], and study
+the strain on the brain during practices and games [103] In Table 4, data regarding studies
+related to CM are summarized.
+From 2013 to 2018, three articles [92,93,97] developed and validated a testing protocol
+involving a set of centric and non-centric impact locations justiﬁed by the different effects
+of the test conﬁgurations on the brain deformation metrics extracted by ﬁnite element
+modeling of the human brain. Finite element modeling applied to the brain was the most
+diffused modeling technique and it was also employed to compare concussive events with
+different clinical outcomes (loss of consciousness against non-loss of consciousness) [101].
+
+
+===== PAGE 11 =====
+
+Sensors 2023, 23, 3538
+11 of 31
+Table 4. Studies regarding the biomechanics of concussion studied by CM.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[92]
+Simulation
+27
+Development of a new test
+protocol
+magnitude: peak linear and rotational acceleration, peak
+angular velocity; deformation: maximal principal strain,
+von Mises stress
+0.85
+[93]
+Simulation
+81
+Proposal of an impact protocol
+magnitude: peak linear and rotational acceleration, peak
+angular velocity; deformation: maximal principal strain,
+von Mises stress
+0.85
+[94]
+Case series
+2
+Estimation of the Brain Injury
+magnitude: peak linear and rotational acceleration, peak
+angular velocity; deformation: strain, strain rate, von Mises
+stress; injury metrics: the Gadd severity index, head injury
+criterion, rotational injury criterion, generalized
+acceleration model for brain injury threshold, brain injury
+criterion
+0.56
+[95]
+Simulation
+4
+Relationship between neck
+muscles and concussion risk
+magnitude: peak linear and rotational acceleration, peak
+angular velocity; deformation: maximal principal strain,
+maximum shear strain, cumulative strain damage measure;
+injury metrics: head injury criterion, brain injury criterion,
+peak intracranial pressure
+0.83
+[96]
+Simulation
+42
+Development and validation of
+ﬁnite element models of Hybrid
+III head/neck and impactor
+rating metrics to compute similarity; acceleration-time
+curves
+0.79
+[97]
+Simulation
+32
+Evaluation of impact site and
+impact type on the concussion
+risk
+magnitude: peak linear and rotational acceleration, peak
+angular velocity; deformation: maximal principal strain,
+von Mises stress
+0.77
+[98]
+Simulation
+35
+Bottom-up approach for a ﬁnite
+element football helmet
+ﬁnite element model
+0.83
+[99]
+Simulation
+97
+Development and evaluation of a
+ﬁnite element model of a new
+helmet
+measures of similarity: correlational analysis and
+composite correlation analysis
+0.83
+[100]
+Simulation
+2880
+Relationship between neck
+muscles and concussion risk
+skull kinematics; injury metrics: head impact criterion,
+brain injury criterion, head impact power
+0.83
+[101]
+Case-control
+-
+Comparison between concussions
+with and without loss of
+consciousness
+magnitude: peak linear and rotational acceleration, peak
+angular velocity; deformation: maximal principal strain,
+above cumulative strain damage measure 10%, strain rate;
+pre-impact kinematics: velocity at which the impact
+occurred, impact location;
+0.78
+[102]
+Simulation
+8
+Comparison between intracranial
+pressure and head injury criterion
+during linear impact tests
+injury metrics: intracranial pressure, head injury criterion
+0.83
+[103]
+Prevalence
+study
+168
+Evaluation of brain deformations
+for different roles
+deformation: strain rate, maximal principal strain; impact
+location, impact velocity, event type, linear and rotational
+velocity/acceleration;
+0.75
+* QoA stands for the quality of appraisal.
+Nevertheless, in recent years, ﬁnite element modeling research has expanded to equip-
+ment [98,99] and anthropomorphic devices [96], with good averages of similarities between
+the models, real-life helmets, and anthropomorphic devices. Additionally, computer mod-
+eling has been applied to models of neck muscle ﬁbers and the skull during severe head
+impacts to understand the effect of muscle activation latency, muscle strength, and posture
+of the head-on injury metrics. Neck muscle strength does not seem to signiﬁcantly affect
+head injury metrics [95,100], whereas early activation of neck muscles, representing an
+awareness of the impact [95], and a proper head posture [100], signiﬁcantly decrease the
+injury metrics.
+Finally, a recent paper [64] demonstrated how the same outcomes of brain deforma-
+tions obtained with complex modeling of the brain can be achieved by convolutional neural
+networks, which take a map of the head kinematics as input.
+
+
+===== PAGE 12 =====
+
+Sensors 2023, 23, 3538
+12 of 31
+3.3. Biomechanics of Foot-Wearing
+Research on the footwear worn by American football players focuses on improving the
+design of both the shoe and the football ﬁeld in order to reduce injury rates. Metatarsopha-
+langeal joint sprain, also known as turf toe, is an injury mainly caused by hyperextension
+of the joint [104]. Therefore, footwear plays an important role in limiting the torque forces
+applied to this joint. Consequently, a line of research focuses on the quantiﬁcation of
+forefoot bending stiffness (FBS) with the aim of understanding if the footwear is protec-
+tive against metatarsophalangeal injuries [105–107]. On the other hand, a second line of
+research regards ﬁeld–footwear interactions (FFI), taking into consideration the evidence of
+increased lower extremity injuries in artiﬁcial grass when compared to natural turf [108].
+3.3.1. Field–Footwear Interactions
+The typical mechanism employed to simulate FFI is the Biocore Elite Athlete Shoe
+Turf [109–111], which is a machine that simulates a cleat moving on the turf. In 2015,
+a study by Kent et al. [109] quantiﬁed the differences in the mechanical interactions
+between artiﬁcial and natural surfaces using a cleated shoe used in both ﬁelds. The same
+methodological procedure was applied by Kent et al. [110], who employed 19 different
+kinds of cleated shoes on artiﬁcial and natural grass. In 2021, a study by Kent et al. [111]
+focused on the description of the mechanical response of the natural grass to the interaction
+with the cleated shoe. Only natural grass surfaces have inherent force-limiting qualities,
+which could explain the lower rates of injuries in these turf types [108]. On the contrary, on
+artiﬁcial turf, the footwear choice seems to be the most relevant characteristic to limit the
+occurrence of injuries. In Table 5, data regarding studies related to FFI are summarized.
+Table 5. Studies regarding the biomechanics of FFI.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[109]
+Simulation
+24
+Quantiﬁcation of the mechanical
+interaction between American football
+cleats and surfaces
+peaks of forces and torques;
+displacement-time curves,
+rotation-time curves
+0.79
+[110]
+Simulation
+57
+Quantiﬁcation of the mechanical
+interaction between different cleats and
+surfaces in conditions similar to play
+linear regression analysis to ﬁnd
+relationships between horizontal
+forces during the translation tests and
+the torques
+0.79
+[111]
+Simulation
+15
+Quantiﬁcation of peak load in natural
+grass and deﬁne the load–displacement
+response
+force-time curves; load–displacement
+corridors
+0.83
+* QoA stands for the quality of appraisal.
+3.3.2. Footwear Bending Stiffness
+Crandall et al. [105] and Lessley et al. [106] conducted dynamic testing to measure
+the torque and stiffness of various cleats, reporting range values of peak torques and peak
+stiffness relative to the ﬂexion angle. Moreover, Crandall et al. [105] reported a high
+linear correlation (0.91) between shoe stiffness and peak torque. In a more recent study by
+Wannop et al. [107], ten American football players were enrolled to investigate the effect of
+three types of footwear with increasing bending stiffness while performing sport-speciﬁc
+movements. The forefoot bending stiffness of American football shoes does not produce
+enough torque to counteract the torques experienced by professional athletes [112] and,
+thus, the footwear is not protective against metatarsophalangeal hyperextension.
+In Table 6, data regarding studies related to FBS are summarized.
+
+
+===== PAGE 13 =====
+
+Sensors 2023, 23, 3538
+13 of 31
+Table 6. Studies regarding the biomechanics of FBS.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[105]
+Simulation
+21
+Quantiﬁcation of the forefoot bending
+stiffness in American football footwear
+torque and stiffness
+0.83
+[106]
+Simulation
+30
+Quantiﬁcation of the forefoot bending
+stiffness of American football shoes
+torque and stiffness; ﬂexion scores
+0.81
+[107]
+Quasi-
+experimental
+10
+Effect of forefoot stiffness on the
+metatarsophalangeal joint extension and
+athletic performance
+maximal metatarsophalangeal
+extension
+0.78
+* QoA stands for the quality of appraisal.
+3.4. Biomechanics of Sport-Related Movements
+The biomechanics of sports-related movement (SM) employs a motion capture system
+comprising motion cameras and retroreﬂective markers to describe the kinematics and
+kinetics of the anatomical segments involved in speciﬁc sports actions. The common objec-
+tive of these studies is to aid in the rehabilitation of athletes by providing medical staff with
+expected kinematics and kinetics in healthy individuals or to understand the mechanisms
+behind injuries. In Table 7, data regarding studies related to SM are summarized.
+Rash and Shapiro [113] studied the biomechanics of throwing in twelve quarterbacks
+in their senior year of college. The throwing motion was analyzed using motion cameras
+and manual digitization of the frames. Riley et al. [114] published a motion analysis of the
+foot kinematics of nine American football players while they were performing three typical
+combined drills. The researchers used eight reﬂective markers on each foot and employed
+force plates to complete the description of the ground reaction forces. Deneweth et al. [115]
+reported position-speciﬁc hip and knee kinematics for forty NCAA athletes performing 45◦
+cuts and side steps.
+Among all player roles, linemen are at high risk of articular cartilage injuries [116,117],
+which motivates research on typical linemen drills. Lambach et al. [118] reported knee joint
+loading for ﬁfteen linemen performing blocking drills and did not report any signiﬁcant
+difference in knee compressive forces and moments between unloaded blocking drills and
+jogging or walking. They concluded that the blocking motion itself is not responsible for
+the elevated cartilage injury risk encountered in linemen. Future research should evaluate
+these movements in loaded conditions replicating game-like or practice-like conditions.
+Linemen also have the highest reported number of front-head impacts [72,73,79] compared
+to other roles. For this reason, Bonnechere et al. [119] analyzed the safest sprint starting
+position to reduce the occurrence and frequency of head impacts. Twelve American
+football players performed three sprints for three starting stances: 2-points (the two legs),
+3-points (two legs and one arm), and 4-points (two legs, two arms) stances while wearing
+retroreﬂective markers.
+
+
+===== PAGE 14 =====
+
+Sensors 2023, 23, 3538
+14 of 31
+Table 7. Studies regarding the biomechanics of SM.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[113]
+Prevalence
+descriptive
+study
+12
+Motion analysis of the football
+throw
+average angular displacement in foot contact, maximum
+external rotation, release, angular velocities, forces, and
+torques
+0.75
+[114]
+Prevalence
+descriptive
+stud
+9
+Describe ankle kinematics and the
+ground reaction forces in
+professional football players
+patterns in the ground reaction forces, angular
+displacement curves, angular velocities curves
+0.75
+[115]
+Prevalence
+descriptive
+study
+40
+analysis of hip and knee motion
+during game-like movements
+hip and knee kinematics
+0.75
+[119]
+Quasi-
+experimental
+12
+Understanding the safest stance
+position to prevent head impacts
+trunk inclination, head inclination, verticality = (180-trunk
+inclination) + (180-trunk head); ﬁeld of view = % height of
+head/verticality; redress time; head acceleration
+and velocity
+0.89
+[118]
+Prevalence
+descriptive
+study
+15
+Motion analysis of the knee joint
+during linemen speciﬁc tasks
+three-dimensional knee angles, joint reaction forces,
+external joint moments
+0.75
+[120]
+Quasi-
+experimental
+12
+examination of the inﬂuence of
+high and low-cut footwear on the
+motion of athletes
+tibial accelerations and three-dimensional kinematics of the
+lower body
+0.78
+* QoA stands for the quality of appraisal.
+The authors computed trunk inclination, head inclination, and the ﬁeld of view as a
+combination of the previous measures, head velocity, and acceleration along the vertical
+direction. From a motion analysis of the stance starts, subjects starting a sprint with a
+four-point stance and three-point stance are at a higher risk of head impacts due to the
+reduced ﬁeld of view and increased vertical velocity of the head. These ﬁndings would
+explain why defensive linemen, usually starting with three points or four points, and
+offensive linemen, usually starting with three points, are subjected to a higher number of
+head impacts. They are just less aware of the head impact due to the limited ﬁeld of view.
+In 2017, Sinclair et al. [120] evaluated the three-dimensional motion of the tibia in twelve
+players while they were running, changing direction, or jumping, and the authors studied
+the relationship of kinematic parameters to low-cut cleats and high-cut cleats. A proper
+choice of footwear inﬂuences the occurrence of injuries not only due to the interaction with
+the playing surface as stated beforehand but also due to its inﬂuence on tibia kinematics,
+with high-cut cleats providing greater medial support and limiting tibial acceleration, peak
+ankle joint eversion, and tibial internal rotations [120].
+3.5. Aerodynamics of the Football and Catch
+The aerodynamics of football and catch (AFC) aims at improving the performance of
+players by understanding what are the variables that can have an important effect of the
+trajectory of the football. The possible implications to performance improvement drives
+the interest of sports engineers; many studies have described the dynamics of rotating balls
+to better comprehend how the rotation of the ball can be modeled [121]. In Table 8, data
+regarding studies related to AFC are summarized.
+Two papers that were selected studied the aerodynamics of the football during a kick.
+In 2016, Guzman, Brownell, and Kommer [122] studied and quantiﬁed the drag and lift
+coefﬁcient of the football while rotating around its short axis in a wind channel. In 2018,
+Pfeifer et al. [123] simulated a kick with a machine to understand the optimal impact point
+and impact angle to maximize the distance. The researchers found that kicking the ball
+at 5.5 cm from the ground would yield the maximum distance with small insigniﬁcant
+variations, depending on the impact angle. Striking the ball at lower heights would instead
+produce higher launch angles and decrease the range.
+Regarding the improvement of the catch, the authors of [124] proposed a prototype
+sensor to discriminate between catches and dropped balls.
+
+
+===== PAGE 15 =====
+
+Sensors 2023, 23, 3538
+15 of 31
+Table 8. Studies regarding AFC.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[122]
+Simulation
+-
+Evaluation of the aerodynamics of the
+football using a wind chamber
+drag and lift forces and coefﬁcients
+0.62
+[123]
+Simulation
+-
+Evaluation of the best location to kick the
+football for the distance and height
+trajectory, total distance
+0.69
+[124]
+Sports science
+8
+Monitoring the catch rate with a
+convolutional neural network
+magnetometer, audio, and pressure
+signals were used as input to classify
+catch and non-catch events
+0.76
+* QoA stands for the quality of appraisal.
+3.6. Injury Prediction
+The majority of the injuries experienced by football players are a consequence of the
+collisions occurring due to tackles and blocks, accounting for half of the total injuries in
+recent epidemiological investigations [15]. However, the occurrence of injuries without
+contact with other players represents the second most common mechanism [15] and the
+one that could be limited or avoided with prevention actions. Knees, shoulders, and ankles
+are the joints where athletes most often experience injuries, and this is why most of the
+research about injury prevention focuses on lower extremity injuries or shoulder injuries.
+Injury prediction (IP), which consists of creating mathematical models to recognize subjects
+at an elevated risk of injury and to identify possible predictors of future injuries during the
+season, is essential for injury prevention. In Table 9, data regarding studies related to IP
+are summarized.
+Laudner [125] measured the level of shoulder instability in a cohort of 45 NCAA Amer-
+ican football athletes compared to a control of 70 age-matched active people employing a
+force place to compute the radial area deviation of the center of pressure of an arm during
+a one-arm plank exercise. The authors showed a decreased sensorimotor control of the
+shoulder for the football cohort probably due to repetitive stress on the shoulder joint
+experienced by players due to tackling. A model for the prediction of shoulder injuries was
+proposed by Pontillo et al. [126]; it was ﬁtted with the preseason data from 26 players. The
+preseason testing procedures were composed of questionnaire scores for upper extremity
+functions, range of motion screening, and the testing of shoulder fatigue.
+Table 9. Studies regarding IP.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[125]
+Quasi-
+experimental
+59
+Analysis of the upper extremity
+sensorimotor control in American
+football players
+radial area deviation; receiver operating characteristic
+analysis
+0.78
+[126]
+Prediction
+model,
+Longitudinal
+cohort
+26
+Prediction of shoulder injury from
+preseason variables
+closed kinetic chain upper extremity stability test: start in a
+plank position, bring one hand over the other and then
+come back to the original position and repeat with the
+opposite hand. Goal = the highest number of touches in
+15 s; sensitivity and speciﬁcity
+High
+Bias
+[127]
+Prediction
+model,
+Longitudinal
+cohort
+83
+Prediction of core and lower
+extremity injuries from preseason
+test variables
+model features; questionnaires: Oswestry disability index,
+international knee documentation committee, sports
+component of the foot and ankle ability measure; core
+endurance tests: horizontal back-extension hold, sitting 60°
+trunk ﬂexion holds, side-bridge holds, bilateral wall-sit
+holds. Aerobic capacity test: 3-min step test. physiological
+index: HR with polar telemetry to assess recovery;
+multiple linear regression analysis and receiver operating
+characteristic analysis
+High
+Bias
+
+
+===== PAGE 16 =====
+
+Sensors 2023, 23, 3538
+16 of 31
+Table 9. Cont.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[128]
+Prediction
+model,
+Longitudinal
+cohort
+59
+Prediction of lower extremities
+injuries with a functional balance
+test at preseason
+Lower Quarter Y-Balance Test test score
+High
+Bias
+[129]
+Prediction
+model,
+Longitudinal
+cohort
+40
+Evaluation of the gaze
+stabilization asymmetry score as a
+screening tool for concussion
+stability evaluation test, gaze stabilization test, dizziness
+handicap inventory score; receiver operating characteristic
+analysis, sensitivity and speciﬁcity
+High
+Bias
+[130]
+Prediction
+model,
+Longitudinal
+cohort
+152
+Reﬁned prediction of core and
+lower extremity injuries from
+preseason test variables
+model features: questionnaires: Oswestry disability index,
+international knee documentation committee, sports
+component of the foot and ankle ability measure; core
+endurance tests: horizontal back-extension hold, sitting 60°
+trunk ﬂexion holds, side-bridge holds, bilateral wall-sit
+holds. Aerobic capacity test: 3-min step test. Physiological
+index: HR with polar telemetry to assess recovery;
+multiple linear regression analysis and receiver operating
+characteristic analysis
+High
+Bias
+[131]
+Prediction
+model,
+longitudinal
+cohort
+39
+Measure of change in stiffness in
+the lower extremities from pre to
+post season as an indicator of
+concussion
+force, kinematics, moments, peak ﬂexion angle, peak
+external ﬂexion moments. Joint stiffness
+High
+Bias
+[132]
+Prediction
+model,
+Longitudinal
+cohort
+59
+Prediction of lower extremities
+injuries with a functional balance
+test at preseason
+Lower Quarter Y-Balance Test test score
+High
+Bias
+* QoA stands for the quality of appraisal.
+A threshold of 21 touches in the closed-chain upper extremity stability test during
+the preseason achieved a sensitivity of 0.79 (95% conﬁdence interval: 0.57–0.91) and a
+speciﬁcity of 0.83 (95% conﬁdence interval: 0.44–0.97) in predicting shoulder injuries
+during the season [126].
+Concerning core–lower extremities injuries, which represent the highest percentage of
+injuries occurring in American football [14,15], Wilkerson et al. [127] proposed a logistic
+regression 4-factor model ﬁtted on data from 84 players in 2012, then reﬁned it to a 3-
+factor model in 2015 [130] due to the greater number of players involved (n = 145 over
+3 seasons). The subjects completed questionnaires during the preseason, including the
+Oswestry Disability Index, International Knee Documentation Committee, and components
+of the Foot and Ankle Ability Measure. Moreover, the authors administered tests to assess
+core endurance and aerobic capacity, monitoring recovery with the help of a HR sensor.
+Three factors were found to be the most discriminant for high injury risk established in
+preseason: the number of starting games higher than one, an Oswestry Disability Index
+score higher than four, and a wall-sit hold for less than 88 s. The presence of at least two
+of these three factors during the preseason corresponded to a sensitivity of 56% and a
+speciﬁcity of 80% [130]. The prediction of lower extremity injuries was also tackled with
+the lower quarter Y-balance test [128,132], consisting of the player standing on one leg
+and reaching (with the contralateral leg) the anterior and posterior directions, forming a Y
+shape. The results obtained by the authors when exploiting the lower quarter Y-balance
+test were positive for Butler et al. [128], showing 100% sensitivity and 71.7% speciﬁcity
+with a cut-off of 89.6% in the test for the prediction of in-season non-contact injury in the
+lower extremities. On the contrary, Luedke et al. [132] reported no signiﬁcant differences in
+the scores between the uninjured and injured groups of players with a cohort composed of
+the same number of players, ﬁfty-nine.
+Honaker et al. [129] proposed a preseason test to discriminate between athletes
+with and without a history of concussion. Forty athletes, ﬁfteen of whom had a history of
+concussion, participated in the study. The researchers used the gaze stabilization test, which
+assesses the vestibulo-ocular reﬂex’s ability to stabilize the gaze. The test measures the
+
+
+===== PAGE 17 =====
+
+Sensors 2023, 23, 3538
+17 of 31
+maximum head velocity in the yaw plane that a subject can perform while maintaining good
+vision. From this test, it is possible to measure the asymmetry score between right and left
+head rotations. A gaze stabilization asymmetry score higher than 13% achieved a sensitivity
+of 47% and a speciﬁcity of 96% [129], meaning that this test could be a valuable tool.
+However, due to the high number of false negatives, it should be used in combination with
+other tests to achieve better results. Another study on possible predictors of concussions
+with changes in variables measured before and after the season was proposed by Dubose
+et al. [131]. The authors analyzed a cohort of 39 players, 13 of whom experienced head
+trauma during the season. A motion capture system and a force plate were employed to
+record the kinematics and kinetics of the lower joints during a single stance stability test
+and jump test. The researchers noticed a statistically signiﬁcant change in the stiffness of
+the lower extremities between baseline and post-season measurements for the concussed
+group, which could be interpreted as evidence of neuromuscular function changes.
+3.7. Heat Monitoring of Physiological Parameters
+Exertional heat illness can occur with various symptoms and severities, and it is
+possible to distinguish [133] between heat syncope (which happens to unﬁt or unacclima-
+tized people in hot environments when standing for long periods of time or when rapidly
+changing posture), heat exhaustion (which represents an early cessation of exercise in hot
+environments due to multiple factors including cardiovascular strain, low blood pressure,
+and fatigue), exertional heat injury, and exertional heat stroke. Exertional heat illness is
+common in American football, with an average incidence rate of 1.31 per 1000 athlete
+exposures, ranging from 0.06 to 4.19 per 1000 athlete exposures across 7 studies analyzed
+in a recent systematic review [134]. Moreover, the same review reported American football
+as the ﬁeld sport with the highest exertional heat illness incidence among other similar
+team sports. Heat monitoring (HM) aims to understand the contribution of the American
+football uniform to the exertional heat illness problem. In Table 10, data regarding studies
+related to HM are summarized.
+Typical physiological parameters collected from subjects were the core temperature, mea-
+sured from ingestible pills or a rectal thermistor [135–142], HR [135–137,139–141], skin temper-
+ature [137,138,140,142,143], and also measures of subjective perception taken from question-
+naires, such as thirst scores, thermal sensation scores [135,137,138], and ratings of perceived
+exertion [135–138]. In Table 10, data regarding studies related to HM are summarized.
+Table 10. Studies regarding HM.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[135]
+Sports science
+15
+Evaluation of the NCAA rule for
+the acclimatization of players
+subjective perception: environmental subjective
+questionnaire, thirst and thermal sensations; physiological
+parameters: HR, temperature of the gastrointestinal tract
+0.71
+[136]
+Randomized
+control trial
+5
+Evaluation of thermoregulatory,
+metabolic and cardiovascular
+responses
+physiological parameters: HR, blood lactate, blood glucose,
+oxygen uptake, ratings of perceived exertion, core
+temperature
+0.85
+[137]
+Randomized
+control trial
+10
+Evaluation of the effect of an
+American football uniform on the
+thermal response
+subjective perception: Four scales of subjective perception
+were employed, i.e., a scale for thirst, a scale for thermal
+sensations, a rating of perceived exertion, and a scale for
+pain. Physiological parameters: rectal temperature with a
+rectal thermistor, forearm, and posterior neck skin
+temperatures, relative humidity under the jersey and
+T-shirt, HR, urine, and blood samples
+0.85
+[138]
+Randomized
+control trial
+10
+Evaluation of the perceptual
+responses in the heat
+subjective perception: environmental subjective
+questionnaire, ratings of perceived exertion, questionnaire
+for the thirst sensation, for muscle pain, for thermal
+sensation; physiological parameters: rectal temperature,
+temperature of the neck and forearm, time to reach 40 °C,
+internal uniform humidity
+0.85
+
+
+===== PAGE 18 =====
+
+Sensors 2023, 23, 3538
+18 of 31
+Table 10. Cont.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[143]
+Sports science
+14
+heat loss estimation of linemen
+and non-linemen
+physiological parameters: mean skin temperature as a
+weighted average of the chest, shoulder, quadriceps and
+calf; GPS-based measures of speed; measures of ambient
+conditions; indirect estimations of convective heat transfer
+coefﬁcient, linear radiative heat transfer coefﬁcient,
+combined heat transfer coefﬁcient, sensible heat loss,
+evaporative heat transfer coefﬁcient, maximum
+evaporative capacity, and maximum heat loss potential.
+0.73
+[139]
+Sports science
+13
+Estimation of core temperature
+from wearable
+physiological parameters: HR, core temperature;
+performance metrics: Lin’s concordance correlation
+coefﬁcient, estimation bias
+0.71
+[142]
+Sports science
+15
+Validity of body temperature sites
+for the evaluation of core
+temperature
+physiological parameters: HR, temperatures measured at
+the center of the forehead, under the left armpit, under the
+tongue, and rectal temperature as ground truth
+0.86
+[141]
+Randomized
+control trial
+10
+Using a heat tolerance test on
+athletes wearing pads and helmet
+rectal temperature, HR, maximum oxygen uptake, and
+ratings of perceived exertion were taken during a maximal
+effort treadmill test at baseline
+0.77
+[140]
+Quasi-
+experimental
+5
+Monitoring physiological index
+on different playing surfaces
+physiological parameters: HR, breathing rate, energy
+expenditure, accelerometry score, sweat rate, core
+temperature, skin temperature on the neck, right shoulder,
+left hand, right shin, ratings of perceived exertion, local
+environmental conditions
+0.78
+* QoA stands for the quality of appraisal.
+The research regarding heat monitoring started in 2006 [135] with the ﬁrst studies on
+the heat response of athletes during preseason practices in the heat. From 2007 to 2010, three
+papers [136–138] simulated practice conditions and monitored the temperature of players
+with higher BMIs (linemen) because they were found to experience higher increments of
+temperature [135]. Moreover, linemen usually train at lower speeds than the other positions
+and experience lower levels of self-generated airspeed. As a consequence, it was concluded
+that linemen are at a higher risk of exertional heat illness due to their lower heat loss
+potential with convection and evaporation, which depend on the lower self-generated
+airspeed [143].
+A recurring theme in papers on heat monitoring is how changes in worn equipment
+(e.g., wearing shoulder pads and helmets versus only wearing shorts) affect the temperature
+and perceived exertion of players. The American football uniform reduces heat dissipation,
+impairs thermoregulation [141], and consequently increases skin temperature and reduces
+the time to reach 40 ◦C [137,138]. For this reason, the NCAA acclimatization rule delaying
+the use of shoulder pads for the ﬁrst few days of the preseason in the heat is supported by
+the higher rate of perceived exertion [136–138] reported by players, the higher energy cost
+expenditure measured by %VO2max [136] and the elevated core temperature [135] reported
+for the ﬁrst few days of the preseason. Another aspect to consider in the acclimatization
+of the athletes is the playing surface. Artiﬁcial turfs have the lowest solar albedo and the
+highest temperature when compared to natural grass alternatives, leading to the greatest
+perceived heat for the athletes and the highest peak and average skin temperatures [140].
+Finally, two recent papers [139,142] focused on monitoring the temperature and other
+physiological parameters of athletes in the heat. Common sites used to measure the
+temperature with skin patch sensors tend to underestimate the true core temperature
+recorded with rectal thermistors in players wearing American football uniforms [142].
+As an alternative, an indirect estimation algorithm that takes heart rate as input was
+proposed [139].
+3.8. Monitoring of the Training Load
+Monitoring training loads (TLs) aims to improve athlete performance and reduce
+the risk of injuries. The use of wearable sensors provides a simple and effective way to
+
+
+===== PAGE 19 =====
+
+Sensors 2023, 23, 3538
+19 of 31
+track the workload experienced by athletes. Coaches can exploit the data extracted from
+wearables to tailor strength and conditioning programs to meet the speciﬁc needs of each
+player. Additionally, coaches can analyze the recorded data from practice and games
+to group athletes with similar needs. In Table 11, data regarding studies related to TLs
+are summarized.
+Most of the papers [144–168] dealt with the topic of training loads in American football
+athletes and all of them measured external loads. Eight papers [147,153,154,159,164–166,168]
+measured internal load. Investigations of physical demands during practices were reported
+by ﬁve papers [144,151,157,163,167], whereas another ﬁve papers focused on game de-
+mands [145,148,150,158]. Furthermore, data extracted from accelerometers were used to
+assess the injury risks [146,155,161,162]. The common measure used in these types of
+studies is the acute-to-chronic ratio of player load, which is usually computed as the ratio
+between the player load in the week of the injury, labeled as acute workload, and the
+player load in the month of the injury (labeled as chronic workload). The monitoring
+of workload can assist coaches in the periodization of workload during the season or
+even during a single week [167]. The ﬁrst week of the preseason appears to be the week
+with the highest workload compared to any other week of the season, including most of
+the game workload [151]. Wearables can be used to monitor the workload weekly and
+limit the occurrence of sudden increases in player load, which are associated with injury
+risk [127,155,161,162]. Another branch of research concerns the association between mea-
+sures of external loads and measures of internal loads or subjective wellness. Wellness
+status is typically assessed through questionnaires that use a 0–5 scoring system for fatigue
+or energy, sleep quality, and muscle soreness [147,160], and in some cases, questionnaires
+may include sleep hours, mood, and stress levels [149,151]. Murray et al. [160] introduced
+the coefﬁcient of multiple determination on the vertical direction of the accelerometer signal
+to determine the variability of the steps. Variability in the stride pattern, monitored through
+analysis of the vertical acceleration signal, can provide insights into how the player feels as
+it is associated with scores of subjective wellness [160].
+Table 11. Studies regarding TL.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[144]
+Sports science
+49
+Evaluation of physical demands
+external load: practice time, distance covered, maximal HR,
+average HR, percentage of covered distance and time in
+speciﬁc velocity zones; velocity categorized in zone 1
+(standing: 0–1.0 km/h), zone 2 (walking: 1.1–6.0 km/h),
+zone 3 (jogging: 6.1–12.0 km/h), zone 4 (running:
+12.1–16.0 km/h), and zone 5 (sprinting: more than
+16.0 km/h)
+0.82
+[145]
+Sports science
+33
+Evaluation of physical demands
+external load: movements classiﬁed into low-intensity
+movements (0–10 km/h); moderate-intensity movements
+(10.1–16.0 km/h); high-intensity movements
+(16.1–23.0 km/h); and sprinting or maximal effort
+movements (exceeding 23.0 km/h). Movements classiﬁed
+by acceleration zones in moderate (1.5–2.5 m/s2), high
+(2.6–3.5 m/s2), and maximal (3.5 m/s2)
+0.77
+[146]
+Sports science
+45
+Relationship between load and
+injury risk
+external load: number of plays, average inertial load.
+Standard deviation of inertial load, coefﬁcient of variation
+of inertial load
+0.77
+[147]
+Sports science
+58
+Relationship between subjective
+wellness, player load and
+perceived exertion
+internal load: session ratings of perceived exertion, a scale
+from 0 to 10, multiplied by the time of the training session;
+external load: player load; subjective wellness: ratings
+from 1 to 5 for three questionnaire items being muscle
+soreness, sleep and energy
+0.68
+[148]
+Sports science
+40
+Quantiﬁcation of average and
+maximum distances traveled in
+games
+external load:total distance, low (0 to 12.9 km/h), moderate
+(12.9 to 22.5 km/h), moderate-high (>19.3 km/h), high
+(>22.5 km/h) intensity distance; max range = computed as
+the range from the mean distance +1SD to max distance
+0.82
+
+
+===== PAGE 20 =====
+
+Sensors 2023, 23, 3538
+20 of 31
+Table 11. Cont.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[150]
+Sports science
+33
+Examination of positional impact
+proﬁle
+external load: accelerometer data divided into an impact
+classiﬁcation system of 6 zones: 5 to 6 m/s2 (very light), 6.1
+to 6.5 m/s2 (light to moderate), 6.6 to 7.0 m/s2 (moderate
+to heavy), 7.1 to 8.0 m/s2 (heavy impact), 8.1 to 10.0 m/s2
+(very heavy impact), higher than 10 m/s2 (Severe impact)
+0.91
+[151]
+Sports science
+31
+Evaluation of physical demands
+external load: player load, peak player load, average
+player load, cumulative player load
+0.96
+[149]
+Sports science
+32
+Evaluation of physical demands
+external load: player load, total, low intensity, medium
+intensity, high intensity, sprint running distances (m),
+acceleration distance, and deceleration distance.
+Movements classiﬁed into low- (0 to 12.9 km/h), medium-
+(13 to 19.3 km/h), high- (19.4 to 25.8 km/h), and maximal-
+(≥25.9 km/h) intensity efforts. Classiﬁcation of
+acceleration and deceleration motions in low (0 to 1 m/s2),
+medium (1.1 to 2.0 m/s2), high (2.1 to 3.0 m/s2), and
+maximal (higher than 3 m/s2); subjective wellness:
+questionnaire scale of 1 to 5 for fatigue, sleep quality,
+soreness, stress, mood, and hours of sleep
+0.82
+[152]
+Sports science
+30
+Relationship between perceived
+wellness and load
+same as [149]
+0.86
+[159]
+Sports science
+29
+Monitoring cardiac autonomic
+activity
+internal load: natural logarithm root mean square of
+successive differences; resting heart rate; external load:
+player load
+0.81
+[153]
+Sports science
+-
+Monitoring cardiac autonomic
+activity
+internal load: natural logarithm root mean square of
+successive differences; resting heart rate; external load:
+player load
+0.81
+[155]
+Sports science
+52
+Relationship between load and
+injury risk
+external load: player load; acute workload for each week of
+the season. Acute-to-chronic ratios were computed relative
+to injuries within 3-day or 7-day lag periods and computed
+as the ratio between 7/14, 7/21, and 7/28 using an
+exponentially weighted moving average
+0.86
+[156]
+Sports science
+40
+Quantiﬁcation of workloads
+external load: player load; low- (1.5–2.5 m/s), moderate-
+(2.5–3.5 m/s), and high-intensity (>3.5 m/s) accelerations,
+decelerations, and left or right change of direction. Total
+movement workload
+0.73
+[157]
+Sports science
+63
+Quantiﬁcation of workloads
+between different positions
+external load: total distance, high-speed running distance
+equal to distance with speed above 70% threshold of max
+speed computed from the previous year’s observations.
+Player load, player load per min, inertial movement
+analysis
+0.86
+[158]
+Sports science
+43
+Monitoring physical demands
+external load: Distance traveled, maximum velocity, total
+inertial movement analysis, acceleration/deceleration data
+clustered in category
+0.68
+[154]
+Case report
+1
+Case report of HRV-monitoring
+for a concussive case
+internal load: natural logarithm root mean square of
+successive differences; resting heart rate external load:
+player load
+0.86
+[160]
+Sports science
+63
+Relationships between load,
+wellness, soreness, and stride
+variability
+external load: player load, acute-to-chronic ratio,
+coefﬁcient of multiple determination evaluated on the step
+waveforms extracted from the vertical direction of the
+accelerometer signals; subjective wellness: questionnaire
+for fatigue, sleep quality, and muscle soreness.
+0.82
+[161]
+Sports science
+42
+Relationship between wellness
+score, acute-to-chronic ratio, and
+injury risk
+external load: acute-to-chronic ratio; subjective wellness:
+wellness questionnaire for soreness, energy, and sleep
+quality
+0.82
+[162]
+Sports science
+232
+Relationship between player
+workload and soft tissue injuries
+external load: acute-to-chronic ratio; subjective wellness:
+wellness questionnaire for soreness, energy, and sleep
+quality
+0.77
+[163]
+Sports science
+66
+Clustering workload
+external load: max velocity, inertial movement analysis,
+player load, distance ran at 5 to 8 mph, distance ran at 8 to
+12 mph, distance ran at 12 to 16 mph, and distance ran at
+16 to 25 mph; number of snaps
+0.77
+
+
+===== PAGE 21 =====
+
+Sensors 2023, 23, 3538
+21 of 31
+Table 11. Cont.
+Study Design
+Sample
+Aim
+Outcomes
+QoA *
+[168]
+Sports science
+30
+Relationships between internal
+and external load
+internal load: session ratings of perceived exertion, HR
+zones in 0–60% and 60–70% and 70–80% and 80–90% and
+90–95%, total HR exertion, training impulse, maximum HR,
+average HR, HR load, energy expenditure, recovery;
+external load: distances covered in speed zones-standing
+and walking (0 to 6 km/h), jogging (6–12 km/h), cruising
+(12–14 km/h), striding (14–18 km/h), high-intensity
+running (18–20 km/h), and sprinting (>20 km/h); data
+were divided also in low-intensity distance (0–14 km/h)
+and high-intensity distance(>14 km/h); max speed,
+number of sprints (>20 km/h) and total distance.
+Acceleration classiﬁed into four categories: 0.5 to 0.99, 1 to
+1.99, 2 to 2.99 and >3
+0.82
+[164]
+Sports science
+23
+Evaluation of physical demands
+internal load: average HR, max HR, time to peak HR;
+external load: mean activity, integrated activity
+0.91
+[165]
+Sports science
+-
+Monitoring HRV throughout a
+season
+internal load: natural logarithm root mean square of
+successive differences; resting heart rate; external load:
+player load
+0.95
+[166]
+Sports science
+17
+Relationship between training
+load and next-day recovery
+internal load: physiological load is a heart rate-based
+metrics from 0 to 10 where 0 corresponds to 50% of
+age-predicted heart rate and 10 to 100% of max
+age-predicted HR; s-RPE x time practice; external load:
+mechanical load given by the peak acceleration along any
+direction scaled from 0 (0.5 g) to 10 (>6 g); recovery status:
+reactive strength index test, perceived restorativeness scale
+questionnaire
+0.82
+[167]
+Sports science
+72
+Evaluation of physical demands
+external load: high-speed running per min, sprint distance
+per min (distances covered above the 12 mph and 15 mph),
+player load, inertial movement analysis
+0.68
+* QoA stands for the quality of appraisal.
+In four of the analyzed papers [144,164,166,168], the internal load measures were
+extracted from wearable sensors. Another four papers published by Flatt et al., from 2018
+to 2021 [153,154,159,165], opened up a new research line regarding the monitoring of HRV
+and cardiovascular recovery between training days in American football athletes. The HRV
+was sampled thanks to mobile devices and ﬁnger sensors just before each training session;
+the subjects wore GPS sensors to collect player load data. The metric used to understand
+the effect of the autonomic nervous system on cardiovascular function was a time-domain
+index of vagal tone. The researchers documented the behavior of HRV during spring
+camp [153], in-season practices [159], and across the entire season from preseason to post-
+season [165], stratifying the results by player position. Flatt et al. [154] reported on the daily
+ﬂuctuations of HRV experienced by a concussed player. Monitoring internal load is crucial
+to understand whether players have the appropriate recovery time. It has been shown
+that linemen experience a decrease in vagal tone throughout the season [153,154,165], and
+they do not fully recover baseline vagal activity on consecutive training days [159]. This
+parasympathetic impairment observed in linemen is due to multiple contributing factors,
+such as a progressive increase in physiological stress as the season progresses, a high
+frequency of soft tissue traumas, and a high frequency of sub-concussive impacts [165].
+Monitoring HRV could provide coaches with the necessary information to better plan
+practices throughout the week, ensuring adequate recovery time between them.
+4. Discussion
+American football is a sport that attracts different branches of the biomedical engi-
+neering ﬁeld. Due to this increasing interest, the aim of the present scoping review was to
+report the applications of biomedical engineering research in the sport of American football,
+highlighting the main topics and possible challenges. The literature search was conducted
+systematically, following the PRISMA guidelines [38] and the extended guidelines for
+
+
+===== PAGE 22 =====
+
+Sensors 2023, 23, 3538
+22 of 31
+scoping reviews [39]. Given the choice of keywords in the literature search and the exclu-
+sion criteria, we could have removed some important papers or topics. The two biggest
+removed clusters regarded studies on young populations (individuals under 18 years of
+age) and studies that focused on screening procedures, as well as those that investigated
+strength training, plyometrics training, and combined drills.
+Given its high injury rates, the biomechanical analysis of athletes is a primary area
+of research aimed at evaluating musculoskeletal injuries and concussions. This research
+also includes an interest in the design of helmets and shoulder pads as preventative tools.
+Advances in wearable and portable sensors have enabled researchers to perform tests and
+acquire data directly in the ﬁeld, providing information on biomechanical events, external
+workload, and internal workload. These practices allow for monitoring of both the health
+status of players and their performance during training sessions and competitions.
+It was found that the most important branches of research on the studied topic were
+biomechanical
+studies
+regarding
+injuries
+encompassing
+concussions
+[49–103],
+footwear [105–107,109–111], and sports-speciﬁc motion [113–115,118–120]. The most re-
+searched line is related to the biomechanics of concussions. The reasons for this are likely
+related to the connection between concussion and the dangerous consequences associated
+with cases of mild head traumatic injury in the long term [19]. An issue that emerges from
+the literature is the fact that concussion was shown to be a complex multidimensional
+event that does not depend solely on severity but also on impact location, frequency of
+impacts, posture of the head, neck muscle activation patterns [95,100], and visual perfor-
+mance of the athletes [77]. Considering the contribution of many different factors, a player
+could experience a mild traumatic brain injury of varying severity, and different players
+could have differing clinical recovery patterns [67,68,75,81]. Thus, a universal concussion
+threshold based solely on measures of severity is difﬁcult to deﬁne. Despite that, the recent
+technology of wearable and portable sensors allows the collection of large databases, which
+can be used to create optimized risk curves, which is reliable for population screening [74].
+Head telemetry systems and mouthguard sensors should be the focus of future
+research, considering their ability to record large datasets and the drawbacks of time-
+consuming and error-prone laboratory reconstructions [49]. Data-driven models, such
+as neural network architectures, could provide new objective and automatic methods to
+discriminate between concussive and sub-concussive events. The issue related to the iden-
+tiﬁcation of sub-concussive events remains an open problem in the literature. Additionally,
+the description of concussion occurrence by only linear acceleration is limited [51,71,102].
+The single use of metrics (such as the Gadd severity index or head injury criterion) is not
+adequate because they are only associated with linear acceleration, whereas rotational
+acceleration seems to play an essential role in the identiﬁcation of concussions [93,97].
+Measurements of brain deformation, such as maximal principal strain and von Mises stress,
+have been shown to characterize the performance of helmets [92] and should be added to
+the protocols of performance evaluation.
+One recent proposed test protocol [57,58,62] seems promising because it includes
+a new metric, i.e., a head acceleration response metric based on a linear combination
+of both linear (e.g., head injury criterion) and rotational (e.g., diffuse axonal multi-axis
+general evaluation) acceleration metrics. To complete the characterization of a concussion
+event, metrics should include measures of brain strain and deformations that could be
+indirectly computed from the kinematics [64]. Regarding the prevention and limitation
+of concussions, a great percentage of concussions and overall exposure to head impacts
+occur during practices instead of competitions. To reduce this trend, a new regulation was
+applied in the NCAA in 2019, eliminating two-a-day practices, but it was unsuccessful [80].
+The easiest way to tackle the problem of concussion is to act directly in practice by reducing
+the amount of contact and overall head impact exposure. In this scenario, coaches and
+institutions have a pivotal role in promoting changes and the use of wearable sensors to
+continuously monitor athletes.
+
+
+===== PAGE 23 =====
+
+Sensors 2023, 23, 3538
+23 of 31
+Collecting information through wearable sensors, which is already widespread in
+concussion monitoring, is lacking in the ﬁeld of footwear applications and the biome-
+chanics of sports motion. One possible drawback of the analyzed literature is that all the
+results regarding the mechanical interactions between the footwear and playing ﬁeld were
+reported in simulated environments with a machine replicating the force and weight of
+an athlete. Wearables could solve this issue, and foot-mounted or shoe-mounted wear-
+able devices are already available to provide valuable information regarding running gait
+mechanics [169,170]. Therefore, these sensors could also be used for sprinting, changing
+directions, blocking actions, and other sport-speciﬁc motion analyses. Moreover, the use of
+retroreﬂective markers in conjunction with motion cameras has been the major technique
+used to evaluate the biomechanics of sport-speciﬁc movements. Thus, contactless methods
+based on video analysis or radar analysis could be promising to extract important infor-
+mation without the need for wearing sensors. Future industrial research in the ﬁeld of
+footwear should focus on improving the innovation of artiﬁcial turf design, with the aim of
+reproducing the mechanical qualities of natural grass [111], and the design of shoes, with
+the aim of ﬁnding a trade-off between performance, comfort, and prevention [105–107].
+Despite many studies evaluating the design of helmets, no studies dealt with the evaluation
+of new designs of shoulder pads; only one study proposed an integrated solution of helmet
+and shoulder pads [56]. Shoulder pads protect against shoulder, neck, and chest injuries;
+therefore, it could be interesting to expand research to the biomechanics of other equipment.
+The second largest branch of research connected with American football involves
+the monitoring of physiological parameters, workloads, and performances. The main
+applications are the monitoring of external and internal loads [144–168], monitoring of
+temperature [135–143] and catch rates [124]. Heat monitoring was performed in most of
+the analyses using invasive methods. However, the literature shows that the inaccuracy
+of skin patch sensors is a major problem [142]. Thus, future research should focus on
+investigating new non-invasive ways to extract temperature data from athletes during
+practice and competition, given the fatal outcome of exertional heat illness. Regarding load
+monitoring, all of the evaluated literature dealt with external workloads, but eight of the
+analyzed papers [147,153,154,159,164–166,168] collected data on internal loads and used
+wearables to extract heart rate series [164,166,168], four of which used portable sensors
+to monitor heart rate variability [153,154,159,165], and one considered a perceived exer-
+tion questionnaire [147]. Future research should focus on expanding the use of wearable
+sensors to monitor heart rate and heart rate variability. Moreover, given the novel technol-
+ogy based on portable devices, the application of portable sensors for electrocardiogram
+recordings [171,172] and electromyogram recordings [173,174] should be investigated. An-
+other issue found in the analyzed literature was the lack of investigation into respiration
+rates in real scenarios. However, given the importance of this vital sign [175] in the con-
+text of load, fatigue, and stress monitoring, future research could focus on investigating
+respiration monitoring through wearable sensors during training sessions and games.
+Regarding performance monitoring, an innovative approach [124] was to evaluate
+the catch rate of players during training sessions using a prototype of wearable sensors
+worn on the palms of players’ hands. The study of football kicks [122,123] focused on
+the aerodynamics of the football and optimizing the impact location and angle of the
+kick. In this context, future research could involve the use of motion cameras, depth
+cameras, or wearable sensors to study movements or improve the technical capability of the
+player kicking the ball. Alternatively, other contactless methods could include using micro-
+Doppler signatures from radar sensors to distinguish between different sport functional
+movements [176] or using it as a screening tool for injury prevention to recognize possible
+abnormalities in simple walking mechanisms [177,178].
+Finally, studies related to the prediction of injuries [125–132] looked at the best predic-
+tors of in-season injuries between multiple tests at baseline during preseasons. The results
+for different kinds of injuries (from lower body and core injuries to shoulder injuries and
+
+
+===== PAGE 24 =====
+
+Sensors 2023, 23, 3538
+24 of 31
+concussions) were promising, despite being tested on small sample sizes without internal
+validation, which led to contradictory results [128,132].
+5. Conclusions
+In conclusion, this scoping review evaluated the trends in the biomedical engineering
+of American football, highlighting the ﬁelds with the most research and the ﬁelds lacking
+research lines. In this sport, the prevalence of injuries and the consequences of these
+injuries are the main topics of research, including the biomechanics of concussions, heat
+monitoring, and injury prevention. Player safety is surely the most common objective that
+is leading to innovation in helmet and footwear design or research into the mechanisms
+of injury occurrence. However, no studies were found that dealt with the development,
+validation, and innovation of shoulder pads, which are the main sources of protection
+against shoulder and neck injuries. Additionally, coaches and players are interested in
+improving performances on the ﬁeld, which has motivated all of the studies regarding
+workload monitoring. However, internal load monitoring is limited. A large gap in the
+literature on American football involves the monitoring of the vital signs of athletes. A
+complete description of the internal load statuses of athletes via heart rate and respiration
+rate during practice and competition should be further investigated.
+Author Contributions: Conceptualization, A.N., A.S. and S.R.; methodology, A.N.; formal analysis,
+A.N., A.S. and S.R.; investigation, A.N.; resources, A.N., A.S. and S.R.; data curation, A.N.; writing—
+original draft preparation, A.N.; writing—review and editing, A.S. and S.R.; visualization, A.S. and
+S.R.; supervision, E.G. and L.B.; project administration, L.B.; funding acquisition, M.M., E.G. and L.B.
+All authors have read and agreed to the published version of the manuscript.
+Funding: This research received no external funding.
+Institutional Review Board Statement: Not applicable.
+Informed Consent Statement: Not applicable.
+Data Availability Statement: Not applicable.
+Conﬂicts of Interest: The authors declare no conﬂict of interest.
+Abbreviations
+The following abbreviations are used in this manuscript:
+AFC
+Aerodynamics of the Football and Catch
+BMI
+body mass index
+CM
+computer modeling
+DOAJ
+Directory of Open Access Journals
+FBS
+footwear bending stiffness
+FFI
+ﬁeld–footwear interaction
+GPS
+global positioning system
+HIT
+head impact telemetry system
+HM
+heat monitoring
+HR
+heart rate
+HRV
+heart rate variability
+IP
+injury prediction
+LAB
+laboratory reconstructions
+NCAA
+National Collegiate Athletic Association
+PRISMA
+preferred reporting items for systematic reviews and meta-analyses
+QoA
+quality of appraisal
+SM
+sport-related movement
+TL
+training load
+WSM
+wearable-sensor monitoring
+
+
+===== PAGE 25 =====
+
+Sensors 2023, 23, 3538
+25 of 31
+References
+1.
+Bahr, R.; Krosshaug, T. Understanding injury mechanisms: A key component of preventing injuries in sport. Br. J. Sport. Med.
+2005, 39, 324–329. [CrossRef]
+2.
+Eygendaal, D.; Rahussen, F.T.G.; Diercks, R. Biomechanics of the elbow joint in tennis players and relation to pathology. Br. J.
+Sport. Med. 2007, 41, 820–823. [CrossRef]
+3.
+Elliott, B. Biomechanics and tennis. Br. J. Sport. Med. 2006, 40, 392–396. [CrossRef]
+4.
+Cole, M.H.; Grimshaw, P.N. The biomechanics of the modern golf swing: Implications for lower back injuries. Sport. Med. 2016,
+46, 339–351. [CrossRef] [PubMed]
+5.
+Milburn, P.D. Biomechanics of rugby union scrummaging. Sport. Med. 1993, 16, 168–179. [CrossRef] [PubMed]
+6.
+Trewartha, G.; Preatoni, E.; England, M.E.; Stokes, K.A. Injury and biomechanical perspectives on the rugby scrum: A review of
+the literature. Br. J. Sport. Med. 2015, 49, 425–433. [CrossRef]
+7.
+Rowson, B.; Duma, S.M. A review of head injury metrics used in automotive safety and sports protective equipment. J. Biomech.
+Eng. 2022, 144, 110801. [CrossRef] [PubMed]
+8.
+Agostinelli, A.; Morettini, M.; Sbrollini, A.; Maranesi, E.; Migliorelli, L.; Di Nardo, F.; Fioretti, S.; Burattini, L. CaRiSMA 1.0:
+Cardiac risk self-monitoring assessment. Open Sport. Sci. J. 2017, 10, 179–190 . [CrossRef]
+9.
+Foster, C.; Rodriguez-Marroyo, J.A.; De Koning, J.J. Monitoring training loads: The past, the present, and the future. Int. J. Sport.
+Physiol. Perform. 2017, 12, S2-2. [CrossRef]
+10.
+NCAA. NCAA Sports Sponsorship and Participation Rates Database. 2022. Available online: https://www.ncaa.org/sports/20
+18/10/10/ncaa-sports-sponsorship-and-participation-rates-database.aspx (accessed on 11 November 2022).
+11.
+ELF. European League of Football. 2022. Available online: https://europeanleague.football/ (accessed on 17 March 2022).
+12.
+AFI. China: CNFL Emerges as King of the Hill, Expands to 33 Teams for the 2022 Season. 2022. Available online: https://www.
+americanfootballinternational.com/china-cnﬂ-emerges-as-king-of-the-hill-expands-to-33-teams-for-the-2022-season/ (accessed
+on 17 March 2022).
+13.
+League, X. X League. 2022. Available online: https://xleague.live/state-of-the-league-2022/ (accessed on 17 March 2022).
+14.
+Hootman, J.M.; Dick, R.; Agel, J. Epidemiology of collegiate injuries for 15 sports: Summary and recommendations for injury
+prevention initiatives. J. Athl. Train. 2007, 42, 311.
+15.
+Chandran, A.; Morris, S.N.; Powell, J.R.; Boltz, A.J.; Robison, H.J.; Collins, C.L. Epidemiology of Injuries in National Collegiate
+Athletic Association Men’s Football: 2014–2015 Through 2018–2019. J. Athl. Train. 2021, 56, 643–650. [CrossRef] [PubMed]
+16.
+Kay, T.; Harrington, D.; Adams, R.; Anderson, T.; Berrol, S.; Cicerone, K.; Harley, P. Mild traumatic brain injury committee,
+American congress of rehabilitation medicine, head injury interdisciplinary special interest group. Deﬁnition of mild traumatic
+brain injury. J. Head Trauma Rehabil. 1993, 8, 86–87.
+17.
+McInnes, K.; Friesen, C.L.; MacKenzie, D.E.; Westwood, D.A.; Boe, S.G. Mild Traumatic Brain Injury (mTBI) and chronic cognitive
+impairment: A scoping review. PLoS ONE 2017, 12, e0174847. [CrossRef] [PubMed]
+18.
+Gessel, L.M.; Fields, S.K.; Collins, C.L.; Dick, R.W.; Comstock, R.D. Concussions among United States high school and collegiate
+athletes. J. Athl. Train. 2007, 42, 495. [PubMed]
+19.
+Casson, I.R.; Viano, D.C. Long-Term neurological consequences related to boxing and American football: A review of the
+literature. J. Alzheimer’s Dis. 2019, 69, 935–952. [CrossRef]
+20.
+Dixit, S.; Hecht, S.; Concoff, A. Cardiovascular risk factors in football players. Curr. Sport. Med. Rep. 2011, 10, 378–382. [CrossRef]
+21.
+Lin, J.; Wang, F.; Weiner, R.B.; DeLuca, J.R.; Wasfy, M.M.; Berkstresser, B.; Lewis, G.D.; Hutter, A.M.; Picard, M.H.; Baggish,
+A.L. Blood pressure and LV remodeling among American-style football players. JACC Cardiovasc. Imaging 2016, 9, 1367–1376.
+[CrossRef]
+22.
+Weiner, R.B.; Wang, F.; Isaacs, S.K.; Malhotra, R.; Berkstresser, B.; Kim, J.H.; Hutter Jr, A.M.; Picard, M.H.; Wang, T.J.; Baggish, A.L.
+Blood pressure and left ventricular hypertrophy during American-style football participation. Circulation 2013, 128, 524–531.
+[CrossRef] [PubMed]
+23.
+Kim, J.H.; Zafonte, R.; Pascuale-Leon, A.; Nadler, L.M.; Weisskopf, M.; Speizer, F.E.; Taylor, H.A.; Baggish, A.L. American-style
+football and cardiovascular health. J. Am. Heart Assoc. 2018, 7, e008620. [CrossRef]
+24.
+Romagnoli, S.; Sbrollini, A.; Scalese, A.; Marcantoni, I.; Morettini, M.; Burattini, L. Signal Processing for Athletic Cardiovascular
+Monitoring with Wearable Sensors: Fully Automatic Detection of Training Phases from Heart Rate Data. In Proceedings of the
+2021 IEEE International Conference on Bioinformatics and Biomedicine (BIBM), Houston, TX, USA, 9–12 December 2021; IEEE:
+New York, NY, USA, 2021; pp. 1491–1494.
+25.
+Souza, H.C.D.; Philbois, S.V.; Veiga, A.C.; Aguilar, B.A. Heart rate variability and cardiovascular ﬁtness: What we know so far.
+Vasc. Health Risk Manag. 2021, 17, 701–711. [CrossRef]
+26.
+Ji, S.; Zhang, Z.; Xia, Z.; Wen, H.; Zhu, J.; Zhao, K. RBHHM: A novel remote cardiac cycle detection model based on heartbeat
+harmonics. Biomed. Signal Process. Control 2022, 78, 103936. [CrossRef]
+27.
+Ricciuti, M.; Ciattaglia, G.; De Santis, A.; Gambi, E.; Senigagliesi, L. Contactless Heart Rate Measurements using RGB-camera and
+Radar. In Proceedings of the ICT4AWE, Prague, Czech Republic, 3–5 May 2020; pp. 121–129.
+
+
+===== PAGE 26 =====
+
+Sensors 2023, 23, 3538
+26 of 31
+28.
+Higuchi, Y.; Saijo, N.; Ishihara, T.; Usui, T.; Murakami, T.; Miyata, M.; Ono, K.; Usui, S.; Togo, H. New wearable heart rate monitor
+for contact sports and its potential to change training load management. In Proceedings of the 2019 41st Annual International
+Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), Berlin, Germany, 23–27 July 2019; IEEE: New York,
+NY, USA, 2019; pp. 4121–4124.
+29.
+Rana, M.; Mittal, V. Wearable sensors for real-time kinematics analysis in sports: A review. IEEE Sens. J. 2020, 21, 1187–1207.
+[CrossRef]
+30.
+Connaghan, D.; Kelly, P.; O’Connor, N.E.; Gaffney, M.; Walsh, M.; O’Mathuna, C. Multi-sensor classiﬁcation of tennis strokes. In
+Proceedings of the Sensors, Limerick, Ireland, 28–31 October 2011; IEEE: New York, NY, USA, 2011; pp. 1437–1440.
+31.
+Kim, W.; Kim, M. Soccer kick detection using a wearable sensor.
+In Proceedings of the 2016 International Conference on
+Information and Communication Technology Convergence (ICTC), Jeju Island, Republic of Korea, 19–21 October 2016; IEEE:
+New York, NY, USA, 2016; pp. 1207–1209.
+32.
+Gastin, P.B.; McLean, O.; Spittle, M.; Breed, R.V. Quantiﬁcation of tackling demands in professional Australian football using
+integrated wearable athlete tracking technology. J. Sci. Med. Sport 2013, 16, 589–593. [CrossRef]
+33.
+Probst, L.; Brix, F.; Schuldt, H.; Rumo, M. Real-time football analysis with StreamTeam.
+In Proceedings of the 11th ACM
+International Conference on Distributed and Event-based Systems, Barcelona, Spain, 19–23 June 2017; pp. 319–322.
+34.
+Broglio, S.P.; Surma, T.; Ashton-Miller, J.A. High school and collegiate football athlete concussions: A biomechanical review. Ann.
+Biomed. Eng. 2012, 40, 37–46. [CrossRef] [PubMed]
+35.
+Rowson, B.; Duma, S.M. A review of on-ﬁeld investigations into the biomechanics of concussion in football and translation to
+head injury mitigation strategies. Ann. Biomed. Eng. 2020, 48, 2734–2750. [CrossRef] [PubMed]
+36.
+Journell, T.W. Biomechanics of Tackling. In Biomedical Engineering Principles in Sports; Springer: Berlin, Germany, 2004;
+pp. 321–331.
+37.
+Rae, W.J. Mechanics of the forward pass. In Biomedical Engineering Principles in Sports; Springer: Berlin, Germany, 2004;
+pp. 291–319.
+38.
+Page, M.J.; McKenzie, J.E.; Bossuyt, P.M.; Boutron, I.; Hoffmann, T.C.; Mulrow, C.D.; Shamseer, L.; Tetzlaff, J.M.; Akl, E.A.;
+Brennan, S.E.; et al. The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. Syst. Rev. 2021, 10,
+1–11. [CrossRef] [PubMed]
+39.
+Tricco, A.C.; Lillie, E.; Zarin, W.; O’Brien, K.K.; Colquhoun, H.; Levac, D.; Moher, D.; Peters, M.D.; Horsley, T.; Weeks, L.; et al. PRISMA
+extension for scoping reviews (PRISMA-ScR): Checklist and explanation. Ann. Intern. Med. 2018, 169, 467–473. [CrossRef]
+40.
+Rico-González, M.; Pino-Ortega, J.; Clemente, F.; Los Arcos, A. Guidelines for performing systematic reviews in sports science.
+Biol. Sport 2022, 39, 463–471. [CrossRef]
+41.
+Munn, Z.; Barker, T.H.; Moola, S.; Tufanaru, C.; Stern, C.; McArthur, A.; Stephenson, M.; Aromataris, E. Methodological quality of
+case series studies: An introduction to the JBI critical appraisal tool. JBI Evid. Synth. 2020, 18, 2127–2133. [CrossRef]
+42.
+Moola, S.; Munn, Z.; Sears, K.; Sfetcu, R.; Currie, M.; Lisy, K.; Tufanaru, C.; Qureshi, R.; Mattis, P.; Mu, P. Conducting systematic
+reviews of association (etiology): The Joanna Briggs Institute’s approach. JBI Evid. Implement. 2015, 13, 163–169. [CrossRef]
+43.
+Moola, S.; Munn, Z.; Tufanaru, C.; Aromataris, E.; Sears, K.; Sfetcu, R.; Currie, M.; Qureshi, R.; Mattis, P.; Lisy, K.; et al. Chapter
+7: Systematic reviews of etiology and risk. In Joanna Briggs Institute Reviewer’s Manual; The Joanna Briggs Institute: Adelaide,
+Australia, 2017; Volume 5.
+44.
+National Heart, Lung and Blood Institute. Quality Assessment Tool for Before-After (Pre-Post) Studies with No Control Group.
+Available online: https://www.nhlbi.nih.gov/health-topics/study-quality-assessment-tools (accessed on 28 October 2022).
+45.
+Munn, Z.; Moola, S.; Lisy, K.; Riitano, D.; Tufanaru, C. Methodological guidance for systematic reviews of observational
+epidemiological studies reporting prevalence and cumulative incidence data. Int. J. Evid.-Based Healthc. 2015, 13, 147–153.
+[CrossRef]
+46.
+Tufanaru, C.; Munn, Z.; Aromataris, E.; Campbell, J.; Hopp, L. Systematic reviews of effectiveness. In Joanna Briggs Institute
+Reviewer’s Manual; The Joanna Briggs Institute: Adelaide, Australia, 2017; pp. 3–10.
+47.
+Wolff, R.F.; Moons, K.G.; Riley, R.D.; Whiting, P.F.; Westwood, M.; Collins, G.S.; Reitsma, J.B.; Kleijnen, J.; Mallett, S.; PROBAST
+Group. PROBAST: A tool to assess the risk of bias and applicability of prediction model studies. Ann. Intern. Med. 2019, 170,
+51–58. [CrossRef] [PubMed]
+48.
+Fey, M.K.; Gloe, D.; Mariani, B. Assessing the quality of simulation-based research articles: A rating rubric. Clin. Simul. Nurs.
+2015, 11, 496–504. [CrossRef]
+49.
+Newman, J.A.; Beusenberg, M.C.; Shewchenko, N.; Withnall, C.; Fournier, E. Veriﬁcation of biomechanical methods employed in
+a comprehensive study of mild traumatic brain injury and the effectiveness of American football helmets. J. Biomech. 2005, 38,
+1469–1481. [CrossRef] [PubMed]
+50.
+KrzeminskI, D.E.; Goetz, J.T.; Janisse, A.P.; Lippa, N.M.; Gould, T.E.; RawlinS, J.W.; Piland, S.G. Investigation of linear impact
+energy management and product claims of a novel American football helmet liner component. Sport. Technol. 2011, 4, 65–76.
+[CrossRef]
+51.
+Bartsch, A.; Benzel, E.; Miele, V.; Prakash, V. Impact test comparisons of 20th and 21st century American football helmets. J.
+Neurosurg. 2012, 116, 222–233. [CrossRef]
+52.
+Cournoyer, J.; Post, A.; Rousseau, P.; Hoshizaki, B. The ability of American football helmets to manage linear acceleration with
+repeated high-energy impacts. J. Athl. Train. 2016, 51, 258. [CrossRef]
+
+
+===== PAGE 27 =====
+
+Sensors 2023, 23, 3538
+27 of 31
+53.
+Krzeminski, D.; Fernando, B.; Curtzwiler, G.; Gould, T.; Piland, S.; Rawlins, J. Repetitive impact exposure and characterization of
+stress-whitening of an American football helmet outer shell material. Polym. Test. 2016, 55, 190–203. [CrossRef]
+54.
+Rush, G.A.; Prabhu, R.; Rush III, G.A.; Williams, L.N.; Horstemeyer, M. Modiﬁed drop tower impact tests for American football
+helmets. JoVE (J. Vis. Exp.) 2017, 120, e53929.
+55.
+Bailey, A.; Funk, J.; Lessley, D.; Sherwood, C.; Crandall, J.; Neale, W.; Rose, N. Validation of a videogrammetry technique for
+analysing American football helmet kinematics. Sport. Biomech. 2020, 19, 678–700. [CrossRef]
+56.
+Cecchi, N.J.; Oros, T.J.; Ringhofer, J.J.; Monroe, D.C. Comparison of head impact attenuation capabilities between a standard
+American football helmet and novel protective equipment that couples a helmet and shoulder pads. Sport. Eng. 2019, 22, 16.
+[CrossRef]
+57.
+Bailey, A.M.; McMurry, T.L.; Cormier, J.M.; Funk, J.R.; Crandall, J.R.; Mack, C.D.; Myers, B.S.; Arbogast, K.B. Comparison of
+laboratory and on-ﬁeld performance of American football helmets. Ann. Biomed. Eng. 2020, 48, 2531–2541. [CrossRef] [PubMed]
+58.
+Bailey, A.M.; Sanchez, E.J.; Park, G.; Gabler, L.F.; Funk, J.R.; Crandall, J.R.; Wonnacott, M.; Withnall, C.; Myers, B.S.; Arbogast, K.B.
+Development and evaluation of a test method for assessing the performance of American football helmets. Ann. Biomed. Eng.
+2020, 48, 2566–2579. [CrossRef]
+59.
+Bailey, A.M.; Sherwood, C.P.; Funk, J.R.; Crandall, J.R.; Carter, N.; Hessel, D.; Beier, S.; Neale, W. Characterization of concussive
+events in professional American football using videogrammetry. Ann. Biomed. Eng. 2020, 48, 2678–2690. [CrossRef]
+60.
+Funk, J.R.; Jadischke, R.; Bailey, A.; Crandall, J.; McCarthy, J.; Arbogast, K.; Myers, B. Laboratory reconstructions of concussive
+helmet-to-helmet impacts in the National Football League. Ann. Biomed. Eng. 2020, 48, 2652–2666. [CrossRef]
+61.
+Kent, R.; Forman, J.; Bailey, A.M.; Funk, J.; Sherwood, C.; Crandall, J.; Arbogast, K.B.; Myers, B.S. The biomechanics of concussive
+helmet-to-ground impacts in the National Football League. J. Biomech. 2020, 99, 109551. [CrossRef] [PubMed]
+62.
+Bailey, A.M.; Funk, J.R.; Crandall, J.R.; Myers, B.S.; Arbogast, K.B. Laboratory evaluation of shell add-on products for American
+football helmets for professional linemen. Ann. Biomed. Eng. 2021, 49, 2747–2759. [CrossRef] [PubMed]
+63.
+Hanna, B.; Adams, R.; Townsend, S.; Robinson, M.; Soe, S.; Stewart, M.; Burek, R.; Theobald, P. Auxetic metamaterial optimisation
+for head impact mitigation in American football. Int. J. Impact Eng. 2021, 157, 103991. [CrossRef]
+64.
+Ghazi, K.; Begonia, M.; Rowson, S.; Ji, S. American football helmet effectiveness against a strain-based concussion mechanism.
+Ann. Biomed. Eng. 2022, 50, 1498–1509. [CrossRef]
+65.
+Duma, S.M.; Manoogian, S.J.; Bussone, W.R.; Brolinson, P.G.; Goforth, M.W.; Donnenwerth, J.J.; Greenwald, R.M.; Chu, J.J.; Crisco,
+J.J. Analysis of real-time head accelerations in collegiate football players. Clin. J. Sport Med. 2005, 15, 3–8. [CrossRef]
+66.
+Brolinson, P.G.; Manoogian, S.; McNeely, D.; Goforth, M.; Greenwald, R.; Duma, S. Analysis of linear head accelerations from
+collegiate football impacts. Curr. Sport. Med. Rep. 2006, 5, 23–28. [CrossRef]
+67.
+Guskiewicz, K.M.; Mihalik, J.P.; Shankar, V.; Marshall, S.W.; Crowell, D.H.; Oliaro, S.M.; Ciocca, M.F.; Hooker, D.N. Measurement
+of head impacts in collegiate football players: Relationship between head impact biomechanics and acute clinical outcome after
+concussion. Neurosurgery 2007, 61, 1244–1253. [CrossRef]
+68.
+McCaffrey, M.A.; Mihalik, J.P.; Crowell, D.H.; Shields, E.W.; Guskiewicz, K.M. Measurement of head impacts in collegiate football
+players: Clinical measures of concussion after high-and low-magnitude impacts. Neurosurgery 2007, 61, 1236–1243. [CrossRef]
+[PubMed]
+69.
+Mihalik, J.P.; Bell, D.R.; Marshall, S.W.; Guskiewicz, K.M. Measurement of head impacts in collegiate football players: An
+investigation of positional and event-type differences. Neurosurgery 2007, 61, 1229–1235. [CrossRef] [PubMed]
+70.
+Rowson, S.; Brolinson, G.; Goforth, M.; Dietter, D.; Duma, S. Linear and angular head acceleration measurements in collegiate
+football. J. Biomech Eng. 2009, 131, 061016. [CrossRef]
+71.
+Gwin, J.T.; Chu, J.J.; Diamond, S.G.; Halstead, P.D.; Crisco, J.J.; Greenwald, R.M. An investigation of the NOCSAE linear impactor
+test method based on in vivo measures of head impact acceleration in American football. J. Biomech. Eng. 2010, 132, 011006.
+[CrossRef]
+72.
+Crisco, J.J.; Fiore, R.; Beckwith, J.G.; Chu, J.J.; Brolinson, P.G.; Duma, S.; McAllister, T.W.; Duhaime, A.C.; Greenwald, R.M.
+Frequency and location of head impact exposures in individual collegiate football players. J. Athl. Train. 2010, 45, 549–559.
+[CrossRef] [PubMed]
+73.
+Crisco, J.J.; Wilcox, B.J.; Beckwith, J.G.; Chu, J.J.; Duhaime, A.C.; Rowson, S.; Duma, S.M.; Maerlender, A.C.; McAllister, T.W.;
+Greenwald, R.M. Head impact exposure in collegiate football players. J. Biomech. 2011, 44, 2673–2678. [CrossRef] [PubMed]
+74.
+Funk, J.R.; Rowson, S.; Daniel, R.W.; Duma, S.M. Validation of concussion risk curves for collegiate football players derived from
+HITS data. Ann. Biomed. Eng. 2012, 40, 79–89. [CrossRef]
+75.
+Gysland, S.M.; Mihalik, J.P.; Register-Mihalik, J.K.; Trulock, S.C.; Shields, E.W.; Guskiewicz, K.M. The relationship between
+subconcussive impacts and concussion history on clinical measures of neurologic function in collegiate football players. Ann.
+Biomed. Eng. 2012, 40, 14–22. [CrossRef]
+76.
+Crisco, J.J.; Wilcox, B.J.; Machan, J.T.; McAllister, T.W.; Duhaime, A.C.; Duma, S.M.; Rowson, S.; Beckwith, J.G.; Chu, J.J.;
+Greenwald, R.M. Magnitude of head impact exposures in individual collegiate football players. J. Appl. Biomech. 2012, 28,
+174–183. [CrossRef] [PubMed]
+77.
+Harpham, J.A.; Mihalik, J.P.; Littleton, A.C.; Frank, B.S.; Guskiewicz, K.M. The effect of visual and sensory performance on head
+impact biomechanics in college football players. Ann. Biomed. Eng. 2014, 42, 1–10. [CrossRef]
+
+
+===== PAGE 28 =====
+
+Sensors 2023, 23, 3538
+28 of 31
+78.
+Liao, S.; Lynall, R.C.; Mihalik, J.P. The Effect of Head Impact Location on Day of Diagnosed Concussion in College Football. Med.
+Sci. Sport. Exerc. 2016, 48, 1239–1243. [CrossRef] [PubMed]
+79.
+Campolettano, E.T.; Rowson, S.; Duma, S.M.; Stemper, B.; Shah, A.; Harezlak, J.; Riggen, L.D.; Mihalik, J.; Brooks, A.; Cameron, K.;
+et al. Factors affecting head impact exposure in college football practices: A multi-institutional study. Ann. Biomed. Eng. 2019, 47,
+2086–2093. [CrossRef] [PubMed]
+80.
+Stemper, B.D.; Shah, A.S.; Harezlak, J.; Rowson, S.; Duma, S.; Mihalik, J.P.; Riggen, L.D.; Brooks, A.; Cameron, K.L.; Giza, C.C.;
+et al. Repetitive head impact exposure in college football following an NCAA rule change to eliminate two-a-day preseason
+practices: A study from the NCAA-DoD CARE Consortium. Ann. Biomed. Eng. 2019, 47, 2073–2085. [CrossRef]
+81.
+Mihalik, J.P.; Chandran, A.; Powell, J.R.; Roby, P.R.; Guskiewicz, K.M.; Stemper, B.D.; Shah, A.S.; Rowson, S.; Duma, S.; Harezlak,
+J.; et al. Do head injury biomechanics predict concussion clinical recovery in college American football players? Ann. Biomed.
+Eng. 2020, 48, 2555–2565. [CrossRef]
+82.
+McCrea, M.A.; Shah, A.; Duma, S.; Rowson, S.; Harezlak, J.; McAllister, T.W.; Broglio, S.P.; Giza, C.C.; Goldman, J.; Cameron, K.L.;
+et al. Opportunities for prevention of concussion and repetitive head impact exposure in college football players: A Concussion
+Assessment, Research, and Education (CARE) Consortium study. JAMA Neurol. 2021, 78, 346–350. [CrossRef]
+83.
+Camarillo, D.B.; Shull, P.B.; Mattson, J.; Shultz, R.; Garza, D. An instrumented mouthguard for measuring linear and angular
+head impact kinematics in American football. Ann. Biomed. Eng. 2013, 41, 1939–1949. [CrossRef]
+84.
+Reynolds, B.B.; Patrie, J.; Henry, E.J.; Goodkin, H.P.; Broshek, D.K.; Wintermark, M.; Druzgal, T.J. Practice type effects on head
+impact in collegiate football. J. Neurosurg. 2016, 124, 501–510. [CrossRef]
+85.
+Kawata, K.; Rubin, L.H.; Takahagi, M.; Lee, J.H.; Sim, T.; Szwanki, V.; Bellamy, A.; Tierney, R.; Langford, D. Subconcussive
+impact-dependent increase in plasma S100β levels in collegiate football players. J. Neurotrauma 2017, 34, 2254–2260. [CrossRef]
+86.
+Kawata, K.; Rubin, L.H.; Wesley, L.; Lee, J.H.; Sim, T.; Takahagi, M.; Bellamy, A.; Tierney, R.; Langford, D. Acute changes in
+plasma total tau levels are independent of subconcussive head impacts in college football players. J. Neurotrauma 2018, 35,
+260–266. [CrossRef]
+87.
+Rubin, L.H.; Tierney, R.; Kawata, K.; Wesley, L.; Lee, J.H.; Blennow, K.; Zetterberg, H.; Langford, D. NFL blood levels are
+moderated by subconcussive impacts in a cohort of college football players. Brain Inj. 2019, 33, 456–462. [CrossRef]
+88.
+Gabler, L.F.; Huddleston, S.H.; Dau, N.Z.; Lessley, D.J.; Arbogast, K.B.; Thompson, X.; Resch, J.E.; Crandall, J.R. On-ﬁeld
+performance of an instrumented mouthguard for detecting head impacts in American football. Ann. Biomed. Eng. 2020, 48,
+2599–2612. [CrossRef]
+89.
+Tierney, G.J.; Kuo, C.; Wu, L.; Weaving, D.; Camarillo, D. Analysis of head acceleration events in collegiate-level American
+football: A combination of qualitative video analysis and in-vivo head kinematic measurement. J. Biomech. 2020, 110, 109969.
+[CrossRef]
+90.
+Gabler, L.F.; Dau, N.Z.; Park, G.; Miles, A.; Arbogast, K.B.; Crandall, J.R. Development of a low-power instrumented mouthpiece
+for directly measuring head acceleration in American football. Ann. Biomed. Eng. 2021, 49, 2760–2776. [CrossRef]
+91.
+Liu, Y.; Domel, A.G.; Cecchi, N.J.; Rice, E.; Callan, A.A.; Raymond, S.J.; Zhou, Z.; Zhan, X.; Li, Y.; Zeineh, M.M.; et al. Time
+window of head impact kinematics measurement for calculation of brain strain and strain rate in American football. Ann. Biomed.
+Eng. 2021, 49, 2791–2804. [CrossRef] [PubMed]
+92.
+Post, A.; Oeur, A.; Hoshizaki, B.; Gilchrist, M.D. An examination of American football helmets using brain deformation metrics
+associated with concussion. Mater. Des. 2013, 45, 653–662. [CrossRef]
+93.
+Post, A.; Oeur, A.; Walsh, E.; Hoshizaki, B.; Gilchrist, M.D. A centric/non-centric impact protocol and ﬁnite element model
+methodology for the evaluation of American football helmets to evaluate risk of concussion. Comput. Methods Biomech. Biomed.
+Eng. 2014, 17, 1785–1800. [CrossRef] [PubMed]
+94.
+Aomura, S.; Zhang, Y.; Nakadate, H.; Koyama, T.; Nishimura, A. Brain injury risk estimation of collegiate football player based
+on game video of concussion suspected accident. J. Biomech. Sci. Eng. 2016, 11, 16–00393. [CrossRef]
+95.
+Jin, X.; Feng, Z.; Mika, V.; Li, H.; Viano, D.C.; Yang, K.H. The role of neck muscle activities on the risk of mild traumatic brain
+injury in American football. J. Biomech. Eng. 2017, 139, 101002. [CrossRef]
+96.
+Giudice, J.S.; Park, G.; Kong, K.; Bailey, A.; Kent, R.; Panzer, M.B. Development of open-source dummy and impactor models for
+the assessment of American football helmet ﬁnite element models. Ann. Biomed. Eng. 2019, 47, 464–474. [CrossRef] [PubMed]
+97.
+Post, A.; Kendall, M.; Cournoyer, J.; Karton, C.; Oeur, R.A.; Dawson, L.; Hoshizaki, T.B. Brain tissue analysis of impacts to
+American football helmets. Comput. Methods Biomech. Biomed. Eng. 2018, 21, 264–277. [CrossRef] [PubMed]
+98.
+Bustamante, M.; Bruneau, D.; Barker, J.; Gierczycka, D.; Coralles, M.; Cronin, D. Component-level ﬁnite element model and
+validation for a modern American football helmet. J. Dyn. Behav. Mater. 2019, 5, 117–131. [CrossRef]
+99.
+Giudice, J.S.; Caudillo, A.; Mukherjee, S.; Kong, K.; Park, G.; Kent, R.; Panzer, M.B. Finite element model of a deformable
+American football helmet under impact. Ann. Biomed. Eng. 2020, 48, 1524–1539. [CrossRef] [PubMed]
+100. Mortensen, J.D.; Vasavada, A.N.; Merryweather, A.S. Sensitivity analysis of muscle properties and impact parameters on head
+injury risk in American football. J. Biomech. 2020, 100, 109411. [CrossRef]
+101. Cournoyer, J.; Hoshizaki, T.B. Biomechanical comparison of concussions with and without a loss of consciousness in elite
+American football: Implications for prevention. Sport. Biomech. 2019, 20, 751–767. [CrossRef]
+102. Dymek, M.; Ptak, M.; Ratajczak, M.; Fernandes, F.A.; Kwiatkowski, A.; Wilhelm, J. Analysis of HIC and hydrostatic pressure in
+the human head during NOCSAE tests of American football helmets. Brain Sci. 2021, 11, 287. [CrossRef]
+
+
+===== PAGE 29 =====
+
+Sensors 2023, 23, 3538
+29 of 31
+103. Zimmerman, K.; Kim, J.; Karton, C.; Lochhead, L.; Sharp, D.; Hoshizaki, T.; Ghajari, M. Player position in American football
+inﬂuences the magnitude of mechanical strains produced in the location of chronic traumatic encephalopathy pathology: A
+computational modelling study. J. Biomech. 2021, 118, 110256. [CrossRef]
+104. Coker, T.P.; Arnold, J.A.; Weber, D.L. Traumatic lesions of the metatarsophalangeal joint of the great toe in athletes. Am. J. Sport.
+Med. 1978, 6, 326–334. [CrossRef]
+105. Crandall, J.; Frederick, E.C.; Kent, R.; Lessley, D.J.; Sherwood, C. Forefoot bending stiffness of cleated American football shoes.
+Footwear Sci. 2015, 7, 139–148. [CrossRef]
+106. Lessley, D.J.; Crandall, J.; Frederick, E.C.; Kent, R.; Sherwood, C. Quantifying the forefoot bending stiffness of cleated American
+football shoes using the Football American Shoe Tester (FAST). Footwear Sci. 2016, 8, 65–74. [CrossRef]
+107. Wannop, J.W.; Schrier, N.; Worobets, J.; Stefanyshyn, D. Inﬂuence of forefoot bending stiffness on American football performance
+and metatarsophalangeal joint bending angle. Sport. Biomech. 2020, 1–11. [CrossRef]
+108. Hershman, E.B.; Anderson, R.; Bergfeld, J.A.; Bradley, J.P.; Coughlin, M.J.; Johnson, R.J.; Spindler, K.P.; Wojtys, E.; Powell, J.W.;
+Injury, N.F.L.; et al. An analysis of speciﬁc lower extremity injury rates on grass and FieldTurf playing surfaces in National
+Football League Games: 2000–2009 seasons. Am. J. Sport. Med. 2012, 40, 2200–2205. [CrossRef]
+109. Kent, R.; Forman, J.L.; Crandall, J.; Lessley, D. The mechanical interactions between an American football cleat and playing
+surfaces in-situ at loads and rates generated by elite athletes: A comparison of playing surfaces. Sport. Biomech. 2015, 14, 1–17.
+[CrossRef] [PubMed]
+110. Kent, R.; Forman, J.L.; Lessley, D.; Crandall, J. The mechanics of American football cleats on natural grass and inﬁll-type artiﬁcial
+playing surfaces with loads relevant to elite athletes. Sport. Biomech. 2015, 14, 246–257. [CrossRef] [PubMed]
+111. Kent, R.; Yoder, J.; O’Cain, C.M.; Spratley, E.M.; Arbogast, K.B.; Sorochan, J.; McNitt, A.; Serensits, T. Force-limiting and the
+mechanical response of natural turfgrass used in the National Football League: A step toward the elimination of differential
+lower limb injury risk on synthetic turf. J. Biomech. 2021, 127, 110670. [CrossRef]
+112. Stefanyshyn, D.J.; Nigg, B.M. Mechanical energy contribution of the metatarsophalangeal joint to running and sprinting. J.
+Biomech. 1997, 30, 1081–1085. [CrossRef] [PubMed]
+113. Rash, G.S.; Shapiro, R. A three-dimensional dynamic analysis of the quarterback’s throwing motion in American football. J. Appl.
+Biomech. 1995, 11, 443–459. [CrossRef]
+114. Riley, P.O.; Kent, R.W.; Dierks, T.A.; Lievers, W.B.; Frimenko, R.E.; Crandall, J.R. Foot kinematics and loading of professional
+athletes in American football-speciﬁc tasks. Gait Posture 2013, 38, 563–569. [CrossRef]
+115. Deneweth, J.M.; Pomeroy, S.M.; Russell, J.R.; McLean, S.G.; Zernicke, R.F.; Bedi, A.; Goulet, G.C. Position-speciﬁc hip and knee
+kinematics in NCAA football athletes. Orthop. J. Sport. Med. 2014, 2, 2325967114534591. [CrossRef] [PubMed]
+116. Brophy, R.H.; Rodeo, S.A.; Barnes, R.P.; Powell, J.W.; Warren, R.F. Knee Articular Cartilage Injuries in the National Football
+League–Epidemiology and Treatment Approach by Team Physicians. J. Knee Surg. 2009, 22, 331–338. [CrossRef]
+117. Nepple, J.J.; Wright, R.W.; Matava, M.J.; Brophy, R.H. Full-thickness knee articular cartilage defects in national football league
+combine athletes undergoing magnetic resonance imaging: Prevalence, location, and association with previous surgery. Arthrosc.
+J. Arthrosc. Relat. Surg. 2012, 28, 798–806. [CrossRef]
+118. Lambach, R.L.; Young, J.W.; Flanigan, D.C.; Siston, R.A.; Chaudhari, A.M. Knee joint loading during lineman-speciﬁc movements
+in American football players. J. Appl. Biomech. 2015, 31, 142–148. [CrossRef] [PubMed]
+119. Bonnechere, B.; Beyer, B.; Rooze, M.; Van Sint, J.S. What is the safest sprint starting position for american football players? J.
+Sport. Sci. Med. 2014, 13, 423.
+120. Sinclair, J.; Rooney, E.; Naemi, R.; Atkins, S.; Chockalingam, N. Effects of footwear variations on three-dimensional kinematics
+and tibial accelerations of speciﬁc movements in American football. J. Mech. Med. Biol. 2017, 17, 1750026. [CrossRef]
+121. Goff, J.E. A review of recent research into aerodynamics of sport projectiles. Sport. Eng. 2013, 16, 137–154. [CrossRef]
+122. Guzman, C.; Brownell, C.; Kommer, E.M. The Magnus effect and the American football. Sport. Eng. 2016, 19, 13–20. [CrossRef]
+123. Pfeifer, C.M.; Gay, T.J.; Hawks, J.A.; Farritor, S.M.; Burnﬁeld, J.M. Investigation of toppling ball ﬂight in American football with a
+mechanical ﬁeld-goal kicker. Sport. Eng. 2018, 21, 95–102. [CrossRef]
+124. Hollaus, B.; Stabinger, S.; Mehrle, A.; Raschner, C. Using wearable sensors and a convolutional neural network for catch detection
+in American football. Sensors 2020, 20, 6722. [CrossRef]
+125. Laudner, K.G. Upper extremity sensorimotor control among collegiate football players. J. Strength Cond. Res. 2012, 26, 672–676.
+[CrossRef]
+126. Pontillo, M.; Spinelli, B.A.; Sennett, B.J. Prediction of in-season shoulder injury from preseason testing in division I collegiate
+football players. Sport. Health 2014, 6, 497–503. [CrossRef] [PubMed]
+127. Wilkerson, G.B.; Giles, J.L.; Seibel, D.K. Prediction of core and lower extremity strains and sprains in collegiate football players: A
+preliminary study. J. Athl. Train. 2012, 47, 264–272. [CrossRef]
+128. Butler, R.J.; Lehr, M.E.; Fink, M.L.; Kiesel, K.B.; Plisky, P.J. Dynamic balance performance and noncontact lower extremity injury
+in college football players: An initial study. Sport. Health 2013, 5, 417–422. [CrossRef] [PubMed]
+129. Honaker, J.A.; Criter, R.E.; Patterson, J.N.; Jones, S.M. Gaze stabilization test asymmetry score as an indicator of previous
+concussion in a cohort of collegiate football players. Clin. J. Sport Med. 2015, 25, 361–366. [CrossRef]
+130. Wilkerson, G.B.; Colston, M.A. A reﬁned prediction model for core and lower extremity sprains and strains among collegiate
+football players. J. Athl. Train. 2015, 50, 643–650. [CrossRef] [PubMed]
+
+
+===== PAGE 30 =====
+
+Sensors 2023, 23, 3538
+30 of 31
+131. Dubose, D.F.; Herman, D.C.; Jones, D.L.; Tillman, S.M.; Clugston, J.R.; Pass, A.; Hernandez, J.A.; Vasilopoulos, T.; Horodyski, M.;
+Chmielewski, T.L. Lower extremity stiffness changes following concussion in collegiate football players. Med. Sci. Sport. Exerc.
+2017, 49, 167. [CrossRef] [PubMed]
+132. Luedke, L.E.; Geisthardt, T.W.; Rauh, M.J. Y-balance test performance does not determine non-contact lower quadrant injury in
+collegiate american football players. Sports 2020, 8, 27. [CrossRef]
+133. Binkley, H.M.; Beckett, J.; Casa, D.J.; Kleiner, D.M.; Plummer, P.E. National Athletic Trainers’ Association position statement:
+exertional heat illnesses. J. Athl. Train. 2002, 37, 329.
+134. Gamage, P.J.; Fortington, L.V.; Finch, C.F. Epidemiology of exertional heat illnesses in organised sports: A systematic review. J.
+Sci. Med. Sport 2020, 23, 701–709. [CrossRef]
+135. Yeargin, S.W.; Casa, D.J.; Armstrong, L.E.; Watson, G.; Judelson, D.A.; Psathas, E.; Sparrow, S.L. Heat acclimatization and
+hydration status of American football players during initial summer workouts. J. Strength Cond. Res. 2006, 20, 463–470.
+136. Hitchcock, K.M.; Millard-Stafford, M.L.; Phillips, J.M.; Snow, T.K. Metabolic and thermoregulatory responses to a simulated
+American football practice in the heat. J. Strength Cond. Res. 2007, 21, 710.
+137. Armstrong, L.E.; Johnson, E.C.; Casa, D.J.; Ganio, M.S.; McDermott, B.P.; Yamamoto, L.M.; Lopez, R.M.; Emmanuel, H. The
+American football uniform: Uncompensable heat stress and hyperthermic exhaustion. J. Athl. Train. 2010, 45, 117–127. [CrossRef]
+[PubMed]
+138. Johnson, E.C.; Ganio, M.S.; Lee, E.C.; Lopez, R.M.; McDermott, B.P.; Casa, D.J.; Maresh, C.M.; Armstrong, L.E. Perceptual
+responses while wearing an American football uniform in the heat. J. Athl. Train. 2010, 45, 107–116. [CrossRef] [PubMed]
+139. Hagen, J.; Himmler, A.; Clark, J.; Ramadan, J.; Stone, J.; Divine, J.; Mangine, R. Test and Evaluation of Heart Rate Derived Core
+Temperature Algorithms for Use in NCAA Division I Football Athletes. J. Funct. Morphol. Kinesiol. 2020, 5, 46. [CrossRef]
+140. Wardenaar, F.C.; Vento, K.A.; Ortega-Santos, C.P.; Connolly, J.; Vanos, J.K. The impact of different playing surfaces on physiological
+parameters in collegiate DI American football athletes. Int. J. Sport. Sci. Coach. 2022, 17479541221089748. [CrossRef]
+141. Launstein, E.D.; Miller, K.C.; O’Connor, P.; Adams, W.M.; Abrego, M.L. American football uniforms elicit thermoregulatory
+failure during a heat tolerance test. Temperature 2021, 8, 245–253. [CrossRef] [PubMed]
+142. Miller, K.C.; Adams, W.M. Common body temperature sites provide invalid measures of body core temperature in hyperthermic
+humans wearing American football uniforms. Temperature 2021, 8, 166–175. [CrossRef]
+143. Deren, T.M.; Coris, E.E.; Casa, D.J.; DeMartini, J.K.; Bain, A.R.; Walz, S.M.; Jay, O. Maximum heat loss potential is lower in
+football linemen during an NCAA summer training camp because of lower self-generated air ﬂow. J. Strength Cond. Res. 2014, 28,
+1656–1663. [CrossRef]
+144. DeMartini, J.K.; Martschinske, J.L.; Casa, D.J.; Lopez, R.M.; Ganio, M.S.; Walz, S.M.; Coris, E.E. Physical demands of National
+Collegiate Athletic Association Division I football players during preseason training in the heat. J. Strength Cond. Res. 2011, 25,
+2935–2943. [CrossRef]
+145. Wellman, A.D.; Coad, S.C.; Goulet, G.C.; McLellan, C.P. Quantiﬁcation of competitive game demands of NCAA division I college
+football players using global positioning systems. J. Strength Cond. Res. 2016, 30, 11–19. [CrossRef]
+146. Wilkerson, G.B.; Gupta, A.; Allen, J.R.; Keith, C.M.; Colston, M.A. Utilization of practice session average inertial load to quantify
+college football injury risk. J. Strength Cond. Res. 2016, 30, 2369–2374. [CrossRef]
+147. Govus, A.D.; Coutts, A.; Dufﬁeld, R.; Murray, A.; Fullagar, H. Relationship between pretraining subjective wellness measures,
+player load, and rating-of-perceived-exertion training load in American college football. Int. J. Sport. Physiol. Perform. 2018, 13,
+95–101. [CrossRef] [PubMed]
+148. Sanders, G.J.; Roll, B.; Peacock, C.A. Maximum distance and high-speed distance demands by position in NCAA Division I
+collegiate football games. J. Strength Cond. Res. 2017, 31, 2728–2733. [CrossRef] [PubMed]
+149. Wellman, A.D.; Coad, S.C.; Flynn, P.J.; Climstein, M.; McLellan, C.P. Movement demands and perceived wellness associated with
+preseason training camp in NCAA Division I college football players. J. Strength Cond. Res. 2017, 31, 2704–2718. [CrossRef]
+150. Wellman, A.D.; Coad, S.C.; Goulet, G.C.; McLellan, C.P. Quantiﬁcation of accelerometer derived impacts associated with
+competitive games in National Collegiate Athletic Association Division I college football players. J. Strength Cond. Res. 2017, 31,
+330–338. [CrossRef] [PubMed]
+151. Wellman, A.D.; Coad, S.C.; Flynn, P.J.; Siam, T.K.; McLellan, C.P. Comparison of preseason and in-season practice and game
+loads in National Collegiate Athletic Association division I football players. J. Strength Cond. Res. 2019, 33, 1020–1027. [CrossRef]
+[PubMed]
+152. Wellman, A.D.; Coad, S.C.; Flynn, P.J.; Siam, T.K.; McLellan, C.P. Perceived wellness associated with practice and competition in
+National Collegiate Athletic Association Division I football players. J. Strength Cond. Res. 2019, 33, 112–124. [CrossRef]
+153. Flatt, A.A.; Esco, M.R.; Allen, J.R.; Robinson, J.B.; Earley, R.L.; Fedewa, M.V.; Bragg, A.; Keith, C.M.; Wingo, J.E. Heart rate
+variability and training load among national collegiate athletic association division 1 college football players throughout spring
+camp. J. Strength Cond. Res. 2018, 32, 3127–3134. [CrossRef]
+154. Flatt, A.A.; Wilkerson, G.B.; Allen, J.R.; Keith, C.M.; Esco, M.R. Daily heart rate variability before and after concussion in an
+American college football player. Sports 2019, 7, 97. [CrossRef]
+155. Sampson, J.A.; Murray, A.; Williams, S.; Halseth, T.; Hanisch, J.; Golden, G.; Fullagar, H. Injury risk-workload associations in
+NCAA American college football. J. Sci. Med. Sport 2018, 21, 1215–1220. [CrossRef]
+
+
+===== PAGE 31 =====
+
+Sensors 2023, 23, 3538
+31 of 31
+156. Sanders, G.J.; Roll, B.; Peacock, C.A.; Kollock, R.O. Maximum movement workloads and high-intensity workload demands by
+position in NCAA Division I Collegiate Football. J. Strength Cond. Res. 2020, 34, 1974–1981. [CrossRef]
+157. Ward, P.A.; Ramsden, S.; Coutts, A.J.; Hulton, A.T.; Drust, B. Positional differences in running and nonrunning activities during
+elite american football training. J. Strength Cond. Res. 2018, 32, 2072–2084. [CrossRef] [PubMed]
+158. Bayliff, G.E.; Jacobson, B.H.; Moghaddam, M.; Estrada, C. Global Positioning System monitoring of selected physical demands of
+NCAA division I football players during games. J. Strength Cond. Res. 2019, 33, 1185–1191. [CrossRef]
+159. Flatt, A.A.; Esco, M.R.; Allen, J.R.; Robinson, J.B.; Bragg, A.; Keith, C.M.; Fedewa, M.V.; Earley, R.L. Cardiac-autonomic responses
+to in-season training among division-1 college football players. J. Strength Cond. Res. 2020, 34, 1649–1656. [CrossRef] [PubMed]
+160. Murray, A.; Buttﬁeld, A.; Simpkin, A.; Sproule, J.; Turner, A.P. Variability of within-step acceleration and daily wellness
+monitoring in Collegiate American Football. J. Sci. Med. Sport 2019, 22, 488–493. [CrossRef]
+161. Sampson, J.A.; Murray, A.; Williams, S.; Sullivan, A.; Fullagar, H.H. Subjective wellness, acute: Chronic workloads, and injury
+risk in college football. J. Strength Cond. Res. 2019, 33, 3367–3373. [CrossRef]
+162. Li, R.T.; Salata, M.J.; Rambhia, S.; Sheehan, J.; Voos, J.E. Does overexertion correlate with increased injury? The relationship
+between player workload and soft tissue injury in professional American football players using wearable technology. Sport.
+Health 2020, 12, 66–73. [CrossRef] [PubMed]
+163. Shelly, Z.; Burch, R.F.; Tian, W.; Strawderman, L.; Piroli, A.; Bichey, C. Using K-means clustering to create training groups for elite
+American football student-athletes based on game demands. Int. J. Kinesiol. Sport. Sci. 2020, 8, 47–63. [CrossRef]
+164. Early, K.S.; Lemoine, N.P.; Simoneaux, A.; Mullenix, S.; Marucci, J.; MacLellan, M.J.; Johannsen, N.M. Positional Differences in
+Pre-Season Scrimmage Performance of Division I Collegiate Football Players. Sensors 2021, 21, 769. [CrossRef]
+165. Flatt, A.A.; Allen, J.R.; Keith, C.M.; Martinez, M.W.; Esco, M.R. Season-long heart-rate variability tracking reveals autonomic
+imbalance in American college football players. Int. J. Sport. Physiol. Perform. 2021, 16, 1834–1843. [CrossRef]
+166. Jagim, A.R.; Wright, G.A.; Camic, C.L.; Kisiolek, J.N.; Luedke, J.; Oliver, J.M.; Fischer, K.M.; Jones, M.T. Relationship between
+training load and recovery in collegiate American football players during pre-season training. Sci. Med. Footb. 2021, 5, 330–338.
+[CrossRef]
+167. Mamon, M.A.; Olthof, S.B.; Burns, G.T.; Lepley, A.S.; Kozloff, K.M.; Zernicke, R.F. Position-Speciﬁc Physical Workload Intensities
+in American Collegiate Football Training. J. Strength Cond. Res. 2022, 36, 420–426. [CrossRef] [PubMed]
+168. Sobolewski, E.J. The relationships between internal and external load measures for Division I college football practice. Sports
+2020, 8, 165. [CrossRef]
+169. Prasanth, H.; Caban, M.; Keller, U.; Courtine, G.; Ijspeert, A.; Vallery, H.; Von Zitzewitz, J. Wearable sensor-based real-time gait
+detection: A systematic review. Sensors 2021, 21, 2727. [CrossRef] [PubMed]
+170. Mason, R.; Pearson, L.T.; Barry, G.; Young, F.; Lennon, O.; Godfrey, A.; Stuart, S. Wearables for Running Gait Analysis: A
+Systematic Review. Sport. Med. 2022, 53, 241–268. [CrossRef]
+171. Marinucci, D.; Sbrollini, A.; Marcantoni, I.; Morettini, M.; Swenne, C.A.; Burattini, L. Artiﬁcial neural network for atrial ﬁbrillation
+identiﬁcation in portable devices. Sensors 2020, 20, 3570. [CrossRef]
+172. Orchard, J.J.; Orchard, J.W.; Raju, H.; La Gerche, A.; Puranik, R.; Semsarian, C. Comparison between a 6-lead smartphone ECG
+and 12-lead ECG in athletes. J. Electrocardiol. 2021, 66, 95–97. [CrossRef] [PubMed]
+173. Milosevic, B.; Benatti, S.; Farella, E. Design challenges for wearable EMG applications. In Proceedings of the Design, Automation
+& Test in Europe Conference & Exhibition (DATE), Lausanne, Switzerland, 27–31 March 2017; IEEE: New York, NY, USA, 2017;
+pp. 1432–1437.
+174. Phinyomark, A.; Khushaba, R.N.; Scheme, E. Feature extraction and selection for myoelectric control based on wearable EMG
+sensors. Sensors 2018, 18, 1615. [CrossRef]
+175. Nicolò, A.; Massaroni, C.; Schena, E.; Sacchetti, M. The importance of respiratory rate monitoring: From healthcare to sport and
+exercise. Sensors 2020, 20, 6396. [CrossRef] [PubMed]
+176. Onks, C.; Hall, D.; Ridder, T.; Idriss, Z.; Andrie, J.; Narayanan, R. The accuracy and predictability of micro Doppler radar
+signature projection algorithm measuring functional movement in NCAA athletes. Gait Posture 2021, 85, 96–102. [CrossRef]
+177. Senigagliesi, L.; Ciattaglia, G.; De Santis, A.; Gambi, E. People walking classiﬁcation using automotive radar. Electronics 2020,
+9, 588. [CrossRef]
+178. Senigagliesi, L.; Ciattaglia, G.; Gambi, E. Contactless walking recognition based on mmWave radar. In Proceedings of the 2020
+IEEE Symposium on Computers and Communications (ISCC), Rennes, France, 7–10 July 2020; IEEE: New York, NY, USA, 2020;
+pp. 1–4.
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.

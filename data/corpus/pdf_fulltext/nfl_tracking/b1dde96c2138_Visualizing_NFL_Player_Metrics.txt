@@ -1,0 +1,82 @@
+SOURCE: C:\Users\Garrett\Downloads\Visualizing NFL Player Metrics.pdf
+NAME: Visualizing NFL Player Metrics.pdf
+SHA256: b1dde96c213846ebb6c17c9d5b350bcb56f09194fb5450ed05b28fb6ef7f4487
+TOPIC: nfl_tracking
+PAGES_IN_MANIFEST: 1
+EXTRACTED_CHARS: 2545
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Visualizing NFL Player Metrics
+Abstract
+This project is dedicated to reshaping the 
+exploration of NFL player data [1]. Tailored for 
+sports analysts and fantasy football managers, 
+the goal is to deliver convenience through 
+seamless data navigation and precise filtering 
+through an interactive dashboard. In contrast 
+to the static formats found on the ESPN [2] and 
+NFL websites [3], this dynamic interface offers 
+interactive visualizations, empowering users to 
+effortlessly compare data. These comparisons 
+can be used to draw quick conclusions about 
+player performance.
+Author: Jayson Rhea, BA Mathematics
+Advisor: Harvey Alférez, PhD
+Email: {jrhea, harveya}@southern.edu
+School of Computing, Southern Adentist University, Collegedale, 
+TN 37310
+      Methodology
+1)
+Import Data: The data [1] used in this 
+project was found on Github. 
+Specifically the CSV file for NFL offense 
+data was used.
+2)
+Connect to Data: Connect to the data 
+source using Tableau [4].
+3)
+Construct Sheets: Tableau is used to 
+drag and drop dimensions and 
+measures to construct each 
+visualization.
+4)
+Add Filters: In each sheet, add filters 
+so that the user can set specific 
+parameters on the dataset.
+5)
+Complete dashboard: Add sheets to 
+dashboard.
+Dashboard Here:
+References:
+[1] https://github.com/minhnguyen14797/nfl-2021-data-extraction
+[2] https://www.espn.com/nfl/stats/_/season/2021/seasontype/2
+[3] https://www.nfl.com/stats/player-stats/category/passing/2021/post/all/passingyards/desc
+[4] https://www.tableau.com/
+Future Work
+The ultimate goal is to include additional positions like tight ends, kickers, and defensive players for a more comprehensive analysis. 
+Additionally, exploring week-by-week statistics will offer dynamic insights into player performance trends throughout the season. Our goal 
+is to continually enhance the platform, making it an essential resource for sports analysts and fantasy football enthusiasts seeking deeper 
+insights into NFL player statistics.
+Wide Receivers
+The chart above filters teams to the Los Angeles Rams and Green Bay Packers. The data is 
+refined to highlight players who have a minimum of 5 touchdowns and at least 30 targets.
+Running Backs
+This chart displays the 
+players who had at least 
+1,000 rushing yards and 6 
+touchdowns. Notice that 
+Joe Mixon outscored 
+players that made it into 
+the playoffs in the 
+touchdown category. 
+Quarterbacks
+This chart displays the 
+quarterbacks who 
+have a passer rating 
+of 90 or higher and 
+threw for at least 
+2,500 passing yards.

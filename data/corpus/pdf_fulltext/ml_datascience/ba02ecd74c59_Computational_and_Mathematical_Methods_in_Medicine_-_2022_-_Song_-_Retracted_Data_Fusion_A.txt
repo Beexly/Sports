@@ -1,0 +1,1472 @@
+SOURCE: C:\Users\Garrett\Downloads\Computational and Mathematical Methods in Medicine - 2022 - Song - Retracted  Data Fusion Algorithm for Myocardial.pdf
+NAME: Computational and Mathematical Methods in Medicine - 2022 - Song - Retracted  Data Fusion Algorithm for Myocardial.pdf
+SHA256: ba02ecd74c59bb7032e503ddbf4289c4b35cd6c42e5110d8c69a71ffd2035fb9
+TOPIC: ml_datascience
+PAGES_IN_MANIFEST: 14
+EXTRACTED_CHARS: 65698
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Retraction
+Retracted: Data Fusion Algorithm for Myocardial Proteomics and
+Its Research in Sports
+Computational and Mathematical Methods in Medicine
+Received 31 October 2023; Accepted 31 October 2023; Published 1 November 2023
+Copyright © 2023 Computational and Mathematical Methods in Medicine. This is an open access article distributed under the
+Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium,
+provided the original work is properly cited.
+This article has been retracted by Hindawi following an
+investigation undertaken by the publisher [1]. This investi-
+gation has uncovered evidence of one or more of the follow-
+ing indicators of systematic manipulation of the publication
+process:
+(1) Discrepancies in scope
+(2) Discrepancies in the description of the research
+reported
+(3) Discrepancies between the availability of data and
+the research described
+(4) Inappropriate citations
+(5) Incoherent, meaningless and/or irrelevant content
+included in the article
+(6) Peer-review manipulation
+The presence of these indicators undermines our conﬁ-
+dence in the integrity of the article’s content and we cannot,
+therefore, vouch for its reliability. Please note that this notice
+is intended solely to alert readers that the content of this arti-
+cle is unreliable. We have not investigated whether authors
+were aware of or involved in the systematic manipulation
+of the publication process.
+Wiley and Hindawi regrets that the usual quality checks
+did not identify these issues before publication and have
+since put additional measures in place to safeguard research
+integrity.
+We wish to credit our own Research Integrity and
+Research Publishing teams and anonymous and named
+external researchers and research integrity experts for con-
+tributing to this investigation.
+The corresponding author, as the representative of all
+authors, has been given the opportunity to register their
+agreement or disagreement to this retraction. We have kept
+a record of any response received.
+References
+[1] D. Song and X. Hu, “Data Fusion Algorithm for Myocardial
+Proteomics and Its Research in Sports,” Computational and
+Mathematical Methods in Medicine, vol. 2022, Article ID
+4049169, 13 pages, 2022.
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2023, Article ID 9864250, 1 page
+https://doi.org/10.1155/2023/9864250
+
+
+===== PAGE 2 =====
+
+RETRACTED
+Research Article
+Data Fusion Algorithm for Myocardial Proteomics and Its
+Research in Sports
+Ditao Song1 and Xiaoyong Hu
+2
+1College of Physical Education, Guangxi Science & Technology Normal University, Laibin, 546199 Guangxi, China
+2Institute of Physical Education, Guiyang College, Guiyang, 550005 Guizhou, China
+Correspondence should be addressed to Xiaoyong Hu; ty0043@gyu.edu.cn
+Received 24 November 2021; Revised 29 December 2021; Accepted 10 January 2022; Published 10 February 2022
+Academic Editor: Osamah Ibrahim Khalaf
+Copyright © 2022 Ditao Song and Xiaoyong Hu. This is an open access article distributed under the Creative Commons
+Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work
+is properly cited.
+Sport is a type of comprehensive activity that the human body consciously engages in to improve physical ﬁtness. Proteomics is a
+comprehensive technology dedicated to the study of all protein proﬁles expressed by a species, individual organ, tissue, or cell
+under speciﬁc conditions and speciﬁc times. Proteomics is a science that studies the protein composition of cells, tissues, or
+organisms and their changing laws with proteomics as the research object. Related technologies are now widely used in sports
+and other ﬁelds. The purpose of this article is to study myocardial proteomic technology and its application in sports. During
+the research process, the main methods used in this study are literature survey and controlled experiment. The results achieved
+and the problems in this ﬁeld, followed by selecting 30 SD rats into 3 groups for control experiments. The results of the study
+showed that among the three groups of rats, the left ventricular ejection fraction of the sham operation group was the highest,
+which was 7.7% and 4.6% higher than that of the operation group and the model group, respectively. The operation group had
+the highest left ventricular short axis shortening rate, and the left ventricle diastolic inner diameter is the longest. It can be
+seen that myocardial proteomics can accurately reﬂect the heart condition of rats. In addition, the length, diastolic velocity,
+and diastolic time of cardiomyocytes of the three groups of rats were diﬀerent. Among them, the cardiomyocytes of the
+operation group had the longest time and the longest diastolic time, which were 37.1% and 8.5% higher than those of the
+sham operation group and the model group.
+1. Introduction
+Sports are a comprehensive activity carried out by the human
+body consciously for improving physical ﬁtness. Sports will
+bring a series of stimulations to the human body, such as mus-
+cle and nerve stimulation. The study of molecular mechanisms
+related to sports stimulation is a new trend in the ﬁeld of exer-
+cise physiology that has caused the human body to respond
+and adapt in recent years. Sports will also cause a series of
+changes in the internal environment of the human body,
+which in turn aﬀects the expression of related genes in other
+tissues and the synthesis of related proteins before and after
+exercise. Proteomics studies the characteristic expression of
+proteins in various biological samples at a large scale, which
+can serve to search for disease-speciﬁc proteins and take the
+corresponding intervention and treatment methods before
+patients appear onset symptoms. In the era of big data, prote-
+omic data has undoubtedly become an important part of
+understanding the “whole” of life. Proteomic techniques and
+methods can be applied to explore the diﬀerences in the prote-
+ome of diﬀerent organs and tissues in the human body under
+physical exercise conditions and therefore have become an
+important way to study the human body’s response to exercise
+and the molecular biological mechanisms of exercise.
+In the clinical diagnosis and treatment of major human
+diseases such as cancer, Alzheimer’s disease, and diabetes,
+proteomic technology has very broad application prospects.
+It can also provide an important basis for the early diagnosis
+of related diseases, the discovery of drug targets, treatment,
+and prognosis.
+Hindawi
+Computational and Mathematical Methods in Medicine
+Volume 2022, Article ID 4049169, 13 pages
+https://doi.org/10.1155/2022/4049169
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 3 =====
+
+RETRACTED
+Proteomics is a comprehensive technology dedicated to
+the study of all proteins expressed by certain species, indi-
+viduals, organs, tissues, or cells under certain conditions
+and within a certain period of time. In 1941, two German
+scientists, Williams and Wilkin, ﬁrst proposed the concept
+of proteome, using this noun method to represent the con-
+stituent parts of cells, tissues, or biological proteins [1]. At
+present, proteomics has been widely used in many ﬁelds,
+and its research content mainly includes two aspects: the
+study of protein expression patterns and the study of prote-
+omic function patterns [2]. At present, its core technology
+mainly includes three types: two-dimensional electrophore-
+sis technology (2-DPACE), protein mass spectrometry, and
+protein identiﬁcation through database search. The core is
+mass spectrometry technology, which roughly means that
+after digesting a pure protein with trypsin, the peptide frag-
+ment is obtained according to its deﬂection and displace-
+ment in the electric ﬁeld to determine its molecular weight
+and charge, and then the characteristics of all peptide frag-
+ments are combined with the database. Knowing the protein
+for comparison, you can conﬁrm the identity of the protein.
+In this way, after detecting all proteins in a sample, the
+detailed information of the proteome of this sample can be
+obtained [3].The core is a mass spectrometry technology,
+which roughly means that after digesting a pure protein with
+trypsin, the peptide fragment is obtained according to its
+deﬂection and displacement in the electric ﬁeld to determine
+its molecular weight and charge, and then the characteristics
+of all peptide fragments are combined with the database.
+Knowing the protein for comparison, you can conﬁrm the
+identity of the protein. In this way, after detecting all pro-
+teins in a sample, the detailed information of the proteome
+of this sample can be obtained.
+This article discusses myocardial proteomics and its role
+in sports and related applications. In the process, I consulted
+a lot of related materials. Among them, Pollastri studied the
+changes in the hydration state of myocardial protein
+through
+the
+Bioelectrical
+Impedance
+Vector
+Analysis
+(BIVA) technology and evaluated its impact on the intensity
+of physical exercise. The results showed that changes in the
+myocardial proteome can eﬀectively reﬂect the intensity of
+physical exercise on the heart and human health [4]. In his
+research, Shi used high-throughput RNA-seq technology to
+study the mRNA of myocardial proteins, which conﬁrmed
+the eﬀectiveness of proteomics at the genetic level and
+expanded the application of proteomics technology in the
+ﬁeld of life sciences [5]. Neunh found in the study that the
+extension of blood signals can pass through the tight myo-
+cardium, which is a unique magnetic resonance (CMR)
+imaging marker for cardiac magnetic hypertrophy cardio-
+myopathy or benign congenital malformations. If CMR
+shows asymptomatic, this may damage to personal health,
+and the application of proteomic technology can more sen-
+sitively detect this signal [6]. Johnson used PAGE and quan-
+tiﬁed
+sulfated
+glycosaminoglycan
+content
+(SGAG)
+to
+determine the changes in cardiomyocytes in his research
+and then used ECM targeted quantitative concatemer’s
+(QCONCAT) to analyze by LC-SRM, using 83 representing
+48 diﬀerent proteins. A stable isotope labeled (SIL) peptide
+quantiﬁes the protein content of myocardium. Quantitative
+proteomics shows that most of the protein content is com-
+posed of various ﬁbril collagen components [7].The protein
+chip contains the following components: a base, the base
+has a whole array, a groove on the plate, and the spacer area
+of the hole on the groove slightly protrudes from the bottom
+plane of the groove; the reaction body: the reaction body is
+placed in the recess of the base in the tank, and the reaction
+body contains a protein reaction membrane; the reaction
+chamber: the reaction chamber has an array of holes and
+has a downwardly convex plane, and the convex plane is
+embedded in the groove of the base to ﬁx the reaction body
+on the base in the groove.
+In the study of myocardial proteomics and its applica-
+tion in sports, this article summarizes and analyzes a large
+number of previous research experiences and makes some
+innovations in research content and research methods,
+mainly as follows: the research mainly used the method of
+literature investigation to understand the results that have
+been achieved in the ﬁeld of proteomics, such as the detec-
+tion of doping in athletes and early warning of related dis-
+eases such as diabetes. With the advent of the genome era,
+proteomic research has become an important direction for
+the development of life sciences. Proteomic theory and tech-
+nology have begun to be applied to research related topics in
+the ﬁeld of sports science, and the mechanism of human
+response and adaptation to exercise plays a role. At the same
+time, the problems existing in the ﬁeld of proteomics, such
+as the eﬀectiveness of proteomics techniques such as quality
+preservation and the prospects of proteomics, as well as cer-
+tain explorations and experiments are also discussed. In
+addition, this rigorous method of controlled experiment is
+used in the experiment process to ensure the credibility of
+the research results from the technical level. Finally, this
+study uses SD rats as a model to explore the application of
+myocardial proteomics in the ﬁeld of sports for the ﬁrst time,
+providing new ideas for the exploration of proteomics
+applications.
+2. Theoretical Basis of Myocardial Proteomics
+and Its Role in Sports
+2.1. Introduction to the Study of Cardiac Proteomics. Myo-
+cardial protein is the main part of the heart structure and
+the direct executor of the pumping function. At the same
+time, myocardial protein is also an important basis for
+exercise capacity. Under exercise stress, the expression
+and conformation of proteins in myocardial tissue change
+with time and space [8]. Some scientists have used 2-de
+and maldi-t0f-ms techniques to study the left ventricular
+by statin in quiet and exercise-trained rats and found sig-
+niﬁcant diﬀerential expression of 20kDa Hsp20 and 3a-
+hydroxysteroid dehydrogenase [9]. After testing and using
+the same technique, it was found that, compared with the
+quiet control group, the increased exercise load after 6
+weeks of endurance exercise led to changes in the expres-
+sion of 26 protein points in the hypertrophic myocardium.
+In addition, Hsp20 in the myocardium increased signiﬁ-
+cantly after endurance exercise, and the phosphorylation
+2
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 4 =====
+
+RETRACTED
+of Hsp20 serine 16 (HSP20-PS16) increased. These studies
+have shown that endurance training during exercise helps
+to improve the expression and phosphorylation of Hsp20
+in cardiomyocytes. At present, the mechanism of the pro-
+tective eﬀect of the heat shock protein expression on car-
+diomyocytes during exercise is still unclear, and further
+experimental studies are needed.
+In diﬀerent exercise modes, the expression of myocardial
+proteome is not completely the same. Some scholars have
+used proteomic technology to study the left atrium, right
+atrium, and right ventricle of rats after treadmill exercise
+with diﬀerent intensities and patterns and identiﬁed the car-
+diac. A-myosin heavy chain, tropomyosin-1, and mannan
+proteins, some of which are target proteins, have not been
+involved in research in the ﬁeld of sports science. These dif-
+ferentially expressed proteins provide a certain experimental
+basis for further research on new target proteins with sport
+fatigue characteristics [10]. The highly selective enrichment
+of a speciﬁc target protein in a complex sample is of great
+signiﬁcance in the ﬁelds of life sciences, clinical testing, food
+safety, etc. Antibody technology, as the most classic and
+most mature target protein enrichment technology, is com-
+patible with myocardial protein, and the relationship
+between
+them
+is
+complementary.
+In
+addition,
+some
+researchers used 2-DE and MALDI-T0F-MS to increase
+the load of the left ventricular and right ventricular muscle
+proteome map of rats after treadmill exercise and found that
+the diﬀerential expression after exercise was more than 10
+times that of protein. Some of these identiﬁed proteins can
+be divided into mitochondrial oxidative metabolism, blood
+pressure regulation, signal transduction, and myocardial oxi-
+dative stress based on their characteristics.
+In recent years, some scientists have studied the left ven-
+tricular muscle of rats with myocardial infarction after 8
+weeks of endurance treadmill exercise through proteomics
+and western blotting and found that compared with the con-
+trol group, the left ventricular function of the experimental
+group of rats has a certain improvement. At the same time,
+it was found that the expression levels of three speciﬁc pro-
+teins have changed; that is, the voltage-dependent anion
+channel 2 (VDAC2) level has decreased. These changes
+may explain the improvement of myocardial function in rats
+and provide evidence for studying the molecular mechanism
+of exercise to improve cardiac function. The study of target
+proteins in the myocardium under exercise stress is of great
+signiﬁcance. Therefore, it can provide an experimental basis
+for the action and mechanism of myocardial exercise at the
+proteomics level. This discovery laid the foundation for the
+preliminary work and provided a reliable basis for further
+myocardial function research, provided new ideas for car-
+diac exercise in sports medicine, clinical medicine, etc., and
+has great medical signiﬁcance.
+2.2. Application of Proteomic Technology in Sports. A large
+number of experiments have proved that proteomic technol-
+ogy, as a key technology in the ﬁeld of life sciences, has
+broad development prospects in solving sports science-
+related problems, there have been researches that have made
+some progress in these aspects, and the progress is mainly
+concentrated in the following directions. First, the scientists
+used MALDI-TOF-MS mass spectrometry to study the pro-
+teome of the cardiac muscle of exercise-fatigue rats and
+identiﬁed 10 diﬀerent proteins, of which 2 proteins were
+upregulated and 8 proteins were downregulated [11].
+Among these proteins, the decrease of four proteins is
+directly or indirectly related to the body’s exercise fatigue,
+and the increase of only two proteins is clearly related to
+the degree of body fatigue. These ﬁndings will help people
+understand the molecular mechanisms of human fatigue
+after exercise. With the lack of protein in the body, muscle
+mass will gradually decrease, and fatigue is often felt; even
+if there is enough sleep, it cannot be relieved, and it is
+accompanied by unresponsiveness. Protein is the main com-
+ponent of hemoglobin. Studying the changes in the expres-
+sion of skeletal muscle proteome in rats with exercise-
+induced fatigue, it will be found that the expression of the
+protein myosin light chain solution and myosin light chain
+1 and the protein expression is composed of 9 including
+glyceraldehyde 3 phosphate dehydrogenase and creatine
+kinase MB chain, ATP-AMP converting enzyme, myosin
+heavy chain, and actin protein molecules. These ﬁndings will
+provide an important theoretical basis for studying the
+molecular mechanism of exercise-induced fatigue. The basic
+technical roadmap of proteomic research is shown in
+Figure 1.
+As can be seen from Figure 1, proteomic technologies
+include protein separation, protein puriﬁcation, protein
+identiﬁcation, and other protein technologies. Many of these
+technologies have been applied to human scientiﬁc research
+in sports and related ﬁelds, including gel electrophoresis,
+immunoassays and western blotting, enzyme-linked immu-
+noassay protein method and PCR technology, etc. PCR tech-
+nology generally refers to polymerase chain reaction.
+Polymerase chain reaction (PCR) is a molecular biology
+technology used to amplify and amplify speciﬁc DNA frag-
+ments. It can be regarded as a special DNA replication
+in vitro. The biggest feature of PCR is that it can greatly
+increase trace amounts of DNA. These methods have
+injected new vitality and ideas into the development of
+sports science. Some scholars have used gel electrophoresis
+technology to measure the expression of heat shock protein
+in rat cardiomyocytes after exercise at diﬀerent periods and
+intensities and found that exercise can cause the expression
+of heat shock protein HSP72mRNA in cardiomyocytes to
+show a sharp increase trend. mRNA generally refers to mes-
+senger RNA. Messenger RNA, the Chinese translation of
+“messenger ribonucleic acid,” is a type of single-stranded
+ribonucleic acid that is transcribed from a strand of DNA
+as a template and carries genetic information that can guide
+protein synthesis [12]. In addition, scientists have studied
+the eﬀect of exercise on the blood circulation levels of the
+inﬂammation-related protein interleukin soluble surface
+cytoskeleton in patients with overweight/obesity, impaired
+glucose tolerance, and found that patients with overweight/
+obesity impaired glucose tolerance expressed abnormal
+inﬂammatory factors. Exercise intervention can signiﬁcantly
+change this, indicating that proteomics can accurately reﬂect
+the protein changes of patients before and after exercise, and
+3
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 5 =====
+
+RETRACTED
+provide a favorable, reliable, and convenient basis for disease
+tracking and treatment.
+In addition, some studies have shown that sport can
+eﬀectively promote GLU-4 to promote the absorption and
+utilization of glucose in insulin-deﬁcient rats [13]. Serum
+cardiac troponin 1 (cTn1) is a serum enzyme with good sen-
+sitivity and high speciﬁcity. The successful detection of
+serum troponin 1 helps people distinguish human heart
+muscle damage from skeletal muscle damage. According to
+reports, many studies on the changes of serum cardiac tro-
+ponin 1 before and after swimming in mice indicate that
+serum cardiac troponin 1 is a good sign of myocardial injury.
+Someone used enzyme-linked immunosorbent assay to
+detect the changes in serum cardiac troponin 1 in rats before
+and after exercise and found that serum troponin 1 in rats
+did not increase after normal load exercise, indicating that
+normal intensity load exercise has no eﬀect on cardiomyo-
+cyte. This study was found to have great value for the appli-
+cation of proteomics in human sports health research. In
+addition, a study has long tracked the correlation between
+the human body’s production of plasma stress protein in
+baseball players and the risk of coronary heart disease and
+found that among people with high levels of stress protein,
+10% to 20% of people may suﬀer later, such as the develop-
+ment of coronary artery disease and heart disease. Other
+scholars have used PCR technology to study the polymor-
+phism of the ACE gene, the relationship between angioten-
+sin
+peptides,
+endothelin
+synthase
+and
+angiotensin
+receptors, and the relationship between hypertension and
+the cardiovascular system of the “athlete heart” and the rela-
+tionship between functions. In addition, proteomic technol-
+ogy has been widely used to study the relationship between
+serum CK and lactate dehydrogenase and exercise time
+and intensity.
+Protein sample preparation
+Two-dimensional
+electrophoresis
+Protein transferred to the
+membrane
+Image analysis
+Protein in the gel
+Mixed peptide
+Peptide fingerprint
+Peptide sequence mass
+spectrometry data
+Protein quality
+Sequencing
+Data
+search
+New or known protein
+Modification identification
+Figure 1: Basic technology roadmap for proteomic research.
+4
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 6 =====
+
+RETRACTED
+2.3. Prospects for the Application of Proteomic Technology in
+Sports. Due to the establishment of proteomics and the
+development and maturity of protein chip technology, it
+can be expected that the research of sports science will be
+greatly promoted. In the future, scientists may conduct sub-
+stantive research on exercise and human adaptation at the
+molecular level. Therefore, the concept of “sports proteo-
+mics” may emerge and study the mechanism of human exer-
+cise adaptation from the following aspects. First, proteomics
+can be used to screen nutritional supplements needed by
+athletes. As we all know, reasonable nutrition supply is not
+only an important aspect to ensure athletes’ health and ath-
+letic ability but also a key factor aﬀecting athletes’ physical
+ﬁtness and physical ﬁtness. At present, as a powerful means
+outside of training, reasonable and scientiﬁc nutritional sup-
+plements are increasingly favored and concerned by coaches,
+athletes, and sports researchers at home and abroad. It is
+conceivable that it is completely possible to use proteomic
+technology to screen and identify phytochemicals with bio-
+logical activity and prevent chronic sports diseases and
+aging. In addition, people can also screen speciﬁc markers
+and nutritional supplements according to the diﬀerent sensi-
+tivity of each athlete to nutritional deﬁciencies, to determine
+or predict the high risk of certain sports diseases in certain
+populations in the future. Therefore, the application of
+nutritional proteomics and proteomic technology will help
+develop some healthy (functional) foods that are highly tar-
+geted, eﬀective, and high-tech for athletes.
+The protein chip technology of proteomics will become a
+favorable weapon in the ﬁght against doping. In the future,
+doping in sports can be detected by protein chips. There
+are two main types of methods: the ﬁrst is to use antibody
+chips for detection. This chip can theoretically achieve rapid
+high-throughput doping detection. However, in many cases,
+the relative molecular mass of the doped substance is very
+small, the success rate of preparing speciﬁc antibodies is very
+low, and the cost of this technology is relatively low; so, the
+research prospects are average. The second method is to use
+microﬂuidic separation chip technology, that is, to achieve
+sample separation, chromatographic identiﬁcation, mass
+spectrometry detection, sample electrophoresis, and other
+chemical analysis methods through the microﬂuidic device
+and integrate them in the laboratory on the chip. In recent
+years, the phenomenon of youth drug use has received wide-
+spread attention. The development and research of rapid
+doping detection technology platforms have not only con-
+tributed to the health of competitive sports and athletes
+but also greatly beneﬁted youth’s public health and drug
+abuse. It will also provide strong technical support for drug
+management and drug testing. In addition, protein chips
+can not only detect related stimuli in drugs but even “gene
+stimuli” cannot be immune. The introduction of foreign
+genes will inevitably change the expression proﬁle of pro-
+teins. Therefore, the establishment of the athlete muscle pro-
+teome database will provide a reference and basis for the
+screening of gene-doped protein chips.
+Through the study of myocardial proteomics, it is
+expected to reveal the mystery of myocardial protein in
+sports training, widely play the role of myocardial protein
+research under diﬀerent exercise states, establish various
+sports and sports proteomic databases, and reveal diﬀerent
+sports treatments of human physiological functions and
+movement mechanisms. Through the symbolic proteins of
+diﬀerent sports events and exercise loads, it provides direct
+clues for the evaluation of exercise load and body function
+in exercise training and provides a theoretical basis for estab-
+lishing scientiﬁc exercise prescriptions for individual exer-
+cise ﬁtness and timely monitoring of ﬁtness status. It is to
+fuse the target protein or polypeptide with the DNA
+sequence of another protein or polypeptide fragment and
+express it in bacteria. Fusion expression vectors include
+secretory expression vector, expression vector with puriﬁca-
+tion tags, surface expression vector, and expression vector
+with partners. Therefore, they can state and adjust the ﬁtness
+exercise plan. According to the current research focus of
+exercise science, myocardial proteomic research is expected
+to be widely used and developed in many ﬁelds such as exer-
+cise load and physical function evaluation. Due to the diﬀer-
+ent types and quantities of proteins in diﬀerent body
+functions, the speciﬁc protein markers under diﬀerent exer-
+cise loads and diﬀerent physical function states can be found
+through the establishment of proteomics atlas, and then the
+exercise load and body function state can be scientiﬁcally
+evaluated. Secondly, proteomics can be used in the selection
+of athletes: compared with normal physiological processes,
+athletes of diﬀerent disciplines show signiﬁcant upregulation
+of certain myocardial proteins, while some lack or signiﬁ-
+cantly downregulate. With the advent of the era of big data,
+the development of high-throughput technology and more
+sensitive and accurate laboratory instruments have resulted
+in the continuous expansion of massive proteomic data.
+The ensuing proteomic database is linked to the Internet,
+providing molecular biologists with unprecedented opportu-
+nities and unlimited use of these information resources. And
+most of the online proteomic informatic database informa-
+tion resources can be searched or downloaded for free,
+which greatly promotes the research of proteomics in our
+country.
+2.4. Sports Data Fusion Algorithm. With the increasing
+complexity of the target environment, the requirements
+for environmental information and sensor observation
+accuracy are getting higher and higher, which promotes
+the emergence and use of various types of multiplatform
+sensors in sports events. Sensor information fusion tech-
+nology is a new interdisciplinary subject, and this technol-
+ogy has a wide range of applications in many ﬁelds. As an
+application of information fusion technology in the ﬁeld of
+target tracking, multisensor target tracking organically syn-
+thesizes multiple sensor information to improve the accu-
+racy of target motion state estimation [14, 15]. The so-
+called multisensor information fusion is the use of com-
+puter technology to automatically analyze and synthesize
+information and data from multiple sensors or multiple
+sources under certain criteria to complete the required
+decision-making and estimation information processing
+process. Compared with any single sensor target tracking,
+its tracking accuracy and performance are better and
+5
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 7 =====
+
+RETRACTED
+excellent.
+In
+proteomic
+research,
+if
+high-throughput
+methods are used, a large amount of protein data will be
+obtained, which requires the use of bioinformatic methods
+for processing. Data fusion technology is an information
+processing technology that uses computers to automati-
+cally analyze and synthesize a number of observational
+raw data obtained in time series under certain rules to
+complete the required decision-making and evaluation
+tasks and process the raw data into advanced data. Data
+fusion technology can eﬀectively reduce redundant infor-
+mation and reduce the impact of deployment environment
+through the fusion of node data and obtain a complete
+and accurate description of the monitoring target [16].
+We can obtain the human motion image data and the
+original data of the motion attitude instrument through
+the camera and the attitude instrument. These data cannot
+be understood by people without processing and process-
+ing, and there are also noises in these data. We need to
+process, identify, and analyze these data and ﬁnally obtain
+the data form of the content required by the user. Data
+fusion is the process of data analysis, optimization, and
+synthesis of data acquired by devices such as multiroute
+sensors and cameras [17]. Through data fusion, basic data
+can be processed into higher-level data that is convenient
+for further decision-making and processing. Data fusion
+technology is currently in the preliminary stage of devel-
+opment. Data fusion-related theories and practical applica-
+tion technologies urgently need further indepth research.
+The data fusion model is shown in Figure 2.
+As can be seen from Figure 2, multidimensional scaling
+is a very classic method of dimensionality reduction by pro-
+cessing the dissimilarity matrix between data points in a
+given high-dimensional data space to achieve the purpose
+of dimensionality reduction. However, because it is diﬃcult
+to ﬁnd the dissimilar matrix of data points in the high-
+dimensional data space, the realization of this method is
+more diﬃcult. Researching proteomic data is currently an
+important work of bioinformatics, and it is also the basic
+cornerstone of mass spectrometry data retrieval. Aiming at
+the problem of unstable tracking after target occlusion in
+complex backgrounds, an algorithm for target tracking by
+fusing heterogeneous information under the framework of
+particle ﬁltering is proposed. This method establishes a
+sound source feature model and a color feature model. The
+main research on the proteome in bioinformatics is to obtain
+the hidden biological meaning behind the proteome data
+through the steps of collection, processing, preservation,
+and searching. Data fusion is the process of inputting raw
+data records into sensors and then processing the output
+data or the next process. The composition of this fusion
+machine is
+G = Io, A, α, Ib
+k
+k/r Ic
+ð Þ,
+ð1Þ
+Io = I0, I1
+½
+ f 0
+½
+ q0 ⟶q1
+À
+Á, q2 ⟶q3
+À
+Á:
+ð2Þ
+G is the data fusion machine, Io is the original data, Ib is
+the next process, Ic is the output data, A is the fusion of mul-
+tiple algorithms, and the relationship between the algo-
+rithms is represented by α. Equation (2) is the basic
+mathematical representation. Assuming that a certain action
+of sport is regarded as a single input node, the corresponding
+information entropy function is
+S ið Þ = S f1, f2, ⋯f n
+ð
+Þ = −〠
+n
+i=1
+f iχf ,
+ð3Þ
+εi = 1 −Si/ 〠
+n
+i=1
+Si:
+ð4Þ
+S ðiÞ is the uncertainty of the information, f is the objec-
+tive reﬂection of the facts, f n is the information data carried
+by the node, and χ is the entropy weight. And εi is the calcu-
+lation formula deﬁned by the weight of the monitoring
+result, and the probability vector to obtain the whole data
+fusion result is
+X = x s1
+ð Þ, x s2
+ð Þ, x s3
+ð Þ
+ð
+Þ,
+ð5Þ
+x s1
+ð Þ = 〠
+n
+i=1
+ηixi s1
+ð Þ,
+ð6Þ
+X sn
+ð Þ = 〠
+n
+i=1
+ηixi sn
+ð Þ:
+ð7Þ
+X is the probability vector of the data fusion results cor-
+responding to diﬀerent motion actions, ηi is the node that
+meets the similarity, and n is the number of nodes partici-
+pating in the data fusion. The calculation formula of the
+probability of the mean vector within the group can be
+expressed as
+bi = bi s1
+ð Þ, bi s2
+ð Þ, bi s3
+ð Þ
+À
+Á =
+1
+mm 〠
+mm
+i=1
+bi,
+ð8Þ
+li =
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+1
+2
+sij j +
+bi
+    + si, bi
+À
+Á
+À
+r
+:
+ð9Þ
+The entropy weight fusion algorithm is used to fuse the
+node data that meets the similarity condition, the group
+fusion data bi is obtained, and the group fusion data replaces
+the monitoring data of the node s1,2,3,⋯n in the group to par-
+ticipate in the intracluster fusion. li is the mean distance of
+nodes. Analyze network energy consumption during data
+fusion processing:
+l a, b
+ð
+Þ =
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+sa −sb
+ð
+Þ2 + qa −qb
+ð
+Þ2
+q
+/φ × e,
+ð10Þ
+Ei b, q
+ð
+Þ = ϕ ⊗b + q
+ð
+Þ × l3 a, b
+ð
+Þ:
+ð11Þ
+The fusion energy consumption coeﬃcient is 1, and the
+agent length is φ; φ × e is the energy consumption calcula-
+tion method of node receiving/sending. The data fusion pro-
+cess is the recognition process of sports images, and the
+6
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 8 =====
+
+RETRACTED
+recognition framework of the target image is constructed;
+there are
+〠
+i∈w
+n Ið Þ = 1,
+ð12Þ
+T Ið Þ = 1 −δ IÀ Á = 〠
+δ∩I≠λ
+n H
+ð Þ:
+ð13Þ
+n ðIÞ is the basic probability function of image pixel allo-
+cation. When there is a decision error in the recognition pro-
+cess, it is n ðHÞ. Calculate the conﬂict between the two, and
+then there is
+n Ið Þ = n1 ⊗n2
+ð
+Þ Ið Þ = ∑I1∩I2−In I1
+ð Þn I2
+ð Þ
+1 −k
+:
+ð14Þ
+When k ≠1, n ðIÞ determines a probability function.
+3. Study on the Role of Myocardial
+Proteomics in Sports
+3.1. Purpose of the Experiment. The purpose of this article is
+to study the role and application of cardiac proteomics and
+related technologies in sports. There are many researches
+on proteomics and related technologies in the ﬁeld of sports
+science. The limitation is that most of the research focuses
+on urine proteomic research and skeletal muscle proteomic
+research. There are not many known applications of myo-
+cardial proteomics and related technologies in sports, and
+the research of myocardial proteomics is essential in many
+diseases. In recent years, reports have found that myocardial
+cell proteomics research can more accurately reﬂect the
+health of the heart and the human body. Especially for ath-
+letes, myocardial proteomics research can reﬂect the load
+of the heart before and after exercise and related nutrition
+and provide supplementary needs. Therefore, this research
+is dedicated to the study of cardiac proteomics and related
+technologies, including the application and development
+prospects of protein qualitative and quantitative technolo-
+gies such as western blotting, enzyme-linked immunoassay,
+and protein isotope labeling. In the ﬁeld of sports science,
+and for the cause of human health and the nutritional sup-
+plement, the plan provides an experimental reference and
+scientiﬁc basis.
+This article will start from the perspective of myocardial
+proteomic technology and its application in sports. In previ-
+ous studies, urine proteomic research, skeletal muscle prote-
+omic research, and other research methods and ideas will be
+guided to explore myocardial proteomics and learn the
+application and unique advantages in sports. In the process
+of research, this research will draw on the research experi-
+ence of predecessors, while not forgetting to innovate. The
+main methods used are two experimental methods, such as
+literature survey and controlled experiment. Firstly, through
+literature surveys, we will understand the achievements in
+the ﬁeld of proteomics, such as the detection of doping in
+athletes and early warning of related diseases such as diabe-
+tes. At the same time, we will understand the current prob-
+lems in the ﬁeld of proteomics, such as ensuring the
+eﬀectiveness of proteomics technology, the prospects of pro-
+teomics, and certain explorations and experiments on this.
+In addition, this rigorous method of controlled experiment
+is used in the experiment process to ensure the credibility
+of the research results from the technical level. In summary,
+the main objectives of this study are twofold: ﬁrst, introduce
+the current research progress of proteomics and related
+technologies and understand the current application pros-
+pects and application problems of proteomics, and secondly,
+study the development and related problems of cardiac pro-
+teomics and the application and the role of technology in the
+ﬁeld of sports science, based on experiments to achieve cer-
+tain results, and combined with previous research results to
+introduce the application prospects and unique advantages
+Data source
+preprocessing
+The third level deals
+with threat estimation
+Second-level processing
+situation assessment
+First level processing
+data proofreading
+The fourth level of
+processing precision
+processing
+Database support
+Fusion database
+data source
+S
+C
+M
+TX
+C
+C
+Man-machine
+interface
+Figure 2: Data fusion model.
+7
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 9 =====
+
+RETRACTED
+of myocardial proteomics and related technologies in the
+ﬁeld of sports science. The test structure of the myocardial
+proteomic exercise model is shown in Figure 3.
+3.2. Experimental Materials. Experimental animals: 30 nor-
+mal male SD rats (body weight of 200 ± 20 g), purchased
+from Beijing Waiting Lihue Experimental Animal Co., Ltd.
+(license number: SCXK (Beijing) 2012-0001), were raised
+in separate cages in the academy of sciences, SPF animal
+room of the hospital.
+Main reagents and instruments are as follows: bromo-
+phenol blue, ethylenediaminetetraacetic acid, sodium lauryl
+sulfate, tris, agarose, Coomassie brilliant blue, and standard
+protein markers. Antibodies: primary antibodies: Anti-
+GRP75 antibody, Anti-ATP5A anti-body, and Anti-N cal-
+phostin antibody were purchased from Abcam, USA. Sec-
+ondary antibodies: goat anti-mouse and goat anti-rabbit
+were purchased from Beijing Zhongshan Jinnia Company.
+The main instruments used in this study are color Doppler
+ultrasound imager (model: HP5500, American PHILIPS
+company), vertical electrophoresis tank (model: Protean
+Micelle, American Bio-Rad company), gel analysis software
+(model: Imagemaster2D), American AMER sham Biosci-
+ence company), and gel imaging analysis system (model:
+Gel Doc XR+, American Bio-Rad company).
+3.3. Experimental Method. Establish a rat model: ligate the
+anterior descending branch of the left coronary artery to
+establish a rat model after myocardial death. Three days
+after the operation, 200,000units of penicillin were injected
+to ﬁght the infection. Grouping and administration: 5 days
+after purchase, animals are fed standard synthetic feed, and
+12 hours after fasting, they receive adaptive feed. According
+to the balance of body weight, the animals were randomly
+divided into the operation group, sham operation group,
+and model group, 10 in operation group, 10 in sham opera-
+tion group, and 10 in model group. Model rats in the model
+group according to the method were described in the
+method of animal model replication [18]. After grouping,
+the rats were given drugs by gavage once a day for 8 weeks.
+The separation of myocardial mitochondria: diﬀerential cen-
+trifugation was used to extract myocardial mitochondria. At
+the end of the 8th week after modeling, the rats were anes-
+thetized, and their hearts were quickly removed by open tho-
+racotomy. Wash the heart repeatedly with PBS buﬀer, weigh
+100 mg of myocardium, add 1.5 mL of homogenate, and
+homogenize in an ice bath, centrifuge at 1300 r/min for
+15 min at 4°C, and save the supernatant. Repeat this proce-
+dure twice.
+Extraction of myocardial mitochondrial protein: add
+1 mL of lysis solution to the abovementioned myocardial
+mitochondrial sample, vortex, shake, and break. Place the
+protein sample in an ice bath for more than 4 minutes to dis-
+solve as much as possible. Two-dimensional gel electropho-
+resis: take 0.8 mg protein sample, dilute to 350 L with
+swelling buﬀer, and mix well. Add the above sample mixture
+Tungsten halogen
+light source
+Collimator lens
+Coupler
+Biological sensor
+Reaction cell
+Computer
+Spectrometer
+Cardiac protein
+Figure 3: Myocardial proteomics exercise structure.
+Table 1: Temperature program setting of isopoint focusing
+instrument.
+Step
+Voltage/V
+Voltage time product/Vh
+S1
+0-500
+500
+S2
+500
+2500
+S3
+500-3500
+10000
+S4
+3500
+50000
+Table 2: 4 successfully identiﬁed proteins.
+Accession no.
+Molecular
+mass
+Sequence
+coverage
+Mascot
+score
+GRP75-MOUSE
+73461
+21
+54
+OAT-MOUSE
+48324
+19
+67
+GSTP2-MOUSE
+25687
+43
+89
+DHE3-MOUSE
+62298
+21
+68
+8
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 10 =====
+
+RETRACTED
+to the side of the bubble expansion box of the bubble expan-
+sion plate, put the adhesive strip into the bubble expansion
+plate, and hydrate for 12 hours. After the hydration is com-
+pleted, take out the test strip and perform focusing electro-
+phoresis
+in
+an
+isopoint
+focusing
+device
+with
+the
+temperature set at 20°C. The temperature setting steps of
+the isopoint concentrator are shown in Table 1.
+Image scanning and analysis: the stained gel is transmit-
+ted through the UMAX Power Look2100XL scanner to
+obtain an image. After scanning, we use imagemas-Ter2D
+Platinum 5.0 software to detect protein spots, subtract the
+background, perform matching, standardize, and manually
+proofread the gel map to ﬁnd protein spots with diﬀerential
+expression [19, 20]. Western blot veriﬁcation: diﬀerential
+centrifugation was used to extract myocardial mitochondrial
+protein from rats. After taking 50 g of the protein sample
+and sealing it on a shaker for 2 hours, incubate the hybrid
+primary antibody overnight at 4°C. The membrane was
+washed, and the hybrid secondary antibody was washed on
+a shaker at room temperature for 2 hours. Soak the ﬁlm in
+an ECL ﬂuorescent lamp for 5 minutes, take it out, and
+expose it. After scanning exposure, we use GELDOC imag-
+ing system to analyze the target zone of the ﬁlm.
+4. Results and Discussion of the Myocardial
+Proteomics and Its Role in Sports
+4.1. Analysis of Myocardial Proteomic Results. Analysis of the
+results of two-dimensional gel electrophoresis: in each
+group, select a gel with high resolution and better quality
+as the reference gel and match the protein spots among the
+three gels in the group. If the sample is found to have good
+repeatability and stable preparation, it can be used for the
+analysis of diﬀerent protein spots. After identifying the dif-
+ferent protein spots by mass spectrometry, 20 of them were
+found to reverse the trend of diﬀerences. After searching
+the PMF map data through the Swissport database, 4 pro-
+teins were successfully identiﬁed. These four proteins are
+mainly related to human energy metabolism, human stress
+response, and oxidative damage of cells and tissues. The spe-
+ciﬁc conditions of the four proteins identiﬁed are shown in
+Table 2.
+Research has found that the detection and monitoring of
+sports biochemical indicators can diagnose the athlete’s abil-
+ity to withstand the load of sports training accurately and
+timely understand the athlete’s physical function reasonably
+arrange and adjust the training plan, avoid excessive fatigue,
+reduce sports injuries, and improve sports performance to
+the maximum to extend. Searching for new biochemical
+indicators that can reﬂect the functional status of athletes
+in a noninvasive, fast, and accurate way has always been
+the focus of sports research. Therefore, these speciﬁc pro-
+teins related to athletic ability can be used as biomarkers to
+provide an objective basis for the selection of new indicators
+for athletes. In this study, the left ventricular ejection frac-
+tion, left ventricular short axis shortening rate, and left ven-
+tricular diastolic end diameter were compared. The speciﬁc
+data are shown in Figure 4.
+It can be seen from the data in Figure 4 that among the
+three groups of rats, the left ventricular ejection fraction of
+the sham operation group was the highest, which was 7.7%
+and 4.6% higher than that of the operation group and the
+model group, respectively. The short axis of the left ventricle
+of the operation group was shortened. The short axis of the
+left ventricle of the operation group was shortened, the high-
+est rate and the longest left ventricular diastolic inner
+diameter.
+Research results show that the most important applica-
+tion of cardiac proteomics is the detection of stimulants in
+exercise.
+Proteomics
+studies
+the
+characteristic
+protein
+markers caused by diﬀerent stimuli to detect the use of stim-
+uli. The training model of the data network unit of cardiac
+proteomics in motion is constructed in conjunction with
+the human heart, as shown in Figure 5.
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1
+Surgery
+Sham
+Model
+Variations of left ventricular
+Group
+Ejection fraction
+Short axis shortening rate
+End diastolic diameter
+Figure 4: Comparison of left ventricular ejection fraction, short-axis shortening rate, and end-diastolic diameter in the three groups of rats.
+9
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 11 =====
+
+RETRACTED
+Proteomics can also provide a basis for exercise prescrip-
+tion or the development of innovative exercise training
+methods. Through the study of myocardial proteomics, we
+explore the characteristics of myocardial protein compo-
+nents for optimal exercise and ﬁtness, then determine the
+exercise goal, develop innovative exercise training methods,
+and choose exercise time according to physical function con-
+ditions to guide exercise training and exercise ﬁtness. The
+results of the study of myocardial protein components can
+also be used to make protein chips with diﬀerent functions,
+thereby simplifying the operation of various experiments.
+Since fatigue markers (enzymes or peptides) are selected in
+the myocardial protein components and then made into
+receptors or enzyme chips, the athlete’s myocardial protein
+samples will be labeled after the reaction of the chip, and
+high-throughput parallel detection of fatigue markers can
+be performed at the same time, determine the degree of
+recovery or fatigue, and coordinate the training plan. In this
+study, the resting cell length, maximum contraction velocity,
+and peak time of the three groups of rat cardiomyocytes
+were recorded. The speciﬁc data are shown in Figure 6.
+It can be seen from the data in Figure 6 that among the
+three groups of rats, the myocardial cells in the operation
+group are the longest, 1.3% and 14.7% higher than those in
+the operation group and the model group, respectively.
+The maximum contraction speed of myocardial cells in the
+model group is the fastest, 13.7% and 16.2% higher than
+the rats in the operation group and the sham operation
+group, respectively. The rats in the sham operation group
+have the longest peak time. This shows that myocardial pro-
+teomics can accurately reﬂect the heart condition of rats.
+4.2. Discussion on the Advantages of Myocardial Proteomics
+in Sports. The application of myocardial proteomics in
+sports has certain advantages. The study of myocardial mito-
+chondrial proteomics is expected to ﬁnd some target pro-
+teins related to the pathogenesis of myocardial ischemia-
+reperfusion injury (IR). The analysis of the functional path-
+ways of these target proteins is of great signiﬁcance for fur-
+ther revealing their mechanisms. The 2-DE technology in
+myocardial mitochondrial proteomic research has high
+requirements for sample preparation. The sedimentation
+coeﬃcients of cytoplasmic proteins, endoplasmic reticulum,
+and microsomes are similar to those of mitochondria; so, it
+is diﬃcult to separate them completely by diﬀerential centri-
+fugation. Sample purity is the key to the success of myocar-
+dial mitochondrial proteomics. At present, mitochondria are
+Data input unit
+Video camera
+Acquisition unit
+Network communication unit
+Data management
+Network transmission
+Heart rate
+Figure 5: Sports training data unit structure.
+120
+130
+140
+150
+160
+1
+1.5
+2
+2.5
+3
+Value
+Cardiomyocyte variables
+Surgery group
+Sham group
+Model group
+Figure 6: Changes of resting cell length, maximum contraction
+velocity, and peak time of three groups of rat cardiomyocytes.
+10
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 12 =====
+
+RETRACTED
+mainly extracted by diﬀerential centrifugation, but it is diﬃ-
+cult to separate components with similar sedimentation
+coeﬃcients. These nonmitochondrial components will seri-
+ously aﬀect the eﬀect of isoelectric focusing, which may pre-
+vent a small amount of protein from entering the IPG band.
+Therefore, this study has made corresponding changes in the
+references. The mitochondrial separation medium was used
+to replace the pediocin dissolved in sucrose to maintain the
+osmotic pressure of the mitochondria, and the centrifugal
+speed was changed from 52,000 r per 90 minutes to
+100,000 r per 60 min. Western blotting results showed that
+the mitochondria obtained by density gradient centrifuga-
+tion had higher purity. In this experiment, after 2-DE, the
+gel was stained with silver nitrate and centrifuged by density
+gradient to make the puriﬁed gel image clearer and the back-
+ground clearer. All selected protein spots were identiﬁed as
+mitochondrial proteins by mass spectrometry, indicating
+that the sample preparation method used in this experiment
+is reliable. This study investigated the application of proteo-
+mics in the ﬁeld of sports science. The speciﬁc results are
+shown in Figure 7.
+From the data in Figure 7, it can be seen that the appli-
+cation of myocardial proteomics in the ﬁeld of sports science
+shows
+a
+diversiﬁed
+trend,
+mainly
+including
+doping
+0
+5
+10
+15
+20
+25
+30
+35
+Sports science
+Math
+English
+Physics
+Proportion%
+Subjects
+Doping testing
+Athlete selection
+Nutritional
+Sports classification
+Prevent sensitivity
+Figure 7: Main applications of cardiac proteomics in the ﬁeld of sports science.
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+Surgery
+Sham
+Model
+Value
+Group
+Cell length
+Diastolic velocity
+Diastolic time
+Figure 8: Comparison of the length, diastolic velocity, and diastolic time of three groups of rat cardiomyocytes.
+11
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 13 =====
+
+RETRACTED
+detection, accounting for 28%, sports selection, accounting
+for 27%, nutritional supplementation, accounting for 25%,
+sports classiﬁcation, accounting for 12%, and prevention
+sensitive, accounting for 8%.
+Ligating the left anterior descending artery of the rat
+after myocardial infarction is one of the methods to establish
+a myocardial animal model. According to the results of this
+experiment, the heart rate of the rats before the intervention
+was normal, the breathing was steady, and the activity and
+mental state were not aﬀected. The increase in heart rate of
+rats in the model group reﬂects the symptoms of palpitation,
+and the shortness of breath reﬂects the symptoms of short-
+ness of breath and wheezing. Reduced activity, lethargy,
+withered and yellowed hair, raised resistance and resistance,
+and other general conditions reﬂect the expression of symp-
+toms such as fatigue, lack of breath and lazy speech, lips,
+tongue, and nails with dark purple reaction to blood stasis
+syndrome. Therefore, the model established in this study
+can better reﬂect the characteristics of exercise-related syn-
+dromes and can be used as an animal model for exercise
+eﬀects. In this study, it was observed that after surgical inter-
+vention, the model rats’ heart rate slowed down, shortness of
+breath, decreased activity and mental state, food intake, dark
+purple lips, and tongue, but did not improve the prognosis
+and insuﬃcient blood stagnation. In scientiﬁc statistical
+analysis, this is the lack of perfection in this experiment. This
+study investigated the length, diastolic velocity, and diastolic
+time of three groups of rat cardiomyocytes. The speciﬁc data
+are shown in Figure 8.
+It can be seen from Figure 8 that the cardiomyocyte
+length, diastolic velocity, and diastolic time of the three
+groups of rats are diﬀerent. Among them, the cardiomyo-
+cytes of the operation group are the longest, and the diastolic
+time is the longest, which are higher than those of the sham
+operation group and the model group. 37.1% and 8.5%: the
+model group has the highest diastolic velocity. The length
+of the cardiomyocytes of the three groups of rats is between
+85 and 90, the diastolic velocity is between 57 and 82, and
+the diastolic time is between 72 and 95.
+5. Conclusions
+(1) This research ﬁrst introduces the current research
+progress of proteomics and related technologies,
+understands the current application prospects and
+application problems of proteomics, and secondly,
+studies the development of myocardial proteomics
+and the application and role of related technologies
+in the ﬁeld of sports science. Based on the experi-
+ments, certain results have been obtained, and
+combined with previous research results, the appli-
+cation prospects and unique advantages of myocar-
+dial proteomics and related technologies in the
+ﬁeld of sports science are introduced. In view of
+the importance of the heart in sports science,
+applying myocardial proteomics to sports science
+and studying the changes of myocardial proteomics
+under exercise stimulation at an overall level will
+undoubtedly greatly promote the development of
+sports science
+(2) The results of the study showed that among the
+three groups of rats, the left ventricular ejection
+fraction of the sham operation group was the high-
+est, which was 7.7% and 4.6% higher than that of
+the operation group and the model group, respec-
+tively. The operation group had the highest left
+ventricular short axis shortening rate, while the left
+ventricle has the longest diastolic inner diameter.
+In addition, among the three groups of rats, the
+myocardial resting cells in the operation group
+were the longest, 1.3% and 14.7% higher than
+those in the operation group and the model group,
+respectively. The maximum contraction speed of
+myocardial cells in the model group was the fast-
+est, which was higher than that in the operation
+group and the model group. Rats in the sham
+operation group were 13.7% and 16.2% higher,
+respectively. The rats in the sham operation group
+had the longest peak time. It can be seen that
+myocardial proteomics can accurately reﬂect the
+heart condition of rats
+(3) The research in this paper shows that the length,
+diastolic velocity, and diastolic time of the three
+groups of rat myocardial myocytes are diﬀerent.
+Among them, the myocardial cells of the operation
+group are the longest, and the diastolic time is the
+longest, respectively, compared with the sham
+operation group, and the model group was 37.1%
+and 8.5% higher, and the model group had the
+highest diastolic velocity. In addition, the applica-
+tion of myocardial proteomics in the ﬁeld of sports
+science shows a diversiﬁed trend, mainly including
+doping detection, accounting for 28%, sports selec-
+tion, accounting for 27%, nutritional supplements,
+accounting for 25%, sports classiﬁcation, account-
+ing for 12%, and prevention of sensitivity, account-
+ing for 8%.
+Data Availability
+The data underlying the results presented in the study are
+available within the manuscript.
+Conflicts of Interest
+The authors declare that they have no conﬂicts of interest.
+Acknowledgments
+This work was supported by Youth Fund for Humanities and
+Social Sciences Research, Ministry of Education of China,
+2018 (No. 18YJC890034) and Youth Scientiﬁc Research and
+Innovation Team of Guangxi Science & Technology Normal
+University in 2020 (No. GXKS2020QNTD03).
+12
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 14 =====
+
+RETRACTED
+References
+[1] K. Walpurgis, A. Thomas, W. SchNzer, and M. Thevis, “Myo-
+statin inhibitors in sports drug testing: detection of myostatin-
+neutralizing antibodies in plasma/serum by aﬃnity puriﬁca-
+tion and Western blotting,” Proteomics. Clinical Applications,
+vol. 10, no. 2, pp. 195–205, 2016.
+[2] M. Sun, “Application of proteomics research technology in
+sports science,” Journal of Jining University, vol. 36, no. 3,
+pp. 102–105, 2015.
+[3] Y. Guo, L. Cui, S. Jiang, A. Zhang, and S. Jiang, “Proteomics of
+acute heart failure in a rat post-myocardial infarction model,”
+Molecular Medicine Reports, vol. 16, no. 2, pp. 1946–1956,
+2017.
+[4] L.
+Pollastri,
+F.
+Lanfranconi,
+G.
+Tredici,
+K.
+Schenk,
+M. Burtscher, and H. Gatterer, “Body ﬂuid status and physical
+demand during the Giro d'Italia,” Research in Sports Medicine,
+vol. 24, no. 1, pp. 30–38, 2016.
+[5] J. Shi, E. A. Ko, K. M. Sanders, Q. Chen, and T. Zhou,
+“Sports1.0: A tool for annotating and proﬁling non-coding
+Rnas optimized for Rrna- and Trna-derived small Rnas,”
+Genomics Proteomics & Bioinformatics, vol. 16, no. 2, pp. 70–
+77, 2018.
+[6] D. Neunh Userer, A. Ermolao, F. Corbetti, J. Niebauer,
+M. Zaccaria, and A. Gasperetti, “Myocardial crypt in an
+asymptomatic young athlete: how to interpret?,” Medicine &
+Science in Sports & Exercise, vol. 47, no. 2, pp. 246–249, 2015.
+[7] T. D. Johnson, R. C. Hill, M. Dzieciatkowska, V. Nigam,
+A. Behfar, and K. L. Christman, “Quantiﬁcation of decellular-
+ized human myocardial matrix: a comparison of six patients,”
+PROTEOMICS-Clinical Applications, vol. 10, no. 1, pp. 75–83,
+2016.
+[8] M. P. Y. Lam, V. Venkatraman, Q. Cao, D. Wang, T. U. Din-
+cer, and E. Lau, “Prioritizing proteomics assay development
+for clinical translation,” Journal of the American College of
+Cardiology, vol. 66, no. 2, pp. 202–204, 2015.
+[9] P. Gomes-Alves, M. Serra, C. Brito et al., “Exploring analytical
+proteomics platforms toward the deﬁnition of human cardiac
+stem cells Receptome,” Proteomics, vol. 15, no. 7, pp. 1332–
+1337, 2015.
+[10] Y. Yura, M. Amano, M. Takefuji, T. Bando, K. Suzuki, and
+K. Kato, “Focused proteomics revealed a novel rho-kinase sig-
+naling pathway in the heart,” Cell Structure & Function,
+vol. 41, no. 2, pp. 105–120, 2016.
+[11] A. Ahmet, “The analysis on sport attitudes of students at high
+school education in Turkey,” Educational Research & Reviews,
+vol. 11, no. 5, pp. 194–203, 2016.
+[12] P. Das and S. Das, “Competitiveness and its impact on
+research and development in Indian pharmaceutical industry,”
+Decision, vol. 42, no. 3, pp. 325–334, 2015.
+[13] X. Wang, M. Zheng, G. Liu, W. Xia, and J. Zhao, “Krüppel-like
+factor 8 induces epithelial to mesenchymal transition and epi-
+thelial cell invasion,” Cancer Research, vol. 67, no. 15,
+pp. 7184–7193, 2007.
+[14] F. Xiao, “Multi-sensor data fusion based on the belief diver-
+gence measure of evidences and the belief entropy,” Informa-
+tion Fusion, vol. 46, pp. 23–32, 2019.
+[15] O. I. Khalaf and G. M. Abdulsahib, “Optimized dynamic stor-
+age of data (ODSD) in IoT based on blockchain for wireless
+sensor networks,” Peer-to-Peer Networking and Applications,
+vol. 14, no. 5, pp. 2858–2873, 2021.
+[16] Z. Lv and H. Song, “Trust mechanism of multimedia network,”
+ACM transactions on multimedia computing, communications,
+and applications, vol. 17, no. 4, 2020.
+[17] H. Chen, L. Fang, D. L. Fan, W. Huang, and L. Zeng, “Particle
+swarm optimization algorithm with mutation operator for
+particle ﬁlter noise reduction in mechanical fault diagnosis,”
+International Journal of Pattern Recognition and Artiﬁcial
+Intelligence, vol. 34, no. 10, article 2058012, 2020.
+[18] Q. Li, Y. Hu, H. Wu, H. Wang, W. Sun, and H. Wang, “Prote-
+omics study of Xinfukang oral liquid on myocardial mitochon-
+dria in heart failure rats,” World Science and Technology-
+Modernization of Traditional Chinese Medicine-Research on
+Traditional Chinese Medicine, vol. 20, no. 9, pp. 1659–1665,
+2018.
+[19] Y. We, Y. Liu, S. Yu, H. Wang, and T. Yu, “Study on the prep-
+aration method of rat myocardial mitochondrial proteomics
+sample,” Guizhou Medical Journal, vol. 42, no. 9, pp. 1035–
+1037, 2018.
+[20] Z. Wan, Y. Dong, Z. Yu, H. Lv, and Z. Lv, “Semi-supervised
+support vector machine for digital twins based brain image
+fusion,” Frontiers in Neuroscience, vol. 2021, no. 15, article
+705323, 2021.
+13
+Computational and Mathematical Methods in Medicine
+ 7396, 2022, 1, Downloaded from https://onlinelibrary.wiley.com/doi/10.1155/2022/4049169, Wiley Online Library on [02/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

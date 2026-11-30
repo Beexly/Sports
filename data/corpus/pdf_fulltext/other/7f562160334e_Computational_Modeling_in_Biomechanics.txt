@@ -1,0 +1,253 @@
+SOURCE: C:\Users\Garrett\Downloads\Computational_Modeling_in_Biomechanics.pdf
+NAME: Computational_Modeling_in_Biomechanics.pdf
+SHA256: 7f562160334e9ab1142f0de4cbada9f5d163ff13890c7900baa25eb3eab93be1
+TOPIC: other
+PAGES_IN_MANIFEST: 7
+EXTRACTED_CHARS: 10088
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+Computational Modeling in Biomechanics
+
+
+===== PAGE 2 =====
+
+Suvranu De
+• Farshid Guilak
+Mohammad R.K. Mofrad
+Editors
+Computational Modeling
+in Biomechanics
+123
+
+
+===== PAGE 3 =====
+
+Editors
+Dr. Suvranu De
+Rensselaer Polytechnic Institute
+Dept. Mechanical, Aerospace
+& Nuclear Engineering
+110 8th Street
+Troy NY 12180-3590
+USA
+des@rpi.edu
+Dr. Farshid Guilak
+Duke University Medical Center
+Div. Orthopaedic Surgery
+Durham NC 27710
+Box 3093
+USA
+guilak@duke.edu
+Dr. Mohammad R.K. Mofrad
+University of California, Berkeley
+Dept. Bioengineering
+208A Stanley Hall
+Berkeley CA 94720-1762
+USA
+mofrad@berkeley.edu
+ISBN 978-90-481-3574-5
+e-ISBN 978-90-481-3575-2
+DOI 10.1007/978-90-481-3575-2
+Springer Dordrecht Heidelberg London New York
+Library of Congress Control Number: 2009942257
+c⃝Springer Science+Business Media B.V. 2010
+No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by
+any means, electronic, mechanical, photocopying, microﬁlming, recording or otherwise, without written
+permission from the Publisher, with the exception of any material supplied speciﬁcally for the purpose
+of being entered and executed on a computer system, for exclusive use by the purchaser of the work.
+Cover design: eStudio Calamar S.L.
+Printed on acid-free paper
+Springer is part of Springer Science+Business Media (www.springer.com)
+
+
+===== PAGE 4 =====
+
+Preface: Computational Modeling
+in Biomechanics
+Biomechanics involves the study of the interactions of physical forces and deforma-
+tions with biology. With an increasing appreciation of the complexity of biological
+molecules, cells, tissues, and organisms, this ﬁeld has undergone an exciting period
+of rapid growth and advancement in the past two decades, with the introduction of
+a number of new engineering and biological technologies. In particular, the abil-
+ity to develop and analyze new computational biomechanical models is progressing
+rapidly, with unprecedented capabilities to analyze complex geometries, constitutive
+models, or biological activity. New modeling approaches are being developed that
+can seamlessly integrate multiple disciplines, such as imaging with biomechanics,
+chemical reactions with ﬂuid dynamics, or tissue growth with mathematical model-
+ing. Similarly, signiﬁcant progress is being made in developing complex models that
+incorporate multiple phases to describe cells and tissues, high temporal and spatial
+resolutions, and constitutive models that can incorporate nonlinearity, viscoelastic-
+ity, and anisotropy. Finally, rapid advances in computational power has opened up
+the possibility to model biomechanical phenomena at the molecular level using ab
+initio quantum mechanical and other atomistic tools while efﬁcient scale linking
+strategies allow the investigation of biomechanical systems at extraordinary resolu-
+tion with reasonable computational complexity.
+In this text, we present a number of recent studies focusing on a variety of
+different aspects of computational modeling in biomechanics, ranging from the de-
+velopment of new computational methods to the application of such methods to
+study different biological questions. The chapters in this text are organized by their
+general relevance to different physiological systems, such as the cardiovascular or
+musculoskeletal systems. However, it is important to note that such studies cover a
+wide range of geometric scales, ranging from studies at the molecular level, to the
+cell membrane and to single cells, up to the tissue, organ and system levels.
+Section 1 focuses on bioﬂuids and mass transfer, highlighting models of transport
+in the vascular and intestinal systems. Emerging computational techniques such as
+the lattice-Boltzmann method and the immersed boundary method provide exciting
+alternatives to traditional techniques in ﬂuid mechanics and ﬂuid-structure interac-
+tion computations, respectively.
+Section 2 presents computational modeling of several different aspects of the car-
+diovascular system, including the mechanics of vascular system, heart valves, and
+v
+
+
+===== PAGE 5 =====
+
+vi
+Preface: Computational Modeling in Biomechanics
+stents. Other chapters focus on computational modeling of vascular hemodynamics,
+as well as the role of biomechanics in growth and remodeling of arteries.
+Section 3 includes chapters on computational modeling of various tissues in the
+musculoskeletal system, including models of trabecular bone mechanics as well as
+extravascular ﬂuid ﬂow in bone. Other chapters examine multiphasic models of cells
+and their interactions with the extracellular matrix in cartilage, and the use of com-
+putational modeling in studying the interaction between biomechanical factors and
+tissue differentiation.
+Section 4 presents several computational methods and applications in the area of
+soft tissue mechanics, including a review of the inverse ﬁnite element methods in
+ultrasound elastography, computational methods for surgical simulations based on a
+novel meshfree computationalparadigm, and biomechanical modeling of the cornea.
+Section 5 presents studies, biomechanical approaches and methods at the smallest
+scales – ranging from the studies of molecular mechanics to that of the cell mem-
+brane. While atomistic methods are appropriate for investigations at the smallest
+scales, continuum methods are more realistic at larger scales. Efﬁcient computa-
+tions of forces at the atomistic levels as well as effective coarse graining strategies
+that link multiple scales are presented.
+These studies provide examples as a glimpse of the many diverse and important
+roles that computational modeling plays in the ﬁeld of biomechanics. We hope that
+the studies presented here will stimulate the continued interest and collaboration
+of engineers, mathematicians, and biologists to address the numerous complex and
+important problems remaining in different ﬁelds of biomechanics.
+In the end, we would like to extend our thanks to all the contributing authors
+whose expert contributions made this monograph possible. We would also like to
+thank the US Association for Computational Mechanics which has identiﬁed the
+ﬁeld of computational biomechanics as one of its focus areas and provided a plat-
+form for this book. Finally, we wish to express our deepest gratitude to Ms. Nathalie
+Jacobs and her colleagues at Springer, who provided us with the encouragement and
+technical assistance essential to the success of this project.
+Department of Mechanical Aerospace and Nuclear Engineering
+Suvranu De
+Rensselaer Polytechnic Institute
+JEC 2046, 110 8th Street
+Troy, NY 12180
+Email: des@rpi.edu
+Department of Surgery
+Farshid Guilak
+375 MSRB, Box 3093
+Duke University Medical Center
+Durham, NC 27710
+Email: guilak@duke.edu
+Department of Bioengineering
+Mohammad R. Kaazempur Mofrad
+University of California, Berkeley
+208A Stanley Hall
+Berkeley, CA 94720-1762
+Email: mofrad@berkeley.edu
+
+
+===== PAGE 6 =====
+
+Contents
+Section I
+Bioﬂuids and Mass Transport
+1
+Immersed Boundary/Continuum Methods ................................
+3
+X. Sheldon Wang
+2
+Computational Modeling of ATP/ADP Concentration
+at the Vascular Surface ...................................................... 49
+Hyo Won Choi and Abdul I. Barakat
+3
+Development of a Lattice-Boltzmann Method
+for Multiscale Transport and Absorption with Application
+to Intestinal Function ........................................................ 69
+Yanxing Wang, James G. Brasseur, Gino G. Banco, Andrew
+G. Webb, Amit C. Ailiani, and Thomas Neuberger
+Section II
+Cardiovascular Biomechanics
+4
+Computational Models of Vascular Mechanics ........................... 99
+Joseph R. Leach, Mohammad R. Kaazempur Mofrad,
+and David Saloner
+5
+Computational Modeling of Vascular Hemodynamics ...................171
+Vitaliy L. Rayz and Stanley A. Berger
+6
+Computational Modeling of Coronary Stents .............................207
+Henry Y. Chen and Ghassan S. Kassab
+7
+Computational Modeling of Aortic Heart Valves .........................221
+Laura R. Croft and Mohammad R. Kaazempur Mofrad
+8
+Computational Modeling of Growth and Remodeling in
+Biological Soft Tissues: Application to Arterial Mechanics..............253
+S. Baek and J.D. Humphrey
+vii
+
+
+===== PAGE 7 =====
+
+viii
+Contents
+Section III
+Musculoskeletal Biomechanics
+9
+Computational Modeling of Trabecular Bone Mechanics ...............277
+Glen L. Niebur and Tony M. Keaveny
+10
+Computational Modeling of Extravascular Flow in Bone................307
+Melissa L. Knothe Tate, Roland Steck, Andrea Tami,
+Hans-J¨org Sidler, Eric J. Anderson, and Peter Niederer
+11
+Computational Modeling of Cell Mechanics
+in Articular Cartilage ........................................................329
+Mansoor A. Haider, Brandy A. Benedict, Eunjung Kim,
+and Farshid Guilak
+12
+Computational Models of Tissue Differentiation .........................353
+P.J. Prendergast, S. Checa, and D. Lacroix
+Section IV
+Soft Tissue Biomechanics
+13
+A Review of the Mathematical and Computational
+Foundations of Biomechanical Imaging....................................375
+Paul E. Barbone and Assad A. Oberai
+14
+Interactive Surgical Simulation Using a Meshfree
+Computational Method ......................................................409
+Suvranu De and Yi-Je Lim
+15
+Computational Biomechanics of the Human Cornea.....................435
+Anna Pandolﬁ
+Section V
+Biomolecular Mechanics and Multiscale Modeling
+16
+Identifying the Reaction Mechanisms of Inteins
+with QM/MM Multiscale Methods .........................................469
+Philip T. Shemella and Saroj K. Nayak
+17
+Computational Scale Linking in Biological Protein
+Materials.......................................................................491
+Markus J. Buehler
+18
+How to Measure Biomolecular Forces: A “Tug-of-War”
+Approach ......................................................................533
+Wonmuk Hwang
+19
+Mechanics of Cellular Membranes .........................................549
+Ashutosh Agrawal and David J. Steigmann
+Index .................................................................................567

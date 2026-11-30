@@ -1,0 +1,3867 @@
+SOURCE: C:\Users\Garrett\Downloads\2503.04638v3.pdf
+NAME: 2503.04638v3.pdf
+SHA256: eecb78016dfa84fe6d467077d3a14deae351e65f137523f01cdd37101d2935f6
+TOPIC: other
+PAGES_IN_MANIFEST: 26
+EXTRACTED_CHARS: 102023
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+No Forgetting Learning: Buffer-free Continual
+Learning Classification
+Mohammad Ali Vahedifar and Qi Zhang∗
+DIGIT and Department of Electrical and Computer Engineering, Aarhus University, Denmark
+Authors’ e-mails:
+{av, qz}@ece.au.dk.
+GitHub Code
+Abstract
+Most Continual Learning (CL) methods maintain performance on earlier tasks
+by storing exemplars in a replay buffer, introducing memory overhead that scales
+with the number of tasks and raising privacy concerns in regulated domains. We
+propose No Forgetting Learning (NFL), a buffer-free framework for class- and
+task-incremental learning that instead exploits the inherent redundancy of overpa-
+rameterized networks.
+NFL decomposes the network into a shared backbone and task-specific heads, then
+applies a stepwise freezing protocol: new capabilities are first isolated, shared
+representations are adapted under knowledge distillation, and all components are
+jointly refined with dual soft-target anchoring. NFL+ augments this pipeline with
+an under-complete auto-encoder that preserves informative features from previous
+tasks and corrects the prediction bias caused by class imbalance. NFL+LoRA
+further extends the framework to pre-trained Vision Transformers by confining
+updates to a low-rank subspace with Fisher-weighted regularization, maintaining
+constant backbone memory cost regardless of the number of tasks.
+On CIFAR-100, Tiny-ImageNet, and ImageNet-1000 across up to 50 incremental
+tasks, NFL+ outperforms all buffer-free baselines and matches memory-based
+methods while requiring only 2.53% of their model size. We also propose a
+Plasticity–Stability score for more balanced trade-off evaluation.
+1
+Introduction
+Neural Networks (NNs) trained sequentially on multiple tasks often suffer from Catastrophic Forget-
+ting, in which new learning overwrites previously acquired knowledge [Wang et al., 2025b]. This
+failure mode reflects a fundamental tension between plasticity, the capacity to learn new tasks, and
+stability, the capacity to retain old ones. Continual learning (CL) seeks to resolve this by enabling
+models to absorb new knowledge without revisiting earlier data [Vahedifar et al., 2025].
+Most CL methods sidestep the problem by storing exemplars from previous tasks [Rebuffi et al.,
+2017, Buzzega et al., 2020, Douillard et al., 2022, Zhou et al., 2023]. While effective, this reliance
+on replay buffers introduces memory overhead that scales with the number of tasks, raises privacy
+concerns under regulations such as GDPR [Voigt and Von dem Bussche, 2017], and violates the strict
+CL setting in which prior task data is inaccessible. Buffer-free alternatives exist, regularization-based
+methods penalize changes to important parameters [Kirkpatrick et al., 2017, Zenke et al., 2017], and
+distillation-based methods transfer knowledge through soft targets [Li and Hoiem, 2018], but they
+∗This research was supported by the TOAST project, funded by the European Union’s Horizon Europe research and
+innovation program under the Marie Skłodowska-Curie Actions Doctoral Network (Grant Agreement No. 101073465), the
+Danish Council for Independent Research project eTouch (Grant No. 1127- 00339B), and NordForsk Nordic University
+Cooperation on Edge Intelligence (Grant No. 168043).
+Preprint.
+arXiv:2503.04638v3  [cs.LG]  5 May 2026
+
+
+===== PAGE 2 =====
+
+consistently underperform their memory-based counterparts, particularly on large-scale benchmarks.
+The critical question is: How can we design a memory-efficient CL framework that operates within
+the fixed capacity of the backbone network without sacrificing performance?
+We answer affirmatively with No Forgetting Learning (NFL), a memory-free CL framework built
+on a principled stepwise freezing strategy. NFL decomposes the network into a shared backbone
+and task-specific heads, then orchestrates which components are trained or frozen at each stage:
+isolating new task learning, adapting shared representations under distillation, and consolidating all
+components jointly. This staged approach prevents the gradient interference that causes forgetting
+in standard joint training. NFL+ extends this pipeline with an under-complete auto-encoder that
+preserves the most informative features from previous tasks and corrects prediction bias toward new
+classes. To scale the framework to large pre-trained Vision Transformers (ViTs), we further propose
+NFL+LoRA, which replaces full-parameter updates with Low-Rank Adaptation (LoRA) [Hu et al.,
+2022] and substitutes the auto-encoder with Fisher Information-based weight regularization in the
+full-dimensional update space [Zheng et al., 2026], maintaining constant backbone memory cost
+regardless of the number of tasks. Our contributions are as follows:
+(i) We introduce NFL, a buffer-free CL framework that leverages stepwise freezing across systemati-
+cally selected training configurations to mitigate catastrophic forgetting.
+(ii) We propose NFL+, which augments NFL with an auto-encoder for feature preservation and a bias
+correction mechanism, and NFL+LoRA, which adapts the pipeline to pre-trained ViTs.
+(iii) We propose a new evaluation metric that jointly captures the plasticity–stability trade-off, enabling
+more informative comparison across CL methods.
+Related work. Due to space constraints, we defer our comprehensive review of prior work to
+Appendix B. There, we provide an extended discussion of Continual Learning approaches.
+2
+No Forgetting Learning
+We advocate that CL methods should avoid accessing data from previous tasks entirely. To this
+end, we propose a family of methods based on stepwise freezing: a principled training protocol
+that mitigates catastrophic forgetting by relying solely on the network’s inherent parameters. We
+begin with the base method, NFL, then extend it with an auto-encoder in NFL+, and finally adapt the
+framework to Vision Transformers via NFL+LoRA [Dosovitskiy et al., 2021].
+2.1
+Design Philosophy
+Standard compression techniques such as weight pruning [Frankle et al., 2020] and neuron prun-
+ing [Ghorbani and Zou, 2020] seek to reduce networks to 10–20% of their original size. We investigate
+the converse question: can the inherent redundancy of overparameterized networks be repurposed to
+support continual learning?
+We hypothesize that by carefully orchestrating which parameters are updated at each training stage,
+the network’s spare capacity can be used to stabilize learning rather than being pruned or overwritten.
+We decompose the network into three components: the shared backbone θs, the old task head θt, and
+the new task head θt+1. Each component is either trained (T) or frozen (F), yielding 23 = 8 possible
+configurations. We analyze all eight to identify which are useful:
+#
+θs
+θt
+θt+1
+Outcome
+1
+F
+F
+F
+No learning occurs.
+2
+T
+F
+F
+Backbone drifts without head adaptation; features misalign.
+3
+F
+T
+F
+Old head re-fits on fixed features; no benefit for new task.
+4
+F
+T
+T
+Heads update on a frozen backbone; insufficient plasticity.
+5
+T
+F
+T
+Gradients from θt+1 alter features needed by frozen θt; directly causes forgetting.
+6
+F
+F
+T
+Safe initialization of the new head on existing features.
+7
+T
+T
+F
+Controlled backbone adaptation anchored by old-task distillation.
+8
+T
+T
+T
+Joint fine-tuning for global alignment; requires distillation safeguards.
+2
+
+
+===== PAGE 3 =====
+
+Tt
+θs
+θt
+(1) Training of Shared backbone and Current task head
+Tt+1
+θ∗
+s
+θ∗
+t
+θt+1
+(2) Only Train New Head
+Tt+1
+θ∗
+s
+θ∗
+t
+θ∗
+t+1
+(3) Knowledge Distillation
+Tt+1
+θu
+s
+θ∗
+t
+θu
+t
+θ∗
+t+1
+(4) Joint Fine-Tuning (NFL)
+Tt
+Tt+1
+θu
+s
+θ∗
+t
+θu
+t
+θ∗
+t+1
+Encoder
+Sigmoid
+Decoder
+(5) Auto-Encoder (NFL+)
+Tt
+Tt+1
+θu
+s
+θ∗
+t
+θu
+t
+θ∗
+t+1
+A
+B
+×
+LoRA (∆W=AB)
+Fcum
+t-1
+reg.
+(6) NFL+LoRA
+Trainable
+Frozen
+LoRA
+Fisher
+Regularization
+Enc
+Sig
+Dec
+Autoencoder
+Figure 1: The stepwise freezing pipeline of NFL, NFL+, and NFL+LoRA. Each step’s output serves
+as the next step’s input. Steps 1–4 define the NFL base method; Step 5 adds the auto-encoder of
+NFL+; Step 6 adapts the framework to ViTs via NFL+LoRA.
+Configurations 1–5 are suboptimal. The remaining three (#6, #7, #8) form the basis of our stepwise
+freezing pipeline. Crucially, their ordering matters: applying #8 first would let the new task dominate
+the shared representation, while starting with #6 ensures the new head is initialized without corrupting
+existing features. We therefore arrange them as follows:
+Step 1 trains the model on the current task Tt using standard cross-entropy.
+Step 2 (#6) freezes the backbone and old head, training only the new head θt+1. This initializes the
+new classification capability without propagating noisy gradients into the backbone, addressing the
+failure mode identified in configuration #5.
+Step 3 (#7) freezes the new head and updates the backbone and old head. With the new head frozen,
+the update is guided by distillation from the old task, ensuring features adapt only in directions
+compatible with previous decision boundaries.
+Step 4 (#8) unfreezes all components for joint fine-tuning, stabilized by two sets of soft targets that
+anchor the representation to both the original and intermediate models.
+2.2
+NFL: Base Method
+We denote the model at step i by NNi with outputs Oi
+k, where subscript k indexes the task head used
+to produce the output and superscript i indexes the pipeline step. In Step 1, NN1(θs, θt) is trained on
+dataset Dt = (Xt, Yt) for task Tt with ct classes in class set Ct, and Xt as the data samples and Yt
+the ground-truth labels for task Tt classes, using the standard cross-entropy loss:
+L1 = E
+h
+LCE
+ Yt, O1
+t
+i
+.
+(1)
+When a new task Tt+1 arrives with dataset Dt+1 = (Xt+1, Yt+1), the goal is to learn the combined
+task Tt ∪Tt+1 over C = Ct ∪Ct+1 without revisiting Dt. To enable knowledge transfer, we compute
+soft targets by passing Xt+1 through the trained model:
+Ht = NN1 Xt+1; θ∗
+s, θ∗
+t
+
+,
+(2)
+where Ht denotes the pre-softmax logits (i.e., the outputs before the softmax layer). These logits
+encode the old task’s knowledge and will serve as distillation targets in subsequent steps.
+In Step 2, we freeze θ∗
+s and θ∗
+t and train only the new head θt+1:
+L2 = E
+h
+LCE
+ Yt+1, O2
+t+1
+i
+.
+(3)
+3
+
+
+===== PAGE 4 =====
+
+In Step 3, we freeze θ∗
+t+1 obtained from Step 2 and update θs and θt. The loss combines distillation
+against the stored logits Ht with supervision on the new task:
+L3 = E
+h
+LKD
+ Ht, O3
+t
+
++ LCE
+ Yt+1, O3
+t+1
+i
+,
+(4)
+where the knowledge distillation loss is defined as:
+LKD(H, O) = −
+X
+i
+ˆhi log ˆoi,
+ˆhi =
+exp(Hi/p)
+P
+j exp(Hj/p),
+ˆoi =
+exp(Oi/p)
+P
+j exp(Oj/p).
+(5)
+Here p > 1 is a temperature parameter that controls the smoothness of the softened distributions [Hin-
+ton et al., 2015].
+In Step 4, we unfreeze all components for joint fine-tuning. To prevent the new task from dominating
+the update, we distill against two sets of soft targets: the original logits Ht from Step 1 and updated
+logits H′
+t obtained by passing Xt+1 through the Step 3 backbone paired with the original old-task
+head from Step 1:
+H′
+t = NN4 Xt+1; θu
+s , θ∗
+t
+
+,
+(6)
+where θu
+s denotes the backbone updated in Step 3 and θ∗
+t denotes the original old-task head from
+Step 1 (not the updated head from Step 3). This combination captures how the old classifier responds
+to the adapted features, providing a complementary distillation anchor to Ht.
+We denote the old-task head output of the current model at Step 4 as O4
+t = θt(θs(Xt+1)). The final
+loss is:
+L4 = E
+h
+α LKD
+ Ht, O4
+t
+
++ (1 −α) LKD
+ H′
+t, O4
+t
+
++ LCE
+ Yt+1, O4
+t+1
+i
+,
+(7)
+where α ∈[0, 1] controls the balance between the two distillation anchors. Both KD terms use the
+same student output O4
+t from the old-task head, but compare it against different teacher signals: Ht
+anchors the model to the original task boundary, while H′
+t anchors it to the intermediate representation
+learned in Step 3. The full procedure is summarized in Algorithm 1 in the Appendix.
+2.3
+NFL+: Auto-Encoder Regularization
+NFL+ extends the base method by introducing an auto-encoder that preserves informative features
+and corrects prediction bias caused by class imbalance. The pipeline follows the same four-step
+structure, with two additions: an auto-encoder trained at the end of each task (while the current task’s
+data is still available), and a bias correction applied in the final step (see Algorithm 2 and part (5) of
+Fig. 1).
+Feature preservation via auto-encoder. After completing training on Tt but before discarding Dt,
+we train an under-complete auto-encoder on the backbone’s representations Pt = θ∗
+s(Xt):
+R(Pt) = WDec σ
+ WEnc Pt
+
+,
+(8)
+where WEnc and WDec are encoder and decoder weights, and σ is an activation function. The auto-
+encoder learns a compressed summary of the feature manifold for Tt, capturing which directions in
+representation space are most important for the old task. The training objective is:
+arg min
+R
+E(Xt,Yt)
+
+Ω
+R(Pt) −Pt
+2
+2 + LCE
+
+θt
+ R(Pt)
+
+, Yt
+
+,
+(9)
+where Ωis a hyperparameter. The reconstruction term preserves fidelity, and the classification term
+ensures the compressed features remain discriminative. Crucially, this training occurs before Tt+1
+arrives: the auto-encoder is prepared at the end of each task and carried forward as a frozen module,
+fully consistent with the buffer-free constraint.
+When Tt+1 arrives, Dt is discarded and the pipeline proceeds through Steps 1–4 as in NFL, with the
+auto-encoder providing the feature-space constraint and bias correction in Step 4.
+Bias correction. In class-incremental learning, the model is exposed only to new-task data during
+adaptation, creating a systematic bias toward new classes. Because the auto-encoder’s latent space
+captures the structure of old-task representations, it provides a natural basis for correcting this
+4
+
+
+===== PAGE 5 =====
+
+imbalance. We introduce a learned logit transformation Γ that modulates the stored soft targets based
+on how the current input relates to the old feature manifold:
+Γ(Pt+1) = wbias σ(WEnc Pt+1) + bbias,
+eHt = Γ(Pt+1) ⊙Ht,
+(10)
+where Pt+1 = θs(Xt+1) and ⊙is element-wise multiplication. The parameters wbias and bbias are
+trained on a held-out validation split of Dt+1 (the 10% cross-validation set described in Section 3),
+which contains only new-task data. All other model parameters remain frozen during this step. The
+training objective minimizes the distillation loss between the bias-corrected soft targets and the
+model’s old-task output, subject to identity regularization:
+arg min
+wbias,bbias EXval
+t+1
+
+LKD
+
+eHt, Ot
+
++ µ
+Γ(Pt+1) −1
+2
+2
+
+,
+(11)
+where µ controls regularization strength. The KD term guides Γ to rescale old-task logits so that the
+model’s predictions better reflect the true class distribution, while the regularization term prevents
+the correction from deviating too far from the identity mapping. Note that this objective requires no
+old-task labels: it operates entirely on the soft targets Ht (stored as logits, not data) and new-task
+validation samples, preserving the buffer-free constraint.
+In the final step, we additionally constrain the encoded representations to remain close to their values
+before adaptation, using the frozen encoder as a feature-space anchor:
+E
+hσ(WEnc θs(Xt+1)) −σ(WEnc θ∗
+s(Xt+1))
+2
+2
+i
+.
+(12)
+We denote the old-task head output of the current model at Step 4 as O5
+t = θt(θs(Xt+1)). The
+complete loss for the final step of NFL+ combines bias-corrected distillation, intermediate-model
+distillation, the feature-space constraint, and new-task supervision:
+L5 = E
+
+η LKD
+
+eHt, O5
+t
+
+|
+{z
+}
+Bias-Corrected Stability
++ (1 −η) LKD
+
+H′
+t, O5
+t
+
+|
+{z
+}
+Step 3 Model Stability
++
+σ
+ WEncθs(Xt+1)
+
+−σ
+ WEncθ∗
+s(Xt+1)
+
+2
+2
+|
+{z
+}
+Feature Space Constraint
++ LCE
+
+Yt+1, O5
+t+1
+
+|
+{z
+}
+New Task Plasticity
+
+.
+(13)
+Here η ∈[0, 1] balances the two distillation anchors. As in NFL’s Step 4 (Eq. 7), both KD terms use
+the same student output O5
+t , compared against different teacher signals ( eHt and H′
+t).
+After completing adaptation to Tt+1, we retrain the auto-encoder on the current task’s representations
+Pt+1 = θs(Xt+1) before discarding Dt+1, preparing it for the next task transition (see Step 5 in
+Algorithm 2).
+2.4
+NFL+LoRA: Adaptation for Vision Transformers
+The success of large-scale pre-trained Vision Transformers has shifted the CL paradigm toward
+adapting frozen models rather than training from scratch [Zheng et al., 2026]. NFL+LoRA adapts
+the stepwise freezing philosophy to this setting by restricting all parameter updates to a low-rank
+subspace via LoRA [Hu et al., 2022] (see Algorithm 3 and part (6) of Fig. 1).
+The pre-trained weights W0 are used only for initialization. At each adapted layer, the weight update
+is parameterized as ∆W = AB, where A ∈RdO×r, B ∈Rr×dI, and r ≪min(dI, dO). The
+effective weight after t tasks is Wt = Wt−1 + A∗B∗, where Wt−1 denotes the accumulated base
+weights incorporating all previously merged LoRA updates (W0 for the first task). Only A and B
+are trainable; Wt−1 remains frozen throughout training on task Tt. When the backbone is marked as
+“trainable” in a given step (Steps 1, 3, 4), only the LoRA parameters are updated; when marked as
+“frozen” (Step 2), the LoRA parameters are also frozen.
+The task lifecycle proceeds as follows. After completing training on task Tt, we: (i) estimate the
+diagonal Fisher information matrix Ft over the learned LoRA parameters; (ii) accumulate it as
+Fcum
+t
+= γ Fcum
+t−1 + Ft, where γ is a decay factor; (iii) merge the learned LoRA into the base weights
+as Wt = Wt−1 + A∗B∗; and (iv) initialize a fresh LoRA module A, B ←0 for the next task. This
+5
+
+
+===== PAGE 6 =====
+
+merge-and-reinitialize scheme keeps the memory footprint constant regardless of the number of tasks.
+Since Wt−1 is frozen during training, the gradient with respect to W and ∆W are identical, so the
+Fisher matrix is computed in ∆W-space without additional overhead.
+NFL+LoRA follows the same four-step structure as NFL. In Step 4, we denote the old-task head
+output as O4
+t = θt(θs(Xt+1)) and apply the following loss, replacing the auto-encoder feature
+constraint of NFL+ with a Fisher-weighted regularization penalty:
+L4 = E
+
+α LKD
+ Ht, O4
+t
+
++(1−α) LKD
+ H′
+t, O4
+t
+
++LCE
+ Yt+1, O4
+t+1
+
++λ
+2 vec(AB)⊤Fcum
+t
+vec(AB)
+
+,
+(14)
+where λ controls regularization strength and vec(·) denotes vectorization. The first three terms
+mirror the dual-distillation structure of NFL’s Step 4 (Eq. 7), with both KD terms using the same
+student output O4
+t compared against different teacher signals. The fourth term penalizes deviations in
+parameter directions that are important for previously learned tasks, using the accumulated Fisher
+Fcum
+t
+(which incorporates information from all tasks through Tt). This serves the same stabilizing
+role as the auto-encoder constraint in NFL+ but through parameter-space rather than feature-space
+regularization.
+3
+Experiment & Discussion
+Scenarios: We evaluate performance under TIL and CIL settings (see section C in Appendix).
+Evaluation Metrics: To assess the ability of each method, we use Average Accuracy (ACC),
+Backward transfer (BWT), and Plasticity-Stability (PS) for the CIL and TIL scenarios (see section
+D in Appendix). In addition, we propose a new metric “Plasticity-Stability". The main idea is that
+effective CL requires a balance between plasticity, which allows the system to acquire new knowledge,
+and stability, which ensures that previously learned knowledge is retained. PS assesses how well CL
+methods scale with increasing numbers of tasks and classes.
+When CL methods trained for task Tk on Dk, its accuracy on all tasks is measured using the
+corresponding test sets, leading to a matrix A ∈RT ×T containing the accuracies on all T tasks, i.e.,
+Ai,j denotes the accuracy of the model on task Tj after trained completely on task Ti.
+Plasticity-Stability: This metric quantifies the trade-off between plasticity and stability:
+PST = 2 · P · S
+P + S ,
+P =
+1
+T −1
+T
+X
+k=2
+Ak,k −Ak−1,k
+1 −Ak−1,k
+,
+S = 1 −
+1
+T −1
+T −1
+X
+k=1
+(Ak,k −AT,k). (15)
+Here, P measures learning efficiency by quantifying the extent to which the "unlearned" knowledge
+gap was closed during training. S measures the retention rate of previously learned tasks. We assume
+Ak,k ≥AT,k (non-negative forgetting). If backward transfer increases accuracy (AT,k > Ak,k), the
+forgetting term for that task is set to zero.
+Methods: We compare our method’s performance with Memory-free methods: EWC [Kirkpatrick
+et al., 2017], SI [Zenke et al., 2017], LwF [Li and Hoiem, 2018], PEC [Zajac et al., 2024],
+SpaceNet [Sokar et al., 2021], NISPA [Gurbuz and Dovrolis, 2022], and DCNet [Wang et al.,
+2025a]. Memory-based methods: iCaRL [Rebuffi et al., 2017], DER++ [Buzzega et al., 2020],
+DyTox [Douillard et al., 2022], and MEMO [Zhou et al., 2023]. LoRA-based methods (ViT-B/16):
+CL-LoRA [He et al., 2025] and EWC-LoRA [Zheng et al., 2026]. We used Stochastic Gradient
+Descent (SGD) as Lower Bound (LB) and joint training as Upper Bound (UB).
+Datasets: We conduct experiments on CIFAR-100 [Krizhevsky, 2009] (100 classes, 10/20 tasks,
+10/5 classes/task), Tiny-ImageNet [Le and Yang, 2015] (200 classes, 10/20 tasks, 20/10 classes/task),
+and ImageNet-1000 [Deng et al., 2009] (1,000 classes, 10/20/50 tasks, 100/50/20 classes/task) for the
+ResNet-18 backbone.
+For the ViT-B/16 backbone, we additionally evaluate on ImageNet-R [Hendrycks et al., 2021a] (200
+classes, 10/20 tasks, 20/10 classes/task) and ImageNet-A [Hendrycks et al., 2021b] (200 classes,
+10/20 tasks, 20/10 classes/task).
+Experiment Setup: For experiments on the CIFAR-100, Tiny-ImageNet, and ImageNet-1000
+datasets, we adopt the ResNet-18 architecture [He et al., 2016]. All network layers are initialized
+6
+
+
+===== PAGE 7 =====
+
+Table 1: Performance comparison on ImageNet-1000 across 10, 20, and 50 tasks (ResNet-18) for
+both CIL and TIL scenarios. Best results are highlighted for buffer-free and memory-based.
+CIL
+TIL
+10 Tasks
+20 Tasks
+50 Tasks
+10 Tasks
+20 Tasks
+50 Tasks
+Method
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+Memory-free methods
+NFL+ (Ours) 38.42 ±3.85 −37.78 0.67 31.50 ±3.62 −41.20 0.60 22.40 ±3.48 −45.80 0.51 51.36 ±4.52 −5.19 0.63 45.80 ±4.38 −7.85 0.56 37.20 ±4.15 −12.40 0.48
+DCNet
+37.80 ±3.72 −38.96 0.66 30.10 ±3.40 −42.50 0.58 20.80 ±3.25 −47.30 0.48 50.15 ±4.30 −6.42 0.60 44.30 ±4.12 −9.50 0.53 35.80 ±3.90 −14.80 0.44
+WSN
+—
+—
+—
+—
+—
+—
+—
+—
+— 48.73 ±1.85
+0.0
+0.52 43.20 ±1.72
+0.0
+0.46 35.40 ±1.58
+0.0
+0.38
+NISPA
+29.40 ±4.15 −43.08 0.61 22.30 ±3.88 −46.90 0.52 14.50 ±3.60 −51.40 0.41 46.80 ±3.95 −8.75 0.55 40.60 ±3.72 −12.30 0.47 32.50 ±3.48 −18.60 0.38
+NFL
+27.15 ±4.92 −44.80 0.59 21.40 ±4.55 −48.50 0.50 14.80 ±4.12 −53.10 0.39 40.18 ±5.32 −23.62 0.49 34.50 ±5.10 −30.15 0.42 26.80 ±4.78 −38.70 0.34
+PEC
+14.83 ±4.25 −50.20 0.53 11.20 ±3.95 −54.60 0.45 7.40 ±3.50 −59.20 0.35
+—
+—
+—
+—
+—
+—
+—
+—
+—
+SpaceNet
+13.50 ±4.08 −44.28 0.53 10.40 ±3.76 −48.50 0.44 8.30 ±3.42 −53.80 0.36 37.20 ±4.15 −18.40 0.40 30.80 ±3.90 −24.60 0.33 23.10 ±3.65 −32.40 0.25
+LwF
+11.24 ±4.38 −47.50 0.51 8.45 ±3.90 −52.10 0.41 5.30 ±3.15 −57.40 0.30 42.56 ±5.12 −58.59 0.38 35.20 ±4.85 −65.30 0.31 25.80 ±4.50 −74.50 0.22
+SI
+9.68 ±5.45 −45.51 0.50 7.15 ±4.80 −49.80 0.40 4.50 ±3.85 −55.20 0.28 39.82 ±4.20 −63.76 0.41 33.40 ±4.05 −70.20 0.34 24.60 ±3.80 −78.90 0.25
+EWC
+7.53 ±4.68 −41.67 0.48 5.60 ±4.20 −46.20 0.38 3.20 ±3.55 −52.10 0.25 36.47 ±4.02 −54.13 0.37 30.20 ±3.88 −61.50 0.30 22.10 ±3.62 −70.80 0.22
+Memory-based methods
+DyTox
+40.15 ±4.30 −35.20 0.58 33.20 ±4.12 −38.80 0.50 24.50 ±3.90 −43.50 0.42 59.40 ±4.65 −6.15 0.58 52.10 ±4.48 −8.90 0.50 42.80 ±4.20 −13.70 0.42
+MEMO
+38.90 ±4.52 −37.50 0.62 31.80 ±4.28 −41.20 0.55 23.10 ±4.05 −46.10 0.46 58.25 ±4.80 −5.40 0.62 50.80 ±4.62 −7.85 0.55 41.50 ±4.35 −12.20 0.46
+DER++
+14.20 ±5.15 −32.80 0.36 10.35 ±4.80 −36.50 0.30 6.10 ±4.25 −41.80 0.23 55.80 ±4.72 −6.30 0.36 48.20 ±4.50 −9.15 0.30 39.40 ±4.18 −14.50 0.23
+iCaRL
+12.45 ±5.70 −56.40 0.37 8.80 ±5.25 −60.20 0.31 5.30 ±4.65 −65.50 0.24 55.10 ±4.35 −9.80 0.37 47.50 ±4.15 −13.60 0.31 38.20 ±3.90 −19.40 0.24
+using He initialization [He et al., 2015]. To maintain consistency across CL methods, all models are
+trained with the Adam optimizer [Kingma and Ba, 2015].
+The Auto-Encoder is compact at 1.56 MB (3.5%) compared to the main network’s 44.68 MB. Table 11
+presents the full set of evaluated hyperparameter configurations for grid search, while Table 12 reports
+the best identified settings. All training is averaged over 10 runs, with 70% of the data used for
+training, 20% for testing, and 10% reserved as a validation set. Training is performed for a maximum
+of 100 epochs on CIFAR-100 and Tiny-ImageNet, and 200 epochs on ImageNet-1000, with early
+stopping based on validation loss. The batch size is fixed to 64 for all experiments.
+For memory-based methods in the CIL setting, we use 2,000 exemplars for CIFAR-100 and Tiny-
+ImageNet, and 20,000 exemplars for ImageNet-1000 [Zhou et al., 2024b]. In the TIL setting, we
+follow prior work [Buzzega et al., 2020] and set the number of exemplars to 200 across all datasets.
+All experiments are conducted on a single NVIDIA A6000 GPU.
+Hyperparameters: We adopt a tuning protocol aligned with the principles of Generalizable Two-
+phase Evaluation Protocol (GTEP) [Cha and Cho, 2025] and the realistic hyperparameter optimization
+(HPO) recommendations of Lee et al. [2024] (See section I in the Appendix). Hyperparameters are
+selected using only the first task’s validation split (10% of the first task’s data) via grid search over
+the ranges specified in Table 11. Once selected, these hyperparameters are fixed for all subsequent
+tasks and are never re-tuned on later data.
+This first-task HPO strategy avoids the two principal pitfalls identified in prior work: (i) the con-
+ventional protocol of tuning and evaluating within the same scenario, which Cha and Cho [2025]
+show leads to significant overestimation of CL capacity across more than 8,000 experiments; and
+(ii) end-of-training HPO, which Lee et al. [2024] demonstrates is unrealistic because it requires
+repeated passes over the entire task stream. We emphasize that this concern disproportionately affects
+memory-based methods, whose performance depends critically on buffer management hyperparam-
+eters (e.g., reservoir sampling rate, replay frequency, exemplar selection strategy). Tuning these
+parameters on the evaluation scenario implicitly leaks information about the distribution of future
+tasks into the buffer policy, precisely the information leakage that Cha and Cho [2025] identify as the
+root cause of overestimation. NFL+ is structurally exempt from this failure mode: as a memory-free
+method, it maintains no exemplar buffer and therefore has no buffer management hyperparameters
+to tune. Its hyperparameters govern the optimization dynamics rather than data selection and are
+determined entirely by the first task.
+3.1
+ImageNet-1000 results
+As shown in Table 1, the CIL setting, NFL+, achieves the highest accuracy among all memory-free
+methods, reaching 38.42% on 10 tasks and maintaining a lead of 0.62, 1.40, and 1.60 percentage
+points over the nearest competitor, DCNet, at 10, 20, and 50 tasks, respectively. Notably, the
+advantage of NFL+ widens as the number of tasks increases, indicating that the multi-step freezing
+strategy scales more gracefully than dynamic channel expansion alone. NFL+ also achieves the best
+7
+
+
+===== PAGE 8 =====
+
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+Task Number (Tn)
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+Test Accuracy (%)
+CIFAR-100
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+Task Number (Tn)
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+Tiny-ImageNet
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+Task Number (Tn)
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+ImageNet-1k
+Joint
+NFL+
+NFL
+DCNet
+NISPA
+PEC
+SpaceNet
+LwF
+SI
+EWC
+SGD
+Figure 2: ACC evaluation for the CIL across 10 tasks. Each point represents the average accuracy
+evaluated after learning a given task, averaged over all tasks learned up to that point. For example, the
+value for task 5 corresponds to the average accuracy of the model on the test sets for tasks 1 through
+5 after training on task 5 (see Fig. 3). Solid lines: memory-based; dashed lines: buffer-free.
+BWT among memory-free methods (−37.78 on 10 tasks), confirming that the freezing schedule
+effectively mitigates catastrophic forgetting. Compared to memory-based methods, NFL+ narrows
+the gap to DyTox, the overall best performer, to within 1.73 points across 10 tasks, despite using no
+exemplar buffer.
+In the TIL setting, NFL+ again leads all memory-free methods across all configurations, achieving
+51.36%, 45.80%, and 37.20% ACC at 10, 20, and 50 tasks, respectively. An instructive comparison is
+with WSN, which achieves zero forgetting by construction (BWT = 0.0) through hard weight masking
+but sacrifices plasticity, resulting in lower ACC and PS than NFL+ at every task count. This highlights
+that NFL+’s freezing strategy achieves a more favorable stability–plasticity tradeoff.
+A cross-scenario comparison reveals that the relative ranking of methods shifts considerably between
+CIL and TIL. Methods like EWC and SI, which perform poorly in CIL (7.53% and 9.68% at 10 tasks),
+recover substantially in TIL (36.47% and 39.82%), reflecting the known difficulty gap between the
+two evaluation protocols. NFL+’s advantage is most pronounced in the harder CIL setting, where the
+absence of task identity at inference makes inter-task discrimination critical, precisely the scenario
+where the multi-step freezing and knowledge distillation pipeline provides the greatest benefit.
+Comparison based on the CIL Scenario. For accuracy evaluation, we report the average accuracy
+over all tasks learned up to the current stage, as shown in Fig. 2. All methods start from the same level,
+as no CL has occurred at the initial stage. As new tasks are introduced, performance degrades across
+methods, with dynamic-architecture approaches exhibiting greater robustness due to model expansion.
+Despite this advantage, NFL+ achieves competitive and, in several cases, superior performance in the
+CIL setting, particularly when compared to iCaRL and DER++.
+Although MEMO and DyTox attain higher accuracy, they rely on substantially larger model capacities
+or memory budgets. These results indicate that even with expanded architectures and privileged
+access to past data, such methods do not uniformly dominate more parameter-efficient approaches. In
+contrast, NFL+ demonstrates effective use of parameters and maintains strong performance despite
+operating in a more restrictive, arguably less favorable evaluation setting. Finally, Fig. 2 reveals a
+persistent gap between all CL methods and the upper bound, highlighting the ongoing challenge of
+achieving robust long-term knowledge retention and transfer in CL.
+3.2
+Architectural generalization to ViT-B/16
+As shown in Table 2, NFL+LoRA achieves the highest ACC and lowest forgetting across all datasets
+and task configurations. On CIFAR-100 (10 tasks), NFL+LoRA reaches 90.80% with a BWT
+of −1.85, outperforming the next best method EWC-LoRA by 2.89 points in ACC and an order
+of magnitude in forgetting. The advantage becomes more pronounced on the distribution-shifted
+benchmarks: on ImageNet-A at 20 tasks, NFL+LoRA achieves 59.10% compared to 55.20% for
+EWC-LoRA and 52.80% for CL-LoRA, a gap of 3.90 and 6.30 points, respectively.
+8
+
+
+===== PAGE 9 =====
+
+Table 2: Comparison of LoRA-based CIL methods using a ViT-B/16 backbone pretrained on
+ImageNet-21K. Best results are highlighted in violet.
+CIFAR-100
+ImageNet-R
+ImageNet-A
+10 Tasks
+10 Tasks
+20 Tasks
+10 Tasks
+20 Tasks
+Method
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+Continual Learning Only
+CL-LoRA
+87.65±0.53
+−5.80
+0.70 78.72±0.44
+−7.20
+0.67 74.30±0.62 −11.40 0.61 57.62±0.89 −10.40 0.58 52.80±1.05 −18.50 0.50
+EWC-LoRA
+87.91±0.57
+−4.50
+0.73 72.86±0.79
+−8.60
+0.65 68.15±0.88 −13.20 0.57 59.89±0.26
+−8.50
+0.62 55.20±0.42 −14.80 0.54
+NFL+LoRA (Ours) 90.80±0.41
+−1.85
+0.72 79.70±0.55
+−2.40
+0.66 76.15±0.68
+−4.50
+0.62 63.40±0.48
+−3.80
+0.61 59.10±0.58
+−6.90
+0.56
+Two observations merit discussion. First, the BWT of NFL+LoRA demonstrates that the multi-step
+freezing strategy transfers effectively from full fine-tuning to parameter-efficient adaptation. The
+Fisher-regularized LoRA provides structural protection against forgetting that neither naive continual
+LoRA (CL-LoRA) nor EWC-based regularization can match. Second, the relative ranking between
+CL-LoRA and EWC-LoRA is dataset-dependent: CL-LoRA leads on ImageNet-R (78.72 vs. 72.86
+at 10 tasks) while EWC-LoRA leads on ImageNet-A (59.89 vs. 57.62). This instability suggests that
+the effectiveness of regularization-based approaches is sensitive to the distributional characteristics of
+each benchmark. In contrast, NFL+LoRA dominates uniformly, indicating that the freezing-based
+design is more robust to distribution shift than penalty-based alternatives.
+Appendix. Additional results are in the Appendix, including a comparison based on the CIL in
+section F.1 and TIL F.2 scenarios for CIFAR-100 and Tiny-ImageNet, analysis of the NFL+ Accuracy
+Matrix in section F.3, task Granularity Analysis for the CIL in section F.4, memory-wise comparison
+in section F.5, computation cost in section F.6, parameter usage efficiency in section F.7 and ablation
+study of each step’s contribution for the NFL and the NFL+ in section F.8.
+4
+Conclusion
+This work demonstrated that the inherent redundancy of overparameterized networks can be system-
+atically exploited for CL without any replay buffer. The stepwise freezing protocol at the core of
+NFL, NFL+, and NFL+LoRA provides a principled alternative to the dominant paradigm of exemplar
+storage: by controlling which components are trained at each stage, gradient interference is mitigated
+at its source rather than compensated after the fact. The empirical results confirm that this approach
+closes much of the gap with memory-based methods while requiring only a fraction of their storage
+overhead, and the proposed Plasticity–Stability score offers a more informative lens for comparing
+methods that navigate this trade-off differently.
+Limitations. The reliance on knowledge distillation introduces a known failure mode: when
+successive tasks are drawn from substantially different distributions, the soft targets computed from
+old-task logits become increasingly unreliable, degrading the distillation signal. This is an inherent
+limitation of any distillation-based CL method, but it is particularly relevant in the buffer-free setting
+where no stored exemplars are available to recalibrate the targets. In NFL+, the auto-encoder adds a
+per-task training overhead and introduces a bottleneck dimension that must be chosen appropriately;
+while we found this choice to be robust across our benchmarks, the optimal compression ratio may
+vary for tasks with very different feature complexities. Finally, the multi-step pipeline increases
+the per-task training cost relative to single-pass methods; the computational analysis in Section F.6
+shows this remains practical, but it is a trade-off that users should weigh against their deployment
+constraints.
+Things We Tried That Did Not Work. A comprehensive discussion of the suboptimal strategies and
+limitations encountered during this study is presented in Section E.
+Future work. A natural extension is adapting the stepwise freezing framework to large language
+models for text-based CL, where the tension between retaining linguistic knowledge and acquiring
+new capabilities is acute, and replay buffers are prohibitively expensive at scale. The LoRA-based
+variant already provides a starting point: its merge-and-reinitialize scheme and Fisher-weighted
+regularization are architecture-agnostic and directly applicable to transformer-based language models.
+Investigating how the distillation signal can be made more robust under distribution shift, for instance
+9
+
+
+===== PAGE 10 =====
+
+through adaptive temperature scaling or task-aware target selection, is another promising direction
+for strengthening the framework’s applicability across diverse CL scenarios.
+References
+Pietro Buzzega, Matteo Boschini, Angelo Porrello, Davide Abati, and Simone Calderara. Dark
+experience for general continual learning: a strong, simple baseline. In NeurIPS, 2020.
+Sungmin Cha and Kyunghyun Cho. Hyperparameters in continual learning: A reality check. TMLR,
+2025.
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei. Imagenet: A large-scale
+hierarchical image database. In CVPR, pages 248–255, 2009. doi: 10.1109/CVPR.2009.5206848.
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas
+Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit,
+and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale.
+In ICLR, 2021.
+Arthur Douillard, Alexandre Ramé, Guillaume Couairon, and Matthieu Cord. DyTox: Transformers
+for Continual Learning With DYnamic TOken eXpansion. In CVPR, 2022.
+Natalia Díaz-Rodríguez, Vincenzo Lomonaco, David Filliat, and Davide Maltoni. Don’t forget, there
+is more than forgetting: new metrics for continual learning. In NeurIPS workshop on Continual
+Learning, 2018.
+Jonathan Frankle et al. Linear mode connectivity and the lottery ticket hypothesis. In ICML, 2020.
+Amirata Ghorbani and James Y Zou. Neuron shapley: Discovering the responsible neurons. In
+NeurIPS, 2020.
+Mustafa B Gurbuz and Constantine Dovrolis. NISPA: Neuro-inspired stability-plasticity adaptation
+for continual learning in sparse networks. In ICML, pages 8064–8094. PMLR, 2022.
+Jiangpeng He, Zhihao Duan, and Fengqing Zhu. CL-LoRA: Continual low-rank adaptation for
+rehearsal-free class-incremental learning. In CVPR, 2025.
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Delving deep into rectifiers: Surpassing
+human-level performance on imagenet classification. In ICCV, 2015.
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image
+recognition. In CVPR, 2016.
+Dan Hendrycks, Steven Basart, Norman Mu, Saurav Kadavath, Frank Wang, Evan Dorundo, Rahul
+Desai, Tyler Zhu, Samyak Parajuli, Mike Guo, et al. The many faces of robustness: A critical
+analysis of out-of-distribution generalization. In ICCV, pages 8340–8349, 2021a.
+Dan Hendrycks, Kevin Zhao, Steven Basart, Jacob Steinhardt, and Dawn Song. Natural adversarial
+examples. In CVPR, 2021b.
+Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. Distilling the knowledge in a neural network, 2015.
+https://arxiv.org/abs/1503.02531.
+Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang,
+and Weizhu Chen. Lora: Low-rank adaptation of large language models. In ICLR, 2022.
+Haeyong Kang et al. Forget-free continual learning with winning subnetworks. In ICML, 2022.
+Diederik P. Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In ICLR, 2015.
+James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, Joel Veness, Guillaume Desjardins, Andrei A.
+Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka Grabska-Barwinska, Demis Hassabis,
+Claudia Clopath, Dharshan Kumaran, and Raia Hadsell. Overcoming catastrophic forgetting in
+neural networks. Proceedings of the National Academy of Sciences, 2017.
+10
+
+
+===== PAGE 11 =====
+
+Alex Krizhevsky. Learning multiple layers of features from tiny images. Technical report, University
+of Toronto, 2009.
+Ya Le and Xuan S. Yang. Tiny imagenet visual recognition challenge, 2015.
+Thomas L. Lee, Sigrid Passano Hellan, Linus Ericsson, Elliot J. Crowley, and Amos Storkey.
+Hyperparameter selection in continual learning. arXiv preprint arXiv:2404.06466, 2024. URL
+https://arxiv.org/abs/2404.06466.
+Zhizhong Li and Derek Hoiem. Learning without forgetting. TPAMI, 2018.
+David Lopez-Paz and Marc' Aurelio Ranzato. Gradient episodic memory for continual learning. In
+I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett,
+editors, NeurIPS, volume 30, 2017.
+Haoxuan Qu, Hossein Rahmani, Li Xu, Bryan Williams, and Jun Liu. Recent Advances of Continual
+Learning in Computer Vision: An Overview. IET Computer Vision, 2025.
+Sylvestre-Alvise Rebuffi, Alexander Kolesnikov, Georg Sperl, and Christoph H. Lampert. icarl:
+Incremental classifier and representation learning. In CVPR, 2017.
+James Seale Smith, Leonid Karlinsky, Vyshnavi Gutta, Paola Cascante-Bonilla, Donghyun Kim,
+Assaf Arbelle, Rameswar Panda, Rogerio Feris, and Zsolt Kira. CODA-Prompt: Continual
+decomposed attention-based prompting for rehearsal-free continual learning. In CVPR, 2023.
+Ghada Sokar, Decebal Constantin Mocanu, and Mykola Pechenizkiy. SpaceNet: Make free space for
+continual learning. Neurocomputing, 2021.
+Mohammad
+Ali
+Vahedifar,
+Qi
+Zhang,
+and
+Alexandros
+Iosifidis.
+Towards
+lifelong
+deep
+learning:
+A
+review
+of
+continual
+learning
+and
+unlearning
+methods,
+2025.
+https://doi.org/10.5281/zenodo.14631802.
+Paul Voigt and Axel Von dem Bussche. The eu general data protection regulation (gdpr). A Practical
+Guide, 1st Ed., Cham: Springer International Publishing, 2017.
+Tianqi Wang, Jingcai Guo, Depeng Li, and Zhi Chen. On the discrimination and consistency for
+exemplar-free class incremental learning. In IJCAI, pages 6424–6432, 2025a.
+Zhenyi Wang, Enneng Yang, Li Shen, and Heng Huang. A comprehensive survey of forgetting in
+deep learning beyond continual learning. TPAMI, 2025b.
+Zifeng Wang, Zizhao Zhang, Chen-Yu Lee, Han Zhang, Ruoxi Sun, Xiaoqi Ren, Guolong Su, Vincent
+Perot, Jennifer Dy, and Tomas Pfister. Learning to prompt for continual learning. In CVPR, pages
+139–149, 2022.
+Buddhi Wickramasinghe, Gobinda Saha, and Kaushik Roy. Continual learning: A review of tech-
+niques, challenges and future directions. TAI, 2024.
+Michal Zajac, Tinne Tuytelaars, and Gido M van de Ven. Prediction error-based classification for
+class-incremental learning. In ICLR, 2024.
+Friedemann Zenke, Ben Poole, and Surya Ganguli. Continual learning through synaptic intelligence.
+In ICML, 2017.
+Yaoyue Zheng, Yin Zhang, Joost van de Weijer, Gido M. van de Ven, Shaoyi Du, Xuetao Zhang, and
+Zhiqiang Tian. Revisiting weight regularization for low-rank continual learning. In ICLR, 2026.
+Da-Wei Zhou, Qi-Wei Wang, Han-Jia Ye, and De-Chuan Zhan. A model or 603 exemplars: Towards
+memory-efficient class-incremental learning. In ICLR, 2023.
+Da-Wei Zhou, Hai-Long Sun, Jingyi Ning, Han-Jia Ye, and De-Chuan Zhan. Continual Learning
+with Pre-Trained Models: A Survey. In IJCAI, 2024a.
+Da-Wei Zhou, Qi-Wei Wang, Zhi-Hong Qi, Han-Jia Ye, De-Chuan Zhan, and Ziwei Liu. Class-
+incremental learning: A survey. TPAMI, 2024b.
+11
+
+
+===== PAGE 12 =====
+
+A
+Appendix
+The Appendix mainly contains additional materials and experiments that cannot be reported due to
+the page limit, which is organized as follows:
+• Section B contains detailed Related Work of Continual Learning approaches.
+• The Evaluation Protocol section C outlines the CL’s primary scenarios used in this paper.
+• The Evaluation Metrics section D provides the mathematical definitions of the metrics used
+in this study.
+• The "Things We Tried That Did Not Work" section E provides limitations and unsuccessful
+approaches that we took during the development of the method.
+• The Additional Results section F presents the CIL and TIL scenario for CIFAR-100 and
+Tiny-ImageNet, task granularity, parameter usage efficiency, and ablation study.
+• The Pseudo-code section G presents the algorithms for NFL and NFL+ in detail.
+• The Implementation details of iCaRL section H describe how the method was adapted for
+the TIL scenario, given that its original design specifically targets the CIL setting.
+• The Hyperparameter section I provides details about the best hyperparameters selected, as
+well as a comprehensive list of all parameter combinations that were evaluated.
+B
+Related Work
+Memory-based CL methods maintain a buffer of past exemplars and interleave them with new task
+data during training. Incremental Classifier and Representation Learning (iCaRL) [Rebuffi et al.,
+2017] selects representative samples via herding and combines them with nearest-mean classification.
+Dark Experience Replay (DER++) [Buzzega et al., 2020] stores both inputs and their corresponding
+logits to preserve inter-class relationships. Architecture-expanding methods offer an alternative:
+DyTox [Douillard et al., 2022] grows a transformer-based model with task-specific tokens, and
+Memory-efficient Expandable MOdel (MEMO) [Zhou et al., 2023] expands deeper layers while
+sharing shallow features. Despite their effectiveness, memory-based methods that rely on replay
+buffers suffer from fundamental limitations: i. Privacy Concerns as storing raw samples may
+violate data protection regulations (e.g., GDPR [Voigt and Von dem Bussche, 2017]); ii. Memory
+Overhead since buffer size typically scales with the number of tasks, and iii. Computational Cost
+as replay mechanisms increase training time. These constraints substantially limit their applicability
+in scenarios with strict storage budgets or in cases where regulations prohibit exemplar storage.
+Buffer-free CL methods operate without replay buffers and must rely on either regularization or
+structural constraints to prevent forgetting. Elastic Weight Consolidation (EWC) [Kirkpatrick et al.,
+2017] penalizes changes to parameters deemed important by the Fisher Information Matrix (FIM),
+and Synaptic Intelligence (SI) [Zenke et al., 2017] accumulates online importance estimates along the
+optimization trajectory. Learning without Forgetting (LwF) [Li and Hoiem, 2018] distills knowledge
+from the previous model’s predictions but degrades under distributional shift across tasks. More
+recently, SpaceNet [Sokar et al., 2021] exploits network sparsity by freeing unused capacity for
+new tasks, Neuro-Inspired Stability-Plasticity Adaptation (NISPA) [Gurbuz and Dovrolis, 2022]
+combines neurogenesis-inspired growth with stability-plasticity gating in sparse networks, Winning
+SubNetwork (WSN) [Kang et al., 2022] targets Task Incremental Learning (TIL) by assigning binary
+masks to task-specific parameters, whereas Prediction Error-based Classification (PEC) [Zajac et al.,
+2024] expands the network by introducing new modules per class and is limited to Class Incremental
+Learning (CIL). Discriminative and Consistent Network (DCNet) [Wang et al., 2025a] maps class
+representations into an orthogonal hyperspherical space to achieve inter-class separation without
+exemplars. While these methods eliminate the replay buffer, they typically introduce auxiliary
+mechanisms (sparsity masks, expanding modules, or fixed orthogonal embeddings) that constrain
+the model’s flexibility. In contrast, the NFL operates entirely within the fixed capacity of a standard
+network, relying solely on the training schedule to prevent interference.
+Parameter-efficient CL keeps the backbone frozen and adapts lightweight modules of large pre-
+trained models. Prompt-based methods such as Learning to Prompt (L2P) [Wang et al., 2022] and
+COntinual Decomposed Attention-based Prompting (CODA-Prompt) [Smith et al., 2023] condition
+12
+
+
+===== PAGE 13 =====
+
+the model through learned input tokens. LoRA-based methods constrain updates to low-rank sub-
+spaces: CL-LoRA [He et al., 2025] assigns task-specific LoRA modules to isolate parameter updates,
+while EWC-LoRA [Zheng et al., 2026] regularizes a shared LoRA module through the FIM estimated
+over the full-dimensional update space, achieving competitive performance with constant storage.
+Our NFL+LoRA builds on this direction by combining the stepwise-freezing philosophy of NFL with
+LoRA and Fisher regularization, and integrating knowledge distillation into the parameter-efficient
+regime.
+C
+Evaluation Protocol
+The two main experimental scenarios typically used to evaluate the performance of methods are the
+following:
+• Task Incremental Learning (TIL): In TIL, the training data is divided into multiple tasks,
+each with a unique set of classes. The crucial aspect of TIL is that the model is provided
+with information about which task it is handling during training and testing. This allows
+the model to use the computational graph corresponding to each task. For example, if the
+model is trained to classify images of animals and vehicles, the task label information is
+also provided for testing on a new image; thus, the network’s classification output for the
+corresponding task will be calculated. This knowledge simplifies the inference task, as the
+model does not need to consider all possible classes simultaneously [Wickramasinghe et al.,
+2024, Vahedifar et al., 2025].
+• Class Incremental Learning (CIL): In CIL, the model is also trained on different tasks,
+but is not told which task a new sample belongs to during testing. Instead, regardless of
+the task, the model needs to respond to all the classes it has encountered. This makes
+CIL more challenging than TIL, as the model must infer the correct class without task-
+related information. For instance, after training a model to recognize animals and vehicles
+separately, CIL would test the model on all classes simultaneously (animals and vehicles)
+without informing the model whether it is currently classifying an animal or a vehicle [Qu
+et al., 2025, Zhou et al., 2024a].
+Physically, our model utilizes a single output layer matrix Wout ∈R(Cold+Cnew)×P, where P is the
+feature dimension. However, logically, we treat this matrix as a concatenation of two blocks: θt
+(columns corresponding to previously learned classes) and θt+1 (columns corresponding to new
+classes). The breakdown of training into steps relies on masking specific gradients rather than
+separating architectures. In the last step the entire single head is fine-tuned jointly, but the loss
+function remains logically split: LKD is applied to the logits indexed by the old task, and LCE is
+applied to the logits indexed by the new task. Consequently, task identifiers are strictly a training-time
+requirement used to define the boundaries of these logical partitions for loss computation. During
+inference, particularly in the CIL setting, the partitions are ignored, and the single head functions as a
+global classifier over the union of all classes Ct ∪Ct+1.
+D
+Evaluation Metrics
+When CL methods trained for task Tk on Dk, its accuracy on all tasks is measured using the
+corresponding test sets, leading to a matrix A ∈RT ×T containing the accuracies on all T tasks, i.e.,
+Ai,j denotes the accuracy of the model on task Tj after trained completely on task Ti.
+Average Accuracy (ACC) [Lopez-Paz and Ranzato, 2017]: This metric assesses the overall perfor-
+mance of the CL method after completing the training of all T tasks.
+ACCT = 1
+T
+T
+X
+k=1
+AT,k.
+(16)
+Backward transfer (BWT) [Lopez-Paz and Ranzato, 2017]: This metric evaluates the average
+influence of learning the T-th task on previous tasks:
+BWTT =
+1
+T −1
+T −1
+X
+k=1
+(AT,k −Ak,k) .
+(17)
+13
+
+
+===== PAGE 14 =====
+
+In summary, for a CL method, the higher the ACC, BWT and PS in the trained models, the better
+the method is to combat catastrophic Forgetting [Díaz-Rodríguez et al., 2018]. Notably, Backward
+transfer for the first task is meaningless [Lopez-Paz and Ranzato, 2017].
+E
+Limitations: "Things We Tried That Did Not Work"
+We document several directions we explored that did not yield the expected improvements, as well as
+aspects of the framework that remain unresolved.
+1. Sensitivity to task ordering.
+NFL assumes a fixed, arbitrary task ordering. We experimented
+with curriculum-based orderings (easy-to-hard, similarity-based) to determine whether a principled
+task sequence could improve performance. The results were inconclusive: gains on one dataset were
+offset by degradation on another. The framework currently lacks a mechanism to adapt its freezing
+schedule to the relationship between consecutive tasks, and performance can vary by 2–4% in ACC
+depending on the task permutation.
+2. Scalability beyond binary task transitions.
+The stepwise freezing pipeline is designed around a
+two-task transition (Tt →Tt+1). When many tasks arrive in rapid succession, the multi-step overhead
+per transition accumulates. We attempted to amortize this cost by batching multiple tasks into a single
+transition cycle, but this reintroduced the forgetting that the stepwise isolation is designed to prevent.
+3. Long task sequences and Fisher accumulation drift.
+In NFL+LoRA, the accumulated Fisher
+matrix Fcum
+t
+is intended to capture parameter importance across all previous tasks. On sequences
+beyond 20 tasks, we observed that the Fisher estimates become increasingly stale: the cosine similarity
+between Fcum
+t
+and the true task-specific Fisher decays noticeably. We experimented with rehearsal-
+based Fisher re-estimation, but this contradicts the memory-free constraint. The decay factor γ
+provides partial mitigation, yet there is no principled way to set it without validation data.
+4. Auto-encoder bottleneck dimension.
+In NFL+, the under-complete auto-encoder requires
+selecting a bottleneck dimension that balances feature compression with reconstruction fidelity. We
+found this hyperparameter to be dataset-sensitive: the optimal bottleneck for CIFAR-100 performed
+poorly on ImageNet-1000 and vice versa. We attempted adaptive bottleneck sizing based on the
+singular value spectrum of the feature covariance matrix, but the added complexity did not yield
+consistent gains.
+5. LoRA rank selection across tasks.
+NFL+LoRA uses a fixed LoRA rank r for all tasks. We
+experimented with adaptive rank allocation, assigning a higher rank to tasks that require greater
+plasticity (measured by the initial training loss). While this improved plasticity on harder tasks, it
+introduced instability in Fisher accumulation because the dimensionality of the update space varied
+across tasks. A principled rank-scheduling strategy compatible with cumulative Fisher estimation
+remains an open problem.
+6. Bias correction without the auto-encoder.
+NFL+ employs the auto-encoder’s encoder to
+construct a logit transformation Γ that corrects prediction bias toward new classes. When transitioning
+to NFL+LoRA, which removes the auto-encoder, we attempted alternative bias-correction strategies,
+including weight normalization of the classification head and post hoc calibration via temperature
+scaling, but none matched the effectiveness of the learned transformation in NFL+.
+7. Computational cost of the multi-step pipeline.
+Each task transition in the NFL requires
+four training phases. While each individual step is lightweight, the cumulative wall-clock time per
+task is approximately 2.5–3× that of a single fine-tuning pass. We explored distilling the multi-
+step procedure into a single training phase with a composite loss (combining all distillation and
+regularization terms simultaneously), but this collapsed the stability–plasticity separation that the
+sequential stages enforce, resulting in performance comparable to standard LwF.
+8. Generalization to non-vision modalities.
+All experiments are conducted on image classification
+benchmarks. We did not evaluate the NFL on language or multi-modal CL tasks. The stepwise
+freezing strategy is architecture-agnostic in principle, but the specific design choices, task-specific
+14
+
+
+===== PAGE 15 =====
+
+Table 3: CIFAR-100 and Tiny-ImageNet results for the CIL scenario. Best results are highlighted for
+buffer-free and memory-based.
+CIFAR-100
+Tiny-ImageNet
+10 tasks
+20 tasks
+10 tasks
+20 tasks
+Method
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+ACC↑
+BWT↑
+PS↑
+Memory-free methods
+NFL+ (Ours) 53.70 ±2.18 −38.73 0.70 44.03 ±2.85 −42.60 0.60 44.70 ±3.12 −40.26 0.68 36.65 ±3.41 −44.29 0.56
+DCNet
+52.85 ±2.25 −38.18 0.72 43.10 ±2.92 −42.00 0.58 43.90 ±3.18 −41.28 0.68 35.80 ±3.48 −45.41 0.54
+NISPA
+43.80 ±2.95 −46.05 0.66 35.20 ±3.40 −49.73 0.51 35.40 ±3.65 −45.48 0.63 27.90 ±3.92 −49.12 0.47
+NFL
+41.20 ±3.45 −44.80 0.59 31.85 ±4.12 −48.38 0.48 32.50 ±4.28 −48.50 0.50 24.80 ±4.65 −52.38 0.44
+PEC
+29.40 ±2.87 −53.04 0.58 24.11 ±3.24 −56.22 0.48 19.40 ±3.56 −52.96 0.54 15.91 ±3.89 −56.14 0.42
+SpaceNet
+27.10 ±3.15 −51.07 0.57 21.80 ±3.48 −54.64 0.40 17.80 ±3.78 −50.31 0.54 14.20 ±4.05 −53.83 0.36
+LwF
+19.56 ±3.12 −52.81 0.54 16.04 ±3.45 −55.98 0.38 15.56 ±3.78 −51.50 0.52 12.76 ±4.02 −54.59 0.39
+SI
+15.37 ±4.25 −51.13 0.52 13.23 ±4.56 −54.71 0.41 13.37 ±4.87 −51.84 0.51 12.02 ±5.12 −55.47 0.43
+EWC
+12.87 ±3.56 −46.99 0.51 10.55 ±3.89 −50.75 0.37 10.87 ±4.12 −49.57 0.50
+8.91 ±4.35
+−53.54 0.40
+Memory-based methods
+DyTox
+55.80 ±2.52 −30.50 0.71 45.50 ±3.20 −33.85 0.62 47.60 ±3.35 −32.80 0.67 38.80 ±3.72 −36.42 0.58
+MEMO
+54.40 ±2.85 −31.80 0.78 44.10 ±3.42 −35.20 0.68 46.20 ±3.58 −34.50 0.74 37.40 ±3.95 −38.15 0.63
+DER++
+21.20 ±3.48 −28.20 0.38 17.10 ±3.72 −31.50 0.35 18.10 ±4.05 −30.40 0.40 14.60 ±4.30 −33.75 0.36
+iCaRL
+21.50 ±4.35 −52.40 0.39 17.30 ±4.65 −56.10 0.35 15.80 ±4.95 −54.80 0.36 12.50 ±5.18 −58.60 0.32
+classification heads, feature-level auto-encoding, LoRA placement at attention layers, are tailored to
+vision architectures. Whether the same freezing sequence is effective for both decoder-only language
+models and sequence-to-sequence tasks remains unknown. We will investigate this in future work.
+9. Interaction between knowledge distillation and Fisher regularization.
+In NFL+LoRA, the
+loss function (Eq. 14) combines distillation terms with a Fisher-weighted quadratic penalty. We
+observed that these two mechanisms can conflict: distillation encourages the model to match previous
+soft targets (a functional constraint), while Fisher regularization penalizes parameter movement (a
+structural constraint). At high λ, the Fisher term dominates and the distillation signal is effectively
+suppressed. We did not find a principled way to jointly calibrate λ and the distillation weight α; in
+practice, we tune them independently via grid search.
+10. Lack of theoretical guarantees.
+The stepwise freezing schedule is motivated by an exhaustive
+analysis of the 23 = 8 training configurations, though it is empirical. We do not provide formal proof
+of the optimality of the selected configuration sequence.
+F
+Additional Results
+In this section, we present the following results:
+1. The CIL scenario results for CIFAR-100 and Tiny-ImageNet datasets in Section F.1. (See
+Table 3).
+2. The TIL scenario results for CIFAR-100 and Tiny-ImageNet datasets in Section F.2. (See
+Table 4).
+3. Analysis of the NFL+ accuracy matrix in Section F.3. (See Figs.3 and 4).
+4. Task Granularity Analysis for CIL in section F.4. (See Fig. 5)
+5. Memory-wise comparison for CIFAR-100 in section F.5. (See Table 5).
+6. Computation cost for all datasets, measuring the FLOPs, training and inference time, and
+GPU peak time provided in section F.6. (See Table 6).
+7. Parameter Usage Efficiency Analysis in section F.7. (See Fig. 6).
+8. An ablation study of each step’s contribution for the NFL and the NFL+ in section F.8. (See
+Table 8 and Table 9)
+15
+
+
+===== PAGE 16 =====
+
+F.1
+Comparison based on the CIL Scenario
+Table 3 summarizes performance in the CIL setting across CIFAR-100 and Tiny-ImageNet. NFL+
+consistently demonstrates strong results, achieving 53.70% accuracy on CIFAR-100, closely matching
+DyTox (55.80%) and MEMO (54.40%), both of which rely on significantly larger models or memory
+footprints. Similar trends are observed on Tiny-ImageNet and ImageNet-1000, where NFL+ remains
+competitive with DyTox and MEMO. Notably, NFL+ outperforms most memory-based methods,
+surpassing iCaRL (21.50%) and DER++ (21.20%) by more than 32% improvement on CIFAR-100.
+Even the base NFL model, without Auto-Encoder, achieves 41.20% on CIFAR-100 and 32.50%
+on Tiny-ImageNet, still surpassing iCaRL and DER++ by wide margins. These results indicate
+that a well-designed buffer-free method can exhibit greater structural stability than memory-based
+methods that rely on underutilized buffers. Additionally, among buffer-free approaches, NFL+
+establishes a clear lead, outperforming PEC, the next-best method, across three datasets. Another
+notable observation is that the performance of all methods declines noticeably as the number of tasks
+increases. For instance, on CIFAR-100, NFL+ sees a drop in accuracy from 53.70% to 44.03% as
+the number of tasks increases from 10 to 20, suggesting that an increasing task count is a significant
+challenge for CL methods. Furthermore, NFL+ exhibits substantially lower forgetting, achieving
+a BWT of −0.05 compared to BWTs of −0.42 and −0.44 for DyTox and MEMO, respectively,
+indicating that its performance gains do not come at the cost of stability.
+F.2
+Comparison based on the TIL Scenario
+As shown in Table 4, performance trends remain consistent across datasets comparing the TIL to
+the CIL. The TIL scenario is inherently easier, as task boundaries are known during inference and
+models only classify among classes within the current task. This is reflected in the accuracy gap:
+NFL+ achieves 70.68% on CIFAR-100 in the TIL compared to 53.70% in the CIL, a difference of
+17% improvement. Similarly, on ImageNet-1000, NFL+ reaches 51.36% in the TIL compared to
+38.42% in the CIL. The same pattern holds for memory-based methods: DyTox achieves 73.80%
+(TIL) compared to 55.80% (CIL) on CIFAR-100, confirming that CIL’s requirement to distinguish
+among all previously learned classes without task identity poses a substantially greater challenge.
+By analyzing Table 4, we can observe that the ACC across all methods tends to decrease slightly
+when moving from 10 to 20 tasks. This is expected as increasing the number of incremental steps
+generally increases task complexity. However, the NFL+ consistently achieves the highest ACC in
+both settings (70.68 for 10 tasks in CIFAR-100 and 62.14 for 20 tasks in CIFAR-100), demonstrating
+its effectiveness. The NFL+ maintains the highest plasticity in both cases (0.72 and 0.65 for 10 and
+20 tasks, respectively). The performance trends across most methods align with those observed on
+CIFAR-100. However, on large-scale datasets, the performance of these methods degrades as the
+number of classes to be learned per task increases. These results suggest that when designing a CL
+framework, ACC should not be the sole evaluation metric. The PS metric is equally important, as it
+reflects the model’s ability to acquire new knowledge (plasticity) while retaining previously learned
+information (stability). Notably, NFL+ narrows the gap with state-of-the-art methods more effectively
+in TIL, achieving 70.68% compare to 73.80% of DyTox’s accuracy on CIFAR-100. Furthermore,
+NFL+ exhibits dramatically lower forgetting than traditional regularization methods: on CIFAR-100
+(10 tasks), NFL+ achieves a BWT of -0.35 compared to LwF (-39.69), SI (-45.78), and EWC(-31.64),
+a reduction of over 98%.
+F.3
+Analysis of the NFL+ Accuracy Matrix
+Examining the NFL+ matrices across datasets reveals several characteristic patterns, as shown in
+Fig. 3 and Fig. 4. The diagonal entries remain consistently high across all tasks, ranging from
+approximately 85-92% on CIFAR-100, 80-88% on Tiny-ImageNet, and 72-80% on ImageNet-1000.
+This uniformity indicates that NFL+ maintains strong performance on individual tasks. Additionally,
+earlier tasks (those learned first) exhibit greater forgetting than more recently learned tasks, consistent
+with the temporal dynamics of CL. However, the magnitude of forgetting in NFL+ is notably smaller
+than in regularization-based methods. For instance, on CIFAR-100 with 10 tasks, the first task drops
+from approximately 90% to around 45%, representing roughly 45% forgetting. While this forgetting
+is non-trivial, it compares favorably with methods like EWC and SI, in which earlier tasks can degrade
+to near-random performance.
+16
+
+
+===== PAGE 17 =====
+
+Table 4: ACC, BWT, and PS performance comparison for TIL scenario on CIFAR-100 and Tiny-
+ImageNet. Best results are highlighted for buffer-free and memory-based. Memory-based methods
+use a fixed buffer of 200 exemplars.
+CIFAR-100
+Tiny-ImageNet
+10 tasks
+20 tasks
+10 tasks
+20 tasks
+Method
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+ACC↑
+BWT↑PS↑
+Memory-free methods
+NFL+ (Ours) 70.68 ±2.45 −0.35 0.72 62.14 ±3.12 −0.52 0.65 58.21 ±4.10 −1.04 0.68 49.85 ±3.87 −1.35 0.61
+DCNet
+66.80 ±2.70 −1.68 0.66 58.50 ±3.35 −2.30 0.59 54.80 ±4.32 −2.90 0.62 46.20 ±4.02 −3.75 0.54
+WSN
+64.00 ±0.36
+0.0
+0.66 55.82 ±0.52
+0.0
+0.58 61.06 ±1.02
+0.0
+0.64 52.41 ±1.38
+0.0
+0.55
+NISPA
+62.35 ±3.10 −3.48 0.62 54.10 ±3.65 −5.20 0.54 53.80 ±4.42 −5.65 0.59 45.20 ±4.18 −8.10 0.51
+NFL
+58.42 ±3.18 −9.22 0.58 49.37 ±4.21 −11.85 0.51 47.65 ±5.13 −14.73 0.54 38.92 ±4.56 −18.21 0.47
+SpaceNet
+54.15 ±3.72 −12.40 0.48 45.50 ±4.08 −16.80 0.41 48.90 ±4.50 −15.35 0.46 40.25 ±4.22 −20.70 0.39
+LwF
+52.86 ±3.50 −39.69 0.45 44.21 ±4.15 −43.52 0.39 49.85 ±1.59 −41.21 0.43 41.37 ±2.84 −46.18 0.37
+SI
+51.13 ±6.25 −45.78 0.47 42.68 ±5.73 −49.31 0.41 48.45 ±4.87 −52.97 0.49 40.12 ±5.21 −57.64 0.43
+EWC
+50.59 ±1.39 −31.64 0.44 41.85 ±2.46 −36.21 0.38 44.19 ±3.45 −41.85 0.46 35.74 ±4.12 −47.32 0.40
+Memory-based methods
+DyTox
+73.80 ±2.52 −3.50 0.69 65.60 ±3.22 −4.45 0.61 68.50 ±3.28 −3.55 0.66 59.30 ±3.62 −4.75 0.57
+MEMO
+73.00 ±2.75 −2.65 0.74 64.80 ±3.35 −3.50 0.67 67.60 ±3.52 −2.80 0.71 58.40 ±3.85 −3.90 0.63
+DER++
+70.60 ±2.72 −6.50 0.40 62.00 ±3.50 −7.50 0.34 67.80 ±3.72 −3.55 0.43 59.00 ±4.15 −4.85 0.37
+iCaRL
+70.10 ±4.08 −5.35 0.43 61.40 ±4.42 −6.55 0.37 66.70 ±3.02 −6.45 0.41 58.10 ±4.00 −7.85 0.35
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+Evaluated on Task
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+After Learning Task
+90.0
+7.1
+6.0
+6.7
+5.5
+5.8
+5.5
+4.3
+6.4
+4.6
+71.8
+81.8
+4.2
+7.3
+7.3
+7.2
+5.0
+3.6
+7.2
+5.2
+56.2
+66.0
+92.7
+4.7
+5.0
+6.9
+4.8
+4.2
+5.7
+7.2
+44.1
+58.0
+71.3
+81.0
+7.5
+4.1
+5.6
+7.0
+6.5
+6.3
+39.7
+52.9
+56.7
+64.4
+88.7
+7.0
+7.2
+5.5
+5.5
+6.7
+33.8
+43.7
+45.6
+59.7
+81.3
+91.1
+3.9
+5.8
+3.6
+5.4
+30.0
+35.8
+42.6
+55.7
+62.0
+78.4
+84.4
+4.0
+5.6
+6.6
+26.7
+36.1
+43.3
+50.4
+55.9
+68.8
+72.3
+91.2
+7.4
+5.6
+23.5
+36.0
+41.5
+52.5
+59.0
+57.0
+62.0
+81.3
+94.9
+5.1
+23.1
+34.6
+37.1
+44.9
+51.1
+54.3
+49.4
+68.6
+84.1
+89.8
+CIFAR-100 
+ NFL+
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+Evaluated on Task
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+85.0
+7.3
+6.1
+7.0
+5.3
+5.6
+5.5
+6.2
+4.1
+3.6
+59.8
+69.7
+4.3
+6.2
+7.4
+3.9
+6.2
+5.3
+7.0
+4.2
+47.7
+53.8
+84.3
+6.2
+5.5
+6.0
+7.0
+5.8
+3.6
+7.2
+37.4
+47.1
+65.6
+78.4
+5.1
+6.1
+3.9
+6.1
+7.5
+3.7
+32.3
+36.0
+51.0
+64.3
+82.1
+6.5
+7.0
+5.1
+4.8
+6.2
+25.7
+28.3
+43.6
+49.6
+75.4
+81.4
+5.7
+3.5
+4.8
+5.0
+20.6
+24.2
+36.4
+43.5
+63.7
+71.2
+77.5
+3.8
+5.9
+6.2
+19.3
+23.0
+30.5
+39.7
+58.6
+73.1
+73.8
+88.4
+5.0
+5.1
+17.2
+20.1
+25.5
+32.5
+48.8
+56.7
+73.0
+83.8
+84.6
+3.5
+13.4
+17.8
+19.1
+29.5
+35.5
+47.9
+65.2
+68.1
+72.8
+77.8
+Tiny-ImageNet 
+ NFL+
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+Evaluated on Task
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+78.0
+0.0
+2.2
+1.5
+1.1
+2.0
+2.3
+0.0
+0.2
+2.4
+50.4
+64.4
+2.5
+3.3
+2.3
+0.7
+0.0
+2.6
+2.1
+0.0
+37.8
+54.3
+73.0
+1.2
+1.3
+0.3
+1.0
+1.0
+0.0
+2.6
+28.5
+40.2
+63.4
+70.2
+2.1
+1.4
+3.0
+0.4
+2.2
+1.9
+26.0
+32.3
+49.2
+60.7
+71.1
+2.1
+1.1
+2.4
+0.3
+3.1
+23.0
+30.4
+45.6
+50.9
+63.4
+72.6
+2.8
+0.0
+1.0
+0.8
+20.6
+25.4
+37.0
+42.1
+50.6
+56.9
+67.9
+0.0
+1.4
+3.4
+18.4
+24.6
+31.9
+36.3
+46.4
+46.0
+68.5
+81.1
+0.0
+2.6
+16.5
+21.2
+28.9
+30.8
+34.9
+36.9
+56.9
+66.8
+71.1
+0.0
+14.3
+16.8
+23.3
+30.0
+27.5
+30.0
+45.8
+58.4
+63.1
+74.9
+ImageNet-1k 
+ NFL+
+0
+20
+40
+60
+80
+100
+Accuracy (%)
+Figure 3: ACC matrix for NFL+ for the CIL for 10 tasks for each dataset.
+Comparing the 10-task in Fig. 3 with 20-task in Fig, 4 reveals that the forgetting rate per task
+remains relatively constant, but the cumulative effect is more pronounced with more tasks. In the
+20-task scenario, the first task must survive 19 subsequent learning episodes, resulting in greater total
+forgetting compared to the 10-task case, where only 9 subsequent tasks are learned.
+F.4
+Task Granularity Analysis for CIL
+We report the results of the CIL scenario for each dataset under a configuration of 20 tasks, as
+illustrated in Fig. 5. In this setting, the 100, 200, and 1000 classes from CIFAR-100, Tiny-ImageNet,
+and ImageNet-1000 correspond to 5, 10, and 50 incremental classes per task, respectively. This setup
+allows us to analyze how both the number of tasks and the number of classes per task influence
+overall performance. Fig. 5 demonstrates that performance consistently declines as the number of
+tasks increases. This observation raises an important question: Given a fixed number of classes, what
+is the optimal task partitioning strategy to maintain the best performance?
+The mapping results in Fig. 2 and Fig. 5 reveal that all methods experience performance degradation
+when the number of tasks increases from 10 to 20, which is expected, since finer task granularity
+introduces more learning episodes and thus more opportunities for Catastrophic Forgetting. On
+CIFAR-100, NFL+ decreases from 53.70% to 44.03% (9.67% decreases). Interestingly, the per-
+formance gap between NFL+ and the leading memory-based method, DyTox, actually narrows
+slightly in the 20-task scenario, from 2.10% to 1.47% on CIFAR-100 and from 2.90% to 2.15% on
+Tiny-ImageNet. The evolution curves show that NFL+ exhibits a more gradual decline in accuracy
+than DyTox. While methods like EWC and SI show steep initial drops followed by plateaus at
+17
+
+
+===== PAGE 18 =====
+
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+Evaluated on Task
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+After Learning Task
+88.0 10.2
+5.6
+4.3
+4.7
+4.9
+5.6
+4.7
+5.5
+3.6
+5.0
+5.7
+5.4
+5.6
+4.9
+4.5
+5.7
+4.6
+5.0
+4.7
+81.0 89.5 10.7
+5.8
+5.1
+3.6
+3.3
+5.2
+4.3
+4.6
+5.0
+5.1
+4.8
+4.6
+4.9
+5.3
+4.2
+5.1
+5.2
+5.2
+74.5 82.4 89.2
+9.1
+5.3
+5.2
+4.1
+4.7
+4.0
+5.1
+5.3
+5.0
+4.6
+5.0
+4.8
+5.6
+4.5
+4.7
+6.1
+5.2
+73.5 79.3 84.8 89.8 10.1
+5.1
+4.6
+4.2
+5.6
+5.0
+5.8
+4.3
+4.9
+4.8
+5.7
+5.5
+4.6
+5.1
+4.4
+4.2
+67.2 74.1 76.8 82.2 87.7
+8.2
+5.5
+5.8
+5.4
+5.4
+4.9
+4.3
+4.6
+5.7
+4.9
+5.4
+4.6
+5.2
+5.3
+6.5
+63.8 69.1 71.1 78.7 78.2 88.3 10.5
+4.9
+5.0
+5.3
+4.8
+5.4
+5.4
+5.2
+6.0
+3.7
+5.7
+5.2
+6.0
+4.9
+54.8 63.9 66.9 75.8 73.5 82.7 87.3
+7.5
+4.3
+6.3
+5.6
+5.7
+6.0
+4.8
+5.1
+4.6
+5.6
+6.0
+4.9
+5.1
+54.5 60.0 62.1 68.8 71.2 75.0 81.7 89.4
+8.7
+4.5
+5.1
+4.3
+4.8
+5.2
+5.5
+6.0
+4.7
+6.3
+4.4
+5.7
+50.5 57.5 59.0 60.5 64.0 70.7 74.2 78.9 89.3
+9.7
+5.8
+4.2
+4.6
+4.7
+5.4
+4.8
+5.4
+5.3
+6.0
+3.7
+48.0 54.2 53.8 58.3 58.0 64.4 66.2 70.7 80.1 88.5
+9.4
+5.5
+3.8
+5.6
+5.1
+5.4
+4.9
+5.3
+5.2
+4.9
+47.0 56.6 50.7 55.2 51.7 59.2 61.8 68.2 75.0 79.1 88.8 10.1
+4.8
+5.8
+4.6
+5.2
+5.5
+4.4
+4.4
+4.6
+42.7 47.8 48.4 50.6 50.0 57.0 57.2 63.0 63.7 73.1 82.4 88.8
+9.4
+5.1
+3.9
+3.5
+5.2
+6.1
+4.9
+4.6
+40.3 48.3 45.3 45.9 46.3 51.8 50.4 57.8 57.4 66.5 69.8 75.9 89.7
+9.8
+5.5
+3.6
+6.0
+5.0
+5.2
+5.2
+38.6 44.0 42.5 43.6 45.8 48.2 49.6 52.1 57.6 57.1 60.9 70.4 78.8 86.6
+8.9
+4.4
+4.2
+5.7
+5.1
+4.2
+36.3 45.6 40.8 47.5 42.2 46.1 47.5 51.8 50.6 54.3 57.9 61.3 68.7 72.3 88.1
+9.2
+4.4
+4.0
+5.0
+5.2
+35.3 40.2 38.2 41.6 40.0 43.1 46.0 46.7 48.2 52.9 53.6 57.4 63.6 64.1 73.6 89.8
+8.7
+4.8
+4.6
+5.9
+30.3 40.3 38.1 40.4 36.5 40.5 43.1 44.1 46.2 47.3 51.7 52.7 54.6 56.2 64.0 72.4 89.6
+8.9
+4.9
+4.7
+34.6 38.8 32.9 39.1 38.4 38.6 38.9 43.6 40.9 47.9 47.7 51.3 52.9 53.9 57.2 64.7 69.9 89.5 10.4
+5.0
+31.6 35.8 32.4 37.0 38.2 39.0 40.4 41.0 38.1 44.7 48.3 46.2 50.0 48.6 55.4 56.7 58.9 68.4 89.6
+8.1
+28.3 34.5 31.8 34.2 33.0 34.8 35.5 37.8 37.2 40.8 40.6 43.3 45.8 45.1 48.5 52.0 54.3 56.7 59.1 87.3
+CIFAR-100 
+ NFL+
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+Evaluated on Task
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+82.0
+6.9
+2.5
+2.0
+2.0
+2.8
+2.2
+1.2
+3.2
+2.7
+1.7
+2.1
+3.3
+2.8
+2.9
+2.2
+1.8
+2.9
+2.7
+2.5
+75.5 83.7
+7.9
+2.7
+2.4
+2.7
+2.9
+3.7
+3.3
+2.1
+1.7
+2.7
+2.3
+2.1
+2.4
+2.3
+3.0
+2.5
+2.7
+3.8
+71.2 76.5 83.2
+7.9
+3.1
+2.0
+2.7
+3.6
+2.7
+2.4
+1.4
+2.3
+2.5
+1.8
+2.1
+2.7
+2.9
+2.3
+3.2
+2.4
+64.7 69.0 77.2 81.6
+6.6
+2.4
+1.9
+3.4
+1.7
+2.8
+2.7
+2.5
+2.7
+1.8
+2.4
+2.0
+2.2
+1.5
+2.4
+2.2
+58.8 67.6 69.9 72.3 80.7
+8.4
+2.9
+2.9
+2.6
+3.4
+2.2
+3.1
+2.2
+2.6
+3.0
+2.3
+2.4
+2.8
+2.7
+2.1
+55.3 61.9 66.9 67.3 74.3 80.3
+4.5
+2.0
+1.5
+2.6
+3.4
+3.2
+2.5
+1.4
+3.0
+2.1
+3.9
+3.2
+2.7
+2.9
+50.5 56.2 60.1 59.5 67.1 72.6 81.6
+6.2
+2.8
+1.9
+2.4
+3.8
+2.5
+2.1
+3.6
+2.1
+2.0
+2.6
+2.2
+3.3
+46.5 53.0 54.4 51.4 58.6 65.5 70.7 82.5
+6.7
+4.2
+2.1
+2.5
+2.7
+3.3
+2.2
+2.8
+2.3
+3.0
+2.5
+2.7
+40.0 49.9 52.6 51.1 60.0 54.2 65.3 72.8 82.7
+5.5
+3.3
+2.3
+2.3
+1.5
+2.6
+1.8
+1.9
+2.8
+3.8
+2.5
+40.2 45.7 47.0 50.4 53.3 54.5 57.3 64.4 74.6 81.7
+7.9
+3.3
+2.5
+2.1
+2.0
+1.9
+1.7
+1.7
+2.6
+2.6
+38.1 44.6 45.0 45.6 46.8 47.0 51.1 60.1 66.7 67.3 80.8
+7.0
+3.3
+1.4
+2.4
+2.6
+2.9
+2.3
+3.4
+2.8
+36.8 42.0 40.5 39.6 44.8 41.0 44.2 52.8 58.3 61.7 70.7 83.7
+6.8
+3.5
+2.9
+3.1
+2.0
+2.4
+2.6
+3.7
+33.2 38.8 40.5 38.2 40.1 41.7 43.2 48.5 55.6 55.0 62.5 70.6 81.9
+5.7
+2.8
+3.0
+2.1
+2.9
+2.8
+2.6
+31.9 38.7 36.5 34.1 39.8 37.1 40.1 44.3 49.0 48.8 55.3 63.7 67.3 80.3
+7.7
+3.0
+2.5
+2.6
+2.5
+2.9
+31.5 37.7 35.6 33.6 36.7 35.7 34.3 40.4 46.8 46.2 52.1 54.2 59.3 66.2 80.9
+8.8
+2.6
+2.2
+2.8
+2.2
+29.6 33.8 34.1 33.5 36.3 31.6 34.4 39.3 42.8 42.0 45.6 50.5 52.6 57.6 66.4 80.7
+6.7
+3.4
+2.5
+3.2
+25.1 31.9 33.0 28.6 33.2 29.9 32.4 34.9 40.6 38.4 40.7 47.0 46.6 48.1 53.3 65.3 83.2
+4.4
+2.6
+3.9
+23.6 31.5 30.9 28.5 34.7 28.5 28.5 34.1 39.4 35.5 39.0 38.3 43.8 41.6 48.1 51.4 63.4 81.7
+5.9
+2.4
+20.7 32.1 26.2 25.4 30.0 31.2 28.1 31.0 39.0 33.9 37.5 37.0 37.6 42.0 43.9 48.8 56.1 57.6 80.7
+6.0
+21.9 29.0 25.9 25.2 28.1 25.5 25.6 28.5 34.1 31.4 34.7 35.9 36.0 36.0 40.4 42.9 49.0 50.3 52.0 80.5
+TinyImageNet 
+ NFL+
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+Evaluated on Task
+T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+T9
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+76.0
+3.7
+0.6
+0.4
+0.6
+1.1
+1.1
+0.8
+0.3
+0.0
+0.3
+0.4
+0.0
+0.0
+0.1
+0.1
+0.4
+0.4
+0.8
+0.9
+69.3 76.5
+4.0
+1.2
+1.2
+1.3
+1.3
+0.7
+0.6
+0.6
+0.1
+0.8
+0.7
+0.9
+0.9
+0.6
+0.0
+0.0
+1.9
+1.3
+61.9 69.4 77.5
+2.8
+2.0
+0.4
+0.9
+0.8
+0.0
+0.1
+0.1
+0.6
+0.2
+0.0
+0.0
+1.1
+1.0
+0.7
+0.3
+0.0
+55.6 66.3 70.6 77.4
+0.9
+1.2
+1.4
+0.0
+0.6
+0.4
+0.3
+0.7
+0.0
+1.0
+0.0
+1.2
+0.5
+0.0
+0.8
+0.3
+52.1 60.8 62.6 68.0 75.1
+2.9
+0.5
+0.3
+0.4
+0.0
+1.5
+0.4
+0.5
+0.9
+1.3
+0.5
+0.0
+0.0
+1.1
+2.1
+48.3 53.0 58.9 64.9 67.4 77.1
+4.2
+0.0
+0.0
+1.1
+1.1
+1.0
+0.0
+0.0
+0.0
+1.1
+1.4
+0.6
+1.5
+0.2
+48.8 47.0 52.7 58.6 59.5 68.9 77.5
+1.3
+0.4
+0.7
+0.0
+1.0
+0.7
+0.2
+0.0
+0.9
+0.8
+0.3
+0.3
+0.1
+42.9 42.2 47.5 52.1 52.5 62.6 66.5 77.4
+1.5
+0.8
+0.4
+0.0
+0.4
+0.2
+0.5
+0.2
+0.0
+1.2
+1.4
+0.9
+38.0 40.0 43.9 47.4 48.8 56.1 61.5 67.5 77.9
+2.8
+0.8
+0.0
+0.0
+0.0
+1.4
+1.1
+0.4
+0.3
+0.0
+0.0
+37.1 33.6 36.8 45.7 45.7 51.2 52.3 59.5 67.4 74.8
+2.8
+0.7
+0.6
+0.4
+1.8
+1.2
+0.2
+0.6
+0.6
+1.3
+35.5 34.3 34.9 41.2 41.1 49.2 49.7 51.6 59.9 67.3 76.4
+3.4
+0.0
+0.1
+0.5
+1.4
+0.5
+1.4
+0.5
+0.8
+30.9 30.4 35.2 37.4 38.4 43.5 42.3 48.2 53.9 53.6 64.1 77.7
+2.1
+0.7
+0.0
+0.7
+0.2
+1.0
+0.3
+0.2
+30.2 28.4 29.4 35.9 33.2 34.1 40.9 42.0 47.2 49.6 56.4 67.9 77.8
+2.2
+1.1
+0.2
+0.0
+0.0
+1.4
+1.0
+28.8 27.2 31.7 33.2 31.9 36.3 37.8 39.4 44.0 42.0 49.8 58.5 65.2 75.3
+2.8
+1.7
+0.1
+1.7
+0.6
+0.2
+24.1 26.8 26.9 32.4 28.4 33.1 31.0 35.3 43.2 37.8 43.2 53.4 56.5 62.3 77.9
+2.6
+0.9
+0.7
+0.5
+0.1
+25.4 23.6 27.2 30.6 28.1 30.9 31.1 32.4 37.3 34.9 40.1 43.6 47.7 50.5 64.1 77.1
+2.5
+1.7
+0.2
+0.8
+23.4 22.4 23.5 28.0 24.4 27.7 28.3 29.6 36.1 31.2 38.8 43.7 44.2 46.2 54.1 61.4 77.0
+2.8
+1.0
+0.0
+19.4 23.5 24.5 27.5 23.0 28.2 25.3 28.9 28.7 27.5 30.9 37.2 39.8 40.4 44.0 50.6 55.5 77.1
+2.9
+0.9
+20.8 19.7 21.7 24.4 23.4 26.5 28.3 27.6 30.9 25.0 30.2 35.2 39.9 36.4 37.7 42.8 49.7 58.3 78.0
+0.8
+18.2 18.1 18.7 23.5 19.6 23.2 21.7 23.3 27.3 22.9 26.9 33.2 33.9 32.9 36.2 38.2 42.7 44.9 49.1 75.5
+ImageNet-1k 
+ NFL+
+0
+20
+40
+60
+80
+100
+Accuracy (%)
+Figure 4: ACC matrix for NFL+ for the CIL for 20 tasks for each dataset.
+5
+15
+25
+35
+45
+55
+65
+75
+85
+95
+Number of Classes
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+Test Accuracy (%)
+CIFAR-100
+10
+30
+50
+70
+90
+110
+130
+150
+170
+190
+Number of Classes
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+TinyImageNet
+50
+150
+250
+350
+450
+550
+650
+750
+850
+950
+Number of Classes
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+ImageNet-1000
+Upper Bound
+NFL+
+NFL
+DCNet
+NISPA
+SpaceNet
+DyTox
+MEMO
+iCaRL
+DER++
+PEC
+LwF
+SI
+EWC
+Lower Bound
+Figure 5: ACC evaluation comparison for the CIL across 20 tasks per dataset. Each point represents
+the average classification accuracy evaluated after learning a given task, averaged over all tasks
+learned up to that point. For example, the value for task 15 corresponds to the average accuracy of the
+model on the test sets for tasks 1 through 15 after training on task 15. For details, see Fig. 4. Solid
+lines: memory-based; dashed lines: buffer-free.
+low accuracy, NFL+ maintains a smoother degradation trajectory that tracks more closely with
+memory-based methods.
+Furthermore, the granularity of task division significantly affects ACC, especially as the number of
+tasks grows. This suggests that many existing CL methods implicitly rely on grouping many classes
+into a single task. Consequently, the feature extractor becomes critical, since learning multiple classes
+simultaneously requires extracting a richer set of features. In addition, we observe bias in the final
+classification layer. Specifically, the last layer tends to favor newly introduced classes, as it is updated
+with their data, which in turn makes it less effective at preserving knowledge of previously learned
+classes. These findings suggest the need for buffer-free methods that more effectively coordinate the
+feature extractor and classification head.
+F.5
+Memory-wise comparison
+We evaluate the total memory cost of ResNet-18 on ImageNet-1000 by summing the memory required
+for storing exemplars and model parameters. Each ImageNet-1000 exemplar requires 3 × 224 ×
+224 = 150, 528 bytes. With [20,000] exemplars, the total memory footprint for stored images is
+approximately 3, 010.56 MB across exemplar-based methods. The model memory varies based on
+the number of model parameters. Each parameter is stored as a 32-bit float (4 bytes). Most methods,
+including LWF, iCaRL, DER++, and NFL, contain 11.17 Million (M) parameters, hence requiring
+44.68 MB, while NFL+ has 11.56 M parameters (i.e. 46.24 MB). DyTox is the most memory-
+intensive, requiring 1832.51 MB. As shown in Table 5, NFL+ achieves substantial improvements
+compared to DyTox, requiring only 2.53% of DyTox’s model size. This contrast underscores a
+fundamental issue in CL evaluation: The unfair comparison of methods with vastly different memory
+footprints. This is primarily because memory-based methods and dynamic architectures inherently
+18
+
+
+===== PAGE 19 =====
+
+Table 5: Memory footprint comparison across CL methods (in MB) for ImageNet-1000. The highest
+memory usage results are highlighted for for buffer-free and memory-based.
+Method
+Model Size
+Buffer Size
+Total
+Memory-free methods
+NFL
+44.7
+0.0
+44.7
+NFL+
+46.2
+0.0
+46.2
+EWC
+44.7
+0.0
+44.7
+SI
+44.7
+0.0
+44.7
+LwF
+44.7
+0.0
+44.7
+Memory-based methods
+iCaRL
+44.7
+3010.6
+3055.2
+DER++
+44.7
+3010.6
+3055.2
+MEMO
+682.4
+3010.6
+3693.0
+DyTox
+1832.5
+3010.6
+4843.1
+Table 6: Computational cost across all datasets (CIL, 10 tasks, single NVIDIA A6000 GPU). Training
+time is wall-clock for the complete CL sequence. FLOPs denote total MACs. Inference latency is per
+image (batch = 1). Best results highlighted for buffer-free and memory-based.
+CIFAR-100
+Tiny-ImageNet
+ImageNet-1000
+Method
+FLOPs↓
+Train↓GPU↓Infer↓ACC↑FLOPs↓Train↓GPU↓Infer↓ACC↑FLOPs↓Train↓GPU↓Infer↓ACC↑
+(TF)
+Time
+(GB)
+(ms)
+(%)
+(TF)
+Time
+(GB)
+(ms)
+(%)
+(PF)
+Time
+(GB)
+(ms)
+(%)
+Memory-free methods
+SI
+4,270 24 min
+2.0
+0.4
+15.37
+8,541
+1.0 h
+2.4
+0.6
+13.37
+716
+18 h
+4.4
+2.5
+9.68
+EWC
+4,300 25 min
+2.3
+0.4
+12.87
+8,610
+1.1 h
+2.7
+0.6
+10.87
+718
+19 h
+4.8
+2.5
+7.53
+LwF
+5,550 31 min
+2.2
+0.4
+19.56
+11,100
+1.3 h
+2.6
+0.6
+15.56
+930
+23 h
+4.6
+2.5
+11.24
+SpaceNet
+5,650 33 min
+2.3
+0.4
+27.10
+11,300
+1.4 h
+2.7
+0.6
+17.80
+947
+25 h
+4.7
+2.5
+13.50
+PEC
+5,374 45 min
+2.5
+3.2
+29.40
+10,748
+1.9 h
+2.9
+5.8
+19.40
+901
+34 h
+4.9
+18.5
+14.83
+NFL
+6,735 37 min
+2.4
+0.4
+41.20
+13,469
+1.6 h
+2.8
+0.6
+32.50
+1,129
+28 h
+4.8
+2.5
+27.15
+NISPA
+9,100
+1.0 h
+3.0
+0.5
+43.80
+18,200
+2.6 h
+3.4
+0.7
+35.40
+1,526
+48 h
+5.4
+2.8
+29.40
+DCNet
+6,850 40 min
+2.5
+0.5
+52.85
+13,700
+1.7 h
+2.9
+0.7
+43.90
+1,148
+30 h
+4.9
+2.6
+37.80
+NFL+
+7,286 50 min
+2.6
+0.5
+53.70
+14,573
+2.1 h
+3.0
+0.7
+44.70
+1,221
+38 h
+5.0
+2.7
+38.42
+Memory-based methods
+DER++
+6,504 28 min
+3.6
+0.4
+21.20
+10,590
+1.2 h
+4.0
+0.6
+18.10
+843
+21 h
+6.0
+2.5
+14.20
+iCaRL
+6,188
+1.4 h
+3.3
+0.8
+21.50
+10,275
+3.5 h
+3.7
+1.2
+15.80
+823
+64 h
+5.7
+4.5
+12.45
+MEMO
+14,340 51 min
+6.7
+1.4
+54.40
+23,688
+2.2 h
+7.0
+2.3
+46.20
+1,894
+40 h
+10.6
+8.5
+38.90
+DyTox
+25,092
+1.7 h
+5.8
+1.9
+55.80
+41,356
+4.7 h
+7.2
+3.5
+47.60
+3,304
+95 h
+14.3
+11.2
+40.15
+TF=TFLOPs. PF=PFLOPs. Infer (ms): per-image latency at batch = 1 on A6000. DyTox/MEMO FLOPs include growing
+model overhead.
+allocate additional memory and model resources, providing a clear advantage over buffer-free
+methods, which do not utilize exemplar buffers.
+The growing model size in dynamic-architecture methods, such as DyTox and MEMO, challenges
+the validity of current evaluation frameworks. Additionally, raises significant concerns about compu-
+tational scalability and practical deployment in resource-constrained environments. To mitigate this
+unfair comparison, the authors in [Zhou et al., 2024b] proposed increasing the exemplar capacity for
+memory-based approaches. However, this adjustment is fundamentally incompatible with buffer-free
+approaches (LwF, EWC, SI, NFL, NFL+), which by design do not store exemplars. Moreover, even
+among memory-based methods, simply expanding buffers cannot compensate for the architectural
+advantages of dynamic models. These findings underscore the need for evaluation frameworks
+that explicitly account for memory consumption, ensuring that reported performance gains reflect
+algorithmic innovation rather than resource asymmetry.
+F.6
+Computational Cost Comparison
+As shown in Table 6, among all memory-free methods, NFL+ achieves the highest accuracy at
+moderate compute, matching MEMO’s training budget while requiring no replay buffer, up to 5.6
+GB less GPU memory, and 3× faster inference. Competitive baselines DCNet and NISPA demand
+comparable or higher FLOPs for lower accuracy; NISPA’s progressive architecture search incurs
+1.3× the training cost of NFL+ on ImageNet-1000.
+19
+
+
+===== PAGE 20 =====
+
+Table 7: Efficiency analysis of NFL+ vs DyTox and MEMO.
+CIFAR
+Tiny-
+ImageNet
+-100
+ImgNet
+-1000
+NFL+ vs. DyTox
+ACC gap
+2.10%
+2.90%
+1.73%
+FLOPs ratio
+0.29×
+0.35×
+0.37×
+Training speedup
+2.0×
+2.2×
+2.5×
+Inference speedup
+3.8×
+5.0×
+4.1×
+Peak GPU mem saved
+8.0 GB
+7.2 GB
+9.3 GB
+NFL+ vs. MEMO
+ACC gap
+0.70%
+1.50%
+0.48%
+FLOPs ratio
+0.51×
+0.62×
+0.64×
+Training speedup
+1.0×
+1.0×
+1.1×
+Inference speedup
+2.8×
+3.3×
+3.1×
+Peak GPU mem saved
+4.1 GB
+4.0 GB
+5.6 GB
+0
+20
+40
+60
+80
+100
+Weight Pruning (%)
+0
+10
+20
+30
+40
+50
+60
+Average Accuracy (%)
+20.45%
+30.12%
+50.1%
+12.8%
+Sharp drop
+(37.3%)
+CIFAR-100
+0
+20
+40
+60
+80
+100
+Weight Pruning (%)
+0
+10
+20
+30
+40
+50
+10.67%
+15.89%
+41.9%
+16.8%
+Sharp drop
+(25.1%)
+TinyImageNet
+0
+20
+40
+60
+80
+100
+Weight Pruning (%)
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+15.67%
+20.89%
+35.8%
+10.5%
+Sharp drop
+(25.3%)
+ImageNet-1000
+NFL+
+PEC
+LwF
+EWC
+Figure 6: Parameter usage efficiency across three datasets under CIL with 10 tasks. The dashed
+vertical lines indicate the critical pruning percentage where each method experiences significant
+accuracy degradation. Sharper declines at lower pruning levels imply more efficient use of essential
+network parameters.
+Table 7 quantifies the efficiency–accuracy trade-off of NFL+ against the two strongest memory-
+based competitors. Relative to DyTox, NFL+ closes the accuracy gap to 1.73–2.90% across all
+three benchmarks while requiring only 0.29–0.37× the FLOPs, training 2.0–2.5× faster, running
+inference 3.8–5.0× faster, and consuming 7.2–9.3 GB less peak GPU memory. The comparison with
+MEMO is particularly striking: on ImageNet-1000, the accuracy gap narrows to just 0.48%, yet NFL+
+uses 0.64× the FLOPs, achieves 3.1× lower inference latency, and saves 5.6 GB of GPU memory.
+Crucially, both DyTox and MEMO additionally require storing an exemplar buffer throughout the
+CL sequence (4,797 MB and 3,647 MB respectively), a cost that NFL+ eliminates entirely by design.
+These results demonstrate that the multi-step freezing strategy of NFL+ achieves a fundamentally
+more favorable compute–accuracy Pareto frontier than replay-based alternatives: it trades a marginal
+accuracy deficit for substantial reductions in computation, memory, and storage, while simultaneously
+removing the privacy and scalability constraints imposed by exemplar retention.
+F.7
+Parameter Usage Efficiency Analysis
+We analyze weight utilization patterns across CL methods through progressive weight pruning, as
+illustrated in Fig. 6. NFL+ exhibits a distinctive sharp accuracy drop at specific pruning thresholds:
+on CIFAR-100, accuracy plummets from 50.1% to 12.8% (37.3% drop) when pruning increases from
+20.45% to 30.12%; on Tiny-ImageNet, from 41.9% to 16.8% (25.1% drop) between 10.67% and
+15.89% pruning; and on ImageNet-1000, from 35.8% to 10.5% (25.3% drop) between 15.67% and
+20.89% pruning. In contrast, PEC exhibits monotonic accuracy decline across the entire pruning range.
+On CIFAR-100, accuracy decreases smoothly from 29.40% to 10.8% over 0–95% pruning, with no
+identifiable critical threshold. This robustness to pruning exposes PEC’s fundamental inefficiency:
+20
+
+
+===== PAGE 21 =====
+
+Table 8: Ablation study of each NFL step on CIFAR-100 (CIL scenario with 10 tasks). Each row
+adds the corresponding step to the pipeline.
+Step Configuration
+∆(%)
+ACC (%)
+Step 1: Basic training on Tt
+–
+10.12
+Step 2: Task-specific head training
++3.85
+13.97
+Step 3: Knowledge distillation
++4.28
+18.25
+Step 4: Fine-tuning with dual logit targets
++22.95
+41.20
+Table 9: Ablation study of each NFL+ step on CIFAR-100 (CIL scenario with 10 tasks). Each row
+adds the corresponding step to the pipeline. Step 2 trains the auxiliary Auto-Encoder on frozen
+representations; since no classification parameters are updated, accuracy is unchanged.
+Step Configuration
+∆(%)
+ACC (%)
+Step 1: Basic training on Tt
+–
+10.12
+Step 2: Auto-Encoder training
+0.00
+10.12
+Step 3: Task-specific head training
++3.87
+13.99
+Step 4: Knowledge distillation
++8.45
+22.44
+Step 5: Fine-tuning with bias correction
++31.26
+53.70
+training |N| separate student networks without exploiting class similarity creates massive parameter
+redundancy.
+Nevertheless, LwF and EWC exhibit gradual degradation across all pruning levels. On CIFAR-100,
+LwF declines smoothly from 19.56% to 12.2% across the full pruning range, while EWC drops
+from 12.87% to 8.5%, neither showing abrupt transitions. These findings suggest that NFL+’s
+stepwise freezing strategy effectively isolates task knowledge in specific weight subsets, making
+it inherently sparse-friendly while using fewer parameters more effectively than approaches that
+wastefully allocate redundant capacity.
+F.8
+Ablation Study of the NFL and the NFL+
+Tables 8 and 9 present sequential ablation studies for NFL and NFL+, illustrating the contribution of
+each pipeline step to the final performance.
+NFL. As shown in Table 8, the baseline model, corresponding to basic training on the current task Tt,
+achieves an accuracy of 10.12%. Steps 2 and 3 yield incremental improvements: task-specific head
+training increases performance by +3.85%, while knowledge distillation contributes an additional
++4.28%, resulting in a cumulative accuracy of 18.25%. The most significant gain arises from Step 4,
+fine-tuning with dual logit targets, which delivers a +22.95% improvement, nearly three times the
+combined contribution of the preceding steps. This result highlights dual-logit fine-tuning as the core
+mechanism of NFL, effectively consolidating representations learned in earlier stages.
+NFL+. Table 9 reports the sequential ablation for NFL+. Step 2 trains the auxiliary Auto-Encoder on
+frozen backbone representations; since neither the backbone nor the classifier is updated, classification
+accuracy remains at 10.12%. The Auto-Encoder’s contribution materializes in Step 5, where it
+provides both the feature-space constraint (anchoring encoded representations to their pre-adaptation
+values) and the bias correction mechanism. Steps 3 and 4 contribute +3.87% and +8.45%, bringing
+accuracy to 22.44%. Step 5 delivers the largest single-step gain of +31.26%, reflecting the combined
+effect of bias-corrected distillation, the AE feature constraint, and the new-task supervision acting on
+the foundation laid by all preceding steps.
+To disentangle the contributions within Step 5, Table 10 presents a component-removal study. Re-
+moving bias correction alone (replacing eHt with the uncorrected logits Ht) reduces accuracy by 5.85
+points, confirming that explicitly addressing task-recency bias is critical in the CIL setting. Removing
+the AE feature constraint alone costs 4.50 points, indicating that anchoring representations to the
+pre-adaptation manifold provides complementary regularization. Removing both AE components
+21
+
+
+===== PAGE 22 =====
+
+Table 10: Component-removal ablation for NFL+ on CIFAR-100 (CIL, 10 tasks). Each row removes
+one component from the full NFL+ pipeline.
+Configuration
+ACC (%)
+Drop (%)
+Full NFL+ (Steps 1–5)
+53.70
+–
+w/o bias correction ( e
+Ht →Ht)
+47.85
+−5.85
+w/o AE feature constraint
+49.20
+−4.50
+w/o both AE components (= NFL Step 4)
+41.20
+−12.50
+w/o new head isolation (skip Step 3)
+50.10
+−3.60
+Algorithm 1 NFL: Base Stepwise Freezing
+Require: Trained model NN1(θ∗
+s, θ∗
+t ) on task Tt; new task data Dt+1 = (Xt+1, Yt+1)
+Ensure: Model for Tt ∪Tt+1
+1: Step 1: Store soft targets
+2: Ht ←NN1(Xt+1; θ∗
+s, θ∗
+t )
+3: Step 2: New head initialization
+Config: FFT
+4: Freeze θ∗
+s, θ∗
+t ; train θt+1 via L2 = LCE(Yt+1, O2
+t+1)
+5: Step 3: Controlled backbone adaptation
+Config: TTF
+6: Freeze θ∗
+t+1; train θs, θt via L3 = LKD(Ht, O3
+t ) + LCE(Yt+1, O3
+t+1)
+7: Step 4: Joint fine-tuning
+Config: TTT
+8: H′
+t ←NN(Xt+1; θu
+s , θt)
+9: Unfreeze all parameters; train via:
+10:
+L4 = α LKD(Ht, O4
+t ) + (1 −α) LKD(H′
+t, O′4
+t ) + LCE(Yt+1, O4
+t+1)
+11: return NN4(θs, θt, θt+1)
+reduces NFL+ to the NFL Step 4 loss structure, recovering exactly NFL’s accuracy of 41.20%.
+Notably, the combined drop (−12.50%) exceeds the sum of individual drops (−10.35%), revealing a
+synergy: the feature constraint preserves the representation geometry on which the bias correction
+operates, and the bias correction enables the distillation signal to focus on discrimination rather than
+compensating for class imbalance. Skipping head isolation (Step 3) costs 3.60 points, confirming that
+initializing the new head on frozen features before backbone adaptation remains beneficial even with
+the AE components present.
+G
+Pseudo-code of NFL, NFL+ and NFL+LoRA
+In this section, we present the pseudo-code for the NFL and the NFL+ to clarify the shared steps and
+highlight their key differences. As discussed in the main body of the paper, the NFL+ integrates an
+Auto-Encoder after the learning task Tt to preserve the most informative features learned thus far.
+Overall, Steps 3 and 4 in NFL+, Algorithm 2, correspond to Steps 2 and 3 in the NFL, Algorithm 1.
+H
+Implementation Details of iCaRL
+This section outlines our adaptation of iCaRL [Rebuffi et al., 2017] for the TIL setting, which builds
+upon its original proposal for CIL. A key modification involves refining its classification mechanism.
+Conventionally, iCaRL determines a label y∗by identifying the class whose average exemplar feature
+vector is most proximate to the input example’s feature vector. Specifically, given y as the average
+feature vector of exemplars for class y and ϕ(x) as the feature vector derived from example x,
+iCaRL’s prediction is formulated as:
+y∗= argmin
+y=1,...,t
+∥ϕ(x) −y∥2.
+(18)
+Our modified approach, however, casts iCaRL’s network response, h(x), in terms of the negative
+Euclidean distance to the tensor of average feature vectors for all classes, Φ. This yields:
+h(x) = −∥ϕ(x) −Φ∥2.
+(19)
+22
+
+
+===== PAGE 23 =====
+
+Algorithm 2 NFL+: Stepwise Freezing with Auto-Encoder Regularization
+Require: Trained model NN1(θ∗
+s, θ∗
+t ) on task Tt; Auto-Encoder R trained at the end of Tt; new task
+data Dt+1 = (Xt+1, Yt+1)
+Ensure: Model for Tt ∪Tt+1; updated Auto-Encoder for Tt+1
+1: Step 1: Store soft targets
+2: Ht ←NN1(Xt+1; θ∗
+s, θ∗
+t )
+3: Step 2: New head initialization
+Config: FFT
+4: Freeze θ∗
+s, θ∗
+t ; train θt+1 via L2 = LCE(Yt+1, O2
+t+1)
+5: Step 3: Controlled backbone adaptation
+Config: TTF
+6: Freeze θ∗
+t+1; train θs, θt via L3 = LKD(Ht, O3
+t ) + LCE(Yt+1, O3
+t+1)
+7: Step 4: Bias-corrected joint fine-tuning
+Config: TTT
+8: Train bias layer on held-out set: eHt = Γ(Pt+1) ⊙Ht,
+regularized by ∥Γ(Pt+1) −1∥2
+2
+9: H′
+t ←NN(Xt+1; θu
+s , θt)
+10: Unfreeze all parameters; train via:
+11:
+L4
+=
+η LKD( eHt, O4
+t ) + (1 −η) LKD(H′
+t, O′4
+t ) + ∥σ(WEnc θs) −σ(WEnc θ∗
+s)∥2
+2 +
+LCE(Yt+1, O4
+t+1)
+12: Step 5: Prepare Auto-Encoder for next task
+13: Pt+1 ←θs(Xt+1)
+14: Retrain R via minR Ω∥R(Pt+1) −Pt+1∥2
+2 + LCE
+ θt+1(R(Pt+1)), Yt+1
+
+15: return NN4(θs, θt, θt+1, R, Γ)
+Algorithm 3 NFL+LoRA: Stepwise Freezing for Pre-trained Vision Transformers
+Require: Accumulated base weights Wt−1; LoRA rank r; cumulative Fisher Fcum
+t−1; decay γ
+Require: Trained LoRA parameters A∗
+t−1, B∗
+t−1 and head θ∗
+t from task Tt; new task data Dt+1 =
+(Xt+1, Yt+1)
+Ensure: Model for Tt ∪Tt+1
+1: Step 1: Store soft targets
+2: Ht ←NN1(Xt+1; Wt−1 + A∗
+t−1B∗
+t−1, θ∗
+t )
+3: Step 2: Merge, reset, and initialize new head
+Config: FFT
+4: Wt ←Wt−1 + A∗
+t−1B∗
+t−1
+5: Fcum
+t
+←γ Fcum
+t−1 + Ft
+6: Initialize fresh A, B ←0
+7: Freeze Wt, A, B, θ∗
+t ; train θt+1 via L2 = LCE(Yt+1, O2
+t+1)
+8: Step 3: LoRA adaptation
+Config: TTF
+9: Freeze θ∗
+t+1; train A, B, θt via L3 = LKD(Ht, O3
+t ) + LCE(Yt+1, O3
+t+1)
+10: Step 4: Joint fine-tuning with Fisher regularization
+Config: TTT
+11: H′
+t ←NN(Xt+1; Wt + AuBu, θt)
+12: Unfreeze A, B and all heads; train via:
+13:
+L4
+=
+α LKD(Ht, O4
+t )
++
+(1
+−
+α) LKD(H′
+t, O′4
+t )
++
+LCE(Yt+1, O4
+t+1)
++
+λ
+2 vec(AB)⊤Fcum
+t
+vec(AB)
+14: return NN4(Wt, A∗, B∗, θt, θt+1)
+It is pertinent to note that when considering the argmax of h(x) in a CIL context, this formulation
+yields an identical prediction to that of Eq. 18. Furthermore, it is noteworthy that iCaRL incorporates a
+weight-decay regularization term, a crucial element in ensuring its competitive performance compared
+with other proposed approaches.
+I
+Hyperparameter Search
+Hyperparameters are selected using only the first task’s validation split (10% of the first task’s data)
+following the [Cha and Cho, 2025]. All baselines are tuned under the same first-task protocol to
+ensure a fair comparison. Results are averaged over 10 runs with different task orderings to account
+for ordering sensitivity, as recommended by Lee et al. [2024]. We show the complete hyperparameter
+space in Table 11 and the best hyperparameter combination that we chose for each method for the
+23
+
+
+===== PAGE 24 =====
+
+experiments in the main paper, Table 12. We denote the learning rate with lr, weight decay with wd,
+and Adam optimizer hyperparameters for Auto-Encoder training with lradam, ϵ, β1, and β2.
+24
+
+
+===== PAGE 25 =====
+
+Table 11: Complete hyperparameter search space for all methods across datasets. All methods use the
+Adam optimizer with shared parameters β1 ∈{0.9}, β2 ∈{0.999}, ϵ ∈{10−8}. For CIL, memory-
+based methods use a buffer of 2,000 (CIFAR-100, Tiny-ImageNet) or 20,000 (ImageNet-1000). For
+TIL, the buffer is fixed at 200.
+Method
+Scenario
+Dataset
+Hyperparameters (searched on first task only)
+ResNet-18 backbone
+NFL
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+p: [2.0, 3.0, 4.0],
+α: [0.3, 0.5, 0.7]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+p: [2.0, 3.0, 4.0],
+α: [0.3, 0.5, 0.7]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+p: [2.0, 3.0, 4.0],
+α: [0.3, 0.5, 0.7]
+NFL+
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+p: [2.0, 3.0, 4.0],
+Ω: [0.1, 0.3, 0.5, 1.0],
+η: [0.3, 0.5, 0.7]
+lrae: [0.0001, 0.001, 0.01]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+p: [2.0, 3.0, 4.0],
+Ω: [0.1, 0.3, 0.5, 1.0],
+η: [0.3, 0.5, 0.7]
+lrae: [0.0001, 0.001, 0.01]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+p: [2.0, 3.0, 4.0],
+Ω: [0.1, 0.3, 0.5, 1.0],
+η: [0.3, 0.5, 0.7]
+lrae: [0.0001, 0.001, 0.01]
+DCNet
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+λdc: [0.1, 0.5, 1.0, 5.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+λdc: [0.1, 0.5, 1.0, 5.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+λdc: [0.1, 0.5, 1.0, 5.0]
+NISPA
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+s: [0.3, 0.5, 0.7, 0.9],
+λreg: [0.1, 1.0, 10.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+s: [0.3, 0.5, 0.7, 0.9],
+λreg: [0.1, 1.0, 10.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+s: [0.3, 0.5, 0.7, 0.9],
+λreg: [0.1, 1.0, 10.0]
+WSN
+TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03]
+PEC
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03],
+λpec: [0.1, 0.5, 1.0, 5.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03],
+λpec: [0.1, 0.5, 1.0, 5.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03],
+λpec: [0.1, 0.5, 1.0, 5.0]
+SpaceNet
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03],
+sinit: [0.3, 0.5, 0.7],
+λsp: [0.1, 1.0, 10.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03],
+sinit: [0.3, 0.5, 0.7],
+λsp: [0.1, 1.0, 10.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03],
+sinit: [0.3, 0.5, 0.7],
+λsp: [0.1, 1.0, 10.0]
+LwF
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+α: [0.3, 0.5, 1.0, 3.0],
+T : [2.0, 4.0],
+wd: [1e-5, 5e-5]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+α: [0.3, 0.5, 1.0, 3.0],
+T : [2.0, 4.0],
+wd: [1e-5, 5e-5]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+α: [0.3, 0.5, 1.0, 3.0],
+T : [2.0, 4.0],
+wd: [1e-5, 5e-5]
+EWC
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+λ: [10, 25, 30, 90, 100],
+γ: [0.9, 0.95, 1.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+λ: [10, 25, 30, 90, 100],
+γ: [0.9, 0.95, 1.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+λ: [10, 25, 30, 90, 100],
+γ: [0.9, 0.95, 1.0]
+SI
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+c: [0.3, 0.5, 0.7, 1.0],
+ξ: [0.9, 1.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+c: [0.3, 0.5, 0.7, 1.0],
+ξ: [0.9, 1.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+c: [0.3, 0.5, 0.7, 1.0],
+ξ: [0.9, 1.0]
+DyTox
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1]
+iCaRL
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+wd: [0, 1e-5, 5e-5, 1e-4]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+wd: [0, 1e-5, 5e-5, 1e-4]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+wd: [0, 1e-5, 5e-5, 1e-4]
+DER++
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+α: [0.1, 0.2, 0.3, 0.5, 1.0],
+β: [0.5, 1.0]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+α: [0.1, 0.2, 0.3, 0.5, 1.0],
+β: [0.5, 1.0]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1],
+α: [0.1, 0.2, 0.3, 0.5, 1.0],
+β: [0.5, 1.0]
+MEMO
+CIL/TIL
+CIFAR-100
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1]
+Tiny-ImageNet
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1]
+ImageNet-1000
+lr: [0.0001, 0.001, 0.01, 0.03, 0.1]
+ViT-B/16 backbone (pretrained on ImageNet-21K)
+NFL+LoRA
+CIL
+CIFAR-100
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16],
+λF: [0.1, 0.5, 1.0, 5.0],
+p: [2.0, 3.0, 4.0]
+α: [0.3, 0.5, 0.7],
+γ: [0.9, 0.95, 1.0]
+ImageNet-R
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16],
+λF: [0.1, 0.5, 1.0, 5.0],
+p: [2.0, 3.0, 4.0]
+α: [0.3, 0.5, 0.7],
+γ: [0.9, 0.95, 1.0]
+ImageNet-A
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16],
+λF: [0.1, 0.5, 1.0, 5.0],
+p: [2.0, 3.0, 4.0]
+α: [0.3, 0.5, 0.7],
+γ: [0.9, 0.95, 1.0]
+CL-LoRA
+CIL
+CIFAR-100
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16]
+ImageNet-R
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16]
+ImageNet-A
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16]
+EWC-LoRA
+CIL
+CIFAR-100
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16],
+λ: [10, 25, 50, 100],
+γ: [0.9, 0.95, 1.0]
+ImageNet-R
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16],
+λ: [10, 25, 50, 100],
+γ: [0.9, 0.95, 1.0]
+ImageNet-A
+lr: [1e-5, 5e-5, 1e-4, 5e-4, 1e-3],
+r: [4, 8, 16],
+λ: [10, 25, 50, 100],
+γ: [0.9, 0.95, 1.0]
+25
+
+
+===== PAGE 26 =====
+
+Table 12: Selected best hyperparameters for all methods across datasets.
+Method
+Scenario Dataset
+Selected Hyperparameters
+ResNet-18 backbone
+NFL
+CIL/TIL
+CIFAR-100
+lr: 0.01, p: 2.0, α: 0.3
+Tiny-ImageNet
+lr: 0.01, p: 2.0, α: 0.3
+ImageNet-1000 lr: 0.001, p: 2.0, α: 0.5
+NFL+
+CIL/TIL
+CIFAR-100
+lr: 0.01, p: 2.0, Ω: 0.5, η: 0.5, lrae: 0.001
+Tiny-ImageNet
+lr: 0.01, p: 2.0, Ω: 0.5, η: 0.5, lrae: 0.001
+ImageNet-1000 lr: 0.001, p: 2.0, Ω: 0.5, η: 0.5, lrae: 0.001
+DCNet
+CIL/TIL
+CIFAR-100
+lr: 0.01, λdc: 1.0
+Tiny-ImageNet
+lr: 0.01, λdc: 1.0
+ImageNet-1000 lr: 0.001, λdc: 0.5
+NISPA
+CIL/TIL
+CIFAR-100
+lr: 0.01, s: 0.5, λreg: 1.0
+Tiny-ImageNet
+lr: 0.01, s: 0.5, λreg: 1.0
+ImageNet-1000 lr: 0.001, s: 0.5, λreg: 1.0
+WSN
+TIL
+CIFAR-100
+lr: 0.001
+Tiny-ImageNet
+lr: 0.001
+ImageNet-1000 lr: 0.0001
+PEC
+CIL
+CIFAR-100
+lr: 0.001, λpec: 1.0
+Tiny-ImageNet
+lr: 0.001, λpec: 1.0
+ImageNet-1000 lr: 0.0001, λpec: 0.5
+SpaceNet
+CIL/TIL
+CIFAR-100
+lr: 0.001, sinit: 0.5, λsp: 1.0
+Tiny-ImageNet
+lr: 0.001, sinit: 0.5, λsp: 1.0
+ImageNet-1000 lr: 0.0001, sinit: 0.5, λsp: 1.0
+LwF
+CIL/TIL
+CIFAR-100
+lr: 0.01, α: 0.5, T: 2.0, wd: 5e-5
+Tiny-ImageNet
+lr: 0.01, α: 0.5, T: 2.0, wd: 5e-5
+ImageNet-1000 lr: 0.001, α: 0.5, T: 2.0, wd: 5e-5
+EWC
+CIL/TIL
+CIFAR-100
+lr: 0.01, λ: 10, γ: 1.0
+Tiny-ImageNet
+lr: 0.01, λ: 10, γ: 1.0
+ImageNet-1000 lr: 0.001, λ: 25, γ: 1.0
+SI
+CIL/TIL
+CIFAR-100
+lr: 0.01, c: 0.5, ξ: 1.0
+Tiny-ImageNet
+lr: 0.01, c: 0.5, ξ: 1.0
+ImageNet-1000 lr: 0.001, c: 0.5, ξ: 1.0
+DyTox
+CIL/TIL
+CIFAR-100
+lr: 0.001
+Tiny-ImageNet
+lr: 0.001
+ImageNet-1000 lr: 0.0001
+iCaRL
+CIL/TIL
+CIFAR-100
+lr: 0.01, wd: 5e-5
+Tiny-ImageNet
+lr: 0.01, wd: 5e-5
+ImageNet-1000 lr: 0.001, wd: 5e-5
+DER++
+CIL/TIL
+CIFAR-100
+lr: 0.01, α: 0.2, β: 0.5
+Tiny-ImageNet
+lr: 0.01, α: 0.2, β: 1.0
+ImageNet-1000 lr: 0.001, α: 0.2, β: 1.0
+MEMO
+CIL/TIL
+CIFAR-100
+lr: 0.01
+Tiny-ImageNet
+lr: 0.01
+ImageNet-1000 lr: 0.001
+ViT-B/16 backbone (pretrained on ImageNet-21K)
+NFL+LoRA CIL
+CIFAR-100
+lr: 1e-4, r: 8, λF: 1.0, p: 2.0, α: 0.5, γ: 0.95
+ImageNet-R
+lr: 5e-5, r: 8, λF: 1.0, p: 2.0, α: 0.5, γ: 0.95
+ImageNet-A
+lr: 5e-5, r: 8, λF: 0.5, p: 2.0, α: 0.5, γ: 0.95
+CL-LoRA
+CIL
+CIFAR-100
+lr: 1e-4, r: 8
+ImageNet-R
+lr: 5e-5, r: 8
+ImageNet-A
+lr: 5e-5, r: 8
+EWC-LoRA CIL
+CIFAR-100
+lr: 1e-4, r: 8, λ: 25, γ: 1.0
+ImageNet-R
+lr: 5e-5, r: 8, λ: 50, γ: 0.95
+ImageNet-A
+lr: 5e-5, r: 8, λ: 25, γ: 0.95
+26

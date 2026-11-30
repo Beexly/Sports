@@ -1,0 +1,3025 @@
+SOURCE: C:\Users\Garrett\Downloads\2609.20567v2.pdf
+NAME: 2609.20567v2.pdf
+SHA256: 866e6f950a7cacf6270b5c1b6283c5a8f351fc77a0a90720dc02d24750e21813
+TOPIC: other
+PAGES_IN_MANIFEST: 38
+EXTRACTED_CHARS: 91555
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF
+Xa = Y b
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Abstract. We prove the conjecture of Huang, Jiang, and Oblomkov (HJO) giving a geomet-
+ric extension of the Rogers–Ramanujan and Andrews–Gordon identities for every torus-knot
+singularity Xa = Y b with coprime 1 < a < b. For a prime power q, let NCa,b
+n (Fq) denote
+the set of pairs of commuting nilpotent n × n matrices (A, B) over Fq satisfying Aa = Bb.
+We establish the threefold equality between their normalized counts, the HJO q-series Za,b,
+and the explicit infinite product Pa,b:
+Y
+m≥1
+(1 −q−m)
+ ∞
+X
+n=0
+|NCa,b
+n (Fq)|
+|GLn(Fq)|
+!
+|
+{z
+}
+point count
+= Za,b(q−1)
+|
+{z
+}
+q-series
+=
+Pa,b(q−1)
+|
+{z
+}
+infinite product
+.
+Our main result is a stronger finite identity: the rank N HJO sum equals (q; q)N times the
+generating function for balanced cylindric partitions with entries bounded by N. Taking
+N →∞yields the HJO conjecture. The proof combines the compositional rational shuffle
+theorem of Bergeron–Garsia–Leven–Xin and Mellit with a multiplicativity theorem for slope
+operators and a determinantal model for bounded cylindric partitions, linked by a common
+q-difference equation.
+The finite identity and the HJO conjecture have been formalized
+unconditionally in Lean by AxiomProver.
+1. Introduction
+We begin with the Rogers–Ramanujan identities, which are the classical identities that
+our main result extends. For an indeterminate q, write
+(x; q)n :=
+n−1
+Y
+j=0
+(1 −xqj),
+(x; q)∞:=
+Y
+j≥0
+(1 −xqj),
+(x1, . . . , xr; q)n :=
+r
+Y
+i=1
+(xi; q)n.
+The identities are
+X
+n≥0
+qn2
+(q; q)n
+=
+1
+(q, q4; q5)∞
+,
+(1.1)
+X
+n≥0
+qn2+n
+(q; q)n
+=
+1
+(q2, q3; q5)∞
+.
+(1.2)
+An empty product is one. Infinite products with positive powers of q are interpreted coeffi-
+cientwise. These identities may also be read analytically for |q| < 1. Their sum sides count
+partitions whose successive parts differ by at least two, with smallest part at least one or at
+least two, respectively. Their product sides count partitions with parts congruent to 1, 4 or
+2, 3 modulo five, respectively. This equality of two apparently different combinatorial counts
+2020 Mathematics Subject Classification. Primary 05A17, 11P84; Secondary 05E05, 14H20, 17B69.
+Key words and phrases. Rogers–Ramanujan identities, cylindric partitions, Dyck paths, compositional
+shuffle theorem, torus-knot singularities, symmetric functions.
+1
+arXiv:2609.20567v2  [math.NT]  7 Oct 2026
+
+
+===== PAGE 2 =====
+
+2
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+is the basic phenomenon that we generalize (for example, see Rogers [21] and Andrews [2,
+Chapter 7]).
+Gordon’s partition theorem [10] and Andrews’s analytic identities [1, pp. 4082–4083] ex-
+tend the modulus five in (1.1)–(1.2) to every odd modulus. Namely, for integers k ≥2 and
+1 ≤i ≤k, we have
+X
+n1≥···≥nk−1≥0
+qn2
+1+···+n2
+k−1+ni+···+nk−1
+(q; q)n1−n2 · · · (q; q)nk−2−nk−1(q; q)nk−1
+=
+Y
+m≥1
+m̸≡0, ±i
+(mod 2k+1)
+(1 −qm)−1.
+(1.3)
+The linear sum in the exponent is empty when i = k. In particular, k = 2, i = 2 and
+i = 1 recover the Rogers–Ramanujan identities. Unlike an unrestricted partition generating
+function, the multiple sum in (1.3) includes a quadratic weight and a sequence of inequalities.
+These features will reappear in the sums considered below.
+1.1. The HJO conjecture. For relatively prime integers 1 < a < b, we let
+d := a + b,
+δ := (a −1)(b −1)
+2
+,
+f := ab −a −b.
+(1.4)
+Write Z≥0 := {0, 1, 2, . . .}. The numerical semigroup Γ := ⟨a, b⟩= {ua + vb : u, v ∈Z≥0} has
+gap set G := Z≥0 \ Γ. It has δ gaps and largest gap f. We make G a poset by
+g ⪯h
+⇐⇒
+h −g ∈Γ.
+We note that f is the maximum for this partial order. The Sylvester coordinates used in
+Section 2 make these facts explicit.
+A gap vector is a tuple n = (ng)g∈G. We let
+C := {n ∈ZG
+≥0 : ng ≤nh whenever g ⪯h}.
+A gap vector is extended to a vector on Z by setting nj = 0 for j̸ ∈G. Since f is the
+maximum gap, nf is the largest coordinate of a vector in C. Write (q)m := (q; q)m. For a
+gap vector n and an integer N ≥0, we let
+K(s) := 1s≥0 −1s≥a −1s≥b + 1s≥d,
+(1.5)
+Q(n) :=
+X
+g,h∈G
+K(h −g)ngnh,
+(1.6)
+PG(n) :=
+Y
+g∈G
+(q)ng−ng−a−b
+(q)ng−ng−a(q)ng−ng−b
+,
+(1.7)
+"
+N
+n
+#
+q;G
+:=
+(q)N
+(q)N−nf
+PG(n)
+(n ∈C, nf ≤N).
+(1.8)
+We call (1.8) a generalized Gaussian multinomial. Its factorization into ordinary Gaussian
+polynomials in Section 2 shows that it belongs to Z≥0[q].
+
+
+===== PAGE 3 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+3
+For an indeterminate t and an integer N ≥0, the first author, Jiang, and Oblomkov
+(HJO) [13, (2.1)–(2.5)] define
+Na,b;N(q, t) :=
+X
+n∈C
+nf≤N
+"
+N
+n
+#
+q;G
+qQ(n)t|n|,
+|n| :=
+X
+g∈G
+ng,
+(1.9)
+FN(q) := Na,b;N(q, 1),
+Za,b(q) := Na,b;∞(q, 1) :=
+X
+n∈C
+PG(n)qQ(n).
+(1.10)
+The first author proved the bound [12, Theorem 1.3]
+Q(n) ≥n2
+f/δ
+(n ∈C).
+(1.11)
+This is an effective positive definiteness theorem on the cone C, not on the ambient vector
+space. It shows that the infinite sum in (1.10) is well defined coefficientwise and that FN
+tends to Za,b in that sense.
+The geometric source of these expressions is the singularity R = k[[T a, T b]], with normal-
+ization eR = k[[T]]. The punctual Quot scheme QuotR
+m( eRN) parametrizes R-submodules of
+eRN of colength m. HJO gives an affine-cell decomposition and expresses its motivic generat-
+ing function through (1.9). Therefore, N is the module rank in the geometric interpretation.
+For the arithmetic interpretation, let q be a prime power and set
+NCa,b
+m (Fq) := {(A, B) ∈Matm(Fq)2 : A, B nilpotent, AB = BA, Aa = Bb}.
+Then [13, Theorem 1.4] gives
+X
+m≥0
+|NCa,b
+m (Fq)|
+|GLm(Fq)| =
+Za,b(q−1)
+(q−1; q−1)∞
+.
+(1.12)
+The left side is the groupoid volume of the category of finite modules over Fq[[T a, T b]]. Only
+in this finite-field interpretation does q denote a prime power. In the formal identities below,
+it is again an indeterminate. These interpretations are established in HJO independently of
+the product evaluation.
+HJO conjectured an infinite product evaluation of Za,b(q) with nonnegative exponents
+periodic modulo d = a + b. For an integer x, put dist(x, dZ) := minj∈Z |x −dj|. Their
+prediction is the following.
+Conjecture 1 (HJO [13, Conjecture 1.7]). For relatively prime integers 1 < a < b, we have
+Za,b(q) = Pa,b(q) :=
+Y
+m≥1
+(1 −qm)−ρa,b(m),
+(1.13)
+where
+ρa,b(m) := min{a, b, dist(am, dZ)} −1 + 1d|m.
+Remark. The nonnegative exponents in the conjecture are periodic with period d. We note
+that they also vanish on the zero residue class. Therefore, the conjecture predicts another
+equality between a constrained quadratic sum and a product with congruence conditions.
+Moreover, these infinite products are modular functions up to a rational power of q.
+Example (Rogers–Ramanujan and Andrews–Gordon). Let a = 2 and b = 2m + 1 with
+m ≥1, so that d = 2m + 3. The gap set is the chain G = {1, 3, . . . , 2m −1}, in which
+
+
+===== PAGE 4 =====
+
+4
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+each gap is obtained from its predecessor by adding a = 2. Off-G coordinates vanish, so
+(1.5)–(1.7) specialize to
+Q(n) =
+X
+g∈G
+n2
+g,
+PG(n) =
+Y
+g∈G
+1
+(q)ng−ng−2
+,
+and the cone C is the chain of inequalities n1 ≤n3 ≤· · · ≤n2m−1. The change of variables
+Nj := n2(m−j)+1, for 1 ≤j ≤m, therefore identifies Z2,2m+1(q) with the left side of (1.3) for
+k = i = m + 1, where the linear part of the exponent is empty. On the product side, ρ2,2m+1
+only takes the values 0 and 1, and ρ2,2m+1(n) = 0 exactly when 2n ≡0 or ±1 (mod 2m + 3)
+(i.e. when n ≡0, ±(m + 1) (mod 2m + 3)). Therefore, (1.13) for (2, 2m + 1) is precisely
+the Andrews–Gordon identity (1.3) with k = i = m + 1. For (a, b) = (2, 3), it is the first
+Rogers–Ramanujan identity (1.1).
+Apart from the classical a = 2 cases of the HJO conjecture, little was known. The authors
+and Paule [15] proved the (a, b) = (3, 4), (3, 5), (3, 7), and (3, 8) cases of the conjecture using
+tricky symbolic q-series algebra, and two of the authors [17] later proved the complete a = 3
+layer of the conjecture. Nothing was known for a > 3.
+Example (The case (a, b) = (3, 4)). Here d = 7 and G = {1, 2, 5}, with 1 ⪯5 and 2 ⪯5,
+while 1 and 2 are incomparable. The quadratic form (1.6) is Q(n) = n2
+1+n2
+2+n2
+5+n1n2−n1n5,
+and the conjecture gives the identity
+X
+n1,n2,n5≥0
+n1, n2≤n5
+(q)n5 q n2
+1+n2
+2+n2
+5+n1n2−n1n5
+(q)n1(q)n2(q)n5−n1(q)n5−n2
+=
+1
+(q, q6; q7)2
+∞(q3, q4; q7)∞
+.
+(1.14)
+This is the smallest case outside the classical family a = 2. It belongs to the a = 3 family
+proved by the second and the third authors (LO) [17]. Note the new phenomena visible
+already here, where the gap poset is no longer a chain, and Q is no longer a sum of squares.
+Example (The case (a, b) = (4, 5)). Here d = 9 and G = {1, 2, 3, 6, 7, 11}, with cover
+relations 1, 2 ⪯6, 2, 3 ⪯7, and 6, 7 ⪯11. The quadratic form (1.6) is
+Q(n) = n2
+1 + n2
+2 + n2
+3 + n2
+6 + n2
+7 + n2
+11 + n1n2 + n1n3 + n2n3 + n3n6 + n6n7
+−n1n6 −n1n7 −n2n7 −n3n11 −n6n11,
+and the conjecture gives
+X
+n∈C
+(q)n6(q)n7(q)n11−n2 q Q(n)
+(q)n1(q)n2(q)n3(q)n6−n1(q)n6−n2(q)n7−n2(q)n7−n3(q)n11−n6(q)n11−n7
+=
+1
+(q, q8; q9)3
+∞(q3, q6; q9)2
+∞(q4, q5; q9)∞
+,
+where the sum is over (n1, n2, n3, n6, n7, n11) ∈Z6
+≥0 satisfying n1, n2 ≤n6, n2, n3 ≤n7 and
+n6, n7 ≤n11. This is the smallest case not covered by the earlier results for a ≤3, and hence
+the first identity established by the present paper. We revisit this example in Section 10.
+For a = 3, LO [17] first fix a boundary chain of gap variables and identify the remaining
+finite sum with a completely symmetric q-supernomial. Schilling–Warnaar’s supernomial
+theory [23, 22] transforms this expression into the summands of Warnaar’s A2 Andrews–
+Gordon identities [25, (1.10)–(1.11)]. The residues b ≡±1 (mod 3) correspond to two orders
+of the tableau blocks. Restoring the boundary factors and summing the remaining variables
+
+
+===== PAGE 5 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+5
+gives the required product. The key point is that LO’s proof is a transformation of finite
+sums, while Warnaar [25, (1.10)–(1.11)] supplies the infinite product.
+That approach does not easily extend to general a. Instead, we connect the HJO finite
+sums FN(q) to generating functions for cylindric partitions with largest entries bounded by N.
+The HJO conjecture is obtained by letting N →∞. For these finite sums, results of Borodin
+[4] and Foda–Welsh [7] on unbounded cylindric partitions supply the infinite product.
+An ordinary partition λ = (λi)i∈Z≥1 is a weakly decreasing sequence of nonnegative integers
+with finite sum. Trailing zeros are understood. Its size |λ| is the sum of its parts. A profile
+is a tuple c := (ci)i∈Z/aZ = (c0, . . . , ca−1) of nonnegative integers. The indices are understood
+cyclically modulo a. A cylindric partition with outgoing profile c is an a-tuple of partitions
+λ = (λ(i))i∈Z/aZ satisfying
+λ(i)
+j
+≥λ(i+1)
+j+ci
+(0 ≤i < a, j ≥1).
+(1.15)
+The partitions λ(i) are called the rows of λ. The last inequality links the last row back
+to the first. The volume is |λ| := Pa−1
+i=0 |λ(i)|. Denote by Cc,≤N(q) its volume generating
+function when every entry is at most N, and by Cc(q) the same function without this bound.
+Cylindric partitions were introduced by Gessel and Krattenthaler [8]. We use the conventions
+and product theory of Borodin [4, Section 5] and Foda–Welsh [7, Sections 2–3].
+We use the balanced profile
+ci :=
+$(i + 1)b
+a
+%
+−
+$ib
+a
+%
+,
+0 ≤i < a.
+(1.16)
+Its entries sum to b and each entry is either ⌊b/a⌋or ⌈b/a⌉. For example, (a, b) = (5, 7)
+gives c = (1, 1, 2, 1, 2). Our main result gives a closed expression for the bounded cylindric
+partition generating function.
+Theorem 1.1. For coprime integers 1 < a < b, the profile (1.16), and every integer N ≥0,
+we have
+Na,b;N(q, 1) = (q; q)NCc,≤N(q).
+(1.17)
+Although the cylindric partition has bounded entries, its rows can have arbitrarily many
+parts. In particular, Cc,≤N(q) is generally an infinite series. Letting N →∞in Theorem 1.1
+and invoking the established product evaluation of the unbounded cylindric series settles the
+conjecture in full.
+Corollary 1.2. Conjecture 1 is true.
+HJO identifies Pa,b(q) with the normalized character of the balanced sector of Wa(a, a+b),
+labelled by the positive tuple c+1 [13, Proposition 9.3]. It then follows from Foda and Welsh
+[7, (5), (23), (25), and Sections 3.1–3.3] that Pa,b(q) = (q; q)∞Cc(q). Hence, Theorem 1.1
+implies Corollary 1.2.
+The significance of Theorem 1.1 goes beyond the HJO conjecture.
+Our proof identi-
+fies FN(q) with several combinatorial generating functions involving cylindric partitions,
+prescribed-return composite Dyck paths, and vertex-disjoint cycles of the rank graph (see
+Corollary 9.1). In particular, these combinatorial generating functions are the same, and
+(1.9)–(1.10) gives a common analytic formula for them.
+Especially interesting is the consequence of (1.17) that (q; q)NCc,≤N(q) is a polynomial
+with nonnegative coefficients. For a general r-row profile c = (c0, . . . , cr−1) ∈Zr
+≥0 with level
+
+
+===== PAGE 6 =====
+
+6
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+c = c0+· · ·+cr−1 > 0, Kurşungöz–Ömrüuzun Seyrek showed that (qr; qr)NCc,≤N(q) is a poly-
+nomial with nonnegative coefficients [16, (2), arXiv version 2]. For a coprime profile, meaning
+gcd(r, c) = 1, Corteel–Warnaar conjectured a stronger statement that (q; q)NCc,≤N(q) is a
+polynomial with nonnegative coefficients. In fact, what they conjectured is a finer positivity
+[25, Conjecture 8.4]. For a coprime profile c, define Qm,c(q) by
+(q; q)NCc,≤N(q) =
+N
+X
+m=0
+"N
+m
+#
+q
+Qm,c(q),
+(1.18)
+where
+hN
+m
+i
+q = (q)N/((q)m(q)N−m) is the ordinary Gaussian binomial.
+This is equivalent
+to the definition [25, (2.4)] in the coprime case. By a triangularity argument, Qm,c(q) is
+uniquely defined by this expression, and its polynomiality for all m is equivalent to that
+of (q; q)NCc,≤N(q) for all N. [25, Conjecture 8.4] conjectures that Qm,c(q) ∈Z≥0[q] and
+gives a closed form expression for Qm,c(1). According to [25, following Conjecture 8.4], the
+polynomiality and the q = 1 value is established by unpublished work of Welsh. Therefore,
+the positivity of Qm,c(q) remains the deepest part of the conjecture, and it implies the
+positivity of (q; q)NCc,≤N(q) by (1.18).
+Our expression for Na,b;N(q, 1) implies that the finer positivity holds for coprime balanced
+profiles (1.16).
+Corollary 1.3. For every m ≥0 and the balanced profile (1.16), we have
+Qm,c(q) =
+X
+n∈C
+nf=m
+qQ(n)
+"
+m
+n
+#
+q;G
+∈Z≥0[q].
+(1.19)
+Thus the positivity assertion of Conjecture 8.4 of [25] holds for these balanced coprime profiles.
+Proof assuming Theorem 1.1. Compare (1.9)–(1.10) and (1.18).
+□
+Remark. The Qm,c(1) assertion of [25, Conjecture 8.4] follows from (1.19) and the word-of-
+filters model in Section 3. We leave it as an exercise for the interested readers.
+1.2. The first finite Rogers–Ramanujan identity. For (a, b) = (2, 3), the gap set is
+G = {1} and δ = 1. A gap vector is a single integer m with 0 ≤m ≤N. Therefore, (1.6)
+and (1.8) give
+Q(m) = m2,
+"
+N
+m
+#
+q;G
+=
+(q)N
+(q)m(q)N−m
+,
+N2,3;N(q, t) =
+N
+X
+m=0
+(q)Nqm2tm
+(q)m(q)N−m
+.
+This specialization is a finite Gaussian version of the first Rogers–Ramanujan sum. At N = 2
+the three values m = 0, 1, 2 give
+N2,3;2(q, t) = 1 + (q + q2)t + q4t2,
+F2(q) = 1 + q + q2 + q4.
+(1.20)
+The balanced profile is (1, 2), so Theorem 1.1 asserts in this case that
+C(1,2),≤2(q) = 1 + q + q2 + q4
+(1 −q)(1 −q2).
+Hence, the finite form has the Gaussian numerator while bounding the largest cylinder entry.
+
+
+===== PAGE 7 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+7
+1.3. Organization of the proof. We prove the finite identity by showing that two generat-
+ing series satisfy the same q-difference equation. Its coefficients involve the areas of rational
+Dyck paths, which we now define.
+Let DaN,bN be the set of paths from (0, 0) to (aN, bN) with unit north and east steps,
+weakly above the diagonal. If yx is the height of the east step from column x to column
+x + 1, put
+area(P) :=
+aN−1
+X
+x=0
+ 
+yx −
+&b(x + 1)
+a
+'!
+,
+AN(q) :=
+X
+P∈DaN,bN
+qarea(P).
+(1.21)
+This counts full lattice squares between the path and the diagonal. Set A0(q) = 1 and
+κN := (d −1)
+ N
+2
+!
+,
+γN := d
+ N
+2
+!
+.
+(1.22)
+We then define
+H (z; q) :=
+X
+N≥0
+qγN FN(q)
+(q)N
+zN,
+A (z; q) :=
+X
+N≥0
+AN(q)zN,
+B(z; q) :=
+X
+N≥0
+qγNCc,≤N(q)zN.
+(1.23)
+Therefore, Theorem 1.1 is equivalent to H = B. We work in Q((q))[[z]], the ring of formal
+power series in z with coefficients that are Laurent series in q with finitely many negative
+powers. Consider the equation
+G (qz; q) = A (−z; q)G (z; q),
+G (0; q) = 1.
+(1.24)
+Its unique solution is G (z; q) = P
+N≥0 GN(q)zN, where
+G0(q) = 1,
+GN(q) =
+1
+1 −qN
+N
+X
+k=1
+(−1)k+1Ak(q)GN−k(q)
+(N ≥1).
+(1.25)
+Indeed, coefficient comparison gives this recurrence.
+Since 1 −qN is invertible, it both
+determines the coefficients and constructs a solution. In particular, every GN(q) belongs to
+Q(q).
+We will show that the two normalized generating series satisfy this equation.
+Theorem 1.4. Both H and B satisfy (1.24). Consequently, for every N ≥0, we have
+FN(q) = (q)NCc,≤N(q) = q−γN(q)NGN(q).
+(1.26)
+The proof has two branches, each beginning with a combinatorial identification. For the
+first, let R(N)
+a,b consist of the paths in DaN,bN passing through every (ka, kb), 0 ≤k ≤N.
+Write
+PN(q) :=
+X
+P∈R(N)
+a,b
+qdinv(P),
+P(z; q) :=
+X
+N≥0
+q(N
+2)PN(q)
+(q)N
+zN,
+(1.27)
+where P0(q) = 1 and dinv(P) is the whole-path arm-leg statistic defined in (3.10). Section 3
+expands the Gaussian factors as filter words and proves
+PN(q) = qκNFN(q),
+H = P.
+
+
+===== PAGE 8 =====
+
+8
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Sections 4–5 then use the compositional rational shuffle theorem and a regular operator spe-
+cialization to show that P satisfies (1.24). The prescribed-return paths define PN, whereas
+all paths define AN.
+For the second branch, Section 6 defines a generating series D = P
+N≥0 DN(q)zN for
+collections of N disjoint cycles in a weighted rank graph. Section 7 uses a finite determi-
+nantal model and Cramer’s cofactor expansion to prove that D satisfies (1.24). The weight-
+preserving bijection in Section 8 identifies collections of N disjoint cycles with balanced
+cylinders whose entries are at most N. It gives
+D(z; q) =
+X
+N≥0
+qγNCc,≤N(q)zN = B(z; q).
+Therefore, H = P and B = D both satisfy the common equation. Uniqueness identifies the
+two branches. Finally, Section 9 establishes the main theorems and collects the combinatorial
+consequences. A finite example and the Lean certificate are supplied in Sections 10 and 11.
+Acknowledgements
+The authors thank George Andrews and Seewoo Lee for discussions related to this paper.
+Furthermore, the authors acknowledge Ole Warnaar for sharing his observation that the
+q-series in the HJO Conjecture could be framed in terms of cylindric partitions. The au-
+thors also thank Eugene Gorsky for suggesting a connection between the coprime high-rank
+geometry and noncoprime Catalan combinatorics.
+2. Gap coordinates and Gaussian polynomials
+To interpret the HJO sum combinatorially, we describe its gap coordinates and factor its
+generalized multinomial into ordinary Gaussian polynomials.
+2.1. The gap diagram. The Sylvester coordinates identify the gap set bijectively with
+G ←→{(x, y) ∈Z2 : 1 ≤x < a, 1 ≤y < b, ay −bx > 0},
+g = ay −bx.
+(2.1)
+We use the standard two-generator semigroup facts |G| = δ = (a −1)(b −1)/2 and max G =
+f = ab −a −b (see [12, Section 1.2] and [20, Chapter 2]).
+We adopt the convention that the rank of a lattice point (x, y) is ay −bx. A box has
+the coordinates of its southeast corner, so the box at [x −1, x] × [y, y + 1] has coordinate
+(x, y) and rank ay −bx. The gap boxes are precisely the full boxes above the diagonal of
+[0, a] × [0, b]. They form a northwest-justified Young diagram, as in Figure 1. Recall G is a
+poset by g ⪯h ⇐⇒h −g ∈Γ. In Sylvester coordinates, we have
+ay −bx ⪯G ay′ −bx′
+⇐⇒
+x ≥x′ and y ≤y′.
+Therefore, an order filter is a northwest-justified Young subdiagram. The maximum gap f
+occupies the box with southeast corner (1, b−1). Our horizontal rank increment is b, whereas
+it is a in [12, Section 1.2].
+2.2. A polynomial factorization. We next recall the Gaussian polynomials and use HJO’s
+good-traverse factorization to prove that the generalized multinomial (1.8) is a polynomial
+with nonnegative coefficients. For integers u, v, we recall the Gaussian binomial coefficients
+"u
+v
+#
+q
+:=
+
+
+
+(q)u
+(q)v(q)u−v ,
+0 ≤v ≤u,
+0,
+otherwise.
+
+
+===== PAGE 9 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+9
+1
+6
+2
+11
+7
+3
+x
+y
+0
+4
+5
+(1, 4): southeast corner
+of the box 11
+Figure 1. The gap diagram for (a, b) = (4, 5) in the above-diagonal conven-
+tion. The shaded filter is {6, 7, 11}. The gap 11 = 4 · 4 −5 · 1 has coordinates
+(1, 4).
+For 0 ≤v ≤u,
+hu
+v
+i
+q is the inversion generating polynomial of binary words of length u with
+v ones. An inversion is a one preceding a zero. In particular,
+hu
+v
+i
+q ∈Z≥0[q].
+For the next formula, define the extended upper-boundary value
+bnj :=
+
+
+
+
+
+
+
+nj,
+j ∈G,
+N,
+j ∈Γ,
+0,
+j < 0.
+(2.2)
+HJO’s good-traverse factorization is
+"
+N
+n
+#
+q;G
+=
+Y
+g∈G
+"
+bng+b −bng−a
+ng −bng−a
+#
+q
+.
+(2.3)
+This is [13, Lemma 5.9, (5.20), and Remark 6.15], specialized to the gap poset, using the
+symmetry
+hu
+v
+i
+q =
+h u
+u−v
+i
+q to write the selected lower dimension. Visit the gap cells column
+by column in increasing x and, within each column, increasing y. At g, the necessary lower
+predecessor g−a and upper successor g+b have already been visited, or lie on the prescribed
+boundary. Every earlier lower constraint is contained in the lower predecessor, and every
+earlier upper constraint contains the upper successor. This is the “good traverse” property
+used in HJO.
+For n ∈C with nf ≤N, every Gaussian factor has integer entries satisfying
+0 ≤ng −bng−a ≤bng+b −bng−a.
+Therefore, (1.8) is a nonzero polynomial in Z≥0[q]. In Section 3, we will use (2.3) to give an
+explicit combinatorial expansion: at each coordinate, the Gaussian counts a choice of labels
+between two already fixed subsets. The dependence of successive choices is exactly why we
+can’t simply replace the generalized multinomial with an ordinary multinomial. For g ∈G, a
+predecessor g −a cannot belong to Γ. Thus bng−a = ng−a with the zero-extension convention
+used in (1.7).
+
+
+===== PAGE 10 =====
+
+10
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Example (The good traverse for (a, b) = (4, 5)). Reading Figure 1 from left to right, and
+each column from bottom to top, gives 3, 7, 11, 2, 6, 1. The factorization is
+"
+N
+n
+#
+q;G
+=
+"N
+n3
+#
+q
+"N −n3
+n7 −n3
+#
+q
+" N −n7
+n11 −n7
+#
+q
+"n7
+n2
+#
+q
+"n11 −n2
+n6 −n2
+#
+q
+"n6
+n1
+#
+q
+.
+At each box, its lower predecessor and upper successor are either already visited or supplied
+by (2.2).
+2.3. Convergence conventions. All finite identities below are identities of polynomials
+or rational functions in indeterminates. The notation [zN] means coefficient extraction in
+a formal series in z.
+The symmetric-function calculation takes place in Q(q)[[z]].
+The
+determinant calculation takes place in Z[[q]][[z]].
+Both rings embed in Q((q))[[z]].
+Here
+Q((q)) is the field of Laurent series in q with only finitely many negative powers.
+For a fixed vector with nf = m, (1.8) at ambient rank m gives
+PG(n) =
+"
+m
+n
+#
+q;G
+(q)m
+.
+Therefore, PG(n) has a power-series expansion with nonnegative coefficients and no negative
+powers of q. The bound (1.11) limits m for any fixed coefficient of q, and then only finitely
+many vectors can contribute. This gives a direct formal meaning to (1.10). We will apply the
+same principle to the determinant: first bound the data that can contribute to a prescribed
+coefficient, and only then pass to a limit.
+The analytic identity for |q| < 1 follows as well. HJO proves convergence of its sum in this
+disk. Alternatively, the Pochhammer quotients are bounded in absolute value by a constant
+depending on |q|, a, b, while the quadratic bound dominates the polynomial growth in the
+number of vectors. The product in (1.13) converges there because its periodic exponents
+are bounded. Equality of their formal series therefore also gives equality of the analytic
+functions.
+2.4. Conventions used in the two constructions. The proof changes models but not
+the fixed coprime pair. Table 1 gives the conventions at the points where a change could
+otherwise alter a formula.
+The shifts γN in (1.23) have different origins. On the H side, hooks between blocks con-
+tribute κN (Section 3), and the creation-operator calculation adds
+N
+2
+
+to give γN (Section 4).
+On the B side, the cycle construction obtains γN by removing a staircase from each residue
+class (Section 8).
+3. From poset flags to concatenated rational paths
+We express the Gaussian factors as sums over words of order filters and identify their
+weights with dinv of concatenated paths. This proves the equality H = P needed for the
+first branch of Theorem 1.4. We will obtain a combinatorial expansion of the form
+"
+N
+n
+#
+q;G
+=
+X
+D∈([N]
+n )G
+qι(D).
+
+
+===== PAGE 11 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+11
+Model
+Convention and role
+Gap vectors
+Use nj = 0 off G for gap vectors. For bnj, supply missing
+values by (2.2).
+Return paths
+Above the diagonal, with a return after every (a, b) block.
+A filter word is concatenated in reverse order.
+Parking functions
+Above the diagonal, as in Section 3. North labels increase
+up columns, and u marks area.
+Rank graph
+North and east edges have increments +a, −b. The east-
+edge weight uses the ending rank, as in (6.1).
+Cylinders
+Use the outgoing shifts in (1.15). The parameter N bounds
+the largest entry.
+Table 1. Conventions used in the two constructions, listed by model.
+The finite set
+[N]
+n
+
+G and the nonnegative integer statistic ι are defined in Section 3.1. Since
+"
+N
+n
+#
+q;G
+is the cell-counting polynomial of HJO’s poset flag variety (3.8), its torus-fixed points
+and attracting-cell dimensions suggest the required model. We use a purely combinatorial
+definition in which ι counts inversions.
+Section 3.2 verifies the geometric interpretation,
+which is not needed in the rest of the proof.
+We then identify the combined weight Q(n(D)) + ι(D) with the dinv of a single concate-
+nated path, minus the universal shift κN. This is Theorem 3.4.
+3.1. Filter words and the Gaussian expansion. We describe the choices counted by the
+Gaussian factors and assign their inversion weights. Let J (G) be the set of order filters of
+G, including the empty filter. For D = (D1, . . . , DN) ∈J (G)N, put
+n(D) :=
+N
+X
+i=1
+1Di.
+(3.1)
+Fix n ∈C with nf ≤N, and write [N] = {1, . . . , N}, with [0] = ∅.
+We define three
+equivalent models for the finite set
+[N]
+n
+
+G:
+(1) Words of filters {D ∈J (G)N : n(D) = n}.
+(2) Nested subsets {(Sg)g∈G : Sg ⊆[N], |Sg| = ng, Sg ⊆Sh whenever g ⪯h}.
+(3) Order filters U ⊆G × [N] whose slice over g ∈G has ng elements, where [N] has the
+antichain order.
+The bijections are
+Sg = {i : g ∈Di},
+Di = {g : i ∈Sg},
+U = {(g, i) : g ∈Di} = {(g, i) : i ∈Sg}. (3.2)
+The numerical order 1 < · · · < N is used for inversions, not to impose nesting on D1, . . . , DN.
+To define ι, use the word model. For D, E ∈J (G), set
+ι(D, E) := #{g ∈D : g −a /∈D, g /∈E, g + b ∈E ∪Γ}.
+(3.3)
+
+
+===== PAGE 12 =====
+
+12
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+More generally, put
+ι(D) :=
+X
+1≤i<j≤N
+ι(Di, Dj).
+(3.4)
+The inversion statistic recovers the Gaussian factors for each fixed dimension vector.
+Lemma 3.1. For n ∈C with nf ≤N, we have
+"
+N
+n
+#
+q;G
+=
+X
+D∈J (G)N
+n(D)=n
+qι(D).
+(3.5)
+Proof. Use the good traverse from Section 2, with boundary subsets Sg = [N] for g ∈Γ and
+Sg = ∅for g < 0. At gap g, the available choice is Sg−a ⊆Sg ⊆Sg+b with |Sg| = ng. List
+Sg+b \Sg−a in increasing order, marking the selected labels in Sg \Sg−a by one and the others
+by zero. The inversion generating polynomial of this binary word is
+"
+bng+b −bng−a
+ng −bng−a
+#
+q
+.
+Its inversions are exactly the pairs
+i < j,
+i ∈Sg \ Sg−a,
+j ∈Sg+b \ Sg.
+In the subdiagram word these conditions say g ∈Di, g −a /∈Di, g /∈Dj, and g + b ∈
+Dj ∪Γ. Their total is therefore ι(D). Each Gaussian depends on earlier choices only through
+their prescribed cardinalities. Multiplying over the traverse gives (2.3), which proves the
+identity.
+□
+In the (4, 5) example following (2.3), the choice at gap 6 is S6 \ S2 inside S11 \ S2. The
+corresponding factor is
+hn11−n2
+n6−n2
+i
+q. An inversion i < j satisfies 6 ∈Di, 2 /∈Di, 11 ∈Dj, and
+6 /∈Dj. This is the contribution of g = 6 to (3.3).
+The full HJO weight is
+W(D) := Q
+
+n(D)
+
++ ι(D).
+(3.6)
+Multiplying (3.5) by qQ(n) and summing gives
+FN(q) =
+X
+D∈J (G)N
+qW(D).
+(3.7)
+The same argument retains t|n(D)|, or separate variables for each gap coordinate. At q = 1,
+the lemma gives the cardinality of the words with any fixed dimension vector.
+3.2. The geometric meaning of inversions. We interpret the inversion statistic as the
+dimension of an affine cell in HJO’s poset flag variety. For a field k with standard basis
+e1, . . . , eN of kN, and S ⊆[N], write eS = span{ei : i ∈S} ⊆kN. Consider HJO’s poset flag
+variety [13, Sections 5–6]:
+FlG(n; N) = {(Vg)g∈G : Vg ⊆kN,
+dim Vg = ng,
+Vg ⊆Vh (g ⪯h)}.
+(3.8)
+The fixed points of the diagonal torus on FlG(n; N) are precisely the coordinate flags (eSg)g∈G,
+where (Sg)g∈G is a flag of nested subsets in
+[N]
+n
+
+G.
+
+
+===== PAGE 13 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+13
+For a subspace V , let in(V ) be the leading-index set of its reduced column-echelon basis,
+with the smallest nonzero index as the pivot. A subspace with leading set S has basis
+ei +
+X
+j>i
+j /∈S
+cjiej,
+i ∈S.
+The subspaces with in(V ) = S form the orbit of eS under the lower triangular Borel B−.
+This is the B−-Schubert cell in Gr(|S|, N).
+At each step of the good traverse, we choose an intermediate subspace between two pre-
+viously chosen subspaces. The following lemma gives coordinates for this choice when the
+leading-index sets are prescribed.
+Lemma 3.2. Let V−⊆V+ ⊆kN have leading sets S−and S+. For S−⊆S ⊆S+, the
+variety
+{V : V−⊆V ⊆V+,
+in(V ) = S}
+is an affine space of dimension
+#{(i, j) : i ∈S \ S−,
+j ∈S+ \ S,
+i < j}.
+These coordinates vary regularly with the reduced-echelon coordinates of the bounding pair.
+Proof. The Bruhat decomposition for the two-step flag V−⊆V+ reduces the pair to eS−⊆eS+
+by a lower triangular change of basis. A regular unitriangular representative U is explicit:
+its ith column is the reduced basis vector of V−for i ∈S−, that of V+ for i ∈S+ \ S−, and
+ei otherwise. These columns give UeS−= V−and UeS+ = V+. Lower triangular invertible
+maps preserve leading-index sets. For the coordinate pair, the desired subspaces are exactly
+eS−+ span
+
+
+
+
+
+
+
+
+
+ei +
+X
+j∈S+\S
+j>i
+cjiej : i ∈S \ S−
+
+
+
+
+
+
+
+
+
+.
+The displayed coefficients are arbitrary and unique. Applying U gives the assertion. Both
+U −1 and the ensuing unit-pivot echelon reductions are polynomial in the input coordinates,
+so this parametrization is regular in the bounding pair as well.
+□
+Applying this construction along the traverse gives the geometric interpretation of ι.
+Corollary 3.3 (Schubert cell dimension). The stratum of FlG(n; N) with in(Vg) = Sg for ev-
+ery g is an affine space of dimension ι(D). For any fixed λ1 < · · · < λN, λi ∈Z, this stratum
+is the attracting locus of (eSg) for the one-parameter subgroup diag(τ λ1, . . . , τ λN) as τ →0.
+Proof. Extend the boundary subspaces by Vg = 0 for g < 0 and Vg = kN for g ∈Γ. At each
+step of the good traverse, apply Lemma 3.2 to Vg−a ⊆Vg ⊆Vg+b. Its regular parametrization
+gives a trivial affine-space factor over the stratum already constructed.
+The sum of the
+dimensions is the inversion count in Lemma 3.1. The torus multiplies an echelon coefficient
+cji by τ λj−λi, which tends to zero because j > i. Thus its limit is the coordinate flag.
+□
+3.3. Concatenation and the whole-path statistic. We now join the paths associated to
+a filter word and compute the dinv of their concatenation. The southeast boundary of a filter
+D gives a path PD from (0, 0) to (a, b) weakly above the diagonal, with D as its diagram of
+boxes above the path. For a filter word D = (D1, . . . , DN), use the reversed concatenation
+P := PDNPDN−1 · · · PD1.
+(3.9)
+
+
+===== PAGE 14 =====
+
+14
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+It bijects J (G)N with R(N)
+a,b , the above-diagonal paths through every (ka, kb) for 0 ≤k ≤N.
+The reversal is necessary because the inversion statistic retains the order of the filters.
+For an above-diagonal path P of dimensions (aN, bN), let YP be its diagram of boxes
+above the path in the rectangle. For □∈YP, let armP(□) count the boxes to its right in the
+same row, and let legP(□) count those below it in the same column. Neither count includes
+□itself. Define
+dinv(P) := #{□∈YP : b armP(□) ≤a(legP(□)+1),
+a legP(□) < b(armP(□)+1)}. (3.10)
+In other words, dinv(P) counts boxes whose “hook slope” interval (leg /(arm +1), (leg +1)/ arm]
+contains the diagonal slope b/a, where the upper endpoint is treated as ∞if arm = 0. This
+is the unlabelled rational dinv statistic and the choice of the nonstrict inequality follows
+the convention of [3, Algorithm 6.1(3), p. 21].
+The nonstrict inequality matters in the
+noncoprime rectangle when N > 1.
+In the coprime case N = 1, endpoint equality is
+excluded, so this matches the ordinary dinv [12, Section 1.2], except that arm and leg
+are interchanged because our horizontal gap increments are b rather than a there. Recall
+κN = (a + b −1)
+N
+2
+
+.
+The combined quadratic and inversion weight has the following interpretation on the entire
+concatenation.
+Theorem 3.4. For D = (D1, . . . , DN) ∈J (G)N and P = PDN · · · PD1 as in (3.9), we have
+dinv(P) = κN + W(D),
+(3.11)
+area(P) = Nδ −
+N
+X
+i=1
+|Di|.
+(3.12)
+The area identity follows by addition over the blocks, each of which has area δ −|Di|. For
+the dinv identity, we must also count hooks between different blocks. Figure 2 shows the
+concatenation and the local boundary change used in the proof.
+6
+11
+7
+11
+0
+(a, b)
+(2a, 2b)
+PEPD, D = {6, 7, 11}, E = {11}
+(a, b) = (4, 5)
+g + d
+g + a
+g + b
+g
+NE
+g + d
+g + a
+g + b
+g
+EN
+vertical rank: g + b 7→g
+horizontal rank: g + a 7→g
+Figure 2. The reversed concatenation for the word (D, E). The light rectan-
+gle contains its ab cross-block boxes, and darker boxes are internal to the two
+blocks. Adding a box of southeast rank g changes NE to EN and gives the
+boundary-rank changes on the right.
+
+
+===== PAGE 15 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+15
+Proof. The rank of a horizontal step is the rank of its east endpoint. The rank of a vertical
+step is the rank of its south endpoint. For a box □with southeast coordinates (x, y), the
+vertical step at the end of its arm starts at (x + armP(□), y). The horizontal step at the end
+of its leg ends at (x, y −legP(□)). Write v(□) and h(□) for these two step ranks. Since the
+rank is ay −bx,
+v(□) −h(□) = a legP(□) −b armP(□),
+□is counted in (3.10)
+⇐⇒
+−a ≤v(□) −h(□) < b.
+(3.13)
+The horizontal step precedes the vertical step. Conversely, every such ordered pair determines
+one box. Figure 3 records this correspondence.
+□
+armP (□)
+legP (□)
+vertical rank v
+(x + armP (□), y)
+horizontal rank h
+(x, y −legP (□))
+(x, y)
+Figure 3. The hook of an above-path box. Its arm extends rightward and
+its leg downward. The southeast corner is (x, y). The horizontal step precedes
+the vertical step.
+We encode boundary ranks by Laurent series, using the technique of [13, Lemma 6.16]. Its
+basic generating identity is
+Γ(T) :=
+X
+g∈Γ
+T g =
+1 −T ab
+(1 −T a)(1 −T b),
+(3.14)
+see for instance [5]. For completeness, every semigroup element has a unique representation
+au + bv with u ≥0 and 0 ≤v < a. Summing these monomials proves the formula. For this
+proof write D(T) = P
+g∈D T g and E(T) = P
+g∈E T g. Use the coefficient pairing
+⟨T r, T s⟩= 1r=s,
+⟨T rA, B⟩= ⟨A, T −rB⟩.
+(3.15)
+At least one argument in every pairing below is a Laurent polynomial.
+Therefore, each
+pairing uses only finitely many coefficients. For any Laurent polynomial A(T), the adjoint
+of multiplication by A(T) is multiplication by A(T −1).
+Let VD and HD be the multisets of vertical south-endpoint and horizontal east-endpoint
+ranks of PD. Their generating polynomials are
+VD(T) :=
+X
+v∈VD
+T v,
+HD(T) :=
+X
+h∈HD
+T h.
+We suppress (T) in VD, HD when there is no ambiguity. The path of the empty filter has
+V0 = 1 −T ab
+1 −T a ,
+H0 = 1 −T ab
+1 −T b .
+
+
+===== PAGE 16 =====
+
+16
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Adding a box of rank g changes NE to EN, as in Figure 2. Its vertical rank changes from
+g + b to g, and its horizontal rank from g + a to g. Hence
+VD = V0 + (1 −T b)D(T),
+HE = H0 + (1 −T a)E(T).
+(3.16)
+By (3.13), the cross-block contribution to dinv(PEPD) is
+C(D, E) =
+X
+v∈VD, h∈HE
+1−a≤v−h<b = ⟨VD, LHE⟩,
+L =
+b−1
+X
+r=−a
+T r = T −a −T b
+1 −T
+.
+(3.17)
+The same count applies to each ordered pair of blocks, even when they are not adjacent.
+Therefore, we have
+dinv(PDN · · · PD1) =
+N
+X
+i=1
+dinv(PDi) +
+X
+i<j
+C(Di, Dj).
+(3.18)
+Indeed, for i < j, the block PDj occurs before PDi in (3.9). Every horizontal step of PDj
+therefore precedes every vertical step of PDi.
+Translation by (ka, kb) preserves the rank
+ay −bx, so the contribution is C(Di, Dj) regardless of the distance between the blocks.
+Expanding (3.16) expresses C(D, E) as a constant, two linear terms, and a bilinear term.
+We compute them in this order.
+The constant term.
+Since H0 = (1 −T a)Γ(T), adjointness gives ⟨V0, LH0⟩= ⟨(1 −
+T −a)L(T −1)V0, Γ(T)⟩. Cancelling the geometric factors yields
+⟨V0, LH0⟩= ⟨(T ab −1)1 −T −(a+b)
+1 −T −1
+, Γ(T)⟩,
+where the right-hand side is a pairing of a Laurent polynomial with a series. Expanding the
+geometric sum, the terms of the first argument with nonnegative exponents are
+−1 + (T ab−a−b+1 + · · · + T ab).
+Since max G = f = ab −a −b, all these terms contribute to the pairing with Γ(T), so
+⟨V0, LH0⟩= a + b −1.
+The linear terms. Adjointness and cancellation of the finite geometric sums give
+⟨(1 −T b)D, LH0⟩=
+*
+D, (T ab −1)
+d
+X
+k=1
+T −k
++
+,
+⟨V0, L(1 −T a)E⟩=
+*
+(T ab −1)
+d−1
+X
+k=0
+T −k, E
++
+.
+The first Laurent polynomial has exactly one term supported on [1, f], namely T f. The
+second has no term supported on [1, f]. Since D, E are supported in [1, f], the linear contri-
+butions are 1D(f) and 0.
+The bilinear term. We define the polynomial
+K(T) :=
+X
+s∈Z
+K(s)T s = (1 −T a)(1 −T b)
+1 −T
+.
+Adjointness gives
+⟨(1 −T b)D(T), L(1 −T a)E(T)⟩= ⟨D(T), K(T)(1 −T −d)E(T)⟩.
+
+
+===== PAGE 17 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+17
+Combining the constant, linear, and bilinear terms gives
+C(D, E) = a + b −1 + 1D(f) + ⟨D(T), K(T)(1 −T −d)E(T)⟩.
+(3.19)
+We now compare this expression with W(D).
+By bilinear expansion and the identity
+Q(1D) = dinv(D) from [12, Theorem 1.1], we have
+Q(1D1 + · · · + 1DN) =
+N
+X
+i=1
+dinv(PDi) +
+X
+i<j
+2B(Di, Dj),
+where
+2B(D, E) :=
+X
+g,h∈G
+(K(g −h) + K(h −g)) 1D(g)1E(h).
+Recall (3.4), (3.6), and (3.18). By cancelling the contribution of PN
+i=1 dinv(PDi) and κN =
+N
+2
+
+(a + b −1), the goal identity (3.11) reduces to a pairwise identity
+1D(f) + ⟨D(T), K(T)(1 −T −d)E(T)⟩= 2B(D, E) + ι(D, E).
+(3.20)
+To prove this identity, first note that
+2B(D, E) = ⟨D(T), (K(T) + K(T −1))E(T)⟩.
+On the other hand, the definition gives
+ι(D, E) =
+X
+g∈G
+(1D(g) −1D(g −a))(b1E(g + b) −b1E(g)),
+b1E = 1E + 1Γ.
+Observe that the sum can be extended to Z without change: if g < 0, then the first factor
+vanishes, and if g ∈Γ, then the second factor vanishes. As a result, we have
+ι(D, E) =
+X
+g∈Z
+(1D(g) −1D(g −a))(b1E(g + b) −b1E(g))
+= ⟨(1 −T a)D(T), (T −b −1)(E(T) + Γ(T))⟩.
+Polynomial arithmetic with adjointness gives
+ι(D, E) = ⟨D(T), T f −T −(a+b)⟩−⟨D(T), (1 −T −a)(1 −T −b)E(T)⟩
+= 1D(f) −⟨D(T), (1 −T −a)(1 −T −b)E(T)⟩,
+where the last equality uses D ⊆G. Finally, we have
+K(T −1) = −T 1−dK(T),
+(1 −T −a)(1 −T −b) = T −d(1 −T)K(T).
+Therefore, we have
+K(T) + K(T −1) −(1 −T −a)(1 −T −b) = K(T)(1 −T −d).
+Substitution proves (3.20). Combining this with (3.18) proves (3.11).
+□
+Summing the pointwise identity gives the return-path model, with the area statistic re-
+taining the variable t.
+Corollary 3.5. For every N ≥0, we have
+qκNFN(q) =
+X
+P∈R(N)
+a,b
+qdinv(P),
+(3.21)
+Na,b;N(q, t) = q−κNtNδ
+X
+P∈R(N)
+a,b
+qdinv(P)t−area(P).
+(3.22)
+
+
+===== PAGE 18 =====
+
+18
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Proof. Multiply the fixed-vector identity (3.5) by qQ(n)t|n|, sum over n, and apply Theo-
+rem 3.4. Setting t = 1 gives (3.21).
+□
+In the notation of (1.27), the first identity is PN = qκNFN. Since γN = κN +
+N
+2
+
+, it gives
+H (z; q) = P(z; q).
+(3.23)
+4. A scalar homomorphism from symmetric functions
+To prove the q-difference equation for P, we construct an algebra homomorphism Φ from
+symmetric functions to Q(q). In Section 5, its values on two symmetric functions will give
+the polynomials PN(q) and AN(q).
+We use the slope operators of Bergeron–Garsia–Leven–Xin [3]. Their values are initially
+operators over Q(q, u). Evaluation on 1 becomes multiplicative only after a regular special-
+ization at u = 1, which we prove below. The source locators for BGLX and Mellit refer to
+arXiv versions 2 and 1, respectively. Symmetric-function conventions follow [18, Chapter I,
+Sections 2–4].
+4.1. Symmetric functions and the slope homomorphism. We recall the plethystic
+conventions and BGLX operators needed to define the slope homomorphism Θa,b. Let X :=
+x1 + x2 + · · · denote a formal alphabet, and set pk[X] := P
+i xk
+i . The ring of symmetric
+functions over our coefficient field is
+Λ := Q(q, u)[p1, p2, . . .],
+deg pk := k.
+Each of its elements has bounded degree and hence is a polynomial in finitely many power
+sums. Define the complete and elementary symmetric functions by
+HX(v) :=
+X
+n≥0
+hn[X]vn = exp
+
+X
+k≥1
+pk[X]vk
+k
+
+,
+(4.1)
+EX(v) :=
+X
+n≥0
+en[X]vn = exp
+
+X
+k≥1
+(−1)k−1pk[X]vk
+k
+
+.
+(4.2)
+Set hn = en = 0 for n < 0 and h0 = e0 = 1. The Schur basis is given by sλ := det(hλi−i+j),
+with determinant size at least the number of nonzero parts of λ. In particular s(n) = hn and
+s(1n) = en.
+The variables q, u will be the dinv and area parameters. The HJO variable t in (3.22) is
+separate. For plethystic substitution, use the alphabet algebra
+R = Q(q, u)[p1, p2, . . .][z, z−1].
+For each j ≥1, define the Q-algebra homomorphism ψj : R →R by
+ψj(q) = qj,
+ψj(u) = uj,
+ψj(z) = zj,
+ψj(pk) = pjk.
+We write pj[E] = ψj(E) for E ∈R, identifying the alphabet X with p1. Thus pj[X] = pj,
+whereas pj[2] = 2, pj[q] = qj, and pj[−E] = −pj[E]. The maps ψj fix Q, not Q(q, u).
+If f = P
+λ cλ(q, u)pλ ∈Λ, then its value on E is
+f[E] =
+X
+λ
+cλ
+Y
+i
+pλi[E].
+
+
+===== PAGE 19 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+19
+We let M = (1 −q)(1 −u). These conventions give
+pj[X/(1 −q)] =
+pj
+1 −qj ,
+pj[M/z] = (1 −qj)(1 −uj)z−j.
+For example, we have
+p2[X −(1 −q−1)/z] = p2 −(1 −q−2)z−2.
+These are the standard plethystic conventions [11, Chapter 1, Plethystic Notation]. Each
+alphabet substitution below is a finite expression in R. Multiplication by HX(z) or EX(−z)
+gives an ordinary formal Laurent series, in which we extract coefficients. The variable v in
+(4.1)–(4.2) is an ordinary series variable, not part of a plethystic argument.
+We next introduce the operators that allow the shuffle theorem to be applied.
+Their
+recursion is also needed later to prove regularity at u = 1. BGLX’s basic operators are
+Dnf[X] := [zn] (f[X + M/z]EX(−z)) ,
+n ≥0.
+(4.3)
+The operator D0 is already complicated; see (4.8). An operator product means composition,
+and [P, Q] = PQ −QP. Coefficient extraction in (4.3) is finite on each input: the plethysm
+is Laurent polynomial in z, making the series before coefficient extraction a Laurent series
+of z with coefficients in Λ. The operator Dn raises homogeneous degree by n.
+We now define the operators needed in the proof. They are Qm,n, (m, n) ∈(Z≥0 × Z≥1) ∪
+{(1, 0)}. We start with the leftmost two columns
+Q1,n := Dn
+(n ≥0),
+Q0,nf := Unf
+(n ≥1),
+where
+Un[X; q, u] :=
+qu
+qu −1hn
+"1 −qu
+qu
+X
+#
+.
+(4.4)
+Therefore, Q0,n is multiplication by Un, starting with U1 = −e1 and U2 = ((qu −1)p2
+1 −(qu +
+1)p2)/(2qu). This is the vertical-axis normalization of [3, Algorithm 3.1 and Remark 5.1].
+For m, n ≥1, we say (m, n) = (m′′, n′′)+(m′, n′) is a split, written Split(m, n) = (m′′, n′′)+
+(m′, n′), if
+m = m′ + m′′, n = n′ + n′′, m′, n′, m′′, n′′ ≥0,
+det
+"
+m
+n
+m′
+n′
+#
+= mn′ −nm′ = gcd(m, n).
+It follows that gcd(m′, n′) = gcd(m′′, n′′) = 1. In other words, we pick a splitting point
+(m′′, n′′) strictly below the diagonal from (0, 0) to (m, n) that is as close as possible to the
+diagonal. If m, n ≥1 are coprime, then the split is unique. For example,
+Split(m, 1) = (1, 0) + (m −1, 1)
+(m ≥1),
+Split(1, n) = (1, n −1) + (0, 1)
+(n ≥1).
+If m, n > 1, then 0 < m′, m′′ < m and 0 < n′, n′′ < n. If gcd(m, n) = k > 1, then the split is
+not unique; we can pick the splitting point from any coprime block, for example, (6, 10) has
+the two splits (2, 3) + (4, 7) and (5, 8) + (1, 2). Concretely, for gcd(m, n) = 1, the splits of
+(km, kn) are
+Splitj(km, kn) = ((j−1)m+m′′, (j−1)n+n′′)+((k−j)m+m′, (k−j)n+n′),
+1 ≤j ≤k.
+Definition 2.1 and Theorem 5.1 of [3] show Qm,n, m, n ≥1 are well defined recursively by
+Qm,n := [Qm′,n′, Qm′′,n′′]
+M
+,
+m, n ≥1, Split(m, n) = (m′′, n′′) + (m′, n′)
+(4.5)
+
+
+===== PAGE 20 =====
+
+20
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+with boundary cases Q0,1 and Q1,0 already defined. The content of the well-definedness is the
+following. For coprime m, n ≥1, the split is unique. The boundary case gives a recursive
+algorithm to define Qm,n for coprime m, n ≥1. This recursively defines Q1,n, and its value
+is Q1,n = Dn by [3, (4.9)(ii)].1 For non-coprime m, n ≥1, Theorem 5.1 of [3] shows that the
+right-hand side of (4.5) is independent of the choice of the split. Thus, we may define Qm,n
+using any split and the already defined coprime operators. Theorem 5.1 of [3] also shows
+collinear operators commute, namely, we have
+[Qkm,kn, Qk′m,k′n] = 0
+k, k′, m, n ≥1.
+From the definitions above, all operators Qm,n, (m, n) ∈(Z≥0 ×Z≥1)∪{(1, 0)} are generated
+by scalar multiplications by Un, the operator D0, and the operation (P, Q) 7→[P, Q]/M. The
+operator Qm,n raises homogeneous degree by n.
+The symmetric functions U1, U2, . . . freely generate Λ as a Q(q, u)-algebra; see Lemma 4.3.
+Collinear commutativity gives the Q(q, u)-algebra homomorphism
+Θa,b : Λ −→EndQ(q,u)(Λ),
+Θa,b(Un) := Qna,nb.
+This is the construction in [3, Algorithm 3.1]. We write Θ = Θa,b when the pair is understood.
+The map fixes Q(q, u), and Θ(f) is a Q(q, u)-linear operator on symmetric functions. If f is
+homogeneous of degree N, then Θ(f) raises degree by bN.
+4.2. A differential-operator argument at u = 1. We will show that for a symmetric
+function f ∈Q(q)[p1, p2, . . . ], the operator Θ(f) is regular at u = 1 and specializes to a
+multiplication operator (which forces the multiplier to be its value on 1). We will interpret
+any operator we encounter as a differential operator in the pj variables, so it is a multiplication
+operator if and only if its differential order is zero. The difficulty is that the recursion (4.5)
+requires division M = (1 −q)(1 −u), which vanishes at u = 1.
+Put ℏ:= 1 −u. We embed Q(q, u) into Q(q)[[ℏ]][ℏ−1]; an element of Q(q, u) is regular if
+it is in Q(q)[[ℏ]], i.e., its Laurent expansion in ℏhas no negative powers. It would suffice
+at the end to know that the constant term of each operator has differential order zero. To
+prove this through the recursion, we keep track of the order of every coefficient.
+The derivatives arise from the ordinary Taylor formula in the power sums. Let
+∆j := pj[M/z]/ℏ= (1 −qj)
+
+1 −(1 −ℏ)j
+z−j/ℏ= j(1 −qj)z−j + O(ℏ);
+in particular, it is regular. For f = f(p1, p2, . . . ) ∈Q(q)[p1, p2, . . . ], the substitution f[X +
+M/z] is given by
+f[X + M/z] = f(p1[X + M/z], p2[X + M/z], . . . ) = f(p1 + ℏ∆1, p2 + ℏ∆2, . . . )
+By the Taylor expansion for the polynomial f(p1 + ℏ∆1, p2 + ℏ∆2, . . . ) in p1, p2, . . . , we have
+f[X + M/z] =
+X
+β
+∆β
+β! Dβf,
+∆β :=
+Y
+j≥1
+∆
+βj
+j ,
+Dβ =
+Y
+j
+(ℏ∂
+∂pj
+)βj,
+β! :=
+Y
+j≥1
+βj!.
+(4.6)
+Here the sum ranges over β with finite support. We note that the sum is finite for each f.
+Consider the Rees algebra R generated over Q(q)[[ℏ]] by multiplication by the pj and the
+operators ℏ∂/∂pj, allowing locally finite sums and coefficientwise formal expansions in ℏ. It
+1BGLX take Q1,n = Dn as a boundary definition in [3, (2.5) and Definition 2.1], rather than defining it
+recursively. Since Split(1, n) = (1, n −1) + (0, 1) and Q0,1 = −e1, the consistency between the boundary
+definition and the recursive definition is equivalent to [Dn−1,e1]
+M
+= Dn, which is [3, (4.9)(ii)].
+
+
+===== PAGE 21 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+21
+acts on Q(q)[p1, p2, . . . ][[ℏ]]. At each power of ℏ, only finitely many differential monomials
+act nontrivially on a fixed polynomial input. With the brackets understood in this completed
+sense, we write
+R = Q(q)[[ℏ]][p1, p2, . . . ][ℏ∂/∂p1, ℏ∂/∂p2, . . . ].
+(4.7)
+Recall the definition of Dn from (4.3). Since EX(−z) is regular in ℏ, and the Dβ-coefficient
+of the operator f 7→f[X + M/z] is regular by (4.6), we conclude that Dn ∈R.
+Remark. The ring R can be characterized by an order bound. Write P = P
+r≥0 ℏrPr, where
+each Pr is a polynomial-coefficient differential operator in the variables p1, p2, . . . . Then
+P ∈R if and only if Pr has differential order at most r for every r. For example, truncating
+(4.6) up to the ℏ1 coefficients gives
+f[X + M/z] = f + ℏ
+X
+j≥1
+j(1 −qj)z−j ∂f
+∂pj
++ O(ℏ2).
+Since EX(z) = P
+j≥0 ejzj, definition (4.3) now gives
+Dn = (−1)nen + ℏ
+X
+j≥1
+j(1 −qj)(−1)n+jen+j
+∂
+∂pj
++ O(ℏ2).
+(4.8)
+The constant term has no differential order, and the ℏ1 term only has the first differential,
+as is expected from the fact Dn ∈R.
+Recall that the definition (4.5) for Qm,n requires the operation (P, Q) 7→[P, Q]/M.
+Lemma 4.1. The ring R is closed under the operation
+(P, Q) 7−→[P, Q]
+M
+.
+Every element of R specializes at u = 1 to multiplication by its value on the seed 1.
+Proof. The generators commute modulo ℏR, since [ℏ∂/∂pi, pj] = ℏδij and the remaining
+pairs commute. For the allowed sums and formal expansions, the product rule gives the
+same conclusion: the coefficient of ℏr in [P, Q] has differential order at most r −1 for r ≥1,
+and its constant coefficient is zero. In particular, for any P, Q ∈R, [P, Q] ∈ℏR. Since
+M = (1 −q)ℏand 1 −q is invertible in Q(q)[[ℏ]], this proves the first assertion. In addition,
+for P ∈R, the ℏ= 0 specialization of its action P|u=1 is a multiplication operator by the
+order bound, say P|u=1g = fg. Testing with g = 1 gives f = P|u=11, proving the second
+assertion.
+□
+The closure statement now propagates regularity from the boundary operators through
+the recursive slope construction.
+Lemma 4.2. Every operator Qm,n with (m, n) ∈(Z≥0 × Z≥1) ∪{(1, 0)} belongs to R. In
+particular, we have Θa,b(Un) ∈R for n ≥1.
+Proof. For the boundary cases, we have argued that Q1,n = Dn ∈R. Note that Un is regular
+at u = 1: a direct substitution gives
+Un[X; q, 1] :=
+q
+q −1hn
+"1 −q
+q
+X
+#
+∈Q(q)[p1, p2, . . . ].
+(4.9)
+Therefore, we have Q0,n ∈R. Because any Qm,n is generated from these boundary cases via
+the operation (P, Q) 7→[P, Q]/M, it is in R by Lemma 4.1.
+□
+
+
+===== PAGE 22 =====
+
+22
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+We also need that expressing a symmetric function in the generators Un doesn’t introduce
+a pole.
+Lemma 4.3. As algebras, we have Q(q)[[ℏ]][p1, p2, . . . ] = Q(q)[[ℏ]][U1, U2, . . . ].
+Proof. By (4.1), we have
+qu
+qu −1 +
+X
+n≥1
+Un[X]vn =
+qu
+qu −1
+X
+n≥0
+hn
+"1 −qu
+qu
+X
+#
+vn =
+qu
+qu −1 exp
+
+X
+k≥1
+pk
+h
+1−qu
+qu X
+i
+k
+vk
+
+
+=
+qu
+qu −1 exp
+
+X
+k≥1
+(q−ku−k −1)pk [X]
+k
+vk
+
+,
+and inversely, we have
+X
+k≥1
+(q−ku−k −1)pk [X]
+k
+vk = log
+ 
+1 + qu −1
+qu
+∞
+X
+n=1
+Un[X]vn
+!
+.
+All the coefficients involved in the two equations above are regular and nonvanish-
+ing at u = 1.
+Hence, direct expansion gives explicit transition polynomials, showing
+pk ∈Q(q)[[ℏ]][U1, . . . , Uk] and Un ∈Q(q)[[ℏ]][p1, . . . , pk].
+□
+We now prove the main proposition on the u = 1 specialization. A related multiplication
+specialization for Neguţ operators appears in [6, Lemma 4.6], with q = 1 in that paper’s
+notation.
+Proposition 4.4. For every symmetric function f whose coefficients are regular at u = 1,
+Θa,b(f) is regular there and
+Θa,b(f)
+
+u=1 = multiplication by
+
+Θa,b(f)1
+
+u=1.
+(4.10)
+In particular, (Θ(f)1)u=1 is multiplicative in f.
+Proof. Since f ∈Q(q)[[ℏ]][p1, p2, . . . ] by assumption, we have f ∈Q(q)[[ℏ]][U1, U2, . . . ] by
+Lemma 4.3. Because Θa,b(Un) ∈R by Lemma 4.2, Θa,b is a Q(q, u)-algebra homomorphism,
+and R is a Q(q)[[ℏ]]-algebra, it follows that Θa,b(f) ∈R. The proof is thus complete by the
+second part of Lemma 4.1.
+□
+4.3. The scalar algebra homomorphism. We combine multiplication specialization with
+the following scalar evaluation. Define the Q(q, u)-algebra homomorphism
+ε : Λ −→Q(q, u),
+ε(pk) = (−1)k−1.
+(4.11)
+In Section 5.5,
+we will use its Schur-coefficient interpretation.
+For homogeneous
+f ∈Q(q)[p1, p2, . . .] of degree N, put
+Φ(f) := (−1)N(b+1)ε((Θa,b(f)1)|u=1) ,
+(4.12)
+and extend linearly across degrees. The specialization is well defined by Proposition 4.4.
+Here u = 1 means taking the constant coefficient of the regular ℏ-expansion, not inserting
+u = 1 into an uncancelled commutator.
+The multiplication specialization allows us to pass from commuting operators to a multi-
+plicative scalar evaluation.
+Proposition 4.5. The map Φ : Q(q)[p1, p2, . . .] →Q(q) is a unital Q(q)-algebra homomor-
+phism.
+
+
+===== PAGE 23 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+23
+Proof. The map Θ is an algebra homomorphism into commuting operators. After special-
+ization, each operator is multiplication by its value on 1, by Proposition 4.4. Consequently
+f 7→(Θ(f)1)|u=1 is an algebra homomorphism into symmetric functions.
+The map ε is
+multiplicative, and the sign (−1)N(b+1) is multiplicative in the degree. The unit and the
+coefficient field are fixed.
+□
+5. The q-difference equation for return paths
+We use the homomorphism Φ to prove P(qz; q) = A (−z; q)P(z; q). We first derive this
+equation from two evaluations of Φ, then prove those evaluations using the compositional
+shuffle theorem.
+5.1. The two symmetric-function inputs. With [z] := [z1], define the first creation
+operator
+C1f[X] := [z]
+
+f[X −(1 −q−1)/z]HX(z)
+
+.
+(5.1)
+A composition α = (α1, . . . , αℓ) |= N is an ordered list of positive integers summing to N.
+For r ≥1, the general creation operator is
+Crf[X] := (−q)1−r[zr]
+
+f[X −(1 −q−1)/z]HX(z)
+
+,
+Cα := Cα1 · · · Cαℓ.
+In particular, C(1N)1 = CN
+1 1 is repeated application of C1 on the seed 1. We have an identity
+eN = P
+α|=N Cα1 [3, (1.6)]. The next proposition identifies the path generating functions
+PN(q) and AN(q) as images of these symmetric functions under Φ.
+Proposition 5.1. For every N ≥0, we have
+Φ(CN
+1 1) = PN(q),
+Φ(eN) = AN(q).
+(5.2)
+We defer the proof to Section 5.5; it uses the compositional shuffle theorem. We first use
+the two evaluations to derive the required functional equation.
+5.2. The repeated first creation operator. In degree two, (5.1) gives
+C2
+11 = p2
+1 −(1 −q−1)h2[X] = 1 + q−1
+2
+p2
+1 −1 −q−1
+2
+p2.
+The general formula below computes CN
+1 1. Its power of q will be what accounts for the
+normalization of P.
+Lemma 5.2. For all N ≥0, we have
+CN
+1 1 = q−(N
+2)(q)NhN[X/(1 −q)].
+(5.3)
+Proof. For N = 0, both sides are 1. To proceed inductively, we first compute C1hN−1[X/(1−
+q)]. For any alphabet X = x1+x2+. . . , consider the generating series H[X] = P∞
+n=0 hn[X] =
+Q∞
+i=1(1 −xi)−1, so that HX(v) = H[Xv], where v is viewed as a monomial alphabet, that is,
+pj[v] := vj. We have H[X + Y ] = H[X]H[Y ] by (4.1).
+
+
+===== PAGE 24 =====
+
+24
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Let f[X] =
+P
+N≥0 hN[X/(1 −q)]vN = H[Xv/(1 −q)], viewed as a formal series in v.
+Applying (5.1) to f[X] coefficientwise in v gives the following computation:
+C1f[X] = [z]
+ 
+H
+"(X −(1 −q−1)/z)v
+1 −q
+#
+H[Xz]
+!
+= [z]
+ 
+H
+" Xv
+1 −q + vq−1z−1
+#
+H[Xz]
+!
+= [z]
+ 
+H
+" Xv
+1 −q
+#
+H[vq−1z−1]H[Xz]
+!
+= H
+" Xv
+1 −q
+#
+· [z]
+HX(z)
+1 −v/(qz)
+= H
+" Xv
+1 −q
+# X
+j≥0
+q−jhj+1[X]vj = H
+" Xv
+1 −q
+#
+· q
+v(H[Xv/q] −1)
+= q
+v
+ 
+H
+" Xv
+1 −q + Xv
+q
+#
+−H
+" Xv
+1 −q
+#!
+= q
+v
+ 
+H
+"
+Xv
+q(1 −q)
+#
+−H
+" Xv
+1 −q
+#!
+.
+The computation above is coefficientwise in v, so before coefficient extraction of z, it is
+necessary to work in the iterated Laurent series ring Q(q)[p1, p2, . . . ]((z))((v)), with z and v
+in this order. In particular, v/z is topologically nilpotent, so the only correct expansion of
+1/(1 −v/(qz)) is P
+j≥0(v/(qz))j. For N ≥1, comparing coefficients of vN−1 gives
+C1hN−1[X/(1 −q)] = q1−N(1 −qN)hN[X/(1 −q)].
+Iterating this identity proves (5.3).
+□
+Applying Proposition 5.1 gives
+Φ(hN[X/(1 −q)]) = q(N
+2)PN(q)
+(q)N
+.
+(5.4)
+5.3. From multiplicativity to the scalar equation. Extend Φ coefficientwise to formal
+series in z, fixing z. Equation (5.4) and Proposition 5.1 give
+P(z; q) = Φ
+
+X
+N≥0
+hN[X/(1 −q)]zN
+
+,
+A (z; q) = Φ
+
+X
+N≥0
+eN[X]zN
+
+.
+(5.5)
+We can therefore apply Φ to the exponential expressions (4.1)–(4.2). Writing rk = Φ(pk)
+and using multiplicativity yields
+P(z; q) = exp
+
+X
+k≥1
+rkzk
+k(1 −qk)
+
+,
+(5.6)
+A (z; q) = exp
+
+X
+k≥1
+(−1)k−1rkzk
+k
+
+.
+(5.7)
+Both expressions are formal in z over Q(q), so every coefficient uses only finitely many terms.
+Comparing these two exponentials at z and at qz produces the promised q-difference
+equation for the return-path series.
+Theorem 5.3. The return-path series (1.27) satisfies
+P(qz; q) = A (−z; q)P(z; q),
+P(0; q) = 1.
+(5.8)
+
+
+===== PAGE 25 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+25
+Proof. Subtract the logarithm of (5.6) from its value at qz:
+X
+k≥1
+rk(qk −1)zk
+k(1 −qk)
+= −
+X
+k≥1
+rkzk
+k
+= log A (−z; q).
+Exponentiation proves the result.
+□
+By (3.23), the same equation holds for H .
+Therefore, its coefficients are the GN of
+(1.25). Substituting GN = qγNFN/(q)N in that recurrence, multiplying by (q)N, and using
+(q)N/(1 −qN) = (q)N−1 gives
+qγNFN(q) =
+N
+X
+k=1
+(−1)k+1Ak(q)qγN−kFN−k(q)(q)N−1
+(q)N−k
+(N ≥1).
+(5.9)
+The quotient is a finite product, so every summand is a polynomial.
+Remark. For N = 1, (5.9) says F1 = A1, the area/dinv symmetry of the rational q, t-Catalan
+numbers.
+For N > 1, the right side contains terms of degree below γN, but their sum
+is divisible by qγN. The symmetric-function proof establishes this divisibility. Section 5.6
+illustrates the cancellation at N = 2.
+5.4. Parking functions and the shuffle input. We turn to the proof of Proposition 5.1.
+The required external input is the compositional rational shuffle identity formulated in [3,
+(3.7)] and proved in [19, Section 6]. Fix N ≥1, and put m = aN and n = bN. If the ith
+north step starts at (xi, i −1), its rank is
+Ri := m(i −1) −nxi +
+xi
+m + 1.
+(5.10)
+The ranks are distinct. The perturbation separates equal integral ranks without reversing
+unequal ones, and ranks increase up each column. Order the north steps by their ranks
+ρ1 < · · · < ρn. The rank window of P is
+W(P) := {(i, j) : 1 ≤i < j ≤n,
+ρj −ρi < m},
+max tdinv(P) := |W(P)|.
+(5.11)
+A parking function π on a path P ∈Dm,n is a labelling of north steps by 1, . . . , n that is
+increasing from bottom to top in each column. For a parking function π on P, let wi be the
+label of the step of rank ρi. Its decreasing-rank reading word is σπ = (wn, . . . , w1), and its
+inverse descent set is
+ides(π) := {r ∈{1, . . . , n −1} : r + 1 precedes r in σπ}.
+Define its temporary dinv by
+tdinv(π) := #{(i, j) ∈W(P) : wi < wj}.
+(5.12)
+Therefore, tdinv(π) ≤max tdinv(P) directly from the definition. Equivalently, if R(r) is the
+rank of the step labelled r, this counts r < s with R(r) < R(s) < R(r) + m.
+On each P, there is a distinguished rank-labelled parking function πrk
+P that assigns label i
+to the step of rank ρi. It is legal because ranks increase up each column. Its reading word
+is (n, n −1, . . . , 1), and
+ides(πrk
+P ) = {1, . . . , n −1},
+tdinv(πrk
+P ) = |W(P)|.
+(5.13)
+This proves that (5.11) is the maximum temporary dinv among all legal labellings, justifying
+the notation. Moreover, πrk
+P is the unique labelling with full inverse descent set, since that
+set forces the reading word to be (n, n −1, . . . , 1).
+
+
+===== PAGE 26 =====
+
+26
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+For a parking function π with underlying path Pπ, set
+dinv(π) := dinv(Pπ) + tdinv(π) −max tdinv(Pπ).
+(5.14)
+In particular, dinv(πrk
+P ) = dinv(P). Here dinv(P) is the arm-leg count (3.10). These are
+the statistics of [3, Algorithm 6.1], with u in place of its area parameter t. See also [11] for
+background.
+Example (A parking function with partial inverse descent set). Take (a, b, N) = (2, 3, 2)
+and the path P = NNENENNENE in the 4 × 6 rectangle. Label its north steps in chronological
+order by 1, 4, 2, 3, 6, 5. The labels increase within each column. Figure 4 and Table 2 show
+the path and its perturbed ranks.
+1
+4
+2
+3
+6
+5
+0
+4
+6
+Reading word: 6, 4, 5, 2, 3, 1
+ides(π) = {1, 3, 5}
+area(P) = 0, dinv(P) = 8
+tdinv(π) = 10, max tdinv(P) = 12
+dinv(π) = 6
+Figure 4. An above-diagonal parking function. The north-step labels are
+written to the left of the corresponding steps. The shaded Ferrers diagram has
+eight boxes, all counted by dinv(P).
+North step i
+Foot (xi, i −1)
+Label
+Rank Ri
+Rank index
+1
+(0, 0)
+1
+0
+1
+2
+(0, 1)
+4
+4
+5
+3
+(1, 2)
+2
+2 + 1
+5
+3
+4
+(2, 3)
+3
+2
+5
+2
+5
+(2, 4)
+6
+4 + 2
+5
+6
+6
+(3, 5)
+5
+2 + 3
+5
+4
+Table 2. Labels and perturbed ranks in Figure 4. The rank index is the
+position in ascending rank order.
+The ascending ranks and their labels are
+(ρ1, . . . , ρ6) =
+
+0, 2
+5, 2 + 1
+5, 2 + 3
+5, 4, 4 + 2
+5
+
+,
+(w1, . . . , w6) = (1, 3, 2, 5, 4, 6).
+Therefore, the reading word is (6, 4, 5, 2, 3, 1) and ides(π) = {1, 3, 5}. There are twelve pairs
+in W(P); for example, (1, 5) /∈W(P), since ρ5 −ρ1 = 4 −0 = m, violating the strict
+upper endpoint in (5.11). All but two, (2, 3) and (4, 5), have their labels in increasing order.
+Consequently tdinv(π) = 12 −2 = 10 and dinv(π) = 8 + 10 −12 = 6. The rank-labelled
+parking function instead has chronological labels (1, 5, 3, 2, 6, 4) and its tdinv counts all twelve
+pairs.
+
+
+===== PAGE 27 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+27
+For S ⊆{1, . . . , n −1}, the fundamental quasisymmetric function is
+Fn,S[X] :=
+X
+i1≤···≤in
+j∈S⇒ij<ij+1
+xi1 · · · xin.
+Individual fundamental functions need not be symmetric.
+For a composition α
+=
+(α1, . . . , αℓ) |= N, let PFα
+aN,bN be the set of parking functions whose underlying paths
+meet the diagonal exactly at
+(akj, bkj),
+kj = α1 + · · · + αj,
+0 ≤j ≤ℓ,
+where k0 = 0. Therefore, α records successive return distances in units of (a, b), in the order
+the path is traversed. For example, a path in PF(3,1,1)
+5a,5b
+returns at (3a, 3b) and (4a, 4b) but
+not at (a, b) or (2a, 2b).
+The following theorem, conjectured by Bergeron–Garsia–Leven–Xin [3, (3.7)] and proved
+by Mellit [19, Section 6], evaluates the slope operators on compositional seeds as weighted
+sums over parking functions with prescribed diagonal returns.
+Theorem 5.4 (Rational compositional shuffle theorem). With the preceding conventions,
+for N ≥1 and every composition α |= N, we have
+(−1)N(b+1)Θa,b(Cα1)1 =
+X
+π∈PFα
+aN,bN
+qdinv(π)uarea(π)FbN,ides(π)[X].
+(5.15)
+5.5. From the shuffle identity to the two evaluations. To prove Proposition 5.1, we
+extract the column Schur coefficient from the shuffle identity. For a homogeneous symmetric
+function f of degree n, note that
+ε(f) = ⟨s(1n), f⟩,
+(5.16)
+where ⟨−, −⟩is the Hall inner product under which the Schur basis is orthonormal. Indeed,
+for the algebra involution ω(pk) = (−1)k−1pk, we have ε(f) = ω(f)[1].
+The identities
+ω(sλ) = sλ′ and sµ[1] = 0 unless µ has one row prove (5.16) [18, Chapter I, Sections 3–4].
+To read this coefficient in a fundamental expansion, use Gessel’s identity [9]
+sλ =
+X
+T∈SYT(λ)
+Fn,Des(T).
+Here SYT(λ) is the set of standard Young tableaux of shape λ, whose entries increase along
+rows and columns.
+The descent set Des(T) consists of the j for which j + 1 lies in a
+lower row than j. A standard tableau has every possible descent only when it is the unique
+column tableau. Consequently, for a symmetric sum of fundamental functions, its Fn,{1,...,n−1}
+coefficient is exactly its s(1n) coefficient.
+For each underlying path P, full inverse descent selects the rank-labelled parking function
+πrk
+P of (5.13), with contribution qdinv(P)uarea(P).
+Applying this extraction to the all-ones
+composition and to the sum over compositions gives the following unlabelled evaluations.
+Proposition 5.5. For N ≥1, we have
+(−1)N(b+1)ε(Θ(CN
+1 1)1) =
+X
+P∈R(N)
+a,b
+qdinv(P)uarea(P),
+(5.17)
+(−1)N(b+1)ε(Θ(eN)1) =
+X
+P∈DaN,bN
+qdinv(P)uarea(P).
+(5.18)
+
+
+===== PAGE 28 =====
+
+28
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Proof. Apply (5.16) and the full-descent argument to Theorem 5.4. The composition (1N)
+forces a return after each coprime block. Summing over all compositions, and using eN =
+P
+α|=N Cα1, counts all paths.
+□
+Proof of Proposition 5.1. For N = 0, both evaluations are Φ(1) = 1. For N ≥1, specialize
+(5.17) at u = 1 to obtain
+Φ(CN
+1 1) =
+X
+P∈R(N)
+a,b
+qdinv(P) = PN(q).
+For the second evaluation, Θ(eN)1 is invariant under exchanging q, u: the basic operators and
+their commutator recursion depend symmetrically on these parameters, and the generators
+Uk depend only on qu. The seed eN is parameter independent. The shuffle expansion makes
+both specializations legitimate. Its sign coefficient at (q, 1) therefore equals its value at (1, q),
+which is AN(q) by (5.18).
+□
+Remark. The exchange argument shows AN(q) = P
+P∈DaN,bN qdinv(P). If one adopted this as
+the definition of AN(q) instead of the one using areas, then the proof of Proposition 5.1
+would not require the exchange argument. However, the area/dinv symmetry in DaN,bN is
+unavoidable, because the proof of Theorem 7.2 requires the area definition of AN(q) via
+Lemma 6.1.
+5.6. A rank-two specialization. The case (a, b) = (2, 3) illustrates the cancellations in
+the finite recurrence. Its unrestricted area polynomial at rank two is
+A2(q) = 1 + 3q + 4q2 + 4q3 + 4q4 + 3q5 + 2q6 + q7 + q8.
+(5.19)
+It follows by enumerating y0 ≤y1 ≤y2 ≤y3 = 6 with yx ≥⌈3(x + 1)/2⌉and weight
+qy0+y1+y2−10. Since A1 = F1 = 1 + q, (5.9) becomes
+q5F2 = (1 + q)2 −(1 −q)A2 = q5 + q6 + q7 + q9.
+(5.20)
+This agrees with (1.20). The unrestricted family has A2(1) = 23 paths, whereas the return
+family has F2(1) = 4. The two terms in the middle expression of (5.20) each contain powers
+below q5, which cancel in their difference.
+6. The rank graph and disjoint cycle series
+We next encode rational Dyck paths as walks in a weighted graph and define a generating
+series for disjoint cycles. The cycle lengths and weights established here will be used in both
+the determinant argument and the cylinder bijection.
+Let a, b > 1 be relatively prime and d = a + b. For indeterminate variables q, s, let Ga,b be
+a weighted directed graph with vertices r ∈Z≥0 and directed edges
+r −→r + a
+(r ≥0),
+weight s,
+r −→r −b
+(r ≥b),
+weight sq⌊(r−b)/a⌋.
+(6.1)
+These are the rank increments of a north step and an east step for the rank function ay −bx,
+respectively. A walk on the graph is allowed to repeat vertices; its weight is the product
+of all edge weights. A cycle is a directed simple cycle with distinct vertices apart from the
+coinciding endpoints. A collection of cycles is vertex-disjoint when no vertex belongs to two
+cycles.
+
+
+===== PAGE 29 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+29
+A walk from 0 to 0 of length dN has bN north edges and aN east edges. Reading these
+in their given order yields an above-diagonal path in DaN,bN, because every visited rank is
+nonnegative. Conversely, the vertex ranks of such a path give a unique graph walk.
+The edge weights recover the area of the corresponding path.
+Lemma 6.1. The weight of a length-dN walk from 0 to 0 is sdNqarea(P), where P is its
+associated above-diagonal path.
+Proof. An east step of P ends at (x+1, yx), with rank r = ayx−b(x+1). Its edge contributes
+⌊r/a⌋= yx −
+&b(x + 1)
+a
+'
+to the exponent of q. Summing over 0 ≤x < aN gives (1.21), and the dN edges contribute
+sdN.
+□
+The residue classes modulo d determine the structure of every simple cycle. They also
+determine how disjoint cycles occupy the graph.
+Lemma 6.2. Every cycle has d vertices, b edges of increment +a, and a edges of increment
+−b. A vertex-disjoint collection is determined by its occupied vertices. A collection of N
+cycles occupies N vertices in each residue class modulo d.
+Proof. Let σ send each occupied vertex to its successor.
+Both steps increase its residue
+modulo d by a. For occupied x < y of the same residue, y −x ≥d, and σ(y) −σ(x) is one
+of y −x −d, y −x, y −x + d. It is nonnegative and cannot vanish because σ is injective.
+Thus σ maps each residue class order-preservingly onto the next. Since gcd(a, d) = 1, these
+residue classes form one orbit and have equal sizes. Their jth lowest vertices form one cycle
+of length d. This also determines every edge from the occupied set. If a cycle has u north
+edges and v east edges, then au = bv and u + v = d, so u = b and v = a.
+□
+Write w(C) for a cycle’s q-exponent, so the weight of a (length-d) cycle is sdqw(C). For a
+finite cycle collection F, we also write
+S(F) :=
+X
+C∈F
+S(C),
+w(F) :=
+X
+C∈F
+w(C).
+The next formula determines both its minimum weight and the effect of translating its
+vertices.
+Lemma 6.3. If S(C) is the sum of the vertices of C, then
+w(C) = S(C)
+d
+−d −1
+2
+.
+(6.2)
+Thus, translating C upward by one increases w(C) by one. For a collection F of N disjoint
+cycles occupying vertices r + dkr,j, where 0 ≤r < d and 0 ≤kr,1 < · · · < kr,N,
+w(F) =
+X
+r,j
+kr,j ≥d
+ N
+2
+!
+= γN.
+(6.3)
+Proof. The weight is the sum of the floors of the east-edge ending ranks. We first compute
+the sum of those ranks and then subtract their fractional parts.
+
+
+===== PAGE 30 =====
+
+30
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Let U be the sum of the starting ranks of north edges u →u + a, and let E be the sum of
+the ending ranks of east edges r +b →r. There are b north edges and a east edges. Consider
+0 =
+X
+north starts u
+
+(u + a)2 −u2
++
+X
+east ends r
+
+r2 −(r + b)2
+= 2aU + ba2 −2bE −ab2;
+the middle expression vanishes because the squared rank of each vertex is cancelled out. The
+starting ranks of the east edges sum to E + ab, so S(C) = U + E + ab. Eliminating U from
+these two identities gives
+E
+a = S(C)
+d
+−b
+2.
+Between consecutive east edges, north edges do not change the rank modulo a. Each east
+edge subtracts b, and gcd(a, b) = 1. The a east-edge ending ranks therefore have residues
+0, 1, . . . , a −1 modulo a, in some order. Hence
+w(C) =
+X
+east ends r
+⌊r/a⌋= E
+a −0 + 1 + · · · + (a −1)
+a
+= S(C)
+d
+−d −1
+2
+.
+This proves (6.2).
+Translating all d vertices upward by one adds d to S(C) and thus adds one to w(C). For
+a collection of N cycles, the sum of vertices is
+S(F) =
+d−1
+X
+r=0
+N
+X
+j=1
+(r + dkr,j) = N d(d −1)
+2
++ d
+X
+r,j
+kr,j,
+so
+w(F) = S(F)
+d
+−N d −1
+2
+=
+X
+r,j
+kr,j.
+Finally, the strict inequalities 0 ≤kr,1 < · · · < kr,N force P
+j kr,j ≥0+1+· · ·+(N −1) =
+N
+2
+
+,
+so P
+r,j kr,j ≥γN.
+□
+We can now define the disjoint cycle series directly:
+DCN := {vertex-disjoint collections of N cycles in Ga,b},
+DC :=
+G
+N≥0
+DCN.
+DN(q) :=
+X
+F∈DCN
+qw(F),
+w(F) :=
+X
+C∈F
+w(C),
+D(z; q) :=
+X
+N≥0
+DN(q)zN =
+X
+F∈DC
+z|F|qw(F),
+(6.4)
+where |F| denotes the number of cycles rather than the number of vertices occupied.
+The cycle-weight formula bounds the vertices that can contribute to any fixed coefficient.
+This gives a well-defined generating series.
+Proposition 6.4. The series DN(q) is well defined and divisible by qγN. The series D(z; q)
+is well defined in Z≥0[[q]][[z]] with constant term 1.
+Proof. From (6.2), there are only finitely many cycles C with bounded w(C), so there are
+only finitely many contributions to a given coefficient of DN(q). The divisibility by qγN
+follows from (6.3).
+□
+
+
+===== PAGE 31 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+31
+7. The cycle-series equation from finite determinants
+We prove the q-difference equation for D using determinantal interpretations of finite
+graph truncations. For H ≥0, let
+DH(z; q) :=
+X
+F⊆[0,H]
+z|F|qw(F),
+AH(z; q) :=
+X
+N≥0
+AN,H(q)zN,
+(7.1)
+where the first sum restricts the occupied vertices of each collection to [0, H], and AN,H
+counts length-dN excursions (i.e., walks from 0 to 0) inside this interval, with the q-weight
+of Section 6. The first series is a polynomial in q, z with constant term 1. Proposition 6.4
+gives DH →D coefficientwise in q, z. Also AN,H = AN for H ≥abN, since a length-dN
+excursion cannot reach a rank above abN. Hence, AH →A coefficientwise in q, z.
+Let LH(s, q) be the weighted adjacency matrix of this finite graph, with (i, j)-entry equal
+to the weight of i →j; if there is no edge, the corresponding entry is zero. The following
+lemma says the permutation expansion of the determinant counts vertex-disjoint cycles, with
+one minus sign for each cycle.
+Lemma 7.1. Assuming the notation above, we have
+det(I −LH(s, q)) = DH(−sd; q).
+(7.2)
+Proof. A nontrivial permutation cycle contributes only if its edges lie in the graph. Thus
+determinant terms correspond to disjoint simple cycles, as in the transfer-matrix method [24,
+Section 4.7]. A cycle of length ℓcontributes permutation sign (−1)ℓ−1 and entry sign (−1)ℓ,
+whose product is −1. By Lemma 6.2, ℓ= d. A collection of N cycles therefore contributes
+(−sd)Nqw(F).
+□
+Deleting vertex 0 and subtracting one from the remaining vertex labels produces the
+graph with cutoff H −1. The cycle-weight formula determines the corresponding change in
+its determinant.
+Theorem 7.2. For H ≥1, we have
+AH(−z; q)DH(z; q) = DH−1(qz; q).
+(7.3)
+Consequently, we have
+D(qz; q) = A (−z; q)D(z; q).
+(7.4)
+Proof. Since every matrix entry of LH is divisible by s, the inverse (I −LH)−1 = P
+m≥0 Lm
+H is
+entrywise a formal series in Z[[q, s]]. Its (0, 0) entry counts excursions and equals AH(sd; q)
+by Lemma 6.1. Cramer’s rule expresses this entry as the principal cofactor deleting vertex
+0, divided by det(I −LH). Note that det(I −LH) is invertible in Z[[q, s]] because it has
+constant term 1.
+The cofactor matrix is I −L[1,H](s, q), with the weighted adjacency matrix L[1,H](s, q) of
+Ga,b restricted to the vertex set [1, H]. Translate its vertices down by one. By Lemma 6.3,
+a collection of N cycles has its original monomial weight equal to qN times the translated
+monomial weight. By proof of Lemma 7.1, we have
+det(I −L[1,H](s, q)) =
+X
+F⊆[1,H]
+(−sd)|F|qw(F) =
+X
+F⊆[0,H−1]
+(−sd)|F|q|F|qw(F) = DH−1(−qsd; q).
+
+
+===== PAGE 32 =====
+
+32
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+Consequently, the Cramer’s rule for the (0, 0) entry reads:
+AH(sd; q) = det(I −L[1,H](s, q))
+det(I −LH(s, q))
+= DH−1(−qsd; q)
+DH(−sd; q) .
+This is an identity on the subring Z[[q, sd]]. Replacing sd by −z proves (7.3).
+Since every factor of (7.3) has a coefficientwise limit in Z[[q, z]], passing to the limit proves
+(7.4).
+□
+Thus D satisfies the same equation as P and H . It remains to identify its cycle coefficients
+with the bounded-cylinder coefficients of B.
+8. An explicit disjoint-cycle/cylinder bijection
+We identify D with B by converting occupied vertices into partitions and placing their
+conjugates along the diagonals of a cylinder. The number of cycles becomes the largest-entry
+bound, and the cycle weight becomes volume after subtracting γN. Recall the set DCN from
+(6.4).
+Proposition 8.1. For each N ≥0, there is a bijection between disjoint cycle collections
+F ∈DCN and cylindric partitions λ of profile (1.16) with largest entry at most N.
+It
+satisfies
+w(F) = γN + |λ|.
+Consequently, we have
+DN(q) =
+X
+F∈DCN
+qw(F) = qγNCc,≤N(q),
+D = B.
+(8.1)
+8.1. Interlacing partitions from residue runners. We first describe an intermediate
+bijection with interlacing partitions.
+Definition 8.2. For partitions α, β, write α ≺β when the skew partition β/α is a skew row,
+that is, β/α has at most one box in each column. Equivalently, we have
+βj ≥αj ≥βj+1 for j ≥1.
+(8.2)
+Write νt,j for the j-th part of νt. A sequence of partitions (ν0, . . . , νd−1) is interlacing with
+interlacing code (η0, . . . , ηd−1) ∈{0, 1}d if
+νt ≺νt+1 if ηt = 1,
+νt ≻νt+1 if ηt = 0,
+0 ≤t < d.
+(8.3)
+The index t is understood cyclically modulo d.
+Consider the balanced interlacing code
+ηt :=
+$a(t + 1)
+d
+%
+−
+at
+d
+
+,
+0 ≤t < d.
+(8.4)
+For example, for (a, b) = (3, 5), η = (0, 0, 1, 0, 0, 1, 0, 1). The interlacing code has a ones
+and b zeros. The residue-runner construction gives the following intermediate form of the
+cycle–cylinder bijection.
+
+
+===== PAGE 33 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+33
+Proposition 8.3. For N ≥0, there is a bijection between F ∈DCN and interlacing
+sequences of partitions (ν0, . . . , νd−1) with interlacing code (8.4) and parts bounded by N.
+Moreover, we have
+w(F) = γN +
+d−1
+X
+t=0
+|νt|.
+(8.5)
+To construct the bijection, let F ∈DCN. Arrange the occupied vertices into columns
+(runners) according to their residue classes modulo d. More precisely, for a column index
+0 ≤t < d, define the corresponding residue class by
+rt := at mod d ∈{0, . . . , d −1},
+0 ≤t < d.
+(8.6)
+For a row index k ≥0, let the rank of the t-th column and k-th row be rt + dk. Hence each
+nonnegative rank is assigned a unique row and column index. Since +a ≡−b ≡a (mod d),
+each step moves from one column to the next, with column indices understood cyclically
+modulo d.
+Let the row indices occupied by F in the t-th column be
+kt,1 > · · · > kt,N ≥0.
+By Lemma 6.2, the j-th highest cycle of F is · · · →rt + dkt,j →rt+1 + dkt+1,j →. . . . Treat
+kt = (kt,1, . . . , kt,N) as a partition with distinct parts. Subtracting the staircase gives an
+ordinary partition with at most N parts:
+µt = kt −(N −1, . . . , 0),
+0 ≤t < d.
+Equivalently, µt,j counts the unoccupied boxes below the j-th highest occupied box in the
+t-th runner. Taking conjugates,
+νt = µ′
+t,
+gives the sequence in Proposition 8.3. Its parts are bounded by N. Figure 5 illustrates the
+construction.
+t = 0
+0
+5
+10
+15
+20
+t = 1
+2
+7
+12
+17
+22
+t = 2
+4
+9
+14
+19
+24
+t = 3
+1
+6
+11
+16
+21
+t = 4
+3
+8
+13
+18
+23
+t = 5
+0
+5
+10
+15
+20
+k = 0
+k = 1
+k = 2
+k = 3
+k = 4
+20
+10
+5
+17
+12
+2
+14
+9
+4
+16
+6
+1
+18
+8
+3
+20
+10
+5
+rt
+0
+2
+4
+1
+3
+0
+kt (4, 2, 1)
+(3, 2, 0)
+(2, 1, 0)
+(3, 1, 0)
+(3, 1, 0)
+(4, 2, 1)
+µt
+∅
+νt
+∅
+≻
+≻
+≺
+≻
+≺
+ηt
+0
+0
+1
+0
+1
+Figure 5. An example of runner construction for (a, b) = (2, 3). Occupied
+positions are shaded, and the dashed runner is the periodic copy t = 5 of t = 0.
+The lower rows show staircase removal, conjugation, and the interlacing code.
+
+
+===== PAGE 34 =====
+
+34
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+The construction is reversible. The only remaining requirement is that the edges deter-
+mined by the occupied vertices be legal. For every t and j, this means
+rt+1 + dkt+1,j −rt −dkt,j ∈{a, −b}.
+Since rt+1 −rt = a −dηt, this is equivalent to
+kt+1,j −kt,j ∈{ηt −1, ηt},
+(8.7)
+which is equivalent to
+µt+1,j −µt,j ∈{ηt −1, ηt}.
+If ηt = 1, the condition µt+1,j −µt,j ∈{0, 1} says that µt+1 ⊇µt and that µt+1/µt has at
+most one box in each row. Thus it is a skew column. If ηt = 0, the condition is µt+1,j −µt,j ∈
+{0, −1}. Equivalently, µt ⊇µt+1 and µt/µt+1 is a skew column.
+Taking the conjugate yields that the corresponding condition on νt is exactly (8.3). This
+concludes that the proposed process defines a bijection between the sets in Proposition 8.3.
+The weight statement (8.5) follows from (6.3) and |νt| = |µt| = |kt| −
+N
+2
+
+. The proof of
+Proposition 8.3 is complete.
+8.2. Diagonal slices of cylindric partitions. We now place the interlacing partitions on
+a cylinder. The construction is the standard diagonal-slice picture for cylindric partitions [4,
+Section 5]. We record only the coordinates needed to recover our outgoing profile.
+Let si, i ∈Z be defined by s0 = 0, si+1 −si = ci. Draw row i beginning in column 1 −si,
+so consecutive rows are shifted by ci, as is required by the profile. The inequality (1.15) is
+equivalent to the requirement that entries weakly decrease to the east and to the south. For
+the balanced profile (1.16), we have
+si :=
+$ib
+a
+%
+(i ∈Z).
+The picture is periodic under (i, ℓ) 7→(i+a, ℓ−b), where ℓis the column index. A northwest–
+southeast diagonal is called the t-th diagonal if its boxes satisfy
+ℓ−i = t + 1.
+(8.8)
+The first available box on diagonal t occurs in row
+it = −
+at
+d
+
+.
+(8.9)
+Starting there, place the parts of νt successively, one southeast step at a time. The index in
+νt, but not it, is understood cyclically modulo d. The profile determines the starting boxes,
+while the partitions determine the entries.
+For example, Figure 6 shows the placement for (a, b) = (2, 3) and
+ν0 = (3, 3, 1),
+ν1 = (3, 2, 1),
+ν2 = (2, 2),
+ν3 = (3, 2, 1),
+ν4 = (3, 1).
+The identity it+1 = it−ηt shows that the interlacing code (8.4) corresponds to the balanced
+profile in the following sense: adjacent starting boxes differ by exactly the step encoded by
+ηt, where ηt = 0 corresponds to an east step from t-th starting box to the (t + 1)-th, and
+ηt = 1 a north step. The interlacing conditions in (8.3), interpreted by the inequalities (8.2),
+are therefore equivalent to weak decrease along rows and columns on the cylinder. This
+proves that the placement is bijective.
+
+
+===== PAGE 35 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+35
+i = −2
+i = −1
+i = 0
+i = 1
+i = 2
+i = 3
+ℓ= −1ℓ= 0 ℓ= 1 ℓ= 2 ℓ= 3 ℓ= 4 ℓ= 5
+ν0,1
+3
+ν0,1
+3
+ν0,1
+3
+ν1,1
+3
+ν1,1
+3
+ν1,1
+3
+ν2,1
+2
+ν2,1
+2
+ν2,1
+2
+ν3,2
+2
+ν3,2
+2
+ν3,2
+2
+ν4,2
+1
+ν4,2
+1
+ν4,2
+1
+ν0,3
+1
+ν0,3
+1
+ν0,3
+1
+ν1,3
+1
+ν1,3
+1
+ν1,3
+1
+ν3,1
+3
+ν3,1
+3
+ν3,1
+3
+ν4,1
+3
+ν4,1
+3
+ν4,1
+3
+ν0,2
+3
+ν0,2
+3
+ν0,2
+3
+ν1,2
+2
+ν1,2
+2
+ν1,2
+2
+ν2,2
+2
+ν2,2
+2
+ν2,2
+2
+ν3,3
+1
+ν3,3
+1
+ν3,3
+1
+Figure 6. Diagonal placement for the five slices above. Red region contains
+the diagonal slices 0 through 4. Each νt is placed diagonally, starting from a
+shaded box. Blue region contains rows 0 and 1. Both regions are fundamental
+domains of the translation (i, ℓ) 7→(i + 2, ℓ−3).
+The periodic translation identifies diagonal t + d with diagonal t. Thus the diagonals
+0, . . . , d −1 contain one representative of every box in a fundamental cylinder domain, as do
+rows 0, . . . , a −1. Since the placement does not change any entry,
+|λ| =
+d−1
+X
+t=0
+|νt|.
+(8.10)
+The largest cylinder entry is the largest part among the slices, so it is at most N. Together
+with Proposition 8.3 and (8.5), this proves Proposition 8.1.
+Remark (The zero cylinder). For any N, the zero cylinder in Proposition 8.1 gives empty slices
+νt and µt, hence the staircase levels kt = (N −1, . . . , 0) in every runner. The corresponding
+cycle collection occupies every vertex in [0, dN −1]. By (8.5), its weight is γN. Thus the
+zero cylinder already accounts for the shift in (8.1).
+9. The finite identity and its consequences
+We combine the two solutions of the common q-difference equation to prove the finite
+identity. We then record the four equivalent generating functions and take the limit that
+proves the HJO conjecture.
+Proof of Theorems 1.4 and 1.1. Equation (3.23) gives H = P, and Proposition 8.1 gives
+B = D. By Theorems 5.3 and 7.2, both series satisfy (1.24). They have constant coefficient
+1 and belong to Q((q))[[z]]. The uniqueness established by (1.25) therefore gives
+H = P = D = B =
+X
+N≥0
+GN(q)zN.
+Their coefficients satisfy
+qγN FN(q)
+(q)N
+= qγNCc,≤N(q) = GN(q).
+Multiplying by q−γN(q)N proves (1.26) and (1.17).
+□
+
+
+===== PAGE 36 =====
+
+36
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+For every N ≥0, recall the balanced profile (1.16), the generating function PN(q) from
+(1.27), and DN(q) from (6.4). The finite conclusion of this paper can be succinctly sum-
+marized as follows: three normalized combinatorial generating functions are polynomials
+with constant term 1, and they are equal. Moreover, they are given by a common algebraic
+formula FN(q).
+Corollary 9.1. For every N ≥0 and coprime a, b > 1, with the balanced profile c from
+(1.16), we have
+FN(q) = (q; q)NCc,≤N(q)
+= q−κNPN(q) = q−γN(q; q)NDN(q).
+(9.1)
+Proof. Combine Theorem 1.1, Corollary 3.5, and Proposition 8.1.
+□
+The cycle and cylinder descriptions are related by a bijection. Their equality with the
+return-path series follows from the common equation, not from a direct bijection between
+paths and cylinders.
+Finally, the infinite identity conjectured by HJO follows by taking coefficientwise limits
+and using the known cylinder product.
+Proof of Corollary 1.2. For any fixed power qj, bound (1.11) leaves only finitely many gap
+vectors that can contribute.
+For each such vector, (q)N/(q)N−nf tends coefficientwise to
+1, so FN(q) →Za,b(q). A cylinder of volume at most j has every entry at most j, hence
+Cc,≤N(q) →Cc(q). Taking limits in (1.17) gives
+Za,b(q) = (q; q)∞Cc(q) = Pa,b(q).
+The last equality is the balanced-profile product of [13, Proposition 9.3] and [7, Sections 2–3],
+as recalled in the introduction.
+□
+10. A further finite example
+We illustrate the finite identity for (a, b) = (4, 5) by computing the first two HJO polyno-
+mials. These determine the three combinatorial generating functions in Corollary 9.1.
+For (a, b) = (4, 5), the gap set and balanced profile are
+G = {1, 2, 3, 6, 7, 11},
+δ = 6,
+c = (1, 1, 1, 2).
+The number of order filters is 14, the fourth Catalan number. Their rank-one weights give
+F1(q) = 1 + 3q + 3q2 + 3q3 + 2q4 + q5 + q6.
+At rank two the original Gaussian sum yields
+F2(q) = 1 + 3q + 6q2 + 9q3 + 13q4 + 14q5 + 17q6 + 16q7
++ 17q8 + 15q9 + 15q10 + 12q11 + 13q12 + 9q13 + 9q14
++ 6q15 + 6q16 + 4q17 + 4q18 + 2q19 + 2q20
++ q21 + q22 + q24.
+We have F2(1) = 196 = 142, as the filter-word formula predicts, and Corollary 9.1 gives
+C(1,1,1,2),≤2(q) =
+F2(q)
+(1 −q)(1 −q2),
+
+
+===== PAGE 37 =====
+
+ROGERS–RAMANUJAN IDENTITIES FROM THE GEOMETRY OF Xa = Y b
+37
+D2(q) = q9
+F2(q)
+(1 −q)(1 −q2),
+and
+P2(q) = q8F2(q).
+The two shifts are κ2 = 8 and γ2 = 9.
+11. AxiomProver Lean certificate
+This paper was written using human-AI collaboration with AxiomProver.
+This paper
+is the third in a series, and it proves the full HJO conjecture. The previous two articles
+[15, 17] offered some evidence for the conjecture, with proofs involving more standard tech-
+niques. For the present paper, the human-AI collaboration built on these earlier two papers,
+and proceeded through literature search, significant numerical experimentation, and the pro-
+posal and rejection of many candidate strategies before the proofs below took shape. At
+every stage the authors set the direction and made the mathematical judgments, and they
+take full responsibility for the correctness of the results. AxiomProver is an AI system for
+mathematical research through formal proof, currently under development at Axiom Math.
+The finite identity of Theorem 1.1 and the HJO conjecture in Corollary 1.2 have been
+formalized with AxiomProver in Lean. The repository contains the formal statements, proofs,
+and instructions for checking the certificate:
+https://github.com/AxiomMath/HJO
+The human-written challenge file gives the definitions and hypotheses. The solution proves
+the stated targets. The repository reports successful verification with the Lean comparator.
+References
+[1] G. E. Andrews, An analytic generalization of the Rogers–Ramanujan identities for odd moduli, Proc.
+Nat. Acad. Sci. U.S.A. 71 (1974), no. 10, 4082–4085. doi:10.1073/pnas.71.10.4082. 2
+[2] G. E. Andrews, The Theory of Partitions, 2
+Cambridge Mathematical Library, Cambridge University Press, Cambridge, 1998. Reprint of the 1976
+original.
+[3] F. Bergeron, A. M. Garsia, E. S. Leven, and G. Xin, Compositional (km, kn)-shuffle conjectures, Int.
+Math. Res. Not. IMRN 2016, no. 14, 4229–4270. doi:10.1093/imrn/rnv272; arXiv:1404.4616v2. 14, 18,
+19, 20, 23, 25, 26, 27
+[4] A. Borodin, Periodic Schur process and cylindric partitions, Duke Math. J. 140 (2007), no. 3, 391–468.
+doi:10.1215/S0012-7094-07-14031-6; arXiv:math/0601019. 5, 34
+[5] T. C. Brown and P. J.-S. Shiue, A remark related to the Frobenius problem, Fibonacci Quart. 31
+(1993), no. 1, 32–36. doi:10.1080/00150517.1993.12429318. 15
+[6] M. D’Adderio, G. Interdonato, A. Iraci, and R. Pagaria, Leaving the Hall: explicit formulas for Neguţ
+operators, preprint, 2026. arXiv:2608.14836v1. 22
+[7] O. Foda and T. A. Welsh, Cylindric partitions, Wr characters and the Andrews–Gordon–Bressoud
+identities, J. Phys. A 49 (2016), no. 16, 164004. doi:10.1088/1751-8113/49/16/164004;
+arXiv:1510.02213. 5, 36
+[8] I. M. Gessel and C. Krattenthaler, Cylindric partitions, Trans. Amer. Math. Soc. 349 (1997), no. 2,
+429–479. doi:10.1090/S0002-9947-97-01791-1. 5
+[9] I. M. Gessel, Multipartite P-partitions and inner products of skew Schur functions, in Combinatorics
+and Algebra (Boulder, CO, 1983), Contemporary Mathematics, vol. 34, American Mathematical
+Society, Providence, RI, 1984, 289–317. doi:10.1090/conm/034/777705. 27
+[10] B. Gordon, A combinatorial generalization of the Rogers–Ramanujan identities, Amer. J. Math. 83
+(1961), no. 2, 393–399. doi:10.2307/2372962. 2
+
+
+===== PAGE 38 =====
+
+38
+YIFENG HUANG, KENNY LAU, AND KEN ONO
+[11] J. Haglund, The q, t-Catalan Numbers and the Space of Diagonal Harmonics, University Lecture
+Series, vol. 41, American Mathematical Society, Providence, RI, 2008. 19, 26
+[12] Y. Huang, with an appendix by K. Lau, A quadratic form generalization of rational dinv, Res. Math.
+Sci. 13 (2026), article 44. doi:10.1007/s40687-026-00631-0; arXiv:2604.13238. 3, 8, 14, 17
+[13] Y. Huang, R. Jiang, and A. Oblomkov, Quot scheme of points on torus knot singularities, preprint,
+2026. arXiv:2608.16086v1. 3, 5, 9, 12, 15, 36
+[14] Axiom Math, HJO: Rogers–Ramanujan identities from the geometry of Xa = Y b, Lean source
+repository, revision ebd09893e597, 10 September 2026. https://github.com/AxiomMath/HJO.
+[15] Y. Huang, K. Lau, K. Ono, and P. Paule, Algebraic geometric framework of Rogers–Ramanujan
+identities, preprint, 2026. arXiv:2608.15219 4, 37
+[16] K. Kurşungöz and H. Ömrüuzun Seyrek, A decomposition of cylindric partitions and cylindric
+partitions into distinct parts, European J. Combin. 130 (2025), article 104219.
+doi:10.1016/j.ejc.2025.104219. arXiv:2308.14514v2. 6
+[17] K. Lau and K. Ono, Modularity of point counts for the curves Xa = Y b: New Rogers–Ramanujan
+identities, preprint, 2026. arXiv:2608.05480. 4, 37
+[18] I. G. Macdonald, Symmetric Functions and Hall Polynomials, second ed., Oxford Mathematical
+Monographs, Oxford University Press, Oxford, 1995. 18, 27
+[19] A. Mellit, Toric braids and (m, n)-parking functions, Duke Math. J. 170 (2021), no. 18, 4123–4169.
+doi:10.1215/00127094-2021-0011; arXiv:1604.07456v1. 25, 27
+[20] J. L. Ramírez Alfonsín, The Diophantine Frobenius Problem, Oxford Lecture Series in Mathematics
+and its Applications, vol. 30, Oxford University Press, Oxford, 2005. 8
+[21] L. J. Rogers, Second memoir on the expansion of certain infinite products, Proc. London Math. Soc.
+(1) 25 (1894), 318–343. doi:10.1112/plms/s1-25.1.318. 2
+[22] A. Schilling, q-Supernomial coefficients: From riggings to ribbons, in MathPhys Odyssey 2001:
+Integrable Models and Beyond, in Honor of Barry M. McCoy (M. Kashiwara and T. Miwa, eds.),
+Progress in Mathematical Physics, vol. 23, Birkhäuser, Boston, 2002, 437–454. arXiv:math/0107214. 4
+[23] A. Schilling and S. O. Warnaar, Supernomial coefficients, polynomial identities and q-series,
+Ramanujan J. 2 (1998), 459–494. arXiv:q-alg/9701007. 4
+[24] R. P. Stanley, Enumerative Combinatorics. Volume 1, second ed., Cambridge Studies in Advanced
+Mathematics, vol. 49, Cambridge University Press, Cambridge, 2012. 31
+[25] S. O. Warnaar, The A2 Andrews–Gordon identities and cylindric partitions, Trans. Amer. Math. Soc.
+Ser. B 10 (2023), 715–765. doi:10.1090/btran/147; arXiv:2111.07550. 4, 5, 6
+Department of Mathematics, Emory University, 400 Dowman Drive, Atlanta, GA 30322
+Email address: yifeng.huang@emory.edu
+Axiom Math, 124 University Avenue, Palo Alto, CA 94301
+Email address: kenny@axiommath.ai
+Axiom Math, 124 University Avenue, Palo Alto, CA 94301
+Email address: ken@axiommath.ai

@@ -1,0 +1,1865 @@
+SOURCE: C:\Users\Garrett\Downloads\NFL step-and-turn A generative framework for evaluating player movement in American football.pdf
+NAME: NFL step-and-turn A generative framework for evaluating player movement in American football.pdf
+SHA256: 25577be0aab3986738d2a28a28f625683721b90419c40d5d2b9272b2f1f3f9a7
+TOPIC: nfl_tracking
+PAGES_IN_MANIFEST: 32
+EXTRACTED_CHARS: 75361
+EXTRACTION: pymupdf get_text('text'), page-tagged
+
+
+
+===== PAGE 1 =====
+
+NFL step-and-turn: A generative framework for evaluating
+player movement in American football
+Quang Nguyen
+Ronald Yurko
+Department of Statistics & Data Science, Carnegie Mellon University
+Abstract
+In sports analytics, player tracking data have driven significant advancements in
+the task of player evaluation. We present a novel generative framework for evaluating
+the observed frame-by-frame player positioning against a distribution of hypothetical
+alternatives. We illustrate our approach by modeling the within-play movement of an
+individual ball carrier in the National Football League (NFL). Specifically, we develop
+Bayesian multilevel models for frame-level player movement based on two components:
+step length (distance between successive locations) and turn angle (change in direc-
+tion between successive steps). Using the step-and-turn models, we perform posterior
+predictive simulation to generate hypothetical ball carrier steps at each frame during
+a play. This enables comparison of the observed player movement with a distribution
+of simulated alternatives using common valuation measures in American football. We
+apply our framework to tracking data from the first nine weeks of the 2022 NFL season
+and derive novel player performance metrics based on hypothetical evaluation.
+Keywords: Bayesian statistics, generative models, random effects, simulation, tracking data
+1
+Introduction
+The emergence of player tracking data in recent years has fundamentally reshaped the
+landscape of sports analytics. Many sports now collect high-frequency spatiotemporal mea-
+surements of player locations throughout a game. These data provide a level of granularity
+that enables researchers to move from summary- and event-based analyses toward more
+complex, continuous modeling of athletic performance and game dynamics. For more de-
+tailed discussions on player tracking data in sports, see Albert et al. (2017), Baumer et al.
+(2023), and Kovalchik (2023).
+In this work, we focus on a fundamental problem in sports analytics that still remains
+open: player evaluation with tracking data.
+In particular, we introduce a statistically-
+driven generative modeling framework for evaluating the observed player positioning relative
+to a distribution of hypothetical movements at every moment within a play.
+We focus
+on American football and leverage tracking data to assess the movement of individual
+ball carriers on rushing plays. Below, we discuss the football tracking data literature and
+highlight prior research on player movement in sports that is relevant to our paper.
+1
+arXiv:2603.17866v3  [stat.AP]  6 Sep 2026
+
+
+===== PAGE 2 =====
+
+1.1
+Previous work: football tracking data
+In American football, the National Football League (NFL) collects player tracking data
+via the Next Gen Stats system, which was launched in 2016. The system employs radio
+frequency identification (RFID) chips installed inside player shoulder pads and the football
+to record positional data at a rate of 10 frames per second. This subsequently captures
+various kinematic attributes (e.g., location, speed, acceleration, etc.) for every player on
+the field during each play.
+Furthermore, to promote public research, the NFL releases
+tracking data through its annual analytics competition known as the Big Data Bowl (Lopez,
+2020). Since 2019, each edition of the competition has featured a theme (e.g., special teams,
+linemen, tackling, pre-snap motion, etc.) and provides participants with a sample of player
+tracking data to explore football-specific questions related to that theme.
+Over time, the NFL Big Data Bowl has facilitated a growing body of work on statistical
+methods for player tracking data in American football. For instance, using model-based
+clustering, Chu et al. (2020) identify and characterize route types of receivers, whereas
+Dutta et al. (2020) provide unsupervised labels for defensive pass coverage schemes. In
+addition, Burke (2019) and Reyers and Swartz (2021) develop machine learning approaches
+for assessing quarterback performance with tracking data. Moreover, Deshpande and Evans
+(2020) model hypothetical catch probability on passing plays, while Yurko et al. (2020)
+propose a framework for within-play valuation of game outcomes.
+Tracking data have also enabled in-game evaluation of specific abilities in football such
+as pass rush (Nguyen et al., 2024), tackling (Nguyen et al., 2025), and change of direction
+(Nguyen and Yurko, 2025b). Recently, Nguyen and Yurko (2025a) and Michels et al. (2026)
+use pre-snap information to gain insights into quarterback snap timing and pass coverage. It
+is important to recognize that the aforementioned studies introduce assessment framework
+for football aspects across the board, from offense to defense and even pre-snap behavior.
+This marks a major step forward, as evaluations for many of these areas were extremely
+limited before player tracking data became publicly accessible.
+1.2
+Previous work: movement models and hypothetical evaluation
+After tracking data first became available for research, it quickly became apparent that
+movement models are an essential component of within-play evaluation frameworks in sports
+analytics. In basketball, Cervone et al. (2016) propose a stochastic process model for the
+evolution of a basketball possession to estimate expected possession value. This framework
+relies on models at two separate levels of resolution: a microtransition movement model for
+all players and a macrotransition model for possession-level events like passes, shots, and
+turnovers. These sub-models can then be combined to estimate the instantaneous value at
+every moment within a possession. Later on, Wu and Bornn (2018) model offensive player
+movement in basketball to predict frame-level player position on the court.
+In soccer,
+Fernandez et al. (2021) develop a similar framework to Cervone et al. (2016) to obtain the
+instantaneous expected value of soccer possessions. Specifically, this approach decomposes
+the total value into sub-models of three primary on-ball actions: ball drives, passes, and
+shots.
+With the availability of tracking data, an appealing approach for evaluating players
+based on within-play space-time information is commonly known as ghosting. This tech-
+2
+
+
+===== PAGE 3 =====
+
+nique aims to model player behavior by comparing the positioning and trajectory of an
+observed player to a baseline, average player, i.e., the “ghost” (Lowe, 2013). Early ghost-
+ing approaches mainly focus on deep imitation learning and output point predictions for
+the movement pattern of baseline-level players. Le et al. (2017a) model where a soccer
+defender should be at any moment based on league-average behavior, and identify spatial
+locations that minimize the offense’s scoring chance. Le et al. (2017b) propose a coordi-
+nated multi-agent imitation learning framework for player trajectory prediction in soccer,
+featuring a training procedure that alternates between individual and team policies. This
+ghosting approach later appears in basketball and American football. Seidl et al. (2018)
+develop a player sketching system that generates basketball ghost defenders, while Schmid
+et al. (2021) simulate defensive trajectories in the NFL and perform evaluation using a com-
+pletion probability model. Furthermore, Felsen et al. (2018), Gu and De Silva (2023), and
+Fassmeyer et al. (2025) use deep latent variable models to forecast multi-agent movements
+in team sports. Groom et al. (2026) assess off-ball defensive performance during corner kicks
+in soccer by defining the so-called role-conditioned ghosts based on tactical and situational
+context.
+Despite these contributions, this body of work still lacks proper uncertainty consider-
+ation for the hypothetical player trajectories, leaving room for further developments. Re-
+cently, Yurko et al. (2026) present the first ghosting framework from a statistical viewpoint
+with appropriate consideration that hypothetical players come from a distribution. Using
+conditional density estimation, this work evaluates defensive pass coverage by comparing
+the observed defender positioning at a single moment within a play (namely, when the re-
+ceiver catches the football) with a distribution of hypothetical defenders. The hypothetical
+comparison is done using expected points—a commonly-used, interpretable utility function
+for play valuation and in-game decision making in the NFL (Romer, 2006; Yurko et al.,
+2019). Bajons et al. (2026) take a similar approach to evaluate tackling by comparing a
+defender’s value relative to a hypothetical missed tackle.
+From here, a natural next step is to move beyond one single time point and perform
+hypothetical evaluation at every moment within a play. To accomplish this, a reasonable
+strategy is to explicitly model frame-level player movement and then design a simulation
+analysis to generate player trajectories. Stokes et al. (2024) propose Bayesian movement
+models using horse racing tracking data based on forward and lateral distances, while con-
+trolling for dynamic within-race features and random effects for race context, jockeys, and
+horses. Once the models are fit, it is straightforward to simulate a full race via posterior
+predictive simulation. The simulation results can then be used to generate valuation mea-
+sures such as within-race finishing placement probabilities and provide insights into different
+competition strategies.
+1.3
+Summary of contributions
+In this work, we develop a novel generative modeling approach for hypothetical evaluation
+of player positioning throughout a play in American football. Using NFL tracking data,
+we focus on evaluating the observed tracking information of an individual ball carrier in
+running plays. In our framework, we characterize and model frame-level player movement
+based on two attributes: step length (distance between consecutive locations) and turn
+3
+
+
+===== PAGE 4 =====
+
+angle (angle formed by consecutive steps), inspired by the animal movement literature.
+This approach offers several key advantages. Our models include spatial features derived
+from the fine-grained tracking data as well as player-specific random effects. This allows
+us to gain practical insights into the movement profiles of NFL ball carriers. Moreover,
+since the models are fit in a Bayesian multilevel framework, we leverage posterior predictive
+simulation to generate hypothetical next steps for an individual ball carrier in each play with
+proper uncertainty propagation. Here, the observed step at each frame is compared to a
+posterior predictive set of local alternative steps. Thus, our simulations reflect hypothetical
+individual movement behavior for a single step, rather than providing a fully dynamic
+recreation of the actual play.
+Figure 1 shows a visual illustration of our player evaluation strategy applied to an ex-
+ample play. Here, the observed ball carrier trajectory is evaluated at each frame against
+a local distribution of simulated steps. This ultimately enables player evaluation through
+hypothetical comparisons with a play value measure, which we illustrate using the expected
+ending yard line at different moments within a play. Our approach provides a novel frame-
+work for evaluating the observed frame-by-frame player tracking information with proper
+consideration that the hypothetical movement comes from a distribution. We note that our
+proposed methodology can be extended to other settings in American football, as well as
+other team sports such as basketball (Cervone et al., 2016), ice hockey (Radke and Orchard,
+2023) and soccer (Fernandez et al., 2021).
+4
+0
+3
+0
+2
+0
+Figure 1: Simulated steps for an example play.
+The black path denotes the observed
+ball carrier trajectory after the handoff.
+At each frame along this path, a distribution
+of hypothetical next steps is generated (gray segments), against which the observed player
+movement can be evaluated. The blue and gold vertical lines represent the line of scrimmage
+and first down marker, respectively.
+4
+
+
+===== PAGE 5 =====
+
+The remainder of this manuscript is organized as follows.
+In Section 2, we discuss
+the NFL tracking data used in this study.
+In Section 3, we present our framework for
+evaluating player movement, including multilevel movement models, simulation procedure
+and hypothetical evaluation strategy. Next, we analyze our results in Section 4, and provide
+our concluding remarks in Section 5.
+2
+Data
+In this work, we rely on player tracking data provided by the NFL Big Data Bowl 2025
+(Lopez et al., 2024), which span the first nine weeks of the 2022 NFL season. This consists
+of two-dimensional coordinates for all 22 players on the field and the football, recorded
+at 10 frames per second. In addition, information about player movement such as speed,
+acceleration, direction and orientation are included for each player at each frame within a
+play. We also have access to different event tags (e.g., ball snap, handoff, touchdown, etc.)
+for specific frames within each play.
+Table 1 shows a tracking data example for a run play by running back Javonte Williams,
+which takes place in a week 2 game between the Houston Texans and Denver Broncos during
+the 2022 NFL regular season. For more context, Denver is on offense and starts the play at
+their own 25-yard line. The play results in a 17-yard run by Broncos running back Javonte
+Williams, who picks up a first down before being tackled by the defense at the 42-yard line.
+In Section 4, we use this play as an example to illustrate our proposed framework.
+For our analysis, we focus on run plays by running backs in the NFL. Typically, a run
+play starts with the quarterback taking the snap from the center (ball snap) and handing
+the ball to a running back (handoff). From here, the main goal of the running back is to
+carry the ball and gain yards for the offensive team. In the example play, the running back
+experiences first contact created by the defense (first contact) before crossing the line of
+scrimmage and first down marker. The running back continues to motion forward, and the
+play eventually concludes with a tackle made by the defense (tackle).
+For each play, using the event labels in the tracking data, we extract only frames within
+the so-called ball carrier sequence. Specifically, we identify the beginning of this time window
+as when the handoff (from the quarterback to the running back) occurs, and the end as any
+of the following outcomes: tackle, out-of-bounds, or touchdown. After preprocessing, our
+final sample corresponds to 5,400 total plays across all 136 games played during weeks 1
+through 9 of the 2022 NFL regular season.
+Using the provided tracking data, we construct features for our models in Section 3. To
+do so, we extract spatial variables that reasonably summarize ball carrier’s location and
+trajectory, as well as their relationship with other players throughout a play. We use an
+anchoring strategy as described in Horton (2020) and Yurko et al. (2020) to derive the
+dynamic within-play features of interest. In particular, we create features for three player
+groups: ball carrier, offense (excluding ball carrier), and defense. Here, we consider the
+ball carrier as the anchor point and order the offensive and defensive players based on their
+Euclidean distance to the ball carrier (e.g., defender 1 represents the nearest defender, and
+so on.) A full list of our tracking data features is provided in Table 2.
+5
+
+
+===== PAGE 6 =====
+
+Table 1: Player tracking data for a play during the Houston Texans–Denver Broncos game
+during week 2 of the 2022 NFL season. The data shown here are for Broncos running back
+Javonte Williams, and the frames included are between the ball snap and tackle events.
+frameId
+x
+y
+s
+a
+dis
+o
+dir
+event
+70
+93.14
+30.08
+0.00
+0.00
+0.01
+274.09
+141.72
+ball snap
+...
+...
+...
+...
+...
+...
+...
+...
+...
+84
+91.30
+27.79
+5.09
+2.54
+0.50
+249.50
+219.68
+handoff
+...
+...
+...
+...
+...
+...
+...
+...
+...
+110
+85.52
+19.04
+3.84
+3.15
+0.37
+276.28
+270.68
+first contact
+...
+...
+...
+...
+...
+...
+...
+...
+...
+149
+68.63
+5.11
+3.37
+4.11
+0.30
+316.78
+234.09
+tackle
+Table 2: List of features derived from player tracking data for three player groups: ball
+carrier, defense (11 players on each play), and offense (10 players on each play, excluding
+ball carrier). Note that horizontal and vertical directions are with respect to the end zone
+and sideline, respectively.
+Feature
+Player group
+Ball carrier
+Defense
+Offense
+Horizontal yards from target endzone
+✓
+✓
+✓
+Vertical yards from center of the field with respect to
+target endzone (positive: left side; negative: right side)
+✓
+✓
+✓
+Horizontal yards from first down line
+✓
+Speed (yards/second)
+✓
+✓
+✓
+Angle of motion relative to ball carrier (radians)
+✓
+✓
+Horizontal yards relative to ball carrier
+✓
+✓
+Vertical yards (absolute value) relative to ball carrier
+✓
+✓
+Distance from ball carrier (yards)
+✓
+✓
+3
+Framework for evaluating player movement
+3.1
+Evaluating player movement
+Our framework is motivated by a general question in player evaluation from tracking data:
+How valuable is the movement of a player relative to other movements that could reasonably
+have been made in the same context? We evaluate frame-level player movement through a
+measure of instantaneous play value. More generally, let Zijt denote a generic play value
+quantity associated with the movement of player j at frame t of play i. The specific definition
+of Zijt depends on the application. For example, for a ball carrier in American football,
+play value could be determined as a function of the end-of-play yard line, whereas for a
+receiver it could reflect the probability of completing a pass following their movement. The
+choice of play value measure is separate from how player movement is characterized and
+6
+
+
+===== PAGE 7 =====
+
+modeled, allowing the same approach to be applied to different settings and sports.
+In this work, we focus on evaluating NFL ball carrier movement. Let Lijt denote the
+end-of-play yard line from the current position on the field for ball carrier j at frame t of
+play i. We can estimate
+ℓijt = E[Lijt | Xijt],
+(1)
+where Xijt contains covariate information about the locations and trajectories of all players
+up to frame t.
+The predicted outcome associated with the observed state (ˆℓijt), however, does not
+by itself indicate how effective the player movement is. Instead, we need to evaluate the
+observed movement relative to other alternatives available at that moment given the same
+context. Thus, we consider player movement evaluation through hypothetical comparison.
+For each hypothetical movement h, consider the corresponding predicted end-of-play
+yard line ˆℓ(h)
+ijt , for h = 1, . . . , H. The resulting collection {ˆℓ(1)
+ijt, . . . , ˆℓ(H)
+ijt } provides a distri-
+bution of predicted outcomes associated with hypothetical movements. This distribution
+allows us to evaluate the observed movement relative to feasible alternatives.
+The statistical challenge here is to construct the distribution of hypothetical movements.
+At any given moment within a play, we observe only one realized movement among the many
+movements that could have occurred under the same context. As such, generating mean-
+ingful hypothetical comparison requires explicitly modeling frame-level player movement
+to characterize how players move conditional on the surrounding environment. Ultimately,
+this can be used to obtain simulated movements and, consequently, a distribution of play
+values against which the observed movement can be evaluated.
+This motivates the methodological formulation of our framework. Below, we first specify
+a representation of frame-level player movement, then carefully build statistical models for
+its constituent movement characteristics, and use the fitted models to generate hypothetical
+movements for evaluation. Although we develop and illustrate our approach for NFL ball
+carriers, it can be adapted to other player roles, sports, and tracking settings.
+3.2
+Characterizing player movement
+Our first task is to characterize the movement of a player at every moment within a play.
+We aim to find an appropriate representation by decomposing the total movement into
+components that are features derived from tracking data. In American football, due to
+the complex nature of many athletes interacting on the field, player movement consists of
+multiple elements: bursts of speed, changes in direction, and lateral adjustments, to name
+a few.
+This necessitates a formulation that captures notions of both displacement and
+directionality, in order to properly describe frame-level movement.
+We therefore use a step-and-turn representation to characterize player movement. Specif-
+ically, for a player at each time point within a play, their movement is composed of two
+attributes: step length (i.e., the distance between successive locations) and turn angle (i.e.,
+the angle between successive displacement vectors). In Figure 2, we present a visual expla-
+nation of the two aforementioned movement characteristics.
+Formally, let (xt, yt) be the observed player location at frame t of a play, for t = 1, . . . , T+
+1. Then, for an individual player at frame t:
+7
+
+
+===== PAGE 8 =====
+
+(xt−1, yt−1)
+(xt, yt)
+(xt+1, yt+1)
+ϕt
+st+1
+st
+Horizontal position (end zone direction)
+Vertical position (sideline direction)
+Figure 2: Illustration of the step-and-turn characterization for player movement.
+The
+coordinate axes correspond to standardized football field coordinates, where the horizontal
+axis represents the end zone direction and the vertical axis represents the sideline direction.
+• The step length st is the Euclidean distance between two points (xt, yt) and (xt+1, yt+1),
+expressed as st =
+p
+(xt+1 −xt)2 + (yt+1 −yt)2.
+• The turn angle φt is the change in bearing between two consecutive time intervals
+[t −1, t] and [t, t + 1]. That is, φt = bt −bt−1, where the bearing angle bt ∈[−π, π] is
+defined as bt = atan2(yt+1 −yt, xt+1 −xt).
+As a side note, observant readers will recognize the connection between our choice of
+player movement metrics and the step-and-turn characterization in the animal movement
+literature. Indeed, the step length and turn angle computed from telemetry data are vital
+components in models for understanding the movement and habitat preferences of animals.
+For complete surveys on statistical methods for animal tracking data, see Hooten et al.
+(2017) and Leos-Barajas et al. (2026).
+For context, Figure 3 shows the joint and marginal distributions of the two movement
+quantities for NFL running backs during the first nine weeks of the 2022 season. We notice
+a somewhat asymmetric, bimodal step length distribution, while the turn angle values are
+highly concentrated around zero. We also observe that variability in turn angle decreases as
+step length increases. For small steps, turn angles are widely dispersed across the full range
+of value, indicating more erratic movement directions. As the step gets larger, the spread
+of turn angles narrows sharply around zero, meaning longer steps are typically taken in
+straighter directions with little angular deviation. This suggests that players tend to make
+more variable turns during short movements, but move more consistently when taking longer
+strides.
+From here, our model choice focuses on five qualities: (i) appropriate response distribu-
+tions, (ii) dependence between movement outcomes, (iii) spatial tracking data covariates,
+(iv) player random effects, and (v) generative capability. With these aspects in mind, we
+develop our models for step length and turn angle as follows.
+8
+
+
+===== PAGE 9 =====
+
+0.0
+0.8
+1.6
+2.4
+3.2
+−π
+−π 2
+0
+π 2
+π
+Turn angle
+Step length
+Figure 3: Joint and marginal distributions of step length and turn angle for running backs
+on run plays during the first nine weeks of the 2022 NFL season.
+3.3
+Step length model
+Let sijt denote the step length for ball carrier j at frame t of play i, and ˜sijt denote its
+transformed version (via a scaled arcsin transformation; see Appendix A for our justification
+and model assessments.) We fit the following multilevel model for ˜sijt:
+˜sijt ∼N(µ(SL)
+ijt , σ2),
+µ(SL)
+ijt
+= α(SL)
+0
++ X(SL)
+ijt β(SL) + uj + vk,
+uj ∼N(0, τ 2
+u),
+vk ∼N(0, τ 2
+v ).
+(2)
+In this model, we assume a Gaussian distribution for the response ˜sijt. We include random
+intercepts uj and vk for two groups: ball carrier j and defensive team k, respectively. We
+also account for tracking data features as described in Section 2 through X(SL)
+ijt
+and estimate
+the coefficients β(SL) as fixed effects. Rather than using features for all players, we choose
+a simpler set of covariates for ease of model fitting, as these features are treated as linear
+fixed effects in our model. Specifically, we control for frame-level features describing the ball
+carrier and the closest defender at each frame (see Table 2). In addition, we account for the
+number of defenders and offensive teammates in each direction (left/right and front/back)
+of the ball carrier. Importantly, we condition on the step length from the previous frame as
+part of our covariates X(SL)
+ijt . This captures the fact that a ball carrier’s distance traveled
+over successive time points are likely to be correlated. In connection with speed, this makes
+9
+
+
+===== PAGE 10 =====
+
+intuitive sense: if a running back is covering distance at a certain rate, they are also likely
+to maintain a similar speed in the next time step, leading to correlation over time.
+3.4
+Turn angle model
+Let φijt denote the turn angle for ball carrier j at frame t of play i. We fit the following
+multilevel model for φijt:
+φijt ∼von Mises(µ(TA)
+ijt , κijt),
+tan
+µ(TA)
+ijt
+2
+= α(TA)
+0
++ X(TA)
+ijt β(TA),
+log κijt = γ0 + γ1sijt + wj,
+wj ∼N(0, τ 2
+w).
+(3)
+Here, we use a von Mises response distribution for the instantaneous turn angle φijt and
+explicitly both the mean µ(TA)
+ijt
+and concentration κijt parameters. To model µ(TA)
+ijt , we use a
+tan-half link function and include a simple set of tracking data features similar to the step
+length model in (2) (i.e., features for ball carrier, closest defenders, and number of players
+in each direction). The covariate information X(TA)
+ijt
+also includes the turn angle from the
+previous frame φij,t−1.
+This captures the notion of directional persistence, reflecting a
+player’s tendency to make consecutive turns in a similar direction.
+Next, to model the concentration parameter κijt, we use a log link function and condi-
+tion on the step length at the current frame sijt. This effectively captures the dependence
+between the step and turn movement characteristics. We believe it is more natural to condi-
+tion on step length in the turn angle model rather than the other way around. Specifically,
+the step length dictates how much distance is covered in a single movement, and turning
+behavior varies with how far a player has moved (see Figure 3). Once the step is established,
+the turn angle determines the directional change relative to the previous step. If the step
+length is small, both small and large turns can be executed, whereas longer steps make it
+more difficult to perform sharper turns.
+Further, we include a random intercept wj for ball carrier j when modeling κijt. This
+enables us to estimate the differences in turn angle variability among NFL running backs.
+Furthermore, we can infer a player’s ability to display variable change of direction, which
+is a legitimate athletic trait from a player evaluation point of view.
+3.5
+Model fitting
+We fit both multilevel models (2) and (3) for step length and turn angle using a Bayesian
+approach with Stan (Carpenter et al., 2017) via the brms package in R (B¨urkner, 2017; R
+Core Team, 2025). This provides natural uncertainty quantification for all model parame-
+ters, whose posterior distributions are estimated using Markov chain Monte Carlo (MCMC)
+through a no-U-turn sampler (Hoffman and Gelman, 2014). We use weakly informative pri-
+ors for the parameters in both step length and turn angle models.
+Specifically, for the
+standard deviation parameters (σ, τu, τv, and τw), we choose vague half-t3 priors (Gelman,
+2006). For the remaining model parameters, we specify default prior distributions provided
+10
+
+
+===== PAGE 11 =====
+
+by brms. Specifically, we assume α(SL)
+0
+∼t3, α(TA)
+0
+∼t1, γ0 ∼N(5, 0.82), and uniform priors
+for all fixed effect coefficients β(SL) and β(TA). In Appendix C, we provide a sensitivity
+analysis of different prior specifications for the variance parameters in our models.
+We
+find that the posterior estimates of the variance components and player random effects are
+highly consistent, indicating that our results are robust across different prior choices.
+For both models (2) and (3), we use 4 parallel chains, each with 5,000 iterations and a
+warm-up of 2,500 draws. As a result, we base our inference on 10,000 posterior samples for
+each model in the forthcoming analysis. We observe evidence of convergence of the MCMC
+sampling procedure according to trace plots and ˆR values close to 1 (Gelman and Rubin,
+1992). We also observe no problematic effective sample size for each parameter (Gelman
+et al., 2013). All MCMC diagnostics are shown in Appendix B.
+After model fitting, when of interest, we sample from the posterior predictive distribu-
+tions
+Z
+Θ˜s
+p(˜snew | θ˜s)π(θ˜s | D˜s)dθ˜s
+and
+Z
+Θφ
+p(φnew | θφ)π(θφ | Dφ)dθφ
+(4)
+for step length and turn angle, respectively, where θ˜s and θφ represent all model parameters,
+and D˜s and Dφ denote all data.
+3.6
+Simulating player movement
+Using our proposed Bayesian multilevel models (2) and (3), we can take advantage of poste-
+rior predictive simulation to generate hypothetical player movement in any given play. We
+focus on generating a distribution of possible next steps for the observed player, predicting
+one step ahead at each frame. In other words, this strategy simulates only the immediate
+next movement, rather than generating full trajectories over multiple frames. This distri-
+bution represents the set of local hypothetical steps that could reasonably have been taken
+under the same on-field spatial environment as the observed movement. Note that we only
+simulate the individual player movement while holding the observed tracking information
+of all other players fixed. As such, the resulting simulations represent hypothetical player
+behavior instead of a fully multi-agent replay of the actions within a play. In Section 5,
+we discuss challenges in extending our framework to an iterative, frame-by-frame forward
+trajectory simulation setting, which involves modeling the movement of multiple players on
+the field.
+Our full simulation procedure is as follows. For a player at frame t with observed location
+(xt, yt) and bearing angle bt, we use the posterior predictive distributions in (4) to simulate
+step length and turn angle for the next frame t + 1. We generate H hypothetical next steps
+for a player at frame t by repeating the following procedure for each draw h = 1, . . . , H:
+1. Simulate step length.
+First, we draw parameter values θ(h)
+˜s
+from the posterior
+distribution π(θ˜s | D˜s). To simulate a generic player, we draw a new random effect
+u(h)
+new ∼N(0, τ 2(h)
+u
+), where τ 2(h)
+u
+is the hth posterior draw of the variance parameter.
+Since the random intercept represents player-specific deviation from the population
+mean, drawing it from a distribution centered at zero produces the movement behavior
+of an average player. We then draw ˜s(h)
+t+1 from the sampling distribution p(˜st+1 | θ(h)
+˜s )
+and back-transform to obtain the predictive step length s(h)
+t+1.
+11
+
+
+===== PAGE 12 =====
+
+2. Simulate turn angle (conditional on step length).
+Because the turn angle
+model controls for step length, we incorporate the step length predictions from Step
+1. For each predictive step length draw s(h)
+t+1, we draw one single conditional turn angle
+φ(h)
+t+1. To do so, we first draw parameter values θ(h)
+φ
+from the posterior distribution
+π(θφ | Dφ). We then draw a new player random effect w(h)
+new ∼N(0, τ 2(h)
+w
+). Finally, we
+draw a conditional turn angle φ(h)
+t+1 ∼p(φt+1 | s(h)
+t+1, θ(h)
+φ ).
+3. Obtain hypothetical location and features.
+Each pair (s(h)
+t+1, φ(h)
+t+1) defines a
+single hypothetical next step, which is then converted to a hypothetical next location
+(x(h)
+t+1, y(h)
+t+1) =
+
+xt + s(h)
+t+1 cos(φ(h)
+t+1 + bt), yt + s(h)
+t+1 sin(φ(h)
+t+1 + bt)
+
+.
+We also compute relevant tracking data features X(h)
+t+1 for subsequent hypothetical
+evaluation.
+As established, the posterior predictive steps and turns represent realizations of a
+generic, average player’s movement.
+In Section 4, we present evaluation analyses using
+this conventional representation of the hypothetical baseline. We emphasize that our sim-
+ulation framework is modular, as the hypothetical comparison is fully customizable. By
+modifying the random effect specification, we can substitute a different player identity for
+simulation, such as a specific backup running back in our ball carrier application. It is also
+possible to assess a player against a distribution of simulated alternatives based on their
+own movement profile using their individual-specific random effect, and we present results
+for this setting in Appendix F.
+3.7
+Hypothetical evaluation
+Based on the simulation results, we perform evaluation by comparing the observed player
+positioning at different moments within a play with a distribution of hypothetical alterna-
+tives. Here, we illustrate with the ball carrier application as mentioned in Section 3.1.
+To estimate the end-of-play yard line ℓijt in (1), we use a multinomial classification ap-
+proach. We consider the response at one-yard increments corresponding to possible ending
+yard lines between 10 and 110, where 10 represents the offense’s own end zone and 110
+represents the target end zone. The model estimates the conditional probability of each
+ending location given the observed tracking features, capturing uncertainty over the range
+of possible yard lines. We then obtain the expected ending yard line by summing over the
+possible yard lines weighted by their predicted probabilities. That is,
+ℓijt = E [Lijt | Xijt] =
+110
+X
+l=10
+l P (Lijt = l | Xijt) .
+(5)
+We train a multinomial classification model to estimate ℓijt using CatBoost, a gradient
+boosting-based library (Prokhorenkova et al., 2018). All details regarding our end-of-play
+yard line model are provided in Appendix E. Since our player evaluation framework is
+modular, this model can be replaced by any other method for predicting the ending yard
+12
+
+
+===== PAGE 13 =====
+
+line. For further discussion of this prediction problem, we point the reader to prior work
+such as Yurko et al. (2020) and Gordeev and Singer (2020)1.
+We then perform hypothetical evaluation for a ball carrier at a given frame within a
+play as follows.
+• Estimate ball carrier ending yard line. First, we obtain ˆℓijt for player j given
+their observed location at frame t during play i.
+• Estimate hypothetical ending yard line. Next, we obtain the predicted values
+ˆℓ(1)
+ijt, . . . , ˆℓ(H)
+ijt for each location associated with hypothetical step h = 1, . . . , H at frame
+t during play i. This gives us a distribution of hypothetical ending yard line across
+different simulated steps at a given moment in a play.
+• Evaluate ball carrier movement.
+We then compute the difference δijt in the
+predicted ending yard line between the location of ball carrier j and each hypothetical
+step h = 1, . . . , H at frame t during play i. That is,
+δ(h)
+ijt = ˆℓijt −ˆℓ(h)
+ijt .
+(6)
+Ultimately, this allows us to compare the observed ball carrier movement against a
+distribution of simulated alternatives in terms of a play outcome quantity (i.e., yards). For
+instance, at each time point t of play i, we can average across the distribution of hypothetical
+steps h = 1, . . . , H to obtain a point estimate
+¯δijt = 1
+H
+H
+X
+h=1
+δ(h)
+ijt
+(7)
+for the yardage difference between ball carrier j and the simulated baseline, along with
+corresponding quantile-based interval estimates. We can then summarize across different
+moments within each play and produce a variety of player valuation metrics, which is
+illustrated in Section 4.3. We believe this presents a practical approach for summarizing
+the complexity of player tracking data into intuitive measures of player performance.
+4
+Results
+4.1
+Inference on model parameters: player ratings
+Our multilevel models allow us to gain insights into the step-and-turn movement of NFL
+running backs during the first nine weeks of the 2022 season. Figure 4 shows posterior
+distributions of the concentration random effect wj in the turn angle model for running backs
+with at least 70 rush attempts across the considered plays. Here, the players are arranged
+by their posterior mean estimates, which demonstrate the ability to display variable change
+of direction. In particular, a higher posterior mean is associated with lower variability (or
+greater concentration) in making directional changes when carrying the ball.
+1We note that the task of modeling rushing yards is not the primary focus of our paper. Besides, we
+suspect that many NFL teams and vendors have their own version of the end-of-play yard line model, as
+this was a foundational development in football analytics when tracking data first became available.
+13
+
+
+===== PAGE 14 =====
+
+Travis Etienne
+Dalvin Cook
+Devin Singletary
+Aaron Jones
+Jeffery Wilson
+Christian McCaffrey
+Kenneth Walker
+Breece Hall
+Michael Carter
+Khalil Herbert
+Cordarrelle Patterson
+Tony Pollard
+Derrick Henry
+Saquon Barkley
+A.J. Dillon
+Antonio Gibson
+Alvin Kamara
+Tyler Allgeier
+Nick Chubb
+Raheem Mostert
+Josh Jacobs
+Miles Sanders
+Austin Ekeler
+Rhamondre Stevenson
+David Montgomery
+Joe Mixon
+Jamaal Williams
+James Robinson
+Ezekiel Elliott
+Leonard Fournette
+Dameon Pierce
+Kareem Hunt
+Najee Harris
+Jonathan Taylor
+−0.50
+−0.25
+0.00
+0.25
+RB concentration random effect
+Figure 4: Posterior distributions of the turn angle concentration random effect wj for NFL
+running backs with at least 70 rush attempts on running plays over the first nine weeks
+of the 2022 regular season. For each player, the posterior mean and corresponding 95%
+credible interval are depicted.
+14
+
+
+===== PAGE 15 =====
+
+In this leaderboard, we clearly see Jonathan Taylor as the player with the least variability
+in turn angle relative to the rest of the ball carriers. This considerably makes sense, as
+Taylor is known to have a tendency to run straight ahead with speed rather than making
+variable directional adjustments (e.g., making cuts). In addition, the scouting report from
+his college career indicates that “[h]e’s more of a straight-ahead runner than make-you-miss
+guy. . . ” (Kramer, 2019). This further validates our results and lends more credibility to
+our estimates as an effective measure of ball carrier’s change of direction variability.
+Note that there are substantial differences in the credible intervals among this subset of
+running backs. In particular, there are no overlaps between the intervals between the top
+and bottom ball carriers in this leaderboard. Thus, our estimates provide discriminative
+power for differentiating between the players, which is a useful statistical property of a
+performance metric in sports (Franks et al., 2016).
+Next, we examine the running back random effect estimates in both step length and turn
+angle models together, to gain more understanding of the player movement profiles. For
+the same subset of players as before, Figure 5 shows the joint distribution for the posterior
+means of the running back random effects uj and wj in the step length and turn angle
+models, respectively (see also Appendix D for our step length leaderboard).
+We notice
+different traits of running backs as revealed by the scatterplot.
+For example, Jonathan
+Taylor displays long strides but low variability in turn angle when carrying the ball. As
+alluded to earlier, Taylor tends to lean on speed in his running game more so than making
+directional adjustments. On the other hand, Christian McCaffrey is a shifty ball carrier
+that covers shorter distance between time steps. This may indicate that McCaffrey exhibits
+lateral agility and can change direction rapidly, while also is a patient runner that relies on
+shorter strides to stay balanced. Overall, our results suggest that some players are more
+effective at running straight with speed to gain ground quickly, while others excel at making
+erratic, variable turns.
+4.2
+Example play evaluation
+To illustrate, we use the example play mentioned in Section 2 and assess the observed
+movement of Denver Broncos running back Javonte Williams throughout this play. Figure
+1 shows the actual trajectory for Williams, as well as 100 simulated steps at each time point
+along this path, following our simulation procedure in Section 3.6. Using the distribution
+of hypothetical steps at each frame, we can obtain relevant summary about the play.
+We now focus on a single snapshot at the first contact event to illustrate our step selection
+analysis. Figure 6 shows the simulated steps for the moment of first contact, demonstrating
+how our generative approach captures the variability and alternative possibilities of player
+movement. We also display the estimated ending yard line for the ball carrier compared
+to the distribution of hypothetical ending yard line. We see that the observed performance
+estimate lies in the upper tail (above the 95th percentile) of the hypothetical distribution.
+Thus, the actual player positioning yields a more favorable outcome than most of the
+simulated alternatives at this particular instant of first contact. We note that the same
+snapshot-level analysis can be done for other moments during this play as well as other
+plays in our sample.
+Next, we compute the ¯δ value for each frame as described in Equation (7) to evaluate
+15
+
+
+===== PAGE 16 =====
+
+T. Etienne
+D. Cook
+D. Singletary
+A. Jones
+J. Wilson
+C. McCaffrey
+K. Walker
+B. Hall
+M. Carter
+K. Herbert
+C. Patterson
+T. Pollard
+D. Henry
+S. Barkley
+A. Dillon
+A. Gibson
+A. Kamara
+T. Allgeier
+N. Chubb
+R. Mostert
+J. Jacobs
+M. Sanders
+A. Ekeler
+R. Stevenson
+D. Montgomery
+J. Mixon
+J. WilliamsJ. Robinson
+E. Elliott
+L. Fournette
+D. Pierce
+K. Hunt
+N. Harris
+J. Taylor
+−0.3
+−0.2
+−0.1
+0.0
+0.1
+0.2
+−0.01
+0.00
+0.01
+Posterior mean of uj
+Posterior mean of wj
+Figure 5: Relationship between the posterior means of the running back random effects
+uj (on a transformed scale) and wj when modeling the mean step length and turn angle
+concentration, respectively (r = 0.279). Results shown here are for NFL running backs
+with at least 70 rush attempts on running plays over the first nine weeks of the 2022 regular
+season.
+the ball carrier movement during this example play. Figure 7 shows the changes in ¯δ as the
+play progresses, which represents the average yardage difference between the observed and
+hypothetical movement. We can integrate across all moments in time to get an accumulated
+¯δ value for this play. Overall, the observed ball carrier movement is worth +11.4 yards,
+relative to the hypothetical baseline. This aggregate can be further broken down by smaller
+time segments within the play to identify which phases positively or negatively contribute to
+the overall player performance. This type of micro-level breakdown can provide actionable
+insights for improving specific stages of the run.
+Following the handoff, we observe a segment of frames with negative difference in yards
+on average between the observed and hypothetical player movement. This suggests early
+movement inefficiency by Javonte Williams, who initially runs into a congested area in the
+actual play. However, Williams manages to get out of traffic and begins to outperform
+the simulated alternatives in later moments of this play. At the event of first contact and
+adjacent frames, the yardage differential increases and reaches peak performance at near +3
+yards. This indicates a positive deviation from the hypothetical baseline; thus post-contact
+movement is highly efficient during this time window. In the actual play, Williams bounces
+off multiple tackles during this phase of the run. Noticeably, the interval band widens as
+the play develops, reflecting increased variability and uncertainty in post-contact dynamics.
+After the first down is secured, the yardage differential is near zero and eventually drops
+into negative values.
+Hence, during the final phase of the run, the observed movement
+contributes marginal value compared to the hypothetical alternatives.
+16
+
+
+===== PAGE 17 =====
+
+Observed
+0.00
+0.25
+0.50
+0.75
+1.00
+37
+39
+41
+Estimated hypothetical ending yard line
+Density
+Figure 6: Top: Simulated ball carrier steps for the moment of first contact in the example
+play. The offense’s moving direction is from right to left. The black line represents the
+observed ball carrier step for this frame, and the gray lines represent the hypothetical steps
+obtained from 100 simulations. The blue vertical line denotes the line of scrimmage, and
+other offensive and defensive players nearby are highlighted in orange and white, respec-
+tively. Bottom: Distribution of hypothetical ending yard line compared to the estimated
+ending yard line by ball carrier at first contact.
+17
+
+
+===== PAGE 18 =====
+
+Handoff
+First contact
+First down
+Tackle
+−6
+−3
+0
+3
+6
+100
+120
+140
+Frame
+Difference in yards
+Figure 7: Changes in the difference in yards (with 95% credible interval) between the
+observed and hypothetical ball carrier movement throughout the example play.
+4.3
+Player performance metrics
+For each of the 5,400 considered run plays from the first nine weeks of the 2022 season, we
+implement the simulation procedure presented in Section 3.6 and generate a distribution of
+100 hypothetical ball carrier steps at each frame within a play. This enables us to compare
+the observed and simulated player movement at any moment in any given play. Our results
+can be further aggregated to construct meaningful metrics for player evaluation. Here, we
+present two examples of such measures: yards success rate and explosiveness.
+Example 1 (Yards success rate). We compute the fraction of frames in which the δijt value
+defined in (6) exceeds zero. This indicates how often the observed ball carrier performs
+better than the simulated alternatives in terms of yards. We calculate this quantity as
+follows. Using the distribution of h = 1, . . . , H hypothetical steps generated for ball carrier
+j at frame t of play i, we compute
+1
+H
+H
+X
+h=1
+1(δ(h)
+ijt > 0).
+(8)
+This gives us a frame-level summary for the proportion of simulations where the actual
+positioning yields higher estimated yardage than the hypothetical movement. From here,
+we summarize the overall tendency of a ball carrier to outperform the hypothetical baseline
+by averaging over all observed frames.
+Table 3 provides a list of the top and bottom 5 players based on the average fraction
+of positive yards relative to hypothetical behavior. This captures how consistently a player
+exceeds the play value they hypothetically would have gained. We notice players at the
+top led by Josh Jacobs with repeatable ability to generate positive yardage relative to
+the simulated baseline. On the other hand, we observe less frequent and reliable yardage
+18
+
+
+===== PAGE 19 =====
+
+Table 3: Leaderboard of NFL running backs (with at least 70 rush attempts over the first
+nine weeks of the 2022 regular season) according to our yards success rate measure on
+average via hypothetical comparison.
+Rank
+Player
+Team
+Plays
+Yards success rate
+1
+Josh Jacobs
+LV
+134
+0.542
+2
+Miles Sanders
+PHI
+127
+0.539
+3
+Travis Etienne
+JAX
+106
+0.527
+4
+Dameon Pierce
+HOU
+135
+0.512
+5
+James Robinson
+JAX/NYJ
+87
+0.507
+...
+...
+...
+...
+...
+30
+Christian McCaffrey
+CAR/SF
+104
+0.457
+31
+Raheem Mostert
+MIA
+104
+0.453
+32
+Cordarrelle Patterson
+ATL
+70
+0.450
+33
+A.J. Dillon
+GB
+95
+0.448
+34
+Michael Carter
+NYJ
+81
+0.446
+deviation for ball carriers like Michael Carter and A.J. Dillon. This could be indicative of
+inefficiencies in either individual running style or offensive execution.
+Example 2 (Explosiveness). We quantify a ball carrier’s tendency to produce outcomes
+in the extreme right tail of the hypothetical ending yard line distribution.
+Specifically,
+we measure whether the observed yardage at each frame exceeds a high quantile of the
+posterior predictive distribution of hypothetical play values. To some extent, this captures
+a player’s ability to generate rare, high-impact plays and extreme outcomes (e.g., long gains,
+breakaway touchdowns, etc.)
+For a ball carrier j at frame t during play i, we compute
+1(ˆℓijt > q0.95(ˆℓ(h)
+ijt )),
+(9)
+where q0.95(ˆℓ(h)
+ijt ) denotes the 95% quantile of the hypothetical ending yard line distribution
+at frame t, for h = 1, . . . , H. We then average over all frames within a play, and across all
+observed plays for each ball carrier to obtain a player-level summary of explosiveness.
+Table 4 reports a leaderboard of NFL running backs rated by the proposed explosiveness
+measure. Our metric identifies players such as Travis Etienne and Kenneth Walker as the
+leaders in the rankings. These running backs are widely recognized for their explosive burst
+and ability to break off long-yardage plays. In contrast, we observe lower explosiveness
+values for players at the bottom of our list—only around half those of the top performers.
+In particular, A.J. Dillon, Jamaal Williams and Tyler Allgeier are the least likely to produce
+extreme yardage outcomes among the considered running backs. This aligns with their
+rushing profiles, which are typically characterized by powerful, short gains in short yardage
+situations rather than frequent explosive plays.
+We note that these are just examples of player evaluation metrics provided by our
+framework based on a nine-week sample of tracking data, and there are certainly more
+quantities to be explored. Since our framework enables hypothetical comparison at different
+time points throughout a play, one could consider other summary functions such as the sum
+19
+
+
+===== PAGE 20 =====
+
+Table 4: Leaderboard of NFL running backs (with at least 70 rush attempts over the first
+nine weeks of the 2022 regular season) according to our explosiveness measure on average
+via hypothetical comparison.
+Rank
+Player
+Team
+Plays
+Explosiveness
+1
+Travis Etienne
+JAX
+106
+0.118
+2
+Aaron Jones
+GB
+100
+0.095
+3
+Kenneth Walker
+SEA
+94
+0.093
+4
+Miles Sanders
+PHI
+127
+0.092
+5
+Antonio Gibson
+WAS
+86
+0.089
+...
+...
+...
+...
+...
+30
+Michael Carter
+NYJ
+81
+0.054
+31
+David Montgomery
+CHI
+103
+0.054
+32
+A.J. Dillon
+GB
+95
+0.050
+33
+Jamaal Williams
+DET
+118
+0.044
+34
+Tyler Allgeier
+ATL
+91
+0.035
+or average across different time windows (e.g., after first contact, before crossing the line of
+scrimmage, etc.)
+5
+Discussion
+In this paper, we introduce a generative modeling approach for evaluating the frame-level
+player movement via hypothetical comparison. Specifically, we explicitly model the total
+movement as a function of a player’s step length and turn angle at every moment within
+a play. Our models incorporate spatial features derived from high-resolution tracking data
+along with player random effects, which gives us insights into the step-and-turn movement
+profiles of NFL players. Since the multilevel models are fit in a Bayesian framework, we
+show how they can be used to perform simulation to generate hypothetical steps at any
+given frame within a play. This, in turn, facilitates player evaluation through hypothetical
+comparison, which we demonstrate with the expected ending yard line by ball carriers.
+While our analysis focuses on nine weeks of data from the 2022 NFL season, our general
+framework can be applied to a longer time window or multiple seasons, provided that a
+larger sample of tracking data is available.
+We highlight that our methods naturally extend to other football contexts and sports
+involving player tracking data. For example, in soccer, player trajectories are driven not only
+by a single movement objective but also by discrete actions by the player in possession of the
+ball such as passing, dribbling, and shooting (Fernandez et al., 2021). This can be formalized
+by appending our step selection framework to an action selection layer. In particular, at
+each frame t, a player first selects an action at among all potential actions A according to
+an action model p(at | Xt). The resulting movement, conditional on the chosen action at,
+is then model via a step selection distribution p(st+1, φt+1 | at, Xt), which governs the step
+length and turn angle for the next frame. This approach enables hypothetical evaluation
+of both action choices and player movement. Specifically, it is possible to evaluate whether
+20
+
+
+===== PAGE 21 =====
+
+a player’s observed action is advantageous relative to alternative available actions in the
+same situation, or quantify how different movement paths following the same action might
+have altered downstream outcomes.
+Further, there is more work to be done regarding our simulation strategy. Our current
+framework employs a step selection simulation strategy to obtain a distribution of hypothet-
+ical next steps at each time point. Moving beyond this setting, we could use our proposed
+step and turn models to perform forward trajectory simulation to generate full ball car-
+rier paths. Specifically, starting from an initial handoff location, we could repeatedly draw
+posterior predictive step length and turn angle, and update spatial covariates needed to
+simulate the next frame. This would produce a distribution of entire hypothetical trajecto-
+ries rather than local alternative steps at each moment within a play. Two key challenges
+arise in pursuing this extension. First, forward simulation requires a well-calibrated tackle
+probability model to govern the termination of simulated trajectories. Second, it would be
+necessary to model not only the ball carrier’s movement but also the movements of other
+players on offense and defense. Because the on-field spatial configuration at each frame is
+jointly determined by the locations and trajectories of all players, holding non-ball carrier
+trajectories fixed would introduce systematic bias in the simulation results. We look forward
+to exploring these extensions in order to establish more innovative approaches for player
+evaluation in sports with tracking data.
+Acknowledgments
+We thank the organizers of the NFL Big Data Bowl 2025 for hosting the competition and
+providing access to the data.
+Code availability
+All code related to this paper is available at https://github.com/qntkhvn/nfl-step-turn.
+The data provided by the NFL Big Data Bowl 2025 are available at https://www.kaggle.
+com/competitions/nfl-big-data-bowl-2025/data.
+References
+Albert, J., Glickman, M., Swartz, T., and Koning, R. (2017).
+Handbook of Statistical
+Methods and Analyses in Sports. Chapman & Hall/CRC Handbooks of Modern Statistical
+Methods. New York: Chapman and Hall/CRC Press.
+Bajons, R., Koslik, J.-O., Michels, R., and ¨Otting, M. (2026). PEP: a tackle value measuring
+the prevention of expected points. Journal of Quantitative Analysis in Sports, 22(1):35–
+51.
+Baumer, B. S., Matthews, G. J., and Nguyen, Q. (2023). Big ideas in sports analytics and
+statistical tools for their investigation. WIREs Computational Statistics, 15(6):e1612.
+21
+
+
+===== PAGE 22 =====
+
+Burke, B. (2019).
+DeepQB: deep learning with player tracking to quantify quarterback
+decision-making & performance. In Proceedings of the 2019 MIT Sloan Sports Analytics
+Conference.
+B¨urkner, P.-C. (2017). brms: An R Package for Bayesian Multilevel Models Using Stan.
+Journal of Statistical Software, 80(1):1–28.
+Carpenter, B., Gelman, A., Hoffman, M. D., Lee, D., Goodrich, B., Betancourt, M.,
+Brubaker, M., Guo, J., Li, P., and Riddell, A. (2017). Stan: A probabilistic programming
+language. Journal of Statistical Software, 76(1):1–32.
+Cervone, D., D’Amour, A., Bornn, L., and Goldsberry, K. (2016). A multiresolution stochas-
+tic process model for predicting basketball possession outcomes. Journal of the American
+Statistical Association, 111(514):585–599.
+Chu, D., Reyers, M., Thomson, J., and Wu, L. Y. (2020).
+Route identification in the
+National Football League. Journal of Quantitative Analysis in Sports, 16(2):121–132.
+Deshpande, S. K. and Evans, K. (2020). Expected hypothetical completion probability.
+Journal of Quantitative Analysis in Sports, 16(2):85–94.
+Dutta, R., Yurko, R., and Ventura, S. L. (2020). Unsupervised methods for identifying pass
+coverage among defensive backs with NFL player tracking data. Journal of Quantitative
+Analysis in Sports, 16(2):143–161.
+Fassmeyer, D., Cordes, M., and Brefeld, U. (2025). Interactive sequential generative models
+for team sports. Machine Learning, 114(38).
+Felsen, P., Lucey, P., and Ganguly, S. (2018). Where Will They Go? Predicting Fine-
+Grained Adversarial Multi-Agent Motion using Conditional Variational Autoencoders.
+In Ferrari, V., Hebert, M., Sminchisescu, C., and Weiss, Y., editors, Computer Vision –
+ECCV 2018, pages 761–776, Cham. Springer International Publishing.
+Fernandez, J., Bornn, L., and Cervone, D. (2021). A framework for the fine-grained eval-
+uation of the instantaneous expected value of soccer possessions.
+Machine Learning,
+110(6):1389–1427.
+Franks, A. M., D’Amour, A., Cervone, D., and Bornn, L. (2016). Meta-analytics: tools
+for understanding the statistical properties of sports metrics. Journal of Quantitative
+Analysis in Sports, 12(4):151–165.
+Gelman, A. (2006).
+Prior distributions for variance parameters in hierarchical models.
+Bayesian Analysis, 1(3):515–534.
+Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., and Rubin, D. B.
+(2013). Bayesian Data Analysis, Third Edition. Chapman & Hall/CRC Texts in Statis-
+tical Science. Taylor & Francis.
+Gelman, A. and Rubin, D. B. (1992). Inference from iterative simulation using multiple
+sequences. Statistical Science, 7(4):457–472.
+22
+
+
+===== PAGE 23 =====
+
+Gordeev,
+D. and Singer,
+P. (2020).
+Nfl big data bowl:
+1st place solution the
+zoo.
+Kaggle.
+https://www.kaggle.com/competitions/nfl-big-data-bowl-2020/
+discussion/119400.
+Groom, S., Belo, F., Rice, A., Anderson, L., and Wang, S. (2026). A machine learning
+framework for off ball defensive role and performance evaluation in football. arXiv preprint
+arXiv:2601.00748.
+Gu, C. and De Silva, V. (2023). Deep Generative Multi-Agent Imitation Model as a Com-
+putational Benchmark for Evaluating Human Performance in Complex Interactive Tasks:
+A Case Study in Football. arXiv preprint arXiv:2303.13323.
+Hoffman, M. D. and Gelman, A. (2014).
+The No-U-Turn Sampler: Adaptively Setting
+Path Lengths in Hamiltonian Monte Carlo.
+Journal of Machine Learning Research,
+15(47):1593–1623.
+Hooten, M. B., Johnson, D. S., McClintock, B. T., and Morales, J. M. (2017). Animal
+Movement: Statistical Models for Telemetry Data. CRC Press.
+Horton, M. (2020). Learning feature representations from football tracking. In Proceedings
+of the 2020 MIT Sloan Sports Analytics Conference.
+Kovalchik, S. A. (2023). Player Tracking Data in Sports. Annual Review of Statistics and
+Its Application, 10(1):677–697.
+Kramer, A. (2019). Jonathan Taylor Wants More, More, More. Bleacher Report. https://
+bleacherreport.com/articles/2854041-jonathan-taylor-wants-more-more-more.
+Le, H. M., Carr, P., Yue, Y., and Lucey, P. (2017a).
+Data-driven ghosting using deep
+imitation learning. In Proceedings of the 2017 MIT Sloan Sports Analytics Conference.
+Le, H. M., Yue, Y., Carr, P., and Lucey, P. (2017b). Coordinated multi-agent imitation
+learning. In Precup, D. and Teh, Y. W., editors, Proceedings of the 34th International
+Conference on Machine Learning, volume 70 of Proceedings of Machine Learning Re-
+search, pages 1995–2003. PMLR.
+Leos-Barajas, V., Alvarez-Castro, I., and Morales, J. M. (2026).
+Statistics for animal
+tracking data. Annual Review of Statistics and Its Application, 13.
+Lopez, M., Bliss, T., Blake, A., Mooney, P., and Howard, A. (2024). NFL Big Data Bowl
+2025. https://kaggle.com/competitions/nfl-big-data-bowl-2025.
+Lopez, M. J. (2020). Bigger data, better questions, and a return to fourth down behavior: an
+introduction to a special issue on tracking datain the National Football League. Journal
+of Quantitative Analysis in Sports, 16(2):73–79.
+Lowe, Z. (2013).
+Lights, cameras, revolution.
+Grantland.
+https://grantland.com/
+features/the-toronto-raptors-sportvu-cameras-nba-analytical-revolution.
+23
+
+
+===== PAGE 24 =====
+
+Michels, R., Bajons, R., and Fischer, J.-O. (2026). Integrating Unsupervised and Supervised
+Learning for the Prediction of Defensive Schemes in American Football. arXiv preprint
+arXiv:2602.10784.
+Nguyen, Q., Jiang, R., Ellingwood, M., and Yurko, R. (2025). Fractional tackles: leveraging
+player tracking data for within-play tackling evaluation in American football. Scientific
+Reports, 15:2148.
+Nguyen, Q. and Yurko, R. (2025a). A multilevel model with heterogeneous variances for
+snap timing in the National Football League. Journal of the Royal Statistical Society:
+Series A (Statistics in Society).
+Nguyen, Q. and Yurko, R. (2025b).
+A Bayesian circular mixed-effects model for ex-
+plaining variability in directional movement in American football.
+arXiv preprint
+arXiv:2507.06122.
+Nguyen, Q., Yurko, R., and Matthews, G. J. (2024). Here Comes the STRAIN: Analyzing
+Defensive Pass Rush in American Football with Player Tracking Data. The American
+Statistician, 78(2):199–208.
+Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., and Gulin, A. (2018). Cat-
+Boost: unbiased boosting with categorical features. In Proceedings of the 32nd Interna-
+tional Conference on Neural Information Processing Systems, NIPS’18, pages 6639–6649,
+Red Hook, NY, USA. Curran Associates Inc.
+R Core Team (2025). R: A Language and Environment for Statistical Computing. R Foun-
+dation for Statistical Computing, Vienna, Austria.
+Radke, D. and Orchard, A. (2023). Presenting multiagent challenges in team sports analyt-
+ics. In Ricci, A., Yeoh, W., Agmon, N., and An, B., editors, Proceedings of the 22nd In-
+ternational Conference on Autonomous Agents and Multiagent Systems (AAMAS 2023),
+pages 1781–1785. IEEE Computer Society.
+Reyers, M. and Swartz, T. B. (2021). Quarterback evaluation in the National Football
+League using tracking data. AStA Advances in Statistical Analysis, pages 1–16.
+Romer, D. (2006). Do Firms Maximize? Evidence from Professional Football. Journal of
+Political Economy, 114(2):340–365.
+Schmid, M., Blauberger, P., and Lames, M. (2021). Simulating Defensive Trajectories in
+American Football for Predicting League Average Defensive Movements. Frontiers in
+Sports and Active Living, 3:669845.
+Seidl, T., Cherukumudi, A., Hartnett, A., Carr, P., and Lucey, P. (2018). Bhostgusters:
+Realtime Interactive Play Sketching with Synthesized NBA Defenses. In Proceedings of
+the 2018 MIT Sloan Sports Analytics Conference.
+Stokes, T., Bagga, G., Kroetch, K., Kumagai, B., and Welsh, L. (2024). A generative ap-
+proach to frame-level multi-competitor races. Journal of Quantitative Analysis in Sports,
+20(4):365–383.
+24
+
+
+===== PAGE 25 =====
+
+Wu, S. and Bornn, L. (2018). Modeling offensive player movement in professional basketball.
+The American Statistician, 72(1):72–79.
+Yurko, R., Matano, F., Richardson, L. F., Granered, N., Pospisil, T., Pelechrinis, K., and
+Ventura, S. L. (2020). Going deep: models for continuous-time within-play valuation of
+game outcomes in American football with tracking data. Journal of Quantitative Analysis
+in Sports, 16(2):163–182.
+Yurko, R., Nguyen, Q., and Pelechrinis, K. (2026). NFL Ghosts: A framework for evaluating
+defender positioning with conditional density estimation. Annals of Applied Statistics,
+20(1):873–892.
+Yurko, R., Ventura, S., and Horowitz, M. (2019). nflWAR: a reproducible method for offen-
+sive player evaluation in football. Journal of Quantitative Analysis in Sports, 15(3):163–
+183.
+A
+Assesments of step length model
+To model step length, we first attempt to use a distribution suited for modeling a positive,
+continuous response. Several candidates here include Gamma, log-normal and Weibull, as
+these are also common choices for modeling step length in the animal movement literature
+(Hooten et al., 2017). However, we find that these models do not provide a good fit to the
+data (see our assessment below). We then consider a transformation for the step length
+values. Upon investigation, we choose a scaled arcsine transformation. In particular, we first
+normalize the step length to be between 0 and 1, before applying an arcsine transformation
+to map the normalized values to the real line.
+We now perform posterior predictive checks to compare our proposed step length model
+with a Gamma model and a log-normal model. In all models, we control for the same
+features and random effects as described in Section 3.3. Each model is fit in a Bayesian
+framework with the same specifications as before: 4 parallel chains, each made up of 5,000
+iterations, and a warmup of 2,500 draws.
+After fitting, we generate 25 replications of
+the step length values from the posterior predictive distribution and compare them to the
+actual data. Figure 8 shows density curves of the posterior predictive distributions for our
+considered models along with the observed step length distribution.
+We see that the Gamma and log-normal models both provide a poor fit to the data.
+In particular, there is a clear departure from the observed distribution, as we observe a
+major overestimation of density near shorter steps and underestimation in the tail region.
+As a result, the posterior predictive distributions for these models do match the empirical
+step length distribution. On the other hand, our proposed step length model (via a scaled
+arcsine transformation) appears to align most closely with the observed step length distri-
+bution, providing the best overall fit among the three model candidates. Despite a minor
+deviation toward the left side (where the density of shorter step length values are slightly
+overestimated), the model generally aligns well with the data across most of the range,
+particularly in the right tail. This suggests that our step length model in (2) adequately
+reflects the key features of the observed distribution.
+25
+
+
+===== PAGE 26 =====
+
+Note that in our analysis, the player-level random effect estimates for uj are on a trans-
+formed scale, resulting from the aforementioned scaled arcsine transformation. Because this
+transformation is monotonically increasing, higher estimates of uj directly correspond to
+longer step lengths, and vice versa.
+Log−normal
+Gamma
+Transformation
+0
+1
+2
+3
+0.0
+0.2
+0.4
+0.6
+0.0
+0.2
+0.4
+0.6
+0.0
+0.2
+0.4
+0.6
+Step length
+Density
+Figure 8: Posterior predictive distributions (in gray) and observed distribution (in black)
+for transformation, Gamma, and log-normal models for step length.
+26
+
+
+===== PAGE 27 =====
+
+B
+MCMC diagnostics
+For both step length and turn angle models, we assess MCMC convergence using ˆR statistics
+and visual inspection of trace plots. All parameters show satisfactory ˆR values of near 1 (see
+Figure 9), and their trace plots reveal good mixing and no apparent lack of convergence.
+In addition, Figure 10 displays effective sample sample size ratio for all model parameters,
+showing no issues with sampling efficiency.
+Below, we present trace plots for the standard deviation parameters (σ, τu, τv, and τw)
+in Figure 11.
+We focus on these parameters because variance components characterize
+between-player heterogeneity and are often challenging to estimate in hierarchical models.
+Trace plots for the remaining parameters, which also indicate good convergence, are omitted
+for brevity.
+Step length
+Turn angle
+0.999
+1.000
+1.001
+1.002
+1.003
+0.999
+1.000
+1.001
+1.002
+1.003
+0
+10
+20
+0
+10
+20
+30
+R−hat
+Frequency
+Figure 9: Histograms of ˆR values for step length and turn angle model parameters. All
+values are close to 1.
+Step length
+Turn angle
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+0
+10
+20
+30
+0
+10
+20
+30
+40
+Effective sample size ratio
+Frequency
+Figure 10: Histograms of effective sample size ratio values for step length and turn angle
+model parameters.
+27
+
+
+===== PAGE 28 =====
+
+τw
+τv
+τu
+σ
+0
+500
+1000
+1500
+2000
+2500
+0
+500
+1000
+1500
+2000
+2500
+0
+500
+1000
+1500
+2000
+2500
+0
+500
+1000
+1500
+2000
+2500
+0.0595
+0.0600
+0.0605
+0.004
+0.005
+0.006
+0.007
+0.008
+0.002
+0.003
+0.004
+0.005
+0.006
+0.16
+0.20
+0.24
+0.28
+Iteration
+Chain
+1
+2
+3
+4
+Figure 11: Trace plots for the standard deviation parameters in the step length and turn
+angle models (σ, τu, τv, and τw).
+28
+
+
+===== PAGE 29 =====
+
+C
+Sensitivity analysis
+We investigate the sensitivity of our analysis with respect to the choice of prior distri-
+butions.
+Specifically, we explore different weakly informative prior distributions for the
+variance components of our step length and turn angle models, namely the standard devi-
+ation parameters σ, τu, τv, and τw. We compare half-Cauchy(0,1), half-normal(0,1), and
+half-t3 priors. For each prior specification considered, we assign the same prior distribution
+to all standard deviation parameters when fitting the models.
+Figure 12 shows the results for our sensitivity analysis. Overall, the posterior distribu-
+tions of the standard deviation parameters are highly similar, and our findings are robust
+across different prior choices.
+After more inspection, we find that the resulting player
+random effect estimates and rankings are unchanged regardless of the specification. This
+suggests that the inferred differences in player movement characteristics are primarily driven
+by the observed tracking data rather than by the choice of prior.
+σ
+τu
+τv
+τw
+half −cauchy
+half −normal
+half −t
+0.0590
+0.0595
+0.0600
+0.0605
+0.004 0.005 0.006 0.007 0.008
+0.002 0.003 0.004 0.005 0.006
+0.15
+0.20
+0.25
+0.30
+0
+400
+800
+1200
+0
+400
+800
+1200
+0
+250
+500
+750
+1000
+1250
+Estimate
+Frequency
+Figure 12: Comparison of standard deviation parameter estimates for step length and
+turn angle models with different priors (half-t3, half-normal(0, 1), half-Cauchy(0, 1)) for the
+standard deviation parameters.
+29
+
+
+===== PAGE 30 =====
+
+D
+Player ratings: step length model
+Cordarrelle Patterson
+Christian McCaffrey
+Raheem Mostert
+Michael Carter
+Devin Singletary
+Leonard Fournette
+Dalvin Cook
+A.J. Dillon
+Jeffery Wilson
+Tyler Allgeier
+Jamaal Williams
+Alvin Kamara
+David Montgomery
+Saquon Barkley
+Khalil Herbert
+Joe Mixon
+Derrick Henry
+Nick Chubb
+Breece Hall
+Kareem Hunt
+James Robinson
+Ezekiel Elliott
+Najee Harris
+Tony Pollard
+Austin Ekeler
+Aaron Jones
+Antonio Gibson
+Kenneth Walker
+Dameon Pierce
+Rhamondre Stevenson
+Jonathan Taylor
+Travis Etienne
+Josh Jacobs
+Miles Sanders
+−0.02
+−0.01
+0.00
+0.01
+0.02
+RB random effect
+Figure 13: Posterior distributions of the ball carrier random effect uj in the step length
+model (on a transformed scale) for NFL running backs with at least 70 rush attempts on
+running plays over the first nine weeks of the 2022 regular season. For each player, the
+posterior mean and corresponding 95% credible interval are depicted.
+30
+
+
+===== PAGE 31 =====
+
+E
+End-of-play yard line model
+We train a multinomial classification model using the CatBoost library to estimate the
+expected ending yard line ℓijt for player j at frame t of play i. Our model accounts for
+frame-level features about the ball carrier and all other players on both offense and defense
+as summarized in Table 2. It is trained on all data from the provided tracking sample,
+covering the first nine weeks of the 2022 NFL season.
+We perform hyperparameter tuning using grouped 5-fold cross-validation, where ob-
+servations are partitioned into folds at the game level. The hyperparameter search space
+includes {100, 200, 500, 1000, 1500} iterations and learning rates of {0.01, 0.03, 0.05},
+while the maximum tree depth is fixed at 6 in advance. We find that the combination of
+1000 iterations, a learning rate of 0.03, and a maximum tree depth of 6 achieves the best
+performance in terms of RMSE.
+F
+Alternative simulation procedure
+We consider an alternative simulation setting and evaluate a ball carrier’s movement against
+a distribution of hypothetical steps generated from their player-specific random effect. To
+do so, we slightly modify our simulation procedure presented in Section 3.6. Specifically, to
+simulate step length, instead of drawing a new random effect u(h)
+new ∼N(0, τ 2(h)
+u
+) to represent
+an average player, we condition on the specific player’s random effect u(h)
+j . Similarly, to
+simulate turn angle, we replace the generic turn angle random effect draw w(h)
+new with w(h)
+j
+.
+Since the player’s estimated random intercept is used, the simulated steps and turns reflect
+hypothetical movements based on their own profile rather than a generic baseline.
+We now compute the yards success rate and explosiveness measures (as described in
+Examples 1 and 2) to compare our paper’s simulation approach and the alternative strategy.
+Figure 14 shows a strong positive correlation, suggesting that the yards success rate relative
+to a player’s own movement profile and an average baseline are well-aligned with each other.
+However, we observe observations both above and below the identity line. This is consistent
+with the set up of our simulation approaches. In particular, some ball carriers exhibit higher
+success rates against generic alternatives than against their own simulated distributions.
+Our results also highlight unique running styles for players like Christian McCaffrey, whose
+movement as a patient runner is highly effective relative to his own expectation, but is
+penalized when compared to a generic baseline.
+As for explosiveness, Figure 15 displays a strong relationship when computing this mea-
+sure for the two simulation procedures. Although the two settings generally produce similar
+evaluations, some ball carriers appear more explosive relative to the generic baseline than
+to individual-specific distributions (e.g., Travis Etienne). This highlights how the choice of
+simulation approach can affect the assessment of player movement profiles.
+31
+
+
+===== PAGE 32 =====
+
+C. Patterson
+R. Mostert
+E. Elliott
+D. Henry
+L. Fournette
+C. McCaffrey
+D. Cook
+J. Mixon
+A. Kamara
+K. Hunt
+J. Williams
+A. Jones
+A. Ekeler
+S. Barkley
+N. Chubb
+J. Wilson
+J. Jacobs
+M. Sanders
+D. Montgomery
+D. Singletary
+T. Pollard
+J. Taylor
+A. Dillon
+A. Gibson
+J. Robinson
+N. Harris
+T. Etienne
+M. Carter
+R. Stevenson
+K. Herbert
+B. Hall
+K. Walker
+D. Pierce
+T. Allgeier
+0.44
+0.46
+0.48
+0.50
+0.52
+0.45
+0.48
+0.51
+0.54
+Yards success rate (relative to generic baseline)
+Yards success rate (relative to own expectation)
+Figure 14: Relationship between yards success rate relative to a generic baseline and yards
+success rate relative to a player’s own movement profile.
+C. Patterson
+R. Mostert
+E. Elliott
+D. Henry
+L. Fournette
+C. McCaffrey
+D. Cook
+J. Mixon
+A. Kamara
+K. Hunt
+J. Williams
+A. Jones
+A. Ekeler
+S. Barkley
+N. Chubb
+J. Wilson
+J. Jacobs
+M. Sanders
+D. Montgomery
+D. Singletary
+T. Pollard
+J. Taylor
+A. Dillon
+A. Gibson
+J. Robinson
+N. Harris
+T. Etienne
+M. Carter
+R. Stevenson
+K. Herbert
+B. Hall
+K. Walker
+D. Pierce
+T. Allgeier
+0.04
+0.06
+0.08
+0.10
+0.03
+0.06
+0.09
+0.12
+Explosiveness (relative to generic baseline)
+Explosiveness (relative to own expectation)
+Figure 15: Relationship between explosiveness relative to a generic baseline and explosive-
+ness relative to a player’s own movement profile.
+32
