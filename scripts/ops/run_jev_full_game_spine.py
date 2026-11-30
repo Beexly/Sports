@@ -99,6 +99,66 @@ if not hasattr(jev_client, "choice") and hasattr(jev_client, "Client"):
             out.setdefault("model", model)
         return out
 
+    def _jev_check_questions(questions: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        """The Decisions-API oracle validates through this module-level hook too; the
+        published package only has it as a Client method (and older ones not at all)."""
+        out: dict[str, dict[str, Any]] = {}
+        for name, q in (questions or {}).items():
+            if not isinstance(q, dict) or not isinstance(q.get("instructions"), str):
+                raise ValueError(f'question "{name}" must carry instructions')
+            kind = q.get("type")
+            if kind not in ("choice", "score", "noul"):
+                raise ValueError(f'question "{name}" has invalid type {kind!r}')
+            clean: dict[str, Any] = {"type": kind, "instructions": q["instructions"]}
+            if kind == "choice":
+                opts = q.get("criteria") or q.get("options") or []
+                if len(opts) < 2:
+                    raise ValueError(f'question "{name}": choice needs >=2 options')
+                clean["criteria"] = dict(opts) if isinstance(opts, dict) else {str(o): str(o) for o in opts}
+            elif kind == "score":
+                clean["criteria"] = list(q.get("criteria") or [])
+            out[name] = clean
+        return out
+
+    # The installed generation also ships no `keystore`, which the Decisions-API oracle
+    # imports for key resolution. Provide one that reads env then the standard jev key file
+    # so an exported OPENROUTER_API_KEY is enough to run.
+    if __import__("importlib").util.find_spec("jevkit.keystore") is None:
+        import os as _os
+        import types as _types
+
+        _keystore = _types.ModuleType("jevkit.keystore")
+
+        def _key_from_env(_provider: str = "openrouter") -> str | None:
+            return _os.environ.get("OPENROUTER_API_KEY") or _os.environ.get("GSE_OPENROUTER_API_KEY")
+
+        def _key_from_file(_provider: str = "openrouter") -> str | None:
+            for cand in (Path.home() / ".config" / "jev" / "key", Path.home() / ".jevkey"):
+                try:
+                    if cand.is_file() and cand.read_text(encoding="utf-8").strip():
+                        return cand.read_text(encoding="utf-8").strip()
+                except OSError:
+                    continue
+            return None
+
+        _keystore._from_keychain = lambda _p="openrouter": None
+        _keystore._from_hermes_env = _key_from_env
+        _keystore._from_file = _key_from_file
+        _keystore.resolve = lambda p="openrouter": _key_from_env(p) or _key_from_file(p)
+        jev_client.__dict__.setdefault("keystore", _keystore)
+        import sys as _sys
+
+        _sys.modules.setdefault("jevkit.keystore", _keystore)
+        try:
+            import jevkit as _jevkit_pkg
+
+            _jevkit_pkg.keystore = _keystore
+        except Exception:  # noqa: BLE001
+            pass
+
+    if not hasattr(jev_client, "OPENROUTER_ENDPOINT"):
+        jev_client.OPENROUTER_ENDPOINT = getattr(jev_client, "API", "https://openrouter.ai/api/v1/decisions")
+    jev_client.check_questions = _jev_check_questions
     jev_client.choice = _jev_choice
     jev_client.noul = _jev_noul
     jev_client.ask = _jev_ask
