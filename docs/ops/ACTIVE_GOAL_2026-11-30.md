@@ -99,7 +99,7 @@
 - [ ] Confirm whether CAR@TB Under 43.5 now properly vetoed/adjusted after totals bias fix
 - [ ] Inspect all kicker + core props under per-family calibration + corpus gates
 - [ ] Save clean pregame bundle
-- [ ] **PARTIAL:** DK board built (`week12_car_tb_dk_live_board.json`), full audit timeout before completion
+- [ ] **PARTIAL:** DK board built (`week12_car_tb_dk_live_board.json`), full audit blocked by dependency chain (sympy, etc.)
 
 ### 3.3 Commit & Push Cleanly
 
