@@ -5,6 +5,26 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Brier decomposition implemented; the word "temperature" is a trap)
+
+- **What changed**:
+  - `intelligence/kernels/brier_decomposition.py` (new): Brier decomposition and discrimination diagnostics transcribed from `rbrier.pdf` pp.5-6 (Brier 1950, Murphy 1973, Spiegelhalter 1986, Goldstein 1996). Reliability, Murphy resolution, uncertainty, Sanders resolution, reliability-in-the-large, forecast variance, minimum and excess forecast variance, twice outcome covariance, Spiegelhalter z and p, ROC area by Mann-Whitney.
+  - `tests/kernels/test_brier_decomposition.py` (new): 10 tests, all passing. One asserts the decomposition identity closes to <1e-12 on the real pairs; others pin hand-computed values, zero-resolution for a constant forecast, AUC tie handling at 0.5, and the sign of Spiegelhalter z.
+  - `data/calibration/brier_decomposition_2026.json` (new): the receipt on the 272 real pairs.
+- **The algebra that the textbook binned identity omits**:
+  - `Brier = Reliability - Resolution + Uncertainty` is only exact when every bin holds a single forecast value. With equal-count bins it needs two more terms: `+ Var_within(f) - 2 Cov_within(d,f)`. Measuring both makes the identity close to exactly 0.00e+00 on the real pairs instead of leaving a residual that reads as a bug. Dropping either term reintroduces it, and a test fails if someone does.
+- **The real finding: "temperature" means three different things, and they disagree by 0.27**:
+  - The builder fits `p_cal = 0.5 + k (p_raw - 0.5)`, a **linear center shrink**. The conventional Kelvin-style reading is `sigmoid(logit(p)/k)`. At the stored k=0.55 on these 272 pairs: linear 0.2300, logit multiplier 0.2303, logit divisor **0.2736**. Maximum probability divergence between conventions is **0.2666** (at p_raw 0.2 the three give 0.335 / 0.318 / 0.074).
+  - Misreading the divisor costs **0.0435 Brier** and sharpens a model that needs softening.
+  - Fixed by writing `temperature_semantics: "linear_center_shrink"` and an explicit `temperature_formula` into both artifacts and into the builder, plus a warning in the module docstring.
+- **Correction to an earlier claim in this session**: I first measured the optimum under the logit-multiplier convention and reported k=0.43. Under the correct linear semantics the optimum is k=0.548, a 0.0000 Brier gain over the stored 0.55. The stored value was already right; the 0.43 was an artifact of the wrong parameterization.
+- **What the diagnostic says about the model**: raw Brier 0.2433 = Rel 0.0227 - Res 0.0240 + Unc 0.2461 + 0.00101 - 0.00254. AUC 0.646, Resolution 0.024, both invariant under any monotone map. So the calibration map can only ever fix reliability, and resolution is the ceiling: there is real ranking skill (AUC 0.646 against 0.5) with calibration cost material. Building better features raises resolution; no map can.
+- **Next role must do**:
+  - Read `temperature_semantics` before applying any calibration value from an artifact.
+  - Report the decomposition alongside plain Brier in every calibration run, so a reliability improvement is never confused with a resolution improvement.
+
+---
+
 ## 2026-11-30 (contracts now execute; Downloads inventoried)
 
 - **What changed**:

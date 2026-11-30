@@ -3007,5 +3007,7 @@
    "p_raw": 0.585506,
    "y": 0
   }
- ]
+ ],
+ "temperature_semantics": "linear_center_shrink",
+ "temperature_formula": "p_cal = 0.5 + temperature * (p_raw - 0.5)"
 }

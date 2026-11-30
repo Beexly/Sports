@@ -115,5 +115,7 @@
  "calibration_pairs_path": "data\\engine\\prop_calibration_pairs_2026.json",
  "calibration_pairs_n": 272,
  "raw_brier": 0.2433,
- "temperature_brier": 0.23
+ "temperature_brier": 0.23,
+ "probability_temperature_semantics": "linear_center_shrink",
+ "probability_temperature_formula": "p_cal = 0.5 + k * (p_raw - 0.5)"
 }
