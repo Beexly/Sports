@@ -8991,8 +8991,12 @@ def run_stage5_360_conjunction_gate(
                     _prop_calibration_layers["global_temperature_reason"] = (
                         "STACKED_SHRINK_FORBIDDEN_SINGLE_HEAD_INVARIANT"
                     )
-        except Exception:
-            pass  # provenance only; never blocks the gate
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as _cal_exc:
+            # Never blocks the gate, but must not vanish: a malformed calibration map used
+            # to disappear behind a bare `except Exception: pass`.
+            _prop_calibration_layers["calibration_map_read_failed"] = (
+                f"{type(_cal_exc).__name__}: {_cal_exc}"[:160]
+            )
         wilson_lb_lean = wilson_lower_bound(win_prob_lean * n_sims, n_sims)
         edge_vs_minus_110 = float(emp_eval["edge"]) if emp_eval["publishAllowed"] else 0.0
         if v66_prop_meta is not None:
