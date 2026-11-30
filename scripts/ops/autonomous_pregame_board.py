@@ -267,6 +267,23 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         for _p in props:
             _p["final_publish"] = False
 
+    # Kalshi secondary moneyline cross-check: AUDIT ONLY. market_weight stays
+    # 0.0 and this can never block publication or feed priors. A network failure
+    # is recorded, never raised into the board path.
+    _kalshi = {"status": "not_attempted", "market_weight": 0.0, "use": "AUDIT_ONLY"}
+    try:
+        from scripts.ops.kalshi_crosscheck import crosscheck, fetch_open_game_markets
+        _model_home = next((g.get("post_sim_prob") for g in (s5.get("game_line_evaluations") or [])
+                            if str(g.get("market", "")).lower() in ("moneyline", "h2h")
+                            and str(g.get("selection", "")).upper() == game["home"]), None)
+        if _model_home is not None:
+            _kalshi = crosscheck(fetch_open_game_markets(), game["away"], game["home"], float(_model_home))
+        else:
+            _kalshi["status"] = "no_model_home_moneyline"
+    except Exception as _exc:  # noqa: BLE001 - cross-check must never break a board
+        _kalshi = {"status": "unavailable", "error": f"{type(_exc).__name__}: {_exc}"[:240],
+                   "market_weight": 0.0, "use": "AUDIT_ONLY"}
+
     deriv = s34.get("derivatives_and_exotics_360") or {}
     td = sorted(
         deriv.get("touchdown_scorer_probabilities") or [],
@@ -306,6 +323,8 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         },
         "stage5_publish_allowed": s5.get("publishAllowed"),
         "circuit_breaker": s5.get("circuit_breaker_status"),
+        "publication_fitness": _fitness,
+        "kalshi_crosscheck": _kalshi,
     }
 
 
