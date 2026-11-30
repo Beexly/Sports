@@ -241,3 +241,46 @@ Three findings from the literature map onto the numbers above; only one is actio
 one would have restated the same uninformative input with more parameters — the same class
 of error as the `k = 0.30` stack. The honest next step is input quality, and that is
 recorded as the top priority in `docs/ops/STATUS_2026_11_30_MNF_REMEDIATION.md`.
+
+## 7. Week 12 grading from committed artifacts
+
+Graded over the 1,470-row settled set (the only ground truth in-repo). Leans are OVER if
+`p_raw > 0.5`; a prop wins if its lean side beats the line.
+
+| Slice | n | W-L | Accuracy | Its own all-UNDER rate |
+|---|---|---|---|---|
+| All props | 1468 | 801-667 | 54.6% | **55.1%** |
+| OVER leans | 647 | 320-327 | **49.5%** | — |
+| UNDER leans | 821 | 481-340 | 58.6% | — |
+| rushing (`carries`, `rush_yds`) | 340 | 195-145 | **57.4%** | 52.6% |
+| receiving (`rec_yds`, `receptions`) | 904 | 482-422 | 53.3% | 55.0% |
+| passing (`pass_completions`, `pass_tds`, `pass_yds`) | 224 | 124-100 | 55.4% | 59.4% |
+
+**The model's lean is worse than blindly taking every UNDER.** OVER leans are a coin flip
+(49.5%), and the 54.6% headline is the under base rate rather than skill. Only rushing beats
+its own baseline (+4.8pp); passing loses to it by 4.0pp and receiving by 1.7pp while carrying
+62% of the volume. This is the same conclusion as the Brier parity in §2, measured a second
+way: the prop surface has essentially no directional information, and what little it has is
+concentrated in rushing.
+
+Best games `ne_det` 84.4%, `dal_ind` 73.8%, `ari_sea` 73.3%; worst `tb_chi` 37.5%,
+`sea_lv` 38.9%, `det_mia` 39.5%.
+
+### 7.1 What cannot be graded here, stated plainly
+
+* **LV@CLE has no committed box score.** `data/engine/prop_calibration_boxscores/` holds 39
+  games and LV@CLE is not one of them, so the doctrine's "LV 16 - CLE 13" and its three
+  survivor grades cannot be verified from this commit. The committed week-12 scoreboard is a
+  pregame snapshot (`completed: false`, 0-0). Five Week-12 games are missing from the pairs
+  file for the same reason: `lv_cle`, `sea_sf`, `was_ari`, `gb_lar`, `car_tb`.
+* **The existing `WEEK12_FULL_POSTMORTEM_2026-11-30.md` §3.1 does not reproduce** against the
+  artifact it cites: it says 5 published props (3 carry `final_publish: true`), lists
+  `Deshaun Watson Carries U6.5` and `Dylan Sampson Carries U5.5` as published (both rejected by
+  the gate on `hoeffding_sample_floor`), and names `Quincy Williams T+A U3.5` — that market does
+  not exist, 3.5 is his **Assists** line. The real published set is Quincy Williams Assists U3.5,
+  Carson Schwesinger Tackles U5.5, Quincy Williams T+A U7.5, all at n=4099.
+* The postmortem's rejection mechanism ("corpus n < 358") is also wrong: the tackle families held
+  n=4099 and the rejections came from CI width and `unmapped` families.
+
+So the "corpus gate dropped winners and published losers" narrative may well be true, but it is
+not currently auditable, and two of the props it treats as published losses were never published.
