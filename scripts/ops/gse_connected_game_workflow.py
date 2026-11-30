@@ -8428,7 +8428,16 @@ def run_stage5_360_conjunction_gate(
         eff_conf = default_conf if is_jax_bal else min(72, max(51, int(round(58 + edge * 200))))
         # Keep strict PASS discipline on JAX @ BAL, WIRE-FIRST Week 10+ hold, and any line failing Stage 5 conjunction
         over_div_cap = (not is_jax_bal) and (edge > 0.12)
-        raw_pub_ok = False if (is_jax_bal or over_div_cap) else bool(0.035 <= edge <= 0.12 and w_lb > mkt_p and eff_conf >= 65)
+        # A line whose own calibrator has negative skill (Brier worse than its baseline)
+        # must not publish, even when the edge arithmetic looks fine. Without this the
+        # card shipped CAR +3.0 at skill -0.1146 / Brier 0.2767 vs 0.2483 - the
+        # worst-calibrated line on the board - while `skill_gate_passed` was false.
+        _skill_ok = bool(cal_eval.get("skill_gate_passed", False))
+        raw_pub_ok = (
+            False
+            if (is_jax_bal or over_div_cap or not _skill_ok)
+            else bool(0.035 <= edge <= 0.12 and w_lb > mkt_p and eff_conf >= 65)
+        )
         pub_ok = False if wire_first_hold else raw_pub_ok
         if wire_first_hold and raw_pub_ok:
             gate_reason_str = (
@@ -8438,6 +8447,12 @@ def run_stage5_360_conjunction_gate(
         elif over_div_cap:
             gate_reason_str = (
                 f"PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = {edge:+.4f} exceeds +12.0% Stage-5 divergence quarantine."
+            )
+        elif not _skill_ok:
+            gate_reason_str = (
+                f"PASS_CALIBRATION_SKILL_GATE: calibrator has negative skill for {mkt} "
+                f"(skill={float(cal_eval.get('skill', 0.0)):+.4f}, brier={float(cal_eval.get('brier', 0.0)):.4f} "
+                f"vs baseline {float(cal_eval.get('brier_baseline', 0.0)):.4f}); probability is uncalibrated."
             )
         elif pub_ok:
             gate_reason_str = "CLEARED_STAGE5_CONJUNCTION_GATE"
