@@ -127,3 +127,11 @@ def test_week9_drift_doc_records_the_exact_commits():
     text = doc.read_text(encoding="utf-8")
     for needle in ("5394dc2a6", "eefe63e72", "51.4", "86.4", "47.4", "83.9"):
         assert needle in text, needle
+
+
+def test_discrete_quarter_flag_is_evidence_derived():
+    """It used to be bool(is_cf_s5): a self-attesting flag that claimed discrete
+    quarter scoring whenever Coach-First mode was on."""
+    src = (REPO_ROOT / "scripts" / "ops" / "gse_connected_game_workflow.py").read_text(encoding="utf-8")
+    assert '"discrete_quarter_scoring": bool(is_cf_s5)' not in src
+    assert '"quarters_and_halves_team_projections"' in src

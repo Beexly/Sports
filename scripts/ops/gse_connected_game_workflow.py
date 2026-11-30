@@ -9719,7 +9719,15 @@ def run_stage5_360_conjunction_gate(
             "purged_ml_residual_stack": False,
             "snap_filtered_healthy_usage": bool(int(week) >= 10),
             "calibrated_prop_dispersion_zero_dnp": bool(len(_prop_fam_heads) > 0),
-            "discrete_quarter_scoring": bool(is_cf_s5),
+            # Evidence-derived, not mode-derived: this flag used to be bool(is_cf_s5),
+            # so it reported "discrete quarter scoring: true" whenever Coach-First mode
+            # was on, whether or not any empirical period vector existed. It now reads
+            # the actual Stage 3/4 period projections.
+            "discrete_quarter_scoring": bool(
+                (stage3_4_receipt.get("derivatives_and_exotics_360") or {}).get(
+                    "quarters_and_halves_team_projections"
+                )
+            ),
             "oof_sniper_stage5_conjunction_gate": False,
             "divergence_firewall_1_75_sd": bool(int(week) >= 10),
             "single_side_period_cap_per_game": True,

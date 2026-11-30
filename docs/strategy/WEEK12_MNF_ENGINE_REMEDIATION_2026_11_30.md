@@ -169,3 +169,35 @@ Receipt: `data/audits/mnf_car_tb_gate_replay_2026_11_30.json`.
 
 These are credential and network boundaries, not skipped work. The code paths are fixed and unit-tested; they
 execute the moment the live board exists.
+
+## 6. Research pass (arxiv) — what it changes and what it does not
+
+Three findings from the literature map onto the numbers above; only one is actionable now.
+
+1. **Base-rate reference is the correct comparator, not a coin flip.** Li, Li & Cong
+   (arXiv:2609.32885, *Can LLMs Predict the Future? A Brier Score Analysis of Prediction
+   Markets*) evaluate Brier against an empirical base-rate predictor with a Murphy
+   decomposition, and report the improvement over that reference as the headline result.
+   Applying the same standard here is what produced the central finding: the prop stack
+   scores 0.2477 against a 0.2474 base-rate reference, i.e. no improvement. Using 0.25 as
+   the bar (the doctrine's "worse than a coin flip") understates the problem.
+
+2. **Evaluation must be read across base rates and thresholds.** Flores, Schiff, Smith,
+   Fukuyama & Wilson (arXiv:2504.04528, *A Consequentialist Critique of Binary
+   Classification Evaluation*) argue for proper scoring rules evaluated across thresholds
+   and base rates rather than single top-K or fixed-threshold points. This is exactly the
+   `+12%` divergence cap and the fixed `0.5238` breakeven in Stage 5: both are
+   threshold-specific claims being applied to every prop family. Not wired yet — changing
+   the gate's decision rule is a product decision, and the families it would admit have
+   AUC indistinguishable from 0.50.
+
+3. **Calibration is a re-scaling, not a source of information.** Every head tested
+   (global linear, centroid, per-family/global Platt) converges to slope ~0 on these
+   pairs. Nothing in the calibration literature supplies discriminative power that the
+   underlying forecast does not have; the fix is better inputs (usage, snap share, role,
+   opponent), not a better map.
+
+**Consequence:** no new simulation or calibration engine was wired in this pass. Adding
+one would have restated the same uninformative input with more parameters — the same class
+of error as the `k = 0.30` stack. The honest next step is input quality, and that is
+recorded as the top priority in `docs/ops/STATUS_2026_11_30_MNF_REMEDIATION.md`.
