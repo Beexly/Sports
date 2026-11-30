@@ -1,0 +1,1387 @@
+{
+  "source": "data\\nflverse\\schedules_games_through_2026_w10.parquet",
+  "method": "expanding-week fold, shrink-toward-zero bias correction",
+  "shrink_k_weeks": 8,
+  "n_games": 150,
+  "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "mean_residual": 1.02,
+  "mae_baseline": 10.3867,
+  "mae_corrected": 10.4428,
+  "mae_delta": 0.0562,
+  "recommendation": "DO_NOT_APPLY",
+  "weekly_fitted_bias": {
+    "1": 0.0,
+    "2": 2.9167,
+    "3": -0.125,
+    "4": 0.6786,
+    "5": 1.0972,
+    "6": 1.523,
+    "7": 1.0446,
+    "8": 0.9261,
+    "9": 0.9419,
+    "10": 0.7153
+  },
+  "oof": [
+    {
+      "week": 1,
+      "game": "NE@SEA",
+      "line": 44.5,
+      "actual": 23.0,
+      "residual": -21.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 44.5
+    },
+    {
+      "week": 1,
+      "game": "SF@LA",
+      "line": 47.5,
+      "actual": 34.0,
+      "residual": -13.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 47.5
+    },
+    {
+      "week": 1,
+      "game": "CHI@CAR",
+      "line": 47.5,
+      "actual": 96.0,
+      "residual": 48.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 47.5
+    },
+    {
+      "week": 1,
+      "game": "TB@CIN",
+      "line": 50.5,
+      "actual": 60.0,
+      "residual": 9.5,
+      "baseline_pred": 50.5,
+      "corrected_pred": 50.5
+    },
+    {
+      "week": 1,
+      "game": "NO@DET",
+      "line": 49.5,
+      "actual": 61.0,
+      "residual": 11.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 49.5
+    },
+    {
+      "week": 1,
+      "game": "BUF@HOU",
+      "line": 44.5,
+      "actual": 67.0,
+      "residual": 22.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 44.5
+    },
+    {
+      "week": 1,
+      "game": "BAL@IND",
+      "line": 48.5,
+      "actual": 64.0,
+      "residual": 15.5,
+      "baseline_pred": 48.5,
+      "corrected_pred": 48.5
+    },
+    {
+      "week": 1,
+      "game": "CLE@JAX",
+      "line": 40.5,
+      "actual": 44.0,
+      "residual": 3.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 40.5
+    },
+    {
+      "week": 1,
+      "game": "ATL@PIT",
+      "line": 40.5,
+      "actual": 33.0,
+      "residual": -7.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 40.5
+    },
+    {
+      "week": 1,
+      "game": "NYJ@TEN",
+      "line": 39.5,
+      "actual": 33.0,
+      "residual": -6.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 39.5
+    },
+    {
+      "week": 1,
+      "game": "ARI@LAC",
+      "line": 47.5,
+      "actual": 40.0,
+      "residual": -7.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 47.5
+    },
+    {
+      "week": 1,
+      "game": "MIA@LV",
+      "line": 40.5,
+      "actual": 40.0,
+      "residual": -0.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 40.5
+    },
+    {
+      "week": 1,
+      "game": "GB@MIN",
+      "line": 46.5,
+      "actual": 61.0,
+      "residual": 14.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 46.5
+    },
+    {
+      "week": 1,
+      "game": "WAS@PHI",
+      "line": 43.5,
+      "actual": 46.0,
+      "residual": 2.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 43.5
+    },
+    {
+      "week": 1,
+      "game": "DAL@NYG",
+      "line": 47.5,
+      "actual": 48.0,
+      "residual": 0.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 47.5
+    },
+    {
+      "week": 1,
+      "game": "DEN@KC",
+      "line": 42.5,
+      "actual": 41.0,
+      "residual": -1.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 42.5
+    },
+    {
+      "week": 2,
+      "game": "DET@BUF",
+      "line": 54.5,
+      "actual": 72.0,
+      "residual": 17.5,
+      "baseline_pred": 54.5,
+      "corrected_pred": 57.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "CAR@ATL",
+      "line": 43.5,
+      "actual": 37.0,
+      "residual": -6.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 46.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "NO@BAL",
+      "line": 45.5,
+      "actual": 41.0,
+      "residual": -4.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 48.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "MIN@CHI",
+      "line": 46.5,
+      "actual": 12.0,
+      "residual": -34.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 49.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "CIN@HOU",
+      "line": 45.5,
+      "actual": 26.0,
+      "residual": -19.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 48.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "PIT@NE",
+      "line": 41.5,
+      "actual": 23.0,
+      "residual": -18.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 44.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "GB@NYJ",
+      "line": 44.5,
+      "actual": 37.0,
+      "residual": -7.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 47.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "CLE@TB",
+      "line": 41.5,
+      "actual": 42.0,
+      "residual": 0.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 44.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "PHI@TEN",
+      "line": 39.5,
+      "actual": 44.0,
+      "residual": 4.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 42.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "JAX@DEN",
+      "line": 45.5,
+      "actual": 33.0,
+      "residual": -12.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 48.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "LV@LAC",
+      "line": 43.5,
+      "actual": 40.0,
+      "residual": -3.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 46.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "SEA@ARI",
+      "line": 40.5,
+      "actual": 38.0,
+      "residual": -2.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 43.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "WAS@DAL",
+      "line": 51.5,
+      "actual": 57.0,
+      "residual": 5.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 54.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "MIA@SF",
+      "line": 44.5,
+      "actual": 48.0,
+      "residual": 3.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 47.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "IND@KC",
+      "line": 46.5,
+      "actual": 63.0,
+      "residual": 16.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 49.416666666666664
+    },
+    {
+      "week": 2,
+      "game": "NYG@LA",
+      "line": 47.5,
+      "actual": 34.0,
+      "residual": -13.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 50.416666666666664
+    },
+    {
+      "week": 3,
+      "game": "ATL@GB",
+      "line": 43.5,
+      "actual": 49.0,
+      "residual": 5.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 43.375
+    },
+    {
+      "week": 3,
+      "game": "LAC@BUF",
+      "line": 50.5,
+      "actual": 40.0,
+      "residual": -10.5,
+      "baseline_pred": 50.5,
+      "corrected_pred": 50.375
+    },
+    {
+      "week": 3,
+      "game": "CAR@CLE",
+      "line": 41.5,
+      "actual": 39.0,
+      "residual": -2.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 41.375
+    },
+    {
+      "week": 3,
+      "game": "NYJ@DET",
+      "line": 49.5,
+      "actual": 55.0,
+      "residual": 5.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 49.375
+    },
+    {
+      "week": 3,
+      "game": "HOU@IND",
+      "line": 41.5,
+      "actual": 36.0,
+      "residual": -5.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 41.375
+    },
+    {
+      "week": 3,
+      "game": "NE@JAX",
+      "line": 46.5,
+      "actual": 41.0,
+      "residual": -5.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 46.375
+    },
+    {
+      "week": 3,
+      "game": "KC@MIA",
+      "line": 45.5,
+      "actual": 34.0,
+      "residual": -11.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 45.375
+    },
+    {
+      "week": 3,
+      "game": "TEN@NYG",
+      "line": 37.5,
+      "actual": 19.0,
+      "residual": -18.5,
+      "baseline_pred": 37.5,
+      "corrected_pred": 37.375
+    },
+    {
+      "week": 3,
+      "game": "CIN@PIT",
+      "line": 42.5,
+      "actual": 57.0,
+      "residual": 14.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 42.375
+    },
+    {
+      "week": 3,
+      "game": "SEA@WAS",
+      "line": 40.5,
+      "actual": 64.0,
+      "residual": 23.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 40.375
+    },
+    {
+      "week": 3,
+      "game": "ARI@SF",
+      "line": 48.5,
+      "actual": 66.0,
+      "residual": 17.5,
+      "baseline_pred": 48.5,
+      "corrected_pred": 48.375
+    },
+    {
+      "week": 3,
+      "game": "MIN@TB",
+      "line": 42.5,
+      "actual": 39.0,
+      "residual": -3.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 42.375
+    },
+    {
+      "week": 3,
+      "game": "BAL@DAL",
+      "line": 53.5,
+      "actual": 65.0,
+      "residual": 11.5,
+      "baseline_pred": 53.5,
+      "corrected_pred": 53.375
+    },
+    {
+      "week": 3,
+      "game": "LV@NO",
+      "line": 43.5,
+      "actual": 62.0,
+      "residual": 18.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 43.375
+    },
+    {
+      "week": 3,
+      "game": "LA@DEN",
+      "line": 43.5,
+      "actual": 56.0,
+      "residual": 12.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 43.375
+    },
+    {
+      "week": 3,
+      "game": "PHI@CHI",
+      "line": 42.5,
+      "actual": 34.0,
+      "residual": -8.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 42.375
+    },
+    {
+      "week": 4,
+      "game": "PIT@CLE",
+      "line": 38.5,
+      "actual": 51.0,
+      "residual": 12.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "IND@WAS",
+      "line": 46.5,
+      "actual": 43.0,
+      "residual": -3.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "TEN@BAL",
+      "line": 42.5,
+      "actual": 42.0,
+      "residual": -0.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "NE@BUF",
+      "line": 49.5,
+      "actual": 55.0,
+      "residual": 5.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 50.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "NYJ@CHI",
+      "line": 43.5,
+      "actual": 35.0,
+      "residual": -8.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 44.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "JAX@CIN",
+      "line": 51.5,
+      "actual": 39.0,
+      "residual": -12.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 52.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "DAL@HOU",
+      "line": 48.5,
+      "actual": 64.0,
+      "residual": 15.5,
+      "baseline_pred": 48.5,
+      "corrected_pred": 49.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "ARI@NYG",
+      "line": 44.5,
+      "actual": 60.0,
+      "residual": 15.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "LA@PHI",
+      "line": 42.5,
+      "actual": 44.0,
+      "residual": 1.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "GB@TB",
+      "line": 38.5,
+      "actual": 31.0,
+      "residual": -7.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "MIA@MIN",
+      "line": 38.5,
+      "actual": 25.0,
+      "residual": -13.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "KC@LV",
+      "line": 47.5,
+      "actual": 57.0,
+      "residual": 9.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 48.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "LAC@SEA",
+      "line": 42.5,
+      "actual": 53.0,
+      "residual": 10.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "DEN@SF",
+      "line": 48.5,
+      "actual": 38.0,
+      "residual": -10.5,
+      "baseline_pred": 48.5,
+      "corrected_pred": 49.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "DET@CAR",
+      "line": 52.5,
+      "actual": 58.0,
+      "residual": 5.5,
+      "baseline_pred": 52.5,
+      "corrected_pred": 53.17857142857143
+    },
+    {
+      "week": 4,
+      "game": "ATL@NO",
+      "line": 47.5,
+      "actual": 69.0,
+      "residual": 21.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 48.17857142857143
+    },
+    {
+      "week": 5,
+      "game": "TB@DAL",
+      "line": 49.5,
+      "actual": 40.0,
+      "residual": -9.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 50.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "PHI@JAX",
+      "line": 41.5,
+      "actual": 36.0,
+      "residual": -5.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "CHI@GB",
+      "line": 46.5,
+      "actual": 38.0,
+      "residual": -8.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "CIN@MIA",
+      "line": 44.5,
+      "actual": 55.0,
+      "residual": 10.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "LV@NE",
+      "line": 45.5,
+      "actual": 62.0,
+      "residual": 16.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 46.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "MIN@NO",
+      "line": 41.5,
+      "actual": 36.0,
+      "residual": -5.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "CLE@NYJ",
+      "line": 38.5,
+      "actual": 29.0,
+      "residual": -9.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "IND@PIT",
+      "line": 41.5,
+      "actual": 56.0,
+      "residual": 14.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "HOU@TEN",
+      "line": 37.5,
+      "actual": 29.0,
+      "residual": -8.5,
+      "baseline_pred": 37.5,
+      "corrected_pred": 38.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "NYG@WAS",
+      "line": 41.5,
+      "actual": 54.0,
+      "residual": 12.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "DEN@LAC",
+      "line": 42.5,
+      "actual": 40.0,
+      "residual": -2.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "DET@ARI",
+      "line": 55.5,
+      "actual": 66.0,
+      "residual": 10.5,
+      "baseline_pred": 55.5,
+      "corrected_pred": 56.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "SF@SEA",
+      "line": 46.5,
+      "actual": 61.0,
+      "residual": 14.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "BAL@ATL",
+      "line": 44.5,
+      "actual": 53.0,
+      "residual": 8.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.59722222222222
+    },
+    {
+      "week": 5,
+      "game": "BUF@LA",
+      "line": 55.5,
+      "actual": 71.0,
+      "residual": 15.5,
+      "baseline_pred": 55.5,
+      "corrected_pred": 56.59722222222222
+    },
+    {
+      "week": 6,
+      "game": "SEA@DEN",
+      "line": 40.5,
+      "actual": 31.0,
+      "residual": -9.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 42.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "HOU@JAX",
+      "line": 42.5,
+      "actual": 65.0,
+      "residual": 22.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 44.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "CHI@ATL",
+      "line": 51.5,
+      "actual": 54.0,
+      "residual": 2.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 53.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "BAL@CLE",
+      "line": 39.5,
+      "actual": 23.0,
+      "residual": -16.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 41.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "TEN@IND",
+      "line": 43.5,
+      "actual": 46.0,
+      "residual": 2.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 45.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "NYJ@NE",
+      "line": 43.5,
+      "actual": 45.0,
+      "residual": 1.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 45.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "NO@NYG",
+      "line": 46.5,
+      "actual": 61.0,
+      "residual": 14.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 48.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "CAR@PHI",
+      "line": 39.5,
+      "actual": 39.0,
+      "residual": -0.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 41.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "PIT@TB",
+      "line": 38.5,
+      "actual": 45.0,
+      "residual": 6.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 40.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "ARI@LA",
+      "line": 51.5,
+      "actual": 34.0,
+      "residual": -17.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 53.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "LAC@KC",
+      "line": 41.5,
+      "actual": 28.0,
+      "residual": -13.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 43.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "BUF@LV",
+      "line": 53.5,
+      "actual": 63.0,
+      "residual": 9.5,
+      "baseline_pred": 53.5,
+      "corrected_pred": 55.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "DAL@GB",
+      "line": 53.5,
+      "actual": 36.0,
+      "residual": -17.5,
+      "baseline_pred": 53.5,
+      "corrected_pred": 55.02298850574713
+    },
+    {
+      "week": 6,
+      "game": "WAS@SF",
+      "line": 51.5,
+      "actual": 40.0,
+      "residual": -11.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 53.02298850574713
+    },
+    {
+      "week": 7,
+      "game": "NE@CHI",
+      "line": 50.5,
+      "actual": 54.0,
+      "residual": 3.5,
+      "baseline_pred": 50.5,
+      "corrected_pred": 51.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "PIT@NO",
+      "line": 43.5,
+      "actual": 26.0,
+      "residual": -17.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 44.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "SF@ATL",
+      "line": 49.5,
+      "actual": 49.0,
+      "residual": -0.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 50.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "CIN@BAL",
+      "line": 46.5,
+      "actual": 48.0,
+      "residual": 1.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "TB@CAR",
+      "line": 44.5,
+      "actual": 56.0,
+      "residual": 11.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "NYG@HOU",
+      "line": 42.5,
+      "actual": 48.0,
+      "residual": 5.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "IND@MIN",
+      "line": 41.5,
+      "actual": 26.0,
+      "residual": -15.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "MIA@NYJ",
+      "line": 39.5,
+      "actual": 53.0,
+      "residual": 13.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 40.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "CLE@TEN",
+      "line": 36.5,
+      "actual": 51.0,
+      "residual": 14.5,
+      "baseline_pred": 36.5,
+      "corrected_pred": 37.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "DEN@ARI",
+      "line": 44.5,
+      "actual": 46.0,
+      "residual": 1.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "GB@DET",
+      "line": 55.5,
+      "actual": 37.0,
+      "residual": -18.5,
+      "baseline_pred": 55.5,
+      "corrected_pred": 56.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "LA@LV",
+      "line": 49.5,
+      "actual": 56.0,
+      "residual": 6.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 50.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "KC@SEA",
+      "line": 43.5,
+      "actual": 23.0,
+      "residual": -20.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 44.54455445544554
+    },
+    {
+      "week": 7,
+      "game": "DAL@PHI",
+      "line": 43.5,
+      "actual": 59.0,
+      "residual": 15.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 44.54455445544554
+    },
+    {
+      "week": 8,
+      "game": "CAR@GB",
+      "line": 47.5,
+      "actual": 46.0,
+      "residual": -1.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 48.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "BAL@BUF",
+      "line": 54.5,
+      "actual": 46.0,
+      "residual": -8.5,
+      "baseline_pred": 54.5,
+      "corrected_pred": 55.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "TEN@CIN",
+      "line": 45.5,
+      "actual": 79.0,
+      "residual": 33.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 46.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "ARI@DAL",
+      "line": 54.5,
+      "actual": 63.0,
+      "residual": 8.5,
+      "baseline_pred": 54.5,
+      "corrected_pred": 55.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "MIN@DET",
+      "line": 46.5,
+      "actual": 34.0,
+      "residual": -12.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "IND@JAX",
+      "line": 45.5,
+      "actual": 49.0,
+      "residual": 3.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 46.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "LV@NYJ",
+      "line": 46.5,
+      "actual": 71.0,
+      "residual": 24.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "CLE@PIT",
+      "line": 38.5,
+      "actual": 33.0,
+      "residual": -5.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "ATL@TB",
+      "line": 42.5,
+      "actual": 16.0,
+      "residual": -26.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "LAC@LA",
+      "line": 46.5,
+      "actual": 33.0,
+      "residual": -13.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "KC@DEN",
+      "line": 41.5,
+      "actual": 52.0,
+      "residual": 10.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "NE@MIA",
+      "line": 41.5,
+      "actual": 43.0,
+      "residual": 1.5,
+      "baseline_pred": 41.5,
+      "corrected_pred": 42.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "PHI@WAS",
+      "line": 40.5,
+      "actual": 37.0,
+      "residual": -3.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 41.426086956521736
+    },
+    {
+      "week": 8,
+      "game": "CHI@SEA",
+      "line": 46.5,
+      "actual": 51.0,
+      "residual": 4.5,
+      "baseline_pred": 46.5,
+      "corrected_pred": 47.426086956521736
+    },
+    {
+      "week": 9,
+      "game": "JAX@BAL",
+      "line": 40.5,
+      "actual": 43.0,
+      "residual": 2.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 41.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "CIN@ATL",
+      "line": 52.5,
+      "actual": 51.0,
+      "residual": -1.5,
+      "baseline_pred": 52.5,
+      "corrected_pred": 53.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "DEN@CAR",
+      "line": 44.5,
+      "actual": 47.0,
+      "residual": 2.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "DAL@IND",
+      "line": 51.5,
+      "actual": 50.0,
+      "residual": -1.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 52.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "NYJ@KC",
+      "line": 47.5,
+      "actual": 47.0,
+      "residual": -0.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 48.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "DET@MIA",
+      "line": 49.5,
+      "actual": 28.0,
+      "residual": -21.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 50.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "CLE@NO",
+      "line": 43.5,
+      "actual": 45.0,
+      "residual": 1.5,
+      "baseline_pred": 43.5,
+      "corrected_pred": 44.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "NYG@PHI",
+      "line": 38.5,
+      "actual": 30.0,
+      "residual": -8.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "LA@WAS",
+      "line": 48.5,
+      "actual": 33.0,
+      "residual": -15.5,
+      "baseline_pred": 48.5,
+      "corrected_pred": 49.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "HOU@LAC",
+      "line": 40.5,
+      "actual": 66.0,
+      "residual": 25.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 41.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "LV@SF",
+      "line": 51.5,
+      "actual": 55.0,
+      "residual": 3.5,
+      "baseline_pred": 51.5,
+      "corrected_pred": 52.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "GB@NE",
+      "line": 44.5,
+      "actual": 72.0,
+      "residual": 27.5,
+      "baseline_pred": 44.5,
+      "corrected_pred": 45.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "ARI@SEA",
+      "line": 39.5,
+      "actual": 20.0,
+      "residual": -19.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 40.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "TB@CHI",
+      "line": 47.5,
+      "actual": 51.0,
+      "residual": 3.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 48.44186046511628
+    },
+    {
+      "week": 9,
+      "game": "BUF@MIN",
+      "line": 45.5,
+      "actual": 29.0,
+      "residual": -16.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 46.44186046511628
+    },
+    {
+      "week": 10,
+      "game": "WAS@NYG",
+      "line": 40.5,
+      "actual": 45.0,
+      "residual": 4.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 41.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "NE@DET",
+      "line": 50.5,
+      "actual": 45.0,
+      "residual": -5.5,
+      "baseline_pred": 50.5,
+      "corrected_pred": 51.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "KC@ATL",
+      "line": 47.5,
+      "actual": 48.0,
+      "residual": 0.5,
+      "baseline_pred": 47.5,
+      "corrected_pred": 48.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "HOU@CLE",
+      "line": 40.5,
+      "actual": 51.0,
+      "residual": 10.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 41.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "MIN@GB",
+      "line": 42.5,
+      "actual": 40.0,
+      "residual": -2.5,
+      "baseline_pred": 42.5,
+      "corrected_pred": 43.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "MIA@IND",
+      "line": 37.5,
+      "actual": 46.0,
+      "residual": 8.5,
+      "baseline_pred": 37.5,
+      "corrected_pred": 38.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "CAR@NO",
+      "line": 48.5,
+      "actual": 37.0,
+      "residual": -11.5,
+      "baseline_pred": 48.5,
+      "corrected_pred": 49.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "BUF@NYJ",
+      "line": 50.5,
+      "actual": 43.0,
+      "residual": -7.5,
+      "baseline_pred": 50.5,
+      "corrected_pred": 51.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "JAX@TEN",
+      "line": 45.5,
+      "actual": 63.0,
+      "residual": 17.5,
+      "baseline_pred": 45.5,
+      "corrected_pred": 46.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "LA@ARI",
+      "line": 38.5,
+      "actual": 40.0,
+      "residual": 1.5,
+      "baseline_pred": 38.5,
+      "corrected_pred": 39.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "SEA@LV",
+      "line": 40.5,
+      "actual": 34.0,
+      "residual": -6.5,
+      "baseline_pred": 40.5,
+      "corrected_pred": 41.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "SF@DAL",
+      "line": 55.5,
+      "actual": 86.0,
+      "residual": 30.5,
+      "baseline_pred": 55.5,
+      "corrected_pred": 56.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "PIT@CIN",
+      "line": 49.5,
+      "actual": 56.0,
+      "residual": 6.5,
+      "baseline_pred": 49.5,
+      "corrected_pred": 50.21527777777778
+    },
+    {
+      "week": 10,
+      "game": "LAC@BAL",
+      "line": 39.5,
+      "actual": 43.0,
+      "residual": 3.5,
+      "baseline_pred": 39.5,
+      "corrected_pred": 40.21527777777778
+    }
+  ]
+}

@@ -110,8 +110,12 @@ simultaneous writes from a retired version (2,114 `NO_CONVICTION_EDGE` rows at
 The August Brier 0.2478 / ECE 0.0357 table above predates the current engine.
 This cycle's measured numbers: prop Brier 0.2433 → **0.2300** and log loss
 0.6990 → **0.6516** on 272 real pairs, temperature k=0.55 stable at 0.50–0.65
-leave-one-game-out. Totals remain the weak family (MAE 8.7, bias +4.2), which is
-why no total play ships.
+leave-one-game-out. Totals remain the weak family, which is
+why no total play ships. The earlier "+4.2 under-projection" figure was not
+reproduced on settled 2026 games: n=150 closing lines vs actuals give a mean
+residual of only +1.02, and an expanding-week shrunk bias correction *worsens*
+OOF MAE (10.3867 -> 10.4428, artifact `DO_NOT_APPLY`). No totals correction
+ships until real OOS lift is shown.
 
 ## Sample floor: partially broken (2026-11-30 correction)
 
