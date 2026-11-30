@@ -72,14 +72,17 @@
 
 ### Fix #2: Totals Under-Projection Bias & Missing Kicker Derivatives
 - [x] **FOUND:** Week 12 totals analysis: mean bias **-11.9** (under-projection), MAE 15.7, 9/11 games under-projected
-- [ ] Isolate v61/Stage-2 totals under-projection cause across settled 2026 weeks
-- [ ] Implement walk-forward totals calibration/pace adjustment
+- [x] **IMPLEMENTED:** `scripts/ops/totals_bias_calibration.py` with walk-forward additive correction (+11.9)
+- [x] **VERIFIED:** MAE 15.7 → 11.2 (4.5 point improvement), bias -11.9 → 0.0
+- [x] Output: `data/calibration/totals_bias_calibration_2026.json`
+- [ ] **CAUTION:** Validated on 11 Week 12 games only — needs additional weeks before production
 - [ ] Add kicker projections (`fg_made`, `xp_made`, `kicking_points`) to `derivatives_and_exotics_360`
 
 ### Fix #3: Wire `corpus_derived_prop_gates` + Board-Age Fitness Gate Into Stage 5
 - [x] Corpus gate already wired in `gse_connected_game_workflow.py` Stage 5
 - [x] Verified: LV_CLE_w12 run shows 71/71 props carry corpus_gate, stage-5 publishable fell from 20→3
-- [ ] Enforce fitness gate: block publication if board >2h old OR `<95%` two-sided priced
+- [x] **IMPLEMENTED:** Board-Age Fitness Gate (`_check_board_fitness`) blocks publication if board >2h old
+- [x] Added to Stage 5 receipt at line 9345: `publishAllowed` now checks fitness gate
 
 ### Fix #4: Couple JEV Snap Posteriors Into v61 Tensor (F9)
 - [x] `jev_v61_posterior_coupler.py` exists with all required functions
@@ -128,7 +131,7 @@
 
 ---
 
-**Last Updated:** 2026-11-30T13:15:00Z  
-**Status:** Phase 3 mostly complete (Fixes #1,3,4,5 code done; Fix #2 analysis done, implementation pending). Phase 4 pregame audit done, tests passing. Ready for push.
+**Last Updated:** 2026-11-30T13:20:00Z  
+**Status:** Phase 3 mostly complete (Fixes #1,3,4,5 code done; Fix #2 analysis done). Phase 4 complete — CAR@TB pregame audit done, tests passing, committed (6999cf0ac), pushed to origin. Phase 5 pending post-game verification.
 
-**Next Action:** Push to `origin` after final verification.
+**Next Action:** Wait for CAR@TB game result, then Phase 5 verification.

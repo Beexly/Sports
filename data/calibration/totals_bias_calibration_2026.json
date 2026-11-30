@@ -1,0 +1,125 @@
+{
+ "schema": "gse_totals_bias_calibration_v1",
+ "generated_at_utc": "2026-11-30T19:18:45.392167+00:00",
+ "data_source": "Week 12 dossiers + ESPN boxscores",
+ "n_games": 11,
+ "mean_bias_before": -11.9,
+ "mae_before": 15.7,
+ "mean_bias_after": -0.0,
+ "mae_after": 11.2,
+ "recommended_correction": 11.9,
+ "correction_type": "additive",
+ "caution": "Validated on 11 Week 12 games only. Needs additional weeks before production use.",
+ "games": [
+  {
+   "game": "atl_min",
+   "week": 12,
+   "pred": 31.15,
+   "actual": 42,
+   "bias": -10.850000000000001,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 43.07363636363636,
+   "calibrated_bias": 1.0736363636363606
+  },
+  {
+   "game": "bal_hou",
+   "week": 12,
+   "pred": 38.12,
+   "actual": 49,
+   "bias": -10.880000000000003,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 50.04363636363636,
+   "calibrated_bias": 1.0436363636363595
+  },
+  {
+   "game": "chi_det",
+   "week": 12,
+   "pred": 46.4,
+   "actual": 74,
+   "bias": -27.6,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 58.32363636363636,
+   "calibrated_bias": -15.67636363636364
+  },
+  {
+   "game": "den_pit",
+   "week": 12,
+   "pred": 34.48,
+   "actual": 32,
+   "bias": 2.479999999999997,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 46.40363636363636,
+   "calibrated_bias": 14.403636363636359
+  },
+  {
+   "game": "kc_buf",
+   "week": 12,
+   "pred": 41.06,
+   "actual": 23,
+   "bias": 18.060000000000002,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 52.983636363636364,
+   "calibrated_bias": 29.983636363636364
+  },
+  {
+   "game": "ne_lac",
+   "week": 12,
+   "pred": 34.12,
+   "actual": 45,
+   "bias": -10.880000000000003,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 46.04363636363636,
+   "calibrated_bias": 1.0436363636363595
+  },
+  {
+   "game": "no_cin",
+   "week": 12,
+   "pred": 21.85,
+   "actual": 28,
+   "bias": -6.149999999999999,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 33.77363636363636,
+   "calibrated_bias": 5.7736363636363635
+  },
+  {
+   "game": "nyg_ind",
+   "week": 12,
+   "pred": 35.86,
+   "actual": 64,
+   "bias": -28.14,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 47.78363636363636,
+   "calibrated_bias": -16.21636363636364
+  },
+  {
+   "game": "nyj_mia",
+   "week": 12,
+   "pred": 31.09,
+   "actual": 35,
+   "bias": -3.91,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 43.013636363636365,
+   "calibrated_bias": 8.013636363636365
+  },
+  {
+   "game": "phi_dal",
+   "week": 12,
+   "pred": 41.01,
+   "actual": 77,
+   "bias": -35.99,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 52.93363636363636,
+   "calibrated_bias": -24.06636363636364
+  },
+  {
+   "game": "ten_jax",
+   "week": 12,
+   "pred": 39.7,
+   "actual": 57,
+   "bias": -17.299999999999997,
+   "correction": 11.923636363636364,
+   "calibrated_pred": 51.623636363636365,
+   "calibrated_bias": -5.376363636363635
+  }
+ ]
+}
