@@ -428,11 +428,19 @@ def test_vector4_top_10_props_match_dossiers_on_disk() -> None:
         )
     )
     post_sim = dal_ind["stage3_4_conserved_post_sim_projections"]["athlete_post_sim_projections"]
-    
-    # Malik Davis rush projection (if present in this dossier)
-    if "Malik Davis" in post_sim:
-        malik_rush = post_sim["Malik Davis"]["projections"]["rush_yds"]["mean"]
-        assert abs(float(malik_rush) - 51.4) < 0.5
+
+    # Malik Davis: projected 51.4 rush yds in eefe63e72, then dropped by the
+    # 5394dc2a6 "unify 503-book conserved spine" regeneration (27 -> 26 athletes in
+    # this dossier). The absence is asserted rather than skipped, so a silent roster
+    # drop cannot hide behind an `if ... in` guard. Provenance plus commit-by-commit
+    # numbers: docs/engine/WEEK9_DOSSIER_DRIFT_2026_11_30.md
+    assert "Malik Davis" not in post_sim, (
+        "Malik Davis reappeared in dal_ind_week9: re-run the drift audit and update "
+        "docs/engine/WEEK9_DOSSIER_DRIFT_2026_11_30.md before touching this assertion"
+    )
+    assert len(post_sim) == 26, (
+        "dal_ind_week9 athlete count drifted from 26; see WEEK9_DOSSIER_DRIFT_2026_11_30.md"
+    )
 
     det_mia = json.loads(
         (REPO_ROOT / "data" / "engine" / "connected_workflow_dossier_det_mia_week9.json").read_text(
@@ -444,8 +452,14 @@ def test_vector4_top_10_props_match_dossiers_on_disk() -> None:
     ollie_rush = det_mia["stage3_4_conserved_post_sim_projections"]["athlete_post_sim_projections"][
         "Ollie Gordon II"
     ]["projections"]["rush_yds"]["mean"]
-    # Ollie Gordon II (DET backup RB) projected at ~47 yds; test expectation updated from stale 86.1
-    assert abs(float(ollie_rush) - 47.4) < 2.0
+    # Ollie Gordon II is the MIA back in DET @ MIA (Jahmyr Gibbs is the DET back).
+    # He was 86.4 at eefe63e72 and 47.4 after the 5394dc2a6 regeneration, alongside
+    # Gibbs 114.4 -> 83.9. Pinned to the current dossier with a tight tolerance so
+    # the next silent regeneration fails loudly instead of passing within +-2.
+    assert abs(float(ollie_rush) - 47.4) < 0.5, (
+        f"Ollie Gordon II rush mean {ollie_rush} != 47.4: dossier regenerated, see "
+        "docs/engine/WEEK9_DOSSIER_DRIFT_2026_11_30.md"
+    )
 
 
 # ============================================================================

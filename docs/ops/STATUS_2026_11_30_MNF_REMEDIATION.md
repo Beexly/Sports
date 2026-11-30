@@ -40,3 +40,21 @@ Nothing publishes. data/engine/week12_car_tb_dk_live_board.json holds 0 props an
 (coverage 0/95), so _board_fitness_report returns pass=false and every item, including the previously
 published CAR +3.0, is disarmed with HALT_BOARD_FITNESS_FAILED.
 Receipt: data/audits/mnf_car_tb_gate_replay_2026_11_30.json.
+
+## Addendum — Phase 1.4 / Phase 2 progress (this session, after the first push)
+
+- [x] Week 9 forensic drift root-caused from the dossiers themselves: Malik Davis was
+      present at 51.4 rush yds in eefe63e72 and removed by the 5394dc2a6 spine
+      regeneration (27 -> 26 athletes); Ollie Gordon II was 86.4 (not 86.1) and moved to
+      47.4 alongside Gibbs 114.4 -> 83.9. See docs/engine/WEEK9_DOSSIER_DRIFT_2026_11_30.md.
+      The test no longer skips on absence: it asserts the documented state.
+- [x] Publishing-path board age was unobservable: build_board stamped _now() as the
+      board timestamp, so BOARD_STALE could never fire. Now resolved from the stage-0
+      board fetch (fallback stage-0 allowlist, then bundle), failing closed when absent.
+- [x] Kicker markets resolve to named families (kicker_fg_made / kicker_xp_made /
+      kicking_points) and the corpus verdict carries head_status = no_oos_head, instead
+      of disappearing into "unmapped" with n=0.
+- [ ] FAM_233 / market-microstructure doctrine leak: FAM_233 and the +0.2301 constant do
+      not exist anywhere in HEAD (git grep across the tree). The L26 exclusion is already
+      enforced and receipted (l26_market_microstructure_excluded). Nothing to strip.
+- [ ] Phase 5 (fresh CAR@TB board) still blocked on live feeds and Neon credentials.

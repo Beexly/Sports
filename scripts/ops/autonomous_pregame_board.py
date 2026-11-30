@@ -54,6 +54,30 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _resolve_board_evidence_timestamp(bundle: dict[str, Any]) -> tuple[str | None, str]:
+    """Timestamp the market evidence was actually collected, and where it came from.
+
+    Passing `_now()` here makes the board-age invariant unobservable: every board
+    looks zero seconds old, so BOARD_STALE can never fire on the publish path.
+    Order of preference: the stage-0 board fetch, then the stage-0 allowlist
+    timestamp, then the bundle itself. Nothing is invented: no candidate means
+    (None, "none") and the fitness gate fails closed.
+    """
+    stage0 = bundle.get("stage0_roster_and_board_allowlist") or {}
+    board = stage0.get("board") if isinstance(stage0.get("board"), dict) else {}
+    candidates = (
+        ("stage0.board.fetched_at_utc", board.get("fetched_at_utc")),
+        ("stage0.board.generated_at_utc", board.get("generated_at_utc")),
+        ("stage0.board_fetched_at_utc", stage0.get("board_fetched_at_utc")),
+        ("stage0.generated_at_utc", stage0.get("generated_at_utc")),
+        ("bundle.generated_at_utc", bundle.get("generated_at_utc")),
+    )
+    for source, value in candidates:
+        if isinstance(value, str) and value.strip():
+            return value.strip(), source
+    return None, "none"
+
+
 def _norm(tm: str) -> str:
     u = (tm or "").strip().upper()
     return ESPN_TO_NFLVERSE.get(u, u)
@@ -203,6 +227,14 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         "Total Tackles Plus Assists (incl. overtime)": "tackles_plus_assists",
         "Total Assists (incl. overtime)": "tackles_plus_assists",
         "Total Sacks (incl. overtime)": "sacks",
+        # Kickers: no settled OOS head exists yet (prop_family_calibration_heads_2026
+        # has no kicking family), so these resolve to a NAMED unmapped-status family
+        # instead of the generic "unmapped" bucket. The corpus gate then sees n=0 and
+        # refuses to publish, and the audit records why. That is an honest n=0, not a
+        # wiring failure: the projections and price mapping are already wired.
+        "Total Field Goals Made (incl. overtime)": "kicker_fg_made",
+        "Total Extra Points Made (incl. overtime)": "kicker_xp_made",
+        "Total Kicking Points (incl. overtime)": "kicking_points",
     }
     _stage5_pub = [p for p in (s5.get("core_prop_evaluations") or []) if p.get("publishAllowed")]
     _n_cand = max(len(_stage5_pub), 1)
@@ -236,6 +268,9 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
                     "n_observations": _n,
                     "failed_checks": [k for k, v in _r.checks.items() if not v["passed"]],
                     "checks": _r.checks,
+                    # A family with no settled out-of-sample head cannot clear the
+                    # corpus gate; surface that explicitly rather than as a bare n=0.
+                    "head_status": "oos_head" if _n > 0 else "no_oos_head",
                 }
             except Exception as exc:  # noqa: BLE001
                 verdict = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
@@ -261,8 +296,11 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
     # Architectural fitness: a board that is stale or insufficiently two-sided
     # priced must not publish, regardless of how good its individual props look.
     from intelligence.kernels.architecture_fitness import evaluate_board_fitness
-    _fitness = evaluate_board_fitness({"generated_at_utc": _now().isoformat(),
+    _evidence_ts, _evidence_src = _resolve_board_evidence_timestamp(bundle)
+    _fitness = evaluate_board_fitness({"generated_at_utc": _evidence_ts,
                                        "core_prop_evaluations": props})
+    _fitness["evidence_timestamp"] = _evidence_ts
+    _fitness["evidence_timestamp_source"] = _evidence_src
     if not _fitness["passed"]:
         for _p in props:
             _p["final_publish"] = False
