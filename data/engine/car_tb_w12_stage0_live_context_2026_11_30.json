@@ -112,5 +112,107 @@
   "is_indoor/wind_mph/temp_f are the keys stage2 env_cfg reads for L06",
   "officials feed the L07 referee-crew layer"
  ],
- "refresh": "post-23:45Z inactives refresh"
+ "refresh": "post-23:45Z inactives refresh",
+ "period_market_prices": {
+  "source": "pinnacle pricecheck",
+  "fetched_at_utc": "2026-11-30T00:47:50Z",
+  "periods": {
+   "full_game": {
+    "spread": {
+     "home_odds": -107,
+     "away_odds": -105,
+     "hold_pct": 2.91
+    },
+    "total": {
+     "line": 43.5,
+     "over_odds": -114,
+     "under_odds": -101,
+     "hold_pct": 3.52
+    },
+    "moneyline": {
+     "home_odds": -167,
+     "away_odds": 146,
+     "fair_home_prob": 0.60609,
+     "fair_away_prob": 0.39391,
+     "hold_pct": 3.197
+    },
+    "team_total_home": {
+     "line": 23.5,
+     "over_odds": -111,
+     "under_odds": -105,
+     "hold_pct": 3.826
+    },
+    "team_total_away": {
+     "line": 20.5,
+     "over_odds": -101,
+     "under_odds": -115,
+     "hold_pct": 3.737
+    }
+   },
+   "1H": {
+    "spread": {
+     "home_odds": -116,
+     "away_odds": 104,
+     "hold_pct": 2.723
+    },
+    "total": {
+     "line": 21.5,
+     "over_odds": -108,
+     "under_odds": -106,
+     "hold_pct": 3.379
+    },
+    "moneyline": {
+     "home_odds": -143,
+     "away_odds": 127,
+     "fair_home_prob": 0.57189,
+     "fair_away_prob": 0.42811,
+     "hold_pct": 2.901
+    },
+    "team_total_home": {
+     "line": 10.5,
+     "over_odds": -107,
+     "under_odds": -107,
+     "hold_pct": 3.382
+    },
+    "team_total_away": {
+     "line": 9.5,
+     "over_odds": -140,
+     "under_odds": 121,
+     "hold_pct": 3.582
+    }
+   },
+   "1Q": {
+    "spread": {
+     "home_odds": 127,
+     "away_odds": -146,
+     "hold_pct": 3.402
+    },
+    "total": {
+     "line": 7.5,
+     "over_odds": 100,
+     "under_odds": -117,
+     "hold_pct": 3.917
+    },
+    "moneyline": {
+     "home_odds": -131,
+     "away_odds": 114,
+     "fair_home_prob": 0.54825,
+     "fair_away_prob": 0.45175,
+     "hold_pct": 3.439
+    },
+    "team_total_home": {
+     "line": 3.5,
+     "over_odds": -107,
+     "under_odds": -109,
+     "hold_pct": 3.844
+    },
+    "team_total_away": {
+     "line": 3.5,
+     "over_odds": 125,
+     "under_odds": -147,
+     "hold_pct": 3.959
+    }
+   }
+  }
+ }
 }

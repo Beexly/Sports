@@ -43,6 +43,11 @@ drop a requirement. Branch `feat/mnf-w12-gate-remediation-2026-11-30` → PR #13
 - [x] 4.3 Showdown DFS — not built; no DK draftables feed (Akamai 403).
 
 ## PHASE 5
+- [x] Pinnacle prices full_game / 1H / 1Q (spread, total, ML, team totals, alternates) for
+      CAR@TB — captured into the stage-0 context as `period_market_prices`. 1Q total 7.5
+      (+100/-117), 1H 21.5, full 43.5: the market leans under early, consistent with an
+      outdoor rock-fight and with the totals quarantine.
+
 - [x] 5.1 Fresh live context pulled from ESPN (outdoor, Raymond James, 69F gust 7, 7 officials,
       both teams' injury reports — **Bobby Okereke OUT** for CAR). Written to
       `data/engine/car_tb_w12_stage0_live_context_2026_11_30.json`.
