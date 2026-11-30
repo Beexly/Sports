@@ -4995,6 +4995,28 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     )
     compiled_stage1_priors["jev_state_tensor"] = active_jev_tensor
 
+    # F9: couple the JEV snap posteriors into the v61 priors BEFORE the 10k
+    # rollout. Aggregating the posterior expectations (never the N=1
+    # final_score_spine) with reliability shrinkage w = S/(S+120), bounded in
+    # log-odds and EPA space, so Sinkhorn conservation still closes.
+    jev_v61_coupling_receipt: dict[str, Any] = {"status": "not_run"}
+    try:
+        from intelligence.kernels.jev_v61_posterior_coupler import couple_jev_into_v61_priors
+
+        _coupled_priors, jev_v61_coupling_receipt = couple_jev_into_v61_priors(
+            priors=compiled_stage1_priors.get("combined_load_bearing_priors") or {},
+            spine_doc={"games": {f"{away}@{home}": spine_game}},
+            away=away,
+            home=home,
+        )
+        compiled_stage1_priors["combined_load_bearing_priors"] = _coupled_priors
+        jev_v61_coupling_receipt["status"] = "coupled"
+    except Exception as _jev_coupling_exc:  # noqa: BLE001
+        jev_v61_coupling_receipt = {
+            "status": "degraded",
+            "error": f"{type(_jev_coupling_exc).__name__}: {_jev_coupling_exc}",
+        }
+
     posted_home_spread = 0.0 if is_cf_s2 else float(env_cfg["posted_home_spread"])
     posted_total = 44.5 if is_cf_s2 else float(env_cfg["posted_total"])
     cqr_mult = float((compiled_stage1_priors.get("combined_load_bearing_priors") or {}).get("cqr_interval_width_mult", 1.0))
@@ -5742,6 +5764,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             k: v for k, v in live_corpus_conditioner.items() if k != "six_family_priors"
         },
         "combined_load_bearing_priors": compiled_stage1_priors["combined_load_bearing_priors"],
+        "jev_v61_coupling_receipt": jev_v61_coupling_receipt,
         "compiled_stage1_priors": {
             k: v for k, v in compiled_stage1_priors.items() if k != "jev_state_tensor"
         },

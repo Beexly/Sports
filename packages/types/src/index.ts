@@ -1196,8 +1196,16 @@ export interface PublicBlogPost {
 
 export * from "./signal-registry.js";
 
-// Canonical model version boundary constant
-export const CANONICAL_MODEL_VERSION = "v5.3.0";
+// Canonical model version boundary constant.
+//
+// F7 (2026-11-30): this sat at "v5.3.0" while packages/prediction-engine pinned
+// MODEL_VERSION = "v5.3.1". The ingestion pipeline stamps every gate_decision
+// with this constant, so production was receiving simultaneous v5.3.0 and
+// v5.3.1 writes (2,114 NO_CONVICTION_EDGE rows at 02:02Z from the retired
+// version). One version, one writer: this constant must equal the
+// prediction-engine MODEL_VERSION, and `constants-parity.test.ts` fails the
+// build if they drift apart.
+export const CANONICAL_MODEL_VERSION = "v5.3.1";
 
 // ── CLV push-doctrine rates: three denominators, side by side ────────────────
 //

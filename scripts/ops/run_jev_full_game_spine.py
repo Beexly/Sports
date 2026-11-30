@@ -739,6 +739,7 @@ def simulate_full_game_with_jev(
     total_input_tokens = 0
     total_output_tokens = 0
     total_latency_ms = 0
+    snap_posteriors: list[dict[str, Any]] = []
     dual_oracle_snaps = 0
     dual_oracle_epistemic_veto_snaps = 0
 
@@ -893,6 +894,26 @@ def simulate_full_game_with_jev(
             resolved_model = str(jev_res["model"])
 
         answers = jev_res["answers"]
+        # F9: persist the five per-snap posterior distributions so the v61
+        # 10,000-world tensor can couple to the mind instead of only to the
+        # N=1 realized path. See intelligence/kernels/jev_v61_posterior_coupler.py
+        try:
+            snap_posteriors.append({
+                "snap_number": snap_num,
+                "drive_number": drive_num,
+                "quarter": qtr,
+                "offense": off_team,
+                "down": down,
+                "ydstogo": ydstogo,
+                "yardline_100": yardline_100,
+                "posteriors": {
+                    k: (answers.get(k) or {}).get("probabilities")
+                    for k in ("off_play_call", "def_shell_call", "target_carrier", "snap_outcome", "pressure_disruption")
+                    if isinstance(answers.get(k), dict)
+                },
+            })
+        except Exception:
+            pass
         usage = jev_res.get("usage", {})
         lat_ms = int(jev_res.get("latency_ms", 0))
         total_latency_ms += lat_ms
@@ -1092,6 +1113,7 @@ def simulate_full_game_with_jev(
         "total_snaps_simulated_with_jev": snap_num,
         "total_drives": drive_num,
         "final_score_spine": scores,
+        "snap_posteriors": snap_posteriors,
         "wall_clock_seconds": wall_sec,
         "avg_latency_ms_per_snap": round(total_latency_ms / max(1, snap_num), 1),
         "usage": {

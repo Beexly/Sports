@@ -5,6 +5,29 @@ next role must do.
 
 ---
 
+## 2026-11-30 (F7 dual-writer fixed, F9 JEV->v61 coupling proven)
+
+- **What changed**:
+  - **F7**: `packages/types/src/index.ts` exported `CANONICAL_MODEL_VERSION = "v5.3.0"` while `packages/prediction-engine/src/constants.ts` pinned `MODEL_VERSION = "v5.3.1"`. The ingestion pipeline stamps every gate_decision with the former, so production received simultaneous v5.3.0 (2,114 NO_CONVICTION_EDGE rows at 02:02Z) and v5.3.1 writes. The constant is now `v5.3.1`, and `packages/types/src/__tests__/constants-parity.test.ts` reads both sources and fails the build on drift.
+  - **F9**: new `intelligence/kernels/jev_v61_posterior_coupler.py` aggregates the five per-snap posterior distributions (off_play_call, def_shell_call, target_carrier, snap_outcome, pressure_disruption) across all S snaps per offense, reliability-shrinks toward the Stage-1 priors with w = S/(S+120) citing foundry primitive 3178b5fdce0fc1a5:p5, bounds probability shifts in log-odds (0.32), EPA shifts at +/-0.045 and athlete share tilts at +/-20%. It never reads `final_score_spine`.
+  - `scripts/ops/run_jev_full_game_spine.py` now persists `snap_posteriors` (offense, down, ydstogo, yardline, all five posteriors) on every game record.
+  - `scripts/ops/gse_connected_game_workflow.py` couples the priors in Stage 2 immediately before the 10k rollout and emits `jev_v61_coupling_receipt`.
+  - `tests/kernels/test_jev_v61_posterior_coupler.py` (7 tests): log-odds bound, per-offense aggregation, receipt integrity, EPA cap, reliability formula, inert without posteriors, and a test that two opposite `final_score_spine` paths with identical posteriors couple identically.
+- **What was proven**:
+  - CAR@TB with a rebuilt spine: **168 snaps consumed (82 CAR + 86 TB)**, reliability 0.4059 / 0.4175, `away_pass_rate_adj` shifted **-0.0798**, `away_off_epa_adj -0.0318`, `home_pass_rate_adj -0.0787`, `home_off_epa_adj -0.0186`, five share tilts per team, **l1 prior shift 0.2089**, `load_bearing_verified: true`.
+  - Sim total moved 42.33/42.34 -> **42.31**; conservation still closes: recep gap 0.0 both teams, rush gap -0.016 CAR / -0.0002 TB.
+  - `pytest` 15/15 across coupler + corpus gates. `vitest` constants-parity 2/2.
+  - Neon warehouse recon: `odds_line_snapshots` 6,230,969 rows, `player_game_stats` 38,365 (2020-2026), `snap_counts` 40,709, `historical_games` 7,548, `next_gen_stats` 3,834, `opening_lines` 7,493. **No rushing or carries prop markets exist in the warehouse** — only `player_receptions` (146,860 rows / 311 players), `player_pass_tds`, and NBA props. The n=358 carries floor cannot be broken from this warehouse; receptions can.
+- **What was NOT done**:
+  - The running Windows tasks (GSE feed runner, Master-Connector-Control-Plane, SiteWide-Autonomous-Fabric) hold the pre-fix build until restarted, so v5.3.0 rows may continue until then.
+  - Receptions calibration set not yet rebuilt from the 6,508 player-games.
+  - Totals bias unchanged.
+- **Next role must do**:
+  - Restart the three GSE Windows tasks so the v5.3.1 constant takes effect, then confirm `gate_decisions_model_version_single` stays green scoped by sport.
+  - Build the receptions walk-forward set from `player_game_stats` + `player_receptions` snapshots (311 player-markets available).
+
+---
+
 ## 2026-11-30 (Canon wave 3 + picks_snapshot promoted to main)
 
 - **What changed**:
