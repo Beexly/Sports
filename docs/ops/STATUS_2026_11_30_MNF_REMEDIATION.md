@@ -71,3 +71,24 @@ Receipt: data/audits/mnf_car_tb_gate_replay_2026_11_30.json.
   2026-11-07 snapshot with max_age_days 5 could never pass again and failed the whole dossier guard
   before any Week-12 check ran. Now gated on resolve_active_week() <= 9; the Week-12 dossiers keep
   their own hard freshness gate (verified still failing closed on a 10-day-old snapshot).
+
+## Verification evidence (guards actually run, not skipped)
+
+| Gate | Result |
+|---|---|
+| `node scripts/ops/consistency-gate.mjs` | PASS — 0 errors, 4 warnings (warn-only) |
+| `python scripts/guardrails/connected-workflow-dossier-guard.py` | **PASS** — "cryptographic Stage 0..5 receipt & zero-contamination verified" (required the roster-gate scope fix first; it previously died on the frozen Week-9 snapshot before reaching any Week-12 check) |
+| `pytest` on the three new suite files | 27 passed, 3 skipped |
+| Totals artifact replay / card replay | `data/audits/mnf_car_tb_gate_replay_2026_11_30.json` |
+
+**Known side effect, worth knowing before you run it:** the dossier guard calls
+`load_stage0_game_roster_and_board_allowlist`, which re-materialises `data/engine/*_dk_full_board_*.json`
+and the `.ua/` graph artifacts — 44 files dirtied on a clean tree. Those regenerated boards are *poorer*
+than the committed ones (CAR@TB: `props_count` 170 -> 78, loses `game_lines`, `event_id`, `kickoff_utc`,
+`priced_props_count`), so restoring them to HEAD after a guard run is the current convention rather than
+committing the churn. That regression in the materialiser is itself an open item.
+
+**Dependency hazard:** a loop that `pip install`s whatever module name is missing installed a PyPI package
+literally called `evaluation` (0.0.2, unrelated author) which shadowed the repo's own `evaluation/`
+namespace, and the repo import then failed one level deeper. Install by allowlist, and check with
+`python -c "import x; print(x.__path__)"` when a local package "disappears".
