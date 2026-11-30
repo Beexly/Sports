@@ -1,118 +1,118 @@
 {
   "schema_version": "gse_python_intelligence_and_datasets_v2.1",
-  "generated_at_utc": "2026-11-30T06:29:59.575109+00:00",
+  "generated_at_utc": "2026-11-30T22:58:56.587153+00:00",
   "datasets_connected_count": 33,
   "datasets_report": {
     "ftn_charting_2026": {
       "rows": 25480,
       "cols": 29,
       "teams": {
-        "JAX": {
-          "off_plays_charted": 711,
-          "motion_rate": 0.5218,
-          "play_action_rate": 0.1083,
-          "rpo_rate": 0.0183,
-          "screen_rate": 0.0352,
-          "no_huddle_rate": 0.0295,
-          "catchable_ball_rate": 0.2785,
-          "int_worthy_rate": 0.0127,
-          "def_blitz_rate_ftn": 0.1577,
-          "def_mean_box_defenders": 5.084
+        "CAR": {
+          "off_plays_charted": 771,
+          "motion_rate": 0.4578,
+          "play_action_rate": 0.1297,
+          "rpo_rate": 0.1064,
+          "screen_rate": 0.022,
+          "no_huddle_rate": 0.0623,
+          "catchable_ball_rate": 0.2996,
+          "int_worthy_rate": 0.0065,
+          "def_blitz_rate_ftn": 0.1569,
+          "def_mean_box_defenders": 4.977
         },
-        "BAL": {
-          "off_plays_charted": 809,
-          "motion_rate": 0.4833,
-          "play_action_rate": 0.1088,
-          "rpo_rate": 0.0321,
-          "screen_rate": 0.0371,
-          "no_huddle_rate": 0.0284,
-          "catchable_ball_rate": 0.2744,
+        "TB": {
+          "off_plays_charted": 741,
+          "motion_rate": 0.5452,
+          "play_action_rate": 0.0918,
+          "rpo_rate": 0.0526,
+          "screen_rate": 0.0378,
+          "no_huddle_rate": 0.0526,
+          "catchable_ball_rate": 0.2348,
           "int_worthy_rate": 0.0148,
-          "def_blitz_rate_ftn": 0.1567,
-          "def_mean_box_defenders": 5.027
+          "def_blitz_rate_ftn": 0.2216,
+          "def_mean_box_defenders": 5.233
         }
       }
     },
     "advstats_season_pass": {
       "rows": 848,
       "cols": 37,
-      "jax_bal_rows": 50
+      "jax_bal_rows": 101
     },
     "advstats_season_rush": {
       "rows": 2996,
       "cols": 19,
-      "jax_bal_rows": 174
+      "jax_bal_rows": 357
     },
     "advstats_season_rec": {
       "rows": 4476,
       "cols": 25,
-      "jax_bal_rows": 262
+      "jax_bal_rows": 531
     },
     "advstats_season_def": {
       "rows": 8146,
       "cols": 30,
-      "jax_bal_rows": 498
+      "jax_bal_rows": 998
     },
     "pennydata_2026_player_week_stats": {
       "rows": 7447,
       "cols": 150,
-      "jax_bal_player_weeks": 449,
+      "jax_bal_player_weeks": 468,
       "top_sack_producers": [
         {
-          "player_display_name": "Tavius Robinson",
-          "team": "BAL",
-          "def_sacks": 3.5,
-          "def_tackles_solo": 9,
-          "def_tackle_assists": 9
+          "player_display_name": "David Walker",
+          "team": "TB",
+          "def_sacks": 4.0,
+          "def_tackles_solo": 15,
+          "def_tackle_assists": 7
         },
         {
-          "player_display_name": "Mike Green",
-          "team": "BAL",
+          "player_display_name": "Princely Umanmielen",
+          "team": "CAR",
           "def_sacks": 3.0,
-          "def_tackles_solo": 9,
+          "def_tackles_solo": 11,
           "def_tackle_assists": 3
         },
         {
-          "player_display_name": "Travon Walker",
-          "team": "JAX",
+          "player_display_name": "Yaya Diaby",
+          "team": "TB",
+          "def_sacks": 3.0,
+          "def_tackles_solo": 11,
+          "def_tackle_assists": 5
+        },
+        {
+          "player_display_name": "Jaelan Phillips",
+          "team": "CAR",
+          "def_sacks": 2.5,
+          "def_tackles_solo": 3,
+          "def_tackle_assists": 7
+        },
+        {
+          "player_display_name": "Devin Lloyd",
+          "team": "CAR",
           "def_sacks": 2.0,
-          "def_tackles_solo": 5,
-          "def_tackle_assists": 10
+          "def_tackles_solo": 23,
+          "def_tackle_assists": 15
         },
         {
-          "player_display_name": "Roquan Smith",
-          "team": "BAL",
+          "player_display_name": "Al-Quadin Muhammad",
+          "team": "TB",
           "def_sacks": 2.0,
-          "def_tackles_solo": 24,
-          "def_tackle_assists": 31
+          "def_tackles_solo": 4,
+          "def_tackle_assists": 2
         },
         {
-          "player_display_name": "Trey Hendrickson",
-          "team": "BAL",
-          "def_sacks": 2.0,
-          "def_tackles_solo": 5,
-          "def_tackle_assists": 0
-        },
-        {
-          "player_display_name": "Josh Hines-Allen",
-          "team": "JAX",
-          "def_sacks": 1.5,
-          "def_tackles_solo": 10,
-          "def_tackle_assists": 10
-        },
-        {
-          "player_display_name": "Ethan Burke",
-          "team": "BAL",
+          "player_display_name": "Anthony Nelson",
+          "team": "TB",
           "def_sacks": 1.0,
           "def_tackles_solo": 4,
-          "def_tackle_assists": 4
+          "def_tackle_assists": 2
         },
         {
-          "player_display_name": "Keyon Martin",
-          "team": "BAL",
+          "player_display_name": "A'Shawn Robinson",
+          "team": "TB",
           "def_sacks": 1.0,
-          "def_tackles_solo": 5,
-          "def_tackle_assists": 1
+          "def_tackles_solo": 6,
+          "def_tackle_assists": 14
         }
       ]
     },
@@ -395,7 +395,7 @@
           "Cover_3_Zone": 0.3488975291806078,
           "Quarters_2High": 0.28346713597882406,
           "Cover_2_Man": 0.08703122314230051,
-          "Zero_Sim_Blitz": 0.07935639320475817
+          "Zero_Sim_Blitz": 0.07935639320475815
         },
         "predicted_primary_shell": "Cover_3_Zone",
         "man_coverage_prob": 0.32795713823818906,
@@ -555,16 +555,15 @@
         "deflection_cues_found": 2,
         "accountability_cues_found": 0
       },
-      "ol_weak_link_survival": 0.995,
+      "ol_weak_link_survival": 71.52000000000001,
       "ol_pass_set_report": {
-        "enabled": true,
-        "attainment": 1.0,
-        "n": 5.0
+        "enabled": false,
+        "attainment": null
       }
     },
     "downloads_architecture_and_whitening_kernels": {
       "status": "ALL_6_DOWNLOADS_ARCHITECTURE_KERNELS_VERIFIED",
-      "matchup": "JAX @ BAL",
+      "matchup": "CAR @ TB",
       "1_conformal_whitening_live_pipeline": {
         "engine_version": "GSE_GSI_Unified_Conformal_OT_v2.0",
         "calibration_epoch_loss": 0.012431,
@@ -767,17 +766,17 @@
         "qb_questionable_ev_dropoff": 0.0947,
         "qb_questionable_conditional_dropoff": 0.1159,
         "team_load_scaling": {
-          "JAX": {
-            "target_hhi": 0.1426,
-            "effective_n": 7.01,
-            "load_multiplier": 1.0278,
-            "scaled_qb_q_dropoff": 0.0973
+          "CAR": {
+            "target_hhi": 0.143,
+            "effective_n": 7.0,
+            "load_multiplier": 1.029,
+            "scaled_qb_q_dropoff": 0.0975
           },
-          "BAL": {
-            "target_hhi": 0.1414,
-            "effective_n": 7.07,
-            "load_multiplier": 1.0233,
-            "scaled_qb_q_dropoff": 0.0969
+          "TB": {
+            "target_hhi": 0.1511,
+            "effective_n": 6.62,
+            "load_multiplier": 1.0581,
+            "scaled_qb_q_dropoff": 0.1002
           },
           "DET_reference": {
             "target_hhi": 0.159,
@@ -869,24 +868,24 @@
           "motion": 0.0016
         },
         "qb_decision_quality": {
-          "JAX": {
-            "dropbacks": 200,
-            "int_worthy_rate": 0.03,
-            "qb_fault_sack_rate": 0.015,
-            "catchable_ball_rate": 0.68
+          "CAR": {
+            "dropbacks": 257,
+            "int_worthy_rate": 0.0156,
+            "qb_fault_sack_rate": 0.0,
+            "catchable_ball_rate": 0.5681
           },
-          "BAL": {
-            "dropbacks": 237,
-            "int_worthy_rate": 0.0295,
-            "qb_fault_sack_rate": 0.0127,
-            "catchable_ball_rate": 0.6456
+          "TB": {
+            "dropbacks": 252,
+            "int_worthy_rate": 0.0317,
+            "qb_fault_sack_rate": 0.0278,
+            "catchable_ball_rate": 0.5635
           }
         },
         "sinkhorn_log_stabilized": {
           "eps_final": 0.08,
           "stages_executed": 5,
           "total_iterations": 1072,
-          "final_marginal_error": 1.220762343989712e-08,
+          "final_marginal_error": 1.2207623384385968e-08,
           "converged": true,
           "transport_cost": 0.022989,
           "reallocated_row_marginals": [
@@ -975,11 +974,11 @@
           }
         },
         "sharp_money_divergences": {
-          "JAX@BAL_spread_sharp_divergence": {
+          "CAR@TB_spread_sharp_divergence": {
             "jax_ticket_pct": 34.0,
             "jax_money_pct": 46.0,
             "divergence_pts": 12.0,
-            "signal": "SHARP_ON_JAX_PLUS_6_5"
+            "signal": "SHARP_ON_CAR_PLUS_6_5"
           },
           "oct27_slate_benchmarks": {
             "BUF_at_BAL_total_over": 40.0,
@@ -1001,19 +1000,19 @@
           "walkforward_acc_tau": 0.4032,
           "walkforward_acc_wpmax": 0.2916,
           "served_rows": 1523,
-          "JAX_mean_tau_hat": 0.275,
-          "BAL_mean_tau_hat": 0.4,
+          "CAR_mean_tau_hat": 0.4,
+          "TB_mean_tau_hat": 0.5,
           "live_sim_4th_down_state": {
             "spot": "Q3 06:12, 4th & 3 at Opp 38, Score Tied",
             "wp_optimal_go": 0.564,
-            "BAL": {
-              "expected_wp_given_coach": 0.52152,
-              "wp_gap": -0.04248,
+            "TB": {
+              "expected_wp_given_coach": 0.52082,
+              "wp_gap": -0.04318,
               "action_predicted": "GO"
             },
-            "JAX": {
-              "expected_wp_given_coach": 0.52311,
-              "wp_gap": -0.04089,
+            "CAR": {
+              "expected_wp_given_coach": 0.52152,
+              "wp_gap": -0.04248,
               "action_predicted": "GO"
             }
           }
@@ -1122,14 +1121,14 @@
           "convex_weak_link_pocket_score": 66.419,
           "gadget_screen_role_gate_triggered_example": true,
           "bitmask_288_xor_popcount": 2,
-          "bitemporal_merkle_root": "55c5846759af8a6d24dfb12375c319a6c5b685d612dce585c148272b36a7095c"
+          "bitemporal_merkle_root": "9269d5e9b81af4ebcb72b5796eaee664e26e94cb8bc6c2a8581a146ef0c3772d"
         }
       }
     }
   },
   "downloads_architecture_kernels": {
     "status": "ALL_6_DOWNLOADS_ARCHITECTURE_KERNELS_VERIFIED",
-    "matchup": "JAX @ BAL",
+    "matchup": "CAR @ TB",
     "1_conformal_whitening_live_pipeline": {
       "engine_version": "GSE_GSI_Unified_Conformal_OT_v2.0",
       "calibration_epoch_loss": 0.012431,
@@ -1332,17 +1331,17 @@
       "qb_questionable_ev_dropoff": 0.0947,
       "qb_questionable_conditional_dropoff": 0.1159,
       "team_load_scaling": {
-        "JAX": {
-          "target_hhi": 0.1426,
-          "effective_n": 7.01,
-          "load_multiplier": 1.0278,
-          "scaled_qb_q_dropoff": 0.0973
+        "CAR": {
+          "target_hhi": 0.143,
+          "effective_n": 7.0,
+          "load_multiplier": 1.029,
+          "scaled_qb_q_dropoff": 0.0975
         },
-        "BAL": {
-          "target_hhi": 0.1414,
-          "effective_n": 7.07,
-          "load_multiplier": 1.0233,
-          "scaled_qb_q_dropoff": 0.0969
+        "TB": {
+          "target_hhi": 0.1511,
+          "effective_n": 6.62,
+          "load_multiplier": 1.0581,
+          "scaled_qb_q_dropoff": 0.1002
         },
         "DET_reference": {
           "target_hhi": 0.159,
@@ -1434,24 +1433,24 @@
         "motion": 0.0016
       },
       "qb_decision_quality": {
-        "JAX": {
-          "dropbacks": 200,
-          "int_worthy_rate": 0.03,
-          "qb_fault_sack_rate": 0.015,
-          "catchable_ball_rate": 0.68
+        "CAR": {
+          "dropbacks": 257,
+          "int_worthy_rate": 0.0156,
+          "qb_fault_sack_rate": 0.0,
+          "catchable_ball_rate": 0.5681
         },
-        "BAL": {
-          "dropbacks": 237,
-          "int_worthy_rate": 0.0295,
-          "qb_fault_sack_rate": 0.0127,
-          "catchable_ball_rate": 0.6456
+        "TB": {
+          "dropbacks": 252,
+          "int_worthy_rate": 0.0317,
+          "qb_fault_sack_rate": 0.0278,
+          "catchable_ball_rate": 0.5635
         }
       },
       "sinkhorn_log_stabilized": {
         "eps_final": 0.08,
         "stages_executed": 5,
         "total_iterations": 1072,
-        "final_marginal_error": 1.220762343989712e-08,
+        "final_marginal_error": 1.2207623384385968e-08,
         "converged": true,
         "transport_cost": 0.022989,
         "reallocated_row_marginals": [
@@ -1540,11 +1539,11 @@
         }
       },
       "sharp_money_divergences": {
-        "JAX@BAL_spread_sharp_divergence": {
+        "CAR@TB_spread_sharp_divergence": {
           "jax_ticket_pct": 34.0,
           "jax_money_pct": 46.0,
           "divergence_pts": 12.0,
-          "signal": "SHARP_ON_JAX_PLUS_6_5"
+          "signal": "SHARP_ON_CAR_PLUS_6_5"
         },
         "oct27_slate_benchmarks": {
           "BUF_at_BAL_total_over": 40.0,
@@ -1566,19 +1565,19 @@
         "walkforward_acc_tau": 0.4032,
         "walkforward_acc_wpmax": 0.2916,
         "served_rows": 1523,
-        "JAX_mean_tau_hat": 0.275,
-        "BAL_mean_tau_hat": 0.4,
+        "CAR_mean_tau_hat": 0.4,
+        "TB_mean_tau_hat": 0.5,
         "live_sim_4th_down_state": {
           "spot": "Q3 06:12, 4th & 3 at Opp 38, Score Tied",
           "wp_optimal_go": 0.564,
-          "BAL": {
-            "expected_wp_given_coach": 0.52152,
-            "wp_gap": -0.04248,
+          "TB": {
+            "expected_wp_given_coach": 0.52082,
+            "wp_gap": -0.04318,
             "action_predicted": "GO"
           },
-          "JAX": {
-            "expected_wp_given_coach": 0.52311,
-            "wp_gap": -0.04089,
+          "CAR": {
+            "expected_wp_given_coach": 0.52152,
+            "wp_gap": -0.04248,
             "action_predicted": "GO"
           }
         }
@@ -1687,13 +1686,13 @@
         "convex_weak_link_pocket_score": 66.419,
         "gadget_screen_role_gate_triggered_example": true,
         "bitmask_288_xor_popcount": 2,
-        "bitemporal_merkle_root": "55c5846759af8a6d24dfb12375c319a6c5b685d612dce585c148272b36a7095c"
+        "bitemporal_merkle_root": "9269d5e9b81af4ebcb72b5796eaee664e26e94cb8bc6c2a8581a146ef0c3772d"
       }
     }
   },
   "intelligence_31_subpackages": {
     "subpackages_connected_count": 101,
-    "total_intelligence_python_files": 1202,
+    "total_intelligence_python_files": 1205,
     "subpackage_inventory": {
       "adjustment-layer": {
         "python_files": 5,
@@ -1954,8 +1953,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "kernels": {
-        "python_files": 65,
-        "top_level_functions": 707,
+        "python_files": 68,
+        "top_level_functions": 713,
         "top_level_classes": 12,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -2331,7 +2330,7 @@
       "nfl_re_interception_probability": 0.15726,
       "markets_bg_nbd_p_alive": 0.7115,
       "markets_gamma_gamma_expected_spend": 29.51,
-      "jev_signal_ranker_status": "fail_open",
+      "jev_signal_ranker_status": "ok",
       "routing_zero_waste_tier": "TIER_0_LOCAL_VECTOR"
     }
   }
