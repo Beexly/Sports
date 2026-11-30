@@ -1,0 +1,157 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\rbrier.pdf",
+ "name": "rbrier.pdf",
+ "sha256": "699f225b538fb6c2dcdf5808fd0f01066a045fc033a24aff846f9d1414e01b43",
+ "title": null,
+ "author": null,
+ "subject": null,
+ "pages": 7,
+ "words_sampled": 2567,
+ "outline": [],
+ "headings": [
+  {
+   "level": 2,
+   "text": "Quick start",
+   "page": 1
+  },
+  {
+   "level": 2,
+   "text": "Remarks and examples",
+   "page": 1
+  },
+  {
+   "level": 2,
+   "text": "Stored results",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "text": "Methods and formulas",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "text": "Also see",
+   "page": 7
+  }
+ ],
+ "equations": [
+  {
+   "page": 2,
+   "text": "p = 0.0030"
+  },
+  {
+   "page": 2,
+   "text": "p = 0.7369"
+  },
+  {
+   "page": 3,
+   "text": "If the group had 40% positive responses, on the other hand, a forecast that assigned \ud835\udc5d= 0.4 to each"
+  },
+  {
+   "page": 3,
+   "text": "a fence sitter has an expected Brier score of 0.25; a smarter fence sitter (who would guess \ud835\udc5d= 0.65 for"
+  },
+  {
+   "page": 3,
+   "text": "0.0461 = 0.215 or 21.5% off."
+  },
+  {
+   "page": 3,
+   "text": "0.0438 = 0.2093), which is in line with the reliability-in-the-small, suggesting that the forecaster is"
+  },
+  {
+   "page": 4,
+   "text": "and forecast probabilities: 0.65 \u22120.4785 = 0.17.) That difference, however, is not significant, as we"
+  },
+  {
+   "page": 4,
+   "text": "would see if we typed ttest win=for; see [R] ttest. If these data were larger and the bias persisted, this"
+  },
+  {
+   "page": 4,
+   "text": "Let \ud835\udc51\ud835\udc57, \ud835\udc57= 1, . . . , \ud835\udc41, be the observed outcomes with \ud835\udc51\ud835\udc57= 0 or \ud835\udc51\ud835\udc57= 1, and let \ud835\udc53\ud835\udc57be the corresponding"
+  },
+  {
+   "page": 4,
+   "text": "forecasted probabilities that \ud835\udc51\ud835\udc57is 1, 0 \u2264\ud835\udc53\ud835\udc57\u22641. Assume that the data are ordered so that \ud835\udc53\ud835\udc57+1 \u2265\ud835\udc53\ud835\udc57"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc530 = average \ud835\udc53\ud835\udc57among \ud835\udc51\ud835\udc57= 0"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc531 = average \ud835\udc53\ud835\udc57among \ud835\udc51\ud835\udc57= 1"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc53= average \ud835\udc53\ud835\udc57"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc51= average \ud835\udc51\ud835\udc57"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc53\ud835\udc58= average \ud835\udc53\ud835\udc57in group \ud835\udc58\u0303"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc51\ud835\udc58= average \ud835\udc51\ud835\udc57in group \ud835\udc58\u0303"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc5b\ud835\udc58= number of observations in group \ud835\udc58"
+  },
+  {
+   "page": 5,
+   "text": "Let \ud835\udc5d\ud835\udc57denote the true but unknown probability that \ud835\udc51\ud835\udc57= 1. Under the null hypothesis that \ud835\udc5d\ud835\udc57= \ud835\udc53\ud835\udc57"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc38(Brier) = 1"
+  },
+  {
+   "page": 5,
+   "text": "\ud835\udc4d= \ud835\udc42(Brier) \u2212\ud835\udc38(Brier)"
+  },
+  {
+   "page": 5,
+   "text": "observations for which \ud835\udc51\ud835\udc57= 0 and \ud835\udc46is the complement."
+  }
+ ],
+ "tables": [],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 303
+  },
+  {
+   "page": 2,
+   "words": 420
+  },
+  {
+   "page": 3,
+   "words": 696
+  },
+  {
+   "page": 4,
+   "words": 357
+  },
+  {
+   "page": 5,
+   "words": 250
+  },
+  {
+   "page": 6,
+   "words": 418
+  },
+  {
+   "page": 7,
+   "words": 123
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:22:36.551911+00:00"
+}

@@ -9430,15 +9430,21 @@ def run_stage5_360_conjunction_gate(
                 survival_curves=[[0.86, 0.54, 0.25], [0.89, 0.62, 0.34], [0.93, 0.76, 0.52], [0.95, 0.80, 0.60]],
                 eval_times=[1.8, 2.6, 3.4],
             ),
-            "bk572_murphy_decomposition": __import__(
-                "intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
-                fromlist=["bk572_murphy_brier_decomposition_and_adaptive_ece"],
-            ).bk572_murphy_brier_decomposition_and_adaptive_ece(
-                probs=[float(gl.get("post_sim_prob", 0.5)) for gl in game_line_evaluations[:8]] or [0.5, 0.55],
-                outcomes=[1 if float(gl.get("post_sim_prob", 0.5)) >= 0.52 else 0 for gl in game_line_evaluations[:8]] or [0, 1],
-                baseline_or_market_probs=[float(gl.get("market_prob_devig", gl.get("market_fair_prob", 0.5))) for gl in game_line_evaluations[:8]] or [0.5, 0.5],
-                n_bins=4,
-            ),
+            "bk572_murphy_decomposition": (lambda pairs: (
+                __import__(
+                    "intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
+                    fromlist=["bk572_murphy_brier_decomposition_and_adaptive_ece"],
+                ).bk572_murphy_brier_decomposition_and_adaptive_ece(
+                    probs=[float(pr.get("p_raw", 0.5)) for pr in pairs.get("pairs", [])],
+                    outcomes=[int(pr.get("y", 0)) for pr in pairs.get("pairs", [])],
+                    baseline_or_market_probs=[float(pr.get("market_prob", 0.5)) for pr in pairs.get("pairs", [])],
+                    n_bins=min(10, max(2, len(pairs.get("pairs", [])) // 20)) if pairs.get("pairs") else 4,
+                )
+            ) if pairs and pairs.get("pairs") else {
+                "kernel_id": "BK-572",
+                "status": "UNAVAILABLE_PREGAME",
+                "reason": "No settled outcomes available for this pregame evaluation; Murphy decomposition requires real outcomes from settled games.",
+            })(_prop_calibration_pairs()),
             "cvar_kelly": __import__(
                 "intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
                 fromlist=["bk576_cvar_bounded_kelly_and_ei_portfolio_allocator"],

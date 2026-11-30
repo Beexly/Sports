@@ -1,0 +1,1396 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\PickingWinners (1).pdf",
+ "name": "PickingWinners (1).pdf",
+ "sha256": "fa2793361ee58627c5561ec90d40ae5be47cd6bbe85c4ea1f07a0e73b0e6a62d",
+ "title": null,
+ "author": null,
+ "subject": null,
+ "pages": 33,
+ "words_sampled": 14747,
+ "outline": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "title": "Literature Review",
+   "page": 5
+  },
+  {
+   "level": 1,
+   "title": "Basic Framework",
+   "page": 7
+  },
+  {
+   "level": 2,
+   "title": "Picking Winners: A Distributionally Robust Optimization Approach",
+   "page": 7
+  },
+  {
+   "level": 3,
+   "title": "Why Max-sup Over Max-inf",
+   "page": 8
+  },
+  {
+   "level": 3,
+   "title": "Sports Betting Pool: Discrete Payoffs",
+   "page": 9
+  },
+  {
+   "level": 2,
+   "title": "Reformulation of f( x, u )",
+   "page": 10
+  },
+  {
+   "level": 2,
+   "title": "Conic Reformulation",
+   "page": 11
+  },
+  {
+   "level": 1,
+   "title": "Compact Reformulation",
+   "page": 14
+  },
+  {
+   "level": 2,
+   "title": "Evil Twin Strategy: Two Outcomes per Game",
+   "page": 14
+  },
+  {
+   "level": 3,
+   "title": "Special Case: Equal Chance",
+   "page": 15
+  },
+  {
+   "level": 3,
+   "title": "General Case: Unequal Chance",
+   "page": 16
+  },
+  {
+   "level": 2,
+   "title": "Continuous Outcomes",
+   "page": 17
+  },
+  {
+   "level": 2,
+   "title": "Reformulation",
+   "page": 19
+  },
+  {
+   "level": 2,
+   "title": "A Sequential Optimization Algorithm",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "title": "Comparison between Sequential Optimization and Compact Formulation (20)",
+   "page": 22
+  },
+  {
+   "level": 2,
+   "title": "Comparison with Hunter's Method",
+   "page": 23
+  },
+  {
+   "level": 1,
+   "title": "Daily Fantasy Sport",
+   "page": 24
+  },
+  {
+   "level": 2,
+   "title": "Problem Statement and Input Estimation",
+   "page": 25
+  },
+  {
+   "level": 2,
+   "title": "Preprocessing Technique",
+   "page": 25
+  },
+  {
+   "level": 2,
+   "title": "Comparison with Two Benchmarks",
+   "page": 27
+  },
+  {
+   "level": 2,
+   "title": "Solution Structure Analysis: Diversification Effect",
+   "page": 29
+  },
+  {
+   "level": 1,
+   "title": "Concluding Remarks",
+   "page": 31
+  }
+ ],
+ "headings": [
+  {
+   "level": 2,
+   "text": "Picking Winners: Diversi\ufb01cation through Portfolio Optimization",
+   "page": 1
+  },
+  {
+   "level": 1,
+   "text": "Picking Winners: Diversification through Portfolio",
+   "page": 2
+  },
+  {
+   "level": 2,
+   "text": "Literature Review",
+   "page": 5
+  },
+  {
+   "level": 2,
+   "text": "Basic Framework",
+   "page": 7
+  },
+  {
+   "level": 2,
+   "text": "Compact Reformulation",
+   "page": 14
+  },
+  {
+   "level": 2,
+   "text": "Daily Fantasy Sport",
+   "page": 24
+  },
+  {
+   "level": 2,
+   "text": "Concluding Remarks",
+   "page": 31
+  }
+ ],
+ "equations": [
+  {
+   "page": 4,
+   "text": "Notation. We use bold letters to denote the vectors, such as x \u2208Rn, and use bold capital letters"
+  },
+  {
+   "page": 4,
+   "text": "to denote the matrices, such as A \u2208Rm\u00d7n; xi denotes the ith element of vector x and Aij represents"
+  },
+  {
+   "page": 5,
+   "text": "| \u00b7 |. For any integer n \u2208N, [n] is shorthand for set {1,\u00b7\u00b7\u00b7 ,n}. We use A \u2ab0cp O to represent that A"
+  },
+  {
+   "page": 7,
+   "text": "- the payoff/utilities of which are random and possibly correlated (denoted by \u02dcu = [\u02dcu1,..., \u02dcun]"
+  },
+  {
+   "page": 7,
+   "text": "denote the ith solution by a binary decision vector xi = [xi1,...,xin]"
+  },
+  {
+   "page": 7,
+   "text": "T, where xij = 1 if resource j is"
+  },
+  {
+   "page": 8,
+   "text": "Let x = vec([x1,...,xm]) \u2208Rmn be a binary vector and let \u02dcz(x) = [\u02dcz1 (x1),..., \u02dczm (xm)]T \u2208Rm. The"
+  },
+  {
+   "page": 8,
+   "text": "f (x, \u02dcu) = max{\u02dcz1 (x1),\u00b7\u00b7\u00b7 , \u02dczm (xm)}."
+  },
+  {
+   "page": 8,
+   "text": "Let \u02dcu \u223cP\u02dcu \u2208P0(Rn). This means that the n-dimensional random variable, \u02dcu, is governed by a"
+  },
+  {
+   "page": 8,
+   "text": "\uf8f3P\u02dcu \u2208P0(Rn)"
+  },
+  {
+   "page": 8,
+   "text": "P\u02dcu(\u02dcu \u2208D) = 1"
+  },
+  {
+   "page": 8,
+   "text": "E[\u02dcu] = \u00b5\u02dcu"
+  },
+  {
+   "page": 8,
+   "text": "E[\u02dcu\u02dcuT] = \u03a3\u02dcu"
+  },
+  {
+   "page": 8,
+   "text": "x\u2208\u2126x sup"
+  },
+  {
+   "page": 8,
+   "text": "\u2126x = {x|Ax \u2264b,x \u2208{0,1}"
+  },
+  {
+   "page": 8,
+   "text": "Note that if we restrict P\u02dcu further to contain only the family of normal distributions, and D = Rn,"
+  },
+  {
+   "page": 9,
+   "text": "P\u02dcu \u2208P0(Rn)"
+  },
+  {
+   "page": 9,
+   "text": "P\u02dcu(\u02dcu \u2208D) = 1"
+  },
+  {
+   "page": 9,
+   "text": "E[\u02dcu] = \u00b5\u02dcu"
+  },
+  {
+   "page": 9,
+   "text": "Assumption 2. \u2126x = \u03a0m"
+  },
+  {
+   "page": 9,
+   "text": "k=1\u2126\u2032, where \u2126\u2032 \u2286{0,1}"
+  },
+  {
+   "page": 9,
+   "text": "x\u2208\u2126x inf"
+  },
+  {
+   "page": 9,
+   "text": "EP\u02dcu [f (x, \u02dcu)] = max"
+  },
+  {
+   "page": 9,
+   "text": "x\u2208\u2126x f (x,\u00b5\u02dcu)."
+  },
+  {
+   "page": 9,
+   "text": "Furthermore, the optimal portfolio strategy for constructing m solutions satisfies x\u2217= vec([x0,...,x0]),"
+  },
+  {
+   "page": 9,
+   "text": "x\u2032\u2208\u2126\u2032 \u00b5\u02dcu \u2022 x\u2032."
+  },
+  {
+   "page": 9,
+   "text": "For any P\u02dcu \u2208P\u02dcu, it is easy to see that,"
+  },
+  {
+   "page": 9,
+   "text": "EP\u02dcu [f (x, \u02dcu)] \u2265EP [f (x, \u02dcu)]."
+  },
+  {
+   "page": 10,
+   "text": "k \u2208K = {\u22121,0,1} denote the possible outcomes of a game. Specifically, if k = \u22121 (or 1), the home"
+  },
+  {
+   "page": 10,
+   "text": "team loses (wins resp.); otherwise, k = 0 indicates a draw. Note that the possible outcomes may only"
+  },
+  {
+   "page": 10,
+   "text": "submit multiple m (m \u22651) entries, and the entry with the most correct guesses wins the game."
+  },
+  {
+   "page": 10,
+   "text": "i=1, where xijk ="
+  },
+  {
+   "page": 10,
+   "text": "1 (j \u2208[n],k \u2208K) implies that the ith bet of the punter is outcome k in game j. Let ujk \u2208{0,1},j \u2208"
+  },
+  {
+   "page": 10,
+   "text": "[n],k \u2208K, denote the realized outcome, where ujk = 1 if the actual result of game j is outcome"
+  },
+  {
+   "page": 10,
+   "text": "k, and 0 otherwise. Thus, the realized correct guesses of each entry can be depicted as zi(xi) ="
+  },
+  {
+   "page": 10,
+   "text": "punter is f (x,u) = max{z1 (x1),\u00b7\u00b7\u00b7 ,zm (xm)}."
+  },
+  {
+   "page": 10,
+   "text": "among m solutions. Let yi = 1 imply that the ith solution is the maximum-valued solution; and 0"
+  },
+  {
+   "page": 10,
+   "text": "otherwise. For linearization purposes, let us introduce the auxiliary variables wij = xijyi,\u2200i \u2208[m],j \u2208"
+  },
+  {
+   "page": 10,
+   "text": "f (x,u) = max"
+  },
+  {
+   "page": 10,
+   "text": "wij \u2264xij,"
+  },
+  {
+   "page": 10,
+   "text": "\u2200i \u2208[m],j \u2208[n],"
+  },
+  {
+   "page": 10,
+   "text": "wij \u2264yi,"
+  },
+  {
+   "page": 10,
+   "text": "\u2200i \u2208[m],j \u2208[n],"
+  },
+  {
+   "page": 10,
+   "text": "wij \u2265xij + yi \u22121,"
+  },
+  {
+   "page": 10,
+   "text": "\u2200i \u2208[m],j \u2208[n],"
+  },
+  {
+   "page": 10,
+   "text": "\u2200i \u2208[m],j \u2208[n]."
+  },
+  {
+   "page": 10,
+   "text": "(3e) are introduced to equivalently express wij = xijyi."
+  },
+  {
+   "page": 10,
+   "text": "variables sij,\u2200i \u2208[m],j \u2208[n]. Note that the reformulations that will be developed later will require"
+  },
+  {
+   "page": 11,
+   "text": "f (x,u) = max"
+  },
+  {
+   "page": 11,
+   "text": "wij + sij = xij,"
+  },
+  {
+   "page": 11,
+   "text": "\u2200i \u2208[m],j \u2208[n],"
+  },
+  {
+   "page": 11,
+   "text": "wij(1 \u2212yi) = 0,"
+  },
+  {
+   "page": 11,
+   "text": "\u2200i \u2208[m],j \u2208[n],"
+  },
+  {
+   "page": 11,
+   "text": "si,jyi = 0,"
+  },
+  {
+   "page": 11,
+   "text": "\u2200i \u2208[m],j \u2208[n],"
+  },
+  {
+   "page": 11,
+   "text": "\u2200i \u2208[m],j \u2208[n]."
+  },
+  {
+   "page": 11,
+   "text": "ZI(x) = sup"
+  },
+  {
+   "page": 11,
+   "text": "that satisfies the given first-two moments (i.e., EP\u02dcu(\u02dcu) = \u00b5\u02dcu,EP\u02dcu(\u02dcu\u02dcuT) = \u03a3\u02dcu). It must satisfy the"
+  },
+  {
+   "page": 11,
+   "text": "to asymptotically achieve the maximum. Here, we define \u02dcy(\u02dcu) = vec([\u02dcy1(\u02dcu),..., \u02dcym(\u02dcu)]) \u2208Rm, \u02dcw(\u02dcu) ="
+  },
+  {
+   "page": 11,
+   "text": "vec([ \u02dcw1(\u02dcu),..., \u02dcwm(\u02dcu)]) \u2208Rmn, and \u02dcs(\u02dcu) = vec([\u02dcs1(\u02dcu),...,\u02dcsm(\u02dcu)]) \u2208Rmn as binary vectors."
+  },
+  {
+   "page": 11,
+   "text": "In the following, we consider random vector \u02dcu supported on Rn (i.e., D = Rn). In this case, it"
+  },
+  {
+   "page": 12,
+   "text": "\u02dcM(\u02dcu, \u02dcy(\u02dcu), \u02dcw(\u02dcu),\u02dcs(\u02dcu)) ="
+  },
+  {
+   "page": 12,
+   "text": "which is a generalized cone of completely positive matrices, i.e., \u02dcM(\u02dcu, \u02dcy(\u02dcu), \u02dcw(\u02dcu),\u02dcs(\u02dcu)) \u2208C(Rn \u00d7"
+  },
+  {
+   "page": 12,
+   "text": "), since \u02dcu \u2208Rn and \u02dcy(\u02dcu), \u02dcw(\u02dcu),\u02dcs(\u02dcu) \u22650. We take the expectation of \u02dcM(\u02dcu, \u02dcy(\u02dcu), \u02dcw(\u02dcu),\u02dcs(\u02dcu))"
+  },
+  {
+   "page": 12,
+   "text": "ZCP(x) :=max"
+  },
+  {
+   "page": 12,
+   "text": "\u00afM \u2208C(Rn \u00d7 R2mn+m+1"
+  },
+  {
+   "page": 12,
+   "text": "E[\u02dcu] = \u00b5\u02dcu,"
+  },
+  {
+   "page": 12,
+   "text": "1TE[\u02dcy(\u02dcu)] = 1,"
+  },
+  {
+   "page": 12,
+   "text": "E[ \u02dcw(\u02dcu)] + E[\u02dcs(\u02dcu)] = x,"
+  },
+  {
+   "page": 12,
+   "text": "E[ \u02dcwi(\u02dcu)] = E"
+  },
+  {
+   "page": 12,
+   "text": ",\u2200i \u2208[m],"
+  },
+  {
+   "page": 12,
+   "text": "= 0,\u2200i \u2208[m],"
+  },
+  {
+   "page": 13,
+   "text": "E[\u02dcy(\u02dcu)] = diag"
+  },
+  {
+   "page": 13,
+   "text": "E[ \u02dcw(\u02dcu)] = diag"
+  },
+  {
+   "page": 13,
+   "text": "E[\u02dcs(\u02dcu)] = diag"
+  },
+  {
+   "page": 13,
+   "text": "Proposition 1. For a given x, ZI(x) = ZCP(x)."
+  },
+  {
+   "page": 13,
+   "text": "negative entries, i.e., A \u2ab0cp O \u2248A \u2ab0O,A \u2265O. Then by replacing the constraint (7b) with (8b)-(8c)"
+  },
+  {
+   "page": 13,
+   "text": "\u02c6Z :=max"
+  },
+  {
+   "page": 13,
+   "text": "\u00afM[n+2:,n+2:] \u2265O."
+  },
+  {
+   "page": 13,
+   "text": "Proposition 2. Problem (8) provides an upper bound of problem (1), i.e., Z \u2264\u02c6Z."
+  },
+  {
+   "page": 13,
+   "text": "Note that the equation Z = \u02c6Z holds when the dimension of the matrix \u00afM is less than four (Berman"
+  },
+  {
+   "page": 14,
+   "text": "Zc = max"
+  },
+  {
+   "page": 14,
+   "text": "x\u2208\u2126x sup"
+  },
+  {
+   "page": 14,
+   "text": "P\u02dcz \u2208P0(Rm)"
+  },
+  {
+   "page": 14,
+   "text": "P\u02dcz(\u02dcz(x) \u2208Rm) = 1"
+  },
+  {
+   "page": 14,
+   "text": "E[\u02dczi(xi)] = \u00b5T"
+  },
+  {
+   "page": 14,
+   "text": "\u02dcuxi,\u2200i \u2208[m]"
+  },
+  {
+   "page": 14,
+   "text": "E[\u02dczi(xi)\u02dczj(xj)] = xT"
+  },
+  {
+   "page": 14,
+   "text": "i \u03a3\u02dcuxj,\u2200i,j \u2208[m]"
+  },
+  {
+   "page": 14,
+   "text": "Proposition 3. Problem (9) provides an upper bound to the original problem (1), i.e., Zc \u2265Z."
+  },
+  {
+   "page": 14,
+   "text": "betting pool with only two outcomes k \u2208K = {\u22121,1} (i.e., ignoring k = 0) as an example in the next"
+  },
+  {
+   "page": 14,
+   "text": "optimization model. In the following, we focus on a case of m = 2."
+  },
+  {
+   "page": 15,
+   "text": "j \u2208[n], and each game j has only two different outcomes (i.e., |K| = 2): win or lose. Recall that"
+  },
+  {
+   "page": 15,
+   "text": "\u02dcujk \u2208{0,1},\u2200j \u2208[n],k \u2208K indicates the uncertain outcomes of each game, where \u02dcujk = 1 denotes that"
+  },
+  {
+   "page": 15,
+   "text": "the winner for each game (i.e., P\u02dcu (\u02dcujk = 1) = 1"
+  },
+  {
+   "page": 15,
+   "text": "2,\u2200j \u2208[n],k \u2208K). We also assume that the outcomes in"
+  },
+  {
+   "page": 15,
+   "text": "one outcome per game (i.e., \u2126x ="
+  },
+  {
+   "page": 15,
+   "text": "x \u2208Rmn|K|| \u2211"
+  },
+  {
+   "page": 15,
+   "text": "xijk = 1,xijk \u2208{0,1},\u2200i \u2208[m],j \u2208[n]"
+  },
+  {
+   "page": 15,
+   "text": "we actually focus on modeling the joint distribution P\u02dcz of the number of correct guesses \u02dcz(x) ="
+  },
+  {
+   "page": 15,
+   "text": "T, where \u02dczi(xi) ="
+  },
+  {
+   "page": 15,
+   "text": "\u02dcujkxijk,\u2200i = 1,2. More precisely, we assume that the distri-"
+  },
+  {
+   "page": 15,
+   "text": "by the moments conditions on \u02dcu and the feasible decision x \u2208\u2126x. Thus, given x, the first and second"
+  },
+  {
+   "page": 15,
+   "text": "moment of \u02dczi(xi), \u2200i \u2208{1,2}, can be expressed as,"
+  },
+  {
+   "page": 15,
+   "text": "E[\u02dczi(xi)] ="
+  },
+  {
+   "page": 15,
+   "text": "E[\u02dcujk]xijk = n"
+  },
+  {
+   "page": 15,
+   "text": "Cov(\u02dcuj1k, \u02dcuj2k\u2032)xij1kxij2k\u2032 = n2 + n"
+  },
+  {
+   "page": 15,
+   "text": "E[\u02dcz1(x1)\u02dcz2(x2)] ="
+  },
+  {
+   "page": 15,
+   "text": "where Cov(\u02dcuj1k, \u02dcuj2k\u2032),\u2200j1,j2 \u2208[n],k,k\u2032 \u2208K denotes the covariance between \u02dcuj1k and \u02dcuj2k\u2032. For the"
+  },
+  {
+   "page": 15,
+   "text": "x\u2208\u2126x sup"
+  },
+  {
+   "page": 16,
+   "text": "P\u02dcz \u2208P0(R2)"
+  },
+  {
+   "page": 16,
+   "text": "P\u02dcz(\u02dcz(x) \u2208R2) = 1"
+  },
+  {
+   "page": 16,
+   "text": "E[\u02dcz(x)] ="
+  },
+  {
+   "page": 16,
+   "text": "E[\u02dcz(x)\u02dcz(x)T] ="
+  },
+  {
+   "page": 16,
+   "text": "2jk| = 1,\u2200j,k, and the"
+  },
+  {
+   "page": 16,
+   "text": "2)}] = n + \u221an"
+  },
+  {
+   "page": 16,
+   "text": "In a more general case, suppose the two outcomes are labeled a and b, i.e., K = {a,b}, with winning"
+  },
+  {
+   "page": 16,
+   "text": "probability ujk,\u2200j \u2208[n],k \u2208K, for each game j, where uja + ujb = 1,\u2200j \u2208[n], and uja > ujb. Thus,"
+  },
+  {
+   "page": 17,
+   "text": "for some l \u2264n."
+  },
+  {
+   "page": 17,
+   "text": "the outcome \u02dcuj,\u2200j \u2208[n], of each game is continuous, which follows the standard normal distribution"
+  },
+  {
+   "page": 17,
+   "text": "x\u2208\u2126x E[max{\u02dcz1(x1), \u02dcz2(x2)}], where \u02dczi(xi) ="
+  },
+  {
+   "page": 17,
+   "text": "\u02dcuTxi,i = 1,2. Assuming \u2126x = {0,1}"
+  },
+  {
+   "page": 17,
+   "text": "x\u2208\u2126x E[\u02dcz1(x1) \u2212\u02dcz2(x2)]"
+  },
+  {
+   "page": 17,
+   "text": "2 = \u03c32(\u02dcz1(x1)) + \u03c32(\u02dcz2(x2)) \u22122Cov(\u02dcz1(x1), \u02dcz2(x2)),"
+  },
+  {
+   "page": 17,
+   "text": "2j = 1 for all j \u2208[n] (Bergman et al. 2019). In the following, we"
+  },
+  {
+   "page": 17,
+   "text": "Using the same moment condition with that of Bergman et al. (2019), we set \u00b5j = 0 and \u03c3j ="
+  },
+  {
+   "page": 17,
+   "text": "1,\u2200j \u2208[n]. In this problem setting, similar to the problem (12), the compact formulation for the case"
+  },
+  {
+   "page": 17,
+   "text": "x\u2208\u2126x sup"
+  },
+  {
+   "page": 17,
+   "text": "P\u02dcz \u2208P0(R2)"
+  },
+  {
+   "page": 17,
+   "text": "P\u02dcz(\u02dcz(x) \u2208R2) = 1"
+  },
+  {
+   "page": 17,
+   "text": "E[\u02dcz(x)] ="
+  },
+  {
+   "page": 17,
+   "text": "E[\u02dcz(x)\u02dcz(x)T] ="
+  },
+  {
+   "page": 17,
+   "text": "Proposition 4. For the problem (15), \u2200P\u02dcz \u2208P\u02dcz, given x1 and x2, we have,"
+  },
+  {
+   "page": 17,
+   "text": "= EP\u02dcz|\u02dcz1(x1) \u2212\u02dcz2(x2)|"
+  },
+  {
+   "page": 18,
+   "text": "EP\u02dcz [max{\u02dcz1 (x1), \u02dcz2 (x2)}] ="
+  },
+  {
+   "page": 18,
+   "text": "In the case of m = 2, we want to pick two solutions, each with cardinality L (i.e., |x1| = |x2| = L)."
+  },
+  {
+   "page": 18,
+   "text": "Assume that n \u22652L. The outcomes are independent and have different means but identical variance."
+  },
+  {
+   "page": 18,
+   "text": "1 in the last l (l \u2264L)"
+  },
+  {
+   "page": 18,
+   "text": "Corollary 1 Assume n \u22652L, If the outcomes are independent and continuous with the same mean"
+  },
+  {
+   "page": 19,
+   "text": "Note that we have shown the effectiveness of the compact formulation for m = 2 in the previous"
+  },
+  {
+   "page": 19,
+   "text": "for m \u22652. To do this, by applying similar techniques in Subsection 3.3, we can further approximate"
+  },
+  {
+   "page": 19,
+   "text": "For a fixed x = vec([x1,...,xm]), based on the result of Proposition 1, we can equivalently reformu-"
+  },
+  {
+   "page": 19,
+   "text": "I(x) = sup"
+  },
+  {
+   "page": 19,
+   "text": "I(x) :=max"
+  },
+  {
+   "page": 19,
+   "text": "W \u2208C(Rm \u00d7 Rm+1"
+  },
+  {
+   "page": 19,
+   "text": "E[\u02dczi(xi)\u02dczi\u2032(xi\u2032)] = \u03a3\u02dcu \u2022 xixT"
+  },
+  {
+   "page": 19,
+   "text": "i\u2032, \u2200i,i\u2032 \u2208[m],"
+  },
+  {
+   "page": 19,
+   "text": "E[\u02dczi(xi)] = \u00b5T"
+  },
+  {
+   "page": 19,
+   "text": "\u02dcuxi, \u2200i \u2208[m],"
+  },
+  {
+   "page": 19,
+   "text": "E[\u02dcyi(\u02dcz)] = 1,"
+  },
+  {
+   "page": 19,
+   "text": "i,i\u2032=1,i<i\u2032"
+  },
+  {
+   "page": 19,
+   "text": "E[\u02dcyi(\u02dcz)\u02dcyi\u2032(\u02dcz)] = 1,"
+  },
+  {
+   "page": 19,
+   "text": "E[\u02dcyi(\u02dcz)] = E"
+  },
+  {
+   "page": 19,
+   "text": ", \u2200i \u2208[m],"
+  },
+  {
+   "page": 19,
+   "text": "\u02dcyi(\u02dcz) \u2208{0,1},\u2200i \u2208[m]"
+  },
+  {
+   "page": 20,
+   "text": "E[\u02dczi(xi)],E[\u02dcyi(\u02dcz)],E[\u02dczi(xi)\u02dczi\u2032(xi\u2032)],E[\u02dcyi(\u02dcz)2],E[\u02dcyi(\u02dcz)\u02dcyi\u2032(\u02dcz)],E[\u02dczi(xi)\u02dcyi(\u02dcz)],\u2200i,i\u2032 \u2208[m], are the ele-"
+  },
+  {
+   "page": 20,
+   "text": "program. The corresponding SDP relaxation (i.e., W \u2208C(Rm \u00d7 Rm+1"
+  },
+  {
+   "page": 20,
+   "text": ") \u2248W \u2ab0O,W[m+2:,m+2:] \u2265O)"
+  },
+  {
+   "page": 20,
+   "text": "We note that the first stage decisions x \u2208\u2126x appear in a bilinear form xixT"
+  },
+  {
+   "page": 20,
+   "text": "i\u2032,\u2200i,i\u2032(i\u0338 = i\u2032) \u2208[m]"
+  },
+  {
+   "page": 20,
+   "text": "by setting X = xxT and then relax the rank-one constraint by imposing X \u2ab0xxT. But"
+  },
+  {
+   "page": 20,
+   "text": "of x. Thus, the constraint X = xxT,xi \u2208{0,1},\u2200i \u2208[mn] can be equivalently expressed as follows:"
+  },
+  {
+   "page": 20,
+   "text": "\u2ab0O,diag(X) = x,xi,Xij \u2208{0,1},\u2200i,j \u2208[mn]."
+  },
+  {
+   "page": 20,
+   "text": "\u02c6Zc :=max"
+  },
+  {
+   "page": 20,
+   "text": "E[\u02dczi(xi)\u02dczi\u2032(xi\u2032)] = \u03a3\u02dcu \u2022 X[ii\u2032], \u2200i,i\u2032 \u2208[m],"
+  },
+  {
+   "page": 20,
+   "text": "W[m+2:,m+2:] \u2265O,"
+  },
+  {
+   "page": 20,
+   "text": "where the matrix X can be partitioned into m \u00d7 m blocks, and X[ii\u2032] \u2208Rn\u00d7n,\u2200i,i\u2032 \u2208[m] is the (i,i\u2032)"
+  },
+  {
+   "page": 20,
+   "text": "Proposition 5. Problem (20) provides an upper bound to the problem (9), i.e., \u02c6Zc \u2265Zc."
+  },
+  {
+   "page": 21,
+   "text": "\u2022 For the first solution, we solve problem (20) by setting m = 1, which is reduced to a 0-1 integer"
+  },
+  {
+   "page": 21,
+   "text": "x\u2208\u2126x \u00b5Tx1."
+  },
+  {
+   "page": 21,
+   "text": "\u2022 We calculate the ith (2 \u2264i \u2264m) solution x = xi based on the first i \u22121 solutions {x\u2217"
+  },
+  {
+   "page": 21,
+   "text": "l=1 = {x\u2217"
+  },
+  {
+   "page": 21,
+   "text": "l=1 into the problem (20), we obtain the following formulation to obtain"
+  },
+  {
+   "page": 21,
+   "text": "\u02c6Zs := max"
+  },
+  {
+   "page": 21,
+   "text": "[m+2:,m+2:] \u2265O,"
+  },
+  {
+   "page": 21,
+   "text": "l )] = \u00b5T"
+  },
+  {
+   "page": 21,
+   "text": "l , \u2200l \u2208[i \u22121],"
+  },
+  {
+   "page": 21,
+   "text": "= \u03a3\u02dcu \u2022 x\u2217"
+  },
+  {
+   "page": 21,
+   "text": "l\u2032 , \u2200l,l\u2032 \u2208[i \u22121],"
+  },
+  {
+   "page": 21,
+   "text": "E[\u02dczi(x)] = \u00b5T"
+  },
+  {
+   "page": 21,
+   "text": "= \u03a3\u02dcu \u2022 X,"
+  },
+  {
+   "page": 21,
+   "text": "l )] = xT\u03a3\u02dcux\u2217"
+  },
+  {
+   "page": 21,
+   "text": "l , \u2200l \u2208[i \u22121],"
+  },
+  {
+   "page": 21,
+   "text": "E[\u02dcyl(\u02dcz)] = 1,"
+  },
+  {
+   "page": 21,
+   "text": "l,l\u2032=1,l<l\u2032"
+  },
+  {
+   "page": 21,
+   "text": "E[\u02dcyl(\u02dcz)\u02dcyl\u2032(\u02dcz)] = 1,"
+  },
+  {
+   "page": 21,
+   "text": "E[\u02dcyl(\u02dcz)] = E"
+  },
+  {
+   "page": 21,
+   "text": ", \u2200l \u2208[i],"
+  },
+  {
+   "page": 21,
+   "text": "and \u02dcyl(\u02dcz) \u2208{0,1},\u2200l \u2208[i], is defined as the optimal solution of problem max{\u02dcz1 (x\u2217"
+  },
+  {
+   "page": 21,
+   "text": "1 x \u2265t1 and qT"
+  },
+  {
+   "page": 21,
+   "text": "2 x \u2265t2 are two valid inequalities, then the redundant non-convex quadratic"
+  },
+  {
+   "page": 21,
+   "text": "2 x \u2212t2) \u22650 can be relaxed to the following valid convex inequalities"
+  },
+  {
+   "page": 21,
+   "text": "1 x + t1t2 \u22650,"
+  },
+  {
+   "page": 22,
+   "text": "which is obtained by relaxing X = xxT to X \u2ab0xxT. Similar treatments can be done for the linear"
+  },
+  {
+   "page": 22,
+   "text": "under the constraint (19), X = xxT always holds."
+  },
+  {
+   "page": 22,
+   "text": "\u2022 For linear equality constraints A1x = b1, a set of lifting equalities are valid, which is given by"
+  },
+  {
+   "page": 22,
+   "text": "A1x \u25e6A1x = b1 \u25e6b1 =\u21d2diag"
+  },
+  {
+   "page": 22,
+   "text": "T = O =\u21d2A1XAT"
+  },
+  {
+   "page": 22,
+   "text": "\u2022 For linear inequality constraints A2x \u2264b2, the redundant non-convex quadratic constraint"
+  },
+  {
+   "page": 22,
+   "text": "T \u2265O can be relaxed to"
+  },
+  {
+   "page": 22,
+   "text": "Thus, the resulting mixed 0-1 SDP formulation for the ith (i \u22652) iteration is shown as follows,"
+  },
+  {
+   "page": 22,
+   "text": "\u02c6Zrs := max"
+  },
+  {
+   "page": 22,
+   "text": "and the largest gap is 2.82% when n = 3 and m = 4. Furthermore, the sequential optimization method"
+  },
+  {
+   "page": 22,
+   "text": "obtains the same solution as the compact formulation when m = 1 or 2. This is because the sequential"
+  },
+  {
+   "page": 22,
+   "text": "one of the optimal solutions when m = 2 (as proved in Theorem 2). For the computational time, the"
+  },
+  {
+   "page": 22,
+   "text": "36 hours to solve n = 6,m = 4 to optimality. Overall, the sequential optimization method can provide"
+  },
+  {
+   "page": 23,
+   "text": "(a1) n=2"
+  },
+  {
+   "page": 23,
+   "text": "(b1) n=3"
+  },
+  {
+   "page": 23,
+   "text": "(c1) n=4"
+  },
+  {
+   "page": 23,
+   "text": "(d1) n=5"
+  },
+  {
+   "page": 23,
+   "text": "(e1) n=6"
+  },
+  {
+   "page": 23,
+   "text": "(a2) n=2"
+  },
+  {
+   "page": 23,
+   "text": "(b2) n=3"
+  },
+  {
+   "page": 23,
+   "text": "(c2) n=4"
+  },
+  {
+   "page": 23,
+   "text": "(d2) n=5"
+  },
+  {
+   "page": 23,
+   "text": "(e2) n=6"
+  },
+  {
+   "page": 23,
+   "text": "i=1 by applying sequen-"
+  },
+  {
+   "page": 23,
+   "text": "we randomly generate S = 50,000 runs of the games in the sports betting pool using the outcomes of"
+  },
+  {
+   "page": 23,
+   "text": "\u02c6Zs = max"
+  },
+  {
+   "page": 23,
+   "text": "i\u2208[m] uT"
+  },
+  {
+   "page": 23,
+   "text": "i\u2208[m] uT"
+  },
+  {
+   "page": 23,
+   "text": "Ave( \u02c6Z) = 1"
+  },
+  {
+   "page": 23,
+   "text": "Ave( \u02c6ZB) = 1"
+  },
+  {
+   "page": 23,
+   "text": "We use \u2206Z = Ave(\u02c6Z)\u2212Ave(\u02c6ZB) to measure the improvement of our solution compared to the bench-"
+  },
+  {
+   "page": 24,
+   "text": "We define \u2206P = P2\u2212P3 to measure the improvement in the winning probability of our top-performing"
+  },
+  {
+   "page": 24,
+   "text": "(a) Correct guesses: n=2"
+  },
+  {
+   "page": 24,
+   "text": "(b) Correct guesses: n=3"
+  },
+  {
+   "page": 24,
+   "text": "(c) Correct guesses: n=4"
+  },
+  {
+   "page": 24,
+   "text": "(d) Correct guesses: n=5"
+  },
+  {
+   "page": 24,
+   "text": "(e) Correct guesses: n=6"
+  },
+  {
+   "page": 24,
+   "text": "(f) Correct guesses: n=7"
+  },
+  {
+   "page": 26,
+   "text": "this, we first solve ten scenarios with n \u2208{30,35,40,45,50,55} to construct a solution with m = 5"
+  },
+  {
+   "page": 26,
+   "text": "across 10 instances. The objective value increases gradually up till n = 45, after which adding more"
+  },
+  {
+   "page": 26,
+   "text": "obtained under the case n = 50,55 are larger than those achieved under the case of n = 45 or lower."
+  },
+  {
+   "page": 26,
+   "text": "We, therefore, select n = 45 for the computational experiments performed later. This helps to reduce"
+  },
+  {
+   "page": 26,
+   "text": "5 lineups across 10 instances with n \u2208{30,35,40,45,50,55}. The right shows the optimality gaps in each iteration."
+  },
+  {
+   "page": 27,
+   "text": "the three methods in all the ten scenarios tested when m = 20. Interestingly, the improvement in the"
+  },
+  {
+   "page": 28,
+   "text": "Results of fantasy score comparisons between our method and two benchmarks with m = 20. Here we"
+  },
+  {
+   "page": 28,
+   "text": "To show the competitiveness of our model, we also compare our method for m = 20, with the"
+  },
+  {
+   "page": 28,
+   "text": "m \u2208{20,30,40,50,60,70,80,90,100} lineups. Figure 9 reports the average performance across 10"
+  },
+  {
+   "page": 28,
+   "text": "points smaller than that of Hunter\u2019s method with m = 100."
+  },
+  {
+   "page": 29,
+   "text": "Sequential (m=20)"
+  },
+  {
+   "page": 29,
+   "text": "Seq (m=20) \u2212 Hunter"
+  },
+  {
+   "page": 29,
+   "text": "Seq (m=20) \u2212 GA"
+  },
+  {
+   "page": 29,
+   "text": "Comparisons between our sequential optimization method with m = 20 and two benchmarks with"
+  },
+  {
+   "page": 29,
+   "text": "m \u2208{20,30,40,50,60,70,80,90,100}. The left figure reports the average score and the right one presents the average"
+  },
+  {
+   "page": 29,
+   "text": "hybrid method with the other two benchmarks with m \u2208{20,30,40,50,60,70,80,90,100}. Figure 10"
+  },
+  {
+   "page": 29,
+   "text": "benchmarks with m \u2208{20,30,40,50,60,70,80,90,100}."
+  },
+  {
+   "page": 29,
+   "text": "any two lineups i and i\u2032, their similarity is defined as, \u2211"
+  },
+  {
+   "page": 30,
+   "text": "the amount of overlap with previous lineups selected. For current lineup i (i \u22652), and any previous"
+  },
+  {
+   "page": 30,
+   "text": "2 \u2264i \u2264m,l = 1,2,...,i \u22121."
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 2"
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 3"
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 4"
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 5"
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 6"
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 7"
+  },
+  {
+   "page": 31,
+   "text": "Overlap = 8"
+  }
+ ],
+ "tables": [
+  {
+   "page": 4,
+   "caption": "Figure 1"
+  },
+  {
+   "page": 22,
+   "caption": "Figure 2 reports the results of the objective values and computational times obtained by the two"
+  },
+  {
+   "page": 23,
+   "caption": "Figure 2"
+  },
+  {
+   "page": 24,
+   "caption": "Figure 3"
+  },
+  {
+   "page": 25,
+   "caption": "Figure 4"
+  },
+  {
+   "page": 26,
+   "caption": "Figure 5(a) reports the average performance, i.e., objective and CPU times, for obtaining 5 lineups"
+  },
+  {
+   "page": 26,
+   "caption": "Figure 5"
+  },
+  {
+   "page": 27,
+   "caption": "Figure 6"
+  },
+  {
+   "page": 28,
+   "caption": "Figure 7"
+  },
+  {
+   "page": 28,
+   "caption": "Figure 8"
+  },
+  {
+   "page": 29,
+   "caption": "Figure 9"
+  },
+  {
+   "page": 29,
+   "caption": "Figure 10"
+  },
+  {
+   "page": 30,
+   "caption": "Figure 11 shows the average scores and diversity results for each added lineup. Remarkably, each"
+  },
+  {
+   "page": 30,
+   "caption": "Figure 11"
+  },
+  {
+   "page": 31,
+   "caption": "Figure 12"
+  }
+ ],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 70
+  },
+  {
+   "page": 2,
+   "words": 379
+  },
+  {
+   "page": 3,
+   "words": 569
+  },
+  {
+   "page": 4,
+   "words": 409
+  },
+  {
+   "page": 5,
+   "words": 566
+  },
+  {
+   "page": 6,
+   "words": 481
+  },
+  {
+   "page": 7,
+   "words": 435
+  },
+  {
+   "page": 8,
+   "words": 434
+  },
+  {
+   "page": 9,
+   "words": 430
+  },
+  {
+   "page": 10,
+   "words": 436
+  },
+  {
+   "page": 11,
+   "words": 389
+  },
+  {
+   "page": 12,
+   "words": 394
+  },
+  {
+   "page": 13,
+   "words": 414
+  },
+  {
+   "page": 14,
+   "words": 469
+  },
+  {
+   "page": 15,
+   "words": 515
+  },
+  {
+   "page": 16,
+   "words": 437
+  },
+  {
+   "page": 17,
+   "words": 405
+  },
+  {
+   "page": 18,
+   "words": 500
+  },
+  {
+   "page": 19,
+   "words": 382
+  },
+  {
+   "page": 20,
+   "words": 396
+  },
+  {
+   "page": 21,
+   "words": 429
+  },
+  {
+   "page": 22,
+   "words": 485
+  },
+  {
+   "page": 23,
+   "words": 443
+  },
+  {
+   "page": 24,
+   "words": 461
+  },
+  {
+   "page": 25,
+   "words": 342
+  },
+  {
+   "page": 26,
+   "words": 426
+  },
+  {
+   "page": 27,
+   "words": 468
+  },
+  {
+   "page": 28,
+   "words": 806
+  },
+  {
+   "page": 29,
+   "words": 317
+  },
+  {
+   "page": 30,
+   "words": 603
+  },
+  {
+   "page": 31,
+   "words": 463
+  },
+  {
+   "page": 32,
+   "words": 543
+  },
+  {
+   "page": 33,
+   "words": 451
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:22:35.978940+00:00"
+}

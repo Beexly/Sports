@@ -1,0 +1,5639 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Predictive_Modelling_for_Football_Analytics_-_Leonardo_Egidi.pdf",
+ "name": "_OceanofPDF.com_Predictive_Modelling_for_Football_Analytics_-_Leonardo_Egidi.pdf",
+ "sha256": "eb930faa6be64948a553c8bc5d08d80ad1a569767754c0d9f75cb9ca6ef619b8",
+ "title": null,
+ "author": null,
+ "subject": null,
+ "pages": 262,
+ "words_sampled": 93235,
+ "outline": [
+  {
+   "level": 1,
+   "title": "Cover",
+   "page": 1
+  },
+  {
+   "level": 1,
+   "title": "Half Title",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "title": "Series Page",
+   "page": 3
+  },
+  {
+   "level": 1,
+   "title": "Title Page",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "title": "Copyright Page",
+   "page": 5
+  },
+  {
+   "level": 1,
+   "title": "Dedication",
+   "page": 6
+  },
+  {
+   "level": 1,
+   "title": "Contents",
+   "page": 8
+  },
+  {
+   "level": 1,
+   "title": "Preface",
+   "page": 12
+  },
+  {
+   "level": 1,
+   "title": "About the Authors",
+   "page": 14
+  },
+  {
+   "level": 1,
+   "title": "1. A short introduction to football analytics",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "title": "1.1. Introduction",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "title": "1.2. The early years of statistical analysis of football data",
+   "page": 21
+  },
+  {
+   "level": 2,
+   "title": "1.3. Modelling approaches",
+   "page": 21
+  },
+  {
+   "level": 2,
+   "title": "1.4. Modelling the outcome",
+   "page": 23
+  },
+  {
+   "level": 2,
+   "title": "1.5. ELO type ranking",
+   "page": 25
+  },
+  {
+   "level": 2,
+   "title": "1.6. Modelling the score: Issues to consider",
+   "page": 26
+  },
+  {
+   "level": 3,
+   "title": "1.6.1. Poisson or not Poisson",
+   "page": 26
+  },
+  {
+   "level": 3,
+   "title": "1.6.2. Correlated outcomes or not?",
+   "page": 27
+  },
+  {
+   "level": 3,
+   "title": "1.6.3. Which covariates to use?",
+   "page": 30
+  },
+  {
+   "level": 3,
+   "title": "1.6.4. Temporal correlation or constant across time?",
+   "page": 30
+  },
+  {
+   "level": 2,
+   "title": "1.7. Models, models, models",
+   "page": 31
+  },
+  {
+   "level": 3,
+   "title": "1.7.1. Basic models for the number of goals",
+   "page": 31
+  },
+  {
+   "level": 3,
+   "title": "1.7.2. Dynamic models",
+   "page": 32
+  },
+  {
+   "level": 3,
+   "title": "1.7.3. Models for the goal-difference",
+   "page": 33
+  },
+  {
+   "level": 3,
+   "title": "1.7.4. In-play models",
+   "page": 33
+  },
+  {
+   "level": 3,
+   "title": "1.7.5. Survival analysis models",
+   "page": 34
+  },
+  {
+   "level": 3,
+   "title": "1.7.6. More information about predictive models",
+   "page": 34
+  },
+  {
+   "level": 2,
+   "title": "1.8. Other modelling aspects",
+   "page": 35
+  },
+  {
+   "level": 3,
+   "title": "1.8.1. The home advantage",
+   "page": 35
+  },
+  {
+   "level": 3,
+   "title": "1.8.2. Card modelling and the red card effect",
+   "page": 37
+  },
+  {
+   "level": 3,
+   "title": "1.8.3. The contribution of the video assisted referee (VAR)",
+   "page": 37
+  },
+  {
+   "level": 3,
+   "title": "1.8.4. The use of tracking data",
+   "page": 38
+  },
+  {
+   "level": 3,
+   "title": "1.8.5. Planning the optimal time for substitutions",
+   "page": 38
+  },
+  {
+   "level": 3,
+   "title": "1.8.6. Competitive balance: A key factor in fan engagement",
+   "page": 39
+  },
+  {
+   "level": 3,
+   "title": "1.8.7. Concluding thoughts and discussion",
+   "page": 39
+  },
+  {
+   "level": 2,
+   "title": "1.9. Organization of the book",
+   "page": 40
+  },
+  {
+   "level": 1,
+   "title": "2. Methods, algorithms and computational tools",
+   "page": 42
+  },
+  {
+   "level": 2,
+   "title": "2.1. Model formulation",
+   "page": 42
+  },
+  {
+   "level": 3,
+   "title": "2.1.1. The double Poisson model",
+   "page": 43
+  },
+  {
+   "level": 3,
+   "title": "2.1.2. The vanilla model structure",
+   "page": 44
+  },
+  {
+   "level": 3,
+   "title": "2.1.3. Additional features for prediction or interpretation of the game",
+   "page": 46
+  },
+  {
+   "level": 3,
+   "title": "2.1.4. Performance features vs team abilities",
+   "page": 46
+  },
+  {
+   "level": 3,
+   "title": "2.1.5. Models for international and European club tournaments",
+   "page": 48
+  },
+  {
+   "level": 2,
+   "title": "2.2. How to setup the data",
+   "page": 48
+  },
+  {
+   "level": 3,
+   "title": "2.2.1. Game-arranged data",
+   "page": 48
+  },
+  {
+   "level": 3,
+   "title": "2.2.2. Univariate-arranged data",
+   "page": 49
+  },
+  {
+   "level": 3,
+   "title": "2.2.3. Model formulation for univariate-arranged data",
+   "page": 50
+  },
+  {
+   "level": 2,
+   "title": "2.3. Methods of estimation Part I: The classical approach and the maximum likelihood estimation",
+   "page": 51
+  },
+  {
+   "level": 3,
+   "title": "2.3.1. The likelihood function",
+   "page": 51
+  },
+  {
+   "level": 3,
+   "title": "2.3.2. Maximizing the likelihood",
+   "page": 53
+  },
+  {
+   "level": 2,
+   "title": "2.4. Illustration: Fitting the double Poisson model with MLE approach",
+   "page": 56
+  },
+  {
+   "level": 2,
+   "title": "2.5. Methods of estimation Part II: A short introduction to model-based Bayesian inference",
+   "page": 60
+  },
+  {
+   "level": 3,
+   "title": "2.5.1. Markov Chain Monte Carlo methods",
+   "page": 60
+  },
+  {
+   "level": 3,
+   "title": "2.5.2. Tools for fitting Bayesian models",
+   "page": 65
+  },
+  {
+   "level": 2,
+   "title": "2.6. Illustration (continued): Fitting the double Poisson model with the Bayesian approach",
+   "page": 66
+  },
+  {
+   "level": 3,
+   "title": "2.6.1. Results",
+   "page": 69
+  },
+  {
+   "level": 3,
+   "title": "2.6.2. Prediction of future games",
+   "page": 71
+  },
+  {
+   "level": 2,
+   "title": "2.7. Tools for fitting football models in R",
+   "page": 73
+  },
+  {
+   "level": 2,
+   "title": "2.8. Basic model assumptions and model checking issues",
+   "page": 76
+  },
+  {
+   "level": 3,
+   "title": "2.8.1. Dependence in the number of goals",
+   "page": 76
+  },
+  {
+   "level": 3,
+   "title": "2.8.2. Over-dispersion",
+   "page": 77
+  },
+  {
+   "level": 3,
+   "title": "2.8.3. Excess of draws",
+   "page": 78
+  },
+  {
+   "level": 3,
+   "title": "2.8.4. Dynamic abilities",
+   "page": 78
+  },
+  {
+   "level": 2,
+   "title": "2.9. How to compare and select models: Criteria, assumptions",
+   "page": 80
+  },
+  {
+   "level": 3,
+   "title": "2.9.1. Goodness of fit and significance tests",
+   "page": 80
+  },
+  {
+   "level": 3,
+   "title": "2.9.2. Model comparison using information criteria",
+   "page": 84
+  },
+  {
+   "level": 3,
+   "title": "2.9.3. Bayesian predictive measures",
+   "page": 85
+  },
+  {
+   "level": 3,
+   "title": "2.9.4. Bayesian model comparison and variable selection",
+   "page": 88
+  },
+  {
+   "level": 3,
+   "title": "2.9.5. Training and testing our model",
+   "page": 92
+  },
+  {
+   "level": 3,
+   "title": "2.9.6. Out-of-sample prediction",
+   "page": 92
+  },
+  {
+   "level": 3,
+   "title": "2.9.7. Prediction evaluation metrics",
+   "page": 93
+  },
+  {
+   "level": 2,
+   "title": "2.10. Summary and closing remarks of Chapter 2",
+   "page": 94
+  },
+  {
+   "level": 1,
+   "title": "3. Tournament and game prediction via simulation",
+   "page": 98
+  },
+  {
+   "level": 2,
+   "title": "3.1. Game score and outcome prediction",
+   "page": 98
+  },
+  {
+   "level": 3,
+   "title": "3.1.1. Final score prediction using point estimates",
+   "page": 98
+  },
+  {
+   "level": 3,
+   "title": "3.1.2. Plug-in Monte Carlo method",
+   "page": 99
+  },
+  {
+   "level": 3,
+   "title": "3.1.3. Prediction using Bootstrap",
+   "page": 100
+  },
+  {
+   "level": 3,
+   "title": "3.1.4. Bayesian prediction via MCMC",
+   "page": 102
+  },
+  {
+   "level": 2,
+   "title": "3.2. Game outcome prediction from outcome-based models",
+   "page": 103
+  },
+  {
+   "level": 2,
+   "title": "3.3. Tournament regeneration and prediction",
+   "page": 104
+  },
+  {
+   "level": 3,
+   "title": "3.3.1. League regeneration and prediction",
+   "page": 105
+  },
+  {
+   "level": 3,
+   "title": "3.3.2. Calculating expected points and other league metrics",
+   "page": 106
+  },
+  {
+   "level": 3,
+   "title": "3.3.3. League prediction scenarios",
+   "page": 110
+  },
+  {
+   "level": 3,
+   "title": "3.3.4. Hybrid tournaments",
+   "page": 112
+  },
+  {
+   "level": 2,
+   "title": "3.4. Measures of goodness of fit and predictive performance",
+   "page": 115
+  },
+  {
+   "level": 3,
+   "title": "3.4.1. Root mean absolute error and mean absolute error",
+   "page": 116
+  },
+  {
+   "level": 3,
+   "title": "3.4.2. Coefficient of determination",
+   "page": 118
+  },
+  {
+   "level": 3,
+   "title": "3.4.3. Brier score",
+   "page": 119
+  },
+  {
+   "level": 3,
+   "title": "3.4.4. Ranked probability score",
+   "page": 122
+  },
+  {
+   "level": 3,
+   "title": "3.4.5. Average of correct probability",
+   "page": 123
+  },
+  {
+   "level": 3,
+   "title": "3.4.6. Pseudo-R2",
+   "page": 123
+  },
+  {
+   "level": 3,
+   "title": "3.4.7. Measures for assessing predictive performance for binary outcomes",
+   "page": 124
+  },
+  {
+   "level": 3,
+   "title": "3.4.8. Cohen\u2019s Kappa for measuring agreement",
+   "page": 127
+  },
+  {
+   "level": 2,
+   "title": "3.5. Summary and closing remarks of Chapter 3",
+   "page": 128
+  },
+  {
+   "level": 1,
+   "title": "4. Implementation of basic models in R via footBayes",
+   "page": 132
+  },
+  {
+   "level": 2,
+   "title": "4.1. The installation of the footBayes package",
+   "page": 132
+  },
+  {
+   "level": 2,
+   "title": "4.2. Available models",
+   "page": 133
+  },
+  {
+   "level": 2,
+   "title": "4.3. Basic syntax and functions",
+   "page": 133
+  },
+  {
+   "level": 2,
+   "title": "4.4. Basic models in footBayes",
+   "page": 136
+  },
+  {
+   "level": 3,
+   "title": "4.4.1. Double Poisson",
+   "page": 136
+  },
+  {
+   "level": 3,
+   "title": "4.4.2. Bivariate Poisson",
+   "page": 141
+  },
+  {
+   "level": 3,
+   "title": "4.4.3. Dynamic models",
+   "page": 144
+  },
+  {
+   "level": 3,
+   "title": "4.4.4. Weighting function in the likelihood",
+   "page": 145
+  },
+  {
+   "level": 2,
+   "title": "4.5. Case-study: Italian Serie A 2009/2010",
+   "page": 149
+  },
+  {
+   "level": 3,
+   "title": "4.5.1. Static models",
+   "page": 151
+  },
+  {
+   "level": 3,
+   "title": "4.5.2. Dynamic models",
+   "page": 157
+  },
+  {
+   "level": 3,
+   "title": "4.5.3. Changing default prior distributions",
+   "page": 159
+  },
+  {
+   "level": 3,
+   "title": "4.5.4. Predictions and predictive accuracy",
+   "page": 162
+  },
+  {
+   "level": 3,
+   "title": "4.5.5. Rank-league reconstruction",
+   "page": 165
+  },
+  {
+   "level": 3,
+   "title": "4.5.6. Model checking",
+   "page": 166
+  },
+  {
+   "level": 3,
+   "title": "4.5.7. Model comparison with the loo package",
+   "page": 173
+  },
+  {
+   "level": 2,
+   "title": "4.6. Summary and closing remarks of Chapter 4",
+   "page": 175
+  },
+  {
+   "level": 1,
+   "title": "5. Additional statistical models for the scores",
+   "page": 177
+  },
+  {
+   "level": 2,
+   "title": "5.1. Other models available in footBayes",
+   "page": 177
+  },
+  {
+   "level": 3,
+   "title": "5.1.1. Diagonal-inflated bivariate Poisson",
+   "page": 177
+  },
+  {
+   "level": 3,
+   "title": "5.1.2. Skellam",
+   "page": 180
+  },
+  {
+   "level": 3,
+   "title": "5.1.3. Zero-Inflated Skellam",
+   "page": 185
+  },
+  {
+   "level": 3,
+   "title": "5.1.4. Student-t model",
+   "page": 187
+  },
+  {
+   "level": 2,
+   "title": "5.2. Model comparison between goal-difference models",
+   "page": 189
+  },
+  {
+   "level": 2,
+   "title": "5.3. Adding covariates",
+   "page": 192
+  },
+  {
+   "level": 2,
+   "title": "5.4. Additional models",
+   "page": 197
+  },
+  {
+   "level": 3,
+   "title": "5.4.1. Scaled double Poisson from Dixon and Coles (1997)",
+   "page": 197
+  },
+  {
+   "level": 3,
+   "title": "5.4.2. The count Weibull model",
+   "page": 199
+  },
+  {
+   "level": 3,
+   "title": "5.4.3. The Copula model",
+   "page": 201
+  },
+  {
+   "level": 2,
+   "title": "5.5. Summary and closing remarks of Chapter 5",
+   "page": 204
+  },
+  {
+   "level": 1,
+   "title": "6. Modelling international matches: The Euro and World Cups experience",
+   "page": 206
+  },
+  {
+   "level": 2,
+   "title": "6.1. Data and modelling a knock-out tournament",
+   "page": 206
+  },
+  {
+   "level": 2,
+   "title": "6.2. Euro Cup 2020 and World Cup 2022",
+   "page": 207
+  },
+  {
+   "level": 3,
+   "title": "6.2.1. Data",
+   "page": 208
+  },
+  {
+   "level": 3,
+   "title": "6.2.2. Tournaments scheme",
+   "page": 211
+  },
+  {
+   "level": 3,
+   "title": "6.2.3. The rankings",
+   "page": 212
+  },
+  {
+   "level": 3,
+   "title": "6.2.4. The DIBP model",
+   "page": 212
+  },
+  {
+   "level": 3,
+   "title": "6.2.5. Ability estimation",
+   "page": 213
+  },
+  {
+   "level": 3,
+   "title": "6.2.6. Ahead probabilistic predictions",
+   "page": 216
+  },
+  {
+   "level": 3,
+   "title": "6.2.7. Winning probabilities",
+   "page": 219
+  },
+  {
+   "level": 3,
+   "title": "6.2.8. Expected goals",
+   "page": 220
+  },
+  {
+   "level": 3,
+   "title": "6.2.9. What happened, what we predicted",
+   "page": 223
+  },
+  {
+   "level": 2,
+   "title": "6.3. Comparison with odds forecasters",
+   "page": 224
+  },
+  {
+   "level": 2,
+   "title": "6.4. Future research",
+   "page": 225
+  },
+  {
+   "level": 2,
+   "title": "6.5. Summary and closing remarks of Chapter 6",
+   "page": 225
+  },
+  {
+   "level": 1,
+   "title": "7. Compare statistical models\u2019 performance with the bookmakers",
+   "page": 227
+  },
+  {
+   "level": 2,
+   "title": "7.1. How odds relate to probabilities",
+   "page": 227
+  },
+  {
+   "level": 3,
+   "title": "7.1.1. Basic normalization",
+   "page": 228
+  },
+  {
+   "level": 3,
+   "title": "7.1.2. Shin\u2019s procedure",
+   "page": 228
+  },
+  {
+   "level": 3,
+   "title": "7.1.3. Regression analysis",
+   "page": 230
+  },
+  {
+   "level": 2,
+   "title": "7.2. The bookmaker market: Expected profit, fairness, and margin",
+   "page": 230
+  },
+  {
+   "level": 3,
+   "title": "7.2.1. Market with one bookmaker and one event",
+   "page": 231
+  },
+  {
+   "level": 3,
+   "title": "7.2.2. Market with one bookmaker and more events",
+   "page": 232
+  },
+  {
+   "level": 3,
+   "title": "7.2.3. Market with more bookmakers and more events",
+   "page": 234
+  },
+  {
+   "level": 3,
+   "title": "7.2.4. Bookmaker\u2019s gain in football",
+   "page": 235
+  },
+  {
+   "level": 2,
+   "title": "7.3. Strategies on betting in football",
+   "page": 236
+  },
+  {
+   "level": 3,
+   "title": "7.3.1. Dixon and Coles approach",
+   "page": 236
+  },
+  {
+   "level": 3,
+   "title": "7.3.2. Highest expected return",
+   "page": 236
+  },
+  {
+   "level": 3,
+   "title": "7.3.3. Kelly approach",
+   "page": 237
+  },
+  {
+   "level": 3,
+   "title": "7.3.4. Expected profit optimization",
+   "page": 239
+  },
+  {
+   "level": 2,
+   "title": "7.4. Case Study: Italian Serie A 2009\u20132010",
+   "page": 240
+  },
+  {
+   "level": 2,
+   "title": "7.5. Summary and closing remarks of Chapter 7",
+   "page": 245
+  },
+  {
+   "level": 1,
+   "title": "Bibliography",
+   "page": 246
+  },
+  {
+   "level": 1,
+   "title": "Index",
+   "page": 262
+  }
+ ],
+ "headings": [
+  {
+   "level": 1,
+   "text": "Predictive Modelling for",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "text": "Football Analytics",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "text": "Predictive Modelling for",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "text": "Football Analytics",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "text": "Leonardo Egidi, Dimitris Karlis, and",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "text": "Ioannis Ntzoufras",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "text": "To our families",
+   "page": 6
+  },
+  {
+   "level": 2,
+   "text": "and the football fans in love with statistics.",
+   "page": 6
+  },
+  {
+   "level": 1,
+   "text": "About the Authors",
+   "page": 14
+  },
+  {
+   "level": 1,
+   "text": "A short introduction to football analytics",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "text": "The early years of statistical analysis of football data",
+   "page": 21
+  },
+  {
+   "level": 2,
+   "text": "Modelling approaches",
+   "page": 21
+  },
+  {
+   "level": 2,
+   "text": "Modelling the outcome",
+   "page": 23
+  },
+  {
+   "level": 2,
+   "text": "ELO type ranking",
+   "page": 25
+  },
+  {
+   "level": 2,
+   "text": "Modelling the score: Issues to consider",
+   "page": 26
+  },
+  {
+   "level": 2,
+   "text": "Models, models, models . . .",
+   "page": 31
+  },
+  {
+   "level": 2,
+   "text": "Other modelling aspects",
+   "page": 35
+  },
+  {
+   "level": 2,
+   "text": "Organization of the book",
+   "page": 40
+  },
+  {
+   "level": 1,
+   "text": "Methods, algorithms and computational",
+   "page": 42
+  },
+  {
+   "level": 2,
+   "text": "Model formulation",
+   "page": 42
+  },
+  {
+   "level": 2,
+   "text": "How to setup the data",
+   "page": 48
+  },
+  {
+   "level": 2,
+   "text": "Methods of estimation Part I: The classical approach",
+   "page": 51
+  },
+  {
+   "level": 2,
+   "text": "and the maximum likelihood estimation",
+   "page": 51
+  },
+  {
+   "level": 2,
+   "text": "Illustration: Fitting the double Poisson model with",
+   "page": 56
+  },
+  {
+   "level": 2,
+   "text": "MLE approach",
+   "page": 56
+  },
+  {
+   "level": 2,
+   "text": "Methods of estimation Part II: A short introduction",
+   "page": 60
+  },
+  {
+   "level": 2,
+   "text": "to model-based Bayesian inference",
+   "page": 60
+  },
+  {
+   "level": 2,
+   "text": "Illustration (continued): Fitting the double Poisson",
+   "page": 66
+  },
+  {
+   "level": 2,
+   "text": "model with the Bayesian approach",
+   "page": 66
+  },
+  {
+   "level": 2,
+   "text": "Tools for fitting football models in R",
+   "page": 73
+  },
+  {
+   "level": 2,
+   "text": "Basic model assumptions and model checking issues",
+   "page": 76
+  },
+  {
+   "level": 2,
+   "text": "How to compare and select models: Criteria,",
+   "page": 80
+  },
+  {
+   "level": 2,
+   "text": "Summary and closing remarks of Chapter 2",
+   "page": 94
+  },
+  {
+   "level": 2,
+   "text": "Appendix: Notation",
+   "page": 96
+  },
+  {
+   "level": 2,
+   "text": "Indexes and basic constants",
+   "page": 96
+  },
+  {
+   "level": 2,
+   "text": "Model parameters",
+   "page": 96
+  },
+  {
+   "level": 2,
+   "text": "Variables and data for game-arranged data",
+   "page": 97
+  },
+  {
+   "level": 2,
+   "text": "Variables and data for univariate-arranged data",
+   "page": 97
+  },
+  {
+   "level": 1,
+   "text": "Tournament and game prediction via",
+   "page": 98
+  },
+  {
+   "level": 2,
+   "text": "Game score and outcome prediction",
+   "page": 98
+  },
+  {
+   "level": 2,
+   "text": "Game outcome prediction from outcome-based",
+   "page": 103
+  },
+  {
+   "level": 2,
+   "text": "Tournament regeneration and prediction",
+   "page": 104
+  },
+  {
+   "level": 2,
+   "text": "Measures of goodness of fit and predictive",
+   "page": 115
+  },
+  {
+   "level": 2,
+   "text": "Summary and closing remarks of Chapter 3",
+   "page": 128
+  },
+  {
+   "level": 2,
+   "text": "Appendix: Notation",
+   "page": 129
+  },
+  {
+   "level": 2,
+   "text": "Indexes and basic constants",
+   "page": 129
+  },
+  {
+   "level": 2,
+   "text": "Model parameters",
+   "page": 130
+  },
+  {
+   "level": 2,
+   "text": "Variables and data for game-arranged data",
+   "page": 130
+  },
+  {
+   "level": 2,
+   "text": "Variables and data for univariate-arranged data",
+   "page": 130
+  },
+  {
+   "level": 1,
+   "text": "Implementation of basic models in R via",
+   "page": 132
+  },
+  {
+   "level": 2,
+   "text": "The installation of the footBayes package",
+   "page": 132
+  },
+  {
+   "level": 2,
+   "text": "Available models",
+   "page": 133
+  },
+  {
+   "level": 2,
+   "text": "Basic syntax and functions",
+   "page": 133
+  },
+  {
+   "level": 2,
+   "text": "Basic models in footBayes",
+   "page": 136
+  },
+  {
+   "level": 2,
+   "text": "Case-study: Italian Serie A 2009/2010",
+   "page": 149
+  },
+  {
+   "level": 2,
+   "text": "Posterior predicted points",
+   "page": 170
+  },
+  {
+   "level": 2,
+   "text": "Summary and closing remarks of Chapter 4",
+   "page": 175
+  },
+  {
+   "level": 1,
+   "text": "Additional statistical models for the scores",
+   "page": 177
+  },
+  {
+   "level": 2,
+   "text": "Other models available in footBayes",
+   "page": 177
+  },
+  {
+   "level": 2,
+   "text": "Model comparison between goal-difference models",
+   "page": 189
+  },
+  {
+   "level": 2,
+   "text": "Adding covariates",
+   "page": 192
+  },
+  {
+   "level": 2,
+   "text": "Additional models",
+   "page": 197
+  },
+  {
+   "level": 2,
+   "text": "Summary and closing remarks of Chapter 5",
+   "page": 204
+  },
+  {
+   "level": 1,
+   "text": "Modelling international matches: The Euro",
+   "page": 206
+  },
+  {
+   "level": 1,
+   "text": "and World Cups experience",
+   "page": 206
+  },
+  {
+   "level": 2,
+   "text": "Data and modelling a knock-out tournament",
+   "page": 206
+  },
+  {
+   "level": 2,
+   "text": "Euro Cup 2020 and World Cup 2022",
+   "page": 207
+  },
+  {
+   "level": 2,
+   "text": "Comparison with odds forecasters",
+   "page": 224
+  },
+  {
+   "level": 2,
+   "text": "Future research",
+   "page": 225
+  },
+  {
+   "level": 2,
+   "text": "Summary and closing remarks of Chapter 6",
+   "page": 225
+  },
+  {
+   "level": 1,
+   "text": "Compare statistical models\u2019 performance",
+   "page": 227
+  },
+  {
+   "level": 1,
+   "text": "with the bookmakers",
+   "page": 227
+  },
+  {
+   "level": 2,
+   "text": "How odds relate to probabilities",
+   "page": 227
+  },
+  {
+   "level": 2,
+   "text": "The bookmaker market: Expected profit, fairness,",
+   "page": 230
+  },
+  {
+   "level": 2,
+   "text": "and margin",
+   "page": 230
+  },
+  {
+   "level": 2,
+   "text": "Strategies on betting in football",
+   "page": 236
+  },
+  {
+   "level": 2,
+   "text": "Case Study: Italian Serie A 2009\u20132010",
+   "page": 240
+  },
+  {
+   "level": 2,
+   "text": "Summary and closing remarks of Chapter 7",
+   "page": 245
+  }
+ ],
+ "equations": [
+  {
+   "page": 23,
+   "text": "Pij = Pr(i > j) ="
+  },
+  {
+   "page": 23,
+   "text": "where Pij = Pr(i > j) is the probability of i team winning j team, and Bi is"
+  },
+  {
+   "page": 23,
+   "text": "Pr(i > j) ="
+  },
+  {
+   "page": 23,
+   "text": "Pr(j > i) = \u03b2i \u2212\u03b2j."
+  },
+  {
+   "page": 23,
+   "text": "\u03b2i that represent the abilities of the teams. The \u03b2\u2019s need to be constrained"
+  },
+  {
+   "page": 23,
+   "text": "the different estimated \u03b2\u2019s."
+  },
+  {
+   "page": 24,
+   "text": "Pij = Pr(i > j)"
+  },
+  {
+   "page": 24,
+   "text": "Pji = Pr(j > i)"
+  },
+  {
+   "page": 24,
+   "text": "Pr(i = j)"
+  },
+  {
+   "page": 24,
+   "text": "Pij = Pr(i > j)"
+  },
+  {
+   "page": 24,
+   "text": "Pji = Pr(j > i)"
+  },
+  {
+   "page": 24,
+   "text": "Pr(i = j)"
+  },
+  {
+   "page": 24,
+   "text": "for \u03bd \u22650. These two models introduce an additional parameter (\u03b8 or \u03bd) to"
+  },
+  {
+   "page": 24,
+   "text": "model (without a draw) for \u03b8 = 1 and \u03bd = 0."
+  },
+  {
+   "page": 24,
+   "text": "Pr(Yij \u2264k) ="
+  },
+  {
+   "page": 24,
+   "text": "k \u2208{0, 1, 2},"
+  },
+  {
+   "page": 25,
+   "text": "team j\u2014similar to parameters \u03b2j of the original Bradley-Terry model; see"
+  },
+  {
+   "page": 25,
+   "text": "Equation 1.1. In the above formulation, the sum-to-zero constraint P aj = 0"
+  },
+  {
+   "page": 25,
+   "text": "log-odds parameters, denoted by \u03b2j for the BT model and by aj for the ordered"
+  },
+  {
+   "page": 31,
+   "text": "if X = Y, and a loss if X < Y . Given an appropriate statistical, model we"
+  },
+  {
+   "page": 31,
+   "text": "can calculate the probabilities of these outcomes: P(X > Y ), P(X = Y ),"
+  },
+  {
+   "page": 42,
+   "text": "where every observation i \u2208{1, . . . , n} in our dataset (row in the associated"
+  },
+  {
+   "page": 42,
+   "text": "(Yi1, Yi2) \u223cf(\u03b8i1, \u03b8i2, \u03c1i) for i \u2208{1, . . . , n},"
+  },
+  {
+   "page": 43,
+   "text": "for \u2113= 1, 2 and i \u2208{1, . . . , n}."
+  },
+  {
+   "page": 43,
+   "text": "log \u03bbi\u2113= \u03b7i\u2113, with \u03b7i\u2113= \u03c8"
+  },
+  {
+   "page": 43,
+   "text": "where \u03b7i\u2113is the predictor for game i and team \u2113(\u2113= 1 for the home team"
+  },
+  {
+   "page": 43,
+   "text": "and \u2113= 2 for the away team) when using the bivariate data arrangement."
+  },
+  {
+   "page": 43,
+   "text": "\u03b7i1 = \u03b20 +"
+  },
+  {
+   "page": 43,
+   "text": "\u03b7i2 = \u03b20 +"
+  },
+  {
+   "page": 44,
+   "text": "log \u03bbi1 = \u00b5 +home + atthi + defai"
+  },
+  {
+   "page": 44,
+   "text": "log \u03bbi2 = \u00b5"
+  },
+  {
+   "page": 44,
+   "text": "for i = 1, . . . , n. In the above model formulation:"
+  },
+  {
+   "page": 44,
+   "text": "k-th team for k = 1, 2, ..., K; and"
+  },
+  {
+   "page": 44,
+   "text": "\u2022 K is the number of teams in the data; usually K \u220814, 16, 18, 20 for major"
+  },
+  {
+   "page": 45,
+   "text": "defk = 0."
+  },
+  {
+   "page": 45,
+   "text": "att1 = \u2212"
+  },
+  {
+   "page": 45,
+   "text": "attk and def1 = \u2212"
+  },
+  {
+   "page": 45,
+   "text": "atthi = attai and defhi = defai) since"
+  },
+  {
+   "page": 46,
+   "text": "where abilityk = attk \u2212defk can be considered as overall team abilities which"
+  },
+  {
+   "page": 49,
+   "text": "considered as categorical with levels k = 1, . . . , K and their level codes will"
+  },
+  {
+   "page": 49,
+   "text": "consider the following values: Goals scored Y\u0131 = 1\u2217, H\u0131 = 1, Attacking/Scoring"
+  },
+  {
+   "page": 49,
+   "text": "team Ai= 10 (Man Und), Defending Team Di=2 (Chelsea) for the first row"
+  },
+  {
+   "page": 49,
+   "text": "\u0131 = 1, H\u0131 = 0, Attacking/Scoring team Ai= 2 (Chelsea) and"
+  },
+  {
+   "page": 49,
+   "text": "Defending Team Di= 10 (Man. Utd). Note that the attacking team and the"
+  },
+  {
+   "page": 50,
+   "text": "Note that \u0131 = 2i+2\u2212\u2113with i \u2208{1, . . . , n} and \u2113= 1, 2. In the above formula-"
+  },
+  {
+   "page": 50,
+   "text": "p , \u03b2(2)"
+  },
+  {
+   "page": 52,
+   "text": "distribution f(y|\u03b8), i.e. a probabilistic rule describing the probabilities of all"
+  },
+  {
+   "page": 52,
+   "text": "the possible outcomes. The vector \u03b8 = (\u03b81, . . . , \u03b8p) captures the model pa-"
+  },
+  {
+   "page": 52,
+   "text": "The distribution f(y|\u03b8) is also called the sampling distribution of the model"
+  },
+  {
+   "page": 52,
+   "text": "sponse) variable of interest. For a set of random variables Y = (Y1, . . . , Yn)"
+  },
+  {
+   "page": 52,
+   "text": "density or probability function for a given sample y = (y1, . . . , yn) is given by"
+  },
+  {
+   "page": 52,
+   "text": "f(y|\u03b8) = f(y1, . . . , yn|\u03b8)."
+  },
+  {
+   "page": 52,
+   "text": "f(y|\u03b8) = f(y1|\u03b8) \u00b7 f(y2|\u03b8) \u00b7 . . . \u00b7 f(yn|\u03b8) ="
+  },
+  {
+   "page": 52,
+   "text": "L(\u03b8) = f(y1, . . . , yn|\u03b8) ="
+  },
+  {
+   "page": 52,
+   "text": "f(yi|\u03b8)."
+  },
+  {
+   "page": 52,
+   "text": "Since the y is observed, we assume that its probability or its density f(y|\u03b8)"
+  },
+  {
+   "page": 52,
+   "text": "b\u03b8 the functions we obtain if we maximize f(y|\u03b8), and therefore the likelihood"
+  },
+  {
+   "page": 53,
+   "text": "\u2113(\u03b8) = log f(y1, . . . , yn|\u03b8) ="
+  },
+  {
+   "page": 53,
+   "text": "log f(yi|\u03b8)."
+  },
+  {
+   "page": 53,
+   "text": "Yi \u223cN(\u03b1 + \u03b2xi, \u03c32)"
+  },
+  {
+   "page": 53,
+   "text": "where N(\u00b5, \u03c32) is the normal distribution with mean \u00b5 and variance \u03c32 and"
+  },
+  {
+   "page": 53,
+   "text": "f(y; \u00b5, \u03c32) ="
+  },
+  {
+   "page": 53,
+   "text": "For this model, the parameters we wish to estimate are \u03b8 = (\u03b1, \u03b2, \u03c32). Then,"
+  },
+  {
+   "page": 53,
+   "text": "2 log(\u03c32) \u2212"
+  },
+  {
+   "page": 53,
+   "text": "Taking the derivatives of the log-likelihood with respect of \u03b1, \u03b2 and \u03c32 we"
+  },
+  {
+   "page": 53,
+   "text": "i=1(xi \u2212x)(yi \u2212y)"
+  },
+  {
+   "page": 53,
+   "text": "i=1(yi \u2212y)2"
+  },
+  {
+   "page": 54,
+   "text": "mization, but it is used to find the solution of an equation of the form f(x) = 0;"
+  },
+  {
+   "page": 54,
+   "text": "thus, it can be used to solve the solution of \u2113\u2032(\u03b8) = 0 finding by this way the"
+  },
+  {
+   "page": 54,
+   "text": "xt = xt\u22121 + f(xt\u22121)"
+  },
+  {
+   "page": 54,
+   "text": "f \u2032(xt\u22121) for t = 1, 2, . . ."
+  },
+  {
+   "page": 54,
+   "text": "For t = 1, 2, . . . , REPEAT:"
+  },
+  {
+   "page": 54,
+   "text": "Set xt = xt\u22121 + f(xt\u22121)"
+  },
+  {
+   "page": 55,
+   "text": "sampling distribution f(y|\u03b8) is difficult to be handled computationally (or it"
+  },
+  {
+   "page": 55,
+   "text": "we need to be able to re-write f(y|\u03b8) in the following way"
+  },
+  {
+   "page": 55,
+   "text": "f(y|\u03b8) ="
+  },
+  {
+   "page": 55,
+   "text": "f(y, Z|\u03b8)dZ ="
+  },
+  {
+   "page": 55,
+   "text": "f(y|Z, \u03b8)f(Z|\u03b8)dZ."
+  },
+  {
+   "page": 55,
+   "text": "\u00b5(\u03b8) = E"
+  },
+  {
+   "page": 55,
+   "text": "log f(y|Z, \u03b8)"
+  },
+  {
+   "page": 55,
+   "text": "log f(y, Z|\u03b8)"
+  },
+  {
+   "page": 55,
+   "text": "f(Z|y, \u03b8)dZ,"
+  },
+  {
+   "page": 56,
+   "text": "all(levels(chap07_ex2_soccer$ht)==levels(chap07_ex2_soccer$at))"
+  },
+  {
+   "page": 56,
+   "text": "premier <- data.frame( game=game, att=att, def=def, home=home, goals=goals)"
+  },
+  {
+   "page": 57,
+   "text": "model <- glm( goals~home+att+def, family=poisson, data=premier )"
+  },
+  {
+   "page": 59,
+   "text": "abilities <- matrix( nrow=20,ncol=4 )"
+  },
+  {
+   "page": 60,
+   "text": "parameters which incorporate both prior f(\u03b8) and data information which is"
+  },
+  {
+   "page": 60,
+   "text": "expressed by the likelihood f(y|\u03b8). Then, using a modern version of the Bayes"
+  },
+  {
+   "page": 60,
+   "text": "f(\u03b8|y) = f(y|\u03b8)f(\u03b8)"
+  },
+  {
+   "page": 60,
+   "text": "f(y|\u03b8)f(\u03b8)"
+  },
+  {
+   "page": 60,
+   "text": "f(y|\u03b8)f(\u03b8)d\u03b8 \u221df(y|\u03b8)f(\u03b8)."
+  },
+  {
+   "page": 61,
+   "text": "A Markov chain is a stochastic process {\u03b8(1), \u03b8(2), \u00b7 \u00b7 \u00b7 , \u03b8(t)} such that"
+  },
+  {
+   "page": 61,
+   "text": "f(\u03b8(t+1)|\u03b8(t), \u00b7 \u00b7 \u00b7 , \u03b8(1)) = f(\u03b8(t+1)|\u03b8(t)). That is, the distribution of \u03b8 in time"
+  },
+  {
+   "page": 61,
+   "text": "t+1 given all the preceding \u03b8 (for times t, t\u22121, . . . , 1) depends only on \u03b8(t)."
+  },
+  {
+   "page": 61,
+   "text": "Moreover, f(\u03b8(t+1)|\u03b8(t)) is independent of time t. When the Markov chain is"
+  },
+  {
+   "page": 61,
+   "text": "irreducible, aperiodic and positive recurrent, as t \u2192\u221ethe distribution of \u03b8(t)"
+  },
+  {
+   "page": 61,
+   "text": "In order to generate a sample from f(\u03b8|y) we must construct a Markov"
+  },
+  {
+   "page": 61,
+   "text": "chain with two desired properties. First, f(\u03b8(t+1)|\u03b8(t)) should be \u201ceasy to gen-"
+  },
+  {
+   "page": 61,
+   "text": "chain should be our target posterior distribution f(\u03b8|y)."
+  },
+  {
+   "page": 61,
+   "text": "sample of T (generated) observations will be {\u03b8(B+1), \u03b8(B+2), \u00b7 \u00b7 \u00b7 , \u03b8(B+T )}."
+  },
+  {
+   "page": 61,
+   "text": "Generate \u03b8\u2032 from a proposal distribution q(\u03b8|\u03b8(t))."
+  },
+  {
+   "page": 61,
+   "text": "1, f(y|\u03b8\u2032)f(\u03b8\u2032)q(\u03b8(t)|\u03b8\u2032)"
+  },
+  {
+   "page": 61,
+   "text": "f(y|\u03b8)f(\u03b8)q(\u03b8\u2032|\u03b8(t))"
+  },
+  {
+   "page": 62,
+   "text": "Update \u03b8(t+1) = \u03b8\u2032 with probability \u03b1, otherwise set \u03b8(t+1) = \u03b8(t)."
+  },
+  {
+   "page": 62,
+   "text": "centred in the parameter value of the previous iteration, that is q(\u03b8\u2032|\u03b8(t)) ="
+  },
+  {
+   "page": 62,
+   "text": "fN(\u03b8\u2032; \u03b8, \u03a3\u03b8); where fN(x; \u00b5, \u03a3\u03b8) is the probability density function of the"
+  },
+  {
+   "page": 62,
+   "text": "\u03a3\u03b8 evaluated at x. This simplifies the acceptance probability of Step 2 in the"
+  },
+  {
+   "page": 62,
+   "text": "1, f(y|\u03b8\u2032)f(\u03b8\u2032)"
+  },
+  {
+   "page": 62,
+   "text": "f(f(y|\u03b8)f(\u03b8)"
+  },
+  {
+   "page": 62,
+   "text": "The covariance matrix \u03a3\u03b8 is a tuning parameter of the MCMC algorithm and"
+  },
+  {
+   "page": 62,
+   "text": "distribution does not depend on the current state \u03b8(t) of the chain, while the"
+  },
+  {
+   "page": 62,
+   "text": "algorithm For a given state of the chain \u03b8(t), the steps of the algorithm are as"
+  },
+  {
+   "page": 62,
+   "text": "Generate \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "f(\u03b81|\u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "2 , \u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "3 , \u00b7 \u00b7 \u00b7 , \u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "Generate \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "f(\u03b82|\u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "3 , \u00b7 \u00b7 \u00b7 , \u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "Generate \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "f(\u03b83|\u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": ", \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": ", \u00b7 \u00b7 \u00b7 , \u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "Generate \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "f(\u03b8p|\u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": ", \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": ", \u00b7 \u00b7 \u00b7 , \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "where p is the number of components of the parameter vector \u03b8. The genera-"
+  },
+  {
+   "page": 62,
+   "text": "tion from f(\u03b8j|\u03b8\\j, y) = f(\u03b8j|\u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": ", \u00b7 \u00b7 \u00b7 , \u03b8(t+1)"
+  },
+  {
+   "page": 62,
+   "text": "j\u22121 , \u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "j+1, \u00b7 \u00b7 \u00b7 , \u03b8(t)"
+  },
+  {
+   "page": 62,
+   "text": "easy since it is a univariate distribution and can be written as f(\u03b8j|\u03b8\\j, y) \u221d"
+  },
+  {
+   "page": 62,
+   "text": "f(\u03b8|y) where all the variables except \u03b8j are held constant at their given values."
+  },
+  {
+   "page": 62,
+   "text": "posterior distribution f(\u03b8j|\u03b8\\j, y) as the proposal density q(\u03b8\u2032|\u03b8(t)), then we"
+  },
+  {
+   "page": 63,
+   "text": "distribution f(\u03b8|y). Then in Step 1, we introduce a set of auxiliary momentum"
+  },
+  {
+   "page": 63,
+   "text": "f(\u03c1, \u03b8|y) = f(\u03c1|\u03b8, y)f(\u03b8|y)."
+  },
+  {
+   "page": 64,
+   "text": "A simplified version is to assume that \u03c1 and \u03b8 are independent and use a"
+  },
+  {
+   "page": 64,
+   "text": "Next, in Step 2, the joint density f(\u03c1, \u03b8|y) defines a Hamiltonian by"
+  },
+  {
+   "page": 64,
+   "text": "H(\u03c1, \u03b8) = \u2212log f(\u03c1, \u03b8|y) = \u2212log f(\u03c1|\u03b8, y) \u2212log f(\u03b8|y)."
+  },
+  {
+   "page": 64,
+   "text": "The first term T(\u03c1|\u03b8) = \u2212log f(\u03c1|\u03b8, y) is called the kinetic energy while the"
+  },
+  {
+   "page": 64,
+   "text": "second one is the potential energy and it is often denoted by V (\u03b8)). So in this"
+  },
+  {
+   "page": 64,
+   "text": "step we first generate \u03c1 from f(\u03c1|\u03b8, y) and then we update a set of values"
+  },
+  {
+   "page": 64,
+   "text": "(trajectory) denoted by \u03c1t and \u03b8t (for t = 0, 1, . . . , n) by the Hamiltonian\u2019s"
+  },
+  {
+   "page": 64,
+   "text": "f(\u03c1t|\u03b8t, y)"
+  },
+  {
+   "page": 64,
+   "text": "\u2202f(\u03c1t|\u03b8t, y)"
+  },
+  {
+   "page": 64,
+   "text": "f(\u03c1t|\u03b8t, y)"
+  },
+  {
+   "page": 64,
+   "text": "\u2202f(\u03c1t|\u03b8t, y)"
+  },
+  {
+   "page": 64,
+   "text": "\u2202f(\u03b8t|y)"
+  },
+  {
+   "page": 64,
+   "text": "In this trajectory, we start at point \u03c10 and it is defined for any t \u22650."
+  },
+  {
+   "page": 64,
+   "text": "(\u03b8(t), \u03c1(t)). We consider a sequence of values (\u03b8\u2113\u03b5, \u03c1\u2113\u03b5) for \u2113= 0, 1, . . . , L with"
+  },
+  {
+   "page": 64,
+   "text": "\u03b80 = \u03b8(t) and \u03c10 = \u03c1(t). For any given (\u03b8\u2113\u03b5, \u03c1\u2113\u03b5), the next values (\u03b8\u2113\u03b5+\u03b5, \u03c1\u2113\u03b5+\u03b5)"
+  },
+  {
+   "page": 64,
+   "text": "\u2202log f(\u03b8 = \u03b8\u2113\u03b5|y)"
+  },
+  {
+   "page": 64,
+   "text": "\u03b8\u2113\u03b5 \u2212\u03b5\u2202log f(\u03c1 = \u03c1\u2113\u03b5+ \u03b5"
+  },
+  {
+   "page": 64,
+   "text": "2 |\u03b8 = \u03b8\u2113\u03b5, y)"
+  },
+  {
+   "page": 64,
+   "text": "\u2202log f(\u03b8 = \u03b8\u2113\u03b5+\u03b5|y)"
+  },
+  {
+   "page": 64,
+   "text": "At the end we set (\u03c1\u2217, \u03b8\u2217) = (\u03c1L\u03b5, \u03b8L\u03b5). These values, obtained at the end of"
+  },
+  {
+   "page": 64,
+   "text": "1, e\u2212H(\u03c1\u2217,\u03b8\u2217)+H(\u03c1,\u03b8)\u0011"
+  },
+  {
+   "page": 64,
+   "text": "1, f(\u03c1\u2217|\u03b8\u2217, y)f(\u03b8\u2217|y)"
+  },
+  {
+   "page": 64,
+   "text": "f(\u03c1|\u03b8, y)f(\u03b8|y)"
+  },
+  {
+   "page": 64,
+   "text": "A simplified and popular version of HMC is to assume that \u03c1 and \u03b8 are"
+  },
+  {
+   "page": 64,
+   "text": "variable. Hence, we set f(\u03c1|\u03b8, y) \u221dexp"
+  },
+  {
+   "page": 65,
+   "text": "\u2022 Step 2: Generate a set of proposed values (\u03c1\u2217, \u03b8\u2217) = (\u03c1L\u03b5, \u03b8L\u03b5) by creating a"
+  },
+  {
+   "page": 65,
+   "text": "sequence of values (\u03b8\u2113\u03b5, \u03c1\u2113\u03b5) for \u2113= 0, 1, . . . , L with \u03b80 = \u03b8(t) and \u03c10 = \u03c1(t)."
+  },
+  {
+   "page": 65,
+   "text": "\u2202log f(\u03b8 = \u03b8\u2113\u03b5|y)"
+  },
+  {
+   "page": 65,
+   "text": "\u2202log f(\u03b8 = \u03b8\u2113\u03b5+\u03b5|y)"
+  },
+  {
+   "page": 65,
+   "text": "\u2022 Step 3 Implement a Metropolis-Hastings step using (\u03c1\u2217, \u03b8\u2217) as the new pro-"
+  },
+  {
+   "page": 65,
+   "text": "1, f(\u03b8\u2217|y)"
+  },
+  {
+   "page": 65,
+   "text": "f(\u03b8|y) \u00d7 \u00d7 exp"
+  },
+  {
+   "page": 67,
+   "text": "for k = 1, 2"
+  },
+  {
+   "page": 67,
+   "text": "log(\u03bbi1)"
+  },
+  {
+   "page": 67,
+   "text": "log(\u03bbi2)"
+  },
+  {
+   "page": 67,
+   "text": "for i = 1, 2, . . . , n,"
+  },
+  {
+   "page": 68,
+   "text": "of k team for k = 1, 2, . . . , K; and K is the number of teams in the dataset"
+  },
+  {
+   "page": 68,
+   "text": "under consideration (here K = 20). Hence, the above likelihood part can be"
+  },
+  {
+   "page": 68,
+   "text": "ak = 0 and"
+  },
+  {
+   "page": 68,
+   "text": "(e.g., k = 1) as:"
+  },
+  {
+   "page": 68,
+   "text": "ak and d1 = \u2212"
+  },
+  {
+   "page": 68,
+   "text": "and ak, dk for k = 2, . . . , K. The usual normal low-information prior with"
+  },
+  {
+   "page": 73,
+   "text": "outcome[i,2] <- equals( pred.diff[i] , 0.0 )#draw (diff=0)"
+  },
+  {
+   "page": 74,
+   "text": "Score \u2264\u22123"
+  },
+  {
+   "page": 79,
+   "text": "k-th team at game/week t; where t \u22082, . . . , T and T = 2K \u22122. Moreover, the"
+  },
+  {
+   "page": 79,
+   "text": "attk,t \u223cN(attk,t\u22121, \u03c32"
+  },
+  {
+   "page": 79,
+   "text": "a) and defk,t \u223cN(defk,t\u22121, \u03c32"
+  },
+  {
+   "page": 80,
+   "text": "specific parameter \u03b2j of a GLM is equal to zero or not (see model in Section"
+  },
+  {
+   "page": 80,
+   "text": "\u03b2j = 0 vs. the alternative H1 = \u03b2j\u0338 = 0 using the simple test statistic"
+  },
+  {
+   "page": 81,
+   "text": "of a coefficient and se(b\u03b2j) its corresponding standard error; all these measures"
+  },
+  {
+   "page": 81,
+   "text": "values. So if we assume that model M0 has parameters \u03b80 = \u03d10 and model"
+  },
+  {
+   "page": 81,
+   "text": "M1 has parameters \u03b81 = (\u03d10, \u03d11), then the LRT will test for H0 : \u03d11 = 0 vs."
+  },
+  {
+   "page": 81,
+   "text": "H1 : \u03d11\u0338 = 0 which can be interpreted that the two models are identical in"
+  },
+  {
+   "page": 81,
+   "text": "eters \u03b8M which is given by the model maximized log-likelihood f(y|\u03b8M, M)"
+  },
+  {
+   "page": 81,
+   "text": "DM = \u22122 log f(y|b\u03b8M, M) with"
+  },
+  {
+   "page": 81,
+   "text": "log f(y|b\u03b8M, M) ="
+  },
+  {
+   "page": 81,
+   "text": "log f(yi|b\u03b8M, M),"
+  },
+  {
+   "page": 81,
+   "text": "where f(yi|b\u03b8M, M) is the probability density function of model distribution"
+  },
+  {
+   "page": 81,
+   "text": "log f(yi|\u03bbi, M) = \u2212\u03bbi + yi log(\u03bbi) \u2212log(yi!)"
+  },
+  {
+   "page": 81,
+   "text": "log f(yi|pi,1, pi,2, pi,2, M) ="
+  },
+  {
+   "page": 81,
+   "text": "I(yi = k) log pi,k,"
+  },
+  {
+   "page": 82,
+   "text": "\u03bb = Y = (Y 1 + Y 2)/2, i.e. the overall mean of goals scored by both home"
+  },
+  {
+   "page": 82,
+   "text": "\u03bb0 by using the mean of the fitted values of the vanilla model for all cases with"
+  },
+  {
+   "page": 82,
+   "text": "and based on the formalization of g = 10 groups based on the quantilies of"
+  },
+  {
+   "page": 82,
+   "text": "for each group k = 1, . . . , g."
+  },
+  {
+   "page": 83,
+   "text": "I(b\u03c0i \u2208Qk)yi"
+  },
+  {
+   "page": 83,
+   "text": "I(b\u03c0i \u2208Qk)b\u03c0i"
+  },
+  {
+   "page": 83,
+   "text": "I(b\u03c0i \u2208Qk)."
+  },
+  {
+   "page": 83,
+   "text": "of b\u03c0i and with q0 = 0 and qg = 1; fk and ek are the observed and expected"
+  },
+  {
+   "page": 83,
+   "text": "successes for observations with b\u03c0i in the interval Qk = (qk\u22121, qk]; Nk are the"
+  },
+  {
+   "page": 83,
+   "text": "I(b\u03c0i \u2208Qk)yi,c"
+  },
+  {
+   "page": 83,
+   "text": "I(b\u03c0i \u2208Qk)b\u03c0i,c,"
+  },
+  {
+   "page": 83,
+   "text": "come. For the formation of the group intervals, the probability b\u03c0i = 1 \u2212b\u03c0i1"
+  },
+  {
+   "page": 83,
+   "text": "distribution with (g \u22122)\u00d7(c\u22121) degrees of freedom \u2013 in our case df = 2g \u22124."
+  },
+  {
+   "page": 84,
+   "text": "ICm = \u22122 log"
+  },
+  {
+   "page": 84,
+   "text": "f(y|\u02c6\u03b8m, m)"
+  },
+  {
+   "page": 84,
+   "text": "likelihood estimates, and d(m) is the dimension of the parameter vector \u03b8(m)."
+  },
+  {
+   "page": 84,
+   "text": "(m), \u03c32]"
+  },
+  {
+   "page": 84,
+   "text": "f(y|\u02c6\u03b8m, m)"
+  },
+  {
+   "page": 84,
+   "text": "example for F = 2 we have AIC and for F = log(n) we have BIC."
+  },
+  {
+   "page": 84,
+   "text": "IC01 = \u22122 log"
+  },
+  {
+   "page": 84,
+   "text": "f(y|\u02c6\u03b8M0, M0)"
+  },
+  {
+   "page": 84,
+   "text": "f(y|\u02c6\u03b8M1, M1)"
+  },
+  {
+   "page": 84,
+   "text": "IC01 = \u22122 log"
+  },
+  {
+   "page": 84,
+   "text": "f(y|\u02c6\u03b8M0, M0)"
+  },
+  {
+   "page": 84,
+   "text": "f(y|\u02c6\u03b8M1, M1)"
+  },
+  {
+   "page": 85,
+   "text": "The main conclusion of Shao (1997) was that ICm with F = 2 and F \u2192\u221e"
+  },
+  {
+   "page": 85,
+   "text": "when n \u2192\u221eare two differently behaved categories of criteria referred as AIC-"
+  },
+  {
+   "page": 86,
+   "text": "by replacing the maximum likelihood estimate \u02c6\u03b8m with the posterior mean"
+  },
+  {
+   "page": 86,
+   "text": "\u02c6\u03b8m,Bayes and the number of parameters d(m) with a data-based estimation of"
+  },
+  {
+   "page": 86,
+   "text": "DICm = \u22122 log"
+  },
+  {
+   "page": 86,
+   "text": "f(y|\u02c6\u03b8m,Bayes, m)"
+  },
+  {
+   "page": 86,
+   "text": "\u02dcd(m) = log(f(y|\u02c6\u03b8m,Bayes, m)) \u2212Epost(log(f(y|\u03b8m, m)),"
+  },
+  {
+   "page": 86,
+   "text": "\u02dcd(m) = varpost(log(f(y|\u03b8m, m)),"
+  },
+  {
+   "page": 86,
+   "text": "ters d(m). Note that, in practical contexts, 1 \u2264\u02dcdm \u2264d(m)."
+  },
+  {
+   "page": 87,
+   "text": "f(yi|\u03b8m, m)f(\u03b8m|yi)d\u03b8"
+  },
+  {
+   "page": 87,
+   "text": "(log(Epost(f(yi|\u03b8m, m)) \u2212Epost(log(f(yi|\u03b8m)))),"
+  },
+  {
+   "page": 87,
+   "text": "varpost(log(f(yi|\u03b8)),"
+  },
+  {
+   "page": 87,
+   "text": "WAICm = \u22122lppdm + 2 \u02dcd(m),"
+  },
+  {
+   "page": 88,
+   "text": "lppdloo-cv,m ="
+  },
+  {
+   "page": 88,
+   "text": "log(f(yi|y\u2212i)) ="
+  },
+  {
+   "page": 88,
+   "text": "f(yi|\u03b8m, m)f(\u03b8m|y\u2212i)d\u03b8),"
+  },
+  {
+   "page": 88,
+   "text": "LOOICm = \u22122lppdloo-cv,m."
+  },
+  {
+   "page": 89,
+   "text": "m \u2208{M0, M1}. So let us consider the case that we wish to compare two models"
+  },
+  {
+   "page": 89,
+   "text": "need to estimate (m, \u03b8M0, \u03b8M1) from the following posterior distributions of"
+  },
+  {
+   "page": 89,
+   "text": "The posterior distribution of the parameters of model Mk: f(\u03b8Mk|y)"
+  },
+  {
+   "page": 89,
+   "text": "for k = 0, 1."
+  },
+  {
+   "page": 89,
+   "text": "k = 0, 1."
+  },
+  {
+   "page": 89,
+   "text": "PO10 = f(M1|y)"
+  },
+  {
+   "page": 89,
+   "text": "f(M0|y) = f(y|M1)"
+  },
+  {
+   "page": 89,
+   "text": "f(M0) = B10 \u00d7 f(M1)"
+  },
+  {
+   "page": 89,
+   "text": "f(y|M) ="
+  },
+  {
+   "page": 89,
+   "text": "f(y|\u03b8M, M)f(\u03b8M|M)d\u03b8M."
+  },
+  {
+   "page": 90,
+   "text": "\u2022 negligible or \u201cnot worth than a bare mention\u201d for PO10 \u2208(1, 3],"
+  },
+  {
+   "page": 90,
+   "text": "interpretation as for PO01 = 1/PO10; for more details, see (Kass and Raftery,"
+  },
+  {
+   "page": 90,
+   "text": "f(mk|y) ="
+  },
+  {
+   "page": 90,
+   "text": "parison setup where m\u2208M; where M is the set of models under comparison,"
+  },
+  {
+   "page": 90,
+   "text": "f(m|y) ="
+  },
+  {
+   "page": 90,
+   "text": "m\u2032\u2208M f(y|m\u2032)f(m\u2032) ."
+  },
+  {
+   "page": 90,
+   "text": "by a vector of binary indicators \u03b3 of size p. Each \u03b3j corresponds to \u03b2j with"
+  },
+  {
+   "page": 90,
+   "text": "\u03b3j = 1 if Xj is included in the model (i.e. \u03b2j\u0338 = 0) and \u03b3j = 0 otherwise."
+  },
+  {
+   "page": 90,
+   "text": "We usually include the constant term in all models, hence \u03b30 = 1 with prior"
+  },
+  {
+   "page": 90,
+   "text": "As the size of the model space is given by |M| = 2p, even a moderate"
+  },
+  {
+   "page": 90,
+   "text": "the best one has to be selected. For example for p = 20 covariates more than"
+  },
+  {
+   "page": 90,
+   "text": "f(\u03b3j = 1|y) ="
+  },
+  {
+   "page": 90,
+   "text": "\u03b3\\j\u2208{0, 1}p\u22121"
+  },
+  {
+   "page": 90,
+   "text": "f(\u03b3j = 1, \u03b3\\j|y)."
+  },
+  {
+   "page": 91,
+   "text": "which is defined as the model with all covariates having f(\u03b3j = 1|y) > 0.5."
+  },
+  {
+   "page": 91,
+   "text": "factors are sensitive on the dispersion parameters of the priors f(\u03b2M|M). This"
+  },
+  {
+   "page": 92,
+   "text": "model, we split our dataset D = {1, 2, . . . , n} in the train sub-sample T of size"
+  },
+  {
+   "page": 92,
+   "text": "n\u2217and the test/validation dataset V = D\\T sub-sample of size nv = n\u2212n\u2217. In"
+  },
+  {
+   "page": 92,
+   "text": "Hence we usually have the data available up to week w\u2217(and n\u2217= w\u2217K/2)"
+  },
+  {
+   "page": 92,
+   "text": "number of games while T = {1, 2, . . . , n\u2217} and V = {n\u2217+ 1, 2, . . . , n}."
+  },
+  {
+   "page": 92,
+   "text": "the (in-sample) performance of the model. Hence, we set T = V = D."
+  },
+  {
+   "page": 93,
+   "text": "which will be about nv = \u230an/k\u230b. Then we select the validation dataset as one"
+  },
+  {
+   "page": 93,
+   "text": "of the sub-datasets i.e. V = Dd and the train set to contain all observations"
+  },
+  {
+   "page": 93,
+   "text": "by the rest of the sub-data, i.e. T = D \\ Dd. We repeat this procedure for"
+  },
+  {
+   "page": 93,
+   "text": "d = 1, . . . , k and we calculate and report the mean of the evaluation measure."
+  },
+  {
+   "page": 93,
+   "text": "k = n which results to the leave-one-out cross-validation approach."
+  },
+  {
+   "page": 93,
+   "text": "It can be calculated as R2 = 1 \u2212MSE/MSE0 where MSE = RMSE2,"
+  },
+  {
+   "page": 93,
+   "text": "MSE0 = nv\u22121"
+  },
+  {
+   "page": 93,
+   "text": "\u2022 (Negative) Log predictive score or density (LPS): is given by \u2212log f(yV|\u03b8T );"
+  },
+  {
+   "page": 93,
+   "text": "where yV = {yi : i \u2208V} and \u03b8T are the parameters of the model estimated"
+  },
+  {
+   "page": 93,
+   "text": "confusion matrix has the form of Table 2.7, where nij (for i = 1, 2 and j ="
+  },
+  {
+   "page": 93,
+   "text": "the correct predictions and are called true negatives (TN=n11) and true pos-"
+  },
+  {
+   "page": 93,
+   "text": "itives (TP=n22), respectively. These observations are also called concordant"
+  },
+  {
+   "page": 94,
+   "text": "negatives (FN=n21) and false positives (FP=n12)."
+  },
+  {
+   "page": 94,
+   "text": "\u03ba = Accuracy \u2212Pe"
+  },
+  {
+   "page": 94,
+   "text": "and J is the number of levels for the outcome variable (in our case J = 2)."
+  },
+  {
+   "page": 96,
+   "text": "\u2022 J: Number of levels/categories in a categorical variable; J = 3 for football"
+  },
+  {
+   "page": 96,
+   "text": "\u2022 i \u2208{1, . . . , n}: Observation/game index for game-arranged data"
+  },
+  {
+   "page": 96,
+   "text": "\u2022 k \u2208{1, . . . , K}: Team index"
+  },
+  {
+   "page": 96,
+   "text": "\u2022 w \u2208{1, . . . , W}: Week index"
+  },
+  {
+   "page": 96,
+   "text": "\u2022 \u0131: observation index for univariate-arranged data with \u0131 = 2i \u22122 \u2212\u2113"
+  },
+  {
+   "page": 96,
+   "text": "\u2022 t \u2208{1, . . . , T}: Monte Carlo iteration index/superscript"
+  },
+  {
+   "page": 96,
+   "text": "\u2022 j \u2208{1, . . . , J}: level/category index for a categorical variable"
+  },
+  {
+   "page": 96,
+   "text": "a and \u03c32"
+  },
+  {
+   "page": 96,
+   "text": "j : effect of covariate j of home (\u2113= 1) or away team (\u2113= 2)"
+  },
+  {
+   "page": 97,
+   "text": "\u2022 Zi = Yi1 \u2212Yi2: goal difference for game i"
+  },
+  {
+   "page": 97,
+   "text": "3:home loss; \u2126i = I(Zi > 0) + 2I(Zi = 0) + 3I(Zi < 0)."
+  },
+  {
+   "page": 97,
+   "text": "\u2022 Oi = 2 \u2212\u2126i: Outcome of i game with three possible values: \u20131: away win,"
+  },
+  {
+   "page": 97,
+   "text": "\u2022 \u03bbi\u2113: Expected goals (in Poisson) of the home and away team for game i"
+  },
+  {
+   "page": 97,
+   "text": "\u2022 Y\u0131: goals scored in \u0131 observation of +++ data; Note that \u0131 = 2i\u22122\u2212\u2113hence"
+  },
+  {
+   "page": 97,
+   "text": "Y\u0131 refers to the goals scored by the home team (\u2113= 1) or the away team"
+  },
+  {
+   "page": 97,
+   "text": "(\u2113= 2) in game i"
+  },
+  {
+   "page": 97,
+   "text": "\u0131j : Covariates/Features for the scoring team (\u2113= 1) of Y\u0131 or the opponent"
+  },
+  {
+   "page": 97,
+   "text": "team (\u2113= 2) which receives the goals Y\u0131"
+  },
+  {
+   "page": 98,
+   "text": "i, the expected number of goals b\u03bbi1 and b\u03bbi2 are calculated as simple functions"
+  },
+  {
+   "page": 98,
+   "text": "parameters e\u03b2. Then a point estimate of the final match outcome probabili-"
+  },
+  {
+   "page": 99,
+   "text": "Yik: Goals scored by the home (k = 1) and away (k = 2) team in game i"
+  },
+  {
+   "page": 99,
+   "text": "f(\u03b8ik): Assumed goal distribution in game i for home (k = 1) and away"
+  },
+  {
+   "page": 99,
+   "text": "(k = 2) team"
+  },
+  {
+   "page": 99,
+   "text": "\u03b8i1 and \u03b8i2: model parameters of D for home and away teams"
+  },
+  {
+   "page": 99,
+   "text": "b\u03b8i1 and b\u03b8i2: Estimates of model parameters of D for home and away"
+  },
+  {
+   "page": 99,
+   "text": "For t = 1, . . . , T REPEAT:"
+  },
+  {
+   "page": 99,
+   "text": "from D(b\u03b8ik) for k = 1, 2 (home and away teams) and"
+  },
+  {
+   "page": 99,
+   "text": "\u22121 \u2192win of the away team; I(A) is an indicator variable which takes the value"
+  },
+  {
+   "page": 100,
+   "text": "t = 1, . . . , T, we first generate a set of coefficients"
+  },
+  {
+   "page": 100,
+   "text": "\u0000 b\u03b2(t), b\u03a3"
+  },
+  {
+   "page": 100,
+   "text": "with I( b\u03b2) being a matrix of dimension p \u00d7 p"
+  },
+  {
+   "page": 100,
+   "text": "\u2202\u03b2i\u2202\u03b2j ; where \u2113(\u03b2) is the model log-likelihood given by \u2113(\u03b2) ="
+  },
+  {
+   "page": 100,
+   "text": "i=1 log f(yi1, yi2|\u03b2) and p is the length of \u03b2"
+  },
+  {
+   "page": 100,
+   "text": "STEP 2 : Generate from \u03b2(t) \u223cN( b\u03b2(t), b\u03a3\u22121)"
+  },
+  {
+   "page": 100,
+   "text": "STEPS 3\u20135 : Set b\u03b2 = \u03b2(t) and follow steps 1\u20134 from algorithm 2 in Section 3.1.2."
+  },
+  {
+   "page": 100,
+   "text": "j , se(b\u03b2j)2\u0011"
+  },
+  {
+   "page": 101,
+   "text": "STEP 1 : Calculate the standard errors of b\u03b2j (for j = 1, . . . , p) by the output of a"
+  },
+  {
+   "page": 101,
+   "text": "STEP 2 : Generate from \u03b2(t)"
+  },
+  {
+   "page": 101,
+   "text": "\u223cN(b\u03b2(t)"
+  },
+  {
+   "page": 101,
+   "text": "j , se(b\u03b2j)2)"
+  },
+  {
+   "page": 101,
+   "text": "STEPS 3\u20135 : Set b\u03b2 = \u03b2(t) and follow steps 1\u20134 from algorithm 2 in Section 3.1.2."
+  },
+  {
+   "page": 102,
+   "text": "n, that is the vector (1, 2, . . . , n) \u2013 in R, use the syntax sample(1:n,replace=T)"
+  },
+  {
+   "page": 102,
+   "text": "i = 1, . . . , n) to obtain the bootstrap sample y\u2217(t) and X\u2217(t)"
+  },
+  {
+   "page": 102,
+   "text": "STEP 3 : Fit the model with the bootstrap data y\u2217(t) and X\u2217(t) to obtain b\u03b2\u2217(t)"
+  },
+  {
+   "page": 102,
+   "text": "STEPS 4\u20136 : Set b\u03b2 = b\u03b2\u2217(t) and follow steps 1\u20134 from algorithm 2 in Section 3.1.2"
+  },
+  {
+   "page": 102,
+   "text": ", for t = 1, . . . , T,"
+  },
+  {
+   "page": 102,
+   "text": "i1|\u03b2)f(\u03b2|y1, y2)d\u03b2,"
+  },
+  {
+   "page": 102,
+   "text": "only need to generate a sample of the model parameters \u03b2(t) from the pos-"
+  },
+  {
+   "page": 102,
+   "text": "terior distribution f(\u03b2|y1, y2) (second part of the above integral) and then"
+  },
+  {
+   "page": 102,
+   "text": "i.e. for \u03b2 = \u03b2(t)."
+  },
+  {
+   "page": 102,
+   "text": "f(\u03b2|y1, y2) is by using Markov Chain Monte Carlo (see for example in Nt-"
+  },
+  {
+   "page": 102,
+   "text": "i1 | \u03b2(t))"
+  },
+  {
+   "page": 102,
+   "text": "when a sample \u03b2(t) for t = 1, . . . , T of the parameter vector \u03b2 is available"
+  },
+  {
+   "page": 102,
+   "text": "MCMC output of the model parameters \u03b2(t) for t = 1, . . . , T."
+  },
+  {
+   "page": 103,
+   "text": "\u03b2(t) : model parameters generated at iteration/step t of the algo-"
+  },
+  {
+   "page": 103,
+   "text": "f(\u03b2|y): the posterior distribution of the model parameters \u03b2"
+  },
+  {
+   "page": 103,
+   "text": "D(b\u03b8ik): Assumed goal distribution D(b\u03b8ik) for k = 1, 2 (home and"
+  },
+  {
+   "page": 103,
+   "text": "b\u03b8i1 and b\u03b8i2: Estimates of model parameters of D for home and away"
+  },
+  {
+   "page": 103,
+   "text": "For t = 1, . . . , T REPEAT:"
+  },
+  {
+   "page": 103,
+   "text": "Generate \u03b2(t) from the posterior distribution f(\u03b2|y) using MCMC"
+  },
+  {
+   "page": 103,
+   "text": "Calculate \u03b8(t)"
+  },
+  {
+   "page": 103,
+   "text": "i1 and \u03b8(t)"
+  },
+  {
+   "page": 103,
+   "text": "i2 as functions of the generated values \u03b2(t) of"
+  },
+  {
+   "page": 103,
+   "text": "the model parameters \u03b2 at t iteration"
+  },
+  {
+   "page": 103,
+   "text": "from D(\u03b8(t)"
+  },
+  {
+   "page": 103,
+   "text": "ik ) for k = 1, 2 (home and away games)"
+  },
+  {
+   "page": 103,
+   "text": "= Y \u2217(t)"
+  },
+  {
+   "page": 103,
+   "text": "Parameters \u03b8i of each game i will be now the probabilities of win,"
+  },
+  {
+   "page": 103,
+   "text": "The outcome distribution f(\u03b8i) will be now a multinomial distribu-"
+  },
+  {
+   "page": 104,
+   "text": "Oi = 2 \u2212\u2126i: Outcome of game i with three possible values: \u20131 for"
+  },
+  {
+   "page": 104,
+   "text": "For t = 1, . . . , T REPEAT:"
+  },
+  {
+   "page": 104,
+   "text": "i as simple functions of the estimated model parameters b\u03b2."
+  },
+  {
+   "page": 104,
+   "text": "= 2 \u2212\u2126\u2217(t)"
+  },
+  {
+   "page": 105,
+   "text": "for i \u2208V and t = 1, . . . , T or alternatively the goal differences Z\u2217(t)"
+  },
+  {
+   "page": 105,
+   "text": "of the full season, i.e. T = {1, 2, . . . , n} and we will generate results for all"
+  },
+  {
+   "page": 105,
+   "text": "the games, that is V = {1, 2, . . . , n}, i.e. T = V. In the second approach"
+  },
+  {
+   "page": 105,
+   "text": "using only the available data, i.e. T = {1, 2, . . . , n\u2217} and we will generate"
+  },
+  {
+   "page": 105,
+   "text": "results for the remaining games, that is V = {n\u2217+ 1, n\u2217+ 2, . . . , n}, hence"
+  },
+  {
+   "page": 105,
+   "text": "V = T = D \\T , where D is the data of the full season with n matches/games."
+  },
+  {
+   "page": 105,
+   "text": "observed outcomes or goal differences respectively) for i = 1, 2, . . . , n\u2217."
+  },
+  {
+   "page": 106,
+   "text": "points for each team k, for k = 1, . . . , K denoted by xPk. This will be simply"
+  },
+  {
+   "page": 106,
+   "text": "= HP (t)"
+  },
+  {
+   "page": 106,
+   "text": "I(hti = k)"
+  },
+  {
+   "page": 106,
+   "text": "I(ati = k)"
+  },
+  {
+   "page": 106,
+   "text": "> 0) = I(O\u2217(t)"
+  },
+  {
+   "page": 106,
+   "text": "= 0) = I(O\u2217(t)"
+  },
+  {
+   "page": 106,
+   "text": "< 0) = I(O\u2217(t)"
+  },
+  {
+   "page": 107,
+   "text": "all the games i \u2264n\u2217. Under this approach, the predicted points for iteration"
+  },
+  {
+   "page": 107,
+   "text": "= HPk,n\u2217+ APk,n\u2217+ HP (t)"
+  },
+  {
+   "page": 107,
+   "text": "to game day or week w\u2217(i.e. up to available game n\u2217= w\u2217K/2) in home"
+  },
+  {
+   "page": 107,
+   "text": "I(hti = k) (3Wi + Di) & HP (t)"
+  },
+  {
+   "page": 107,
+   "text": "I(hti = k)"
+  },
+  {
+   "page": 107,
+   "text": "I(ati = k) (3Li + Di) & AP (t)"
+  },
+  {
+   "page": 107,
+   "text": "I(ati = k)"
+  },
+  {
+   "page": 111,
+   "text": "spective, n\u2217is set equal to K(K \u22121)/2, T = {1, 2, . . . , K(K \u22121)/2} and"
+  },
+  {
+   "page": 111,
+   "text": "V = {K(K \u22121)/2 + 1, . . . , K(K \u22121)}. Then all the measures of interest are"
+  },
+  {
+   "page": 111,
+   "text": "available (i.e. n\u2217= w\u2217K/2 games are available) and we are interested to"
+  },
+  {
+   "page": 111,
+   "text": "games). Hence, the train dataset here will be T = {1, 2, . . . , w\u2217K/2} and"
+  },
+  {
+   "page": 111,
+   "text": "V = {w\u2217K/2 + 1, . . . , (w\u2217+ 1)K/2}. Prediction can focus again on the game"
+  },
+  {
+   "page": 113,
+   "text": "For example, we may have Nreq = 3 for the quarter-finals, Nreq = 5 for the"
+  },
+  {
+   "page": 113,
+   "text": "semi-finals and Nreq = 7 for the final. The games are in the home stadiums of"
+  },
+  {
+   "page": 113,
+   "text": "stadium (i.e. Nreq = 1)."
+  },
+  {
+   "page": 114,
+   "text": "For t = 1, . . . , T REPEAT:"
+  },
+  {
+   "page": 114,
+   "text": "Set i = 0"
+  },
+  {
+   "page": 114,
+   "text": "Set g = 0, W1 = 0 and W2 = 0"
+  },
+  {
+   "page": 114,
+   "text": "Update g = g + 1 and i = i + 1"
+  },
+  {
+   "page": 114,
+   "text": "= 2 \u2212\u2126\u2217(t)"
+  },
+  {
+   "page": 114,
+   "text": "then W1 = W1 + 1 else If"
+  },
+  {
+   "page": 114,
+   "text": "W2 = W2 + 1"
+  },
+  {
+   "page": 114,
+   "text": "If W1 = Nreq then Q(t) = 1 else if W2 = Nreq then Q(t) = 2"
+  },
+  {
+   "page": 114,
+   "text": "t =, 1, . . . T; T: number of simulated values for each game;"
+  },
+  {
+   "page": 114,
+   "text": "k = 1, . . . , Npairs; Npairs: number of pairs of opponents to be predicted; each pair of"
+  },
+  {
+   "page": 114,
+   "text": "with Nreq = 2 for all series of games except for the final game where Nreq = 1"
+  },
+  {
+   "page": 114,
+   "text": "games is constant and equal to Nreq = 2 (playing in home and away stadium"
+  },
+  {
+   "page": 114,
+   "text": "of a team) or Nreq = 1 (in finals or European or World Cups of National"
+  },
+  {
+   "page": 114,
+   "text": "teams). Such a tournament can be implemented using 8 with Nseq = 2 or"
+  },
+  {
+   "page": 115,
+   "text": "For t = 1, . . . , T REPEAT:"
+  },
+  {
+   "page": 115,
+   "text": "Set W1 = 0"
+  },
+  {
+   "page": 115,
+   "text": "For i \u2208{1, 2}"
+  },
+  {
+   "page": 115,
+   "text": "= 2 \u2212\u2126\u2217(t)"
+  },
+  {
+   "page": 115,
+   "text": "W1 = W1 + O\u2217(t)"
+  },
+  {
+   "page": 115,
+   "text": "If W1 > 0 then Q(t) = 1"
+  },
+  {
+   "page": 115,
+   "text": "else if W1 < 0 then Q(t) = \u22121"
+  },
+  {
+   "page": 115,
+   "text": "t =, 1, . . . T; T: number of simulated values for each game."
+  },
+  {
+   "page": 117,
+   "text": "for i = 1, . . . , n, the RMSE is given by"
+  },
+  {
+   "page": 117,
+   "text": "for k = 1, . . . , |Q| and t = 1, . . . , T where |Q| is the length of vector Q on"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the number of goals scored by each opponent (Qk = Yk1 and/or Qk = Yk2,"
+  },
+  {
+   "page": 118,
+   "text": "for k = 1, . . . , n; Yk1 and Yk2 are the goals scored by the home and the away"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the goal difference in each game (Qk = Zk = Yk1 \u2212Yk2, for k = 1, . . . , n;"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the number of points collected by each team (i.e. Qk = Pk for k = 1, . . . , N;"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the total goal scored by each team (i.e. Qk = TGk1 for k = 1, . . . , N; where"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the total goal conceded by each team (i.e. Qk = TGk2 for k = 1, . . . , N;"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the total goal difference of each team (i.e. Qk = TZk for k = 1, . . . , N; where"
+  },
+  {
+   "page": 118,
+   "text": "TZk = TGk1 \u2212TGk2 is the total goal difference for team k)"
+  },
+  {
+   "page": 118,
+   "text": "\u2022 the ranking of each team (i.e. Qk = Rk for k = 1, . . . , N; where Rk is the"
+  },
+  {
+   "page": 118,
+   "text": "R2 = 1 \u2212"
+  },
+  {
+   "page": 119,
+   "text": "of the error, \u03c3\u03f5 = RMSE."
+  },
+  {
+   "page": 119,
+   "text": "R2 = 1 \u2212RMSE2"
+  },
+  {
+   "page": 120,
+   "text": "already mentioned, BS = RMSE2 when considering byi = pi and yi = oi."
+  },
+  {
+   "page": 120,
+   "text": "noted in bold correspond to home teams winning the matches (a = 1). To"
+  },
+  {
+   "page": 121,
+   "text": "BS = (0.61 \u22121)2 + (0.45 \u22120)2 + . . . + (0.37 \u22120)2 + (0.35 \u22120)2 = 0.205."
+  },
+  {
+   "page": 121,
+   "text": "BS(J) = 1"
+  },
+  {
+   "page": 121,
+   "text": "where J is the number of categories of the response, j = 1, . . . , J, pj"
+  },
+  {
+   "page": 121,
+   "text": "The above equation for a trivariate outcome as in football then J = 3 and"
+  },
+  {
+   "page": 121,
+   "text": "BS(3) = 1 + 1"
+  },
+  {
+   "page": 121,
+   "text": "come in i match. Note that for binary variables BS(2) = 2 BS."
+  },
+  {
+   "page": 122,
+   "text": "the indicator (0=no, 1=yes) for the observation in category j. The RPS in"
+  },
+  {
+   "page": 122,
+   "text": "According to a single football match, the number of categories is K ="
+  },
+  {
+   "page": 122,
+   "text": "3, which means K \u22121 = 2. We could then average the RPS for a single"
+  },
+  {
+   "page": 122,
+   "text": "indicator (0=no, 1=yes) for the observation in category j."
+  },
+  {
+   "page": 123,
+   "text": "League results reported in Table 3.2, we obtain RPS = 0.158 which is about"
+  },
+  {
+   "page": 123,
+   "text": "15.7% lower (better) than the naive/random classifier with RPS=0.187."
+  },
+  {
+   "page": 123,
+   "text": "pseudo-R2 = (p\u2217"
+  },
+  {
+   "page": 124,
+   "text": "No ( \u02c6Y = 0)"
+  },
+  {
+   "page": 124,
+   "text": "Yes ( \u02c6Y = 1)"
+  },
+  {
+   "page": 124,
+   "text": "No (Y = 0)"
+  },
+  {
+   "page": 124,
+   "text": "Yes (Y = 1)"
+  },
+  {
+   "page": 124,
+   "text": "Pr(Correct Predictions) = Number of correct predictions"
+  },
+  {
+   "page": 125,
+   "text": "Precision = Pr(Correct Predictions|Positive Prediction) ="
+  },
+  {
+   "page": 125,
+   "text": "TP + FP = n12"
+  },
+  {
+   "page": 125,
+   "text": "where n\u20222 = n12 + n22."
+  },
+  {
+   "page": 125,
+   "text": "Sensitivity (Recall) = Pr(Correct Prediction|Positive) ="
+  },
+  {
+   "page": 125,
+   "text": "TP + FN = n22"
+  },
+  {
+   "page": 125,
+   "text": "where n2\u2022 = n21 + n22. Although in most cases we wish to calculate the"
+  },
+  {
+   "page": 125,
+   "text": "Specificity = Pr(Correct Prediction|True Negative) ="
+  },
+  {
+   "page": 125,
+   "text": "TN + FP = n11"
+  },
+  {
+   "page": 125,
+   "text": "where n1\u2022 = n11 + n12."
+  },
+  {
+   "page": 126,
+   "text": "( \u02c6Y = 1)"
+  },
+  {
+   "page": 126,
+   "text": "( \u02c6Y = 2)"
+  },
+  {
+   "page": 126,
+   "text": "( \u02c6Y = 3)"
+  },
+  {
+   "page": 127,
+   "text": "\u03ba = Po \u2212Pe"
+  },
+  {
+   "page": 127,
+   "text": ", where Po = 1"
+  },
+  {
+   "page": 127,
+   "text": "njj and Pe = 1"
+  },
+  {
+   "page": 127,
+   "text": "where Po = Accuracy is the observed agreement portion, and Pe is the ex-"
+  },
+  {
+   "page": 127,
+   "text": "frequencies of the actual (nj\u2022 for j = 1, . . . , J) and predicted (n\u2022j for"
+  },
+  {
+   "page": 127,
+   "text": "j = 1, . . . , J) outcomes. Hence, we can rewrite \u03ba as"
+  },
+  {
+   "page": 127,
+   "text": "\u03ba = Accuracy \u2212Pe"
+  },
+  {
+   "page": 127,
+   "text": "\u03ba = 1 then we have a method with perfect prediction, for \u03ba = 0 then we have"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 J: Number of levels/categories in a categorical variable; J = 3 for football"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 i \u2208{1, . . . , n}: Observation/game index for game-arranged data"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 k \u2208{1, . . . , K}: Team index"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 w \u2208{1, . . . , W}: Week index"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 \u0131: observation index for univariate-arranged data with \u0131 = 2i \u22122 \u2212\u2113"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 t \u2208{1, . . . , T}: Monte Carlo iteration index/superscript"
+  },
+  {
+   "page": 129,
+   "text": "\u2022 j \u2208{1, . . . , J}: level/category index for a categorical variable"
+  },
+  {
+   "page": 130,
+   "text": "a and \u03c32"
+  },
+  {
+   "page": 130,
+   "text": "j : effect of covariate j of home (\u2113= 1) or away team (\u2113= 2)"
+  },
+  {
+   "page": 130,
+   "text": "\u2022 Zi = Yi1 \u2212Yi2: goal difference for game i"
+  },
+  {
+   "page": 130,
+   "text": "3:away win; \u2126i = I(Zi > 0) + 2I(Zi = 0) + 3I(Zi < 0)."
+  },
+  {
+   "page": 130,
+   "text": "\u2022 Oi = 2 \u2212\u2126i: Outcome of i game with three possible values: -1: away win, 0:"
+  },
+  {
+   "page": 130,
+   "text": "\u2022 \u03bbi\u2113: Expected goals (in Poisson) of the home and away team for game i"
+  },
+  {
+   "page": 130,
+   "text": "\u2022 Y\u0131: goals scored in \u0131 observation of +++ data; Note that \u0131 = 2i\u22122\u2212\u2113hence"
+  },
+  {
+   "page": 130,
+   "text": "Y\u0131 refers to the goals scored by the home team (\u2113= 1) or the away team"
+  },
+  {
+   "page": 130,
+   "text": "(\u2113= 2) in game i"
+  },
+  {
+   "page": 131,
+   "text": "\u0131j : Covariates/Features for the scoring team (\u2113= 1) of Y\u0131 or the opponent"
+  },
+  {
+   "page": 131,
+   "text": "team (\u2113= 2) which receives the goals Y\u0131"
+  },
+  {
+   "page": 132,
+   "text": "R-project.org/package=footBayes) as explained in Code Snippet 6."
+  },
+  {
+   "page": 134,
+   "text": "teger \u22651); team, the team names matching those in data (character string);"
+  },
+  {
+   "page": 134,
+   "text": "vals: interval = \u201cprofile\u201d is the default option to calculate profile-likelihood"
+  },
+  {
+   "page": 134,
+   "text": "confidence intervals, whereas interval = \u201cWald\u201d can be specified to calculate"
+  },
+  {
+   "page": 134,
+   "text": "Wald-type confidence intervals. Through the argument hessian = \u201cTRUE\u201d"
+  },
+  {
+   "page": 134,
+   "text": "base R function optim: by default, method = \u201cBFGS\u201d, the quasi-Newton al-"
+  },
+  {
+   "page": 135,
+   "text": "posterior-predictive checks (Gelman et al., 2013). type = \u201caggregated\u201d re-"
+  },
+  {
+   "page": 135,
+   "text": "picted (default option). When type = \u201cmatches\u201d is selected, the ordered"
+  },
+  {
+   "page": 135,
+   "text": "type = \u201cmatches\u201d is selected, and by default coverage = 0.95."
+  },
+  {
+   "page": 135,
+   "text": "specified (integer \u22650). The first function also provides a table for the home,"
+  },
+  {
+   "page": 135,
+   "text": "sample matches. The user can choose among visualize = \u201caggregated\u201d for"
+  },
+  {
+   "page": 135,
+   "text": "cumulated points, or visualize = \u201cindividual\u201d to obtain the cumulated points"
+  },
+  {
+   "page": 136,
+   "text": "fY1, Y2(y1, y2) = Pr(Y1 = y1, Y2 = y2) ="
+  },
+  {
+   "page": 136,
+   "text": "1 exp{\u2212\u03bb1}"
+  },
+  {
+   "page": 136,
+   "text": "2 exp{\u2212\u03bb2}"
+  },
+  {
+   "page": 136,
+   "text": "variables, for the i-th match, i \u2208{1, . . . , n}. Analogously as in Equations (2.2)"
+  },
+  {
+   "page": 136,
+   "text": "log(\u03bbi1) = \u00b5 + home + atthi + def ai,"
+  },
+  {
+   "page": 136,
+   "text": "log(\u03bbi2) = \u00b5 + attai + def hi,"
+  },
+  {
+   "page": 137,
+   "text": "where \u03bbi1, \u03bbi2 represent the scoring rates, i.e. the expected number of goals for"
+  },
+  {
+   "page": 137,
+   "text": "tively, for each team k, k \u2208{1, . . . , K}; the nested indexes hi, ai = 1, . . . , K"
+  },
+  {
+   "page": 137,
+   "text": "which means that atthi +def ai \u2248attai +def hi \u22480; in such a case, the scoring"
+  },
+  {
+   "page": 137,
+   "text": "\u02c6\u03bbi1 = exp{0.2 + 0.34} \u22481.72 and \u02c6\u03bbi2 = exp{0.2} = 1.22, respectively."
+  },
+  {
+   "page": 137,
+   "text": "\u03bbi1 = \u03b4\u03b3\u03b1hi\u03b2ai"
+  },
+  {
+   "page": 137,
+   "text": "\u03bbi2 = \u03b4\u03b1ai\u03b2hi,"
+  },
+  {
+   "page": 137,
+   "text": "where \u03b4 = exp{\u00b5}, \u03b3 = exp{home}, \u03b1hi = exp{atthi}, \u03b2hi = exp{def hi},"
+  },
+  {
+   "page": 137,
+   "text": "\u03b1ai = exp{attai}, and \u03b2ai = exp{def ai}. The likelihood for the model (4.2)"
+  },
+  {
+   "page": 137,
+   "text": "L(\u03b1, \u03b2, \u03b3, \u03b4; y1, y2) ="
+  },
+  {
+   "page": 137,
+   "text": "i1 exp{\u2212\u03bbi1}\u03bbyi2"
+  },
+  {
+   "page": 137,
+   "text": "i2 exp{\u2212\u03bbi2}"
+  },
+  {
+   "page": 137,
+   "text": "(\u03b4\u03b3\u03b1hi\u03b2ai)yi1 exp{\u2212(\u03b4\u03b3\u03b1hi\u03b2ai)}\u00d7"
+  },
+  {
+   "page": 137,
+   "text": "(\u03b4\u03b1ai\u03b2hi)yi2 exp{\u2212(\u03b4\u03b1ai\u03b2hi)}."
+  },
+  {
+   "page": 137,
+   "text": "yi1 log(\u03b4\u03b3\u03b1hi\u03b2ai) \u2212\u03b4\u03b3\u03b1hi\u03b2ai+"
+  },
+  {
+   "page": 137,
+   "text": "yi2 log(\u03b4\u03b1ai\u03b2hi) \u2212\u03b4\u03b1ai\u03b2hi."
+  },
+  {
+   "page": 138,
+   "text": "mated skills compensate one each other, being atthi +def ai \u2248attai +def hi \u2248"
+  },
+  {
+   "page": 138,
+   "text": "by removing this parameter we would get in fact log(\u03bbi1) \u2248log(\u03bbi2) = 0,"
+  },
+  {
+   "page": 138,
+   "text": "then \u03bbi1 \u2248\u03bbi2 \u22481, which would make the resulting model non-identifiable."
+  },
+  {
+   "page": 138,
+   "text": "model (4.2), with \u00b5 = home = 0. The first version of the Maher\u2019s model al-"
+  },
+  {
+   "page": 138,
+   "text": "i:hi=k yi1"
+  },
+  {
+   "page": 138,
+   "text": "i:ai\u0338=k \u02c6\u03b3\u02c6\u03b4 \u02c6\u03b2i"
+  },
+  {
+   "page": 138,
+   "text": "i:hi=k yi2"
+  },
+  {
+   "page": 138,
+   "text": "i:ai\u0338=k \u02c6\u03b4\u02c6\u03b1i"
+  },
+  {
+   "page": 138,
+   "text": "the same as in (4.2), except for the fact that \u00b5 = 0. Moreover, the authors"
+  },
+  {
+   "page": 138,
+   "text": "from a common distribution governed by group-level hyperparameters \u03c32"
+  },
+  {
+   "page": 139,
+   "text": "home \u223cN(0, \u03c32"
+  },
+  {
+   "page": 139,
+   "text": "attk \u223cN(\u00b5att, \u03c32"
+  },
+  {
+   "page": 139,
+   "text": "def k \u223cN(\u00b5def, \u03c32"
+  },
+  {
+   "page": 139,
+   "text": "where N(\u00b5, \u03c32) denotes as usual a Gaussian distribution with mean \u00b5 and"
+  },
+  {
+   "page": 139,
+   "text": "def k = 0."
+  },
+  {
+   "page": 140,
+   "text": "att1 = \u2212"
+  },
+  {
+   "page": 140,
+   "text": "attk, def 1 = \u2212"
+  },
+  {
+   "page": 140,
+   "text": "attk = att\u2217"
+  },
+  {
+   "page": 140,
+   "text": "def k = def \u2217"
+  },
+  {
+   "page": 140,
+   "text": "att1 = 0, def 1 = 0"
+  },
+  {
+   "page": 140,
+   "text": "attk = 0,"
+  },
+  {
+   "page": 140,
+   "text": "def k = 0."
+  },
+  {
+   "page": 141,
+   "text": "italy_2009 <- subset(italy[, c(2,3,4,6,7)], Season ==\"2009\")"
+  },
+  {
+   "page": 141,
+   "text": "dp_mle <- mle_foot(data = italy_2009,"
+  },
+  {
+   "page": 141,
+   "text": "model= \"double_pois\")"
+  },
+  {
+   "page": 141,
+   "text": "dp_stan <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 141,
+   "text": "model=\"double_pois\")"
+  },
+  {
+   "page": 142,
+   "text": "Consider random variables Xr, r = 1, 2, 3, which follow independent Pois-"
+  },
+  {
+   "page": 142,
+   "text": "Y1 = X1 + X3 and Y2 = X2 + X3 jointly follow jointly a bivariate Poisson"
+  },
+  {
+   "page": 142,
+   "text": "fY1,Y2(y1, y2) = Pr(Y1 = y1, Y2 = y2)"
+  },
+  {
+   "page": 142,
+   "text": "= exp{\u2212(\u03bb1 + \u03bb2 + \u03bb3)}\u03bby1"
+  },
+  {
+   "page": 142,
+   "text": "Marginally each random variable follows a Poisson distribution with E(Y1) ="
+  },
+  {
+   "page": 142,
+   "text": "\u03bb1 + \u03bb3, E(Y2) = \u03bb2 + \u03bb3, and cov(Y1, Y2) = \u03bb3; \u03bb3 acts then as a measure of"
+  },
+  {
+   "page": 142,
+   "text": "dependence between the goals scored by the two competing teams. If \u03bb3 = 0"
+  },
+  {
+   "page": 143,
+   "text": "suggested by Koopman and Lit (2015, 2019a), a higher \u03bb3 leads typically to a"
+  },
+  {
+   "page": 143,
+   "text": "higher number of equal observations (Y1 = Y2) which for a football match is a"
+  },
+  {
+   "page": 143,
+   "text": "log(\u03bbi1) = \u00b5 + home + atthi + def ai,"
+  },
+  {
+   "page": 143,
+   "text": "log(\u03bbi2) = \u00b5 + attai + def hi,"
+  },
+  {
+   "page": 143,
+   "text": "log(\u03bbi3) = \u03c80 + \u03c91\u03c8hi + \u03c92\u03c8ai + \u03c93\u03b7Ui,"
+  },
+  {
+   "page": 143,
+   "text": "sources of the linear predictor. Hence, when \u03c91 = \u03c92 = \u03c93 = 0 we consider"
+  },
+  {
+   "page": 143,
+   "text": "constant covariance, whereas when (\u03c91, \u03c92, \u03c93) = (1, 1, 0) we assume that the"
+  },
+  {
+   "page": 143,
+   "text": "double Poisson model. For simplicity, we assume a constant covariance (\u03c91 ="
+  },
+  {
+   "page": 144,
+   "text": "\u03c92 = \u03c93 = 0) depending then only on \u03c80, and we further assume \u03bb3 \u2261\u03f5 ="
+  },
+  {
+   "page": 144,
+   "text": "L(\u03b1, \u03b2, \u03b3, \u03b4, \u03f5; y1, y2) ="
+  },
+  {
+   "page": 144,
+   "text": "i1 exp{\u2212\u03bbi1}\u03bbyi2"
+  },
+  {
+   "page": 144,
+   "text": "i2 exp{\u2212\u03bbi2} exp{\u2212\u03bbi3}\u00d7"
+  },
+  {
+   "page": 144,
+   "text": "(\u03b4\u03b3\u03b1hi\u03b2ai)yi1 exp{\u2212(\u03b4\u03b3\u03b1hi\u03b2ai)}\u00d7"
+  },
+  {
+   "page": 144,
+   "text": "(\u03b4\u03b1ai\u03b2hi)yi2 exp{\u2212(\u03b4\u03b1ai\u03b2hi)} exp{\u2212\u03f5}\u00d7"
+  },
+  {
+   "page": 144,
+   "text": "The model (4.16)\u2014(4.17) with \u03c91 = \u03c92 = \u03c93 = 0 has 2K +3 parameters\u2014"
+  },
+  {
+   "page": 144,
+   "text": "\u03c91 = \u03c92 = 1, \u03c93 = 0 has 4K + 3 parameters."
+  },
+  {
+   "page": 144,
+   "text": "biv_mle <- mle_foot(data = italy_2009,"
+  },
+  {
+   "page": 144,
+   "text": "model= \"biv_pois\")"
+  },
+  {
+   "page": 144,
+   "text": "biv_stan <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 144,
+   "text": "model= \"biv_pois\")"
+  },
+  {
+   "page": 145,
+   "text": "L(\u03b1, \u03b2, \u03b3, \u03c1; y1, y2) ="
+  },
+  {
+   "page": 145,
+   "text": "i1 exp{\u2212\u03bbi1}\u03bbyi2"
+  },
+  {
+   "page": 145,
+   "text": "i2 exp{\u2212\u03bbi2}}\u03d5(t\u2212ti),"
+  },
+  {
+   "page": 145,
+   "text": "where ti is the time that match i was played, At = {i : ti < t}, \u03bbi1, \u03bbi2 are de-"
+  },
+  {
+   "page": 146,
+   "text": "\u03d5(t) = exp(\u2212\u03bet),"
+  },
+  {
+   "page": 146,
+   "text": "when \u03be = 0, whereas larger values of \u03be give more weight to the most recent"
+  },
+  {
+   "page": 146,
+   "text": "fY1,Y2(y1, y2) = (1 \u2212\u03f5)\u03ba\u03bbi1,\u03bbi2(yi1, yi2)Poisson\u2217(\u03bbi1)Poisson\u2217(\u03bbi2)"
+  },
+  {
+   "page": 146,
+   "text": "the global intercept \u00b5 = (\u00b5h, \u00b5a) depends on whether the home or the away"
+  },
+  {
+   "page": 147,
+   "text": "abilities for team k, k = 1, . . . , K, in correspondence of the distinct match-"
+  },
+  {
+   "page": 147,
+   "text": "times t, t = 1, 2, . . . , T, denoted with attk,t, def k,t for a generic t \u22650. By"
+  },
+  {
+   "page": 147,
+   "text": "log(\u03bb1i) = \u00b5h + home + atthi,t + def ai,t"
+  },
+  {
+   "page": 147,
+   "text": "log(\u03bb2i) = \u00b5a + attai,t + def hi,t."
+  },
+  {
+   "page": 147,
+   "text": "log(\u03bb1i) = \u00b5h + home + atthi,t + def ai,t \u2212\u03b6\u220612,t"
+  },
+  {
+   "page": 147,
+   "text": "log(\u03bb2i) = \u00b5a + attai,t + def hi,t + \u03b6\u220612,t,"
+  },
+  {
+   "page": 147,
+   "text": "where \u220612,t = (atthi,t \u2212def hi,t \u2212attai,t +def ai,t)/2 measures the difference in"
+  },
+  {
+   "page": 147,
+   "text": "attk,t\u22121, \u03c32"
+  },
+  {
+   "page": 147,
+   "text": "def k,t \u223cN(def k,t\u22121, \u03c32"
+  },
+  {
+   "page": 147,
+   "text": "at time t\u22121, and \u03c3att, \u03c3def reflect the evolution standard deviations for all the"
+  },
+  {
+   "page": 147,
+   "text": "attk,t = 0,"
+  },
+  {
+   "page": 147,
+   "text": "def k,t = 0."
+  },
+  {
+   "page": 148,
+   "text": "attk,0 \u223cN(\u00b5att, \u03c32"
+  },
+  {
+   "page": 148,
+   "text": "def k,0 \u223cN(\u00b5def, \u03c32"
+  },
+  {
+   "page": 148,
+   "text": "(Egidi et al., 2018a): given the times t = 1, 2, . . . , T with t \u2208R, the prior"
+  },
+  {
+   "page": 148,
+   "text": "variance matrices. The mean functions \u00b5 : RT \u2192RT can be anything, but"
+  },
+  {
+   "page": 148,
+   "text": "the covariance function K : RT \u2192RT \u00d7T must produce a positive-definite"
+  },
+  {
+   "page": 148,
+   "text": "log(\u03bbi1) = \u00b5 + home + atthi,t + def ai,t"
+  },
+  {
+   "page": 148,
+   "text": "log(\u03bbi2) = \u00b5 + attai,t + def hi,t."
+  },
+  {
+   "page": 149,
+   "text": "attk,t = \u03b3att"
+  },
+  {
+   "page": 149,
+   "text": "def k,t = \u03b3def"
+  },
+  {
+   "page": 149,
+   "text": "k,t \u223cN(0, \u03c32"
+  },
+  {
+   "page": 149,
+   "text": "E(attk,t) = \u03b3att"
+  },
+  {
+   "page": 149,
+   "text": "Var(attk,t) = \u03c32"
+  },
+  {
+   "page": 149,
+   "text": "dp_stan_dyn <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 149,
+   "text": "model= \"double_pois\","
+  },
+  {
+   "page": 149,
+   "text": "dynamic_type =\"weekly\")"
+  },
+  {
+   "page": 149,
+   "text": "biv_stan_dyn <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 149,
+   "text": "model= \"biv_pois\","
+  },
+  {
+   "page": 149,
+   "text": "dynamic_type =\"weekly\")"
+  },
+  {
+   "page": 149,
+   "text": "available from the footBayes package. The season consists of K = 20 teams"
+  },
+  {
+   "page": 149,
+   "text": "and T = 38 match-days teams according to a round-robin format, where the"
+  },
+  {
+   "page": 150,
+   "text": "val = c(\u201dprofile\u201d, \u201dWald\u201d)."
+  },
+  {
+   "page": 150,
+   "text": "italy_2009 <- subset(italy[, c(2,3,4,6,7)], Season ==\"2009\")"
+  },
+  {
+   "page": 151,
+   "text": "dp_stan <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 151,
+   "text": "model=\"double_pois\","
+  },
+  {
+   "page": 151,
+   "text": "home_effect = TRUE)"
+  },
+  {
+   "page": 151,
+   "text": "print(dp_stan, pars =c(\"home\", \"sigma_att\", \"sigma_def\"))"
+  },
+  {
+   "page": 152,
+   "text": "biv_stan <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 152,
+   "text": "model=\"biv_pois\","
+  },
+  {
+   "page": 152,
+   "text": "home_effect = TRUE) # biv poisson"
+  },
+  {
+   "page": 152,
+   "text": "print(biv_stan, pars =c(\"home\", \"rho\","
+  },
+  {
+   "page": 152,
+   "text": "an estimated multiplicative effect of exp{0.41} \u22481.51 and exp{0.34} \u22481.40"
+  },
+  {
+   "page": 152,
+   "text": "\u02c6\u03bb1 = exp{0.34} \u22481.40, against \u02c6\u03bb2 = exp{0} = 1. The posterior estimates for"
+  },
+  {
+   "page": 153,
+   "text": "identifiability, here \u00b5 = \u00b5att + \u00b5def, where \u00b5att and \u00b5def are the hyper-prior"
+  },
+  {
+   "page": 153,
+   "text": "\u03bb3 = exp{\u03c1}"
+  },
+  {
+   "page": 153,
+   "text": "tion. According to the fit above, we get an estimate of \u03bb3 = exp{\u22122.36} \u2248"
+  },
+  {
+   "page": 153,
+   "text": "dictor for log(\u03bbi3), as outlined in Equation (4.17) in Section 4.4.2, along"
+  },
+  {
+   "page": 153,
+   "text": "mcmc_areas(posterior1, regex_pars=c(\"home\", \"rho\","
+  },
+  {
+   "page": 153,
+   "text": "xaxis_text(on =TRUE, size=ggplot2::rel(2.9))+"
+  },
+  {
+   "page": 153,
+   "text": "yaxis_text(on =TRUE, size=ggplot2::rel(2.9))+"
+  },
+  {
+   "page": 153,
+   "text": "scale_y_discrete(labels = c(\"home\", expression(rho),"
+  },
+  {
+   "page": 153,
+   "text": "theme(plot.title = element_text(hjust = 0.5, size =rel(2.6)))"
+  },
+  {
+   "page": 154,
+   "text": "the bivariate Poisson model (iter = 2000, four parallel chains). The dark grey"
+  },
+  {
+   "page": 154,
+   "text": "dp_mle <- mle_foot(data = italy_2009, model=\"double_pois\","
+  },
+  {
+   "page": 154,
+   "text": "interval = \"Wald\") # mle biv poisson"
+  },
+  {
+   "page": 155,
+   "text": "biv_mle <- mle_foot(data = italy_2009, model=\"biv_pois\","
+  },
+  {
+   "page": 155,
+   "text": "interval = \"Wald\") # mle biv poisson"
+  },
+  {
+   "page": 155,
+   "text": "\u02c6\u03c1 = \u22122.53, which means that \u02c6\u03bb3 = exp{\u22122.53} \u22480.08 in the bivariate Poisson"
+  },
+  {
+   "page": 157,
+   "text": "dp_stan_dyn <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 157,
+   "text": "model= \"double_pois\","
+  },
+  {
+   "page": 157,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 157,
+   "text": "dynamic_type =\"weekly\") # double poisson"
+  },
+  {
+   "page": 157,
+   "text": "print(dp_stan_dyn, pars =c(\"home\", \"sigma_att\", \"sigma_def\"))"
+  },
+  {
+   "page": 158,
+   "text": "biv_stan_dyn <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 158,
+   "text": "model= \"biv_pois\","
+  },
+  {
+   "page": 158,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 158,
+   "text": "dynamic_type =\"weekly\") # biv. Poisson"
+  },
+  {
+   "page": 158,
+   "text": "print(biv_stan_dyn, pars =c(\"home\", \"rho\", \"sigma_att\", \"sigma_def\"))"
+  },
+  {
+   "page": 158,
+   "text": "tained under the static model in Section 4.5.1, being \u02c6\u03bb3 = exp{\u22122.35} \u22480.095"
+  },
+  {
+   "page": 158,
+   "text": "and home = 0.33. According to the estimation of the attacking and defensive"
+  },
+  {
+   "page": 159,
+   "text": "def k \u223ct4(\u00b5def, \u03c3def), k = 1, 2, , . . . , K"
+  },
+  {
+   "page": 161,
+   "text": "where tdf(\u00b5, \u03c3) denotes a student-t distribution with df degrees of freedom,"
+  },
+  {
+   "page": 161,
+   "text": "location \u00b5 and scale \u03c3, whereas Laplace+ denotes a half-Laplace distribution."
+  },
+  {
+   "page": 161,
+   "text": "biv_stan_t <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 161,
+   "text": "model=\"biv_pois\","
+  },
+  {
+   "page": 161,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 161,
+   "text": "chains = 4,"
+  },
+  {
+   "page": 161,
+   "text": "prior_par = list(ability = student_t(4,0,NULL),"
+  },
+  {
+   "page": 161,
+   "text": "ability_sd = laplace(0,1)),"
+  },
+  {
+   "page": 161,
+   "text": "iter = n_iter) # biv poisson"
+  },
+  {
+   "page": 161,
+   "text": "color_scheme_set(scheme = \"gray\")"
+  },
+  {
+   "page": 161,
+   "text": "mcmc_areas(gl_posterior, pars=c(\"sigma_att\", \"sigma_att_t\"))+"
+  },
+  {
+   "page": 161,
+   "text": "xaxis_text(on =TRUE, size=ggplot2::rel(2.9))+"
+  },
+  {
+   "page": 161,
+   "text": "yaxis_text(on =TRUE, size=ggplot2::rel(2.9))+"
+  },
+  {
+   "page": 161,
+   "text": "scale_y_discrete(labels = ((parse(text= model_names))))+"
+  },
+  {
+   "page": 161,
+   "text": "theme(plot.title = element_text(hjust = 0.5, size =rel(2.6)))"
+  },
+  {
+   "page": 162,
+   "text": "prior par = list(ability = \u201cdist\u201d(0, NULL)), where the standard deviation/scale"
+  },
+  {
+   "page": 162,
+   "text": "data D = (yi1, yi2)i=1,...,n:"
+  },
+  {
+   "page": 162,
+   "text": "f( \u02dcD|D) ="
+  },
+  {
+   "page": 162,
+   "text": "f( \u02dcD|\u03b8)f(\u03b8|D)d\u03b8,"
+  },
+  {
+   "page": 162,
+   "text": "where f(\u03b8|D) is the posterior distribution of the parameter vector \u03b8. We"
+  },
+  {
+   "page": 163,
+   "text": "biv_stan_pred <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 163,
+   "text": "model=\"biv_pois\","
+  },
+  {
+   "page": 163,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 163,
+   "text": "predict = 20,"
+  },
+  {
+   "page": 163,
+   "text": "iter = n_iter)"
+  },
+  {
+   "page": 163,
+   "text": "foot_prob(object = biv_stan_pred, data = italy_2009)"
+  },
+  {
+   "page": 165,
+   "text": "foot_rank(data = italy_2009, object = biv_stan)"
+  },
+  {
+   "page": 165,
+   "text": "foot_rank(data = italy_2009, object = biv_stan,"
+  },
+  {
+   "page": 165,
+   "text": "visualize = \"individual\")"
+  },
+  {
+   "page": 166,
+   "text": "f(Drep|D) ="
+  },
+  {
+   "page": 166,
+   "text": "f(Drep|\u03b8)f(\u03b8|D)d\u03b8,"
+  },
+  {
+   "page": 167,
+   "text": "Zi = Yi1\u2212Yi2, i = 1, . . . , n in the dataset (blue segments) plotted against the"
+  },
+  {
+   "page": 167,
+   "text": "as depicted in Output 24 if the argument type = \u201daggregated\u201d is chosen."
+  },
+  {
+   "page": 167,
+   "text": "\u2265Zi|D), to monitor any possible misfit,"
+  },
+  {
+   "page": 168,
+   "text": "foot_rank(data = italy_2009, object = biv_stan_pred)"
+  },
+  {
+   "page": 168,
+   "text": "foot_rank(data = italy_2009, object = biv_stan_pred,"
+  },
+  {
+   "page": 168,
+   "text": "visualize = \"individual\","
+  },
+  {
+   "page": 168,
+   "text": "teams = c( \"Inter\", \"AS Roma\","
+  },
+  {
+   "page": 168,
+   "text": "= 0.95 is the default option\u2014and a measure of empirical coverage to check"
+  },
+  {
+   "page": 169,
+   "text": "pp_foot(data = italy_2009, object = biv_stan,"
+  },
+  {
+   "page": 169,
+   "text": "type = \"aggregated\")"
+  },
+  {
+   "page": 171,
+   "text": "pp_foot(data = italy_2009, object = biv_stan,"
+  },
+  {
+   "page": 171,
+   "text": "type = \"matches\")"
+  },
+  {
+   "page": 172,
+   "text": "ous distribution using an input kernel choice (bw = 0.5 in the ppc dens overlay"
+  },
+  {
+   "page": 172,
+   "text": "ppc_dens_overlay(goal_diff, sims$y_rep[,,1]-sims$y_rep[,,2], bw = 0.5)"
+  },
+  {
+   "page": 173,
+   "text": "crit = \u22122 d"
+  },
+  {
+   "page": 173,
+   "text": "elpd = \u22122( c"
+  },
+  {
+   "page": 177,
+   "text": "i \u2208{1, . . . , n}, respectively, where n is the total number of games\u2014or matches,"
+  },
+  {
+   "page": 178,
+   "text": "(1 \u2212p)BP(y1, y2|\u03bb1, \u03bb2, \u03bb3),"
+  },
+  {
+   "page": 178,
+   "text": "y1\u0338 = y2"
+  },
+  {
+   "page": 178,
+   "text": "(1 \u2212p)BP(y1, y2|\u03bb1, \u03bb2, \u03bb3) + pD(y1, \u03b8),"
+  },
+  {
+   "page": 178,
+   "text": "y1 = y2,"
+  },
+  {
+   "page": 178,
+   "text": "where D(y1, \u03b8) is a discrete distribution with parameter vector \u03b8 and p is the"
+  },
+  {
+   "page": 178,
+   "text": "probability of drawn inflation; useful choices for D(y1, \u03b8) are the geometric,"
+  },
+  {
+   "page": 178,
+   "text": "mixtures of distributions with one Poisson component. Secondly, if \u03bb3 = 0\u2014"
+  },
+  {
+   "page": 179,
+   "text": "dibiv_stan <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 179,
+   "text": "model= \"diag_infl_biv_pois\","
+  },
+  {
+   "page": 179,
+   "text": "home_effect = TRUE)"
+  },
+  {
+   "page": 179,
+   "text": "print(dibiv_stan, pars = c(\"home\", \"rho\", \"sigma_att\","
+  },
+  {
+   "page": 179,
+   "text": "dibiv_stan_dyn <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 179,
+   "text": "model= \"diag_infl_biv_pois\","
+  },
+  {
+   "page": 179,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 179,
+   "text": "dynamic_type = \"weekly\")"
+  },
+  {
+   "page": 179,
+   "text": "print(dibiv_stan_dyn, pars = c(\"home\", \"rho\", \"sigma_att\","
+  },
+  {
+   "page": 180,
+   "text": "= Y1 \u2212Y2, i.e. the difference of the goals scored by the"
+  },
+  {
+   "page": 180,
+   "text": "crete random variable Z is defined on the set of integer numbers Z ="
+  },
+  {
+   "page": 180,
+   "text": "P(Z = z) = P(Y1 \u2212Y2 = z) = P(X1 +X3 \u2212X2 \u2212X3 = z) = P(X1 \u2212X2 = z),"
+  },
+  {
+   "page": 180,
+   "text": "the probability function of Z is independent of \u03bb3 and is the same as that de-"
+  },
+  {
+   "page": 180,
+   "text": "fZ(z) = Pr(Z = z) = exp{\u2212(\u03bb1 + \u03bb2)}"
+  },
+  {
+   "page": 181,
+   "text": "where z = . . . , \u22123, \u22122, \u22121, 0, 1, 2, 3, . . ., and Ir(x) denotes the modified Bessel"
+  },
+  {
+   "page": 181,
+   "text": "log(\u03bbi1) = \u00b5 + home + atthi + def ai,"
+  },
+  {
+   "page": 181,
+   "text": "log(\u03bbi2) = \u00b5 + attai + def hi,"
+  },
+  {
+   "page": 181,
+   "text": "the distribution of Z does not depend on the correlation parameter \u03bb3,"
+  },
+  {
+   "page": 181,
+   "text": "Z = Y1 \u2212Y2 \u223cPD(\u03bb1 + \u03bb3, \u03bb2 + \u03bb3) instead of the correct Z \u223cPD(\u03bb1, \u03bb2)."
+  },
+  {
+   "page": 182,
+   "text": "stan_foot(data = \"italy_2009\","
+  },
+  {
+   "page": 182,
+   "text": "model= \"skellam\","
+  },
+  {
+   "page": 182,
+   "text": "home_effect = TRUE)"
+  },
+  {
+   "page": 182,
+   "text": "print(skellam_stan, pars = c(\"home\", \"sigma_att\", \"sigma_def\"))"
+  },
+  {
+   "page": 182,
+   "text": "stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 182,
+   "text": "model= \"skellam\","
+  },
+  {
+   "page": 182,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 182,
+   "text": "dynamic_type = \"weekly\")"
+  },
+  {
+   "page": 182,
+   "text": "print(skellam_stan_dyn, pars = c(\"home\", \"sigma_att\", \"sigma_def\" ))"
+  },
+  {
+   "page": 185,
+   "text": "p + (1 \u2212p)PD(z|\u03bb1, \u03bb2),"
+  },
+  {
+   "page": 185,
+   "text": "(1 \u2212p)PD(z|\u03bb1, \u03bb2),"
+  },
+  {
+   "page": 185,
+   "text": "where p \u2208(0, 1) is the draw inflation probability. In statistical notation,"
+  },
+  {
+   "page": 185,
+   "text": "we denote with Zi \u223cZPD(\u03bbi1, \u03bbi2, p) the goal difference distributed with a"
+  },
+  {
+   "page": 185,
+   "text": "stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 185,
+   "text": "model= \"zero_infl_skellam\","
+  },
+  {
+   "page": 185,
+   "text": "home_effect = TRUE)"
+  },
+  {
+   "page": 185,
+   "text": "print(zeroinfl_skellam_stan, pars = c(\"home\", \"sigma_att\","
+  },
+  {
+   "page": 186,
+   "text": "stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 186,
+   "text": "model= \"zero_infl_skellam\","
+  },
+  {
+   "page": 186,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 186,
+   "text": "dynamic_type = \"weekly\")"
+  },
+  {
+   "page": 186,
+   "text": "print(zeroinfl_skellam_stan_dyn, pars = c(\"home\", \"sigma_att\","
+  },
+  {
+   "page": 187,
+   "text": "ate structure; third, the goal difference is defined on the support Z ="
+  },
+  {
+   "page": 187,
+   "text": "student-t distribution with \u03bd \u2208R+ degrees of freedom, location \u00b5 \u2208R, and"
+  },
+  {
+   "page": 187,
+   "text": "scale \u03c3 \u2208R+ as follows:"
+  },
+  {
+   "page": 187,
+   "text": "fZ(z) = \u0393((\u03bd + 1)/2)"
+  },
+  {
+   "page": 187,
+   "text": "Thus, we could model the score difference Zi for match i, i = 1, . . . , n as"
+  },
+  {
+   "page": 187,
+   "text": "\u00b5i = home + abilityhi \u2212abilityai,"
+  },
+  {
+   "page": 187,
+   "text": "abilityk \u223cN(\u03b2, \u03c32"
+  },
+  {
+   "page": 187,
+   "text": "\u03c3 \u223cN(0, 52),"
+  },
+  {
+   "page": 187,
+   "text": "\u03c3a \u223cN(0, 1),"
+  },
+  {
+   "page": 187,
+   "text": "\u03b2 \u223cN(0, 1)."
+  },
+  {
+   "page": 188,
+   "text": "abilityk = 0."
+  },
+  {
+   "page": 188,
+   "text": "abilityk = (attk \u2212def k),"
+  },
+  {
+   "page": 188,
+   "text": "student_stan <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 188,
+   "text": "model= \"student_t\")"
+  },
+  {
+   "page": 188,
+   "text": "print(student_stan, pars= c(\"home\", \"beta\", \"sigma_a\", \"sigma_y\"))"
+  },
+  {
+   "page": 189,
+   "text": "student_stan_dyn <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 189,
+   "text": "model= \"student_t\","
+  },
+  {
+   "page": 189,
+   "text": "dynamic_type = \"weekly\")"
+  },
+  {
+   "page": 189,
+   "text": "print(student_stan_dyn, pars= c(\"home\",\"beta\", \"sigma_a\", \"sigma_y\"))"
+  },
+  {
+   "page": 193,
+   "text": "the exponentiated linear predictors) such that \u03bbi\u00b7 = f\u00b7(X(1), X(2)). Alterna-"
+  },
+  {
+   "page": 195,
+   "text": "match xi = rankhi \u2212rankai between the competing teams is added/subtracted"
+  },
+  {
+   "page": 195,
+   "text": "log(\u03bb1i) = \u00b5 + home + atthi + def ai + \u03b3"
+  },
+  {
+   "page": 195,
+   "text": "log(\u03bb2i) = \u00b5 + attai + def hi \u2212\u03b3"
+  },
+  {
+   "page": 196,
+   "text": "dp_stan_rank <- stan_foot(data = italy_2009,"
+  },
+  {
+   "page": 196,
+   "text": "model=\"double_pois\","
+  },
+  {
+   "page": 196,
+   "text": "home_effect = TRUE,"
+  },
+  {
+   "page": 196,
+   "text": "ranking = ranking_2009) # dp + ranking"
+  },
+  {
+   "page": 196,
+   "text": "print(dp_stan_rank, pars = c(\"home\", \"gamma\", \"sigma_att\", \"sigma_def\"))"
+  },
+  {
+   "page": 197,
+   "text": "MCSE and ESS estimates assume independent draws (r_eff=1)."
+  },
+  {
+   "page": 197,
+   "text": "the Serie B 2008/2009\u2014is 1\u221218 = \u221217. The ranking is automatically centred"
+  },
+  {
+   "page": 197,
+   "text": "0.5. Thus, since xi = rankhi \u2212rankai = \u22120.803+0.634 = \u22120.169 in this imag-"
+  },
+  {
+   "page": 197,
+   "text": "inary match, then xi \u00d7 \u02c6\u03b3/2 = \u22120.169\u00d7\u22120.225 = 0.038, which means that the"
+  },
+  {
+   "page": 197,
+   "text": "for Inter is about exp{0.038} \u22481.039, whereas is about exp{\u22120.038} \u22480.963"
+  },
+  {
+   "page": 197,
+   "text": "being exp{\u02c6\u03b3/2} = exp{\u22120.225} = 0.799 the multiplicative effect on the aver-"
+  },
+  {
+   "page": 198,
+   "text": "fY1,Y2(y1, y2) = Pr(Y1 = y1, Y2 = y2) ="
+  },
+  {
+   "page": 198,
+   "text": "1 exp{\u2212\u03bb1}"
+  },
+  {
+   "page": 198,
+   "text": "2 exp{\u2212\u03bb2}"
+  },
+  {
+   "page": 198,
+   "text": "if y1 = y2 = 0,"
+  },
+  {
+   "page": 198,
+   "text": "if y1 = 0, y2 = 1,"
+  },
+  {
+   "page": 198,
+   "text": "if y1 = 1, y2 = 0,"
+  },
+  {
+   "page": 198,
+   "text": "if y1 = y2 = 1,"
+  },
+  {
+   "page": 198,
+   "text": "max (\u22121/\u03bb1, \u22121/\u03bb2) \u2264\u03c1 \u2264min (1/\u03bb1\u03bb2, 1),"
+  },
+  {
+   "page": 198,
+   "text": "scores, such that \u03c1 = 0 corresponds to scores\u2019 independence, but otherwise the"
+  },
+  {
+   "page": 198,
+   "text": "independence assumption is perturbed for events with y1 \u22641 and y2 \u22641. The"
+  },
+  {
+   "page": 198,
+   "text": "L(\u03b1, \u03b2, \u03b3, \u03c1; y1, y2) ="
+  },
+  {
+   "page": 198,
+   "text": "i1 exp{\u2212\u03bbi1}\u03bbyi2"
+  },
+  {
+   "page": 198,
+   "text": "i2 exp{\u2212\u03bbi2}"
+  },
+  {
+   "page": 198,
+   "text": "\u03c4\u03bbi1,\u03bbi2(yi1, yi2)(\u03b3\u03b1hi\u03b2ai)yi1 exp{\u2212(\u03b3\u03b1hi\u03b2ai)}\u00d7"
+  },
+  {
+   "page": 198,
+   "text": "(\u03b1ai\u03b2hi)yi2 exp{\u2212(\u03b1ai\u03b2hi)},"
+  },
+  {
+   "page": 198,
+   "text": "(4.3)\u2014except for the fact that \u00b5 = 0, then \u03b4 = exp{\u00b5} = 1. Inferential"
+  },
+  {
+   "page": 199,
+   "text": "dc_fit <- dixoncoles(hgoal = italy_2009$home_goals,"
+  },
+  {
+   "page": 199,
+   "text": "agoal = italy_2009$away_goals,"
+  },
+  {
+   "page": 199,
+   "text": "hteam = factor(italy_2009$home_team),"
+  },
+  {
+   "page": 199,
+   "text": "ateam = factor(italy_2009$away_team),"
+  },
+  {
+   "page": 199,
+   "text": "data = italy_2009) # dixon-coles model"
+  }
+ ],
+ "tables": [
+  {
+   "page": 28,
+   "caption": "FIGURE 1.1"
+  },
+  {
+   "page": 28,
+   "caption": "Figure 1.2 presents the expected distribution of correlation coefficients under"
+  },
+  {
+   "page": 29,
+   "caption": "FIGURE 1.2"
+  },
+  {
+   "page": 49,
+   "caption": "TABLE 2.1"
+  },
+  {
+   "page": 50,
+   "caption": "TABLE 2.2"
+  },
+  {
+   "page": 69,
+   "caption": "Table 2.3. Figures 2.3 and 2.4 illustrate the posterior credible intervals for the"
+  },
+  {
+   "page": 69,
+   "caption": "FIGURE 2.1"
+  },
+  {
+   "page": 70,
+   "caption": "FIGURE 2.2"
+  },
+  {
+   "page": 70,
+   "caption": "TABLE 2.3"
+  },
+  {
+   "page": 71,
+   "caption": "FIGURE 2.3"
+  },
+  {
+   "page": 71,
+   "caption": "FIGURE 2.4"
+  },
+  {
+   "page": 72,
+   "caption": "TABLE 2.4"
+  },
+  {
+   "page": 74,
+   "caption": "TABLE 2.5"
+  },
+  {
+   "page": 74,
+   "caption": "TABLE 2.6"
+  },
+  {
+   "page": 79,
+   "caption": "FIGURE 2.5"
+  },
+  {
+   "page": 94,
+   "caption": "TABLE 2.7"
+  },
+  {
+   "page": 108,
+   "caption": "FIGURE 3.1"
+  },
+  {
+   "page": 108,
+   "caption": "FIGURE 3.2"
+  },
+  {
+   "page": 109,
+   "caption": "TABLE 3.1"
+  },
+  {
+   "page": 109,
+   "caption": "FIGURE 3.3"
+  },
+  {
+   "page": 110,
+   "caption": "FIGURE 3.4"
+  },
+  {
+   "page": 120,
+   "caption": "TABLE 3.2"
+  },
+  {
+   "page": 124,
+   "caption": "TABLE 3.3"
+  },
+  {
+   "page": 126,
+   "caption": "TABLE 3.4"
+  },
+  {
+   "page": 163,
+   "caption": "Table 4.1 returned by the foot prob function reports the home and the"
+  },
+  {
+   "page": 163,
+   "caption": "TABLE 4.1"
+  },
+  {
+   "page": 168,
+   "caption": "TABLE 4.2"
+  },
+  {
+   "page": 174,
+   "caption": "TABLE 4.3"
+  },
+  {
+   "page": 183,
+   "caption": "FIGURE 5.1"
+  },
+  {
+   "page": 184,
+   "caption": "FIGURE 5.2"
+  },
+  {
+   "page": 190,
+   "caption": "FIGURE 5.3"
+  },
+  {
+   "page": 190,
+   "caption": "TABLE 5.1"
+  },
+  {
+   "page": 191,
+   "caption": "FIGURE 5.4"
+  },
+  {
+   "page": 199,
+   "caption": "Figure 5.5. In comparison with the static team-specific abilities from the bi-"
+  },
+  {
+   "page": 200,
+   "caption": "FIGURE 5.5"
+  },
+  {
+   "page": 217,
+   "caption": "Table 6.1, a sort of results\u2019 \u201ctruncation\u201d occurred, since the highest number"
+  },
+  {
+   "page": 217,
+   "caption": "Table 6.1 are 0-0, and this is a direct implication of the diagonal inflation"
+  },
+  {
+   "page": 219,
+   "caption": "TABLE 6.1"
+  },
+  {
+   "page": 220,
+   "caption": "TABLE 6.2"
+  },
+  {
+   "page": 223,
+   "caption": "TABLE 6.3"
+  },
+  {
+   "page": 223,
+   "caption": "TABLE 6.4"
+  },
+  {
+   "page": 230,
+   "caption": "FIGURE 7.1"
+  },
+  {
+   "page": 233,
+   "caption": "TABLE 7.1"
+  },
+  {
+   "page": 242,
+   "caption": "TABLE 7.2"
+  },
+  {
+   "page": 243,
+   "caption": "TABLE 7.3"
+  },
+  {
+   "page": 244,
+   "caption": "FIGURE 7.2"
+  }
+ ],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 0
+  },
+  {
+   "page": 2,
+   "words": 244
+  },
+  {
+   "page": 3,
+   "words": 226
+  },
+  {
+   "page": 4,
+   "words": 12
+  },
+  {
+   "page": 5,
+   "words": 289
+  },
+  {
+   "page": 6,
+   "words": 11
+  },
+  {
+   "page": 7,
+   "words": 0
+  },
+  {
+   "page": 8,
+   "words": 642
+  },
+  {
+   "page": 9,
+   "words": 817
+  },
+  {
+   "page": 10,
+   "words": 854
+  },
+  {
+   "page": 11,
+   "words": 773
+  },
+  {
+   "page": 12,
+   "words": 361
+  },
+  {
+   "page": 13,
+   "words": 83
+  },
+  {
+   "page": 14,
+   "words": 349
+  },
+  {
+   "page": 15,
+   "words": 401
+  },
+  {
+   "page": 16,
+   "words": 207
+  },
+  {
+   "page": 17,
+   "words": 0
+  },
+  {
+   "page": 18,
+   "words": 404
+  },
+  {
+   "page": 19,
+   "words": 555
+  },
+  {
+   "page": 20,
+   "words": 483
+  },
+  {
+   "page": 21,
+   "words": 427
+  },
+  {
+   "page": 22,
+   "words": 473
+  },
+  {
+   "page": 23,
+   "words": 427
+  },
+  {
+   "page": 24,
+   "words": 381
+  },
+  {
+   "page": 25,
+   "words": 469
+  },
+  {
+   "page": 26,
+   "words": 417
+  },
+  {
+   "page": 27,
+   "words": 443
+  },
+  {
+   "page": 28,
+   "words": 324
+  },
+  {
+   "page": 29,
+   "words": 258
+  },
+  {
+   "page": 30,
+   "words": 424
+  },
+  {
+   "page": 31,
+   "words": 412
+  },
+  {
+   "page": 32,
+   "words": 468
+  },
+  {
+   "page": 33,
+   "words": 448
+  },
+  {
+   "page": 34,
+   "words": 435
+  },
+  {
+   "page": 35,
+   "words": 338
+  },
+  {
+   "page": 36,
+   "words": 477
+  },
+  {
+   "page": 37,
+   "words": 471
+  },
+  {
+   "page": 38,
+   "words": 452
+  },
+  {
+   "page": 39,
+   "words": 421
+  },
+  {
+   "page": 40,
+   "words": 444
+  },
+  {
+   "page": 41,
+   "words": 151
+  },
+  {
+   "page": 42,
+   "words": 373
+  },
+  {
+   "page": 43,
+   "words": 452
+  },
+  {
+   "page": 44,
+   "words": 414
+  },
+  {
+   "page": 45,
+   "words": 430
+  },
+  {
+   "page": 46,
+   "words": 418
+  },
+  {
+   "page": 47,
+   "words": 539
+  },
+  {
+   "page": 48,
+   "words": 419
+  },
+  {
+   "page": 49,
+   "words": 460
+  },
+  {
+   "page": 50,
+   "words": 449
+  },
+  {
+   "page": 51,
+   "words": 483
+  },
+  {
+   "page": 52,
+   "words": 462
+  },
+  {
+   "page": 53,
+   "words": 318
+  },
+  {
+   "page": 54,
+   "words": 382
+  },
+  {
+   "page": 55,
+   "words": 414
+  },
+  {
+   "page": 56,
+   "words": 330
+  },
+  {
+   "page": 57,
+   "words": 211
+  },
+  {
+   "page": 58,
+   "words": 130
+  },
+  {
+   "page": 59,
+   "words": 134
+  },
+  {
+   "page": 60,
+   "words": 410
+  },
+  {
+   "page": 61,
+   "words": 461
+  },
+  {
+   "page": 62,
+   "words": 446
+  },
+  {
+   "page": 63,
+   "words": 414
+  },
+  {
+   "page": 64,
+   "words": 429
+  },
+  {
+   "page": 65,
+   "words": 406
+  },
+  {
+   "page": 66,
+   "words": 377
+  },
+  {
+   "page": 67,
+   "words": 162
+  },
+  {
+   "page": 68,
+   "words": 344
+  },
+  {
+   "page": 69,
+   "words": 166
+  },
+  {
+   "page": 70,
+   "words": 319
+  },
+  {
+   "page": 71,
+   "words": 113
+  },
+  {
+   "page": 72,
+   "words": 188
+  },
+  {
+   "page": 73,
+   "words": 280
+  },
+  {
+   "page": 74,
+   "words": 330
+  },
+  {
+   "page": 75,
+   "words": 275
+  },
+  {
+   "page": 76,
+   "words": 398
+  },
+  {
+   "page": 77,
+   "words": 446
+  },
+  {
+   "page": 78,
+   "words": 512
+  },
+  {
+   "page": 79,
+   "words": 305
+  },
+  {
+   "page": 80,
+   "words": 435
+  },
+  {
+   "page": 81,
+   "words": 492
+  },
+  {
+   "page": 82,
+   "words": 516
+  },
+  {
+   "page": 83,
+   "words": 338
+  },
+  {
+   "page": 84,
+   "words": 423
+  },
+  {
+   "page": 85,
+   "words": 467
+  },
+  {
+   "page": 86,
+   "words": 359
+  },
+  {
+   "page": 87,
+   "words": 365
+  },
+  {
+   "page": 88,
+   "words": 433
+  },
+  {
+   "page": 89,
+   "words": 419
+  },
+  {
+   "page": 90,
+   "words": 385
+  },
+  {
+   "page": 91,
+   "words": 406
+  },
+  {
+   "page": 92,
+   "words": 563
+  },
+  {
+   "page": 93,
+   "words": 486
+  },
+  {
+   "page": 94,
+   "words": 249
+  },
+  {
+   "page": 95,
+   "words": 394
+  },
+  {
+   "page": 96,
+   "words": 228
+  },
+  {
+   "page": 97,
+   "words": 231
+  },
+  {
+   "page": 98,
+   "words": 370
+  },
+  {
+   "page": 99,
+   "words": 465
+  },
+  {
+   "page": 100,
+   "words": 355
+  },
+  {
+   "page": 101,
+   "words": 410
+  },
+  {
+   "page": 102,
+   "words": 468
+  },
+  {
+   "page": 103,
+   "words": 338
+  },
+  {
+   "page": 104,
+   "words": 358
+  },
+  {
+   "page": 105,
+   "words": 534
+  },
+  {
+   "page": 106,
+   "words": 390
+  },
+  {
+   "page": 107,
+   "words": 458
+  },
+  {
+   "page": 108,
+   "words": 298
+  },
+  {
+   "page": 109,
+   "words": 76
+  },
+  {
+   "page": 110,
+   "words": 266
+  },
+  {
+   "page": 111,
+   "words": 530
+  },
+  {
+   "page": 112,
+   "words": 435
+  },
+  {
+   "page": 113,
+   "words": 540
+  },
+  {
+   "page": 114,
+   "words": 388
+  },
+  {
+   "page": 115,
+   "words": 285
+  },
+  {
+   "page": 116,
+   "words": 472
+  },
+  {
+   "page": 117,
+   "words": 430
+  },
+  {
+   "page": 118,
+   "words": 420
+  },
+  {
+   "page": 119,
+   "words": 441
+  },
+  {
+   "page": 120,
+   "words": 445
+  },
+  {
+   "page": 121,
+   "words": 463
+  },
+  {
+   "page": 122,
+   "words": 442
+  },
+  {
+   "page": 123,
+   "words": 406
+  },
+  {
+   "page": 124,
+   "words": 330
+  },
+  {
+   "page": 125,
+   "words": 415
+  },
+  {
+   "page": 126,
+   "words": 394
+  },
+  {
+   "page": 127,
+   "words": 441
+  },
+  {
+   "page": 128,
+   "words": 390
+  },
+  {
+   "page": 129,
+   "words": 256
+  },
+  {
+   "page": 130,
+   "words": 252
+  },
+  {
+   "page": 131,
+   "words": 71
+  },
+  {
+   "page": 132,
+   "words": 200
+  },
+  {
+   "page": 133,
+   "words": 290
+  },
+  {
+   "page": 134,
+   "words": 510
+  },
+  {
+   "page": 135,
+   "words": 457
+  },
+  {
+   "page": 136,
+   "words": 345
+  },
+  {
+   "page": 137,
+   "words": 408
+  },
+  {
+   "page": 138,
+   "words": 450
+  },
+  {
+   "page": 139,
+   "words": 334
+  },
+  {
+   "page": 140,
+   "words": 342
+  },
+  {
+   "page": 141,
+   "words": 415
+  },
+  {
+   "page": 142,
+   "words": 497
+  },
+  {
+   "page": 143,
+   "words": 486
+  },
+  {
+   "page": 144,
+   "words": 283
+  },
+  {
+   "page": 145,
+   "words": 322
+  },
+  {
+   "page": 146,
+   "words": 499
+  },
+  {
+   "page": 147,
+   "words": 406
+  },
+  {
+   "page": 148,
+   "words": 363
+  },
+  {
+   "page": 149,
+   "words": 303
+  },
+  {
+   "page": 150,
+   "words": 328
+  },
+  {
+   "page": 151,
+   "words": 257
+  },
+  {
+   "page": 152,
+   "words": 350
+  },
+  {
+   "page": 153,
+   "words": 315
+  },
+  {
+   "page": 154,
+   "words": 164
+  },
+  {
+   "page": 155,
+   "words": 305
+  },
+  {
+   "page": 156,
+   "words": 147
+  },
+  {
+   "page": 157,
+   "words": 389
+  },
+  {
+   "page": 158,
+   "words": 298
+  },
+  {
+   "page": 159,
+   "words": 361
+  },
+  {
+   "page": 160,
+   "words": 247
+  },
+  {
+   "page": 161,
+   "words": 224
+  },
+  {
+   "page": 162,
+   "words": 290
+  },
+  {
+   "page": 163,
+   "words": 338
+  },
+  {
+   "page": 164,
+   "words": 376
+  },
+  {
+   "page": 165,
+   "words": 300
+  },
+  {
+   "page": 166,
+   "words": 218
+  },
+  {
+   "page": 167,
+   "words": 426
+  },
+  {
+   "page": 168,
+   "words": 282
+  },
+  {
+   "page": 169,
+   "words": 194
+  },
+  {
+   "page": 170,
+   "words": 209
+  },
+  {
+   "page": 171,
+   "words": 223
+  },
+  {
+   "page": 172,
+   "words": 245
+  },
+  {
+   "page": 173,
+   "words": 221
+  },
+  {
+   "page": 174,
+   "words": 282
+  },
+  {
+   "page": 175,
+   "words": 470
+  },
+  {
+   "page": 176,
+   "words": 133
+  },
+  {
+   "page": 177,
+   "words": 341
+  },
+  {
+   "page": 178,
+   "words": 424
+  },
+  {
+   "page": 179,
+   "words": 204
+  },
+  {
+   "page": 180,
+   "words": 413
+  },
+  {
+   "page": 181,
+   "words": 464
+  },
+  {
+   "page": 182,
+   "words": 240
+  },
+  {
+   "page": 183,
+   "words": 201
+  },
+  {
+   "page": 184,
+   "words": 263
+  },
+  {
+   "page": 185,
+   "words": 244
+  },
+  {
+   "page": 186,
+   "words": 290
+  },
+  {
+   "page": 187,
+   "words": 376
+  },
+  {
+   "page": 188,
+   "words": 302
+  },
+  {
+   "page": 189,
+   "words": 300
+  },
+  {
+   "page": 190,
+   "words": 168
+  },
+  {
+   "page": 191,
+   "words": 289
+  },
+  {
+   "page": 192,
+   "words": 162
+  },
+  {
+   "page": 193,
+   "words": 408
+  },
+  {
+   "page": 194,
+   "words": 439
+  },
+  {
+   "page": 195,
+   "words": 420
+  },
+  {
+   "page": 196,
+   "words": 232
+  },
+  {
+   "page": 197,
+   "words": 399
+  },
+  {
+   "page": 198,
+   "words": 343
+  },
+  {
+   "page": 199,
+   "words": 332
+  },
+  {
+   "page": 200,
+   "words": 226
+  },
+  {
+   "page": 201,
+   "words": 527
+  },
+  {
+   "page": 202,
+   "words": 430
+  },
+  {
+   "page": 203,
+   "words": 450
+  },
+  {
+   "page": 204,
+   "words": 454
+  },
+  {
+   "page": 205,
+   "words": 94
+  },
+  {
+   "page": 206,
+   "words": 339
+  },
+  {
+   "page": 207,
+   "words": 429
+  },
+  {
+   "page": 208,
+   "words": 424
+  },
+  {
+   "page": 209,
+   "words": 430
+  },
+  {
+   "page": 210,
+   "words": 190
+  },
+  {
+   "page": 211,
+   "words": 465
+  },
+  {
+   "page": 212,
+   "words": 424
+  },
+  {
+   "page": 213,
+   "words": 392
+  },
+  {
+   "page": 214,
+   "words": 232
+  },
+  {
+   "page": 215,
+   "words": 289
+  },
+  {
+   "page": 216,
+   "words": 467
+  },
+  {
+   "page": 217,
+   "words": 512
+  },
+  {
+   "page": 218,
+   "words": 193
+  },
+  {
+   "page": 219,
+   "words": 306
+  },
+  {
+   "page": 220,
+   "words": 386
+  },
+  {
+   "page": 221,
+   "words": 369
+  },
+  {
+   "page": 222,
+   "words": 221
+  },
+  {
+   "page": 223,
+   "words": 363
+  },
+  {
+   "page": 224,
+   "words": 397
+  },
+  {
+   "page": 225,
+   "words": 332
+  },
+  {
+   "page": 226,
+   "words": 151
+  },
+  {
+   "page": 227,
+   "words": 398
+  },
+  {
+   "page": 228,
+   "words": 457
+  },
+  {
+   "page": 229,
+   "words": 403
+  },
+  {
+   "page": 230,
+   "words": 316
+  },
+  {
+   "page": 231,
+   "words": 440
+  },
+  {
+   "page": 232,
+   "words": 486
+  },
+  {
+   "page": 233,
+   "words": 361
+  },
+  {
+   "page": 234,
+   "words": 490
+  },
+  {
+   "page": 235,
+   "words": 434
+  },
+  {
+   "page": 236,
+   "words": 455
+  },
+  {
+   "page": 237,
+   "words": 422
+  },
+  {
+   "page": 238,
+   "words": 584
+  },
+  {
+   "page": 239,
+   "words": 444
+  },
+  {
+   "page": 240,
+   "words": 431
+  },
+  {
+   "page": 241,
+   "words": 249
+  },
+  {
+   "page": 242,
+   "words": 432
+  },
+  {
+   "page": 243,
+   "words": 374
+  },
+  {
+   "page": 244,
+   "words": 269
+  },
+  {
+   "page": 245,
+   "words": 316
+  },
+  {
+   "page": 246,
+   "words": 247
+  },
+  {
+   "page": 247,
+   "words": 314
+  },
+  {
+   "page": 248,
+   "words": 345
+  },
+  {
+   "page": 249,
+   "words": 346
+  },
+  {
+   "page": 250,
+   "words": 280
+  },
+  {
+   "page": 251,
+   "words": 318
+  },
+  {
+   "page": 252,
+   "words": 340
+  },
+  {
+   "page": 253,
+   "words": 320
+  },
+  {
+   "page": 254,
+   "words": 313
+  },
+  {
+   "page": 255,
+   "words": 299
+  },
+  {
+   "page": 256,
+   "words": 301
+  },
+  {
+   "page": 257,
+   "words": 319
+  },
+  {
+   "page": 258,
+   "words": 320
+  },
+  {
+   "page": 259,
+   "words": 327
+  },
+  {
+   "page": 260,
+   "words": 323
+  },
+  {
+   "page": 261,
+   "words": 293
+  },
+  {
+   "page": 262,
+   "words": 130
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:22:58.180963+00:00"
+}

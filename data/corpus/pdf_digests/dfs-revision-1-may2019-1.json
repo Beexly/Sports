@@ -1,0 +1,2039 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\DFS_Revision_1_May2019 (1).pdf",
+ "name": "DFS_Revision_1_May2019 (1).pdf",
+ "sha256": "22f930dd49ce518fb7277521a3d0c9af05e41088d6cac1dad1b043b4bfd9542d",
+ "title": null,
+ "author": null,
+ "subject": null,
+ "pages": 53,
+ "words_sampled": 31430,
+ "outline": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "title": "Problem Formulation",
+   "page": 5
+  },
+  {
+   "level": 2,
+   "title": "The Double-Up Problem Formulation",
+   "page": 5
+  },
+  {
+   "level": 2,
+   "title": "The Top-Heavy Problem Formulation",
+   "page": 6
+  },
+  {
+   "level": 1,
+   "title": "Modeling Opponents' Team Selections",
+   "page": 7
+  },
+  {
+   "level": 2,
+   "title": "The Positional Marginals",
+   "page": 8
+  },
+  {
+   "level": 3,
+   "title": "Available Data",
+   "page": 8
+  },
+  {
+   "level": 3,
+   "title": "Dirichlet Regression",
+   "page": 8
+  },
+  {
+   "level": 3,
+   "title": "The Other Positions",
+   "page": 9
+  },
+  {
+   "level": 2,
+   "title": "The Copula",
+   "page": 9
+  },
+  {
+   "level": 2,
+   "title": "Generating Random Opponents' Portfolios",
+   "page": 10
+  },
+  {
+   "level": 1,
+   "title": "Solving the Double-Up Problem",
+   "page": 10
+  },
+  {
+   "level": 2,
+   "title": "Mean Variance Optimization and Outperforming Stochastic Benchmarks",
+   "page": 10
+  },
+  {
+   "level": 2,
+   "title": "The Double-Up Problem",
+   "page": 12
+  },
+  {
+   "level": 3,
+   "title": "Generating Monte Carlo Samples",
+   "page": 13
+  },
+  {
+   "level": 3,
+   "title": "Solving the Binary Quadratic Programs",
+   "page": 13
+  },
+  {
+   "level": 2,
+   "title": "The Double-Up Problem with Multiple Entries",
+   "page": 14
+  },
+  {
+   "level": 1,
+   "title": "Solving the Top-Heavy Problem",
+   "page": 14
+  },
+  {
+   "level": 2,
+   "title": "An Aside on Parimutuel Betting Markets",
+   "page": 16
+  },
+  {
+   "level": 3,
+   "title": "Parimutuel Winner-Takes-All Contests",
+   "page": 16
+  },
+  {
+   "level": 3,
+   "title": "Extension to Parimutuel Top-Heavy Contests",
+   "page": 18
+  },
+  {
+   "level": 3,
+   "title": "Difference Between Parimutuel and DFS Contests",
+   "page": 19
+  },
+  {
+   "level": 2,
+   "title": "The Top-Heavy DFS Problem with Multiple Entries",
+   "page": 19
+  },
+  {
+   "level": 3,
+   "title": "Forcing Diversification",
+   "page": 21
+  },
+  {
+   "level": 3,
+   "title": "An Aside on the Submodularity of the Top-Heavy Objective",
+   "page": 21
+  },
+  {
+   "level": 1,
+   "title": "Numerical Experiments",
+   "page": 22
+  },
+  {
+   "level": 2,
+   "title": "Benchmark Models",
+   "page": 22
+  },
+  {
+   "level": 3,
+   "title": "Benchmark Model 1 (For Double-Up Contests)",
+   "page": 22
+  },
+  {
+   "level": 3,
+   "title": "Benchmark Model 2 (For Top-Heavy and Quintuple-Up Contests)",
+   "page": 23
+  },
+  {
+   "level": 2,
+   "title": "Main Results",
+   "page": 23
+  },
+  {
+   "level": 2,
+   "title": "Dirichlet Regression Results",
+   "page": 27
+  },
+  {
+   "level": 1,
+   "title": "The Value of Modeling Opponents, Insider Trading, and Collusion",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "title": "The Value of Modeling Opponents",
+   "page": 30
+  },
+  {
+   "level": 2,
+   "title": "The Value of Insider Trading",
+   "page": 31
+  },
+  {
+   "level": 2,
+   "title": "The Value of Collusion",
+   "page": 33
+  },
+  {
+   "level": 1,
+   "title": "Conclusions and Further Research",
+   "page": 35
+  },
+  {
+   "level": 1,
+   "title": "Efficient Sampling of Order Statistic Moments",
+   "page": 40
+  },
+  {
+   "level": 2,
+   "title": "Efficient Monte Carlo when O is Large",
+   "page": 40
+  },
+  {
+   "level": 1,
+   "title": "Technical Details for Top-Heavy Formulation with N > 1",
+   "page": 41
+  },
+  {
+   "level": 2,
+   "title": "Parimutuel Betting Markets",
+   "page": 41
+  },
+  {
+   "level": 2,
+   "title": "Submodularity of Top-Heavy Objective Function",
+   "page": 42
+  },
+  {
+   "level": 2,
+   "title": "Why Skill Matters More for Top-Heavy Contests",
+   "page": 42
+  },
+  {
+   "level": 1,
+   "title": "Parameters and Other Inputs for the Numerical Experiments of Section 6",
+   "page": 43
+  },
+  {
+   "level": 1,
+   "title": "Additional Results from the 2017 NFL Season",
+   "page": 45
+  },
+  {
+   "level": 1,
+   "title": "Model Checking and Goodness-of-Fit of the Dirichlet Regressions",
+   "page": 48
+  },
+  {
+   "level": 2,
+   "title": "Data Collection",
+   "page": 49
+  },
+  {
+   "level": 2,
+   "title": "Model Checking and Posterior Predictive Checks",
+   "page": 49
+  },
+  {
+   "level": 2,
+   "title": "Cross-Validation",
+   "page": 53
+  }
+ ],
+ "headings": [
+  {
+   "level": 1,
+   "text": "How to Play Fantasy Sports Strategically (and Win)",
+   "page": 1
+  }
+ ],
+ "equations": [
+  {
+   "page": 5,
+   "text": "We assume there are a total of P athletes / real-world players whose performance, \u03b4 \u2208RP , in a given round"
+  },
+  {
+   "page": 5,
+   "text": "in the fantasy sports competition is to choose a portfolio w \u2208{0,1}P of athletes. Typically, there are many"
+  },
+  {
+   "page": 5,
+   "text": "constraints on w. For example, in a typical NFL DFS contest, we will only be allowed to select C = 9 athletes"
+  },
+  {
+   "page": 5,
+   "text": "out of a total of P \u2248100 to 300 NFL players. Each athlete also has a certain \u201ccost\u201d and our portfolio cannot"
+  },
+  {
+   "page": 5,
+   "text": "p = 1,...,P"
+  },
+  {
+   "page": 5,
+   "text": "w \u2208{0,1}P that satisfy these constraints."
+  },
+  {
+   "page": 5,
+   "text": "opponents and we use Wop \u2236= {wo}O"
+  },
+  {
+   "page": 5,
+   "text": "o=1 to denote their portfolios with each wo \u2208W."
+  },
+  {
+   "page": 5,
+   "text": "NFL athletes. Our portfolio then realizes a points total of F \u2236= w\u22ba\u03b4 whereas our opponents\u2019 realized points"
+  },
+  {
+   "page": 5,
+   "text": "totals are Go \u2236= w\u22ba"
+  },
+  {
+   "page": 5,
+   "text": "o\u03b4 for o = 1,...,O. All portfolios are then ranked according to their points total and the"
+  },
+  {
+   "page": 5,
+   "text": "typical values of r are r = (O + N)/2 and r = (O + N)/5 with corresponding payo\ufb00s of R = 2 and R = 5"
+  },
+  {
+   "page": 5,
+   "text": "assuming an entry fee of 1 per portfolio. The (r = (O + N)/2,R = 2) case is called a double-up competition"
+  },
+  {
+   "page": 5,
+   "text": "whereas the (r = (O + N)/5,R = 5) is called a quintuple-up contest."
+  },
+  {
+   "page": 5,
+   "text": "observed can range from Emax = 1 to Emax = 150."
+  },
+  {
+   "page": 6,
+   "text": "multiple portfolios, to a given contest, we will consider initially the case where we submit just N = 1 entry."
+  },
+  {
+   "page": 6,
+   "text": "w\u2208W P{w\u22ba\u03b4 > G(r\u2032)(Wop,\u03b4)},"
+  },
+  {
+   "page": 6,
+   "text": "o=1 and we de\ufb01ne r\u2032 \u2236= O + 1 \u2212r. Note that"
+  },
+  {
+   "page": 6,
+   "text": "R1 > \u22ef> RD > RD+1 \u2236= 0"
+  },
+  {
+   "page": 6,
+   "text": "0 \u2236= r0 < r1 < \u22ef< rD."
+  },
+  {
+   "page": 6,
+   "text": "Then, a portfolio whose rank lies in (rd\u22121,rd] wins Rd for d = 1,...D. In contrast to the double-up structure,"
+  },
+  {
+   "page": 6,
+   "text": "we now account for the possibility of submitting N > 1 entries to the contest. We use W \u2236= {wi}N"
+  },
+  {
+   "page": 6,
+   "text": "i=1 to denote"
+  },
+  {
+   "page": 6,
+   "text": "these entries and Fi \u2236= w\u22ba"
+  },
+  {
+   "page": 6,
+   "text": "d \u2236= O + N \u2212rd, G(r)"
+  },
+  {
+   "page": 6,
+   "text": "o=1 \u222a{Fj}N"
+  },
+  {
+   "page": 6,
+   "text": "j=1 \u2216Fi and W\u2212i \u2236= W \u2216wi."
+  },
+  {
+   "page": 7,
+   "text": "the following NFL contest organized by FanDuel [14]. Each fantasy team has C = 9 positions which must"
+  },
+  {
+   "page": 7,
+   "text": "and 1 \u201cdefense\u201d (D). We now write wo = (wQB"
+  },
+  {
+   "page": 7,
+   "text": "etc. as the positional marginals of wo. Moreover, it follows that PQB + PRB + \u22ef+ PD = P since there are"
+  },
+  {
+   "page": 7,
+   "text": "o ) = C (FQB (wQB"
+  },
+  {
+   "page": 8,
+   "text": "QB for k = 1,...,PQB, i.e., the chosen QB"
+  },
+  {
+   "page": 8,
+   "text": "Note pQB \u2236= {pk"
+  },
+  {
+   "page": 8,
+   "text": "k=1 lies on the unit simplex in RPQB and therefore de\ufb01nes a probability distribution"
+  },
+  {
+   "page": 8,
+   "text": "\u03b1QB = exp(XQB\u03b2 QB)"
+  },
+  {
+   "page": 8,
+   "text": "where \u03b2 QB is a vector of parameters that we must estimate and XQB is a matrix (containing PQB rows)"
+  },
+  {
+   "page": 8,
+   "text": "\u03b1QB,t = exp(\u03b20"
+  },
+  {
+   "page": 8,
+   "text": "QBfQB,t + \u03b22"
+  },
+  {
+   "page": 8,
+   "text": "QBcQB,t + \u03b23"
+  },
+  {
+   "page": 8,
+   "text": "where fQB,t \u2208RPQB is an estimate of pQB for week t that we can obtain from the FantasyPros website"
+  },
+  {
+   "page": 8,
+   "text": "[15], cQB,t \u2208RPQB are the (appropriately scaled) week t costs of the QBs in the contest, and \u00b5QB,t is an"
+  },
+  {
+   "page": 9,
+   "text": "We can estimate the \u03b2 QB vector by \ufb01tting a Bayesian Dirichlet regression. Assuming we have data from"
+  },
+  {
+   "page": 9,
+   "text": "weeks t = 1 to t = T \u22121 and a \ufb02at prior on \u03b2 QB, then the posterior satis\ufb01es"
+  },
+  {
+   "page": 9,
+   "text": "p(\u03b2 QB \u2223{pQB,t}T\u22121"
+  },
+  {
+   "page": 9,
+   "text": "t=1 \u2223\u03b2 QB)"
+  },
+  {
+   "page": 9,
+   "text": "Dir(pQB,t \u2223eXQB,t\u03b2QB"
+  },
+  {
+   "page": 9,
+   "text": "the parameter vector \u03b2 WR where \u03b1WR = exp(XWR\u03b2 WR)."
+  },
+  {
+   "page": 9,
+   "text": "1. The independence copula Cind satis\ufb01es Cind(u1,...,um) = \u220fm"
+  },
+  {
+   "page": 9,
+   "text": "i=1 ui where m is the number of positional"
+  },
+  {
+   "page": 10,
+   "text": "3. The mixture copula sets C(\u22c5) \u2236= (1\u2212q)Cind(\u22c5)+qCstack(\u22c5) for some q \u2208(0,1). Note that a \ufb01nite mixture of"
+  },
+  {
+   "page": 10,
+   "text": "We \ufb01rst generate Stack \u223cBernoulli(q) and if Stack = 0, we use the independence copula, which amounts"
+  },
+  {
+   "page": 10,
+   "text": "We repeat this for all positions. If Stack = 1, however, then we use the stacking copula and therefore follow"
+  },
+  {
+   "page": 10,
+   "text": "wo \u2208W. We therefore use an accept-reject approach whereby candidate wo\u2019s are generated according to"
+  },
+  {
+   "page": 10,
+   "text": "the steps outlined above and are only accepted if they are feasible, that is, if wo \u2208W. In fact, we impose"
+  },
+  {
+   "page": 10,
+   "text": "satisfy c\u22bawo \u2265Blb for some lower bound Blb \u2264B that we get to choose. Algorithm 1 below describes how to"
+  },
+  {
+   "page": 10,
+   "text": "We consider11 a one-period problem where at time t = 0 there are P \ufb01nancial securities available to invest"
+  },
+  {
+   "page": 10,
+   "text": "in. At time t = 1 the corresponding random return vector \u03be = (\u03be1,...,\u03beP ) is realized. Let \u00b5\u03be and \u03a3\u03be denote"
+  },
+  {
+   "page": 11,
+   "text": "Require: (\u03b2 QB,...,\u03b2 D), (XQB,...,XD), c, Blb, q"
+  },
+  {
+   "page": 11,
+   "text": "1: (\u03b1QB,...,\u03b1D) = (exp(XQB\u03b2 QB),...,exp(XD\u03b2 D))"
+  },
+  {
+   "page": 11,
+   "text": "3: for o = 1 \u2236O do"
+  },
+  {
+   "page": 11,
+   "text": "Reject = True"
+  },
+  {
+   "page": 11,
+   "text": "if Stack = 1 then"
+  },
+  {
+   "page": 11,
+   "text": "if wo \u2208W and c\u22bawo \u2265Blb then"
+  },
+  {
+   "page": 11,
+   "text": "Reject = False and"
+  },
+  {
+   "page": 11,
+   "text": "19: return Wop = {wo}O"
+  },
+  {
+   "page": 11,
+   "text": "portfolio w = (w1,...,wP ) with random return Rw = w\u22ba\u03be that maximizes the probability of exceeding a"
+  },
+  {
+   "page": 11,
+   "text": "w\u2208W P(Rw \u2212Rb \u22650)"
+  },
+  {
+   "page": 11,
+   "text": "where W includes the budget constraint w\u22ba1 = 1 as well as any other linear constraints we wish to impose."
+  },
+  {
+   "page": 11,
+   "text": "If we assume Rw \u2212Rb has a normal distribution so that Rw \u2212Rb \u223cN(\u00b5w,\u03c32"
+  },
+  {
+   "page": 11,
+   "text": "w) for some12 \u00b5w and \u03c32"
+  },
+  {
+   "page": 11,
+   "text": "w\u2208W 1 \u2212\u03a6(\u2212\u00b5w"
+  },
+  {
+   "page": 11,
+   "text": "Proposition 4.1. Suppose Rw \u2212Rb \u223cN(\u00b5w,\u03c32"
+  },
+  {
+   "page": 11,
+   "text": "w) for all w \u2208W."
+  },
+  {
+   "page": 11,
+   "text": "(i) Suppose \u00b5w < 0 for all w \u2208W. Then"
+  },
+  {
+   "page": 11,
+   "text": "w\u2217\u2208{w(\u03bb) \u2236w(\u03bb) \u2208arg max"
+  },
+  {
+   "page": 11,
+   "text": "w), \u03bb \u22650}."
+  },
+  {
+   "page": 11,
+   "text": "(ii) Suppose \u00b5w \u22650 for some w \u2208W. Then"
+  },
+  {
+   "page": 11,
+   "text": "w\u2217\u2208{w(\u03bb) \u2236w(\u03bb) \u2208arg max"
+  },
+  {
+   "page": 11,
+   "text": "w\u2208W, \u00b5w\u22650"
+  },
+  {
+   "page": 11,
+   "text": "w), \u03bb \u22650}"
+  },
+  {
+   "page": 11,
+   "text": "12If the benchmark Rb is deterministic, then \u00b5w \u2236= w\u22ba\u00b5\u03be \u2212Rb and \u03c32"
+  },
+  {
+   "page": 11,
+   "text": "w \u2236= w\u22ba\u03a3\u03bew."
+  },
+  {
+   "page": 12,
+   "text": "simply solving a linear program that maximizes \u00b5w (which is a\ufb03ne in w) over w \u2208W. If the optimal mean"
+  },
+  {
+   "page": 12,
+   "text": "is negative, then we are in case (i); otherwise we are in case (ii). We then form a grid \u039b of possible \u03bb values"
+  },
+  {
+   "page": 12,
+   "text": "and for each \u03bb \u2208\u039b, we solve the appropriate quadratic optimization problem (de\ufb01ning w(\u03bb)) from (9) or"
+  },
+  {
+   "page": 12,
+   "text": "Recall now the double-up problem as formulated in (1). We de\ufb01ne Yw \u2236= w\u22ba\u03b4 \u2212G(r\u2032) and note that"
+  },
+  {
+   "page": 12,
+   "text": "w\u22ba\u03a3\u03b4w + \u03c32"
+  },
+  {
+   "page": 12,
+   "text": "G(r\u2032) \u22122w\u22ba\u03c3\u03b4,G(r\u2032)"
+  },
+  {
+   "page": 12,
+   "text": "where \u00b5G(r\u2032) \u2236= E[G(r\u2032)],"
+  },
+  {
+   "page": 12,
+   "text": "G(r\u2032) \u2236= Var(G(r\u2032)) and \u03c3\u03b4,G(r\u2032) is a P \u00d7 1 vector with pth component equal to"
+  },
+  {
+   "page": 12,
+   "text": "below. While this algorithm will deliver the optimal solution in the event that each Yw \u223cN(\u00b5Yw,\u03c32"
+  },
+  {
+   "page": 12,
+   "text": "all w \u2208W, then it seems intuitively clear that we need to select a team w that simultaneously has a high"
+  },
+  {
+   "page": 12,
+   "text": "will then be determined by \u03bb. Similarly, if there is at least one w \u2208W such that \u00b5Yw > 0, then intuition"
+  },
+  {
+   "page": 12,
+   "text": "Require: W, \u039b, \u00b5\u03b4, \u03a3\u03b4, \u00b5G(r\u2032), \u03c32"
+  },
+  {
+   "page": 12,
+   "text": "G(r\u2032), \u03c3\u03b4,G(r\u2032) and Monte Carlo samples of (\u03b4,G(r\u2032))"
+  },
+  {
+   "page": 12,
+   "text": "1: if \u2203w \u2208W with \u00b5Yw \u22650 then"
+  },
+  {
+   "page": 12,
+   "text": "w\u03bb = argmax"
+  },
+  {
+   "page": 12,
+   "text": "w\u2208W, \u00b5Yw\u22650"
+  },
+  {
+   "page": 12,
+   "text": "w\u03bb = argmax"
+  },
+  {
+   "page": 12,
+   "text": "10: \u03bb\u2217= argmax"
+  },
+  {
+   "page": 12,
+   "text": "P{Yw\u03bb > 0}"
+  },
+  {
+   "page": 13,
+   "text": "Remark 4.1. Note that \u03bb\u2217in line 10 can be computed using the Monte Carlo samples of (\u03b4,G(r\u2032)) that"
+  },
+  {
+   "page": 13,
+   "text": "In this case, the computation of P{Yw\u03bb > 0} does not rely on any normal"
+  },
+  {
+   "page": 13,
+   "text": "normally distributed. We also note that if it turns out that \u03bb\u2217\u22480, then the optimization will basically seek"
+  },
+  {
+   "page": 13,
+   "text": "w such \u00b5Yw \u22650 but that median(Yw\u2032) < 0 for all w\u2032 \u2208W. In that event, the condition of the if statement"
+  },
+  {
+   "page": 13,
+   "text": "since median(Yw\u2032) < 0 for all w\u2032 \u2208W. Note that such a mistake might occur because the reward cuto\ufb00of the"
+  },
+  {
+   "page": 13,
+   "text": "Require: W, \u039b, \u00b5\u03b4, \u03a3\u03b4, \u00b5G(r\u2032), \u03c32"
+  },
+  {
+   "page": 13,
+   "text": "G(r\u2032), \u03c3\u03b4,G(r\u2032) and Monte Carlo samples of (\u03b4,G(r\u2032))"
+  },
+  {
+   "page": 13,
+   "text": "w\u03bb\u2212= argmax"
+  },
+  {
+   "page": 13,
+   "text": "w\u2208W, \u00b5Yw\u22650"
+  },
+  {
+   "page": 13,
+   "text": "w\u03bb+ = argmax"
+  },
+  {
+   "page": 13,
+   "text": "5: return w\u2217="
+  },
+  {
+   "page": 13,
+   "text": "w\u2208{w\u03bb\u2212,w\u03bb+ \u2236\u03bb\u2208\u039b}"
+  },
+  {
+   "page": 13,
+   "text": "In order to execute Algorithm 2, we must \ufb01rst compute the inputs \u00b5G(r\u2032), \u03c32"
+  },
+  {
+   "page": 13,
+   "text": "G(r\u2032) and \u03c3\u03b4,G(r\u2032) as de\ufb01ned above."
+  },
+  {
+   "page": 14,
+   "text": "double-up contest. In the case of a risk-neutral DFS player, it seems intuitively clear that if O \u2192\u221eso that"
+  },
+  {
+   "page": 14,
+   "text": "N/O \u21920, then a replication strategy is an optimal or near-optimal strategy. In particular, under such a"
+  },
+  {
+   "page": 14,
+   "text": "replication strategy the DFS player should solve for the N = 1 optimal portfolio and then submit N copies"
+  },
+  {
+   "page": 14,
+   "text": "where the top 50% of entries double their money and let w\u2217be the optimal entry for the N = 1 problem."
+  },
+  {
+   "page": 14,
+   "text": "Now consider the N = 2 case with O large and suppose we submit two copies of w\u2217. Given the optimality of"
+  },
+  {
+   "page": 14,
+   "text": "w\u2217for the N = 1 problem, submitting two copies of it (for the N = 2 problem) can only be sub-optimal to"
+  },
+  {
+   "page": 14,
+   "text": "with vanishingly small probability in the limit as O \u2192\u221e."
+  },
+  {
+   "page": 14,
+   "text": "up contest. To see this let R(N \u00d7w\u2217) denote the expected reward when we replicate w\u2217(the N = 1 optimal"
+  },
+  {
+   "page": 14,
+   "text": "entry) N times. Using Monte-Carlo we can easily check to see whether or not R(N \u00d7 w\u2217) \u2248N R(w\u2217)."
+  },
+  {
+   "page": 14,
+   "text": "interesting top-heavy problem. We consider \ufb01rst the single-entry case where N = 1. In that case, the problem"
+  },
+  {
+   "page": 14,
+   "text": "d \u2236= O + 1 \u2212rd. Following the development in Section 4.2, we can de\ufb01ne Y d"
+  },
+  {
+   "page": 14,
+   "text": "w \u2236= w\u22ba\u03b4 \u2212G(r\u2032"
+  },
+  {
+   "page": 14,
+   "text": "w\u22ba\u03a3\u03b4w + \u03c32"
+  },
+  {
+   "page": 14,
+   "text": "d) \u22122w\u22ba\u03c3\u03b4,G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d) \u2236= E[G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d) \u2236= Var(G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d)) and \u03c3\u03b4,G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "w < 0 for d = 1,...,D and for all w \u2208W."
+  },
+  {
+   "page": 15,
+   "text": "in (13), we would like the standard deviation \u03c3Y d"
+  },
+  {
+   "page": 15,
+   "text": "2w\u22ba\u03c3\u03b4,G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d)) = Cov(\u03b4p,G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d\u2032)) for all d,d\u2032 = 1,...,D and for all p \u2208{1,...,P}."
+  },
+  {
+   "page": 15,
+   "text": "Proposition 5.1. Suppose the wo\u2019s are IID given p and D is \ufb01nite. Then, in the limit as O \u2192\u221e, we have"
+  },
+  {
+   "page": 15,
+   "text": "d)) = Cov(\u03b4p,G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d\u2032)) for all d,d\u2032 = 1,...,D"
+  },
+  {
+   "page": 15,
+   "text": "for any p \u2208{1,...,P}."
+  },
+  {
+   "page": 15,
+   "text": "positive probability will be chosen in\ufb01nitely often as O \u2192\u221e. In particular, the top team will be chosen"
+  },
+  {
+   "page": 15,
+   "text": "d) = G(r\u2032"
+  },
+  {
+   "page": 15,
+   "text": "d\u2032) w.p. 1 in the limit as O \u2192\u221e. (16)"
+  },
+  {
+   "page": 15,
+   "text": "In many of the contests we participated in, we saw values of O \u2248200,000 which, while large, is actually"
+  },
+  {
+   "page": 16,
+   "text": "would like to make w\u22ba\u03a3\u03b4w\u22122w\u22ba\u03c3\u03b4,G(r\u2032"
+  },
+  {
+   "page": 16,
+   "text": "Require: W, \u039b, \u00b5\u03b4, \u03a3\u03b4, \u03c3\u03b4,G(r\u2032) and Monte Carlo samples of (\u03b4,G(r\u2032"
+  },
+  {
+   "page": 16,
+   "text": "d)) for all d = 1,...,D"
+  },
+  {
+   "page": 16,
+   "text": "w\u03bb = argmax"
+  },
+  {
+   "page": 16,
+   "text": "{w\u22ba\u00b5\u03b4 + \u03bb(w\u22ba\u03a3\u03b4w \u22122w\u22ba\u03c3\u03b4,G(r\u2032))}"
+  },
+  {
+   "page": 16,
+   "text": "4: \u03bb\u2217= argmax"
+  },
+  {
+   "page": 16,
+   "text": "d=1 (Rd \u2212Rd+1)P{w\u22ba"
+  },
+  {
+   "page": 16,
+   "text": "\u03bb\u03b4 > G(r\u2032"
+  },
+  {
+   "page": 16,
+   "text": "As with Algorithm 2, the w\u03bb\u2019s are computed by solving BQPs and the optimal \u03bb\u2217from line 4 can then"
+  },
+  {
+   "page": 16,
+   "text": "number of wagers, i.e., dollars, that we place on horse h. It therefore follows that \u2211H"
+  },
+  {
+   "page": 16,
+   "text": "h=1 nh = N and we use"
+  },
+  {
+   "page": 16,
+   "text": "h wins the race. We assume there are a total of O wagers made by our opponents so that \u2211H"
+  },
+  {
+   "page": 16,
+   "text": "h=1 Oh = O,"
+  },
+  {
+   "page": 17,
+   "text": "De\ufb01nition 5.1. Suppose our current portfolio of wagers has nh = k with at least as yet one \u201cunassigned\u201d"
+  },
+  {
+   "page": 17,
+   "text": "= (k + 1)qh(O + N)"
+  },
+  {
+   "page": 17,
+   "text": "= qh(O + N)"
+  },
+  {
+   "page": 17,
+   "text": "h is strictly decreasing in k for k = 1,...,N and for all horses h."
+  },
+  {
+   "page": 17,
+   "text": "2 \u2265... \u2265\u00b51"
+  },
+  {
+   "page": 17,
+   "text": "wager to the \ufb01rst horse. (This is optimal in the N = 1 case due to the presumed ordering of the horses.) We"
+  },
+  {
+   "page": 17,
+   "text": "or to the second horse. Because of the partial ordering, this must be optimal for the N = 2 case. Suppose"
+  },
+  {
+   "page": 17,
+   "text": "wagers. Some insight into this issue can be provided in the N = 2 case. From Proposition 5.2, we know"
+  },
+  {
+   "page": 18,
+   "text": "h \u22361 \u2264h \u2264H,1 \u2264k \u2264N}, N"
+  },
+  {
+   "page": 18,
+   "text": "1: nh = 0 for all h = 1,...,H"
+  },
+  {
+   "page": 18,
+   "text": "2: n1 = 1"
+  },
+  {
+   "page": 18,
+   "text": "3: for j = 2 \u2236N do"
+  },
+  {
+   "page": 18,
+   "text": "A = {(h,nh + 1) \u2236nh > 0} \u222a{(h,1) \u2236nh = 0, nh\u22121 > 0} % next wager will be a replication or \ufb01rst horse"
+  },
+  {
+   "page": 18,
+   "text": "h\u2217= argmax"
+  },
+  {
+   "page": 18,
+   "text": "{h \u2236(h,k) \u2208A}"
+  },
+  {
+   "page": 18,
+   "text": "nh\u2217= nh\u2217+ 1"
+  },
+  {
+   "page": 18,
+   "text": "horse declines as O1 decreases. For example, if O1 = 0, then we would have made O+N if this horse won and"
+  },
+  {
+   "page": 18,
+   "text": "2 > (O1+2)/O1 = \u221e"
+  },
+  {
+   "page": 18,
+   "text": "heavy contests. Suppose the horse that places dth in the race carries a reward Rd for d = 1,...,D \u2264H. This"
+  },
+  {
+   "page": 18,
+   "text": "h \u2236= P{horse h places dth in race} and"
+  },
+  {
+   "page": 18,
+   "text": "To maintain consistency with our earlier WTA setting, we can assume \u2211D"
+  },
+  {
+   "page": 18,
+   "text": "d=1 Rd = O + N. Everything now"
+  },
+  {
+   "page": 18,
+   "text": "assuming that for d = 1,...,D we have Rd = R, a constant.)"
+  },
+  {
+   "page": 19,
+   "text": "such, the prize is always awarded for each d = 1,...,D. To make the distinction concrete, suppose17 there are"
+  },
+  {
+   "page": 19,
+   "text": "the highest expected reward. Clearly, in the N = 1 case, it would be optimal to wager on the best team in"
+  },
+  {
+   "page": 19,
+   "text": "cluster 1. In the N = 2 case, however, it may not be optimal to place the second wager on a team from"
+  },
+  {
+   "page": 19,
+   "text": "d \u2236= O + N \u2212rd, G(r)"
+  },
+  {
+   "page": 19,
+   "text": "o=1 \u222a{Fj}N"
+  },
+  {
+   "page": 19,
+   "text": "j=1 \u2216Fi and W\u2212i \u2236= W \u2216wi. Our"
+  },
+  {
+   "page": 20,
+   "text": "Require: W, N, \u03b3, \u039b, \u00b5\u03b4, \u03a3\u03b4, \u03c3\u03b4,G(r\u2032) and Monte Carlo samples of (\u03b4,G(r\u2032"
+  },
+  {
+   "page": 20,
+   "text": "d)) for all d = 1,...,D"
+  },
+  {
+   "page": 20,
+   "text": "1: W\u2217= \u2205"
+  },
+  {
+   "page": 20,
+   "text": "2: for all i = 1,...,N do"
+  },
+  {
+   "page": 20,
+   "text": "w\u03bb = argmax"
+  },
+  {
+   "page": 20,
+   "text": "{w\u22ba\u00b5\u03b4 + \u03bb(w\u22ba\u03a3\u03b4w \u22122w\u22ba\u03c3\u03b4,G(r\u2032))}"
+  },
+  {
+   "page": 20,
+   "text": "\u03bb\u2217= argmax"
+  },
+  {
+   "page": 20,
+   "text": "R(W\u2217\u222aw\u03bb)"
+  },
+  {
+   "page": 20,
+   "text": "i\u22121,w\u03bb\u2217}R(W\u2217\u222aw)"
+  },
+  {
+   "page": 20,
+   "text": "i\u22121,w\u03bb\u2217} to W\u2217"
+  },
+  {
+   "page": 20,
+   "text": "W\u2217= W\u2217\u222a{w\u2217"
+  },
+  {
+   "page": 20,
+   "text": "W = W \u2229{w \u2236w\u22baw\u2217"
+  },
+  {
+   "page": 20,
+   "text": "N = 1, is modeled on Algorithm 5 from the parimutuel setting. To see this, \ufb01rst note that the constraint"
+  },
+  {
+   "page": 20,
+   "text": "i \u2264\u03b3 from line 9 restricts the next candidate entry w to have less than or equal to \u03b3 players in common"
+  },
+  {
+   "page": 20,
+   "text": "follows that if we set \u03b3 \u2265C, then the constraint w\u22baw\u2217"
+  },
+  {
+   "page": 20,
+   "text": "i \u2264\u03b3 is never binding. But if we set \u03b3 < C (which is"
+  },
+  {
+   "page": 20,
+   "text": "what we ultimately recommend), then the candidate entry w\u03bb\u2217from iteration i will always be a new entry,"
+  },
+  {
+   "page": 20,
+   "text": "i\u22121,w\u03bb\u2217}"
+  },
+  {
+   "page": 20,
+   "text": "i\u22121,w\u03bb\u2217},"
+  },
+  {
+   "page": 20,
+   "text": "i\u22121,w\u03bb\u2217} to begin with. In fact,"
+  },
+  {
+   "page": 20,
+   "text": "when \u03b3 = C, we expect that the candidate entry w\u03bb\u2217will often coincide with a previously chosen entry,"
+  },
+  {
+   "page": 20,
+   "text": "typically found just \u224810 unique entries when N = 50. But this is simply a re\ufb02ection of our failure to \ufb01nd"
+  },
+  {
+   "page": 21,
+   "text": "25+, 35+, and 40+ unique entries when we set \u03b3 = C \u22121, C \u22122, and C \u22123, respectively."
+  },
+  {
+   "page": 21,
+   "text": "setting. An easy way to test this is to set \u03b3 < C and to simply add entry w\u03bb\u2217to the portfolio W without"
+  },
+  {
+   "page": 21,
+   "text": "experiments, we found that \u03b3 = C \u22123 = 6 was an optimal choice in both Algorithms 6 and 7 in that it led"
+  },
+  {
+   "page": 21,
+   "text": "Require: W, N, \u03b3, \u039b, \u00b5\u03b4, \u03a3\u03b4, \u03c3\u03b4,G(r\u2032) and Monte Carlo samples of (\u03b4,G(r\u2032"
+  },
+  {
+   "page": 21,
+   "text": "d)) for all d = 1,...,D"
+  },
+  {
+   "page": 21,
+   "text": "1: W\u2217= \u2205"
+  },
+  {
+   "page": 21,
+   "text": "2: for all i = 1,...,N do"
+  },
+  {
+   "page": 21,
+   "text": "w\u03bb = argmax"
+  },
+  {
+   "page": 21,
+   "text": "{w\u22ba\u00b5\u03b4 + \u03bb(w\u22ba\u03a3\u03b4w \u22122w\u22ba\u03c3\u03b4,G(r\u2032))}"
+  },
+  {
+   "page": 21,
+   "text": "\u03bb\u2217= argmax"
+  },
+  {
+   "page": 21,
+   "text": "R(W\u2217\u222aw\u03bb)"
+  },
+  {
+   "page": 21,
+   "text": "W\u2217= W\u2217\u222a{w\u03bb\u2217}"
+  },
+  {
+   "page": 21,
+   "text": "W = W \u2229{w \u2236w\u22baw\u03bb\u2217\u2264\u03b3}"
+  },
+  {
+   "page": 21,
+   "text": "algorithm will return a portfolio of entries whose expected value is greater than or equal to 1\u22121/e \u224863.2% of"
+  },
+  {
+   "page": 22,
+   "text": "mean-variance criterion to solve for w\u03bb\u2217in each iteration of Algorithms 6 and 7 and so this also dilutes the"
+  },
+  {
+   "page": 22,
+   "text": "clear, for all top-heavy contests, our strategic model was Algorithm 7 with \u03b3 = 6. Our strategic model for"
+  },
+  {
+   "page": 22,
+   "text": "the double-up and quintuple-up contests was also Algorithm 7 with23 \u03b3 = 6 but lines 3 to 5 replaced by"
+  },
+  {
+   "page": 22,
+   "text": "opponents and hence is not strategic. For each model, we submitted N = 50, 25 and 10 entries to top-heavy,"
+  },
+  {
+   "page": 22,
+   "text": "To optimize in the N = 1 case, our \ufb01rst benchmark model simply maximizes the expected points total subject"
+  },
+  {
+   "page": 22,
+   "text": "w\u2208W w\u22ba\u00b5\u03b4."
+  },
+  {
+   "page": 23,
+   "text": "the same team. We denote this constraint as \u201cQB-WR\u201d. Mathematically, the resulting BP for N = 1 is:"
+  },
+  {
+   "page": 23,
+   "text": "w\u2208W,QB-WR w\u22ba\u00b5\u03b4."
+  },
+  {
+   "page": 23,
+   "text": "\u224817 \u00d7 15% \u00d7 50 = $127.5 across the 17 weeks."
+  },
+  {
+   "page": 23,
+   "text": "P&L between the two models at the end of the season (20 \u2212(\u221240) = 60) could easily be wiped out in just"
+  },
+  {
+   "page": 24,
+   "text": "if \u00b5w < 0 for all w \u2208W and to try and decrease variance otherwise. But \u00b5w must be estimated via Monte"
+  },
+  {
+   "page": 24,
+   "text": "Carlo and is of course also model-dependent. As such, if we estimate a maximal value of \u00b5w \u22480, it is quite"
+  },
+  {
+   "page": 26,
+   "text": "Strategic: E(P&L), sd(P&L), p(loss) = 578.6, 2953.8, 0.58"
+  },
+  {
+   "page": 26,
+   "text": "Benchmark: E(P&L), sd(P&L), p(loss) = 86.3, 694.5, 0.46"
+  },
+  {
+   "page": 26,
+   "text": "Strategic: E(P&L), sd(P&L), p(loss) = 54.6, 68.7, 0.24"
+  },
+  {
+   "page": 26,
+   "text": "Benchmark: E(P&L), sd(P&L), p(loss) = 43.2, 75.2, 0.35"
+  },
+  {
+   "page": 26,
+   "text": "Strategic: E(P&L), sd(P&L), p(loss) = 10.0, 11.0, 0.17"
+  },
+  {
+   "page": 26,
+   "text": "Benchmark: E(P&L), sd(P&L), p(loss) = 9.3, 11.0, 0.18"
+  },
+  {
+   "page": 26,
+   "text": "contests of the 2017 NFL season. Recall N = 50, 25 and 10 for top-heavy, quintuple-up and double-up, respectively."
+  },
+  {
+   "page": 27,
+   "text": "Strategic: E(P&L), sd(P&L), p(loss) = 123.9, 1265.9, 0.67"
+  },
+  {
+   "page": 27,
+   "text": "Benchmark: E(P&L), sd(P&L), p(loss) = 51.9, 286.9, 0.52"
+  },
+  {
+   "page": 27,
+   "text": "Strategic: E(P&L), sd(P&L), p(loss) = 58.0, 123.8, 0.57"
+  },
+  {
+   "page": 27,
+   "text": "Benchmark: E(P&L), sd(P&L), p(loss) = 51.0, 122.7, 0.60"
+  },
+  {
+   "page": 27,
+   "text": "Strategic: E(P&L), sd(P&L), p(loss) = 10.7, 16.9, 0.23"
+  },
+  {
+   "page": 27,
+   "text": "Benchmark: E(P&L), sd(P&L), p(loss) = 10.3, 17.2, 0.24"
+  },
+  {
+   "page": 27,
+   "text": "of the 2017 NFL season. Recall N = 50, 25 and 10 for top-heavy, quintuple-up and double-up, respectively. The three"
+  },
+  {
+   "page": 27,
+   "text": "present various statistics of interest, e.g., expected fantasy points, standard deviation, \u03bb\u2217for the \ufb01rst opti-"
+  },
+  {
+   "page": 28,
+   "text": "d) for d = 1,...,D (top-heavy). Our Dirichlet regres-"
+  },
+  {
+   "page": 31,
+   "text": "(a) How much do we gain (with respect to the benchmark model) if we use a deterministic p = (pQB,...,pD)?"
+  },
+  {
+   "page": 31,
+   "text": "(i) How much does the insider gain if he knows the true positional marginals p = (pQB,...,pD)?"
+  },
+  {
+   "page": 31,
+   "text": "W\u2208WN { E"
+  },
+  {
+   "page": 32,
+   "text": "with quintuple-up that we identi\ufb01ed earlier in Section 6.2, namely the issue that arises when the maximal value of \u00b5w \u22480. In"
+  },
+  {
+   "page": 32,
+   "text": "this case, the optimal value of \u03bb in Algorithm 2 will be close to 0. Indeed this is what we observed in Table 4. As a result (and"
+  },
+  {
+   "page": 33,
+   "text": "Figure 9: Weekly expected dollar P&L for the strategic model (N = 50) with and without inside information p in the"
+  },
+  {
+   "page": 33,
+   "text": "they collude. This portfolio can be constructed using Algorithm 7 from Section 5.2 with N = Ncollude \u00d7Emax."
+  },
+  {
+   "page": 34,
+   "text": "contests of the 2017 NFL season if Emax = 1 and Ncollude = 50. We see from Figure 3(a) that collusion in"
+  },
+  {
+   "page": 34,
+   "text": "We assumed the larger value of Emax = 50 which is quite common in practice and then varied the number of"
+  },
+  {
+   "page": 34,
+   "text": "decreased downside risk (square root of E[P&L2 \u00d7 1{P&L\u2264T}]) since the percentage increase in the Sortino"
+  },
+  {
+   "page": 34,
+   "text": "Of course the bene\ufb01ts from collusion are not as great as those from week 10 reported above when Emax = 1"
+  },
+  {
+   "page": 34,
+   "text": "and Ncollude = 50. This is because it is intuitively clear that these bene\ufb01ts, while positive, are a decreasing"
+  },
+  {
+   "page": 34,
+   "text": "function of Emax all other things being equal. For example, in the extreme case where Emax = \u221e, there are"
+  },
+  {
+   "page": 35,
+   "text": "loss related to the top-heavy contests for both the non-colluding (\u201cNC\u201d) and colluding (\u201cC\u201d) portfolios with Emax = 50"
+  },
+  {
+   "page": 35,
+   "text": "i = 1,...,17. Speci\ufb01cally SRi \u2236= (E[P&Li] \u2212T)/DRi where E[P&Li] denotes the expected P&L for week i, T denotes"
+  },
+  {
+   "page": 35,
+   "text": "the target P&L which we set to 0, and DRi \u2236="
+  },
+  {
+   "page": 35,
+   "text": "i \u00d7 1{P&Li\u2264T }] denotes the downside risk for week i. (The"
+  },
+  {
+   "page": 36,
+   "text": "for estimating the inputs \u00b5G(r\u2032), \u03c32"
+  },
+  {
+   "page": 36,
+   "text": "G(r\u2032) and \u03c3\u03b4,G(r\u2032) that are required for the various algorithms we proposed."
+  },
+  {
+   "page": 36,
+   "text": "such as mean-\ufb01eld games (where we let O \u2192\u221ein some appropriate fashion) would still likely be intractable,"
+  },
+  {
+   "page": 40,
+   "text": "1. Estimate the input parameters (\u00b5G(r\u2032),\u03c3\u03b4,G(r\u2032)) that are required by the various algorithms in Sections"
+  },
+  {
+   "page": 40,
+   "text": "Recalling Go = w\u22ba"
+  },
+  {
+   "page": 40,
+   "text": "o\u03b4 is the fantasy points score of the oth opponent, we \ufb01rst note the Go\u2019s, o = 1,...,O,"
+  },
+  {
+   "page": 40,
+   "text": "1. Generate37 \u03b4 \u223cN(\u00b5\u03b4,\u03a3\u03b4) and (p,Wop) using Algorithm 1 where p \u2236= (pQB,...,pD) and Wop = {wo}O"
+  },
+  {
+   "page": 40,
+   "text": "2. Compute Go \u2236= w\u22ba"
+  },
+  {
+   "page": 40,
+   "text": "o\u03b4 for o = 1,...,O."
+  },
+  {
+   "page": 40,
+   "text": "are also some very interesting DFS contests with small values of O that may range38 in value from O = 1"
+  },
+  {
+   "page": 40,
+   "text": "to O = 1000. These small-O contests often have very high entry fees with correspondingly high payo\ufb00s and"
+  },
+  {
+   "page": 40,
+   "text": "When O is large, e.g. when O = 500,000 which is often the case in practice, the algorithm above is too"
+  },
+  {
+   "page": 40,
+   "text": "random variables Go \u2223(\u03b4,p) are IID for o = 1,...,O, it follows [10] from the theory of order statistics that"
+  },
+  {
+   "page": 40,
+   "text": "where q \u2208(0,1) and \u201c"
+  },
+  {
+   "page": 40,
+   "text": "p\u2192\u201d denotes convergence in probability. In large-O contests, we can use the result in"
+  },
+  {
+   "page": 40,
+   "text": "(25) by simply setting G(r\u2032) = F \u22121"
+  },
+  {
+   "page": 40,
+   "text": "1. Generate \u03b4 \u223cN(\u00b5\u03b4,\u03a3\u03b4) and (p,Wop) using Algorithm 1 (or the stacking variant of it) where p \u2236="
+  },
+  {
+   "page": 40,
+   "text": "(pQB,...,pD) and Wop = {wo}O"
+  },
+  {
+   "page": 40,
+   "text": "2. Compute Go \u2236= w\u22ba"
+  },
+  {
+   "page": 40,
+   "text": "o\u03b4 for o = 1,...,O."
+  },
+  {
+   "page": 40,
+   "text": "contests. These contests might refer to contests with values of O ranging from O = 500 to O = 5, 000."
+  },
+  {
+   "page": 41,
+   "text": "4. Set G(r\u2032) =\u0302 F \u22121"
+  },
+  {
+   "page": 41,
+   "text": "however. Consider for example the case where r\u2032 = O+N \u22121 (corresponding to the # 1 ranked opponent) in a"
+  },
+  {
+   "page": 41,
+   "text": "top-heavy contest with say 100,000 contestants. This corresponds to the quantile q = 1 \u221210\u22125 and according"
+  },
+  {
+   "page": 41,
+   "text": "We overcome this challenge as follows. We set O to a moderate value, e.g. O = 10,000, and then estimate"
+  },
+  {
+   "page": 41,
+   "text": "h=1 denote the output of Algorithm 5 and de\ufb01ne H \u2236= {(h,k) \u22361 \u2264h \u2264H, 1 \u2264k \u2264nh}. Note that"
+  },
+  {
+   "page": 41,
+   "text": "\u2223H\u2223= N. The expected reward of this wager allocation is \u2211(h,k)\u2208H \u00b5k"
+  },
+  {
+   "page": 41,
+   "text": "so that Hc \u2236= {(h,k) \u22361 \u2264h \u2264H, 1 \u2264k, (h,k) \u2209H}. By construction of our greedy algorithm (which follows"
+  },
+  {
+   "page": 41,
+   "text": "h\u2032 for all (h,k) \u2208H and for all (h\u2032,k\u2032) \u2208Hc."
+  },
+  {
+   "page": 41,
+   "text": "h=1 where \u2211H"
+  },
+  {
+   "page": 41,
+   "text": "h=1 nalt"
+  },
+  {
+   "page": 41,
+   "text": "h = N. De\ufb01ne Halt \u2236= {(h,k) \u22361 \u2264h \u2264"
+  },
+  {
+   "page": 41,
+   "text": "H, 1 \u2264k \u2264nalt"
+  },
+  {
+   "page": 41,
+   "text": "h } and note that Halt = H1 \u222aH2 where H1 \u2236= Halt \u2229H and H2 \u2236= Halt \u2229Hc. Since H1 \u2229H2 = \u2205the"
+  },
+  {
+   "page": 41,
+   "text": "(h,k)\u2208Halt"
+  },
+  {
+   "page": 41,
+   "text": "(h,k)\u2208H1"
+  },
+  {
+   "page": 41,
+   "text": "(h\u2032,k\u2032)\u2208H2"
+  },
+  {
+   "page": 41,
+   "text": "(h,k)\u2208H\u2216H1"
+  },
+  {
+   "page": 41,
+   "text": "(h\u2032,k\u2032)\u2208H2"
+  },
+  {
+   "page": 42,
+   "text": "the fact that \u2223H \u2216H1\u2223= \u2223H2\u2223. (To see that \u2223H \u2216H1\u2223= \u2223H2\u2223observe that \u2223H \u2216H1\u2223= N \u2212\u2223H1\u2223and H2 = Halt \u2216H1"
+  },
+  {
+   "page": 42,
+   "text": "so that \u2223H2\u2223= \u2223Halt \u2216H1\u2223= N \u2212\u2223H1\u2223.) The result now follows."
+  },
+  {
+   "page": 42,
+   "text": "De\ufb01nition B.1. Let \u2126be a \ufb01nite set and suppose f \u22362\u2126\u2192R is a function where 2\u2126denotes the power set"
+  },
+  {
+   "page": 42,
+   "text": "of \u2126. Suppose f(X \u222a{x}) \u2212f(X) \u2265f(Y \u222a{x}) \u2212f(Y ) for every X, Y \u2286\u2126with X \u2286Y and every x \u2208\u2126."
+  },
+  {
+   "page": 42,
+   "text": "De\ufb01nition B.2. A f \u22362\u2126\u2192R is monotonic if f(X) \u2264f(Y ) whenever X \u2286Y ."
+  },
+  {
+   "page": 42,
+   "text": "be two arbitrary choices of our portfolios of team selections with W1 \u2286W2 \u2286W. Letting w \u2208W denote any"
+  },
+  {
+   "page": 42,
+   "text": "f(W1 \u222a{w}) \u2212f(W1) \u2265f(W2 \u222a{w}) \u2212f(W2)"
+  },
+  {
+   "page": 42,
+   "text": "of \u03bb in Table 4 in Appendix D for the top-heavy, double-up and quintuple-up contests of Section 6. We see"
+  },
+  {
+   "page": 42,
+   "text": "there that the top-heavy contests have a considerably higher value of \u03bb\u2217than the double-up and quintuple-up"
+  },
+  {
+   "page": 43,
+   "text": "the fantasy points total includes the covariance term \u22122w\u22ba\u03c3\u03b4,G(r\u2032"
+  },
+  {
+   "page": 43,
+   "text": "ability to estimate \u03c3\u03b4,G(r\u2032"
+  },
+  {
+   "page": 43,
+   "text": "Let \u03b1 denote the proportion of opponents that are skilled and suppose N = 1 so we just submit a single"
+  },
+  {
+   "page": 43,
+   "text": "\u03b1 = O + 1"
+  },
+  {
+   "page": 43,
+   "text": "\u03b1 for all \u03b1 \u2208[0,1] so that a skilled player should prefer WTA"
+  },
+  {
+   "page": 44,
+   "text": "Figure 10: Expected reward in double-up and WTA as a function of \u03b1 when there are O = 99 opponents. Clearly,"
+  },
+  {
+   "page": 44,
+   "text": "\u03b1 \u22650 for all \u03b1 and the di\ufb00erence is monotonically decreasing in \u03b1. Note the y-axis in Figure (a) is on a di\ufb00erent"
+  },
+  {
+   "page": 44,
+   "text": "We set Blb = 0.99B using a straightforward moment matching technique. In particular, we observed that"
+  },
+  {
+   "page": 44,
+   "text": "average budget usage was approximately 99.5%, which resulted in an estimate of Blb = 0.99B."
+  },
+  {
+   "page": 44,
+   "text": "We used \u03b3 = 6 for the strategic and benchmark models across all contests since we found this value of"
+  },
+  {
+   "page": 44,
+   "text": "P&L with respect to \u03b3 (around \u03b3 = 6) is relatively low in all contest types for both strategic and benchmark"
+  },
+  {
+   "page": 45,
+   "text": "portfolios. For instance, in the top-heavy contest with N = 50, the average weekly expected P&L (averaged"
+  },
+  {
+   "page": 45,
+   "text": "\u03b3t \u2208{5,6,7} that results in the maximum expected P&L in week t, then the average weekly expected P&L"
+  },
+  {
+   "page": 45,
+   "text": "changes to USD 358 (an increase of only 1). This indicates the robustness of setting \u03b3 = 6."
+  },
+  {
+   "page": 45,
+   "text": "contest-speci\ufb01c. For example, in the case of quintuple-up contests, a choice of \u039b = (0.00,0.01,...,0.05)"
+  },
+  {
+   "page": 45,
+   "text": "GHz Intel E5 processor cores. Each week, we \ufb01rst estimated the parameters \u00b5G(r\u2032), \u03c32"
+  },
+  {
+   "page": 45,
+   "text": "G(r\u2032) and \u03c3\u03b4,G(r\u2032) (as"
+  },
+  {
+   "page": 45,
+   "text": "\u03bb (see Algorithms 2 and 7) and the contest structure (double-up, quintuple-up or top-heavy). A typical BQP"
+  },
+  {
+   "page": 45,
+   "text": "the fact that the top-heavy contests have a higher value of \u03bb\u2217than the double-up and quintuple-up contests."
+  },
+  {
+   "page": 45,
+   "text": "from the optimal benchmark portfolio even if \u03bb\u2217= 0. There is no enforced stacking in the benchmark model for double-up and"
+  },
+  {
+   "page": 45,
+   "text": "so if \u03bb\u2217= 0 for the strategic double-up model, then the two entries will coincide and have same expected fantasy points."
+  },
+  {
+   "page": 47,
+   "text": "perspective, the budget that was available for entry was set by the contest organizers at B = 60,000."
+  },
+  {
+   "page": 49,
+   "text": "t=1 where T = 17 was the number"
+  },
+  {
+   "page": 49,
+   "text": "t=1 . Consider now"
+  },
+  {
+   "page": 49,
+   "text": "week t with pQB,t = {pk"
+  },
+  {
+   "page": 49,
+   "text": "k=1 and note that \u2211"
+  },
+  {
+   "page": 49,
+   "text": "QB,t = 1. If there were O opponents in a given contest"
+  },
+  {
+   "page": 49,
+   "text": "marginal in week t. Since CQB,t is a subset of {1,...,PQB}, it follows that \u2211k\u2208CQB,t pk"
+  },
+  {
+   "page": 49,
+   "text": "QB,t \u22641. Typical values"
+  },
+  {
+   "page": 49,
+   "text": "of \u2211k\u2208CQB,t pk"
+  },
+  {
+   "page": 49,
+   "text": "We de\ufb01ned the vector of collected marginals for week t as \u02c6pQB,t \u2236= [pk"
+  },
+  {
+   "page": 49,
+   "text": "QB,t]k\u2208CQB,t and the corresponding"
+  },
+  {
+   "page": 49,
+   "text": "vector of FantasyPros estimates \u02c6fQB,t \u2236= [fk"
+  },
+  {
+   "page": 49,
+   "text": "QB,t]k\u2208CQB,t. Both of these vectors are then re-scaled so that they"
+  },
+  {
+   "page": 49,
+   "text": "sum to 1. We similarly de\ufb01ne \u02c6cQB,t \u2236= [ck"
+  },
+  {
+   "page": 49,
+   "text": "QB,t]k\u2208CQB,t and \u02c6\u00b5QB,t \u2236= [\u00b5k"
+  },
+  {
+   "page": 49,
+   "text": "QB,t]k\u2208CQB,t and then use these features"
+  },
+  {
+   "page": 49,
+   "text": "collection procedure might introduce some bias in the estimation of \u03b2 QB, we expect this to be a second"
+  },
+  {
+   "page": 49,
+   "text": "order e\ufb00ect as \u2211k\u2208CQB,t pk"
+  },
+  {
+   "page": 49,
+   "text": "QB,t and \u2211k\u2208CQB,t \u02c6fQB,t were (before scaling) always close to 1. That said, further"
+  },
+  {
+   "page": 49,
+   "text": "For each of the 2,000 posterior samples of \u03b2, we generated a sample of all of the positional marginals using"
+  },
+  {
+   "page": 50,
+   "text": "As before, we will use the QB position to explain our procedure. There were T = 17 weeks and for each"
+  },
+  {
+   "page": 50,
+   "text": "week t, there were PQB,t QBs available for selection. Hence there were \u2211T"
+  },
+  {
+   "page": 50,
+   "text": "t=1 PQB,t QB \u201cinstances\u201d in total and"
+  },
+  {
+   "page": 50,
+   "text": "assign it the value 0. The summary statistic is then the average of these binary indicators over all \u2211T"
+  },
+  {
+   "page": 50,
+   "text": "t=1 PQB,t"
+  },
+  {
+   "page": 53,
+   "text": "weeks and use it to generate posterior samples of \u03b2. We then compute the log-likelihood on the data for the"
+  }
+ ],
+ "tables": [
+  {
+   "page": 3,
+   "caption": "Figure 1: Fantasy sports in the news."
+  },
+  {
+   "page": 23,
+   "caption": "Figure 2 display the cumulative realized P&L for both models across the three contest structures during the"
+  },
+  {
+   "page": 24,
+   "caption": "Figure 3 displays the in-model P&L distribution for the diversi\ufb01cation strategy from Section 5.2 for both"
+  },
+  {
+   "page": 25,
+   "caption": "Table 1: Cumulative realized dollar P&L for the strategic and benchmark models across the three contest struc-"
+  },
+  {
+   "page": 25,
+   "caption": "Figure 2: Cumulative realized dollar P&L for the strategic and benchmark models across the three contest structures"
+  },
+  {
+   "page": 26,
+   "caption": "Figure 3: P&L distribution for the diversi\ufb01cation strategy for the strategic and benchmark portfolios for week 10"
+  },
+  {
+   "page": 26,
+   "caption": "Figure 4 is similar to Figure 3 except it is based upon using the replication strategy from Section 4.3"
+  },
+  {
+   "page": 26,
+   "caption": "Figure 5 displays the realized and expected P&Ls. For both strategic and benchmark models and all"
+  },
+  {
+   "page": 27,
+   "caption": "Figure 4: P&L distribution for the replication strategy for the strategic and benchmark portfolios for week 10 contests"
+  },
+  {
+   "page": 27,
+   "caption": "Figure 5: Predicted and realized cumulative P&L for the strategic and benchmark models across the three contest"
+  },
+  {
+   "page": 28,
+   "caption": "Figure 6: Predicted and realized QB ownerships (pQB) for week 10 contests of the 2017 NFL season."
+  },
+  {
+   "page": 30,
+   "caption": "Figure 7: Highlighting instances where the Dirichlet regression either under-predicted or over-predicted ownerships of"
+  },
+  {
+   "page": 30,
+   "caption": "Figure 8: Predicted and realized portfolio points total of various opponent ranks for (a) the top-heavy contest in week"
+  },
+  {
+   "page": 33,
+   "caption": "Figure 9: Weekly expected dollar P&L for the strategic model (N = 50) with and without inside information p in the"
+  },
+  {
+   "page": 35,
+   "caption": "Table 2: Total expected dollar P&L (over 17 weeks), average weekly Sortino ratio and average weekly probability of"
+  },
+  {
+   "page": 44,
+   "caption": "Figure 10: Expected reward in double-up and WTA as a function of \u03b1 when there are O = 99 opponents. Clearly,"
+  },
+  {
+   "page": 45,
+   "caption": "Table 5 below shows the same results as Table 4 except this time for the benchmark portfolios. It is"
+  },
+  {
+   "page": 46,
+   "caption": "Table 3: Performance of each week\u2019s best realized entry for the strategic and benchmark models corresponding to the"
+  },
+  {
+   "page": 46,
+   "caption": "Table 4: Various statistics of interest for the ex-ante optimal entry w\u2217"
+  },
+  {
+   "page": 47,
+   "caption": "Table 5: Mean fantasy points and its standard deviation for the \ufb01rst optimal entry w\u2217"
+  },
+  {
+   "page": 48,
+   "caption": "Table 6: Characteristics of the QB picked by the best performing entry of the strategic and benchmark models in the"
+  },
+  {
+   "page": 50,
+   "caption": "Figure 11: Screenshot of a web-page from FanDuel.com when we click on an opponent lineup. The lineup has 9"
+  },
+  {
+   "page": 51,
+   "caption": "Table 7: Posterior predictive test summary statistic for each variation (denoted by V1, V2, and V3) of the Dirichlet"
+  },
+  {
+   "page": 51,
+   "caption": "Table 9. In contrast, we can see from Figure 6 that we had no di\ufb03culty in predicting the popularity of the"
+  },
+  {
+   "page": 52,
+   "caption": "Table 8: Bayesian p-values for the test statistic \u201cmost-picked athlete\u201d for each variation of the Dirichlet regression"
+  },
+  {
+   "page": 52,
+   "caption": "Table 9: Bayesian p-values for the test statistic \u201cmost-picked athlete\u201d for each variation of the Dirichlet regression"
+  },
+  {
+   "page": 53,
+   "caption": "Table 10: Comparing the three variations of the Dirichlet regression model using normalized cross-validation scores"
+  }
+ ],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 299
+  },
+  {
+   "page": 2,
+   "words": 766
+  },
+  {
+   "page": 3,
+   "words": 432
+  },
+  {
+   "page": 4,
+   "words": 794
+  },
+  {
+   "page": 5,
+   "words": 626
+  },
+  {
+   "page": 6,
+   "words": 677
+  },
+  {
+   "page": 7,
+   "words": 744
+  },
+  {
+   "page": 8,
+   "words": 524
+  },
+  {
+   "page": 9,
+   "words": 625
+  },
+  {
+   "page": 10,
+   "words": 683
+  },
+  {
+   "page": 11,
+   "words": 325
+  },
+  {
+   "page": 12,
+   "words": 543
+  },
+  {
+   "page": 13,
+   "words": 607
+  },
+  {
+   "page": 14,
+   "words": 675
+  },
+  {
+   "page": 15,
+   "words": 664
+  },
+  {
+   "page": 16,
+   "words": 686
+  },
+  {
+   "page": 17,
+   "words": 593
+  },
+  {
+   "page": 18,
+   "words": 632
+  },
+  {
+   "page": 19,
+   "words": 813
+  },
+  {
+   "page": 20,
+   "words": 712
+  },
+  {
+   "page": 21,
+   "words": 595
+  },
+  {
+   "page": 22,
+   "words": 651
+  },
+  {
+   "page": 23,
+   "words": 722
+  },
+  {
+   "page": 24,
+   "words": 824
+  },
+  {
+   "page": 25,
+   "words": 464
+  },
+  {
+   "page": 26,
+   "words": 635
+  },
+  {
+   "page": 27,
+   "words": 483
+  },
+  {
+   "page": 28,
+   "words": 601
+  },
+  {
+   "page": 29,
+   "words": 797
+  },
+  {
+   "page": 30,
+   "words": 458
+  },
+  {
+   "page": 31,
+   "words": 627
+  },
+  {
+   "page": 32,
+   "words": 718
+  },
+  {
+   "page": 33,
+   "words": 505
+  },
+  {
+   "page": 34,
+   "words": 812
+  },
+  {
+   "page": 35,
+   "words": 712
+  },
+  {
+   "page": 36,
+   "words": 342
+  },
+  {
+   "page": 37,
+   "words": 278
+  },
+  {
+   "page": 38,
+   "words": 300
+  },
+  {
+   "page": 39,
+   "words": 159
+  },
+  {
+   "page": 40,
+   "words": 611
+  },
+  {
+   "page": 41,
+   "words": 624
+  },
+  {
+   "page": 42,
+   "words": 606
+  },
+  {
+   "page": 43,
+   "words": 699
+  },
+  {
+   "page": 44,
+   "words": 652
+  },
+  {
+   "page": 45,
+   "words": 803
+  },
+  {
+   "page": 46,
+   "words": 446
+  },
+  {
+   "page": 47,
+   "words": 677
+  },
+  {
+   "page": 48,
+   "words": 691
+  },
+  {
+   "page": 49,
+   "words": 725
+  },
+  {
+   "page": 50,
+   "words": 280
+  },
+  {
+   "page": 51,
+   "words": 766
+  },
+  {
+   "page": 52,
+   "words": 435
+  },
+  {
+   "page": 53,
+   "words": 312
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:23:04.804204+00:00"
+}

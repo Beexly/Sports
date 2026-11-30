@@ -1,6 +1,10 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
+<<<<<<< Updated upstream
   "generated_at_utc": "2026-11-29T20:43:40Z",
+=======
+  "generated_at_utc": "2026-11-30T02:11:30Z",
+>>>>>>> Stashed changes
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
@@ -34,8 +38,13 @@
         "KEY_INACTIVE_EXPOSURE:7"
       ],
       "details": {
+<<<<<<< Updated upstream
         "source": "live_espn_summary",
         "age_minutes": 0.0,
+=======
+        "source": "local_snapshot:stage0_truth_s2026_w12.json",
+        "age_minutes": 563.27,
+>>>>>>> Stashed changes
         "max_allowed_minutes": 1440.0,
         "matchups_checked": 2,
         "key_out_alerts": [
@@ -95,7 +104,39 @@
         "demoted_to_pass": [],
         "receipts": [
           {
+<<<<<<< Updated upstream
             "pickId": "w12_sun_2026_12_lv_cle_prop",
+=======
+            "pickId": "w12_sun_2026_12_sea_sf_total",
+            "matchup": "SEA@SF",
+            "selection": "Under 41.5",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5866,
+            "ml_vs_spread_gap_pts": -1.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_no_cin_spread",
+            "matchup": "NO@CIN",
+            "selection": "CIN -9.5",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5816,
+            "ml_vs_spread_gap_pts": -4.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_lv_cle_spread",
+>>>>>>> Stashed changes
             "matchup": "LV@CLE",
             "selection": "Dylan Sampson Carries UNDER 5.5",
             "decision": "APPROVED",
@@ -112,6 +153,7 @@
             "matchup": "SEA@SF",
             "selection": "Deebo Samuel Sr. Rushing Yards OVER 8.5",
             "decision": "APPROVED",
+<<<<<<< Updated upstream
             "confidence_100": "58/100",
             "kelly_fraction": 0.0297,
             "coherence_status": "ALIGNED",
@@ -119,6 +161,32 @@
             "warnings": [],
             "effective_p_low_90": 0.5784,
             "ml_vs_spread_gap_pts": -1.0
+=======
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5866,
+            "ml_vs_spread_gap_pts": 2.5
+          },
+          {
+            "pickId": "w12_sun_2026_12_nyj_mia_total",
+            "matchup": "NYJ@MIA",
+            "selection": "Under 39.5",
+            "decision": "APPROVED",
+            "confidence_100": "57/100",
+            "kelly_fraction": 0.026,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5651,
+            "ml_vs_spread_gap_pts": 2.5
+>>>>>>> Stashed changes
           }
         ]
       }
@@ -285,5 +353,9 @@
       }
     }
   },
+<<<<<<< Updated upstream
   "gate_receipt_sha256": "d2110a65701bbb85a41bd0af96751e2f5381b94a66750b24d6db14c896e46b67"
+=======
+  "gate_receipt_sha256": "e151127f0aa4e05ffc1515b7c93f17421d252e29b29be47950b25dafe67ca0c9"
+>>>>>>> Stashed changes
 }

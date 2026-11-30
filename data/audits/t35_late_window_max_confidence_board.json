@@ -1,0 +1,413 @@
+{
+ "schema": "gse_late_window_max_confidence_board_v2",
+ "generated_at_utc": "2026-11-29T21:01:20.982553+00:00",
+ "basis": "fresh 10k runs (20:53Z) for game lines + 360 period/team-total evaluations + TD scorer probs; live DK lines 20:58Z",
+ "cleared": [
+  {
+   "game": "SEA_SF",
+   "play": "Under 41.5",
+   "odds": -116,
+   "prob": 0.6056,
+   "edge": 0.0914,
+   "conf": "72/100",
+   "units": 0.1499
+  },
+  {
+   "game": "LV_CLE",
+   "play": "CLE -6.0",
+   "odds": -110,
+   "prob": 0.5961,
+   "edge": 0.0961,
+   "conf": "72/100",
+   "units": 0.1576
+  },
+  {
+   "game": "LV_CLE",
+   "play": "Over 37.5",
+   "odds": -113,
+   "prob": 0.5596,
+   "edge": 0.052,
+   "conf": "68/100",
+   "units": 0.0852
+  },
+  {
+   "game": "LV_CLE",
+   "play": "CLE ML",
+   "odds": -253,
+   "prob": 0.7601,
+   "edge": 0.0712,
+   "conf": "72/100",
+   "units": 0.1167
+  },
+  {
+   "game": "CAR_TB",
+   "play": "CAR +3.0",
+   "odds": -107,
+   "prob": 0.5977,
+   "edge": 0.1032,
+   "conf": "72/100",
+   "units": 0.1692
+  },
+  {
+   "game": "CAR_TB",
+   "play": "Under 43.5",
+   "odds": -109,
+   "prob": 0.5536,
+   "edge": 0.0547,
+   "conf": "69/100",
+   "units": 0.0897
+  }
+ ],
+ "team_total_period": [
+  {
+   "game": "CAR@TB",
+   "period": "full_game",
+   "play": "TB TT Under 23.5",
+   "line": 23.5,
+   "prob": 0.6023,
+   "fair": 0.4933,
+   "edge": 0.109,
+   "ev": 0.176,
+   "odds": -105
+  },
+  {
+   "game": "SEA@SF",
+   "period": "full_game",
+   "play": "SEA TT Under 21.5",
+   "line": 21.5,
+   "prob": 0.6431,
+   "fair": 0.5459,
+   "edge": 0.0972,
+   "ev": 0.134,
+   "odds": -131
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1Q",
+   "play": "SF TT Under 6.5",
+   "line": 6.5,
+   "prob": 0.6601,
+   "fair": 0.5742,
+   "edge": 0.0858,
+   "ev": 0.1061,
+   "odds": -148
+  },
+  {
+   "game": "LV@CLE",
+   "period": "1Q",
+   "play": "LV TT Over 0.5",
+   "line": 0.5,
+   "prob": 0.6426,
+   "fair": 0.5707,
+   "edge": 0.0719,
+   "ev": 0.0828,
+   "odds": -146
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1H",
+   "play": "SEA TT Under 10.5",
+   "line": 10.5,
+   "prob": 0.6336,
+   "fair": 0.5722,
+   "edge": 0.0614,
+   "ev": 0.0706,
+   "odds": -145
+  },
+  {
+   "game": "CAR@TB",
+   "period": "1H",
+   "play": "CAR ML",
+   "line": 0.0,
+   "prob": 0.4847,
+   "fair": 0.4281,
+   "edge": 0.0566,
+   "ev": 0.1003,
+   "odds": 127
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1Q",
+   "play": "SEA TT Under 3.5",
+   "line": 3.5,
+   "prob": 0.6138,
+   "fair": 0.5602,
+   "edge": 0.0536,
+   "ev": 0.0553,
+   "odds": -139
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1Q",
+   "play": "SF -0.5",
+   "line": -0.5,
+   "prob": 0.4384,
+   "fair": 0.386,
+   "edge": 0.0524,
+   "ev": 0.096,
+   "odds": 150
+  },
+  {
+   "game": "LV@CLE",
+   "period": "1Q",
+   "play": "CLE -0.5",
+   "line": -0.5,
+   "prob": 0.51,
+   "fair": 0.4607,
+   "edge": 0.0493,
+   "ev": 0.071,
+   "odds": 110
+  },
+  {
+   "game": "CAR@TB",
+   "period": "1H",
+   "play": "TB TT Under 10.5",
+   "line": 10.5,
+   "prob": 0.5453,
+   "fair": 0.5,
+   "edge": 0.0453,
+   "ev": 0.055,
+   "odds": -107
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1H",
+   "play": "Under 23.5",
+   "line": 23.5,
+   "prob": 0.6573,
+   "fair": 0.6121,
+   "edge": 0.0452,
+   "ev": 0.0373,
+   "odds": -173
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1H",
+   "play": "SF ML",
+   "line": 0.0,
+   "prob": 0.5338,
+   "fair": 0.4908,
+   "edge": 0.043,
+   "ev": 0.0572,
+   "odds": -102
+  },
+  {
+   "game": "LV@CLE",
+   "period": "1Q",
+   "play": "Over 7.5",
+   "line": 7.5,
+   "prob": 0.4634,
+   "fair": 0.4217,
+   "edge": 0.0418,
+   "ev": 0.0566,
+   "odds": 128
+  },
+  {
+   "game": "LV@CLE",
+   "period": "1H",
+   "play": "CLE TT Over 10.5",
+   "line": 10.5,
+   "prob": 0.5043,
+   "fair": 0.4648,
+   "edge": 0.0395,
+   "ev": 0.0489,
+   "odds": 108
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1H",
+   "play": "SF TT Under 13.5",
+   "line": 13.5,
+   "prob": 0.6959,
+   "fair": 0.6581,
+   "edge": 0.0378,
+   "ev": 0.0196,
+   "odds": -215
+  },
+  {
+   "game": "CAR@TB",
+   "period": "1Q",
+   "play": "CAR ML",
+   "line": 0.0,
+   "prob": 0.4869,
+   "fair": 0.4498,
+   "edge": 0.0371,
+   "ev": 0.0468,
+   "odds": 115
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1Q",
+   "play": "Under 9.5",
+   "line": 9.5,
+   "prob": 0.5998,
+   "fair": 0.5646,
+   "edge": 0.0352,
+   "ev": 0.0223,
+   "odds": -142
+  },
+  {
+   "game": "CAR@TB",
+   "period": "1Q",
+   "play": "TB TT Under 3.5",
+   "line": 3.5,
+   "prob": 0.5369,
+   "fair": 0.5022,
+   "edge": 0.0346,
+   "ev": 0.0294,
+   "odds": -109
+  },
+  {
+   "game": "CAR@TB",
+   "period": "1H",
+   "play": "CAR +0.5",
+   "line": 0.5,
+   "prob": 0.5107,
+   "fair": 0.4762,
+   "edge": 0.0345,
+   "ev": 0.0418,
+   "odds": 104
+  },
+  {
+   "game": "LV@CLE",
+   "period": "full_game",
+   "play": "LV TT Under 17.5",
+   "line": 17.5,
+   "prob": 0.6233,
+   "fair": 0.5896,
+   "edge": 0.0337,
+   "ev": 0.0153,
+   "odds": -159
+  },
+  {
+   "game": "SEA@SF",
+   "period": "1H",
+   "play": "SF +0.5",
+   "line": 0.5,
+   "prob": 0.5684,
+   "fair": 0.5355,
+   "edge": 0.0329,
+   "ev": 0.0305,
+   "odds": -123
+  },
+  {
+   "game": "LV@CLE",
+   "period": "1H",
+   "play": "LV TT Under 8.5",
+   "line": 8.5,
+   "prob": 0.6014,
+   "fair": 0.5686,
+   "edge": 0.0327,
+   "ev": 0.0219,
+   "odds": -143
+  },
+  {
+   "game": "CAR@TB",
+   "period": "1Q",
+   "play": "Over 7.5",
+   "line": 7.5,
+   "prob": 0.5126,
+   "fair": 0.4812,
+   "edge": 0.0314,
+   "ev": 0.0252,
+   "odds": 100
+  },
+  {
+   "game": "LV@CLE",
+   "period": "1H",
+   "play": "CLE ML",
+   "line": 0.0,
+   "prob": 0.6797,
+   "fair": 0.649,
+   "edge": 0.0307,
+   "ev": 0.0146,
+   "odds": -203
+  }
+ ],
+ "td_model_only": [
+  {
+   "game": "SEA_SF",
+   "player": "Christian McCaffrey",
+   "atd": 0.5771,
+   "two": 0.1948,
+   "first": 0.19
+  },
+  {
+   "game": "SEA_SF",
+   "player": "Jaxon Smith-Njigba",
+   "atd": 0.5171,
+   "two": 0.1402,
+   "first": 0.1702
+  },
+  {
+   "game": "SEA_SF",
+   "player": "Deebo Samuel Sr.",
+   "atd": 0.316,
+   "two": 0.0466,
+   "first": 0.104
+  },
+  {
+   "game": "SEA_SF",
+   "player": "George Kittle",
+   "atd": 0.255,
+   "two": 0.0311,
+   "first": 0.0839
+  },
+  {
+   "game": "LV_CLE",
+   "player": "Harold Fannin Jr.",
+   "atd": 0.36,
+   "two": 0.0626,
+   "first": 0.1254
+  },
+  {
+   "game": "LV_CLE",
+   "player": "Quinshon Judkins",
+   "atd": 0.339,
+   "two": 0.0562,
+   "first": 0.1181
+  },
+  {
+   "game": "LV_CLE",
+   "player": "Denzel Boston",
+   "atd": 0.251,
+   "two": 0.0284,
+   "first": 0.0874
+  },
+  {
+   "game": "LV_CLE",
+   "player": "Brock Bowers",
+   "atd": 0.1987,
+   "two": 0.0207,
+   "first": 0.0692
+  },
+  {
+   "game": "CAR_TB",
+   "player": "Chuba Hubbard",
+   "atd": 0.4611,
+   "two": 0.1178,
+   "first": 0.1557
+  },
+  {
+   "game": "CAR_TB",
+   "player": "Bucky Irving",
+   "atd": 0.4553,
+   "two": 0.117,
+   "first": 0.1537
+  },
+  {
+   "game": "CAR_TB",
+   "player": "Emeka Egbuka",
+   "atd": 0.2646,
+   "two": 0.0343,
+   "first": 0.0893
+  },
+  {
+   "game": "CAR_TB",
+   "player": "Darren Waller",
+   "atd": 0.2573,
+   "two": 0.0293,
+   "first": 0.0869
+  }
+ ]
+}

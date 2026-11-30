@@ -1,0 +1,943 @@
+{
+ "schema": "gse_data_tests_v1",
+ "canon_coverage": {
+  "total": 99,
+  "missing": 0,
+  "rows": [
+   {
+    "primitive": "de-lifecycle-stages",
+    "layer": "lifecycle",
+    "severity": "error",
+    "enforcement": "scripts/ops/autonomous_pregame_board.py \u2014 board artifacts carry stage fields; calibration maps declare stage=transformat",
+    "token": "scripts/ops/autonomous_pregame_board.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-undercurrents",
+    "layer": "lifecycle",
+    "severity": "warn",
+    "enforcement": "docs/strategy/LEARNINGS-2026-11-30.md \u2014 docs/strategy/LEARNINGS; PR template intent line",
+    "token": "docs/strategy/LEARNINGS-2026-11-30.md",
+    "exists": true
+   },
+   {
+    "primitive": "de-immutable-source",
+    "layer": "lifecycle",
+    "severity": "error",
+    "enforcement": "data/engine/ \u2014 gse_data_tests snapshot test; filename timestamp convention",
+    "token": "data/engine/",
+    "exists": true
+   },
+   {
+    "primitive": "de-idempotent-writes",
+    "layer": "ops",
+    "severity": "error",
+    "enforcement": "scripts/ops/ingest_card_to_picks.py \u2014 scripts/ops/ingest_card_to_picks.py ON CONFLICT (gameId,pickType); gse_data_tests ",
+    "token": "scripts/ops/ingest_card_to_picks.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-reprocessable",
+    "layer": "ops",
+    "severity": "warn",
+    "enforcement": "scripts/ops/sim_seed_sweep.py \u2014 scripts/ops/sim_seed_sweep.py; cached box scores",
+    "token": "scripts/ops/sim_seed_sweep.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-schema-evolution",
+    "layer": "lifecycle",
+    "severity": "error",
+    "enforcement": "docs/contracts/board_artifact.md \u2014 schema fields on every artifact; entrypoints read .get() with defaults",
+    "token": "docs/contracts/board_artifact.md",
+    "exists": true
+   },
+   {
+    "primitive": "de-data-contracts",
+    "layer": "quality",
+    "severity": "warn",
+    "enforcement": "docs/contracts/ \u2014 docs/contracts/*.md; gse_data_tests not_null set",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "de-serving-latency",
+    "layer": "lifecycle",
+    "severity": "warn",
+    "enforcement": "data/ev/live_ev_board.json \u2014 autonomous_pregame_board window; live_ev_board separate path",
+    "token": "data/ev/live_ev_board.json",
+    "exists": true
+   },
+   {
+    "primitive": "de-five-tests",
+    "layer": "quality",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py \u2014 scripts/data/gse_data_tests.py (13 tests)",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-freshness-sla",
+    "layer": "quality",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py \u2014 games_freshness test; stale stage0 flagged in LEARNINGS",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-tests-fail-closed",
+    "layer": "quality",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py \u2014 gse_data_tests returns 1 on failure",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-anomaly-detection",
+    "layer": "quality",
+    "severity": "warn",
+    "enforcement": "scripts/ops/build_board_from_dk_live.py \u2014 price_provenance blocks on boards; 13,185-market counts recorded",
+    "token": "scripts/ops/build_board_from_dk_live.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-lineage",
+    "layer": "quality",
+    "severity": "error",
+    "enforcement": "data/engine/connected_workflow_dossier_sea_sf_week12.json \u2014 stage receipt parent_sha256 chain; merkle root on card",
+    "token": "data/engine/connected_workflow_dossier_sea_sf_week12.json",
+    "exists": true
+   },
+   {
+    "primitive": "de-layering",
+    "layer": "transform",
+    "severity": "error",
+    "enforcement": "scripts/ops/gse_connected_game_workflow.py \u2014 gse_connected_game_workflow stage ordering; dossier receipts",
+    "token": "scripts/ops/gse_connected_game_workflow.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-materialization-choice",
+    "layer": "transform",
+    "severity": "warn",
+    "enforcement": "data/engine/ \u2014 artifact size policy; pairs builder appends",
+    "token": "data/engine/",
+    "exists": true
+   },
+   {
+    "primitive": "de-incremental-strategy",
+    "layer": "transform",
+    "severity": "warn",
+    "enforcement": "scripts/ops/build_prop_calibration_pairs.py \u2014 build_prop_calibration_pairs.py watermark",
+    "token": "scripts/ops/build_prop_calibration_pairs.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-snapshots-scd2",
+    "layer": "transform",
+    "severity": "error",
+    "enforcement": "scripts/ops/ingest_card_to_picks.py \u2014 picks_snapshot table + trigger or app-level writer",
+    "token": "scripts/ops/ingest_card_to_picks.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-exposures",
+    "layer": "transform",
+    "severity": "warn",
+    "enforcement": "docs/contracts/ \u2014 docs/contracts consumer lists",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "de-columnar-parquet",
+    "layer": "storage",
+    "severity": "warn",
+    "enforcement": "data/engine/prop_calibration_boxscores/ \u2014 duckdb queries over parquet; cache dir",
+    "token": "data/engine/prop_calibration_boxscores/",
+    "exists": true
+   },
+   {
+    "primitive": "de-partition-pruning",
+    "layer": "storage",
+    "severity": "warn",
+    "enforcement": "data/engine/ \u2014 odds archive layout",
+    "token": "data/engine/",
+    "exists": true
+   },
+   {
+    "primitive": "de-small-files",
+    "layer": "storage",
+    "severity": "warn",
+    "enforcement": "data/engine/ \u2014 compaction step before publish",
+    "token": "data/engine/",
+    "exists": true
+   },
+   {
+    "primitive": "de-micro-partitions",
+    "layer": "storage",
+    "severity": "warn",
+    "enforcement": "data/engine/ \u2014 ORDER BY on parquet write",
+    "token": "data/engine/",
+    "exists": true
+   },
+   {
+    "primitive": "de-time-travel",
+    "layer": "storage",
+    "severity": "warn",
+    "enforcement": "data/audits/full_workflow/ \u2014 timestamped artifact naming",
+    "token": "data/audits/full_workflow/",
+    "exists": true
+   },
+   {
+    "primitive": "de-broadcast-join",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/build_prop_calibration_pairs.py \u2014 pandas/duckdb merge on small dims",
+    "token": "scripts/ops/build_prop_calibration_pairs.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-skew",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/build_prop_calibration.py \u2014 two-stage aggregation in calibration builders",
+    "token": "scripts/ops/build_prop_calibration.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-aqe",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/autonomous_pregame_board.py \u2014 n_sims and batch sizing by candidate count",
+    "token": "scripts/ops/autonomous_pregame_board.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-catalyst",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py \u2014 vectorized sim; duckdb SQL for archives",
+    "token": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-lazy-eval",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/autonomous_pregame_board.py \u2014 build vs write separation in artifact builders",
+    "token": "scripts/ops/autonomous_pregame_board.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-caching",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/gse_connected_game_workflow.py \u2014 _STAGE3_4_EMPIRICAL_VECTORS_CACHE",
+    "token": "scripts/ops/gse_connected_game_workflow.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-determinism",
+    "layer": "compute",
+    "severity": "error",
+    "enforcement": "scripts/ops/sim_seed_sweep.py \u2014 sim_seed_sweep.py",
+    "token": "scripts/ops/sim_seed_sweep.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-orchestration-idempotent",
+    "layer": "ops",
+    "severity": "error",
+    "enforcement": "scripts/ops/autonomous_pregame_board.py \u2014 autonomous_pregame_board ledger + PID lock",
+    "token": "scripts/ops/autonomous_pregame_board.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-observability",
+    "layer": "ops",
+    "severity": "error",
+    "enforcement": "data/audits/auto_pregame/ledger.jsonl \u2014 ledger.jsonl; cron runs history",
+    "token": "data/audits/auto_pregame/ledger.jsonl",
+    "exists": true
+   },
+   {
+    "primitive": "de-cost-awareness",
+    "layer": "ops",
+    "severity": "warn",
+    "enforcement": "data/engine/jev_full_game_spine_lv_cle_week12.json \u2014 usage.total_cost_usd in spine; duckdb pushdown",
+    "token": "data/engine/jev_full_game_spine_lv_cle_week12.json",
+    "exists": true
+   },
+   {
+    "primitive": "de-ci-on-data",
+    "layer": "ops",
+    "severity": "error",
+    "enforcement": "scripts/ops/ingest_card_to_picks.py \u2014 Neon bridge-test branch; ingest_card_to_picks --branch",
+    "token": "scripts/ops/ingest_card_to_picks.py",
+    "exists": true
+   },
+   {
+    "primitive": "de-promote-explicitly",
+    "layer": "ops",
+    "severity": "error",
+    "enforcement": "scripts/ops/ingest_card_to_picks.py \u2014 bridge default branch=main but dev-first workflow documented",
+    "token": "scripts/ops/ingest_card_to_picks.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-four-step",
+    "layer": "model",
+    "severity": "error",
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "dim-declare-grain",
+    "layer": "model",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-conformed",
+    "layer": "model",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-surrogate-keys",
+    "layer": "model",
+    "severity": "warn",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-default-member",
+    "layer": "model",
+    "severity": "warn",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-nulls-in-facts",
+    "layer": "model",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-conformed-facts",
+    "layer": "model",
+    "severity": "error",
+    "enforcement": "docs/contracts/calibration_pairs.md",
+    "token": "docs/contracts/calibration_pairs.md",
+    "exists": true
+   },
+   {
+    "primitive": "dim-bus-matrix",
+    "layer": "model",
+    "severity": "warn",
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "dim-factless",
+    "layer": "model",
+    "severity": "warn",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "dim-snapshot-types",
+    "layer": "model",
+    "severity": "error",
+    "enforcement": "scripts/ops/ingest_card_to_picks.py",
+    "token": "scripts/ops/ingest_card_to_picks.py",
+    "exists": true
+   },
+   {
+    "primitive": "arch-fitness-functions",
+    "layer": "arch",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "arch-last-responsible-moment",
+    "layer": "arch",
+    "severity": "warn",
+    "enforcement": "docs/strategy/repo-vetting-2026-11-30.md",
+    "token": "docs/strategy/repo-vetting-2026-11-30.md",
+    "exists": true
+   },
+   {
+    "primitive": "arch-coupling-dimensions",
+    "layer": "arch",
+    "severity": "warn",
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "arch-monolith-vs-mesh",
+    "layer": "arch",
+    "severity": "warn",
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "eng-one-thing-versioning",
+    "layer": "eng",
+    "severity": "error",
+    "enforcement": "docs/strategy/LEARNINGS-2026-11-30.md",
+    "token": "docs/strategy/LEARNINGS-2026-11-30.md",
+    "exists": true
+   },
+   {
+    "primitive": "eng-small-batches",
+    "layer": "eng",
+    "severity": "warn",
+    "enforcement": "scripts/ops/autonomous_pregame_board.py",
+    "token": "scripts/ops/autonomous_pregame_board.py",
+    "exists": true
+   },
+   {
+    "primitive": "pandas-vectorise",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/build_prop_calibration.py",
+    "token": "scripts/ops/build_prop_calibration.py",
+    "exists": true
+   },
+   {
+    "primitive": "pandas-dtype-discipline",
+    "layer": "compute",
+    "severity": "warn",
+    "enforcement": "scripts/ops/build_prop_calibration_pairs.py",
+    "token": "scripts/ops/build_prop_calibration_pairs.py",
+    "exists": true
+   },
+   {
+    "primitive": "iceberg-hidden-partitioning",
+    "layer": "storage",
+    "severity": "warn",
+    "enforcement": "docs/contracts/board_artifact.md",
+    "token": "docs/contracts/board_artifact.md",
+    "exists": true
+   },
+   {
+    "primitive": "iceberg-snapshots",
+    "layer": "storage",
+    "severity": "error",
+    "enforcement": "data/audits/full_workflow/",
+    "token": "data/audits/full_workflow/",
+    "exists": true
+   },
+   {
+    "primitive": "lakehouse-medallion",
+    "layer": "arch",
+    "severity": "error",
+    "enforcement": "scripts/ops/gse_connected_game_workflow.py",
+    "token": "scripts/ops/gse_connected_game_workflow.py",
+    "exists": true
+   },
+   {
+    "primitive": "dataops-feedback-loop",
+    "layer": "ops",
+    "severity": "warn",
+    "enforcement": "data/audits/auto_pregame/ledger.jsonl",
+    "token": "data/audits/auto_pregame/ledger.jsonl",
+    "exists": true
+   },
+   {
+    "primitive": "dataops-automate-gates",
+    "layer": "ops",
+    "severity": "error",
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "k-scd-type3",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "k-semi-additive",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/calibration_pairs.md",
+    "token": "docs/contracts/calibration_pairs.md",
+    "exists": true
+   },
+   {
+    "primitive": "k-non-additive",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/calibration/corpus_derived_prop_gates.py",
+    "token": "scripts/calibration/corpus_derived_prop_gates.py",
+    "exists": true
+   },
+   {
+    "primitive": "k-role-playing",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/board_artifact.md",
+    "token": "docs/contracts/board_artifact.md",
+    "exists": true
+   },
+   {
+    "primitive": "k-outrigger",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "k-bridge-hierarchy",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "k-multivalued",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "k-shrunken",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "k-audit-dim",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "data/audits/auto_pregame/ledger.jsonl",
+    "token": "data/audits/auto_pregame/ledger.jsonl",
+    "exists": true
+   },
+   {
+    "primitive": "k-degenerate",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "k-etl-34",
+    "layer": "quality",
+    "severity": null,
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "k-bus-matrix-2",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "fde-batch-vs-stream",
+    "layer": "lifecycle",
+    "severity": null,
+    "enforcement": "data/ev/live_ev_board.json",
+    "token": "data/ev/live_ev_board.json",
+    "exists": true
+   },
+   {
+    "primitive": "fde-data-quality-islands",
+    "layer": "quality",
+    "severity": null,
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "hps-serialization",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "scripts/ops/gse_connected_game_workflow.py",
+    "token": "scripts/ops/gse_connected_game_workflow.py",
+    "exists": true
+   },
+   {
+    "primitive": "hps-partitioner",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "scripts/ops/build_prop_calibration.py",
+    "token": "scripts/ops/build_prop_calibration.py",
+    "exists": true
+   },
+   {
+    "primitive": "sdg-tungsten",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "intelligence/kernels/",
+    "token": "intelligence/kernels/",
+    "exists": true
+   },
+   {
+    "primitive": "sdg-join-strategy",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "scripts/ops/build_board_from_dk_live.py",
+    "token": "scripts/ops/build_board_from_dk_live.py",
+    "exists": true
+   },
+   {
+    "primitive": "mes-dynamic-partition-pruning",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "docs/contracts/board_artifact.md",
+    "token": "docs/contracts/board_artifact.md",
+    "exists": true
+   },
+   {
+    "primitive": "mes-spill",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "scripts/ops/sim_seed_sweep.py",
+    "token": "scripts/ops/sim_seed_sweep.py",
+    "exists": true
+   },
+   {
+    "primitive": "sde-clustering-depth",
+    "layer": "storage",
+    "severity": null,
+    "enforcement": "docs/contracts/board_artifact.md",
+    "token": "docs/contracts/board_artifact.md",
+    "exists": true
+   },
+   {
+    "primitive": "sde-warehouse-sizing",
+    "layer": "ops",
+    "severity": null,
+    "enforcement": "scripts/ops/run_game_full_workflow.py",
+    "token": "scripts/ops/run_game_full_workflow.py",
+    "exists": true
+   },
+   {
+    "primitive": "dbt-model-contracts",
+    "layer": "quality",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "dbt-unit-tests",
+    "layer": "quality",
+    "severity": null,
+    "enforcement": "tests/calibration/test_corpus_derived_prop_gates.py",
+    "token": "tests/calibration/test_corpus_derived_prop_gates.py",
+    "exists": true
+   },
+   {
+    "primitive": "dbt-exposures-2",
+    "layer": "transform",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "evo-fitness-budget",
+    "layer": "arch",
+    "severity": null,
+    "enforcement": "scripts/calibration/corpus_derived_prop_gates.py",
+    "token": "scripts/calibration/corpus_derived_prop_gates.py",
+    "exists": true
+   },
+   {
+    "primitive": "dec-data-mesh-2",
+    "layer": "arch",
+    "severity": null,
+    "enforcement": "docs/contracts/",
+    "token": "docs/contracts/",
+    "exists": true
+   },
+   {
+    "primitive": "n97-boring-tech",
+    "layer": "eng",
+    "severity": null,
+    "enforcement": "docs/strategy/repo-vetting-2026-11-30.md",
+    "token": "docs/strategy/repo-vetting-2026-11-30.md",
+    "exists": true
+   },
+   {
+    "primitive": "pan-memory-chunking",
+    "layer": "compute",
+    "severity": null,
+    "enforcement": "scripts/ops/build_prop_calibration.py",
+    "token": "scripts/ops/build_prop_calibration.py",
+    "exists": true
+   },
+   {
+    "primitive": "ice-partition-evolution",
+    "layer": "storage",
+    "severity": null,
+    "enforcement": "docs/contracts/board_artifact.md",
+    "token": "docs/contracts/board_artifact.md",
+    "exists": true
+   },
+   {
+    "primitive": "ice-row-level-deletes",
+    "layer": "storage",
+    "severity": null,
+    "enforcement": "scripts/ops/ingest_card_to_picks.py",
+    "token": "scripts/ops/ingest_card_to_picks.py",
+    "exists": true
+   },
+   {
+    "primitive": "lak-time-travel-debug",
+    "layer": "ops",
+    "severity": null,
+    "enforcement": "data/audits/full_workflow/",
+    "token": "data/audits/full_workflow/",
+    "exists": true
+   },
+   {
+    "primitive": "ops-value-stream",
+    "layer": "ops",
+    "severity": null,
+    "enforcement": "data/audits/auto_pregame/ledger.jsonl",
+    "token": "data/audits/auto_pregame/ledger.jsonl",
+    "exists": true
+   },
+   {
+    "primitive": "ops-slo-error-budget",
+    "layer": "ops",
+    "severity": null,
+    "enforcement": "scripts/data/gse_data_tests.py",
+    "token": "scripts/data/gse_data_tests.py",
+    "exists": true
+   },
+   {
+    "primitive": "fam-count-volume",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/calibration/corpus_derived_prop_gates.py",
+    "token": "scripts/calibration/corpus_derived_prop_gates.py",
+    "exists": true
+   },
+   {
+    "primitive": "fam-yardage-dispersion",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/calibration/corpus_derived_prop_gates.py",
+    "token": "scripts/calibration/corpus_derived_prop_gates.py",
+    "exists": true
+   },
+   {
+    "primitive": "fam-reception-variance",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/calibration/corpus_derived_prop_gates.py",
+    "token": "scripts/calibration/corpus_derived_prop_gates.py",
+    "exists": true
+   },
+   {
+    "primitive": "fam-td-lottery",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "data/calibration/prop_family_calibration_heads_2026.json",
+    "token": "data/calibration/prop_family_calibration_heads_2026.json",
+    "exists": true
+   },
+   {
+    "primitive": "fam-idp-depth",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "scripts/ops/eval_period_families.py",
+    "token": "scripts/ops/eval_period_families.py",
+    "exists": true
+   },
+   {
+    "primitive": "fam-kicker-low-volume",
+    "layer": "model",
+    "severity": null,
+    "enforcement": "data/calibration/prop_family_calibration_heads_2026.json",
+    "token": "data/calibration/prop_family_calibration_heads_2026.json",
+    "exists": true
+   },
+   {
+    "primitive": "ls-no-longer-available",
+    "layer": "reference",
+    "severity": null,
+    "enforcement": "docs/strategy/corpus-canon-2026-11-30.md",
+    "token": "docs/strategy/corpus-canon-2026-11-30.md",
+    "exists": true
+   }
+  ]
+ },
+ "generated_at_utc": "2026-11-30T02:32:29.540345+00:00",
+ "branch": "main",
+ "total": 17,
+ "failures": 0,
+ "results": [
+  {
+   "test": "picks_unique_id",
+   "kind": "unique",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "picks.id must be unique"
+  },
+  {
+   "test": "picks_not_null_line",
+   "kind": "not_null",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "picks.line is NOT NULL; a null line makes a pick ungradable"
+  },
+  {
+   "test": "picks_not_null_confidence",
+   "kind": "not_null",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "picks.confidence is NOT NULL"
+  },
+  {
+   "test": "picks_not_null_reasoning",
+   "kind": "not_null",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "picks.reasoning is NOT NULL"
+  },
+  {
+   "test": "picks_unique_game_market",
+   "kind": "unique",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "picks carries UNIQUE (gameId, pickType)"
+  },
+  {
+   "test": "picks_relationships_games",
+   "kind": "relationships",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "every pick must resolve to a game"
+  },
+  {
+   "test": "picks_accepted_result",
+   "kind": "accepted_values",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "picks.result stays inside its enum"
+  },
+  {
+   "test": "games_unique_external_id",
+   "kind": "unique",
+   "status": "PASS",
+   "severity": "warn",
+   "detail": "clean",
+   "description": "games.externalId must be unique per fixture"
+  },
+  {
+   "test": "games_not_null_commence",
+   "kind": "not_null",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "a game without kickoff time cannot be settled"
+  },
+  {
+   "test": "games_freshness",
+   "kind": "freshness",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "latest=2026-11-30T02:31:14.201 age=00:00:54.664945",
+   "description": "live games must have been touched in the last 24h"
+  },
+  {
+   "test": "facts_not_null_dimension_keys",
+   "kind": "not_null",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "Kimball p78: a fact may have a null measure, never a null dimension key"
+  },
+  {
+   "test": "gate_decisions_not_null_game_key",
+   "kind": "not_null",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "factless fact rows must still carry the dimension key"
+  },
+  {
+   "test": "picks_snapshot_exists",
+   "kind": "unique",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "Kimball p46 + dbt snapshots: accumulating-snapshot facts must keep history"
+  },
+  {
+   "test": "dim_conformed_team_naming",
+   "kind": "accepted_values",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "Kimball p58: conformed dimensions mean one spelling per team, no whitespace variants"
+  },
+  {
+   "test": "gate_decisions_relationships_games",
+   "kind": "relationships",
+   "status": "PASS",
+   "severity": "error",
+   "detail": "clean",
+   "description": "every gate decision must resolve to a game"
+  },
+  {
+   "test": "gate_decisions_accepted_status",
+   "kind": "accepted_values",
+   "status": "PASS",
+   "severity": "warn",
+   "detail": "clean",
+   "description": "gate_decisions.status stays inside its enum"
+  },
+  {
+   "test": "gate_decisions_model_version_single",
+   "kind": "accepted_values",
+   "status": "PASS",
+   "severity": "warn",
+   "detail": "clean",
+   "description": "a live game must be evaluated by exactly one gate model version"
+  }
+ ]
+}

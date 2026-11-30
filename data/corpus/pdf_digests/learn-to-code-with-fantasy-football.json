@@ -1,0 +1,5872 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\learn-to-code-with-fantasy-football.pdf",
+ "name": "learn-to-code-with-fantasy-football.pdf",
+ "sha256": "87077fd38d01b0bc784aab9a00d92885fa40511a7a819da6e22bdc43e2caf87d",
+ "title": "Learn to Code with Fantasy Football",
+ "author": "v0.12.2",
+ "subject": null,
+ "pages": 276,
+ "words_sampled": 66177,
+ "outline": [
+  {
+   "level": 1,
+   "title": "Prerequisites: Tooling",
+   "page": 11
+  },
+  {
+   "level": 2,
+   "title": "Files Included with this Book",
+   "page": 11
+  },
+  {
+   "level": 2,
+   "title": "Python",
+   "page": 12
+  },
+  {
+   "level": 3,
+   "title": "Python Options",
+   "page": 12
+  },
+  {
+   "level": 3,
+   "title": "Installing Spyder",
+   "page": 14
+  },
+  {
+   "level": 3,
+   "title": "Editor",
+   "page": 15
+  },
+  {
+   "level": 3,
+   "title": "Console (REPL)",
+   "page": 16
+  },
+  {
+   "level": 3,
+   "title": "Using Spyder and Keyboard Shortcuts",
+   "page": 18
+  },
+  {
+   "level": 3,
+   "title": "Installing Packages to Spyder",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "title": "Anki",
+   "page": 19
+  },
+  {
+   "level": 3,
+   "title": "Remembering What You Learn",
+   "page": 19
+  },
+  {
+   "level": 1,
+   "title": "1. Introduction",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "title": "The Purpose of Data Analysis",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "title": "What is Data?",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "title": "Example Datasets",
+   "page": 22
+  },
+  {
+   "level": 3,
+   "title": "Play-By-Play Data",
+   "page": 22
+  },
+  {
+   "level": 3,
+   "title": "Player/Game Data",
+   "page": 22
+  },
+  {
+   "level": 3,
+   "title": "ADP Data",
+   "page": 23
+  },
+  {
+   "level": 2,
+   "title": "What is Analysis?",
+   "page": 24
+  },
+  {
+   "level": 2,
+   "title": "Types of Data Analysis",
+   "page": 25
+  },
+  {
+   "level": 3,
+   "title": "Summary Statistics",
+   "page": 25
+  },
+  {
+   "level": 3,
+   "title": "Modeling",
+   "page": 26
+  },
+  {
+   "level": 2,
+   "title": "High Level Data Analysis Process",
+   "page": 28
+  },
+  {
+   "level": 3,
+   "title": "1. Collecting Data",
+   "page": 28
+  },
+  {
+   "level": 3,
+   "title": "2. Storing Data",
+   "page": 28
+  },
+  {
+   "level": 3,
+   "title": "3. Loading Data",
+   "page": 28
+  },
+  {
+   "level": 3,
+   "title": "4. Manipulating Data",
+   "page": 28
+  },
+  {
+   "level": 3,
+   "title": "5. Analyzing Data for Insights",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "title": "Connecting the High Level Analysis Process to the Rest of the Book",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "title": "End of Chapter Exercises",
+   "page": 30
+  },
+  {
+   "level": 1,
+   "title": "2. Python",
+   "page": 32
+  },
+  {
+   "level": 2,
+   "title": "Introduction to Python Programming",
+   "page": 32
+  },
+  {
+   "level": 2,
+   "title": "How to Read This Chapter",
+   "page": 32
+  },
+  {
+   "level": 2,
+   "title": "Important Parts of the Python Standard Library",
+   "page": 33
+  },
+  {
+   "level": 3,
+   "title": "Comments",
+   "page": 33
+  },
+  {
+   "level": 3,
+   "title": "Variables",
+   "page": 33
+  },
+  {
+   "level": 3,
+   "title": "Types",
+   "page": 35
+  },
+  {
+   "level": 3,
+   "title": "Interlude: How to Figure Things Out in Python",
+   "page": 36
+  },
+  {
+   "level": 3,
+   "title": "Bools",
+   "page": 39
+  },
+  {
+   "level": 3,
+   "title": "if statements",
+   "page": 40
+  },
+  {
+   "level": 3,
+   "title": "Container Types",
+   "page": 40
+  },
+  {
+   "level": 3,
+   "title": "Unpacking",
+   "page": 42
+  },
+  {
+   "level": 3,
+   "title": "Loops",
+   "page": 43
+  },
+  {
+   "level": 3,
+   "title": "Comprehensions",
+   "page": 45
+  },
+  {
+   "level": 3,
+   "title": "Functions",
+   "page": 48
+  },
+  {
+   "level": 2,
+   "title": "Libraries are Functions and Types",
+   "page": 54
+  },
+  {
+   "level": 3,
+   "title": "os Library and path",
+   "page": 54
+  },
+  {
+   "level": 2,
+   "title": "End of Chapter Exercises",
+   "page": 56
+  },
+  {
+   "level": 1,
+   "title": "3. Pandas",
+   "page": 59
+  },
+  {
+   "level": 2,
+   "title": "Introduction to Pandas",
+   "page": 59
+  },
+  {
+   "level": 3,
+   "title": "Types and Functions",
+   "page": 59
+  },
+  {
+   "level": 3,
+   "title": "Things You Can Do with DataFrames",
+   "page": 60
+  },
+  {
+   "level": 2,
+   "title": "How to Read This Chapter",
+   "page": 60
+  },
+  {
+   "level": 2,
+   "title": "Part 1. DataFrame Basics",
+   "page": 61
+  },
+  {
+   "level": 3,
+   "title": "Importing Pandas",
+   "page": 61
+  },
+  {
+   "level": 3,
+   "title": "Loading Data",
+   "page": 62
+  },
+  {
+   "level": 3,
+   "title": "DataFrame Methods and Attributes",
+   "page": 62
+  },
+  {
+   "level": 3,
+   "title": "Working with Subsets of Columns",
+   "page": 63
+  },
+  {
+   "level": 3,
+   "title": "Indexing",
+   "page": 65
+  },
+  {
+   "level": 3,
+   "title": "Outputting Data",
+   "page": 68
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 69
+  },
+  {
+   "level": 2,
+   "title": "Part 2. Things You Can Do With DataFrames",
+   "page": 70
+  },
+  {
+   "level": 3,
+   "title": "Introduction",
+   "page": 70
+  },
+  {
+   "level": 2,
+   "title": "1. Modify or Create New Columns of Data",
+   "page": 71
+  },
+  {
+   "level": 3,
+   "title": "Creating and Modifying Columns",
+   "page": 71
+  },
+  {
+   "level": 3,
+   "title": "Math and Number Columns",
+   "page": 72
+  },
+  {
+   "level": 3,
+   "title": "String Columns",
+   "page": 73
+  },
+  {
+   "level": 3,
+   "title": "Boolean Columns",
+   "page": 74
+  },
+  {
+   "level": 3,
+   "title": "Applying Functions to Columns",
+   "page": 75
+  },
+  {
+   "level": 3,
+   "title": "Dropping Columns",
+   "page": 76
+  },
+  {
+   "level": 3,
+   "title": "Renaming Columns",
+   "page": 76
+  },
+  {
+   "level": 3,
+   "title": "Missing Data in Columns",
+   "page": 77
+  },
+  {
+   "level": 3,
+   "title": "Changing Column Types",
+   "page": 78
+  },
+  {
+   "level": 3,
+   "title": "Review",
+   "page": 79
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 81
+  },
+  {
+   "level": 2,
+   "title": "2. Use Built-In Pandas Functions That Work on DataFrames",
+   "page": 82
+  },
+  {
+   "level": 3,
+   "title": "Summary Statistic Functions",
+   "page": 82
+  },
+  {
+   "level": 3,
+   "title": "Axis",
+   "page": 83
+  },
+  {
+   "level": 3,
+   "title": "Summary Functions on Boolean Columns",
+   "page": 84
+  },
+  {
+   "level": 3,
+   "title": "Other Misc Built-in Summary Functions",
+   "page": 86
+  },
+  {
+   "level": 3,
+   "title": "Review",
+   "page": 87
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 88
+  },
+  {
+   "level": 2,
+   "title": "3. Filter Observations",
+   "page": 89
+  },
+  {
+   "level": 3,
+   "title": "loc",
+   "page": 89
+  },
+  {
+   "level": 3,
+   "title": "Combining Filtering with Changing Columns",
+   "page": 93
+  },
+  {
+   "level": 3,
+   "title": "The query Method is an Alternative Way to Filter",
+   "page": 94
+  },
+  {
+   "level": 3,
+   "title": "Review",
+   "page": 95
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 96
+  },
+  {
+   "level": 2,
+   "title": "4. Change Granularity",
+   "page": 97
+  },
+  {
+   "level": 3,
+   "title": "Ways of Changing Granularity",
+   "page": 97
+  },
+  {
+   "level": 3,
+   "title": "Grouping",
+   "page": 97
+  },
+  {
+   "level": 3,
+   "title": "A Note on Multilevel Indexing",
+   "page": 100
+  },
+  {
+   "level": 3,
+   "title": "Stacking and Unstacking Data",
+   "page": 100
+  },
+  {
+   "level": 3,
+   "title": "Review",
+   "page": 102
+  },
+  {
+   "level": 2,
+   "title": "5. Combining Two or More DataFrames",
+   "page": 104
+  },
+  {
+   "level": 3,
+   "title": "Merging",
+   "page": 104
+  },
+  {
+   "level": 3,
+   "title": "Merge Question 1. What columns are you joining on?",
+   "page": 104
+  },
+  {
+   "level": 3,
+   "title": "Merging is Precise",
+   "page": 106
+  },
+  {
+   "level": 3,
+   "title": "Merge Question 2. Are you doing a 1:1, 1:many (or many:1), or many:many join?",
+   "page": 106
+  },
+  {
+   "level": 3,
+   "title": "Merge Question 3. What are you doing with unmatched observations?",
+   "page": 108
+  },
+  {
+   "level": 3,
+   "title": "More on pd.merge",
+   "page": 110
+  },
+  {
+   "level": 3,
+   "title": "pd.merge() Resets the Index",
+   "page": 112
+  },
+  {
+   "level": 3,
+   "title": "pd.concat()",
+   "page": 112
+  },
+  {
+   "level": 3,
+   "title": "Combining DataFrames Vertically",
+   "page": 113
+  },
+  {
+   "level": 3,
+   "title": "Review",
+   "page": 115
+  },
+  {
+   "level": 1,
+   "title": "4. SQL",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "title": "Introduction to SQL",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "title": "How to Read This Chapter",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "title": "Databases",
+   "page": 118
+  },
+  {
+   "level": 3,
+   "title": "SQL Databases",
+   "page": 120
+  },
+  {
+   "level": 3,
+   "title": "A Note on NoSQL",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "title": "SQL",
+   "page": 121
+  },
+  {
+   "level": 3,
+   "title": "Pandas",
+   "page": 121
+  },
+  {
+   "level": 3,
+   "title": "Creating Data",
+   "page": 121
+  },
+  {
+   "level": 3,
+   "title": "Queries",
+   "page": 122
+  },
+  {
+   "level": 3,
+   "title": "Filtering",
+   "page": 124
+  },
+  {
+   "level": 3,
+   "title": "Joining, or Selecting From Multiple Tables",
+   "page": 126
+  },
+  {
+   "level": 3,
+   "title": "Misc SQL",
+   "page": 131
+  },
+  {
+   "level": 3,
+   "title": "SQL Example \u2014 LEFT JOIN, UNION, Subqueries",
+   "page": 132
+  },
+  {
+   "level": 2,
+   "title": "End of Chapter Exercises",
+   "page": 136
+  },
+  {
+   "level": 1,
+   "title": "5. Web Scraping and APIs",
+   "page": 137
+  },
+  {
+   "level": 2,
+   "title": "Introduction to Web Scraping and APIs",
+   "page": 137
+  },
+  {
+   "level": 2,
+   "title": "Web Scraping",
+   "page": 137
+  },
+  {
+   "level": 3,
+   "title": "HTML and CSS",
+   "page": 137
+  },
+  {
+   "level": 3,
+   "title": "BeautifulSoup",
+   "page": 140
+  },
+  {
+   "level": 3,
+   "title": "Simple vs Nested Tags",
+   "page": 142
+  },
+  {
+   "level": 3,
+   "title": "Fantasy Football Calculator ADP - Web Scraping Example",
+   "page": 145
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 150
+  },
+  {
+   "level": 2,
+   "title": "APIs",
+   "page": 151
+  },
+  {
+   "level": 3,
+   "title": "Two Types of APIs",
+   "page": 151
+  },
+  {
+   "level": 3,
+   "title": "Web APIs",
+   "page": 151
+  },
+  {
+   "level": 3,
+   "title": "Fantasy Football Calculator ADP - API Example",
+   "page": 152
+  },
+  {
+   "level": 3,
+   "title": "HTTP",
+   "page": 153
+  },
+  {
+   "level": 3,
+   "title": "JSON",
+   "page": 154
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 155
+  },
+  {
+   "level": 1,
+   "title": "6. Data Analysis and Visualization",
+   "page": 156
+  },
+  {
+   "level": 2,
+   "title": "Introduction",
+   "page": 156
+  },
+  {
+   "level": 2,
+   "title": "Distributions",
+   "page": 156
+  },
+  {
+   "level": 3,
+   "title": "Summary Stats",
+   "page": 160
+  },
+  {
+   "level": 3,
+   "title": "Density Plots with Python",
+   "page": 164
+  },
+  {
+   "level": 3,
+   "title": "After you\u2019ve installed Seaborn",
+   "page": 164
+  },
+  {
+   "level": 2,
+   "title": "Relationships Between Variables",
+   "page": 171
+  },
+  {
+   "level": 3,
+   "title": "Scatter Plots with Python",
+   "page": 172
+  },
+  {
+   "level": 3,
+   "title": "Correlation",
+   "page": 173
+  },
+  {
+   "level": 3,
+   "title": "Line Plots with Python",
+   "page": 176
+  },
+  {
+   "level": 2,
+   "title": "Composite Scores",
+   "page": 181
+  },
+  {
+   "level": 2,
+   "title": "Plot Options",
+   "page": 181
+  },
+  {
+   "level": 3,
+   "title": "Wrapping columns",
+   "page": 182
+  },
+  {
+   "level": 3,
+   "title": "Adding a title",
+   "page": 182
+  },
+  {
+   "level": 3,
+   "title": "Modifying the axes",
+   "page": 182
+  },
+  {
+   "level": 3,
+   "title": "Legend",
+   "page": 183
+  },
+  {
+   "level": 3,
+   "title": "Plot size",
+   "page": 183
+  },
+  {
+   "level": 3,
+   "title": "Saving",
+   "page": 183
+  },
+  {
+   "level": 2,
+   "title": "End of Chapter Exercises",
+   "page": 185
+  },
+  {
+   "level": 1,
+   "title": "7. Modeling",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "title": "Introduction to Modeling",
+   "page": 186
+  },
+  {
+   "level": 3,
+   "title": "The Simplest Model",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "title": "Linear regression",
+   "page": 187
+  },
+  {
+   "level": 3,
+   "title": "Statistical Significance",
+   "page": 192
+  },
+  {
+   "level": 3,
+   "title": "Regressions hold things constant",
+   "page": 195
+  },
+  {
+   "level": 3,
+   "title": "Other examples of holding things constant",
+   "page": 198
+  },
+  {
+   "level": 3,
+   "title": "Fixed Effects",
+   "page": 198
+  },
+  {
+   "level": 3,
+   "title": "Squaring Variables",
+   "page": 199
+  },
+  {
+   "level": 3,
+   "title": "Logging Variables",
+   "page": 200
+  },
+  {
+   "level": 3,
+   "title": "Interactions",
+   "page": 200
+  },
+  {
+   "level": 2,
+   "title": "Logistic Regression",
+   "page": 202
+  },
+  {
+   "level": 2,
+   "title": "Random Forest",
+   "page": 204
+  },
+  {
+   "level": 3,
+   "title": "Classification and Regression Trees",
+   "page": 204
+  },
+  {
+   "level": 3,
+   "title": "Random Forests are a Bunch of Trees",
+   "page": 205
+  },
+  {
+   "level": 3,
+   "title": "Using a Trained Random Forest to Generate Predictions",
+   "page": 205
+  },
+  {
+   "level": 3,
+   "title": "Random Forest Example in Scikit-Learn",
+   "page": 206
+  },
+  {
+   "level": 3,
+   "title": "Random Forest Regressions",
+   "page": 210
+  },
+  {
+   "level": 2,
+   "title": "End of Chapter Exercises",
+   "page": 211
+  },
+  {
+   "level": 1,
+   "title": "8. Intermediate Coding and Next Steps: High Level Strategies",
+   "page": 214
+  },
+  {
+   "level": 2,
+   "title": "Gall\u2019s Law",
+   "page": 214
+  },
+  {
+   "level": 2,
+   "title": "Get Quick Feedback",
+   "page": 215
+  },
+  {
+   "level": 2,
+   "title": "Use Functions",
+   "page": 215
+  },
+  {
+   "level": 3,
+   "title": "DRY: Don\u2019t Repeat Yourself",
+   "page": 216
+  },
+  {
+   "level": 3,
+   "title": "Functions Help You Think Less",
+   "page": 216
+  },
+  {
+   "level": 2,
+   "title": "Attitude",
+   "page": 216
+  },
+  {
+   "level": 2,
+   "title": "Review",
+   "page": 218
+  },
+  {
+   "level": 1,
+   "title": "9. Conclusion",
+   "page": 219
+  },
+  {
+   "level": 1,
+   "title": "Appendix A: Places to Get Data",
+   "page": 220
+  },
+  {
+   "level": 2,
+   "title": "Ready-made Datasets",
+   "page": 220
+  },
+  {
+   "level": 3,
+   "title": "RScraper",
+   "page": 220
+  },
+  {
+   "level": 3,
+   "title": "Google Dataset Search",
+   "page": 221
+  },
+  {
+   "level": 3,
+   "title": "Kaggle.com",
+   "page": 222
+  },
+  {
+   "level": 2,
+   "title": "Data Available via Public APIs",
+   "page": 222
+  },
+  {
+   "level": 3,
+   "title": "myfantasyleague.com",
+   "page": 222
+  },
+  {
+   "level": 3,
+   "title": "fantasyfootballcalculator.com",
+   "page": 222
+  },
+  {
+   "level": 3,
+   "title": "sportsdata.io",
+   "page": 222
+  },
+  {
+   "level": 1,
+   "title": "Appendix B: Installing Packages to Spyder",
+   "page": 223
+  },
+  {
+   "level": 2,
+   "title": "1. Installing Python with Miniconda",
+   "page": 223
+  },
+  {
+   "level": 3,
+   "title": "Windows",
+   "page": 224
+  },
+  {
+   "level": 3,
+   "title": "Mac",
+   "page": 225
+  },
+  {
+   "level": 3,
+   "title": "Next steps",
+   "page": 226
+  },
+  {
+   "level": 2,
+   "title": "Installing Other Third Party Packages",
+   "page": 227
+  },
+  {
+   "level": 1,
+   "title": "Appendix C: Anki",
+   "page": 229
+  },
+  {
+   "level": 2,
+   "title": "Remembering What You Learn",
+   "page": 229
+  },
+  {
+   "level": 2,
+   "title": "Installing Anki",
+   "page": 230
+  },
+  {
+   "level": 2,
+   "title": "Using Anki with this Book",
+   "page": 231
+  },
+  {
+   "level": 1,
+   "title": "Appendix D: Answers to End of Chapter Exercises",
+   "page": 233
+  },
+  {
+   "level": 2,
+   "title": "1. Introduction",
+   "page": 233
+  },
+  {
+   "level": 2,
+   "title": "2. Python",
+   "page": 235
+  },
+  {
+   "level": 2,
+   "title": "3.0 Pandas Basics",
+   "page": 239
+  },
+  {
+   "level": 2,
+   "title": "3.1 Columns",
+   "page": 241
+  },
+  {
+   "level": 2,
+   "title": "3.2 Built-in Functions",
+   "page": 245
+  },
+  {
+   "level": 2,
+   "title": "3.3 Filtering",
+   "page": 247
+  },
+  {
+   "level": 2,
+   "title": "3.4 Granularity",
+   "page": 249
+  },
+  {
+   "level": 2,
+   "title": "3.5 Combining DataFrames",
+   "page": 253
+  },
+  {
+   "level": 2,
+   "title": "4. SQL",
+   "page": 255
+  },
+  {
+   "level": 2,
+   "title": "5.1 Scraping",
+   "page": 256
+  },
+  {
+   "level": 2,
+   "title": "5.2 APIs",
+   "page": 259
+  },
+  {
+   "level": 2,
+   "title": "6. Summary and Data Visualization",
+   "page": 260
+  },
+  {
+   "level": 2,
+   "title": "7. Modeling",
+   "page": 267
+  }
+ ],
+ "headings": [
+  {
+   "level": 1,
+   "text": "Learn to Code with Fantasy Football",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "text": "Prerequisites: Tooling",
+   "page": 11
+  },
+  {
+   "level": 2,
+   "text": "Files Included with this Book",
+   "page": 11
+  },
+  {
+   "level": 2,
+   "text": "Python Options",
+   "page": 12
+  },
+  {
+   "level": 2,
+   "text": "Installing Spyder",
+   "page": 14
+  },
+  {
+   "level": 2,
+   "text": "Console (REPL)",
+   "page": 16
+  },
+  {
+   "level": 2,
+   "text": "Using Spyder and Keyboard Shortcuts",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "text": "Installing Packages to Spyder",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "text": "Remembering What You Learn",
+   "page": 19
+  },
+  {
+   "level": 1,
+   "text": "1. Introduction",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "text": "The Purpose of Data Analysis",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "text": "What is Data?",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "text": "Example Datasets",
+   "page": 22
+  },
+  {
+   "level": 2,
+   "text": "Play\u2011By\u2011Play Data",
+   "page": 22
+  },
+  {
+   "level": 2,
+   "text": "Player/Game Data",
+   "page": 22
+  },
+  {
+   "level": 2,
+   "text": "ADP Data",
+   "page": 23
+  },
+  {
+   "level": 2,
+   "text": "What is Analysis?",
+   "page": 24
+  },
+  {
+   "level": 2,
+   "text": "Types of Data Analysis",
+   "page": 25
+  },
+  {
+   "level": 2,
+   "text": "Summary Statistics",
+   "page": 25
+  },
+  {
+   "level": 2,
+   "text": "High Level Data Analysis Process",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "text": "1. Collecting Data",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "text": "2. Storing Data",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "text": "3. Loading Data",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "text": "4. Manipulating Data",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "text": "5. Analyzing Data for Insights",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "text": "Connecting the High Level Analysis Process to the Rest of the Book",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "text": "End of Chapter Exercises",
+   "page": 30
+  },
+  {
+   "level": 1,
+   "text": "2. Python",
+   "page": 32
+  },
+  {
+   "level": 2,
+   "text": "Introduction to Python Programming",
+   "page": 32
+  },
+  {
+   "level": 2,
+   "text": "How to Read This Chapter",
+   "page": 32
+  },
+  {
+   "level": 2,
+   "text": "Important Parts of the Python Standard Library",
+   "page": 33
+  },
+  {
+   "level": 2,
+   "text": "Interlude: How to Figure Things Out in Python",
+   "page": 36
+  },
+  {
+   "level": 2,
+   "text": "if statements",
+   "page": 40
+  },
+  {
+   "level": 2,
+   "text": "Container Types",
+   "page": 40
+  },
+  {
+   "level": 2,
+   "text": "Libraries are Functions and Types",
+   "page": 54
+  },
+  {
+   "level": 2,
+   "text": "os Library and path",
+   "page": 54
+  },
+  {
+   "level": 2,
+   "text": "End of Chapter Exercises",
+   "page": 56
+  },
+  {
+   "level": 1,
+   "text": "3. Pandas",
+   "page": 59
+  },
+  {
+   "level": 2,
+   "text": "Introduction to Pandas",
+   "page": 59
+  },
+  {
+   "level": 2,
+   "text": "Types and Functions",
+   "page": 59
+  },
+  {
+   "level": 2,
+   "text": "Things You Can Do with DataFrames",
+   "page": 60
+  },
+  {
+   "level": 2,
+   "text": "How to Read This Chapter",
+   "page": 60
+  },
+  {
+   "level": 2,
+   "text": "Part 1. DataFrame Basics",
+   "page": 61
+  },
+  {
+   "level": 2,
+   "text": "Importing Pandas",
+   "page": 61
+  },
+  {
+   "level": 2,
+   "text": "Loading Data",
+   "page": 62
+  },
+  {
+   "level": 2,
+   "text": "DataFrame Methods and Attributes",
+   "page": 62
+  },
+  {
+   "level": 2,
+   "text": "Working with Subsets of Columns",
+   "page": 63
+  },
+  {
+   "level": 2,
+   "text": "Outputting Data",
+   "page": 68
+  },
+  {
+   "level": 2,
+   "text": "Part 2. Things You Can Do With DataFrames",
+   "page": 70
+  },
+  {
+   "level": 2,
+   "text": "1. Modify or Create New Columns of Data",
+   "page": 71
+  },
+  {
+   "level": 2,
+   "text": "Creating and Modifying Columns",
+   "page": 71
+  },
+  {
+   "level": 2,
+   "text": "Math and Number Columns",
+   "page": 72
+  },
+  {
+   "level": 2,
+   "text": "String Columns",
+   "page": 73
+  },
+  {
+   "level": 2,
+   "text": "Boolean Columns",
+   "page": 74
+  },
+  {
+   "level": 2,
+   "text": "Applying Functions to Columns",
+   "page": 75
+  },
+  {
+   "level": 2,
+   "text": "Dropping Columns",
+   "page": 76
+  },
+  {
+   "level": 2,
+   "text": "Renaming Columns",
+   "page": 76
+  },
+  {
+   "level": 2,
+   "text": "Missing Data in Columns",
+   "page": 77
+  },
+  {
+   "level": 2,
+   "text": "Changing Column Types",
+   "page": 78
+  },
+  {
+   "level": 2,
+   "text": "2. Use Built\u2011In Pandas Functions That Work on DataFrames",
+   "page": 82
+  },
+  {
+   "level": 2,
+   "text": "Summary Statistic Functions",
+   "page": 82
+  },
+  {
+   "level": 2,
+   "text": "Summary Functions on Boolean Columns",
+   "page": 84
+  },
+  {
+   "level": 2,
+   "text": "Other Misc Built\u2011in Summary Functions",
+   "page": 86
+  },
+  {
+   "level": 2,
+   "text": "3. Filter Observations",
+   "page": 89
+  },
+  {
+   "level": 2,
+   "text": "Combining Filtering with Changing Columns",
+   "page": 93
+  },
+  {
+   "level": 2,
+   "text": "The query Method is an Alternative Way to Filter",
+   "page": 94
+  },
+  {
+   "level": 2,
+   "text": "4. Change Granularity",
+   "page": 97
+  },
+  {
+   "level": 2,
+   "text": "Ways of Changing Granularity",
+   "page": 97
+  },
+  {
+   "level": 2,
+   "text": "A Note on Multilevel Indexing",
+   "page": 100
+  },
+  {
+   "level": 2,
+   "text": "Stacking and Unstacking Data",
+   "page": 100
+  },
+  {
+   "level": 2,
+   "text": "5. Combining Two or More DataFrames",
+   "page": 104
+  },
+  {
+   "level": 2,
+   "text": "Merge Question 1. What columns are you joining on?",
+   "page": 104
+  },
+  {
+   "level": 2,
+   "text": "Merging is Precise",
+   "page": 106
+  },
+  {
+   "level": 2,
+   "text": "Merge Question 2. Are you doing a 1:1, 1:many (or many:1), or many:many join?",
+   "page": 106
+  },
+  {
+   "level": 2,
+   "text": "Merge Question 3. What are you doing with unmatched observations?",
+   "page": 108
+  },
+  {
+   "level": 2,
+   "text": "More on pd.merge",
+   "page": 110
+  },
+  {
+   "level": 2,
+   "text": "pd.merge() Resets the Index",
+   "page": 112
+  },
+  {
+   "level": 2,
+   "text": "Combining DataFrames Vertically",
+   "page": 113
+  },
+  {
+   "level": 1,
+   "text": "4. SQL",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "text": "Introduction to SQL",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "text": "How to Read This Chapter",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "text": "SQL Databases",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "text": "A Note on NoSQL",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "text": "Creating Data",
+   "page": 121
+  },
+  {
+   "level": 2,
+   "text": "Joining, or Selecting From Multiple Tables",
+   "page": 126
+  },
+  {
+   "level": 2,
+   "text": "Misc SQL",
+   "page": 131
+  },
+  {
+   "level": 2,
+   "text": "SQL Example \u2014 LEFT JOIN, UNION, Subqueries",
+   "page": 132
+  },
+  {
+   "level": 2,
+   "text": "End of Chapter Exercises",
+   "page": 136
+  },
+  {
+   "level": 1,
+   "text": "5. Web Scraping and APIs",
+   "page": 137
+  },
+  {
+   "level": 2,
+   "text": "Introduction to Web Scraping and APIs",
+   "page": 137
+  },
+  {
+   "level": 2,
+   "text": "Web Scraping",
+   "page": 137
+  },
+  {
+   "level": 2,
+   "text": "HTML and CSS",
+   "page": 137
+  },
+  {
+   "level": 2,
+   "text": "Simple vs Nested Tags",
+   "page": 142
+  },
+  {
+   "level": 2,
+   "text": "Fantasy Football Calculator ADP \u2011 Web Scraping Example",
+   "page": 145
+  },
+  {
+   "level": 2,
+   "text": "Two Types of APIs",
+   "page": 151
+  },
+  {
+   "level": 2,
+   "text": "Web APIs",
+   "page": 151
+  },
+  {
+   "level": 2,
+   "text": "Fantasy Football Calculator ADP \u2011 API Example",
+   "page": 152
+  },
+  {
+   "level": 1,
+   "text": "6. Data Analysis and Visualization",
+   "page": 156
+  },
+  {
+   "level": 2,
+   "text": "Summary Stats",
+   "page": 160
+  },
+  {
+   "level": 2,
+   "text": "Density Plots with Python",
+   "page": 164
+  },
+  {
+   "level": 2,
+   "text": "After you\u2019ve installed Seaborn",
+   "page": 164
+  },
+  {
+   "level": 2,
+   "text": "Relationships Between Variables",
+   "page": 171
+  },
+  {
+   "level": 2,
+   "text": "Scatter Plots with Python",
+   "page": 172
+  },
+  {
+   "level": 2,
+   "text": "Line Plots with Python",
+   "page": 176
+  },
+  {
+   "level": 2,
+   "text": "Composite Scores",
+   "page": 181
+  },
+  {
+   "level": 2,
+   "text": "Plot Options",
+   "page": 181
+  },
+  {
+   "level": 2,
+   "text": "Wrapping columns",
+   "page": 182
+  },
+  {
+   "level": 2,
+   "text": "Adding a title",
+   "page": 182
+  },
+  {
+   "level": 2,
+   "text": "Modifying the axes",
+   "page": 182
+  },
+  {
+   "level": 2,
+   "text": "Plot size",
+   "page": 183
+  },
+  {
+   "level": 2,
+   "text": "End of Chapter Exercises",
+   "page": 185
+  },
+  {
+   "level": 1,
+   "text": "7. Modeling",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "text": "Introduction to Modeling",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "text": "The Simplest Model",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "text": "Linear regression",
+   "page": 187
+  },
+  {
+   "level": 2,
+   "text": "Statistical Significance",
+   "page": 192
+  },
+  {
+   "level": 2,
+   "text": "Regressions hold things constant",
+   "page": 195
+  },
+  {
+   "level": 2,
+   "text": "Other examples of holding things constant",
+   "page": 198
+  },
+  {
+   "level": 2,
+   "text": "Fixed Effects",
+   "page": 198
+  },
+  {
+   "level": 2,
+   "text": "Squaring Variables",
+   "page": 199
+  },
+  {
+   "level": 2,
+   "text": "Logging Variables",
+   "page": 200
+  },
+  {
+   "level": 2,
+   "text": "Logistic Regression",
+   "page": 202
+  },
+  {
+   "level": 2,
+   "text": "Random Forest",
+   "page": 204
+  },
+  {
+   "level": 2,
+   "text": "Classification and Regression Trees",
+   "page": 204
+  },
+  {
+   "level": 2,
+   "text": "Random Forests are a Bunch of Trees",
+   "page": 205
+  },
+  {
+   "level": 2,
+   "text": "Using a Trained Random Forest to Generate Predictions",
+   "page": 205
+  },
+  {
+   "level": 2,
+   "text": "Random Forest Example in Scikit\u2011Learn",
+   "page": 206
+  },
+  {
+   "level": 2,
+   "text": "Random Forest Regressions",
+   "page": 210
+  },
+  {
+   "level": 2,
+   "text": "End of Chapter Exercises",
+   "page": 211
+  },
+  {
+   "level": 1,
+   "text": "8. Intermediate Coding and Next Steps: High",
+   "page": 214
+  },
+  {
+   "level": 1,
+   "text": "Level Strategies",
+   "page": 214
+  },
+  {
+   "level": 2,
+   "text": "Gall\u2019s Law",
+   "page": 214
+  },
+  {
+   "level": 2,
+   "text": "Get Quick Feedback",
+   "page": 215
+  },
+  {
+   "level": 2,
+   "text": "Use Functions",
+   "page": 215
+  },
+  {
+   "level": 2,
+   "text": "DRY: Don\u2019t Repeat Yourself",
+   "page": 216
+  },
+  {
+   "level": 2,
+   "text": "Functions Help You Think Less",
+   "page": 216
+  },
+  {
+   "level": 1,
+   "text": "9. Conclusion",
+   "page": 219
+  },
+  {
+   "level": 1,
+   "text": "Appendix A: Places to Get Data",
+   "page": 220
+  },
+  {
+   "level": 2,
+   "text": "Ready\u2011made Datasets",
+   "page": 220
+  },
+  {
+   "level": 2,
+   "text": "Google Dataset Search",
+   "page": 221
+  },
+  {
+   "level": 2,
+   "text": "Data Available via Public APIs",
+   "page": 222
+  },
+  {
+   "level": 1,
+   "text": "Appendix B: Installing Packages to Spyder",
+   "page": 223
+  },
+  {
+   "level": 2,
+   "text": "1. Installing Python with Miniconda",
+   "page": 223
+  },
+  {
+   "level": 2,
+   "text": "Next steps",
+   "page": 226
+  },
+  {
+   "level": 2,
+   "text": "Installing Other Third Party Packages",
+   "page": 227
+  },
+  {
+   "level": 1,
+   "text": "Appendix C: Anki",
+   "page": 229
+  },
+  {
+   "level": 2,
+   "text": "Remembering What You Learn",
+   "page": 229
+  },
+  {
+   "level": 2,
+   "text": "Installing Anki",
+   "page": 230
+  },
+  {
+   "level": 2,
+   "text": "Using Anki with this Book",
+   "page": 231
+  },
+  {
+   "level": 1,
+   "text": "Appendix D: Answers to End of Chapter Exercises",
+   "page": 233
+  },
+  {
+   "level": 2,
+   "text": "1. Introduction",
+   "page": 233
+  },
+  {
+   "level": 2,
+   "text": "2. Python",
+   "page": 235
+  },
+  {
+   "level": 2,
+   "text": "3.0 Pandas Basics",
+   "page": 239
+  },
+  {
+   "level": 2,
+   "text": "3.1 Columns",
+   "page": 241
+  },
+  {
+   "level": 2,
+   "text": "3.2 Built\u2011in Functions",
+   "page": 245
+  },
+  {
+   "level": 2,
+   "text": "3.3 Filtering",
+   "page": 247
+  },
+  {
+   "level": 2,
+   "text": "3.4 Granularity",
+   "page": 249
+  },
+  {
+   "level": 2,
+   "text": "3.5 Combining DataFrames",
+   "page": 253
+  },
+  {
+   "level": 2,
+   "text": "4. SQL",
+   "page": 255
+  },
+  {
+   "level": 2,
+   "text": "5.1 Scraping",
+   "page": 256
+  },
+  {
+   "level": 2,
+   "text": "5.2 APIs",
+   "page": 259
+  },
+  {
+   "level": 2,
+   "text": "6. Summary and Data Visualization",
+   "page": 260
+  },
+  {
+   "level": 2,
+   "text": "7. Modeling",
+   "page": 267
+  }
+ ],
+ "equations": [
+  {
+   "page": 16,
+   "text": "In [2]: x = 1"
+  },
+  {
+   "page": 17,
+   "text": "In [2]: x = 1"
+  },
+  {
+   "page": 17,
+   "text": "In [3]: x = 9/0"
+  },
+  {
+   "page": 22,
+   "text": "would be 100*16=1600 rows long."
+  },
+  {
+   "page": 26,
+   "text": "output variable = model(input variables)"
+  },
+  {
+   "page": 27,
+   "text": "player\u2019s points for some week in 2020 = model(player\u2019s 2020 ADP, weather for that week in 2020)"
+  },
+  {
+   "page": 34,
+   "text": "In [1]: pts_per_passing_td = 4"
+  },
+  {
+   "page": 34,
+   "text": "pts_per_passing_td is 4, the assignment statement itself, pts_per_passing_td = 4, doesn\u2019t"
+  },
+  {
+   "page": 35,
+   "text": "evaluated first (4 \u2011 3 = 1), and then the result gets (re)assigned to pts_per_passing_td, overwriting"
+  },
+  {
+   "page": 35,
+   "text": "In [4]: pts_per_passing_td = pts_per_passing_td - 3"
+  },
+  {
+   "page": 35,
+   "text": "In [6]: over_under = 48"
+  },
+  {
+   "page": 35,
+   "text": "In [7]: wind_speed = 22.8"
+  },
+  {
+   "page": 35,
+   "text": "In [8]: starting_qb = 'Tom Brady'"
+  },
+  {
+   "page": 35,
+   "text": "In [9]: starting_rb = \"Le'Veon Bell\""
+  },
+  {
+   "page": 35,
+   "text": "In [12]: team_name = f'{starting_qb}, {starting_rb}, & co.'"
+  },
+  {
+   "page": 37,
+   "text": "In [16]: foo = 'tom brady'"
+  },
+  {
+   "page": 39,
+   "text": "In [21]: team1_pts = 110"
+  },
+  {
+   "page": 39,
+   "text": "In [22]: team2_pts = 120"
+  },
+  {
+   "page": 39,
+   "text": "In [23]: team1_won = team1_pts > team2_pts"
+  },
+  {
+   "page": 39,
+   "text": "In [24]: team2_won = team1_pts < team2_pts"
+  },
+  {
+   "page": 39,
+   "text": "In [25]: teams_tied = team1_pts == team2_pts"
+  },
+  {
+   "page": 39,
+   "text": "In [26]: teams_did_not_tie = team1_pts != team2_pts"
+  },
+  {
+   "page": 39,
+   "text": "Notice the == by teams_tied. That tests for equality. It\u2019s the double equals sign because \u2014 as we"
+  },
+  {
+   "page": 39,
+   "text": "learned above \u2014 Python uses the single = to assign to a variable. This would give an error:"
+  },
+  {
+   "page": 39,
+   "text": "In [29]: teams_tied = (team1_pts = team2_pts)"
+  },
+  {
+   "page": 39,
+   "text": "So team1_pts == team2_pts will be True if those numbers are the same, False if not."
+  },
+  {
+   "page": 40,
+   "text": "The reverse is !=, which means not equal. The expression team1_pts != team2_pts is True if the"
+  },
+  {
+   "page": 40,
+   "text": "In [30]: shootout = (team1_pts > 150) and (team2_pts > 150)"
+  },
+  {
+   "page": 40,
+   "text": "In [31]: at_least_one_good_team = (team1_pts > 150) or (team2_pts > 150)"
+  },
+  {
+   "page": 40,
+   "text": "In [32]: you_guys_are_bad = not ((team1_pts > 100) or (team2_pts > 100))"
+  },
+  {
+   "page": 40,
+   "text": "In [33]: meh = not (shootout or at_least_one_good_team or you_guys_are_bad"
+  },
+  {
+   "page": 40,
+   "text": "message = \"Nice job team 1!\""
+  },
+  {
+   "page": 40,
+   "text": "message = \"Way to go team 2!!\""
+  },
+  {
+   "page": 40,
+   "text": "message = \"must have tied!\""
+  },
+  {
+   "page": 40,
+   "text": "Notice how in the code I\u2019m saying if team1_won, not if team1_won == True. While the latter"
+  },
+  {
+   "page": 40,
+   "text": "understand bools. team1_won is True, it\u2019s a bool. team1_won == True is also True, and it\u2019s still a"
+  },
+  {
+   "page": 40,
+   "text": "bool. Similarly, don\u2019t write team1_won == False, write not team1_won."
+  },
+  {
+   "page": 41,
+   "text": "In [36]: my_roster_list = ['tom brady', 'adrian peterson', 'antonio brown'"
+  },
+  {
+   "page": 41,
+   "text": "my_roster_dict = {'qb': 'tom brady',"
+  },
+  {
+   "page": 42,
+   "text": "In [42]: my_roster_dict['k'] = 'mason crosby'"
+  },
+  {
+   "page": 42,
+   "text": "In [44]: pos = 'qb'"
+  },
+  {
+   "page": 42,
+   "text": "In [46]: qb, rb = ['tom brady', 'todd gurley']"
+  },
+  {
+   "page": 42,
+   "text": "In [47]: qb = 'tom brady'"
+  },
+  {
+   "page": 42,
+   "text": "In [48]: rb = 'todd gurley'"
+  },
+  {
+   "page": 43,
+   "text": "In [49]: qb, rb = ['tom brady', 'todd gurley', 'julio jones']"
+  },
+  {
+   "page": 43,
+   "text": "my_roster_list = ['tom brady', 'adrian peterson', 'antonio brown']"
+  },
+  {
+   "page": 43,
+   "text": "my_roster_list_upper = ['', '', '']"
+  },
+  {
+   "page": 43,
+   "text": "my_roster_list_upper[i] = player.title()"
+  },
+  {
+   "page": 43,
+   "text": "i = i + 1"
+  },
+  {
+   "page": 45,
+   "text": "In [55]: my_roster_list_proper = [x.title() for x in my_roster_list]"
+  },
+  {
+   "page": 45,
+   "text": "In [57]: my_roster_list_proper_alt = [y.title() for y in my_roster_list]"
+  },
+  {
+   "page": 46,
+   "text": "In [60]: my_roster_last_names = [full_name.split(' ')[1]"
+  },
+  {
+   "page": 46,
+   "text": "In [62]: full_name = 'tom brady'"
+  },
+  {
+   "page": 47,
+   "text": "my_roster_a_only = ["
+  },
+  {
+   "page": 47,
+   "text": "my_roster_a_only_title = ["
+  },
+  {
+   "page": 48,
+   "text": "In [72]: pts_per_player = {"
+  },
+  {
+   "page": 48,
+   "text": "In [73]: pts_x2_per_upper_player = {"
+  },
+  {
+   "page": 49,
+   "text": "In [78]: pts_per_fg = len("
+  },
+  {
+   "page": 51,
+   "text": "def rec_pts_wdefault(rec, yds, tds=0):"
+  },
+  {
+   "page": 52,
+   "text": "In [89]: rec_pts(yds=100, rec=4, tds=2)"
+  },
+  {
+   "page": 52,
+   "text": "In [90]: rec_pts(4, yds=100, tds=2)"
+  },
+  {
+   "page": 52,
+   "text": "data = read_csv('my_data_file.csv')"
+  },
+  {
+   "page": 52,
+   "text": "data = read_csv('my_data_file.csv', skip_blank_lines=False,"
+  },
+  {
+   "page": 52,
+   "text": "parse_dates=True)"
+  },
+  {
+   "page": 53,
+   "text": "value = working_fn(working_list)"
+  },
+  {
+   "page": 53,
+   "text": "In [91]: positions = ['QB', 'RB', 'WR', 'TE', 'K', 'DST']"
+  },
+  {
+   "page": 55,
+   "text": "In [99]: DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 56,
+   "text": "weekly_points = 100"
+  },
+  {
+   "page": 56,
+   "text": "weekly_points = weekly_points + 28"
+  },
+  {
+   "page": 56,
+   "text": "weekly_points = weekly_points + 5"
+  },
+  {
+   "page": 57,
+   "text": "good score' if the number is >= 100 or \"90's not that good\" otherwise."
+  },
+  {
+   "page": 57,
+   "text": "giants_roster = ['Daniel Jones', 'Saquon Barkley', 'Evan Engram', 'OBJ']"
+  },
+  {
+   "page": 57,
+   "text": "league_settings = {'number_of_teams': 12, 'ppr': True}"
+  },
+  {
+   "page": 57,
+   "text": "league_settings = {'number_of_teams': 12, 'ppr': True}"
+  },
+  {
+   "page": 57,
+   "text": "c) league_settings['year founded'] = 2002"
+  },
+  {
+   "page": 57,
+   "text": "my_roster_list = ['tom brady', 'adrian peterson', 'antonio brown']"
+  },
+  {
+   "page": 58,
+   "text": "my_roster_dict = {"
+  },
+  {
+   "page": 58,
+   "text": "list_of_rushing_yds = [1, 110, 60, 4, 0, 0, 0]"
+  },
+  {
+   "page": 61,
+   "text": "DATA_DIR = '/Users/nathanbraun/fantasymath/fantasybook/data'"
+  },
+  {
+   "page": 61,
+   "text": "In [3]: DATA_DIR = '/Users/nathan/fantasybook/data' # <- change this"
+  },
+  {
+   "page": 62,
+   "text": "In [4]: adp = pd.read_csv(path.join(DATA_DIR, 'adp_2017.csv'))"
+  },
+  {
+   "page": 63,
+   "text": "dtype='object')"
+  },
+  {
+   "page": 66,
+   "text": "In [19]: adp.set_index('player_id', inplace=True)"
+  },
+  {
+   "page": 66,
+   "text": "In [21]: adp = pd.read_csv(path.join(DATA_DIR, 'adp_2017.csv'))"
+  },
+  {
+   "page": 66,
+   "text": "In [22]: adp = adp.set_index('player_id')"
+  },
+  {
+   "page": 66,
+   "text": "unless you explicitly include inplace=True. So if you\u2019re calling a method and it\u2019s behaving unex\u2011"
+  },
+  {
+   "page": 67,
+   "text": "In [24]: adp_rbs = adp.loc[adp['position'] == 'RB',"
+  },
+  {
+   "page": 67,
+   "text": "In [26]: adp_rbs.sort_values('name', inplace=True)"
+  },
+  {
+   "page": 68,
+   "text": "In [28]: adp_rbs['times_drafted'] = adp['times_drafted']"
+  },
+  {
+   "page": 68,
+   "text": "In that case you would set index=False."
+  },
+  {
+   "page": 68,
+   "text": "index=False)"
+  },
+  {
+   "page": 71,
+   "text": "In [1]: pg['pts_pr_pass_td'] = 4"
+  },
+  {
+   "page": 71,
+   "text": "In [3]: pg['pts_pr_pass_td'] = 6"
+  },
+  {
+   "page": 72,
+   "text": "In [5]: pg['rushing_pts'] = ("
+  },
+  {
+   "page": 72,
+   "text": "In [8]: pg['distance_traveled'] = np.abs(pg['rush_yards'])"
+  },
+  {
+   "page": 72,
+   "text": "In [9]: pg['ln_rush_yds'] = np.log(pg['rush_yards'])"
+  },
+  {
+   "page": 72,
+   "text": "In [10]: pg['points_per_fg'] = 3"
+  },
+  {
+   "page": 72,
+   "text": "rushing_pts = (pg['rush_yards']*0.1 + pg['rush_tds']*6 + pg['rush_fumbles"
+  },
+  {
+   "page": 74,
+   "text": "In [1]: pg['is_a_rb'] = (pg['pos'] == 'RB')"
+  },
+  {
+   "page": 74,
+   "text": "In [3]: pg['is_a_rb_or_wr'] = (pg['pos'] == 'RB') | (pg['pos'] == 'WR')"
+  },
+  {
+   "page": 74,
+   "text": "In [3]: pg['good_rb_game'] = ((pg['pos'] == 'RB') &"
+  },
+  {
+   "page": 74,
+   "text": "(pg['rush_yards'] >= 100))"
+  },
+  {
+   "page": 75,
+   "text": "In [4]: pg['is_not_a_rb_or_wr'] = ~("
+  },
+  {
+   "page": 75,
+   "text": "(pg['pos'] == 'RB') |"
+  },
+  {
+   "page": 75,
+   "text": "(pg['pos'] == 'WR'))"
+  },
+  {
+   "page": 75,
+   "text": "In [2]: pg['is_skill'] = pg['pos'].apply(is_skill)"
+  },
+  {
+   "page": 76,
+   "text": "In [4]: pg['is_skill_alternate'] = pg['pos'].apply("
+  },
+  {
+   "page": 76,
+   "text": "In [5]: pg.drop('is_skill_alternate', axis=1, inplace=True)"
+  },
+  {
+   "page": 76,
+   "text": "Note the inplace and axis arguments. The axis=1 is necessary because the default behavior of"
+  },
+  {
+   "page": 76,
+   "text": "In my experience this is hardly ever what you want. It\u2019s much more common to have to pass axis=1"
+  },
+  {
+   "page": 76,
+   "text": "In [1]: pg.columns = [x.upper() for x in pg.columns]"
+  },
+  {
+   "page": 76,
+   "text": "In [3]: pg.columns = [x.lower() for x in pg.columns]"
+  },
+  {
+   "page": 77,
+   "text": "In [4]: pg.rename(columns={'interceptions': 'ints'}, inplace=True)"
+  },
+  {
+   "page": 78,
+   "text": "In [2]: gameid = '2017090700'"
+  },
+  {
+   "page": 78,
+   "text": "In [3]: year = gameid[0:4]"
+  },
+  {
+   "page": 78,
+   "text": "In [4]: month = gameid[4:6]"
+  },
+  {
+   "page": 78,
+   "text": "In [5]: day = gameid[6:8]"
+  },
+  {
+   "page": 78,
+   "text": "In [9]: pg['month'] = pg['gameid'].str[4:6]"
+  },
+  {
+   "page": 79,
+   "text": "In [10]: pg['month'] = pg['gameid'].astype(str).str[4:6]"
+  },
+  {
+   "page": 83,
+   "text": "statistic on the columns (the default, axis=0) or the rows (axis=1)."
+  },
+  {
+   "page": 83,
+   "text": "In [3]: adp[['adp', 'low', 'high', 'stdev']].mean(axis=0)"
+  },
+  {
+   "page": 83,
+   "text": "(Note explicitly passing axis=0 was unnecessary since it\u2019s the default, but I included it for illustrative"
+  },
+  {
+   "page": 83,
+   "text": "Calling the function by rows, with axis=1, would give us nonsensical output. Remember, our ADP"
+  },
+  {
+   "page": 83,
+   "text": "data is by player, so calling mean with axis=1 would give us the average of each player\u2019s: adp, lowest"
+  },
+  {
+   "page": 83,
+   "text": "In [4]: adp[['adp', 'low', 'high', 'stdev']].mean(axis=1).head()"
+  },
+  {
+   "page": 83,
+   "text": "Then axis=0wouldgivetheaveragescoreacrossallplayersforeachweek,whichcouldbeinteresting,"
+  },
+  {
+   "page": 83,
+   "text": "and axis=1 would give you each player\u2019s average weekly score for the whole season, which could also"
+  },
+  {
+   "page": 84,
+   "text": "In [1]: pg['good_rb_game'] = ((pg['pos'] == 'RB') &"
+  },
+  {
+   "page": 84,
+   "text": "(pg['rush_yards'] >= 100))"
+  },
+  {
+   "page": 84,
+   "text": "In [5]: (pg['rush_yards'] >= 0).all()"
+  },
+  {
+   "page": 85,
+   "text": "In [6]: (pg[['rush_yards', 'rec_yards']] > 100).any(axis=1)"
+  },
+  {
+   "page": 85,
+   "text": "In [7]: (pg[['rush_yards', 'rec_yards']] > 100).any(axis=1).sum()"
+  },
+  {
+   "page": 85,
+   "text": "In [8]: (pg[['rush_yards', 'rec_yards']] > 100).all(axis=1).sum()"
+  },
+  {
+   "page": 85,
+   "text": "In [9]: (pg[['rush_yards', 'rec_yards']] > 75).all(axis=1).sum()"
+  },
+  {
+   "page": 86,
+   "text": "sent proportions \u2014 by passing the normalize=True argument."
+  },
+  {
+   "page": 86,
+   "text": "In [11]: adp['position'].value_counts(normalize=True)"
+  },
+  {
+   "page": 87,
+   "text": "apply to columns (the default) or across rows (by setting axis=1)."
+  },
+  {
+   "page": 89,
+   "text": "In [1]: tom_brady_id = 119"
+  },
+  {
+   "page": 89,
+   "text": "In [3]: my_player_ids = [119, 1886, 925]"
+  },
+  {
+   "page": 90,
+   "text": "In [7]: is_a_rb = adp['position'] == 'RB'"
+  },
+  {
+   "page": 91,
+   "text": "In [9]: adp_rbs = adp.loc[is_a_rb]"
+  },
+  {
+   "page": 91,
+   "text": "pos'] == 'RB' and that\u2019s how Pandas works."
+  },
+  {
+   "page": 91,
+   "text": "In [11]: adp_wrs = adp.loc[adp['position'] == 'WR']"
+  },
+  {
+   "page": 92,
+   "text": "In [13]: is_a_te = adp['position'] == 'TE'"
+  },
+  {
+   "page": 92,
+   "text": "In [14]: adp_not_te = adp.loc[~is_a_te]"
+  },
+  {
+   "page": 92,
+   "text": "In [1]: adp.drop_duplicates(inplace=True)"
+  },
+  {
+   "page": 93,
+   "text": "identify both duplicates by passing keep=False."
+  },
+  {
+   "page": 93,
+   "text": "In [1]: pg['primary_yards'] = np.nan"
+  },
+  {
+   "page": 93,
+   "text": "In [2]: pg.loc[pg['pos'] == 'QB', 'primary_yards'] = pg['pass_yards']"
+  },
+  {
+   "page": 93,
+   "text": "In [3]: pg.loc[pg['pos'] == 'RB', 'primary_yards'] = pg['rush_yards']"
+  },
+  {
+   "page": 93,
+   "text": "In [4]: pg.loc[pg['pos'] == 'WR', 'primary_yards'] = pg['rec_yards']"
+  },
+  {
+   "page": 94,
+   "text": "In [1]: pg.query(\"pos == 'RB'\").head()"
+  },
+  {
+   "page": 94,
+   "text": "double quotes (e.g. \"pos == 'RB'\") so that they work well together."
+  },
+  {
+   "page": 95,
+   "text": "In [2]: pg['is_a_rb'] = pg['pos'] == 'RB'"
+  },
+  {
+   "page": 95,
+   "text": "Note: if you\u2019re getting an error here, try passing engine='python' to query. That\u2019s required on"
+  },
+  {
+   "page": 98,
+   "text": "behavior; you can turn it off either by calling reset_index right away or passing as_index=False"
+  },
+  {
+   "page": 98,
+   "text": "In [2]: sum_cols = ['yards_gained', 'rush_attempt',"
+  },
+  {
+   "page": 99,
+   "text": "yards_gained = ('yards_gained', 'sum'),"
+  },
+  {
+   "page": 99,
+   "text": "nplays = ('play_id', 'count'),"
+  },
+  {
+   "page": 99,
+   "text": "interception = ('interception', 'sum'),"
+  },
+  {
+   "page": 99,
+   "text": "touchdown = ('touchdown', 'sum'))"
+  },
+  {
+   "page": 100,
+   "text": "yards_per_team_game = (pbp"
+  },
+  {
+   "page": 100,
+   "text": "ave_yards_per_play = ('yards_gained', 'mean'),"
+  },
+  {
+   "page": 100,
+   "text": "total_yards = ('yards_gained', 'sum')))"
+  },
+  {
+   "page": 101,
+   "text": "In [1]: qbs = pg.loc[pg['pos'] == 'QB',"
+  },
+  {
+   "page": 101,
+   "text": "In [3]: qbs_reshaped = qbs.set_index(['player_name', 'week']).unstack()"
+  },
+  {
+   "page": 102,
+   "text": "In [5]: total_tds = qbs_reshaped.sum(axis=1).head()"
+  },
+  {
+   "page": 102,
+   "text": "In [7]: qbs_reshaped.max(axis=0).head()"
+  },
+  {
+   "page": 105,
+   "text": "on='gameid').head()"
+  },
+  {
+   "page": 105,
+   "text": "Here, we\u2019re explicitly telling Pandas to link these tables on gameid with the on='gameid' keyword"
+  },
+  {
+   "page": 106,
+   "text": "In [2]: rush_df = pg[['gameid', 'player_id', 'rush_yards', 'rush_tds']]"
+  },
+  {
+   "page": 106,
+   "text": "In [3]: rec_df = pg[['gameid', 'player_id', 'rec_yards', 'rec_tds']]"
+  },
+  {
+   "page": 106,
+   "text": "In [4]: combined = pd.merge(rush_df, rec_df, on=['player_id', 'gameid'])"
+  },
+  {
+   "page": 107,
+   "text": "(Note that even though we left out the on='player_id' keyword argument, Pandas defaulted to it"
+  },
+  {
+   "page": 108,
+   "text": "so if we set validate='1:1' we should get an error."
+  },
+  {
+   "page": 108,
+   "text": "In [4]: pd.merge(combined, player, validate='1:1')"
+  },
+  {
+   "page": 109,
+   "text": "In [1]: rush_df = pg.loc[pg['rush_yards'] > 0,"
+  },
+  {
+   "page": 109,
+   "text": "In [2]: rec_df = pg.loc[pg['rec_yards'] > 0,"
+  },
+  {
+   "page": 109,
+   "text": "In [5]: comb_inner = pd.merge(rush_df, rec_df)"
+  },
+  {
+   "page": 109,
+   "text": "In [7]: comb_left = pd.merge(rush_df, rec_df, how='left')"
+  },
+  {
+   "page": 110,
+   "text": "One thing I find helpful when doing non\u2011inner joins is to include the indicator=True keyword ar\u2011"
+  },
+  {
+   "page": 110,
+   "text": "In [10]: comb_outer = pd.merge(rush_df, rec_df, how='outer',"
+  },
+  {
+   "page": 110,
+   "text": "indicator=True)"
+  },
+  {
+   "page": 110,
+   "text": "In[1]: rush_df.columns = ['gameid', 'rusher_id', 'rush_yards', 'rush_tds']"
+  },
+  {
+   "page": 110,
+   "text": "In[2]: rec_df.columns = ['gameid', 'receiver_id', 'rec_yards', 'rec_tds']"
+  },
+  {
+   "page": 111,
+   "text": "pd.merge(rush_df, rec_df, left_on=['gameid', 'rusher_id'],"
+  },
+  {
+   "page": 111,
+   "text": "right_on=['gameid', 'receiver_id']).head()"
+  },
+  {
+   "page": 111,
+   "text": "In [4]: max_rush_df = (rush_df"
+  },
+  {
+   "page": 111,
+   "text": ".agg(max_rush_yards = ('rush_yards', 'max'),"
+  },
+  {
+   "page": 111,
+   "text": "In [6]: pd.merge(rush_df, max_rush_df, left_on='rusher_id',"
+  },
+  {
+   "page": 111,
+   "text": "right_index=True).head()"
+  },
+  {
+   "page": 112,
+   "text": "rush_df = (pg.loc[pg['rush_yards'] > 0,"
+  },
+  {
+   "page": 112,
+   "text": "rec_df = (pg.loc[pg['rec_yards'] > 0,"
+  },
+  {
+   "page": 113,
+   "text": "In [4]: pd.concat([rush_df, rec_df], axis=1).head()"
+  },
+  {
+   "page": 113,
+   "text": "pass_df = (pg.loc[pg['pass_yards'] > 0,"
+  },
+  {
+   "page": 113,
+   "text": "In [6]: pd.concat([rush_df, rec_df, pass_df], axis=1).head()"
+  },
+  {
+   "page": 113,
+   "text": "Like most Pandas functions, concat takes an axis argument. When you pass axis=1, concat sticks"
+  },
+  {
+   "page": 113,
+   "text": "the DataFrames together side by side horizontally. Both merge and concat with axis=1 provide"
+  },
+  {
+   "page": 113,
+   "text": "When axis=1, you can tell concat how to handle mismatched observations using the join argu\u2011"
+  },
+  {
+   "page": 113,
+   "text": "When axis=0(whichitisbydefault), concatstickstheDataFramestogetherontopofeachother, like"
+  },
+  {
+   "page": 114,
+   "text": "In [1]: qbs = adp.loc[adp['position'] == 'QB']"
+  },
+  {
+   "page": 114,
+   "text": "In [2]: rbs = adp.loc[adp['position'] == 'RB']"
+  },
+  {
+   "page": 114,
+   "text": "Now let\u2019s use pd.concat (with its default axis=0) to stack these on top of each other. The resulting"
+  },
+  {
+   "page": 114,
+   "text": "DataFrame should be 21 + 62 = 83 rows."
+  },
+  {
+   "page": 114,
+   "text": "In [6]: qbs_reset = qbs.reset_index()"
+  },
+  {
+   "page": 114,
+   "text": "In [7]: rbs_reset = rbs.reset_index()"
+  },
+  {
+   "page": 115,
+   "text": "ignore_index=True to concat:"
+  },
+  {
+   "page": 115,
+   "text": "(pd.concat([qbs.reset_index(), rbs.reset_index()], ignore_index=True)"
+  },
+  {
+   "page": 115,
+   "text": "of each other (optionally setting ignore_index=True). We covered how pd.concat can let you"
+  },
+  {
+   "page": 115,
+   "text": "combine two or more DataFrames with the same index left to right via the axis=1 keyword."
+  },
+  {
+   "page": 116,
+   "text": "\u2022 can combine horizontally (axis=1) or vertically (axis=0)"
+  },
+  {
+   "page": 116,
+   "text": "\u2022 let\u2019s you keep observations in all DataFrames (join='inner') or observations in any"
+  },
+  {
+   "page": 116,
+   "text": "DataFrame (join='outer')"
+  },
+  {
+   "page": 122,
+   "text": "DATA_DIR = './data'"
+  },
+  {
+   "page": 122,
+   "text": "conn = sqlite3.connect(path.join(DATA_DIR, 'fantasy.sqlite'))"
+  },
+  {
+   "page": 122,
+   "text": "player_game = pd.read_csv(path.join(DATA_DIR, 'game_data_sample.csv'))"
+  },
+  {
+   "page": 122,
+   "text": "player = pd.read_csv(path.join(DATA_DIR, 'game_data_player_sample.csv'))"
+  },
+  {
+   "page": 122,
+   "text": "game = pd.read_csv(path.join(DATA_DIR, 'game_2017_sample.csv'))"
+  },
+  {
+   "page": 122,
+   "text": "team = pd.read_csv(path.join(DATA_DIR, 'teams.csv'))"
+  },
+  {
+   "page": 122,
+   "text": "player_game.to_sql('player_game', conn, index=False, if_exists='replace')"
+  },
+  {
+   "page": 122,
+   "text": "player.to_sql('player', conn, index=False, if_exists='replace')"
+  },
+  {
+   "page": 122,
+   "text": "game.to_sql('game', conn, index=False, if_exists='replace')"
+  },
+  {
+   "page": 122,
+   "text": "team.to_sql('team', conn, index=False, if_exists='replace')"
+  },
+  {
+   "page": 123,
+   "text": "df = pd.read_sql("
+  },
+  {
+   "page": 124,
+   "text": "WHERE team = 'MIA'"
+  },
+  {
+   "page": 124,
+   "text": "A few things to notice here. First, note the single equals sign. Unlike Python, where = is assignment"
+  },
+  {
+   "page": 124,
+   "text": "and == is testing for equality, in SQL just the one = tests for equality. Even though we\u2019re writing this"
+  },
+  {
+   "page": 125,
+   "text": "WHERE team = 'MIA' AND pos == 'WR'"
+  },
+  {
+   "page": 125,
+   "text": "WHERE team = 'MIA' OR team == 'NE'"
+  },
+  {
+   "page": 127,
+   "text": "rows in the conference table. In other words, our table is 100*32*2 = 6400 rows."
+  },
+  {
+   "page": 128,
+   "text": "WHERE player.team = team.team"
+  },
+  {
+   "page": 128,
+   "text": "WHERE player.team = team.team"
+  },
+  {
+   "page": 129,
+   "text": "player.team = team.team AND"
+  },
+  {
+   "page": 129,
+   "text": "player_game.player_id = player.player_id"
+  },
+  {
+   "page": 129,
+   "text": "giving us a 100*32*716=2,291,200 row result."
+  },
+  {
+   "page": 130,
+   "text": "p.team = t.team AND"
+  },
+  {
+   "page": 130,
+   "text": "pg.player_id = p.player_id"
+  },
+  {
+   "page": 130,
+   "text": "p.team = t.team AND"
+  },
+  {
+   "page": 130,
+   "text": "pg.player_id = p.player_id AND"
+  },
+  {
+   "page": 130,
+   "text": "p.pos == 'RB'"
+  },
+  {
+   "page": 132,
+   "text": "UNION lets you stick data on top of each other to form one table. It\u2019s similar to concat with axis=0"
+  },
+  {
+   "page": 132,
+   "text": "ON <left_table>.<common_column> = <right_table>.<common_column>"
+  },
+  {
+   "page": 133,
+   "text": "WHERE game.home = player.team"
+  },
+  {
+   "page": 133,
+   "text": "WHERE game.away = player.team) AS a"
+  },
+  {
+   "page": 133,
+   "text": "ON a.gameid = b.gameid AND a.player_id = b.player_id"
+  },
+  {
+   "page": 133,
+   "text": "WHERE game.home = player.team"
+  },
+  {
+   "page": 134,
+   "text": "WHERE game.home = player.team"
+  },
+  {
+   "page": 134,
+   "text": "WHERE game.away = player.team"
+  },
+  {
+   "page": 134,
+   "text": "a.gameid = b.gameid AND"
+  },
+  {
+   "page": 134,
+   "text": "a.player_id = b.player_id"
+  },
+  {
+   "page": 135,
+   "text": "In [15]: df.loc[df['player_name'] == 'M.Sanu']"
+  },
+  {
+   "page": 138,
+   "text": "<p id=\"intro\">This is my intro paragraph.</p>"
+  },
+  {
+   "page": 138,
+   "text": "<p id=\"2\" class=\"main-body\">This is is my second paragraph.</p>"
+  },
+  {
+   "page": 140,
+   "text": "table_html = \"\"\""
+  },
+  {
+   "page": 140,
+   "text": "In [3]: html_soup = Soup(table_html)"
+  },
+  {
+   "page": 141,
+   "text": "In [4]: tr_tag = html_soup.find('tr')"
+  },
+  {
+   "page": 141,
+   "text": "In [7]: table_tag = html_soup.find('table')"
+  },
+  {
+   "page": 142,
+   "text": "In [10]: td_tag = html_soup.find('td')"
+  },
+  {
+   "page": 143,
+   "text": "In [18]: all_td_tags = table_tag.find_all('td')"
+  },
+  {
+   "page": 143,
+   "text": "In [20]: all_rows = table_tag.find_all('tr')"
+  },
+  {
+   "page": 143,
+   "text": "In [21]: first_data_row = all_rows[1]"
+  },
+  {
+   "page": 144,
+   "text": "In [23]: all_td_and_th_tags = table_tag.find_all(('td', 'th'))"
+  },
+  {
+   "page": 144,
+   "text": "In [26]: all_rows = table_tag.find_all('tr')"
+  },
+  {
+   "page": 144,
+   "text": "In [27]: list_of_td_lists = [x.find_all('td') for x in all_rows[1:]]"
+  },
+  {
+   "page": 145,
+   "text": "<tr class='PK'>"
+  },
+  {
+   "page": 145,
+   "text": "<td align='right'>178</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td align='right'>14.07</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td class=\"adp-player-name\"><a style=\"color: rgb(30, 57, 72); font"
+  },
+  {
+   "page": 145,
+   "text": "-weight: 300;\" href=\"/players/mason-crosby\">Mason Crosby</a></"
+  },
+  {
+   "page": 145,
+   "text": "<td class=\"d-none d-sm-table-cell\" align='right'>162.6</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td class=\"d-none d-sm-table-cell\" align='right'>5.9</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td class=\"d-none d-sm-table-cell\" align='right'>13.06</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td class=\"d-none d-sm-table-cell\" align='right'>15.10</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td class=\"d-none d-sm-table-cell\" align='right'>44</td>"
+  },
+  {
+   "page": 145,
+   "text": "<td align='center'>"
+  },
+  {
+   "page": 146,
+   "text": "In [3]: adp_soup = Soup(ffc_response.text)"
+  },
+  {
+   "page": 146,
+   "text": "In [3]: tables = adp_soup.find_all('table')"
+  },
+  {
+   "page": 146,
+   "text": "In [5]: adp_table = tables[0]"
+  },
+  {
+   "page": 146,
+   "text": "In [6]: rows = adp_table.find_all('tr')"
+  },
+  {
+   "page": 147,
+   "text": "<th class=\"d-none d-sm-table-cell\">Overall</th>"
+  },
+  {
+   "page": 147,
+   "text": "<th class=\"d-none d-sm-table-cell\">Std.<br/>Dev</th>"
+  },
+  {
+   "page": 147,
+   "text": "<th class=\"d-none d-sm-table-cell\">High</th>"
+  },
+  {
+   "page": 147,
+   "text": "<th class=\"d-none d-sm-table-cell\">Low</th>"
+  },
+  {
+   "page": 147,
+   "text": "<th class=\"d-none d-sm-table-cell\">Times<br/>Drafted</th>"
+  },
+  {
+   "page": 147,
+   "text": "In [8]: first_data_row = rows[1]"
+  },
+  {
+   "page": 147,
+   "text": "<tr class=\"RB\">"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\">1</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\">1.01</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td class=\"adp-player-name\"><a href=\"/players/christian-mccaffrey\" style=\""
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">1.2</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">0.5</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">1.01</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">1.04</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">936</td>"
+  },
+  {
+   "page": 147,
+   "text": "<td align=\"center\">"
+  },
+  {
+   "page": 148,
+   "text": "[<td align=\"right\">1</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"right\">1.01</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td class=\"adp-player-name\"><a href=\"/players/christian-mccaffrey\" style="
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">1.2</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">0.5</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">1.01</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">1.04</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"right\" class=\"d-none d-sm-table-cell\">936</td>,"
+  },
+  {
+   "page": 148,
+   "text": "<td align=\"center\">"
+  },
+  {
+   "page": 148,
+   "text": "In [12]: list_of_parsed_rows = [parse_row(row) for row in rows[1:]]"
+  },
+  {
+   "page": 149,
+   "text": "In [13]: df = DataFrame(list_of_parsed_rows)"
+  },
+  {
+   "page": 149,
+   "text": "df.columns = ['ovr', 'pick', 'name', 'pos', 'team', 'adp', 'std_dev',"
+  },
+  {
+   "page": 149,
+   "text": "In [16]: float_cols =['adp', 'std_dev']"
+  },
+  {
+   "page": 149,
+   "text": "In [17]: int_cols =['ovr', 'drafted']"
+  },
+  {
+   "page": 149,
+   "text": "In [18]: df[float_cols] = df[float_cols].astype(float)"
+  },
+  {
+   "page": 149,
+   "text": "In [19]: df[int_cols] = df[int_cols].astype(int)"
+  },
+  {
+   "page": 149,
+   "text": "In [23]: df.drop('graph', axis=1, inplace=True)"
+  },
+  {
+   "page": 151,
+   "text": "-wdis/?wdis=aaron-rodgers&wdis=drew-brees."
+  },
+  {
+   "page": 152,
+   "text": "teams=12&year=2020'"
+  },
+  {
+   "page": 152,
+   "text": "In [4]: resp = requests.get(fc_url)"
+  },
+  {
+   "page": 152,
+   "text": "In [5]: df = DataFrame(resp.json()['players'])"
+  },
+  {
+   "page": 153,
+   "text": "def fc_adp(scoring='ppr', teams=12, year=2020):"
+  },
+  {
+   "page": 153,
+   "text": "resp = requests.get("
+  },
+  {
+   "page": 153,
+   "text": "f'{ffc_com}/api/v1/adp/{scoring}?teams={teams}&year={year}'"
+  },
+  {
+   "page": 153,
+   "text": "df = DataFrame(resp.json()['players'])"
+  },
+  {
+   "page": 153,
+   "text": "df['year'] = year"
+  },
+  {
+   "page": 153,
+   "text": "df['teams'] = teams"
+  },
+  {
+   "page": 153,
+   "text": "In [8]: df_10_std = fc_adp('standard', 10, 2019)"
+  },
+  {
+   "page": 153,
+   "text": "In [10]: df_history = pd.concat("
+  },
+  {
+   "page": 153,
+   "text": "[fc_adp('standard', 12, year=y) for y in range(2009, 2020)],"
+  },
+  {
+   "page": 153,
+   "text": "ignore_index=True)"
+  },
+  {
+   "page": 161,
+   "text": "In [1]: df.loc[df['pos'] == 'RB', 'rush_yards'].quantile(.95)"
+  },
+  {
+   "page": 162,
+   "text": "In [2]: df.loc[df['pos'] == 'RB', ['rush_yards', 'rec_yards']].describe()"
+  },
+  {
+   "page": 162,
+   "text": "sive line. There are five starting linemen, so the \u201cprobability\u201d of each is 1/5=0.2."
+  },
+  {
+   "page": 163,
+   "text": "0.2*310 + 0.2*311 + 0.2*301 + 0.2*313 + 0.2*310 = 309"
+  },
+  {
+   "page": 165,
+   "text": "df['std'] = (0.1*(df['rush_yards'] + df['rec_yards']) +"
+  },
+  {
+   "page": 165,
+   "text": "df['ppr'] = df['std'] + 1*df['receptions']"
+  },
+  {
+   "page": 165,
+   "text": "df['half_ppr'] = df['std'] + 0.5*df['receptions']"
+  },
+  {
+   "page": 165,
+   "text": "In [3]: g = sns.displot(df, x='std', kind='kde', fill=True)"
+  },
+  {
+   "page": 165,
+   "text": "The shading is done with fill=True and is optional, but I think it looks better."
+  },
+  {
+   "page": 166,
+   "text": "g = (sns.displot(df, x='std', kind='kde', fill=True, hue='pos'))"
+  },
+  {
+   "page": 167,
+   "text": "density plot when pos='RB', another when pos='QB' etc."
+  },
+  {
+   "page": 167,
+   "text": "g = sns.displot(df, x='std', kind='kde', fill=True, hue='pos', col='week',"
+  },
+  {
+   "page": 167,
+   "text": "col_wrap=4, height=2)"
+  },
+  {
+   "page": 168,
+   "text": "week=1, another for week=2 etc."
+  },
+  {
+   "page": 168,
+   "text": "Within each of these, the hue=pos draws separate curves for each position."
+  },
+  {
+   "page": 169,
+   "text": "_df = _df[['pos', scoring]].copy()"
+  },
+  {
+   "page": 169,
+   "text": "_df.columns = ['pos', 'pts']"
+  },
+  {
+   "page": 169,
+   "text": "_df['scoring'] = scoring"
+  },
+  {
+   "page": 170,
+   "text": "df_pts_long = pd.concat("
+  },
+  {
+   "page": 170,
+   "text": "ignore_index=True)"
+  },
+  {
+   "page": 170,
+   "text": "g = sns.displot(df_pts_long,"
+  },
+  {
+   "page": 170,
+   "text": "x='pts', col='pos', hue='scoring', kind='kde"
+  },
+  {
+   "page": 170,
+   "text": "fill=True, col_wrap=2, aspect=1.3)"
+  },
+  {
+   "page": 172,
+   "text": "In [1]: g = sns.relplot(x='caught_airyards', y='raw_yac', data=df)"
+  },
+  {
+   "page": 173,
+   "text": "In [2]: g = sns.relplot(x='caught_airyards', y='raw_yac', hue='pos',"
+  },
+  {
+   "page": 173,
+   "text": "data=df)"
+  },
+  {
+   "page": 174,
+   "text": "df.loc[df['pos'] == 'WR',"
+  },
+  {
+   "page": 174,
+   "text": "g = sns.relplot(x='rec_raw_airyards', y='ppr',"
+  },
+  {
+   "page": 174,
+   "text": "data=df.query(\"pos == 'WR'\"))"
+  },
+  {
+   "page": 175,
+   "text": "sns.relplot(x='std', y='ppr', data=df.query(\"pos == 'WR'\"))"
+  },
+  {
+   "page": 176,
+   "text": "You make a lineplot by passing the argument kind='line' to relplot. When working with line"
+  },
+  {
+   "page": 177,
+   "text": "g = sns.relplot(x='week', y='std', kind='line', hue='pos', data=df)"
+  },
+  {
+   "page": 178,
+   "text": "df.loc[(df['pos'] == 'QB') & (df['week'] == 1),"
+  },
+  {
+   "page": 178,
+   "text": "max_pts_by_pos_week = (df.groupby(['pos', 'week'], as_index=False)"
+  },
+  {
+   "page": 178,
+   "text": "g = sns.relplot(x='week', y='std', kind='line', hue='pos', style='pos',"
+  },
+  {
+   "page": 178,
+   "text": "data=max_pts_by_pos_week, height=4, aspect=1.2)"
+  },
+  {
+   "page": 179,
+   "text": "g = sns.relplot(x='week', y='std', kind='line', hue='player_name',"
+  },
+  {
+   "page": 179,
+   "text": "col='player_name', height=2, aspect=1.2, col_wrap=3,"
+  },
+  {
+   "page": 179,
+   "text": "legend=False, data=df.query(\"pos == 'QB'\"))"
+  },
+  {
+   "page": 181,
+   "text": "g = sns.displot(df_pts_long,"
+  },
+  {
+   "page": 181,
+   "text": "x='pts', col='pos', hue='scoring', kind='kde"
+  },
+  {
+   "page": 181,
+   "text": "fill=True)"
+  },
+  {
+   "page": 182,
+   "text": "g = sns.displot(df_pts_long,"
+  },
+  {
+   "page": 182,
+   "text": "x='pts', col='pos', hue='scoring', kind='kde"
+  },
+  {
+   "page": 182,
+   "text": "fill=True, col_wrap=2)"
+  },
+  {
+   "page": 182,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 182,
+   "text": "g.set(xlim=(-10, 40), ylim=(0, 0.014))"
+  },
+  {
+   "page": 183,
+   "text": "it legend=False."
+  },
+  {
+   "page": 185,
+   "text": "(d) Using your down as columns plot from (c) add row='posteam' keyword. We didn\u2019t cover this"
+  },
+  {
+   "page": 186,
+   "text": "touchdown or not = model(yards to endzone)"
+  },
+  {
+   "page": 186,
+   "text": "touchdown or not = model(yards to endzone, time left in game)"
+  },
+  {
+   "page": 186,
+   "text": "touchdown or not = model(yards to endzone)"
+  },
+  {
+   "page": 187,
+   "text": "model(...)= No"
+  },
+  {
+   "page": 187,
+   "text": "prob td = 1 + -0.01*yards to go + -0.0000001*yards to go ^ 2"
+  },
+  {
+   "page": 187,
+   "text": "y = m*x + b"
+  },
+  {
+   "page": 187,
+   "text": "y = b0 + b1*x1 + b2*x2 + ... + ... bn*xn"
+  },
+  {
+   "page": 188,
+   "text": "prob td = b0 + b1*(yards to go)+ b2*(yards to go ^ 2)"
+  },
+  {
+   "page": 188,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 188,
+   "text": "df = pd.read_csv(path.join(DATA_DIR, 'play_data_sample.csv'))"
+  },
+  {
+   "page": 188,
+   "text": "df = df.loc[(df['play_type'] == 'run') | (df['play_type'] == 'pass')]"
+  },
+  {
+   "page": 188,
+   "text": "df['offensive_td'] = ("
+  },
+  {
+   "page": 188,
+   "text": "(df['touchdown'] == 1) & (df['yards_gained'] > 0))"
+  },
+  {
+   "page": 188,
+   "text": "df['offensive_td'] = df['offensive_td'].astype(int)"
+  },
+  {
+   "page": 188,
+   "text": "df['yardline_100_sq'] = df['yardline_100'] ** 2"
+  },
+  {
+   "page": 190,
+   "text": "In [2]: model = smf.ols("
+  },
+  {
+   "page": 190,
+   "text": "formula='offensive_td ~ yardline_100 + yardline_100_sq', data=df)"
+  },
+  {
+   "page": 190,
+   "text": "In [3]: results = model.fit()"
+  },
+  {
+   "page": 190,
+   "text": "================================================================="
+  },
+  {
+   "page": 190,
+   "text": "================================================================="
+  },
+  {
+   "page": 191,
+   "text": "b0, b1, b2 = results.params"
+  },
+  {
+   "page": 191,
+   "text": "In [9]: df['offensive_td_hat'] = results.predict(df)"
+  },
+  {
+   "page": 192,
+   "text": "prob of winning toss = model(whether you call heads)"
+  },
+  {
+   "page": 193,
+   "text": "coin = ['H', 'T']"
+  },
+  {
+   "page": 193,
+   "text": "df = DataFrame(index=range(100))"
+  },
+  {
+   "page": 193,
+   "text": "df['guess'] = [random.choice(coin) for _ in range(100)]"
+  },
+  {
+   "page": 193,
+   "text": "df['result'] = [random.choice(coin) for _ in range(100)]"
+  },
+  {
+   "page": 193,
+   "text": "df['right'] = (df['guess'] == df['result']).astype(int)"
+  },
+  {
+   "page": 193,
+   "text": "model = smf.ols(formula='right ~ C(guess)', data=df)"
+  },
+  {
+   "page": 193,
+   "text": "results = model.fit()"
+  },
+  {
+   "page": 193,
+   "text": "================================================================="
+  },
+  {
+   "page": 193,
+   "text": "================================================================="
+  },
+  {
+   "page": 195,
+   "text": "model = smf.ols(formula="
+  },
+  {
+   "page": 195,
+   "text": "\"\"\", data=df)"
+  },
+  {
+   "page": 195,
+   "text": "results = model.fit()"
+  },
+  {
+   "page": 196,
+   "text": "====================================================================="
+  },
+  {
+   "page": 196,
+   "text": "====================================================================="
+  },
+  {
+   "page": 197,
+   "text": "model = smf.ols(formula="
+  },
+  {
+   "page": 197,
+   "text": "\"\"\", data=df)"
+  },
+  {
+   "page": 197,
+   "text": "results = model.fit()"
+  },
+  {
+   "page": 197,
+   "text": "====================================================================="
+  },
+  {
+   "page": 197,
+   "text": "====================================================================="
+  },
+  {
+   "page": 198,
+   "text": "ave points = b0 + b1*adp + b2*ended_last_season_on_ir"
+  },
+  {
+   "page": 199,
+   "text": "drop_first=True argument to get_dummies to have it return only three columns."
+  },
+  {
+   "page": 199,
+   "text": "ave points = b0 + b1*adp"
+  },
+  {
+   "page": 199,
+   "text": "more realistic. All of these tweaks basically involve keeping the linear framework (y = b0 + x1*b1"
+  },
+  {
+   "page": 200,
+   "text": "ave points = b0 + b1*adp + b2*adp^2"
+  },
+  {
+   "page": 200,
+   "text": "In the model without squared terms, ave points = b0 + b1*adp, this derivative is just b1, which"
+  },
+  {
+   "page": 200,
+   "text": "With squared terms like ave points = b0 + b1*adp + b2*adp^2 the precise value of the deriva\u2011"
+  },
+  {
+   "page": 200,
+   "text": "rookie qb passing yards = b0 + b1*college passing yards"
+  },
+  {
+   "page": 200,
+   "text": "ln(passing yards)= b0 + b1*ln(college passing yards)"
+  },
+  {
+   "page": 200,
+   "text": "ln(passing yards)= b0 + b1*ln(college passing yards)+ b2*is_under_6_ft"
+  },
+  {
+   "page": 201,
+   "text": "wpa = b0 + b1*offensive_td + b2*turnover + ..."
+  },
+  {
+   "page": 201,
+   "text": "wpa = b0 + b1*offensive_td + b2*turnover + b3*(is_4th_q*turnover)+ ..."
+  },
+  {
+   "page": 201,
+   "text": "df['is_4'] = (df['qtr'] == 4)"
+  },
+  {
+   "page": 201,
+   "text": "df['turnover'] = df['turnover'].astype(int)"
+  },
+  {
+   "page": 201,
+   "text": "model = smf.ols(formula="
+  },
+  {
+   "page": 201,
+   "text": "\"\"\", data=df)"
+  },
+  {
+   "page": 201,
+   "text": "results = model.fit()"
+  },
+  {
+   "page": 202,
+   "text": "===================================================================="
+  },
+  {
+   "page": 202,
+   "text": "===================================================================="
+  },
+  {
+   "page": 202,
+   "text": "lowers win probability by -0.12, the former by -0.12 + -0.08 = -0.20."
+  },
+  {
+   "page": 203,
+   "text": "smf.logit(formula='touchdown ~ yardline_100 + yardline_100_sq', data=df)"
+  },
+  {
+   "page": 203,
+   "text": "results = model.fit()"
+  },
+  {
+   "page": 203,
+   "text": "================================================================="
+  },
+  {
+   "page": 203,
+   "text": "================================================================="
+  },
+  {
+   "page": 203,
+   "text": "b0, b1, b2 = logit_results.params"
+  },
+  {
+   "page": 203,
+   "text": "value = (b0 + b1*yds + b2*(yds**2))"
+  },
+  {
+   "page": 206,
+   "text": "xvars = ['carries', 'rush_yards', 'rush_fumbles', 'rush_tds', 'targets',"
+  },
+  {
+   "page": 206,
+   "text": "yvar = 'pos'"
+  },
+  {
+   "page": 206,
+   "text": "In [3]: train, test = train_test_split(df, test_size=0.20)"
+  },
+  {
+   "page": 206,
+   "text": "model = RandomForestClassifier(n_estimators=100)"
+  },
+  {
+   "page": 207,
+   "text": "In [5]: test['pos_hat'] = model.predict(test[xvars])"
+  },
+  {
+   "page": 207,
+   "text": "In [6]: test['correct'] = (test['pos_hat'] == test['pos'])"
+  },
+  {
+   "page": 207,
+   "text": "probs = DataFrame(model.predict_proba(test[xvars]),"
+  },
+  {
+   "page": 207,
+   "text": "index=test.index,"
+  },
+  {
+   "page": 207,
+   "text": "columns=model.classes_)"
+  },
+  {
+   "page": 208,
+   "text": "results = pd.concat(["
+  },
+  {
+   "page": 208,
+   "text": "probs], axis=1)"
+  },
+  {
+   "page": 209,
+   "text": "In [14]: model = RandomForestClassifier(n_estimators=100)"
+  },
+  {
+   "page": 209,
+   "text": "In [15]: scores = cross_val_score(model, df[xvars], df[yvar], cv=10)"
+  },
+  {
+   "page": 209,
+   "text": "With cv=10, we\u2019re telling scikit learn to do divide our data into 10 groups. This gives back 10 separate"
+  },
+  {
+   "page": 210,
+   "text": "Series(model.feature_importances_, xvars).sort_values(ascending=False)"
+  },
+  {
+   "page": 212,
+   "text": "def runs_till_threshold(i, p=0.05):"
+  },
+  {
+   "page": 212,
+   "text": "pvalue = run_sim_get_pvalue()"
+  },
+  {
+   "page": 212,
+   "text": "ave points = b0 + b1*adp + b2*is_rookie"
+  },
+  {
+   "page": 217,
+   "text": "roster_dict = {'qb': 'Tom Brady', 'rb': 'Dalvin Cook', 'wr': 'DJ Chark'}"
+  },
+  {
+   "page": 217,
+   "text": "In [1]: roster_dict1 = {}"
+  },
+  {
+   "page": 217,
+   "text": "roster_dict1[pos] = roster_dict[pos].upper()"
+  },
+  {
+   "page": 217,
+   "text": "In [4]: roster_dict2 = {pos: roster_dict[pos].upper()"
+  },
+  {
+   "page": 217,
+   "text": "In [6]: roster_dict3 = {pos: name.upper()"
+  },
+  {
+   "page": 235,
+   "text": "weekly_points = 100"
+  },
+  {
+   "page": 235,
+   "text": "weekly_points = weekly_points + 28"
+  },
+  {
+   "page": 235,
+   "text": "weekly_points = weekly_points + 5"
+  },
+  {
+   "page": 236,
+   "text": "return player.replace(\"'\", '').lower() == 'leveon bell'"
+  },
+  {
+   "page": 236,
+   "text": "if score >= 100:"
+  },
+  {
+   "page": 236,
+   "text": "[x for x in giants_roster if x != 'OBJ']"
+  },
+  {
+   "page": 237,
+   "text": "In [26]: league_settings['number_of_teams'] = 10"
+  },
+  {
+   "page": 237,
+   "text": "settings['ppr'] = not settings['ppr']"
+  },
+  {
+   "page": 239,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 239,
+   "text": "adp = pd.read_csv(path.join(DATA_DIR, 'adp_2017.csv'))"
+  },
+  {
+   "page": 239,
+   "text": "In [2]: adp50 = adp.head(50)"
+  },
+  {
+   "page": 239,
+   "text": "In [3]: adp50 = adp.sort_values('adp').head(50)"
+  },
+  {
+   "page": 239,
+   "text": "In [4]: adp.sort_values('name', ascending=False, inplace=True)"
+  },
+  {
+   "page": 239,
+   "text": "In [10]: adp_simple = adp[['name', 'position', 'adp']]"
+  },
+  {
+   "page": 240,
+   "text": "In [11]: adp_simple = adp_simple[['position', 'name', 'adp']]"
+  },
+  {
+   "page": 240,
+   "text": "In [12]: adp_simple['team'] = adp['team']"
+  },
+  {
+   "page": 240,
+   "text": "In [13]: adp.to_csv(path.join(DATA_DIR, 'adp.txt'), sep='|')"
+  },
+  {
+   "page": 241,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 241,
+   "text": "pg = pd.read_csv(path.join(DATA_DIR, 'player_game_2017_sample.csv'))"
+  },
+  {
+   "page": 241,
+   "text": "In [15]: pg['rec_pts_ppr'] = (0.1*pg['rec_yards'] + 6*pg['rec_tds']"
+  },
+  {
+   "page": 241,
+   "text": "In [17]: (pg['player_desc'] = pg['player_name'] + ' is the ' + pg['team']"
+  },
+  {
+   "page": 242,
+   "text": "In [25]: pg['is_possession_rec'] = pg['caught_airyards'] > pg['raw_yac']"
+  },
+  {
+   "page": 242,
+   "text": "pg['len_last_name'] = (pg['player_name']"
+  },
+  {
+   "page": 242,
+   "text": "In [29]: pg['gameid'] = pg['gameid'].astype(str)"
+  },
+  {
+   "page": 243,
+   "text": "In [31]: pg.columns = [x.replace('_', ' ') for x in pg.columns]"
+  },
+  {
+   "page": 243,
+   "text": "In [33]: pg.columns = [x.replace(' ', '_') for x in pg.columns]"
+  },
+  {
+   "page": 243,
+   "text": "In [35]: pg['rush_td_percentage'] = pg['rush_tds']/pg['carries']"
+  },
+  {
+   "page": 244,
+   "text": "In [37]: pg['rush_td_percentage'].fillna(-99, inplace=True)"
+  },
+  {
+   "page": 244,
+   "text": "In [39]: pg.drop('rush_td_percentage', axis=1, inplace=True)"
+  },
+  {
+   "page": 244,
+   "text": "If you forget the axis=1 Pandas will try to drop the row with the index value 'rush_td_percentage"
+  },
+  {
+   "page": 244,
+   "text": "Withouttheinplace=True,Pandasjustreturnsanewcopyofpgwithoutthe'rush_td_percentage"
+  },
+  {
+   "page": 244,
+   "text": "pg = pg.drop('rush_td_percentage', axis=1)"
+  },
+  {
+   "page": 245,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 245,
+   "text": "pg = pd.read_csv(path.join(DATA_DIR, 'player_game_2017_sample.csv'))"
+  },
+  {
+   "page": 245,
+   "text": "pg['total_yards1'] = pg['rush_yards'] + pg['rec_yards'] + pg['pass_yards']"
+  },
+  {
+   "page": 245,
+   "text": "pg['total_yards2'] = pg[['rush_yards', 'rec_yards', 'pass_yards']].sum("
+  },
+  {
+   "page": 245,
+   "text": "(pg['total_yards1'] == pg['total_yards2']).all()"
+  },
+  {
+   "page": 245,
+   "text": "In [44]: ((pg['pass_yards'] >= 300) & (pg['pass_tds'] >= 3)).sum()"
+  },
+  {
+   "page": 245,
+   "text": "(((pg['pass_yards'] >= 300) & (pg['pass_tds'] >= 3)).sum()"
+  },
+  {
+   "page": 245,
+   "text": "/ (pg['pos'] == 'QB').sum())"
+  },
+  {
+   "page": 247,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 247,
+   "text": "adp = pd.read_csv(path.join(DATA_DIR, 'adp_2017.csv'))"
+  },
+  {
+   "page": 247,
+   "text": "In [52]: adp_cb1 = adp.loc[adp['team'] == 'DAL', ['name', 'position', 'adp"
+  },
+  {
+   "page": 247,
+   "text": "In [54]: adp_cb2 = adp.query(\"team == 'DAL'\")[['name', 'position', 'adp']]"
+  },
+  {
+   "page": 247,
+   "text": "In [56]: adp_nocb = adp.loc[adp['team'] != 'DAL',"
+  },
+  {
+   "page": 248,
+   "text": "In [58]: adp['last_name'] = adp['name'].apply(lambda x: x.split(' ')[1])"
+  },
+  {
+   "page": 248,
+   "text": "In [60]: dups = adp[['last_name', 'position']].duplicated(keep=False)"
+  },
+  {
+   "page": 248,
+   "text": "In [61]: adp_dups = adp.loc[dups]"
+  },
+  {
+   "page": 248,
+   "text": "In [62]: adp_no_dups = adp.loc[~dups]"
+  },
+  {
+   "page": 248,
+   "text": "adp['adp_description'] = np.nan"
+  },
+  {
+   "page": 248,
+   "text": "adp.loc[adp['adp'] < 40, 'adp_description'] = 'stud'"
+  },
+  {
+   "page": 248,
+   "text": "adp.loc[adp['adp'] > 120, 'adp_description'] = 'scrub'"
+  },
+  {
+   "page": 248,
+   "text": "In [80]: adp_no_desc1 = adp.loc[adp['adp_description'].isnull()]"
+  },
+  {
+   "page": 248,
+   "text": "In [81]: adp_no_desc2 = adp.query(\"adp_description.isnull()\")"
+  },
+  {
+   "page": 249,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 249,
+   "text": "pbp = pd.read_csv(path.join(DATA_DIR, 'play_data_sample.csv'))"
+  },
+  {
+   "page": 249,
+   "text": ".query(\"play_type == 'run'\")"
+  },
+  {
+   "page": 250,
+   "text": ".query(\"play_type == 'run'\")"
+  },
+  {
+   "page": 251,
+   "text": "pbp['lte_0_yards'] = pbp['yards_gained'] <= 0"
+  },
+  {
+   "page": 251,
+   "text": ".query(\"play_type == 'run'\")"
+  },
+  {
+   "page": 253,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 253,
+   "text": "df_touch = pd.read_csv(path.join(DATA_DIR, 'problems/combine1', 'touch.csv"
+  },
+  {
+   "page": 253,
+   "text": "df_yard = pd.read_csv(path.join(DATA_DIR, 'problems/combine1', 'yard.csv')"
+  },
+  {
+   "page": 253,
+   "text": "df_td = pd.read_csv(path.join(DATA_DIR, 'problems/combine1', 'td.csv'))"
+  },
+  {
+   "page": 253,
+   "text": "df_comb1 = pd.merge(df_touch, df_yard)"
+  },
+  {
+   "page": 253,
+   "text": "df_comb1 = pd.merge(df_comb1, df_td, how='left')"
+  },
+  {
+   "page": 253,
+   "text": "df_comb1[['rush_tds', 'rec_tds']] = df_comb1[['rush_tds', 'rec_tds']]."
+  },
+  {
+   "page": 253,
+   "text": "df_comb2 = pd.concat([df_touch.set_index('id'), df_yard.set_index('id'),"
+  },
+  {
+   "page": 253,
+   "text": "df_td.set_index('id')], axis=1)"
+  },
+  {
+   "page": 253,
+   "text": "df_comb2[['rush_tds', 'rec_tds']] = df_comb2[['rush_tds', 'rec_tds']]."
+  },
+  {
+   "page": 254,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 254,
+   "text": "qb = pd.read_csv(path.join(DATA_DIR, 'problems/combine2', 'qb.csv'))"
+  },
+  {
+   "page": 254,
+   "text": "rb = pd.read_csv(path.join(DATA_DIR, 'problems/combine2', 'rb.csv'))"
+  },
+  {
+   "page": 254,
+   "text": "wr = pd.read_csv(path.join(DATA_DIR, 'problems/combine2', 'wr.csv'))"
+  },
+  {
+   "page": 254,
+   "text": "te = pd.read_csv(path.join(DATA_DIR, 'problems/combine2', 'te.csv'))"
+  },
+  {
+   "page": 254,
+   "text": "In [7]: df = pd.concat([qb, rb, wr, te])"
+  },
+  {
+   "page": 254,
+   "text": "DATA_DIR = '/Users/nathan/ltcwff-files/data'"
+  },
+  {
+   "page": 254,
+   "text": "adp = pd.read_csv(path.join(DATA_DIR, 'adp_2017.csv'))"
+  },
+  {
+   "page": 254,
+   "text": ".query(f\"position == '{pos}'\")"
+  },
+  {
+   "page": 254,
+   "text": ".to_csv(path.join(DATA_DIR, f'adp_{pos}.csv'), index=False))"
+  },
+  {
+   "page": 254,
+   "text": "df = pd.concat([pd.read_csv(path.join(DATA_DIR, f'adp_{pos}.csv'))"
+  },
+  {
+   "page": 254,
+   "text": "for pos in ['QB', 'RB', 'WR', 'TE', 'PK', 'DEF']], ignore_index=True)"
+  },
+  {
+   "page": 255,
+   "text": "player_game.team = team.team AND"
+  },
+  {
+   "page": 255,
+   "text": "game.gameid = player_game.gameid AND"
+  },
+  {
+   "page": 255,
+   "text": "team.conference = 'AFC' AND"
+  },
+  {
+   "page": 255,
+   "text": "player_game.pos = 'QB'"
+  },
+  {
+   "page": 255,
+   "text": "pg.player_id = p.player_id AND"
+  },
+  {
+   "page": 255,
+   "text": "g.gameid = pg.gameid AND"
+  },
+  {
+   "page": 255,
+   "text": "t.team = p.team AND"
+  },
+  {
+   "page": 255,
+   "text": "t.conference = 'AFC' AND"
+  },
+  {
+   "page": 255,
+   "text": "p.pos = 'QB'"
+  },
+  {
+   "page": 255,
+   "text": "g.home = th.team AND"
+  },
+  {
+   "page": 255,
+   "text": "g.away = ta.team"
+  },
+  {
+   "page": 256,
+   "text": "ffc_url = (ffc_base_url + '/adp' + _scoring_helper(scoring) +"
+  },
+  {
+   "page": 256,
+   "text": "ffc_response = requests.get(ffc_url)"
+  },
+  {
+   "page": 256,
+   "text": "adp_soup = Soup(ffc_response.text)"
+  },
+  {
+   "page": 256,
+   "text": "tables = adp_soup.find_all('table')"
+  },
+  {
+   "page": 256,
+   "text": "adp_table = tables[0]"
+  },
+  {
+   "page": 256,
+   "text": "rows = adp_table.find_all('tr')"
+  },
+  {
+   "page": 256,
+   "text": "list_of_parsed_rows = [_parse_row(row) for row in rows[1:]]"
+  },
+  {
+   "page": 256,
+   "text": "df = DataFrame(list_of_parsed_rows)"
+  },
+  {
+   "page": 256,
+   "text": "df.columns = ['ovr', 'pick', 'name', 'pos', 'team', 'adp', 'std_dev',"
+  },
+  {
+   "page": 256,
+   "text": "float_cols =['adp', 'std_dev']"
+  },
+  {
+   "page": 256,
+   "text": "int_cols =['ovr', 'drafted']"
+  },
+  {
+   "page": 256,
+   "text": "df[float_cols] = df[float_cols].astype(float)"
+  },
+  {
+   "page": 256,
+   "text": "df[int_cols] = df[int_cols].astype(int)"
+  },
+  {
+   "page": 256,
+   "text": "df.drop('graph', axis=1, inplace=True)"
+  },
+  {
+   "page": 257,
+   "text": "if scoring == 'ppr':"
+  },
+  {
+   "page": 257,
+   "text": "elif scoring == 'half':"
+  },
+  {
+   "page": 257,
+   "text": "elif scoring == 'std':"
+  },
+  {
+   "page": 257,
+   "text": "parsed_row = [str(x.string) for x in row.find_all('td')]"
+  },
+  {
+   "page": 257,
+   "text": "link = ffc_base_url + str(row.find_all('a')[0].get('href'))"
+  },
+  {
+   "page": 257,
+   "text": "df.columns = ['ovr', 'pick', 'name', 'pos', 'team', 'adp', 'std_dev', '"
+  },
+  {
+   "page": 258,
+   "text": "ffc_response = requests.get(url)"
+  },
+  {
+   "page": 258,
+   "text": "player_soup = Soup(ffc_response.text)"
+  },
+  {
+   "page": 258,
+   "text": "rows = player_soup.find_all('tr')"
+  },
+  {
+   "page": 258,
+   "text": "list_of_parsed_rows = [_parse_row(row) for row in rows]"
+  },
+  {
+   "page": 258,
+   "text": "return_dict = {}"
+  },
+  {
+   "page": 258,
+   "text": "return_dict['height'] = list_of_parsed_rows[2][0]"
+  },
+  {
+   "page": 258,
+   "text": "return_dict['weight'] = list_of_parsed_rows[3][0]"
+  },
+  {
+   "page": 258,
+   "text": "return_dict['birthday'] = list_of_parsed_rows[1][0]"
+  },
+  {
+   "page": 258,
+   "text": "return_dict['drafted_year'] = list_of_parsed_rows[5][0]"
+  },
+  {
+   "page": 258,
+   "text": "return_dict['drafted_pick'] = list_of_parsed_rows[6][0]"
+  },
+  {
+   "page": 258,
+   "text": "return_dict['drafted_team'] = list_of_parsed_rows[7][0]"
+  },
+  {
+   "page": 259,
+   "text": "resp_adp = requests.get(url_adp)"
+  },
+  {
+   "page": 259,
+   "text": "resp_player = requests.get(url_player)"
+  },
+  {
+   "page": 259,
+   "text": "df_adp = DataFrame(resp_adp.json()['adp']['player'])"
+  },
+  {
+   "page": 259,
+   "text": "df_player = DataFrame(resp_player.json()['players']['player'])"
+  },
+  {
+   "page": 259,
+   "text": "df = pd.merge(df_adp, df_player)"
+  },
+  {
+   "page": 259,
+   "text": "df = df.query(\"position in ('WR', 'RB', 'TE', 'QB', 'Def', 'PK')\")"
+  },
+  {
+   "page": 259,
+   "text": "df = df.head(200)"
+  },
+  {
+   "page": 260,
+   "text": "g = (sns.FacetGrid(pbp)"
+  },
+  {
+   "page": 260,
+   "text": ".map(sns.kdeplot, 'yards_gained', fill=True))"
+  },
+  {
+   "page": 260,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 261,
+   "text": "g = (sns.FacetGrid(pbp.query(\"down <= 3\"), hue='down')"
+  },
+  {
+   "page": 261,
+   "text": ".map(sns.kdeplot, 'yards_gained', fill=True))"
+  },
+  {
+   "page": 261,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 261,
+   "text": "g = (sns.FacetGrid(pbp.query(\"down <= 3\"), col='down')"
+  },
+  {
+   "page": 261,
+   "text": ".map(sns.kdeplot, 'yards_gained', fill=True))"
+  },
+  {
+   "page": 261,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 262,
+   "text": "g = (sns.FacetGrid(pbp.query(\"down <= 3\"), col='down', row='posteam')"
+  },
+  {
+   "page": 262,
+   "text": ".map(sns.kdeplot, 'yards_gained', fill=True))"
+  },
+  {
+   "page": 262,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 264,
+   "text": "g = (sns.FacetGrid(pbp.query(\"down <= 3\"), col='down', row='posteam',"
+  },
+  {
+   "page": 264,
+   "text": "hue='posteam')"
+  },
+  {
+   "page": 264,
+   "text": ".map(sns.kdeplot, 'yards_gained', fill=True))"
+  },
+  {
+   "page": 264,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 265,
+   "text": "pg = pd.read_csv(path.join(DATA_DIR, 'player_game_2017_sample.csv'))"
+  },
+  {
+   "page": 265,
+   "text": "g = sns.relplot(x='carries', y='rush_yards', hue='pos', data=pg)"
+  },
+  {
+   "page": 265,
+   "text": "g.figure.subplots_adjust(top=0.9)"
+  },
+  {
+   "page": 266,
+   "text": "pg['ypc'] = pg['rush_yards']/pg['carries']"
+  },
+  {
+   "page": 267,
+   "text": "b0, b1, b2 = results.params"
+  },
+  {
+   "page": 267,
+   "text": "df['offensive_td_hat_alt'] = df['yardline_100'].apply(prob_of_td)"
+  },
+  {
+   "page": 267,
+   "text": "In [4]: (results.predict(df) == df['offensive_td_hat_alt']).all()"
+  },
+  {
+   "page": 268,
+   "text": "model_b = smf.ols("
+  },
+  {
+   "page": 268,
+   "text": "formula='offensive_td ~ yardline_100 + yardline_100_sq +ydstogo', data"
+  },
+  {
+   "page": 268,
+   "text": "results_b = model_b.fit()"
+  },
+  {
+   "page": 268,
+   "text": "================================================================="
+  },
+  {
+   "page": 268,
+   "text": "================================================================="
+  },
+  {
+   "page": 269,
+   "text": "model_c = smf.ols(formula='offensive_td ~ yardline_100 + yardline_100_sq +"
+  },
+  {
+   "page": 269,
+   "text": "C(down)', data=df)"
+  },
+  {
+   "page": 269,
+   "text": "results_c = model_c.fit()"
+  },
+  {
+   "page": 269,
+   "text": "================================================================="
+  },
+  {
+   "page": 269,
+   "text": "================================================================="
+  },
+  {
+   "page": 270,
+   "text": "df['is2'] = df['down'] == 2"
+  },
+  {
+   "page": 270,
+   "text": "df['is3'] = df['down'] == 3"
+  },
+  {
+   "page": 270,
+   "text": "df['is4'] = df['down'] == 4"
+  },
+  {
+   "page": 270,
+   "text": "model_d = smf.ols(formula='offensive_td ~ yardline_100 + yardline_100_sq +"
+  },
+  {
+   "page": 270,
+   "text": "is2 + is3 + is4', data=df)"
+  },
+  {
+   "page": 270,
+   "text": "results_d = model_d.fit()"
+  },
+  {
+   "page": 270,
+   "text": "================================================================="
+  },
+  {
+   "page": 270,
+   "text": "================================================================="
+  },
+  {
+   "page": 271,
+   "text": "coin = ['H', 'T']"
+  },
+  {
+   "page": 271,
+   "text": "df = DataFrame(index=range(100))"
+  },
+  {
+   "page": 271,
+   "text": "df['guess'] = [random.choice(coin) for _ in range(100)]"
+  },
+  {
+   "page": 271,
+   "text": "df['result'] = [random.choice(coin) for _ in range(100)]"
+  },
+  {
+   "page": 271,
+   "text": "df['right'] = (df['guess'] == df['result']).astype(int)"
+  },
+  {
+   "page": 271,
+   "text": "model = smf.ols(formula='right ~ C(guess)', data=df)"
+  },
+  {
+   "page": 271,
+   "text": "results = model.fit()"
+  },
+  {
+   "page": 271,
+   "text": "sims_1k = Series([run_sim_get_pvalue() for _ in range(1000)])"
+  },
+  {
+   "page": 271,
+   "text": "def runs_till_threshold(i, p=0.05):"
+  },
+  {
+   "page": 271,
+   "text": "pvalue = run_sim_get_pvalue()"
+  },
+  {
+   "page": 271,
+   "text": "sim_time_till_sig_100 = Series([runs_till_threshold(1) for _ in range(100)"
+  },
+  {
+   "page": 272,
+   "text": "p = 0.05"
+  },
+  {
+   "page": 272,
+   "text": "g_mean = 1/p"
+  },
+  {
+   "page": 272,
+   "text": "g_median = -1/log(1-p, 2)"
+  },
+  {
+   "page": 273,
+   "text": "model_a = smf.ols(formula="
+  },
+  {
+   "page": 273,
+   "text": "\"\"\", data=df)"
+  },
+  {
+   "page": 273,
+   "text": "results_a = model_a.fit()"
+  },
+  {
+   "page": 273,
+   "text": "==================================================================="
+  },
+  {
+   "page": 273,
+   "text": "==================================================================="
+  },
+  {
+   "page": 274,
+   "text": "model_b = smf.ols(formula="
+  },
+  {
+   "page": 274,
+   "text": "\"\"\", data=df)"
+  },
+  {
+   "page": 274,
+   "text": "results_b = model_b.fit()"
+  },
+  {
+   "page": 274,
+   "text": "==================================================================="
+  },
+  {
+   "page": 274,
+   "text": "==================================================================="
+  },
+  {
+   "page": 275,
+   "text": "df_mean = df.groupby('player_id')[xvars].mean()"
+  },
+  {
+   "page": 275,
+   "text": "df_mean['pos'] = df.groupby('player_id')[yvar].first()"
+  },
+  {
+   "page": 275,
+   "text": "model_a = RandomForestClassifier(n_estimators=100)"
+  },
+  {
+   "page": 275,
+   "text": "scores_a = cross_val_score(model_a, df_mean[xvars], df_mean[yvar], cv=10)"
+  },
+  {
+   "page": 276,
+   "text": "df_med = df.groupby('player_id')[xvars].median()"
+  },
+  {
+   "page": 276,
+   "text": "df_max = df.groupby('player_id')[xvars].max()"
+  },
+  {
+   "page": 276,
+   "text": "df_min = df.groupby('player_id')[xvars].min()"
+  },
+  {
+   "page": 276,
+   "text": "df_mean = df.groupby('player_id')[xvars].mean()"
+  },
+  {
+   "page": 276,
+   "text": "df_med.columns = [f'{x}_med' for x in df_med.columns]"
+  },
+  {
+   "page": 276,
+   "text": "df_max.columns = [f'{x}_max' for x in df_max.columns]"
+  },
+  {
+   "page": 276,
+   "text": "df_min.columns = [f'{x}_min' for x in df_min.columns]"
+  },
+  {
+   "page": 276,
+   "text": "df_mean.columns = [f'{x}_mean' for x in df_mean.columns]"
+  },
+  {
+   "page": 276,
+   "text": "df_mult = pd.concat([df_med, df_mean, df_min, df_max], axis=1)"
+  },
+  {
+   "page": 276,
+   "text": "xvars_mult = list(df_mult.columns)"
+  },
+  {
+   "page": 276,
+   "text": "df_mult['pos'] = df.groupby('player_id')[yvar].first()"
+  },
+  {
+   "page": 276,
+   "text": "model_b = RandomForestClassifier(n_estimators=100)"
+  },
+  {
+   "page": 276,
+   "text": "scores_b = cross_val_score(model_b, df_mult[xvars_mult], df_mult[yvar], cv"
+  }
+ ],
+ "tables": [
+  {
+   "page": 11,
+   "caption": "Figure 1: LTCWFF Files on GitHub"
+  },
+  {
+   "page": 13,
+   "caption": "Figure 2: The Tech Tools book."
+  },
+  {
+   "page": 14,
+   "caption": "Figure 3: Downloading Spyder"
+  },
+  {
+   "page": 15,
+   "caption": "Figure 4: Editor and REPL in Spyder"
+  },
+  {
+   "page": 24,
+   "caption": "Figure 1: Few footballs"
+  },
+  {
+   "page": 24,
+   "caption": "Figure 2: Many footballs"
+  },
+  {
+   "page": 140,
+   "caption": "Figure 1: Simple HTML Table"
+  },
+  {
+   "page": 158,
+   "caption": "Figure 1: 25 RB Performances from 2017"
+  },
+  {
+   "page": 158,
+   "caption": "Figure 2: All RB Performances from 2017"
+  },
+  {
+   "page": 159,
+   "caption": "Figure 3: Kernel Density \u2011 All RB Performances from 2017"
+  },
+  {
+   "page": 160,
+   "caption": "Figure 4: Distribution of Rushing Yards"
+  },
+  {
+   "page": 161,
+   "caption": "Figure 5: Distribution of Rushing Yards with Median"
+  },
+  {
+   "page": 162,
+   "caption": "Figure 6: Distribution of Rushing Yards with 95% Percntile"
+  },
+  {
+   "page": 166,
+   "caption": "Figure 7: Distribution of Standard Fantasy Pts"
+  },
+  {
+   "page": 167,
+   "caption": "Figure 8: Distribution of Standard Fantasy Pts by Position"
+  },
+  {
+   "page": 168,
+   "caption": "Figure 9: Distribution of Standard Fantasy Pts by Position and Week"
+  },
+  {
+   "page": 171,
+   "caption": "Figure 10: Distribution of Fantasy Points by Position and Scoring System"
+  },
+  {
+   "page": 172,
+   "caption": "Figure 11: Air Yards vs YAC"
+  },
+  {
+   "page": 173,
+   "caption": "Figure 12: Air Yards vs YAC \u2011 by Position"
+  },
+  {
+   "page": 175,
+   "caption": "Figure 13: Air Yards vs PPR Points"
+  },
+  {
+   "page": 176,
+   "caption": "Figure 14: Standard vs PPR Pts"
+  },
+  {
+   "page": 177,
+   "caption": "Figure 15: Points by Week, Position"
+  },
+  {
+   "page": 179,
+   "caption": "Figure 16: Max Points by Week, Position"
+  },
+  {
+   "page": 180,
+   "caption": "Figure 17: Points by Week \u2011 QBs"
+  },
+  {
+   "page": 182,
+   "caption": "Figure 18: Plot with no options"
+  },
+  {
+   "page": 184,
+   "caption": "Figure 19: Formatted Basic Density Plot"
+  },
+  {
+   "page": 221,
+   "caption": "Figure 1: Programmer Migration Pattersn"
+  },
+  {
+   "page": 227,
+   "caption": "Figure 1: Setting Python in Spyder."
+  },
+  {
+   "page": 231,
+   "caption": "Figure 1: Anki Website"
+  },
+  {
+   "page": 260,
+   "caption": "Figure 1: Solution 6\u20111a"
+  },
+  {
+   "page": 261,
+   "caption": "Figure 2: Solution 6\u20111b"
+  },
+  {
+   "page": 262,
+   "caption": "Figure 3: Solution 6\u20111c"
+  },
+  {
+   "page": 263,
+   "caption": "Figure 4: Solution 6\u20111d"
+  },
+  {
+   "page": 264,
+   "caption": "Figure 5: Solution 6\u20111e"
+  },
+  {
+   "page": 265,
+   "caption": "Figure 6: Solution 6\u20112"
+  }
+ ],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 0
+  },
+  {
+   "page": 2,
+   "words": 7
+  },
+  {
+   "page": 3,
+   "words": 78
+  },
+  {
+   "page": 4,
+   "words": 1164
+  },
+  {
+   "page": 5,
+   "words": 1423
+  },
+  {
+   "page": 6,
+   "words": 1455
+  },
+  {
+   "page": 7,
+   "words": 1401
+  },
+  {
+   "page": 8,
+   "words": 1351
+  },
+  {
+   "page": 9,
+   "words": 1271
+  },
+  {
+   "page": 10,
+   "words": 238
+  },
+  {
+   "page": 11,
+   "words": 52
+  },
+  {
+   "page": 12,
+   "words": 352
+  },
+  {
+   "page": 13,
+   "words": 106
+  },
+  {
+   "page": 14,
+   "words": 116
+  },
+  {
+   "page": 15,
+   "words": 180
+  },
+  {
+   "page": 16,
+   "words": 287
+  },
+  {
+   "page": 17,
+   "words": 192
+  },
+  {
+   "page": 18,
+   "words": 280
+  },
+  {
+   "page": 19,
+   "words": 189
+  },
+  {
+   "page": 20,
+   "words": 271
+  },
+  {
+   "page": 21,
+   "words": 336
+  },
+  {
+   "page": 22,
+   "words": 315
+  },
+  {
+   "page": 23,
+   "words": 279
+  },
+  {
+   "page": 24,
+   "words": 171
+  },
+  {
+   "page": 25,
+   "words": 369
+  },
+  {
+   "page": 26,
+   "words": 341
+  },
+  {
+   "page": 27,
+   "words": 328
+  },
+  {
+   "page": 28,
+   "words": 305
+  },
+  {
+   "page": 29,
+   "words": 313
+  },
+  {
+   "page": 30,
+   "words": 248
+  },
+  {
+   "page": 31,
+   "words": 207
+  },
+  {
+   "page": 32,
+   "words": 260
+  },
+  {
+   "page": 33,
+   "words": 322
+  },
+  {
+   "page": 34,
+   "words": 352
+  },
+  {
+   "page": 35,
+   "words": 278
+  },
+  {
+   "page": 36,
+   "words": 363
+  },
+  {
+   "page": 37,
+   "words": 310
+  },
+  {
+   "page": 38,
+   "words": 344
+  },
+  {
+   "page": 39,
+   "words": 290
+  },
+  {
+   "page": 40,
+   "words": 262
+  },
+  {
+   "page": 41,
+   "words": 278
+  },
+  {
+   "page": 42,
+   "words": 225
+  },
+  {
+   "page": 43,
+   "words": 339
+  },
+  {
+   "page": 44,
+   "words": 177
+  },
+  {
+   "page": 45,
+   "words": 291
+  },
+  {
+   "page": 46,
+   "words": 221
+  },
+  {
+   "page": 47,
+   "words": 265
+  },
+  {
+   "page": 48,
+   "words": 301
+  },
+  {
+   "page": 49,
+   "words": 222
+  },
+  {
+   "page": 50,
+   "words": 234
+  },
+  {
+   "page": 51,
+   "words": 272
+  },
+  {
+   "page": 52,
+   "words": 252
+  },
+  {
+   "page": 53,
+   "words": 210
+  },
+  {
+   "page": 54,
+   "words": 316
+  },
+  {
+   "page": 55,
+   "words": 76
+  },
+  {
+   "page": 56,
+   "words": 163
+  },
+  {
+   "page": 57,
+   "words": 172
+  },
+  {
+   "page": 58,
+   "words": 152
+  },
+  {
+   "page": 59,
+   "words": 324
+  },
+  {
+   "page": 60,
+   "words": 285
+  },
+  {
+   "page": 61,
+   "words": 270
+  },
+  {
+   "page": 62,
+   "words": 220
+  },
+  {
+   "page": 63,
+   "words": 220
+  },
+  {
+   "page": 64,
+   "words": 187
+  },
+  {
+   "page": 65,
+   "words": 280
+  },
+  {
+   "page": 66,
+   "words": 268
+  },
+  {
+   "page": 67,
+   "words": 233
+  },
+  {
+   "page": 68,
+   "words": 276
+  },
+  {
+   "page": 69,
+   "words": 146
+  },
+  {
+   "page": 70,
+   "words": 120
+  },
+  {
+   "page": 71,
+   "words": 240
+  },
+  {
+   "page": 72,
+   "words": 258
+  },
+  {
+   "page": 73,
+   "words": 181
+  },
+  {
+   "page": 74,
+   "words": 203
+  },
+  {
+   "page": 75,
+   "words": 218
+  },
+  {
+   "page": 76,
+   "words": 284
+  },
+  {
+   "page": 77,
+   "words": 247
+  },
+  {
+   "page": 78,
+   "words": 180
+  },
+  {
+   "page": 79,
+   "words": 219
+  },
+  {
+   "page": 80,
+   "words": 31
+  },
+  {
+   "page": 81,
+   "words": 209
+  },
+  {
+   "page": 82,
+   "words": 220
+  },
+  {
+   "page": 83,
+   "words": 208
+  },
+  {
+   "page": 84,
+   "words": 188
+  },
+  {
+   "page": 85,
+   "words": 106
+  },
+  {
+   "page": 86,
+   "words": 243
+  },
+  {
+   "page": 87,
+   "words": 154
+  },
+  {
+   "page": 88,
+   "words": 122
+  },
+  {
+   "page": 89,
+   "words": 220
+  },
+  {
+   "page": 90,
+   "words": 219
+  },
+  {
+   "page": 91,
+   "words": 220
+  },
+  {
+   "page": 92,
+   "words": 215
+  },
+  {
+   "page": 93,
+   "words": 225
+  },
+  {
+   "page": 94,
+   "words": 345
+  },
+  {
+   "page": 95,
+   "words": 242
+  },
+  {
+   "page": 96,
+   "words": 181
+  },
+  {
+   "page": 97,
+   "words": 379
+  },
+  {
+   "page": 98,
+   "words": 234
+  },
+  {
+   "page": 99,
+   "words": 197
+  },
+  {
+   "page": 100,
+   "words": 233
+  },
+  {
+   "page": 101,
+   "words": 302
+  },
+  {
+   "page": 102,
+   "words": 140
+  },
+  {
+   "page": 103,
+   "words": 129
+  },
+  {
+   "page": 104,
+   "words": 271
+  },
+  {
+   "page": 105,
+   "words": 315
+  },
+  {
+   "page": 106,
+   "words": 364
+  },
+  {
+   "page": 107,
+   "words": 295
+  },
+  {
+   "page": 108,
+   "words": 307
+  },
+  {
+   "page": 109,
+   "words": 251
+  },
+  {
+   "page": 110,
+   "words": 238
+  },
+  {
+   "page": 111,
+   "words": 231
+  },
+  {
+   "page": 112,
+   "words": 220
+  },
+  {
+   "page": 113,
+   "words": 284
+  },
+  {
+   "page": 114,
+   "words": 228
+  },
+  {
+   "page": 115,
+   "words": 288
+  },
+  {
+   "page": 116,
+   "words": 80
+  },
+  {
+   "page": 117,
+   "words": 137
+  },
+  {
+   "page": 118,
+   "words": 267
+  },
+  {
+   "page": 119,
+   "words": 491
+  },
+  {
+   "page": 120,
+   "words": 258
+  },
+  {
+   "page": 121,
+   "words": 391
+  },
+  {
+   "page": 122,
+   "words": 219
+  },
+  {
+   "page": 123,
+   "words": 300
+  },
+  {
+   "page": 124,
+   "words": 252
+  },
+  {
+   "page": 125,
+   "words": 161
+  },
+  {
+   "page": 126,
+   "words": 296
+  },
+  {
+   "page": 127,
+   "words": 364
+  },
+  {
+   "page": 128,
+   "words": 203
+  },
+  {
+   "page": 129,
+   "words": 328
+  },
+  {
+   "page": 130,
+   "words": 122
+  },
+  {
+   "page": 131,
+   "words": 191
+  },
+  {
+   "page": 132,
+   "words": 290
+  },
+  {
+   "page": 133,
+   "words": 347
+  },
+  {
+   "page": 134,
+   "words": 247
+  },
+  {
+   "page": 135,
+   "words": 163
+  },
+  {
+   "page": 136,
+   "words": 153
+  },
+  {
+   "page": 137,
+   "words": 299
+  },
+  {
+   "page": 138,
+   "words": 335
+  },
+  {
+   "page": 139,
+   "words": 165
+  },
+  {
+   "page": 140,
+   "words": 145
+  },
+  {
+   "page": 141,
+   "words": 189
+  },
+  {
+   "page": 142,
+   "words": 207
+  },
+  {
+   "page": 143,
+   "words": 229
+  },
+  {
+   "page": 144,
+   "words": 146
+  },
+  {
+   "page": 145,
+   "words": 189
+  },
+  {
+   "page": 146,
+   "words": 285
+  },
+  {
+   "page": 147,
+   "words": 139
+  },
+  {
+   "page": 148,
+   "words": 175
+  },
+  {
+   "page": 149,
+   "words": 280
+  },
+  {
+   "page": 150,
+   "words": 287
+  },
+  {
+   "page": 151,
+   "words": 346
+  },
+  {
+   "page": 152,
+   "words": 327
+  },
+  {
+   "page": 153,
+   "words": 249
+  },
+  {
+   "page": 154,
+   "words": 312
+  },
+  {
+   "page": 155,
+   "words": 322
+  },
+  {
+   "page": 156,
+   "words": 102
+  },
+  {
+   "page": 157,
+   "words": 112
+  },
+  {
+   "page": 158,
+   "words": 55
+  },
+  {
+   "page": 159,
+   "words": 283
+  },
+  {
+   "page": 160,
+   "words": 145
+  },
+  {
+   "page": 161,
+   "words": 142
+  },
+  {
+   "page": 162,
+   "words": 188
+  },
+  {
+   "page": 163,
+   "words": 421
+  },
+  {
+   "page": 164,
+   "words": 290
+  },
+  {
+   "page": 165,
+   "words": 184
+  },
+  {
+   "page": 166,
+   "words": 88
+  },
+  {
+   "page": 167,
+   "words": 113
+  },
+  {
+   "page": 168,
+   "words": 113
+  },
+  {
+   "page": 169,
+   "words": 260
+  },
+  {
+   "page": 170,
+   "words": 214
+  },
+  {
+   "page": 171,
+   "words": 125
+  },
+  {
+   "page": 172,
+   "words": 216
+  },
+  {
+   "page": 173,
+   "words": 168
+  },
+  {
+   "page": 174,
+   "words": 332
+  },
+  {
+   "page": 175,
+   "words": 54
+  },
+  {
+   "page": 176,
+   "words": 108
+  },
+  {
+   "page": 177,
+   "words": 95
+  },
+  {
+   "page": 178,
+   "words": 118
+  },
+  {
+   "page": 179,
+   "words": 68
+  },
+  {
+   "page": 180,
+   "words": 31
+  },
+  {
+   "page": 181,
+   "words": 376
+  },
+  {
+   "page": 182,
+   "words": 181
+  },
+  {
+   "page": 183,
+   "words": 277
+  },
+  {
+   "page": 184,
+   "words": 14
+  },
+  {
+   "page": 185,
+   "words": 143
+  },
+  {
+   "page": 186,
+   "words": 240
+  },
+  {
+   "page": 187,
+   "words": 394
+  },
+  {
+   "page": 188,
+   "words": 336
+  },
+  {
+   "page": 189,
+   "words": 367
+  },
+  {
+   "page": 190,
+   "words": 269
+  },
+  {
+   "page": 191,
+   "words": 299
+  },
+  {
+   "page": 192,
+   "words": 313
+  },
+  {
+   "page": 193,
+   "words": 246
+  },
+  {
+   "page": 194,
+   "words": 399
+  },
+  {
+   "page": 195,
+   "words": 251
+  },
+  {
+   "page": 196,
+   "words": 311
+  },
+  {
+   "page": 197,
+   "words": 278
+  },
+  {
+   "page": 198,
+   "words": 407
+  },
+  {
+   "page": 199,
+   "words": 374
+  },
+  {
+   "page": 200,
+   "words": 373
+  },
+  {
+   "page": 201,
+   "words": 171
+  },
+  {
+   "page": 202,
+   "words": 271
+  },
+  {
+   "page": 203,
+   "words": 210
+  },
+  {
+   "page": 204,
+   "words": 408
+  },
+  {
+   "page": 205,
+   "words": 414
+  },
+  {
+   "page": 206,
+   "words": 286
+  },
+  {
+   "page": 207,
+   "words": 288
+  },
+  {
+   "page": 208,
+   "words": 239
+  },
+  {
+   "page": 209,
+   "words": 241
+  },
+  {
+   "page": 210,
+   "words": 206
+  },
+  {
+   "page": 211,
+   "words": 249
+  },
+  {
+   "page": 212,
+   "words": 233
+  },
+  {
+   "page": 213,
+   "words": 62
+  },
+  {
+   "page": 214,
+   "words": 307
+  },
+  {
+   "page": 215,
+   "words": 381
+  },
+  {
+   "page": 216,
+   "words": 400
+  },
+  {
+   "page": 217,
+   "words": 276
+  },
+  {
+   "page": 218,
+   "words": 295
+  },
+  {
+   "page": 219,
+   "words": 162
+  },
+  {
+   "page": 220,
+   "words": 228
+  },
+  {
+   "page": 221,
+   "words": 78
+  },
+  {
+   "page": 222,
+   "words": 193
+  },
+  {
+   "page": 223,
+   "words": 183
+  },
+  {
+   "page": 224,
+   "words": 264
+  },
+  {
+   "page": 225,
+   "words": 226
+  },
+  {
+   "page": 226,
+   "words": 271
+  },
+  {
+   "page": 227,
+   "words": 89
+  },
+  {
+   "page": 228,
+   "words": 59
+  },
+  {
+   "page": 229,
+   "words": 403
+  },
+  {
+   "page": 230,
+   "words": 222
+  },
+  {
+   "page": 231,
+   "words": 257
+  },
+  {
+   "page": 232,
+   "words": 209
+  },
+  {
+   "page": 233,
+   "words": 102
+  },
+  {
+   "page": 234,
+   "words": 92
+  },
+  {
+   "page": 235,
+   "words": 191
+  },
+  {
+   "page": 236,
+   "words": 139
+  },
+  {
+   "page": 237,
+   "words": 104
+  },
+  {
+   "page": 238,
+   "words": 69
+  },
+  {
+   "page": 239,
+   "words": 144
+  },
+  {
+   "page": 240,
+   "words": 28
+  },
+  {
+   "page": 241,
+   "words": 104
+  },
+  {
+   "page": 242,
+   "words": 60
+  },
+  {
+   "page": 243,
+   "words": 186
+  },
+  {
+   "page": 244,
+   "words": 93
+  },
+  {
+   "page": 245,
+   "words": 89
+  },
+  {
+   "page": 246,
+   "words": 57
+  },
+  {
+   "page": 247,
+   "words": 131
+  },
+  {
+   "page": 248,
+   "words": 97
+  },
+  {
+   "page": 249,
+   "words": 152
+  },
+  {
+   "page": 250,
+   "words": 67
+  },
+  {
+   "page": 251,
+   "words": 123
+  },
+  {
+   "page": 252,
+   "words": 174
+  },
+  {
+   "page": 253,
+   "words": 125
+  },
+  {
+   "page": 254,
+   "words": 118
+  },
+  {
+   "page": 255,
+   "words": 150
+  },
+  {
+   "page": 256,
+   "words": 126
+  },
+  {
+   "page": 257,
+   "words": 224
+  },
+  {
+   "page": 258,
+   "words": 131
+  },
+  {
+   "page": 259,
+   "words": 101
+  },
+  {
+   "page": 260,
+   "words": 49
+  },
+  {
+   "page": 261,
+   "words": 55
+  },
+  {
+   "page": 262,
+   "words": 35
+  },
+  {
+   "page": 263,
+   "words": 12
+  },
+  {
+   "page": 264,
+   "words": 36
+  },
+  {
+   "page": 265,
+   "words": 50
+  },
+  {
+   "page": 266,
+   "words": 29
+  },
+  {
+   "page": 267,
+   "words": 86
+  },
+  {
+   "page": 268,
+   "words": 196
+  },
+  {
+   "page": 269,
+   "words": 173
+  },
+  {
+   "page": 270,
+   "words": 175
+  },
+  {
+   "page": 271,
+   "words": 158
+  },
+  {
+   "page": 272,
+   "words": 97
+  },
+  {
+   "page": 273,
+   "words": 212
+  },
+  {
+   "page": 274,
+   "words": 201
+  },
+  {
+   "page": 275,
+   "words": 134
+  },
+  {
+   "page": 276,
+   "words": 77
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:23:02.486406+00:00"
+}

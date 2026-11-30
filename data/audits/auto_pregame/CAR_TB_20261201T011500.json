@@ -1,0 +1,1994 @@
+{
+ "schema": "gse_autonomous_pregame_board_v1",
+ "generated_at_utc": "2026-11-30T02:11:12.450484+00:00",
+ "game": {
+  "event_id": "401873094",
+  "away": "CAR",
+  "home": "TB",
+  "kickoff_utc": "2026-12-01T01:15:00+00:00",
+  "minutes_to_kickoff": 1387.5,
+  "week": 12
+ },
+ "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V69",
+ "n_sims": 10000,
+ "coach_first": {
+  "pure_coach_first_mode": true,
+  "applied_market_weight": 0.0,
+  "layers_executed": 25,
+  "l26_excluded": true,
+  "corpus_conditioner": true
+ },
+ "spine": {
+  "file": "data/engine/jev_full_game_spine_car_tb_week12.json",
+  "freshness": {
+   "valid": true,
+   "reason": "FRESH_AND_QB1_VERIFIED",
+   "age_hours": 11.05,
+   "expected_week": 12
+  },
+  "snaps": 168,
+  "drives": 27
+ },
+ "cleared_game_lines": [
+  {
+   "play": "CAR +3.0",
+   "odds": -107,
+   "prob": 0.5976,
+   "market_prob": 0.4945,
+   "edge": 0.1031,
+   "wilson_lower_90": 0.5895,
+   "confidence": "72/100",
+   "kelly_units": 0.169,
+   "skill_gate_passed": false,
+   "brier": 0.2767,
+   "brier_baseline": 0.2483,
+   "risk_flags": [],
+   "bet_permitted": true
+  },
+  {
+   "play": "Under 43.5",
+   "odds": -109,
+   "prob": 0.5538,
+   "market_prob": 0.4989,
+   "edge": 0.0549,
+   "wilson_lower_90": 0.5456,
+   "confidence": "69/100",
+   "kelly_units": 0.09,
+   "skill_gate_passed": false,
+   "brier": 0.2555,
+   "brier_baseline": 0.2497,
+   "risk_flags": [],
+   "bet_permitted": true
+  }
+ ],
+ "all_game_line_evaluations": [
+  {
+   "selection": "CAR +3.0",
+   "market": "Spread",
+   "odds": -107,
+   "prob": 0.5976,
+   "market_prob": 0.4945,
+   "edge": 0.1031,
+   "publishAllowed": true,
+   "decision": "PLAY",
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE",
+   "skill_gate_passed": false
+  },
+  {
+   "selection": "TB -3.0",
+   "market": "Spread",
+   "odds": -112,
+   "prob": 0.3401,
+   "market_prob": 0.5055,
+   "edge": -0.1654,
+   "publishAllowed": false,
+   "decision": "PASS",
+   "gate_reason": "STAGE5_SPREAD_GATE: TB -3.0 post-sim cover prob 34.01% vs 50.55% de-vigged market.",
+   "skill_gate_passed": false
+  },
+  {
+   "selection": "Over 43.5",
+   "market": "Total",
+   "odds": -110,
+   "prob": 0.4462,
+   "market_prob": 0.5011,
+   "edge": -0.0549,
+   "publishAllowed": false,
+   "decision": "PASS",
+   "gate_reason": "STAGE5_TOTAL_GATE: Over 43.5 post-sim prob 44.62% vs 50.11% de-vigged market.",
+   "skill_gate_passed": false
+  },
+  {
+   "selection": "Under 43.5",
+   "market": "Total",
+   "odds": -109,
+   "prob": 0.5538,
+   "market_prob": 0.4989,
+   "edge": 0.0549,
+   "publishAllowed": true,
+   "decision": "PLAY",
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE",
+   "skill_gate_passed": false
+  },
+  {
+   "selection": "CAR ML",
+   "market": "Moneyline",
+   "odds": 142,
+   "prob": 0.5538,
+   "market_prob": 0.3973,
+   "edge": 0.1565,
+   "publishAllowed": false,
+   "decision": "PASS",
+   "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1565 exceeds +12.0% Stage-5 divergence quarantine.",
+   "skill_gate_passed": false
+  },
+  {
+   "selection": "TB ML",
+   "market": "Moneyline",
+   "odds": -168,
+   "prob": 0.4377,
+   "market_prob": 0.6027,
+   "edge": -0.165,
+   "publishAllowed": false,
+   "decision": "PASS",
+   "gate_reason": "STAGE5_ML_GATE: TB ML (-168) post-sim win prob 43.77% vs 60.27% de-vigged market.",
+   "skill_gate_passed": false
+  }
+ ],
+ "period_and_team_totals": {
+  "1Q": {
+   "away_mean": 4.35,
+   "home_mean": 4.02,
+   "total_mean": 8.37
+  },
+  "2Q": {
+   "away_mean": 6.63,
+   "home_mean": 5.99,
+   "total_mean": 12.62
+  },
+  "1H": {
+   "away_mean": 10.98,
+   "home_mean": 10.0,
+   "total_mean": 20.99
+  },
+  "3Q": {
+   "away_mean": 4.28,
+   "home_mean": 3.84,
+   "total_mean": 8.12
+  },
+  "4Q": {
+   "away_mean": 6.68,
+   "home_mean": 6.2,
+   "total_mean": 12.89
+  },
+  "2H": {
+   "away_mean": 10.96,
+   "home_mean": 10.04,
+   "total_mean": 21.0
+  }
+ },
+ "td_scorers": [
+  {
+   "athlete": "Chuba Hubbard",
+   "team": "CAR",
+   "position": "RB",
+   "anytime_td_prob": 0.4609,
+   "two_plus_tds_prob": 0.1179,
+   "first_td_prob": 0.1558
+  },
+  {
+   "athlete": "Bucky Irving",
+   "team": "TB",
+   "position": "RB",
+   "anytime_td_prob": 0.4551,
+   "two_plus_tds_prob": 0.1172,
+   "first_td_prob": 0.1539
+  },
+  {
+   "athlete": "Emeka Egbuka",
+   "team": "TB",
+   "position": "WR",
+   "anytime_td_prob": 0.2638,
+   "two_plus_tds_prob": 0.0338,
+   "first_td_prob": 0.0892
+  },
+  {
+   "athlete": "Darren Waller",
+   "team": "CAR",
+   "position": "TE",
+   "anytime_td_prob": 0.2575,
+   "two_plus_tds_prob": 0.0291,
+   "first_td_prob": 0.0871
+  },
+  {
+   "athlete": "Jalen Coker",
+   "team": "CAR",
+   "position": "WR",
+   "anytime_td_prob": 0.2188,
+   "two_plus_tds_prob": 0.0235,
+   "first_td_prob": 0.074
+  },
+  {
+   "athlete": "Tetairoa McMillan",
+   "team": "CAR",
+   "position": "WR",
+   "anytime_td_prob": 0.2076,
+   "two_plus_tds_prob": 0.0194,
+   "first_td_prob": 0.0702
+  },
+  {
+   "athlete": "Tommy Tremble",
+   "team": "CAR",
+   "position": "TE",
+   "anytime_td_prob": 0.1842,
+   "two_plus_tds_prob": 0.0176,
+   "first_td_prob": 0.0623
+  },
+  {
+   "athlete": "Sean Tucker",
+   "team": "TB",
+   "position": "RB",
+   "anytime_td_prob": 0.1734,
+   "two_plus_tds_prob": 0.0144,
+   "first_td_prob": 0.0586
+  },
+  {
+   "athlete": "Kenny Gainwell",
+   "team": "TB",
+   "position": "RB",
+   "anytime_td_prob": 0.1217,
+   "two_plus_tds_prob": 0.0067,
+   "first_td_prob": 0.0411
+  },
+  {
+   "athlete": "Ted Hurst III",
+   "team": "TB",
+   "position": "WR",
+   "anytime_td_prob": 0.1162,
+   "two_plus_tds_prob": 0.0057,
+   "first_td_prob": 0.0393
+  }
+ ],
+ "core_props": [
+  {
+   "player": "Ted Hurst III",
+   "team": "TB",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 1.11,
+   "median": 1.0,
+   "lean": "UNDER",
+   "prob": 0.652,
+   "edge": 0.152,
+   "confidence": "65/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Kenny Gainwell",
+   "team": "TB",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 1.43,
+   "median": 1.0,
+   "lean": "UNDER",
+   "prob": 0.6329,
+   "edge": 0.1329,
+   "confidence": "63/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Baker Mayfield",
+   "team": "TB",
+   "prop": "Total Carries (incl. overtime)",
+   "line": 3.5,
+   "model_mean": 1.25,
+   "median": 1.0,
+   "lean": "UNDER",
+   "prob": 0.6219,
+   "edge": 0.1219,
+   "confidence": "62/100",
+   "publishAllowed": false,
+   "gate_reason": "STAGE5_ANTIGRIFT_ENFORCED: 7_sniper_golden_band_3_5_to_12_pct",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Baker Mayfield",
+   "team": "TB",
+   "prop": "Total Rushing Yards (incl. overtime)",
+   "line": 15.5,
+   "model_mean": 4.93,
+   "median": 3.0,
+   "lean": "UNDER",
+   "prob": 0.6219,
+   "edge": 0.1219,
+   "confidence": "62/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Baker Mayfield).",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Zakee Wheatley",
+   "team": "CAR",
+   "prop": "Total Assists (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 1.44,
+   "median": 1.0,
+   "lean": "UNDER",
+   "prob": 0.6165,
+   "edge": 0.1165,
+   "confidence": "62/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_TWO_SIDED_GATE",
+   "corpus_gate": {
+    "passed": true,
+    "adjusted_p": 0.6093,
+    "score": 0.0828,
+    "family": "tackles_plus_assists",
+    "n_observations": 4099,
+    "failed_checks": [],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0855,
+      "raw_edge": 0.0927,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": true,
+      "ci_low": 0.053,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 1.44,
+      "mean_shrunk": 1.441,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.001,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0828,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": true
+  },
+  {
+   "player": "Bryce Young",
+   "team": "CAR",
+   "prop": "Total Rushing Yards (incl. overtime)",
+   "line": 5.5,
+   "model_mean": 1.75,
+   "median": 0.0,
+   "lean": "UNDER",
+   "prob": 0.6122,
+   "edge": 0.1122,
+   "confidence": "61/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_TWO_SIDED_GATE",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5873,
+    "score": 0.0543,
+    "family": "rushing_yards",
+    "n_observations": 348,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0635,
+      "raw_edge": 0.0884,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 348,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.0471,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 1.75,
+      "mean_shrunk": 1.803,
+      "weight_on_observation": 0.986,
+      "max_shift_share": 0.03,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0543,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Alex Anzalone",
+   "team": "TB",
+   "prop": "Total Assists (incl. overtime)",
+   "line": 3.5,
+   "model_mean": 2.28,
+   "median": 2.0,
+   "lean": "UNDER",
+   "prob": 0.6121,
+   "edge": 0.1121,
+   "confidence": "61/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_TWO_SIDED_GATE",
+   "corpus_gate": {
+    "passed": true,
+    "adjusted_p": 0.6049,
+    "score": 0.0784,
+    "family": "tackles_plus_assists",
+    "n_observations": 4099,
+    "failed_checks": [],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0811,
+      "raw_edge": 0.0883,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": true,
+      "ci_low": 0.0486,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 2.28,
+      "mean_shrunk": 2.281,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.001,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0784,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": true
+  },
+  {
+   "player": "Alex Anzalone",
+   "team": "TB",
+   "prop": "Total Tackles Plus Assists (incl. overtime)",
+   "line": 5.5,
+   "model_mean": 3.99,
+   "median": 4.0,
+   "lean": "UNDER",
+   "prob": 0.6095,
+   "edge": 0.1095,
+   "confidence": "61/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Alex Anzalone).",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Tykee Smith",
+   "team": "TB",
+   "prop": "Total Tackles Plus Assists (incl. overtime)",
+   "line": 6.5,
+   "model_mean": 4.93,
+   "median": 5.0,
+   "lean": "UNDER",
+   "prob": 0.5991,
+   "edge": 0.0991,
+   "confidence": "60/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_TWO_SIDED_GATE",
+   "corpus_gate": {
+    "passed": true,
+    "adjusted_p": 0.5918,
+    "score": 0.0653,
+    "family": "tackles_plus_assists",
+    "n_observations": 4099,
+    "failed_checks": [],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.068,
+      "raw_edge": 0.0753,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": true,
+      "ci_low": 0.0357,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 4.93,
+      "mean_shrunk": 4.932,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.0,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0653,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": true
+  },
+  {
+   "player": "Alex Anzalone",
+   "team": "TB",
+   "prop": "Total Tackles (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 1.71,
+   "median": 2.0,
+   "lean": "UNDER",
+   "prob": 0.5988,
+   "edge": 0.0988,
+   "confidence": "60/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Alex Anzalone).",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Jalen Coker",
+   "team": "CAR",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 3.5,
+   "model_mean": 2.74,
+   "median": 3.0,
+   "lean": "UNDER",
+   "prob": 0.5959,
+   "edge": 0.0959,
+   "confidence": "60/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Zakee Wheatley",
+   "team": "CAR",
+   "prop": "Total Tackles Plus Assists (incl. overtime)",
+   "line": 5.5,
+   "model_mean": 4.18,
+   "median": 4.0,
+   "lean": "UNDER",
+   "prob": 0.5957,
+   "edge": 0.0957,
+   "confidence": "60/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Zakee Wheatley).",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Tykee Smith",
+   "team": "TB",
+   "prop": "Total Tackles (incl. overtime)",
+   "line": 3.5,
+   "model_mean": 2.54,
+   "median": 2.0,
+   "lean": "UNDER",
+   "prob": 0.5949,
+   "edge": 0.0949,
+   "confidence": "59/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Tykee Smith).",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Chuba Hubbard",
+   "team": "CAR",
+   "prop": "Total Rushing Plus Receiving Yards (incl. overtime)",
+   "line": 87.5,
+   "model_mean": 118.78,
+   "median": 117.0,
+   "lean": "OVER",
+   "prob": 0.5941,
+   "edge": 0.0941,
+   "confidence": "59/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5941,
+    "score": -0.1016,
+    "family": "unmapped",
+    "n_observations": 0,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0703,
+      "raw_edge": 0.0703,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 0,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -1.0,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 118.78,
+      "mean_shrunk": 87.5,
+      "weight_on_observation": 0.0,
+      "max_shift_share": 0.263,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.1016,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Ted Hurst III",
+   "team": "TB",
+   "prop": "Total Receiving Yards (incl. overtime)",
+   "line": 24.5,
+   "model_mean": 14.44,
+   "median": 13.0,
+   "lean": "UNDER",
+   "prob": 0.5933,
+   "edge": 0.0933,
+   "confidence": "59/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receiving_yards' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Bucky Irving",
+   "team": "TB",
+   "prop": "Total Receiving Yards (incl. overtime)",
+   "line": 17.5,
+   "model_mean": 12.15,
+   "median": 11.0,
+   "lean": "UNDER",
+   "prob": 0.5877,
+   "edge": 0.0877,
+   "confidence": "59/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Emeka Egbuka",
+   "team": "TB",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 3.5,
+   "model_mean": 4.98,
+   "median": 5.0,
+   "lean": "OVER",
+   "prob": 0.5873,
+   "edge": 0.0873,
+   "confidence": "59/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Baker Mayfield",
+   "team": "TB",
+   "prop": "Total Passing Touchdowns (incl. overtime)",
+   "line": 1.5,
+   "model_mean": 1.06,
+   "median": 1.0,
+   "lean": "UNDER",
+   "prob": 0.5853,
+   "edge": 0.0853,
+   "confidence": "59/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5506,
+    "score": 0.0142,
+    "family": "passing_tds",
+    "n_observations": 190,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0268,
+      "raw_edge": 0.0615,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 190,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.1205,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 1.06,
+      "mean_shrunk": 1.071,
+      "weight_on_observation": 0.974,
+      "max_shift_share": 0.011,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0142,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Bucky Irving",
+   "team": "TB",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 2.03,
+   "median": 2.0,
+   "lean": "UNDER",
+   "prob": 0.5852,
+   "edge": 0.0852,
+   "confidence": "59/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Zakee Wheatley",
+   "team": "CAR",
+   "prop": "Total Tackles (incl. overtime)",
+   "line": 3.5,
+   "model_mean": 2.73,
+   "median": 3.0,
+   "lean": "UNDER",
+   "prob": 0.5846,
+   "edge": 0.0846,
+   "confidence": "58/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": true,
+    "adjusted_p": 0.5772,
+    "score": 0.0507,
+    "family": "solo_tackles",
+    "n_observations": 4099,
+    "failed_checks": [],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0534,
+      "raw_edge": 0.0608,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": true,
+      "ci_low": 0.0213,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 2.73,
+      "mean_shrunk": 2.731,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.0,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0507,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": true
+  },
+  {
+   "player": "Chase McLaughlin",
+   "team": "TB",
+   "prop": "Total Extra Points Made (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 1.89,
+   "median": 2.0,
+   "lean": "UNDER",
+   "prob": 0.5844,
+   "edge": 0.0844,
+   "confidence": "58/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5844,
+    "score": -0.1119,
+    "family": "unmapped",
+    "n_observations": 0,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0606,
+      "raw_edge": 0.0606,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 0,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -1.0,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 1.89,
+      "mean_shrunk": 2.5,
+      "weight_on_observation": 0.0,
+      "max_shift_share": 0.323,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.1119,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Chuba Hubbard",
+   "team": "CAR",
+   "prop": "Total Carries (incl. overtime)",
+   "line": 15.5,
+   "model_mean": 21.18,
+   "median": 21.0,
+   "lean": "OVER",
+   "prob": 0.58,
+   "edge": 0.08,
+   "confidence": "58/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5543,
+    "score": 0.0212,
+    "family": "carries",
+    "n_observations": 348,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0305,
+      "raw_edge": 0.0562,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 348,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.0785,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 21.18,
+      "mean_shrunk": 21.1,
+      "weight_on_observation": 0.986,
+      "max_shift_share": 0.004,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0212,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Bryce Young",
+   "team": "CAR",
+   "prop": "Total Passing Attempts (incl. overtime)",
+   "line": 33.5,
+   "model_mean": 37.31,
+   "median": 37.0,
+   "lean": "OVER",
+   "prob": 0.5773,
+   "edge": 0.0773,
+   "confidence": "58/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'pass_attempts' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Baker Mayfield",
+   "team": "TB",
+   "prop": "Total Passing Attempts (incl. overtime)",
+   "line": 29.5,
+   "model_mean": 32.86,
+   "median": 33.0,
+   "lean": "OVER",
+   "prob": 0.5731,
+   "edge": 0.0731,
+   "confidence": "57/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'pass_attempts' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Josiah Trotter",
+   "team": "TB",
+   "prop": "Total Tackles Plus Assists (incl. overtime)",
+   "line": 9.5,
+   "model_mean": 8.13,
+   "median": 8.0,
+   "lean": "UNDER",
+   "prob": 0.5676,
+   "edge": 0.0676,
+   "confidence": "57/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": true,
+    "adjusted_p": 0.5601,
+    "score": 0.0336,
+    "family": "tackles_plus_assists",
+    "n_observations": 4099,
+    "failed_checks": [],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0363,
+      "raw_edge": 0.0438,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": true,
+      "ci_low": 0.0044,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 8.13,
+      "mean_shrunk": 8.132,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.0,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0336,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": true
+  },
+  {
+   "player": "Jalen Coker",
+   "team": "CAR",
+   "prop": "Total Receiving Yards (incl. overtime)",
+   "line": 44.5,
+   "model_mean": 36.43,
+   "median": 33.0,
+   "lean": "UNDER",
+   "prob": 0.5646,
+   "edge": 0.0646,
+   "confidence": "56/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receiving_yards' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Tre'von Moehrig",
+   "team": "CAR",
+   "prop": "Total Tackles Plus Assists (incl. overtime)",
+   "line": 4.5,
+   "model_mean": 3.8,
+   "median": 4.0,
+   "lean": "UNDER",
+   "prob": 0.5643,
+   "edge": 0.0643,
+   "confidence": "56/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": true,
+    "adjusted_p": 0.5568,
+    "score": 0.0302,
+    "family": "tackles_plus_assists",
+    "n_observations": 4099,
+    "failed_checks": [],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.033,
+      "raw_edge": 0.0405,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": true,
+      "ci_low": 0.0011,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 3.8,
+      "mean_shrunk": 3.801,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.0,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0302,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": true
+  },
+  {
+   "player": "Bucky Irving",
+   "team": "TB",
+   "prop": "Total Rushing Plus Receiving Yards (incl. overtime)",
+   "line": 104.5,
+   "model_mean": 122.71,
+   "median": 120.0,
+   "lean": "OVER",
+   "prob": 0.5577,
+   "edge": 0.0577,
+   "confidence": "56/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5577,
+    "score": -0.1399,
+    "family": "unmapped",
+    "n_observations": 0,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0339,
+      "raw_edge": 0.0339,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 0,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -1.0,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 122.71,
+      "mean_shrunk": 104.5,
+      "weight_on_observation": 0.0,
+      "max_shift_share": 0.148,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.1399,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Chuba Hubbard",
+   "team": "CAR",
+   "prop": "Total Rushing Yards (incl. overtime)",
+   "line": 64.5,
+   "model_mean": 94.19,
+   "median": 92.0,
+   "lean": "OVER",
+   "prob": 0.5566,
+   "edge": 0.0566,
+   "confidence": "56/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5305,
+    "score": -0.0026,
+    "family": "rushing_yards",
+    "n_observations": 348,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0067,
+      "raw_edge": 0.0328,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 348,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.1011,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 94.19,
+      "mean_shrunk": 93.769,
+      "weight_on_observation": 0.986,
+      "max_shift_share": 0.004,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.0026,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Bucky Irving",
+   "team": "TB",
+   "prop": "Total Rushing Yards (incl. overtime)",
+   "line": 82.5,
+   "model_mean": 110.56,
+   "median": 108.0,
+   "lean": "OVER",
+   "prob": 0.552,
+   "edge": 0.052,
+   "confidence": "55/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Bryce Young",
+   "team": "CAR",
+   "prop": "Total Pass Completions (incl. overtime)",
+   "line": 20.5,
+   "model_mean": 22.14,
+   "median": 22.0,
+   "lean": "OVER",
+   "prob": 0.5517,
+   "edge": 0.0517,
+   "confidence": "55/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5163,
+    "score": -0.0202,
+    "family": "pass_completions",
+    "n_observations": 190,
+    "failed_checks": [
+     "selection_bias_deflated_edge",
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": false,
+      "edge_after_deflation": -0.0075,
+      "raw_edge": 0.0279,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 190,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.1525,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 22.14,
+      "mean_shrunk": 22.098,
+      "weight_on_observation": 0.974,
+      "max_shift_share": 0.002,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.0202,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Emeka Egbuka",
+   "team": "TB",
+   "prop": "Total Receiving Yards (incl. overtime)",
+   "line": 38.5,
+   "model_mean": 51.1,
+   "median": 48.0,
+   "lean": "OVER",
+   "prob": 0.5486,
+   "edge": 0.0486,
+   "confidence": "55/100",
+   "publishAllowed": false,
+   "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Bucky Irving",
+   "team": "TB",
+   "prop": "Total Carries (incl. overtime)",
+   "line": 18.5,
+   "model_mean": 21.51,
+   "median": 21.0,
+   "lean": "OVER",
+   "prob": 0.5484,
+   "edge": 0.0484,
+   "confidence": "55/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5222,
+    "score": -0.0109,
+    "family": "carries",
+    "n_observations": 348,
+    "failed_checks": [
+     "selection_bias_deflated_edge",
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": false,
+      "edge_after_deflation": -0.0016,
+      "raw_edge": 0.0246,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 348,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.109,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 21.51,
+      "mean_shrunk": 21.467,
+      "weight_on_observation": 0.986,
+      "max_shift_share": 0.002,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.0109,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Baker Mayfield",
+   "team": "TB",
+   "prop": "Total Passing Interceptions (incl. overtime)",
+   "line": 0.5,
+   "model_mean": 0.95,
+   "median": 1.0,
+   "lean": "OVER",
+   "prob": 0.5462,
+   "edge": 0.0462,
+   "confidence": "55/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5462,
+    "score": -0.1519,
+    "family": "unmapped",
+    "n_observations": 0,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0224,
+      "raw_edge": 0.0224,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 0,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -1.0,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 0.95,
+      "mean_shrunk": 0.5,
+      "weight_on_observation": 0.0,
+      "max_shift_share": 0.474,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.1519,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Chase McLaughlin",
+   "team": "TB",
+   "prop": "Total Field Goals Made (incl. overtime)",
+   "line": 1.5,
+   "model_mean": 1.91,
+   "median": 2.0,
+   "lean": "OVER",
+   "prob": 0.546,
+   "edge": 0.046,
+   "confidence": "55/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.546,
+    "score": -0.1521,
+    "family": "unmapped",
+    "n_observations": 0,
+    "failed_checks": [
+     "hoeffding_sample_floor",
+     "multinomial_ci_excludes_zero",
+     "mean_risk_score_positive"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0222,
+      "raw_edge": 0.0222,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": false,
+      "n": 0,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -1.0,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 1.91,
+      "mean_shrunk": 1.5,
+      "weight_on_observation": 0.0,
+      "max_shift_share": 0.215,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": false,
+      "score": -0.1521,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  },
+  {
+   "player": "Chris Godwin Jr.",
+   "team": "TB",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 2.98,
+   "median": 3.0,
+   "lean": "OVER",
+   "prob": 0.5455,
+   "edge": 0.0455,
+   "confidence": "55/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Bryce Young",
+   "team": "CAR",
+   "prop": "Total Passing Yards (incl. overtime)",
+   "line": 231.5,
+   "model_mean": 258.06,
+   "median": 256.0,
+   "lean": "OVER",
+   "prob": 0.5454,
+   "edge": 0.0454,
+   "confidence": "55/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'passing_yards' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Kenny Gainwell",
+   "team": "TB",
+   "prop": "Total Receiving Yards (incl. overtime)",
+   "line": 16.5,
+   "model_mean": 13.55,
+   "median": 12.0,
+   "lean": "UNDER",
+   "prob": 0.5443,
+   "edge": 0.0443,
+   "confidence": "54/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receiving_yards' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Tommy Tremble",
+   "team": "CAR",
+   "prop": "Total Receptions (incl. overtime)",
+   "line": 2.5,
+   "model_mean": 2.26,
+   "median": 2.0,
+   "lean": "UNDER",
+   "prob": 0.5438,
+   "edge": 0.0438,
+   "confidence": "54/100",
+   "publishAllowed": false,
+   "gate_reason": "PROP_FAMILY_CALIBRATION_QUARANTINE: 'receptions' fails OOS walkforward Brier/accuracy gate.",
+   "corpus_gate": null,
+   "final_publish": false
+  },
+  {
+   "player": "Josiah Trotter",
+   "team": "TB",
+   "prop": "Total Tackles (incl. overtime)",
+   "line": 4.5,
+   "model_mean": 3.94,
+   "median": 4.0,
+   "lean": "UNDER",
+   "prob": 0.5438,
+   "edge": 0.0438,
+   "confidence": "54/100",
+   "publishAllowed": true,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE(antigrift recomputed at final calibrated probability)",
+   "corpus_gate": {
+    "passed": false,
+    "adjusted_p": 0.5362,
+    "score": 0.0096,
+    "family": "solo_tackles",
+    "n_observations": 4099,
+    "failed_checks": [
+     "multinomial_ci_excludes_zero"
+    ],
+    "checks": {
+     "selection_bias_deflated_edge": {
+      "passed": true,
+      "edge_after_deflation": 0.0124,
+      "raw_edge": 0.02,
+      "citation": [
+       "7f0f084cdb020856:p2",
+       "argmax selection inflates observed location-conditional conversion rates"
+      ]
+     },
+     "hoeffding_sample_floor": {
+      "passed": true,
+      "n": 4099,
+      "required_n": 358,
+      "required_n_at_5pct": 1431,
+      "epsilon": 0.1,
+      "citation": [
+       "49ef6f06a351a3f7:p1",
+       "Hoeffding's inequality for bounded variables"
+      ]
+     },
+     "multinomial_ci_excludes_zero": {
+      "passed": false,
+      "ci_low": -0.0191,
+      "citation": [
+       "62af700cfd3180fa:p5",
+       "95% CI for the difference of two proportions from the same n"
+      ]
+     },
+     "shrinkage_applied": {
+      "passed": true,
+      "mean_raw": 3.94,
+      "mean_shrunk": 3.941,
+      "weight_on_observation": 0.999,
+      "max_shift_share": 0.0,
+      "citation": [
+       "3178b5fdce0fc1a5:p5",
+       "observations regress to the mean through time"
+      ]
+     },
+     "mean_risk_score_positive": {
+      "passed": true,
+      "score": 0.0096,
+      "lambda": 0.35,
+      "citation": [
+       "0f7a15a9e46c43f2",
+       "argmax E[V] - lambda*rho(L) over admissible actions"
+      ]
+     }
+    }
+   },
+   "final_publish": false
+  }
+ ],
+ "core_props_total": 71,
+ "core_props_publishable": 21,
+ "core_props_final": 6,
+ "corpus_gate_summary": {
+  "evaluated": 21,
+  "passed": 6,
+  "citations": "Sports/foundry/foundry.db primitives; see scripts/calibration/corpus_derived_prop_gates.py"
+ },
+ "stage5_publish_allowed": true,
+ "circuit_breaker": "STAGE_5_ACTIVE_TWO_SIDED_PRICES_VERIFIED_SGP_QUARANTINED",
+ "elapsed_sec": 198.8,
+ "week": 12,
+ "gates": {
+  "dossier_guard": {
+   "rc": 0,
+   "ok": true,
+   "last_line": "  PASS  connected-workflow-dossier-guard \u2014 cryptographic Stage 0..5 receipt & zero-contamination verified"
+  },
+  "pregame_consistency": {
+   "rc": 0,
+   "ok": true,
+   "last_line": "{\"passed\": true, \"phase\": \"pre_slate\", \"invariants_passed\": 17, \"invariants_total\": 17, \"blocking_failures\": [], \"nonblocking_advisory_flags\": [], \"advisories\": [], \"gate_receipt_sha256\": \"e151127f0aa4e05ffc1515b7c93f17421d252e29b29be47950b25dafe67ca0c9\"}"
+  },
+  "structure_audit": {
+   "rc": 0,
+   "ok": true,
+   "last_line": "{\"ok\": true, \"checks_passed\": 10, \"checks_total\": 10, \"advisories\": []}"
+  }
+ }
+}

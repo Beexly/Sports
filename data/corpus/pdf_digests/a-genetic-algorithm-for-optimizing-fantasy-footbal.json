@@ -1,0 +1,402 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\A_Genetic_Algorithm_for_Optimizing_Fantasy_Footbal.pdf",
+ "name": "A_Genetic_Algorithm_for_Optimizing_Fantasy_Footbal.pdf",
+ "sha256": "1182ba2089f5465c9e5b7ec0b9e6e32c03aa189229b5c387e3d2ea591dce4339",
+ "title": "A Genetic Algorithm for Optimizing Fantasy Football Trades with Playoff Biasing",
+ "author": "Evan Parshall; Junaid Ali; Michael Zimmerman",
+ "subject": null,
+ "pages": 19,
+ "words_sampled": 8906,
+ "outline": [
+  {
+   "level": 1,
+   "title": "Abstract",
+   "page": 1
+  },
+  {
+   "level": 1,
+   "title": "1 Introduction",
+   "page": 1
+  },
+  {
+   "level": 1,
+   "title": "2 Related Work",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "title": "3 Problem Formulation",
+   "page": 2
+  },
+  {
+   "level": 1,
+   "title": "4 Trade Optimization",
+   "page": 3
+  },
+  {
+   "level": 2,
+   "title": "4.1 Genetic Algorithm Overview",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "title": "4.2 Mutation Operators",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "title": "5 Experimental Setup",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "title": "6 Results",
+   "page": 5
+  },
+  {
+   "level": 2,
+   "title": "6.1 Default Configuration",
+   "page": 5
+  },
+  {
+   "level": 2,
+   "title": "6.2 Comparison Across Alternative Configurations",
+   "page": 6
+  },
+  {
+   "level": 1,
+   "title": "7 Discussion",
+   "page": 6
+  },
+  {
+   "level": 1,
+   "title": "8 Conclusion",
+   "page": 7
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 8
+  },
+  {
+   "level": 1,
+   "title": "A Appendices",
+   "page": 8
+  },
+  {
+   "level": 2,
+   "title": "A.1 Full Trades: Default Configuration",
+   "page": 8
+  },
+  {
+   "level": 2,
+   "title": "A.2 Full Trades: High Playoff Weight Configuration",
+   "page": 9
+  },
+  {
+   "level": 2,
+   "title": "A.3 Full Trades: High Alpha User Emphasis Configuration",
+   "page": 10
+  },
+  {
+   "level": 2,
+   "title": "A.4 Full Trades: Low Beta Opponent De-emphasis Configuration",
+   "page": 11
+  },
+  {
+   "level": 2,
+   "title": "A.5 Full Trades: Fairness Emphasis Configuration",
+   "page": 12
+  },
+  {
+   "level": 2,
+   "title": "A.6 Author's Team Roster",
+   "page": 13
+  },
+  {
+   "level": 2,
+   "title": "A.7 Full Player Projections (Weeks 8\u201317)",
+   "page": 14
+  }
+ ],
+ "headings": [
+  {
+   "level": 2,
+   "text": "A Genetic Algorithm for Optimizing Fantasy Football Trades with",
+   "page": 1
+  },
+  {
+   "level": 2,
+   "text": "Playoff Biasing",
+   "page": 1
+  },
+  {
+   "level": 2,
+   "text": "EVAN PARSHALL\u2217, Independent Researcher, USA",
+   "page": 1
+  },
+  {
+   "level": 2,
+   "text": "JUNAID ALI\u2217, Purdue University, USA",
+   "page": 1
+  },
+  {
+   "level": 2,
+   "text": "MICHAEL ZIMMERMAN\u2217, Independent Researcher, USA",
+   "page": 1
+  },
+  {
+   "level": 1,
+   "text": "arXiv:2511.17535v1  [cs.NE]  5 Nov 2025",
+   "page": 1
+  }
+ ],
+ "equations": [
+  {
+   "page": 3,
+   "text": "and \ud835\udc43\ud835\udc4f\u2286\ud835\udc47\ud835\udc4f, with |\ud835\udc43\ud835\udc4e| \u2264\ud835\udc5aand |\ud835\udc43\ud835\udc4f| \u2264\ud835\udc5a(default \ud835\udc5a= 3, as larger trades are often unrealistic and less likely to be"
+  },
+  {
+   "page": 3,
+   "text": "\ud835\udc4e= (\ud835\udc47\ud835\udc4e\\ \ud835\udc43\ud835\udc4e) \u222a\ud835\udc43\ud835\udc4fand \ud835\udc47\u2032"
+  },
+  {
+   "page": 3,
+   "text": "\ud835\udc4f= (\ud835\udc47\ud835\udc4f\\ \ud835\udc43\ud835\udc4f) \u222a\ud835\udc43\ud835\udc4e, maintaining valid"
+  },
+  {
+   "page": 3,
+   "text": "The unweighted gain for team A is \ud835\udc54\ud835\udc4e= \ud835\udc46(\ud835\udc47\u2032"
+  },
+  {
+   "page": 3,
+   "text": "after the trade. Similarly, for team B, \ud835\udc54\ud835\udc4f= \ud835\udc46(\ud835\udc47\u2032"
+  },
+  {
+   "page": 3,
+   "text": "gains: \ud835\udc59\ud835\udc4e,\ud835\udc64= \ud835\udc3f(\ud835\udc47\u2032"
+  },
+  {
+   "page": 3,
+   "text": "where \ud835\udefc\ud835\udc5dis the playoff weight (default 1.2), and \ud835\udefc\ud835\udc5b= (\ud835\udc5b\ud835\udc5d+ \ud835\udc5b\ud835\udc5b\u2212\ud835\udefc\ud835\udc5d\u00b7 \ud835\udc5b\ud835\udc5d)/\ud835\udc5b\ud835\udc5bis the non-playoff weight, with"
+  },
+  {
+   "page": 3,
+   "text": "\ud835\udc5b\ud835\udc5d= |\ud835\udc4a\ud835\udc5d\u2229[\ud835\udc64\ud835\udc50, 17]| (number of remaining playoff weeks) and \ud835\udc5b\ud835\udc5bthe number of remaining non-playoff weeks."
+  },
+  {
+   "page": 3,
+   "text": "\ud835\udc4e= \ud835\udc54\ud835\udc4ewhen per-week gains are constant, but amplifies playoff-week improvements otherwise,"
+  },
+  {
+   "page": 3,
+   "text": "\ud835\udc50= \u2212(\ud835\udefc\u00b7 \ud835\udc54\ud835\udc64"
+  },
+  {
+   "page": 3,
+   "text": "subject to \ud835\udc54\ud835\udc4e> 0, \ud835\udc54\ud835\udc4f> 0, and |\ud835\udc43\ud835\udc4e| \u2264\ud835\udc5a, |\ud835\udc43\ud835\udc4f| \u2264\ud835\udc5a. Here, \ud835\udefc, \ud835\udefd, and \ud835\udefeare hyperparameters controlling the emphasis"
+  },
+  {
+   "page": 4,
+   "text": "(1) Elite selection: Retain high-quality trades using hybrid elitism. Select the top \ud835\udc41trades overall (default \ud835\udc41= 15)"
+  },
+  {
+   "page": 4,
+   "text": "(1) Default: \ud835\udefc= 1.0, \ud835\udefd= 1.0, \ud835\udefe= 0.25, playoff weight = 1.2."
+  },
+  {
+   "page": 4,
+   "text": "(2) High playoff bias: \ud835\udefc= 1.0, \ud835\udefd= 1.0, \ud835\udefe= 0.25, playoff weight = 1.5."
+  },
+  {
+   "page": 4,
+   "text": "(3) User gain emphasis: \ud835\udefc= 1.2, \ud835\udefd= 1.0, \ud835\udefe= 0.25, playoff weight = 1.2."
+  },
+  {
+   "page": 4,
+   "text": "(4) Opponent de-emphasis: \ud835\udefc= 1.0, \ud835\udefd= 0.8, \ud835\udefe= 0.3, playoff weight = 1.2."
+  },
+  {
+   "page": 5,
+   "text": "(5) Fairness emphasis: \ud835\udefc= 1.0, \ud835\udefd= 1.0, \ud835\udefe= 0.4, playoff weight = 1.2."
+  },
+  {
+   "page": 5,
+   "text": "0.16, 0.16], elite top N = 15 overall plus 2 per team, and filtering threshold of 0.3. Trades were limited to 3 players"
+  },
+  {
+   "page": 5,
+   "text": "weight = 1.0). Evaluation metrics were cost (primary), projected gains (\ud835\udc54\ud835\udc4e, \ud835\udc54\ud835\udc4f), and diversity (unique trades across"
+  },
+  {
+   "page": 5,
+   "text": "The Default configuration (\ud835\udefc= 1.0, \ud835\udefd= 1.0, \ud835\udefe= 0.25, playoff weight = 1.2) serves as the baseline, balancing gains"
+  },
+  {
+   "page": 6,
+   "text": "\u2022 High Playoff Bias (\ud835\udefc= 1.0, \ud835\udefd= 1.0, \ud835\udefe= 0.25, playoff weight = 1.5):"
+  },
+  {
+   "page": 6,
+   "text": "\u2022 High Alpha User Gain Emphasis (\ud835\udefc= 1.2, \ud835\udefd= 1.0, \ud835\udefe= 0.25, playoff weight = 1.2):"
+  },
+  {
+   "page": 6,
+   "text": "\u2022 Low Beta Opponent De-emphasis (\ud835\udefc= 1.0, \ud835\udefd= 0.8, \ud835\udefe= 0.3, playoff weight = 1.2):"
+  },
+  {
+   "page": 6,
+   "text": "\u2022 Fairness Emphasis (\ud835\udefc= 1.0, \ud835\udefd= 1.0, \ud835\udefe= 0.4, playoff weight = 1.2):"
+  },
+  {
+   "page": 6,
+   "text": "Average \ud835\udc54\ud835\udc4ewas highest under High Alpha User Emphasis (13.62 points), reflecting the boost from \ud835\udefc= 1.2. The"
+  },
+  {
+   "page": 6,
+   "text": "Opponent De-emphasis configuration (\ud835\udefd= 0.8) had a lower average \ud835\udc54\ud835\udc4e(10.51 points) not because it limited user"
+  },
+  {
+   "page": 7,
+   "text": "The Fairness Emphasis configuration, with elevated \ud835\udefe= 0.4, generated trades with the smallest |\ud835\udc54\ud835\udc4e\u2212\ud835\udc54\ud835\udc4f|"
+  }
+ ],
+ "tables": [
+  {
+   "page": 5,
+   "caption": "Table 1 summarizes selected top trades from the Default configuration, ranked by cost improvement. Each row"
+  },
+  {
+   "page": 5,
+   "caption": "Table 1. Selected Top Trades Identified by the Default Genetic Algorithm Configuration."
+  },
+  {
+   "page": 8,
+   "caption": "Table 2. Top 20 Trades Identified by the Default Genetic Algorithm Configuration."
+  },
+  {
+   "page": 9,
+   "caption": "Table 3. Top 20 Trades Identified by the High Playoff Weight Configuration."
+  },
+  {
+   "page": 10,
+   "caption": "Table 4. Top 20 Trades Identified by the High Alpha User Emphasis Configuration."
+  },
+  {
+   "page": 11,
+   "caption": "Table 5. Top 20 Trades Identified by the Low Beta Opponent De-emphasis Configuration."
+  },
+  {
+   "page": 12,
+   "caption": "Table 6. Top 20 Trades Identified by the Fairness Emphasis Configuration."
+  },
+  {
+   "page": 13,
+   "caption": "Table 7. Author\u2019s Team Roster with Positions."
+  },
+  {
+   "page": 14,
+   "caption": "Table 8. Projected Points for All Players (Weeks 8\u201317)."
+  },
+  {
+   "page": 15,
+   "caption": "Table 8 \u2013 continued from previous page"
+  },
+  {
+   "page": 16,
+   "caption": "Table 8 \u2013 continued from previous page"
+  },
+  {
+   "page": 17,
+   "caption": "Table 8 \u2013 continued from previous page"
+  },
+  {
+   "page": 18,
+   "caption": "Table 8 \u2013 continued from previous page"
+  },
+  {
+   "page": 19,
+   "caption": "Table 8 \u2013 continued from previous page"
+  }
+ ],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 477
+  },
+  {
+   "page": 2,
+   "words": 606
+  },
+  {
+   "page": 3,
+   "words": 553
+  },
+  {
+   "page": 4,
+   "words": 547
+  },
+  {
+   "page": 5,
+   "words": 511
+  },
+  {
+   "page": 6,
+   "words": 600
+  },
+  {
+   "page": 7,
+   "words": 582
+  },
+  {
+   "page": 8,
+   "words": 322
+  },
+  {
+   "page": 9,
+   "words": 343
+  },
+  {
+   "page": 10,
+   "words": 331
+  },
+  {
+   "page": 11,
+   "words": 348
+  },
+  {
+   "page": 12,
+   "words": 336
+  },
+  {
+   "page": 13,
+   "words": 334
+  },
+  {
+   "page": 14,
+   "words": 395
+  },
+  {
+   "page": 15,
+   "words": 622
+  },
+  {
+   "page": 16,
+   "words": 615
+  },
+  {
+   "page": 17,
+   "words": 628
+  },
+  {
+   "page": 18,
+   "words": 614
+  },
+  {
+   "page": 19,
+   "words": 142
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:23:05.909047+00:00"
+}

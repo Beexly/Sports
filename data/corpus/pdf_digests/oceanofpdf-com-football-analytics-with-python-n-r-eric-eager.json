@@ -1,0 +1,6891 @@
+{
+ "source_path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Football_Analytics_with_Python_n_R_-_Eric_Eager.pdf",
+ "name": "_OceanofPDF.com_Football_Analytics_with_Python_n_R_-_Eric_Eager.pdf",
+ "sha256": "a5a4832b85d408d13d2c72e7dccc85c74087b52a3c8368f74452b31ec236a02f",
+ "title": "Football Analytics with Python & R",
+ "author": "Eric A. Eager",
+ "subject": null,
+ "pages": 485,
+ "words_sampled": 93482,
+ "outline": [
+  {
+   "level": 1,
+   "title": "Preface",
+   "page": 7
+  },
+  {
+   "level": 2,
+   "title": "Who This Book Is For",
+   "page": 11
+  },
+  {
+   "level": 2,
+   "title": "Who This Book Is Not For",
+   "page": 12
+  },
+  {
+   "level": 2,
+   "title": "How We Think About Data and How to Use This Book",
+   "page": 13
+  },
+  {
+   "level": 2,
+   "title": "A Football Example",
+   "page": 15
+  },
+  {
+   "level": 2,
+   "title": "What You Will Learn from Our Book",
+   "page": 17
+  },
+  {
+   "level": 2,
+   "title": "Conventions Used in This Book",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "title": "Using Code Examples",
+   "page": 19
+  },
+  {
+   "level": 2,
+   "title": "O\u2019Reilly Online Learning",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "title": "How to Contact Us",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgments",
+   "page": 21
+  },
+  {
+   "level": 1,
+   "title": "1. Football Analytics",
+   "page": 24
+  },
+  {
+   "level": 2,
+   "title": "Baseball Has the Three True Outcomes: Does Football?",
+   "page": 26
+  },
+  {
+   "level": 2,
+   "title": "Do Running Backs Matter?",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "title": "How Data Can Help Us Contextualize Passing Statistics",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "title": "Can You Beat the Odds?",
+   "page": 30
+  },
+  {
+   "level": 2,
+   "title": "Do Teams Beat the Draft?",
+   "page": 30
+  },
+  {
+   "level": 2,
+   "title": "Tools for Football Analytics",
+   "page": 31
+  },
+  {
+   "level": 2,
+   "title": "First Steps in Python and R",
+   "page": 34
+  },
+  {
+   "level": 2,
+   "title": "Example Data: Who Throws Deep?",
+   "page": 36
+  },
+  {
+   "level": 3,
+   "title": "nflfastR in R",
+   "page": 37
+  },
+  {
+   "level": 3,
+   "title": "nfl_data_py in Python",
+   "page": 41
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 43
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 44
+  },
+  {
+   "level": 1,
+   "title": "2. Exploratory Data Analysis: Stable Versus Unstable Quarterback Statistics",
+   "page": 46
+  },
+  {
+   "level": 2,
+   "title": "Defining Questions",
+   "page": 49
+  },
+  {
+   "level": 2,
+   "title": "Obtaining and Filtering Data",
+   "page": 49
+  },
+  {
+   "level": 2,
+   "title": "Summarizing Data",
+   "page": 53
+  },
+  {
+   "level": 2,
+   "title": "Plotting Data",
+   "page": 59
+  },
+  {
+   "level": 3,
+   "title": "Histograms",
+   "page": 60
+  },
+  {
+   "level": 3,
+   "title": "Boxplots",
+   "page": 67
+  },
+  {
+   "level": 2,
+   "title": "Player-Level Stability of Passing Yards per Attempt",
+   "page": 70
+  },
+  {
+   "level": 3,
+   "title": "Deep Passes Versus Short Passes",
+   "page": 75
+  },
+  {
+   "level": 3,
+   "title": "So, What Should We Do with This Insight?",
+   "page": 87
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 89
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 89
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 90
+  },
+  {
+   "level": 1,
+   "title": "3. Simple Linear Regression: Rushing Yards Over Expected",
+   "page": 92
+  },
+  {
+   "level": 2,
+   "title": "Exploratory Data Analysis",
+   "page": 96
+  },
+  {
+   "level": 2,
+   "title": "Simple Linear Regression",
+   "page": 103
+  },
+  {
+   "level": 2,
+   "title": "Who Was the Best in RYOE?",
+   "page": 109
+  },
+  {
+   "level": 2,
+   "title": "Is RYOE a Better Metric?",
+   "page": 114
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 119
+  },
+  {
+   "level": 1,
+   "title": "4. Multiple Regression: Rushing Yards Over Expected",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "title": "Definition of Multiple Linear Regression",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "title": "Exploratory Data Analysis",
+   "page": 123
+  },
+  {
+   "level": 2,
+   "title": "Applying Multiple Linear Regression",
+   "page": 138
+  },
+  {
+   "level": 2,
+   "title": "Analyzing RYOE",
+   "page": 147
+  },
+  {
+   "level": 2,
+   "title": "So, Do Running Backs Matter?",
+   "page": 154
+  },
+  {
+   "level": 2,
+   "title": "Assumption of Linearity",
+   "page": 157
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 161
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 162
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 162
+  },
+  {
+   "level": 1,
+   "title": "5. Generalized Linear Models: Completion Percentage over Expected",
+   "page": 164
+  },
+  {
+   "level": 2,
+   "title": "Generalized Linear Models",
+   "page": 168
+  },
+  {
+   "level": 2,
+   "title": "Building a GLM",
+   "page": 169
+  },
+  {
+   "level": 2,
+   "title": "GLM Application to Completion Percentage",
+   "page": 174
+  },
+  {
+   "level": 2,
+   "title": "Is CPOE More Stable Than Completion Percentage?",
+   "page": 183
+  },
+  {
+   "level": 2,
+   "title": "A Question About Residual Metrics",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "title": "A Brief Primer on Odds Ratios",
+   "page": 188
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 190
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 191
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 191
+  },
+  {
+   "level": 1,
+   "title": "6. Using Data Science for Sports Betting: Poisson Regression and Passing Touchdowns",
+   "page": 193
+  },
+  {
+   "level": 2,
+   "title": "The Main Markets in Football",
+   "page": 194
+  },
+  {
+   "level": 2,
+   "title": "Application of Poisson Regression: Prop Markets",
+   "page": 197
+  },
+  {
+   "level": 2,
+   "title": "The Poisson Distribution",
+   "page": 198
+  },
+  {
+   "level": 2,
+   "title": "Individual Player Markets and Modeling",
+   "page": 208
+  },
+  {
+   "level": 2,
+   "title": "Poisson Regression Coefficients",
+   "page": 224
+  },
+  {
+   "level": 2,
+   "title": "Closing Thoughts on GLMs",
+   "page": 233
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 234
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 235
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 235
+  },
+  {
+   "level": 1,
+   "title": "7. Web Scraping: Obtaining and Analyzing Draft Picks",
+   "page": 237
+  },
+  {
+   "level": 2,
+   "title": "Web Scraping with Python",
+   "page": 238
+  },
+  {
+   "level": 2,
+   "title": "Web Scraping in R",
+   "page": 245
+  },
+  {
+   "level": 2,
+   "title": "Analyzing the NFL Draft",
+   "page": 248
+  },
+  {
+   "level": 2,
+   "title": "The Jets/Colts 2018 Trade Evaluated",
+   "page": 261
+  },
+  {
+   "level": 2,
+   "title": "Are Some Teams Better at Drafting Players Than Others?",
+   "page": 264
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 272
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 272
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 273
+  },
+  {
+   "level": 1,
+   "title": "8. Principal Component Analysis and Clustering: Player Attributes",
+   "page": 275
+  },
+  {
+   "level": 2,
+   "title": "Web Scraping and Visualizing NFL Scouting Combine Data",
+   "page": 277
+  },
+  {
+   "level": 2,
+   "title": "Introduction to PCA",
+   "page": 292
+  },
+  {
+   "level": 2,
+   "title": "PCA on All Data",
+   "page": 297
+  },
+  {
+   "level": 2,
+   "title": "Clustering Combine Data",
+   "page": 306
+  },
+  {
+   "level": 3,
+   "title": "Clustering Combine Data in Python",
+   "page": 307
+  },
+  {
+   "level": 3,
+   "title": "Clustering Combine Data in R",
+   "page": 311
+  },
+  {
+   "level": 3,
+   "title": "Closing Thoughts on Clustering",
+   "page": 315
+  },
+  {
+   "level": 2,
+   "title": "Data Science Tools Used in This Chapter",
+   "page": 316
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 316
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 317
+  },
+  {
+   "level": 1,
+   "title": "9. Advanced Tools and Next Steps",
+   "page": 318
+  },
+  {
+   "level": 2,
+   "title": "Advanced Modeling Tools",
+   "page": 321
+  },
+  {
+   "level": 3,
+   "title": "Time Series Analysis",
+   "page": 321
+  },
+  {
+   "level": 3,
+   "title": "Multivariate Statistics Beyond PCA",
+   "page": 322
+  },
+  {
+   "level": 3,
+   "title": "Quantile Regression",
+   "page": 323
+  },
+  {
+   "level": 3,
+   "title": "Bayesian Statistics and Hierarchical Models",
+   "page": 323
+  },
+  {
+   "level": 3,
+   "title": "Survival Analysis/Time-to-Event",
+   "page": 328
+  },
+  {
+   "level": 3,
+   "title": "Bayesian Networks/Structural Equation Modeling",
+   "page": 329
+  },
+  {
+   "level": 3,
+   "title": "Machine Learning",
+   "page": 329
+  },
+  {
+   "level": 2,
+   "title": "Command Line Tools",
+   "page": 330
+  },
+  {
+   "level": 3,
+   "title": "Bash Example",
+   "page": 331
+  },
+  {
+   "level": 3,
+   "title": "Suggested Readings for bash",
+   "page": 335
+  },
+  {
+   "level": 2,
+   "title": "Version Control",
+   "page": 335
+  },
+  {
+   "level": 3,
+   "title": "Git",
+   "page": 336
+  },
+  {
+   "level": 3,
+   "title": "GitHub and GitLab",
+   "page": 338
+  },
+  {
+   "level": 3,
+   "title": "GitHub Web Pages and R\u00e9sum\u00e9s",
+   "page": 339
+  },
+  {
+   "level": 2,
+   "title": "Suggested Reading for Git",
+   "page": 339
+  },
+  {
+   "level": 2,
+   "title": "Style Guides and Linting",
+   "page": 340
+  },
+  {
+   "level": 2,
+   "title": "Packages",
+   "page": 341
+  },
+  {
+   "level": 3,
+   "title": "Suggested Readings for Packages",
+   "page": 342
+  },
+  {
+   "level": 2,
+   "title": "Computer Environments",
+   "page": 342
+  },
+  {
+   "level": 2,
+   "title": "Interactives and Report Tools to Share Data",
+   "page": 343
+  },
+  {
+   "level": 2,
+   "title": "Artificial Intelligence Tools",
+   "page": 344
+  },
+  {
+   "level": 2,
+   "title": "Conclusion",
+   "page": 345
+  },
+  {
+   "level": 1,
+   "title": "A. Python and R Basics",
+   "page": 348
+  },
+  {
+   "level": 2,
+   "title": "Obtaining Python and R",
+   "page": 348
+  },
+  {
+   "level": 2,
+   "title": "Local Installation",
+   "page": 349
+  },
+  {
+   "level": 3,
+   "title": "Cloud-Based Options",
+   "page": 349
+  },
+  {
+   "level": 2,
+   "title": "Scripts",
+   "page": 350
+  },
+  {
+   "level": 2,
+   "title": "Packages in Python and R",
+   "page": 351
+  },
+  {
+   "level": 2,
+   "title": "nflfastR and nfl_data_py Tips",
+   "page": 352
+  },
+  {
+   "level": 2,
+   "title": "Integrated Development Environments",
+   "page": 353
+  },
+  {
+   "level": 2,
+   "title": "Basic Python Data Types",
+   "page": 354
+  },
+  {
+   "level": 2,
+   "title": "Basic R Data Types",
+   "page": 356
+  },
+  {
+   "level": 1,
+   "title": "B. Summary Statistics and Data Wrangling: Passing the Ball",
+   "page": 359
+  },
+  {
+   "level": 2,
+   "title": "Basic Statistics",
+   "page": 363
+  },
+  {
+   "level": 3,
+   "title": "Averages",
+   "page": 363
+  },
+  {
+   "level": 3,
+   "title": "Variability and Distribution",
+   "page": 367
+  },
+  {
+   "level": 3,
+   "title": "Uncertainty Around Estimates",
+   "page": 372
+  },
+  {
+   "level": 2,
+   "title": "Filtering and Selecting Columns",
+   "page": 373
+  },
+  {
+   "level": 2,
+   "title": "Calculating Summary Statistics with Python and R",
+   "page": 376
+  },
+  {
+   "level": 2,
+   "title": "A Note About Presenting Summary Statistics",
+   "page": 380
+  },
+  {
+   "level": 2,
+   "title": "Improving Your Presentation",
+   "page": 382
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 382
+  },
+  {
+   "level": 2,
+   "title": "Suggested Readings",
+   "page": 382
+  },
+  {
+   "level": 1,
+   "title": "C. Data-Wrangling Fundamentals",
+   "page": 384
+  },
+  {
+   "level": 2,
+   "title": "Logic Operators",
+   "page": 384
+  },
+  {
+   "level": 2,
+   "title": "Filtering and Sorting Data",
+   "page": 390
+  },
+  {
+   "level": 2,
+   "title": "Cleaning",
+   "page": 398
+  },
+  {
+   "level": 2,
+   "title": "Piping in R",
+   "page": 402
+  },
+  {
+   "level": 2,
+   "title": "Checking and Cleaning Data for Outliers",
+   "page": 403
+  },
+  {
+   "level": 2,
+   "title": "Merging Multiple Datasets",
+   "page": 404
+  },
+  {
+   "level": 1,
+   "title": "Glossary",
+   "page": 416
+  },
+  {
+   "level": 1,
+   "title": "Index",
+   "page": 431
+  },
+  {
+   "level": 1,
+   "title": "About the Authors",
+   "page": 483
+  }
+ ],
+ "headings": [
+  {
+   "level": 1,
+   "text": "Football Analytics with Python",
+   "page": 4
+  },
+  {
+   "level": 1,
+   "text": "& R",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "text": "Learning Data Science Through the Lens of Sports",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "text": "Eric A. Eager and Richard A. Erickson",
+   "page": 4
+  },
+  {
+   "level": 2,
+   "text": "Who This Book Is For",
+   "page": 12
+  },
+  {
+   "level": 2,
+   "text": "Who This Book Is Not For",
+   "page": 13
+  },
+  {
+   "level": 2,
+   "text": "How We Think About Data and How to Use",
+   "page": 13
+  },
+  {
+   "level": 2,
+   "text": "This Book",
+   "page": 13
+  },
+  {
+   "level": 2,
+   "text": "A Football Example",
+   "page": 15
+  },
+  {
+   "level": 2,
+   "text": "What You Will Learn from Our Book",
+   "page": 17
+  },
+  {
+   "level": 2,
+   "text": "Conventions Used in This Book",
+   "page": 18
+  },
+  {
+   "level": 2,
+   "text": "Using Code Examples",
+   "page": 19
+  },
+  {
+   "level": 2,
+   "text": "O\u2019Reilly Online Learning",
+   "page": 20
+  },
+  {
+   "level": 2,
+   "text": "How to Contact Us",
+   "page": 20
+  },
+  {
+   "level": 1,
+   "text": "Chapter 1. Football Analytics",
+   "page": 24
+  },
+  {
+   "level": 2,
+   "text": "Baseball Has the Three True Outcomes:",
+   "page": 26
+  },
+  {
+   "level": 2,
+   "text": "Does Football?",
+   "page": 26
+  },
+  {
+   "level": 2,
+   "text": "Do Running Backs Matter?",
+   "page": 28
+  },
+  {
+   "level": 2,
+   "text": "How Data Can Help Us Contextualize",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "text": "Passing Statistics",
+   "page": 29
+  },
+  {
+   "level": 2,
+   "text": "Can You Beat the Odds?",
+   "page": 30
+  },
+  {
+   "level": 2,
+   "text": "Do Teams Beat the Draft?",
+   "page": 30
+  },
+  {
+   "level": 2,
+   "text": "Tools for Football Analytics",
+   "page": 31
+  },
+  {
+   "level": 2,
+   "text": "First Steps in Python and R",
+   "page": 34
+  },
+  {
+   "level": 2,
+   "text": "Example Data: Who Throws Deep?",
+   "page": 36
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 43
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 44
+  },
+  {
+   "level": 1,
+   "text": "Chapter 2. Exploratory Data",
+   "page": 46
+  },
+  {
+   "level": 1,
+   "text": "Analysis: Stable Versus",
+   "page": 46
+  },
+  {
+   "level": 1,
+   "text": "Unstable Quarterback Statistics",
+   "page": 46
+  },
+  {
+   "level": 2,
+   "text": "Defining Questions",
+   "page": 49
+  },
+  {
+   "level": 2,
+   "text": "Obtaining and Filtering Data",
+   "page": 49
+  },
+  {
+   "level": 2,
+   "text": "Summarizing Data",
+   "page": 53
+  },
+  {
+   "level": 2,
+   "text": "Plotting Data",
+   "page": 59
+  },
+  {
+   "level": 2,
+   "text": "Player-Level Stability of Passing Yards per",
+   "page": 70
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 89
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 90
+  },
+  {
+   "level": 1,
+   "text": "Chapter 3. Simple Linear",
+   "page": 92
+  },
+  {
+   "level": 1,
+   "text": "Regression: Rushing Yards",
+   "page": 92
+  },
+  {
+   "level": 1,
+   "text": "Over Expected",
+   "page": 92
+  },
+  {
+   "level": 2,
+   "text": "Exploratory Data Analysis",
+   "page": 96
+  },
+  {
+   "level": 2,
+   "text": "Simple Linear Regression",
+   "page": 103
+  },
+  {
+   "level": 2,
+   "text": "Who Was the Best in RYOE?",
+   "page": 109
+  },
+  {
+   "level": 2,
+   "text": "Is RYOE a Better Metric?",
+   "page": 114
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 118
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 119
+  },
+  {
+   "level": 1,
+   "text": "Chapter 4. Multiple Regression:",
+   "page": 120
+  },
+  {
+   "level": 1,
+   "text": "Rushing Yards Over Expected",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "text": "Definition of Multiple Linear Regression",
+   "page": 120
+  },
+  {
+   "level": 2,
+   "text": "Exploratory Data Analysis",
+   "page": 123
+  },
+  {
+   "level": 2,
+   "text": "Applying Multiple Linear Regression",
+   "page": 138
+  },
+  {
+   "level": 2,
+   "text": "Analyzing RYOE",
+   "page": 147
+  },
+  {
+   "level": 2,
+   "text": "So, Do Running Backs Matter?",
+   "page": 154
+  },
+  {
+   "level": 2,
+   "text": "Assumption of Linearity",
+   "page": 157
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 161
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 162
+  },
+  {
+   "level": 1,
+   "text": "Chapter 5. Generalized Linear",
+   "page": 164
+  },
+  {
+   "level": 1,
+   "text": "Models: Completion Percentage",
+   "page": 164
+  },
+  {
+   "level": 1,
+   "text": "over Expected",
+   "page": 164
+  },
+  {
+   "level": 2,
+   "text": "Generalized Linear Models",
+   "page": 168
+  },
+  {
+   "level": 2,
+   "text": "Building a GLM",
+   "page": 169
+  },
+  {
+   "level": 2,
+   "text": "GLM Application to Completion Percentage",
+   "page": 174
+  },
+  {
+   "level": 2,
+   "text": "Is CPOE More Stable Than Completion",
+   "page": 183
+  },
+  {
+   "level": 2,
+   "text": "A Question About Residual Metrics",
+   "page": 186
+  },
+  {
+   "level": 2,
+   "text": "A Brief Primer on Odds Ratios",
+   "page": 188
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 190
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 191
+  },
+  {
+   "level": 1,
+   "text": "Chapter 6. Using Data Science",
+   "page": 193
+  },
+  {
+   "level": 1,
+   "text": "for Sports Betting: Poisson",
+   "page": 193
+  },
+  {
+   "level": 1,
+   "text": "Regression and Passing",
+   "page": 193
+  },
+  {
+   "level": 2,
+   "text": "The Main Markets in Football",
+   "page": 194
+  },
+  {
+   "level": 2,
+   "text": "Application of Poisson Regression: Prop",
+   "page": 197
+  },
+  {
+   "level": 2,
+   "text": "The Poisson Distribution",
+   "page": 198
+  },
+  {
+   "level": 2,
+   "text": "Individual Player Markets and Modeling",
+   "page": 208
+  },
+  {
+   "level": 2,
+   "text": "Poisson Regression Coefficients",
+   "page": 224
+  },
+  {
+   "level": 2,
+   "text": "Closing Thoughts on GLMs",
+   "page": 233
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 234
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 235
+  },
+  {
+   "level": 1,
+   "text": "Chapter 7. Web Scraping:",
+   "page": 237
+  },
+  {
+   "level": 1,
+   "text": "Obtaining and Analyzing Draft",
+   "page": 237
+  },
+  {
+   "level": 2,
+   "text": "Web Scraping with Python",
+   "page": 238
+  },
+  {
+   "level": 2,
+   "text": "Web Scraping in R",
+   "page": 245
+  },
+  {
+   "level": 2,
+   "text": "Analyzing the NFL Draft",
+   "page": 248
+  },
+  {
+   "level": 2,
+   "text": "The Jets/Colts 2018 Trade Evaluated",
+   "page": 261
+  },
+  {
+   "level": 2,
+   "text": "Are Some Teams Better at Drafting Players",
+   "page": 264
+  },
+  {
+   "level": 2,
+   "text": "Than Others?",
+   "page": 264
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 272
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 273
+  },
+  {
+   "level": 1,
+   "text": "Chapter 8. Principal Component",
+   "page": 275
+  },
+  {
+   "level": 1,
+   "text": "Analysis and Clustering: Player",
+   "page": 275
+  },
+  {
+   "level": 2,
+   "text": "Web Scraping and Visualizing NFL Scouting",
+   "page": 277
+  },
+  {
+   "level": 2,
+   "text": "Combine Data",
+   "page": 277
+  },
+  {
+   "level": 2,
+   "text": "Introduction to PCA",
+   "page": 292
+  },
+  {
+   "level": 2,
+   "text": "PCA on All Data",
+   "page": 297
+  },
+  {
+   "level": 2,
+   "text": "Clustering Combine Data",
+   "page": 306
+  },
+  {
+   "level": 2,
+   "text": "Data Science Tools Used in This Chapter",
+   "page": 316
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 317
+  },
+  {
+   "level": 1,
+   "text": "Chapter 9. Advanced Tools and",
+   "page": 318
+  },
+  {
+   "level": 1,
+   "text": "Next Steps",
+   "page": 318
+  },
+  {
+   "level": 2,
+   "text": "Advanced Modeling Tools",
+   "page": 321
+  },
+  {
+   "level": 2,
+   "text": "Command Line Tools",
+   "page": 330
+  },
+  {
+   "level": 2,
+   "text": "Version Control",
+   "page": 335
+  },
+  {
+   "level": 2,
+   "text": "Suggested Reading for Git",
+   "page": 339
+  },
+  {
+   "level": 2,
+   "text": "Style Guides and Linting",
+   "page": 340
+  },
+  {
+   "level": 2,
+   "text": "Computer Environments",
+   "page": 342
+  },
+  {
+   "level": 2,
+   "text": "Interactives and Report Tools to Share Data",
+   "page": 343
+  },
+  {
+   "level": 2,
+   "text": "Artificial Intelligence Tools",
+   "page": 344
+  },
+  {
+   "level": 1,
+   "text": "Appendix A. Python and R",
+   "page": 348
+  },
+  {
+   "level": 2,
+   "text": "Obtaining Python and R",
+   "page": 348
+  },
+  {
+   "level": 2,
+   "text": "Local Installation",
+   "page": 349
+  },
+  {
+   "level": 2,
+   "text": "Packages in Python and R",
+   "page": 351
+  },
+  {
+   "level": 2,
+   "text": "nflfastR and nfl_data_py Tips",
+   "page": 352
+  },
+  {
+   "level": 2,
+   "text": "Integrated Development Environments",
+   "page": 353
+  },
+  {
+   "level": 2,
+   "text": "Basic Python Data Types",
+   "page": 354
+  },
+  {
+   "level": 2,
+   "text": "Basic R Data Types",
+   "page": 356
+  },
+  {
+   "level": 1,
+   "text": "Appendix B. Summary",
+   "page": 359
+  },
+  {
+   "level": 1,
+   "text": "Statistics and Data Wrangling:",
+   "page": 359
+  },
+  {
+   "level": 1,
+   "text": "Passing the Ball",
+   "page": 359
+  },
+  {
+   "level": 2,
+   "text": "Basic Statistics",
+   "page": 363
+  },
+  {
+   "level": 2,
+   "text": "Filtering and Selecting Columns",
+   "page": 373
+  },
+  {
+   "level": 2,
+   "text": "Calculating Summary Statistics with Python",
+   "page": 376
+  },
+  {
+   "level": 2,
+   "text": "and R",
+   "page": 376
+  },
+  {
+   "level": 2,
+   "text": "A Note About Presenting Summary Statistics",
+   "page": 380
+  },
+  {
+   "level": 2,
+   "text": "Improving Your Presentation",
+   "page": 382
+  },
+  {
+   "level": 2,
+   "text": "Suggested Readings",
+   "page": 382
+  },
+  {
+   "level": 1,
+   "text": "Appendix C. Data-Wrangling",
+   "page": 384
+  },
+  {
+   "level": 2,
+   "text": "Logic Operators",
+   "page": 384
+  },
+  {
+   "level": 2,
+   "text": "Filtering and Sorting Data",
+   "page": 390
+  },
+  {
+   "level": 2,
+   "text": "Piping in R",
+   "page": 402
+  },
+  {
+   "level": 2,
+   "text": "Checking and Cleaning Data for Outliers",
+   "page": 403
+  },
+  {
+   "level": 2,
+   "text": "Merging Multiple Datasets",
+   "page": 404
+  }
+ ],
+ "equations": [
+  {
+   "page": 36,
+   "text": "In R, either <- or = may be used to create variables. We use <- for two reasons. First, in"
+  },
+  {
+   "page": 37,
+   "text": "inputs such as \"team == 'GB'\" because you\u2019ll need to nest quotes inside of quotes."
+  },
+  {
+   "page": 38,
+   "text": "plays occurred (play_type == \"pass\") and where air_yards are not"
+  },
+  {
+   "page": 39,
+   "text": "filter(play_type == 'pass' & !is.na(air_yards))"
+  },
+  {
+   "page": 39,
+   "text": "summarize(n = n(), adot = mean(air_yards)) |>"
+  },
+  {
+   "page": 39,
+   "text": "filter(n >= 100 & !is.na(passer)) |>"
+  },
+  {
+   "page": 39,
+   "text": "print(n = Inf)"
+  },
+  {
+   "page": 41,
+   "text": "pbp_py = nfl.import_pbp_data([2021])"
+  },
+  {
+   "page": 42,
+   "text": "filter_crit = 'play_type == \"pass\" & air_yards.notnull()'"
+  },
+  {
+   "page": 42,
+   "text": "pbp_py_p = ("
+  },
+  {
+   "page": 42,
+   "text": "pbp_py_p.columns = list(map(\"_\".join, pbp_py_p.columns.values))"
+  },
+  {
+   "page": 42,
+   "text": "sort_crit = \"air_yards_count > 100\""
+  },
+  {
+   "page": 42,
+   "text": ".sort_values(by=\"air_yards_mean\", ascending=[False])\\"
+  },
+  {
+   "page": 50,
+   "text": "seasons = range(2016, 2022 + 1)"
+  },
+  {
+   "page": 50,
+   "text": "pbp_py = nfl.import_pbp_data(seasons)"
+  },
+  {
+   "page": 51,
+   "text": "pbp_py_p = \\"
+  },
+  {
+   "page": 51,
+   "text": ".query(\"play_type == 'pass' & air_yards.notnull()\")\\"
+  },
+  {
+   "page": 51,
+   "text": "filter(play_type == \"pass\" & !is.na(air_yards))"
+  },
+  {
+   "page": 52,
+   "text": "play, so keeping data where play_type == no_play might have value."
+  },
+  {
+   "page": 52,
+   "text": "pbp_py_p[\"pass_length_air_yards\"] = np.where("
+  },
+  {
+   "page": 52,
+   "text": "pbp_py_p[\"air_yards\"] >= 20, \"long\", \"short\""
+  },
+  {
+   "page": 53,
+   "text": "pbp_py_p[\"passing_yards\"] = \\"
+  },
+  {
+   "page": 53,
+   "text": "pass_length_air_yards = ifelse(air_yards >= 20, \"long\", \"short\"),"
+  },
+  {
+   "page": 53,
+   "text": "passing_yards = ifelse(is.na(passing_yards), 0, passing_yards)"
+  },
+  {
+   "page": 55,
+   "text": ".query('pass_length_air_yards == \"short\"')[\"passing_yards\"]\\"
+  },
+  {
+   "page": 55,
+   "text": "filter(pass_length_air_yards == \"short\") |>"
+  },
+  {
+   "page": 56,
+   "text": ".query('pass_length_air_yards == \"long\"')[\"passing_yards\"]\\"
+  },
+  {
+   "page": 56,
+   "text": "filter(pass_length_air_yards == \"long\") |>"
+  },
+  {
+   "page": 57,
+   "text": ".query('pass_length_air_yards == \"short\"')[\"epa\"]\\"
+  },
+  {
+   "page": 57,
+   "text": "filter(pass_length_air_yards == \"short\") |>"
+  },
+  {
+   "page": 57,
+   "text": ".query('pass_length_air_yards == \"long\"')[\"epa\"]\\"
+  },
+  {
+   "page": 58,
+   "text": "filter(pass_length_air_yards == \"long\") |>"
+  },
+  {
+   "page": 59,
+   "text": "my_plot(data=big_name_data_frame,"
+  },
+  {
+   "page": 59,
+   "text": "x=\"long_x_name\","
+  },
+  {
+   "page": 59,
+   "text": "y=\"long_y_name\")"
+  },
+  {
+   "page": 59,
+   "text": "my_out = \\"
+  },
+  {
+   "page": 60,
+   "text": "sns.displot(data=pbp_py, x=\"passing_yards\");"
+  },
+  {
+   "page": 62,
+   "text": "ggplot(pbp_r, aes(x = passing_yards)) +"
+  },
+  {
+   "page": 62,
+   "text": "`stat_bin()` using `bins = 30`. Pick better value with `binwidth`."
+  },
+  {
+   "page": 64,
+   "text": "sns.set_theme(style=\"whitegrid\", palette=\"colorblind\")"
+  },
+  {
+   "page": 64,
+   "text": "pbp_py_p_short = \\"
+  },
+  {
+   "page": 64,
+   "text": ".query('pass_length_air_yards == \"short\"')"
+  },
+  {
+   "page": 64,
+   "text": "pbp_py_hist_short = \\"
+  },
+  {
+   "page": 64,
+   "text": "sns.displot(data=pbp_py_p_short,"
+  },
+  {
+   "page": 64,
+   "text": "binwidth=1,"
+  },
+  {
+   "page": 64,
+   "text": "x=\"passing_yards\");"
+  },
+  {
+   "page": 65,
+   "text": "filter(pass_length_air_yards == \"long\") |>"
+  },
+  {
+   "page": 65,
+   "text": "geom_histogram(binwidth = 1) +"
+  },
+  {
+   "page": 66,
+   "text": "the default for R plots, and sns.set_theme(style=\"whitegrid\","
+  },
+  {
+   "page": 66,
+   "text": "palette=\"colorblind\") for Python plots. We like these themes because we think they"
+  },
+  {
+   "page": 69,
+   "text": "pass_boxplot = \\"
+  },
+  {
+   "page": 69,
+   "text": "sns.boxplot(data=pbp_py_p,"
+  },
+  {
+   "page": 69,
+   "text": "x=\"pass_length_air_yards\","
+  },
+  {
+   "page": 69,
+   "text": "y=\"passing_yards\");"
+  },
+  {
+   "page": 69,
+   "text": "xlabel=\"Pass length (long >= 20 yards, short < 20 yards)\","
+  },
+  {
+   "page": 69,
+   "text": "ylabel=\"Yards gained (or lost) during a passing play\","
+  },
+  {
+   "page": 69,
+   "text": "ggplot(pbp_r_p, aes(x = pass_length_air_yards, y = passing_yards)) +"
+  },
+  {
+   "page": 70,
+   "text": "xlab(\"Pass length in yards (long >= 20 yards, short < 20 yards)\") +"
+  },
+  {
+   "page": 71,
+   "text": "pbp_py_p_s = \\"
+  },
+  {
+   "page": 71,
+   "text": "pbp_py_p_s.columns = list(map(\"_\".join, pbp_py_p_s.columns.values))"
+  },
+  {
+   "page": 71,
+   "text": ".rename(columns={'passing_yards_mean': 'ypa',"
+  },
+  {
+   "page": 71,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 72,
+   "text": ".groups = \"drop\" to tell R to drop the groupings from the resulting"
+  },
+  {
+   "page": 72,
+   "text": "ypa = mean(passing_yards, na.rm = TRUE),"
+  },
+  {
+   "page": 72,
+   "text": "n = n(),"
+  },
+  {
+   "page": 72,
+   "text": ".groups = \"drop\""
+  },
+  {
+   "page": 72,
+   "text": "ascending=False option tells Python to sort high to low (for example,"
+  },
+  {
+   "page": 72,
+   "text": ".sort_values(by=[\"ypa\"], ascending=False)\\"
+  },
+  {
+   "page": 73,
+   "text": "100 or more pass attempts by using 'n >= 100':"
+  },
+  {
+   "page": 73,
+   "text": "pbp_py_p_s_100 = \\"
+  },
+  {
+   "page": 73,
+   "text": ".query(\"n >= 100\")\\"
+  },
+  {
+   "page": 73,
+   "text": ".sort_values(by=[\"ypa\"], ascending=False)"
+  },
+  {
+   "page": 74,
+   "text": "filter for passers with 100 or more (n >= 100) passes and arrange the"
+  },
+  {
+   "page": 74,
+   "text": "n = n(), ypa = mean(passing_yards),"
+  },
+  {
+   "page": 74,
+   "text": ".groups = \"drop\""
+  },
+  {
+   "page": 74,
+   "text": "filter(n >= 100) |>"
+  },
+  {
+   "page": 74,
+   "text": "print(n = 20)"
+  },
+  {
+   "page": 76,
+   "text": "pbp_py_p_s_pl = \\"
+  },
+  {
+   "page": 76,
+   "text": "pbp_py_p_s_pl.columns =\\"
+  },
+  {
+   "page": 77,
+   "text": ".rename(columns={'passing_yards_mean': 'ypa',"
+  },
+  {
+   "page": 77,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 77,
+   "text": "pbp_py_p_s_pl.reset_index(inplace=True)"
+  },
+  {
+   "page": 77,
+   "text": "q_value = ("
+  },
+  {
+   "page": 77,
+   "text": "'(n >= 100 & ' +"
+  },
+  {
+   "page": 77,
+   "text": "'pass_length_air_yards == \"short\") | ' +"
+  },
+  {
+   "page": 77,
+   "text": "'(n >= 30 & ' +"
+  },
+  {
+   "page": 77,
+   "text": "'pass_length_air_yards == \"long\")'"
+  },
+  {
+   "page": 77,
+   "text": "pbp_py_p_s_pl = pbp_py_p_s_pl.query(q_value).reset_index()"
+  },
+  {
+   "page": 77,
+   "text": "cols_save =\\"
+  },
+  {
+   "page": 77,
+   "text": "air_yards_py =\\"
+  },
+  {
+   "page": 77,
+   "text": "season value and add 1 by using the shortcut command += and rename the"
+  },
+  {
+   "page": 77,
+   "text": "air_yards_lag_py =\\"
+  },
+  {
+   "page": 78,
+   "text": "air_yards_lag_py[\"season\"] += 1"
+  },
+  {
+   "page": 78,
+   "text": ".rename(columns={'ypa': 'ypa_last'},"
+  },
+  {
+   "page": 78,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 78,
+   "text": "pbp_py_p_s_pl =\\"
+  },
+  {
+   "page": 78,
+   "text": "how='inner',"
+  },
+  {
+   "page": 78,
+   "text": "on=['passer_id', 'passer',"
+  },
+  {
+   "page": 78,
+   "text": ".query('passer == \"T.Brady\" | passer == \"A.Rodgers\"')\\"
+  },
+  {
+   "page": 79,
+   "text": "summarize(n = n(),"
+  },
+  {
+   "page": 79,
+   "text": "ypa = mean(passing_yards),"
+  },
+  {
+   "page": 79,
+   "text": ".groups = \"drop\") |>"
+  },
+  {
+   "page": 79,
+   "text": "filter((n >= 100 & pass_length_air_yards == \"short\") |"
+  },
+  {
+   "page": 79,
+   "text": "(n >= 30 & pass_length_air_yards == \"long\")) |>"
+  },
+  {
+   "page": 80,
+   "text": "mutate(season = season + 1) |>"
+  },
+  {
+   "page": 80,
+   "text": "rename(ypa_last = ypa)"
+  },
+  {
+   "page": 80,
+   "text": "by = c(\"passer_id\", \"pass_length_air_yards\","
+  },
+  {
+   "page": 80,
+   "text": "print(n = Inf)"
+  },
+  {
+   "page": 84,
+   "text": "ggplot(pbp_r_p_s_pl, aes(x = ypa_last, y = ypa)) +"
+  },
+  {
+   "page": 84,
+   "text": "facet_grid(cols = vars(pass_length_air_yards)) +"
+  },
+  {
+   "page": 84,
+   "text": "x = \"Yards per Attempt, Year n\","
+  },
+  {
+   "page": 84,
+   "text": "y = \"Yards per Attempt, Year n + 1\""
+  },
+  {
+   "page": 84,
+   "text": "theme(strip.background = element_blank())"
+  },
+  {
+   "page": 85,
+   "text": "geom_smooth(method = \"lm\")"
+  },
+  {
+   "page": 85,
+   "text": "summarize(correlation = cor(ypa, ypa_last))"
+  },
+  {
+   "page": 86,
+   "text": "sns.lmplot(data=pbp_py_p_s_pl,"
+  },
+  {
+   "page": 86,
+   "text": "x=\"ypa\","
+  },
+  {
+   "page": 86,
+   "text": "y=\"ypa_last\","
+  },
+  {
+   "page": 86,
+   "text": "col=\"pass_length_air_yards\");"
+  },
+  {
+   "page": 88,
+   "text": "'pass_length_air_yards == \"long\" & season == 2017'"
+  },
+  {
+   "page": 88,
+   "text": ".sort_values([\"ypa\"], ascending=False)\\"
+  },
+  {
+   "page": 88,
+   "text": "'pass_length_air_yards == \"long\" & season == 2018'"
+  },
+  {
+   "page": 88,
+   "text": ".sort_values([\"ypa\"], ascending=False)\\"
+  },
+  {
+   "page": 96,
+   "text": "seasons = range(2016, 2022 + 1)"
+  },
+  {
+   "page": 96,
+   "text": "pbp_py = nfl.import_pbp_data(seasons)"
+  },
+  {
+   "page": 97,
+   "text": "play_type == \"run\". Also, remove the plays without a rusher and replace"
+  },
+  {
+   "page": 97,
+   "text": "pbp_py_run =\\"
+  },
+  {
+   "page": 97,
+   "text": "pbp_py.query('play_type == \"run\" & rusher_id.notnull()')\\"
+  },
+  {
+   "page": 97,
+   "text": ".loc[pbp_py_run.rushing_yards.isnull(), \"rushing_yards\"] = 0"
+  },
+  {
+   "page": 97,
+   "text": "filter(play_type == \"run\" & !is.na(rusher_id)) |>"
+  },
+  {
+   "page": 97,
+   "text": "mutate(rushing_yards = ifelse(is.na(rushing_yards), 0, rushing_yards))"
+  },
+  {
+   "page": 97,
+   "text": "sns.set_theme(style=\"whitegrid\", palette=\"colorblind\")"
+  },
+  {
+   "page": 97,
+   "text": "sns.scatterplot(data=pbp_py_run, x=\"ydstogo\", y=\"rushing_yards\");"
+  },
+  {
+   "page": 98,
+   "text": "ggplot(pbp_r_run, aes(x = ydstogo, y = rushing_yards)) +"
+  },
+  {
+   "page": 99,
+   "text": "sns.regplot(data=pbp_py_run, x=\"ydstogo\", y=\"rushing_yards\");"
+  },
+  {
+   "page": 100,
+   "text": "In R, use stat_smooth(method = \"lm\") with your code from Figure 3-2"
+  },
+  {
+   "page": 100,
+   "text": "ggplot(pbp_r_run, aes(x = ydstogo, y = rushing_yards)) +"
+  },
+  {
+   "page": 100,
+   "text": "stat_smooth(method = \"lm\")"
+  },
+  {
+   "page": 101,
+   "text": "pbp_py_run_ave =\\"
+  },
+  {
+   "page": 101,
+   "text": "pbp_py_run_ave.columns = \\"
+  },
+  {
+   "page": 102,
+   "text": ".reset_index(inplace=True)"
+  },
+  {
+   "page": 102,
+   "text": "sns.regplot(data=pbp_py_run_ave, x=\"ydstogo\", y=\"rushing_yards_mean\");"
+  },
+  {
+   "page": 102,
+   "text": "summarize(ypc = mean(rushing_yards))"
+  },
+  {
+   "page": 102,
+   "text": "ggplot(pbp_r_run_ave, aes(x = ydstogo, y = ypc)) +"
+  },
+  {
+   "page": 102,
+   "text": "stat_smooth(method = \"lm\")"
+  },
+  {
+   "page": 105,
+   "text": "yard_to_go_py =\\"
+  },
+  {
+   "page": 105,
+   "text": "smf.ols(formula='rushing_yards ~ 1 + ydstogo', data=pbp_py_run)"
+  },
+  {
+   "page": 105,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 105,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 105,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 105,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 106,
+   "text": "data. If R2 = 1. 0, the model fits the data perfectly. Conversely, if R2 = 0,"
+  },
+  {
+   "page": 106,
+   "text": "go) = 3.4 yards on average."
+  },
+  {
+   "page": 107,
+   "text": "upper CI is the 0.975] column (97.5 \u2013 2.5 = 95%). The 95% CI should"
+  },
+  {
+   "page": 107,
+   "text": "lm(rushing_yards ~ 1 + ydstogo, data = pbp_r_run)"
+  },
+  {
+   "page": 107,
+   "text": "lm(formula = rushing_yards ~ 1 + ydstogo, data = pbp_r_run)"
+  },
+  {
+   "page": 108,
+   "text": "pbp_py_run[\"ryoe\"] =\\"
+  },
+  {
+   "page": 108,
+   "text": "mutate(ryoe = resid(yard_to_go_r))"
+  },
+  {
+   "page": 109,
+   "text": "ryoe_py =\\"
+  },
+  {
+   "page": 110,
+   "text": "ryoe_py.columns = \\"
+  },
+  {
+   "page": 110,
+   "text": "ryoe_py.reset_index(inplace=True)"
+  },
+  {
+   "page": 110,
+   "text": "ryoe_py =\\"
+  },
+  {
+   "page": 110,
+   "text": ".rename(columns={"
+  },
+  {
+   "page": 110,
+   "text": "print(ryoe_py.sort_values(\"ryoe_total\", ascending=False))"
+  },
+  {
+   "page": 111,
+   "text": "n = n(),"
+  },
+  {
+   "page": 111,
+   "text": "ryoe_total = sum(ryoe),"
+  },
+  {
+   "page": 111,
+   "text": "ryoe_per = mean(ryoe),"
+  },
+  {
+   "page": 111,
+   "text": "yards_per_carry = mean(rushing_yards)"
+  },
+  {
+   "page": 112,
+   "text": "|> print(n = Inf) at the end would allow you to see the entire table in"
+  },
+  {
+   "page": 112,
+   "text": "options(pillar.print_min = n)."
+  },
+  {
+   "page": 114,
+   "text": "cols_keep =\\"
+  },
+  {
+   "page": 114,
+   "text": "ryoe_now_py =\\"
+  },
+  {
+   "page": 115,
+   "text": "ryoe_last_py =\\"
+  },
+  {
+   "page": 115,
+   "text": ".rename(columns = {'ryoe_per': 'ryoe_per_last',"
+  },
+  {
+   "page": 115,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 115,
+   "text": "ryoe_last_py[\"season\"] += 1"
+  },
+  {
+   "page": 115,
+   "text": "ryoe_lag_py =\\"
+  },
+  {
+   "page": 115,
+   "text": "how='inner',"
+  },
+  {
+   "page": 115,
+   "text": "on=['rusher_id', 'rusher',"
+  },
+  {
+   "page": 116,
+   "text": "mutate(season = season + 1) |>"
+  },
+  {
+   "page": 116,
+   "text": "rename(ryoe_per_last = ryoe_per,"
+  },
+  {
+   "page": 116,
+   "text": "yards_per_carry_last = yards_per_carry)"
+  },
+  {
+   "page": 116,
+   "text": "by = c(\"rusher_id\", \"rusher\", \"season\")) |>"
+  },
+  {
+   "page": 116,
+   "text": "cor(use = \"complete.obs\")"
+  },
+  {
+   "page": 116,
+   "text": "cor(use = \"complete.obs\")"
+  },
+  {
+   "page": 118,
+   "text": "game. To do this, you have to filter by play_type == \"pass\" and"
+  },
+  {
+   "page": 122,
+   "text": "demo_data_r <- tibble(down = c(\"first\", \"second\"),"
+  },
+  {
+   "page": 122,
+   "text": "ydstogo = c(10, 5))"
+  },
+  {
+   "page": 122,
+   "text": "data = demo_data_r)"
+  },
+  {
+   "page": 122,
+   "text": "data = demo_data_r)"
+  },
+  {
+   "page": 124,
+   "text": "seasons = range(2016, 2022 + 1)"
+  },
+  {
+   "page": 124,
+   "text": "pbp_py = nfl.import_pbp_data(seasons)"
+  },
+  {
+   "page": 124,
+   "text": "pbp_py_run = \\"
+  },
+  {
+   "page": 124,
+   "text": ".query('play_type == \"run\" & rusher_id.notnull() &' +"
+  },
+  {
+   "page": 124,
+   "text": ".loc[pbp_py_run.rushing_yards.isnull(), \"rushing_yards\"] = 0"
+  },
+  {
+   "page": 124,
+   "text": "filter(play_type == \"run\" & !is.na(rusher_id) &"
+  },
+  {
+   "page": 124,
+   "text": "mutate(rushing_yards = ifelse(is.na(rushing_yards),"
+  },
+  {
+   "page": 125,
+   "text": "sns.set_theme(style=\"whitegrid\", palette=\"colorblind\")"
+  },
+  {
+   "page": 125,
+   "text": "pbp_py_run.down =\\"
+  },
+  {
+   "page": 125,
+   "text": "sns.FacetGrid(data=pbp_py_run,"
+  },
+  {
+   "page": 125,
+   "text": "col=\"down\", col_wrap=2);"
+  },
+  {
+   "page": 125,
+   "text": "g.map_dataframe(sns.histplot, x=\"rushing_yards\");"
+  },
+  {
+   "page": 126,
+   "text": "mutate(down = as.character(down))"
+  },
+  {
+   "page": 126,
+   "text": "ggplot(pbp_r_run, aes(x = rushing_yards)) +"
+  },
+  {
+   "page": 126,
+   "text": "geom_histogram(binwidth = 1) +"
+  },
+  {
+   "page": 126,
+   "text": "facet_wrap(vars(down), ncol = 2,"
+  },
+  {
+   "page": 127,
+   "text": "labeller = label_both) +"
+  },
+  {
+   "page": 127,
+   "text": "theme(strip.background = element_blank())"
+  },
+  {
+   "page": 127,
+   "text": "with smaller distances. Let\u2019s look at only situations where ydstogo == 10."
+  },
+  {
+   "page": 127,
+   "text": "sns.boxplot(data=pbp_py_run.query(\"ydstogo == 10\"),"
+  },
+  {
+   "page": 127,
+   "text": "x=\"down\","
+  },
+  {
+   "page": 127,
+   "text": "y=\"rushing_yards\");"
+  },
+  {
+   "page": 128,
+   "text": "filter(ydstogo == 10) |>"
+  },
+  {
+   "page": 128,
+   "text": "ggplot(aes(x = down, y = rushing_yards)) +"
+  },
+  {
+   "page": 129,
+   "text": "(and change the transparency with scatter_kws={'alpha':0.25} and the"
+  },
+  {
+   "page": 129,
+   "text": "regression line color with line_kws={'color': 'red'}):"
+  },
+  {
+   "page": 129,
+   "text": "data=pbp_py_run,"
+  },
+  {
+   "page": 129,
+   "text": "x=\"yardline_100\","
+  },
+  {
+   "page": 129,
+   "text": "y=\"rushing_yards\","
+  },
+  {
+   "page": 129,
+   "text": "scatter_kws={\"alpha\": 0.25},"
+  },
+  {
+   "page": 129,
+   "text": "line_kws={\"color\": \"red\"}"
+  },
+  {
+   "page": 130,
+   "text": "Or with R, create Figure 4-6 (and change the transparency with alpha ="
+  },
+  {
+   "page": 130,
+   "text": "ggplot(pbp_r_run, aes(x = yardline_100, y = rushing_yards)) +"
+  },
+  {
+   "page": 130,
+   "text": "geom_point(alpha = 0.25) +"
+  },
+  {
+   "page": 130,
+   "text": "stat_smooth(method = \"lm\") +"
+  },
+  {
+   "page": 131,
+   "text": "pbp_py_run_y100 =\\"
+  },
+  {
+   "page": 131,
+   "text": "pbp_py_run_y100.columns =\\"
+  },
+  {
+   "page": 131,
+   "text": "pbp_py_run_y100.reset_index(inplace=True)"
+  },
+  {
+   "page": 131,
+   "text": "data=pbp_py_run_y100,"
+  },
+  {
+   "page": 131,
+   "text": "x=\"yardline_100\","
+  },
+  {
+   "page": 132,
+   "text": "y=\"rushing_yards_mean\","
+  },
+  {
+   "page": 132,
+   "text": "scatter_kws={\"alpha\": 0.25},"
+  },
+  {
+   "page": 132,
+   "text": "line_kws={\"color\": \"red\"}"
+  },
+  {
+   "page": 132,
+   "text": "summarize(rushing_yards_mean = mean(rushing_yards)) |>"
+  },
+  {
+   "page": 132,
+   "text": "ggplot(aes(x = yardline_100, y = rushing_yards_mean)) +"
+  },
+  {
+   "page": 133,
+   "text": "stat_smooth(method = \"lm\") +"
+  },
+  {
+   "page": 134,
+   "text": "sns.boxplot(data=pbp_py_run,"
+  },
+  {
+   "page": 134,
+   "text": "x=\"run_location\","
+  },
+  {
+   "page": 134,
+   "text": "y=\"rushing_yards\");"
+  },
+  {
+   "page": 135,
+   "text": "pbp_py_run_sd = \\"
+  },
+  {
+   "page": 136,
+   "text": "pbp_py_run_sd.columns =\\"
+  },
+  {
+   "page": 136,
+   "text": "pbp_py_run_sd.reset_index(inplace=True)"
+  },
+  {
+   "page": 136,
+   "text": "data=pbp_py_run_sd,"
+  },
+  {
+   "page": 136,
+   "text": "x=\"score_differential\","
+  },
+  {
+   "page": 136,
+   "text": "y=\"rushing_yards_mean\","
+  },
+  {
+   "page": 136,
+   "text": "scatter_kws={\"alpha\": 0.25},"
+  },
+  {
+   "page": 136,
+   "text": "line_kws={\"color\": \"red\"}"
+  },
+  {
+   "page": 137,
+   "text": "summarize(rushing_yards_mean = mean(rushing_yards)) |>"
+  },
+  {
+   "page": 137,
+   "text": "stat_smooth(method = \"lm\") +"
+  },
+  {
+   "page": 140,
+   "text": "pbp_py_run.down =\\"
+  },
+  {
+   "page": 140,
+   "text": "expected_yards_py =\\"
+  },
+  {
+   "page": 140,
+   "text": "data=pbp_py_run,"
+  },
+  {
+   "page": 140,
+   "text": "formula=\"rushing_yards ~ 1 + down + ydstogo + \" +"
+  },
+  {
+   "page": 140,
+   "text": "pbp_py_run[\"ryoe\"] =\\"
+  },
+  {
+   "page": 140,
+   "text": "mutate(down = as.character(down))"
+  },
+  {
+   "page": 140,
+   "text": "data = pbp_r_run"
+  },
+  {
+   "page": 141,
+   "text": "mutate(ryoe = resid(expected_yards_r))"
+  },
+  {
+   "page": 141,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 141,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 141,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 142,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 142,
+   "text": "lm(formula = rushing_yards ~ 1 + down + ydstogo + down:ydstogo +"
+  },
+  {
+   "page": 142,
+   "text": "yardline_100 + run_location + score_differential, data = pbp_r_run)"
+  },
+  {
+   "page": 144,
+   "text": "using tidy(conf.int = TRUE). Then, convert the table to a kable table"
+  },
+  {
+   "page": 144,
+   "text": "and show two digits by using kbl(format = \"pipe\", digits = 2). Last,"
+  },
+  {
+   "page": 144,
+   "text": "tidy(conf.int = TRUE) |>"
+  },
+  {
+   "page": 145,
+   "text": "kbl(format = \"pipe\", digits = 2) |>"
+  },
+  {
+   "page": 147,
+   "text": "ryoe_py =\\"
+  },
+  {
+   "page": 147,
+   "text": "ryoe_py.columns =\\"
+  },
+  {
+   "page": 147,
+   "text": "ryoe_py.reset_index(inplace=True)"
+  },
+  {
+   "page": 147,
+   "text": "ryoe_py =\\"
+  },
+  {
+   "page": 148,
+   "text": ".rename(columns={"
+  },
+  {
+   "page": 148,
+   "text": ".sort_values(\"ryoe_total\", ascending=False)"
+  },
+  {
+   "page": 149,
+   "text": ".sort_values(\"ryoe_per\", ascending=False)"
+  },
+  {
+   "page": 149,
+   "text": "n = n(), ryoe_total = sum(ryoe), ryoe_per = mean(ryoe),"
+  },
+  {
+   "page": 149,
+   "text": "yards_per_carry = mean(rushing_yards)"
+  },
+  {
+   "page": 151,
+   "text": "cols_keep =\\"
+  },
+  {
+   "page": 151,
+   "text": "ryoe_now_py =\\"
+  },
+  {
+   "page": 151,
+   "text": "ryoe_last_py =\\"
+  },
+  {
+   "page": 151,
+   "text": ".rename(columns = {'ryoe_per': 'ryoe_per_last',"
+  },
+  {
+   "page": 151,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 152,
+   "text": "ryoe_last_py[\"season\"] += 1"
+  },
+  {
+   "page": 152,
+   "text": "ryoe_lag_py =\\"
+  },
+  {
+   "page": 152,
+   "text": "how='inner',"
+  },
+  {
+   "page": 152,
+   "text": "on=['rusher_id', 'rusher',"
+  },
+  {
+   "page": 153,
+   "text": "mutate(season = season + 1) |>"
+  },
+  {
+   "page": 153,
+   "text": "rename(ryoe_per_last = ryoe_per,"
+  },
+  {
+   "page": 153,
+   "text": "yards_per_carry_last = yards_per_carry)"
+  },
+  {
+   "page": 153,
+   "text": "by = c(\"rusher_id\", \"rusher\", \"season\")) |>"
+  },
+  {
+   "page": 153,
+   "text": "cor(use = \"complete.obs\")"
+  },
+  {
+   "page": 153,
+   "text": "cor(use = \"complete.obs\")"
+  },
+  {
+   "page": 158,
+   "text": "diagnosis, not to share with others). First, use par(mfrow=c(2,2)) to"
+  },
+  {
+   "page": 158,
+   "text": "par(mfrow = c(2, 2))"
+  },
+  {
+   "page": 160,
+   "text": "lm(formula = rushing_yards ~ 1 + down + ydstogo + down:ydstogo +"
+  },
+  {
+   "page": 160,
+   "text": "par(mfrow = c(2, 2))"
+  },
+  {
+   "page": 161,
+   "text": "lm(formula = rushing_yards ~ 1 + down + ydstogo + down:ydstogo +"
+  },
+  {
+   "page": 161,
+   "text": "yardline_100 + run_location + score_differential, data = filter(pbp_r_run,"
+  },
+  {
+   "page": 162,
+   "text": "game. To do this, you have to filter by play_type == \"pass\" and"
+  },
+  {
+   "page": 164,
+   "text": "load the data. Then, filter pass plays (play_type == \"pass\") with a passer"
+  },
+  {
+   "page": 165,
+   "text": "seasons = range(2016, 2022 + 1)"
+  },
+  {
+   "page": 165,
+   "text": "pbp_py = nfl.import_pbp_data(seasons)"
+  },
+  {
+   "page": 165,
+   "text": "pbp_py_pass = \\"
+  },
+  {
+   "page": 165,
+   "text": ".query('play_type == \"pass\" & passer_id.notnull() &' +"
+  },
+  {
+   "page": 165,
+   "text": "filter(play_type == \"pass\" & !is.na(passer_id) &"
+  },
+  {
+   "page": 165,
+   "text": "sns.set_theme(style=\"whitegrid\", palette=\"colorblind\")"
+  },
+  {
+   "page": 165,
+   "text": "pass_pct_py = \\"
+  },
+  {
+   "page": 165,
+   "text": ".query('0 < air_yards <= 20')\\"
+  },
+  {
+   "page": 165,
+   "text": "pass_pct_py.columns = \\"
+  },
+  {
+   "page": 166,
+   "text": ".reset_index(inplace=True)"
+  },
+  {
+   "page": 166,
+   "text": ".rename(columns={'complete_pass_mean': 'comp_pct'},"
+  },
+  {
+   "page": 166,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 166,
+   "text": "sns.regplot(data=pass_pct_py, x='air_yards', y='comp_pct',"
+  },
+  {
+   "page": 166,
+   "text": "line_kws={'color': 'red'});"
+  },
+  {
+   "page": 166,
+   "text": "filter(0 < air_yards & air_yards <= 20) |>"
+  },
+  {
+   "page": 166,
+   "text": "summarize(comp_pct = mean(complete_pass),"
+  },
+  {
+   "page": 166,
+   "text": ".groups = 'drop')"
+  },
+  {
+   "page": 167,
+   "text": "ggplot(aes(x = air_yards, y=comp_pct)) +"
+  },
+  {
+   "page": 167,
+   "text": "stat_smooth(method='lm') +"
+  },
+  {
+   "page": 168,
+   "text": "0 or larger than 1), as a pass is either incomplete (pass_complete = 0) or"
+  },
+  {
+   "page": 168,
+   "text": "complete (pass_complete = 1). Hence a linear regression, which assumes"
+  },
+  {
+   "page": 170,
+   "text": "complete_ay_py = \\"
+  },
+  {
+   "page": 170,
+   "text": "smf.glm(formula='complete_pass ~ air_yards',"
+  },
+  {
+   "page": 170,
+   "text": "data=pbp_py_pass,"
+  },
+  {
+   "page": 170,
+   "text": "family=sm.families.Binomial())\\"
+  },
+  {
+   "page": 170,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 170,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 170,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 171,
+   "text": "data = pbp_r_pass,"
+  },
+  {
+   "page": 171,
+   "text": "family = \"binomial\")"
+  },
+  {
+   "page": 171,
+   "text": "glm(formula = complete_pass ~ air_yards, family = \"binomial\","
+  },
+  {
+   "page": 171,
+   "text": "data = pbp_r_pass)"
+  },
+  {
+   "page": 172,
+   "text": "sns.regplot(data=pbp_py_pass, x='air_yards', y='complete_pass',"
+  },
+  {
+   "page": 172,
+   "text": "logistic=True,"
+  },
+  {
+   "page": 172,
+   "text": "line_kws={'color': 'red'},"
+  },
+  {
+   "page": 172,
+   "text": "scatter_kws={'alpha':0.05});"
+  },
+  {
+   "page": 173,
+   "text": "ggplot(data=pbp_r_pass,"
+  },
+  {
+   "page": 173,
+   "text": "aes(x=air_yards, y=complete_pass)) +"
+  },
+  {
+   "page": 173,
+   "text": "geom_jitter(height = 0.05, width = 0,"
+  },
+  {
+   "page": 173,
+   "text": "alpha = 0.05) +"
+  },
+  {
+   "page": 173,
+   "text": "stat_smooth(method = 'glm',"
+  },
+  {
+   "page": 173,
+   "text": "method.args=list(family=\"binomial\")) +"
+  },
+  {
+   "page": 173,
+   "text": "ylab(\"Completed pass (1 = yes, 0 = no)\") +"
+  },
+  {
+   "page": 175,
+   "text": "pbp_py_pass[\"exp_completion\"] = \\"
+  },
+  {
+   "page": 175,
+   "text": "pbp_py_pass[\"cpoe\"] = \\"
+  },
+  {
+   "page": 175,
+   "text": "log-odds (probabilities on logit scale) and type = \"response\" gives the predicted"
+  },
+  {
+   "page": 175,
+   "text": "with type = \"resp\" on the model you previously fit. Then subtract from"
+  },
+  {
+   "page": 175,
+   "text": "mutate(exp_completion = predict(complete_ay_r, type = \"resp\"),"
+  },
+  {
+   "page": 175,
+   "text": "cpoe = complete_pass - exp_completion)"
+  },
+  {
+   "page": 176,
+   "text": "cpoe_py = \\"
+  },
+  {
+   "page": 176,
+   "text": "cpoe_py.columns = \\"
+  },
+  {
+   "page": 176,
+   "text": "cpoe_py.reset_index(inplace=True)"
+  },
+  {
+   "page": 176,
+   "text": "cpoe_py = \\"
+  },
+  {
+   "page": 176,
+   "text": ".rename(columns = {\"cpoe_count\": \"n\","
+  },
+  {
+   "page": 176,
+   "text": ".sort_values(\"cpoe\", ascending=False)"
+  },
+  {
+   "page": 177,
+   "text": "summarize(n = n(),"
+  },
+  {
+   "page": 177,
+   "text": "cpoe = mean(cpoe, na.rm = TRUE),"
+  },
+  {
+   "page": 177,
+   "text": "compl = mean(complete_pass, na.rm = TRUE),"
+  },
+  {
+   "page": 177,
+   "text": ".groups = \"drop\") |>"
+  },
+  {
+   "page": 177,
+   "text": "filter(n >= 100) |>"
+  },
+  {
+   "page": 177,
+   "text": "print(n = 20)"
+  },
+  {
+   "page": 179,
+   "text": "pbp_py_pass['down'] = pbp_py_pass['down'].astype(str)"
+  },
+  {
+   "page": 179,
+   "text": "pbp_py_pass['qb_hit'] = pbp_py_pass['qb_hit'].astype(str)"
+  },
+  {
+   "page": 179,
+   "text": "pbp_py_pass_no_miss = \\"
+  },
+  {
+   "page": 179,
+   "text": ".dropna(axis = 0)"
+  },
+  {
+   "page": 179,
+   "text": "complete_more_py = \\"
+  },
+  {
+   "page": 179,
+   "text": "smf.glm(formula='complete_pass ~ down * ydstogo + ' +"
+  },
+  {
+   "page": 179,
+   "text": "data=pbp_py_pass_no_miss,"
+  },
+  {
+   "page": 179,
+   "text": "family=sm.families.Binomial())\\"
+  },
+  {
+   "page": 179,
+   "text": "pbp_py_pass_no_miss[\"exp_completion\"] = \\"
+  },
+  {
+   "page": 179,
+   "text": "pbp_py_pass_no_miss[\"cpoe\"] = \\"
+  },
+  {
+   "page": 179,
+   "text": "cpoe_py_more = \\"
+  },
+  {
+   "page": 180,
+   "text": "cpoe_py_more.columns = \\"
+  },
+  {
+   "page": 180,
+   "text": "cpoe_py_more.reset_index(inplace=True)"
+  },
+  {
+   "page": 180,
+   "text": "cpoe_py_more = \\"
+  },
+  {
+   "page": 180,
+   "text": ".rename(columns = {\"cpoe_count\": \"n\","
+  },
+  {
+   "page": 180,
+   "text": ".sort_values(\"cpoe\", ascending=False)"
+  },
+  {
+   "page": 181,
+   "text": "mutate(down = factor(down),"
+  },
+  {
+   "page": 181,
+   "text": "qb_hit = factor(qb_hit)) |>"
+  },
+  {
+   "page": 181,
+   "text": "glm(formula = complete_pass ~ down * ydstogo + yardline_100 +"
+  },
+  {
+   "page": 181,
+   "text": "family = \"binomial\")"
+  },
+  {
+   "page": 181,
+   "text": "mutate(exp_completion = predict(complete_more_r, type = \"resp\"),"
+  },
+  {
+   "page": 181,
+   "text": "cpoe = complete_pass - exp_completion)"
+  },
+  {
+   "page": 181,
+   "text": "summarize(n = n(),"
+  },
+  {
+   "page": 181,
+   "text": "cpoe = mean(cpoe , na.rm = TRUE),"
+  },
+  {
+   "page": 181,
+   "text": "compl = mean(complete_pass),"
+  },
+  {
+   "page": 181,
+   "text": "exp_completion = mean(exp_completion),"
+  },
+  {
+   "page": 181,
+   "text": ".groups = \"drop\") |>"
+  },
+  {
+   "page": 182,
+   "text": "print(n = 20)"
+  },
+  {
+   "page": 183,
+   "text": "cols_keep =\\"
+  },
+  {
+   "page": 183,
+   "text": "cpoe_now_py =\\"
+  },
+  {
+   "page": 183,
+   "text": "cpoe_last_py =\\"
+  },
+  {
+   "page": 183,
+   "text": ".rename(columns = {'cpoe': 'cpoe_last',"
+  },
+  {
+   "page": 183,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 183,
+   "text": "cpoe_last_py[\"season\"] += 1"
+  },
+  {
+   "page": 183,
+   "text": "cpoe_lag_py =\\"
+  },
+  {
+   "page": 183,
+   "text": "how='inner',"
+  },
+  {
+   "page": 183,
+   "text": "on=['passer_id', 'passer',"
+  },
+  {
+   "page": 184,
+   "text": "mutate(season = season + 1) |>"
+  },
+  {
+   "page": 184,
+   "text": "rename(cpoe_last = cpoe,"
+  },
+  {
+   "page": 184,
+   "text": "compl_last = compl,"
+  },
+  {
+   "page": 184,
+   "text": "exp_completion_last = exp_completion"
+  },
+  {
+   "page": 185,
+   "text": "by = c(\"passer_id\", \"passer\", \"season\")) |>"
+  },
+  {
+   "page": 185,
+   "text": "cor(use=\"complete.obs\")"
+  },
+  {
+   "page": 185,
+   "text": "cor(use=\"complete.obs\")"
+  },
+  {
+   "page": 186,
+   "text": "cor(use=\"complete.obs\")"
+  },
+  {
+   "page": 188,
+   "text": "2 = 1.5), with an implied 1 for 1.5-to-1."
+  },
+  {
+   "page": 188,
+   "text": "tidy(exponentiate = TRUE, conf.int = TRUE)"
+  },
+  {
+   "page": 189,
+   "text": "summarize(comp_pct = mean(complete_pass)) |>"
+  },
+  {
+   "page": 189,
+   "text": "mutate(odds = comp_pct / (1 - comp_pct),"
+  },
+  {
+   "page": 189,
+   "text": "log_odds = log(odds))"
+  },
+  {
+   "page": 190,
+   "text": "data = pbp_r_pass,"
+  },
+  {
+   "page": 190,
+   "text": "family = \"binomial\")"
+  },
+  {
+   "page": 190,
+   "text": "tidy(exponentiate = TRUE)"
+  },
+  {
+   "page": 196,
+   "text": "are (100 + 150) / 150 = 1.67, which is the ratio of the total return to the"
+  },
+  {
+   "page": 196,
+   "text": "(1\u22120.6) = 150. The decimal odds here are (100 + 150) / 100 ="
+  },
+  {
+   "page": 199,
+   "text": "seasons = range(2016, 2022 + 1)"
+  },
+  {
+   "page": 199,
+   "text": "pbp_py =\\"
+  },
+  {
+   "page": 199,
+   "text": "pbp_py_pass = \\"
+  },
+  {
+   "page": 200,
+   "text": ".loc[pbp_py_pass.pass_touchdown.isnull(), \"pass_touchdown\"] = 0"
+  },
+  {
+   "page": 200,
+   "text": ".loc[pbp_py_pass.passer.isnull(), \"passer\"] = 'none'"
+  },
+  {
+   "page": 200,
+   "text": ".loc[pbp_py_pass.passer_id.isnull(), \"passer_id\"] = 'none'"
+  },
+  {
+   "page": 200,
+   "text": "pbp_py_pass_td_y = \\"
+  },
+  {
+   "page": 200,
+   "text": "pbp_py_pass_td_y.columns =\\"
+  },
+  {
+   "page": 200,
+   "text": "pbp_py_pass_td_y.reset_index(inplace=True)"
+  },
+  {
+   "page": 200,
+   "text": ".rename(columns={"
+  },
+  {
+   "page": 200,
+   "text": "inplace=True"
+  },
+  {
+   "page": 201,
+   "text": "pbp_py_pass_td_y =\\"
+  },
+  {
+   "page": 201,
+   "text": ".query(\"n_passes >= 10\")"
+  },
+  {
+   "page": 201,
+   "text": "pass_touchdown = ifelse(is.na(pass_touchdown), 0,"
+  },
+  {
+   "page": 201,
+   "text": "n_passes = n(),"
+  },
+  {
+   "page": 201,
+   "text": "pass_td_y = sum(pass_touchdown),"
+  },
+  {
+   "page": 201,
+   "text": "total_line = mean(total_line)"
+  },
+  {
+   "page": 201,
+   "text": "filter(n_passes >= 10)"
+  },
+  {
+   "page": 201,
+   "text": "summarize(n = n())"
+  },
+  {
+   "page": 203,
+   "text": "the answer to the question \u201cwhat is the probability that X = 0?\u201d For"
+  },
+  {
+   "page": 204,
+   "text": "integer (that is, the discrete value) x (such as x = 0, 1, 2, 3, ...) as the value"
+  },
+  {
+   "page": 204,
+   "text": "x! . In this equation, the Greek letter \u03bb (lambda) is the average value of"
+  },
+  {
+   "page": 204,
+   "text": "The definition of a factorial is n! = n \u00d7 (n \u2212 1) \u00d7 (n \u2212 2) \u00d7 (n \u2212 3)\u2026\u200b\u00d7 2 \u00d7 1 and 0! = 1."
+  },
+  {
+   "page": 204,
+   "text": "example, how many ways can we arrange three letters (a, b, and c)? 3! = 6, or aba, acb,"
+  },
+  {
+   "page": 205,
+   "text": "and compare this with the Poisson distribution of the same mean, \u03bb. Do this"
+  },
+  {
+   "page": 205,
+   "text": "pass_td_y_mean_py =\\"
+  },
+  {
+   "page": 205,
+   "text": "plot_pos_py =\\"
+  },
+  {
+   "page": 205,
+   "text": "sns.histplot(pbp_py_pass_td_y[\"pass_td_y\"], stat=\"probability\");"
+  },
+  {
+   "page": 206,
+   "text": "tibble(x = seq(0, 7)) |>"
+  },
+  {
+   "page": 206,
+   "text": "mutate(expected = dpois("
+  },
+  {
+   "page": 206,
+   "text": "lambda = pass_td_y_mean_r"
+  },
+  {
+   "page": 207,
+   "text": "data = pbp_r_pass_td_y,"
+  },
+  {
+   "page": 207,
+   "text": "x = pass_td_y,"
+  },
+  {
+   "page": 207,
+   "text": "y = after_stat(count / sum(count))"
+  },
+  {
+   "page": 207,
+   "text": "binwidth = 0.5"
+  },
+  {
+   "page": 207,
+   "text": "data = plot_pos_r, aes(x = x, y = expected),"
+  },
+  {
+   "page": 207,
+   "text": "color = \"red\", linewidth = 1"
+  },
+  {
+   "page": 208,
+   "text": "computing the break-even probability is 100 / (100 + 150) = 0.4. In other"
+  },
+  {
+   "page": 208,
+   "text": "For the under, the break-even probability is 185 / (100 + 185) = 0.649, and"
+  },
+  {
+   "page": 210,
+   "text": "pbp_py_pass_td_y_geq10 =\\"
+  },
+  {
+   "page": 210,
+   "text": "pbp_py_pass_td_y.query(\"n_passes >= 10\")"
+  },
+  {
+   "page": 210,
+   "text": "x_py = pd.DataFrame()"
+  },
+  {
+   "page": 210,
+   "text": "week_calc_py = ("
+  },
+  {
+   "page": 210,
+   "text": ".query(\"(season == \" +"
+  },
+  {
+   "page": 210,
+   "text": "\"(season == \" +"
+  },
+  {
+   "page": 210,
+   "text": "week_calc_py.columns =\\"
+  },
+  {
+   "page": 210,
+   "text": "week_calc_py.reset_index(inplace=True)"
+  },
+  {
+   "page": 210,
+   "text": ".rename(columns={"
+  },
+  {
+   "page": 210,
+   "text": "inplace=True)"
+  },
+  {
+   "page": 210,
+   "text": "week_calc_py[\"season\"] = season_idx"
+  },
+  {
+   "page": 210,
+   "text": "week_calc_py[\"week\"] = week_idx"
+  },
+  {
+   "page": 210,
+   "text": "x_py = pd.concat([x_py, week_calc_py])"
+  },
+  {
+   "page": 211,
+   "text": "filter(n_passes >= 10)"
+  },
+  {
+   "page": 211,
+   "text": "filter((season == (season_idx - 1)) |"
+  },
+  {
+   "page": 211,
+   "text": "(season == season_idx & week < week_idx)) |>"
+  },
+  {
+   "page": 211,
+   "text": "n_games = n(),"
+  },
+  {
+   "page": 211,
+   "text": "pass_td_rate = mean(pass_td_y),"
+  },
+  {
+   "page": 211,
+   "text": ".groups = \"keep\""
+  },
+  {
+   "page": 211,
+   "text": "mutate(season = season_idx, week = week_idx)"
+  },
+  {
+   "page": 212,
+   "text": "x_py.query('passer == \"P.Mahomes\"').tail()"
+  },
+  {
+   "page": 212,
+   "text": "filter(passer == \"P.Mahomes\") |>"
+  },
+  {
+   "page": 213,
+   "text": "pbp_py_pass_td_y_geq10 =\\"
+  },
+  {
+   "page": 213,
+   "text": "pbp_py_pass_td_y_geq10.query(\"season != 2016\")\\"
+  },
+  {
+   "page": 213,
+   "text": "on=[\"season\", \"week\", \"passer_id\", \"passer\"],"
+  },
+  {
+   "page": 213,
+   "text": "how=\"inner\")"
+  },
+  {
+   "page": 214,
+   "text": "ggplot(aes(x = week, y = pass_td_y, group = passer_id)) +"
+  },
+  {
+   "page": 214,
+   "text": "geom_line(alpha = 0.25) +"
+  },
+  {
+   "page": 214,
+   "text": "facet_wrap(vars(season), nrow = 3) +"
+  },
+  {
+   "page": 214,
+   "text": "theme(strip.background = element_blank()) +"
+  },
+  {
+   "page": 214,
+   "text": "geom_smooth(method = 'glm', method.args = list(\"family\" = \"poisson\"),"
+  },
+  {
+   "page": 214,
+   "text": "se=FALSE,"
+  },
+  {
+   "page": 214,
+   "text": "linewidth = 0.5, color = 'blue',"
+  },
+  {
+   "page": 214,
+   "text": "alpha = 0.25)"
+  },
+  {
+   "page": 216,
+   "text": "pass_fit_py = \\"
+  },
+  {
+   "page": 216,
+   "text": "formula=\"pass_td_y ~ pass_td_rate + total_line\","
+  },
+  {
+   "page": 216,
+   "text": "data=pbp_py_pass_td_y_geq10,"
+  },
+  {
+   "page": 216,
+   "text": "family=sm.families.Poisson())\\"
+  },
+  {
+   "page": 216,
+   "text": "pbp_py_pass_td_y_geq10[\"exp_pass_td\"] = \\"
+  },
+  {
+   "page": 216,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 216,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 217,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 217,
+   "text": "data = pbp_r_pass_td_y_geq10,"
+  },
+  {
+   "page": 217,
+   "text": "family = \"poisson\""
+  },
+  {
+   "page": 217,
+   "text": "mutate(exp_pass_td = predict(pass_fit_r, type = \"response\"))"
+  },
+  {
+   "page": 217,
+   "text": "glm(formula = pass_td_y ~ pass_td_rate + total_line, family = \"poisson\","
+  },
+  {
+   "page": 217,
+   "text": "data = pbp_r_pass_td_y_geq10)"
+  },
+  {
+   "page": 218,
+   "text": "tidy(pass_fit_r, exponentiate = TRUE, conf.int = TRUE)"
+  },
+  {
+   "page": 219,
+   "text": "1.02 = \u20130.02). Both coefficients differ statistically from 0 on the (additive)"
+  },
+  {
+   "page": 219,
+   "text": "filter_by = 'passer == \"P.Mahomes\" & season == 2022 & week == 22'"
+  },
+  {
+   "page": 219,
+   "text": "cols_look = ["
+  },
+  {
+   "page": 219,
+   "text": "filter(passer == \"P.Mahomes\","
+  },
+  {
+   "page": 219,
+   "text": "season == 2022, week == 22) |>"
+  },
+  {
+   "page": 220,
+   "text": "To do this, you can use exp_pass_td as Mahomes\u2019s \u03bb value and compute"
+  },
+  {
+   "page": 221,
+   "text": "passes. For example, using X = 2, this would be the probability of"
+  },
+  {
+   "page": 221,
+   "text": "pbp_py_pass_td_y_geq10[\"p_0_td\"] = \\"
+  },
+  {
+   "page": 221,
+   "text": "poisson.pmf(k=0,"
+  },
+  {
+   "page": 221,
+   "text": "mu=pbp_py_pass_td_y_geq10[\"exp_pass_td\"])"
+  },
+  {
+   "page": 221,
+   "text": "pbp_py_pass_td_y_geq10[\"p_1_td\"] = \\"
+  },
+  {
+   "page": 221,
+   "text": "poisson.pmf(k=1,"
+  },
+  {
+   "page": 221,
+   "text": "mu=pbp_py_pass_td_y_geq10[\"exp_pass_td\"])"
+  },
+  {
+   "page": 221,
+   "text": "pbp_py_pass_td_y_geq10[\"p_2_td\"] = \\"
+  },
+  {
+   "page": 221,
+   "text": "poisson.pmf(k=2,"
+  },
+  {
+   "page": 221,
+   "text": "mu=pbp_py_pass_td_y_geq10[\"exp_pass_td\"])"
+  },
+  {
+   "page": 221,
+   "text": "pbp_py_pass_td_y_geq10[\"p_g2_td\"] = \\"
+  },
+  {
+   "page": 221,
+   "text": "1 - poisson.cdf(k=2,"
+  },
+  {
+   "page": 221,
+   "text": "mu=pbp_py_pass_td_y_geq10[\"exp_pass_td\"])"
+  },
+  {
+   "page": 221,
+   "text": "filter_by = 'passer == \"P.Mahomes\" & season == 2022 & week == 22'"
+  },
+  {
+   "page": 221,
+   "text": "cols_look = ["
+  },
+  {
+   "page": 222,
+   "text": "p_0_td = dpois(x = 0,"
+  },
+  {
+   "page": 222,
+   "text": "lambda = exp_pass_td),"
+  },
+  {
+   "page": 222,
+   "text": "p_1_td = dpois(x = 1,"
+  },
+  {
+   "page": 222,
+   "text": "lambda = exp_pass_td),"
+  },
+  {
+   "page": 222,
+   "text": "p_2_td = dpois(x = 2,"
+  },
+  {
+   "page": 222,
+   "text": "lambda = exp_pass_td),"
+  },
+  {
+   "page": 222,
+   "text": "p_g2_td = ppois(q = 2,"
+  },
+  {
+   "page": 222,
+   "text": "lambda = exp_pass_td,"
+  },
+  {
+   "page": 223,
+   "text": "lower.tail = FALSE)"
+  },
+  {
+   "page": 223,
+   "text": "filter(passer == \"P.Mahomes\", season == 2022, week == 22) |>"
+  },
+  {
+   "page": 223,
+   "text": "Notice in these examples we use the values for Mahomes\u2019s \u03bb rather than hardcoding the"
+  },
+  {
+   "page": 225,
+   "text": "x = poisson.rvs(mu=1, size=10)"
+  },
+  {
+   "page": 225,
+   "text": "x <- rpois(n = 10, lambda = 1)"
+  },
+  {
+   "page": 226,
+   "text": "df_py = pd.DataFrame({\"x\": x})"
+  },
+  {
+   "page": 226,
+   "text": "glm_out_py = \\"
+  },
+  {
+   "page": 226,
+   "text": "smf.glm(formula=\"x ~ 1\", data=df_py, family=sm.families.Poisson()).fit()"
+  },
+  {
+   "page": 227,
+   "text": "glm(x ~ 1, family = \"poisson\")"
+  },
+  {
+   "page": 227,
+   "text": "print(tidy(glm_out_r, exponentiate = TRUE))"
+  },
+  {
+   "page": 227,
+   "text": "table, with exponentiate = TRUE) is the same as the mean of the"
+  },
+  {
+   "page": 228,
+   "text": "bal_td_py = ("
+  },
+  {
+   "page": 228,
+   "text": ".query('posteam==\"BAL\" & season == 2022')"
+  },
+  {
+   "page": 228,
+   "text": "bal_td_py.columns = list(map(\"_\".join, bal_td_py.columns))"
+  },
+  {
+   "page": 228,
+   "text": "bal_td_py.reset_index(inplace=True)"
+  },
+  {
+   "page": 228,
+   "text": "# shift week so intercept 0 = week 1"
+  },
+  {
+   "page": 228,
+   "text": "bal_td_py[\"week\"] = bal_td_py[\"week\"] - 1"
+  },
+  {
+   "page": 228,
+   "text": "weeks_plot = np.linspace(start=0, stop=18, num=10)"
+  },
+  {
+   "page": 228,
+   "text": "ax = sns.regplot(data=bal_td_py, x=\"week\", y=\"touchdown_sum\");"
+  },
+  {
+   "page": 228,
+   "text": "ax.set_xticks(ticks = weeks_plot, labels = weeks_plot);"
+  },
+  {
+   "page": 229,
+   "text": "filter(posteam == \"BAL\" & season == 2022) |>"
+  },
+  {
+   "page": 229,
+   "text": "sum(touchdown, na.rm = TRUE),"
+  },
+  {
+   "page": 230,
+   "text": ".groups = \"drop\""
+  },
+  {
+   "page": 230,
+   "text": "mutate(week = week - 1)"
+  },
+  {
+   "page": 230,
+   "text": "ggplot(bal_td_r, aes(x = week, y = td_per_game)) +"
+  },
+  {
+   "page": 230,
+   "text": "method = \"glm\", formula = \"y ~ x\","
+  },
+  {
+   "page": 230,
+   "text": "method.args = list(family = \"poisson\")"
+  },
+  {
+   "page": 230,
+   "text": "scale_y_continuous(breaks = seq(0, 6)) +"
+  },
+  {
+   "page": 230,
+   "text": "scale_x_continuous(breaks = seq(1, 20, by = 2))"
+  },
+  {
+   "page": 231,
+   "text": "glm_bal_td_py = \\"
+  },
+  {
+   "page": 231,
+   "text": "smf.glm(formula=\"touchdown_sum ~ week\","
+  },
+  {
+   "page": 231,
+   "text": "data=bal_td_py,"
+  },
+  {
+   "page": 231,
+   "text": "family=sm.families.Poisson())\\"
+  },
+  {
+   "page": 231,
+   "text": "data = bal_td_r,"
+  },
+  {
+   "page": 231,
+   "text": "family = \"poisson\""
+  },
+  {
+   "page": 232,
+   "text": "print(tidy(glm_bal_td_r, exponentiate = TRUE))"
+  },
+  {
+   "page": 233,
+   "text": "numbers. For example, x + y = log(ex \u00d7 ey). To demonstrate with real numbers,"
+  },
+  {
+   "page": 233,
+   "text": "consider 1 + 3 = 4. And (ignoring rounding errors), e1 = 2.718 and e3 = 20.09. Using"
+  },
+  {
+   "page": 233,
+   "text": "these results, 2.718 \u00d7 20.09 = 54.60. Lastly, back transforming gives you:"
+  },
+  {
+   "page": 233,
+   "text": "log(54.60) = 4.00."
+  },
+  {
+   "page": 233,
+   "text": "3.502 \u00d7 0.939 = 3.288. For the following week, 3.502 \u00d7 0.9392 = 3.088."
+  },
+  {
+   "page": 239,
+   "text": "draft_py = pd.read_html(url, header=1)[0]"
+  },
+  {
+   "page": 239,
+   "text": "draft_py.loc[draft_py[\"DrAV\"].isnull(), \"DrAV\"] = 0"
+  },
+  {
+   "page": 241,
+   "text": "file_name = \"draft_demo_py.csv\""
+  },
+  {
+   "page": 241,
+   "text": "draft_py = pd.read_html(url, header=1)[0]"
+  },
+  {
+   "page": 241,
+   "text": "conditions = ["
+  },
+  {
+   "page": 241,
+   "text": "(draft_py.Tm == \"SDG\"),"
+  },
+  {
+   "page": 241,
+   "text": "(draft_py.Tm == \"OAK\"),"
+  },
+  {
+   "page": 241,
+   "text": "(draft_py.Tm == \"STL\"),"
+  },
+  {
+   "page": 241,
+   "text": "choices = [\"LAC\", \"LV\", \"LAR\"]"
+  },
+  {
+   "page": 241,
+   "text": "draft_py[\"Tm\"] = \\"
+  },
+  {
+   "page": 241,
+   "text": "default = draft_py.Tm)"
+  },
+  {
+   "page": 241,
+   "text": "draft_py.loc[draft_py[\"DrAV\"].isnull(), \"DrAV\"] = 0"
+  },
+  {
+   "page": 241,
+   "text": "draft_py = pd.read_csv(file_name)"
+  },
+  {
+   "page": 241,
+   "text": "draft_py.loc[draft_py[\"DrAV\"].isnull(), \"DrAV\"] = 0"
+  },
+  {
+   "page": 241,
+   "text": "value (for example, set i = 1) and then make our code work. After making"
+  },
+  {
+   "page": 242,
+   "text": "you remove the placeholder index (such as i = 1) from your code. Otherwise, your"
+  },
+  {
+   "page": 242,
+   "text": "\u2014in this case, the second row, or header=1. Recall that Python starts"
+  },
+  {
+   "page": 242,
+   "text": "is not equal to the column\u2019s name (for example, use tm != \"Tm\"):"
+  },
+  {
+   "page": 242,
+   "text": "draft_py = pd.DataFrame()"
+  },
+  {
+   "page": 242,
+   "text": "web_data = pd.read_html(url, header=1)[0]"
+  },
+  {
+   "page": 242,
+   "text": "web_data[\"Season\"] = i"
+  },
+  {
+   "page": 242,
+   "text": "web_data = web_data.query('Tm != \"Tm\"')"
+  },
+  {
+   "page": 242,
+   "text": "draft_py = pd.concat([draft_py, web_data])"
+  },
+  {
+   "page": 242,
+   "text": "draft_py.reset_index(drop=True, inplace=True)"
+  },
+  {
+   "page": 243,
+   "text": "conditions = ["
+  },
+  {
+   "page": 243,
+   "text": "(draft_py.Tm == \"SDG\"),"
+  },
+  {
+   "page": 243,
+   "text": "(draft_py.Tm == \"OAK\"),"
+  },
+  {
+   "page": 243,
+   "text": "(draft_py.Tm == \"STL\"),"
+  },
+  {
+   "page": 243,
+   "text": "choices = [\"LAC\", \"LVR\", \"LAR\"]"
+  },
+  {
+   "page": 243,
+   "text": "draft_py[\"Tm\"] = \\"
+  },
+  {
+   "page": 243,
+   "text": "np.select(conditions, choices, default = draft_py.Tm)"
+  },
+  {
+   "page": 243,
+   "text": "draft_py.loc[draft_py[\"DrAV\"].isnull(), \"DrAV\"] = 0"
+  },
+  {
+   "page": 243,
+   "text": "draft_py.to_csv(\"data_py.csv\", index=False)"
+  },
+  {
+   "page": 244,
+   "text": "dtype='object')"
+  },
+  {
+   "page": 244,
+   "text": "often save objects over the same name, such as draft_py = draft_py.drop(labels"
+  },
+  {
+   "page": 244,
+   "text": "= 0, axis = 0). In general, understand this copy behavior so that you do not delete"
+  },
+  {
+   "page": 244,
+   "text": "draft_py_use = \\"
+  },
+  {
+   "page": 246,
+   "text": "for (i in seq(from = 2000, to = 2022)) {"
+  },
+  {
+   "page": 247,
+   "text": "janitor::row_to_names(row_number = 1) |>"
+  },
+  {
+   "page": 247,
+   "text": "janitor::clean_names(case = \"none\") |>"
+  },
+  {
+   "page": 247,
+   "text": "mutate(Season = i) |> # add seasons"
+  },
+  {
+   "page": 247,
+   "text": "filter(Tm != \"Tm\") # Remove any extra column headers"
+  },
+  {
+   "page": 247,
+   "text": "mutate(Tm = case_when(Tm == \"SDG\" ~ \"LAC\","
+  },
+  {
+   "page": 247,
+   "text": "Tm == \"OAK\" ~ \"LVR\","
+  },
+  {
+   "page": 247,
+   "text": "Tm == \"STL\" ~ \"LAR\","
+  },
+  {
+   "page": 247,
+   "text": "DrAV = ifelse(is.na(DrAV), 0, DrAV))"
+  },
+  {
+   "page": 251,
+   "text": "sns.set_theme(style=\"whitegrid\", palette=\"colorblind\")"
+  },
+  {
+   "page": 251,
+   "text": "draft_py_use_pre2019 = \\"
+  },
+  {
+   "page": 251,
+   "text": ".query(\"Season <= 2019\")"
+  },
+  {
+   "page": 251,
+   "text": "draft_py_use_pre2019 = \\"
+  },
+  {
+   "page": 251,
+   "text": "sns.regplot(data=draft_py_use_pre2019,"
+  },
+  {
+   "page": 251,
+   "text": "x=\"Pick\","
+  },
+  {
+   "page": 251,
+   "text": "y=\"DrAV\","
+  },
+  {
+   "page": 251,
+   "text": "line_kws={\"color\": \"red\"},"
+  },
+  {
+   "page": 251,
+   "text": "scatter_kws={'alpha':0.2});"
+  },
+  {
+   "page": 252,
+   "text": "mutate(DrAV = as.numeric(DrAV),"
+  },
+  {
+   "page": 252,
+   "text": "wAV = as.numeric(wAV),"
+  },
+  {
+   "page": 252,
+   "text": "Pick = as.integer(Pick)) |>"
+  },
+  {
+   "page": 252,
+   "text": "filter(Season <= 2019)"
+  },
+  {
+   "page": 252,
+   "text": "geom_point(alpha = 0.2) +"
+  },
+  {
+   "page": 254,
+   "text": "to use min_periods=1 and to center the mean (the rolling average is"
+  },
+  {
+   "page": 254,
+   "text": "draft_chart_py = \\"
+  },
+  {
+   "page": 254,
+   "text": "draft_chart_py.columns = \\"
+  },
+  {
+   "page": 254,
+   "text": "draft_chart_py.loc[draft_chart_py.DrAV_mean.isnull()] = 0"
+  },
+  {
+   "page": 254,
+   "text": "draft_chart_py[\"roll_DrAV\"] = ("
+  },
+  {
+   "page": 255,
+   "text": ".rolling(window=13, min_periods=1, center=True)"
+  },
+  {
+   "page": 255,
+   "text": "sns.scatterplot(draft_chart_py, x=\"Pick\", y=\"roll_DrAV\")"
+  },
+  {
+   "page": 256,
+   "text": "rollapply(), use width = 13, and the mean() function (FUN = mean)."
+  },
+  {
+   "page": 256,
+   "text": "Tell the mean() function to ignore NA values with na.rm = TRUE. Fill in"
+  },
+  {
+   "page": 256,
+   "text": "summarize(mean_DrAV = mean(DrAV, na.rm = TRUE)) |>"
+  },
+  {
+   "page": 256,
+   "text": "mutate(mean_DrAV = ifelse(is.na(mean_DrAV),"
+  },
+  {
+   "page": 256,
+   "text": "width = 13,"
+  },
+  {
+   "page": 256,
+   "text": "FUN = mean,"
+  },
+  {
+   "page": 256,
+   "text": "na.rm = TRUE,"
+  },
+  {
+   "page": 256,
+   "text": "fill = \"extend\","
+  },
+  {
+   "page": 256,
+   "text": "partial = TRUE"
+  },
+  {
+   "page": 258,
+   "text": "draft_chart_py.reset_index(inplace=True)"
+  },
+  {
+   "page": 258,
+   "text": "draft_chart_py[\"roll_DrAV_log\"] =\\"
+  },
+  {
+   "page": 258,
+   "text": "DrAV_pick_fit_py = \\"
+  },
+  {
+   "page": 258,
+   "text": "smf.ols(formula=\"roll_DrAV_log ~ Pick\","
+  },
+  {
+   "page": 258,
+   "text": "data=draft_chart_py)\\"
+  },
+  {
+   "page": 258,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 258,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 258,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 259,
+   "text": "=============================================================================="
+  },
+  {
+   "page": 259,
+   "text": "draft_chart_py[\"fitted_DrAV\"] = \\"
+  },
+  {
+   "page": 259,
+   "text": "lm(formula = log(roll_DrAV + 1) ~ Pick)"
+  },
+  {
+   "page": 259,
+   "text": "lm(formula = log(roll_DrAV + 1) ~ Pick, data = draft_chart_r)"
+  },
+  {
+   "page": 261,
+   "text": "Pick = \"Future 2nd round\","
+  },
+  {
+   "page": 261,
+   "text": "Value = \"14.8 (discounted at rate of 25%)\""
+  },
+  {
+   "page": 261,
+   "text": "team <- tibble(\"Receiving team\" = c(\"Jets\", rep(\"Colts\", 4)))"
+  },
+  {
+   "page": 261,
+   "text": "rename(Value = fitted_DrAV) |>"
+  },
+  {
+   "page": 261,
+   "text": "Pick = as.character(Pick),"
+  },
+  {
+   "page": 261,
+   "text": "Value = as.character(round(Value, 1))"
+  },
+  {
+   "page": 261,
+   "text": "kbl(format = \"pipe\") |>"
+  },
+  {
+   "page": 262,
+   "text": "Pick = \"Future 2nd round\","
+  },
+  {
+   "page": 262,
+   "text": "Value = \"14.8 (discounted at rate of 25)\""
+  },
+  {
+   "page": 263,
+   "text": "Team = c(\"Jets\", rep(\"Colts\", 5)),"
+  },
+  {
+   "page": 263,
+   "text": "Pick = c("
+  },
+  {
+   "page": 263,
+   "text": "Player = c("
+  },
+  {
+   "page": 263,
+   "text": "\"DrAV\" = c(25, 55, 32, 5, 8, 11)"
+  },
+  {
+   "page": 263,
+   "text": "kbl(format = \"pipe\") |>"
+  },
+  {
+   "page": 265,
+   "text": "draft_py_use_pre2019 = \\"
+  },
+  {
+   "page": 265,
+   "text": "on=\"Pick\")"
+  },
+  {
+   "page": 265,
+   "text": "draft_py_use_pre2019[\"OE\"] = ("
+  },
+  {
+   "page": 265,
+   "text": ".sort_values([(\"OE\", \"mean\")], ascending=False)"
+  },
+  {
+   "page": 266,
+   "text": "by = \"Pick\""
+  },
+  {
+   "page": 266,
+   "text": "total_picks = n(),"
+  },
+  {
+   "page": 266,
+   "text": "DrAV_OE = mean(DrAV - fitted_DrAV, na.rm = TRUE),"
+  },
+  {
+   "page": 266,
+   "text": "DrAV_sigma = sd(DrAV - fitted_DrAV, na.rm = TRUE)"
+  },
+  {
+   "page": 266,
+   "text": "print(n = Inf)"
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019 = \\"
+  },
+  {
+   "page": 268,
+   "text": "on=\"Pick\")"
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019_tm = ("
+  },
+  {
+   "page": 268,
+   "text": ".sort_values([(\"OE\", \"mean\")], ascending=False)"
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019_tm.columns = \\"
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019_tm.reset_index(inplace=True)"
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019_tm[\"se\"] = ("
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019_tm[\"lower_bound\"] = ("
+  },
+  {
+   "page": 268,
+   "text": "draft_py_use_pre2019_tm[\"upper_bound\"] = ("
+  },
+  {
+   "page": 269,
+   "text": "total_picks = n(),"
+  },
+  {
+   "page": 269,
+   "text": "DrAV_OE = mean(DrAV - fitted_DrAV,"
+  },
+  {
+   "page": 269,
+   "text": "na.rm = TRUE"
+  },
+  {
+   "page": 269,
+   "text": "DrAV_sigma = sd(DrAV - fitted_DrAV,"
+  },
+  {
+   "page": 269,
+   "text": "na.rm = TRUE"
+  },
+  {
+   "page": 269,
+   "text": "se = DrAV_sigma / sqrt(total_picks),"
+  },
+  {
+   "page": 269,
+   "text": "lower_bound = DrAV_OE - 1.96 * se,"
+  },
+  {
+   "page": 270,
+   "text": "upper_bound = DrAV_OE + 1.96 * se"
+  },
+  {
+   "page": 270,
+   "text": "print(n = Inf)"
+  },
+  {
+   "page": 277,
+   "text": "!= \"Ht\"). In both languages, height (Ht) needs to be converted from foot-"
+  },
+  {
+   "page": 278,
+   "text": "combine_py = pd.DataFrame()"
+  },
+  {
+   "page": 278,
+   "text": "web_data = pd.read_html(url)[0]"
+  },
+  {
+   "page": 278,
+   "text": "web_data[\"Season\"] = i"
+  },
+  {
+   "page": 278,
+   "text": "web_data = web_data.query('Ht != \"Ht\"')"
+  },
+  {
+   "page": 278,
+   "text": "combine_py = pd.concat([combine_py, web_data])"
+  },
+  {
+   "page": 278,
+   "text": "combine_py.reset_index(drop=True, inplace=True)"
+  },
+  {
+   "page": 278,
+   "text": "combine_py.to_csv(\"combine_data_py.csv\", index=False)"
+  },
+  {
+   "page": 278,
+   "text": "combine_py[[\"Ht-ft\", \"Ht-in\"]] = \\"
+  },
+  {
+   "page": 278,
+   "text": "combine_py[\"Ht\"].str.split(\"-\", expand=True)"
+  },
+  {
+   "page": 278,
+   "text": "combine_py = \\"
+  },
+  {
+   "page": 278,
+   "text": "combine_py[\"Ht\"] = ("
+  },
+  {
+   "page": 278,
+   "text": ".drop([\"Ht-ft\", \"Ht-in\"], axis=1, inplace=True)"
+  },
+  {
+   "page": 279,
+   "text": "for (i in seq(from = 2000, to = 2023)) {"
+  },
+  {
+   "page": 279,
+   "text": "mutate(Season = i) |>"
+  },
+  {
+   "page": 279,
+   "text": "filter(Ht != \"Ht\")"
+  },
+  {
+   "page": 279,
+   "text": "mutate(ht_ft = as.numeric(str_sub(Ht, 1, 1)),"
+  },
+  {
+   "page": 279,
+   "text": "ht_in = str_sub(Ht, 2, 4),"
+  },
+  {
+   "page": 279,
+   "text": "ht_in = as.numeric(str_remove(ht_in, \"-\")),"
+  },
+  {
+   "page": 279,
+   "text": "Ht = ht_ft * 12 + ht_in) |>"
+  },
+  {
+   "page": 280,
+   "text": "sns.set_theme(style=\"whitegrid\", palette=\"colorblind\")"
+  },
+  {
+   "page": 281,
+   "text": "sns.regplot(data=combine_py, x=\"Ht\", y=\"Wt\");"
+  },
+  {
+   "page": 281,
+   "text": "ggplot(combine_r, aes(x = Ht, y = Wt)) +"
+  },
+  {
+   "page": 281,
+   "text": "geom_smooth(method = \"lm\", formula = y ~ x)"
+  },
+  {
+   "page": 282,
+   "text": "sns.regplot(data=combine_py,"
+  },
+  {
+   "page": 282,
+   "text": "y=\"40yd\","
+  },
+  {
+   "page": 282,
+   "text": "line_kws={\"color\": \"red\"});"
+  },
+  {
+   "page": 283,
+   "text": "ggplot(combine_r, aes(x = Wt, y = `40yd`)) +"
+  },
+  {
+   "page": 283,
+   "text": "geom_smooth(method = \"lm\", formula = y ~ x)"
+  },
+  {
+   "page": 285,
+   "text": "sns.regplot(data=combine_py,"
+  },
+  {
+   "page": 285,
+   "text": "x=\"40yd\","
+  },
+  {
+   "page": 285,
+   "text": "y=\"Vertical\","
+  },
+  {
+   "page": 285,
+   "text": "line_kws={\"color\": \"red\"});"
+  },
+  {
+   "page": 285,
+   "text": "ggplot(combine_r, aes(x = `40yd`, y = Vertical)) +"
+  },
+  {
+   "page": 285,
+   "text": "geom_smooth(method = \"lm\", formula = y ~ x)"
+  },
+  {
+   "page": 286,
+   "text": "geom_smooth: na.rm = FALSE, orientation = NA, se = TRUE"
+  },
+  {
+   "page": 286,
+   "text": "stat_smooth: na.rm = FALSE, orientation = NA, se = TRUE, method = lm,"
+  },
+  {
+   "page": 286,
+   "text": "formula = y ~ x position_identity"
+  },
+  {
+   "page": 287,
+   "text": "sns.regplot(data=combine_py,"
+  },
+  {
+   "page": 287,
+   "text": "x=\"40yd\","
+  },
+  {
+   "page": 287,
+   "text": "y=\"3Cone\","
+  },
+  {
+   "page": 287,
+   "text": "line_kws={\"color\": \"red\"});"
+  },
+  {
+   "page": 288,
+   "text": "ggplot(combine_r, aes(x = `40yd`, y = `3Cone`)) +"
+  },
+  {
+   "page": 288,
+   "text": "geom_smooth(method = \"lm\", formula = y ~ x)"
+  },
+  {
+   "page": 290,
+   "text": "combine_knn_py_file = \"combine_knn_py.csv\""
+  },
+  {
+   "page": 290,
+   "text": "col_impute = [\"Ht\", \"Wt\", \"40yd\", \"Vertical\","
+  },
+  {
+   "page": 290,
+   "text": "combine_knn_py = combine_py.drop(col_impute, axis=1)"
+  },
+  {
+   "page": 290,
+   "text": "imputer = KNNImputer(n_neighbors=10)"
+  },
+  {
+   "page": 290,
+   "text": "knn_out_py = imputer.fit_transform(combine_py[col_impute])"
+  },
+  {
+   "page": 290,
+   "text": "knn_out_py = pd.DataFrame(knn_out_py)"
+  },
+  {
+   "page": 290,
+   "text": "knn_out_py.columns = col_impute"
+  },
+  {
+   "page": 290,
+   "text": "combine_knn_py = pd.concat([combine_knn_py, knn_out_py], axis=1)"
+  },
+  {
+   "page": 290,
+   "text": "combine_knn_py = pd.read_csv(combine_knn_py_file)"
+  },
+  {
+   "page": 291,
+   "text": "KNNimp(imput_input, k = 10,"
+  },
+  {
+   "page": 291,
+   "text": "scale = TRUE,"
+  },
+  {
+   "page": 291,
+   "text": "meth = \"median\") |>"
+  },
+  {
+   "page": 291,
+   "text": "write_csv(x = combine_knn_r,"
+  },
+  {
+   "page": 291,
+   "text": "file = combine_knn_r_file)"
+  },
+  {
+   "page": 292,
+   "text": "pca_wt_ht = PCA(svd_solver=\"full\")"
+  },
+  {
+   "page": 292,
+   "text": "wt_ht_py = \\"
+  },
+  {
+   "page": 293,
+   "text": "pca_fit_wt_ht_py = \\"
+  },
+  {
+   "page": 294,
+   "text": "ggplot(aes(x = PC1, y = PC2)) +"
+  },
+  {
+   "page": 296,
+   "text": "Standard deviations (1, .., p=2):"
+  },
+  {
+   "page": 296,
+   "text": "Rotation (n x k) = (2 x 2):"
+  },
+  {
+   "page": 297,
+   "text": "scaled_combine_knn_py = ("
+  },
+  {
+   "page": 297,
+   "text": "pca = PCA(svd_solver=\"full\")"
+  },
+  {
+   "page": 297,
+   "text": "pca_fit_py = \\"
+  },
+  {
+   "page": 300,
+   "text": "pca_percent_py = \\"
+  },
+  {
+   "page": 300,
+   "text": "pca_fit_py = pd.DataFrame(pca_fit_py)"
+  },
+  {
+   "page": 300,
+   "text": "pca_fit_py.columns = \\"
+  },
+  {
+   "page": 300,
+   "text": "combine_knn_py = \\"
+  },
+  {
+   "page": 300,
+   "text": "pd.concat([combine_knn_py, pca_fit_py], axis=1)"
+  },
+  {
+   "page": 301,
+   "text": "sns.scatterplot(data=combine_knn_py,"
+  },
+  {
+   "page": 301,
+   "text": "x=\"PC1\","
+  },
+  {
+   "page": 301,
+   "text": "y=\"PC2\");"
+  },
+  {
+   "page": 301,
+   "text": "ggplot(combine_knn_r, aes(x = PC1, y = PC2)) +"
+  },
+  {
+   "page": 302,
+   "text": "xlab(paste0(\"PC1 = \", pca_percent_r[1], \"%\")) +"
+  },
+  {
+   "page": 302,
+   "text": "ylab(paste0(\"PC2 = \", pca_percent_r[2], \"%\"))"
+  },
+  {
+   "page": 302,
+   "text": "sns.scatterplot(data=combine_knn_py,"
+  },
+  {
+   "page": 302,
+   "text": "x=\"PC1\","
+  },
+  {
+   "page": 302,
+   "text": "y=\"PC2\","
+  },
+  {
+   "page": 303,
+   "text": "hue=\"PC3\");"
+  },
+  {
+   "page": 303,
+   "text": "aes(x = PC1, y = PC2, color = PC3)) +"
+  },
+  {
+   "page": 303,
+   "text": "xlab(paste0(\"PC1 = \", pca_percent_r[1], \"%\")) +"
+  },
+  {
+   "page": 303,
+   "text": "ylab(paste0(\"PC2 = \", pca_percent_r[2], \"%\")) +"
+  },
+  {
+   "page": 303,
+   "text": "paste0(\"PC3 = \", pca_percent_r[3], \"%\"),"
+  },
+  {
+   "page": 303,
+   "text": "low=\"skyblue\", high=\"navyblue\")"
+  },
+  {
+   "page": 304,
+   "text": "sns.scatterplot(data=combine_knn_py,"
+  },
+  {
+   "page": 304,
+   "text": "x=\"PC1\","
+  },
+  {
+   "page": 304,
+   "text": "y=\"PC2\","
+  },
+  {
+   "page": 304,
+   "text": "hue=\"Pos\");"
+  },
+  {
+   "page": 305,
+   "text": "aes(x = PC1, y = PC2, color = Pos)) +"
+  },
+  {
+   "page": 305,
+   "text": "geom_point(alpha = 0.75) +"
+  },
+  {
+   "page": 305,
+   "text": "xlab(paste0(\"PC1 = \", pca_percent_r[1], \"%\")) +"
+  },
+  {
+   "page": 305,
+   "text": "ylab(paste0(\"PC2 = \", pca_percent_r[2], \"%\")) +"
+  },
+  {
+   "page": 305,
+   "text": "values = get_palette(color_count))"
+  },
+  {
+   "page": 308,
+   "text": "k_means_fit_py = \\"
+  },
+  {
+   "page": 308,
+   "text": "kmeans(combine_knn_py[[\"PC1\", \"PC2\"]], 6, seed = 1234)"
+  },
+  {
+   "page": 308,
+   "text": "combine_knn_py[\"cluster\"] = \\"
+  }
+ ],
+ "tables": [
+  {
+   "page": 61,
+   "caption": "Figure 2-1. A histogram in Python using seaborn for the passing_yards variable"
+  },
+  {
+   "page": 63,
+   "caption": "Figure 2-2. A histogram in R using ggplot2 for the passing_yards variable"
+  },
+  {
+   "page": 65,
+   "caption": "Figure 2-3. Refined histogram in Python using seaborn for the passing_yards variable"
+  },
+  {
+   "page": 66,
+   "caption": "Figure 2-4. Refined histogram in R using ggplot2 for the passing_yards variable"
+  },
+  {
+   "page": 68,
+   "caption": "Table 2-1. Parts of a boxplot"
+  },
+  {
+   "page": 69,
+   "caption": "Figure 2-5. Boxplot of yards gained from long and short air-yard passes (seaborn)"
+  },
+  {
+   "page": 70,
+   "caption": "Figure 2-6. Boxplot of yards gained from long and short air-yard passes (ggplot2)"
+  },
+  {
+   "page": 83,
+   "caption": "Figure\u00a02-7:"
+  },
+  {
+   "page": 84,
+   "caption": "Figure 2-7. Stability of YPA plotted with ggplot2. Notice that both sub-plots have the same x and y"
+  },
+  {
+   "page": 84,
+   "caption": "Figure\u00a02-7 is encouraging for short passes. It appears that quarterbacks who"
+  },
+  {
+   "page": 85,
+   "caption": "Figure 2-8. Stability of YPA plotted with ggplot2 and including a trend line"
+  },
+  {
+   "page": 86,
+   "caption": "Figure 2-9. Stability of YPA plotted with seaborn and including a trend line"
+  },
+  {
+   "page": 98,
+   "caption": "Figure 3-1. Yards to go plotted against rushing yards, using seaborn"
+  },
+  {
+   "page": 99,
+   "caption": "Figure 3-2. Yards to go plotted against rushing yards, using ggplot2"
+  },
+  {
+   "page": 100,
+   "caption": "Figure 3-3. Yards to go plotted against rushing yards with a trend line (seaborn)"
+  },
+  {
+   "page": 101,
+   "caption": "Figure 3-4. Yards to go plotted against rushing yards with a trendline (ggplot2)"
+  },
+  {
+   "page": 102,
+   "caption": "Figure 3-5. Average yards per carry plotted with seaborn"
+  },
+  {
+   "page": 103,
+   "caption": "Figure 3-6. Average yards per carry plotted with ggplot2"
+  },
+  {
+   "page": 126,
+   "caption": "Figure 4-1. Histogram of rushing yards by downs with seaborn"
+  },
+  {
+   "page": 127,
+   "caption": "Figure 4-2. Histogram of rushing yards by downs with ggplot2"
+  },
+  {
+   "page": 128,
+   "caption": "Figure 4-3. Boxplot of rushing yards by downs for plays with 10 yards to go (seaborn)"
+  },
+  {
+   "page": 129,
+   "caption": "Figure 4-4. Boxplot of rushing yards by downs for plays with 10 yards to go (ggplot2)"
+  },
+  {
+   "page": 130,
+   "caption": "Figure 4-5. Scatterplot with linear trendline for ball position (yards to go to the endzone) and"
+  },
+  {
+   "page": 131,
+   "caption": "Figure 4-6. Scatterplot with linear trendline for ball position (yards to go to the endzone) and"
+  },
+  {
+   "page": 132,
+   "caption": "Figure 4-7. Scatterplot with linear trendline for ball position and rushing yards for data binned by"
+  },
+  {
+   "page": 133,
+   "caption": "Figure 4-8. Scatterplot with linear trendline for ball position and rushing yards for data binned by"
+  },
+  {
+   "page": 134,
+   "caption": "Figure 4-9. Boxplot of rushing yards by run location (seaborn)"
+  },
+  {
+   "page": 135,
+   "caption": "Figure 4-10. Boxplot of rushing yards by run location (ggplot2)"
+  },
+  {
+   "page": 137,
+   "caption": "Figure 4-11. Scatterplot with linear trendline for score differential and rushing yards, for data binned"
+  },
+  {
+   "page": 138,
+   "caption": "Figure 4-12. Scatterplot with linear trendline for score differential and rushing yards, for data binned"
+  },
+  {
+   "page": 146,
+   "caption": "Table 4-1. Example regression coefficient table. term is the regression coeffi"
+  },
+  {
+   "page": 158,
+   "caption": "Figure\u00a04-13 contains four subplots. The top left shows the model\u2019s"
+  },
+  {
+   "page": 159,
+   "caption": "Figure 4-13. Four diagnostic subplots for a regression model"
+  },
+  {
+   "page": 160,
+   "caption": "Figure 4-14. This figure is a re-creation of Figure\u00a04-13 with the model including only rushing plays"
+  },
+  {
+   "page": 160,
+   "caption": "Figure\u00a04-14 shows that the new linear model, expected_yards_filter_r,"
+  },
+  {
+   "page": 166,
+   "caption": "Figure 5-1. Scatterplot with linear trendline for air yards and completion percentage, plotted with"
+  },
+  {
+   "page": 167,
+   "caption": "Figure 5-2. Scatterplot with linear trendline for air yards and completion percentage, plotted with"
+  },
+  {
+   "page": 173,
+   "caption": "Figure 5-3. Pass completion as a function of air yards, plotted with a logistic curve in seaborn"
+  },
+  {
+   "page": 174,
+   "caption": "Figure 5-4. Pass completion as a function of air yards, plotted with a logistic curve in ggplot2"
+  },
+  {
+   "page": 206,
+   "caption": "Figure 6-1. Histogram (vertical bars) of normalized observed touchdowns per game per quarterback"
+  },
+  {
+   "page": 207,
+   "caption": "Figure 6-2. Histogram (vertical bars) of normalized observed touchdowns per game per quarterback"
+  },
+  {
+   "page": 214,
+   "caption": "Figure 6-3. Weekly passing touchdowns throughout the 2017 to 2022 seasons. Each line corresponds"
+  },
+  {
+   "page": 214,
+   "caption": "Figure\u00a06-3 shows the variability in the passing touchdowns per game. The"
+  },
+  {
+   "page": 215,
+   "caption": "Figure 6-4. Weekly passing touchdowns throughout the 2017 to 2022 seasons. Each line corresponds"
+  },
+  {
+   "page": 229,
+   "caption": "Figure 6-5. Ravens touchdowns per game during the 2022 season, plotted with seaborn. Notice the"
+  },
+  {
+   "page": 230,
+   "caption": "Figure 6-6. Ravens touchdowns per game during the 2022 season, plotted with ggplot2. Notice the"
+  },
+  {
+   "page": 252,
+   "caption": "Figure 7-1. Scatterplot with a linear trendline for draft pick number against draft approximate value,"
+  },
+  {
+   "page": 253,
+   "caption": "Figure 7-2. Scatterplot with a smoothed, spline trendline for draft pick number against draft"
+  },
+  {
+   "page": 255,
+   "caption": "Figure 7-3. Scatterplot for draft pick number against draft approximate value (seaborn)"
+  },
+  {
+   "page": 257,
+   "caption": "Figure 7-4. Scatterplot with smoothed trendline for draft pick number against draft approximate"
+  },
+  {
+   "page": 262,
+   "caption": "Table 7-1. Trade between the Jets and Colts"
+  },
+  {
+   "page": 263,
+   "caption": "Table 7-2. Trade results between the Jets and Colts"
+  },
+  {
+   "page": 281,
+   "caption": "Figure 8-1. Scatterplot with trendline for player height plotted against player weight, plotted with"
+  },
+  {
+   "page": 282,
+   "caption": "Figure 8-2. Scatterplot with trendline for player height plotted against player weight, plotted with"
+  },
+  {
+   "page": 283,
+   "caption": "Figure 8-3. Scatterplot with trendline for player weight plotted against 40-yard dash time (seaborn)"
+  },
+  {
+   "page": 284,
+   "caption": "Figure 8-4. Scatterplot with trendline for player weight plotted against 40-yard dash time (ggplot2)"
+  },
+  {
+   "page": 285,
+   "caption": "Figure 8-5. Scatterplot with trendline for player 40-yard dash time plotted against vertical jump"
+  },
+  {
+   "page": 286,
+   "caption": "Figure 8-6. Scatterplot with trendline for player 40-yard dash time plotted against vertical jump"
+  },
+  {
+   "page": 287,
+   "caption": "Figure 8-7. In the three-cone drill, players run around the cones, following the path, and their time is"
+  },
+  {
+   "page": 288,
+   "caption": "Figure 8-8. Scatterplot with trendline for player 40-yard dash time plotted against their three-cone"
+  },
+  {
+   "page": 289,
+   "caption": "Figure 8-9. Scatterplot with trend line for player 40-yard dash time plotted against three-cone drill"
+  },
+  {
+   "page": 294,
+   "caption": "Figure\u00a08-10:"
+  },
+  {
+   "page": 294,
+   "caption": "Figure 8-10. Scatterplot of the PCA rotation for weight and height with plot() from matplotlot"
+  },
+  {
+   "page": 295,
+   "caption": "Figure 8-11. Scatterplot of the PCA rotation for weight and height with ggplot2"
+  },
+  {
+   "page": 301,
+   "caption": "Figure 8-12. Plot of first two PCA components (seaborn)"
+  },
+  {
+   "page": 302,
+   "caption": "Figure 8-13. Plot of first two PCA components (ggplot2)"
+  },
+  {
+   "page": 303,
+   "caption": "Figure 8-14. Plot of the first two PCA components, with the third PCA component as the point color"
+  },
+  {
+   "page": 304,
+   "caption": "Figure 8-15. Plot of the first two PCA components, with the third PCA component as the point color"
+  },
+  {
+   "page": 305,
+   "caption": "Figure 8-16. Plot of the first two PCA components, with the point player position as the color"
+  },
+  {
+   "page": 306,
+   "caption": "Figure 8-17. Plot of the first two PCA components, with the point player position as the color"
+  },
+  {
+   "page": 310,
+   "caption": "Figure 8-18. Plot of positions by cluster (seaborn)"
+  },
+  {
+   "page": 314,
+   "caption": "Figure 8-19. Plot of positions by cluster (ggplot2)"
+  },
+  {
+   "page": 320,
+   "caption": "Table 9-1. Advanced tools, our reasons for using them, and example"
+  },
+  {
+   "page": 324,
+   "caption": "Figure\u00a09-1."
+  },
+  {
+   "page": 325,
+   "caption": "Figure 9-1. Prior distribution for predicting results of games"
+  },
+  {
+   "page": 325,
+   "caption": "Figure\u00a09-3. All three guesses are close, but the prior distribution informs the"
+  },
+  {
+   "page": 326,
+   "caption": "Figure 9-2. Likelihood distribution for predicting results of games"
+  },
+  {
+   "page": 327,
+   "caption": "Figure 9-3. In this posterior distribution for predicting results of games, notice the influence of the"
+  },
+  {
+   "page": 334,
+   "caption": "Table 9-2. Common bash commands"
+  },
+  {
+   "page": 341,
+   "caption": "Table\u00a09-1 lists some example linting programs. We also encourage you to"
+  },
+  {
+   "page": 343,
+   "caption": "Figure 9-4. Example of computer environments and how versions may vary across users and"
+  }
+ ],
+ "page_index": [
+  {
+   "page": 1,
+   "words": 0
+  },
+  {
+   "page": 2,
+   "words": 238
+  },
+  {
+   "page": 3,
+   "words": 41
+  },
+  {
+   "page": 4,
+   "words": 22
+  },
+  {
+   "page": 5,
+   "words": 121
+  },
+  {
+   "page": 6,
+   "words": 166
+  },
+  {
+   "page": 7,
+   "words": 333
+  },
+  {
+   "page": 8,
+   "words": 280
+  },
+  {
+   "page": 9,
+   "words": 240
+  },
+  {
+   "page": 10,
+   "words": 128
+  },
+  {
+   "page": 11,
+   "words": 53
+  },
+  {
+   "page": 12,
+   "words": 375
+  },
+  {
+   "page": 13,
+   "words": 298
+  },
+  {
+   "page": 14,
+   "words": 368
+  },
+  {
+   "page": 15,
+   "words": 265
+  },
+  {
+   "page": 16,
+   "words": 168
+  },
+  {
+   "page": 17,
+   "words": 178
+  },
+  {
+   "page": 18,
+   "words": 183
+  },
+  {
+   "page": 19,
+   "words": 180
+  },
+  {
+   "page": 20,
+   "words": 175
+  },
+  {
+   "page": 21,
+   "words": 169
+  },
+  {
+   "page": 22,
+   "words": 184
+  },
+  {
+   "page": 23,
+   "words": 29
+  },
+  {
+   "page": 24,
+   "words": 356
+  },
+  {
+   "page": 25,
+   "words": 349
+  },
+  {
+   "page": 26,
+   "words": 297
+  },
+  {
+   "page": 27,
+   "words": 358
+  },
+  {
+   "page": 28,
+   "words": 341
+  },
+  {
+   "page": 29,
+   "words": 283
+  },
+  {
+   "page": 30,
+   "words": 305
+  },
+  {
+   "page": 31,
+   "words": 313
+  },
+  {
+   "page": 32,
+   "words": 299
+  },
+  {
+   "page": 33,
+   "words": 271
+  },
+  {
+   "page": 34,
+   "words": 267
+  },
+  {
+   "page": 35,
+   "words": 221
+  },
+  {
+   "page": 36,
+   "words": 217
+  },
+  {
+   "page": 37,
+   "words": 278
+  },
+  {
+   "page": 38,
+   "words": 318
+  },
+  {
+   "page": 39,
+   "words": 248
+  },
+  {
+   "page": 40,
+   "words": 222
+  },
+  {
+   "page": 41,
+   "words": 241
+  },
+  {
+   "page": 42,
+   "words": 163
+  },
+  {
+   "page": 43,
+   "words": 210
+  },
+  {
+   "page": 44,
+   "words": 255
+  },
+  {
+   "page": 45,
+   "words": 64
+  },
+  {
+   "page": 46,
+   "words": 264
+  },
+  {
+   "page": 47,
+   "words": 365
+  },
+  {
+   "page": 48,
+   "words": 230
+  },
+  {
+   "page": 49,
+   "words": 346
+  },
+  {
+   "page": 50,
+   "words": 260
+  },
+  {
+   "page": 51,
+   "words": 196
+  },
+  {
+   "page": 52,
+   "words": 327
+  },
+  {
+   "page": 53,
+   "words": 168
+  },
+  {
+   "page": 54,
+   "words": 149
+  },
+  {
+   "page": 55,
+   "words": 149
+  },
+  {
+   "page": 56,
+   "words": 138
+  },
+  {
+   "page": 57,
+   "words": 125
+  },
+  {
+   "page": 58,
+   "words": 153
+  },
+  {
+   "page": 59,
+   "words": 171
+  },
+  {
+   "page": 60,
+   "words": 199
+  },
+  {
+   "page": 61,
+   "words": 109
+  },
+  {
+   "page": 62,
+   "words": 147
+  },
+  {
+   "page": 63,
+   "words": 156
+  },
+  {
+   "page": 64,
+   "words": 157
+  },
+  {
+   "page": 65,
+   "words": 70
+  },
+  {
+   "page": 66,
+   "words": 114
+  },
+  {
+   "page": 67,
+   "words": 234
+  },
+  {
+   "page": 68,
+   "words": 186
+  },
+  {
+   "page": 69,
+   "words": 79
+  },
+  {
+   "page": 70,
+   "words": 120
+  },
+  {
+   "page": 71,
+   "words": 246
+  },
+  {
+   "page": 72,
+   "words": 204
+  },
+  {
+   "page": 73,
+   "words": 234
+  },
+  {
+   "page": 74,
+   "words": 137
+  },
+  {
+   "page": 75,
+   "words": 275
+  },
+  {
+   "page": 76,
+   "words": 205
+  },
+  {
+   "page": 77,
+   "words": 153
+  },
+  {
+   "page": 78,
+   "words": 142
+  },
+  {
+   "page": 79,
+   "words": 214
+  },
+  {
+   "page": 80,
+   "words": 193
+  },
+  {
+   "page": 81,
+   "words": 214
+  },
+  {
+   "page": 82,
+   "words": 170
+  },
+  {
+   "page": 83,
+   "words": 206
+  },
+  {
+   "page": 84,
+   "words": 131
+  },
+  {
+   "page": 85,
+   "words": 93
+  },
+  {
+   "page": 86,
+   "words": 71
+  },
+  {
+   "page": 87,
+   "words": 288
+  },
+  {
+   "page": 88,
+   "words": 142
+  },
+  {
+   "page": 89,
+   "words": 250
+  },
+  {
+   "page": 90,
+   "words": 279
+  },
+  {
+   "page": 91,
+   "words": 110
+  },
+  {
+   "page": 92,
+   "words": 313
+  },
+  {
+   "page": 93,
+   "words": 346
+  },
+  {
+   "page": 94,
+   "words": 359
+  },
+  {
+   "page": 95,
+   "words": 342
+  },
+  {
+   "page": 96,
+   "words": 213
+  },
+  {
+   "page": 97,
+   "words": 147
+  },
+  {
+   "page": 98,
+   "words": 32
+  },
+  {
+   "page": 99,
+   "words": 88
+  },
+  {
+   "page": 100,
+   "words": 45
+  },
+  {
+   "page": 101,
+   "words": 133
+  },
+  {
+   "page": 102,
+   "words": 58
+  },
+  {
+   "page": 103,
+   "words": 126
+  },
+  {
+   "page": 104,
+   "words": 302
+  },
+  {
+   "page": 105,
+   "words": 161
+  },
+  {
+   "page": 106,
+   "words": 359
+  },
+  {
+   "page": 107,
+   "words": 239
+  },
+  {
+   "page": 108,
+   "words": 245
+  },
+  {
+   "page": 109,
+   "words": 293
+  },
+  {
+   "page": 110,
+   "words": 130
+  },
+  {
+   "page": 111,
+   "words": 199
+  },
+  {
+   "page": 112,
+   "words": 311
+  },
+  {
+   "page": 113,
+   "words": 365
+  },
+  {
+   "page": 114,
+   "words": 273
+  },
+  {
+   "page": 115,
+   "words": 73
+  },
+  {
+   "page": 116,
+   "words": 108
+  },
+  {
+   "page": 117,
+   "words": 324
+  },
+  {
+   "page": 118,
+   "words": 228
+  },
+  {
+   "page": 119,
+   "words": 202
+  },
+  {
+   "page": 120,
+   "words": 311
+  },
+  {
+   "page": 121,
+   "words": 328
+  },
+  {
+   "page": 122,
+   "words": 158
+  },
+  {
+   "page": 123,
+   "words": 248
+  },
+  {
+   "page": 124,
+   "words": 133
+  },
+  {
+   "page": 125,
+   "words": 34
+  },
+  {
+   "page": 126,
+   "words": 50
+  },
+  {
+   "page": 127,
+   "words": 70
+  },
+  {
+   "page": 128,
+   "words": 40
+  },
+  {
+   "page": 129,
+   "words": 100
+  },
+  {
+   "page": 130,
+   "words": 62
+  },
+  {
+   "page": 131,
+   "words": 65
+  },
+  {
+   "page": 132,
+   "words": 50
+  },
+  {
+   "page": 133,
+   "words": 166
+  },
+  {
+   "page": 134,
+   "words": 50
+  },
+  {
+   "page": 135,
+   "words": 117
+  },
+  {
+   "page": 136,
+   "words": 25
+  },
+  {
+   "page": 137,
+   "words": 45
+  },
+  {
+   "page": 138,
+   "words": 128
+  },
+  {
+   "page": 139,
+   "words": 233
+  },
+  {
+   "page": 140,
+   "words": 187
+  },
+  {
+   "page": 141,
+   "words": 163
+  },
+  {
+   "page": 142,
+   "words": 203
+  },
+  {
+   "page": 143,
+   "words": 319
+  },
+  {
+   "page": 144,
+   "words": 272
+  },
+  {
+   "page": 145,
+   "words": 8
+  },
+  {
+   "page": 146,
+   "words": 97
+  },
+  {
+   "page": 147,
+   "words": 200
+  },
+  {
+   "page": 148,
+   "words": 131
+  },
+  {
+   "page": 149,
+   "words": 169
+  },
+  {
+   "page": 150,
+   "words": 272
+  },
+  {
+   "page": 151,
+   "words": 250
+  },
+  {
+   "page": 152,
+   "words": 80
+  },
+  {
+   "page": 153,
+   "words": 99
+  },
+  {
+   "page": 154,
+   "words": 286
+  },
+  {
+   "page": 155,
+   "words": 373
+  },
+  {
+   "page": 156,
+   "words": 366
+  },
+  {
+   "page": 157,
+   "words": 329
+  },
+  {
+   "page": 158,
+   "words": 184
+  },
+  {
+   "page": 159,
+   "words": 191
+  },
+  {
+   "page": 160,
+   "words": 153
+  },
+  {
+   "page": 161,
+   "words": 214
+  },
+  {
+   "page": 162,
+   "words": 226
+  },
+  {
+   "page": 163,
+   "words": 242
+  },
+  {
+   "page": 164,
+   "words": 252
+  },
+  {
+   "page": 165,
+   "words": 134
+  },
+  {
+   "page": 166,
+   "words": 56
+  },
+  {
+   "page": 167,
+   "words": 139
+  },
+  {
+   "page": 168,
+   "words": 273
+  },
+  {
+   "page": 169,
+   "words": 332
+  },
+  {
+   "page": 170,
+   "words": 186
+  },
+  {
+   "page": 171,
+   "words": 178
+  },
+  {
+   "page": 172,
+   "words": 180
+  },
+  {
+   "page": 173,
+   "words": 117
+  },
+  {
+   "page": 174,
+   "words": 147
+  },
+  {
+   "page": 175,
+   "words": 198
+  },
+  {
+   "page": 176,
+   "words": 168
+  },
+  {
+   "page": 177,
+   "words": 239
+  },
+  {
+   "page": 178,
+   "words": 336
+  },
+  {
+   "page": 179,
+   "words": 122
+  },
+  {
+   "page": 180,
+   "words": 174
+  },
+  {
+   "page": 181,
+   "words": 136
+  },
+  {
+   "page": 182,
+   "words": 289
+  },
+  {
+   "page": 183,
+   "words": 130
+  },
+  {
+   "page": 184,
+   "words": 92
+  },
+  {
+   "page": 185,
+   "words": 118
+  },
+  {
+   "page": 186,
+   "words": 244
+  },
+  {
+   "page": 187,
+   "words": 323
+  },
+  {
+   "page": 188,
+   "words": 238
+  },
+  {
+   "page": 189,
+   "words": 288
+  },
+  {
+   "page": 190,
+   "words": 154
+  },
+  {
+   "page": 191,
+   "words": 212
+  },
+  {
+   "page": 192,
+   "words": 9
+  },
+  {
+   "page": 193,
+   "words": 264
+  },
+  {
+   "page": 194,
+   "words": 335
+  },
+  {
+   "page": 195,
+   "words": 305
+  },
+  {
+   "page": 196,
+   "words": 395
+  },
+  {
+   "page": 197,
+   "words": 322
+  },
+  {
+   "page": 198,
+   "words": 351
+  },
+  {
+   "page": 199,
+   "words": 153
+  },
+  {
+   "page": 200,
+   "words": 176
+  },
+  {
+   "page": 201,
+   "words": 84
+  },
+  {
+   "page": 202,
+   "words": 220
+  },
+  {
+   "page": 203,
+   "words": 298
+  },
+  {
+   "page": 204,
+   "words": 313
+  },
+  {
+   "page": 205,
+   "words": 66
+  },
+  {
+   "page": 206,
+   "words": 83
+  },
+  {
+   "page": 207,
+   "words": 107
+  },
+  {
+   "page": 208,
+   "words": 322
+  },
+  {
+   "page": 209,
+   "words": 313
+  },
+  {
+   "page": 210,
+   "words": 165
+  },
+  {
+   "page": 211,
+   "words": 196
+  },
+  {
+   "page": 212,
+   "words": 216
+  },
+  {
+   "page": 213,
+   "words": 197
+  },
+  {
+   "page": 214,
+   "words": 113
+  },
+  {
+   "page": 215,
+   "words": 174
+  },
+  {
+   "page": 216,
+   "words": 153
+  },
+  {
+   "page": 217,
+   "words": 172
+  },
+  {
+   "page": 218,
+   "words": 168
+  },
+  {
+   "page": 219,
+   "words": 203
+  },
+  {
+   "page": 220,
+   "words": 312
+  },
+  {
+   "page": 221,
+   "words": 215
+  },
+  {
+   "page": 222,
+   "words": 158
+  },
+  {
+   "page": 223,
+   "words": 318
+  },
+  {
+   "page": 224,
+   "words": 286
+  },
+  {
+   "page": 225,
+   "words": 85
+  },
+  {
+   "page": 226,
+   "words": 104
+  },
+  {
+   "page": 227,
+   "words": 234
+  },
+  {
+   "page": 228,
+   "words": 121
+  },
+  {
+   "page": 229,
+   "words": 105
+  },
+  {
+   "page": 230,
+   "words": 114
+  },
+  {
+   "page": 231,
+   "words": 93
+  },
+  {
+   "page": 232,
+   "words": 215
+  },
+  {
+   "page": 233,
+   "words": 315
+  },
+  {
+   "page": 234,
+   "words": 263
+  },
+  {
+   "page": 235,
+   "words": 256
+  },
+  {
+   "page": 236,
+   "words": 229
+  },
+  {
+   "page": 237,
+   "words": 298
+  },
+  {
+   "page": 238,
+   "words": 241
+  },
+  {
+   "page": 239,
+   "words": 228
+  },
+  {
+   "page": 240,
+   "words": 101
+  },
+  {
+   "page": 241,
+   "words": 148
+  },
+  {
+   "page": 242,
+   "words": 287
+  },
+  {
+   "page": 243,
+   "words": 161
+  },
+  {
+   "page": 244,
+   "words": 193
+  },
+  {
+   "page": 245,
+   "words": 258
+  },
+  {
+   "page": 246,
+   "words": 189
+  },
+  {
+   "page": 247,
+   "words": 174
+  },
+  {
+   "page": 248,
+   "words": 356
+  },
+  {
+   "page": 249,
+   "words": 376
+  },
+  {
+   "page": 250,
+   "words": 368
+  },
+  {
+   "page": 251,
+   "words": 118
+  },
+  {
+   "page": 252,
+   "words": 57
+  },
+  {
+   "page": 253,
+   "words": 191
+  },
+  {
+   "page": 254,
+   "words": 282
+  },
+  {
+   "page": 255,
+   "words": 62
+  },
+  {
+   "page": 256,
+   "words": 196
+  },
+  {
+   "page": 257,
+   "words": 105
+  },
+  {
+   "page": 258,
+   "words": 159
+  },
+  {
+   "page": 259,
+   "words": 128
+  },
+  {
+   "page": 260,
+   "words": 188
+  },
+  {
+   "page": 261,
+   "words": 142
+  },
+  {
+   "page": 262,
+   "words": 180
+  },
+  {
+   "page": 263,
+   "words": 103
+  },
+  {
+   "page": 264,
+   "words": 322
+  },
+  {
+   "page": 265,
+   "words": 158
+  },
+  {
+   "page": 266,
+   "words": 149
+  },
+  {
+   "page": 267,
+   "words": 293
+  },
+  {
+   "page": 268,
+   "words": 125
+  },
+  {
+   "page": 269,
+   "words": 259
+  },
+  {
+   "page": 270,
+   "words": 292
+  },
+  {
+   "page": 271,
+   "words": 367
+  },
+  {
+   "page": 272,
+   "words": 250
+  },
+  {
+   "page": 273,
+   "words": 245
+  },
+  {
+   "page": 274,
+   "words": 28
+  },
+  {
+   "page": 275,
+   "words": 302
+  },
+  {
+   "page": 276,
+   "words": 358
+  },
+  {
+   "page": 277,
+   "words": 310
+  },
+  {
+   "page": 278,
+   "words": 109
+  },
+  {
+   "page": 279,
+   "words": 157
+  },
+  {
+   "page": 280,
+   "words": 256
+  },
+  {
+   "page": 281,
+   "words": 55
+  },
+  {
+   "page": 282,
+   "words": 56
+  },
+  {
+   "page": 283,
+   "words": 54
+  },
+  {
+   "page": 284,
+   "words": 151
+  },
+  {
+   "page": 285,
+   "words": 63
+  },
+  {
+   "page": 286,
+   "words": 86
+  },
+  {
+   "page": 287,
+   "words": 32
+  },
+  {
+   "page": 288,
+   "words": 55
+  },
+  {
+   "page": 289,
+   "words": 128
+  },
+  {
+   "page": 290,
+   "words": 170
+  },
+  {
+   "page": 291,
+   "words": 123
+  },
+  {
+   "page": 292,
+   "words": 279
+  },
+  {
+   "page": 293,
+   "words": 112
+  },
+  {
+   "page": 294,
+   "words": 106
+  },
+  {
+   "page": 295,
+   "words": 167
+  },
+  {
+   "page": 296,
+   "words": 220
+  },
+  {
+   "page": 297,
+   "words": 149
+  },
+  {
+   "page": 298,
+   "words": 222
+  },
+  {
+   "page": 299,
+   "words": 174
+  },
+  {
+   "page": 300,
+   "words": 141
+  },
+  {
+   "page": 301,
+   "words": 66
+  },
+  {
+   "page": 302,
+   "words": 92
+  },
+  {
+   "page": 303,
+   "words": 63
+  },
+  {
+   "page": 304,
+   "words": 56
+  },
+  {
+   "page": 305,
+   "words": 72
+  },
+  {
+   "page": 306,
+   "words": 140
+  },
+  {
+   "page": 307,
+   "words": 260
+  },
+  {
+   "page": 308,
+   "words": 157
+  },
+  {
+   "page": 309,
+   "words": 172
+  },
+  {
+   "page": 310,
+   "words": 138
+  },
+  {
+   "page": 311,
+   "words": 171
+  },
+  {
+   "page": 312,
+   "words": 220
+  },
+  {
+   "page": 313,
+   "words": 180
+  },
+  {
+   "page": 314,
+   "words": 83
+  },
+  {
+   "page": 315,
+   "words": 326
+  },
+  {
+   "page": 316,
+   "words": 248
+  },
+  {
+   "page": 317,
+   "words": 121
+  },
+  {
+   "page": 318,
+   "words": 300
+  },
+  {
+   "page": 319,
+   "words": 26
+  },
+  {
+   "page": 320,
+   "words": 140
+  },
+  {
+   "page": 321,
+   "words": 249
+  },
+  {
+   "page": 322,
+   "words": 275
+  },
+  {
+   "page": 323,
+   "words": 270
+  },
+  {
+   "page": 324,
+   "words": 235
+  },
+  {
+   "page": 325,
+   "words": 90
+  },
+  {
+   "page": 326,
+   "words": 9
+  },
+  {
+   "page": 327,
+   "words": 147
+  },
+  {
+   "page": 328,
+   "words": 284
+  },
+  {
+   "page": 329,
+   "words": 253
+  },
+  {
+   "page": 330,
+   "words": 342
+  },
+  {
+   "page": 331,
+   "words": 290
+  },
+  {
+   "page": 332,
+   "words": 166
+  },
+  {
+   "page": 333,
+   "words": 223
+  },
+  {
+   "page": 334,
+   "words": 139
+  },
+  {
+   "page": 335,
+   "words": 270
+  },
+  {
+   "page": 336,
+   "words": 289
+  },
+  {
+   "page": 337,
+   "words": 265
+  },
+  {
+   "page": 338,
+   "words": 318
+  },
+  {
+   "page": 339,
+   "words": 286
+  },
+  {
+   "page": 340,
+   "words": 257
+  },
+  {
+   "page": 341,
+   "words": 297
+  },
+  {
+   "page": 342,
+   "words": 266
+  },
+  {
+   "page": 343,
+   "words": 167
+  },
+  {
+   "page": 344,
+   "words": 321
+  },
+  {
+   "page": 345,
+   "words": 278
+  },
+  {
+   "page": 346,
+   "words": 352
+  },
+  {
+   "page": 347,
+   "words": 79
+  },
+  {
+   "page": 348,
+   "words": 215
+  },
+  {
+   "page": 349,
+   "words": 146
+  },
+  {
+   "page": 350,
+   "words": 278
+  },
+  {
+   "page": 351,
+   "words": 284
+  },
+  {
+   "page": 352,
+   "words": 279
+  },
+  {
+   "page": 353,
+   "words": 257
+  },
+  {
+   "page": 354,
+   "words": 166
+  },
+  {
+   "page": 355,
+   "words": 152
+  },
+  {
+   "page": 356,
+   "words": 248
+  },
+  {
+   "page": 357,
+   "words": 120
+  },
+  {
+   "page": 358,
+   "words": 146
+  },
+  {
+   "page": 359,
+   "words": 262
+  },
+  {
+   "page": 360,
+   "words": 341
+  },
+  {
+   "page": 361,
+   "words": 259
+  },
+  {
+   "page": 362,
+   "words": 397
+  },
+  {
+   "page": 363,
+   "words": 325
+  },
+  {
+   "page": 364,
+   "words": 268
+  },
+  {
+   "page": 365,
+   "words": 149
+  },
+  {
+   "page": 366,
+   "words": 249
+  },
+  {
+   "page": 367,
+   "words": 178
+  },
+  {
+   "page": 368,
+   "words": 387
+  },
+  {
+   "page": 369,
+   "words": 71
+  },
+  {
+   "page": 370,
+   "words": 62
+  },
+  {
+   "page": 371,
+   "words": 238
+  },
+  {
+   "page": 372,
+   "words": 344
+  },
+  {
+   "page": 373,
+   "words": 250
+  },
+  {
+   "page": 374,
+   "words": 186
+  },
+  {
+   "page": 375,
+   "words": 225
+  },
+  {
+   "page": 376,
+   "words": 147
+  },
+  {
+   "page": 377,
+   "words": 197
+  },
+  {
+   "page": 378,
+   "words": 208
+  },
+  {
+   "page": 379,
+   "words": 203
+  },
+  {
+   "page": 380,
+   "words": 181
+  },
+  {
+   "page": 381,
+   "words": 353
+  },
+  {
+   "page": 382,
+   "words": 305
+  },
+  {
+   "page": 383,
+   "words": 212
+  },
+  {
+   "page": 384,
+   "words": 222
+  },
+  {
+   "page": 385,
+   "words": 164
+  },
+  {
+   "page": 386,
+   "words": 198
+  },
+  {
+   "page": 387,
+   "words": 200
+  },
+  {
+   "page": 388,
+   "words": 213
+  },
+  {
+   "page": 389,
+   "words": 30
+  },
+  {
+   "page": 390,
+   "words": 143
+  },
+  {
+   "page": 391,
+   "words": 223
+  },
+  {
+   "page": 392,
+   "words": 129
+  },
+  {
+   "page": 393,
+   "words": 281
+  },
+  {
+   "page": 394,
+   "words": 263
+  },
+  {
+   "page": 395,
+   "words": 214
+  },
+  {
+   "page": 396,
+   "words": 184
+  },
+  {
+   "page": 397,
+   "words": 265
+  },
+  {
+   "page": 398,
+   "words": 297
+  },
+  {
+   "page": 399,
+   "words": 250
+  },
+  {
+   "page": 400,
+   "words": 223
+  },
+  {
+   "page": 401,
+   "words": 204
+  },
+  {
+   "page": 402,
+   "words": 264
+  },
+  {
+   "page": 403,
+   "words": 274
+  },
+  {
+   "page": 404,
+   "words": 184
+  },
+  {
+   "page": 405,
+   "words": 239
+  },
+  {
+   "page": 406,
+   "words": 293
+  },
+  {
+   "page": 407,
+   "words": 268
+  },
+  {
+   "page": 408,
+   "words": 233
+  },
+  {
+   "page": 409,
+   "words": 180
+  },
+  {
+   "page": 410,
+   "words": 147
+  },
+  {
+   "page": 411,
+   "words": 94
+  },
+  {
+   "page": 412,
+   "words": 185
+  },
+  {
+   "page": 413,
+   "words": 336
+  },
+  {
+   "page": 414,
+   "words": 224
+  },
+  {
+   "page": 415,
+   "words": 17
+  },
+  {
+   "page": 416,
+   "words": 151
+  },
+  {
+   "page": 417,
+   "words": 205
+  },
+  {
+   "page": 418,
+   "words": 176
+  },
+  {
+   "page": 419,
+   "words": 207
+  },
+  {
+   "page": 420,
+   "words": 182
+  },
+  {
+   "page": 421,
+   "words": 181
+  },
+  {
+   "page": 422,
+   "words": 180
+  },
+  {
+   "page": 423,
+   "words": 217
+  },
+  {
+   "page": 424,
+   "words": 205
+  },
+  {
+   "page": 425,
+   "words": 160
+  },
+  {
+   "page": 426,
+   "words": 194
+  },
+  {
+   "page": 427,
+   "words": 178
+  },
+  {
+   "page": 428,
+   "words": 175
+  },
+  {
+   "page": 429,
+   "words": 175
+  },
+  {
+   "page": 430,
+   "words": 75
+  },
+  {
+   "page": 431,
+   "words": 133
+  },
+  {
+   "page": 432,
+   "words": 126
+  },
+  {
+   "page": 433,
+   "words": 153
+  },
+  {
+   "page": 434,
+   "words": 141
+  },
+  {
+   "page": 435,
+   "words": 149
+  },
+  {
+   "page": 436,
+   "words": 125
+  },
+  {
+   "page": 437,
+   "words": 143
+  },
+  {
+   "page": 438,
+   "words": 157
+  },
+  {
+   "page": 439,
+   "words": 125
+  },
+  {
+   "page": 440,
+   "words": 129
+  },
+  {
+   "page": 441,
+   "words": 131
+  },
+  {
+   "page": 442,
+   "words": 170
+  },
+  {
+   "page": 443,
+   "words": 130
+  },
+  {
+   "page": 444,
+   "words": 119
+  },
+  {
+   "page": 445,
+   "words": 136
+  },
+  {
+   "page": 446,
+   "words": 128
+  },
+  {
+   "page": 447,
+   "words": 154
+  },
+  {
+   "page": 448,
+   "words": 122
+  },
+  {
+   "page": 449,
+   "words": 134
+  },
+  {
+   "page": 450,
+   "words": 119
+  },
+  {
+   "page": 451,
+   "words": 125
+  },
+  {
+   "page": 452,
+   "words": 113
+  },
+  {
+   "page": 453,
+   "words": 146
+  },
+  {
+   "page": 454,
+   "words": 128
+  },
+  {
+   "page": 455,
+   "words": 161
+  },
+  {
+   "page": 456,
+   "words": 130
+  },
+  {
+   "page": 457,
+   "words": 142
+  },
+  {
+   "page": 458,
+   "words": 132
+  },
+  {
+   "page": 459,
+   "words": 162
+  },
+  {
+   "page": 460,
+   "words": 160
+  },
+  {
+   "page": 461,
+   "words": 137
+  },
+  {
+   "page": 462,
+   "words": 142
+  },
+  {
+   "page": 463,
+   "words": 140
+  },
+  {
+   "page": 464,
+   "words": 122
+  },
+  {
+   "page": 465,
+   "words": 124
+  },
+  {
+   "page": 466,
+   "words": 149
+  },
+  {
+   "page": 467,
+   "words": 138
+  },
+  {
+   "page": 468,
+   "words": 131
+  },
+  {
+   "page": 469,
+   "words": 123
+  },
+  {
+   "page": 470,
+   "words": 137
+  },
+  {
+   "page": 471,
+   "words": 115
+  },
+  {
+   "page": 472,
+   "words": 138
+  },
+  {
+   "page": 473,
+   "words": 162
+  },
+  {
+   "page": 474,
+   "words": 138
+  },
+  {
+   "page": 475,
+   "words": 155
+  },
+  {
+   "page": 476,
+   "words": 159
+  },
+  {
+   "page": 477,
+   "words": 120
+  },
+  {
+   "page": 478,
+   "words": 123
+  },
+  {
+   "page": 479,
+   "words": 134
+  },
+  {
+   "page": 480,
+   "words": 120
+  },
+  {
+   "page": 481,
+   "words": 147
+  },
+  {
+   "page": 482,
+   "words": 70
+  },
+  {
+   "page": 483,
+   "words": 353
+  },
+  {
+   "page": 484,
+   "words": 199
+  },
+  {
+   "page": 485,
+   "words": 202
+  }
+ ],
+ "errors": [],
+ "generated_at_utc": "2026-11-30T03:22:50.997462+00:00"
+}
