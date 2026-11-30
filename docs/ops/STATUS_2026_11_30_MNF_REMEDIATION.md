@@ -1,0 +1,42 @@
+# STATUS — CAR@TB MNF remediation (cloud session, 2026-11-30 21:35Z–01:15Z)
+
+Branch: `feat/mnf-w12-gate-remediation-2026-11-30` off `origin/feat/w12-sunday-full-pregame-live-2026-11-29` (`b3c25503`).
+Kickoff: 2026-12-01T01:15:00Z.
+
+## Done (committed, tested)
+
+- [x] Verified both CLI branches exist and nothing is stranded: `feat/corpus-gated-props` (`981a97ac`) is a
+      full ancestor of the W12 branch head, and `935087da5` is an ancestor too.
+- [x] Totals: removed the in-sample `+11.9` mutation of `posted_total` at Stage 2; added
+      `_resolve_totals_calibration()` which refuses the committed artifact and returns a receipt instead.
+- [x] Totals: structural `TOTALS_CALIBRATION_QUARANTINE` on every `Total` ticket, item level.
+- [x] Props: removed the stacked global `k = 0.30` shrink and the family temperature shrink; both are now
+      recorded in `calibration_layers` and never applied. Caps and eligibility quarantines still bind.
+- [x] Board fitness: real two-sided coverage, the board's own timestamp is authoritative, fail-closed on
+      missing or unparseable timestamps, item-level disarming plus `HALT_BOARD_FITNESS_FAILED`.
+- [x] Tests: `tests/test_totals_quarantine_and_board_fitness_2026_11_30.py` — 10 passed, 2 skipped.
+- [x] Postmortem: `docs/strategy/WEEK12_MNF_ENGINE_REMEDIATION_2026_11_30.md`, including the Brier-parity
+      finding (the prop stack is 0.0003 Brier worse than always quoting the base rate).
+
+## In flight / next, priority order
+
+1. Regenerate prop heads against a real skill signal (usage, snap share, role). Calibration cannot create
+   information; at AUC 0.547 there is nothing to calibrate.
+2. Add a settled-OOS kicker family head (needs boxscore history; n = 0 today is honest, not a wiring bug).
+3. Period markets: replace Gaussian 0.48x/0.70x scaling with empirical quarter vectors where they exist.
+4. data/engine/week12_car_tb_dk_full_board_2026_11_06.json is three weeks stale - regenerate or remove it so
+   no code path can pick it up.
+
+## Blocked (credentials / network, not skipped work)
+
+- Live DK + Pinnacle + Kalshi board for CAR@TB: no DATABASE_URL or odds-feed keys in this container.
+- autonomous_pregame_board.py --game CAR TB --week 12 --force: needs that live board.
+- Neon gate_decisions v5.3.0 ghost-writer audit: no database credentials.
+- Showdown DFS audit: no DK draftables feed.
+
+## Tonight's card, as gated
+
+Nothing publishes. data/engine/week12_car_tb_dk_live_board.json holds 0 props and 0 two-sided prices
+(coverage 0/95), so _board_fitness_report returns pass=false and every item, including the previously
+published CAR +3.0, is disarmed with HALT_BOARD_FITNESS_FAILED.
+Receipt: data/audits/mnf_car_tb_gate_replay_2026_11_30.json.
