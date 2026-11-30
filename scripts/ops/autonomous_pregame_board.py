@@ -253,9 +253,19 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
             "publishAllowed": p.get("publishAllowed"),
             "gate_reason": p.get("gate_reason"),
             "corpus_gate": verdict,
+            "has_two_sided_price": p.get("has_two_sided_price"),
             "final_publish": bool(p.get("publishAllowed") and verdict and verdict.get("passed")),
         })
     props.sort(key=lambda r: (-_conf(r.get("confidence")), -(r.get("edge") or 0)))
+
+    # Architectural fitness: a board that is stale or insufficiently two-sided
+    # priced must not publish, regardless of how good its individual props look.
+    from intelligence.kernels.architecture_fitness import evaluate_board_fitness
+    _fitness = evaluate_board_fitness({"generated_at_utc": _now().isoformat(),
+                                       "core_prop_evaluations": props})
+    if not _fitness["passed"]:
+        for _p in props:
+            _p["final_publish"] = False
 
     deriv = s34.get("derivatives_and_exotics_360") or {}
     td = sorted(
