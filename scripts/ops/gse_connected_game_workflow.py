@@ -9232,6 +9232,72 @@ def run_stage5_360_conjunction_gate(
                             )
             except Exception as _ag_exc:  # noqa: BLE001
                 _pe["antigrift_final_error"] = f"{type(_ag_exc).__name__}: {_ag_exc}"
+            # Corpus-derived gates run natively in Stage 5 (not only in the
+            # board builder): selection-bias deflation, Hoeffding sample floor,
+            # multinomial CI, shrinkage and the calibrated family prior. A prop
+            # publishes only if Stage 5 and the corpus both clear it.
+            try:
+                from scripts.calibration.corpus_derived_prop_gates import (
+                    PropCandidate as _PC,
+                    evaluate as _corpus_eval,
+                )
+
+                _fam_map = {
+                    "Total Rushing Yards (incl. overtime)": "rushing_yards",
+                    "Total Carries (incl. overtime)": "carries",
+                    "Total Receptions (incl. overtime)": "receptions",
+                    "Total Receiving Yards (incl. overtime)": "receiving_yards",
+                    "Total Passing Yards (incl. overtime)": "passing_yards",
+                    "Total Pass Completions (incl. overtime)": "pass_completions",
+                    "Total Passing Touchdowns (incl. overtime)": "passing_tds",
+                    "Total Tackles (incl. overtime)": "solo_tackles",
+                    "Total Tackles Plus Assists (incl. overtime)": "tackles_plus_assists",
+                    "Total Assists (incl. overtime)": "tackles_plus_assists",
+                    "Total Sacks (incl. overtime)": "sacks",
+                }
+                try:
+                    _heads = (json.loads(
+                        (REPO_ROOT / "data" / "calibration" / "prop_family_calibration_heads_2026.json")
+                        .read_text(encoding="utf-8")
+                    ).get("families") or {})
+                except (json.JSONDecodeError, OSError):
+                    _heads = {}
+                _fk = _fam_map.get(str(_pe.get("market") or ""), "unmapped")
+                _n_obs = int(((_heads.get(_fk) or {}).get("n_oos")) or 0)
+                _lean5 = str(_pe.get("model_lean") or "").upper()
+                _odds5 = _pe.get("market_over_american") if _lean5 == "OVER" else _pe.get("market_under_american")
+                _n_cands = max(len([x for x in prop_evaluations if x.get("publishAllowed")]), 1)
+                _cg = _corpus_eval(
+                    _PC(
+                        label=str(_pe.get("athlete")),
+                        p=float(_pe.get("win_prob_on_lean") or 0.0),
+                        line=float(_pe.get("line") or 0.0),
+                        odds_american=int(_odds5) if _odds5 is not None else -110,
+                        family=_fk,
+                        n_observations=_n_obs,
+                        projected_mean=float(_pe.get("post_sim_mean") or 0.0),
+                        prior_mean=float(_pe.get("line") or 0.0),
+                    ),
+                    n_candidates=_n_cands,
+                )
+                _pe["corpus_gate"] = {
+                    "passed": _cg.passed,
+                    "adjusted_p": _cg.adjusted_p,
+                    "score": _cg.score,
+                    "family": _fk,
+                    "n_observations": _n_obs,
+                    "failed_checks": [k for k, v in _cg.checks.items() if not v["passed"]],
+                }
+                if not _cg.passed and _pe.get("publishAllowed"):
+                    _pe["publishAllowed"] = False
+                    _pe["recommended_kelly_units"] = 0.0
+                    if str(_pe.get("decision") or "").upper() == "PLAY":
+                        _pe["decision"] = "PASS_CORPUS_GATE"
+                        _pe["gate_reason"] = "CORPUS_GATE: " + ", ".join(
+                            _pe["corpus_gate"]["failed_checks"]
+                        )
+            except Exception as _cg_exc:  # noqa: BLE001
+                _pe["corpus_gate"] = {"error": f"{type(_cg_exc).__name__}: {_cg_exc}"}
             _pe["antigrift_passed"] = _ag_ok
             _pe["sniper_stage5_eligible"] = _sn_ok
             _pe["antigrift_failures"] = _ag_fails

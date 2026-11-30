@@ -5,6 +5,24 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Stage-5 corpus gate native + DuckDB ecosystem vetted)
+
+- **What changed**:
+  - `scripts/ops/gse_connected_game_workflow.py`: the corpus-derived gates now run INSIDE Stage 5, not only in the board builder. Every prop evaluation carries `corpus_gate` (passed, adjusted_p, score, family, n_observations, failed_checks); a prop that Stage 5 clears but the corpus rejects is demoted to `PASS_CORPUS_GATE` with publishAllowed false and kelly zeroed.
+  - `docs/strategy/duckdb-ecosystem-vetting-2026-11-30.md`: nine DuckDB repos vetted with fresh metadata. All MIT or Apache-2.0, all actively pushed, none archived. `httpfs` ADOPTED (query the GCS live/ artifacts in place instead of downloading); `ducklake` deferred with a 6.2M-row trigger; `pg_duckdb` reference blocked on Neon extension support; `dbt-duckdb` declined because the dbt semantics are implemented natively; vss/spatial declined as duplicate or unneeded.
+- **What was proven**:
+  - LV@CLE run `LV_CLE_w12_20261130T0300.json`: 71 props evaluated, **71 carry `corpus_gate`**, and stage-5 publishable fell from **20 to 3**. The three survivors are the same tackles plays at 0.066/0.050/0.044.
+  - The corpus gate fires natively with the same verdicts the board builder produced, so the two lanes can no longer disagree.
+- **What was NOT done**:
+  - httpfs not yet installed (GCS reads still download first).
+  - Kalshi not yet wired as a third price feed.
+  - Receptions calibration rebuild outstanding.
+- **Next role must do**:
+  - Install httpfs and switch one audit path to in-place GCS reads to prove the bandwidth saving.
+  - Build the receptions walk-forward set (6,508 player-games, 311 player-markets available).
+
+---
+
 ## 2026-11-30 (F7 dual-writer fixed, F9 JEV->v61 coupling proven)
 
 - **What changed**:
