@@ -5,6 +5,25 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Phase 3.2 closed: the warehouse cannot break the n=358 floor)
+
+- **What changed**:
+  - `scripts/calibration/build_receptions_walkforward.py` (new): walk-forward receptions builder that joins closing prop lines from `odds_line_snapshots` to actuals in `player_game_stats` through `historical_games` (season/week) and `players` (slug). Trailing-5-game mean converted to a Poisson over/under probability, folds grouped by game, zero leakage.
+  - Three real defects fixed while building it: psql's `-F` flag is mangled by the Windows `.cmd` shim (rows came back single-column), unquoted camelCase identifiers fold to lowercase so `awayTeam/homeTeam` silently returned zero rows, and a parser required `|` while splitting on tab.
+- **What was proven**:
+  - The join resolves cleanly: **550 closing lines, 1,127 schedule rows, 21,589 player-game receiving rows, 394 joined rows**. After requiring three prior games only **9 scoreable pairs** remain (Brier 0.2665 against a 0.5556 base rate, statistically meaningless at that n).
+  - 550 closing lines across 311 player-markets is ~1.8 games per player. **The warehouse never captured a season of NFL player prop lines.** It holds 6.2M *game* line rows and 38k box scores, but almost no NFL player prop history.
+  - Therefore the n=358 Hoeffding floor **cannot be broken from Neon for any family**. The dossier lane (348 carries, 846 receptions) is the best evidence that exists, and the only ways to grow it are forward capture through the live DK feed (now wired into every board run) and extending the dossier lane.
+- **What was NOT done**:
+  - Minis branch `chore/org-consistency-trend-snapshot` still unrecovered.
+  - Contract validator, board-age fitness gate, unified state report.
+  - Kalshi as a third price feed; kicker derivatives; totals bias.
+- **Next role must do**:
+  - Let the live feed capture prop lines for several weeks, then rerun `build_receptions_walkforward.py` — that is the only honest path to a real sample set.
+  - Stop looking for a warehouse table that would fix the sample floor; there isn't one.
+
+---
+
 ## 2026-11-30 (Stage-5 corpus gate native + DuckDB ecosystem vetted)
 
 - **What changed**:
