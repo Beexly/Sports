@@ -63,23 +63,24 @@ def resolve_game(markets: list[dict[str, Any]], away: str, home: str) -> dict[st
     a, h = TEAM_ALIASES.get(away.upper()), TEAM_ALIASES.get(home.upper())
     if not a or not h:
         return {"resolved": False, "reason": "UNKNOWN_TEAM", "away": away, "home": home}
-    by_team: dict[str, list[dict[str, Any]]] = {}
+    by_event: dict[str, dict[str, dict[str, Any]]] = {}
     for m in markets:
         tick = str(m.get("ticker", ""))
-        if not tick.startswith(KALSHI_SERIES) or "-" not in tick:
+        event = str(m.get("event_ticker", ""))
+        if not tick.startswith(KALSHI_SERIES) or "-" not in tick or not event:
             continue
         suffix = tick.rsplit("-", 1)[-1]
         if suffix not in (a, h):
             continue
-        by_team.setdefault(suffix, []).append(m)
-    if not by_team.get(a) or not by_team.get(h):
+        by_event.setdefault(event, {})[suffix] = m
+    # Require BOTH teams in the SAME event. Matching suffixes across different
+    # events would silently pair CIN@CLE with NO@CIN and report a bogus price.
+    matched = [(event, legs) for event, legs in by_event.items() if a in legs and h in legs]
+    if not matched:
         return {"resolved": False, "reason": "NO_MATCHING_CONTRACT", "away": away, "home": home,
-                "candidates": {k: [m.get("ticker") for m in v] for k, v in by_team.items()}}
-
-    def latest(rows: list[dict[str, Any]]) -> dict[str, Any]:
-        return max(rows, key=lambda m: str(m.get("created_time") or ""))
-
-    ma, mh = latest(by_team[a]), latest(by_team[h])
+                "partial_events": {e: list(legs.keys()) for e, legs in by_event.items()}}
+    event, legs = max(matched, key=lambda x: str(x[1][h].get("created_time") or ""))
+    ma, mh = legs[a], legs[h]
     pa, ph = _mid(ma), _mid(mh)
     if pa is None or ph is None:
         return {"resolved": False, "reason": "NO_TWO_SIDED_QUOTE", "away": away, "home": home,
@@ -113,10 +114,10 @@ def crosscheck(markets: list[dict[str, Any]], away: str, home: str,
 
 def self_test() -> dict[str, Any]:
     sample = [
-        {"ticker": "KXNFLGAME-26DEC07DALSEA-SEA", "created_time": "2026-11-24T05:00:00Z",
-         "yes_bid_dollars": "0.72", "yes_ask_dollars": "0.74"},
-        {"ticker": "KXNFLGAME-26DEC07DALSEA-DAL", "created_time": "2026-11-24T05:00:00Z",
-         "yes_bid_dollars": "0.26", "yes_ask_dollars": "0.28"},
+        {"ticker": "KXNFLGAME-26DEC07DALSEA-SEA", "event_ticker": "KXNFLGAME-26DEC07DALSEA",
+         "created_time": "2026-11-24T05:00:00Z", "yes_bid_dollars": "0.72", "yes_ask_dollars": "0.74"},
+        {"ticker": "KXNFLGAME-26DEC07DALSEA-DAL", "event_ticker": "KXNFLGAME-26DEC07DALSEA",
+         "created_time": "2026-11-24T05:00:00Z", "yes_bid_dollars": "0.26", "yes_ask_dollars": "0.28"},
     ]
     ok = crosscheck(sample, "DAL", "SEA", 0.73)
     bad = crosscheck(sample, "DAL", "SEA", 0.30)

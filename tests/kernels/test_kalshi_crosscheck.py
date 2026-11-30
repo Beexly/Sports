@@ -6,9 +6,9 @@ import pytest
 from scripts.ops.kalshi_crosscheck import crosscheck, resolve_game, self_test
 
 MARKETS = [
-    {"ticker": "KXNFLGAME-26DEC07DALSEA-SEA", "created_time": "2026-11-24T05:00:00Z",
+    {"ticker": "KXNFLGAME-26DEC07DALSEA-SEA", "event_ticker": "KXNFLGAME-26DEC07DALSEA", "created_time": "2026-11-24T05:00:00Z",
      "yes_bid_dollars": "0.72", "yes_ask_dollars": "0.74"},
-    {"ticker": "KXNFLGAME-26DEC07DALSEA-DAL", "created_time": "2026-11-24T05:00:00Z",
+    {"ticker": "KXNFLGAME-26DEC07DALSEA-DAL", "event_ticker": "KXNFLGAME-26DEC07DALSEA", "created_time": "2026-11-24T05:00:00Z",
      "yes_bid_dollars": "0.26", "yes_ask_dollars": "0.28"},
 ]
 
@@ -31,6 +31,13 @@ def test_divergence_flags_review_but_never_blocks():
     assert r["verdict"] == "REVIEW"
     assert r["abs_delta"] > r["threshold"]
     assert r["publish_blocked"] is False
+
+
+def test_cross_game_teams_do_not_pair():
+    stray = {"ticker": "KXNFLGAME-26DEC06CINCLE-CIN", "event_ticker": "KXNFLGAME-26DEC06CINCLE",
+             "created_time": "2026-11-24T06:00:00Z", "yes_bid_dollars": "0.74", "yes_ask_dollars": "0.76"}
+    r = resolve_game(MARKETS + [stray], "NO", "CIN")
+    assert r["resolved"] is False and r["reason"] == "NO_MATCHING_CONTRACT"
 
 
 def test_unknown_team_fail_closed():

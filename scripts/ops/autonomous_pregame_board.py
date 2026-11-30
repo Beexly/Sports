@@ -267,19 +267,18 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         for _p in props:
             _p["final_publish"] = False
 
-    # Kalshi secondary moneyline cross-check: AUDIT ONLY. market_weight stays
-    # 0.0 and this can never block publication or feed priors. A network failure
-    # is recorded, never raised into the board path.
+    # Multi-source price consensus cross-check: AUDIT ONLY. Requires two
+    # independent feeds (Kalshi + DraftKings via ESPN); one feed is not a
+    # cross-check. market_weight stays 0.0 and never blocks publication.
     _kalshi = {"status": "not_attempted", "market_weight": 0.0, "use": "AUDIT_ONLY"}
     try:
-        from scripts.ops.kalshi_crosscheck import crosscheck, fetch_open_game_markets
         _model_home = next((g.get("post_sim_prob") for g in (s5.get("game_line_evaluations") or [])
                             if str(g.get("market", "")).lower() in ("moneyline", "h2h")
                             and str(g.get("selection", "")).upper() == game["home"]), None)
-        if _model_home is not None:
-            _kalshi = crosscheck(fetch_open_game_markets(), game["away"], game["home"], float(_model_home))
-        else:
-            _kalshi["status"] = "no_model_home_moneyline"
+        from scripts.ops.multi_source_consensus import consensus as _multi_source_consensus
+        _kalshi = _multi_source_consensus(game["away"], game["home"],
+                                          float(_model_home) if _model_home is not None else 0.5)
+        _kalshi["model_home_available"] = _model_home is not None
     except Exception as _exc:  # noqa: BLE001 - cross-check must never break a board
         _kalshi = {"status": "unavailable", "error": f"{type(_exc).__name__}: {_exc}"[:240],
                    "market_weight": 0.0, "use": "AUDIT_ONLY"}
