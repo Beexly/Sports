@@ -5,6 +5,27 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Canon wave 3 + picks_snapshot promoted to main)
+
+- **What changed**:
+  - Four more prop-family rules close the untagged set: `fam-pass-yds-wide` (passing_yards, sd 55.3 vs realised 82.5), `fam-pass-comp-isotonic` (42% within one model sd, the worst calibration in the book), `fam-longest-lottery` (longest_* and all 1Q markets never publish), `fam-recv-yds-negative` (receiving_yards Brier skill -0.003, verbatim Kimball p47).
+  - Canon now 103 primitives, weight sum 280, 25 verbatim, ten layers. Foundry 2,838.
+  - `picks_snapshot` promoted to the Neon `main` branch (`create table if not exists` plus the `(pick_id, is_current)` index). No rows written on main yet; the table exists so the SCD2 rule can hold.
+- **What was proven**:
+  - Data tests: **17/17 pass**. The only prior failure (`picks_snapshot_exists`) is green now that the table is promoted.
+  - `pytest tests/calibration/` 8/8.
+  - Canon coverage 103/103 with a resolvable enforcement point.
+  - LV@CLE still resolves to the same three plays (score 0.066 / 0.050 / 0.044) after the wave-3 family rules; adding rules changed the tagging, not the survivors.
+  - Family canon weights now complete: passing_yards 12.0, receiving_yards 15.0, receptions 6.0, rushing_yards 11.0, carries 4.0, solo_tackles 7.0, tackles_plus_assists 7.0, pass_completions 4.0, longest_* 5.0.
+- **What was NOT done**:
+  - No rows in `picks_snapshot` on main; the bridge has not run against main.
+  - Totals calibration still outstanding (MAE 8.7, bias +4.2).
+- **Next role must do**:
+  - Run `ingest_card_to_picks.py --branch main` once the current card is the one that should be graded, then confirm settlement grades card plays rather than the ghost board.
+  - Rebuild totals calibration before any total play ships.
+
+---
+
 ## 2026-11-30 (Canon wave 2: deeper extraction, weights, family calibration)
 
 - **What changed**:

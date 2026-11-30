@@ -1,9 +1,9 @@
 {
  "schema": "gse_canon_wave2_v1",
- "generated_at_utc": "2026-11-30T02:20:54.941323+00:00",
+ "generated_at_utc": "2026-11-30T02:32:41.808266+00:00",
  "provenance": "Kimball primitives VERBATIM from the public PDF with page numbers. All other titles are commercial and absent from the corpus, so their primitives are labelled synthesis.",
- "count": 41,
- "verbatim_count": 14,
+ "count": 45,
+ "verbatim_count": 15,
  "weight_range": [
   1,
   5
@@ -436,6 +436,68 @@
    "gse_rule": "Publish SLO: at most one unsupported prop per slate; exceeding it freezes new gates until fixed.",
    "enforcement": "scripts/data/gse_data_tests.py",
    "families": []
+  },
+  {
+   "id": "fam-pass-yds-wide",
+   "layer": "model",
+   "source": "High Performance Spark (Karau & Warren)",
+   "weight": 4,
+   "provenance": "synthesis",
+   "title": "Passing yardage is the widest family in the book",
+   "statement": "Measured model sd 55.3 against realised 82.5 (ratio 1.49) and an absolute error of 58 yards per projection; its walk-forward Brier is worse than the market baseline.",
+   "gse_rule": "passing_yards stays ineligible and needs double the sample of a count family before any edge is credible.",
+   "enforcement": "data/calibration/prop_family_calibration_heads_2026.json",
+   "families": [
+    "passing_yards"
+   ]
+  },
+  {
+   "id": "fam-pass-comp-isotonic",
+   "layer": "model",
+   "source": "Data Engineering with dbt (O'Reilly + Packt)",
+   "weight": 4,
+   "provenance": "synthesis",
+   "title": "Completion counts need an isotonic map, not a threshold",
+   "statement": "Accuracy 0.5895 clears the gate but only 42% of realised values fall within one model sd, the worst calibration in the book; the ranking is usable and the probability is not.",
+   "gse_rule": "pass_completions may rank but must be isotonic-mapped before a probability is published.",
+   "enforcement": "scripts/calibration/corpus_derived_prop_gates.py",
+   "families": [
+    "pass_completions"
+   ]
+  },
+  {
+   "id": "fam-longest-lottery",
+   "layer": "model",
+   "source": "97 Things Every Data Engineer Should Know (O'Reilly)",
+   "weight": 5,
+   "provenance": "synthesis",
+   "title": "Longest-play markets are single-event lotteries",
+   "statement": "A longest rush, reception or completion is one event per game, so the effective sample is the number of games and the unverified single-play guard applies.",
+   "gse_rule": "longest_rush, longest_rec, longest_comp and the 1Q markets never publish.",
+   "enforcement": "data/calibration/prop_family_calibration_heads_2026.json",
+   "families": [
+    "longest_rush",
+    "longest_rec",
+    "longest_comp",
+    "1q_pass_yds",
+    "1q_rush_yds",
+    "1q_rec_yds"
+   ]
+  },
+  {
+   "id": "fam-recv-yds-negative",
+   "layer": "model",
+   "source": "The Data Warehouse Toolkit (Kimball & Ross)",
+   "page": 47,
+   "weight": 4,
+   "provenance": "verbatim",
+   "title": "Receiving yardage has negative measured skill",
+   "quote": "Non-additive facts, such as ratios, can never be summed.",
+   "gse_rule": "receiving_yards Brier skill is -0.003 and its realised dispersion ratio is 1.54; it ranks but does not predict, so it stays ineligible.",
+   "enforcement": "data/calibration/prop_family_calibration_heads_2026.json",
+   "families": [
+    "receiving_yards"
+   ]
   },
   {
    "id": "fam-count-volume",
