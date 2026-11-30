@@ -1,10 +1,10 @@
 {
   "status": "LIVE_FULL_REPO_SITUATIONAL_ENGINE_ACTIVE",
-  "generated_at_utc": "2026-11-30T06:30:12.111352+00:00",
+  "generated_at_utc": "2026-11-30T23:41:34.043829+00:00",
   "total_ts_modules_cataloged": 1540,
   "prediction_engine_ts_modules": 1527,
   "mcp_equations_server_ts_modules": 13,
-  "total_python_intelligence_modules_cataloged": 1082,
+  "total_python_intelligence_modules_cataloged": 1085,
   "x_situational_80_rules_count": 87,
   "consolidated_sweep_signals_count": 29,
   "all_in_one_research_signals_count": 17,
@@ -14,7 +14,7 @@
   "equation_families_count": 279,
   "total_equations_routed": 12304,
   "cholesky_families_orthogonalized": 6,
-  "clamped_log_odds_delta": -0.029526,
+  "clamped_log_odds_delta": 0.175097,
   "x_situational_80_rules": {
     "evaluated_count": 80,
     "firewall_rules_evaluated_count": 7,
@@ -31,7 +31,7 @@
       "Situational Splits": 0.066,
       "Coaching Decisions": 0.114,
       "Personnel & Matchup": 0.19,
-      "Availability: QB Change": -0.136,
+      "Availability: QB Change": 0.0,
       "Environment: Weather": -0.012,
       "Availability: OL Attrition": -0.233,
       "Market Context": 0.14
@@ -563,8 +563,8 @@
         "theme": "Availability: QB Change",
         "evaluator": "backup",
         "name": "Backup QB2 Dropback EPA Cliff & ADOT Compression",
-        "value": -0.068,
-        "sign": -1,
+        "value": 0.0,
+        "sign": 0,
         "gateStatus": "accepted"
       },
       {
@@ -573,8 +573,8 @@
         "theme": "Availability: QB Change",
         "evaluator": "backup",
         "name": "Emergency QB3 / UDFA Sack-Fumble Surge & Completion Floor",
-        "value": -0.068,
-        "sign": -1,
+        "value": 0.0,
+        "sign": 0,
         "gateStatus": "accepted"
       },
       {
@@ -1437,8 +1437,8 @@
         "theme": "Availability: QB Change",
         "evaluator": "backup",
         "name": "Backup QB2 Dropback EPA Cliff & ADOT Compression",
-        "value": -0.068,
-        "sign": -1,
+        "value": 0.0,
+        "sign": 0,
         "gateStatus": "accepted"
       },
       {
@@ -1447,8 +1447,8 @@
         "theme": "Availability: QB Change",
         "evaluator": "backup",
         "name": "Emergency QB3 / UDFA Sack-Fumble Surge & Completion Floor",
-        "value": -0.068,
-        "sign": -1,
+        "value": 0.0,
+        "sign": 0,
         "gateStatus": "accepted"
       },
       {
@@ -1831,7 +1831,7 @@
       4294967295,
       4294967295,
       4294967295,
-      2172649471
+      1317011455
     ],
     "equation_families_count": 279,
     "active_signal_families_count": 279,
@@ -1841,17 +1841,17 @@
     "stage_b_hnsw_top_k": 250,
     "stage_c_orthogonal_clusters_count": 25,
     "marchenko_pastur_denoise_factor": 0.87817,
-    "stage_d_james_stein_factor": 0.856912,
-    "raw_log_odds_delta": -0.034457,
-    "clamped_log_odds_delta": -0.029526,
+    "stage_d_james_stein_factor": 0.927698,
+    "raw_log_odds_delta": 0.188743,
+    "clamped_log_odds_delta": 0.175097,
     "max_abs_delta_log_odds_cap": 0.35,
     "domain_equation_sums": {
-      "pressure": 1.0303,
-      "weather": -1.8157,
-      "restFatigue": -1.4725,
-      "coveragePersonnel": -0.7296,
-      "qbSkillScript": -1.7735,
-      "marketMicrostructure": -1.1228
+      "pressure": -1.0271,
+      "weather": 14.5886,
+      "restFatigue": -0.0615,
+      "coveragePersonnel": -0.2638,
+      "qbSkillScript": 2.5127,
+      "marketMicrostructure": 5.0169
     }
   },
   "master_6family_cholesky_aggregator": {
@@ -1886,5 +1886,5 @@
     "probability_movement_cap": 0.12,
     "post_overlay_prob": 0.5073
   },
-  "receipt_sha256": "0c55df9215ed18427df0ca60f2dbda77809fe5ded6dc4444ec53a7ba85db2015"
+  "receipt_sha256": "cdbebf246a8bf3cf47aff4874c4fb19762fcda763da3a4ed54947cb8dd744700"
 }

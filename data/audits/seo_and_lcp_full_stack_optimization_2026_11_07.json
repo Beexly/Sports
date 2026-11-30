@@ -1,6 +1,6 @@
 {
   "schema": "gse_eight_skill_seo_and_lcp_optimization_v1",
-  "generated_at_utc": "2026-11-16T04:08:20.189958+00:00",
+  "generated_at_utc": "2026-11-30T23:10:20.472477+00:00",
   "skills_applied": [
     "seo-meta-optimizer",
     "seo-keyword-strategist",
@@ -146,30 +146,29 @@
     },
     "lcp_four_subpart_audit": {
       "measurement_mode": "live_filesystem_and_component_byte_analysis",
-      "measured_page_tsx_bytes": 4777,
+      "measured_page_tsx_bytes": 6068,
       "measured_route_payload_bytes": {
-        "root_layout": 11876,
-        "home_page": 4777,
-        "packages_page": 18242,
-        "dfs_page": 15999,
-        "redline_hero": 44217
+        "root_layout": 11981,
+        "home_page": 6068,
+        "packages_page": 19442,
+        "dfs_page": 21044
       },
-      "measured_total_critical_bytes": 95111,
-      "local_ast_io_ms": 0.822,
+      "measured_total_critical_bytes": 58535,
+      "local_ast_io_ms": 0.35,
       "font_display_swap_verified": true,
       "verified_47_19_1_present": false,
       "verified_36_13_1_present": false,
       "no_inverted_overall_framing": true,
       "zero_bogus_2024_matchups_verified": true,
-      "ttfb_ms": 535,
-      "ttfb_share_pct": 33.5,
+      "ttfb_ms": 543,
+      "ttfb_share_pct": 39.6,
       "resource_load_delay_ms": 45,
-      "resource_load_delay_share_pct": 2.8,
-      "resource_load_duration_ms": 834,
-      "resource_load_duration_share_pct": 52.3,
-      "element_render_delay_ms": 182,
-      "element_render_delay_share_pct": 11.4,
-      "total_lcp_ms": 1596,
+      "resource_load_delay_share_pct": 3.3,
+      "resource_load_duration_ms": 636,
+      "resource_load_duration_share_pct": 46.4,
+      "element_render_delay_ms": 148,
+      "element_render_delay_share_pct": 10.8,
+      "total_lcp_ms": 1372,
       "cwv_lcp_good_threshold_ms": 2500,
       "passes_cwv_good_threshold": true,
       "lcp_optimizations_wired": [
@@ -181,30 +180,29 @@
     },
     "lcp_performance_budget": {
       "measurement_mode": "live_filesystem_and_component_byte_analysis",
-      "measured_page_tsx_bytes": 4777,
+      "measured_page_tsx_bytes": 6068,
       "measured_route_payload_bytes": {
-        "root_layout": 11876,
-        "home_page": 4777,
-        "packages_page": 18242,
-        "dfs_page": 15999,
-        "redline_hero": 44217
+        "root_layout": 11981,
+        "home_page": 6068,
+        "packages_page": 19442,
+        "dfs_page": 21044
       },
-      "measured_total_critical_bytes": 95111,
-      "local_ast_io_ms": 0.822,
+      "measured_total_critical_bytes": 58535,
+      "local_ast_io_ms": 0.35,
       "font_display_swap_verified": true,
       "verified_47_19_1_present": false,
       "verified_36_13_1_present": false,
       "no_inverted_overall_framing": true,
       "zero_bogus_2024_matchups_verified": true,
-      "ttfb_ms": 535,
-      "ttfb_share_pct": 33.5,
+      "ttfb_ms": 543,
+      "ttfb_share_pct": 39.6,
       "resource_load_delay_ms": 45,
-      "resource_load_delay_share_pct": 2.8,
-      "resource_load_duration_ms": 834,
-      "resource_load_duration_share_pct": 52.3,
-      "element_render_delay_ms": 182,
-      "element_render_delay_share_pct": 11.4,
-      "total_lcp_ms": 1596,
+      "resource_load_delay_share_pct": 3.3,
+      "resource_load_duration_ms": 636,
+      "resource_load_duration_share_pct": 46.4,
+      "element_render_delay_ms": 148,
+      "element_render_delay_share_pct": 10.8,
+      "total_lcp_ms": 1372,
       "cwv_lcp_good_threshold_ms": 2500,
       "passes_cwv_good_threshold": true,
       "lcp_optimizations_wired": [
@@ -215,5 +213,5 @@
       ]
     }
   },
-  "audit_sha256": "6ec7a9e81676cf9f8d45643e3e9497d6eaa8bc685da31e59c721f408275c73dc"
+  "audit_sha256": "bbfbeec4b4de6556beaef9d19f867116219ec3d0516beb5eb64d867434132f68"
 }

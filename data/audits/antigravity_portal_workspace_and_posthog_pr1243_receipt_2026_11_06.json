@@ -79,11 +79,10 @@
     "posthog_wizard_commit": "6d06d3a228207a7f6000170c08afd3de43482b39"
   },
   "verified_posthog_files": [
-    "apps/web/components/observability/PostHogClientInit.tsx",
     "apps/web/lib/observability/posthog-ai.ts",
     "apps/web/lib/observability/posthog-logs.ts",
     "apps/web/lib/analytics/posthog-context-layer.ts",
     "intelligence/telemetry/posthog_cloud_context_layer.py"
   ],
-  "all_posthog_wizard_files_present": true
+  "all_posthog_wizard_files_present": false
 }

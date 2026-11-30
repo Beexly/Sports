@@ -1,6 +1,6 @@
 {
   "schema_version": "gse_python_intelligence_and_datasets_v2.1",
-  "generated_at_utc": "2026-11-30T22:58:56.587153+00:00",
+  "generated_at_utc": "2026-11-30T23:43:10.805498+00:00",
   "datasets_connected_count": 33,
   "datasets_report": {
     "ftn_charting_2026": {
@@ -555,10 +555,11 @@
         "deflection_cues_found": 2,
         "accountability_cues_found": 0
       },
-      "ol_weak_link_survival": 71.52000000000001,
+      "ol_weak_link_survival": 0.995,
       "ol_pass_set_report": {
-        "enabled": false,
-        "attainment": null
+        "enabled": true,
+        "attainment": 1.0,
+        "n": 5.0
       }
     },
     "downloads_architecture_and_whitening_kernels": {

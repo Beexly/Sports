@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T20:41:34.827956+00:00",
+  "generated_at_utc": "2026-11-30T23:16:03.497832+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -15,39 +15,35 @@
       "recent_sessions": []
     },
     "3_hermes_plans": {
-      "plans_discovered_count": 3,
-      "recent_plans": [
-        "2026-11-05-tnf-jax-bal-directive.md",
-        "calibration-state.md",
-        "wave1-consolidate-2026-09-04.md"
-      ]
+      "plans_discovered_count": 0,
+      "recent_plans": []
     },
     "4_docs_7_buckets": {
       "dfs": 135,
       "predictions": 424,
       "props": 42,
       "fantasy": 29,
-      "engine": 2560,
+      "engine": 2564,
       "data-sources": 671,
       "arxiv-program": 1614
     },
     "5_downloads_dk_exports": [],
     "6_git_recent_commits": [
-      "08e594ec6 feat(engine,calibration,w12): Delivery 20 Wiring Order V2, learned CV weights, PIT/FDR/null gates, 26-layer packets, treecomp/VAEP/Parikh DFS & Sunday 360 artifacts",
-      "c54887b2d Merge remote-tracking branch 'origin/main' into feat/offer-economics",
-      "e39e00f41 feat(w12,engine,cron): wire Coaches Mind + Motif Nov 28 math map, 11-game Sunday/MNF sims & 6-axis sensitivity, sleep-window harmony & live-juice Stage-5 gates",
-      "227a9bd19 fix(ops): merge-games refuses a stubbed DB and runs on Windows",
-      "5684fa646 fix(board): one fixture, one pass when several markets were declined (C-176)",
-      "2273a1a0e fix(ncaaf): close Round-4 p_low_90 validation, naive now_utc & exact Benchmark-B temperature wiring",
-      "547aa256a fix(ncaaf): close Round-3 NaN readiness fail-open, exact US state geocoding & cap propagation",
-      "a0711ee1e fix(ncaaf): close Round-2 sport isolation, RPS validation, geocoding state & slate cap findings",
-      "8748cc079 fix(ncaaf): remediate Stage 2 red-team P0/P1 math, leakage, weather & quarantine findings",
-      "7b94fde60 chore(ops): read-only twin replay over a games export",
-      "5a06d3862 fix(game-identity): match LAFC to Los Angeles FC; never twin a TBA slot",
-      "474cb5dc4 fix(packages-checkout): remove unused ESLint error imports after fail-closed catch",
-      "a8bc335fb fix(packages-checkout): fail closed 503 on any prod CheckoutAttempt error and wire reconcileUnresolved",
-      "b99d4cb0c fix(stage1,redteam): anonymous CheckoutAttempt clientIntentId dedup, /ev EN-dash removal, rewards auth test & 7-root SKILL.md fix",
-      "bb2542e8a fix(storefront): one games count for one bundle; run the kickoff copy resolver on every pack card"
+      "b2cd65ba7 fix(jev): complete the compatibility layer so either auth path can run",
+      "7373b7a94 docs(strategy): CAR@TB MNF brief with the gate verdict per surface",
+      "6da73999d data(stage0): live venue, weather, officials and injury context for CAR@TB",
+      "b9bb9291b docs(ops): compaction-proof remote execution tracker with real state",
+      "f7913bef6 feat(odds): attach two-sided Pinnacle prices to unpriced board rows",
+      "2938461e4 data(stage1a): regenerate the 31-domain telemetry for CAR@TB",
+      "7a38276d3 fix(stage1a,jev,totals): run the real matchup; harden the certifier; jevkit shim",
+      "93bb17d90 fix(odds): live board converter path + keep unpriced rows",
+      "63e788385 fix(stage0): merge the materialised board instead of clobbering it",
+      "8389cb1e9 docs(ops): record guard results and the materialiser side effect",
+      "af9b4c682 docs(engine): publish the four audit reports (kickers, layers, roster gate, Week 12 grading)",
+      "bcaf37ea1 fix(stage5): a line with negative calibration skill cannot publish",
+      "299346082 feat(calibration): wire kicker families from pbp, scope the roster gate",
+      "297e1dd4c fix(stage5): fail closed when the fitness report itself raises",
+      "b1d08eeda docs(engine): evidence-derived quarter flag + arxiv research pass"
     ],
     "7_cron_registry_jobs_count": 0,
     "8_working_tree_verified": true

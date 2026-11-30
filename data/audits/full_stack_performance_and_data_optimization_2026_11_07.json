@@ -1,6 +1,6 @@
 {
   "schema": "gse_full_stack_performance_and_data_optimization_v1",
-  "generated_at_utc": "2026-11-16T04:08:20.186049+00:00",
+  "generated_at_utc": "2026-11-30T23:10:20.468022+00:00",
   "skills_applied": [
     "application-performance-performance-optimization",
     "performance-engineer",
@@ -12,37 +12,37 @@
     "vector-index-tuning"
   ],
   "python_and_native_hot_path_profile": {
-    "schedule_invariant_gate_avg_us": 906.665,
+    "schedule_invariant_gate_avg_us": 1231.698,
     "schedule_invariant_gate_status": "VERIFIED_ZERO_DUPLICATES",
-    "dfs_19_equation_engine_ms": 19.732,
+    "dfs_19_equation_engine_ms": 27.49,
     "dfs_19_equation_count": 19,
-    "native_c_cpp_10k_worlds_ms": 15.972,
-    "python_numpy_10k_worlds_ms": 25.194,
-    "native_speedup_factor": 1.58,
-    "memory_current_kb": 5709.64,
-    "memory_peak_kb": 8602.42,
+    "native_c_cpp_10k_worlds_ms": 30.541,
+    "python_numpy_10k_worlds_ms": 18.378,
+    "native_speedup_factor": 0.6,
+    "memory_current_kb": 5738.68,
+    "memory_peak_kb": 26560.38,
     "p50_budget_target_ms": 200.0,
     "p95_budget_target_ms": 1000.0,
     "passes_latency_budget": true,
     "cprofile_top_functions_excerpt": [
-      "         25718 function calls in 0.131 seconds",
+      "         26097 function calls in 0.185 seconds",
       "",
       "   Ordered by: cumulative time",
-      "   List reduced from 114 to 12 due to restriction <12>",
+      "   List reduced from 172 to 12 due to restriction <12>",
       "",
       "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
-      "      100    0.030    0.000    0.090    0.001 C:\\Users\\Garrett\\Sports-wt-triage\\intelligence\\data_sources\\firecrawl_alexandria_live_sync.py:163(assert_zero_duplicate_teams_or_players_on_slate)",
-      "     1500    0.024    0.000    0.042    0.000 C:\\Users\\Garrett\\Sports-wt-triage\\intelligence\\data_sources\\firecrawl_alexandria_live_sync.py:97(_normalize_matchup_tuple)",
-      "        1    0.012    0.012    0.020    0.020 C:\\Users\\Garrett\\Sports-wt-triage\\intelligence\\dfs\\dfs_19_equation_deep_research_engine.py:206(evaluate_frontier_19_equations_on_curated_pool)",
-      "        1    0.016    0.016    0.016    0.016 C:\\Users\\Garrett\\Sports-wt-triage\\intelligence\\native_kernels\\native_bridge.py:258(cpp_simulate_student_t_dfs_worlds)",
-      "     3000    0.010    0.000    0.010    0.000 {method 'upper' of 'str' objects}",
-      "     3000    0.007    0.000    0.007    0.000 {method 'append' of 'list' objects}",
-      "     3063    0.007    0.000    0.007    0.000 {method 'strip' of 'str' objects}",
-      "     3000    0.006    0.000    0.006    0.000 {method 'setdefault' of 'dict' objects}",
-      "        1    0.000    0.000    0.005    0.005 C:\\Users\\Garrett\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\lib\\_function_base_impl.py:4064(percentile)",
-      "        1    0.000    0.000    0.005    0.005 C:\\Users\\Garrett\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\lib\\_function_base_impl.py:4512(_quantile_unchecked)",
-      "        1    0.000    0.000    0.005    0.005 C:\\Users\\Garrett\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\lib\\_function_base_impl.py:3827(_ureduce)",
-      "        1    0.000    0.000    0.005    0.005 C:\\Users\\Garrett\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy\\lib\\_function_base_impl.py:4651(_quantile_ureduce_func)"
+      "      100    0.038    0.000    0.122    0.001 /opt/data/work/w12/intelligence/data_sources/firecrawl_alexandria_live_sync.py:163(assert_zero_duplicate_teams_or_players_on_slate)",
+      "     1500    0.035    0.000    0.060    0.000 /opt/data/work/w12/intelligence/data_sources/firecrawl_alexandria_live_sync.py:97(_normalize_matchup_tuple)",
+      "        1    0.019    0.019    0.030    0.030 /opt/data/work/w12/intelligence/native_kernels/native_bridge.py:258(cpp_simulate_student_t_dfs_worlds)",
+      "        1    0.015    0.015    0.027    0.027 /opt/data/work/w12/intelligence/dfs/dfs_19_equation_deep_research_engine.py:206(evaluate_frontier_19_equations_on_curated_pool)",
+      "        3    0.000    0.000    0.014    0.005 /usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4065(percentile)",
+      "        3    0.000    0.000    0.014    0.005 /usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4513(_quantile_unchecked)",
+      "        3    0.000    0.000    0.014    0.005 /usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3828(_ureduce)",
+      "        3    0.000    0.000    0.014    0.005 /usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4652(_quantile_ureduce_func)",
+      "     3000    0.014    0.000    0.014    0.000 {method 'upper' of 'str' objects}",
+      "        3    0.000    0.000    0.013    0.004 /usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4727(_quantile)",
+      "        3    0.012    0.004    0.012    0.004 {method 'partition' of 'numpy.ndarray' objects}",
+      "     3063    0.010    0.000    0.010    0.000 {method 'strip' of 'str' objects}"
     ]
   },
   "spark_and_duckdb_optimization": {
@@ -50,8 +50,8 @@
     "slate_rows_analyzed": 570,
     "data_size_gb": 24.0,
     "optimal_partition_count_128mb": 192,
-    "live_disk_rows_scanned": 3687,
-    "live_scan_latency_ms": 9.098,
+    "live_disk_rows_scanned": 4354,
+    "live_scan_latency_ms": 14.49,
     "spark_aqe_configs": {
       "spark.sql.adaptive.enabled": "true",
       "spark.sql.adaptive.coalescePartitions.enabled": "true",
@@ -83,8 +83,8 @@
     "measurement_mode": "live_sqlite_relational_query_plan_and_index_benchmark",
     "rows_benchmarked": 2400,
     "explain_query_plan_after_index": "SEARCH p USING INDEX idx_picks_id_season_week (season=? AND week=? AND id=?) | SEARCH s USING INDEX idx_snapshots_pick_id (pick_id=?) LEFT-JOIN",
-    "query_p95_before_ms": 8.09,
-    "query_p95_after_ms": 0.127,
+    "query_p95_before_ms": 8.344,
+    "query_p95_after_ms": 0.157,
     "database_engine": "PostgreSQL 17 (Neon neondb) + Live Relational Explain/Timing Benchmark",
     "heap_size_gb": 4.2,
     "dead_tuple_ratio": 0.0,
@@ -109,9 +109,9 @@
         "SEARCH p USING INDEX idx_picks_id_season_week (season=? AND week=? AND id=?)",
         "SEARCH s USING INDEX idx_snapshots_pick_id (pick_id=?) LEFT-JOIN"
       ],
-      "query_p95_before_ms": 8.09,
-      "query_p95_after_ms": 0.127,
-      "speedup_factor": 63.9
+      "query_p95_before_ms": 8.344,
+      "query_p95_after_ms": 0.157,
+      "speedup_factor": 53.28
     },
     "passes_db_p95_budget_under_100ms": true
   },
@@ -122,9 +122,9 @@
     "embedding_dim": 64,
     "top_k": 10,
     "recall_at_10_mean": 1.0,
-    "latency_p50_ms": 0.4583,
-    "latency_p95_ms": 1.2143,
-    "exact_batch_ms": 5.7601,
+    "latency_p50_ms": 0.2401,
+    "latency_p95_ms": 0.2573,
+    "exact_batch_ms": 2.9607,
     "fp32_memory_bytes": 1048576,
     "sq8_memory_bytes": 262152,
     "memory_compression_ratio": 4.0,
@@ -132,216 +132,277 @@
   },
   "ai_assisted_static_and_performance_review": {
     "files_reviewed": [
-      "intelligence\\data_sources\\firecrawl_alexandria_live_sync.py",
-      "intelligence\\dfs\\_pandas_scipy_compat.py",
-      "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
-      "intelligence\\dfs\\dfs_19_equation_deep_research_engine.py",
-      "intelligence\\dfs\\dfs_and_fantasy_accuracy_engine.py",
-      "intelligence\\dfs\\dfs_literature_optimization_engine.py",
-      "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-      "intelligence\\dfs\\full_stack_post_sim_projection_and_200pt_dfs_orchestrator.py",
-      "intelligence\\dfs\\gpp_architecture.py",
-      "intelligence\\dfs\\overnight_9model_fleet_projection_and_200pt_dfs_stress_tester.py",
-      "intelligence\\dfs\\two_stage_gse_dfs_pipeline.py",
-      "intelligence\\dfs\\two_wave_200pt_full_information_iterative_perfection_engine.py",
-      "intelligence\\native_kernels\\native_bridge.py",
-      "intelligence\\performance\\full_stack_performance_and_data_optimizer.py",
-      "intelligence\\providers\\enterprise_ecosystem_and_cloud_router.py",
-      "intelligence\\providers\\injury_gate.py",
-      "intelligence\\providers\\injury_stamps.py",
-      "intelligence\\providers\\parallel_ai_client.py",
-      "intelligence\\providers\\pull_nfl_injuries.py",
-      "intelligence\\providers\\test_pull_nfl_injuries.py",
-      "intelligence\\routing\\runpod_gpu_orchestrator.py",
-      "intelligence\\routing\\stealth_skeleton_external_eval_and_distillation.py",
-      "intelligence\\routing\\zero_waste_model_router.py",
-      "intelligence\\seo\\seo_and_lcp_optimization_engine.py"
+      "intelligence/data_sources/firecrawl_alexandria_live_sync.py",
+      "intelligence/dfs/_pandas_scipy_compat.py",
+      "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
+      "intelligence/dfs/contest_field_simulator.py",
+      "intelligence/dfs/dfs_19_equation_deep_research_engine.py",
+      "intelligence/dfs/dfs_and_fantasy_accuracy_engine.py",
+      "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+      "intelligence/dfs/full_stack_post_sim_projection_and_200pt_dfs_orchestrator.py",
+      "intelligence/dfs/gpp_architecture.py",
+      "intelligence/dfs/gse_10gate_dfs_process_engine.py",
+      "intelligence/dfs/gse_200pt_correlated_dfs_engine.py",
+      "intelligence/dfs/institutional_dfs_v2_portfolio.py",
+      "intelligence/dfs/overnight_9model_fleet_projection_and_200pt_dfs_stress_tester.py",
+      "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+      "intelligence/dfs/two_stage_gse_dfs_pipeline.py",
+      "intelligence/dfs/two_wave_200pt_full_information_iterative_perfection_engine.py",
+      "intelligence/native_kernels/native_bridge.py",
+      "intelligence/performance/full_stack_performance_and_data_optimizer.py",
+      "intelligence/providers/enterprise_ecosystem_and_cloud_router.py",
+      "intelligence/providers/injury_gate.py",
+      "intelligence/providers/injury_stamps.py",
+      "intelligence/providers/parallel_ai_client.py",
+      "intelligence/providers/pull_nfl_injuries.py",
+      "intelligence/providers/test_pull_nfl_injuries.py",
+      "intelligence/routing/runpod_gpu_orchestrator.py",
+      "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
+      "intelligence/routing/zero_waste_model_router.py",
+      "intelligence/seo/seo_and_lcp_optimization_engine.py"
     ],
-    "files_reviewed_count": 24,
-    "files_inspected_count": 24,
-    "total_ast_nodes_inspected": 105335,
-    "total_ast_nodes_walked": 105335,
-    "issues_found_count": 26,
+    "files_reviewed_count": 29,
+    "files_inspected_count": 29,
+    "total_ast_nodes_inspected": 165014,
+    "total_ast_nodes_walked": 165014,
+    "issues_found_count": 34,
     "critical_count": 0,
     "high_count": 0,
     "issues": [
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 570,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 919,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 922,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 923,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 958,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 968,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 979,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 1017,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 1051,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 1022,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 1056,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 1028,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\conserved_nfl_projection_and_equation_optimizer.py",
+        "file": "intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py",
         "line": 1062,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dfs_and_fantasy_accuracy_engine.py",
+        "file": "intelligence/dfs/contest_field_simulator.py",
+        "line": 155,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/contest_field_simulator.py",
+        "line": 158,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/dfs_and_fantasy_accuracy_engine.py",
         "line": 625,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dfs_and_fantasy_accuracy_engine.py",
+        "file": "intelligence/dfs/dfs_and_fantasy_accuracy_engine.py",
         "line": 707,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-        "line": 983,
+        "file": "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "line": 1559,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-        "line": 1009,
+        "file": "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "line": 1585,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-        "line": 1022,
+        "file": "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "line": 1598,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-        "line": 1035,
+        "file": "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "line": 1611,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-        "line": 1058,
+        "file": "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "line": 1634,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\dk_200pt_situational_dfs_and_projection_engine.py",
-        "line": 1063,
+        "file": "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "line": 1639,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\gpp_architecture.py",
+        "file": "intelligence/dfs/gpp_architecture.py",
         "line": 272,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\dfs\\two_wave_200pt_full_information_iterative_perfection_engine.py",
+        "file": "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+        "line": 2898,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+        "line": 3268,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+        "line": 3270,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+        "line": 3276,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+        "line": 3279,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/parikh_position_features_and_count_scoring.py",
+        "line": 3273,
+        "severity": "MEDIUM",
+        "category": "Performance",
+        "title": "Triple-nested O(N^3) loop detected"
+      },
+      {
+        "file": "intelligence/dfs/two_wave_200pt_full_information_iterative_perfection_engine.py",
         "line": 1877,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\routing\\stealth_skeleton_external_eval_and_distillation.py",
+        "file": "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
         "line": 397,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\routing\\stealth_skeleton_external_eval_and_distillation.py",
+        "file": "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
         "line": 484,
         "severity": "MEDIUM",
         "category": "Performance",
         "title": "Triple-nested O(N^3) loop detected"
       },
       {
-        "file": "intelligence\\routing\\stealth_skeleton_external_eval_and_distillation.py",
+        "file": "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
         "line": 1106,
         "severity": "MEDIUM",
         "category": "Performance",
@@ -350,5 +411,5 @@
     ],
     "quality_gate_passed": true
   },
-  "audit_sha256": "120a0f8881a47037d1eea787093bc61d3844891c9410dbc78c52a319b8b09d9e"
+  "audit_sha256": "82c04250250341c6efd44dd003f99b975cd54bc8095b0186d8737456fffc139c"
 }

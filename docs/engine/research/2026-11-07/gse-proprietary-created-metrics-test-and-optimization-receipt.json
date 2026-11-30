@@ -299,9 +299,9 @@
   },
   "vectorized_execution_benchmark": {
     "states_evaluated": 10000,
-    "scalar_loop_ms_per_10k": 46.986,
-    "vectorized_numpy_ms_per_10k": 0.217,
-    "vectorized_speedup_x": 216.39
+    "scalar_loop_ms_per_10k": 48.98,
+    "vectorized_numpy_ms_per_10k": 0.188,
+    "vectorized_speedup_x": 260.09
   },
   "metrics_catalog_and_optimized_weights": [
     {
@@ -833,5 +833,5 @@
       "weight_delta_vs_equal": -0.02834
     }
   ],
-  "elapsed_ms": 51.41
+  "elapsed_ms": 44.41
 }
