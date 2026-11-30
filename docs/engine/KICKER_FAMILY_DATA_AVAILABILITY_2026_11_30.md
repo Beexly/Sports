@@ -208,3 +208,17 @@ python3 docs/engine/kicker_walkforward.py    # Tier B: 204/family + Platt fit
 
 Artifacts (from the run): `kicker_oos.json` (Tier A obs), `kicker_walkforward.json` (Tier B fits),
 `kicker_wf_{fg_made,xp_made,kicking_points}.csv` (row-level Tier B observations).
+
+### 8. Independent re-verification of the wiring (red team, post-implementation)
+
+After the three tables and aliases were wired, the extraction was re-checked end to end against
+`data/engine/prop_calibration_boxscores/*.json` by joining on week + kicking team and comparing
+`FG`/`XP`/`PTS`:
+
+* **52 of 52 kicker-rows match exactly** across the weeks the pbp frame covers (weeks 9-10).
+* The remaining 26 rows are all week 11-12 and miss only because `pbp_2026_w1_w10.parquet` stops at
+  week 10 — not a parsing error. Anyone extending the eval window past week 10 must land a week 11-12
+  pbp first, or kicker counts silently read zero there.
+* Note for joiners: pbp carries abbreviated `kicker_player_name` (`C.Dicker`), while
+  `stats_player_week` and ESPN boxscores carry full names — join on `player_id` or on team+week,
+  never on name.

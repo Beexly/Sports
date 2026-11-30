@@ -60,6 +60,49 @@ if HERMES_JEV_PATH.exists() and str(HERMES_JEV_PATH) not in sys.path:
 
 from jevkit import client as jev_client  # noqa: E402
 
+# Two jevkit generations are in circulation: the repo's expects module-level *builders*
+# (choice/noul return a question spec, ask performs the call), while the published package
+# exposes them as Client methods that perform calls and return Answer objects. Adapt
+# rather than pin - the spec shape is the documented contract the rest of this file uses.
+if not hasattr(jev_client, "choice") and hasattr(jev_client, "Client"):
+    _jev_compat_client = jev_client.Client()
+
+    def _jev_choice(name: str, instructions: Any, options: Any = None, **_kw: Any) -> dict[str, Any]:
+        """Emit BOTH shapes: the Decisions-API oracle validates `criteria` (a mapping with
+        >=2 entries), while the direct jevkit client takes `options`. Sending only one made
+        every fallback call die with 'choice needs >=2 options'."""
+        opts = options if options is not None else instructions
+        criteria = dict(opts) if isinstance(opts, dict) else {str(_o): str(_o) for _o in (opts or [])}
+        return {
+            "type": "choice",
+            "instructions": str(name),
+            "criteria": criteria,
+            "options": list(criteria.keys()),
+        }
+
+    def _jev_noul(statement: str, criteria: Any = None, **_kw: Any) -> dict[str, Any]:
+        # A noul takes no criteria in the oracle's contract.
+        return {"type": "noul", "instructions": str(statement)}
+
+    def _jev_ask(payload: Any, questions: dict[str, Any], model: str | None = None,
+                 timeout: float = 30.0, retries: int = 1) -> dict[str, Any]:
+        if not _jev_compat_client.api_key:
+            # "no_key" is the token this file's retry loop matches to switch to the
+            # Decisions API, so raise with it rather than a bare auth error.
+            raise RuntimeError("no_key: OPENROUTER_API_KEY not set for direct jevkit")
+        if model:
+            _jev_compat_client.model = model
+        import json as _json
+
+        out = _jev_compat_client.decide(questions, state=_json.dumps(payload, default=str), timeout=int(timeout))
+        if isinstance(out, dict):
+            out.setdefault("model", model)
+        return out
+
+    jev_client.choice = _jev_choice
+    jev_client.noul = _jev_noul
+    jev_client.ask = _jev_ask
+
 _OPS = str(Path(__file__).resolve().parent)
 if _OPS not in sys.path:
     sys.path.insert(0, _OPS)

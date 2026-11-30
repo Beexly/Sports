@@ -803,18 +803,29 @@ def _resolve_totals_calibration(
         failed.append("not_out_of_sample")
     if not bool(doc.get("roof_conditioned")):
         failed.append("not_roof_conditioned")
-    n_weeks = doc.get("n_weeks")
-    if n_weeks is None or float(n_weeks) < float(TOTALS_CALIBRATION_CERTIFICATION["min_distinct_weeks"]):
+    def _num(value: Any) -> float | None:
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return None
+
+    n_weeks, mae, bias = _num(doc.get("n_weeks")), _num(doc.get("mae_after")), _num(doc.get("mean_bias_after"))
+    if n_weeks is None or n_weeks < float(TOTALS_CALIBRATION_CERTIFICATION["min_distinct_weeks"]):
         failed.append("insufficient_distinct_weeks")
-    mae = doc.get("mae_after")
-    if mae is None or float(mae) > float(TOTALS_CALIBRATION_CERTIFICATION["max_oos_mae"]):
+    if mae is None or mae > float(TOTALS_CALIBRATION_CERTIFICATION["max_oos_mae"]):
         failed.append("oos_mae_above_threshold")
-    bias = doc.get("mean_bias_after")
-    if bias is None or abs(float(bias)) > float(TOTALS_CALIBRATION_CERTIFICATION["max_abs_mean_bias"]):
+    if bias is None or abs(bias) > float(TOTALS_CALIBRATION_CERTIFICATION["max_abs_mean_bias"]):
         failed.append("oos_mean_bias_above_threshold")
     corr = doc.get("recommended_correction")
     if corr is None:
         failed.append("no_recommended_correction")
+    else:
+        try:
+            float(corr)
+        except (TypeError, ValueError):
+            failed.append("correction_not_numeric")
+            corr = None
+            receipt["artifact"]["correction_unparsed"] = doc.get("recommended_correction")
 
     if failed:
         receipt["reason"] = "TOTALS_CALIBRATION_NOT_CERTIFIED: " + ",".join(failed)
@@ -3204,7 +3215,7 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
     py_domains_path = REPO_ROOT / "data" / "engine" / "tnf_jax_bal_python_31_domains_telemetry_2026_11_05.json"
     if not globals().get("_PY_DOMAINS_EXECUTED_IN_PROCESS", False) or not py_domains_path.is_file():
         from scripts.ops.run_python_25_intelligence_domains import main as run_py_domains_main
-        run_py_domains_main()
+        run_py_domains_main(away=away, home=home)
         globals()["_PY_DOMAINS_EXECUTED_IN_PROCESS"] = True
     py_domains_telemetry = (
         json.loads(py_domains_path.read_text(encoding="utf-8"))

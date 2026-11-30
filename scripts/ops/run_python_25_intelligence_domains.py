@@ -411,11 +411,17 @@ def _sanitize_json(obj: Any) -> Any:
     return obj
 
 
-def main() -> int:
+def main(away: str = "JAX", home: str = "BAL") -> int:
+    """Run the 31 domains for a matchup.
+
+    `away`/`home` used to be hardcoded to JAX/BAL here while every inner function
+    accepted them, so any non-JAX/BAL game ran Stage 1A against the wrong two teams
+    (run_all_31_datasets filters to `away`/`home` at lines 66 and 100).
+    """
     pbp_df = _load_pbp_2026_df()
-    datasets_report = run_all_31_datasets("JAX", "BAL")
-    coaching_deep = run_all_coaching_physics_and_signal_functions(pbp_df, "JAX", "BAL")
-    intel_domains = run_all_31_intelligence_subpackages("JAX", "BAL")
+    datasets_report = run_all_31_datasets(away, home)
+    coaching_deep = run_all_coaching_physics_and_signal_functions(pbp_df, away, home)
+    intel_domains = run_all_31_intelligence_subpackages(away, home)
 
     payload = _sanitize_json({
         "schema_version": "gse_python_intelligence_and_datasets_v2.1",
