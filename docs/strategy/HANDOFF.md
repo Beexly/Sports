@@ -5,7 +5,6 @@ next role must do.
 
 ---
 
-<<<<<<< Updated upstream
 ## 2026-11-30 (Brier decomposition implemented; the word "temperature" is a trap)
 
 - **What changed**:
@@ -202,26 +201,6 @@ next role must do.
   - Did NOT run `git commit` or merge `PR #1311` (`w2-s02` runs full build/guardrails next, and `w3-s01` handles commit/push).
 - **Next role must do**:
   - Complete `w2-s02` full production web build & guardrails, then `w3-s01` branch push and `/api/health` check without merging to `main` without Motif.
-=======
-## 2026-11-30 (Murphy decomposition honest; 'temperature' trap documented; Stage 5 integrity fixed)
-
-- **What changed**:
-  - `intelligence/kernels/brier_decomposition.py`: Brier decomposition transcribed from `rbrier.pdf` pp.5-6 (Brier 1950, Murphy 1973, Spiegelhalter 1986, Goldstein 1996). Reliability, Murphy resolution, uncertainty, Sanders resolution, reliability-in-the-large, forecast variance, minimum/excess forecast variance, twice outcome covariance, Spiegelhalter z/p, ROC area by Mann-Whitney. 10 tests pass.
-  - **The algebra the textbook binned identity omits**: `Brier = Rel - Res + Unc` is only exact when every bin holds one forecast value. With equal-count bins two more terms are required: `+ Var_within(f) - 2 Cov_within(d,f)`. Measuring both closes the identity to **exactly 0.00e+00** on the 272 real pairs; a test fails if either term is removed. My first attempt dropped covariance and left a 2.5e-3 residual.
-  - **The real finding: "temperature" is three incompatible things** sharing the name:
-    - linear center shrink   0.5 + k(p-0.5)          Brier 0.2300   <- what GSE uses
-    - logit multiplier       sigmoid(k*logit(p))     Brier 0.2303
-    - logit divisor          sigmoid(logit(p)/k)     Brier 0.2736   <- textbook reading
-    At k=0.55 they diverge by up to **0.2666 in probability**. At p_raw=0.2: 0.335 / 0.318 / 0.074. Using the divisor costs **0.0435 Brier** and sharpens a model that needs softening. Both artifacts and the builder now carry `temperature_semantics` plus an explicit formula.
-  - **Correction to myself**: I first reported the optimum at k=0.43 under the wrong convention. Under the correct linear semantics the optimum is 0.548 with a 0.0000 gain over stored 0.55 — the fitted value was already right; 0.43 was an artifact of the wrong parameterization.
-  - **Diagnostic on the model**: Brier 0.2433 = Rel 0.0227 - Res 0.0240 + Unc 0.2461 + 0.00101 - 0.00254. AUC 0.646, Resolution 0.024. Both AUC and resolution are invariant under any monotone map, so the calibration map can only ever fix reliability. There is real ranking skill (0.646 vs 0.5) with material calibration cost. Raising the ceiling means better features, not a better map.
-  - **Stage 5 integrity fix**: The live BK-572 Murphy decomposition call derived "outcomes" from the model's own probability (`post_sim_prob >= 0.52`), making the Brier score circular and artificially good. Fixed to use real settled pairs from `_prop_calibration_pairs()` (272 pairs with p_raw and y from actual outcomes). When no settled outcomes exist (pregame), emits an honest `UNAVAILABLE_PREGAME` sentinel instead of a fabricated decomposition.
-  - **Real decomposition on 272 pairs**: Brier 0.2433, Reliability 0.0206, Resolution 0.0236, Uncertainty 0.2461, skill 2.66% vs coin baseline. Exposes severe low-end miscalibration (p=7% -> actual 25%) and high-end overconfidence (p=89% -> actual 78%).
-- **Next role must do**:
-  - Read `temperature_semantics` before applying any calibration value from an artifact.
-  - Report the decomposition alongside plain Brier in every calibration run, so a reliability improvement is never confused with a resolution improvement.
-  - Never emit a Murphy decomposition on fabricated labels — either use real settled data or report UNAVAILABLE.
->>>>>>> Stashed changes
 
 ---
 

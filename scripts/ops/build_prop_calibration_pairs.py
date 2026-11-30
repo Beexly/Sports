@@ -96,11 +96,34 @@ def logloss(ps, ys):
 def main() -> int:
     pairs: list[dict] = []
     used = 0
+    
+    # Discover all games
+    game_map = discover_games()
+    print(f"[pairs] Discovered {len(game_map)} games from dossier files")
+    
     for dossier in sorted(REPO_ROOT.glob("data/engine/connected_workflow_dossier_*_week*.json")):
         stem = dossier.stem
-        tag = "_".join(stem.split("_")[-3:-1]).lower()
-        ev = GAME_EVENTS.get(tag)
+        parts = stem.split("_")
+        if len(parts) < 5:
+            continue
+        # Find "week" index
+        week_idx = None
+        for i, p in enumerate(parts):
+            if p.startswith("week"):
+                week_idx = i
+                break
+        if week_idx is None or week_idx < 4:
+            print(f"[pairs] SKIP {stem}: no week marker")
+            continue
+        tag_parts = parts[3:week_idx]
+        if len(tag_parts) < 2:
+            print(f"[pairs] SKIP {stem}: insufficient tag parts")
+            continue
+        tag = "_".join(tag_parts).lower()
+        
+        ev = game_map.get(tag)
         if not ev:
+            print(f"[pairs] SKIP {tag}: no boxscore match")
             continue
         boxscores = box(ev)
         if not boxscores:
@@ -207,6 +230,50 @@ def main() -> int:
     print(f"[pairs] brier raw={raw_brier:.4f} -> temp={cal_brier:.4f} | logloss {logloss(pr, ys):.4f} -> {best_ll:.4f}")
     print(f"[pairs] wrote {PAIRS.relative_to(REPO_ROOT)} and updated {MAP.relative_to(REPO_ROOT)}")
     return 0
+
+
+def discover_games() -> dict[str, str]:
+    """Map dossier tags to ESPN game IDs by matching team abbreviations in boxscores."""
+    dossiers = sorted(REPO_ROOT.glob("data/engine/connected_workflow_dossier_*_week*.json"))
+    boxscores = {p.stem: p for p in CACHE.glob("*.json")}
+    result: dict[str, str] = {}
+    for dossier in dossiers:
+        stem = dossier.stem
+        parts = stem.split("_")
+        if len(parts) < 5:
+            continue
+        # Find "week" index
+        week_idx = None
+        for i, p in enumerate(parts):
+            if p.startswith("week"):
+                week_idx = i
+                break
+        if week_idx is None or week_idx < 4:
+            continue
+        # Tag parts are between "dossier" (idx 2) and "week"
+        tag_parts = parts[3:week_idx]
+        if len(tag_parts) < 2:
+            continue
+        tag = "_".join(tag_parts).lower()
+        away_abbr = tag_parts[-2].upper()
+        home_abbr = tag_parts[-1].upper()
+        for box_id, box_path in boxscores.items():
+            try:
+                d = json.load(open(box_path))
+                header = d.get("header", {})
+                comps = header.get("competitions", [{}])
+                if comps:
+                    comp = comps[0]
+                    competitors = comp.get("competitors", [])
+                    if len(competitors) >= 2:
+                        away_team = competitors[1].get("team", {}).get("abbreviation", "")
+                        home_team = competitors[0].get("team", {}).get("abbreviation", "")
+                        if away_team == away_abbr and home_team == home_abbr:
+                            result[tag] = box_id
+                            break
+            except Exception:
+                continue
+    return result
 
 
 if __name__ == "__main__":

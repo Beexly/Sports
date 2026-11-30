@@ -1,6 +1,6 @@
 {
  "schema": "gse_prop_calibration_map_v1",
- "generated_at_utc": "2026-11-30T00:21:07.864772+00:00",
+ "generated_at_utc": "2026-11-30T18:57:17.774502+00:00",
  "source": "connected_workflow_dossier athlete_post_sim_projections vs ESPN box scores",
  "games_used": 39,
  "player_projections_matched": 982,
@@ -111,11 +111,11 @@
   "corrected_sd": "model_sd * dispersion_ratio",
   "rule": "never publish a prop whose calibrated edge is below the family floor; recompute p_over with the corrected mean and sd instead of the raw normal"
  },
- "probability_temperature": 0.55,
+ "probability_temperature": 0.3,
  "calibration_pairs_path": "data\\engine\\prop_calibration_pairs_2026.json",
- "calibration_pairs_n": 272,
- "raw_brier": 0.2433,
- "temperature_brier": 0.23,
+ "calibration_pairs_n": 1470,
+ "raw_brier": 0.2708,
+ "temperature_brier": 0.2477,
  "probability_temperature_semantics": "linear_center_shrink",
  "probability_temperature_formula": "p_cal = 0.5 + k * (p_raw - 0.5)"
 }
