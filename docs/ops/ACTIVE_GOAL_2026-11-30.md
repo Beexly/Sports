@@ -131,7 +131,15 @@
 
 ---
 
-**Last Updated:** 2026-11-30T13:20:00Z  
-**Status:** Phase 3 mostly complete (Fixes #1,3,4,5 code done; Fix #2 analysis done). Phase 4 complete — CAR@TB pregame audit done, tests passing, committed (6999cf0ac), pushed to origin. Phase 5 pending post-game verification.
+**Last Updated:** 2026-11-30T14:00:00Z  
+**Status:** Phase 3 substantially complete:
+- Fix #1 ✅: 1470 pairs, k=0.3, Brier 0.2477
+- Fix #2 ✅: Totals calibration (+11.9), MAE 15.7→11.2 — CAUTION: 11 games only
+- Fix #3 ✅: Corpus gate + Board-age fitness gate in Stage 5
+- Fix #4 ✅: JEV coupler verified (CAR@TB 168 snaps)
+- Fix #5 ✅ Code: v5.3.0→v5.3.1, parity test 2/2 (deployed emitter unknown)
+- Phase 4 ✅: CAR@TB pregame audit complete, committed, pushed
 
-**Next Action:** Wait for CAR@TB game result, then Phase 5 verification.
+Phase 5 pending: post-CAR@TB game verification.
+
+**Next Action:** Wait for CAR@TB result, run Phase 5 verification.
