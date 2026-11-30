@@ -81,12 +81,12 @@ Receipt: data/audits/mnf_car_tb_gate_replay_2026_11_30.json.
 | `pytest` on the three new suite files | 27 passed, 3 skipped |
 | Totals artifact replay / card replay | `data/audits/mnf_car_tb_gate_replay_2026_11_30.json` |
 
-**Known side effect, worth knowing before you run it:** the dossier guard calls
-`load_stage0_game_roster_and_board_allowlist`, which re-materialises `data/engine/*_dk_full_board_*.json`
-and the `.ua/` graph artifacts — 44 files dirtied on a clean tree. Those regenerated boards are *poorer*
-than the committed ones (CAR@TB: `props_count` 170 -> 78, loses `game_lines`, `event_id`, `kickoff_utc`,
-`priced_props_count`), so restoring them to HEAD after a guard run is the current convention rather than
-committing the churn. That regression in the materialiser is itself an open item.
+**Previously a side effect, now fixed:** the guard calls `load_stage0_game_roster_and_board_allowlist`, which
+re-materialised `data/engine/*_dk_full_board_*.json` from scratch — dropping `game_lines`, `event_id`,
+`kickoff_utc` and `price_provenance` and cutting CAR@TB from 170 props to 78, all unpriced. It now merges
+onto the board on disk and keeps the wider prop set, so a full guard run leaves the tree clean of artifact
+churn (verified: 0 modified board files after a passing run, and the CAR@TB board still reports
+`props_count 170` with `game_lines` intact).
 
 **Dependency hazard:** a loop that `pip install`s whatever module name is missing installed a PyPI package
 literally called `evaluation` (0.0.2, unrelated author) which shadowed the repo's own `evaluation/`
