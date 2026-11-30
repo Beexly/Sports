@@ -218,6 +218,78 @@ def canon_coverage() -> list[dict]:
     return rows
 
 
+CONTRACT_LATEST: dict[str, Path] = {}
+
+
+def validate_contracts() -> list[dict]:
+    """Runtime schema validation for the four written data contracts.
+
+    The canon has carried `de_data_contracts` as a doc-only pointer since the
+    first extraction pass. A contract nobody executes is a wish. This walks the
+    real artifacts the pipelines emit and fails when an emitter drops a field, so
+    a reader that trusts the contract breaks in CI instead of in production.
+
+    Every check is offline: no network, no database, no fixture invented to make
+    a test pass. If an artifact is absent the result is `warn`, never `pass`.
+    """
+    checks: list[tuple[str, str, list[str], str | None, list[str]]] = [
+        # name, glob, required top-level keys, list key, required keys per list item
+        ("board_artifact", "data/engine/*_dk_live_board.json",
+         ["schema", "fetched_at_utc", "event", "game_lines", "props_count", "props"], "props",
+         ["athlete", "market", "line", "has_price"]),
+        ("calibration_pairs", "data/engine/prop_calibration_pairs_2026.json",
+         ["schema", "n_pairs", "pairs", "temperature"], "pairs", ["p_raw", "y", "line", "stat"]),
+        ("corpus_primitives", "data/corpus/data_engineering_primitives_2026.json",
+         ["schema", "count", "primitives"], "primitives", ["id", "layer", "severity"]),
+        ("card_to_picks", "data/audits/full_workflow/*.json",
+         ["matchup", "stage5_360_conjunction_gate"], "stage5_360_conjunction_gate", []),
+    ]
+    rows: list[dict] = []
+    for name, pattern, required, list_key, item_required in checks:
+        found = sorted(REPO_ROOT_LOCAL.glob(pattern))
+        if not found:
+            rows.append({"contract": name, "status": "warn", "detail": f"no artifact matching {pattern}"})
+            continue
+        path = found[-1]
+        CONTRACT_LATEST[name] = path
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            rows.append({"contract": name, "status": "fail", "detail": f"{path.name}: {type(exc).__name__}: {exc}"})
+            continue
+        if not isinstance(doc, dict):
+            rows.append({"contract": name, "status": "fail",
+                         "detail": f"{path.name}: top level is {type(doc).__name__}, expected object"})
+            continue
+        missing = [k for k in required if k not in doc]
+        detail = path.name
+        status = "pass"
+        if missing:
+            status = "fail"
+            detail += f" missing {missing}"
+        else:
+            items = doc.get(list_key)
+            if isinstance(items, list) and item_required:
+                bad = sum(
+                    1 for it in items
+                    if not isinstance(it, dict) or any(k not in it for k in item_required)
+                )
+                if bad:
+                    status = "fail"
+                    detail += f" {bad}/{len(items)} {list_key} items missing {item_required}"
+                else:
+                    detail += f" {len(items)} {list_key} ok"
+            # Declared-count assertions. A file claiming n_pairs 1080 while holding
+            # 1079 pairs is a lie the reader would inherit silently.
+            declared = {"props": "props_count", "pairs": "n_pairs", "primitives": "count"}.get(list_key)
+            if declared and declared in doc and isinstance(doc.get(list_key), list):
+                if int(doc[declared]) != len(doc[list_key]):
+                    status = "fail"
+                    detail += f" | {declared}={doc[declared]} but len({list_key})={len(doc[list_key])}"
+        rows.append({"contract": name, "status": status, "detail": detail, "path": str(path)})
+    return rows
+
+
 def run_sql(branch: str, sql: str) -> tuple[bool, Any, str]:
     """Run SQL through neon psql.
 
@@ -308,9 +380,19 @@ def main() -> int:
     for c in missing[:10]:
         print(f"    [WARN ] {c['primitive']:34s} {c['layer']:11s} -> {str(c['token'])[:50]}")
 
+    contracts = validate_contracts()
+    print("")
+    print(f"  [CONTRACT] {len(contracts)} artifact contracts validated at runtime")
+    for c in contracts:
+        tag = {"pass": "PASS ", "warn": "WARN ", "fail": "FAIL "}[c["status"]]
+        print(f"    [{tag}] {c['contract']:20s} {c['detail'][:120]}")
+        if c["status"] == "fail":
+            failures += 1
+
     payload = {
         "schema": "gse_data_tests_v1",
         "canon_coverage": {"total": len(cov), "missing": len(missing), "rows": cov},
+        "contracts": contracts,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "branch": args.branch,
         "total": len(TESTS),

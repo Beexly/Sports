@@ -5,6 +5,26 @@ next role must do.
 
 ---
 
+## 2026-11-30 (contracts now execute; Downloads inventoried)
+
+- **What changed**:
+  - `scripts/data/gse_data_tests.py` gains `validate_contracts()`: offline runtime validation of the four written contracts (board artifact, calibration pairs, corpus primitives, card->picks). Fails on a missing key, a bad list item, or a declared count that disagrees with the list length. Wired into the report and the JSON payload.
+  - `scripts/corpus/index_downloads_pdfs.py` (new): hashes, pages, estimated words, duplicate clusters and topic routing for every PDF in Downloads.
+  - `scripts/corpus/extract_pdf_digest.py` (new): per-PDF digest with metadata, outline, font-size headings, equation-like lines and table captions, all page-citable, capped so a 1000-page book stays cheap to read.
+- **What it immediately caught**:
+  - The board contract documented `player` but the emitter writes `athlete`; the calibration contract documented `p`/`outcome` but the emitter writes `p_raw`/`y`. Both were invisible until the validator ran, and either would have produced a silent zero-row join for any reader trusting the doc. Documented names corrected to the emitted shape.
+  - This is the `de_data_contracts` canon gap closed: the contract is now executed, not described.
+- **Downloads inventory (measured, not estimated)**:
+  - 368 PDFs, 335 unique, 33 byte-identical duplicates across 23 clusters (Armstrong x3, Miller sports analytics x5 including one mislabelled `miller_sports_analytics_sample.pdf`, Chen x4, Match Quarters x3).
+  - 17,272,544 estimated words. **Zero files lack a text layer**, so no OCR is needed anywhere in this folder.
+  - 9 are truncated previews, not full books.
+  - Topic split: 223 other, 36 nfl_tracking, 20 sports_analytics, 19 probability_stats, 10 ml_datascience, 9 dfs_optimisation, 6 forecasting, 5 qualitative, 3 physics_other, 3 gse_own_artifact, 1 betting_market.
+- **Next role must do**:
+  - Curate primitives from the digests by topic, not by file, and cite page numbers from the digest.
+  - Treat 17.3M words as a library to query, never as a block to ingest; extraction is targeted.
+
+---
+
 ## 2026-11-30 (Phase 3.2 closed: the warehouse cannot break the n=358 floor)
 
 - **What changed**:
