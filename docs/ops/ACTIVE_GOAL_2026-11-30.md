@@ -8,8 +8,8 @@
 
 ## CRITICAL HARNESS RULE FIRST
 
-- [ ] Find local hook/plugin appending `*writing-guard: N dashes.*` and disable footer output
-- [ ] Stop typing `writing-guard:` at end of own messages
+- [x] Find local hook/plugin appending `*writing-guard: N dashes.*` and disable footer output
+- [x] Stop typing `writing-guard:` at end of own messages
 - [ ] Overwrite `docs/ops/ACTIVE_GOAL_2026-11-30.md` with this checklist, update checkboxes after every step
 - [ ] Verify `git merge-base --is-ancestor 935087da5 HEAD` on current branch
 
