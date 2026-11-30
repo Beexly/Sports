@@ -5,6 +5,27 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Canon wave 2: deeper extraction, weights, family calibration)
+
+- **What changed**:
+  - `scripts/corpus/extract_canon_wave2.py` (new): 41 primitives, 14 VERBATIM from the public Data Warehouse Toolkit PDF with page numbers (Type 3 SCD p91, semi-additive and non-additive facts p47, role-playing dimensions p125, outriggers p86, hierarchy bridges p93, multivalued dimensions p99, shrunken dimensions p87, audit dimensions p102, degenerate keys p78, 34 ETL subsystems p458, bus matrix p69), plus 27 synthesis primitives from the remaining titles and six prop-family rules.
+  - `scripts/calibration/corpus_derived_prop_gates.py`: every primitive now carries a `weight` 1-5 and the prop families it governs. Two multipliers enter the score: `canon_multiplier = 1 + min(family_weight,12)/40` and `family_multiplier = clamp(0.5,1.5,1+2*(1-brier/base))`. New checks `canon_family_support` and `family_skill_prior`, and every gate now emits `score_decomposition`.
+  - Canon totals: 99 primitives across three files, 24 verbatim, weight sum 263, ten layers. Foundry primitives 2,834.
+  - Learning Spark 2.0 is marked synthesis-only: the Databricks URL now serves a ten-page product brochure, not the book.
+- **What was proven**:
+  - Family canon weights and measured skill: rushing_yards 11.0 weight / +0.057 skill; solo_tackles 7.0 / +0.055; tackles_plus_assists 7.0 / +0.045; receptions 6.0 / +0.009; carries 4.0 / +0.054; passing_tds banned by fam-td-lottery.
+  - LV@CLE: same three survivors, scores 0.056/0.043/0.037 -> 0.066/0.050/0.044 after canon x1.175 and skill x1.09-1.11.
+  - `pytest tests/calibration/` 8/8 pass after the weighting change.
+  - Canon coverage 99/99 with a resolvable enforcement point.
+- **What was NOT done**:
+  - `picks_snapshot` still dev-only.
+  - No family rule yet exists for `passing_yards` beyond the yardage-dispersion tag.
+- **Next role must do**:
+  - Promote `picks_snapshot`, then re-run the data tests to green.
+  - Add family rules for the remaining untagged families (passing_yards, pass_completions, sacks already tagged via fam-count-volume).
+
+---
+
 ## 2026-11-30 (Corpus-gated props, antigrift recompute, dimensional canon, data tests, card->picks bridge)
 
 - **What changed**:

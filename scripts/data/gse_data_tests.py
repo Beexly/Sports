@@ -181,6 +181,7 @@ TESTS: list[Test] = [
 CANON_FILES = [
     REPO_ROOT_LOCAL / "data" / "corpus" / "data_engineering_primitives_2026.json",
     REPO_ROOT_LOCAL / "data" / "corpus" / "dimensional_modeling_primitives_2026.json",
+    REPO_ROOT_LOCAL / "data" / "corpus" / "canon_wave2_primitives_2026.json",
 ]
 
 

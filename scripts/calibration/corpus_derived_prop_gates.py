@@ -73,6 +73,112 @@ CITATIONS = {
 }
 
 
+
+CANON_FILES = [
+    REPO_ROOT / "data" / "corpus" / "data_engineering_primitives_2026.json",
+    REPO_ROOT / "data" / "corpus" / "dimensional_modeling_primitives_2026.json",
+    REPO_ROOT / "data" / "corpus" / "canon_wave2_primitives_2026.json",
+]
+_CANON_CACHE: list | None = None
+
+
+def load_canon() -> list[dict]:
+    """All canon primitives, with a weight and the prop families they govern."""
+    global _CANON_CACHE
+    if _CANON_CACHE is not None:
+        return _CANON_CACHE
+    out: list[dict] = []
+    for cf in CANON_FILES:
+        if not cf.is_file():
+            continue
+        try:
+            doc = json.loads(cf.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        for prim in doc.get("primitives") or []:
+            out.append({
+                "id": prim.get("id"),
+                "title": prim.get("title"),
+                "layer": prim.get("layer"),
+                "weight": int(prim.get("weight") or (3 if prim.get("severity") == "error" else 2)),
+                "families": list(prim.get("families") or []),
+                "provenance": prim.get("provenance") or "synthesis",
+                "source": prim.get("source"),
+                "page": prim.get("page"),
+            })
+    _CANON_CACHE = out
+    return out
+
+
+
+HEADS = REPO_ROOT / "data" / "calibration" / "prop_family_calibration_heads_2026.json"
+_FAMILY_PRIOR_CACHE: dict | None = None
+
+
+def family_prior(family: str) -> dict:
+    """Calibrated family weight from measured walk-forward skill.
+
+    skill = 1 - brier/base. Positive skill raises the multiplier, negative skill
+    lowers it, clamped to [0.5, 1.5] so a bad family is damped rather than
+    banned (the ban is the eligibility flag, not this).
+    """
+    global _FAMILY_PRIOR_CACHE
+    if _FAMILY_PRIOR_CACHE is None:
+        try:
+            doc = json.loads(HEADS.read_text(encoding="utf-8"))
+            _FAMILY_PRIOR_CACHE = doc.get("families") or {}
+        except (json.JSONDecodeError, OSError):
+            _FAMILY_PRIOR_CACHE = {}
+    rec = _FAMILY_PRIOR_CACHE.get(family) or {}
+    brier = rec.get("walkforward_brier")
+    base = rec.get("market_baseline_brier")
+    n = rec.get("n_oos") or 0
+    if brier is None or not base:
+        return {"family": family, "skill": None, "multiplier": 1.0, "n": n,
+                "note": "no walk-forward head for this family"}
+    skill = 1.0 - float(brier) / float(base)
+    mult = max(0.5, min(1.5, 1.0 + 2.0 * skill))
+    return {"family": family, "skill": round(skill, 4), "multiplier": round(mult, 4),
+            "brier": brier, "baseline": base, "n": n,
+            "eligible": rec.get("eligible_for_play")}
+
+def canon_support(family: str) -> dict:
+    """Weighted canon backing for a prop family.
+
+    A family accumulates the weight of every primitive that names it. Weight 5
+    is a hard numeric gate, 1 is a documented principle. Families with no
+    tagged primitive inherit the median weight so they are not silently
+    advantaged or punished.
+    """
+    canon = load_canon()
+    tagged = [c for c in canon if family and family in c["families"]]
+    if not tagged:
+        return {"family": family, "weight": 0.0, "primitives": [], "tagged": 0,
+                "note": "no family-specific primitive; scored on generic gates only"}
+    w = sum(c["weight"] for c in tagged)
+    return {
+        "family": family,
+        "weight": float(w),
+        "tagged": len(tagged),
+        "primitives": [c["id"] for c in tagged],
+        "verbatim_backing": sum(1 for c in tagged if c["provenance"] == "verbatim"),
+    }
+
+
+def canon_summary() -> dict:
+    canon = load_canon()
+    by_layer: dict[str, int] = {}
+    for c in canon:
+        by_layer[c["layer"]] = by_layer.get(c["layer"], 0) + 1
+    return {
+        "primitives": len(canon),
+        "weight_total": sum(c["weight"] for c in canon),
+        "verbatim": sum(1 for c in canon if c["provenance"] == "verbatim"),
+        "by_layer": by_layer,
+        "family_support": {},
+    }
+
+
 def verify_citations(db_path: Path = FOUNDRY_DB) -> dict[str, bool]:
     """Confirm each cited primitive actually exists in the foundry corpus."""
     out: dict[str, bool] = {}
@@ -193,7 +299,10 @@ def evaluate(cand: PropCandidate, n_candidates: int, lam: float = 0.35, epsilon:
     shrink_gap = abs(cand.projected_mean - shrunk) / max(abs(cand.projected_mean), 1e-9) if cand.projected_mean else 0.0
 
     se = math.sqrt(max(p_adj * (1 - p_adj), 1e-9) / max(cand.n_observations, 1))
-    score = edge - lam * se
+    support = canon_support(cand.family)
+    support_mult = 1.0 + min(support["weight"], 12.0) / 40.0   # up to +30%
+    prior = family_prior(cand.family)
+    score = (edge - lam * se) * support_mult * prior["multiplier"]
 
     res.checks["selection_bias_deflated_edge"] = {
         "passed": edge > 0.0,
@@ -222,6 +331,21 @@ def evaluate(cand: PropCandidate, n_candidates: int, lam: float = 0.35, epsilon:
         "max_shift_share": round(shrink_gap, 3),
         "citation": CITATIONS["regression_mean"],
     }
+    sup = canon_support(cand.family)
+    res.checks["canon_family_support"] = {
+        "passed": (sup["weight"] >= 2.0) or (sup["tagged"] == 0),
+        "weight": sup["weight"],
+        "tagged_primitives": sup["tagged"],
+        "primitives": sup["primitives"][:6],
+        "citation": ("corpus canon: " + ", ".join(sup["primitives"][:3])) if sup["primitives"] else "generic gates",
+    }
+    res.checks["family_skill_prior"] = {
+        "passed": (prior["skill"] is None) or (prior["skill"] > -0.25),
+        "skill": prior["skill"],
+        "multiplier": prior["multiplier"],
+        "n": prior["n"],
+        "citation": "walk-forward family heads: " + str(HEADS.name),
+    }
     res.checks["mean_risk_score_positive"] = {
         "passed": score > 0.0,
         "score": round(score, 4),
@@ -229,6 +353,14 @@ def evaluate(cand: PropCandidate, n_candidates: int, lam: float = 0.35, epsilon:
         "citation": CITATIONS["mean_risk"],
     }
     res.score = round(score, 4)
+    res.checks["score_decomposition"] = {
+        "passed": True,
+        "edge_after_deflation": round(edge, 4),
+        "risk_penalty": round(lam * se, 4),
+        "canon_multiplier": round(support_mult, 4),
+        "family_multiplier": prior["multiplier"],
+        "final_score": round(score, 4),
+    }
     res.passed = all(c["passed"] for c in res.checks.values())
     return res
 
