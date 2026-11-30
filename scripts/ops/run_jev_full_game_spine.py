@@ -123,7 +123,9 @@ if not hasattr(jev_client, "choice") and hasattr(jev_client, "Client"):
     # The installed generation also ships no `keystore`, which the Decisions-API oracle
     # imports for key resolution. Provide one that reads env then the standard jev key file
     # so an exported OPENROUTER_API_KEY is enough to run.
-    if __import__("importlib").util.find_spec("jevkit.keystore") is None:
+    import importlib.util as _ilu
+
+    if _ilu.find_spec("jevkit.keystore") is None:
         import os as _os
         import types as _types
 
@@ -156,6 +158,15 @@ if not hasattr(jev_client, "choice") and hasattr(jev_client, "Client"):
         except Exception:  # noqa: BLE001
             pass
 
+    if not hasattr(jev_client, "JevError"):
+        # The oracle raises jev_client.JevError(code, detail); the published package nests
+        # it inside a class body instead of exposing it at module level.
+        class _JevError(RuntimeError):
+            def __init__(self, code: str = "jev_error", detail: str = "") -> None:
+                super().__init__(f"{code}: {detail}" if detail else code)
+                self.code = code
+
+        jev_client.JevError = _JevError
     if not hasattr(jev_client, "OPENROUTER_ENDPOINT"):
         jev_client.OPENROUTER_ENDPOINT = getattr(jev_client, "API", "https://openrouter.ai/api/v1/decisions")
     jev_client.check_questions = _jev_check_questions
