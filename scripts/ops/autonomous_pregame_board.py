@@ -284,6 +284,23 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         _kalshi = {"status": "unavailable", "error": f"{type(_exc).__name__}: {_exc}"[:240],
                    "market_weight": 0.0, "use": "AUDIT_ONLY"}
 
+    # Kicker field-goal derivatives: audit-only. Reads the same causal model
+    # Stage 2 uses; refuses to surface a derivative unless OOS beats baseline
+    # and the matchup edge clears 1pp. Never blocks or feeds priors.
+    _kicker_deriv = {"eligible": False, "derivatives": {}, "market_weight": 0.0,
+                     "use": "AUDIT_ONLY", "gate": "NOT_ATTEMPTED"}
+    try:
+        from intelligence.coaching import kicker_air_density_weather_hazard_engine as _kick
+        from intelligence.kernels.kicker_derivative_projection import project_kicker_derivatives
+        _kick_match = _kick.evaluate_causal_15r_kicker_matchup(
+            game["away"], game["home"], {"wind_mph": 6.5, "is_indoor": False})
+        _kick_oos = _kick.evaluate_causal_15r_walkforward_oos()
+        _kicker_deriv = project_kicker_derivatives(_kick_match, _kick_oos)
+    except Exception as _exc:  # noqa: BLE001 - derivative telemetry never breaks a board
+        _kicker_deriv = {"eligible": False, "derivatives": {}, "market_weight": 0.0,
+                         "use": "AUDIT_ONLY", "gate": "UNAVAILABLE",
+                         "error": f"{type(_exc).__name__}: {_exc}"[:240]}
+
     deriv = s34.get("derivatives_and_exotics_360") or {}
     td = sorted(
         deriv.get("touchdown_scorer_probabilities") or [],
@@ -325,6 +342,7 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         "circuit_breaker": s5.get("circuit_breaker_status"),
         "publication_fitness": _fitness,
         "kalshi_crosscheck": _kalshi,
+        "kicker_derivatives": _kicker_deriv,
     }
 
 
