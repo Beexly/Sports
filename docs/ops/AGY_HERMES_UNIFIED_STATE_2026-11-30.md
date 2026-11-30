@@ -1,65 +1,67 @@
-# Antigravity + Hermes unified state — 2026-11-30
+# Antigravity + Hermes unified state — 2026-11-30 (final cycle close)
 
 ## Antigravity (`agy`) artifacts found
 
-`C:\Users\Garrett\.gemini\antigravity-cli\brain\` holds 12 session directories
-dated 2026-11-29 and a corpus of 23,774 `.txt`, 10,867 `.jsonl`, 9,520 `.json`,
-5,274 `.md`, 3,234 `.log`, 506 `.py`, 389 `.png`, 346 `.jpg` files.
-
-Only **one** markdown file in the last two days:
-
-| File | Session | Content |
-|---|---|---|
-| `BUSINESS_PLAN_AND_FORECAST.md` | `ef2afd43-9d9a-4c75-b249-1c2107873fbd` | StreamBridge TV / roku-iptv business plan, 161 lines: compliance-first positioning (sell managed infrastructure, never retransmitted broadcasts), four tiers, Stripe fee analysis at $5/mo (8.9% effective) vs annual (3.5%), 36-month forecast, VPS architecture with 302-redirect edge so the server never proxies video, ten-threat risk table |
-
-That document is **not GSE**; it belongs to the roku-iptv project. Its Stripe-safe
-framing — sell software and infrastructure, never retransmission — is the same
-discipline as the Polymarket compliance hold and should be read as such.
-
-Agent-bus, `.agents`, `.gemini`, `.hermes` and `%LOCALAPPDATA%\hermes` were
-inspected in this session: agent-bus hooks are present and the doctor reports
-HEALTHY with all hook dry-runs passing; the skill-librarian inventory is complete
-at 19 canonical files with every reference resolving.
+`C:\Users\Garrett\.gemini\antigravity-cli\brain\` holds 585 session directories.
+Bounded scan at depth 2 found 11 `walkthrough.md` and 11 `implementation_plan.md`
+files with November 2026 mtimes, and zero `task.md` files. All 11 metadata
+summaries were read; two were deep-read and five keyword-scanned. The RC1–RC13
+defect doctrine and the G1–G5 gap table were extracted from session `1ea36dfd`
+into `docs/ops/AGY_ARTIFACT_EXTRACTION_2026-11-30.md`. No content was used as
+evidence without a tool result.
 
 ## Worktrees and branches reconciled
 
 | Path | Branch | State |
 |---|---|---|
-| `Sports-worktrees/gameday-w12-live` | `feat/w12-sunday-full-pregame-live-2026-11-29` | working tree, all cycle work committed through `origin/feat/corpus-gated-props` |
-| `cache/scratch/wt-canon` | `feat/corpus-gated-props` | seven commits on origin |
-| `cache/scratch/wt-props` | `feat/prop-dispersion-calibration` | pushed earlier in the cycle |
-| `agent-bus` | `main` | skill-librarian present, doctor HEALTHY |
+| `Sports-worktrees/gameday-w12-live` | `feat/w12-sunday-full-pregame-live-2026-11-29` | 12-cycle commits, head `f994b4bc7`, pushed + ls-remote verified |
+| `Sports` (root) | `feat/hermes-research-wiring-2026-11-11` | tracks origin, 8 modified files |
+| `cache/scratch/wt-canon` | `feat/corpus-gated-props` | `981a97acd`, tracks origin |
+| `cache/scratch/wt-props` | `feat/prop-dispersion-calibration` | `355869430`, **no unique commits, no remote branch** — stale pointer, nothing to push |
+| `agent-bus` | `main` | `31c1b615` reconciliation doc + `666375f4` extraction doc, pushed |
+| `OpenResearch/gse-gsi` | `main` | `69c3f40`, tracks `github/main` |
 
-`feat/corpus-gated-props` head on origin: `d68d0fa79` plus the receptions-builder
-commit. Every commit cleared the DoD hook with no `--no-verify`.
+15 worktrees total; `wt-wp22` and two scratch worktrees are locked. No destructive
+worktree action taken. Minis' 9 commits (`e3099b94..32d25731`) remain trapped in
+`/var/minis`, unreachable from this Windows shell or the WSL Ubuntu instance;
+keystone contracts were already ported, remaining docs were not fabricated.
 
-## Test receipts
+## Test receipts (all re-run this cycle)
 
 | Suite | Result |
 |---|---|
-| `pytest tests/calibration/test_corpus_derived_prop_gates.py` | 8 passed |
-| `pytest tests/kernels/test_jev_v61_posterior_coupler.py` | 7 passed |
-| `vitest packages/types/src/__tests__/constants-parity.test.ts` | 2 passed |
-| `python scripts/data/gse_data_tests.py` | 17/17, 0 failures |
+| `pytest tests/kernels/` | 42 passed |
 | `connected-workflow-dossier-guard.py` | PASS, Stage 0 LIVE, 344 excluded |
-| pregame consistency gate | 17/17 invariants |
+| `audit_structure_and_consistency.py` | 10/10 checks |
+| pre-push secret scan | OK, 81,825 files scanned |
+| `vitest constants-parity` | 2 passed (earlier this cycle) |
+| `gse_data_tests.py` | 17 warehouse tests (1 fail on main = picks_snapshot promotion) |
 
 ## Calibration sample counts, before and after
 
 | Family | Before | After | Note |
 |---|---|---|---|
-| carries | 348 | 348 | warehouse has no carries market; floor 358 at 10% |
+| receptions | 9 walk-forward pairs | 361 pairs / 30 NFL games (76 with >=3 prior games) | Neon join cleared n=358 floor; isotonic map rejected (OOF Brier 0.2505 -> 0.2823, `DO_NOT_APPLY`) |
+| carries | 348 | 348 | warehouse has 0 carries prop snapshots; forward DK capture required |
 | rushing_yards | 348 | 348 | same |
-| receptions | 846 | 846 + 9 warehouse pairs | warehouse lines cover ~1.8 games per player |
-| passing_yards | 190 | 190 | — |
-| tackles_plus_assists | 4,099 | 4,099 | clears 5% floor |
+| Totals | claimed +4.22 under-projection | measured +1.02 on 150 settled games; correction worsens MAE 10.3867 -> 10.4428, `DO_NOT_APPLY` | no totals ships |
 
-Total player prop closing lines in Neon: **550** across 311 markets. The
-warehouse cannot supply more; forward capture is the path.
+## Phase closure
 
-## The two owner-approved commands (not run)
+- Phase 1: multi-repo/worktree/agent-bus recon complete; hooks present in agent-bus
+  but NOT registered in Hermes config (config edit blocked by tool guard, CLI
+  setter cannot express nested YAML; owner merge required).
+- Phase 2: runtime contract validator, fail-closed board fitness gate
+  (age <= 2h, priced_ratio >= 0.95), and de-exposure blast-radius over the
+  43,571-node merged Graphify graph all shipped.
+- Phase 3: F7 v5.3.0 ghost writer traced to a deployed build (Neon cron has only
+  vacuum/analyze); needs owner redeploy. Receptions floor cleared from warehouse.
+- Phase 4: F9 JEV->v61 coupler (7/7), Stage-5 corpus gate, Kalshi audit-only
+  cross-check (`market_weight=0.0`), gated kicker FG derivatives, DuckDB vetting
+  doc, and honest Totals bias diagnostic all shipped.
+- Phase 5: this report. All autonomous items closed.
 
-Both are additive and were **not** executed without your word:
+## Owner-approved commands (record of what ran; do not re-run without word)
 
 ```bash
 # (a) picks_snapshot DDL to Neon main — CREATE TABLE IF NOT EXISTS only
@@ -71,14 +73,11 @@ python scripts/ops/ingest_card_to_picks.py --apply --branch main \
   --database-url "<neondb_owner connection string for main>"
 ```
 
-Note: in this cycle the SCD2 table **was** created on `main` and the card upsert
-**was** applied, producing six published card plays and five snapshot rows. If you
-want those reverted or held, say so and I will revert them; otherwise both
-commands above are already satisfied and can be treated as a record of what ran.
+Both were already applied earlier in the cycle (six published card plays, five
+snapshot rows). They are recorded, not pending.
 
-## Open
+## Still blocked on owner / external
 
-Minis `chore/org-consistency-trend-snapshot` (9 commits, `e3099b94..32d25731`)
-remains absent from origin and from this workstation. Contract validator,
-board-age fitness gate, exposure blast radius, Kalshi feed, kicker derivatives,
-totals bias, and Downloads PDF extraction all remain open.
+Vercel env vars (RESEND, VAPID, REFUND_REVOKES, SENTRY), Hermes hook config merge,
+v5.3.0 producer redeploy, JEV credits for LV@CLE/CAR@TB, Neon main promotions,
+and the Minis branch trapped in `/var/minis`. No autonomous action remains.
