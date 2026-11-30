@@ -793,6 +793,7 @@ def simulate_full_game_with_jev(
 
         state_payload = {
             "matchup": f"{away} @ {home} (2026 NFL Week {SIM_WEEK})",
+            "engine_mind": _engine_mind_block(away, home, SIM_WEEK),
             "snap_number": snap_num,
             "drive_number": drive_num,
             "drive_snap": drive_snap,
@@ -1111,6 +1112,57 @@ def simulate_full_game_with_jev(
         },
         "snap_by_snap_log": snap_log,
     }
+
+
+def _engine_mind_block(away: str, home: str, week: int) -> dict:
+    """Everything the engine knows about this game, as JEV state.
+
+    Pulls the 26-layer context packet, the reasoning trace, the equation family
+    deltas and the coaching/situational numbers so each snap is decided with the
+    full mind in context rather than matchup name and down/distance alone.
+    """
+    try:
+        pkt_path = REPO_ROOT / "data" / "context_packets" / f"2026_{week}_{away}_{home}.json"
+        trc_path = REPO_ROOT / "data" / "reasoning" / "traces" / f"2026_{week}_{away}_{home}.trace.json"
+        pkt = json.loads(pkt_path.read_text(encoding="utf-8")) if pkt_path.is_file() else {}
+        trc = json.loads(trc_path.read_text(encoding="utf-8")) if trc_path.is_file() else {}
+        layers = pkt.get("layers") or {}
+
+        def sig(name: str) -> dict:
+            s = ((layers.get(name) or {}).get("signals") or {})
+            return {k: v for k, v in s.items() if not isinstance(v, (list, dict))}
+
+        fam: dict[str, float] = {}
+        for _lname, lay in layers.items():
+            for r in ((lay.get("signals") or {}).get("family_consumption_receipts") or []):
+                code = r.get("family_code")
+                if code:
+                    fam[code] = fam.get(code, 0.0) + float(r.get("post_gate_shrunk_delta") or 0.0)
+        top_fam = dict(sorted(fam.items(), key=lambda kv: -abs(kv[1]))[:12])
+
+        return {
+            "referee": sig("L07_officials_and_referee_crew"),
+            "weather": sig("L06_venue_surface_and_weather"),
+            "pace_and_clock": sig("L19_pace_and_game_state_clock"),
+            "rest_and_circadian": sig("L08_rest_travel_and_circadian"),
+            "availability": sig("L09_injuries_and_availability"),
+            "trench_and_scheme": {
+                "trench_signal": ((trc.get("synthesis_levels") or {}).get("L12_trench") or {}).get("signal")
+                or trc.get("trench_signal"),
+                "weighed_signals": trc.get("weighed_signals"),
+                "dependency_order": trc.get("dependency_order_verified"),
+                "layers_consumed": trc.get("consumed_layers_count"),
+            },
+            "equation_family_logodds": top_fam,
+            "equation_family_total_logodds": round(sum(fam.values()), 5) if fam else None,
+            "families_active": len(fam),
+        }
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _spine_main_placeholder():
+    return None
 
 
 def main() -> None:

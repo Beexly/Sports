@@ -1,0 +1,119 @@
+{
+ "schema": "gse_prop_calibration_map_v1",
+ "generated_at_utc": "2026-11-30T00:21:07.864772+00:00",
+ "source": "connected_workflow_dossier athlete_post_sim_projections vs ESPN box scores",
+ "games_used": 39,
+ "player_projections_matched": 982,
+ "min_n": 20,
+ "families": {
+  "carries": {
+   "n": 253,
+   "model_mean": 7.1568,
+   "actual_mean": 7.4111,
+   "bias": 0.2543,
+   "mae": 3.0692,
+   "model_sd_mean": 4.0509,
+   "actual_sd": 6.6977,
+   "dispersion_ratio": 1.6534,
+   "within_1_model_sd_pct": 0.7549
+  },
+  "rush_yds": {
+   "n": 253,
+   "model_mean": 29.194,
+   "actual_mean": 31.1423,
+   "bias": 1.9483,
+   "mae": 17.5535,
+   "model_sd_mean": 18.0861,
+   "actual_sd": 34.066,
+   "dispersion_ratio": 1.8835,
+   "within_1_model_sd_pct": 0.6561
+  },
+  "rush_tds": {
+   "n": 162,
+   "model_mean": 0.215,
+   "actual_mean": 0.3395,
+   "bias": 0.1245,
+   "mae": 0.3864,
+   "model_sd_mean": 0.2938,
+   "actual_sd": 0.6494,
+   "dispersion_ratio": 2.2107,
+   "within_1_model_sd_pct": 0.5926
+  },
+  "receptions": {
+   "n": 496,
+   "model_mean": 2.5921,
+   "actual_mean": 2.6673,
+   "bias": 0.0752,
+   "mae": 1.4356,
+   "model_sd_mean": 2.0936,
+   "actual_sd": 2.1637,
+   "dispersion_ratio": 1.0335,
+   "within_1_model_sd_pct": 0.7782
+  },
+  "rec_yds": {
+   "n": 496,
+   "model_mean": 28.695,
+   "actual_mean": 31.9012,
+   "bias": 3.2062,
+   "mae": 20.0902,
+   "model_sd_mean": 22.572,
+   "actual_sd": 34.7693,
+   "dispersion_ratio": 1.5404,
+   "within_1_model_sd_pct": 0.6815
+  },
+  "rec_tds": {
+   "n": 496,
+   "model_mean": 0.1844,
+   "actual_mean": 0.1794,
+   "bias": -0.005,
+   "mae": 0.2801,
+   "model_sd_mean": 0.3174,
+   "actual_sd": 0.4423,
+   "dispersion_ratio": 1.3934,
+   "within_1_model_sd_pct": 0.7278
+  },
+  "pass_completions": {
+   "n": 77,
+   "model_mean": 19.727,
+   "actual_mean": 18.8312,
+   "bias": -0.8958,
+   "mae": 5.2364,
+   "model_sd_mean": 4.3378,
+   "actual_sd": 6.0932,
+   "dispersion_ratio": 1.4047,
+   "within_1_model_sd_pct": 0.4156
+  },
+  "pass_yds": {
+   "n": 77,
+   "model_mean": 221.7887,
+   "actual_mean": 223.3117,
+   "bias": 1.523,
+   "mae": 58.2744,
+   "model_sd_mean": 55.328,
+   "actual_sd": 82.532,
+   "dispersion_ratio": 1.4917,
+   "within_1_model_sd_pct": 0.5455
+  },
+  "pass_tds": {
+   "n": 77,
+   "model_mean": 1.4839,
+   "actual_mean": 1.2987,
+   "bias": -0.1852,
+   "mae": 0.9538,
+   "model_sd_mean": 1.0299,
+   "actual_sd": 1.3198,
+   "dispersion_ratio": 1.2816,
+   "within_1_model_sd_pct": 0.6234
+  }
+ },
+ "application": {
+  "corrected_mean": "model_mean + bias",
+  "corrected_sd": "model_sd * dispersion_ratio",
+  "rule": "never publish a prop whose calibrated edge is below the family floor; recompute p_over with the corrected mean and sd instead of the raw normal"
+ },
+ "probability_temperature": 0.55,
+ "calibration_pairs_path": "data\\engine\\prop_calibration_pairs_2026.json",
+ "calibration_pairs_n": 272,
+ "raw_brier": 0.2433,
+ "temperature_brier": 0.23
+}

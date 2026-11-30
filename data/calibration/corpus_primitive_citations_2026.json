@@ -1,0 +1,43 @@
+{
+ "schema": "gse_corpus_primitive_citations_v1",
+ "source_db": "C:\\Users\\Garrett\\Sports\\foundry\\foundry.db",
+ "citations": {
+  "selection_bias": {
+   "primitive_id": "7f0f084cdb020856:p2",
+   "quote": "argmax selection inflates observed location-conditional conversion rates"
+  },
+  "hoeffding": {
+   "primitive_id": "49ef6f06a351a3f7:p1",
+   "quote": "Hoeffding's inequality for bounded variables"
+  },
+  "finite_class": {
+   "primitive_id": "49ef6f06a351a3f7:p4",
+   "quote": "learning is possible when log(|F|) is significantly smaller than n"
+  },
+  "multinomial_ci": {
+   "primitive_id": "62af700cfd3180fa:p5",
+   "quote": "95% CI for the difference of two proportions from the same n"
+  },
+  "regression_mean": {
+   "primitive_id": "3178b5fdce0fc1a5:p5",
+   "quote": "observations regress to the mean through time"
+  },
+  "true_talent": {
+   "primitive_id": "d38c2cd65c3f310d",
+   "quote": "empirical quantities approach their true values only for large n"
+  },
+  "mean_risk": {
+   "primitive_id": "0f7a15a9e46c43f2",
+   "quote": "argmax E[V] - lambda*rho(L) over admissible actions"
+  }
+ },
+ "verified": {
+  "selection_bias": true,
+  "hoeffding": true,
+  "finite_class": true,
+  "multinomial_ci": true,
+  "regression_mean": true,
+  "true_talent": true,
+  "mean_risk": true
+ }
+}

@@ -5,6 +5,35 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Corpus-gated props, antigrift recompute, dimensional canon, data tests, card->picks bridge)
+
+- **What changed**:
+  - `scripts/ops/gse_connected_game_workflow.py`: Stage 5 now re-runs `run_8point_antigrift_prop_self_audit` on the FINAL calibrated probability and final two-sided devig instead of inheriting the pre-calibration verdict. Checks 7 and 8 (`0.035<=edge<=0.120`, `0.515<=p<=0.720`) were vetoing every UNDER that calibrated upward. `antigrift_inherited_*` is kept beside `antigrift_*`; family quarantine and the QB micro-under ban stay intact.
+  - `scripts/calibration/corpus_derived_prop_gates.py` (new): five gates citing foundry primitives — selection-bias deflation, Hoeffding sample floor, multinomial CI, reliability shrinkage, mean-risk score. `verify_citations()` checks every primitive id against `Sports/foundry/foundry.db`.
+  - `scripts/corpus/extract_data_engineering_canon.py` (new): 35 synthesis primitives from 9 data-engineering books, ingested into foundry.
+  - `scripts/corpus/extract_dimensional_modeling_canon.py` (new): 23 primitives, 10 of them VERBATIM from the public Data Warehouse Toolkit PDF with page numbers. Foundry primitives 2,735 -> 2,793.
+  - `scripts/data/gse_data_tests.py` (new): 17 dbt-equivalent tests against live Neon (unique, not_null, accepted_values, relationships, freshness) plus Kimball rules and canon coverage.
+  - `scripts/ops/ingest_card_to_picks.py` (new): bridges the published card into the `picks` table, upserting on `UNIQUE (gameId, pickType)` and writing an SCD2 snapshot before any overwrite.
+  - `scripts/ops/build_board_from_dk_live.py`, `merge_two_sided_prices.py`, `price_board_all_sources.py`, `run_game_full_workflow.py`, `sim_seed_sweep.py`, `eval_period_families.py`, `autonomous_pregame_board.py`: live-DK board construction, two-sided pricing, single-game runs, seed stability, period-family evaluation, and PID-aware locking with corpus-gate wiring.
+  - `docs/contracts/` (4 files): board artifact, card->picks, calibration pairs, corpus primitives.
+- **What was proven**:
+  - Prop calibration rebuilt on 272 real pairs: Brier 0.2433 -> 0.2300, log loss 0.6990 -> 0.6516, temperature k=0.55 stable under leave-one-game-out.
+  - Corpus gates on 20 Stage-5 props keep 3; carries and rush_yds fail because n=348 misses the 358 Hoeffding floor and the CI straddles zero.
+  - DK live board pricing went from 38/78 to 67/67 then 162 priced props as the market moved; total moved 37.5 -> 36.5 and spread -6.0 -> -6.5 inside one hour.
+  - SCD2 proven on the Neon `bridge-test` branch: a ghost row was captured as `pre_card_overwrite` and the live row replaced.
+  - Data tests: 16/17 pass; `picks_snapshot_exists` fails on main because the snapshot table is dev-only.
+- **What was NOT done**:
+  - `picks_snapshot` not promoted to `main` (awaits explicit go).
+  - Totals still carry MAE 8.7 and bias +4.2; no total plays should ship until that improves.
+  - `ingest_card_to_picks.py` has not been run against `main`.
+  - The Minis branch `chore/org-consistency-trend-snapshot` (9 commits) is not on origin and has no local clone.
+- **Next role must do**:
+  - Promote `picks_snapshot` to main, then run the card->picks bridge against main so the card is actually graded.
+  - Extend the box-score cache from 39 games to a full season so carries clears the 5% Hoeffding floor.
+  - Rebuild totals calibration before any total play is published.
+
+---
+
 ## 2026-11-30 (Hermes takeover cycle -- /picks window copy: stop promising a Sunday window that already kicked off, C-179)
 
 - **What changed**:
