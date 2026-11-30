@@ -74,3 +74,64 @@ Shadow only. Next `calibration-metrics` tick fills `resAware*` / `onlineBeta*` /
 - Isotonic apply · free stretch  
 
 Docs: [BRIER_IMPROVEMENT_STEPS.md](./BRIER_IMPROVEMENT_STEPS.md) · [SLIDING_WINDOW_OGD.md](./SLIDING_WINDOW_OGD.md) · [HEDGE_ADAPTIVE_DELTA.md](./HEDGE_ADAPTIVE_DELTA.md) · [RES_CALIBRATION_AND_OCO.md](./RES_CALIBRATION_AND_OCO.md)
+
+---
+
+# Update — 2026-11-30 (supersedes the numbers above, not the Law)
+
+The header above is a 2026-08-10 snapshot pinned to v5.2.6. The **Law section still
+stands** and nothing here flips a gate. Everything below is measured state.
+
+## Model version
+
+`packages/types` exported `CANONICAL_MODEL_VERSION = "v5.3.0"` while
+`packages/prediction-engine` pinned `MODEL_VERSION = "v5.3.1"`. The ingestion
+pipeline stamps every `gate_decision` with the first, so production received
+simultaneous writes from a retired version (2,114 `NO_CONVICTION_EDGE` rows at
+02:02Z) and the live one. Both constants now read **v5.3.1** and
+`packages/types/src/__tests__/constants-parity.test.ts` fails the build on drift.
+
+**Action still pending:** the three GSE Windows scheduled tasks
+(`GSE feed runner`, `GSE-Master-Connector-Control-Plane`,
+`GSE-SiteWide-Autonomous-Fabric`) run the pre-fix build until restarted.
+
+## Gates that now exist beyond the August set
+
+| Gate | Where | Effect |
+|---|---|---|
+| Antigrift 8-check recomputed at final probability | Stage 5 | stopped vetoing every UNDER that calibrates upward |
+| Corpus gates (selection bias, Hoeffding floor, multinomial CI, shrinkage, mean-risk) | Stage 5 + board builder | 20 → 3 props on LV@CLE |
+| Canon family weighting | `corpus_derived_prop_gates.py` | 103 primitives, weight 280, 25 verbatim Kimball |
+| JEV → v61 posterior coupling | Stage 2 | priors move (l1 0.2089), conservation holds |
+| Warehouse data tests | `gse_data_tests.py` | 17/17 green against live Neon |
+
+## Calibration readings
+
+The August Brier 0.2478 / ECE 0.0357 table above predates the current engine.
+This cycle's measured numbers: prop Brier 0.2433 → **0.2300** and log loss
+0.6990 → **0.6516** on 272 real pairs, temperature k=0.55 stable at 0.50–0.65
+leave-one-game-out. Totals remain the weak family (MAE 8.7, bias +4.2), which is
+why no total play ships.
+
+## The sample floor is closed as a question
+
+Neon holds 6.2M game-line rows and 38k box scores but only ~550 NFL player prop
+closing lines, about 1.8 games per player. The n=358 Hoeffding floor cannot be
+broken from the warehouse. Growth comes from forward capture on the live DK feed,
+not from another table.
+
+## Proven this cycle
+
+- F7 dual writer unified, parity-tested.
+- F9 coupling: 168 snaps, reliability 0.4059/0.4175, `away_pass_rate_adj -0.0798`,
+  `away_off_epa_adj -0.0318`, five share tilts per team, l1 0.2089, sim 42.33 → 42.31,
+  conservation rec 0.0 / rush -0.016.
+- SCD2 on `main`: ghost row captured as `pre_card_overwrite`, live row replaced.
+- Merged cross-repo graph: 43,571 nodes, 97,729 edges.
+
+## Not done
+
+Minis branch recovery, contract validator, board-age fitness gate, exposure blast
+radius, Kalshi third feed, kicker derivatives, totals bias, Downloads PDF
+extraction, and the unified Antigravity state document.
+
