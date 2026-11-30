@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   normalizeMatchup,
+  sealedPacketInProgressCopy,
   sealedPacketKickoffIso,
   sealedPacketState,
   slateHasLaterWindows,
+  slateHasMnfAhead,
 } from "./sealed-pack-freshness";
 
 // Week 12 window (2026-11-24T04:30Z .. 2026-12-01T04:30Z):
@@ -77,5 +79,40 @@ describe("slateHasLaterWindows", () => {
 
   it("is false once the Monday night game has kicked off", () => {
     expect(slateHasLaterWindows(new Date("2026-12-01T01:30:00Z"))).toBe(false);
+  });
+});
+
+// Production 2026-11-29T00:42Z = 7:42pm ET: both afternoon windows had kicked
+// off and the late games were final, yet /picks still promised "the late Sunday
+// window and Monday night are still ahead".
+const SUNDAY_LATE_AFTERNOON = new Date("2026-11-29T20:00:00Z"); // 3:00pm ET, late window ahead
+const SUNDAY_EVENING = new Date("2026-11-30T00:42:00Z"); // 7:42pm ET, late window already kicked off
+
+describe("slateHasMnfAhead", () => {
+  it("is true all Sunday until the Monday kickoff", () => {
+    expect(slateHasMnfAhead(SUNDAY_LATE_AFTERNOON)).toBe(true);
+    expect(slateHasMnfAhead(SUNDAY_EVENING)).toBe(true);
+  });
+
+  it("is false once Monday night has kicked off", () => {
+    expect(slateHasMnfAhead(new Date("2026-12-01T01:30:00Z"))).toBe(false);
+  });
+});
+
+describe("sealedPacketInProgressCopy", () => {
+  it("names only the window still genuinely ahead", () => {
+    for (const now of [SUNDAY_LATE_AFTERNOON, SUNDAY_EVENING]) {
+      const copy = sealedPacketInProgressCopy(now);
+      expect(copy).toContain("Monday night is still ahead.");
+      // Regression: the old blurb over-promised a window that had already started.
+      expect(copy).not.toContain("late Sunday window");
+      expect(copy).not.toContain("early games are underway");
+    }
+  });
+
+  it("stops promising a window once none remain", () => {
+    expect(sealedPacketInProgressCopy(new Date("2026-12-01T01:30:00Z"))).toContain(
+      "No further games remain on this slate.",
+    );
   });
 });

@@ -16,7 +16,11 @@ import {
 } from "@/lib/ledger/verified-ledger-view";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
-import { sealedPacketState, slateHasLaterWindows } from "@/lib/slate/sealed-pack-freshness";
+import {
+  sealedPacketInProgressCopy,
+  sealedPacketState,
+  slateHasLaterWindows,
+} from "@/lib/slate/sealed-pack-freshness";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 import {
@@ -210,9 +214,8 @@ export default async function PicksPage(): Promise<JSX.Element> {
             {sealedPacketKickedOff && laterWindowsAhead ? (
               <>
                 <p className="mt-2 text-xs leading-relaxed text-ion-2">
-                  The early games are underway, so plays on games that have kicked off are locked as
-                  sealed. The late Sunday window and Monday night are still ahead. Open packs on
-                  /packages and graded results on /record.
+                  {sealedPacketInProgressCopy()} Open packs on /packages and graded results on
+                  /record.
                 </p>
                 {week12Sovereign && (
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">

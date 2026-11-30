@@ -5,6 +5,18 @@ next role must do.
 
 ---
 
+## 2026-11-30 (Hermes takeover cycle -- /picks window copy: stop promising a Sunday window that already kicked off, C-179)
+
+- **What changed**:
+  - `apps/web/lib/slate/sealed-pack-freshness.ts`: added `sealedPacketInProgressCopy(now)` and `slateHasMnfAhead(now)`. The `/picks` sealed-packet blurb hard-coded "The late Sunday window and Monday night are still ahead" for as long as any later window remained on the slate, so it kept printing it at `2026-11-30T00:42Z` (7:42pm ET on Nov 29) after the 4:05/4:25pm ET late games had kicked off and finished. The copy now names only the window genuinely still ahead of the clock (Monday night until the MNF kickoff, otherwise nothing), so it cannot go stale as the day advances.
+  - `apps/web/app/picks/page.tsx`: the in-progress branch renders `sealedPacketInProgressCopy()` instead of the stale sentence.
+  - `apps/web/lib/slate/sealed-pack-freshness.test.ts`: +5 cases (`17` total) pinning `slateHasMnfAhead`, the 7:42pm ET regression (copy must not contain "late Sunday window" or "early games are underway"), and the post-MNF "no further games" boundary.
+- **What was proven**: `tsc -p apps/web` exit `0`; slate+postgame+board Vitest `74/74`; `trust-gate.mjs` OK (`4,969` files); `lint-rules.js` `0` violations; `connected-workflow-dossier-guard.py` PASS; `39/39` `npm run guardrails` (`301s`).
+- **What was NOT done**: no threshold, flag, pick, board, price, SKU, gate, settlement or selection surface moved. The published ledger artifact (`apps/web/lib/ledger/verified-ledger.json`, `generatedAt 2026-11-20`) still disagrees with `npm run verify:ledger` (`79-46-0` vs recomputed `78-43-0`) and was left alone -- `PUBLISH_LEDGER` is a closed autonomy-kernel gate.
+- **Next role must do**: confirm the live `/picks` deploy shows "Monday night is still ahead." after the Vercel build of `main`; re-run `npm run verify:ledger` and republish the ledger artifact only under explicit founder direction.
+
+---
+
 ## 2026-11-28 (Week 12 Sunday/MNF 11-Game Connected Workflow Dossiers, 3-Engine Harmony, Backup-QB Shrinkage Fix & 6-Axis Sensitivity Battery)
 
 - **What changed**:

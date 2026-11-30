@@ -82,3 +82,29 @@ export function slateHasLaterWindows(now: Date = new Date()): boolean {
   const lastMs = Date.parse(lastIso);
   return Number.isFinite(lastMs) && now.getTime() < lastMs;
 }
+
+/** True while the active slate's Monday-night kickoff is still in the future. */
+export function slateHasMnfAhead(now: Date = new Date()): boolean {
+  const iso = resolveActiveNflSlate(now).mnfKickoffIso ?? null;
+  if (!iso) return false;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) && now.getTime() < ms;
+}
+
+/**
+ * Reader-facing copy for a sealed packet whose own game has kicked off while the
+ * active slate still has a window ahead (`slateHasLaterWindows`).
+ *
+ * It names only the window that is genuinely still ahead of `now`. The /picks
+ * blurb this replaces hard-coded "the late Sunday window and Monday night are
+ * still ahead" and kept printing it at 7:42pm ET on Nov 29, after the 4:05/4:25
+ * pm ET late games had already kicked off and finished - a forward-looking claim
+ * a reader disproves by checking the clock, the same honesty class as the
+ * count-cap and banner defects before it.
+ */
+export function sealedPacketInProgressCopy(now: Date = new Date()): string {
+  const upcoming = slateHasMnfAhead(now)
+    ? "Monday night is still ahead."
+    : "No further games remain on this slate.";
+  return `Games that have kicked off are locked as sealed. ${upcoming}`;
+}
