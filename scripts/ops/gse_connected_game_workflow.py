@@ -839,6 +839,15 @@ def _resolve_totals_calibration(
     return receipt
 
 
+_ONE_WAY_MARKET_TOKENS = ("anytime touchdown", "first touchdown", "anytime td", "first td")
+
+
+def _is_one_way_market(market: Any) -> bool:
+    """True for markets with no under side (TD scorer props)."""
+    text = str(market or "").strip().lower()
+    return any(tok in text for tok in _ONE_WAY_MARKET_TOKENS) or text.endswith(" td")
+
+
 def _board_fitness_report(
     *,
     board_doc: dict[str, Any] | None = None,
@@ -887,11 +896,39 @@ def _board_fitness_report(
         )
     priced = int(priced or 0)
 
+    # Denominator = markets that CAN be two-way priced. Inherently one-way markets
+    # (Anytime TD, First TD scorer) never carry an under, so counting them drags coverage
+    # down for no reason and false-HALTs a perfectly priced board.
     total = total_evaluated_markets
-    if total is None:
+    _props = [p for p in (board_doc.get("props") or []) if isinstance(p, dict)]
+    if _props:
+        _two_way = [p for p in _props if not _is_one_way_market(p.get("market"))]
+        priced = sum(1 for p in _two_way if p.get("has_price") or (
+            p.get("market_over_american") is not None and p.get("market_under_american") is not None
+        ))
+        game_lines = board_doc.get("game_lines") or {}
+        if isinstance(game_lines, dict):
+            # count markets, not keys: spread / total / moneyline. A line counts as priced
+            # only when its own two-way odds are present.
+            _line_pairs = (
+                ("spread", ("away_spread_odds", "home_spread_odds")),
+                ("over_under", ("over_odds", "under_odds")),
+                ("away_ml", ("away_ml", "home_ml")),
+            )
+            n_lines = 0
+            for _price_key, _odds_keys in _line_pairs:
+                if game_lines.get(_price_key) is None:
+                    continue
+                n_lines += 1
+                if all(game_lines.get(k) is not None for k in _odds_keys):
+                    priced += 1
+        else:
+            n_lines = len(game_lines)
+        total = len(_two_way) + n_lines
+    elif total is None:
         game_lines = board_doc.get("game_lines") or {}
         n_lines = len(game_lines) if isinstance(game_lines, (list, tuple, dict)) else 0
-        total = int(board_doc.get("props_count") or len(board_doc.get("props") or [])) + n_lines
+        total = int(board_doc.get("props_count") or len(_props)) + n_lines
     total_eval = max(int(total or 0), 1)
     coverage = round(priced / total_eval, 6)
 
@@ -8372,8 +8409,12 @@ def run_stage5_360_conjunction_gate(
     is_jax_bal = (away, home) == ("JAX", "BAL") and week <= 9
     env_cfg = _get_matchup_env(away, home, week)
     if not is_jax_bal and "jax_bal" in board_rel_path.lower():
+        _live_board = f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_live_board.json"
         cand_25 = f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_25.json"
-        board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_06.json"
+        if (REPO_ROOT / _live_board).is_file():
+            board_rel_path = _live_board
+        else:
+            board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_06.json"
 
     # IDLE-1A: Load-bearing priors for Stage 5 conjunction gate, Student-t copula df, CQR width, and AFML Kelly sizing
     load_bearing = stage2_receipt.get("combined_load_bearing_priors") or {}
@@ -10344,8 +10385,15 @@ def execute_connected_game_workflow(
     home_u = home.strip().upper()
     is_cf_exec = _is_pure_coach_first_active(week, explicit_flag=pure_coach_first)
     if (away_u, home_u) != ("JAX", "BAL") and "jax_bal" in board_rel_path.lower():
+        # Prefer the LIVE priced board. The dated `_dk_full_board_2026_11_06` snapshot is a
+        # static line-only artifact (has_price=false, null odds on every row); Stage 5 then
+        # scores priced coverage against unpriced rows and HALTs on a board that is fine.
+        _live_board = f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_live_board.json"
         cand_25 = f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_25.json"
-        board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_06.json"
+        if (REPO_ROOT / _live_board).is_file():
+            board_rel_path = _live_board
+        else:
+            board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_06.json"
 
     board_abs_path = REPO_ROOT / board_rel_path
     if board_abs_path.is_file():

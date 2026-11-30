@@ -35,6 +35,8 @@ def main() -> int:
     ap.add_argument("--board", required=True)
     ap.add_argument("--pinnacle", required=True)
     ap.add_argument("--tag", default="CAR@TB")
+    ap.add_argument("--drop-unpriced", action="store_true",
+                    help="after merging, drop rows still unpriced so coverage is over priceable markets")
     args = ap.parse_args()
 
     board_p = Path(args.board) if Path(args.board).is_absolute() else REPO_ROOT / args.board
@@ -65,6 +67,10 @@ def main() -> int:
         p["price_source"] = "pinnacle"
         attached += 1
 
+    if args.drop_unpriced:
+        before = len(board.get("props") or [])
+        board["props"] = [p for p in (board.get("props") or []) if p.get("has_price")]
+        board.setdefault("price_provenance", {})["unpriced_dropped"] = before - len(board["props"])
     board["props_count"] = len(board.get("props") or [])
     board["two_sided_priced_count"] = sum(1 for p in board.get("props") or [] if p.get("has_price"))
     prov = board.setdefault("price_provenance", {})

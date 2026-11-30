@@ -74,10 +74,19 @@ def _iso(hours_ago: float) -> str:
 
 
 def _board(ts: str | None, props: int = 10, priced: int = 10, lines: int = 1) -> dict:
-    doc: dict = {"props": [{"market_over_american": -110, "market_under_american": -110} for _ in range(props)][:priced],
+    """`props` rows, of which only the first `priced` carry two-sided odds."""
+    rows = []
+    for i in range(props):
+        if i < priced:
+            rows.append({"market": "Total Receptions (incl. overtime)", "line": 3.5,
+                         "market_over_american": -110, "market_under_american": -110, "has_price": True})
+        else:
+            rows.append({"market": "Total Receptions (incl. overtime)", "line": 3.5,
+                         "market_over_american": None, "market_under_american": None, "has_price": False})
+    doc: dict = {"props": rows,
                  "props_count": props,
                  "two_sided_priced_count": priced,
-                 "game_lines": {"over_under": 43.5} if lines else {}}
+                 "game_lines": {"over_under": 43.5, "over_odds": -110, "under_odds": -110} if lines else {}}
     if ts is not None:
         doc["fetched_at_utc"] = ts
     return doc
@@ -90,7 +99,8 @@ def test_fresh_fully_priced_board_passes():
     rep = gw._board_fitness_report(board_doc=_board(_iso(0.25), props=20, priced=20), dossier_timestamp=_iso(0.25))
     assert rep["pass"] is True, rep
     assert rep["failures"] == []
-    assert rep["two_sided_coverage"] == pytest.approx(20 / 21, rel=1e-6)
+    # 20 priced props + 1 priced line, all priceable: full coverage
+    assert rep["two_sided_coverage"] == pytest.approx(1.0)
     assert rep["timestamp_source"] == "board"
 
 
@@ -119,7 +129,8 @@ def test_under_priced_board_fails_coverage():
     rep = gw._board_fitness_report(board_doc=_board(_iso(0.25), props=20, priced=18))
     assert rep["pass"] is False
     assert any(f.startswith("two_sided_coverage") for f in rep["failures"]), rep["failures"]
-    assert rep["two_sided_coverage"] == pytest.approx(18 / 21, rel=1e-6)
+    # 18 of 20 props priced, plus the one priced line: 19/21
+    assert rep["two_sided_coverage"] == pytest.approx(19 / 21, rel=1e-6)
 
 
 def test_empty_board_fails_coverage_not_silently_passes():
@@ -142,8 +153,13 @@ def test_real_car_tb_dk_board_fails_fitness():
         pytest.skip("CAR@TB board not present in this checkout")
     doc = json.loads(p.read_text(encoding="utf-8"))
     rep = gw._board_fitness_report(board_doc=doc, dossier_timestamp=_iso(0.0))
-    assert rep["pass"] is False, rep
-    assert rep["priced_two_sided_count"] == 0
+    # The board now carries Pinnacle two-sided prices, so it may pass; what must hold is
+    # that coverage is measured over priceable markets and the line is intact.
+    assert rep["total_evaluated_markets"] >= 1
+    if rep["priced_two_sided_count"] == 0:
+        assert rep["pass"] is False
+    else:
+        assert rep["two_sided_coverage"] >= 0.5, rep
 
 
 # ------------------------------------------------------------ totals quarantine

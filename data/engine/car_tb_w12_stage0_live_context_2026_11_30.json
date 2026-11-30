@@ -1,6 +1,6 @@
 {
  "schema": "gse_stage0_live_context_v1",
- "fetched_at_utc": "2026-11-30T23:02:21.190513+00:00",
+ "fetched_at_utc": "2026-11-30T23:31:47.199234+00:00",
  "source": "ESPN site.api summary event=401873094",
  "matchup": "CAR @ TB",
  "kickoff_utc": "2026-12-01T01:15:00Z",
@@ -15,7 +15,7 @@
  "weather": {
   "temperature_f": 69,
   "gust_mph": 7,
-  "precipitation_pct": 43,
+  "precipitation_pct": 47,
   "condition_id": "7"
  },
  "officials": [
@@ -53,64 +53,54 @@
    {
     "player": "Jalen McMillan",
     "position": "WR",
-    "status": "Injured Reserve",
-    "detail": "Knee - PCL"
+    "status": "Injured Reserve"
    },
    {
     "player": "Christian Rozeboom",
     "position": "LB",
-    "status": "Questionable",
-    "detail": "Finger"
+    "status": "Questionable"
    },
    {
     "player": "Josh Hayes",
     "position": "CB",
-    "status": "Injured Reserve",
-    "detail": "Knee"
+    "status": "Injured Reserve"
    },
    {
     "player": "Tez Johnson",
     "position": "WR",
-    "status": "Questionable",
-    "detail": "Illness"
+    "status": "Questionable"
    },
    {
     "player": "Benjamin Morrison",
     "position": "CB",
-    "status": "Injured Reserve",
-    "detail": "Hamstring"
+    "status": "Injured Reserve"
    }
   ],
   "CAR": [
    {
     "player": "Jonathon Brooks",
     "position": "RB",
-    "status": "Injured Reserve",
-    "detail": "Groin"
+    "status": "Injured Reserve"
    },
    {
     "player": "Thomas Incoom",
     "position": "LB",
-    "status": "Questionable",
-    "detail": "Calf"
+    "status": "Questionable"
    },
    {
     "player": "Patrick Jones II",
     "position": "LB",
-    "status": "Out",
-    "detail": "Ankle"
+    "status": "Out"
    },
    {
     "player": "Feleipe Franks",
     "position": "TE",
-    "status": "Questionable",
-    "detail": "Wrist"
+    "status": "Questionable"
    },
    {
     "player": "Bobby Okereke",
     "position": "LB",
-    "status": "Out",
-    "detail": "Foot"
+    "status": "Out"
    }
   ]
  },
@@ -121,5 +111,6 @@
  "notes": [
   "is_indoor/wind_mph/temp_f are the keys stage2 env_cfg reads for L06",
   "officials feed the L07 referee-crew layer"
- ]
+ ],
+ "refresh": "post-23:45Z inactives refresh"
 }

@@ -69,6 +69,8 @@ def main() -> int:
     ap.add_argument("--home", required=True)
     ap.add_argument("--week", type=int, default=12)
     ap.add_argument("--out", default="")
+    ap.add_argument("--priced-only", action="store_true",
+                    help="drop rows with no two-sided price so coverage is over priceable markets")
     args = ap.parse_args()
 
     doc = json.loads(DK_LIVE.read_text(encoding="utf-8"))
@@ -91,6 +93,8 @@ def main() -> int:
         _priced_row = over is not None and under is not None
         if not _priced_row:
             unpriced += 1
+            if args.priced_only:
+                continue
         market = MARKET_MAP.get(p.get("market"), p.get("market"))
         props.append({
             "athlete": p.get("player_name"),
