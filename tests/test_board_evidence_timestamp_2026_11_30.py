@@ -84,34 +84,42 @@ def test_compiler_no_longer_stamps_the_clock():
 
 # ------------------------------------------------------------- kicker families
 
-def test_kicker_markets_resolve_to_named_families():
-    """Kickers must not land in the generic "unmapped" bucket: the audit needs a name."""
+def test_kicker_markets_resolve_to_real_head_families():
+    """Kickers must map to the exact keys the heads file exports, not "unmapped"."""
     src = (REPO_ROOT / "scripts" / "ops" / "autonomous_pregame_board.py").read_text(encoding="utf-8")
     for market, family in (
-        ("Total Field Goals Made (incl. overtime)", "kicker_fg_made"),
-        ("Total Extra Points Made (incl. overtime)", "kicker_xp_made"),
+        ("Total Field Goals Made (incl. overtime)", "fg_made"),
+        ("Total Extra Points Made (incl. overtime)", "xp_made"),
         ("Total Kicking Points (incl. overtime)", "kicking_points"),
     ):
         assert f'"{market}": "{family}"' in src, market
 
 
-def test_kicker_family_has_no_oos_head_today():
-    """n = 0 for kickers is an honest gap, not a wiring failure."""
+def test_kicker_families_have_real_walkforward_heads():
+    """Kickers were n=0 forever; they now carry real OOS counts and beat the 0.25 baseline."""
     from scripts.calibration.corpus_derived_prop_gates import family_prior
 
-    for fam in ("kicker_fg_made", "kicker_xp_made", "kicking_points"):
+    heads_path = REPO_ROOT / "data" / "calibration" / "prop_family_calibration_heads_2026.json"
+    if not heads_path.is_file():
+        pytest.skip("calibration heads not present in this checkout")
+    for fam in ("fg_made", "xp_made", "kicking_points"):
         rec = family_prior(fam)
-        assert rec["n"] == 0, fam
-        assert rec["skill"] is None, fam
-        assert rec["note"] == "no walk-forward head for this family", fam
+        assert rec["n"] >= 190, (fam, rec)
+        assert rec["skill"] is not None and rec["skill"] > 0, (fam, rec)
+        assert rec["brier"] < rec["baseline"], (fam, rec)
 
 
-def test_heads_file_has_no_kicker_family_yet():
+def test_heads_file_keeps_the_eighteen_incumbent_families():
+    """The kicker regeneration must be additive: the 18 incumbents stay."""
     heads_path = REPO_ROOT / "data" / "calibration" / "prop_family_calibration_heads_2026.json"
     if not heads_path.is_file():
         pytest.skip("calibration heads not present in this checkout")
     heads = json.loads(heads_path.read_text(encoding="utf-8"))["families"]
-    assert not any("kick" in k or k in {"fg_made", "xp_made", "kicking_points"} for k in heads)
+    for fam in ("passing_yards", "pass_completions", "rushing_yards", "carries",
+                "receiving_yards", "receptions", "passing_tds", "solo_tackles",
+                "tackles_plus_assists", "sacks", "anytime_td"):
+        assert fam in heads, fam
+    assert len(heads) == 21
 
 
 def test_head_status_field_present_on_corpus_verdict():

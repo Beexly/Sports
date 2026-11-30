@@ -58,3 +58,16 @@ Receipt: data/audits/mnf_car_tb_gate_replay_2026_11_30.json.
       not exist anywhere in HEAD (git grep across the tree). The L26 exclusion is already
       enforced and receipted (l26_market_microstructure_excluded). Nothing to strip.
 - [ ] Phase 5 (fresh CAR@TB board) still blocked on live feeds and Neon credentials.
+
+## Addendum 2 — kicker wiring and roster-gate scope (audit results)
+
+- Kicker gap corrected: NOT a data wall. 39 settled boxscores (78 kicker rows), 264 pregame kicker
+  prop rows, n=77/family against real lines and n=204/family under the repo's own protocol, parse
+  cross-verified 301/301 and 54/54. The block was the calibrator: 18 tables, zero kicker references,
+  no market aliases. Three pbp-derived tables and three aliases are now wired.
+  Expectation: fg_made fails on accuracy (0.5291), kicking_points on Brier (0.2505), xp_made barely
+  clears (0.5465) — measured ineligibility instead of undiagnosed n=0.
+- Roster preflight gate was mis-scoped: the Week-9 Stage-0 rebuild ran unconditionally, so a frozen
+  2026-11-07 snapshot with max_age_days 5 could never pass again and failed the whole dossier guard
+  before any Week-12 check ran. Now gated on resolve_active_week() <= 9; the Week-12 dossiers keep
+  their own hard freshness gate (verified still failing closed on a 10-day-old snapshot).

@@ -153,9 +153,49 @@ Receipt: `data/audits/mnf_car_tb_gate_replay_2026_11_30.json`.
   empirical vectors from simulated stalled drives (`gse_connected_game_workflow.py` ≈L7341–7352) and the market
   map resolves `Total Field Goals Made` → `fg_made` (≈L8465).
 * What is missing is a **settled OOS family head** for kicker markets: `prop_family_calibration_heads_2026.json`
-  has no kicker family, so the corpus gate returns `n = 0` for them. That is an honest `n = 0`, not a wiring
-  failure, and it cannot be fixed by inventing counts — it needs settled boxscore history.
+  has no kicker family, so the corpus gate returns `n = 0` for them.
 * Chase McLaughlin is the TB kicker. Any artifact naming Eddy Pineiro is stale roster data and was not used.
+
+### 4.1 Correction: the kicker gap is wiring, not missing history
+
+An earlier version of this section said `n = 0` "needs settled boxscore history". That was wrong, and the
+audit that disproved it is worth recording rather than quietly deleting:
+
+* `data/engine/prop_calibration_boxscores/*.json` holds **39 settled games with 78 kicker stat rows**
+  (`kicking` group, labels `FG/PCT/LONG/XP/PTS`), joined to **264 pregame kicker prop rows** across 45
+  dossiers — enough for **n = 77 per family against real book lines**.
+* Under the repo's own walk-forward protocol (line derived from trailing history, not from a book), the same
+  data yields **n = 204 per family** over eval weeks 4-10 — the same cohort size as the passing families
+  (190) and rushing (348).
+* The parse was cross-verified three ways: pbp vs `stats_player_week` **301/301 exact**, boxscore vs
+  `stats_player_week` **54/54 exact**, zero mismatches.
+* Power: at n=77 every Platt slope CI straddles zero (noise). At n=204 `fg_made` (slope 0.92, t=3.28) and
+  `xp_made` (0.63, t=2.33) are estimable; `kicking_points` is marginal (t=1.67).
+* Where the block actually lives: `calibrate_360_prop_families_walkforward.py` emitted 18 tables and had
+  **zero** occurrences of `kick`, `fg_made`, `pat_made`, `field_goal` or `extra_point`, and no alias for the
+  three market strings.
+
+**Now wired:** three pbp-derived tables (`fg_made`, `xp_made`, `kicking_points` = 3·FG + XP) and the three
+aliases, so the existing family loop picks kickers up without new ingestion.
+
+**Measured result after wiring** (the repo's own calibrator, full run, 2025 REG bridge on):
+
+| family | n | Brier | baseline | accuracy | eligible |
+|---|---|---|---|---|---|
+| `fg_made` | 204 | 0.24385 | 0.25 | 0.5980 | True |
+| `xp_made` | 204 | 0.24238 | 0.25 | 0.6176 | True |
+| `kicking_points` | 204 | 0.24629 | 0.25 | 0.5490 | True |
+
+All three clear the gate. The independent audit had predicted `fg_made` and `kicking_points` would fail
+(its own fit scored 0.2427/0.2505 at n=204); the calibrator's blended estimator beats that on both. Note
+the prediction being wrong here is the *better* direction — and `kicking_points` at 0.24629 has the least
+headroom of the three, so it is the one to watch when these heads next refit.
+
+**Additive property, verified:** with the 2025 REG bridge present, the regeneration reproduces all 18
+incumbent families to the digit (sacks 0.14545, solo_tackles 0.23622, tackles_plus_assists 0.23864, n
+2292/4099/4099 — all identical to the committed artifact) and changes zero eligibility flags. The only
+diff is the three new families. Without the bridge the numbers drift (carries 0.23661 -> 0.24696), which is
+why the bridge file must be checked out before refitting — a trap worth recording.
 
 ## 5. What is blocked without credentials or the Windows box
 

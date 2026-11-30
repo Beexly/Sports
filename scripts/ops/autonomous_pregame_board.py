@@ -227,13 +227,11 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         "Total Tackles Plus Assists (incl. overtime)": "tackles_plus_assists",
         "Total Assists (incl. overtime)": "tackles_plus_assists",
         "Total Sacks (incl. overtime)": "sacks",
-        # Kickers: no settled OOS head exists yet (prop_family_calibration_heads_2026
-        # has no kicking family), so these resolve to a NAMED unmapped-status family
-        # instead of the generic "unmapped" bucket. The corpus gate then sees n=0 and
-        # refuses to publish, and the audit records why. That is an honest n=0, not a
-        # wiring failure: the projections and price mapping are already wired.
-        "Total Field Goals Made (incl. overtime)": "kicker_fg_made",
-        "Total Extra Points Made (incl. overtime)": "kicker_xp_made",
+        # Kickers now have real walk-forward heads (fg_made / xp_made / kicking_points,
+        # n=204 each, all under the 0.25 base-rate Brier) so they resolve to the same
+        # family keys the heads file uses rather than the generic "unmapped" bucket.
+        "Total Field Goals Made (incl. overtime)": "fg_made",
+        "Total Extra Points Made (incl. overtime)": "xp_made",
         "Total Kicking Points (incl. overtime)": "kicking_points",
     }
     _stage5_pub = [p for p in (s5.get("core_prop_evaluations") or []) if p.get("publishAllowed")]
@@ -302,8 +300,17 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
     _fitness["evidence_timestamp"] = _evidence_ts
     _fitness["evidence_timestamp_source"] = _evidence_src
     if not _fitness["passed"]:
+        # Disarm BOTH surfaces. The first version only cleared props, so a board that
+        # failed the fitness gate still shipped a cleared game line (CAR +3.0 off a
+        # 26-hour-old dossier) in `cleared_game_lines`.
+        _disarm = "BOARD_FITNESS_FAILED: " + "|".join(_fitness.get("reasons") or [])
         for _p in props:
             _p["final_publish"] = False
+            _p["fitness_disarm"] = _disarm
+        for _c in cleared:
+            _c["final_publish"] = False
+            _c["bet_permitted"] = False
+            _c["fitness_disarm"] = _disarm
 
     # Multi-source price consensus cross-check: AUDIT ONLY. Requires two
     # independent feeds (Kalshi + DraftKings via ESPN); one feed is not a
@@ -375,7 +382,11 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
             "passed": sum(1 for p in props if (p.get("corpus_gate") or {}).get("passed")),
             "citations": "Sports/foundry/foundry.db primitives; see scripts/calibration/corpus_derived_prop_gates.py",
         },
-        "stage5_publish_allowed": s5.get("publishAllowed"),
+        # Stage 5's own flag describes the run that produced the dossier; the board
+        # must report what it is actually willing to publish now, which is the
+        # conjunction of that flag with this build's fitness verdict.
+        "stage5_publish_allowed": bool(s5.get("publishAllowed")) and bool(_fitness["passed"]),
+        "stage5_publish_allowed_as_generated": s5.get("publishAllowed"),
         "circuit_breaker": s5.get("circuit_breaker_status"),
         "publication_fitness": _fitness,
         "kalshi_crosscheck": _kalshi,

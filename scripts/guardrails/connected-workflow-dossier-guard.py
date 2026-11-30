@@ -35,6 +35,7 @@ from scripts.ops.enforce_stage0_roster_and_board_allowlist import (  # noqa: E40
     assert_zero_roster_contamination,
     load_stage0_game_roster_allowlist,
 )
+from scripts.ops.preflight_live_roster_injury_gate import resolve_active_week  # noqa: E402
 from intelligence.data_sources.firecrawl_alexandria_live_sync import (  # noqa: E402
     assert_zero_duplicate_teams_or_players_on_slate,
 )
@@ -690,7 +691,14 @@ def main() -> int:
                 allowlist = s0_cur
 
         if allowlist is None:
-            allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
+            # JAX@BAL Week 9 is a settled, frozen packet: its roster snapshot
+            # (as_of 2026-11-07, max_age_days 5) can never satisfy a live freshness
+            # test again, so an unconditional rebuild fails the whole guard forever
+            # and masks every later check. Rebuild it only while Week 9 is the active
+            # publishing week; the Week-12 dossiers below keep their own hard
+            # freshness gate, so a stale ACTIVE snapshot still fails closed.
+            if resolve_active_week() <= 9:
+                allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
         for mp in mds_to_check:
             verify_dossier_markdown(mp, allowlist)
 
