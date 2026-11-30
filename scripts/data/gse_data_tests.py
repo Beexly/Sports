@@ -324,7 +324,17 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--branch", default=BRANCH)
     ap.add_argument("--json", default="")
+    ap.add_argument("--exposure-field", default="",
+                    help="Report de-exposure blast radius for a changed field/column and exit")
     args = ap.parse_args()
+
+    if args.exposure_field:
+        import sys
+        sys.path.insert(0, str(REPO_ROOT_LOCAL))
+        from intelligence.kernels.de_exposure_blast_radius import blast_radius
+        rep = blast_radius(args.exposure_field)
+        print(json.dumps(rep, indent=1)[:4000])
+        return 0 if rep["resolved"] else 1
 
     results = []
     failures = 0
