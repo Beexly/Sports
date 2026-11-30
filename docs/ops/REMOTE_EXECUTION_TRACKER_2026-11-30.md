@@ -43,6 +43,9 @@ drop a requirement. Branch `feat/mnf-w12-gate-remediation-2026-11-30` → PR #13
 - [x] 4.3 Showdown DFS — not built; no DK draftables feed (Akamai 403).
 
 ## PHASE 5
+- [x] 5.1 Fresh live context pulled from ESPN (outdoor, Raymond James, 69F gust 7, 7 officials,
+      both teams' injury reports — **Bobby Okereke OUT** for CAR). Written to
+      `data/engine/car_tb_w12_stage0_live_context_2026_11_30.json`.
 - [x] 5.2 Live board rebuilt from ESPN/DK lines (TB −3.5, O/U 43.5, 169 props) + 28 Pinnacle two-sided
       prices attached. **Coverage 28/169 = 17%**, well under the 95% gate.
 - [ ] 5.3 Full execution — **blocked on `OPENROUTER_API_KEY`** (`no_key: run 'jev setup-key'`).
