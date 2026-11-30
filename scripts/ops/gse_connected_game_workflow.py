@@ -5707,6 +5707,16 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         # Stage 2 records GSE's own pure Coach-First fair spread & fair total (0% Vegas!)
         posted_home_spread = float(v61_sim_a["summary"]["gse_fair_home_spread"])
         posted_total = float(v61_sim_a["summary"]["gse_fair_total"])
+        # Apply totals bias calibration if available (additive correction for systematic under-projection)
+        try:
+            _totals_cal_path = REPO_ROOT / "data" / "calibration" / "totals_bias_calibration_2026.json"
+            if _totals_cal_path.is_file():
+                _totals_cal = json.loads(_totals_cal_path.read_text(encoding="utf-8"))
+                _correction = _totals_cal.get("recommended_correction")
+                if _correction is not None:
+                    posted_total = posted_total + float(_correction)
+        except Exception:
+            pass  # Calibration failure is non-blocking
 
         sim_branch_a = {
             "vectors": v61_sim_a["vectors"],
@@ -8671,6 +8681,20 @@ def run_stage5_360_conjunction_gate(
         if ath_decoy.get("block_over_bets") and lean_side == "OVER":
             lean_side = "UNDER"
         win_prob_lean = min(0.780, p_over if lean_side == "OVER" else p_under)
+        # Apply temperature calibration from prop_calibration_map_2026.json
+        # if available (linear center shrink: p_cal = 0.5 + k * (p_raw - 0.5))
+        try:
+            _cal_map_path = REPO_ROOT / "data" / "engine" / "prop_calibration_map_2026.json"
+            if _cal_map_path.is_file():
+                _cal_map = json.loads(_cal_map_path.read_text(encoding="utf-8"))
+                _temp = _cal_map.get("probability_temperature")
+                _semantics = _cal_map.get("temperature_semantics")
+                if _temp is not None and _semantics == "linear_center_shrink":
+                    # p_cal = 0.5 + k * (p_raw - 0.5)
+                    win_prob_lean = 0.5 + float(_temp) * (win_prob_lean - 0.5)
+                    win_prob_lean = max(0.01, min(0.99, win_prob_lean))  # Clamp to valid range
+        except Exception:
+            pass  # Calibration failure is non-blocking
         wilson_lb_lean = wilson_lower_bound(win_prob_lean * n_sims, n_sims)
         edge_vs_minus_110 = float(emp_eval["edge"]) if emp_eval["publishAllowed"] else 0.0
         if v66_prop_meta is not None:
@@ -8683,8 +8707,21 @@ def run_stage5_360_conjunction_gate(
         if v66_prop_meta is not None and not bool(v66_prop_meta["stage5_decision"]["sniper_stage5_eligible"]):
             raw_prop_pub = False
         prop_pub_ok = False if wire_first_hold else raw_prop_pub
+
         _fam_key = _stat_to_fam_key.get(stat_key, "")
         _fam_cfg = _prop_fam_heads.get(_fam_key) if _fam_key else None
+        # Apply family-specific temperature from prop_family_calibration_heads_2026.json
+        # if available and family is configured
+        if _fam_cfg is not None and isinstance(_fam_cfg, dict):
+            _fam_temp = _fam_cfg.get("temp")
+            _fam_max_prob = _fam_cfg.get("max_prob_cap")
+            if _fam_temp is not None:
+                # Apply family-specific linear temperature: p_cal = 0.5 + temp * (p_raw - 0.5)
+                win_prob_lean = 0.5 + float(_fam_temp) * (win_prob_lean - 0.5)
+                win_prob_lean = max(0.01, min(0.99, win_prob_lean))
+            if _fam_max_prob is not None:
+                # Cap probability at family maximum
+                win_prob_lean = min(win_prob_lean, float(_fam_max_prob))
         _fam_quarantined = bool(
             isinstance(_fam_cfg, dict) and _fam_cfg.get("eligible_for_play") is False
         )
