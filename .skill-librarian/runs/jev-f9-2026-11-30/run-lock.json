@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "jev-f9-2026-11-30",
+  "run_started_at": "2026-11-30T06:28:08.294112Z",
+  "run_started_epoch_ns": 1796020088294112000,
+  "contract_path": "C:/Users/Garrett/Sports-worktrees/gameday-w12-live/.skill-librarian/runs/jev-f9-2026-11-30/wave-contract.json",
+  "topological_wave_order": [
+    "wave-1",
+    "wave-2"
+  ],
+  "skill_hashes": {
+    "coding-agent": {
+      "skill_md_path": "C:/Users/Garrett/Sports-worktrees/gameday-w12-live/.agents/skills/coding-agent/SKILL.md",
+      "sha256": "23ac77b0de06c983d45457bb24b1030791177b8e683ecfda10e20ba8452c74d2"
+    },
+    "test-driven-development": {
+      "skill_md_path": "C:/Users/Garrett/.gemini/config/skills/test-driven-development/SKILL.md",
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+    }
+  },
+  "immutable_steps": [
+    {
+      "wave_id": "wave-1",
+      "skill_name": "coding-agent",
+      "step_id": "w1-s01",
+      "requirement": "intelligence/kernels/jev_v61_posterior_coupler.py exists and exports couple_jev_into_v61_priors + extract_spine_posteriors",
+      "verification_type": "file",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "f797506668c50b3c1316e48799abc8db642d87a30e61344df8112368f071d68d"
+    },
+    {
+      "wave_id": "wave-1",
+      "skill_name": "coding-agent",
+      "step_id": "w1-s02",
+      "requirement": "tests/kernels/test_jev_v61_posterior_coupler.py passes 7/7 with exit code 0",
+      "verification_type": "command",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "c31af91f670f67441f5d9e925c4465047ea1aee0a44fc04d7cb83076008c07ab"
+    },
+    {
+      "wave_id": "wave-1",
+      "skill_name": "coding-agent",
+      "step_id": "w1-s03",
+      "requirement": "gse_connected_game_workflow.py imports and calls couple_jev_into_v61_priors at Stage 2 with jev_v61_coupling_receipt in output",
+      "verification_type": "file",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "44fbb6d66d0273011254204ed41cf17ce736a48130603608208bf2c5e4045452"
+    },
+    {
+      "wave_id": "wave-1",
+      "skill_name": "coding-agent",
+      "step_id": "w1-s04",
+      "requirement": "scripts/ops/run_jev_full_game_spine.py persists snap_posteriors per snap (off_play_call, def_shell_call, target_carrier, snap_outcome, pressure_disruption)",
+      "verification_type": "file",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "19038279ad34548910778fe67dbdb5e64907f14e046788a8ae4de8f137664b30"
+    },
+    {
+      "wave_id": "wave-2",
+      "skill_name": "test-driven-development",
+      "step_id": "w2-s01",
+      "requirement": "pytest tests/kernels/test_jev_v61_posterior_coupler.py exits 0 with 7 passed",
+      "verification_type": "command",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "90960daa3738a4448050e1b7dedfd195bcecf38ad8b99d88de1e8cb45ec5571f"
+    },
+    {
+      "wave_id": "wave-2",
+      "skill_name": "test-driven-development",
+      "step_id": "w2-s02",
+      "requirement": "A/B workflow run shows l1_prior_shift > 0 and load_bearing_verified=true on SEA@SF spine",
+      "verification_type": "command",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "58fda30a592e620f81b2de9af97002ab0f6a62e63fc922b904431bd91d3cac40"
+    },
+    {
+      "wave_id": "wave-2",
+      "skill_name": "test-driven-development",
+      "step_id": "w2-s03",
+      "requirement": "Sinkhorn conservation gap < 0.01 after coupling tilts applied",
+      "verification_type": "command",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "e676a9dc8e47ee5d657749c3235f6a8740e7a7bf5231a7ed1afe5af3ef9dd6cd"
+    }
+  ],
+  "contract_immutable_sha256": "650946b7b33fac88fe6bae8a3f9435d4a967d3cf3ebab8c46d5bc246c666bfd0",
+  "human_waivers": {},
+  "max_retries": 3
+}

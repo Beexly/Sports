@@ -1,0 +1,17 @@
+{
+  "step_id": "w2-s02",
+  "status": "passed",
+  "evidence": {
+    "test": "couple_jev_into_v61_priors with SEA@SF 168-snap spine",
+    "result": {
+      "l1_prior_shift": 0.120954,
+      "load_bearing_verified": true,
+      "kappa_used": 120.0,
+      "snaps_aggregated": 168,
+      "away_snaps": 84,
+      "home_snaps": 84,
+      "prior_deltas": {"away_pass_rate_adj": 0.07538, "home_pass_rate_adj": -0.045574}
+    },
+    "verified_at": "2026-11-30T06:40:00Z"
+  }
+}

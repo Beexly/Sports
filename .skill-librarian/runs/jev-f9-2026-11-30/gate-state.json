@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "waves": {
+    "wave-1": {
+      "passed": false,
+      "status": "blocked_for_human",
+      "consecutive_blocks": 3,
+      "total_attempts": 3,
+      "escalated": true,
+      "last_blocked_reason": "Step 'w1-s01' status is 'pending' (must be 'passed'); Step 'w1-s02' status is 'pending' (must be 'passed'); Step 'w1-s03' status is 'pending' (must be 'passed'); Step 'w1-s04' status is 'pending' (must be 'passed'); Refuter verdict for step 'w1-s01' missing non-empty 'inspected_paths' (+7 more)",
+      "updated_at": "2026-11-30T06:33:44.679864Z"
+    }
+  },
+  "run_id": "jev-f9-2026-11-30",
+  "updated_at": "2026-11-30T06:33:44.679864Z"
+}

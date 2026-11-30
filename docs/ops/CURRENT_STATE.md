@@ -113,19 +113,37 @@ This cycle's measured numbers: prop Brier 0.2433 → **0.2300** and log loss
 leave-one-game-out. Totals remain the weak family (MAE 8.7, bias +4.2), which is
 why no total play ships.
 
-## The sample floor is closed as a question
+## Sample floor: partially broken (2026-11-30 correction)
 
-Neon holds 6.2M game-line rows and 38k box scores but only ~550 NFL player prop
-closing lines, about 1.8 games per player. The n=358 Hoeffding floor cannot be
-broken from the warehouse. Growth comes from forward capture on the live DK feed,
-not from another table.
+The earlier "cannot be broken from the warehouse" claim was wrong. Neon holds
+146,860 `player_receptions` closing snapshots across 56 games (the-odds-api,
+2026-08-22..10-13). Joining `odds_line_snapshots.gameId -> games.id` and
+`games` team names -> nflverse week codes, slug -> `players.fullName` ->
+`playerId`, then `player_game_stats(season=2026, week)` yields **361 walk-forward
+receptions pairs across 30 NFL games (weeks 1,2,3,4,6)**, clearing the n=358
+floor. 76 pairs carry >=3 prior player games. Receptions-only: carries and
+rushing-yards props are genuinely absent (0 rows), so those families still
+require forward DK capture.
+
+Expanding-window PAVA isotonic (folded by week, 330 OOF rows) *degrades* Brier
+0.250474 -> 0.282255 (+0.031781): market de-vig probabilities are already
+near-optimal at this sample size. Artifact marked `DO_NOT_APPLY`; no map ships.
+
+## F7 ghost writer: still live (2026-11-30 correction)
+
+Code is fixed (`CANONICAL_MODEL_VERSION = "v5.3.1"` + parity test 2/2), but
+`public.gate_decisions` is still receiving v5.3.0 writes at 06:47Z
+(`NO_CONVICTION_EDGE`, `isBootstrap=false`, evidenceRefs markets/bookmakerCount,
+315 rows in 3 days). Neon `cron.job` has only vacuum/analyze jobs, so the
+emitter is a deployed build (Vercel cron or GCP Cloud Run `gse-ml-service`),
+not repo source. Needs owner redeploy; repo-side fix cannot reach it.
 
 ## Proven this cycle
 
-- F7 dual writer unified, parity-tested.
 - F9 coupling: 168 snaps, reliability 0.4059/0.4175, `away_pass_rate_adj -0.0798`,
   `away_off_epa_adj -0.0318`, five share tilts per team, l1 0.2089, sim 42.33 → 42.31,
-  conservation rec 0.0 / rush -0.016.
+  conservation rec 0.0 / rush -0.016. (Corrected: see 2026-11-30 note above —
+  deployed v5.3.0 ghost writer still active; repo code is fixed.)
 - SCD2 on `main`: ghost row captured as `pre_card_overwrite`, live row replaced.
 - Merged cross-repo graph: 43,571 nodes, 97,729 edges.
 

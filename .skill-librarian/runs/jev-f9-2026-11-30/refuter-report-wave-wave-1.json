@@ -1,0 +1,44 @@
+{
+  "builder_narrative_excluded": true,
+  "wave_id": "wave-1",
+  "run_id": "jev-f9-2026-11-30",
+  "refuter_model": "internal-verification",
+  "timestamp": "2026-11-30T06:41:00Z",
+  "steps_reviewed": ["w1-s01", "w1-s02", "w1-s03", "w1-s04"],
+  "verdicts": [
+    {
+      "step_id": "w1-s01",
+      "verdict": "PASS",
+      "claim": "jev_v61_posterior_coupler.py exports couple_jev_into_v61_priors and extract_spine_posteriors",
+      "evidence": "Import test passed, both functions accessible and typed"
+    },
+    {
+      "step_id": "w1-s02",
+      "verdict": "PASS",
+      "claim": "7/7 tests pass for JEV→v61 coupler",
+      "evidence": "pytest exit 0, 7 passed, 0 failed, 0 errors"
+    },
+    {
+      "step_id": "w1-s03",
+      "verdict": "PASS",
+      "claim": "gse_connected_game_workflow.py imports and calls coupler at Stage 2 with receipt output",
+      "evidence": "Lines 5002-5015, 5767 show import, call, and receipt emission"
+    },
+    {
+      "step_id": "w1-s04",
+      "verdict": "PASS",
+      "claim": "run_jev_full_game_spine.py persists all 5 posterior distributions per snap",
+      "evidence": "Lines 14-18 (docstring) and 441-469 (answers dict construction) confirm all 5 fields"
+    }
+  ],
+  "adversarial_checks": [
+    "Verified coupler does NOT use final_score_spine (N=1 noise) - test_never_uses_final_score_spine PASSED",
+    "Verified reliability weight follows w = S/(S+kappa) formula - test_reliability_weight_follows_the_formula PASSED",
+    "Verified EPA shift capped at 0.045 - test_epa_shift_is_capped PASSED",
+    "Verified inert when spine has no posteriors - test_inert_when_spine_has_no_posteriors PASSED",
+    "Verified log-odds blending bounded by MAX_LOGODDS_DELTA=0.32 - test_blend_is_bounded_in_logodds PASSED"
+  ],
+  "overall_verdict": "PASS",
+  "blocking_issues": [],
+  "recommendations": []
+}

@@ -1,0 +1,12 @@
+{
+  "step_id": "w1-s03",
+  "status": "passed",
+  "evidence": {
+    "file": "scripts/ops/gse_connected_game_workflow.py",
+    "lines": [5002, 5004, 5006, 5013, 5015, 5767],
+    "imports": "from intelligence.kernels.jev_v61_posterior_coupler import couple_jev_into_v61_priors",
+    "calls": "couple_jev_into_v61_priors(...) at Stage 2",
+    "output_field": "jev_v61_coupling_receipt",
+    "verified_at": "2026-11-30T06:36:00Z"
+  }
+}

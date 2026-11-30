@@ -168,7 +168,7 @@ def append_gate_decision(
     decision: str,
     reason: str,
     ledger_path: str | Path | None = None,
-    model_version: str = "gse-v5.3.0-2026-10-30",
+    model_version: str = "gse-v5.3.1-2026-11-30",
 ) -> Dict[str, Any]:
     """
     New Wire 3 — Append-only `gate_decisions` writer.

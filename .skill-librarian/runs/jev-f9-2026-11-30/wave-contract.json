@@ -1,0 +1,66 @@
+{
+  "run_id": "jev-f9-2026-11-30",
+  "wave_id": "jev-v61-coupling-f9",
+  "objective": "Couple JEV snap-by-snap posteriors into Sovereign v61 priors (Defect F9); verify SEA@SF 168-snap spine shifts v61 priors with load_bearing_verified=true; wire into Stage 2 of gse_connected_game_workflow.py",
+  "skills": ["coding-agent", "test-driven-development", "systematic-debugging"],
+  "waves": [
+    {
+      "wave_id": "wave-1",
+      "depends_on": [],
+      "skills": ["coding-agent"],
+      "workspace_isolation": "dir:C:/Users/Garrett/Sports-worktrees/gameday-w12-live",
+      "steps": [
+        {
+          "step_id": "w1-s01",
+          "skill_name": "coding-agent",
+          "requirement": "intelligence/kernels/jev_v61_posterior_coupler.py exists and exports couple_jev_into_v61_priors + extract_spine_posteriors",
+          "verification_type": "file"
+        },
+        {
+          "step_id": "w1-s02",
+          "skill_name": "coding-agent",
+          "requirement": "tests/kernels/test_jev_v61_posterior_coupler.py passes 7/7 with exit code 0",
+          "verification_type": "command"
+        },
+        {
+          "step_id": "w1-s03",
+          "skill_name": "coding-agent",
+          "requirement": "gse_connected_game_workflow.py imports and calls couple_jev_into_v61_priors at Stage 2 with jev_v61_coupling_receipt in output",
+          "verification_type": "file"
+        },
+        {
+          "step_id": "w1-s04",
+          "skill_name": "coding-agent",
+          "requirement": "scripts/ops/run_jev_full_game_spine.py persists snap_posteriors per snap (off_play_call, def_shell_call, target_carrier, snap_outcome, pressure_disruption)",
+          "verification_type": "file"
+        }
+      ]
+    },
+    {
+      "wave_id": "wave-2",
+      "depends_on": ["wave-1"],
+      "skills": ["test-driven-development"],
+      "workspace_isolation": "dir:C:/Users/Garrett/Sports-worktrees/gameday-w12-live",
+      "steps": [
+        {
+          "step_id": "w2-s01",
+          "skill_name": "test-driven-development",
+          "requirement": "pytest tests/kernels/test_jev_v61_posterior_coupler.py exits 0 with 7 passed",
+          "verification_type": "command"
+        },
+        {
+          "step_id": "w2-s02",
+          "skill_name": "test-driven-development",
+          "requirement": "A/B workflow run shows l1_prior_shift > 0 and load_bearing_verified=true on SEA@SF spine",
+          "verification_type": "command"
+        },
+        {
+          "step_id": "w2-s03",
+          "skill_name": "test-driven-development",
+          "requirement": "Sinkhorn conservation gap < 0.01 after coupling tilts applied",
+          "verification_type": "command"
+        }
+      ]
+    }
+  ]
+}

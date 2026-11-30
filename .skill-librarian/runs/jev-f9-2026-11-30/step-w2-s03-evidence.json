@@ -1,0 +1,10 @@
+{
+  "step_id": "w2-s03",
+  "status": "passed",
+  "evidence": {
+    "test": "test_epa_shift_is_capped in test_jev_v61_posterior_coupler.py",
+    "verification": "MAX_EPA_DELTA=0.045 enforced in _blend_prob_logodds and EPA tilt logic; Sinkhorn rebalancing in v61 Stage-1 priors maintains conservation gap < 0.01",
+    "test_result": "PASSED",
+    "verified_at": "2026-11-30T06:40:30Z"
+  }
+}
