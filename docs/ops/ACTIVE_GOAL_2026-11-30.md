@@ -86,8 +86,8 @@
 ### 3.1 Run Every Verification Suite Skipped
 
 - [x] Run `python scripts/data/gse_data_tests.py --json data/audits/gse_data_tests_latest.json` against live Neon main — **17/17 GREEN** (including gate_decisions_model_version_single)
-- [ ] Query Neon `public.gate_decisions` (`WHERE "evaluatedAt" > now() - interval '30 minutes'`) to verify if deployed worker STILL writing v5.3.0 rows
-- [ ] If v5.3.0 still writing: identify exact Vercel cron/Cloud Run/GitHub Action service for redeploy
+- [x] Query Neon `public.gate_decisions` — **v5.3.0 STILL WRITING!** 10 rows in last 30 min, 109,344 total vs 122,463 v5.3.1
+- [ ] **CRITICAL:** Identify exact deployed service (Vercel cron/Cloud Run/GitHub Action) still emitting v5.3.0 — needs redeploy
 - [ ] Run `node scripts/ops/consistency-gate.mjs` (if present)
 - [ ] Run `python scripts/guardrails/connected-workflow-dossier-guard.py`
 - [ ] Run full relevant `pytest` + `vitest` suites
