@@ -139,3 +139,31 @@
 
 **Last Updated:** 2026-11-30T15:45:00Z  
 **Next Action:** Disable writing-guard footer, then attempt CAR@TB pregame audit re-run
+
+---
+
+## Cloud session resolution (2026-11-30 21:35Z onward)
+
+The recommendation above is implemented in code and verified, not merely documented.
+
+P1.1 Totals: DONE. Fair total immutable; _resolve_totals_calibration() refuses the 11-game
+artifact on four checks; TOTALS_CALIBRATION_QUARANTINE binds at item level.
+P1.2 Stacked shrink: DONE. k=0.30 and family temperature recorded in calibration_layers,
+never applied.
+P1.3 Board fitness: DONE in the workflow, plus the larger hole - build_board stamped
+_now() as the board timestamp, so staleness was unobservable on the publish path.
+P1.4 Week 9 drift: DONE. Malik Davis 51.4 in eefe63e72, removed in 5394dc2a6; Ollie
+Gordon II 86.4 -> 47.4. See docs/engine/WEEK9_DOSSIER_DRIFT_2026_11_30.md.
+P2 FAM_233 leak: NOT APPLICABLE. The identifier and the +0.2301 constant do not exist
+anywhere in HEAD; L26 exclusion is already receipted.
+P4.1 Kickers: PARTIAL. Markets map to named families with head_status; the settled OOS
+head is still missing.
+P5 Fresh CAR@TB board: BLOCKED. No odds-feed keys and no DATABASE_URL. The committed DK
+board holds 0 props and 0 priced, so coverage is 0/95 and nothing may publish.
+
+Under 43.5 can no longer publish through any path, and neither can any other full-game
+total, until a roof-conditioned multi-week OOS artifact exists.
+
+Remaining honest gap: the prop surface sits at base-rate parity (Brier 0.2477 vs 0.2474
+for a constant). Calibration cannot fix that; only better inputs can. See
+docs/strategy/WEEK12_MNF_ENGINE_REMEDIATION_2026_11_30.md section 2.

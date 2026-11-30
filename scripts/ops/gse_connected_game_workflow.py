@@ -9650,11 +9650,21 @@ def run_stage5_360_conjunction_gate(
     # dossier timestamp is only a fallback) and requires real two-sided coverage.
     # On failure every item is disarmed, because the board compiler
     # (autonomous_pregame_board.py) reads item-level flags, not the top level.
-    _board_fitness = _board_fitness_report(
-        board_doc=board,
-        dossier_timestamp=stage0_allowlist.get("generated_at_utc"),
-        total_evaluated_markets=len(game_line_evaluations) + len(prop_evaluations),
-    )
+    try:
+        _board_fitness = _board_fitness_report(
+            board_doc=board,
+            dossier_timestamp=stage0_allowlist.get("generated_at_utc"),
+            total_evaluated_markets=len(game_line_evaluations) + len(prop_evaluations),
+        )
+    except Exception as _fit_exc:  # noqa: BLE001 - a broken gate must not become a passing gate
+        _board_fitness = {
+            "schema": "gse_board_fitness_report_v1",
+            "pass": False,
+            "failures": [f"fitness_report_error:{type(_fit_exc).__name__}"],
+            "board_age_hours": None,
+            "two_sided_coverage": None,
+            "timestamp_source": "error",
+        }
     if not _board_fitness["pass"]:
         _fitness_reason = "HALT_BOARD_FITNESS_FAILED: " + "|".join(_board_fitness["failures"])
         circuit_breaker_status = "HALT_BOARD_FITNESS_FAILED"
