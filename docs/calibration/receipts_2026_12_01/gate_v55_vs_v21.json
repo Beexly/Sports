@@ -1,0 +1,60 @@
+{
+  "n_paired": 2913,
+  "mean_brier_delta": -0.0007871913534707882,
+  "brier_base": 0.21750263945337497,
+  "brier_cand": 0.21671544809990417,
+  "runs": [
+    {
+      "run": 1,
+      "seed": 20261201,
+      "ci95": [
+        -0.001680692990720978,
+        8.414790690021354e-05
+      ],
+      "crosses_zero": true,
+      "improves": false
+    },
+    {
+      "run": 2,
+      "seed": 20261202,
+      "ci95": [
+        -0.0016922882467618689,
+        0.00012381548834276818
+      ],
+      "crosses_zero": true,
+      "improves": false
+    },
+    {
+      "run": 3,
+      "seed": 20261203,
+      "ci95": [
+        -0.0017367107440449474,
+        0.0001565227086618973
+      ],
+      "crosses_zero": true,
+      "improves": false
+    },
+    {
+      "run": 4,
+      "seed": 20261204,
+      "ci95": [
+        -0.0016850924621054691,
+        0.00011270825579621028
+      ],
+      "crosses_zero": true,
+      "improves": false
+    },
+    {
+      "run": 5,
+      "seed": 20261205,
+      "ci95": [
+        -0.001710200515540546,
+        8.675503490936794e-05
+      ],
+      "crosses_zero": true,
+      "improves": false
+    }
+  ],
+  "verdict": "FAIL_REVERT",
+  "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+}

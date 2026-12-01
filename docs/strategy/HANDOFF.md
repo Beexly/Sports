@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Antigravity full-rollout branch -- Wave 4 Calibration Reconciliation, WeatherNext 3 + Earth2Studio + NWS & Prop-CLV)
+
+- **What changed**: Added `docs/calibration/OOS-BRIER-RECONCILIATION-2026-12-01.md` + raw JSON receipts (`docs/calibration/receipts_2026_12_01/`), TypeScript stadium weather ensemble adapter `apps/web/lib/weather/weathernext-adapter.ts` + `apps/web/__tests__/weathernext-adapter.test.ts` (`WeatherNext 3` -> `Earth2Studio` -> `NWS` fallback, `TB` outdoor enforced, zero `openweathermap`), and isolated DuckDB audit table `scripts/ops/prop_clv_audit_duckdb.py` + `tests/ops/test_prop_clv_audit_duckdb.py` (`audit_only.prop_clv_audit`, `MODEL_PRIOR_EXPORT_FORBIDDEN = True`). Companion `gse-ml-service` committed `verification/gse_calibration_and_reapo_gate.py` + `app/weather/weathernext_earth2_adapter.py` (`64053b5`, 390 passed, 3 skipped).
+- **Proven**: Reconciled `phase54_v21` (`2016-2025` `0.217883`, `n=2,751`; `2016-2026` `0.217503`, `n=2,913`) vs `p_v40` (`0.216887`, REAPO gate `FAIL_REVERT` `1/5`), `p_v55` (`0.216715`, `FAIL_REVERT` `0/5`), `p_v51_shadow_universe` (`0.216385`, **`PASS` `5/5`**), and `wiring_order_v2` `gse_shrunk_oos_brier=0.216426`. `weathernext-adapter.test.ts` `2/2` passed; `test_prop_clv_audit_duckdb.py` `1/1` passed.
+- **Not proven / gaps**: Live `WeatherNext 3` / `Earth2Studio` HTTP calls await owner `GOOGLE_WEATHER_API_KEY` / `EARTH2STUDIO_ENDPOINT_URL`.
+- **Next role**: Complete Wave 5 (media pipeline, `/parlay-mri` OCR benchmark, TrackEval, isolated Cosmos 3 runner), isolated Track 3, Wave 6 final guardrails, and sequential pushes.
+
+---
+
 ## 2026-12-01 (Antigravity full-rollout branch -- Wave 2 $0 router v2, Headroom bench, HITL & Valen QA gates)
 
 - **What changed**: Added unified `$0`-first router config `config/gse_model_router_config.yaml` (`GEMINI_FREE_TIER_API_KEY` hydrogen/flash, `GEMINI_GSE_TIER1_API_KEY` <=150/day Google Search Grounding quota, manual-only `genie-4`, zero AWS Bedrock, zero Alibaba, Headroom `:8787` proxy), `scripts/ops/validate_router_config.py`, `scripts/ops/headroom_compress_bench.py`, pure-stdlib `scripts/ops/gse_slack_hitl_gate.py`, and `scripts/ops/gse_valen_qa_gates.py` with tests under `tests/ops/`.
