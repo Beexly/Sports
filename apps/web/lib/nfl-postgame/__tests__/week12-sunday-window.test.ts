@@ -5,6 +5,7 @@ import {
   resolveWeek12SundayWindow,
   WEEK12_EARLY_KICKOFF_UTC_MS,
   WEEK12_LATE_KICKOFF_UTC_MS,
+  WEEK12_MNF_FINAL_SCORELINE,
   WEEK12_MNF_KICKOFF_UTC_MS,
   WEEK12_SNF_KICKOFF_UTC_MS,
   WEEK12_SUNDAY_ONLY_GAMES,
@@ -120,10 +121,15 @@ describe("resolveActiveNflSlateBanner on Week 12 Sunday", () => {
     expect(banner.summary).not.toContain("tonight at 8:15 PM ET");
   });
 
-  it("closes the week without asserting any score it does not have", () => {
+  it("closes the week with the verified MNF final, never calling a finished game pending", () => {
+    // Monday Night Football CAR @ TB has closed. The Week-12 close copy must
+    // name the real result (Carolina 38 @ Tampa Bay 20) instead of restating the
+    // matchup with no score - the same rule the holiday finals already follow.
     const banner = resolveActiveNflSlateBanner(new Date("2026-12-01T05:00:00Z"));
     expect(banner.summary).toContain("Week 12 closed");
     expect(banner.summary).not.toContain("kicks off Sun Nov 29");
+    expect(banner.summary).toContain(WEEK12_MNF_FINAL_SCORELINE);
+    expect(banner.summary.toLowerCase()).not.toContain("pending");
   });
 });
 

@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-01 16:40 UTC (Hermes takeover cycle -- /record + /matchups: stop calling the finished MNF game pending, state its verified final, C-182)
+
+- **What changed**: Monday Night Football CAR @ TB closed Week 12 on 2026-11-30 8:15 PM ET and is final (Carolina 38 @ Tampa Bay 20). Two public surfaces still described it as unfinished: `apps/web/app/record/page.tsx` printed "MNF Pending" (release-baseline eyebrow), "MNF CAR @ TB pending" (StatCard sub) and a present-tense "card run on our active baseline"; and the `CLOSED` branch of `resolveActiveNflSlateBanner` in `apps/web/lib/nfl-postgame/public-feed.ts` restated the matchup with no score. Added `WEEK12_MNF_FINAL_SCORELINE = "CAR 38 @ TB 20"` (provenance: ESPN NFL scoreboard captured 2026-12-01; consistent with the post-Week-12 records the public feed already serves -- Carolina 5-5, Tampa Bay 3-7) and used it on both surfaces.
+- **Proven**: `week12-sunday-window.test.ts` 18/18 + `nfl-postgame-and-revalidate.test.ts` 25/25 + `sleep-window-and-sunday-harmony.test.ts` 8/8 (added: the CLOSED banner carries the MNF final and the word "pending" never appears; /record static markup carries "MNF final CAR 38 @ TB 20." and no "MNF Pending"). `tsc --noEmit -p apps/web` exit 0. `scripts/trust-gate.mjs` OK (4,969 files). `apps/mobile/scripts/lint-rules.js` 0 violations. `scripts/guardrails/connected-workflow-dossier-guard.py` PASS (Stage 0..5 receipt + zero-contamination).
+- **Not proven / gaps**: `npm run guardrails` (`scripts/guardrails/run-all.mjs`) still cannot finish inside the headless cron window (secret-scan needs a TTY); ran the copy-relevant gates individually. `dependency-audit` still FAILS on the unwaived `cross-spawn 7.0.0-7.0.6` advisory -- pre-existing, not from this diff. The /matchups "Week 12 Sunday & MNF" board still badges all 11 finished games "KICKED OFF" with no result (the badge is documented to "only ever claim kicked off, never a score"); rolling it to FINAL with scores is the next content task.
+- **Next role**: `resolveActiveNflSlateBanner` still has no Week-13 branch, so /matchups keeps rendering the Week-12 CLOSED copy (now date-correct AND MNF-result-complete) for the rest of Week 13. Rolling the banner forward to a real Week-13 slate remains the next content task.
+
+---
+
 ## 2026-12-01 (Hermes takeover cycle -- /matchups Week 13 opener copy: stop printing the UTC day as the ET day, C-181)
 
 - **What changed**: `apps/web/lib/nfl-postgame/public-feed.ts` -- the `CLOSED` Week-12 branch printed "Week 13 opens Thu Dec 4" for the whole post-MNF stretch (it is what /matchups renders live on Tue 2026-12-01). The slate calendar's Week 13 `tnfKickoffIso` (`lib/packages/current-slate-meta.ts`) is `2026-12-04T01:15:00Z` = Thursday Dec 3, 8:15 PM ET; Dec 4 is a Friday. Every other sentence in the file renders the ET calendar day (MNF `2026-12-01T01:15:00Z` -> "Mon Nov 30"), so this was a UTC/ET slip. Extracted `WEEK13_TNF_OPENER_ET_LABEL = "Thu Dec 3"` + `WEEK13_TNF_MATCHUP = "KC @ LA"` and used them in both the status clause and the headline.

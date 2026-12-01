@@ -378,6 +378,11 @@ describe("Neon sleep-window guards & Week 12 Sunday Nov 29 surface harmony", () 
     expect(recordHtml).toContain("39-38");
     expect(recordHtml).toContain("Under 37.5");
     expect(recordHtml).toContain("5-27");
+    // Week 12 closed with Monday Night Football CAR @ TB final (Carolina 38 @
+    // Tampa Bay 20). /record must name the result, never call it pending.
+    expect(recordHtml).toContain("MNF final CAR 38 @ TB 20.");
+    expect(recordHtml).not.toContain("MNF Pending");
+    expect(recordHtml).not.toContain("MNF CAR @ TB pending");
     expect(recordHtml).not.toContain("Black Friday DEN @ PIT Live");
 
     expect(ACTIVE_WEEK12_SUNDAY_ENVIRONMENT_ANALYTICS.week).toBe(12);

@@ -561,6 +561,18 @@ export const WEEK12_WINDOW_CLOSE_UTC_MS = Date.parse("2026-12-01T04:30:00Z");
 export const WEEK13_TNF_OPENER_ET_LABEL = "Thu Dec 3";
 export const WEEK13_TNF_MATCHUP = "KC @ LA";
 
+/**
+ * WEEK 12 MNF FINAL LAW (named 2026-12-01).
+ *
+ * Monday Night Football CAR @ TB closed Week 12 on 2026-11-30 (8:15 PM ET).
+ * The game is final: Carolina 38 @ Tampa Bay 20 (ESPN NFL scoreboard, captured
+ * 2026-12-01, consistent with the post-Week-12 records the public feed already
+ * serves - Carolina 5-5, Tampa Bay 3-7). After the MNF window closes the WEEK_12
+ * copy must name that result and must never call the game pending. Shared so
+ * /matchups and /record cannot drift apart.
+ */
+export const WEEK12_MNF_FINAL_SCORELINE = "CAR 38 @ TB 20";
+
 export type Week12SundayWindow = "PRE_KICKOFF" | "EARLY" | "LATE" | "SNF" | "MNF" | "CLOSED";
 
 export function resolveWeek12SundayWindow(now: Date): Week12SundayWindow {
@@ -598,7 +610,10 @@ function week12SundayStatusClause(window: Week12SundayWindow, now: Date): string
     case "MNF":
       return "Monday Night Football CAR @ TB kicked off at 8:15 PM ET; it closes Week 12.";
     case "CLOSED":
-      return `Week 12 closed with Monday Night Football CAR @ TB; Week 13 opens ${WEEK13_TNF_OPENER_ET_LABEL} with ${WEEK13_TNF_MATCHUP}.`;
+      // The game is final now (WEEK12_MNF_FINAL_SCORELINE); name the result
+      // instead of restating the matchup with no score, the way the holiday
+      // finals are rendered above.
+      return `Week 12 closed with Monday Night Football: ${WEEK12_MNF_FINAL_SCORELINE}; Week 13 opens ${WEEK13_TNF_OPENER_ET_LABEL} with ${WEEK13_TNF_MATCHUP}.`;
   }
 }
 

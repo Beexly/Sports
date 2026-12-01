@@ -13,6 +13,7 @@ import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-l
 import { buildConversionSocialMetadata } from "@/lib/conversion/page-social-metadata";
 import { loadThreeLedgerEpochs } from "@/lib/proof/three-ledger-epochs";
 import { ThreeLedgerEpochPanel } from "@/components/proof/three-ledger-epoch-panel";
+import { WEEK12_MNF_FINAL_SCORELINE } from "@/lib/nfl-postgame/public-feed";
 
 export const dynamic = "force-dynamic";
 
@@ -82,7 +83,7 @@ export default function RecordPage(): JSX.Element {
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-verify">
-                Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday &amp; Sunday Closed · MNF Pending)
+                Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday &amp; Sunday Closed · MNF Final {WEEK12_MNF_FINAL_SCORELINE})
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
                 {formatWlp(ledger.official.wlp)} Verified Public Record · Week 12 Sunday Slate Closed
@@ -97,15 +98,15 @@ export default function RecordPage(): JSX.Element {
             Thursday and Black Friday finals (CHI -1.5 won 39-35; PHI +8.5 won outright 39-38;
             DEN @ PIT Under 37.5 won 5-27 at 32 total points; KC @ BUF main line passed
             pre-kickoff and landed 10-13). The Week 12 Sunday Nov 29 slate and Monday Night
-            Football CAR @ TB card run on our active injury-audited baseline capped at 3-8 plays
-            per week.
+            Football CAR @ TB card ran on our active injury-audited baseline capped at 3-8 plays
+            per week; Week 12 closed Monday with MNF final {WEEK12_MNF_FINAL_SCORELINE}.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <StatCard
               label="Verified Official Baseline"
               value={`${formatWlp(ledger.official.wlp)} (${formatUnits(ledger.official.units.total)})`}
-              sub="Derived dynamically from verifiedLedger; Week 12 Thu-Fri Holiday Merkle Sniper settled 3-0-0 (+1.32u, incl. DEN @ PIT Under 37.5 at 5-27 [32 pts]); Sunday Nov 29 slate closed; MNF CAR @ TB pending."
+              sub={`Derived dynamically from verifiedLedger; Week 12 Thu-Fri Holiday Merkle Sniper settled 3-0-0 (+1.32u, incl. DEN @ PIT Under 37.5 at 5-27 [32 pts]); Sunday Nov 29 slate closed; MNF final ${WEEK12_MNF_FINAL_SCORELINE}.`}
               tone="text-verify"
             />
             <StatCard
