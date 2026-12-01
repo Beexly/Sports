@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Antigravity full-rollout branch -- Wave 2 $0 router v2, Headroom bench, HITL & Valen QA gates)
+
+- **What changed**: Added unified `$0`-first router config `config/gse_model_router_config.yaml` (`GEMINI_FREE_TIER_API_KEY` hydrogen/flash, `GEMINI_GSE_TIER1_API_KEY` <=150/day Google Search Grounding quota, manual-only `genie-4`, zero AWS Bedrock, zero Alibaba, Headroom `:8787` proxy), `scripts/ops/validate_router_config.py`, `scripts/ops/headroom_compress_bench.py`, pure-stdlib `scripts/ops/gse_slack_hitl_gate.py`, and `scripts/ops/gse_valen_qa_gates.py` with tests under `tests/ops/`.
+- **Proven**: `python -m pytest -v tests/ops/test_validate_router_config.py tests/ops/test_gse_slack_hitl_gate.py tests/ops/test_gse_valen_qa_gates.py` passed `9/9`; `validate_router_config.py --online` verified 0 violations against live NVIDIA NIM `/v1/models`; `headroom_compress_bench.py` measured `43.43%` compaction (`20,400,188` -> `11,540,164` bytes across 5 Week 12 dossiers). Companion `agent-bus` repo wired `sports-leader-mcp 0.10.1` (54 keyless tools, live NFL scoreboard smoke exit 0).
+- **Not proven / gaps**: Live Slack/Telegram webhook POSTs and live Google AI Studio calls depend on owner `.env` keys (`SLACK_WEBHOOK_URL`, `GEMINI_FREE_TIER_API_KEY`, `GEMINI_GSE_TIER1_API_KEY`).
+- **Next role**: Complete Waves 3-6 (GSI Frontier Science grants/kernels, WeatherNext 3 + calibration reconciliation, media/TrackEval/Cosmos 3) and publish rollout report.
+
+---
+
 ## 2026-12-01 (Antigravity full-rollout branch -- Wave 1 Neon secret scrub, gitleaks/box_policy/safemcp hardening, and cross-repo security verification)
 
 - **What changed**: Scrubbed live Neon DB URI from `docs/dfs/research/2026-09-25/HANDOFF-CONTINUE-WIRING-2.md` and `npg_*`/JWT strings from `brain/feeds/2026-11-14/arxiv_sovereign_and_shard_b_trainer_feed_part02.jsonl` and `foundry/artifacts/primitives/3f00e90417a8272a.json`; hardened `.gitignore` (`brain/mind_*.jsonl`, `.agents/teamwork/**/BRIEFING.md`); added `.gitleaks.toml`, `box.toml`, `scripts/ops/box_policy.py` wired into `hermes_overnight_autonomous_supervisor.py` and `hermes-runner.ps1`; pinned `@playwright/mcp@0.0.86` in `.mcp.json`; wrote `docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md`.
