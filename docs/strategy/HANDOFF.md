@@ -5,6 +5,26 @@ next role must do.
 
 ---
 
+## 2026-12-01 (CAR @ TB MNF live 168-snap JEV spine, 50/50 board, 5:45 PM CST inactives & 10k coupled dossier)
+
+- **What changed**:
+  - `scripts/ops/run_jev_full_game_spine.py`: mapped `pressure_disruption` `noul` scalar into `{"pressure": p, "clean": 1-p}` in `snap_posteriors` so `jev_v61_posterior_coupler.py` couples all 5 posterior channels; fixed OpenRouter Decisions API env precedence when `OPENROUTER_API_KEY` is exported and `TYPESAFE_API_KEY` is unset.
+  - `scripts/ops/merge_pinnacle_prices_into_board.py`: mapped all 16 two-way Pinnacle prop categories (excluding one-way `anytime_td`), resolved roster teams/positions, enforced Stage-0 official 5:45 PM CST exclusions, and merged live two-sided Pinnacle quotes (`50/50 = 1.000` coverage on `data/engine/week12_car_tb_dk_live_board.json`).
+  - `scripts/ops/gse_connected_game_workflow.py`: fixed `{{"v66_props_calibration": ...}}` double-brace dict literal syntax typo at line 9136 inside Stage 5.
+  - `scripts/ops/eval_period_families.py` & `scripts/ops/build_mnf_showdown_dfs_audit.py`: added `--pinnacle`/`--kalshi` flags and generic Stage-2 branch lookup; added MNF Showdown DG `157087` audit builder.
+  - `scripts/guardrails/connected-workflow-dossier-guard.py`, `tests/test_totals_calibration_certification_redteam_2026_11_30.py`, `tests/test_board_compiler_disarm_2026_11_30.py`: fixed hardcoded `/opt/data/work/w12` path, pinned stale-dossier disarm test to `7cdbe29bb`, and updated Invariant 4 to accept the `2026-11-06` superseding doctrine marker alongside legacy `47-19-1`.
+  - Refreshed `CAR@TB` Stage-0 context/inactives (`event=401873094`), live DK/Pinnacle/Kalshi snapshots, 168-snap live JEV spine, and 10,000-world coupled dossier (`l1_prior_shift=0.203597`, `master_bundle_sha256: 26439040a7c8b47a`).
+- **What was proven**:
+  - `pytest` (6 MNF/calibration/coupler suites): `50 passed` in 68.60s.
+  - `python scripts/guardrails/connected-workflow-dossier-guard.py`: `PASS`.
+  - `node scripts/ops/consistency-gate.mjs`: `PASS` (`0` errors).
+  - Secret scan across 26 staged files: `0` hits.
+  - Neon `main` `neondb_owner` publish (`cmt4fewwj00lneat5q5h9dshh`, explicit founder override): `CAR +3.5` (`cmt4fffwz093neat513q0yw6t`) & `Carolina Panthers ML` (`mnf_w12_car_tb_ml_20261130`) set `PREMIUM` / `isPublished=TRUE` + mirrored to `picks_snapshot`; `TOTAL` remains unpublished (`QUARANTINED_TOTALS`).
+- **Next role must do**:
+  - Grade `CAR@TB` post-game and keep the automated Stage-5 `0 BETS` discipline intact unless a roof-conditioned multi-week OOS totals calibrator clears certification.
+
+---
+
 ## 2026-11-30 (Brier decomposition implemented; the word "temperature" is a trap)
 
 - **What changed**:

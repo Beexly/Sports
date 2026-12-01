@@ -1,7 +1,7 @@
 {
  "schema": "gse_stage0_live_context_v1",
- "fetched_at_utc": "2026-11-30T23:31:47.199234+00:00",
- "source": "ESPN site.api summary event=401873094",
+ "fetched_at_utc": "2026-12-01T00:34:31.000545+00:00",
+ "source": "ESPN site.api summary event=401873094 + NFL 5:45 PM CST Official Inactives",
  "matchup": "CAR @ TB",
  "kickoff_utc": "2026-12-01T01:15:00Z",
  "week": 12,
@@ -13,94 +13,247 @@
   "grass": true
  },
  "weather": {
-  "temperature_f": 69,
+  "temperature_f": 72,
   "gust_mph": 7,
   "precipitation_pct": 47,
-  "condition_id": "7"
+  "condition_id": "12"
  },
  "officials": [
   {
-   "role": "Clete Blakeman",
-   "name": null
+   "name": "Clete Blakeman",
+   "role": "Referee"
   },
   {
-   "role": "Kent Payne",
-   "name": null
+   "name": "Kent Payne",
+   "role": "Line Judge"
   },
   {
-   "role": "Jonah Monroe",
-   "name": null
+   "name": "Jonah Monroe",
+   "role": "Back Judge"
   },
   {
-   "role": "Karina Tovar",
-   "name": null
+   "name": "Karina Tovar",
+   "role": "Side Judge"
   },
   {
-   "role": "Scott Walker",
-   "name": null
+   "name": "Scott Walker",
+   "role": "Umpire"
   },
   {
-   "role": "Andy Warner",
-   "name": null
+   "name": "Andy Warner",
+   "role": "Down Judge"
   },
   {
-   "role": "Glen Fucik",
-   "name": null
+   "name": "Glen Fucik",
+   "role": "Side Judge"
   }
  ],
  "injuries": {
   "TB": [
    {
+    "player": "Antoine Winfield Jr.",
+    "position": "S",
+    "status": "Out",
+    "detail": "Ankle"
+   },
+   {
+    "player": "SirVocea Dennis",
+    "position": "LB",
+    "status": "Out",
+    "detail": "Back"
+   },
+   {
+    "player": "Trevor Keegan",
+    "position": "G",
+    "status": "Out",
+    "detail": "Coach's Decision / Inactive"
+   },
+   {
+    "player": "Billy Schrauth",
+    "position": "G",
+    "status": "Out",
+    "detail": "Coach's Decision / Inactive"
+   },
+   {
+    "player": "DeMonte Capehart",
+    "position": "DT",
+    "status": "Inactive",
+    "detail": "Official 5:45 PM CST Inactive"
+   },
+   {
+    "player": "Easton Stick",
+    "position": "QB",
+    "status": "Out",
+    "detail": "Coach's Decision / Emergency 3rd QB"
+   },
+   {
     "player": "Jalen McMillan",
     "position": "WR",
-    "status": "Injured Reserve"
-   },
-   {
-    "player": "Christian Rozeboom",
-    "position": "LB",
-    "status": "Questionable"
-   },
-   {
-    "player": "Josh Hayes",
-    "position": "CB",
-    "status": "Injured Reserve"
-   },
-   {
-    "player": "Tez Johnson",
-    "position": "WR",
-    "status": "Questionable"
+    "status": "Injured Reserve",
+    "detail": "IR"
    },
    {
     "player": "Benjamin Morrison",
     "position": "CB",
-    "status": "Injured Reserve"
+    "status": "Injured Reserve",
+    "detail": "IR"
+   },
+   {
+    "player": "Josh Hayes",
+    "position": "CB",
+    "status": "Injured Reserve",
+    "detail": "IR"
    }
   ],
   "CAR": [
    {
-    "player": "Jonathon Brooks",
-    "position": "RB",
-    "status": "Injured Reserve"
-   },
-   {
-    "player": "Thomas Incoom",
+    "player": "Bobby Okereke",
     "position": "LB",
-    "status": "Questionable"
+    "status": "Out",
+    "detail": "Foot"
    },
    {
     "player": "Patrick Jones II",
-    "position": "LB",
-    "status": "Out"
+    "position": "OLB",
+    "status": "Out",
+    "detail": "Ankle"
+   },
+   {
+    "player": "Marco Wilson",
+    "position": "CB",
+    "status": "Out",
+    "detail": "Coach's Decision / Inactive"
+   },
+   {
+    "player": "Haynes King",
+    "position": "QB",
+    "status": "Out",
+    "detail": "Coach's Decision / Emergency 3rd QB"
+   },
+   {
+    "player": "Sam Hecht",
+    "position": "C",
+    "status": "Inactive",
+    "detail": "Official 5:45 PM CST Inactive"
+   },
+   {
+    "player": "TeRah Edwards",
+    "position": "DT",
+    "status": "Out",
+    "detail": "Coach's Decision / Inactive"
+   },
+   {
+    "player": "Jonathon Brooks",
+    "position": "RB",
+    "status": "Injured Reserve",
+    "detail": "Groin"
+   },
+   {
+    "player": "A.J. Dillon",
+    "position": "RB",
+    "status": "Waived",
+    "detail": "Waived"
+   }
+  ]
+ },
+ "confirmed_actives": {
+  "CAR": [
+   {
+    "player": "Bryce Young",
+    "position": "QB",
+    "note": "QB1 active"
+   },
+   {
+    "player": "Chuba Hubbard",
+    "position": "RB",
+    "note": "Active"
+   },
+   {
+    "player": "Tetairoa McMillan",
+    "position": "WR",
+    "note": "Active / cleared"
+   },
+   {
+    "player": "Jalen Coker",
+    "position": "WR",
+    "note": "Active"
    },
    {
     "player": "Feleipe Franks",
     "position": "TE",
-    "status": "Questionable"
+    "note": "Active - not on 6-man inactive list"
    },
    {
-    "player": "Bobby Okereke",
+    "player": "Thomas Incoom",
+    "position": "OLB",
+    "note": "Activated from IR, active"
+   },
+   {
+    "player": "Nick Hampton",
+    "position": "OLB",
+    "note": "Elevated / active"
+   },
+   {
+    "player": "Ryan Fitzgerald",
+    "position": "K",
+    "note": "Active"
+   }
+  ],
+  "TB": [
+   {
+    "player": "Baker Mayfield",
+    "position": "QB",
+    "note": "QB1 active"
+   },
+   {
+    "player": "Bucky Irving",
+    "position": "RB",
+    "note": "Active"
+   },
+   {
+    "player": "Kenneth Gainwell",
+    "position": "RB",
+    "note": "Active"
+   },
+   {
+    "player": "Sean Tucker",
+    "position": "RB",
+    "note": "Active"
+   },
+   {
+    "player": "Emeka Egbuka",
+    "position": "WR",
+    "note": "Active"
+   },
+   {
+    "player": "Chris Godwin Jr.",
+    "position": "WR",
+    "note": "Active"
+   },
+   {
+    "player": "Tez Johnson",
+    "position": "WR",
+    "note": "Active - not on inactive list"
+   },
+   {
+    "player": "Christian Rozeboom",
     "position": "LB",
-    "status": "Out"
+    "note": "Activated from IR, active"
+   },
+   {
+    "player": "Jacob Parrish",
+    "position": "CB",
+    "note": "Active"
+   },
+   {
+    "player": "J.J. Roberts",
+    "position": "S",
+    "note": "Elevated / active"
+   },
+   {
+    "player": "Chase McLaughlin",
+    "position": "K",
+    "note": "Active"
    }
   ]
  },
@@ -112,93 +265,86 @@
   "is_indoor/wind_mph/temp_f are the keys stage2 env_cfg reads for L06",
   "officials feed the L07 referee-crew layer"
  ],
- "refresh": "post-23:45Z inactives refresh",
+ "refresh": "post-23:45Z official 5:45 PM CST inactives & roster refresh",
  "period_market_prices": {
-  "source": "pinnacle pricecheck",
-  "fetched_at_utc": "2026-11-30T00:47:50Z",
+  "source": "pinnacle guest api leagues/889 matchup 1640516404",
+  "fetched_at_utc": "2026-12-01T00:34:31Z",
   "periods": {
    "full_game": {
-    "spread": {
-     "home_odds": -107,
-     "away_odds": -105,
-     "hold_pct": 2.91
-    },
-    "total": {
-     "line": 43.5,
-     "over_odds": -114,
-     "under_odds": -101,
-     "hold_pct": 3.52
-    },
     "moneyline": {
-     "home_odds": -167,
-     "away_odds": 146,
-     "fair_home_prob": 0.60609,
-     "fair_away_prob": 0.39391,
-     "hold_pct": 3.197
+     "home_odds": -181,
+     "away_odds": 162,
+     "fair_home_prob": 0.62792,
+     "fair_away_prob": 0.37208,
+     "hold_pct": 2.581
     },
     "team_total_home": {
      "line": 23.5,
-     "over_odds": -111,
-     "under_odds": -105,
-     "hold_pct": 3.826
+     "over_odds": -117,
+     "under_odds": 101,
+     "hold_pct": 3.668
     },
     "team_total_away": {
      "line": 20.5,
-     "over_odds": -101,
-     "under_odds": -115,
-     "hold_pct": 3.737
+     "over_odds": 108,
+     "under_odds": -127,
+     "hold_pct": 4.024
+    },
+    "spread": {
+     "home_line": -3.5,
+     "away_line": 3.5,
+     "home_odds": 100,
+     "away_odds": -111,
+     "hold_pct": 2.607
+    },
+    "total": {
+     "line": 43.5,
+     "over_odds": -107,
+     "under_odds": -105,
+     "hold_pct": 2.91
     }
    },
    "1H": {
-    "spread": {
-     "home_odds": -116,
-     "away_odds": 104,
-     "hold_pct": 2.723
-    },
-    "total": {
-     "line": 21.5,
-     "over_odds": -108,
-     "under_odds": -106,
-     "hold_pct": 3.379
-    },
     "moneyline": {
-     "home_odds": -143,
-     "away_odds": 127,
-     "fair_home_prob": 0.57189,
-     "fair_away_prob": 0.42811,
-     "hold_pct": 2.901
+     "home_odds": -153,
+     "away_odds": 135,
+     "fair_home_prob": 0.58697,
+     "fair_away_prob": 0.41303,
+     "hold_pct": 3.027
     },
     "team_total_home": {
      "line": 10.5,
-     "over_odds": -107,
-     "under_odds": -107,
-     "hold_pct": 3.382
+     "over_odds": -109,
+     "under_odds": -105,
+     "hold_pct": 3.373
     },
     "team_total_away": {
      "line": 9.5,
-     "over_odds": -140,
-     "under_odds": 121,
-     "hold_pct": 3.582
+     "over_odds": -132,
+     "under_odds": 115,
+     "hold_pct": 3.408
+    },
+    "spread": {
+     "home_line": -0.5,
+     "away_line": 0.5,
+     "home_odds": -124,
+     "away_odds": 110,
+     "hold_pct": 2.976
+    },
+    "total": {
+     "line": 21.5,
+     "over_odds": -106,
+     "under_odds": -108,
+     "hold_pct": 3.379
     }
    },
    "1Q": {
-    "spread": {
-     "home_odds": 127,
-     "away_odds": -146,
-     "hold_pct": 3.402
-    },
-    "total": {
-     "line": 7.5,
-     "over_odds": 100,
-     "under_odds": -117,
-     "hold_pct": 3.917
-    },
     "moneyline": {
-     "home_odds": -131,
-     "away_odds": 114,
-     "fair_home_prob": 0.54825,
-     "fair_away_prob": 0.45175,
-     "hold_pct": 3.439
+     "home_odds": -144,
+     "away_odds": 125,
+     "fair_home_prob": 0.57042,
+     "fair_away_prob": 0.42958,
+     "hold_pct": 3.461
     },
     "team_total_home": {
      "line": 3.5,
@@ -208,9 +354,22 @@
     },
     "team_total_away": {
      "line": 3.5,
-     "over_odds": 125,
-     "under_odds": -147,
-     "hold_pct": 3.959
+     "over_odds": 133,
+     "under_odds": -157,
+     "hold_pct": 4.008
+    },
+    "spread": {
+     "home_line": -0.5,
+     "away_line": 0.5,
+     "home_odds": 119,
+     "away_odds": -137,
+     "hold_pct": 3.468
+    },
+    "total": {
+     "line": 7.5,
+     "over_odds": 102,
+     "under_odds": -119,
+     "hold_pct": 3.843
     }
    }
   }

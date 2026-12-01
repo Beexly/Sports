@@ -28,14 +28,15 @@ REL = "data/engine/connected_workflow_dossier_car_tb_week12.json"
 
 
 def _dossier() -> dict:
-    """Read the dossier from the worktree, falling back to the committed blob so the
-    test also runs in a sparse checkout that excludes data/engine."""
+    """Read the pinned stale CAR@TB Week 12 dossier (2026-11-29T19:25Z) from git history
+    so regenerating the live pregame dossier does not break this regression test."""
+    for rev in ("7cdbe29bb", "HEAD"):
+        proc = subprocess.run(["git", "show", f"{rev}:{REL}"], cwd=REPO_ROOT, capture_output=True, text=True)
+        if proc.returncode == 0 and proc.stdout:
+            return json.loads(proc.stdout)
     if DOSSIER.is_file():
         return json.loads(DOSSIER.read_text(encoding="utf-8"))
-    proc = subprocess.run(["git", "show", f"HEAD:{REL}"], cwd=REPO_ROOT, capture_output=True, text=True)
-    if proc.returncode != 0 or not proc.stdout:
-        pytest.skip("CAR@TB Week 12 dossier not present in this checkout")
-    return json.loads(proc.stdout)
+    pytest.skip("CAR@TB Week 12 dossier not present in this checkout")
 
 
 @pytest.fixture(scope="module")

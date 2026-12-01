@@ -1,8 +1,8 @@
 """Red-team probes for the totals-calibration certifier: malformed artifacts must fail closed."""
 
 import ast, json, pathlib, types, tempfile, os
-root=pathlib.Path('/opt/data/work/w12')
-src=(root/'scripts/ops/gse_connected_game_workflow.py').read_text()
+root=pathlib.Path(__file__).resolve().parents[1]
+src=(root/'scripts/ops/gse_connected_game_workflow.py').read_text(encoding='utf-8')
 tree=ast.parse(src)
 names={"TOTALS_CALIBRATION_GATE","TOTALS_QUARANTINE_REASON","TOTALS_CALIBRATION_CERTIFICATION","_TOTALS_CALIBRATION_STATE"}
 defs={"_resolve_totals_calibration"}

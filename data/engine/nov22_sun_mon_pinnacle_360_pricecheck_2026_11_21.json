@@ -1,22 +1,22 @@
 {
   "schema": "gse_pinnacle_360_pricecheck_v1",
-  "fetched_at_utc": "2026-11-30T23:00:41Z",
+  "fetched_at_utc": "2026-12-01T00:30:59Z",
   "used_in_simulation_features": false,
   "games_count": 13,
   "total_two_sided_period_markets": 764,
   "total_two_sided_player_props": 64,
   "total_game_props": 32,
   "player_prop_categories": {
-    "anytime_td": 17,
+    "rush_yds": 5,
+    "pass_tds": 2,
     "rec_yds": 14,
-    "pass_yds": 2,
+    "rush_att": 4,
+    "anytime_td": 17,
     "receptions": 14,
     "pass_att": 2,
-    "rush_yds": 5,
-    "rush_att": 4,
+    "pass_yds": 2,
     "ints": 2,
-    "pass_comp": 2,
-    "pass_tds": 2
+    "pass_comp": 2
   },
   "games": {
     "PHI@ARI": {
@@ -383,11 +383,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": 151,
-            "away_odds": -172,
-            "fair_home_prob": 0.38652,
-            "fair_away_prob": 0.61348,
-            "hold_pct": 3.076
+            "home_odds": 152,
+            "away_odds": -173,
+            "fair_home_prob": 0.38507,
+            "fair_away_prob": 0.61493,
+            "hold_pct": 3.053
           },
           "team_total_home": {
             "type": "team_total",
@@ -395,11 +395,11 @@
             "status": "open",
             "side": "home",
             "line": 8.5,
-            "over_odds": -100,
+            "over_odds": -101,
             "under_odds": -114,
-            "fair_over_prob": 0.48416,
-            "fair_under_prob": 0.51584,
-            "hold_pct": 3.271
+            "fair_over_prob": 0.4854,
+            "fair_under_prob": 0.5146,
+            "hold_pct": 3.52
           },
           "team_total_away": {
             "type": "team_total",
@@ -407,11 +407,11 @@
             "status": "open",
             "side": "away",
             "line": 10.5,
-            "over_odds": 117,
-            "under_odds": -134,
-            "fair_over_prob": 0.4459,
-            "fair_under_prob": 0.5541,
-            "hold_pct": 3.348
+            "over_odds": 115,
+            "under_odds": -132,
+            "fair_over_prob": 0.44979,
+            "fair_under_prob": 0.55021,
+            "hold_pct": 3.408
           },
           "spread": {
             "type": "spread",
@@ -431,24 +431,24 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 4.5,
-              "home_odds": -173,
+              "home_odds": -172,
               "away_line": -4.5,
-              "away_odds": 147,
-              "fair_home_cover_prob": 0.61017,
-              "fair_away_cover_prob": 0.38983,
-              "hold_pct": 3.856
+              "away_odds": 146,
+              "fair_home_cover_prob": 0.6087,
+              "fair_away_cover_prob": 0.3913,
+              "hold_pct": 3.886
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 4.0,
-              "home_odds": -153,
+              "home_odds": -152,
               "away_line": -4.0,
               "away_odds": 131,
-              "fair_home_cover_prob": 0.5828,
-              "fair_away_cover_prob": 0.4172,
-              "hold_pct": 3.764
+              "fair_home_cover_prob": 0.58217,
+              "fair_away_cover_prob": 0.41783,
+              "hold_pct": 3.608
             },
             {
               "type": "spread",
@@ -457,34 +457,34 @@
               "home_line": 3.5,
               "home_odds": -129,
               "away_line": -3.5,
-              "away_odds": 112,
-              "fair_home_cover_prob": 0.54426,
-              "fair_away_cover_prob": 0.45574,
-              "hold_pct": 3.502
+              "away_odds": 111,
+              "fair_home_cover_prob": 0.54309,
+              "fair_away_cover_prob": 0.45691,
+              "hold_pct": 3.725
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 3.0,
-              "home_odds": -113,
+              "home_odds": -112,
               "away_line": -3.0,
               "away_odds": -102,
-              "fair_home_cover_prob": 0.51235,
-              "fair_away_cover_prob": 0.48765,
-              "hold_pct": 3.547
+              "fair_home_cover_prob": 0.5113,
+              "fair_away_cover_prob": 0.4887,
+              "hold_pct": 3.325
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 1.5,
-              "home_odds": 105,
+              "home_odds": 106,
               "away_line": -1.5,
               "away_odds": -121,
-              "fair_home_cover_prob": 0.47117,
-              "fair_away_cover_prob": 0.52883,
-              "hold_pct": 3.532
+              "fair_home_cover_prob": 0.46995,
+              "fair_away_cover_prob": 0.53005,
+              "hold_pct": 3.295
             },
             {
               "type": "spread",
@@ -493,10 +493,10 @@
               "home_line": 0.5,
               "home_odds": 119,
               "away_line": -0.5,
-              "away_odds": -138,
-              "fair_home_cover_prob": 0.44056,
-              "fair_away_cover_prob": 0.55944,
-              "hold_pct": 3.645
+              "away_odds": -139,
+              "fair_home_cover_prob": 0.43982,
+              "fair_away_cover_prob": 0.56018,
+              "hold_pct": 3.821
             },
             {
               "type": "spread",
@@ -505,22 +505,22 @@
               "home_line": -0.5,
               "home_odds": 172,
               "away_line": 0.5,
-              "away_odds": -204,
-              "fair_home_cover_prob": 0.35395,
-              "fair_away_cover_prob": 0.64605,
-              "hold_pct": 3.87
+              "away_odds": -205,
+              "fair_home_cover_prob": 0.35358,
+              "fair_away_cover_prob": 0.64642,
+              "hold_pct": 3.978
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.5,
-              "home_odds": 188,
+              "home_odds": 189,
               "away_line": 1.5,
-              "away_odds": -226,
-              "fair_home_cover_prob": 0.33372,
-              "fair_away_cover_prob": 0.66628,
-              "hold_pct": 4.047
+              "away_odds": -227,
+              "fair_home_cover_prob": 0.33264,
+              "fair_away_cover_prob": 0.66736,
+              "hold_pct": 4.021
             }
           ],
           "total": {
@@ -529,11 +529,11 @@
             "status": "open",
             "side": null,
             "line": 19.5,
-            "over_odds": -116,
-            "under_odds": 101,
-            "fair_over_prob": 0.5191,
-            "fair_under_prob": 0.4809,
-            "hold_pct": 3.455
+            "over_odds": -117,
+            "under_odds": 102,
+            "fair_over_prob": 0.52133,
+            "fair_under_prob": 0.47867,
+            "hold_pct": 3.422
           },
           "total_alts": [
             {
@@ -542,11 +542,11 @@
               "status": "open",
               "side": null,
               "line": 17.0,
-              "over_odds": -170,
-              "under_odds": 142,
-              "fair_over_prob": 0.60376,
-              "fair_under_prob": 0.39624,
-              "hold_pct": 4.285
+              "over_odds": -172,
+              "under_odds": 144,
+              "fair_over_prob": 0.60675,
+              "fair_under_prob": 0.39325,
+              "hold_pct": 4.219
             },
             {
               "type": "total",
@@ -554,6 +554,18 @@
               "status": "open",
               "side": null,
               "line": 17.5,
+              "over_odds": -136,
+              "under_odds": 115,
+              "fair_over_prob": 0.55337,
+              "fair_under_prob": 0.44663,
+              "hold_pct": 4.139
+            },
+            {
+              "type": "total",
+              "is_alternate": true,
+              "status": "open",
+              "side": null,
+              "line": 18.5,
               "over_odds": -134,
               "under_odds": 114,
               "fair_over_prob": 0.55066,
@@ -565,24 +577,12 @@
               "is_alternate": true,
               "status": "open",
               "side": null,
-              "line": 18.5,
-              "over_odds": -133,
-              "under_odds": 112,
-              "fair_over_prob": 0.54754,
-              "fair_under_prob": 0.45246,
-              "hold_pct": 4.251
-            },
-            {
-              "type": "total",
-              "is_alternate": true,
-              "status": "open",
-              "side": null,
               "line": 19.0,
-              "over_odds": -125,
-              "under_odds": 107,
-              "fair_over_prob": 0.53488,
-              "fair_under_prob": 0.46512,
-              "hold_pct": 3.865
+              "over_odds": -126,
+              "under_odds": 108,
+              "fair_over_prob": 0.53696,
+              "fair_under_prob": 0.46304,
+              "hold_pct": 3.829
             },
             {
               "type": "total",
@@ -590,11 +590,11 @@
               "status": "open",
               "side": null,
               "line": 20.0,
-              "over_odds": 107,
-              "under_odds": -125,
-              "fair_over_prob": 0.46512,
-              "fair_under_prob": 0.53488,
-              "hold_pct": 3.865
+              "over_odds": 105,
+              "under_odds": -123,
+              "fair_over_prob": 0.46933,
+              "fair_under_prob": 0.53067,
+              "hold_pct": 3.937
             },
             {
               "type": "total",
@@ -602,11 +602,11 @@
               "status": "open",
               "side": null,
               "line": 20.5,
-              "over_odds": 128,
-              "under_odds": -153,
-              "fair_over_prob": 0.42038,
-              "fair_under_prob": 0.57962,
-              "hold_pct": 4.334
+              "over_odds": 126,
+              "under_odds": -150,
+              "fair_over_prob": 0.42445,
+              "fair_under_prob": 0.57555,
+              "hold_pct": 4.248
             },
             {
               "type": "total",
@@ -614,11 +614,11 @@
               "status": "open",
               "side": null,
               "line": 21.0,
-              "over_odds": 140,
-              "under_odds": -167,
-              "fair_over_prob": 0.39982,
-              "fair_under_prob": 0.60018,
-              "hold_pct": 4.213
+              "over_odds": 138,
+              "under_odds": -164,
+              "fair_over_prob": 0.40347,
+              "fair_under_prob": 0.59653,
+              "hold_pct": 4.138
             },
             {
               "type": "total",
@@ -626,11 +626,11 @@
               "status": "open",
               "side": null,
               "line": 21.5,
-              "over_odds": 148,
-              "under_odds": -177,
-              "fair_over_prob": 0.38689,
-              "fair_under_prob": 0.61311,
-              "hold_pct": 4.221
+              "over_odds": 145,
+              "under_odds": -174,
+              "fair_over_prob": 0.39126,
+              "fair_under_prob": 0.60874,
+              "hold_pct": 4.32
             }
           ]
         },
@@ -762,11 +762,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": 372,
-            "away_odds": -474,
-            "fair_home_prob": 0.20418,
-            "fair_away_prob": 0.79582,
-            "hold_pct": 3.765
+            "home_odds": 368,
+            "away_odds": -467,
+            "fair_home_prob": 0.20599,
+            "fair_away_prob": 0.79401,
+            "hold_pct": 3.731
           },
           "team_total_home": {
             "type": "team_total",
@@ -774,11 +774,11 @@
             "status": "open",
             "side": "home",
             "line": 16.5,
-            "over_odds": -105,
-            "under_odds": -111,
-            "fair_over_prob": 0.49332,
-            "fair_under_prob": 0.50668,
-            "hold_pct": 3.826
+            "over_odds": -107,
+            "under_odds": -109,
+            "fair_over_prob": 0.49777,
+            "fair_under_prob": 0.50223,
+            "hold_pct": 3.844
           },
           "team_total_away": {
             "type": "team_total",
@@ -786,23 +786,23 @@
             "status": "open",
             "side": "away",
             "line": 27.5,
-            "over_odds": 109,
-            "under_odds": -127,
-            "fair_over_prob": 0.46098,
-            "fair_under_prob": 0.53902,
-            "hold_pct": 3.794
+            "over_odds": 110,
+            "under_odds": -129,
+            "fair_over_prob": 0.45809,
+            "fair_under_prob": 0.54191,
+            "hold_pct": 3.951
           },
           "spread": {
             "type": "spread",
             "is_alternate": false,
             "status": "open",
             "home_line": 10.5,
-            "home_odds": -124,
+            "home_odds": -127,
             "away_line": -10.5,
-            "away_odds": 110,
-            "fair_home_cover_prob": 0.53757,
-            "fair_away_cover_prob": 0.46243,
-            "hold_pct": 2.976
+            "away_odds": 113,
+            "fair_home_cover_prob": 0.54373,
+            "fair_away_cover_prob": 0.45627,
+            "hold_pct": 2.895
           },
           "spread_alts": [
             {
@@ -810,144 +810,144 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 17.5,
-              "home_odds": -288,
+              "home_odds": -293,
               "away_line": -17.5,
-              "away_odds": 232,
-              "fair_home_cover_prob": 0.71134,
-              "fair_away_cover_prob": 0.28866,
-              "hold_pct": 4.347
+              "away_odds": 236,
+              "fair_home_cover_prob": 0.7147,
+              "fair_away_cover_prob": 0.2853,
+              "hold_pct": 4.317
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 13.0,
-              "home_odds": -165,
+              "home_odds": -169,
               "away_line": -13.0,
-              "away_odds": 141,
-              "fair_home_cover_prob": 0.60009,
-              "fair_away_cover_prob": 0.39991,
-              "hold_pct": 3.758
+              "away_odds": 144,
+              "fair_home_cover_prob": 0.6052,
+              "fair_away_cover_prob": 0.3948,
+              "hold_pct": 3.809
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 12.5,
-              "home_odds": -155,
+              "home_odds": -158,
               "away_line": -12.5,
-              "away_odds": 132,
-              "fair_home_cover_prob": 0.5851,
-              "fair_away_cover_prob": 0.4149,
-              "hold_pct": 3.888
+              "away_odds": 135,
+              "fair_home_cover_prob": 0.59002,
+              "fair_away_cover_prob": 0.40998,
+              "hold_pct": 3.794
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 12.0,
-              "home_odds": -150,
+              "home_odds": -153,
               "away_line": -12.0,
-              "away_odds": 129,
-              "fair_home_cover_prob": 0.57877,
-              "fair_away_cover_prob": 0.42123,
-              "hold_pct": 3.668
+              "away_odds": 131,
+              "fair_home_cover_prob": 0.5828,
+              "fair_away_cover_prob": 0.4172,
+              "hold_pct": 3.764
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 11.5,
-              "home_odds": -144,
+              "home_odds": -147,
               "away_line": -11.5,
-              "away_odds": 125,
-              "fair_home_cover_prob": 0.57042,
-              "fair_away_cover_prob": 0.42958,
-              "hold_pct": 3.461
+              "away_odds": 128,
+              "fair_home_cover_prob": 0.57572,
+              "fair_away_cover_prob": 0.42428,
+              "hold_pct": 3.374
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 11.0,
-              "home_odds": -135,
+              "home_odds": -138,
               "away_line": -11.0,
-              "away_odds": 118,
-              "fair_home_cover_prob": 0.55602,
-              "fair_away_cover_prob": 0.44398,
-              "hold_pct": 3.318
+              "away_odds": 121,
+              "fair_home_cover_prob": 0.56168,
+              "fair_away_cover_prob": 0.43832,
+              "hold_pct": 3.232
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 10.0,
-              "home_odds": -113,
+              "home_odds": -116,
               "away_line": -10.0,
-              "away_odds": -100,
-              "fair_home_cover_prob": 0.51481,
-              "fair_away_cover_prob": 0.48519,
-              "hold_pct": 3.052
+              "away_odds": 102,
+              "fair_home_cover_prob": 0.52034,
+              "fair_away_cover_prob": 0.47966,
+              "hold_pct": 3.209
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 9.5,
-              "home_odds": -103,
+              "home_odds": -106,
               "away_line": -9.5,
-              "away_odds": -111,
-              "fair_home_cover_prob": 0.49096,
-              "fair_away_cover_prob": 0.50904,
-              "hold_pct": 3.346
+              "away_odds": -108,
+              "fair_home_cover_prob": 0.49774,
+              "fair_away_cover_prob": 0.50226,
+              "hold_pct": 3.379
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 9.0,
-              "home_odds": -100,
+              "home_odds": -102,
               "away_line": -9.0,
-              "away_odds": -115,
-              "fair_home_cover_prob": 0.48315,
-              "fair_away_cover_prob": 0.51685,
-              "hold_pct": 3.488
+              "away_odds": -113,
+              "fair_home_cover_prob": 0.48765,
+              "fair_away_cover_prob": 0.51235,
+              "hold_pct": 3.547
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 8.5,
-              "home_odds": 104,
+              "home_odds": 102,
               "away_line": -8.5,
-              "away_odds": -121,
-              "fair_home_cover_prob": 0.47238,
-              "fair_away_cover_prob": 0.52762,
-              "hold_pct": 3.771
+              "away_odds": -118,
+              "fair_home_cover_prob": 0.47769,
+              "fair_away_cover_prob": 0.52231,
+              "hold_pct": 3.633
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 8.0,
-              "home_odds": 112,
+              "home_odds": 109,
               "away_line": -8.0,
-              "away_odds": -129,
-              "fair_home_cover_prob": 0.45574,
-              "fair_away_cover_prob": 0.54426,
-              "hold_pct": 3.502
+              "away_odds": -126,
+              "fair_home_cover_prob": 0.46185,
+              "fair_away_cover_prob": 0.53815,
+              "hold_pct": 3.599
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 3.5,
-              "home_odds": 210,
+              "home_odds": 206,
               "away_line": -3.5,
-              "away_odds": -255,
-              "fair_home_cover_prob": 0.30991,
-              "fair_away_cover_prob": 0.69009,
-              "hold_pct": 4.089
+              "away_odds": -251,
+              "fair_home_cover_prob": 0.31366,
+              "fair_away_cover_prob": 0.68634,
+              "hold_pct": 4.19
             }
           ],
           "total": {
@@ -969,11 +969,11 @@
               "status": "open",
               "side": null,
               "line": 36.5,
-              "over_odds": -291,
-              "under_odds": 232,
-              "fair_over_prob": 0.71189,
-              "fair_under_prob": 0.28811,
-              "hold_pct": 4.545
+              "over_odds": -290,
+              "under_odds": 231,
+              "fair_over_prob": 0.71109,
+              "fair_under_prob": 0.28891,
+              "hold_pct": 4.57
             },
             {
               "type": "total",
@@ -1029,11 +1029,11 @@
               "status": "open",
               "side": null,
               "line": 43.0,
-              "over_odds": -107,
+              "over_odds": -106,
               "under_odds": -110,
-              "fair_over_prob": 0.49668,
-              "fair_under_prob": 0.50332,
-              "hold_pct": 4.072
+              "fair_over_prob": 0.49555,
+              "fair_under_prob": 0.50445,
+              "hold_pct": 3.837
             },
             {
               "type": "total",
@@ -1041,11 +1041,11 @@
               "status": "open",
               "side": null,
               "line": 44.0,
-              "over_odds": 109,
+              "over_odds": 110,
               "under_odds": -128,
-              "fair_over_prob": 0.46012,
-              "fair_under_prob": 0.53988,
-              "hold_pct": 3.987
+              "fair_over_prob": 0.45894,
+              "fair_under_prob": 0.54106,
+              "hold_pct": 3.759
             },
             {
               "type": "total",
@@ -1053,11 +1053,11 @@
               "status": "open",
               "side": null,
               "line": 44.5,
-              "over_odds": 117,
+              "over_odds": 118,
               "under_odds": -138,
-              "fair_over_prob": 0.44282,
-              "fair_under_prob": 0.55718,
-              "hold_pct": 4.066
+              "fair_over_prob": 0.44169,
+              "fair_under_prob": 0.55831,
+              "hold_pct": 3.855
             },
             {
               "type": "total",
@@ -1065,11 +1065,11 @@
               "status": "open",
               "side": null,
               "line": 45.0,
-              "over_odds": 125,
-              "under_odds": -147,
-              "fair_over_prob": 0.42752,
-              "fair_under_prob": 0.57248,
-              "hold_pct": 3.959
+              "over_odds": 126,
+              "under_odds": -148,
+              "fair_over_prob": 0.42577,
+              "fair_under_prob": 0.57423,
+              "hold_pct": 3.925
             },
             {
               "type": "total",
@@ -1077,11 +1077,11 @@
               "status": "open",
               "side": null,
               "line": 45.5,
-              "over_odds": 134,
-              "under_odds": -158,
-              "fair_over_prob": 0.41101,
-              "fair_under_prob": 0.58899,
-              "hold_pct": 3.975
+              "over_odds": 135,
+              "under_odds": -159,
+              "fair_over_prob": 0.40939,
+              "fair_under_prob": 0.59061,
+              "hold_pct": 3.943
             },
             {
               "type": "total",
@@ -1101,11 +1101,11 @@
               "status": "open",
               "side": null,
               "line": 50.5,
-              "over_odds": 224,
-              "under_odds": -280,
-              "fair_over_prob": 0.29521,
-              "fair_under_prob": 0.70479,
-              "hold_pct": 4.548
+              "over_odds": 225,
+              "under_odds": -281,
+              "fair_over_prob": 0.29438,
+              "fair_under_prob": 0.70562,
+              "hold_pct": 4.523
             }
           ]
         },
@@ -1114,11 +1114,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": 278,
-            "away_odds": -337,
-            "fair_home_prob": 0.25543,
-            "fair_away_prob": 0.74457,
-            "hold_pct": 3.572
+            "home_odds": 276,
+            "away_odds": -334,
+            "fair_home_prob": 0.25683,
+            "fair_away_prob": 0.74317,
+            "hold_pct": 3.554
           },
           "team_total_home": {
             "type": "team_total",
@@ -1126,11 +1126,11 @@
             "status": "open",
             "side": "home",
             "line": 7.5,
-            "over_odds": 111,
-            "under_odds": -128,
-            "fair_over_prob": 0.45776,
-            "fair_under_prob": 0.54224,
-            "hold_pct": 3.534
+            "over_odds": 110,
+            "under_odds": -127,
+            "fair_over_prob": 0.45979,
+            "fair_under_prob": 0.54021,
+            "hold_pct": 3.566
           },
           "team_total_away": {
             "type": "team_total",
@@ -1138,23 +1138,23 @@
             "status": "open",
             "side": "away",
             "line": 14.5,
-            "over_odds": 136,
-            "under_odds": -158,
-            "fair_over_prob": 0.40895,
-            "fair_under_prob": 0.59105,
-            "hold_pct": 3.613
+            "over_odds": 130,
+            "under_odds": -150,
+            "fair_over_prob": 0.42017,
+            "fair_under_prob": 0.57983,
+            "hold_pct": 3.478
           },
           "spread": {
             "type": "spread",
             "is_alternate": false,
             "status": "open",
             "home_line": 6.5,
-            "home_odds": -103,
+            "home_odds": -104,
             "away_line": -6.5,
-            "away_odds": -109,
-            "fair_home_cover_prob": 0.49313,
-            "fair_away_cover_prob": 0.50687,
-            "hold_pct": 2.892
+            "away_odds": -108,
+            "fair_home_cover_prob": 0.49542,
+            "fair_away_cover_prob": 0.50458,
+            "hold_pct": 2.903
           },
           "spread_alts": [
             {
@@ -1164,34 +1164,34 @@
               "home_line": 9.5,
               "home_odds": -177,
               "away_line": -9.5,
-              "away_odds": 150,
-              "fair_home_cover_prob": 0.61501,
-              "fair_away_cover_prob": 0.38499,
-              "hold_pct": 3.899
+              "away_odds": 151,
+              "fair_home_cover_prob": 0.61596,
+              "fair_away_cover_prob": 0.38404,
+              "hold_pct": 3.74
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 8.5,
-              "home_odds": -171,
+              "home_odds": -172,
               "away_line": -8.5,
               "away_odds": 146,
-              "fair_home_cover_prob": 0.60819,
-              "fair_away_cover_prob": 0.39181,
-              "hold_pct": 3.75
+              "fair_home_cover_prob": 0.6087,
+              "fair_away_cover_prob": 0.3913,
+              "hold_pct": 3.886
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 7.5,
-              "home_odds": -151,
+              "home_odds": -152,
               "away_line": -7.5,
               "away_odds": 130,
-              "fair_home_cover_prob": 0.58048,
-              "fair_away_cover_prob": 0.41952,
-              "hold_pct": 3.638
+              "fair_home_cover_prob": 0.58112,
+              "fair_away_cover_prob": 0.41888,
+              "hold_pct": 3.796
             },
             {
               "type": "spread",
@@ -1210,12 +1210,12 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 6.0,
-              "home_odds": 100,
+              "home_odds": -100,
               "away_line": -6.0,
-              "away_odds": -115,
-              "fair_home_cover_prob": 0.48315,
-              "fair_away_cover_prob": 0.51685,
-              "hold_pct": 3.488
+              "away_odds": -114,
+              "fair_home_cover_prob": 0.48416,
+              "fair_away_cover_prob": 0.51584,
+              "hold_pct": 3.271
             },
             {
               "type": "spread",
@@ -1234,24 +1234,24 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 4.0,
-              "home_odds": 129,
+              "home_odds": 128,
               "away_line": -4.0,
-              "away_odds": -150,
-              "fair_home_cover_prob": 0.42123,
-              "fair_away_cover_prob": 0.57877,
-              "hold_pct": 3.668
+              "away_odds": -149,
+              "fair_home_cover_prob": 0.42295,
+              "fair_away_cover_prob": 0.57705,
+              "hold_pct": 3.699
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 3.5,
-              "home_odds": 146,
+              "home_odds": 145,
               "away_line": -3.5,
-              "away_odds": -171,
-              "fair_home_cover_prob": 0.39181,
-              "fair_away_cover_prob": 0.60819,
-              "hold_pct": 3.75
+              "away_odds": -170,
+              "fair_home_cover_prob": 0.3933,
+              "fair_away_cover_prob": 0.6067,
+              "hold_pct": 3.779
             }
           ],
           "total": {
@@ -1273,11 +1273,11 @@
               "status": "open",
               "side": null,
               "line": 21.0,
-              "over_odds": -124,
-              "under_odds": 105,
-              "fair_over_prob": 0.53158,
-              "fair_under_prob": 0.46842,
-              "hold_pct": 4.138
+              "over_odds": -125,
+              "under_odds": 106,
+              "fair_over_prob": 0.53368,
+              "fair_under_prob": 0.46632,
+              "hold_pct": 4.099
             },
             {
               "type": "total",
@@ -1297,11 +1297,11 @@
               "status": "open",
               "side": null,
               "line": 22.0,
-              "over_odds": -111,
+              "over_odds": -112,
               "under_odds": -106,
-              "fair_over_prob": 0.50553,
-              "fair_under_prob": 0.49447,
-              "hold_pct": 4.063
+              "fair_over_prob": 0.50659,
+              "fair_under_prob": 0.49341,
+              "hold_pct": 4.286
             },
             {
               "type": "total",
@@ -1333,11 +1333,11 @@
               "status": "open",
               "side": null,
               "line": 24.0,
-              "over_odds": 146,
-              "under_odds": -175,
-              "fair_over_prob": 0.38979,
-              "fair_under_prob": 0.61021,
-              "hold_pct": 4.287
+              "over_odds": 145,
+              "under_odds": -174,
+              "fair_over_prob": 0.39126,
+              "fair_under_prob": 0.60874,
+              "hold_pct": 4.32
             },
             {
               "type": "total",
@@ -1345,11 +1345,11 @@
               "status": "open",
               "side": null,
               "line": 24.5,
-              "over_odds": 169,
-              "under_odds": -205,
-              "fair_over_prob": 0.35612,
-              "fair_under_prob": 0.64388,
-              "hold_pct": 4.388
+              "over_odds": 168,
+              "under_odds": -204,
+              "fair_over_prob": 0.35734,
+              "fair_under_prob": 0.64266,
+              "hold_pct": 4.419
             },
             {
               "type": "total",
@@ -1358,10 +1358,10 @@
               "side": null,
               "line": 25.5,
               "over_odds": 171,
-              "under_odds": -209,
-              "fair_over_prob": 0.35299,
-              "fair_under_prob": 0.64701,
-              "hold_pct": 4.538
+              "under_odds": -208,
+              "fair_over_prob": 0.35334,
+              "fair_under_prob": 0.64666,
+              "hold_pct": 4.433
             }
           ]
         },
@@ -1371,10 +1371,10 @@
             "is_alternate": false,
             "status": "open",
             "home_odds": 202,
-            "away_odds": -242,
-            "fair_home_prob": 0.31878,
-            "fair_away_prob": 0.68122,
-            "hold_pct": 3.873
+            "away_odds": -241,
+            "fair_home_prob": 0.31904,
+            "fair_away_prob": 0.68096,
+            "hold_pct": 3.787
           },
           "team_total_home": {
             "type": "team_total",
@@ -2943,11 +2943,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": -179,
-            "away_odds": 160,
-            "fair_home_prob": 0.6252,
-            "fair_away_prob": 0.3748,
-            "hold_pct": 2.619
+            "home_odds": -181,
+            "away_odds": 162,
+            "fair_home_prob": 0.62792,
+            "fair_away_prob": 0.37208,
+            "hold_pct": 2.581
           },
           "team_total_home": {
             "type": "team_total",
@@ -2955,11 +2955,11 @@
             "status": "open",
             "side": "home",
             "line": 23.5,
-            "over_odds": -116,
-            "under_odds": -101,
-            "fair_over_prob": 0.51662,
-            "fair_under_prob": 0.48338,
-            "hold_pct": 3.952
+            "over_odds": -117,
+            "under_odds": -100,
+            "fair_over_prob": 0.51885,
+            "fair_under_prob": 0.48115,
+            "hold_pct": 3.917
           },
           "team_total_away": {
             "type": "team_total",
@@ -2967,23 +2967,23 @@
             "status": "open",
             "side": "away",
             "line": 20.5,
-            "over_odds": 110,
+            "over_odds": 109,
             "under_odds": -128,
-            "fair_over_prob": 0.45894,
-            "fair_under_prob": 0.54106,
-            "hold_pct": 3.759
+            "fair_over_prob": 0.46012,
+            "fair_under_prob": 0.53988,
+            "hold_pct": 3.987
           },
           "spread": {
             "type": "spread",
             "is_alternate": false,
             "status": "open",
             "home_line": -3.5,
-            "home_odds": 102,
+            "home_odds": 100,
             "away_line": 3.5,
-            "away_odds": -112,
-            "fair_home_cover_prob": 0.48375,
-            "fair_away_cover_prob": 0.51625,
-            "hold_pct": 2.335
+            "away_odds": -110,
+            "fair_home_cover_prob": 0.48837,
+            "fair_away_cover_prob": 0.51163,
+            "hold_pct": 2.381
           },
           "spread_alts": [
             {
@@ -2991,144 +2991,144 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 3.5,
-              "home_odds": -330,
+              "home_odds": -333,
               "away_line": -3.5,
-              "away_odds": 269,
-              "fair_home_cover_prob": 0.73903,
-              "fair_away_cover_prob": 0.26097,
-              "hold_pct": 3.844
+              "away_odds": 271,
+              "fair_home_cover_prob": 0.74047,
+              "fair_away_cover_prob": 0.25953,
+              "hold_pct": 3.859
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.0,
-              "home_odds": -169,
+              "home_odds": -171,
               "away_line": 1.0,
-              "away_odds": 147,
-              "fair_home_cover_prob": 0.60812,
-              "fair_away_cover_prob": 0.39188,
-              "hold_pct": 3.311
+              "away_odds": 149,
+              "fair_home_cover_prob": 0.61107,
+              "fair_away_cover_prob": 0.38893,
+              "hold_pct": 3.26
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.5,
-              "home_odds": -162,
+              "home_odds": -164,
               "away_line": 1.5,
-              "away_odds": 141,
-              "fair_home_cover_prob": 0.59842,
-              "fair_away_cover_prob": 0.40158,
-              "hold_pct": 3.326
+              "away_odds": 143,
+              "fair_home_cover_prob": 0.60152,
+              "fair_away_cover_prob": 0.39848,
+              "hold_pct": 3.273
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.0,
-              "home_odds": -154,
+              "home_odds": -156,
               "away_line": 2.0,
-              "away_odds": 135,
-              "fair_home_cover_prob": 0.5876,
-              "fair_away_cover_prob": 0.4124,
-              "hold_pct": 3.183
+              "away_odds": 136,
+              "fair_home_cover_prob": 0.58985,
+              "fair_away_cover_prob": 0.41015,
+              "hold_pct": 3.31
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.5,
-              "home_odds": -147,
+              "home_odds": -149,
               "away_line": 2.5,
-              "away_odds": 130,
-              "fair_home_cover_prob": 0.57785,
-              "fair_away_cover_prob": 0.42215,
-              "hold_pct": 2.992
+              "away_odds": 131,
+              "fair_home_cover_prob": 0.58024,
+              "fair_away_cover_prob": 0.41976,
+              "hold_pct": 3.129
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -3.0,
-              "home_odds": -121,
+              "home_odds": -123,
               "away_line": 3.0,
-              "away_odds": 109,
-              "fair_home_cover_prob": 0.53365,
-              "fair_away_cover_prob": 0.46635,
-              "hold_pct": 2.598
+              "away_odds": 111,
+              "fair_home_cover_prob": 0.53785,
+              "fair_away_cover_prob": 0.46215,
+              "hold_pct": 2.55
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -4.0,
-              "home_odds": 109,
+              "home_odds": 107,
               "away_line": 4.0,
-              "away_odds": -121,
-              "fair_home_cover_prob": 0.46635,
-              "fair_away_cover_prob": 0.53365,
-              "hold_pct": 2.598
+              "away_odds": -119,
+              "fair_home_cover_prob": 0.47063,
+              "fair_away_cover_prob": 0.52937,
+              "hold_pct": 2.647
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -4.5,
-              "home_odds": 116,
+              "home_odds": 115,
               "away_line": 4.5,
-              "away_odds": -131,
-              "fair_home_cover_prob": 0.44945,
-              "fair_away_cover_prob": 0.55055,
-              "hold_pct": 3.006
+              "away_odds": -129,
+              "fair_home_cover_prob": 0.45226,
+              "fair_away_cover_prob": 0.54774,
+              "hold_pct": 2.844
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -5.0,
-              "home_odds": 122,
+              "home_odds": 120,
               "away_line": 5.0,
-              "away_odds": -139,
-              "fair_home_cover_prob": 0.43647,
-              "fair_away_cover_prob": 0.56353,
-              "hold_pct": 3.204
+              "away_odds": -137,
+              "fair_home_cover_prob": 0.44019,
+              "fair_away_cover_prob": 0.55981,
+              "hold_pct": 3.26
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -5.5,
-              "home_odds": 128,
+              "home_odds": 127,
               "away_line": 5.5,
-              "away_odds": -147,
-              "fair_home_cover_prob": 0.42428,
-              "fair_away_cover_prob": 0.57572,
-              "hold_pct": 3.374
+              "away_odds": -144,
+              "fair_home_cover_prob": 0.42741,
+              "fair_away_cover_prob": 0.57259,
+              "hold_pct": 3.069
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -6.0,
-              "home_odds": 139,
+              "home_odds": 137,
               "away_line": 6.0,
-              "away_odds": -159,
-              "fair_home_cover_prob": 0.40531,
-              "fair_away_cover_prob": 0.59469,
-              "hold_pct": 3.231
+              "away_odds": -157,
+              "fair_home_cover_prob": 0.40853,
+              "fair_away_cover_prob": 0.59147,
+              "hold_pct": 3.284
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -10.5,
-              "home_odds": 291,
+              "home_odds": 288,
               "away_line": 10.5,
-              "away_odds": -361,
-              "fair_home_cover_prob": 0.24619,
-              "fair_away_cover_prob": 0.75381,
-              "hold_pct": 3.883
+              "away_odds": -357,
+              "fair_home_cover_prob": 0.24808,
+              "fair_away_cover_prob": 0.75192,
+              "hold_pct": 3.891
             }
           ],
           "total": {
@@ -3162,11 +3162,11 @@
               "status": "open",
               "side": null,
               "line": 41.0,
-              "over_odds": -152,
+              "over_odds": -153,
               "under_odds": 132,
-              "fair_over_prob": 0.58322,
-              "fair_under_prob": 0.41678,
-              "hold_pct": 3.421
+              "fair_over_prob": 0.58385,
+              "fair_under_prob": 0.41615,
+              "hold_pct": 3.578
             },
             {
               "type": "total",
@@ -3271,10 +3271,10 @@
               "side": null,
               "line": 46.0,
               "over_odds": 132,
-              "under_odds": -153,
-              "fair_over_prob": 0.41615,
-              "fair_under_prob": 0.58385,
-              "hold_pct": 3.578
+              "under_odds": -152,
+              "fair_over_prob": 0.41678,
+              "fair_under_prob": 0.58322,
+              "hold_pct": 3.421
             },
             {
               "type": "total",
@@ -3295,11 +3295,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": -150,
-            "away_odds": 132,
-            "fair_home_prob": 0.58194,
-            "fair_away_prob": 0.41806,
-            "hold_pct": 3.103
+            "home_odds": -153,
+            "away_odds": 135,
+            "fair_home_prob": 0.58697,
+            "fair_away_prob": 0.41303,
+            "hold_pct": 3.027
           },
           "team_total_home": {
             "type": "team_total",
@@ -3307,11 +3307,11 @@
             "status": "open",
             "side": "home",
             "line": 10.5,
-            "over_odds": -108,
-            "under_odds": -106,
-            "fair_over_prob": 0.50226,
-            "fair_under_prob": 0.49774,
-            "hold_pct": 3.379
+            "over_odds": -109,
+            "under_odds": -105,
+            "fair_over_prob": 0.50452,
+            "fair_under_prob": 0.49548,
+            "hold_pct": 3.373
           },
           "team_total_away": {
             "type": "team_total",
@@ -3319,23 +3319,23 @@
             "status": "open",
             "side": "away",
             "line": 9.5,
-            "over_odds": -133,
-            "under_odds": 115,
-            "fair_over_prob": 0.55102,
-            "fair_under_prob": 0.44898,
-            "hold_pct": 3.593
+            "over_odds": -131,
+            "under_odds": 114,
+            "fair_over_prob": 0.54825,
+            "fair_under_prob": 0.45175,
+            "hold_pct": 3.439
           },
           "spread": {
             "type": "spread",
             "is_alternate": false,
             "status": "open",
             "home_line": -0.5,
-            "home_odds": -121,
+            "home_odds": -124,
             "away_line": 0.5,
-            "away_odds": 108,
-            "fair_home_cover_prob": 0.53245,
-            "fair_away_cover_prob": 0.46755,
-            "hold_pct": 2.828
+            "away_odds": 110,
+            "fair_home_cover_prob": 0.53757,
+            "fair_away_cover_prob": 0.46243,
+            "hold_pct": 2.976
           },
           "spread_alts": [
             {
@@ -3343,96 +3343,96 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 3.0,
-              "home_odds": -252,
+              "home_odds": -257,
               "away_line": -3.0,
-              "away_odds": 207,
-              "fair_home_cover_prob": 0.68729,
-              "fair_away_cover_prob": 0.31271,
-              "hold_pct": 4.164
+              "away_odds": 211,
+              "fair_home_cover_prob": 0.69125,
+              "fair_away_cover_prob": 0.30875,
+              "hold_pct": 4.143
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 2.5,
-              "home_odds": -205,
+              "home_odds": -209,
               "away_line": -2.5,
-              "away_odds": 172,
-              "fair_home_cover_prob": 0.64642,
-              "fair_away_cover_prob": 0.35358,
-              "hold_pct": 3.978
+              "away_odds": 175,
+              "fair_home_cover_prob": 0.65035,
+              "fair_away_cover_prob": 0.34965,
+              "hold_pct": 4.001
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 1.5,
-              "home_odds": -197,
+              "home_odds": -201,
               "away_line": -1.5,
-              "away_odds": 166,
-              "fair_home_cover_prob": 0.63825,
-              "fair_away_cover_prob": 0.36175,
-              "hold_pct": 3.924
+              "away_odds": 169,
+              "fair_home_cover_prob": 0.64239,
+              "fair_away_cover_prob": 0.35761,
+              "hold_pct": 3.952
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 0.5,
-              "home_odds": -177,
+              "home_odds": -180,
               "away_line": -0.5,
-              "away_odds": 152,
-              "fair_home_cover_prob": 0.6169,
-              "fair_away_cover_prob": 0.3831,
-              "hold_pct": 3.581
+              "away_odds": 154,
+              "fair_home_cover_prob": 0.62018,
+              "fair_away_cover_prob": 0.37982,
+              "hold_pct": 3.656
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.5,
-              "home_odds": -109,
+              "home_odds": -111,
               "away_line": 1.5,
-              "away_odds": -105,
-              "fair_home_cover_prob": 0.50452,
-              "fair_away_cover_prob": 0.49548,
-              "hold_pct": 3.373
+              "away_odds": -103,
+              "fair_home_cover_prob": 0.50904,
+              "fair_away_cover_prob": 0.49096,
+              "hold_pct": 3.346
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.5,
-              "home_odds": -106,
+              "home_odds": -108,
               "away_line": 2.5,
-              "away_odds": -109,
-              "fair_home_cover_prob": 0.49664,
-              "fair_away_cover_prob": 0.50336,
-              "hold_pct": 3.609
+              "away_odds": -107,
+              "fair_home_cover_prob": 0.50112,
+              "fair_away_cover_prob": 0.49888,
+              "hold_pct": 3.614
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -3.0,
-              "home_odds": 108,
+              "home_odds": 107,
               "away_line": 3.0,
-              "away_odds": -125,
-              "fair_home_cover_prob": 0.46392,
-              "fair_away_cover_prob": 0.53608,
-              "hold_pct": 3.632
+              "away_odds": -123,
+              "fair_home_cover_prob": 0.46691,
+              "fair_away_cover_prob": 0.53309,
+              "hold_pct": 3.466
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -3.5,
-              "home_odds": 122,
+              "home_odds": 120,
               "away_line": 3.5,
-              "away_odds": -141,
-              "fair_home_cover_prob": 0.435,
-              "fair_away_cover_prob": 0.565,
-              "hold_pct": 3.551
+              "away_odds": -140,
+              "fair_home_cover_prob": 0.43796,
+              "fair_away_cover_prob": 0.56204,
+              "hold_pct": 3.788
             }
           ],
           "total": {
@@ -3454,11 +3454,11 @@
               "status": "open",
               "side": null,
               "line": 19.5,
-              "over_odds": -192,
-              "under_odds": 159,
-              "fair_over_prob": 0.63004,
-              "fair_under_prob": 0.36996,
-              "hold_pct": 4.363
+              "over_odds": -191,
+              "under_odds": 158,
+              "fair_over_prob": 0.62872,
+              "fair_under_prob": 0.37128,
+              "hold_pct": 4.395
             },
             {
               "type": "total",
@@ -3478,11 +3478,11 @@
               "status": "open",
               "side": null,
               "line": 20.5,
-              "over_odds": -127,
+              "over_odds": -126,
               "under_odds": 107,
-              "fair_over_prob": 0.53663,
-              "fair_under_prob": 0.46337,
-              "hold_pct": 4.256
+              "fair_over_prob": 0.53576,
+              "fair_under_prob": 0.46424,
+              "hold_pct": 4.061
             },
             {
               "type": "total",
@@ -3491,10 +3491,10 @@
               "side": null,
               "line": 21.0,
               "over_odds": -116,
-              "under_odds": -100,
-              "fair_over_prob": 0.51786,
-              "fair_under_prob": 0.48214,
-              "hold_pct": 3.704
+              "under_odds": -101,
+              "fair_over_prob": 0.51662,
+              "fair_under_prob": 0.48338,
+              "hold_pct": 3.952
             },
             {
               "type": "total",
@@ -3514,11 +3514,11 @@
               "status": "open",
               "side": null,
               "line": 22.5,
-              "over_odds": -104,
+              "over_odds": -103,
               "under_odds": -114,
-              "fair_over_prob": 0.48901,
-              "fair_under_prob": 0.51099,
-              "hold_pct": 4.251
+              "fair_over_prob": 0.48783,
+              "fair_under_prob": 0.51217,
+              "hold_pct": 4.01
             },
             {
               "type": "total",
@@ -3538,11 +3538,11 @@
               "status": "open",
               "side": null,
               "line": 23.5,
-              "over_odds": 122,
-              "under_odds": -145,
-              "fair_over_prob": 0.43217,
-              "fair_under_prob": 0.56783,
-              "hold_pct": 4.229
+              "over_odds": 123,
+              "under_odds": -146,
+              "fair_over_prob": 0.43039,
+              "fair_under_prob": 0.56961,
+              "hold_pct": 4.193
             }
           ]
         },
@@ -3551,11 +3551,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": -134,
-            "away_odds": 117,
-            "fair_home_prob": 0.5541,
-            "fair_away_prob": 0.4459,
-            "hold_pct": 3.348
+            "home_odds": -145,
+            "away_odds": 126,
+            "fair_home_prob": 0.5722,
+            "fair_away_prob": 0.4278,
+            "hold_pct": 3.431
           },
           "team_total_home": {
             "type": "team_total",
@@ -3563,11 +3563,11 @@
             "status": "open",
             "side": "home",
             "line": 3.5,
-            "over_odds": -103,
-            "under_odds": -114,
-            "fair_over_prob": 0.48783,
-            "fair_under_prob": 0.51217,
-            "hold_pct": 4.01
+            "over_odds": -107,
+            "under_odds": -109,
+            "fair_over_prob": 0.49777,
+            "fair_under_prob": 0.50223,
+            "hold_pct": 3.844
           },
           "team_total_away": {
             "type": "team_total",
@@ -3575,23 +3575,23 @@
             "status": "open",
             "side": "away",
             "line": 3.5,
-            "over_odds": 129,
-            "under_odds": -152,
-            "fair_over_prob": 0.41994,
-            "fair_under_prob": 0.58006,
-            "hold_pct": 3.986
+            "over_odds": 134,
+            "under_odds": -158,
+            "fair_over_prob": 0.41101,
+            "fair_under_prob": 0.58899,
+            "hold_pct": 3.975
           },
           "spread": {
             "type": "spread",
             "is_alternate": false,
             "status": "open",
             "home_line": -0.5,
-            "home_odds": 125,
+            "home_odds": 118,
             "away_line": 0.5,
-            "away_odds": -144,
-            "fair_home_cover_prob": 0.42958,
-            "fair_away_cover_prob": 0.57042,
-            "hold_pct": 3.461
+            "away_odds": -136,
+            "fair_home_cover_prob": 0.44321,
+            "fair_away_cover_prob": 0.55679,
+            "hold_pct": 3.499
           },
           "spread_alts": [
             {
@@ -3599,24 +3599,24 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 0.5,
-              "home_odds": -213,
+              "home_odds": -228,
               "away_line": -0.5,
-              "away_odds": 174,
-              "fair_home_cover_prob": 0.65091,
-              "fair_away_cover_prob": 0.34909,
-              "hold_pct": 4.547
+              "away_odds": 185,
+              "fair_home_cover_prob": 0.66455,
+              "fair_away_cover_prob": 0.33545,
+              "hold_pct": 4.6
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.5,
-              "home_odds": 129,
+              "home_odds": 121,
               "away_line": 2.5,
-              "away_odds": -153,
-              "fair_home_cover_prob": 0.41931,
-              "fair_away_cover_prob": 0.58069,
-              "hold_pct": 4.142
+              "away_odds": -144,
+              "fair_home_cover_prob": 0.43398,
+              "fair_away_cover_prob": 0.56602,
+              "hold_pct": 4.265
             }
           ],
           "total": {
@@ -3626,10 +3626,10 @@
             "side": null,
             "line": 7.5,
             "over_odds": 102,
-            "under_odds": -120,
-            "fair_over_prob": 0.47578,
-            "fair_under_prob": 0.52422,
-            "hold_pct": 4.05
+            "under_odds": -119,
+            "fair_over_prob": 0.47673,
+            "fair_under_prob": 0.52327,
+            "hold_pct": 3.843
           },
           "total_alts": [
             {
@@ -3650,406 +3650,16 @@
               "status": "open",
               "side": null,
               "line": 9.5,
-              "over_odds": 107,
+              "over_odds": 106,
               "under_odds": -128,
-              "fair_over_prob": 0.46251,
-              "fair_under_prob": 0.53749,
-              "hold_pct": 4.45
+              "fair_over_prob": 0.46372,
+              "fair_under_prob": 0.53628,
+              "hold_pct": 4.684
             }
           ]
         }
       },
       "player_props": [
-        {
-          "player": "Cade Otton",
-          "market": "anytime_td",
-          "description": "Cade Otton Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 349,
-          "under_label": "Under",
-          "under_odds": -470,
-          "fair_over_prob": 0.21266,
-          "fair_under_prob": 0.78734,
-          "hold_pct": 4.728
-        },
-        {
-          "player": "Chris Godwin Jr.",
-          "market": "rec_yds",
-          "description": "Chris Godwin Jr. Total Receiving Yards",
-          "line": 22.5,
-          "over_label": "Over",
-          "over_odds": -114,
-          "under_label": "Under",
-          "under_odds": -106,
-          "fair_over_prob": 0.50866,
-          "fair_under_prob": 0.49134,
-          "hold_pct": 4.727
-        },
-        {
-          "player": "Baker Mayfield",
-          "market": "pass_yds",
-          "description": "Baker Mayfield Total Passing Yards",
-          "line": 203.5,
-          "over_label": "Over",
-          "over_odds": -108,
-          "under_label": "Under",
-          "under_odds": -112,
-          "fair_over_prob": 0.49567,
-          "fair_under_prob": 0.50433,
-          "hold_pct": 4.753
-        },
-        {
-          "player": "Darren Waller",
-          "market": "rec_yds",
-          "description": "Darren Waller Total Receiving Yards",
-          "line": 28.5,
-          "over_label": "Over",
-          "over_odds": -109,
-          "under_label": "Under",
-          "under_odds": -111,
-          "fair_over_prob": 0.49784,
-          "fair_under_prob": 0.50216,
-          "hold_pct": 4.76
-        },
-        {
-          "player": "Chris Godwin Jr.",
-          "market": "anytime_td",
-          "description": "Chris Godwin Jr. Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 396,
-          "under_label": "Under",
-          "under_odds": -590,
-          "fair_over_prob": 0.1908,
-          "fair_under_prob": 0.8092,
-          "hold_pct": 5.669
-        },
-        {
-          "player": "Chuba Hubbard",
-          "market": "receptions",
-          "description": "Chuba Hubbard Total Receptions",
-          "line": 2.5,
-          "over_label": "Over",
-          "over_odds": -149,
-          "under_label": "Under",
-          "under_odds": 123,
-          "fair_over_prob": 0.57163,
-          "fair_under_prob": 0.42837,
-          "hold_pct": 4.682
-        },
-        {
-          "player": "Mitchell Evans",
-          "market": "rec_yds",
-          "description": "Mitchell Evans Total Receiving Yards",
-          "line": 10.5,
-          "over_label": "Over",
-          "over_odds": -103,
-          "under_label": "Under",
-          "under_odds": -118,
-          "fair_over_prob": 0.48384,
-          "fair_under_prob": 0.51616,
-          "hold_pct": 4.867
-        },
-        {
-          "player": "Tommy Tremble",
-          "market": "receptions",
-          "description": "Tommy Tremble Total Receptions",
-          "line": 2.5,
-          "over_label": "Over",
-          "over_odds": 121,
-          "under_label": "Under",
-          "under_odds": -147,
-          "fair_over_prob": 0.43192,
-          "fair_under_prob": 0.56808,
-          "hold_pct": 4.763
-        },
-        {
-          "player": "Emeka Egbuka",
-          "market": "receptions",
-          "description": "Emeka Egbuka Total Receptions",
-          "line": 3.5,
-          "over_label": "Over",
-          "over_odds": -108,
-          "under_label": "Under",
-          "under_odds": -112,
-          "fair_over_prob": 0.49567,
-          "fair_under_prob": 0.50433,
-          "hold_pct": 4.753
-        },
-        {
-          "player": "John Metchie III",
-          "market": "anytime_td",
-          "description": "John Metchie III Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 796,
-          "under_label": "Under",
-          "under_odds": -1718,
-          "fair_over_prob": 0.10563,
-          "fair_under_prob": 0.89437,
-          "hold_pct": 5.66
-        },
-        {
-          "player": "Baker Mayfield",
-          "market": "pass_att",
-          "description": "Baker Mayfield Total Pass Attempts",
-          "line": 29.5,
-          "over_label": "Over",
-          "over_odds": -102,
-          "under_label": "Under",
-          "under_odds": -119,
-          "fair_over_prob": 0.48167,
-          "fair_under_prob": 0.51833,
-          "hold_pct": 4.833
-        },
-        {
-          "player": "Bryce Young",
-          "market": "anytime_td",
-          "description": "Bryce Young Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 659,
-          "under_label": "Under",
-          "under_odds": -1232,
-          "fair_over_prob": 0.12469,
-          "fair_under_prob": 0.87531,
-          "hold_pct": 5.668
-        },
-        {
-          "player": "Cade Otton",
-          "market": "receptions",
-          "description": "Cade Otton Total Receptions",
-          "line": 2.5,
-          "over_label": "Over",
-          "over_odds": -137,
-          "under_label": "Under",
-          "under_odds": 113,
-          "fair_over_prob": 0.55182,
-          "fair_under_prob": 0.44818,
-          "hold_pct": 4.754
-        },
-        {
-          "player": "Bryce Young",
-          "market": "rush_yds",
-          "description": "Bryce Young Total Rushing Yards",
-          "line": 5.5,
-          "over_label": "Over",
-          "over_odds": -110,
-          "under_label": "Under",
-          "under_odds": -110,
-          "fair_over_prob": 0.5,
-          "fair_under_prob": 0.5,
-          "hold_pct": 4.762
-        },
-        {
-          "player": "Bryce Young",
-          "market": "pass_yds",
-          "description": "Bryce Young Total Passing Yards",
-          "line": 235.5,
-          "over_label": "Over",
-          "over_odds": -111,
-          "under_label": "Under",
-          "under_odds": -109,
-          "fair_over_prob": 0.50216,
-          "fair_under_prob": 0.49784,
-          "hold_pct": 4.76
-        },
-        {
-          "player": "Kenneth Gainwell",
-          "market": "receptions",
-          "description": "Kenneth Gainwell Total Receptions",
-          "line": 2.5,
-          "over_label": "Over",
-          "over_odds": 118,
-          "under_label": "Under",
-          "under_odds": -143,
-          "fair_over_prob": 0.43804,
-          "fair_under_prob": 0.56196,
-          "hold_pct": 4.719
-        },
-        {
-          "player": "Baker Mayfield",
-          "market": "anytime_td",
-          "description": "Baker Mayfield Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 490,
-          "under_label": "Under",
-          "under_odds": -786,
-          "fair_over_prob": 0.16041,
-          "fair_under_prob": 0.83959,
-          "hold_pct": 5.662
-        },
-        {
-          "player": "Chuba Hubbard",
-          "market": "anytime_td",
-          "description": "Chuba Hubbard Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": -100,
-          "under_label": "Under",
-          "under_odds": -121,
-          "fair_over_prob": 0.47732,
-          "fair_under_prob": 0.52268,
-          "hold_pct": 4.751
-        },
-        {
-          "player": "Tetairoa McMillan",
-          "market": "receptions",
-          "description": "Tetairoa McMillan Total Receptions",
-          "line": 4.5,
-          "over_label": "Over",
-          "over_odds": -133,
-          "under_label": "Under",
-          "under_odds": 110,
-          "fair_over_prob": 0.54519,
-          "fair_under_prob": 0.45481,
-          "hold_pct": 4.701
-        },
-        {
-          "player": "Darren Waller",
-          "market": "receptions",
-          "description": "Darren Waller Total Receptions",
-          "line": 2.5,
-          "over_label": "Over",
-          "over_odds": 103,
-          "under_label": "Under",
-          "under_odds": -124,
-          "fair_over_prob": 0.47087,
-          "fair_under_prob": 0.52913,
-          "hold_pct": 4.618
-        },
-        {
-          "player": "Chuba Hubbard",
-          "market": "rush_yds",
-          "description": "Chuba Hubbard Total Rushing Yards",
-          "line": 66.5,
-          "over_label": "Over",
-          "over_odds": -103,
-          "under_label": "Under",
-          "under_odds": -118,
-          "fair_over_prob": 0.48384,
-          "fair_under_prob": 0.51616,
-          "hold_pct": 4.867
-        },
-        {
-          "player": "Tetairoa McMillan",
-          "market": "rec_yds",
-          "description": "Tetairoa McMillan Total Receiving Yards",
-          "line": 55.5,
-          "over_label": "Over",
-          "over_odds": -117,
-          "under_label": "Under",
-          "under_odds": -103,
-          "fair_over_prob": 0.51518,
-          "fair_under_prob": 0.48482,
-          "hold_pct": 4.656
-        },
-        {
-          "player": "Bucky Irving",
-          "market": "rush_att",
-          "description": "Bucky Irving Total Rush Attempts",
-          "line": 18.5,
-          "over_label": "Over",
-          "over_odds": -110,
-          "under_label": "Under",
-          "under_odds": -110,
-          "fair_over_prob": 0.5,
-          "fair_under_prob": 0.5,
-          "hold_pct": 4.762
-        },
-        {
-          "player": "John Metchie III",
-          "market": "receptions",
-          "description": "John Metchie III Total Receptions",
-          "line": 1.5,
-          "over_label": "Over",
-          "over_odds": 165,
-          "under_label": "Under",
-          "under_odds": -204,
-          "fair_over_prob": 0.35993,
-          "fair_under_prob": 0.64007,
-          "hold_pct": 4.841
-        },
-        {
-          "player": "Bucky Irving",
-          "market": "rush_yds",
-          "description": "Bucky Irving Total Rushing Yards",
-          "line": 82.5,
-          "over_label": "Over",
-          "over_odds": -108,
-          "under_label": "Under",
-          "under_odds": -112,
-          "fair_over_prob": 0.49567,
-          "fair_under_prob": 0.50433,
-          "hold_pct": 4.753
-        },
-        {
-          "player": "Bucky Irving",
-          "market": "receptions",
-          "description": "Bucky Irving Total Receptions",
-          "line": 3.5,
-          "over_label": "Over",
-          "over_odds": 157,
-          "under_label": "Under",
-          "under_odds": -193,
-          "fair_over_prob": 0.37135,
-          "fair_under_prob": 0.62865,
-          "hold_pct": 4.781
-        },
-        {
-          "player": "Kenneth Gainwell",
-          "market": "rec_yds",
-          "description": "Kenneth Gainwell Total Receiving Yards",
-          "line": 15.5,
-          "over_label": "Over",
-          "over_odds": -108,
-          "under_label": "Under",
-          "under_odds": -112,
-          "fair_over_prob": 0.49567,
-          "fair_under_prob": 0.50433,
-          "hold_pct": 4.753
-        },
-        {
-          "player": "Baker Mayfield",
-          "market": "ints",
-          "description": "Baker Mayfield Total Interceptions",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": -103,
-          "under_label": "Under",
-          "under_odds": -117,
-          "fair_over_prob": 0.48482,
-          "fair_under_prob": 0.51518,
-          "hold_pct": 4.656
-        },
-        {
-          "player": "Cade Otton",
-          "market": "rec_yds",
-          "description": "Cade Otton Total Receiving Yards",
-          "line": 24.5,
-          "over_label": "Over",
-          "over_odds": -112,
-          "under_label": "Under",
-          "under_odds": -108,
-          "fair_over_prob": 0.50433,
-          "fair_under_prob": 0.49567,
-          "hold_pct": 4.753
-        },
-        {
-          "player": "Chuba Hubbard",
-          "market": "rec_yds",
-          "description": "Chuba Hubbard Total Receiving Yards",
-          "line": 18.5,
-          "over_label": "Over",
-          "over_odds": -110,
-          "under_label": "Under",
-          "under_odds": -110,
-          "fair_over_prob": 0.5,
-          "fair_under_prob": 0.5,
-          "hold_pct": 4.762
-        },
         {
           "player": "Kenneth Gainwell",
           "market": "rush_yds",
@@ -4064,212 +3674,17 @@
           "hold_pct": 4.833
         },
         {
-          "player": "Chris Godwin Jr.",
-          "market": "receptions",
-          "description": "Chris Godwin Jr. Total Receptions",
-          "line": 2.5,
-          "over_label": "Over",
-          "over_odds": -129,
-          "under_label": "Under",
-          "under_odds": 106,
-          "fair_over_prob": 0.53713,
-          "fair_under_prob": 0.46287,
-          "hold_pct": 4.876
-        },
-        {
-          "player": "Kenneth Gainwell",
-          "market": "anytime_td",
-          "description": "Kenneth Gainwell Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 303,
-          "under_label": "Under",
-          "under_odds": -399,
-          "fair_over_prob": 0.23683,
-          "fair_under_prob": 0.76317,
-          "hold_pct": 4.774
-        },
-        {
-          "player": "Bryce Young",
-          "market": "pass_att",
-          "description": "Bryce Young Total Pass Attempts",
-          "line": 33.5,
-          "over_label": "Over",
-          "over_odds": -112,
-          "under_label": "Under",
-          "under_odds": -108,
-          "fair_over_prob": 0.50433,
-          "fair_under_prob": 0.49567,
-          "hold_pct": 4.753
-        },
-        {
-          "player": "Emeka Egbuka",
-          "market": "rec_yds",
-          "description": "Emeka Egbuka Total Receiving Yards",
-          "line": 38.5,
-          "over_label": "Over",
-          "over_odds": -110,
-          "under_label": "Under",
-          "under_odds": -110,
-          "fair_over_prob": 0.5,
-          "fair_under_prob": 0.5,
-          "hold_pct": 4.762
-        },
-        {
-          "player": "Tez Johnson",
-          "market": "rec_yds",
-          "description": "Tez Johnson Total Receiving Yards",
-          "line": 10.5,
-          "over_label": "Over",
-          "over_odds": -112,
-          "under_label": "Under",
-          "under_odds": -108,
-          "fair_over_prob": 0.50433,
-          "fair_under_prob": 0.49567,
-          "hold_pct": 4.753
-        },
-        {
           "player": "Baker Mayfield",
-          "market": "rush_att",
-          "description": "Baker Mayfield Total Rush Attempts",
-          "line": 3.5,
-          "over_label": "Over",
-          "over_odds": -103,
-          "under_label": "Under",
-          "under_odds": -117,
-          "fair_over_prob": 0.48482,
-          "fair_under_prob": 0.51518,
-          "hold_pct": 4.656
-        },
-        {
-          "player": "Bryce Young",
-          "market": "pass_comp",
-          "description": "Bryce Young Total Pass Completions",
-          "line": 20.5,
-          "over_label": "Over",
-          "over_odds": -111,
-          "under_label": "Under",
-          "under_odds": -109,
-          "fair_over_prob": 0.50216,
-          "fair_under_prob": 0.49784,
-          "hold_pct": 4.76
-        },
-        {
-          "player": "Darren Waller",
-          "market": "anytime_td",
-          "description": "Darren Waller Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 361,
-          "under_label": "Under",
-          "under_odds": -524,
-          "fair_over_prob": 0.20529,
-          "fair_under_prob": 0.79471,
-          "hold_pct": 5.666
-        },
-        {
-          "player": "Tommy Tremble",
-          "market": "rec_yds",
-          "description": "Tommy Tremble Total Receiving Yards",
-          "line": 21.5,
-          "over_label": "Over",
-          "over_odds": -106,
-          "under_label": "Under",
-          "under_odds": -114,
-          "fair_over_prob": 0.49134,
-          "fair_under_prob": 0.50866,
-          "hold_pct": 4.727
-        },
-        {
-          "player": "Baker Mayfield",
-          "market": "pass_comp",
-          "description": "Baker Mayfield Total Pass Completions",
-          "line": 18.5,
-          "over_label": "Over",
-          "over_odds": -123,
-          "under_label": "Under",
-          "under_odds": 102,
-          "fair_over_prob": 0.527,
-          "fair_under_prob": 0.473,
-          "hold_pct": 4.662
-        },
-        {
-          "player": "Kenneth Gainwell",
-          "market": "rush_att",
-          "description": "Kenneth Gainwell Total Rush Attempts",
-          "line": 5.5,
-          "over_label": "Over",
-          "over_odds": 100,
-          "under_label": "Under",
-          "under_odds": -121,
-          "fair_over_prob": 0.47732,
-          "fair_under_prob": 0.52268,
-          "hold_pct": 4.751
-        },
-        {
-          "player": "Ted Hurst",
-          "market": "receptions",
-          "description": "Ted Hurst Total Receptions",
+          "market": "pass_tds",
+          "description": "Baker Mayfield Total Touchdown Passes",
           "line": 1.5,
           "over_label": "Over",
-          "over_odds": -155,
+          "over_odds": 118,
           "under_label": "Under",
-          "under_odds": 127,
-          "fair_over_prob": 0.5798,
-          "fair_under_prob": 0.4202,
-          "hold_pct": 4.837
-        },
-        {
-          "player": "Tommy Tremble",
-          "market": "anytime_td",
-          "description": "Tommy Tremble Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 457,
-          "under_label": "Under",
-          "under_odds": -713,
-          "fair_over_prob": 0.16993,
-          "fair_under_prob": 0.83007,
-          "hold_pct": 5.653
-        },
-        {
-          "player": "Ted Hurst",
-          "market": "rec_yds",
-          "description": "Ted Hurst Total Receiving Yards",
-          "line": 23.5,
-          "over_label": "Over",
-          "over_odds": -111,
-          "under_label": "Under",
-          "under_odds": -109,
-          "fair_over_prob": 0.50216,
-          "fair_under_prob": 0.49784,
-          "hold_pct": 4.76
-        },
-        {
-          "player": "Bryce Young",
-          "market": "ints",
-          "description": "Bryce Young Total Interceptions",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": -121,
-          "under_label": "Under",
-          "under_odds": -100,
-          "fair_over_prob": 0.52268,
-          "fair_under_prob": 0.47732,
-          "hold_pct": 4.751
-        },
-        {
-          "player": "Mitchell Evans",
-          "market": "anytime_td",
-          "description": "Mitchell Evans Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 761,
-          "under_label": "Under",
-          "under_odds": -1578,
-          "fair_over_prob": 0.10993,
-          "fair_under_prob": 0.89007,
-          "hold_pct": 5.655
+          "under_odds": -143,
+          "fair_over_prob": 0.43804,
+          "fair_under_prob": 0.56196,
+          "hold_pct": 4.719
         },
         {
           "player": "John Metchie III",
@@ -4285,30 +3700,108 @@
           "hold_pct": 4.708
         },
         {
-          "player": "Bryce Young",
-          "market": "pass_tds",
-          "description": "Bryce Young Total Touchdown Passes",
-          "line": 1.5,
+          "player": "Kenneth Gainwell",
+          "market": "rush_att",
+          "description": "Kenneth Gainwell Total Rush Attempts",
+          "line": 5.5,
           "over_label": "Over",
-          "over_odds": 120,
+          "over_odds": -100,
           "under_label": "Under",
-          "under_odds": -146,
-          "fair_over_prob": 0.43371,
-          "fair_under_prob": 0.56629,
-          "hold_pct": 4.804
+          "under_odds": -121,
+          "fair_over_prob": 0.47732,
+          "fair_under_prob": 0.52268,
+          "hold_pct": 4.751
         },
         {
-          "player": "Ted Hurst",
+          "player": "Tommy Tremble",
+          "market": "rec_yds",
+          "description": "Tommy Tremble Total Receiving Yards",
+          "line": 21.5,
+          "over_label": "Over",
+          "over_odds": -106,
+          "under_label": "Under",
+          "under_odds": -114,
+          "fair_over_prob": 0.49134,
+          "fair_under_prob": 0.50866,
+          "hold_pct": 4.727
+        },
+        {
+          "player": "Chris Godwin Jr.",
           "market": "anytime_td",
-          "description": "Ted Hurst Total Touchdowns",
+          "description": "Chris Godwin Jr. Total Touchdowns",
           "line": 0.5,
           "over_label": "Over",
-          "over_odds": 386,
+          "over_odds": 396,
           "under_label": "Under",
-          "under_odds": -570,
-          "fair_over_prob": 0.19476,
-          "fair_under_prob": 0.80524,
-          "hold_pct": 5.651
+          "under_odds": -590,
+          "fair_over_prob": 0.1908,
+          "fair_under_prob": 0.8092,
+          "hold_pct": 5.669
+        },
+        {
+          "player": "Tetairoa McMillan",
+          "market": "rec_yds",
+          "description": "Tetairoa McMillan Total Receiving Yards",
+          "line": 56.5,
+          "over_label": "Over",
+          "over_odds": -113,
+          "under_label": "Under",
+          "under_odds": -107,
+          "fair_over_prob": 0.5065,
+          "fair_under_prob": 0.4935,
+          "hold_pct": 4.742
+        },
+        {
+          "player": "Tetairoa McMillan",
+          "market": "anytime_td",
+          "description": "Tetairoa McMillan Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 183,
+          "under_label": "Under",
+          "under_odds": -227,
+          "fair_over_prob": 0.33732,
+          "fair_under_prob": 0.66268,
+          "hold_pct": 4.755
+        },
+        {
+          "player": "Kenneth Gainwell",
+          "market": "anytime_td",
+          "description": "Kenneth Gainwell Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 298,
+          "under_label": "Under",
+          "under_odds": -392,
+          "fair_over_prob": 0.23975,
+          "fair_under_prob": 0.76025,
+          "hold_pct": 4.8
+        },
+        {
+          "player": "Chris Godwin Jr.",
+          "market": "receptions",
+          "description": "Chris Godwin Jr. Total Receptions",
+          "line": 2.5,
+          "over_label": "Over",
+          "over_odds": -129,
+          "under_label": "Under",
+          "under_odds": 107,
+          "fair_over_prob": 0.53833,
+          "fair_under_prob": 0.46167,
+          "hold_pct": 4.641
+        },
+        {
+          "player": "Bryce Young",
+          "market": "pass_att",
+          "description": "Bryce Young Total Pass Attempts",
+          "line": 33.5,
+          "over_label": "Over",
+          "over_odds": -121,
+          "under_label": "Under",
+          "under_odds": 100,
+          "fair_over_prob": 0.52268,
+          "fair_under_prob": 0.47732,
+          "hold_pct": 4.751
         },
         {
           "player": "Jonathon Brooks",
@@ -4324,30 +3817,43 @@
           "hold_pct": 5.661
         },
         {
-          "player": "Baker Mayfield",
+          "player": "Chuba Hubbard",
           "market": "rush_yds",
-          "description": "Baker Mayfield Total Rushing Yards",
-          "line": 15.5,
+          "description": "Chuba Hubbard Total Rushing Yards",
+          "line": 65.5,
           "over_label": "Over",
-          "over_odds": -111,
+          "over_odds": -105,
           "under_label": "Under",
-          "under_odds": -109,
-          "fair_over_prob": 0.50216,
-          "fair_under_prob": 0.49784,
-          "hold_pct": 4.76
+          "under_odds": -115,
+          "fair_over_prob": 0.48917,
+          "fair_under_prob": 0.51083,
+          "hold_pct": 4.708
         },
         {
-          "player": "Chuba Hubbard",
-          "market": "rush_att",
-          "description": "Chuba Hubbard Total Rush Attempts",
-          "line": 16.5,
+          "player": "Darren Waller",
+          "market": "receptions",
+          "description": "Darren Waller Total Receptions",
+          "line": 2.5,
           "over_label": "Over",
-          "over_odds": -113,
+          "over_odds": 103,
           "under_label": "Under",
-          "under_odds": -107,
-          "fair_over_prob": 0.5065,
-          "fair_under_prob": 0.4935,
-          "hold_pct": 4.742
+          "under_odds": -124,
+          "fair_over_prob": 0.47087,
+          "fair_under_prob": 0.52913,
+          "hold_pct": 4.618
+        },
+        {
+          "player": "Bucky Irving",
+          "market": "rush_yds",
+          "description": "Bucky Irving Total Rushing Yards",
+          "line": 82.5,
+          "over_label": "Over",
+          "over_odds": -114,
+          "under_label": "Under",
+          "under_odds": -106,
+          "fair_over_prob": 0.50866,
+          "fair_under_prob": 0.49134,
+          "hold_pct": 4.727
         },
         {
           "player": "Tez Johnson",
@@ -4363,19 +3869,6 @@
           "hold_pct": 4.699
         },
         {
-          "player": "Emeka Egbuka",
-          "market": "anytime_td",
-          "description": "Emeka Egbuka Total Touchdowns",
-          "line": 0.5,
-          "over_label": "Over",
-          "over_odds": 187,
-          "under_label": "Under",
-          "under_odds": -233,
-          "fair_over_prob": 0.33243,
-          "fair_under_prob": 0.66757,
-          "hold_pct": 4.813
-        },
-        {
           "player": "Tez Johnson",
           "market": "anytime_td",
           "description": "Tez Johnson Total Touchdowns",
@@ -4389,23 +3882,283 @@
           "hold_pct": 5.675
         },
         {
-          "player": "Mitchell Evans",
-          "market": "receptions",
-          "description": "Mitchell Evans Total Receptions",
-          "line": 1.5,
+          "player": "Bryce Young",
+          "market": "rush_yds",
+          "description": "Bryce Young Total Rushing Yards",
+          "line": 5.5,
           "over_label": "Over",
-          "over_odds": 138,
+          "over_odds": -111,
           "under_label": "Under",
-          "under_odds": -168,
-          "fair_over_prob": 0.40129,
-          "fair_under_prob": 0.59871,
-          "hold_pct": 4.703
+          "under_odds": -109,
+          "fair_over_prob": 0.50216,
+          "fair_under_prob": 0.49784,
+          "hold_pct": 4.76
+        },
+        {
+          "player": "Mitchell Evans",
+          "market": "anytime_td",
+          "description": "Mitchell Evans Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 761,
+          "under_label": "Under",
+          "under_odds": -1578,
+          "fair_over_prob": 0.10993,
+          "fair_under_prob": 0.89007,
+          "hold_pct": 5.655
+        },
+        {
+          "player": "Jalen Coker",
+          "market": "anytime_td",
+          "description": "Jalen Coker Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 282,
+          "under_label": "Under",
+          "under_odds": -366,
+          "fair_over_prob": 0.24998,
+          "fair_under_prob": 0.75002,
+          "hold_pct": 4.719
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "pass_yds",
+          "description": "Baker Mayfield Total Passing Yards",
+          "line": 200.5,
+          "over_label": "Over",
+          "over_odds": -107,
+          "under_label": "Under",
+          "under_odds": -113,
+          "fair_over_prob": 0.4935,
+          "fair_under_prob": 0.5065,
+          "hold_pct": 4.742
+        },
+        {
+          "player": "Kenneth Gainwell",
+          "market": "rec_yds",
+          "description": "Kenneth Gainwell Total Receiving Yards",
+          "line": 15.5,
+          "over_label": "Over",
+          "over_odds": -108,
+          "under_label": "Under",
+          "under_odds": -112,
+          "fair_over_prob": 0.49567,
+          "fair_under_prob": 0.50433,
+          "hold_pct": 4.753
+        },
+        {
+          "player": "Darren Waller",
+          "market": "anytime_td",
+          "description": "Darren Waller Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 360,
+          "under_label": "Under",
+          "under_odds": -522,
+          "fair_over_prob": 0.20574,
+          "fair_under_prob": 0.79426,
+          "hold_pct": 5.662
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "ints",
+          "description": "Baker Mayfield Total Interceptions",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": -103,
+          "under_label": "Under",
+          "under_odds": -117,
+          "fair_over_prob": 0.48482,
+          "fair_under_prob": 0.51518,
+          "hold_pct": 4.656
+        },
+        {
+          "player": "Emeka Egbuka",
+          "market": "receptions",
+          "description": "Emeka Egbuka Total Receptions",
+          "line": 3.5,
+          "over_label": "Over",
+          "over_odds": -108,
+          "under_label": "Under",
+          "under_odds": -112,
+          "fair_over_prob": 0.49567,
+          "fair_under_prob": 0.50433,
+          "hold_pct": 4.753
+        },
+        {
+          "player": "Ted Hurst",
+          "market": "rec_yds",
+          "description": "Ted Hurst Total Receiving Yards",
+          "line": 23.5,
+          "over_label": "Over",
+          "over_odds": -111,
+          "under_label": "Under",
+          "under_odds": -109,
+          "fair_over_prob": 0.50216,
+          "fair_under_prob": 0.49784,
+          "hold_pct": 4.76
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "anytime_td",
+          "description": "Baker Mayfield Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 490,
+          "under_label": "Under",
+          "under_odds": -785,
+          "fair_over_prob": 0.16043,
+          "fair_under_prob": 0.83957,
+          "hold_pct": 5.65
         },
         {
           "player": "Bucky Irving",
+          "market": "rush_att",
+          "description": "Bucky Irving Total Rush Attempts",
+          "line": 18.5,
+          "over_label": "Over",
+          "over_odds": -111,
+          "under_label": "Under",
+          "under_odds": -109,
+          "fair_over_prob": 0.50216,
+          "fair_under_prob": 0.49784,
+          "hold_pct": 4.76
+        },
+        {
+          "player": "John Metchie III",
           "market": "anytime_td",
-          "description": "Bucky Irving Total Touchdowns",
+          "description": "John Metchie III Total Touchdowns",
           "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 796,
+          "under_label": "Under",
+          "under_odds": -1718,
+          "fair_over_prob": 0.10563,
+          "fair_under_prob": 0.89437,
+          "hold_pct": 5.66
+        },
+        {
+          "player": "John Metchie III",
+          "market": "receptions",
+          "description": "John Metchie III Total Receptions",
+          "line": 1.5,
+          "over_label": "Over",
+          "over_odds": 156,
+          "under_label": "Under",
+          "under_odds": -192,
+          "fair_over_prob": 0.37268,
+          "fair_under_prob": 0.62732,
+          "hold_pct": 4.816
+        },
+        {
+          "player": "Bryce Young",
+          "market": "anytime_td",
+          "description": "Bryce Young Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 657,
+          "under_label": "Under",
+          "under_odds": -1225,
+          "fair_over_prob": 0.12502,
+          "fair_under_prob": 0.87498,
+          "hold_pct": 5.663
+        },
+        {
+          "player": "Cade Otton",
+          "market": "anytime_td",
+          "description": "Cade Otton Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 349,
+          "under_label": "Under",
+          "under_odds": -470,
+          "fair_over_prob": 0.21266,
+          "fair_under_prob": 0.78734,
+          "hold_pct": 4.728
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "rush_yds",
+          "description": "Baker Mayfield Total Rushing Yards",
+          "line": 15.5,
+          "over_label": "Over",
+          "over_odds": -112,
+          "under_label": "Under",
+          "under_odds": -108,
+          "fair_over_prob": 0.50433,
+          "fair_under_prob": 0.49567,
+          "hold_pct": 4.753
+        },
+        {
+          "player": "Tez Johnson",
+          "market": "rec_yds",
+          "description": "Tez Johnson Total Receiving Yards",
+          "line": 10.5,
+          "over_label": "Over",
+          "over_odds": -112,
+          "under_label": "Under",
+          "under_odds": -108,
+          "fair_over_prob": 0.50433,
+          "fair_under_prob": 0.49567,
+          "hold_pct": 4.753
+        },
+        {
+          "player": "Chris Godwin Jr.",
+          "market": "rec_yds",
+          "description": "Chris Godwin Jr. Total Receiving Yards",
+          "line": 22.5,
+          "over_label": "Over",
+          "over_odds": -114,
+          "under_label": "Under",
+          "under_odds": -106,
+          "fair_over_prob": 0.50866,
+          "fair_under_prob": 0.49134,
+          "hold_pct": 4.727
+        },
+        {
+          "player": "Emeka Egbuka",
+          "market": "anytime_td",
+          "description": "Emeka Egbuka Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 205,
+          "under_label": "Under",
+          "under_odds": -256,
+          "fair_over_prob": 0.31316,
+          "fair_under_prob": 0.68684,
+          "hold_pct": 4.697
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "receptions",
+          "description": "Chuba Hubbard Total Receptions",
+          "line": 2.5,
+          "over_label": "Over",
+          "over_odds": -149,
+          "under_label": "Under",
+          "under_odds": 123,
+          "fair_over_prob": 0.57163,
+          "fair_under_prob": 0.42837,
+          "hold_pct": 4.682
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "rec_yds",
+          "description": "Chuba Hubbard Total Receiving Yards",
+          "line": 18.5,
+          "over_label": "Over",
+          "over_odds": -109,
+          "under_label": "Under",
+          "under_odds": -111,
+          "fair_over_prob": 0.49784,
+          "fair_under_prob": 0.50216,
+          "hold_pct": 4.76
+        },
+        {
+          "player": "Ted Hurst",
+          "market": "receptions",
+          "description": "Ted Hurst Total Receptions",
+          "line": 1.5,
           "over_label": "Over",
           "over_odds": -153,
           "under_label": "Under",
@@ -4413,6 +4166,227 @@
           "fair_over_prob": 0.57747,
           "fair_under_prob": 0.42253,
           "hold_pct": 4.722
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "pass_comp",
+          "description": "Baker Mayfield Total Pass Completions",
+          "line": 18.5,
+          "over_label": "Over",
+          "over_odds": -123,
+          "under_label": "Under",
+          "under_odds": 102,
+          "fair_over_prob": 0.527,
+          "fair_under_prob": 0.473,
+          "hold_pct": 4.662
+        },
+        {
+          "player": "Bryce Young",
+          "market": "pass_yds",
+          "description": "Bryce Young Total Passing Yards",
+          "line": 235.5,
+          "over_label": "Over",
+          "over_odds": -111,
+          "under_label": "Under",
+          "under_odds": -109,
+          "fair_over_prob": 0.50216,
+          "fair_under_prob": 0.49784,
+          "hold_pct": 4.76
+        },
+        {
+          "player": "Bucky Irving",
+          "market": "anytime_td",
+          "description": "Bucky Irving Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": -158,
+          "under_label": "Under",
+          "under_odds": 130,
+          "fair_over_prob": 0.58481,
+          "fair_under_prob": 0.41519,
+          "hold_pct": 4.719
+        },
+        {
+          "player": "Mitchell Evans",
+          "market": "receptions",
+          "description": "Mitchell Evans Total Receptions",
+          "line": 1.5,
+          "over_label": "Over",
+          "over_odds": 129,
+          "under_label": "Under",
+          "under_odds": -157,
+          "fair_over_prob": 0.41685,
+          "fair_under_prob": 0.58315,
+          "hold_pct": 4.758
+        },
+        {
+          "player": "Cade Otton",
+          "market": "rec_yds",
+          "description": "Cade Otton Total Receiving Yards",
+          "line": 24.5,
+          "over_label": "Over",
+          "over_odds": -112,
+          "under_label": "Under",
+          "under_odds": -108,
+          "fair_over_prob": 0.50433,
+          "fair_under_prob": 0.49567,
+          "hold_pct": 4.753
+        },
+        {
+          "player": "Bryce Young",
+          "market": "ints",
+          "description": "Bryce Young Total Interceptions",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": -116,
+          "under_label": "Under",
+          "under_odds": -104,
+          "fair_over_prob": 0.51301,
+          "fair_under_prob": 0.48699,
+          "hold_pct": 4.684
+        },
+        {
+          "player": "Jalen Coker",
+          "market": "receptions",
+          "description": "Jalen Coker Total Receptions",
+          "line": 3.5,
+          "over_label": "Over",
+          "over_odds": -126,
+          "under_label": "Under",
+          "under_odds": 104,
+          "fair_over_prob": 0.53213,
+          "fair_under_prob": 0.46787,
+          "hold_pct": 4.772
+        },
+        {
+          "player": "Tommy Tremble",
+          "market": "anytime_td",
+          "description": "Tommy Tremble Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 456,
+          "under_label": "Under",
+          "under_odds": -711,
+          "fair_over_prob": 0.17023,
+          "fair_under_prob": 0.82977,
+          "hold_pct": 5.655
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "anytime_td",
+          "description": "Chuba Hubbard Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": -100,
+          "under_label": "Under",
+          "under_odds": -121,
+          "fair_over_prob": 0.47732,
+          "fair_under_prob": 0.52268,
+          "hold_pct": 4.751
+        },
+        {
+          "player": "Emeka Egbuka",
+          "market": "rec_yds",
+          "description": "Emeka Egbuka Total Receiving Yards",
+          "line": 38.5,
+          "over_label": "Over",
+          "over_odds": -112,
+          "under_label": "Under",
+          "under_odds": -108,
+          "fair_over_prob": 0.50433,
+          "fair_under_prob": 0.49567,
+          "hold_pct": 4.753
+        },
+        {
+          "player": "Ted Hurst",
+          "market": "anytime_td",
+          "description": "Ted Hurst Total Touchdowns",
+          "line": 0.5,
+          "over_label": "Over",
+          "over_odds": 386,
+          "under_label": "Under",
+          "under_odds": -570,
+          "fair_over_prob": 0.19476,
+          "fair_under_prob": 0.80524,
+          "hold_pct": 5.651
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "pass_att",
+          "description": "Baker Mayfield Total Pass Attempts",
+          "line": 29.5,
+          "over_label": "Over",
+          "over_odds": -102,
+          "under_label": "Under",
+          "under_odds": -119,
+          "fair_over_prob": 0.48167,
+          "fair_under_prob": 0.51833,
+          "hold_pct": 4.833
+        },
+        {
+          "player": "Mitchell Evans",
+          "market": "rec_yds",
+          "description": "Mitchell Evans Total Receiving Yards",
+          "line": 10.5,
+          "over_label": "Over",
+          "over_odds": -103,
+          "under_label": "Under",
+          "under_odds": -118,
+          "fair_over_prob": 0.48384,
+          "fair_under_prob": 0.51616,
+          "hold_pct": 4.867
+        },
+        {
+          "player": "Chuba Hubbard",
+          "market": "rush_att",
+          "description": "Chuba Hubbard Total Rush Attempts",
+          "line": 16.5,
+          "over_label": "Over",
+          "over_odds": -113,
+          "under_label": "Under",
+          "under_odds": -107,
+          "fair_over_prob": 0.5065,
+          "fair_under_prob": 0.4935,
+          "hold_pct": 4.742
+        },
+        {
+          "player": "Bryce Young",
+          "market": "pass_tds",
+          "description": "Bryce Young Total Touchdown Passes",
+          "line": 1.5,
+          "over_label": "Over",
+          "over_odds": 115,
+          "under_label": "Under",
+          "under_odds": -140,
+          "fair_over_prob": 0.44362,
+          "fair_under_prob": 0.55638,
+          "hold_pct": 4.845
+        },
+        {
+          "player": "Baker Mayfield",
+          "market": "rush_att",
+          "description": "Baker Mayfield Total Rush Attempts",
+          "line": 3.5,
+          "over_label": "Over",
+          "over_odds": -102,
+          "under_label": "Under",
+          "under_odds": -118,
+          "fair_over_prob": 0.48264,
+          "fair_under_prob": 0.51736,
+          "hold_pct": 4.623
+        },
+        {
+          "player": "Cade Otton",
+          "market": "receptions",
+          "description": "Cade Otton Total Receptions",
+          "line": 2.5,
+          "over_label": "Over",
+          "over_odds": -137,
+          "under_label": "Under",
+          "under_odds": 113,
+          "fair_over_prob": 0.55182,
+          "fair_under_prob": 0.44818,
+          "hold_pct": 4.754
         },
         {
           "player": "Bucky Irving",
@@ -4429,73 +4403,299 @@
         },
         {
           "player": "Tetairoa McMillan",
-          "market": "anytime_td",
-          "description": "Tetairoa McMillan Total Touchdowns",
-          "line": 0.5,
+          "market": "receptions",
+          "description": "Tetairoa McMillan Total Receptions",
+          "line": 4.5,
           "over_label": "Over",
-          "over_odds": 177,
+          "over_odds": -133,
           "under_label": "Under",
-          "under_odds": -219,
-          "fair_over_prob": 0.34463,
-          "fair_under_prob": 0.65537,
-          "hold_pct": 4.753
+          "under_odds": 110,
+          "fair_over_prob": 0.54519,
+          "fair_under_prob": 0.45481,
+          "hold_pct": 4.701
         },
         {
-          "player": "Jalen Coker",
-          "market": "receptions",
-          "description": "Jalen Coker Total Receptions",
-          "line": 3.5,
+          "player": "Darren Waller",
+          "market": "rec_yds",
+          "description": "Darren Waller Total Receiving Yards",
+          "line": 28.5,
           "over_label": "Over",
-          "over_odds": -118,
+          "over_odds": -117,
           "under_label": "Under",
           "under_odds": -103,
-          "fair_over_prob": 0.51616,
-          "fair_under_prob": 0.48384,
-          "hold_pct": 4.867
+          "fair_over_prob": 0.51518,
+          "fair_under_prob": 0.48482,
+          "hold_pct": 4.656
         },
         {
-          "player": "Baker Mayfield",
-          "market": "pass_tds",
-          "description": "Baker Mayfield Total Touchdown Passes",
-          "line": 1.5,
+          "player": "Kenneth Gainwell",
+          "market": "receptions",
+          "description": "Kenneth Gainwell Total Receptions",
+          "line": 2.5,
           "over_label": "Over",
-          "over_odds": 125,
+          "over_odds": 118,
           "under_label": "Under",
-          "under_odds": -152,
-          "fair_over_prob": 0.42424,
-          "fair_under_prob": 0.57576,
-          "hold_pct": 4.762
+          "under_odds": -143,
+          "fair_over_prob": 0.43804,
+          "fair_under_prob": 0.56196,
+          "hold_pct": 4.719
         },
         {
-          "player": "Jalen Coker",
-          "market": "anytime_td",
-          "description": "Jalen Coker Total Touchdowns",
-          "line": 0.5,
+          "player": "Bucky Irving",
+          "market": "receptions",
+          "description": "Bucky Irving Total Receptions",
+          "line": 3.5,
           "over_label": "Over",
-          "over_odds": 281,
+          "over_odds": 160,
           "under_label": "Under",
-          "under_odds": -366,
-          "fair_over_prob": 0.25048,
-          "fair_under_prob": 0.74952,
-          "hold_pct": 4.787
+          "under_odds": -197,
+          "fair_over_prob": 0.36703,
+          "fair_under_prob": 0.63297,
+          "hold_pct": 4.792
+        },
+        {
+          "player": "Bryce Young",
+          "market": "pass_comp",
+          "description": "Bryce Young Total Pass Completions",
+          "line": 20.5,
+          "over_label": "Over",
+          "over_odds": -111,
+          "under_label": "Under",
+          "under_odds": -109,
+          "fair_over_prob": 0.50216,
+          "fair_under_prob": 0.49784,
+          "hold_pct": 4.76
         },
         {
           "player": "Jalen Coker",
           "market": "rec_yds",
           "description": "Jalen Coker Total Receiving Yards",
-          "line": 44.5,
+          "line": 45.5,
           "over_label": "Over",
-          "over_odds": -110,
+          "over_odds": -113,
           "under_label": "Under",
-          "under_odds": -110,
-          "fair_over_prob": 0.5,
-          "fair_under_prob": 0.5,
-          "hold_pct": 4.762
+          "under_odds": -107,
+          "fair_over_prob": 0.5065,
+          "fair_under_prob": 0.4935,
+          "hold_pct": 4.742
+        },
+        {
+          "player": "Tommy Tremble",
+          "market": "receptions",
+          "description": "Tommy Tremble Total Receptions",
+          "line": 2.5,
+          "over_label": "Over",
+          "over_odds": 121,
+          "under_label": "Under",
+          "under_odds": -147,
+          "fair_over_prob": 0.43192,
+          "fair_under_prob": 0.56808,
+          "hold_pct": 4.763
         }
       ],
       "game_props": [
         {
-          "description": "Carolina Panthers Points Odd/Even 1st Half",
+          "description": "Total Points Range 1st Quarter",
+          "sides": [
+            {
+              "label": "0 - 6",
+              "line": null,
+              "odds": 220
+            },
+            {
+              "label": "7 - 13",
+              "line": null,
+              "odds": 112
+            },
+            {
+              "label": "14 - 20",
+              "line": null,
+              "odds": 350
+            },
+            {
+              "label": "21+",
+              "line": null,
+              "odds": 2500
+            }
+          ]
+        },
+        {
+          "description": "Carolina Panthers Points Range 1st Half",
+          "sides": [
+            {
+              "label": "0 - 6",
+              "line": null,
+              "odds": 240
+            },
+            {
+              "label": "7 - 13",
+              "line": null,
+              "odds": 128
+            },
+            {
+              "label": "14 - 20",
+              "line": null,
+              "odds": 310
+            },
+            {
+              "label": "21 - 27",
+              "line": null,
+              "odds": 1550
+            }
+          ]
+        },
+        {
+          "description": "Carolina Panthers Points Range",
+          "sides": [
+            {
+              "label": "21 - 27",
+              "line": null,
+              "odds": 245
+            },
+            {
+              "label": "28 - 35",
+              "line": null,
+              "odds": 550
+            },
+            {
+              "label": "36+",
+              "line": null,
+              "odds": 2500
+            },
+            {
+              "label": "0 - 6",
+              "line": null,
+              "odds": 2000
+            },
+            {
+              "label": "7 - 13",
+              "line": null,
+              "odds": 420
+            },
+            {
+              "label": "14 - 20",
+              "line": null,
+              "odds": 205
+            }
+          ]
+        },
+        {
+          "description": "Tampa Bay Buccaneers Points Range",
+          "sides": [
+            {
+              "label": "0 - 6",
+              "line": null,
+              "odds": 4500
+            },
+            {
+              "label": "7 - 13",
+              "line": null,
+              "odds": 825
+            },
+            {
+              "label": "14 - 20",
+              "line": null,
+              "odds": 280
+            },
+            {
+              "label": "21 - 27",
+              "line": null,
+              "odds": 205
+            },
+            {
+              "label": "28 - 35",
+              "line": null,
+              "odds": 310
+            },
+            {
+              "label": "36+",
+              "line": null,
+              "odds": 1050
+            }
+          ]
+        },
+        {
+          "description": "Winning Margin Range",
+          "sides": [
+            {
+              "label": "Carolina Panthers By 1 - 6",
+              "line": null,
+              "odds": 440
+            },
+            {
+              "label": "Carolina Panthers By 7 - 13",
+              "line": null,
+              "odds": 775
+            },
+            {
+              "label": "Carolina Panthers By 14 - 20",
+              "line": null,
+              "odds": 1750
+            },
+            {
+              "label": "Carolina Panthers By 21 - 27",
+              "line": null,
+              "odds": 4500
+            },
+            {
+              "label": "Tampa Bay Buccaneers By 1 - 6",
+              "line": null,
+              "odds": 290
+            },
+            {
+              "label": "Tampa Bay Buccaneers By 7 - 13",
+              "line": null,
+              "odds": 380
+            },
+            {
+              "label": "Tampa Bay Buccaneers By 14 - 20",
+              "line": null,
+              "odds": 725
+            },
+            {
+              "label": "Tampa Bay Buccaneers By 21 - 27",
+              "line": null,
+              "odds": 1650
+            },
+            {
+              "label": "Tampa Bay Buccaneers By 28+",
+              "line": null,
+              "odds": 3500
+            }
+          ]
+        },
+        {
+          "description": "Total Points Odd/Even",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -134
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": 114
+            }
+          ]
+        },
+        {
+          "description": "Carolina Panthers Points Odd/Even",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -110
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": -108
+            }
+          ]
+        },
+        {
+          "description": "Total Points Odd/Even 1st Half",
           "sides": [
             {
               "label": "Odd",
@@ -4506,6 +4706,51 @@
               "label": "Even",
               "line": null,
               "odds": -110
+            }
+          ]
+        },
+        {
+          "description": "Tampa Bay Buccaneers Points Odd/Even 1st Half",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -108
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": -110
+            }
+          ]
+        },
+        {
+          "description": "Total Points Range 1st Half",
+          "sides": [
+            {
+              "label": "41+",
+              "line": null,
+              "odds": 4500
+            },
+            {
+              "label": "0 - 10",
+              "line": null,
+              "odds": 900
+            },
+            {
+              "label": "11 - 20",
+              "line": null,
+              "odds": 160
+            },
+            {
+              "label": "21 - 30",
+              "line": null,
+              "odds": 155
+            },
+            {
+              "label": "31 - 40",
+              "line": null,
+              "odds": 550
             }
           ]
         },
@@ -4550,27 +4795,27 @@
           ]
         },
         {
-          "description": "Tampa Bay Buccaneers Points Range 1st Quarter",
+          "description": "Carolina Panthers Points Range 1st Quarter",
           "sides": [
             {
               "label": "0 - 5",
               "line": null,
-              "odds": -110
+              "odds": -165
             },
             {
               "label": "6 - 10",
               "line": null,
-              "odds": 126
+              "odds": 165
             },
             {
               "label": "11 - 15",
               "line": null,
-              "odds": 1250
+              "odds": 2100
             }
           ]
         },
         {
-          "description": "Total Points Odd/Even 1st Half",
+          "description": "Carolina Panthers Points Odd/Even 1st Half",
           "sides": [
             {
               "label": "Odd",
@@ -4585,52 +4830,37 @@
           ]
         },
         {
-          "description": "Carolina Panthers Points Range 1st Half",
+          "description": "Tampa Bay Buccaneers Points Range 1st Quarter",
           "sides": [
             {
-              "label": "0 - 6",
+              "label": "0 - 5",
               "line": null,
-              "odds": 240
+              "odds": -106
             },
             {
-              "label": "7 - 13",
+              "label": "6 - 10",
               "line": null,
-              "odds": 128
+              "odds": 122
             },
             {
-              "label": "14 - 20",
+              "label": "11 - 15",
               "line": null,
-              "odds": 310
-            },
-            {
-              "label": "21 - 27",
-              "line": null,
-              "odds": 1550
+              "odds": 1200
             }
           ]
         },
         {
-          "description": "Total Points Range 1st Quarter",
+          "description": "Tampa Bay Buccaneers Points Odd/Even",
           "sides": [
             {
-              "label": "0 - 6",
+              "label": "Odd",
               "line": null,
-              "odds": 220
+              "odds": -108
             },
             {
-              "label": "7 - 13",
+              "label": "Even",
               "line": null,
-              "odds": 112
-            },
-            {
-              "label": "14 - 20",
-              "line": null,
-              "odds": 350
-            },
-            {
-              "label": "21+",
-              "line": null,
-              "odds": 2500
+              "odds": -110
             }
           ]
         },
@@ -4661,236 +4891,6 @@
               "label": "28 - 35",
               "line": null,
               "odds": 5000
-            }
-          ]
-        },
-        {
-          "description": "Carolina Panthers Points Range",
-          "sides": [
-            {
-              "label": "21 - 27",
-              "line": null,
-              "odds": 245
-            },
-            {
-              "label": "28 - 35",
-              "line": null,
-              "odds": 550
-            },
-            {
-              "label": "36+",
-              "line": null,
-              "odds": 2500
-            },
-            {
-              "label": "0 - 6",
-              "line": null,
-              "odds": 2000
-            },
-            {
-              "label": "7 - 13",
-              "line": null,
-              "odds": 430
-            },
-            {
-              "label": "14 - 20",
-              "line": null,
-              "odds": 205
-            }
-          ]
-        },
-        {
-          "description": "Total Points Range 1st Half",
-          "sides": [
-            {
-              "label": "41+",
-              "line": null,
-              "odds": 4500
-            },
-            {
-              "label": "0 - 10",
-              "line": null,
-              "odds": 900
-            },
-            {
-              "label": "11 - 20",
-              "line": null,
-              "odds": 160
-            },
-            {
-              "label": "21 - 30",
-              "line": null,
-              "odds": 155
-            },
-            {
-              "label": "31 - 40",
-              "line": null,
-              "odds": 550
-            }
-          ]
-        },
-        {
-          "description": "Winning Margin Range",
-          "sides": [
-            {
-              "label": "Carolina Panthers By 1 - 6",
-              "line": null,
-              "odds": 440
-            },
-            {
-              "label": "Carolina Panthers By 7 - 13",
-              "line": null,
-              "odds": 775
-            },
-            {
-              "label": "Carolina Panthers By 14 - 20",
-              "line": null,
-              "odds": 1750
-            },
-            {
-              "label": "Carolina Panthers By 21 - 27",
-              "line": null,
-              "odds": 4500
-            },
-            {
-              "label": "Tampa Bay Buccaneers By 1 - 6",
-              "line": null,
-              "odds": 290
-            },
-            {
-              "label": "Tampa Bay Buccaneers By 7 - 13",
-              "line": null,
-              "odds": 390
-            },
-            {
-              "label": "Tampa Bay Buccaneers By 14 - 20",
-              "line": null,
-              "odds": 725
-            },
-            {
-              "label": "Tampa Bay Buccaneers By 21 - 27",
-              "line": null,
-              "odds": 1650
-            },
-            {
-              "label": "Tampa Bay Buccaneers By 28+",
-              "line": null,
-              "odds": 3500
-            }
-          ]
-        },
-        {
-          "description": "Tampa Bay Buccaneers Points Odd/Even 1st Half",
-          "sides": [
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -108
-            },
-            {
-              "label": "Even",
-              "line": null,
-              "odds": -110
-            }
-          ]
-        },
-        {
-          "description": "Tampa Bay Buccaneers Points Range",
-          "sides": [
-            {
-              "label": "0 - 6",
-              "line": null,
-              "odds": 4500
-            },
-            {
-              "label": "7 - 13",
-              "line": null,
-              "odds": 825
-            },
-            {
-              "label": "14 - 20",
-              "line": null,
-              "odds": 280
-            },
-            {
-              "label": "21 - 27",
-              "line": null,
-              "odds": 205
-            },
-            {
-              "label": "28 - 35",
-              "line": null,
-              "odds": 310
-            },
-            {
-              "label": "36+",
-              "line": null,
-              "odds": 1050
-            }
-          ]
-        },
-        {
-          "description": "Total Points Odd/Even",
-          "sides": [
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -136
-            },
-            {
-              "label": "Even",
-              "line": null,
-              "odds": 114
-            }
-          ]
-        },
-        {
-          "description": "Carolina Panthers Points Range 1st Quarter",
-          "sides": [
-            {
-              "label": "0 - 5",
-              "line": null,
-              "odds": -155
-            },
-            {
-              "label": "6 - 10",
-              "line": null,
-              "odds": 160
-            },
-            {
-              "label": "11 - 15",
-              "line": null,
-              "odds": 2000
-            }
-          ]
-        },
-        {
-          "description": "Tampa Bay Buccaneers Points Odd/Even",
-          "sides": [
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -108
-            },
-            {
-              "label": "Even",
-              "line": null,
-              "odds": -110
-            }
-          ]
-        },
-        {
-          "description": "Carolina Panthers Points Odd/Even",
-          "sides": [
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -110
-            },
-            {
-              "label": "Even",
-              "line": null,
-              "odds": -108
             }
           ]
         }
@@ -8539,11 +8539,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": 118,
-            "away_odds": -133,
-            "fair_home_prob": 0.44556,
-            "fair_away_prob": 0.55444,
-            "hold_pct": 2.953
+            "home_odds": 119,
+            "away_odds": -134,
+            "fair_home_prob": 0.44364,
+            "fair_away_prob": 0.55636,
+            "hold_pct": 2.927
           },
           "team_total_home": {
             "type": "team_total",
@@ -8551,11 +8551,11 @@
             "status": "open",
             "side": "home",
             "line": 20.5,
-            "over_odds": -113,
-            "under_odds": -103,
-            "fair_over_prob": 0.51114,
-            "fair_under_prob": 0.48886,
-            "hold_pct": 3.791
+            "over_odds": -112,
+            "under_odds": -104,
+            "fair_over_prob": 0.50891,
+            "fair_under_prob": 0.49109,
+            "hold_pct": 3.811
           },
           "team_total_away": {
             "type": "team_total",
@@ -8574,12 +8574,12 @@
             "is_alternate": false,
             "status": "open",
             "home_line": 1.5,
-            "home_odds": 103,
+            "home_odds": 104,
             "away_line": -1.5,
-            "away_odds": -116,
-            "fair_home_cover_prob": 0.47843,
-            "fair_away_cover_prob": 0.52157,
-            "hold_pct": 2.965
+            "away_odds": -117,
+            "fair_home_cover_prob": 0.47621,
+            "fair_away_cover_prob": 0.52379,
+            "hold_pct": 2.937
           },
           "spread_alts": [
             {
@@ -8587,60 +8587,60 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 7.5,
-              "home_odds": -287,
+              "home_odds": -285,
               "away_line": -7.5,
-              "away_odds": 232,
-              "fair_home_cover_prob": 0.71116,
-              "fair_away_cover_prob": 0.28884,
-              "hold_pct": 4.281
+              "away_odds": 231,
+              "fair_home_cover_prob": 0.71017,
+              "fair_away_cover_prob": 0.28983,
+              "hold_pct": 4.237
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 4.0,
-              "home_odds": -172,
+              "home_odds": -171,
               "away_line": -4.0,
-              "away_odds": 146,
-              "fair_home_cover_prob": 0.6087,
-              "fair_away_cover_prob": 0.3913,
-              "hold_pct": 3.886
+              "away_odds": 145,
+              "fair_home_cover_prob": 0.60722,
+              "fair_away_cover_prob": 0.39278,
+              "hold_pct": 3.916
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 3.5,
-              "home_odds": -159,
+              "home_odds": -158,
               "away_line": -3.5,
-              "away_odds": 136,
-              "fair_home_cover_prob": 0.59164,
-              "fair_away_cover_prob": 0.40836,
-              "hold_pct": 3.763
+              "away_odds": 135,
+              "fair_home_cover_prob": 0.59002,
+              "fair_away_cover_prob": 0.40998,
+              "hold_pct": 3.794
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 3.0,
-              "home_odds": -134,
+              "home_odds": -133,
               "away_line": -3.0,
               "away_odds": 115,
-              "fair_home_cover_prob": 0.55181,
-              "fair_away_cover_prob": 0.44819,
-              "hold_pct": 3.777
+              "fair_home_cover_prob": 0.55102,
+              "fair_away_cover_prob": 0.44898,
+              "hold_pct": 3.593
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 2.5,
-              "home_odds": -108,
+              "home_odds": -107,
               "away_line": -2.5,
-              "away_odds": -106,
-              "fair_home_cover_prob": 0.50226,
-              "fair_away_cover_prob": 0.49774,
-              "hold_pct": 3.379
+              "away_odds": -107,
+              "fair_home_cover_prob": 0.5,
+              "fair_away_cover_prob": 0.5,
+              "hold_pct": 3.382
             },
             {
               "type": "spread",
@@ -8649,82 +8649,82 @@
               "home_line": 2.0,
               "home_odds": -102,
               "away_line": -2.0,
-              "away_odds": -111,
-              "fair_home_cover_prob": 0.48976,
-              "fair_away_cover_prob": 0.51024,
-              "hold_pct": 3.102
+              "away_odds": -112,
+              "fair_home_cover_prob": 0.4887,
+              "fair_away_cover_prob": 0.5113,
+              "hold_pct": 3.325
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 1.0,
-              "home_odds": 109,
+              "home_odds": 110,
               "away_line": -1.0,
-              "away_odds": -124,
-              "fair_home_cover_prob": 0.46361,
-              "fair_away_cover_prob": 0.53639,
-              "hold_pct": 3.204
+              "away_odds": -125,
+              "fair_home_cover_prob": 0.46154,
+              "fair_away_cover_prob": 0.53846,
+              "hold_pct": 3.175
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.0,
-              "home_odds": 126,
+              "home_odds": 127,
               "away_line": 1.0,
-              "away_odds": -145,
-              "fair_home_cover_prob": 0.4278,
-              "fair_away_cover_prob": 0.5722,
-              "hold_pct": 3.431
+              "away_odds": -146,
+              "fair_home_cover_prob": 0.42603,
+              "fair_away_cover_prob": 0.57397,
+              "hold_pct": 3.402
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.5,
-              "home_odds": 131,
+              "home_odds": 132,
               "away_line": 1.5,
-              "away_odds": -153,
-              "fair_home_cover_prob": 0.4172,
-              "fair_away_cover_prob": 0.5828,
-              "hold_pct": 3.764
+              "away_odds": -154,
+              "fair_home_cover_prob": 0.41552,
+              "fair_away_cover_prob": 0.58448,
+              "hold_pct": 3.733
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.0,
-              "home_odds": 139,
+              "home_odds": 140,
               "away_line": 2.0,
-              "away_odds": -162,
-              "fair_home_cover_prob": 0.40359,
-              "fair_away_cover_prob": 0.59641,
-              "hold_pct": 3.673
+              "away_odds": -163,
+              "fair_home_cover_prob": 0.40202,
+              "fair_away_cover_prob": 0.59798,
+              "hold_pct": 3.644
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.5,
-              "home_odds": 144,
+              "home_odds": 145,
               "away_line": 2.5,
-              "away_odds": -168,
-              "fair_home_cover_prob": 0.39533,
-              "fair_away_cover_prob": 0.60467,
-              "hold_pct": 3.67
+              "away_odds": -170,
+              "fair_home_cover_prob": 0.3933,
+              "fair_away_cover_prob": 0.6067,
+              "hold_pct": 3.779
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -3.5,
-              "home_odds": 202,
+              "home_odds": 203,
               "away_line": 3.5,
-              "away_odds": -245,
-              "fair_home_cover_prob": 0.318,
-              "fair_away_cover_prob": 0.682,
-              "hold_pct": 4.127
+              "away_odds": -246,
+              "fair_home_cover_prob": 0.31703,
+              "fair_away_cover_prob": 0.68297,
+              "hold_pct": 4.102
             }
           ],
           "total": {
@@ -8891,11 +8891,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": 108,
-            "away_odds": -121,
-            "fair_home_prob": 0.46755,
-            "fair_away_prob": 0.53245,
-            "hold_pct": 2.828
+            "home_odds": 109,
+            "away_odds": -123,
+            "fair_home_prob": 0.46452,
+            "fair_away_prob": 0.53548,
+            "hold_pct": 3.004
           },
           "team_total_home": {
             "type": "team_total",
@@ -8903,11 +8903,11 @@
             "status": "open",
             "side": "home",
             "line": 10.5,
-            "over_odds": 130,
-            "under_odds": -150,
-            "fair_over_prob": 0.42017,
-            "fair_under_prob": 0.57983,
-            "hold_pct": 3.478
+            "over_odds": 131,
+            "under_odds": -151,
+            "fair_over_prob": 0.41847,
+            "fair_under_prob": 0.58153,
+            "hold_pct": 3.449
           },
           "team_total_away": {
             "type": "team_total",
@@ -8915,23 +8915,23 @@
             "status": "open",
             "side": "away",
             "line": 10.5,
-            "over_odds": 108,
+            "over_odds": 107,
             "under_odds": -123,
-            "fair_over_prob": 0.46571,
-            "fair_under_prob": 0.53429,
-            "hold_pct": 3.234
+            "fair_over_prob": 0.46691,
+            "fair_under_prob": 0.53309,
+            "hold_pct": 3.466
           },
           "spread": {
             "type": "spread",
             "is_alternate": false,
             "status": "open",
             "home_line": 0.5,
-            "home_odds": -112,
+            "home_odds": -111,
             "away_line": -0.5,
-            "away_odds": -100,
-            "fair_home_cover_prob": 0.51376,
-            "fair_away_cover_prob": 0.48624,
-            "hold_pct": 2.83
+            "away_odds": -101,
+            "fair_home_cover_prob": 0.51146,
+            "fair_away_cover_prob": 0.48854,
+            "hold_pct": 2.855
           },
           "spread_alts": [
             {
@@ -8939,96 +8939,96 @@
               "is_alternate": true,
               "status": "open",
               "home_line": 3.5,
-              "home_odds": -172,
+              "home_odds": -171,
               "away_line": -3.5,
-              "away_odds": 147,
-              "fair_home_cover_prob": 0.60967,
-              "fair_away_cover_prob": 0.39033,
-              "hold_pct": 3.721
+              "away_odds": 145,
+              "fair_home_cover_prob": 0.60722,
+              "fair_away_cover_prob": 0.39278,
+              "hold_pct": 3.916
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 3.0,
-              "home_odds": -154,
+              "home_odds": -152,
               "away_line": -3.0,
-              "away_odds": 132,
-              "fair_home_cover_prob": 0.58448,
-              "fair_away_cover_prob": 0.41552,
-              "hold_pct": 3.733
+              "away_odds": 131,
+              "fair_home_cover_prob": 0.58217,
+              "fair_away_cover_prob": 0.41783,
+              "hold_pct": 3.608
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 2.5,
-              "home_odds": -132,
+              "home_odds": -130,
               "away_line": -2.5,
               "away_odds": 113,
-              "fair_home_cover_prob": 0.5479,
-              "fair_away_cover_prob": 0.4521,
-              "hold_pct": 3.845
+              "fair_home_cover_prob": 0.54626,
+              "fair_away_cover_prob": 0.45374,
+              "hold_pct": 3.47
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": 1.5,
-              "home_odds": -127,
+              "home_odds": -125,
               "away_line": -1.5,
-              "away_odds": 110,
-              "fair_home_cover_prob": 0.54021,
-              "fair_away_cover_prob": 0.45979,
-              "hold_pct": 3.566
+              "away_odds": 109,
+              "fair_home_cover_prob": 0.53728,
+              "fair_away_cover_prob": 0.46272,
+              "hold_pct": 3.402
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -0.5,
-              "home_odds": 126,
+              "home_odds": 127,
               "away_line": 0.5,
-              "away_odds": -145,
-              "fair_home_cover_prob": 0.4278,
-              "fair_away_cover_prob": 0.5722,
-              "hold_pct": 3.431
+              "away_odds": -147,
+              "fair_home_cover_prob": 0.42536,
+              "fair_away_cover_prob": 0.57464,
+              "hold_pct": 3.567
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -1.5,
-              "home_odds": 139,
+              "home_odds": 140,
               "away_line": 1.5,
-              "away_odds": -163,
-              "fair_home_cover_prob": 0.40302,
-              "fair_away_cover_prob": 0.59698,
-              "hold_pct": 3.818
+              "away_odds": -164,
+              "fair_home_cover_prob": 0.40146,
+              "fair_away_cover_prob": 0.59854,
+              "hold_pct": 3.788
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -2.5,
-              "home_odds": 144,
+              "home_odds": 145,
               "away_line": 2.5,
-              "away_odds": -169,
-              "fair_home_cover_prob": 0.3948,
-              "fair_away_cover_prob": 0.6052,
-              "hold_pct": 3.809
+              "away_odds": -170,
+              "fair_home_cover_prob": 0.3933,
+              "fair_away_cover_prob": 0.6067,
+              "hold_pct": 3.779
             },
             {
               "type": "spread",
               "is_alternate": true,
               "status": "open",
               "home_line": -3.0,
-              "home_odds": 171,
+              "home_odds": 172,
               "away_line": 3.0,
-              "away_odds": -203,
-              "fair_home_cover_prob": 0.35516,
-              "fair_away_cover_prob": 0.64484,
-              "hold_pct": 3.897
+              "away_odds": -205,
+              "fair_home_cover_prob": 0.35358,
+              "fair_away_cover_prob": 0.64642,
+              "hold_pct": 3.978
             }
           ],
           "total": {
@@ -9037,11 +9037,11 @@
             "status": "open",
             "side": null,
             "line": 21.5,
-            "over_odds": -104,
+            "over_odds": -105,
             "under_odds": -110,
-            "fair_over_prob": 0.49322,
-            "fair_under_prob": 0.50678,
-            "hold_pct": 3.361
+            "fair_over_prob": 0.49439,
+            "fair_under_prob": 0.50561,
+            "hold_pct": 3.6
           },
           "total_alts": [
             {
@@ -9062,11 +9062,11 @@
               "status": "open",
               "side": null,
               "line": 20.0,
-              "over_odds": -158,
+              "over_odds": -159,
               "under_odds": 133,
-              "fair_over_prob": 0.58795,
-              "fair_under_prob": 0.41205,
-              "hold_pct": 4.159
+              "fair_over_prob": 0.58854,
+              "fair_under_prob": 0.41146,
+              "hold_pct": 4.308
             },
             {
               "type": "total",
@@ -9098,11 +9098,11 @@
               "status": "open",
               "side": null,
               "line": 22.0,
-              "over_odds": -103,
+              "over_odds": -104,
               "under_odds": -113,
-              "fair_over_prob": 0.48886,
-              "fair_under_prob": 0.51114,
-              "hold_pct": 3.791
+              "fair_over_prob": 0.49005,
+              "fair_under_prob": 0.50995,
+              "hold_pct": 4.032
             },
             {
               "type": "total",
@@ -9160,10 +9160,10 @@
             "side": "home",
             "line": 3.5,
             "over_odds": 117,
-            "under_odds": -137,
-            "fair_over_prob": 0.44358,
-            "fair_under_prob": 0.55642,
-            "hold_pct": 3.889
+            "under_odds": -138,
+            "fair_over_prob": 0.44282,
+            "fair_under_prob": 0.55718,
+            "hold_pct": 4.066
           },
           "team_total_away": {
             "type": "team_total",
@@ -9182,12 +9182,12 @@
             "is_alternate": false,
             "status": "open",
             "home_line": 0.5,
-            "home_odds": -160,
+            "home_odds": -159,
             "away_line": -0.5,
             "away_odds": 138,
-            "fair_home_cover_prob": 0.59426,
-            "fair_away_cover_prob": 0.40574,
-            "hold_pct": 3.555
+            "fair_home_cover_prob": 0.59367,
+            "fair_away_cover_prob": 0.40633,
+            "hold_pct": 3.407
           },
           "spread_alts": [
             {
@@ -9197,10 +9197,10 @@
               "home_line": 1.5,
               "home_odds": -169,
               "away_line": -1.5,
-              "away_odds": 142,
-              "fair_home_cover_prob": 0.60323,
-              "fair_away_cover_prob": 0.39677,
-              "hold_pct": 4.148
+              "away_odds": 141,
+              "fair_home_cover_prob": 0.60224,
+              "fair_away_cover_prob": 0.39776,
+              "hold_pct": 4.319
             },
             {
               "type": "spread",
@@ -9209,10 +9209,10 @@
               "home_line": -0.5,
               "home_odds": 158,
               "away_line": 0.5,
-              "away_odds": -190,
-              "fair_home_cover_prob": 0.3717,
-              "fair_away_cover_prob": 0.6283,
-              "hold_pct": 4.277
+              "away_odds": -191,
+              "fair_home_cover_prob": 0.37128,
+              "fair_away_cover_prob": 0.62872,
+              "hold_pct": 4.395
             }
           ],
           "total": {
@@ -9222,10 +9222,10 @@
             "side": null,
             "line": 7.5,
             "over_odds": 102,
-            "under_odds": -120,
-            "fair_over_prob": 0.47578,
-            "fair_under_prob": 0.52422,
-            "hold_pct": 4.05
+            "under_odds": -119,
+            "fair_over_prob": 0.47673,
+            "fair_under_prob": 0.52327,
+            "hold_pct": 3.843
           },
           "total_alts": [
             {
@@ -9246,67 +9246,17 @@
               "status": "open",
               "side": null,
               "line": 9.5,
-              "over_odds": 107,
+              "over_odds": 106,
               "under_odds": -128,
-              "fair_over_prob": 0.46251,
-              "fair_under_prob": 0.53749,
-              "hold_pct": 4.45
+              "fair_over_prob": 0.46372,
+              "fair_under_prob": 0.53628,
+              "hold_pct": 4.684
             }
           ]
         }
       },
       "player_props": [],
       "game_props": [
-        {
-          "description": "Kansas City Chiefs Points Range 1st Quarter",
-          "sides": [
-            {
-              "label": "11 - 15",
-              "line": null,
-              "odds": 1450
-            },
-            {
-              "label": "0 - 5",
-              "line": null,
-              "odds": -122
-            },
-            {
-              "label": "6 - 10",
-              "line": null,
-              "odds": 132
-            }
-          ]
-        },
-        {
-          "description": "Total Points Odd/Even",
-          "sides": [
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -138
-            },
-            {
-              "label": "Even",
-              "line": null,
-              "odds": 116
-            }
-          ]
-        },
-        {
-          "description": "Kansas City Chiefs Points Odd/Even 1st Half",
-          "sides": [
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -108
-            },
-            {
-              "label": "Even",
-              "line": null,
-              "odds": -110
-            }
-          ]
-        },
         {
           "description": "Total Points Range 1st Quarter",
           "sides": [
@@ -9333,41 +9283,6 @@
           ]
         },
         {
-          "description": "Kansas City Chiefs Points Range",
-          "sides": [
-            {
-              "label": "7 - 13",
-              "line": null,
-              "odds": 650
-            },
-            {
-              "label": "14 - 20",
-              "line": null,
-              "odds": 250
-            },
-            {
-              "label": "21 - 27",
-              "line": null,
-              "odds": 210
-            },
-            {
-              "label": "28 - 35",
-              "line": null,
-              "odds": 370
-            },
-            {
-              "label": "36+",
-              "line": null,
-              "odds": 1350
-            },
-            {
-              "label": "0 - 6",
-              "line": null,
-              "odds": 3600
-            }
-          ]
-        },
-        {
           "description": "Los Angeles Rams Points Range 1st Quarter",
           "sides": [
             {
@@ -9388,32 +9303,107 @@
           ]
         },
         {
-          "description": "Kansas City Chiefs Points Odd/Even",
+          "description": "Winning Margin Range",
           "sides": [
             {
-              "label": "Odd",
+              "label": "Kansas City Chiefs By 1 - 6",
               "line": null,
-              "odds": -110
+              "odds": 310
             },
             {
-              "label": "Even",
+              "label": "Kansas City Chiefs By 7 - 13",
               "line": null,
-              "odds": -108
+              "odds": 460
+            },
+            {
+              "label": "Kansas City Chiefs By 14 - 20",
+              "line": null,
+              "odds": 925
+            },
+            {
+              "label": "Kansas City Chiefs By 21 - 27",
+              "line": null,
+              "odds": 2200
+            },
+            {
+              "label": "Kansas City Chiefs By 28+",
+              "line": null,
+              "odds": 5000
+            },
+            {
+              "label": "Los Angeles Rams By 1 - 6",
+              "line": null,
+              "odds": 370
+            },
+            {
+              "label": "Los Angeles Rams By 7 - 13",
+              "line": null,
+              "odds": 600
+            },
+            {
+              "label": "Los Angeles Rams By 14 - 20",
+              "line": null,
+              "odds": 1350
+            },
+            {
+              "label": "Los Angeles Rams By 21 - 27",
+              "line": null,
+              "odds": 3400
+            },
+            {
+              "label": "Los Angeles Rams By 28+",
+              "line": null,
+              "odds": 9000
             }
           ]
         },
         {
-          "description": "Los Angeles Rams Points Odd/Even 1st Half",
+          "description": "Kansas City Chiefs Points Range 1st Half",
           "sides": [
             {
-              "label": "Odd",
+              "label": "0 - 6",
               "line": null,
-              "odds": -108
+              "odds": 360
             },
             {
-              "label": "Even",
+              "label": "7 - 13",
               "line": null,
-              "odds": -110
+              "odds": 134
+            },
+            {
+              "label": "14 - 20",
+              "line": null,
+              "odds": 240
+            },
+            {
+              "label": "21 - 27",
+              "line": null,
+              "odds": 975
+            },
+            {
+              "label": "28 - 35",
+              "line": null,
+              "odds": 6500
+            }
+          ]
+        },
+        {
+          "description": "Kansas City Chiefs Points Range 1st Quarter",
+          "sides": [
+            {
+              "label": "0 - 5",
+              "line": null,
+              "odds": -122
+            },
+            {
+              "label": "6 - 10",
+              "line": null,
+              "odds": 132
+            },
+            {
+              "label": "11 - 15",
+              "line": null,
+              "odds": 1450
             }
           ]
         },
@@ -9433,7 +9423,7 @@
             {
               "label": "51 - 60",
               "line": null,
-              "odds": 380
+              "odds": 370
             },
             {
               "label": "61 - 70",
@@ -9458,122 +9448,112 @@
           ]
         },
         {
-          "description": "Los Angeles Rams Points Range",
+          "description": "Total Points Odd/Even 1st Half",
           "sides": [
             {
-              "label": "0 - 6",
+              "label": "Even",
               "line": null,
-              "odds": 2500
+              "odds": -110
             },
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -108
+            }
+          ]
+        },
+        {
+          "description": "Los Angeles Rams Points Odd/Even",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -110
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": -108
+            }
+          ]
+        },
+        {
+          "description": "Kansas City Chiefs Points Odd/Even 1st Half",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -108
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": -110
+            }
+          ]
+        },
+        {
+          "description": "Total Points Odd/Even",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -138
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": 116
+            }
+          ]
+        },
+        {
+          "description": "Los Angeles Rams Points Odd/Even 1st Half",
+          "sides": [
+            {
+              "label": "Odd",
+              "line": null,
+              "odds": -108
+            },
+            {
+              "label": "Even",
+              "line": null,
+              "odds": -110
+            }
+          ]
+        },
+        {
+          "description": "Kansas City Chiefs Points Range",
+          "sides": [
             {
               "label": "7 - 13",
               "line": null,
-              "odds": 500
+              "odds": 650
             },
             {
               "label": "14 - 20",
               "line": null,
-              "odds": 225
+              "odds": 250
             },
             {
               "label": "21 - 27",
               "line": null,
-              "odds": 225
+              "odds": 210
             },
             {
               "label": "28 - 35",
               "line": null,
-              "odds": 460
+              "odds": 360
             },
             {
               "label": "36+",
               "line": null,
-              "odds": 1900
-            }
-          ]
-        },
-        {
-          "description": "Total Points Range 1st Half",
-          "sides": [
-            {
-              "label": "0 - 10",
-              "line": null,
-              "odds": 900
+              "odds": 1350
             },
             {
-              "label": "11 - 20",
+              "label": "0 - 6",
               "line": null,
-              "odds": 160
-            },
-            {
-              "label": "21 - 30",
-              "line": null,
-              "odds": 155
-            },
-            {
-              "label": "31 - 40",
-              "line": null,
-              "odds": 550
-            },
-            {
-              "label": "41+",
-              "line": null,
-              "odds": 4500
-            }
-          ]
-        },
-        {
-          "description": "Winning Margin Range",
-          "sides": [
-            {
-              "label": "Kansas City Chiefs By 1 - 6",
-              "line": null,
-              "odds": 310
-            },
-            {
-              "label": "Kansas City Chiefs By 7 - 13",
-              "line": null,
-              "odds": 470
-            },
-            {
-              "label": "Kansas City Chiefs By 14 - 20",
-              "line": null,
-              "odds": 925
-            },
-            {
-              "label": "Kansas City Chiefs By 21 - 27",
-              "line": null,
-              "odds": 2200
-            },
-            {
-              "label": "Kansas City Chiefs By 28+",
-              "line": null,
-              "odds": 5000
-            },
-            {
-              "label": "Los Angeles Rams By 1 - 6",
-              "line": null,
-              "odds": 360
-            },
-            {
-              "label": "Los Angeles Rams By 7 - 13",
-              "line": null,
-              "odds": 600
-            },
-            {
-              "label": "Los Angeles Rams By 14 - 20",
-              "line": null,
-              "odds": 1300
-            },
-            {
-              "label": "Los Angeles Rams By 21 - 27",
-              "line": null,
-              "odds": 3300
-            },
-            {
-              "label": "Los Angeles Rams By 28+",
-              "line": null,
-              "odds": 8500
+              "odds": 3600
             }
           ]
         },
@@ -9608,7 +9588,37 @@
           ]
         },
         {
-          "description": "Los Angeles Rams Points Odd/Even",
+          "description": "Total Points Range 1st Half",
+          "sides": [
+            {
+              "label": "0 - 10",
+              "line": null,
+              "odds": 875
+            },
+            {
+              "label": "11 - 20",
+              "line": null,
+              "odds": 160
+            },
+            {
+              "label": "21 - 30",
+              "line": null,
+              "odds": 155
+            },
+            {
+              "label": "31 - 40",
+              "line": null,
+              "odds": 575
+            },
+            {
+              "label": "41+",
+              "line": null,
+              "odds": 4500
+            }
+          ]
+        },
+        {
+          "description": "Kansas City Chiefs Points Odd/Even",
           "sides": [
             {
               "label": "Odd",
@@ -9623,47 +9633,37 @@
           ]
         },
         {
-          "description": "Total Points Odd/Even 1st Half",
-          "sides": [
-            {
-              "label": "Even",
-              "line": null,
-              "odds": -110
-            },
-            {
-              "label": "Odd",
-              "line": null,
-              "odds": -108
-            }
-          ]
-        },
-        {
-          "description": "Kansas City Chiefs Points Range 1st Half",
+          "description": "Los Angeles Rams Points Range",
           "sides": [
             {
               "label": "0 - 6",
               "line": null,
-              "odds": 360
+              "odds": 2500
             },
             {
               "label": "7 - 13",
               "line": null,
-              "odds": 134
+              "odds": 500
             },
             {
               "label": "14 - 20",
               "line": null,
-              "odds": 240
+              "odds": 220
             },
             {
               "label": "21 - 27",
               "line": null,
-              "odds": 1000
+              "odds": 225
             },
             {
               "label": "28 - 35",
               "line": null,
-              "odds": 6500
+              "odds": 460
+            },
+            {
+              "label": "36+",
+              "line": null,
+              "odds": 1950
             }
           ]
         }
@@ -11020,11 +11020,11 @@
             "type": "moneyline",
             "is_alternate": false,
             "status": "open",
-            "home_odds": -329,
+            "home_odds": -328,
             "away_odds": 264,
-            "fair_home_prob": 0.73625,
-            "fair_away_prob": 0.26375,
-            "hold_pct": 4.163
+            "fair_home_prob": 0.73612,
+            "fair_away_prob": 0.26388,
+            "hold_pct": 4.108
           },
           "team_total_home": {
             "type": "team_total",
@@ -11032,11 +11032,11 @@
             "status": "open",
             "side": "home",
             "line": 6.5,
-            "over_odds": -127,
-            "under_odds": 109,
-            "fair_over_prob": 0.53902,
-            "fair_under_prob": 0.46098,
-            "hold_pct": 3.794
+            "over_odds": -125,
+            "under_odds": 107,
+            "fair_over_prob": 0.53488,
+            "fair_under_prob": 0.46512,
+            "hold_pct": 3.865
           },
           "team_total_away": {
             "type": "team_total",
@@ -11044,11 +11044,11 @@
             "status": "open",
             "side": "away",
             "line": 0.5,
-            "over_odds": 117,
+            "over_odds": 118,
             "under_odds": -138,
-            "fair_over_prob": 0.44282,
-            "fair_under_prob": 0.55718,
-            "hold_pct": 4.066
+            "fair_over_prob": 0.44169,
+            "fair_under_prob": 0.55831,
+            "hold_pct": 3.855
           },
           "spread": {
             "type": "spread",
@@ -11068,12 +11068,12 @@
               "is_alternate": true,
               "status": "open",
               "home_line": -3.0,
-              "home_odds": -123,
+              "home_odds": -122,
               "away_line": 3.0,
               "away_odds": 104,
-              "fair_home_cover_prob": 0.52946,
-              "fair_away_cover_prob": 0.47054,
-              "hold_pct": 4.177
+              "fair_home_cover_prob": 0.52854,
+              "fair_away_cover_prob": 0.47146,
+              "hold_pct": 3.975
             },
             {
               "type": "spread",
@@ -11094,11 +11094,11 @@
             "status": "open",
             "side": null,
             "line": 7.0,
-            "over_odds": -113,
-            "under_odds": -103,
-            "fair_over_prob": 0.51114,
-            "fair_under_prob": 0.48886,
-            "hold_pct": 3.791
+            "over_odds": -112,
+            "under_odds": -104,
+            "fair_over_prob": 0.50891,
+            "fair_under_prob": 0.49109,
+            "hold_pct": 3.811
           },
           "total_alts": [
             {
@@ -11120,10 +11120,10 @@
               "side": null,
               "line": 7.5,
               "over_odds": 142,
-              "under_odds": -173,
-              "fair_over_prob": 0.3947,
-              "fair_under_prob": 0.6053,
-              "hold_pct": 4.692
+              "under_odds": -174,
+              "fair_over_prob": 0.3942,
+              "fair_under_prob": 0.6058,
+              "hold_pct": 4.826
             }
           ]
         }

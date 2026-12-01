@@ -32,6 +32,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import json
+import os
 import sys
 import threading
 import time
@@ -835,7 +836,10 @@ def simulate_full_game_with_jev(
     except Exception:
         breaking_news_context = {}
     resolved_model = model
-    use_decisions_api = False
+    use_decisions_api = (
+        bool(os.environ.get("OPENROUTER_API_KEY") and not os.environ.get("TYPESAFE_API_KEY"))
+        or str(model).startswith("~")
+    )
 
     clock_sec = 3600.0
     poss = away  # Away receives opening kickoff
@@ -986,6 +990,7 @@ def simulate_full_game_with_jev(
                         use_decisions_api = True
             if use_decisions_api:
                 try:
+                    env_or_key = (os.environ.get("OPENROUTER_API_KEY") or "").strip() or None
                     jev_res = ask_decisions_api(
                         payload_try,
                         questions,
@@ -993,6 +998,7 @@ def simulate_full_game_with_jev(
                         timeout=15.0,
                         retries=2,
                         prefer_keystore=True,
+                        api_key=env_or_key,
                     )
                     break
                 except Exception as err:
@@ -1012,6 +1018,16 @@ def simulate_full_game_with_jev(
         # 10,000-world tensor can couple to the mind instead of only to the
         # N=1 realized path. See intelligence/kernels/jev_v61_posterior_coupler.py
         try:
+            posteriors_map: dict[str, Any] = {}
+            for k in ("off_play_call", "def_shell_call", "target_carrier", "snap_outcome", "pressure_disruption"):
+                ans = answers.get(k)
+                if not isinstance(ans, dict):
+                    continue
+                probs = ans.get("probabilities")
+                if probs is None and k == "pressure_disruption" and ans.get("noul") is not None:
+                    p_press = float(ans["noul"])
+                    probs = {"pressure": p_press, "clean": round(1.0 - p_press, 4)}
+                posteriors_map[k] = probs
             snap_posteriors.append({
                 "snap_number": snap_num,
                 "drive_number": drive_num,
@@ -1020,11 +1036,7 @@ def simulate_full_game_with_jev(
                 "down": down,
                 "ydstogo": ydstogo,
                 "yardline_100": yardline_100,
-                "posteriors": {
-                    k: (answers.get(k) or {}).get("probabilities")
-                    for k in ("off_play_call", "def_shell_call", "target_carrier", "snap_outcome", "pressure_disruption")
-                    if isinstance(answers.get(k), dict)
-                },
+                "posteriors": posteriors_map,
             })
         except Exception:
             pass

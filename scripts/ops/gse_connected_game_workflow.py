@@ -9133,7 +9133,7 @@ def run_stage5_360_conjunction_gate(
             "has_two_sided_price": has_two_sided,
             "is_decoy_trap": bool(ath_decoy.get("is_decoy_trap", False)),
             "trap_firewall": trap_audit,
-            **({{"v66_props_calibration": v66_prop_meta}} if v66_prop_meta is not None else {{}}),
+            **({"v66_props_calibration": v66_prop_meta} if v66_prop_meta is not None else {}),
             "calibration_layers": _prop_calibration_layers,
             "student_t_copula_df_nu": student_t_copula_df_nu,
             "afml_meta_label_kelly_multiplier": afml_meta_label_kelly_multiplier,
