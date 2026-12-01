@@ -372,8 +372,8 @@ describe("Neon sleep-window guards & Week 12 Sunday Nov 29 surface harmony", () 
     expect(dfsBrain.answer).not.toMatch(/fanduel/i);
 
     const recordHtml = renderToStaticMarkup(createElement(RecordPage));
-    expect(recordHtml).toContain("3-0-0 (+1.32u) Week 12 Holiday Merkle Sniper");
-    expect(recordHtml).toContain("Sunday Slate Active");
+    expect(recordHtml).toContain("Holiday Merkle Sniper plays settled 3-0-0 (+1.32u)");
+    expect(recordHtml).toContain("Sunday Slate Closed");
     expect(recordHtml).toContain("39-35");
     expect(recordHtml).toContain("39-38");
     expect(recordHtml).toContain("Under 37.5");
