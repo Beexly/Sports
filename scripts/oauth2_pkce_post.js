@@ -14,8 +14,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFile } = require("node:child_process");
 
-const CLIENT_ID = "YTFnVVFtTFFiMlZkQzVyRjFWVFo6MTpjaQ";
-const CLIENT_SECRET = "OaAUnVvjItgwVkdiNJ21R6qusVtoh0h8zigSGj-nr32_T9vdsL";
+const CLIENT_ID = process.env.X_OAUTH2_CLIENT_ID;
+const CLIENT_SECRET = process.env.X_OAUTH2_CLIENT_SECRET;
+if (!CLIENT_ID || !CLIENT_SECRET) {
+  console.error("Missing X_OAUTH2_CLIENT_ID / X_OAUTH2_CLIENT_SECRET environment variables.");
+  process.exit(1);
+}
 
 const verifier = crypto.randomBytes(32).toString("base64url");
 const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");

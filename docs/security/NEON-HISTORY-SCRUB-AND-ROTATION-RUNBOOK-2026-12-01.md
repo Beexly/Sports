@@ -91,3 +91,15 @@ Steps (run atomically so production `sports-web` and `gse-data-refresh` have zer
 - Pinned `@playwright/mcp@latest` -> `@playwright/mcp@0.0.86` in `.mcp.json`.
 - `safemcp scan -d . --json --fail-on medium` exited `0` (`critical: 0, high: 0, medium: 0, low: 0`, `score: 100`, `10` servers).
 - `safemcp scan -d C:\Users\Garrett\agent-bus --json --fail-on medium` exited `0`.
+
+---
+
+## 7. Verification Log & X OAuth2 Credential Scrub (2026-12-01)
+
+- **Scrubbed `scripts/oauth2_pkce_post.js`**: Replaced hardcoded X OAuth2 `CLIENT_ID` / `CLIENT_SECRET` with fail-closed `process.env.X_OAUTH2_CLIENT_ID` / `process.env.X_OAUTH2_CLIENT_SECRET` env lookups.
+- **`secret-scan.mjs --all`**: Exited `0` across `80,661` tracked files (`62` files `>2MB` skipped); zero live secrets detected.
+- **`gse-appsec-and-cdn-monitor.test.mjs`**: Added `/infra/security/` to sparse checkout; passed `2/2` (`exit 0`).
+- **`gitleaks` Audit**:
+  - `docs/dfs/research/2026-09-25`, `foundry/artifacts/primitives`, and `scripts/oauth2_pkce_post.js`: `0` leaks (`exit 0`).
+  - Whole-tree `--no-git` scan (`2,847` findings) confirmed `2,699` benign `corpus_key`/`stat_key`/`dedupe_key` strings in `scripts/ops/reports`, `43+` archived Oct 25 diff entries in `docs/ops/worktree-archive-2026-10-25/calib-boundary.diff`, `33+` intentional fake test tokens in `apps/web/__tests__/`, and `3` `dedupe_key` lines in `brain/feeds/2026-11-14`.
+- **`OmniRoute` Firecrawl `/v2/scrape` Tests**: Re-verified all 4 unit test files (`firecrawl-executor.test.ts`, `executor-firecrawl-fetch.test.ts`, `web-fetch-handler.test.ts`, `provider-validation-webfetch-4401.test.ts`) with `--import tsx/esm` + polyfills: `21/21` passed (`exit 0`).
