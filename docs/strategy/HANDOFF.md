@@ -5,6 +5,19 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Hermes takeover cycle -- /picks + /record + /standings Monday copy: stop billing finished Sunday Night Football as upcoming, C-180)
+
+- **What changed**:
+  - `apps/web/lib/nfl-postgame/public-feed.ts`: the `WEEK_12_SUNDAY` banner window ran unbroken from the Sunday kickoff straight to the MNF kickoff, so on Monday afternoon `resolveActiveNflSlateBanner` still printed "Sunday Night Football LV @ CLE at 8:20 PM ET" -- a finished game described as upcoming -- and its eyebrow still said "Week 12 Sunday". Added `WEEK12_SNF_FINAL_UTC_MS` (kickoff + 4h) and split the `SNF` case: before it the clause reads "is under way at 8:20 PM ET", after it "has closed" and only MNF CAR @ TB remains; the eyebrow flips to "Week 12 Sunday & MNF" once SNF has closed.
+  - `apps/web/app/record/page.tsx`: the release-baseline header now reads "Week 12 Holiday & Sunday Closed - MNF Pending" and "Week 12 Sunday Slate Closed" instead of "Sunday Active", and the verified-baseline sub now says "Sunday Nov 29 slate closed; MNF CAR @ TB pending."
+  - `apps/web/app/standings/page.tsx`: feed timestamp label `Updated:` changed to `Feed as of:` to match `/matchups`.
+  - Tests: `apps/web/lib/nfl-postgame/__tests__/week12-sunday-window.test.ts` +3 cases (production-Monday close, live-SNF under way, post-MNF-kickoff honesty); `apps/web/__tests__/sleep-window-and-sunday-harmony.test.ts` pins rolled forward to the closed wording.
+- **What was proven**: `tsc --noEmit -p apps/web` exit `0`; `week12-sunday-window.test.ts` `16/16` and `sleep-window-and-sunday-harmony.test.ts` `8/8` under the `apps/web` vitest config; `trust-gate.mjs` OK (`4,969` files); `lint-rules.js` `0` violations; `connected-workflow-dossier-guard.py` PASS; `npm run guardrails` `37/39` (see NOT done).
+- **What was NOT done**: two guardrails are red for reasons unrelated to this diff and were NOT fixed: `dependency-audit` blocks on a NEW unwaived CRITICAL advisory (`cross-spawn 7.0.0-7.0.6`, Windows command injection) needing a patch bump or a dated waiver; `secret-scan` requires a TTY and cannot complete on this headless host. No flag, pick, board, price, SKU, gate, settlement or selection surface moved.
+- **Next role must do**: bump or waive `cross-spawn` so `dependency-audit` goes green; confirm the live `/picks`, `/record` and `/standings` deploys show the closed-Sunday / MNF wording after the Vercel build of `main`.
+
+---
+
 ## 2026-11-30 (Hermes takeover cycle -- /picks window copy: stop promising a Sunday window that already kicked off, C-179)
 
 - **What changed**:

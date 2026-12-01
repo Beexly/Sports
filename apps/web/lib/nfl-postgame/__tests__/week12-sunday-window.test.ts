@@ -97,6 +97,27 @@ describe("resolveActiveNflSlateBanner on Week 12 Sunday", () => {
     expect(mnf.summary).toContain("kicked off");
   });
 
+  it("stops calling Sunday Night Football upcoming once it has been played (production Monday case)", () => {
+    // 2026-11-30 20:40Z = 3:40 PM ET Monday, eight hours after SNF closed.
+    const banner = resolveActiveNflSlateBanner(new Date("2026-11-30T20:40:00Z"));
+    expect(banner.summary).toContain("Sunday Night Football LV @ CLE has closed");
+    expect(banner.summary).not.toContain("at 8:20 PM ET");
+    expect(banner.headline).toContain("Monday Night Football tonight");
+    expect(banner.eyebrow).toContain("MNF");
+  });
+
+  it("keeps Sunday Night Football live while it is actually under way", () => {
+    const banner = resolveActiveNflSlateBanner(new Date("2026-11-30T03:00:00Z"));
+    expect(banner.summary).toContain("LV @ CLE is under way");
+    expect(banner.summary).not.toContain("has closed");
+  });
+
+  it("keeps the MNF window honest after the Monday kickoff", () => {
+    const banner = resolveActiveNflSlateBanner(new Date("2026-12-01T01:30:00Z"));
+    expect(banner.summary).toContain("Monday Night Football CAR @ TB kicked off at 8:15 PM ET");
+    expect(banner.summary).not.toContain("tonight at 8:15 PM ET");
+  });
+
   it("closes the week without asserting any score it does not have", () => {
     const banner = resolveActiveNflSlateBanner(new Date("2026-12-01T05:00:00Z"));
     expect(banner.summary).toContain("Week 12 closed");

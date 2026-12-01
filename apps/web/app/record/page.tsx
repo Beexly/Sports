@@ -82,10 +82,10 @@ export default function RecordPage(): JSX.Element {
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-verify">
-                Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday Settled &amp; Sunday Active)
+                Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday &amp; Sunday Closed · MNF Pending)
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
-                {formatWlp(ledger.official.wlp)} Verified Public Record · Week 12 Sunday Slate Active
+                {formatWlp(ledger.official.wlp)} Verified Public Record · Week 12 Sunday Slate Closed
               </h2>
             </div>
             <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
@@ -105,7 +105,7 @@ export default function RecordPage(): JSX.Element {
             <StatCard
               label="Verified Official Baseline"
               value={`${formatWlp(ledger.official.wlp)} (${formatUnits(ledger.official.units.total)})`}
-              sub="Derived dynamically from verifiedLedger; Week 12 Thu-Fri Holiday Merkle Sniper settled 3-0-0 (+1.32u, incl. DEN @ PIT Under 37.5 at 5-27 [32 pts]); Sunday Nov 29 slate active now."
+              sub="Derived dynamically from verifiedLedger; Week 12 Thu-Fri Holiday Merkle Sniper settled 3-0-0 (+1.32u, incl. DEN @ PIT Under 37.5 at 5-27 [32 pts]); Sunday Nov 29 slate closed; MNF CAR @ TB pending."
               tone="text-verify"
             />
             <StatCard

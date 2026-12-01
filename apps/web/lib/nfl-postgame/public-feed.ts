@@ -542,6 +542,8 @@ const BLACK_FRIDAY_THANKSGIVING_FINALS =
 export const WEEK12_EARLY_KICKOFF_UTC_MS = Date.parse("2026-11-29T18:00:00Z");
 export const WEEK12_LATE_KICKOFF_UTC_MS = Date.parse("2026-11-29T21:05:00Z");
 export const WEEK12_SNF_KICKOFF_UTC_MS = Date.parse("2026-11-30T01:20:00Z");
+/** Kickoff + 4h: past this Sunday Night Football has closed and only MNF remains. */
+export const WEEK12_SNF_FINAL_UTC_MS = Date.parse("2026-11-30T05:20:00Z");
 export const WEEK12_MNF_KICKOFF_UTC_MS = Date.parse("2026-12-01T01:15:00Z");
 export const WEEK12_WINDOW_CLOSE_UTC_MS = Date.parse("2026-12-01T04:30:00Z");
 
@@ -564,7 +566,7 @@ export function isSlateGameKickedOff(game: SlateGameItem, now: Date): boolean {
   return Number.isFinite(ms) && now.getTime() >= ms;
 }
 
-function week12SundayStatusClause(window: Week12SundayWindow): string {
+function week12SundayStatusClause(window: Week12SundayWindow, now: Date): string {
   switch (window) {
     case "PRE_KICKOFF":
       return `Week 12 Sunday (${WEEK12_SUNDAY_ONLY_GAMES.length} games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`;
@@ -573,7 +575,12 @@ function week12SundayStatusClause(window: Week12SundayWindow): string {
     case "LATE":
       return "Week 12 Sunday late window is under way: NE @ LAC (4:05 PM ET) and WAS @ ARI plus SEA @ SF (4:25 PM ET); Sunday Night Football LV @ CLE at 8:20 PM ET, then MNF CAR @ TB Mon at 8:15 PM ET.";
     case "SNF":
-      return "Week 12 Sunday has kicked off through both afternoon windows; Sunday Night Football LV @ CLE at 8:20 PM ET, then MNF CAR @ TB Mon at 8:15 PM ET.";
+      // MONDAY-MORNING LAW: the SNF window runs from its kickoff until the MNF
+      // kickoff, so a single "SNF at 8:20 PM ET" sentence printed on Monday
+      // afternoon described a finished game as upcoming. Split on SNF final.
+      return now.getTime() >= WEEK12_SNF_FINAL_UTC_MS
+        ? "Sunday Night Football LV @ CLE has closed; Monday Night Football CAR @ TB kicks off tonight at 8:15 PM ET and closes Week 12."
+        : "Week 12 Sunday has kicked off through both afternoon windows; Sunday Night Football LV @ CLE is under way at 8:20 PM ET, then MNF CAR @ TB Mon at 8:15 PM ET.";
     case "MNF":
       return "Monday Night Football CAR @ TB kicked off at 8:15 PM ET; it closes Week 12.";
     case "CLOSED":
@@ -581,7 +588,7 @@ function week12SundayStatusClause(window: Week12SundayWindow): string {
   }
 }
 
-function week12SundayHeadline(window: Week12SundayWindow, blackFridayFinal: string): string {
+function week12SundayHeadline(window: Week12SundayWindow, blackFridayFinal: string, now: Date): string {
   switch (window) {
     case "PRE_KICKOFF":
       return `Black Friday Final: ${blackFridayFinal}`;
@@ -590,7 +597,9 @@ function week12SundayHeadline(window: Week12SundayWindow, blackFridayFinal: stri
     case "LATE":
       return "Week 12 Sunday: the late window is under way";
     case "SNF":
-      return "Week 12 Sunday: Sunday Night Football LV @ CLE";
+      return now.getTime() >= WEEK12_SNF_FINAL_UTC_MS
+        ? "Monday Night Football tonight: CAR @ TB"
+        : "Week 12 Sunday: Sunday Night Football LV @ CLE";
     case "MNF":
       return "Monday Night Football: CAR @ TB";
     case "CLOSED":
@@ -609,15 +618,16 @@ export function resolveActiveNflSlateBanner(
     // 2026-11-29 20:47Z (3:47 PM ET) it was still saying that with every 1:00
     // game in the third quarter. Track the window instead.
     const sundayWindow = resolveWeek12SundayWindow(now);
+    const snfClosed = now.getTime() >= WEEK12_SNF_FINAL_UTC_MS;
     return {
       phase: "WEEK_12_SUNDAY",
       week: 12,
       eyebrow:
-        sundayWindow === "PRE_KICKOFF"
+        sundayWindow === "PRE_KICKOFF" || snfClosed || sundayWindow === "MNF"
           ? "Active NFL Slate | Week 12 Sunday & MNF"
           : "Active NFL Slate | Week 12 Sunday",
-      headline: week12SundayHeadline(sundayWindow, blackFridayFinal),
-      summary: `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. ${week12SundayStatusClause(sundayWindow)}`,
+      headline: week12SundayHeadline(sundayWindow, blackFridayFinal, now),
+      summary: `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. ${week12SundayStatusClause(sundayWindow, now)}`,
       games: WEEK12_SUNDAY_SCHEDULE,
     };
   }
