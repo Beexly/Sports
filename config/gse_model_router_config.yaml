@@ -1,0 +1,105 @@
+# Corrected copy of Downloads/gse_model_router_config.yaml (2026-12-01). Changes vs the original are marked with comments:
+#  - three NVIDIA NIM model ids replaced with the ids the live /v1/models endpoint returns
+#  - tinker route: no OpenAI-compatible base_url exists; SDK transport; blocked on billing
+#  - valen route flagged not_deployed
+#  Validated by scripts/ops/validate_router_config.py (tests/ops/test_validate_router_config.py).
+# Galaxy Sports Edge — Unified Zero-Bedrock Model & Compression Router Config
+# Designed for Beexly/OmniRoute + Headroom local context compression proxy (port 8787)
+# + local Valen-Decision-1.5 (/v1/systemone) + Tinker Free LoRA/Sampling + NVIDIA NIM Free Prototyping
+
+proxy:
+  headroom_enabled: true
+  headroom_url: "http://127.0.0.1:8787"
+  compress_targets:
+    - "tool_outputs"
+    - "json_arrays"
+    - "logs"
+    - "code_context"
+  enforce_zero_bedrock: true
+
+routes:
+  # Tier 0: $0 Local Single-Pass Decisions, Vision Bboxes, QA Gates & Triage
+  decision_triage:
+    provider: "valen-local"
+    status: "not_deployed"  # no GPU on host; Valen ONNX repos ~21 GB; the three gates run deterministically in scripts/ops/gse_zero_cost_gates.py
+    base_url: "http://127.0.0.1:8080/v1/systemone"
+    model: "Valen-Decision-1.5-2B"
+    cost_tier: "free_local"
+    use_cases:
+      - "intel_sweep_triage"
+      - "paid_pick_leak_guard"
+      - "real_footage_qa_gate"
+      - "parlay_mri_slip_bbox_crop"
+      - "presnap_formation_vision_triage"
+
+  # Tier 1: $0 Tinker Free LoRA/Sampling + Multimodal OCR/Chart Extraction (1M Context)
+  coding_and_ocr_free:
+    provider: "tinker"
+    # api.thinkingmachines.ai does not resolve (NXDOMAIN, verified 2026-12-01). Tinker is reached through the `tinker` Python SDK
+    # (tinker.ServiceClient().create_sampling_client(base_model=...)), not an OpenAI-compatible URL. OmniRoute cannot proxy it directly.
+    transport: "tinker_sdk"
+    status: "blocked_billing_402"  # key authenticates but org is blocked until payment is added at tinker.thinkingmachines.ai/billing/balance
+    api_key_env: "TINKER_API_KEY"
+    model: "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    adapter: "harness-hub/Inkling-2-Mini-pi-adapted"
+    cost_tier: "free_account_tier"
+    max_tool_calls: 60
+    require_sandbox: "gse_box.toml"
+    use_cases:
+      - "pdf_and_chart_ocr_extraction"
+      - "overnight_repo_coding_sweeps"
+      - "rl_lora_fine_tuning_from_roller_trajectories"
+
+  # Tier 2: $0 NVIDIA NIM Prototyping & Heavy Reasoning (via NVIDIA Inception / custom.legacy-nvidia)
+  nim_prototyping_coding:
+    provider: "nvidia-nim"
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key_env: "NVIDIA_NIM_API_KEY"
+    model: "moonshotai/kimi-k3.1-pro"
+    cost_tier: "free_prototyping_rate_limited"
+    production_sla: false
+
+  nim_prototyping_vision_1m:
+    provider: "nvidia-nim"
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key_env: "NVIDIA_NIM_API_KEY"
+    model: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    cost_tier: "free_prototyping_rate_limited"
+    production_sla: false
+
+  nim_prototyping_reasoning:
+    provider: "nvidia-nim"
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key_env: "NVIDIA_NIM_API_KEY"
+    model: "nvidia/nemotron-3-ultra-550b-a55b"
+    cost_tier: "free_prototyping_rate_limited"
+    production_sla: false
+
+  nim_prototyping_fast_ops:
+    provider: "nvidia-nim"
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key_env: "NVIDIA_NIM_API_KEY"
+    model: "nvidia/nemotron-3.5-lightning-30b-a3b"
+    cost_tier: "free_prototyping_rate_limited"
+    production_sla: false
+
+  # Tier 3: $0 OpenRouter Nospend & Low-Cost Hosted Fallbacks (Production-Safe)
+  openrouter_nospend:
+    provider: "openrouter"
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_NOSPEND_KEY"
+    cost_tier: "free_nospend"
+
+  fallback_low_cost:
+    providers:
+      - name: "fireworks"
+        api_key_env: "FIREWORKS_API_KEY"
+      - name: "deepinfra"
+        api_key_env: "DEEPINFRA_API_KEY"
+
+guardrails:
+  blocked_providers:
+    - "aws-bedrock"
+    - "alibaba-qwen4-max-free"  # Free quota exhausted as of 2026-12-01
+  hard_daily_spend_cap_usd: 5.00
+  log_to_opik: true
