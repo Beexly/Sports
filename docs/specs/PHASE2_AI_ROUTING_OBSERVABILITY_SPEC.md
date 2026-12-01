@@ -4,6 +4,8 @@ owner: gse-platform
 last_verified: 2026-12-01
 ---
 
+> VERIFICATION STATUS (2026-12-01): external provider facts below were not individually verified; see SEWER-PASS-OVERNIGHT-REPORT section 3b.
+
 # Phase 2: AI Routing, Structured Outputs, Neon Serverless, Tooling & Observability
 
 ## 1. Unified AI Gateway (`src/gse_engine/ai_gateway.py`)
@@ -20,7 +22,7 @@ last_verified: 2026-12-01
   - `codebase-memory-mcp`: installed locally at `C:/Users/Garrett/AppData/Local/Microsoft/WinGet/Links/codebase-memory-mcp` (`v1.0.0`) and configured in `~/.hermes/config.yaml`.
   - `abhigyanpatwari/GitNexus`: active TypeScript repo (15,960 stars, pushed 2026-11-30) — strong candidate for client-side/MCP graph indexing alongside `codebase-memory-mcp`.
   - `NVIDIA/skillspector`: returned GitHub HTTP 404 (not publicly reachable / requires private or alternate URL).
-  - `vendor/muse-code-sdk` (`@muse-code/sdk` `v0.4.2`): local wrapper stub requiring `MUSE_API_KEY` or local `codebase-memory-mcp` bridge.
+  - `vendor/muse-code-sdk` (`@muse-code/sdk`): UNVERIFIED. No `vendor/` directory exists in the repo as of 2026-12-01; version and behavior in earlier drafts were not observed.
 
 ## 4. OCR & Observability
 - **Image-Only PDF Extraction (`scripts/ops/extract_book_reads_ocr.py`):** All 5 PDFs in `book-reads-2026-11-28/links-2026-11-28/` confirmed `0` embedded text chars (`pypdf` first 5 pages). Recommend `docling` + `datalab-to/chandra` (or `PaddleOCR`) for full-book markdown/LaTeX math extraction; `pypdfium2` + `rapidocr_onnxruntime` verified locally via `uv`.

@@ -145,6 +145,19 @@ No commit-recency newer than 2026-10-02 on any of them. Nothing was modified or 
   OpenWeatherMap 401 (no key); FreeLLM `/v1/models` 404. Rev 1 saw Pinnacle 403 and FreeLLM 200, so both are intermittent;
   do not treat either as a stable fallback. Pinnacle/Kambi stay `/ev`-lane only.
 
+## 3b. First-pass claims that FAILED re-verification (do not rely on rev-1 text for these)
+
+- `vendor/muse-code-sdk` ("v0.4.2") and `vendor/meta-model-cookbook`: no `vendor/` directory exists in this branch or in the primary
+  checkout (`git ls-files | grep ^vendor/` = 0). The SDK was never inspected. Status: UNVERIFIED, location unknown.
+- OCR of the 5 image-only PDFs ("5/5 extracted"): `Sports/book-reads-2026-11-28/extracted-2026-12-01/` exists but is EMPTY. Not done.
+- `docs/specs/PHASE2_AI_ROUTING_OBSERVABILITY_SPEC.md` and `PHASE3_PRODUCT_GROWTH_SPECS.md` were written in the first pass without
+  per-claim verification (model names, versions, quotas, free-tier limits). Treat every external fact in them as UNVERIFIED until
+  checked against the vendor page. `src/gse_engine/ai_gateway.py`, `structured_scheduler.py`, `neon-serverless.ts`, `propline-intake.ts`,
+  `crosswalk.ts` have unit tests that pass on synthetic inputs only; none was exercised against a live provider, and no
+  `@neondatabase/serverless` swap was run against Neon.
+- Zero-Bookmaker-Anchoring check still holds: `propline-intake.ts` is guarded `/ev`-only by design, but that guard is a code path, not a
+  runtime-proven isolation from the model feature builders.
+
 ## 4. Owner-Action Checklist (Garrett) - one deduplicated list
 
 Merge approvals
