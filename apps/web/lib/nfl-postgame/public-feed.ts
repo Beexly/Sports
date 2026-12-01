@@ -1,3 +1,5 @@
+import { NFL_2026_SCHEDULE_WINDOWS, resolveActiveNflSlate } from "../packages/current-slate-meta";
+
 export interface StandingsTeamRow {
   readonly team: string;
   readonly division: string;
@@ -38,8 +40,8 @@ export interface SlateGameItem {
 }
 
 export interface ActiveNflSlateBanner {
-  readonly phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING" | "WEEK_12_SUNDAY";
-  readonly week: 11 | 12;
+  readonly phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING" | "WEEK_12_SUNDAY" | "WEEK_13" | "FUTURE_SLATE";
+  readonly week: number;
   readonly eyebrow: string;
   readonly headline: string;
   readonly summary: string;
@@ -573,6 +575,109 @@ export const WEEK13_TNF_MATCHUP = "KC @ LA";
  */
 export const WEEK12_MNF_FINAL_SCORELINE = "CAR 38 @ TB 20";
 
+/**
+ * WEEK 13 SLATE LAW (named 2026-12-01).
+ *
+ * Week 12 closed on Monday Night Football and the banner had nowhere to go: the
+ * Week-12 CLOSED clause repeated for every later day, so a public page kept
+ * describing a closed week while Week 13 was live. The fixtures below are the
+ * 14 games ESPN's 2026 regular-season Week 13 scoreboard returned at capture
+ * (2026-12-01, all status `pre`), committed verbatim as
+ * `data/engine/espn_2026_week13_scoreboard.json`. Kickoffs stay in UTC and every
+ * ET label is derived from them, so a wrong local time fails a test instead of
+ * printing a wrong sentence. TNF/MNF boundaries come from the single-source
+ * slate calendar (`NFL_2026_SCHEDULE_WINDOWS` week 13); the Sunday Night row is
+ * ESPN's own 8:20 PM ET Sunday game.
+ */
+export const WEEK13_SCHEDULE: readonly SlateGameItem[] = [
+  { day: "Thu", date: "2026-12-03", timeEt: "8:15 PM ET", matchup: "KC @ LAR", away: "Kansas City Chiefs", home: "Los Angeles Rams", label: "Thursday Night Football", kickoffIso: "2026-12-04T01:15:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "DET @ ATL", away: "Detroit Lions", home: "Atlanta Falcons", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "JAX @ CHI", away: "Jacksonville Jaguars", home: "Chicago Bears", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "CIN @ CLE", away: "Cincinnati Bengals", home: "Cleveland Browns", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "WAS @ TEN", away: "Washington Commanders", home: "Tennessee Titans", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "GB @ NO", away: "Green Bay Packers", home: "New Orleans Saints", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "SF @ NYG", away: "San Francisco 49ers", home: "New York Giants", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "1:00 PM ET", matchup: "LAC @ TB", away: "Los Angeles Chargers", home: "Tampa Bay Buccaneers", label: "Sunday Early", kickoffIso: "2026-12-06T18:00:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "4:05 PM ET", matchup: "MIA @ DEN", away: "Miami Dolphins", home: "Denver Broncos", label: "Sunday Late", kickoffIso: "2026-12-06T21:05:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "4:05 PM ET", matchup: "PHI @ ARI", away: "Philadelphia Eagles", home: "Arizona Cardinals", label: "Sunday Late", kickoffIso: "2026-12-06T21:05:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "4:25 PM ET", matchup: "CAR @ MIN", away: "Carolina Panthers", home: "Minnesota Vikings", label: "Sunday Late", kickoffIso: "2026-12-06T21:25:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "4:25 PM ET", matchup: "BUF @ NE", away: "Buffalo Bills", home: "New England Patriots", label: "Sunday Late", kickoffIso: "2026-12-06T21:25:00Z" },
+  { day: "Sun", date: "2026-12-06", timeEt: "8:20 PM ET", matchup: "HOU @ PIT", away: "Houston Texans", home: "Pittsburgh Steelers", label: "Sunday Night", kickoffIso: "2026-12-07T01:20:00Z" },
+  { day: "Mon", date: "2026-12-07", timeEt: "8:15 PM ET", matchup: "DAL @ SEA", away: "Dallas Cowboys", home: "Seattle Seahawks", label: "Monday Night Football", kickoffIso: "2026-12-08T01:15:00Z" },
+] as const;
+
+export const WEEK13_SUNDAY_ONLY_GAMES: readonly SlateGameItem[] = WEEK13_SCHEDULE.filter(
+  (game) => game.day === "Sun",
+);
+
+const WEEK13_SNF_ROW = WEEK13_SCHEDULE.find((game) => game.label === "Sunday Night");
+export const WEEK13_SNF_MATCHUP = WEEK13_SNF_ROW?.matchup ?? "HOU @ PIT";
+export const WEEK13_MNF_MATCHUP = "DAL @ SEA";
+
+const WEEK13_CALENDAR_WINDOW = NFL_2026_SCHEDULE_WINDOWS.find((window) => window.week === 13);
+const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
+
+export const WEEK13_TNF_KICKOFF_UTC_MS = Date.parse(
+  WEEK13_CALENDAR_WINDOW?.tnfKickoffIso ?? "2026-12-04T01:15:00Z",
+);
+export const WEEK13_TNF_FINAL_UTC_MS = WEEK13_TNF_KICKOFF_UTC_MS + FOUR_HOURS_MS;
+export const WEEK13_SUNDAY_EARLY_KICKOFF_UTC_MS = Date.parse(
+  WEEK13_SCHEDULE.find((game) => game.matchup === "JAX @ CHI")?.kickoffIso ?? "2026-12-06T18:00:00Z",
+);
+export const WEEK13_SUNDAY_LATE_KICKOFF_UTC_MS = Date.parse(
+  WEEK13_SCHEDULE.find((game) => game.matchup === "MIA @ DEN")?.kickoffIso ?? "2026-12-06T21:05:00Z",
+);
+/** The 4:25 PM ET window opens separately from the 4:05 one; both are Sunday late. */
+export const WEEK13_SUNDAY_LATE2_KICKOFF_UTC_MS = Date.parse(
+  WEEK13_SCHEDULE.find((game) => game.matchup === "CAR @ MIN")?.kickoffIso ?? "2026-12-06T21:25:00Z",
+);
+export const WEEK13_SNF_KICKOFF_UTC_MS = Date.parse(
+  WEEK13_SNF_ROW?.kickoffIso ?? "2026-12-07T01:20:00Z",
+);
+export const WEEK13_SNF_FINAL_UTC_MS = WEEK13_SNF_KICKOFF_UTC_MS + FOUR_HOURS_MS;
+export const WEEK13_MNF_KICKOFF_UTC_MS = Date.parse(
+  WEEK13_CALENDAR_WINDOW?.mnfKickoffIso ?? "2026-12-08T01:15:00Z",
+);
+export const WEEK13_WINDOW_CLOSE_UTC_MS = Date.parse(
+  WEEK13_CALENDAR_WINDOW?.mnfCutoffIso ?? "2026-12-08T04:30:00Z",
+);
+
+/**
+ * Handoff from the Week-12 close copy to the Week-13 banner. Monday Night
+ * Football ends ~04:30Z; the Week-12 final sentence keeps the Tuesday-morning
+ * window (as the Monday-morning law already did for SNF), and the page rolls
+ * forward at 6:00 AM CT rather than stranding Week-12 copy for the rest of the
+ * month.
+ */
+export const WEEK13_BANNER_UTC_MS = Date.parse("2026-12-01T12:00:00Z");
+
+const ET_DAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: "America/New_York",
+});
+const ET_TIME_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "America/New_York",
+});
+
+/** ET calendar day, e.g. `Thu Dec 3`. Never the UTC day (WEEK 13 OPENER DATE LAW). */
+export function etDayLabel(date: Date): string {
+  return ET_DAY_FORMATTER.format(date).replace(",", "");
+}
+
+/** ET clock with the plain `ET` suffix the storefront copy uses. */
+export function etTimeLabel(date: Date): string {
+  return `${ET_TIME_FORMATTER.format(date)} ET`;
+}
+
+const WEEK14_CALENDAR_WINDOW = NFL_2026_SCHEDULE_WINDOWS.find((window) => window.week === 14);
+export const WEEK14_TNF_KICKOFF_UTC_MS = Date.parse(
+  WEEK14_CALENDAR_WINDOW?.tnfKickoffIso ?? "2026-12-11T01:15:00Z",
+);
+
 export type Week12SundayWindow = "PRE_KICKOFF" | "EARLY" | "LATE" | "SNF" | "MNF" | "CLOSED";
 
 export function resolveWeek12SundayWindow(now: Date): Week12SundayWindow {
@@ -636,10 +741,144 @@ function week12SundayHeadline(window: Week12SundayWindow, blackFridayFinal: stri
   }
 }
 
+export type Week13SlateWindow =
+  | "PRE_KICKOFF"
+  | "TNF"
+  | "TNF_CLOSED"
+  | "SUNDAY_EARLY"
+  | "SUNDAY_LATE"
+  | "SNF"
+  | "MNF"
+  | "CLOSED";
+
+/**
+ * Week 13 tracks its own windows for the same reason Week 12 does: a public
+ * banner may not describe a kicked-off window as upcoming. Boundaries are the
+ * verified UTC kickoffs above; TNF gets its own closed window so Wednesday's
+ * copy never says a played game is "under way".
+ */
+export function resolveWeek13SlateWindow(now: Date): Week13SlateWindow {
+  const ms = now.getTime();
+  if (ms < WEEK13_TNF_KICKOFF_UTC_MS) return "PRE_KICKOFF";
+  if (ms < WEEK13_TNF_FINAL_UTC_MS) return "TNF";
+  if (ms < WEEK13_SUNDAY_EARLY_KICKOFF_UTC_MS) return "TNF_CLOSED";
+  if (ms < WEEK13_SUNDAY_LATE_KICKOFF_UTC_MS) return "SUNDAY_EARLY";
+  if (ms < WEEK13_SNF_KICKOFF_UTC_MS) return "SUNDAY_LATE";
+  if (ms < WEEK13_MNF_KICKOFF_UTC_MS) return "SNF";
+  if (ms < WEEK13_WINDOW_CLOSE_UTC_MS) return "MNF";
+  return "CLOSED";
+}
+
+function week13StatusClause(window: Week13SlateWindow, now: Date): string {
+  const sundayCount = WEEK13_SUNDAY_ONLY_GAMES.length;
+  const sundayLabel = etDayLabel(new Date(WEEK13_SUNDAY_EARLY_KICKOFF_UTC_MS));
+  const tnfTime = etTimeLabel(new Date(WEEK13_TNF_KICKOFF_UTC_MS));
+  const earlyTime = etTimeLabel(new Date(WEEK13_SUNDAY_EARLY_KICKOFF_UTC_MS));
+  const lateTime = etTimeLabel(new Date(WEEK13_SUNDAY_LATE_KICKOFF_UTC_MS));
+  const late2Time = etTimeLabel(new Date(WEEK13_SUNDAY_LATE2_KICKOFF_UTC_MS));
+  const snfTime = etTimeLabel(new Date(WEEK13_SNF_KICKOFF_UTC_MS));
+  const mnfTime = etTimeLabel(new Date(WEEK13_MNF_KICKOFF_UTC_MS));
+  const mnfDay = etDayLabel(new Date(WEEK13_MNF_KICKOFF_UTC_MS));
+  const week14Opener = `${etDayLabel(new Date(WEEK14_TNF_KICKOFF_UTC_MS))} at ${etTimeLabel(new Date(WEEK14_TNF_KICKOFF_UTC_MS))}`;
+  switch (window) {
+    case "PRE_KICKOFF":
+      return `Week 13 opens ${WEEK13_TNF_OPENER_ET_LABEL} with TNF ${WEEK13_TNF_MATCHUP} at ${tnfTime}; the ${sundayLabel} main slate (${sundayCount} games) follows, then SNF ${WEEK13_SNF_MATCHUP} and MNF ${WEEK13_MNF_MATCHUP}.`;
+    case "TNF":
+      return `Week 13 is under way: TNF ${WEEK13_TNF_MATCHUP} kicked off at ${tnfTime}; the ${sundayLabel} main slate (${sundayCount} games), SNF ${WEEK13_SNF_MATCHUP}, and MNF ${WEEK13_MNF_MATCHUP} follow.`;
+    case "TNF_CLOSED":
+      return `TNF ${WEEK13_TNF_MATCHUP} has closed; Week 13 continues ${sundayLabel} with ${sundayCount} games from the ${earlyTime} window on, then SNF ${WEEK13_SNF_MATCHUP} and MNF ${WEEK13_MNF_MATCHUP}.`;
+    case "SUNDAY_EARLY":
+      return `Week 13 Sunday is under way: the ${earlyTime} window has kicked off; the ${lateTime} and ${late2Time} windows follow, then SNF ${WEEK13_SNF_MATCHUP} at ${snfTime} and MNF ${WEEK13_MNF_MATCHUP} ${mnfDay} at ${mnfTime}.`;
+    case "SUNDAY_LATE":
+      return now.getTime() >= WEEK13_SUNDAY_LATE2_KICKOFF_UTC_MS
+        ? `Week 13 Sunday late window is under way through the ${late2Time} kickoffs; SNF ${WEEK13_SNF_MATCHUP} at ${snfTime} follows, then MNF ${WEEK13_MNF_MATCHUP} ${mnfDay} at ${mnfTime}.`
+        : `Week 13 Sunday late window is under way with the ${lateTime} kickoffs; the ${late2Time} window follows, then SNF ${WEEK13_SNF_MATCHUP} at ${snfTime} and MNF ${WEEK13_MNF_MATCHUP} ${mnfDay} at ${mnfTime}.`;
+    case "SNF":
+      return now.getTime() >= WEEK13_SNF_FINAL_UTC_MS
+        ? `Sunday Night Football ${WEEK13_SNF_MATCHUP} has closed; Monday Night Football ${WEEK13_MNF_MATCHUP} kicks off tonight at ${mnfTime} and closes Week 13.`
+        : `Week 13 Sunday has kicked off through both afternoon windows; Sunday Night Football ${WEEK13_SNF_MATCHUP} is under way at ${snfTime}, then MNF ${WEEK13_MNF_MATCHUP} ${mnfDay} at ${mnfTime}.`;
+    case "MNF":
+      return `Monday Night Football ${WEEK13_MNF_MATCHUP} kicked off at ${mnfTime}; it closes Week 13.`;
+    case "CLOSED":
+      return `Week 13 closed with Monday Night Football ${WEEK13_MNF_MATCHUP}; Week 14 opens ${week14Opener}.`;
+  }
+}
+
+function week13Headline(window: Week13SlateWindow, now: Date): string {
+  const sundayLabel = etDayLabel(new Date(WEEK13_SUNDAY_EARLY_KICKOFF_UTC_MS));
+  const earlyTime = etTimeLabel(new Date(WEEK13_SUNDAY_EARLY_KICKOFF_UTC_MS));
+  switch (window) {
+    case "PRE_KICKOFF":
+      return `Week 13 opens ${WEEK13_TNF_OPENER_ET_LABEL}: TNF ${WEEK13_TNF_MATCHUP}`;
+    case "TNF":
+      return `Week 13: TNF ${WEEK13_TNF_MATCHUP} under way`;
+    case "TNF_CLOSED":
+      return `Week 13 continues ${sundayLabel}`;
+    case "SUNDAY_EARLY":
+      return `Week 13 Sunday: the ${earlyTime} window is under way`;
+    case "SUNDAY_LATE":
+      return "Week 13 Sunday: the late window is under way";
+    case "SNF":
+      return now.getTime() >= WEEK13_SNF_FINAL_UTC_MS
+        ? `Monday Night Football tonight: ${WEEK13_MNF_MATCHUP}`
+        : `Week 13 Sunday: Sunday Night Football ${WEEK13_SNF_MATCHUP}`;
+    case "MNF":
+      return `Monday Night Football: ${WEEK13_MNF_MATCHUP}`;
+    case "CLOSED":
+      return "Week 13 complete";
+  }
+}
+
+/**
+ * After the Week-13 window closes the calendar is the only verified source, and
+ * later weeks still carry placeholder matchup labels there ("Week 14 TNF").
+ * Render the calendar's own dates and never a placeholder nickname, with an
+ * empty game grid rather than Week-13 fixtures wearing a Week-14 header.
+ */
+function resolveFutureSlateBanner(now: Date): ActiveNflSlateBanner {
+  const active = resolveActiveNflSlate(now);
+  const openerMs = Date.parse(active.tnfKickoffIso);
+  const hasOpener = Number.isFinite(openerMs);
+  const openerDay = hasOpener ? etDayLabel(new Date(openerMs)) : active.sundayMainDateLabel;
+  const openerTime = hasOpener ? etTimeLabel(new Date(openerMs)) : "";
+  const kickedOff = hasOpener && now.getTime() >= openerMs;
+  return {
+    phase: "FUTURE_SLATE",
+    week: active.week,
+    eyebrow: `Active NFL Slate | ${active.slateLabel}`,
+    headline: kickedOff
+      ? `${active.slateLabel}: opener kicked off ${openerDay}`
+      : `${active.slateLabel}: opens ${openerDay} at ${openerTime}`,
+    summary: kickedOff
+      ? `${active.slateLabel} is under way after the ${openerDay} opener; the ${active.sundayMainDateLabel} main slate follows. Verified kickoff times post here as soon as ESPN confirms the slate.`
+      : `${active.slateLabel} opens ${openerDay} at ${openerTime}; the ${active.sundayMainDateLabel} main slate follows. Verified kickoff times post here once ESPN confirms the slate.`,
+    games: [],
+  };
+}
+
 export function resolveActiveNflSlateBanner(
   now: Date = new Date(),
   mnfFinal = false,
 ): ActiveNflSlateBanner {
+  if (now.getTime() >= WEEK13_BANNER_UTC_MS) {
+    if (now.getTime() >= WEEK13_WINDOW_CLOSE_UTC_MS) {
+      return resolveFutureSlateBanner(now);
+    }
+    const week13Window = resolveWeek13SlateWindow(now);
+    const sundayPhase =
+      week13Window === "SUNDAY_EARLY" ||
+      week13Window === "SUNDAY_LATE" ||
+      week13Window === "SNF" ||
+      week13Window === "MNF";
+    return {
+      phase: "WEEK_13",
+      week: 13,
+      eyebrow: sundayPhase ? "Active NFL Slate | Week 13 Sunday & MNF" : "Active NFL Slate | Week 13",
+      headline: week13Headline(week13Window, now),
+      summary: `Week 12 closed with Monday Night Football: ${WEEK12_MNF_FINAL_SCORELINE}. ${week13StatusClause(week13Window, now)}`,
+      games: WEEK13_SCHEDULE,
+    };
+  }
   if (now.getTime() >= WEEK12_SUNDAY_BANNER_UTC_MS) {
     const blackFridayFinal = WEEK12_FINAL_RESULTS["DEN @ PIT"]?.scoreLine ?? "DEN 5 @ PIT 27";
     // WEEK 12 SUNDAY LIVE-SCHEDULE LAW: this branch used to print one static
@@ -762,19 +1001,20 @@ function buildStaticFeed(
   const rawGames = mapWeek11Rows(STATIC_WEEK11_ROWS);
   const mnfFinal = isMnfComplete(rawGames);
   const week11Games = normaliseWeek11Games(rawGames, now, mnfFinal);
+  const activeSlate = resolveActiveNflSlateBanner(now, mnfFinal);
   return {
     schemaVersion: "2026.11.23-post-wk11-sunday-v2",
     generatedAtUtc: "2026-11-23T16:30:00Z",
     asOf: "2026-11-23T09:01:00-05:00",
     season: 2026,
-    activeWeek: mnfFinal || now.getTime() >= WEEK12_TRANSITION_UTC_MS ? 12 : 11,
+    activeWeek: activeSlate.week,
     sourceMode,
     afcStandings: mapStandingsRows(STATIC_AFC_ROWS, "AFC"),
     nfcStandings: mapStandingsRows(STATIC_NFC_ROWS, "NFC"),
     week11Games,
     week12HolidayGames: WEEK12_HOLIDAY_SCHEDULE,
     week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
-    activeSlate: resolveActiveNflSlateBanner(now, mnfFinal),
+    activeSlate,
   };
 }
 

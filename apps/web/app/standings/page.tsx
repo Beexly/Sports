@@ -44,10 +44,17 @@ function standingsCopy(phase: string): {
       linkLabel: "View Week 11 scores & upcoming schedule",
     };
   }
+  if (phase === "WEEK_13") {
+    return {
+      eyebrowSuffix: "Week 13",
+      subtitle: "2026 NFL division and conference standings",
+      linkLabel: "View Week 13 schedule & Week 12 finals",
+    };
+  }
   return {
-    eyebrowSuffix: "Week 12 Sunday & MNF Slate",
+    eyebrowSuffix: "2026 NFL Season",
     subtitle: "2026 NFL division and conference standings",
-    linkLabel: "View scores & the Week 12 Sunday & MNF schedule",
+    linkLabel: "View the current NFL schedule",
   };
 }
 

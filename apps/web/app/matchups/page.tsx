@@ -3,14 +3,14 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
-import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES } from "@/lib/nfl-postgame/public-feed";
+import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES, WEEK13_MNF_MATCHUP, WEEK13_SCHEDULE, WEEK13_TNF_MATCHUP } from "@/lib/nfl-postgame/public-feed";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: { absolute: "2026 NFL Matchups & Scores | Galaxy Sports Edge" },
   description:
-    "2026 NFL Week 12 Thanksgiving completed finals, Black Friday DEN @ PIT final, Sunday schedule, and archived Week 11 results.",
+    "2026 NFL Week 13 schedule (TNF, the Sunday Dec 6 main slate, MNF) with the completed Week 12 holiday and Sunday finals archived.",
   alternates: { canonical: "/matchups" },
 };
 
@@ -22,13 +22,31 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
     g.status.toUpperCase().includes("FINAL"),
   ).length;
   const isMnfPhase = feed.activeSlate.phase === "WEEK_11_MNF";
+  const isWeek13Phase = feed.activeSlate.phase === "WEEK_13";
+  const isFutureSlate = feed.activeSlate.phase === "FUTURE_SLATE";
   // Page-level clock for schedule badges. revalidate=300 keeps this within 5
   // minutes of truth; the badge only ever claims "kicked off", never a score.
   const now = new Date();
   const holidayFinals = feed.week12HolidayGames.filter((g) => WEEK12_FINAL_SCORES[g.matchup]);
   const heroSubtitle = isMnfPhase
     ? "Official Week 11 completed finals, the Monday Night Football matchup, and the upcoming Week 12 Holiday & Thanksgiving schedule."
-    : `Week 12 holiday finals (${holidayFinals.length}/${feed.week12HolidayGames.length} recorded), the full Week 12 Sunday and Monday Night schedule, and archived Week 11 finals.`;
+    : isWeek13Phase
+      ? `${feed.activeSlate.headline}. The verified Week 13 game cards are above; the Week 12 holiday and Sunday finals stay archived below.`
+      : isFutureSlate
+        ? `${feed.activeSlate.headline}. The Week 12 holiday and Sunday finals stay archived below.`
+        : `Week 12 holiday finals (${holidayFinals.length}/${feed.week12HolidayGames.length} recorded), the full Week 12 Sunday and Monday Night schedule, and archived Week 11 finals.`;
+  const boardEyebrow = isWeek13Phase
+    ? `${feed.season} NFL Slate · Week 13 Board & Week 12 Finals`
+    : isFutureSlate
+      ? `${feed.season} NFL Slate · Week ${feed.activeSlate.week} Board & Week 12 Finals`
+      : `${feed.season} NFL Slate · Week 12 Board & Finals`;
+  const slateStat = isMnfPhase
+    ? `${completedCount} Week 11 finals recorded`
+    : isWeek13Phase
+      ? `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 13: ${WEEK13_SCHEDULE.length} games · TNF ${WEEK13_TNF_MATCHUP} & MNF ${WEEK13_MNF_MATCHUP}`
+      : isFutureSlate
+        ? `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week ${feed.activeSlate.week} kickoff times post once ESPN confirms the slate`
+        : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 12 Sunday: ${WEEK12_SUNDAY_ONLY_GAMES.length} games · MNF CAR @ TB`;
 
   return (
     <div className="min-h-screen bg-carbon text-ion-white">
@@ -36,7 +54,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
       <main id="main-content" className="mx-auto max-w-6xl space-y-10 px-5 py-12 sm:px-8">
         <header className="border-b border-mineral pb-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-plasma">
-            {feed.season} NFL Slate · Week 12 Board &amp; Finals
+            {boardEyebrow}
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight sm:text-5xl">
             NFL Matchups &amp; Post-Game Board
@@ -49,9 +67,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             <span>Feed as of: {feed.asOf}</span>
             <span>·</span>
             <span>
-              {isMnfPhase
-                ? `${completedCount} Week 11 finals recorded`
-                : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 12 Sunday: ${WEEK12_SUNDAY_ONLY_GAMES.length} games · MNF CAR @ TB`}
+              {slateStat}
             </span>
             <span>·</span>
             <Link href="/standings" className="text-plasma hover:text-ion-white">
@@ -79,6 +95,11 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ion-1">
             {feed.activeSlate.summary}
           </p>
+          {feed.activeSlate.games.length === 0 ? (
+            <p className="mt-5 text-sm leading-relaxed text-ion-1">
+              Verified kickoff times post here as soon as ESPN confirms the slate.
+            </p>
+          ) : (
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {feed.activeSlate.games.map((game) => {
               const completed = !isMnfPhase ? WEEK12_FINAL_SCORES[game.matchup] : undefined;
@@ -109,6 +130,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
               );
             })}
           </div>
+          )}
         </section>
 
         {/* Week 12 Holiday Slate: Thanksgiving Finals & Black Friday */}
