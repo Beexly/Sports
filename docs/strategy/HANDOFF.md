@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Hermes takeover cycle -- /matchups Week 13 opener copy: stop printing the UTC day as the ET day, C-181)
+
+- **What changed**: `apps/web/lib/nfl-postgame/public-feed.ts` -- the `CLOSED` Week-12 branch printed "Week 13 opens Thu Dec 4" for the whole post-MNF stretch (it is what /matchups renders live on Tue 2026-12-01). The slate calendar's Week 13 `tnfKickoffIso` (`lib/packages/current-slate-meta.ts`) is `2026-12-04T01:15:00Z` = Thursday Dec 3, 8:15 PM ET; Dec 4 is a Friday. Every other sentence in the file renders the ET calendar day (MNF `2026-12-01T01:15:00Z` -> "Mon Nov 30"), so this was a UTC/ET slip. Extracted `WEEK13_TNF_OPENER_ET_LABEL = "Thu Dec 3"` + `WEEK13_TNF_MATCHUP = "KC @ LA"` and used them in both the status clause and the headline.
+- **Proven**: `week12-sunday-window.test.ts` 18/18 (added 2: the banner copy names "Thu Dec 3" and carries no "Dec 4", plus an Intl cross-check that renders the calendar's `tnfKickoffIso` in `America/New_York` and asserts it equals the copy constant, so the two cannot drift). `tsc --noEmit -p apps/web` exit 0. `scripts/trust-gate.mjs` OK (4,969 files). `apps/mobile/scripts/lint-rules.js` 0 violations. `scripts/guardrails/connected-workflow-dossier-guard.py` PASS (Stage 0..5 receipt + zero-contamination).
+- **Not proven / gaps**: `npm run guardrails` (`scripts/guardrails/run-all.mjs`) did not finish inside the cron window (secret-scan needs a TTY); ran the copy-relevant gates individually instead. `dependency-audit` still FAILS on the unwaived `cross-spawn 7.0.0-7.0.6` advisory -- pre-existing, not from this diff.
+- **Next role**: `resolveActiveNflSlateBanner` has no Week-13 branch, so /matchups keeps rendering the Week-12 CLOSED copy (now date-correct) for the rest of Week 13. Rolling the banner forward to a real Week-13 slate is the next content task.
+
+---
+
 ## 2026-12-01 -- Weekly cadence v1.0 Tue 06:35 CT seal (Week 13)
 
 **Changed:** Ran the v1.0 Tuesday seal cadence for NFL Week 13 (ISO 2026-W49). Deliverable: `docs/predictions/research/2026-12-01/cadence_tick_mon_tue_fine_tune_seal_sun_early_w13.json` (170 lines, merkle `8ab65b9b5dbd92e2...`, phase `MON_TUE_FINE_TUNE_SEAL`, slot `SUN_EARLY`, v1.0).

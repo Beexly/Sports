@@ -10,7 +10,9 @@ import {
   WEEK12_SUNDAY_ONLY_GAMES,
   WEEK12_SUNDAY_SCHEDULE,
   WEEK12_WINDOW_CLOSE_UTC_MS,
+  WEEK13_TNF_OPENER_ET_LABEL,
 } from "../public-feed";
+import { NFL_2026_SCHEDULE_WINDOWS } from "../../packages/current-slate-meta";
 
 /**
  * WEEK 12 SUNDAY LIVE-SCHEDULE LAW.
@@ -122,5 +124,33 @@ describe("resolveActiveNflSlateBanner on Week 12 Sunday", () => {
     const banner = resolveActiveNflSlateBanner(new Date("2026-12-01T05:00:00Z"));
     expect(banner.summary).toContain("Week 12 closed");
     expect(banner.summary).not.toContain("kicks off Sun Nov 29");
+  });
+});
+
+describe("Week 13 opener copy", () => {
+  it("names the opener on the ET calendar day, not the UTC day", () => {
+    // Production read on Tuesday 2026-12-01 12:40Z: /matchups said
+    // "Week 13 opens Thu Dec 4" while the calendar's Week 13 tnfKickoffIso
+    // (2026-12-04T01:15:00Z) is Thursday Dec 3, 8:15 PM ET. Dec 4 is a Friday.
+    const banner = resolveActiveNflSlateBanner(new Date("2026-12-01T12:40:00Z"));
+    expect(banner.summary).toContain("Week 13 opens Thu Dec 3");
+    expect(banner.summary).not.toContain("Thu Dec 4");
+    expect(banner.headline).toContain("Thu Dec 3");
+    expect(banner.headline).not.toContain("Dec 4");
+    expect(banner.summary).toContain("KC @ LA");
+  });
+
+  it("keeps the copy's opener on the calendar's ET date so they cannot drift", () => {
+    const wk13 = NFL_2026_SCHEDULE_WINDOWS.find((w) => w.week === 13)!;
+    const etDay = new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      timeZone: "America/New_York",
+    }).format(new Date(wk13.tnfKickoffIso));
+    // Intl renders "Thu, Dec 3"; the copy uses the un-comma'd "Thu Dec 3".
+    expect(etDay.replace(",", "")).toBe(WEEK13_TNF_OPENER_ET_LABEL);
+    const banner = resolveActiveNflSlateBanner(new Date("2026-12-01T12:40:00Z"));
+    expect(banner.summary).toContain(WEEK13_TNF_OPENER_ET_LABEL);
   });
 });

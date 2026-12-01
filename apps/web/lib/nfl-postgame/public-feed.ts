@@ -547,6 +547,20 @@ export const WEEK12_SNF_FINAL_UTC_MS = Date.parse("2026-11-30T05:20:00Z");
 export const WEEK12_MNF_KICKOFF_UTC_MS = Date.parse("2026-12-01T01:15:00Z");
 export const WEEK12_WINDOW_CLOSE_UTC_MS = Date.parse("2026-12-01T04:30:00Z");
 
+/**
+ * WEEK 13 OPENER DATE LAW (named 2026-12-01).
+ *
+ * The CLOSED branch printed "Week 13 opens Thu Dec 4" - but the single-source
+ * slate calendar's Week 13 `tnfKickoffIso` (`lib/packages/current-slate-meta.ts`)
+ * is `2026-12-04T01:15:00Z`, i.e. 8:15 PM ET on Thursday Dec 3. Dec 4 is a
+ * Friday. Every other sentence in this file renders the ET calendar day (MNF
+ * `2026-12-01T01:15:00Z` -> "Mon Nov 30"), so "Thu Dec 4" was a UTC/ET slip, not
+ * a schedule change. Keep this on the ET day; a test cross-checks it against the
+ * calendar so the copy and the schedule cannot drift apart silently.
+ */
+export const WEEK13_TNF_OPENER_ET_LABEL = "Thu Dec 3";
+export const WEEK13_TNF_MATCHUP = "KC @ LA";
+
 export type Week12SundayWindow = "PRE_KICKOFF" | "EARLY" | "LATE" | "SNF" | "MNF" | "CLOSED";
 
 export function resolveWeek12SundayWindow(now: Date): Week12SundayWindow {
@@ -584,7 +598,7 @@ function week12SundayStatusClause(window: Week12SundayWindow, now: Date): string
     case "MNF":
       return "Monday Night Football CAR @ TB kicked off at 8:15 PM ET; it closes Week 12.";
     case "CLOSED":
-      return "Week 12 closed with Monday Night Football CAR @ TB; Week 13 opens Thu Dec 4.";
+      return `Week 12 closed with Monday Night Football CAR @ TB; Week 13 opens ${WEEK13_TNF_OPENER_ET_LABEL} with ${WEEK13_TNF_MATCHUP}.`;
   }
 }
 
@@ -603,7 +617,7 @@ function week12SundayHeadline(window: Week12SundayWindow, blackFridayFinal: stri
     case "MNF":
       return "Monday Night Football: CAR @ TB";
     case "CLOSED":
-      return "Week 12 complete: Week 13 opens Thu Dec 4";
+      return `Week 12 complete: Week 13 opens ${WEEK13_TNF_OPENER_ET_LABEL}`;
   }
 }
 
