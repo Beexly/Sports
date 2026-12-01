@@ -254,3 +254,5 @@ Constraints for each level:
 - MUST still execute the user's choice if they disagree with a suggestion
 
 <!-- END AWS Agent Toolkit rules -->
+
+Run one game with ONE command: `python scripts/ops/run_pregame_one_command.py --away <AWAY> --home <HOME> --week <W>`; process map and script labels in `docs/ops/CANONICAL_PROCESSES.md` (`data/ops/canonical_process_registry.json`).

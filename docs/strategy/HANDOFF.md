@@ -5,6 +5,21 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Phase 1 canonical processes + one-command pregame; Phase 3 inventory scaffold; F7 ghost-writer root cause)
+
+- **What changed**:
+  - `scripts/ops/run_pregame_one_command.py` rewritten: importable (no import-time side effects), PROC-00..06 SHA-chained, a failed process blocks every later one (NOT_RUN), checklist of 9 items evaluated from the dossier (a missing metric is FAIL), official plays emptied unless every item passes; exit 0/2/3. `npm run gse:pregame`.
+  - `scripts/ops/autonomous_pregame_board.py`: board refresh always chains `merge_pinnacle_prices_into_board.py --drop-unpriced` (fails closed without a Pinnacle snapshot); `--bundle` consumes a fresh dossier instead of re-simulating. `pytest.ini` pythonpath now `. src`.
+  - `scripts/ops/build_jev_spine_for_game.py` (generic, no week hardcoding), `data/ops/parquet_schema_registry.json`.
+  - `docs/ops/CANONICAL_PROCESSES.md` + `data/ops/canonical_process_registry.json` (PROC-00..08; every scripts/ops file labelled; drift test).
+  - `scripts/ops/build_dark_matter_inventory.py` + `data/ops/dark_matter_inventory_2026.json`: statuses come only from receipts under `data/ops/receipts/{ablation,oos}`; a code reference is never proof.
+- **What was proven**: 38 + 4 + 9 + 5 new tests pass (runner, board pricing, inventory, registry). PROC-00 ran for real on this checkout (7/7 parquets, tsx via node cli.mjs, OpenRouter key from the jev file, approved weeks 11,12).
+- **Ghost writer root cause (F7)**: `gate_decisions` v5.3.0 rows are written by production because `main` still has `CANONICAL_MODEL_VERSION = "v5.3.0"` (`packages/types/src/index.ts:1200`); the fix exists only on PR #1313. Branch `fix/f7-canonical-model-version-2026-12-01` carries just the constant + parity test (red/green verified).
+- **What was NOT done**: no live full chain was run (JEV spine costs model calls; CAR@TB is final). PROC-07/08 are registered, not yet automated. Dark-matter statuses are all UNTESTED_QUEUED/ORPHAN_UNWIRED: zero assets have an ablation receipt yet.
+- **Next role must do**: merge the F7 branch to main, then re-run `neon_probe.py` after the next ingestion cycle; run the one-command on the next live slate; write ablation receipts for Wave A signals.
+
+---
+
 ## 2026-12-01 (CAR @ TB MNF live 168-snap JEV spine, 50/50 board, 5:45 PM CST inactives & 10k coupled dossier)
 
 - **What changed**:

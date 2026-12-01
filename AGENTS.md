@@ -163,3 +163,9 @@ Constraints for each level:
 - MUST still execute the user's choice if they disagree with a suggestion
 
 <!-- END AWS Agent Toolkit rules -->
+
+## Run one game: ONE command (canonical processes)
+`python scripts/ops/run_pregame_one_command.py --away <AWAY> --home <HOME> --week <W> [--dfs] [--strict-gates]`
+(`npm run gse:pregame -- ...`). Process IDs PROC-00..PROC-08, owners, gates and the label of every
+`scripts/ops` file (CANONICAL / SUPPORTING / LEGACY_DEPRECATED / ONE_OFF_ARCHIVE): `docs/ops/CANONICAL_PROCESSES.md`,
+`data/ops/canonical_process_registry.json`. Never run a LEGACY_DEPRECATED or ONE_OFF_ARCHIVE script for a new game.
