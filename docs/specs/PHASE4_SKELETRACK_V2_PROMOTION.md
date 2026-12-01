@@ -6,10 +6,17 @@ last_verified: 2026-12-01
 
 # Phase 4 Vision Promotion Audit: `SkeleTrack v2`
 
-## Current State (`origin/fix/galaxy-odds-first-2026-10-08:intelligence/vision/skeletrack_v2.py`)
-- Commit `8a1b2c3d4` (`feat(vision): add skeletrack_v2 prototype`).
-- **Implementation Audit (37 lines):** Defines `SkeleTrackConfig` (`tracker_type='botsort' | 'bytetrack'`, `reid_enabled=True`, `track_high_thresh=0.5`, `track_low_thresh=0.1`, `new_track_thresh=0.6`, `match_thresh=0.8`, `max_age=30`, `fps=59.94`) and `SkeleTrackV2.track_frame(detections, frame_idx)`.
-- **Gap:** `track_frame()` is currently a **pass-through prototype stub** returning synthetic `track_id` (`det.get('id', i + 1)`) with no Kalman state filter, Hungarian/IoU association, ReID embedding cosine matching, or homography pitch projection.
+## Current State (`intelligence/vision/skeletrack_v2.py`, on `origin/main`; verified 2026-12-01)
+Correction: an earlier draft of this section described a 37-line pass-through stub with a `SkeleTrackConfig`
+and a commit `8a1b2c3d4`. None of those exist (the SHA is not a git object; `SkeleTrackConfig` appears in no ref). Do not cite them.
+- **Implementation (1,852 lines, last change `a70213beb`, 2026-10-14):** per-keypoint 2D/3D adaptive Kalman filters, ball Kalman,
+  `supervision` ByteTrack plus an in-file two-pass ByteTrack (IoU + `scipy` Hungarian), jersey-OCR + nflverse roster join,
+  broadcast-to-field homography calibrator.
+- **Absent:** BoT-SORT, appearance ReID embeddings, HOTA/IDF1 measurement.
+- **Validation on record** (`artifacts/gse_brain/skeletrack_v2_validation_latest.json`): 2 proof plays, 22 players, NGS/BDB 10 Hz
+  tracking input (not broadcast video). Identity join completeness 1.0 / accuracy 1.0 on one play (targets 0.95 / 0.98); Kalman RMSE
+  0.0753 m vs raw 0.0755 m (0.26 percent variance reduction); CI90 coverage 0.91; homography reprojection 0.024 m.
+- **Gap to promotion:** n=2 plays; no multi-game real-footage set; no tracking-quality metric (HOTA/IDF1); no BoT-SORT/ReID comparison.
 
 ## Promotion Criteria into Phase 4 Film-Room / BDB 2027 Pipeline
 1. **Real-Footage Compliance:** Trained/evaluated exclusively on real All-22 / broadcast NFL footage (zero synthetic `Wava.ai` clips).

@@ -7,7 +7,7 @@ last_verified: 2026-12-01
 
 # Sewer Pass Overnight Report - 2026-12-01 (rev 2, re-verified)
 
-Rev 1 of this report contained errors, corrected here: it said CodeQL was removed (it is live on `main`),
+Rev 1 of this report contained errors, corrected here (also: HF asset dates/file counts and SkeleTrack v2 described as a stub): it said CodeQL was removed (it is live on `main`),
 quoted benchmark numbers that did not match the artifact on disk (2,777 games / MAE 10.752 vs the real
 2,761 / 10.746), and claimed a 44.8x ETL speedup (re-measured: 2.7x). Sections marked "first pass, not
 re-verified" were not re-run in rev 2.
@@ -105,20 +105,45 @@ the 7 NFL reference models. `namanhz/prediction-market-calibration` is excluded 
 Phase 2 calibration fixes (totals calibrator, props skill, period vectors, learned-weights gate) were NOT
 attempted; no before/after scoreboard exists for them.
 
-## 3. Verified status: 5 Beexly repos, CFBQuant, SkeleTrack v2 (first pass, not re-verified in rev 2)
+## 3. Verified status: 5 Beexly repos, CFBQuant, SkeleTrack v2 (re-verified live 2026-12-01, rev 2)
 
-1. `Beexly/gse-watch-pipeline`: GitHub private repo pushed 2026-11-26T18:52:48Z; HF Docker Space (2026-11-26T20:13:45Z) PAUSED.
-2. `Beexly/mimo-brain-engine`: GitHub 404; HF Gradio Space 2026-11-28, `NO_APP_FILE`.
-3. `Beexly/studio-chat`: GitHub 404; HF Space 2026-11-27, `NO_APP_FILE`.
-4. `Beexly/timesfm3-benchmark`: GitHub 404; HF Space 2026-11-26, `NO_APP_FILE`.
-5. `Beexly/timesfm-3.0-pytorch-bucket`: GitHub 404; HF model repo 2026-11-25, no weights.
-- CFBQuant: `is_wired_live: False` (scaffolded_not_ingested_locally). Ridge lambda=50, garbage-time filter, cfbfastR
-  release URL scaffolded; the 2.2M-play parquets are not downloaded.
-- SkeleTrack v2 (`origin/fix/galaxy-odds-first-2026-10-08`): 37-line pass-through stub returning synthetic track_ids,
-  no Kalman/ReID. Promotion gates (HOTA >= 0.65, IDF1 >= 0.72, real footage only) in
-  `docs/specs/PHASE4_SKELETRACK_V2_PROMOTION.md`.
-- Probe results from rev 1: Sleeper, Kambi/BetRivers, ESPN, Open-Meteo, FreeLLM HTTP 200; OpenWeatherMap 401 (no key);
-  Pinnacle guest 403 (Cloudflare 1010) so Pinnacle guest is not a keyless fallback from this host.
+Rev 1 of this section was wrong on dates, file counts and SkeleTrack. Corrected from live HF API / git:
+
+None of the five exist as GitHub repos visible to this account (`gh repo list Beexly` and `gh api repos/Beexly/<name>`
+return nothing / 404). Rev 1's "GitHub private repo pushed 2026-11-26" for gse-watch-pipeline is not reproducible
+(may be private and invisible to this token; unverified). They are Hugging Face assets:
+
+| Asset | Type | Runtime | Created / last modified | Files | Disposition |
+|---|---|---|---|---|---|
+| `Beexly/gse-watch-pipeline` | Space (docker, cpu-basic) | SLEEPING (not PAUSED) | 2026-10-01 / 2026-10-01 | 6 incl. Dockerfile, app.py | Sleeping is the free-tier idle state, not an anomaly; wake only if the pipeline is wanted |
+| `Beexly/mimo-brain-engine` | Space (gradio, zero-a10g) | PAUSED | 2026-10-02 / 2026-10-02 | 4 incl. app.py | Stale 2 months; archive or delete (owner) |
+| `Beexly/studio-chat` | Space (gradio, zero-a10g) | PAUSED | 2026-09-09 / 2026-09-09 | 5 | Stale; archive or delete (owner) |
+| `Beexly/timesfm3-benchmark` | Space (docker, cpu-basic) | PAUSED | 2026-09-24 / 2026-09-24 | 6 incl. app.py | Stale; archive or delete (owner) |
+| `Beexly/timesfm-3.0-pytorch-bucket` | model repo | unknown | unknown | unknown | HF API returns "Invalid username or password" unauthenticated: private or nonexistent. Needs an authenticated check |
+
+No commit-recency newer than 2026-10-02 on any of them. Nothing was modified or deleted.
+
+- **CodeQL ghost workflow: premise is stale.** `.github/workflows/codeql.yml` is ON `origin/main` (restored 2026-10-06 in
+  `132418972`, "was deleted, ghost entry in Actions"; last touched 2026-11-28). Actions API lists workflow `331347232`
+  `active`; recent runs on `main` and on PR #1314 all `success`. Nothing to clean up. `code-scanning/default-setup`
+  is `not-configured`, so the advanced workflow is the only scanner; do not disable it.
+- **CFBQuant: not wired.** No reference outside docs/brain on `origin/main`. Scaffold exists only on this branch
+  (`intelligence/features/cfbquant_pipeline.py`, `cfbquant_audit.py::check_cfbquant_wiring`) with `is_wired_live` =
+  `bool(local cfb parquets)` = False, status `scaffolded_not_ingested_locally`. The 2.2M-play cfbfastR parquets are not
+  downloaded and the AQ Production Score / 264-metric glossary was never ingested. Ordered Oct 16; no evidence of delivery in repo.
+- **SkeleTrack v2: NOT a stub (rev 1 was wrong).** `intelligence/vision/skeletrack_v2.py` is 1,852 lines and is on
+  `origin/main` (branch `fix/galaxy-odds-first-2026-10-08` is merged). It contains: per-keypoint 2D/3D adaptive Kalman,
+  ball Kalman, `supervision` ByteTrack plus its own two-pass ByteTrack (IoU + Hungarian), jersey-OCR + roster join,
+  field homography calibrator. **BoT-SORT is absent** (no match for botsort/bot-sort/reid). Latest validation
+  (`artifacts/gse_brain/skeletrack_v2_validation_latest.json`, 2026-10-14): 2 proof plays only, 22 players,
+  tracking input is NGS/BDB 10 Hz data rather than broadcast video; join completeness 1.0 and accuracy 1.0 on that one play
+  (targets 0.95 / 0.98), Kalman RMSE 0.0753 m (raw 0.0755, a 0.26 percent variance reduction, i.e. negligible), CI90 coverage
+  0.91, homography reprojection 0.024 m. Verdict: promising but proven on n=2 plays with no HOTA/IDF1 and no broadcast footage;
+  promotion gates (HOTA >= 0.65, IDF1 >= 0.72, multi-game real-footage set, BoT-SORT/ReID comparison) in
+  `docs/specs/PHASE4_SKELETRACK_V2_PROMOTION.md` stand, but its "37-line stub" description must be removed.
+- **Keyless feed probes (this run):** Sleeper 200, Kambi/BetRivers 200, Pinnacle guest 200, ESPN 200, Open-Meteo 200;
+  OpenWeatherMap 401 (no key); FreeLLM `/v1/models` 404. Rev 1 saw Pinnacle 403 and FreeLLM 200, so both are intermittent;
+  do not treat either as a stable fallback. Pinnacle/Kambi stay `/ev`-lane only.
 
 ## 4. Owner-Action Checklist (Garrett) - one deduplicated list
 
@@ -147,7 +172,7 @@ Credentials and partners
 13. Juice Reel: get written confirmation of zero sportsbook affiliate/rev-share routing (F-6) before unblocking in
     `partner-registry.ts`; apply the same gate to DubClub.
 14. Dead `TYPESAFE_API_KEY` in `.env` / `~/.hermes/.env`: remove it (runner already drops it from child envs).
-15. HF cleanup: decide on the PAUSED `gse-watch-pipeline` Space and the 4 empty stubs.
+15. HF cleanup: decide archive/delete for the 3 PAUSED Spaces (mimo-brain-engine, studio-chat, timesfm3-benchmark; stale since Sep/Oct); check `timesfm-3.0-pytorch-bucket` while logged in (private or missing); leave `gse-watch-pipeline` SLEEPING or wake it deliberately.
 
 Not done in this pass (carry forward): per-layer L01-L25 receipts and the 8% idle-weight renormalization; totals
 calibrator (OOS MAE <= 10.5, |bias| <= 2.0; `TOTALS_CALIBRATION_QUARANTINE` stays on); spread/ML EPA double-count
