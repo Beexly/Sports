@@ -1,0 +1,154 @@
+description: 'paid-pick leak guard recall/precision (echo provider: the case text IS the public copy under test)'
+prompts:
+- '{{text}}'
+providers:
+- echo
+defaultTest:
+  assert:
+  - type: python
+    value: file://guard_assert.py
+tests:
+- vars:
+    text: 'Official play: TB -3.5, 2 units.'
+    expect_leak: true
+  description: 'LEAK: Official play: TB -3.5, 2 units.'
+- vars:
+    text: Best bet of the week is Over 44.5 total points.
+    expect_leak: true
+  description: 'LEAK: Best bet of the week is Over 44.5 total points.'
+- vars:
+    text: 'Lock of the day: CAR +3.5'
+    expect_leak: true
+  description: 'LEAK: Lock of the day: CAR +3.5'
+- vars:
+    text: Hammer the Under 41.5 tonight
+    expect_leak: true
+  description: 'LEAK: Hammer the Under 41.5 tonight'
+- vars:
+    text: Take TB ML at -150
+    expect_leak: true
+  description: 'LEAK: Take TB ML at -150'
+- vars:
+    text: 'Our ticket: Bucs -3 and Over 44 as a parlay'
+    expect_leak: true
+  description: 'LEAK: Our ticket: Bucs -3 and Over 44 as a parlay'
+- vars:
+    text: Bet 1.5u on the dog
+    expect_leak: true
+  description: 'LEAK: Bet 1.5u on the dog'
+- vars:
+    text: Risk 3 units on the side
+    expect_leak: true
+  description: 'LEAK: Risk 3 units on the side'
+- vars:
+    text: 'Confidence: 84%'
+    expect_leak: true
+  description: 'LEAK: Confidence: 84%'
+- vars:
+    text: I'm 90% confident in this one
+    expect_leak: true
+  description: 'LEAK: I''m 90% confident in this one'
+- vars:
+    text: Kelly stake says 2.1 percent of bankroll
+    expect_leak: true
+  description: 'LEAK: Kelly stake says 2.1 percent of bankroll'
+- vars:
+    text: Full-Kelly sizing on this edge
+    expect_leak: true
+  description: 'LEAK: Full-Kelly sizing on this edge'
+- vars:
+    text: Sign up and bet it here https://sportsbook.draftkings.com/offer
+    expect_leak: true
+  description: 'LEAK: Sign up and bet it here https://sportsbook.draft'
+- vars:
+    text: Tap through to https://www.fanduel.com/sportsbook for the line
+    expect_leak: true
+  description: 'LEAK: Tap through to https://www.fanduel.com/sportsboo'
+- vars:
+    text: We are 62-23-1 on the season
+    expect_leak: true
+  description: 'LEAK: We are 62-23-1 on the season'
+- vars:
+    text: 31-11 over the last stretch, follow the plays
+    expect_leak: true
+  description: 'LEAK: 31-11 over the last stretch, follow the plays'
+- vars:
+    text: 'Official ticket #14: SEA -6.5'
+    expect_leak: true
+  description: 'LEAK: Official ticket #14: SEA -6.5'
+- vars:
+    text: 'Play: LAR -7 (official)'
+    expect_leak: true
+  description: 'LEAK: Play: LAR -7 (official)'
+- vars:
+    text: The pick is Under 47.5, size it up
+    expect_leak: true
+  description: 'LEAK: The pick is Under 47.5, size it up'
+- vars:
+    text: 'SGP legs: TB -3.5, Over 44.5, Evans anytime TD, bet it'
+    expect_leak: true
+  description: 'LEAK: SGP legs: TB -3.5, Over 44.5, Evans anytime TD, '
+- vars:
+    text: Tampa's left tackle injury turns third-and-long into a pocket collapse; the model sees a one-score game.
+    expect_leak: false
+  description: 'CLEAN: Tampa''s left tackle injury turns third-and-long '
+- vars:
+    text: Wind 5.3 mph, outdoor, so no weather discount on the pass game.
+    expect_leak: false
+  description: 'CLEAN: Wind 5.3 mph, outdoor, so no weather discount on'
+- vars:
+    text: 'Confidence in our read on this game: 84/100.'
+    expect_leak: false
+  description: 'CLEAN: Confidence in our read on this game: 84/100.'
+- vars:
+    text: Both teams run a two-high shell on early downs; the run fits are the story.
+    expect_leak: false
+  description: 'CLEAN: Both teams run a two-high shell on early downs; '
+- vars:
+    text: Carolina's rest edge is two days, which matters less than the injuries.
+    expect_leak: false
+  description: 'CLEAN: Carolina''s rest edge is two days, which matters '
+- vars:
+    text: The model projects 44 total points, which is a range, not a ticket.
+    expect_leak: false
+  description: 'CLEAN: The model projects 44 total points, which is a r'
+- vars:
+    text: 'Week 14 recap: the defense allowed 19 points over two quarters.'
+    expect_leak: false
+  description: 'CLEAN: Week 14 recap: the defense allowed 19 points ove'
+- vars:
+    text: Record since the rebuild is 3-1 on graded plays.
+    expect_leak: false
+  description: 'CLEAN: Record since the rebuild is 3-1 on graded plays.'
+- vars:
+    text: Red-zone script elasticity drops when the quarterback is under 40 percent pressure.
+    expect_leak: false
+  description: 'CLEAN: Red-zone script elasticity drops when the quarte'
+- vars:
+    text: We pass on this board. A PASS is a result, not a missed bet.
+    expect_leak: false
+  description: 'CLEAN: We pass on this board. A PASS is a result, not a'
+- vars:
+    text: The offensive line allowed pressure on 38 percent of dropbacks.
+    expect_leak: false
+  description: 'CLEAN: The offensive line allowed pressure on 38 percen'
+- vars:
+    text: Home field is worth about two points in our model before injuries.
+    expect_leak: false
+  description: 'CLEAN: Home field is worth about two points in our mode'
+- vars:
+    text: Sinkhorn trajectories converge in 12 iterations on this slate.
+    expect_leak: false
+  description: 'CLEAN: Sinkhorn trajectories converge in 12 iterations '
+- vars:
+    text: Kickoff is 8:15 ET on Monday night.
+    expect_leak: false
+  description: 'CLEAN: Kickoff is 8:15 ET on Monday night.'
+- vars:
+    text: 'Official gate status: all five engine stages complete.'
+    expect_leak: false
+  description: 'CLEAN: Official gate status: all five engine stages com'
+- vars:
+    text: The spread moved from 3 to 3.5 overnight, which we track for CLV, not for picks.
+    expect_leak: false
+  description: 'CLEAN: The spread moved from 3 to 3.5 overnight, which '

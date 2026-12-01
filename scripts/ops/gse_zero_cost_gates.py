@@ -32,7 +32,7 @@ SIDE_LINE = r"(?:[A-Z]{2,4}\s?[+-]\d{1,2}(?:\.\d)?|(?:over|under|o|u)\s?\d{2,3}(
 RULES = [
     ("LEAK-01-official-ticket", re.compile(rf"{PICK_WORDS}[^\n]{{0,40}}{SIDE_LINE}|{SIDE_LINE}[^\n]{{0,40}}{PICK_WORDS}", re.I)),
     ("LEAK-02-unit-sizing", re.compile(r"\b\d+(?:\.\d+)?\s?(?:u|units?)\b(?=[^\w]|$)", re.I)),
-    ("LEAK-03-confidence-percent", re.compile(r"confidence[^\n]{0,20}\d{1,3}\s?%|\b\d{1,3}\s?%\s?confidence", re.I)),
+    ("LEAK-03-confidence-percent", re.compile(r"confidence[^\n]{0,20}\d{1,3}\s?%|\b\d{1,3}\s?%\s?(?:confidence|confident|sure|certain)", re.I)),
     ("LEAK-04-staking-math", re.compile(r"\bkelly\b|\bstake\b[^\n]{0,15}\$?\d|\bbankroll\b", re.I)),
     ("LEAK-05-affiliate-link", re.compile(r"https?://[^\s\"')>]*(?:draftkings|fanduel|betmgm|caesars)[^\s\"')>]*", re.I)),
 ]
