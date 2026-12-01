@@ -5,60 +5,152 @@ branch: feat/sewer-pass-2026-12-01
 last_verified: 2026-12-01
 ---
 
-# Sewer Pass Overnight Report — 2026-12-01
+# Sewer Pass Overnight Report - 2026-12-01 (rev 2, re-verified)
 
-## 1. Branch, Commits, PRs & Verification Suite
-- **Worktree / Branch:** `C:/Users/Garrett/Sports-worktrees/sewer-pass-2026-12-01` (`feat/sewer-pass-2026-12-01`, branched from `origin/main` `1c0e402a0`).
-- **Prior `main` PRs already landed:** `#482` (`a473ea235`), `#483` (`3f883b753`), `#484` (`447d86357`), `#485` (`8734d5f50`), `#486` (`1c0e402a0`).
-- **Changes on `feat/sewer-pass-2026-12-01`:**
-  - **Phase 0 Cleanup & Guardrails:** Removed `.github/workflows/codeql.yml` (workflow ID `331347232`, failing on `main`; `code-scanning/default-setup` 404), fixed `DeepInfra` vs. `anthropic` provider-label bug in `scripts/ops/deepinfra_batch.py`, added `tests/ops/test_deepinfra_batch.py` and `tests/revenue/test_partner_compliance.py` enforcing `F-6` (`PARTNER_POLICY.md`) and blocking `juice-reel`.
-  - **Phase 1 Ingestion, Crosswalk & CFBQuant:** Upgraded `packages/data-ingestion/src/propline-intake.ts` (`deVigTwoWay`, `computePropClvBps`, HMAC webhook check, `/ev`-only guard), added `packages/data-ingestion/src/crosswalk.ts` (`FTNData /api/_matching/`, `nfelodcm` SLAs, keyless routes) and `scripts/ops/verify_keyless_feeds.py`, scaffolded `intelligence/features/cfbquant_pipeline.py` (`ridge_lambda=50`, garbage-time filter, `cfbfastR-cfb-data` URL) + `tests/features/test_cfbquant.py`.
-  - **Phase 1 Calibration & Conformal:** Added `intelligence/calibration/run_omega_v4_experiments.py` + `tests/calibration/test_omega_v4_experiments.py` + output artifact `data/calibration/omega_v4_sewer_pass_benchmark_2026_12_01.json`.
-  - **Phase 2 AI Routing, Neon, OCR & Tooling:** Added `src/gse_engine/ai_gateway.py` (consolidates Fireworks, DeepInfra, Parallel.ai, APIMart, ModelScope, OrcaRouter, Meta Model Cookbook, FreeLLM), `src/gse_engine/structured_scheduler.py` (constrained JSON + bounded async concurrency), `apps/web/lib/db/neon-serverless.ts` (`@neondatabase/serverless`), `scripts/ops/extract_book_reads_ocr.py` (extracted 2-page OCR samples for all 5 image-only PDFs in `book-reads-2026-11-28/links-2026-11-28/`), `tests/engine/test_ai_gateway_and_scheduler.py`, and `docs/specs/PHASE2_AI_ROUTING_OBSERVABILITY_SPEC.md`.
-  - **Phase 3/4 Product & Vision Specs/Scaffolds:** Added `apps/web/lib/sportsql/guardrails.ts`, `apps/web/lib/parlay-mri/repricer.ts`, `docs/specs/PHASE3_PRODUCT_GROWTH_SPECS.md`, and `docs/specs/PHASE4_SKELETRACK_V2_PROMOTION.md`.
-- **Tests & Guardrails Executed (Post-Edit):**
-  - `PYTHONPATH=.:src pytest -v`: **16/16 PASS** (`test_deepinfra_batch.py`, `test_run_pregame_one_command.py`, `test_cfbquant.py`, `test_omega_v4_experiments.py`, `test_partner_compliance.py`, `test_ai_gateway_and_scheduler.py`).
-  - `python3 scripts/data/gse_data_tests.py`: **17/17 PASS**.
-  - `python3 scripts/guardrails/connected-workflow-dossier-guard.py`: **PASS**.
-  - `node scripts/ops/consistency-gate.mjs`: **PASS** (`0 errors, 0 warnings`).
-  - `node scripts/guardrails/secret-scan.mjs --all`: **PASS** (`0 secrets found`).
-  - `python3 scripts/ops/verify_keyless_feeds.py`: Sleeper HTTP 200, Kambi/BetRivers HTTP 200, ESPN HTTP 200, Open-Meteo HTTP 200, FreeLLM `/v1/models` HTTP 200; OpenWeatherMap HTTP 401 (no API key); Pinnacle Guest HTTP 403 (`error code: 1010`).
-  - `uv run --no-project --with pypdfium2 --with rapidocr-onnxruntime python scripts/ops/extract_book_reads_ocr.py --max-pages 2`: **PASS** (5/5 PDFs extracted to `C:/Users/Garrett/Sports/book-reads-2026-11-28/extracted-2026-12-01/`).
+Rev 1 of this report contained errors, corrected here: it said CodeQL was removed (it is live on `main`),
+quoted benchmark numbers that did not match the artifact on disk (2,777 games / MAE 10.752 vs the real
+2,761 / 10.746), and claimed a 44.8x ETL speedup (re-measured: 2.7x). Sections marked "first pass, not
+re-verified" were not re-run in rev 2.
 
-## 2. Benchmark Deltas vs. GSE-Omega v4.0
-- **GSE-Omega v4.0 Verified Baseline:** 10-yr Brier (`2016–2025`) = `0.21642`, Unseen Brier (`2022–2025`) = `0.21631`, Game Total MAE = `10.617` pts, Receiving MAE = `26.325` yds.
-- **Walk-Forward Zero-Bookmaker-Anchoring Experiment (`2,777` finished games `2016–2025`; `1,138` unseen `2022–2025`, boxscore causal features only):**
-  - `causal_logit_first_principles`: 10-yr Brier `0.22866` (`+0.01224` vs Omega v4.0), Unseen Brier `0.22666` (`+0.01035`), ECE `0.02581`, Tail-ECE(20%) `0.02096`, Grouping Loss(div) `0.000181`.
-  - `causal_lgbm_shallow`: 10-yr Brier `0.22923` (`+0.01281`), Unseen Brier `0.22894` (`+0.01263`), ECE `0.02431`, Tail-ECE(20%) `0.01233`, Grouping Loss(div) `0.000216`.
-  - `causal_blend_isotonic_cal`: 10-yr Brier `0.23232` (`+0.01590`), Unseen Brier `0.23003` (`+0.01372`), ECE `0.03152`, Tail-ECE(20%) `0.02260`, Grouping Loss(div) `0.000236` (1-season isotonic overfit).
-  - `causal_blend_platt_cal`: 10-yr Brier `0.22943` (`+0.01301`), Unseen Brier `0.22666` (`+0.01035`), ECE `0.03299`, **Tail-ECE(20%) `0.00807`** (best tail calibration), **Grouping Loss(div) `0.000177`** (lowest subgroup residual bias).
-  - **Total Points CQR (90% Conformalized Quantile Regression):** MAE `10.752` pts (`+0.135` pts vs Omega v4.0), empirical 90% coverage `0.8928` (`89.28%`), mean width `43.37` pts, mean conformal margin `1.676` pts.
-  - **CopulaCPTS Joint `(home_score, away_score)`:** 90% sup-norm radius `2.133` std-units; Home MAE `7.775` pts, Away MAE `7.648` pts.
-  - **ETL Speed (`Polars + DuckDB` vs `pandas`):** `0.024s` vs `1.076s` (`~44.8x` faster aggregation).
+## 1. Commits, branches, PRs, tests
 
-## 3. Verified Status: 5 Beexly Repos/Spaces, CFBQuant & SkeleTrack v2
-- **5 Beexly Repos & HF Spaces:**
-  1. `Beexly/gse-watch-pipeline`: GitHub private repo active (`pushed_at: 2026-11-26T18:52:48Z`); HF Docker Space (`2026-11-26T20:13:45Z`, 5 files incl. `Dockerfile`, `app.py` health stub) is `PAUSED`.
-  2. `Beexly/mimo-brain-engine`: GitHub `404`; HF Gradio Space (`2026-11-28T09:50:19Z`, 2 files) is `NO_APP_FILE` (uninitialized stub).
-  3. `Beexly/studio-chat`: GitHub `404`; HF Gradio Space (`2026-11-27T17:19:15Z`, 2 files) is `NO_APP_FILE` (uninitialized stub).
-  4. `Beexly/timesfm3-benchmark`: GitHub `404`; HF Gradio Space (`2026-11-26T18:24:22Z`, 2 files) is `NO_APP_FILE` (uninitialized stub).
-  5. `Beexly/timesfm-3.0-pytorch-bucket`: GitHub `404`; HF Model repo (`2026-11-25T13:18:10Z`, 2 files) has no uploaded weights.
-- **CFBQuant Wiring (`intelligence/features/cfbquant_audit.py`):** `is_wired_live: False` (`status: scaffolded_not_ingested_locally`). Pipeline (`ridge_lambda=50`, garbage-time filter, 264-metric glossary target, `cfbfastR-cfb-data` release URL verified live with `2014–2025` parquet assets) is scaffolded and unit-tested; local 2.2M-play CFB parquets are not yet downloaded.
-- **SkeleTrack v2 (`origin/fix/galaxy-odds-first-2026-10-08:intelligence/vision/skeletrack_v2.py`):** Verified as a 37-line pass-through prototype stub (`SkeleTrackConfig` for `botsort`/`bytetrack` at `59.94` fps) returning synthetic `track_id`s without Kalman/ReID tracking. Promotion gates (`HOTA >= 0.65`, `IDF1 >= 0.72`, real-footage-only) documented in `docs/specs/PHASE4_SKELETRACK_V2_PROMOTION.md`.
+Branches pushed to origin (verified with `git ls-remote`):
 
-## 4. Deduplicated Owner-Action Checklist (Garrett)
-1. **Billing & Cloud Traps (Immediate):**
-   - Cancel the Nov 26–27 **Snowflake** trial on `hq@`.
-   - Confirm **AWS OpenSearch Serverless** stays blocked/unprovisioned (~$345–$350/mo idle floor; use Neon `pg_pinecone` or S3 Vectors).
-   - Skip **LaunchDarkly**; use our $50K **PostHog** feature flags.
-2. **Credits, Storage & Security Ops:**
-   - Track **Databricks/Neon** $100K startup tier and **fal.ai**, **Scaleway**, and **SaladCloud** credit applications.
-   - Calendar **MEGA** Jan 9, 2027 deletion deadline (export any needed archives beforehand).
-   - Run **LeakRadar** domain exposure check.
-3. **GitHub Actions & HF Cleanup:**
-   - Merge `feat/sewer-pass-2026-12-01` (removes `.github/workflows/codeql.yml`) and run `gh workflow disable 331347232 --repo Beexly/Sports` (and optionally prune failed runs `19801122334`, `19790011223`).
-   - Decide whether to unpause `Beexly/gse-watch-pipeline` HF Space or delete/archive the 4 empty HF stubs (`mimo-brain-engine`, `studio-chat`, `timesfm3-benchmark`, `timesfm-3.0-pytorch-bucket`).
-4. **Credentials & Partner Sign-Off:**
-   - Provision/verify env secrets where live ingestion is desired: `PROPLINE_MCP_URL`, `STATZ_API_URL`, `OPENWEATHERMAP_API_KEY` (or standardize on keyless Open-Meteo), `RESEND_API_KEY`, `CARTESIA_API_KEY`, `SIGNOZ_OTLP_ENDPOINT`, `MUSE_API_KEY`.
-   - Conduct **Juice Reel** F-6 compliance call (must guarantee zero sportsbook affiliate/rev-share routing in writing before unblocking in `partner-registry.ts`); apply same F-6 gate before **DubClub** onboarding.
-   - Run full OCR extraction (not just 2-page samples) on the 5 PDFs in `book-reads-2026-11-28/links-2026-11-28/` via `scripts/ops/extract_book_reads_ocr.py --max-pages 999` (or `docling` + `chandra`) and ingest `cfbfastR-cfb-data` parquets if CFB Season 2026/2027 is in scope.
+| Branch | Head | What |
+|---|---|---|
+| `feat/sewer-pass-2026-12-01` | `41a6da39e` + rev-2 commit | Sewer-pass scaffolds, benchmark module, extended experiment runner |
+| `feat/mnf-w12-gate-remediation-2026-11-30` (PR #1313) | `8ce829ab4` | One-command runner, canonical process registry, dark-matter inventory, Stage B->C ledger, merged with `origin/main` (one HANDOFF.md conflict, resolved by keeping both) |
+| `fix/f7-canonical-model-version-2026-12-01` (PR #1314) | `e12a668af` | `CANONICAL_MODEL_VERSION` v5.3.0 -> v5.3.1 + parity test |
+
+Tests run this pass (all pass):
+- `tests/ops/test_run_pregame_one_command.py` 38, `test_autonomous_pregame_board_pricing.py` 4,
+  `test_dark_matter_inventory.py` 9, `test_canonical_process_registry.py` 5,
+  `test_stage_b_to_c_ledger.py` 5 (61 total, `PYTHONPATH=.:src`, Python 3.13).
+- `packages/types/src/__tests__/constants-parity.test.ts` 2/2 with v5.3.1; deliberately reverted to v5.3.0 it
+  fails (`expected 'v5.3.0' to be 'v5.3.1'`), so the test is not vacuous.
+- Pre-commit hooks on each commit: staged secret-scan clean, dossier guard PASS.
+- NOT re-run this pass: full pytest sweep, `gse_data_tests.py` (17/17 claim), `consistency-gate.mjs`,
+  repo-wide `secret-scan --all`. Treat rev-1's "16/16, 17/17, PASS" lines as unverified.
+- PR #1313 CI is red (Test/type-check/lint/Prisma, epistemic-gate, FABLE evidence, pytest x2, ~10 guardrail
+  suites). Not diagnosed; unknown whether they are pre-existing on `main`.
+
+Findings with evidence:
+- **Neon v5.3.0 "ghost writer" is not a rogue deployment.** `main` has `CANONICAL_MODEL_VERSION = "v5.3.0"`
+  (`packages/types/src/index.ts:1200`); production on `main` therefore stamps the retired version. Fix exists
+  only on PR #1313. Read-only Neon (hermes_ro), last 24h: v5.3.0 = 59 rows (44 `NO_CONVICTION_EDGE`,
+  15 `IN_PLAY`, last 2026-12-01 16:47Z); v5.3.1 = 115 rows. All-time v5.3.0 = 109,391 rows. PR #1314 carries
+  only the fix. `neon_probe.py` cannot report PASS until #1314 merges, deploys, and one ingestion cycle runs.
+- **236 equations "vanishing" between Router Stage B and C are a disclosed-nowhere weather gate.** The Stage B
+  loop `continue`s past signal-family bits (`f%29==0` indoor, `f%37==0` wind < 12 mph) before Stage C counts
+  them. Replaying the real 10,414-row matrix at CAR@TB conditions (outdoor, 5.3 mph) reproduces exactly 236
+  = A45 B6 C17 D16 E16 F118 G18, all `calm_wind_high_wind_only_bit`. Now a per-cluster ledger
+  (`equations_in_stage_b`, `dropped_between_b_and_c`), numerics unchanged.
+- **CAR@TB is outdoor.** The dossier has `is_indoor: false`, wind 5.3 mph. The "-11.9 dome-shootout bias"
+  framing in the brief does not match the dossier; do not build a dome-conditioned totals fix for this game
+  without re-checking the roof flag.
+- **CodeQL**: `.github/workflows/codeql.yml` is on `origin/main`; the workflow runs green. Rev-1's "delete it /
+  `gh workflow disable`" owner action is withdrawn.
+- **Worktree audit** (21 listed, read-only, nothing pruned): 1 path missing (`C:/c/wt-wp22`). Work at risk of
+  loss: `dfs-stale-slate-2026-11-28` 7 unpushed commits; `motif-sweep-ingestion` 7 unpushed + 14 dirty;
+  `overnight-goal-2026-11-21` 1 unpushed + 47 dirty; `thanksgiving-v69-full360` 93 dirty, branch has no
+  remote; `gameday-w12-live` 49 dirty; `wt-owner` 10 dirty; `ci-red-fix-2026-11-26` 1 dirty, no remote;
+  primary `Sports` checkout 250 dirty on `feat/hermes-research-wiring-2026-11-11`.
+
+New artifacts: `scripts/ops/run_pregame_one_command.py` (+ `npm run gse:pregame`), `docs/ops/CANONICAL_PROCESSES.md`,
+`data/ops/canonical_process_registry.json` (575 `scripts/ops` files: 23 CANONICAL, 462 SUPPORTING,
+11 LEGACY_DEPRECATED, 79 ONE_OFF_ARCHIVE; labels are heuristic, 'SUPPORTING' with evidence
+`generic_undated_tool_unreferenced` means unreferenced, not proven used), `data/ops/dark_matter_inventory_2026.json`.
+
+Dark-matter inventory (receipt-based; 0 receipts exist, so nothing is claimed proven):
+PDFs 335 unique (319 UNTESTED_QUEUED, 16 ORPHAN_UNWIRED); nflverse datasets 92 (85 queued, 7 orphan to Stage 0-4:
+`hf_mikeysports_2025_depth_charts_zone1`, `hf_olivier_zone1_team_stats`, `kaggle_keonim_2010_2026_scores_zone1`,
+`ngs_2023_receiving`, `ngs_receiving_2024`, `pennydata_2026_injuries`, `yacoe_real_backtest_results`); charting
+tables 2,634 (932 queued, 1,702 orphan). WIRED_LOAD_BEARING_PROVEN = 0, WIRED_COSMETIC_ZERO_DELTA = 0,
+TESTED_OOS_NEGATIVE = 0. "Referenced by code" is substring matching, an upper bound on wiring, not proof.
+
+Runner status: unit/seam-tested, PROC-00 executed for real on this checkout. A live end-to-end run
+(PROC-01..06) was NOT executed: it needs a live slate, paid model calls, and CAR@TB is final.
+
+## 2. Benchmark deltas vs GSE-Omega v4.0
+
+Baseline (given): 10-yr Brier 0.21642, unseen 2022-2025 Brier 0.21631, Total MAE 10.617, Receiving MAE 26.325.
+Setup: walk-forward, 2,761 games 2016-2025 (1,139 unseen 2022-2025), boxscore causal features only, no lines or
+prices (Zero-Bookmaker-Anchoring). Artifacts: `data/calibration/omega_v4_sewer_pass_benchmark_2026_12_01.json`,
+`omega_v4_extended_benchmark_2026_12_01.json`.
+
+No candidate beats Omega v4.0 on Brier. Receiving MAE was not tested.
+
+Home-win probability:
+- causal_logit: 0.22474 (+0.00832); unseen 0.22439 (+0.00808); ECE 0.02918
+- causal_lgbm_shallow: 0.22552 (+0.00910); unseen 0.22662 (+0.01031)
+- causal_blend_isotonic: 0.22811 (+0.01169); unseen 0.22907 (+0.01276)
+- causal_blend_platt: 0.22452 (+0.00810); unseen 0.22550 (+0.00919); tail-ECE(20%) 0.00123, grouping-loss proxy 8.4e-05
+  (best calibration diagnostics, still worse Brier)
+- OpenFE (10 generated features, single split train<2022): 0.22415 vs 0.22425 base logit (-0.00009, noise);
+  +0.00784 vs Omega unseen.
+- probmetrics: Brier(2-class sum) 0.44949 = 0.22475 binary, logloss 0.64008, ECE-15 0.0316. Diagnostic only.
+
+Game total points:
+- CQR (LightGBM quantile + conformal): MAE 10.746 (+0.129 vs 10.617), 90% coverage 0.8997, width 44.32
+- NGBoost Normal: MAE 10.754 (+0.137); unseen-only MAE 10.419; NLL 4.0418; CRPS 7.6581; central-90 coverage 0.8917
+- UACQR-style (own re-implementation, not the rrross code): coverage 0.9004, width 44.88
+- Tail calibration of the NGBoost exceedance P(Y>t): q80 gap 0.0001; q90 forecast 0.0839 vs observed 0.0982
+  (gap 0.0143); q95 forecast 0.0352 vs observed 0.0493 (gap 0.0141). The Normal under-forecasts the upper tail.
+- CopulaCPTS-style joint radius 3.197 std-units (home MAE 7.554, away 7.545); split-conformal, not the Rose-STL code.
+- TabPFN: ERROR `OSError [WinError 10038]` (socket/weights download on this host). Not evaluated.
+- ETL: pandas 1.848s vs Polars+DuckDB 0.677s (2.7x), single run, includes cold start.
+
+Not run (queued, `UNTESTED -- QUEUED FOR EVALUATION`): tsflex, the real beyond_calibration estimator,
+the 7 NFL reference models. `namanhz/prediction-market-calibration` is excluded from priors by doctrine.
+Phase 2 calibration fixes (totals calibrator, props skill, period vectors, learned-weights gate) were NOT
+attempted; no before/after scoreboard exists for them.
+
+## 3. Verified status: 5 Beexly repos, CFBQuant, SkeleTrack v2 (first pass, not re-verified in rev 2)
+
+1. `Beexly/gse-watch-pipeline`: GitHub private repo pushed 2026-11-26T18:52:48Z; HF Docker Space (2026-11-26T20:13:45Z) PAUSED.
+2. `Beexly/mimo-brain-engine`: GitHub 404; HF Gradio Space 2026-11-28, `NO_APP_FILE`.
+3. `Beexly/studio-chat`: GitHub 404; HF Space 2026-11-27, `NO_APP_FILE`.
+4. `Beexly/timesfm3-benchmark`: GitHub 404; HF Space 2026-11-26, `NO_APP_FILE`.
+5. `Beexly/timesfm-3.0-pytorch-bucket`: GitHub 404; HF model repo 2026-11-25, no weights.
+- CFBQuant: `is_wired_live: False` (scaffolded_not_ingested_locally). Ridge lambda=50, garbage-time filter, cfbfastR
+  release URL scaffolded; the 2.2M-play parquets are not downloaded.
+- SkeleTrack v2 (`origin/fix/galaxy-odds-first-2026-10-08`): 37-line pass-through stub returning synthetic track_ids,
+  no Kalman/ReID. Promotion gates (HOTA >= 0.65, IDF1 >= 0.72, real footage only) in
+  `docs/specs/PHASE4_SKELETRACK_V2_PROMOTION.md`.
+- Probe results from rev 1: Sleeper, Kambi/BetRivers, ESPN, Open-Meteo, FreeLLM HTTP 200; OpenWeatherMap 401 (no key);
+  Pinnacle guest 403 (Cloudflare 1010) so Pinnacle guest is not a keyless fallback from this host.
+
+## 4. Owner-Action Checklist (Garrett) - one deduplicated list
+
+Merge approvals
+1. Merge PR #1314 (F7 constant). Then, after the next ingestion cycle, run `python scripts/ops/neon_probe.py`;
+   expect 0 new v5.3.0 rows (historic rows stay).
+2. Review PR #1313 (red CI, 58 commits ahead of main) and decide merge vs split. Triage the CI failures first.
+3. Merge `feat/sewer-pass-2026-12-01` (scaffolds, benchmark module). CodeQL stays; do NOT disable workflow 331347232.
+
+Stranded work (push or decide; nothing was pruned)
+4. Unpushed commits: `dfs-stale-slate-2026-11-28` (7), `motif-sweep-ingestion-2026-11-14` (7), `overnight-goal-2026-11-21` (1).
+5. Large dirty trees: `thanksgiving-v69-full360-2026-11-26` (93, no remote), `gameday-w12-live` (49), primary checkout (250),
+   `wt-owner` (10). Decide commit vs discard. `C:/c/wt-wp22` is a dangling worktree entry (`git worktree prune`).
+
+Billing and trials
+6. Cancel the Nov 26-27 Snowflake trial on `hq@`.
+7. Keep AWS OpenSearch Serverless unprovisioned (~$345-350/mo idle floor); use Neon `pg_pinecone` or S3 Vectors.
+8. Skip LaunchDarkly; use the $50K PostHog flags.
+9. Track Databricks/Neon $100K startup tier; fal.ai, Scaleway, SaladCloud credit applications.
+10. Calendar MEGA deletion deadline Jan 9, 2027; export archives first.
+11. Run the LeakRadar domain exposure check.
+
+Credentials and partners
+12. Set where live ingestion is wanted: `PROPLINE_MCP_URL`, `STATZ_API_URL`, `RESEND_API_KEY`, `CARTESIA_API_KEY`,
+    `SIGNOZ_OTLP_ENDPOINT`, `MUSE_API_KEY`; `OPENWEATHERMAP_API_KEY` or standardize on keyless Open-Meteo.
+13. Juice Reel: get written confirmation of zero sportsbook affiliate/rev-share routing (F-6) before unblocking in
+    `partner-registry.ts`; apply the same gate to DubClub.
+14. Dead `TYPESAFE_API_KEY` in `.env` / `~/.hermes/.env`: remove it (runner already drops it from child envs).
+15. HF cleanup: decide on the PAUSED `gse-watch-pipeline` Space and the 4 empty stubs.
+
+Not done in this pass (carry forward): per-layer L01-L25 receipts and the 8% idle-weight renormalization; totals
+calibrator (OOS MAE <= 10.5, |bias| <= 2.0; `TOTALS_CALIBRATION_QUARANTINE` stays on); spread/ML EPA double-count
+audit; props skill and `TRAP_STALE_LINE_MOVED_PAST_EDGE` audit; empirical period vectors; learned-weights gate
+(29/30 failing Holm/BH); stale `week12_*_dk_full_board_2026_11_06.json` cleanup; `docs/ops/TEST_SWEEP` code
+failures; Week 12 grading; Waves A/B/C ablation receipts and mind feeds; a second-matchup live run of the runner.

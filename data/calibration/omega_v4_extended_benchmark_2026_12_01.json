@@ -1,0 +1,114 @@
+{
+  "baseline_omega_v4": {
+    "ten_year_brier_2016_2025": 0.21642,
+    "unseen_brier_2022_2025": 0.21631,
+    "game_total_mae_pts": 10.617,
+    "receiving_mae_yds": 26.325
+  },
+  "n_games": 7276,
+  "zero_bookmaker_anchoring_verified": true,
+  "features": [
+    "h_pf",
+    "h_pa",
+    "h_diff",
+    "h_wr",
+    "a_pf",
+    "a_pa",
+    "a_diff",
+    "a_wr",
+    "diff_gap",
+    "expected_total_raw",
+    "rest_diff",
+    "rest_adv_flag",
+    "div_game",
+    "is_dome",
+    "wind",
+    "temp_dev"
+  ],
+  "uacqr_style": {
+    "status": "OK",
+    "n": 2761,
+    "cov90": 0.9004,
+    "mean_width": 44.88,
+    "note": "UACQR-style re-implementation (bagged quantiles, sigma-scaled conformal margin); baseline CQR in run_omega_v4_experiments"
+  },
+  "tabpfn": {
+    "status": "ERROR",
+    "error": "OSError: [WinError 10038] An operation was attempted on something that is not a socket",
+    "trace_tail": "\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Garrett\\AppData\\Local\\hermes\\cache\\scratch\\venv_sp\\Lib\\site-packages\\tabpfn\\browser_auth.py\", line 382, in _poll_for_token\n    ready, _, _ = select.select([sys.stdin], [], [], 0.5)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [WinError 10038] An operation was attempted on something that is not a socket\n"
+  },
+  "openfe": {
+    "status": "OK",
+    "scope": "single split train<2022, test 2022-2025",
+    "n_generated_kept": 10,
+    "brier_base_logit": 0.22425,
+    "brier_with_openfe": 0.22415,
+    "delta": -9e-05,
+    "delta_vs_omega_unseen": 0.00784,
+    "top_formulas": [
+      "GroupByThenRank(diff_gap,rest_diff)",
+      "(h_wr*diff_gap)",
+      "(a_pf-diff_gap)"
+    ]
+  },
+  "ngboost": {
+    "status": "OK",
+    "n": 2761,
+    "mae_pts": 10.754,
+    "mae_unseen": 10.419,
+    "delta_vs_omega_total_mae": 0.137,
+    "nll": 4.0418,
+    "crps": 7.6581,
+    "cov90_central": 0.8917,
+    "mean_width90": 43.35
+  },
+  "tail_calibration": {
+    "status": "OK",
+    "method": "marginal tail calibration of NGBoost Normal exceedance P(Y>t)",
+    "rows": [
+      {
+        "empirical_quantile": 0.8,
+        "threshold_pts": 57.0,
+        "mean_forecast_exceedance": 0.1915,
+        "observed_exceedance": 0.1916,
+        "abs_gap": 0.0001
+      },
+      {
+        "empirical_quantile": 0.9,
+        "threshold_pts": 64.0,
+        "mean_forecast_exceedance": 0.0839,
+        "observed_exceedance": 0.0982,
+        "abs_gap": 0.0143
+      },
+      {
+        "empirical_quantile": 0.95,
+        "threshold_pts": 70.0,
+        "mean_forecast_exceedance": 0.0352,
+        "observed_exceedance": 0.0493,
+        "abs_gap": 0.0141
+      }
+    ]
+  },
+  "base_artifact_models": [
+    "causal_logit_first_principles",
+    "causal_lgbm_shallow",
+    "causal_blend_isotonic_cal",
+    "causal_blend_platt_cal"
+  ],
+  "probmetrics": {
+    "status": "OK",
+    "metrics": {
+      "brier": 0.44949,
+      "logloss": 0.64008,
+      "ece-15": 0.0316,
+      "refinement_logloss_ts-mix_all": 0.64008
+    }
+  },
+  "not_run": {
+    "tsflex": "UNTESTED -- QUEUED FOR EVALUATION (rolling team-series features; needs per-team time index not built here)",
+    "beyond_calibration (aperezlebel)": "grouping-loss PROXY only (compute_grouping_loss_proxy); the repo's estimator not run",
+    "prediction-market-calibration (namanhz)": "not applicable to model priors; market prices are /ev-lane only (Zero-Bookmaker-Anchoring)",
+    "CopulaCPTS": "run in run_omega_v4_experiments as a split-conformal joint radius; not the Rose-STL-Lab code",
+    "nfl_reference_models": "UNTESTED -- QUEUED: anytime-td, rest-advantage, dpi, expected_points, fourth_down_risk, snapshift, nflstepturn"
+  }
+}

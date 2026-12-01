@@ -1,0 +1,71 @@
+{
+  "baseline_omega_v4": {
+    "ten_year_brier_2016_2025": 0.21642,
+    "unseen_brier_2022_2025": 0.21631,
+    "game_total_mae_pts": 10.617,
+    "receiving_mae_yds": 26.325
+  },
+  "sample_counts": {
+    "games_2016_2025": 2761,
+    "games_2022_2025_unseen": 1139
+  },
+  "etl_timing_sec": {
+    "pandas_read_csv": 1.342,
+    "polars_duckdb_agg": 0.587
+  },
+  "probability_benchmarks": [
+    {
+      "model": "causal_logit_first_principles",
+      "brier_10yr": 0.22474,
+      "delta_vs_omega_10yr": 0.00832,
+      "brier_unseen_2022_2025": 0.22439,
+      "delta_vs_omega_unseen": 0.00808,
+      "ece_10bin": 0.02918,
+      "tail_ece_20pct": 0.01424,
+      "grouping_loss_div": 0.00054
+    },
+    {
+      "model": "causal_lgbm_shallow",
+      "brier_10yr": 0.22552,
+      "delta_vs_omega_10yr": 0.0091,
+      "brier_unseen_2022_2025": 0.22662,
+      "delta_vs_omega_unseen": 0.01031,
+      "ece_10bin": 0.02205,
+      "tail_ece_20pct": 0.00776,
+      "grouping_loss_div": 0.000412
+    },
+    {
+      "model": "causal_blend_isotonic_cal",
+      "brier_10yr": 0.22811,
+      "delta_vs_omega_10yr": 0.01169,
+      "brier_unseen_2022_2025": 0.22907,
+      "delta_vs_omega_unseen": 0.01276,
+      "ece_10bin": 0.03398,
+      "tail_ece_20pct": 0.0298,
+      "grouping_loss_div": 0.000107
+    },
+    {
+      "model": "causal_blend_platt_cal",
+      "brier_10yr": 0.22452,
+      "delta_vs_omega_10yr": 0.0081,
+      "brier_unseen_2022_2025": 0.2255,
+      "delta_vs_omega_unseen": 0.00919,
+      "ece_10bin": 0.0163,
+      "tail_ece_20pct": 0.00123,
+      "grouping_loss_div": 8.4e-05
+    }
+  ],
+  "total_points_cqr": {
+    "mae_pts": 10.746,
+    "delta_vs_omega_total_mae": 0.129,
+    "cqr_90pct_empirical_coverage": 0.8997,
+    "cqr_90pct_mean_width_pts": 44.32,
+    "mean_cqr_conformal_margin_pts": -0.067
+  },
+  "copula_cpts_joint_scores": {
+    "mean_90pct_sup_norm_radius": 3.197,
+    "home_score_mae": 7.554,
+    "away_score_mae": 7.545
+  },
+  "zero_bookmaker_anchoring_verified": true
+}
