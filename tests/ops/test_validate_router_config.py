@@ -52,3 +52,11 @@ def test_headroom_json_compaction_saves_bytes_and_preserves_rows(tmp_path: Path)
     assert res["files_benchmarked"] == 1
     assert res["total_compressed_bytes"] < res["total_raw_bytes"]
     assert res["overall_reduction_pct"] > 20.0
+    comp = hcb.compact_json_payload(sample)
+    assert "empty" not in comp and "blank" not in comp
+    rec = comp["records"]
+    assert rec["_cols"] == ["epa", "team"]
+    assert len(rec["_rows"]) == 4
+    reconstructed = [dict(zip(rec["_cols"], r)) for r in rec["_rows"]]
+    assert [x["team"] for x in reconstructed] == ["CAR", "TB", "KC", "DET"]
+    assert [x["epa"] for x in reconstructed] == [0.14, 0.08, 0.21, 0.19]
