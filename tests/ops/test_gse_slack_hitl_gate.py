@@ -100,28 +100,23 @@ def test_cli_main_dry_run_and_live_telegram_mock(monkeypatch, capsys):
 
     posted: list[tuple[str, dict]] = []
 
-    class _TgHandler(http.server.BaseHTTPRequestHandler):
-        def log_message(self, format, *args):
-            return
+    class _FakeResp:
+        status = 200
 
-        def do_POST(self):
-            n = int(self.headers.get("Content-Length", "0"))
-            posted.append((self.path, json.loads(self.rfile.read(n).decode("utf-8"))))
-            self.send_response(200)
-            self.end_headers()
-            self.wfile.write(b'{"ok":true}')
+        def __enter__(self):
+            return self
 
-    srv = http.server.HTTPServer(("127.0.0.1", 0), _TgHandler)
-    port = srv.server_address[1]
-    t = threading.Thread(target=srv.serve_forever, daemon=True)
-    t.start()
-    try:
-        monkeypatch.setattr(gate, "_post_json", lambda url, payload: posted.append((url, payload)) or (200, "ok"))
-        monkeypatch.setenv("GSE_TELEGRAM_BOT_TOKEN", "bot-test-tok")
-        monkeypatch.setenv("GSE_TELEGRAM_CHAT_ID", "9999")
-        res = gate.send_hitl_alert("TG Test", "Live Telegram route", dry_run=False)
-        assert res["channels"] == [{"channel": "telegram", "status": 200}]
-        assert posted[0][0].startswith("https://api.telegram.org/botbot-test-tok/")
-        assert posted[0][1]["chat_id"] == "9999"
-    finally:
-        srv.shutdown()
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(
+        gate.urllib.request,
+        "urlopen",
+        lambda req, timeout=10: posted.append((req.full_url, json.loads(req.data.decode("utf-8")))) or _FakeResp(),
+    )
+    monkeypatch.setenv("GSE_TELEGRAM_BOT_TOKEN", "bot-test-tok")
+    monkeypatch.setenv("GSE_TELEGRAM_CHAT_ID", "9999")
+    res = gate.send_hitl_alert("TG Test", "Live Telegram route", dry_run=False)
+    assert res["channels"] == [{"channel": "telegram", "status": 200}]
+    assert posted[0][0].startswith("https://api.telegram.org/botbot-test-tok/")
+    assert posted[0][1]["chat_id"] == "9999"
