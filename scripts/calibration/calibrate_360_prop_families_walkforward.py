@@ -146,6 +146,16 @@ _FAMILY_ALIASES: dict[str, str] = {
     "longest passing completion": "longest_comp",
     "longest_rec": "longest_rec",
     "longest reception": "longest_rec",
+    "field_goal_made": "fg_made",
+    "total field goals made (incl. overtime)": "fg_made",
+    "total field goals made": "fg_made",
+    "extra_point_made": "xp_made",
+    "pat_made": "xp_made",
+    "total extra points made (incl. overtime)": "xp_made",
+    "total extra points made": "xp_made",
+    "kicking_points": "kicking_points",
+    "total kicking points (incl. overtime)": "kicking_points",
+    "total kicking points": "kicking_points",
     "longest_rush": "longest_rush",
     "longest rush": "longest_rush",
     "rec_yds_1q": "1q_rec_yds",
@@ -486,6 +496,46 @@ def _extract_family_tables(
     for fam in ("receiving_yards", "receptions", "longest_rec", "1q_rec_yds"):
         tables[fam] = _attach_ctx(rc_grp, fam)
     tables["anytime_td"] = _attach_ctx(atd_comb, "anytime_td")
+
+    # Kickers. These three families were absent, so family_prior() short-circuited to
+    # n=0 and every kicker prop surfaced as "no walk-forward head" - which read like a
+    # data wall but was a wiring gap. pbp already carries every field goal and extra
+    # point, so no extra ingestion is needed. Kicking points is 3*FG + XP by rule.
+    if {"field_goal_attempt", "extra_point_attempt", "kicker_player_name"} <= has_cols:
+        kick_records: list[dict[str, Any]] = []
+        att_mask = (
+            pd.to_numeric(df["field_goal_attempt"], errors="coerce").fillna(0).astype(bool)
+            | pd.to_numeric(df["extra_point_attempt"], errors="coerce").fillna(0).astype(bool)
+        )
+        for r in df[att_mask].itertuples(index=False):
+            pnm = getattr(r, "kicker_player_name", None)
+            if not isinstance(pnm, str) or not pnm:
+                continue
+            fg_made = 1.0 if (getattr(r, "field_goal_attempt", 0) or 0) and getattr(r, "field_goal_result", "") == "made" else 0.0
+            xp_made = 1.0 if (getattr(r, "extra_point_attempt", 0) or 0) and getattr(r, "extra_point_result", "") == "good" else 0.0
+            kick_records.append({
+                "season": int(r.season),
+                "week": int(r.week),
+                "game_id": r.game_id,
+                "posteam": norm_team(r.posteam),
+                "defteam": norm_team(r.defteam),
+                "player": pnm,
+                "player_id": str(getattr(r, "kicker_player_id", "") or ""),
+                "fg_made": fg_made,
+                "xp_made": xp_made,
+                "att": float(bool(getattr(r, "field_goal_attempt", 0))) + float(bool(getattr(r, "extra_point_attempt", 0))),
+            })
+        if kick_records:
+            kdf = pd.DataFrame(kick_records)
+            k_grp = kdf.groupby(
+                ["season", "week", "game_id", "posteam", "defteam", "player"], as_index=False
+            ).agg(player_id=("player_id", "first"), fg_made=("fg_made", "sum"), xp_made=("xp_made", "sum"), att=("att", "sum"))
+            k_grp["kicking_points"] = 3.0 * k_grp["fg_made"] + k_grp["xp_made"]
+            k_grp["role_share"] = 1.0
+            k_grp["opp_vol"] = k_grp["att"]
+            for fam in ("fg_made", "xp_made", "kicking_points"):
+                tables[fam] = _attach_ctx(k_grp, fam)
+
     if not def_df.empty:
         for fam in ("tackles_plus_assists", "solo_tackles"):
             tables[fam] = _attach_ctx(def_df, fam)

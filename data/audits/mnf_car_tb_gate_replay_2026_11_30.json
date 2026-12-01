@@ -1,0 +1,155 @@
+{
+ "schema": "gse_mnf_car_tb_replay_audit_v1",
+ "board_fitness": {
+  "schema": "gse_board_fitness_report_v1",
+  "pass": false,
+  "failures": [
+   "two_sided_coverage:0.000<0.950"
+  ],
+  "board_age_hours": 1.3434,
+  "board_age_hours_max": 2.0,
+  "timestamp_source": "board",
+  "board_timestamp": "2026-11-30T20:28:09Z",
+  "priced_two_sided_count": 0,
+  "total_evaluated_markets": 95,
+  "two_sided_coverage": 0.0,
+  "two_sided_coverage_min": 0.95
+ },
+ "totals_calibration": {
+  "schema": "gse_totals_calibration_receipt_v1",
+  "gate_status": "TOTALS_CALIBRATION_QUARANTINE",
+  "quarantine_reason": "QUARANTINED_TOTALS_DOME_PACE_BIAS_UNVALIDATED",
+  "applied": false,
+  "certified": false,
+  "raw_fair_total": 44.5,
+  "calibrated_fair_total": 44.5,
+  "correction": 0.0,
+  "week": 12,
+  "game_tag": "car_tb",
+  "venue_roof": "outdoor",
+  "artifact": {
+   "path": "data/calibration/totals_bias_calibration_2026.json",
+   "n_games": 11,
+   "n_weeks": null,
+   "mean_bias_before": -11.9,
+   "mae_after": 11.2,
+   "mean_bias_after": -0.0,
+   "recommended_correction": 11.9,
+   "roof_conditioned": null,
+   "out_of_sample": null,
+   "caution": "Validated on 11 Week 12 games only. Needs additional weeks before production use."
+  },
+  "failed_checks": [
+   "not_out_of_sample",
+   "not_roof_conditioned",
+   "insufficient_distinct_weeks",
+   "oos_mae_above_threshold"
+  ],
+  "certification_thresholds": {
+   "min_distinct_weeks": 4,
+   "max_oos_mae": 10.5,
+   "max_abs_mean_bias": 2.0,
+   "requires_roof_conditioning": true,
+   "requires_out_of_sample": true
+  },
+  "reason": "TOTALS_CALIBRATION_NOT_CERTIFIED: not_out_of_sample,not_roof_conditioned,insufficient_distinct_weeks,oos_mae_above_threshold"
+ },
+ "card_before": [
+  {
+   "market": "Spread",
+   "selection": "CAR +3.0",
+   "publishAllowed": true,
+   "edge": 0.0812,
+   "gate_reason": "CLEARED_STAGE5_CONJUNCTION_GATE"
+  },
+  {
+   "market": "Spread",
+   "selection": "TB -3.0",
+   "publishAllowed": false,
+   "edge": -0.148,
+   "gate_reason": "STAGE5_SPREAD_GATE: TB -3.0 post-sim cover prob 35.75% vs 50.55% de-vi"
+  },
+  {
+   "market": "Total",
+   "selection": "Over 43.5",
+   "publishAllowed": false,
+   "edge": -0.2143,
+   "gate_reason": "STAGE5_TOTAL_GATE: Over 43.5 post-sim prob 28.68% vs 50.11% de-vigged "
+  },
+  {
+   "market": "Total",
+   "selection": "Under 43.5",
+   "publishAllowed": false,
+   "edge": 0.2143,
+   "gate_reason": "BANNED_UNCATALYZED_TOTAL_UNDER: Under 43.5 blocked without severe outd"
+  },
+  {
+   "market": "Moneyline",
+   "selection": "CAR ML",
+   "publishAllowed": false,
+   "edge": 0.1393,
+   "gate_reason": "PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = +0.1393 exce"
+  },
+  {
+   "market": "Moneyline",
+   "selection": "TB ML",
+   "publishAllowed": false,
+   "edge": -0.1479,
+   "gate_reason": "STAGE5_ML_GATE: TB ML (-170) post-sim win prob 45.68% vs 60.47% de-vig"
+  }
+ ],
+ "card_after": [
+  {
+   "market": "Spread",
+   "selection": "CAR +3.0",
+   "publishAllowed": false,
+   "edge": 0.0812,
+   "gate_reason": "HALT_BOARD_FITNESS_FAILED",
+   "decision": "PASS"
+  },
+  {
+   "market": "Spread",
+   "selection": "TB -3.0",
+   "publishAllowed": false,
+   "edge": -0.148,
+   "gate_reason": "HALT_BOARD_FITNESS_FAILED",
+   "decision": "PASS"
+  },
+  {
+   "market": "Total",
+   "selection": "Over 43.5",
+   "publishAllowed": false,
+   "edge": -0.2143,
+   "gate_reason": "HALT_BOARD_FITNESS_FAILED",
+   "decision": "PASS"
+  },
+  {
+   "market": "Total",
+   "selection": "Under 43.5",
+   "publishAllowed": false,
+   "edge": 0.2143,
+   "gate_reason": "HALT_BOARD_FITNESS_FAILED",
+   "decision": "PASS"
+  },
+  {
+   "market": "Moneyline",
+   "selection": "CAR ML",
+   "publishAllowed": false,
+   "edge": 0.1393,
+   "gate_reason": "HALT_BOARD_FITNESS_FAILED",
+   "decision": "PASS"
+  },
+  {
+   "market": "Moneyline",
+   "selection": "TB ML",
+   "publishAllowed": false,
+   "edge": -0.1479,
+   "gate_reason": "HALT_BOARD_FITNESS_FAILED",
+   "decision": "PASS"
+  }
+ ],
+ "props_published_before": 0,
+ "props_published_after": 0,
+ "dossier_generated_at_utc": "2026-11-29T19:25:01.879779+00:00",
+ "board_fetched_at_utc": "2026-11-30T20:28:09Z"
+}

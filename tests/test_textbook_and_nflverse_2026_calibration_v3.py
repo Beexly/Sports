@@ -145,6 +145,11 @@ def test_compendium_32_team_completeness_v3_heads_and_fanduel_benchmark() -> Non
         "sacks",
         "solo_tackles",
         "tackles_plus_assists",
+        # kicker families wired in 299346082: pbp-derived, n=204 each, all three clear the
+        # same brier/accuracy gates every other family is held to.
+        "fg_made",
+        "xp_made",
+        "kicking_points",
     }
     observed_eligible = {k for k, v in fams.items() if v.get("eligible_for_play")}
     assert observed_eligible == expected_eligible

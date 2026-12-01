@@ -1,0 +1,2736 @@
+{
+  "schema": "gse_canonical_process_registry_v1",
+  "one_command": "python scripts/ops/run_pregame_one_command.py --away <AWAY> --home <HOME> --week <W> [--dfs] [--strict-gates]",
+  "npm": "npm run gse:pregame -- --away <AWAY> --home <HOME> --week <W>",
+  "gate_order": [
+    "PROC-00",
+    "PROC-01",
+    "PROC-02",
+    "PROC-03",
+    "PROC-04",
+    "PROC-05",
+    "PROC-06"
+  ],
+  "doc": "docs/ops/CANONICAL_PROCESSES.md",
+  "processes": {
+    "PROC-00": {
+      "name": "Environment, Credentials, Parquets & Runtime Preflight",
+      "owner": "ops",
+      "scripts": [
+        "run_pregame_one_command.py",
+        "gse_env_loader.py",
+        "build_canonical_process_registry.py"
+      ],
+      "inputs": [
+        "data/ops/parquet_schema_registry.json",
+        "data/nflverse/schedules_2026.csv",
+        "~/.config/jev/credentials-openrouter"
+      ],
+      "outputs": [
+        "child env (PYTHONPATH, tsx, OPENROUTER_API_KEY, GSE_OPERATOR_APPROVED_SIM_WEEKS)",
+        "7 validated w11_w12_live parquets"
+      ],
+      "failure_modes": [
+        "tsx shim missing",
+        "dead TYPESAFE_API_KEY shadows OpenRouter key",
+        "games.parquet truncated to 6 cols",
+        "approved sim weeks missing week-1 (Wave 43 placebo)"
+      ],
+      "hard_gates": [
+        "all 7 parquets match registry schema",
+        "OpenRouter key resolvable",
+        "tsx resolvable"
+      ]
+    },
+    "PROC-01": {
+      "name": "Live Market & Multi-Book Odds Assembly",
+      "owner": "ops",
+      "scripts": [
+        "build_board_from_dk_live.py",
+        "fetch_pinnacle_360_pricecheck.py",
+        "merge_pinnacle_prices_into_board.py"
+      ],
+      "inputs": [
+        "DK/ESPN live",
+        "Pinnacle 360 snapshot",
+        "Kalshi snapshot"
+      ],
+      "outputs": [
+        "data/engine/week{W}_{away}_{home}_dk_live_board.json"
+      ],
+      "failure_modes": [
+        "DK rebuild overwrites Pinnacle prices back to 0/N",
+        "no Pinnacle snapshot covers the matchup",
+        "stale board"
+      ],
+      "hard_gates": [
+        "two_sided_coverage >= 0.95",
+        "board_age_hours <= 2.0"
+      ]
+    },
+    "PROC-02": {
+      "name": "Official Inactives, Transactions & Stage-0 Roster Gate",
+      "owner": "ops",
+      "scripts": [
+        "build_live_stage0_truth.py",
+        "enforce_stage0_roster_and_board_allowlist.py",
+        "preflight_live_roster_injury_gate.py"
+      ],
+      "inputs": [
+        "ESPN summary + injuries",
+        "official inactives",
+        "injuries_2026.csv"
+      ],
+      "outputs": [
+        "stage0 live context",
+        "confirmed_qb1 per team",
+        "roster allowlist"
+      ],
+      "failure_modes": [
+        "no confirmed QB1",
+        "IR/out player enters allowlist"
+      ],
+      "hard_gates": [
+        "confirmed QB1 for both teams",
+        "zero roster contamination"
+      ]
+    },
+    "PROC-03": {
+      "name": "Live Full-Game Snap-by-Snap JEV Spine",
+      "owner": "engine",
+      "scripts": [
+        "build_jev_spine_for_game.py",
+        "run_jev_full_game_spine.py"
+      ],
+      "inputs": [
+        "Stage-0 confirmed QB1",
+        "week trends JSON",
+        "OpenRouter ~typesafe/jev-latest"
+      ],
+      "outputs": [
+        "data/engine/jev_full_game_spine_{away}_{home}_week{W}.json"
+      ],
+      "failure_modes": [
+        "stale spine",
+        "QB1 mismatch",
+        "<120 snaps"
+      ],
+      "hard_gates": [
+        "jev_snaps >= 120",
+        "verify_jev_spine_freshness_and_qb1 strict"
+      ]
+    },
+    "PROC-04": {
+      "name": "6-Stage Connected Workflow & Coupled 10,000-World Sinkhorn Engine",
+      "owner": "engine",
+      "scripts": [
+        "gse_connected_game_workflow.py"
+      ],
+      "inputs": [
+        "priced board",
+        "JEV spine",
+        "Stage-0 allowlist"
+      ],
+      "outputs": [
+        "data/engine/connected_workflow_dossier_{away}_{home}_week{W}.json"
+      ],
+      "failure_modes": [
+        "l1_prior_shift == 0",
+        "equation accounting leaks",
+        "learned-weights gate fails"
+      ],
+      "hard_gates": [
+        "jev_l1_prior_shift > 0",
+        "stage1b_js_shrinkage != 0",
+        "msra_streams_skipped == 0",
+        "sinkhorn_conservation_gap < 1e-4"
+      ]
+    },
+    "PROC-05": {
+      "name": "Pregame Board, Period Families & Showdown DFS",
+      "owner": "ops",
+      "scripts": [
+        "autonomous_pregame_board.py",
+        "eval_period_families.py",
+        "build_mnf_showdown_dfs_audit.py"
+      ],
+      "inputs": [
+        "fresh Stage-5 dossier (--bundle)",
+        "Pinnacle/Kalshi snapshots",
+        "DK draftables"
+      ],
+      "outputs": [
+        "data/audits/auto_pregame/*",
+        "period-family evaluation"
+      ],
+      "failure_modes": [
+        "double simulation",
+        "unpriced board published"
+      ],
+      "hard_gates": [
+        "bundle matchup == requested matchup"
+      ]
+    },
+    "PROC-06": {
+      "name": "Mechanical Verification, Pytest, Guardrails & Secret Hygiene",
+      "owner": "qa",
+      "scripts": [
+        "neon_probe.py",
+        "consistency-gate.mjs"
+      ],
+      "inputs": [
+        "dossier",
+        "repo tree",
+        "Neon (read-only)"
+      ],
+      "outputs": [
+        "data/audits/pregame_manifest_{away}_{home}_w{W}.json"
+      ],
+      "failure_modes": [
+        "dossier guard FAIL",
+        "secret hit",
+        "Neon v5.3.0 ghost writer rows"
+      ],
+      "hard_gates": [
+        "dossier_guard == PASS",
+        "secret_scan == 0",
+        "17/17 gse_data_tests",
+        "neon_probe PASS"
+      ]
+    },
+    "PROC-07": {
+      "name": "Postgame Settlement, Grading, Autopsy & Walk-Forward Recalibration",
+      "owner": "calibration",
+      "scripts": [
+        "run_post_window_settlement_and_autopsy.py",
+        "post_game_film_autopsy.py",
+        "calibration_analysis.py"
+      ],
+      "inputs": [
+        "final boxscores / PBP",
+        "graded picks"
+      ],
+      "outputs": [
+        "graded ledger",
+        "Brier decomposition",
+        "CLV audit",
+        "calibration heads"
+      ],
+      "failure_modes": [
+        "grading before Final",
+        "citing voided ledgers"
+      ],
+      "hard_gates": [
+        "game status Final",
+        "walk-forward only"
+      ]
+    },
+    "PROC-08": {
+      "name": "Continuous Dark-Matter Archaeology (FIND -> TEST -> WIRE -> ABLATION-PROVE)",
+      "owner": "research",
+      "scripts": [
+        "build_dark_matter_inventory.py",
+        "audit_and_extract_all_pdfs_and_books_zero_skip.py",
+        "build_thousand_equation_matrix.py"
+      ],
+      "inputs": [
+        "PDFs, papers, datasets, equations, situations"
+      ],
+      "outputs": [
+        "data/ops/dark_matter_inventory_2026.json",
+        "data/mind/feeds/*"
+      ],
+      "failure_modes": [
+        "declaring an untested asset dead",
+        "cosmetic counters"
+      ],
+      "hard_gates": [
+        "ablation_l1_delta > 0 before WIRED",
+        "OOS metrics before TESTED_OOS_NEGATIVE"
+      ]
+    }
+  },
+  "script_label_counts": {
+    "CANONICAL": 23,
+    "SUPPORTING": 462,
+    "LEGACY_DEPRECATED": 11,
+    "ONE_OFF_ARCHIVE": 79
+  },
+  "script_labels": {
+    "__init__.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/python-tests.yml"
+      ]
+    },
+    "academic_mcp_bridge.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "acquire_repo_mutex.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "adjudicate-stale-picks.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "agent_platform_rag_manager.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "agentdb_vector_search.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "all_odds_sources.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "analytics_coverage.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "api_docs_coverage.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "archive_neon_cold_tables_to_parquet.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "audit_all_git_commits_and_branches.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "audit_and_extract_all_pdfs_and_books_zero_skip.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-08"
+      ]
+    },
+    "audit_and_wire_143_skills_and_agy_plugins.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "audit_cron_and_ml_service_hygiene.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "audit_customer_e2e_and_connectors_2026_11_21.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "audit_epoch1_counterfactual_vs_v6.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "audit_queue.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "audit_structure_and_consistency.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "audit_worktrees_and_disk_safety.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "autonomous-browser-finish.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "autonomous_pregame_board.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-05"
+      ]
+    },
+    "autonomous_quad_engine_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "aws-explore-and-guardrails.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "backfill-learning-eligibility.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "backfill_2026_multigrain_and_xsweep_priors.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "backtest_hurdle_props_oos_2022_2026.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "backtest_prop_calibration.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "bedrock_batch_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "bench_pose_jersey_imgsz.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "benchmark_sovereign_v66_props_walkforward.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "benchmark_sovereign_v66_walkforward_calibration.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "biomech_kinetic_translation.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "build-backtest-corpus.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-close-calibration.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-cpoe-falsify-harness.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-ftn-boxrate-harness.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-games-harness-adapted.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-games-harness-attempt2.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by build-games-harness.py"
+    },
+    "build-games-harness.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "build-market-atlas.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-pfr-persistence-scan.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-player-week-signals.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build-qbr-harness.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_10season_master_nfl_warehouse.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_all_in_one_2026_analytics_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_board_from_dk_live.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-01"
+      ]
+    },
+    "build_canonical_process_registry.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-00"
+      ]
+    },
+    "build_corpus_index.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_dark_matter_inventory.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-08"
+      ]
+    },
+    "build_den_pit_showdown_and_stress.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_equation_executable_catalog_12304.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_full_system_telemetry_graph.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_game_boards_360.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_gse_surface_quality_audit.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_investor_and_grant_proof_pack.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_jev_spine.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by build_jev_spine_for_game.py"
+    },
+    "build_jev_spine_for_game.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-03"
+      ]
+    },
+    "build_live_stage0_truth.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-02"
+      ]
+    },
+    "build_master_tendencies_2026.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_mnf_showdown_dfs_audit.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-05"
+      ]
+    },
+    "build_noon_lock_content_os_packet.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_pregame_presim_master_dag_manifest.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_prop_calibration.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "build_prop_calibration_pairs.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "build_public_proxy_rates_2026.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_real_12304_equation_catalog.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_season_w1_w11_master_pick_autopsy.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_slate_visual_cards_and_reels.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_sunday_monday_expanded_dfs.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_team_form_w1_w9.ts": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_thousand_equation_matrix.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-08"
+      ]
+    },
+    "build_tnf_master_360_dossier.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_w1_w7_usage_route_trench_trends.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_w1_w9_advanced_charting_and_funnels.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_w1_w9_trends_and_usage.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week10_game_boards.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by build_board_from_dk_live.py"
+    },
+    "build_week10_jev_spines.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by build_jev_spine_for_game.py"
+    },
+    "build_week10_stage0_config.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by build_live_stage0_truth.py"
+    },
+    "build_week11_full_grain_snap_sim_coaching_audit.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week11_pbp_trench_and_quarter_priors.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week11_weekend_complete_graded_csv.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week12_360_props_and_parlays.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by run_pregame_one_command.py"
+    },
+    "build_week12_sunday_360_full_package.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by run_pregame_one_command.py"
+    },
+    "build_week12_sunday_jev_spines.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by build_jev_spine_for_game.py"
+    },
+    "build_week12_sunday_pregame_package.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by run_pregame_one_command.py"
+    },
+    "build_week12_sunday_pregame_package_and_sealed_props.py": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by run_pregame_one_command.py"
+    },
+    "build_week12_sunday_sniper_card.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week12_thanksgiving_sniper_card.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week8_specialty_packs.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_week9_tuesday_sealed_baseline.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "build_wiring_order_v2_artifact_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "build_x_sniper_reply_and_thread_pack.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "calibrate_shells_from_bdb2025_and_ftn.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "calibration-census.cjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "calibration_analysis.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-07"
+      ]
+    },
+    "calibration_per_market.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "calibration_story.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/epistemic_gate.yml"
+      ]
+    },
+    "cdp-storefront-smoke.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "census-engine-reachability.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "chaos-run.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "check-agent-ledger-selftest.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "check-agent-ledger.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "check_live_picks.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "chunk_and_embed_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "classify-settlement-evidence.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "close_batches_5_7_gap.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "close_index_batch3_gap.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "cloudflare_or_crawl4ai_scraper.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "collect_circa.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "commit_sniper_slate_to_neon_and_r2.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "compare-shadow-vs-live.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/weekly-comparison.yml"
+      ]
+    },
+    "compile_master_xai_and_5api_omniscience_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "compile_official_confidence_card.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "compile_sovereign_sealed_slate.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "compile_week12_sovereign_sealed_slate_and_receipt.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "compile_week12_sunday_sovereign_slate.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "compute_scattering_intermittency.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "consistency-gate.mjs": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-06"
+      ]
+    },
+    "consolidate_mind_staging_and_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "content_os_lightpost_queue.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "corpus_2026_11_03/__init__.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/python-tests.yml"
+      ]
+    },
+    "corpus_2026_11_03/build_manifest.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "corpus_2026_11_03/extract_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "corpus_2026_11_03/fix_zip_docx.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "corpus_ingest.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "count_manifest.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "create-founding-payment-link.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "credentials-smoke.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "cron-matrix-from-vercel.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "cron-matrix-from-vercel.test.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "data_quality.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "db_architecture_check.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "delegation_preflight.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "dfs_stochastic_milp_optimizer.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "dispatch_community_webhooks.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "downloads_coverage_audit.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "enforce_stage0_roster_and_board_allowlist.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-02"
+      ]
+    },
+    "engine_reverse.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "eval_period_families.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-05"
+      ]
+    },
+    "evaluate_slate_360_full_markets.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "evaluate_tnf_ind_hou_360_full_markets.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "execute_all_installed_skills_suite.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "export_mind_staging_waves20_to_48_shard.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "export_sealed_slate_to_web.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "extend_equation_catalog.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "extract_877_sports_research_pdfs.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "extract_all_pdfs.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "extract_full_page_forecasting_corpus_index.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "extract_situations.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "family-reliability-harness.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "family-weight-evidence-census.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "family_shield_food_buffer_calculator.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fetch_pinnacle_360_pricecheck.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-01"
+      ]
+    },
+    "fetch_slate_two_sided_props.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fetch_tnf_ind_hou_week11_full_board.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "fetch_tnf_jax_bal_full_board.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "firecrawl_alexandria_nfl_client.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "firecrawl_live_stage0_injury_and_depth_gate.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fish-audio-tts.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fit_family_coefficients.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fit_oof_logit_temp_2026.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fit_qb_questionable2.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "flag_mind_staging_readiness.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "fleet-monitor.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "forward-team-only-append.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "free-auto-settle-hooks.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "free-auto-settle.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "free-auto-settle.test.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "full_live_fetch.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "game-merge-score-fill.test.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "game-merge-score-fill.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "game-snapshot-grounded-agent.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gamma-cron-smoke.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/__init__.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/python-tests.yml"
+      ]
+    },
+    "gates/t00_dry_run_pre_sim.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t01_board_quarantine_settlement.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t02_hnsw_explain.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t03_football_semantic_retrieval.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t04_situation_quote_integrity.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t05_equation_executor_sinkhorn.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t06_premise_router_nullity.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t07_injuries_player_gp.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t08_shin_devig.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t09_purged_oof_calibration.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gates/t10_repo_guardrails.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_and_email_dad_top20_dk_csv.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_arxiv_reasoning_synthesis.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_aws_034220092205_audit_report.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_founder_scorecard.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_master_presim_graph.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_programmatic_walkthrough_2026_11_06.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "generate_slate_writeups.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_understand_anything_graph.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "generate_w11_free_environment_content_pack.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "generate_week9_dvp_funnel.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "grade_tnf_ind_hou_week11_live.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "green-board-retro.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse-appsec-and-cdn-monitor.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse-appsec-and-cdn-monitor.test.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse-connected-5stage-gameday-orchestrator.test.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse-founder-launch-wizard.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse-founder-secrets-wizard.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_33_repo_capabilities.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_auto_content_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_autonomous_frontier_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_closed_loop_slate_grader.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_cloud_artifact_bus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_coach_mind_simulator.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "gse_colab_rapids_cudf_cuml_runner.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_connected_game_workflow.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-04"
+      ]
+    },
+    "gse_ecosystem_connectors_and_credits_auditor.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_env_loader.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-00"
+      ]
+    },
+    "gse_ev_pickem_scanner.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_fabric_worker_daemon.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_gcp_orchestration_tasks.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_google_ultra_sync.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_injury_overlay_v2.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_intelligence_growth_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_kaggle_openreview_sportrxiv_techrxiv_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_live_context_autosync.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_live_multi_fetch.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_master_connector_orchestrator.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "gse_omni_research_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_openalex_cli_and_mcp_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_openalex_client.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_overnight_calibration_lab.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_postgame_grader_job.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_pregame_sniper_job.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_sniper_card.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_snowflake_keypair_and_cortex_bridge.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_structured_workflow_runner.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_t_minus_lock_orchestrator.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "gse_telegram_whop_broadcaster.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_v45_5gate_continuous_verifier.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gse_v4_sidecar_verifier_and_mnf_w11_harness.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "gse_v50_5gate_continuous_verifier.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "gse_vm_compute_dispatcher.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "gsi_unified_ingestor.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_10_downloads_flagship_packs_and_archives.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_and_price_tnf_360_board.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "harvest_and_wire_openai_9repos_jules_and_opendots.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_and_wire_openai_math_721_manuscripts_and_lean.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_hermes_workspaces.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_openalex_arxiv_master.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_openalex_massive_mind_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_openalex_wave2_frontier_expansion.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "harvest_wave_ah_live_connectors_and_w11_w12_feeds.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "hermes_overnight_autonomous_supervisor.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave1_gap_feed_builder.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave2_charting_matrix_builder.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave2_engine_extract.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave2_external_aggregate.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave3_drift_artifact.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave3_live_poller.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave3_live_recompute.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_wave3_receipt_builder.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hermes_witty_content_generator.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "hydrate_week12_sunday_360_boards_and_dossiers.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "impeccable-probe.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "import_sanitized_intel_plus_2026_11_27.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "ingest-muse-research-artifact.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_all_downloads_225_files.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_books_pdfs_and_arxiv_into_mind_lancedb.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_card_to_picks.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_deep_repair.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_downloads_batch.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_downloads_master_specs.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_github_intelligence_wave_h.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_github_intelligence_wave_k.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_open_source_football.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_pregame_ownership_leverage.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave10_gcp_catalog_and_34_github_repos.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave11_downloads_27files_situational_rescue.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave12_entire_google_drive_and_onedrive.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave8_football_books_and_github_repos.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_l_vision_and_agent_repos.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_m_h2o_and_run_superlearner.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_n_mlops_and_agent_protocol.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_p_bdb2027_and_nflverse_physics.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_q_10_kaggle_datasets.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_s_google_drive_exhaustive.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_v_osf_and_drive_books.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_wave_w_96_drive_links_and_vaults.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ingest_week10_injuries.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "kalshi_crosscheck.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "launch-preflight.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "learn_pfr_advanced_39tables_2026.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/adjudicate-stale-picks-args.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/classify-settlement-evidence-args.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/corrupted-pick-selection.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/regrade-line-selection.test.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/regrade-line-selection.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/score-reconciliation.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/score-repair.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/settlement-evidence-classify.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "lib/stale-pending-picks-selection.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/covers_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/edge_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/hunt.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "line_intel/join_books.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/kalshi_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/line_model.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/polymarket_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/spread_model.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "line_intel/triangulate.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "list-stale-pending-picks.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "load_equations_to_neon.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "load_ocr_corpus_to_neon.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "load_scaling.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "load_statements_to_neon.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "loaded-vs-invoked.js": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "locked_production_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "master_module_accountability_registry.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "measure-venn-widths.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "memory_mapped_spatial_backtest.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "merge-duplicate-games.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "merge_pinnacle_prices_into_board.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-01"
+      ]
+    },
+    "merge_two_sided_prices.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "merge_two_sided_prop_odds.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "merge_week10_tnf_designations.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "migration_observability.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "mind_guardian_daemon.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "mine_grok_export_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "multi-brain-router.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "multi-brain-router.test.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "multi_source_consensus.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "nanogpt-subscription-monitor.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "neon-branch-hygiene.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "neon_probe.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-06"
+      ]
+    },
+    "nightly_mind_harness.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "nightly_self_learning_loop.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/gse-nightly-self-learning.yml"
+      ]
+    },
+    "normalize_and_verify_corpus_counts.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ocr_scanned_tesseract.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ocr_vision_qwen.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "offload_to_gdrive_30tb_vault.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "orbit-unlock-smoke.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "osv-polyglot-audit.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "osv_query_root_deps.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "overnight-progress.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "overnight-verify-and-ship.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "owner-runbook.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "patch_connectors_hermes_and_cleanroom.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "pbp_conservation_coupling.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "picks_export.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "pinecone_bulk_ingest_200_books.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "pinecone_zero_cost_snapshot_backup.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "platform_health_and_hook_doctor.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "post_game_film_autopsy.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-07"
+      ]
+    },
+    "preflight_live_roster_injury_gate.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-02"
+      ]
+    },
+    "pregame_python_features.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "price_board_all_sources.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "proof-bundle-db-wiring.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "prove-neon.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "provision_gse_whop_end_to_end.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "provisioning/provision-status.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "provisioning/registry.mjs": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "prune_stale_merged_branches.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "pull_ngs_statboard.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "quad_engine_live_edge_researcher.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "quarantine_future_picks_2026_11_13.mjs": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "quote_and_package_decision_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "qwen4-corpus-intelligence-worker.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ranking-basis-census.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ranking-basis-census.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "ranking-shadow-report.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "rclone-r2-offload.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "reap_zombie_crons.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "reconcile_1116_textbook_and_muse_audits.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "reconcile_all_downloads_and_workspaces.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "reconcile_gate_decisions_and_unpublished_picks.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "refresh_live_dk_odds_and_props.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "refresh_nflreadpy_2026_w11_and_ff_opportunity.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "refresh_nov22_sun_mon_all_layers.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "refresh_week10_slate_aggregates.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "refresh_week12_sunday_context.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "regenerate_week10_stage0_config.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "regrade-against-book-lines.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "render_1h_and_360_rapid_fire_slides.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "render_benchmark_proof_screenshots.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "render_tnf_social_cards.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "render_week9_friday_promo_and_video_pack.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "repair-stored-scores.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "repair_dlq.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "repair_situation_quotes_2026_11_13.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "replay_weeks_1_to_8_trainer.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "reproduce_15947_replay_and_audit_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "research_org/__init__.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/python-tests.yml"
+      ]
+    },
+    "research_org/dispatch_subagent_fleet.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "research_org/export_green_compartment_benchmarks.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "research_org/opencode_research_subagent_runner.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "research_pipeline_dag.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "reverse_interleaved_8step_5api_xai_cascade.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "review_tnf_jax_bal_360_board.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "rotate_stripe_live_to_vercel.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_0730_cst_fresh_pull_and_email_dispatch.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_90min_injury_delta.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_autonomous_content_os_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_autonomous_slate.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_cadence_v20_wednesday_injury_advance.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_cadence_v25_injury_overlay.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_cadence_v30_sunday_overlay.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_cadence_v40_gameday_lock.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_cadence_v40_sun_early_w10.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_cadence_v40_sun_late_w9.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_calibrated_slate_and_mnf_card.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_car_gb_complete_360_board_review.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_cfb_week9_slate.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_chi_sea_mnf_360_board_review.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_daily_multisport_audio_and_telegram_drop.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_enterprise_autonomy_and_credit_flywheel.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_final_prekickoff_step1_to_step6_master_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_full_corpus_16283_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_full_dk_bitemporal_gpp.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_full_gse_slate_pipeline.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_game_full_workflow.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_gameday_cadence_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_halftime_live_simulator.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "run_jax_bal_tnf_360_board_review.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_jev_10k_prop_boxscore_sampler.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_jev_full_game_spine.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-03"
+      ]
+    },
+    "run_live_game_ts_overlay_and_grounding.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "run_lock.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/epistemic_gate.yml"
+      ]
+    },
+    "run_mnf_cin_was_full_engine_v2.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_multi_api_subagents.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_ncaaf_sovereign_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_nov22_sun_mon_jev_full_slate_sim.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_nov22_sun_mon_jev_pass3_and_variations.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_overnight_20h_hermes_opencode_nvidia_openrouter_shift.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "run_overnight_w1_to_w11_simulation_battery.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_permanent_sequenced_weekly_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "run_post_window_settlement_and_autopsy.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-07"
+      ]
+    },
+    "run_pregame.ts": {
+      "label": "LEGACY_DEPRECATED",
+      "evidence": "superseded by run_pregame_one_command.py"
+    },
+    "run_pregame_consistency_gate.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+      ]
+    },
+    "run_pregame_one_command.py": {
+      "label": "CANONICAL",
+      "evidence": [
+        "PROC-00"
+      ]
+    },
+    "run_python_25_intelligence_domains.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "run_security_and_impeccable_audit.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_telegram_bot_daemon.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_thanksgiving_continuous_sim_marathon.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_tnf_jev_10k_sinkhorn.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_tnf_post_injury_jev_5stage_pipeline.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_track1_real_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_track2_real.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_track3_real.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_ts_prediction_and_mcp_engines.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "run_tuesday_week9_autopsy_and_week10_unified_projections.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_wave2_cqr_and_w1_w7_backtest.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_wave_aa_omega_v3_state_space_foundry.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_ab_26_alphaxiv_papers_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_ac_42_bdb_nflverse_roboflow_flm_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_ad_alphaxiv_mcp_and_private_library_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_ae_sonalpi_lexicometry_and_discourse_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_af_v50_84papers_lockstep_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_ag_v52_60day_master_sweep_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_ah_v54_deep_leverage_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_j_oos_intelligence_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_l_10season_root_cause_and_weighting.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_o_deep_source_extractions_and_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_r_deep_repos_and_engine_v2_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_t_and_u_exhaustive_leverage.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_x_25_repos_deep_leverage.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_y_25_repos_deep_wiring_and_benchmarks.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_wave_z_gse_omega_v3_and_rfid_benchmark.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "run_week10_full_slate_connected_workflow.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week11_jev_full_game_spine.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week11_sunday_rc1_rc13_recalibrated_slate.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week12_sunday_connected_batch.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week12_sunday_sensitivity_and_harmony_suite.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week12_sunday_unified_stack_audit.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week8_slate.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week9_full_slate_connected_workflow.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week9_full_slate_simulations_props_dfs.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_week9_gpp_portfolio.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "run_weekly_cadence_tick.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "runpod_serverless_sim_handler.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "sample_ngs_aws_heads.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "sanitize_30tb_collision_kinematics.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scan-correlation.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scan_sensitive.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scan_staged.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scheme_effects.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "score_shadow_layers.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_arxiv_betting_all.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_arxiv_sports_corpus_expansion.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_kaggle_datasets_registry.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_openalex_academic_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_openalex_nfl_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_prediction_and_navier_stokes.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "scrape_sports_prediction_arxiv.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "seed_literature_premises.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "session_librarian_hygiene_2026_11_04.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "settle_car_gb_card_2026_10_29.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "settle_week12_wed_gb_lar_2026_11_25.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "settle_week9_sunday_and_grade_projections_2026_11_09.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "settlement-progress-snapshot.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "setup-infra-wizard.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "sim_seed_sweep.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "skill_eval_scorecard.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "smoke-free-lane.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "solve_nov22_pass3_exhaustive_multisurface_personal_plays.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "solve_nov22_sun_mon_exhaustive_personal_plays.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "solve_showdown_dfs_milp.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "stage_all_160_batch5_7_and_dedupe_corpus.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "stage_batch4_5_7_mind.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "stage_batch5_6_manifest.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "stage_batches_5_7_full.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "stage_mind_2026_11_05_full_corpus.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "stamp_2cfr200_effort_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "start-otel-collector.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "start-web-dev.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "statements_to_situations.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "step5_w1_w8_reproductions.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "sunday-week10-go-live-wizard.sh": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "sync-whop-storefront-catalog.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "sync_week10_dossiers_to_web_writeups.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "t35_late_window_rerun.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tao_setup_preflight.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "test_ingest_counts.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "test_mind_guardian.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tests/__init__.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical",
+        ".github/workflows/python-tests.yml"
+      ]
+    },
+    "tests/test_autonomous_quad_engine_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tests/test_gse_injury_overlay_v2.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tests/test_run_cadence_v25_injury_overlay.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tests/test_scheme_and_load_scaling.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tests/test_vm_dispatcher_and_reconcile.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "ticket_exposure_guard.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "tinker_remote_compute_bridge.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "tnf_1745ct_prekick_check_and_resim.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "tnf_injury_sensitivity.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "tnf_jax_bal_matchup_reproductions.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "totals_bias_calibration.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "totals_bias_walkforward.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "train_and_calibrate_sovereign_v65_walkforward.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "train_coverage_sequence.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "train_factorized_coverage_bdb25.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "train_shell_bdb25.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "trench_pocket_physics.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "unlimited_ocr_corpus_pipeline.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "unpublish-corrupted-picks.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "unquarantine_research.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "unwired-inventory.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "update_official_16_5_ledger.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "validate_deployment_configs.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-aws-gse-isolation.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-checkout-and-tnf-readiness.mjs": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "verify-credit-stack.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-cron-secret.mjs": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-nfl-injury-evidence.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-shadow-pipeline.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-stored-scores.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify-twin-replay.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_all_ten_gates.sh": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_and_extract_corpus_pdfs.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_and_wire_all_layers_before_sim.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_and_wire_nov22_pm_sweep.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_and_wire_nov23_am_sweeps.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_founder_program_evidence_urls.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_manifest.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_p1_14_canonical_inputs.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_seal.ts": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_sniper_walkforward_2026.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "verify_sovereign_week12_web_bridge.ts": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "verify_t75_qb1_and_actives_gate.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "verify_week9_packets_stage0.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "watchlist-alert-smoke.ts": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "package.json"
+      ]
+    },
+    "wave22_cross_branch_rlvr_salvage.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "week8_forensic_kernels.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "wire_mega_sweep_2026_11_06_corpus.py": {
+      "label": "ONE_OFF_ARCHIVE",
+      "evidence": "week/date/game-specific"
+    },
+    "workflow_runner.py": {
+      "label": "SUPPORTING",
+      "evidence": [
+        "imported_or_called_by_canonical"
+      ]
+    },
+    "xai_32_team_dossier_and_unseen_alpha_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "xai_coupled_5api_gse_gsi_omniscience_engine.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "xai_deep_introspective_second_order_nfl_intelligence_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "xai_nfl_analysts_and_skill_metrics_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "xai_nfl_trench_defense_coaching_and_situational_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "xai_omniscience_coaching_beat_medical_books_and_frontier_harvester.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    },
+    "zero_waste_model_router.py": {
+      "label": "SUPPORTING",
+      "evidence": "generic_undated_tool_unreferenced"
+    }
+  }
+}

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -290,6 +291,62 @@ def validate_contracts() -> list[dict]:
     return rows
 
 
+def _database_url() -> str:
+    env = os.environ.get("DATABASE_URL", "").strip()
+    if env:
+        return env
+    for cand in ("/opt/data/work/dburl", str(REPO_ROOT_LOCAL / ".env.local")):
+        p = Path(cand)
+        if p.is_file():
+            text = p.read_text(encoding="utf-8").strip()
+            if text.startswith("postgres"):
+                return text
+            for line in text.splitlines():
+                if line.startswith("DATABASE_URL="):
+                    return line.split("=", 1)[1].strip().strip('"')
+    return ""
+
+
+def _direct_sql(sql: str) -> tuple[bool, Any, str] | None:
+    """Run the statement over psycopg when a URL is available, else None for the neon path."""
+    url = _database_url()
+    if not url:
+        return None
+    try:
+        import psycopg  # noqa: F401
+    except ImportError:
+        return None
+    import psycopg
+
+    if "sslmode=" not in url:
+        url += ("&" if "?" in url else "?") + "sslmode=require"
+    try:
+        import socket
+        from urllib.parse import urlsplit, urlunsplit
+
+        _parts = urlsplit(url)
+        _infos = socket.getaddrinfo(_parts.hostname, _parts.port or 5432, socket.AF_INET, socket.SOCK_STREAM)
+        if _infos:  # no IPv6 route on some workers; Neon answers AAAA first
+            url += f"&hostaddr={_infos[0][4][0]}"
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        with psycopg.connect(url, connect_timeout=20) as conn:
+            conn.read_only = True
+            row = conn.execute(sql).fetchone()
+    except Exception as exc:  # noqa: BLE001 - surface, never mask
+        return False, None, f"{type(exc).__name__}: {str(exc).splitlines()[0][:300]}"
+    if row is None:
+        return True, [], ""
+    value = row[0]
+    if isinstance(value, (list, dict)):
+        return True, value, ""
+    try:
+        return True, json.loads(value), ""
+    except (TypeError, json.JSONDecodeError):
+        return True, value, ""
+
+
 def run_sql(branch: str, sql: str) -> tuple[bool, Any, str]:
     """Run SQL through neon psql.
 
@@ -298,6 +355,12 @@ def run_sql(branch: str, sql: str) -> tuple[bool, Any, str]:
     or spaces (every test returned 0 rows until this was fixed). Write the
     statement to a file and use -f so the SQL never touches the shell.
     """
+    # Prefer a direct connection when one is configured: the neon CLI is not installed on
+    # every worker, and this also removes the shell-quoting hazard entirely.
+    direct = _direct_sql(sql)
+    if direct is not None:
+        return direct
+
     import tempfile
     neon_bin = shutil.which("neon") or shutil.which("neon.cmd") or "neon"
     tmp = Path(tempfile.gettempdir()) / "gse_data_test.sql"

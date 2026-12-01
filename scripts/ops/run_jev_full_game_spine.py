@@ -32,6 +32,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import json
+import os
 import sys
 import threading
 import time
@@ -59,6 +60,120 @@ if HERMES_JEV_PATH.exists() and str(HERMES_JEV_PATH) not in sys.path:
     sys.path.insert(0, str(HERMES_JEV_PATH))
 
 from jevkit import client as jev_client  # noqa: E402
+
+# Two jevkit generations are in circulation: the repo's expects module-level *builders*
+# (choice/noul return a question spec, ask performs the call), while the published package
+# exposes them as Client methods that perform calls and return Answer objects. Adapt
+# rather than pin - the spec shape is the documented contract the rest of this file uses.
+if not hasattr(jev_client, "choice") and hasattr(jev_client, "Client"):
+    _jev_compat_client = jev_client.Client()
+
+    def _jev_choice(name: str, instructions: Any, options: Any = None, **_kw: Any) -> dict[str, Any]:
+        """Emit BOTH shapes: the Decisions-API oracle validates `criteria` (a mapping with
+        >=2 entries), while the direct jevkit client takes `options`. Sending only one made
+        every fallback call die with 'choice needs >=2 options'."""
+        opts = options if options is not None else instructions
+        criteria = dict(opts) if isinstance(opts, dict) else {str(_o): str(_o) for _o in (opts or [])}
+        return {
+            "type": "choice",
+            "instructions": str(name),
+            "criteria": criteria,
+            "options": list(criteria.keys()),
+        }
+
+    def _jev_noul(statement: str, criteria: Any = None, **_kw: Any) -> dict[str, Any]:
+        # A noul takes no criteria in the oracle's contract.
+        return {"type": "noul", "instructions": str(statement)}
+
+    def _jev_ask(payload: Any, questions: dict[str, Any], model: str | None = None,
+                 timeout: float = 30.0, retries: int = 1) -> dict[str, Any]:
+        if not _jev_compat_client.api_key:
+            # "no_key" is the token this file's retry loop matches to switch to the
+            # Decisions API, so raise with it rather than a bare auth error.
+            raise RuntimeError("no_key: OPENROUTER_API_KEY not set for direct jevkit")
+        if model:
+            _jev_compat_client.model = model
+        import json as _json
+
+        out = _jev_compat_client.decide(questions, state=_json.dumps(payload, default=str), timeout=int(timeout))
+        if isinstance(out, dict):
+            out.setdefault("model", model)
+        return out
+
+    def _jev_check_questions(questions: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        """The Decisions-API oracle validates through this module-level hook too; the
+        published package only has it as a Client method (and older ones not at all)."""
+        out: dict[str, dict[str, Any]] = {}
+        for name, q in (questions or {}).items():
+            if not isinstance(q, dict) or not isinstance(q.get("instructions"), str):
+                raise ValueError(f'question "{name}" must carry instructions')
+            kind = q.get("type")
+            if kind not in ("choice", "score", "noul"):
+                raise ValueError(f'question "{name}" has invalid type {kind!r}')
+            clean: dict[str, Any] = {"type": kind, "instructions": q["instructions"]}
+            if kind == "choice":
+                opts = q.get("criteria") or q.get("options") or []
+                if len(opts) < 2:
+                    raise ValueError(f'question "{name}": choice needs >=2 options')
+                clean["criteria"] = dict(opts) if isinstance(opts, dict) else {str(o): str(o) for o in opts}
+            elif kind == "score":
+                clean["criteria"] = list(q.get("criteria") or [])
+            out[name] = clean
+        return out
+
+    # The installed generation also ships no `keystore`, which the Decisions-API oracle
+    # imports for key resolution. Provide one that reads env then the standard jev key file
+    # so an exported OPENROUTER_API_KEY is enough to run.
+    import importlib.util as _ilu
+
+    if _ilu.find_spec("jevkit.keystore") is None:
+        import os as _os
+        import types as _types
+
+        _keystore = _types.ModuleType("jevkit.keystore")
+
+        def _key_from_env(_provider: str = "openrouter") -> str | None:
+            return _os.environ.get("OPENROUTER_API_KEY") or _os.environ.get("GSE_OPENROUTER_API_KEY")
+
+        def _key_from_file(_provider: str = "openrouter") -> str | None:
+            for cand in (Path.home() / ".config" / "jev" / "key", Path.home() / ".jevkey"):
+                try:
+                    if cand.is_file() and cand.read_text(encoding="utf-8").strip():
+                        return cand.read_text(encoding="utf-8").strip()
+                except OSError:
+                    continue
+            return None
+
+        _keystore._from_keychain = lambda _p="openrouter": None
+        _keystore._from_hermes_env = _key_from_env
+        _keystore._from_file = _key_from_file
+        _keystore.resolve = lambda p="openrouter": _key_from_env(p) or _key_from_file(p)
+        jev_client.__dict__.setdefault("keystore", _keystore)
+        import sys as _sys
+
+        _sys.modules.setdefault("jevkit.keystore", _keystore)
+        try:
+            import jevkit as _jevkit_pkg
+
+            _jevkit_pkg.keystore = _keystore
+        except Exception:  # noqa: BLE001
+            pass
+
+    if not hasattr(jev_client, "JevError"):
+        # The oracle raises jev_client.JevError(code, detail); the published package nests
+        # it inside a class body instead of exposing it at module level.
+        class _JevError(RuntimeError):
+            def __init__(self, code: str = "jev_error", detail: str = "") -> None:
+                super().__init__(f"{code}: {detail}" if detail else code)
+                self.code = code
+
+        jev_client.JevError = _JevError
+    if not hasattr(jev_client, "OPENROUTER_ENDPOINT"):
+        jev_client.OPENROUTER_ENDPOINT = getattr(jev_client, "API", "https://openrouter.ai/api/v1/decisions")
+    jev_client.check_questions = _jev_check_questions
+    jev_client.choice = _jev_choice
+    jev_client.noul = _jev_noul
+    jev_client.ask = _jev_ask
 
 _OPS = str(Path(__file__).resolve().parent)
 if _OPS not in sys.path:
@@ -721,7 +836,10 @@ def simulate_full_game_with_jev(
     except Exception:
         breaking_news_context = {}
     resolved_model = model
-    use_decisions_api = False
+    use_decisions_api = (
+        bool(os.environ.get("OPENROUTER_API_KEY") and not os.environ.get("TYPESAFE_API_KEY"))
+        or str(model).startswith("~")
+    )
 
     clock_sec = 3600.0
     poss = away  # Away receives opening kickoff
@@ -872,6 +990,7 @@ def simulate_full_game_with_jev(
                         use_decisions_api = True
             if use_decisions_api:
                 try:
+                    env_or_key = (os.environ.get("OPENROUTER_API_KEY") or "").strip() or None
                     jev_res = ask_decisions_api(
                         payload_try,
                         questions,
@@ -879,6 +998,7 @@ def simulate_full_game_with_jev(
                         timeout=15.0,
                         retries=2,
                         prefer_keystore=True,
+                        api_key=env_or_key,
                     )
                     break
                 except Exception as err:
@@ -898,6 +1018,16 @@ def simulate_full_game_with_jev(
         # 10,000-world tensor can couple to the mind instead of only to the
         # N=1 realized path. See intelligence/kernels/jev_v61_posterior_coupler.py
         try:
+            posteriors_map: dict[str, Any] = {}
+            for k in ("off_play_call", "def_shell_call", "target_carrier", "snap_outcome", "pressure_disruption"):
+                ans = answers.get(k)
+                if not isinstance(ans, dict):
+                    continue
+                probs = ans.get("probabilities")
+                if probs is None and k == "pressure_disruption" and ans.get("noul") is not None:
+                    p_press = float(ans["noul"])
+                    probs = {"pressure": p_press, "clean": round(1.0 - p_press, 4)}
+                posteriors_map[k] = probs
             snap_posteriors.append({
                 "snap_number": snap_num,
                 "drive_number": drive_num,
@@ -906,11 +1036,7 @@ def simulate_full_game_with_jev(
                 "down": down,
                 "ydstogo": ydstogo,
                 "yardline_100": yardline_100,
-                "posteriors": {
-                    k: (answers.get(k) or {}).get("probabilities")
-                    for k in ("off_play_call", "def_shell_call", "target_carrier", "snap_outcome", "pressure_disruption")
-                    if isinstance(answers.get(k), dict)
-                },
+                "posteriors": posteriors_map,
             })
         except Exception:
             pass

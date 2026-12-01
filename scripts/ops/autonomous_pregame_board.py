@@ -54,6 +54,30 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _resolve_board_evidence_timestamp(bundle: dict[str, Any]) -> tuple[str | None, str]:
+    """Timestamp the market evidence was actually collected, and where it came from.
+
+    Passing `_now()` here makes the board-age invariant unobservable: every board
+    looks zero seconds old, so BOARD_STALE can never fire on the publish path.
+    Order of preference: the stage-0 board fetch, then the stage-0 allowlist
+    timestamp, then the bundle itself. Nothing is invented: no candidate means
+    (None, "none") and the fitness gate fails closed.
+    """
+    stage0 = bundle.get("stage0_roster_and_board_allowlist") or {}
+    board = stage0.get("board") if isinstance(stage0.get("board"), dict) else {}
+    candidates = (
+        ("stage0.board.fetched_at_utc", board.get("fetched_at_utc")),
+        ("stage0.board.generated_at_utc", board.get("generated_at_utc")),
+        ("stage0.board_fetched_at_utc", stage0.get("board_fetched_at_utc")),
+        ("stage0.generated_at_utc", stage0.get("generated_at_utc")),
+        ("bundle.generated_at_utc", bundle.get("generated_at_utc")),
+    )
+    for source, value in candidates:
+        if isinstance(value, str) and value.strip():
+            return value.strip(), source
+    return None, "none"
+
+
 def _norm(tm: str) -> str:
     u = (tm or "").strip().upper()
     return ESPN_TO_NFLVERSE.get(u, u)
@@ -203,6 +227,12 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
         "Total Tackles Plus Assists (incl. overtime)": "tackles_plus_assists",
         "Total Assists (incl. overtime)": "tackles_plus_assists",
         "Total Sacks (incl. overtime)": "sacks",
+        # Kickers now have real walk-forward heads (fg_made / xp_made / kicking_points,
+        # n=204 each, all under the 0.25 base-rate Brier) so they resolve to the same
+        # family keys the heads file uses rather than the generic "unmapped" bucket.
+        "Total Field Goals Made (incl. overtime)": "fg_made",
+        "Total Extra Points Made (incl. overtime)": "xp_made",
+        "Total Kicking Points (incl. overtime)": "kicking_points",
     }
     _stage5_pub = [p for p in (s5.get("core_prop_evaluations") or []) if p.get("publishAllowed")]
     _n_cand = max(len(_stage5_pub), 1)
@@ -236,6 +266,9 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
                     "n_observations": _n,
                     "failed_checks": [k for k, v in _r.checks.items() if not v["passed"]],
                     "checks": _r.checks,
+                    # A family with no settled out-of-sample head cannot clear the
+                    # corpus gate; surface that explicitly rather than as a bare n=0.
+                    "head_status": "oos_head" if _n > 0 else "no_oos_head",
                 }
             except Exception as exc:  # noqa: BLE001
                 verdict = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
@@ -261,11 +294,23 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
     # Architectural fitness: a board that is stale or insufficiently two-sided
     # priced must not publish, regardless of how good its individual props look.
     from intelligence.kernels.architecture_fitness import evaluate_board_fitness
-    _fitness = evaluate_board_fitness({"generated_at_utc": _now().isoformat(),
+    _evidence_ts, _evidence_src = _resolve_board_evidence_timestamp(bundle)
+    _fitness = evaluate_board_fitness({"generated_at_utc": _evidence_ts,
                                        "core_prop_evaluations": props})
+    _fitness["evidence_timestamp"] = _evidence_ts
+    _fitness["evidence_timestamp_source"] = _evidence_src
     if not _fitness["passed"]:
+        # Disarm BOTH surfaces. The first version only cleared props, so a board that
+        # failed the fitness gate still shipped a cleared game line (CAR +3.0 off a
+        # 26-hour-old dossier) in `cleared_game_lines`.
+        _disarm = "BOARD_FITNESS_FAILED: " + "|".join(_fitness.get("reasons") or [])
         for _p in props:
             _p["final_publish"] = False
+            _p["fitness_disarm"] = _disarm
+        for _c in cleared:
+            _c["final_publish"] = False
+            _c["bet_permitted"] = False
+            _c["fitness_disarm"] = _disarm
 
     # Multi-source price consensus cross-check: AUDIT ONLY. Requires two
     # independent feeds (Kalshi + DraftKings via ESPN); one feed is not a
@@ -337,7 +382,11 @@ def build_board(game: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
             "passed": sum(1 for p in props if (p.get("corpus_gate") or {}).get("passed")),
             "citations": "Sports/foundry/foundry.db primitives; see scripts/calibration/corpus_derived_prop_gates.py",
         },
-        "stage5_publish_allowed": s5.get("publishAllowed"),
+        # Stage 5's own flag describes the run that produced the dossier; the board
+        # must report what it is actually willing to publish now, which is the
+        # conjunction of that flag with this build's fitness verdict.
+        "stage5_publish_allowed": bool(s5.get("publishAllowed")) and bool(_fitness["passed"]),
+        "stage5_publish_allowed_as_generated": s5.get("publishAllowed"),
         "circuit_breaker": s5.get("circuit_breaker_status"),
         "publication_fitness": _fitness,
         "kalshi_crosscheck": _kalshi,
@@ -386,6 +435,54 @@ def _week_hint() -> int:
     return 12
 
 
+def _latest_pinnacle_snapshot(tag: str) -> Path | None:
+    """Newest data/engine/*pinnacle_360_pricecheck*.json whose `games` holds `tag`."""
+    cands = sorted(
+        (REPO_ROOT / "data" / "engine").glob("*pinnacle_360_pricecheck*.json"),
+        key=lambda q: q.stat().st_mtime,
+        reverse=True,
+    )
+    for q in cands:
+        try:
+            doc = json.loads(q.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"[pricing] unreadable Pinnacle snapshot {q.name}: {exc}", flush=True)
+            continue
+        if tag in (doc.get("games") or {}):
+            return q
+    return None
+
+
+def _merge_live_pinnacle_into_board(board_rel: str, away: str, home: str) -> str:
+    """Chain merge_pinnacle_prices_into_board.py --drop-unpriced after a DK rebuild.
+
+    Fail closed: a missing snapshot or failed merge raises instead of returning an
+    unpriced board that would silently publish as 0/N priced.
+    """
+    import subprocess
+
+    tag = f"{away}@{home}"
+    snap = _latest_pinnacle_snapshot(tag)
+    if snap is None:
+        raise RuntimeError(
+            f"no Pinnacle 360 snapshot in data/engine covers {tag}; refusing unpriced board "
+            f"(run scripts/ops/fetch_pinnacle_360_pricecheck.py first)"
+        )
+    merge = subprocess.run(
+        [sys.executable, "scripts/ops/merge_pinnacle_prices_into_board.py",
+         "--board", board_rel, "--pinnacle", str(snap.relative_to(REPO_ROOT)),
+         "--tag", tag, "--drop-unpriced"],
+        cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=300,
+    )
+    if merge.returncode != 0:
+        raise RuntimeError(
+            f"Pinnacle merge failed rc={merge.returncode}: {(merge.stderr or merge.stdout)[-400:]}"
+        )
+    for line in (merge.stdout or "").splitlines()[-3:]:
+        print(f"[pricing] {line}", flush=True)
+    return board_rel
+
+
 def _fresh_priced_board(game: dict[str, Any], week: int) -> str | None:
     """Refresh live DK prices and rebuild the board from them.
 
@@ -417,32 +514,49 @@ def _fresh_priced_board(game: dict[str, Any], week: int) -> str | None:
                 print(line, flush=True)
         out = REPO_ROOT / "data" / "engine" / f"week{week}_{away.lower()}_{home.lower()}_dk_live_board.json"
         if build.returncode == 0 and out.is_file():
-            return str(out.relative_to(REPO_ROOT))
+            # ESPN/DK rows carry no two-sided prices: the Pinnacle merge must always follow
+            # the rebuild, or the board silently regresses to 0/N priced.
+            return _merge_live_pinnacle_into_board(str(out.relative_to(REPO_ROOT)), away, home)
+    except RuntimeError:
+        raise
     except Exception as exc:  # noqa: BLE001
         print(f"[pricing] DK board build failed, running on static board: {type(exc).__name__}: {exc}", flush=True)
     return None
 
 
-def execute_game(game: dict[str, Any], with_gates: bool) -> dict[str, Any]:
+def execute_game(
+    game: dict[str, Any], with_gates: bool, bundle_path: str | None = None
+) -> dict[str, Any]:
     from gse_env_loader import load_gse_env  # noqa: E402
 
     load_gse_env(REPO_ROOT)
     week = game.get("week") or _week_hint()
-    os.environ["GSE_OPERATOR_APPROVED_SIM_WEEKS"] = str(week)
+    os.environ["GSE_OPERATOR_APPROVED_SIM_WEEKS"] = ",".join(
+        str(w) for w in sorted({int(week) - 1, int(week)}) if w > 0
+    )
 
     from scripts.ops.gse_connected_game_workflow import execute_connected_game_workflow  # noqa: E402
 
-    priced_board = _fresh_priced_board(game, int(week))
     t0 = time.monotonic()
-    bundle = execute_connected_game_workflow(
-        away=game["away"],
-        home=game["home"],
-        week=int(week),
-        pure_coach_first=True,
-        n_sims=10000,
-        persist_outputs=False,
-        **({"board_rel_path": priced_board} if priced_board else {}),
-    )
+    if bundle_path:
+        # Consume a freshly built connected-workflow dossier: the one-command runner already
+        # priced the board and ran the 10k-world sim, so do not simulate a second time.
+        bundle = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
+        want = f"{game['away']}@{game['home']}"
+        got = str(bundle.get("matchup", "")).replace(" ", "").upper()
+        if got != want:
+            raise RuntimeError(f"bundle matchup {bundle.get('matchup')!r} != {want}")
+    else:
+        priced_board = _fresh_priced_board(game, int(week))
+        bundle = execute_connected_game_workflow(
+            away=game["away"],
+            home=game["home"],
+            week=int(week),
+            pure_coach_first=True,
+            n_sims=10000,
+            persist_outputs=False,
+            **({"board_rel_path": priced_board} if priced_board else {}),
+        )
     board = build_board(game, bundle)
     board["elapsed_sec"] = round(time.monotonic() - t0, 1)
     board["week"] = int(week)
@@ -491,6 +605,9 @@ def main() -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--no-gates", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--bundle", default=None,
+                    help="Path to a freshly built connected-workflow dossier JSON; skips the "
+                         "price refresh and the second 10k-world simulation")
     args = ap.parse_args()
 
     if LOCK.is_file():
@@ -543,7 +660,7 @@ def main() -> int:
                 continue
             started = _now().isoformat()
             try:
-                board = execute_game(game, with_gates=not args.no_gates)
+                board = execute_game(game, with_gates=not args.no_gates, bundle_path=args.bundle)
                 print(summarize(board), flush=True)
                 append_ledger({"key": key, "status": "executed", "reason": why,
                                "matchup": f"{game['away']}@{game['home']}",

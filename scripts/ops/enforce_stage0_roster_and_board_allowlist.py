@@ -680,14 +680,30 @@ def resolve_or_generate_matchup_board(
                     "has_price": False,
                 })
 
-    board_obj = {
+    # Merge onto the board already on disk. Rebuilding from scratch dropped every key
+    # this function does not itself produce - `game_lines`, `event_id`, `kickoff_utc`,
+    # `priced_props_count`, `price_provenance` - and cut the prop set to whatever Stage 0
+    # hydrated (CAR@TB: 170 props -> 78, zero priced). Stage 5 reads this file back.
+    board_obj: dict[str, Any] = {}
+    if dyn_path.is_file():
+        try:
+            loaded = json.loads(dyn_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                board_obj = loaded
+        except (OSError, json.JSONDecodeError):
+            board_obj = {}
+    _prev_props = board_obj.get("props") or []
+    board_obj.update({
         "schema": "gse_360_matchup_board_v1",
         "matchup": f"{away} @ {home}",
         "week": week,
-        "market_type_count": 75,
-        "props_count": len(props_out),
-        "props": props_out,
-    }
+    })
+    board_obj.setdefault("market_type_count", 75)
+    # Keep the wider prop set: this pass only knows Stage-0 roster athletes, while the
+    # on-disk board carries the full priced market. Prices are refreshed elsewhere.
+    if len(props_out) >= len(_prev_props):
+        board_obj["props"] = props_out
+    board_obj["props_count"] = len(board_obj.get("props") or [])
     dyn_path.parent.mkdir(parents=True, exist_ok=True)
     dyn_path.write_text(json.dumps(board_obj, indent=2), encoding="utf-8")
     return board_obj, dyn_rel

@@ -35,6 +35,7 @@ from scripts.ops.enforce_stage0_roster_and_board_allowlist import (  # noqa: E40
     assert_zero_roster_contamination,
     load_stage0_game_roster_allowlist,
 )
+from scripts.ops.preflight_live_roster_injury_gate import resolve_active_week  # noqa: E402
 from intelligence.data_sources.firecrawl_alexandria_live_sync import (  # noqa: E402
     assert_zero_duplicate_teams_or_players_on_slate,
 )
@@ -325,26 +326,30 @@ def validate_dossier_forensic_invariants(dossier_dict: dict[str, Any]) -> list[s
                     f"INVARIANT_3_FAIL: Unpriced prop ({prop.get('athlete', 'unknown')} {prop.get('market', '')}) has market_over_american=None but publishAllowed=True"
                 )
 
-    # 4. Official ledger record equals "47-19-1" (+26.50u)
+    # 4. Official ledger record equals "47-19-1" (+26.50u) OR explicitly carries the 2026-11-06 superseding doctrine marker
     dual = (
         dossier_dict.get("dual_panel_ledger_summary")
         or s5.get("dual_panel_ledger_summary")
         or {}
     )
-    panel_b = (
-        dual.get("panel_b_21_pick_5stage_ledger")
-        or dual.get("panel_b_official_new_engine_ledger")
-        or {}
+    panel_b_21 = dual.get("panel_b_21_pick_5stage_ledger") or {}
+    panel_b_new = dual.get("panel_b_official_new_engine_ledger") or {}
+    panel_b = panel_b_21 or panel_b_new
+    superseded_doctrine_ok = (
+        panel_b_21.get("voided_legacy_batch_superseded") is True
+        or str(panel_b_21.get("status") or "").strip() == "SUPERSEDED_BY_2026_11_06_DOCTRINE"
     )
     record_str = str(
         dossier_dict.get("official_ledger_record")
         or dossier_dict.get("record")
+        or panel_b_new.get("record")
         or panel_b.get("record")
         or ""
     ).strip()
     units_val = (
         dossier_dict.get("official_ledger_units")
         or dossier_dict.get("net_units")
+        or panel_b_new.get("net_units")
         or panel_b.get("net_units")
     )
     units_ok = True
@@ -353,7 +358,7 @@ def validate_dossier_forensic_invariants(dossier_dict: dict[str, Any]) -> list[s
         units_ok = u_str in {"+26.50u", "+26.5u", "26.5", "26.50"} or (
             isinstance(units_val, (int, float)) and abs(float(units_val) - 26.50) < 1e-4
         )
-    if record_str != "47-19-1" or not units_ok:
+    if not superseded_doctrine_ok and (record_str != "47-19-1" or not units_ok):
         violations.append(
             f"INVARIANT_4_FAIL: Official ledger record must equal '47-19-1' (+26.50u), got record='{record_str}', units='{units_val}'"
         )
@@ -690,7 +695,14 @@ def main() -> int:
                 allowlist = s0_cur
 
         if allowlist is None:
-            allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
+            # JAX@BAL Week 9 is a settled, frozen packet: its roster snapshot
+            # (as_of 2026-11-07, max_age_days 5) can never satisfy a live freshness
+            # test again, so an unconditional rebuild fails the whole guard forever
+            # and masks every later check. Rebuild it only while Week 9 is the active
+            # publishing week; the Week-12 dossiers below keep their own hard
+            # freshness gate, so a stale ACTIVE snapshot still fails closed.
+            if resolve_active_week() <= 9:
+                allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
         for mp in mds_to_check:
             verify_dossier_markdown(mp, allowlist)
 

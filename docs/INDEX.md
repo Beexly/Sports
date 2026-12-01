@@ -55,4 +55,4 @@ commit message — don't invent a bucket.
 | `docs/predictions/` | `docs/predictions/research/2026-11-08/cadence_v40_gameday_lock_sun_late_w9.json` | Cadence v4.0 `SUN_LATE` Week 9 T-90 inactives lock refresh and conformal residual diagnostic (`scripts/ops/run_cadence_v40_sun_late_w9.py`) |
 | `docs/predictions/` | `docs/predictions/research/2026-11-07/nova-dossier/` | Consolidated Nova Dossier & Week 9 Game Dossier Surface packet (`2026-11-08-review.md`, `NOVA-REALISM-RESEARCH-PACKET-2026-11-07.md`, `NOVA-UPDATE-V2-2026-11-07.md`, `VOICE-LOCK.md`, `persona-nova-bible.md`, `personality-spec.md`, plus architecture & migration docs) |
 
-
+- [Canonical processes + one-command pregame](ops/CANONICAL_PROCESSES.md) - PROC-00..PROC-08, gate order, label of every scripts/ops file

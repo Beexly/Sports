@@ -5,6 +5,41 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Phase 1 canonical processes + one-command pregame; Phase 3 inventory scaffold; F7 ghost-writer root cause)
+
+- **What changed**:
+  - `scripts/ops/run_pregame_one_command.py` rewritten: importable (no import-time side effects), PROC-00..06 SHA-chained, a failed process blocks every later one (NOT_RUN), checklist of 9 items evaluated from the dossier (a missing metric is FAIL), official plays emptied unless every item passes; exit 0/2/3. `npm run gse:pregame`.
+  - `scripts/ops/autonomous_pregame_board.py`: board refresh always chains `merge_pinnacle_prices_into_board.py --drop-unpriced` (fails closed without a Pinnacle snapshot); `--bundle` consumes a fresh dossier instead of re-simulating. `pytest.ini` pythonpath now `. src`.
+  - `scripts/ops/build_jev_spine_for_game.py` (generic, no week hardcoding), `data/ops/parquet_schema_registry.json`.
+  - `docs/ops/CANONICAL_PROCESSES.md` + `data/ops/canonical_process_registry.json` (PROC-00..08; every scripts/ops file labelled; drift test).
+  - `scripts/ops/build_dark_matter_inventory.py` + `data/ops/dark_matter_inventory_2026.json`: statuses come only from receipts under `data/ops/receipts/{ablation,oos}`; a code reference is never proof.
+- **What was proven**: 38 + 4 + 9 + 5 new tests pass (runner, board pricing, inventory, registry). PROC-00 ran for real on this checkout (7/7 parquets, tsx via node cli.mjs, OpenRouter key from the jev file, approved weeks 11,12).
+- **Ghost writer root cause (F7)**: `gate_decisions` v5.3.0 rows are written by production because `main` still has `CANONICAL_MODEL_VERSION = "v5.3.0"` (`packages/types/src/index.ts:1200`); the fix exists only on PR #1313. Branch `fix/f7-canonical-model-version-2026-12-01` carries just the constant + parity test (red/green verified).
+- **What was NOT done**: no live full chain was run (JEV spine costs model calls; CAR@TB is final). PROC-07/08 are registered, not yet automated. Dark-matter statuses are all UNTESTED_QUEUED/ORPHAN_UNWIRED: zero assets have an ablation receipt yet.
+- **Next role must do**: merge the F7 branch to main, then re-run `neon_probe.py` after the next ingestion cycle; run the one-command on the next live slate; write ablation receipts for Wave A signals.
+
+---
+
+## 2026-12-01 (CAR @ TB MNF live 168-snap JEV spine, 50/50 board, 5:45 PM CST inactives & 10k coupled dossier)
+
+- **What changed**:
+  - `scripts/ops/run_jev_full_game_spine.py`: mapped `pressure_disruption` `noul` scalar into `{"pressure": p, "clean": 1-p}` in `snap_posteriors` so `jev_v61_posterior_coupler.py` couples all 5 posterior channels; fixed OpenRouter Decisions API env precedence when `OPENROUTER_API_KEY` is exported and `TYPESAFE_API_KEY` is unset.
+  - `scripts/ops/merge_pinnacle_prices_into_board.py`: mapped all 16 two-way Pinnacle prop categories (excluding one-way `anytime_td`), resolved roster teams/positions, enforced Stage-0 official 5:45 PM CST exclusions, and merged live two-sided Pinnacle quotes (`50/50 = 1.000` coverage on `data/engine/week12_car_tb_dk_live_board.json`).
+  - `scripts/ops/gse_connected_game_workflow.py`: fixed `{{"v66_props_calibration": ...}}` double-brace dict literal syntax typo at line 9136 inside Stage 5.
+  - `scripts/ops/eval_period_families.py` & `scripts/ops/build_mnf_showdown_dfs_audit.py`: added `--pinnacle`/`--kalshi` flags and generic Stage-2 branch lookup; added MNF Showdown DG `157087` audit builder.
+  - `scripts/guardrails/connected-workflow-dossier-guard.py`, `tests/test_totals_calibration_certification_redteam_2026_11_30.py`, `tests/test_board_compiler_disarm_2026_11_30.py`: fixed hardcoded `/opt/data/work/w12` path, pinned stale-dossier disarm test to `7cdbe29bb`, and updated Invariant 4 to accept the `2026-11-06` superseding doctrine marker alongside legacy `47-19-1`.
+  - Refreshed `CAR@TB` Stage-0 context/inactives (`event=401873094`), live DK/Pinnacle/Kalshi snapshots, 168-snap live JEV spine, and 10,000-world coupled dossier (`l1_prior_shift=0.203597`, `master_bundle_sha256: 26439040a7c8b47a`).
+- **What was proven**:
+  - `pytest` (6 MNF/calibration/coupler suites): `50 passed` in 68.60s.
+  - `python scripts/guardrails/connected-workflow-dossier-guard.py`: `PASS`.
+  - `node scripts/ops/consistency-gate.mjs`: `PASS` (`0` errors).
+  - Secret scan across 26 staged files: `0` hits.
+  - Neon `main` `neondb_owner` publish (`cmt4fewwj00lneat5q5h9dshh`, explicit founder override): `CAR +3.5` (`cmt4fffwz093neat513q0yw6t`) & `Carolina Panthers ML` (`mnf_w12_car_tb_ml_20261130`) set `PREMIUM` / `isPublished=TRUE` + mirrored to `picks_snapshot`; `TOTAL` remains unpublished (`QUARANTINED_TOTALS`).
+- **Next role must do**:
+  - Grade `CAR@TB` post-game and keep the automated Stage-5 `0 BETS` discipline intact unless a roof-conditioned multi-week OOS totals calibrator clears certification.
+
+---
+
 ## 2026-11-30 (Brier decomposition implemented; the word "temperature" is a trap)
 
 - **What changed**:
@@ -173,6 +208,37 @@ next role must do.
   - Promote `picks_snapshot` to main, then run the card->picks bridge against main so the card is actually graded.
   - Extend the box-score cache from 39 games to a full season so carries clears the 5% Hoeffding floor.
   - Rebuild totals calibration before any total play is published.
+## 2026-12-01 (Hermes takeover cycle -- /matchups Week 13 opener copy: stop printing the UTC day as the ET day, C-181)
+
+- **What changed**: `apps/web/lib/nfl-postgame/public-feed.ts` -- the `CLOSED` Week-12 branch printed "Week 13 opens Thu Dec 4" for the whole post-MNF stretch (it is what /matchups renders live on Tue 2026-12-01). The slate calendar's Week 13 `tnfKickoffIso` (`lib/packages/current-slate-meta.ts`) is `2026-12-04T01:15:00Z` = Thursday Dec 3, 8:15 PM ET; Dec 4 is a Friday. Every other sentence in the file renders the ET calendar day (MNF `2026-12-01T01:15:00Z` -> "Mon Nov 30"), so this was a UTC/ET slip. Extracted `WEEK13_TNF_OPENER_ET_LABEL = "Thu Dec 3"` + `WEEK13_TNF_MATCHUP = "KC @ LA"` and used them in both the status clause and the headline.
+- **Proven**: `week12-sunday-window.test.ts` 18/18 (added 2: the banner copy names "Thu Dec 3" and carries no "Dec 4", plus an Intl cross-check that renders the calendar's `tnfKickoffIso` in `America/New_York` and asserts it equals the copy constant, so the two cannot drift). `tsc --noEmit -p apps/web` exit 0. `scripts/trust-gate.mjs` OK (4,969 files). `apps/mobile/scripts/lint-rules.js` 0 violations. `scripts/guardrails/connected-workflow-dossier-guard.py` PASS (Stage 0..5 receipt + zero-contamination).
+- **Not proven / gaps**: `npm run guardrails` (`scripts/guardrails/run-all.mjs`) did not finish inside the cron window (secret-scan needs a TTY); ran the copy-relevant gates individually instead. `dependency-audit` still FAILS on the unwaived `cross-spawn 7.0.0-7.0.6` advisory -- pre-existing, not from this diff.
+- **Next role**: `resolveActiveNflSlateBanner` has no Week-13 branch, so /matchups keeps rendering the Week-12 CLOSED copy (now date-correct) for the rest of Week 13. Rolling the banner forward to a real Week-13 slate is the next content task.
+
+---
+
+## 2026-12-01 -- Weekly cadence v1.0 Tue 06:35 CT seal (Week 13)
+
+**Changed:** Ran the v1.0 Tuesday seal cadence for NFL Week 13 (ISO 2026-W49). Deliverable: `docs/predictions/research/2026-12-01/cadence_tick_mon_tue_fine_tune_seal_sun_early_w13.json` (170 lines, merkle `8ab65b9b5dbd92e2...`, phase `MON_TUE_FINE_TUNE_SEAL`, slot `SUN_EARLY`, v1.0).
+
+**Proven:** Seal verification 6/6 `unchanged=true` via `run_cadence_v25_injury_overlay.verify_seal` (`numpy 2.3.5`) -- sealed-center merkle `23245bcb...` == authoritative, candidate lineage matches, candidate tau rating 4.6607, coach-mind tau 0.42, EPA-dropoff table sha256 `9b8c701c...` unmodified, QB-questionable dropoff 0.0947. Canonical `coachMindsetHash` digest `354b4c132e200657...` and frozen EPA factor `9b8c701c162efa85...` confirmed unchanged. nflverse currency guard ran live: exit 0, all required datasets reach season 2026 (`pbp_participation` 404 soft WARN; `players` 618 / `contracts` 404 combined assets unreachable, soft). ISO-week second-seal guard exercised on a temp ledger: first seal for 2026-W49 succeeds, a second raises `SEAL BROKEN` (only `force=True` escapes). Live seal center (`2026-W44`) untouched.
+
+**Not proven / gaps:** The tick's writeup engine is still the Week-8 slate (`GSE-CoachMind-v5.3.0-W1W7-10kSim`, w1_w7 rows 18,738/18,019/9,981); publish gate FAILED with 0 tickets this run (all games PASS), so the record is flag-only and NOT a real Week-13 lock -- do not publish. `ensure_real_simulation_outputs` again wrote through the stale hardcoded `REPO` path (`data/packages/live-slate-writeups.json`, `data/writeups/latest_slate_writeups.json`, `apps/web/lib/writeups/coach-writeup-engine.ts`, `apps/web/lib/writeups/week8-2026-board.ts`, `docs/predictions/research/2026-10-29/GAME-DAY-CONTENT-PACKET-2026-10-29.md`); all five were restored, working tree left clean. The tick only runs under Python 3.13 (`pyarrow` present); ocr-venv (3.11) lacks `pyarrow` and fails at import.
+
+**Next role:** Active seal center stays `2026-W44` (`candidates/sealed-center.json`) -- do NOT advance it or the pinned `AUTHORITATIVE_MERKLE` in every cadence script breaks. Fix the hardcoded `REPO` path in `generate_slate_writeups.py` so cadence ticks stay inside the worktree. The writeup engine still needs a real Week-13 slate before the v1.0 lock means more than a flag-only record.
+
+---
+
+## 2026-12-01 (Hermes takeover cycle -- /picks + /record + /standings Monday copy: stop billing finished Sunday Night Football as upcoming, C-180)
+
+- **What changed**:
+  - `apps/web/lib/nfl-postgame/public-feed.ts`: the `WEEK_12_SUNDAY` banner window ran unbroken from the Sunday kickoff straight to the MNF kickoff, so on Monday afternoon `resolveActiveNflSlateBanner` still printed "Sunday Night Football LV @ CLE at 8:20 PM ET" -- a finished game described as upcoming -- and its eyebrow still said "Week 12 Sunday". Added `WEEK12_SNF_FINAL_UTC_MS` (kickoff + 4h) and split the `SNF` case: before it the clause reads "is under way at 8:20 PM ET", after it "has closed" and only MNF CAR @ TB remains; the eyebrow flips to "Week 12 Sunday & MNF" once SNF has closed.
+  - `apps/web/app/record/page.tsx`: the release-baseline header now reads "Week 12 Holiday & Sunday Closed - MNF Pending" and "Week 12 Sunday Slate Closed" instead of "Sunday Active", and the verified-baseline sub now says "Sunday Nov 29 slate closed; MNF CAR @ TB pending."
+  - `apps/web/app/standings/page.tsx`: feed timestamp label `Updated:` changed to `Feed as of:` to match `/matchups`.
+  - Tests: `apps/web/lib/nfl-postgame/__tests__/week12-sunday-window.test.ts` +3 cases (production-Monday close, live-SNF under way, post-MNF-kickoff honesty); `apps/web/__tests__/sleep-window-and-sunday-harmony.test.ts` pins rolled forward to the closed wording.
+- **What was proven**: `tsc --noEmit -p apps/web` exit `0`; `week12-sunday-window.test.ts` `16/16` and `sleep-window-and-sunday-harmony.test.ts` `8/8` under the `apps/web` vitest config; `trust-gate.mjs` OK (`4,969` files); `lint-rules.js` `0` violations; `connected-workflow-dossier-guard.py` PASS; `npm run guardrails` `37/39` (see NOT done).
+- **What was NOT done**: two guardrails are red for reasons unrelated to this diff and were NOT fixed: `dependency-audit` blocks on a NEW unwaived CRITICAL advisory (`cross-spawn 7.0.0-7.0.6`, Windows command injection) needing a patch bump or a dated waiver; `secret-scan` requires a TTY and cannot complete on this headless host. No flag, pick, board, price, SKU, gate, settlement or selection surface moved.
+- **Next role must do**: bump or waive `cross-spawn` so `dependency-audit` goes green; confirm the live `/picks`, `/record` and `/standings` deploys show the closed-Sunday / MNF wording after the Vercel build of `main`.
 
 ---
 

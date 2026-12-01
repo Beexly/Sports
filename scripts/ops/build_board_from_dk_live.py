@@ -69,6 +69,8 @@ def main() -> int:
     ap.add_argument("--home", required=True)
     ap.add_argument("--week", type=int, default=12)
     ap.add_argument("--out", default="")
+    ap.add_argument("--priced-only", action="store_true",
+                    help="drop rows with no two-sided price so coverage is over priceable markets")
     args = ap.parse_args()
 
     doc = json.loads(DK_LIVE.read_text(encoding="utf-8"))
@@ -85,9 +87,14 @@ def main() -> int:
     unpriced = 0
     for p in ev.get("props") or []:
         over, under = to_odds(p.get("over_odds")), to_odds(p.get("under_odds"))
-        if over is None or under is None:
+        # Keep unpriced rows instead of dropping them: Stage 5 still evaluates the
+        # line and reports PASS_UNPRICED, whereas dropping them hides the whole market
+        # (CAR@TB: 169 ESPN prop rows, none priced, board shipped empty).
+        _priced_row = over is not None and under is not None
+        if not _priced_row:
             unpriced += 1
-            continue
+            if args.priced_only:
+                continue
         market = MARKET_MAP.get(p.get("market"), p.get("market"))
         props.append({
             "athlete": p.get("player_name"),
@@ -99,7 +106,7 @@ def main() -> int:
             "open_line": p.get("open_line"),
             "over_american": over,
             "under_american": under,
-            "has_price": True,
+            "has_price": _priced_row,
             "last_updated": p.get("last_updated"),
         })
 
@@ -118,15 +125,25 @@ def main() -> int:
             "details": ev.get("details"),
             "spread": ev.get("spread"),
             "over_under": ev.get("over_under"),
+            "over_odds": ev.get("over_odds"),
+            "under_odds": ev.get("under_odds"),
+            "away_spread_odds": ev.get("away_spread_odds"),
+            "home_spread_odds": ev.get("home_spread_odds"),
+            "away_ml": ev.get("away_ml"),
+            "home_ml": ev.get("home_ml"),
         },
         "props_count": len(props),
-        "two_sided_priced_count": len(props),
+        "two_sided_priced_count": sum(1 for p in props if p.get("has_price")),
         "props": props,
         "price_provenance": {"source": str(DK_LIVE.relative_to(REPO_ROOT)), "unpriced_rows_dropped": unpriced},
     }
-    out = Path(args.out) if args.out else REPO_ROOT / "data" / "engine" / f"week{args.week}_{args.away.lower()}_{args.home.lower()}_dk_live_board.json"
+    # A relative --out is relative to the repo, not to the caller's cwd, or the final
+    # relative_to(REPO_ROOT) raises after the file has already been written.
+    out = (Path(args.out) if args.out else Path("data") / "engine" / f"week{args.week}_{args.away.lower()}_{args.home.lower()}_dk_live_board.json")
+    if not out.is_absolute():
+        out = REPO_ROOT / out
     out.write_text(json.dumps(board, indent=1), encoding="utf-8")
-    print(f"[dk-board] {args.away}@{args.home}: {len(props)} priced props, {unpriced} unpriced rows dropped")
+    print(f"[dk-board] {args.away}@{args.home}: {len(props)} props ({len(props) - unpriced} priced, {unpriced} unpriced kept as has_price=false)")
     print(f"[dk-board] lines: {ev.get('details')} | O/U {ev.get('over_under')}")
     print(f"[dk-board] wrote {out.relative_to(REPO_ROOT)}")
     return 0

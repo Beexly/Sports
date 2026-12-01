@@ -1,8 +1,8 @@
 {
   "schema": "gse.preflight_roster_gate.v1",
   "week": 12,
-  "as_of": "2026-11-29",
-  "generated_utc": "2026-11-28T00:26:15.009828+00:00",
+  "as_of": "2026-11-30",
+  "generated_utc": "2026-12-01T00:34:56.690631+00:00",
   "verified_by": "build_live_stage0_truth (ADR-0007 / ADR-0008 unified truth v2)",
   "note": "Synced from gse-unified-stage0-truth-v2",
   "max_age_days": 3,
@@ -168,10 +168,31 @@
       "status": "Out"
     },
     {
+      "name": "A.J. Dillon",
+      "team": "CAR",
+      "position": "RB",
+      "reason": "NFL 5:45 PM CST Official Roster Status: Waived",
+      "status": "Waived"
+    },
+    {
+      "name": "Bobby Okereke",
+      "team": "CAR",
+      "position": "LB",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Foot",
+      "status": "Out"
+    },
+    {
       "name": "Brady Christensen",
       "team": "CAR",
       "position": "G",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Hamstring"
+    },
+    {
+      "name": "Haynes King",
+      "team": "CAR",
+      "position": "QB",
+      "reason": "NFL 5:45 PM CST Official Inactives / Emergency 3rd QB: Out",
+      "status": "Out"
     },
     {
       "name": "Isaiah Simmons",
@@ -193,10 +214,32 @@
       "status": "IR"
     },
     {
-      "name": "Thomas Incoom",
+      "name": "Marco Wilson",
       "team": "CAR",
-      "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf"
+      "position": "CB",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Patrick Jones II",
+      "team": "CAR",
+      "position": "OLB",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
+    },
+    {
+      "name": "Sam Hecht",
+      "team": "CAR",
+      "position": "C",
+      "reason": "NFL 5:45 PM CST Official Inactives: Inactive",
+      "status": "Inactive"
+    },
+    {
+      "name": "TeRah Edwards",
+      "team": "CAR",
+      "position": "DT",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
     },
     {
       "name": "Case Keenum",
@@ -1788,10 +1831,39 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
-      "name": "Christian Rozeboom",
+      "name": "Antoine Winfield Jr.",
       "team": "TB",
-      "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Finger"
+      "position": "S",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
+    },
+    {
+      "name": "Benjamin Morrison",
+      "team": "TB",
+      "position": "CB",
+      "reason": "ESPN Live Injured Reserve (5:45 PM CST confirmed)",
+      "status": "IR"
+    },
+    {
+      "name": "Billy Schrauth",
+      "team": "TB",
+      "position": "G",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "DeMonte Capehart",
+      "team": "TB",
+      "position": "DT",
+      "reason": "NFL 5:45 PM CST Official Inactives: Inactive",
+      "status": "Inactive"
+    },
+    {
+      "name": "Easton Stick",
+      "team": "TB",
+      "position": "QB",
+      "reason": "NFL 5:45 PM CST Official Inactives / Emergency 3rd QB: Out",
+      "status": "Out"
     },
     {
       "name": "Jalen McMillan",
@@ -1799,6 +1871,27 @@
       "position": "WR",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee - PCL",
       "status": "IR"
+    },
+    {
+      "name": "Josh Hayes",
+      "team": "TB",
+      "position": "CB",
+      "reason": "ESPN Live Injured Reserve (5:45 PM CST confirmed)",
+      "status": "IR"
+    },
+    {
+      "name": "SirVocea Dennis",
+      "team": "TB",
+      "position": "LB",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Back",
+      "status": "Out"
+    },
+    {
+      "name": "Trevor Keegan",
+      "team": "TB",
+      "position": "G",
+      "reason": "NFL 5:45 PM CST Official Inactives / ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
     },
     {
       "name": "Cor'Dale Flott",
@@ -1928,36 +2021,6 @@
       "team": "LAR",
       "position": "G",
       "reason": "ESPN Live 2026-11-29: Injured Reserve"
-    },
-    {
-      "name": "Josh Hayes",
-      "team": "TB",
-      "position": "CB",
-      "reason": "ESPN Live 2026-11-29: Injured Reserve"
-    },
-    {
-      "name": "Benjamin Morrison",
-      "team": "TB",
-      "position": "CB",
-      "reason": "ESPN Live 2026-11-29: Injured Reserve"
-    },
-    {
-      "name": "Antoine Winfield Jr.",
-      "team": "TB",
-      "position": "S",
-      "reason": "ESPN Live 2026-11-29: Out"
-    },
-    {
-      "name": "Patrick Jones II",
-      "team": "CAR",
-      "position": "LB",
-      "reason": "ESPN Live 2026-11-29: Out"
-    },
-    {
-      "name": "Bobby Okereke",
-      "team": "CAR",
-      "position": "LB",
-      "reason": "ESPN Live 2026-11-29: Out"
     },
     {
       "name": "Brian Parker II",
@@ -2305,33 +2368,6 @@
       "source": "nflverse_or_espn"
     },
     {
-      "name": "Feleipe Franks",
-      "team": "CAR",
-      "position": "TE",
-      "report_status": "Questionable",
-      "injury": "Wrist",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Mitchell Evans",
-      "team": "CAR",
-      "position": "TE",
-      "report_status": "Questionable",
-      "injury": "Achilles",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Tommy Tremble",
-      "team": "CAR",
-      "position": "TE",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Caleb Williams",
       "team": "CHI",
       "position": "QB",
@@ -2665,33 +2701,6 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Josiah Trotter",
-      "team": "TB",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Oblique",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "SirVocea Dennis",
-      "team": "TB",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Tez Johnson",
-      "team": "TB",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Illness",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Dan Moore Jr.",
       "team": "TEN",
       "position": "OT",
@@ -2912,6 +2921,28 @@
         "espn_live_transactions_reinstated"
       ],
       "status": "REINSTATED_FROM_IR_PUP_LIVE"
+    },
+    "Thomas Incoom": {
+      "name": "Thomas Incoom",
+      "team": "CAR",
+      "position": "OLB",
+      "ramp_factor": 0.85,
+      "consensus_sources": [
+        "nfl_545pm_cst_official_inactives",
+        "espn_live_summary_cleared"
+      ],
+      "status": "REINSTATED_FROM_IR_CONFIRMED_ACTIVE"
+    },
+    "Christian Rozeboom": {
+      "name": "Christian Rozeboom",
+      "team": "TB",
+      "position": "LB",
+      "ramp_factor": 0.85,
+      "consensus_sources": [
+        "nfl_545pm_cst_official_inactives",
+        "espn_live_summary_cleared"
+      ],
+      "status": "REINSTATED_FROM_IR_CONFIRMED_ACTIVE"
     }
   },
   "effective_role_snap_share": {

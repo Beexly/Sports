@@ -716,52 +716,298 @@ def _build_sovereign_execution_receipt(
     return receipt
 
 
+TOTALS_CALIBRATION_GATE = "TOTALS_CALIBRATION_QUARANTINE"
+TOTALS_QUARANTINE_REASON = "QUARANTINED_TOTALS_DOME_PACE_BIAS_UNVALIDATED"
+
+# Certification a totals-calibration artifact must carry before it may move a
+# published number. Week 12's -11.9 mean bias came from three indoor dome
+# shootouts (PHI@DAL 77, CHI@DET 74, NYG@IND 64) while outdoor games settled
+# 23-37, so an in-sample additive constant is not transferable to an outdoor
+# venue (CAR@TB plays outdoors at Raymond James) and is not applied here.
+TOTALS_CALIBRATION_CERTIFICATION: dict[str, Any] = {
+    "min_distinct_weeks": 4,
+    "max_oos_mae": 10.5,
+    "max_abs_mean_bias": 2.0,
+    "requires_roof_conditioning": True,
+    "requires_out_of_sample": True,
+}
+
+_TOTALS_CALIBRATION_STATE: dict[str, Any] = {
+    "gate_status": TOTALS_CALIBRATION_GATE,
+    "applied": False,
+    "certified": False,
+    "reason": "NOT_EVALUATED",
+    "raw_fair_total": None,
+    "calibrated_fair_total": None,
+    "correction": 0.0,
+}
+
+
+def _resolve_totals_calibration(
+    raw_fair_total: float,
+    *,
+    week: int | None = None,
+    game_tag: str | None = None,
+    venue_roof: str | None = None,
+) -> dict[str, Any]:
+    """Resolve a totals-calibration receipt WITHOUT mutating any total.
+
+    The input is a model fair total. Market lines are never calibrated and never
+    mutated. A correction is applied only when the artifact certifies itself as
+    roof-conditioned AND out-of-sample across >= 4 distinct weeks with OOS MAE
+    <= 10.5 and |mean bias| <= 2.0. Everything else returns the raw total with
+    applied=False plus a machine-readable list of failed checks.
+    """
+    receipt: dict[str, Any] = {
+        "schema": "gse_totals_calibration_receipt_v1",
+        "gate_status": TOTALS_CALIBRATION_GATE,
+        "quarantine_reason": TOTALS_QUARANTINE_REASON,
+        "applied": False,
+        "certified": False,
+        "raw_fair_total": round(float(raw_fair_total), 4),
+        "calibrated_fair_total": round(float(raw_fair_total), 4),
+        "correction": 0.0,
+        "week": week,
+        "game_tag": game_tag,
+        "venue_roof": venue_roof,
+        "artifact": None,
+        "failed_checks": [],
+        "certification_thresholds": dict(TOTALS_CALIBRATION_CERTIFICATION),
+    }
+    path = REPO_ROOT / "data" / "calibration" / "totals_bias_calibration_2026.json"
+    if not path.is_file():
+        receipt["reason"] = "NO_CALIBRATION_ARTIFACT"
+        return receipt
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        receipt["reason"] = "CALIBRATION_ARTIFACT_UNREADABLE"
+        receipt["failed_checks"].append("unreadable")
+        return receipt
+
+    receipt["artifact"] = {
+        "path": str(path.relative_to(REPO_ROOT)),
+        "n_games": doc.get("n_games"),
+        "n_weeks": doc.get("n_weeks"),
+        "mean_bias_before": doc.get("mean_bias_before"),
+        "mae_after": doc.get("mae_after"),
+        "mean_bias_after": doc.get("mean_bias_after"),
+        "recommended_correction": doc.get("recommended_correction"),
+        "roof_conditioned": doc.get("roof_conditioned"),
+        "out_of_sample": doc.get("out_of_sample"),
+        "caution": doc.get("caution"),
+    }
+
+    failed: list[str] = receipt["failed_checks"]
+    if not bool(doc.get("out_of_sample")):
+        failed.append("not_out_of_sample")
+    if not bool(doc.get("roof_conditioned")):
+        failed.append("not_roof_conditioned")
+    def _num(value: Any) -> float | None:
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return None
+
+    n_weeks, mae, bias = _num(doc.get("n_weeks")), _num(doc.get("mae_after")), _num(doc.get("mean_bias_after"))
+    if n_weeks is None or n_weeks < float(TOTALS_CALIBRATION_CERTIFICATION["min_distinct_weeks"]):
+        failed.append("insufficient_distinct_weeks")
+    if mae is None or mae > float(TOTALS_CALIBRATION_CERTIFICATION["max_oos_mae"]):
+        failed.append("oos_mae_above_threshold")
+    if bias is None or abs(bias) > float(TOTALS_CALIBRATION_CERTIFICATION["max_abs_mean_bias"]):
+        failed.append("oos_mean_bias_above_threshold")
+    corr = doc.get("recommended_correction")
+    if corr is None:
+        failed.append("no_recommended_correction")
+    else:
+        try:
+            float(corr)
+        except (TypeError, ValueError):
+            failed.append("correction_not_numeric")
+            corr = None
+            receipt["artifact"]["correction_unparsed"] = doc.get("recommended_correction")
+
+    if failed:
+        receipt["reason"] = "TOTALS_CALIBRATION_NOT_CERTIFIED: " + ",".join(failed)
+        return receipt
+
+    receipt["certified"] = True
+    receipt["applied"] = True
+    receipt["correction"] = round(float(corr), 4)
+    receipt["calibrated_fair_total"] = round(float(raw_fair_total) + float(corr), 4)
+    receipt["reason"] = "CERTIFIED_ROOF_CONDITIONED_OOS_CALIBRATION_APPLIED"
+    return receipt
+
+
+_ONE_WAY_MARKET_TOKENS = ("anytime touchdown", "first touchdown", "anytime td", "first td")
+
+
+def _is_one_way_market(market: Any) -> bool:
+    """True for markets with no under side (TD scorer props)."""
+    text = str(market or "").strip().lower()
+    return any(tok in text for tok in _ONE_WAY_MARKET_TOKENS) or text.endswith(" td")
+
+
+def _board_fitness_report(
+    *,
+    board_doc: dict[str, Any] | None = None,
+    dossier_timestamp: str | None = None,
+    total_evaluated_markets: int | None = None,
+    board_age_hours_max: float = 2.0,
+    two_sided_coverage_min: float = 0.95,
+) -> dict[str, Any]:
+    """Full board-fitness verdict: age, two-sided coverage, fail-closed reasons.
+
+    The board's OWN timestamp is authoritative; the dossier timestamp is only a
+    fallback, and a board carrying no timestamp at all fails closed.
+    """
+    from datetime import datetime, timezone
+
+    def _age_hours(ts: Any) -> tuple[float | None, str | None]:
+        if not ts:
+            return None, "missing_timestamp"
+        try:
+            dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except (ValueError, TypeError):
+            return None, "unparseable_timestamp"
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc) - dt).total_seconds() / 3600.0, None
+
+    board_doc = board_doc or {}
+    board_ts = (
+        board_doc.get("generated_at_utc")
+        or board_doc.get("generated_at")
+        or board_doc.get("fetched_at_utc")
+        or board_doc.get("built_at_utc")
+    )
+    timestamp_source = "board" if board_ts else ("dossier" if dossier_timestamp else "none")
+    age_hours, age_err = _age_hours(board_ts or dossier_timestamp)
+
+    priced = board_doc.get("two_sided_priced_count")
+    if priced is None:
+        props = board_doc.get("props") or []
+        priced = sum(
+            1
+            for p in props
+            if isinstance(p, dict)
+            and p.get("market_over_american") is not None
+            and p.get("market_under_american") is not None
+        )
+    priced = int(priced or 0)
+
+    # Denominator = markets that CAN be two-way priced. Inherently one-way markets
+    # (Anytime TD, First TD scorer) never carry an under, so counting them drags coverage
+    # down for no reason and false-HALTs a perfectly priced board.
+    total = total_evaluated_markets
+    _props = [p for p in (board_doc.get("props") or []) if isinstance(p, dict)]
+    if _props:
+        _two_way = [p for p in _props if not _is_one_way_market(p.get("market"))]
+        priced = sum(1 for p in _two_way if p.get("has_price") or (
+            p.get("market_over_american") is not None and p.get("market_under_american") is not None
+        ))
+        game_lines = board_doc.get("game_lines") or {}
+        if isinstance(game_lines, dict):
+            # count markets, not keys: spread / total / moneyline. A line counts as priced
+            # only when its own two-way odds are present.
+            _line_pairs = (
+                ("spread", ("away_spread_odds", "home_spread_odds")),
+                ("over_under", ("over_odds", "under_odds")),
+                ("away_ml", ("away_ml", "home_ml")),
+            )
+            n_lines = 0
+            for _price_key, _odds_keys in _line_pairs:
+                if game_lines.get(_price_key) is None:
+                    continue
+                n_lines += 1
+                if all(game_lines.get(k) is not None for k in _odds_keys):
+                    priced += 1
+        else:
+            n_lines = len(game_lines)
+        total = len(_two_way) + n_lines
+    elif total is None:
+        game_lines = board_doc.get("game_lines") or {}
+        n_lines = len(game_lines) if isinstance(game_lines, (list, tuple, dict)) else 0
+        total = int(board_doc.get("props_count") or len(_props)) + n_lines
+    total_eval = max(int(total or 0), 1)
+    coverage = round(priced / total_eval, 6)
+
+    failures: list[str] = []
+    if age_err:
+        failures.append(age_err)
+    elif age_hours is not None and age_hours > board_age_hours_max:
+        failures.append(f"stale_board:{age_hours:.2f}h>{board_age_hours_max:.2f}h")
+    if coverage < two_sided_coverage_min:
+        failures.append(f"two_sided_coverage:{coverage:.3f}<{two_sided_coverage_min:.3f}")
+
+    return {
+        "schema": "gse_board_fitness_report_v1",
+        "pass": not failures,
+        "failures": failures,
+        "board_age_hours": None if age_hours is None else round(age_hours, 4),
+        "board_age_hours_max": board_age_hours_max,
+        "timestamp_source": timestamp_source,
+        "board_timestamp": board_ts or dossier_timestamp,
+        "priced_two_sided_count": priced,
+        "total_evaluated_markets": int(total or 0),
+        "two_sided_coverage": coverage,
+        "two_sided_coverage_min": two_sided_coverage_min,
+    }
+
+
+def stage_b_weather_filter_reason(signal_family_idx: Any, is_indoor: bool, wind_mph: float) -> str | None:
+    """Why Stage B excludes an equation's signal-family bit before Stage C (None = kept).
+
+    Dome games cannot express weather-only bits (family % 29 == 0); calm-wind games cannot express
+    high-wind-only bits (family % 37 == 0). These exclusions are deliberate physics gates, and the
+    Stage B -> Stage C count difference (236 on CAR@TB) is exactly this set; it is now a disclosed ledger.
+    """
+    if signal_family_idx is None:
+        return None
+    f_int = int(signal_family_idx)
+    if is_indoor and f_int % 29 == 0:
+        return "indoor_weather_only_bit"
+    if wind_mph < 12.0 and f_int % 37 == 0:
+        return "calm_wind_high_wind_only_bit"
+    return None
+
+
 def _check_board_fitness(
     dossier_timestamp: str | None = None,
     board_age_hours_max: float = 2.0,
     two_sided_coverage_min: float = 0.95,
+    board_doc: dict[str, Any] | None = None,
+    total_evaluated_markets: int | None = None,
 ) -> bool:
     """
     Board-Age Fitness Gate: block publication if board is stale or under-priced.
 
-    FITNESS GATE: Prevent publication of plays/props from boards that are too old (>2h)
-    or lack sufficient two-sided pricing (<95%).
+    FITNESS GATE: Prevent publication of plays/props from boards that are too old
+    (>2h) or lack sufficient two-sided pricing (<95%).
 
     FAIL-CLOSED: missing/unparseable timestamps return False (block publication).
 
     Args:
-        dossier_timestamp: ISO timestamp from the dossier/receipt.
+        dossier_timestamp: ISO timestamp from the dossier/receipt (fallback only).
         board_age_hours_max: Maximum age in hours before board is stale.
         two_sided_coverage_min: Minimum fraction of markets with two-sided prices.
+        board_doc: The loaded odds board. When supplied its own timestamp wins and
+            its priced counts drive the coverage ratio.
+        total_evaluated_markets: Denominator for coverage; defaults to the board's
+            own props + game lines.
 
     Returns:
-        True if board passes fitness gate, False if stale/under-priced/missing data.
+        True if board passes fitness gate, False if stale/under-priced/missing.
     """
-    from datetime import datetime, timezone
-
-    # FAIL-CLOSED: missing timestamp blocks publication
-    if not dossier_timestamp:
-        return False
-
-    # Check board age
-    try:
-        dt = datetime.fromisoformat(dossier_timestamp.replace("Z", "+00:00"))
-        now = datetime.now(timezone.utc)
-        age_hours = (now - dt).total_seconds() / 3600
-        if age_hours > board_age_hours_max:
-            return False
-    except (ValueError, TypeError):
-        # FAIL-CLOSED: unparseable timestamp blocks publication
-        return False
-
-    # TODO: Implement two_sided_coverage check when board data is available.
-    # This requires access to the loaded board JSON to count priced_two_sided_count
-    # and total_evaluated_markets. Currently only dossier_timestamp is available.
-    # The Stage 5 conjunction gate already validates two-sided pricing for individual
-    # markets, so this is a redundant check at the board level.
-    # For now: pass (the Stage 5 checks are the authoritative two-sided gate).
-
-    return True
+    return bool(
+        _board_fitness_report(
+            board_doc=board_doc,
+            dossier_timestamp=dossier_timestamp,
+            total_evaluated_markets=total_evaluated_markets,
+            board_age_hours_max=board_age_hours_max,
+            two_sided_coverage_min=two_sided_coverage_min,
+        )["pass"]
+    )
 
 
 def _is_week10_corpus_wire_first_ready(stage2_receipt: dict[str, Any] | None = None) -> bool:
@@ -3023,7 +3269,7 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
     py_domains_path = REPO_ROOT / "data" / "engine" / "tnf_jax_bal_python_31_domains_telemetry_2026_11_05.json"
     if not globals().get("_PY_DOMAINS_EXECUTED_IN_PROCESS", False) or not py_domains_path.is_file():
         from scripts.ops.run_python_25_intelligence_domains import main as run_py_domains_main
-        run_py_domains_main()
+        run_py_domains_main(away=away, home=home)
         globals()["_PY_DOMAINS_EXECUTED_IN_PROCESS"] = True
     py_domains_telemetry = (
         json.loads(py_domains_path.read_text(encoding="utf-8"))
@@ -3474,6 +3720,7 @@ def run_stage1b_all_5367_equations_pre_sim_review(
     category_counts: dict[str, int] = {}
     category_active_counts: dict[str, int] = {}
     category_raw_deltas: dict[str, list[float]] = {}
+    stage_b_to_c_ledger: dict[str, dict[str, int]] = {}
     signal_families_seen: set[str] = set()
     active_bit_indices: set[int] = set()
 
@@ -3484,9 +3731,10 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         if fam_idx is not None:
             f_int = int(fam_idx)
             # Filter weather-only bits on indoor domes & high-wind-only bits in calm weather
-            if is_indoor_1b and (f_int % 29 == 0):
-                continue
-            if wind_1b < 12.0 and (f_int % 37 == 0):
+            _why_dropped = stage_b_weather_filter_reason(fam_idx, is_indoor_1b, wind_1b)
+            if _why_dropped:
+                _led = stage_b_to_c_ledger.setdefault(cat, {})
+                _led[_why_dropped] = _led.get(_why_dropped, 0) + 1
                 continue
             signal_families_seen.add(str(fam_idx))
             active_bit_indices.add(f_int % 288)
@@ -3515,6 +3763,8 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         orthogonalized_vec.append(ortho_delta)
         stage_c_clusters[cat] = {
             "equations_in_cluster": n_eq,
+            "equations_in_stage_b": int(category_counts.get(cat, n_eq)),
+            "dropped_between_b_and_c": dict(stage_b_to_c_ledger.get(cat, {})),
             "raw_delta_sum": round(raw_sum, 5),
             "effective_spectral_rank_r_eff": round(r_eff, 3),
             "orthogonalization_scale": round(ortho_scale, 4),
@@ -5715,17 +5965,26 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         v61_zero_book_seal = str(v61_tensor["zero_bookmaker_pre_stage5_seal_sha256"])
         # Stage 2 records GSE's own pure Coach-First fair spread & fair total (0% Vegas!)
         posted_home_spread = float(v61_sim_a["summary"]["gse_fair_home_spread"])
-        posted_total = float(v61_sim_a["summary"]["gse_fair_total"])
-        # Apply totals bias calibration if available (additive correction for systematic under-projection)
-        try:
-            _totals_cal_path = REPO_ROOT / "data" / "calibration" / "totals_bias_calibration_2026.json"
-            if _totals_cal_path.is_file():
-                _totals_cal = json.loads(_totals_cal_path.read_text(encoding="utf-8"))
-                _correction = _totals_cal.get("recommended_correction")
-                if _correction is not None:
-                    posted_total = posted_total + float(_correction)
-        except Exception:
-            pass  # Calibration failure is non-blocking
+        # NOTE: inside Stage 2 `posted_total` holds GSE's OWN fair total, not a market
+        # line (Stage 5 re-reads the market line from env_cfg). The raw value stays
+        # immutable: adding a constant here silently shifts every over/under
+        # probability derived from it below (over_prob/under_prob), which is exactly
+        # how the in-sample +11.9 Week-12 constant corrupted the Stage 2 summaries.
+        gse_fair_total_raw = float(v61_sim_a["summary"]["gse_fair_total"])
+        _venue_raw = stage0_allowlist.get("venue")
+        _venue_roof = None
+        if isinstance(_venue_raw, dict):
+            _venue_roof = str(_venue_raw.get("roof") or "").strip().lower() or None
+        totals_calibration_receipt = _resolve_totals_calibration(
+            gse_fair_total_raw,
+            week=int(week),
+            game_tag=f"{away}_{home}".lower(),
+            venue_roof=_venue_roof,
+        )
+        gse_fair_total_calibrated = float(totals_calibration_receipt["calibrated_fair_total"])
+        posted_total = gse_fair_total_calibrated
+        _TOTALS_CALIBRATION_STATE.clear()
+        _TOTALS_CALIBRATION_STATE.update(totals_calibration_receipt)
 
         sim_branch_a = {
             "vectors": v61_sim_a["vectors"],
@@ -5878,6 +6137,9 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             "entropic_tilting": sim_branch_b.get("entropic_tilting", {}),
         },
     }
+    stage2_receipt["totals_calibration"] = totals_calibration_receipt
+    stage2_receipt["gse_fair_total_raw"] = round(float(gse_fair_total_raw), 4)
+    stage2_receipt["gse_fair_total_calibrated"] = round(float(gse_fair_total_calibrated), 4)
     stage2_receipt["stage2_receipt_sha256"] = _sha256_obj(stage2_receipt)
     return stage2_receipt, sim_branch_a, sim_branch_b
 
@@ -8168,8 +8430,12 @@ def run_stage5_360_conjunction_gate(
     is_jax_bal = (away, home) == ("JAX", "BAL") and week <= 9
     env_cfg = _get_matchup_env(away, home, week)
     if not is_jax_bal and "jax_bal" in board_rel_path.lower():
+        _live_board = f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_live_board.json"
         cand_25 = f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_25.json"
-        board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_06.json"
+        if (REPO_ROOT / _live_board).is_file():
+            board_rel_path = _live_board
+        else:
+            board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_06.json"
 
     # IDLE-1A: Load-bearing priors for Stage 5 conjunction gate, Student-t copula df, CQR width, and AFML Kelly sizing
     load_bearing = stage2_receipt.get("combined_load_bearing_priors") or {}
@@ -8235,7 +8501,16 @@ def run_stage5_360_conjunction_gate(
         eff_conf = default_conf if is_jax_bal else min(72, max(51, int(round(58 + edge * 200))))
         # Keep strict PASS discipline on JAX @ BAL, WIRE-FIRST Week 10+ hold, and any line failing Stage 5 conjunction
         over_div_cap = (not is_jax_bal) and (edge > 0.12)
-        raw_pub_ok = False if (is_jax_bal or over_div_cap) else bool(0.035 <= edge <= 0.12 and w_lb > mkt_p and eff_conf >= 65)
+        # A line whose own calibrator has negative skill (Brier worse than its baseline)
+        # must not publish, even when the edge arithmetic looks fine. Without this the
+        # card shipped CAR +3.0 at skill -0.1146 / Brier 0.2767 vs 0.2483 - the
+        # worst-calibrated line on the board - while `skill_gate_passed` was false.
+        _skill_ok = bool(cal_eval.get("skill_gate_passed", False))
+        raw_pub_ok = (
+            False
+            if (is_jax_bal or over_div_cap or not _skill_ok)
+            else bool(0.035 <= edge <= 0.12 and w_lb > mkt_p and eff_conf >= 65)
+        )
         pub_ok = False if wire_first_hold else raw_pub_ok
         if wire_first_hold and raw_pub_ok:
             gate_reason_str = (
@@ -8245,6 +8520,12 @@ def run_stage5_360_conjunction_gate(
         elif over_div_cap:
             gate_reason_str = (
                 f"PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = {edge:+.4f} exceeds +12.0% Stage-5 divergence quarantine."
+            )
+        elif not _skill_ok:
+            gate_reason_str = (
+                f"PASS_CALIBRATION_SKILL_GATE: calibrator has negative skill for {mkt} "
+                f"(skill={float(cal_eval.get('skill', 0.0)):+.4f}, brier={float(cal_eval.get('brier', 0.0)):.4f} "
+                f"vs baseline {float(cal_eval.get('brier_baseline', 0.0)):.4f}); probability is uncalibrated."
             )
         elif pub_ok:
             gate_reason_str = "CLEARED_STAGE5_CONJUNCTION_GATE"
@@ -8358,6 +8639,31 @@ def run_stage5_360_conjunction_gate(
             ),
         ),
     ]
+
+    # TOTALS_CALIBRATION_QUARANTINE, applied AFTER the game-line ticket builder so it
+    # overrides any CLEARED verdict. Full-game totals stay unpublishable while the
+    # dome/outdoor pace bias is unvalidated out-of-sample (Week 12: three indoor
+    # shootouts of 77/74/64 points against outdoor finals of 23-37). Item-level flags
+    # are flipped because autonomous_pregame_board.py reads item level, not the
+    # stage-5 top level.
+    _totals_quarantined_selections: list[str] = []
+    for _tk in game_line_evaluations:
+        if str(_tk.get("market") or "").strip().lower() not in {"total", "full_game_total"}:
+            continue
+        _totals_quarantined_selections.append(str(_tk.get("selection") or ""))
+        _tk["publishAllowed"] = False
+        _tk["bet_permitted"] = False
+        _tk["decision"] = "PASS"
+        _tk["recommended_kelly_units"] = 0.0
+        _tk["totals_calibration_gate"] = TOTALS_CALIBRATION_GATE
+        _tk["totals_calibration_applied"] = bool(_TOTALS_CALIBRATION_STATE.get("applied"))
+        _tk["gate_reason"] = (
+            TOTALS_QUARANTINE_REASON
+            + ": full-game total quarantined until a roof-conditioned multi-week OOS "
+            "calibration clears (OOS MAE < 10.5, |mean bias| < 2.0); "
+            + f"calibration_applied={bool(_TOTALS_CALIBRATION_STATE.get('applied'))}; "
+            + f"raw_fair_total={_TOTALS_CALIBRATION_STATE.get('raw_fair_total')}."
+        )
 
     # STAGE5_TURBULENCE_CIRCUIT_BREAKER: block backing any club in CRITICAL midweek QB/coaching turbulence
     _s2_priors = dict(stage2_receipt.get("compiled_stage1_priors") or {})
@@ -8690,20 +8996,28 @@ def run_stage5_360_conjunction_gate(
         if ath_decoy.get("block_over_bets") and lean_side == "OVER":
             lean_side = "UNDER"
         win_prob_lean = min(0.780, p_over if lean_side == "OVER" else p_under)
-        # Apply temperature calibration from prop_calibration_map_2026.json
-        # if available (linear center shrink: p_cal = 0.5 + k * (p_raw - 0.5))
+        # SINGLE CALIBRATION HEAD INVARIANT: p_over is already the output of the v66
+        # walk-forward calibration head above. Stacking a global linear centre-shrink
+        # (k=0.30) on top of it drove the effective slope to ~0.255 and made a genuine
+        # edge arithmetically unable to clear the -110 breakeven (0.5238). The
+        # artifact is recorded for provenance and deliberately NOT applied.
+        _prop_calibration_layers: dict[str, Any] = {"v66_head": True}
         try:
             _cal_map_path = REPO_ROOT / "data" / "engine" / "prop_calibration_map_2026.json"
             if _cal_map_path.is_file():
                 _cal_map = json.loads(_cal_map_path.read_text(encoding="utf-8"))
                 _temp = _cal_map.get("probability_temperature")
-                _semantics = _cal_map.get("temperature_semantics")
-                if _temp is not None and _semantics == "linear_center_shrink":
-                    # p_cal = 0.5 + k * (p_raw - 0.5)
-                    win_prob_lean = 0.5 + float(_temp) * (win_prob_lean - 0.5)
-                    win_prob_lean = max(0.01, min(0.99, win_prob_lean))  # Clamp to valid range
-        except Exception:
-            pass  # Calibration failure is non-blocking
+                if _temp is not None:
+                    _prop_calibration_layers["global_temperature_ignored"] = float(_temp)
+                    _prop_calibration_layers["global_temperature_reason"] = (
+                        "STACKED_SHRINK_FORBIDDEN_SINGLE_HEAD_INVARIANT"
+                    )
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as _cal_exc:
+            # Never blocks the gate, but must not vanish: a malformed calibration map used
+            # to disappear behind a bare `except Exception: pass`.
+            _prop_calibration_layers["calibration_map_read_failed"] = (
+                f"{type(_cal_exc).__name__}: {_cal_exc}"[:160]
+            )
         wilson_lb_lean = wilson_lower_bound(win_prob_lean * n_sims, n_sims)
         edge_vs_minus_110 = float(emp_eval["edge"]) if emp_eval["publishAllowed"] else 0.0
         if v66_prop_meta is not None:
@@ -8725,9 +9039,11 @@ def run_stage5_360_conjunction_gate(
             _fam_temp = _fam_cfg.get("temp")
             _fam_max_prob = _fam_cfg.get("max_prob_cap")
             if _fam_temp is not None:
-                # Apply family-specific linear temperature: p_cal = 0.5 + temp * (p_raw - 0.5)
-                win_prob_lean = 0.5 + float(_fam_temp) * (win_prob_lean - 0.5)
-                win_prob_lean = max(0.01, min(0.99, win_prob_lean))
+                # A family temperature is a second shrink on an already-calibrated
+                # probability: recorded, never applied. Family risk is expressed as a
+                # hard eligibility quarantine below, not as a probability tweak.
+                _prop_calibration_layers["family_temperature_ignored"] = float(_fam_temp)
+                _prop_calibration_layers["family_key"] = _fam_key
             if _fam_max_prob is not None:
                 # Cap probability at family maximum
                 win_prob_lean = min(win_prob_lean, float(_fam_max_prob))
@@ -8839,6 +9155,7 @@ def run_stage5_360_conjunction_gate(
             "is_decoy_trap": bool(ath_decoy.get("is_decoy_trap", False)),
             "trap_firewall": trap_audit,
             **({"v66_props_calibration": v66_prop_meta} if v66_prop_meta is not None else {}),
+            "calibration_layers": _prop_calibration_layers,
             "student_t_copula_df_nu": student_t_copula_df_nu,
             "afml_meta_label_kelly_multiplier": afml_meta_label_kelly_multiplier,
             "cqr_interval_width_mult": cqr_interval_width_mult,
@@ -9421,6 +9738,39 @@ def run_stage5_360_conjunction_gate(
                 reverse=True,
             )[:15]
 
+    # BOARD-FITNESS CIRCUIT BREAKER. The gate reads the BOARD's own timestamp (the
+    # dossier timestamp is only a fallback) and requires real two-sided coverage.
+    # On failure every item is disarmed, because the board compiler
+    # (autonomous_pregame_board.py) reads item-level flags, not the top level.
+    try:
+        _board_fitness = _board_fitness_report(
+            board_doc=board,
+            dossier_timestamp=stage0_allowlist.get("generated_at_utc"),
+            total_evaluated_markets=len(game_line_evaluations) + len(prop_evaluations),
+        )
+    except Exception as _fit_exc:  # noqa: BLE001 - a broken gate must not become a passing gate
+        _board_fitness = {
+            "schema": "gse_board_fitness_report_v1",
+            "pass": False,
+            "failures": [f"fitness_report_error:{type(_fit_exc).__name__}"],
+            "board_age_hours": None,
+            "two_sided_coverage": None,
+            "timestamp_source": "error",
+        }
+    if not _board_fitness["pass"]:
+        _fitness_reason = "HALT_BOARD_FITNESS_FAILED: " + "|".join(_board_fitness["failures"])
+        circuit_breaker_status = "HALT_BOARD_FITNESS_FAILED"
+        for _item in list(game_line_evaluations) + list(prop_evaluations):
+            _item["publishAllowed"] = False
+            _item["bet_permitted"] = False
+            _item["decision"] = "PASS"
+            _item["recommended_kelly_units"] = 0.0
+            _item["gate_reason"] = _fitness_reason
+        approved_prop_bets = 0
+        approved_game_bets = 0
+        total_approved_bets = 0
+        ranked_prop_edges = []
+
     stage5_receipt = {
         "schema": "gse_stage5_360_conjunction_gate_receipt_v1",
         "books_entered_strictly_last": bool(coach_first_books_last_pack is not None),
@@ -9428,9 +9778,13 @@ def run_stage5_360_conjunction_gate(
         "coach_first_books_last_and_anchor_parlays": coach_first_books_last_pack,
         "parent_stage3_4_receipt_sha256": stage3_4_receipt["stage3_4_receipt_sha256"],
         "publishAllowed": bool(
-            total_approved_bets > 0
-            and _check_board_fitness(dossier_timestamp=stage0_allowlist.get("generated_at_utc"))
+            _board_fitness["pass"]
+            and (
+                sum(1 for _e in game_line_evaluations if _e.get("publishAllowed") is True) > 0
+                or sum(1 for _p in prop_evaluations if _p.get("publishAllowed") is True) > 0
+            )
         ),
+        "board_fitness": _board_fitness,
         "circuit_breaker_status": circuit_breaker_status,
         "max_prop_win_prob": round(max_prop_win_prob, 4),
         "load_bearing_gate_parameters": {
@@ -9467,7 +9821,15 @@ def run_stage5_360_conjunction_gate(
             "purged_ml_residual_stack": False,
             "snap_filtered_healthy_usage": bool(int(week) >= 10),
             "calibrated_prop_dispersion_zero_dnp": bool(len(_prop_fam_heads) > 0),
-            "discrete_quarter_scoring": bool(is_cf_s5),
+            # Evidence-derived, not mode-derived: this flag used to be bool(is_cf_s5),
+            # so it reported "discrete quarter scoring: true" whenever Coach-First mode
+            # was on, whether or not any empirical period vector existed. It now reads
+            # the actual Stage 3/4 period projections.
+            "discrete_quarter_scoring": bool(
+                (stage3_4_receipt.get("derivatives_and_exotics_360") or {}).get(
+                    "quarters_and_halves_team_projections"
+                )
+            ),
             "oof_sniper_stage5_conjunction_gate": False,
             "divergence_firewall_1_75_sd": bool(int(week) >= 10),
             "single_side_period_cap_per_game": True,
@@ -10048,8 +10410,15 @@ def execute_connected_game_workflow(
     home_u = home.strip().upper()
     is_cf_exec = _is_pure_coach_first_active(week, explicit_flag=pure_coach_first)
     if (away_u, home_u) != ("JAX", "BAL") and "jax_bal" in board_rel_path.lower():
+        # Prefer the LIVE priced board. The dated `_dk_full_board_2026_11_06` snapshot is a
+        # static line-only artifact (has_price=false, null odds on every row); Stage 5 then
+        # scores priced coverage against unpriced rows and HALTs on a board that is fine.
+        _live_board = f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_live_board.json"
         cand_25 = f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_25.json"
-        board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_06.json"
+        if (REPO_ROOT / _live_board).is_file():
+            board_rel_path = _live_board
+        else:
+            board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_06.json"
 
     board_abs_path = REPO_ROOT / board_rel_path
     if board_abs_path.is_file():

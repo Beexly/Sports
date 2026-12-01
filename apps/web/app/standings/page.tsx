@@ -152,7 +152,7 @@ export default async function StandingsPage(): Promise<JSX.Element> {
             Win-loss records and points are factual game results.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-ion-2">
-            <span>Updated: {feed.asOf}</span>
+            <span>Feed as of: {feed.asOf}</span>
             <span>|</span>
             <Link href="/matchups" className="text-plasma hover:text-ion-white">
               {copy.linkLabel} -&gt;
