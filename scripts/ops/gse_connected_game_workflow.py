@@ -955,6 +955,23 @@ def _board_fitness_report(
     }
 
 
+def stage_b_weather_filter_reason(signal_family_idx: Any, is_indoor: bool, wind_mph: float) -> str | None:
+    """Why Stage B excludes an equation's signal-family bit before Stage C (None = kept).
+
+    Dome games cannot express weather-only bits (family % 29 == 0); calm-wind games cannot express
+    high-wind-only bits (family % 37 == 0). These exclusions are deliberate physics gates, and the
+    Stage B -> Stage C count difference (236 on CAR@TB) is exactly this set; it is now a disclosed ledger.
+    """
+    if signal_family_idx is None:
+        return None
+    f_int = int(signal_family_idx)
+    if is_indoor and f_int % 29 == 0:
+        return "indoor_weather_only_bit"
+    if wind_mph < 12.0 and f_int % 37 == 0:
+        return "calm_wind_high_wind_only_bit"
+    return None
+
+
 def _check_board_fitness(
     dossier_timestamp: str | None = None,
     board_age_hours_max: float = 2.0,
@@ -3703,6 +3720,7 @@ def run_stage1b_all_5367_equations_pre_sim_review(
     category_counts: dict[str, int] = {}
     category_active_counts: dict[str, int] = {}
     category_raw_deltas: dict[str, list[float]] = {}
+    stage_b_to_c_ledger: dict[str, dict[str, int]] = {}
     signal_families_seen: set[str] = set()
     active_bit_indices: set[int] = set()
 
@@ -3713,9 +3731,10 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         if fam_idx is not None:
             f_int = int(fam_idx)
             # Filter weather-only bits on indoor domes & high-wind-only bits in calm weather
-            if is_indoor_1b and (f_int % 29 == 0):
-                continue
-            if wind_1b < 12.0 and (f_int % 37 == 0):
+            _why_dropped = stage_b_weather_filter_reason(fam_idx, is_indoor_1b, wind_1b)
+            if _why_dropped:
+                _led = stage_b_to_c_ledger.setdefault(cat, {})
+                _led[_why_dropped] = _led.get(_why_dropped, 0) + 1
                 continue
             signal_families_seen.add(str(fam_idx))
             active_bit_indices.add(f_int % 288)
@@ -3744,6 +3763,8 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         orthogonalized_vec.append(ortho_delta)
         stage_c_clusters[cat] = {
             "equations_in_cluster": n_eq,
+            "equations_in_stage_b": int(category_counts.get(cat, n_eq)),
+            "dropped_between_b_and_c": dict(stage_b_to_c_ledger.get(cat, {})),
             "raw_delta_sum": round(raw_sum, 5),
             "effective_spectral_rank_r_eff": round(r_eff, 3),
             "orthogonalization_scale": round(ortho_scale, 4),
