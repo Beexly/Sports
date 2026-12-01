@@ -5,6 +5,18 @@ next role must do.
 
 ---
 
+## 2026-12-01 -- Weekly cadence v1.0 Tue 06:35 CT seal (Week 13)
+
+**Changed:** Ran the v1.0 Tuesday seal cadence for NFL Week 13 (ISO 2026-W49). Deliverable: `docs/predictions/research/2026-12-01/cadence_tick_mon_tue_fine_tune_seal_sun_early_w13.json` (170 lines, merkle `8ab65b9b5dbd92e2...`, phase `MON_TUE_FINE_TUNE_SEAL`, slot `SUN_EARLY`, v1.0).
+
+**Proven:** Seal verification 6/6 `unchanged=true` via `run_cadence_v25_injury_overlay.verify_seal` (`numpy 2.3.5`) -- sealed-center merkle `23245bcb...` == authoritative, candidate lineage matches, candidate tau rating 4.6607, coach-mind tau 0.42, EPA-dropoff table sha256 `9b8c701c...` unmodified, QB-questionable dropoff 0.0947. Canonical `coachMindsetHash` digest `354b4c132e200657...` and frozen EPA factor `9b8c701c162efa85...` confirmed unchanged. nflverse currency guard ran live: exit 0, all required datasets reach season 2026 (`pbp_participation` 404 soft WARN; `players` 618 / `contracts` 404 combined assets unreachable, soft). ISO-week second-seal guard exercised on a temp ledger: first seal for 2026-W49 succeeds, a second raises `SEAL BROKEN` (only `force=True` escapes). Live seal center (`2026-W44`) untouched.
+
+**Not proven / gaps:** The tick's writeup engine is still the Week-8 slate (`GSE-CoachMind-v5.3.0-W1W7-10kSim`, w1_w7 rows 18,738/18,019/9,981); publish gate FAILED with 0 tickets this run (all games PASS), so the record is flag-only and NOT a real Week-13 lock -- do not publish. `ensure_real_simulation_outputs` again wrote through the stale hardcoded `REPO` path (`data/packages/live-slate-writeups.json`, `data/writeups/latest_slate_writeups.json`, `apps/web/lib/writeups/coach-writeup-engine.ts`, `apps/web/lib/writeups/week8-2026-board.ts`, `docs/predictions/research/2026-10-29/GAME-DAY-CONTENT-PACKET-2026-10-29.md`); all five were restored, working tree left clean. The tick only runs under Python 3.13 (`pyarrow` present); ocr-venv (3.11) lacks `pyarrow` and fails at import.
+
+**Next role:** Active seal center stays `2026-W44` (`candidates/sealed-center.json`) -- do NOT advance it or the pinned `AUTHORITATIVE_MERKLE` in every cadence script breaks. Fix the hardcoded `REPO` path in `generate_slate_writeups.py` so cadence ticks stay inside the worktree. The writeup engine still needs a real Week-13 slate before the v1.0 lock means more than a flag-only record.
+
+---
+
 ## 2026-12-01 (Hermes takeover cycle -- /picks + /record + /standings Monday copy: stop billing finished Sunday Night Football as upcoming, C-180)
 
 - **What changed**:
