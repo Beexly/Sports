@@ -435,6 +435,54 @@ def _week_hint() -> int:
     return 12
 
 
+def _latest_pinnacle_snapshot(tag: str) -> Path | None:
+    """Newest data/engine/*pinnacle_360_pricecheck*.json whose `games` holds `tag`."""
+    cands = sorted(
+        (REPO_ROOT / "data" / "engine").glob("*pinnacle_360_pricecheck*.json"),
+        key=lambda q: q.stat().st_mtime,
+        reverse=True,
+    )
+    for q in cands:
+        try:
+            doc = json.loads(q.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"[pricing] unreadable Pinnacle snapshot {q.name}: {exc}", flush=True)
+            continue
+        if tag in (doc.get("games") or {}):
+            return q
+    return None
+
+
+def _merge_live_pinnacle_into_board(board_rel: str, away: str, home: str) -> str:
+    """Chain merge_pinnacle_prices_into_board.py --drop-unpriced after a DK rebuild.
+
+    Fail closed: a missing snapshot or failed merge raises instead of returning an
+    unpriced board that would silently publish as 0/N priced.
+    """
+    import subprocess
+
+    tag = f"{away}@{home}"
+    snap = _latest_pinnacle_snapshot(tag)
+    if snap is None:
+        raise RuntimeError(
+            f"no Pinnacle 360 snapshot in data/engine covers {tag}; refusing unpriced board "
+            f"(run scripts/ops/fetch_pinnacle_360_pricecheck.py first)"
+        )
+    merge = subprocess.run(
+        [sys.executable, "scripts/ops/merge_pinnacle_prices_into_board.py",
+         "--board", board_rel, "--pinnacle", str(snap.relative_to(REPO_ROOT)),
+         "--tag", tag, "--drop-unpriced"],
+        cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=300,
+    )
+    if merge.returncode != 0:
+        raise RuntimeError(
+            f"Pinnacle merge failed rc={merge.returncode}: {(merge.stderr or merge.stdout)[-400:]}"
+        )
+    for line in (merge.stdout or "").splitlines()[-3:]:
+        print(f"[pricing] {line}", flush=True)
+    return board_rel
+
+
 def _fresh_priced_board(game: dict[str, Any], week: int) -> str | None:
     """Refresh live DK prices and rebuild the board from them.
 
@@ -466,32 +514,49 @@ def _fresh_priced_board(game: dict[str, Any], week: int) -> str | None:
                 print(line, flush=True)
         out = REPO_ROOT / "data" / "engine" / f"week{week}_{away.lower()}_{home.lower()}_dk_live_board.json"
         if build.returncode == 0 and out.is_file():
-            return str(out.relative_to(REPO_ROOT))
+            # ESPN/DK rows carry no two-sided prices: the Pinnacle merge must always follow
+            # the rebuild, or the board silently regresses to 0/N priced.
+            return _merge_live_pinnacle_into_board(str(out.relative_to(REPO_ROOT)), away, home)
+    except RuntimeError:
+        raise
     except Exception as exc:  # noqa: BLE001
         print(f"[pricing] DK board build failed, running on static board: {type(exc).__name__}: {exc}", flush=True)
     return None
 
 
-def execute_game(game: dict[str, Any], with_gates: bool) -> dict[str, Any]:
+def execute_game(
+    game: dict[str, Any], with_gates: bool, bundle_path: str | None = None
+) -> dict[str, Any]:
     from gse_env_loader import load_gse_env  # noqa: E402
 
     load_gse_env(REPO_ROOT)
     week = game.get("week") or _week_hint()
-    os.environ["GSE_OPERATOR_APPROVED_SIM_WEEKS"] = str(week)
+    os.environ["GSE_OPERATOR_APPROVED_SIM_WEEKS"] = ",".join(
+        str(w) for w in sorted({int(week) - 1, int(week)}) if w > 0
+    )
 
     from scripts.ops.gse_connected_game_workflow import execute_connected_game_workflow  # noqa: E402
 
-    priced_board = _fresh_priced_board(game, int(week))
     t0 = time.monotonic()
-    bundle = execute_connected_game_workflow(
-        away=game["away"],
-        home=game["home"],
-        week=int(week),
-        pure_coach_first=True,
-        n_sims=10000,
-        persist_outputs=False,
-        **({"board_rel_path": priced_board} if priced_board else {}),
-    )
+    if bundle_path:
+        # Consume a freshly built connected-workflow dossier: the one-command runner already
+        # priced the board and ran the 10k-world sim, so do not simulate a second time.
+        bundle = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
+        want = f"{game['away']}@{game['home']}"
+        got = str(bundle.get("matchup", "")).replace(" ", "").upper()
+        if got != want:
+            raise RuntimeError(f"bundle matchup {bundle.get('matchup')!r} != {want}")
+    else:
+        priced_board = _fresh_priced_board(game, int(week))
+        bundle = execute_connected_game_workflow(
+            away=game["away"],
+            home=game["home"],
+            week=int(week),
+            pure_coach_first=True,
+            n_sims=10000,
+            persist_outputs=False,
+            **({"board_rel_path": priced_board} if priced_board else {}),
+        )
     board = build_board(game, bundle)
     board["elapsed_sec"] = round(time.monotonic() - t0, 1)
     board["week"] = int(week)
@@ -540,6 +605,9 @@ def main() -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--no-gates", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--bundle", default=None,
+                    help="Path to a freshly built connected-workflow dossier JSON; skips the "
+                         "price refresh and the second 10k-world simulation")
     args = ap.parse_args()
 
     if LOCK.is_file():
@@ -592,7 +660,7 @@ def main() -> int:
                 continue
             started = _now().isoformat()
             try:
-                board = execute_game(game, with_gates=not args.no_gates)
+                board = execute_game(game, with_gates=not args.no_gates, bundle_path=args.bundle)
                 print(summarize(board), flush=True)
                 append_ledger({"key": key, "status": "executed", "reason": why,
                                "matchup": f"{game['away']}@{game['home']}",
