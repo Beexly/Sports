@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Antigravity full-rollout branch -- Wave 1 Neon secret scrub, gitleaks/box_policy/safemcp hardening, and cross-repo security verification)
+
+- **What changed**: Scrubbed live Neon DB URI from `docs/dfs/research/2026-09-25/HANDOFF-CONTINUE-WIRING-2.md` and `npg_*`/JWT strings from `brain/feeds/2026-11-14/arxiv_sovereign_and_shard_b_trainer_feed_part02.jsonl` and `foundry/artifacts/primitives/3f00e90417a8272a.json`; hardened `.gitignore` (`brain/mind_*.jsonl`, `.agents/teamwork/**/BRIEFING.md`); added `.gitleaks.toml`, `box.toml`, `scripts/ops/box_policy.py` wired into `hermes_overnight_autonomous_supervisor.py` and `hermes-runner.ps1`; pinned `@playwright/mcp@0.0.86` in `.mcp.json`; wrote `docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md`.
+- **Proven**: `tests/ops/test_box_policy.py` 33/33 passed; `safemcp scan -d . --json --fail-on medium` exited 0 (score 100, 0 findings); `gitleaks` verified 0 live Neon/Stripe/Whop credentials in scrubbed targets; companion `OmniRoute` Firecrawl `/v1/scrape` -> `/v2/scrape` migration passed 18/18 executor/handler tests.
+- **Not proven / gaps**: Live Neon password rotation (`summer-brook-99380762`) and `git-filter-repo` history rewrite require coordinated owner execution once open PRs (#1313-#1316) settle.
+- **Next role**: Complete Waves 2-6 rollout (router v2, HITL/Valen gates, GSI grants/kernels, WeatherNext 3 + calibration reconciliation, media/TrackEval/Cosmos 3) and push `feat/antigravity-full-rollout-2026-12-01`.
+
+---
+
 ## 2026-12-01 16:40 UTC (Hermes takeover cycle -- /record + /matchups: stop calling the finished MNF game pending, state its verified final, C-182)
 
 - **What changed**: Monday Night Football CAR @ TB closed Week 12 on 2026-11-30 8:15 PM ET and is final (Carolina 38 @ Tampa Bay 20). Two public surfaces still described it as unfinished: `apps/web/app/record/page.tsx` printed "MNF Pending" (release-baseline eyebrow), "MNF CAR @ TB pending" (StatCard sub) and a present-tense "card run on our active baseline"; and the `CLOSED` branch of `resolveActiveNflSlateBanner` in `apps/web/lib/nfl-postgame/public-feed.ts` restated the matchup with no score. Added `WEEK12_MNF_FINAL_SCORELINE = "CAR 38 @ TB 20"` (provenance: ESPN NFL scoreboard captured 2026-12-01; consistent with the post-Week-12 records the public feed already serves -- Carolina 5-5, Tampa Bay 3-7) and used it on both surfaces.

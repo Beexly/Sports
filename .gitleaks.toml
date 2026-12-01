@@ -1,0 +1,44 @@
+# gitleaks config for Beexly/Sports. Extends the upstream default ruleset and adds GSE-specific rules.
+# Used by: .githooks/pre-commit (staged scan), and `gitleaks git` for full-history audits.
+# Allowlist entries are PATHS OF KNOWN-NON-SECRET GENERATED DATA only; never allowlist a rule globally.
+title = "GSE gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "gse-neon-connection-string"
+description = "Postgres/Neon connection string with inline credentials"
+regex = '''postgres(?:ql)?://[^:\s/@]+:[^@\s]+@[a-z0-9.-]*(?:neon\.tech|pooler\.[a-z0-9.-]+)[^\s'"]*'''
+tags = ["neon", "database"]
+
+[[rules]]
+id = "gse-neon-api-key"
+description = "Neon API key (napi_ prefix)"
+regex = '''\bnapi_[a-z0-9]{40,}\b'''
+tags = ["neon"]
+
+[[rules]]
+id = "gse-openrouter-key"
+description = "OpenRouter API key"
+regex = '''\bsk-or-v1-[a-f0-9]{48,}\b'''
+tags = ["llm"]
+
+[[rules]]
+id = "gse-whop-or-stripe-live-key"
+description = "Whop / Stripe live secret keys"
+regex = '''\b(?:sk_live|rk_live|whop_[a-z]{0,6}_?live)_[A-Za-z0-9]{16,}\b'''
+tags = ["billing"]
+
+[[rules]]
+id = "gse-bedrock-bearer"
+description = "AWS Bedrock bearer token (zero-Bedrock-spend doctrine)"
+regex = '''\bABSK[A-Za-z0-9+/=]{40,}\b'''
+tags = ["aws", "bedrock"]
+
+[allowlist]
+description = "Test fixtures that intentionally contain fake credentials"
+paths = [
+  '''scripts/guardrails/fixtures/''',
+  '''tests/fixtures/secrets/''',
+]
