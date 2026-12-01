@@ -9,8 +9,7 @@ def test_f6_partner_registry_blocks_non_compliant_partners():
     assert "id: 'juice-reel'" in registry
     assert "status: 'blocked_pending_f6_review'" in registry
     # Ensure no approved partner has affiliateFreeCompliant: false
-    blocks = registry.split("{
-    id:")[1:]
+    blocks = registry.split("{\n    id:")[1:]
     for block in blocks:
         if "status: 'approved'" in block:
             assert "affiliateFreeCompliant: true" in block
