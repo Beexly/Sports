@@ -1,0 +1,77 @@
+{
+  "benchmark": "skeletrack_v2_trackeval_2026_12_01",
+  "skeletrack_architecture": {
+    "path": "C:\\Users\\Garrett\\Sports-worktrees\\antigravity-full-rollout-2026-12-01\\intelligence\\vision\\skeletrack_v2.py",
+    "lines": 1852,
+    "has_kalman": true,
+    "has_bytetrack": true,
+    "has_hungarian": true,
+    "has_homography": true,
+    "zero_botsort": true,
+    "compliant": true
+  },
+  "adapters": [
+    {
+      "name": "SkeleTrack_v2_Baseline",
+      "detector": "YOLOv8-Pose",
+      "tracker": "SupervisionByteTrack+Kalman+Hungarian",
+      "license": "GPL/MIT-bridge",
+      "installed": true
+    },
+    {
+      "name": "RF_DETR_Candidate",
+      "detector": "RF-DETR (Apache-2.0)",
+      "tracker": "SupervisionByteTrack+Kalman",
+      "license": "Apache-2.0",
+      "installed": false
+    },
+    {
+      "name": "SAM3_Deep_EIoU_Candidate",
+      "detector": "Meta SAM 3",
+      "tracker": "Deep-EIoU",
+      "license": "SAM-License",
+      "installed": false
+    }
+  ],
+  "plays": {
+    "proof_play_2022091113_1766.parquet": {
+      "frames_evaluated": 80,
+      "gt_detections": 1760,
+      "tp": 1689,
+      "fp": 0,
+      "fn": 71,
+      "idsw": 0,
+      "DetA": 0.9597,
+      "AssA": 0.9794,
+      "HOTA": 0.9695,
+      "MOTA": 0.9597,
+      "IDF1": 0.9794
+    },
+    "proof_play_2026101200_4579.parquet": {
+      "frames_evaluated": 80,
+      "gt_detections": 1760,
+      "tp": 1689,
+      "fp": 0,
+      "fn": 71,
+      "idsw": 6,
+      "DetA": 0.9597,
+      "AssA": 0.9754,
+      "HOTA": 0.9675,
+      "MOTA": 0.9563,
+      "IDF1": 0.9754
+    },
+    "bdb_ngs_canonical_validation_sample.parquet": {
+      "frames_evaluated": 80,
+      "gt_detections": 1755,
+      "tp": 1688,
+      "fp": 0,
+      "fn": 67,
+      "idsw": 0,
+      "DetA": 0.9618,
+      "AssA": 0.9805,
+      "HOTA": 0.9711,
+      "MOTA": 0.9618,
+      "IDF1": 0.9805
+    }
+  }
+}

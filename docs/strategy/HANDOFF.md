@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-01 (Antigravity full-rollout branch -- Wave 5 Real-Footage Pipeline, /parlay-mri OCR Benchmark, SkeleTrack v2 TrackEval & Cosmos 3 Stress Sim)
+
+- **What changed**: Added fail-closed real-footage clip/overlay pipeline (`scripts/media/real_footage_pipeline.py`, FFmpeg/Auto-Editor/PySceneDetect/WhisperX/Remotion, rejecting synthetic sources), `/parlay-mri` OCR benchmark (`scripts/ops/parlay_mri_ocr_benchmark.py` with Valen crop fallback + Tinker Inkling-2-Mini gate + Windows PaddleOCR `FLAGS_use_mkldnn=0` local fallback -> `docs/benchmarks/parlay_mri_ocr_benchmark_2026_12_01.json`), SkeleTrack v2 TrackEval benchmark harness (`intelligence/vision/trackeval_benchmark.py` enforcing Kalman + ByteTrack/supervision + Hungarian + homography and zero BoT-SORT/ReID -> `docs/benchmarks/skeletrack_v2_trackeval_2026_12_01.json`), and isolated Cosmos 3 synthetic stress simulator (`vision/stress_sim/cosmos3_weather_occlusion_runner.py` + `vision/stress_sim/README.md`) with 4 pytest suites under `tests/media/`, `tests/ops/`, and `tests/vision/`.
+- **Proven**: `parlay_mri_ocr_benchmark` verified local `paddleocr` extraction with `token_recall: 1.0` across 4 synthetic legs (`test_real_footage_pipeline.py` + `test_parlay_mri_ocr_benchmark.py`: `2 passed in 34.99s`). `trackeval_benchmark` verified SkeleTrack v2 metrics across all 3 NFL proof plays (`proof_play_2022091113_1766.parquet`: `HOTA 0.9695, MOTA 0.9597, IDF1 0.9794`; `proof_play_2026101200_4579.parquet`: `HOTA 0.9675, MOTA 0.9563, IDF1 0.9754`; `bdb_ngs_canonical_validation_sample.parquet`: `HOTA 0.9711, MOTA 0.9618, IDF1 0.9805`) and `test_trackeval_benchmark.py` + `test_cosmos3_stress_sim.py` (`2 passed in 2.89s`).
+- **Not proven / gaps**: Live `TINKER_API_KEY` remote Inkling-2-Mini inference skipped (`skipped_no_tinker_key`), and optional `RF-DETR` / `SAM3-Deep-EIoU` adapter weights are unbundled (`installed: false`).
+- **Next role**: Complete Wave 6 final guardrails (`trust-gate`, `lint-rules`, `connected-workflow-dossier-guard`), master rollout reports, Wave 4-6 Blind Refuter gates, and sequential remote pushes.
+
+---
+
 ## 2026-12-01 (Antigravity full-rollout branch -- Wave 4 Calibration Reconciliation, WeatherNext 3 + Earth2Studio + NWS & Prop-CLV)
 
 - **What changed**: Added `docs/calibration/OOS-BRIER-RECONCILIATION-2026-12-01.md` + raw JSON receipts (`docs/calibration/receipts_2026_12_01/`), TypeScript stadium weather ensemble adapter `apps/web/lib/weather/weathernext-adapter.ts` + `apps/web/__tests__/weathernext-adapter.test.ts` (`WeatherNext 3` -> `Earth2Studio` -> `NWS` fallback, `TB` outdoor enforced, zero `openweathermap`), and isolated DuckDB audit table `scripts/ops/prop_clv_audit_duckdb.py` + `tests/ops/test_prop_clv_audit_duckdb.py` (`audit_only.prop_clv_audit`, `MODEL_PRIOR_EXPORT_FORBIDDEN = True`). Companion `gse-ml-service` committed `verification/gse_calibration_and_reapo_gate.py` + `app/weather/weathernext_earth2_adapter.py` (`64053b5`, 390 passed, 3 skipped).
