@@ -13,6 +13,20 @@ if [ "$status" -ne 0 ]; then
   exit "$status"
 fi
 
+# Second secret scanner (gitleaks, .gitleaks.toml). Staged diff only. Runs when the binary is available:
+# set GITLEAKS_BIN or put gitleaks on PATH; otherwise warns (the node secret-scan above stays the hard gate).
+GL="${GITLEAKS_BIN:-gitleaks}"
+if command -v "$GL" >/dev/null 2>&1 || [ -x "$GL" ]; then
+  "$GL" git --staged --redact --no-banner --config .gitleaks.toml --exit-code 1 .
+  status=$?
+  if [ "$status" -ne 0 ]; then
+    echo "pre-commit: gitleaks blocked this commit (values redacted). Rotate the credential, do not bypass." 1>&2
+    exit "$status"
+  fi
+else
+  echo "pre-commit: WARN gitleaks not installed; only node secret-scan ran." 1>&2
+fi
+
 # Alignment guardrail: a commit touching the engine surface must also stage
 # docs/strategy/AGENT-ALIGNMENT.md, so parallel sessions stay aligned.
 # Bypass a genuine no-op with GSE_ALIGN_SKIP=1.

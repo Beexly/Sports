@@ -10,19 +10,28 @@ invent a green result for tests that were not written.
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import box_policy  # noqa: E402  (box.toml runtime enforcement: env scrub, host/git checks)
+
 LEDGER = ROOT / "docs" / "ops" / "HERMES-OVERNIGHT-RUN-LEDGER-2026-10-21.md"
 
 
 def run(cmd: list[str]) -> tuple[int, str]:
     if cmd and cmd[0] == "python":
         cmd = [sys.executable, *cmd[1:]]
-    proc = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    pol = box_policy.load_policy()
+    try:
+        box_policy.check_argv(pol, cmd)
+    except box_policy.BoxViolation as exc:
+        return 77, f"BOX VIOLATION: {exc}"
+    proc = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, env=box_policy.scrub_env(pol, dict(os.environ)))
     tail = (proc.stdout + "\n" + proc.stderr).strip()
     return proc.returncode, tail[-2000:]
 
