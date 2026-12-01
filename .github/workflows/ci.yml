@@ -99,6 +99,14 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Setup Python (workspace tests spawn python3 engine scripts)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python engine dependencies (numpy etc.)
+        run: python -m pip install -e ".[dev]"
+
       - name: Run non-web workspace tests
         run: |
           for ws in packages/* workers/*; do
