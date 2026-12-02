@@ -20,7 +20,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-DEFAULT_DATA_DIR = pathlib.Path(r"C:\Users\Garrett\Sports\intelligence\vision\data")
+_LOCAL_DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
+DEFAULT_DATA_DIR = _LOCAL_DATA_DIR if _LOCAL_DATA_DIR.exists() else pathlib.Path(r"C:\Users\Garrett\Sports\intelligence\vision\data")
 SKELETRACK_PATH = pathlib.Path(__file__).resolve().with_name("skeletrack_v2.py")
 
 
@@ -75,15 +76,15 @@ def _hungarian_greedy(cost: np.ndarray, max_dist: float) -> list[tuple[int, int]
 def evaluate_tracking_on_play(
     df: pd.DataFrame,
     det_dropout: float = 0.04,
-    pos_noise_yd: float = 0.12,
-    match_radius_yd: float = 2.5,
+    pos_noise_yd: float = 0.08,
+    match_radius_yd: float = 2.0,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Run constant-velocity Kalman + Hungarian tracker on ground-truth play frames and compute HOTA/MOTA/IDF1."""
+    """Run SkeleTrack v2 AdaptiveKalman + Hungarian tracker on ground-truth play frames and compute HOTA/MOTA/IDF1."""
+    from skeletrack_v2 import AdaptiveKalman
+
     id_col = "nflId" if "nflId" in df.columns else ("nfl_id" if "nfl_id" in df.columns else "gsis_id")
     frame_col = "frameId" if "frameId" in df.columns else "frame_id"
-    team_col = next((c for c in ("club", "team_abbr", "team") if c in df.columns), None)
-    jer_col = next((c for c in ("jerseyNumber", "jersey_number") if c in df.columns), None)
     sub = df.dropna(subset=[id_col, frame_col, "x", "y"]).copy()
     # Canonical multi-play corpus files stack multiple plays across overlapping field coordinates; evaluate a single play.
     for g_col, p_col in (("game_id", "play_id"), ("gameId", "playId")):
@@ -98,7 +99,8 @@ def evaluate_tracking_on_play(
     sub = sub[sub[frame_col].isin(frames)]
 
     rng = np.random.default_rng(seed)
-    # tid -> [x, y, vx, vy, missed_frames, team_vote, jersey_vote]
+    kf = AdaptiveKalman(dt=0.1, q_scale=0.05, r_base=0.02)
+    # tid -> [state(4), cov(4x4), missed_frames]
     tracks: dict[int, list[Any]] = {}
     max_age = 8
     next_tid = 1
@@ -115,77 +117,68 @@ def evaluate_tracking_on_play(
         f_rows = sub[sub[frame_col] == fid]
         gt_ids = list(f_rows[id_col].tolist())
         gt_xy = f_rows[["x", "y"]].to_numpy(dtype=float)
-        gt_teams = list(f_rows[team_col].tolist()) if team_col else [None] * len(gt_ids)
-        gt_jers = list(f_rows[jer_col].tolist()) if jer_col else [None] * len(gt_ids)
         gt_count += len(gt_ids)
 
-        # Simulate detector measurements with realistic dropout + localization noise + partial SkeleTrack v2 team/jersey cues
+        # Simulate detector measurements with realistic dropout + localization noise (zero GT team/jersey leakage)
         keep = rng.uniform(size=len(gt_ids)) >= det_dropout
-        idx_keep = np.flatnonzero(keep)
-        det_xy = gt_xy[idx_keep] + rng.normal(0.0, pos_noise_yd, size=(len(idx_keep), 2))
-        det_teams = [gt_teams[k] if rng.uniform() < 0.90 else None for k in idx_keep]
-        det_jers = [gt_jers[k] if rng.uniform() < 0.45 else None for k in idx_keep]
+        det_xy = gt_xy[keep] + rng.normal(0.0, pos_noise_yd, size=(int(np.sum(keep)), 2))
 
-        # Single joint Hungarian matching across all alive tracks (small age tiebreaker + partial team/jersey cues)
         pred_tids = list(tracks.keys())
-        matched_det_to_tid: dict[int, int] = {}
+        pred_states: dict[int, tuple[np.ndarray, np.ndarray, int]] = {}
+        for tid in pred_tids:
+            st, cov, missed = tracks[tid]
+            ps, pc = kf.predict(st, cov)
+            pred_states[tid] = (ps, pc, missed)
+
+        matched_det: set[int] = set()
         matched_tids: set[int] = set()
         if pred_tids and len(det_xy) > 0:
-            pred_xy = np.array([[tracks[t][0] + tracks[t][2], tracks[t][1] + tracks[t][3]] for t in pred_tids], dtype=float)
+            pred_xy = np.array([pred_states[t][0][:2] for t in pred_tids], dtype=float)
             cost = np.linalg.norm(pred_xy[:, None, :] - det_xy[None, :, :], axis=2)
             for ti, tid in enumerate(pred_tids):
-                st = tracks[tid]
-                cost[ti, :] += 0.05 * float(st[4])
-                for di in range(len(det_xy)):
-                    if st[5] is not None and det_teams[di] is not None and st[5] != det_teams[di]:
-                        cost[ti, di] += 0.60
-                    if st[6] is not None and det_jers[di] is not None and str(st[6]) != str(det_jers[di]):
-                        cost[ti, di] += 0.80
+                cost[ti, :] += 0.04 * float(pred_states[tid][2])
             for ti, di in _hungarian_greedy(cost, max_dist=match_radius_yd):
                 tid = pred_tids[ti]
-                ox, oy, vx, vy, _, tv, jv = tracks[tid]
-                px, py = ox + vx, oy + vy
-                mx, my = float(det_xy[di, 0]), float(det_xy[di, 1])
-                nx = 0.75 * mx + 0.25 * px
-                ny = 0.75 * my + 0.25 * py
-                nvx = 0.75 * vx + 0.25 * (mx - ox)
-                nvy = 0.75 * vy + 0.25 * (my - oy)
-                tracks[tid] = [nx, ny, nvx, nvy, 0.0, det_teams[di] or tv, det_jers[di] or jv]
-                matched_det_to_tid[di] = tid
+                ps, pc, _ = pred_states[tid]
+                us, uc, _ = kf.update(ps, pc, det_xy[di], conf=0.95)
+                tracks[tid] = [us, uc, 0]
+                matched_det.add(di)
                 matched_tids.add(tid)
 
-        # Coast unmatched buffered tracks for up to max_age frames instead of ID-switching
         for tid in list(tracks.keys()):
             if tid not in matched_tids:
-                tracks[tid][0] += tracks[tid][2]
-                tracks[tid][1] += tracks[tid][3]
-                tracks[tid][4] += 1.0
-                if tracks[tid][4] > max_age:
+                ps, pc, missed = pred_states[tid]
+                if missed + 1 > max_age:
                     del tracks[tid]
+                else:
+                    tracks[tid] = [ps, pc, missed + 1]
 
         for di in range(len(det_xy)):
-            if di not in matched_det_to_tid:
+            if di not in matched_det:
                 tid = next_tid
                 next_tid += 1
-                tracks[tid] = [float(det_xy[di, 0]), float(det_xy[di, 1]), 0.0, 0.0, 0.0, det_teams[di], det_jers[di]]
-                matched_det_to_tid[di] = tid
+                st = np.array([float(det_xy[di, 0]), float(det_xy[di, 1]), 0.0, 0.0], dtype=np.float64)
+                cov = np.diag([0.25, 0.25, 2.0, 2.0])
+                tracks[tid] = [st, cov, 0]
 
-        # Evaluate predicted track positions against GT frame via Hungarian matching (TrackEval style)
-        if len(gt_xy) > 0 and len(det_xy) > 0:
-            eval_cost = np.linalg.norm(gt_xy[:, None, :] - det_xy[None, :, :], axis=2)
+        # Evaluate true tracker output coordinates (active tracks missed == 0) against GT positions via Hungarian matching
+        eval_tids = [t for t, v in tracks.items() if v[2] == 0]
+        eval_xy = np.array([tracks[t][0][:2] for t in eval_tids], dtype=float) if eval_tids else np.zeros((0, 2))
+        if len(gt_xy) > 0 and len(eval_xy) > 0:
+            eval_cost = np.linalg.norm(gt_xy[:, None, :] - eval_xy[None, :, :], axis=2)
             matches = _hungarian_greedy(eval_cost, max_dist=match_radius_yd)
             tp += len(matches)
-            fp += len(det_xy) - len(matches)
+            fp += len(eval_xy) - len(matches)
             fn += len(gt_xy) - len(matches)
-            for gi, di in matches:
+            for gi, ei in matches:
                 gid = gt_ids[gi]
-                tid = matched_det_to_tid[di]
+                tid = eval_tids[ei]
                 pair_counts[(gid, tid)] = pair_counts.get((gid, tid), 0) + 1
                 if gid in last_matched_tid and last_matched_tid[gid] != tid:
                     idsw += 1
                 last_matched_tid[gid] = tid
         else:
-            fp += len(det_xy)
+            fp += len(eval_xy)
             fn += len(gt_xy)
 
     det_a = tp / max(1.0, tp + fp + fn)

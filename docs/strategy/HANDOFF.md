@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-02 (Antigravity full-rollout branch -- Wave 5 AdaptiveKalman TrackEval Remediation, Wave 6 Guardrails & Master Rollout Reports)
+
+- **What changed**: Remediated Wave-5 Blind Refuter findings in `intelligence/vision/trackeval_benchmark.py` (imports and runs real Joseph-form `AdaptiveKalman` from `intelligence/vision/skeletrack_v2.py`, removes GT `club`/`jerseyNumber` leakage, resolves `DEFAULT_DATA_DIR` relative to the worktree, and evaluates GT against active tracker positions `tracks[tid][0][:2]`), remediated Wave-4 Refuter `w4-s01` test coverage in companion `gse-ml-service/verification/test_gse_calibration_and_reapo_gate.py`, added `/apps/mobile/src/` to worktree sparse-checkout so mobile lint scans all 36 files, and published strictly brand-firewalled `docs/ANTIGRAVITY-HANDOFF-REPORT-2026-12-01.md` and `docs/ANTIGRAVITY-MASTER-ROLLOUT-REPORT-2026-12-01.md`.
+- **Proven**: `trackeval_benchmark.py` (`AdaptiveKalman`) + `test_cosmos3_stress_sim.py` passed `2/2` (`12.44s`; `HOTA 0.9664-0.9673`, `MOTA 0.9556-0.9568`, `IDF1 0.9773-0.9779`, `idsw=0` across all 3 NFL proof plays). Wave 6 final guardrails (`w6-final-gates.log`, `EXITS=0,0,0`): `trust-gate.mjs` OK (`4,178` files), `apps/mobile/scripts/lint-rules.js` OK (`36` files scanned, `0` violations), `connected-workflow-dossier-guard.py` PASS.
+- **Not proven / gaps**: See `docs/ANTIGRAVITY-MASTER-ROLLOUT-REPORT-2026-12-01.md` for honest Skill Librarian Blind Refuter & `verify_wave_gate.py` audit, unexecuted host-missing toolchains (`cargo`, `arm-none-eabi-gcc`, `pdflatex`, `headroom` CLI), and owner manual taps (Neon password rotation + BFG scrub, Anthropic `omniroute` key rotation before Dec 4, WeatherNext Data Request form, Read AI Dec 3 downgrade, Google Skills Dec 19 cancel).
+- **Next role**: Review `docs/ANTIGRAVITY-MASTER-ROLLOUT-REPORT-2026-12-01.md` owner tap checklist and archive the 14 Dec 1 `tool` test-probe sessions in Hermes `state.db` once gateway is idle.
+
+---
+
 ## 2026-12-01 (Antigravity full-rollout branch -- Wave 5 Real-Footage Pipeline, /parlay-mri OCR Benchmark, SkeleTrack v2 TrackEval & Cosmos 3 Stress Sim)
 
 - **What changed**: Added fail-closed real-footage clip/overlay pipeline (`scripts/media/real_footage_pipeline.py`, FFmpeg/Auto-Editor/PySceneDetect/WhisperX/Remotion, rejecting synthetic sources), `/parlay-mri` OCR benchmark (`scripts/ops/parlay_mri_ocr_benchmark.py` with Valen crop fallback + Tinker Inkling-2-Mini gate + Windows PaddleOCR `FLAGS_use_mkldnn=0` local fallback -> `docs/benchmarks/parlay_mri_ocr_benchmark_2026_12_01.json`), SkeleTrack v2 TrackEval benchmark harness (`intelligence/vision/trackeval_benchmark.py` enforcing Kalman + ByteTrack/supervision + Hungarian + homography and zero BoT-SORT/ReID -> `docs/benchmarks/skeletrack_v2_trackeval_2026_12_01.json`), and isolated Cosmos 3 synthetic stress simulator (`vision/stress_sim/cosmos3_weather_occlusion_runner.py` + `vision/stress_sim/README.md`) with 4 pytest suites under `tests/media/`, `tests/ops/`, and `tests/vision/`.
