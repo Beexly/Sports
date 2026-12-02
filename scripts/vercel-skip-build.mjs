@@ -105,6 +105,17 @@ export function changedFilesFromGit(env = process.env, runner = spawnSync) {
   return null;
 }
 
+/** True when Vercel is manually redeploying the exact same commit SHA (e.g. after env rotation). */
+export function isSameShaRedeploy(env = process.env) {
+  const prev = (env.VERCEL_GIT_PREVIOUS_SHA ?? "").trim().toLowerCase();
+  const curr = (env.VERCEL_GIT_COMMIT_SHA ?? "").trim().toLowerCase();
+  return (
+    /^[0-9a-f]{7,40}$/.test(prev) &&
+    /^[0-9a-f]{7,40}$/.test(curr) &&
+    (prev === curr || prev.startsWith(curr) || curr.startsWith(prev))
+  );
+}
+
 /** True when HEAD is a merge commit (force-build). Safe-fails to false. */
 export function headIsMerge(runner = spawnSync) {
   const result = runner("git", ["rev-list", "--parents", "-n", "1", "HEAD"], {
@@ -118,8 +129,8 @@ const invokedPath = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).hr
 if (import.meta.url === invokedPath) {
   const branch = process.env.VERCEL_GIT_COMMIT_REF ?? "";
   const changedFiles = changedFilesFromGit(process.env);
-  // Force-build on merge commits and when the diff can't be determined (fail safe).
-  const build = headIsMerge() || changedFiles === null ? true : shouldBuild({ branch, changedFiles });
+  // Force-build on same-SHA manual redeploys, merge commits, and when the diff can't be determined (fail safe).
+  const build = isSameShaRedeploy() || headIsMerge() || changedFiles === null ? true : shouldBuild({ branch, changedFiles });
   if (build) {
     console.log(`[vercel-skip-build] BUILD (ref=${branch || "?"})`);
     process.exit(1); // proceed
