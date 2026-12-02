@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T13:11:00.014371",
-  "total_pe_src_modules": 1524,
+  "generated_at": "2026-12-02T13:26:31.501269",
+  "total_pe_src_modules": 1525,
   "bucket_counts": {
-    "A_WIRED_ACTIVE": 1043,
+    "A_WIRED_ACTIVE": 1044,
     "D_SUPERSEDED_OR_STUB": 70,
     "B_HIGH_SIGNAL_ORPHAN": 381,
     "C_SCRIPT_OR_OFFLINE": 30
@@ -12203,7 +12203,7 @@
     {
       "path": "packages/prediction-engine/src/index.ts",
       "subpath": "index.ts",
-      "loc": 6510,
+      "loc": 6511,
       "bucket": "A_WIRED_ACTIVE",
       "reachable_from": [
         "apps_web",
@@ -12214,7 +12214,7 @@
       "direct_apps_web_callers": 180,
       "direct_scripts_callers": 7,
       "internal_in_degree": 1,
-      "internal_out_degree": 667
+      "internal_out_degree": 668
     },
     {
       "path": "packages/prediction-engine/src/inference/deepinfer-dspark-speculator.ts",
@@ -15355,6 +15355,22 @@
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
       "internal_in_degree": 2,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/nfl/expression-display-and-mc-playoff.ts",
+      "subpath": "nfl/expression-display-and-mc-playoff.ts",
+      "loc": 218,
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "packages_other",
+        "scripts",
+        "workers"
+      ],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
       "internal_out_degree": 0
     },
     {

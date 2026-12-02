@@ -6504,6 +6504,7 @@ export * as wave3EpaContext from "./reasoning/epa-context.js";
 export * as wave3CrpsCompare from "./edge-lab/kernel/crps-compare.js";
 export * as redlineEchartsSpecs from "./nfl/redline-echarts-specs.js";
 export * as plainEnglishGlossary from "./nfl/plain-english-glossary.js";
+export * as expressionDisplayAndMcPlayoff from "./nfl/expression-display-and-mc-playoff.js";
 export * as wave2EdgeFalsify from "./edge-lab/falsify.js";
 
 
