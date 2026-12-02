@@ -74,6 +74,16 @@ def test_real_week13_packet_generation_ascii_zero_leak_and_sha256(tmp_path: Path
         rows = list(csv.DictReader(fh))
     assert len(rows) == 14
     assert rows[0]["lane"] == "SEALED_PREKICKOFF_MODEL_BOARD"
+    for row in rows:
+        away_pts = float(row["proj_away_pts"])
+        home_pts = float(row["proj_home_pts"])
+        total = float(row["proj_total"])
+        spread = float(row["proj_home_spread"])
+        assert 10.0 <= away_pts <= 45.0
+        assert 10.0 <= home_pts <= 45.0
+        assert 25.0 <= total <= 75.0
+        assert total == round(away_pts + home_pts, 1)
+        assert spread == round(-(home_pts - away_pts), 1)
 
     showcase = json.loads((out_dir / "free_showcase_social_week13.json").read_text(encoding="utf-8"))
     assert showcase["status"] == "HOLD_ZERO_FREE_SHOWCASE_PLAYS_NO_PAYWALL_LEAK"

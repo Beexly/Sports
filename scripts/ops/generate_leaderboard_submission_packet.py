@@ -126,7 +126,22 @@ def load_week_blueprints(blueprints_dir: Path) -> list[dict[str, Any]]:
         away_comp = round((away_off + away_def) / 2.0, 1)
         home_comp = round((home_off + home_def) / 2.0, 1)
         edge = round(home_comp - away_comp, 1)
-        lean = home if edge >= 0 else away
+
+        quarters = raw.get("quarters") or {}
+        hidden_edges = raw.get("hidden_edges") or {}
+        away_off_avg = sum(float(x) for x in (quarters.get("away_scored") or [5.5, 5.5, 5.5, 5.5]))
+        home_def_avg = sum(float(x) for x in (quarters.get("home_allowed") or [5.5, 5.5, 5.5, 5.5]))
+        home_off_avg = sum(float(x) for x in (quarters.get("home_scored") or [5.5, 5.5, 5.5, 5.5]))
+        away_def_avg = sum(float(x) for x in (quarters.get("away_allowed") or [5.5, 5.5, 5.5, 5.5]))
+        crowd_idx = float(hidden_edges.get("crowd_noise_idx") or 0.0)
+        hfa_pts = round(1.5 + max(-0.5, min(1.5, crowd_idx * 0.5)), 2)
+
+        proj_away_pts = round(max(10.0, (away_off_avg + home_def_avg) / 2.0 - hfa_pts / 2.0), 1)
+        proj_home_pts = round(max(10.0, (home_off_avg + away_def_avg) / 2.0 + hfa_pts / 2.0), 1)
+        proj_total = round(proj_away_pts + proj_home_pts, 1)
+        proj_home_margin = round(proj_home_pts - proj_away_pts, 1)
+        proj_home_spread = round(-proj_home_margin, 1)
+        lean = home if proj_home_margin >= 0 else away
 
         chaos = raw.get("chaos") or {}
         weather = raw.get("weather") or {}
@@ -141,6 +156,10 @@ def load_week_blueprints(blueprints_dir: Path) -> list[dict[str, Any]]:
             "away_composite_grade": away_comp,
             "home_composite_grade": home_comp,
             "home_rating_edge": edge,
+            "proj_away_pts": proj_away_pts,
+            "proj_home_pts": proj_home_pts,
+            "proj_total": proj_total,
+            "proj_home_spread": proj_home_spread,
             "model_lean": lean,
             "chaos_score": int(chaos.get("score", 50)),
             "archetype": _ascii(raw.get("archetype") or "BALANCED MATCHUP"),
@@ -178,6 +197,10 @@ def _render_prediction_tracker_csv(games: list[dict[str, Any]]) -> str:
         "away_composite_grade",
         "home_composite_grade",
         "home_rating_edge",
+        "proj_away_pts",
+        "proj_home_pts",
+        "proj_home_spread",
+        "proj_total",
         "model_lean",
         "chaos_score",
         "archetype",
@@ -197,18 +220,19 @@ def _render_prediction_tracker_txt(week: int, games: list[dict[str, Any]]) -> st
         f"GALAXY SPORTS EDGE -- WEEK {week} NFL COMPUTER MODEL SUBMISSION",
         "Model Name: Galaxy Sports Edge",
         f"Funnel URL: {funnel}",
-        "Lane: SEALED_PREKICKOFF_MODEL_BOARD (model ratings & leans prior to kickoff)",
+        "Lane: SEALED_PREKICKOFF_MODEL_BOARD (predicted scores, home spread, total prior to kickoff)",
         "",
-        f"{'GAME_ID':<16} {'MATCHUP':<12} {'AWAY_GRD':>8} {'HOME_GRD':>8} {'HOME_EDGE':>9} {'LEAN':<6} {'CHAOS':>5} {'ROOF':<12}",
+        f"{'GAME_ID':<16} {'MATCHUP':<10} {'SCORE_PROJ':<13} {'HOME_SPRD':>9} {'TOTAL':>6} {'LEAN':<5} {'GRD(A/H)':<11} {'CHAOS':>5}",
         "-" * 86,
     ]
     for g in games:
         matchup = f"{g['away_team']}@{g['home_team']}"
+        score_proj = f"{g['proj_away_pts']:.1f}-{g['proj_home_pts']:.1f}"
+        grades = f"{g['away_composite_grade']:.1f}/{g['home_composite_grade']:.1f}"
         lines.append(
-            f"{g['game_id']:<16} {matchup:<12} "
-            f"{g['away_composite_grade']:>8.1f} {g['home_composite_grade']:>8.1f} "
-            f"{g['home_rating_edge']:>+9.1f} {g['model_lean']:<6} "
-            f"{g['chaos_score']:>5d} {g['roof_label']:<12}"
+            f"{g['game_id']:<16} {matchup:<10} {score_proj:<13} "
+            f"{g['proj_home_spread']:>+9.1f} {g['proj_total']:>6.1f} {g['model_lean']:<5} "
+            f"{grades:<11} {g['chaos_score']:>5d}"
         )
     lines.append("")
     return _ascii("\n".join(lines))
@@ -231,16 +255,17 @@ def _render_sealed_monitors_md(week: int, games: list[dict[str, Any]]) -> str:
         f"- **Cappers Monitor (Monitoring-Only):** Submit pre-kickoff plays (`available later` until game time) -> Bio URL: `{cm_url}`",
         f"- **Covers King of Covers:** Lock free contest picks under `GalaxySportsEdge` -> Bio URL: `{cov_url}`",
         "",
-        "## Pre-Kickoff Model Slate Summary",
+        "## Pre-Kickoff Model Projections Summary",
         "",
-        "| Game ID | Matchup | Away Grade | Home Grade | Home Edge | Model Lean | Chaos | Environment |",
-        "| :--- | :--- | ---: | ---: | ---: | :---: | ---: | :--- |",
+        "| Game ID | Matchup | Proj Score (A-H) | Home Spread | Proj Total | Model Lean | Chaos | Environment |",
+        "| :--- | :--- | :---: | ---: | ---: | :---: | ---: | :--- |",
     ]
     for g in games:
+        score_proj = f"{g['proj_away_pts']:.1f} - {g['proj_home_pts']:.1f}"
         lines.append(
-            f"| `{g['game_id']}` | {g['away_team']} @ {g['home_team']} | "
-            f"{g['away_composite_grade']:.1f} | {g['home_composite_grade']:.1f} | "
-            f"{g['home_rating_edge']:+.1f} | **{g['model_lean']}** | {g['chaos_score']} | {g['roof_label']} |"
+            f"| `{g['game_id']}` | {g['away_team']} @ {g['home_team']} | {score_proj} | "
+            f"{g['proj_home_spread']:+.1f} | {g['proj_total']:.1f} | "
+            f"**{g['model_lean']}** | {g['chaos_score']} | {g['roof_label']} |"
         )
     lines.append("")
     return _ascii("\n".join(lines))
