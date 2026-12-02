@@ -72,7 +72,12 @@ export function auditFileRules(relPath, content) {
   if (norm.startsWith("docs/") && /[^\x00-\x7f]/.test(content)) {
     violations.push({ file: norm, rule: "docs-pure-ascii", message: "Non-ASCII byte found in docs" });
   }
-  if (norm.startsWith("docs/engine/research/2026-12-02/") && CLINICAL_BAN_RE.test(content)) {
+  if (
+    (norm.startsWith("docs/engine/research/2026-12-02/") ||
+      norm.startsWith("docs/predictions/research/2026-12-02/") ||
+      norm.startsWith("docs/ops/")) &&
+    CLINICAL_BAN_RE.test(content)
+  ) {
     if (!norm.endsWith("DEEP-RESEARCH-WIRING-WEIGHTING-CALIBRATION-2026-12-02.md")) {
       violations.push({ file: norm, rule: "docs-clean-room", message: "Clinical term forbidden on Sports track" });
     }
@@ -82,6 +87,17 @@ export function auditFileRules(relPath, content) {
   }
   if (norm.startsWith("apps/web/") && /\btransition\s*:\s*all\b/i.test(content)) {
     violations.push({ file: norm, rule: "modern-web-no-transition-all", message: "Avoid transition: all; animate explicit compositor properties" });
+  }
+  if (
+    norm.startsWith("apps/web/") &&
+    /^['"]use client['"]/m.test(content) &&
+    /from\s+["']@sports\/db["']|process\.env\.[A-Z_]*SECRET/.test(content)
+  ) {
+    violations.push({
+      file: norm,
+      rule: "rsc-client-secret-boundary",
+      message: "Client components must never import @sports/db or server secret env vars",
+    });
   }
   if (norm.startsWith("packages/prediction-engine/") && /AWS\.Bedrock|@aws-sdk\/client-bedrock|dashscope\.aliyuncs/i.test(content)) {
     violations.push({ file: norm, rule: "zero-blocked-providers", message: "Blocked cloud provider SDK reference detected" });

@@ -130,3 +130,23 @@ python -m pytest -q C:\Users\Garrett\agent-bus\tests\test_context_budget_guard.p
 node node_modules/tsx/dist/cli.mjs --test packages/prediction-engine/src/nfl/ag-ui-blueprint-stream.node.test.ts
 node --test scripts/ops/hybrid_code_review_gate.test.mjs
 ```
+
+## Wave 2 Deep-Dive Builds (2026-12-02)
+Extracted every remaining high-leverage non-JVM / permissive pattern from the 84-repo inventory into test-verified modules across all 5 repositories (adding +12 newly wired/built repo extractions on top of Pass 1):
+
+1. **`Beexly/galaxy-math-core` (`lsm_wal_bloom.py`, `moe_spectral_router.py`):**
+   - `dgraph-io/badger` + `cstack/db_tutorial`: Pure-stdlib CRC32-framed WAL encoder/decoder with torn-tail recovery, optimal Bloom filter `(m, k)` sizing, and leveled LSM compaction write-amplification estimator.
+   - `jingyaogong/minimind`: Pure-stdlib 1D RoPE positional rotation and sparse Top-k Mixture-of-Experts gating with Switch auxiliary load-balancing loss.
+2. **`Beexly/gse-ml-service` (`app/features/dst_entity_normalizer.py`):**
+   - `clockworklabs/SpacetimeDB` (`dst/`): Seeded virtual-clock `DeterministicSimHarness` + SHA-256 bit-identical multi-run replay verifier.
+   - `meta/duckling` + `sportdb/sport.db`: Deterministic practice/injury readiness rule parser (`DNP/LP/FP`, `Out/Doubtful/Questionable/IR`) and canonical 32-team resolver.
+   - `duckdb/pg_duckdb` + `apache/casbin-*` watchers: Cold Parquet vs. hot Neon OLTP query router with monotonic policy-epoch cache invalidation.
+3. **`Beexly/gsi-research` (`gsi_research/kinematics_dst_benchmark.py` -- Strict Clean-Room Track B):**
+   - `SpacetimeDB` + `pollen-robotics/microduck` + `mediapipe`: Clean-room articulated joint-angle/angular-velocity envelope safety verifier, 3D landmark occlusion-gap linear bridge RMSE benchmark, and seeded trajectory replay verifier (0 clean-room hits).
+4. **`Beexly/agent-bus` (`scripts/plannotator_nod_bridge.py`):**
+   - `backnotprop/plannotator` + `n8n-io/nod` + `milind-soni/OpenMausBot`: Fail-closed HITL plan-annotation ticket model with secret redaction, `TaskChaserLease` retry/TTL state machine, and sandbox command allowlist.
+5. **`Beexly/Sports` (`redline-echarts-specs.ts`, `generate_gse_redline_briefing_pdf.py`, + 20 Pure-TS Orphans Wired):**
+   - `apache/echarts` + `apache/superset`: Typed ECharts option builders mirroring all 6 charts of the approved 1-page Visual Matchup Guide alongside a plain-English `SEMANTIC_METRIC_GLOSSARY`.
+   - `zhouxiaoka/autoclip` + `google-labs-code/stitch-skills`: `1200x675` X preview cards, zero-root-link `social_manifest.json` + 4-beat `9:16` reel storyboard, Motif/Muse zero-binary `agent-bus` handoff, and Hermes `no_agent: true` weekly cron (`gse-weekly-matchup-guides`).
+   - `Nozbe/WatermelonDB` (`apps/mobile` architecture note): For Expo SDK 57 / React 19 offline read caching of public visual matchup guides, mirror server-redacted public summaries only via lazy SQLite tables while preserving `apps/mobile/src/lib/trust.ts` fail-closed removal semantics and presentational-only `entitlements.ts`.
+

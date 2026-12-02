@@ -254,7 +254,7 @@ export function computeSmoothEceKernel(
     throw new RangeError("probs and outcomes must have equal non-empty length");
   }
   const gridSteps = 49;
-  const resid = probs.map((p, i) => outcomes[i] - clipProb(p));
+  const resid = probs.map((p, i) => (outcomes[i] ?? 0) - clipProb(p));
   const wSum = new Float64Array(gridSteps);
   const wResid = new Float64Array(gridSteps);
   for (let g = 0; g < gridSteps; g++) {
@@ -262,22 +262,23 @@ export function computeSmoothEceKernel(
     let sW = 0;
     let sWR = 0;
     for (let i = 0; i < probs.length; i++) {
-      const pi = clipProb(probs[i]);
+      const pi = clipProb(probs[i] ?? 0.5);
       const d = (u - pi) / bandwidth;
       const rLo = (u + pi) / bandwidth;
       const rHi = (2 - u - pi) / bandwidth;
       const k = Math.exp(-0.5 * d * d) + Math.exp(-0.5 * rLo * rLo) + Math.exp(-0.5 * rHi * rHi);
       sW += k;
-      sWR += k * resid[i];
+      sWR += k * (resid[i] ?? 0);
     }
     wSum[g] = Math.max(1e-12, sW);
     wResid[g] = sWR;
   }
   let totMass = 0;
-  for (let g = 0; g < gridSteps; g++) totMass += wSum[g];
+  for (let g = 0; g < gridSteps; g++) totMass += wSum[g] ?? 0;
   let smEce = 0;
   for (let g = 0; g < gridSteps; g++) {
-    smEce += (wSum[g] / totMass) * Math.abs(wResid[g] / wSum[g]);
+    const wg = wSum[g] ?? 1e-12;
+    smEce += (wg / totMass) * Math.abs((wResid[g] ?? 0) / wg);
   }
   const brier = resid.reduce((acc, r) => acc + r * r, 0) / resid.length;
   return {
@@ -308,7 +309,7 @@ export function adaptiveCptcQuantile(
     throw new RangeError("residuals must be non-empty");
   }
   let buf: number[] = [];
-  let emaMean = residuals[0];
+  let emaMean = residuals[0] ?? 0;
   let cusum = 0;
   let resets = 0;
   let covCount = 0;
@@ -317,7 +318,7 @@ export function adaptiveCptcQuantile(
 
   for (let idx = 0; idx < residuals.length; idx++) {
     const r = residuals[idx];
-    if (!Number.isFinite(r) || r < 0) {
+    if (r === undefined || !Number.isFinite(r) || r < 0) {
       throw new RangeError(`Non-negative finite residual required, got ${r}`);
     }
     let qHat = 1.0;
@@ -325,7 +326,7 @@ export function adaptiveCptcQuantile(
       const nB = buf.length;
       const weights = buf.map((_, j) => Math.pow(rho, nB - j));
       const totalW = weights.reduce((a, b) => a + b, 0) + 1.0;
-      const pairs = buf.map((val, j) => ({ val, w: weights[j] / totalW })).sort((a, b) => a.val - b.val);
+      const pairs = buf.map((val, j) => ({ val, w: (weights[j] ?? 0) / totalW })).sort((a, b) => a.val - b.val);
       let cum = 0;
       const target = 1.0 - alpha;
       for (const pair of pairs) {

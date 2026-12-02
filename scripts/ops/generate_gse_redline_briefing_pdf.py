@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
+import hashlib
 import html
 import json
 import math
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 OPS_DIR = Path(__file__).resolve().parent
 WT = OPS_DIR.parent.parent
@@ -405,10 +407,10 @@ def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str,
 
     aw_last = str(aw_pr["wr_name"]).split()[-1]
     hm_last = str(hm_pr["wr_name"]).split()[-1]
-    aw_anchor = "start" if x_aw < 280 else "end"
-    aw_tx = x_aw + 8 if x_aw < 280 else x_aw - 8
-    hm_anchor = "start" if x_hm < 150 else "end"
-    hm_tx = x_hm + 8 if x_hm < 150 else x_hm - 8
+    aw_anchor = "start" if x_aw < 215 else "end"
+    aw_tx = x_aw + 8 if x_aw < 215 else x_aw - 8
+    hm_anchor = "start" if x_hm < 215 else "end"
+    hm_tx = x_hm + 8 if x_hm < 215 else x_hm - 8
 
     ticks = []
     for yv in (0, 1, 2, 3, 4):
@@ -506,6 +508,11 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
 
     # SVG 3: Crowd Sound Wave + Weather
     sound_svg, crowd_label = _svg_crowd_sound_bars(float(he["crowd_z"]))
+    crowd_note = (
+        f"{html.escape(str(he['crowd_stadium']))} forces silent snap timing on 3rd down."
+        if float(he["crowd_z"]) >= 0.1
+        else f"{html.escape(str(he['crowd_stadium']))} keeps snap counts audible on 3rd down."
+    )
     hrs = wx.get("hours") or []
     t0 = int(hrs[0]["temp_f"]) if hrs else int(round(wx["temp_avg_f"]))
     stadium_clean = html.escape(str(he["crowd_stadium"]))
@@ -518,7 +525,7 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
         wind_mph = float(wx["wind_avg_mph"])
         rain_pct = int(wx["precip_max_pct"])
         wx_subtitle = f"Outdoors: {t0}&deg;F &middot; {wind_mph:.0f} mph wind &middot; {rain_pct}% rain"
-        wx_drag = "Dry, calm air" if (wind_mph < 8.0 and rain_pct < 30) else f"{rain_pct}% rain, {wind_mph:.0f} mph wind"
+        wx_drag = "Dry, calm air" if (wind_mph < 8.0 and rain_pct < 30) else f"{rain_pct}% rain chance"
         wx_pill = f"{t0}&deg;F &middot; {wind_mph:.0f} mph wind &middot; {wx_drag}"
         twin = pkt.get("weather_twin")
         if twin:
@@ -621,13 +628,16 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
   .crown-date {{ font-size: 11px; color: #C4BFB6; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }}
   .crown-title {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
-    font-size: 25px;
+    font-size: 22.5px;
     font-weight: 800;
     letter-spacing: 0.01em;
     line-height: 1.04;
     text-transform: uppercase;
     color: #EDE8E0;
     margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }}
   .crown-at {{ color: #FF4D2E; margin: 0 7px; }}
   .crown-meta {{
@@ -757,7 +767,7 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
   }}
   .rz-bar-row {{
     display: grid;
-    grid-template-columns: 42px 1fr 136px;
+    grid-template-columns: 40px 1fr 144px;
     align-items: center;
     gap: 8px;
     margin-top: 4px;
@@ -901,7 +911,7 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
           {sound_svg}
           <div>
             <div class="crowd-lbl">{html.escape(crowd_label)}</div>
-            <div class="v-key">{stadium_clean} forces silent snap timing on 3rd down.</div>
+            <div class="v-key">{crowd_note}</div>
           </div>
         </div>
         <div class="wx-pill">{wx_pill}</div>
@@ -1010,72 +1020,501 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
     return _assert_clean_text(doc, pkt["game_id"])
 
 
-def render_pdf_and_pngs(
-    html_path: Path,
-    pdf_path: Path,
-    page1_png: Path | None = None,
-) -> dict[str, int]:
-    from playwright.sync_api import sync_playwright
+def resolve_active_week(sched_2026: list[dict[str, Any]], today: date | None = None) -> int:
+    """Resolve the active upcoming or unplayed NFL regular-season week (fallback: max week)."""
+    ref = today or date.today()
+    ref_iso = ref.isoformat()
+    reg_games = [
+        g for g in sched_2026
+        if str(g.get("game_type") or "REG").upper() == "REG" and int(g.get("week") or 0) > 0
+    ]
+    if not reg_games:
+        return 13
+    upcoming = [
+        int(g["week"])
+        for g in reg_games
+        if (str(g.get("gameday") or "") >= ref_iso) or (g.get("home_score") is None)
+    ]
+    if upcoming:
+        return min(upcoming)
+    return max(int(g["week"]) for g in reg_games)
 
+
+def _sha256_file(path: Path | None) -> str | None:
+    if path is None or not path.is_file():
+        return None
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while chunk := fh.read(65536):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def render_social_x_card_html(pkt: dict[str, Any]) -> str:
+    """Render a zero-clipping 1200x675 16:9 X/Twitter preview card from pkt (zero pick leaks)."""
+    aw = pkt["away"]
+    hm = pkt["home"]
+    aw_name = pkt["away_name"]
+    hm_name = pkt["home_name"]
+    wx = pkt["weather"]
+    he = pkt["hidden_edges"]
+    q = pkt["quarters"]
+
+    q_totals = [round(float(q["away_scored"][i]) + float(q["home_scored"][i]), 1) for i in range(4)]
+    h1_pts = round(q_totals[0] + q_totals[1], 1)
+    h2_pts = round(q_totals[2] + q_totals[3], 1)
+    lead_para = _editorial_lead(pkt, h1_pts, h2_pts)
+
+    cs = int(pkt["chaos"]["score"])
+    vol_label = "High Swing" if cs >= 65 else ("Balanced" if cs >= 45 else "Steady Script")
+    gauge_svg = _svg_surprise_gauge(cs, vol_label)
+
+    ap = he["away_paid"]
+    hp = he["home_paid"]
+    donuts_svg = _svg_payroll_donuts(aw, float(ap["on_field_pct"]), hm, float(hp["on_field_pct"]))
+    aw_inj = _clean_injury_names(pkt["injuries"]["away"])
+    hm_inj = _clean_injury_names(pkt["injuries"]["home"])
+
+    sound_svg, crowd_label = _svg_crowd_sound_bars(float(he["crowd_z"]))
+    hrs = wx.get("hours") or []
+    t0 = int(hrs[0]["temp_f"]) if hrs else int(round(wx["temp_avg_f"]))
+    stadium_clean = html.escape(str(he["crowd_stadium"]))
+    if wx["is_dome"]:
+        roof_note = "Roof closed" if "RETRACTABLE" in str(wx.get("roof_label", "")).upper() else "Indoor stadium"
+        wx_subtitle = f"{roof_note} &middot; Calm 70&deg;F"
+        wx_pill = f"{roof_note} &middot; 70&deg;F &middot; Zero Wind"
+    else:
+        wind_mph = float(wx["wind_avg_mph"])
+        rain_pct = int(wx["precip_max_pct"])
+        wx_subtitle = f"Outdoors: {t0}&deg;F &middot; {wind_mph:.0f} mph wind &middot; {rain_pct}% rain"
+        wx_pill = f"{t0}&deg;F &middot; {wind_mph:.0f} mph wind &middot; {rain_pct}% rain"
+
+    aw_best = _best_trench_lane(pkt["away_trench"])
+    hm_best = _best_trench_lane(pkt["home_trench"])
+    aw_plain = PLAIN_LANE_NAMES.get(str(aw_best.get("label") or "Middle"), "Middle")
+    hm_plain = PLAIN_LANE_NAMES.get(str(hm_best.get("label") or "Middle"), "Middle")
+
+    logo_svg = _gse_crown_mark_svg()
+    date_parts = str(pkt["date_line"]).split("|")
+    clean_date = "  &middot;  ".join(p.strip() for p in date_parts[:3]) if len(date_parts) >= 3 else str(pkt["date_line"])
+
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>GSE Week {pkt['week']} Card | {html.escape(aw)} at {html.escape(hm)}</title>
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+    background: #FAF8F4;
+    color: {INK};
+    font-family: 'Segoe UI', 'Calibri', system-ui, sans-serif;
+  }}
+  .social-card {{
+    width: 1200px;
+    height: 675px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FAF8F4;
+  }}
+  .crown {{
+    background: #08090C;
+    color: #EDE8E0;
+    padding: 18px 34px 14px;
+    border-bottom: 4px solid #FF4D2E;
+  }}
+  .crown-top {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #23262E;
+  }}
+  .crown-brand {{ display: flex; align-items: center; gap: 10px; }}
+  .crown-name {{ font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }}
+  .crown-sub {{ font-size: 12px; color: #A8A298; }}
+  .crown-date {{ font-size: 12.5px; color: #C4BFB6; font-weight: 600; text-align: right; }}
+  .crown-title {{
+    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.08;
+    margin-top: 8px;
+    color: #EDE8E0;
+  }}
+  .crown-at {{ color: #FF4D2E; margin: 0 10px; }}
+  .crown-meta {{
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: #D4CFC6;
+    margin-top: 4px;
+  }}
+  .card-body {{
+    flex: 1;
+    padding: 18px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+  .lead-text {{
+    font-size: 17px;
+    line-height: 1.38;
+    color: {INK};
+    font-weight: 500;
+    padding-bottom: 10px;
+    border-bottom: 1px solid {HAIR};
+  }}
+  .lead-tag {{
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {EMBER_HOME};
+    margin-right: 10px;
+  }}
+  .kpi-row {{
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1.05fr;
+    gap: 16px;
+  }}
+  .v-card {{
+    background: #F2EFE8;
+    border: 1px solid {HAIR};
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+  .v-head {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }}
+  .v-ttl {{ font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: {INK}; }}
+  .v-kpi {{ font-size: 20px; font-weight: 800; color: {EMBER_HOME}; }}
+  .v-key {{ font-size: 13px; line-height: 1.34; color: {SLATE}; }}
+  .crowd-wrap {{ display: flex; align-items: center; gap: 12px; margin: 6px 0; }}
+  .crowd-lbl {{ font-size: 15px; font-weight: 800; color: {INK}; }}
+  .wx-pill {{
+    background: #FAF8F4;
+    border: 1px solid {HAIR};
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: {INK};
+  }}
+  .trench-strip {{
+    background: #E4EFE9;
+    border: 1px solid #C5DED0;
+    border-radius: 6px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: {INK};
+    font-weight: 600;
+  }}
+  .cta-obsidian {{
+    background: #08090C;
+    border-top: 3px solid #FF4D2E;
+    padding: 14px 34px;
+    color: #EDE8E0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }}
+  .cta-title {{ font-size: 15px; font-weight: 700; }}
+  .cta-pill {{
+    background: #FF4D2E;
+    color: #08090C;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }}
+</style>
+</head>
+<body>
+<section class="social-card">
+  <div class="crown">
+    <div class="crown-top">
+      <div class="crown-brand">
+        {logo_svg}
+        <div>
+          <div class="crown-name">Galaxy Sports Edge</div>
+          <div class="crown-sub">NFL Week {pkt['week']} Public Matchup Snapshot</div>
+        </div>
+      </div>
+      <div class="crown-date">{clean_date} &middot; {html.escape(pkt['h2h'])}</div>
+    </div>
+    <div class="crown-title">{html.escape(aw_name)}<span class="crown-at">AT</span>{html.escape(hm_name)}</div>
+    <div class="crown-meta">
+      <span>{html.escape(aw)} ({html.escape(_normalize_record(pkt['away_record']))}) at {html.escape(hm)} ({html.escape(_normalize_record(pkt['home_record']))}) &middot; {stadium_clean}</span>
+      <span>{wx_subtitle}</span>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="lead-text"><span class="lead-tag">60-Sec Setup</span>{html.escape(lead_para)}</div>
+    <div class="kpi-row">
+      <div class="v-card">
+        <div class="v-head"><span class="v-ttl">Surprise Risk</span><span class="v-kpi">{cs} / 100</span></div>
+        {gauge_svg}
+        <div class="v-key"><b>0 = predictable</b> &middot; 100 = wild swing risk.</div>
+      </div>
+      <div class="v-card">
+        <div class="v-head"><span class="v-ttl">Healthy Roster Value</span><span class="v-key">Cap active</span></div>
+        {donuts_svg}
+        <div class="v-key"><b>{html.escape(aw)} Out:</b> {html.escape(aw_inj)} &middot; <b>{html.escape(hm)} Out:</b> {html.escape(hm_inj)}</div>
+      </div>
+      <div class="v-card">
+        <div class="v-head"><span class="v-ttl">Crowd &amp; Weather</span></div>
+        <div class="crowd-wrap">{sound_svg}<div><div class="crowd-lbl">{html.escape(crowd_label)}</div><div class="v-key">{stadium_clean}</div></div></div>
+        <div class="wx-pill">{wx_pill}</div>
+      </div>
+    </div>
+    <div class="trench-strip">
+      <span><b>Softest Run Lanes:</b> {html.escape(aw)} hits {html.escape(aw_plain)} ({aw_best['off_ypc']:.1f} y/c) &middot; {html.escape(hm)} hits {html.escape(hm_plain)} ({hm_best['off_ypc']:.1f} y/c)</span>
+      <span><b>Ratings (50=Avg):</b> {html.escape(aw)} {pkt['away_off_grade']}/{pkt['away_def_grade']} &middot; {html.escape(hm)} {pkt['home_off_grade']}/{pkt['home_def_grade']}</span>
+    </div>
+  </div>
+  <div class="cta-obsidian">
+    <div class="cta-title">Public Game Preview Only &middot; Official Picks, 1Q/1H Plays &amp; Props Stay Member-Gated</div>
+    <div class="cta-pill">Full 1-Page PDF + Access in Reply</div>
+  </div>
+</section>
+</body>
+</html>"""
+    return _assert_clean_text(doc, f"{pkt['game_id']}:social_x")
+
+
+def build_social_entry(
+    pkt: dict[str, Any],
+    *,
+    week: int,
+    pdf_path: Path | None,
+    page1_path: Path | None,
+    social_x_path: Path | None,
+) -> dict[str, Any]:
+    """Build paywall-safe social manifest payload (strictly zero root external URLs)."""
+    aw = pkt["away"]
+    hm = pkt["home"]
+    aw_name = pkt["away_name"]
+    hm_name = pkt["home_name"]
+    cs = int(pkt["chaos"]["score"])
+    wx = pkt["weather"]
+    he = pkt["hidden_edges"]
+    q = pkt["quarters"]
+    lk = pkt["luck"]
+
+    q_totals = [round(float(q["away_scored"][i]) + float(q["home_scored"][i]), 1) for i in range(4)]
+    h1_pts = round(q_totals[0] + q_totals[1], 1)
+    hot_idx = max(range(4), key=lambda i: q_totals[i])
+    q_labels = ["Q1", "Q2", "Q3", "Q4"]
+
+    aw_best = _best_trench_lane(pkt["away_trench"])
+    aw_plain = PLAIN_LANE_NAMES.get(str(aw_best.get("label") or "Middle"), "Middle")
+    aw_gap = int(lk["away_int_worthy"]) - int(lk["away_ints"])
+    hm_gap = int(lk["home_int_worthy"]) - int(lk["home_ints"])
+    luck_note = (
+        f"{aw} dodged {aw_gap} close calls on picks"
+        if aw_gap >= hm_gap and aw_gap >= 2
+        else (f"{hm} dodged {hm_gap} close calls on picks" if hm_gap >= 2 else f"First half averages {h1_pts:.1f} combined pts")
+    )
+    wx_short = (
+        "Indoors, calm 70 F"
+        if wx["is_dome"]
+        else f"{float(wx['wind_avg_mph']):.0f} mph wind, {int(wx['precip_max_pct'])}% rain risk"
+    )
+    wx_ig = (
+        "indoors in calm 70 F weather"
+        if wx["is_dome"]
+        else f"{float(wx['wind_avg_mph']):.0f} mph wind and {int(wx['precip_max_pct'])}% rain risk"
+    )
+
+    x_root_lines = [
+        clean_ascii(f"NFL Week {week}: {aw_name} at {hm_name}"),
+        clean_ascii(
+            f"Surprise Risk: {cs}/100 | {wx_short} | Healthy cap: {aw} {float(he['away_paid']['on_field_pct']):.0f}% vs {hm} {float(he['home_paid']['on_field_pct']):.0f}%."
+        ),
+        clean_ascii(f"Quiet mismatch: {aw} run game eyes {aw_plain} ({aw_best['off_ypc']:.1f} y/c) and {luck_note}."),
+    ]
+    x_root_caption = "\n".join(x_root_lines)
+    if re.search(r"https?://|\.com\b|galaxysportsedge", x_root_caption, flags=re.IGNORECASE):
+        raise ValueError(f"Root X caption cannot contain external links: {pkt['game_id']}")
+
+    x_reply_cta = clean_ascii(
+        f"Full Week {week} visual matchup cards + member-verified 1Q/1H positions and player props: "
+        f"https://www.galaxysportsedge.com/packages"
+    )
+    ig_lines = [
+        clean_ascii(f"{aw_name} at {hm_name} (Week {week} Visual Matchup Guide)"),
+        clean_ascii(
+            f"Surprise Risk sits at {cs}/100 ({wx_ig}). "
+            f"Scoring rhythm peaks in {q_labels[hot_idx]} ({q_totals[hot_idx]:.1f} combined pts), "
+            f"and {aw}'s ground game targets {aw_plain} ({aw_best['off_ypc']:.1f} y/c). "
+            f"Link in bio for full member card."
+        ),
+    ]
+    ig_caption = "\n".join(ig_lines)
+    reel_storyboard = [
+        clean_ascii(f"0-3s Hook: {aw} at {hm} has a {cs}/100 Surprise Risk rating this week."),
+        clean_ascii(
+            f"3-12s Context: {wx_short} plus healthy active cap ({aw} {float(he['away_paid']['on_field_pct']):.0f}% vs {hm} {float(he['home_paid']['on_field_pct']):.0f}%)."
+        ),
+        clean_ascii(f"12-26s Film Angle: Softest run lane goes {aw_plain} at {aw_best['off_ypc']:.1f} yds/carry; {luck_note}."),
+        clean_ascii("26-35s Member CTA: Tap galaxysportsedge packages link in bio for verified 1Q/1H plays and player props."),
+    ]
+    for cap_text in (x_root_caption, ig_caption, *reel_storyboard):
+        if JARGON_FIREWALL_RE.search(cap_text) or CLINICAL_BAN_RE.search(cap_text):
+            raise ValueError(f"Caption firewall hit in {pkt['game_id']}")
+
+    date_parts = str(pkt["date_line"]).split("|")
+    kickoff_label = clean_ascii(" | ".join(p.strip() for p in date_parts[:2]))
+    return {
+        "game_id": str(pkt["game_id"]),
+        "week": int(week),
+        "matchup": f"{aw} @ {hm}",
+        "away": aw,
+        "home": hm,
+        "kickoff_label": kickoff_label,
+        "chaos_score": cs,
+        "pdf_file": pdf_path.name if pdf_path else None,
+        "page1_png": page1_path.name if page1_path else None,
+        "social_x_png": social_x_path.name if social_x_path else None,
+        "pdf_sha256": _sha256_file(pdf_path),
+        "page1_png_sha256": _sha256_file(page1_path),
+        "social_x_png_sha256": _sha256_file(social_x_path),
+        "x_root_caption": x_root_caption,
+        "x_reply_cta": x_reply_cta,
+        "ig_caption": ig_caption,
+        "reel_storyboard": reel_storyboard,
+        "publish_gate": {
+            "mute_bot": True,
+            "draft_only": True,
+            "muse_x_publish_approved": False,
+            "requires_owner_flip": True,
+        },
+    }
+
+
+def _launch_chromium(playwright_obj: Any) -> Any:
     chrome_candidates = [
         None,
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     ]
-    uri = html_path.resolve().as_uri()
+    browser = None
+    last_err = None
+    for exe in chrome_candidates:
+        try:
+            if exe is None:
+                browser = playwright_obj.chromium.launch(headless=True)
+            elif Path(exe).is_file():
+                browser = playwright_obj.chromium.launch(headless=True, executable_path=exe)
+            if browser is not None:
+                return browser
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"Could not launch Chromium/Chrome/Edge: {last_err}")
+
+
+def render_batch_items(items: Sequence[dict[str, Any]]) -> list[dict[str, int]]:
+    """Render PDF + Retina Page 1 PNG + optional 1200x675 X PNG using a single browser session."""
+    if not items:
+        return []
+    from playwright.sync_api import sync_playwright
+
+    out_metrics: list[dict[str, int]] = []
     with sync_playwright() as p:
-        browser = None
-        last_err = None
-        for exe in chrome_candidates:
-            try:
-                if exe is None:
-                    browser = p.chromium.launch(headless=True)
-                elif Path(exe).is_file():
-                    browser = p.chromium.launch(headless=True, executable_path=exe)
-                if browser is not None:
-                    break
-            except Exception as exc:
-                last_err = exc
-        if browser is None:
-            raise RuntimeError(f"Could not launch Chromium/Chrome/Edge: {last_err}")
+        browser = _launch_chromium(p)
         try:
             page = browser.new_page(viewport={"width": 816, "height": 1056}, device_scale_factor=2)
-            page.goto(uri, wait_until="load")
-            page.wait_for_timeout(150)
+            social_page = None
+            for it in items:
+                html_path = Path(it["html_path"])
+                pdf_path = Path(it["pdf_path"])
+                page1_png = Path(it["page1_png"]) if it.get("page1_png") else None
+                social_x_html = Path(it["social_x_html"]) if it.get("social_x_html") else None
+                social_x_png = Path(it["social_x_png"]) if it.get("social_x_png") else None
 
-            metrics = page.evaluate(
-                "() => { const el = document.querySelector('.sheet-page'); "
-                "const body = document.querySelector('.sheet-body'); "
-                "return { scrollH: Math.ceil(el.scrollHeight), clientH: Math.ceil(el.clientHeight), "
-                "bodyScrollH: body ? Math.ceil(body.scrollHeight) : 0, bodyClientH: body ? Math.ceil(body.clientHeight) : 0 }; }"
-            )
-            if metrics["scrollH"] > metrics["clientH"] + 1 or metrics["bodyScrollH"] > metrics["bodyClientH"] + 1:
-                raise RuntimeError(f"Single-page overflow detected in {html_path.name}: {metrics}")
+                page.goto(html_path.resolve().as_uri(), wait_until="load")
+                page.wait_for_timeout(120)
 
-            pdf_path.parent.mkdir(parents=True, exist_ok=True)
-            page.pdf(
-                path=str(pdf_path),
-                format="Letter",
-                print_background=True,
-                margin={"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"},
-            )
+                metrics = page.evaluate(
+                    "() => { const el = document.querySelector('.sheet-page'); "
+                    "const body = document.querySelector('.sheet-body'); "
+                    "return { scrollH: Math.ceil(el.scrollHeight), clientH: Math.ceil(el.clientHeight), "
+                    "bodyScrollH: body ? Math.ceil(body.scrollHeight) : 0, bodyClientH: body ? Math.ceil(body.clientHeight) : 0 }; }"
+                )
+                if metrics["scrollH"] > metrics["clientH"] + 1 or metrics["bodyScrollH"] > metrics["bodyClientH"] + 1:
+                    raise RuntimeError(f"Single-page overflow detected in {html_path.name}: {metrics}")
 
-            sheets = page.locator(".sheet-page")
-            if page1_png is not None:
-                page1_png.parent.mkdir(parents=True, exist_ok=True)
-                sheets.nth(0).screenshot(path=str(page1_png))
-            return metrics
+                pdf_path.parent.mkdir(parents=True, exist_ok=True)
+                page.pdf(
+                    path=str(pdf_path),
+                    format="Letter",
+                    print_background=True,
+                    margin={"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"},
+                )
+
+                if page1_png is not None:
+                    page1_png.parent.mkdir(parents=True, exist_ok=True)
+                    page.locator(".sheet-page").nth(0).screenshot(path=str(page1_png))
+                    stale_p2 = page1_png.with_name(page1_png.name.replace("_redline_page1.png", "_redline_page2.png"))
+                    if stale_p2 != page1_png and stale_p2.exists():
+                        stale_p2.unlink()
+
+                if social_x_html is not None and social_x_png is not None:
+                    if social_page is None:
+                        social_page = browser.new_page(viewport={"width": 1200, "height": 675}, device_scale_factor=1)
+                    social_page.goto(social_x_html.resolve().as_uri(), wait_until="load")
+                    social_page.wait_for_timeout(60)
+                    social_x_png.parent.mkdir(parents=True, exist_ok=True)
+                    social_page.locator(".social-card").nth(0).screenshot(path=str(social_x_png))
+
+                out_metrics.append(metrics)
         finally:
             browser.close()
+    return out_metrics
+
+
+def render_pdf_and_pngs(
+    html_path: Path,
+    pdf_path: Path,
+    page1_png: Path | None = None,
+    social_x_html: Path | None = None,
+    social_x_png: Path | None = None,
+) -> dict[str, int]:
+    """Single-game wrapper preserving original signature via pooled renderer."""
+    res = render_batch_items(
+        [
+            {
+                "html_path": html_path,
+                "pdf_path": pdf_path,
+                "page1_png": page1_png,
+                "social_x_html": social_x_html,
+                "social_x_png": social_x_png,
+            }
+        ]
+    )
+    return res[0]
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="GSE Luxury Visual 1-Page Matchup Guide PDF Generator")
-    ap.add_argument("--week", type=int, default=13)
+    ap.add_argument("--week", type=str, default="13", help="NFL week integer or 'auto'")
     ap.add_argument("--game", action="append", default=[])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--png-games", default="")
     ap.add_argument("--pdf-games", default="ALL")
+    ap.add_argument("--emit-social-manifest", action="store_true")
+    ap.add_argument("--social-crops", action="store_true")
     ap.add_argument("--out-dir", default="reports/redline-briefings/specimen")
     args = ap.parse_args(argv)
 
@@ -1085,17 +1524,24 @@ def main(argv: list[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ctx = build_all_team_metrics()
-    week_games = [g for g in ctx["sched_2026"] if int(g.get("week") or 0) == args.week]
+    if str(args.week).strip().lower() == "auto":
+        target_week = resolve_active_week(ctx["sched_2026"])
+    else:
+        target_week = int(args.week)
+
+    week_games = [g for g in ctx["sched_2026"] if int(g.get("week") or 0) == target_week]
     week_games.sort(key=lambda g: (str(g.get("gameday")), str(g.get("gametime") or ""), str(g.get("game_id"))))
 
     selected_ids = set(args.game)
     target_games = [g for g in week_games if g["game_id"] in selected_ids] if selected_ids else week_games
 
-    png_set = {x.strip() for x in args.png_games.split(",") if x.strip()}
+    png_arg = args.png_games.strip()
+    png_set = {g["game_id"] for g in target_games} if png_arg.upper() == "ALL" else {x.strip() for x in png_arg.split(",") if x.strip()}
     pdf_all = args.pdf_games.strip().upper() == "ALL"
     pdf_set = {g["game_id"] for g in target_games} if pdf_all else {x.strip() for x in args.pdf_games.split(",") if x.strip()}
 
-    summary = []
+    prepared: list[dict[str, Any]] = []
+    batch_render_queue: list[dict[str, Any]] = []
     for g in target_games:
         gid = str(g["game_id"])
         pkt = build_game_packet(g, ctx)
@@ -1103,29 +1549,94 @@ def main(argv: list[str] | None = None) -> int:
         html_path = out_dir / f"{gid}_redline_briefing.html"
         html_path.write_text(html_str, encoding="utf-8")
 
-        pdf_out: str | None = None
-        png1_out: str | None = None
-        layout_metrics: dict[str, int] | None = None
-        if gid in pdf_set or gid in png_set:
-            pdf_path = out_dir / f"{gid}_redline_briefing.pdf"
-            p1 = (out_dir / f"{gid}_redline_page1.png") if gid in png_set else None
-            layout_metrics = render_pdf_and_pngs(html_path, pdf_path, page1_png=p1)
-            pdf_out = pdf_path.name
-            if p1 is not None:
-                png1_out = p1.name
+        need_render = (gid in pdf_set) or (gid in png_set) or args.social_crops
+        pdf_path = (out_dir / f"{gid}_redline_briefing.pdf") if need_render else None
+        p1_path = (out_dir / f"{gid}_redline_page1.png") if gid in png_set else None
+        sx_html_path = None
+        sx_png_path = None
+        if args.social_crops:
+            sx_html_str = render_social_x_card_html(pkt)
+            sx_html_path = out_dir / f"{gid}_social_x_16x9.html"
+            sx_html_path.write_text(sx_html_str, encoding="utf-8")
+            sx_png_path = out_dir / f"{gid}_social_x_16x9.png"
+
+        if need_render:
+            batch_render_queue.append(
+                {
+                    "gid": gid,
+                    "html_path": html_path,
+                    "pdf_path": pdf_path,
+                    "page1_png": p1_path,
+                    "social_x_html": sx_html_path,
+                    "social_x_png": sx_png_path,
+                }
+            )
+        prepared.append(
+            {
+                "gid": gid,
+                "pkt": pkt,
+                "pdf_path": pdf_path,
+                "p1_path": p1_path,
+                "sx_png_path": sx_png_path,
+            }
+        )
+
+    metrics_list = render_batch_items(batch_render_queue)
+    metrics_by_gid = {
+        batch_render_queue[i]["gid"]: metrics_list[i]
+        for i in range(len(batch_render_queue))
+    }
+
+    summary = []
+    social_entries = []
+    for item in prepared:
+        gid = item["gid"]
+        pkt = item["pkt"]
+        pdf_path = item["pdf_path"]
+        p1_path = item["p1_path"]
+        sx_png_path = item["sx_png_path"]
+
+        if args.emit_social_manifest:
+            social_entries.append(
+                build_social_entry(
+                    pkt,
+                    week=target_week,
+                    pdf_path=pdf_path,
+                    page1_path=p1_path,
+                    social_x_path=sx_png_path,
+                )
+            )
 
         summary.append(
             {
                 "game_id": gid,
                 "matchup": f"{pkt['away']} @ {pkt['home']}",
                 "chaos": pkt["chaos"],
-                "pdf": pdf_out,
-                "pngs": [x for x in (png1_out,) if x],
-                "layout": layout_metrics,
+                "pdf": pdf_path.name if pdf_path else None,
+                "pngs": [p.name for p in (p1_path, sx_png_path) if p is not None],
+                "layout": metrics_by_gid.get(gid),
             }
         )
 
-    print(json.dumps({"week": args.week, "generated": len(summary), "games": summary}, indent=2))
+    manifest_path: str | None = None
+    if args.emit_social_manifest:
+        m_path = out_dir / "social_manifest.json"
+        manifest_payload = {
+            "schema": "gse_visual_matchup_social_manifest_v1",
+            "week": target_week,
+            "count": len(social_entries),
+            "publish_gate": {
+                "mute_bot": True,
+                "draft_only": True,
+                "muse_x_publish_approved": False,
+                "requires_owner_flip": True,
+            },
+            "games": social_entries,
+        }
+        m_path.write_text(json.dumps(manifest_payload, indent=2, ensure_ascii=True), encoding="ascii")
+        manifest_path = str(m_path)
+
+    print(json.dumps({"week": target_week, "generated": len(summary), "social_manifest": manifest_path, "games": summary}, indent=2))
     return 0
 
 

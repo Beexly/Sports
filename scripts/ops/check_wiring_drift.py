@@ -27,7 +27,7 @@ REQUIRED_WIRED_SUBPATHS: tuple[str, ...] = (
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Enforce non-increasing orphan ceiling in prediction-engine")
     ap.add_argument("--recompute", action="store_true", help="Re-run static wiring audit before checking")
-    ap.add_argument("--max-orphans", type=int, default=465)
+    ap.add_argument("--max-orphans", type=int, default=382)
     args = ap.parse_args(argv)
 
     if args.recompute:

@@ -6424,6 +6424,83 @@ export {
   type EntitlementDecision,
   type JsonPatchOp,
 } from "./nfl/ag-ui-blueprint-stream.js";
+export {
+  SEMANTIC_METRIC_GLOSSARY,
+  buildSurpriseGaugeOption,
+  buildHealthyPayrollDonutOption,
+  buildTeamRatingsMirrorOption,
+  buildQuarterScoringStackOption,
+  buildReceiverCushionOption,
+  buildTurnoverLuckOption,
+  buildAllMatchupChartOptions,
+  type SemanticMetricDef,
+  type MatchupChartTelemetry,
+  type EChartsOptionPayload,
+} from "./nfl/redline-echarts-specs.js";
+
+// Wave-2 orphan closure: wire 20 verified pure-TS prediction/calibration/risk modules
+export * as wave2ReasoningTrace from "./reasoning-trace.js";
+export * as wave2JackknifePlus from "./calibration/jackknife-plus.js";
+export * as wave2MulticalibAuditPatch from "./calibration/multicalib-audit-patch.js";
+export * as wave2ShadowCalibrationEprocess from "./shadow-calibration-eprocess.js";
+export * as wave2ZipHurdleSlot from "./edge-lab/kernel/slots/zip-hurdle.js";
+export * as wave2BetaBinomialSlot from "./edge-lab/kernel/slots/beta-binomial.js";
+export * as wave2NegBinomialSlot from "./edge-lab/kernel/slots/neg-binomial.js";
+export * as wave2LognormalTailSlot from "./edge-lab/kernel/slots/lognormal-tail.js";
+export * as wave2CensoredCountSlot from "./edge-lab/kernel/slots/censored-count.js";
+export * as wave2EssSlot from "./edge-lab/kernel/slots/ess.js";
+export * as wave2GmmEm from "./edge-lab/kernel/gmm-em.js";
+export * as wave2CloseTruth from "./edge-lab/close-truth.js";
+export * as wave2LinePathFeatures from "./edge-lab/line-path-features.js";
+export * as wave2BmaStack from "./calibration/isotonic-calibration.js";
+export * as wave2DrawdownGovernors from "./decision/drawdown-governors.js";
+export * as wave2LeakageAntipatterns from "./guards/leakage-antipatterns.js";
+export * as wave2ClvFeasibility from "./clv-feasibility.js";
+export * as wave2MarketLieDetector from "./market-lie-detector.js";
+export * as wave2RatingsHfaBiasAudit from "./ratings/hfa-bias-audit.js";
+export * as wave2ExpectedInfoGain from "./expected-info-gain.js";
+
+// Wave-3 orphan closure: wire 40 additional verified pure-TS high-signal modules
+export * as wave3SignalRegistry from "./signal-registry.js";
+export * as wave3EmissionGateHarness from "./edge-lab/emission-gate-harness.js";
+export * as wave3LiteratureConceptGrader from "./literature/literature-concept-grader.js";
+export * as wave3RealSignalAdapters from "./engine/real-signal-adapters.js";
+export * as wave3RankFirstGate from "./evaluation/2609-19354-rank-first-gate.js";
+export * as wave3ArxivHnswBridge from "./literature/arxiv-hnsw-bridge.js";
+export * as wave3ExtendedSignalAdapters from "./engine/extended-signal-adapters.js";
+export * as wave3MveModelJs from "./research/mve-model-js.js";
+export * as wave3ReasoningResponsiveness from "./engine/reasoning-responsiveness.js";
+export * as wave3EdgeType from "./edge-type.js";
+export * as wave3IngameSoccer from "./ingame-soccer.js";
+export * as wave3EngineRecommendation from "./engine-recommendation.js";
+export * as wave3RiskSeekingSymreg from "./invention/1912-04871v4-risk-seeking-symreg.js";
+export * as wave3ReasoningTraceRender from "./reasoning-trace-render.js";
+export * as wave3CalibrationFitSlot from "./edge-lab/kernel/slots/calibration-fit.js";
+export * as wave3PickAutopsy from "./pick-autopsy.js";
+export * as wave3NflIncentiveCalendar from "./edge-lab/features/nfl-incentive-calendar.js";
+export * as wave3PublishTimeMarketP from "./publish-time-market-p.js";
+export * as wave3MarketGravityTemporal from "./market-gravity-temporal.js";
+export * as wave3TradeAnalyzer from "./fantasy/trade-analyzer.js";
+export * as wave3SovereignEdgeIndex from "./sovereign-edge-index.js";
+export * as wave3InstrumentedEprocess from "./instrumented-eprocess.js";
+export * as wave3PreSealSamplers from "./gse-pre-seal/samplers.js";
+export * as wave3PreSealDevigHelper from "./gse-pre-seal/devig-helper.js";
+export * as wave3RuinSafety from "./decision/ruin-safety.js";
+export * as wave3SitrepVetoes from "./sitrep-vetoes.js";
+export * as wave3SteamBaselines from "./edge-lab/steam-baselines.js";
+export * as wave3DraftCopilot from "./fantasy/draft-copilot.js";
+export * as wave3GseMethodSpec from "./gse-method-spec.js";
+export * as wave3EmpiricalRateTeacher from "./empirical-rate-teacher.js";
+export * as wave3NarrativeSignal from "./narrative-signal.js";
+export * as wave3DiscoveryEngine from "./discovery-engine.js";
+export * as wave3PoissonIts from "./edge-lab/poisson-its.js";
+export * as wave3IsotonicCalibration from "./calibration/isotonic-calibration.js";
+export * as wave3SuppressionCurve from "./suppression-curve.js";
+export * as wave3BlockBootstrapSlot from "./edge-lab/kernel/slots/block-bootstrap.js";
+export * as wave3MmcContribution from "./edge-lab/features/mmc-contribution.js";
+export * as wave3FilmBacktest2024 from "./film-features/backtest/film-backtest-2024.js";
+export * as wave3EpaContext from "./reasoning/epa-context.js";
+export * as wave3CrpsCompare from "./edge-lab/kernel/crps-compare.js";
 
 
 

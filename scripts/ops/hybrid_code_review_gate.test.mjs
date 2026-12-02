@@ -25,6 +25,9 @@ describe("Hybrid Deterministic Code Review & Modern Web Guidance Gate", () => {
     const webHits = auditFileRules("apps/web/card.css", ".card { transition: all 200ms ease; }");
     assert.equal(webHits.some((v) => v.rule === "modern-web-no-transition-all"), true);
 
+    const rscHits = auditFileRules("apps/web/components/Bad.tsx", "'use client';\nimport { db } from '@sports/db';\n");
+    assert.equal(rscHits.some((v) => v.rule === "rsc-client-secret-boundary"), true);
+
     const bedrockHits = auditFileRules("packages/prediction-engine/src/x.ts", "import { x } from '@aws-sdk/client-bedrock';");
     assert.equal(bedrockHits.some((v) => v.rule === "zero-blocked-providers"), true);
 
