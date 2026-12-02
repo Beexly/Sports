@@ -1,4 +1,4 @@
-"""Galaxy Sports Edge FIELD Redline Editorial 2-Page Matchup Briefing PDF & PNG Generator."""
+"""Galaxy Sports Edge Luxury Print-Editorial 1-Page Matchup Briefing PDF & PNG Generator."""
 
 from __future__ import annotations
 
@@ -23,52 +23,85 @@ from generate_gse_game_blueprint import (  # noqa: E402
     ordinal,
 )
 
-# Extra hard firewall matching test_gse_game_blueprint.py to guarantee zero jargon ever leaks.
 JARGON_FIREWALL_RE = re.compile(
     r"\b(?:epa|cpoe|ryoe|yacoe|proe|dvoa|sinkhorn|cholesky|romano|smece|tau_hat|jev|62-23-1|31-11|14-6|16-5|72\.9%)\b|venn-?abers|10,000\s+worlds|log-?odds",
     re.IGNORECASE,
 )
 
+RAW_NOISE_Z_RE = re.compile(r"[+-]\d+\.\d{2}\s+noise", re.IGNORECASE)
 
-def _assert_clean_text(txt: str, context: str) -> str:
-    cleaned = clean_ascii(txt)
-    if CLINICAL_BAN_RE.search(cleaned):
-        raise ValueError(f"Clean-room violation in {context}: {cleaned[:160]}")
-    if JARGON_FIREWALL_RE.search(cleaned):
-        raise ValueError(f"Jargon violation in {context}: {cleaned[:160]}")
+FORBIDDEN_EDITORIAL_PHRASES: tuple[str, ...] = (
+    "field redline matchup briefing",
+    "zero jargon",
+    "ground & clock control",
+    "grind pace",
+    "real 2026 tracking, weather & lineup data",
+    "no other company checks",
+    "turn page for smart value angles",
+    "smart value playbook",
+    "plain-english matchup map",
+    "simple scale",
+    "angle 01",
+    "angle 02",
+    "angle 03",
+    "angle 04",
+    "battle 1",
+    "battle 2",
+    "battle 3",
+    "open room",
+    "noise rating",
+    "nflfastr",
+    "ftn charting",
+    "trench protection",
+    "half-point hook",
+    "backdoor scores",
+)
+
+PLAIN_LANE_NAMES: dict[str, str] = {
+    "L Edge": "Outside Left",
+    "L Tackle": "Left Tackle",
+    "L Guard": "Left Guard",
+    "Middle": "Up the Middle",
+    "R Guard": "Right Guard",
+    "R Tackle": "Right Tackle",
+    "R Edge": "Outside Right",
+}
+
+
+def _visible_html_text(raw_html: str) -> str:
+    no_style = re.sub(r"<style[^>]*>.*?</style>", " ", raw_html, flags=re.DOTALL | re.IGNORECASE)
+    no_tags = re.sub(r"<[^>]+>", " ", no_style)
+    return re.sub(r"\s+", " ", no_tags).strip()
+
+
+def _assert_clean_text(raw_html: str, context: str) -> str:
+    cleaned = clean_ascii(raw_html)
+    if "&amp;deg;" in cleaned:
+        raise ValueError(f"Double-escaped degree entity in {context}")
+    visible = _visible_html_text(cleaned)
+    if CLINICAL_BAN_RE.search(visible):
+        raise ValueError(f"Clean-room violation in {context}")
+    if JARGON_FIREWALL_RE.search(visible):
+        raise ValueError(f"Jargon violation in {context}")
+    if RAW_NOISE_Z_RE.search(visible):
+        raise ValueError(f"Raw noise z-score leaked into {context}")
+    if " -- " in visible or "--" in visible:
+        raise ValueError(f"Double hyphen found in visible copy for {context}")
+    low = visible.lower()
+    for phrase in FORBIDDEN_EDITORIAL_PHRASES:
+        if phrase in low:
+            raise ValueError(f"Forbidden editorial buzzword {phrase!r} in {context}")
     return cleaned
 
 
-def _gse_redline_logo_svg() -> str:
+def _gse_crown_mark_svg() -> str:
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="32" height="32" aria-label="GSE Mark">'
-        '<rect x="1" y="1" width="38" height="38" rx="8" fill="#12141A" stroke="#23262E" stroke-width="1.5"/>'
-        '<path d="M9 24 A12 12 0 1 1 29 24" fill="none" stroke="#EDE8E0" stroke-width="2.6" stroke-linecap="round"/>'
-        '<line x1="8" y1="29" x2="32" y2="11" stroke="#FF4D2E" stroke-width="2.8" stroke-linecap="round"/>'
-        '<circle cx="20" cy="20" r="3.4" fill="#FF4D2E"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="24" height="24" aria-label="Galaxy Sports Edge">'
+        '<rect x="1" y="1" width="34" height="34" rx="7" fill="#12141A" stroke="#23262E" stroke-width="1.4"/>'
+        '<path d="M8 22 A11 11 0 1 1 26 22" fill="none" stroke="#EDE8E0" stroke-width="2.3" stroke-linecap="round"/>'
+        '<line x1="7" y1="26" x2="29" y2="10" stroke="#FF4D2E" stroke-width="2.5" stroke-linecap="round"/>'
+        '<circle cx="18" cy="18" r="3" fill="#FF4D2E"/>'
         "</svg>"
-    )
-
-
-def _redline_chaos_arc_svg(score: int, label: str) -> str:
-    """Clean dark-mode Field Redline chaos meter (0-100) with outer tick marker."""
-    import math
-
-    pct = max(0.0, min(1.0, score / 100.0))
-    angle = math.pi * (1.0 - pct)
-    r = 46.0
-    cx, cy = 62.0, 58.0
-    mx = cx + r * math.cos(angle)
-    my = cy - r * math.sin(angle)
-    accent = "#FF4D2E" if score >= 65 else ("#F5B700" if score >= 45 else "#22C55E")
-    return (
-        f'<svg viewBox="0 0 124 72" width="124" height="72" aria-label="Game Chaos Meter">'
-        f'<path d="M 16 58 A 46 46 0 0 1 108 58" fill="none" stroke="#23262E" stroke-width="9" stroke-linecap="round"/>'
-        f'<path d="M 16 58 A 46 46 0 0 1 {mx:.1f} {my:.1f}" fill="none" stroke="{accent}" stroke-width="9" stroke-linecap="round"/>'
-        f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="5" fill="#EDE8E0" stroke="#08090C" stroke-width="2"/>'
-        f'<text x="62" y="54" text-anchor="middle" font-size="25" font-weight="800" fill="#EDE8E0">{score}</text>'
-        f'<text x="62" y="68" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="0.08em" fill="{accent}">{html.escape(label)}</text>'
-        f"</svg>"
     )
 
 
@@ -85,33 +118,30 @@ def _best_trench_lane(trench: dict[str, Any]) -> dict[str, Any]:
 
 
 def _zone_spotlight_html(team: str, trench: dict[str, Any], opp: str) -> str:
-    """Simplified 5-zone offensive line spotlight showing ONLY where easy yards live."""
     best = _best_trench_lane(trench)
-    best_name = str(best.get("label") or best.get("lane") or "Middle")
-    # Map 7 fine-grained lanes onto 5 dad-friendly OL zones
+    raw_name = str(best.get("label") or best.get("lane") or "Middle")
+    plain_name = PLAIN_LANE_NAMES.get(raw_name, raw_name)
     zone_map = {
-        "L Edge": "LEFT OUT",
-        "L Tackle": "LEFT IN",
-        "L Guard": "LEFT IN",
-        "Middle": "MIDDLE",
-        "R Guard": "RIGHT IN",
-        "R Tackle": "RIGHT IN",
-        "R Edge": "RIGHT OUT",
+        "L Edge": "Out L",
+        "L Tackle": "In L",
+        "L Guard": "In L",
+        "Middle": "Middle",
+        "R Guard": "In R",
+        "R Tackle": "In R",
+        "R Edge": "Out R",
     }
-    hot_zone = zone_map.get(best_name, "MIDDLE")
-    zones = ["LEFT OUT", "LEFT IN", "MIDDLE", "RIGHT IN", "RIGHT OUT"]
-    pills = []
+    hot_zone = zone_map.get(raw_name, "Middle")
+    zones = ["Out L", "In L", "Middle", "In R", "Out R"]
+    cells = []
     for z in zones:
-        if z == hot_zone:
-            pills.append(f'<div class="ol-zone hot">{html.escape(z)}</div>')
-        else:
-            pills.append(f'<div class="ol-zone">{html.escape(z)}</div>')
+        cls = "zone-cell hot" if z == hot_zone else "zone-cell"
+        cells.append(f'<div class="{cls}">{html.escape(z)}</div>')
 
     return (
-        f'<div class="trench-spot">'
-        f'<div class="trench-hdr"><span class="team-tag">{html.escape(team)} RUN GAME</span>'
-        f'<span class="spot-call">Best Crease: {html.escape(best_name)} ({best["off_ypc"]:.1f} yds/carry, {ordinal(int(best["off_rank"]))} vs {html.escape(opp)} {ordinal(int(best["def_rank"]))} stop)</span></div>'
-        f'<div class="ol-bar">{"".join(pills)}</div>'
+        f'<div class="run-lane">'
+        f'<div class="run-lane-top"><span class="rl-team">{html.escape(team)}: {html.escape(plain_name)}</span>'
+        f'<span class="rl-best">{best["off_ypc"]:.1f} yds/carry ({ordinal(int(best["off_rank"]))} vs {ordinal(int(best["def_rank"]))})</span></div>'
+        f'<div class="zone-strip">{"".join(cells)}</div>'
         f"</div>"
     )
 
@@ -123,44 +153,40 @@ def _board_metric(board: list[dict[str, Any]], label_substr: str) -> dict[str, A
     return {"atk_val": "-", "atk_rank": 16, "def_val": "-", "def_rank": 16}
 
 
-def _headline_story(pkt: dict[str, Any]) -> str:
-    aw, hm = pkt["away"], pkt["home"]
+def _editorial_lead(pkt: dict[str, Any], h1_pts: float, h2_pts: float) -> str:
     wx = pkt["weather"]
-    chaos = pkt["chaos"]
-    q_aw = pkt["quarters"]["away_scored"]
-    q_hm = pkt["quarters"]["home_scored"]
-    h1_avg = round(q_aw[0] + q_aw[1] + q_hm[0] + q_hm[1], 1)
-    h2_avg = round(q_aw[2] + q_aw[3] + q_hm[2] + q_hm[3], 1)
-
+    cs = int(pkt["chaos"]["score"])
+    aw_name = pkt["away_name"]
+    hm_name = pkt["home_name"]
     if not wx["is_dome"] and (wx["precip_max_pct"] >= 50 or wx["wind_avg_mph"] >= 14):
         return (
-            f"Weather, crowd noise, and ball security control this script -- "
-            f"outdoor kickers and deep throws face real friction, making early quarters ({h1_avg} combined 1H avg) "
-            f"and smart cashout windows cleaner than sweating the 4th."
+            f"Wind, rain, and ball security shape this matchup before kickoff. With deep throws and long kicks facing outdoor drag, "
+            f"rehearsed opening drives ({h1_pts:.1f} combined first-half points) offer steadier footing than a tense fourth quarter."
         )
-    if chaos["score"] >= 65:
+    if cs >= 65:
         return (
-            f"High volatility matchup ({chaos['score']}/100 Chaos) driven by turnover luck swings and protection pressure -- "
-            f"safer alternate lines, player props, and locking in early green beat riding a roller-coaster finish."
+            f"Two evenly matched rosters meet with high swing risk ({cs} out of 100 on our surprise scale). "
+            f"Safer alternate cushions, individual player stats, and early cashouts stand out over sweating a narrow final margin."
         )
-    if h1_avg >= h2_avg + 2.0:
+    if h1_pts >= h2_pts + 2.0:
         return (
-            f"Fast-starting offenses meet here ({h1_avg} combined 1st-half pts vs {h2_avg} after halftime) -- "
-            f"1Q/1H timing and star receiver space offer sharper angles than full-game coin flips."
+            f"The {aw_name} bring a {pkt['away_off_grade']}-rated offense against the {hm_name}'s {pkt['home_def_grade']}-rated defense, "
+            f"with teams averaging {h1_pts:.1f} first-half points before halftime versus {h2_pts:.1f} afterward."
         )
     return (
-        f"{pkt['away_name']} ({pkt['away_off_grade']}/100 attack) visits {pkt['home_name']} ({pkt['home_def_grade']}/100 defense) -- "
-        f"late-game coaching discipline, trench matchups, and targeted player props separate value from public noise."
+        f"The {aw_name} visit the {hm_name} in a matchup driven by pass protection, crowd volume, and finishing drives inside the 20. "
+        f"Pairing early-quarter scoring trends, receiver cushion against defenders, and safer alternate numbers gives clearer angles than one closing spread."
     )
 
 
-def _format_injury_line(items: list[dict[str, Any]]) -> str:
+def _clean_injury_list(items: list[dict[str, Any]]) -> str:
     if not items:
-        return "Clean recent report"
-    out = []
-    for it in items[:2]:
-        out.append(f"{it['name']} ({it['pos']} - {it['status']})")
-    return ", ".join(out)
+        return "None listed early"
+    return ", ".join(f"{it['name']} ({it['pos']}, {it['status']})" for it in items[:2])
+
+
+def _normalize_record(rec_str: str) -> str:
+    return str(rec_str or "").replace("2026: ", "").strip()
 
 
 def render_redline_html(pkt: dict[str, Any]) -> str:
@@ -182,7 +208,6 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
     hm_3d = _board_metric(pkt["home_atk_board"], "3rd-Down")
     hm_rz = _board_metric(pkt["home_atk_board"], "Red-Zone")
 
-    # Scoring clock math
     q_combined = [round(q["away_scored"][i] + q["home_scored"][i], 1) for i in range(4)]
     q_labels = ["Q1", "Q2", "Q3", "Q4"]
     hot_idx = max(range(4), key=lambda i: q_combined[i])
@@ -190,171 +215,197 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
     h1_pts = round(q_combined[0] + q_combined[1], 1)
     h2_pts = round(q_combined[2] + q_combined[3], 1)
 
-    q_bars_html = []
+    q_bars = []
     for i, val in enumerate(q_combined):
-        pct = max(24, int(round(val / q_max * 100)))
-        hot_cls = " hot" if i == hot_idx else ""
-        q_bars_html.append(
-            f'<div class="q-col">'
-            f'<div class="q-val">{val:.1f}</div>'
-            f'<div class="q-track"><div class="q-fill{hot_cls}" style="height:{pct}%"></div></div>'
-            f'<div class="q-lbl">{q_labels[i]}</div>'
+        pct = max(22, int(round(val / q_max * 100)))
+        fill_cls = "q-bar-fill hot" if i == hot_idx else "q-bar-fill"
+        q_bars.append(
+            f'<div class="q-item">'
+            f'<div class="q-num">{val:.1f}</div>'
+            f'<div class="q-well"><div class="{fill_cls}" style="height:{pct}%"></div></div>'
+            f'<div class="q-tag">{q_labels[i]}</div>'
             f"</div>"
         )
 
-    # Weather intel text (Intel 01)
+    # Weather summary (clean raw HTML degree formatting without double escaping)
+    hrs = wx.get("hours") or []
+    t0 = int(hrs[0]["temp_f"]) if hrs else int(round(wx["temp_avg_f"]))
+    stadium_clean = html.escape(str(he["crowd_stadium"]))
     if wx["is_dome"]:
-        wx_badge_html = (
-            "RETRACTABLE ROOF CLOSED"
-            if "RETRACTABLE" in str(wx.get("roof_label", "")).upper()
-            else "CLIMATE-CONTROLLED DOME"
-        )
-        wx_metric = "0.0 pts indoor fast track"
-        wx_explain = (
-            f"Roof closed at {html.escape(str(he['crowd_stadium']))} -- zero wind, rain, or cold friction. "
-            f"Kickers and speed routes keep clean footing all 4 quarters."
+        roof_note = "Retractable roof closed" if "RETRACTABLE" in str(wx.get("roof_label", "")).upper() else "Indoor stadium"
+        wx_subtitle = f"{roof_note}, calm 70&deg;F track"
+        wx_callout = "Indoor Stadium: Calm 70&deg;F, Zero Wind or Rain"
+        wx_prose = (
+            f"Playing indoors at {stadium_clean} removes wind and wet-ball drag, keeping field goals and long passes predictable all game."
         )
     else:
-        hrs = wx.get("hours") or []
-        t0 = hrs[0]["temp_f"] if hrs else int(round(wx["temp_avg_f"]))
-        wx_badge_html = f"OUTDOOR {wx['temp_avg_f']:.0f}&deg;F | {wx['wind_avg_mph']:.0f} MPH WIND | {wx['precip_max_pct']}% RAIN"
-        wx_metric = f"{he['weather_impact']}"
+        wind_mph = float(wx["wind_avg_mph"])
+        rain_pct = int(wx["precip_max_pct"])
+        wx_subtitle = f"Outdoors: {t0}&deg;F, {wind_mph:.0f} mph wind, {rain_pct}% rain"
         twin = pkt.get("weather_twin")
-        twin_txt = f" Weather Twin: {html.escape(str(twin['matchup']))} ({html.escape(str(twin['meta']))})." if twin else ""
-        wx_explain = (
-            f"Kickoff near {t0}&deg;F with {wx['wind_avg_mph']:.0f} mph wind and up to {wx['precip_max_pct']}% rain.{twin_txt} "
-            f"Crosswinds squeeze long field goals and deep passes, tilting action toward the run."
-        )
+        if twin:
+            twin_meta = html.escape(str(twin["meta"])).replace(" deg ", "&deg;F ")
+            twin_note = f" Closest past weather match: {html.escape(str(twin['matchup']))} ({twin_meta})."
+        else:
+            twin_note = ""
+        if wind_mph < 8.0 and rain_pct < 30:
+            wx_callout = f"No Weather Drag ({t0}&deg;F, calm {wind_mph:.0f} mph breeze, dry skies)"
+            wx_prose = f"Calm, dry air lets kickers and deep passers operate cleanly without weather trouble.{twin_note}"
+        else:
+            clean_imp = html.escape(str(he["weather_impact"]).replace("Under", "lower-scoring"))
+            wx_callout = f"Weather Drag: {clean_imp} ({t0}&deg;F, {wind_mph:.0f} mph wind, {rain_pct}% rain)"
+            wx_prose = f"Heavy wind or rain trims long field-goal range and pushes offenses toward shorter throws and runs.{twin_note}"
 
-    # Crowd intel text (Intel 02)
+    # Stadium noise prose (plain English, no raw z-score)
     cz = float(he["crowd_z"])
     if cz >= 1.5:
-        crowd_explain = f"{he['crowd_stadium']} ranks among the loudest venues in football -- visitors face real cadence and false-start disruption on 3rd down."
+        crowd_callout = f"{stadium_clean}: Top-5 Loudest NFL Stadium"
+        crowd_prose = (
+            "Deafening third-down roars force the visiting offense onto silent snap counts, creating false starts and rushed throws."
+        )
     elif cz >= 0.5:
-        crowd_explain = f"{he['crowd_stadium']} carries an above-average home roar that raises communication stress on silent counts."
+        crowd_callout = f"{stadium_clean}: Louder-Than-Average Home Crowd"
+        crowd_prose = (
+            "Steady home noise forces extra hand signals at the line of scrimmage and disrupts timing on key third downs."
+        )
     else:
-        crowd_explain = f"Moderate venue noise ({cz:+.2f} baseline) -- visiting offense can still hear audibles cleanly at the line."
+        crowd_callout = f"{stadium_clean}: Normal Stadium Volume"
+        crowd_prose = (
+            "Visiting quarterbacks can call audible checks cleanly at the line without heavy crowd interference."
+        )
 
-    # Healthy payroll (Intel 03)
+    # Healthy payroll & injuries (combined in one place)
     ap = he["away_paid"]
     hp = he["home_paid"]
-    aw_inj = _format_injury_line(pkt["injuries"]["away"])
-    hm_inj = _format_injury_line(pkt["injuries"]["home"])
-    pay_explain = (
-        f"Key absences -- {aw}: {aw_inj}. {hm}: {hm_inj}. "
-        f"Most casual fans only check who plays QB; missing guards, edge rushers, or tight ends quietly swing the trenches."
+    aw_inj = _clean_injury_list(pkt["injuries"]["away"])
+    hm_inj = _clean_injury_list(pkt["injuries"]["home"])
+    pay_callout = f"Healthy Roster Value: {html.escape(aw)} {ap['on_field_pct']:.0f}% active | {html.escape(hm)} {hp['on_field_pct']:.0f}% active"
+    pay_prose = (
+        f"Tracking how much of the salary cap is actually healthy spots hidden damage to linemen and defenders beyond the quarterback. "
+        f"Early report: <b>{html.escape(aw)}</b> ({html.escape(aw_inj)}); <b>{html.escape(hm)}</b> ({html.escape(hm_inj)})."
     )
 
-    # Luck detector (Intel 04)
+    # Turnover luck & late coaching IQ
     lk = pkt["luck"]
-    aw_luck_diff = lk["away_int_worthy"] - lk["away_ints"]
-    hm_luck_diff = lk["home_int_worthy"] - lk["home_ints"]
-    if max(aw_luck_diff, hm_luck_diff) >= 4:
-        luck_tag = "Overdue for a turnover swing"
-    else:
-        luck_tag = "Risky throws match INT totals closely"
-    luck_explain = (
-        f"We count actual near-interceptions thrown and dropped passes -- not just box-score luck. "
-        f"Status: {luck_tag} ({aw} drops {lk['away_drop_pct']}%, {hm} drops {lk['home_drop_pct']}%)."
-    )
-
-    # Clock IQ (Intel 05)
     ac = he["away_clock"]
     hc = he["home_clock"]
-    if abs(ac["iq"] - hc["iq"]) >= 18:
-        better_coach = ac["coach"] if ac["iq"] > hc["iq"] else hc["coach"]
-        clk_explain = f"{better_coach} holds a real endgame timeout and two-minute edge if this stays inside one score late."
+    aw_iw, aw_i = int(lk["away_int_worthy"]), int(lk["away_ints"])
+    hm_iw, hm_i = int(lk["home_int_worthy"]), int(lk["home_ints"])
+    luck_callout = (
+        f"Almost-Intercepted Throws vs. Actual INTs: {html.escape(aw)} {aw_iw} vs. {aw_i} | {html.escape(hm)} {hm_iw} vs. {hm_i}"
+    )
+    clock_callout = (
+        f"Final-2-Min Clock Score (50 = NFL avg): {html.escape(ac['coach'])} {ac['iq']}/100 ({ordinal(ac['rank'])}) "
+        f"vs. {html.escape(hc['coach'])} {hc['iq']}/100 ({ordinal(hc['rank'])})"
+    )
+    aw_gap = aw_iw - aw_i
+    hm_gap = hm_iw - hm_i
+    if aw_gap > hm_gap and aw_gap >= 2:
+        lucky_note = f"{html.escape(aw)} dodged {aw_gap} extra turnover passes recently"
+    elif hm_gap > aw_gap and hm_gap >= 2:
+        lucky_note = f"{html.escape(hm)} dodged {hm_gap} extra turnover passes recently"
     else:
-        clk_explain = "Even late-game coaching battle -- neither sideline regularly throws away free yards or clock stops."
+        lucky_note = "Both teams sit close to their expected interception totals"
+    luck_clock_prose = (
+        f"{lucky_note} (dropped passes: {html.escape(aw)} {lk['away_drop_pct']}%, {html.escape(hm)} {lk['home_drop_pct']}%). "
+        f"In a one-score finish, coaches' late timeout choices often decide who kicks last."
+    )
 
-    # Chaos text
-    cs = pkt["chaos"]["score"]
+    # Chaos / Surprise Risk readout
+    cs = int(pkt["chaos"]["score"])
     if cs >= 65:
-        chaos_note = "Wild swing risk: weather, near-INTs, or missing starters can flip a 4th-quarter lead fast."
+        vol_label = "High Swing Risk"
+        vol_note = "Weather, turnover risk, or missing starters make late fourth-quarter swings much more likely."
     elif cs >= 45:
-        chaos_note = "Balanced swing script: key trench wins and two-minute clock discipline decide the finish."
+        vol_label = "Moderate Swing Risk"
+        vol_note = "Even matchup where pocket pressure and late-game decisions usually settle a tight finish."
     else:
-        chaos_note = "Clean, predictable environment: talent, quarterback poise, and scheme usually hold up cleanly."
+        vol_label = "Steady Script"
+        vol_note = "Clean weather and healthier depth favor steadier game scripts and reliable player touches."
 
-    # Beyond the spread dynamic notes (Page 2)
-    p1q_note = (
-        f"These two teams average <b>{h1_pts:.1f} combined points before halftime</b> (hottest window: <b>{q_labels[hot_idx]} at {q_combined[hot_idx]:.1f} avg</b>) "
-        f"vs {h2_pts:.1f} in the 2nd half. Early quarters follow scripted plays and fresh legs -- letting you avoid messy 4th-quarter fluke swings."
-    )
-    prop_note = (
-        f"Watch <b>{html.escape(aw_pr['qb_name'])}</b> ({aw_pr['qb_blitz_grade']}/100 vs blitz) targeting <b>{html.escape(aw_pr['wr_name'])}</b> ({aw_pr['wr_sep']:.1f} yds open space) "
-        f"and <b>{html.escape(hm_pr['qb_name'])}</b> targeting <b>{html.escape(hm_pr['wr_name'])}</b> ({hm_pr['wr_sep']:.1f} yds). "
-        f"Even when a winner feels tight, one reliable target matchup stays steady all game."
-    )
-    if cs >= 65 or (not wx["is_dome"] and wx["wind_avg_mph"] >= 14):
-        alt_note = (
-            f"With a <b>{cs}/100 Chaos rating</b>, trading a little payout for a safer alternate line cushion turns 1-point hook heartbreaks into high-percentage wins."
-        )
-    else:
-        alt_note = (
-            f"With a steadier <b>{cs}/100 Chaos rating</b>, alternate floors or ladder rungs let you buy safety around key numbers (3 and 7) instead of laying fragile chalk."
-        )
-    cash_note = (
-        f"Hottest burst hits in <b>{q_labels[hot_idx]}</b> while closing quarters can swing fast. "
-        f"Taking a smart, modest early cashout when your 1st-half read hits locks real green into your bankroll instead of gambling on a late fluke bounce."
-    )
-
-    # Strength bars (Moving ball, stopping opponent, special teams)
-    def tug_row(label: str, lv: int, rv: int) -> str:
-        l_win = lv >= rv
-        l_col = "#22C55E" if l_win else "#8F8A82"
-        r_col = "#22C55E" if not l_win else "#8F8A82"
+    def strength_bar(label: str, lv: int, rv: int) -> str:
+        l_col = "#0E1320" if lv >= rv else "#949AA6"
+        r_col = "#0E1320" if rv > lv else "#949AA6"
         return (
-            f'<div class="tug-row">'
-            f'<div class="tug-head"><span>{html.escape(aw)} <b style="color:{l_col}">{lv}</b></span>'
-            f'<span class="tug-lbl">{html.escape(label)}</span>'
-            f'<span><b style="color:{r_col}">{rv}</b> {html.escape(hm)}</span></div>'
-            f'<div class="tug-bars"><div class="tb-left"><div class="tb-fill" style="width:{lv}%;background:{l_col}"></div></div>'
-            f'<div class="tb-right"><div class="tb-fill" style="width:{rv}%;background:{r_col}"></div></div></div>'
+            f'<div class="sb-row">'
+            f'<div class="sb-meta"><span>{html.escape(aw)} <b>{lv}</b></span><span class="sb-name">{html.escape(label)}</span><span><b>{rv}</b> {html.escape(hm)}</span></div>'
+            f'<div class="sb-track"><div class="sb-half-l"><div style="width:{lv}%;background:{l_col};height:100%"></div></div>'
+            f'<div class="sb-half-r"><div style="width:{rv}%;background:{r_col};height:100%"></div></div></div>'
             f"</div>"
         )
 
-    strength_verdict = (
-        f"{aw} brings the higher attack ({pkt['away_off_grade']} vs {pkt['home_off_grade']})"
-        if pkt["away_off_grade"] > pkt["home_off_grade"]
-        else f"{hm} carries the higher attack ({pkt['home_off_grade']} vs {pkt['away_off_grade']})"
+    # Four Non-Spread Angles (plain English, zero jargon)
+    p1q_text = (
+        f"Both teams average <b>{h1_pts:.1f} points before halftime</b> ({q_labels[hot_idx]} highest at {q_combined[hot_idx]:.1f}). "
+        f"Coaches script their first ~15 plays all week, making 1Q/1H cleaner than a wild finish."
     )
-
-    # Pass protection verdict
-    if aw_pr["qb_blitz_grade"] >= hm_pr["qb_blitz_grade"] + 15:
-        qb_verdict = f"Clear QB edge: {aw_pr['qb_name']} grades {aw_pr['qb_blitz_grade']}/100 under pressure vs {hm_pr['qb_name']} at {hm_pr['qb_blitz_grade']}/100."
-    elif hm_pr["qb_blitz_grade"] >= aw_pr["qb_blitz_grade"] + 15:
-        qb_verdict = f"Clear QB edge: {hm_pr['qb_name']} grades {hm_pr['qb_blitz_grade']}/100 under pressure vs {aw_pr['qb_name']} at {aw_pr['qb_blitz_grade']}/100."
+    prop_text = (
+        f"Focus on individual stats like yards or catches for <b>{html.escape(aw_pr['wr_name'])}</b> ({aw_pr['wr_sep']:.1f} yds clear) or "
+        f"<b>{html.escape(hm_pr['wr_name'])}</b> ({hm_pr['wr_sep']:.1f} yds clear), which cash even in tight games."
+    )
+    if cs >= 65 or (not wx["is_dome"] and float(wx["wind_avg_mph"]) >= 14):
+        alt_text = (
+            f"With surprise risk at <b>{cs}/100</b>, picking an easier alternate number (like -2.5 instead of -3.5, or a lower yard line) "
+            f"keeps one late bounce from spoiling a good read."
+        )
     else:
-        qb_verdict = f"Even pocket battle -- protect the edge against {hm} ({hm_pr['press_pct']}% pressure) and {aw} ({aw_pr['press_pct']}% pressure)."
-
-    # Red zone & 3rd down verdict
-    aw_rz_num = float(str(aw_rz["atk_val"]).rstrip("%") or 55)
-    hm_rz_num = float(str(hm_rz["atk_val"]).rstrip("%") or 55)
-    if aw_rz_num >= hm_rz_num + 6:
-        rz_verdict = f"{aw} finishes drives cleanly inside the 20 ({aw_rz['atk_val']} TD rate vs {hm} {hm_rz['atk_val']})."
-    elif hm_rz_num >= aw_rz_num + 6:
-        rz_verdict = f"{hm} finishes drives cleanly inside the 20 ({hm_rz['atk_val']} TD rate vs {aw} {aw_rz['atk_val']})."
+        alt_text = (
+            f"Trading slightly lower payout for a safer alternate spread cushion around key numbers like 3 and 7 protects against winning by just a field goal."
+        )
+    if hot_idx <= 1:
+        cash_text = (
+            f"Peak scoring arrives early in <b>{q_labels[hot_idx]}</b>. Cashing out a smaller guaranteed win once an early ticket turns green "
+            f"locks profit instead of trusting late luck."
+        )
     else:
-        rz_verdict = f"Red-zone efficiency is nearly dead even -- kicking accuracy and 3rd-down stops decide TD vs field goal."
+        cash_text = (
+            f"Late scoring spikes in <b>{q_labels[hot_idx]} ({q_combined[hot_idx]:.1f} avg)</b>. Banking an early cashout when your opening read leads "
+            f"protects steady gains before late swings hit."
+        )
 
-    aw_c1 = pkt["away_colors"][0]
-    hm_c1 = pkt["home_colors"][0]
-    story = _headline_story(pkt)
-    logo_svg = _gse_redline_logo_svg()
-    chaos_svg = _redline_chaos_arc_svg(cs, pkt["chaos"]["label"])
+    # Accurate QB / Pass Rush verdict
+    aw_blitz, hm_blitz = int(aw_pr["qb_blitz_grade"]), int(hm_pr["qb_blitz_grade"])
+    aw_press, hm_press = float(aw_pr["press_pct"]), float(hm_pr["press_pct"])
+    aw_sack, hm_sack = float(aw_pr["off_sack_pct"]), float(hm_pr["off_sack_pct"])
+    if aw_press >= hm_press + 4.0 and hm_sack >= aw_sack + 2.0:
+        qb_summary = f"{aw} brings sharper pressure ({aw_press:.1f}%) against a {hm} line allowing {hm_sack:.1f}% sacks."
+    elif hm_press >= aw_press + 4.0 and aw_sack >= hm_sack + 2.0:
+        qb_summary = f"{hm} brings sharper pressure ({hm_press:.1f}%) against a {aw} line allowing {aw_sack:.1f}% sacks."
+    elif aw_blitz >= hm_blitz + 15:
+        qb_summary = f"{aw_pr['qb_name']} holds the clear edge against blitz pressure ({aw_blitz} vs. {hm_blitz})."
+    elif hm_blitz >= aw_blitz + 15:
+        qb_summary = f"{hm_pr['qb_name']} holds the clear edge against blitz pressure ({hm_blitz} vs. {aw_blitz})."
+    elif abs(aw_press - hm_press) >= 4.0:
+        leader = aw if aw_press > hm_press else hm
+        qb_summary = f"{leader} creates more pocket pressure ({aw} {aw_press:.1f}% vs. {hm} {hm_press:.1f}%)."
+    else:
+        qb_summary = f"Both offensive lines face similar pocket pressure ({hm} {hm_press:.1f}% vs. {aw} {aw_press:.1f}%)."
+
+    aw_rz_val = float(str(aw_rz["atk_val"]).rstrip("%") or 55)
+    hm_rz_val = float(str(hm_rz["atk_val"]).rstrip("%") or 55)
+    if aw_rz_val >= hm_rz_val + 6:
+        rz_summary = f"{aw} turns inside-the-20 trips into TDs far more often ({aw_rz['atk_val']} vs. {hm_rz['atk_val']})."
+    elif hm_rz_val >= aw_rz_val + 6:
+        rz_summary = f"{hm} turns inside-the-20 trips into TDs far more often ({hm_rz['atk_val']} vs. {aw_rz['atk_val']})."
+    else:
+        rz_summary = "Both teams convert inside-the-20 drives at a similar clip, putting extra weight on kickers."
+
+    lead_para = _editorial_lead(pkt, h1_pts, h2_pts)
+    logo_svg = _gse_crown_mark_svg()
+    date_parts = str(pkt["date_line"]).split("|")
+    clean_date = "  &middot;  ".join(p.strip() for p in date_parts[:3]) if len(date_parts) >= 3 else str(pkt["date_line"])
 
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Galaxy Sports Edge | {html.escape(aw)} @ {html.escape(hm)} Briefing</title>
+<title>Galaxy Sports Edge | {html.escape(aw)} at {html.escape(hm)} One-Page Matchup Guide</title>
 <style>
   @page {{ size: 8.5in 11in; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    background: #08090C;
-    color: #EDE8E0;
+    background: #FAF8F4;
+    color: #0E1320;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -363,502 +414,496 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
     width: 816px;
     height: 1056px;
     overflow: hidden;
-    background: #08090C;
-    padding: 26px 30px 22px;
+    background: #FAF8F4;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
-  .page-break {{ page-break-after: always; break-after: page; }}
 
-  /* Masthead & Hero */
-  .mast {{
+  /* Top Obsidian Brand Crown */
+  .crown {{
+    background: #08090C;
+    color: #EDE8E0;
+    padding: 12px 28px 10px;
+    border-bottom: 3px solid #FF4D2E;
+  }}
+  .crown-top {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 10px;
+    padding-bottom: 6px;
     border-bottom: 1px solid #23262E;
   }}
-  .mast-left {{ display: flex; align-items: center; gap: 10px; }}
-  .brand-kicker {{ font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; color: #FF4D2E; text-transform: uppercase; }}
-  .brand-sub {{ font-size: 11px; font-weight: 600; color: #C4BFB6; letter-spacing: 0.04em; }}
-  .mast-right {{ text-align: right; font-size: 10.5px; font-weight: 700; color: #C4BFB6; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }}
-
-  .hero {{ margin-top: 12px; }}
-  .hero-top {{ display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }}
-  .hero-matchup {{
+  .crown-brand {{ display: flex; align-items: center; gap: 9px; }}
+  .crown-name {{ font-size: 10.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #EDE8E0; }}
+  .crown-sub {{ font-size: 9.8px; color: #8F8A82; }}
+  .crown-date {{ font-size: 9.8px; color: #C4BFB6; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }}
+  .crown-title {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Arial Narrow', sans-serif;
-    font-size: 27px;
+    font-size: 25.5px;
     font-weight: 800;
-    letter-spacing: 0.01em;
-    line-height: 1.08;
+    letter-spacing: 0.015em;
+    line-height: 1.06;
     text-transform: uppercase;
     color: #EDE8E0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px;
+    margin-top: 7px;
   }}
-  .team-chip {{ display: inline-block; padding-bottom: 2px; white-space: nowrap; }}
-  .at-mark {{ color: #FF4D2E; margin: 0 3px; }}
-  .hero-badges {{ display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; max-width: 280px; }}
-  .tag-pill {{
-    background: #12141A;
-    border: 1px solid #23262E;
-    color: #EDE8E0;
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 0.07em;
-    padding: 4px 8px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }}
-  .tag-pill.ember {{ border-color: #FF4D2E; color: #FF4D2E; }}
-  .hero-meta {{
+  .crown-at {{ color: #FF4D2E; margin: 0 6px; }}
+  .crown-meta {{
     display: flex;
     justify-content: space-between;
-    font-size: 11.2px;
+    align-items: center;
+    font-size: 10.3px;
     color: #C4BFB6;
-    margin-top: 7px;
+    margin-top: 4px;
     font-variant-numeric: tabular-nums;
   }}
-  .line-to-gain {{
-    height: 3px;
-    background: #FF4D2E;
-    margin: 10px 0 9px;
-    width: 100%;
-  }}
-  .one-liner {{
-    background: #12141A;
-    border-left: 3px solid #FF4D2E;
-    border-radius: 0 6px 6px 0;
-    padding: 10px 13px;
-    font-size: 12.2px;
-    line-height: 1.4;
-    color: #EDE8E0;
-  }}
-  .one-liner b {{ color: #FF4D2E; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.08em; margin-right: 6px; }}
 
-  /* Big 3 At-a-Glance */
-  .grid-3 {{ display: grid; grid-template-columns: 1.15fr 0.9fr 0.95fr; gap: 11px; margin-top: 12px; }}
-  .panel {{
-    background: #12141A;
-    border: 1px solid #23262E;
-    border-radius: 8px;
-    padding: 12px 13px;
+  /* Single-Page Editorial Body */
+  .sheet-body {{
+    flex: 1;
+    padding: 11px 28px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
   }}
-  .sec-eyebrow {{
+  .lead-block {{
+    padding-bottom: 8px;
+    border-bottom: 1px solid #DDD7CC;
+  }}
+  .eyebrow {{
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #B33D22;
+    margin-bottom: 3px;
+  }}
+  .lead-prose {{
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 12.2px;
+    line-height: 1.42;
+    color: #0E1320;
+  }}
+
+  /* Top Two-Column Editorial Spread */
+  .spread {{
+    display: grid;
+    grid-template-columns: 1.44fr 1fr;
+    gap: 18px;
+    padding: 8px 0;
+  }}
+  .col-left {{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+  .ed-item {{
+    padding: 6px 0 7px;
+    border-bottom: 1px solid #DDD7CC;
+  }}
+  .ed-item:first-child {{ padding-top: 0; }}
+  .ed-item:last-child {{ border-bottom: none; padding-bottom: 0; }}
+  .ed-head {{
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #0E1320;
+    margin-bottom: 2px;
+  }}
+  .ed-stat {{
     font-size: 10px;
+    font-weight: 700;
+    color: #B33D22;
+    margin-bottom: 3px;
+    font-variant-numeric: tabular-nums;
+  }}
+  .ed-stat.slate {{ color: #3A4356; margin-top: -1px; }}
+  .ed-prose {{
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 10.6px;
+    line-height: 1.4;
+    color: #3A4356;
+  }}
+  .ed-prose b {{ color: #0E1320; }}
+
+  /* Sunken Ivory Right Reference Column */
+  .col-right {{
+    background: #F2EFE8;
+    border-left: 1px solid #DDD7CC;
+    padding: 10px 14px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+  .side-sec {{
+    padding-bottom: 8px;
+    border-bottom: 1px solid #DDD7CC;
+  }}
+  .side-sec:last-child {{ border-bottom: none; padding-bottom: 0; }}
+  .side-ttl {{
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #8F8A82;
-    margin-bottom: 8px;
+    color: #5B6678;
+    margin-bottom: 3px;
   }}
-  .tug-row {{ margin-bottom: 7px; }}
-  .tug-head {{ display: flex; justify-content: space-between; font-size: 10.8px; color: #C4BFB6; margin-bottom: 3px; font-variant-numeric: tabular-nums; }}
-  .tug-lbl {{ font-weight: 700; color: #EDE8E0; font-size: 10.2px; }}
-  .tug-bars {{ display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 7px; }}
-  .tb-left {{ background: #191C23; border-radius: 3px; display: flex; justify-content: flex-end; overflow: hidden; }}
-  .tb-right {{ background: #191C23; border-radius: 3px; overflow: hidden; }}
-  .tb-fill {{ height: 100%; border-radius: 3px; }}
-  .mini-note {{ font-size: 11px; line-height: 1.35; color: #C4BFB6; margin-top: 7px; }}
-
-  .chaos-wrap {{ display: flex; flex-direction: column; align-items: center; text-align: center; }}
-  .q-chart {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; height: 80px; margin-top: 2px; }}
-  .q-col {{ display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }}
-  .q-val {{ font-size: 10.5px; font-weight: 800; color: #EDE8E0; margin-bottom: 3px; font-variant-numeric: tabular-nums; }}
-  .q-track {{ width: 100%; height: 46px; background: #191C23; border-radius: 4px; display: flex; align-items: flex-end; overflow: hidden; }}
-  .q-fill {{ width: 100%; background: #5B6678; border-radius: 4px 4px 0 0; }}
-  .q-fill.hot {{ background: #FF4D2E; }}
-  .q-lbl {{ font-size: 10px; font-weight: 800; color: #C4BFB6; margin-top: 4px; }}
-
-  /* Signature 5 Intel Rows */
-  .intel-sec {{ margin-top: 14px; }}
-  .intel-title {{
-    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Arial Narrow', sans-serif;
-    font-size: 15.5px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #EDE8E0;
-    margin-bottom: 8px;
+  .scale-key {{
+    font-size: 9.2px;
+    line-height: 1.35;
+    color: #3A4356;
+    margin-bottom: 6px;
+  }}
+  .sb-row {{ margin-bottom: 6px; }}
+  .sb-row:last-child {{ margin-bottom: 0; }}
+  .sb-meta {{
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    font-size: 10px;
+    color: #3A4356;
+    margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
   }}
-  .intel-title span.sub {{ font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10px; font-weight: 600; color: #FF4D2E; letter-spacing: 0.04em; }}
-  .intel-list {{ display: flex; flex-direction: column; gap: 9px; }}
-  .intel-row {{
-    background: #12141A;
-    border: 1px solid #23262E;
-    border-radius: 7px;
-    padding: 11px 13px;
+  .sb-name {{ font-weight: 700; color: #0E1320; font-size: 9.8px; }}
+  .sb-track {{ display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 4.5px; }}
+  .sb-half-l {{ background: #E2DDD3; display: flex; justify-content: flex-end; border-radius: 2px; overflow: hidden; }}
+  .sb-half-r {{ background: #E2DDD3; border-radius: 2px; overflow: hidden; }}
+
+  .q-strip {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; height: 58px; margin-top: 4px; }}
+  .q-item {{ display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }}
+  .q-num {{ font-size: 9.8px; font-weight: 700; color: #0E1320; margin-bottom: 2px; font-variant-numeric: tabular-nums; }}
+  .q-well {{ width: 100%; height: 32px; background: #E5E0D6; border-radius: 3px; display: flex; align-items: flex-end; overflow: hidden; }}
+  .q-bar-fill {{ width: 100%; background: #949AA6; }}
+  .q-bar-fill.hot {{ background: #B33D22; }}
+  .q-tag {{ font-size: 9px; font-weight: 700; color: #5B6678; margin-top: 2px; }}
+  .q-caption {{ font-size: 9.6px; color: #3A4356; margin-top: 5px; line-height: 1.32; font-variant-numeric: tabular-nums; }}
+
+  .vol-num-row {{ display: flex; align-items: baseline; gap: 7px; margin-bottom: 2px; }}
+  .vol-big {{ font-size: 22px; font-weight: 800; color: #0E1320; line-height: 1; font-variant-numeric: tabular-nums; }}
+  .vol-out {{ font-size: 10px; font-weight: 700; color: #5B6678; }}
+  .vol-pill {{ font-size: 9.4px; font-weight: 800; color: #B33D22; text-transform: uppercase; letter-spacing: 0.05em; }}
+  .side-prose {{ font-family: 'Georgia', 'Times New Roman', serif; font-size: 9.8px; line-height: 1.36; color: #3A4356; }}
+
+  /* Middle Horizontal Field Matchups (3 Columns) */
+  .field-sec {{
+    border-top: 1px solid #DDD7CC;
+    padding-top: 8px;
+  }}
+  .sec-bar {{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }}
+  .sec-title {{
+    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Arial Narrow', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0E1320;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }}
+  .sec-key {{
+    font-size: 9.2px;
+    color: #5B6678;
+    text-align: right;
+  }}
+  .field-grid {{
     display: grid;
-    grid-template-columns: 32px 220px 1fr;
-    gap: 11px;
-    align-items: center;
+    grid-template-columns: 1.24fr 1.02fr 0.84fr;
+    gap: 10px;
   }}
-  .intel-num {{
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    background: #191C23;
-    border: 1px solid #FF4D2E;
-    color: #FF4D2E;
-    font-size: 11.5px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-variant-numeric: tabular-nums;
-  }}
-  .intel-left .k {{ font-size: 9.2px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #8F8A82; }}
-  .intel-left .v {{ font-size: 12.2px; font-weight: 800; color: #EDE8E0; margin-top: 2px; font-variant-numeric: tabular-nums; }}
-  .intel-right {{ font-size: 11.5px; line-height: 1.38; color: #C4BFB6; }}
-
-  /* Page 2 */
-  .value-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }}
-  .val-card {{
-    background: #12141A;
-    border: 1px solid #23262E;
-    border-top: 3px solid #FF4D2E;
-    border-radius: 8px;
-    padding: 10px 13px;
-  }}
-  .val-kicker {{ font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #FF4D2E; }}
-  .val-title {{
-    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Arial Narrow', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    color: #EDE8E0;
-    margin: 2px 0 5px;
-    letter-spacing: 0.02em;
-  }}
-  .val-body {{ font-size: 11.3px; line-height: 1.38; color: #C4BFB6; }}
-  .val-body b {{ color: #EDE8E0; }}
-
-  .battles-stack {{ display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }}
-  .battle-card {{
-    background: #12141A;
-    border: 1px solid #23262E;
-    border-radius: 8px;
-    padding: 10px 13px;
-  }}
-  .battle-hdr {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }}
-  .battle-hdr .ttl {{ font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #EDE8E0; }}
-  .battle-hdr .tag {{ font-size: 10px; font-weight: 700; color: #22C55E; }}
-
-  .qb-duel {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-  .qb-box {{ background: #191C23; border: 1px solid #23262E; border-radius: 6px; padding: 7px 10px; }}
-  .qb-name {{ font-size: 12px; font-weight: 800; color: #EDE8E0; margin-bottom: 4px; display: flex; justify-content: space-between; }}
-  .qb-line {{ display: flex; justify-content: space-between; font-size: 10.8px; color: #C4BFB6; padding: 2px 0; font-variant-numeric: tabular-nums; }}
-  .qb-line b {{ color: #EDE8E0; }}
-
-  .trench-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-  .trench-spot {{ background: #191C23; border: 1px solid #23262E; border-radius: 6px; padding: 7px 10px; }}
-  .trench-hdr {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }}
-  .team-tag {{ font-size: 10px; font-weight: 800; color: #FF4D2E; letter-spacing: 0.06em; }}
-  .spot-call {{ font-size: 10px; font-weight: 700; color: #EDE8E0; }}
-  .ol-bar {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }}
-  .ol-zone {{
-    background: #12141A;
-    border: 1px solid #23262E;
-    color: #8F8A82;
-    font-size: 8.5px;
-    font-weight: 800;
-    text-align: center;
-    padding: 5px 2px;
+  .f-panel {{
+    background: #F2EFE8;
+    padding: 8px 10px;
     border-radius: 4px;
-    letter-spacing: 0.04em;
-  }}
-  .ol-zone.hot {{
-    background: #163022;
-    border-color: #22C55E;
-    color: #22C55E;
-  }}
-
-  .rz-duel {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-  .rz-box {{
-    background: #191C23;
-    border: 1px solid #23262E;
-    border-radius: 6px;
-    padding: 7px 10px;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: center;
+  }}
+  .f-head {{ font-size: 10.6px; font-weight: 800; color: #0E1320; margin-bottom: 2px; }}
+  .f-sub {{ font-size: 9px; color: #5B6678; line-height: 1.32; margin-bottom: 5px; }}
+  .qb-team {{
+    padding: 4px 0;
+    border-top: 1px solid #DDD7CC;
+    font-size: 9.4px;
+    line-height: 1.36;
+    color: #3A4356;
     font-variant-numeric: tabular-nums;
   }}
-  .rz-big {{ font-size: 15px; font-weight: 800; color: #EDE8E0; }}
-  .rz-sub {{ font-size: 10px; color: #8F8A82; font-weight: 700; text-transform: uppercase; }}
-  .verdict-bar {{ margin-top: 6px; font-size: 10.8px; color: #C4BFB6; padding-top: 5px; border-top: 1px solid #23262E; }}
-  .verdict-bar b {{ color: #EDE8E0; }}
+  .qb-team b {{ color: #0E1320; }}
+  .qb-top {{ display: flex; justify-content: space-between; font-weight: 800; color: #0E1320; margin-bottom: 1px; }}
+  .qb-top span.gr {{ color: #B33D22; }}
 
-  /* CTA & Footers */
-  .cta-banner {{
-    margin-top: 8px;
-    background: #12141A;
-    border: 1px solid #23262E;
-    border-top: 3px solid #FF4D2E;
-    border-radius: 8px;
-    padding: 10px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
+  .run-lane {{ margin-top: 4px; }}
+  .run-lane-top {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 4px; font-variant-numeric: tabular-nums; }}
+  .rl-team {{ font-size: 9px; font-weight: 800; color: #0E1320; text-transform: uppercase; }}
+  .rl-best {{ font-size: 8.8px; font-weight: 700; color: #0B6B46; }}
+  .zone-strip {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }}
+  .zone-cell {{
+    text-align: center;
+    padding: 3px 1px;
+    font-size: 8.2px;
+    font-weight: 700;
+    color: #5B6678;
+    background: #FAF8F4;
+    border: 1px solid #DDD7CC;
+    border-radius: 2px;
   }}
-  .cta-left .h {{ font-size: 12px; font-weight: 800; color: #EDE8E0; }}
-  .cta-left .s {{ font-size: 10px; color: #8F8A82; margin-top: 2px; }}
+  .zone-cell.hot {{
+    background: #E4F2EC;
+    border-color: #0B6B46;
+    color: #0B6B46;
+    font-weight: 800;
+  }}
+
+  .rz-block {{ border-top: 1px solid #DDD7CC; padding: 5px 0; font-variant-numeric: tabular-nums; }}
+  .rz-team {{ font-size: 9.4px; font-weight: 800; color: #0E1320; margin-bottom: 2px; }}
+  .rz-row {{ display: flex; justify-content: space-between; font-size: 9.3px; color: #3A4356; line-height: 1.38; }}
+  .rz-row b {{ color: #0E1320; }}
+
+  /* Bottom 4-Column Non-Spread Angles */
+  .angles-sec {{
+    border-top: 1px solid #DDD7CC;
+    padding-top: 7px;
+  }}
+  .angles-grid {{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #DDD7CC;
+  }}
+  .ang-col {{
+    padding: 6px 10px 2px 0;
+  }}
+  .ang-col + .ang-col {{
+    padding: 6px 8px 2px 10px;
+    border-left: 1px solid #DDD7CC;
+  }}
+  .ang-col:last-child {{ padding-right: 0; }}
+  .ang-h {{ font-size: 10.6px; font-weight: 800; color: #0E1320; margin-bottom: 2px; }}
+  .ang-p {{ font-family: 'Georgia', 'Times New Roman', serif; font-size: 9.8px; line-height: 1.38; color: #3A4356; }}
+  .ang-p b {{ color: #0E1320; }}
+
+  /* Bottom Obsidian Member CTA Band */
+  .cta-obsidian {{
+    background: #08090C;
+    border-top: 3px solid #FF4D2E;
+    padding: 10px 28px 9px;
+    color: #EDE8E0;
+  }}
+  .cta-row {{ display: flex; justify-content: space-between; align-items: center; gap: 14px; }}
+  .cta-title {{ font-size: 11.4px; font-weight: 700; color: #EDE8E0; }}
+  .cta-sub {{ font-size: 9.2px; color: #8F8A82; margin-top: 2px; }}
   .cta-btn {{
     background: #FF4D2E;
     color: #08090C;
-    font-size: 10.5px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    padding: 8px 12px;
-    border-radius: 5px;
+    font-size: 9.8px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 7px 12px;
+    border-radius: 4px;
     text-transform: uppercase;
     white-space: nowrap;
   }}
-  .footer {{
-    border-top: 1px solid #23262E;
-    padding-top: 6px;
+  .cta-foot {{
     margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid #23262E;
     display: flex;
     justify-content: space-between;
-    font-size: 9.5px;
+    font-size: 8.8px;
     color: #8F8A82;
-    font-weight: 600;
   }}
 </style>
 </head>
 <body>
 
-<section class="sheet-page page-break">
-  <div>
-    <div class="mast">
-      <div class="mast-left">
+<section class="sheet-page">
+  <div class="crown">
+    <div class="crown-top">
+      <div class="crown-brand">
         {logo_svg}
         <div>
-          <div class="brand-kicker">Galaxy Sports Edge</div>
-          <div class="brand-sub">Field Redline Matchup Briefing &bull; Zero Jargon Edition</div>
+          <div class="crown-name">Galaxy Sports Edge</div>
+          <div class="crown-sub">NFL Week {pkt['week']} Matchup Guide</div>
         </div>
       </div>
-      <div class="mast-right">
-        <div>{html.escape(pkt['date_line'])}</div>
+      <div class="crown-date">
+        <div>{clean_date}</div>
         <div>{html.escape(pkt['h2h'])}</div>
       </div>
     </div>
+    <div class="crown-title">
+      <span>{html.escape(aw_name)}</span>
+      <span class="crown-at">AT</span>
+      <span>{html.escape(hm_name)}</span>
+    </div>
+    <div class="crown-meta">
+      <span>{html.escape(aw)} ({html.escape(_normalize_record(pkt['away_record']))}) at {html.escape(hm)} ({html.escape(_normalize_record(pkt['home_record']))})  &middot;  {stadium_clean}</span>
+      <span>{wx_subtitle}</span>
+    </div>
+  </div>
 
-    <div class="hero">
-      <div class="hero-top">
-        <div class="hero-matchup">
-          <span class="team-chip" style="border-bottom:3px solid {aw_c1}">{html.escape(aw_name)}</span>
-          <span class="at-mark">@</span>
-          <span class="team-chip" style="border-bottom:3px solid {hm_c1}">{html.escape(hm_name)}</span>
-        </div>
-        <div class="hero-badges">
-          <span class="tag-pill ember">{html.escape(pkt['archetype'])}</span>
-          <span class="tag-pill">{html.escape(pkt['tempo_label'])}</span>
-          <span class="tag-pill">{wx_badge_html}</span>
-        </div>
-      </div>
-      <div class="hero-meta">
-        <span>{html.escape(aw)} {html.escape(pkt['away_record'].replace('2026: ', 'Record: '))} ({html.escape(pkt['away_l4'])})</span>
-        <span>{html.escape(hm)} {html.escape(pkt['home_record'].replace('2026: ', 'Record: '))} ({html.escape(pkt['home_l4'])})</span>
-      </div>
-      <div class="line-to-gain"></div>
-      <div class="one-liner"><b>60-Second Story</b>{html.escape(story)}</div>
+  <div class="sheet-body">
+    <div class="lead-block">
+      <div class="eyebrow">The Read</div>
+      <div class="lead-prose">{html.escape(lead_para)}</div>
     </div>
 
-    <div class="grid-3">
-      <div class="panel">
-        <div class="sec-eyebrow">Overall Strength (0-100 Simple Scale)</div>
-        {tug_row("Moving the Ball (Attack)", pkt["away_off_grade"], pkt["home_off_grade"])}
-        {tug_row("Stopping Opponent (Defense)", pkt["away_def_grade"], pkt["home_def_grade"])}
-        {tug_row("Kicking & Special Teams", st["away_grade"], st["home_grade"])}
-        <div class="mini-note">{html.escape(strength_verdict)}.</div>
+    <div class="spread">
+      <div class="col-left">
+        <div class="ed-item">
+          <div class="ed-head">Weather &amp; Kicking Air</div>
+          <div class="ed-stat">{wx_callout}</div>
+          <div class="ed-prose">{wx_prose}</div>
+        </div>
+
+        <div class="ed-item">
+          <div class="ed-head">Stadium Crowd Noise &amp; Snap Timing</div>
+          <div class="ed-stat">{crowd_callout}</div>
+          <div class="ed-prose">{crowd_prose}</div>
+        </div>
+
+        <div class="ed-item">
+          <div class="ed-head">Healthy Payroll on the Field &amp; Injuries</div>
+          <div class="ed-stat">{pay_callout}</div>
+          <div class="ed-prose">{pay_prose}</div>
+        </div>
+
+        <div class="ed-item">
+          <div class="ed-head">Turnover Luck &amp; Late-Game Coaching</div>
+          <div class="ed-stat">{luck_callout}</div>
+          <div class="ed-stat slate">{clock_callout}</div>
+          <div class="ed-prose">{luck_clock_prose}</div>
+        </div>
       </div>
 
-      <div class="panel chaos-wrap">
-        <div class="sec-eyebrow">Game Chaos &amp; Upset Risk</div>
-        {chaos_svg}
-        <div class="mini-note">{html.escape(chaos_note)}</div>
-      </div>
+      <div class="col-right">
+        <div class="side-sec">
+          <div class="side-ttl">Team Ratings (0 to 100 Scale)</div>
+          <div class="scale-key"><b>50 = NFL average</b>, 75+ = playoff level, 85+ = elite top-5 (scoring, yards per play &amp; 3rd downs; Special Teams = kicking &amp; returns).</div>
+          {strength_bar("Offense", pkt["away_off_grade"], pkt["home_off_grade"])}
+          {strength_bar("Defense", pkt["away_def_grade"], pkt["home_def_grade"])}
+          {strength_bar("Special Teams", st["away_grade"], st["home_grade"])}
+        </div>
 
-      <div class="panel">
-        <div class="sec-eyebrow">Scoring Clock (Avg Pts / Quarter)</div>
-        <div class="q-chart">{"".join(q_bars_html)}</div>
-        <div class="mini-note"><b>1st Half Avg: {h1_pts:.1f}</b> | 2nd Half: {h2_pts:.1f} ({q_labels[hot_idx]} hottest)</div>
+        <div class="side-sec">
+          <div class="side-ttl">Average Combined Points by Quarter</div>
+          <div class="q-strip">{"".join(q_bars)}</div>
+          <div class="q-caption"><b>First half avg: {h1_pts:.1f} pts</b> &middot; Second half avg: {h2_pts:.1f} pts ({q_labels[hot_idx]} highest)</div>
+        </div>
+
+        <div class="side-sec">
+          <div class="side-ttl">Late-Game Surprise Risk</div>
+          <div class="vol-num-row">
+            <span class="vol-big">{cs}</span>
+            <span class="vol-out">/ 100</span>
+            <span class="vol-pill">{html.escape(vol_label)}</span>
+          </div>
+          <div class="scale-key" style="margin-bottom:3px">0 = predictable game &middot; 100 = wild swing risk from weather, turnovers, or injuries.</div>
+          <div class="side-prose">{html.escape(vol_note)}</div>
+        </div>
       </div>
     </div>
 
-    <div class="intel-sec">
-      <div class="intel-title">
-        <span>5 Things No Other Company Checks For This Game</span>
-        <span class="sub">Real 2026 Tracking, Weather &amp; Lineup Data</span>
+    <div class="field-sec">
+      <div class="sec-bar">
+        <div class="sec-title">Where This Game Is Won on the Field</div>
+        <div class="sec-key"><b>Blitz score:</b> 50 = avg QB vs extra rush &middot; <b>Defender cushion:</b> avg yards from nearest defender on catches (~2.8 is NFL avg).</div>
       </div>
-      <div class="intel-list">
-        <div class="intel-row">
-          <div class="intel-num">01</div>
-          <div class="intel-left">
-            <div class="k">Weather &amp; Field Physics</div>
-            <div class="v">{html.escape(wx_metric)}</div>
+      <div class="field-grid">
+        <div class="f-panel">
+          <div>
+            <div class="f-head">QB Protection &amp; Open Targets</div>
+            <div class="f-sub">{html.escape(qb_summary)}</div>
           </div>
-          <div class="intel-right">{wx_explain}</div>
+          <div>
+            <div class="qb-team">
+              <div class="qb-top"><span>{html.escape(aw_pr['qb_name'])} ({html.escape(aw)})</span><span class="gr">{aw_pr['qb_blitz_grade']}/100 vs. Blitz</span></div>
+              <div><b>Sacks Allowed:</b> {aw_pr['off_sack_pct']}% ({ordinal(aw_pr['off_sack_rank'])}) &middot; <b>{html.escape(hm)} Rush Hurries:</b> {hm_pr['press_pct']}% ({ordinal(hm_pr['press_rank'])})</div>
+              <div><b>Top Target:</b> {html.escape(aw_pr['wr_name'])} ({aw_pr['wr_sep']:.1f} yds clear of nearest defender)</div>
+            </div>
+            <div class="qb-team">
+              <div class="qb-top"><span>{html.escape(hm_pr['qb_name'])} ({html.escape(hm)})</span><span class="gr">{hm_pr['qb_blitz_grade']}/100 vs. Blitz</span></div>
+              <div><b>Sacks Allowed:</b> {hm_pr['off_sack_pct']}% ({ordinal(hm_pr['off_sack_rank'])}) &middot; <b>{html.escape(aw)} Rush Hurries:</b> {aw_pr['press_pct']}% ({ordinal(aw_pr['press_rank'])})</div>
+              <div><b>Top Target:</b> {html.escape(hm_pr['wr_name'])} ({hm_pr['wr_sep']:.1f} yds clear of nearest defender)</div>
+            </div>
+          </div>
         </div>
-        <div class="intel-row">
-          <div class="intel-num">02</div>
-          <div class="intel-left">
-            <div class="k">Crowd Noise Disruption</div>
-            <div class="v">Index {he['crowd_noise_idx']:.2f} (Score {cz:+.2f})</div>
+
+        <div class="f-panel">
+          <div>
+            <div class="f-head">Weakest Run-Defense Gap</div>
+            <div class="f-sub">Green marks the exact rushing lane where each offense gains the most against a weak run defense (O rank vs. D rank).</div>
           </div>
-          <div class="intel-right">{html.escape(crowd_explain)}</div>
+          <div>
+            {_zone_spotlight_html(aw, aw_tr, hm)}
+            {_zone_spotlight_html(hm, hm_tr, aw)}
+          </div>
         </div>
-        <div class="intel-row">
-          <div class="intel-num">03</div>
-          <div class="intel-left">
-            <div class="k">Healthy Payroll On Field</div>
-            <div class="v">{html.escape(aw)} {ap['on_field_pct']:.0f}% | {html.escape(hm)} {hp['on_field_pct']:.0f}%</div>
+
+        <div class="f-panel">
+          <div>
+            <div class="f-head">Inside the 20 &amp; 3rd Downs</div>
+            <div class="f-sub">{html.escape(rz_summary)}</div>
           </div>
-          <div class="intel-right">{html.escape(pay_explain)}</div>
+          <div>
+            <div class="rz-block">
+              <div class="rz-team">{html.escape(aw)} Drive Finishing</div>
+              <div class="rz-row"><span>Inside-20 TD Rate</span><b>{html.escape(str(aw_rz['atk_val']))} ({ordinal(int(aw_rz['atk_rank']))})</b></div>
+              <div class="rz-row"><span>3rd-Down Conversions</span><b>{html.escape(str(aw_3d['atk_val']))} ({ordinal(int(aw_3d['atk_rank']))})</b></div>
+            </div>
+            <div class="rz-block">
+              <div class="rz-team">{html.escape(hm)} Drive Finishing</div>
+              <div class="rz-row"><span>Inside-20 TD Rate</span><b>{html.escape(str(hm_rz['atk_val']))} ({ordinal(int(hm_rz['atk_rank']))})</b></div>
+              <div class="rz-row"><span>3rd-Down Conversions</span><b>{html.escape(str(hm_3d['atk_val']))} ({ordinal(int(hm_3d['atk_rank']))})</b></div>
+            </div>
+          </div>
         </div>
-        <div class="intel-row">
-          <div class="intel-num">04</div>
-          <div class="intel-left">
-            <div class="k">Turnover Luck Detector</div>
-            <div class="v">{html.escape(aw)} {lk['away_int_worthy']} risky/{lk['away_ints']} INT | {html.escape(hm)} {lk['home_int_worthy']}/{lk['home_ints']}</div>
-          </div>
-          <div class="intel-right">{html.escape(luck_explain)}</div>
+      </div>
+    </div>
+
+    <div class="angles-sec">
+      <div class="sec-bar" style="margin-bottom:5px">
+        <div class="sec-title">Beyond the Point Spread: Four Smarter Angles</div>
+        <div class="sec-key">Clearer ways to play quarters, player stats, safer alternate numbers, and early cashouts.</div>
+      </div>
+      <div class="angles-grid">
+        <div class="ang-col">
+          <div class="ang-h">1st Quarter &amp; 1st Half</div>
+          <div class="ang-p">{p1q_text}</div>
         </div>
-        <div class="intel-row">
-          <div class="intel-num">05</div>
-          <div class="intel-left">
-            <div class="k">Coach Final-2-Min Clock IQ</div>
-            <div class="v">{html.escape(aw)} {ac['iq']}/100 ({ordinal(ac['rank'])}) | {html.escape(hm)} {hc['iq']}/100 ({ordinal(hc['rank'])})</div>
-          </div>
-          <div class="intel-right">{html.escape(clk_explain)}</div>
+        <div class="ang-col">
+          <div class="ang-h">Player Stats (Props)</div>
+          <div class="ang-p">{prop_text}</div>
+        </div>
+        <div class="ang-col">
+          <div class="ang-h">Safer Alternate Numbers</div>
+          <div class="ang-p">{alt_text}</div>
+        </div>
+        <div class="ang-col">
+          <div class="ang-h">Taking Early Cashouts</div>
+          <div class="ang-p">{cash_text}</div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="footer">
-    <span>Page 1 of 2 &bull; Galaxy Sports Edge Field Redline Intelligence</span>
-    <span>Turn page for Smart Value Angles (1Q/1H, Props, Alt Lines, Cashouts) &amp; On-Field Battles &rarr;</span>
-  </div>
-</section>
-
-<section class="sheet-page">
-  <div>
-    <div class="mast">
-      <div class="mast-left">
-        {logo_svg}
-        <div>
-          <div class="brand-kicker">Galaxy Sports Edge &bull; {html.escape(aw)} @ {html.escape(hm)}</div>
-          <div class="brand-sub">Smart Value Playbook &amp; Plain-English Matchup Map</div>
-        </div>
-      </div>
-      <div class="mast-right">
-        <div>Page 2 of 2</div>
-        <div>Through Week {pkt['max_week']} Live Data</div>
-      </div>
-    </div>
-
-    <div class="intel-sec" style="margin-top:8px;">
-      <div class="intel-title">
-        <span>Beyond The Spread: 4 Smarter Ways To Play This Matchup</span>
-        <span class="sub">Why Pros Look Past Full-Game Sides</span>
-      </div>
-      <div class="value-grid">
-        <div class="val-card">
-          <div class="val-kicker">Angle 01 &bull; Early Windows</div>
-          <div class="val-title">1st Quarter &amp; 1st Half (1Q / 1H)</div>
-          <div class="val-body">{p1q_note}</div>
-        </div>
-        <div class="val-card">
-          <div class="val-kicker">Angle 02 &bull; Player Focus</div>
-          <div class="val-title">Player Props &amp; Open Space</div>
-          <div class="val-body">{prop_note}</div>
-        </div>
-        <div class="val-card">
-          <div class="val-kicker">Angle 03 &bull; Margin Safety</div>
-          <div class="val-title">Alt Lines &amp; Safer Cushions</div>
-          <div class="val-body">{alt_note}</div>
-        </div>
-        <div class="val-card">
-          <div class="val-kicker">Angle 04 &bull; Bankroll Discipline</div>
-          <div class="val-title">Smart Small Cashouts</div>
-          <div class="val-body">{cash_note}</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="battles-stack">
-      <div class="battle-card">
-        <div class="battle-hdr">
-          <span class="ttl">Battle 1 &bull; Quarterbacks Under Pressure</span>
-          <span class="tag">{html.escape(qb_verdict)}</span>
-        </div>
-        <div class="qb-duel">
-          <div class="qb-box">
-            <div class="qb-name"><span>{html.escape(aw_pr['qb_name'])} ({html.escape(aw)})</span><span style="color:#FF4D2E">{aw_pr['qb_blitz_grade']}/100 vs Blitz</span></div>
-            <div class="qb-line"><span>Line Sack Protection</span><b>{aw_pr['off_sack_pct']}% sacks allowed ({ordinal(aw_pr['off_sack_rank'])})</b></div>
-            <div class="qb-line"><span>#1 Open Target</span><b>{html.escape(aw_pr['wr_name'])} ({aw_pr['wr_sep']:.1f} yds open space)</b></div>
-            <div class="qb-line"><span>Facing {html.escape(hm)} Rush</span><b>{hm_pr['press_pct']}% pressure ({ordinal(hm_pr['press_rank'])})</b></div>
-          </div>
-          <div class="qb-box">
-            <div class="qb-name"><span>{html.escape(hm_pr['qb_name'])} ({html.escape(hm)})</span><span style="color:#FF4D2E">{hm_pr['qb_blitz_grade']}/100 vs Blitz</span></div>
-            <div class="qb-line"><span>Line Sack Protection</span><b>{hm_pr['off_sack_pct']}% sacks allowed ({ordinal(hm_pr['off_sack_rank'])})</b></div>
-            <div class="qb-line"><span>#1 Open Target</span><b>{html.escape(hm_pr['wr_name'])} ({hm_pr['wr_sep']:.1f} yds open space)</b></div>
-            <div class="qb-line"><span>Facing {html.escape(aw)} Rush</span><b>{aw_pr['press_pct']}% pressure ({ordinal(aw_pr['press_rank'])})</b></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="battle-card">
-        <div class="battle-hdr">
-          <span class="ttl">Battle 2 &bull; Where Each Run Game Finds Easy Yards</span>
-          <span class="tag">Highlighted Green = Strongest Lane Edge</span>
-        </div>
-        <div class="trench-grid">
-          {_zone_spotlight_html(aw, aw_tr, hm)}
-          {_zone_spotlight_html(hm, hm_tr, aw)}
-        </div>
-        <div class="verdict-bar"><b>Why This Beats Generic Ranks:</b> A defense ranked "average" overall often leaks explosive yards in one exact gap (green above) where a star lineman or runner thrives.</div>
-      </div>
-
-      <div class="battle-card">
-        <div class="battle-hdr">
-          <span class="ttl">Battle 3 &bull; Touchdown Finish vs. Field Goals</span>
-          <span class="tag">{html.escape(rz_verdict)}</span>
-        </div>
-        <div class="rz-duel">
-          <div class="rz-box">
-            <div><div class="rz-sub">{html.escape(aw)} Attack Finishing</div><div class="rz-big">TD inside 20: {html.escape(str(aw_rz['atk_val']))} ({ordinal(int(aw_rz['atk_rank']))})</div></div>
-            <div style="text-align:right"><div class="rz-sub">3rd Downs</div><div class="rz-big">{html.escape(str(aw_3d['atk_val']))} ({ordinal(int(aw_3d['atk_rank']))})</div></div>
-          </div>
-          <div class="rz-box">
-            <div><div class="rz-sub">{html.escape(hm)} Attack Finishing</div><div class="rz-big">TD inside 20: {html.escape(str(hm_rz['atk_val']))} ({ordinal(int(hm_rz['atk_rank']))})</div></div>
-            <div style="text-align:right"><div class="rz-sub">3rd Downs</div><div class="rz-big">{html.escape(str(hm_3d['atk_val']))} ({ordinal(int(hm_3d['atk_rank']))})</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta-banner">
-      <div class="cta-left">
-        <div class="h">Want our verified official sides, 1Q/1H positions, player props &amp; correlated parlays for {html.escape(aw)} @ {html.escape(hm)}?</div>
-        <div class="s">Built from real 2026 play-by-play, player tracking, coaching charting &amp; hourly field weather. Official picks stay member-gated.</div>
+  <div class="cta-obsidian">
+    <div class="cta-row">
+      <div>
+        <div class="cta-title">Member Access for {html.escape(aw)} at {html.escape(hm)}: Official Picks, 1Q/1H Positions &amp; Player Props</div>
+        <div class="cta-sub">Public matchup preview only. Official verified sides, totals, player props, and correlated parlays remain member-gated.</div>
       </div>
       <div class="cta-btn">galaxysportsedge.com/packages</div>
     </div>
-  </div>
-
-  <div class="footer">
-    <span>Page 2 of 2 &bull; Galaxy Sports Edge &bull; Data: nflfastR, FTN Charting, Next Gen Stats, Open-Meteo</span>
-    <span>Official Member Selections: galaxysportsedge.com/packages</span>
+    <div class="cta-foot">
+      <span>Galaxy Sports Edge &middot; 2026 NFL Play-by-Play, Player Tracking &amp; Live Stadium Weather (Through Week {pkt['max_week']})</span>
+      <span>Page 1 of 1</span>
+    </div>
   </div>
 </section>
 
@@ -871,8 +916,7 @@ def render_pdf_and_pngs(
     html_path: Path,
     pdf_path: Path,
     page1_png: Path | None = None,
-    page2_png: Path | None = None,
-) -> None:
+) -> dict[str, int]:
     from playwright.sync_api import sync_playwright
 
     chrome_candidates = [
@@ -901,6 +945,15 @@ def render_pdf_and_pngs(
             page.goto(uri, wait_until="load")
             page.wait_for_timeout(150)
 
+            metrics = page.evaluate(
+                "() => { const el = document.querySelector('.sheet-page'); "
+                "const body = document.querySelector('.sheet-body'); "
+                "return { scrollH: Math.ceil(el.scrollHeight), clientH: Math.ceil(el.clientHeight), "
+                "bodyScrollH: body ? Math.ceil(body.scrollHeight) : 0, bodyClientH: body ? Math.ceil(body.clientHeight) : 0 }; }"
+            )
+            if metrics["scrollH"] > metrics["clientH"] + 1 or metrics["bodyScrollH"] > metrics["bodyClientH"] + 1:
+                raise RuntimeError(f"Single-page overflow detected in {html_path.name}: {metrics}")
+
             pdf_path.parent.mkdir(parents=True, exist_ok=True)
             page.pdf(
                 path=str(pdf_path),
@@ -913,21 +966,19 @@ def render_pdf_and_pngs(
             if page1_png is not None:
                 page1_png.parent.mkdir(parents=True, exist_ok=True)
                 sheets.nth(0).screenshot(path=str(page1_png))
-            if page2_png is not None:
-                page2_png.parent.mkdir(parents=True, exist_ok=True)
-                sheets.nth(1).screenshot(path=str(page2_png))
+            return metrics
         finally:
             browser.close()
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="GSE FIELD Redline 2-Page Matchup Briefing PDF Generator")
+    ap = argparse.ArgumentParser(description="GSE Luxury Editorial 1-Page Matchup Briefing PDF Generator")
     ap.add_argument("--week", type=int, default=13)
     ap.add_argument("--game", action="append", default=[])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--png-games", default="")
     ap.add_argument("--pdf-games", default="ALL")
-    ap.add_argument("--out-dir", default="reports/redline-briefings/week13")
+    ap.add_argument("--out-dir", default="reports/redline-briefings/specimen")
     args = ap.parse_args(argv)
 
     out_dir = Path(args.out_dir)
@@ -940,7 +991,7 @@ def main(argv: list[str] | None = None) -> int:
     week_games.sort(key=lambda g: (str(g.get("gameday")), str(g.get("gametime") or ""), str(g.get("game_id"))))
 
     selected_ids = set(args.game)
-    target_games = week_games if (args.all or not selected_ids) else [g for g in week_games if g["game_id"] in selected_ids]
+    target_games = [g for g in week_games if g["game_id"] in selected_ids] if selected_ids else week_games
 
     png_set = {x.strip() for x in args.png_games.split(",") if x.strip()}
     pdf_all = args.pdf_games.strip().upper() == "ALL"
@@ -956,26 +1007,23 @@ def main(argv: list[str] | None = None) -> int:
 
         pdf_out: str | None = None
         png1_out: str | None = None
-        png2_out: str | None = None
+        layout_metrics: dict[str, int] | None = None
         if gid in pdf_set or gid in png_set:
             pdf_path = out_dir / f"{gid}_redline_briefing.pdf"
             p1 = (out_dir / f"{gid}_redline_page1.png") if gid in png_set else None
-            p2 = (out_dir / f"{gid}_redline_page2.png") if gid in png_set else None
-            render_pdf_and_pngs(html_path, pdf_path, page1_png=p1, page2_png=p2)
+            layout_metrics = render_pdf_and_pngs(html_path, pdf_path, page1_png=p1)
             pdf_out = pdf_path.name
             if p1 is not None:
                 png1_out = p1.name
-            if p2 is not None:
-                png2_out = p2.name
 
         summary.append(
             {
                 "game_id": gid,
                 "matchup": f"{pkt['away']} @ {pkt['home']}",
                 "chaos": pkt["chaos"],
-                "archetype": pkt["archetype"],
                 "pdf": pdf_out,
-                "pngs": [x for x in (png1_out, png2_out) if x],
+                "pngs": [x for x in (png1_out,) if x],
+                "layout": layout_metrics,
             }
         )
 
