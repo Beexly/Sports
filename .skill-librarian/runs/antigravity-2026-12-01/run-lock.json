@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "run_id": "antigravity-2026-12-01",
+  "run_started_at": "2026-12-01T22:49:37.294277Z",
+  "run_started_epoch_ns": 1796165377294277000,
+  "contract_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+  "topological_wave_order": [
+    "wave-1",
+    "wave-2",
+    "wave-3",
+    "wave-4",
+    "wave-5",
+    "wave-6"
+  ],
+  "skill_hashes": {
+    "calibration-pipeline": {
+      "skill_md_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/calibration-pipeline/SKILL.md",
+      "sha256": "285e01cf4f4f0d0475fe9a17d198d63c17f288cf08ea4ba0d4f7c6601afb428f"
+    },
+    "coding-agent": {
+      "skill_md_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/coding-agent/SKILL.md",
+      "sha256": "23ac77b0de06c983d45457bb24b1030791177b8e683ecfda10e20ba8452c74d2"
+    },
+    "deep-research": {
+      "skill_md_path": "C:/Users/Garrett/.gemini/config/skills/deep-research/SKILL.md",
+      "sha256": "72e184f5d0f31ca4d45286753409d8c8431b025e8ac3800dcc9f32d9e930f58a"
+    },
+    "deploy-readiness": {
+      "skill_md_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/deploy-readiness/SKILL.md",
+      "sha256": "e6b54365d6a9ee2de2e2d4f76aef155859fefb24dc31bb08dfab954834d3cb2e"
+    },
+    "find-security-vulnerabilities-in-code": {
+      "skill_md_path": "C:/Users/Garrett/.gemini/config/skills/find-security-vulnerabilities-in-code/SKILL.md",
+      "sha256": "0dee0c8a852eeedb43bb95f3ba05c762de4f48e5ffd1ab3bab45cac7d749c63e"
+    },
+    "verification-loop": {
+      "skill_md_path": "C:/Users/Garrett/.gemini/config/skills/verification-loop/SKILL.md",
+      "sha256": "f0d56107f79e607d4de6c5543b8edfb1b58ab9ae4019b39831689cd91116543e"
+    }
+  },
+  "immutable_steps": [
+    {
+      "wave_id": "wave-1",
+      "skill_name": "find-security-vulnerabilities-in-code",
+      "step_id": "w1-s01",
+      "requirement": "Redact live Neon credentials from tracked Sports files, add/verify gitleaks & gitignore protections, and run gitleaks tree scan exiting 0 with zero live Neon/Stripe/Whop secrets.",
+      "verification_type": "command",
+      "command": "C:/Users/Garrett/gse-tier1/tools/gitleaks/gitleaks.exe detect --source . --no-git --config .gitleaks.toml --report-format json --report-path .skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks-tree.json",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "d9fa554ddc154b8ec2b2ac141336c3d8ec1d7beeed2e96c2ec24357012e2bc21"
+    },
+    {
+      "wave_id": "wave-1",
+      "skill_name": "find-security-vulnerabilities-in-code",
+      "step_id": "w1-s02",
+      "requirement": "Audit GitGuardian commits (2308a00, e2a8e4c, ebf0bf6), Anthropic Dec 4 key refs, and write docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md plus safemcp clean verification.",
+      "verification_type": "file",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "a7aa373f1ee8966db656460a9a53faa4807f353b16115ed8668f8cca8263d66c"
+    },
+    {
+      "wave_id": "wave-1",
+      "skill_name": "coding-agent",
+      "step_id": "w1-s03",
+      "requirement": "Migrate OmniRoute Firecrawl scrape executor & provider validator from /v1/scrape to /v2/scrape (Dec 10 cutoff) and pass Firecrawl unit tests with zero /v1/scrape references remaining.",
+      "verification_type": "command",
+      "command": "node --import file:///C:/Users/Garrett/Sports/node_modules/tsx/dist/esm/index.mjs --test tests/unit/firecrawl-executor.test.ts tests/unit/executor-firecrawl-fetch.test.ts",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "ec490d2a1d33e8e2eb2a35743a211afc88588036859812710bf820ece56f516e"
+    },
+    {
+      "wave_id": "wave-2",
+      "skill_name": "coding-agent",
+      "step_id": "w2-s01",
+      "requirement": "Deploy unified v2 $0 router config (Google AI Studio Free Tier + <=150/day Search Grounding + manual-only genie-4 + live NIM IDs + Headroom proxy), validator, and Headroom compression benchmark passing pytest.",
+      "verification_type": "command",
+      "command": "python -m pytest tests/ops/test_validate_router_config.py -q",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "eb362af64fe00bf79b154f57e5f5d7b355dbf4c8fce800586884a176383b246b"
+    },
+    {
+      "wave_id": "wave-2",
+      "skill_name": "deploy-readiness",
+      "step_id": "w2-s02",
+      "requirement": "Deploy pure-stdlib gse_slack_hitl_gate.py and gse_valen_qa_gates.py into agent-bus and Sports with passing pytest suites and --dry-run / mock server verification.",
+      "verification_type": "command",
+      "command": "python -m pytest tests/ops/test_gse_slack_hitl_gate.py tests/ops/test_gse_valen_qa_gates.py -q",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "79f13630215f90fb2d0e74b086ba3b6480f34fbbc87194e8031a83a5a86c1b47"
+    },
+    {
+      "wave_id": "wave-2",
+      "skill_name": "coding-agent",
+      "step_id": "w2-s03",
+      "requirement": "Wire WalrusQuant/sports-leader-mcp into agent-bus and pass live keyless stdio tool discovery smoke test.",
+      "verification_type": "command",
+      "command": "node C:/Users/Garrett/agent-bus/mcp/smoke-stdio.mjs",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "d84d8352341dcecbdf943cdf68491a9dda903a50abed6dbf72f8dc76dc4d6496"
+    },
+    {
+      "wave_id": "wave-3",
+      "skill_name": "verification-loop",
+      "step_id": "w3-s01",
+      "requirement": "Verify GSI core repos (gsi-research C99 UPTE-CLINICAL binary + NeuroKit biosignal bench, galaxy-math-core AlphaEvolve evaluator, gse-gsi) pass all pytest and C99/C++17 build checks.",
+      "verification_type": "command",
+      "command": "pytest -q (gsi-research + galaxy-math-core + gse-gsi)",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "86c5d47b0c2eaa9ef8141c8819938058755635b967d8b7323d1c83dc530e37fd"
+    },
+    {
+      "wave_id": "wave-3",
+      "skill_name": "deep-research",
+      "step_id": "w3-s02",
+      "requirement": "Run OpenAlex live citation verifier, generate matplotlib grant figures from real test outputs, and produce DOE SBIR (Dec 16) + Mozilla Track II (Dec 17) LaTeX appendices + GRANTS.md.",
+      "verification_type": "file",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "1560811e829710acfc07b849fde9ae580327fe0aa52e33745ef03703ace6c67d"
+    },
+    {
+      "wave_id": "wave-3",
+      "skill_name": "deep-research",
+      "step_id": "w3-s03",
+      "requirement": "Scaffold AlphaGenome non-commercial client, PhysicsNeMo/The Well TBI waveguide harness, and NOTEARS/causal discovery suite with passing unit tests.",
+      "verification_type": "file",
+      "command": null,
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "147b3dacb05cfb376112b8f76a6d3479cf4a05f94f25bd5e09018d0a7664a883"
+    },
+    {
+      "wave_id": "wave-4",
+      "skill_name": "calibration-pipeline",
+      "step_id": "w4-s01",
+      "requirement": "Deploy gse_calibration_and_reapo_gate.py in gse-ml-service, run grouping-loss/risk-coverage/5-run CI gate across OOS parquets, and write docs/calibration/OOS-BRIER-RECONCILIATION-2026-12-01.md.",
+      "verification_type": "command",
+      "command": "pytest -q (C:/Users/Garrett/gse-ml-service)",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "402ae8284aff465de096a108910d70f33f77e0402d9918dcb844748e83b59e94"
+    },
+    {
+      "wave_id": "wave-4",
+      "skill_name": "coding-agent",
+      "step_id": "w4-s02",
+      "requirement": "Implement WeatherNext 3 + Earth2Studio + NWS stadium weather adapters (Python + TypeScript, TB outdoor enforced, zero OpenWeatherMap) and pass pytest + vitest.",
+      "verification_type": "command",
+      "command": "node node_modules/vitest/vitest.mjs run apps/web/__tests__/weathernext-adapter.test.ts --environment=node",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "86df001441fd3fc0ffb2a3425e5ed4b18050cbed871e4c62282b5e64782cd763"
+    },
+    {
+      "wave_id": "wave-4",
+      "skill_name": "coding-agent",
+      "step_id": "w4-s03",
+      "requirement": "Implement isolated DuckDB/Parquet Prop-CLV audit table with Zero-Bookmaker-Anchoring guard and passing pytest.",
+      "verification_type": "command",
+      "command": "python -m pytest tests/ops/test_prop_clv_audit_duckdb.py -q",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "2a1ec4212a3f1bc2073b9b4ff9f281dfe7de9bc136c8529691354406b44a35db"
+    },
+    {
+      "wave_id": "wave-5",
+      "skill_name": "coding-agent",
+      "step_id": "w5-s01",
+      "requirement": "Verify fail-closed real-footage clip/overlay pipeline and run /parlay-mri OCR benchmark saving measured receipt docs/benchmarks/parlay_mri_ocr_benchmark_2026_12_01.json.",
+      "verification_type": "command",
+      "command": "python -m pytest tests/media/test_real_footage_pipeline.py tests/ops/test_parlay_mri_ocr_benchmark.py -q",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "0b4ac0bb670e32f199bcd67fc0abde72301ad4381e649af3eb689a2b61aeb124"
+    },
+    {
+      "wave_id": "wave-5",
+      "skill_name": "verification-loop",
+      "step_id": "w5-s02",
+      "requirement": "Run SkeleTrack v2 TrackEval (HOTA/MOTA/IDF1) benchmark on real proof plays and save docs/benchmarks/skeletrack_v2_trackeval_2026_12_01.json plus isolated vision/stress_sim/ Cosmos 3 runner tests.",
+      "verification_type": "command",
+      "command": "python -m pytest tests/vision/test_trackeval_benchmark.py tests/vision/test_cosmos3_stress_sim.py -q",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "675895fd65d9a0be9a18b33f1caed35dd656fd962f2ffb513ae0f6694c8af466"
+    },
+    {
+      "wave_id": "wave-6",
+      "skill_name": "deploy-readiness",
+      "step_id": "w6-s01",
+      "requirement": "Run trust-gate, mobile lint-rules, connected-workflow-dossier-guard, and write brand-firewalled docs/ANTIGRAVITY-HANDOFF-REPORT-2026-12-01.md and docs/ANTIGRAVITY-MASTER-ROLLOUT-REPORT-2026-12-01.md.",
+      "verification_type": "command",
+      "command": "node scripts/trust-gate.mjs && node apps/mobile/scripts/lint-rules.js && python scripts/guardrails/connected-workflow-dossier-guard.py",
+      "workspace_resource_id": null,
+      "workspace_assertions": [],
+      "step_sha256": "5c4d6304d64144c197af02e4b1141d6cb086f4b86ea35d4ed79edccd3858b8f7"
+    }
+  ],
+  "contract_immutable_sha256": "767bb0bf98f636757e5dd8dc5c42643351d5e5395821ec28469f9f892c035136",
+  "human_waivers": {},
+  "max_retries": 3
+}

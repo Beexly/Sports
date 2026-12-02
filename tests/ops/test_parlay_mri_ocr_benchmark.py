@@ -19,6 +19,10 @@ def test_parlay_mri_ocr_benchmark_saves_receipt(tmp_path: pathlib.Path, monkeypa
     assert data["tinker_status"] == "skipped_no_tinker_key"
     assert data["valen_crop"]["mode"] in {"local_fallback", "remote"}
     assert data["image_bytes"] > 0
+    assert data["cropped_image_bytes"] > 0
+    assert data["cropped_image_bytes"] < data["image_bytes"]
+    assert len(data["crop_box_px"]) == 4
     assert data["local_ocr"]["engine"] in {"paddleocr", "rapidocr"}
-    assert data["token_recall"] >= 0.5
+    assert data["token_recall"] >= 0.80
+    assert data["leg_first_word_recall"] >= 0.75
     assert rep["expected_legs"] == list(bench.SAMPLE_LEGS)

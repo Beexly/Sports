@@ -227,10 +227,23 @@ def available_adapters() -> list[dict[str, Any]]:
     return [a.__dict__ for a in adapters]
 
 
+def verify_skeletrack_homography() -> float:
+    """Exercise real FieldHomographyCalibrator.fit_homography_dlt + Homography.project from skeletrack_v2."""
+    from skeletrack_v2 import FieldHomographyCalibrator, Homography
+
+    pts_px = np.array([[100.0, 200.0], [900.0, 200.0], [980.0, 600.0], [40.0, 600.0]], dtype=np.float64)
+    pts_m = np.array([[20.0, 10.0], [50.0, 10.0], [50.0, 35.0], [20.0, 35.0]], dtype=np.float64)
+    h_mat = FieldHomographyCalibrator.fit_homography_dlt(pts_px, pts_m)
+    projected = Homography(H=h_mat).project(pts_px)
+    err = float(np.max(np.linalg.norm(projected - pts_m, axis=1)))
+    return round(err, 6)
+
+
 def run_benchmark(data_dir: pathlib.Path = DEFAULT_DATA_DIR, out_json: pathlib.Path | None = None) -> dict[str, Any]:
     arch = verify_skeletrack_architecture()
     if not arch["compliant"]:
         raise RuntimeError(f"SkeleTrack architecture check failed: {arch}")
+    homography_err = verify_skeletrack_homography()
 
     plays: dict[str, Any] = {}
     for fname in ("proof_play_2022091113_1766.parquet", "proof_play_2026101200_4579.parquet", "bdb_ngs_canonical_validation_sample.parquet"):
@@ -246,6 +259,7 @@ def run_benchmark(data_dir: pathlib.Path = DEFAULT_DATA_DIR, out_json: pathlib.P
     report = {
         "benchmark": "skeletrack_v2_trackeval_2026_12_01",
         "skeletrack_architecture": arch,
+        "homography_roundtrip_err_m": homography_err,
         "adapters": available_adapters(),
         "plays": plays,
     }

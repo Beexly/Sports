@@ -72,7 +72,40 @@ describe("weathernext-adapter", () => {
         });
       });
       expect(nws.provider).toBe("nws");
-      expect(nws.windMph.p50).toBe(12);
+      expect(nws.windMph.p50).toBe(13);
+      expect(nws.windMph.p10).toBe(12.2);
+      expect(nws.windMph.p90).toBe(13.8);
+
+      // HTTP 500 (WeatherNext 3) -> HTTP 503 (Earth2Studio) -> HTTP 200 (NWS) with empty windSpeed
+      process.env.GOOGLE_WEATHER_API_KEY = "test-key";
+      process.env.EARTH2STUDIO_ENDPOINT_URL = "http://127.0.0.1:9001";
+      const calls: string[] = [];
+      const fallback = await getStadiumWeatherEnsemble("TB", async (url) => {
+        calls.push(url);
+        if (url.includes("weather.googleapis.com")) {
+          return jsonResp({ error: "upstream unavailable" }, 500);
+        }
+        if (url.includes("127.0.0.1:9001")) {
+          return jsonResp({ error: "model warming" }, 503);
+        }
+        if (url.includes("/points/")) {
+          return jsonResp({ properties: { forecastHourly: "https://api.weather.gov/gridpoints/TBW/1,1/forecast/hourly" } });
+        }
+        return jsonResp({
+          properties: {
+            periods: [
+              { windSpeed: "", temperature: 70, probabilityOfPrecipitation: { value: null } },
+              { windSpeed: "10 mph", temperature: 75, probabilityOfPrecipitation: { value: 25 } },
+            ],
+          },
+        });
+      });
+      expect(fallback.provider).toBe("nws");
+      expect(calls.some((u) => u.includes("weather.googleapis.com"))).toBe(true);
+      expect(calls.some((u) => u.includes("127.0.0.1:9001"))).toBe(true);
+      expect(fallback.windMph.p10).toBe(1);
+      expect(fallback.windMph.p50).toBe(5);
+      expect(fallback.windMph.p90).toBe(9);
     } finally {
       if (prevKey !== undefined) process.env.GOOGLE_WEATHER_API_KEY = prevKey;
       else delete process.env.GOOGLE_WEATHER_API_KEY;

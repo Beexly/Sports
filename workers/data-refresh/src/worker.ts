@@ -5,6 +5,33 @@
  * - Auto-revalidates Vercel & dispatches Beexly/gse-public-nfl-feed when STATUS_FINAL games are detected
  */
 
+export interface ProofR2Bucket {
+  put(
+    key: string,
+    value: string,
+    opts?: {
+      httpMetadata?: { contentType?: string };
+      customMetadata?: Record<string, string>;
+    },
+  ): Promise<unknown>;
+}
+
+export interface ProofExportReceipt {
+  readonly receiptId: string;
+  readonly season: number;
+  readonly week: number;
+  readonly status: string;
+  readonly sha256: string;
+  readonly payload: Record<string, unknown>;
+  readonly preKickoffImmutable?: boolean;
+}
+
+export interface ProofExportResult {
+  readonly written: boolean;
+  readonly key?: string;
+  readonly reason?: string;
+}
+
 export interface Env {
   ORIGIN_URL?: string;
   ML_SERVICE_URL?: string;
@@ -17,6 +44,39 @@ export interface Env {
     get(key: string): Promise<string | null>;
     put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
   };
+  PROOF_EXPORTS?: ProofR2Bucket;
+}
+
+/** Fail-closed export of sealed STATUS_FINAL (or immutable pre-kickoff seal) proofs to R2 gse-proof-exports. */
+export async function exportProofReceipt(
+  env: Env,
+  receipt: ProofExportReceipt,
+): Promise<ProofExportResult> {
+  if (!env.PROOF_EXPORTS) {
+    return { written: false, reason: "r2_binding_unconfigured" };
+  }
+  const isFinal = receipt.status === "STATUS_FINAL";
+  const isPreKickoffSeal = receipt.status === "PRE_KICKOFF_SEAL" && receipt.preKickoffImmutable === true;
+  if (!isFinal && !isPreKickoffSeal) {
+    return { written: false, reason: "non_final_status_rejected" };
+  }
+  const sha = receipt.sha256.trim();
+  if (!/^[a-fA-F0-9]{64}$/.test(sha)) {
+    return { written: false, reason: "invalid_sha256" };
+  }
+  const safeId = receipt.receiptId.replace(/[^a-zA-Z0-9._-]/g, "_");
+  if (!safeId) {
+    return { written: false, reason: "invalid_receipt_id" };
+  }
+  const key = `proofs/${receipt.season}/week-${receipt.week}/${safeId}.json`;
+  await env.PROOF_EXPORTS.put(key, JSON.stringify(receipt), {
+    httpMetadata: { contentType: "application/json" },
+    customMetadata: {
+      sha256: sha.toLowerCase(),
+      status: receipt.status,
+    },
+  });
+  return { written: true, key };
 }
 
 const DISPATCHED_FINAL_FEED_KEYS = new Set<string>();

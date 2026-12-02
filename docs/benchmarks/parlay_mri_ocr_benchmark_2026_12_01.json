@@ -5,25 +5,30 @@
   "valen_crop": {
     "mode": "local_fallback",
     "bbox": [
-      0.04,
-      0.2,
-      0.96,
-      0.94
+      0.03,
+      0.22,
+      0.97,
+      0.92
     ],
     "width": 680,
     "height": 260
   },
-  "valen_latency_ms": 0.015,
+  "crop_box_px": [
+    20,
+    57,
+    660,
+    239
+  ],
+  "valen_latency_ms": 0.01,
   "local_ocr": {
     "engine": "paddleocr",
     "lines": [
-      "GSE VERIFIED PARLAY RECEIPT BENCH",
       "CAR Panthers ML +145",
-      "Baker Mayfield OVER 238.5 Pass Yds-115",
+      "Baker MayfieId OVER 238.5 Pass Yds-115",
       "Bucky Irving OVER68.5 Rush Yds-110",
       "Chuba Hubbard Anytime TD +120"
     ],
-    "latency_ms": 31350.93
+    "latency_ms": 27838.12
   },
   "expected_legs": [
     "CAR Panthers ML +145",
@@ -31,6 +36,10 @@
     "Bucky Irving OVER 68.5 Rush Yds -110",
     "Chuba Hubbard Anytime TD +120"
   ],
-  "token_recall": 1.0,
-  "image_bytes": 10737
+  "expected_token_count": 23,
+  "matched_token_count": 22,
+  "token_recall": 0.9565,
+  "leg_first_word_recall": 1.0,
+  "image_bytes": 10737,
+  "cropped_image_bytes": 8512
 }

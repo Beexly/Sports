@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "run_id": "antigravity-2026-12-01",
+  "wave_id": "wave-1",
+  "generated_at": "2026-12-01T23:28:34Z",
+  "refuter_model": "antigravity-research-subagent",
+  "builder_narrative_excluded": true,
+  "verdicts": [
+    {
+      "step_id": "w1-s01",
+      "verdict": "refuted",
+      "counter_evidence": "1) Contract command failure & evidence mismatch: running wave-contract.json command `gitleaks.exe detect --source . --no-git --config .gitleaks.toml` in C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01 exits 1 with 2,846 findings across 521.09 MB (not exit 0 and not `[]`). `.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks-tree.json` (3 bytes, `[]`) does not match `--source .`, and `evidence/w1-gitleaks.log` lines 1-51 only ran gitleaks on 3 narrow paths (`docs/dfs/research/2026-09-25`, `foundry/artifacts/primitives`, `scripts/oauth2_pkce_post.js`). 2) Stale file mtimes (< run_started_at `2026-12-01T22:49:37.294277Z` / `1796165377294277000` ns): `.gitleaks.toml` (`1796148082584174900`), `.gitignore` (`1796165032873708800`), `foundry/artifacts/primitives/3f00e90417a8272a.json` (`1796165032860494300`), `docs/dfs/research/2026-09-25/HANDOFF-CONTINUE-WIRING-2.md` (`1796165150204795800`), and `brain/feeds/2026-11-14/arxiv_sovereign_and_shard_b_trainer_feed_part02.jsonl` (`1796165184984048900`). 3) `.gitleaks.toml:2` claims gitleaks is used by `.githooks/pre-commit`, yet `.githooks/pre-commit` lines 9-64 and `.githooks/pre-push` lines 28-35 never invoke gitleaks; `scripts/guardrails/secret-scan.mjs:179` skips 62 tracked files >2MB including the 47.17 MB `arxiv_sovereign_and_shard_b_trainer_feed_part02.jsonl`. 4) Skipped `find-security-vulnerabilities-in-code/SKILL.md` lines 10 & 17 requirements: no targeted route auth tests (`middleware.ts`, `iap-route-guard.ts`, `iap-jwt-verifier.ts`, Stripe webhook checks) were logged or passed, and running `node node_modules/vitest/vitest.mjs run apps/web/__tests__/middleware-contract.test.ts apps/web/__tests__/stripe-webhook-integrity.test.ts apps/web/__tests__/admin-routes-auth-gate.test.ts --environment=node` fails exit 1 (`ERR_MODULE_NOT_FOUND` for `@vitest/utils/index.js`).",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/run-lock.json",
+        "C:/Users/Garrett/.gemini/config/skills/find-security-vulnerabilities-in-code/SKILL.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks-tree.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks.log",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.gitleaks.toml",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.gitignore",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.githooks/pre-commit",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.githooks/pre-push",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/guardrails/secret-scan.mjs",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/oauth2_pkce_post.js",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/lib/analytics/posthog-config.ts",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/middleware.ts",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/lib/auth/iap-route-guard.ts",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/lib/auth/iap-jwt-verifier.ts"
+      ]
+    },
+    {
+      "step_id": "w1-s02",
+      "verdict": "refuted",
+      "counter_evidence": "1) Stale safemcp evidence & missing command_log_path: `wave-contract.json` w1-s02 provides no `command_log_path` for `safemcp`; the only saved safemcp outputs on disk predate `run_started_at` (`2026-12-01T22:49:37.294277Z` / `1796165377294277000` ns): `.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-safemcp.json` (`mtime 1796165193125316600` ns = `22:46:33.125317Z`) and `evidence/w1-safemcp-agentbus.json` (`mtime 1796165193424368400` ns = `22:46:33.424368Z`). Moreover, `safemcp` is not installed on PATH (`CommandNotFoundException`, only unpackaged at `C:/Users/Garrett/gse-tier1/tools/safemcp_src/package/bin/safemcp.js`). 2) Incomplete/inaccurate accounting in `docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md`: line 104 summarizes the whole-tree gitleaks `--no-git` scan (`2,847`, actually `2,846` post-6818ea747) via four buckets while omitting unreviewed non-test findings (`apps/web/lib/analytics/posthog-config.ts:24,28`, `scripts/seo/install_gse_seo_and_agent_discovery.mjs:61`, `scripts/ops/provision_gse_whop_end_to_end.mjs:1035`, `tests/unit/test_master_cross_stack_alignment_and_steam_regimes.py:133`, `docs/strategy/HANDOFF.md:238`); line 28 omits `infra/cloud-stack/.env.example` and `infra/cloud-stack/docker-compose.yml` added in `ebf0bf65`; line 100 reports `80,661` tracked files vs `80669` in `evidence/w1-gitleaks.log:53`. 3) Skipped `find-security-vulnerabilities-in-code/SKILL.md` lines 10 & 17 requirements: no verification of `apps/web/middleware.ts`, `iap-route-guard.ts`, `iap-jwt-verifier.ts`, Stripe webhook signature checks, or targeted route auth tests (vitest fails exit 1 in this worktree due to broken `@vitest/utils` dependency resolution).",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/run-lock.json",
+        "C:/Users/Garrett/.gemini/config/skills/find-security-vulnerabilities-in-code/SKILL.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.mcp.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-safemcp.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-safemcp-agentbus.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/__tests__/middleware-contract.test.ts"
+      ]
+    },
+    {
+      "step_id": "w1-s03",
+      "verdict": "refuted",
+      "counter_evidence": "1) Unreproducible/failing provider validator unit test on disk: `w1-s03` requires migrating both the Firecrawl scrape executor and provider validator and passing Firecrawl unit tests, and `evidence/w1-omniroute-firecrawl-v2.log` lines 12-21 claim `tests/unit/provider-validation-webfetch-4401.test.ts` passed. Executing `node --import file:///C:/Users/Garrett/Sports/node_modules/tsx/dist/esm/index.mjs --test tests/unit/provider-validation-webfetch-4401.test.ts` in `C:/Users/Garrett/OmniRoute-wt-antigravity` (both standalone and with `setupPolyfill.ts` + `isolateDataDir.ts`) fails exit 1 with `ERR_MODULE_NOT_FOUND: Cannot find package 'C:\\Users\\Garrett\\node_modules\\zod\\index.js'` imported from `src/shared/validation/providerSchema.ts:11`, because `OmniRoute-wt-antigravity` has no `node_modules` directory and `C:/Users/Garrett/node_modules/zod` lacks `package.json`/`index.js`; running all 8 Firecrawl/WebFetch unit tests fails 4/8 (`provider-validation-webfetch-4401.test.ts`, `firecrawl-quota-fetcher.test.ts`, `firecrawl-search.test.ts`, `firecrawl-usage.test.ts`) on missing `zod`/`xxhash-wasm`, and importing `src/lib/providers/validation/searchProviders.ts` directly fails with `Cannot find package '@/shared'`. 2) Contract command/log/notes mismatch: `wave-contract.json` (`run-lock.json` `immutable_steps[2]`) command runs only 11 tests (`firecrawl-executor.test.ts` + `executor-firecrawl-fetch.test.ts`) and omits the provider validator test; `notes` claims `18/18` tests plus a direct `SEARCH_VALIDATOR_CONFIGS.firecrawl` assertion; `w1-omniroute-firecrawl-v2.log` logs 21 tests and contains no direct `SEARCH_VALIDATOR_CONFIGS` assertion output. 3) Incomplete v2 payload migration & mocked proof: `open-sse/executors/firecrawl-fetch.ts:100-106,122` only changed `/v1/scrape` to `/v2/scrape` while still sending `/v2/crawl`-only `maxDepth` and a CSS-selector string (`\"article\"`/`\"main\"`) for `waitFor` (which in Firecrawl `/v2/scrape` is integer milliseconds), validated only by mocked `globalThis.fetch` (`tests/unit/firecrawl-executor.test.ts:158-184`, `tests/unit/web-fetch-handler.test.ts:141-164`). 4) `coding-agent/SKILL.md:21` checks (`npm run agent:eval`, `npm run guardrails`, Vitest) and OmniRoute's `test:unit`/`check:fetch-targets` were not run.",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/run-lock.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/coding-agent/SKILL.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w1-omniroute-firecrawl-v2.log",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/open-sse/executors/firecrawl-fetch.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/src/lib/providers/validation/searchProviders.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/src/lib/providers/validation.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/src/shared/validation/providerSchema.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/open-sse/handlers/webFetch.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/tests/unit/firecrawl-executor.test.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/tests/unit/executor-firecrawl-fetch.test.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/tests/unit/provider-validation-webfetch-4401.test.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/tests/unit/web-fetch-handler.test.ts",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/package.json"
+      ]
+    }
+  ]
+}

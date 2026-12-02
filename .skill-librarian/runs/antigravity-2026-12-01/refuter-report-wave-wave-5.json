@@ -1,0 +1,50 @@
+{
+  "wave_id": "wave-5",
+  "steps": [
+    {
+      "step_id": "w5-s01",
+      "verdict": "confirmed",
+      "reasons": [
+        "Evidence log .skill-librarian/runs/antigravity-2026-12-01/evidence/w5-media-parlay-tests.log exists (1934 bytes, mtime 2026-12-01T23:51:42.349458Z > run_started_at 2026-12-01T22:49:37.294277Z) and records 2 passed in 34.99s; fresh read-only pytest re-run across all 4 Wave 5 suites exited 0 (4 passed in 54.43s).",
+        "scripts/media/real_footage_pipeline.py:69-94 enforces fail-closed Real-Footage Doctrine: assert_real_footage rejects stress_sim paths (L71-72), non-allowed source_types unless GSE_PIPELINE_TEST_FIXTURE=1 (L73-78), missing rights_holder (L79-80), any BLOCKED_TOKENS (synthetic, ai_generated, cosmos, genie, stress_sim, etc., L81-85), and sha256 mismatches (L86-88); assert_overlay_text rejects '%' (L91-93). tests/media/test_real_footage_pipeline.py:41-78 exercises real ffmpeg/ffprobe subprocesses and verifies exit code 2 on cosmos_synthetic, ProvenanceError on vision/stress_sim, ValueError on '%', and real clip_overlay.mp4 creation.",
+        "scripts/ops/parlay_mri_ocr_benchmark.py:80-176 renders a real PNG via Pillow (10737 bytes), gates Tinker Inkling-2-Mini fail-closed when TINKER_API_KEY is unset (skipped_no_tinker_key), and runs genuine local PaddleOCR via C:\\Users\\Garrett\\ocr-venv\\Scripts\\python.exe subprocess. docs/benchmarks/parlay_mri_ocr_benchmark_2026_12_01.json (mtime 2026-12-01T23:51:03.404469Z) records real PaddleOCR output (latency_ms 31350.93, realistic spacing artifacts 'Yds-115'/'OVER68.5', all 4 legs extracted, token_recall 1.0). Minor non-blocking note: token_recall only checks leg.split()[0] (L159) and valen_crop uses metadata-only local_fallback without cropping when VALEN_LIVE_BENCH!=1 (L153)."
+      ],
+      "evidence_checked": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/run-lock.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w5-media-parlay-tests.log",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/media/real_footage_pipeline.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/media/test_real_footage_pipeline.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/ops/parlay_mri_ocr_benchmark.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/ops/test_parlay_mri_ocr_benchmark.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/benchmarks/parlay_mri_ocr_benchmark_2026_12_01.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/coding-agent/SKILL.md"
+      ]
+    },
+    {
+      "step_id": "w5-s02",
+      "verdict": "refuted",
+      "reasons": [
+        "TrackEval benchmark never executes SkeleTrack v2 (Rubric 1 & 2 violation): intelligence/vision/trackeval_benchmark.py never imports or instantiates SkeleTrack, SkeleTrackV2, ByteTrack, AdaptiveKalman, or FieldHomographyCalibrator from intelligence/vision/skeletrack_v2.py. verify_skeletrack_architecture() (L36-54) only checks plain-text substring presence ('kalman', 'bytetrack'/'supervision', 'linear_sum_assignment'/'hungarian', 'homography', no 'botsort'), while evaluate_tracking_on_play() (L75-225) runs a separate ad-hoc fixed-gain [x,y,vx,vy] loop (0.75*mx + 0.25*px at L149-152) with no Kalman covariance, no ByteTrack two-pass IoU matching, and no homography. Breaking or deleting SkeleTrack/ByteTrack/AdaptiveKalman in skeletrack_v2.py would not fail tests/vision/test_trackeval_benchmark.py.",
+        "TrackEval evaluation matches GT against raw detections instead of tracker predictions (Rubric 3 violation): intelligence/vision/trackeval_benchmark.py:173-186 computes eval_cost = np.linalg.norm(gt_xy[:, None, :] - det_xy[None, :, :], axis=2) against noisy GT detections det_xy (gt_xy + N(0, 0.12)) rather than predicted track positions tracks[tid][:2], forcing fp=0 and DetA/TP/FN to reflect only the det_dropout=0.04 generator across all 3 plays in docs/benchmarks/skeletrack_v2_trackeval_2026_12_01.json.",
+        "Ground-truth attribute leakage in association cost: intelligence/vision/trackeval_benchmark.py:118-127,139-143 injects ground-truth team (90% retention) and jerseyNumber (45% retention) columns directly from the GT parquet into det_teams/det_jers as +0.60/+0.80 association cost penalties instead of detector/OCR outputs (though nflId gt_ids itself is not passed into track state).",
+        "Worktree isolation path defect: intelligence/vision/trackeval_benchmark.py:23 hardcodes DEFAULT_DATA_DIR = C:\\Users\\Garrett\\Sports\\intelligence\\vision\\data instead of resolving intelligence/vision/data relative to the worktree.",
+        "Positive note on Cosmos 3 firewall & log timestamps: w5-vision-tests.log (mtime 2026-12-01T23:55:56.240711Z > run_started_at, 2 passed in 2.89s) and skeletrack_v2_trackeval_2026_12_01.json (mtime 2026-12-01T23:55:51.714693Z) are fresh; vision/stress_sim/cosmos3_weather_occlusion_runner.py enforces ALLOW_PUBLIC_BROADCAST=False, REAL_FOOTAGE_DOCTRINE_ISOLATED=True, and RealFootageFirewallError (verified in tests/vision/test_cosmos3_stress_sim.py, with zero leaks in apps/web, apps/mobile, workers/twitter-bot, or scripts/media), though its stress curve (L57-61) is a synthetic math formula rather than live Cosmos 3 / SkeleTrack execution."
+      ],
+      "evidence_checked": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/run-lock.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w5-vision-tests.log",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/intelligence/vision/trackeval_benchmark.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/intelligence/vision/skeletrack_v2.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/intelligence/vision/skeletrack_bdb_validation.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/vision/test_trackeval_benchmark.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/benchmarks/skeletrack_v2_trackeval_2026_12_01.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/vision/stress_sim/cosmos3_weather_occlusion_runner.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/vision/stress_sim/README.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/vision/test_cosmos3_stress_sim.py",
+        "C:/Users/Garrett/.gemini/config/skills/verification-loop/SKILL.md"
+      ]
+    }
+  ]
+}

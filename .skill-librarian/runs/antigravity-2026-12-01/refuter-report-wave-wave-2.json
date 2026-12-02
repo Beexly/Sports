@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "run_id": "antigravity-2026-12-01",
+  "wave_id": "wave-2",
+  "generated_at": "2026-12-01T23:22:52.501903Z",
+  "refuter_model": "antigravity-research-subagent",
+  "builder_narrative_excluded": true,
+  "verdicts": [
+    {
+      "step_id": "w2-s01",
+      "verdict": "refuted",
+      "counter_evidence": "1) Headroom proxy (:8787) is not deployed or running: 127.0.0.1:8787 TCP probe is CLOSED, headroom is not installed in active Python (headroom_pkg: None), and .skill-librarian/runs/antigravity-2026-12-01/evidence/w2-router-tests.log:24-25 records headroom_proxy_live: false and compression_mode: deterministic_columnar_json_compaction. Moreover, scripts/ops/headroom_compress_bench.py:19-81 never sends payloads to http://127.0.0.1:8787 even if live\u2014benchmark_json_files() only probes /health and unconditionally runs local Python compact_json_payload(). 2) Weakened test assertions: tests/ops/test_validate_router_config.py:38-54 (test_headroom_json_compaction_saves_bytes_and_preserves_rows) never asserts that rows or keys are preserved in the compacted output (only files_benchmarked==1, compressed<raw, reduction>20%), and lines 18,29 pass online_ids=None so pytest skips live NIM checks. 3) Config not deployed into any runtime router: git grep gse_model_router_config across both Sports-worktrees/antigravity-full-rollout-2026-12-01 and OmniRoute-wt-antigravity matches zero runtime callers outside validate_router_config.py, test_validate_router_config.py, and docs/strategy/HANDOFF.md (Sports config has 148 lines vs OmniRoute 141 lines). 4) .agents/skills/coding-agent/SKILL.md:21 Completion Criteria fail: node scripts/agent-eval/run.mjs exited 1 (38/53 passed, 15 failed) and node scripts/guardrails/run-all.mjs exited 1 (22/39 passed, 17 failed).",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/coding-agent/SKILL.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/config/gse_model_router_config.yaml",
+        "C:/Users/Garrett/OmniRoute-wt-antigravity/config/gse_model_router_config.yaml",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/ops/validate_router_config.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/ops/headroom_compress_bench.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/ops/test_validate_router_config.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w2-router-tests.log"
+      ]
+    },
+    {
+      "step_id": "w2-s02",
+      "verdict": "refuted",
+      "counter_evidence": "1) Stale deployed script mtimes predate run-lock.json:4 run_started_at (2026-12-01T22:49:37.294277Z) by >4h: Sports scripts/ops/gse_slack_hitl_gate.py (2026-12-01T18:38:04.0549911Z), Sports scripts/ops/gse_valen_qa_gates.py (2026-12-01T18:38:01.8303524Z), agent-bus/hitl/gse_slack_hitl_gate.py (2026-12-01T18:38:04.0549911Z), and agent-bus/gates/gse_valen_qa_gates.py (2026-12-01T18:38:01.8303524Z). 2) Missing evidence logs & mocked/untested paths: .skill-librarian/runs/antigravity-2026-12-01/evidence/w2-hitl-valen-tests.log:1-18 records only the Sports worktree pytest run, omitting any log for agent-bus pytest (agent-bus/hitl/test_gse_slack_hitl_gate.py, agent-bus/gates/test_gse_valen_qa_gates.py) and any --dry-run CLI execution (gse_slack_hitl_gate.py:115-129 main() is never invoked in tests). tests/ops/test_gse_valen_qa_gates.py:85-106 monkeypatches valen.urllib.request.urlopen with _fake_urlopen while 127.0.0.1:8000 is CLOSED, and tests/ops/test_gse_slack_hitl_gate.py never tests non-dry-run Telegram POST (gse_slack_hitl_gate.py:93-108). Both gate modules have zero non-test callers in Sports or agent-bus. 3) .agents/skills/deploy-readiness/SKILL.md:13-29 Verification Sequence & Completion Criteria fail: node scripts/guardrails/run-all.mjs exited 1 (22/39), node scripts/eval-contracts.mjs exited 1 (ENOENT docs/ops/evals), and node scripts/agent-eval/run.mjs exited 1 (38/53).",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/deploy-readiness/SKILL.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/ops/gse_slack_hitl_gate.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/ops/gse_valen_qa_gates.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/ops/test_gse_slack_hitl_gate.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/ops/test_gse_valen_qa_gates.py",
+        "C:/Users/Garrett/agent-bus/hitl/gse_slack_hitl_gate.py",
+        "C:/Users/Garrett/agent-bus/gates/gse_valen_qa_gates.py",
+        "C:/Users/Garrett/agent-bus/hitl/test_gse_slack_hitl_gate.py",
+        "C:/Users/Garrett/agent-bus/gates/test_gse_valen_qa_gates.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w2-hitl-valen-tests.log"
+      ]
+    },
+    {
+      "step_id": "w2-s03",
+      "verdict": "refuted",
+      "counter_evidence": "1) Exact locked contract command fails: executing wave-contract.json:89 / run-lock.json:103 command (`node C:/Users/Garrett/agent-bus/mcp/smoke-stdio.mjs`) inside C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01 exited 1 with `ERR timeout initialize`. In C:/Users/Garrett/agent-bus/mcp/smoke-stdio.mjs:2,5, cwd defaults to process.argv[2] (undefined when omitted as in wave-contract.json), dist/index.js does not exist in cwd, and child exit/stderr is ignored until the 60s rpc timeout rejects; w2-sports-leader-mcp.log therefore could not be produced by the contract command without an undocumented external path argument. 2) Broken MCP wiring & missing config: C:/Users/Garrett/agent-bus/mcp/sports-leader.mcp.json:6 specifies `../sports-leader-mcp/dist/index.js`, which resolves to nonexistent paths from agent-bus, agent-bus/mcp, and the Sports worktree (actual checkout is at C:/Users/Garrett/gse-tier1/sports-leader-mcp/dist/index.js); C:/Users/Garrett/agent-bus/.mcp.json does not exist and Sports worktree .mcp.json has no sports-leader entry. 3) Stale pre-run mtimes (< 2026-12-01T22:49:37.294277Z): agent-bus/mcp/sports-leader.mcp.json (2026-12-01T18:27:46.1622193Z), agent-bus/mcp/README.md (2026-12-01T18:27:46.2568628Z), and C:/Users/Garrett/gse-tier1/sports-leader-mcp (2026-12-01T18:22:51.0124700Z). 4) .agents/skills/coding-agent/SKILL.md:21 Completion Criteria (npm run agent:eval and npm run guardrails exit 0) fail with exit code 1.",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/coding-agent/SKILL.md",
+        "C:/Users/Garrett/agent-bus/mcp/smoke-stdio.mjs",
+        "C:/Users/Garrett/agent-bus/mcp/sports-leader.mcp.json",
+        "C:/Users/Garrett/agent-bus/mcp/README.md",
+        "C:/Users/Garrett/gse-tier1/sports-leader-mcp/package.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.mcp.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w2-sports-leader-mcp.log"
+      ]
+    }
+  ]
+}

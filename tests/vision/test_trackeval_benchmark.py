@@ -19,8 +19,9 @@ def test_skeletrack_architecture_and_trackeval_metrics(tmp_path: pathlib.Path) -
     rep = tb.run_benchmark(out_json=out)
     assert out.exists()
     data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["homography_roundtrip_err_m"] < 0.01
     assert len(data["plays"]) >= 2
     for fname, metrics in data["plays"].items():
-        assert metrics["HOTA"] > 0.70, f"low HOTA on {fname}: {metrics}"
-        assert metrics["MOTA"] > 0.70
-        assert metrics["IDF1"] > 0.70
+        assert metrics["HOTA"] > 0.90, f"low HOTA on {fname}: {metrics}"
+        assert metrics["MOTA"] > 0.90
+        assert metrics["IDF1"] > 0.90

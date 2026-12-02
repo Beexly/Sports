@@ -48,13 +48,27 @@ export interface StadiumWeatherEnsemble {
 
 export type WeatherFetcher = (url: string, init?: RequestInit) => Promise<Response>;
 
+function linearQuantile(sorted: readonly number[], q: number): number {
+  if (sorted.length === 1) {
+    return sorted[0];
+  }
+  const pos = q * (sorted.length - 1);
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  const val = sorted[lo] + (pos - lo) * (sorted[hi] - sorted[lo]);
+  return Number(val.toFixed(3));
+}
+
 function quantiles(values: readonly number[]): WeatherEnsembleQuantiles {
   const arr = [...values].sort((a, b) => a - b);
   if (arr.length === 0) {
     throw new Error("Ensemble values cannot be empty");
   }
-  const q = (frac: number) => Number(arr[Math.min(arr.length - 1, Math.max(0, Math.floor(frac * (arr.length - 1))))].toFixed(3));
-  return { p10: q(0.1), p50: q(0.5), p90: q(0.9) };
+  return {
+    p10: linearQuantile(arr, 0.1),
+    p50: linearQuantile(arr, 0.5),
+    p90: linearQuantile(arr, 0.9),
+  };
 }
 
 export function findOutdoorVenue(team: string): NflVenue {
