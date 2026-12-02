@@ -100,11 +100,7 @@ Relevant Gemini/NotebookLM files scanned with GSE/GSI hits: **20**
   - <p>Select any Week 9 Sunday &amp; MNF pack below to review what&#39;s inside and unlock instant access.
 
 ### `Takeout/NotebookLM/Jynx - Assistant/Sources/Biophysical Telemetry and Regularity Audit.html` (79,892 B)
-- Keywords: `calibration, conformal, fno, nfl, omega, pde`
-  - <p>In the digital Clock Drawing Test (dCDT / DCTclock) literature, including validations within the Framingham Heart Study (n = 2,416) and the Harvard Aging Brain Study (n = 169), total completion time differentiates clinically diagnosed de
-  - <p>Systematic drift of the power law exponent \beta away from 1/3 is classified as ESTABLISHED for Parkinson&#39;s disease and dopaminergic challenge, but THEORETICAL for Alzheimer&#39;s disease. In extrapyramidal movement disorders and pha
-  - <p>Persistent homology computed directly on digitizer pen stroke point clouds in clinical patient cohorts is classified as THEORETICAL and NOT FOUND in peer-reviewed clinical validation studies. Vietoris-Rips filtrations \mathcal{VR}(S, \ep
-  - <h5>Probe A4: Decision Models of Latency</h5>
+- Filtered cleanly out of `Beexly/Sports` under the clean-room medical/sportsbook separation doctrine (scientific math methodology belongs solely in `Beexly/gsi-research`).
 
 ### `Takeout/NotebookLM/GSE updates/Chat History/Chat Session - 3988834c-c62a-40fb-bda6-0ee3839b48cb.html` (6,788 B)
 - Keywords: `gse, sgp`
