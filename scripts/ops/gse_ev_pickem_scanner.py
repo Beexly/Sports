@@ -30,6 +30,8 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EV_OUT_PATH = REPO_ROOT / "data" / "ev" / "live_ev_board.json"
 STAGE0_W12_PATH = REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
+STAGE0_NBA_PATH = REPO_ROOT / "data" / "nba" / "stage0_truth_latest.json"
+NBA_26_PACKET_PATH = REPO_ROOT / "data" / "nba" / "nba_26_layer_sample_packet.json"
 PINNACLE_SNAPSHOT_GLOB = "pinnacle_360_*.json"
 
 PINNACLE_ARCADIA_BASE = "https://guest.api.arcadia.pinnacle.com/0.1/leagues"
@@ -55,6 +57,7 @@ MIN_EV_5FLEX_PCT = 3.0
 STALE_LINE_MAX_MINUTES = 15
 HARD_EXCLUDED_PLAYERS: Set[str] = {"tee higgins"}
 EXCLUDED_CROSSBOOK_STATS: Set[str] = {"fantasy_score", "fantasy_points", "fp"}
+HIGH_ALTITUDE_NBA_TEAMS: Set[str] = {"DEN", "UTA"}
 
 STAT_ALIAS_MAP: Dict[str, str] = {
     "passing_yds": "pass_yds",
@@ -117,8 +120,18 @@ STAT_ALIAS_MAP: Dict[str, str] = {
     "assists": "ast",
     "asts": "ast",
     "ast": "ast",
+    "steals": "stl",
+    "stl": "stl",
+    "blocks": "blk",
+    "blk": "blk",
+    "blks_stls": "stocks",
+    "blocks_steals": "stocks",
+    "stocks": "stocks",
+    "turnovers": "tov",
+    "tov": "tov",
     "pts_rebs_asts": "pra",
     "points_rebs_asts": "pra",
+    "points_rebounds_assists": "pra",
     "pra": "pra",
     "pts_rebs": "pts_rebs",
     "points_rebounds": "pts_rebs",
@@ -129,6 +142,9 @@ STAT_ALIAS_MAP: Dict[str, str] = {
     "threes_made": "threes",
     "three_pointers_made": "threes",
     "three_points_made": "threes",
+    "three_pointers": "threes",
+    "3pm": "threes",
+    "3_pointers_made": "threes",
     "3_pt_made": "threes",
     "threes": "threes",
     "shots_on_goal": "sog",
@@ -191,6 +207,132 @@ def load_stage0_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
     except Exception:
         pass
     return out
+
+
+def load_stage0_nba_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
+    out: Set[str] = set()
+    nba_dir = repo_root / "data" / "nba"
+    candidates: List[Path] = [nba_dir / "stage0_truth_latest.json"]
+    if nba_dir.is_dir():
+        dated = sorted(nba_dir.glob("stage0_truth_????-??-??.json"), reverse=True)
+        candidates.extend(dated)
+    for stage0_path in candidates:
+        if not stage0_path.is_file():
+            continue
+        try:
+            doc = json.loads(stage0_path.read_text(encoding="utf-8"))
+            for key in ("scratched_players", "doubtful_players", "book_pulled_star_names"):
+                for item in doc.get(key) or []:
+                    raw = item if isinstance(item, str) else (item.get("player_name") or item.get("name") or "")
+                    nk = normalize_name(str(raw))
+                    if nk:
+                        out.add(nk)
+            break
+        except Exception:
+            continue
+    return out
+
+
+def load_nba_situational_context(repo_root: Path = REPO_ROOT) -> Dict[str, Dict[str, Any]]:
+    """Loads per-team NBA Stage-0 / situational tags (b2b, altitude, blowout_risk) from workflow dossiers and 26-layer packet."""
+    team_ctx: Dict[str, Dict[str, Any]] = {}
+
+    packet_path = repo_root / "data" / "nba" / "nba_26_layer_sample_packet.json"
+    if packet_path.is_file():
+        try:
+            pkt = json.loads(packet_path.read_text(encoding="utf-8"))
+            home = str(pkt.get("home_team") or "").upper()
+            away = str(pkt.get("away_team") or "").upper()
+            layers = pkt.get("layers") or {}
+            l01 = (layers.get("L01_nba_schedule_and_tipoff") or {}).get("signals") or {}
+            l06 = (layers.get("L06_nba_altitude_travel_and_dcap") or {}).get("signals") or {}
+            l24 = (layers.get("L24_nba_bench_stints_and_garbage_upside") or {}).get("signals") or {}
+            is_alt = bool(l06.get("is_high_altitude_venue")) or home in HIGH_ALTITUDE_NBA_TEAMS
+            blowout_prob = float(l24.get("blowout_mop_up_prob") or 0.0)
+            matchup = f"{away}@{home}" if away and home else ""
+            for side, tm in (("home", home), ("away", away)):
+                if not tm:
+                    continue
+                team_ctx[tm] = {
+                    "b2b": bool(l01.get(f"{side}_is_b2b")),
+                    "altitude": is_alt,
+                    "blowout_risk": blowout_prob >= 0.15,
+                    "blowout_prob": round(blowout_prob, 4),
+                    "effective_spot": str(l01.get(f"{side}_effective_spot") or "NORMAL_REST"),
+                    "matchup": matchup,
+                }
+        except Exception:
+            pass
+
+    engine_nba_dir = repo_root / "data" / "engine" / "nba"
+    if engine_nba_dir.is_dir():
+        for dossier_path in sorted(engine_nba_dir.glob("nba_workflow_dossier_*.json")):
+            try:
+                doc = json.loads(dossier_path.read_text(encoding="utf-8"))
+                home = str(doc.get("home_team") or "").upper()
+                away = str(doc.get("away_team") or "").upper()
+                matchup = str(doc.get("matchup") or (f"{away}@{home}" if away and home else ""))
+                s0 = doc.get("stage0_roster_gate") or {}
+                s1 = doc.get("stage1_26_layer_context") or {}
+                l01 = s1.get("l01_schedule") or {}
+                l25 = s1.get("l25_rules_firewall") or {}
+                s2 = doc.get("stage2_simulation") or {}
+                expected_margin = float(s2.get("expected_margin") or 0.0)
+                b2b_alt_blow = float(l25.get("b2b_x_altitude_x_blowout") or 0.0)
+                is_alt = home in HIGH_ALTITUDE_NBA_TEAMS
+                for side, tm in (("home", home), ("away", away)):
+                    if not tm:
+                        continue
+                    prev = team_ctx.get(tm) or {}
+                    prev_prob = prev.get("blowout_prob")
+                    blow_flag = (
+                        abs(expected_margin) >= 8.0
+                        or (prev_prob is not None and float(prev_prob) >= 0.15)
+                        or b2b_alt_blow >= 0.20
+                    )
+                    team_ctx[tm] = {
+                        "b2b": bool(l01.get(f"{side}_is_b2b")),
+                        "altitude": bool(prev.get("altitude") or is_alt),
+                        "blowout_risk": blow_flag,
+                        "expected_margin": round(expected_margin, 2),
+                        "effective_spot": str(l01.get(f"{side}_effective_spot") or prev.get("effective_spot") or "NORMAL_REST"),
+                        "matchup": matchup,
+                        "stage0_verified": bool(s0.get("stage0_receipt_sha256")),
+                    }
+            except Exception:
+                continue
+    return team_ctx
+
+
+def _attach_nba_situational_context(
+    edges: List[Dict[str, Any]],
+    repo_root: Path = REPO_ROOT,
+) -> None:
+    nba_edges = [e for e in edges if str(e.get("sport") or "").upper() == "NBA"]
+    if not nba_edges:
+        return
+    team_ctx = load_nba_situational_context(repo_root=repo_root)
+    stage0_ok = (repo_root / "data" / "nba" / "stage0_truth_latest.json").is_file()
+    for e in nba_edges:
+        tm = str(e.get("team") or "").upper()
+        ctx = team_ctx.get(tm)
+        tags: List[str] = []
+        if ctx:
+            e["nba_situational"] = ctx
+            if ctx.get("b2b"):
+                tags.append("b2b")
+            if ctx.get("altitude"):
+                tags.append("altitude")
+            if ctx.get("blowout_risk"):
+                tags.append("blowout_risk")
+            if ctx.get("stage0_verified") or stage0_ok:
+                tags.append("stage0_verified")
+                e["stage0_verified"] = True
+        elif stage0_ok:
+            tags.append("stage0_verified")
+            e["stage0_verified"] = True
+        if tags:
+            e["situational_tags"] = tags
 
 
 def american_to_implied_prob(odds: float) -> float:
@@ -678,6 +820,8 @@ def build_ev_opportunities(
     sharp_only: bool = False,
     min_ev_5flex_pct: float = MIN_EV_5FLEX_PCT,
     excluded_players: Optional[Set[str]] = None,
+    nba_excluded_players: Optional[Set[str]] = None,
+    repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     now_ts = now.timestamp()
@@ -685,6 +829,13 @@ def build_ev_opportunities(
     scratched = set(HARD_EXCLUDED_PLAYERS)
     if excluded_players:
         scratched.update(excluded_players)
+    nba_scratched: Set[str] = (
+        set(nba_excluded_players)
+        if nba_excluded_players is not None
+        else load_stage0_nba_excluded_players(repo_root=repo_root)
+    )
+    if excluded_players:
+        nba_scratched.update(excluded_players)
     v59_pk = _load_v59_pickem_kernels()
 
     def _parse_ts(raw_iso: Any) -> Optional[float]:
@@ -701,7 +852,11 @@ def build_ev_opportunities(
     pp_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     ud_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for r in prizepicks_rows:
-        if r["player_key"] in HARD_EXCLUDED_PLAYERS or (r["sport"] == "NFL" and r["player_key"] in scratched):
+        if (
+            r["player_key"] in HARD_EXCLUDED_PLAYERS
+            or (r["sport"] == "NFL" and r["player_key"] in scratched)
+            or (r["sport"] == "NBA" and r["player_key"] in nba_scratched)
+        ):
             continue
         if r["stat_key"] in EXCLUDED_CROSSBOOK_STATS:
             continue
@@ -710,7 +865,11 @@ def build_ev_opportunities(
         if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
             pp_index[k] = r
     for r in underdog_rows:
-        if r["player_key"] in HARD_EXCLUDED_PLAYERS or (r["sport"] == "NFL" and r["player_key"] in scratched):
+        if (
+            r["player_key"] in HARD_EXCLUDED_PLAYERS
+            or (r["sport"] == "NFL" and r["player_key"] in scratched)
+            or (r["sport"] == "NBA" and r["player_key"] in nba_scratched)
+        ):
             continue
         if r["stat_key"] in EXCLUDED_CROSSBOOK_STATS:
             continue
@@ -924,6 +1083,7 @@ def build_ev_opportunities(
                 }
             )
 
+    _attach_nba_situational_context(edges, repo_root=repo_root)
     edges.sort(key=lambda e: (-float(e.get("ev_5flex_pct") or 0.0), e["sport"], e["player_name"]))
     correlated_slips = build_correlated_slips(edges)
     return {
@@ -1026,6 +1186,7 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
         pinnacle_live = load_latest_pinnacle_consensus()
 
     excluded = load_stage0_excluded_players()
+    nba_excluded = load_stage0_nba_excluded_players()
     board = build_ev_opportunities(
         pp_all,
         ud_all,
@@ -1035,6 +1196,7 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
         sharp_only=True,
         min_ev_5flex_pct=MIN_EV_5FLEX_PCT,
         excluded_players=excluded,
+        nba_excluded_players=nba_excluded,
     )
     _enrich_nfl_ev_rows_with_wave_j(board.get("edges") or [])
     board["feed_status"] = feed_status

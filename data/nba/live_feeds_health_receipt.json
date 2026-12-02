@@ -1,0 +1,314 @@
+{
+  "generated_at_utc": "2026-12-02T22:42:16Z",
+  "oddsApiRequired": false,
+  "zero_cdn_or_stats_nba_hard_deps": true,
+  "total_latency_ms": 20143.07,
+  "sources_checked": 18,
+  "sources_http_200": 18,
+  "sources_failed": [],
+  "source_families_total": 10,
+  "source_families_healthy": 10,
+  "source_families": {
+    "1_pbpstats": {
+      "status": "ok",
+      "http_200_endpoints": 5,
+      "total_endpoints": 5,
+      "total_rows": 4405,
+      "endpoints": [
+        "pbpstats_totals_player",
+        "pbpstats_totals_team",
+        "pbpstats_assist_combos",
+        "pbpstats_wowy",
+        "pbpstats_games"
+      ]
+    },
+    "2_official_referees": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 11,
+      "endpoints": [
+        "official_referees"
+      ]
+    },
+    "3_official_injury_pdf": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 120,
+      "endpoints": [
+        "official_injury_pdf"
+      ]
+    },
+    "4_espn_nba": {
+      "status": "ok",
+      "http_200_endpoints": 5,
+      "total_endpoints": 5,
+      "total_rows": 135,
+      "endpoints": [
+        "espn_scoreboard",
+        "espn_injuries",
+        "espn_summary",
+        "espn_core_events",
+        "espn_core_odds"
+      ]
+    },
+    "5_pinnacle_nba": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 1414,
+      "endpoints": [
+        "pinnacle_nba"
+      ]
+    },
+    "6_prizepicks_nba": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 9512,
+      "endpoints": [
+        "prizepicks_nba"
+      ]
+    },
+    "7_underdog_nba": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 1301,
+      "endpoints": [
+        "underdog_nba"
+      ]
+    },
+    "8_dk_nba_contests": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 3439,
+      "endpoints": [
+        "dk_nba_contests"
+      ]
+    },
+    "9_bbr_per_game": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 491,
+      "endpoints": [
+        "bbr_per_game"
+      ]
+    },
+    "10_sdv_live_season": {
+      "status": "ok",
+      "http_200_endpoints": 1,
+      "total_endpoints": 1,
+      "total_rows": 10716,
+      "endpoints": [
+        "sdv_live_season"
+      ]
+    }
+  },
+  "summary_counts": {
+    "pbpstats_players": 485,
+    "pbpstats_teams": 30,
+    "pbpstats_assist_combos": 3575,
+    "pbpstats_wowy": 4,
+    "pbpstats_games": 311,
+    "official_referees": 11,
+    "official_injury_pdf_records": 120,
+    "espn_scoreboard_events": 11,
+    "espn_injuries": 111,
+    "espn_core_events": 11,
+    "espn_core_odds_rows": 1,
+    "pinnacle_game_markets": 1012,
+    "pinnacle_player_props": 402,
+    "prizepicks_projections": 9512,
+    "underdog_lines": 1301,
+    "dk_contests": 3439,
+    "bbr_per_game": 491,
+    "sdv_player_boxscore_rows": 8205
+  },
+  "sources": {
+    "pbpstats_totals_player": {
+      "source": "pbpstats_totals_player",
+      "http_status": 200,
+      "row_count": 485,
+      "latency_ms": 3957.17,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:00Z"
+    },
+    "pbpstats_totals_team": {
+      "source": "pbpstats_totals_team",
+      "http_status": 200,
+      "row_count": 30,
+      "latency_ms": 638.06,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:00Z"
+    },
+    "pbpstats_assist_combos": {
+      "source": "pbpstats_assist_combos",
+      "http_status": 200,
+      "row_count": 3575,
+      "latency_ms": 2823.04,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:03Z"
+    },
+    "pbpstats_games": {
+      "source": "pbpstats_games",
+      "http_status": 200,
+      "row_count": 311,
+      "latency_ms": 1746.79,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:05Z"
+    },
+    "pbpstats_wowy": {
+      "source": "pbpstats_wowy",
+      "http_status": 200,
+      "row_count": 4,
+      "latency_ms": 851.08,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:06Z"
+    },
+    "official_referees": {
+      "source": "official_referees",
+      "http_status": 200,
+      "row_count": 11,
+      "latency_ms": 229.85,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:06Z"
+    },
+    "official_injury_pdf": {
+      "source": "official_injury_pdf",
+      "http_status": 200,
+      "row_count": 120,
+      "latency_ms": 649.88,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:07Z"
+    },
+    "espn_scoreboard": {
+      "source": "espn_scoreboard",
+      "http_status": 200,
+      "row_count": 11,
+      "latency_ms": 145.74,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:07Z"
+    },
+    "espn_injuries": {
+      "source": "espn_injuries",
+      "http_status": 200,
+      "row_count": 111,
+      "latency_ms": 102.08,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:07Z"
+    },
+    "espn_core_events": {
+      "source": "espn_core_events",
+      "http_status": 200,
+      "row_count": 11,
+      "latency_ms": 250.09,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:08Z"
+    },
+    "espn_summary": {
+      "source": "espn_summary",
+      "http_status": 200,
+      "row_count": 1,
+      "latency_ms": 115.92,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:08Z"
+    },
+    "espn_core_odds": {
+      "source": "espn_core_odds",
+      "http_status": 200,
+      "row_count": 1,
+      "latency_ms": 158.66,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:08Z"
+    },
+    "pinnacle_nba": {
+      "source": "pinnacle_nba",
+      "http_status": 200,
+      "row_count": 1414,
+      "latency_ms": 261.44,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:08Z"
+    },
+    "prizepicks_nba": {
+      "source": "prizepicks_nba",
+      "http_status": 200,
+      "row_count": 9512,
+      "latency_ms": 280.43,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:10Z"
+    },
+    "underdog_nba": {
+      "source": "underdog_nba",
+      "http_status": 200,
+      "row_count": 1301,
+      "latency_ms": 1661.32,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:12Z"
+    },
+    "dk_nba_contests": {
+      "source": "dk_nba_contests",
+      "http_status": 200,
+      "row_count": 3439,
+      "latency_ms": 622.09,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:13Z"
+    },
+    "bbr_per_game": {
+      "source": "bbr_per_game",
+      "http_status": 200,
+      "row_count": 491,
+      "latency_ms": 280.53,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:15Z",
+      "transport": "curl_http2"
+    },
+    "sdv_live_season": {
+      "source": "sdv_live_season",
+      "http_status": 200,
+      "row_count": 10716,
+      "latency_ms": 1055.39,
+      "cached": false,
+      "status": "ok",
+      "error": null,
+      "updated_at_utc": "2026-12-02T22:42:16Z"
+    }
+  }
+}

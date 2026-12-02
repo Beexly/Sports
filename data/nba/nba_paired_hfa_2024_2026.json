@@ -1,0 +1,390 @@
+{
+  "schema_version": "wiring_order_v2_nba_demand_and_hfa_v1",
+  "generated_utc": "2026-12-02T19:48:13.818132+00:00",
+  "refit_cadence": "seasonal_gate_and_roster_continuity_plus_weekly_paired_hfa_update",
+  "weekly_cycle_layer": "all_layers_nba_pre_build_estimation_stack",
+  "home_breakeven_margin": {
+    "kvam_sokol_unreported_n_anchor": 21.33,
+    "reestimated_modern_paired_margin": 7.4438,
+    "reestimated_single_venue_hfa": 1.6359,
+    "paired_margin_hfa_pts": 1.6722,
+    "paired_margin_hfa_se_pts": 0.2825,
+    "naive_unshrunk_half_breakeven": 3.7219,
+    "pair_sample_n": 1185
+  },
+  "price_of_win_team": 83085.45,
+  "continuity_2yr": 0.71,
+  "capacity_flag_definition": "game_level_sellout_count_out_of_41_home_games_with_dual_sensitivity",
+  "form_test_statistic": {
+    "zarembka_ln": 8.5151,
+    "zarembka_log10": 3.698,
+    "paper_reported": 3.74,
+    "chi2_crit_5pct": 3.8415,
+    "level_cleared": "10_pct_only_fails_5_pct"
+  },
+  "road_draw_status": "UNMEASURED_REQUIRES_GAME_LEVEL_ESTIMATION",
+  "zarembka_box_cox_gate": {
+    "n_obs": 108,
+    "rss_linear_scaled": 4.25,
+    "rss_log_scaled": 3.63,
+    "zarembka_ln_statistic": 8.5151,
+    "zarembka_log10_statistic": 3.698,
+    "paper_reported_statistic": 3.74,
+    "chi2_df1_crit_5pct": 3.8415,
+    "chi2_df1_crit_10pct": 2.7055,
+    "p_value_at_evaluated_stat": 0.05312,
+    "clears_5pct_cutoff": false,
+    "clears_10pct_cutoff": true,
+    "significance_level_cleared": "10_pct_only_fails_5_pct",
+    "log_form_nulls_raw_year_trend_warning": true,
+    "sd_exceeds_mean_log_or_twopart_flags": [
+      "WCHM20",
+      "POP_millions"
+    ]
+  },
+  "scully_two_module_valuation": {
+    "price_of_win_team": 83085.45,
+    "paper_sample_mean_anchor_usd": 83034.38,
+    "gate_revenue_usd": 20130000.0,
+    "team_wins": 41.43,
+    "wins_elasticity": 0.171,
+    "star_votes_elasticity": 0.01,
+    "on_court_vs_star_elasticity_ratio": 17.1,
+    "marginal_revenue_per_all_star_vote_usd": 0.3076,
+    "votes_equivalent_to_one_win": 270104.0,
+    "era_stamp": "1992_1996_berri_schmidt_brook_anchor_reestimate_required_for_2026",
+    "censored_attendance_rejected": true
+  },
+  "paired_home_and_home_hfa": {
+    "kvam_sokol_paper_anchor": {
+      "beta0": -0.6228,
+      "beta1": 0.0292,
+      "home_breakeven_margin": 21.33,
+      "implied_single_venue_edge": 10.66,
+      "reported_sample_n": null,
+      "squeeze_overclaim_5_guard": "Kvam-Sokol printed no sample size N; never import 10.7 as a fixed NBA/NFL constant."
+    },
+    "modern_paired_reestimation": {
+      "pair_sample_n": 1185,
+      "beta0_intercept": -0.27034,
+      "beta1_margin_slope": 0.03632,
+      "home_breakeven_margin": 7.4438,
+      "naive_unshrunk_half_breakeven": 3.7219,
+      "implied_single_venue_hfa": 1.6359,
+      "paired_margin_team_strength_free_hfa_pts": 1.6722,
+      "paired_margin_hfa_se_pts": 0.2825,
+      "paired_linear_regression_slope_lambda_hat": 0.28167,
+      "empirical_bayes_hfa": {
+        "pair_sample_n": 1185,
+        "paired_margin_team_strength_free_hfa_pts": 1.6722,
+        "paired_margin_hfa_se_pts": 0.2825,
+        "paired_linear_regression_slope_lambda_hat": 0.28167,
+        "paired_linear_intercept_alpha_hat": -2.36167,
+        "linear_intercept_implied_single_venue_hfa_pts": 1.8427,
+        "kvam_sokol_breakeven_margin_pts": 7.4438,
+        "naive_unshrunk_half_breakeven_pts": 3.7219,
+        "shrinkage_factor_lambda_over_1_plus_lambda": 0.21977,
+        "shrinkage_corrected_kvam_sokol_single_venue_hfa_pts": 1.6359,
+        "prior_team_hfa_sd_pts": 0.75,
+        "team_empirical_bayes_hfa": {
+          "ATL": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 0.1667,
+            "se_pts": 1.0674,
+            "shrinkage_weight": 0.3305,
+            "empirical_bayes_hfa_pts": 1.1745
+          },
+          "BKN": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 0.7564,
+            "se_pts": 1.2138,
+            "shrinkage_weight": 0.2763,
+            "empirical_bayes_hfa_pts": 1.4191
+          },
+          "BOS": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": -0.0385,
+            "se_pts": 1.1826,
+            "shrinkage_weight": 0.2868,
+            "empirical_bayes_hfa_pts": 1.1815
+          },
+          "CHA": {
+            "n_paired_games": 82,
+            "raw_paired_hfa_pts": 1.0244,
+            "se_pts": 1.1325,
+            "shrinkage_weight": 0.3049,
+            "empirical_bayes_hfa_pts": 1.4747
+          },
+          "CHI": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 0.7063,
+            "se_pts": 1.2464,
+            "shrinkage_weight": 0.2658,
+            "empirical_bayes_hfa_pts": 1.4154
+          },
+          "CLE": {
+            "n_paired_games": 82,
+            "raw_paired_hfa_pts": 1.6159,
+            "se_pts": 0.9653,
+            "shrinkage_weight": 0.3764,
+            "empirical_bayes_hfa_pts": 1.651
+          },
+          "DAL": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 3.4103,
+            "se_pts": 1.0371,
+            "shrinkage_weight": 0.3434,
+            "empirical_bayes_hfa_pts": 2.269
+          },
+          "DEN": {
+            "n_paired_games": 79,
+            "raw_paired_hfa_pts": 0.8291,
+            "se_pts": 1.0767,
+            "shrinkage_weight": 0.3267,
+            "empirical_bayes_hfa_pts": 1.3967
+          },
+          "DET": {
+            "n_paired_games": 79,
+            "raw_paired_hfa_pts": 0.1899,
+            "se_pts": 1.0333,
+            "shrinkage_weight": 0.3451,
+            "empirical_bayes_hfa_pts": 1.1607
+          },
+          "GS": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 1.5188,
+            "se_pts": 1.2655,
+            "shrinkage_weight": 0.2599,
+            "empirical_bayes_hfa_pts": 1.6323
+          },
+          "HOU": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 2.5769,
+            "se_pts": 1.0675,
+            "shrinkage_weight": 0.3305,
+            "empirical_bayes_hfa_pts": 1.9712
+          },
+          "IND": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 2.4875,
+            "se_pts": 1.0262,
+            "shrinkage_weight": 0.3482,
+            "empirical_bayes_hfa_pts": 1.956
+          },
+          "LAC": {
+            "n_paired_games": 77,
+            "raw_paired_hfa_pts": 3.039,
+            "se_pts": 1.089,
+            "shrinkage_weight": 0.3217,
+            "empirical_bayes_hfa_pts": 2.1119
+          },
+          "LAL": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 2.725,
+            "se_pts": 1.2091,
+            "shrinkage_weight": 0.2778,
+            "empirical_bayes_hfa_pts": 1.9647
+          },
+          "MEM": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 2.5812,
+            "se_pts": 1.0792,
+            "shrinkage_weight": 0.3257,
+            "empirical_bayes_hfa_pts": 1.9682
+          },
+          "MIA": {
+            "n_paired_games": 76,
+            "raw_paired_hfa_pts": 1.7171,
+            "se_pts": 1.1719,
+            "shrinkage_weight": 0.2906,
+            "empirical_bayes_hfa_pts": 1.6852
+          },
+          "MIL": {
+            "n_paired_games": 77,
+            "raw_paired_hfa_pts": 2.5455,
+            "se_pts": 1.0717,
+            "shrinkage_weight": 0.3287,
+            "empirical_bayes_hfa_pts": 1.9592
+          },
+          "MIN": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 0.9615,
+            "se_pts": 1.1306,
+            "shrinkage_weight": 0.3056,
+            "empirical_bayes_hfa_pts": 1.455
+          },
+          "NO": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 3.2372,
+            "se_pts": 0.9706,
+            "shrinkage_weight": 0.3739,
+            "empirical_bayes_hfa_pts": 2.2573
+          },
+          "NY": {
+            "n_paired_games": 79,
+            "raw_paired_hfa_pts": 2.8987,
+            "se_pts": 1.1189,
+            "shrinkage_weight": 0.31,
+            "empirical_bayes_hfa_pts": 2.0524
+          },
+          "OKC": {
+            "n_paired_games": 76,
+            "raw_paired_hfa_pts": 1.8684,
+            "se_pts": 0.9845,
+            "shrinkage_weight": 0.3672,
+            "empirical_bayes_hfa_pts": 1.7442
+          },
+          "ORL": {
+            "n_paired_games": 76,
+            "raw_paired_hfa_pts": 1.0395,
+            "se_pts": 0.808,
+            "shrinkage_weight": 0.4629,
+            "empirical_bayes_hfa_pts": 1.3793
+          },
+          "PHI": {
+            "n_paired_games": 83,
+            "raw_paired_hfa_pts": -0.3855,
+            "se_pts": 0.9736,
+            "shrinkage_weight": 0.3724,
+            "empirical_bayes_hfa_pts": 0.9058
+          },
+          "PHX": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 2.4125,
+            "se_pts": 1.1421,
+            "shrinkage_weight": 0.3013,
+            "empirical_bayes_hfa_pts": 1.8952
+          },
+          "POR": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 3.1923,
+            "se_pts": 1.2444,
+            "shrinkage_weight": 0.2664,
+            "empirical_bayes_hfa_pts": 2.0772
+          },
+          "SA": {
+            "n_paired_games": 78,
+            "raw_paired_hfa_pts": 1.7179,
+            "se_pts": 0.9795,
+            "shrinkage_weight": 0.3696,
+            "empirical_bayes_hfa_pts": 1.6891
+          },
+          "SAC": {
+            "n_paired_games": 80,
+            "raw_paired_hfa_pts": 2.0063,
+            "se_pts": 1.1124,
+            "shrinkage_weight": 0.3125,
+            "empirical_bayes_hfa_pts": 1.7766
+          },
+          "TOR": {
+            "n_paired_games": 79,
+            "raw_paired_hfa_pts": 1.2405,
+            "se_pts": 1.0436,
+            "shrinkage_weight": 0.3406,
+            "empirical_bayes_hfa_pts": 1.5251
+          },
+          "UTAH": {
+            "n_paired_games": 82,
+            "raw_paired_hfa_pts": 1.6707,
+            "se_pts": 1.2229,
+            "shrinkage_weight": 0.2733,
+            "empirical_bayes_hfa_pts": 1.6718
+          },
+          "WSH": {
+            "n_paired_games": 81,
+            "raw_paired_hfa_pts": 0.6296,
+            "se_pts": 0.9929,
+            "shrinkage_weight": 0.3633,
+            "empirical_bayes_hfa_pts": 1.2934
+          }
+        }
+      },
+      "home_winner_subset_x_gt_0": {
+        "pair_sample_n": 648,
+        "beta0_intercept": -0.27848,
+        "beta1_margin_slope": 0.04021,
+        "home_breakeven_margin": 6.9253,
+        "implied_single_venue_hfa": 3.4626
+      },
+      "by_season": {
+        "2024-25": {
+          "n_balanced_pairs": 570,
+          "home_breakeven_margin": 4.5128,
+          "paired_single_venue_hfa_pts": 1.5193,
+          "paired_single_venue_hfa_se": 0.389,
+          "shrinkage_corrected_single_venue_hfa_pts": 1.097
+        },
+        "2025-26": {
+          "n_balanced_pairs": 569,
+          "home_breakeven_margin": 10.7223,
+          "paired_single_venue_hfa_pts": 1.8453,
+          "paired_single_venue_hfa_se": 0.4224,
+          "shrinkage_corrected_single_venue_hfa_pts": 2.2261
+        },
+        "2026-27": {
+          "n_balanced_pairs": 46,
+          "home_breakeven_margin": 24.6824,
+          "paired_single_venue_hfa_pts": 1.4239,
+          "paired_single_venue_hfa_se": 1.5894,
+          "shrinkage_corrected_single_venue_hfa_pts": 1.5035
+        }
+      },
+      "source_dataset": "data/datasets/delivery22_2026_11_29/nba_games_and_paired_hfa_2024_2026.parquet",
+      "seasons_span": [
+        "2024-25",
+        "2026-27"
+      ],
+      "season_years_span": [
+        2025,
+        2027
+      ],
+      "statistical_thinking_ch12_6_fairness_cap_checked": true,
+      "followup_team_varying_source": "Harville & Smith (1994), The American Statistician 48(1)"
+    }
+  },
+  "capacity_flag_sensitivity": {
+    "rule": "game_level_sellout_count_out_of_41_home_games_with_dual_sensitivity",
+    "paper_discrepancy_documented": {
+      "text_full_season_43_of_108": 0.3981,
+      "table1_dcap_mean_37_of_108": 0.3426
+    },
+    "sample_strict_sellout_share": 0.4,
+    "sample_near_capacity_share": 0.6
+  },
+  "sage_2019_ch2_andreff_win_max_shrinkage": {
+    "competitive_wage_s": 1.0,
+    "lagrange_multiplier_lambda": 5.0,
+    "marginal_revenue_of_talent_rm_i": 0.8,
+    "rm_strictly_below_wage_s": true,
+    "overbid_wedge_1_over_lambda": 0.2,
+    "winners_curse_shrinkage_factor": 0.8,
+    "observed_bid": 42.0,
+    "shrunk_fair_talent_value": 33.6,
+    "equilibrium_conjecture_declared": "Nash_open_or_soft_cap_arms_race",
+    "rottenberg_invariance_holds": false
+  },
+  "rosenbaum_apm_reference_and_se_shrinkage": {
+    "omitted_reference_group": "replacement_11th_to_15th_rotation_bench_unit",
+    "prior_sd_tau": 2.6,
+    "players": [
+      {
+        "player": "Regular_All_NBA_Wing",
+        "minutes": 2650,
+        "raw_apm": 6.4,
+        "se": 2.2,
+        "shrinkage_weight": 0.5828,
+        "shrunk_apm": 3.73,
+        "low_minute_high_se_outlier": false
+      },
+      {
+        "player": "Low_Minute_Bench_Outlier",
+        "minutes": 310,
+        "raw_apm": 9.8,
+        "se": 5.8,
+        "shrinkage_weight": 0.1673,
+        "shrunk_apm": 1.64,
+        "low_minute_high_se_outlier": true
+      }
+    ]
+  }
+}

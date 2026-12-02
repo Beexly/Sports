@@ -1,0 +1,1199 @@
+{
+  "schema": "gse-nba-dk-dfs-verification-receipt-v1",
+  "generated_at_utc": "2026-12-02T20:38:54Z",
+  "aurori_scoring_audit": {
+    "exact_table1_dk_fpts": 71.75,
+    "buggy_p9_typo_dk_fpts": 61.0,
+    "delta_table1_minus_p9_typo": 10.75,
+    "double_double_triggered": true,
+    "triple_double_triggered": true,
+    "aurori_table1_weights": {
+      "pts": 1.0,
+      "fg3m": 0.5,
+      "reb": 1.25,
+      "ast": 1.5,
+      "stl": 2.0,
+      "blk": 2.0,
+      "tov": -0.5,
+      "dd_bonus": 1.5,
+      "td_bonus": 3.0
+    },
+    "typo_note": "Aurori Table 1 uses REB=1.25 and AST=1.5 (p.9 prose erroneously printed 0.5 and 1.25)."
+  },
+  "live_dk_lobby": {
+    "source": "draftkings_nba_lobby",
+    "fetched_at_utc": "2026-12-02T20:38:10Z",
+    "contests_count": 3470,
+    "draft_groups_count": 23,
+    "classic_draft_groups_sample": [
+      {
+        "draft_group_id": 157582,
+        "sport": "NBA",
+        "game_count": 9,
+        "contest_type_id": 70,
+        "start_date_utc": "2026-12-03T00:00:00.0000000Z",
+        "start_date_est": "2026-12-02T19:00:00.0000000",
+        "tag": "Featured"
+      },
+      {
+        "draft_group_id": 157730,
+        "sport": "NBA",
+        "game_count": 9,
+        "contest_type_id": 188,
+        "start_date_utc": "2026-12-03T00:00:00.0000000Z",
+        "start_date_est": "2026-12-02T19:00:00.0000000",
+        "tag": "Featured"
+      },
+      {
+        "draft_group_id": 157731,
+        "sport": "NBA",
+        "game_count": 9,
+        "contest_type_id": 73,
+        "start_date_utc": "2026-12-03T00:00:00.0000000Z",
+        "start_date_est": "2026-12-02T19:00:00.0000000",
+        "tag": "Featured"
+      },
+      {
+        "draft_group_id": 157732,
+        "sport": "NBA",
+        "game_count": 9,
+        "contest_type_id": 343,
+        "start_date_utc": "2026-12-03T00:00:00.0000000Z",
+        "start_date_est": "2026-12-02T19:00:00.0000000",
+        "tag": "Featured"
+      },
+      {
+        "draft_group_id": 157735,
+        "sport": "NBA",
+        "game_count": 6,
+        "contest_type_id": 70,
+        "start_date_utc": "2026-12-03T01:00:00.0000000Z",
+        "start_date_est": "2026-12-02T20:00:00.0000000",
+        "tag": ""
+      }
+    ],
+    "showdown_draft_groups_sample": [
+      {
+        "draft_group_id": 157733,
+        "sport": "NBA",
+        "game_count": 1,
+        "contest_type_id": 81,
+        "start_date_utc": "2026-12-03T00:00:00.0000000Z",
+        "start_date_est": "2026-12-02T19:00:00.0000000",
+        "tag": ""
+      },
+      {
+        "draft_group_id": 157734,
+        "sport": "NBA",
+        "game_count": 1,
+        "contest_type_id": 81,
+        "start_date_utc": "2026-12-03T00:30:00.0000000Z",
+        "start_date_est": "2026-12-02T19:30:00.0000000",
+        "tag": ""
+      },
+      {
+        "draft_group_id": 157738,
+        "sport": "NBA",
+        "game_count": 1,
+        "contest_type_id": 81,
+        "start_date_utc": "2026-12-03T03:30:00.0000000Z",
+        "start_date_est": "2026-12-02T22:30:00.0000000",
+        "tag": "Featured"
+      },
+      {
+        "draft_group_id": 157739,
+        "sport": "NBA",
+        "game_count": 1,
+        "contest_type_id": 193,
+        "start_date_utc": "2026-12-03T03:30:00.0000000Z",
+        "start_date_est": "2026-12-02T22:30:00.0000000",
+        "tag": "Featured"
+      },
+      {
+        "draft_group_id": 157740,
+        "sport": "NBA",
+        "game_count": 1,
+        "contest_type_id": 112,
+        "start_date_utc": "2026-12-03T04:30:00.0000000Z",
+        "start_date_est": "2026-12-02T23:30:00.0000000",
+        "tag": ""
+      }
+    ],
+    "featured_contests_sample": [
+      {
+        "contest_id": 198439882,
+        "name": "NBA $300K Zone Special [$100K to 1st]",
+        "draft_group_id": 157582,
+        "entry_fee": 5,
+        "prize_pool": 300000.0,
+        "max_entries": 71343,
+        "current_entries": 40248,
+        "max_per_user": 150,
+        "start_time": "Wed 7:00PM",
+        "is_guaranteed": true
+      },
+      {
+        "contest_id": 198439876,
+        "name": "NBA $400K SLAM Jam [$100K to 1st]",
+        "draft_group_id": 157582,
+        "entry_fee": 222,
+        "prize_pool": 400000.0,
+        "max_entries": 2002,
+        "current_entries": 1812,
+        "max_per_user": 60,
+        "start_time": "Wed 7:00PM",
+        "is_guaranteed": true
+      },
+      {
+        "contest_id": 198433033,
+        "name": "NBA $26.8K Slam Jam [$5K to 1st] (Night)",
+        "draft_group_id": 157736,
+        "entry_fee": 222,
+        "prize_pool": 26800.0,
+        "max_entries": 134,
+        "current_entries": 27,
+        "max_per_user": 4,
+        "start_time": "Wed 9:00PM",
+        "is_guaranteed": true
+      },
+      {
+        "contest_id": 198432971,
+        "name": "NBA $35K Showtime [Single Entry]",
+        "draft_group_id": 157582,
+        "entry_fee": 100,
+        "prize_pool": 35000.0,
+        "max_entries": 388,
+        "current_entries": 234,
+        "max_per_user": 1,
+        "start_time": "Wed 7:00PM",
+        "is_guaranteed": true
+      },
+      {
+        "contest_id": 198432972,
+        "name": "NBA $5K Showtime [Single Entry]",
+        "draft_group_id": 157582,
+        "entry_fee": 100,
+        "prize_pool": 5000.0,
+        "max_entries": 55,
+        "current_entries": 42,
+        "max_per_user": 1,
+        "start_time": "Wed 7:00PM",
+        "is_guaranteed": true
+      }
+    ]
+  },
+  "slate_summary": {
+    "espn_events_count": 11,
+    "total_pool_before_stage0": 220,
+    "clean_players_after_stage0": 186,
+    "excluded_by_stage0_gate": 34,
+    "showdown_game_id": "401910078",
+    "showdown_pool_size": 20
+  },
+  "classic_portfolio_summary": {
+    "n_lineups_generated": 6,
+    "portfolio_summary": {
+      "best_expected_roi": 8.2644,
+      "best_top1_pct_rate": 0.0705,
+      "best_p99": 284.0468,
+      "min_hamming_distance_across_portfolio": 14,
+      "min_unique_swaps_required": 3
+    },
+    "tweedie_shrinkage_audit": {
+      "n_players": 186,
+      "shrinkage_applied": true,
+      "prior_tau2": 0.566,
+      "mean_noise_var": 5.3799,
+      "mean_shrinkage_weight": 0.88,
+      "max_shrinkage_weight": 0.9764,
+      "raw_mean": 24.6995,
+      "shrunk_mean": 24.6934,
+      "raw_std": 10.1625,
+      "shrunk_std": 9.9993,
+      "mean_abs_adjustment": 0.4773,
+      "max_abs_adjustment": 11.3441,
+      "top_tier_excess_trimmed_fpts": 3.4762,
+      "estimated_curse_bias_raw_above_prior": 4.727,
+      "estimated_curse_bias_eb_above_prior": 1.2508,
+      "curse_reduction_pct": 6.588,
+      "trap_blocker_10_cured": true
+    },
+    "pd_floor_meta": {
+      "n": 186,
+      "min_eig_floor_target": 0.001,
+      "min_eig_before": 17.99098471,
+      "min_eig_after": 17.99098471,
+      "max_eig_after": 549.455417,
+      "condition_number": 30.5406,
+      "lambda_min_gt_zero": true,
+      "cholesky_ok": true
+    },
+    "newell_mmip_vs_efpip": {
+      "efpip_max_points_lineup": {
+        "objective_name": "EFPIP_Max_Expected_Points_Double_Up",
+        "candidate_index": 0,
+        "players": [
+          "Victor Wembanyama",
+          "Luka Doncic",
+          "Quentin Grimes",
+          "Ousmane Dieng",
+          "Miles McBride",
+          "Luke Kornet",
+          "Carter Bryant",
+          "Jordan McLaughlin"
+        ],
+        "total_salary": 50000,
+        "mean_fpts": 178.4088,
+        "exact_sd": 39.4876,
+        "sd_pwl_61": 39.4844,
+        "sd_pwl_approx_error": 0.003163,
+        "tail_1_in_100k_score_z4_26489": 346.8057,
+        "double_up_cash_prob": 0.52272,
+        "expected_tiered_gpp_payout": 64.6852
+      },
+      "mmip_max_payout_lineup": {
+        "objective_name": "MMIP_Fine_Tail_Max_Expected_Tiered_GPP_Payout",
+        "candidate_index": 0,
+        "players": [
+          "Victor Wembanyama",
+          "Luka Doncic",
+          "Quentin Grimes",
+          "Ousmane Dieng",
+          "Miles McBride",
+          "Luke Kornet",
+          "Carter Bryant",
+          "Jordan McLaughlin"
+        ],
+        "total_salary": 50000,
+        "mean_fpts": 178.4088,
+        "exact_sd": 39.4876,
+        "sd_pwl_61": 39.4844,
+        "sd_pwl_approx_error": 0.003163,
+        "tail_1_in_100k_score_z4_26489": 346.8057,
+        "double_up_cash_prob": 0.52272,
+        "expected_tiered_gpp_payout": 64.6852
+      },
+      "tail_discretization_spec": {
+        "max_z_cutoff": 4.26489,
+        "tail_event_probability": 1e-05,
+        "fine_tail_probability_step": 1e-05,
+        "pwl_sd_partitions": 61,
+        "pwl_sd_range": [
+          0,
+          60
+        ],
+        "max_sd_pwl_approx_error": 0.003924,
+        "sd_approx_error_le_0_02_verified": true,
+        "double_up_cash_line": 176.1588
+      },
+      "newell_structural_tradeoff_verified": true
+    },
+    "constraints_verified": {
+      "all_under_salary_cap": true,
+      "all_exact_8_slots": true,
+      "all_ge_min_distinct_games": true,
+      "max_team_players_observed": 4,
+      "zero_blocked_players_verified": true,
+      "psd_cholesky_lambda_min_gt_zero": true
+    },
+    "top_lineups": [
+      {
+        "lineup_id": "CLASSIC_01",
+        "slots": {
+          "PG": {
+            "player": "Luka Doncic",
+            "team": "LAL",
+            "game_id": "401910081",
+            "eligible_positions": "PG/SG",
+            "salary": 11500,
+            "raw_projection": 60.132,
+            "eb_projection": 51.483
+          },
+          "SG": {
+            "player": "Miles McBride",
+            "team": "NYK",
+            "game_id": "401910080",
+            "eligible_positions": "SG",
+            "salary": 4400,
+            "raw_projection": 12.389,
+            "eb_projection": 12.018
+          },
+          "SF": {
+            "player": "Carter Bryant",
+            "team": "SAS",
+            "game_id": "401910088",
+            "eligible_positions": "PF/SF",
+            "salary": 3700,
+            "raw_projection": 9.202,
+            "eb_projection": 8.596
+          },
+          "PF": {
+            "player": "Victor Wembanyama",
+            "team": "SAS",
+            "game_id": "401910088",
+            "eligible_positions": "C/PF",
+            "salary": 11500,
+            "raw_projection": 63.038,
+            "eb_projection": 51.694
+          },
+          "C": {
+            "player": "Luke Kornet",
+            "team": "SAS",
+            "game_id": "401910088",
+            "eligible_positions": "C",
+            "salary": 4300,
+            "raw_projection": 12.045,
+            "eb_projection": 11.59
+          },
+          "G": {
+            "player": "Quentin Grimes",
+            "team": "LAL",
+            "game_id": "401910081",
+            "eligible_positions": "SG",
+            "salary": 6400,
+            "raw_projection": 21.882,
+            "eb_projection": 21.979
+          },
+          "F": {
+            "player": "Ousmane Dieng",
+            "team": "MIL",
+            "game_id": "401910080",
+            "eligible_positions": "PF/SF",
+            "salary": 4600,
+            "raw_projection": 13.292,
+            "eb_projection": 12.959
+          },
+          "UTIL": {
+            "player": "Jordan McLaughlin",
+            "team": "SAS",
+            "game_id": "401910088",
+            "eligible_positions": "SG",
+            "salary": 3600,
+            "raw_projection": 8.583,
+            "eb_projection": 8.09
+          }
+        },
+        "players": [
+          "Luka Doncic",
+          "Miles McBride",
+          "Carter Bryant",
+          "Victor Wembanyama",
+          "Luke Kornet",
+          "Quentin Grimes",
+          "Ousmane Dieng",
+          "Jordan McLaughlin"
+        ],
+        "total_salary": 50000,
+        "salary_remaining": 0,
+        "n_distinct_games": 3,
+        "games": [
+          "401910080",
+          "401910081",
+          "401910088"
+        ],
+        "teams": [
+          "LAL",
+          "MIL",
+          "NYK",
+          "SAS"
+        ],
+        "eb_projected_fpts": 178.4088,
+        "raw_projected_fpts": 200.563,
+        "min_hamming_distance_players": 14,
+        "min_unique_swaps": 14,
+        "mean_sim_fpts": 178.4261,
+        "std_sim_fpts": 40.5607,
+        "p75": 203.5631,
+        "p90": 232.1226,
+        "p99": 284.0468,
+        "top1_pct_rate": 0.0705,
+        "cash_rate": 0.537,
+        "expected_roi": 8.2644,
+        "n_worlds": 10000
+      },
+      {
+        "lineup_id": "CLASSIC_05",
+        "slots": {
+          "PG": {
+            "player": "Cam Spencer",
+            "team": "MEM",
+            "game_id": "401910076",
+            "eligible_positions": "PG/SG",
+            "salary": 7400,
+            "raw_projection": 26.614,
+            "eb_projection": 26.939
+          },
+          "SG": {
+            "player": "Anfernee Simons",
+            "team": "PHI",
+            "game_id": "401910077",
+            "eligible_positions": "SG",
+            "salary": 5200,
+            "raw_projection": 16.125,
+            "eb_projection": 15.974
+          },
+          "SF": {
+            "player": "Jaylen Wells",
+            "team": "MEM",
+            "game_id": "401910076",
+            "eligible_positions": "PF/SF",
+            "salary": 5900,
+            "raw_projection": 19.568,
+            "eb_projection": 19.503
+          },
+          "PF": {
+            "player": "Taylor Hendricks",
+            "team": "MEM",
+            "game_id": "401910076",
+            "eligible_positions": "PF/SF",
+            "salary": 5100,
+            "raw_projection": 15.882,
+            "eb_projection": 15.54
+          },
+          "C": {
+            "player": "Kel'el Ware",
+            "team": "MIL",
+            "game_id": "401910080",
+            "eligible_positions": "C",
+            "salary": 7100,
+            "raw_projection": 25.17,
+            "eb_projection": 25.465
+          },
+          "G": {
+            "player": "Mike Conley",
+            "team": "BOS",
+            "game_id": "401910078",
+            "eligible_positions": "SG",
+            "salary": 4500,
+            "raw_projection": 12.875,
+            "eb_projection": 12.48
+          },
+          "F": {
+            "player": "Paul George",
+            "team": "BOS",
+            "game_id": "401910078",
+            "eligible_positions": "PF/SF",
+            "salary": 9500,
+            "raw_projection": 36.721,
+            "eb_projection": 37.504
+          },
+          "UTIL": {
+            "player": "Malik Monk",
+            "team": "SAC",
+            "game_id": "401910083",
+            "eligible_positions": "PG/SG",
+            "salary": 5200,
+            "raw_projection": 16.319,
+            "eb_projection": 16.028
+          }
+        },
+        "players": [
+          "Cam Spencer",
+          "Anfernee Simons",
+          "Jaylen Wells",
+          "Taylor Hendricks",
+          "Kel'el Ware",
+          "Mike Conley",
+          "Paul George",
+          "Malik Monk"
+        ],
+        "total_salary": 49900,
+        "salary_remaining": 100,
+        "n_distinct_games": 5,
+        "games": [
+          "401910076",
+          "401910077",
+          "401910078",
+          "401910080",
+          "401910083"
+        ],
+        "teams": [
+          "BOS",
+          "MEM",
+          "MIL",
+          "PHI",
+          "SAC"
+        ],
+        "eb_projected_fpts": 169.4325,
+        "raw_projected_fpts": 169.274,
+        "min_hamming_distance_players": 14,
+        "min_unique_swaps": 14,
+        "mean_sim_fpts": 169.441,
+        "std_sim_fpts": 37.1595,
+        "p75": 193.4502,
+        "p90": 218.1521,
+        "p99": 265.5854,
+        "top1_pct_rate": 0.0445,
+        "cash_rate": 0.4453,
+        "expected_roi": 4.9436,
+        "n_worlds": 10000
+      },
+      {
+        "lineup_id": "CLASSIC_04",
+        "slots": {
+          "PG": {
+            "player": "Cam Spencer",
+            "team": "MEM",
+            "game_id": "401910076",
+            "eligible_positions": "PG/SG",
+            "salary": 7400,
+            "raw_projection": 26.614,
+            "eb_projection": 26.939
+          },
+          "SG": {
+            "player": "Aaron Nesmith",
+            "team": "IND",
+            "game_id": "401910085",
+            "eligible_positions": "SG",
+            "salary": 6100,
+            "raw_projection": 20.708,
+            "eb_projection": 20.565
+          },
+          "SF": {
+            "player": "Morez Johnson Jr.",
+            "team": "DAL",
+            "game_id": "401910079",
+            "eligible_positions": "PF/SF",
+            "salary": 5200,
+            "raw_projection": 16.039,
+            "eb_projection": 15.944
+          },
+          "PF": {
+            "player": "Precious Achiuwa",
+            "team": "SAC",
+            "game_id": "401910083",
+            "eligible_positions": "PF/SF",
+            "salary": 6500,
+            "raw_projection": 22.412,
+            "eb_projection": 22.492
+          },
+          "C": {
+            "player": "Ivica Zubac",
+            "team": "IND",
+            "game_id": "401910085",
+            "eligible_positions": "C",
+            "salary": 7500,
+            "raw_projection": 26.953,
+            "eb_projection": 27.43
+          },
+          "G": {
+            "player": "Quentin Grimes",
+            "team": "LAL",
+            "game_id": "401910081",
+            "eligible_positions": "SG",
+            "salary": 6400,
+            "raw_projection": 21.882,
+            "eb_projection": 21.979
+          },
+          "F": {
+            "player": "Jordan Goodwin",
+            "team": "PHX",
+            "game_id": "401910083",
+            "eligible_positions": "SF/SG",
+            "salary": 6200,
+            "raw_projection": 20.734,
+            "eb_projection": 20.907
+          },
+          "UTIL": {
+            "player": "Luke Kennard",
+            "team": "PHX",
+            "game_id": "401910083",
+            "eligible_positions": "SG",
+            "salary": 4600,
+            "raw_projection": 13.487,
+            "eb_projection": 13.07
+          }
+        },
+        "players": [
+          "Cam Spencer",
+          "Aaron Nesmith",
+          "Morez Johnson Jr.",
+          "Precious Achiuwa",
+          "Ivica Zubac",
+          "Quentin Grimes",
+          "Jordan Goodwin",
+          "Luke Kennard"
+        ],
+        "total_salary": 49900,
+        "salary_remaining": 100,
+        "n_distinct_games": 5,
+        "games": [
+          "401910076",
+          "401910079",
+          "401910081",
+          "401910083",
+          "401910085"
+        ],
+        "teams": [
+          "DAL",
+          "IND",
+          "LAL",
+          "MEM",
+          "PHX",
+          "SAC"
+        ],
+        "eb_projected_fpts": 169.3253,
+        "raw_projected_fpts": 168.829,
+        "min_hamming_distance_players": 14,
+        "min_unique_swaps": 14,
+        "mean_sim_fpts": 169.3318,
+        "std_sim_fpts": 36.7834,
+        "p75": 192.7369,
+        "p90": 218.0368,
+        "p99": 265.3165,
+        "top1_pct_rate": 0.0425,
+        "cash_rate": 0.4449,
+        "expected_roi": 4.8318,
+        "n_worlds": 10000
+      }
+    ]
+  },
+  "showdown_portfolio_summary": {
+    "n_lineups_generated": 5,
+    "bergman_top2_expected_max": {
+      "expected_max_score": 193.79679,
+      "delta_mu": 5.24724,
+      "theta_spread": 30.0881,
+      "lineup_correlation_12": 0.73963
+    },
+    "constraints_verified": {
+      "all_under_salary_cap": true,
+      "all_both_teams_represented": true,
+      "all_exact_6_unique_players": true,
+      "zero_blocked_players_verified": true,
+      "zero_snap_cpt_ban_verified": true,
+      "psd_cholesky_lambda_min_gt_zero": true
+    },
+    "top_lineups": [
+      {
+        "lineup_id": "SHOWDOWN_05",
+        "cpt": {
+          "player": "Christian Anderson",
+          "team": "CHA",
+          "position": "SG",
+          "base_salary": 4800,
+          "cpt_salary": 7200,
+          "cpt_eb_projection": 21.216,
+          "expected_minutes": 16.0
+        },
+        "utils": [
+          {
+            "player": "Paul George",
+            "team": "BOS",
+            "position": "PF/SF",
+            "salary": 9500,
+            "eb_projection": 37.114
+          },
+          {
+            "player": "Naz Reid",
+            "team": "CHA",
+            "position": "C",
+            "salary": 9200,
+            "eb_projection": 35.66
+          },
+          {
+            "player": "Brandon Miller",
+            "team": "CHA",
+            "position": "PF/SF",
+            "salary": 8800,
+            "eb_projection": 33.656
+          },
+          {
+            "player": "Moussa Diabate",
+            "team": "CHA",
+            "position": "C/PF",
+            "salary": 8200,
+            "eb_projection": 30.708
+          },
+          {
+            "player": "Neemias Queta",
+            "team": "BOS",
+            "position": "C",
+            "salary": 7100,
+            "eb_projection": 25.383
+          }
+        ],
+        "total_salary": 50000,
+        "salary_remaining": 0,
+        "teams": [
+          "BOS",
+          "CHA"
+        ],
+        "team_split": {
+          "BOS": 2,
+          "CHA": 4
+        },
+        "game_script": "balanced",
+        "eb_projected_fpts": 183.7363,
+        "raw_projected_fpts": 182.4905,
+        "lineup_covariance_var": 1307.9488,
+        "mean_sim_fpts": 183.7433,
+        "std_sim_fpts": 40.4904,
+        "p75": 208.973,
+        "p90": 237.5769,
+        "p99": 288.944,
+        "top1_pct_rate": 0.0426,
+        "cash_rate": 0.5718,
+        "expected_roi": 2.9892,
+        "n_worlds": 10000
+      },
+      {
+        "lineup_id": "SHOWDOWN_01",
+        "cpt": {
+          "player": "Brandon Miller",
+          "team": "CHA",
+          "position": "PF/SF",
+          "base_salary": 8800,
+          "cpt_salary": 13200,
+          "cpt_eb_projection": 50.483,
+          "expected_minutes": 31.35
+        },
+        "utils": [
+          {
+            "player": "Jayson Tatum",
+            "team": "BOS",
+            "position": "PF",
+            "salary": 11500,
+            "eb_projection": 47.474
+          },
+          {
+            "player": "Coby White",
+            "team": "CHA",
+            "position": "PG/SG",
+            "salary": 7600,
+            "eb_projection": 27.842
+          },
+          {
+            "player": "Derrick White",
+            "team": "BOS",
+            "position": "PG/SG",
+            "salary": 7500,
+            "eb_projection": 27.355
+          },
+          {
+            "player": "Sam Hauser",
+            "team": "BOS",
+            "position": "PF/SF",
+            "salary": 5200,
+            "eb_projection": 16.019
+          },
+          {
+            "player": "Baylor Scheierman",
+            "team": "BOS",
+            "position": "SG",
+            "salary": 5000,
+            "eb_projection": 15.062
+          }
+        ],
+        "total_salary": 50000,
+        "salary_remaining": 0,
+        "teams": [
+          "BOS",
+          "CHA"
+        ],
+        "team_split": {
+          "BOS": 4,
+          "CHA": 2
+        },
+        "game_script": "balanced",
+        "eb_projected_fpts": 184.2349,
+        "raw_projected_fpts": 184.5995,
+        "lineup_covariance_var": 1884.9644,
+        "mean_sim_fpts": 184.2364,
+        "std_sim_fpts": 47.1059,
+        "p75": 213.6964,
+        "p90": 245.8668,
+        "p99": 310.158,
+        "top1_pct_rate": 0.0251,
+        "cash_rate": 0.5628,
+        "expected_roi": 1.4432,
+        "n_worlds": 10000
+      },
+      {
+        "lineup_id": "SHOWDOWN_04",
+        "cpt": {
+          "player": "Derrick White",
+          "team": "BOS",
+          "position": "PG/SG",
+          "base_salary": 7500,
+          "cpt_salary": 11250,
+          "cpt_eb_projection": 41.033,
+          "expected_minutes": 29.8
+        },
+        "utils": [
+          {
+            "player": "Jayson Tatum",
+            "team": "BOS",
+            "position": "PF",
+            "salary": 11500,
+            "eb_projection": 47.474
+          },
+          {
+            "player": "Moussa Diabate",
+            "team": "CHA",
+            "position": "C/PF",
+            "salary": 8200,
+            "eb_projection": 30.708
+          },
+          {
+            "player": "Neemias Queta",
+            "team": "BOS",
+            "position": "C",
+            "salary": 7100,
+            "eb_projection": 25.383
+          },
+          {
+            "player": "Payton Pritchard",
+            "team": "BOS",
+            "position": "PG/SG",
+            "salary": 7000,
+            "eb_projection": 24.879
+          },
+          {
+            "player": "Grant Williams",
+            "team": "CHA",
+            "position": "PF/SF",
+            "salary": 4900,
+            "eb_projection": 14.599
+          }
+        ],
+        "total_salary": 49950,
+        "salary_remaining": 50,
+        "teams": [
+          "BOS",
+          "CHA"
+        ],
+        "team_split": {
+          "BOS": 4,
+          "CHA": 2
+        },
+        "game_script": "balanced",
+        "eb_projected_fpts": 184.0758,
+        "raw_projected_fpts": 184.7375,
+        "lineup_covariance_var": 1857.7556,
+        "mean_sim_fpts": 184.076,
+        "std_sim_fpts": 47.1481,
+        "p75": 212.6575,
+        "p90": 247.1943,
+        "p99": 309.5223,
+        "top1_pct_rate": 0.033,
+        "cash_rate": 0.5502,
+        "expected_roi": 1.3148,
+        "n_worlds": 10000
+      }
+    ]
+  },
+  "late_swap_verification": {
+    "scratched_player": "Jordan McLaughlin",
+    "swap_audit": {
+      "locked_slots": {
+        "PG": "Luka Doncic",
+        "SG": "Miles McBride",
+        "SF": "Carter Bryant",
+        "PF": "Victor Wembanyama"
+      },
+      "unlocked_slots": [
+        "C",
+        "G",
+        "F",
+        "UTIL"
+      ],
+      "swapped_out": [
+        "Luke Kornet",
+        "Quentin Grimes",
+        "Jordan McLaughlin"
+      ],
+      "swapped_in": [
+        "Nikola Vucevic",
+        "Malik Monk",
+        "Allen Graves"
+      ],
+      "old_total_salary": 50000,
+      "new_total_salary": 50000,
+      "salary_cap_ok": true,
+      "excluded_after_stage0": [
+        {
+          "player": "Anthony Edwards",
+          "norm_name": "anthony edwards",
+          "team": "MIN",
+          "status": "OUT",
+          "expected_minutes": 33.75,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Cade Cunningham",
+          "norm_name": "cade cunningham",
+          "team": "DET",
+          "status": "OUT",
+          "expected_minutes": 34.93,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Paolo Banchero",
+          "norm_name": "paolo banchero",
+          "team": "ORL",
+          "status": "OUT",
+          "expected_minutes": 33.5,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Tyrese Haliburton",
+          "norm_name": "tyrese haliburton",
+          "team": "IND",
+          "status": "OUT",
+          "expected_minutes": 29.6,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Joel Embiid",
+          "norm_name": "joel embiid",
+          "team": "PHI",
+          "status": "OUT",
+          "expected_minutes": 31.94,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "LeBron James",
+          "norm_name": "lebron james",
+          "team": "PHI",
+          "status": "DOUBTFUL",
+          "expected_minutes": 32.59,
+          "reason": "STATUS_DOUBTFUL"
+        },
+        {
+          "player": "Cameron Boozer",
+          "norm_name": "cameron boozer",
+          "team": "MEM",
+          "status": "OUT",
+          "expected_minutes": 30.75,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Kawhi Leonard",
+          "norm_name": "kawhi leonard",
+          "team": "TOR",
+          "status": "OUT",
+          "expected_minutes": 26.0,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Jaylen Brown",
+          "norm_name": "jaylen brown",
+          "team": "PHI",
+          "status": "OUT",
+          "expected_minutes": 33.25,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Stephon Castle",
+          "norm_name": "stephon castle",
+          "team": "SAS",
+          "status": "OUT",
+          "expected_minutes": 30.68,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "RJ Barrett",
+          "norm_name": "rj barrett",
+          "team": "TOR",
+          "status": "OUT",
+          "expected_minutes": 34.07,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Immanuel Quickley",
+          "norm_name": "immanuel quickley",
+          "team": "TOR",
+          "status": "OUT",
+          "expected_minutes": 32.5,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "LaMelo Ball",
+          "norm_name": "lamelo ball",
+          "team": "MIN",
+          "status": "OUT",
+          "expected_minutes": 28.53,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Chet Holmgren",
+          "norm_name": "chet holmgren",
+          "team": "OKC",
+          "status": "OUT",
+          "expected_minutes": 30.0,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Zach LaVine",
+          "norm_name": "zach lavine",
+          "team": "SAC",
+          "status": "OUT",
+          "expected_minutes": 32.94,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Dejounte Murray",
+          "norm_name": "dejounte murray",
+          "team": "NOP",
+          "status": "OUT",
+          "expected_minutes": 31.44,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Jalen Duren",
+          "norm_name": "jalen duren",
+          "team": "DET",
+          "status": "OUT",
+          "expected_minutes": 19.0,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Jalen Williams",
+          "norm_name": "jalen williams",
+          "team": "OKC",
+          "status": "OUT",
+          "expected_minutes": 31.67,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "CJ McCollum",
+          "norm_name": "cj mccollum",
+          "team": "ATL",
+          "status": "OUT",
+          "expected_minutes": 26.36,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Myles Turner",
+          "norm_name": "myles turner",
+          "team": "MIL",
+          "status": "OUT",
+          "expected_minutes": 26.16,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Dominick Barlow",
+          "norm_name": "dominick barlow",
+          "team": "PHI",
+          "status": "OUT",
+          "expected_minutes": 18.2,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Collin Murray-Boyles",
+          "norm_name": "collin murrayboyles",
+          "team": "TOR",
+          "status": "OUT",
+          "expected_minutes": 23.94,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Dennis Schroder",
+          "norm_name": "dennis schroder",
+          "team": "CHA",
+          "status": "OUT",
+          "expected_minutes": 30.0,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Nolan Traore",
+          "norm_name": "nolan traore",
+          "team": "BKN",
+          "status": "OUT",
+          "expected_minutes": 22.29,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "T.J. McConnell",
+          "norm_name": "tj mcconnell",
+          "team": "IND",
+          "status": "OUT",
+          "expected_minutes": 14.0,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Jerami Grant",
+          "norm_name": "jerami grant",
+          "team": "MEM",
+          "status": "OUT",
+          "expected_minutes": 22.13,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Caleb Martin",
+          "norm_name": "caleb martin",
+          "team": "DAL",
+          "status": "DOUBTFUL",
+          "expected_minutes": 22.0,
+          "reason": "STATUS_DOUBTFUL"
+        },
+        {
+          "player": "Kasparas Jakucionis",
+          "norm_name": "kasparas jakucionis",
+          "team": "MIL",
+          "status": "OUT",
+          "expected_minutes": 17.56,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Moritz Wagner",
+          "norm_name": "moritz wagner",
+          "team": "BKN",
+          "status": "OUT",
+          "expected_minutes": 17.06,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Cason Wallace",
+          "norm_name": "cason wallace",
+          "team": "OKC",
+          "status": "OUT",
+          "expected_minutes": 16.33,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Dean Wade",
+          "norm_name": "dean wade",
+          "team": "PHI",
+          "status": "OUT",
+          "expected_minutes": 26.73,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Andre Drummond",
+          "norm_name": "andre drummond",
+          "team": "NYK",
+          "status": "OUT",
+          "expected_minutes": 13.67,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Herbert Jones",
+          "norm_name": "herbert jones",
+          "team": "NOP",
+          "status": "OUT",
+          "expected_minutes": 25.48,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Spencer Jones",
+          "norm_name": "spencer jones",
+          "team": "DEN",
+          "status": "OUT",
+          "expected_minutes": 17.73,
+          "reason": "STATUS_OUT"
+        },
+        {
+          "player": "Jordan McLaughlin",
+          "norm_name": "jordan mclaughlin",
+          "team": "SAS",
+          "status": "OUT",
+          "expected_minutes": 10.33,
+          "reason": "STATUS_OUT"
+        }
+      ],
+      "zero_blocked_players_verified": true
+    }
+  }
+}

@@ -1559,14 +1559,18 @@ def evaluate_walsh_joshi_two_branch_promotion_gate(
     lambda_grid: Sequence[float] = (0.05, 0.25, 1.0, 5.0, 20.0, 40.0, 80.0, 160.0),
     min_decimal_odds: float = 1.5714,
     starting_bankroll: float = 10000.0,
+    val_season: int = 2025,
+    oos_season: int = 2026,
 ) -> dict[str, Any]:
     """Walsh & Joshi (arXiv:2303.06021v4) two-branch calibration-vs-accuracy promotion gate on causal OOF games.
 
     Causal temporal design (zero future-to-past peek at any stage):
-      - Initial training: seasons <= 2024
-      - Validation & KS 1% covariate-shift screen + branch selection: season == 2025
-      - OOS betting simulation: season == 2026 predicted strictly week-by-week from 2023-2025 + 2026 Weeks 1..W-1
+      - Initial training: seasons < val_season (default <= 2024)
+      - Validation & KS 1% covariate-shift screen + branch selection: season == val_season (default 2025)
+      - OOS betting simulation: season == oos_season (default 2026) predicted strictly week-by-week from < oos_season + oos_season Weeks 1..W-1
     """
+    val_s = int(val_season)
+    oos_s = int(oos_season)
     X = np.asarray(X_features, dtype=np.float64)
     y = np.asarray(y_win, dtype=np.float64)
     mkt = np.clip(np.asarray(mkt_probs, dtype=np.float64), 0.05, 0.95)
@@ -1589,11 +1593,13 @@ def evaluate_walsh_joshi_two_branch_promotion_gate(
     )
     offset_logit = logit(mkt)
 
-    init_tr_mask = seas <= 2024
-    init_val_mask = seas == 2025
-    oos_mask = seas == 2026
+    init_tr_mask = seas < val_s
+    init_val_mask = seas == val_s
+    oos_mask = seas == oos_s
     if not (np.any(init_tr_mask) and np.any(init_val_mask) and np.any(oos_mask)):
-        raise ValueError("Walsh-Joshi gate requires non-empty causal splits: <=2024 train, 2025 val, 2026 OOS.")
+        raise ValueError(
+            f"Walsh-Joshi gate requires non-empty causal splits: <{val_s} train, {val_s} val, {oos_s} OOS."
+        )
 
     assert float(np.max(ts[init_tr_mask])) < float(np.min(ts[init_val_mask]))
     assert float(np.max(ts[init_val_mask])) < float(np.min(ts[oos_mask]))
@@ -1641,8 +1647,8 @@ def evaluate_walsh_joshi_two_branch_promotion_gate(
         p_out = np.zeros(oos_indices.size, dtype=np.float64)
         wks_26 = wks[oos_mask]
         for wk_val in sorted(int(w) for w in np.unique(wks_26)):
-            tr_w = (seas < 2026) | ((seas == 2026) & (wks < wk_val))
-            va_w = (seas == 2026) & (wks == wk_val)
+            tr_w = (seas < oos_s) | ((seas == oos_s) & (wks < wk_val))
+            va_w = (seas == oos_s) & (wks == wk_val)
             assert float(np.max(ts[tr_w])) < float(np.min(ts[va_w]))
             bw, muw, sdw = _fit_offset_ridge_logistic_newton(
                 Xr[tr_w], y[tr_w], offset_logit[tr_w], float(lam_sel)
@@ -1688,16 +1694,16 @@ def evaluate_walsh_joshi_two_branch_promotion_gate(
         and (cal_eighth_kelly_roi >= acc_eighth_kelly_roi)
     )
 
-    # Build full expanding causal OOF vector across pre-2026 folds 1..9 + weekly 2026 for VAKYR package
-    pre26_idx = np.flatnonzero(seas < 2026)
+    # Build full expanding causal OOF vector across pre-oos_s folds 1..9 + weekly oos_s for VAKYR package
+    pre26_idx = np.flatnonzero(seas < oos_s)
     folds_pre26 = np.zeros(seas.size, dtype=np.int64)
     for f_i, sp in enumerate(np.array_split(pre26_idx, 10)):
         folds_pre26[sp] = f_i
     causal_oof_probs = np.zeros(seas.size, dtype=np.float64)
     causal_eval_mask = np.zeros(seas.size, dtype=bool)
     for f_i in range(1, 10):
-        tr_f = (seas < 2026) & (folds_pre26 < f_i)
-        va_f = (seas < 2026) & (folds_pre26 == f_i)
+        tr_f = (seas < oos_s) & (folds_pre26 < f_i)
+        va_f = (seas < oos_s) & (folds_pre26 == f_i)
         assert float(np.max(ts[tr_f])) < float(np.min(ts[va_f]))
         bf, muf, sdf = _fit_offset_ridge_logistic_newton(
             Xr[tr_f], y[tr_f], offset_logit[tr_f], float(cal_choice["lambda"])
@@ -1711,6 +1717,12 @@ def evaluate_walsh_joshi_two_branch_promotion_gate(
     causal_oof_probs_orig_order = causal_oof_probs[inv_order]
     causal_eval_mask_orig_order = causal_eval_mask[inv_order]
 
+    init_train_seasons_list = (
+        [2023, 2024]
+        if (val_s == 2025 and oos_s == 2026)
+        else sorted(int(s) for s in np.unique(seas[init_tr_mask]))
+    )
+
     return {
         "paper_reference": {
             "citation": "Walsh & Joshi (2024), arXiv:2303.06021v4 [cs.LG]",
@@ -1722,9 +1734,9 @@ def evaluate_walsh_joshi_two_branch_promotion_gate(
             "accuracy_alone_never_promotes": True,
         },
         "strict_causal_temporal_split": {
-            "initial_train_seasons": [2023, 2024],
-            "validation_and_ks_screen_season": 2025,
-            "oos_weekly_walk_forward_season": 2026,
+            "initial_train_seasons": init_train_seasons_list,
+            "validation_and_ks_screen_season": val_s,
+            "oos_weekly_walk_forward_season": oos_s,
             "max_init_train_ts_lt_min_val_ts": True,
             "max_val_ts_lt_min_oos_ts": True,
         },

@@ -1,0 +1,1466 @@
+{
+  "schema_version": "1.0.0",
+  "commercial_use_blocked": true,
+  "learn_and_reason_only": true,
+  "provenance_policy": "PUBLISHED_LITERATURE_PRIOR",
+  "source_folders": {
+    "mit_sloan_root": {
+      "drive_id": "1Ys-w6BKaEFiF_hOikGIGxj9twqnkFHqS",
+      "year_folders": 16,
+      "total_files": 197
+    },
+    "srp_pre_ocr_md": {
+      "drive_id": "1M3TDfcuCLcg4oOORlRbAWtTurJy2N4Yu",
+      "root_markdown_files": 215,
+      "root_subfolders": 4,
+      "total_root_entries": 219
+    },
+    "quarantined_image_only_stubs": [
+      {
+        "drive_id": "1-7yQS7BgBTbVPlw9Xv9l6C0DNzeu0cnT",
+        "title": "2014 Quantifying Shot Quality in the NBA (Second Spectrum)",
+        "status": "NO_EXTRACTABLE_TEXT_STUB_300B"
+      },
+      {
+        "drive_id": "149U-2htFiOqgEGGbuNsDp3Zg8Rce6XM8",
+        "title": "2023 Estimating Positional Plus-Minus SRP copy",
+        "status": "STUB_222B_REPLACED_BY_SLOAN_1PJFfuZnpglcBqtXQ_NJdMoqbc4KgWI_e"
+      }
+    ]
+  },
+  "layer_coverage": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19",
+    "L20",
+    "L21",
+    "L22",
+    "L23",
+    "L24",
+    "L25",
+    "L26"
+  ],
+  "equations": [
+    {
+      "id": "EQ_SLOAN_2019_SUPERSTAR_DID",
+      "title": "Superstar Absence Announcement Event-Time DID",
+      "paper_ref": "Kaplan et al. (MIT Sloan 2019) - The Economic Impact of NBA Superstars",
+      "drive_id": "1tpk8fr1FqlgIBEmGRRrgFUk1-xpCHPrl",
+      "target_layer": "L01",
+      "formula_ascii": "log(Price_{ish}) = beta_1*Abs_i + beta_2*Post_Ann_h + beta_3*(Abs_i*Post_Ann_h) + alpha_s + alpha_h + eps_{ish}; event_t in [-7, +7]h",
+      "variables": {
+        "Price_{ish}": "Listed ticket price in arena section s for matchup i at h hours-to-game",
+        "Abs_i": "Binary indicator = 1 if superstar absence announced for matchup i",
+        "Post_Ann_h": "Binary indicator = 1 at hours-to-game h after injury/rest announcement",
+        "beta_3": "DID log-point treatment response to superstar absence",
+        "alpha_s, alpha_h": "Section-by-matchup and hours-to-game fixed effects"
+      },
+      "empirical_values": {
+        "response_lag_hours": "3-6 hours post-announcement",
+        "price_shock_range": "7-25% ($9-$25 per ticket)",
+        "curry_away_absence_drop": ">20% average listed price reduction",
+        "avg_nba_team_market_size_usd": 1650000000
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Captures pre-tip announcement timing decay and home-vs-away star scarcity for L01 slate timing.",
+      "target_layer_slug": "L01_schedule_and_kickoff"
+    },
+    {
+      "id": "EQ_SLOAN_2026_PPS_PLAYIN",
+      "title": "Page Playoff System (PPS) & Thurstone-Mosteller Tournament Transitivity",
+      "paper_ref": "Rafique & Sanders (MIT Sloan 2026) - Modern Playoff Tournament-Design Analysis across Sports",
+      "drive_id": "1PmMS1JpZNmn7TMh4HhFVeI2p67NdyURf",
+      "target_layer": "L01",
+      "formula_ascii": "q_j(Draw_A) = p_14*p_23*...; BT p_ij = s_i / (s_i + s_j); TM p_ij = Phi(theta_i - theta_j + eta)",
+      "variables": {
+        "s_i": "Positive latent team strength in Bradley-Terry model",
+        "theta_i": "Latent team strength parameter in Thurstone-Mosteller probit model",
+        "eta": "Home-court advantage shift parameter",
+        "q_j(X)": "Probability team j wins tournament under bracket format X (Draw A vs PPS)"
+      },
+      "empirical_values": {
+        "monte_carlo_tournaments": 1000000,
+        "nba_play_in_format": "Page Playoff System (top-2 seeds double-elimination concession)",
+        "ordinal_fairness": "PPS dominates Draw A in top-team efficacy even under overlapping seeding noise"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Governs NBA Conference Play-In double-elimination seeding priors and bracket survival math in L01.",
+      "target_layer_slug": "L01_schedule_and_kickoff"
+    },
+    {
+      "id": "EQ_SRP_2012_POISSON_SCORING_RATE",
+      "title": "Poisson Scoring-Play Intensity & Expected Game Score",
+      "paper_ref": "Gabel & Redner (2012, SRP md/) - Random Walk Picture of Basketball Scoring",
+      "drive_id": "19oIyxY4Xhyq9Vhb9BuQerd-QmrydtWji",
+      "target_layer": "L02",
+      "formula_ascii": "E[N_plays(T)] = lambda * T_sec; E[Total_Pts] = lambda * T_sec * mu_pts_per_play",
+      "variables": {
+        "lambda": "Poisson scoring-event hazard rate (events per game second)",
+        "T_sec": "Regulation game duration in seconds (2880 s)",
+        "mu_pts_per_play": "Mean points generated per scoring event"
+      },
+      "empirical_values": {
+        "sample_games": 6087,
+        "lambda_plays_per_sec": 0.03291,
+        "mean_scoring_plays_per_game": 94.78,
+        "mean_pts_per_scoring_play": 2.0894
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Baseline Poisson scoring cadence and total-points anchor for L02 NBA totals priors.",
+      "target_layer_slug": "L02_totals_and_pace_prior"
+    },
+    {
+      "id": "EQ_SRP_2015_POSSESSION_TEMPO_LS",
+      "title": "Additive Team Tempo & Possession Count Least-Squares Estimator",
+      "paper_ref": "Oh, Keshri & Iyengar (2015, SRP md/) - Graphical Model for Basketball Match Simulation",
+      "drive_id": "13dAi_Fw9Uq1-5Y0o1drY0nj1hMNpWDqX",
+      "target_layer": "L02",
+      "formula_ascii": "min_{tau} sum_i (T_i / eta_i - (tau_a(i) + tau_b(i)))^2",
+      "variables": {
+        "T_i": "Observed possession count in game i",
+        "eta_i": "Overtime duration scaling factor (1.0 for 48-min regulation)",
+        "tau_a, tau_b": "Additive team pace parameters for home and away teams"
+      },
+      "empirical_values": {
+        "validation_season": "2013-14 NBA",
+        "oos_team_win_pct_r2": 0.87,
+        "is_team_win_pct_r2": 0.92,
+        "oos_player_ppg_r2": 0.63
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Decomposes matchup possessions into symmetric team pace baselines for L02 totals and pace priors.",
+      "target_layer_slug": "L02_totals_and_pace_prior"
+    },
+    {
+      "id": "EQ_SRP_2010_SILL_RIDGE_RAPM",
+      "title": "Ridge-Regularized Adjusted Plus-Minus (RAPM)",
+      "paper_ref": "Sill (2010, SRP md/) - Improved NBA Adjusted +/- Using Regularization and Out-of-Sample Testing",
+      "drive_id": "1dSgFvp9yabtaFiOK4--O6sIm3y_g112D",
+      "target_layer": "L03",
+      "formula_ascii": "min_w sum_i p_i * (t_i - x_i^T w)^2 + lambda * ||w||_2^2",
+      "variables": {
+        "x_i": "Stint lineup indicator vector (+1 home 5, -1 away 5)",
+        "t_i": "Net point differential per 100 possessions in stint i",
+        "p_i": "Stint possession weight",
+        "lambda": "Tikhonov / Ridge L2 penalty parameter",
+        "w": "Player impact rating vector (points per 100 possessions)"
+      },
+      "empirical_values": {
+        "opt_lambda_1yr": 2000,
+        "sigma_prior_1yr": 3.32,
+        "test_rmse_1yr_rapm": 11.54,
+        "test_rmse_1yr_unreg_apm": 12.76,
+        "opt_lambda_3yr": 3000,
+        "sigma_prior_3yr": 2.71,
+        "test_rmse_3yr_rapm": 11.47,
+        "test_r2_3yr": 0.169
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Canonical Ridge RAPM formulation with OOS-tuned lambda and Bayesian Gaussian prior std dev sigma_prior.",
+      "target_layer_slug": "L03_team_efficiency_baseline"
+    },
+    {
+      "id": "EQ_SRP_2011_OMIDIRAN_LAMBDA_PM",
+      "title": "Hybrid Elastic-Net + Box-Score Prior Adjusted Plus-Minus (lambda-PM)",
+      "paper_ref": "Omidiran (2011, SRP md/) - A New Look at Adjusted Plus/Minus for Basketball Analysis",
+      "drive_id": "10kDzyWAQyTzSBDPykaCaIX6KFOTN14qJ",
+      "target_layer": "L03",
+      "formula_ascii": "min_{beta,z} ||y - X*beta||_2^2 + lam1*||beta||_1 + lam2*||beta - (z_0 + R*z)||_2^2 + lam3*||beta||_2^2 + lam4*||z||_2^2 s.t. sum(beta)=0",
+      "variables": {
+        "beta": "Player plus-minus ratings per 100 possessions",
+        "R": "Matrix of per-minute box-score statistics",
+        "z, z_0": "Box-score statistical plus-minus weights and intercept",
+        "lam1..lam4": "L1 sparsity, box-prior coupling, L2 player shrinkage, L2 box weight penalty"
+      },
+      "empirical_values": {
+        "opt_cv_lambdas": [
+          32768,
+          2048,
+          32,
+          1
+        ],
+        "margin_mae_lambda_pm": 10.06,
+        "margin_mae_unreg_apm": 15.83,
+        "margin_mae_hca_only": 11.54,
+        "wrong_winner_pct_linear": 30.17,
+        "wrong_winner_pct_quadratic_box": 28.74
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Couples sparse stint regression with box-score prior (proto-RPM/EPM hybrid) for L03 baseline team strength.",
+      "target_layer_slug": "L03_team_efficiency_baseline"
+    },
+    {
+      "id": "EQ_SLOAN_2024_PYTH_WINS_SSE",
+      "title": "Pythagorean Win Proportion from Shot Selection Efficiency (SSE) & Exogenous Shooting (ESA)",
+      "paper_ref": "Ehrlich & Sanders (MIT Sloan 2024) - Estimating NBA Team Shot Selection Using Generalized Additive Models",
+      "drive_id": "1yrZ34uR1jWQbRrCvT_3ETeiQPqc_gJ_B",
+      "target_layer": "L03",
+      "formula_ascii": "PythW = 2.218 - 0.028*DRtg + 0.400*SSE + 1.307*ESA - 0.025*TOV% + 0.018*ORB% (Pyth exp=14); NetRtg = b0 + 14.149*SSE + ...",
+      "variables": {
+        "PythW": "Pythagorean win proportion using NBA exponent 14",
+        "SSE": "Shot Selection Efficiency = grid correlation(expected volume, expected true PPS)",
+        "ESA": "Exogenous Shooting Ability = grid mean(expected true PPS)",
+        "DRtg, TOV%, ORB%": "Defensive rating, turnover rate, offensive rebound percentage"
+      },
+      "empirical_values": {
+        "team_seasons_n": 210,
+        "pyth_w_r2": 0.719,
+        "net_rtg_r2": 0.757,
+        "net_rtg_sse_coef": 14.149,
+        "win_gain_per_0_10_sse": "+3.28 wins per 82 games (+1.41 NetRtg)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Decomposes team offense into spatial shot-selection intelligence (SSE) and true shotmaking skill (ESA).",
+      "target_layer_slug": "L03_team_efficiency_baseline"
+    },
+    {
+      "id": "EQ_SLOAN_2023_HIER_POS_PM",
+      "title": "Hierarchical Bayesian Positional Plus-Minus across Play-Type Clusters",
+      "paper_ref": "Gong et al. (MIT Sloan 2023) - Estimating Positional Plus-Minus in the NBA",
+      "drive_id": "1PJFfuZnpglcBqtXQ_NJdMoqbc4KgWI_e",
+      "target_layer": "L03",
+      "formula_ascii": "Y = X*beta + Z*gamma + eps; beta_{p,j} ~ N(mu_j, tau_j^2) across j=1..7 offensive clusters and 3 defensive roles",
+      "variables": {
+        "Y": "Stint net margin per 100 possessions",
+        "beta_{p,j}": "Player p impact while assigned to play-type cluster j",
+        "mu_j, tau_j^2": "Positional cluster mean and variance hyperparameters",
+        "Z*gamma": "Home-court and situational stint fixed effects"
+      },
+      "empirical_values": {
+        "stints_per_season": 60000,
+        "offensive_clusters_kmeans_pp": 7,
+        "defensive_clusters": 3,
+        "bigs_def_pm_range": "-4.6 to -6.1",
+        "guard_def_pm_range": "-7.9 to -9.5"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Replaces uniform zero-mean RAPM shrinkage with role-specific positional priors mu_j.",
+      "target_layer_slug": "L03_team_efficiency_baseline"
+    },
+    {
+      "id": "EQ_SRP_2012_WEIBULL_GAMMA_AGE",
+      "title": "Weibull-Gamma Player Aging Hazard & Win Shares Marginal Points",
+      "paper_ref": "Hwang (2012, SRP md/) - Forecasting NBA Player Performance with Weibull-Gamma Aging Models",
+      "drive_id": "1DO-l4L7jnAll_NHNs1H_S6E_cXY4qj6P",
+      "target_layer": "L04",
+      "formula_ascii": "h(t|x,v) = v*(k/lambda)*(t/lambda)^(k-1)*exp(x^T beta), v ~ Gamma(theta); MargPts_WS = 0.32 * lg_PPG * (team_pace / lg_pace)",
+      "variables": {
+        "t": "Player career age / tenure time",
+        "k, lambda": "Weibull shape and scale parameters",
+        "x": "Contract year (on-year/off-year) and injury history covariates",
+        "v": "Unobserved Gamma frailty term",
+        "MargPts_WS": "Marginal points per win used in Win Shares scaling"
+      },
+      "empirical_values": {
+        "holdout_mape_range": "0.79% to 1.34%",
+        "win_shares_coef": 0.32
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Models multi-year age curve, contract-year effort drift, and career baseline priors for L04.",
+      "target_layer_slug": "L04_divisional_and_historical"
+    },
+    {
+      "id": "EQ_SRP_2010_MULTI_SEASON_DECAY",
+      "title": "Exponential Multi-Season Historical Stint Decay Weighting",
+      "paper_ref": "Sill (2010, SRP md/) - Improved NBA Adjusted +/- Using Regularization and Out-of-Sample Testing",
+      "drive_id": "1dSgFvp9yabtaFiOK4--O6sIm3y_g112D",
+      "target_layer": "L04",
+      "formula_ascii": "p_i(k) = D^k * poss_i; M_prior = sum_{k>=1} D^k * poss_season",
+      "variables": {
+        "k": "Season lag (0 = current season, k >= 1 = historical seasons)",
+        "D": "Annual decay retention factor",
+        "M_prior": "Equivalent possession weight of prior-season data"
+      },
+      "empirical_values": {
+        "decay_factor_D": 0.25,
+        "effective_prior_weight_M": 1200,
+        "window_seasons": 3
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Provides exact cross-season historical weighting prior D=0.25 for L04.",
+      "target_layer_slug": "L04_divisional_and_historical"
+    },
+    {
+      "id": "EQ_SRP_2020_NO_TANKING_INEQ",
+      "title": "Incentive-Compatible No-Tanking Condition (NTC) Inequality",
+      "paper_ref": "Banchio & Munro (2020, SRP md/) - A No-Tanking Draft Allocation Policy",
+      "drive_id": "1InCSceXdDqtCQsXFXov5uXc2PD3qemQk",
+      "target_layer": "L05",
+      "formula_ascii": "[q_i(W) - q_i(L)] * pi^V >= [y_i(L) - y_i(W)] * pi^D",
+      "variables": {
+        "q_i(W), q_i(L)": "Expected playoff/standing payoff conditional on winning vs losing game",
+        "y_i(L), y_i(W)": "Expected draft-pick asset value from losing vs winning game",
+        "pi^V, pi^D": "Marginal franchise utility weight on current wins vs future draft capital"
+      },
+      "empirical_values": {
+        "mechanism": "R-NTD stopping-time rule triggers draft order snapshot upon mathematical elimination"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Formalizes late-season tanking incentive boundary when lottery draft equity exceeds win value in L05.",
+      "target_layer_slug": "L05_standings_and_incentives"
+    },
+    {
+      "id": "EQ_SRP_2016_SALARY_SPILLOVER",
+      "title": "Player Wage Valuation vs Teammate Spillover Regression",
+      "paper_ref": "Kuehn (2016, SRP md/) - Accounting for Complementary Skill Sets: Evaluating NBA Lineups",
+      "drive_id": "1SynDRfP9Csxrs-51DnbWYxXlofDcGZZs",
+      "target_layer": "L05",
+      "formula_ascii": "log(Salary_i) = b_0 + b_own * Own_EVP_i + b_spill * Spillover_EVP_i + X_i*theta + eps_i",
+      "variables": {
+        "Own_EVP_i": "Direct individual expected value per possession",
+        "Spillover_EVP_i": "Teammate spacing/rebounding complementary spillover generated for lineups"
+      },
+      "empirical_values": {
+        "b_own_coef": "+16.373 (p < 0.05)",
+        "b_spill_coef": "-4.615 (statistically insignificant)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Proves NBA contract incentives reward visible own box production while ignoring teammate spillover.",
+      "target_layer_slug": "L05_standings_and_incentives"
+    },
+    {
+      "id": "EQ_SRP_2021_HOME_AWAY_NEUTRAL",
+      "title": "Neutral-Site Decomposition of Home-Court Statistical Splits",
+      "paper_ref": "van Bommel et al. (2021, SRP md/) - Home Sweet Home: Quantifying Home Court Advantage",
+      "drive_id": "1E5pQtG53WOk_XJ90Y14ZI3XO4zmLaET5",
+      "target_layer": "L06",
+      "formula_ascii": "Delta_HCA(stat) = E[stat | home] - E[stat | neutral]; Delta_Away(stat) = E[stat | away] - E[stat | home]",
+      "variables": {
+        "Delta_Away": "Visitor relative box-score and officiating penalty vs home arena",
+        "Crowd": "Arena attendance / RPI-matched crowd density driving referee call shifts"
+      },
+      "empirical_values": {
+        "home_ast_lift": "+15.1%",
+        "home_blk_lift": "+18.8%",
+        "away_pf_increase": "+4.8%",
+        "away_fta_drop": "-6.4%"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Separates true venue/crowd effects from scorekeeper inflation and travel using bubble/neutral baselines.",
+      "target_layer_slug": "L06_venue_surface_and_weather"
+    },
+    {
+      "id": "EQ_SRP_2016_COURT_REALTY_PL",
+      "title": "576-Cell Spatial Court Ownership & Plackett-Luce Value Function",
+      "paper_ref": "Cervone, Bornn & Goldsberry (2016, SRP md/) - NBA Court Realty",
+      "drive_id": "1LMgxXFb9dV7FQE3Ahu0Rip3NVMg_saNr",
+      "target_layer": "L06",
+      "formula_ascii": "X^i_m(t) = 1/d(i,m) if i=argmin_k d(k,m) else 0; V_i(t) = beta^T X^i(t); max_{beta>=0} sum log sigma(beta^T(X^j - X^i)) - lam*||beta||_2^2",
+      "variables": {
+        "m": "Half-court 2ft x 2ft spatial cell index (m = 1..576)",
+        "d(i,m)": "Euclidean distance from player i to cell m at time t",
+        "V_i(t)": "Spatial real-estate value owned by player i on court floor"
+      },
+      "empirical_values": {
+        "grid_cells": 576,
+        "cell_size_ft": "2 x 2 ft",
+        "oos_confident_pass_accuracy": ">99%"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Maps floor geometry and 576-cell spatial real-estate value onto court coordinates for L06/L16.",
+      "target_layer_slug": "L06_venue_surface_and_weather"
+    },
+    {
+      "id": "EQ_SRP_2022_NET_WHISTLE_GAIN",
+      "title": "L2M Net Referee Whistle Gain & Binomial Star-Treatment Meta-Test",
+      "paper_ref": "Pelechrinis (2022, SRP md/) - Implicit Biases in Refereeing",
+      "drive_id": "1PjQa4FqJ7nhmMUcGKNDDx8NE8PoxY92m",
+      "target_layer": "L07",
+      "formula_ascii": "wg = beta - delta = (INC_home + IC_away) - (INC_away + IC_home)",
+      "variables": {
+        "INC_home, INC_away": "Incorrect non-calls benefiting home or away team in L2M report",
+        "IC_home, IC_away": "Incorrect foul calls against home or away team",
+        "wg": "Net whistle gain favoring home or starred player"
+      },
+      "empirical_values": {
+        "l2m_span": "2015-2022",
+        "pre_covid_home_bias": "+2.2% (+9.4% playoffs, p < 0.01)",
+        "post_2020_home_bias": "+0.02% (p = 0.49)",
+        "sagarin_hca_shift": "2.74 pre-2020 -> 1.75 post-2020",
+        "positive_star_whistle_players": 12,
+        "binomial_false_positive_p": 0.007
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Quantifies post-2020 home whistle collapse and star-level whistle gain asymmetry for L07.",
+      "target_layer_slug": "L07_officials_and_referee_crew"
+    },
+    {
+      "id": "EQ_SRP_2015_L2M_FOUL_LOGIT",
+      "title": "L2M Call-by-Call Referee Foul Accuracy Logit",
+      "paper_ref": "Deutscher (2015, SRP md/) - No Referee Bias in the NBA: New Evidence with League Assessment Data",
+      "drive_id": "1-SZohjvtnrz8Bup1_hH4nu6uGeAwvUHv",
+      "target_layer": "L07",
+      "formula_ascii": "logit P(correct_call=1) = b1*Home + b2*StarMatchup + b3*OriginMatchup + b4*Favorite + b5*SecondsLeft + b6*Attendance",
+      "variables": {
+        "correct_call": "1 if referee called league-assessed committed foul, 0 if incorrect non-call",
+        "Favorite": "1 if bookmaker implied win prob >= 0.50",
+        "StarMatchup": "4-way pairing of 3+ All-Star player committing vs fouled",
+        "Attendance": "Percentage of arena tickets sold"
+      },
+      "empirical_values": {
+        "games_n": 113,
+        "total_l2m_events": 1229,
+        "committed_fouls_n": 619,
+        "foul_call_rate": 0.801,
+        "no_foul_correct_rate": 0.971,
+        "favorite_coef": -0.43,
+        "favorite_z": -1.95
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Shows monitoring largely neutralizes home/star bias in final 2 minutes, leaving slight underdog lean.",
+      "target_layer_slug": "L07_officials_and_referee_crew"
+    },
+    {
+      "id": "EQ_SRP_2016_SCOREKEEPER_BIAS",
+      "title": "Arena Scorekeeper Assist/Block Bias & Contextual Assist Logit",
+      "paper_ref": "van Bommel & Bornn (2016, SRP md/) - Scorekeeper Bias",
+      "drive_id": "1akRvAvt_zgm42v-R4XeOlhPm-bXBXyfz",
+      "target_layer": "L07",
+      "formula_ascii": "R_i = b0 + bH*H_i + bT*T_i + bO*O_i + bG*S_i + bB*(S_i*H_i); logit P(AST=1) = sum_k c_k*C(k) + b_hold*t_hold + b_drib*n_drib + a_scorekeeper",
+      "variables": {
+        "R_i": "Team-game assist ratio AST/FGM or block ratio BLK/OppFGA",
+        "H_i, S_i": "Home indicator and home-arena scorekeeper effect",
+        "t_hold, n_drib": "Shooter hold time and dribbles taken after pass reception"
+      },
+      "empirical_values": {
+        "games_n": 1212,
+        "potential_assists_n": 70948,
+        "recorded_assist_rate": 0.7255,
+        "interseason_scorekeeper_corr_home": 0.792,
+        "interseason_scorekeeper_corr_away": 0.742,
+        "hold_2s_ast_prob_drop": "-69% (1s -> 3s)",
+        "dribble_penalty_per_bounce": "-7.5%",
+        "uta_vs_nop_ast_per_game": "UTA -3.15 vs NOP +2.02 AST/game"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Critical L07 adjustment for player AST/BLK props when visiting biased or stingy home scorekeepers.",
+      "target_layer_slug": "L07_officials_and_referee_crew"
+    },
+    {
+      "id": "EQ_SRP_2015_B2B_SPREAD_PENALTY",
+      "title": "Back-to-Back Fatigue & HCA Linear Spread Equation",
+      "paper_ref": "Manner (2015, SRP md/) - Modeling and Forecasting the Outcomes of NBA Basketball Games",
+      "drive_id": "1Vr-ledEBBc7LcfcLkKutAH-X_1k3R_HA",
+      "target_layer": "L08",
+      "formula_ascii": "y_{ijk} = lambda_hca + alpha*(B2B_i - B2B_j) + beta_i - beta_j + e_{ijk}",
+      "variables": {
+        "y_{ijk}": "Home margin of victory (Home - Away) for game k",
+        "lambda_hca": "Home-court advantage in points",
+        "B2B_i, B2B_j": "1 if team plays on zero days rest (second night of back-to-back)",
+        "beta_i, beta_j": "Latent team strength ratings"
+      },
+      "empirical_values": {
+        "seasons": "2006-07 to 2013-14 (8 seasons)",
+        "lambda_hca_pts": 2.7,
+        "alpha_b2b_pts": -1.8
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Canonical L08 B2B fatigue penalty (-1.8 pts differential) paired with 2.7-pt baseline HCA.",
+      "target_layer_slug": "L08_rest_travel_and_circadian"
+    },
+    {
+      "id": "EQ_SRP_2016_CUMULATIVE_FATIGUE_RF",
+      "title": "14-Day Cumulative Workload Injury Classifier",
+      "paper_ref": "Talukder et al. (2016, SRP md/) - Preventing In-Game Injuries for NBA Players",
+      "drive_id": "1U4GkYpnb7TvFY74HhSBTThaGkVb4kHTN",
+      "target_layer": "L08",
+      "formula_ascii": "P_inj(t..t+7) = RF_{B=100}(avg_speed_{14d}, GP_season, dist_{14d}, min_{14d}, FGA_{14d})",
+      "variables": {
+        "P_inj": "Probability of in-game injury in next 7 days",
+        "avg_speed_{14d}": "Player-tracking mean court speed over rolling 14-day window",
+        "GP_season": "Cumulative season games played"
+      },
+      "empirical_values": {
+        "trees_B": 100,
+        "auc_range": "0.85 to 0.92",
+        "top_predictors": "avg_speed, games_played, distance_covered, minutes, FGA (14d B2Bs rank low)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Demonstrates cumulative workload and tracking speed dominate naive B2B count in L08 fatigue risk.",
+      "target_layer_slug": "L08_rest_travel_and_circadian"
+    },
+    {
+      "id": "EQ_SRP_2015_SUP_F_BREAK",
+      "title": "Quandt-Andrews Structural Break Test & Dynamic Kalman Team State",
+      "paper_ref": "Manner (2015, SRP md/) - Modeling and Forecasting the Outcomes of NBA Basketball Games",
+      "drive_id": "1Vr-ledEBBc7LcfcLkKutAH-X_1k3R_HA",
+      "target_layer": "L09",
+      "formula_ascii": "sup F = max_{tau} F_tau(beta_pre == beta_post); beta_{i,k} = mu_i + phi*beta_{i,k-1} + eta_{i,k}",
+      "variables": {
+        "tau": "Candidate mid-season break date (star injury or major trade)",
+        "beta_{i,k}": "Dynamic Kalman state-space team strength at game k",
+        "phi": "Autoregressive persistence coefficient around team mean mu_i"
+      },
+      "empirical_values": {
+        "kalman_ar_phi": "~0 (rejects persistent team hot-hand; shocks reset mean via structural break)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Detects roster-shock regime shifts (injuries/trades) rather than overfitting short winning streaks.",
+      "target_layer_slug": "L09_injuries_and_availability"
+    },
+    {
+      "id": "EQ_SRP_2016_INJURY_REST_RULE",
+      "title": "High-Risk Injury Load-Management Threshold Rule",
+      "paper_ref": "Talukder et al. (2016, SRP md/) - Preventing In-Game Injuries for NBA Players",
+      "drive_id": "1U4GkYpnb7TvFY74HhSBTThaGkVb4kHTN",
+      "target_layer": "L09",
+      "formula_ascii": "DNP_rest = 1{ P_inj(t..t+7) > tau_inj }, tau_inj = 0.15",
+      "variables": {
+        "P_inj": "Predicted 7-day in-game injury hazard from 14-day tracking features",
+        "tau_inj": "Optimal intervention rest threshold"
+      },
+      "empirical_values": {
+        "threshold_p_inj": 0.15,
+        "top_risk_fraction_rested": 0.2,
+        "injuries_prevented_fraction": 0.6
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Predicts proactive DNP/load-management availability scratches in L09.",
+      "target_layer_slug": "L09_injuries_and_availability"
+    },
+    {
+      "id": "EQ_SRP_2026_LRAPM_UNSEEN_PRIOR",
+      "title": "Asymmetric Player RAPM Target for Unseen/Injury-Modified Lineups (L-RAPM)",
+      "paper_ref": "Petridis & Pelechrinis (2026, SRP md/) - Lineup Adjusted Plus-Minus",
+      "drive_id": "1vMdMFC7bOyPul0JCqMbQyYP4ZCEdqCgH",
+      "target_layer": "L09",
+      "formula_ascii": "min_{beta} ||y - X_lineup*beta||_2^2 + lam*||beta - pi||_2^2, pi_l = league_ppp + sum_{p in l} gamma_p",
+      "variables": {
+        "beta": "5-man lineup net efficiency vector",
+        "gamma_p": "Asymmetric off/def player RAPM impact",
+        "pi_l": "Additive player-sum prior for newly formed injury-replacement lineups"
+      },
+      "empirical_values": {
+        "lambda_off_player": 4000,
+        "lambda_def_player": 6000,
+        "unseen_lineup_rmse_gain": "~5% (1.5% / ~3.4 pts/game)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Computes clean replacement-lineup efficiency priors when injuries force zero-sample 5-man units.",
+      "target_layer_slug": "L09_injuries_and_availability"
+    },
+    {
+      "id": "EQ_SLOAN_2013_DECIG_ACCEL",
+      "title": "25Hz Smoothed Deci-g Player Acceleration & Co-Acceleration Decay",
+      "paper_ref": "Maymin (MIT Sloan 2013) - Acceleration in the NBA: Towards an Algorithmic Taxonomy of Basketball",
+      "drive_id": "1JBwEauUbkgPaltlVzWQKMnDATs8nMaWo",
+      "target_layer": "L10",
+      "formula_ascii": "a = 10 * 625 * (Delta^2 d_5ma) / 32.174 [deci-g]; P_coaccel(1s | a_off) = 1.0 - 0.25*(a_off - 1)",
+      "variables": {
+        "d_5ma": "5-frame moving average of 25Hz SportVU displacement in feet",
+        "a": "Instantaneous acceleration in deci-g (clipped at 7 dg)",
+        "P_coaccel": "1-second defender co-acceleration response probability"
+      },
+      "empirical_values": {
+        "half_court_plays_n": 30950,
+        "clip_deci_g": 7.0,
+        "pg_inertial_pct_lt_1dg": 0.81,
+        "c_inertial_pct_lt_1dg": 0.72,
+        "coaccel_1s_1_to_4dg": "100% @ 1dg, 75% @ 2dg, 50% @ 3dg, 25% @ 4dg"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Kinematic acceleration benchmark and burst-response curve for L10 biomechanics and return-to-play.",
+      "target_layer_slug": "L10_biomechanics_and_return_to_play"
+    },
+    {
+      "id": "EQ_SLOAN_2017_BODY_POSE_3PT",
+      "title": "17-Feature 3D/2D Shooting Biomechanics Classification",
+      "paper_ref": "Shah et al. (MIT Sloan 2017) - Body Shots: Analyzing Shooting Styles in the NBA",
+      "drive_id": "1IEzcnLjtU2u7gn6smiffA91fdyoqIbPc",
+      "target_layer": "L10",
+      "formula_ascii": "P(make | Pose_17) = sigma(w^T Phi_pose_17); open_gate: P > 0.53 vs tough_gate: P < 0.47",
+      "variables": {
+        "Phi_pose_17": "17 kinematic pose attributes (footwork alignment, shoulder balance, release, after-shot move)",
+        "P(make | Pose_17)": "Biomechanics-predicted shot quality score"
+      },
+      "empirical_values": {
+        "three_pt_shots_n": 1500,
+        "footwork_chi2_p": 3e-09,
+        "after_shot_move_chi2_p": 1e-06,
+        "logistic_map": 0.571
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Links lower-body footwork and post-release biomechanical balance to 3PT conversion.",
+      "target_layer_slug": "L10_biomechanics_and_return_to_play"
+    },
+    {
+      "id": "EQ_SRP_2016_GMRF_SPATIAL_ACCEL",
+      "title": "Matern-GMRF Spatial Acceleration in AR(2) Tracking Microtransitions",
+      "paper_ref": "Cervone, D'Amour, Bornn & Goldsberry (2016, SRP md/) - A Multiresolution Stochastic Process Model",
+      "drive_id": "1bohFtSeNX3DD0lkM6LLWRKWC5JlC5uyr",
+      "target_layer": "L10",
+      "formula_ascii": "z_{t+1} - 2*z_t + z_{t-1} = mu(z_t) + eps_t, mu(z) ~ Matern_GMRF(Q_precision)",
+      "variables": {
+        "z_t": "Player 2D court coordinates at 25Hz step t",
+        "mu(z)": "Position-dependent continuous spatial acceleration field",
+        "Q_precision": "Sparse Gaussian Markov Random Field precision matrix"
+      },
+      "empirical_values": {
+        "sampling_rate_hz": 25,
+        "spatial_basis": "Triangular mesh Matern-GMRF over NBA half-court"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Continuous-space kinematic acceleration model for court velocity and biomechanical cutting.",
+      "target_layer_slug": "L10_biomechanics_and_return_to_play"
+    },
+    {
+      "id": "EQ_SRP_2020_FOUL_GAMMA_HAZARD",
+      "title": "Hierarchical Bayesian Monotone Gamma Foul-Accumulation Survival Model",
+      "paper_ref": "Chu (2020, SRP md/) - Foul Accumulation in the NBA",
+      "drive_id": "1qLkQyTOwnb9F3x4_lCK1qi-cXyAU4WeB",
+      "target_layer": "L11",
+      "formula_ascii": "X_{ij}^(n) ~ Gamma(alpha_{in}, beta_{in}) right-censored; alpha_{i1}/beta_{i1} >= ... >= alpha_{i6}/beta_{i6}; alpha_{in} >= 1",
+      "variables": {
+        "X_{ij}^(n)": "Court minutes played between (n-1)-th and n-th personal foul for player i",
+        "alpha_{in}/beta_{in}": "Expected time to n-th foul (monotone decreasing as players guard conservatively or coach manages)"
+      },
+      "empirical_values": {
+        "reject_exponential_cases": "821 of 1010 cases (increasing foul hazard over stint)",
+        "positional_pattern": "Bigs foul fastest; coaching Q+1 foul-trouble benching shifts playing-time survival"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Models coach rotation-benching rules and player caution shifts under Q+1 foul trouble in L11.",
+      "target_layer_slug": "L11_coaching_minds_and_playcallers"
+    },
+    {
+      "id": "EQ_SLOAN_2013_CRASH_RETREAT_NET",
+      "title": "Coaching Offensive-Rebound Crash vs Retreat Expected Value Tradeoff",
+      "paper_ref": "Wiens, Balakrishnan, Brooks & Guttag (MIT Sloan 2013) - To Crash or Not To Crash",
+      "drive_id": "1qYnlK1m9G6LoiVBSFCA64JTfpHJ6IkKt",
+      "target_layer": "L11",
+      "formula_ascii": "CI = PI(<8ft) + NPC; RI = PO(>33ft) + NPR; Net_Gain = P(ORB)*Avg_Pts_For - P(DRB)*Avg_Pts_Against",
+      "variables": {
+        "CI, RI": "Crash Index (inside 8ft + moving >=5ft toward rim) and Retreat Index (>33ft + moving >=5ft away)",
+        "Net_Gain": "Expected net points per missed jump shot >=15ft"
+      },
+      "empirical_values": {
+        "missed_jumpers_n": 6521,
+        "mean_reaction_time_s": "2.22 (SD 0.65)",
+        "overall_mean_net_gain": -0.549,
+        "shift_ci1_ri2_to_ci2_ri1": "-0.62 -> -0.45 (+0.17 pts/poss, ~4 pts/game over 25 misses)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Quantifies head-coach scheme choice between crashing offensive glass vs retreating in transition.",
+      "target_layer_slug": "L11_coaching_minds_and_playcallers"
+    },
+    {
+      "id": "EQ_SLOAN_2013_DWIGHT_DETERRENCE",
+      "title": "Dwight Effect Interior Rim Deterrence & Close-Range FG% Suppression",
+      "paper_ref": "Goldsberry & Weiss (MIT Sloan 2013) - The Dwight Effect: Measuring Interior Defense",
+      "drive_id": "10BNISqVMEtxCbeaWd57zhJASrZmfY7tb",
+      "target_layer": "L12",
+      "formula_ascii": "Deterrence_5ft = P(Shot < 5ft | Big_Def < 5ft); CloseFG%_5ft = FGM(<5ft) / FGA(<5ft | Big_Def < 5ft)",
+      "variables": {
+        "Deterrence_5ft": "Share of opponent shots taken inside 5ft when interior anchor is within 5ft of rim",
+        "CloseFG%_5ft": "Opponent field goal percentage inside 5ft against rim protector"
+      },
+      "empirical_values": {
+        "sportvu_shots_n": 75000,
+        "interior_defenders_n": 52,
+        "league_avg_close_share_5ft": 0.572,
+        "howard_close_share": "0.482 (on 409 shots) vs Ibaka 0.740",
+        "league_avg_close_fg_pct": 0.497,
+        "hibbert_sanders_howard_close_fg": "Hibbert 38.2%, Sanders 38.4%, Howard 45.7% vs Scola 62.4%, Lee 61.0%"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "NBA interior trench analog (L12): separates shot-attempt deterrence from close-range FG% suppression.",
+      "target_layer_slug": "L12_trench_matchup_ol_vs_dl"
+    },
+    {
+      "id": "EQ_SLOAN_2013_PROXIMAL_CONTEST",
+      "title": "5-Foot Defender Shot-Proximity Contest FG% Differential",
+      "paper_ref": "Goldsberry & Weiss (MIT Sloan 2013) - The Dwight Effect: Measuring Interior Defense",
+      "drive_id": "10BNISqVMEtxCbeaWd57zhJASrZmfY7tb",
+      "target_layer": "L12",
+      "formula_ascii": "Proximal_FG% = FGM(d_def <= 5ft) / FGA(d_def <= 5ft); Contest_Rates = (rate_1ft, rate_3ft, rate_5ft)",
+      "variables": {
+        "d_def": "Distance from closest interior defender to shooter at release",
+        "Proximal_FG%": "Shooting percentage allowed when defender contests within 5 feet"
+      },
+      "empirical_values": {
+        "proximal_shots_n": "21042 (27.8% of total)",
+        "league_avg_proximal_fg_pct": 0.456,
+        "top_vs_bottom_proximal_fg": "Sanders 34.9%, Hibbert 38.7%, Howard 43.5% vs Varejao 54.2%"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Measures paint-contest rim protection efficiency in L12 interior matchups.",
+      "target_layer_slug": "L12_trench_matchup_ol_vs_dl"
+    },
+    {
+      "id": "EQ_SLOAN_2016_BALL_SCREEN_LOGIT",
+      "title": "Ball-Screen Defensive Coverage Multinomial Classifier & KL Divergence",
+      "paper_ref": "McIntyre, Brooks, Guttag & Wiens (MIT Sloan 2016) - Recognizing and Analyzing Ball Screen Defense",
+      "drive_id": "11XNuXbM247r-bIab1dHr7or9ppfN9s-s",
+      "target_layer": "L13",
+      "formula_ascii": "P(c | x) = exp(w_c^T x) / sum_{k in {over,under,switch,trap}} exp(w_k^T x); D_symKL(P||Q) = 0.5*(KL(P||Q)+KL(Q||P))",
+      "variables": {
+        "c": "Ball-screen defensive scheme class (over, under, switch, trap)",
+        "D_symKL": "Symmetric KL divergence measuring team-to-team PnR scheme similarity"
+      },
+      "empirical_values": {
+        "ball_screens_n": 270823,
+        "class_counts": "over=146314, under=69721, switch=37336, trap=17451",
+        "multinomial_accuracy": 0.69
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Classifies pick-and-roll coverage schemes for L13 scheme-vs-scheme matchup vectors.",
+      "target_layer_slug": "L13_scheme_vs_scheme"
+    },
+    {
+      "id": "EQ_SLOAN_2017_BHOSTGUSTERS_LSTM",
+      "title": "Role-Assigned Multi-Agent Ghosting Defensive Scheme LSTM",
+      "paper_ref": "Seidl et al. (MIT Sloan 2017) - Bhostgusters: Realtime Interactive Play Sketching",
+      "drive_id": "1eLq_iHfOwcCKTjOMsavz6_nAXI3F63BJ",
+      "target_layer": "L13",
+      "formula_ascii": "h_t^(r) = LSTM_r(s_t_247, h_{t-1}^(r)); Assignment = Hungarian(Cost_role); Template_blend = sigma(w^T centroid_team)",
+      "variables": {
+        "s_t_247": "247-dim state (global xy, polar r/cos/sin, team one-hot, clocks, fouls, fatigue clock)",
+        "Assignment": "Hungarian optimal role assignment over 5 defensive agents"
+      },
+      "empirical_values": {
+        "possessions_n": "30764 (avg 12.64s)",
+        "rollout_2s_err_league_generic_ft": 8.22,
+        "rollout_2s_err_team_specific_sas_ft": 6.59,
+        "ensemble_dispersion_growth_ft_per_s": 0.16
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Benchmarks team-specific defensive positioning rotations against league-average ghost baselines.",
+      "target_layer_slug": "L13_scheme_vs_scheme"
+    },
+    {
+      "id": "EQ_SRP_2015_COUNTERPOINTS_ANCHOR",
+      "title": "HMM Guarding Matchup Centroid & Counterpoints Disruption Score",
+      "paper_ref": "Franks, Miller, Bornn & Goldsberry (2015, SRP md/) - Counterpoints: Advanced Defensive Metrics",
+      "drive_id": "1J8sGOVlOKssMCMKxDTiNYg1BvOSvVjBk",
+      "target_layer": "L14",
+      "formula_ascii": "mu_def = gamma_O*O + gamma_B*B + gamma_H*H (sum gamma=1); V_t = Obs_t/Exp_t; D = Obs_Pts_Against / sum(eff*pts)",
+      "variables": {
+        "O, B, H": "Offensive assignment location, ball location, and hoop anchor",
+        "V_t": "Time-varying offensive volume allowed relative to expected",
+        "D": "Shot disruption score (observed vs expected efficiency allowed)"
+      },
+      "empirical_values": {
+        "metrics": "Original, Pre-shot, and Fractional Counterpoints spatial defender attribution"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Decomposes individual defender-vs-shooter impact into shot deterrence (V_t) and contest disruption (D).",
+      "target_layer_slug": "L14_player_vs_player"
+    },
+    {
+      "id": "EQ_SRP_2016_DEF_OPT_ANCHOR",
+      "title": "Franks Optimal Defender Spatial Tracking Anchor Weights",
+      "paper_ref": "Cervone, D'Amour, Bornn & Goldsberry (2016, SRP md/) - A Multiresolution Stochastic Process Model",
+      "drive_id": "1bohFtSeNX3DD0lkM6LLWRKWC5JlC5uyr",
+      "target_layer": "L14",
+      "formula_ascii": "m_opt = 0.62 * z_off + 0.11 * z_bask + 0.27 * z_ball",
+      "variables": {
+        "z_off": "2D court position of assigned offensive player",
+        "z_bask": "Basket rim coordinates",
+        "z_ball": "Ball carrier coordinates"
+      },
+      "empirical_values": {
+        "w_off": 0.62,
+        "w_bask": 0.11,
+        "w_ball": 0.27
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Empirical equilibrium defender positioning weights balancing man assignment, rim protection, and ball gap.",
+      "target_layer_slug": "L14_player_vs_player"
+    },
+    {
+      "id": "EQ_SRP_2021_CORNER3_NASH",
+      "title": "Corner-3 vs Drive Help-Defense Zero-Sum Nash Equilibrium",
+      "paper_ref": "Pelechrinis & Goldsberry (2021, SRP md/) - The Anatomy of Corner 3s in the NBA",
+      "drive_id": "1mRmokksu8_w-Jw_HXLa6l1knwZvbEUdG",
+      "target_layer": "L15",
+      "formula_ascii": "Drive_Reduction(d) = 1 - ((22 - d) / 22)^alpha; Nash_mix = argmax_off min_def E[Pts(corner_3, drive | d)]",
+      "variables": {
+        "d": "Help defender distance from corner shooter toward driving lane (0..22 ft)",
+        "alpha": "Curvature of rim-drive value suppression"
+      },
+      "empirical_values": {
+        "corner3_fg_pct": "38.8% (1.14 EPS)",
+        "atb3_fg_pct": "34.7% (~+12 pts/100 shots edge to corner 3)",
+        "corner3_assist_rate": ">90% vs ~70% ATB3",
+        "actual_avg_help_dist_ft": "12.3 ft (unit-disk linger bias vs bimodal Nash)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Game-theoretic coaching tradeoff between corner-3 closeouts and paint help in L15.",
+      "target_layer_slug": "L15_coach_vs_coach"
+    },
+    {
+      "id": "EQ_SRP_2018_SHOTMIX_SHARPE",
+      "title": "Two-Point vs Three-Point Offensive Portfolio Sharpe Ratio",
+      "paper_ref": "Fichman & O'Brien (2018, SRP md/) - The Contribution of 3-Point Shooting Efficiency to Team Success",
+      "drive_id": "1yKrUUsPEjf5bs8pJR9rBRrK91H15BoNf",
+      "target_layer": "L15",
+      "formula_ascii": "SR = (2*a2*p2 + 3*a3*p3) / sqrt(4*a2^2*sig2^2 + 9*a3^2*sig3^2 + 12*a2*a3*r*sig2*sig3)",
+      "variables": {
+        "a2, a3": "Portfolio shot-attempt shares (a2 + a3 = 1)",
+        "p2, p3": "Expected 2PT and 3PT shooting percentages",
+        "sig2, sig3, r": "Game-to-game shooting variance and 2PT-3PT correlation"
+      },
+      "empirical_values": {
+        "framework": "Markowitz mean-variance shot portfolio optimization for coaching pace/variance strategy"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Balances expected offensive PPS against variance for underdog/favorite coaching gameplans.",
+      "target_layer_slug": "L15_coach_vs_coach"
+    },
+    {
+      "id": "EQ_SRP_2015_SHOT_DETERRENCE_LOGIT",
+      "title": "Graphical Matchup Shot-Frequency Deterrence Logit",
+      "paper_ref": "Oh, Keshri & Iyengar (2015, SRP md/) - Graphical Model for Basketball Match Simulation",
+      "drive_id": "13dAi_Fw9Uq1-5Y0o1drY0nj1hMNpWDqX",
+      "target_layer": "L16",
+      "formula_ascii": "logit P(S_i = 1) = gamma_i - sum_{j in L_d} w_ij*beta_j + (gamma_tilde_i - 0.25*sum_{k in L_o, k!=i} gamma_tilde_k)",
+      "variables": {
+        "S_i": "Indicator that offensive player i takes the possession shot",
+        "w_ij": "Defensive matchup assignment weight between defender j and shooter i",
+        "beta_j": "Defender j shot-frequency suppression skill",
+        "gamma_i, gamma_tilde_i": "Shooter intrinsic volume and relative teammate crowding offset"
+      },
+      "empirical_values": {
+        "oos_player_ppg_r2": 0.63,
+        "is_player_ppg_r2": 0.74
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Captures how opposing defensive schemes/assignments choke off a primary scorer's shot volume.",
+      "target_layer_slug": "L16_coach_vs_player"
+    },
+    {
+      "id": "EQ_SRP_2015_MATCHUP_EFF_LOGIT",
+      "title": "Zone-Conditioned Shooter vs Defensive Lineup Efficiency Logit",
+      "paper_ref": "Oh, Keshri & Iyengar (2015, SRP md/) - Graphical Model for Basketball Match Simulation",
+      "drive_id": "13dAi_Fw9Uq1-5Y0o1drY0nj1hMNpWDqX",
+      "target_layer": "L16",
+      "formula_ascii": "logit P(Y = 1 | i, j, d) = theta_{i,d} - phi_{j,d}",
+      "variables": {
+        "Y": "Field-goal make indicator in court zone d",
+        "theta_{i,d}": "Shooter i efficiency parameter in zone d",
+        "phi_{j,d}": "Defensive matchup j suppression parameter in zone d"
+      },
+      "empirical_values": {
+        "validation": "2013-14 NBA holdout game simulator"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Couples offensive zone conversion skill against defensive personnel zone suppression.",
+      "target_layer_slug": "L16_coach_vs_player"
+    },
+    {
+      "id": "EQ_SLOAN_2019_CHUCKERS_LPL",
+      "title": "Lineup Points Lost (LPL) Spatial Allocative Shot-Volume Residual",
+      "paper_ref": "Sandholtz, Mortensen & Bornn (MIT Sloan 2019) - Chuckers: Measuring Lineup Shot Distribution Optimality",
+      "drive_id": "1_DEiBDxXAvkYXTRtfD8HBboLbmMSqdCj",
+      "target_layer": "L17",
+      "formula_ascii": "LPL_c = sum_p (OEP_{c,p} - AEP_{c,p}) = sum_p v_c * FG%_hat_{c,p} * (lambda_c(r_FG%) - lambda_{c,p})",
+      "variables": {
+        "OEP_{c,p}, AEP_{c,p}": "Optimal vs actual expected points in shot zone c for player p",
+        "lambda_{c,p}": "Actual shot allocation share vs optimal rank-matched share lambda_c(r_FG%)",
+        "v_c": "Zone point value (2 or 3)"
+      },
+      "empirical_values": {
+        "metric_Decomposition": "Lineup Points Lost LPL_c and Player LPL Contribution PLC_{c,p}"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Measures player shot-selection discipline (chucker penalty) relative to lineup optimal efficiency.",
+      "target_layer_slug": "L17_player_vs_scheme"
+    },
+    {
+      "id": "EQ_SLOAN_2024_SHOT_SELECTION_CORR",
+      "title": "True Shot Chart GAM Selection Efficiency (SSE) & Exogenous Shooting (ESA)",
+      "paper_ref": "Ehrlich & Sanders (MIT Sloan 2024) - Estimating NBA Team Shot Selection Using Generalized Additive Models",
+      "drive_id": "1yrZ34uR1jWQbRrCvT_3ETeiQPqc_gJ_B",
+      "target_layer": "L17",
+      "formula_ascii": "SSE = corr_grid(E[vol(x,y)], E[TruePts(x,y)]); ESA = mean_grid(E[TruePts(x,y)]); TruePts = FGPts + FT_pursuant_pts",
+      "variables": {
+        "E[vol(x,y)]": "GAM expected spatial shot volume proportion at court cell (x,y)",
+        "E[TruePts(x,y)]": "GAM expected true points per attempt including shooting fouls"
+      },
+      "empirical_values": {
+        "sse_median_range": "0.27 (SD 0.06, range 0.01-0.44; rose 0.23 -> 0.32 from 2016-17 to 2022-23)",
+        "esa_vs_observed_true_pps": "ESA median 0.88 vs observed 1.13 true PPS (+0.25 PPS from selection)",
+        "true_3pt_dispremium_2021_22": "-0.066 pts per 3PA (when including shooting-foul FTs)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Separates spatial shot-selection quality from raw shotmaking and corrects naive 3PT > 2PT bias via FTs.",
+      "target_layer_slug": "L17_player_vs_scheme"
+    },
+    {
+      "id": "EQ_SRP_2016_COMPLEMENTARY_EVP",
+      "title": "Lineup Event-Tree Multinomial EVP & Cross-Skill Substitution Matrix",
+      "paper_ref": "Kuehn (2016, SRP md/) - Accounting for Complementary Skill Sets: Evaluating NBA Lineups",
+      "drive_id": "1SynDRfP9Csxrs-51DnbWYxXlofDcGZZs",
+      "target_layer": "L18",
+      "formula_ascii": "EVP_L = sum_{e=1}^{10} V_e * P_L(e | sum_{i in L} S_i, sum_{i in L} beta_x*S_{ix}^2, sum_{i!=j} delta_{xy}*S_{ix}*S_{jy})",
+      "variables": {
+        "V_e": "Expected point value of terminal event e in 10-outcome possession tree",
+        "beta_x": "Own-skill diminishing-returns substitution parameter",
+        "delta_{xy}": "Cross-skill teammate complementarity coefficient"
+      },
+      "empirical_values": {
+        "avg_lineup_evp": 1.0765,
+        "rim_0_3ft_evp": 1.4626,
+        "corner3_evp": 1.3478,
+        "own_substitutability": "ORB -0.1499, DRB -0.1775, Corner3 -0.1784, Rim_0_3ft -0.0858",
+        "teammate_spillover_range": "+0.0668 to -0.1414 EVP"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Core L18 lineup synergy kernel quantifying diminishing returns when stacking redundant skills.",
+      "target_layer_slug": "L18_scheme_vs_team"
+    },
+    {
+      "id": "EQ_SLOAN_2020_CLUSTER_EB_NETRTG",
+      "title": "Soft 9-Cluster GMM Lineup & Empirical-Bayes Net Rating Shrinkage",
+      "paper_ref": "Kalman & Bosch (MIT Sloan 2020) - NBA Lineup Analysis on Clustered Player Tendencies",
+      "drive_id": "1T6cmZgIbigP2afyjMFN4VEeepO4ZJksL",
+      "target_layer": "L18",
+      "formula_ascii": "Adj_NetRtg = (Poss / 600)*Actual_NetRtg + (1 - Poss / 600)*Team_NetRtg  for Poss < 600",
+      "variables": {
+        "Poss": "Observed 5-man lineup possessions played",
+        "Actual_NetRtg": "Raw lineup Net Rating per 100 possessions",
+        "Team_NetRtg": "Season team-level Net Rating shrinkage target"
+      },
+      "empirical_values": {
+        "lineups_analyzed": 14234,
+        "gmm_archetypes_bic": 9,
+        "shrinkage_poss_cap": 600,
+        "rf_bootstrap_config": "500 trees x 100 bootstraps across 3.1M soft-clustered lineup combinations"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Stabilizes small-sample 5-man lineup NetRtg and maps soft GMM archetype synergies.",
+      "target_layer_slug": "L18_scheme_vs_team"
+    },
+    {
+      "id": "EQ_SRP_2017_LINNET_BRADLEY_TERRY",
+      "title": "LinNet Node2Vec Lineup Matchup Graph + Bradley-Terry Win Predictor",
+      "paper_ref": "Pelechrinis (2017, SRP md/) - LinNet: Probabilistic Lineup Evaluation Through Network Science",
+      "drive_id": "1GHOm-inPbNiPh3gbToIMu5vGnNGqCVrB",
+      "target_layer": "L18",
+      "formula_ascii": "P(lambda_i > lambda_j) = exp(u_i^T w) / (exp(u_i^T w) + exp(u_j^T w)), u_i = node2vec(G_matchup; d=128, p=0.5, q=3)",
+      "variables": {
+        "G_matchup": "Weighted directed win/loss network over 5-man lineups",
+        "u_i": "128-dim node2vec structural embedding of lineup i",
+        "lambda_i": "Bradley-Terry latent matchup strength"
+      },
+      "empirical_values": {
+        "embedding_dim": 128,
+        "node2vec_p_q": "p=0.5, q=3",
+        "matchup_accuracy": "67% (vs APM 55%, PageRank 53%)",
+        "brier_score": "0.19 (vs climatology 0.25)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Captures intransitive rock-paper-scissors lineup-vs-lineup interactions via network embeddings.",
+      "target_layer_slug": "L18_scheme_vs_team"
+    },
+    {
+      "id": "EQ_SRP_2012_OU_LEAD_DIFFUSION",
+      "title": "Ornstein-Uhlenbeck Lead Restoring Force & Anti-Persistent Score Diffusion",
+      "paper_ref": "Gabel & Redner (2012, SRP md/) - Random Walk Picture of Basketball Scoring",
+      "drive_id": "19oIyxY4Xhyq9Vhb9BuQerd-QmrydtWji",
+      "target_layer": "L19",
+      "formula_ascii": "S(L) = 0.5 - c*L; D_ap = (l^2 / (2*tau)) * (q / (1 - q)); Pe = v^2 * T / (2 * D)",
+      "variables": {
+        "L": "Current score lead (home - away)",
+        "S(L)": "Probability trailing/leading momentum bias as linear function of lead L",
+        "q": "Anti-persistent probability same team scores consecutively",
+        "D_ap, Pe": "Score-margin diffusivity and game-state Peclet number"
+      },
+      "empirical_values": {
+        "anti_persistent_q": 0.348,
+        "ou_restoring_slope_c": 0.0022,
+        "d_ap_theoretical": 0.0384,
+        "d_fit_empirical_pts2_per_s": 0.0363,
+        "peclet_number_pe": 0.55
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Exact Ornstein-Uhlenbeck mean-reversion and diffusion model for live game-state win probability in L19.",
+      "target_layer_slug": "L19_pace_and_game_state_clock"
+    },
+    {
+      "id": "EQ_SRP_2016_EPV_THEOREM",
+      "title": "Multiresolution Conditional Expected Possession Value (EPV) Decomposition",
+      "paper_ref": "Cervone, D'Amour, Bornn & Goldsberry (2016, SRP md/) - A Multiresolution Stochastic Process Model",
+      "drive_id": "1bohFtSeNX3DD0lkM6LLWRKWC5JlC5uyr",
+      "target_layer": "L19",
+      "formula_ascii": "nu_t = E[X | F_t^Z] = sum_c E[X | C_{delta_t} = c] * P(C_{delta_t} = c | F_t^Z)",
+      "variables": {
+        "X": "Points scored by offense at end of possession",
+        "F_t^Z": "Continuous tracking filtration up to clock time t",
+        "C_{delta_t}": "Coarse macrotransition state (ball handler, pass/shot/turnover event)"
+      },
+      "empirical_values": {
+        "theorem": "Theorem 2.1 exact Rao-Blackwellized multiresolution conditional expectation"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Foundational clock-and-tracking continuous-time EPV equation linking micro motion to terminal points.",
+      "target_layer_slug": "L19_pace_and_game_state_clock"
+    },
+    {
+      "id": "EQ_SRP_2019_DEEPHOOPS_EPV",
+      "title": "DeepHoops Context-Conditioned Possession Value Process",
+      "paper_ref": "Sicilia, Pelechrinis & Goldsberry (2019, SRP md/) - DeepHoops: Evaluating Micro-Actions",
+      "drive_id": "1ASkge6a9UMmRLizHxdSXrLscP8gNVRk7",
+      "target_layer": "L19",
+      "formula_ascii": "eps_pi(tau) = beta_pi + E[nu(y) | W_tau, {s_j}]",
+      "variables": {
+        "W_tau": "Sliding spatial-temporal window of length T up to possession time tau",
+        "beta_pi": "Baseline unconditional possession expected points",
+        "nu(y)": "Terminal outcome point value residual"
+      },
+      "empirical_values": {
+        "beta_pi_baseline": 1.02,
+        "nu_fga": 0.23,
+        "nu_tov": -1.02,
+        "window_T_frames": 128,
+        "blind_spot_r_frames": "16 frames @ 25Hz"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Deep sequence estimator tracking real-time possession value against shot-clock context.",
+      "target_layer_slug": "L19_pace_and_game_state_clock"
+    },
+    {
+      "id": "EQ_SRP_2016_COMPETING_RISK_HAZARD",
+      "title": "Competing-Risks Log-Linear Macrotransition Usage Hazard",
+      "paper_ref": "Cervone, D'Amour, Bornn & Goldsberry (2016, SRP md/) - A Multiresolution Stochastic Process Model",
+      "drive_id": "1bohFtSeNX3DD0lkM6LLWRKWC5JlC5uyr",
+      "target_layer": "L20",
+      "formula_ascii": "log lambda_j(t) = beta_j^T W(t) + xi_j(z_ball) + xi_tilde_j(z_recv)",
+      "variables": {
+        "lambda_j(t)": "Instantaneous hazard of action j (pass to player k, shot attempt, or turnover)",
+        "W(t)": "Player spacing, defender distance, and shot-clock covariates",
+        "xi_j, xi_tilde_j": "Spatially smoothed random effects for ballhandler and target receiver"
+      },
+      "empirical_values": {
+        "model_scope": "All on-ball macrotransitions at 25Hz across possession clock"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Governs instantaneous player shot/pass/TOV usage shares conditioned on floor geometry.",
+      "target_layer_slug": "L20_usage_snap_route_shares"
+    },
+    {
+      "id": "EQ_SLOAN_2014_HOT_HAND_USAGE",
+      "title": "Hot-Hand Shot-Attempt Usage Share & Spatial Difficulty Shift",
+      "paper_ref": "Bocskocsky, Ezekowitz & Stein (MIT Sloan 2014) - The Hot Hand: A New Approach",
+      "drive_id": "1c0Y9wVH5y7SeCWe2MMQNwY4__7Rlbnb-",
+      "target_layer": "L20",
+      "formula_ascii": "Delta P(next_shot) = +0.015 per heat unit; Delta d_shot = +2.144*(heat) ft; Delta d_def = -0.046 ft",
+      "variables": {
+        "next_shot": "Probability hot shooter takes team's immediately following shot",
+        "d_shot, d_def": "Shot distance and closest-defender distance shift"
+      },
+      "empirical_values": {
+        "shots_n": 83000,
+        "next_shot_usage_lift": "+1.5 percentage points",
+        "shot_distance_shift_ft": "+0.54 ft (2.144 * 0.25)",
+        "defender_cushion_loss_ft": -0.046
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Shows hot shooters gain usage (+1.5 pp) while simultaneously drawing tighter contests and deeper shots.",
+      "target_layer_slug": "L20_usage_snap_route_shares"
+    },
+    {
+      "id": "EQ_SRP_2015_PASS_NETWORK_SOFTMAX",
+      "title": "Directed Teammate Passing Softmax Network",
+      "paper_ref": "Oh, Keshri & Iyengar (2015, SRP md/) - Graphical Model for Basketball Match Simulation",
+      "drive_id": "13dAi_Fw9Uq1-5Y0o1drY0nj1hMNpWDqX",
+      "target_layer": "L21",
+      "formula_ascii": "P(i -> j | L_o) = exp(alpha_{ij}) / sum_{k in L_o, k != i} exp(alpha_{ik})",
+      "variables": {
+        "alpha_{ij}": "Directed propensity parameter for ballhandler i passing to teammate j",
+        "L_o": "5-player offensive lineup on floor"
+      },
+      "empirical_values": {
+        "validation": "Integrated in graphical match simulator achieving OOS Win% R^2 = 0.87"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Captures playmaker-to-finisher passing usage edges for AST and teammate scoring props.",
+      "target_layer_slug": "L21_qb_processing_and_pressure"
+    },
+    {
+      "id": "EQ_SLOAN_2020_PASSING_XA_GAM",
+      "title": "Tracking-Data Pass Detection & GAM Expected Assist (xA) Model",
+      "paper_ref": "Lagarde, Hyman, Pena & Dasani (SAC 2020, Sloan link) - Quantifying Passing: Expected Assist Model",
+      "drive_id": "1JEUZIDVIfbyDIReupIwHvmWQUrW8-qgB",
+      "target_layer": "L21",
+      "formula_ascii": "xA = GAM(pass_dist, pass_angle, recv_sep, convex_hull_area, def_vel) * P(shot | pass)",
+      "variables": {
+        "xA": "Expected assist probability generated by pass event",
+        "convex_hull_area": "5-player offensive floor spacing polygon area in sq ft"
+      },
+      "empirical_values": {
+        "sample": "Clippers 15 games Dec 2015; 546 LAC vs LAL passes -> 393 detected",
+        "pass_detector_recall": 0.72,
+        "pass_detector_precision": 0.858,
+        "convex_hull_clippers_vs_lakers_sqft": "452.51/515.79 vs 178.95/203.00 ft^2"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "De-noises raw AST totals via pass-quality GAM and team spacing convex-hull geometry.",
+      "target_layer_slug": "L21_qb_processing_and_pressure"
+    },
+    {
+      "id": "EQ_SRP_2016_EPVA_SATIS",
+      "title": "Ballhandler EPV-Added (EPVA) & Shot Satisfaction (SATIS)",
+      "paper_ref": "Cervone, D'Amour, Bornn & Goldsberry (2016, SRP md/) - A Multiresolution Stochastic Process Model",
+      "drive_id": "1bohFtSeNX3DD0lkM6LLWRKWC5JlC5uyr",
+      "target_layer": "L21",
+      "formula_ascii": "EPVA(l) = (1/G_l)*sum(nu_{t_e} - nu_{t_s}^r(l)); SATIS(l) = mean_{t in T_shot}[nu_t - max_{pass} E[X|pass]]",
+      "variables": {
+        "nu_{t_e} - nu_{t_s}^r": "EPV gain from touch start (vs replacement ballhandler r) to touch end",
+        "SATIS(l)": "Shot value minus best available pass option at moment of shot"
+      },
+      "empirical_values": {
+        "top_epva_leaders": "Durant +3.26, LeBron +2.96 pts/game over replacement"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Quantifies ballhandler decision quality (scoring vs passing) in L21.",
+      "target_layer_slug": "L21_qb_processing_and_pressure"
+    },
+    {
+      "id": "EQ_SRP_2019_DEEPHOOPS_MICRO_EPA",
+      "title": "DeepHoops Micro-Action EPV Impulse Estimator",
+      "paper_ref": "Sicilia, Pelechrinis & Goldsberry (2019, SRP md/) - DeepHoops: Evaluating Micro-Actions",
+      "drive_id": "1ASkge6a9UMmRLizHxdSXrLscP8gNVRk7",
+      "target_layer": "L21",
+      "formula_ascii": "Delta eps_pi(alpha, tau) = eps_pi(tau + eps) - eps_pi(tau - eps)",
+      "variables": {
+        "alpha": "Micro-action event (off-ball screen, cut, pass, dribble penetration)",
+        "tau": "Event timestamp; eps small half-window around action"
+      },
+      "empirical_values": {
+        "sampling_rate_hz": 25,
+        "window_length_T": 128
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Credits playmakers and off-ball screeners for pre-shot expected-point creation.",
+      "target_layer_slug": "L21_qb_processing_and_pressure"
+    },
+    {
+      "id": "EQ_SLOAN_2012_COURTVISION_SPREAD_RANGE",
+      "title": "CourtVision Spatial Spread & Effective Range Metrics",
+      "paper_ref": "Goldsberry (MIT Sloan 2012) - CourtVision: New Visual and Spatial Analytics",
+      "drive_id": "1Fmu-bgx0r531Leb_P4zfYfOj1ZZBx1ra",
+      "target_layer": "L22",
+      "formula_ascii": "Spread% = 100*(1/1284)*sum_{i=1}^{1284} I(FGA_i >= 1); Range% = 100*(1/1284)*sum_{i=1}^{1284} I(PPA_i > 1.0)",
+      "variables": {
+        "i": "1ft x 1ft half-court spatial cell (1,284 total cells)",
+        "PPA_i": "Points per attempt in cell i"
+      },
+      "empirical_values": {
+        "fga_sample_2006_2011": ">700000 shots",
+        "grid_cells": 1284,
+        "spread_benchmarks": "Bryant 83.4% (1071), Allen 74.1% (952), Howard 23.8%",
+        "range_benchmarks": "NBA avg 18.5%, Nash 31.6% (406), Allen 30.1% (386), Bryant 29.8% (383), Nowitzki 29.0% (373), Howard 6.5%, Nene 3.7%"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Foundational 1ft^2 shooting separation/coverage footprint benchmark for L22 shot quality.",
+      "target_layer_slug": "L22_receiving_separation_and_yac"
+    },
+    {
+      "id": "EQ_SLOAN_2025_TIPP_SHOT_VALUE",
+      "title": "Rebound-Augmented True Shot Value (TIPP)",
+      "paper_ref": "Koi (MIT Sloan 2025) - Enhancing NBA True Shot Charts with Expected Rebounds",
+      "drive_id": "1Lk5nmyz2SaWS7I2nVTCbn_0__xnaidw4",
+      "target_layer": "L22",
+      "formula_ascii": "TIPP(x,y) = TruePoints(x,y) + E[ORB_team | shot(x,y)] * PPP_post_ORB",
+      "variables": {
+        "TruePoints(x,y)": "Expected FG + shooting-foul FT points from shot location (x,y)",
+        "E[ORB_team | shot(x,y)]": "Spatial expected offensive-rebound probability conditional on miss",
+        "PPP_post_ORB": "Expected points per possession following an offensive rebound"
+      },
+      "empirical_values": {
+        "ppp_post_orb": 1.102,
+        "orb_pct_rim": 0.3873,
+        "orb_pct_midrange": 0.21,
+        "orb_pct_3pt": 0.2854,
+        "orb_pct_2pt": 0.3223
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Upgrades shot quality by adding post-miss offensive-rebound putback equity (+1.102 PPP * ORB%).",
+      "target_layer_slug": "L22_receiving_separation_and_yac"
+    },
+    {
+      "id": "EQ_SLOAN_2014_COMPLEX_HEAT",
+      "title": "Shot-Difficulty Residualized Hot-Hand Estimator (Complex Heat)",
+      "paper_ref": "Bocskocsky, Ezekowitz & Stein (MIT Sloan 2014) - The Hot Hand: A New Approach",
+      "drive_id": "1c0Y9wVH5y7SeCWe2MMQNwY4__7Rlbnb-",
+      "target_layer": "L22",
+      "formula_ascii": "Complex_Heat_n = Actual%_n - E[P_hat]_n  (n=4 prior shots)",
+      "variables": {
+        "Actual%_n": "Observed make percentage over previous n shots",
+        "E[P_hat]_n": "Expected FG% conditioned on shot distance, defender proximity, clock, and dribble count"
+      },
+      "empirical_values": {
+        "shots_n": 83000,
+        "lookback_n": 4,
+        "conditional_hot_hand_lift": "+0.54 pp per 1 make out of 4 (+1.2% to +2.4% adjusted shooting)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Separates true shooting variance streaks from shot-difficulty selection confounding.",
+      "target_layer_slug": "L22_receiving_separation_and_yac"
+    },
+    {
+      "id": "EQ_SLOAN_2017_BHOSTGUSTERS_EPM",
+      "title": "Closest-Two-Defender Expected Possession Value Model (EPM)",
+      "paper_ref": "Seidl et al. (MIT Sloan 2017) - Bhostgusters: Realtime Interactive Play Sketching",
+      "drive_id": "1eLq_iHfOwcCKTjOMsavz6_nAXI3F63BJ",
+      "target_layer": "L22",
+      "formula_ascii": "EPM(s) = f_reg(shot_loc, ball_state, d_1st_def, d_2nd_def)",
+      "variables": {
+        "shot_loc": "2D court coordinates of shooter",
+        "ball_state": "Catch-and-shoot vs pull-up / drive state",
+        "d_1st_def, d_2nd_def": "Distances to nearest and second-nearest defenders"
+      },
+      "empirical_values": {
+        "training_possessions": 30764
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Captures two-defender closeout geometry for expected shot efficiency.",
+      "target_layer_slug": "L22_receiving_separation_and_yac"
+    },
+    {
+      "id": "EQ_SLOAN_2014_3D_REBOUNDING",
+      "title": "Three Dimensions of Rebounding (Voronoi Positioning, Hustle, Conversion)",
+      "paper_ref": "Maheswaran et al. / Second Spectrum (MIT Sloan 2014) - The Three Dimensions of Rebounding",
+      "drive_id": "1dyML7kyXqez6GFVtRRqwrpYQlbSB_H9t",
+      "target_layer": "L23",
+      "formula_ascii": "Rebounding = (Positioning + Hustle) * Conversion; Pos = int_{Voronoi(p,t_shot)} P(reb_loc|shot_loc) dA; Crash = (P_rim - P_shot) - E_OLS[.|P_shot]",
+      "variables": {
+        "Positioning": "Voronoi spatial integral of rebound-landing PDF at shot release",
+        "Crash": "Residualized movement toward rim between shot release and rim arrival",
+        "Hustle": "Residualized P(closest within 10ft | P_shot)",
+        "Conversion": "Residualized (REB / Opp) | P_shot"
+      },
+      "empirical_values": {
+        "drb_leaders": "Sanders, Hibbert, Leonard >30% DRB%(Shot)",
+        "orb_leader": "Reggie Evans 15.8% ORB%(Shot)",
+        "def_crash_leader": "Kevin Garnett +3.4% residual crash"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Decomposes rebounding props into independent spatial positioning, crash/hustle effort, and conversion.",
+      "target_layer_slug": "L23_red_zone_and_goal_line"
+    },
+    {
+      "id": "EQ_SLOAN_2025_RROE_REBOUND",
+      "title": "Spatial Voronoi Rebounds Over Expected (RROE)",
+      "paper_ref": "Koi (MIT Sloan 2025) - Enhancing NBA True Shot Charts with Expected Rebounds",
+      "drive_id": "1Lk5nmyz2SaWS7I2nVTCbn_0__xnaidw4",
+      "target_layer": "L23",
+      "formula_ascii": "E_k(p) = sum_{h in H} P(r in h | x,y) * coverage(Voronoi(p), h); RROE(p) = (1/n) * sum_{k=1}^n (R_k - E_k)",
+      "variables": {
+        "h": "Discretized court rebound landing hexagon/cell in set H",
+        "E_k(p)": "Expected rebound probability for player p on missed shot k",
+        "RROE(p)": "Individual rebounding skill above spatial Voronoi expectation"
+      },
+      "empirical_values": {
+        "rroe_range": "-10% to +7%",
+        "team_drb_brier": 0.0767,
+        "team_drb_auc": 0.98,
+        "mean_expected_vs_real_ind": "10.19% expected vs 9.97% actual"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "High-AUC spatial expected-rebounding benchmark for L23 REB prop modeling.",
+      "target_layer_slug": "L23_red_zone_and_goal_line"
+    },
+    {
+      "id": "EQ_SLOAN_2012_PROBIT_WVP",
+      "title": "Clutch Leverage Probit Win Value of a Point (WVP)",
+      "paper_ref": "Goldman & Rao (MIT Sloan 2012) - Effort vs. Concentration: The Asymmetric Impact of Pressure",
+      "drive_id": "131PLQjcTjfp1AUTwUqyEoTHo6iTDbTlr",
+      "target_layer": "L23",
+      "formula_ascii": "P(win) = Phi((S_h - S_a + N*(mu_h - mu_a))/sqrt(N*(sigma_h^2 + sigma_a^2))); WVP = dP/dS_h = phi(z)/sqrt(N*(sigma_h^2 + sigma_a^2))",
+      "variables": {
+        "S_h - S_a": "Current score margin",
+        "N": "Remaining possessions in game",
+        "mu, sigma^2": "Team per-possession net rating mean and variance",
+        "WVP": "Instantaneous leverage derivative (win probability shift per 1 point)"
+      },
+      "empirical_values": {
+        "possessions_n": 1300000
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Exact leverage weight WVP for clutch high-leverage possession modeling in L23.",
+      "target_layer_slug": "L23_red_zone_and_goal_line"
+    },
+    {
+      "id": "EQ_SLOAN_2012_CLUTCH_FT_CHOKE",
+      "title": "High-Leverage Home Free-Throw Choke Regression",
+      "paper_ref": "Goldman & Rao (MIT Sloan 2012) - Effort vs. Concentration: The Asymmetric Impact of Pressure",
+      "drive_id": "131PLQjcTjfp1AUTwUqyEoTHo6iTDbTlr",
+      "target_layer": "L24",
+      "formula_ascii": "FT_made = beta_0 + beta_home*Home + beta_wvp*WVP + beta_hw*(Home*WVP) + FE_player + eps",
+      "variables": {
+        "FT_made": "Binary free-throw conversion outcome",
+        "Home": "Home shooter indicator",
+        "WVP": "Win Value of a Point leverage weight"
+      },
+      "empirical_values": {
+        "free_throws_n": 360452,
+        "beta_home": "+0.0058 (t = 3.769)",
+        "beta_home_x_wvp": "-0.1371 (t = -3.733, p < 0.001)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Demonstrates home crowd support helps baseline FT% (+0.58 pp) but flips to significant clutch choke under high WVP.",
+      "target_layer_slug": "L24_special_teams_and_field_position"
+    },
+    {
+      "id": "EQ_SRP_2015_SHOOTING_FOUL_LOGIT",
+      "title": "Matchup Shooting-Foul Rate Logit",
+      "paper_ref": "Oh, Keshri & Iyengar (2015, SRP md/) - Graphical Model for Basketball Match Simulation",
+      "drive_id": "13dAi_Fw9Uq1-5Y0o1drY0nj1hMNpWDqX",
+      "target_layer": "L24",
+      "formula_ascii": "logit P(SF(i, j) = 1 | d) = psi_{i,d} + zeta_{j,d}",
+      "variables": {
+        "SF(i,j)": "Indicator that offensive player i draws shooting foul against defender j in zone d",
+        "psi_{i,d}": "Offensive player i foul-drawing rate parameter",
+        "zeta_{j,d}": "Defender j foul-committing tendency parameter"
+      },
+      "empirical_values": {
+        "validation": "2013-14 NBA holdout match simulator"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Models FTA generation via pairwise attacker foul-drawing vs defender foul-proneness.",
+      "target_layer_slug": "L24_special_teams_and_field_position"
+    },
+    {
+      "id": "EQ_SLOAN_2013_MDET_TRANSITION",
+      "title": "Transition Defense Maximum Defender Distance to Threat (MDET)",
+      "paper_ref": "Wiens, Balakrishnan, Brooks & Guttag (MIT Sloan 2013) - To Crash or Not To Crash",
+      "drive_id": "1qYnlK1m9G6LoiVBSFCA64JTfpHJ6IkKt",
+      "target_layer": "L24",
+      "formula_ascii": "MDET = max_{j in threats_within_5s} d_min(j, closest_def); threat_range_j = Q_75(shot_dist_j)",
+      "variables": {
+        "threats_within_5s": "Offensive transition players inside their 75th-percentile shot distance within 5s of DRB",
+        "MDET": "Worst unguarded threat separation in early transition"
+      },
+      "empirical_values": {
+        "possessions_lt_15s_n": 10915,
+        "stop_mean_mdet_ft": 9.05,
+        "score_mean_mdet_ft": 9.63,
+        "ks_test_p": "<0.01",
+        "mdet_12ft_to_6ft_gain": "~0.06 pts/poss (~1.5 pts/game over 25 post-DRB possessions)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Transition defense metric directly pricing open fast-break leak points in L24.",
+      "target_layer_slug": "L24_special_teams_and_field_position"
+    },
+    {
+      "id": "EQ_SLOAN_2021_SHARPSTACK_CHOLESKY",
+      "title": "Bayesian-Shrunk Cholesky Covariance & Normal-to-Gamma Copula",
+      "paper_ref": "Sherman-Ash & Goldner (MIT Sloan 2021) - Sharpstack: Cholesky Correlation Applied to Daily Fantasy Sports",
+      "drive_id": "1d9N7hHYB1BA_ctYtRje_I3JKdvn-pG2u",
+      "target_layer": "L25",
+      "formula_ascii": "Sigma = diag(S)*X_shrunk*diag(S) = C*C^T; W = C*v (v ~ N(0,I)); F_i = Gamma_inv(Phi(W_i); alpha_i, beta_i)",
+      "variables": {
+        "X_shrunk": "EWMA player correlation matrix shrunk via sample-size Bayes rule toward positional-rank prior",
+        "S": "Player fantasy-point standard deviation vector",
+        "C": "Lower-triangular Cholesky factor",
+        "F_i": "Correlated Gamma marginal fantasy-point simulation draw"
+      },
+      "empirical_values": {
+        "backtest_slates": "39 single-game slates (10,000 sim race)",
+        "sharpstack_roi": "+40.6% (top-2% beats 98.46%)",
+        "knapsack_roi": "+25.2% (top-2% beats 97.67%)",
+        "top_salary_roi": "-13.5%"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Canonical L25 joint player correlation and skewed Gamma copula simulation architecture.",
+      "target_layer_slug": "L25_cross_layer_interaction_terms"
+    },
+    {
+      "id": "EQ_SLOAN_2023_ROBUST_CONIC_DUAL",
+      "title": "Data-Whitened Ellipsoidal/Polyhedral Robust MILP & Higham PSD Projection",
+      "paper_ref": "Mbeledogu (MIT Sloan 2023) - Robust Daily Fantasy Sports Management via Convex Optimization",
+      "drive_id": "1j7uEU5G-z5wf7JsBkhnyxatWyre23IE_",
+      "target_layer": "L25",
+      "formula_ascii": "max_x p^T x - rho*||Sigma_e^{1/2} x||_q; R_e = argmin_{R in S intersect V} ||X - R||_F; Sigma_e = D_e*R_e*D_e",
+      "variables": {
+        "rho": "Uncertainty radius parameter for whitened forecast error set ||Sigma_e^{-1/2} e||_p <= rho",
+        "q": "Dual norm order (q=1 box/L1; q=inf polyhedral/L-inf)",
+        "R_e": "Higham alternating-projection nearest PSD correlation matrix"
+      },
+      "empirical_values": {
+        "backtest_window": "Weeks 10-18 across 10,000 simulations",
+        "first_pct_tail_floor_lift": "+12.0 pts (+13.2%) over standard MILP"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Protects DFS lineups and multi-leg prop portfolios against covariance estimation error and tail crashes.",
+      "target_layer_slug": "L25_cross_layer_interaction_terms"
+    },
+    {
+      "id": "EQ_SRP_2015_FGLS_HETERO_VAR",
+      "title": "Team-Specific Heteroscedastic Game Variance & Probit Win Probability",
+      "paper_ref": "Manner (2015, SRP md/) - Modeling and Forecasting the Outcomes of NBA Basketball Games",
+      "drive_id": "1Vr-ledEBBc7LcfcLkKutAH-X_1k3R_HA",
+      "target_layer": "L25",
+      "formula_ascii": "Var(e_{ijk}) = sigma_i^2 + sigma_j^2; P(home_win) = Phi((lambda_hca + alpha*(B2B_i-B2B_j) + beta_i - beta_j) / sqrt(sigma_i^2 + sigma_j^2))",
+      "variables": {
+        "sigma_i^2, sigma_j^2": "Team-specific game margin variance components estimated via FGLS/MLE",
+        "Phi": "Standard normal CDF mapping spread mean and heteroscedastic SD to win probability"
+      },
+      "empirical_values": {
+        "seasons": "2006-07 to 2013-14",
+        "estimation": "Iterative FGLS and Gaussian MLE"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Accounts for team-specific pace/3PT volatility differences in cross-team variance aggregation.",
+      "target_layer_slug": "L25_cross_layer_interaction_terms"
+    },
+    {
+      "id": "EQ_SRP_2015_MODEL_VEGAS_COMBINE",
+      "title": "Equal-Weight Dynamic State-Space + Vegas Spread Combination",
+      "paper_ref": "Manner (2015, SRP md/) - Modeling and Forecasting the Outcomes of NBA Basketball Games",
+      "drive_id": "1Vr-ledEBBc7LcfcLkKutAH-X_1k3R_HA",
+      "target_layer": "L26",
+      "formula_ascii": "y_hat_{comb} = 0.5 * y_hat_{Dyn} + 0.5 * Vegas_Spread",
+      "variables": {
+        "y_hat_{Dyn}": "Dynamic model margin forecast",
+        "Vegas_Spread": "Pre-tip consensus sportsbook spread",
+        "y_hat_{comb}": "Combined forecast checked against market price"
+      },
+      "empirical_values": {
+        "reg_season_pooled_mse": "137.93 (combined) vs 137.49 (Vegas spread alone)",
+        "playoff_dyn_spr_mse": "147.69 (combined Dyn-Spr) vs 148.96 (Vegas spread alone)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Confirms market anchor discipline: model enters Layer 1/Layer 2 blend and improves playoffs out-of-sample.",
+      "target_layer_slug": "L26_market_price_check_last"
+    },
+    {
+      "id": "EQ_SRP_2015_L2M_BOOK_UNDERDOG",
+      "title": "Pre-Game Bookmaker Underdog Indicator in L2M Foul Assessment",
+      "paper_ref": "Deutscher (2015, SRP md/) - No Referee Bias in the NBA: New Evidence with League Assessment Data",
+      "drive_id": "1-SZohjvtnrz8Bup1_hH4nu6uGeAwvUHv",
+      "target_layer": "L26",
+      "formula_ascii": "Favorite_i = 1{ P_bookmaker(win_i) >= 0.50 }; logit P(correct_call) = ... - 0.43*Favorite_i + ...",
+      "variables": {
+        "P_bookmaker": "Pre-game closing betting-market implied win probability",
+        "Favorite_i": "Indicator used to isolate market-anchored favorite vs underdog officiating sensitivity"
+      },
+      "empirical_values": {
+        "favorite_share_in_l2m": 0.45,
+        "favorite_logit_coef": -0.43,
+        "favorite_z": -1.95
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Links L26 closing market expectation to late-game whistle sensitivity.",
+      "target_layer_slug": "L26_market_price_check_last"
+    }
+  ]
+}

@@ -638,17 +638,60 @@ def verify_sunday_calibrated_sniper_card(card_path: Path | None = None) -> None:
             )
 
 
+def _is_nba_workflow_path(rel_path: str) -> bool:
+    norm = rel_path.replace("\\", "/")
+    name = Path(norm).name
+    return (
+        norm.startswith("data/engine/nba/")
+        or "NBA-" in name
+        or name.startswith("nba_workflow_dossier_")
+        or name.startswith("nba_connected_workflow_")
+    )
+
+
+def verify_nba_connected_workflow_artifacts(staged_nba: list[Path] | None = None) -> None:
+    """Enforce NBA Stage 0..5 SHA-256 lineage, zero roster contamination, <=78/100 conviction, TIER_B fail-closed, and pure 7-bit ASCII."""
+    nba_dir = REPO_ROOT / "data" / "engine" / "nba"
+    has_nba_artifacts = (nba_dir.is_dir() and any(nba_dir.iterdir())) or bool(staged_nba)
+    if not has_nba_artifacts:
+        return
+    from scripts.ops.run_nba_pretipoff_consistency_gate import (
+        audit_nba_connected_artifacts,
+    )
+
+    report = audit_nba_connected_artifacts(
+        REPO_ROOT,
+        strict=True,
+        write_output=False,
+    )
+    if not report.get("passed"):
+        viols = report.get("violations") or ["UNKNOWN_NBA_CONSISTENCY_GATE_FAILURE"]
+        raise RuntimeError(
+            "GUARD_FAIL: NBA connected workflow artifacts failed consistency gate: "
+            + "; ".join(str(v) for v in viols[:10])
+        )
+
+
 def main() -> int:
     staged = _get_staged_files()
+    staged_nba = [
+        REPO_ROOT / f
+        for f in staged
+        if _is_nba_workflow_path(f)
+    ]
     staged_json = [
         REPO_ROOT / f
         for f in staged
-        if f.startswith("data/engine/") and "connected_workflow" in f and f.endswith(".json")
+        if f.startswith("data/engine/")
+        and not _is_nba_workflow_path(f)
+        and "connected_workflow" in f
+        and f.endswith(".json")
     ]
     staged_md = [
         REPO_ROOT / f
         for f in staged
         if f.startswith("docs/predictions/research/")
+        and not _is_nba_workflow_path(f)
         and f.endswith(".md")
         and any(part >= "2026-11-05" for part in f.split("/") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", part))
         and ("CALL-SHEET" in f.upper() or "CONNECTED-WORKFLOW" in f.upper() or "DOSSIER" in f.upper())
@@ -705,6 +748,7 @@ def main() -> int:
             if st_mp not in mds_to_check and st_mp not in w12_sunday_mds and st_mp.is_file():
                 verify_dossier_markdown(st_mp, allowlist)
 
+        verify_nba_connected_workflow_artifacts(staged_nba)
         verify_official_confidence_cards()
         verify_sunday_calibrated_sniper_card()
         verify_web_storefront_human_copy()
@@ -717,10 +761,10 @@ def main() -> int:
             _wg_spec.loader.exec_module(_wg_mod)
             _wg_mod.verify_repo_wiring_integrity()
     except Exception as exc:
-        print(f"  FAIL  connected-workflow-dossier-guard — {exc}", file=sys.stderr)
+        print(f"  FAIL  connected-workflow-dossier-guard -- {exc}", file=sys.stderr)
         return 1
 
-    print("  PASS  connected-workflow-dossier-guard — cryptographic Stage 0..5 receipt & zero-contamination verified")
+    print("  PASS  connected-workflow-dossier-guard -- cryptographic Stage 0..5 receipt & zero-contamination verified")
     return 0
 
 
