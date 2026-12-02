@@ -41,7 +41,6 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
-import sportsdataverse.nba as sdv_nba
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LAKE_DIR = REPO_ROOT / "data" / "nba" / "lake"
@@ -235,6 +234,8 @@ def ingest_sportsdataverse_tables(
     """
     file_entries: List[Dict[str, Any]] = []
     season_cutoffs: Dict[int, pd.Timestamp] = {}
+
+    import sportsdataverse.nba as sdv_nba
 
     # 1. Schedule
     print(f"[lake] Loading schedule for seasons {list(seasons)}...")

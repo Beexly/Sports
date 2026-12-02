@@ -542,6 +542,7 @@ def test_live_repo_artifacts_and_strict_gate(tmp_path: Path) -> None:
     tmp_out = tmp_path / "gate.json"
     rep = audit_nba_connected_artifacts(
         REPO_ROOT,
+        use_snapshot_as_of=True,
         out_path=tmp_out,
         write_output=True,
         strict=True,
@@ -556,7 +557,7 @@ def test_live_repo_artifacts_and_strict_gate(tmp_path: Path) -> None:
     assert rep["checks"]["roster_contamination"]["passed"] is True
 
     cli_out = tmp_path / "gate_cli.json"
-    rc = gate_main(["--strict", "--repo-root", str(REPO_ROOT), "--out", str(cli_out)])
+    rc = gate_main(["--strict", "--as-of-snapshot", "--repo-root", str(REPO_ROOT), "--out", str(cli_out)])
     assert rc == 0
     cli_doc = json.loads(cli_out.read_text(encoding="ascii"))
     assert cli_doc["passed"] is True

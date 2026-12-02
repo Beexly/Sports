@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
+from html.parser import HTMLParser
 import json
 import math
 from pathlib import Path
@@ -27,7 +28,10 @@ import time
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import unicodedata
 
-from bs4 import BeautifulSoup
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None
 import pymupdf
 import requests
 
@@ -746,8 +750,163 @@ def _clean_ref_name(raw_text: str) -> str:
     return re.sub(r"\s+", " ", txt)
 
 
+class _StdlibHtmlTableExtractor(HTMLParser):
+    """Minimal pure-stdlib table/cell extractor used when bs4 is unavailable."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tables: List[Dict[str, Any]] = []
+        self._in_table = False
+        self._in_tr = False
+        self._in_cell = False
+        self._cur_table: Dict[str, Any] = {}
+        self._cur_row: List[Dict[str, Any]] = []
+        self._cur_row_classes: List[str] = []
+        self._cur_cell_tag = ""
+        self._cur_cell_attrs: Dict[str, str] = {}
+        self._cur_cell_buf: List[str] = []
+        self._heading_buf: List[str] = []
+        self._in_heading = False
+        self._last_heading = ""
+        self._in_body_text = False
+        self._in_officials_links = False
+        self._in_officials_anchor = False
+        self._officials_anchor_buf: List[str] = []
+        self.replay_anchors: List[str] = []
+        self.full_text_parts: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        t = tag.lower()
+        attr_map = {str(k).lower(): str(v or "") for k, v in attrs}
+        if t in ("h1", "h2", "h3", "h4", "strong", "b"):
+            self._in_heading = True
+            self._heading_buf = []
+        if t == "span" and "officials-links" in attr_map.get("class", "").split():
+            self._in_officials_links = True
+        if t == "a" and self._in_officials_links:
+            self._in_officials_anchor = True
+            self._officials_anchor_buf = []
+        if t == "table":
+            self._in_table = True
+            self._cur_table = {
+                "id": attr_map.get("id", ""),
+                "prev_heading": self._last_heading,
+                "rows": [],
+            }
+        elif t == "tr" and self._in_table:
+            self._in_tr = True
+            self._cur_row = []
+            self._cur_row_classes = attr_map.get("class", "").split()
+        elif t in ("th", "td") and self._in_tr:
+            self._in_cell = True
+            self._cur_cell_tag = t
+            self._cur_cell_attrs = attr_map
+            self._cur_cell_buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in ("h1", "h2", "h3", "h4", "strong", "b") and self._in_heading:
+            self._in_heading = False
+            txt = " ".join("".join(self._heading_buf).split())
+            if txt:
+                self._last_heading = txt
+        if t == "a" and self._in_officials_anchor:
+            self._in_officials_anchor = False
+            a_txt = " ".join("".join(self._officials_anchor_buf).split())
+            if a_txt:
+                self.replay_anchors.append(a_txt)
+        if t == "span" and self._in_officials_links:
+            self._in_officials_links = False
+        if t in ("th", "td") and self._in_cell:
+            self._in_cell = False
+            self._cur_row.append(
+                {
+                    "tag": self._cur_cell_tag,
+                    "attrs": self._cur_cell_attrs,
+                    "text": " ".join("".join(self._cur_cell_buf).split()),
+                }
+            )
+        elif t == "tr" and self._in_tr:
+            self._in_tr = False
+            if self._cur_row:
+                self._cur_table["rows"].append(
+                    {"classes": self._cur_row_classes, "cells": self._cur_row}
+                )
+        elif t == "table" and self._in_table:
+            self._in_table = False
+            self.tables.append(self._cur_table)
+
+    def handle_data(self, data: str) -> None:
+        if not self._in_table:
+            self.full_text_parts.append(data)
+        if self._in_officials_anchor:
+            self._officials_anchor_buf.append(data)
+        if self._in_heading:
+            self._heading_buf.append(data)
+        if self._in_cell:
+            self._cur_cell_buf.append(data)
+
+
+def _parse_referee_assignments_stdlib(html: str) -> List[Dict[str, Any]]:
+    parser = _StdlibHtmlTableExtractor()
+    parser.feed(html)
+    parser.close()
+
+    replay_center: List[str] = [to_ascii(a) for a in parser.replay_anchors if a]
+    if not replay_center:
+        full_txt = to_ascii(" ".join(parser.full_text_parts))
+        m = re.search(r"Replay Center:\s*(.+?)(?:G\s+League|Referee\s+Assignments|Archive|Triggers|$)", full_txt, flags=re.IGNORECASE)
+        if m:
+            parts = [p.strip(" ,;") for p in m.group(1).split(",") if p.strip(" ,;")]
+            if parts:
+                replay_center = parts
+
+    rows: List[Dict[str, Any]] = []
+    for idx, table in enumerate(parser.tables):
+        t_rows = table.get("rows") or []
+        if not t_rows:
+            continue
+        headers = [to_ascii(c["text"]).lower() for c in t_rows[0]["cells"]]
+        if "crew chief" not in " ".join(headers):
+            continue
+        league = "NBA" if idx == 0 else "OTHER"
+        if idx > 0 and "g league" in to_ascii(str(table.get("prev_heading") or "")).lower():
+            league = "G_LEAGUE"
+        for row_obj in t_rows:
+            td_cells = [to_ascii(c["text"]) for c in row_obj["cells"] if c["tag"] == "td"]
+            if len(td_cells) < 4:
+                continue
+            game = _clean_ref_name(td_cells[0])
+            if not game or game.lower() == "game":
+                continue
+            away_team, home_team = "", ""
+            if "@" in game:
+                away_raw, home_raw = [p.strip() for p in game.split("@", 1)]
+                away_team = normalize_nba_team(away_raw)
+                home_team = normalize_nba_team(home_raw)
+            if league == "G_LEAGUE" or (idx > 0 and not (away_team and home_team)):
+                continue
+            rows.append(
+                {
+                    "game": game,
+                    "away_team": away_team,
+                    "home_team": home_team,
+                    "crew_chief": _clean_ref_name(td_cells[1]),
+                    "referee": _clean_ref_name(td_cells[2]),
+                    "umpire": _clean_ref_name(td_cells[3]),
+                    "alternate": _clean_ref_name(td_cells[4]) if len(td_cells) > 4 else "",
+                    "replay_center": list(replay_center),
+                }
+            )
+        if rows:
+            break
+    return rows
+
+
 def parse_referee_assignments_html(html: str) -> List[Dict[str, Any]]:
     """Parse official.nba.com/referee-assignments/ HTML into structured NBA crew rows."""
+    if BeautifulSoup is None:
+        return _parse_referee_assignments_stdlib(html)
     soup = BeautifulSoup(html, "html.parser")
 
     # Extract Replay Center officials if present.
@@ -2183,24 +2342,51 @@ def fetch_dk_nba_contests(use_cache: bool = True) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def parse_bbr_per_game_html(html: str) -> List[Dict[str, Any]]:
-    """Parse Basketball-Reference NBA_{YEAR}_per_game.html player table."""
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table", id="per_game_stats") or soup.find("table", id="per_game")
-    if table is None:
-        return []
+def _iter_bbr_row_cells(html: str) -> Iterable[Dict[str, str]]:
+    if BeautifulSoup is not None:
+        soup = BeautifulSoup(html, "html.parser")
+        table = soup.find("table", id="per_game_stats") or soup.find("table", id="per_game")
+        if table is None:
+            return
+        tbody = table.find("tbody") or table
+        for tr in tbody.find_all("tr"):
+            classes = tr.get("class") or []
+            if "thead" in classes or "over_header" in classes:
+                continue
+            cells: Dict[str, str] = {}
+            for cell in tr.find_all(["th", "td"]):
+                stat_key = cell.get("data-stat")
+                if stat_key:
+                    cells[to_ascii(stat_key)] = to_ascii(cell.get_text(" ", strip=True))
+            yield cells
+        return
 
-    tbody = table.find("tbody") or table
-    rows: List[Dict[str, Any]] = []
-    for tr in tbody.find_all("tr"):
-        classes = tr.get("class") or []
+    parser = _StdlibHtmlTableExtractor()
+    parser.feed(html)
+    parser.close()
+    target_table = None
+    for tbl in parser.tables:
+        if tbl.get("id") in ("per_game_stats", "per_game"):
+            target_table = tbl
+            break
+    if target_table is None:
+        return
+    for row_obj in target_table.get("rows") or []:
+        classes = row_obj.get("classes") or []
         if "thead" in classes or "over_header" in classes:
             continue
-        cells: Dict[str, str] = {}
-        for cell in tr.find_all(["th", "td"]):
-            stat_key = cell.get("data-stat")
+        cells = {}
+        for cell in row_obj.get("cells") or []:
+            stat_key = (cell.get("attrs") or {}).get("data-stat")
             if stat_key:
-                cells[to_ascii(stat_key)] = to_ascii(cell.get_text(" ", strip=True))
+                cells[to_ascii(stat_key)] = to_ascii(cell.get("text") or "")
+        yield cells
+
+
+def parse_bbr_per_game_html(html: str) -> List[Dict[str, Any]]:
+    """Parse Basketball-Reference NBA_{YEAR}_per_game.html player table."""
+    rows: List[Dict[str, Any]] = []
+    for cells in _iter_bbr_row_cells(html):
         player = cells.get("name_display") or cells.get("player") or ""
         if not player or player.lower() in ("player", "league average"):
             continue

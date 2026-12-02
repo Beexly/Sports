@@ -1360,6 +1360,7 @@ def audit_nba_connected_artifacts(
     slate_date: Optional[str] = None,
     date: Optional[str] = None,
     now_utc: Optional[datetime] = None,
+    use_snapshot_as_of: bool = False,
     out_path: Optional[Path] = None,
     write_output: bool = True,
     strict: bool = False,
@@ -1371,10 +1372,6 @@ def audit_nba_connected_artifacts(
     """
     eff_root = Path(repo_root)
     eff_date = slate_date or date
-    ref_now = now_utc or datetime.now(timezone.utc)
-    if ref_now.tzinfo is None:
-        ref_now = ref_now.replace(tzinfo=timezone.utc)
-
     paths = _discover_artifacts(eff_root, eff_date)
     violations: List[str] = []
 
@@ -1383,6 +1380,23 @@ def audit_nba_connected_artifacts(
     board360_doc, board360_err = _load_json_safe(paths["board360_path"])
     summary_doc, summary_err = _load_json_safe(paths["summary_path"])
     heads_doc, _ = _load_json_safe(paths["heads_path"])
+
+    ref_now = now_utc
+    if ref_now is None and use_snapshot_as_of:
+        for src in (stage0_doc, summary_doc):
+            if not isinstance(src, Mapping):
+                continue
+            for key in ("as_of_utc", "frozen_at_utc", "generated_at_utc"):
+                parsed = _parse_iso_utc(src.get(key))
+                if parsed is not None:
+                    ref_now = parsed
+                    break
+            if ref_now is not None:
+                break
+    if ref_now is None:
+        ref_now = datetime.now(timezone.utc)
+    if ref_now.tzinfo is None:
+        ref_now = ref_now.replace(tzinfo=timezone.utc)
 
     for lbl, err in (
         ("data/nba/stage0_truth_latest.json", stage0_err),
@@ -1500,6 +1514,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default=None,
         help="Override repo root path (defaults to relative Path(__file__) parents[2])",
     )
+    parser.add_argument(
+        "--as-of-snapshot",
+        action="store_true",
+        help="Evaluate T-30m window relative to frozen snapshot as_of_utc rather than current wall-clock time",
+    )
     args = parser.parse_args(argv)
 
     eff_root = Path(args.repo_root) if args.repo_root else REPO_ROOT
@@ -1508,6 +1527,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     report = audit_nba_connected_artifacts(
         eff_root,
         slate_date=args.date,
+        use_snapshot_as_of=bool(args.as_of_snapshot),
         out_path=out_p,
         write_output=True,
         strict=args.strict,

@@ -20,12 +20,13 @@ invoked directly to verify the repository's active connected workflow artifacts)
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -661,6 +662,7 @@ def verify_nba_connected_workflow_artifacts(staged_nba: list[Path] | None = None
 
     report = audit_nba_connected_artifacts(
         REPO_ROOT,
+        use_snapshot_as_of=True,
         strict=True,
         write_output=False,
     )

@@ -586,3 +586,33 @@ def test_live_feeds_health_check_and_receipt() -> None:
     assert saved["summary_counts"]["underdog_lines"] > 0
     assert saved["summary_counts"]["dk_contests"] > 0
     assert saved["summary_counts"]["sdv_player_boxscore_rows"] > 0
+
+
+def test_stdlib_html_parser_fallback_when_bs4_missing(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(nlf, "BeautifulSoup", None)
+    ref_html = (
+        "<strong>Replay Center: Zach Zarba, Tony Brothers</strong>"
+        "<table>"
+        "<tr><th>Game</th><th>Crew Chief</th><th>Referee</th><th>Umpire</th></tr>"
+        "<tr><td>MEM @ DET</td><td>Scott Foster (#48)</td><td>James Capers (#19)</td><td>Ben Taylor (#46)</td></tr>"
+        "</table>"
+    )
+    refs = nlf.parse_referee_assignments_html(ref_html)
+    assert len(refs) == 1
+    assert refs[0]["away_team"] == "MEM"
+    assert refs[0]["home_team"] == "DET"
+    assert refs[0]["crew_chief"] == "Scott Foster (#48)"
+    assert refs[0]["replay_center"] == ["Zach Zarba", "Tony Brothers"]
+
+    bbr_html = (
+        '<table id="per_game_stats"><tbody>'
+        '<tr><th data-stat="name_display">Nikola Jokic</th>'
+        '<td data-stat="team_name_abbr">DEN</td>'
+        '<td data-stat="pts_per_g">29.5</td></tr>'
+        "</tbody></table>"
+    )
+    bbr_rows = nlf.parse_bbr_per_game_html(bbr_html)
+    assert len(bbr_rows) == 1
+    assert bbr_rows[0]["player"] == "Nikola Jokic"
+    assert bbr_rows[0]["team"] == "DEN"
+    assert bbr_rows[0]["pts_per_g"] == 29.5
