@@ -362,3 +362,264 @@ export function adaptiveCptcQuantile(
     finalQuantile: Number(lastQ.toFixed(6)),
   };
 }
+
+export interface CorrelatedKellyLegInput {
+  readonly legId: string;
+  readonly prob: number;
+  readonly decimalOdds: number;
+  readonly probSe?: number;
+}
+
+export interface CorrelatedKellyOptions {
+  readonly fractional?: number;
+  readonly maxSingleFraction?: number;
+  readonly maxTotalFraction?: number;
+  readonly minEig?: number;
+}
+
+export interface CorrelatedMultiBetKellyResult {
+  readonly legIds: readonly string[];
+  readonly fractions: readonly number[];
+  readonly independentFractions: readonly number[];
+  readonly totalFraction: number;
+  readonly expectedLogGrowth: number;
+  readonly portfolioVariance: number;
+  readonly psdShrinkageLambda: number;
+  readonly passMask: readonly boolean[];
+}
+
+export function computeEmpiricalKendallTau(x: readonly number[], y: readonly number[]): number {
+  if (x.length !== y.length || x.length < 2) {
+    throw new RangeError("x and y must have equal length >= 2");
+  }
+  const n = x.length;
+  let concordant = 0;
+  let discordant = 0;
+  let tiesXOnly = 0;
+  let tiesYOnly = 0;
+  for (let i = 0; i < n - 1; i++) {
+    const xi = x[i]!;
+    const yi = y[i]!;
+    if (!Number.isFinite(xi) || !Number.isFinite(yi)) {
+      throw new RangeError("Non-finite input to computeEmpiricalKendallTau");
+    }
+    for (let j = i + 1; j < n; j++) {
+      const xj = x[j]!;
+      const yj = y[j]!;
+      if (!Number.isFinite(xj) || !Number.isFinite(yj)) {
+        throw new RangeError("Non-finite input to computeEmpiricalKendallTau");
+      }
+      const dx = xj - xi;
+      const dy = yj - yi;
+      if (dx === 0 && dy === 0) continue;
+      if (dx === 0) tiesXOnly += 1;
+      else if (dy === 0) tiesYOnly += 1;
+      else if ((dx > 0 && dy > 0) || (dx < 0 && dy < 0)) concordant += 1;
+      else discordant += 1;
+    }
+  }
+  const denomX = concordant + discordant + tiesYOnly;
+  const denomY = concordant + discordant + tiesXOnly;
+  const denomSq = denomX * denomY;
+  if (denomSq <= 0) return 0;
+  const tau = (concordant - discordant) / Math.sqrt(denomSq);
+  return Number(Math.max(-1, Math.min(1, tau)).toFixed(6));
+}
+
+export function kendallTauToEllipticalRho(tau: number): number {
+  if (!Number.isFinite(tau) || tau < -1 || tau > 1) {
+    throw new RangeError(`tau must be in [-1, 1], got ${tau}`);
+  }
+  const rho = Math.sin(0.5 * Math.PI * tau);
+  return Number(Math.max(-1, Math.min(1, rho)).toFixed(6));
+}
+
+function isMatrixSpd(mat: readonly (readonly number[])[], jitter: number): boolean {
+  const n = mat.length;
+  const lMat = Array.from({ length: n }, () => new Float64Array(n));
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j <= i; j++) {
+      let s = mat[i]![j]! - (i === j ? jitter : 0);
+      for (let k = 0; k < j; k++) {
+        s -= lMat[i]![k]! * lMat[j]![k]!;
+      }
+      if (i === j) {
+        if (s <= 0 || !Number.isFinite(s)) return false;
+        lMat[i]![j] = Math.sqrt(s);
+      } else {
+        lMat[i]![j] = s / lMat[j]![j]!;
+      }
+    }
+  }
+  return true;
+}
+
+function shrinkCorrPsd(
+  corr: readonly (readonly number[])[],
+  minEig = 1e-4,
+): { readonly matrix: number[][]; readonly lambdaUsed: number } {
+  const n = corr.length;
+  if (n === 0 || corr.some((row) => row.length !== n)) {
+    throw new RangeError("corr must be a non-empty square matrix");
+  }
+  const sym = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    sym[i]![i] = 1;
+    for (let j = i + 1; j < n; j++) {
+      const val = 0.5 * (corr[i]![j]! + corr[j]![i]!);
+      if (!Number.isFinite(val) || val < -1 - 1e-9 || val > 1 + 1e-9) {
+        throw new RangeError(`Correlation entries must be finite in [-1, 1], got ${val}`);
+      }
+      const c = Math.max(-1, Math.min(1, val));
+      sym[i]![j] = c;
+      sym[j]![i] = c;
+    }
+  }
+  if (isMatrixSpd(sym, minEig)) {
+    return { matrix: sym, lambdaUsed: 0 };
+  }
+  let lo = 0;
+  let hi = 1;
+  for (let iter = 0; iter < 32; iter++) {
+    const mid = 0.5 * (lo + hi);
+    const cand = sym.map((row, i) => row.map((v, j) => (i === j ? 1 : (1 - mid) * v)));
+    if (isMatrixSpd(cand, minEig)) hi = mid;
+    else lo = mid;
+  }
+  const out = sym.map((row, i) => row.map((v, j) => (i === j ? 1 : (1 - hi) * v)));
+  return { matrix: out, lambdaUsed: hi };
+}
+
+function projectBoxCappedSimplex(
+  v: readonly number[],
+  upperBounds: readonly number[],
+  totalCap: number,
+): number[] {
+  const clipped = v.map((val, i) => Math.max(0, Math.min(upperBounds[i]!, val)));
+  const sumClip = clipped.reduce((a, b) => a + b, 0);
+  if (sumClip <= totalCap + 1e-12) return clipped;
+  let lo = 0;
+  let hi = Math.max(0, ...v);
+  for (let iter = 0; iter < 60; iter++) {
+    const tau = 0.5 * (lo + hi);
+    let s = 0;
+    for (let i = 0; i < v.length; i++) {
+      s += Math.max(0, Math.min(upperBounds[i]!, v[i]! - tau));
+    }
+    if (s > totalCap) lo = tau;
+    else hi = tau;
+  }
+  const tauFinal = 0.5 * (lo + hi);
+  return v.map((val, i) => Math.max(0, Math.min(upperBounds[i]!, val - tauFinal)));
+}
+
+function solveQuadraticKellyTs(
+  mu: readonly number[],
+  sigma: readonly (readonly number[])[],
+  upperBounds: readonly number[],
+  totalCap: number,
+): number[] {
+  const n = mu.length;
+  if (n === 0 || mu.every((m) => m <= 0)) return new Array<number>(n).fill(0);
+  let frobSq = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const s = sigma[i]![j]!;
+      frobSq += s * s;
+    }
+  }
+  const step = 1 / (Math.sqrt(frobSq) + 1e-9);
+  let f = new Array<number>(n).fill(0);
+  for (let iter = 0; iter < 500; iter++) {
+    const cand = new Array<number>(n);
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      for (let j = 0; j < n; j++) s += sigma[i]![j]! * f[j]!;
+      cand[i] = f[i]! + step * (mu[i]! - s);
+    }
+    const fNext = projectBoxCappedSimplex(cand, upperBounds, totalCap);
+    let diffSq = 0;
+    for (let i = 0; i < n; i++) {
+      const d = fNext[i]! - f[i]!;
+      diffSq += d * d;
+    }
+    f = fNext;
+    if (Math.sqrt(diffSq) < 1e-11) break;
+  }
+  return f;
+}
+
+export function computeCorrelatedMultiBetKelly(
+  legs: readonly CorrelatedKellyLegInput[],
+  corrMatrix: readonly (readonly number[])[],
+  options: CorrelatedKellyOptions = {},
+): CorrelatedMultiBetKellyResult {
+  const n = legs.length;
+  if (n === 0) throw new RangeError("legs must be non-empty");
+  const fractional = options.fractional ?? 0.25;
+  const maxSingle = options.maxSingleFraction ?? 0.05;
+  const maxTotal = options.maxTotalFraction ?? 0.2;
+  const minEig = options.minEig ?? 1e-4;
+  if (fractional <= 0 || fractional > 1 || maxSingle <= 0 || maxTotal <= 0) {
+    throw new RangeError("Invalid fractional or cap options");
+  }
+  const { matrix: corrPsd, lambdaUsed } = shrinkCorrPsd(corrMatrix, minEig);
+  if (corrPsd.length !== n) {
+    throw new RangeError("corrMatrix dimension must match legs.length");
+  }
+
+  const passMask: boolean[] = [];
+  const mu: number[] = [];
+  const stds: number[] = [];
+  for (const leg of legs) {
+    const p = clipProb(leg.prob);
+    if (!Number.isFinite(leg.decimalOdds) || leg.decimalOdds <= 1) {
+      throw new RangeError(`decimalOdds must be > 1, got ${leg.decimalOdds}`);
+    }
+    const se = leg.probSe ?? 0;
+    if (!Number.isFinite(se) || se < 0) {
+      throw new RangeError(`probSe must be >= 0, got ${se}`);
+    }
+    const edge = p - 1 / leg.decimalOdds;
+    const isPass = edge <= 0 || (leg.probSe !== undefined && edge <= se);
+    passMask.push(isPass);
+    if (isPass) {
+      mu.push(0);
+    } else {
+      const shrink = se > 0 ? (edge * edge) / (edge * edge + se * se) : 1;
+      mu.push(shrink * (p * leg.decimalOdds - 1));
+    }
+    stds.push(leg.decimalOdds * Math.sqrt(p * (1 - p)));
+  }
+
+  const sigma = corrPsd.map((row, i) => row.map((r, j) => r * stds[i]! * stds[j]!));
+  const diagSigma = sigma.map((row, i) => row.map((v, j) => (i === j ? v : 0)));
+  const fullSingle = maxSingle / fractional;
+  const fullTotal = maxTotal / fractional;
+  const upperBounds = passMask.map((isPass) => (isPass ? 0 : fullSingle));
+
+  const fullCorr = solveQuadraticKellyTs(mu, sigma, upperBounds, fullTotal);
+  const fullIndep = solveQuadraticKellyTs(mu, diagSigma, upperBounds, fullTotal);
+  const fractions = fullCorr.map((v) => Number(Math.min(maxSingle, fractional * v).toFixed(6)));
+  const independentFractions = fullIndep.map((v) => Number(Math.min(maxSingle, fractional * v).toFixed(6)));
+
+  let portMean = 0;
+  let portVar = 0;
+  for (let i = 0; i < n; i++) {
+    portMean += mu[i]! * fractions[i]!;
+    for (let j = 0; j < n; j++) {
+      portVar += fractions[i]! * sigma[i]![j]! * fractions[j]!;
+    }
+  }
+  const totalFraction = fractions.reduce((a, b) => a + b, 0);
+  return {
+    legIds: legs.map((l) => l.legId),
+    fractions,
+    independentFractions,
+    totalFraction: Number(totalFraction.toFixed(6)),
+    expectedLogGrowth: Number((portMean - 0.5 * portVar).toFixed(8)),
+    portfolioVariance: Number(portVar.toFixed(8)),
+    psdShrinkageLambda: Number(lambdaUsed.toFixed(6)),
+    passMask,
+  };
+}

@@ -1,8 +1,8 @@
 {
-  "generated_at_cst": "2026-12-02 07:03:35 CST",
-  "total_queried": 14,
-  "verified_count": 14,
-  "feed_lines_written": 14,
+  "generated_at_cst": "2026-12-02 07:48:35 CST",
+  "total_queried": 24,
+  "verified_count": 24,
+  "feed_lines_written": 24,
   "rows": [
     {
       "doi": "10.1145/3564246.3585182",
@@ -195,6 +195,141 @@
         "Ramanan, Deva"
       ],
       "target_subsystem": "film_room_cv",
+      "verified": true
+    },
+    {
+      "doi": "10.48550/arxiv.2604.24723",
+      "openalex_id": "https://openalex.org/W7157067879",
+      "title": "Efficient Multivariate Kelly Optimization Reveals Sigmoidal Scaling Laws",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "authors": [
+        "Ruslan Tepelyan",
+        "Daniel Lam"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
+      "verified": true
+    },
+    {
+      "doi": "10.48550/arxiv.2611.10152",
+      "openalex_id": "https://openalex.org/W7225717865",
+      "title": "Modeling the Joint Distribution of Box Score Statistics: A Gaussian Copula Approach",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "authors": [
+        "Kenny Watts"
+      ],
+      "target_subsystem": "stage2_simulator",
+      "verified": true
+    },
+    {
+      "doi": "10.48550/arxiv.2506.13318",
+      "openalex_id": "https://openalex.org/W4415108572",
+      "title": "Vine Copulas as Differentiable Computational Graphs",
+      "publication_year": 2025,
+      "cited_by_count": 10,
+      "authors": [
+        "Tuoyuan Cheng",
+        "Thibault Vatter",
+        "Thomas Nagler",
+        "Kan Chen"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
+      "verified": true
+    },
+    {
+      "doi": "10.1146/annurev-statistics-040220-101153",
+      "openalex_id": "https://openalex.org/W3210004592",
+      "title": "Vine Copula Based Modeling",
+      "publication_year": 2021,
+      "cited_by_count": 298,
+      "authors": [
+        "Claudia Czado",
+        "Thomas Nagler"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
+      "verified": true
+    },
+    {
+      "doi": "10.2139/ssrn.7549165",
+      "openalex_id": "https://openalex.org/W7216279731",
+      "title": "How Many Trades Before You Trust Kelly? Fractional Kelly Sizing Under Parameter Uncertainty",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "authors": [
+        "Nitish Poluri"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
+      "verified": true
+    },
+    {
+      "doi": "10.1093/imaman/dpaa029",
+      "openalex_id": "https://openalex.org/W3127833154",
+      "title": "Optimal sports betting strategies in practice: an experimental review",
+      "publication_year": 2021,
+      "cited_by_count": 19,
+      "authors": [
+        "Uhr n Matej",
+        "Gustav   r",
+        "Hub  ek Ond ej",
+        " elezn  Filip"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
+      "verified": true
+    },
+    {
+      "doi": "10.1287/deca.2017.0359",
+      "openalex_id": "https://openalex.org/W2605155485",
+      "title": "Kelly Betting on Horse Races with Uncertainty in Probability Estimates",
+      "publication_year": 2018,
+      "cited_by_count": 3,
+      "authors": [
+        "Michael R. Metel"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
+      "verified": true
+    },
+    {
+      "doi": "10.1214/23-sts894",
+      "openalex_id": "https://openalex.org/W4388461534",
+      "title": "Game-Theoretic Statistics and Safe Anytime-Valid Inference",
+      "publication_year": 2023,
+      "cited_by_count": 506,
+      "authors": [
+        "Aaditya Ramdas",
+        "Peter Gr nwald",
+        "Vladimir Vovk",
+        "Glenn R. Shafer"
+      ],
+      "target_subsystem": "stage1c_calibration",
+      "verified": true
+    },
+    {
+      "doi": "10.1093/jrsssb/qkag050",
+      "openalex_id": "https://openalex.org/W7130860623",
+      "title": "Anytime validity is free: inducing sequential tests",
+      "publication_year": 2026,
+      "cited_by_count": 26,
+      "authors": [
+        "Nick W. Koning",
+        "Sam van Meer"
+      ],
+      "target_subsystem": "stage1c_calibration",
+      "verified": true
+    },
+    {
+      "doi": "10.13164/ma.2020.06",
+      "openalex_id": "https://openalex.org/W3118496421",
+      "title": "In-game betting and the Kelly criterion",
+      "publication_year": 2020,
+      "cited_by_count": 0,
+      "authors": [
+        "Robin Andersen",
+        "Vegard Hassel",
+        "Lars Magnus Hvattum",
+        "Magnus St lhane"
+      ],
+      "target_subsystem": "stage5_ev_sizing",
       "verified": true
     }
   ]

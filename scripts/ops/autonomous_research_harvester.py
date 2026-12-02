@@ -35,6 +35,16 @@ VERIFIED_GSE_DOIS: tuple[tuple[str, str, str], ...] = (
     ("10.52202/085713-4082", "agentic_infra", "MAST 14-mode multi-agent LLM system failure taxonomy"),
     ("10.48550/arxiv.2605.15019", "agentic_infra", "Multi-granularity verifiable evidence retrieval"),
     ("10.48550/arxiv.2511.09554", "film_room_cv", "RF-DETR Apache-2.0 real-time detection transformer via NAS"),
+    ("10.48550/arxiv.2604.24723", "stage5_ev_sizing", "Efficient multivariate Kelly optimization and sigmoidal scaling laws"),
+    ("10.48550/arxiv.2611.10152", "stage2_simulator", "Joint distribution of box score statistics via Gaussian copula"),
+    ("10.48550/arxiv.2506.13318", "stage5_ev_sizing", "Vine copulas as differentiable computational graphs"),
+    ("10.1146/annurev-statistics-040220-101153", "stage5_ev_sizing", "Vine copula based joint dependence modeling"),
+    ("10.2139/ssrn.7549165", "stage5_ev_sizing", "Fractional Kelly sizing under estimation parameter uncertainty"),
+    ("10.1093/imaman/dpaa029", "stage5_ev_sizing", "Optimal sports wagering shrinkage strategies empirical review"),
+    ("10.1287/deca.2017.0359", "stage5_ev_sizing", "Kelly allocation under probability estimation uncertainty"),
+    ("10.1214/23-sts894", "stage1c_calibration", "Game-theoretic statistics and safe anytime-valid inference"),
+    ("10.1093/jrsssb/qkag050", "stage1c_calibration", "Anytime validity via induced sequential tests"),
+    ("10.13164/ma.2020.06", "stage5_ev_sizing", "In-game dynamic allocation under the Kelly criterion"),
 )
 
 INJECTION_RE = re.compile(

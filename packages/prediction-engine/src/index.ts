@@ -6375,6 +6375,33 @@ export * from "./nfl/sovereign-v68-slpo-marl-exchange-router.js";
 export * from "./nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.js";
 export * from "./nfl/canonical-spine-coherence-bridge.js";
 export * from "./nfl/omega-v56-shadow4-fusion.js";
+export {
+  logOddsPool,
+  logitClamped,
+  isFiniteUnit,
+  type PooledMember,
+  type LogOddsPoolResult,
+} from "./edge-lab/features/log-odds-pool.js";
+export {
+  isUsable,
+  scoreEvidence,
+  computeWeights,
+  combineParameter,
+  blendTowardEvidence,
+} from "./research/weighting.js";
+export {
+  LANE_PRIORITY,
+  MIN_CONFIDENCE,
+  isFiniteNumber,
+  type ResearchLane,
+  type ResearchParameter,
+  type ResearchEvidence,
+  type WeightedEvidence,
+} from "./research/types.js";
+export { gradeSelection } from "./backtest/grading.js";
+export { validateCorpus } from "./backtest/validate.js";
+export { logGamma, logBeta, logChoose, regularizedGammaP } from "./edge-lab/kernel/numeric.js";
+export { meetsCrossNightConfirmation } from "./multiple-testing.js";
 
 
 

@@ -1,24 +1,13 @@
 {
-  "generated_at": "2026-12-01T23:49:20.920033",
-  "total_pe_src_modules": 1519,
+  "generated_at": "2026-12-02T07:48:34.821747",
+  "total_pe_src_modules": 1520,
   "bucket_counts": {
-    "A_WIRED_ACTIVE": 942,
+    "A_WIRED_ACTIVE": 952,
     "D_SUPERSEDED_OR_STUB": 70,
-    "B_HIGH_SIGNAL_ORPHAN": 474,
+    "B_HIGH_SIGNAL_ORPHAN": 465,
     "C_SCRIPT_OR_OFFLINE": 33
   },
   "top_bucket_b_orphans": [
-    {
-      "path": "packages/prediction-engine/src/edge-lab/kernel/contract.ts",
-      "subpath": "edge-lab/kernel/contract.ts",
-      "loc": 494,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 17,
-      "internal_out_degree": 0
-    },
     {
       "path": "packages/prediction-engine/src/tracking/cv-detector-contract.ts",
       "subpath": "tracking/cv-detector-contract.ts",
@@ -28,28 +17,6 @@
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
       "internal_in_degree": 11,
-      "internal_out_degree": 0
-    },
-    {
-      "path": "packages/prediction-engine/src/edge-lab/kernel/numeric.ts",
-      "subpath": "edge-lab/kernel/numeric.ts",
-      "loc": 216,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 7,
-      "internal_out_degree": 1
-    },
-    {
-      "path": "packages/prediction-engine/src/backtest/types.ts",
-      "subpath": "backtest/types.ts",
-      "loc": 118,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 7,
       "internal_out_degree": 0
     },
     {
@@ -95,17 +62,6 @@
       "direct_scripts_callers": 0,
       "internal_in_degree": 6,
       "internal_out_degree": 3
-    },
-    {
-      "path": "packages/prediction-engine/src/research/types.ts",
-      "subpath": "research/types.ts",
-      "loc": 72,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 5,
-      "internal_out_degree": 0
     },
     {
       "path": "packages/prediction-engine/src/perception/cv-separation-metrics.ts",
@@ -207,17 +163,6 @@
       "internal_out_degree": 2
     },
     {
-      "path": "packages/prediction-engine/src/backtest/validate.ts",
-      "subpath": "backtest/validate.ts",
-      "loc": 66,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 3,
-      "internal_out_degree": 1
-    },
-    {
       "path": "packages/prediction-engine/src/tracking/cv-tracklet-association.ts",
       "subpath": "tracking/cv-tracklet-association.ts",
       "loc": 350,
@@ -232,17 +177,6 @@
       "path": "packages/prediction-engine/src/perception/cv-scorebug-ocr.ts",
       "subpath": "perception/cv-scorebug-ocr.ts",
       "loc": 300,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
-      "internal_out_degree": 0
-    },
-    {
-      "path": "packages/prediction-engine/src/multiple-testing.ts",
-      "subpath": "multiple-testing.ts",
-      "loc": 200,
       "bucket": "B_HIGH_SIGNAL_ORPHAN",
       "reachable_from": [],
       "direct_apps_web_callers": 0,
@@ -284,17 +218,6 @@
       "internal_out_degree": 0
     },
     {
-      "path": "packages/prediction-engine/src/edge-lab/features/log-odds-pool.ts",
-      "subpath": "edge-lab/features/log-odds-pool.ts",
-      "loc": 118,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
-      "internal_out_degree": 0
-    },
-    {
       "path": "packages/prediction-engine/src/research/registry.ts",
       "subpath": "research/registry.ts",
       "loc": 117,
@@ -306,17 +229,6 @@
       "internal_out_degree": 2
     },
     {
-      "path": "packages/prediction-engine/src/research/weighting.ts",
-      "subpath": "research/weighting.ts",
-      "loc": 102,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
-      "internal_out_degree": 1
-    },
-    {
       "path": "packages/prediction-engine/src/edge-lab/psql-readonly.ts",
       "subpath": "edge-lab/psql-readonly.ts",
       "loc": 82,
@@ -326,17 +238,6 @@
       "direct_scripts_callers": 0,
       "internal_in_degree": 2,
       "internal_out_degree": 0
-    },
-    {
-      "path": "packages/prediction-engine/src/backtest/grading.ts",
-      "subpath": "backtest/grading.ts",
-      "loc": 71,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
-      "internal_out_degree": 1
     },
     {
       "path": "packages/prediction-engine/src/edge-lab/loaders/mlb-season-boundaries.ts",
@@ -447,6 +348,105 @@
       "direct_scripts_callers": 0,
       "internal_in_degree": 1,
       "internal_out_degree": 1
+    },
+    {
+      "path": "packages/prediction-engine/src/fantasy/trade-analyzer.ts",
+      "subpath": "fantasy/trade-analyzer.ts",
+      "loc": 288,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/gse-pre-seal/devig-helper.ts",
+      "subpath": "gse-pre-seal/devig-helper.ts",
+      "loc": 271,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/edge-lab/loaders/mlb-platoon-splits.ts",
+      "subpath": "edge-lab/loaders/mlb-platoon-splits.ts",
+      "loc": 267,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 1
+    },
+    {
+      "path": "packages/prediction-engine/src/edge-lab/covariate-pfeatures.ts",
+      "subpath": "edge-lab/covariate-pfeatures.ts",
+      "loc": 265,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 1
+    },
+    {
+      "path": "packages/prediction-engine/src/perception/cv-route-combinations.ts",
+      "subpath": "perception/cv-route-combinations.ts",
+      "loc": 264,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/fantasy/draft-copilot.ts",
+      "subpath": "fantasy/draft-copilot.ts",
+      "loc": 260,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/gse-method-spec.ts",
+      "subpath": "gse-method-spec.ts",
+      "loc": 257,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 1
+    },
+    {
+      "path": "packages/prediction-engine/src/tracking/pinhole-jacobian.ts",
+      "subpath": "tracking/pinhole-jacobian.ts",
+      "loc": 246,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/calibration/isotonic-calibration.ts",
+      "subpath": "calibration/isotonic-calibration.ts",
+      "loc": 241,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
     }
   ],
   "modules": [
@@ -2111,11 +2111,15 @@
       "path": "packages/prediction-engine/src/backtest/grading.ts",
       "subpath": "backtest/grading.ts",
       "loc": 71,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
+      "internal_in_degree": 3,
       "internal_out_degree": 1
     },
     {
@@ -2166,8 +2170,12 @@
       "path": "packages/prediction-engine/src/backtest/types.ts",
       "subpath": "backtest/types.ts",
       "loc": 118,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
       "internal_in_degree": 7,
@@ -2177,11 +2185,15 @@
       "path": "packages/prediction-engine/src/backtest/validate.ts",
       "subpath": "backtest/validate.ts",
       "loc": 66,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 3,
+      "internal_in_degree": 4,
       "internal_out_degree": 1
     },
     {
@@ -5638,11 +5650,15 @@
       "path": "packages/prediction-engine/src/edge-lab/features/log-odds-pool.ts",
       "subpath": "edge-lab/features/log-odds-pool.ts",
       "loc": 118,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
+      "internal_in_degree": 3,
       "internal_out_degree": 0
     },
     {
@@ -5929,8 +5945,12 @@
       "path": "packages/prediction-engine/src/edge-lab/kernel/contract.ts",
       "subpath": "edge-lab/kernel/contract.ts",
       "loc": 494,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
       "internal_in_degree": 17,
@@ -5962,11 +5982,15 @@
       "path": "packages/prediction-engine/src/edge-lab/kernel/numeric.ts",
       "subpath": "edge-lab/kernel/numeric.ts",
       "loc": 216,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 7,
+      "internal_in_degree": 8,
       "internal_out_degree": 1
     },
     {
@@ -11534,7 +11558,7 @@
     {
       "path": "packages/prediction-engine/src/index.ts",
       "subpath": "index.ts",
-      "loc": 6379,
+      "loc": 6407,
       "bucket": "A_WIRED_ACTIVE",
       "reachable_from": [
         "apps_web",
@@ -11544,7 +11568,7 @@
       "direct_apps_web_callers": 180,
       "direct_scripts_callers": 7,
       "internal_in_degree": 1,
-      "internal_out_degree": 595
+      "internal_out_degree": 603
     },
     {
       "path": "packages/prediction-engine/src/inference/deepinfer-dspark-speculator.ts",
@@ -14231,11 +14255,15 @@
       "path": "packages/prediction-engine/src/multiple-testing.ts",
       "subpath": "multiple-testing.ts",
       "loc": 200,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
+      "internal_in_degree": 3,
       "internal_out_degree": 0
     },
     {
@@ -14864,6 +14892,21 @@
       "internal_out_degree": 0
     },
     {
+      "path": "packages/prediction-engine/src/nfl/omega-v56-shadow4-fusion.ts",
+      "subpath": "nfl/omega-v56-shadow4-fusion.ts",
+      "loc": 625,
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 1
+    },
+    {
       "path": "packages/prediction-engine/src/nfl/osf-defense-penalties-and-proe.ts",
       "subpath": "nfl/osf-defense-penalties-and-proe.ts",
       "loc": 250,
@@ -15294,7 +15337,7 @@
       ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 4,
+      "internal_in_degree": 5,
       "internal_out_degree": 0
     },
     {
@@ -18128,22 +18171,30 @@
       "path": "packages/prediction-engine/src/research/types.ts",
       "subpath": "research/types.ts",
       "loc": 72,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 5,
+      "internal_in_degree": 6,
       "internal_out_degree": 0
     },
     {
       "path": "packages/prediction-engine/src/research/weighting.ts",
       "subpath": "research/weighting.ts",
       "loc": 102,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
+      "internal_in_degree": 3,
       "internal_out_degree": 1
     },
     {

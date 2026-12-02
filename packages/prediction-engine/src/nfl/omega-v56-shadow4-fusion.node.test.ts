@@ -4,8 +4,11 @@ import {
   adaptiveCptcQuantile,
   assertZeroBookmakerFeatureNames,
   bakerMcHaleShrunkKellyFromEpistemic,
+  computeCorrelatedMultiBetKelly,
+  computeEmpiricalKendallTau,
   computeOpenMeteoEnvironmentalPhysics,
   computeSmoothEceKernel,
+  kendallTauToEllipticalRho,
   shadow4LogitEqualFusion,
   vennAbersEpistemicShadow4,
 } from "./omega-v56-shadow4-fusion.js";
@@ -88,5 +91,66 @@ describe("Omega v5.6 shadow4_logit_equal + Venn-ABERS + Baker-McHale Kelly", () 
     const cptc = adaptiveCptcQuantile(resids, 0.2, 0.985, 0.35, 0.04, 15);
     assert.ok(cptc.resetCount >= 1);
     assert.ok(cptc.empiricalCoverage >= 0.7);
+  });
+
+  it("computes tie-adjusted Kendall tau and elliptical rho conversion", () => {
+    assert.equal(computeEmpiricalKendallTau([1, 2, 3, 4], [10, 20, 30, 40]), 1);
+    assert.equal(computeEmpiricalKendallTau([1, 2, 3, 4], [40, 30, 20, 10]), -1);
+    assert.equal(computeEmpiricalKendallTau([1, 1, 1], [1, 2, 3]), 0);
+    assert.ok(Math.abs(kendallTauToEllipticalRho(1 / 3) - 0.5) < 1e-5);
+  });
+
+  it("shrinks correlated multi-bet Kelly vs independent Kelly and repairs indefinite matrices", () => {
+    const legs = [
+      { legId: "qb_pass", prob: 0.58, decimalOdds: 1.91, probSe: 0.02 },
+      { legId: "wr1_rec", prob: 0.58, decimalOdds: 1.91, probSe: 0.02 },
+    ];
+    const indep = computeCorrelatedMultiBetKelly(
+      legs,
+      [
+        [1, 0],
+        [0, 1],
+      ],
+      { fractional: 0.5, maxSingleFraction: 0.05, maxTotalFraction: 0.2 },
+    );
+    const corr = computeCorrelatedMultiBetKelly(
+      legs,
+      [
+        [1, 0.72],
+        [0.72, 1],
+      ],
+      { fractional: 0.5, maxSingleFraction: 0.05, maxTotalFraction: 0.2 },
+    );
+    assert.ok(corr.totalFraction < indep.totalFraction);
+
+    const indef = computeCorrelatedMultiBetKelly(
+      [
+        ...legs,
+        { legId: "rb_rush", prob: 0.58, decimalOdds: 1.91, probSe: 0.02 },
+      ],
+      [
+        [1, 0.9, 0.9],
+        [0.9, 1, -0.9],
+        [0.9, -0.9, 1],
+      ],
+      { fractional: 0.5 },
+    );
+    assert.ok(indef.psdShrinkageLambda > 0);
+  });
+
+  it("enforces fail-closed PASS zero allocation when edge <= probSe", () => {
+    const res = computeCorrelatedMultiBetKelly(
+      [
+        { legId: "weak_leg", prob: 0.54, decimalOdds: 1.91, probSe: 0.05 },
+        { legId: "neg_ev", prob: 0.45, decimalOdds: 2.0, probSe: 0.01 },
+      ],
+      [
+        [1, 0.2],
+        [0.2, 1],
+      ],
+    );
+    assert.deepEqual(res.passMask, [true, true]);
+    assert.deepEqual(res.fractions, [0, 0]);
+    assert.equal(res.totalFraction, 0);
   });
 });
