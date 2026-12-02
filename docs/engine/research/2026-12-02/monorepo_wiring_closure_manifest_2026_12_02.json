@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T07:48:34.821747",
-  "total_pe_src_modules": 1520,
+  "generated_at": "2026-12-02T08:10:06.494504",
+  "total_pe_src_modules": 1521,
   "bucket_counts": {
-    "A_WIRED_ACTIVE": 952,
+    "A_WIRED_ACTIVE": 953,
     "D_SUPERSEDED_OR_STUB": 70,
     "B_HIGH_SIGNAL_ORPHAN": 465,
     "C_SCRIPT_OR_OFFLINE": 33
@@ -11558,7 +11558,7 @@
     {
       "path": "packages/prediction-engine/src/index.ts",
       "subpath": "index.ts",
-      "loc": 6407,
+      "loc": 6408,
       "bucket": "A_WIRED_ACTIVE",
       "reachable_from": [
         "apps_web",
@@ -11568,7 +11568,7 @@
       "direct_apps_web_callers": 180,
       "direct_scripts_callers": 7,
       "internal_in_degree": 1,
-      "internal_out_degree": 603
+      "internal_out_degree": 604
     },
     {
       "path": "packages/prediction-engine/src/inference/deepinfer-dspark-speculator.ts",
@@ -14290,6 +14290,21 @@
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 1,
       "internal_in_degree": 3,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/nfl/archive2-nfl-situational-priors.ts",
+      "subpath": "nfl/archive2-nfl-situational-priors.ts",
+      "loc": 170,
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "scripts",
+        "workers"
+      ],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
       "internal_out_degree": 0
     },
     {

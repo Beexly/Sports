@@ -1,10 +1,10 @@
 # Monorepo Wiring Closure Report (2026-12-02)
 
-Generated: `2026-12-02 07:48:34 CST`
-Audited Root: `packages/prediction-engine/src/` (non-test TS/JS modules: **1520**)
+Generated: `2026-12-02 08:10:06 CST`
+Audited Root: `packages/prediction-engine/src/` (non-test TS/JS modules: **1521**)
 
 ## Bucket Summary
-- `A_WIRED_ACTIVE` (reachable from `apps/web`, `workers/`, or sibling `packages/`): **952**
+- `A_WIRED_ACTIVE` (reachable from `apps/web`, `workers/`, or sibling `packages/`): **953**
 - `B_HIGH_SIGNAL_ORPHAN` (substantive module, zero consumer reachability): **465**
 - `C_SCRIPT_OR_OFFLINE` (reachable only from `scripts/` offline/CLI runners): **33**
 - `D_SUPERSEDED_OR_STUB` (legacy/deprecated/small stub `<25 LOC`): **70**

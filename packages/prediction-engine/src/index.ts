@@ -6375,6 +6375,7 @@ export * from "./nfl/sovereign-v68-slpo-marl-exchange-router.js";
 export * from "./nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.js";
 export * from "./nfl/canonical-spine-coherence-bridge.js";
 export * from "./nfl/omega-v56-shadow4-fusion.js";
+export * from "./nfl/archive2-nfl-situational-priors.js";
 export {
   logOddsPool,
   logitClamped,
