@@ -6403,6 +6403,27 @@ export { gradeSelection } from "./backtest/grading.js";
 export { validateCorpus } from "./backtest/validate.js";
 export { logGamma, logBeta, logChoose, regularizedGammaP } from "./edge-lab/kernel/numeric.js";
 export { meetsCrossNightConfirmation } from "./multiple-testing.js";
+export {
+  evaluateEntitlementPolicy,
+  sanitizeAgUiEventForTier,
+  scrubConsumerJargon,
+  serializeAgUiSseEvent,
+  type AgUiAction,
+  type AgUiBaseEvent,
+  type AgUiEvent,
+  type AgUiEventType,
+  type AgUiResource,
+  type AgUiRunErrorEvent,
+  type AgUiRunFinishedEvent,
+  type AgUiRunStartedEvent,
+  type AgUiStateDeltaEvent,
+  type AgUiStateSnapshotEvent,
+  type AgUiStepEvent,
+  type AgUiSubjectTier,
+  type AgUiTextMessageContentEvent,
+  type EntitlementDecision,
+  type JsonPatchOp,
+} from "./nfl/ag-ui-blueprint-stream.js";
 
 
 
