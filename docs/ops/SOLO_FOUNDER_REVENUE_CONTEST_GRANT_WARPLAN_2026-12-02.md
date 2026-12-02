@@ -44,15 +44,19 @@ Full scientific details for Track B safety/embedded verification live strictly i
 
 ---
 
-## 4. Priority 3: High-Visibility Cash Contests & Free Research Connectors
+## 4. Priority 3: High-Visibility Cash Contests (`GO` vs `HARD SKIP`) & Free Research Connectors
 
-### Cash Competitions Aligned With Existing Math Core
-1. **NFL Big Data Bowl 2027 (`Kaggle`, Deadline Jan 6, 2027 -- `$100,000` Pool):**
-   - Link `10 Hz` NFL Scouting Combine sensor kinematics to regular-season NFL performance (`$45,000` Open Track + `$10,000` Grand Prize + paid NFL Scouting Combine presentation stage). Directly showcases both clean-room kinematics depth and GSE NFL intelligence simultaneously.
-2. **Metaculus AI Forecasting Benchmark (`$50,000/quarter`, Q4 2026 / Q1 2027):**
-   - Automated probabilistic Brier-score tournament directly suited to calibrated conformal forecasting ensembles.
-3. **Google - Agent Harness on Physical-Engineering's Last Exam (`Kaggle`, `$400,000` Pool) & Santa 2026 Optimizer (`$50,000` Pool):**
-   - Strong algorithmic & numerical-solver cash upside using existing Python math primitives.
+### Ruthless Verdict: Where We Compete vs. What We Skip
+| Contest / Event | Verdict | Pool / Deadline | Why |
+| :--- | :---: | :--- | :--- |
+| **NFL Big Data Bowl 2027 (`Kaggle`)** | **GO** | `$100k` / **Jan 6, 2027** | Direct synergy with our proprietary Pass-Set Distance & 10 Hz kinematics prototype (`scripts/ops/bdb2027_pass_set_distance_prototype.py`); top finalist stage at NFL Scouting Combine drives instant GSE & GSI credibility. |
+| **Metaculus AI Forecasting Benchmark** | **DEFER / <=2h Cap** | `$50k/qtr` / Rolling | Worth entering ONLY as a lightweight calibrated wrapper (`<=2` hours). Do not burn bespoke engineering weeks. |
+| **Google Physical-Engineering Last Exam (`Kaggle`)** | **HARD SKIP** | `$400k` | Dominated by funded frontier AI labs; zero direct carryover to GSE revenue or Dec 16-17 grants. |
+| **Santa 2026 & Name That LLM (`Kaggle`)** | **HARD SKIP** | `$50k` | NP-hard C++ combinatorial / NLP Grandmaster grind with zero GSE/GSI product overlap. Skip 100%. |
+
+### Proprietary Pass-Set Distance & Pocket-Hold Efficiency (`PSDE`)
+- Not an existing standardized public NFL/NGS or PFF stat: official trackers measure Time to Throw, Pressure Rate, and Separation, whereas our **Frechet Pass-Set Curve Similarity (`EQ-B8-08`) + Depth Attainment (`>=1.10 yds`) + Pocket Anchor Efficiency (`1 - depth_conceded / 3.80 yds`) + 10 Hz Edge Arc Length** measures how cleanly a tackle holds his arc and protects pocket radius.
+- Built today in pure stdlib Python at `scripts/ops/bdb2027_pass_set_distance_prototype.py` (`3/3` unit tests) for both NFL Big Data Bowl 2027 (`10 Hz` Combine-to-field) and future viral NFL analyst breakdowns.
 
 ### New Research & Code Connectors Beyond OpenAlex / Kaggle / arXiv
 - **alphaXiv MCP (`https://api.alphaxiv.org/mcp/v1`):** Direct full-text paper search, PDF table querying, and paper-to-GitHub repository inspection (`claude mcp add --transport http alphaxiv https://api.alphaxiv.org/mcp/v1`).

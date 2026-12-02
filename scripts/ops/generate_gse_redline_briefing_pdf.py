@@ -1204,8 +1204,8 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
           <span class="v-ttl">Pass Rush, Receiver Cushion &amp; Luck</span>
         </div>
         <div>
-          <div class="qb-line"><b style="color:{NAVY_AWAY}">{html.escape(aw_pr['qb_name'])} ({html.escape(aw)}):</b> {aw_pr['qb_blitz_grade']}/100 blitz &middot; {aw_pr['off_sack_pct']}% sacks ({ordinal(aw_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(hm)} {ordinal(hm_rush_rk)} rush ({hm_rush_pct:.1f}%)</b></div>
-          <div class="qb-line"><b style="color:{EMBER_HOME}">{html.escape(hm_pr['qb_name'])} ({html.escape(hm)}):</b> {hm_pr['qb_blitz_grade']}/100 blitz &middot; {hm_pr['off_sack_pct']}% sacks ({ordinal(hm_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(aw)} {ordinal(aw_rush_rk)} rush ({aw_rush_pct:.1f}%)</b></div>
+          <div class="qb-line"><b style="color:{NAVY_AWAY}">{html.escape(aw_pr['qb_name'])} ({html.escape(aw)}):</b> {aw_pr['qb_blitz_grade']}/100 vs blitz &middot; {aw_pr['off_sack_pct']}% sacks ({ordinal(aw_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(hm)} {ordinal(hm_rush_rk)} rush ({hm_rush_pct:.1f}%)</b></div>
+          <div class="qb-line"><b style="color:{EMBER_HOME}">{html.escape(hm_pr['qb_name'])} ({html.escape(hm)}):</b> {hm_pr['qb_blitz_grade']}/100 vs blitz &middot; {hm_pr['off_sack_pct']}% sacks ({ordinal(hm_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(aw)} {ordinal(aw_rush_rk)} rush ({aw_rush_pct:.1f}%)</b></div>
         </div>
         <div class="v-key" style="margin-top:2px"><b>Receiver Cushion</b> (yards from nearest defender on catches; ~2.8 is NFL avg):</div>
         {cushion_svg}
