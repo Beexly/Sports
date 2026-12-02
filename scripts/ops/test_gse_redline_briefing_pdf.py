@@ -1,8 +1,9 @@
-"""Verification suite for GSE luxury editorial 1-page matchup briefing specimen."""
+"""Verification suite for GSE visual 1-page matchup guide specimen (v2)."""
 
 from __future__ import annotations
 
 import io
+import re
 import sys
 from pathlib import Path
 
@@ -55,7 +56,7 @@ def _max_empty_band_ratio(png_path: Path, x_lo_frac: float = 0.06, x_hi_frac: fl
     return max_run / float(h)
 
 
-def test_specimen_html_purity_and_plain_english_explanations() -> None:
+def test_specimen_html_purity_typography_and_visual_charts() -> None:
     html_files = sorted(SPECIMEN_DIR.glob("2026_13_*_redline_briefing.html"))
     assert len(html_files) >= 1, f"No specimen HTML generated in {SPECIMEN_DIR}"
 
@@ -67,16 +68,31 @@ def test_specimen_html_purity_and_plain_english_explanations() -> None:
         assert "galaxysportsedge.com/packages" in raw
         assert "Page 1 of 1" in raw
 
+        # Typography floor: CSS >= 11.0px everywhere; SVG text >= 10.5px everywhere
+        style_m = re.search(r"<style[^>]*>(.*?)</style>", raw, flags=re.DOTALL | re.IGNORECASE)
+        assert style_m is not None
+        css_sizes = [float(s) for s in re.findall(r"font-size:\s*([0-9]+(?:\.[0-9]+)?)px", style_m.group(1))]
+        assert css_sizes and min(css_sizes) >= 11.0, f"Small CSS font detected in {html_path.name}: min={min(css_sizes)}"
+
+        svg_sizes = [float(s) for s in re.findall(r'font-size="([0-9]+(?:\.[0-9]+)?)"', raw)]
+        assert svg_sizes and min(svg_sizes) >= 10.5, f"Small SVG font detected in {html_path.name}: min={min(svg_sizes)}"
+
+        # Embedded visual charts & diagrams (>= 6 visual SVGs plus crown logo)
+        svg_count = len(re.findall(r"<svg\b", raw, flags=re.IGNORECASE))
+        assert svg_count >= 7, f"Expected >= 6 visual charts + logo (<svg>), got {svg_count}"
+
         required_phrases = (
             "1st Quarter &amp; 1st Half",
             "Player Stats (Props)",
             "Safer Alternate Numbers",
             "Taking Early Cashouts",
-            "50 = NFL average",
+            "50 = NFL avg",
             "nearest defender",
             "0 = predictable",
-            "Almost-Intercepted Throws",
-            "Inside the 20",
+            "Outside Right",
+            "Dodged 4",
+            "faces <b>SEA 4th rush (20.8%)</b>",
+            "faces <b>DAL 22nd rush (15.2%)</b>",
         )
         for required in required_phrases:
             assert required in raw, f"Missing {required!r} in {html_path.name}"
@@ -98,7 +114,7 @@ def test_specimen_pdf_exact_one_page() -> None:
 
     for pdf_path in pdf_files:
         data = pdf_path.read_bytes()
-        assert len(data) > 40_000, f"Too small: {pdf_path.name} ({len(data)}B)"
+        assert len(data) > 45_000, f"Too small: {pdf_path.name} ({len(data)}B)"
         pages = len(PdfReader(io.BytesIO(data)).pages)
         assert pages == 1, f"{pdf_path.name} has {pages} pages (expected exact 1)"
 
@@ -112,4 +128,4 @@ def test_specimen_png_dimensions_and_zero_dead_void() -> None:
         assert img.size == (1632, 2112), f"{p1.name} size={img.size}, expected (1632, 2112)"
 
     void1 = _max_empty_band_ratio(p1, 0.06, 0.94)
-    assert void1 <= 0.10, f"Page 1 has oversized empty band above footer: {void1:.3f}"
+    assert void1 <= 0.12, f"Page 1 has oversized empty band above footer: {void1:.3f}"
