@@ -1,0 +1,676 @@
+{
+  "generated_at_cst": "2026-12-01 23:54:49 CST",
+  "dataset_path": "C:\\Users\\Garrett\\Sports-worktrees\\antigravity-full-rollout-2026-12-01\\data\\engine\\phase123_v55_oos_games.parquet",
+  "dataset_rows": 2913,
+  "dataset_cols": 125,
+  "dataset_sha256": "6c7ae19526765ba61915e77848e56aa97271929d336d13fc5bfc12f819403012",
+  "bookmaker_features_count": 0,
+  "oos_ablation_matrix": {
+    "champion_model": "shadow4_logit_equal",
+    "eval_window": "2018-2026",
+    "n_eval": 2381,
+    "shadow4_brier_2018_2026": 0.216947,
+    "shadow4_brier_2022_2026": 0.216659,
+    "venn_abers_mean_epistemic_width": 0.018487,
+    "ablation_candidates": {
+      "baseline_p_v21": {
+        "brier_cand": 0.21812,
+        "brier_base": 0.216947,
+        "delta_brier": 0.001174,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": 0.001174,
+            "ci95_lo": 0.0001,
+            "ci95_hi": 0.00232,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": 0.001174,
+            "ci95_lo": 8.9e-05,
+            "ci95_hi": 0.002188,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": 0.001174,
+            "ci95_lo": 0.000122,
+            "ci95_hi": 0.002224,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": 0.001174,
+            "ci95_lo": 0.000171,
+            "ci95_hi": 0.002316,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": 0.001174,
+            "ci95_lo": 9.8e-05,
+            "ci95_hi": 0.002212,
+            "seed_pass": false
+          }
+        ]
+      },
+      "baseline_p_v55": {
+        "brier_cand": 0.217224,
+        "brier_base": 0.216947,
+        "delta_brier": 0.000277,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": 0.000277,
+            "ci95_lo": 4.2e-05,
+            "ci95_hi": 0.000525,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": 0.000277,
+            "ci95_lo": 1.5e-05,
+            "ci95_hi": 0.000527,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": 0.000277,
+            "ci95_lo": 3e-05,
+            "ci95_hi": 0.000538,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": 0.000277,
+            "ci95_lo": 1.1e-05,
+            "ci95_hi": 0.000524,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": 0.000277,
+            "ci95_lo": 4.5e-05,
+            "ci95_hi": 0.000524,
+            "seed_pass": false
+          }
+        ]
+      },
+      "cand_rest_logit_ridge": {
+        "brier_cand": 0.216939,
+        "brier_base": 0.216947,
+        "delta_brier": -8e-06,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": -8e-06,
+            "ci95_lo": -0.000322,
+            "ci95_hi": 0.000311,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": -8e-06,
+            "ci95_lo": -0.000318,
+            "ci95_hi": 0.000307,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": -8e-06,
+            "ci95_lo": -0.000332,
+            "ci95_hi": 0.000321,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": -8e-06,
+            "ci95_lo": -0.000326,
+            "ci95_hi": 0.000293,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": -8e-06,
+            "ci95_lo": -0.000322,
+            "ci95_hi": 0.00031,
+            "seed_pass": false
+          }
+        ]
+      },
+      "cand_outdoor_aero_wind_logit": {
+        "brier_cand": 0.216994,
+        "brier_base": 0.216947,
+        "delta_brier": 4.7e-05,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": 4.7e-05,
+            "ci95_lo": -0.000232,
+            "ci95_hi": 0.000385,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": 4.7e-05,
+            "ci95_lo": -0.000245,
+            "ci95_hi": 0.000343,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": 4.7e-05,
+            "ci95_lo": -0.000229,
+            "ci95_hi": 0.000336,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": 4.7e-05,
+            "ci95_lo": -0.000237,
+            "ci95_hi": 0.000329,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": 4.7e-05,
+            "ci95_lo": -0.000238,
+            "ci95_hi": 0.000362,
+            "seed_pass": false
+          }
+        ]
+      },
+      "cand_hierarchical_slice_shrink": {
+        "brier_cand": 0.217143,
+        "brier_base": 0.216947,
+        "delta_brier": 0.000196,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": 0.000196,
+            "ci95_lo": -0.000229,
+            "ci95_hi": 0.000679,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": 0.000196,
+            "ci95_lo": -0.000245,
+            "ci95_hi": 0.000662,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": 0.000196,
+            "ci95_lo": -0.000225,
+            "ci95_hi": 0.000631,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": 0.000196,
+            "ci95_lo": -0.00027,
+            "ci95_hi": 0.00065,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": 0.000196,
+            "ci95_lo": -0.000234,
+            "ci95_hi": 0.00064,
+            "seed_pass": false
+          }
+        ]
+      },
+      "cand_venn_abers_minimax": {
+        "brier_cand": 0.218052,
+        "brier_base": 0.216947,
+        "delta_brier": 0.001105,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": 0.001105,
+            "ci95_lo": -0.00019,
+            "ci95_hi": 0.002321,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": 0.001105,
+            "ci95_lo": -0.0001,
+            "ci95_hi": 0.002376,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": 0.001105,
+            "ci95_lo": 2.5e-05,
+            "ci95_hi": 0.002309,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": 0.001105,
+            "ci95_lo": -9.6e-05,
+            "ci95_hi": 0.002319,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": 0.001105,
+            "ci95_lo": -9.4e-05,
+            "ci95_hi": 0.002383,
+            "seed_pass": false
+          }
+        ]
+      },
+      "cand_simplex_logit_opt": {
+        "brier_cand": 0.216947,
+        "brier_base": 0.216947,
+        "delta_brier": 0.0,
+        "seeds_passed": 0,
+        "seeds_total": 5,
+        "verdict": "FAIL_REVERT",
+        "seed_details": [
+          {
+            "seed": 42,
+            "mean_delta_brier": 0.0,
+            "ci95_lo": -2e-06,
+            "ci95_hi": 2e-06,
+            "seed_pass": false
+          },
+          {
+            "seed": 137,
+            "mean_delta_brier": 0.0,
+            "ci95_lo": -2e-06,
+            "ci95_hi": 2e-06,
+            "seed_pass": false
+          },
+          {
+            "seed": 256,
+            "mean_delta_brier": 0.0,
+            "ci95_lo": -2e-06,
+            "ci95_hi": 2e-06,
+            "seed_pass": false
+          },
+          {
+            "seed": 777,
+            "mean_delta_brier": 0.0,
+            "ci95_lo": -1e-06,
+            "ci95_hi": 2e-06,
+            "seed_pass": false
+          },
+          {
+            "seed": 2026,
+            "mean_delta_brier": 0.0,
+            "ci95_lo": -2e-06,
+            "ci95_hi": 2e-06,
+            "seed_pass": false
+          }
+        ]
+      }
+    },
+    "grouping_loss_slices": {
+      "global_2018_2026": {
+        "n": 2381,
+        "brier": 0.216947,
+        "ece_10bin": 0.031344,
+        "mean_pred": 0.545801,
+        "mean_realized": 0.541789,
+        "bias": -0.004012
+      },
+      "recent_2022_2026": {
+        "n": 1298,
+        "brier": 0.216659,
+        "ece_10bin": 0.038244,
+        "mean_pred": 0.549074,
+        "mean_realized": 0.548536,
+        "bias": -0.000537
+      },
+      "dome": {
+        "n": 709,
+        "brier": 0.217562,
+        "ece_10bin": 0.055795,
+        "mean_pred": 0.545067,
+        "mean_realized": 0.506347,
+        "bias": -0.03872
+      },
+      "outdoor": {
+        "n": 1672,
+        "brier": 0.216686,
+        "ece_10bin": 0.030832,
+        "mean_pred": 0.546113,
+        "mean_realized": 0.556818,
+        "bias": 0.010705
+      },
+      "early_season_wk1_6": {
+        "n": 828,
+        "brier": 0.227911,
+        "ece_10bin": 0.041354,
+        "mean_pred": 0.547772,
+        "mean_realized": 0.520531,
+        "bias": -0.027241
+      },
+      "late_season_wk12_plus": {
+        "n": 919,
+        "brier": 0.212248,
+        "ece_10bin": 0.036271,
+        "mean_pred": 0.546188,
+        "mean_realized": 0.550598,
+        "bias": 0.00441
+      },
+      "home_favored_proj": {
+        "n": 1444,
+        "brier": 0.210224,
+        "ece_10bin": 0.029445,
+        "mean_pred": 0.662857,
+        "mean_realized": 0.65928,
+        "bias": -0.003577
+      },
+      "home_dog_proj": {
+        "n": 937,
+        "brier": 0.227307,
+        "ece_10bin": 0.038931,
+        "mean_pred": 0.365409,
+        "mean_realized": 0.360726,
+        "bias": -0.004683
+      }
+    },
+    "nexcp_2022_2026": {
+      "alpha_0_20": {
+        "quantile": 0.588415,
+        "ess": 397.81,
+        "n": 1298
+      },
+      "alpha_0_10": {
+        "quantile": 0.668056,
+        "ess": 397.81,
+        "n": 1298
+      }
+    },
+    "student_t_sgp_nu5_probe": {
+      "n_legs": 3,
+      "nu": 5.0,
+      "n_sims": 20000,
+      "p_independent": 0.16588,
+      "p_gaussian_copula": 0.2561,
+      "p_student_t_copula": 0.25565,
+      "tail_dependence_at_max_rho": 0.182134,
+      "gaussian_tail_dependence": 0.0
+    },
+    "savi_drift_clean_2022_2026": {
+      "n": 1298,
+      "alpha": 0.05,
+      "threshold": 20.0,
+      "wealth_final": 0.073366,
+      "wealth_max": 1.043434,
+      "alarm_triggered": false,
+      "alarm_index": null,
+      "brier": 0.216659,
+      "mean_signed_bias": -0.000537,
+      "cept_supermartingale_wealth": 4.612902
+    },
+    "savi_drift_injected_probe": {
+      "n": 1298,
+      "alpha": 0.05,
+      "threshold": 20.0,
+      "wealth_final": 8.406830199094179e+23,
+      "wealth_max": 3.241131668110471e+24,
+      "alarm_triggered": true,
+      "alarm_index": 121,
+      "brier": 0.236227,
+      "mean_signed_bias": -0.139677,
+      "cept_supermartingale_wealth": 450.075593
+    }
+  },
+  "fail_closed_probes": {
+    "bitemporal_leakage_error_triggered": true,
+    "data_gap_nan_error_triggered": true,
+    "bookmaker_column_ban_triggered": true,
+    "all_fail_closed_ok": true
+  },
+  "week11_12_holdout_audit": {
+    "week11_dossiers_found": 0,
+    "week11_honest_note": "Zero sealed Week 11 JSON dossiers present in data/engine/; holdout audit covers Week 12 sealed dossiers + XLSX + nflreadpy settled scores.",
+    "week12_dossiers_audited": 16,
+    "week12_ml_accuracy": "11/16",
+    "week12_mean_ml_brier": 0.202723,
+    "week12_unfiltered_model_spread_lean": "7/15",
+    "mnf_car_tb_verified_final": {
+      "away_score": 38,
+      "home_score": 20,
+      "home_margin": -18,
+      "total_points": 58,
+      "home_win": 0.0
+    },
+    "games": [
+      {
+        "dossier_file": "connected_workflow_dossier_atl_min_week12.json",
+        "matchup": "ATL @ MIN",
+        "actual_score": "ATL 14 - MIN 28",
+        "fair_home_spread": -4.01,
+        "book_home_spread": -6.5,
+        "home_cover_prob": 0.4373,
+        "away_cover_prob": 0.5627,
+        "home_ml_prob_from_fair_spread": 0.6442,
+        "ml_correct": true,
+        "ats_model_lean": "ATL",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_bal_hou_week12.json",
+        "matchup": "BAL @ HOU",
+        "actual_score": "BAL 23 - HOU 26",
+        "fair_home_spread": -1.87,
+        "book_home_spread": -6.5,
+        "home_cover_prob": 0.3672,
+        "away_cover_prob": 0.6328,
+        "home_ml_prob_from_fair_spread": 0.5688,
+        "ml_correct": true,
+        "ats_model_lean": "BAL",
+        "ats_lean_won": true
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_car_tb_week12.json",
+        "matchup": "CAR @ TB",
+        "actual_score": "CAR 38 - TB 20",
+        "fair_home_spread": 1.09,
+        "book_home_spread": -3.0,
+        "home_cover_prob": 0.3575,
+        "away_cover_prob": 0.5757,
+        "home_ml_prob_from_fair_spread": 0.4598,
+        "ml_correct": true,
+        "ats_model_lean": "CAR",
+        "ats_lean_won": true
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_chi_det_week12.json",
+        "matchup": "CHI @ DET",
+        "actual_score": "CHI 39 - DET 35",
+        "fair_home_spread": -7.04,
+        "book_home_spread": 1.5,
+        "home_cover_prob": 0.7259,
+        "away_cover_prob": 0.2741,
+        "home_ml_prob_from_fair_spread": 0.7392,
+        "ml_correct": false,
+        "ats_model_lean": "DET",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_den_pit_week12.json",
+        "matchup": "DEN @ PIT",
+        "actual_score": "DEN 5 - PIT 27",
+        "fair_home_spread": -6.98,
+        "book_home_spread": 4.5,
+        "home_cover_prob": 0.8243,
+        "away_cover_prob": 0.1757,
+        "home_ml_prob_from_fair_spread": 0.7375,
+        "ml_correct": true,
+        "ats_model_lean": "PIT",
+        "ats_lean_won": true
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_gb_lar_week12.json",
+        "matchup": "GB @ LA",
+        "actual_score": "GB 13 - LA 26",
+        "fair_home_spread": 1.45,
+        "book_home_spread": -2.5,
+        "home_cover_prob": 0.417,
+        "away_cover_prob": 0.583,
+        "home_ml_prob_from_fair_spread": 0.4466,
+        "ml_correct": false,
+        "ats_model_lean": "GB",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_kc_buf_week12.json",
+        "matchup": "KC @ BUF",
+        "actual_score": "KC 10 - BUF 13",
+        "fair_home_spread": 0.44,
+        "book_home_spread": -3.0,
+        "home_cover_prob": 0.3798,
+        "away_cover_prob": 0.5535,
+        "home_ml_prob_from_fair_spread": 0.4837,
+        "ml_correct": false,
+        "ats_model_lean": null,
+        "ats_lean_won": null
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_lv_cle_week12.json",
+        "matchup": "LV @ CLE",
+        "actual_score": "LV 16 - CLE 13",
+        "fair_home_spread": -10.24,
+        "book_home_spread": -6.0,
+        "home_cover_prob": 0.647,
+        "away_cover_prob": 0.3143,
+        "home_ml_prob_from_fair_spread": 0.8199,
+        "ml_correct": false,
+        "ats_model_lean": "CLE",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_ne_lac_week12.json",
+        "matchup": "NE @ LAC",
+        "actual_score": "NE 35 - LAC 10",
+        "fair_home_spread": 5.88,
+        "book_home_spread": 3.0,
+        "home_cover_prob": 0.3534,
+        "away_cover_prob": 0.5874,
+        "home_ml_prob_from_fair_spread": 0.2952,
+        "ml_correct": true,
+        "ats_model_lean": "NE",
+        "ats_lean_won": true
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_no_cin_week12.json",
+        "matchup": "NO @ CIN",
+        "actual_score": "NO 9 - CIN 19",
+        "fair_home_spread": -6.57,
+        "book_home_spread": -9.5,
+        "home_cover_prob": 0.4269,
+        "away_cover_prob": 0.5731,
+        "home_ml_prob_from_fair_spread": 0.7256,
+        "ml_correct": true,
+        "ats_model_lean": "NO",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_nyg_ind_week12.json",
+        "matchup": "NYG @ IND",
+        "actual_score": "NYG 34 - IND 30",
+        "fair_home_spread": 5.67,
+        "book_home_spread": 4.5,
+        "home_cover_prob": 0.4597,
+        "away_cover_prob": 0.5403,
+        "home_ml_prob_from_fair_spread": 0.3017,
+        "ml_correct": true,
+        "ats_model_lean": "NYG",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_nyj_mia_week12.json",
+        "matchup": "NYJ @ MIA",
+        "actual_score": "NYJ 23 - MIA 12",
+        "fair_home_spread": 4.71,
+        "book_home_spread": 6.0,
+        "home_cover_prob": 0.4964,
+        "away_cover_prob": 0.4644,
+        "home_ml_prob_from_fair_spread": 0.3325,
+        "ml_correct": true,
+        "ats_model_lean": "MIA",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_phi_dal_week12.json",
+        "matchup": "PHI @ DAL",
+        "actual_score": "PHI 39 - DAL 38",
+        "fair_home_spread": -1.65,
+        "book_home_spread": -8.5,
+        "home_cover_prob": 0.3114,
+        "away_cover_prob": 0.6886,
+        "home_ml_prob_from_fair_spread": 0.5607,
+        "ml_correct": false,
+        "ats_model_lean": "PHI",
+        "ats_lean_won": true
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_sea_sf_week12.json",
+        "matchup": "SEA @ SF",
+        "actual_score": "SEA 17 - SF 20",
+        "fair_home_spread": -4.83,
+        "book_home_spread": 1.5,
+        "home_cover_prob": 0.6838,
+        "away_cover_prob": 0.3162,
+        "home_ml_prob_from_fair_spread": 0.6715,
+        "ml_correct": true,
+        "ats_model_lean": "SF",
+        "ats_lean_won": true
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_ten_jax_week12.json",
+        "matchup": "TEN @ JAX",
+        "actual_score": "TEN 20 - JAX 37",
+        "fair_home_spread": -10.8,
+        "book_home_spread": -13.5,
+        "home_cover_prob": 0.4349,
+        "away_cover_prob": 0.5651,
+        "home_ml_prob_from_fair_spread": 0.8318,
+        "ml_correct": true,
+        "ats_model_lean": "TEN",
+        "ats_lean_won": false
+      },
+      {
+        "dossier_file": "connected_workflow_dossier_was_ari_week12.json",
+        "matchup": "WAS @ ARI",
+        "actual_score": "WAS 27 - ARI 17",
+        "fair_home_spread": 8.91,
+        "book_home_spread": 6.5,
+        "home_cover_prob": 0.3942,
+        "away_cover_prob": 0.6058,
+        "home_ml_prob_from_fair_spread": 0.211,
+        "ml_correct": true,
+        "ats_model_lean": "WAS",
+        "ats_lean_won": true
+      }
+    ]
+  }
+}
