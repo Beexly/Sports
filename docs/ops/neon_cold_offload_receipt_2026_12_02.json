@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-01T23:44:06.407860",
+  "status": "OFFLOADED_TO_GDRIVE_VERIFIED",
+  "targets": {
+    "odds_pre_oct": {
+      "expected_rows": 8378331,
+      "duckdb_rows": 8378331,
+      "part_count": 9,
+      "total_bytes": 103622598,
+      "remote_path": "gdrive:GSE-Ultra-30TB-Vault/neon-cold-archive-2026-12-02/odds_pre_oct",
+      "remote_parity": true,
+      "parts": [
+        {
+          "name": "odds_pre_oct_part_00000.parquet",
+          "size": 13898710,
+          "sha256": "ca0f7c2747e50a33b18d6c20558d09f229b08902796d0c6cda037137089ede07"
+        },
+        {
+          "name": "odds_pre_oct_part_00001.parquet",
+          "size": 12134117,
+          "sha256": "d767e953f9b1fab4079e5f8a47daa346a26f67a0fa85547769ddd4bf77cd1b42"
+        },
+        {
+          "name": "odds_pre_oct_part_00002.parquet",
+          "size": 12174019,
+          "sha256": "15211c50dd6610b8860139ffcae32c17f2959a61f5731fefe68cd4e52349b529"
+        },
+        {
+          "name": "odds_pre_oct_part_00003.parquet",
+          "size": 12180552,
+          "sha256": "ab7161c1fe32b57a484ee219ed363966ea1f4c4375f9f9ce432cda9009e5eb58"
+        },
+        {
+          "name": "odds_pre_oct_part_00004.parquet",
+          "size": 12104563,
+          "sha256": "fc60a95f65d168cb672a1d901fcc93d11b2cd3384b2a902cd1694b52e6dee8d7"
+        },
+        {
+          "name": "odds_pre_oct_part_00005.parquet",
+          "size": 12351026,
+          "sha256": "c80aed9d6d8ea660d38407fce6b631a8f138c976d960780b820ea7aa01933bac"
+        },
+        {
+          "name": "odds_pre_oct_part_00006.parquet",
+          "size": 11789178,
+          "sha256": "f8db77dbfcd6c58026f01713053992320935617f4bca40c7364cd58e1d95414b"
+        },
+        {
+          "name": "odds_pre_oct_part_00007.parquet",
+          "size": 12317497,
+          "sha256": "f33d00dde4fff7689530b20a201af424905c023c79e3838a65dfbb4b66ad4fc3"
+        },
+        {
+          "name": "odds_pre_oct_part_00008.parquet",
+          "size": 4672936,
+          "sha256": "ef9b8d8823ebd5c5570f3e64494f0dd5d68c7239ed495febe86d01e52f2ee27a"
+        }
+      ],
+      "neon_deleted": false
+    },
+    "corpus_chunk": {
+      "expected_rows": 298864,
+      "duckdb_rows": 298864,
+      "part_count": 1,
+      "total_bytes": 1233749146,
+      "remote_path": "gdrive:GSE-Ultra-30TB-Vault/neon-cold-archive-2026-12-02/corpus_chunk",
+      "remote_parity": true,
+      "parts": [
+        {
+          "name": "corpus_chunk_part_00000.parquet",
+          "size": 1233749146,
+          "sha256": "2cf6d2792e8c711f651451553ecbfdcc4f8eff3637a749309d0591f26825e3b1"
+        }
+      ],
+      "neon_deleted": false
+    }
+  },
+  "updated_at": "2026-12-01T23:49:57.389000"
+}
