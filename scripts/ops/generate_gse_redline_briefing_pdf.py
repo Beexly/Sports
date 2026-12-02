@@ -116,6 +116,223 @@ def _gse_crown_mark_svg() -> str:
     )
 
 
+def _qr_gf_tables() -> tuple[list[int], list[int]]:
+    exp = [1] * 512
+    log = [0] * 256
+    x = 1
+    for i in range(1, 255):
+        x <<= 1
+        if x & 0x100:
+            x ^= 0x11D
+        exp[i] = x
+        log[x] = i
+    for i in range(255, 512):
+        exp[i] = exp[i - 255]
+    return exp, log
+
+
+_QR_EXP, _QR_LOG = _qr_gf_tables()
+
+
+def _qr_rs_ecc(data: list[int], nsym: int = 26) -> list[int]:
+    gen = [1]
+    for i in range(nsym):
+        nxt = [0] * (len(gen) + 1)
+        root = _QR_EXP[i]
+        for j, g in enumerate(gen):
+            nxt[j] ^= g
+            if g != 0:
+                nxt[j + 1] ^= _QR_EXP[_QR_LOG[g] + _QR_LOG[root]]
+        gen = nxt
+    rem = list(data) + [0] * nsym
+    for i in range(len(data)):
+        coef = rem[i]
+        if coef != 0:
+            lcoef = _QR_LOG[coef]
+            for j in range(1, len(gen)):
+                if gen[j] != 0:
+                    rem[i + j] ^= _QR_EXP[lcoef + _QR_LOG[gen[j]]]
+    return rem[len(data) :]
+
+
+def _qr_format_bits(mask: int) -> int:
+    data = (0b00 << 3) | (mask & 7)  # ECC Level M = 00
+    d = data << 10
+    for shift in range(4, -1, -1):
+        if d & (1 << (shift + 10)):
+            d ^= 0x537 << shift
+    return ((data << 10) | d) ^ 0x5412
+
+
+def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
+    """Pure-stdlib ISO/IEC 18004 Version 3-M (29x29) QR matrix encoder for URLs up to 42 bytes."""
+    raw = payload.encode("utf-8")
+    if len(raw) > 42:
+        raise ValueError(f"QR Version 3-M capacity is 42 bytes, got {len(raw)}")
+
+    bits: list[int] = []
+    for val, width in ((0b0100, 4), (len(raw), 8)):
+        for s in range(width - 1, -1, -1):
+            bits.append((val >> s) & 1)
+    for b in raw:
+        for s in range(7, -1, -1):
+            bits.append((b >> s) & 1)
+    bits.extend([0] * min(4, 44 * 8 - len(bits)))
+    while len(bits) % 8 != 0:
+        bits.append(0)
+    data_cw = [sum(bits[i + j] << (7 - j) for j in range(8)) for i in range(0, len(bits), 8)]
+    pad_cycle = (0xEC, 0x11)
+    idx = 0
+    while len(data_cw) < 44:
+        data_cw.append(pad_cycle[idx & 1])
+        idx += 1
+    full_cw = data_cw + _qr_rs_ecc(data_cw, 26)
+    stream = [(cw >> s) & 1 for cw in full_cw for s in range(7, -1, -1)]
+
+    n = 29
+    base = [[-1] * n for _ in range(n)]
+    reserved = [[False] * n for _ in range(n)]
+
+    def set_fn(r: int, c: int, v: int) -> None:
+        base[r][c] = v
+        reserved[r][c] = True
+
+    def place_finder(r0: int, c0: int) -> None:
+        for dr in range(-1, 8):
+            for dc in range(-1, 8):
+                r, c = r0 + dr, c0 + dc
+                if 0 <= r < n and 0 <= c < n:
+                    inside = 0 <= dr <= 6 and 0 <= dc <= 6
+                    on_ring = inside and (
+                        dr in (0, 6) or dc in (0, 6) or (2 <= dr <= 4 and 2 <= dc <= 4)
+                    )
+                    set_fn(r, c, 1 if on_ring else 0)
+
+    place_finder(0, 0)
+    place_finder(0, n - 7)
+    place_finder(n - 7, 0)
+
+    for dr in range(-2, 3):
+        for dc in range(-2, 3):
+            set_fn(22 + dr, 22 + dc, 1 if max(abs(dr), abs(dc)) in (0, 2) else 0)
+
+    for i in range(8, n - 8):
+        val = 1 if i % 2 == 0 else 0
+        if not reserved[6][i]:
+            set_fn(6, i, val)
+        if not reserved[i][6]:
+            set_fn(i, 6, val)
+
+    set_fn(4 * 3 + 9, 8, 1)  # dark module (21, 8)
+    for i in range(9):
+        if i != 6:
+            reserved[8][i] = True
+            reserved[i][8] = True
+    for i in range(8):
+        reserved[8][n - 1 - i] = True
+    for i in range(7):
+        reserved[n - 1 - i][8] = True
+
+    s_idx = 0
+    up = True
+    col = n - 1
+    while col > 0:
+        if col == 6:
+            col -= 1
+        rows = range(n - 1, -1, -1) if up else range(n)
+        for r in rows:
+            for dc in (0, -1):
+                c = col + dc
+                if not reserved[r][c]:
+                    bit = stream[s_idx] if s_idx < len(stream) else 0
+                    s_idx += 1
+                    base[r][c] = bit
+        up = not up
+        col -= 2
+
+    mask_fns = (
+        lambda r, c: (r + c) % 2 == 0,
+        lambda r, c: r % 2 == 0,
+        lambda r, c: c % 3 == 0,
+        lambda r, c: (r + c) % 3 == 0,
+        lambda r, c: ((r // 2) + (c // 3)) % 2 == 0,
+        lambda r, c: ((r * c) % 2) + ((r * c) % 3) == 0,
+        lambda r, c: (((r * c) % 2) + ((r * c) % 3)) % 2 == 0,
+        lambda r, c: (((r + c) % 2) + ((r * c) % 3)) % 2 == 0,
+    )
+
+    def apply_fmt(mat: list[list[int]], m: int) -> None:
+        fmt = _qr_format_bits(m)
+        tl_coords = [
+            (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 7), (8, 8),
+            (7, 8), (5, 8), (4, 8), (3, 8), (2, 8), (1, 8), (0, 8),
+        ]
+        br_coords = [(n - 1 - i, 8) for i in range(7)] + [(8, n - 8 + i) for i in range(8)]
+        for k in range(15):
+            b = (fmt >> (14 - k)) & 1
+            r1, c1 = tl_coords[k]
+            r2, c2 = br_coords[k]
+            mat[r1][c1] = b
+            mat[r2][c2] = b
+
+    def penalty(mat: list[list[int]]) -> int:
+        score = 0
+        for line in mat + [[mat[r][c] for r in range(n)] for c in range(n)]:
+            run = 1
+            for i in range(1, n):
+                if line[i] == line[i - 1]:
+                    run += 1
+                else:
+                    if run >= 5:
+                        score += 3 + (run - 5)
+                    run = 1
+            if run >= 5:
+                score += 3 + (run - 5)
+        for r in range(n - 1):
+            for c in range(n - 1):
+                if mat[r][c] == mat[r + 1][c] == mat[r][c + 1] == mat[r + 1][c + 1]:
+                    score += 3
+        p1, p2 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1]
+        for line in mat + [[mat[r][c] for r in range(n)] for c in range(n)]:
+            for i in range(n - 10):
+                seg = line[i : i + 11]
+                if seg == p1 or seg == p2:
+                    score += 40
+        dark = sum(sum(row) for row in mat)
+        pct = abs((dark * 100) / (n * n) - 50.0)
+        score += int(pct // 5) * 10
+        return score
+
+    best_mat: list[list[int]] | None = None
+    best_score = 10**9
+    for m_idx, fn in enumerate(mask_fns):
+        cand = [
+            [base[r][c] ^ (1 if (not reserved[r][c] and fn(r, c)) else 0) for c in range(n)]
+            for r in range(n)
+        ]
+        apply_fmt(cand, m_idx)
+        sc = penalty(cand)
+        if sc < best_score:
+            best_score = sc
+            best_mat = cand
+    return best_mat if best_mat is not None else base
+
+
+def render_qr_svg(payload: str = "https://www.galaxysportsedge.com/packages", size_px: int = 38) -> str:
+    """Render compact scannable ISO/IEC 18004 QR SVG badge with 2-module quiet zone."""
+    mat = encode_qr_v3m_matrix(payload)
+    n = len(mat)
+    rects = "".join(f"M{c},{r}h1v1h-1z" for r in range(n) for c in range(n) if mat[r][c])
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 {n + 4} {n + 4}" '
+        f'width="{size_px}" height="{size_px}" shape-rendering="crispEdges" role="img" '
+        f'aria-label="Scan for Galaxy Sports Edge member access">'
+        f'<rect x="-2" y="-2" width="{n + 4}" height="{n + 4}" fill="#FFFFFF"/>'
+        f'<path d="{rects}" fill="#08090C"/>'
+        f"</svg>"
+    )
+
+
 def _best_trench_lane(trench: dict[str, Any]) -> dict[str, Any]:
     lanes = trench.get("lanes") or []
     target = str(trench.get("target_lane") or "")
@@ -467,7 +684,7 @@ def _svg_luck_gap_plot(aw: str, hm: str, lk: dict[str, Any]) -> str:
     )
 
 
-def render_redline_html(pkt: dict[str, Any]) -> str:
+def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
     aw = pkt["away"]
     hm = pkt["home"]
     aw_name = pkt["away_name"]
@@ -580,6 +797,12 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
 
     lead_para = _editorial_lead(pkt, h1_pts, h2_pts)
     logo_svg = _gse_crown_mark_svg()
+    qr_badge_html = (
+        f'<div class="cta-qr-box">{render_qr_svg("https://www.galaxysportsedge.com/packages", size_px=34)}'
+        f'<span class="cta-qr-lbl">Scan<br/>Board</span></div>'
+        if with_qr
+        else ""
+    )
     date_parts = str(pkt["date_line"]).split("|")
     clean_date = "  &middot;  ".join(p.strip() for p in date_parts[:3]) if len(date_parts) >= 3 else str(pkt["date_line"])
 
@@ -829,6 +1052,23 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
   .cta-row {{ display: flex; justify-content: space-between; align-items: center; gap: 14px; }}
   .cta-title {{ font-size: 12.2px; font-weight: 700; color: #EDE8E0; }}
   .cta-sub {{ font-size: 11px; color: #A8A298; margin-top: 1px; }}
+  .cta-actions {{ display: flex; align-items: center; gap: 10px; }}
+  .cta-qr-box {{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #13161D;
+    border: 1px solid #2A2F3B;
+    border-radius: 4px;
+    padding: 2px 6px 2px 2px;
+  }}
+  .cta-qr-lbl {{
+    font-size: 11px;
+    font-weight: 700;
+    color: #EDE8E0;
+    line-height: 1.1;
+    white-space: nowrap;
+  }}
   .cta-btn {{
     background: #FF4D2E;
     color: #08090C;
@@ -1006,7 +1246,10 @@ def render_redline_html(pkt: dict[str, Any]) -> str:
         <div class="cta-title">Member Access for {html.escape(aw)} at {html.escape(hm)}: Official Picks, 1Q/1H Positions &amp; Player Props</div>
         <div class="cta-sub">Public matchup preview only. Official verified sides, totals, player props, and correlated parlays remain member-gated.</div>
       </div>
-      <div class="cta-btn">galaxysportsedge.com/packages</div>
+      <div class="cta-actions">
+        {qr_badge_html}
+        <div class="cta-btn">galaxysportsedge.com/packages</div>
+      </div>
     </div>
     <div class="cta-foot">
       <span>Galaxy Sports Edge &middot; 2026 NFL Play-by-Play, Player Tracking &amp; Live Stadium Weather (Through Week {pkt['max_week']})</span>
@@ -1515,6 +1758,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pdf-games", default="ALL")
     ap.add_argument("--emit-social-manifest", action="store_true")
     ap.add_argument("--social-crops", action="store_true")
+    ap.add_argument("--with-qr", action="store_true", help="Include optional scannable QR deep-dive badge in bottom CTA bar")
     ap.add_argument("--out-dir", default="reports/redline-briefings/specimen")
     args = ap.parse_args(argv)
 
@@ -1545,7 +1789,7 @@ def main(argv: list[str] | None = None) -> int:
     for g in target_games:
         gid = str(g["game_id"])
         pkt = build_game_packet(g, ctx)
-        html_str = render_redline_html(pkt)
+        html_str = render_redline_html(pkt, with_qr=bool(args.with_qr))
         html_path = out_dir / f"{gid}_redline_briefing.html"
         html_path.write_text(html_str, encoding="utf-8")
 

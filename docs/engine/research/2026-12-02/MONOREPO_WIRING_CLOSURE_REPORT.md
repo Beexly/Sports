@@ -1,11 +1,11 @@
 # Monorepo Wiring Closure Report (2026-12-02)
 
-Generated: `2026-12-02 12:35:55 CST`
-Audited Root: `packages/prediction-engine/src/` (non-test TS/JS modules: **1523**)
+Generated: `2026-12-02 13:11:00 CST`
+Audited Root: `packages/prediction-engine/src/` (non-test TS/JS modules: **1524**)
 
 ## Bucket Summary
-- `A_WIRED_ACTIVE` (reachable from `apps/web`, `workers/`, or sibling `packages/`): **1041**
-- `B_HIGH_SIGNAL_ORPHAN` (substantive module, zero consumer reachability): **382**
+- `A_WIRED_ACTIVE` (reachable from `apps/web`, `workers/`, or sibling `packages/`): **1043**
+- `B_HIGH_SIGNAL_ORPHAN` (substantive module, zero consumer reachability): **381**
 - `C_SCRIPT_OR_OFFLINE` (reachable only from `scripts/` offline/CLI runners): **30**
 - `D_SUPERSEDED_OR_STUB` (legacy/deprecated/small stub `<25 LOC`): **70**
 
@@ -17,20 +17,19 @@ Audited Root: `packages/prediction-engine/src/` (non-test TS/JS modules: **1523*
 | `tracking/cv-homography.ts` | 388 | 3 | Unreachable from web/workers/scripts |
 | `film/highlight-detector.ts` | 267 | 3 | Unreachable from web/workers/scripts |
 | `tracking/cv-tracklet-association.ts` | 350 | 2 | Unreachable from web/workers/scripts |
-| `edge-lab/falsify.ts` | 141 | 2 | Unreachable from web/workers/scripts |
 | `research/registry.ts` | 117 | 2 | Unreachable from web/workers/scripts |
 | `edge-lab/psql-readonly.ts` | 82 | 2 | Unreachable from web/workers/scripts |
 | `edge-lab/loaders/mlb-season-boundaries.ts` | 39 | 2 | Unreachable from web/workers/scripts |
 | `nfl/gse_belichick_omni_causal_world_model.ts` | 1530 | 1 | Unreachable from web/workers/scripts |
 | `tracking/cv-camera-compensation.ts` | 400 | 1 | Unreachable from web/workers/scripts |
 | `film/coverage-analyzer.ts` | 371 | 1 | Unreachable from web/workers/scripts |
+| `edge-lab/refusal-census.ts` | 313 | 1 | Unreachable from web/workers/scripts |
 | `edge-lab/loaders/statcast-features.ts` | 312 | 1 | Unreachable from web/workers/scripts |
 | `edge-lab/loaders/mlb-platoon-splits.ts` | 267 | 1 | Unreachable from web/workers/scripts |
 | `edge-lab/covariate-pfeatures.ts` | 265 | 1 | Unreachable from web/workers/scripts |
 | `perception/cv-route-combinations.ts` | 264 | 1 | Unreachable from web/workers/scripts |
 | `tracking/pinhole-jacobian.ts` | 246 | 1 | Unreachable from web/workers/scripts |
 | `perception/cv-play-segmentation.ts` | 240 | 1 | Unreachable from web/workers/scripts |
-| `bernoulli-eprocess.ts` | 214 | 1 | Unreachable from web/workers/scripts |
 | `film/film-splitter.ts` | 204 | 1 | Unreachable from web/workers/scripts |
 | `expected-metrics/defensive-target-share.ts` | 196 | 1 | Unreachable from web/workers/scripts |
 | `consensus.ts` | 170 | 1 | Unreachable from web/workers/scripts |
@@ -42,6 +41,7 @@ Audited Root: `packages/prediction-engine/src/` (non-test TS/JS modules: **1523*
 | `edge-lab/run-real-backtest.ts` | 121 | 1 | Unreachable from web/workers/scripts |
 | `nfl-adv/first-down-quadrants.ts` | 113 | 1 | Unreachable from web/workers/scripts |
 | `backtest/harness.ts` | 111 | 1 | Unreachable from web/workers/scripts |
+| `evidence/family-coefficients.ts` | 111 | 1 | Unreachable from web/workers/scripts |
 
 ## Closure Actions Triggered in Wave 3
 1. Wire canonical zero-bookmaker `shadow4_logit_equal` fusion + Venn-ABERS epistemic `prob_se` -> Baker-McHale Kelly + `weathernext-physics-bridge` Open-Meteo adapter into `packages/prediction-engine/src/nfl/omega-v56-shadow4-fusion.ts` and export cleanly.

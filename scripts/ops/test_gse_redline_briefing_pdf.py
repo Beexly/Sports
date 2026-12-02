@@ -20,12 +20,15 @@ WEEK13_DIR = REPO_ROOT / "reports" / "redline-briefings" / "week13"
 if str(OPS_DIR) not in sys.path:
     sys.path.insert(0, str(OPS_DIR))
 
-from generate_gse_game_blueprint import CLINICAL_BAN_RE  # noqa: E402
+from generate_gse_game_blueprint import CLINICAL_BAN_RE, build_all_team_metrics, build_game_packet  # noqa: E402
 from generate_gse_redline_briefing_pdf import (  # noqa: E402
     FORBIDDEN_EDITORIAL_PHRASES,
     JARGON_FIREWALL_RE,
     RAW_NOISE_Z_RE,
     _visible_html_text,
+    encode_qr_v3m_matrix,
+    render_batch_items,
+    render_redline_html,
     resolve_active_week,
 )
 
@@ -182,3 +185,38 @@ def test_all_week13_pngs_and_social_manifest_fail_closed() -> None:
         assert not CLINICAL_BAN_RE.search(root_cap), root_cap
         assert "galaxysportsedge.com/packages" in g["x_reply_cta"]
         assert len(g["reel_storyboard"]) == 4
+
+
+def test_optional_qr_badge_decodes_and_stays_single_page(tmp_path: Path) -> None:
+    import cv2
+    import numpy as np
+
+    url = "https://www.galaxysportsedge.com/packages"
+    mat = encode_qr_v3m_matrix(url)
+    n = len(mat)
+    arr = np.full((n + 8, n + 8), 255, dtype=np.uint8)
+    for r in range(n):
+        for c in range(n):
+            if mat[r][c]:
+                arr[r + 4, c + 4] = 0
+    big = cv2.resize(arr, ((n + 8) * 8, (n + 8) * 8), interpolation=cv2.INTER_NEAREST)
+    decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(big)
+    assert decoded == url
+
+    ctx = build_all_team_metrics()
+    g = next(item for item in ctx["sched_2026"] if item["game_id"] == "2026_13_DAL_SEA")
+    pkt = build_game_packet(g, ctx)
+
+    html_default = render_redline_html(pkt, with_qr=False)
+    assert "Scan for Galaxy Sports Edge member access" not in html_default
+
+    html_qr = render_redline_html(pkt, with_qr=True)
+    assert "Scan for Galaxy Sports Edge member access" in html_qr
+    html_p = tmp_path / "dal_sea_qr.html"
+    pdf_p = tmp_path / "dal_sea_qr.pdf"
+    html_p.write_text(html_qr, encoding="utf-8")
+    res = render_batch_items([{"gid": "2026_13_DAL_SEA", "html_path": html_p, "pdf_path": pdf_p}])
+    assert len(res) == 1
+    assert res[0]["scrollH"] <= res[0]["clientH"] + 1
+    assert len(PdfReader(io.BytesIO(pdf_p.read_bytes())).pages) == 1
+

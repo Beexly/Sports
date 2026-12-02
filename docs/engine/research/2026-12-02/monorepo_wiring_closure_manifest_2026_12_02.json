@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T12:35:55.006901",
-  "total_pe_src_modules": 1523,
+  "generated_at": "2026-12-02T13:11:00.014371",
+  "total_pe_src_modules": 1524,
   "bucket_counts": {
-    "A_WIRED_ACTIVE": 1041,
+    "A_WIRED_ACTIVE": 1043,
     "D_SUPERSEDED_OR_STUB": 70,
-    "B_HIGH_SIGNAL_ORPHAN": 382,
+    "B_HIGH_SIGNAL_ORPHAN": 381,
     "C_SCRIPT_OR_OFFLINE": 30
   },
   "top_bucket_b_orphans": [
@@ -62,17 +62,6 @@
       "direct_scripts_callers": 0,
       "internal_in_degree": 2,
       "internal_out_degree": 3
-    },
-    {
-      "path": "packages/prediction-engine/src/edge-lab/falsify.ts",
-      "subpath": "edge-lab/falsify.ts",
-      "loc": 141,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
-      "internal_out_degree": 1
     },
     {
       "path": "packages/prediction-engine/src/research/registry.ts",
@@ -133,6 +122,17 @@
       "path": "packages/prediction-engine/src/film/coverage-analyzer.ts",
       "subpath": "film/coverage-analyzer.ts",
       "loc": 371,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 1
+    },
+    {
+      "path": "packages/prediction-engine/src/edge-lab/refusal-census.ts",
+      "subpath": "edge-lab/refusal-census.ts",
+      "loc": 313,
       "bucket": "B_HIGH_SIGNAL_ORPHAN",
       "reachable_from": [],
       "direct_apps_web_callers": 0,
@@ -205,17 +205,6 @@
       "direct_scripts_callers": 0,
       "internal_in_degree": 1,
       "internal_out_degree": 1
-    },
-    {
-      "path": "packages/prediction-engine/src/bernoulli-eprocess.ts",
-      "subpath": "bernoulli-eprocess.ts",
-      "loc": 214,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
-      "direct_apps_web_callers": 0,
-      "direct_scripts_callers": 0,
-      "internal_in_degree": 1,
-      "internal_out_degree": 0
     },
     {
       "path": "packages/prediction-engine/src/film/film-splitter.ts",
@@ -441,6 +430,17 @@
       "path": "packages/prediction-engine/src/nfl/site-rebuild.ts",
       "subpath": "nfl/site-rebuild.ts",
       "loc": 78,
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 1,
+      "internal_out_degree": 0
+    },
+    {
+      "path": "packages/prediction-engine/src/nfl/snap-state.ts",
+      "subpath": "nfl/snap-state.ts",
+      "loc": 71,
       "bucket": "B_HIGH_SIGNAL_ORPHAN",
       "reachable_from": [],
       "direct_apps_web_callers": 0,
@@ -2615,8 +2615,13 @@
       "path": "packages/prediction-engine/src/bernoulli-eprocess.ts",
       "subpath": "bernoulli-eprocess.ts",
       "loc": 214,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "packages_other",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
       "internal_in_degree": 1,
@@ -5785,11 +5790,16 @@
       "path": "packages/prediction-engine/src/edge-lab/falsify.ts",
       "subpath": "edge-lab/falsify.ts",
       "loc": 141,
-      "bucket": "B_HIGH_SIGNAL_ORPHAN",
-      "reachable_from": [],
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "packages_other",
+        "scripts",
+        "workers"
+      ],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
+      "internal_in_degree": 3,
       "internal_out_degree": 1
     },
     {
@@ -7762,16 +7772,11 @@
       "path": "packages/prediction-engine/src/edge-lab/refusal-census.ts",
       "subpath": "edge-lab/refusal-census.ts",
       "loc": 313,
-      "bucket": "A_WIRED_ACTIVE",
-      "reachable_from": [
-        "apps_web",
-        "packages_other",
-        "scripts",
-        "workers"
-      ],
+      "bucket": "B_HIGH_SIGNAL_ORPHAN",
+      "reachable_from": [],
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
-      "internal_in_degree": 2,
+      "internal_in_degree": 1,
       "internal_out_degree": 1
     },
     {
@@ -12198,7 +12203,7 @@
     {
       "path": "packages/prediction-engine/src/index.ts",
       "subpath": "index.ts",
-      "loc": 6506,
+      "loc": 6510,
       "bucket": "A_WIRED_ACTIVE",
       "reachable_from": [
         "apps_web",
@@ -12209,7 +12214,7 @@
       "direct_apps_web_callers": 180,
       "direct_scripts_callers": 7,
       "internal_in_degree": 1,
-      "internal_out_degree": 666
+      "internal_out_degree": 667
     },
     {
       "path": "packages/prediction-engine/src/inference/deepinfer-dspark-speculator.ts",
@@ -15783,7 +15788,7 @@
     {
       "path": "packages/prediction-engine/src/nfl/omega-v56-shadow4-fusion.ts",
       "subpath": "nfl/omega-v56-shadow4-fusion.ts",
-      "loc": 625,
+      "loc": 626,
       "bucket": "A_WIRED_ACTIVE",
       "reachable_from": [
         "apps_web",
@@ -15909,6 +15914,22 @@
       "internal_out_degree": 0
     },
     {
+      "path": "packages/prediction-engine/src/nfl/plain-english-glossary.ts",
+      "subpath": "nfl/plain-english-glossary.ts",
+      "loc": 648,
+      "bucket": "A_WIRED_ACTIVE",
+      "reachable_from": [
+        "apps_web",
+        "packages_other",
+        "scripts",
+        "workers"
+      ],
+      "direct_apps_web_callers": 0,
+      "direct_scripts_callers": 0,
+      "internal_in_degree": 2,
+      "internal_out_degree": 0
+    },
+    {
       "path": "packages/prediction-engine/src/nfl/preflight-roster-gate.ts",
       "subpath": "nfl/preflight-roster-gate.ts",
       "loc": 111,
@@ -16018,7 +16039,7 @@
     {
       "path": "packages/prediction-engine/src/nfl/redline-echarts-specs.ts",
       "subpath": "nfl/redline-echarts-specs.ts",
-      "loc": 282,
+      "loc": 346,
       "bucket": "A_WIRED_ACTIVE",
       "reachable_from": [
         "apps_web",
@@ -16029,7 +16050,7 @@
       "direct_apps_web_callers": 0,
       "direct_scripts_callers": 0,
       "internal_in_degree": 1,
-      "internal_out_degree": 0
+      "internal_out_degree": 1
     },
     {
       "path": "packages/prediction-engine/src/nfl/role-isomorphism-realloc.ts",

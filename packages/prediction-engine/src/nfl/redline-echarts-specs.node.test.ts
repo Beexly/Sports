@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   SEMANTIC_METRIC_GLOSSARY,
   buildAllMatchupChartOptions,
+  buildTeamCompositeScoreExplainers,
   type MatchupChartTelemetry,
 } from "./redline-echarts-specs.js";
 
@@ -54,8 +55,27 @@ test("redline-echarts-specs builds all 6 plain-English chart payloads cleanly", 
     awayAbbr: "Venn-Abers EPA",
     surpriseRisk: Number.NaN,
     awayHealthyCapPct: Number.POSITIVE_INFINITY,
+    quarters: {
+      awayScored: [Number.NaN, 7, 3, -5],
+      homeScored: [Number.POSITIVE_INFINITY, 10, 7, 3],
+    },
+    cushion: {
+      awayPlayerLabel: "Lamb",
+      awayYards: Number.NaN,
+      homePlayerLabel: "Smith-Njigba",
+      homeYards: 2.3,
+    },
+    ratings: {
+      away: { offense: 90, defense: 44, specialTeams: 70, clockIq: Number.NaN },
+      home: { offense: 79, defense: Number.POSITIVE_INFINITY, specialTeams: 94, clockIq: 52 },
+    },
   };
   const cleanCharts = buildAllMatchupChartOptions(dirty);
   assert.ok(!JSON.stringify(cleanCharts).includes("Venn-Abers"));
   assert.ok(!JSON.stringify(cleanCharts).includes("NaN"));
+  const cleanExplainers = buildTeamCompositeScoreExplainers(dirty);
+  const serializedExplainers = JSON.stringify(cleanExplainers);
+  assert.ok(!serializedExplainers.includes("NaN"));
+  assert.ok(!serializedExplainers.includes("Infinity"));
+  assert.ok(!serializedExplainers.includes("EPA"));
 });

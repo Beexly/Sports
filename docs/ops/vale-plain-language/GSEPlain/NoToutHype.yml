@@ -1,0 +1,16 @@
+extends: existence
+message: "Remove tout/gambling hype phrase '%s' per FTC & state gaming compliance rules."
+level: error
+ignorecase: true
+tokens:
+  - 'guaranteed winner'
+  - 'lock of the century'
+  - 'stone cold'
+  - 'sure thing'
+  - '100% winner'
+  - 'bet your house'
+  - 'free money'
+  - '72\.9%'
+  - '62-23-1'
+  - 'can''t lose'
+  - 'risk-free profit'

@@ -4,6 +4,12 @@
  * Pure TypeScript, zero banned math/medical jargon, strictly public paywall-safe telemetry.
  */
 
+import {
+  explainCompositeScore,
+  getGlossaryById,
+  type CompositeScoreExplanation,
+} from "./plain-english-glossary.js";
+
 export interface SemanticMetricDef {
   readonly id: string;
   readonly label: string;
@@ -213,8 +219,18 @@ export function buildQuarterScoringStackOption(t: MatchupChartTelemetry): EChart
     xAxis: { type: "category", data: ["Q1", "Q2", "Q3", "Q4"] },
     yAxis: { type: "value" },
     series: [
-      { name: sanitizeText(t.awayAbbr), type: "bar", stack: "pts", data: [...t.quarters.awayScored] },
-      { name: sanitizeText(t.homeAbbr), type: "bar", stack: "pts", data: [...t.quarters.homeScored] },
+      {
+        name: sanitizeText(t.awayAbbr),
+        type: "bar",
+        stack: "pts",
+        data: t.quarters.awayScored.map((v) => clamp(v, 0, 60)),
+      },
+      {
+        name: sanitizeText(t.homeAbbr),
+        type: "bar",
+        stack: "pts",
+        data: t.quarters.homeScored.map((v) => clamp(v, 0, 60)),
+      },
     ],
   };
 }
@@ -283,5 +299,48 @@ export function buildAllMatchupChartOptions(t: MatchupChartTelemetry): Record<st
     quarterRhythm: buildQuarterScoringStackOption(t),
     receiverCushion: buildReceiverCushionOption(t),
     turnoverLuck: buildTurnoverLuckOption(t),
+  };
+}
+
+export function buildTeamCompositeScoreExplainers(
+  t: MatchupChartTelemetry,
+): {
+  awayOffense: CompositeScoreExplanation;
+  homeDefense: CompositeScoreExplanation;
+  surpriseRiskNote: string;
+} {
+  const aw = sanitizeText(t.awayAbbr);
+  const hm = sanitizeText(t.homeAbbr);
+  const awCushion = clamp(t.cushion.awayYards, 0, 15);
+  const awCap = clamp(t.awayHealthyCapPct, 0, 100);
+  const awClock = Math.round(clamp(t.ratings.away.clockIq, 0, 100));
+  const hmCap = clamp(t.homeHealthyCapPct, 0, 100);
+  const hmAlmost = Math.round(clamp(t.turnoverLuck.homeAlmostPicked, 0, 60));
+  const hmClock = Math.round(clamp(t.ratings.home.clockIq, 0, 100));
+
+  return {
+    awayOffense: explainCompositeScore(
+      clamp(t.ratings.away.offense, 0, 100),
+      `${aw} Offense`,
+      [
+        `${awCushion.toFixed(1)} yds receiver cushion`,
+        `${awCap.toFixed(0)}% healthy starter cap on field`,
+        `${awClock}/100 final-2-min clock IQ`,
+      ],
+      hm,
+    ),
+    homeDefense: explainCompositeScore(
+      clamp(t.ratings.home.defense, 0, 100),
+      `${hm} Defense`,
+      [
+        `${hmCap.toFixed(0)}% healthy starter cap on field`,
+        `${hmAlmost} almost-picked throws forced`,
+        `${hmClock}/100 final-2-min clock IQ`,
+      ],
+      aw,
+    ),
+    surpriseRiskNote:
+      getGlossaryById("surprise_risk")?.shortDefinition ??
+      "Risk of wild late swings from weather or turnovers.",
   };
 }

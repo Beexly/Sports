@@ -6433,6 +6433,7 @@ export {
   buildReceiverCushionOption,
   buildTurnoverLuckOption,
   buildAllMatchupChartOptions,
+  buildTeamCompositeScoreExplainers,
   type SemanticMetricDef,
   type MatchupChartTelemetry,
   type EChartsOptionPayload,
@@ -6501,6 +6502,9 @@ export * as wave3MmcContribution from "./edge-lab/features/mmc-contribution.js";
 export * as wave3FilmBacktest2024 from "./film-features/backtest/film-backtest-2024.js";
 export * as wave3EpaContext from "./reasoning/epa-context.js";
 export * as wave3CrpsCompare from "./edge-lab/kernel/crps-compare.js";
+export * as redlineEchartsSpecs from "./nfl/redline-echarts-specs.js";
+export * as plainEnglishGlossary from "./nfl/plain-english-glossary.js";
+export * as wave2EdgeFalsify from "./edge-lab/falsify.js";
 
 
 
