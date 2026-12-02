@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  adaptiveCptcQuantile,
   assertZeroBookmakerFeatureNames,
   bakerMcHaleShrunkKellyFromEpistemic,
   computeOpenMeteoEnvironmentalPhysics,
+  computeSmoothEceKernel,
   shadow4LogitEqualFusion,
   vennAbersEpistemicShadow4,
 } from "./omega-v56-shadow4-fusion.js";
@@ -70,5 +72,21 @@ describe("Omega v5.6 shadow4_logit_equal + Venn-ABERS + Baker-McHale Kelly", () 
     assert.ok(windy.passEpaDelta < 0);
     assert.ok(windy.expectedTotalPointsDelta < 0);
     assert.ok(windy.fgMakeProbDeltaOver45Yd < 0);
+  });
+
+  it("computes Smooth ECE kernel and Adaptive CPTC change-point resets", () => {
+    const wellCal = computeSmoothEceKernel([0.08, 0.12, 0.88, 0.92], [0, 0, 1, 1], 0.05);
+    const misCal = computeSmoothEceKernel([0.85, 0.9, 0.1, 0.15], [0, 0, 1, 1], 0.05);
+    assert.ok(wellCal.smEce >= 0 && wellCal.smEce < 0.15);
+    assert.ok(wellCal.smEce < misCal.smEce);
+    assert.ok(wellCal.brier >= 0);
+
+    const resids = [
+      ...Array.from({ length: 25 }, () => 0.12),
+      ...Array.from({ length: 30 }, () => 0.48),
+    ];
+    const cptc = adaptiveCptcQuantile(resids, 0.2, 0.985, 0.35, 0.04, 15);
+    assert.ok(cptc.resetCount >= 1);
+    assert.ok(cptc.empiricalCoverage >= 0.7);
   });
 });

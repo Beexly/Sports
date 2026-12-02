@@ -234,3 +234,131 @@ export function computeOpenMeteoEnvironmentalPhysics(
     bookmakerFeaturesCount: 0,
   };
 }
+
+export interface SmoothEceKernelResult {
+  readonly n: number;
+  readonly bandwidth: number;
+  readonly smEce: number;
+  readonly brier: number;
+}
+
+export function computeSmoothEceKernel(
+  probs: readonly number[],
+  outcomes: readonly number[],
+  bandwidth = 0.05,
+): SmoothEceKernelResult {
+  if (!Number.isFinite(bandwidth) || bandwidth <= 0) {
+    throw new RangeError(`bandwidth must be positive, got ${bandwidth}`);
+  }
+  if (probs.length === 0 || probs.length !== outcomes.length) {
+    throw new RangeError("probs and outcomes must have equal non-empty length");
+  }
+  const gridSteps = 49;
+  const resid = probs.map((p, i) => outcomes[i] - clipProb(p));
+  const wSum = new Float64Array(gridSteps);
+  const wResid = new Float64Array(gridSteps);
+  for (let g = 0; g < gridSteps; g++) {
+    const u = 0.02 + (g * 0.96) / (gridSteps - 1);
+    let sW = 0;
+    let sWR = 0;
+    for (let i = 0; i < probs.length; i++) {
+      const pi = clipProb(probs[i]);
+      const d = (u - pi) / bandwidth;
+      const rLo = (u + pi) / bandwidth;
+      const rHi = (2 - u - pi) / bandwidth;
+      const k = Math.exp(-0.5 * d * d) + Math.exp(-0.5 * rLo * rLo) + Math.exp(-0.5 * rHi * rHi);
+      sW += k;
+      sWR += k * resid[i];
+    }
+    wSum[g] = Math.max(1e-12, sW);
+    wResid[g] = sWR;
+  }
+  let totMass = 0;
+  for (let g = 0; g < gridSteps; g++) totMass += wSum[g];
+  let smEce = 0;
+  for (let g = 0; g < gridSteps; g++) {
+    smEce += (wSum[g] / totMass) * Math.abs(wResid[g] / wSum[g]);
+  }
+  const brier = resid.reduce((acc, r) => acc + r * r, 0) / resid.length;
+  return {
+    n: probs.length,
+    bandwidth,
+    smEce: Number(smEce.toFixed(6)),
+    brier: Number(brier.toFixed(6)),
+  };
+}
+
+export interface AdaptiveCptcSummary {
+  readonly n: number;
+  readonly targetCoverage: number;
+  readonly empiricalCoverage: number;
+  readonly resetCount: number;
+  readonly finalQuantile: number;
+}
+
+export function adaptiveCptcQuantile(
+  residuals: readonly number[],
+  alpha = 0.2,
+  rho = 0.985,
+  cusumThreshold = 0.35,
+  driftMargin = 0.04,
+  minWindow = 15,
+): AdaptiveCptcSummary {
+  if (residuals.length === 0) {
+    throw new RangeError("residuals must be non-empty");
+  }
+  let buf: number[] = [];
+  let emaMean = residuals[0];
+  let cusum = 0;
+  let resets = 0;
+  let covCount = 0;
+  let evalCount = 0;
+  let lastQ = 1.0;
+
+  for (let idx = 0; idx < residuals.length; idx++) {
+    const r = residuals[idx];
+    if (!Number.isFinite(r) || r < 0) {
+      throw new RangeError(`Non-negative finite residual required, got ${r}`);
+    }
+    let qHat = 1.0;
+    if (buf.length >= minWindow) {
+      const nB = buf.length;
+      const weights = buf.map((_, j) => Math.pow(rho, nB - j));
+      const totalW = weights.reduce((a, b) => a + b, 0) + 1.0;
+      const pairs = buf.map((val, j) => ({ val, w: weights[j] / totalW })).sort((a, b) => a.val - b.val);
+      let cum = 0;
+      const target = 1.0 - alpha;
+      for (const pair of pairs) {
+        cum += pair.w;
+        if (cum >= target) {
+          qHat = pair.val;
+          break;
+        }
+      }
+    } else if (buf.length > 0) {
+      qHat = Math.max(...buf);
+    }
+    lastQ = qHat;
+    if (idx >= minWindow) {
+      evalCount += 1;
+      if (r <= qHat) covCount += 1;
+      cusum = Math.max(0, cusum + (r - emaMean - driftMargin));
+    }
+    if (cusum >= cusumThreshold && buf.length > Math.floor(minWindow / 2)) {
+      resets += 1;
+      buf = buf.slice(-Math.max(5, Math.floor(minWindow / 2)));
+      cusum = 0;
+      emaMean = r;
+    }
+    buf.push(r);
+    emaMean = 0.9 * emaMean + 0.1 * r;
+  }
+
+  return {
+    n: residuals.length,
+    targetCoverage: Number((1.0 - alpha).toFixed(4)),
+    empiricalCoverage: evalCount > 0 ? Number((covCount / evalCount).toFixed(6)) : 1,
+    resetCount: resets,
+    finalQuantile: Number(lastQ.toFixed(6)),
+  };
+}

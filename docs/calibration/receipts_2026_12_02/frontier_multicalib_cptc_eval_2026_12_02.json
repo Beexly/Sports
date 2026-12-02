@@ -1,0 +1,177 @@
+{
+  "generated_at_cst": "2026-12-02 07:07:04 CST",
+  "dataset_rows": 2913,
+  "eval_rows_2018_2026": 2381,
+  "bookmaker_features_count": 0,
+  "shadow4_baseline_diag": {
+    "n": 2381,
+    "bandwidth": 0.05,
+    "sm_ece": 0.017986,
+    "brier": 0.216947,
+    "grouping_loss_slice_l2": 0.000809,
+    "grouping_loss_max_abs_bias": 0.03872,
+    "slices": {
+      "dome": {
+        "n": 709,
+        "signed_bias": -0.03872,
+        "brier": 0.217562
+      },
+      "outdoor": {
+        "n": 1672,
+        "signed_bias": 0.010705,
+        "brier": 0.216686
+      },
+      "early_wk1_6": {
+        "n": 828,
+        "signed_bias": -0.027241,
+        "brier": 0.227911
+      },
+      "late_wk12_plus": {
+        "n": 919,
+        "signed_bias": 0.00441,
+        "brier": 0.212248
+      },
+      "home_favored": {
+        "n": 1444,
+        "signed_bias": -0.003577,
+        "brier": 0.210224
+      },
+      "home_dog": {
+        "n": 937,
+        "signed_bias": -0.004683,
+        "brier": 0.227307
+      }
+    }
+  },
+  "mcboost_l2_diag": {
+    "n": 2381,
+    "bandwidth": 0.05,
+    "sm_ece": 0.01555,
+    "brier": 0.216909,
+    "grouping_loss_slice_l2": 0.000425,
+    "grouping_loss_max_abs_bias": 0.031215,
+    "slices": {
+      "dome": {
+        "n": 709,
+        "signed_bias": -0.031215,
+        "brier": 0.216645
+      },
+      "outdoor": {
+        "n": 1672,
+        "signed_bias": 0.01041,
+        "brier": 0.217021
+      },
+      "early_wk1_6": {
+        "n": 828,
+        "signed_bias": -0.012389,
+        "brier": 0.227633
+      },
+      "late_wk12_plus": {
+        "n": 919,
+        "signed_bias": -0.000599,
+        "brier": 0.212572
+      },
+      "home_favored": {
+        "n": 1444,
+        "signed_bias": -0.002834,
+        "brier": 0.210205
+      },
+      "home_dog": {
+        "n": 937,
+        "signed_bias": -0.000677,
+        "brier": 0.227241
+      }
+    }
+  },
+  "mcboost_5seed_gate": {
+    "brier_cand": 0.216909,
+    "brier_base": 0.216947,
+    "delta_brier": -3.8e-05,
+    "seeds_passed": 0,
+    "verdict": "FAIL_REVERT"
+  },
+  "adaptive_cptc_alpha20": {
+    "n": 2381,
+    "target_coverage": 0.8,
+    "empirical_coverage": 0.865735,
+    "mean_interval_halfwidth": 0.654338,
+    "reset_count": 70,
+    "reset_indices": [
+      22,
+      40,
+      98,
+      134,
+      170,
+      175,
+      203,
+      218,
+      240,
+      263,
+      295,
+      314,
+      335,
+      392,
+      408,
+      440,
+      473,
+      496,
+      511,
+      559,
+      601,
+      641,
+      663,
+      719,
+      748,
+      798,
+      827,
+      857,
+      889,
+      907,
+      923,
+      954,
+      985,
+      1006,
+      1048,
+      1059,
+      1080,
+      1156,
+      1173,
+      1206,
+      1230,
+      1311,
+      1332,
+      1368,
+      1403,
+      1436,
+      1456,
+      1504,
+      1534,
+      1562,
+      1600,
+      1630,
+      1674,
+      1697,
+      1759,
+      1796,
+      1874,
+      1907,
+      1963,
+      1990,
+      2010,
+      2058,
+      2115,
+      2136,
+      2163,
+      2194,
+      2237,
+      2297,
+      2324,
+      2356
+    ]
+  },
+  "static_nexcp_alpha20": {
+    "quantile": 0.588415,
+    "ess": 398.99,
+    "n": 2381
+  }
+}
