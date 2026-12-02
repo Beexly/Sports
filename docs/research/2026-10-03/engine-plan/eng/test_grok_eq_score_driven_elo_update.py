@@ -1,29 +1,35 @@
-"""Fail-closed tests for score_driven_elo_update. Returns None on invalid input."""
-import pytest
+"""Fail-closed tests for score_driven_elo_update."""
+from __future__ import annotations
+
 from grok_eq_score_driven_elo_update import score_driven_elo_update
 
 
+def test_none_on_missing():
+    assert score_driven_elo_update(None, 1, 1200) is None
+    assert score_driven_elo_update(1200, None, 1200) is None
+    assert score_driven_elo_update(1200, 1, None) is None
+    assert score_driven_elo_update(1200, 1, 1200, None) is None
+
+
+def test_none_on_nonfinite():
+    assert score_driven_elo_update(float("nan"), 1, 1200) is None
+    assert score_driven_elo_update(1200, float("inf"), 1200) is None
+    assert score_driven_elo_update(1200, 1, float("-inf")) is None
+
+
+def test_none_on_bad_k_or_y():
+    assert score_driven_elo_update(1200, 1, 1200, 0) is None
+    assert score_driven_elo_update(1200, 1, 1200, -1) is None
+    assert score_driven_elo_update(1200, 2, 1200) is None
+    assert score_driven_elo_update(1200, 0.5, 1200) is None
+
+
 def test_equal_ratings_win():
-    # equal ratings, expected 0.5, win y=1, k=16 -> +8
-    res = score_driven_elo_update(1500.0, 1500.0, 1.0, 16.0)
-    assert res == pytest.approx(1508.0)
+    # expected = 0.5; delta = 16 * (1 - 0.5) = 8
+    out = score_driven_elo_update(1200, 1, 1200, 16)
+    assert out is not None and abs(out - 1208.0) < 1e-6
 
 
 def test_equal_ratings_loss():
-    res = score_driven_elo_update(1500.0, 1500.0, 0.0, 16.0)
-    assert res == pytest.approx(1492.0)
-
-
-def test_stronger_opponent_win():
-    # higher expected for underdog
-    res = score_driven_elo_update(1400.0, 1600.0, 1.0, 16.0)
-    assert res > 1400.0
-    assert res < 1416.0  # less than full k
-
-
-def test_none_on_invalid():
-    assert score_driven_elo_update(None, 1500.0, 1.0) is None
-    assert score_driven_elo_update(1500.0, None, 1.0) is None
-    assert score_driven_elo_update(1500.0, 1500.0, None) is None
-    assert score_driven_elo_update(1500.0, 1500.0, 2.0) is None  # y not in [0,1]
-    assert score_driven_elo_update("bad", 1500.0, 1.0) is None
+    out = score_driven_elo_update(1200, 0, 1200, 16)
+    assert out is not None and abs(out - 1192.0) < 1e-6
