@@ -59,9 +59,7 @@ from intelligence.markets.score_dist_v2 import nba_pace_ot_dist  # noqa: E402
 from intelligence.nba.coaching.nba_coach_mind import (  # noqa: E402
     DEFAULT_BLOWOUT_GAMMA,
     DEFAULT_GAMMA_FOUL_PRIORS,
-    apply_weimer_momentum_cooling,
     coach_foul_hook_probability,
-    compute_blowout_pull_probability,
     compute_foul_trouble_hazard,
     evaluate_nba_foul_up_3_policy,
 )
@@ -77,7 +75,6 @@ from intelligence.nba.referees.nba_referee_and_scorekeeper_eb import (  # noqa: 
 from intelligence.nba.spatial.nba_spatial_lrapm_and_sinkhorn import (  # noqa: E402
     SKINNER_SANDHOLTZ_THETA,
     ZONES_5,
-    apply_skinner_sandholtz_ts_drag,
     compute_dwight_effect_rim_shift,
     compute_nessis_zone_rebound_probs,
     predict_rao_blackwellized_3pt_defense,

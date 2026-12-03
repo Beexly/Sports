@@ -386,3 +386,15 @@ def test_generated_nba_coach_mind_profiles_json_integrity() -> None:
     weimer_g = profiles["global_models"]["weimer_momentum_cooling"]
     assert weimer_g["runs_ge6_observed"] > 10000
     assert weimer_g["runs_ge6_stopped_by_timeout_or_tv_mark"] > 1000
+
+
+def test_zero_exec_or_eval_in_nba_modules() -> None:
+    import ast
+    nba_dir = REPO_ROOT / "intelligence" / "nba"
+    offenders: List[str] = []
+    for py_path in sorted(nba_dir.rglob("*.py")):
+        tree = ast.parse(py_path.read_text(encoding="ascii"), filename=str(py_path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("exec", "eval"):
+                offenders.append(f"{py_path.relative_to(REPO_ROOT)}:{node.lineno}:{node.func.id}")
+    assert not offenders, f"Forbidden exec/eval calls found: {offenders}"

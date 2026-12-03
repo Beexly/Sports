@@ -10,7 +10,6 @@ import json
 from pathlib import Path
 import sys
 
-import jsonschema
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +20,7 @@ from intelligence.nba.reasoning.nba_26_layer_context_builder import (  # noqa: E
     ALL_26_NBA_LAYERS,
     BookmakerContaminationError,
     NBA_ARENA_METADATA,
+    SchemaContractValidationError,
     TemporalLeakageError,
     assert_zero_bookmaker_contamination_pre_stage5,
     build_nba_26_layer_context_packet,
@@ -56,13 +56,20 @@ def test_full_26_layer_jsonschema_compliance() -> None:
         "is_complete": True,
     }
 
-    layer_schema = json.loads(LAYER_SCHEMA_PATH.read_text(encoding="utf-8"))
-    packet_schema = json.loads(PACKET_SCHEMA_PATH.read_text(encoding="utf-8"))
-    jsonschema.Draft202012Validator(packet_schema).validate(pkt)
-    layer_val = jsonschema.Draft202012Validator(layer_schema)
     for lid in ALL_26_NBA_LAYERS:
-        layer_val.validate(pkt["layers"][lid])
         validate_layer_output_schema(pkt["layers"][lid])
+
+    try:
+        import jsonschema
+    except ImportError:
+        jsonschema = None
+    if jsonschema is not None:
+        layer_schema = json.loads(LAYER_SCHEMA_PATH.read_text(encoding="utf-8"))
+        packet_schema = json.loads(PACKET_SCHEMA_PATH.read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator(packet_schema).validate(pkt)
+        layer_val = jsonschema.Draft202012Validator(layer_schema)
+        for lid in ALL_26_NBA_LAYERS:
+            layer_val.validate(pkt["layers"][lid])
 
 
 def test_saved_sample_packet_matches_schemas_and_tonight_slate() -> None:
@@ -149,6 +156,11 @@ def test_l26_weight_cap_and_pure_coach_first_mode() -> None:
         as_of="2026-12-02T20:00:00Z",
         pure_coach_first=False,
         market_weight=0.25,
+        stage5_market_snapshot={
+            "posted": True,
+            "home_ml_american": -220,
+            "away_ml_american": 185,
+        },
     )
     l26_mkt = pkt_mkt["layers"]["L26_nba_market_price_check_last"]["signals"]
     assert l26_mkt["pure_coach_first"] is False
@@ -352,3 +364,41 @@ def test_pure_7bit_ascii_all_owned_files() -> None:
         raw = path.read_bytes()
         non_ascii = [(idx, b) for idx, b in enumerate(raw) if b >= 128]
         assert not non_ascii, f"Non-ASCII byte(s) in {path}: {non_ascii[:5]}"
+
+
+def test_nba_26_layers_validates_without_jsonschema_installed(monkeypatch: pytest.MonkeyPatch) -> None:
+    import copy
+    import intelligence.nba.reasoning.nba_26_layer_context_builder as mod
+
+    monkeypatch.setitem(sys.modules, "jsonschema", None)
+    monkeypatch.setattr(mod, "jsonschema", None)
+    mod._SCHEMA_VALIDATOR_CACHE.clear()
+    try:
+        pkt = build_nba_26_layer_context_packet(
+            away_team="DEN",
+            home_team="PHI",
+            tipoff_utc="2026-12-03T00:00:00Z",
+            as_of="2026-12-02T20:00:00Z",
+            game_id="401910077",
+            pure_coach_first=False,
+            market_weight=0.05,
+            validate=True,
+        )
+        assert len(pkt["layers"]) == 26
+
+        bad_missing = copy.deepcopy(pkt)
+        del bad_missing["packet_id"]
+        with pytest.raises(SchemaContractValidationError):
+            validate_context_packet_schema(bad_missing)
+
+        bad_extra = copy.deepcopy(pkt)
+        bad_extra["unexpected_field"] = 1
+        with pytest.raises(SchemaContractValidationError):
+            validate_context_packet_schema(bad_extra)
+
+        bad_leak = copy.deepcopy(pkt)
+        bad_leak["as_of"] = "2026-12-03T00:00:00Z"
+        with pytest.raises(TemporalLeakageError):
+            validate_context_packet_schema(bad_leak)
+    finally:
+        mod._SCHEMA_VALIDATOR_CACHE.clear()

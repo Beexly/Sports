@@ -39,10 +39,8 @@ Pure 7-bit ASCII. Relative Path(__file__) roots only.
 from __future__ import annotations
 
 import argparse
-import ast
 from collections import defaultdict
 from datetime import datetime, timezone
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -58,57 +56,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 
-def _load_sovereign_v61_firewall() -> Tuple[type, Any, Tuple[str, ...]]:
-    try:
-        from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
-            BookmakerContaminationError as _BCE,
-            FORBIDDEN_PRE_STAGE5_BOOK_KEYS as _FBK,
-            assert_zero_bookmaker_contamination_pre_stage5 as _AZB,
-        )
-        return _BCE, _AZB, _FBK
-    except ModuleNotFoundError:
-        v61_path = (
-            REPO_ROOT
-            / "intelligence"
-            / "kernels"
-            / "sovereign_v61_true_coach_first_zero_book_sim_engine.py"
-        )
-        source = v61_path.read_text(encoding="ascii")
-        tree = ast.parse(source, filename=str(v61_path))
-        wanted_names = {
-            "FORBIDDEN_PRE_STAGE5_BOOK_KEYS",
-            "BookmakerContaminationError",
-            "assert_zero_bookmaker_contamination_pre_stage5",
-        }
-        selected: List[ast.stmt] = []
-        for node in tree.body:
-            if isinstance(node, ast.ClassDef) and node.name in wanted_names:
-                selected.append(node)
-            elif isinstance(node, ast.FunctionDef) and node.name in wanted_names:
-                selected.append(node)
-            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id in wanted_names:
-                selected.append(node)
-            elif isinstance(node, ast.Assign):
-                if any(isinstance(t, ast.Name) and t.id in wanted_names for t in node.targets):
-                    selected.append(node)
-        mod = ast.Module(body=selected, type_ignores=[])
-        ns: Dict[str, Any] = {
-            "Any": Any,
-            "Mapping": Mapping,
-            "Tuple": Tuple,
-            "json": json,
-            "hashlib": hashlib,
-        }
-        exec(compile(mod, filename=str(v61_path), mode="exec"), ns)
-        return (
-            ns["BookmakerContaminationError"],
-            ns["assert_zero_bookmaker_contamination_pre_stage5"],
-            tuple(ns["FORBIDDEN_PRE_STAGE5_BOOK_KEYS"]),
-        )
-
-
-BookmakerContaminationError, assert_zero_bookmaker_contamination_pre_stage5, FORBIDDEN_PRE_STAGE5_BOOK_KEYS = (
-    _load_sovereign_v61_firewall()
+from intelligence.kernels.zero_bookmaker_firewall import (  # noqa: E402
+    FORBIDDEN_PRE_STAGE5_BOOK_KEYS,  # noqa: F401
+    BookmakerContaminationError,  # noqa: F401
+    assert_zero_bookmaker_contamination_pre_stage5,
 )
 
 from intelligence.streaming.muthukrishnan_stream_integrity_and_intake_gates import (  # noqa: E402
@@ -327,7 +278,8 @@ def _load_causal_game_and_role_metadata(
     sched_path = (lake_dir / "schedule.parquet").as_posix()
     tbox_path = (lake_dir / "team_box.parquet").as_posix()
     pbox_path = (lake_dir / "player_box.parquet").as_posix()
-    seasons_sql = ",".join(str(int(s)) for s in seasons)
+    season_ints = [int(s) for s in seasons]
+    placeholders = ",".join("?" for _ in season_ints)
 
     sched_rows = con.execute(
         f"""
@@ -343,12 +295,13 @@ def _load_causal_game_and_role_metadata(
             away_id,
             notes_headline,
             status_type_completed
-        FROM read_parquet('{sched_path}')
-        WHERE season IN ({seasons_sql})
-          AND game_date < '{cutoff_date_str}'
-          AND available_at_utc < TIMESTAMPTZ '{cutoff_utc_iso}'
+        FROM read_parquet(?)
+        WHERE season IN ({placeholders})
+          AND game_date < ?
+          AND available_at_utc < CAST(? AS TIMESTAMPTZ)
           AND COALESCE(status_type_completed, TRUE) = TRUE
-        """
+        """,
+        [sched_path, *season_ints, cutoff_date_str, cutoff_utc_iso],
     ).fetchall()
 
     game_meta: Dict[int, Dict[str, Any]] = {}
@@ -397,12 +350,13 @@ def _load_causal_game_and_role_metadata(
             team_home_away,
             free_throws_attempted,
             field_goals_attempted
-        FROM read_parquet('{tbox_path}')
-        WHERE season IN ({seasons_sql})
-          AND game_date < '{cutoff_date_str}'
-          AND available_at_utc < TIMESTAMPTZ '{cutoff_utc_iso}'
+        FROM read_parquet(?)
+        WHERE season IN ({placeholders})
+          AND game_date < ?
+          AND available_at_utc < CAST(? AS TIMESTAMPTZ)
         ORDER BY game_date, game_id
-        """
+        """,
+        [tbox_path, *season_ints, cutoff_date_str, cutoff_utc_iso],
     ).fetchall()
 
     team_game_dates: Dict[str, List[Tuple[str, int]]] = defaultdict(list)
@@ -476,12 +430,13 @@ def _load_causal_game_and_role_metadata(
             COALESCE(starter, FALSE) AS starter,
             COALESCE(did_not_play, FALSE) AS did_not_play,
             athlete_position_abbreviation
-        FROM read_parquet('{pbox_path}')
-        WHERE season IN ({seasons_sql})
-          AND game_date < '{cutoff_date_str}'
-          AND available_at_utc < TIMESTAMPTZ '{cutoff_utc_iso}'
+        FROM read_parquet(?)
+        WHERE season IN ({placeholders})
+          AND game_date < ?
+          AND available_at_utc < CAST(? AS TIMESTAMPTZ)
         ORDER BY game_date, game_id
-        """
+        """,
+        [pbox_path, *season_ints, cutoff_date_str, cutoff_utc_iso],
     ).fetchall()
 
     # Track causal player prior usage/minutes strictly before each game_date
@@ -1008,7 +963,7 @@ def build_coach_rotation_stint_trees(
 
 def _fit_chu_swartz_gamma_from_intervals(
     intervals_by_k: Mapping[int, Sequence[float]],
-    prior_map: Mapping[int, Mapping[str, Any]] = DEFAULT_GAMMA_FOUL_PRIORS,
+    prior_map: Optional[Mapping[int, Mapping[str, Any]]] = None,
 ) -> Dict[int, Dict[str, Any]]:
     """
     Fits Chu & Swartz (2019/2020) Gamma(a_k, b_k) foul-arrival parameters per
@@ -1017,6 +972,8 @@ def _fit_chu_swartz_gamma_from_intervals(
       - Enforces monotone non-increasing mean time a_k/b_k across k=0..5 via PAVA.
       - Uses Bayesian Gamma shrinkage for k=0..4 and MLE DQ transition at k=5 (-> 6th foul).
     """
+    if prior_map is None:
+        prior_map = DEFAULT_GAMMA_FOUL_PRIORS
     raw_means: List[float] = []
     raw_shapes: List[float] = []
     counts: List[int] = []

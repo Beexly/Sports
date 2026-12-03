@@ -33,7 +33,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import duckdb
-import jsonschema
+try:
+    import jsonschema
+except ImportError:
+    jsonschema = None  # type: ignore[assignment]
 import numpy as np
 
 from intelligence.nba.coaching.nba_coach_mind import (
@@ -202,7 +205,7 @@ NBA_ARENA_METADATA: Dict[str, Dict[str, Any]] = {
     "WAS": {"arena": "Capital One Arena", "city": "Washington", "state": "DC", "lat": 38.8981, "lon": -77.0209, "elevation_ft": 25, "utc_offset_std": -5.0, "capacity": 20356, "beta_G": 0.023, "beta_B": -0.009},
 }
 
-_SCHEMA_VALIDATOR_CACHE: Dict[str, jsonschema.Draft202012Validator] = {}
+_SCHEMA_VALIDATOR_CACHE: Dict[str, Any] = {}
 
 
 # ===========================================================================
@@ -276,12 +279,100 @@ def assert_zero_bookmaker_contamination_pre_stage5(payload: Any, path: str = "ro
     return hashlib.sha256(canon).hexdigest()
 
 
-def _get_validator(schema_path: Path) -> jsonschema.Draft202012Validator:
+class _StdlibSchemaError:
+    def __init__(self, path: List[Any], message: str) -> None:
+        self.path = path
+        self.message = message
+
+
+class _StdlibSchemaValidator:
+    """Pure-stdlib JSON Schema subset validator matching layer_output & context_packet schemas."""
+
+    def __init__(self, schema: Mapping[str, Any]) -> None:
+        self.schema = dict(schema)
+
+    @staticmethod
+    def _matches_type(val: Any, expected: Any) -> bool:
+        types = [expected] if isinstance(expected, str) else list(expected)
+        for t in types:
+            if t == "object" and isinstance(val, Mapping):
+                return True
+            if t == "array" and isinstance(val, (list, tuple)):
+                return True
+            if t == "string" and isinstance(val, str):
+                return True
+            if t == "boolean" and isinstance(val, bool):
+                return True
+            if t == "integer" and isinstance(val, int) and not isinstance(val, bool):
+                return True
+            if t == "number" and isinstance(val, (int, float)) and not isinstance(val, bool):
+                return True
+            if t == "null" and val is None:
+                return True
+        return False
+
+    def _validate_node(
+        self, val: Any, sch: Mapping[str, Any], path: List[Any], errors: List[_StdlibSchemaError]
+    ) -> None:
+        if "type" in sch and not self._matches_type(val, sch["type"]):
+            errors.append(_StdlibSchemaError(path, f"{val!r} is not of type {sch['type']!r}"))
+            return
+        if "const" in sch:
+            const_val = sch["const"]
+            if type(val) is not type(const_val) or val != const_val:
+                if not (isinstance(val, (int, float)) and not isinstance(val, bool) and isinstance(const_val, (int, float)) and val == const_val):
+                    errors.append(_StdlibSchemaError(path, f"{const_val!r} was expected"))
+                    return
+        if isinstance(val, str):
+            if "minLength" in sch and len(val) < int(sch["minLength"]):
+                errors.append(_StdlibSchemaError(path, f"{val!r} is too short"))
+            if "maxLength" in sch and len(val) > int(sch["maxLength"]):
+                errors.append(_StdlibSchemaError(path, f"{val!r} is too long"))
+        elif isinstance(val, (int, float)) and not isinstance(val, bool):
+            if "minimum" in sch and float(val) < float(sch["minimum"]):
+                errors.append(_StdlibSchemaError(path, f"{val!r} is less than minimum {sch['minimum']}"))
+            if "maximum" in sch and float(val) > float(sch["maximum"]):
+                errors.append(_StdlibSchemaError(path, f"{val!r} is greater than maximum {sch['maximum']}"))
+        elif isinstance(val, (list, tuple)):
+            if "minItems" in sch and len(val) < int(sch["minItems"]):
+                errors.append(_StdlibSchemaError(path, f"Array length {len(val)} < minItems {sch['minItems']}"))
+            item_sch = sch.get("items")
+            if isinstance(item_sch, Mapping):
+                for idx, item in enumerate(val):
+                    self._validate_node(item, item_sch, [*path, idx], errors)
+        elif isinstance(val, Mapping):
+            if "minProperties" in sch and len(val) < int(sch["minProperties"]):
+                errors.append(_StdlibSchemaError(path, f"Object has {len(val)} properties < minProperties {sch['minProperties']}"))
+            if "maxProperties" in sch and len(val) > int(sch["maxProperties"]):
+                errors.append(_StdlibSchemaError(path, f"Object has {len(val)} properties > maxProperties {sch['maxProperties']}"))
+            for req in sch.get("required") or []:
+                if req not in val:
+                    errors.append(_StdlibSchemaError(path, f"{req!r} is a required property"))
+            props = sch.get("properties") or {}
+            add_props = sch.get("additionalProperties", True)
+            for k, v in val.items():
+                if k in props and isinstance(props[k], Mapping):
+                    self._validate_node(v, props[k], [*path, k], errors)
+                elif add_props is False:
+                    errors.append(_StdlibSchemaError(path, f"Additional properties are not allowed ({k!r} was unexpected)"))
+                elif isinstance(add_props, Mapping):
+                    self._validate_node(v, add_props, [*path, k], errors)
+
+    def iter_errors(self, instance: Any) -> List[_StdlibSchemaError]:
+        errors: List[_StdlibSchemaError] = []
+        self._validate_node(instance, self.schema, [], errors)
+        return errors
+
+
+def _get_validator(schema_path: Path) -> Any:
     key = str(schema_path)
     if key not in _SCHEMA_VALIDATOR_CACHE:
         schema_obj = json.loads(schema_path.read_text(encoding="utf-8"))
-        jsonschema.Draft202012Validator.check_schema(schema_obj)
-        _SCHEMA_VALIDATOR_CACHE[key] = jsonschema.Draft202012Validator(schema_obj)
+        if jsonschema is not None:
+            jsonschema.Draft202012Validator.check_schema(schema_obj)
+            _SCHEMA_VALIDATOR_CACHE[key] = jsonschema.Draft202012Validator(schema_obj)
+        else:
+            _SCHEMA_VALIDATOR_CACHE[key] = _StdlibSchemaValidator(schema_obj)
     return _SCHEMA_VALIDATOR_CACHE[key]
 
 

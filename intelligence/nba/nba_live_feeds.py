@@ -2437,11 +2437,20 @@ def _curl_get_text(
     timeout: int = 25,
 ) -> Tuple[int, Optional[str], float, Optional[str]]:
     """Fetch URL via system curl (HTTP/2 + OpenSSL TLS) when Python requests hits Cloudflare JA3/403."""
+    from urllib.parse import urlparse
+
+    url_str = str(url or "").strip()
+    if not url_str or url_str.startswith("-"):
+        raise ValueError(f"Only https:// URLs are allowed (got {url_str!r})")
+    parsed = urlparse(url_str)
+    if parsed.scheme.lower() != "https" or not parsed.netloc:
+        raise ValueError(f"Only https:// URLs are allowed (got {url_str!r})")
+
     t0 = time.perf_counter()
     cmd = ["curl", "-sS", "--max-time", str(int(timeout)), "-w", "\n__HTTP_STATUS__:%{http_code}"]
     for k, v in headers.items():
         cmd.extend(["-H", f"{k}: {v}"])
-    cmd.append(url)
+    cmd.extend(["--", url_str])
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5, check=False)
         latency_ms = (time.perf_counter() - t0) * 1000.0

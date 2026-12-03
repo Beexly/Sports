@@ -34,7 +34,6 @@ from intelligence.nba.props.nba_conserved_360_board_builder import (  # noqa: E4
     assert_public_basketball_copy,
 )
 from scripts.ops.nba_connected_game_workflow import (  # noqa: E402
-    DATA_ENGINE_NBA_DIR,
     DOCS_RESEARCH_DIR,
     BRAIN_FEEDS_DIR,
     LATEST_SUMMARY_PATH,

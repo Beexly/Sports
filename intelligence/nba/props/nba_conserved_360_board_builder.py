@@ -42,13 +42,12 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import importlib
-import inspect
 import json
 import math
 from pathlib import Path
 import re
 import sys
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from scipy import stats as sp_stats
@@ -58,7 +57,6 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from intelligence.nba.nba_live_feeds import (  # noqa: E402
-    american_to_implied_prob,
     devig_two_way_american,
 )
 from intelligence.props.sgp_correlation_estimator import (  # noqa: E402

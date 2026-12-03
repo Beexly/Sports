@@ -226,10 +226,11 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
           { status: 200, headers: { date: freshHeader } },
         );
       }
-      if (url.includes("arcadia.pinnacle.com")) {
+      const { hostname } = new URL(url);
+      if (hostname === "guest.api.arcadia.pinnacle.com") {
         return new Response("[]", { status: 200, headers: { date: freshHeader } });
       }
-      if (url.includes("prizepicks.com")) {
+      if (hostname === "partner-api.prizepicks.com") {
         return new Response(
           JSON.stringify({
             data: [

@@ -87,28 +87,13 @@ from intelligence.kernels.x_sweep_nov25_am_bayesian_qb_wowy_pgwe_fg55_v60 import
     run_8point_antigrift_prop_self_audit,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-
-FORBIDDEN_PRE_STAGE5_BOOK_KEYS: Tuple[str, ...] = (
-    "posted_home_spread",
-    "posted_total",
-    "open_home_spread",
-    "open_total",
-    "spread_line",
-    "total_line",
-    "market_line",
-    "core_lines",
-    "board_line",
-    "dk_line",
-    "prizepicks",
-    "underdog",
-    "american_odds",
-    "over_american",
-    "under_american",
-    "devig",
-    "vegas",
-    "clv",
+from intelligence.kernels.zero_bookmaker_firewall import (
+    FORBIDDEN_PRE_STAGE5_BOOK_KEYS,
+    BookmakerContaminationError,
+    assert_zero_bookmaker_contamination_pre_stage5,
 )
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _ewma_weighted_mean(week_vals: Sequence[Tuple[int, float]], decay: float = 0.65) -> float:
@@ -198,10 +183,6 @@ INTERACTION_DPI_MULT = np.array([
 ], dtype=np.float64)
 
 
-class BookmakerContaminationError(RuntimeError):
-    """Raised if any sportsbook/market field enters Stages 0..4 Coach-First pipeline."""
-
-
 def _norm_team(team: str) -> str:
     t = str(team or "").strip().upper()
     if t == "LAR":
@@ -227,32 +208,6 @@ def _display_team(team: str) -> str:
 def _sigmoid(x: float) -> float:
     z = max(-12.0, min(12.0, float(x)))
     return 1.0 / (1.0 + math.exp(-z))
-
-
-# ---------------------------------------------------------------------------
-# BK-547: Strict Cryptographic Zero-Bookmaker Firewall (Stages 0..4)
-# ---------------------------------------------------------------------------
-
-
-def assert_zero_bookmaker_contamination_pre_stage5(payload: Any, path: str = "root") -> str:
-    """
-    BK-547: Recursively verifies that zero sportsbook spreads, totals, odds, or prop lines
-    appear anywhere in the Coach-First input payload before Stage 5. Returns SHA-256 seal.
-    """
-    if isinstance(payload, Mapping):
-        for k, v in payload.items():
-            k_low = str(k).lower()
-            for banned in FORBIDDEN_PRE_STAGE5_BOOK_KEYS:
-                if banned in k_low:
-                    raise BookmakerContaminationError(
-                        f"COACH_FIRST_FIREWALL_VIOLATION at {path}.{k}: forbidden bookmaker key '{banned}'"
-                    )
-            assert_zero_bookmaker_contamination_pre_stage5(v, f"{path}.{k}")
-    elif isinstance(payload, (list, tuple)):
-        for idx, item in enumerate(payload):
-            assert_zero_bookmaker_contamination_pre_stage5(item, f"{path}[{idx}]")
-    canon = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
-    return hashlib.sha256(canon).hexdigest()
 
 
 # ---------------------------------------------------------------------------

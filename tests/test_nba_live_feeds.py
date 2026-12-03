@@ -616,3 +616,9 @@ def test_stdlib_html_parser_fallback_when_bs4_missing(monkeypatch: pytest.Monkey
     assert bbr_rows[0]["player"] == "Nikola Jokic"
     assert bbr_rows[0]["team"] == "DEN"
     assert bbr_rows[0]["pts_per_g"] == 29.5
+
+
+def test_curl_rejects_non_https_or_option_urls() -> None:
+    for bad in ("file:///etc/passwd", "http://example.com", "--config=/tmp/x", "-K/tmp/x", ""):
+        with pytest.raises(ValueError, match="Only https:// URLs are allowed"):
+            nlf._curl_get_text(bad, {})
