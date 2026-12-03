@@ -1,0 +1,918 @@
+#!/usr/bin/env python3
+"""
+scripts/ops/capture_nba_pinnacle_closing_and_settle.py
+
+NBA Phase-2 Pinnacle 487 T-15m..T-1m Closing-Line Capture,
+07:25 UTC Free-First Settlement, and TIER_B -> TIER_A Gate Evaluator.
+
+Doctrines enforced:
+  - Strict two-sided Pinnacle 487 pricing (ZERO synthetic -110/-110 fallbacks).
+  - Tipoff-anchored T-15m..T-1m pre-tipoff closing window capture with REB & PTS
+    prop priority (combo/PRA props checked before single-stat REB/PTS) plus
+    ML/spread/total game markets.
+  - Free-first 07:25 UTC settlement via ESPN scoreboard/boxscores (oddsApiRequired=False).
+  - Engine B remains strictly TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING
+    (publish_official_picks_allowed=False) until live Pinnacle 487 closing-line
+    paper sample clears n >= 150 (REB & PTS priority), brier < market,
+    mean_clv > 0, and Walsh-Joshi 2-branch pass.
+  - Pure 7-bit ASCII ONLY.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import math
+from pathlib import Path
+import re
+import sys
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion import (  # noqa: E402
+    _compute_walsh_joshi_two_branch,
+)
+from intelligence.nba.nba_live_feeds import (  # noqa: E402
+    devig_two_way_american,
+    fetch_espn_game_summary,
+    fetch_espn_scoreboard,
+    fetch_pinnacle_nba_markets,
+    normalize_nba_team,
+    normalize_player_name,
+    to_ascii,
+)
+
+DATA_CALIBRATION_DIR = REPO_ROOT / "data" / "calibration"
+DATA_ENGINE_NBA_DIR = REPO_ROOT / "data" / "engine" / "nba"
+BRAIN_FEEDS_DIR = REPO_ROOT / "brain" / "feeds"
+
+TIER_B_LABEL = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING"
+TIER_A_LABEL = "TIER_A_LIVE_PINNACLE_487_AND_OOS_CLEARED"
+MIN_LIVE_PINNACLE_487_PAPER_N = 150
+CLOSING_WINDOW_MIN_MINUTES = 1.0
+CLOSING_WINDOW_MAX_MINUTES = 15.0
+SETTLEMENT_UTC_TIME = "07:25"
+
+
+def _parse_iso_utc(raw: Any) -> Optional[datetime]:
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def is_within_closing_window(
+    cutoff_at_utc: Any,
+    now_utc: Optional[datetime] = None,
+    min_minutes: float = CLOSING_WINDOW_MIN_MINUTES,
+    max_minutes: float = CLOSING_WINDOW_MAX_MINUTES,
+) -> Tuple[bool, Optional[float]]:
+    """
+    Return (in_window, minutes_to_cutoff) for T-15m..T-1m closing capture.
+    Always returns False when mins <= 0 (at or after tipoff/cutoff).
+    """
+    cutoff_dt = _parse_iso_utc(cutoff_at_utc)
+    if cutoff_dt is None:
+        return False, None
+    ref = now_utc or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    mins = (cutoff_dt - ref).total_seconds() / 60.0
+    if mins <= 0.0:
+        return False, round(mins, 3)
+    in_win = float(min_minutes) <= mins <= float(max_minutes)
+    return in_win, round(mins, 3)
+
+
+def _resolve_tipoff_utc(
+    row: Mapping[str, Any],
+    tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
+) -> str:
+    for key in ("tipoff_utc", "event_start_utc", "start_time"):
+        val = to_ascii(row.get(key, "")).strip()
+        if val:
+            return val
+    if tipoff_by_matchup is not None:
+        mid = row.get("matchup_id")
+        if mid in tipoff_by_matchup and tipoff_by_matchup[mid]:
+            return to_ascii(tipoff_by_matchup[mid]).strip()
+        if str(mid) in tipoff_by_matchup and tipoff_by_matchup[str(mid)]:
+            return to_ascii(tipoff_by_matchup[str(mid)]).strip()
+    return to_ascii(row.get("cutoff_at", "")).strip()
+
+
+def classify_prop_priority(category: str, description: str) -> Tuple[str, int]:
+    """
+    Classify NBA player prop stat family and priority rank.
+    Combo/PRA patterns are checked BEFORE single-stat REB/PTS so PRA props
+    never misclassify as pure REB/PTS priority 1.
+    """
+    blob = f" {category} {description} ".lower()
+    combo_tokens = (
+        "pra",
+        "pts+reb+ast",
+        "points + rebounds + assists",
+        "points+rebounds+assists",
+        "points+rebounds",
+        "points + rebounds",
+        "points+assists",
+        "points + assists",
+        "rebounds+assists",
+        "rebounds + assists",
+        "double-double",
+        "double double",
+        "triple-double",
+        "triple double",
+    )
+    has_pts = any(tok in blob for tok in ("point", " pts ", "(pts)"))
+    has_reb = any(tok in blob for tok in ("rebound", " reb ", "(reb)"))
+    has_ast = any(tok in blob for tok in ("assist", " ast ", "(ast)"))
+    has_3pm = any(tok in blob for tok in ("three", "3pm", "3-pt", "3pt"))
+    families_present = sum((has_pts, has_reb, has_ast, has_3pm))
+
+    if any(tok in blob for tok in combo_tokens) or families_present >= 2:
+        if "pra" in blob or "pts+reb+ast" in blob or (has_pts and has_reb and has_ast):
+            return "PRA", 2
+        return "COMBO", 2
+
+    if has_reb:
+        return "REB", 1
+    if has_pts:
+        return "PTS", 1
+    if has_ast:
+        return "AST", 2
+    if has_3pm:
+        return "3PM", 2
+    return "OTHER", 3
+
+
+def _validate_two_sided_devig(row: Mapping[str, Any]) -> Optional[Dict[str, float]]:
+    price_a = row.get("price_a")
+    price_b = row.get("price_b")
+    if price_a is None or price_b is None:
+        return None
+    try:
+        pa_int = float(price_a)
+        pb_int = float(price_b)
+        if not (math.isfinite(pa_int) and math.isfinite(pb_int)):
+            return None
+        return devig_two_way_american(pa_int, pb_int, method="shin")
+    except (TypeError, ValueError):
+        return None
+
+
+def extract_two_sided_pinnacle_487_closing_quotes(
+    pinnacle_payload: Mapping[str, Any],
+    now_utc: Optional[datetime] = None,
+    enforce_window: bool = True,
+    min_minutes: float = CLOSING_WINDOW_MIN_MINUTES,
+    max_minutes: float = CLOSING_WINDOW_MAX_MINUTES,
+    tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
+) -> Dict[str, Any]:
+    """
+    Extract strictly two-sided Pinnacle 487 closing quotes in the T-15m..T-1m
+    pre-tipoff window, prioritizing REB & PTS player props alongside ML/spread/total.
+    """
+    ref_now = now_utc or datetime.now(timezone.utc)
+    if ref_now.tzinfo is None:
+        ref_now = ref_now.replace(tzinfo=timezone.utc)
+
+    captured_props: List[Dict[str, Any]] = []
+    captured_games: List[Dict[str, Any]] = []
+    skipped_one_sided = int(pinnacle_payload.get("skipped_one_sided") or 0)
+    skipped_outside_window = 0
+
+    for row in pinnacle_payload.get("player_props") or []:
+        if not isinstance(row, Mapping):
+            continue
+        devig = _validate_two_sided_devig(row)
+        if devig is None:
+            skipped_one_sided += 1
+            continue
+        tipoff_utc = _resolve_tipoff_utc(row, tipoff_by_matchup=tipoff_by_matchup)
+        cutoff_at = to_ascii(row.get("cutoff_at", "")) or tipoff_utc
+        in_win, mins_to_tip = is_within_closing_window(
+            tipoff_utc,
+            now_utc=ref_now,
+            min_minutes=min_minutes,
+            max_minutes=max_minutes,
+        )
+        _, mins_to_cutoff = is_within_closing_window(
+            cutoff_at,
+            now_utc=ref_now,
+            min_minutes=min_minutes,
+            max_minutes=max_minutes,
+        )
+        if mins_to_tip is None or mins_to_tip <= 0.0:
+            skipped_outside_window += 1
+            continue
+        if enforce_window and not in_win:
+            skipped_outside_window += 1
+            continue
+        cat = to_ascii(row.get("category", ""))
+        desc = to_ascii(row.get("description", ""))
+        stat_family, priority_rank = classify_prop_priority(cat, desc)
+        captured_props.append(
+            {
+                "market_group": "player_prop",
+                "stat_family": stat_family,
+                "priority_rank": priority_rank,
+                "is_reb_or_pts_priority": stat_family in ("REB", "PTS"),
+                "matchup_id": row.get("matchup_id"),
+                "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
+                "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+                "category": cat,
+                "description": desc,
+                "market_type": to_ascii(row.get("market_type", "")),
+                "tipoff_utc": tipoff_utc,
+                "cutoff_at": cutoff_at,
+                "minutes_to_tip": mins_to_tip,
+                "minutes_to_cutoff": mins_to_cutoff,
+                "side_a": to_ascii(row.get("side_a", "over")),
+                "side_b": to_ascii(row.get("side_b", "under")),
+                "points_a": row.get("points_a"),
+                "points_b": row.get("points_b"),
+                "price_a": row.get("price_a"),
+                "price_b": row.get("price_b"),
+                "fair_prob_a": devig["fair_prob_a"],
+                "fair_prob_b": devig["fair_prob_b"],
+                "overround": devig["overround"],
+                "pinnacle_487_priced": True,
+                "closing_window_t15_t1": bool(in_win),
+            }
+        )
+
+    for row in pinnacle_payload.get("markets") or []:
+        if not isinstance(row, Mapping):
+            continue
+        if bool(row.get("is_alternate", False)):
+            continue
+        m_type = to_ascii(row.get("market_type", "")).lower()
+        if m_type not in ("moneyline", "spread", "total"):
+            continue
+        devig = _validate_two_sided_devig(row)
+        if devig is None:
+            skipped_one_sided += 1
+            continue
+        tipoff_utc = _resolve_tipoff_utc(row, tipoff_by_matchup=tipoff_by_matchup)
+        cutoff_at = to_ascii(row.get("cutoff_at", "")) or tipoff_utc
+        in_win, mins_to_tip = is_within_closing_window(
+            tipoff_utc,
+            now_utc=ref_now,
+            min_minutes=min_minutes,
+            max_minutes=max_minutes,
+        )
+        _, mins_to_cutoff = is_within_closing_window(
+            cutoff_at,
+            now_utc=ref_now,
+            min_minutes=min_minutes,
+            max_minutes=max_minutes,
+        )
+        if mins_to_tip is None or mins_to_tip <= 0.0:
+            skipped_outside_window += 1
+            continue
+        if enforce_window and not in_win:
+            skipped_outside_window += 1
+            continue
+        captured_games.append(
+            {
+                "market_group": "game_line",
+                "stat_family": m_type.upper(),
+                "priority_rank": 2,
+                "is_reb_or_pts_priority": False,
+                "matchup_id": row.get("matchup_id"),
+                "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
+                "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+                "market_type": m_type,
+                "period": row.get("period"),
+                "tipoff_utc": tipoff_utc,
+                "cutoff_at": cutoff_at,
+                "minutes_to_tip": mins_to_tip,
+                "minutes_to_cutoff": mins_to_cutoff,
+                "side_a": to_ascii(row.get("side_a", "")),
+                "side_b": to_ascii(row.get("side_b", "")),
+                "points_a": row.get("points_a"),
+                "points_b": row.get("points_b"),
+                "price_a": row.get("price_a"),
+                "price_b": row.get("price_b"),
+                "fair_prob_a": devig["fair_prob_a"],
+                "fair_prob_b": devig["fair_prob_b"],
+                "overround": devig["overround"],
+                "pinnacle_487_priced": True,
+                "closing_window_t15_t1": bool(in_win),
+            }
+        )
+
+    captured_props.sort(
+        key=lambda r: (
+            int(r["priority_rank"]),
+            str(r["tipoff_utc"]),
+            str(r["description"]),
+        )
+    )
+    reb_pts_count = sum(1 for r in captured_props if r["is_reb_or_pts_priority"])
+
+    return {
+        "schema": "gse_nba_pinnacle_487_closing_capture_v1",
+        "source": to_ascii(pinnacle_payload.get("source") or "pinnacle_arcadia_487"),
+        "captured_at_utc": ref_now.isoformat(),
+        "closing_window_minutes": [min_minutes, max_minutes],
+        "enforce_window": bool(enforce_window),
+        "player_props_captured": len(captured_props),
+        "reb_pts_priority_props_captured": reb_pts_count,
+        "game_lines_captured": len(captured_games),
+        "total_two_sided_captured": len(captured_props) + len(captured_games),
+        "skipped_one_sided": skipped_one_sided,
+        "skipped_outside_window": skipped_outside_window,
+        "player_props": captured_props,
+        "game_lines": captured_games,
+    }
+
+
+def _build_dry_run_pinnacle_payload(now_utc: datetime) -> Dict[str, Any]:
+    tipoff = (now_utc + timedelta(minutes=8)).isoformat()
+    return {
+        "source": "pinnacle_arcadia_487_dry_run",
+        "fetched_at_utc": now_utc.isoformat(),
+        "skipped_one_sided": 0,
+        "player_props": [
+            {
+                "matchup_id": 900001,
+                "category": "Player Rebounds",
+                "description": "Nikola Jokic Total Rebounds",
+                "market_type": "total",
+                "period": 0,
+                "tipoff_utc": tipoff,
+                "cutoff_at": tipoff,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 12.5,
+                "points_b": 12.5,
+                "price_a": -115,
+                "price_b": -115,
+            },
+            {
+                "matchup_id": 900001,
+                "category": "Player Points",
+                "description": "Nikola Jokic Total Points",
+                "market_type": "total",
+                "period": 0,
+                "tipoff_utc": tipoff,
+                "cutoff_at": tipoff,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 28.5,
+                "points_b": 28.5,
+                "price_a": -108,
+                "price_b": -122,
+            },
+        ],
+        "markets": [
+            {
+                "matchup_id": 900001,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "market_type": "moneyline",
+                "period": 0,
+                "is_alternate": False,
+                "tipoff_utc": tipoff,
+                "cutoff_at": tipoff,
+                "side_a": "away",
+                "side_b": "home",
+                "points_a": None,
+                "points_b": None,
+                "price_a": 118,
+                "price_b": -132,
+            }
+        ],
+    }
+
+
+def capture_pinnacle_487_closing_lines(
+    now_utc: Optional[datetime] = None,
+    pinnacle_payload: Optional[Mapping[str, Any]] = None,
+    enforce_window: bool = True,
+    dry_run: bool = False,
+    output_path: Optional[Path] = None,
+    tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
+) -> Dict[str, Any]:
+    ref_now = now_utc or datetime.now(timezone.utc)
+    if pinnacle_payload is not None:
+        raw_payload = pinnacle_payload
+    elif dry_run:
+        raw_payload = _build_dry_run_pinnacle_payload(ref_now)
+    else:
+        raw_payload = fetch_pinnacle_nba_markets(use_cache=False)
+
+    result = extract_two_sided_pinnacle_487_closing_quotes(
+        raw_payload,
+        now_utc=ref_now,
+        enforce_window=enforce_window,
+        tipoff_by_matchup=tipoff_by_matchup,
+    )
+    result["dry_run"] = bool(dry_run)
+
+    if not dry_run:
+        out = output_path or (DATA_ENGINE_NBA_DIR / "nba_pinnacle_487_closing_latest.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    return result
+
+
+def _is_espn_event_final(ev: Mapping[str, Any]) -> bool:
+    state = str(ev.get("status_state", "")).strip().lower()
+    detail = str(ev.get("status_detail", "")).strip().lower()
+    return state == "post" or "final" in detail
+
+
+def _extract_player_stats_from_boxscore(box_payload: Mapping[str, Any]) -> Dict[str, Dict[str, float]]:
+    """
+    Parse either ESPN summary `boxscore.players` structure or a simplified
+    {player_name: {PTS, REB, AST, 3PM}} mapping into normalized-name stats.
+    """
+    out: Dict[str, Dict[str, float]] = {}
+    box = box_payload.get("boxscore") if isinstance(box_payload.get("boxscore"), Mapping) else box_payload
+    players_blocks = box.get("players") if isinstance(box, Mapping) else None
+
+    if isinstance(players_blocks, list):
+        for team_blk in players_blocks:
+            if not isinstance(team_blk, Mapping):
+                continue
+            for stat_grp in team_blk.get("statistics") or []:
+                if not isinstance(stat_grp, Mapping):
+                    continue
+                names = [str(n).upper() for n in (stat_grp.get("names") or [])]
+                idx_map = {n: i for i, n in enumerate(names)}
+                for ath in stat_grp.get("athletes") or []:
+                    if not isinstance(ath, Mapping):
+                        continue
+                    disp = ((ath.get("athlete") or {}).get("displayName")) or ath.get("name") or ""
+                    norm_name = normalize_player_name(disp)
+                    if not norm_name:
+                        continue
+                    stats_arr = ath.get("stats") or []
+                    if not stats_arr:
+                        continue
+
+                    def _get_num(col: str) -> float:
+                        i = idx_map.get(col)
+                        if i is None or i >= len(stats_arr):
+                            return 0.0
+                        raw = str(stats_arr[i]).strip()
+                        if "-" in raw:
+                            raw = raw.split("-", 1)[0]
+                        try:
+                            return float(raw)
+                        except ValueError:
+                            return 0.0
+
+                    pts = _get_num("PTS")
+                    reb = _get_num("REB")
+                    ast = _get_num("AST")
+                    fg3m = _get_num("3PT") if "3PT" in idx_map else _get_num("3PM")
+                    out[norm_name] = {
+                        "PTS": pts,
+                        "REB": reb,
+                        "AST": ast,
+                        "3PM": fg3m,
+                        "PRA": pts + reb + ast,
+                    }
+        return out
+
+    if isinstance(box, Mapping):
+        for k, v in box.items():
+            if not isinstance(v, Mapping):
+                continue
+            norm_name = normalize_player_name(str(k))
+            if not norm_name:
+                continue
+            pts = float(v.get("PTS", v.get("pts", 0.0)) or 0.0)
+            reb = float(v.get("REB", v.get("reb", 0.0)) or 0.0)
+            ast = float(v.get("AST", v.get("ast", 0.0)) or 0.0)
+            fg3m = float(v.get("3PM", v.get("fg3m", 0.0)) or 0.0)
+            out[norm_name] = {
+                "PTS": pts,
+                "REB": reb,
+                "AST": ast,
+                "3PM": fg3m,
+                "PRA": pts + reb + ast,
+            }
+    return out
+
+
+def _extract_player_name_from_desc(description: str) -> str:
+    cleaned = re.sub(
+        r"\b(total\s+)?(points\s*\+\s*rebounds\s*\+\s*assists|pts\+reb\+ast|points|rebounds|assists|3-point\s+field\s+goals|three\s+pointers|3pm|pra|reb|pts|ast)\b.*$",
+        "",
+        description,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"\([^)]*\)", "", cleaned).strip(" -:")
+    return normalize_player_name(cleaned or description)
+
+
+def _grade_captured_quotes_against_espn(
+    captured_payload: Mapping[str, Any],
+    settlement_date: str,
+    espn_scoreboard: Optional[Mapping[str, Any]] = None,
+    espn_boxscores: Optional[Mapping[Any, Mapping[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    sb = espn_scoreboard
+    if sb is None:
+        sb = fetch_espn_scoreboard(settlement_date.replace("-", ""), use_cache=False)
+
+    final_events: List[Dict[str, Any]] = []
+    event_by_teams: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    event_by_id: Dict[str, Dict[str, Any]] = {}
+    for ev in sb.get("events") or []:
+        if not isinstance(ev, Mapping) or not _is_espn_event_final(ev):
+            continue
+        ev_d = dict(ev)
+        h_tm = normalize_nba_team(ev_d.get("home_team"))
+        a_tm = normalize_nba_team(ev_d.get("away_team"))
+        ev_d["home_team"] = h_tm
+        ev_d["away_team"] = a_tm
+        final_events.append(ev_d)
+        if a_tm and h_tm:
+            event_by_teams[(a_tm, h_tm)] = ev_d
+        eid = str(ev_d.get("event_id", "")).strip()
+        if eid:
+            event_by_id[eid] = ev_d
+
+    box_cache: Dict[str, Dict[str, Dict[str, float]]] = {}
+    if espn_boxscores:
+        for k, v in espn_boxscores.items():
+            box_cache[str(k)] = _extract_player_stats_from_boxscore(v)
+
+    def _get_player_stats(player_norm: str, quote: Mapping[str, Any]) -> Optional[Dict[str, float]]:
+        for key_cand in (quote.get("event_id"), quote.get("matchup_id")):
+            if key_cand is not None and str(key_cand) in box_cache:
+                if player_norm in box_cache[str(key_cand)]:
+                    return box_cache[str(key_cand)][player_norm]
+        a_tm = normalize_nba_team(quote.get("away_team")) if quote.get("away_team") else ""
+        h_tm = normalize_nba_team(quote.get("home_team")) if quote.get("home_team") else ""
+        matched_ev = event_by_teams.get((a_tm, h_tm))
+        candidates = [matched_ev] if matched_ev is not None else final_events
+        for ev in candidates:
+            eid = str(ev.get("event_id", "")).strip()
+            if not eid:
+                continue
+            if eid not in box_cache:
+                if espn_boxscores is not None:
+                    continue
+                summary = fetch_espn_game_summary(eid, use_cache=False)
+                box_cache[eid] = _extract_player_stats_from_boxscore(summary)
+            if player_norm in box_cache[eid]:
+                return box_cache[eid][player_norm]
+        return None
+
+    settled: List[Dict[str, Any]] = []
+
+    for gl in captured_payload.get("game_lines") or []:
+        if not isinstance(gl, Mapping):
+            continue
+        a_tm = normalize_nba_team(gl.get("away_team")) if gl.get("away_team") else ""
+        h_tm = normalize_nba_team(gl.get("home_team")) if gl.get("home_team") else ""
+        ev = event_by_teams.get((a_tm, h_tm))
+        if ev is None:
+            continue
+        try:
+            hs = float(ev.get("home_score"))
+            as_ = float(ev.get("away_score"))
+        except (TypeError, ValueError):
+            continue
+
+        m_type = str(gl.get("market_type", "")).strip().lower()
+        side_a = str(gl.get("side_a", "")).strip().lower()
+        y_val: Optional[float] = None
+
+        if m_type == "moneyline":
+            if hs == as_:
+                continue
+            if side_a == "home" or normalize_nba_team(side_a) == h_tm:
+                y_val = 1.0 if hs > as_ else 0.0
+            elif side_a == "away" or normalize_nba_team(side_a) == a_tm:
+                y_val = 1.0 if as_ > hs else 0.0
+        elif m_type == "spread":
+            if gl.get("points_a") is None:
+                continue
+            pts = float(gl["points_a"])
+            if side_a == "home" or normalize_nba_team(side_a) == h_tm:
+                diff = (hs + pts) - as_
+            elif side_a == "away" or normalize_nba_team(side_a) == a_tm:
+                diff = (as_ + pts) - hs
+            else:
+                continue
+            if abs(diff) < 1e-9:
+                continue
+            y_val = 1.0 if diff > 0.0 else 0.0
+        elif m_type == "total":
+            if gl.get("points_a") is None:
+                continue
+            pts = float(gl["points_a"])
+            tot = hs + as_
+            if abs(tot - pts) < 1e-9:
+                continue
+            if side_a == "over":
+                y_val = 1.0 if tot > pts else 0.0
+            elif side_a == "under":
+                y_val = 1.0 if tot < pts else 0.0
+
+        if y_val is None:
+            continue
+        p_mkt = float(gl["fair_prob_a"])
+        p_mod = float(gl.get("p_model", p_mkt))
+        clv = float(gl.get("clv", p_mod - p_mkt))
+        settled.append(
+            {
+                **dict(gl),
+                "settlement_date": settlement_date,
+                "espn_event_id": ev.get("event_id"),
+                "p_model": round(p_mod, 6),
+                "p_market_close": round(p_mkt, 6),
+                "y": y_val,
+                "brier_model": round((p_mod - y_val) ** 2, 6),
+                "brier_market": round((p_mkt - y_val) ** 2, 6),
+                "clv": round(clv, 6),
+            }
+        )
+
+    for pp in captured_payload.get("player_props") or []:
+        if not isinstance(pp, Mapping):
+            continue
+        stat_fam = str(pp.get("stat_family", "")).upper()
+        if stat_fam not in ("PTS", "REB", "AST", "3PM", "PRA"):
+            continue
+        if pp.get("points_a") is None:
+            continue
+        line = float(pp["points_a"])
+        player_norm = _extract_player_name_from_desc(str(pp.get("description", "")))
+        p_stats = _get_player_stats(player_norm, pp)
+        if not p_stats or stat_fam not in p_stats:
+            continue
+        actual_val = float(p_stats[stat_fam])
+        if abs(actual_val - line) < 1e-9:
+            continue
+        side_a = str(pp.get("side_a", "over")).strip().lower()
+        if side_a == "over":
+            y_val = 1.0 if actual_val > line else 0.0
+        elif side_a == "under":
+            y_val = 1.0 if actual_val < line else 0.0
+        else:
+            continue
+        p_mkt = float(pp["fair_prob_a"])
+        p_mod = float(pp.get("p_model", p_mkt))
+        clv = float(pp.get("clv", p_mod - p_mkt))
+        settled.append(
+            {
+                **dict(pp),
+                "settlement_date": settlement_date,
+                "actual_stat": actual_val,
+                "p_model": round(p_mod, 6),
+                "p_market_close": round(p_mkt, 6),
+                "y": y_val,
+                "brier_model": round((p_mod - y_val) ** 2, 6),
+                "brier_market": round((p_mkt - y_val) ** 2, 6),
+                "clv": round(clv, 6),
+            }
+        )
+
+    return settled
+
+
+def settle_nba_closing_paper_ledger(
+    settlement_date: Optional[str] = None,
+    now_utc: Optional[datetime] = None,
+    dry_run: bool = False,
+    feeds_dir: Path = BRAIN_FEEDS_DIR,
+    aggregate_all: bool = False,
+    captured_payload: Optional[Mapping[str, Any]] = None,
+    espn_scoreboard: Optional[Mapping[str, Any]] = None,
+    espn_boxscores: Optional[Mapping[Any, Mapping[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """
+    Free-first 07:25 UTC NBA closing-line settlement summary.
+    Scopes strictly to feeds_dir / s_date / nba_pinnacle_487_closing_settled.jsonl
+    unless aggregate_all=True is explicitly requested for cumulative gate checking.
+    """
+    ref_now = now_utc or datetime.now(timezone.utc)
+    s_date = settlement_date or ((ref_now - timedelta(hours=5)) - timedelta(days=1)).strftime("%Y-%m-%d")
+
+    settled_records: List[Dict[str, Any]] = []
+    if captured_payload is not None:
+        settled_records = _grade_captured_quotes_against_espn(
+            captured_payload,
+            settlement_date=s_date,
+            espn_scoreboard=espn_scoreboard,
+            espn_boxscores=espn_boxscores,
+        )
+        if not dry_run and settled_records:
+            out_file = feeds_dir / s_date / "nba_pinnacle_487_closing_settled.jsonl"
+            out_file.parent.mkdir(parents=True, exist_ok=True)
+            out_file.write_text(
+                "\n".join(json.dumps(r, ensure_ascii=True) for r in settled_records) + "\n",
+                encoding="utf-8",
+            )
+    elif not dry_run and feeds_dir.exists():
+        if aggregate_all:
+            feed_files = sorted(feeds_dir.glob("*/nba_pinnacle_487_closing_settled.jsonl"))
+        else:
+            target = feeds_dir / s_date / "nba_pinnacle_487_closing_settled.jsonl"
+            feed_files = [target] if target.exists() else []
+        for feed_file in feed_files:
+            with feed_file.open("r", encoding="utf-8") as fh:
+                for line in fh:
+                    s = line.strip()
+                    if not s:
+                        continue
+                    rec = json.loads(s)
+                    if bool(rec.get("pinnacle_487_priced", False)):
+                        settled_records.append(rec)
+
+    return {
+        "schema": "gse_nba_pinnacle_487_settlement_summary_v1",
+        "settlement_date": s_date,
+        "aggregate_all": bool(aggregate_all),
+        "scheduled_utc": SETTLEMENT_UTC_TIME,
+        "checked_at_utc": ref_now.isoformat(),
+        "odds_api_required": False,
+        "settlement_path": "free_first_espn",
+        "dry_run": bool(dry_run),
+        "settled_pinnacle_487_n": len(settled_records),
+        "settled_records": settled_records,
+    }
+
+
+def evaluate_tier_a_promotion_gate(
+    paper_records: Optional[Sequence[Mapping[str, Any]]] = None,
+    live_pinnacle_487_paper_n: Optional[int] = None,
+    model_brier: Optional[float] = None,
+    market_brier: Optional[float] = None,
+    mean_clv: Optional[float] = None,
+    walsh_joshi_two_branch_passed: bool = False,
+    min_n: int = MIN_LIVE_PINNACLE_487_PAPER_N,
+) -> Dict[str, Any]:
+    """
+    Fail-closed TIER_B -> TIER_A promotion gate.
+
+    Requires ALL of:
+      1. live_pinnacle_487_paper_n >= 150
+      2. model_brier < market_brier
+      3. mean_clv > 0
+      4. walsh_joshi_two_branch_passed == True
+    """
+    reb_pts_n = 0
+    if paper_records is not None:
+        valid = [r for r in paper_records if bool(r.get("pinnacle_487_priced", False))]
+        n_eff = len(valid)
+        if valid:
+            reb_pts_n = sum(
+                1
+                for r in valid
+                if str(r.get("stat_family", "")).upper() in ("REB", "PTS")
+                or bool(r.get("is_reb_or_pts_priority", False))
+            )
+            if model_brier is None and all("p_model" in r and "y" in r for r in valid):
+                model_brier = sum((float(r["p_model"]) - float(r["y"])) ** 2 for r in valid) / n_eff
+            if market_brier is None and all("p_market_close" in r and "y" in r for r in valid):
+                market_brier = sum((float(r["p_market_close"]) - float(r["y"])) ** 2 for r in valid) / n_eff
+            if mean_clv is None and all("clv" in r for r in valid):
+                mean_clv = sum(float(r["clv"]) for r in valid) / n_eff
+    else:
+        n_eff = int(live_pinnacle_487_paper_n or 0)
+
+    sample_passed = n_eff >= int(min_n)
+    brier_passed = (
+        model_brier is not None
+        and market_brier is not None
+        and math.isfinite(float(model_brier))
+        and math.isfinite(float(market_brier))
+        and float(model_brier) < float(market_brier)
+    )
+    clv_passed = (
+        mean_clv is not None
+        and math.isfinite(float(mean_clv))
+        and float(mean_clv) > 0.0
+    )
+    wj_passed = bool(walsh_joshi_two_branch_passed)
+
+    rejection_reasons: List[str] = []
+    if not sample_passed:
+        rejection_reasons.append("INSUFFICIENT_LIVE_PINNACLE_487_N")
+    if not brier_passed:
+        rejection_reasons.append("MODEL_BRIER_NOT_BELOW_MARKET")
+    if not clv_passed:
+        rejection_reasons.append("MEAN_CLV_NOT_POSITIVE")
+    if not wj_passed:
+        rejection_reasons.append("WALSH_JOSHI_TWO_BRANCH_NOT_PASSED")
+
+    all_passed = len(rejection_reasons) == 0
+    return {
+        "readiness_tier": TIER_A_LABEL if all_passed else TIER_B_LABEL,
+        "publish_official_picks_allowed": bool(all_passed),
+        "paper_ledger_only": not all_passed,
+        "unlocked": bool(all_passed),
+        "fail_closed": not all_passed,
+        "live_pinnacle_487_paper_n": int(n_eff),
+        "min_n_required": int(min_n),
+        "reb_pts_priority_n": int(reb_pts_n),
+        "model_brier": round(float(model_brier), 6) if model_brier is not None else None,
+        "market_brier": round(float(market_brier), 6) if market_brier is not None else None,
+        "mean_clv": round(float(mean_clv), 6) if mean_clv is not None else None,
+        "checks": {
+            "sample_n_passed": sample_passed,
+            "brier_beats_market": brier_passed,
+            "mean_clv_positive": clv_passed,
+            "walsh_joshi_two_branch_passed": wj_passed,
+        },
+        "rejection_reasons": rejection_reasons,
+    }
+
+
+def _load_model_health_metrics() -> Dict[str, Any]:
+    path = DATA_CALIBRATION_DIR / "nba_model_health.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="NBA Pinnacle 487 T-15m..T-1m closing capture, 07:25 UTC settlement, and TIER_A gate check."
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("capture", "settle", "gate-check"),
+        required=True,
+        help="Operation mode",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run without writing live artifacts or requiring DB/API credentials",
+    )
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="Optional settlement date YYYY-MM-DD",
+    )
+    args = parser.parse_args(argv)
+
+    if args.mode == "capture":
+        res = capture_pinnacle_487_closing_lines(dry_run=bool(args.dry_run))
+        print(json.dumps({k: v for k, v in res.items() if k not in ("player_props", "game_lines")}, indent=2))
+        return 0
+
+    if args.mode == "settle":
+        res = settle_nba_closing_paper_ledger(
+            settlement_date=args.date,
+            dry_run=bool(args.dry_run),
+        )
+        print(json.dumps({k: v for k, v in res.items() if k != "settled_records"}, indent=2))
+        return 0
+
+    health = _load_model_health_metrics()
+    promo = health.get("promotion_gate") or {}
+    settled = settle_nba_closing_paper_ledger(
+        settlement_date=args.date,
+        dry_run=bool(args.dry_run),
+        aggregate_all=True,
+    )
+    records = settled["settled_records"]
+    wj_passed = False
+    if records and all("p_model" in r and "y" in r for r in records):
+        probs = np.array([float(r["p_model"]) for r in records], dtype=np.float64)
+        ys = np.array([float(r["y"]) for r in records], dtype=np.float64)
+        wj = _compute_walsh_joshi_two_branch(probs, ys)
+        wj_passed = bool(wj["two_branch_passed"])
+
+    gate = evaluate_tier_a_promotion_gate(
+        paper_records=records if records else None,
+        live_pinnacle_487_paper_n=int(promo.get("live_pinnacle_487_paper_n", 0)),
+        model_brier=promo.get("walkforward_fused_brier_ml") if not records else None,
+        market_brier=promo.get("walkforward_market_brier_ml") if not records else None,
+        mean_clv=None,
+        walsh_joshi_two_branch_passed=wj_passed,
+    )
+    print(json.dumps(gate, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

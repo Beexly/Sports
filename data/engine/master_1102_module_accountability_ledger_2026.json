@@ -1,8 +1,8 @@
 {
   "schema": "gse.master_1102_module_accountability_ledger.v1",
-  "generated_at_utc": "2026-12-03T06:54:29Z",
-  "total_intelligence_modules": 1224,
-  "accounted_modules": 1224,
+  "generated_at_utc": "2026-12-03T16:51:47Z",
+  "total_intelligence_modules": 1225,
+  "accounted_modules": 1225,
   "unclassified_modules": 0,
   "syntax_errors_count": 0,
   "syntax_errors": [],
@@ -16,7 +16,7 @@
   "lane_counts": {
     "LANE_1_LIVE_SPINE_ACTIVE": 224,
     "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 78,
-    "LANE_4_BRIDGED_SIGNAL_MODULES": 370,
+    "LANE_4_BRIDGED_SIGNAL_MODULES": 371,
     "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
     "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 413
   },
@@ -6071,6 +6071,15 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/nba/calibration/nba_closing_line_distillation_and_fusion.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/nba/coaching/__init__.py",
       "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
       "syntax_ok": true,
@@ -11039,5 +11048,5 @@
       "bridged_dynamic": false
     }
   ],
-  "ledger_sha256": "a3adc5838629225146ebd37c43571af1c1f3008b7be706e51ee44e8cb129f5f9"
+  "ledger_sha256": "c48e0e70f97a90ccc02eabdce75cbbc10f9caa9cccd56a07e9571fc5f4e0f017"
 }

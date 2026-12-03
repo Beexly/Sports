@@ -1,0 +1,282 @@
+// @vitest-environment jsdom
+import fs from "node:fs";
+import path from "node:path";
+import React from "react";
+import { describe, expect, it, vi, afterEach } from "vitest";
+import { render, fireEvent, screen } from "@testing-library/react";
+import {
+  GET,
+  buildHumanReason,
+  buildNbaPropsPayload,
+  clampConviction,
+  computeFairLine,
+  computeHitRatePct,
+  normalizePlayerKey,
+  type NbaPropsApiPayload,
+} from "@/app/api/props/nba/route";
+import {
+  NbaPropCheatsheet,
+  PropsSportTabs,
+} from "@/components/props/NbaPropCheatsheet";
+
+const OWNED_FILES = [
+  "app/api/props/nba/route.ts",
+  "components/props/NbaPropCheatsheet.tsx",
+  "app/props/page.tsx",
+  "__tests__/nba-props-cheatsheet.test.ts",
+] as const;
+
+const CRON_ASCII_FILES = [
+  "app/api/cron/refresh-nba-slate/route.ts",
+] as const;
+
+const JARGON_PATTERN =
+  /\b(JEV|Sinkhorn|Cholesky|HMNN|DropConnect|tau_hat|CRPS|LRAPM|Kalman|Brier|ECE)\b|10,000\s+worlds|Romano\s+CQR|\bL(?:0[1-9]|1[1-9]|2[0-6])\b|\bL10_/i;
+
+const BANNED_HYPE_PATTERN =
+  /\b(lock|locked|locks|guaranteed|hammer|smash|free money|easy money|sure thing|sharp money|smart money|can't lose|cant lose)\b/i;
+
+function readOwnedWebFile(relPath: string): string {
+  const candidates = [
+    path.resolve(process.cwd(), relPath),
+    path.resolve(process.cwd(), "apps", "web", relPath),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      return fs.readFileSync(p, "utf-8");
+    }
+  }
+  throw new Error(`Could not locate ${relPath}`);
+}
+
+function readRepoRelativeFile(relPath: string): string {
+  const candidates = [
+    path.resolve(process.cwd(), relPath),
+    path.resolve(process.cwd(), "..", relPath),
+    path.resolve(process.cwd(), "..", "..", relPath),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      return fs.readFileSync(p, "utf-8");
+    }
+  }
+  throw new Error(`Could not locate ${relPath}`);
+}
+
+describe("NBA Props Cheatsheet API and UI", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("returns sleep-window-safe NBA prop cheatsheet rows from /api/props/nba with no-store cache header", async () => {
+    const req = new Request("http://localhost:3000/api/props/nba");
+    const res = await GET(req);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toContain("no-store");
+
+    const payload = (await res.json()) as NbaPropsApiPayload;
+    expect(payload.ok).toBe(true);
+    expect(payload.sport).toBe("NBA");
+    expect(payload.tierStatus).toBe("TIER_B");
+    expect(payload.readinessTier).toBe("TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING");
+    expect(payload.badge).toBe("Shadow Calibration Research");
+    expect(payload.convictionCap).toBe(78);
+    expect(payload.sleepWindow.neonTouched).toBe(false);
+    expect(payload.rows.length).toBeGreaterThan(0);
+
+    for (const row of payload.rows) {
+      expect(row.conviction).toBeLessThanOrEqual(78);
+      expect(row.conviction).toBeGreaterThanOrEqual(0);
+      expect(row.convictionDisplay).toMatch(/^\d{1,2}\/100$/);
+      expect(row.badge).toBe("Shadow Calibration Research");
+      expect(row.tierStatus).toBe("TIER_B");
+      expect(["OVER", "UNDER"]).toContain(row.side);
+      expect(row.fairLine === null || typeof row.fairLine === "number").toBe(true);
+      expect(typeof row.edgePct).toBe("number");
+      expect(row.reason.length).toBeGreaterThan(10);
+      expect(row.reason).not.toMatch(JARGON_PATTERN);
+      expect(row.reason).not.toMatch(BANNED_HYPE_PATTERN);
+    }
+  });
+
+  it("returns null L5/L10 hit rates and null fairLine when explicit rates or mu_scaled are absent", () => {
+    expect(computeHitRatePct(null)).toBeNull();
+    expect(computeHitRatePct(undefined)).toBeNull();
+    expect(computeHitRatePct(Number.NaN)).toBeNull();
+    expect(computeHitRatePct(0.6)).toBe(60);
+    expect(computeHitRatePct(80)).toBe(80);
+
+    expect(computeFairLine(undefined)).toBeNull();
+    expect(computeFairLine(null)).toBeNull();
+    expect(computeFairLine(0)).toBeNull();
+    expect(computeFairLine(-3.5)).toBeNull();
+    expect(computeFairLine(24.36)).toBe(24.4);
+
+    const payload = buildNbaPropsPayload();
+    // Dossiers without explicit l5_hit_rate / l10_hit_rate must yield null (never fabricated from p_analytic)
+    expect(payload.rows.some((r) => r.l5HitRate === null && r.l10HitRate === null)).toBe(true);
+    // Rows without mu_scaled in receipt must yield null fairLine (never fabricated from edge * 8)
+    expect(payload.rows.some((r) => r.fairLine === null)).toBe(true);
+  });
+
+  it("writes non-contradictory human reasons when fairLine < line on OVER and when fairLine is null", () => {
+    const overBelowReason = buildHumanReason({
+      player: "Test Player",
+      team: "BOS",
+      opponent: "MIA",
+      market: "PTS",
+      side: "OVER",
+      line: 24.5,
+      fairLine: 22.8,
+      paceFactor: 1.0,
+      matchupFactor: 1.0,
+      oppDefRating: 112.0,
+      oppB2b: false,
+      sampleGames: 5,
+    });
+    expect(overBelowReason).toContain("below the 24.5 line");
+    expect(overBelowReason).not.toContain("above the 24.5 line");
+
+    const nullFairReason = buildHumanReason({
+      player: "Test Player",
+      team: "BOS",
+      opponent: "MIA",
+      market: "PTS",
+      side: "OVER",
+      line: 24.5,
+      fairLine: null,
+      paceFactor: 1.03,
+      matchupFactor: 1.0,
+      oppDefRating: 114.2,
+      oppB2b: false,
+      sampleGames: 5,
+    });
+    expect(nullFairReason).not.toContain("projects around");
+    expect(nullFairReason).toContain("over 24.5 PTS");
+  });
+
+  it("strips generational suffixes in normalizePlayerKey and resolves Trey Murphy III to NOP", () => {
+    expect(normalizePlayerKey("Trey Murphy III")).toBe("trey murphy");
+    expect(normalizePlayerKey("Jaime Jaquez Jr.")).toBe("jaime jaquez");
+
+    const payload = buildNbaPropsPayload();
+    const treyRows = payload.rows.filter((r) => r.player === "Trey Murphy III");
+    if (treyRows.length > 0) {
+      for (const row of treyRows) {
+        expect(row.team).toBe("NOP");
+      }
+    }
+  });
+
+  it("caps conviction strictly at <= 78/100", () => {
+    expect(clampConviction(99)).toBe(78);
+    expect(clampConviction(79)).toBe(78);
+    expect(clampConviction(78)).toBe(78);
+    expect(clampConviction(64.4)).toBe(64);
+    expect(clampConviction(-5)).toBe(0);
+  });
+
+  it("respects Neon sleep window (08:30-12:30 UTC) without touching Neon", async () => {
+    // 10:00 UTC = 04:00 CT (inside 02:30-06:30 CT sleep window)
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-03T10:00:00Z"));
+
+    const req = new Request("http://localhost:3000/api/props/nba");
+    const res = await GET(req);
+    expect(res.status).toBe(200);
+    const payload = (await res.json()) as NbaPropsApiPayload;
+
+    expect(payload.sleepWindow.active).toBe(true);
+    expect(payload.sleepWindow.neonTouched).toBe(false);
+    expect(payload.rows.length).toBeGreaterThan(0);
+
+    const routeSrc = readOwnedWebFile("app/api/props/nba/route.ts");
+    expect(routeSrc).not.toMatch(/@sports\/db/);
+    expect(routeSrc).not.toMatch(/from\s+["']pg["']/);
+    expect(routeSrc).not.toMatch(/neondatabase/);
+  });
+
+  it("renders NbaPropCheatsheet with Shadow Calibration Research badge, filters, null fairLine, and <= 78/100 conviction", () => {
+    const payload = buildNbaPropsPayload();
+    render(React.createElement(NbaPropCheatsheet, { initialData: payload }));
+
+    expect(screen.getByRole("heading", { level: 1, name: "NBA Player Props" })).toBeTruthy();
+    expect(screen.getAllByText("Shadow Calibration Research").length).toBeGreaterThan(0);
+    expect(screen.getByText("TIER_B")).toBeTruthy();
+    if (payload.rows.some((r) => r.fairLine === null)) {
+      expect(screen.getAllByText("Fair --").length).toBeGreaterThan(0);
+    }
+
+    for (const m of ["All", "PTS", "REB", "AST", "3PM", "PRA", "STL", "BLK"]) {
+      expect(
+        screen.getByRole("button", { name: new RegExp(`^${m}\\b`) }),
+      ).toBeTruthy();
+    }
+
+    // Filter by PTS
+    fireEvent.click(screen.getByRole("button", { name: /^PTS\b/ }));
+    const searchInput = screen.getByLabelText("Search NBA player or team");
+    fireEvent.change(searchInput, { target: { value: "Herro" } });
+    expect(screen.getByText("Tyler Herro")).toBeTruthy();
+    expect(screen.getAllByText("78/100").length).toBeGreaterThan(0);
+  });
+
+  it("switches cleanly between NFL and NBA tabs while preserving NFL content and rendering an h1 in NBA tab", () => {
+    const payload = buildNbaPropsPayload();
+    const nflNode = React.createElement(
+      "div",
+      null,
+      React.createElement("h1", null, "Sealed props"),
+      React.createElement("p", null, "360-degree watchlist"),
+    );
+
+    render(
+      React.createElement(PropsSportTabs, {
+        nflContent: nflNode,
+        nbaInitialData: payload,
+      }),
+    );
+
+    expect(screen.getByText("Sealed props")).toBeTruthy();
+    expect(screen.getByText("360-degree watchlist")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("tab", { name: "NBA" }));
+    expect(screen.getByLabelText("NBA Player Prop Cheatsheet")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "NBA Player Props" })).toBeTruthy();
+    expect(screen.queryByText("Sealed props")).not.toBeTruthy();
+
+    fireEvent.click(screen.getByRole("tab", { name: "NFL" }));
+    expect(screen.getByText("Sealed props")).toBeTruthy();
+  });
+
+  it("keeps api-route-boundary.baseline.json count synchronized with unguarded.length", () => {
+    const baseline = JSON.parse(
+      readRepoRelativeFile("scripts/guardrails/api-route-boundary.baseline.json"),
+    ) as { count: number; unguarded: string[] };
+    expect(baseline.count).toBe(baseline.unguarded.length);
+  });
+
+  it("enforces pure 7-bit ASCII and zero jargon/hype across all owned files", () => {
+    for (const relPath of [...OWNED_FILES, ...CRON_ASCII_FILES]) {
+      const content = readOwnedWebFile(relPath);
+      for (let i = 0; i < content.length; i++) {
+        const code = content.charCodeAt(i);
+        expect(code, `${relPath} has non-ASCII char at index ${i}`).toBeLessThanOrEqual(127);
+      }
+
+      if (
+        !relPath.endsWith(".test.ts") &&
+        (OWNED_FILES as readonly string[]).includes(relPath)
+      ) {
+        expect(content, `${relPath} must not contain banned hype`).not.toMatch(
+          BANNED_HYPE_PATTERN,
+        );
+      }
+      if (relPath === "components/props/NbaPropCheatsheet.tsx" || relPath === "app/props/page.tsx") {
+        expect(content, `${relPath} must not contain internal jargon`).not.toMatch(
+          JARGON_PATTERN,
+        );
+      }
+    }
+  });
+});

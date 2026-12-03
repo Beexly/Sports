@@ -1,0 +1,538 @@
+#!/usr/bin/env python3
+"""
+tests/test_nba_closing_line_distillation_and_tier_a_gate.py
+
+Unit & integration tests for NBA Phase-2 closing-line distillation,
+offset-logit walk-forward fusion, T-15m..T-1m Pinnacle 487 two-sided capture,
+free-first ESPN settlement, and fail-closed TIER_B -> TIER_A promotion gate.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion import (  # noqa: E402
+    DEFAULT_FUSION_REPORT_PATH,
+    DEFAULT_MODEL_HEALTH_PATH,
+    TIER_B_LABEL,
+    _compute_walsh_joshi_two_branch,
+    fit_nested_walkforward_fusion,
+    load_nba_devig_records,
+    offset_logit_fuse,
+    run_phase2_distillation_and_fusion_proof,
+)
+from scripts.ops.capture_nba_pinnacle_closing_and_settle import (  # noqa: E402
+    TIER_A_LABEL,
+    capture_pinnacle_487_closing_lines,
+    classify_prop_priority,
+    evaluate_tier_a_promotion_gate,
+    extract_two_sided_pinnacle_487_closing_quotes,
+    main as capture_cli_main,
+    settle_nba_closing_paper_ledger,
+)
+
+
+def test_offset_logit_fuse_scalar_and_vector() -> None:
+    assert offset_logit_fuse(0.5, 0.0, 1.0) == pytest.approx(0.5, abs=1e-9)
+    assert offset_logit_fuse(0.6, 1.5, 0.0) == pytest.approx(0.6, abs=1e-9)
+    assert offset_logit_fuse(0.5, 0.4, 1.0) > 0.5
+    assert offset_logit_fuse(0.5, -0.4, 1.0) < 0.5
+
+    vec = offset_logit_fuse([0.4, 0.5, 0.6], [0.2, 0.0, -0.2], 0.5)
+    assert isinstance(vec, np.ndarray)
+    assert vec.shape == (3,)
+    assert vec[0] > 0.4
+    assert vec[1] == pytest.approx(0.5, abs=1e-9)
+    assert vec[2] < 0.6
+
+
+def test_load_nba_devig_records_rejects_malformed_and_corrupted_hold(tmp_path: Path) -> None:
+    src = tmp_path / "train_devig.jsonl"
+    rows = [
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "moneyline", "side": "home", "y": 1},
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "moneyline", "side": "home", "fair": 0.55},
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "moneyline", "side": "home", "fair": 1.0, "y": 1},
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "moneyline", "side": "home", "fair": 0.0, "y": 0},
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "moneyline", "side": "home", "fair": 0.55, "y": 0.5},
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "spread", "side": "home", "fair": 0.27, "y": 0, "hold": -0.2482},
+        {"sport": "nba", "date": "20261015", "event": "A at B", "market": "spread", "side": "home", "fair": 0.50, "y": 1, "hold": 0.30},
+        {"sport": "nba", "date": "20261015", "event": "Raptors at Knicks", "market": "moneyline", "side": "home", "fair": 0.59, "y": 1, "hold": 0.0496},
+    ]
+    src.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    loaded = load_nba_devig_records(src)
+    assert len(loaded) == 1
+    assert loaded[0]["fair"] == 0.59
+
+
+def test_walkforward_fusion_beats_market_on_train_devig() -> None:
+    ml_records = load_nba_devig_records(markets=["moneyline"])
+    res_ml = fit_nested_walkforward_fusion(ml_records, min_train_dates=8, include_market_splits=False)
+    assert res_ml["strictly_causal"] is True
+    assert res_ml["timestamp_monotonicity_violations"] == 0
+    assert res_ml["oos_n"] > 300
+    assert res_ml["fused_brier"] <= res_ml["market_fair_brier"]
+    assert res_ml["fused_brier"] < 0.197882
+    assert res_ml["fused_ece_10bin"] <= 0.035
+
+    all_records = load_nba_devig_records()
+    res_all = fit_nested_walkforward_fusion(all_records, min_train_dates=8, include_market_splits=False)
+    assert res_all["strictly_causal"] is True
+    assert res_all["fused_brier"] <= res_all["market_fair_brier"]
+    assert res_all["fused_ece_10bin"] <= 0.035
+    for mkt_name in ("moneyline", "spread", "total"):
+        assert res_all["per_market"][mkt_name]["fused_brier"] <= res_all["per_market"][mkt_name]["market_fair_brier"]
+
+
+def test_synthetic_walkforward_neutral_fallback_without_lake() -> None:
+    rng = np.random.default_rng(7)
+    synth = []
+    for d in range(12):
+        date_str = f"202611{10 + d:02d}"
+        for g in range(6):
+            p = float(np.clip(0.2 + 0.6 * rng.random(), 0.05, 0.95))
+            y = float(1 if rng.random() < p else 0)
+            synth.append(
+                {
+                    "sport": "nba",
+                    "date": date_str,
+                    "event": f"Synthetic{g} at Fake{g}",
+                    "market": "moneyline",
+                    "side": "home",
+                    "fair": p,
+                    "implied": min(0.99, p + 0.02),
+                    "hold": 0.04,
+                    "y": y,
+                }
+            )
+    res = fit_nested_walkforward_fusion(
+        synth, min_train_dates=8, include_market_splits=False, lake_dir=Path("/nonexistent/lake")
+    )
+    assert res["strictly_causal"] is True
+    assert res["oos_n"] > 0
+
+
+def test_walsh_joshi_two_branch_pass_and_fail() -> None:
+    rng = np.random.default_rng(42)
+    probs = np.linspace(0.02, 0.98, 2000)
+    y = (rng.random(2000) < probs).astype(np.float64)
+    passed = _compute_walsh_joshi_two_branch(probs, y)
+    assert passed["pos_non_empty_share"] >= 0.70
+    assert passed["neg_non_empty_share"] >= 0.70
+    assert passed["pos_ece"] <= 0.035
+    assert passed["neg_ece"] <= 0.035
+    assert passed["two_branch_passed"] is True
+
+    sparse_probs = np.full(100, 0.52)
+    sparse_y = (rng.random(100) < 0.52).astype(np.float64)
+    failed = _compute_walsh_joshi_two_branch(sparse_probs, sparse_y)
+    assert failed["two_branch_passed"] is False
+
+
+def test_phase2_reports_exist_and_remain_tier_b() -> None:
+    assert DEFAULT_FUSION_REPORT_PATH.exists()
+    assert DEFAULT_MODEL_HEALTH_PATH.exists()
+
+    report_raw = DEFAULT_FUSION_REPORT_PATH.read_text(encoding="utf-8")
+    health_raw = DEFAULT_MODEL_HEALTH_PATH.read_text(encoding="utf-8")
+    assert report_raw.isascii()
+    assert health_raw.isascii()
+
+    report = json.loads(report_raw)
+    health = json.loads(health_raw)
+
+    assert report["readiness_tier"] == TIER_B_LABEL
+    assert report["publish_official_picks_allowed"] is False
+    assert report["target_check"]["moneyline_target_passed"] is True
+    assert report["target_check"]["all_nba_ece_passed"] is True
+
+    assert health["readiness_tier"] == TIER_B_LABEL
+    assert health["publish_official_picks_allowed"] is False
+    assert health["promotion_gate"]["unlocked"] is False
+    assert health["promotion_gate"]["fail_closed"] is True
+
+
+def test_classify_prop_priority_pra_never_misclassifies_as_reb() -> None:
+    for cat, desc in (
+        ("Player PRA", "Nikola Jokic PRA"),
+        ("Player Combos", "LeBron James PTS+REB+AST"),
+        ("Player Props", "Jayson Tatum Points + Rebounds + Assists"),
+        ("Player Combos", "Domantas Sabonis Points+Rebounds"),
+        ("Player Combos", "Tyrese Haliburton Points+Assists"),
+        ("Player Combos", "Josh Hart Rebounds+Assists"),
+        ("Player Specials", "Nikola Jokic Double-Double"),
+        ("Player Specials", "Nikola Jokic Triple-Double"),
+    ):
+        fam, rank = classify_prop_priority(cat, desc)
+        assert fam not in ("REB", "PTS")
+        assert rank == 2
+
+    assert classify_prop_priority("Player Rebounds", "Domantas Sabonis Total Rebounds") == ("REB", 1)
+    assert classify_prop_priority("Player Points", "Shai Gilgeous-Alexander Total Points") == ("PTS", 1)
+
+
+def test_tipoff_anchored_closing_window_rejects_post_tipoff() -> None:
+    now = datetime(2026, 12, 3, 23, 50, 0, tzinfo=timezone.utc)
+    past_tipoff = (now - timedelta(minutes=2)).isoformat()
+    future_cutoff = (now + timedelta(minutes=10)).isoformat()
+    valid_tipoff = (now + timedelta(minutes=7)).isoformat()
+
+    payload = {
+        "source": "pinnacle_arcadia_487",
+        "player_props": [
+            {
+                "matchup_id": 201,
+                "category": "Player Rebounds",
+                "description": "Post-tipoff but future cutoff_at must reject",
+                "market_type": "total",
+                "tipoff_utc": past_tipoff,
+                "cutoff_at": future_cutoff,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 10.5,
+                "points_b": 10.5,
+                "price_a": -110,
+                "price_b": -110,
+            },
+            {
+                "matchup_id": 202,
+                "category": "Player Points",
+                "description": "Valid tipoff via tipoff_by_matchup",
+                "market_type": "total",
+                "cutoff_at": future_cutoff,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 25.5,
+                "points_b": 25.5,
+                "price_a": -112,
+                "price_b": -112,
+            },
+        ],
+        "markets": [],
+    }
+    captured = extract_two_sided_pinnacle_487_closing_quotes(
+        payload,
+        now_utc=now,
+        enforce_window=True,
+        tipoff_by_matchup={202: valid_tipoff},
+    )
+    assert captured["player_props_captured"] == 1
+    assert captured["skipped_outside_window"] == 1
+    prop = captured["player_props"][0]
+    assert prop["tipoff_utc"] == valid_tipoff
+    assert prop["cutoff_at"] == future_cutoff
+
+
+def test_pinnacle_487_t15_t1_two_sided_capture_and_priority() -> None:
+    now = datetime(2026, 12, 3, 23, 50, 0, tzinfo=timezone.utc)
+    in_window = (now + timedelta(minutes=7)).isoformat()
+    too_early = (now + timedelta(minutes=30)).isoformat()
+    too_late = (now + timedelta(seconds=20)).isoformat()
+
+    payload = {
+        "source": "pinnacle_arcadia_487",
+        "skipped_one_sided": 0,
+        "player_props": [
+            {
+                "matchup_id": 101,
+                "category": "Player Assists",
+                "description": "Tyrese Haliburton Total Assists",
+                "market_type": "total",
+                "cutoff_at": in_window,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 9.5,
+                "points_b": 9.5,
+                "price_a": -110,
+                "price_b": -120,
+            },
+            {
+                "matchup_id": 101,
+                "category": "Player Rebounds",
+                "description": "Domantas Sabonis Total Rebounds",
+                "market_type": "total",
+                "cutoff_at": in_window,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 13.5,
+                "points_b": 13.5,
+                "price_a": -115,
+                "price_b": -115,
+            },
+            {
+                "matchup_id": 101,
+                "category": "Player Points",
+                "description": "One-sided prop must be skipped",
+                "market_type": "total",
+                "cutoff_at": in_window,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 24.5,
+                "points_b": 24.5,
+                "price_a": -110,
+                "price_b": None,
+            },
+            {
+                "matchup_id": 101,
+                "category": "Player Points",
+                "description": "Outside window T-30m",
+                "market_type": "total",
+                "cutoff_at": too_early,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 24.5,
+                "points_b": 24.5,
+                "price_a": -110,
+                "price_b": -110,
+            },
+        ],
+        "markets": [
+            {
+                "matchup_id": 101,
+                "away_team": "IND",
+                "home_team": "SAC",
+                "market_type": "moneyline",
+                "is_alternate": False,
+                "cutoff_at": in_window,
+                "side_a": "away",
+                "side_b": "home",
+                "price_a": 125,
+                "price_b": -140,
+            },
+            {
+                "matchup_id": 101,
+                "away_team": "IND",
+                "home_team": "SAC",
+                "market_type": "spread",
+                "is_alternate": False,
+                "cutoff_at": too_late,
+                "side_a": "away",
+                "side_b": "home",
+                "price_a": -108,
+                "price_b": -108,
+            },
+        ],
+    }
+
+    captured = extract_two_sided_pinnacle_487_closing_quotes(
+        payload,
+        now_utc=now,
+        enforce_window=True,
+    )
+    assert captured["player_props_captured"] == 2
+    assert captured["reb_pts_priority_props_captured"] == 1
+    assert captured["game_lines_captured"] == 1
+    assert captured["skipped_one_sided"] == 1
+    assert captured["skipped_outside_window"] == 2
+    assert captured["player_props"][0]["stat_family"] == "REB"
+    assert captured["player_props"][0]["priority_rank"] == 1
+    assert captured["player_props"][1]["stat_family"] == "AST"
+    assert captured["player_props"][0]["pinnacle_487_priced"] is True
+
+
+def test_real_espn_settlement_and_date_isolation(tmp_path: Path) -> None:
+    feeds_dir = tmp_path / "feeds"
+    old_dir = feeds_dir / "2026-12-01"
+    old_dir.mkdir(parents=True)
+    (old_dir / "nba_pinnacle_487_closing_settled.jsonl").write_text(
+        json.dumps({"pinnacle_487_priced": True, "p_model": 0.6, "p_market_close": 0.55, "y": 1.0, "clv": 0.05}) + "\n",
+        encoding="utf-8",
+    )
+
+    captured_payload = {
+        "game_lines": [
+            {
+                "market_group": "game_line",
+                "stat_family": "MONEYLINE",
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "market_type": "moneyline",
+                "side_a": "home",
+                "side_b": "away",
+                "fair_prob_a": 0.55,
+                "p_model": 0.60,
+                "pinnacle_487_priced": True,
+            },
+            {
+                "market_group": "game_line",
+                "stat_family": "SPREAD",
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "market_type": "spread",
+                "side_a": "home",
+                "side_b": "away",
+                "points_a": -5.0,
+                "fair_prob_a": 0.50,
+                "pinnacle_487_priced": True,
+            },
+            {
+                "market_group": "game_line",
+                "stat_family": "TOTAL",
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "market_type": "total",
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 220.5,
+                "fair_prob_a": 0.52,
+                "pinnacle_487_priced": True,
+            },
+        ],
+        "player_props": [
+            {
+                "market_group": "player_prop",
+                "stat_family": "PTS",
+                "is_reb_or_pts_priority": True,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "description": "Nikola Jokic Total Points",
+                "side_a": "over",
+                "points_a": 27.5,
+                "fair_prob_a": 0.54,
+                "p_model": 0.58,
+                "pinnacle_487_priced": True,
+            },
+            {
+                "market_group": "player_prop",
+                "stat_family": "PRA",
+                "is_reb_or_pts_priority": False,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "description": "Nikola Jokic PRA",
+                "side_a": "over",
+                "points_a": 49.5,
+                "fair_prob_a": 0.51,
+                "pinnacle_487_priced": True,
+            },
+        ],
+    }
+    espn_sb = {
+        "events": [
+            {
+                "event_id": "401700001",
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "away_score": "110",
+                "home_score": "115",
+                "status_state": "post",
+                "status_detail": "Final",
+            }
+        ]
+    }
+    espn_boxes = {
+        "401700001": {
+            "Nikola Jokic": {"PTS": 30, "REB": 12, "AST": 10, "3PM": 2},
+        }
+    }
+
+    res = settle_nba_closing_paper_ledger(
+        settlement_date="2026-12-02",
+        feeds_dir=feeds_dir,
+        captured_payload=captured_payload,
+        espn_scoreboard=espn_sb,
+        espn_boxscores=espn_boxes,
+    )
+    # Spread -5.0 with 115-110 = 5 margin is a push and must be skipped -> 4 settled
+    assert res["settled_pinnacle_487_n"] == 4
+    ml_rec = next(r for r in res["settled_records"] if r["market_type"] == "moneyline")
+    assert ml_rec["y"] == 1.0
+    assert ml_rec["clv"] == pytest.approx(0.05, abs=1e-6)
+    tot_rec = next(r for r in res["settled_records"] if r["market_type"] == "total")
+    assert tot_rec["y"] == 1.0
+    pra_rec = next(r for r in res["settled_records"] if r["stat_family"] == "PRA")
+    assert pra_rec["y"] == 1.0
+
+    # Date isolation: reading 2026-12-02 does not include 2026-12-01
+    iso_only = settle_nba_closing_paper_ledger(settlement_date="2026-12-02", feeds_dir=feeds_dir, aggregate_all=False)
+    assert iso_only["settled_pinnacle_487_n"] == 4
+
+    # aggregate_all=True includes both dates (4 + 1 = 5)
+    agg = settle_nba_closing_paper_ledger(settlement_date="2026-12-02", feeds_dir=feeds_dir, aggregate_all=True)
+    assert agg["settled_pinnacle_487_n"] == 5
+
+
+def test_live_gate_propagation_into_model_health(tmp_path: Path) -> None:
+    rng = np.random.default_rng(123)
+    probs = np.linspace(0.03, 0.97, 200)
+    ys = (rng.random(200) < probs).astype(np.float64)
+    records_lt = [
+        {
+            "pinnacle_487_priced": True,
+            "p_model": float(probs[i]),
+            "p_market_close": float(np.clip(probs[i] - 0.02, 0.02, 0.98)),
+            "y": float(ys[i]),
+            "clv": 0.01,
+        }
+        for i in range(40)
+    ]
+    out_lt = run_phase2_distillation_and_fusion_proof(
+        write_outputs=False,
+        live_settled_records=records_lt,
+    )
+    assert out_lt["health"]["promotion_gate"]["live_pinnacle_487_paper_n"] == 40
+    assert out_lt["health"]["promotion_gate"]["unlocked"] is False
+    assert out_lt["health"]["readiness_tier"] == TIER_B_LABEL
+
+
+def test_tier_a_gate_rejects_when_n_below_150_and_requires_all_checks() -> None:
+    rejected_n = evaluate_tier_a_promotion_gate(
+        live_pinnacle_487_paper_n=149,
+        model_brier=0.194,
+        market_brier=0.200,
+        mean_clv=0.015,
+        walsh_joshi_two_branch_passed=True,
+    )
+    assert rejected_n["readiness_tier"] == TIER_B_LABEL
+    assert rejected_n["publish_official_picks_allowed"] is False
+    assert rejected_n["unlocked"] is False
+    assert "INSUFFICIENT_LIVE_PINNACLE_487_N" in rejected_n["rejection_reasons"]
+
+    rejected_clv = evaluate_tier_a_promotion_gate(
+        live_pinnacle_487_paper_n=160,
+        model_brier=0.194,
+        market_brier=0.200,
+        mean_clv=0.0,
+        walsh_joshi_two_branch_passed=True,
+    )
+    assert rejected_clv["publish_official_picks_allowed"] is False
+    assert "MEAN_CLV_NOT_POSITIVE" in rejected_clv["rejection_reasons"]
+
+    rejected_wj = evaluate_tier_a_promotion_gate(
+        live_pinnacle_487_paper_n=160,
+        model_brier=0.194,
+        market_brier=0.200,
+        mean_clv=0.012,
+        walsh_joshi_two_branch_passed=False,
+    )
+    assert rejected_wj["publish_official_picks_allowed"] is False
+    assert "WALSH_JOSHI_TWO_BRANCH_NOT_PASSED" in rejected_wj["rejection_reasons"]
+
+    unlocked = evaluate_tier_a_promotion_gate(
+        live_pinnacle_487_paper_n=150,
+        model_brier=0.194,
+        market_brier=0.200,
+        mean_clv=0.012,
+        walsh_joshi_two_branch_passed=True,
+    )
+    assert unlocked["readiness_tier"] == TIER_A_LABEL
+    assert unlocked["publish_official_picks_allowed"] is True
+    assert unlocked["unlocked"] is True
+
+
+def test_capture_settle_gate_cli_dry_run() -> None:
+    dry_cap = capture_pinnacle_487_closing_lines(dry_run=True)
+    assert dry_cap["dry_run"] is True
+    assert dry_cap["reb_pts_priority_props_captured"] == 2
+    assert dry_cap["game_lines_captured"] == 1
+
+    assert capture_cli_main(["--mode", "capture", "--dry-run"]) == 0
+    assert capture_cli_main(["--mode", "settle", "--dry-run"]) == 0
+    assert capture_cli_main(["--mode", "gate-check", "--dry-run"]) == 0

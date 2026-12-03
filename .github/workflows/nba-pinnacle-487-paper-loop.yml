@@ -1,0 +1,86 @@
+name: NBA Pinnacle 487 Paper Loop
+
+on:
+  schedule:
+    # Pre-tipoff T-15m..T-1m closing capture window (22:15..03:45 UTC)
+    - cron: "15,45 22-23,0-3 * * *"
+    # Daily 07:25 UTC free-first ESPN settlement & TIER_A gate check
+    - cron: "25 7 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Operation mode (capture, settle, or gate-check)"
+        required: true
+        default: "capture"
+        type: choice
+        options:
+          - capture
+          - settle
+          - gate-check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nba-pinnacle-487-paper-loop
+  cancel-in-progress: false
+
+jobs:
+  nba-pinnacle-487-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: sleep_guard
+        shell: bash
+        run: |
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        if: steps.sleep_guard.outputs.skip != 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy requests
+
+      - name: Run NBA Pinnacle 487 Paper Loop
+        if: steps.sleep_guard.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data/engine/nba
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+            python scripts/ops/capture_nba_pinnacle_closing_and_settle.py --mode "$MODE"
+          elif [ "${{ github.event.schedule }}" = "25 7 * * *" ]; then
+            python scripts/ops/capture_nba_pinnacle_closing_and_settle.py --mode settle | tee data/engine/nba/nba_pinnacle_487_settle_latest.json
+            python scripts/ops/capture_nba_pinnacle_closing_and_settle.py --mode gate-check | tee data/engine/nba/nba_pinnacle_487_gate_latest.json
+          else
+            python scripts/ops/capture_nba_pinnacle_closing_and_settle.py --mode capture
+          fi
+
+      - name: Upload NBA Pinnacle 487 Receipts
+        if: steps.sleep_guard.outputs.skip != 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nba-pinnacle-487-receipts-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: ignore
+          path: |
+            data/engine/nba/nba_pinnacle_487_*.json
+            brain/feeds/*/nba_pinnacle_487_closing_settled.jsonl
