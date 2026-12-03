@@ -57,6 +57,6 @@ test("exportProofReceipt writes immutable STATUS_FINAL proof to gse-proof-export
   assert.equal(res.written, true);
   assert.equal(res.key, "proofs/2026/week-12/nfl-2026-w12-car-tb.json");
   assert.equal(captured.length, 1);
-  assert.equal(captured[0].metadata?.status, "STATUS_FINAL");
-  assert.equal(captured[0].metadata?.sha256, VALID_SHA);
+  assert.equal(captured[0]?.metadata?.status, "STATUS_FINAL");
+  assert.equal(captured[0]?.metadata?.sha256, VALID_SHA);
 });
