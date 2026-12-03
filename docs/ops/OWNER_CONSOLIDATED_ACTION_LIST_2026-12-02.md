@@ -12,22 +12,15 @@ Pure human-only actions remaining after our 2026-12-02 autonomous FinOps hardeni
 
 ---
 
-## Remaining Human-Only Owner Taps (Verified Unblocked 2026-12-02 Evening)
+## Remaining Human-Only Owner Taps (Reconciled 2026-12-02 Evening)
 
-### 1. Immediate Decisions & Urgent Cutoffs (Dec 3-6)
-1. **Cancel Expiring Card Drains & Check DLI Codes (Dec 3-6):** Cancel Read AI Pro before Dec 3 renewal, cancel Replit (`$21.32/mo`), chase Experiential Labs (`$39.00` refund), review Higgsfield Plus before Dec 6, and check remaining 14 NVIDIA DLI codes (Org ID `1086418431979798`, expire Dec 5).
-2. **Unblock Live Website (`galaxysportsedge.com` Still Shows Week 12):** Ask Motif/Claude to run `CI-ROOT-CAUSE-TASK-2026-12-02.md` on `Beexly/Sports` `main` (29 failing checks blocking `#1313`-`#1318` and Week 13 web files), then merge `#1315 -> #1316 -> #1314 (stops Neon ghost rows) -> #1317 -> #1313 -> Week 13 Web`.
-3. **Hold Prediction Tracker Emails Until Wednesday Sim Completes:** Keep `GSE-Week13-Leaderboard-Kit` on hold (`README_START_HERE.txt`) until Wednesday injury reports, live odds & 5-stage simulation complete, then email CSV/TXT and set `NEXT_PUBLIC_VERIFIER_*_URL` handles.
-4. **Keep Social Gate Locked Until Reviewed & Post Top 3-4 Matchups Only:** Keep `MUTE_BOT=true` / `DRAFT_ONLY=true` / `MUSE_X_PUBLISH_APPROVED=false` until ready, focusing only on `KC @ LA`, `HOU @ PIT`, `DAL @ SEA` + top Sunday chaos game linking `/matchups` -> `/packages`.
+### 1. In Motion (Your Only Open Steps)
+1. **Create `Login.gov` Account & ID Check for `SAM.gov` (Unlocks DOE Dec 16):** IRS EIN is issued; once you complete `Login.gov` password + ID verification, the agent finishes `SAM.gov` registration and moves directly to the **ATI AMP portal** for DOE Phase I (`$300k-$306.5k`, Dec 16).
+2. **Anthropic Update Edits (Before Dec 5 Send) & Open Demo Public Link (Before Dec 17):** Deliver your Anthropic edits ahead of the Dec 5 send; upload `gsi_open_verification_demo.html` to a public Hugging Face Space (or GitHub Pages) because `Beexly/gsi-research` and `galaxy-math-core` are still `PRIVATE`; hand-write Emergent Ventures (`<1,500` words) from `Emergent_Ventures_Fact_Sheet_For_Garrett.md`.
+3. **1-Minute `admin.google.com` Extension Pause & Thursday `KC @ LA` Social Cadence:** Pause browser extensions on `admin.google.com` for 1 minute to unblock the Workspace admin audit; confirm your Thursday `KC @ LA` social posting cadence pulling from the verified Google Drive pack (`5:32 PM` guides / `5:54 PM` content pack).
 
-### 2. Cloud, Credits & Security Taps (Do NOT Trigger AWS Order Trap)
-1. **AWS `$199.94` + Kiro (`$960-$4,800`, Closes Dec 31) -> Activate:** Add payment method to `hq@` AWS (`034220092205`) with `$20-$50` budget cap -> apply **Kiro Startup Credits FIRST before Dec 31** -> ONLY AFTER Kiro applies, apply AWS Activate Portfolio via NVIDIA Inception (`Activate` first disqualifies Kiro).
-2. **Finish Paused Startup Credit Logins (`$11,000+` Pool):** Complete paused Cloudflare for Startups (`$10,000/yr`) 2FA login (unlocks R2 `PROOF_EXPORTS` + Workers) and submit SaladCloud (`$1,000-$2,000` GPU credits) for Big Data Bowl `10 Hz` bursts.
-3. **Cloud Run Key Lock & Account Security Hygiene:** Set shared `GSE_ML_API_KEY` on Cloud Run `gse-ml-service` + Vercel, rotate `freepublicapis.com` password + `summer-brook-99380762` creds after gitleaks check, click Save on `hermes-chat-events-sub` (`hq@`), and track Google for Startups (`Case #00318218`).
+### 2. Automated Dec 4 Checks & Fleet In-Flight (Zero Action Needed Today)
+1. **Dec 4 Auto-Checks Queue:** **AWS Kiro decision** (`Activate` was filed/rejected today so zero trap exists and no card is needed), **NVIDIA support case** (only 1 DLI course blocked; all others done), **Cloudflare for Startups (`$10k`)**, and **SaladCloud (`$1k-$2k`)** replies all auto-check Dec 4.
+2. **Waiting on Google & Fleet CI:** Google Business Profile is finished on your end (goes live once Google verification clears); `Beexly/Sports` `main` CI fixes & PR queue (`#1315 -> #1316 -> #1314 -> #1317 -> #1313 -> Week 13 Web`) are actively with the fleet; hold Prediction Tracker emails (`README_START_HERE.txt`) until Wednesday injuries + odds run; rotate keys after gitleaks check and set optional `GSE_ML_API_KEY`.
 
-### 3. Clean-Room Track B Grants & Contests (`Beexly/gsi-research` Separate Repo)
-1. **Fix Private GitHub Repo `404` Links Before Dec 17:** `Beexly/gsi-research` and `Beexly/galaxy-math-core` are currently **`PRIVATE`**. Deploy `Beexly/gsi-research/docs/grants/gsi_open_verification_demo.html` to a public Hugging Face Space (free on Pro) or GitHub Pages before submitting Mozilla Track II.
-2. **Mozilla Track II (`$125,000`, Dec 17) & Emergent Ventures (`$10k-$50k+`, Rolling):** Zero corporate entity needed -- submit Mozilla LOI with public demo link, and write Emergent Ventures `<1,500` words **100% by hand** from `Emergent_Ventures_Fact_Sheet_For_Garrett.md`.
-3. **DOE SBIR (`$300k-$306.5k`, Dec 16) Entity Gate:** Requires active `LLC/Corp` + `SAM.gov` / `UEI` + `ATI AMP` portal access + Fall 2026 topic ID; if not already active this week, **SKIP DOE Dec 16 cleanly** and focus on Mozilla Dec 17 + O'Shaughnessy (`Jan 1`) + BDB 2027 (`Jan 6`).
-
-*(Completed earlier today and removed from open blockers: Tailscale `Orca` node already gone; `Claude Pro` active through Dec 28; `7.67 GB` reclaimed on `C:`; `43` Week 13 visual guides uploaded to Google Drive.)*
+*(Already cleared Dec 2 & removed: Replit canceled; Read AI drops to free Dec 3 with no card on file; Cloudflare & SaladCloud submitted; DLI completed aside from open NVIDIA ticket; Drive Week 13 guides verified live; Tailscale Orca removed; Claude Pro active to Dec 28; `7.67 GB` freed on `C:`.)*
