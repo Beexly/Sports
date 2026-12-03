@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 from datetime import date
 import hashlib
 import html
@@ -10,6 +11,7 @@ import json
 import math
 import re
 import sys
+import urllib.request
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -17,6 +19,58 @@ OPS_DIR = Path(__file__).resolve().parent
 WT = OPS_DIR.parent.parent
 if str(OPS_DIR) not in sys.path:
     sys.path.insert(0, str(OPS_DIR))
+
+_TEAM_LOGO_CACHE: dict[str, str] = {}
+_ESPN_LOGO_ABBR: dict[str, str] = {"LA": "lar", "LAR": "lar", "WAS": "wsh", "WSH": "wsh", "JAC": "jax", "JAX": "jax"}
+
+
+def _team_logo_data_uri(abbr: str) -> str:
+    """Return cached base64 PNG data URI for official NFL team logo."""
+    ab = str(abbr or "").strip().upper()
+    if not ab:
+        return ""
+    if ab in _TEAM_LOGO_CACHE:
+        return _TEAM_LOGO_CACHE[ab]
+    cache_dir = WT / "data" / "assets" / "team_logos"
+    cache_path = cache_dir / f"{ab}.png"
+    raw_bytes = b""
+    if cache_path.is_file() and cache_path.stat().st_size > 1000:
+        raw_bytes = cache_path.read_bytes()
+    else:
+        slug = _ESPN_LOGO_ABBR.get(ab, ab.lower())
+        url = f"https://a.espncdn.com/i/teamlogos/nfl/500/{slug}.png"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (GSE-Logo/1.0)"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                raw_bytes = resp.read()
+            if len(raw_bytes) > 1000:
+                cache_dir.mkdir(parents=True, exist_ok=True)
+                cache_path.write_bytes(raw_bytes)
+        except Exception:
+            raw_bytes = b""
+    uri = f"data:image/png;base64,{base64.b64encode(raw_bytes).decode('ascii')}" if len(raw_bytes) > 1000 else ""
+    _TEAM_LOGO_CACHE[ab] = uri
+    return uri
+
+
+def _short_last_name(name: str) -> str:
+    """Return last name while skipping trailing generational suffixes like Jr., Sr., II, III, IV."""
+    parts = [p for p in str(name or "").strip().split() if p]
+    while len(parts) > 1 and parts[-1].rstrip(".,").upper() in {"JR", "SR", "II", "III", "IV", "V"}:
+        parts.pop()
+    return parts[-1] if parts else ""
+
+
+def _render_team_badge(abbr: str, col: str, *, css_class: str = "badge", tag: str = "div") -> str:
+    """Render official NFL team logo inside a crisp framed badge, falling back to text if offline."""
+    uri = _team_logo_data_uri(abbr)
+    if uri:
+        return (
+            f'<{tag} class="{css_class} has-logo" style="border-color:rgba(255,255,255,0.92);box-shadow:0 0 0 2px {col}, 0 4px 12px rgba(0,0,0,0.42);">'
+            f'<img class="badge-logo" src="{uri}" alt="{html.escape(abbr)}" />'
+            f'</{tag}>'
+        )
+    return f'<{tag} class="{css_class}" style="background:{col};">{html.escape(abbr)}</{tag}>'
 
 from generate_gse_game_blueprint import (  # noqa: E402
     CLINICAL_BAN_RE,
@@ -790,8 +844,8 @@ def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str,
     x_aw = x_for(aw_sep)
     x_hm = x_for(hm_sep)
 
-    aw_last = str(aw_pr["wr_name"]).split()[-1]
-    hm_last = str(hm_pr["wr_name"]).split()[-1]
+    aw_last = _short_last_name(str(aw_pr["wr_name"]))
+    hm_last = _short_last_name(str(hm_pr["wr_name"]))
     aw_tx, aw_anchor = place_label(aw_sep)
     hm_tx, hm_anchor = place_label(hm_sep)
 
@@ -987,9 +1041,9 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     else:
         run_tm, run_lbl, run_ypc = hm, hm_gap_lbl, float(hm_best_tr.get("off_ypc") or 4.2)
     if int(hm_pr["qb_blitz_grade"]) <= int(aw_pr["qb_blitz_grade"]) and int(hm_pr["qb_blitz_grade"]) <= 55:
-        qb_note = f"{hm_pr['qb_name'].split()[-1]} ({hm_pr['qb_blitz_grade']}/100 vs blitz) also sees {aw}'s {ordinal(aw_rush_rk)} rush"
+        qb_note = f"{_short_last_name(hm_pr['qb_name'])} ({hm_pr['qb_blitz_grade']}/100 vs blitz) also sees {aw}'s {ordinal(aw_rush_rk)} rush"
     elif int(aw_pr["qb_blitz_grade"]) <= 55:
-        qb_note = f"{aw_pr['qb_name'].split()[-1]} ({aw_pr['qb_blitz_grade']}/100 vs blitz) also sees {hm}'s {ordinal(hm_rush_rk)} rush"
+        qb_note = f"{_short_last_name(aw_pr['qb_name'])} ({aw_pr['qb_blitz_grade']}/100 vs blitz) also sees {hm}'s {ordinal(hm_rush_rk)} rush"
     else:
         qb_note = f"{run_tm} carries behind {run_lbl} ({run_ypc:.1f} y/c) target a top rushing lane"
     prop_text = (
@@ -1118,6 +1172,16 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     letter-spacing: 0.04em;
     flex-shrink: 0;
   }}
+  .team-badge.has-logo {{
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    padding: 3px;
+    border-radius: 9px;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 70%, #E2E8F0 100%);
+    overflow: hidden;
+  }}
+  .badge-logo {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
   .sb-name {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
     font-size: 19px;
@@ -1441,7 +1505,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     </div>
     <div class="scorebug">
       <div class="sb-side">
-        <span class="team-badge" style="background:{aw_col}">{html.escape(aw)}</span>
+        {_render_team_badge(aw, aw_col, css_class="team-badge", tag="span")}
         <div>
           <div class="sb-name">{html.escape(aw_name)}</div>
           <div class="sb-rec">{html.escape(_normalize_record(pkt['away_record']))} &middot; Off {pkt['away_off_grade']} / Def {pkt['away_def_grade']}</div>
@@ -1456,7 +1520,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
           <div class="sb-name">{html.escape(hm_name)}</div>
           <div class="sb-rec">{html.escape(_normalize_record(pkt['home_record']))} &middot; Off {pkt['home_off_grade']} / Def {pkt['home_def_grade']}</div>
         </div>
-        <span class="team-badge" style="background:{hm_col}">{html.escape(hm)}</span>
+        {_render_team_badge(hm, hm_col, css_class="team-badge", tag="span")}
       </div>
     </div>
   </div>
@@ -1669,24 +1733,34 @@ def render_option_b_glance_html(
     risk_badge = "HIGH RISK" if cs >= 65 else ("BALANCED" if cs >= 45 else "STEADY")
     vol_label = "High Swing" if cs >= 65 else ("Balanced" if cs >= 45 else "Steady Script")
 
-    # Injuries & active rosters (collect raw tuples for OL-injury intelligence + rendered pills)
-    raw_aw_inj: list[tuple[str, str, str]] = []
-    raw_hm_inj: list[tuple[str, str, str]] = []
-    if fresh_dossier:
-        espn_inj = (fresh_dossier.get("wednesday_health") or {}).get("espn_summary_injuries") or {}
-        for x in espn_inj.get(aw, [])[:4]:
-            raw_aw_inj.append((str(x.get("name")), str(x.get("pos")), str(x.get("status"))))
-        for x in espn_inj.get(hm, [])[:4]:
-            raw_hm_inj.append((str(x.get("name")), str(x.get("pos")), str(x.get("status"))))
-    if not raw_aw_inj:
-        raw_aw_inj = [(str(x["name"]), str(x["pos"]), str(x["status"])) for x in (pkt["injuries"].get("away") or [])[:4]]
-    if not raw_hm_inj:
-        raw_hm_inj = [(str(x["name"]), str(x["pos"]), str(x["status"])) for x in (pkt["injuries"].get("home") or [])[:4]]
+    # Injuries & active rosters (preserve full Stage 0 IR/Out pool + merge any fresh_dossier summary items)
+    def _merge_inj_list(pkt_list: list[dict[str, Any]], dos_list: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
+        out_tups: list[tuple[str, str, str]] = []
+        seen: set[str] = set()
+        for x in pkt_list:
+            nm = str(x.get("name") or "").strip()
+            nk = nm.lower()
+            if nm and nk not in seen:
+                seen.add(nk)
+                out_tups.append((nm, str(x.get("pos") or "UNK"), str(x.get("status") or "Q")))
+        for x in dos_list:
+            nm = str(x.get("name") or "").strip()
+            nk = nm.lower()
+            if nm and nk not in seen:
+                seen.add(nk)
+                out_tups.append((nm, str(x.get("pos") or "UNK"), str(x.get("status") or "Q")))
+        return out_tups
+
+    dos_espn = ((fresh_dossier or {}).get("wednesday_health") or {}).get("espn_summary_injuries") or {}
+    raw_aw_inj = _merge_inj_list(list(pkt["injuries"].get("away") or []), list(dos_espn.get(aw) or []))
+    raw_hm_inj = _merge_inj_list(list(pkt["injuries"].get("home") or []), list(dos_espn.get(hm) or []))
 
     def _fmt_inj_pill(name: str, pos: str, status: str) -> str:
         st_u = status.strip().upper()
         if "OUT" in st_u:
             tag, bg, fg = "OUT", "#FEE2E2", "#B91C1C"
+        elif "DOUBT" in st_u or st_u == "D":
+            tag, bg, fg = "DBT", "#FFEDD5", "#9A3412"
         elif "INJURED" in st_u or st_u == "IR" or "RES" in st_u:
             tag, bg, fg = "IR", "#E2E8F0", "#334155"
         else:
@@ -1696,8 +1770,8 @@ def render_option_b_glance_html(
             f'<span class="inj-txt"><b>{html.escape(name)}</b> <span class="inj-pos">({html.escape(pos)})</span></span></li>'
         )
 
-    aw_inj_html = "".join(_fmt_inj_pill(n, p, s) for n, p, s in raw_aw_inj) or '<li><span class="inj-txt">Clean active core</span></li>'
-    hm_inj_html = "".join(_fmt_inj_pill(n, p, s) for n, p, s in raw_hm_inj) or '<li><span class="inj-txt">Clean active core</span></li>'
+    aw_inj_html = "".join(_fmt_inj_pill(n, p, s) for n, p, s in raw_aw_inj[:4]) or '<li><span class="inj-txt">Clean active core</span></li>'
+    hm_inj_html = "".join(_fmt_inj_pill(n, p, s) for n, p, s in raw_hm_inj[:4]) or '<li><span class="inj-txt">Clean active core</span></li>'
 
     ol_positions = {"G", "OG", "OT", "T", "C", "OL"}
     aw_out_raw = [(n, p, s) for n, p, s in raw_aw_inj if p.upper() in ol_positions and ("OUT" in s.upper() or "IR" in s.upper() or "RES" in s.upper())]
@@ -1709,7 +1783,7 @@ def render_option_b_glance_html(
         interior_pref = {"G", "OG", "C", "OL"} if ("Guard" in lane or "Middle" in lane) else {"OT", "T", "OL"}
         ranked = sorted(ol_list, key=lambda item: (0 if item[1].upper() in interior_pref else 1))
         n, p, _ = ranked[0]
-        return f"{n.split()[-1]} ({p})"
+        return f"{_short_last_name(n)} ({p})"
 
     # Pass rates & CORRECTED defensive pass rush attribution (away_pass_rush holds home def vs away!)
     aw_pass_pct = int(round(56.0 + (pkt["away_off_grade"] - 80) * 0.25))
@@ -1728,10 +1802,12 @@ def render_option_b_glance_html(
     aw_def_rk = int(hm_pr["press_rank"])
     aw_qb = str(aw_pr["qb_name"])
     hm_qb = str(hm_pr["qb_name"])
-    aw_qb_last = aw_qb.split()[-1]
-    hm_qb_last = hm_qb.split()[-1]
+    aw_qb_last = _short_last_name(aw_qb)
+    hm_qb_last = _short_last_name(hm_qb)
     aw_ttt = float(aw_pr["ttt"])
     hm_ttt = float(hm_pr["ttt"])
+    aw_ttt_txt = f"{aw_ttt:.2f}s" if aw_ttt > 0.05 else "1st start"
+    hm_ttt_txt = f"{hm_ttt:.2f}s" if hm_ttt > 0.05 else "1st start"
     aw_blitz_g = int(aw_pr["qb_blitz_grade"])
     hm_blitz_g = int(hm_pr["qb_blitz_grade"])
     aw_off_sack = float(aw_pr["off_sack_pct"])
@@ -1896,8 +1972,8 @@ def render_option_b_glance_html(
     # Dedicated native-width Receiver Separation SVG (generous vertical track clearance + zero clipping)
     aw_wr = str(aw_pr["wr_name"])
     hm_wr = str(hm_pr["wr_name"])
-    aw_wr_short = aw_wr.split()[-1]
-    hm_wr_short = hm_wr.split()[-1]
+    aw_wr_short = _short_last_name(aw_wr)
+    hm_wr_short = _short_last_name(hm_wr)
     aw_sep = float(aw_pr["wr_sep"])
     hm_sep = float(hm_pr["wr_sep"])
     aw_sep_d = aw_sep - 2.8
@@ -1942,8 +2018,8 @@ def render_option_b_glance_html(
     hm_iw, hm_ints = int(lk["home_int_worthy"]), int(lk["home_ints"])
     aw_luck_gap = aw_iw - aw_ints
     hm_luck_gap = hm_iw - hm_ints
-    aw_coach = str(ac.get("coach") or aw).split()[-1]
-    hm_coach = str(hc.get("coach") or hm).split()[-1]
+    aw_coach = _short_last_name(str(ac.get("coach") or aw))
+    hm_coach = _short_last_name(str(hc.get("coach") or hm))
     aw_iq, aw_iq_rk = int(ac["iq"]), int(ac.get("rank") or 16)
     hm_iq, hm_iq_rk = int(hc["iq"]), int(hc.get("rank") or 16)
 
@@ -2001,10 +2077,10 @@ def render_option_b_glance_html(
     aw_edge_score = hm_def_press - aw_blitz_g * 0.12
     hm_edge_score = aw_def_press - hm_blitz_g * 0.12
     if aw_edge_score >= hm_edge_score:
-        tile2_h = f"{aw_qb_last} ({aw_ttt:.2f}s) vs {hm} Rush"
+        tile2_h = f"{aw_qb_last} ({aw_ttt_txt}) vs {hm} Rush"
         tile2_p = f"{aw_qb} grades {aw_blitz_g}/100 vs blitz ({aw_off_sack:.1f}% sacks) facing {hm}'s #{hm_def_rk} rush ({hm_def_press:.1f}% pressure)."
     else:
-        tile2_h = f"{hm_qb_last} ({hm_ttt:.2f}s) vs {aw} Rush"
+        tile2_h = f"{hm_qb_last} ({hm_ttt_txt}) vs {aw} Rush"
         tile2_p = f"{hm_qb} grades {hm_blitz_g}/100 vs blitz ({hm_off_sack:.1f}% sacks) facing {aw}'s #{aw_def_rk} rush ({aw_def_press:.1f}% pressure)."
 
     # Tile 3: Hidden Swing (cascade: Storm Weather -> Luck Gap -> Thin Cap -> Coach IQ)
@@ -2148,6 +2224,16 @@ def render_option_b_glance_html(
     flex-shrink: 0;
     box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }}
+  .badge.has-logo {{
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    border: 2.5px solid rgba(255,255,255,0.92);
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 68%, #E2E8F0 100%);
+    padding: 3px;
+    overflow: hidden;
+  }}
+  .badge-logo {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
   .tname {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
     font-size: 21px;
@@ -2536,10 +2622,10 @@ def render_option_b_glance_html(
       </div>
       <div class="match-row">
         <div class="team-box">
-          <div class="badge" style="background:{aw_col};">{html.escape(aw)}</div>
+          {_render_team_badge(aw, aw_col, css_class="badge", tag="div")}
           <div>
             <div class="tname">{html.escape(aw_name)}</div>
-            <div class="tsub">{html.escape(aw_rec)} &middot; {html.escape(aw_qb)} ({aw_ttt:.2f}s)</div>
+            <div class="tsub">{html.escape(aw_rec)} &middot; {html.escape(aw_qb)} ({aw_ttt_txt})</div>
             <div class="grade-row">
               <span>OFF {aw_off_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{aw_off_g}%;background:#EF4444;"></span></span>
               <span>DEF {aw_def_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{aw_def_g}%;background:#93C5FD;"></span></span>
@@ -2556,13 +2642,13 @@ def render_option_b_glance_html(
         <div class="team-box home">
           <div>
             <div class="tname">{html.escape(hm_name)}</div>
-            <div class="tsub">{html.escape(hm_rec)} &middot; {html.escape(hm_qb)} ({hm_ttt:.2f}s)</div>
+            <div class="tsub">{html.escape(hm_rec)} &middot; {html.escape(hm_qb)} ({hm_ttt_txt})</div>
             <div class="grade-row" style="justify-content:flex-end;">
               <span>OFF {hm_off_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{hm_off_g}%;background:#EF4444;"></span></span>
               <span>DEF {hm_def_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{hm_def_g}%;background:#93C5FD;"></span></span>
             </div>
           </div>
-          <div class="badge" style="background:{hm_col};">{html.escape(hm)}</div>
+          {_render_team_badge(hm, hm_col, css_class="badge", tag="div")}
         </div>
       </div>
       <div class="five-sec">
@@ -2692,7 +2778,7 @@ def render_option_b_glance_html(
         </div>
         <div class="g-body">
           Target separation vs 2.8y NFL average.<br/>
-          <b>Drops:</b> {html.escape(aw)} {aw_drop:.1f}% vs {html.escape(hm)} {hm_drop:.1f}% &middot; <b>Release:</b> {aw_ttt:.2f}s vs {hm_ttt:.2f}s
+          <b>Drops:</b> {html.escape(aw)} {aw_drop:.1f}% vs {html.escape(hm)} {hm_drop:.1f}% &middot; <b>Release:</b> {aw_ttt_txt} vs {hm_ttt_txt}
         </div>
       </div>
     </div>
@@ -2912,6 +2998,16 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     font-weight: 800;
     color: #FFFFFF;
   }}
+  .team-badge.has-logo {{
+    width: 56px;
+    min-width: 56px;
+    height: 56px;
+    padding: 4px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 70%, #E2E8F0 100%);
+    overflow: hidden;
+  }}
+  .badge-logo {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
   .sb-name {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
     font-size: 28px;
@@ -3037,7 +3133,7 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     </div>
     <div class="scorebug">
       <div class="sb-side">
-        <span class="team-badge" style="background:{aw_col}">{html.escape(aw)}</span>
+        {_render_team_badge(aw, aw_col, css_class="team-badge", tag="span")}
         <div>
           <div class="sb-name">{html.escape(aw_name)}</div>
           <div class="sb-rec">{html.escape(_normalize_record(pkt['away_record']))} &middot; Off {pkt['away_off_grade']} / Def {pkt['away_def_grade']}</div>
@@ -3052,7 +3148,7 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
           <div class="sb-name">{html.escape(hm_name)}</div>
           <div class="sb-rec">{html.escape(_normalize_record(pkt['home_record']))} &middot; Off {pkt['home_off_grade']} / Def {pkt['home_def_grade']}</div>
         </div>
-        <span class="team-badge" style="background:{hm_col}">{html.escape(hm)}</span>
+        {_render_team_badge(hm, hm_col, css_class="team-badge", tag="span")}
       </div>
     </div>
   </div>

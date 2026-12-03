@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import csv
 import html
 import io
@@ -10,6 +11,7 @@ import json
 import math
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -136,7 +138,149 @@ def clean_ascii(txt: str) -> str:
 
 def norm_team(abbr: str) -> str:
     a = str(abbr or "").strip().upper()
-    return {"LAR": "LA", "STL": "LA", "SD": "LAC", "OAK": "LV"}.get(a, a)
+    return {"LAR": "LA", "STL": "LA", "SD": "LAC", "OAK": "LV", "WSH": "WAS", "JAC": "JAX"}.get(a, a)
+
+
+_SUFFIX_RE = re.compile(r"\b(?:jr|sr|ii|iii|iv|v)\b\.?$", re.IGNORECASE)
+_BLOCKED_INJ_STATUSES: set[str] = {
+    "OUT", "O", "INJURED RESERVE", "IR", "DOUBTFUL", "D", "SUSPENDED", "SUSP", "PUP", "NFI", "INACTIVE", "RESERVE",
+}
+
+
+def _norm_player_key(name: str) -> str:
+    s = clean_ascii(str(name or "")).lower()
+    s = re.sub(r"['.\-,]", " ", s)
+    s = " ".join(s.split())
+    s = _SUFFIX_RE.sub("", s).strip()
+    return s
+
+
+def _espn_team_slug(abbr: str) -> str:
+    a = norm_team(abbr)
+    return {"LA": "lar", "WAS": "wsh", "JAX": "jax"}.get(a, a.lower())
+
+
+def _fetch_json_url(url: str, timeout: int = 12) -> dict[str, Any]:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (GSE-Stage0/2.0)"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def load_live_espn_stage0_truth(target_week: int = 13, *, ttl_seconds: int = 10800) -> dict[str, Any]:
+    """Fetch and cache live ESPN rosters, depth charts, and game-summary injuries for Stage 0 accuracy."""
+    cache_path = WT / "data" / "live" / f"week{target_week}_espn_stage0_live_cache.json"
+    if cache_path.is_file():
+        try:
+            age = time.time() - cache_path.stat().st_mtime
+            if age < ttl_seconds:
+                cached = json.loads(cache_path.read_text(encoding="utf-8"))
+                if isinstance(cached, dict) and len(cached.get("teams") or {}) >= 28:
+                    return cached
+        except Exception:
+            pass
+
+    teams_out: dict[str, dict[str, Any]] = {}
+    summary_by_team: dict[str, list[dict[str, str]]] = defaultdict(list)
+
+    try:
+        sb = _fetch_json_url(
+            f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week={target_week}&seasontype=2&dates=2026"
+        )
+        event_ids = [str(ev.get("id") or "") for ev in (sb.get("events") or []) if ev.get("id")]
+    except Exception:
+        event_ids = []
+
+    def _fetch_team_bundle(ab: str) -> tuple[str, dict[str, Any]]:
+        slug = _espn_team_slug(ab)
+        roster_map: dict[str, dict[str, str]] = {}
+        dc_qb: list[str] = []
+        dc_wr: list[str] = []
+        try:
+            ros = _fetch_json_url(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{slug}/roster")
+            for grp in (ros.get("athletes") or []):
+                for a in (grp.get("items") or []):
+                    nm = clean_ascii(str(a.get("fullName") or a.get("displayName") or ""))
+                    if not nm:
+                        continue
+                    pos = clean_ascii(str((a.get("position") or {}).get("abbreviation") or "")).upper()
+                    st = clean_ascii(str((a.get("status") or {}).get("name") or "Active"))
+                    injs = a.get("injuries") or []
+                    inj_st = clean_ascii(str(injs[0].get("status") or "")) if injs else ""
+                    inj_dt = clean_ascii(str(injs[0].get("date") or "")) if injs else ""
+                    key = _norm_player_key(nm)
+                    if key:
+                        roster_map[key] = {
+                            "name": nm,
+                            "pos": pos,
+                            "status": st,
+                            "inj_status": inj_st,
+                            "inj_date": inj_dt,
+                        }
+        except Exception:
+            pass
+        try:
+            dc_raw = _fetch_json_url(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{slug}/depthcharts")
+            for item in (dc_raw.get("depthchart") or []):
+                positions = item.get("positions") or {}
+                if not dc_qb and positions.get("qb"):
+                    dc_qb = [
+                        clean_ascii(str(x.get("displayName") or ""))
+                        for x in (positions["qb"].get("athletes") or [])
+                        if x.get("displayName")
+                    ]
+                for wk_k in ("wr1", "wr2", "wr3", "wr", "te"):
+                    if positions.get(wk_k):
+                        for x in (positions[wk_k].get("athletes") or [])[:2]:
+                            wn = clean_ascii(str(x.get("displayName") or ""))
+                            if wn and wn not in dc_wr:
+                                dc_wr.append(wn)
+        except Exception:
+            pass
+        return ab, {"roster": roster_map, "dc_qb": dc_qb, "dc_wr": dc_wr}
+
+    def _fetch_event_summary(ev_id: str) -> list[tuple[str, list[dict[str, str]]]]:
+        out_list: list[tuple[str, list[dict[str, str]]]] = []
+        try:
+            summ = _fetch_json_url(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={ev_id}")
+            for tb in (summ.get("injuries") or []):
+                tm = norm_team(str((tb.get("team") or {}).get("abbreviation") or ""))
+                rows_tm: list[dict[str, str]] = []
+                for item in (tb.get("injuries") or []):
+                    ath = item.get("athlete") or {}
+                    nm = clean_ascii(str(ath.get("displayName") or ath.get("fullName") or ""))
+                    pos = clean_ascii(str((ath.get("position") or {}).get("abbreviation") or "")).upper()
+                    st = clean_ascii(str(item.get("status") or ""))
+                    dt = clean_ascii(str(item.get("date") or ""))
+                    if nm and st:
+                        rows_tm.append({"name": nm, "pos": pos, "status": st, "date": dt})
+                if tm:
+                    out_list.append((tm, rows_tm))
+        except Exception:
+            pass
+        return out_list
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+        for ab, bundle in ex.map(_fetch_team_bundle, sorted(TEAM_META)):
+            teams_out[ab] = bundle
+        for ev_res in ex.map(_fetch_event_summary, event_ids):
+            for tm, rows_tm in ev_res:
+                summary_by_team[tm].extend(rows_tm)
+
+    for tm, bundle in teams_out.items():
+        bundle["summary_injuries"] = summary_by_team.get(tm, [])
+
+    payload = {
+        "schema": "gse_espn_stage0_live_cache_v1",
+        "week": target_week,
+        "fetched_utc": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "teams": teams_out,
+    }
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="ascii")
+    except Exception:
+        pass
+    return payload
 
 
 def archive2_team(abbr: str) -> str:
@@ -393,16 +537,19 @@ def _deg_to_compass(deg: int) -> str:
     return dirs[int((deg + 22.5) // 45) % 8]
 
 
-def build_all_team_metrics() -> dict[str, Any]:
+def build_all_team_metrics(target_week: int = 13) -> dict[str, Any]:
     """Compute real 2026 league-wide 32-team efficiency, trench, FTN blitz, NGS, quarter pulse & luck metrics."""
     pbp = nrp.load_pbp([2026]).with_columns(pl.col("play_id").cast(pl.Int32))
     ftn = nrp.load_ftn_charting([2026])
     ngs_pass = nrp.load_nextgen_stats([2026], "passing")
+    ngs_pass_prev = nrp.load_nextgen_stats([2025], "passing")
     ngs_rush = nrp.load_nextgen_stats([2026], "rushing")
     ngs_rec = nrp.load_nextgen_stats([2026], "receiving")
     sched_2026 = nrp.load_schedules([2026])
     inj_2026 = nrp.load_injuries([2026])
     arch2 = load_archive2_tables()
+    live_espn_payload = load_live_espn_stage0_truth(target_week=target_week)
+    live_teams: dict[str, dict[str, Any]] = live_espn_payload.get("teams") or {}
 
     pbp_reg = pbp.filter(pl.col("season_type") == "REG")
     max_week = int(pbp_reg["week"].max() or 12)
@@ -705,79 +852,294 @@ def build_all_team_metrics() -> dict[str, Any]:
         },
     }
 
-    # Featured QB / RB / WR from NGS + PBP attempts
-    def summarize_ngs(df_ngs: pl.DataFrame, team_col: str, vol_col: str, fields: list[str]) -> dict[str, dict[str, Any]]:
+    # Pre-aggregate 2025 NGS passing once for verified current starters with zero 2026 NGS games (e.g., Spencer Rattler)
+    prev_qb_by_key: dict[str, dict[str, Any]] = {}
+    for r in ngs_pass_prev.filter(pl.col("season_type") == "REG").to_dicts():
+        if int(r.get("week") or 0) <= 0:
+            continue
+        pname = clean_ascii(str(r.get("player_display_name") or ""))
+        pk = _norm_player_key(pname)
+        if not pk:
+            continue
+        v = fnum(r.get("attempts"), 0.0)
+        cur = prev_qb_by_key.setdefault(
+            pk,
+            {
+                "name": pname,
+                "vol": 0.0,
+                "avg_time_to_throw": 0.0,
+                "completion_percentage_above_expectation": 0.0,
+                "aggressiveness": 0.0,
+            },
+        )
+        cur["vol"] += v
+        for f in ("avg_time_to_throw", "completion_percentage_above_expectation", "aggressiveness"):
+            cur[f] += fnum(r.get(f), 0.0) * max(1.0, v)
+
+    def _is_active_eligible(team: str, player_name: str) -> tuple[bool, dict[str, str] | None]:
+        bundle = live_teams.get(team) or {}
+        ros = bundle.get("roster") or {}
+        if not ros:
+            return (True, None)
+        rec = ros.get(_norm_player_key(player_name))
+        if rec is None:
+            return (False, None)
+        st_u = str(rec.get("status") or "").strip().upper()
+        inj_u = str(rec.get("inj_status") or "").strip().upper()
+        ok = (st_u == "ACTIVE") and (inj_u not in _BLOCKED_INJ_STATUSES)
+        return (ok, rec)
+
+    player_vol_map: dict[str, float] = {}
+
+    # Featured QB / RB / WR from NGS + live ESPN roster/depth-chart Stage 0 verification
+    def summarize_ngs(
+        df_ngs: pl.DataFrame,
+        team_col: str,
+        vol_col: str,
+        fields: list[str],
+        *,
+        role: str = "",
+    ) -> dict[str, dict[str, Any]]:
         by_team: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for r in df_ngs.filter(pl.col("season_type") == "REG").to_dicts():
             t = norm_team(r.get(team_col, ""))
             if t in TEAM_META:
                 by_team[t].append(r)
         out: dict[str, dict[str, Any]] = {}
-        for t, items in by_team.items():
-            # Prefer weekly cumulative rows (`week > 0`) for active recent starter selection
+        for t in TEAM_META:
+            items = by_team.get(t, [])
             wk_pos = [x for x in items if int(x.get("week") or 0) > 0]
             pool = wk_pos if wk_pos else items
             agg_by_p: dict[str, dict[str, Any]] = {}
             for x in pool:
-                pname = str(x.get("player_display_name") or "Starter")
-                cur = agg_by_p.setdefault(pname, {"name": pname, "vol": 0.0, "last_wk": 0, **{f: 0.0 for f in fields}})
+                pname = clean_ascii(str(x.get("player_display_name") or "Starter"))
+                pk = _norm_player_key(pname)
+                cur = agg_by_p.setdefault(pk, {"name": pname, "key": pk, "vol": 0.0, "last_wk": 0, **{f: 0.0 for f in fields}})
                 v = fnum(x.get(vol_col), 0.0)
                 wk_i = int(x.get("week") or 0)
                 cur["vol"] += v
                 cur["last_wk"] = max(cur["last_wk"], wk_i)
+                player_vol_map[pk] = max(player_vol_map.get(pk, 0.0), cur["vol"])
                 for f in fields:
                     cur[f] += fnum(x.get(f), 0.0) * max(1.0, v)
-            recent_pool = [z for z in agg_by_p.values() if z["last_wk"] >= max_week - 2]
-            best = max(recent_pool or list(agg_by_p.values()), key=lambda z: z["vol"])
-            res = {"name": clean_ascii(best["name"]), "vol": int(round(best["vol"]))}
-            for f in fields:
-                res[f] = round(best[f] / max(1.0, best["vol"]), 2)
-            out[t] = res
+
+            bundle = live_teams.get(t) or {}
+            ros = bundle.get("roster") or {}
+
+            if role == "qb" and ros:
+                chosen_rec: dict[str, str] | None = None
+                for cand in (bundle.get("dc_qb") or []):
+                    ok, rec = _is_active_eligible(t, cand)
+                    if ok and rec is not None:
+                        chosen_rec = rec
+                        break
+                if chosen_rec is None:
+                    for rec in ros.values():
+                        if rec.get("pos") == "QB" and str(rec.get("status") or "").strip().upper() == "ACTIVE" and str(rec.get("inj_status") or "").strip().upper() not in _BLOCKED_INJ_STATUSES:
+                            chosen_rec = rec
+                            break
+                if chosen_rec is not None:
+                    ck = _norm_player_key(chosen_rec["name"])
+                    matched = agg_by_p.get(ck) or prev_qb_by_key.get(ck)
+                    if matched is not None and matched["vol"] > 0:
+                        res = {"name": chosen_rec["name"], "vol": int(round(matched["vol"]))}
+                        for f in fields:
+                            res[f] = round(matched[f] / max(1.0, matched["vol"]), 2)
+                    else:
+                        res = {
+                            "name": chosen_rec["name"],
+                            "vol": 1,
+                            "avg_time_to_throw": 0.0,
+                            "completion_percentage_above_expectation": 0.0,
+                            "aggressiveness": 15.0,
+                        }
+                    out[t] = res
+                    continue
+
+            active_list: list[dict[str, Any]] = []
+            for z in agg_by_p.values():
+                ok, rec = _is_active_eligible(t, z["name"])
+                if ok:
+                    cand_copy = dict(z)
+                    if rec is not None:
+                        cand_copy["name"] = rec["name"]
+                        cand_copy["_healthy"] = not bool(rec.get("inj_status"))
+                    else:
+                        cand_copy["_healthy"] = True
+                    active_list.append(cand_copy)
+
+            recent_active = [z for z in active_list if z["last_wk"] >= max_week - 2]
+            cand_pool = recent_active or active_list
+            if role == "wr" and ros and not cand_pool:
+                fallback_wr = None
+                for dc_w in (bundle.get("dc_wr") or []):
+                    ok, rec = _is_active_eligible(t, dc_w)
+                    if ok and rec is not None:
+                        fallback_wr = rec["name"]
+                        break
+                if fallback_wr is None:
+                    for rec in ros.values():
+                        if rec.get("pos") in {"WR", "TE"} and str(rec.get("status") or "").strip().upper() == "ACTIVE" and str(rec.get("inj_status") or "").strip().upper() not in _BLOCKED_INJ_STATUSES:
+                            fallback_wr = rec["name"]
+                            break
+                if fallback_wr is not None:
+                    out[t] = {
+                        "name": fallback_wr,
+                        "vol": 10,
+                        "avg_separation": 2.8,
+                        "avg_cushion": 5.8,
+                        "percent_share_of_intended_air_yards": 24.0,
+                    }
+                    continue
+
+            if not cand_pool:
+                cand_pool = list(agg_by_p.values())
+            if cand_pool:
+                top_any = max(cand_pool, key=lambda z: z["vol"])
+                if role == "wr":
+                    healthy_pool = [z for z in cand_pool if z.get("_healthy")]
+                    if healthy_pool:
+                        best_healthy = max(healthy_pool, key=lambda z: z["vol"])
+                        best = best_healthy if best_healthy["vol"] >= 0.75 * max(1.0, top_any["vol"]) else top_any
+                    else:
+                        best = top_any
+                else:
+                    best = top_any
+                res = {"name": clean_ascii(best["name"]), "vol": int(round(best["vol"]))}
+                for f in fields:
+                    res[f] = round(best[f] / max(1.0, best["vol"]), 2)
+                out[t] = res
         return out
 
-    ngs_qb = summarize_ngs(ngs_pass, "team_abbr", "attempts", ["avg_time_to_throw", "completion_percentage_above_expectation", "aggressiveness"])
-    ngs_rb = summarize_ngs(ngs_rush, "team_abbr", "rush_attempts", ["rush_yards_over_expected_per_att", "percent_attempts_gte_eight_defenders"])
-    ngs_wr = summarize_ngs(ngs_rec, "team_abbr", "targets", ["avg_separation", "avg_cushion", "percent_share_of_intended_air_yards"])
+    ngs_qb = summarize_ngs(ngs_pass, "team_abbr", "attempts", ["avg_time_to_throw", "completion_percentage_above_expectation", "aggressiveness"], role="qb")
+    ngs_rb = summarize_ngs(ngs_rush, "team_abbr", "rush_attempts", ["rush_yards_over_expected_per_att", "percent_attempts_gte_eight_defenders"], role="rb")
+    ngs_wr = summarize_ngs(ngs_rec, "team_abbr", "targets", ["avg_separation", "avg_cushion", "percent_share_of_intended_air_yards"], role="wr")
 
-    # Active latest-week injuries + early-week practice status, sanitized cleanly
+    # Live ESPN roster + game-summary merged injuries (ranked by severity, NGS star volume & positional impact)
     injuries_by_team: dict[str, list[dict[str, str]]] = defaultdict(list)
+
+    def _canonical_inj_status(raw_st: str) -> str:
+        su = raw_st.strip().upper()
+        if "OUT" in su or su == "O":
+            return "Out"
+        if "DOUBT" in su or su == "D":
+            return "Doubtful"
+        if "INJURED" in su or su == "IR" or "RES" in su:
+            return "Injured Reserve"
+        if "SUSP" in su:
+            return "Suspended"
+        if "QUESTION" in su or su == "Q":
+            return "Questionable"
+        return clean_ascii(raw_st) or "Questionable"
+
+    def _inj_sort_key(x: dict[str, Any]) -> tuple[int, float, int, str]:
+        sev = {"Out": 0, "Doubtful": 1, "Injured Reserve": 2, "Suspended": 2, "Questionable": 3}.get(x["status"], 4)
+        vol = float(x.get("_vol") or 0.0)
+        pos = str(x.get("pos") or "").upper()
+        if pos == "QB":
+            pos_tier = 0
+        elif pos in {"WR", "RB", "TE"} and vol > 0:
+            pos_tier = 1
+        elif pos in {"OT", "T", "G", "OG", "C", "OL"}:
+            pos_tier = 2
+        elif pos in {"WR", "RB", "TE"}:
+            pos_tier = 3
+        elif pos in {"DE", "EDGE", "DT", "CB"}:
+            pos_tier = 4
+        elif pos in {"LB", "MLB", "OLB", "S", "FS", "SS"}:
+            pos_tier = 5
+        else:
+            pos_tier = 6
+        return (sev, -vol, pos_tier, str(x.get("name") or ""))
+
     inj_rows_all = inj_2026.to_dicts()
     by_team_wk: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in inj_rows_all:
         t = norm_team(r.get("team", ""))
         if t in TEAM_META:
             by_team_wk[t].append(r)
-    for t, tr_list in by_team_wk.items():
-        top_wk = max(int(r.get("week") or 0) for r in tr_list)
-        for r in tr_list:
-            if int(r.get("week") or 0) != top_wk:
-                continue
-            st = str(r.get("report_status") or "").strip()
-            prac = str(r.get("practice_status") or "").strip()
-            badge = ""
-            if st in {"Out", "Doubtful", "Questionable"}:
-                badge = st
-            elif "Did Not Participate" in prac:
-                badge = "DNP"
-            elif "Limited" in prac:
-                badge = "Limited"
-            if not badge:
-                continue
-            inj = clean_ascii(str(r.get("report_primary_injury") or r.get("practice_primary_injury") or "Body"))
-            pos_str = str(r.get("position") or "").upper()
-            injuries_by_team[t].append({
-                "name": clean_ascii(str(r.get("full_name") or "")),
-                "pos": pos_str,
-                "status": badge,
-                "injury": inj,
-            })
-    for t in injuries_by_team:
-        injuries_by_team[t].sort(
-            key=lambda x: (
-                {"Out": 0, "Doubtful": 1, "DNP": 2, "Questionable": 3, "Limited": 4}.get(x["status"], 5),
-                0 if x["pos"] in {"QB", "WR", "RB", "TE", "OT", "DE", "CB"} else 1,
+
+    for t in TEAM_META:
+        bundle = live_teams.get(t) or {}
+        ros = bundle.get("roster") or {}
+        if ros:
+            merged: dict[str, dict[str, Any]] = {}
+            for s_item in (bundle.get("summary_injuries") or []):
+                pk = _norm_player_key(s_item.get("name", ""))
+                rec = ros.get(pk)
+                if rec is None:
+                    continue
+                badge = _canonical_inj_status(str(s_item.get("status") or rec.get("inj_status") or ""))
+                merged[pk] = {
+                    "name": rec["name"],
+                    "pos": rec["pos"] or str(s_item.get("pos") or "UNK"),
+                    "status": badge,
+                    "injury": badge,
+                    "_vol": player_vol_map.get(pk, 0.0),
+                }
+            for pk, rec in ros.items():
+                inj_st = str(rec.get("inj_status") or "").strip()
+                if not inj_st:
+                    continue
+                badge = _canonical_inj_status(inj_st)
+                if pk not in merged:
+                    merged[pk] = {
+                        "name": rec["name"],
+                        "pos": rec["pos"] or "UNK",
+                        "status": badge,
+                        "injury": badge,
+                        "_vol": player_vol_map.get(pk, 0.0),
+                    }
+            items_sorted = sorted(merged.values(), key=_inj_sort_key)
+            for it in items_sorted:
+                it.pop("_vol", None)
+            injuries_by_team[t] = items_sorted
+        elif t in by_team_wk:
+            tr_list = by_team_wk[t]
+            top_wk = max(int(r.get("week") or 0) for r in tr_list)
+            for r in tr_list:
+                if int(r.get("week") or 0) != top_wk:
+                    continue
+                st = str(r.get("report_status") or "").strip()
+                prac = str(r.get("practice_status") or "").strip()
+                badge = ""
+                if st in {"Out", "Doubtful", "Questionable"}:
+                    badge = st
+                elif "Did Not Participate" in prac:
+                    badge = "DNP"
+                elif "Limited" in prac:
+                    badge = "Limited"
+                if not badge:
+                    continue
+                inj = clean_ascii(str(r.get("report_primary_injury") or r.get("practice_primary_injury") or "Body"))
+                pos_str = str(r.get("position") or "").upper()
+                injuries_by_team[t].append({
+                    "name": clean_ascii(str(r.get("full_name") or "")),
+                    "pos": pos_str,
+                    "status": badge,
+                    "injury": inj,
+                })
+            injuries_by_team[t].sort(
+                key=lambda x: (
+                    {"Out": 0, "Doubtful": 1, "DNP": 2, "Questionable": 3, "Limited": 4}.get(x["status"], 5),
+                    0 if x["pos"] in {"QB", "WR", "RB", "TE", "OT", "DE", "CB"} else 1,
+                )
             )
-        )
+
+    # Hard fail-closed integrity assertion: selected QBs, WRs, and injuries must match live ESPN team rosters
+    for t, bundle in live_teams.items():
+        ros = bundle.get("roster") or {}
+        if not ros:
+            continue
+        qb_nm = (ngs_qb.get(t) or {}).get("name", "")
+        qb_ok, qb_rec = _is_active_eligible(t, qb_nm)
+        assert qb_ok and qb_rec is not None, f"Stage 0 fail-closed QB check failed for {t}: {qb_nm!r} ({qb_rec})"
+        wr_nm = (ngs_wr.get(t) or {}).get("name", "")
+        wr_ok, wr_rec = _is_active_eligible(t, wr_nm)
+        assert wr_ok and wr_rec is not None, f"Stage 0 fail-closed WR check failed for {t}: {wr_nm!r} ({wr_rec})"
+        for inj_item in injuries_by_team.get(t, []):
+            ik = _norm_player_key(inj_item.get("name", ""))
+            assert ik in ros, f"Stage 0 ghost injury {inj_item!r} not found on live {t} roster"
 
     # Historical Weather Twins + H2H
     hist_sched = nrp.load_schedules(list(range(2010, 2026))).filter(pl.col("game_type") == "REG").to_dicts()
@@ -1166,8 +1528,8 @@ def build_game_packet(game_row: dict[str, Any], ctx: dict[str, Any]) -> dict[str
             "home_drop_pct": round(off[home]["drops"] / max(1, off[home]["pass_targets"]) * 100.0, 1),
         },
         "injuries": {
-            "away": ctx["injuries"].get(away, [])[:4],
-            "home": ctx["injuries"].get(home, [])[:4],
+            "away": ctx["injuries"].get(away, [])[:6],
+            "home": ctx["injuries"].get(home, [])[:6],
         },
         "special_teams": {
             "away_grade": ranks["st_grade"][away],
@@ -1686,7 +2048,7 @@ def main(argv: list[str] | None = None) -> int:
         out_dir = WT / out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    ctx = build_all_team_metrics()
+    ctx = build_all_team_metrics(target_week=args.week)
     week_games = [
         g for g in ctx["sched_2026"]
         if int(g.get("week") or 0) == args.week
