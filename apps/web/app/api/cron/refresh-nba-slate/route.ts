@@ -95,6 +95,8 @@ export async function GET(request: Request): Promise<NextResponse> {
   const stage0 = readJsonSafe("data/nba/stage0_truth_latest.json");
   const workflow = readJsonSafe("data/engine/nba/nba_connected_workflow_latest_summary.json");
   const pretipoffGate = readJsonSafe("data/engine/nba/nba_pretipoff_gate_latest.json");
+  const modelHealth = readJsonSafe("data/calibration/nba_model_health.json");
+  const phase2Fusion = readJsonSafe("data/calibration/nba_phase2_distillation_and_fusion_report.json");
 
   const stage0Summary = {
     present: stage0 !== null,
@@ -131,7 +133,7 @@ export async function GET(request: Request): Promise<NextResponse> {
   // historical OOS and live Pinnacle 487 n >= 150 closing-line paper sample pass.
   const tierBStatus = {
     readinessTier: asString(workflow?.["readiness_tier"]) ?? TIER_B_LABEL,
-    publishOfficialPicksAllowed: tierAUnlocked ? Boolean(workflow?.["publish_official_picks_allowed"]) : false,
+    publishOfficialPicksAllowed: false,
     paperLedgerOnly: tierAUnlocked ? Boolean(workflow?.["paper_ledger_only"]) : true,
     historicalOosPassed,
     livePinnacle487PaperN: livePaperN,
@@ -151,6 +153,30 @@ export async function GET(request: Request): Promise<NextResponse> {
     stage0ReceiptSha256: asString(workflow?.["stage0_receipt_sha256"]),
     pretipoffGatePresent: pretipoffGate !== null,
     pretipoffGatePassed: pretipoffGate?.["gate_passed"] === true,
+  };
+
+  const healthPromo =
+    modelHealth?.["promotion_gate"] && typeof modelHealth["promotion_gate"] === "object"
+      ? (modelHealth["promotion_gate"] as Record<string, unknown>)
+      : null;
+  const fusionTarget =
+    phase2Fusion?.["target_check"] && typeof phase2Fusion["target_check"] === "object"
+      ? (phase2Fusion["target_check"] as Record<string, unknown>)
+      : null;
+
+  const phase2Pinnacle487 = {
+    closingCaptureWindowMinutes: [1, 15],
+    priorityPropMarkets: ["PTS", "REB"],
+    supportedGameMarkets: ["moneyline", "spread", "total"],
+    freeFirstSettlementUtc: "07:25",
+    captureActiveForPhase: phase === "live",
+    settlementActiveForPhase: phase === "settle",
+    modelHealthPresent: modelHealth !== null,
+    phase2ReportPresent: phase2Fusion !== null,
+    walkforwardFusedBrierMl: asNumber(healthPromo?.["walkforward_fused_brier_ml"]),
+    walkforwardMarketBrierMl: asNumber(healthPromo?.["walkforward_market_brier_ml"]),
+    moneylineTargetPassed: fusionTarget?.["moneyline_target_passed"] === true,
+    allNbaFusedBeatsMarket: fusionTarget?.["all_nba_fused_beats_market"] === true,
   };
 
   let neonStatus: {
@@ -225,6 +251,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     stage0: stage0Summary,
     workflow: workflowReadiness,
     tierBGate: tierBStatus,
+    phase2Pinnacle487,
     neon: neonStatus,
   });
 }

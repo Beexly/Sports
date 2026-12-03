@@ -1,0 +1,497 @@
+#!/usr/bin/env python3
+"""
+intelligence/nba/calibration/nba_closing_line_distillation_and_fusion.py
+
+NBA Phase-2 Closing-Line Distillation & Offset-Logit Walk-Forward Fusion.
+
+Doctrines enforced:
+  - Strict causal expanding-window walk-forward CV (zero future-to-past lookahead).
+  - Offset-logit fusion: p_fused = sigmoid(logit(p_market) + weight * delta_logit).
+  - Closing-line distillation residual modeling on top of devigged market fair prob.
+  - Pure 7-bit ASCII ONLY.
+  - Strictly TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING (publish_official_picks_allowed=False)
+    until live Pinnacle 487 closing-line paper sample clears n >= 150 (REB & PTS priority),
+    brier < market, mean_clv > 0, and Walsh-Joshi 2-branch pass.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import json
+import math
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_TRAIN_DEVIG_CANDIDATES = (
+    REPO_ROOT / "data" / "calibration" / "train_devig.jsonl",
+    REPO_ROOT / "intelligence" / "intel_plus_2026_11_27" / "engines" / "train_devig.jsonl",
+)
+DEFAULT_FUSION_REPORT_PATH = (
+    REPO_ROOT / "data" / "calibration" / "nba_phase2_distillation_and_fusion_report.json"
+)
+DEFAULT_MODEL_HEALTH_PATH = REPO_ROOT / "data" / "calibration" / "nba_model_health.json"
+
+TIER_B_LABEL = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING"
+MIN_LIVE_PINNACLE_487_PAPER_N = 150
+PROB_EPS = 1e-6
+
+
+def _clip_prob(p: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
+    if np.ndim(p) == 0:
+        return float(min(max(float(p), PROB_EPS), 1.0 - PROB_EPS))
+    return np.clip(np.asarray(p, dtype=np.float64), PROB_EPS, 1.0 - PROB_EPS)
+
+
+def _logit(p: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
+    pc = _clip_prob(p)
+    if np.ndim(pc) == 0:
+        pf = float(pc)
+        return float(math.log(pf / (1.0 - pf)))
+    arr = np.asarray(pc, dtype=np.float64)
+    return np.log(arr / (1.0 - arr))
+
+
+def _sigmoid(z: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
+    if np.ndim(z) == 0:
+        zc = min(max(float(z), -30.0), 30.0)
+        return float(1.0 / (1.0 + math.exp(-zc)))
+    arr = np.clip(np.asarray(z, dtype=np.float64), -30.0, 30.0)
+    return 1.0 / (1.0 + np.exp(-arr))
+
+
+def offset_logit_fuse(
+    p_market: Union[float, Sequence[float], np.ndarray],
+    delta_logit: Union[float, Sequence[float], np.ndarray],
+    weight: float = 1.0,
+) -> Union[float, np.ndarray]:
+    """
+    Fuse market fair probability with a residual log-odds shift:
+      p_fused = sigmoid(logit(clip(p_market)) + weight * delta_logit)
+
+    Supports both scalar floats and vector/array inputs.
+    """
+    w = float(weight)
+    if not math.isfinite(w):
+        raise ValueError("weight must be finite")
+    if np.ndim(p_market) == 0 and np.ndim(delta_logit) == 0:
+        pm = float(p_market)
+        dl = float(delta_logit)
+        if not (math.isfinite(pm) and math.isfinite(dl)):
+            raise ValueError("p_market and delta_logit must be finite")
+        return float(_sigmoid(float(_logit(pm)) + w * dl))
+    pm_arr = np.asarray(p_market, dtype=np.float64)
+    dl_arr = np.asarray(delta_logit, dtype=np.float64)
+    if not (np.all(np.isfinite(pm_arr)) and np.all(np.isfinite(dl_arr))):
+        raise ValueError("p_market and delta_logit arrays must be finite")
+    return np.asarray(_sigmoid(np.asarray(_logit(pm_arr)) + w * dl_arr), dtype=np.float64)
+
+
+def resolve_train_devig_path(explicit_path: Optional[Union[str, Path]] = None) -> Path:
+    if explicit_path is not None:
+        p = Path(explicit_path)
+        if p.exists():
+            return p
+        raise FileNotFoundError(f"train_devig.jsonl not found at {p}")
+    for cand in DEFAULT_TRAIN_DEVIG_CANDIDATES:
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(
+        "train_devig.jsonl not found in data/calibration/ or intelligence/intel_plus_2026_11_27/engines/"
+    )
+
+
+def load_nba_devig_records(
+    path: Optional[Union[str, Path]] = None,
+    markets: Optional[Sequence[str]] = None,
+) -> List[Dict[str, Any]]:
+    resolved = resolve_train_devig_path(path)
+    allowed_markets = {str(m).strip().lower() for m in markets} if markets else None
+    records: List[Dict[str, Any]] = []
+    with resolved.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            s = line.strip()
+            if not s:
+                continue
+            row = json.loads(s)
+            if str(row.get("sport", "")).strip().lower() != "nba":
+                continue
+            mkt = str(row.get("market", "")).strip().lower()
+            if allowed_markets is not None and mkt not in allowed_markets:
+                continue
+            fair = float(row.get("fair", 0.5))
+            y = float(row.get("y", 0.0))
+            if not (math.isfinite(fair) and math.isfinite(y)):
+                continue
+            records.append(row)
+    records.sort(
+        key=lambda r: (
+            str(r.get("date", "")),
+            str(r.get("event", "")),
+            str(r.get("market", "")),
+            str(r.get("side", "")),
+        )
+    )
+    return records
+
+
+def _extract_distillation_features(row: Mapping[str, Any]) -> np.ndarray:
+    fair = float(_clip_prob(float(row.get("fair", 0.5))))
+    implied = float(_clip_prob(float(row.get("implied", fair))))
+    hold = float(row.get("hold", 0.0))
+    money_pct = float(row.get("money_pct", 50.0)) / 100.0
+    ticket_pct = float(row.get("ticket_pct", 50.0)) / 100.0
+    side = str(row.get("side", "")).strip().lower()
+    side_sign = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
+    return np.array(
+        [
+            float(_logit(fair)),
+            money_pct - fair,
+            money_pct - ticket_pct,
+            side_sign,
+            implied - fair,
+            hold,
+        ],
+        dtype=np.float64,
+    )
+
+
+def _fit_offset_ridge_logit(
+    X: np.ndarray,
+    y: np.ndarray,
+    offset_logit: np.ndarray,
+    l2_lambda: float,
+    max_iter: int = 20,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    mu = np.mean(X, axis=0)
+    sd = np.maximum(np.std(X, axis=0), 1e-6)
+    Xs = (X - mu) / sd
+    beta = np.zeros(Xs.shape[1], dtype=np.float64)
+    eye = np.eye(Xs.shape[1], dtype=np.float64)
+    lam = max(float(l2_lambda), 1e-4)
+
+    for _ in range(max_iter):
+        p_hat = np.asarray(_sigmoid(offset_logit + Xs @ beta), dtype=np.float64)
+        w = np.clip(p_hat * (1.0 - p_hat), 1e-4, 0.25)
+        grad = Xs.T @ (p_hat - y) + lam * beta
+        hess = (Xs.T * w) @ Xs + lam * eye
+        try:
+            step = np.linalg.solve(hess, grad)
+        except np.linalg.LinAlgError:
+            step = np.linalg.lstsq(hess, grad, rcond=None)[0]
+        beta = beta - step
+        if float(np.linalg.norm(step)) < 1e-6:
+            break
+    return beta, mu, sd
+
+
+def _compute_brier(probs: np.ndarray, y: np.ndarray) -> float:
+    return float(np.mean((probs - y) ** 2))
+
+
+def _compute_log_loss(probs: np.ndarray, y: np.ndarray) -> float:
+    pc = np.asarray(_clip_prob(probs), dtype=np.float64)
+    return float(-np.mean(y * np.log(pc) + (1.0 - y) * np.log(1.0 - pc)))
+
+
+def _compute_ece_10bin(probs: np.ndarray, y: np.ndarray) -> float:
+    n = len(probs)
+    if n == 0:
+        return 0.0
+    ece = 0.0
+    for b in range(10):
+        lo = b / 10.0
+        hi = (b + 1) / 10.0
+        if b == 9:
+            mask = (probs >= lo) & (probs <= hi)
+        else:
+            mask = (probs >= lo) & (probs < hi)
+        cnt = int(np.sum(mask))
+        if cnt == 0:
+            continue
+        ece += (cnt / n) * abs(float(np.mean(probs[mask])) - float(np.mean(y[mask])))
+    return float(ece)
+
+
+def _compute_walsh_joshi_occupancy(probs: np.ndarray, y: np.ndarray, n_bins: int = 20) -> Dict[str, Any]:
+    non_empty = 0
+    ece_pos = 0.0
+    ece_neg = 0.0
+    n = len(probs)
+    if n == 0:
+        return {
+            "n_samples": 0,
+            "n_bins": n_bins,
+            "non_empty_bins": 0,
+            "non_empty_bin_share": 0.0,
+            "classwise_ece": 0.0,
+            "occupancy_ok": False,
+        }
+    for b in range(n_bins):
+        lo = b / n_bins
+        hi = (b + 1) / n_bins
+        mask = (probs >= lo) & (probs <= hi if b == n_bins - 1 else probs < hi)
+        cnt = int(np.sum(mask))
+        if cnt > 0:
+            non_empty += 1
+            mean_p = float(np.mean(probs[mask]))
+            mean_y = float(np.mean(y[mask]))
+            ece_pos += (cnt / n) * abs(mean_p - mean_y)
+            ece_neg += (cnt / n) * abs((1.0 - mean_p) - (1.0 - mean_y))
+    share = non_empty / float(n_bins)
+    return {
+        "n_samples": int(n),
+        "n_bins": int(n_bins),
+        "non_empty_bins": int(non_empty),
+        "non_empty_bin_share": round(share, 4),
+        "classwise_ece": round(0.5 * (ece_pos + ece_neg), 6),
+        "occupancy_ok": share >= 0.70,
+    }
+
+
+def fit_nested_walkforward_fusion(
+    records: Sequence[Mapping[str, Any]],
+    min_train_dates: int = 8,
+    lambda_grid: Sequence[float] = (10.0, 25.0, 50.0, 100.0, 200.0),
+    weight_grid: Sequence[float] = (0.0, 0.25, 0.5, 0.75, 1.0),
+) -> Dict[str, Any]:
+    """
+    Strictly causal expanding-window walk-forward distillation & offset-logit fusion.
+
+    For each test date d_t (t >= min_train_dates):
+      - Outer train set: all records with date < d_t.
+      - Inner causal validation split: first 70% of train dates fit (beta, mu, sd)
+        across (lambda_grid x weight_grid); last 30% of train dates select best
+        (lambda, weight) minimizing Brier score.
+      - Refit on full outer train set (< d_t) with chosen lambda and predict d_t via
+        offset_logit_fuse(p_market, delta_logit, weight).
+    """
+    if not records:
+        raise ValueError("records must be non-empty")
+
+    sorted_rows = sorted(
+        records,
+        key=lambda r: (
+            str(r.get("date", "")),
+            str(r.get("event", "")),
+            str(r.get("market", "")),
+            str(r.get("side", "")),
+        ),
+    )
+    dates = sorted({str(r.get("date", "")) for r in sorted_rows if str(r.get("date", ""))})
+    if len(dates) <= min_train_dates:
+        raise ValueError(
+            f"Need more than min_train_dates={min_train_dates} distinct dates; got {len(dates)}"
+        )
+
+    oos_market_probs: List[float] = []
+    oos_fused_probs: List[float] = []
+    oos_y: List[float] = []
+    oos_delta_logits: List[float] = []
+    oos_markets: List[str] = []
+    selected_weights: List[float] = []
+    selected_lambdas: List[float] = []
+    fold_diagnostics: List[Dict[str, Any]] = []
+    monotonicity_violations = 0
+
+    for idx in range(min_train_dates, len(dates)):
+        test_date = dates[idx]
+        train_rows = [r for r in sorted_rows if str(r.get("date", "")) < test_date]
+        test_rows = [r for r in sorted_rows if str(r.get("date", "")) == test_date]
+        if not train_rows or not test_rows:
+            continue
+
+        max_train_date = max(str(r.get("date", "")) for r in train_rows)
+        if max_train_date >= test_date:
+            monotonicity_violations += 1
+
+        train_dates = sorted({str(r.get("date", "")) for r in train_rows})
+        split_idx = max(4, int(len(train_dates) * 0.7))
+        split_date = train_dates[min(split_idx, len(train_dates) - 1)]
+        inner_train = [r for r in train_rows if str(r.get("date", "")) < split_date]
+        inner_val = [r for r in train_rows if str(r.get("date", "")) >= split_date]
+
+        best_lam = float(lambda_grid[len(lambda_grid) // 2])
+        best_weight = 0.0
+        best_val_brier = float("inf")
+
+        if len(inner_train) >= 20 and len(inner_val) >= 8:
+            X_itr = np.vstack([_extract_distillation_features(r) for r in inner_train])
+            y_itr = np.array([float(r["y"]) for r in inner_train], dtype=np.float64)
+            o_itr = np.asarray(_logit(np.array([float(r["fair"]) for r in inner_train])), dtype=np.float64)
+
+            X_iva = np.vstack([_extract_distillation_features(r) for r in inner_val])
+            y_iva = np.array([float(r["y"]) for r in inner_val], dtype=np.float64)
+            p_iva = np.array([float(r["fair"]) for r in inner_val], dtype=np.float64)
+
+            for lam in lambda_grid:
+                beta, mu, sd = _fit_offset_ridge_logit(X_itr, y_itr, o_itr, float(lam))
+                dl_val = ((X_iva - mu) / sd) @ beta
+                for w in weight_grid:
+                    p_val = np.asarray(offset_logit_fuse(p_iva, dl_val, float(w)), dtype=np.float64)
+                    br = _compute_brier(p_val, y_iva)
+                    if br < best_val_brier:
+                        best_val_brier = br
+                        best_lam = float(lam)
+                        best_weight = float(w)
+
+        X_tr = np.vstack([_extract_distillation_features(r) for r in train_rows])
+        y_tr = np.array([float(r["y"]) for r in train_rows], dtype=np.float64)
+        o_tr = np.asarray(_logit(np.array([float(r["fair"]) for r in train_rows])), dtype=np.float64)
+        beta, mu, sd = _fit_offset_ridge_logit(X_tr, y_tr, o_tr, best_lam)
+
+        X_te = np.vstack([_extract_distillation_features(r) for r in test_rows])
+        p_te = np.array([float(r["fair"]) for r in test_rows], dtype=np.float64)
+        y_te = np.array([float(r["y"]) for r in test_rows], dtype=np.float64)
+        dl_te = ((X_te - mu) / sd) @ beta
+        p_fused_te = np.asarray(offset_logit_fuse(p_te, dl_te, best_weight), dtype=np.float64)
+
+        oos_market_probs.extend(p_te.tolist())
+        oos_fused_probs.extend(p_fused_te.tolist())
+        oos_y.extend(y_te.tolist())
+        oos_delta_logits.extend(dl_te.tolist())
+        oos_markets.extend(str(r.get("market", "")).strip().lower() for r in test_rows)
+        selected_weights.append(best_weight)
+        selected_lambdas.append(best_lam)
+        fold_diagnostics.append(
+            {
+                "test_date": test_date,
+                "train_n": len(train_rows),
+                "test_n": len(test_rows),
+                "selected_lambda": best_lam,
+                "selected_weight": best_weight,
+                "market_fair_brier": round(_compute_brier(p_te, y_te), 6),
+                "fused_brier": round(_compute_brier(p_fused_te, y_te), 6),
+            }
+        )
+
+    pm = np.array(oos_market_probs, dtype=np.float64)
+    pf = np.array(oos_fused_probs, dtype=np.float64)
+    ya = np.array(oos_y, dtype=np.float64)
+    dl_arr = np.array(oos_delta_logits, dtype=np.float64)
+
+    market_brier = _compute_brier(pm, ya)
+    fused_brier = _compute_brier(pf, ya)
+    market_ll = _compute_log_loss(pm, ya)
+    fused_ll = _compute_log_loss(pf, ya)
+
+    per_market: Dict[str, Any] = {}
+    for mkt in sorted(set(oos_markets)):
+        mask = np.array([m == mkt for m in oos_markets], dtype=bool)
+        if not np.any(mask):
+            continue
+        mb = _compute_brier(pm[mask], ya[mask])
+        fb = _compute_brier(pf[mask], ya[mask])
+        per_market[mkt] = {
+            "n": int(np.sum(mask)),
+            "market_fair_brier": round(mb, 6),
+            "fused_brier": round(fb, 6),
+            "brier_delta": round(fb - mb, 6),
+            "fused_beats_market": bool(fb < mb),
+        }
+
+    return {
+        "oos_n": int(len(ya)),
+        "dates_total": len(dates),
+        "oos_dates_evaluated": len(fold_diagnostics),
+        "min_train_dates": int(min_train_dates),
+        "strictly_causal": monotonicity_violations == 0,
+        "timestamp_monotonicity_violations": int(monotonicity_violations),
+        "market_fair_brier": round(market_brier, 6),
+        "fused_brier": round(fused_brier, 6),
+        "brier_improvement": round(market_brier - fused_brier, 6),
+        "fused_beats_market": bool(fused_brier < market_brier),
+        "market_fair_log_loss": round(market_ll, 6),
+        "fused_log_loss": round(fused_ll, 6),
+        "market_ece_10bin": round(_compute_ece_10bin(pm, ya), 6),
+        "fused_ece_10bin": round(_compute_ece_10bin(pf, ya), 6),
+        "mean_selected_weight": round(float(np.mean(selected_weights)), 4),
+        "mean_selected_lambda": round(float(np.mean(selected_lambdas)), 2),
+        "mean_abs_delta_logit": round(float(np.mean(np.abs(dl_arr))), 6),
+        "walsh_joshi_occupancy": _compute_walsh_joshi_occupancy(pf, ya),
+        "per_market": per_market,
+        "folds": fold_diagnostics,
+    }
+
+
+def run_phase2_distillation_and_fusion_proof(
+    train_devig_path: Optional[Union[str, Path]] = None,
+    report_out_path: Optional[Union[str, Path]] = None,
+    health_out_path: Optional[Union[str, Path]] = None,
+    write_outputs: bool = True,
+) -> Dict[str, Any]:
+    resolved_src = resolve_train_devig_path(train_devig_path)
+    all_nba = load_nba_devig_records(resolved_src)
+    ml_nba = load_nba_devig_records(resolved_src, markets=["moneyline"])
+
+    all_nba_res = fit_nested_walkforward_fusion(all_nba, min_train_dates=8)
+    ml_nba_res = fit_nested_walkforward_fusion(ml_nba, min_train_dates=8)
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    report = {
+        "schema": "gse_nba_phase2_distillation_and_fusion_report_v1",
+        "generated_at_utc": now_iso,
+        "source_dataset": str(resolved_src.relative_to(REPO_ROOT))
+        if resolved_src.is_relative_to(REPO_ROOT)
+        else str(resolved_src),
+        "readiness_tier": TIER_B_LABEL,
+        "publish_official_picks_allowed": False,
+        "paper_ledger_only": True,
+        "live_pinnacle_487_paper_n": 0,
+        "live_pinnacle_487_min_n_required": MIN_LIVE_PINNACLE_487_PAPER_N,
+        "strictly_causal": all_nba_res["strictly_causal"] and ml_nba_res["strictly_causal"],
+        "all_nba_markets_oos": {k: v for k, v in all_nba_res.items() if k != "folds"},
+        "moneyline_oos": {k: v for k, v in ml_nba_res.items() if k != "folds"},
+        "target_check": {
+            "moneyline_target_brier_lt": 0.197882,
+            "moneyline_fused_brier": ml_nba_res["fused_brier"],
+            "moneyline_market_fair_brier": ml_nba_res["market_fair_brier"],
+            "moneyline_target_passed": bool(
+                ml_nba_res["fused_brier"] < ml_nba_res["market_fair_brier"]
+                and ml_nba_res["fused_brier"] < 0.197882
+            ),
+            "all_nba_fused_beats_market": all_nba_res["fused_beats_market"],
+        },
+    }
+
+    health = {
+        "schema": "gse_nba_model_health_v1",
+        "generated_at_utc": now_iso,
+        "readiness_tier": TIER_B_LABEL,
+        "publish_official_picks_allowed": False,
+        "paper_ledger_only": True,
+        "promotion_gate": {
+            "live_pinnacle_487_paper_n": 0,
+            "min_n_required": MIN_LIVE_PINNACLE_487_PAPER_N,
+            "sample_passed": False,
+            "walkforward_fused_brier_ml": ml_nba_res["fused_brier"],
+            "walkforward_market_brier_ml": ml_nba_res["market_fair_brier"],
+            "walkforward_fused_brier_all": all_nba_res["fused_brier"],
+            "walkforward_market_brier_all": all_nba_res["market_fair_brier"],
+            "walsh_joshi_occupancy_ok": ml_nba_res["walsh_joshi_occupancy"]["occupancy_ok"],
+            "unlocked": False,
+            "fail_closed": True,
+        },
+        "capture_schedule": {
+            "pinnacle_487_closing_window_minutes": [1, 15],
+            "priority_prop_markets": ["PTS", "REB"],
+            "supported_game_markets": ["moneyline", "spread", "total"],
+            "free_first_settlement_utc": "07:25",
+        },
+    }
+
+    if write_outputs:
+        r_path = Path(report_out_path) if report_out_path else DEFAULT_FUSION_REPORT_PATH
+        h_path = Path(health_out_path) if health_out_path else DEFAULT_MODEL_HEALTH_PATH
+        r_path.parent.mkdir(parents=True, exist_ok=True)
+        h_path.parent.mkdir(parents=True, exist_ok=True)
+        r_path.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        h_path.write_text(json.dumps(health, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+
+    return {"report": report, "health": health}
+
+
+if __name__ == "__main__":
+    out = run_phase2_distillation_and_fusion_proof(write_outputs=True)
+    print(json.dumps(out["report"]["target_check"], indent=2))
