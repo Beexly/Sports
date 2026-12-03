@@ -646,8 +646,8 @@ def load_captured_snapshots_from_neon(
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as close_exc:
+            sys.stderr.write(f"Neon read close warning: {type(close_exc).__name__}\n")
 
 
 def merge_captured_snapshots(
