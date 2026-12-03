@@ -61,7 +61,7 @@ jobs:
       # install cleanly on a stock pip (24.0) with no build step. See the header of
       # gse-ml-service/requirements.txt.
       - name: Install dependencies
-        run: python -m pip install --no-deps -r gse-ml-service/requirements.txt
+        run: python -m pip install --no-deps -r gse-ml-service/requirements.txt && python -m pip install pandas pyarrow scikit-learn
 
       # Run from the repo root: gse-ml-service/conftest.py puts the service root on
       # sys.path, which is what makes `from app.models.x import y` resolve for the
@@ -75,6 +75,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -82,7 +84,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install scientific and test deps
-        run: python -m pip install --upgrade pip && pip install numpy scipy pytest
+        run: python -m pip install --upgrade pip && pip install numpy scipy pandas pyarrow scikit-learn requests duckdb nflreadpy lightgbm catboost xgboost pytest
 
       - name: Run root intelligence and gate tests
         run: >-

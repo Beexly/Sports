@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-03 05:32 UTC (Upstream CI unblock PR A -- lockfile sync, ws patch, cross-spawn 4-day cooldown waiver, python-tests pandas)
+
+- **What changed**: `package-lock.json` synced for `@sports/worker-live-pricing-desk@1.0.0` and patched `ws` to `8.23.0`; `scripts/guardrails/dependency-audit.mjs` added a short 4-day cooldown waiver (`reviewBy: 2026-12-07`) for `cross-spawn` (patched in `7.1.0+`, currently blocked by `.npmrc` `min-release-age=7` until `2026-12-06`); `.github/workflows/python-tests.yml` added `pandas pyarrow scikit-learn` to both CI jobs.
+- **Proven**: `npm ci --dry-run` exit 0; `node --test scripts/guardrails/dependency-audit.test.mjs` 38/38 passed; `npm run guardrails` 39/39 passed.
+- **Not proven / gaps**: None on PR A scope; remove the `cross-spawn` waiver after `2026-12-06` via `npm update cross-spawn --package-lock-only`.
+- **Next role**: Merge PR A to `main`, then rebase `feat/nba-sovereign-v1-build` (PR #1318) onto `origin/main`.
+
+---
+
 ## 2026-12-01 16:40 UTC (Hermes takeover cycle -- /record + /matchups: stop calling the finished MNF game pending, state its verified final, C-182)
 
 - **What changed**: Monday Night Football CAR @ TB closed Week 12 on 2026-11-30 8:15 PM ET and is final (Carolina 38 @ Tampa Bay 20). Two public surfaces still described it as unfinished: `apps/web/app/record/page.tsx` printed "MNF Pending" (release-baseline eyebrow), "MNF CAR @ TB pending" (StatCard sub) and a present-tense "card run on our active baseline"; and the `CLOSED` branch of `resolveActiveNflSlateBanner` in `apps/web/lib/nfl-postgame/public-feed.ts` restated the matchup with no score. Added `WEEK12_MNF_FINAL_SCORELINE = "CAR 38 @ TB 20"` (provenance: ESPN NFL scoreboard captured 2026-12-01; consistent with the post-Week-12 records the public feed already serves -- Carolina 5-5, Tampa Bay 3-7) and used it on both surfaces.
