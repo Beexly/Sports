@@ -5,7 +5,7 @@ import {
   OFFICIAL_SEASON_LEDGER_OF_RECORD,
   STANDING_ROSTER_RULINGS_2026,
   evaluateGsiBiomechanicsAndTraumaOverlay,
-  evaluateUnifiedCorpusAndGsiBridge,
+  evaluateUnifiedCorpusAndBiomechanicsBridge,
 } from "../nfl/unified-corpus-and-gsi-wiring-bridge.js";
 
 const REPO_ROOT = resolve(__dirname, "../../../..");
@@ -29,7 +29,7 @@ describe("CF-17, CF-18 & CF-21 reconciliation and ring-fence invariants", () => 
     expect(overlay.artificialTurfLowerExtremityLoadMultiplier).toBe(1.16);
     expect(overlay.circadianTravelRecoveryIndex).toBeGreaterThan(0.6);
 
-    const bridgeOut = evaluateUnifiedCorpusAndGsiBridge({ marketAnchorProb: 0.53 });
+    const bridgeOut = evaluateUnifiedCorpusAndBiomechanicsBridge({ marketAnchorProb: 0.53 });
     expect(bridgeOut.corpusCoverage.bookClassesWired).toContain(
       "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     );

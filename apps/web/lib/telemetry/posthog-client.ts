@@ -11,6 +11,7 @@
  */
 
 import posthog from "posthog-js";
+import "posthog-js/dist/posthog-recorder";
 import {
   buildPostHogZeroWasteInitOptions,
   isAutomatedCrawlerOrHeadlessClient,

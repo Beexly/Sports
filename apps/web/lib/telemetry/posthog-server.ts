@@ -1,4 +1,5 @@
 import {
+  POSTHOG_DEFAULT_HOST,
   resolvePostHogHost,
   resolvePostHogToken,
   sanitizePostHogFunnelProps,
@@ -7,8 +8,8 @@ import {
 
 /**
  * Server-side non-blocking PostHog capture helper for NextAuth lifecycle events
- * (`member_signup`, `member_login`). Never sends PII and never throws or blocks
- * auth callbacks.
+ * (`member_signup`, `member_login`) and checkout webhooks (`checkout_completed`).
+ * Never sends PII and never throws or blocks server handlers.
  */
 export async function capturePostHogServerEvent(
   event: string,
@@ -27,7 +28,8 @@ export async function capturePostHogServerEvent(
     return;
   }
 
-  const host = resolvePostHogHost(process.env["NEXT_PUBLIC_POSTHOG_HOST"]);
+  const rawHost = resolvePostHogHost(process.env["NEXT_PUBLIC_POSTHOG_HOST"]);
+  const host = rawHost.startsWith("/") ? POSTHOG_DEFAULT_HOST : rawHost;
   const safeProps = sanitizePostHogFunnelProps(properties);
 
   try {

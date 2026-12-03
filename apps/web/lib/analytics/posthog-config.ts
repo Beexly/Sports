@@ -193,7 +193,11 @@ export function resolveRouteFunnelEvents(
     events.push("record_ledger_inspected");
   } else if (cleanPath === "/calibration") {
     events.push("calibration_proof_viewed");
-  } else if (cleanPath === "/checkout/success" || cleanPath === "/packages/unlock") {
+  } else if (
+    cleanPath === "/checkout/success" ||
+    cleanPath === "/packages/unlock" ||
+    cleanPath === "/packages/success"
+  ) {
     events.push("checkout_completed");
   }
 

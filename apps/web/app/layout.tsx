@@ -90,7 +90,7 @@ export const viewport: Viewport = {
 
 // SITE_URL is the single canonical base (lib/seo/site-url.ts): NEXT_PUBLIC_APP_URL
 // when set, else the www host. metadataBase + per-page canonicals resolve off it.
-const ORG_HANDLE = "@GalaxySportsAI";
+const ORG_HANDLE = "@GalaxySportsHQ";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -203,7 +203,8 @@ export default function RootLayout({
   // other family token derives from --f-body in styles/design-tokens.css.
   const fontVariables = `${bodyFont.variable} ${displayFont.variable}`;
   const ga4MeasurementId = resolveGa4MeasurementId(
-    process.env["NEXT_PUBLIC_GA4_MEASUREMENT_ID"],
+    process.env["NEXT_PUBLIC_GA4_MEASUREMENT_ID"] ??
+      process.env["NEXT_PUBLIC_GA_MEASUREMENT_ID"],
   );
 
   return (

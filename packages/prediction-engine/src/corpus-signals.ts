@@ -41,11 +41,12 @@ export function corpusRows(
   const byKey = new Map(observations.map((obs) => [obs.key, obs]));
   return signals.map((signal) => {
     const obs = byKey.get(signal.key);
+    const minWeight = Math.max(SIGNAL_WEIGHT_FLOOR, 0);
     if (!obs || !Number.isFinite(obs.value)) {
       return {
         key: signal.key,
         value: 0,
-        weight: SIGNAL_WEIGHT_FLOOR,
+        weight: minWeight,
         confidence: 0,
         capturedAt: now,
       };
@@ -53,7 +54,7 @@ export function corpusRows(
     return {
       key: signal.key,
       value: obs.value,
-      weight: SIGNAL_WEIGHT_FLOOR,
+      weight: minWeight,
       confidence: obs.confidence ?? 1,
       capturedAt: obs.capturedAt,
     };

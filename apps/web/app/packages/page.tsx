@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   title: { absolute: "Pro Membership & Auto-Rotating Slate Packs | Galaxy Sports Edge" },
   description:
     "Unified Whop checkout for Galaxy Sports Edge: $39 Credit-Back Sunday Slate, $149 Rest-of-Season Pass, continuous multi-sport +EV Scanner, and Free Whop War Room access.",
+  alternates: {
+    canonical: "/packages",
+  },
   openGraph: {
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
@@ -82,8 +85,13 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
   },
 ];
 
-export default async function PackagesPage(): Promise<JSX.Element> {
+export default async function PackagesPage({
+  searchParams,
+}: {
+  searchParams?: { checkout?: string };
+} = {}): Promise<JSX.Element> {
   const gate = await getStage5GateStatus();
+  const checkoutClosedBanner = searchParams?.checkout === "closed" || !gate.checkoutEnabled;
   const activeSlate = getActiveSlateMeta();
   const orderedOffers = [...TWO_DOOR_PACK_OFFERS].sort((a, b) =>
     a.slug === "sunday-full-slate-pack" ? -1 : b.slug === "sunday-full-slate-pack" ? 1 : 0,
@@ -147,13 +155,35 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-gse-gold bg-gse-gold/15 px-2.5 py-1 font-semibold text-gse-gold`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | 20% Off Standard &amp; Memberships (Credit-Back Excluded)
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | One-Fifth Off Standard &amp; Memberships (Credit-Back Excluded)
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-1">
                 Full Sunday credit applies toward $149 Rest-of-Season + Playoffs
               </span>
             </div>
+
+            {searchParams?.checkout === "closed" || checkoutClosedBanner ? (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="packages-checkout-closed-banner"
+                className="flex flex-wrap items-center justify-between gap-3 border border-gse-cyan/50 bg-gse-cyan/10 px-4 py-3 text-xs leading-5 text-ion-1"
+              >
+                <span>
+                  Single-slate checkout opens once pregame injury, line-move, and final verification
+                  checks clear. Inspect live market edges now or join free pre-inactives alerts below.
+                </span>
+                <span className="flex flex-wrap items-center gap-4 font-numerals font-semibold uppercase tracking-[0.12em]">
+                  <Link href="/ev" className="text-gse-cyan underline underline-offset-4 hover:text-gse-white">
+                    Open Free /ev Scanner -&gt;
+                  </Link>
+                  <a href="#offer-email-capture" className="text-gse-gold underline underline-offset-4 hover:text-gse-white">
+                    Get Free Pre-Inactives Alerts -&gt;
+                  </a>
+                </span>
+              </div>
+            ) : null}
 
             {/* Two clear focal doors: zero competing button wall */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -357,7 +387,9 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           </ol>
         </section>
 
-        <OfferEmailCaptureBar surface="packages" className="mt-12" />
+        <div id="offer-email-capture">
+          <OfferEmailCaptureBar surface="packages" className="mt-12" />
+        </div>
 
         {/* Record link */}
         <section className="mt-16 border border-mineral bg-eclipse p-6 sm:p-8">
