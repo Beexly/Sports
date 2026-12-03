@@ -324,6 +324,17 @@ def _extract_game_signals(game: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def _utm_campaign_slug(away: str, home: str, day_phrase: str, week: int = 13) -> str:
+    dp = day_phrase.lower()
+    suffix = "-tnf" if "thursday" in dp else ("-snf" if "sunday night" in dp else ("-mnf" if "monday" in dp else ""))
+    return f"w{week}-{away.lower()}-{home.lower()}{suffix}"
+
+
+def _utm_url(path: str, *, source: str, medium: str, campaign: str) -> str:
+    clean_path = path if path.startswith("/") else f"/{path}"
+    return f"https://www.galaxysportsedge.com{clean_path}?utm_source={source}&utm_medium={medium}&utm_campaign={campaign}"
+
+
 def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Build 7 platform-native, zero-touting, scored drafts for a single game."""
     s = _extract_game_signals(game)
@@ -334,6 +345,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
     day_phrase = s["day_phrase"]
     cond = s["cond_line"]
     mismatch = s["mismatch_line"]
+    campaign = _utm_campaign_slug(away, home, day_phrase, week=13)
 
     raw_drafts: dict[str, dict[str, Any]] = {
         "x": {
@@ -345,7 +357,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
             ),
             "reply_funnel_cta": (
                 f"Interactive {m} matchup splits + 1Q/1H rhythm context live on /matchups -- "
-                f"full Week 13 board behind the paywall at https://www.galaxysportsedge.com/packages"
+                f"full Week 13 board behind the paywall at {_utm_url('/packages', source='x', medium='social', campaign=campaign)}"
             ),
             "asset": s["social_x_png"],
             "has_visual": True,
@@ -363,6 +375,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
                 f"Send this card to the friend in your group chat still only checking final scores before kickoff. "
                 f"Which side controls the trenches in Q1?"
             ),
+            "bio_link_cta": _utm_url("/packages", source="instagram", medium="social", campaign=campaign),
             "asset": s["social_x_png"],
             "has_visual": True,
             "has_external_link_in_body": False,
@@ -379,6 +392,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
                 f"20-35s Loop Prompt: Save this before {day_phrase} kickoff and share it with someone who still ignores 1Q/1H pacing. "
                 f"Does {away}'s offensive line hold up late?"
             ),
+            "bio_link_cta": _utm_url("/packages", source="tiktok", medium="social", campaign=campaign),
             "asset": f"{s['game_id']}_vertical_short_1080x1920",
             "has_visual": True,
             "has_external_link_in_body": False,
@@ -394,7 +408,10 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
                 f"Context: {cond}.\n"
                 f"Save this breakdown before kickoff -- can {home} shut down {away}'s primary run lane without blitzing?"
             ),
-            "pinned_comment_cta": "Explore free interactive Week 13 matchup environment splits: https://www.galaxysportsedge.com/matchups",
+            "pinned_comment_cta": (
+                f"Explore free interactive Week 13 matchup environment splits: "
+                f"{_utm_url('/matchups', source='youtube', medium='social', campaign=campaign)}"
+            ),
             "asset": f"{s['game_id']}_vertical_short_1080x1920",
             "has_visual": True,
             "has_external_link_in_body": False,
@@ -411,6 +428,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
                 f"Save this breakdown if you follow 1Q scripted drive efficiency vs. 2H adjustment splits instead of full-game box scores. "
                 f"For fans following {away} and {home} closely this week, is {home}'s run-fit discipline better than the raw season totals suggest?"
             ),
+            "profile_link_cta": _utm_url("/matchups", source="reddit", medium="social", campaign=campaign),
             "asset": "text_oc_with_native_chart_upload",
             "has_visual": True,
             "has_external_link_in_body": False,
@@ -425,6 +443,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
                 f"Breaking down 1-page environment telemetry exposes clear run-gap and turnover luck gaps ({mismatch} | {cond}).\n\n"
                 f"Swipe through the 1-page visual briefing PDF and save it for {day_phrase}. Where do traditional box-score models blindside analysts most?"
             ),
+            "comment_cta": _utm_url("/packages", source="linkedin", medium="social", campaign=campaign),
             "asset": s["pdf_file"],
             "has_visual": True,
             "has_external_link_in_body": False,
@@ -440,6 +459,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
                 f"{mismatch} ({cond}).\n"
                 f"Restack if you track quarter-by-quarter game environment instead of trusting generic box scores -- what is your biggest read on {away} vs {home}?"
             ),
+            "comment_cta": _utm_url("/packages", source="substack", medium="social", campaign=campaign),
             "asset": s["social_x_png"],
             "has_visual": True,
             "has_external_link_in_body": False,
@@ -556,6 +576,12 @@ def generate_week13_algo_optimized_pack(
                     md_lines.append(f"- **Self-Reply Funnel CTA:** {p['reply_funnel_cta']}")
                 if "pinned_comment_cta" in p:
                     md_lines.append(f"- **Pinned Comment CTA:** {p['pinned_comment_cta']}")
+                if "bio_link_cta" in p:
+                    md_lines.append(f"- **Bio Link CTA:** {p['bio_link_cta']}")
+                if "profile_link_cta" in p:
+                    md_lines.append(f"- **Profile Link CTA:** {p['profile_link_cta']}")
+                if "comment_cta" in p:
+                    md_lines.append(f"- **Comment CTA:** {p['comment_cta']}")
             md_lines.append("")
         md_txt = "\n".join(md_lines)
         assert md_txt.isascii()

@@ -86,6 +86,54 @@ export function capturePostHogEvent(
   }
 }
 
+export type PostHogMoneyEvent =
+  | "packages_viewed"
+  | "checkout_started"
+  | "checkout_completed"
+  | "member_signup"
+  | "member_login";
+
+/**
+ * Validated, PII-sanitized emitter for GSE storefront money-moment events.
+ * Always strips forbidden PII keys before forwarding to posthog.capture.
+ */
+export function capturePostHogMoneyEvent(
+  event: PostHogMoneyEvent,
+  properties: Record<string, unknown> = {},
+): { event: PostHogMoneyEvent; properties: Record<string, string | number | boolean> } {
+  const cleanProps = sanitizePostHogFunnelProps(properties);
+  capturePostHogEvent(event, cleanProps);
+  return { event, properties: cleanProps };
+}
+
+/** Read a PostHog feature flag synchronously when initialized; fail-safe undefined otherwise. */
+export function getPostHogFeatureFlag(flagKey: string): string | boolean | undefined {
+  if (!initialized) return undefined;
+  try {
+    const getter = (posthog as unknown as { getFeatureFlag?: (k: string) => string | boolean | undefined })
+      .getFeatureFlag;
+    return typeof getter === "function" ? getter(flagKey) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Subscribe to PostHog feature flag loads; returns an idempotent unsubscribe handle. */
+export function onPostHogFeatureFlags(callback: () => void): () => void {
+  if (!initialized) return () => undefined;
+  try {
+    const sub = (posthog as unknown as { onFeatureFlags?: (cb: () => void) => (() => void) | void })
+      .onFeatureFlags;
+    if (typeof sub === "function") {
+      const unsub = sub(callback);
+      return typeof unsub === "function" ? unsub : () => undefined;
+    }
+  } catch {
+    // Non-blocking.
+  }
+  return () => undefined;
+}
+
 /**
  * Validated, PII-sanitized emitter for the 9 canonical PostHog conversion &
  * proof-discovery funnel events. Returns the sanitized payload for testability.

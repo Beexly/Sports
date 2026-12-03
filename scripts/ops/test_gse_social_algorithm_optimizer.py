@@ -127,6 +127,11 @@ def test_generate_week13_algo_optimized_pack_roundtrip(tmp_path: pathlib.Path) -
         assert "Sunday" not in pdata["body"], f"TNF leak of Sunday in {plat}"
         assert ".)." not in pdata["body"], f"Broken double punctuation in {plat}"
         assert pdata["body"].count("Surprise Risk") <= 1, f"Duplicate Surprise Risk in {plat}"
+        for k, v in pdata.items():
+            if isinstance(v, str) and "galaxysportsedge.com" in v:
+                assert "utm_source=" in v and "utm_medium=" in v and "utm_campaign=" in v, f"Untagged UTM in {plat}.{k}"
+    assert "utm_source=x" in pack["games"][0]["platforms"]["x"]["reply_funnel_cta"]
+    assert "utm_source=youtube" in pack["games"][0]["platforms"]["youtube_shorts"]["pinned_comment_cta"]
     assert "Thursday night" in pack["games"][0]["platforms"]["instagram"]["body"]
     assert "Thursday night" in pack["games"][0]["platforms"]["linkedin"]["body"]
     assert "Monday night" in pack["games"][1]["platforms"]["instagram"]["body"]

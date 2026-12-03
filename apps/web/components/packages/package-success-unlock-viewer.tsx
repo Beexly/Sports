@@ -97,9 +97,11 @@ export function PackageSuccessUnlockViewer({
       capturePostHogFunnelEvent("checkout_completed", {
         path: "/packages/success",
         packageSlug,
+        package_slug: packageSlug,
+        package_name: packageTitle,
       });
     }
-  }, [packageSlug, unlocked]);
+  }, [packageSlug, packageTitle, unlocked]);
 
   if (!unlocked) {
     const hasPaymentParam = Boolean(sessionId || whopToken);

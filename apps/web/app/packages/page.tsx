@@ -23,6 +23,7 @@ import {
 } from "@/lib/governance/gse_seo_wcag22_and_posthog_516325_pack";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
+import { PackagesHeadline } from "./_components/packages-headline";
 import { SingleSlateCard, MembershipPlans } from "./_components/two-door-checkout";
 
 export const dynamic = "force-dynamic";
@@ -117,9 +118,13 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               Join Free Whop War Room | $0
             </TrackedCheckoutLink>
           </div>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-gse-white sm:text-6xl">
-            Two doors. One standard.
-          </h1>
+          <PackagesHeadline
+            defaultHeadline="Two doors. One standard."
+            slateLabel={activeSlate.slateLabel}
+            week={activeSlate.week}
+            officialPlayCount={gate.officialPlayCount}
+            checkoutEnabled={gate.checkoutEnabled}
+          />
           <p className="mt-5 max-w-2xl text-base leading-7 text-ion-1 sm:text-lg">
             Unlock the featured{" "}
             <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> (full $39

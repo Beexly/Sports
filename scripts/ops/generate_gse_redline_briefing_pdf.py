@@ -1,4 +1,4 @@
-"""Galaxy Sports Edge Luxury Visual 1-Page Matchup Guide PDF & PNG Generator (v3 Flagship)."""
+"""Galaxy Sports Edge Editorial 1-Page Matchup Guide PDF & PNG Generator."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ if str(OPS_DIR) not in sys.path:
 
 from generate_gse_game_blueprint import (  # noqa: E402
     CLINICAL_BAN_RE,
+    TEAM_META,
     build_all_team_metrics,
     build_game_packet,
     clean_ascii,
@@ -75,8 +76,80 @@ EMBER_HOME = "#B33D22"
 EMERALD_RUN = "#0B6B46"
 INK = "#0E1320"
 SLATE = "#2C3545"
-MUTED = "#4A5568"
-HAIR = "#D6CFC3"
+MUTED = "#4B5563"
+HAIR = "#E2E5EB"
+PAPER = "#FFFFFF"
+SURFACE = "#F8F9FB"
+HALO = "#FFFFFF"
+
+
+def _hex_to_rgb(hex_col: str) -> tuple[int, int, int]:
+    h = hex_col.strip().lstrip("#")
+    if len(h) != 6:
+        return (22, 50, 79)
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def _darken_for_white(hex_col: str, max_lum: float = 0.23) -> str:
+    r, g, b = _hex_to_rgb(hex_col)
+    for _ in range(12):
+        lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+        if lum <= max_lum:
+            break
+        r = int(r * 0.84)
+        g = int(g * 0.84)
+        b = int(b * 0.84)
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+def _rgb_dist(c1: str, c2: str) -> float:
+    r1, g1, b1 = _hex_to_rgb(c1)
+    r2, g2, b2 = _hex_to_rgb(c2)
+    return math.sqrt((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2)
+
+
+def _resolve_team_colors(aw: str, hm: str) -> tuple[str, str]:
+    aw_meta = TEAM_META.get(aw, (NAVY_AWAY, EMBER_HOME, aw))
+    hm_meta = TEAM_META.get(hm, (EMBER_HOME, NAVY_AWAY, hm))
+    aw_pri = _darken_for_white(aw_meta[0])
+    aw_sec = _darken_for_white(aw_meta[1])
+    hm_pri = _darken_for_white(hm_meta[0])
+    hm_sec = _darken_for_white(hm_meta[1])
+
+    if _rgb_dist(aw_pri, hm_pri) >= 120.0:
+        return aw_pri, hm_pri
+    if _rgb_dist(aw_pri, hm_sec) >= 120.0:
+        return aw_pri, hm_sec
+    if _rgb_dist(aw_sec, hm_pri) >= 120.0:
+        return aw_sec, hm_pri
+    return aw_pri, EMBER_HOME
+
+
+def _whoop_badge_colors(score: int, *, invert: bool = False) -> tuple[str, str, str]:
+    """Return (bg_hex, fg_hex, label) using calm 3-band WHOOP color grammar."""
+    if not invert:
+        if score >= 75:
+            return ("#DCFCE7", "#166534", "STRONG")
+        if score >= 55:
+            return ("#FEF3C7", "#92400E", "AVERAGE")
+        return ("#FEE2E2", "#991B1B", "TOUGH")
+    if score >= 65:
+        return ("#FEE2E2", "#991B1B", "HIGH RISK")
+    if score >= 45:
+        return ("#FEF3C7", "#92400E", "BALANCED")
+    return ("#DCFCE7", "#166534", "STEADY")
+
+
+def _slate_window_tag(pkt: dict[str, Any]) -> str:
+    dl = str(pkt.get("date_line") or "").lower()
+    wk = int(pkt.get("week") or 13)
+    if "december 3" in dl or "8:15 pm" in dl and "kc" in str(pkt.get("away", "")).lower():
+        return f"THURSDAY NIGHT FOOTBALL &middot; WEEK {wk}"
+    if "8:20 pm" in dl:
+        return f"SUNDAY NIGHT FOOTBALL &middot; WEEK {wk}"
+    if "december 7" in dl:
+        return f"MONDAY NIGHT FOOTBALL &middot; WEEK {wk}"
+    return f"WEEK {wk} NFL MATCHUP BRIEF"
 
 
 def _visible_html_text(raw_html: str) -> str:
@@ -164,12 +237,29 @@ def _qr_format_bits(mask: int) -> int:
     return ((data << 10) | d) ^ 0x5412
 
 
-def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
-    """Pure-stdlib ISO/IEC 18004 Version 3-M (29x29) QR matrix encoder for URLs up to 42 bytes."""
-    raw = payload.encode("utf-8")
-    if len(raw) > 42:
-        raise ValueError(f"QR Version 3-M capacity is 42 bytes, got {len(raw)}")
+_QR_M_SPECS: tuple[tuple[int, int, int, int, int, int, int], ...] = (
+    # (version, size, align_center, blocks, data_per_block, ecc_per_block, max_bytes)
+    (3, 29, 22, 1, 44, 26, 42),
+    (5, 37, 30, 2, 43, 24, 84),
+    (6, 41, 34, 4, 27, 16, 106),
+)
 
+
+def _encode_qr_m_with_spec(
+    raw: bytes,
+    *,
+    version: int,
+    n: int,
+    align_c: int,
+    blocks: int,
+    data_per_block: int,
+    ecc_per_block: int,
+    max_bytes: int,
+) -> list[list[int]]:
+    if len(raw) > max_bytes:
+        raise ValueError(f"QR Version {version}-M capacity is {max_bytes} bytes, got {len(raw)}")
+
+    total_data_cw = blocks * data_per_block
     bits: list[int] = []
     for val, width in ((0b0100, 4), (len(raw), 8)):
         for s in range(width - 1, -1, -1):
@@ -177,19 +267,29 @@ def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
     for b in raw:
         for s in range(7, -1, -1):
             bits.append((b >> s) & 1)
-    bits.extend([0] * min(4, 44 * 8 - len(bits)))
+    bits.extend([0] * min(4, total_data_cw * 8 - len(bits)))
     while len(bits) % 8 != 0:
         bits.append(0)
     data_cw = [sum(bits[i + j] << (7 - j) for j in range(8)) for i in range(0, len(bits), 8)]
     pad_cycle = (0xEC, 0x11)
     idx = 0
-    while len(data_cw) < 44:
+    while len(data_cw) < total_data_cw:
         data_cw.append(pad_cycle[idx & 1])
         idx += 1
-    full_cw = data_cw + _qr_rs_ecc(data_cw, 26)
+
+    data_blocks = [
+        data_cw[b * data_per_block : (b + 1) * data_per_block] for b in range(blocks)
+    ]
+    ecc_blocks = [_qr_rs_ecc(blk, ecc_per_block) for blk in data_blocks]
+    full_cw: list[int] = []
+    for i in range(data_per_block):
+        for blk in data_blocks:
+            full_cw.append(blk[i])
+    for i in range(ecc_per_block):
+        for eblk in ecc_blocks:
+            full_cw.append(eblk[i])
     stream = [(cw >> s) & 1 for cw in full_cw for s in range(7, -1, -1)]
 
-    n = 29
     base = [[-1] * n for _ in range(n)]
     reserved = [[False] * n for _ in range(n)]
 
@@ -214,7 +314,7 @@ def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
 
     for dr in range(-2, 3):
         for dc in range(-2, 3):
-            set_fn(22 + dr, 22 + dc, 1 if max(abs(dr), abs(dc)) in (0, 2) else 0)
+            set_fn(align_c + dr, align_c + dc, 1 if max(abs(dr), abs(dc)) in (0, 2) else 0)
 
     for i in range(8, n - 8):
         val = 1 if i % 2 == 0 else 0
@@ -223,7 +323,7 @@ def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
         if not reserved[i][6]:
             set_fn(i, 6, val)
 
-    set_fn(4 * 3 + 9, 8, 1)  # dark module (21, 8)
+    set_fn(4 * version + 9, 8, 1)  # dark module
     for i in range(9):
         if i != 6:
             reserved[8][i] = True
@@ -318,16 +418,49 @@ def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
     return best_mat if best_mat is not None else base
 
 
-def render_qr_svg(payload: str = "https://www.galaxysportsedge.com/packages", size_px: int = 38) -> str:
-    """Render compact scannable ISO/IEC 18004 QR SVG badge with 2-module quiet zone."""
-    mat = encode_qr_v3m_matrix(payload)
+def encode_qr_matrix(payload: str) -> list[list[int]]:
+    """Pure-stdlib ISO/IEC 18004 Level-M QR encoder (auto-selects V3-M <=42B, V5-M <=84B, V6-M <=106B)."""
+    raw = payload.encode("utf-8")
+    for version, n, align_c, blocks, data_per_block, ecc_per_block, max_bytes in _QR_M_SPECS:
+        if len(raw) <= max_bytes:
+            return _encode_qr_m_with_spec(
+                raw,
+                version=version,
+                n=n,
+                align_c=align_c,
+                blocks=blocks,
+                data_per_block=data_per_block,
+                ecc_per_block=ecc_per_block,
+                max_bytes=max_bytes,
+            )
+    raise ValueError(f"QR encoder max capacity is 106 bytes (V6-M), got {len(raw)}")
+
+
+def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
+    """Pure-stdlib ISO/IEC 18004 Version 3-M (29x29) QR matrix encoder for URLs up to 42 bytes."""
+    raw = payload.encode("utf-8")
+    return _encode_qr_m_with_spec(
+        raw,
+        version=3,
+        n=29,
+        align_c=22,
+        blocks=1,
+        data_per_block=44,
+        ecc_per_block=26,
+        max_bytes=42,
+    )
+
+
+def render_qr_svg(payload: str = "https://www.galaxysportsedge.com/packages", size_px: int = 46) -> str:
+    """Render compact scannable ISO/IEC 18004 QR SVG badge with 3-module quiet zone."""
+    mat = encode_qr_matrix(payload)
     n = len(mat)
     rects = "".join(f"M{c},{r}h1v1h-1z" for r in range(n) for c in range(n) if mat[r][c])
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 {n + 4} {n + 4}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 {n + 6} {n + 6}" '
         f'width="{size_px}" height="{size_px}" shape-rendering="crispEdges" role="img" '
         f'aria-label="Scan for Galaxy Sports Edge member access">'
-        f'<rect x="-2" y="-2" width="{n + 4}" height="{n + 4}" fill="#FFFFFF"/>'
+        f'<rect x="-3" y="-3" width="{n + 6}" height="{n + 6}" fill="#FFFFFF"/>'
         f'<path d="{rects}" fill="#08090C"/>'
         f"</svg>"
     )
@@ -416,10 +549,9 @@ def _editorial_lead(pkt: dict[str, Any], h1_pts: float, h2_pts: float) -> str:
     )
 
 
-def _svg_surprise_gauge(score: int, label: str) -> str:
+def _svg_surprise_gauge(score: int, label: str, accent_col: str = EMBER_HOME) -> str:
     score_clamped = max(0, min(100, int(score)))
-    # Arc radius 48 centered at (110, 62): angles from 180 deg (left) to 0 deg (right)
-    cx, cy, r = 110.0, 62.0, 48.0
+    cx, cy, r = 110.0, 60.0, 46.0
 
     def pt(pct: float, rad: float) -> tuple[float, float]:
         ang = math.pi * (1.0 - pct / 100.0)
@@ -429,48 +561,48 @@ def _svg_surprise_gauge(score: int, label: str) -> str:
     x1, y1 = pt(44, r)
     x2, y2 = pt(64, r)
     x3, y3 = pt(100, r)
-    nx, ny = pt(score_clamped, r - 9.0)
+    nx, ny = pt(score_clamped, r - 8.5)
     dotx, doty = pt(score_clamped, r)
 
     return (
-        f'<svg viewBox="0 0 220 78" width="100%" height="64" role="img" aria-label="Late-Game Surprise Risk Gauge {score_clamped} out of 100">'
-        f'<path d="M {x0:.1f} {y0:.1f} A {r} {r} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{EMERALD_RUN}" stroke-width="9" stroke-linecap="round"/>'
-        f'<path d="M {x1:.1f} {y1:.1f} A {r} {r} 0 0 1 {x2:.1f} {y2:.1f}" fill="none" stroke="#8C95A4" stroke-width="9"/>'
-        f'<path d="M {x2:.1f} {y2:.1f} A {r} {r} 0 0 1 {x3:.1f} {y3:.1f}" fill="none" stroke="{EMBER_HOME}" stroke-width="9" stroke-linecap="round"/>'
-        f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'
-        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.5" fill="{INK}"/>'
-        f'<circle cx="{dotx:.1f}" cy="{doty:.1f}" r="4.5" fill="#FAF8F4" stroke="{INK}" stroke-width="2.4"/>'
-        f'<text x="48" y="73" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">0</text>'
-        f'<text x="172" y="73" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">100</text>'
-        f'<text x="110" y="75" font-size="11" font-weight="800" fill="{EMBER_HOME}" text-anchor="middle">{html.escape(label.upper())}</text>'
+        f'<svg viewBox="0 0 220 76" width="100%" height="60" role="img" aria-label="Late-Game Surprise Risk Gauge {score_clamped} out of 100">'
+        f'<path d="M {x0:.1f} {y0:.1f} A {r} {r} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>'
+        f'<path d="M {x1:.1f} {y1:.1f} A {r} {r} 0 0 1 {x2:.1f} {y2:.1f}" fill="none" stroke="#D97706" stroke-width="8"/>'
+        f'<path d="M {x2:.1f} {y2:.1f} A {r} {r} 0 0 1 {x3:.1f} {y3:.1f}" fill="none" stroke="#DC2626" stroke-width="8" stroke-linecap="round"/>'
+        f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"/>'
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.2" fill="{INK}"/>'
+        f'<circle cx="{dotx:.1f}" cy="{doty:.1f}" r="4.4" fill="#FFFFFF" stroke="{INK}" stroke-width="2.2"/>'
+        f'<text x="48" y="71" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">0</text>'
+        f'<text x="172" y="71" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">100</text>'
+        f'<text x="110" y="73" font-size="10.8" font-weight="800" fill="{accent_col}" text-anchor="middle">{html.escape(label.upper())}</text>'
         f"</svg>"
     )
 
 
-def _svg_payroll_donuts(aw: str, aw_pct: float, hm: str, hm_pct: float) -> str:
+def _svg_payroll_donuts(aw: str, aw_pct: float, hm: str, hm_pct: float, aw_col: str = NAVY_AWAY, hm_col: str = EMBER_HOME) -> str:
     r = 20.5
     circ = 2.0 * math.pi * r
     aw_dash = max(0.0, min(100.0, aw_pct)) / 100.0 * circ
     hm_dash = max(0.0, min(100.0, hm_pct)) / 100.0 * circ
     return (
-        f'<svg viewBox="0 0 240 68" width="100%" height="58" role="img" aria-label="Healthy Roster Value {html.escape(aw)} {aw_pct:.0f}% vs {html.escape(hm)} {hm_pct:.0f}%">'
+        f'<svg viewBox="0 0 240 68" width="100%" height="56" role="img" aria-label="Healthy Roster Value {html.escape(aw)} {aw_pct:.0f}% vs {html.escape(hm)} {hm_pct:.0f}%">'
         f'<g transform="translate(58,26)">'
-        f'<circle r="{r}" fill="none" stroke="#DDD5C7" stroke-width="6"/>'
-        f'<circle r="{r}" fill="none" stroke="{NAVY_AWAY}" stroke-width="6" stroke-dasharray="{aw_dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90)"/>'
+        f'<circle r="{r}" fill="none" stroke="#E5E7EB" stroke-width="5.8"/>'
+        f'<circle r="{r}" fill="none" stroke="{aw_col}" stroke-width="5.8" stroke-dasharray="{aw_dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90)"/>'
         f'<text y="4.5" font-size="13" font-weight="800" fill="{INK}" text-anchor="middle">{aw_pct:.0f}%</text>'
         f'</g>'
-        f'<text x="58" y="63" font-size="11" font-weight="800" fill="{NAVY_AWAY}" text-anchor="middle">{html.escape(aw)} Active</text>'
+        f'<text x="58" y="62" font-size="11" font-weight="800" fill="{aw_col}" text-anchor="middle">{html.escape(aw)} Active</text>'
         f'<g transform="translate(182,26)">'
-        f'<circle r="{r}" fill="none" stroke="#DDD5C7" stroke-width="6"/>'
-        f'<circle r="{r}" fill="none" stroke="{EMBER_HOME}" stroke-width="6" stroke-dasharray="{hm_dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90)"/>'
+        f'<circle r="{r}" fill="none" stroke="#E5E7EB" stroke-width="5.8"/>'
+        f'<circle r="{r}" fill="none" stroke="{hm_col}" stroke-width="5.8" stroke-dasharray="{hm_dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90)"/>'
         f'<text y="4.5" font-size="13" font-weight="800" fill="{INK}" text-anchor="middle">{hm_pct:.0f}%</text>'
         f'</g>'
-        f'<text x="182" y="63" font-size="11" font-weight="800" fill="{EMBER_HOME}" text-anchor="middle">{html.escape(hm)} Active</text>'
+        f'<text x="182" y="62" font-size="11" font-weight="800" fill="{hm_col}" text-anchor="middle">{html.escape(hm)} Active</text>'
         f"</svg>"
     )
 
 
-def _svg_crowd_sound_bars(crowd_z: float) -> tuple[str, str]:
+def _svg_crowd_sound_bars(crowd_z: float, hm_col: str = EMBER_HOME) -> tuple[str, str]:
     if crowd_z >= 1.5:
         lit = 5
         lbl = "Top-5 Loudest Stadium"
@@ -489,17 +621,17 @@ def _svg_crowd_sound_bars(crowd_z: float) -> tuple[str, str]:
     for idx, bh in enumerate(heights):
         x = 6 + idx * 16
         y = 40 - bh
-        col = EMBER_HOME if idx < lit else "#D6CFC3"
+        col = hm_col if idx < lit else "#E2E5EB"
         bars.append(f'<rect x="{x}" y="{y}" width="11" height="{bh}" rx="2.5" fill="{col}"/>')
     svg = (
-        f'<svg viewBox="0 0 88 42" width="76" height="36" role="img" aria-label="Crowd volume {lit} of 5 bars">'
+        f'<svg viewBox="0 0 88 42" width="72" height="34" role="img" aria-label="Crowd volume {lit} of 5 bars">'
         f'{"".join(bars)}'
         f"</svg>"
     )
     return svg, lbl
 
 
-def _svg_strength_mirror(aw: str, hm: str, rows: list[tuple[str, int, int]]) -> str:
+def _svg_strength_mirror(aw: str, hm: str, rows: list[tuple[str, int, int]], aw_col: str = NAVY_AWAY, hm_col: str = EMBER_HOME) -> str:
     x0 = 104.0
     w = 216.0
     x_mid = x0 + w * 0.50
@@ -511,19 +643,19 @@ def _svg_strength_mirror(aw: str, hm: str, rows: list[tuple[str, int, int]]) -> 
         f'<text x="{x0:.0f}" y="11" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">0</text>',
         f'<text x="{x_mid:.0f}" y="11" font-size="10.5" font-weight="800" fill="{INK}" text-anchor="middle">50 (NFL Avg)</text>',
         f'<text x="{x0 + w:.0f}" y="11" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">100</text>',
-        f'<line x1="{x_mid:.1f}" y1="14" x2="{x_mid:.1f}" y2="{svg_h - 4}" stroke="#9C9589" stroke-width="1.3" stroke-dasharray="3 3"/>',
+        f'<line x1="{x_mid:.1f}" y1="14" x2="{x_mid:.1f}" y2="{svg_h - 4}" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="3 3"/>',
     ]
     for i, (label, lv, rv) in enumerate(rows):
         y = top_pad + i * row_h
         lw = max(8.0, w * min(100, max(0, lv)) / 100.0)
         rw = max(8.0, w * min(100, max(0, rv)) / 100.0)
         elems.append(f'<text x="0" y="{y + 16:.1f}" font-size="11.5" font-weight="800" fill="{INK}">{html.escape(label)}</text>')
-        elems.append(f'<rect x="{x0:.1f}" y="{y + 2:.1f}" width="{w:.1f}" height="9" rx="2.5" fill="#E3DDD1"/>')
-        elems.append(f'<rect x="{x0:.1f}" y="{y + 2:.1f}" width="{lw:.1f}" height="9" rx="2.5" fill="{NAVY_AWAY}"/>')
-        elems.append(f'<text x="{x0 + lw + 5:.1f}" y="{y + 10:.1f}" font-size="10.8" font-weight="800" fill="{NAVY_AWAY}">{lv}</text>')
-        elems.append(f'<rect x="{x0:.1f}" y="{y + 14:.1f}" width="{w:.1f}" height="9" rx="2.5" fill="#E3DDD1"/>')
-        elems.append(f'<rect x="{x0:.1f}" y="{y + 14:.1f}" width="{rw:.1f}" height="9" rx="2.5" fill="{EMBER_HOME}"/>')
-        elems.append(f'<text x="{x0 + rw + 5:.1f}" y="{y + 22:.1f}" font-size="10.8" font-weight="800" fill="{EMBER_HOME}">{rv}</text>')
+        elems.append(f'<rect x="{x0:.1f}" y="{y + 2:.1f}" width="{w:.1f}" height="8.5" rx="4" fill="#EEF0F4"/>')
+        elems.append(f'<rect x="{x0:.1f}" y="{y + 2:.1f}" width="{lw:.1f}" height="8.5" rx="4" fill="{aw_col}"/>')
+        elems.append(f'<text x="{x0 + lw + 5:.1f}" y="{y + 9.5:.1f}" font-size="10.8" font-weight="800" fill="{aw_col}">{lv}</text>')
+        elems.append(f'<rect x="{x0:.1f}" y="{y + 14:.1f}" width="{w:.1f}" height="8.5" rx="4" fill="#EEF0F4"/>')
+        elems.append(f'<rect x="{x0:.1f}" y="{y + 14:.1f}" width="{rw:.1f}" height="8.5" rx="4" fill="{hm_col}"/>')
+        elems.append(f'<text x="{x0 + rw + 5:.1f}" y="{y + 21.5:.1f}" font-size="10.8" font-weight="800" fill="{hm_col}">{rv}</text>')
 
     return (
         f'<svg viewBox="0 0 356 {svg_h}" width="100%" height="{svg_h - 6}" role="img" aria-label="Team Ratings 0 to 100 vs 50 NFL Average">'
@@ -532,7 +664,7 @@ def _svg_strength_mirror(aw: str, hm: str, rows: list[tuple[str, int, int]]) -> 
     )
 
 
-def _svg_quarter_rhythm(aw: str, hm: str, q: dict[str, Any]) -> tuple[str, float, float, int]:
+def _svg_quarter_rhythm(aw: str, hm: str, q: dict[str, Any], aw_col: str = NAVY_AWAY, hm_col: str = EMBER_HOME) -> tuple[str, float, float, int]:
     aw_q = [float(x) for x in q["away_scored"]]
     hm_q = [float(x) for x in q["home_scored"]]
     totals = [round(aw_q[i] + hm_q[i], 1) for i in range(4)]
@@ -561,30 +693,30 @@ def _svg_quarter_rhythm(aw: str, hm: str, q: dict[str, Any]) -> tuple[str, float
         top_y = aw_y
 
         if i == hot_idx:
-            elems.append(f'<rect x="{x - 5:.1f}" y="2" width="{bw + 10:.1f}" height="124" rx="5" fill="#F9EAE5" stroke="#E7C2B7" stroke-width="1"/>')
+            elems.append(f'<rect x="{x - 5:.1f}" y="2" width="{bw + 10:.1f}" height="124" rx="6" fill="#FFF3F0" stroke="#F8C6BA" stroke-width="1"/>')
 
-        elems.append(f'<rect x="{x:.1f}" y="{aw_y:.1f}" width="{bw:.1f}" height="{max(4.0, aw_h):.1f}" rx="2" fill="{NAVY_AWAY}"/>')
-        elems.append(f'<rect x="{x:.1f}" y="{hm_y:.1f}" width="{bw:.1f}" height="{max(4.0, hm_h):.1f}" fill="{EMBER_HOME}"/>')
+        elems.append(f'<rect x="{x:.1f}" y="{aw_y:.1f}" width="{bw:.1f}" height="{max(4.0, aw_h):.1f}" rx="2" fill="{aw_col}"/>')
+        elems.append(f'<rect x="{x:.1f}" y="{hm_y:.1f}" width="{bw:.1f}" height="{max(4.0, hm_h):.1f}" fill="{hm_col}"/>')
 
         if aw_h >= 11:
-            elems.append(f'<text x="{x + bw / 2:.1f}" y="{aw_y + aw_h / 2 + 3.8:.1f}" font-size="10.5" font-weight="700" fill="#FAF8F4" text-anchor="middle">{aw_q[i]:.1f}</text>')
+            elems.append(f'<text x="{x + bw / 2:.1f}" y="{aw_y + aw_h / 2 + 3.8:.1f}" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">{aw_q[i]:.1f}</text>')
         if hm_h >= 11:
-            elems.append(f'<text x="{x + bw / 2:.1f}" y="{hm_y + hm_h / 2 + 3.8:.1f}" font-size="10.5" font-weight="700" fill="#FAF8F4" text-anchor="middle">{hm_q[i]:.1f}</text>')
+            elems.append(f'<text x="{x + bw / 2:.1f}" y="{hm_y + hm_h / 2 + 3.8:.1f}" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">{hm_q[i]:.1f}</text>')
 
         peak_tag = " PEAK" if i == hot_idx else ""
-        tot_col = EMBER_HOME if i == hot_idx else INK
+        tot_col = "#C8371E" if i == hot_idx else INK
         elems.append(f'<text x="{x + bw / 2:.1f}" y="{max(15.0, top_y - 5):.1f}" font-size="11.5" font-weight="800" fill="{tot_col}" text-anchor="middle">{totals[i]:.1f}{peak_tag}</text>')
         elems.append(f'<text x="{x + bw / 2:.1f}" y="123" font-size="11.5" font-weight="800" fill="{tot_col}" text-anchor="middle">{q_names[i]}</text>')
 
     svg = (
-        f'<svg viewBox="0 0 340 130" width="100%" height="122" role="img" aria-label="Combined Average Points by Quarter {html.escape(aw)} and {html.escape(hm)}">'
+        f'<svg viewBox="0 0 340 130" width="100%" height="120" role="img" aria-label="Combined Average Points by Quarter {html.escape(aw)} and {html.escape(hm)}">'
         f'{"".join(elems)}'
         f"</svg>"
     )
     return svg, h1_pts, h2_pts, hot_idx
 
 
-def _svg_run_scrimmage_map(aw: str, hm: str, aw_tr: dict[str, Any], hm_tr: dict[str, Any]) -> str:
+def _svg_run_scrimmage_map(aw: str, hm: str, aw_tr: dict[str, Any], hm_tr: dict[str, Any], aw_col: str = NAVY_AWAY, hm_col: str = EMBER_HOME) -> str:
     aw_best = _best_trench_lane(aw_tr)
     hm_best = _best_trench_lane(hm_tr)
     aw_raw = str(aw_best.get("label") or aw_best.get("lane") or "Middle")
@@ -592,8 +724,6 @@ def _svg_run_scrimmage_map(aw: str, hm: str, aw_tr: dict[str, Any], hm_tr: dict[
     aw_plain = PLAIN_LANE_NAMES.get(aw_raw, aw_raw)
     hm_plain = PLAIN_LANE_NAMES.get(hm_raw, hm_raw)
 
-    # X anchors along minimalist scrimmage diagram (width 340):
-    # Outside Left=36, LT=88, LG=130, C=170, RG=210, RT=252, Outside Right=304
     lane_x = {
         "L Edge": 36,
         "L Tackle": 88,
@@ -614,7 +744,7 @@ def _svg_run_scrimmage_map(aw: str, hm: str, aw_tr: dict[str, Any], hm_tr: dict[
     for lbl, nx in ol_nodes:
         is_lineman = lbl in {"LT", "LG", "C", "RG", "RT"}
         if is_lineman:
-            nodes_svg.append(f'<rect x="{nx - 15}" y="39" width="30" height="19" rx="4" fill="#FAF8F4" stroke="{EMERALD_RUN}" stroke-width="1.2"/>')
+            nodes_svg.append(f'<rect x="{nx - 15}" y="39" width="30" height="19" rx="4" fill="#FFFFFF" stroke="{EMERALD_RUN}" stroke-width="1.3"/>')
             nodes_svg.append(f'<text x="{nx}" y="52" font-size="10.5" font-weight="800" fill="{INK}" text-anchor="middle">{lbl}</text>')
         else:
             nodes_svg.append(f'<text x="{nx}" y="52" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">{lbl}</text>')
@@ -624,17 +754,15 @@ def _svg_run_scrimmage_map(aw: str, hm: str, aw_tr: dict[str, Any], hm_tr: dict[
 
     return (
         f'<svg viewBox="0 0 340 96" width="100%" height="84" role="img" aria-label="Weakest Run-Defense Gaps">'
-        f'<rect x="4" y="28" width="332" height="38" rx="6" fill="#E4EFE9" stroke="#C5DED0"/>'
-        f'<line x1="16" y1="47" x2="324" y2="47" stroke="#B4D2C1" stroke-dasharray="4 3"/>'
+        f'<rect x="4" y="28" width="332" height="38" rx="6" fill="#EDF7F1" stroke="#BFE1CE"/>'
+        f'<line x1="16" y1="47" x2="324" y2="47" stroke="#A7D4BB" stroke-dasharray="4 3"/>'
         f'{"".join(nodes_svg)}'
-        # Top Away arrow & callout
-        f'<line x1="{ax_x}" y1="22" x2="{ax_x}" y2="38" stroke="{NAVY_AWAY}" stroke-width="2.6" stroke-linecap="round"/>'
-        f'<polygon points="{ax_x - 5},33 {ax_x + 5},33 {ax_x},40" fill="{NAVY_AWAY}"/>'
-        f'<text x="{ax_x}" y="14" font-size="11" font-weight="800" fill="{NAVY_AWAY}" text-anchor="{aw_anchor}">{html.escape(aw)}: {html.escape(aw_plain)} ({aw_best["off_ypc"]:.1f} y/c, {ordinal(int(aw_best["off_rank"]))} vs {ordinal(int(aw_best["def_rank"]))})</text>'
-        # Bottom Home arrow & callout
-        f'<line x1="{hx_x}" y1="72" x2="{hx_x}" y2="57" stroke="{EMBER_HOME}" stroke-width="2.6" stroke-linecap="round"/>'
-        f'<polygon points="{hx_x - 5},62 {hx_x + 5},62 {hx_x},55" fill="{EMBER_HOME}"/>'
-        f'<text x="{hx_x}" y="89" font-size="11" font-weight="800" fill="{EMBER_HOME}" text-anchor="{hm_anchor}">{html.escape(hm)}: {html.escape(hm_plain)} ({hm_best["off_ypc"]:.1f} y/c, {ordinal(int(hm_best["off_rank"]))} vs {ordinal(int(hm_best["def_rank"]))})</text>'
+        f'<line x1="{ax_x}" y1="22" x2="{ax_x}" y2="38" stroke="{aw_col}" stroke-width="2.6" stroke-linecap="round"/>'
+        f'<polygon points="{ax_x - 5},33 {ax_x + 5},33 {ax_x},40" fill="{aw_col}"/>'
+        f'<text x="{ax_x}" y="14" font-size="11" font-weight="800" fill="{aw_col}" text-anchor="{aw_anchor}">{html.escape(aw)}: {html.escape(aw_plain)} ({aw_best["off_ypc"]:.1f} y/c, {ordinal(int(aw_best["off_rank"]))} vs {ordinal(int(aw_best["def_rank"]))})</text>'
+        f'<line x1="{hx_x}" y1="72" x2="{hx_x}" y2="57" stroke="{hm_col}" stroke-width="2.6" stroke-linecap="round"/>'
+        f'<polygon points="{hx_x - 5},62 {hx_x + 5},62 {hx_x},55" fill="{hm_col}"/>'
+        f'<text x="{hx_x}" y="89" font-size="11" font-weight="800" fill="{hm_col}" text-anchor="{hm_anchor}">{html.escape(hm)}: {html.escape(hm_plain)} ({hm_best["off_ypc"]:.1f} y/c, {ordinal(int(hm_best["off_rank"]))} vs {ordinal(int(hm_best["def_rank"]))})</text>'
         f"</svg>"
     )
 
@@ -643,8 +771,7 @@ def hm_x_check(hx_x: int) -> bool:
     return hx_x > 240
 
 
-def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str, Any]) -> str:
-    # Two separated horizontal tracks (Away row y=20, Home row y=35) above 0..4 yd axis at y=46 (labels at y=60)
+def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str, Any], aw_col: str = NAVY_AWAY, hm_col: str = EMBER_HOME) -> str:
     x0, x1 = 44.0, 326.0
     w = x1 - x0
 
@@ -653,7 +780,6 @@ def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str,
 
     def place_label(yds: float) -> tuple[float, str]:
         x_val = x_for(yds)
-        # Flip left near 2.8 NFL Avg or right edge so labels never cross the dashed reference line
         if (1.65 <= yds <= 2.95) or yds >= 3.35:
             return x_val - 9.0, "end"
         return x_val + 9.0, "start"
@@ -672,26 +798,41 @@ def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str,
     ticks = []
     for yv in (0, 1, 2, 3, 4):
         tx = x_for(float(yv))
-        ticks.append(f'<line x1="{tx:.1f}" y1="43" x2="{tx:.1f}" y2="49" stroke="{MUTED}" stroke-width="1.1"/>')
-        ticks.append(f'<text x="{tx:.1f}" y="60" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">{yv} yd</text>')
+        ticks.append(f'<line x1="{tx:.1f}" y1="54" x2="{tx:.1f}" y2="60" stroke="{MUTED}" stroke-width="1.1"/>')
+        ticks.append(f'<text x="{tx:.1f}" y="71" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">{yv} yd</text>')
 
     return (
-        f'<svg viewBox="0 0 364 64" width="100%" height="52" role="img" aria-label="Receiver Cushion Yard Ruler">'
-        f'<line x1="{x0:.1f}" y1="46" x2="{x1:.1f}" y2="46" stroke="{INK}" stroke-width="1.5"/>'
+        f'<svg viewBox="0 0 364 74" width="100%" height="58" role="img" aria-label="Receiver Cushion Yard Ruler">'
+        f'<line x1="{x0:.1f}" y1="57" x2="{x1:.1f}" y2="57" stroke="{INK}" stroke-width="1.5"/>'
         f'{"".join(ticks)}'
-        f'<line x1="{x_avg:.1f}" y1="12" x2="{x_avg:.1f}" y2="46" stroke="{MUTED}" stroke-width="1.3" stroke-dasharray="3 2"/>'
+        f'<line x1="{x_avg:.1f}" y1="13" x2="{x_avg:.1f}" y2="57" stroke="{MUTED}" stroke-width="1.3" stroke-dasharray="3 2"/>'
         f'<text x="{x_avg:.1f}" y="10" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">2.8 NFL Avg</text>'
-        f'<line x1="{x0:.1f}" y1="20" x2="{x_aw:.1f}" y2="20" stroke="#CBD5E1" stroke-width="2"/>'
-        f'<circle cx="{x_aw:.1f}" cy="20" r="4.8" fill="{NAVY_AWAY}"/>'
-        f'<text x="{aw_tx:.1f}" y="23.5" font-size="11" font-weight="800" fill="{NAVY_AWAY}" text-anchor="{aw_anchor}" paint-order="stroke" stroke="#F2EFE8" stroke-width="4" stroke-linejoin="round">{html.escape(aw_last)} {aw_sep:.1f}y</text>'
-        f'<line x1="{x0:.1f}" y1="35" x2="{x_hm:.1f}" y2="35" stroke="#F0CFC7" stroke-width="2"/>'
-        f'<circle cx="{x_hm:.1f}" cy="35" r="4.8" fill="{EMBER_HOME}"/>'
-        f'<text x="{hm_tx:.1f}" y="38.5" font-size="11" font-weight="800" fill="{EMBER_HOME}" text-anchor="{hm_anchor}" paint-order="stroke" stroke="#F2EFE8" stroke-width="4" stroke-linejoin="round">{html.escape(hm_last)} {hm_sep:.1f}y</text>'
+        f'<line x1="{x0:.1f}" y1="23" x2="{x_aw:.1f}" y2="23" stroke="#D1D5DB" stroke-width="2"/>'
+        f'<circle cx="{x_aw:.1f}" cy="23" r="4.8" fill="{aw_col}"/>'
+        f'<text x="{aw_tx:.1f}" y="26.5" font-size="11" font-weight="800" fill="{aw_col}" text-anchor="{aw_anchor}" paint-order="stroke" stroke="{HALO}" stroke-width="4" stroke-linejoin="round">{html.escape(aw_last)} {aw_sep:.1f}y</text>'
+        f'<line x1="{x0:.1f}" y1="44" x2="{x_hm:.1f}" y2="44" stroke="#D1D5DB" stroke-width="2"/>'
+        f'<circle cx="{x_hm:.1f}" cy="44" r="4.8" fill="{hm_col}"/>'
+        f'<text x="{hm_tx:.1f}" y="47.5" font-size="11" font-weight="800" fill="{hm_col}" text-anchor="{hm_anchor}" paint-order="stroke" stroke="{HALO}" stroke-width="4" stroke-linejoin="round">{html.escape(hm_last)} {hm_sep:.1f}y</text>'
         f"</svg>"
     )
 
 
-def _svg_luck_gap_plot(aw: str, hm: str, lk: dict[str, Any]) -> str:
+def _utm_campaign_slug(pkt: dict[str, Any]) -> str:
+    aw = str(pkt.get("away") or "").lower()
+    hm = str(pkt.get("home") or "").lower()
+    week = int(pkt.get("week") or 13)
+    slot = _slate_window_tag(pkt).upper()
+    suffix = ""
+    if "THURSDAY" in slot:
+        suffix = "-tnf"
+    elif "SUNDAY NIGHT" in slot:
+        suffix = "-snf"
+    elif "MONDAY" in slot:
+        suffix = "-mnf"
+    return f"w{week}-{aw}-{hm}{suffix}"
+
+
+def _svg_luck_gap_plot(aw: str, hm: str, lk: dict[str, Any], aw_col: str = NAVY_AWAY, hm_col: str = EMBER_HOME) -> str:
     aw_iw, aw_i = int(lk["away_int_worthy"]), int(lk["away_ints"])
     hm_iw, hm_i = int(lk["home_int_worthy"]), int(lk["home_ints"])
     max_v = max(16, aw_iw + 2, hm_iw + 2)
@@ -708,17 +849,17 @@ def _svg_luck_gap_plot(aw: str, hm: str, lk: dict[str, Any]) -> str:
 
     return (
         f'<svg viewBox="0 0 364 48" width="100%" height="44" role="img" aria-label="Turnover Luck Almost-Picked vs Actual Interceptions">'
-        f'<text x="0" y="15" font-size="11.5" font-weight="800" fill="{NAVY_AWAY}">{html.escape(aw)}</text>'
-        f'<line x1="{x0:.1f}" y1="11" x2="{x1:.1f}" y2="11" stroke="#DDD5C7" stroke-width="2"/>'
-        f'<line x1="{px(aw_i):.1f}" y1="11" x2="{px(aw_iw):.1f}" y2="11" stroke="{NAVY_AWAY}" stroke-width="3"/>'
-        f'<circle cx="{px(aw_i):.1f}" cy="11" r="4.8" fill="{NAVY_AWAY}"/>'
-        f'<circle cx="{px(aw_iw):.1f}" cy="11" r="4.8" fill="#FAF8F4" stroke="{NAVY_AWAY}" stroke-width="2.2"/>'
+        f'<text x="0" y="15" font-size="11.5" font-weight="800" fill="{aw_col}">{html.escape(aw)}</text>'
+        f'<line x1="{x0:.1f}" y1="11" x2="{x1:.1f}" y2="11" stroke="#E5E7EB" stroke-width="2"/>'
+        f'<line x1="{px(aw_i):.1f}" y1="11" x2="{px(aw_iw):.1f}" y2="11" stroke="{aw_col}" stroke-width="3"/>'
+        f'<circle cx="{px(aw_i):.1f}" cy="11" r="4.8" fill="{aw_col}"/>'
+        f'<circle cx="{px(aw_iw):.1f}" cy="11" r="4.8" fill="#FFFFFF" stroke="{aw_col}" stroke-width="2.2"/>'
         f'<text x="188" y="15" font-size="11" font-weight="800" fill="{INK}">{aw_i} INTs vs {aw_iw} close ({aw_note})</text>'
-        f'<text x="0" y="38" font-size="11.5" font-weight="800" fill="{EMBER_HOME}">{html.escape(hm)}</text>'
-        f'<line x1="{x0:.1f}" y1="34" x2="{x1:.1f}" y2="34" stroke="#DDD5C7" stroke-width="2"/>'
-        f'<line x1="{px(hm_i):.1f}" y1="34" x2="{px(hm_iw):.1f}" y2="34" stroke="{EMBER_HOME}" stroke-width="3"/>'
-        f'<circle cx="{px(hm_i):.1f}" cy="34" r="4.8" fill="{EMBER_HOME}"/>'
-        f'<circle cx="{px(hm_iw):.1f}" cy="34" r="4.8" fill="#FAF8F4" stroke="{EMBER_HOME}" stroke-width="2.2"/>'
+        f'<text x="0" y="38" font-size="11.5" font-weight="800" fill="{hm_col}">{html.escape(hm)}</text>'
+        f'<line x1="{x0:.1f}" y1="34" x2="{x1:.1f}" y2="34" stroke="#E5E7EB" stroke-width="2"/>'
+        f'<line x1="{px(hm_i):.1f}" y1="34" x2="{px(hm_iw):.1f}" y2="34" stroke="{hm_col}" stroke-width="3"/>'
+        f'<circle cx="{px(hm_i):.1f}" cy="34" r="4.8" fill="{hm_col}"/>'
+        f'<circle cx="{px(hm_iw):.1f}" cy="34" r="4.8" fill="#FFFFFF" stroke="{hm_col}" stroke-width="2.2"/>'
         f'<text x="188" y="38" font-size="11" font-weight="800" fill="{INK}">{hm_i} INTs vs {hm_iw} close ({hm_note})</text>'
         f"</svg>"
     )
@@ -729,6 +870,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     hm = pkt["home"]
     aw_name = pkt["away_name"]
     hm_name = pkt["home_name"]
+    aw_col, hm_col = _resolve_team_colors(aw, hm)
     wx = pkt["weather"]
     he = pkt["hidden_edges"]
     q = pkt["quarters"]
@@ -746,25 +888,26 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     hm_3d = _board_metric(pkt["home_atk_board"], "3rd-Down")
     hm_rz = _board_metric(pkt["home_atk_board"], "Red-Zone")
 
-    # SVG 5: Quarter Rhythm Chart
-    q_svg, h1_pts, h2_pts, hot_idx = _svg_quarter_rhythm(aw, hm, q)
+    # Quarter Rhythm Chart
+    q_svg, h1_pts, h2_pts, hot_idx = _svg_quarter_rhythm(aw, hm, q, aw_col=aw_col, hm_col=hm_col)
     q_labels = ["Q1", "Q2", "Q3", "Q4"]
     q_comb_peak = round(float(q["away_scored"][hot_idx]) + float(q["home_scored"][hot_idx]), 1)
 
-    # SVG 1: Surprise Risk Speedometer Gauge
+    # Surprise Risk Gauge + WHOOP Tricolor Verdict Pill
     cs = int(pkt["chaos"]["score"])
+    risk_bg, risk_fg, risk_badge = _whoop_badge_colors(cs, invert=True)
     vol_label = "High Swing" if cs >= 65 else ("Balanced" if cs >= 45 else "Steady Script")
-    gauge_svg = _svg_surprise_gauge(cs, vol_label)
+    gauge_svg = _svg_surprise_gauge(cs, vol_label, accent_col=risk_fg)
 
-    # SVG 2: Healthy Payroll Donut Rings
+    # Healthy Payroll Donut Rings
     ap = he["away_paid"]
     hp = he["home_paid"]
-    donuts_svg = _svg_payroll_donuts(aw, float(ap["on_field_pct"]), hm, float(hp["on_field_pct"]))
+    donuts_svg = _svg_payroll_donuts(aw, float(ap["on_field_pct"]), hm, float(hp["on_field_pct"]), aw_col=aw_col, hm_col=hm_col)
     aw_inj = _clean_injury_names(pkt["injuries"]["away"])
     hm_inj = _clean_injury_names(pkt["injuries"]["home"])
 
-    # SVG 3: Crowd Sound Wave + Weather
-    sound_svg, crowd_label = _svg_crowd_sound_bars(float(he["crowd_z"]))
+    # Crowd Sound Wave + Weather
+    sound_svg, crowd_label = _svg_crowd_sound_bars(float(he["crowd_z"]), hm_col=hm_col)
     crowd_note = (
         f"{html.escape(str(he['crowd_stadium']))} forces silent snap timing on 3rd down."
         if float(he["crowd_z"]) >= 0.1
@@ -793,29 +936,30 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
         else:
             wx_twin_line = "Dry outdoor footing keeps passing and kicking steady."
 
-    # SVG 4: Team Strength & Clock IQ Mirror Chart
+    # Team Strength & Clock IQ Mirror Chart
     strength_rows = [
         ("Offense", int(pkt["away_off_grade"]), int(pkt["home_off_grade"])),
         ("Defense", int(pkt["away_def_grade"]), int(pkt["home_def_grade"])),
         ("Special Teams", int(st["away_grade"]), int(st["home_grade"])),
         ("2-Min Clock IQ", int(ac["iq"]), int(hc["iq"])),
     ]
-    mirror_svg = _svg_strength_mirror(aw, hm, strength_rows)
+    mirror_svg = _svg_strength_mirror(aw, hm, strength_rows, aw_col=aw_col, hm_col=hm_col)
 
-    # SVG 6: Scrimmage Map + Cushion Ruler + Turnover Luck Dot Plot
-    scrimmage_svg = _svg_run_scrimmage_map(aw, hm, aw_tr, hm_tr)
-    cushion_svg = _svg_cushion_ruler(aw, hm, aw_pr, hm_pr)
-    luck_svg = _svg_luck_gap_plot(aw, hm, lk)
+    # Scrimmage Map + Cushion Ruler + Turnover Luck Dot Plot
+    scrimmage_svg = _svg_run_scrimmage_map(aw, hm, aw_tr, hm_tr, aw_col=aw_col, hm_col=hm_col)
+    cushion_svg = _svg_cushion_ruler(aw, hm, aw_pr, hm_pr, aw_col=aw_col, hm_col=hm_col)
+    luck_svg = _svg_luck_gap_plot(aw, hm, lk, aw_col=aw_col, hm_col=hm_col)
 
     aw_rz_val = float(str(aw_rz["atk_val"]).rstrip("%") or 55)
     hm_rz_val = float(str(hm_rz["atk_val"]).rstrip("%") or 55)
 
-    # Corrected Pass-Rush Attribution:
-    # aw_pr["press_pct"] is hm defense rushing aw offense; hm_pr["press_pct"] is aw defense rushing hm offense!
+    # Corrected Pass-Rush Attribution + WHOOP Blitz Grade Pills
     hm_rush_pct = float(aw_pr["press_pct"])
     hm_rush_rk = int(aw_pr["press_rank"])
     aw_rush_pct = float(hm_pr["press_pct"])
     aw_rush_rk = int(hm_pr["press_rank"])
+    aw_bp_bg, aw_bp_fg, _ = _whoop_badge_colors(int(aw_pr["qb_blitz_grade"]), invert=False)
+    hm_bp_bg, hm_bp_fg, _ = _whoop_badge_colors(int(hm_pr["qb_blitz_grade"]), invert=False)
 
     # Four Non-Spread Angles (game-specific 2x2 plain-English cards)
     q1_aw = float(q["away_scored"][0])
@@ -884,9 +1028,12 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
 
     lead_para = _editorial_lead(pkt, h1_pts, h2_pts)
     logo_svg = _gse_crown_mark_svg()
+    slate_tag = _slate_window_tag(pkt)
+    campaign_slug = _utm_campaign_slug(pkt)
+    qr_url = f"https://galaxysportsedge.com/packages?utm_source=guide-qr&utm_medium=qr&utm_campaign={campaign_slug}"
     qr_badge_html = (
-        f'<div class="cta-qr-box">{render_qr_svg("https://www.galaxysportsedge.com/packages", size_px=34)}'
-        f'<span class="cta-qr-lbl">Scan<br/>Board</span></div>'
+        f'<div class="cta-qr-box">{render_qr_svg(qr_url, size_px=46)}'
+        f'<span class="cta-qr-lbl">Scan Live<br/>Board</span></div>'
         if with_qr
         else ""
     )
@@ -897,12 +1044,12 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Galaxy Sports Edge | {html.escape(aw)} at {html.escape(hm)} Visual Matchup Guide</title>
+<title>Galaxy Sports Edge | {html.escape(aw)} at {html.escape(hm)} Matchup Guide</title>
 <style>
   @page {{ size: 8.5in 11in; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    background: #FAF8F4;
+    background: {PAPER};
     color: {INK};
     font-family: 'Segoe UI', 'Calibri', system-ui, -apple-system, sans-serif;
     -webkit-print-color-adjust: exact;
@@ -912,70 +1059,126 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     width: 816px;
     height: 1056px;
     overflow: hidden;
-    background: #FAF8F4;
+    background: {PAPER};
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
 
-  /* Top Obsidian Brand Crown */
+  /* Split Team-Color Editorial Header (Broadcast Scorebug) */
+  .split-stripe {{
+    height: 5px;
+    width: 100%;
+    background: linear-gradient(90deg, {aw_col} 0%, {aw_col} 50%, {hm_col} 50%, {hm_col} 100%);
+  }}
   .crown {{
-    background: #08090C;
-    color: #EDE8E0;
-    padding: 9px 24px 7px;
-    border-bottom: 3px solid #FF4D2E;
+    background: #090C12;
+    color: #F3F4F6;
+    padding: 8px 26px 9px;
+    border-bottom: 1px solid #1F2430;
   }}
   .crown-top {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #23262E;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #1E2330;
   }}
   .crown-brand {{ display: flex; align-items: center; gap: 9px; }}
-  .crown-name {{ font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #EDE8E0; }}
-  .crown-sub {{ font-size: 11px; color: #A8A298; }}
-  .crown-date {{ font-size: 11px; color: #C4BFB6; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }}
-  .crown-title {{
-    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
-    font-size: 22.5px;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    line-height: 1.04;
-    text-transform: uppercase;
-    color: #EDE8E0;
-    margin-top: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }}
-  .crown-at {{ color: #FF4D2E; margin: 0 7px; }}
-  .crown-meta {{
+  .crown-name {{ font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #F9FAFB; }}
+  .crown-sub {{ font-size: 11px; color: #9CA3AF; font-weight: 600; letter-spacing: 0.04em; }}
+  .crown-date {{ font-size: 11px; color: #D1D5DB; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }}
+  .scorebug {{
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    font-size: 11.5px;
-    color: #D4CFC6;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 7px;
+  }}
+  .sb-side {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }}
+  .sb-side.home {{ justify-content: flex-end; text-align: right; }}
+  .team-badge {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 36px;
+    padding: 0 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.22);
+    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }}
+  .sb-name {{
+    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }}
+  .sb-rec {{
+    font-size: 11px;
+    color: #9CA3AF;
+    font-weight: 600;
     margin-top: 2px;
     font-variant-numeric: tabular-nums;
   }}
+  .sb-mid {{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }}
+  .sb-at {{
+    background: #1C2230;
+    color: #FF5A3C;
+    border: 1px solid #2D3548;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }}
+  .sb-venue {{
+    font-size: 11px;
+    color: #D1D5DB;
+    font-weight: 600;
+    margin-top: 3px;
+    white-space: nowrap;
+  }}
 
-  /* Single-Page Visual Body */
+  /* Airy Gallery-White Body */
   .sheet-body {{
     flex: 1;
-    padding: 7px 24px 6px;
+    padding: 6px 26px 5px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-height: 0;
   }}
 
-  .lead-row {{
-    padding-bottom: 5px;
-    border-bottom: 1px solid {HAIR};
+  /* 5-Second Read Banner */
+  .lead-banner {{
+    background: {SURFACE};
+    border: 1px solid {HAIR};
+    border-left: 4px solid {aw_col};
+    border-radius: 5px;
+    padding: 6px 11px;
   }}
   .lead-text {{
-    font-size: 12.2px;
+    font-size: 12.1px;
     line-height: 1.32;
     color: {INK};
     font-weight: 500;
@@ -986,48 +1189,62 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: {EMBER_HOME};
+    color: {aw_col};
     margin-right: 7px;
   }}
 
-  /* Band 1: 3 Top Visual Signal Cards */
-  .kpi-row {{
+  /* Band 1: Open 3-Column Executive Strip (Hairline Dividers, Zero Box Clutter) */
+  .kpi-strip {{
     display: grid;
-    grid-template-columns: 0.95fr 1.15fr 1.05fr;
-    gap: 10px;
+    grid-template-columns: 1.06fr 1.08fr 1.02fr;
+    border-top: 1px solid {HAIR};
+    border-bottom: 1px solid {HAIR};
+    padding: 6px 0;
   }}
-  .v-card {{
-    background: #F2EFE8;
-    border: 1px solid {HAIR};
-    border-radius: 6px;
-    padding: 6px 10px;
+  .strip-col {{
+    padding: 0 11px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
+  .strip-col:first-child {{ padding-left: 0; }}
+  .strip-col:last-child {{ padding-right: 0; }}
+  .strip-col + .strip-col {{ border-left: 1px solid {HAIR}; }}
+
   .v-head {{
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 6px;
-    margin-bottom: 3px;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 2px;
   }}
   .v-ttl {{
-    font-size: 12px;
+    font-size: 11.4px;
     font-weight: 800;
     color: {INK};
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    white-space: nowrap;
   }}
+  .kpi-pair {{ display: flex; align-items: center; gap: 5px; flex-shrink: 0; }}
   .v-kpi {{
     font-size: 16px;
     font-weight: 800;
-    color: {EMBER_HOME};
+    color: {INK};
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }}
+  .whoop-pill {{
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }}
   .v-key {{
-    font-size: 11px;
-    line-height: 1.32;
+    font-size: 11.1px;
+    line-height: 1.3;
     color: {SLATE};
   }}
   .v-key b {{ color: {INK}; }}
@@ -1035,159 +1252,166 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 4px 0;
+    margin: 3px 0;
   }}
   .crowd-lbl {{
-    font-size: 13px;
+    font-size: 12.8px;
     font-weight: 800;
     color: {INK};
-    line-height: 1.2;
+    line-height: 1.18;
   }}
   .wx-pill {{
-    background: #FAF8F4;
+    background: {SURFACE};
     border: 1px solid {HAIR};
     border-radius: 4px;
-    padding: 4px 8px;
+    padding: 3px 8px;
     font-size: 11.2px;
     font-weight: 700;
     color: {INK};
-    margin-top: 3px;
+    margin-top: 2px;
   }}
 
-  /* Band 2: Core Analytical Charts */
-  .charts-row {{
+  /* Band 2 & Band 3: Editorial 2-Column Sections Separated by Crisp Center Divider */
+  .charts-row, .field-row {{
     display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid {HAIR};
+    padding-bottom: 4px;
   }}
+  .col-left {{ padding-right: 14px; }}
+  .col-right {{ padding-left: 14px; border-left: 1px solid {HAIR}; }}
+
   .legend-pills {{
     display: flex;
     gap: 10px;
     font-size: 11px;
     font-weight: 800;
   }}
-  .lg-aw {{ color: {NAVY_AWAY}; }}
-  .lg-hm {{ color: {EMBER_HOME}; }}
+  .lg-aw {{ color: {aw_col}; }}
+  .lg-hm {{ color: {hm_col}; }}
 
-  /* Band 3: Field Diagrams & Matchup Dots */
-  .field-row {{
-    display: grid;
-    grid-template-columns: 1fr 1.12fr;
-    gap: 12px;
-  }}
   .rz-bar-row {{
     display: grid;
-    grid-template-columns: 40px 1fr 144px;
+    grid-template-columns: 38px 1fr 142px;
     align-items: center;
     gap: 8px;
-    margin-top: 4px;
+    margin-top: 3px;
     font-size: 11.2px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }}
-  .rz-track {{ height: 9px; background: #E3DDD1; border-radius: 4px; overflow: hidden; }}
-  .rz-fill {{ height: 100%; border-radius: 4px; }}
+  .rz-track {{ height: 8.5px; background: #ECEFF4; border-radius: 999px; overflow: hidden; }}
+  .rz-fill {{ height: 100%; border-radius: 999px; }}
   .qb-line {{
-    font-size: 11.4px;
+    font-size: 11.3px;
     line-height: 1.35;
     color: {SLATE};
     margin-bottom: 3px;
     font-variant-numeric: tabular-nums;
   }}
   .qb-line b {{ color: {INK}; }}
-
-  /* Band 4: Spacious 2x2 Beyond the Point Spread */
-  .angles-box {{
-    border-top: 1px solid {HAIR};
-    padding-top: 5px;
+  .blitz-pill {{
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 0 5px;
+    border-radius: 4px;
   }}
+
+  /* Band 4: Crisp Top-Accent 2x2 Action Cards */
+  .angles-box {{ padding-top: 1px; }}
   .sec-bar {{
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }}
   .sec-title {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
     font-size: 15px;
     font-weight: 800;
     color: {INK};
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }}
-  .sec-sub {{ font-size: 11.2px; color: {MUTED}; }}
+  .sec-sub {{ font-size: 11.1px; color: {MUTED}; }}
   .angles-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 5px 12px;
+    gap: 6px 12px;
   }}
   .ang-card {{
-    background: #F2EFE8;
-    border-left: 3px solid {EMBER_HOME};
-    border-radius: 4px;
-    padding: 5px 9px;
+    background: {SURFACE};
+    border: 1px solid {HAIR};
+    border-top: 3px solid {aw_col};
+    border-radius: 5px;
+    padding: 5px 10px;
   }}
-  .ang-h {{ font-size: 12.2px; font-weight: 800; color: {INK}; margin-bottom: 1px; }}
-  .ang-p {{ font-size: 11.4px; line-height: 1.3; color: {SLATE}; }}
+  .ang-card.alt {{ border-top-color: {hm_col}; }}
+  .ang-h {{ font-size: 12.1px; font-weight: 800; color: {INK}; margin-bottom: 2px; }}
+  .ang-p {{ font-size: 11.3px; line-height: 1.3; color: {SLATE}; }}
   .ang-p b {{ color: {INK}; }}
 
-  /* Bottom Obsidian CTA */
+  /* Bottom Conversion Footer */
   .cta-obsidian {{
-    background: #08090C;
-    border-top: 3px solid #FF4D2E;
-    padding: 7px 24px 6px;
-    color: #EDE8E0;
+    background: #090C12;
+    border-top: 3px solid {hm_col};
+    padding: 5px 26px 5px;
+    color: #F3F4F6;
   }}
   .cta-row {{ display: flex; justify-content: space-between; align-items: center; gap: 14px; }}
-  .cta-title {{ font-size: 12.2px; font-weight: 700; color: #EDE8E0; }}
-  .cta-sub {{ font-size: 11px; color: #A8A298; margin-top: 1px; }}
+  .cta-title {{ font-size: 12.2px; font-weight: 700; color: #FFFFFF; }}
+  .cta-sub {{ font-size: 11px; color: #9CA3AF; margin-top: 1px; }}
   .cta-actions {{ display: flex; align-items: center; gap: 10px; }}
   .cta-qr-box {{
     display: flex;
     align-items: center;
-    gap: 6px;
-    background: #13161D;
-    border: 1px solid #2A2F3B;
-    border-radius: 4px;
-    padding: 2px 6px 2px 2px;
+    gap: 7px;
+    background: #141923;
+    border: 1px solid #2A3242;
+    border-radius: 5px;
+    padding: 3px 8px 3px 3px;
   }}
   .cta-qr-lbl {{
     font-size: 11px;
     font-weight: 700;
-    color: #EDE8E0;
-    line-height: 1.1;
+    color: #F3F4F6;
+    line-height: 1.12;
     white-space: nowrap;
   }}
   .cta-btn {{
     background: #FF4D2E;
-    color: #08090C;
-    font-size: 11px;
+    color: #090C12;
+    font-size: 11.2px;
     font-weight: 800;
     letter-spacing: 0.04em;
-    padding: 7px 13px;
-    border-radius: 4px;
+    padding: 8px 14px;
+    border-radius: 5px;
     text-transform: uppercase;
     white-space: nowrap;
   }}
   .cta-foot {{
     margin-top: 5px;
     padding-top: 4px;
-    border-top: 1px solid #23262E;
+    border-top: 1px solid #1E2330;
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color: #A8A298;
+    color: #9CA3AF;
   }}
 </style>
 </head>
 <body>
 
 <section class="sheet-page">
+  <div class="split-stripe"></div>
   <div class="crown">
     <div class="crown-top">
       <div class="crown-brand">
         {logo_svg}
         <div>
           <div class="crown-name">Galaxy Sports Edge</div>
-          <div class="crown-sub">NFL Week {pkt['week']} Visual Matchup Guide &middot; v3 Edition</div>
+          <div class="crown-sub">{slate_tag}</div>
         </div>
       </div>
       <div class="crown-date">
@@ -1195,33 +1419,44 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
         <div>{html.escape(pkt['h2h'])}</div>
       </div>
     </div>
-    <div class="crown-title">
-      <span>{html.escape(aw_name)}</span>
-      <span class="crown-at">AT</span>
-      <span>{html.escape(hm_name)}</span>
-    </div>
-    <div class="crown-meta">
-      <span>{html.escape(aw)} ({html.escape(_normalize_record(pkt['away_record']))}) at {html.escape(hm)} ({html.escape(_normalize_record(pkt['home_record']))})  &middot;  {stadium_clean}</span>
-      <span>{wx_subtitle}</span>
+    <div class="scorebug">
+      <div class="sb-side">
+        <span class="team-badge" style="background:{aw_col}">{html.escape(aw)}</span>
+        <div>
+          <div class="sb-name">{html.escape(aw_name)}</div>
+          <div class="sb-rec">{html.escape(_normalize_record(pkt['away_record']))} &middot; Off {pkt['away_off_grade']} / Def {pkt['away_def_grade']}</div>
+        </div>
+      </div>
+      <div class="sb-mid">
+        <span class="sb-at">AT</span>
+        <span class="sb-venue">{stadium_clean} &middot; {wx_subtitle}</span>
+      </div>
+      <div class="sb-side home">
+        <div>
+          <div class="sb-name">{html.escape(hm_name)}</div>
+          <div class="sb-rec">{html.escape(_normalize_record(pkt['home_record']))} &middot; Off {pkt['home_off_grade']} / Def {pkt['home_def_grade']}</div>
+        </div>
+        <span class="team-badge" style="background:{hm_col}">{html.escape(hm)}</span>
+      </div>
     </div>
   </div>
 
   <div class="sheet-body">
-    <div class="lead-row">
-      <div class="lead-text"><span class="lead-tag">Game Setup</span>{html.escape(lead_para)}</div>
+    <div class="lead-banner">
+      <div class="lead-text"><span class="lead-tag">5-Second Read</span>{html.escape(lead_para)}</div>
     </div>
 
-    <div class="kpi-row">
-      <div class="v-card">
+    <div class="kpi-strip">
+      <div class="strip-col">
         <div class="v-head">
           <span class="v-ttl">Surprise Risk</span>
-          <span class="v-kpi">{cs} / 100</span>
+          <span class="kpi-pair"><span class="whoop-pill" style="background:{risk_bg};color:{risk_fg}">{risk_badge}</span><span class="v-kpi">{cs}/100</span></span>
         </div>
         {gauge_svg}
         <div class="v-key"><b>0 = predictable</b> &middot; 100 = wild swing risk from weather, turnovers, or injuries.</div>
       </div>
 
-      <div class="v-card">
+      <div class="strip-col">
         <div class="v-head">
           <span class="v-ttl">Healthy Roster Value</span>
           <span class="v-key">Cap on field</span>
@@ -1230,7 +1465,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
         <div class="v-key"><b>{html.escape(aw)} Out:</b> {html.escape(aw_inj)}<br/><b>{html.escape(hm)} Out:</b> {html.escape(hm_inj)}</div>
       </div>
 
-      <div class="v-card">
+      <div class="strip-col">
         <div class="v-head">
           <span class="v-ttl">Crowd &amp; Weather</span>
         </div>
@@ -1247,7 +1482,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     </div>
 
     <div class="charts-row">
-      <div class="v-card">
+      <div class="col-left">
         <div class="v-head">
           <span class="v-ttl">Team Ratings vs. NFL Average</span>
           <span class="legend-pills"><span class="lg-aw">&#9632; {html.escape(aw)}</span><span class="lg-hm">&#9632; {html.escape(hm)}</span></span>
@@ -1256,7 +1491,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
         {mirror_svg}
       </div>
 
-      <div class="v-card">
+      <div class="col-right">
         <div class="v-head">
           <span class="v-ttl">Scoring Rhythm by Quarter</span>
           <span class="legend-pills"><span class="lg-aw">&#9632; {html.escape(aw)}</span><span class="lg-hm">&#9632; {html.escape(hm)}</span></span>
@@ -1267,7 +1502,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     </div>
 
     <div class="field-row">
-      <div class="v-card">
+      <div class="col-left">
         <div class="v-head">
           <span class="v-ttl">Run-Game Gaps &amp; Inside the 20</span>
         </div>
@@ -1275,24 +1510,24 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
         {scrimmage_svg}
         <div class="v-key" style="margin-top:2px"><b>Inside-20 TD Rate</b> (TDs instead of field goals) &amp; 3rd Downs:</div>
         <div class="rz-bar-row">
-          <b style="color:{NAVY_AWAY}">{html.escape(aw)}</b>
-          <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, aw_rz_val):.1f}%;background:{NAVY_AWAY}"></div></div>
+          <b style="color:{aw_col}">{html.escape(aw)}</b>
+          <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, aw_rz_val):.1f}%;background:{aw_col}"></div></div>
           <span><b>{html.escape(str(aw_rz['atk_val']))}</b> ({ordinal(int(aw_rz['atk_rank']))}) &middot; {html.escape(str(aw_3d['atk_val']))} 3D</span>
         </div>
         <div class="rz-bar-row">
-          <b style="color:{EMBER_HOME}">{html.escape(hm)}</b>
-          <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, hm_rz_val):.1f}%;background:{EMBER_HOME}"></div></div>
+          <b style="color:{hm_col}">{html.escape(hm)}</b>
+          <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, hm_rz_val):.1f}%;background:{hm_col}"></div></div>
           <span><b>{html.escape(str(hm_rz['atk_val']))}</b> ({ordinal(int(hm_rz['atk_rank']))}) &middot; {html.escape(str(hm_3d['atk_val']))} 3D</span>
         </div>
       </div>
 
-      <div class="v-card">
+      <div class="col-right">
         <div class="v-head">
           <span class="v-ttl">Pass Rush, Receiver Cushion &amp; Luck</span>
         </div>
         <div>
-          <div class="qb-line"><b style="color:{NAVY_AWAY}">{html.escape(aw_pr['qb_name'])} ({html.escape(aw)}):</b> {aw_pr['qb_blitz_grade']}/100 vs blitz &middot; {aw_pr['off_sack_pct']}% sacks ({ordinal(aw_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(hm)} {ordinal(hm_rush_rk)} rush ({hm_rush_pct:.1f}%)</b></div>
-          <div class="qb-line"><b style="color:{EMBER_HOME}">{html.escape(hm_pr['qb_name'])} ({html.escape(hm)}):</b> {hm_pr['qb_blitz_grade']}/100 vs blitz &middot; {hm_pr['off_sack_pct']}% sacks ({ordinal(hm_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(aw)} {ordinal(aw_rush_rk)} rush ({aw_rush_pct:.1f}%)</b></div>
+          <div class="qb-line"><b style="color:{aw_col}">{html.escape(aw_pr['qb_name'])} ({html.escape(aw)}):</b> <span class="blitz-pill" style="background:{aw_bp_bg};color:{aw_bp_fg}">{aw_pr['qb_blitz_grade']}/100 vs blitz</span> &middot; {aw_pr['off_sack_pct']}% sacks ({ordinal(aw_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(hm)} {ordinal(hm_rush_rk)} rush ({hm_rush_pct:.1f}%)</b></div>
+          <div class="qb-line"><b style="color:{hm_col}">{html.escape(hm_pr['qb_name'])} ({html.escape(hm)}):</b> <span class="blitz-pill" style="background:{hm_bp_bg};color:{hm_bp_fg}">{hm_pr['qb_blitz_grade']}/100 vs blitz</span> &middot; {hm_pr['off_sack_pct']}% sacks ({ordinal(hm_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(aw)} {ordinal(aw_rush_rk)} rush ({aw_rush_pct:.1f}%)</b></div>
         </div>
         <div class="v-key" style="margin-top:2px"><b>Receiver Cushion</b> (yards from nearest defender on catches; ~2.8 is NFL avg):</div>
         {cushion_svg}
@@ -1311,7 +1546,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
           <div class="ang-h">1st Quarter &amp; 1st Half</div>
           <div class="ang-p">{p1q_text}</div>
         </div>
-        <div class="ang-card">
+        <div class="ang-card alt">
           <div class="ang-h">Player Stats (Props)</div>
           <div class="ang-p">{prop_text}</div>
         </div>
@@ -1319,7 +1554,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
           <div class="ang-h">Safer Alternate Numbers</div>
           <div class="ang-p">{alt_text}</div>
         </div>
-        <div class="ang-card">
+        <div class="ang-card alt">
           <div class="ang-h">Taking Early Cashouts</div>
           <div class="ang-p">{cash_text}</div>
         </div>
@@ -1339,7 +1574,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
       </div>
     </div>
     <div class="cta-foot">
-      <span>Galaxy Sports Edge &middot; v3 Edition &middot; 2026 NFL Tracking &amp; Live Weather (Through Week {pkt['max_week']})</span>
+      <span>Galaxy Sports Edge &middot; 2026 NFL Tracking &amp; Live Stadium Weather (Through Week {pkt['max_week']})</span>
       <span>Page 1 of 1</span>
     </div>
   </div>
@@ -1381,11 +1616,12 @@ def _sha256_file(path: Path | None) -> str | None:
 
 
 def render_social_x_card_html(pkt: dict[str, Any]) -> str:
-    """Render a zero-clipping 1200x675 16:9 X/Twitter preview card from pkt (zero pick leaks)."""
+    """Render a zero-clipping 1200x675 16:9 X/Twitter broadcast card from pkt (zero pick leaks)."""
     aw = pkt["away"]
     hm = pkt["home"]
     aw_name = pkt["away_name"]
     hm_name = pkt["home_name"]
+    aw_col, hm_col = _resolve_team_colors(aw, hm)
     wx = pkt["weather"]
     he = pkt["hidden_edges"]
     q = pkt["quarters"]
@@ -1396,16 +1632,17 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     lead_para = _editorial_lead(pkt, h1_pts, h2_pts)
 
     cs = int(pkt["chaos"]["score"])
+    risk_bg, risk_fg, risk_badge = _whoop_badge_colors(cs, invert=True)
     vol_label = "High Swing" if cs >= 65 else ("Balanced" if cs >= 45 else "Steady Script")
-    gauge_svg = _svg_surprise_gauge(cs, vol_label)
+    gauge_svg = _svg_surprise_gauge(cs, vol_label, accent_col=risk_fg)
 
     ap = he["away_paid"]
     hp = he["home_paid"]
-    donuts_svg = _svg_payroll_donuts(aw, float(ap["on_field_pct"]), hm, float(hp["on_field_pct"]))
+    donuts_svg = _svg_payroll_donuts(aw, float(ap["on_field_pct"]), hm, float(hp["on_field_pct"]), aw_col=aw_col, hm_col=hm_col)
     aw_inj = _clean_injury_names(pkt["injuries"]["away"])
     hm_inj = _clean_injury_names(pkt["injuries"]["home"])
 
-    sound_svg, crowd_label = _svg_crowd_sound_bars(float(he["crowd_z"]))
+    sound_svg, crowd_label = _svg_crowd_sound_bars(float(he["crowd_z"]), hm_col=hm_col)
     hrs = wx.get("hours") or []
     t0 = int(hrs[0]["temp_f"]) if hrs else int(round(wx["temp_avg_f"]))
     stadium_clean = html.escape(str(he["crowd_stadium"]))
@@ -1425,6 +1662,7 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     hm_plain = PLAIN_LANE_NAMES.get(str(hm_best.get("label") or "Middle"), "Middle")
 
     logo_svg = _gse_crown_mark_svg()
+    slate_tag = _slate_window_tag(pkt)
     date_parts = str(pkt["date_line"]).split("|")
     clean_date = "  &middot;  ".join(p.strip() for p in date_parts[:3]) if len(date_parts) >= 3 else str(pkt["date_line"])
 
@@ -1439,7 +1677,7 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     width: 1200px;
     height: 675px;
     overflow: hidden;
-    background: #FAF8F4;
+    background: {PAPER};
     color: {INK};
     font-family: 'Segoe UI', 'Calibri', system-ui, sans-serif;
   }}
@@ -1449,87 +1687,122 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: #FAF8F4;
+    background: {PAPER};
+  }}
+  .split-stripe {{
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, {aw_col} 0%, {aw_col} 50%, {hm_col} 50%, {hm_col} 100%);
   }}
   .crown {{
-    background: #08090C;
-    color: #EDE8E0;
-    padding: 18px 34px 14px;
-    border-bottom: 4px solid #FF4D2E;
+    background: #090C12;
+    color: #F3F4F6;
+    padding: 14px 34px 14px;
+    border-bottom: 1px solid #1E2330;
   }}
   .crown-top {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-bottom: 8px;
-    border-bottom: 1px solid #23262E;
+    border-bottom: 1px solid #1E2330;
   }}
   .crown-brand {{ display: flex; align-items: center; gap: 10px; }}
   .crown-name {{ font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }}
-  .crown-sub {{ font-size: 12px; color: #A8A298; }}
-  .crown-date {{ font-size: 12.5px; color: #C4BFB6; font-weight: 600; text-align: right; }}
-  .crown-title {{
+  .crown-sub {{ font-size: 12px; color: #9CA3AF; font-weight: 600; }}
+  .crown-date {{ font-size: 12.5px; color: #D1D5DB; font-weight: 600; text-align: right; }}
+  .scorebug {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 14px;
+  }}
+  .sb-side {{ display: flex; align-items: center; gap: 12px; }}
+  .sb-side.home {{ text-align: right; }}
+  .team-badge {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    height: 46px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.22);
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
-    font-size: 34px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }}
+  .sb-name {{
+    font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 28px;
     font-weight: 800;
     text-transform: uppercase;
-    line-height: 1.08;
-    margin-top: 8px;
-    color: #EDE8E0;
+    line-height: 1.04;
+    color: #FFFFFF;
   }}
-  .crown-at {{ color: #FF4D2E; margin: 0 10px; }}
-  .crown-meta {{
-    display: flex;
-    justify-content: space-between;
-    font-size: 13.5px;
-    color: #D4CFC6;
-    margin-top: 4px;
+  .sb-rec {{ font-size: 13px; color: #9CA3AF; font-weight: 600; margin-top: 2px; }}
+  .sb-mid {{ text-align: center; }}
+  .sb-at {{
+    display: inline-block;
+    background: #1C2230;
+    color: #FF5A3C;
+    border: 1px solid #2D3548;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 800;
   }}
+  .sb-venue {{ font-size: 13px; color: #D1D5DB; margin-top: 4px; font-weight: 600; }}
   .card-body {{
     flex: 1;
-    padding: 18px 34px;
+    padding: 16px 34px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
-  .lead-text {{
-    font-size: 17px;
-    line-height: 1.38;
-    color: {INK};
-    font-weight: 500;
-    padding-bottom: 10px;
-    border-bottom: 1px solid {HAIR};
+  .lead-banner {{
+    background: {SURFACE};
+    border: 1px solid {HAIR};
+    border-left: 5px solid {aw_col};
+    border-radius: 6px;
+    padding: 10px 16px;
   }}
+  .lead-text {{ font-size: 16.5px; line-height: 1.36; color: {INK}; font-weight: 500; }}
   .lead-tag {{
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: {EMBER_HOME};
+    color: {aw_col};
     margin-right: 10px;
   }}
-  .kpi-row {{
+  .kpi-strip {{
     display: grid;
     grid-template-columns: 1fr 1.15fr 1.05fr;
-    gap: 16px;
+    border-top: 1px solid {HAIR};
+    border-bottom: 1px solid {HAIR};
+    padding: 12px 0;
   }}
-  .v-card {{
-    background: #F2EFE8;
-    border: 1px solid {HAIR};
-    border-radius: 8px;
-    padding: 12px 16px;
+  .strip-col {{
+    padding: 0 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
-  .v-head {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }}
+  .strip-col:first-child {{ padding-left: 0; }}
+  .strip-col:last-child {{ padding-right: 0; }}
+  .strip-col + .strip-col {{ border-left: 1px solid {HAIR}; }}
+  .v-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }}
   .v-ttl {{ font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: {INK}; }}
-  .v-kpi {{ font-size: 20px; font-weight: 800; color: {EMBER_HOME}; }}
+  .v-kpi {{ font-size: 20px; font-weight: 800; color: {INK}; }}
+  .whoop-pill {{ font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }}
   .v-key {{ font-size: 13px; line-height: 1.34; color: {SLATE}; }}
   .crowd-wrap {{ display: flex; align-items: center; gap: 12px; margin: 6px 0; }}
   .crowd-lbl {{ font-size: 15px; font-weight: 800; color: {INK}; }}
   .wx-pill {{
-    background: #FAF8F4;
+    background: {SURFACE};
     border: 1px solid {HAIR};
     border-radius: 5px;
     padding: 6px 10px;
@@ -1538,8 +1811,8 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     color: {INK};
   }}
   .trench-strip {{
-    background: #E4EFE9;
-    border: 1px solid #C5DED0;
+    background: #EDF7F1;
+    border: 1px solid #BFE1CE;
     border-radius: 6px;
     padding: 10px 16px;
     display: flex;
@@ -1549,10 +1822,10 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
     font-weight: 600;
   }}
   .cta-obsidian {{
-    background: #08090C;
-    border-top: 3px solid #FF4D2E;
-    padding: 14px 34px;
-    color: #EDE8E0;
+    background: #090C12;
+    border-top: 3px solid {hm_col};
+    padding: 13px 34px;
+    color: #F3F4F6;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1560,7 +1833,7 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
   .cta-title {{ font-size: 15px; font-weight: 700; }}
   .cta-pill {{
     background: #FF4D2E;
-    color: #08090C;
+    color: #090C12;
     font-size: 12.5px;
     font-weight: 800;
     padding: 8px 14px;
@@ -1572,37 +1845,55 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
 </head>
 <body>
 <section class="social-card">
+  <div class="split-stripe"></div>
   <div class="crown">
     <div class="crown-top">
       <div class="crown-brand">
         {logo_svg}
         <div>
           <div class="crown-name">Galaxy Sports Edge</div>
-          <div class="crown-sub">NFL Week {pkt['week']} Public Matchup Snapshot &middot; v3</div>
+          <div class="crown-sub">{slate_tag}</div>
         </div>
       </div>
       <div class="crown-date">{clean_date} &middot; {html.escape(pkt['h2h'])}</div>
     </div>
-    <div class="crown-title">{html.escape(aw_name)}<span class="crown-at">AT</span>{html.escape(hm_name)}</div>
-    <div class="crown-meta">
-      <span>{html.escape(aw)} ({html.escape(_normalize_record(pkt['away_record']))}) at {html.escape(hm)} ({html.escape(_normalize_record(pkt['home_record']))}) &middot; {stadium_clean}</span>
-      <span>{wx_subtitle}</span>
+    <div class="scorebug">
+      <div class="sb-side">
+        <span class="team-badge" style="background:{aw_col}">{html.escape(aw)}</span>
+        <div>
+          <div class="sb-name">{html.escape(aw_name)}</div>
+          <div class="sb-rec">{html.escape(_normalize_record(pkt['away_record']))} &middot; Off {pkt['away_off_grade']} / Def {pkt['away_def_grade']}</div>
+        </div>
+      </div>
+      <div class="sb-mid">
+        <span class="sb-at">AT</span>
+        <div class="sb-venue">{stadium_clean} &middot; {wx_subtitle}</div>
+      </div>
+      <div class="sb-side home">
+        <div>
+          <div class="sb-name">{html.escape(hm_name)}</div>
+          <div class="sb-rec">{html.escape(_normalize_record(pkt['home_record']))} &middot; Off {pkt['home_off_grade']} / Def {pkt['home_def_grade']}</div>
+        </div>
+        <span class="team-badge" style="background:{hm_col}">{html.escape(hm)}</span>
+      </div>
     </div>
   </div>
   <div class="card-body">
-    <div class="lead-text"><span class="lead-tag">60-Sec Setup</span>{html.escape(lead_para)}</div>
-    <div class="kpi-row">
-      <div class="v-card">
-        <div class="v-head"><span class="v-ttl">Surprise Risk</span><span class="v-kpi">{cs} / 100</span></div>
+    <div class="lead-banner">
+      <div class="lead-text"><span class="lead-tag">60-Sec Setup</span>{html.escape(lead_para)}</div>
+    </div>
+    <div class="kpi-strip">
+      <div class="strip-col">
+        <div class="v-head"><span class="v-ttl">Surprise Risk</span><span><span class="whoop-pill" style="background:{risk_bg};color:{risk_fg};margin-right:6px">{risk_badge}</span><span class="v-kpi">{cs}/100</span></span></div>
         {gauge_svg}
         <div class="v-key"><b>0 = predictable</b> &middot; 100 = wild swing risk.</div>
       </div>
-      <div class="v-card">
+      <div class="strip-col">
         <div class="v-head"><span class="v-ttl">Healthy Roster Value</span><span class="v-key">Cap active</span></div>
         {donuts_svg}
         <div class="v-key"><b>{html.escape(aw)} Out:</b> {html.escape(aw_inj)} &middot; <b>{html.escape(hm)} Out:</b> {html.escape(hm_inj)}</div>
       </div>
-      <div class="v-card">
+      <div class="strip-col">
         <div class="v-head"><span class="v-ttl">Crowd &amp; Weather</span></div>
         <div class="crowd-wrap">{sound_svg}<div><div class="crowd-lbl">{html.escape(crowd_label)}</div><div class="v-key">{stadium_clean}</div></div></div>
         <div class="wx-pill">{wx_pill}</div>
@@ -1678,9 +1969,10 @@ def build_social_entry(
     if re.search(r"https?://|\.com\b|galaxysportsedge", x_root_caption, flags=re.IGNORECASE):
         raise ValueError(f"Root X caption cannot contain external links: {pkt['game_id']}")
 
+    campaign_slug = _utm_campaign_slug({**pkt, "week": int(week)})
     x_reply_cta = clean_ascii(
         f"Full Week {week} visual matchup cards + member-verified 1Q/1H positions and player props: "
-        f"https://www.galaxysportsedge.com/packages"
+        f"https://www.galaxysportsedge.com/packages?utm_source=x&utm_medium=social&utm_campaign={campaign_slug}"
     )
     ig_lines = [
         clean_ascii(f"{aw_name} at {hm_name} (Week {week} Visual Matchup Guide)"),
@@ -1845,7 +2137,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pdf-games", default="ALL")
     ap.add_argument("--emit-social-manifest", action="store_true")
     ap.add_argument("--social-crops", action="store_true")
-    ap.add_argument("--with-qr", action="store_true", help="Include scannable QR deep-dive badge (enabled by default in v3)")
+    ap.add_argument("--with-qr", action="store_true", help="Include scannable QR deep-dive badge (enabled by default)")
     ap.add_argument("--no-qr", action="store_true", help="Disable scannable QR deep-dive badge in bottom CTA bar")
     ap.add_argument("--out-dir", default="reports/redline-briefings/specimen")
     args = ap.parse_args(argv)

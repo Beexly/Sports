@@ -106,19 +106,21 @@ describe("zero-waste PostHog crawler and replay guards", () => {
     ).toBe(false);
   });
 
-  it("keeps session replay and heatmaps disabled by default while capturing SPA history_change pageviews", () => {
+  it("enables session recording with masked inputs by default while keeping heatmaps and dead-clicks off", () => {
     const opts = buildPostHogZeroWasteInitOptions("https://us.i.posthog.com", {});
     expect(opts.capture_pageview).toBe("history_change");
     expect(opts.capture_pageleave).toBe(true);
-    expect(opts.disable_session_recording).toBe(true);
+    expect(opts.disable_session_recording).toBe(false);
+    expect(opts.session_recording).toEqual({ maskAllInputs: true });
     expect(opts.capture_dead_clicks).toBe(false);
     expect(opts.capture_heatmaps).toBe(false);
     expect(opts.person_profiles).toBe("identified_only");
     expect(opts.rate_limiting).toEqual({ events_per_second: 10, events_burst_limit: 50 });
 
-    const replayOn = buildPostHogZeroWasteInitOptions("https://us.i.posthog.com", {
-      NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED: "true",
+    const replayOff = buildPostHogZeroWasteInitOptions("https://us.i.posthog.com", {
+      NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED: "false",
     });
-    expect(replayOn.disable_session_recording).toBe(false);
+    expect(replayOff.disable_session_recording).toBe(true);
+    expect(replayOff.session_recording).toEqual({ maskAllInputs: true });
   });
 });

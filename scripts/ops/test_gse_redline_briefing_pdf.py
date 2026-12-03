@@ -26,6 +26,7 @@ from generate_gse_redline_briefing_pdf import (  # noqa: E402
     JARGON_FIREWALL_RE,
     RAW_NOISE_Z_RE,
     _visible_html_text,
+    encode_qr_matrix,
     encode_qr_v3m_matrix,
     render_batch_items,
     render_redline_html,
@@ -131,18 +132,20 @@ def test_all_week13_html_purity_typography_and_visual_charts() -> None:
             ):
                 assert spec_req in raw, f"Missing DAL_SEA detail {spec_req!r}"
 
+        assert "v3 edition" not in raw.lower()
+        assert "middot; v3" not in raw.lower()
+
         if html_path.name.startswith("2026_13_KC_LA"):
             assert "Series since 2010: KC leads 3 to 1" in raw
-            assert "v3 Edition" in raw
             assert "Scan for Galaxy Sports Edge member access" in raw
             assert "crowd noise" not in raw.lower()
             assert "soft outside run lanes" not in raw.lower()
 
         if html_path.name.startswith("2026_13_HOU_PIT"):
-            assert "v3 Edition" in raw
             assert "Scan for Galaxy Sports Edge member access" in raw
             assert "Match: BUF" not in raw
             assert 'text-anchor="end" paint-order="stroke"' in raw
+            assert 'cy="23"' in raw and 'cy="44"' in raw
 
         visible = _visible_html_text(raw)
         assert "--" not in visible, f"Double hyphen leaked into visible prose of {html_path.name}"
@@ -205,6 +208,9 @@ def test_all_week13_pngs_and_social_manifest_fail_closed() -> None:
         assert not JARGON_FIREWALL_RE.search(root_cap), root_cap
         assert not CLINICAL_BAN_RE.search(root_cap), root_cap
         assert "galaxysportsedge.com/packages" in g["x_reply_cta"]
+        assert "utm_source=x" in g["x_reply_cta"]
+        assert "utm_medium=social" in g["x_reply_cta"]
+        assert "utm_campaign=" in g["x_reply_cta"]
         assert len(g["reel_storyboard"]) == 4
 
 
@@ -212,17 +218,21 @@ def test_optional_qr_badge_decodes_and_stays_single_page(tmp_path: Path) -> None
     import cv2
     import numpy as np
 
-    url = "https://www.galaxysportsedge.com/packages"
-    mat = encode_qr_v3m_matrix(url)
-    n = len(mat)
-    arr = np.full((n + 8, n + 8), 255, dtype=np.uint8)
-    for r in range(n):
-        for c in range(n):
-            if mat[r][c]:
-                arr[r + 4, c + 4] = 0
-    big = cv2.resize(arr, ((n + 8) * 8, (n + 8) * 8), interpolation=cv2.INTER_NEAREST)
-    decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(big)
-    assert decoded == url
+    short_url = "https://www.galaxysportsedge.com/packages"
+    utm_url = "https://galaxysportsedge.com/packages?utm_source=guide-qr&utm_medium=qr&utm_campaign=w13-kc-la-tnf"
+    for candidate in (short_url, utm_url):
+        mat = encode_qr_matrix(candidate)
+        n = len(mat)
+        arr = np.full((n + 8, n + 8), 255, dtype=np.uint8)
+        for r in range(n):
+            for c in range(n):
+                if mat[r][c]:
+                    arr[r + 4, c + 4] = 0
+        big = cv2.resize(arr, ((n + 8) * 8, (n + 8) * 8), interpolation=cv2.INTER_NEAREST)
+        decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(big)
+        assert decoded == candidate
+
+    assert len(encode_qr_v3m_matrix(short_url)) == 29
 
     ctx = build_all_team_metrics()
     g = next(item for item in ctx["sched_2026"] if item["game_id"] == "2026_13_DAL_SEA")
