@@ -924,6 +924,60 @@ def write_member_vault_package(dossier: dict[str, Any], release_vault: bool = Fa
     OUT_VAULT_MD.write_text(md_str, encoding="ascii")
 
 
+def _build_hermes_enrichment_snapshot(mc: dict[str, Any]) -> dict[str, Any]:
+    """Attach clean-room composite prop scores, copula quantiles, POT reallocation & POT/Vinecop backend status."""
+    from intelligence.audit.gse_calibration_ledger_and_narratives import compose_matchup_narrative_blocks
+    from intelligence.models.vine_copula_and_ot_engine import joint_sgp_tail_probability, pot_sinkhorn_reallocate
+    from intelligence.props.gse_prop_composite_and_edge_engine import compute_composite_prop_rating
+
+    vecs = mc["arrays"]
+    cost_mat = [
+        [0.0, 0.4, 0.7, 0.8, 1.0],
+        [0.4, 0.0, 0.3, 0.5, 0.9],
+        [0.7, 0.3, 0.0, 0.4, 0.8],
+        [0.8, 0.5, 0.4, 0.0, 0.6],
+        [1.0, 0.9, 0.8, 0.6, 0.0],
+    ]
+    ot_shares, ot_moved, ot_backend = pot_sinkhorn_reallocate(cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], [0], reg=0.10)
+    sgp_cor = joint_sgp_tail_probability(
+        {
+            "mahomes_pass_yds": np.asarray(vecs["away_pass_yds"], dtype=np.float64)[:1500],
+            "kc_wr1_rec_yds": np.asarray(vecs["away_wr1_yds"], dtype=np.float64)[:1500],
+        },
+        [("mahomes_pass_yds", ">", 245.5), ("kc_wr1_rec_yds", ">", 54.5)],
+        n_draws=2500,
+    )
+    sample_composite = compute_composite_prop_rating(
+        game_total=43.5,
+        matchup_rank=20,
+        l5_hit_pct=60.0,
+        season_hit_pct=55.0,
+        season_avg=62.0,
+        l5_avg=65.0,
+        line=44.5,
+        side="over",
+    )
+    narr = compose_matchup_narrative_blocks(
+        {
+            "away": AWAY,
+            "home": HOME,
+            "away_proj_score": mc["summary"]["kc_score"]["mean"],
+            "home_proj_score": mc["summary"]["la_score"]["mean"],
+            "is_dome": True,
+            "temp_f": 70.0,
+            "wind_mph": 0.0,
+            "chaos_score": 52,
+        }
+    )
+    return {
+        "schema": "gse_hermes_enrichment_snapshot_v1",
+        "pot_sinkhorn": {"backend": ot_backend, "mass_moved": ot_moved, "la_post_shares": ot_shares},
+        "vine_copula_sgp": sgp_cor,
+        "composite_prop_sample": sample_composite["composite_rating"],
+        "narrative_block_count": narr["block_count"],
+    }
+
+
 def main() -> int:
     load_gse_env()
     release_vault = "--release-member-vault" in sys.argv
@@ -994,6 +1048,7 @@ def main() -> int:
         "jev_full_game_spine": spine,
         "monte_carlo_10k": mc_clean,
         "stage5_books_last": stage5,
+        "hermes_extracted_enrichment": _build_hermes_enrichment_snapshot(mc),
     }
     OUT_DOSSIER.parent.mkdir(parents=True, exist_ok=True)
     OUT_DOSSIER.write_text(json.dumps(dossier, indent=2, ensure_ascii=True), encoding="ascii")
