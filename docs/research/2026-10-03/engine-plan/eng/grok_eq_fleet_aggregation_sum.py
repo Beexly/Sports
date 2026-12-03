@@ -1,26 +1,18 @@
-"""Fleet aggregation sum as printed in Moradi et al., arXiv:2602.02583 eq (2).
-
-x_0,t = sum_{i=1}^N x_i,t
-Missing inputs, non-numeric, or math failure -> null.
-Does not score, mint, or write mind.jsonl.
-"""
-from __future__ import annotations
-
-
-def fleet_aggregation_sum(site_outputs: list[float] | None) -> float | None:
-    if site_outputs is None:
-        return None
-    if not isinstance(site_outputs, list) or len(site_outputs) == 0:
-        return None
+def fleet_aggregation_sum(sites):
+    """Guarded fleet aggregation sum from Moradi et al. arXiv:2602.02583 eq (2).
+    x_{0,t} = sum_{i=1}^N x_{i,t}.
+    Fail-closed on non-finite, non-numeric, or empty inputs.
+    """
+    import math
     try:
+        if not sites or not hasattr(sites, "__iter__"):
+            return None
         total = 0.0
-        for x in site_outputs:
-            if x is None:
+        for x in sites:
+            xx = float(x)
+            if not math.isfinite(xx):
                 return None
-            xf = float(x)
-            if not (xf == xf):  # NaN
-                return None
-            total += xf
+            total += xx
         return total
     except (TypeError, ValueError, OverflowError):
         return None
