@@ -102,6 +102,12 @@ const ACCEPTED = [
     reason: "Only the copy bundled inside next/node_modules is affected; it is remediated by the same next@16 major upgrade. The top-level postcss is already patched.",
     maxSeverity: "high",
   },
+  {
+    package: "cross-spawn",
+    reviewBy: "2026-12-07",
+    reason: "Short 4-day cooldown waiver: patched in cross-spawn@7.1.0+ (published 2026-11-28/29), currently blocked by .npmrc min-release-age=7 until 2026-12-06. GHSA-ghv9-86vm-4v8m only affects Windows batch-file spawning; production runs on Linux and cross-spawn is only invoked by dev/build tooling.",
+    maxSeverity: "critical",
+  },
   // ── picomatch ReDoS waivers REMOVED 2026-11-18 ───────────────────────────
   // Five entries (picomatch, @rollup/plugin-commonjs, @rollup/pluginutils, fdir,
   // @sentry/nextjs) waived GHSA-fc5q-39xc-vjpf / CVE-2026-112366 from 2026-11-17.
