@@ -12,7 +12,7 @@ Code is ready. These steps require human portals / secrets. Agents do not invent
    curl -sS -H "Authorization: Bearer $CRON_SECRET" \
      "https://www.galaxysportsedge.com/api/cron/settle-picks" | jq '{ok,path,picksSettled,picksHeld}'
    ```
-   Expect `"path":"free"`. Cadence: hourly (`vercel.json` → `20 * * * *`; #278 set 3h, #300 moved it to hourly on 2026-08-06).
+   Expect `"path":"free"`. Cadence: hourly during active window per `docs/ops/CRON_MATRIX.generated.md` (#278 set 3h, #300 moved it to hourly on 2026-08-06).
 
 ## 2. Stripe Dashboard
 
