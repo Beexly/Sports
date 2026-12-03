@@ -1,0 +1,29 @@
+# Equation Value Extraction & Temporal Walk-Forward Report (2026-12-03)
+
+- **Generated UTC:** `2026-12-03T09:49:57Z`
+- **Remote Streamed (`rclone cat | gzip`, 0 disk unpack):** `940102` rows from `EQUATIONS-MASTER-2026-11-10.jsonl.gz` (`940102` non-empty) + `102082` rows from `SITUATIONAL-MASTER-2026-11-10.jsonl.gz`
+- **Local Catalogs & AST Census:** `60051` rows in `equations-from-catalog.jsonl`, `10414` in `thousand_equation_matrix_2026.json`, `21419` in `equation_execution_registry.jsonl`, `3742` crosswalk nodes, `9` sampled formula specs
+- **Walk-Forward Result Summary:** `18` candidates evaluated across all `6` families -> **`5` PROMOTED**, **`13` PARKED (`LEARN-ONLY`)**, **`0` killed**
+
+## 1. Strict Causal Walk-Forward Benchmark (`2021-2026` REG, Expanding Window `train < eval_season`)
+
+| Equation ID | Family | Layer | Base Type | OOS n | Delta Brier | Delta LogLoss | Folds | p_boot | Status | GSE Verdict | GSI Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `EQ-P1-DEFENSIVE-MARGIN-SUPPRESSION` | `pressure` | Matchups (Stage 1) | 50/50_pre_market_coinflip | 1504 | -0.007283 | -0.014862 | 5/6 | 0.0000 | `PROMOTED` | TEST (Matchups (Stage 1)) (`intelligence/coaching/dc_pressure.py`) | TEST (`biomechanical_load_resilience`) |
+| `EQ-P2-TRENCH-VARIANCE-AMPLIFIER` | `pressure` | Matchups (Stage 1) | p_over_mkt | 1498 | +0.000070 | +0.000139 | 1/6 | 0.8115 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Matchups (Stage 1)) (`trench_pocket_physics`) | LEARN-ONLY (`kinematic_volatility_index`) |
+| `EQ-P3-AWAY-DOG-BOUNCEBACK` | `pressure` | Situations (Stage 2) | p_hm_ats_mkt | 1470 | -0.000141 | -0.000284 | 4/6 | 0.3005 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Situations (Stage 2)) (`script_elasticity`) | LEARN-ONLY (`fatigue_recovery_elasticity`) |
+| `EQ-W1-OUTDOOR-WIND-DRAG-UNDER` | `weather` | Venues/Weather (Stage 1) | p_over_mkt | 1498 | -0.000247 | -0.000495 | 3/6 | 0.1440 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Venues/Weather (Stage 1)) (`weather_aero_drag`) | LEARN-ONLY (`barometric_ballistic_drag`) |
+| `EQ-W2-FREEZING-OUTDOOR-SCORING-DROP` | `weather` | Venues/Weather (Stage 1) | p_over_mkt | 1498 | +0.000049 | +0.000097 | 2/6 | 0.8770 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Venues/Weather (Stage 1)) (`cold_weather_total_decay`) | LEARN-ONLY (`hypothermic_dexterity_decay`) |
+| `EQ-W3-COLD-HOME-WIN-BOOST` | `weather` | Venues/Weather (Stage 1) | 50/50_pre_market_coinflip | 1504 | +0.000019 | +0.000038 | 4/6 | 0.5030 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Venues/Weather (Stage 1)) (`causal_rest_travel_and_market_hfa_engine`) | LEARN-ONLY (`thermal_acclimation_differential`) |
+| `EQ-R1-REST-DAY-EXPONENTIAL-HFA` | `restFatigue` | Venues/Weather (Stage 1) | 50/50_pre_market_coinflip | 1504 | -0.000360 | -0.000721 | 5/6 | 0.0215 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Venues/Weather (Stage 1)) (`causal_rest_travel_and_market_hfa_engine`) | LEARN-ONLY (`circadian_recovery_tau`) |
+| `EQ-R2-TNF-SHORT-WEEK-UNDER` | `restFatigue` | Venues/Weather (Stage 1) | p_over_mkt | 1498 | +0.000090 | +0.000180 | 2/6 | 0.7925 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Venues/Weather (Stage 1)) (`short_week_fatigue_tensor`) | LEARN-ONLY (`neuromuscular_short_rest_fatigue`) |
+| `EQ-R3-POST-BYE-RECOVERY-DIFF` | `restFatigue` | Situations (Stage 2) | p_hm_ats_mkt | 1470 | +0.000068 | +0.000137 | 2/6 | 0.8135 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Situations (Stage 2)) (`rest_fatigue_family`) | LEARN-ONLY (`allostatic_load_clearance`) |
+| `EQ-C1-DIV-REMATCH-UNDER` | `coveragePersonnel` | Matchups (Stage 1) | p_over_mkt | 1498 | +0.000289 | +0.000578 | 2/6 | 0.8380 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Matchups (Stage 1)) (`divisional_familiarity_dampener`) | LEARN-ONLY (`scheme_recognition_adaptation`) |
+| `EQ-C2-COACH-CONTINUITY-ELO` | `coveragePersonnel` | Usage/Coaching (Stage 1) | 50/50_pre_market_coinflip | 1504 | -0.021510 | -0.044146 | 6/6 | 0.0000 | `PROMOTED` | TEST (Usage/Coaching (Stage 1)) (`coaching_tendencies_prior`) | LEARN-ONLY (`organizational_decision_entropy`) |
+| `EQ-C3-PACE-SCORE-EMA-TOTAL` | `coveragePersonnel` | Usage/Coaching (Stage 1) | p_over_mkt | 1498 | -0.000289 | -0.000580 | 4/6 | 0.2075 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Usage/Coaching (Stage 1)) (`tempo_pace_engine`) | LEARN-ONLY (`metabolic_play_tempo`) |
+| `EQ-Q1-PYTHAGOREAN-EXPONENT-237` | `qbSkillScript` | Usage/Health (Stage 1) | 50/50_pre_market_coinflip | 1504 | -0.021358 | -0.043996 | 6/6 | 0.0000 | `PROMOTED` | TEST (Usage/Health (Stage 1)) (`pythagorean_nfl_power_prior`) | LEARN-ONLY (`nonlinear_scoring_conservation`) |
+| `EQ-Q2-QB-STARTER-TRANSITION-SHOCK` | `qbSkillScript` | Health (Stage 1) | 50/50_pre_market_coinflip | 1504 | -0.003234 | -0.006523 | 5/6 | 0.0025 | `PROMOTED` | TEST (Health (Stage 1)) (`qb_tier_epa_dropoff`) | LEARN-ONLY (`cognitive_cadence_disruption`) |
+| `EQ-Q3-CAUSAL-MARGIN-EMA-PRIOR` | `qbSkillScript` | Matchups (Stage 1) | 50/50_pre_market_coinflip | 1504 | -0.021091 | -0.043348 | 6/6 | 0.0000 | `PROMOTED` | TEST (Matchups (Stage 1)) (`ema_strength_prior`) | LEARN-ONLY (`state_space_momentum_filter`) |
+| `EQ-M1-SHIN-INSIDER-VS-PROPORTIONAL-ML` | `marketMicrostructure` | Books Last (Stage 5) | p_hm_prop | 1504 | -0.000044 | -0.000079 | 3/6 | 0.4195 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Books Last (Stage 5)) (`shin_devig_stage5_anchor`) | LEARN-ONLY (`asymmetric_information_filtration`) |
+| `EQ-M2-SPREAD-TO-SHIN-PROBIT-RESIDUAL` | `marketMicrostructure` | Books Last (Stage 5) | p_hm_probit_raw | 1504 | -0.000789 | -0.001807 | 5/6 | 0.0720 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Books Last (Stage 5)) (`spread_probit_calibration_map`) | LEARN-ONLY (`tail_distribution_whitening`) |
+| `EQ-M3-TOTAL-JUICE-SKEW-RESIDUAL` | `marketMicrostructure` | Books Last (Stage 5) | 50/50_pre_market_coinflip | 1498 | +0.000103 | +0.000206 | 1/6 | 0.8890 | `PARKED_LEARN_ONLY` | LEARN-ONLY (Books Last (Stage 5)) (`total_juice_microstructure`) | LEARN-ONLY (`orderbook_imbalance_signal`) |

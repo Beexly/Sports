@@ -1688,6 +1688,7 @@ def render_option_b_glance_html(
     *,
     with_qr: bool = True,
     fresh_dossier: dict[str, Any] | None = None,
+    layout_variant: str = "default",
 ) -> str:
     """Option B-Pro v2 -- Broadcast-Master 1-Page Glance Card (dense zero-waste layout, quotable angles, leak-clean)."""
     aw = str(pkt["away"])
@@ -2127,6 +2128,46 @@ def render_option_b_glance_html(
     aw_ol_note = f" &middot; {html.escape(aw)} out: {html.escape(aw_seam_ol)}" if aw_seam_ol else ""
     hm_ol_note = f" &middot; {html.escape(hm)} out: {html.escape(hm_seam_ol)}" if hm_seam_ol else ""
     trench_foot = f"RZ TD%: <b>{html.escape(aw)} {html.escape(aw_rz_val)}</b> vs <b>{html.escape(hm)} {html.escape(hm_rz_val)}</b>{aw_ol_note}{hm_ol_note}"
+
+    is_w14_dense = layout_variant == "week14-dense"
+    dense_css = (
+        """
+  .w14-dense-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    margin: 0 14px;
+  }
+  .w14-kpi {
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: 7px;
+    border-top: 2px solid #C81E2B;
+    padding: 5px 7px;
+    text-align: center;
+  }
+  .w14-kpi-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94A3B8; }
+  .w14-kpi-val { font-size: 10px; font-weight: 900; color: #FFFFFF; margin-top: 2px; white-space: nowrap; }
+  .card-body { padding: 9px 12px; gap: 6px; }
+  .g-body-wrap { padding: 8px 10px; gap: 5px; }
+  .angle-tile { padding: 7px 10px; }
+  .footer { padding: 9px 14px; }
+"""
+        if is_w14_dense
+        else ""
+    )
+    dense_strip_html = (
+        f"""  <div class="w14-dense-strip">
+    <div class="w14-kpi"><div class="w14-kpi-lbl">Red Zone TD</div><div class="w14-kpi-val">{html.escape(aw)} {html.escape(aw_rz_val)} / {html.escape(hm)} {html.escape(hm_rz_val)}</div></div>
+    <div class="w14-kpi"><div class="w14-kpi-lbl">3rd Down Conv</div><div class="w14-kpi-val">{html.escape(aw)} {html.escape(aw_3d_val)} / {html.escape(hm)} {html.escape(hm_3d_val)}</div></div>
+    <div class="w14-kpi"><div class="w14-kpi-lbl">Pts / Drive</div><div class="w14-kpi-val">{html.escape(aw)} {html.escape(aw_ppd_val)} / {html.escape(hm)} {html.escape(hm_ppd_val)}</div></div>
+    <div class="w14-kpi"><div class="w14-kpi-lbl">Pass Yds / Att</div><div class="w14-kpi-val">{html.escape(aw)} {html.escape(aw_ypa_val)} / {html.escape(hm)} {html.escape(hm_ypa_val)}</div></div>
+    <div class="w14-kpi"><div class="w14-kpi-lbl">Pass Pressure</div><div class="w14-kpi-val">{aw_def_press:.1f}% vs {hm_def_press:.1f}%</div></div>
+    <div class="w14-kpi"><div class="w14-kpi-lbl">Drop Rate</div><div class="w14-kpi-val">{aw_drop:.1f}% vs {hm_drop:.1f}%</div></div>
+  </div>\n"""
+        if is_w14_dense
+        else ""
+    )
 
     doc = f"""<!doctype html>
 <html lang="en">
@@ -2609,7 +2650,7 @@ def render_option_b_glance_html(
     border-radius: 7px;
     white-space: nowrap;
   }}
-</style>
+{dense_css}</style>
 </head>
 <body>
 <section class="sheet-page">
@@ -2815,7 +2856,7 @@ def render_option_b_glance_html(
     </div>
   </div>
 
-  <div class="angles-band">
+{dense_strip_html}  <div class="angles-band">
     <div class="angle-tile">
       <div class="ang-tag">Game-Day Angle &middot; Film Mismatch</div>
       <div class="ang-ttl">{html.escape(tile1_h)}</div>
@@ -3414,6 +3455,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--with-qr", action="store_true", help="Include scannable QR deep-dive badge (enabled by default)")
     ap.add_argument("--no-qr", action="store_true", help="Disable scannable QR deep-dive badge in bottom CTA bar")
     ap.add_argument("--layout", choices=("editorial", "option-b"), default="editorial")
+    ap.add_argument("--layout-variant", choices=("default", "week14-dense"), default="default")
     ap.add_argument("--fresh-dossier", default="", help="Optional JSON dossier for live Wednesday health/tempo overrides")
     ap.add_argument("--out-dir", default="reports/redline-briefings/specimen")
     args = ap.parse_args(argv)
@@ -3453,7 +3495,12 @@ def main(argv: list[str] | None = None) -> int:
         gid = str(g["game_id"])
         pkt = build_game_packet(g, ctx)
         if args.layout == "option-b":
-            html_str = render_option_b_glance_html(pkt, with_qr=not bool(args.no_qr), fresh_dossier=fresh_dossier)
+            html_str = render_option_b_glance_html(
+                pkt,
+                with_qr=not bool(args.no_qr),
+                fresh_dossier=fresh_dossier,
+                layout_variant=str(args.layout_variant),
+            )
         else:
             html_str = render_redline_html(pkt, with_qr=not bool(args.no_qr))
         html_path = out_dir / f"{gid}_{suffix}.html"
