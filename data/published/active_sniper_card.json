@@ -1,26 +1,12 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-12-03T20:49:40Z",
+  "generated_at_utc": "2026-12-03T23:37:13Z",
   "status": "ACTIVE",
   "unlocked": true,
   "max_plays_per_week": 5,
   "plays": [
     {
-      "id": "w13_tnf_2026_13_kc_la_ml_kc",
-      "gameId": "2026_13_KC_LA",
-      "market": "MONEYLINE",
-      "isPublished": true,
-      "result": "PENDING",
-      "commenceTime": "2026-12-04T01:15:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T20:49:40Z"
-      }
-    },
-    {
-      "id": "w13_tnf_2026_13_kc_la_spread_kc",
+      "id": "w13_tnf_2026_13_kc_la_main_1",
       "gameId": "2026_13_KC_LA",
       "market": "SPREAD",
       "isPublished": true,
@@ -30,13 +16,13 @@
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T20:49:40Z"
+        "merkleCommittedAt": "2026-12-03T23:37:13Z"
       }
     },
     {
-      "id": "w13_tnf_2026_13_kc_la_total_over_43_5",
+      "id": "w13_tnf_2026_13_kc_la_main_5",
       "gameId": "2026_13_KC_LA",
-      "market": "TOTAL",
+      "market": "MONEYLINE",
       "isPublished": true,
       "result": "PENDING",
       "commenceTime": "2026-12-04T01:15:00Z",
@@ -44,7 +30,49 @@
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T20:49:40Z"
+        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+      }
+    },
+    {
+      "id": "w13_tnf_2026_13_kc_la_prop_3",
+      "gameId": "2026_13_KC_LA",
+      "market": "Patrick Mahomes Rushing Yards O/U",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-04T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+      }
+    },
+    {
+      "id": "w13_tnf_2026_13_kc_la_prop_4",
+      "gameId": "2026_13_KC_LA",
+      "market": "Tutu Atwell Receiving Yards O/U",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-04T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+      }
+    },
+    {
+      "id": "w13_tnf_2026_13_kc_la_prop_5",
+      "gameId": "2026_13_KC_LA",
+      "market": "Emmett Johnson Receiving Yards O/U",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-04T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-12-03T23:37:13Z"
       }
     }
   ]

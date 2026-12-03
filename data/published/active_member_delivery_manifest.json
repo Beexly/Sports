@@ -1,16 +1,18 @@
 {
   "schema": "gse.member_delivery_manifest.v1",
-  "updated_at_utc": "2026-12-03T20:49:40Z",
+  "updated_at_utc": "2026-12-03T23:37:13Z",
   "season": 2026,
   "week": 13,
   "slate_key": "w13_tnf_kc_la_sniper",
   "calibrated_card_relpath": "data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
   "merkle_commitment_relpath": "data/engine/week13_tnf_merkle_commitment.json",
   "active_sniper_card_relpath": "data/published/active_sniper_card.json",
-  "expected_merkle_root": "95d450f4ba1305719c6b130af3188bf55339193c3b85c81bf29aac7c1703b163",
+  "expected_merkle_root": "01dd4ff80facdd3d3cfc3d7adb0b4836def1393dd1bc0ed1c56caefb75eb0b47",
   "committed_pick_ids": [
-    "w13_tnf_2026_13_kc_la_ml_kc",
-    "w13_tnf_2026_13_kc_la_spread_kc",
-    "w13_tnf_2026_13_kc_la_total_over_43_5"
+    "w13_tnf_2026_13_kc_la_main_1",
+    "w13_tnf_2026_13_kc_la_main_5",
+    "w13_tnf_2026_13_kc_la_prop_3",
+    "w13_tnf_2026_13_kc_la_prop_4",
+    "w13_tnf_2026_13_kc_la_prop_5"
   ]
 }

@@ -1,11 +1,21 @@
 {
-  "schema": "gse_wednesday_health_snapshot_v2",
+  "schema": "gse_wednesday_health_snapshot_v3",
   "event_id": "401873096",
   "matchup": "KC @ LA",
-  "fetched_at_utc": "2026-12-03T20:47:27Z",
+  "fetched_at_utc": "2026-12-03T23:34:35Z",
   "confirmed_qb1": {
     "KC": "Patrick Mahomes",
     "LA": "Matthew Stafford"
+  },
+  "confirmed_k1": {
+    "KC": "Justin Tucker",
+    "LA": "Brandon McManus",
+    "KC_benched_kicker": "Harrison Butker"
+  },
+  "officiating_crew": {
+    "referee": "Carl Cheffers",
+    "hist_home_win_rate": 0.62,
+    "road_infraction_bias": true
   },
   "espn_summary_injuries": {
     "KC": [
@@ -16,7 +26,8 @@
         "injury": "Foot",
         "detail": "Not Specified",
         "fantasy_status": "QUESTIONABLE",
-        "date": "2026-12-03T02:54Z"
+        "date": "2026-12-03T02:54Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Peter Woods",
@@ -25,7 +36,8 @@
         "injury": "Ankle",
         "detail": "Not Specified",
         "fantasy_status": "QUESTIONABLE",
-        "date": "2026-12-03T02:52Z"
+        "date": "2026-12-03T02:52Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Jaylon Moore",
@@ -34,7 +46,8 @@
         "injury": "Ankle",
         "detail": "Not Specified",
         "fantasy_status": "OUT",
-        "date": "2026-12-03T02:45Z"
+        "date": "2026-12-03T02:45Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Trey Smith",
@@ -43,7 +56,8 @@
         "injury": "Ankle",
         "detail": "Sprain",
         "fantasy_status": "OUT",
-        "date": "2026-12-03T02:40Z"
+        "date": "2026-12-03T02:40Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Omarr Norman-Lott",
@@ -52,7 +66,128 @@
         "injury": "Knee",
         "detail": "Not Specified",
         "fantasy_status": "OUT",
-        "date": "2026-12-03T02:40Z"
+        "date": "2026-12-03T02:40Z",
+        "source": "espn_event_summary"
+      },
+      {
+        "name": "Jeff Caldwell",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-08-25T23:12Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Ethan Downs",
+        "pos": "LB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-07-29T00:21Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "John Michael Gyllenborg",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-07-28T21:54Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Jimmy Holiday",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-08-31T17:40Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Jalen Royals",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-12-03T01:23Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Josh Simmons",
+        "pos": "OT",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-10-22T18:25Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Brashard Smith",
+        "pos": "RB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-10-24T18:05Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "L'Jarius Sneed",
+        "pos": "CB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-10-31T23:04Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Tyquan Thornton",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-10-13T18:29Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Ben VanSumeren",
+        "pos": "FB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-24T21:28Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Matt Waletzko",
+        "pos": "OT",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-08-22T00:32Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Jared Wiley",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-19T01:06Z",
+        "source": "espn_team_roster"
       }
     ],
     "LA": [
@@ -63,7 +198,8 @@
         "injury": "Hamstring",
         "detail": "Not Specified",
         "fantasy_status": "OUT",
-        "date": "2026-12-03T02:50Z"
+        "date": "2026-12-03T02:50Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Bill Murray",
@@ -72,7 +208,8 @@
         "injury": "Achilles",
         "detail": "Not Specified",
         "fantasy_status": "IR",
-        "date": "2026-11-29T01:39Z"
+        "date": "2026-11-29T01:39Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Davis Allen",
@@ -81,7 +218,8 @@
         "injury": "Ankle",
         "detail": "Sprain",
         "fantasy_status": "IR",
-        "date": "2026-11-28T20:47Z"
+        "date": "2026-11-28T20:47Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Davante Adams",
@@ -90,7 +228,8 @@
         "injury": "Hamstring",
         "detail": "Surgery",
         "fantasy_status": "IR",
-        "date": "2026-11-28T16:40Z"
+        "date": "2026-11-28T16:40Z",
+        "source": "espn_event_summary"
       },
       {
         "name": "Terrance Ferguson",
@@ -99,7 +238,108 @@
         "injury": "Ankle",
         "detail": "Surgery",
         "fantasy_status": "IR",
-        "date": "2026-11-23T19:35Z"
+        "date": "2026-11-23T19:35Z",
+        "source": "espn_event_summary"
+      },
+      {
+        "name": "Matthew Caldwell",
+        "pos": "QB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-08-29T22:20Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Dean Connors",
+        "pos": "RB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-04T01:20Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Poona Ford",
+        "pos": "DT",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-10-20T23:46Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Blake Grupe",
+        "pos": "PK",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-10-19T22:01Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Dylan McMahon",
+        "pos": "C",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-17T00:48Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Puka Nacua",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-22T01:25Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Daniel Rickert",
+        "pos": "DE",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-08-26T00:54Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Eddie Walls III",
+        "pos": "LB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-06-05T01:44Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Jaylen Watson",
+        "pos": "CB",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-07T20:38Z",
+        "source": "espn_team_roster"
+      },
+      {
+        "name": "Jordan Whittington",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Roster IR/Out",
+        "detail": "Synced from live ESPN team roster",
+        "fantasy_status": "INJURED RESERVE",
+        "date": "2026-11-11T00:38Z",
+        "source": "espn_team_roster"
       }
     ]
   },
@@ -222,12 +462,12 @@
       ]
     },
     "weather": {
-      "temperature": 66,
-      "highTemperature": 66,
-      "lowTemperature": 66,
-      "conditionId": "36",
+      "temperature": 64,
+      "highTemperature": 64,
+      "lowTemperature": 64,
+      "conditionId": "7",
       "gust": 7,
-      "precipitation": 34,
+      "precipitation": 49,
       "link": {
         "language": "en-US",
         "rel": [
@@ -239,846 +479,1419 @@
         "isExternal": true,
         "isPremium": false
       }
-    }
+    },
+    "officials": [
+      {
+        "fullName": "Derick Bowers",
+        "displayName": "Derick Bowers",
+        "position": {
+          "name": "Down Judge",
+          "displayName": "Down Judge",
+          "id": "112"
+        },
+        "order": 2
+      },
+      {
+        "fullName": "Carl Cheffers",
+        "displayName": "Carl Cheffers",
+        "position": {
+          "name": "Umpire",
+          "displayName": "Umpire",
+          "id": "116"
+        },
+        "order": 1
+      },
+      {
+        "fullName": "Martin Hankins",
+        "displayName": "Martin Hankins",
+        "position": {
+          "name": "Back Judge",
+          "displayName": "Back Judge",
+          "id": "110"
+        },
+        "order": 3
+      },
+      {
+        "fullName": "Nathan Jones",
+        "displayName": "Nathan Jones",
+        "position": {
+          "name": "Field Judge",
+          "displayName": "Field Judge",
+          "id": "111"
+        },
+        "order": 4
+      },
+      {
+        "fullName": "Dominique Pender",
+        "displayName": "Dominique Pender",
+        "position": {
+          "name": "Field Judge",
+          "displayName": "Field Judge",
+          "id": "111"
+        },
+        "order": 5
+      },
+      {
+        "fullName": "Derek Anderson",
+        "displayName": "Derek Anderson",
+        "position": {
+          "name": "Umpire",
+          "displayName": "Umpire",
+          "id": "116"
+        },
+        "order": 6
+      },
+      {
+        "fullName": "Quentin Givens",
+        "displayName": "Quentin Givens",
+        "position": {
+          "name": "Line Judge",
+          "displayName": "Line Judge",
+          "id": "113"
+        },
+        "order": 7
+      }
+    ]
   },
   "rosters": {
     "KC": {
       "cyrus allen": {
+        "id": "4912218",
         "name": "Cyrus Allen",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "andrew armstrong": {
+        "id": "5093923",
         "name": "Andrew Armstrong",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "kahlil benson": {
+        "id": "4566190",
         "name": "Kahlil Benson",
         "position": "OT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jake briningstool": {
+        "id": "4431196",
         "name": "Jake Briningstool",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "mike caliendo": {
+        "id": "4043039",
         "name": "Mike Caliendo",
         "position": "G",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "josh downs": {
+        "id": "4688813",
         "name": "Josh Downs",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "joshua ezeudu": {
+        "id": "4373280",
         "name": "Joshua Ezeudu",
         "position": "G",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "Questionable",
+        "roster_injury_date": "2026-12-03T02:54Z"
       },
       "justin fields": {
+        "id": "4362887",
         "name": "Justin Fields",
         "position": "QB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "john fitzpatrick": {
+        "id": "4379401",
         "name": "John FitzPatrick",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "noah gray": {
+        "id": "4240472",
         "name": "Noah Gray",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "creed humphrey": {
+        "id": "4241385",
         "name": "Creed Humphrey",
         "position": "C",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "emmett johnson": {
+        "id": "4832955",
         "name": "Emmett Johnson",
         "position": "RB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "fred johnson": {
+        "id": "3915106",
         "name": "Fred Johnson",
         "position": "OT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "travis kelce": {
+        "id": "15847",
         "name": "Travis Kelce",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "patrick mahomes": {
+        "id": "3139477",
         "name": "Patrick Mahomes",
         "position": "QB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jaylon moore": {
+        "id": "4043041",
         "name": "Jaylon Moore",
         "position": "OT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "Out",
+        "roster_injury_date": "2026-12-03T02:45Z"
       },
       "hunter nourzad": {
+        "id": "4367645",
         "name": "Hunter Nourzad",
         "position": "C",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "garrett nussmeier": {
+        "id": "4567747",
         "name": "Garrett Nussmeier",
         "position": "QB",
-        "status": "Active"
-      },
-      "jaydn ott": {
-        "name": "Jaydn Ott",
-        "position": "RB",
-        "status": "Active"
-      },
-      "diego pounds": {
-        "name": "Diego Pounds",
-        "position": "OT",
-        "status": "Active"
-      },
-      "rashee rice": {
-        "name": "Rashee Rice",
-        "position": "WR",
-        "status": "Active"
-      },
-      "trey smith": {
-        "name": "Trey Smith",
-        "position": "G",
-        "status": "Active"
-      },
-      "kingsley suamataia": {
-        "name": "Kingsley Suamataia",
-        "position": "OT",
-        "status": "Active"
-      },
-      "kenneth walker iii": {
-        "name": "Kenneth Walker III",
-        "position": "RB",
-        "status": "Active"
-      },
-      "xavier worthy": {
-        "name": "Xavier Worthy",
-        "position": "WR",
-        "status": "Active"
-      },
-      "felix anudike-uzomah": {
-        "name": "Felix Anudike-Uzomah",
-        "position": "DE",
-        "status": "Active"
-      },
-      "jeffrey bassa": {
-        "name": "Jeffrey Bassa",
-        "position": "LB",
-        "status": "Active"
-      },
-      "nick bolton": {
-        "name": "Nick Bolton",
-        "position": "LB",
-        "status": "Active"
-      },
-      "jadon canady": {
-        "name": "Jadon Canady",
-        "position": "CB",
-        "status": "Active"
-      },
-      "jack cochrane": {
-        "name": "Jack Cochrane",
-        "position": "LB",
-        "status": "Active"
-      },
-      "chamarri conner": {
-        "name": "Chamarri Conner",
-        "position": "S",
-        "status": "Active"
-      },
-      "mansoor delane": {
-        "name": "Mansoor Delane",
-        "position": "CB",
-        "status": "Active"
-      },
-      "bryson eason": {
-        "name": "Bryson Eason",
-        "position": "DT",
-        "status": "Active"
-      },
-      "kristian fulton": {
-        "name": "Kristian Fulton",
-        "position": "CB",
-        "status": "Active"
-      },
-      "ashton gillotte": {
-        "name": "Ashton Gillotte",
-        "position": "DE",
-        "status": "Active"
-      },
-      "alohi gilman": {
-        "name": "Alohi Gilman",
-        "position": "S",
-        "status": "Active"
-      },
-      "marcus harris": {
-        "name": "Marcus Harris",
-        "position": "DT",
-        "status": "Active"
-      },
-      "jaden hicks": {
-        "name": "Jaden Hicks",
-        "position": "S",
-        "status": "Active"
-      },
-      "chris jones": {
-        "name": "Chris Jones",
-        "position": "DT",
-        "status": "Active"
-      },
-      "george karlaftis": {
-        "name": "George Karlaftis",
-        "position": "DE",
-        "status": "Active"
-      },
-      "cooper mcdonald": {
-        "name": "Cooper McDonald",
-        "position": "LB",
-        "status": "Active"
-      },
-      "omarr norman-lott": {
-        "name": "Omarr Norman-Lott",
-        "position": "DT",
-        "status": "Active"
-      },
-      "xavier nwankpa": {
-        "name": "Xavier Nwankpa",
-        "position": "S",
-        "status": "Active"
-      },
-      "chris roland-wallace": {
-        "name": "Chris Roland-Wallace",
-        "position": "CB",
-        "status": "Active"
-      },
-      "melvin smith jr.": {
-        "name": "Melvin Smith Jr.",
-        "position": "CB",
-        "status": "Active"
-      },
-      "r mason thomas": {
-        "name": "R Mason Thomas",
-        "position": "DE",
-        "status": "Active"
-      },
-      "khyiris tonga": {
-        "name": "Khyiris Tonga",
-        "position": "DT",
-        "status": "Active"
-      },
-      "drue tranquill": {
-        "name": "Drue Tranquill",
-        "position": "LB",
-        "status": "Active"
-      },
-      "nohl williams": {
-        "name": "Nohl Williams",
-        "position": "CB",
-        "status": "Active"
-      },
-      "peter woods": {
-        "name": "Peter Woods",
-        "position": "DT",
-        "status": "Active"
-      },
-      "matt araiza": {
-        "name": "Matt Araiza",
-        "position": "P",
-        "status": "Active"
-      },
-      "harrison butker": {
-        "name": "Harrison Butker",
-        "position": "PK",
-        "status": "Active"
-      },
-      "justin tucker": {
-        "name": "Justin Tucker",
-        "position": "PK",
-        "status": "Active"
-      },
-      "james winchester": {
-        "name": "James Winchester",
-        "position": "LS",
-        "status": "Active"
-      },
-      "jeff caldwell": {
-        "name": "Jeff Caldwell",
-        "position": "WR",
-        "status": "Day-To-Day"
-      },
-      "ethan downs": {
-        "name": "Ethan Downs",
-        "position": "LB",
-        "status": "Day-To-Day"
-      },
-      "john michael gyllenborg": {
-        "name": "John Michael Gyllenborg",
-        "position": "TE",
-        "status": "Day-To-Day"
-      },
-      "jimmy holiday": {
-        "name": "Jimmy Holiday",
-        "position": "WR",
-        "status": "Day-To-Day"
-      },
-      "jalen royals": {
-        "name": "Jalen Royals",
-        "position": "WR",
-        "status": "Day-To-Day"
-      },
-      "josh simmons": {
-        "name": "Josh Simmons",
-        "position": "OT",
-        "status": "Day-To-Day"
-      },
-      "brashard smith": {
-        "name": "Brashard Smith",
-        "position": "RB",
-        "status": "Day-To-Day"
-      },
-      "l'jarius sneed": {
-        "name": "L'Jarius Sneed",
-        "position": "CB",
-        "status": "Day-To-Day"
-      },
-      "tyquan thornton": {
-        "name": "Tyquan Thornton",
-        "position": "WR",
-        "status": "Day-To-Day"
-      },
-      "ben vansumeren": {
-        "name": "Ben VanSumeren",
-        "position": "FB",
-        "status": "Day-To-Day"
-      },
-      "matt waletzko": {
-        "name": "Matt Waletzko",
-        "position": "OT",
-        "status": "Day-To-Day"
-      },
-      "jared wiley": {
-        "name": "Jared Wiley",
-        "position": "TE",
-        "status": "Day-To-Day"
-      },
-      "nate carter": {
-        "name": "Nate Carter",
-        "position": "RB",
-        "status": "Practice Squad"
-      },
-      "cole christiansen": {
-        "name": "Cole Christiansen",
-        "position": "LB",
-        "status": "Practice Squad"
-      },
-      "ethan driskell": {
-        "name": "Ethan Driskell",
-        "position": "OT",
-        "status": "Practice Squad"
-      },
-      "omari evans": {
-        "name": "Omari Evans",
-        "position": "WR",
-        "status": "Practice Squad"
-      },
-      "aiden fisher": {
-        "name": "Aiden Fisher",
-        "position": "LB",
-        "status": "Practice Squad"
-      },
-      "michael heldman": {
-        "name": "Michael Heldman",
-        "position": "LB",
-        "status": "Practice Squad"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "pete nygra": {
+        "id": "4682626",
         "name": "Pete Nygra",
         "position": "C",
-        "status": "Practice Squad"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "jaydn ott": {
+        "id": "4685489",
+        "name": "Jaydn Ott",
+        "position": "RB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "diego pounds": {
+        "id": "4602984",
+        "name": "Diego Pounds",
+        "position": "OT",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "rashee rice": {
+        "id": "4428331",
+        "name": "Rashee Rice",
+        "position": "WR",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "trey smith": {
+        "id": "4242459",
+        "name": "Trey Smith",
+        "position": "G",
+        "status": "Active",
+        "roster_injury_status": "Out",
+        "roster_injury_date": "2026-12-03T02:40Z"
+      },
+      "kingsley suamataia": {
+        "id": "4431595",
+        "name": "Kingsley Suamataia",
+        "position": "OT",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "kenneth walker iii": {
+        "id": "4567048",
+        "name": "Kenneth Walker III",
+        "position": "RB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "xavier worthy": {
+        "id": "4683062",
+        "name": "Xavier Worthy",
+        "position": "WR",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "felix anudike-uzomah": {
+        "id": "4612387",
+        "name": "Felix Anudike-Uzomah",
+        "position": "DE",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "jeffrey bassa": {
+        "id": "4602389",
+        "name": "Jeffrey Bassa",
+        "position": "LB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "nick bolton": {
+        "id": "4362759",
+        "name": "Nick Bolton",
+        "position": "LB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "jadon canady": {
+        "id": "4710706",
+        "name": "Jadon Canady",
+        "position": "CB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "jack cochrane": {
+        "id": "4249766",
+        "name": "Jack Cochrane",
+        "position": "LB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "chamarri conner": {
+        "id": "4361964",
+        "name": "Chamarri Conner",
+        "position": "S",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "mansoor delane": {
+        "id": "4880124",
+        "name": "Mansoor Delane",
+        "position": "CB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "bryson eason": {
+        "id": "4431561",
+        "name": "Bryson Eason",
+        "position": "DT",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "kristian fulton": {
+        "id": "4035433",
+        "name": "Kristian Fulton",
+        "position": "CB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "ashton gillotte": {
+        "id": "4684432",
+        "name": "Ashton Gillotte",
+        "position": "DE",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "alohi gilman": {
+        "id": "4039413",
+        "name": "Alohi Gilman",
+        "position": "S",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "marcus harris": {
+        "id": "4573152",
+        "name": "Marcus Harris",
+        "position": "DT",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "jaden hicks": {
+        "id": "4685232",
+        "name": "Jaden Hicks",
+        "position": "S",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "chris jones": {
+        "id": "3044859",
+        "name": "Chris Jones",
+        "position": "DT",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "george karlaftis": {
+        "id": "4426659",
+        "name": "George Karlaftis",
+        "position": "DE",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "cooper mcdonald": {
+        "id": "4567826",
+        "name": "Cooper McDonald",
+        "position": "LB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "omarr norman-lott": {
+        "id": "4591008",
+        "name": "Omarr Norman-Lott",
+        "position": "DT",
+        "status": "Active",
+        "roster_injury_status": "Out",
+        "roster_injury_date": "2026-12-03T02:40Z"
+      },
+      "xavier nwankpa": {
+        "id": "4685491",
+        "name": "Xavier Nwankpa",
+        "position": "S",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "chris roland-wallace": {
+        "id": "4428383",
+        "name": "Chris Roland-Wallace",
+        "position": "CB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "melvin smith jr.": {
+        "id": "5278708",
+        "name": "Melvin Smith Jr.",
+        "position": "CB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "r mason thomas": {
+        "id": "5081927",
+        "name": "R Mason Thomas",
+        "position": "DE",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "khyiris tonga": {
+        "id": "4256074",
+        "name": "Khyiris Tonga",
+        "position": "DT",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "drue tranquill": {
+        "id": "3129310",
+        "name": "Drue Tranquill",
+        "position": "LB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "nohl williams": {
+        "id": "4610705",
+        "name": "Nohl Williams",
+        "position": "CB",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "peter woods": {
+        "id": "4871063",
+        "name": "Peter Woods",
+        "position": "DT",
+        "status": "Active",
+        "roster_injury_status": "Questionable",
+        "roster_injury_date": "2026-12-03T02:52Z"
+      },
+      "matt araiza": {
+        "id": "4361496",
+        "name": "Matt Araiza",
+        "position": "P",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "harrison butker": {
+        "id": "3055899",
+        "name": "Harrison Butker",
+        "position": "PK",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "justin tucker": {
+        "id": "15683",
+        "name": "Justin Tucker",
+        "position": "PK",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "james winchester": {
+        "id": "16665",
+        "name": "James Winchester",
+        "position": "LS",
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "jeff caldwell": {
+        "id": "4885466",
+        "name": "Jeff Caldwell",
+        "position": "WR",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-08-25T23:12Z"
+      },
+      "ethan downs": {
+        "id": "4431534",
+        "name": "Ethan Downs",
+        "position": "LB",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-07-29T00:21Z"
+      },
+      "john michael gyllenborg": {
+        "id": "4708490",
+        "name": "John Michael Gyllenborg",
+        "position": "TE",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-07-28T21:54Z"
+      },
+      "jimmy holiday": {
+        "id": "4431142",
+        "name": "Jimmy Holiday",
+        "position": "WR",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-08-31T17:40Z"
+      },
+      "jalen royals": {
+        "id": "5082630",
+        "name": "Jalen Royals",
+        "position": "WR",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-12-03T01:23Z"
+      },
+      "josh simmons": {
+        "id": "4569659",
+        "name": "Josh Simmons",
+        "position": "OT",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-10-22T18:25Z"
+      },
+      "brashard smith": {
+        "id": "4596602",
+        "name": "Brashard Smith",
+        "position": "RB",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-10-24T18:05Z"
+      },
+      "l'jarius sneed": {
+        "id": "4040432",
+        "name": "L'Jarius Sneed",
+        "position": "CB",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-10-31T23:04Z"
+      },
+      "tyquan thornton": {
+        "id": "4362921",
+        "name": "Tyquan Thornton",
+        "position": "WR",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-10-13T18:29Z"
+      },
+      "ben vansumeren": {
+        "id": "4372070",
+        "name": "Ben VanSumeren",
+        "position": "FB",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-24T21:28Z"
+      },
+      "matt waletzko": {
+        "id": "4370876",
+        "name": "Matt Waletzko",
+        "position": "OT",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-08-22T00:32Z"
+      },
+      "jared wiley": {
+        "id": "4430723",
+        "name": "Jared Wiley",
+        "position": "TE",
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-19T01:06Z"
+      },
+      "nate carter": {
+        "id": "4605841",
+        "name": "Nate Carter",
+        "position": "RB",
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "cole christiansen": {
+        "id": "4036959",
+        "name": "Cole Christiansen",
+        "position": "LB",
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "ethan driskell": {
+        "id": "4571627",
+        "name": "Ethan Driskell",
+        "position": "OT",
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "omari evans": {
+        "id": "4702908",
+        "name": "Omari Evans",
+        "position": "WR",
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "aiden fisher": {
+        "id": "4912338",
+        "name": "Aiden Fisher",
+        "position": "LB",
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
+      },
+      "michael heldman": {
+        "id": "4705926",
+        "name": "Michael Heldman",
+        "position": "LB",
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "thomas odukoya": {
+        "id": "4363554",
         "name": "Thomas Odukoya",
         "position": "TE",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "emmanuel ogbah": {
+        "id": "2977740",
         "name": "Emmanuel Ogbah",
         "position": "DE",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "d'arco perkins-mcallister": {
+        "id": "4880312",
         "name": "D'Arco Perkins-McAllister",
         "position": "CB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jack pyburn": {
+        "id": "4837252",
         "name": "Jack Pyburn",
         "position": "LB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "cameron ross": {
+        "id": "4569001",
         "name": "Cameron Ross",
         "position": "WR",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "deshon singleton": {
+        "id": "5081093",
         "name": "DeShon Singleton",
         "position": "S",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "tyreke smith": {
+        "id": "4361340",
         "name": "Tyreke Smith",
         "position": "DE",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "justin watson": {
+        "id": "3118892",
         "name": "Justin Watson",
         "position": "WR",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       }
     },
     "LA": {
       "tutu atwell": {
+        "id": "4360797",
         "name": "Tutu Atwell",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "steve avila": {
+        "id": "4362474",
         "name": "Steve Avila",
         "position": "G",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "stetson bennett iv": {
+        "id": "4259553",
         "name": "Stetson Bennett IV",
         "position": "QB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "blake corum": {
+        "id": "4429096",
         "name": "Blake Corum",
         "position": "RB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "cj daniels": {
+        "id": "4605951",
         "name": "CJ Daniels",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "justin dedich": {
+        "id": "4360859",
         "name": "Justin Dedich",
         "position": "G",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "kevin dotson": {
+        "id": "3917599",
         "name": "Kevin Dotson",
         "position": "G",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "tyler higbee": {
+        "id": "2573401",
         "name": "Tyler Higbee",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "alaric jackson": {
+        "id": "4036135",
         "name": "Alaric Jackson",
         "position": "OT",
-        "status": "News"
+        "status": "News",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "max klare": {
+        "id": "4833029",
         "name": "Max Klare",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "beaux limmer": {
+        "id": "4567175",
         "name": "Beaux Limmer",
         "position": "C",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "warren mcclendon jr.": {
+        "id": "4426512",
         "name": "Warren McClendon Jr.",
         "position": "OT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "konata mumpfield": {
+        "id": "4710855",
         "name": "Konata Mumpfield",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "colby parkinson": {
+        "id": "4242557",
         "name": "Colby Parkinson",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "brennan presley": {
+        "id": "4431342",
         "name": "Brennan Presley",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "david quessenberry": {
+        "id": "15946",
         "name": "David Quessenberry",
         "position": "OT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "ronnie rivers": {
+        "id": "4243003",
         "name": "Ronnie Rivers",
         "position": "RB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "coleman shelton": {
+        "id": "3052180",
         "name": "Coleman Shelton",
         "position": "C",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "Out",
+        "roster_injury_date": "2026-12-03T02:50Z"
       },
       "ty simpson": {
+        "id": "4685522",
         "name": "Ty Simpson",
         "position": "QB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "xavier smith": {
+        "id": "4386544",
         "name": "Xavier Smith",
         "position": "WR",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "matthew stafford": {
+        "id": "12483",
         "name": "Matthew Stafford",
         "position": "QB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jack stoll": {
+        "id": "4034862",
         "name": "Jack Stoll",
         "position": "TE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "keagen trost": {
+        "id": "4575003",
         "name": "Keagen Trost",
         "position": "OT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "kyren williams": {
+        "id": "4430737",
         "name": "Kyren Williams",
         "position": "RB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "wesley bailey": {
+        "id": "4430919",
         "name": "Wesley Bailey",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "kam curl": {
+        "id": "4242154",
         "name": "Kam Curl",
         "position": "S",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "tyler davis": {
+        "id": "4568217",
         "name": "Tyler Davis",
         "position": "DE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "shaun dolac": {
+        "id": "4693848",
         "name": "Shaun Dolac",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "aaron donald": {
+        "id": "16716",
         "name": "Aaron Donald",
         "position": "DT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "braden fiske": {
+        "id": "4362245",
         "name": "Braden Fiske",
         "position": "DE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "emmanuel forbes jr.": {
+        "id": "4429767",
         "name": "Emmanuel Forbes Jr.",
         "position": "CB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "myles garrett": {
+        "id": "3122132",
         "name": "Myles Garrett",
         "position": "DE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "ty hamilton": {
+        "id": "4431118",
         "name": "Ty Hamilton",
         "position": "DT",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "desjuan johnson": {
+        "id": "4362294",
         "name": "Desjuan Johnson",
         "position": "DE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "kamren kinchens": {
+        "id": "4596363",
         "name": "Kamren Kinchens",
         "position": "S",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "quentin lake": {
+        "id": "4249128",
         "name": "Quentin Lake",
         "position": "S",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "cam lampkin": {
+        "id": "4427752",
         "name": "Cam Lampkin",
         "position": "CB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "nate landman": {
+        "id": "4243181",
         "name": "Nate Landman",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jaylen mccollough": {
+        "id": "4427120",
         "name": "Jaylen McCollough",
         "position": "S",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "trent mcduffie": {
+        "id": "4426405",
         "name": "Trent McDuffie",
         "position": "CB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "larrell murchison": {
+        "id": "4240123",
         "name": "Larrell Murchison",
         "position": "DE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "darryl peterson iii": {
+        "id": "4598574",
         "name": "Darryl Peterson III",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "maximus pulley": {
+        "id": "5082391",
         "name": "Maximus Pulley",
         "position": "S",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "omar speights": {
+        "id": "4428550",
         "name": "Omar Speights",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "josaiah stewart": {
+        "id": "4682983",
         "name": "Josaiah Stewart",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "grant stuard": {
+        "id": "4240255",
         "name": "Grant Stuard",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "kobie turner": {
+        "id": "4250621",
         "name": "Kobie Turner",
         "position": "DE",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "josh wallace": {
+        "id": "4572371",
         "name": "Josh Wallace",
         "position": "CB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "byron young": {
+        "id": "4875196",
         "name": "Byron Young",
         "position": "LB",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "joe cardona": {
+        "id": "2575907",
         "name": "Joe Cardona",
         "position": "LS",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "ethan evans": {
+        "id": "5125875",
         "name": "Ethan Evans",
         "position": "P",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "joshua karty": {
+        "id": "4566192",
         "name": "Joshua Karty",
         "position": "PK",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "brandon mcmanus": {
+        "id": "16339",
         "name": "Brandon McManus",
         "position": "PK",
-        "status": "Active"
+        "status": "Active",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "davante adams": {
+        "id": "16800",
         "name": "Davante Adams",
         "position": "WR",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-28T16:40Z"
       },
       "davis allen": {
+        "id": "4426553",
         "name": "Davis Allen",
         "position": "TE",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-28T20:47Z"
       },
       "matthew caldwell": {
+        "id": "4877717",
         "name": "Matthew Caldwell",
         "position": "QB",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-08-29T22:20Z"
       },
       "dean connors": {
+        "id": "5082269",
         "name": "Dean Connors",
         "position": "RB",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-04T01:20Z"
       },
       "terrance ferguson": {
+        "id": "4570037",
         "name": "Terrance Ferguson",
         "position": "TE",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-23T19:35Z"
       },
       "poona ford": {
+        "id": "3125114",
         "name": "Poona Ford",
         "position": "DT",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-10-20T23:46Z"
       },
       "blake grupe": {
+        "id": "4259619",
         "name": "Blake Grupe",
         "position": "PK",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-10-19T22:01Z"
       },
       "dylan mcmahon": {
+        "id": "4430155",
         "name": "Dylan McMahon",
         "position": "C",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-17T00:48Z"
       },
       "zech mcphearson": {
+        "id": "4045161",
         "name": "Zech McPhearson",
         "position": "CB",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Questionable",
+        "roster_injury_date": "2026-09-05T21:56Z"
       },
       "bill murray": {
+        "id": "3912189",
         "name": "Bill Murray",
         "position": "G",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-29T01:39Z"
       },
       "puka nacua": {
+        "id": "4426515",
         "name": "Puka Nacua",
         "position": "WR",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-22T01:25Z"
       },
       "daniel rickert": {
+        "id": "4695022",
         "name": "Daniel Rickert",
         "position": "DE",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-08-26T00:54Z"
       },
       "keir thomas ii": {
+        "id": "4038843",
         "name": "Keir Thomas II",
         "position": "LB",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Questionable",
+        "roster_injury_date": "2026-10-23T01:11Z"
       },
       "eddie walls iii": {
+        "id": "4877357",
         "name": "Eddie Walls III",
         "position": "LB",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-06-05T01:44Z"
       },
       "jaylen watson": {
+        "id": "4697639",
         "name": "Jaylen Watson",
         "position": "CB",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-07T20:38Z"
       },
       "jordan whittington": {
+        "id": "4569382",
         "name": "Jordan Whittington",
         "position": "WR",
-        "status": "Day-To-Day"
+        "status": "Day-To-Day",
+        "roster_injury_status": "Injured Reserve",
+        "roster_injury_date": "2026-11-11T00:38Z"
       },
       "nick andersen": {
+        "id": "4690182",
         "name": "Nick Andersen",
         "position": "S",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "alex bachman": {
+        "id": "3919510",
         "name": "Alex Bachman",
         "position": "WR",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jack bouwmeester": {
+        "id": "4426752",
         "name": "Jack Bouwmeester",
         "position": "P",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "wyatt bowles": {
+        "id": "4374196",
         "name": "Wyatt Bowles",
         "position": "G",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "nyzier fourqurean": {
+        "id": "5160648",
         "name": "Nyzier Fourqurean",
         "position": "CB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "blake hance": {
+        "id": "3116135",
         "name": "Blake Hance",
         "position": "G",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "tanner ingle": {
+        "id": "4361651",
         "name": "Tanner Ingle",
         "position": "S",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "eric kendricks": {
+        "id": "2510863",
         "name": "Eric Kendricks",
         "position": "LB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "david long jr.": {
+        "id": "4046536",
         "name": "David Long Jr.",
         "position": "CB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jaxson moi": {
+        "id": "4791223",
         "name": "Jaxson Moi",
         "position": "DT",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "michael niese": {
+        "id": "4051353",
         "name": "Michael Niese",
         "position": "C",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "bill norton": {
+        "id": "4426401",
         "name": "Bill Norton",
         "position": "DT",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jon rhattigan": {
+        "id": "4258485",
         "name": "Jon Rhattigan",
         "position": "LB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "tyler scott": {
+        "id": "4565908",
         "name": "Tyler Scott",
         "position": "WR",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "dan villari": {
+        "id": "4608858",
         "name": "Dan Villari",
         "position": "TE",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "jordan waters": {
+        "id": "4428803",
         "name": "Jordan Waters",
         "position": "RB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       },
       "damarion williams": {
+        "id": "4567480",
         "name": "Damarion Williams",
         "position": "CB",
-        "status": "Practice Squad"
+        "status": "Practice Squad",
+        "roster_injury_status": "",
+        "roster_injury_date": ""
       }
     }
   }

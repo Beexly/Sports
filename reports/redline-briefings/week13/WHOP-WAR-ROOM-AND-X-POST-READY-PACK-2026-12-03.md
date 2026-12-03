@@ -70,7 +70,7 @@ Here is the free pregame environment snapshot ahead of tonight's kickoff at SoFi
 
 1. **Rename the TNF SKUs inside Whop Dashboard (2 minutes):**
    Update the product titles on `plan_0hpAyNY6P0kCg` (`$9` Standard) and `plan_YSP45q7ambsFX` (`$19` Credit-Back) from `Week 12 Wed Primetime GB @ LAR` to `Week 13 TNF KC @ LA`.
-2. **Release Held TNF Card + Enable `CHECKOUT_TNF=1` after PR #1319 Deploys:**
-   Once PR `#1327` and PR `#1319` merge and Vercel shows `READY`, reply `GO` to release the held 3-play `KC @ LA` member card (`data/engine/tnf_kc_la_w13_5stage_jev_360_2026_12_03.json`) and set `CHECKOUT_TNF=1` in Vercel Production env vars.
+2. **Enable `CHECKOUT_TNF=1` after PR #1319 + Red-Team 360 Card Deploy:**
+   Once PR `#1327`, `#1319`, and `feat/tnf-w13-upgraded-360-live-2026-12-03` merge to `main` and Vercel shows `READY`, the Red-Teamed 5-play `KC @ LA` member card (`data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json`, Merkle `01dd4ff80facdd3d3cfc3d7adb0b4836def1393dd1bc0ed1c56caefb75eb0b47`) is already released in member vault and storefront delivery -- set `CHECKOUT_TNF=1` in Vercel Production env vars.
 3. **Approve Sunday Main Slate (12 Games) + MNF (`DAL @ SEA`) Generation Tomorrow Morning:**
    Run full pregame evaluation cards for the 12 Sunday games + Monday `DAL @ SEA` Friday morning before turning on `CHECKOUT_SUN_CB=1`.

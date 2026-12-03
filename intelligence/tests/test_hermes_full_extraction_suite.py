@@ -361,3 +361,111 @@ def test_tnf_hermes_enrichment_snapshot_hook() -> None:
     assert 0.0 <= res["vine_copula_sgp"]["joint_prob"] <= 1.0
     assert 0.0 <= res["composite_prop_sample"] <= 100.0
     assert res["narrative_block_count"] >= 5
+
+
+def test_correlated_portfolio_kelly_shrinks_duplicate_legs() -> None:
+    from intelligence.props.correlated_portfolio_kelly import optimize_correlated_portfolio_kelly
+
+    rng = np.random.default_rng(77)
+    n = 2000
+    w = np.full(n, 1.0 / n)
+    # Event A has 58% win prob at -110 (+0.9091 return); Event C is independent 58% at -110
+    win_a = rng.random(n) < 0.58
+    win_c = rng.random(n) < 0.58
+    col_a = np.where(win_a, 100.0 / 110.0, -1.0)
+    col_b = col_a.copy()  # Exact duplicate correlated bet!
+    col_c = np.where(win_c, 100.0 / 110.0, -1.0)
+    R = np.column_stack([col_a, col_b, col_c])
+    res = optimize_correlated_portfolio_kelly(
+        R,
+        w,
+        kelly_fraction=0.25,
+        max_single_bet=0.03,
+        max_total_game_exposure=0.10,
+        bet_labels=["Leg A", "Leg A Dup", "Leg C Indep"],
+    )
+    assert res["solver_converged"] is True
+    assert res["total_units"] <= 10.0 + 1e-6
+    assert res["total_units"] < res["uncorrelated_sum_units"]
+    assert 0.0 <= res["prob_profitable_night"] <= 1.0
+    dup_pair_units = res["allocations"][0]["correlated_units"] + res["allocations"][1]["correlated_units"]
+    naive_dup_units = res["allocations"][0]["uncorrelated_units"] + res["allocations"][1]["uncorrelated_units"]
+    assert dup_pair_units < naive_dup_units
+
+
+def test_dk_american_odds_parser_and_360_conserved_evaluator() -> None:
+    from intelligence.data_sources.live_360_market_board import _parse_dk_american
+    from intelligence.props.tnf_360_conserved_prop_evaluator import (
+        build_conserved_player_vectors_and_evaluate_360,
+    )
+
+    assert _parse_dk_american("\u2212113") == -113
+    assert _parse_dk_american("+101") == 101
+    assert _parse_dk_american("EVEN") == 100
+
+    n = 500
+    rng = np.random.default_rng(20261203)
+    aw_sc = rng.normal(23.5, 8.5, size=n).clip(3, 49)
+    hm_sc = rng.normal(20.0, 8.5, size=n).clip(3, 45)
+    mc = {
+        "entropic_weights": np.full(n, 1.0 / n),
+        "arrays": {
+            "away_pass_yds": rng.normal(252.0, 48.0, size=n).clip(110, 420),
+            "away_pass_comp": rng.normal(22.5, 4.0, size=n).clip(10, 38),
+            "away_pass_att": rng.normal(35.0, 5.0, size=n).clip(20, 52),
+            "away_pass_tds": rng.poisson(1.8, size=n).astype(float),
+            "away_ints": rng.poisson(0.7, size=n).astype(float),
+            "away_rush_yds": rng.normal(115.0, 32.0, size=n).clip(35, 220),
+            "away_rush_att": rng.normal(27.0, 5.0, size=n).clip(12, 42),
+            "away_qb_rush_yds": rng.normal(14.0, 10.0, size=n).clip(0, 55),
+            "away_score": aw_sc,
+            "away_1q_score": (aw_sc * 0.24).round(0),
+            "away_1h_score": (aw_sc * 0.48).round(0),
+            "away_fg_made": rng.poisson(1.7, size=n).astype(float),
+            "away_kicking_pts": rng.normal(7.5, 3.0, size=n).clip(1, 18),
+            "away_sacks": rng.poisson(2.4, size=n).astype(float),
+            "away_wr1_longest_rec": rng.normal(23.0, 8.0, size=n).clip(8, 55),
+            "home_pass_yds": rng.normal(218.0, 45.0, size=n).clip(95, 380),
+            "home_pass_comp": rng.normal(20.0, 4.0, size=n).clip(9, 34),
+            "home_pass_att": rng.normal(31.0, 5.0, size=n).clip(16, 48),
+            "home_pass_tds": rng.poisson(1.4, size=n).astype(float),
+            "home_ints": rng.poisson(0.7, size=n).astype(float),
+            "home_rush_yds": rng.normal(128.0, 35.0, size=n).clip(40, 235),
+            "home_rush_att": rng.normal(28.0, 5.0, size=n).clip(14, 44),
+            "home_qb_rush_yds": rng.normal(3.0, 4.0, size=n).clip(0, 20),
+            "home_score": hm_sc,
+            "home_1q_score": (hm_sc * 0.23).round(0),
+            "home_1h_score": (hm_sc * 0.47).round(0),
+            "home_fg_made": rng.poisson(1.6, size=n).astype(float),
+            "home_kicking_pts": rng.normal(7.2, 3.0, size=n).clip(1, 18),
+            "home_sacks": rng.poisson(2.0, size=n).astype(float),
+            "home_wr1_longest_rec": rng.normal(20.0, 7.0, size=n).clip(6, 48),
+        },
+    }
+    sample_dk = {
+        "one_sided_or_multi_count": 500,
+        "two_sided_markets": [
+            {"category_name": "Game Lines", "market_name": "Spread", "player_name": "", "line": -1.5, "side_a_label": "KC Chiefs", "side_a_odds": 101, "side_a_points": -1.5, "side_b_label": "LA Rams", "side_b_odds": -121, "side_b_points": 1.5},
+            {"category_name": "Game Lines", "market_name": "Total", "player_name": "", "line": 43.5, "side_a_label": "Over", "side_a_odds": -107, "side_a_points": 43.5, "side_b_label": "Under", "side_b_odds": -112, "side_b_points": 43.5},
+            {"category_name": "Passing Props", "market_name": "Patrick Mahomes Passing Yards O/U", "player_name": "Patrick Mahomes", "line": 246.5, "side_a_label": "Over", "side_a_odds": -113, "side_a_points": 246.5, "side_b_label": "Under", "side_b_odds": -111, "side_b_points": 246.5},
+            {"category_name": "Receiving Props", "market_name": "Travis Kelce Receiving Yards O/U", "player_name": "Travis Kelce", "line": 48.5, "side_a_label": "Over", "side_a_odds": -110, "side_a_points": 48.5, "side_b_label": "Under", "side_b_odds": -115, "side_b_points": 48.5},
+            {"category_name": "Defensive Props", "market_name": "Myles Garrett Total Sacks O/U", "player_name": "Myles Garrett", "line": 0.75, "side_a_label": "Over", "side_a_odds": -115, "side_a_points": 0.75, "side_b_label": "Under", "side_b_odds": -108, "side_b_points": 0.75},
+            {"category_name": "H2H Player Props", "market_name": "Blake Corum & Kenneth Walker III - Rushing Yards Total", "player_name": "Blake Corum & Kenneth Walker III -", "line": 137.5, "side_a_label": "Over", "side_a_odds": -114, "side_a_points": 137.5, "side_b_label": "Under", "side_b_odds": -111, "side_b_points": 137.5},
+        ],
+    }
+    stats_pq = Path(__file__).resolve().parents[2] / "data" / "nflverse" / "stats_player_week_2026.parquet"
+    eval_res = build_conserved_player_vectors_and_evaluate_360(
+        away="KC",
+        home="LA",
+        mc=mc,
+        dk_board=sample_dk,
+        an_splits={"books_count": 7, "line_movement": {"total_open_to_cons": -4.0}, "consensus": {}},
+        ngs_profiles={"players_by_lower_name": {}},
+        health={"espn_summary_injuries": {"KC": [], "LA": [{"name": "Puka Nacua", "status": "Injured Reserve"}, {"name": "Davante Adams", "status": "Injured Reserve"}]}},
+        stats_parquet=stats_pq,
+    )
+    assert eval_res["markets_matched_to_conserved_vectors"] >= 5
+    assert eval_res["la_double_wr_vacuum_sinkhorn"]["mass_moved"] > 0.40
+    assert all(r["confidence_100"].endswith("/100") for r in eval_res["all_evaluated_markets"])
+    assert len(eval_res["sgp_copula_candidates"]) >= 2
+    assert eval_res["correlated_portfolio_kelly"]["schema"] == "gse_correlated_portfolio_kelly_v1"
