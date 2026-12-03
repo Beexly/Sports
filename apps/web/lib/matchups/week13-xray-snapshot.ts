@@ -110,7 +110,7 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     "environment": {
       "roofLabel": "OUTDOORS",
       "windMph": 4.8,
-      "tempF": 38.2,
+      "tempF": 36.8,
       "crowdStadium": "Gillette Stadium",
       "crowdLabel": "Standard Outdoor Stadium",
       "awayHealthyPct": 82,
@@ -212,7 +212,7 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     "projHomePts": 19.5,
     "projTotal": 42.9,
     "projHomeSpread": 3.9,
-    "chaosScore": 57,
+    "chaosScore": 64,
     "chaosLabel": "SWING GAME",
     "cashoutGuidance": "Live variance spot: watch QB pressure and red-zone stalls before letting alt tickets ride.",
     "turnoverLuck": {
@@ -241,8 +241,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 7.2,
-      "tempF": 54.8,
+      "windMph": 12.4,
+      "tempF": 56.8,
       "crowdStadium": "Huntington Bank Field",
       "crowdLabel": "Heavy Home Crowd Noise Spot",
       "awayHealthyPct": 85,
@@ -259,7 +259,7 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
       "Protection Breaking Point: CLE creates pressure on 17.3% of dropbacks vs CIN allowing sacks on 5.0% of dropbacks (6th).",
       "Healthy Roster Availability: CIN fields 85% of payroll ($11.6M IR) vs CLE at 79% ($17.1M IR)."
     ],
-    "shareCardText": "CIN @ CLE X-Ray: Chaos 57/100 (SWING GAME) | CIN Middle offense (#16) attacks CLE run stop (#27) | INT luck: CIN 10v6, CLE 8v4. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_CIN_CLE"
+    "shareCardText": "CIN @ CLE X-Ray: Chaos 64/100 (SWING GAME) | CIN Middle offense (#16) attacks CLE run stop (#27) | INT luck: CIN 10v6, CLE 8v4. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_CIN_CLE"
   },
   {
     "gameId": "2026_13_DAL_SEA",
@@ -307,8 +307,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 1.2,
-      "tempF": 40.2,
+      "windMph": 2.2,
+      "tempF": 43.0,
       "crowdStadium": "Lumen Field",
       "crowdLabel": "Heavy Home Crowd Noise Spot",
       "awayHealthyPct": 82,
@@ -505,8 +505,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 13.6,
-      "tempF": 60.6,
+      "windMph": 12.8,
+      "tempF": 61.2,
       "crowdStadium": "Acrisure Stadium",
       "crowdLabel": "Heavy Home Crowd Noise Spot",
       "awayHealthyPct": 72,
@@ -542,7 +542,7 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     "projHomePts": 22.4,
     "projTotal": 46.7,
     "projHomeSpread": 1.9,
-    "chaosScore": 70,
+    "chaosScore": 79,
     "chaosLabel": "HIGH CHAOS",
     "cashoutGuidance": "High late-swing alert: consider scaling partial profits if your side leads in Q3 or early Q4.",
     "turnoverLuck": {
@@ -571,8 +571,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 13.4,
-      "tempF": 48.2,
+      "windMph": 15.8,
+      "tempF": 48.0,
       "crowdStadium": "Soldier Field",
       "crowdLabel": "Standard Outdoor Stadium",
       "awayHealthyPct": 78,
@@ -589,7 +589,7 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
       "Protection Breaking Point: CHI creates pressure on 17.1% of dropbacks vs JAX allowing sacks on 5.0% of dropbacks (7th).",
       "Healthy Roster Availability: JAX fields 78% of payroll ($13.8M IR) vs CHI at 82% ($14.9M IR)."
     ],
-    "shareCardText": "JAX @ CHI X-Ray: Chaos 70/100 (HIGH CHAOS) | JAX L Tackle offense (#9) attacks CHI run stop (#29) | INT luck: JAX 14v7, CHI 12v10. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_JAX_CHI"
+    "shareCardText": "JAX @ CHI X-Ray: Chaos 79/100 (HIGH CHAOS) | JAX L Tackle offense (#9) attacks CHI run stop (#29) | INT luck: JAX 14v7, CHI 12v10. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_JAX_CHI"
   },
   {
     "gameId": "2026_13_KC_LA",
@@ -703,8 +703,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 10.8,
-      "tempF": 84.2,
+      "windMph": 11.2,
+      "tempF": 85.0,
       "crowdStadium": "Raymond James Stadium",
       "crowdLabel": "Standard Outdoor Stadium",
       "awayHealthyPct": 81,
@@ -740,9 +740,9 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     "projHomePts": 22.8,
     "projTotal": 39.6,
     "projHomeSpread": -6.0,
-    "chaosScore": 53,
-    "chaosLabel": "SWING GAME",
-    "cashoutGuidance": "Live variance spot: watch QB pressure and red-zone stalls before letting alt tickets ride.",
+    "chaosScore": 41,
+    "chaosLabel": "CONTROLLED",
+    "cashoutGuidance": "Low chaos profile: favor full-game edge stability unless key starters leave early.",
     "turnoverLuck": {
       "awayIntWorthy": 9,
       "awayInts": 9,
@@ -769,8 +769,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 2.8,
-      "tempF": 30.0,
+      "windMph": 4.0,
+      "tempF": 34.0,
       "crowdStadium": "Empower Field at Mile High",
       "crowdLabel": "Heavy Home Crowd Noise Spot",
       "awayHealthyPct": 71,
@@ -787,7 +787,7 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
       "Protection Breaking Point: DEN creates pressure on 21.3% of dropbacks vs MIA allowing sacks on 9.7% of dropbacks (29th).",
       "Healthy Roster Availability: MIA fields 71% of payroll ($6.8M IR) vs DEN at 84% ($4.1M IR)."
     ],
-    "shareCardText": "MIA @ DEN X-Ray: Chaos 53/100 (SWING GAME) | MIA L Tackle offense (#2) attacks DEN run stop (#20) | INT luck: MIA 9v9, DEN 12v7. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_MIA_DEN"
+    "shareCardText": "MIA @ DEN X-Ray: Chaos 41/100 (CONTROLLED) | MIA L Tackle offense (#2) attacks DEN run stop (#20) | INT luck: MIA 9v9, DEN 12v7. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_MIA_DEN"
   },
   {
     "gameId": "2026_13_PHI_ARI",
@@ -835,8 +835,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 2.6,
-      "tempF": 62.4,
+      "windMph": 2.0,
+      "tempF": 62.0,
       "crowdStadium": "State Farm Stadium",
       "crowdLabel": "Standard Outdoor Stadium",
       "awayHealthyPct": 83,
@@ -901,8 +901,8 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 6.6,
-      "tempF": 54.4,
+      "windMph": 9.6,
+      "tempF": 49.8,
       "crowdStadium": "MetLife Stadium",
       "crowdLabel": "Standard Outdoor Stadium",
       "awayHealthyPct": 72,
@@ -938,9 +938,9 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     "projHomePts": 22.1,
     "projTotal": 46.4,
     "projHomeSpread": 2.2,
-    "chaosScore": 59,
-    "chaosLabel": "SWING GAME",
-    "cashoutGuidance": "Live variance spot: watch QB pressure and red-zone stalls before letting alt tickets ride.",
+    "chaosScore": 68,
+    "chaosLabel": "HIGH CHAOS",
+    "cashoutGuidance": "High late-swing alert: consider scaling partial profits if your side leads in Q3 or early Q4.",
     "turnoverLuck": {
       "awayIntWorthy": 9,
       "awayInts": 4,
@@ -967,14 +967,14 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
     },
     "environment": {
       "roofLabel": "OUTDOORS",
-      "windMph": 12.2,
-      "tempF": 67.8,
+      "windMph": 15.2,
+      "tempF": 69.0,
       "crowdStadium": "Nissan Stadium",
       "crowdLabel": "Heavy Home Crowd Noise Spot",
       "awayHealthyPct": 80,
       "homeHealthyPct": 88
     },
-    "recommendedMarketAngle": "Turnover Regression & QB Interception Watch",
+    "recommendedMarketAngle": "Early Cashout & Live Swing Watch",
     "storyBullets": [
       "WAS carries a 68/100 attack (17th) into TEN's 42/100 defense (32nd); watch Jayden Daniels (2.80s release) targeting Stefon Diggs (2.8 yds avg open space).",
       "In the run game, WAS's sharpest crease looks like L Tackle (WAS #14 vs TEN #32), while TEN's ground push focuses on R Tackle (TEN #2 vs WAS #20) against WAS's 18th run defense.",
@@ -985,6 +985,6 @@ export const WEEK13_XRAY_GAMES: readonly Week13XrayGame[] = [
       "Protection Breaking Point: TEN creates pressure on 13.2% of dropbacks vs WAS allowing sacks on 6.5% of dropbacks (15th).",
       "Healthy Roster Availability: WAS fields 80% of payroll ($15.0M IR) vs TEN at 88% ($6.4M IR)."
     ],
-    "shareCardText": "WAS @ TEN X-Ray: Chaos 59/100 (SWING GAME) | WAS L Tackle offense (#14) attacks TEN run stop (#32) | INT luck: WAS 9v4, TEN 7v6. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_WAS_TEN"
+    "shareCardText": "WAS @ TEN X-Ray: Chaos 68/100 (HIGH CHAOS) | WAS L Tackle offense (#14) attacks TEN run stop (#32) | INT luck: WAS 9v4, TEN 7v6. Full Week 13 scouting card: https://www.galaxysportsedge.com/matchups?game=2026_13_WAS_TEN"
   }
 ] as const;

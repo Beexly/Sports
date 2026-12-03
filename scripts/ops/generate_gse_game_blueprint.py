@@ -136,9 +136,7 @@ def clean_ascii(txt: str) -> str:
 
 def norm_team(abbr: str) -> str:
     a = str(abbr or "").strip().upper()
-    if a == "LAR":
-        return "LA"
-    return a
+    return {"LAR": "LA", "STL": "LA", "SD": "LAC", "OAK": "LV"}.get(a, a)
 
 
 def archive2_team(abbr: str) -> str:

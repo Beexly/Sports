@@ -131,6 +131,19 @@ def test_all_week13_html_purity_typography_and_visual_charts() -> None:
             ):
                 assert spec_req in raw, f"Missing DAL_SEA detail {spec_req!r}"
 
+        if html_path.name.startswith("2026_13_KC_LA"):
+            assert "Series since 2010: KC leads 3 to 1" in raw
+            assert "v3 Edition" in raw
+            assert "Scan for Galaxy Sports Edge member access" in raw
+            assert "crowd noise" not in raw.lower()
+            assert "soft outside run lanes" not in raw.lower()
+
+        if html_path.name.startswith("2026_13_HOU_PIT"):
+            assert "v3 Edition" in raw
+            assert "Scan for Galaxy Sports Edge member access" in raw
+            assert "Match: BUF" not in raw
+            assert 'text-anchor="end" paint-order="stroke"' in raw
+
         visible = _visible_html_text(raw)
         assert "--" not in visible, f"Double hyphen leaked into visible prose of {html_path.name}"
         assert not CLINICAL_BAN_RE.search(visible), f"Clean-room hit in {html_path.name}"
@@ -140,6 +153,14 @@ def test_all_week13_html_purity_typography_and_visual_charts() -> None:
         low = visible.lower()
         for banned in FORBIDDEN_EDITORIAL_PHRASES:
             assert banned not in low, f"Forbidden phrase {banned!r} found in {html_path.name}"
+
+    kc_raw = (WEEK13_DIR / "2026_13_KC_LA_redline_briefing.html").read_text(encoding="utf-8")
+    hou_raw = (WEEK13_DIR / "2026_13_HOU_PIT_redline_briefing.html").read_text(encoding="utf-8")
+    kc_cards = re.findall(r'<div class="ang-p">(.*?)</div>', kc_raw, flags=re.DOTALL)
+    hou_cards = re.findall(r'<div class="ang-p">(.*?)</div>', hou_raw, flags=re.DOTALL)
+    assert len(kc_cards) == 4 and len(hou_cards) == 4
+    for idx in range(4):
+        assert kc_cards[idx] != hou_cards[idx], f"Bottom card {idx} was identical between KC@LA and HOU@PIT"
 
 
 def test_all_week13_pdfs_exact_one_page() -> None:

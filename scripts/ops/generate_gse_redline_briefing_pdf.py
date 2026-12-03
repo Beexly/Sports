@@ -1,4 +1,4 @@
-"""Galaxy Sports Edge Luxury Visual 1-Page Matchup Guide PDF & PNG Generator (v2)."""
+"""Galaxy Sports Edge Luxury Visual 1-Page Matchup Guide PDF & PNG Generator (v3 Flagship)."""
 
 from __future__ import annotations
 
@@ -364,22 +364,55 @@ def _normalize_record(rec_str: str) -> str:
 
 def _editorial_lead(pkt: dict[str, Any], h1_pts: float, h2_pts: float) -> str:
     wx = pkt["weather"]
+    he = pkt["hidden_edges"]
     cs = int(pkt["chaos"]["score"])
+    aw = pkt["away"]
+    hm = pkt["home"]
     aw_name = pkt["away_name"]
     hm_name = pkt["home_name"]
-    if not wx["is_dome"] and (wx["precip_max_pct"] >= 50 or float(wx["wind_avg_mph"]) >= 14):
+    aw_best = _best_trench_lane(pkt["away_trench"])
+    aw_plain = PLAIN_LANE_NAMES.get(str(aw_best.get("label") or "Middle"), "Middle")
+    aw_ypc = float(aw_best.get("off_ypc") or 4.2)
+    crowd_z = float(he.get("crowd_z") or 0.0)
+    aw_cap = float((he.get("away_paid") or {}).get("on_field_pct") or 100.0)
+    hm_cap = float((he.get("home_paid") or {}).get("on_field_pct") or 100.0)
+
+    if not wx["is_dome"] and (int(wx["precip_max_pct"]) >= 50 or float(wx["wind_avg_mph"]) >= 14):
+        wind_mph = float(wx["wind_avg_mph"])
+        rain_pct = int(wx["precip_max_pct"])
         return (
-            f"Wind and wet turf tighten long passing and field goals before kickoff, making {aw_name} at {hm_name} "
-            f"an early-drive matchup ({h1_pts:.1f} first-half pts) where safer cushions and props beat late-quarter variance."
+            f"Rain ({rain_pct}%) and {wind_mph:.0f} mph wind trim deep throws and long kicks before {aw_name} at {hm_name}. "
+            f"Teams average {h1_pts:.1f} first-half pts, making early drives, {aw} {aw_plain} runs, and safer player stats better than late chases."
         )
     if cs >= 65:
-        return (
-            f"High swing risk ({cs}/100) puts turnover luck and healthy depth center stage between {aw_name} and {hm_name}. "
-            f"Safer alternate lines, player stats, and early cashouts outshine sweating one late bounce."
+        cap_note = (
+            f"{hm} is down to {hm_cap:.0f}% healthy roster cap"
+            if hm_cap <= 78 and hm_cap <= aw_cap
+            else (f"{aw} is down to {aw_cap:.0f}% healthy roster cap" if aw_cap <= 78 else f"{aw} hits {aw_plain} at {aw_ypc:.1f} yds/carry")
         )
+        return (
+            f"High swing risk ({cs}/100) puts turnover luck and {cap_note} center stage for {aw_name} at {hm_name}. "
+            f"Safer alternate lines, player stats, and early cashouts beat sweating a late bounce."
+        )
+
+    details: list[str] = []
+    if wx["is_dome"]:
+        details.append("fast indoor footing")
+    else:
+        details.append("calm outdoor air")
+    if crowd_z >= 0.8:
+        details.append(f"loud {str(he.get('crowd_stadium') or 'home')} crowd noise")
+    details.append(f"{aw}'s {aw_ypc:.1f} y/c {aw_plain} run gap")
+    if min(aw_cap, hm_cap) <= 75:
+        low_team, low_cap = (hm, hm_cap) if hm_cap <= aw_cap else (aw, aw_cap)
+        details.append(f"{low_team}'s {low_cap:.0f}% healthy cap")
+    else:
+        details.append("player stat props")
+
+    joined = ", ".join(details[:-1]) + f", and {details[-1]}"
     return (
         f"The {aw_name} ({pkt['away_off_grade']}/100 offense) face the {hm_name}'s {pkt['home_def_grade']}/100 defense. "
-        f"Quiet weather shifts the edge onto crowd noise, receiver cushion vs. the nearest defender, soft outside run lanes, and non-spread markets."
+        f"With {joined}, sharper angles live in quarters and player stats than a tight full-game spread."
     )
 
 
@@ -611,23 +644,30 @@ def hm_x_check(hx_x: int) -> bool:
 
 
 def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str, Any]) -> str:
-    # Two separated horizontal tracks (Away row y=19, Home row y=37) above 0..4 yd axis at y=46 (labels at y=58)
+    # Two separated horizontal tracks (Away row y=20, Home row y=35) above 0..4 yd axis at y=46 (labels at y=60)
     x0, x1 = 44.0, 326.0
     w = x1 - x0
 
     def x_for(yds: float) -> float:
         return x0 + max(0.0, min(4.0, yds)) / 4.0 * w
 
+    def place_label(yds: float) -> tuple[float, str]:
+        x_val = x_for(yds)
+        # Flip left near 2.8 NFL Avg or right edge so labels never cross the dashed reference line
+        if (1.65 <= yds <= 2.95) or yds >= 3.35:
+            return x_val - 9.0, "end"
+        return x_val + 9.0, "start"
+
     x_avg = x_for(2.8)
-    x_aw = x_for(float(aw_pr["wr_sep"]))
-    x_hm = x_for(float(hm_pr["wr_sep"]))
+    aw_sep = float(aw_pr["wr_sep"])
+    hm_sep = float(hm_pr["wr_sep"])
+    x_aw = x_for(aw_sep)
+    x_hm = x_for(hm_sep)
 
     aw_last = str(aw_pr["wr_name"]).split()[-1]
     hm_last = str(hm_pr["wr_name"]).split()[-1]
-    aw_anchor = "start" if x_aw < 215 else "end"
-    aw_tx = x_aw + 8 if x_aw < 215 else x_aw - 8
-    hm_anchor = "start" if x_hm < 215 else "end"
-    hm_tx = x_hm + 8 if x_hm < 215 else x_hm - 8
+    aw_tx, aw_anchor = place_label(aw_sep)
+    hm_tx, hm_anchor = place_label(hm_sep)
 
     ticks = []
     for yv in (0, 1, 2, 3, 4):
@@ -643,10 +683,10 @@ def _svg_cushion_ruler(aw: str, hm: str, aw_pr: dict[str, Any], hm_pr: dict[str,
         f'<text x="{x_avg:.1f}" y="10" font-size="10.5" font-weight="700" fill="{MUTED}" text-anchor="middle">2.8 NFL Avg</text>'
         f'<line x1="{x0:.1f}" y1="20" x2="{x_aw:.1f}" y2="20" stroke="#CBD5E1" stroke-width="2"/>'
         f'<circle cx="{x_aw:.1f}" cy="20" r="4.8" fill="{NAVY_AWAY}"/>'
-        f'<text x="{aw_tx:.1f}" y="23.5" font-size="11" font-weight="800" fill="{NAVY_AWAY}" text-anchor="{aw_anchor}">{html.escape(aw_last)} {aw_pr["wr_sep"]:.1f}y</text>'
+        f'<text x="{aw_tx:.1f}" y="23.5" font-size="11" font-weight="800" fill="{NAVY_AWAY}" text-anchor="{aw_anchor}" paint-order="stroke" stroke="#F2EFE8" stroke-width="4" stroke-linejoin="round">{html.escape(aw_last)} {aw_sep:.1f}y</text>'
         f'<line x1="{x0:.1f}" y1="35" x2="{x_hm:.1f}" y2="35" stroke="#F0CFC7" stroke-width="2"/>'
         f'<circle cx="{x_hm:.1f}" cy="35" r="4.8" fill="{EMBER_HOME}"/>'
-        f'<text x="{hm_tx:.1f}" y="38.5" font-size="11" font-weight="800" fill="{EMBER_HOME}" text-anchor="{hm_anchor}">{html.escape(hm_last)} {hm_pr["wr_sep"]:.1f}y</text>'
+        f'<text x="{hm_tx:.1f}" y="38.5" font-size="11" font-weight="800" fill="{EMBER_HOME}" text-anchor="{hm_anchor}" paint-order="stroke" stroke="#F2EFE8" stroke-width="4" stroke-linejoin="round">{html.escape(hm_last)} {hm_sep:.1f}y</text>'
         f"</svg>"
     )
 
@@ -684,7 +724,7 @@ def _svg_luck_gap_plot(aw: str, hm: str, lk: dict[str, Any]) -> str:
     )
 
 
-def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
+def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     aw = pkt["away"]
     hm = pkt["home"]
     aw_name = pkt["away_name"]
@@ -744,12 +784,14 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
         wx_subtitle = f"Outdoors: {t0}&deg;F &middot; {wind_mph:.0f} mph wind &middot; {rain_pct}% rain"
         wx_drag = "Dry, calm air" if (wind_mph < 8.0 and rain_pct < 30) else f"{rain_pct}% rain chance"
         wx_pill = f"{t0}&deg;F &middot; {wind_mph:.0f} mph wind &middot; {wx_drag}"
-        twin = pkt.get("weather_twin")
-        if twin:
-            twin_meta = html.escape(str(twin["meta"])).replace(" deg ", "&deg;F ")
-            wx_twin_line = f"Match: {html.escape(str(twin['matchup']))} ({twin_meta})"
+        if rain_pct >= 50 and wind_mph >= 10:
+            wx_twin_line = f"Wet turf and {wind_mph:.0f} mph wind trim deep passes and long kicks."
+        elif wind_mph >= 12:
+            wx_twin_line = f"{wind_mph:.0f} mph wind pushes long kicks and deep throws off line."
+        elif rain_pct >= 40:
+            wx_twin_line = f"{rain_pct}% rain risk raises wet-ball fumbles and trims deep shots."
         else:
-            wx_twin_line = "Normal outdoor kicking and throw conditions."
+            wx_twin_line = "Dry outdoor footing keeps passing and kicking steady."
 
     # SVG 4: Team Strength & Clock IQ Mirror Chart
     strength_rows = [
@@ -775,24 +817,69 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
     aw_rush_pct = float(hm_pr["press_pct"])
     aw_rush_rk = int(hm_pr["press_rank"])
 
-    # Four Non-Spread Angles (2x2 spacious readable cards)
+    # Four Non-Spread Angles (game-specific 2x2 plain-English cards)
     q1_aw = float(q["away_scored"][0])
     q1_hm = float(q["home_scored"][0])
+    fast_team = aw if q1_aw >= q1_hm + 0.5 else (hm if q1_hm >= q1_aw + 0.5 else "Neither team")
+    pace_clause = (
+        "wet turf slows late rhythm"
+        if (not wx["is_dome"] and int(wx["precip_max_pct"]) >= 50)
+        else ("fast turf favors clean early drives" if wx["is_dome"] else "scripted early drives bring cleaner footing")
+    )
     p1q_text = (
-        f"Teams score <b>{h1_pts:.1f} first-half pts</b> (Q1 split: {html.escape(aw)} {q1_aw:.1f} vs. {html.escape(hm)} {q1_hm:.1f}). "
-        f"Opening drives are scripted on fresh legs, offering cleaner footing than a tight finish."
+        f"Teams combine for <b>{h1_pts:.1f} first-half pts</b> vs. {h2_pts:.1f} after halftime "
+        f"(Q1: {html.escape(aw)} {q1_aw:.1f} vs. {html.escape(hm)} {q1_hm:.1f}). "
+        f"{html.escape(fast_team)} starts faster in Q1, and {pace_clause}."
     )
+
+    aw_best_tr = _best_trench_lane(aw_tr)
+    hm_best_tr = _best_trench_lane(hm_tr)
+    aw_gap_lbl = PLAIN_LANE_NAMES.get(str(aw_best_tr.get("label") or "Middle"), "Middle")
+    hm_gap_lbl = PLAIN_LANE_NAMES.get(str(hm_best_tr.get("label") or "Middle"), "Middle")
+    aw_gap_edge = int(aw_best_tr.get("def_rank") or 16) - int(aw_best_tr.get("off_rank") or 16)
+    hm_gap_edge = int(hm_best_tr.get("def_rank") or 16) - int(hm_best_tr.get("off_rank") or 16)
+    if aw_gap_edge >= hm_gap_edge:
+        run_tm, run_lbl, run_ypc = aw, aw_gap_lbl, float(aw_best_tr.get("off_ypc") or 4.2)
+    else:
+        run_tm, run_lbl, run_ypc = hm, hm_gap_lbl, float(hm_best_tr.get("off_ypc") or 4.2)
+    if int(hm_pr["qb_blitz_grade"]) <= int(aw_pr["qb_blitz_grade"]) and int(hm_pr["qb_blitz_grade"]) <= 55:
+        qb_note = f"{hm_pr['qb_name'].split()[-1]} ({hm_pr['qb_blitz_grade']}/100 vs blitz) also sees {aw}'s {ordinal(aw_rush_rk)} rush"
+    elif int(aw_pr["qb_blitz_grade"]) <= 55:
+        qb_note = f"{aw_pr['qb_name'].split()[-1]} ({aw_pr['qb_blitz_grade']}/100 vs blitz) also sees {hm}'s {ordinal(hm_rush_rk)} rush"
+    else:
+        qb_note = f"{run_tm} carries behind {run_lbl} ({run_ypc:.1f} y/c) target a top rushing lane"
     prop_text = (
-        f"Look at individual player stats for <b>{html.escape(aw_pr['wr_name'])}</b> ({aw_pr['wr_sep']:.1f} yds clear of nearest defender) "
-        f"or <b>{html.escape(hm_pr['wr_name'])}</b> ({hm_pr['wr_sep']:.1f} yds clear), which stay steady even in close games."
+        f"Active lead targets: <b>{html.escape(aw_pr['wr_name'])}</b> ({aw_pr['wr_sep']:.1f}y clear of nearest defender) "
+        f"and <b>{html.escape(hm_pr['wr_name'])}</b> ({hm_pr['wr_sep']:.1f}y clear). "
+        f"{html.escape(qb_note)}."
     )
+
+    aw_pct_v = float(ap["on_field_pct"])
+    hm_pct_v = float(hp["on_field_pct"])
+    if not wx["is_dome"] and int(wx["precip_max_pct"]) >= 50:
+        alt_why = f"{int(wx['precip_max_pct'])}% rain and {float(wx['wind_avg_mph']):.0f} mph wind can flip field-goal range"
+    elif min(aw_pct_v, hm_pct_v) <= 75:
+        thin_tm = hm if hm_pct_v <= aw_pct_v else aw
+        thin_pct = min(aw_pct_v, hm_pct_v)
+        alt_why = f"{thin_tm} sits at {thin_pct:.0f}% active roster cap, raising late-game swing risk"
+    else:
+        alt_why = "scoring margin is tight and one flag or kick can swing a close spread"
     alt_text = (
-        f"In a <b>{cs}/100</b> script, picking an easier alternate number (like -2.5 instead of -3.5, or fewer yards) "
-        f"trades minor payout to keep one late kick from spoiling a sharp read."
+        f"With <b>{cs}/100 swing risk</b>, {html.escape(alt_why)}. "
+        f"Buying an easier alternate cushion protects a sharp read from one late kick."
     )
+
+    aw_luck_gap = int(lk["away_int_worthy"]) - int(lk["away_ints"])
+    hm_luck_gap = int(lk["home_int_worthy"]) - int(lk["home_ints"])
+    if aw_luck_gap >= hm_luck_gap and aw_luck_gap >= 2:
+        luck_bit = f"{aw} dodged {aw_luck_gap} close picks"
+    elif hm_luck_gap >= 2:
+        luck_bit = f"{hm} dodged {hm_luck_gap} close picks"
+    else:
+        luck_bit = f"two-minute clock IQ favors {hm if int(hc['iq']) >= int(ac['iq']) else aw} ({max(int(ac['iq']), int(hc['iq']))})"
     cash_text = (
-        f"Scoring peaks in <b>{q_labels[hot_idx]} ({q_comb_peak:.1f} avg)</b>. Banking a smaller guaranteed win once an early play "
-        f"turns green locks steady profit instead of trusting fourth-quarter luck."
+        f"Combined scoring peaks in <b>{q_labels[hot_idx]} ({q_comb_peak:.1f} avg)</b>, and {html.escape(luck_bit)}. "
+        f"Taking an early partial profit once green avoids trusting fourth-quarter bounces."
     )
 
     lead_para = _editorial_lead(pkt, h1_pts, h2_pts)
@@ -1100,7 +1187,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
         {logo_svg}
         <div>
           <div class="crown-name">Galaxy Sports Edge</div>
-          <div class="crown-sub">NFL Week {pkt['week']} Visual Matchup Guide</div>
+          <div class="crown-sub">NFL Week {pkt['week']} Visual Matchup Guide &middot; v3 Edition</div>
         </div>
       </div>
       <div class="crown-date">
@@ -1252,7 +1339,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = False) -> str:
       </div>
     </div>
     <div class="cta-foot">
-      <span>Galaxy Sports Edge &middot; 2026 NFL Play-by-Play, Player Tracking &amp; Live Stadium Weather (Through Week {pkt['max_week']})</span>
+      <span>Galaxy Sports Edge &middot; v3 Edition &middot; 2026 NFL Tracking &amp; Live Weather (Through Week {pkt['max_week']})</span>
       <span>Page 1 of 1</span>
     </div>
   </div>
@@ -1491,7 +1578,7 @@ def render_social_x_card_html(pkt: dict[str, Any]) -> str:
         {logo_svg}
         <div>
           <div class="crown-name">Galaxy Sports Edge</div>
-          <div class="crown-sub">NFL Week {pkt['week']} Public Matchup Snapshot</div>
+          <div class="crown-sub">NFL Week {pkt['week']} Public Matchup Snapshot &middot; v3</div>
         </div>
       </div>
       <div class="crown-date">{clean_date} &middot; {html.escape(pkt['h2h'])}</div>
@@ -1758,7 +1845,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pdf-games", default="ALL")
     ap.add_argument("--emit-social-manifest", action="store_true")
     ap.add_argument("--social-crops", action="store_true")
-    ap.add_argument("--with-qr", action="store_true", help="Include optional scannable QR deep-dive badge in bottom CTA bar")
+    ap.add_argument("--with-qr", action="store_true", help="Include scannable QR deep-dive badge (enabled by default in v3)")
+    ap.add_argument("--no-qr", action="store_true", help="Disable scannable QR deep-dive badge in bottom CTA bar")
     ap.add_argument("--out-dir", default="reports/redline-briefings/specimen")
     args = ap.parse_args(argv)
 
@@ -1789,7 +1877,7 @@ def main(argv: list[str] | None = None) -> int:
     for g in target_games:
         gid = str(g["game_id"])
         pkt = build_game_packet(g, ctx)
-        html_str = render_redline_html(pkt, with_qr=bool(args.with_qr))
+        html_str = render_redline_html(pkt, with_qr=not bool(args.no_qr))
         html_path = out_dir / f"{gid}_redline_briefing.html"
         html_path.write_text(html_str, encoding="utf-8")
 
