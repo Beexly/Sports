@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-03T05:38:42Z",
+  "generated_at_utc": "2026-12-03T06:23:30Z",
   "oddsApiRequired": false,
   "zero_cdn_or_stats_nba_hard_deps": true,
-  "total_latency_ms": 15510.44,
+  "total_latency_ms": 58215.28,
   "sources_checked": 18,
   "sources_http_200": 18,
   "sources_failed": [],
@@ -44,7 +44,7 @@
       "status": "ok",
       "http_200_endpoints": 5,
       "total_endpoints": 5,
-      "total_rows": 131,
+      "total_rows": 132,
       "endpoints": [
         "espn_scoreboard",
         "espn_injuries",
@@ -57,7 +57,7 @@
       "status": "ok",
       "http_200_endpoints": 1,
       "total_endpoints": 1,
-      "total_rows": 62,
+      "total_rows": 99,
       "endpoints": [
         "pinnacle_nba"
       ]
@@ -66,7 +66,7 @@
       "status": "ok",
       "http_200_endpoints": 1,
       "total_endpoints": 1,
-      "total_rows": 2480,
+      "total_rows": 3214,
       "endpoints": [
         "prizepicks_nba"
       ]
@@ -75,7 +75,7 @@
       "status": "ok",
       "http_200_endpoints": 1,
       "total_endpoints": 1,
-      "total_rows": 408,
+      "total_rows": 373,
       "endpoints": [
         "underdog_nba"
       ]
@@ -84,7 +84,7 @@
       "status": "ok",
       "http_200_endpoints": 1,
       "total_endpoints": 1,
-      "total_rows": 1403,
+      "total_rows": 1410,
       "endpoints": [
         "dk_nba_contests"
       ]
@@ -117,14 +117,14 @@
     "official_referees": 11,
     "official_injury_pdf_records": 31,
     "espn_scoreboard_events": 11,
-    "espn_injuries": 107,
+    "espn_injuries": 108,
     "espn_core_events": 11,
     "espn_core_odds_rows": 1,
-    "pinnacle_game_markets": 62,
+    "pinnacle_game_markets": 99,
     "pinnacle_player_props": 0,
-    "prizepicks_projections": 2480,
-    "underdog_lines": 408,
-    "dk_contests": 1403,
+    "prizepicks_projections": 3214,
+    "underdog_lines": 373,
+    "dk_contests": 1410,
     "bbr_per_game": 491,
     "sdv_player_boxscore_rows": 8205
   },
@@ -133,182 +133,182 @@
       "source": "pbpstats_totals_player",
       "http_status": 200,
       "row_count": 485,
-      "latency_ms": 2412.98,
+      "latency_ms": 16591.7,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:29Z"
+      "updated_at_utc": "2026-12-03T06:22:48Z"
     },
     "pbpstats_totals_team": {
       "source": "pbpstats_totals_team",
       "http_status": 200,
       "row_count": 30,
-      "latency_ms": 571.69,
+      "latency_ms": 6923.9,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:29Z"
+      "updated_at_utc": "2026-12-03T06:22:55Z"
     },
     "pbpstats_assist_combos": {
       "source": "pbpstats_assist_combos",
       "http_status": 200,
       "row_count": 3575,
-      "latency_ms": 2518.29,
+      "latency_ms": 8547.05,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:32Z"
+      "updated_at_utc": "2026-12-03T06:23:04Z"
     },
     "pbpstats_games": {
       "source": "pbpstats_games",
       "http_status": 200,
       "row_count": 311,
-      "latency_ms": 1662.24,
+      "latency_ms": 16142.11,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:33Z"
+      "updated_at_utc": "2026-12-03T06:23:20Z"
     },
     "pbpstats_wowy": {
       "source": "pbpstats_wowy",
       "http_status": 200,
       "row_count": 4,
-      "latency_ms": 596.82,
+      "latency_ms": 2558.25,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:34Z"
+      "updated_at_utc": "2026-12-03T06:23:23Z"
     },
     "official_referees": {
       "source": "official_referees",
       "http_status": 200,
       "row_count": 11,
-      "latency_ms": 211.3,
+      "latency_ms": 298.94,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:34Z"
+      "updated_at_utc": "2026-12-03T06:23:23Z"
     },
     "official_injury_pdf": {
       "source": "official_injury_pdf",
       "http_status": 200,
       "row_count": 31,
-      "latency_ms": 807.18,
+      "latency_ms": 493.58,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:35Z"
+      "updated_at_utc": "2026-12-03T06:23:23Z"
     },
     "espn_scoreboard": {
       "source": "espn_scoreboard",
       "http_status": 200,
       "row_count": 11,
-      "latency_ms": 107.52,
+      "latency_ms": 133.18,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:35Z"
+      "updated_at_utc": "2026-12-03T06:23:23Z"
     },
     "espn_injuries": {
       "source": "espn_injuries",
       "http_status": 200,
-      "row_count": 107,
-      "latency_ms": 119.72,
+      "row_count": 108,
+      "latency_ms": 96.26,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:35Z"
+      "updated_at_utc": "2026-12-03T06:23:24Z"
     },
     "espn_core_events": {
       "source": "espn_core_events",
       "http_status": 200,
       "row_count": 11,
-      "latency_ms": 194.41,
+      "latency_ms": 251.1,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:36Z"
+      "updated_at_utc": "2026-12-03T06:23:24Z"
     },
     "espn_summary": {
       "source": "espn_summary",
       "http_status": 200,
       "row_count": 1,
-      "latency_ms": 98.3,
+      "latency_ms": 95.53,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:36Z"
+      "updated_at_utc": "2026-12-03T06:23:24Z"
     },
     "espn_core_odds": {
       "source": "espn_core_odds",
       "http_status": 200,
       "row_count": 1,
-      "latency_ms": 148.77,
+      "latency_ms": 169.38,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:36Z"
+      "updated_at_utc": "2026-12-03T06:23:24Z"
     },
     "pinnacle_nba": {
       "source": "pinnacle_nba",
       "http_status": 200,
-      "row_count": 62,
-      "latency_ms": 212.64,
+      "row_count": 99,
+      "latency_ms": 206.62,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:36Z"
+      "updated_at_utc": "2026-12-03T06:23:24Z"
     },
     "prizepicks_nba": {
       "source": "prizepicks_nba",
       "http_status": 200,
-      "row_count": 2480,
-      "latency_ms": 315.36,
+      "row_count": 3214,
+      "latency_ms": 188.58,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:37Z"
+      "updated_at_utc": "2026-12-03T06:23:25Z"
     },
     "underdog_nba": {
       "source": "underdog_nba",
       "http_status": 200,
-      "row_count": 408,
-      "latency_ms": 125.79,
+      "row_count": 373,
+      "latency_ms": 143.99,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:37Z"
+      "updated_at_utc": "2026-12-03T06:23:25Z"
     },
     "dk_nba_contests": {
       "source": "dk_nba_contests",
       "http_status": 200,
-      "row_count": 1403,
-      "latency_ms": 476.88,
+      "row_count": 1410,
+      "latency_ms": 604.95,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:37Z"
+      "updated_at_utc": "2026-12-03T06:23:26Z"
     },
     "bbr_per_game": {
       "source": "bbr_per_game",
       "http_status": 200,
       "row_count": 491,
-      "latency_ms": 306.0,
+      "latency_ms": 288.62,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:39Z",
+      "updated_at_utc": "2026-12-03T06:23:28Z",
       "transport": "curl_http2"
     },
     "sdv_live_season": {
       "source": "sdv_live_season",
       "http_status": 200,
       "row_count": 10716,
-      "latency_ms": 1241.44,
+      "latency_ms": 1108.83,
       "cached": false,
       "status": "ok",
       "error": null,
-      "updated_at_utc": "2026-12-03T05:38:42Z"
+      "updated_at_utc": "2026-12-03T06:23:30Z"
     }
   }
 }
