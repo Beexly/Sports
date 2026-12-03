@@ -481,7 +481,7 @@ def _row_to_neon_snapshot_tuple(row: Mapping[str, Any], captured_at: datetime) -
     fair_p = float(row["fair_prob_a"]) if row.get("fair_prob_a") is not None else None
     p_model = float(row["p_model"]) if row.get("p_model") is not None else None
     raw_key = f"{slate_date}|{game_id}|{prop_family}|{canonical_name}|{side}|{line:.3f}"
-    snap_id = "p487_" + hashlib.sha1(raw_key.encode("ascii", errors="ignore")).hexdigest()[:24]
+    snap_id = "p487_" + hashlib.sha256(raw_key.encode("ascii", errors="ignore")).hexdigest()[:24]
     return (
         snap_id,
         slate_date,
@@ -568,14 +568,14 @@ def persist_captured_snapshots_to_neon(
     except Exception as exc:
         try:
             conn.rollback()
-        except Exception:
-            pass
+        except Exception as rb_exc:
+            sys.stderr.write(f"Neon rollback warning: {type(rb_exc).__name__}\n")
         return {"persisted": 0, "skipped_reason": f"NEON_WRITE_ERROR:{type(exc).__name__}"}
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as close_exc:
+            sys.stderr.write(f"Neon close warning: {type(close_exc).__name__}\n")
 
 
 def load_captured_snapshots_from_neon(
