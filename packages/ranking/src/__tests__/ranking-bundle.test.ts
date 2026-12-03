@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildRankingBundle, type TeamGame, type MarketSlateRow } from "../index";
+import { buildRankingBundle, gaussSolve, type TeamGame, type MarketSlateRow } from "../index";
 
 /**
  * The composite builder is the only entry point most call sites use, and its
@@ -50,17 +50,21 @@ describe("@sports/ranking — buildRankingBundle", () => {
     expect(bundle.srs["SF"]).toBeGreaterThan(bundle.srs["DAL"] ?? -Infinity);
   });
 
-  it("throws on a disconnected schedule instead of inventing a solution", () => {
-    // Two games, four teams, no shared opponent: the Colley system is singular
-    // and gaussSolve refuses rather than returning a NaN rating.
-    expect(() =>
-      buildRankingBundle({
-        games: [
-          { home: "KC", away: "BUF", homeScore: 27, awayScore: 24 },
-          { home: "SF", away: "DAL", homeScore: 30, awayScore: 10 },
-        ],
-      }),
-    ).toThrow(/singular/i);
+  it("solves disconnected schedules cleanly with Colley (2I + D_n - N) while gaussSolve still refuses singular systems", () => {
+    // Since commit 08e594ec6 fixed Colley to (2I + D_n - N)r = b, every 2-team
+    // component is strictly diagonally dominant (0.625 winner / 0.375 loser).
+    const bundle = buildRankingBundle({
+      games: [
+        { home: "KC", away: "BUF", homeScore: 27, awayScore: 24 },
+        { home: "SF", away: "DAL", homeScore: 30, awayScore: 10 },
+      ],
+    });
+    expect(bundle.colley["KC"]).toBeCloseTo(0.625, 6);
+    expect(bundle.colley["BUF"]).toBeCloseTo(0.375, 6);
+    expect(bundle.colley["SF"]).toBeCloseTo(0.625, 6);
+    expect(bundle.colley["DAL"]).toBeCloseTo(0.375, 6);
+    // Singular systems must still throw in gaussSolve rather than inventing NaN.
+    expect(() => gaussSolve([[1, -1], [-1, 1]], [0, 0])).toThrow(/singular/i);
   });
 
   it("fits a Kalman rating per team and a Belichick bundle even with no metric inputs", () => {
