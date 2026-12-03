@@ -280,14 +280,34 @@ def score_post_for_platform(
     }
 
 
+FLAGSHIP_GAME_IDS: frozenset[str] = frozenset({
+    "2026_13_KC_LA",
+    "2026_13_HOU_PIT",
+    "2026_13_DAL_SEA",
+})
+
+
+def _game_day_phrase(kickoff_label: str) -> str:
+    low = kickoff_label.lower()
+    if "december 3" in low or "thu" in low:
+        return "Thursday night"
+    if "december 7" in low or "mon" in low:
+        return "Monday night"
+    if "8:20 pm" in low:
+        return "Sunday night"
+    return "Sunday"
+
+
 def _extract_game_signals(game: dict[str, Any]) -> dict[str, str]:
     matchup = str(game.get("matchup", "AWAY @ HOME"))
     away = str(game.get("away", "AWAY"))
     home = str(game.get("home", "HOME"))
     chaos = str(game.get("chaos_score", 50))
+    kickoff_label = str(game.get("kickoff_label", "Week 13"))
     root = str(game.get("x_root_caption", ""))
     lines = [ln.strip() for ln in root.splitlines() if ln.strip()]
-    cond_line = lines[1] if len(lines) > 1 else f"Surprise Risk {chaos}/100"
+    raw_cond = lines[1] if len(lines) > 1 else f"Surprise Risk {chaos}/100"
+    cond_line = re.sub(r"^Surprise\s+Risk:\s*\d+/100\s*\|\s*", "", raw_cond, flags=re.IGNORECASE).strip().rstrip(".")
     mismatch_line = lines[2].replace("Quiet mismatch:", "").strip() if len(lines) > 2 else f"{away} vs {home} trench mismatch."
     return {
         "game_id": str(game.get("game_id", "")),
@@ -295,9 +315,10 @@ def _extract_game_signals(game: dict[str, Any]) -> dict[str, str]:
         "away": away,
         "home": home,
         "chaos": chaos,
+        "day_phrase": _game_day_phrase(kickoff_label),
         "cond_line": cond_line,
         "mismatch_line": mismatch_line,
-        "kickoff_label": str(game.get("kickoff_label", "Week 13")),
+        "kickoff_label": kickoff_label,
         "pdf_file": str(game.get("pdf_file", "")),
         "social_x_png": str(game.get("social_x_png", "")),
     }
@@ -310,6 +331,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
     away = s["away"]
     home = s["home"]
     chaos = s["chaos"]
+    day_phrase = s["day_phrase"]
     cond = s["cond_line"]
     mismatch = s["mismatch_line"]
 
@@ -317,9 +339,9 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
         "x": {
             "body": (
                 f"Quiet {m} matchup tell ({s['kickoff_label']}): Surprise Risk sits at {chaos}/100.\n"
-                f"{cond}\n"
+                f"Conditions: {cond}.\n"
                 f"On film: {mismatch}\n\n"
-                f"Bookmark this 1-page visual guide for kickoff, and tell us if {home}'s front can adjust before Q2?"
+                f"Bookmark this 1-page visual guide for {day_phrase} kickoff, and tell us if {home}'s front can adjust before Q2?"
             ),
             "reply_funnel_cta": (
                 f"Interactive {m} matchup splits + 1Q/1H rhythm context live on /matchups -- "
@@ -335,9 +357,9 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
         },
         "instagram": {
             "body": (
-                f"Why {m} has a {chaos}/100 Surprise Risk heading into Sunday:\n"
+                f"Why {m} has a {chaos}/100 Surprise Risk heading into {day_phrase}:\n"
                 f"{mismatch}\n"
-                f"Setup snapshot: {cond}\n\n"
+                f"Setup snapshot: {cond}.\n\n"
                 f"Send this card to the friend in your group chat still only checking final scores before kickoff. "
                 f"Which side controls the trenches in Q1?"
             ),
@@ -354,7 +376,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
             "body": (
                 f"0-3s Hook: Watch this hidden {m} gap ({chaos}/100 Surprise Risk) that swings early drives.\n"
                 f"3-20s Visual Breakdown: {mismatch} ({cond}).\n"
-                f"20-35s Loop Prompt: Save this before kickoff and share it with someone who still ignores 1Q/1H pacing. "
+                f"20-35s Loop Prompt: Save this before {day_phrase} kickoff and share it with someone who still ignores 1Q/1H pacing. "
                 f"Does {away}'s offensive line hold up late?"
             ),
             "asset": f"{s['game_id']}_vertical_short_1080x1920",
@@ -368,8 +390,8 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
         },
         "youtube_shorts": {
             "body": (
-                f"{m} Week 13 Film Alert: {chaos}/100 Surprise Risk | {mismatch}\n"
-                f"Context: {cond}\n"
+                f"{m} Week 13 Film Alert ({day_phrase}): {chaos}/100 Surprise Risk | {mismatch}\n"
+                f"Context: {cond}.\n"
                 f"Save this breakdown before kickoff -- can {home} shut down {away}'s primary run lane without blitzing?"
             ),
             "pinned_comment_cta": "Explore free interactive Week 13 matchup environment splits: https://www.galaxysportsedge.com/matchups",
@@ -384,7 +406,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
         },
         "reddit": {
             "body": (
-                f"[OC] Quiet {m} Film Note -- Surprise Risk {chaos}/100 ({cond})\n\n"
+                f"[OC] Quiet {m} Film Note ({day_phrase}) -- Surprise Risk {chaos}/100 ({cond})\n\n"
                 f"Key trench & situational observation: {mismatch}\n\n"
                 f"Save this breakdown if you follow 1Q scripted drive efficiency vs. 2H adjustment splits instead of full-game box scores. "
                 f"For fans following {away} and {home} closely this week, is {home}'s run-fit discipline better than the raw season totals suggest?"
@@ -401,7 +423,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
             "body": (
                 f"Why traditional box-score models miss the quiet {m} mismatch (Surprise Risk {chaos}/100, 150-snap view):\n"
                 f"Breaking down 1-page environment telemetry exposes clear run-gap and turnover luck gaps ({mismatch} | {cond}).\n\n"
-                f"Swipe through the 1-page visual briefing PDF and save it for Sunday. Where do traditional box-score models blindside analysts most?"
+                f"Swipe through the 1-page visual briefing PDF and save it for {day_phrase}. Where do traditional box-score models blindside analysts most?"
             ),
             "asset": s["pdf_file"],
             "has_visual": True,
@@ -414,7 +436,7 @@ def build_platform_drafts_for_game(game: dict[str, Any]) -> dict[str, dict[str, 
         },
         "substack_notes": {
             "body": (
-                f"Most public breakdowns ignore how fast early game scripts flip {m} (Surprise Risk {chaos}/100).\n"
+                f"Most public breakdowns ignore how fast early game scripts flip {m} ({day_phrase}, Surprise Risk {chaos}/100).\n"
                 f"{mismatch} ({cond}).\n"
                 f"Restack if you track quarter-by-quarter game environment instead of trusting generic box scores -- what is your biggest read on {away} vs {home}?"
             ),
@@ -452,21 +474,35 @@ def generate_week13_algo_optimized_pack(
 ) -> dict[str, Any]:
     """Generate and audit all 14 games x 7 platforms under fail-closed gates."""
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    raw_games = list(manifest.get("games", []))
+    highest_chaos_sun_id = ""
+    best_sun_chaos = -1
+    for g in raw_games:
+        gid = str(g.get("game_id", ""))
+        if gid not in FLAGSHIP_GAME_IDS and int(g.get("chaos_score", 0)) > best_sun_chaos:
+            best_sun_chaos = int(g.get("chaos_score", 0))
+            highest_chaos_sun_id = gid
+    flagship_ids = set(FLAGSHIP_GAME_IDS)
+    if highest_chaos_sun_id:
+        flagship_ids.add(highest_chaos_sun_id)
+
     games_out: list[dict[str, Any]] = []
     all_scores: list[float] = []
     violation_count = 0
 
-    for g in manifest.get("games", []):
+    for g in raw_games:
         drafts = build_platform_drafts_for_game(g)
         for plat in PLATFORMS:
             audit = drafts[plat]["algo_audit"]
             all_scores.append(float(audit["algo_score"]))
             violation_count += len(audit["blocking_violations"])
+        gid = str(g.get("game_id", ""))
         games_out.append(
             {
-                "game_id": g.get("game_id"),
+                "game_id": gid,
                 "matchup": g.get("matchup"),
                 "chaos_score": g.get("chaos_score"),
+                "flagship_recommended": gid in flagship_ids,
                 "platforms": drafts,
             }
         )
@@ -474,6 +510,8 @@ def generate_week13_algo_optimized_pack(
     pack = {
         "schema": "gse_multi_platform_algo_pack_v1",
         "week": manifest.get("week", 13),
+        "posting_cadence_policy": "FOCUS_3_TO_4_FLAGSHIP_MATCHUPS_DO_NOT_SPAM_ALL_14_TEMPLATES",
+        "flagship_game_ids": sorted(flagship_ids),
         "publish_gate": {
             "mute_bot": True,
             "draft_only": True,

@@ -16,7 +16,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from generate_leaderboard_submission_packet import _ascii, load_week_blueprints  # noqa: E402
+from generate_leaderboard_submission_packet import _ascii, _clean_dad_test_label, load_week_blueprints  # noqa: E402
 
 REPO_ROOT = SCRIPT_DIR.parents[1]
 DEFAULT_OUT_TS = REPO_ROOT / "apps" / "web" / "lib" / "matchups" / "week13-xray-snapshot.ts"
@@ -143,8 +143,8 @@ def build_xray_games(blueprints_dir: Path) -> list[dict[str, Any]]:
             "awayName": proj["away_name"],
             "homeName": proj["home_name"],
             "dateLine": proj["kickoff_label"],
-            "archetype": _ascii(raw.get("archetype") or "BALANCED MATCHUP"),
-            "tempoLabel": _ascii(raw.get("tempo_label") or "BALANCED PACE"),
+            "archetype": _clean_dad_test_label(raw.get("archetype") or "BALANCED MATCHUP"),
+            "tempoLabel": _clean_dad_test_label(raw.get("tempo_label") or "BALANCED PACE"),
             "awayOffGrade": int(raw["away_off_grade"]),
             "awayDefGrade": int(raw["away_def_grade"]),
             "homeOffGrade": int(raw["home_off_grade"]),

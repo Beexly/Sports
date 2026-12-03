@@ -13,6 +13,8 @@ const BANNED_PUBLIC_TERMS = [
   "62-23-1",
   "31-11",
   "14-6",
+  "GRIND PACE",
+  "GROUND & CLOCK CONTROL",
 ];
 
 function collectStrings(node: unknown): string[] {

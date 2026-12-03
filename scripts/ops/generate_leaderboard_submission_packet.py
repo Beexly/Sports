@@ -108,6 +108,13 @@ def filter_free_showcase_picks(
     return eligible, blocked
 
 
+def _clean_dad_test_label(text: Any) -> str:
+    clean = _ascii(text)
+    clean = clean.replace("GROUND & CLOCK CONTROL", "RUN-FIRST BALL CONTROL")
+    clean = clean.replace("GRIND PACE", "SLOW, PHYSICAL PACE")
+    return clean
+
+
 def load_week_blueprints(blueprints_dir: Path) -> list[dict[str, Any]]:
     """Load sorted Week N game blueprints and derive deterministic model ratings."""
     if not blueprints_dir.is_dir():
@@ -162,7 +169,7 @@ def load_week_blueprints(blueprints_dir: Path) -> list[dict[str, Any]]:
             "proj_home_spread": proj_home_spread,
             "model_lean": lean,
             "chaos_score": int(chaos.get("score", 50)),
-            "archetype": _ascii(raw.get("archetype") or "BALANCED MATCHUP"),
+            "archetype": _clean_dad_test_label(raw.get("archetype") or "BALANCED MATCHUP"),
             "roof_label": _ascii(weather.get("roof_label") or "OUTDOOR"),
             "lane": "SEALED_PREKICKOFF_MODEL_BOARD",
         })
@@ -341,8 +348,28 @@ def generate_packet(
         "blocked_summary": blocked,
     }
 
+    readme_txt = _ascii("\n".join([
+        f"================================================================================",
+        f"WARNING -- HOLD BEFORE EMAILING TO THIRD-PARTY LEADERBOARDS (WEEK {week})",
+        f"================================================================================",
+        "Status: PRE_5STAGE_SEASON_BASELINE_HOLD_UNTIL_WED_INJURY_AND_ODDS_RUN",
+        "",
+        "DO NOT submit prediction_tracker_week13.csv/.txt or lock picks yet if",
+        "Wednesday injuries, live consensus market odds, and the 5-stage + snap-by-snap",
+        "simulation have NOT finished for Week 13 (e.g. TNF KC @ LA).",
+        "",
+        "Current CSV/TXT scores reflect pre-slate team quarter-scoring baselines.",
+        "Once Wednesday injuries + live market odds complete and re-export runs:",
+        "  1. Claim GalaxySportsEdge handle on Cappers Monitor, Covers, NFL Pickwatch.",
+        "  2. Email prediction_tracker_week13.csv/.txt to The Prediction Tracker.",
+        "  3. Keep Betstamp & Action Network strictly on free_showcase_social_week13.json",
+        "     (zero paid member picks exported; paywall_leak_count = 0).",
+        "",
+    ]))
+
     out_dir.mkdir(parents=True, exist_ok=True)
     files_to_write = {
+        "README_START_HERE.txt": readme_txt,
         f"prediction_tracker_week{week}.csv": _render_prediction_tracker_csv(games),
         f"prediction_tracker_week{week}.txt": _render_prediction_tracker_txt(week, games),
         f"sealed_monitors_week{week}.md": _render_sealed_monitors_md(week, games),
@@ -371,6 +398,7 @@ def generate_packet(
         "schema": "gse_leaderboard_submission_packet_v1",
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "week": week,
+        "baseline_status": "PRE_5STAGE_SEASON_BASELINE_HOLD_UNTIL_WED_INJURY_AND_ODDS_RUN",
         "games_count": len(games),
         "free_showcase_eligible_count": len(eligible),
         "blocked_paid_count": len(blocked),

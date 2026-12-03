@@ -12,20 +12,22 @@ Pure human-only actions remaining after our 2026-12-02 autonomous FinOps hardeni
 
 ---
 
-## Remaining Human-Only Owner Taps
+## Remaining Human-Only Owner Taps (Verified Unblocked 2026-12-02 Evening)
 
-### 1. Today (5 Minutes -- Highest Security & Revenue Impact)
-1. **Merge Open Remediation PRs on GitHub:** Specifically merge in order: **PR #1315** -> **PR #1316** (`lockfile` + Python CI deps) -> **PR #1314** (`fix/f7-canonical-model-version-2026-12-01`, halts Neon `v5.3.0` ghost-writer rows) -> **PR #1317** (`fix/vercel-redeploy-same-sha-2026-12-01`) -> **PR #1313** (`feat/mnf-w12-gate-remediation-2026-11-30`).
-2. **Optional Cloud Run ML Service Shared Key Lock:** Set a random `GSE_ML_API_KEY` env var on Cloud Run service `gse-ml-service` (`us-central1`) and matching `GSE_ML_API_KEY` in Vercel so external public callers get `HTTP 401` while `apps/web` + `/health` keep working.
-3. **Flip Social Publishing Gate ONLY When Ready for Live Posts:** Keep `MUTE_BOT=true` / `DRAFT_ONLY=true` / `MUSE_X_PUBLISH_APPROVED=false` for drafting, or tell Motif/Muse & flip `workers/twitter-bot` env vars when ready to auto-publish Week 13 cards to `@GalaxySportsHQ`.
-4. **Reactivate Claude Pro OAuth & Google Chat Save:** Run `claude auth login` in terminal if Hermes DirectSDK expires, and click Save on paused `hermes-chat-events-sub` Chat App page in Google Cloud Console (`hq@galaxysportsedge.com`).
+### 1. Immediate Decisions & Urgent Cutoffs (Dec 3-6)
+1. **Cancel Expiring Card Drains & Check DLI Codes (Dec 3-6):** Cancel Read AI Pro before Dec 3 renewal, cancel Replit (`$21.32/mo`), chase Experiential Labs (`$39.00` refund), review Higgsfield Plus before Dec 6, and check remaining 14 NVIDIA DLI codes (Org ID `1086418431979798`, expire Dec 5).
+2. **Unblock Live Website (`galaxysportsedge.com` Still Shows Week 12):** Ask Motif/Claude to run `CI-ROOT-CAUSE-TASK-2026-12-02.md` on `Beexly/Sports` `main` (29 failing checks blocking `#1313`-`#1318` and Week 13 web files), then merge `#1315 -> #1316 -> #1314 (stops Neon ghost rows) -> #1317 -> #1313 -> Week 13 Web`.
+3. **Hold Prediction Tracker Emails Until Wednesday Sim Completes:** Keep `GSE-Week13-Leaderboard-Kit` on hold (`README_START_HERE.txt`) until Wednesday injury reports, live odds & 5-stage simulation complete, then email CSV/TXT and set `NEXT_PUBLIC_VERIFIER_*_URL` handles.
+4. **Keep Social Gate Locked Until Reviewed & Post Top 3-4 Matchups Only:** Keep `MUTE_BOT=true` / `DRAFT_ONLY=true` / `MUSE_X_PUBLISH_APPROVED=false` until ready, focusing only on `KC @ LA`, `HOU @ PIT`, `DAL @ SEA` + top Sunday chaos game linking `/matchups` -> `/packages`.
 
-### 2. This Week (Cost Leaks, Disk Space & Startup Credits)
-1. **Stop Active Card Leaks & Rotate Keys:** Cancel **Replit** (`$21.32/mo`), follow up on **Experiential Labs** (`$39.00` refund), revoke stale `Orca` node in **Tailscale**, rotate `freepublicapis.com` password, and rotate Neon `summer-brook-99380762` creds after `gitleaks_history_report.json` check.
-2. **Optional ~8-12 GB Disk Reclaim (Zero Dirty Code Touched):** Remove `node_modules` inside the 7 clean (`DirtyCount=0`) idle worktrees under `C:\Users\Garrett\Sports-worktrees\` (`dfs-stale-slate-2026-11-28`, `feat-offer-economics`, `og-receipt-fix-2026-11-26`, `takeover-2026-11-30`, `w12-banner-2026-11-29`, `w12-matchups-2026-11-27`, `_ship_aws_bedrock_converse_audit`) to lift `C:` free headroom from ~5.2 GB to ~14+ GB.
-3. **Unlock Startup Credits & Growth Telemetry:** Finish paused **Cloudflare for Startups** (`$10,000/yr`) login and set `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `CLOUDFLARE_R2_ENDPOINT`, and `PROOF_EXPORTS`; claim **SaladCloud** (`$1,000-$2,000`); authorize **Google Search Console** (`galaxysportsedge.com`); trigger live pregame odds + Wednesday injury ingest before moving `week13_tnf_kc_lar_game_sheet_2026_12_02.json` off `PASS`.
-4. **Claim Third-Party Leaderboard Profiles (Discovery Funnel, Zero Paywall Leaks):** Send outreach / claim `GalaxySportsEdge` handles using `docs/ops/THIRD_PARTY_LEADERBOARD_VERIFICATION_PLAYBOOK_2026-12-02.md` and `C:\Users\Garrett\Downloads\GSE-Week13-Leaderboard-Kit\`, then paste claimed URLs into `NEXT_PUBLIC_VERIFIER_*_URL` Vercel env vars to light up `/record` and `/proof` automatically.
+### 2. Cloud, Credits & Security Taps (Do NOT Trigger AWS Order Trap)
+1. **AWS `$199.94` + Kiro (`$960-$4,800`, Closes Dec 31) -> Activate:** Add payment method to `hq@` AWS (`034220092205`) with `$20-$50` budget cap -> apply **Kiro Startup Credits FIRST before Dec 31** -> ONLY AFTER Kiro applies, apply AWS Activate Portfolio via NVIDIA Inception (`Activate` first disqualifies Kiro).
+2. **Finish Paused Startup Credit Logins (`$11,000+` Pool):** Complete paused Cloudflare for Startups (`$10,000/yr`) 2FA login (unlocks R2 `PROOF_EXPORTS` + Workers) and submit SaladCloud (`$1,000-$2,000` GPU credits) for Big Data Bowl `10 Hz` bursts.
+3. **Cloud Run Key Lock & Account Security Hygiene:** Set shared `GSE_ML_API_KEY` on Cloud Run `gse-ml-service` + Vercel, rotate `freepublicapis.com` password + `summer-brook-99380762` creds after gitleaks check, click Save on `hermes-chat-events-sub` (`hq@`), and track Google for Startups (`Case #00318218`).
 
-### 3. Hard Non-Dilutive Grant Deadlines (`Beexly/gsi-research`, Clean-Room Track B)
-1. **Before Wed, Dec 16, 2026 (`2:00 PM ET`):** Request `ATI AMP` portal access and submit **DOE Fall 2026 SBIR/STTR Phase I** pitch (draft in `Beexly/gsi-research/docs/grants/gsi_funding_sprint_dec2026.md`).
-2. **Before Thu, Dec 17, 2026 (`11:59 PM PST`):** Submit **Mozilla Fellowship 2027/2028 Track II Independent LOI** (`$125,000`).
+### 3. Clean-Room Track B Grants & Contests (`Beexly/gsi-research` Separate Repo)
+1. **Fix Private GitHub Repo `404` Links Before Dec 17:** `Beexly/gsi-research` and `Beexly/galaxy-math-core` are currently **`PRIVATE`**. Deploy `Beexly/gsi-research/docs/grants/gsi_open_verification_demo.html` to a public Hugging Face Space (free on Pro) or GitHub Pages before submitting Mozilla Track II.
+2. **Mozilla Track II (`$125,000`, Dec 17) & Emergent Ventures (`$10k-$50k+`, Rolling):** Zero corporate entity needed -- submit Mozilla LOI with public demo link, and write Emergent Ventures `<1,500` words **100% by hand** from `Emergent_Ventures_Fact_Sheet_For_Garrett.md`.
+3. **DOE SBIR (`$300k-$306.5k`, Dec 16) Entity Gate:** Requires active `LLC/Corp` + `SAM.gov` / `UEI` + `ATI AMP` portal access + Fall 2026 topic ID; if not already active this week, **SKIP DOE Dec 16 cleanly** and focus on Mozilla Dec 17 + O'Shaughnessy (`Jan 1`) + BDB 2027 (`Jan 6`).
+
+*(Completed earlier today and removed from open blockers: Tailscale `Orca` node already gone; `Claude Pro` active through Dec 28; `7.67 GB` reclaimed on `C:`; `43` Week 13 visual guides uploaded to Google Drive.)*

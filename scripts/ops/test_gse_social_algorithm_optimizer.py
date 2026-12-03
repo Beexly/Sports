@@ -89,12 +89,23 @@ def test_generate_week13_algo_optimized_pack_roundtrip(tmp_path: pathlib.Path) -
                 "matchup": "KC @ LA",
                 "away": "KC",
                 "home": "LA",
-                "kickoff_label": "Week 13 | December 3, 2026",
+                "kickoff_label": "Week 13 | December 3, 2026 | 8:15 PM ET",
                 "chaos_score": 52,
                 "pdf_file": "2026_13_KC_LA_redline_briefing.pdf",
                 "social_x_png": "2026_13_KC_LA_social_x_16x9.png",
                 "x_root_caption": "NFL Week 13: Kansas City Chiefs at Los Angeles Rams\nSurprise Risk: 52/100 | Indoors, calm 70 F | Healthy cap: KC 88% vs LA 81%.\nQuiet mismatch: KC run game eyes Right Guard (6.8 y/c) and LA dodged 5 close calls on picks.",
-            }
+            },
+            {
+                "game_id": "2026_13_DAL_SEA",
+                "matchup": "DAL @ SEA",
+                "away": "DAL",
+                "home": "SEA",
+                "kickoff_label": "Week 13 | December 7, 2026 | 8:15 PM ET",
+                "chaos_score": 40,
+                "pdf_file": "2026_13_DAL_SEA_redline_briefing.pdf",
+                "social_x_png": "2026_13_DAL_SEA_social_x_16x9.png",
+                "x_root_caption": "NFL Week 13: Dallas Cowboys at Seattle Seahawks\nSurprise Risk: 40/100 | Rain 48 F | Healthy cap: DAL 84% vs SEA 86%.\nQuiet mismatch: DAL right-tackle pass protection faces SEA edge pressure.",
+            },
         ],
     }
     mpath = tmp_path / "social_manifest.json"
@@ -103,11 +114,22 @@ def test_generate_week13_algo_optimized_pack_roundtrip(tmp_path: pathlib.Path) -
     mpath.write_text(json.dumps(manifest), encoding="utf-8")
 
     pack = generate_week13_algo_optimized_pack(mpath, out_json, out_md)
-    assert pack["game_count"] == 1
-    assert pack["total_drafts"] == len(PLATFORMS)
+    assert pack["game_count"] == 2
+    assert pack["total_drafts"] == 2 * len(PLATFORMS)
     assert pack["blocking_violations_total"] == 0
     assert pack["min_algo_score"] >= 80.0
     assert pack["publish_gate"]["mute_bot"] is True
     assert pack["publish_gate"]["draft_only"] is True
     assert pack["publish_gate"]["muse_x_publish_approved"] is False
+    assert pack["games"][0]["flagship_recommended"] is True
+
+    for plat, pdata in pack["games"][0]["platforms"].items():
+        assert "Sunday" not in pdata["body"], f"TNF leak of Sunday in {plat}"
+        assert ".)." not in pdata["body"], f"Broken double punctuation in {plat}"
+        assert pdata["body"].count("Surprise Risk") <= 1, f"Duplicate Surprise Risk in {plat}"
+    assert "Thursday night" in pack["games"][0]["platforms"]["instagram"]["body"]
+    assert "Thursday night" in pack["games"][0]["platforms"]["linkedin"]["body"]
+    assert "Monday night" in pack["games"][1]["platforms"]["instagram"]["body"]
+    assert "Monday night" in pack["games"][1]["platforms"]["linkedin"]["body"]
+    assert "Sunday" not in pack["games"][1]["platforms"]["instagram"]["body"]
     assert out_json.exists() and out_md.exists()

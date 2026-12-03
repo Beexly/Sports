@@ -17,7 +17,19 @@ import generate_leaderboard_submission_packet as pkt  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WEEK13_BLUEPRINTS = REPO_ROOT / "reports" / "game-blueprints" / "week13"
 PLAYBOOK_PATH = REPO_ROOT / "docs" / "ops" / "THIRD_PARTY_LEADERBOARD_VERIFICATION_PLAYBOOK_2026-12-02.md"
-BANNED_TERMS = ("Sinkhorn", "JEV", "Romano CQR", "10,000 worlds", "10-Layer", "Cholesky", "62-23-1", "31-11", "14-6")
+BANNED_TERMS = (
+    "Sinkhorn",
+    "JEV",
+    "Romano CQR",
+    "10,000 worlds",
+    "10-Layer",
+    "Cholesky",
+    "62-23-1",
+    "31-11",
+    "14-6",
+    "GRIND PACE",
+    "GROUND & CLOCK CONTROL",
+)
 
 
 def test_filter_free_showcase_picks_blocks_all_paid_and_pass_rows() -> None:
@@ -64,6 +76,8 @@ def test_real_week13_packet_generation_ascii_zero_leak_and_sha256(tmp_path: Path
     )
 
     assert manifest["schema"] == "gse_leaderboard_submission_packet_v1"
+    assert manifest["baseline_status"] == "PRE_5STAGE_SEASON_BASELINE_HOLD_UNTIL_WED_INJURY_AND_ODDS_RUN"
+    assert "README_START_HERE.txt" in manifest["artifacts"]
     assert manifest["games_count"] == 14
     assert manifest["free_showcase_eligible_count"] == 0
     assert manifest["paywall_leak_count"] == 0
