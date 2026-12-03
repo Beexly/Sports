@@ -38,7 +38,7 @@ export function SgpHiddenVigCalculatorClient(): JSX.Element {
   }, [leg1, leg2, leg3, quotedSgp, corrPct]);
 
   return (
-    <div className="min-h-screen w-full bg-[#08090C] px-4 py-14 text-[#EDE8E0] sm:px-6 lg:px-8">
+    <main id="main-content" className="min-h-screen w-full bg-[#08090C] px-4 py-14 text-[#EDE8E0] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <Link href="/tools" className="text-xs font-semibold uppercase tracking-wider text-[#FF4D2E] hover:underline">
           ← Back to Free Calculators
@@ -136,6 +136,6 @@ export function SgpHiddenVigCalculatorClient(): JSX.Element {
         <RiskDisclosure variant="compact" className="mt-8" />
       </div>
       <Footer />
-    </div>
+    </main>
   );
 }

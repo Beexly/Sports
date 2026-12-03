@@ -215,6 +215,10 @@ def build_pre_market_reasoning_priors(
     # 4. Modern re-estimated home-field baseline (~1.85 pts -> +0.135 log-odds) + rest differential
     rest_log_odds = 0.0
     games_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    if not games_pq.is_file():
+        games_pq = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+    if not games_pq.is_file():
+        games_pq = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
     if games_pq.is_file():
         try:
             hq = "LA" if h_norm == "LAR" else h_norm
@@ -472,6 +476,8 @@ def _fallback_market_priors_from_games_parquet(
     resolve the archived pre-kickoff two-way moneyline from `games.parquet` for L26 check.
     """
     games_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    if not games_pq.is_file():
+        games_pq = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
     if not games_pq.is_file():
         return []
     try:

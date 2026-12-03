@@ -13,7 +13,7 @@ import { RewardsClient } from "./rewards-client";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Referral Ladder & Credit-Back Slate Pass Terms | Galaxy Sports Edge",
+  title: { absolute: "Referral Ladder & Credit-Back Slate Pass Terms | Galaxy Sports Edge" },
   description:
     "Invite verified friends through the Galaxy Sports Edge referral ladder and review objective Credit-Back Replacement Slate Pass settlement terms and FTC 16 CFR 255 disclosures.",
   alternates: { canonical: "/rewards" },

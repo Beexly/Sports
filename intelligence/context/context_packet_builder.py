@@ -330,6 +330,8 @@ def _load_week_schedule_and_live_meta(week: int) -> Dict[str, Dict[str, Any]]:
         return _SCHEDULE_GAMES_CACHE[wk]
     out: Dict[str, Dict[str, Any]] = {}
     gp = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    if not gp.is_file():
+        gp = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
     if gp.is_file():
         con = duckdb.connect()
         rows = con.execute(
@@ -589,11 +591,24 @@ def _load_week_schedule_and_live_meta(week: int) -> Dict[str, Dict[str, Any]]:
                 inj_by_tm[tm_e] = inj_by_tm.get(tm_e, 0) + 1
     else:
         inj_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "injuries_2026.parquet"
+        inj_csv = REPO_ROOT / "data" / "nflverse" / "injuries_2026.csv"
         if inj_pq.is_file():
             rows_i = duckdb.connect().execute(
                 f"""
                 SELECT CASE WHEN team = 'LA' THEN 'LAR' ELSE team END AS tm, COUNT(*)
                 FROM read_parquet('{inj_pq.as_posix()}')
+                WHERE season = 2026 AND week = {wk}
+                  AND UPPER(COALESCE(report_status, '')) IN ('OUT', 'DOUBTFUL')
+                GROUP BY 1
+                """
+            ).fetchall()
+            for t_i, cnt_i in rows_i:
+                inj_by_tm[str(t_i)] = int(cnt_i or 0)
+        elif inj_csv.is_file():
+            rows_i = duckdb.connect().execute(
+                f"""
+                SELECT CASE WHEN team = 'LA' THEN 'LAR' ELSE team END AS tm, COUNT(*)
+                FROM read_csv_auto('{inj_csv.as_posix()}', header=true)
                 WHERE season = 2026 AND week = {wk}
                   AND UPPER(COALESCE(report_status, '')) IN ('OUT', 'DOUBTFUL')
                 GROUP BY 1

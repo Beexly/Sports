@@ -233,12 +233,14 @@ console.log(JSON.stringify({
   ),
 }));
 """
+    tsx_bin = shutil.which("tsx") or shutil.which("tsx.cmd")
     npx_bin = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
     with tempfile.NamedTemporaryFile("w", suffix=".ts", dir=str(REPO_ROOT), delete=False, encoding="utf-8") as tf:
         tf.write(ts_code)
         tmp_ts = Path(tf.name)
     try:
-        proc = subprocess.run([npx_bin, "tsx", str(tmp_ts)], cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
+        cmd = [tsx_bin, str(tmp_ts)] if tsx_bin else [npx_bin, "--no-install", "tsx", str(tmp_ts)]
+        proc = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
     finally:
         tmp_ts.unlink(missing_ok=True)
     ts = json.loads(proc.stdout.strip().splitlines()[-1])

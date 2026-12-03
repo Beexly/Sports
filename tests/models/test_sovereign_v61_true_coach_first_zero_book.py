@@ -254,9 +254,14 @@ const res = evaluateEmpiricalAnchorEdgeParlay({
 });
 console.log(JSON.stringify({ seal, c1, c2, res }));
 """
-    npx_bin = shutil.which("npx") or "npx"
+    tsx_bin = shutil.which("tsx") or shutil.which("tsx.cmd")
+    if tsx_bin:
+        cmd = [tsx_bin, "-"]
+    else:
+        npx_bin = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
+        cmd = [npx_bin, "--no-install", "tsx", "-"]
     proc = subprocess.run(
-        [npx_bin, "tsx", "-"],
+        cmd,
         input=ts_script,
         cwd=str(REPO_ROOT),
         capture_output=True,

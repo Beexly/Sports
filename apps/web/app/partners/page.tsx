@@ -64,7 +64,7 @@ export default function PartnersPage() {
             <article className="surface-card p-6">
               <h2 className="font-display text-2xl text-ion-white">Responsible gaming</h2>
               <p className="mt-4 text-sm leading-7 text-ion-1">
-                Analysis and market-gap data stay strictly educational and informational. Consistent with our pledge, GSE carries zero sportsbook affiliate links and never accepts operator handle rev-share or deposit commissions.
+                Analysis and market-gap data stay strictly educational and informational with clear responsible-gaming text. Consistent with our pledge, GSE carries zero sportsbook affiliate links and never accepts operator handle rev-share or deposit commissions.
               </p>
             </article>
           </div>

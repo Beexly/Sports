@@ -105,6 +105,6 @@ Owner checklist: `docs/ops/CLAUDE_OWNER_LAUNCH_HANDOFF.md`.
 ## Ingestion 503 recovery (free mode)
 
 If `checks.ingestion=error` and age > 240m:
-1. Confirm cron `/api/cron/free-spine-health` is scheduled **every 2h** (`0 */2 * * *`).
+1. Confirm cron `/api/cron/free-spine-health` is scheduled per `docs/ops/CRON_MATRIX.generated.md` (quiet-window aware every 2h during active hours).
 2. Manually: `curl -H "Authorization: Bearer $CRON_SECRET" https://www.galaxysportsedge.com/api/cron/free-spine-health`
 3. Re-run preflight — age should reset after SUCCESS IngestionRun.

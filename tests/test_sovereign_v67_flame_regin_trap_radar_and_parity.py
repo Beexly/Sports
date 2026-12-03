@@ -149,12 +149,15 @@ console.log(JSON.stringify({ r587, r588, r589, r591, r592 }));
 """
     ts_file = tmp_path / "v67_parity_check.ts"
     ts_file.write_text(ts_script.replace("__TS_MOD_URI__", ts_mod_uri), encoding="utf-8")
-    local_tsx = REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"
+    local_tsx = REPO_ROOT / "node_modules" / ".bin" / ("tsx.cmd" if hasattr(subprocess, "CREATE_NO_WINDOW") else "tsx")
+    tsx_bin = shutil.which("tsx") or shutil.which("tsx.cmd")
     if local_tsx.is_file():
         cmd = [str(local_tsx), str(ts_file)]
+    elif tsx_bin:
+        cmd = [tsx_bin, str(ts_file)]
     else:
         npx_exe = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
-        cmd = [npx_exe, "tsx", str(ts_file)]
+        cmd = [npx_exe, "--no-install", "tsx", str(ts_file)]
     proc = subprocess.run(
         cmd,
         cwd=str(REPO_ROOT),

@@ -107,8 +107,9 @@ def test_sovereign_v66_python_typescript_exact_parity() -> None:
         bk586_weighted_adaptive_conformal_interval,
     )
 
+    tsx_bin = shutil.which("tsx") or shutil.which("tsx.cmd")
     npx_bin = shutil.which("npx") or shutil.which("npx.cmd")
-    assert npx_bin is not None, "npx/npx.cmd required for cross-language parity verification"
+    assert tsx_bin is not None or npx_bin is not None, "tsx or npx required for cross-language parity verification"
 
     cal_s = [0.18, 0.26, 0.34, 0.43, 0.51, 0.58, 0.66, 0.74, 0.82, 0.89]
     cal_y = [0, 0, 0, 1, 0, 1, 1, 1, 1, 1]
@@ -175,8 +176,9 @@ console.log(JSON.stringify(out));
         with tempfile.NamedTemporaryFile("w", suffix=".ts", encoding="utf-8", delete=False) as tf:
             tf.write(ts_code)
             tmp_script = tf.name
+        cmd = [tsx_bin, tmp_script] if tsx_bin else [str(npx_bin), "--no-install", "tsx", tmp_script]
         proc = subprocess.run(
-            [npx_bin, "tsx", tmp_script],
+            cmd,
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,

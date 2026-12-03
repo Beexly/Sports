@@ -73,6 +73,8 @@ def _nfl_week_to_period(week: int, season: int = 2026) -> int:
 def _slate_games_from_parquet(season: int, week: int) -> tuple[list[dict], int, int, list[str]]:
     games_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
     if not games_pq.is_file():
+        games_pq = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+    if not games_pq.is_file():
         raise RuntimeError(f"Neither ESPN nor {games_pq} available for slate resolution")
     rows = duckdb.connect().execute(
         f"""

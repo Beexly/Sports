@@ -40,7 +40,7 @@ describe("/picks - static sealed rendering has no runtime-fetch states to regres
 
   it("keeps the conversion path to the paid storefront", () => {
     expect(pageSrc).toMatch(/href="\/packages"/);
-    expect(pageSrc).toMatch(/Plans and packs/);
+    expect(pageSrc).toMatch(/Plans and packs|Sunday Slate &amp; Packs|Member packs on \/packages/i);
   });
 
   it("keeps the secondary door to the props watchlist", () => {

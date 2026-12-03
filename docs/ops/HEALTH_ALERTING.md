@@ -7,7 +7,7 @@
 
 `GET /api/cron/health-alert` (Bearer `CRON_SECRET`)
 
-Schedule in `vercel.json`: `*/15 * * * *`
+Schedule in `vercel.json`: see `docs/ops/CRON_MATRIX.generated.md` (`health-alert` runs every 15 minutes during active hours).
 
 ## When it alerts
 

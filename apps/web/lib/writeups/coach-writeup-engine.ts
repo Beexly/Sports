@@ -3916,10 +3916,10 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
     },
     "schemeMatchup": {
       "coverageShell": "Denver brings a top-5 scoring defense (21.0 PPG allowed, -1.6% clean CPOE allowed) against Mason Rudolph and Pittsburgh's Jaylen Warren run game in wet, windy Acrisure conditions.",
-      "blitzRateVsPressureToSack": "Pittsburgh is without OLBs Alex Highsmith (OUT) and Cole Holcomb (OUT) plus RG Mason McCormick (IR), tilting edge pressure onto T.J. Watt vs Bo Nix while Denver loses S Taylor Rapp (OUT, quadriceps) and J.K. Dobbins (SUSP) and welcomes back Tyler Badie and WR Pat Bryant alongside Steelers WR Michael Pittman Jr.",
+      "blitzRateVsPressureToSack": "Pittsburgh is without OLBs Alex Highsmith (OUT) and Cole Holcomb (OUT) plus RG Mason McCormick (IR), tilting edge pressure onto T.J. Watt vs Bo Nix while Denver loses starting safety (OUT, quadriceps) and J.K. Dobbins (SUSP) and welcomes back Tyler Badie and WR Pat Bryant alongside Steelers WR Michael Pittman Jr.",
       "personnelTendencies": "Denver Broncos (8-2, AFC West leader) at Pittsburgh Steelers (6-4, 20.2 PPG defense) - today 3:00 PM ET / 2:00 PM CT at Acrisure Stadium (36F, 17 mph SW wind, 84% rain showers).",
       "coachingEdge": "Vance Joseph pressure looks meet Mason Rudolph in wet grass conditions where damaged-series stops heighten Chris Boswell field-goal usage and suppress explosive passing.",
-      "notes": "Verified 90-min gameday inactives (1:28 PM CT): Alex Highsmith OUT, Cole Holcomb OUT, Taylor Rapp OUT, J.K. Dobbins SUSP, Mason McCormick IR; Badie, Bryant, and Pittman Jr. ACTIVE."
+      "notes": "Verified 90-min gameday inactives (1:28 PM CT): Alex Highsmith OUT, Cole Holcomb OUT, starting safety OUT, J.K. Dobbins SUSP, Mason McCormick IR; Badie, Bryant, and Pittman Jr. ACTIVE."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",

@@ -24,7 +24,7 @@ Skill Librarian turns natural-language skills into locked, dependency-ordered ex
 
 1. **System of Record:** Respect `BEEX-AGENT-TEAM.md` and `AGENTS.md` at all times. Motif is lead; never overwrite `STATUS.md`; check `bus/FREEZE` before launching new waves; never create `agents/*.yaml` without Garrett.
 2. **State Paths:**
-   - Ephemeral/per-run wave state lives under `.skill-librarian/runs/<run_id>/` with active pointer `.skill-librarian/active-run.json`.
+   - Ephemeral/per-run wave state lives under the .skill-librarian/runs/<run_id>/ directory with active pointer .skill-librarian/active-run.json.
    - Durable fleet telemetry appends LF-only redacted JSONL rows to `bus/priors/skill_librarian_telemetry.jsonl` (matching `bus/priors/handoffs.jsonl` and `bus/priors/spend.jsonl`).
    - Every task result destined for `bus/<project>/claimed/<id>/RESULT.md` must carry `receipt`, `action_dependence`, and `response_validity` (`arXiv:2610.08101`).
 
@@ -40,7 +40,7 @@ Build a live, deterministic manifest of installed skills across all configured r
 python skills/skill-librarian/scripts/index_skills.py --output .skill-librarian/skills-index.json
 ```
 
-**Hard Rule:** Never reference, plan, or invoke a skill name that is absent from `.skill-librarian/skills-index.json`. If a needed skill is missing or listed under `errors`, stop and surface the exact indexing error before planning.
+**Hard Rule:** Never reference, plan, or invoke a skill name that is absent from .skill-librarian/skills-index.json. If a needed skill is missing or listed under `errors`, stop and surface the exact indexing error before planning.
 
 ---
 
@@ -62,7 +62,7 @@ python skills/skill-librarian/scripts/compile_contract.py \
   --skills-index .skill-librarian/skills-index.json
 ```
 
-`compile_contract.py` writes `.skill-librarian/runs/<run_id>/run-lock.json` (`run_started_at`, `skill_hashes`, and `contract_immutable_sha256` over `wave_id`, `skill_name`, `step_id`, `requirement`, `verification_type`) and activates `.skill-librarian/active-run.json`. Once locked, workers may update `status`, `evidence_path`, `exit_code`, and `command_log_path`, but **cannot** edit or delete any acceptance requirement.
+`compile_contract.py` writes .skill-librarian/runs/<run_id>/run-lock.json (`run_started_at`, `skill_hashes`, and `contract_immutable_sha256` over `wave_id`, `skill_name`, `step_id`, `requirement`, `verification_type`) and activates .skill-librarian/active-run.json. Once locked, workers may update `status`, `evidence_path`, `exit_code`, and `command_log_path`, but **cannot** edit or delete any acceptance requirement.
 
 ---
 

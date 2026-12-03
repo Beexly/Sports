@@ -35,20 +35,12 @@ describe("public pricing honesty", () => {
     expect(FOUNDING.elite.annual).toBe(179);
   });
 
-  it("pricing page is the static pay-per-slate catalog  -  no subscription price anywhere", () => {
-    // Sealed-era design: monthly subscriptions are under construction, so
-    // /pricing renders LIVE_PACKAGE_CATALOG directly (one-time packs) and
-    // advertises NO monthly price, NO founding-rate headline, NO money-back
-    // promise. The phase ladder module below (money-path stripe.ts, which
-    // DOES derive from the phase) is unchanged; the public page simply does
-    // not sell subscriptions yet.
+  it("pricing page serves the live Two-Door storefront from structured pricing config — no weekly billing", () => {
     const pricing = readRepoFile("apps/web/app/pricing/page.tsx");
-    expect(pricing).not.toContain("getCurrentPricingPhase");
-    expect(pricing).not.toContain("PricingPlans");
-    expect(pricing).toContain("LIVE_PACKAGE_CATALOG");
-    expect(pricing).toMatch(/under construction/i);
-    expect(pricing).toMatch(/No Monthly Subscription/i);
-    expect(pricing).not.toMatch(/\$\s?[\d.]+\s*\/\s*(?:mo|month)/i);
+    expect(pricing).toContain("TWO_DOOR_PACK_OFFERS");
+    expect(pricing).toContain("MEMBERSHIP_PRICING");
+    expect(pricing).toContain("SingleSlateCard");
+    expect(pricing).toContain("MembershipPlans");
     expect(pricing).not.toMatch(/locked for the life/i);
     expect(pricing).not.toMatch(/money-back/i);
   });

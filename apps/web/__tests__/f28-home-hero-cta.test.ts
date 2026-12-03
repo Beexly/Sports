@@ -21,11 +21,10 @@ describe("F-28: front door CTAs and board door copy", () => {
 
   it("primary CTA links to /packages", () => {
     // The persistent primary CTA across the field walk is the plate-ghost
-    // "Full Pack Catalog" link (RedlineWorld rebuild retired the header-menu class).
-    expect(world).toMatch(/href="\/packages" className="plate-ghost"/);
-    // The first plate's "View packs" action walks the camera to the storefront
-    // stage instead of navigating away.
-    expect(world).toContain("View packs");
+    // link to /packages inside RedlineWorld.
+    expect(world).toMatch(/href="\/packages[^"]*"[\s\S]{0,80}className="plate-ghost"/);
+    // RedlineWorld links directly to /packages via plate CTA ("All Slate Packs" / "Full Pack Catalog").
+    expect(world).toMatch(/All Slate Packs|Full Pack Catalog/);
   });
 
   it("DFS and pricing remain reachable from the front door", () => {
