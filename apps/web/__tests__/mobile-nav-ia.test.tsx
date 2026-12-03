@@ -28,7 +28,7 @@ describe("Mobile Navigation IA", () => {
     const headings = Array.from(panel.querySelectorAll(".mobile-nav-heading")).map((el) =>
       el.textContent?.trim(),
     );
-    expect(headings).toEqual(["GALAXY PICKS (PAID)", "DFS", "Account & Access"]);
+    expect(headings).toEqual(["EDGE & PICKS", "DFS", "Membership & Packs"]);
 
     const links = Array.from(panel.querySelectorAll("a")).map((a) => ({
       label: a.textContent?.trim(),
@@ -36,11 +36,12 @@ describe("Mobile Navigation IA", () => {
     }));
 
     expect(links).toEqual([
-      { label: "Locked board", href: "/picks" },
-      { label: "Props", href: "/props" },
-      { label: "Packs", href: "/packages" },
-      { label: "DFS Optimizer & Stacks", href: "/fantasy/dfs" },
-      { label: "All-Access Pricing", href: "/pricing" },
+      { label: "Live +EV Scanner", href: "/ev" },
+      { label: "Sniper Picks", href: "/picks" },
+      { label: "Verified Record", href: "/record" },
+      { label: "DraftKings DFS Cores", href: "/fantasy/dfs" },
+      { label: "Pricing & Checkout", href: "/pricing" },
+      { label: "Dashboard", href: "/dashboard" },
       { label: "Sign in", href: "/auth/signin" },
     ]);
 

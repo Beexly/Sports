@@ -60,15 +60,11 @@ describe("Nav route integrity", () => {
   });
 
   it("commercial doors are present and the old public doors are not", () => {
-    // Desktop: the two primary doors plus the four pillar routes.
-    for (const route of ["/packages", "/fantasy/dfs", "/picks", "/props"]) {
+    // Desktop and mobile share the core Five-Pillar routes.
+    for (const route of ["/ev", "/pricing", "/record", "/picks", "/fantasy/dfs"]) {
       expect(desktop.includes(`"${route}"`) || desktop.includes(`"${route}#`), `desktop missing ${route}`).toBe(true);
       expect(mobile.includes(route), `mobile missing ${route}`).toBe(true);
     }
-    // /pricing lives in mobile Account & Access and in the homepage's
-    // responsible close (TRUST_LINKS)  -  monthly subscriptions are under
-    // construction, so it is not a desktop-bar door.
-    expect(mobile).toContain("/pricing");
     expect(read("app/page.tsx")).toContain('href: "/pricing"');
     expect(mobile).toContain("/auth/signin");
     for (const banned of ["/board", "/players", "/the-beat", "/intelligence/engines", "/fantasy/studio", "/academy"]) {

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NextResponse } from "next/server";
-import { BRAND_MONOGRAM, CLOSING_LINE, GSE_BRAND_TOKENS } from "@/lib/brand";
+import { BRAND_MONOGRAM, CLOSING_LINE, GSE_BRAND_TOKENS, HELPLINE } from "@/lib/brand";
 import { loadVerifiedFinalReceipt } from "@/lib/og/receipt-card-data";
 
 export const runtime = "nodejs";
@@ -186,7 +186,7 @@ export async function GET(request: Request) {
               : "galaxysportsedge.com"}
           </span>
           <span style={{ color: GSE_BRAND_TOKENS.muted }}>
-            {`${CLOSING_LINE} · 1-800-GAMBLER`}
+            {`${CLOSING_LINE} · ${HELPLINE.number}`}
           </span>
         </div>
       </div>

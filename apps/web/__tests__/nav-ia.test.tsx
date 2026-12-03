@@ -42,8 +42,9 @@ describe("Desktop Navigation & Footer IA", () => {
     }));
 
     expect(primaryLinks).toEqual([
-      { label: "GALAXY PICKS (PAID)", href: "/packages" },
-      { label: "DFS", href: "/fantasy/dfs" },
+      { label: "LIVE +EV", href: "/ev" },
+      { label: "PRO & PACKS", href: "/pricing" },
+      { label: "RECORD", href: "/record" },
     ]);
 
     const pillarsNav = container.querySelector(
@@ -72,10 +73,9 @@ describe("Desktop Navigation & Footer IA", () => {
   it("NavSkeleton renders identical primary and 5-pillar links without invoking auth", () => {
     const { container } = render(<NavSkeleton />);
     const primaryNav = container.querySelector('nav[aria-label="Primary"]') as HTMLElement;
-    expect(within(primaryNav).getByText("GALAXY PICKS (PAID)").getAttribute("href")).toBe(
-      "/packages",
-    );
-    expect(within(primaryNav).getByText("DFS").getAttribute("href")).toBe("/fantasy/dfs");
+    expect(within(primaryNav).getByText("LIVE +EV").getAttribute("href")).toBe("/ev");
+    expect(within(primaryNav).getByText("PRO & PACKS").getAttribute("href")).toBe("/pricing");
+    expect(within(primaryNav).getByText("RECORD").getAttribute("href")).toBe("/record");
   });
 
   it("Footer exposes Picks, Props, Packs, and DFS alongside disclosures", () => {

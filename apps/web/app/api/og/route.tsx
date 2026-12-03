@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { BRAND_MONOGRAM, CLOSING_LINE, GSE_BRAND_TOKENS } from "@/lib/brand";
+import { BRAND_MONOGRAM, CLOSING_LINE, GSE_BRAND_TOKENS, HELPLINE } from "@/lib/brand";
 
 export const runtime = "edge";
 
@@ -124,7 +124,7 @@ export async function GET(request: Request) {
           }}
         >
           <span>galaxysportsedge.com</span>
-          <span style={{ color: GSE_BRAND_TOKENS.white }}>{CLOSING_LINE} · 1-800-GAMBLER</span>
+          <span style={{ color: GSE_BRAND_TOKENS.white }}>{`${CLOSING_LINE} · ${HELPLINE.number}`}</span>
         </div>
       </div>
     ),

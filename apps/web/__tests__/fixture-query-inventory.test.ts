@@ -118,6 +118,9 @@ const REGISTRY: Readonly<Record<string, readonly Site[]>> = {
   "packages/ingestion-pipeline/src/game-identity.ts": [
     { kind: "unbounded", why: "Twin-candidate lookup, narrow by team and time; this file IS the collapse." },
   ],
+  "packages/ingestion-pipeline/src/gate-decision-sink.ts": [
+    { kind: "unbounded", why: "Scans existing gate_decisions for the batch gameIds to deduplicate updates in place." },
+  ],
   "packages/ingestion-pipeline/src/generate-signal-slate.ts": [
     { kind: "scan-then-collapse", why: "C-169: scan 1000, collapse per fixture, slate 80, warn when the scan fills." },
   ],

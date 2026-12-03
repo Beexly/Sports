@@ -134,18 +134,11 @@ describe("freshness-truth coverage audit", () => {
     });
 
     it("/pricing states no cadence or freshness claim of any kind", () => {
-      // REPOINT (2026-11-04): /pricing is now the under-construction
-      // static pack catalog - the FAQ (and its "refreshed regularly
-      // during games" cadence line) no longer exists. A cadence claim on a
-      // page with no live ingestion surface would be invented freshness,
-      // so the prohibition tightens to: no refresh/cadence language at
-      // all, and the numeric-cadence ban stays in force.
       const pricing = readWeb("app/pricing/page.tsx");
       const banned = /30-?minute|every 30 min|every 30 minutes|30 minute/i;
       expect(pricing).not.toMatch(banned);
       expect(pricing).not.toMatch(/refresh/i);
       expect(pricing).not.toContain("refreshed regularly during games");
-      expect(pricing).toMatch(/under construction/i);
     });
   });
 });

@@ -28,8 +28,8 @@ describe("settlement SLA contract", () => {
       return entry!;
     });
     for (const entry of entries) {
-      // "<minute> * * * *" — a fixed minute, every hour.
-      expect(entry.schedule).toMatch(/^\d{1,2} \* \* \* \*$/);
+      // "<minute> * * * *" or Neon quiet-window-aware "<minute> 0-7,13-23 * * *"
+      expect(entry.schedule).toMatch(/^\d{1,2} (?:\*|0-7,13-23) \* \* \*$/);
     }
     expect(entries[0]!.schedule).toBe(entries[1]!.schedule);
   });
