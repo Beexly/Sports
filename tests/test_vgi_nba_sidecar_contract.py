@@ -3,14 +3,11 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
-import subprocess
-import sys
+from pathlib import Path
 
 import pytest
 import yaml
-
 from scripts.ops import sync_local_vgi_nba_optical_sidecar as sidecar
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -34,22 +31,38 @@ def test_self_site_security_audit_workflow_yaml_and_pinning() -> None:
     # PyYAML parses unquoted `on:` as boolean True in YAML 1.1.
     triggers = parsed.get("on") if "on" in parsed else parsed.get(True)
     assert isinstance(triggers, dict)
-    assert "schedule" in triggers
+    assert triggers["schedule"] == [{"cron": "0 14 * * 1"}]
+    assert "0 10 * * 1" not in text
     assert "workflow_dispatch" in triggers
     dispatch_inputs = triggers["workflow_dispatch"]["inputs"]
     assert "target_url" in dispatch_inputs
     assert dispatch_inputs["target_url"]["default"] == "https://www.galaxysportsedge.com"
 
+    assert parsed["permissions"] == {"contents": "read"}
     assert PINNED_DOMAIN_REGEX in text
 
     jobs = parsed["jobs"]
     assert "self-site-dast" in jobs
     steps = jobs["self-site-dast"]["steps"]
+    assert len(steps) >= 1
+
+    sleep_guard_run = steps[0].get("run", "")
+    assert "830" in sleep_guard_run
+    assert "1230" in sleep_guard_run
+    assert "UTC_INT" in sleep_guard_run
+
     step_dump = json.dumps(steps)
 
-    # Ensure MIT ProjectDiscovery katana + nuclei are used with non-destructive flags.
-    assert "katana" in step_dump
-    assert "nuclei-action" in step_dump
+    # Ensure MIT ProjectDiscovery katana + nuclei@v3.8.0 are invoked directly.
+    katana_runs = [s.get("run", "") for s in steps if "katana -u" in s.get("run", "")]
+    assert len(katana_runs) == 1
+    katana_run = katana_runs[0]
+    assert "-fs fqdn" in katana_run
+    assert f"-cs '{PINNED_DOMAIN_REGEX}'" in katana_run
+    assert "|| true" not in katana_run
+    assert "nuclei-action" not in step_dump
+    assert "github.com/projectdiscovery/nuclei/v3/cmd/nuclei@v3.8.0" in step_dump
+    assert "nuclei -l katana_urls.txt" in step_dump
     assert "-etags dos,fuzz,intrusive,bruteforce" in step_dump
     assert "http/misconfiguration,http/exposures,ssl,dns,http/technologies" in step_dump
     assert "nuclei_report.sarif" in step_dump
@@ -86,6 +99,7 @@ def test_sidecar_schema_validation_accepts_valid_record() -> None:
     assert validated["season"] == 2026
     assert validated["source_license"] == "INTERNAL_RESEARCH_ONLY"
     assert validated["available_at_utc"] == "2026-12-02T18:00:00Z"
+    assert validated["tipoff_utc"] == "2026-12-03T00:30:00Z"
 
 
 def test_sidecar_schema_validation_rejects_missing_or_wrong_license() -> None:
@@ -102,6 +116,7 @@ def test_sidecar_schema_validation_rejects_missing_or_wrong_license() -> None:
         "game_id": "NBA_2026_12_02_BOS_NYK",
         "player_id": "nba_tatum_jayson",
         "available_at_utc": "2026-12-02T18:00:00Z",
+        "tipoff_utc": "2026-12-03T00:30:00Z",
         "spacing_gravity": 1.42,
         "rim_contest_rate": 0.315,
         "off_ball_speed_mph": 4.28,
@@ -109,6 +124,43 @@ def test_sidecar_schema_validation_rejects_missing_or_wrong_license() -> None:
     }
     with pytest.raises(sidecar.SidecarValidationError, match="INTERNAL_RESEARCH_ONLY"):
         sidecar.validate_record(wrong_license)
+
+
+def test_sidecar_rejects_huge_int_overflow_as_validation_error() -> None:
+    huge_record = {
+        "season": 2026,
+        "game_id": "NBA_2026_12_02_BOS_NYK",
+        "player_id": "nba_tatum_jayson",
+        "available_at_utc": "2026-12-02T18:00:00Z",
+        "tipoff_utc": "2026-12-03T00:30:00Z",
+        "spacing_gravity": 10**400,
+        "rim_contest_rate": 0.315,
+        "off_ball_speed_mph": 4.28,
+        "source_license": "INTERNAL_RESEARCH_ONLY",
+    }
+    with pytest.raises(sidecar.SidecarValidationError, match="finite number"):
+        sidecar.validate_record(huge_record)
+
+
+def test_sidecar_fail_closed_missing_tipoff_and_tipoff_by_game_fallback() -> None:
+    record_without_tipoff = {
+        "season": 2026,
+        "game_id": "NBA_2026_12_02_BOS_NYK",
+        "player_id": "nba_tatum_jayson",
+        "available_at_utc": "2026-12-02T18:00:00Z",
+        "spacing_gravity": 1.42,
+        "rim_contest_rate": 0.315,
+        "off_ball_speed_mph": 4.28,
+        "source_license": "INTERNAL_RESEARCH_ONLY",
+    }
+    with pytest.raises(sidecar.SidecarValidationError, match="tipoff_utc"):
+        sidecar.validate_record(record_without_tipoff)
+
+    validated = sidecar.validate_record(
+        record_without_tipoff,
+        tipoff_by_game={"NBA_2026_12_02_BOS_NYK": "2026-12-03T00:30:00Z"},
+    )
+    assert validated["tipoff_utc"] == "2026-12-03T00:30:00Z"
 
 
 def test_sidecar_bitemporal_leak_rejection() -> None:
@@ -146,24 +198,14 @@ def test_sidecar_dry_run_validate_and_sync_without_disk_writes(tmp_path: Path) -
     assert not out_path.exists()
 
 
-def test_sidecar_cli_dry_run_execution(tmp_path: Path) -> None:
+def test_sidecar_cli_dry_run_execution(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     out_path = tmp_path / "vgi_cli_out.json"
-    proc = subprocess.run(
-        [
-            sys.executable,
-            str(SIDECAR_SCRIPT_PATH),
-            "--mode",
-            "sync",
-            "--dry-run",
-            "--output",
-            str(out_path),
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert proc.returncode == 0, proc.stderr
-    payload = json.loads(proc.stdout)
+    rc = sidecar.main(["--mode", "sync", "--dry-run", "--output", str(out_path)])
+    captured = capsys.readouterr()
+    assert rc == 0, captured.err
+    payload = json.loads(captured.out)
     assert payload["status"] == "ok"
     assert payload["wrote_file"] is False
     assert payload["record_count"] == 2

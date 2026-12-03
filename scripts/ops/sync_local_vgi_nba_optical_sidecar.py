@@ -9,12 +9,13 @@ leak protection with zero external or paid API calls.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import json
 import math
-from pathlib import Path
 import sys
-from typing import Any, Sequence
+from collections.abc import Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE_PATH = REPO_ROOT / "data" / "nba" / "vgi_optical_sidecar_raw.json"
@@ -51,10 +52,14 @@ def parse_utc_timestamp(value: Any, *, field_name: str = "timestamp") -> datetim
     try:
         dt = datetime.fromisoformat(raw)
     except ValueError as exc:
-        raise SidecarValidationError(f"Invalid ISO-8601 timestamp for {field_name}: {value!r}") from exc
+        raise SidecarValidationError(
+            f"Invalid ISO-8601 timestamp for {field_name}: {value!r}"
+        ) from exc
     if dt.tzinfo is None:
-        raise SidecarValidationError(f"{field_name} must include explicit UTC timezone offset: {value!r}")
-    return dt.astimezone(timezone.utc)
+        raise SidecarValidationError(
+            f"{field_name} must include explicit UTC timezone offset: {value!r}"
+        )
+    return dt.astimezone(UTC)
 
 
 def _require_non_empty_str(record: dict[str, Any], field_name: str) -> str:
@@ -74,7 +79,12 @@ def _require_finite_float(
     val = record.get(field_name)
     if isinstance(val, bool) or not isinstance(val, (int, float)):
         raise SidecarValidationError(f"Field '{field_name}' must be a finite number")
-    num = float(val)
+    try:
+        num = float(val)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise SidecarValidationError(
+            f"Field '{field_name}' must be a finite number, got {val!r}"
+        ) from exc
     if not math.isfinite(num):
         raise SidecarValidationError(f"Field '{field_name}' must be finite, got {val!r}")
     if min_value is not None and num < min_value:
@@ -103,8 +113,14 @@ def validate_record(
         raise SidecarValidationError(f"Missing required fields: {', '.join(missing)}")
 
     season_raw = record["season"]
-    if isinstance(season_raw, bool) or not isinstance(season_raw, int) or not (2000 <= season_raw <= 2100):
-        raise SidecarValidationError(f"Field 'season' must be an integer in [2000, 2100], got {season_raw!r}")
+    if (
+        isinstance(season_raw, bool)
+        or not isinstance(season_raw, int)
+        or not (2000 <= season_raw <= 2100)
+    ):
+        raise SidecarValidationError(
+            f"Field 'season' must be an integer in [2000, 2100], got {season_raw!r}"
+        )
 
     game_id = _require_non_empty_str(record, "game_id")
     player_id = _require_non_empty_str(record, "player_id")
@@ -119,13 +135,16 @@ def validate_record(
     tipoff_raw = record.get("tipoff_utc")
     if tipoff_raw is None and tipoff_by_game is not None:
         tipoff_raw = tipoff_by_game.get(game_id)
-    if tipoff_raw is not None:
-        tipoff_dt = parse_utc_timestamp(tipoff_raw, field_name="tipoff_utc")
-        if available_dt > tipoff_dt:
-            raise BitemporalLeakError(
-                f"Bitemporal leak detected for game_id={game_id}, player_id={player_id}: "
-                f"available_at_utc ({available_dt.isoformat()}) > tipoff_utc ({tipoff_dt.isoformat()})"
-            )
+    if tipoff_raw is None:
+        raise SidecarValidationError(
+            f"Missing required tipoff_utc for game_id={game_id}, player_id={player_id}"
+        )
+    tipoff_dt = parse_utc_timestamp(tipoff_raw, field_name="tipoff_utc")
+    if available_dt > tipoff_dt:
+        raise BitemporalLeakError(
+            f"Bitemporal leak detected for game_id={game_id}, player_id={player_id}: "
+            f"available_at_utc ({available_dt.isoformat()}) > tipoff_utc ({tipoff_dt.isoformat()})"
+        )
 
     if as_of_utc is not None and available_dt > as_of_utc:
         raise BitemporalLeakError(
@@ -134,22 +153,24 @@ def validate_record(
         )
 
     spacing_gravity = _require_finite_float(record, "spacing_gravity")
-    rim_contest_rate = _require_finite_float(record, "rim_contest_rate", min_value=0.0, max_value=1.0)
-    off_ball_speed_mph = _require_finite_float(record, "off_ball_speed_mph", min_value=0.0, max_value=30.0)
+    rim_contest_rate = _require_finite_float(
+        record, "rim_contest_rate", min_value=0.0, max_value=1.0
+    )
+    off_ball_speed_mph = _require_finite_float(
+        record, "off_ball_speed_mph", min_value=0.0, max_value=30.0
+    )
 
     normalized: dict[str, Any] = {
         "season": season_raw,
         "game_id": game_id,
         "player_id": player_id,
         "available_at_utc": available_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tipoff_utc": tipoff_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "spacing_gravity": round(spacing_gravity, 6),
         "rim_contest_rate": round(rim_contest_rate, 6),
         "off_ball_speed_mph": round(off_ball_speed_mph, 6),
         "source_license": ALLOWED_SOURCE_LICENSE,
     }
-    if tipoff_raw is not None:
-        tipoff_dt_norm = parse_utc_timestamp(tipoff_raw, field_name="tipoff_utc")
-        normalized["tipoff_utc"] = tipoff_dt_norm.strftime("%Y-%m-%dT%H:%M:%SZ")
     return normalized
 
 
@@ -169,7 +190,9 @@ def validate_sidecar_payload(
     elif isinstance(payload, list):
         records_raw = payload
     else:
-        raise SidecarValidationError("Sidecar payload must be a list of records or a dict containing 'records'")
+        raise SidecarValidationError(
+            "Sidecar payload must be a list of records or a dict containing 'records'"
+        )
 
     if not isinstance(records_raw, list):
         raise SidecarValidationError("'records' must be a list")
@@ -290,6 +313,7 @@ def run_sidecar(
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
+    """Build CLI argument parser for VGI/optical NBA sidecar validation and sync."""
     parser = argparse.ArgumentParser(
         description="Validate and sync local VGI/optical NBA sidecar data (offline-safe)."
     )
@@ -302,7 +326,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Run validation/sync without writing files; falls back to deterministic sample if source is absent.",
+        help=(
+            "Run validation/sync without writing files; falls back to deterministic "
+            "sample if source is absent."
+        ),
     )
     parser.add_argument(
         "--source",
@@ -326,6 +353,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entrypoint for offline-safe VGI/optical NBA sidecar validation and sync."""
     parser = build_arg_parser()
     args = parser.parse_args(argv)
     try:
@@ -337,10 +365,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             as_of_utc=args.as_of_utc,
         )
     except FileNotFoundError as exc:
-        print(json.dumps({"status": "error", "error_type": "FileNotFoundError", "message": str(exc)}, ensure_ascii=True), file=sys.stderr)
+        err_payload = {
+            "status": "error",
+            "error_type": "FileNotFoundError",
+            "message": str(exc),
+        }
+        print(json.dumps(err_payload, ensure_ascii=True), file=sys.stderr)
         return 1
     except SidecarValidationError as exc:
-        print(json.dumps({"status": "error", "error_type": type(exc).__name__, "message": str(exc)}, ensure_ascii=True), file=sys.stderr)
+        err_payload = {
+            "status": "error",
+            "error_type": type(exc).__name__,
+            "message": str(exc),
+        }
+        print(json.dumps(err_payload, ensure_ascii=True), file=sys.stderr)
         return 2
 
     print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=True))

@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { NextResponse } from "next/server";
 import { db, isStubMode } from "@sports/db";
+import { jsonNoStore } from "@/lib/api/no-store";
 import { cronAuthError } from "@/lib/cron/authorize";
 import {
   extractForceParam,
@@ -27,6 +28,10 @@ export type NbaCronPhase = "midday" | "live" | "settle";
 const VALID_PHASES = new Set<NbaCronPhase>(["midday", "live", "settle"]);
 const TIER_B_LABEL = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING";
 const MIN_LIVE_PINNACLE_487_PAPER_N = 150;
+const DEFAULT_CLOSING_WINDOW_MINUTES: readonly number[] = [1, 15];
+const DEFAULT_PRIORITY_PROP_MARKETS: readonly string[] = ["PTS", "REB"];
+const DEFAULT_SUPPORTED_GAME_MARKETS: readonly string[] = ["moneyline", "spread", "total"];
+const DEFAULT_FREE_FIRST_SETTLEMENT_UTC = "07:25";
 
 function resolveRepoDataFile(relPath: string): string | null {
   const candidates = [
@@ -69,6 +74,20 @@ function asArrayLength(v: unknown): number {
   return Array.isArray(v) ? v.length : 0;
 }
 
+function asNumberList(v: unknown, fallback: readonly number[]): readonly number[] {
+  if (!Array.isArray(v)) return fallback;
+  const parsed = v.filter((item): item is number => typeof item === "number" && Number.isFinite(item));
+  return parsed.length > 0 ? parsed : fallback;
+}
+
+function asStringList(v: unknown, fallback: readonly string[]): readonly string[] {
+  if (!Array.isArray(v)) return fallback;
+  const parsed = v
+    .map((item) => (typeof item === "string" ? item.trim() : ""))
+    .filter((item) => item.length > 0);
+  return parsed.length > 0 ? parsed : fallback;
+}
+
 export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
@@ -81,7 +100,7 @@ export async function GET(request: Request): Promise<NextResponse> {
   const url = new URL(request.url);
   const rawPhase = (url.searchParams.get("phase") ?? "live").trim().toLowerCase();
   if (!VALID_PHASES.has(rawPhase as NbaCronPhase)) {
-    return NextResponse.json(
+    return jsonNoStore(
       {
         ok: false,
         cron: "refresh-nba-slate",
@@ -159,16 +178,30 @@ export async function GET(request: Request): Promise<NextResponse> {
     modelHealth?.["promotion_gate"] && typeof modelHealth["promotion_gate"] === "object"
       ? (modelHealth["promotion_gate"] as Record<string, unknown>)
       : null;
+  const captureSchedule =
+    modelHealth?.["capture_schedule"] && typeof modelHealth["capture_schedule"] === "object"
+      ? (modelHealth["capture_schedule"] as Record<string, unknown>)
+      : null;
   const fusionTarget =
     phase2Fusion?.["target_check"] && typeof phase2Fusion["target_check"] === "object"
       ? (phase2Fusion["target_check"] as Record<string, unknown>)
       : null;
 
   const phase2Pinnacle487 = {
-    closingCaptureWindowMinutes: [1, 15],
-    priorityPropMarkets: ["PTS", "REB"],
-    supportedGameMarkets: ["moneyline", "spread", "total"],
-    freeFirstSettlementUtc: "07:25",
+    closingCaptureWindowMinutes: asNumberList(
+      captureSchedule?.["pinnacle_487_closing_window_minutes"],
+      DEFAULT_CLOSING_WINDOW_MINUTES,
+    ),
+    priorityPropMarkets: asStringList(
+      captureSchedule?.["priority_prop_markets"],
+      DEFAULT_PRIORITY_PROP_MARKETS,
+    ),
+    supportedGameMarkets: asStringList(
+      captureSchedule?.["supported_game_markets"],
+      DEFAULT_SUPPORTED_GAME_MARKETS,
+    ),
+    freeFirstSettlementUtc:
+      asString(captureSchedule?.["free_first_settlement_utc"]) ?? DEFAULT_FREE_FIRST_SETTLEMENT_UTC,
     captureActiveForPhase: phase === "live",
     settlementActiveForPhase: phase === "settle",
     modelHealthPresent: modelHealth !== null,
@@ -241,7 +274,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     }
   }
 
-  return NextResponse.json({
+  return jsonNoStore({
     ok: true,
     cron: "refresh-nba-slate",
     phase,

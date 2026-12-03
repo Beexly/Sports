@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { jsonNoStore } from "@/lib/api/no-store";
 import {
   extractForceParam,
   isNeonSleepWindow,
@@ -38,7 +39,7 @@ export interface NbaPropCheatsheetRow {
   readonly line: number;
   readonly side: "OVER" | "UNDER";
   readonly americanOdds: number;
-  readonly fairLine: number;
+  readonly fairLine: number | null;
   readonly sharpFairProb: number;
   readonly modelProb: number;
   readonly edgePct: number;
@@ -169,6 +170,7 @@ interface RawStage0Truth {
 function resolveRepoFile(relPath: string): string | null {
   const candidates = [
     path.resolve(process.cwd(), relPath),
+    path.resolve(process.cwd(), "..", relPath),
     path.resolve(process.cwd(), "..", "..", relPath),
   ];
   for (const candidate of candidates) {
@@ -197,12 +199,13 @@ function asciiClean(raw: string): string {
     .trim();
 }
 
-function normalizePlayerKey(raw: string): string {
+export function normalizePlayerKey(raw: string): string {
   return asciiClean(raw)
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, "")
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    .replace(/\s+(?:jr|sr|ii|iii|iv|v)$/, "");
 }
 
 export function clampConviction(raw: number | null | undefined): number {
@@ -221,36 +224,19 @@ function round1(val: number): number {
   return Math.round(val * 10) / 10;
 }
 
-function computeFairLine(
-  line: number,
-  side: "OVER" | "UNDER",
-  edge: number,
-  muScaled: number | undefined,
-): number {
+export function computeFairLine(muScaled: number | null | undefined): number | null {
   if (typeof muScaled === "number" && Number.isFinite(muScaled) && muScaled > 0) {
     return round1(muScaled);
   }
-  const shift = Math.min(4.5, Math.max(-4.5, edge * 8));
-  const rawFair = side === "OVER" ? line + shift : line - shift;
-  return round1(Math.max(0.5, rawFair));
+  return null;
 }
 
-function computeHitRatePct(
-  explicitRate: number | null | undefined,
-  pAnalytic: number | undefined,
-  sampleGames: number,
-  windowSize: 5 | 10,
-): number | null {
+export function computeHitRatePct(explicitRate: number | null | undefined): number | null {
   if (typeof explicitRate === "number" && Number.isFinite(explicitRate)) {
     const pct = explicitRate <= 1 ? explicitRate * 100 : explicitRate;
     return Math.min(100, Math.max(0, Math.round(pct)));
   }
-  if (sampleGames <= 0 || typeof pAnalytic !== "number" || !Number.isFinite(pAnalytic)) {
-    return null;
-  }
-  const clamped = Math.min(1, Math.max(0, pAnalytic));
-  const hits = Math.round(clamped * windowSize);
-  return Math.round((hits / windowSize) * 100);
+  return null;
 }
 
 function buildStatusLabel(decision: string | undefined): {
@@ -272,14 +258,14 @@ function buildStatusLabel(decision: string | undefined): {
   return { isPaperPlay: false, statusLabel: "Pass" };
 }
 
-function buildHumanReason(params: {
+export function buildHumanReason(params: {
   player: string;
   team: string;
   opponent: string;
   market: string;
   side: "OVER" | "UNDER";
   line: number;
-  fairLine: number;
+  fairLine: number | null;
   paceFactor: number;
   matchupFactor: number;
   oppDefRating: number;
@@ -287,10 +273,22 @@ function buildHumanReason(params: {
   sampleGames: number;
 }): string {
   const parts: string[] = [];
-  const directionWord = params.side === "OVER" ? "above" : "below";
-  parts.push(
-    `${params.player} (${params.team}) projects around ${params.fairLine.toFixed(1)} ${params.market}, ${directionWord} the ${params.line} line vs ${params.opponent}.`,
-  );
+  if (params.fairLine === null) {
+    const sideLabel = params.side === "OVER" ? "over" : "under";
+    parts.push(
+      `${params.player} (${params.team}) grades on the ${sideLabel} ${params.line} ${params.market} matchup vs ${params.opponent}.`,
+    );
+  } else {
+    const directionWord =
+      params.fairLine > params.line + 0.05
+        ? "above"
+        : params.fairLine < params.line - 0.05
+          ? "below"
+          : "in line with";
+    parts.push(
+      `${params.player} (${params.team}) projects around ${params.fairLine.toFixed(1)} ${params.market}, ${directionWord} the ${params.line} line vs ${params.opponent}.`,
+    );
+  }
 
   if (params.oppB2b) {
     parts.push(`${params.opponent} enters on a back-to-back.`);
@@ -437,12 +435,12 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
       const side = parseSide(ev.selection);
       const line = Number(ev.line);
       const edge = ev.edge ?? 0;
-      const fairLine = computeFairLine(line, side, edge, enrich?.muScaled);
+      const fairLine = computeFairLine(enrich?.muScaled);
       const conviction = clampConviction(ev.conviction_score);
       const { isPaperPlay, statusLabel } = buildStatusLabel(ev.decision);
 
-      const l5HitRate = computeHitRatePct(ev.l5_hit_rate, ev.p_analytic, sampleGames, 5);
-      const l10HitRate = computeHitRatePct(ev.l10_hit_rate, ev.p_analytic, sampleGames, 10);
+      const l5HitRate = computeHitRatePct(ev.l5_hit_rate);
+      const l10HitRate = computeHitRatePct(ev.l10_hit_rate);
 
       rows.push({
         id: asciiClean(ev.pickId ?? `${dossier.game_id ?? "nba"}_${normPlayer}_${market}_${side}`),
@@ -538,10 +536,5 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
 
 export async function GET(request: Request): Promise<NextResponse> {
   const payload = buildNbaPropsPayload(request);
-  return NextResponse.json(payload, {
-    status: 200,
-    headers: {
-      "Cache-Control": "public, max-age=60, s-maxage=60",
-    },
-  });
+  return jsonNoStore(payload, { status: 200 });
 }

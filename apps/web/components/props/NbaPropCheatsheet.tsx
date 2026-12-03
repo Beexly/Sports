@@ -113,6 +113,10 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
 
   return (
     <section aria-label="NBA Player Prop Cheatsheet" className="space-y-6">
+      <h1 className="text-2xl font-bold tracking-tight text-[#EDE8E0] sm:text-3xl">
+        NBA Player Props
+      </h1>
+
       {/* TIER_B Shadow Calibration Research Banner */}
       <div className="rounded-lg border border-[#38BDF8]/30 bg-[#101218] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -264,7 +268,7 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
 
                     <td className="px-4 py-4 align-top">
                       <div className="font-semibold text-[#EDE8E0]">
-                        Fair {row.fairLine.toFixed(1)}
+                        Fair {row.fairLine !== null ? row.fairLine.toFixed(1) : "--"}
                       </div>
                       <div
                         className={`mt-1 text-xs font-semibold ${
