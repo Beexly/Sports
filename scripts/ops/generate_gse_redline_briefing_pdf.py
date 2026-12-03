@@ -1625,7 +1625,7 @@ def render_option_b_glance_html(
     with_qr: bool = True,
     fresh_dossier: dict[str, Any] | None = None,
 ) -> str:
-    """Option B -- Ruthless 1-Page Glance Card (calm shaded blocks, high readability, leak-clean)."""
+    """Option B-Pro -- Broadcast-Energy 1-Page Glance Card (team-glow hero, colored ribbons, crisp SVG visuals, leak-clean)."""
     aw = pkt["away"]
     hm = pkt["home"]
     aw_name = pkt["away_name"]
@@ -1646,19 +1646,31 @@ def render_option_b_glance_html(
     risk_bg, risk_fg, risk_badge = _whoop_badge_colors(cs, invert=True)
     vol_label = "High Swing" if cs >= 65 else ("Balanced" if cs >= 45 else "Steady Script")
 
-    # Use live Wednesday ESPN injuries + JEV tempo if dossier supplied, fallback to packet
+    def _fmt_inj_pill(name: str, pos: str, status: str) -> str:
+        st_u = status.strip().upper()
+        if "OUT" in st_u:
+            tag, bg, fg = "OUT", "#FEE2E2", "#B91C1C"
+        elif "INJURED" in st_u or "IR" == st_u or "RES" in st_u:
+            tag, bg, fg = "IR", "#E2E8F0", "#334155"
+        else:
+            tag, bg, fg = "Q", "#FEF3C7", "#B45309"
+        return (
+            f'<li><span class="st-pill" style="background:{bg};color:{fg};">{tag}</span>'
+            f'<span class="inj-txt"><b>{html.escape(name)}</b> <span class="inj-pos">({html.escape(pos)})</span></span></li>'
+        )
+
     aw_inj_items: list[str] = []
     hm_inj_items: list[str] = []
     aw_pass_pct = int(round(56.0 + (pkt["away_off_grade"] - 80) * 0.25))
     hm_pass_pct = int(round(56.0 + (pkt["home_off_grade"] - 80) * 0.25))
-    aw_press_disp = f"{float(aw_pr['press_pct']):.1f}%"
-    hm_press_disp = f"{float(hm_pr['press_pct']):.1f}%"
+    aw_press_val = float(aw_pr["press_pct"])
+    hm_press_val = float(hm_pr["press_pct"])
     if fresh_dossier:
         espn_inj = (fresh_dossier.get("wednesday_health") or {}).get("espn_summary_injuries") or {}
         for x in espn_inj.get(aw, [])[:4]:
-            aw_inj_items.append(f"<b>{html.escape(str(x.get('name')))}</b> ({html.escape(str(x.get('pos')))} &middot; {html.escape(str(x.get('status')))})")
+            aw_inj_items.append(_fmt_inj_pill(str(x.get("name")), str(x.get("pos")), str(x.get("status"))))
         for x in espn_inj.get(hm, [])[:4]:
-            hm_inj_items.append(f"<b>{html.escape(str(x.get('name')))}</b> ({html.escape(str(x.get('pos')))} &middot; {html.escape(str(x.get('status')))})")
+            hm_inj_items.append(_fmt_inj_pill(str(x.get("name")), str(x.get("pos")), str(x.get("status"))))
         spine = fresh_dossier.get("jev_full_game_spine") or {}
         pr = spine.get("team_pass_rate") or {}
         if aw in pr:
@@ -1668,14 +1680,14 @@ def render_option_b_glance_html(
 
     if not aw_inj_items:
         aw_inj_items = [
-            f"<b>{html.escape(str(x['name']))}</b> ({html.escape(str(x['pos']))} &middot; {html.escape(str(x['status']))})"
+            _fmt_inj_pill(str(x["name"]), str(x["pos"]), str(x["status"]))
             for x in (pkt["injuries"].get("away") or [])[:4]
-        ] or ["Clean active core"]
+        ] or ['<li><span class="inj-txt">Clean active core</span></li>']
     if not hm_inj_items:
         hm_inj_items = [
-            f"<b>{html.escape(str(x['name']))}</b> ({html.escape(str(x['pos']))} &middot; {html.escape(str(x['status']))})"
+            _fmt_inj_pill(str(x["name"]), str(x["pos"]), str(x["status"]))
             for x in (pkt["injuries"].get("home") or [])[:4]
-        ] or ["Clean active core"]
+        ] or ['<li><span class="inj-txt">Clean active core</span></li>']
 
     stadium_clean = html.escape(str(he["crowd_stadium"]))
     wx_pill = (
@@ -1689,14 +1701,72 @@ def render_option_b_glance_html(
     h2_pct = 100 - h1_pct
     q_labels = ["Q1", "Q2", "Q3", "Q4"]
     q_totals = [float(q["away_scored"][i]) + float(q["home_scored"][i]) for i in range(4)]
+    q_sum = max(sum(q_totals), 1.0)
+    q_pcts = [int(round(v / q_sum * 100.0)) for v in q_totals]
+    q_pcts[-1] += 100 - sum(q_pcts)
     hot_idx = max(range(4), key=lambda i: q_totals[i])
+
+    # Compact 4-quarter scoring share SVG bars (% shares only -- zero total-points leak)
+    max_qp = max(q_pcts) if q_pcts else 30
+    qbars = []
+    for i, qp in enumerate(q_pcts):
+        bx = 16 + i * 74
+        bh = int(round((qp / max(max_qp, 1)) * 34.0))
+        by = 48 - bh
+        is_peak = i == hot_idx
+        bfill = "#C81E2B" if is_peak else "#1E3A5F"
+        lbl_col = "#B91C1C" if is_peak else "#334155"
+        lbl_txt = f"{q_labels[i]} PEAK" if is_peak else q_labels[i]
+        qbars.append(
+            f'<rect x="{bx}" y="{by}" width="44" height="{bh}" rx="4" fill="{bfill}"/>'
+            f'<text x="{bx + 22}" y="{max(by - 3, 10)}" font-size="9.5" font-weight="800" fill="{lbl_col}" text-anchor="middle">{qp}%</text>'
+            f'<text x="{bx + 22}" y="61" font-size="9" font-weight="800" fill="{lbl_col}" text-anchor="middle">{lbl_txt}</text>'
+        )
+    q_svg = (
+        '<svg viewBox="0 0 310 66" width="100%" height="78" role="img" aria-label="Quarter Scoring Tempo Share">'
+        '<line x1="8" y1="48" x2="302" y2="48" stroke="#CBD5E1" stroke-width="1"/>'
+        f'{"".join(qbars)}</svg>'
+    )
 
     aw_best_tr = _best_trench_lane(aw_tr)
     hm_best_tr = _best_trench_lane(hm_tr)
-    aw_gap_lbl = PLAIN_LANE_NAMES.get(str(aw_best_tr.get("label") or "Middle"), "Middle")
-    hm_gap_lbl = PLAIN_LANE_NAMES.get(str(hm_best_tr.get("label") or "Middle"), "Middle")
+    aw_raw_lane = str(aw_best_tr.get("label") or aw_best_tr.get("lane") or "Middle")
+    hm_raw_lane = str(hm_best_tr.get("label") or hm_best_tr.get("lane") or "Middle")
+    aw_gap_lbl = PLAIN_LANE_NAMES.get(aw_raw_lane, "Middle")
+    hm_gap_lbl = PLAIN_LANE_NAMES.get(hm_raw_lane, "Middle")
+
+    # Compact 5-gap O-Line schematic highlighting away & home best rush seams
+    lane_map = {"L Edge": "LT", "L Tackle": "LT", "L Guard": "LG", "Middle": "C", "R Guard": "RG", "R Tackle": "RT", "R Edge": "RT"}
+    aw_ol_node = lane_map.get(aw_raw_lane, "RG")
+    hm_ol_node = lane_map.get(hm_raw_lane, "LG")
+    ol_cells = []
+    for idx, node in enumerate(["LT", "LG", "C", "RG", "RT"]):
+        nx = 10 + idx * 44
+        if node == aw_ol_node and node == hm_ol_node:
+            fill, bdr, tc = "#7C3AED", "#5B21B6", "#FFFFFF"
+        elif node == aw_ol_node:
+            fill, bdr, tc = aw_col, aw_col, "#FFFFFF"
+        elif node == hm_ol_node:
+            fill, bdr, tc = hm_col, hm_col, "#FFFFFF"
+        else:
+            fill, bdr, tc = "#FFFFFF", "#CBD5E1", "#334155"
+        ol_cells.append(
+            f'<rect x="{nx}" y="12" width="38" height="24" rx="5" fill="{fill}" stroke="{bdr}" stroke-width="1.5"/>'
+            f'<text x="{nx + 19}" y="28" font-size="10.5" font-weight="800" fill="{tc}" text-anchor="middle">{node}</text>'
+        )
+    trench_svg = (
+        '<svg viewBox="0 0 232 44" width="100%" height="54" role="img" aria-label="Offensive Line Best Run Seams">'
+        f'{"".join(ol_cells)}</svg>'
+    )
+
+    donuts_svg = _svg_payroll_donuts(aw, float(ap["on_field_pct"]), hm, float(hp["on_field_pct"]), aw_col=aw_col, hm_col=hm_col)
+    cushion_svg = _svg_cushion_ruler(aw, hm, aw_pr, hm_pr, aw_col=aw_col, hm_col=hm_col)
+
     aw_luck_gap = int(lk["away_int_worthy"]) - int(lk["away_ints"])
     hm_luck_gap = int(lk["home_int_worthy"]) - int(lk["home_ints"])
+    aw_iq = int(he["away_clock"]["iq"])
+    hm_iq = int(he["home_clock"]["iq"])
+
     venue_phrase = "on fast indoor turf" if wx.get("is_dome") else "in outdoor conditions"
     lead_para = (
         f"{aw_name} ({int(pkt['away_off_grade'])}/100 offense) visits {hm_name} ({int(pkt['home_def_grade'])}/100 defense) "
@@ -1707,7 +1777,7 @@ def render_option_b_glance_html(
     campaign_slug = _utm_campaign_slug(pkt)
     qr_url = f"https://galaxysportsedge.com/packages?utm_source=guide-qr&utm_medium=qr&utm_campaign={campaign_slug}"
     qr_badge_html = (
-        f'<div class="qr-box">{render_qr_svg(qr_url, size_px=54)}'
+        f'<div class="qr-box">{render_qr_svg(qr_url, size_px=72)}'
         f'<div class="qr-lbl">Scan Live<br/>Board</div></div>'
         if with_qr
         else ""
@@ -1721,14 +1791,18 @@ def render_option_b_glance_html(
     )
     logo_svg = _gse_crown_mark_svg()
 
-    aw_inj_html = "".join(f'<li>{item}</li>' for item in aw_inj_items)
-    hm_inj_html = "".join(f'<li>{item}</li>' for item in hm_inj_items)
+    aw_inj_html = "".join(aw_inj_items)
+    hm_inj_html = "".join(hm_inj_items)
+    aw_off_g = int(pkt["away_off_grade"])
+    aw_def_g = int(pkt["away_def_grade"])
+    hm_off_g = int(pkt["home_off_grade"])
+    hm_def_g = int(pkt["home_def_grade"])
 
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Galaxy Sports Edge | {html.escape(aw)} at {html.escape(hm)} Glance Card</title>
+<title>Galaxy Sports Edge | {html.escape(aw)} at {html.escape(hm)} Broadcast Glance Card</title>
 <style>
   @page {{ size: 8.5in 11in; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1750,197 +1824,298 @@ def render_option_b_glance_html(
     overflow: hidden;
   }}
   .top-stripe {{
-    height: 7px;
-    background: linear-gradient(90deg, {aw_col} 0%, {aw_col} 49.5%, #FFFFFF 50%, {hm_col} 50.5%, {hm_col} 100%);
+    height: 6px;
+    background: linear-gradient(90deg, {aw_col} 0%, {aw_col} 49.5%, #F8FAFC 50%, {hm_col} 50.5%, {hm_col} 100%);
   }}
   .hdr {{
-    background: #FFFFFF;
-    margin: 14px 20px 0 20px;
+    background: radial-gradient(circle at 12% 35%, rgba(200,30,43,0.16) 0%, transparent 42%),
+                radial-gradient(circle at 88% 35%, rgba(30,58,138,0.18) 0%, transparent 45%),
+                linear-gradient(135deg, #090F22 0%, #132247 100%);
+    margin: 14px 18px 0 18px;
     padding: 18px 22px;
-    border-radius: 12px;
-    border: 1px solid #D9E2EC;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    border-radius: 13px;
+    border: 1px solid #1E325C;
+    box-shadow: 0 6px 18px rgba(9, 15, 34, 0.18);
+    color: #F8FAFC;
   }}
   .hdr-top {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
+    gap: 10px;
   }}
   .brand {{
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    color: #334155;
+    letter-spacing: 0.13em;
+    color: #CBD5E1;
     text-transform: uppercase;
   }}
-  .pill {{
-    background: #F1F5F9;
-    border: 1px solid #CBD5E1;
+  .hdr-pill {{
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 999px;
     padding: 4px 11px;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    color: #334155;
+    color: #E2E8F0;
+    white-space: nowrap;
   }}
   .match-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 11px;
   }}
   .team-box {{
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
   }}
   .badge {{
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    border: 2px solid rgba(255,255,255,0.85);
     display: flex;
     align-items: center;
     justify-content: center;
     color: #FFFFFF;
     font-weight: 900;
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 0.04em;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }}
-  .tname {{ font-size: 20px; font-weight: 800; color: #0F172A; line-height: 1.15; }}
-  .trec {{ font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }}
-  .vs {{ font-size: 13px; font-weight: 800; color: #64748B; letter-spacing: 0.1em; }}
+  .tname {{ font-size: 20px; font-weight: 900; color: #FFFFFF; line-height: 1.1; }}
+  .grade-row {{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }}
+  .gbar-wrap {{
+    width: 44px;
+    height: 5px;
+    background: rgba(255,255,255,0.16);
+    border-radius: 99px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+  }}
+  .gbar-fill {{ display: block; height: 100%; border-radius: 99px; }}
+  .vs {{
+    font-size: 12px;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: #C81E2B;
+    border: 1px solid #EF4444;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.1em;
+  }}
   .five-sec {{
-    background: #F8FAFC;
-    border-left: 4px solid {hm_col};
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 4px solid #C81E2B;
     border-radius: 8px;
     padding: 11px 14px;
-    font-size: 12.5px;
+    font-size: 12.6px;
     line-height: 1.48;
-    color: #1E293B;
+    color: #F1F5F9;
   }}
   .five-lbl {{
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: {hm_col};
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #F87171;
     text-transform: uppercase;
     margin-bottom: 3px;
   }}
   .grid-2 {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 14px 20px 0 20px;
+    gap: 14px;
+    margin: 0 18px;
   }}
   .card {{
+    background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #D9E2EC;
-    padding: 16px 18px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    border: 1px solid #CBD5E1;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
   }}
-  .card-health {{ background: #FFFDF7; border-top: 4px solid #D97706; }}
-  .card-rhythm {{ background: #F7FBFF; border-top: 4px solid #0284C7; }}
-  .ctitle {{
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #0F172A;
-    margin-bottom: 10px;
+  .ribbon {{
+    padding: 10px 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: #FFFFFF;
   }}
-  .cap-row {{
-    display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
+  .rib-navy {{ background: linear-gradient(90deg, #0B132B 0%, #162A54 100%); border-bottom: 3px solid #C81E2B; }}
+  .rib-red {{ background: linear-gradient(90deg, #9E1420 0%, #C81E2B 100%); border-bottom: 2px solid #0B132B; }}
+  .rib-title {{
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }}
-  .cap-chip {{
-    flex: 1;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    padding: 8px 10px;
-    text-align: center;
+  .rib-pill {{
+    background: rgba(255,255,255,0.95);
+    color: #0F172A;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 800;
+    white-space: nowrap;
   }}
-  .cap-num {{ font-size: 18px; font-weight: 900; color: #0F172A; }}
-  .cap-sub {{ font-size: 10px; color: #475569; font-weight: 700; margin-top: 2px; }}
+  .card-body {{ padding: 15px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }}
   .inj-split {{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px dashed #E2E8F0;
   }}
-  .inj-col-h {{ font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }}
-  .inj-ul {{ list-style: none; font-size: 11px; line-height: 1.5; color: #334155; }}
-  .inj-ul li {{ margin-bottom: 4px; padding-left: 8px; border-left: 2px solid #CBD5E1; }}
-  .metric-row {{
+  .inj-col-h {{ font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }}
+  .inj-ul {{ list-style: none; font-size: 11.2px; line-height: 1.44; color: #1E293B; }}
+  .inj-ul li {{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5.5px;
+  }}
+  .st-pill {{
+    font-size: 8.5px;
+    font-weight: 900;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }}
+  .inj-pos {{ color: #64748B; font-size: 9.5px; font-weight: 600; }}
+  .duel-box {{
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }}
+  .duel-top {{
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+  }}
+  .duel-bar {{
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+  }}
+  .q-box {{
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 8px;
-    padding: 9px 12px;
-    margin-bottom: 8px;
+    padding: 7px 10px 4px 10px;
+  }}
+  .q-hdr {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11.5px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 2px;
   }}
-  .m-lbl {{ font-weight: 700; color: #334155; }}
-  .m-val {{ font-weight: 800; color: #0F172A; white-space: nowrap; }}
+  .split-tag {{
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    padding: 1.5px 7px;
+    border-radius: 99px;
+    font-size: 9.5px;
+    font-weight: 800;
+  }}
   .grid-3 {{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 14px;
-    margin: 14px 20px 0 20px;
+    gap: 13px;
+    margin: 0 18px;
   }}
   .glance {{
     background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #D9E2EC;
-    padding: 15px 16px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    border: 1px solid #CBD5E1;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
   }}
-  .g-amber {{ border-top: 4px solid #D97706; background: #FFFDF9; }}
-  .g-indigo {{ border-top: 4px solid #4F46E5; background: #F9FAFF; }}
-  .g-emerald {{ border-top: 4px solid #059669; background: #F7FDF9; }}
-  .g-h {{ font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0F172A; margin-bottom: 8px; }}
-  .g-big {{ font-size: 16px; font-weight: 900; color: #0F172A; margin-bottom: 6px; }}
-  .g-body {{ font-size: 11.5px; line-height: 1.5; color: #334155; }}
+  .g-body-wrap {{ padding: 14px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; background: #FFFFFF; }}
+  .g-big {{ font-size: 14.5px; font-weight: 900; color: #0F172A; margin-bottom: 8px; }}
+  .g-body {{ font-size: 11.4px; line-height: 1.5; color: #334155; margin-top: 6px; }}
+  .luck-row {{ display: flex; gap: 8px; margin-bottom: 10px; }}
+  .luck-pill {{
+    flex: 1;
+    border-radius: 8px;
+    padding: 8px 8px;
+    text-align: center;
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
+  }}
+  .luck-num {{ font-size: 18px; font-weight: 900; color: #B91C1C; }}
+  .luck-lbl {{ font-size: 9px; font-weight: 800; color: #7F1D1D; text-transform: uppercase; }}
+  .iq-row {{ margin-top: 7px; font-size: 10.5px; font-weight: 700; color: #334155; }}
+  .iq-bar-bg {{ height: 7px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 3px; }}
   .footer {{
-    background: #0F172A;
+    background: linear-gradient(135deg, #090F22 0%, #132247 100%);
     color: #F8FAFC;
-    margin: 14px 20px 18px 20px;
+    margin: 0 18px 18px 18px;
     padding: 16px 20px;
     border-radius: 12px;
+    border: 1px solid #1E325C;
+    border-top: 3px solid #C81E2B;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }}
-  .ft-title {{ font-size: 14px; font-weight: 800; color: #FFFFFF; }}
-  .ft-sub {{ font-size: 11px; color: #CBD5E1; margin-top: 4px; line-height: 1.4; }}
-  .ft-right {{ display: flex; align-items: center; gap: 12px; }}
+  .ft-title {{ font-size: 13.5px; font-weight: 900; color: #FFFFFF; }}
+  .ft-sub {{ font-size: 10.5px; color: #CBD5E1; margin-top: 3px; line-height: 1.38; }}
+  .ft-right {{ display: flex; align-items: center; gap: 11px; }}
   .qr-box {{
-    background: #FFFFFF;
-    color: #0F172A;
-    border-radius: 8px;
-    padding: 5px 7px;
+    background: #141923;
+    border: 1px solid #2A3242;
+    border-radius: 7px;
+    padding: 4px 10px 4px 4px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }}
-  .qr-lbl {{ font-size: 9px; font-weight: 800; text-transform: uppercase; line-height: 1.2; }}
+  .qr-box svg {{ display: block; flex-shrink: 0; border-radius: 3px; }}
+  .qr-lbl {{ font-size: 9.5px; font-weight: 800; color: #F8FAFC; text-transform: uppercase; line-height: 1.18; }}
   .ft-btn {{
-    background: #38BDF8;
-    color: #0F172A;
-    font-weight: 800;
+    background: #FF4D2E;
+    color: #090C12;
+    font-weight: 900;
     font-size: 11.5px;
-    padding: 10px 14px;
-    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 11px 15px;
+    border-radius: 7px;
     white-space: nowrap;
   }}
 </style>
@@ -1952,21 +2127,27 @@ def render_option_b_glance_html(
   <div class="hdr">
     <div class="hdr-top">
       <div class="brand">{logo_svg}<span>Galaxy Sports Edge &middot; {slate_tag_clean}</span></div>
-      <div class="pill">{clean_date} &middot; {stadium_clean} ({wx_pill})</div>
+      <div class="hdr-pill">{clean_date} &middot; {stadium_clean} ({wx_pill})</div>
     </div>
     <div class="match-row">
       <div class="team-box">
         <div class="badge" style="background:{aw_col};">{html.escape(aw)}</div>
         <div>
           <div class="tname">{html.escape(aw_name)}</div>
-          <div class="trec">Away &middot; Off Grade {int(pkt['away_off_grade'])} &middot; Def Grade {int(pkt['away_def_grade'])}</div>
+          <div class="grade-row">
+            <span>OFF {aw_off_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{aw_off_g}%;background:#EF4444;"></span></span>
+            <span>DEF {aw_def_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{aw_def_g}%;background:#93C5FD;"></span></span>
+          </div>
         </div>
       </div>
       <div class="vs">AT</div>
       <div class="team-box">
         <div>
           <div class="tname" style="text-align:right;">{html.escape(hm_name)}</div>
-          <div class="trec" style="text-align:right;">Home &middot; Off Grade {int(pkt['home_off_grade'])} &middot; Def Grade {int(pkt['home_def_grade'])}</div>
+          <div class="grade-row" style="justify-content:flex-end;">
+            <span>OFF {hm_off_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{hm_off_g}%;background:#EF4444;"></span></span>
+            <span>DEF {hm_def_g}</span><span class="gbar-wrap"><span class="gbar-fill" style="width:{hm_def_g}%;background:#93C5FD;"></span></span>
+          </div>
         </div>
         <div class="badge" style="background:{hm_col};">{html.escape(hm)}</div>
       </div>
@@ -1978,82 +2159,117 @@ def render_option_b_glance_html(
   </div>
 
   <div class="grid-2">
-    <div class="card card-health">
-      <div class="ctitle">
-        <span>Wednesday Health &amp; Active Payroll</span>
-        <span class="pill" style="background:{risk_bg};color:{risk_fg};border-color:{risk_fg};">{html.escape(risk_badge)} &middot; {cs}/100 Swing Risk</span>
+    <div class="card">
+      <div class="ribbon rib-navy">
+        <span class="rib-title">Wednesday Health &amp; Active Cap</span>
+        <span class="rib-pill" style="background:#C81E2B;color:#FFFFFF;border:1px solid rgba(255,255,255,0.28);">{html.escape(risk_badge)} &middot; {cs}/100 Swing Risk</span>
       </div>
-      <div class="cap-row">
-        <div class="cap-chip">
-          <div class="cap-num" style="color:{aw_col};">{float(ap['on_field_pct']):.0f}%</div>
-          <div class="cap-sub">{html.escape(aw)} Active Cap Healthy</div>
-        </div>
-        <div class="cap-chip">
-          <div class="cap-num" style="color:{hm_col};">{float(hp['on_field_pct']):.0f}%</div>
-          <div class="cap-sub">{html.escape(hm)} Active Cap Healthy</div>
-        </div>
-      </div>
-      <div class="inj-split">
-        <div>
-          <div class="inj-col-h" style="color:{aw_col};">{html.escape(aw)} Key Absences</div>
-          <ul class="inj-ul">{aw_inj_html}</ul>
-        </div>
-        <div>
-          <div class="inj-col-h" style="color:{hm_col};">{html.escape(hm)} Key Absences</div>
-          <ul class="inj-ul">{hm_inj_html}</ul>
+      <div class="card-body">
+        {donuts_svg}
+        <div class="inj-split">
+          <div>
+            <div class="inj-col-h" style="color:{aw_col};">{html.escape(aw)} Key Absences</div>
+            <ul class="inj-ul">{aw_inj_html}</ul>
+          </div>
+          <div>
+            <div class="inj-col-h" style="color:{hm_col};">{html.escape(hm)} Key Absences</div>
+            <ul class="inj-ul">{hm_inj_html}</ul>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="card card-rhythm">
-      <div class="ctitle">
-        <span>Usage, Tempo &amp; Trench Rhythm</span>
-        <span class="pill">{html.escape(vol_label)}</span>
+    <div class="card">
+      <div class="ribbon rib-navy">
+        <span class="rib-title">Game Flow, Tempo &amp; Pressure</span>
+        <span class="rib-pill" style="background:rgba(255,255,255,0.14);color:#F8FAFC;border:1px solid rgba(255,255,255,0.3);">{html.escape(vol_label)}</span>
       </div>
-      <div class="metric-row">
-        <span class="m-lbl">Pass Call Tilt ({html.escape(aw)} vs. {html.escape(hm)})</span>
-        <span class="m-val">{aw_pass_pct}% vs. {hm_pass_pct}%</span>
-      </div>
-      <div class="metric-row">
-        <span class="m-lbl">Pocket Pressure ({html.escape(aw)} / {html.escape(hm)})</span>
-        <span class="m-val">{aw_press_disp} (#{int(aw_pr['press_rank'])}) / {hm_press_disp} (#{int(hm_pr['press_rank'])})</span>
-      </div>
-      <div class="metric-row">
-        <span class="m-lbl">First Half vs. Second Half Tempo</span>
-        <span class="m-val">{h1_pct}% H1 vs. {h2_pct}% H2 scoring split</span>
-      </div>
-      <div class="metric-row" style="margin-bottom:0;">
-        <span class="m-lbl">Peak Quarter &amp; Venue</span>
-        <span class="m-val">{q_labels[hot_idx]} Peak Tempo &middot; {stadium_clean}</span>
+      <div class="card-body">
+        <div class="duel-box">
+          <div class="duel-top">
+            <span>Pass Call Tilt</span>
+            <span><b style="color:{aw_col};">{html.escape(aw)} {aw_pass_pct}%</b> vs <b style="color:{hm_col};">{html.escape(hm)} {hm_pass_pct}%</b></span>
+          </div>
+          <div class="duel-bar">
+            <div style="width:{aw_pass_pct * 100 // max(aw_pass_pct + hm_pass_pct, 1)}%;background:{aw_col};border-radius:99px 0 0 99px;"></div>
+            <div style="flex:1;background:{hm_col};border-radius:0 99px 99px 0;"></div>
+          </div>
+        </div>
+        <div class="duel-box">
+          <div class="duel-top">
+            <span>Pocket Pressure Rate</span>
+            <span><b style="color:{aw_col};">{aw_press_val:.1f}% (#{int(aw_pr['press_rank'])})</b> vs <b style="color:{hm_col};">{hm_press_val:.1f}% (#{int(hm_pr['press_rank'])})</b></span>
+          </div>
+          <div class="duel-bar">
+            <div style="width:{int(round(aw_press_val * 100 / max(aw_press_val + hm_press_val, 1)))}%;background:{aw_col};border-radius:99px 0 0 99px;"></div>
+            <div style="flex:1;background:{hm_col};border-radius:0 99px 99px 0;"></div>
+          </div>
+        </div>
+        <div class="q-box">
+          <div class="q-hdr">
+            <span>Quarter Tempo Share ({q_labels[hot_idx]} Peak)</span>
+            <span class="split-tag">{h1_pct}% H1 / {h2_pct}% H2 Split</span>
+          </div>
+          {q_svg}
+        </div>
       </div>
     </div>
   </div>
 
   <div class="grid-3">
-    <div class="glance g-amber">
-      <div class="g-h">Trench &amp; Run Lane</div>
-      <div class="g-big">{html.escape(aw)} {html.escape(aw_gap_lbl)} / {html.escape(hm)} {html.escape(hm_gap_lbl)}</div>
-      <div class="g-body">
-        <b>{html.escape(aw)}</b> best run gap yields {float(aw_best_tr.get('off_ypc') or 4.2):.1f} y/c against #{int(aw_best_tr.get('def_rank') or 16)} front.<br/>
-        <b>{html.escape(hm)}</b> best run gap yields {float(hm_best_tr.get('off_ypc') or 4.2):.1f} y/c against #{int(hm_best_tr.get('def_rank') or 16)} front.
+    <div class="glance">
+      <div class="ribbon rib-red"><span class="rib-title">Trench &amp; Run Lanes</span></div>
+      <div class="g-body-wrap">
+        <div>
+          <div class="g-big" style="font-size:13px;">{html.escape(aw)} {html.escape(aw_gap_lbl)} / {html.escape(hm)} {html.escape(hm_gap_lbl)}</div>
+          {trench_svg}
+        </div>
+        <div class="g-body">
+          <b style="color:{aw_col};">{html.escape(aw)}:</b> {float(aw_best_tr.get('off_ypc') or 4.2):.1f} y/c vs #{int(aw_best_tr.get('def_rank') or 16)} front.<br/>
+          <b style="color:{hm_col};">{html.escape(hm)}:</b> {float(hm_best_tr.get('off_ypc') or 4.2):.1f} y/c vs #{int(hm_best_tr.get('def_rank') or 16)} front.
+        </div>
       </div>
     </div>
 
-    <div class="glance g-indigo">
-      <div class="g-h">Active Receivers &amp; Separation</div>
-      <div class="g-big">{html.escape(aw_pr['wr_name'])} &amp; {html.escape(hm_pr['wr_name'])}</div>
-      <div class="g-body">
-        <b>{html.escape(aw_pr['wr_name'])}</b> creates {float(aw_pr['wr_sep']):.1f}y cushion at target.<br/>
-        <b>{html.escape(hm_pr['wr_name'])}</b> creates {float(hm_pr['wr_sep']):.1f}y cushion (active WR1 check passed).
+    <div class="glance">
+      <div class="ribbon rib-red"><span class="rib-title">Receiver Separation</span></div>
+      <div class="g-body-wrap">
+        <div>
+          <div class="g-big" style="font-size:13px;">{html.escape(aw_pr['wr_name'])} &amp; {html.escape(hm_pr['wr_name'])}</div>
+          {cushion_svg}
+        </div>
+        <div class="g-body">
+          Yards of separation at target throw vs 2.8y NFL average (active WR1 check verified).
+        </div>
       </div>
     </div>
 
-    <div class="glance g-emerald">
-      <div class="g-h">Turnover Luck &amp; Clock IQ</div>
-      <div class="g-big">Luck Gap: {html.escape(aw)} {aw_luck_gap:+d} / {html.escape(hm)} {hm_luck_gap:+d}</div>
-      <div class="g-body">
-        Close interceptions dropped vs. caught often normalize week-over-week.<br/>
-        Two-minute Clock IQ: <b>{html.escape(aw)} {int(he['away_clock']['iq'])}</b> vs. <b>{html.escape(hm)} {int(he['home_clock']['iq'])}</b>.
+    <div class="glance">
+      <div class="ribbon rib-red"><span class="rib-title">Turnover Luck &amp; Clock IQ</span></div>
+      <div class="g-body-wrap">
+        <div>
+          <div class="luck-row">
+            <div class="luck-pill">
+              <div class="luck-num">{aw_luck_gap:+d}</div>
+              <div class="luck-lbl">{html.escape(aw)} Luck Gap</div>
+            </div>
+            <div class="luck-pill">
+              <div class="luck-num">{hm_luck_gap:+d}</div>
+              <div class="luck-lbl">{html.escape(hm)} Luck Gap</div>
+            </div>
+          </div>
+          <div class="iq-row">
+            <div style="display:flex;justify-content:space-between;"><span>{html.escape(aw)} 2-Min Clock IQ</span><span>{aw_iq}/100</span></div>
+            <div class="iq-bar-bg"><div style="width:{aw_iq}%;height:100%;background:{aw_col};"></div></div>
+          </div>
+          <div class="iq-row">
+            <div style="display:flex;justify-content:space-between;"><span>{html.escape(hm)} 2-Min Clock IQ</span><span>{hm_iq}/100</span></div>
+            <div class="iq-bar-bg"><div style="width:{hm_iq}%;height:100%;background:{hm_col};"></div></div>
+          </div>
+        </div>
+        <div class="g-body" style="font-size:10px;color:#475569;">
+          Close picks dropped vs caught tend to swing back next game.
+        </div>
       </div>
     </div>
   </div>
