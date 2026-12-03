@@ -27,6 +27,7 @@ import {
   ACTIVE_PRE_KICKOFF_PROMO_CODE,
   FREE_WAR_ROOM_WHOP_URL,
 } from "@/lib/conversion/week12-primetime-config";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 export const dynamic = "force-dynamic";
 
@@ -178,6 +179,18 @@ export default async function PicksPage(): Promise<JSX.Element> {
             verification script live at /record.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
+            <TrackedCheckoutLink
+              href="/packages?utm_source=site-picks&utm_medium=internal&utm_campaign=sticky-upsell"
+              surface="picks_sticky_strip"
+              packageSlug="sunday-full-slate-pack"
+              packageName="Sunday Credit-Back Slate"
+              plan="credit-back"
+              price={39}
+              ctaLabel="picks_sticky_packages_cta"
+              className="inline-flex min-h-11 items-center justify-center bg-plasma px-5 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink transition-opacity hover:opacity-90"
+            >
+              Unlock Member Packs -&gt;
+            </TrackedCheckoutLink>
             <Link href="/record" className="btn btn-ghost min-h-11">
               Verify the record
             </Link>

@@ -1049,7 +1049,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
   @page {{ size: 8.5in 11in; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    background: {PAPER};
+    background: #EEF2F7;
     color: {INK};
     font-family: 'Segoe UI', 'Calibri', system-ui, -apple-system, sans-serif;
     -webkit-print-color-adjust: exact;
@@ -1059,7 +1059,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     width: 816px;
     height: 1056px;
     overflow: hidden;
-    background: {PAPER};
+    background: #EEF2F7;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1074,7 +1074,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
   .crown {{
     background: #090C12;
     color: #F3F4F6;
-    padding: 8px 26px 9px;
+    padding: 7px 20px 8px;
     border-bottom: 1px solid #1F2430;
   }}
   .crown-top {{
@@ -1159,27 +1159,28 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     white-space: nowrap;
   }}
 
-  /* Airy Gallery-White Body */
+  /* Calm Separated Card Canvas */
   .sheet-body {{
     flex: 1;
-    padding: 6px 26px 5px;
+    padding: 5px 20px 4px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 4px;
     min-height: 0;
   }}
 
   /* 5-Second Read Banner */
   .lead-banner {{
-    background: {SURFACE};
-    border: 1px solid {HAIR};
+    background: #FFFDF9;
+    border: 1px solid #D9E2EC;
     border-left: 4px solid {aw_col};
-    border-radius: 5px;
-    padding: 6px 11px;
+    border-radius: 7px;
+    padding: 4px 10px;
   }}
   .lead-text {{
     font-size: 12.1px;
-    line-height: 1.32;
+    line-height: 1.3;
     color: {INK};
     font-weight: 500;
   }}
@@ -1193,30 +1194,48 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     margin-right: 7px;
   }}
 
-  /* Band 1: Open 3-Column Executive Strip (Hairline Dividers, Zero Box Clutter) */
+  /* Floating Card Primitives & Soft Zone Shading */
   .kpi-strip {{
     display: grid;
-    grid-template-columns: 1.06fr 1.08fr 1.02fr;
-    border-top: 1px solid {HAIR};
-    border-bottom: 1px solid {HAIR};
-    padding: 6px 0;
+    grid-template-columns: 1.05fr 1.08fr 1.03fr;
+    gap: 7px;
   }}
-  .strip-col {{
-    padding: 0 11px;
+  .strip-col, .col-left, .col-right {{
+    background: #FFFFFF;
+    border: 1px solid #D8E0EB;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }}
+  .card-bar {{
+    padding: 3px 9px;
+    border-bottom: 1px solid #E6ECF4;
+    background: #F6F8FB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+  }}
+  .card-bar.tint-amber {{ background: #FFF8EB; border-bottom-color: #F4E4C3; }}
+  .card-bar.tint-slate {{ background: #F2F6FC; border-bottom-color: #DCE5F2; }}
+  .card-bar.tint-sky {{ background: #EFF7FF; border-bottom-color: #D2E6FA; }}
+  .card-bar.tint-green {{ background: #ECF8F1; border-bottom-color: #CDEBD8; }}
+  .card-bar.tint-indigo {{ background: #EEF3FE; border-bottom-color: #D3E0FB; }}
+  .card-pad {{
+    padding: 3px 9px 4px;
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
-  .strip-col:first-child {{ padding-left: 0; }}
-  .strip-col:last-child {{ padding-right: 0; }}
-  .strip-col + .strip-col {{ border-left: 1px solid {HAIR}; }}
 
   .v-head {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 5px;
-    margin-bottom: 2px;
   }}
   .v-ttl {{
     font-size: 11.4px;
@@ -1228,7 +1247,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
   }}
   .kpi-pair {{ display: flex; align-items: center; gap: 5px; flex-shrink: 0; }}
   .v-kpi {{
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 800;
     color: {INK};
     font-variant-numeric: tabular-nums;
@@ -1244,7 +1263,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
   }}
   .v-key {{
     font-size: 11.1px;
-    line-height: 1.3;
+    line-height: 1.28;
     color: {SLATE};
   }}
   .v-key b {{ color: {INK}; }}
@@ -1252,17 +1271,17 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 3px 0;
+    margin: 2px 0;
   }}
   .crowd-lbl {{
-    font-size: 12.8px;
+    font-size: 12.6px;
     font-weight: 800;
     color: {INK};
-    line-height: 1.18;
+    line-height: 1.16;
   }}
   .wx-pill {{
-    background: {SURFACE};
-    border: 1px solid {HAIR};
+    background: #F4F8FD;
+    border: 1px solid #D6E4F5;
     border-radius: 4px;
     padding: 3px 8px;
     font-size: 11.2px;
@@ -1271,15 +1290,12 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     margin-top: 2px;
   }}
 
-  /* Band 2 & Band 3: Editorial 2-Column Sections Separated by Crisp Center Divider */
+  /* Band 2 & Band 3: Separate Floating 2-Column Chart & Field Cards */
   .charts-row, .field-row {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-bottom: 1px solid {HAIR};
-    padding-bottom: 4px;
+    gap: 7px;
   }}
-  .col-left {{ padding-right: 14px; }}
-  .col-right {{ padding-left: 14px; border-left: 1px solid {HAIR}; }}
 
   .legend-pills {{
     display: flex;
@@ -1295,7 +1311,7 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     grid-template-columns: 38px 1fr 142px;
     align-items: center;
     gap: 8px;
-    margin-top: 3px;
+    margin-top: 2px;
     font-size: 11.2px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -1303,10 +1319,10 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
   .rz-track {{ height: 8.5px; background: #ECEFF4; border-radius: 999px; overflow: hidden; }}
   .rz-fill {{ height: 100%; border-radius: 999px; }}
   .qb-line {{
-    font-size: 11.3px;
-    line-height: 1.35;
+    font-size: 11.2px;
+    line-height: 1.32;
     color: {SLATE};
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     font-variant-numeric: tabular-nums;
   }}
   .qb-line b {{ color: {INK}; }}
@@ -1318,17 +1334,18 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
     border-radius: 4px;
   }}
 
-  /* Band 4: Crisp Top-Accent 2x2 Action Cards */
-  .angles-box {{ padding-top: 1px; }}
+  /* Band 4: Soft Pastel-Tinted 2x2 Action Cards */
+  .angles-box {{ padding-top: 0; }}
   .sec-bar {{
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
+    padding: 0 2px;
   }}
   .sec-title {{
     font-family: 'Bahnschrift SemiCondensed', 'Bahnschrift', 'Segoe UI', sans-serif;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     color: {INK};
     text-transform: uppercase;
@@ -1338,25 +1355,28 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
   .angles-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px 12px;
+    gap: 5px 8px;
   }}
   .ang-card {{
-    background: {SURFACE};
-    border: 1px solid {HAIR};
+    background: #FFFFFF;
+    border: 1px solid #D8E0EB;
     border-top: 3px solid {aw_col};
-    border-radius: 5px;
-    padding: 5px 10px;
+    border-radius: 7px;
+    padding: 3px 9px 4px;
   }}
-  .ang-card.alt {{ border-top-color: {hm_col}; }}
-  .ang-h {{ font-size: 12.1px; font-weight: 800; color: {INK}; margin-bottom: 2px; }}
-  .ang-p {{ font-size: 11.3px; line-height: 1.3; color: {SLATE}; }}
+  .ang-q1 {{ background: #F2F7FF; border-color: #D0E1FC; border-top-color: #2563EB; }}
+  .ang-prop {{ background: #FFF9EE; border-color: #F6E0B5; border-top-color: #D97706; }}
+  .ang-alt {{ background: #F0FAF4; border-color: #C6EAD4; border-top-color: #16A34A; }}
+  .ang-cash {{ background: #F6F3FF; border-color: #DDD2FE; border-top-color: #7C3AED; }}
+  .ang-h {{ font-size: 12px; font-weight: 800; color: {INK}; margin-bottom: 2px; }}
+  .ang-p {{ font-size: 11.2px; line-height: 1.28; color: {SLATE}; }}
   .ang-p b {{ color: {INK}; }}
 
   /* Bottom Conversion Footer */
   .cta-obsidian {{
     background: #090C12;
     border-top: 3px solid {hm_col};
-    padding: 5px 26px 5px;
+    padding: 5px 20px 5px;
     color: #F3F4F6;
   }}
   .cta-row {{ display: flex; justify-content: space-between; align-items: center; gap: 14px; }}
@@ -1448,91 +1468,105 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
 
     <div class="kpi-strip">
       <div class="strip-col">
-        <div class="v-head">
+        <div class="card-bar tint-amber">
           <span class="v-ttl">Surprise Risk</span>
           <span class="kpi-pair"><span class="whoop-pill" style="background:{risk_bg};color:{risk_fg}">{risk_badge}</span><span class="v-kpi">{cs}/100</span></span>
         </div>
-        {gauge_svg}
-        <div class="v-key"><b>0 = predictable</b> &middot; 100 = wild swing risk from weather, turnovers, or injuries.</div>
+        <div class="card-pad">
+          {gauge_svg}
+          <div class="v-key"><b>0 = predictable</b> &middot; 100 = wild swing risk from weather, turnovers, or injuries.</div>
+        </div>
       </div>
 
       <div class="strip-col">
-        <div class="v-head">
+        <div class="card-bar tint-slate">
           <span class="v-ttl">Healthy Roster Value</span>
           <span class="v-key">Cap on field</span>
         </div>
-        {donuts_svg}
-        <div class="v-key"><b>{html.escape(aw)} Out:</b> {html.escape(aw_inj)}<br/><b>{html.escape(hm)} Out:</b> {html.escape(hm_inj)}</div>
+        <div class="card-pad">
+          {donuts_svg}
+          <div class="v-key"><b>{html.escape(aw)} Out:</b> {html.escape(aw_inj)}<br/><b>{html.escape(hm)} Out:</b> {html.escape(hm_inj)}</div>
+        </div>
       </div>
 
       <div class="strip-col">
-        <div class="v-head">
+        <div class="card-bar tint-sky">
           <span class="v-ttl">Crowd &amp; Weather</span>
         </div>
-        <div class="crowd-wrap">
-          {sound_svg}
-          <div>
-            <div class="crowd-lbl">{html.escape(crowd_label)}</div>
-            <div class="v-key">{crowd_note}</div>
+        <div class="card-pad">
+          <div class="crowd-wrap">
+            {sound_svg}
+            <div>
+              <div class="crowd-lbl">{html.escape(crowd_label)}</div>
+              <div class="v-key">{crowd_note}</div>
+            </div>
           </div>
+          <div class="wx-pill">{wx_pill}</div>
+          <div class="v-key" style="margin-top:2px">{wx_twin_line}</div>
         </div>
-        <div class="wx-pill">{wx_pill}</div>
-        <div class="v-key" style="margin-top:2px">{wx_twin_line}</div>
       </div>
     </div>
 
     <div class="charts-row">
       <div class="col-left">
-        <div class="v-head">
+        <div class="card-bar">
           <span class="v-ttl">Team Ratings vs. NFL Average</span>
           <span class="legend-pills"><span class="lg-aw">&#9632; {html.escape(aw)}</span><span class="lg-hm">&#9632; {html.escape(hm)}</span></span>
         </div>
-        <div class="v-key" style="margin-bottom:3px"><b>50 = NFL avg</b> &middot; 75+ = playoff level &middot; 85+ = elite top-5 (Clock IQ = final 2 mins).</div>
-        {mirror_svg}
+        <div class="card-pad">
+          <div class="v-key" style="margin-bottom:2px"><b>50 = NFL avg</b> &middot; 75+ = playoff level &middot; 85+ = elite top-5 (Clock IQ = final 2 mins).</div>
+          {mirror_svg}
+        </div>
       </div>
 
       <div class="col-right">
-        <div class="v-head">
+        <div class="card-bar">
           <span class="v-ttl">Scoring Rhythm by Quarter</span>
           <span class="legend-pills"><span class="lg-aw">&#9632; {html.escape(aw)}</span><span class="lg-hm">&#9632; {html.escape(hm)}</span></span>
         </div>
-        {q_svg}
-        <div class="v-key"><b>First half avg: {h1_pts:.1f} pts</b> &middot; Second half avg: {h2_pts:.1f} pts ({q_labels[hot_idx]} peaks at {q_comb_peak:.1f})</div>
+        <div class="card-pad">
+          {q_svg}
+          <div class="v-key"><b>First half avg: {h1_pts:.1f} pts</b> &middot; Second half avg: {h2_pts:.1f} pts ({q_labels[hot_idx]} peaks at {q_comb_peak:.1f})</div>
+        </div>
       </div>
     </div>
 
     <div class="field-row">
       <div class="col-left">
-        <div class="v-head">
+        <div class="card-bar tint-green">
           <span class="v-ttl">Run-Game Gaps &amp; Inside the 20</span>
         </div>
-        <div class="v-key" style="margin-bottom:2px">Arrows mark where each run game targets the softest run-defense lane.</div>
-        {scrimmage_svg}
-        <div class="v-key" style="margin-top:2px"><b>Inside-20 TD Rate</b> (TDs instead of field goals) &amp; 3rd Downs:</div>
-        <div class="rz-bar-row">
-          <b style="color:{aw_col}">{html.escape(aw)}</b>
-          <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, aw_rz_val):.1f}%;background:{aw_col}"></div></div>
-          <span><b>{html.escape(str(aw_rz['atk_val']))}</b> ({ordinal(int(aw_rz['atk_rank']))}) &middot; {html.escape(str(aw_3d['atk_val']))} 3D</span>
-        </div>
-        <div class="rz-bar-row">
-          <b style="color:{hm_col}">{html.escape(hm)}</b>
-          <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, hm_rz_val):.1f}%;background:{hm_col}"></div></div>
-          <span><b>{html.escape(str(hm_rz['atk_val']))}</b> ({ordinal(int(hm_rz['atk_rank']))}) &middot; {html.escape(str(hm_3d['atk_val']))} 3D</span>
+        <div class="card-pad">
+          <div class="v-key" style="margin-bottom:1px">Arrows mark where each run game targets the softest run-defense lane.</div>
+          {scrimmage_svg}
+          <div class="v-key" style="margin-top:2px"><b>Inside-20 TD Rate</b> (TDs instead of field goals) &amp; 3rd Downs:</div>
+          <div class="rz-bar-row">
+            <b style="color:{aw_col}">{html.escape(aw)}</b>
+            <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, aw_rz_val):.1f}%;background:{aw_col}"></div></div>
+            <span><b>{html.escape(str(aw_rz['atk_val']))}</b> ({ordinal(int(aw_rz['atk_rank']))}) &middot; {html.escape(str(aw_3d['atk_val']))} 3D</span>
+          </div>
+          <div class="rz-bar-row">
+            <b style="color:{hm_col}">{html.escape(hm)}</b>
+            <div class="rz-track"><div class="rz-fill" style="width:{min(100.0, hm_rz_val):.1f}%;background:{hm_col}"></div></div>
+            <span><b>{html.escape(str(hm_rz['atk_val']))}</b> ({ordinal(int(hm_rz['atk_rank']))}) &middot; {html.escape(str(hm_3d['atk_val']))} 3D</span>
+          </div>
         </div>
       </div>
 
       <div class="col-right">
-        <div class="v-head">
+        <div class="card-bar tint-indigo">
           <span class="v-ttl">Pass Rush, Receiver Cushion &amp; Luck</span>
         </div>
-        <div>
-          <div class="qb-line"><b style="color:{aw_col}">{html.escape(aw_pr['qb_name'])} ({html.escape(aw)}):</b> <span class="blitz-pill" style="background:{aw_bp_bg};color:{aw_bp_fg}">{aw_pr['qb_blitz_grade']}/100 vs blitz</span> &middot; {aw_pr['off_sack_pct']}% sacks ({ordinal(aw_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(hm)} {ordinal(hm_rush_rk)} rush ({hm_rush_pct:.1f}%)</b></div>
-          <div class="qb-line"><b style="color:{hm_col}">{html.escape(hm_pr['qb_name'])} ({html.escape(hm)}):</b> <span class="blitz-pill" style="background:{hm_bp_bg};color:{hm_bp_fg}">{hm_pr['qb_blitz_grade']}/100 vs blitz</span> &middot; {hm_pr['off_sack_pct']}% sacks ({ordinal(hm_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(aw)} {ordinal(aw_rush_rk)} rush ({aw_rush_pct:.1f}%)</b></div>
+        <div class="card-pad">
+          <div>
+            <div class="qb-line"><b style="color:{aw_col}">{html.escape(aw_pr['qb_name'])} ({html.escape(aw)}):</b> <span class="blitz-pill" style="background:{aw_bp_bg};color:{aw_bp_fg}">{aw_pr['qb_blitz_grade']}/100 vs blitz</span> &middot; {aw_pr['off_sack_pct']}% sacks ({ordinal(aw_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(hm)} {ordinal(hm_rush_rk)} rush ({hm_rush_pct:.1f}%)</b></div>
+            <div class="qb-line"><b style="color:{hm_col}">{html.escape(hm_pr['qb_name'])} ({html.escape(hm)}):</b> <span class="blitz-pill" style="background:{hm_bp_bg};color:{hm_bp_fg}">{hm_pr['qb_blitz_grade']}/100 vs blitz</span> &middot; {hm_pr['off_sack_pct']}% sacks ({ordinal(hm_pr['off_sack_rank'])}) &middot; faces <b>{html.escape(aw)} {ordinal(aw_rush_rk)} rush ({aw_rush_pct:.1f}%)</b></div>
+          </div>
+          <div class="v-key" style="margin-top:1px"><b>Receiver Cushion</b> (yards from nearest defender on catches; ~2.8 is NFL avg):</div>
+          {cushion_svg}
+          <div class="v-key"><b>Turnover Luck Gap</b> (solid = Actual INTs &middot; ring = Almost-Picked passes; drops {lk['away_drop_pct']}% / {lk['home_drop_pct']}%):</div>
+          {luck_svg}
         </div>
-        <div class="v-key" style="margin-top:2px"><b>Receiver Cushion</b> (yards from nearest defender on catches; ~2.8 is NFL avg):</div>
-        {cushion_svg}
-        <div class="v-key"><b>Turnover Luck Gap</b> (solid = Actual INTs &middot; ring = Almost-Picked passes; drops {lk['away_drop_pct']}% / {lk['home_drop_pct']}%):</div>
-        {luck_svg}
       </div>
     </div>
 
@@ -1542,19 +1576,19 @@ def render_redline_html(pkt: dict[str, Any], *, with_qr: bool = True) -> str:
         <div class="sec-sub">Better ways to bet quarters, player stats, alternate cushions, and early cashouts</div>
       </div>
       <div class="angles-grid">
-        <div class="ang-card">
+        <div class="ang-card ang-q1">
           <div class="ang-h">1st Quarter &amp; 1st Half</div>
           <div class="ang-p">{p1q_text}</div>
         </div>
-        <div class="ang-card alt">
+        <div class="ang-card ang-prop">
           <div class="ang-h">Player Stats (Props)</div>
           <div class="ang-p">{prop_text}</div>
         </div>
-        <div class="ang-card">
+        <div class="ang-card ang-alt">
           <div class="ang-h">Safer Alternate Numbers</div>
           <div class="ang-p">{alt_text}</div>
         </div>
-        <div class="ang-card alt">
+        <div class="ang-card ang-cash">
           <div class="ang-h">Taking Early Cashouts</div>
           <div class="ang-p">{cash_text}</div>
         </div>
