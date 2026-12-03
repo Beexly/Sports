@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: nba-pinnacle-487-paper-loop
@@ -56,10 +57,29 @@ jobs:
         if: steps.sleep_guard.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
-          pip install numpy requests
+          pip install numpy requests "psycopg[binary]"
+
+      - name: Download Recent NBA Pinnacle 487 Capture Artifacts
+        if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '25 7 * * *' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'settle' || inputs.mode == 'gate-check')))
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          mkdir -p data/engine/nba/artifacts brain/feeds
+          RUN_IDS="$(gh run list --workflow nba-pinnacle-487-paper-loop.yml --status success --limit 24 --json databaseId -q '.[].databaseId' 2>/dev/null || true)"
+          for RID in $RUN_IDS; do
+            DEST="data/engine/nba/artifacts/${RID}"
+            mkdir -p "$DEST"
+            gh run download "$RID" -n "nba-pinnacle-487-receipts-${RID}" -D "$DEST" 2>/dev/null || true
+            if [ -d "${DEST}/brain/feeds" ]; then
+              cp -rn "${DEST}/brain/feeds/"* brain/feeds/ 2>/dev/null || true
+            fi
+          done
 
       - name: Run NBA Pinnacle 487 Paper Loop
         if: steps.sleep_guard.outputs.skip != 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         shell: bash
         run: |
           set -euo pipefail

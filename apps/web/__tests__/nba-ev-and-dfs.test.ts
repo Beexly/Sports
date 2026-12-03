@@ -26,9 +26,11 @@ vi.mock("@/lib/pricing/tier-access", () => ({
 
 import {
   DISCRETE_DISPERSION_R,
+  GET as GET_EV,
   STAT_ALIASES,
   buildCorrelatedSlips,
   fetchLiveCrossBookBoard,
+  loadEvBoard,
   loadStage0NbaScratchedSet,
   normStat,
   sanitizeDiskPayload,
@@ -408,5 +410,150 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
     const mainText = mainHtml.replace(/<[^>]+>/g, " ");
     expect(mainText).not.toMatch(/\d+\s*%/);
     expect(pageSrc).not.toMatch(/[?&](?:ref|aff)=|draftkings\.com\/r\/|fanduel\.com\/r\/|prizepicks\.com|underdogfantasy\.com/i);
+  });
+
+  it("races live cross-book fetch in loadEvBoard without disk short-circuit and filters GET(?sport=NBA)", async () => {
+    const freshHeader = new Date(Date.now() - 60_000).toUTCString();
+    const futureTipoff = new Date(Date.now() + 3 * 3600_000).toISOString();
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/leagues/487/matchups")) {
+        return new Response(
+          JSON.stringify([
+            { id: 10, parentId: null, startTime: futureTipoff },
+            {
+              id: 501,
+              parentId: 10,
+              startTime: futureTipoff,
+              special: { category: "Player Props", description: "Nikola Jokic Total Steals" },
+              participants: [{ id: 1, name: "Over" }, { id: 2, name: "Under" }],
+            },
+          ]),
+          { status: 200, headers: { date: freshHeader } },
+        );
+      }
+      if (url.includes("/leagues/487/markets/straight")) {
+        return new Response(
+          JSON.stringify([
+            {
+              matchupId: 501,
+              type: "total",
+              isAlternate: false,
+              cutoffAt: futureTipoff,
+              prices: [
+                { participantId: 1, points: 1.5, price: -145 },
+                { participantId: 2, points: 1.5, price: 115 },
+              ],
+            },
+          ]),
+          { status: 200, headers: { date: freshHeader } },
+        );
+      }
+      if (url.includes("/leagues/1456/matchups")) {
+        return new Response(
+          JSON.stringify([
+            { id: 20, parentId: null, startTime: futureTipoff },
+            {
+              id: 601,
+              parentId: 20,
+              startTime: futureTipoff,
+              special: { category: "Player Props", description: "Connor McDavid Total Shots on Goal" },
+              participants: [{ id: 1, name: "Over" }, { id: 2, name: "Under" }],
+            },
+          ]),
+          { status: 200, headers: { date: freshHeader } },
+        );
+      }
+      if (url.includes("/leagues/1456/markets/straight")) {
+        return new Response(
+          JSON.stringify([
+            {
+              matchupId: 601,
+              type: "total",
+              isAlternate: false,
+              cutoffAt: futureTipoff,
+              prices: [
+                { participantId: 1, points: 3.5, price: -145 },
+                { participantId: 2, points: 3.5, price: 115 },
+              ],
+            },
+          ]),
+          { status: 200, headers: { date: freshHeader } },
+        );
+      }
+      const { hostname } = new URL(url);
+      if (hostname === "guest.api.arcadia.pinnacle.com") {
+        return new Response("[]", { status: 200, headers: { date: freshHeader } });
+      }
+      if (hostname === "partner-api.prizepicks.com") {
+        return new Response(
+          JSON.stringify({
+            data: [
+              {
+                attributes: {
+                  odds_type: "standard",
+                  stat_type: "Steals",
+                  line_score: 1.5,
+                  start_time: futureTipoff,
+                  status: "pre_game",
+                },
+                relationships: { new_player: { data: { id: "pp_jok" } }, league: { data: { id: "7" } } },
+              },
+              {
+                attributes: {
+                  odds_type: "standard",
+                  stat_type: "Shots On Goal",
+                  line_score: 3.5,
+                  start_time: futureTipoff,
+                  status: "pre_game",
+                },
+                relationships: { new_player: { data: { id: "pp_mcd" } }, league: { data: { id: "8" } } },
+              },
+            ],
+            included: [
+              { type: "new_player", id: "pp_jok", attributes: { display_name: "Nikola Jokic", team: "DEN" } },
+              { type: "new_player", id: "pp_mcd", attributes: { display_name: "Connor McDavid", team: "EDM" } },
+            ],
+          }),
+          { status: 200, headers: { date: freshHeader } },
+        );
+      }
+      return new Response(JSON.stringify({ over_under_lines: [] }), {
+        status: 200,
+        headers: { date: freshHeader },
+      });
+    });
+
+    vi.stubGlobal("fetch", fetchMock);
+    const board = await loadEvBoard(new Set());
+    expect(board.source).toBe("live");
+    expect(board.edges.some((e) => e.sport === "NBA")).toBe(true);
+    expect(board.edges.some((e) => e.sport === "NHL")).toBe(true);
+
+    // Calling GET() with no args still returns all sports
+    const allRes = await GET_EV();
+    expect(allRes.status).toBe(200);
+    const allJson = (await allRes.json()) as {
+      counts: { total_edges: number; by_sport: Record<string, number> };
+      edges: EvOpportunityRow[];
+    };
+    expect(allJson.counts.by_sport.NBA).toBeGreaterThanOrEqual(1);
+    expect(allJson.counts.by_sport.NHL).toBeGreaterThanOrEqual(1);
+    expect(allJson.edges.length).toBeGreaterThanOrEqual(2);
+
+    // Calling GET(?sport=NBA) filters edges to NBA while preserving full by_sport counts
+    const nbaRes = await GET_EV(new Request("http://localhost:3000/api/ev?sport=NBA"));
+    expect(nbaRes.status).toBe(200);
+    const nbaJson = (await nbaRes.json()) as {
+      counts: { total_edges: number; by_sport: Record<string, number> };
+      edges: EvOpportunityRow[];
+      correlatedSlips: Array<{ sport: string }>;
+    };
+    expect(nbaJson.edges.length).toBeGreaterThanOrEqual(1);
+    expect(nbaJson.edges.every((e) => e.sport === "NBA")).toBe(true);
+    expect(nbaJson.counts.total_edges).toBe(nbaJson.edges.length);
+    expect(nbaJson.counts.by_sport.NHL).toBeGreaterThanOrEqual(1);
+    expect(nbaJson.correlatedSlips.every((s) => s.sport === "NBA")).toBe(true);
   });
 });

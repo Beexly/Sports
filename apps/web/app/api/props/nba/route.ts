@@ -27,6 +27,19 @@ export interface NbaPropDefensiveMatchup {
   readonly spotTag: string;
 }
 
+export interface NbaPropGameLogEntry {
+  readonly date: string;
+  readonly opponent: string;
+  readonly value: number;
+  readonly hit: boolean;
+}
+
+export interface NbaPropAltLine {
+  readonly line: number;
+  readonly overProb: number;
+  readonly underProb: number;
+}
+
 export interface NbaPropCheatsheetRow {
   readonly id: string;
   readonly gameId: string;
@@ -46,6 +59,9 @@ export interface NbaPropCheatsheetRow {
   readonly evPct: number;
   readonly l5HitRate: number | null;
   readonly l10HitRate: number | null;
+  readonly l5GameLogs: readonly NbaPropGameLogEntry[];
+  readonly l10GameLogs: readonly NbaPropGameLogEntry[];
+  readonly altLines: readonly NbaPropAltLine[];
   readonly sampleGames: number;
   readonly defensiveMatchup: NbaPropDefensiveMatchup;
   readonly conviction: number;
@@ -167,6 +183,28 @@ interface RawStage0Truth {
   readonly team_allowlists?: Readonly<Record<string, readonly string[]>>;
 }
 
+interface RawPlayerLogGame {
+  readonly game_date?: string;
+  readonly opponent?: string;
+  readonly PTS?: number;
+  readonly REB?: number;
+  readonly AST?: number;
+  readonly "3PM"?: number;
+  readonly PRA?: number;
+  readonly STL?: number;
+  readonly BLK?: number;
+}
+
+interface RawPlayerL10Entry {
+  readonly name?: string;
+  readonly team?: string;
+  readonly games?: readonly RawPlayerLogGame[];
+}
+
+interface RawPlayerL10File {
+  readonly players?: Readonly<Record<string, RawPlayerL10Entry>>;
+}
+
 function resolveRepoFile(relPath: string): string | null {
   const candidates = [
     path.resolve(process.cwd(), relPath),
@@ -224,6 +262,10 @@ function round1(val: number): number {
   return Math.round(val * 10) / 10;
 }
 
+function round4(val: number): number {
+  return Math.round(val * 10000) / 10000;
+}
+
 export function computeFairLine(muScaled: number | null | undefined): number | null {
   if (typeof muScaled === "number" && Number.isFinite(muScaled) && muScaled > 0) {
     return round1(muScaled);
@@ -237,6 +279,186 @@ export function computeHitRatePct(explicitRate: number | null | undefined): numb
     return Math.min(100, Math.max(0, Math.round(pct)));
   }
   return null;
+}
+
+const DEFAULT_MARKET_SIGMA: Readonly<Record<string, number>> = {
+  PTS: 6.5,
+  PRA: 9.0,
+  REB: 2.8,
+  AST: 2.4,
+  "3PM": 1.4,
+  STL: 0.9,
+  BLK: 0.8,
+};
+
+function normalCdf(z: number): number {
+  // Abramowitz & Stegun 7.1.26 erf approximation
+  const sign = z < 0 ? -1 : 1;
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * x);
+  const y =
+    1 -
+    (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+      0.254829592) *
+      t) *
+      Math.exp(-x * x);
+  return 0.5 * (1 + sign * y);
+}
+
+function negBinPmf(k: number, mu: number, r: number): number {
+  if (k < 0 || mu <= 0 || r <= 0) {
+    return k === 0 && mu <= 0 ? 1.0 : 0.0;
+  }
+  const p = r / (r + mu);
+  let logComb = 0;
+  for (let i = 0; i < k; i += 1) {
+    logComb += Math.log((r + i) / (i + 1));
+  }
+  return Math.exp(logComb + r * Math.log(p) + k * Math.log(1 - p));
+}
+
+function computeSampleStats(values: readonly number[]): {
+  mean: number;
+  variance: number;
+  sigma: number;
+} {
+  const n = values.length;
+  const mean = values.reduce((acc, v) => acc + v, 0) / n;
+  const sq = values.reduce((acc, v) => acc + (v - mean) * (v - mean), 0);
+  const variance = n > 1 ? sq / (n - 1) : 0;
+  const sigma = Math.max(0.75, Math.sqrt(Math.max(0, variance)));
+  return { mean, variance, sigma };
+}
+
+function survivalOverProb(
+  threshold: number,
+  mean: number,
+  variance: number,
+  sigma: number,
+  market: string,
+): number {
+  const useNegBin =
+    mean > 0 &&
+    variance > mean * 1.02 &&
+    market !== "PTS" &&
+    market !== "PRA";
+
+  if (useNegBin) {
+    const r = Math.min(50, Math.max(0.5, (mean * mean) / (variance - mean)));
+    const kFloor = Math.floor(threshold);
+    let pLe = 0;
+    for (let k = 0; k <= Math.max(0, kFloor); k += 1) {
+      pLe += negBinPmf(k, mean, r);
+    }
+    const pOver = Math.max(0.01, Math.min(0.99, 1 - pLe));
+    return pOver;
+  }
+
+  const z = (threshold - mean) / Math.max(0.75, sigma);
+  const pOver = 1 - normalCdf(z);
+  return Math.max(0.01, Math.min(0.99, pOver));
+}
+
+export function computeEmpiricalFairLine(
+  values: readonly number[],
+  market: string,
+): number | null {
+  if (values.length < 5) return null;
+  const { mean, variance, sigma } = computeSampleStats(values);
+  if (!Number.isFinite(mean) || mean <= 0) return null;
+
+  const useNegBin =
+    variance > mean * 1.02 &&
+    market !== "PTS" &&
+    market !== "PRA";
+
+  if (useNegBin) {
+    const r = Math.min(50, Math.max(0.5, (mean * mean) / (variance - mean)));
+    let cdf = 0;
+    const maxK = Math.max(20, Math.ceil(mean * 4 + 10));
+    for (let k = 0; k <= maxK; k += 1) {
+      const prevCdf = cdf;
+      cdf += negBinPmf(k, mean, r);
+      if (cdf >= 0.5) {
+        const span = Math.max(1e-6, cdf - prevCdf);
+        const frac = (0.5 - prevCdf) / span;
+        return round1(Math.max(0.5, k - 0.5 + frac));
+      }
+    }
+  }
+
+  // Normal survival median equals mean; keep positive floor for display
+  return round1(Math.max(0.5, mean + 0 * sigma));
+}
+
+export function computeAltLines(params: {
+  line: number;
+  market: string;
+  values: readonly number[];
+  fairLine: number | null;
+}): NbaPropAltLine[] {
+  const { line, market, values, fairLine } = params;
+  const offsets = [-2, -1, 0, 1, 2];
+  const seen = new Set<number>();
+  const targets: number[] = [];
+  for (const offset of offsets) {
+    const candidate = round1(Math.max(0.5, line + offset));
+    if (!seen.has(candidate)) {
+      seen.add(candidate);
+      targets.push(candidate);
+    }
+  }
+  targets.sort((a, b) => a - b);
+
+  const hasSample = values.length >= 5;
+  const stats = hasSample ? computeSampleStats(values) : null;
+  const fallbackMean = fairLine !== null && fairLine > 0 ? fairLine : line;
+  const fallbackSigma = DEFAULT_MARKET_SIGMA[market] ?? Math.max(1.5, line * 0.25);
+
+  return targets.map((altLine) => {
+    const rawOver =
+      stats !== null
+        ? survivalOverProb(altLine, stats.mean, stats.variance, stats.sigma, market)
+        : survivalOverProb(
+            altLine,
+            fallbackMean,
+            fallbackSigma * fallbackSigma,
+            fallbackSigma,
+            market,
+          );
+    const overProb = round4(rawOver);
+    const underProb = round4(1 - overProb);
+    return {
+      line: altLine,
+      overProb,
+      underProb,
+    };
+  });
+}
+
+function extractStatValue(game: RawPlayerLogGame, market: string): number | null {
+  switch (market) {
+    case "PTS":
+      return typeof game.PTS === "number" && Number.isFinite(game.PTS) ? game.PTS : null;
+    case "REB":
+      return typeof game.REB === "number" && Number.isFinite(game.REB) ? game.REB : null;
+    case "AST":
+      return typeof game.AST === "number" && Number.isFinite(game.AST) ? game.AST : null;
+    case "3PM":
+      return typeof game["3PM"] === "number" && Number.isFinite(game["3PM"]) ? game["3PM"] : null;
+    case "PRA":
+      return typeof game.PRA === "number" && Number.isFinite(game.PRA) ? game.PRA : null;
+    case "STL":
+      return typeof game.STL === "number" && Number.isFinite(game.STL) ? game.STL : null;
+    case "BLK":
+      return typeof game.BLK === "number" && Number.isFinite(game.BLK) ? game.BLK : null;
+    default:
+      return null;
+  }
+}
+
+export function isPropLineHit(value: number, line: number, side: "OVER" | "UNDER"): boolean {
+  return side === "OVER" ? value > line : value < line;
 }
 
 function buildStatusLabel(decision: string | undefined): {
@@ -319,6 +541,9 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
   );
   const stage0Truth = readJsonSafe<RawStage0Truth>("data/nba/stage0_truth_latest.json");
   const receipt360 = readJsonSafe<Raw360Receipt>("data/nba/nba_360_board_sample_receipt.json");
+  const l10LogsFile = readJsonSafe<RawPlayerL10File>("data/nba/nba_player_l10_logs.json");
+
+  const playerLogsMap = l10LogsFile?.players ?? {};
 
   const allowlists = stage0Truth?.team_allowlists ?? {};
   const playerTeamMap = new Map<string, Set<string>>();
@@ -387,9 +612,16 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
       const market = asciiClean(ev.prop_family.toUpperCase());
       const normPlayer = normalizePlayerKey(player);
       const enrich = offerEnrichMap.get(`${normPlayer}|${market}`);
+      const logEntry = playerLogsMap[normPlayer];
 
       // Resolve player's team between awayTeam and homeTeam
       let team = enrich?.team ? asciiClean(enrich.team) : "";
+      if (team !== awayTeam && team !== homeTeam && logEntry?.team) {
+        const logTeam = asciiClean(logEntry.team).toUpperCase();
+        if (logTeam === awayTeam || logTeam === homeTeam) {
+          team = logTeam;
+        }
+      }
       if (team !== awayTeam && team !== homeTeam) {
         const candidateTeams = playerTeamMap.get(normPlayer);
         if (candidateTeams?.has(homeTeam) && !candidateTeams.has(awayTeam)) {
@@ -412,7 +644,52 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
 
       const paceFactor = Number((ev.analytic_meta?.pace_ratio ?? 1.0).toFixed(2));
       const matchupFactor = Number((ev.analytic_meta?.matchup_ratio ?? 1.0).toFixed(2));
-      const sampleGames = ev.analytic_meta?.causal_games_n ?? 0;
+
+      const side = parseSide(ev.selection);
+      const line = Number(ev.line);
+      const edge = ev.edge ?? 0;
+
+      const rawGames = (logEntry?.games ?? []).slice(0, 10);
+      const l10GameLogs: NbaPropGameLogEntry[] = [];
+      for (const g of rawGames) {
+        const val = extractStatValue(g, market);
+        if (val === null) continue;
+        l10GameLogs.push({
+          date: asciiClean(g.game_date ?? ""),
+          opponent: asciiClean(g.opponent ?? "").toUpperCase(),
+          value: val,
+          hit: isPropLineHit(val, line, side),
+        });
+      }
+      // Display L5 oldest-to-newest left-to-right for the bar chart
+      const l5GameLogs = l10GameLogs.slice(0, 5).reverse();
+      const l10Values = l10GameLogs.map((g) => g.value);
+
+      const sampleGames = Math.max(ev.analytic_meta?.causal_games_n ?? 0, l10GameLogs.length);
+      const fairLine =
+        computeFairLine(enrich?.muScaled) ?? computeEmpiricalFairLine(l10Values, market);
+      const altLines = computeAltLines({
+        line,
+        market,
+        values: l10Values,
+        fairLine,
+      });
+
+      const computedL5 =
+        l10GameLogs.length >= 5
+          ? Math.round(
+              (l10GameLogs.slice(0, 5).filter((g) => g.hit).length / 5) * 100,
+            )
+          : null;
+      const computedL10 =
+        l10GameLogs.length >= 10
+          ? Math.round(
+              (l10GameLogs.slice(0, 10).filter((g) => g.hit).length / 10) * 100,
+            )
+          : null;
+
+      const l5HitRate = computeHitRatePct(ev.l5_hit_rate) ?? computedL5;
+      const l10HitRate = computeHitRatePct(ev.l10_hit_rate) ?? computedL10;
 
       const defRank = defRankMap.get(opponent) ?? Math.ceil(totalTeamsRated / 2);
       const defLabel: NbaPropDefensiveMatchup["label"] =
@@ -432,15 +709,8 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
               ? "Home Court"
               : "Road Spot";
 
-      const side = parseSide(ev.selection);
-      const line = Number(ev.line);
-      const edge = ev.edge ?? 0;
-      const fairLine = computeFairLine(enrich?.muScaled);
       const conviction = clampConviction(ev.conviction_score);
       const { isPaperPlay, statusLabel } = buildStatusLabel(ev.decision);
-
-      const l5HitRate = computeHitRatePct(ev.l5_hit_rate);
-      const l10HitRate = computeHitRatePct(ev.l10_hit_rate);
 
       rows.push({
         id: asciiClean(ev.pickId ?? `${dossier.game_id ?? "nba"}_${normPlayer}_${market}_${side}`),
@@ -461,6 +731,9 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
         evPct: round1(ev.ev_pct ?? 0),
         l5HitRate,
         l10HitRate,
+        l5GameLogs,
+        l10GameLogs,
+        altLines,
         sampleGames,
         defensiveMatchup: {
           opponentDefRating: round1(oppDefRating),
