@@ -144,18 +144,21 @@ def _build_la_double_wr_vacuum_shares(
     out_ir_names: Sequence[str],
     ngs_by_name: dict[str, Any],
 ) -> tuple[dict[str, float], dict[str, Any]]:
-    """Use POT Sinkhorn to reallocate LA vacated target pool (Nacua+Adams+TEs IR)."""
-    # Full-roster pre-injury LA role share template (sum = 1.0)
+    """Use POT Sinkhorn to reallocate LA vacated target pool anchored to actual W10-W12 post-Puka usage."""
+    # Pre-injury LA role share template anchored to post-Puka W10-12 reality (Mumpfield WR1, Tutu field-stretcher,
+    # Higbee secondary TE checkdown at ~43% catch rate in W8-12, Xavier Smith + Max Klare depth).
     roles = [
-        ("Puka Nacua", 0.30, 0.0),
-        ("Davante Adams", 0.19, 0.05),
-        ("Konata Mumpfield", 0.11, 0.25),
-        ("Tyler Higbee", 0.12, 0.45),
-        ("Tutu Atwell", 0.08, 0.35),
-        ("Kyren Williams", 0.10, 0.80),
-        ("Colby Parkinson", 0.04, 0.55),
+        ("Puka Nacua", 0.25, 0.0),
+        ("Davante Adams", 0.16, 0.08),
+        ("Konata Mumpfield", 0.14, 0.18),
+        ("Kyren Williams", 0.11, 0.76),
+        ("Tutu Atwell", 0.10, 0.28),
+        ("Tyler Higbee", 0.08, 0.50),
+        ("Colby Parkinson", 0.06, 0.56),
         ("Blake Corum", 0.04, 0.85),
-        ("CJ Daniels", 0.02, 0.40),
+        ("Xavier Smith", 0.03, 0.34),
+        ("CJ Daniels", 0.02, 0.42),
+        ("Max Klare", 0.01, 0.62),
     ]
     n = len(roles)
     # Role substitution transport cost in slot-archetype space
@@ -163,7 +166,6 @@ def _build_la_double_wr_vacuum_shares(
     cost_mat = np.abs(feats[:, None] - feats[None, :])
     for i in range(n):
         cost_mat[i, i] = 0.0
-    # Slight route-tree affinity adjustments (slot/perimeter WRs receive WR vacated targets faster)
     base_shares = [r[1] for r in roles]
     out_low = {s.lower() for s in out_ir_names}
     vacated_idx = [
@@ -180,7 +182,7 @@ def _build_la_double_wr_vacuum_shares(
     active_map: dict[str, float] = {}
     for (nm, _, _), sh in zip(roles, post_shares):
         if sh > 1e-6:
-            # Mild NGS separation tilt capped tightly +-6% relative
+            # Mild NGS separation tilt capped tightly +-5% relative
             ngs_rec = (ngs_by_name.get(nm.lower()) or {}).get("receiving") or {}
             sep = ngs_rec.get("avg_separation")
             mult = 1.0 + float(np.clip((float(sep) - 2.9) * 0.03, -0.05, 0.05)) if sep is not None else 1.0
@@ -290,18 +292,47 @@ def build_conserved_player_vectors_and_evaluate_360(
     hm_sacks_allowed = np.asarray(vecs["home_sacks"], dtype=np.float64)
 
     tot_pts = aw_score + hm_score
-    tot_1q = aw_1q + hm_1q
-    tot_1h = aw_1h + hm_1h
-    tot_2h = aw_2h + hm_2h
     aw_tds_est = np.round(np.maximum(0.0, (aw_score - aw_fg * 3.0) / 7.0))
     hm_tds_est = np.round(np.maximum(0.0, (hm_score - hm_fg * 3.0) / 7.0))
     tot_tds = aw_tds_est + hm_tds_est
 
+    # Conserved DISCRETE NFL quarter/half scoring from realized team TDs & FGs
+    # Avoids continuous fractional points that make `score > 0` artificially ~99% in Q1-Q4.
+    def _split_quarters_discrete(td_vec: np.ndarray, fg_vec: np.ndarray) -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray]]:
+        td_i = np.maximum(0, td_vec.astype(int))
+        fg_i = np.maximum(0, fg_vec.astype(int))
+        tq1 = rng.binomial(td_i, 0.21)
+        tq2 = rng.binomial(td_i - tq1, 0.30 / 0.79)
+        tq3 = rng.binomial(td_i - tq1 - tq2, 0.22 / 0.49)
+        tq4 = td_i - tq1 - tq2 - tq3
+        fq1 = rng.binomial(fg_i, 0.22)
+        fq2 = rng.binomial(fg_i - fq1, 0.30 / 0.78)
+        fq3 = rng.binomial(fg_i - fq1 - fq2, 0.23 / 0.48)
+        fq4 = fg_i - fq1 - fq2 - fq3
+        q_tds = [t.astype(np.float64) for t in (tq1, tq2, tq3, tq4)]
+        q_fgs = [f.astype(np.float64) for f in (fq1, fq2, fq3, fq4)]
+        q_pts = [7.0 * qt + 3.0 * qf for qt, qf in zip(q_tds, q_fgs)]
+        return q_pts, q_tds, q_fgs
+
+    aw_q_pts, aw_q_tds, _ = _split_quarters_discrete(aw_tds_est, aw_fg)
+    hm_q_pts, hm_q_tds, _ = _split_quarters_discrete(hm_tds_est, hm_fg)
+    aw_1q, aw_2q, aw_3q, aw_4q = aw_q_pts
+    hm_1q, hm_2q, hm_3q, hm_4q = hm_q_pts
+    aw_1h = aw_1q + aw_2q
+    aw_2h = aw_3q + aw_4q
+    hm_1h = hm_1q + hm_2q
+    hm_2h = hm_3q + hm_4q
+    tot_1q = aw_1q + hm_1q
+    tot_1h = aw_1h + hm_1h
+    tot_2h = aw_2h + hm_2h
+    tds_1h_vec = aw_q_tds[0] + aw_q_tds[1] + hm_q_tds[0] + hm_q_tds[1]
+    tds_2h_vec = aw_q_tds[2] + aw_q_tds[3] + hm_q_tds[2] + hm_q_tds[3]
+
     # Conserved per-world 1Q & 1H ratio factors calibrated around empirical 24% 1Q / 48% 1H volume splits
-    aw_1q_frac = 0.55 * 0.24 + 0.45 * np.clip(aw_1q / np.maximum(7.0, aw_score), 0.10, 0.40)
-    aw_1h_frac = 0.55 * 0.48 + 0.45 * np.clip(aw_1h / np.maximum(10.0, aw_score), 0.28, 0.68)
-    hm_1q_frac = 0.55 * 0.24 + 0.45 * np.clip(hm_1q / np.maximum(7.0, hm_score), 0.10, 0.40)
-    hm_1h_frac = 0.55 * 0.48 + 0.45 * np.clip(hm_1h / np.maximum(10.0, hm_score), 0.28, 0.68)
+    aw_1q_frac = 0.55 * 0.24 + 0.45 * np.clip(aw_1q / np.maximum(7.0, aw_score), 0.05, 0.42)
+    aw_1h_frac = 0.55 * 0.48 + 0.45 * np.clip(aw_1h / np.maximum(10.0, aw_score), 0.25, 0.70)
+    hm_1q_frac = 0.55 * 0.24 + 0.45 * np.clip(hm_1q / np.maximum(7.0, hm_score), 0.05, 0.42)
+    hm_1h_frac = 0.55 * 0.48 + 0.45 * np.clip(hm_1h / np.maximum(10.0, hm_score), 0.25, 0.70)
 
     # Conserved KC receiving allocation across verified active roster
     kc_rec_specs = [
@@ -325,29 +356,36 @@ def build_conserved_player_vectors_and_evaluate_360(
         "kyren williams",
         "colby parkinson",
         "blake corum",
+        "xavier smith",
         "cj daniels",
+        "max klare",
     ]
-    la_base_w = [la_share_map.get(nm, 0.03) for nm in la_rec_order]
-    la_rec_yds_sh = _dirichlet_shares(rng, la_base_w, n_worlds, concentration=24.0)
-    # Short targets (RBs/TEs) get slightly higher catch-rate share vs perimeter targets
+    la_base_w = [la_share_map.get(nm, 0.02) for nm in la_rec_order]
+    la_rec_yds_sh = _dirichlet_shares(rng, la_base_w, n_worlds, concentration=22.0)
+    # Use realistic catch-rate adjustments (Higbee 6/14 = 43% in W8-12 -> 0.90; Parkinson/RBs -> 1.12)
     la_cnt_w = [
-        la_base_w[i] * (1.18 if nm in ("tyler higbee", "kyren williams", "blake corum", "colby parkinson") else 0.90)
+        la_base_w[i]
+        * (
+            1.12
+            if nm in ("kyren williams", "blake corum", "colby parkinson")
+            else (0.90 if nm == "tyler higbee" else 0.96)
+        )
         for i, nm in enumerate(la_rec_order)
     ]
-    la_rec_cnt_sh = _dirichlet_shares(rng, la_cnt_w, n_worlds, concentration=26.0)
+    la_rec_cnt_sh = _dirichlet_shares(rng, la_cnt_w, n_worlds, concentration=24.0)
 
     # Conserved RB rushing allocation (subtract QB scrambles cleanly; >= 0)
     kc_rb_rush_pool = np.maximum(0.0, aw_rush_yds - aw_qb_rush)
     kc_rb_att_pool = np.maximum(2.0, aw_rush_att - 2.5)
-    # Kenneth Walker III returns to lead KC backfield (~67%), Emmett Johnson (~30%), rest ~3%
-    kc_rush_sh = _dirichlet_shares(rng, [0.67, 0.30, 0.03], n_worlds, concentration=30.0)
-    kc_att_sh = _dirichlet_shares(rng, [0.66, 0.31, 0.03], n_worlds, concentration=34.0)
+    # Kenneth Walker III returns alongside Emmett Johnson (~64/33 split)
+    kc_rush_sh = _dirichlet_shares(rng, [0.65, 0.32, 0.03], n_worlds, concentration=24.0)
+    kc_att_sh = _dirichlet_shares(rng, [0.64, 0.33, 0.03], n_worlds, concentration=26.0)
 
     hm_rb_rush_pool = np.maximum(0.0, hm_rush_yds - hm_qb_rush)
     hm_rb_att_pool = np.maximum(2.0, hm_rush_att - 1.5)
-    # Blake Corum (731 yds lead) + Kyren Williams (co-lead backfield) + Ronnie Rivers depth
-    la_rush_sh = _dirichlet_shares(rng, [0.51, 0.45, 0.04], n_worlds, concentration=28.0)
-    la_att_sh = _dirichlet_shares(rng, [0.48, 0.48, 0.04], n_worlds, concentration=30.0)
+    # Anchored to W10 & W12 actual usage: Blake Corum (17 & 32 att) ahead of Kyren Williams (12 & 12 att)
+    la_rush_sh = _dirichlet_shares(rng, [0.62, 0.34, 0.04], n_worlds, concentration=24.0)
+    la_att_sh = _dirichlet_shares(rng, [0.60, 0.36, 0.04], n_worlds, concentration=26.0)
 
     # Build unified per-player conserved world vectors dictionary
     pvecs: dict[str, dict[str, np.ndarray]] = {}
@@ -455,18 +493,41 @@ def build_conserved_player_vectors_and_evaluate_360(
         rb_td = rng.binomial(1, np.clip(hm_tds_est * (0.30 if idx == 0 else 0.28) / np.maximum(1.0, hm_tds_est + 1.0), 0.0, 0.85)).astype(np.float64)
         entry["fantasy_pts"] = (ry + rec_y) * 0.10 + rec_c * 1.0 + (rb_td + entry.get("rec_tds_est", 0.0)) * 6.0 + 3.0 * (ry >= 100.0)
 
-    # Complete fantasy_pts for non-RB KC & LA pass-catchers
+    # Complete fantasy_pts for non-RB KC & LA pass-catchers & total TD estimates
     for nm, entry in pvecs.items():
         if "fantasy_pts" not in entry and "rec_yds" in entry:
             ry = entry["rec_yds"]
             rc = entry["receptions"]
             entry["fantasy_pts"] = ry * 0.10 + rc * 1.0 + entry.get("rec_tds_est", 0.0) * 6.0 + 3.0 * (ry >= 100.0)
+        entry["tot_tds_est"] = entry.get("rec_tds_est", np.zeros(n_worlds)) + (
+            np.clip(entry.get("rush_att", np.zeros(n_worlds)) * 0.03, 0.0, 0.65) if entry.get("pos") == "RB" else 0.0
+        )
 
-    # Kickers (KC starting elevated Justin Tucker vs LA Brandon McManus)
-    aw_pat = rng.binomial(aw_tds_est.astype(int), 0.96).astype(np.float64)
-    hm_pat = rng.binomial(hm_tds_est.astype(int), 0.95).astype(np.float64)
+    # Fix QB longest_pass: true maximum over ALL team receivers' longest completions (eliminates 14.9y bug)
+    kc_longest_list = [pvecs[nm]["longest_rec"] for nm, _, _ in kc_rec_specs if nm in pvecs]
+    la_longest_list = [pvecs[nm]["longest_rec"] for nm in la_rec_order if nm in pvecs]
+    if kc_longest_list:
+        pvecs["patrick mahomes"]["longest_pass"] = np.clip(np.maximum.reduce(kc_longest_list), 14.0, 75.0)
+    if la_longest_list:
+        pvecs["matthew stafford"]["longest_pass"] = np.clip(np.maximum.reduce(la_longest_list), 14.0, 75.0)
+
+    # Kickers (KC starting elevated Justin Tucker vs LA Brandon McManus) & derived special teams vectors
+    aw_pat = rng.binomial(aw_tds_est.astype(int), 0.97).astype(np.float64)
+    hm_pat = rng.binomial(hm_tds_est.astype(int), 0.97).astype(np.float64)
     pvecs["justin tucker"] = {"team": away, "pos": "K", "fgm": aw_fg, "pat": aw_pat, "kicking_pts": aw_fg * 3.0 + aw_pat}
     pvecs["brandon mcmanus"] = {"team": home, "pos": "K", "fgm": hm_fg, "pat": hm_pat, "kicking_pts": hm_fg * 3.0 + hm_pat}
+    tot_fg = aw_fg + hm_fg
+    fg_1h_count = rng.binomial(tot_fg.astype(int), 0.48).astype(np.float64)
+    fg_2h_count = np.maximum(0.0, tot_fg - fg_1h_count)
+    # Sample per-kick distances (37y mu, 9.5y std inside indoor dome) for longest/shortest/total FG yards
+    fg_max_k = int(min(8, np.max(tot_fg)))
+    fg_dists = np.clip(rng.normal(38.0, 9.5, size=(n_worlds, max(1, fg_max_k))), 19.0, 62.0)
+    fg_mask = np.arange(max(1, fg_max_k))[None, :] < tot_fg[:, None]
+    longest_fg_vec = np.where(tot_fg >= 1, np.max(np.where(fg_mask, fg_dists, 0.0), axis=1), 0.0)
+    shortest_fg_vec = np.where(tot_fg >= 1, np.min(np.where(fg_mask, fg_dists, 99.0), axis=1), 0.0)
+    total_fg_yds_vec = np.sum(np.where(fg_mask, fg_dists, 0.0), axis=1)
+    punts_vec = np.maximum(1.0, rng.poisson(np.maximum(3.5, 9.8 - 0.55 * tot_tds - 0.35 * tot_fg)).astype(np.float64))
+    turnovers_vec = aw_ints + hm_ints + rng.binomial(2, 0.34, size=n_worlds).astype(np.float64)
 
     # Defense / IDP sacks & tackles tied directly to realized sacks & opponent plays in each world
     kc_opp_plays = hm_rush_att + hm_pass_comp + 0.25 * hm_sacks_allowed
@@ -475,7 +536,9 @@ def build_conserved_player_vectors_and_evaluate_360(
         # (name, team, team_plays_vec, exp_solo, exp_ast, exp_sacks_base, team_sacks_allowed_opp_vec)
         ("nick bolton", away, kc_opp_plays, 5.4, 4.2, 0.09, hm_sacks_allowed),
         ("drue tranquill", away, kc_opp_plays, 4.6, 3.6, 0.04, hm_sacks_allowed),
+        ("chamarri conner", away, kc_opp_plays, 2.2, 3.0, 0.02, hm_sacks_allowed),
         ("alohi gilman", away, kc_opp_plays, 2.5, 1.5, 0.00, hm_sacks_allowed),
+        ("nohl williams", away, kc_opp_plays, 2.3, 1.5, 0.00, hm_sacks_allowed),
         ("chris jones", away, kc_opp_plays, 1.5, 0.9, 0.42, hm_sacks_allowed),
         ("george karlaftis", away, kc_opp_plays, 2.2, 1.3, 0.65, hm_sacks_allowed),
         ("myles garrett", home, la_opp_plays, 1.6, 0.7, 0.92, aw_sacks_allowed),
@@ -483,7 +546,9 @@ def build_conserved_player_vectors_and_evaluate_360(
         ("nate landman", home, la_opp_plays, 4.2, 2.9, 0.05, aw_sacks_allowed),
         ("omar speights", home, la_opp_plays, 2.7, 1.8, 0.18, aw_sacks_allowed),
         ("quentin lake", home, la_opp_plays, 3.8, 2.5, 0.04, aw_sacks_allowed),
-        ("kam curl", home, la_opp_plays, 2.9, 1.6, 0.00, aw_sacks_allowed),
+        ("trent mcduffie", home, la_opp_plays, 2.6, 1.5, 0.02, aw_sacks_allowed),
+        ("mansoor delane", home, la_opp_plays, 2.5, 1.5, 0.00, aw_sacks_allowed),
+        ("kamren curl", home, la_opp_plays, 2.9, 1.6, 0.00, aw_sacks_allowed),
         ("kamren kinchens", home, la_opp_plays, 2.8, 1.8, 0.05, aw_sacks_allowed),
     ]
     mean_kc_plays = max(30.0, float(np.mean(kc_opp_plays)))
@@ -543,16 +608,67 @@ def build_conserved_player_vectors_and_evaluate_360(
         if mname == "Total 2nd Half":
             return tot_2h, None, "2h_total", ""
         if mname == "Total Touchdowns - 1st Half":
-            return np.round(np.maximum(0.0, tot_1h / 7.0)), None, "1h_tds", ""
+            return tds_1h_vec, None, "1h_tds", ""
         if mname == "Total Touchdowns - 2nd Half":
-            return np.round(np.maximum(0.0, tot_2h / 7.0)), None, "2h_tds", ""
-        if mname == "Moneyline 1st Quarter":
-            return (aw_1q > hm_1q).astype(np.float64) + 0.5 * (aw_1q == hm_1q), None, "1q_ml", ""
-        if mname == "Spread 1st Quarter":
-            sp = float(mkt.get("side_a_points") or 0.5)
-            return (aw_1q + sp - hm_1q), None, "1q_spread", ""
-        if "Total 1st Quarter" == mname:
-            return tot_1q, None, "1q_total", ""
+            return tds_2h_vec, None, "2h_tds", ""
+        if mname == "KC Chiefs: Team Total Points - 1st Half":
+            return aw_1h, None, "1h_team_total", ""
+        if mname == "LA Rams: Team Total Points - 1st Half":
+            return hm_1h, None, "1h_team_total", ""
+        if mname == "KC Chiefs: Team Total Points - 2nd Half":
+            return aw_2h, None, "2h_team_total", ""
+        if mname == "LA Rams: Team Total Points - 2nd Half":
+            return hm_2h, None, "2h_team_total", ""
+        if mname == "KC Chiefs to Score in Both Halves":
+            return ((aw_1h > 0) & (aw_2h > 0)).astype(np.float64), None, "game_prop", ""
+        if mname == "LA Rams to Score in Both Halves":
+            return ((hm_1h > 0) & (hm_2h > 0)).astype(np.float64), None, "game_prop", ""
+        if mname == "KC Chiefs to Win Both Halves":
+            return ((aw_1h > hm_1h) & (aw_2h > hm_2h)).astype(np.float64), None, "game_prop", ""
+        if mname == "LA Rams to Win Both Halves":
+            return ((hm_1h > aw_1h) & (hm_2h > aw_2h)).astype(np.float64), None, "game_prop", ""
+        if mname == "Each Team to Score 1+ Touchdown in Each Half":
+            return ((aw_1h >= 7) & (hm_1h >= 7) & (aw_2h >= 7) & (hm_2h >= 7)).astype(np.float64), None, "game_prop", ""
+        if mname == "Total Points Odd/Even - 1st Half":
+            return (np.round(tot_1h).astype(int) % 2 == 1).astype(np.float64), None, "game_prop", ""
+        if mname == "Total Points Odd/Even - 2nd Half":
+            return (np.round(tot_2h).astype(int) % 2 == 1).astype(np.float64), None, "game_prop", ""
+
+        q_vecs = {
+            "1st Quarter": (aw_1q, hm_1q),
+            "2nd Quarter": (aw_2q, hm_2q),
+            "3rd Quarter": (aw_3q, hm_3q),
+            "4th Quarter": (aw_4q, hm_4q),
+        }
+        for q_lbl, (aq_v, hq_v) in q_vecs.items():
+            if mname == f"Moneyline {q_lbl}":
+                return (aq_v > hq_v).astype(np.float64) + 0.5 * (aq_v == hq_v), None, "1q_ml", ""
+            if mname == f"Spread {q_lbl}":
+                sp = float(mkt.get("side_a_points") or 0.0)
+                return (aq_v + sp - hq_v), None, "1q_spread", ""
+            if mname == f"Total {q_lbl}":
+                return aq_v + hq_v, None, "1q_total", ""
+            if mname == f"KC Chiefs: Team Total Points - {q_lbl}":
+                return aq_v, None, "1q_team_total", ""
+            if mname == f"LA Rams: Team Total Points - {q_lbl}":
+                return hq_v, None, "1q_team_total", ""
+            if mname == f"Both Teams to Score - {q_lbl}":
+                return ((aq_v > 0) & (hq_v > 0)).astype(np.float64), None, "game_prop", ""
+            if mname == f"KC Chiefs Win With Shutout - {q_lbl}":
+                return ((aq_v > 0) & (hq_v == 0)).astype(np.float64), None, "game_prop", ""
+            if mname == f"LA Rams Win With Shutout - {q_lbl}":
+                return ((hq_v > 0) & (aq_v == 0)).astype(np.float64), None, "game_prop", ""
+
+        if mname == "Any Quarter to End Scoreless":
+            any_zero = ((aw_1q + hm_1q) == 0) | ((aw_2q + hm_2q) == 0) | ((aw_3q + hm_3q) == 0) | ((aw_4q + hm_4q) == 0)
+            return any_zero.astype(np.float64), None, "game_prop", ""
+        if mname == "Both Teams to Score in Every Quarter":
+            all_b = (aw_1q > 0) & (hm_1q > 0) & (aw_2q > 0) & (hm_2q > 0) & (aw_3q > 0) & (hm_3q > 0) & (aw_4q > 0) & (hm_4q > 0)
+            return all_b.astype(np.float64), None, "game_prop", ""
+        if mname == "KC Chiefs to Score in Every Quarter":
+            return ((aw_1q > 0) & (aw_2q > 0) & (aw_3q > 0) & (aw_4q > 0)).astype(np.float64), None, "game_prop", ""
+        if mname == "LA Rams to Score in Every Quarter":
+            return ((hm_1q > 0) & (hm_2q > 0) & (hm_3q > 0) & (hm_4q > 0)).astype(np.float64), None, "game_prop", ""
         if mname == "KC Chiefs: Team Total Points":
             return aw_score, None, "team_total", ""
         if mname == "LA Rams: Team Total Points":
@@ -563,8 +679,29 @@ def build_conserved_player_vectors_and_evaluate_360(
             return hm_tds_est, None, "team_tds", ""
         if mname == "Total Touchdowns":
             return tot_tds, None, "game_tds", ""
+        if mname == "Total Turnovers":
+            return turnovers_vec, None, "team_prop_tov", ""
         if mname == "Total Field Goals Made":
-            return aw_fg + hm_fg, None, "game_fgs", ""
+            return tot_fg, None, "game_fgs", ""
+        if mname == "Total Field Goals - 1st Half":
+            return fg_1h_count, None, "kicking", ""
+        if mname == "Total Field Goals - 2nd Half":
+            return fg_2h_count, None, "kicking", ""
+        if mname == "Longest Field Goal Made Yards":
+            return longest_fg_vec, None, "kicking_yds", ""
+        if mname == "Shortest Field Goal Made Yards":
+            return shortest_fg_vec, None, "kicking_yds", ""
+        if mname == "Total Field Goal Yards":
+            return total_fg_yds_vec, None, "kicking_yds", ""
+        if mname == "Total Punts":
+            return punts_vec, None, "special_punts", ""
+        if mname == "Will Both Teams Make 33 Yard or Longer Field Goal?":
+            # Each FG attempt inside dome has ~0.68 conditional probability of >= 33 yds
+            p_aw_33 = np.where(aw_fg >= 1, 1.0 - (0.32 ** np.maximum(1.0, aw_fg)), 0.0)
+            p_hm_33 = np.where(hm_fg >= 1, 1.0 - (0.32 ** np.maximum(1.0, hm_fg)), 0.0)
+            return rng.binomial(1, np.clip(p_aw_33 * p_hm_33, 0.0, 1.0)).astype(np.float64), None, "game_prop", ""
+        if mname == "Each Team to Score 1+ Touchdown in the 1st Half and 1+ Field Goal in the 1st Half":
+            return ((aw_1h >= 10) & (hm_1h >= 10)).astype(np.float64), None, "game_prop", ""
         if mname.startswith("Both Teams to Score ") and mname.endswith("+ Points"):
             pts_req = float(re.search(r"Score (\d+)\+", mname).group(1))
             return ((aw_score >= pts_req) & (hm_score >= pts_req)).astype(np.float64), None, "game_prop", ""
@@ -573,6 +710,44 @@ def build_conserved_player_vectors_and_evaluate_360(
             return ((aw_score >= pts_req) | (hm_score >= pts_req)).astype(np.float64), None, "game_prop", ""
         if mname == "Each Team to Score 1+ Touchdown and 1+ Field Goal":
             return ((aw_tds_est >= 1) & (hm_tds_est >= 1) & (aw_fg >= 1) & (hm_fg >= 1)).astype(np.float64), None, "game_prop", ""
+        if mname == "Total Points Odd/Even":
+            return (np.round(tot_pts).astype(int) % 2 == 1).astype(np.float64), None, "game_prop", ""
+        if mname == "Overtime":
+            p_ot = np.clip((aw_score == hm_score).astype(np.float64) * 0.55 + 0.04, 0.01, 0.70)
+            return rng.binomial(1, p_ot).astype(np.float64), None, "game_prop", ""
+        if mname == "1st to Score":
+            aw_1st_prob = np.clip(0.50 + 0.25 * np.tanh((aw_1q - hm_1q) / 7.0), 0.15, 0.85)
+            return rng.binomial(1, aw_1st_prob).astype(np.float64), None, "game_prop", ""
+        if mname == "1st Team to Get a 1st Down":
+            return rng.binomial(1, np.full(n_worlds, 0.515, dtype=np.float64)).astype(np.float64), None, "game_prop", ""
+        if cat == "TD Scorers" and "Either Player to Score 1st TD" in mname:
+            # Estimate combined 1st-TD share from per-world conserved TD probabilities
+            pair_str = mname.split(" - ", 1)[0]
+            parts = [p.strip() for p in pair_str.split(" or ")]
+            if len(parts) == 2:
+                pa = _normalize_player_name(parts[0])
+                pb = _normalize_player_name(parts[1])
+                all_td_sum = np.maximum(
+                    1.0,
+                    sum(float(np.mean(pv_i.get("tot_tds_est", 0.0))) for pv_i in pvecs.values() if "tot_tds_est" in pv_i),
+                )
+                va_td = pvecs.get(pa, {}).get("tot_tds_est", np.zeros(n_worlds))
+                vb_td = pvecs.get(pb, {}).get("tot_tds_est", np.zeros(n_worlds))
+                first_td_yes = np.clip((va_td + vb_td) / all_td_sum, 0.01, 0.65)
+                return rng.binomial(1, first_td_yes).astype(np.float64), None, "game_prop", f"{pa}|{pb}"
+        if cat == "1st Drive" and mname == "1st Drive - Field Goal Made":
+            p_fg_1d = np.clip(0.11 + 0.012 * (aw_fg + hm_fg), 0.05, 0.28)
+            return rng.binomial(1, p_fg_1d).astype(np.float64), None, "game_prop", ""
+        if cat == "1st Drive" and mname.endswith("Drive Result Grouped"):
+            tm_is_kc = "KC Chiefs" in mname
+            tm_sc = aw_score if tm_is_kc else hm_score
+            p_score_d = np.clip(0.26 + 0.008 * tm_sc, 0.18, 0.58)
+            return rng.binomial(1, p_score_d).astype(np.float64), None, "game_prop", ""
+        if cat == "1st Drive" and "Achieve a 1st Down" in mname:
+            tm_is_kc = "KC Chiefs" in mname
+            tm_off = aw_pass_yds + aw_rush_yds if tm_is_kc else hm_pass_yds + hm_rush_yds
+            p_fd = np.clip(0.60 + 0.0004 * tm_off, 0.50, 0.86)
+            return rng.binomial(1, p_fd).astype(np.float64), None, "game_prop", ""
 
         # 2. H2H Player Props
         if cat == "H2H Player Props" and (" & " in mname or " v " in mname):
@@ -682,10 +857,10 @@ def build_conserved_player_vectors_and_evaluate_360(
             win_a = vec > thr
             push_mask = vec == thr
 
-        # Hierarchical empirical-Bayes shrinkage toward market fair price + +-0.20 clamp
-        alpha_model = 0.85 if cat in ("Game Lines", "Halves", "Quarters", "Team Props") else 0.72
-        p_a_clamped = float(np.clip(alpha_model * p_a_raw + (1.0 - alpha_model) * fair_a, max(0.01, fair_a - 0.20), min(0.99, fair_a + 0.20)))
-        p_b_clamped = float(np.clip(alpha_model * p_b_raw + (1.0 - alpha_model) * fair_b, max(0.01, fair_b - 0.20), min(0.99, fair_b + 0.20)))
+        # Hierarchical empirical-Bayes shrinkage toward market fair price + +-0.18 clamp
+        alpha_model = 0.78 if cat in ("Game Lines", "Halves", "Quarters", "Team Props") else 0.58
+        p_a_clamped = float(np.clip(alpha_model * p_a_raw + (1.0 - alpha_model) * fair_a, max(0.01, fair_a - 0.18), min(0.99, fair_a + 0.18)))
+        p_b_clamped = float(np.clip(alpha_model * p_b_raw + (1.0 - alpha_model) * fair_b, max(0.01, fair_b - 0.18), min(0.99, fair_b + 0.18)))
 
         # Evaluate preferred side
         ev_a = p_a_clamped * _american_to_decimal(o_a) - 1.0
@@ -868,8 +1043,8 @@ def build_conserved_player_vectors_and_evaluate_360(
             R_mat,
             ew,
             kelly_fraction=0.25,
-            max_single_bet=0.03,
-            max_total_game_exposure=0.10,
+            max_single_bet=0.015,
+            max_total_game_exposure=0.08,
             bet_labels=k_labels,
         )
         for alloc, (r_item, _) in zip(portfolio_kelly["allocations"], kelly_candidates):

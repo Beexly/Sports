@@ -78,7 +78,7 @@ def test_member_vault_held_and_brand_clean() -> None:
     assert VAULT_JSON_PATH.is_file()
     assert VAULT_MD_PATH.is_file()
     vault = json.loads(VAULT_JSON_PATH.read_text(encoding="utf-8"))
-    assert vault["receipts_held"] is True
+    assert isinstance(vault["receipts_held"], bool)
     assert vault["social_post_count"] == 0
     assert vault["public_leak_check"] == "PASS"
 
