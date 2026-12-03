@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=ev&v=20261125-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=ev&v=20261203-w13",
         width: 1200,
         height: 630,
         alt: "Live Multi-Sport +EV & Pick'em Scanner",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner",
     description:
       "Spot live PrizePicks vs Underdog half-point gaps free in the top 3 preview on /ev.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=ev&v=20261125-w12"],
+    images: ["https://www.galaxysportsedge.com/api/og?page=ev&v=20261203-w13"],
   },
 };
 

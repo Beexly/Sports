@@ -9,7 +9,7 @@ import {
 import { getActiveSlateMeta } from "../../lib/packages/current-slate-meta";
 
 export interface TonightPrimetimeFastDoorsProps {
-  surface: "home" | "pricing" | "packages" | "ev";
+  surface: "home" | "pricing" | "packages" | "ev" | "promotions";
 }
 
 /**

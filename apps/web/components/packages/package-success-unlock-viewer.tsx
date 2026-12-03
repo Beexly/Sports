@@ -250,7 +250,7 @@ export function PackageSuccessUnlockViewer({
         ) : (
           <p className="mt-4 text-sm text-ion-1">
             No additional single-slate plays are pending right now; passing preserves bankroll when
-            prices move past ourplayable thresholds.
+            prices move past our playable thresholds.
           </p>
         )}
       </section>
@@ -329,19 +329,19 @@ export function PackageSuccessUnlockViewer({
           <p className="mt-4 text-sm leading-6 text-ion-1">
             Official single-leg Sniper releases carry the highest standalone edge on today&apos;s
             board; multi-leg parlay tickets are withheld whenever sportsbook same-game pricing
-            applies heavy correlationvig. Check the Live +EV Scanner at /ev for correlated two-leg
+            applies heavy correlation vig. Check the Live +EV Scanner at /ev for correlated two-leg
             pick&apos;em slips.
           </p>
         )}
       </section>
 
-      {/* Section 4: Week 12 Sunday & MNF Coach Writeups */}
+      {/* Section 4: Active Slate Coach Writeups */}
       {writeups.length > 0 ? (
         <section className="border border-mineral bg-eclipse p-6 sm:p-8">
           <div className="border-b border-mineral pb-4">
             <p className={`${eyebrow} text-plasma`}>Game-by-Game Film &amp; Trench Dossiers</p>
             <h3 className="mt-1 font-display text-2xl text-ion-white">
-              Week 12 Sunday &amp; MNF Coach Writeups ({writeups.length} Games)
+              Active Slate Coach Writeups ({writeups.length} Games)
             </h3>
           </div>
           <div className="mt-5 space-y-4">

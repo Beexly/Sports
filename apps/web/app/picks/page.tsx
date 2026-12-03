@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=picks&v=20261125-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=picks&v=20261203-w13",
         width: 1200,
         height: 630,
         alt: "Galaxy Sports Edge NFL Picks",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "NFL Picks | Galaxy Sports Edge",
     description:
       "Official plays scored out of 100, transparent passes with reasons, and a verified public record.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=picks&v=20261125-w12"],
+    images: ["https://www.galaxysportsedge.com/api/og?page=picks&v=20261203-w13"],
   },
 };
 
@@ -69,8 +69,13 @@ export default async function PicksPage(): Promise<JSX.Element> {
     const userId = session?.user?.id ?? null;
     const userEmail = session?.user?.email ?? null;
     if (userId || userEmail) {
-      const [entitlements, tgLedger, sunLedger] = await Promise.all([
+      const [entitlements, primetimeLedger, tgLedger, sunLedger] = await Promise.all([
         userId ? getUserEntitlements(userId, userEmail) : Promise.resolve(undefined),
+        checkPurchaseLedgerAccess({
+          slug: "primetime-showdown-pack",
+          email: userEmail,
+          userId,
+        }),
         checkPurchaseLedgerAccess({
           slug: "thanksgiving-5game-pack",
           email: userEmail,
@@ -83,7 +88,8 @@ export default async function PicksPage(): Promise<JSX.Element> {
         }),
       ]);
       viewerEntitlements = entitlements;
-      ledgerUnlocked = tgLedger.unlocked || sunLedger.unlocked;
+      ledgerUnlocked =
+        primetimeLedger.unlocked || tgLedger.unlocked || sunLedger.unlocked;
     }
   } catch {
     viewerEntitlements = undefined;

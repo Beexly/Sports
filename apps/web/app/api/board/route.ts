@@ -29,7 +29,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   try {
     const session = await auth();
     if (session?.user?.id) {
-      viewerEntitlements = await getUserEntitlements(session.user.id);
+      viewerEntitlements = await getUserEntitlements(session.user.id, session.user.email);
     }
   } catch {
     viewerEntitlements = undefined;

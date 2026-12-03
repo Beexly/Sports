@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       "Welcome to Galaxy Sports Edge. Your free NFL board & trench updates are unlocked.",
       "",
       "Useful live boards before kickoff:",
-      `- Week 12 Injury & Snap Watch: ${absoluteUrl("/stats/injuries")}`,
+      `- Live NFL Injury & Snap Watch: ${absoluteUrl("/stats/injuries")}`,
       `- Line Movement & Weather Watch: ${absoluteUrl("/tools/line-movement")}`,
       `- Audited Record & Proof Receipts: ${absoluteUrl("/record")}`,
       `- Full Sunday Slate Card (20% off with code SHARP20): ${absoluteUrl("/packages")}`,

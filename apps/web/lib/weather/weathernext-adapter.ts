@@ -50,12 +50,14 @@ export type WeatherFetcher = (url: string, init?: RequestInit) => Promise<Respon
 
 function linearQuantile(sorted: readonly number[], q: number): number {
   if (sorted.length === 1) {
-    return sorted[0];
+    return sorted[0] ?? 0;
   }
   const pos = q * (sorted.length - 1);
   const lo = Math.floor(pos);
   const hi = Math.ceil(pos);
-  const val = sorted[lo] + (pos - lo) * (sorted[hi] - sorted[lo]);
+  const loVal = sorted[lo] ?? 0;
+  const hiVal = sorted[hi] ?? loVal;
+  const val = loVal + (pos - lo) * (hiVal - loVal);
   return Number(val.toFixed(3));
 }
 

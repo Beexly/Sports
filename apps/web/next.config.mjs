@@ -132,6 +132,7 @@ const nextConfig = {
         "../../data/statking/**/*",
         "../../data/source-atlas/**/*",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
       ],
       "/tools/line-movement": [
@@ -221,21 +222,25 @@ const nextConfig = {
         "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/api/dfs/lineup-doctor": [
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/published/stage0_truth_active.json",
       ],
       "/ev": [
         "../../data/ev/live_ev_board.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/nba/stage0_truth_latest.json",
       ],
       "/api/ev/stream": [
         "../../data/ev/live_ev_board.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/nba/stage0_truth_latest.json",
       ],
       "/api/ev": [
         "../../data/ev/live_ev_board.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/nba/stage0_truth_latest.json",
       ],

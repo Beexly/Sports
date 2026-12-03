@@ -54,6 +54,9 @@ export function Week13XrayLab({ games }: Week13XrayLabProps): JSX.Element | null
 
   const selected =
     games.find((g) => g.gameId === selectedId) ?? sortedGames[0] ?? games[0];
+  if (!selected) {
+    return null;
+  }
 
   const handleCopyShare = (): void => {
     if (!selected) return;

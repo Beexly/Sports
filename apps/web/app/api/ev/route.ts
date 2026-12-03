@@ -86,6 +86,8 @@ const HARD_SCRATCHED_PLAYERS = new Set(["tee higgins"]);
 function loadStage0NflScratchedSet(): Set<string> {
   const out = new Set<string>(HARD_SCRATCHED_PLAYERS);
   const candidates = [
+    path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w13.json"),
+    path.resolve(process.cwd(), "..", "..", "data", "nflverse", "stage0_truth_s2026_w13.json"),
     path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w12.json"),
     path.resolve(process.cwd(), "..", "..", "data", "nflverse", "stage0_truth_s2026_w12.json"),
   ];

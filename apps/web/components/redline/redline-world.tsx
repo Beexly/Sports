@@ -439,7 +439,7 @@ export function RedlineWorld({
                   })
                 }
               >
-                Credit-Back Sunday · $39 (SHARP20)
+                Credit-Back Sunday · $39
               </a>
               <Link
                 href="/packages"
@@ -497,7 +497,7 @@ export function RedlineWorld({
               <div>
                 <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">Week 12 Sunday Main Slate (Sun Nov 29) &amp; MNF CAR @ TB - unlock in one click via Whop or pick a full-slate bundle below.</p>
+                <p className="plate-deck">{ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) - unlock in one click via Whop or pick a full-slate bundle below.</p>
               </div>
               <div className="overhead-quick-links">
                 <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
@@ -532,7 +532,7 @@ export function RedlineWorld({
                     surface: "redline_plate_c",
                     package_slug: "sunday-full-slate-pack",
                     plan: "credit-back",
-                    cta_label: "credit_back_sunday_39_sharp20",
+                    cta_label: "credit_back_sunday_39",
                   })
                 }
                 style={{
@@ -549,7 +549,7 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Unlock Sunday Credit-Back · $39 (SHARP20 -&gt; $31.20) -&gt;
+                Unlock Sunday Credit-Back · $39 -&gt;
               </a>
               <a
                 href="/packages#sunday-full-slate-pack"

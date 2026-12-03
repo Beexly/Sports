@@ -241,7 +241,7 @@ export default async function PromotionsPage({
 
           <div className="mt-10 space-y-6">
             <OfferEmailCaptureBar surface="promotions" />
-            <TonightPrimetimeFastDoors surface="pricing" />
+            <TonightPrimetimeFastDoors surface="promotions" />
           </div>
 
           <div className="mt-10 space-y-4">

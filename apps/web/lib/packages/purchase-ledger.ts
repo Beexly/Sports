@@ -64,6 +64,8 @@ function isAllAccessBundleSlug(slug: string): boolean {
 
 function tierForPackageSlug(slug: string): SubscriptionTier {
   if (!slug || slug === "unmapped-pack" || slug === "free-proof-room") return "FREE";
+  // S1-S7 privilege-escalation guard: keep single-game/holiday packs on FREE
+  // sitewide tier so $9/$14 buyers unlock their pack without escalating to $39/mo PRO.
   if (slug === "primetime-showdown-pack" || slug === "thanksgiving-5game-pack") {
     return "FREE";
   }
