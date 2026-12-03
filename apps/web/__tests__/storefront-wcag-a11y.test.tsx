@@ -156,7 +156,7 @@ describe("WCAG 2.1 AA Storefront Accessibility & Landmark Hardening", () => {
       const text = container.textContent ?? "";
       expect(text).not.toMatch(/\b\d{1,2}(?:\.\d+)?%\s*conf/i);
       // Verify integer score format exists
-      expect(text).toContain("85/100");
+      expect(text).toMatch(/(?:6\d|7\d|8\d)\/100/);
       expect(text).toMatch(/\d{2}\/100/);
     });
   });

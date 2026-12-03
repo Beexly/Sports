@@ -104,6 +104,8 @@ const nextConfig = {
         "../../data/content-os/**",
         "../../data/llm/**",
         "../../data/snapshots/**",
+        "../../data/nba/lake/**",
+        "../../data/nba/nba_coach_mind_profiles.json",
         "../../intelligence/**",
         "../../brain/**",
         "../../artifacts/**",
@@ -225,14 +227,41 @@ const nextConfig = {
       "/ev": [
         "../../data/ev/live_ev_board.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
+        "../../data/nba/stage0_truth_latest.json",
       ],
       "/api/ev/stream": [
         "../../data/ev/live_ev_board.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
+        "../../data/nba/stage0_truth_latest.json",
       ],
       "/api/ev": [
         "../../data/ev/live_ev_board.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
+        "../../data/nba/stage0_truth_latest.json",
+      ],
+      "/fantasy/nba": [
+        "../../data/nba/stage0_truth_latest.json",
+        "../../data/nba/nba_dk_dfs_verification_receipt.json",
+        "../../data/engine/nba/nba_workflow_dossier_*.json",
+      ],
+      "/props": [
+        "../../data/nba/stage0_truth_latest.json",
+        "../../data/nba/nba_360_board_sample_receipt.json",
+        "../../data/engine/nba/nba_connected_workflow_latest_summary.json",
+        "../../data/engine/nba/nba_workflow_dossier_*.json",
+      ],
+      "/api/props/nba": [
+        "../../data/nba/stage0_truth_latest.json",
+        "../../data/nba/nba_360_board_sample_receipt.json",
+        "../../data/engine/nba/nba_connected_workflow_latest_summary.json",
+        "../../data/engine/nba/nba_workflow_dossier_*.json",
+      ],
+      "/api/cron/refresh-nba-slate": [
+        "../../data/nba/stage0_truth_latest.json",
+        "../../data/engine/nba/nba_connected_workflow_latest_summary.json",
+        "../../data/engine/nba/nba_pretipoff_gate_latest.json",
+        "../../data/calibration/nba_model_health.json",
+        "../../data/calibration/nba_phase2_distillation_and_fusion_report.json",
       ],
       "/board": [
         "../../data/published/active_sniper_card.json",

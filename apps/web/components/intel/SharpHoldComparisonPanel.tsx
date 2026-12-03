@@ -80,14 +80,14 @@ export function SharpHoldComparisonPanel({
                 <td className="px-3 py-2.5 text-[#C4BFB6]">{row.hold.toFixed(3)}</td>
                 <td
                   className={`px-3 py-2.5 ${
-                    row.edge > 0 ? "text-emerald-400" : "text-[#8F8A82]"
+                    row.edge > 0 ? "text-verify" : "text-[#8F8A82]"
                   }`}
                 >
                   {row.edge >= 0 ? `+${row.edge.toFixed(3)}` : row.edge.toFixed(3)}
                 </td>
                 <td className="px-3 py-2.5">
                   {row.edgeOverHold ? (
-                    <span className="inline-block border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-emerald-300">
+                    <span className="inline-block border border-verify/40 bg-verify/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-verify">
                       Clears Hold
                     </span>
                   ) : (

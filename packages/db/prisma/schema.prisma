@@ -4023,3 +4023,217 @@ model SealedSlatePacket {
   @@index([season, week, status, sealedAt])
   @@map("sealed_slate_packets")
 }
+
+// ============================================================
+// NBA SOVEREIGN V1 TABLES (Additive - Wave 5)
+// Plain String status/tier columns mirror LedgerChainEntry &
+// SealedSlatePacket so IF-NOT-EXISTS migrations stay re-appliable.
+// ============================================================
+
+model NbaPlayer {
+  id               String    @id @default(cuid())
+  canonicalKey     String    @unique
+  fullName         String
+  espnId           String?   @unique
+  pbpStatsId       String?
+  bbrId            String?
+  teamAbbr         String?   @db.VarChar(8)
+  position         String?   @db.VarChar(16)
+  starterRoleScore Float     @default(0)
+  active           Boolean   @default(true)
+  sourceId         String    @default("espn_nba")
+  rightsSnapshot   Json?
+  fetchedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  gameLogs        NbaPlayerGameLog[]
+  injurySnapshots NbaInjurySnapshot[]
+  propSnapshots   NbaPlayerPropSnapshot[]
+
+  @@index([teamAbbr])
+  @@index([position])
+  @@map("nba_players")
+}
+
+model NbaPlayerGameLog {
+  id           String   @id @default(cuid())
+  playerId     String
+  gameId       String
+  gameDate     String   @db.VarChar(10)
+  season       Int
+  seasonType   String   @default("REG") @db.VarChar(16)
+  teamAbbr     String   @db.VarChar(8)
+  opponentAbbr String   @db.VarChar(8)
+  isHome       Boolean  @default(false)
+  minutes      Float?
+  points       Int?
+  rebounds     Int?
+  assists      Int?
+  threesMade   Int?
+  steals       Int?
+  blocks       Int?
+  turnovers    Int?
+  fga          Int?
+  fgm          Int?
+  fta          Int?
+  ftm          Int?
+  usageRate    Float?
+  plusMinus    Float?
+  sourceId     String   @default("espn_nba")
+  rightsSnapshot Json?
+  fetchedAt    DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  player NbaPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, gameId])
+  @@index([gameDate, teamAbbr])
+  @@index([season, seasonType])
+  @@map("nba_player_game_logs")
+}
+
+model NbaInjurySnapshot {
+  id                 String    @id @default(cuid())
+  playerId           String?
+  slateDate          String    @db.VarChar(10)
+  teamAbbr           String    @db.VarChar(8)
+  playerName         String
+  canonicalName      String
+  canonicalStatus    String    @db.VarChar(32)
+  rawStatus          String?
+  reason             String?   @db.Text
+  availabilityScore  Float
+  starterRoleScore   Float
+  bookPulledFlag     Boolean   @default(false)
+  sourceSystem       String    @default("nba_official_injury_pdf") @db.VarChar(64)
+  reportTimestampUtc DateTime?
+  rightsSnapshot     Json?
+  fetchedAt          DateTime  @default(now())
+  createdAt          DateTime  @default(now())
+
+  player NbaPlayer? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+
+  @@unique([slateDate, teamAbbr, canonicalName, sourceSystem])
+  @@index([slateDate, teamAbbr])
+  @@index([canonicalStatus, slateDate])
+  @@index([playerId])
+  @@map("nba_injury_snapshots")
+}
+
+model NbaRefereeAssignment {
+  id                 String   @id @default(cuid())
+  slateDate          String   @db.VarChar(10)
+  gameId             String
+  awayTeam           String   @db.VarChar(8)
+  homeTeam           String   @db.VarChar(8)
+  crewChief          String?
+  referee            String?
+  umpire             String?
+  replayCenter       Json?
+  status             String   @default("ASSIGNED") @db.VarChar(48)
+  pfPer48Prior       Float?
+  ftaPer48Prior      Float?
+  pacePer48Prior     Float?
+  totalPtsDeltaPrior Float?
+  causalityRule      String   @default("strict_lt_game_date") @db.VarChar(48)
+  sourceSystem       String   @default("official_referees") @db.VarChar(64)
+  fetchedAt          DateTime @default(now())
+  createdAt          DateTime @default(now())
+
+  @@unique([slateDate, awayTeam, homeTeam])
+  @@index([slateDate, status])
+  @@index([gameId])
+  @@map("nba_referee_assignments")
+}
+
+model NbaLineupSheafAudit {
+  id                         String   @id @default(cuid())
+  slateDate                  String   @db.VarChar(10)
+  gameId                     String?
+  teamAbbr                   String?  @db.VarChar(8)
+  windowSlot                 String   @db.VarChar(32)
+  gatePassed                 Boolean
+  t30mConfirmed              Boolean  @default(false)
+  scratchedCount             Int      @default(0)
+  doubtfulCount              Int      @default(0)
+  bookPulledCount            Int      @default(0)
+  questionableReturnersCount Int      @default(0)
+  contradictionCount         Int      @default(0)
+  sheafResidual              Float    @default(0)
+  confirmedStartersJson      Json?
+  excludedPlayersJson        Json?
+  auditPayloadJson           Json
+  stage0ReceiptSha256        String   @db.VarChar(64)
+  auditedAt                  DateTime @default(now())
+  createdAt                  DateTime @default(now())
+
+  @@unique([slateDate, windowSlot, stage0ReceiptSha256])
+  @@index([slateDate, gatePassed])
+  @@index([gameId])
+  @@map("nba_lineup_sheaf_audits")
+}
+
+model NbaPlayerPropSnapshot {
+  id                String   @id @default(cuid())
+  playerId          String?
+  slateDate         String   @db.VarChar(10)
+  gameId            String
+  matchup           String   @db.VarChar(24)
+  playerName        String
+  canonicalName     String
+  teamAbbr          String?  @db.VarChar(8)
+  propFamily        String   @db.VarChar(24)
+  period            String   @default("FULL") @db.VarChar(16)
+  side              String   @db.VarChar(16)
+  line              Float
+  bookmaker         String   @db.VarChar(32)
+  americanOdds      Int?
+  oppAmericanOdds   Int?
+  twoSidedVerified  Boolean  @default(false)
+  pMarketFair       Float?
+  marketBreakeven   Float?
+  pModel            Float?
+  pLow90            Float?
+  pHigh90           Float?
+  edge              Float?
+  convictionScore   Int?
+  qualificationTier String?  @db.VarChar(32)
+  decision          String   @default("PASS") @db.VarChar(32)
+  capturedAt        DateTime @default(now())
+  createdAt         DateTime @default(now())
+
+  player NbaPlayer? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+
+  @@index([slateDate, gameId, propFamily])
+  @@index([canonicalName, slateDate])
+  @@index([bookmaker, capturedAt])
+  @@index([playerId])
+  @@map("nba_player_prop_snapshots")
+}
+
+model NbaSealedSlatePacket {
+  id                           String   @id @default(cuid())
+  slateDate                    String   @db.VarChar(10)
+  windowSlot                   String   @db.VarChar(32)
+  lockVersion                  String   @db.VarChar(16)
+  status                       String   @default("SEALED") @db.VarChar(24)
+  readinessTier                String   @default("TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING") @db.VarChar(64)
+  publishOfficialPicksAllowed  Boolean  @default(false)
+  paperLedgerOnly              Boolean  @default(true)
+  payloadJson                  Json
+  proseJson                    Json?
+  dfsJson                      Json?
+  sha256Receipt                String   @db.VarChar(64)
+  stage0ReceiptSha256          String?  @db.VarChar(64)
+  governedSignature            String?  @db.Text
+  r2ObjectKey                  String?  @db.VarChar(256)
+  sealedAt                     DateTime @default(now())
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  @@unique([slateDate, windowSlot, lockVersion])
+  @@index([slateDate, status, sealedAt])
+  @@map("nba_sealed_slate_packets")
+}
+

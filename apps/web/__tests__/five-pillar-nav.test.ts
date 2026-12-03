@@ -43,12 +43,12 @@ vi.mock("@/components/ui/nav-menu", () => ({
 }));
 
 describe("Storefront navigation  -  four weekly doors over the sealed Week 8 board", () => {
-  it("exports FIVE_REVENUE_PILLARS with the four current routes", () => {
+  it("exports FIVE_REVENUE_PILLARS with the five current routes", () => {
     expect(FIVE_REVENUE_PILLARS).toBeDefined();
-    expect(FIVE_REVENUE_PILLARS.length).toBe(4);
+    expect(FIVE_REVENUE_PILLARS.length).toBe(5);
 
     const hrefs = FIVE_REVENUE_PILLARS.map((p) => p.href);
-    const expectedRoutes = ["/picks", "/props", "/packages", "/fantasy/dfs"];
+    const expectedRoutes = ["/ev", "/picks", "/fantasy/dfs", "/record", "/pricing"];
 
     expect(hrefs).toEqual(expectedRoutes);
 
@@ -58,14 +58,14 @@ describe("Storefront navigation  -  four weekly doors over the sealed Week 8 boa
     }
   });
 
-  it("Nav component renders the four pillar links in the bar", () => {
+  it("Nav component renders the five pillar links in the bar", () => {
     const { container } = render(React.createElement(Nav));
 
     const renderedHrefs = Array.from(container.querySelectorAll("a"))
       .map((a) => a.getAttribute("href"))
       .filter(Boolean);
 
-    for (const route of ["/picks", "/props", "/packages", "/fantasy/dfs"]) {
+    for (const route of ["/ev", "/picks", "/fantasy/dfs", "/record", "/pricing"]) {
       expect(renderedHrefs).toContain(route);
     }
 

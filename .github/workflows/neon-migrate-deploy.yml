@@ -1,0 +1,78 @@
+# .github/workflows/neon-migrate-deploy.yml
+# Manual operator workflow to apply pending Prisma migrations to Neon over TCP 5432
+# and verify schema parity over Neon HTTP (TLS 443), unblocking Vercel production builds.
+# STRICT SLEEP GUARD: Fails closed inside 08:30-12:30 UTC (02:30-06:30 America/Chicago).
+
+name: Neon Prisma Migrate Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: "If true, only check Neon HTTP migration parity without applying migrations"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-prisma-migrate-deploy
+  cancel-in-progress: false
+
+jobs:
+  migrate-deploy:
+    name: Apply Prisma Migrations (Awake Window Only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Enforce Neon sleep window guard (08:30-12:30 UTC)
+        run: |
+          UTC_HHMM=$(date -u +"%H%M")
+          UTC_INT=$((10#$UTC_HHMM))
+          echo "Current UTC time (HHMM): ${UTC_HHMM}"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "FAIL-CLOSED: Inside Neon sleep window (08:30-12:30 UTC / 02:30-06:30 CT). Refusing DB connection."
+            exit 1
+          fi
+          echo "PASS: Outside Neon sleep window."
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Generate Prisma client
+        run: npm run db:generate
+
+      - name: Validate Prisma schema
+        env:
+          DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci?schema=public"
+          DIRECT_URL: "postgresql://ci:ci@localhost:5432/ci?schema=public"
+        run: npx prisma validate --schema packages/db/prisma/schema.prisma
+
+      - name: Apply pending migrations to Neon (TCP 5432)
+        if: ${{ !inputs.verify_only }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: |
+          if [ -z "${DATABASE_URL:-}" ] || [ -z "${DIRECT_URL:-}" ]; then
+            echo "FAIL-CLOSED: DATABASE_URL or DIRECT_URL secret is unset."
+            exit 1
+          fi
+          npm run db:migrate --workspace=packages/db
+
+      - name: Verify Neon HTTP (443) migration parity
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: node scripts/deploy/neon-http-migration-parity.mjs

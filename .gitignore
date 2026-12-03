@@ -299,3 +299,6 @@ intelligence/intel_plus_2026_11_27/**/*.db
 # Secret-hygiene guards (2026-12-01): prevent accidental commit of raw Neon/credential dumps
 brain/mind_*.jsonl
 .agents/teamwork/**/BRIEFING.md
+
+# Raw live NBA HTTP response cache (ephemeral)
+data/nba/cache/

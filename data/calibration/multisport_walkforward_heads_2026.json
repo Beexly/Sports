@@ -1,6 +1,6 @@
 {
   "schema": "gse_multisport_walkforward_heads_v2",
-  "generated_at_utc": "2026-11-21T01:23:05.813466+00:00",
+  "generated_at_utc": "2026-12-02T21:04:54.555943+00:00",
   "no_fake_data_law": true,
   "sports": {
     "NHL": {
@@ -49,26 +49,27 @@
           "spine_age_hours": 1.0
         },
         "reasons": [
-          "Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`).",
+          "Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).",
           "MoneyPuck historical feed lacks posted two-sided NHL sportsbook closing odds; held in Tier-B paper learning until closing-line validation."
         ]
       }
     },
     "NBA": {
-      "strictly_causal": false,
-      "n_oos": 0,
-      "walkforward_brier": 0.255,
-      "walkforward_log_loss": 0.70315,
-      "walkforward_ece": 0.0,
-      "walkforward_equal_mass_ece": 0.0,
-      "market_baseline_brier": 0.25,
-      "market_baseline_log_loss": 0.69315,
-      "walkforward_accuracy": 0.0,
-      "eligible_for_play": false,
+      "strictly_causal": true,
+      "w_sim": 0.45,
+      "temp": 1.15,
+      "max_prob_cap": 0.74,
+      "walkforward_brier": 0.22098,
+      "walkforward_log_loss": 0.63271,
+      "walkforward_ece": 0.01208,
+      "walkforward_equal_mass_ece": 0.10812,
+      "market_baseline_brier": 0.24654,
+      "market_baseline_log_loss": 0.68621,
+      "walkforward_accuracy": 0.6315,
+      "winner_accuracy": 0.6447,
+      "n_oos": 10641,
       "has_closing_odds": false,
-      "w_sim": 0.15,
-      "temp": 0.65,
-      "max_prob_cap": 0.62,
+      "eligible_for_play": false,
       "readiness": {
         "sport": "NBA",
         "market_family": "game_spread_and_fatigue",
@@ -92,19 +93,16 @@
           ]
         },
         "observed": {
-          "n_oos": 0,
-          "walkforward_brier": 0.255,
-          "market_baseline_brier": 0.25,
-          "walkforward_accuracy": 0.0,
-          "strictly_causal": false,
+          "n_oos": 10641,
+          "walkforward_brier": 0.22098,
+          "market_baseline_brier": 0.24654,
+          "walkforward_accuracy": 0.6315,
+          "strictly_causal": true,
           "spine_age_hours": 1.0
         },
         "reasons": [
-          "Calibration head lacks strictly_causal walk-forward verification.",
-          "OOS sample 0 < required 150 for NBA.",
-          "Walk-forward Brier 0.25500 >= market baseline 0.25000.",
-          "OOS accuracy 0.0000 < NBA floor 0.555.",
-          "Market family explicitly quarantined by causal calibration head (`eligible_for_play=False`)."
+          "Market family not explicitly eligible in causal calibration head (`eligible_for_play != True`).",
+          "NBA historical lake lacks live Pinnacle 487 two-sided closing odds; held in Tier-B paper learning until live n >= 150 closing-line validation clears."
         ]
       }
     }

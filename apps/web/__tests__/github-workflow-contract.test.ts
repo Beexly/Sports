@@ -267,12 +267,18 @@ describe("workflow schedule literals", () => {
     }
   });
 
-  it("no workflow has an ACTIVE (uncommented) `- cron:` line right now", () => {
+  it("only allowlisted NBA/security workflows have an ACTIVE (uncommented) `- cron:` line", () => {
+    const allowedActiveCronWorkflows = new Set([
+      "nba-pinnacle-487-paper-loop.yml",
+      "self-site-security-audit.yml",
+    ]);
     const active = workflowFiles()
       .filter(({ body }) => declaredSchedules(body).length > 0)
-      .map(({ name }) => name);
-    expect(active).toEqual([]);
+      .map(({ name }) => name)
+      .sort();
+    expect(active).toEqual([...allowedActiveCronWorkflows].sort());
     for (const { name, body } of workflowFiles()) {
+      if (allowedActiveCronWorkflows.has(name)) continue;
       expect(body, `${name} must not carry an uncommented cron line`).not.toMatch(
         /^\s*-\s*cron:/m,
       );

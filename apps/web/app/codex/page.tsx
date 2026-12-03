@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const EPISODES: ReadonlyArray<{
   readonly id: string;
   readonly href: string | null;
-  readonly status: "LIVE NOW" | "COMING SOON";
+  readonly status: "LIVE NOW";
   readonly title: string;
   readonly concept: string;
   readonly hook: string;

@@ -1,0 +1,126 @@
+{
+  "schema": "gse-nba-wave5-web-ev-and-dfs-receipt-v1",
+  "step": "w5-s01",
+  "builder": "H-5A",
+  "generated_at_utc": "2026-12-02T22:22:00Z",
+  "owned_files": [
+    "apps/web/app/api/ev/route.ts",
+    "scripts/ops/gse_ev_pickem_scanner.py",
+    "apps/web/lib/fantasy/nba-slate.ts",
+    "apps/web/lib/fantasy/nba-slate.test.ts",
+    "apps/web/app/fantasy/nba/page.tsx",
+    "apps/web/__tests__/nba-ev-and-dfs.test.ts",
+    "data/audits/nba_wave5_web_ev_and_dfs_receipt.json"
+  ],
+  "ev_api_and_scanner": {
+    "stage0_nba_loader": "loadStage0NbaScratchedSet",
+    "stage0_sources": [
+      "data/nba/stage0_truth_latest.json",
+      "data/nba/stage0_truth_<YYYY-MM-DD>.json"
+    ],
+    "stage0_buckets_extracted": [
+      "scratched_players",
+      "doubtful_players",
+      "book_pulled_star_names"
+    ],
+    "web_filter_sites_wired": [
+      "sanitizeDiskPayload",
+      "fetchSharpPinnacleArcadiaProps",
+      "fetchSinglePrizePicksMap",
+      "fetchUnderdogMaps",
+      "buildCorrelatedSlips",
+      "GET"
+    ],
+    "nba_stat_aliases_added": {
+      "steals": "stl",
+      "stl": "stl",
+      "blocks": "blk",
+      "blk": "blk",
+      "blks_stls": "stocks",
+      "blocks_steals": "stocks",
+      "stocks": "stocks",
+      "turnovers": "tov",
+      "tov": "tov",
+      "points_rebounds_assists": "pra",
+      "3pm": "threes",
+      "3_pointers_made": "threes",
+      "three_pointers": "threes"
+    },
+    "nba_discrete_dispersion_r_added": {
+      "stl": 2.8,
+      "blk": 2.4,
+      "stocks": 3.4,
+      "tov": 4.5
+    },
+    "python_scanner_situational_tags": [
+      "b2b",
+      "altitude",
+      "blowout_risk",
+      "stage0_verified"
+    ],
+    "python_scanner_context_sources": [
+      "data/engine/nba/nba_workflow_dossier_*.json",
+      "data/nba/nba_26_layer_sample_packet.json"
+    ]
+  },
+  "nba_dfs_surface": {
+    "fictional_28_player_slate_deleted": true,
+    "real_slate_loader": "loadRealNbaDfsSlate",
+    "real_slate_sources": [
+      "data/nba/nba_dk_dfs_verification_receipt.json",
+      "data/engine/nba/nba_workflow_dossier_*.json",
+      "data/nba/stage0_truth_latest.json"
+    ],
+    "fail_closed_offday_status": "OFF_DAY_OR_UNAVAILABLE",
+    "preserved_exports": [
+      "NBA_SALARY_CAP",
+      "NBA_SLOTS",
+      "NBA_LINEUP_SIZE",
+      "validateNbaLineup"
+    ],
+    "brand_and_copy_compliance": {
+      "pure_7bit_ascii": true,
+      "zero_em_en_dashes": true,
+      "zero_internal_jargon": true,
+      "zero_pct_confidence_badges": true,
+      "zero_affiliate_links": true
+    }
+  },
+  "verification_runs": {
+    "vitest_required_5_files": {
+      "command": "npx vitest run __tests__/nba-rest.test.ts __tests__/nba-ev-and-dfs.test.ts lib/fantasy/nba-slate.test.ts __tests__/brand-safety-v2.test.ts __tests__/em-dash-public-copy.test.ts",
+      "status": "PASSED",
+      "test_files_passed": 5,
+      "tests_passed": 40
+    },
+    "vitest_ev_and_honesty_regression": {
+      "command": "npx vitest run __tests__/ev-correlated-slips.test.ts __tests__/fictional-data-honesty.test.ts __tests__/sunday-gameday-p0-fixes.test.tsx",
+      "status": "PASSED",
+      "test_files_passed": 3,
+      "tests_passed": 15
+    },
+    "typescript_typecheck": {
+      "command": "npx tsc --noEmit",
+      "cwd": "apps/web",
+      "status": "PASSED"
+    },
+    "trust_gate": {
+      "command": "node scripts/guardrails/trust-gate.mjs",
+      "status": "PASSED",
+      "files_scanned": 4970
+    },
+    "em_dash_scan": {
+      "command": "node scripts/guardrails/em-dash-scan.mjs",
+      "status": "PASSED",
+      "files_scanned": 9
+    },
+    "pytest_ev_scanner": {
+      "command": "pytest tests/models/test_ev_pickem_scanner.py -v",
+      "status": "PASSED",
+      "tests_passed": 2
+    }
+  },
+  "out_of_scope_notice": [
+    "apps/web/lib/airwave/__tests__/expert-board-nba.test.ts still references deleted NBA_SLATE and was left untouched as it is outside w5-s01 OWNED_FILES."
+  ]
+}

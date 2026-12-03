@@ -144,7 +144,7 @@ export default async function EvScannerPage({
                         </td>
                         <td
                           className={`px-4 py-3 font-mono font-semibold ${
-                            ev5 >= 0 ? "text-emerald-400" : "text-[#C4BFB6]"
+                            ev5 >= 0 ? "text-verify" : "text-[#C4BFB6]"
                           }`}
                         >
                           {ev5 >= 0 ? "+" : ""}
@@ -231,7 +231,7 @@ export default async function EvScannerPage({
                       <span className="font-semibold text-[#FF4D2E]">
                         {slip.sport} | {slip.team} | {slip.book}
                       </span>
-                      <span className="text-emerald-400">
+                      <span className="text-verify">
                         Synergy +{slip.correlation_rho.toFixed(2)} | Score {slip.combined_ev_score.toFixed(2)}
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export default async function EvScannerPage({
           ) : (
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border border-[#252833] bg-[#12141C] p-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-400">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-verify">
                   {matchingSlips.length} live same-team correlated stacks detected
                 </p>
                 <p className="mt-1 max-w-2xl text-xs text-[#C4BFB6]">

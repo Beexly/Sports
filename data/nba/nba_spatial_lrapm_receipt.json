@@ -1,0 +1,5175 @@
+{
+  "schema_version": "nba_spatial_lrapm_sinkhorn_v1",
+  "generated_at_utc": "2026-12-03T06:24:12.863544+00:00",
+  "season": "2026-27",
+  "zero_bookmaker_contamination_verified": true,
+  "pure_7bit_ascii_verified": true,
+  "lake_counts": {
+    "pbpstats_team_totals_rows": 30,
+    "pbpstats_player_totals_rows": 485,
+    "pbpstats_assist_combos_rows": 3575,
+    "player_box_team_game_rows": 622
+  },
+  "section_1_shot_diet_and_3pt_defense": {
+    "trap_blocker_4_raw_opp_3pt_pct_banned": true,
+    "n_teams": 30,
+    "team_5zone_and_allowed_profiles": {
+      "ORL": {
+        "team": "ORL",
+        "games_played": 19,
+        "off_poss": 1831.0,
+        "def_poss": 1839.0,
+        "off_ortg": 111.9607,
+        "def_drtg": 114.3013,
+        "block_rate_per_100_def_poss": 4.2958,
+        "blocks_recovered_pct": 0.6076,
+        "shooting_foul_rate_per_100_def_poss": 10.4948,
+        "off_5zone_diet": {
+          "total_fga": 1618.0,
+          "total_fgm": 736.0,
+          "expected_fg_pps": 1.077875,
+          "shot_quality_avg": 0.52951,
+          "zones": {
+            "AtRim": {
+              "fga": 333.0,
+              "fgm": 246.0,
+              "freq": 0.20581,
+              "acc": 0.738739,
+              "assisted": 0.617886,
+              "blocked": 0.072072,
+              "pps": 1.477477
+            },
+            "ShortMid": {
+              "fga": 444.0,
+              "fgm": 185.0,
+              "freq": 0.274413,
+              "acc": 0.416667,
+              "assisted": 0.481081,
+              "blocked": 0.126126,
+              "pps": 0.833333
+            },
+            "LongMid": {
+              "fga": 83.0,
+              "fgm": 33.0,
+              "freq": 0.051298,
+              "acc": 0.39759,
+              "assisted": 0.545455,
+              "blocked": 0.048193,
+              "pps": 0.795181
+            },
+            "Corner3": {
+              "fga": 225.0,
+              "fgm": 81.0,
+              "freq": 0.139061,
+              "acc": 0.36,
+              "assisted": 0.987654,
+              "blocked": 0.017778,
+              "pps": 1.08
+            },
+            "Arc3": {
+              "fga": 533.0,
+              "fgm": 191.0,
+              "freq": 0.329419,
+              "acc": 0.358349,
+              "assisted": 0.895288,
+              "blocked": 0.003752,
+              "pps": 1.075047
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 19,
+          "obs_opp_3pa_share": 0.439024,
+          "obs_opp_2pa_share": 0.560976,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.015719,
+          "estimated_contest_freq": 0.492385,
+          "rim_deterrence_index": -0.127148,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "CHA": {
+        "team": "CHA",
+        "games_played": 19,
+        "off_poss": 1811.0,
+        "def_poss": 1815.0,
+        "off_ortg": 107.4544,
+        "def_drtg": 115.8127,
+        "block_rate_per_100_def_poss": 4.573,
+        "blocks_recovered_pct": 0.6627,
+        "shooting_foul_rate_per_100_def_poss": 9.8623,
+        "off_5zone_diet": {
+          "total_fga": 1666.0,
+          "total_fgm": 683.0,
+          "expected_fg_pps": 0.981392,
+          "shot_quality_avg": 0.541214,
+          "zones": {
+            "AtRim": {
+              "fga": 408.0,
+              "fgm": 277.0,
+              "freq": 0.244898,
+              "acc": 0.678922,
+              "assisted": 0.559567,
+              "blocked": 0.080882,
+              "pps": 1.357843
+            },
+            "ShortMid": {
+              "fga": 339.0,
+              "fgm": 111.0,
+              "freq": 0.203481,
+              "acc": 0.327434,
+              "assisted": 0.342342,
+              "blocked": 0.123894,
+              "pps": 0.654867
+            },
+            "LongMid": {
+              "fga": 75.0,
+              "fgm": 26.0,
+              "freq": 0.045018,
+              "acc": 0.346667,
+              "assisted": 0.461538,
+              "blocked": 0.013333,
+              "pps": 0.693333
+            },
+            "Corner3": {
+              "fga": 196.0,
+              "fgm": 67.0,
+              "freq": 0.117647,
+              "acc": 0.341837,
+              "assisted": 0.970149,
+              "blocked": 0.005102,
+              "pps": 1.02551
+            },
+            "Arc3": {
+              "fga": 648.0,
+              "fgm": 202.0,
+              "freq": 0.388956,
+              "acc": 0.311728,
+              "assisted": 0.787129,
+              "blocked": 0.009259,
+              "pps": 0.935185
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 19,
+          "obs_opp_3pa_share": 0.436943,
+          "obs_opp_2pa_share": 0.563057,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.991567,
+          "estimated_contest_freq": 0.497133,
+          "rim_deterrence_index": -0.070825,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "OKC": {
+        "team": "OKC",
+        "games_played": 21,
+        "off_poss": 2067.0,
+        "def_poss": 2057.0,
+        "off_ortg": 114.5138,
+        "def_drtg": 112.6398,
+        "block_rate_per_100_def_poss": 5.1045,
+        "blocks_recovered_pct": 0.581,
+        "shooting_foul_rate_per_100_def_poss": 9.334,
+        "off_5zone_diet": {
+          "total_fga": 1931.0,
+          "total_fgm": 893.0,
+          "expected_fg_pps": 1.052304,
+          "shot_quality_avg": 0.543541,
+          "zones": {
+            "AtRim": {
+              "fga": 554.0,
+              "fgm": 346.0,
+              "freq": 0.286898,
+              "acc": 0.624549,
+              "assisted": 0.508671,
+              "blocked": 0.102888,
+              "pps": 1.249097
+            },
+            "ShortMid": {
+              "fga": 488.0,
+              "fgm": 216.0,
+              "freq": 0.252719,
+              "acc": 0.442623,
+              "assisted": 0.421296,
+              "blocked": 0.077869,
+              "pps": 0.885246
+            },
+            "LongMid": {
+              "fga": 191.0,
+              "fgm": 85.0,
+              "freq": 0.098912,
+              "acc": 0.445026,
+              "assisted": 0.329412,
+              "blocked": 0.031414,
+              "pps": 0.890052
+            },
+            "Corner3": {
+              "fga": 178.0,
+              "fgm": 52.0,
+              "freq": 0.09218,
+              "acc": 0.292135,
+              "assisted": 0.961538,
+              "blocked": 0.022472,
+              "pps": 0.876404
+            },
+            "Arc3": {
+              "fga": 520.0,
+              "fgm": 194.0,
+              "freq": 0.269291,
+              "acc": 0.373077,
+              "assisted": 0.716495,
+              "blocked": 0.011538,
+              "pps": 1.119231
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.480361,
+          "obs_opp_2pa_share": 0.519639,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.112737,
+          "estimated_contest_freq": 0.492839,
+          "rim_deterrence_index": 0.037169,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "DET": {
+        "team": "DET",
+        "games_played": 20,
+        "off_poss": 1965.0,
+        "def_poss": 1965.0,
+        "off_ortg": 114.1985,
+        "def_drtg": 108.2952,
+        "block_rate_per_100_def_poss": 5.8015,
+        "blocks_recovered_pct": 0.5789,
+        "shooting_foul_rate_per_100_def_poss": 9.1603,
+        "off_5zone_diet": {
+          "total_fga": 1744.0,
+          "total_fgm": 809.0,
+          "expected_fg_pps": 1.081421,
+          "shot_quality_avg": 0.542827,
+          "zones": {
+            "AtRim": {
+              "fga": 500.0,
+              "fgm": 319.0,
+              "freq": 0.286697,
+              "acc": 0.638,
+              "assisted": 0.62069,
+              "blocked": 0.096,
+              "pps": 1.276
+            },
+            "ShortMid": {
+              "fga": 384.0,
+              "fgm": 167.0,
+              "freq": 0.220183,
+              "acc": 0.434896,
+              "assisted": 0.586826,
+              "blocked": 0.111979,
+              "pps": 0.869792
+            },
+            "LongMid": {
+              "fga": 130.0,
+              "fgm": 55.0,
+              "freq": 0.074541,
+              "acc": 0.423077,
+              "assisted": 0.436364,
+              "blocked": 0.023077,
+              "pps": 0.846154
+            },
+            "Corner3": {
+              "fga": 213.0,
+              "fgm": 72.0,
+              "freq": 0.122133,
+              "acc": 0.338028,
+              "assisted": 0.986111,
+              "blocked": 0.018779,
+              "pps": 1.014085
+            },
+            "Arc3": {
+              "fga": 517.0,
+              "fgm": 196.0,
+              "freq": 0.296445,
+              "acc": 0.37911,
+              "assisted": 0.857143,
+              "blocked": 0.007737,
+              "pps": 1.137331
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.419224,
+          "obs_opp_2pa_share": 0.580776,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.959223,
+          "estimated_contest_freq": 0.512202,
+          "rim_deterrence_index": 0.178791,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "BOS": {
+        "team": "BOS",
+        "games_played": 21,
+        "off_poss": 2030.0,
+        "def_poss": 2020.0,
+        "off_ortg": 115.1724,
+        "def_drtg": 107.2277,
+        "block_rate_per_100_def_poss": 4.4059,
+        "blocks_recovered_pct": 0.5393,
+        "shooting_foul_rate_per_100_def_poss": 9.5545,
+        "off_5zone_diet": {
+          "total_fga": 1868.0,
+          "total_fgm": 832.0,
+          "expected_fg_pps": 1.071733,
+          "shot_quality_avg": 0.539114,
+          "zones": {
+            "AtRim": {
+              "fga": 437.0,
+              "fgm": 291.0,
+              "freq": 0.23394,
+              "acc": 0.665904,
+              "assisted": 0.608247,
+              "blocked": 0.10984,
+              "pps": 1.331808
+            },
+            "ShortMid": {
+              "fga": 334.0,
+              "fgm": 143.0,
+              "freq": 0.178801,
+              "acc": 0.428144,
+              "assisted": 0.58042,
+              "blocked": 0.095808,
+              "pps": 0.856287
+            },
+            "LongMid": {
+              "fga": 164.0,
+              "fgm": 60.0,
+              "freq": 0.087794,
+              "acc": 0.365854,
+              "assisted": 0.433333,
+              "blocked": 0.02439,
+              "pps": 0.731707
+            },
+            "Corner3": {
+              "fga": 221.0,
+              "fgm": 88.0,
+              "freq": 0.118308,
+              "acc": 0.39819,
+              "assisted": 0.954545,
+              "blocked": 0.00905,
+              "pps": 1.19457
+            },
+            "Arc3": {
+              "fga": 712.0,
+              "fgm": 250.0,
+              "freq": 0.381156,
+              "acc": 0.351124,
+              "assisted": 0.76,
+              "blocked": 0.009831,
+              "pps": 1.053371
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.484402,
+          "obs_opp_2pa_share": 0.515598,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.100549,
+          "estimated_contest_freq": 0.486717,
+          "rim_deterrence_index": -0.104778,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "PHI": {
+        "team": "PHI",
+        "games_played": 22,
+        "off_poss": 2174.0,
+        "def_poss": 2162.0,
+        "off_ortg": 114.6734,
+        "def_drtg": 113.8298,
+        "block_rate_per_100_def_poss": 4.4403,
+        "blocks_recovered_pct": 0.6562,
+        "shooting_foul_rate_per_100_def_poss": 10.7771,
+        "off_5zone_diet": {
+          "total_fga": 1930.0,
+          "total_fgm": 896.0,
+          "expected_fg_pps": 1.062176,
+          "shot_quality_avg": 0.544512,
+          "zones": {
+            "AtRim": {
+              "fga": 584.0,
+              "fgm": 384.0,
+              "freq": 0.302591,
+              "acc": 0.657534,
+              "assisted": 0.661458,
+              "blocked": 0.104452,
+              "pps": 1.315068
+            },
+            "ShortMid": {
+              "fga": 385.0,
+              "fgm": 162.0,
+              "freq": 0.199482,
+              "acc": 0.420779,
+              "assisted": 0.419753,
+              "blocked": 0.109091,
+              "pps": 0.841558
+            },
+            "LongMid": {
+              "fga": 207.0,
+              "fgm": 92.0,
+              "freq": 0.107254,
+              "acc": 0.444444,
+              "assisted": 0.478261,
+              "blocked": 0.038647,
+              "pps": 0.888889
+            },
+            "Corner3": {
+              "fga": 203.0,
+              "fgm": 77.0,
+              "freq": 0.105181,
+              "acc": 0.37931,
+              "assisted": 0.987013,
+              "blocked": 0.019704,
+              "pps": 1.137931
+            },
+            "Arc3": {
+              "fga": 551.0,
+              "fgm": 181.0,
+              "freq": 0.285492,
+              "acc": 0.328494,
+              "assisted": 0.80663,
+              "blocked": 0.00726,
+              "pps": 0.985481
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.414899,
+          "obs_opp_2pa_share": 0.585101,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.924981,
+          "estimated_contest_freq": 0.501112,
+          "rim_deterrence_index": -0.097788,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "NYK": {
+        "team": "NYK",
+        "games_played": 21,
+        "off_poss": 2009.0,
+        "def_poss": 2006.0,
+        "off_ortg": 114.6341,
+        "def_drtg": 110.668,
+        "block_rate_per_100_def_poss": 4.8355,
+        "blocks_recovered_pct": 0.5773,
+        "shooting_foul_rate_per_100_def_poss": 9.671,
+        "off_5zone_diet": {
+          "total_fga": 1853.0,
+          "total_fgm": 832.0,
+          "expected_fg_pps": 1.059363,
+          "shot_quality_avg": 0.553636,
+          "zones": {
+            "AtRim": {
+              "fga": 533.0,
+              "fgm": 328.0,
+              "freq": 0.287642,
+              "acc": 0.615385,
+              "assisted": 0.621951,
+              "blocked": 0.146341,
+              "pps": 1.230769
+            },
+            "ShortMid": {
+              "fga": 319.0,
+              "fgm": 133.0,
+              "freq": 0.172153,
+              "acc": 0.416928,
+              "assisted": 0.541353,
+              "blocked": 0.07837,
+              "pps": 0.833856
+            },
+            "LongMid": {
+              "fga": 174.0,
+              "fgm": 72.0,
+              "freq": 0.093902,
+              "acc": 0.413793,
+              "assisted": 0.416667,
+              "blocked": 0.028736,
+              "pps": 0.827586
+            },
+            "Corner3": {
+              "fga": 224.0,
+              "fgm": 81.0,
+              "freq": 0.120885,
+              "acc": 0.361607,
+              "assisted": 0.925926,
+              "blocked": 0.022321,
+              "pps": 1.084821
+            },
+            "Arc3": {
+              "fga": 603.0,
+              "fgm": 218.0,
+              "freq": 0.325418,
+              "acc": 0.361526,
+              "assisted": 0.87156,
+              "blocked": 0.006633,
+              "pps": 1.084577
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.448314,
+          "obs_opp_2pa_share": 0.551686,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.01343,
+          "estimated_contest_freq": 0.498051,
+          "rim_deterrence_index": -0.017488,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "WAS": {
+        "team": "WAS",
+        "games_played": 21,
+        "off_poss": 2076.0,
+        "def_poss": 2072.0,
+        "off_ortg": 110.5973,
+        "def_drtg": 117.7124,
+        "block_rate_per_100_def_poss": 5.4054,
+        "blocks_recovered_pct": 0.4911,
+        "shooting_foul_rate_per_100_def_poss": 9.0251,
+        "off_5zone_diet": {
+          "total_fga": 1805.0,
+          "total_fgm": 819.0,
+          "expected_fg_pps": 1.036565,
+          "shot_quality_avg": 0.531682,
+          "zones": {
+            "AtRim": {
+              "fga": 497.0,
+              "fgm": 350.0,
+              "freq": 0.275346,
+              "acc": 0.704225,
+              "assisted": 0.634286,
+              "blocked": 0.064386,
+              "pps": 1.408451
+            },
+            "ShortMid": {
+              "fga": 418.0,
+              "fgm": 163.0,
+              "freq": 0.231579,
+              "acc": 0.389952,
+              "assisted": 0.429448,
+              "blocked": 0.086124,
+              "pps": 0.779904
+            },
+            "LongMid": {
+              "fga": 194.0,
+              "fgm": 73.0,
+              "freq": 0.107479,
+              "acc": 0.376289,
+              "assisted": 0.424658,
+              "blocked": 0.015464,
+              "pps": 0.752577
+            },
+            "Corner3": {
+              "fga": 214.0,
+              "fgm": 72.0,
+              "freq": 0.11856,
+              "acc": 0.336449,
+              "assisted": 0.902778,
+              "blocked": 0.018692,
+              "pps": 1.009346
+            },
+            "Arc3": {
+              "fga": 482.0,
+              "fgm": 161.0,
+              "freq": 0.267036,
+              "acc": 0.334025,
+              "assisted": 0.73913,
+              "blocked": 0.008299,
+              "pps": 1.002075
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.415424,
+          "obs_opp_2pa_share": 0.584576,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.927122,
+          "estimated_contest_freq": 0.510746,
+          "rim_deterrence_index": 0.098308,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "SAC": {
+        "team": "SAC",
+        "games_played": 20,
+        "off_poss": 1985.0,
+        "def_poss": 1989.0,
+        "off_ortg": 107.2544,
+        "def_drtg": 120.0101,
+        "block_rate_per_100_def_poss": 3.4188,
+        "blocks_recovered_pct": 0.6029,
+        "shooting_foul_rate_per_100_def_poss": 11.7647,
+        "off_5zone_diet": {
+          "total_fga": 1738.0,
+          "total_fgm": 779.0,
+          "expected_fg_pps": 1.032221,
+          "shot_quality_avg": 0.510181,
+          "zones": {
+            "AtRim": {
+              "fga": 336.0,
+              "fgm": 231.0,
+              "freq": 0.193326,
+              "acc": 0.6875,
+              "assisted": 0.645022,
+              "blocked": 0.065476,
+              "pps": 1.375
+            },
+            "ShortMid": {
+              "fga": 537.0,
+              "fgm": 250.0,
+              "freq": 0.308976,
+              "acc": 0.465549,
+              "assisted": 0.52,
+              "blocked": 0.119181,
+              "pps": 0.931099
+            },
+            "LongMid": {
+              "fga": 155.0,
+              "fgm": 62.0,
+              "freq": 0.089183,
+              "acc": 0.4,
+              "assisted": 0.435484,
+              "blocked": 0.025806,
+              "pps": 0.8
+            },
+            "Corner3": {
+              "fga": 148.0,
+              "fgm": 49.0,
+              "freq": 0.085155,
+              "acc": 0.331081,
+              "assisted": 1.0,
+              "blocked": 0.013514,
+              "pps": 0.993243
+            },
+            "Arc3": {
+              "fga": 562.0,
+              "fgm": 187.0,
+              "freq": 0.32336,
+              "acc": 0.33274,
+              "assisted": 0.754011,
+              "blocked": 0.016014,
+              "pps": 0.998221
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.441176,
+          "obs_opp_2pa_share": 0.558824,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.008809,
+          "estimated_contest_freq": 0.484028,
+          "rim_deterrence_index": -0.305344,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "NOP": {
+        "team": "NOP",
+        "games_played": 22,
+        "off_poss": 2245.0,
+        "def_poss": 2246.0,
+        "off_ortg": 111.4922,
+        "def_drtg": 117.943,
+        "block_rate_per_100_def_poss": 4.4524,
+        "blocks_recovered_pct": 0.55,
+        "shooting_foul_rate_per_100_def_poss": 11.7542,
+        "off_5zone_diet": {
+          "total_fga": 1936.0,
+          "total_fgm": 867.0,
+          "expected_fg_pps": 1.010848,
+          "shot_quality_avg": 0.55021,
+          "zones": {
+            "AtRim": {
+              "fga": 729.0,
+              "fgm": 444.0,
+              "freq": 0.37655,
+              "acc": 0.609053,
+              "assisted": 0.567568,
+              "blocked": 0.109739,
+              "pps": 1.218107
+            },
+            "ShortMid": {
+              "fga": 423.0,
+              "fgm": 164.0,
+              "freq": 0.218492,
+              "acc": 0.387707,
+              "assisted": 0.359756,
+              "blocked": 0.111111,
+              "pps": 0.775414
+            },
+            "LongMid": {
+              "fga": 106.0,
+              "fgm": 36.0,
+              "freq": 0.054752,
+              "acc": 0.339623,
+              "assisted": 0.361111,
+              "blocked": 0.018868,
+              "pps": 0.679245
+            },
+            "Corner3": {
+              "fga": 157.0,
+              "fgm": 52.0,
+              "freq": 0.081095,
+              "acc": 0.33121,
+              "assisted": 0.980769,
+              "blocked": 0.006369,
+              "pps": 0.993631
+            },
+            "Arc3": {
+              "fga": 521.0,
+              "fgm": 171.0,
+              "freq": 0.269112,
+              "acc": 0.328215,
+              "assisted": 0.818713,
+              "blocked": 0.009597,
+              "pps": 0.984645
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.448884,
+          "obs_opp_2pa_share": 0.551116,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.049408,
+          "estimated_contest_freq": 0.491281,
+          "rim_deterrence_index": -0.095329,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "MIL": {
+        "team": "MIL",
+        "games_played": 22,
+        "off_poss": 2197.0,
+        "def_poss": 2208.0,
+        "off_ortg": 110.1957,
+        "def_drtg": 119.2482,
+        "block_rate_per_100_def_poss": 4.8913,
+        "blocks_recovered_pct": 0.5926,
+        "shooting_foul_rate_per_100_def_poss": 10.6884,
+        "off_5zone_diet": {
+          "total_fga": 1972.0,
+          "total_fgm": 868.0,
+          "expected_fg_pps": 1.04716,
+          "shot_quality_avg": 0.552028,
+          "zones": {
+            "AtRim": {
+              "fga": 557.0,
+              "fgm": 359.0,
+              "freq": 0.282454,
+              "acc": 0.644524,
+              "assisted": 0.543175,
+              "blocked": 0.095153,
+              "pps": 1.289048
+            },
+            "ShortMid": {
+              "fga": 360.0,
+              "fgm": 153.0,
+              "freq": 0.182556,
+              "acc": 0.425,
+              "assisted": 0.431373,
+              "blocked": 0.108333,
+              "pps": 0.85
+            },
+            "LongMid": {
+              "fga": 105.0,
+              "fgm": 27.0,
+              "freq": 0.053245,
+              "acc": 0.257143,
+              "assisted": 0.518519,
+              "blocked": 0.057143,
+              "pps": 0.514286
+            },
+            "Corner3": {
+              "fga": 258.0,
+              "fgm": 99.0,
+              "freq": 0.130832,
+              "acc": 0.383721,
+              "assisted": 0.959596,
+              "blocked": 0.023256,
+              "pps": 1.151163
+            },
+            "Arc3": {
+              "fga": 692.0,
+              "fgm": 230.0,
+              "freq": 0.350913,
+              "acc": 0.33237,
+              "assisted": 0.817391,
+              "blocked": 0.015896,
+              "pps": 0.99711
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.462382,
+          "obs_opp_2pa_share": 0.537618,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.069502,
+          "estimated_contest_freq": 0.494132,
+          "rim_deterrence_index": -0.00615,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "DAL": {
+        "team": "DAL",
+        "games_played": 20,
+        "off_poss": 1979.0,
+        "def_poss": 1985.0,
+        "off_ortg": 113.4411,
+        "def_drtg": 113.199,
+        "block_rate_per_100_def_poss": 5.4912,
+        "blocks_recovered_pct": 0.5596,
+        "shooting_foul_rate_per_100_def_poss": 9.7733,
+        "off_5zone_diet": {
+          "total_fga": 1773.0,
+          "total_fgm": 817.0,
+          "expected_fg_pps": 1.064862,
+          "shot_quality_avg": 0.538694,
+          "zones": {
+            "AtRim": {
+              "fga": 453.0,
+              "fgm": 315.0,
+              "freq": 0.255499,
+              "acc": 0.695364,
+              "assisted": 0.587302,
+              "blocked": 0.075055,
+              "pps": 1.390728
+            },
+            "ShortMid": {
+              "fga": 423.0,
+              "fgm": 194.0,
+              "freq": 0.238579,
+              "acc": 0.458629,
+              "assisted": 0.536082,
+              "blocked": 0.106383,
+              "pps": 0.917258
+            },
+            "LongMid": {
+              "fga": 141.0,
+              "fgm": 54.0,
+              "freq": 0.079526,
+              "acc": 0.382979,
+              "assisted": 0.518519,
+              "blocked": 0.028369,
+              "pps": 0.765957
+            },
+            "Corner3": {
+              "fga": 187.0,
+              "fgm": 68.0,
+              "freq": 0.105471,
+              "acc": 0.363636,
+              "assisted": 0.985294,
+              "blocked": 0.016043,
+              "pps": 1.090909
+            },
+            "Arc3": {
+              "fga": 569.0,
+              "fgm": 186.0,
+              "freq": 0.320925,
+              "acc": 0.326889,
+              "assisted": 0.827957,
+              "blocked": 0.010545,
+              "pps": 0.980668
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.440273,
+          "obs_opp_2pa_share": 0.559727,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.024585,
+          "estimated_contest_freq": 0.50382,
+          "rim_deterrence_index": 0.115742,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "BKN": {
+        "team": "BKN",
+        "games_played": 20,
+        "off_poss": 1957.0,
+        "def_poss": 1957.0,
+        "off_ortg": 112.5192,
+        "def_drtg": 121.1037,
+        "block_rate_per_100_def_poss": 4.5478,
+        "blocks_recovered_pct": 0.5393,
+        "shooting_foul_rate_per_100_def_poss": 10.373,
+        "off_5zone_diet": {
+          "total_fga": 1670.0,
+          "total_fgm": 757.0,
+          "expected_fg_pps": 1.080238,
+          "shot_quality_avg": 0.552534,
+          "zones": {
+            "AtRim": {
+              "fga": 491.0,
+              "fgm": 307.0,
+              "freq": 0.294012,
+              "acc": 0.625255,
+              "assisted": 0.553746,
+              "blocked": 0.09776,
+              "pps": 1.250509
+            },
+            "ShortMid": {
+              "fga": 303.0,
+              "fgm": 128.0,
+              "freq": 0.181437,
+              "acc": 0.422442,
+              "assisted": 0.40625,
+              "blocked": 0.135314,
+              "pps": 0.844884
+            },
+            "LongMid": {
+              "fga": 74.0,
+              "fgm": 32.0,
+              "freq": 0.044311,
+              "acc": 0.432432,
+              "assisted": 0.5,
+              "blocked": 0.0,
+              "pps": 0.864865
+            },
+            "Corner3": {
+              "fga": 195.0,
+              "fgm": 66.0,
+              "freq": 0.116766,
+              "acc": 0.338462,
+              "assisted": 0.969697,
+              "blocked": 0.005128,
+              "pps": 1.015385
+            },
+            "Arc3": {
+              "fga": 607.0,
+              "fgm": 224.0,
+              "freq": 0.363473,
+              "acc": 0.369028,
+              "assisted": 0.861607,
+              "blocked": 0.004942,
+              "pps": 1.107084
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.45814,
+          "obs_opp_2pa_share": 0.54186,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.040986,
+          "estimated_contest_freq": 0.492924,
+          "rim_deterrence_index": -0.075945,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "ATL": {
+        "team": "ATL",
+        "games_played": 20,
+        "off_poss": 2044.0,
+        "def_poss": 2038.0,
+        "off_ortg": 112.6712,
+        "def_drtg": 109.421,
+        "block_rate_per_100_def_poss": 3.631,
+        "blocks_recovered_pct": 0.5811,
+        "shooting_foul_rate_per_100_def_poss": 10.0098,
+        "off_5zone_diet": {
+          "total_fga": 1902.0,
+          "total_fgm": 845.0,
+          "expected_fg_pps": 1.042061,
+          "shot_quality_avg": 0.562029,
+          "zones": {
+            "AtRim": {
+              "fga": 544.0,
+              "fgm": 348.0,
+              "freq": 0.286015,
+              "acc": 0.639706,
+              "assisted": 0.614943,
+              "blocked": 0.112132,
+              "pps": 1.279412
+            },
+            "ShortMid": {
+              "fga": 408.0,
+              "fgm": 172.0,
+              "freq": 0.214511,
+              "acc": 0.421569,
+              "assisted": 0.55814,
+              "blocked": 0.088235,
+              "pps": 0.843137
+            },
+            "LongMid": {
+              "fga": 79.0,
+              "fgm": 33.0,
+              "freq": 0.041535,
+              "acc": 0.417722,
+              "assisted": 0.575758,
+              "blocked": 0.012658,
+              "pps": 0.835443
+            },
+            "Corner3": {
+              "fga": 209.0,
+              "fgm": 77.0,
+              "freq": 0.109884,
+              "acc": 0.368421,
+              "assisted": 0.935065,
+              "blocked": 0.023923,
+              "pps": 1.105263
+            },
+            "Arc3": {
+              "fga": 662.0,
+              "fgm": 215.0,
+              "freq": 0.348055,
+              "acc": 0.324773,
+              "assisted": 0.906977,
+              "blocked": 0.015106,
+              "pps": 0.97432
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.421294,
+          "obs_opp_2pa_share": 0.578706,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.960675,
+          "estimated_contest_freq": 0.490035,
+          "rim_deterrence_index": -0.262227,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "CLE": {
+        "team": "CLE",
+        "games_played": 21,
+        "off_poss": 2099.0,
+        "def_poss": 2095.0,
+        "off_ortg": 117.0081,
+        "def_drtg": 117.9475,
+        "block_rate_per_100_def_poss": 5.1074,
+        "blocks_recovered_pct": 0.514,
+        "shooting_foul_rate_per_100_def_poss": 9.3079,
+        "off_5zone_diet": {
+          "total_fga": 1876.0,
+          "total_fgm": 881.0,
+          "expected_fg_pps": 1.101279,
+          "shot_quality_avg": 0.569545,
+          "zones": {
+            "AtRim": {
+              "fga": 588.0,
+              "fgm": 386.0,
+              "freq": 0.313433,
+              "acc": 0.656463,
+              "assisted": 0.603627,
+              "blocked": 0.093537,
+              "pps": 1.312925
+            },
+            "ShortMid": {
+              "fga": 345.0,
+              "fgm": 149.0,
+              "freq": 0.183902,
+              "acc": 0.431884,
+              "assisted": 0.449664,
+              "blocked": 0.06087,
+              "pps": 0.863768
+            },
+            "LongMid": {
+              "fga": 96.0,
+              "fgm": 42.0,
+              "freq": 0.051173,
+              "acc": 0.4375,
+              "assisted": 0.380952,
+              "blocked": 0.03125,
+              "pps": 0.875
+            },
+            "Corner3": {
+              "fga": 233.0,
+              "fgm": 97.0,
+              "freq": 0.1242,
+              "acc": 0.416309,
+              "assisted": 0.958763,
+              "blocked": 0.025751,
+              "pps": 1.248927
+            },
+            "Arc3": {
+              "fga": 614.0,
+              "fgm": 207.0,
+              "freq": 0.327292,
+              "acc": 0.337134,
+              "assisted": 0.724638,
+              "blocked": 0.001629,
+              "pps": 1.011401
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.43419,
+          "obs_opp_2pa_share": 0.56581,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.003091,
+          "estimated_contest_freq": 0.501641,
+          "rim_deterrence_index": 0.037758,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "CHI": {
+        "team": "CHI",
+        "games_played": 20,
+        "off_poss": 2046.0,
+        "def_poss": 2043.0,
+        "off_ortg": 113.6852,
+        "def_drtg": 118.9427,
+        "block_rate_per_100_def_poss": 5.3353,
+        "blocks_recovered_pct": 0.633,
+        "shooting_foul_rate_per_100_def_poss": 10.6216,
+        "off_5zone_diet": {
+          "total_fga": 1811.0,
+          "total_fgm": 823.0,
+          "expected_fg_pps": 1.065709,
+          "shot_quality_avg": 0.576863,
+          "zones": {
+            "AtRim": {
+              "fga": 632.0,
+              "fgm": 412.0,
+              "freq": 0.348978,
+              "acc": 0.651899,
+              "assisted": 0.601942,
+              "blocked": 0.106013,
+              "pps": 1.303797
+            },
+            "ShortMid": {
+              "fga": 259.0,
+              "fgm": 97.0,
+              "freq": 0.143015,
+              "acc": 0.374517,
+              "assisted": 0.463918,
+              "blocked": 0.096525,
+              "pps": 0.749035
+            },
+            "LongMid": {
+              "fga": 77.0,
+              "fgm": 30.0,
+              "freq": 0.042518,
+              "acc": 0.38961,
+              "assisted": 0.5,
+              "blocked": 0.0,
+              "pps": 0.779221
+            },
+            "Corner3": {
+              "fga": 246.0,
+              "fgm": 88.0,
+              "freq": 0.135837,
+              "acc": 0.357724,
+              "assisted": 1.0,
+              "blocked": 0.00813,
+              "pps": 1.073171
+            },
+            "Arc3": {
+              "fga": 597.0,
+              "fgm": 196.0,
+              "freq": 0.329652,
+              "acc": 0.328308,
+              "assisted": 0.892857,
+              "blocked": 0.011725,
+              "pps": 0.984925
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.383532,
+          "obs_opp_2pa_share": 0.616468,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.883238,
+          "estimated_contest_freq": 0.513544,
+          "rim_deterrence_index": 0.084065,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "DEN": {
+        "team": "DEN",
+        "games_played": 19,
+        "off_poss": 1881.0,
+        "def_poss": 1883.0,
+        "off_ortg": 115.8958,
+        "def_drtg": 116.0382,
+        "block_rate_per_100_def_poss": 4.1954,
+        "blocks_recovered_pct": 0.5443,
+        "shooting_foul_rate_per_100_def_poss": 9.3999,
+        "off_5zone_diet": {
+          "total_fga": 1653.0,
+          "total_fgm": 786.0,
+          "expected_fg_pps": 1.073804,
+          "shot_quality_avg": 0.528878,
+          "zones": {
+            "AtRim": {
+              "fga": 454.0,
+              "fgm": 311.0,
+              "freq": 0.274652,
+              "acc": 0.685022,
+              "assisted": 0.598071,
+              "blocked": 0.092511,
+              "pps": 1.370044
+            },
+            "ShortMid": {
+              "fga": 400.0,
+              "fgm": 188.0,
+              "freq": 0.241984,
+              "acc": 0.47,
+              "assisted": 0.547872,
+              "blocked": 0.1,
+              "pps": 0.94
+            },
+            "LongMid": {
+              "fga": 195.0,
+              "fgm": 84.0,
+              "freq": 0.117967,
+              "acc": 0.430769,
+              "assisted": 0.535714,
+              "blocked": 0.015385,
+              "pps": 0.861538
+            },
+            "Corner3": {
+              "fga": 179.0,
+              "fgm": 60.0,
+              "freq": 0.108288,
+              "acc": 0.335196,
+              "assisted": 0.983333,
+              "blocked": 0.022346,
+              "pps": 1.005587
+            },
+            "Arc3": {
+              "fga": 425.0,
+              "fgm": 143.0,
+              "freq": 0.257108,
+              "acc": 0.336471,
+              "assisted": 0.846154,
+              "blocked": 0.007059,
+              "pps": 1.009412
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 19,
+          "obs_opp_3pa_share": 0.436694,
+          "obs_opp_2pa_share": 0.563306,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.049867,
+          "estimated_contest_freq": 0.488633,
+          "rim_deterrence_index": -0.147548,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "GSW": {
+        "team": "GSW",
+        "games_played": 21,
+        "off_poss": 2067.0,
+        "def_poss": 2071.0,
+        "off_ortg": 112.6754,
+        "def_drtg": 113.2786,
+        "block_rate_per_100_def_poss": 5.4563,
+        "blocks_recovered_pct": 0.6018,
+        "shooting_foul_rate_per_100_def_poss": 10.4297,
+        "off_5zone_diet": {
+          "total_fga": 1838.0,
+          "total_fgm": 811.0,
+          "expected_fg_pps": 1.053864,
+          "shot_quality_avg": 0.528479,
+          "zones": {
+            "AtRim": {
+              "fga": 404.0,
+              "fgm": 261.0,
+              "freq": 0.219804,
+              "acc": 0.64604,
+              "assisted": 0.636015,
+              "blocked": 0.108911,
+              "pps": 1.292079
+            },
+            "ShortMid": {
+              "fga": 442.0,
+              "fgm": 203.0,
+              "freq": 0.240479,
+              "acc": 0.459276,
+              "assisted": 0.62069,
+              "blocked": 0.11086,
+              "pps": 0.918552
+            },
+            "LongMid": {
+              "fga": 96.0,
+              "fgm": 32.0,
+              "freq": 0.052231,
+              "acc": 0.333333,
+              "assisted": 0.53125,
+              "blocked": 0.020833,
+              "pps": 0.666667
+            },
+            "Corner3": {
+              "fga": 237.0,
+              "fgm": 86.0,
+              "freq": 0.128945,
+              "acc": 0.362869,
+              "assisted": 0.965116,
+              "blocked": 0.012658,
+              "pps": 1.088608
+            },
+            "Arc3": {
+              "fga": 659.0,
+              "fgm": 229.0,
+              "freq": 0.358542,
+              "acc": 0.347496,
+              "assisted": 0.803493,
+              "blocked": 0.009105,
+              "pps": 1.042489
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.440173,
+          "obs_opp_2pa_share": 0.559827,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.025626,
+          "estimated_contest_freq": 0.503382,
+          "rim_deterrence_index": 0.10865,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "HOU": {
+        "team": "HOU",
+        "games_played": 22,
+        "off_poss": 2126.0,
+        "def_poss": 2134.0,
+        "off_ortg": 122.3895,
+        "def_drtg": 112.4649,
+        "block_rate_per_100_def_poss": 5.6232,
+        "blocks_recovered_pct": 0.5917,
+        "shooting_foul_rate_per_100_def_poss": 9.4658,
+        "off_5zone_diet": {
+          "total_fga": 1904.0,
+          "total_fgm": 941.0,
+          "expected_fg_pps": 1.136553,
+          "shot_quality_avg": 0.543666,
+          "zones": {
+            "AtRim": {
+              "fga": 558.0,
+              "fgm": 389.0,
+              "freq": 0.293067,
+              "acc": 0.697133,
+              "assisted": 0.645244,
+              "blocked": 0.091398,
+              "pps": 1.394265
+            },
+            "ShortMid": {
+              "fga": 425.0,
+              "fgm": 176.0,
+              "freq": 0.223214,
+              "acc": 0.414118,
+              "assisted": 0.5,
+              "blocked": 0.082353,
+              "pps": 0.828235
+            },
+            "LongMid": {
+              "fga": 177.0,
+              "fgm": 94.0,
+              "freq": 0.092962,
+              "acc": 0.531073,
+              "assisted": 0.56383,
+              "blocked": 0.033898,
+              "pps": 1.062147
+            },
+            "Corner3": {
+              "fga": 201.0,
+              "fgm": 72.0,
+              "freq": 0.105567,
+              "acc": 0.358209,
+              "assisted": 0.972222,
+              "blocked": 0.0,
+              "pps": 1.074627
+            },
+            "Arc3": {
+              "fga": 543.0,
+              "fgm": 210.0,
+              "freq": 0.285189,
+              "acc": 0.38674,
+              "assisted": 0.809524,
+              "blocked": 0.003683,
+              "pps": 1.160221
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.424008,
+          "obs_opp_2pa_share": 0.575992,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.9955,
+          "estimated_contest_freq": 0.507488,
+          "rim_deterrence_index": 0.142562,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "LAC": {
+        "team": "LAC",
+        "games_played": 20,
+        "off_poss": 1969.0,
+        "def_poss": 1977.0,
+        "off_ortg": 110.6653,
+        "def_drtg": 116.2873,
+        "block_rate_per_100_def_poss": 4.6535,
+        "blocks_recovered_pct": 0.5109,
+        "shooting_foul_rate_per_100_def_poss": 10.2175,
+        "off_5zone_diet": {
+          "total_fga": 1706.0,
+          "total_fgm": 772.0,
+          "expected_fg_pps": 1.067408,
+          "shot_quality_avg": 0.530241,
+          "zones": {
+            "AtRim": {
+              "fga": 443.0,
+              "fgm": 292.0,
+              "freq": 0.259672,
+              "acc": 0.659142,
+              "assisted": 0.60274,
+              "blocked": 0.092551,
+              "pps": 1.318284
+            },
+            "ShortMid": {
+              "fga": 355.0,
+              "fgm": 145.0,
+              "freq": 0.208089,
+              "acc": 0.408451,
+              "assisted": 0.503448,
+              "blocked": 0.087324,
+              "pps": 0.816901
+            },
+            "LongMid": {
+              "fga": 158.0,
+              "fgm": 58.0,
+              "freq": 0.092614,
+              "acc": 0.367089,
+              "assisted": 0.672414,
+              "blocked": 0.031646,
+              "pps": 0.734177
+            },
+            "Corner3": {
+              "fga": 141.0,
+              "fgm": 59.0,
+              "freq": 0.082649,
+              "acc": 0.41844,
+              "assisted": 0.983051,
+              "blocked": 0.014184,
+              "pps": 1.255319
+            },
+            "Arc3": {
+              "fga": 609.0,
+              "fgm": 218.0,
+              "freq": 0.356975,
+              "acc": 0.357964,
+              "assisted": 0.825688,
+              "blocked": 0.00821,
+              "pps": 1.073892
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.405912,
+          "obs_opp_2pa_share": 0.594088,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.961996,
+          "estimated_contest_freq": 0.500317,
+          "rim_deterrence_index": -0.054468,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "LAL": {
+        "team": "LAL",
+        "games_played": 21,
+        "off_poss": 2077.0,
+        "def_poss": 2079.0,
+        "off_ortg": 118.103,
+        "def_drtg": 112.2174,
+        "block_rate_per_100_def_poss": 5.7239,
+        "blocks_recovered_pct": 0.5798,
+        "shooting_foul_rate_per_100_def_poss": 10.4377,
+        "off_5zone_diet": {
+          "total_fga": 1792.0,
+          "total_fgm": 848.0,
+          "expected_fg_pps": 1.1077,
+          "shot_quality_avg": 0.543006,
+          "zones": {
+            "AtRim": {
+              "fga": 489.0,
+              "fgm": 331.0,
+              "freq": 0.272879,
+              "acc": 0.676892,
+              "assisted": 0.619335,
+              "blocked": 0.087935,
+              "pps": 1.353783
+            },
+            "ShortMid": {
+              "fga": 399.0,
+              "fgm": 192.0,
+              "freq": 0.222656,
+              "acc": 0.481203,
+              "assisted": 0.364583,
+              "blocked": 0.095238,
+              "pps": 0.962406
+            },
+            "LongMid": {
+              "fga": 91.0,
+              "fgm": 36.0,
+              "freq": 0.050781,
+              "acc": 0.395604,
+              "assisted": 0.333333,
+              "blocked": 0.021978,
+              "pps": 0.791209
+            },
+            "Corner3": {
+              "fga": 192.0,
+              "fgm": 73.0,
+              "freq": 0.107143,
+              "acc": 0.380208,
+              "assisted": 0.958904,
+              "blocked": 0.0,
+              "pps": 1.140625
+            },
+            "Arc3": {
+              "fga": 621.0,
+              "fgm": 216.0,
+              "freq": 0.34654,
+              "acc": 0.347826,
+              "assisted": 0.666667,
+              "blocked": 0.009662,
+              "pps": 1.043478
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.467409,
+          "obs_opp_2pa_share": 0.532591,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.048536,
+          "estimated_contest_freq": 0.504268,
+          "rim_deterrence_index": 0.163023,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "MIA": {
+        "team": "MIA",
+        "games_played": 20,
+        "off_poss": 2021.0,
+        "def_poss": 2020.0,
+        "off_ortg": 117.3676,
+        "def_drtg": 116.1386,
+        "block_rate_per_100_def_poss": 5.099,
+        "blocks_recovered_pct": 0.6408,
+        "shooting_foul_rate_per_100_def_poss": 10.297,
+        "off_5zone_diet": {
+          "total_fga": 1771.0,
+          "total_fgm": 833.0,
+          "expected_fg_pps": 1.09712,
+          "shot_quality_avg": 0.558489,
+          "zones": {
+            "AtRim": {
+              "fga": 490.0,
+              "fgm": 337.0,
+              "freq": 0.27668,
+              "acc": 0.687755,
+              "assisted": 0.560831,
+              "blocked": 0.071429,
+              "pps": 1.37551
+            },
+            "ShortMid": {
+              "fga": 333.0,
+              "fgm": 160.0,
+              "freq": 0.188029,
+              "acc": 0.48048,
+              "assisted": 0.6125,
+              "blocked": 0.111111,
+              "pps": 0.960961
+            },
+            "LongMid": {
+              "fga": 143.0,
+              "fgm": 59.0,
+              "freq": 0.080745,
+              "acc": 0.412587,
+              "assisted": 0.661017,
+              "blocked": 0.006993,
+              "pps": 0.825175
+            },
+            "Corner3": {
+              "fga": 245.0,
+              "fgm": 96.0,
+              "freq": 0.13834,
+              "acc": 0.391837,
+              "assisted": 0.989583,
+              "blocked": 0.02449,
+              "pps": 1.17551
+            },
+            "Arc3": {
+              "fga": 560.0,
+              "fgm": 181.0,
+              "freq": 0.316206,
+              "acc": 0.323214,
+              "assisted": 0.867403,
+              "blocked": 0.008929,
+              "pps": 0.969643
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.439189,
+          "obs_opp_2pa_share": 0.560811,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.01024,
+          "estimated_contest_freq": 0.500983,
+          "rim_deterrence_index": 0.036052,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "MIN": {
+        "team": "MIN",
+        "games_played": 22,
+        "off_poss": 2204.0,
+        "def_poss": 2200.0,
+        "off_ortg": 115.5172,
+        "def_drtg": 105.7273,
+        "block_rate_per_100_def_poss": 5.3636,
+        "blocks_recovered_pct": 0.6017,
+        "shooting_foul_rate_per_100_def_poss": 8.1364,
+        "off_5zone_diet": {
+          "total_fga": 1954.0,
+          "total_fgm": 935.0,
+          "expected_fg_pps": 1.114125,
+          "shot_quality_avg": 0.564108,
+          "zones": {
+            "AtRim": {
+              "fga": 651.0,
+              "fgm": 414.0,
+              "freq": 0.333163,
+              "acc": 0.635945,
+              "assisted": 0.55314,
+              "blocked": 0.132104,
+              "pps": 1.271889
+            },
+            "ShortMid": {
+              "fga": 410.0,
+              "fgm": 178.0,
+              "freq": 0.209826,
+              "acc": 0.434146,
+              "assisted": 0.483146,
+              "blocked": 0.102439,
+              "pps": 0.868293
+            },
+            "LongMid": {
+              "fga": 81.0,
+              "fgm": 36.0,
+              "freq": 0.041453,
+              "acc": 0.444444,
+              "assisted": 0.416667,
+              "blocked": 0.012346,
+              "pps": 0.888889
+            },
+            "Corner3": {
+              "fga": 240.0,
+              "fgm": 89.0,
+              "freq": 0.122825,
+              "acc": 0.370833,
+              "assisted": 0.966292,
+              "blocked": 0.004167,
+              "pps": 1.1125
+            },
+            "Arc3": {
+              "fga": 572.0,
+              "fgm": 218.0,
+              "freq": 0.292733,
+              "acc": 0.381119,
+              "assisted": 0.683486,
+              "blocked": 0.003497,
+              "pps": 1.143357
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.395231,
+          "obs_opp_2pa_share": 0.604769,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.890757,
+          "estimated_contest_freq": 0.51323,
+          "rim_deterrence_index": 0.089815,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "IND": {
+        "team": "IND",
+        "games_played": 21,
+        "off_poss": 2105.0,
+        "def_poss": 2115.0,
+        "off_ortg": 111.2114,
+        "def_drtg": 113.9007,
+        "block_rate_per_100_def_poss": 4.3972,
+        "blocks_recovered_pct": 0.6237,
+        "shooting_foul_rate_per_100_def_poss": 9.5035,
+        "off_5zone_diet": {
+          "total_fga": 1852.0,
+          "total_fgm": 861.0,
+          "expected_fg_pps": 1.057774,
+          "shot_quality_avg": 0.550094,
+          "zones": {
+            "AtRim": {
+              "fga": 571.0,
+              "fgm": 388.0,
+              "freq": 0.308315,
+              "acc": 0.67951,
+              "assisted": 0.670103,
+              "blocked": 0.08056,
+              "pps": 1.359019
+            },
+            "ShortMid": {
+              "fga": 400.0,
+              "fgm": 186.0,
+              "freq": 0.215983,
+              "acc": 0.465,
+              "assisted": 0.419355,
+              "blocked": 0.085,
+              "pps": 0.93
+            },
+            "LongMid": {
+              "fga": 139.0,
+              "fgm": 50.0,
+              "freq": 0.075054,
+              "acc": 0.359712,
+              "assisted": 0.36,
+              "blocked": 0.035971,
+              "pps": 0.719424
+            },
+            "Corner3": {
+              "fga": 221.0,
+              "fgm": 80.0,
+              "freq": 0.11933,
+              "acc": 0.361991,
+              "assisted": 0.975,
+              "blocked": 0.00905,
+              "pps": 1.085973
+            },
+            "Arc3": {
+              "fga": 521.0,
+              "fgm": 157.0,
+              "freq": 0.281317,
+              "acc": 0.301344,
+              "assisted": 0.853503,
+              "blocked": 0.007678,
+              "pps": 0.904031
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.436006,
+          "obs_opp_2pa_share": 0.563994,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 1.025811,
+          "estimated_contest_freq": 0.492608,
+          "rim_deterrence_index": -0.106545,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "PHX": {
+        "team": "PHX",
+        "games_played": 20,
+        "off_poss": 1964.0,
+        "def_poss": 1959.0,
+        "off_ortg": 114.2057,
+        "def_drtg": 116.6411,
+        "block_rate_per_100_def_poss": 3.9816,
+        "blocks_recovered_pct": 0.5128,
+        "shooting_foul_rate_per_100_def_poss": 10.3114,
+        "off_5zone_diet": {
+          "total_fga": 1774.0,
+          "total_fgm": 828.0,
+          "expected_fg_pps": 1.080608,
+          "shot_quality_avg": 0.534763,
+          "zones": {
+            "AtRim": {
+              "fga": 414.0,
+              "fgm": 286.0,
+              "freq": 0.233371,
+              "acc": 0.690821,
+              "assisted": 0.65035,
+              "blocked": 0.111111,
+              "pps": 1.381643
+            },
+            "ShortMid": {
+              "fga": 432.0,
+              "fgm": 199.0,
+              "freq": 0.243517,
+              "acc": 0.460648,
+              "assisted": 0.482412,
+              "blocked": 0.085648,
+              "pps": 0.921296
+            },
+            "LongMid": {
+              "fga": 187.0,
+              "fgm": 82.0,
+              "freq": 0.105411,
+              "acc": 0.438503,
+              "assisted": 0.378049,
+              "blocked": 0.032086,
+              "pps": 0.877005
+            },
+            "Corner3": {
+              "fga": 202.0,
+              "fgm": 80.0,
+              "freq": 0.113867,
+              "acc": 0.39604,
+              "assisted": 0.9625,
+              "blocked": 0.00495,
+              "pps": 1.188119
+            },
+            "Arc3": {
+              "fga": 539.0,
+              "fgm": 181.0,
+              "freq": 0.303833,
+              "acc": 0.335807,
+              "assisted": 0.79558,
+              "blocked": 0.012987,
+              "pps": 1.007421
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.421384,
+          "obs_opp_2pa_share": 0.578616,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.975139,
+          "estimated_contest_freq": 0.492439,
+          "rim_deterrence_index": -0.19099,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "POR": {
+        "team": "POR",
+        "games_played": 21,
+        "off_poss": 2086.0,
+        "def_poss": 2078.0,
+        "off_ortg": 116.6826,
+        "def_drtg": 110.8277,
+        "block_rate_per_100_def_poss": 5.871,
+        "blocks_recovered_pct": 0.5984,
+        "shooting_foul_rate_per_100_def_poss": 10.6352,
+        "off_5zone_diet": {
+          "total_fga": 1834.0,
+          "total_fgm": 828.0,
+          "expected_fg_pps": 1.07579,
+          "shot_quality_avg": 0.559332,
+          "zones": {
+            "AtRim": {
+              "fga": 545.0,
+              "fgm": 337.0,
+              "freq": 0.297165,
+              "acc": 0.618349,
+              "assisted": 0.590504,
+              "blocked": 0.088073,
+              "pps": 1.236697
+            },
+            "ShortMid": {
+              "fga": 317.0,
+              "fgm": 154.0,
+              "freq": 0.172846,
+              "acc": 0.485804,
+              "assisted": 0.409091,
+              "blocked": 0.100946,
+              "pps": 0.971609
+            },
+            "LongMid": {
+              "fga": 52.0,
+              "fgm": 20.0,
+              "freq": 0.028353,
+              "acc": 0.384615,
+              "assisted": 0.2,
+              "blocked": 0.038462,
+              "pps": 0.769231
+            },
+            "Corner3": {
+              "fga": 224.0,
+              "fgm": 83.0,
+              "freq": 0.122137,
+              "acc": 0.370536,
+              "assisted": 0.975904,
+              "blocked": 0.022321,
+              "pps": 1.111607
+            },
+            "Arc3": {
+              "fga": 696.0,
+              "fgm": 234.0,
+              "freq": 0.379498,
+              "acc": 0.336207,
+              "assisted": 0.764957,
+              "blocked": 0.007184,
+              "pps": 1.008621
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 21,
+          "obs_opp_3pa_share": 0.409632,
+          "obs_opp_2pa_share": 0.590368,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.978845,
+          "estimated_contest_freq": 0.511338,
+          "rim_deterrence_index": 0.192912,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "SAS": {
+        "team": "SAS",
+        "games_played": 22,
+        "off_poss": 2179.0,
+        "def_poss": 2176.0,
+        "off_ortg": 118.3112,
+        "def_drtg": 107.8585,
+        "block_rate_per_100_def_poss": 6.6176,
+        "blocks_recovered_pct": 0.5903,
+        "shooting_foul_rate_per_100_def_poss": 8.5478,
+        "off_5zone_diet": {
+          "total_fga": 2009.0,
+          "total_fgm": 929.0,
+          "expected_fg_pps": 1.068193,
+          "shot_quality_avg": 0.558441,
+          "zones": {
+            "AtRim": {
+              "fga": 601.0,
+              "fgm": 407.0,
+              "freq": 0.299154,
+              "acc": 0.677205,
+              "assisted": 0.594595,
+              "blocked": 0.079867,
+              "pps": 1.354409
+            },
+            "ShortMid": {
+              "fga": 426.0,
+              "fgm": 187.0,
+              "freq": 0.212046,
+              "acc": 0.438967,
+              "assisted": 0.470588,
+              "blocked": 0.093897,
+              "pps": 0.877934
+            },
+            "LongMid": {
+              "fga": 136.0,
+              "fgm": 47.0,
+              "freq": 0.067695,
+              "acc": 0.345588,
+              "assisted": 0.574468,
+              "blocked": 0.007353,
+              "pps": 0.691176
+            },
+            "Corner3": {
+              "fga": 277.0,
+              "fgm": 96.0,
+              "freq": 0.13788,
+              "acc": 0.34657,
+              "assisted": 0.989583,
+              "blocked": 0.0,
+              "pps": 1.039711
+            },
+            "Arc3": {
+              "fga": 569.0,
+              "fgm": 192.0,
+              "freq": 0.283225,
+              "acc": 0.337434,
+              "assisted": 0.911458,
+              "blocked": 0.00703,
+              "pps": 1.012302
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.397051,
+          "obs_opp_2pa_share": 0.602949,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.910218,
+          "estimated_contest_freq": 0.524413,
+          "rim_deterrence_index": 0.344612,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "TOR": {
+        "team": "TOR",
+        "games_played": 20,
+        "off_poss": 1944.0,
+        "def_poss": 1947.0,
+        "off_ortg": 115.8436,
+        "def_drtg": 114.1243,
+        "block_rate_per_100_def_poss": 4.7252,
+        "blocks_recovered_pct": 0.3913,
+        "shooting_foul_rate_per_100_def_poss": 10.3236,
+        "off_5zone_diet": {
+          "total_fga": 1796.0,
+          "total_fgm": 832.0,
+          "expected_fg_pps": 1.057908,
+          "shot_quality_avg": 0.539892,
+          "zones": {
+            "AtRim": {
+              "fga": 490.0,
+              "fgm": 322.0,
+              "freq": 0.272829,
+              "acc": 0.657143,
+              "assisted": 0.63354,
+              "blocked": 0.104082,
+              "pps": 1.314286
+            },
+            "ShortMid": {
+              "fga": 461.0,
+              "fgm": 213.0,
+              "freq": 0.256682,
+              "acc": 0.462039,
+              "assisted": 0.516432,
+              "blocked": 0.08026,
+              "pps": 0.924078
+            },
+            "LongMid": {
+              "fga": 149.0,
+              "fgm": 61.0,
+              "freq": 0.082962,
+              "acc": 0.409396,
+              "assisted": 0.590164,
+              "blocked": 0.006711,
+              "pps": 0.818792
+            },
+            "Corner3": {
+              "fga": 189.0,
+              "fgm": 70.0,
+              "freq": 0.105234,
+              "acc": 0.37037,
+              "assisted": 0.985714,
+              "blocked": 0.015873,
+              "pps": 1.111111
+            },
+            "Arc3": {
+              "fga": 507.0,
+              "fgm": 166.0,
+              "freq": 0.282294,
+              "acc": 0.327416,
+              "assisted": 0.873494,
+              "blocked": 0.017751,
+              "pps": 0.982249
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 20,
+          "obs_opp_3pa_share": 0.412718,
+          "obs_opp_2pa_share": 0.587282,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.9507,
+          "estimated_contest_freq": 0.501949,
+          "rim_deterrence_index": -0.0399,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "UTA": {
+        "team": "UTA",
+        "games_played": 22,
+        "off_poss": 2203.0,
+        "def_poss": 2203.0,
+        "off_ortg": 108.1253,
+        "def_drtg": 114.7072,
+        "block_rate_per_100_def_poss": 5.1748,
+        "blocks_recovered_pct": 0.5439,
+        "shooting_foul_rate_per_100_def_poss": 12.9823,
+        "off_5zone_diet": {
+          "total_fga": 1899.0,
+          "total_fgm": 851.0,
+          "expected_fg_pps": 1.048973,
+          "shot_quality_avg": 0.518875,
+          "zones": {
+            "AtRim": {
+              "fga": 356.0,
+              "fgm": 239.0,
+              "freq": 0.187467,
+              "acc": 0.671348,
+              "assisted": 0.619247,
+              "blocked": 0.095506,
+              "pps": 1.342697
+            },
+            "ShortMid": {
+              "fga": 568.0,
+              "fgm": 273.0,
+              "freq": 0.299105,
+              "acc": 0.480634,
+              "assisted": 0.520147,
+              "blocked": 0.088028,
+              "pps": 0.961268
+            },
+            "LongMid": {
+              "fga": 130.0,
+              "fgm": 49.0,
+              "freq": 0.068457,
+              "acc": 0.376923,
+              "assisted": 0.591837,
+              "blocked": 0.030769,
+              "pps": 0.753846
+            },
+            "Corner3": {
+              "fga": 240.0,
+              "fgm": 81.0,
+              "freq": 0.126382,
+              "acc": 0.3375,
+              "assisted": 0.975309,
+              "blocked": 0.033333,
+              "pps": 1.0125
+            },
+            "Arc3": {
+              "fga": 605.0,
+              "fgm": 209.0,
+              "freq": 0.318589,
+              "acc": 0.345455,
+              "assisted": 0.794258,
+              "blocked": 0.01157,
+              "pps": 1.036364
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.412468,
+          "obs_opp_2pa_share": 0.587532,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.965155,
+          "estimated_contest_freq": 0.50536,
+          "rim_deterrence_index": 0.051453,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      },
+      "MEM": {
+        "team": "MEM",
+        "games_played": 22,
+        "off_poss": 2166.0,
+        "def_poss": 2168.0,
+        "off_ortg": 119.3444,
+        "def_drtg": 111.5314,
+        "block_rate_per_100_def_poss": 5.0277,
+        "blocks_recovered_pct": 0.578,
+        "shooting_foul_rate_per_100_def_poss": 10.4705,
+        "off_5zone_diet": {
+          "total_fga": 1964.0,
+          "total_fgm": 925.0,
+          "expected_fg_pps": 1.104378,
+          "shot_quality_avg": 0.539304,
+          "zones": {
+            "AtRim": {
+              "fga": 469.0,
+              "fgm": 314.0,
+              "freq": 0.238798,
+              "acc": 0.66951,
+              "assisted": 0.627389,
+              "blocked": 0.15565,
+              "pps": 1.339019
+            },
+            "ShortMid": {
+              "fga": 522.0,
+              "fgm": 251.0,
+              "freq": 0.265784,
+              "acc": 0.480843,
+              "assisted": 0.466135,
+              "blocked": 0.116858,
+              "pps": 0.961686
+            },
+            "LongMid": {
+              "fga": 106.0,
+              "fgm": 41.0,
+              "freq": 0.053971,
+              "acc": 0.386792,
+              "assisted": 0.365854,
+              "blocked": 0.037736,
+              "pps": 0.773585
+            },
+            "Corner3": {
+              "fga": 224.0,
+              "fgm": 91.0,
+              "freq": 0.114053,
+              "acc": 0.40625,
+              "assisted": 0.978022,
+              "blocked": 0.008929,
+              "pps": 1.21875
+            },
+            "Arc3": {
+              "fga": 643.0,
+              "fgm": 228.0,
+              "freq": 0.327393,
+              "acc": 0.354588,
+              "assisted": 0.77193,
+              "blocked": 0.013997,
+              "pps": 1.063764
+            }
+          }
+        },
+        "opp_allowed_profile": {
+          "games_faced": 22,
+          "obs_opp_3pa_share": 0.405714,
+          "obs_opp_2pa_share": 0.594286,
+          "league_avg_3pa_share": 0.430807,
+          "shot_volume_deterrence_v_t": 0.95774,
+          "estimated_contest_freq": 0.504459,
+          "rim_deterrence_index": 0.021564,
+          "raw_opp_3pt_pct_excluded": true
+        }
+      }
+    },
+    "player_5zone_sample": {
+      "1630178": {
+        "name": "Tyrese Maxey",
+        "team": "PHI",
+        "minutes": 742.0,
+        "diet": {
+          "total_fga": 371.0,
+          "total_fgm": 175.0,
+          "expected_fg_pps": 1.078167,
+          "shot_quality_avg": 0.542831,
+          "zones": {
+            "AtRim": {
+              "fga": 108.0,
+              "fgm": 78.0,
+              "freq": 0.291105,
+              "acc": 0.722222,
+              "assisted": 0.589744,
+              "blocked": 0.027778,
+              "pps": 1.444444
+            },
+            "ShortMid": {
+              "fga": 74.0,
+              "fgm": 28.0,
+              "freq": 0.199461,
+              "acc": 0.378378,
+              "assisted": 0.392857,
+              "blocked": 0.108108,
+              "pps": 0.756757
+            },
+            "LongMid": {
+              "fga": 40.0,
+              "fgm": 19.0,
+              "freq": 0.107817,
+              "acc": 0.475,
+              "assisted": 0.631579,
+              "blocked": 0.05,
+              "pps": 0.95
+            },
+            "Corner3": {
+              "fga": 14.0,
+              "fgm": 1.0,
+              "freq": 0.037736,
+              "acc": 0.071429,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.214286
+            },
+            "Arc3": {
+              "fga": 135.0,
+              "fgm": 49.0,
+              "freq": 0.363881,
+              "acc": 0.362963,
+              "assisted": 0.632653,
+              "blocked": 0.014815,
+              "pps": 1.088889
+            }
+          }
+        }
+      },
+      "201142": {
+        "name": "Kevin Durant",
+        "team": "HOU",
+        "minutes": 741.0,
+        "diet": {
+          "total_fga": 285.0,
+          "total_fgm": 149.0,
+          "expected_fg_pps": 1.175439,
+          "shot_quality_avg": 0.498968,
+          "zones": {
+            "AtRim": {
+              "fga": 37.0,
+              "fgm": 32.0,
+              "freq": 0.129825,
+              "acc": 0.864865,
+              "assisted": 0.84375,
+              "blocked": 0.027027,
+              "pps": 1.72973
+            },
+            "ShortMid": {
+              "fga": 97.0,
+              "fgm": 44.0,
+              "freq": 0.340351,
+              "acc": 0.453608,
+              "assisted": 0.522727,
+              "blocked": 0.061856,
+              "pps": 0.907216
+            },
+            "LongMid": {
+              "fga": 64.0,
+              "fgm": 36.0,
+              "freq": 0.224561,
+              "acc": 0.5625,
+              "assisted": 0.527778,
+              "blocked": 0.078125,
+              "pps": 1.125
+            },
+            "Corner3": {
+              "fga": 19.0,
+              "fgm": 8.0,
+              "freq": 0.066667,
+              "acc": 0.421053,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 1.263158
+            },
+            "Arc3": {
+              "fga": 68.0,
+              "fgm": 29.0,
+              "freq": 0.238596,
+              "acc": 0.426471,
+              "assisted": 0.827586,
+              "blocked": 0.0,
+              "pps": 1.279412
+            }
+          }
+        }
+      },
+      "1643411": {
+        "name": "Darius Acuff Jr.",
+        "team": "SAC",
+        "minutes": 737.0,
+        "diet": {
+          "total_fga": 451.0,
+          "total_fgm": 186.0,
+          "expected_fg_pps": 0.95122,
+          "shot_quality_avg": 0.493117,
+          "zones": {
+            "AtRim": {
+              "fga": 56.0,
+              "fgm": 33.0,
+              "freq": 0.124169,
+              "acc": 0.589286,
+              "assisted": 0.515152,
+              "blocked": 0.089286,
+              "pps": 1.178571
+            },
+            "ShortMid": {
+              "fga": 158.0,
+              "fgm": 74.0,
+              "freq": 0.350333,
+              "acc": 0.468354,
+              "assisted": 0.22973,
+              "blocked": 0.056962,
+              "pps": 0.936709
+            },
+            "LongMid": {
+              "fga": 56.0,
+              "fgm": 22.0,
+              "freq": 0.124169,
+              "acc": 0.392857,
+              "assisted": 0.318182,
+              "blocked": 0.035714,
+              "pps": 0.785714
+            },
+            "Corner3": {
+              "fga": 11.0,
+              "fgm": 2.0,
+              "freq": 0.02439,
+              "acc": 0.181818,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.545455
+            },
+            "Arc3": {
+              "fga": 170.0,
+              "fgm": 55.0,
+              "freq": 0.37694,
+              "acc": 0.323529,
+              "assisted": 0.563636,
+              "blocked": 0.023529,
+              "pps": 0.970588
+            }
+          }
+        }
+      },
+      "1630183": {
+        "name": "Jaden McDaniels",
+        "team": "MIN",
+        "minutes": 736.0,
+        "diet": {
+          "total_fga": 298.0,
+          "total_fgm": 161.0,
+          "expected_fg_pps": 1.204699,
+          "shot_quality_avg": 0.551805,
+          "zones": {
+            "AtRim": {
+              "fga": 89.0,
+              "fgm": 62.0,
+              "freq": 0.298658,
+              "acc": 0.696629,
+              "assisted": 0.645161,
+              "blocked": 0.11236,
+              "pps": 1.393258
+            },
+            "ShortMid": {
+              "fga": 99.0,
+              "fgm": 55.0,
+              "freq": 0.332215,
+              "acc": 0.555556,
+              "assisted": 0.490909,
+              "blocked": 0.040404,
+              "pps": 1.111111
+            },
+            "LongMid": {
+              "fga": 14.0,
+              "fgm": 7.0,
+              "freq": 0.04698,
+              "acc": 0.5,
+              "assisted": 0.714286,
+              "blocked": 0.0,
+              "pps": 1.0
+            },
+            "Corner3": {
+              "fga": 48.0,
+              "fgm": 19.0,
+              "freq": 0.161074,
+              "acc": 0.395833,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 1.1875
+            },
+            "Arc3": {
+              "fga": 48.0,
+              "fgm": 18.0,
+              "freq": 0.161074,
+              "acc": 0.375,
+              "assisted": 0.722222,
+              "blocked": 0.0,
+              "pps": 1.125
+            }
+          }
+        }
+      },
+      "1628973": {
+        "name": "Jalen Brunson",
+        "team": "NYK",
+        "minutes": 727.0,
+        "diet": {
+          "total_fga": 444.0,
+          "total_fgm": 190.0,
+          "expected_fg_pps": 0.984234,
+          "shot_quality_avg": 0.503558,
+          "zones": {
+            "AtRim": {
+              "fga": 73.0,
+              "fgm": 41.0,
+              "freq": 0.164414,
+              "acc": 0.561644,
+              "assisted": 0.341463,
+              "blocked": 0.109589,
+              "pps": 1.123288
+            },
+            "ShortMid": {
+              "fga": 127.0,
+              "fgm": 50.0,
+              "freq": 0.286036,
+              "acc": 0.393701,
+              "assisted": 0.4,
+              "blocked": 0.094488,
+              "pps": 0.787402
+            },
+            "LongMid": {
+              "fga": 90.0,
+              "fgm": 42.0,
+              "freq": 0.202703,
+              "acc": 0.466667,
+              "assisted": 0.190476,
+              "blocked": 0.044444,
+              "pps": 0.933333
+            },
+            "Corner3": {
+              "fga": 15.0,
+              "fgm": 7.0,
+              "freq": 0.033784,
+              "acc": 0.466667,
+              "assisted": 0.714286,
+              "blocked": 0.0,
+              "pps": 1.4
+            },
+            "Arc3": {
+              "fga": 139.0,
+              "fgm": 50.0,
+              "freq": 0.313063,
+              "acc": 0.359712,
+              "assisted": 0.62,
+              "blocked": 0.0,
+              "pps": 1.079137
+            }
+          }
+        }
+      },
+      "1631095": {
+        "name": "Jabari Smith Jr.",
+        "team": "HOU",
+        "minutes": 722.0,
+        "diet": {
+          "total_fga": 247.0,
+          "total_fgm": 120.0,
+          "expected_fg_pps": 1.182186,
+          "shot_quality_avg": 0.555673,
+          "zones": {
+            "AtRim": {
+              "fga": 56.0,
+              "fgm": 36.0,
+              "freq": 0.226721,
+              "acc": 0.642857,
+              "assisted": 0.777778,
+              "blocked": 0.160714,
+              "pps": 1.285714
+            },
+            "ShortMid": {
+              "fga": 41.0,
+              "fgm": 17.0,
+              "freq": 0.165992,
+              "acc": 0.414634,
+              "assisted": 0.764706,
+              "blocked": 0.097561,
+              "pps": 0.829268
+            },
+            "LongMid": {
+              "fga": 23.0,
+              "fgm": 15.0,
+              "freq": 0.093117,
+              "acc": 0.652174,
+              "assisted": 0.933333,
+              "blocked": 0.0,
+              "pps": 1.304348
+            },
+            "Corner3": {
+              "fga": 33.0,
+              "fgm": 10.0,
+              "freq": 0.133603,
+              "acc": 0.30303,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.909091
+            },
+            "Arc3": {
+              "fga": 94.0,
+              "fgm": 42.0,
+              "freq": 0.380567,
+              "acc": 0.446809,
+              "assisted": 0.928571,
+              "blocked": 0.0,
+              "pps": 1.340426
+            }
+          }
+        }
+      },
+      "1629027": {
+        "name": "Trae Young",
+        "team": "WAS",
+        "minutes": 721.0,
+        "diet": {
+          "total_fga": 265.0,
+          "total_fgm": 101.0,
+          "expected_fg_pps": 0.943396,
+          "shot_quality_avg": 0.486589,
+          "zones": {
+            "AtRim": {
+              "fga": 27.0,
+              "fgm": 15.0,
+              "freq": 0.101887,
+              "acc": 0.555556,
+              "assisted": 0.4,
+              "blocked": 0.0,
+              "pps": 1.111111
+            },
+            "ShortMid": {
+              "fga": 65.0,
+              "fgm": 26.0,
+              "freq": 0.245283,
+              "acc": 0.4,
+              "assisted": 0.192308,
+              "blocked": 0.046154,
+              "pps": 0.8
+            },
+            "LongMid": {
+              "fga": 35.0,
+              "fgm": 12.0,
+              "freq": 0.132075,
+              "acc": 0.342857,
+              "assisted": 0.25,
+              "blocked": 0.028571,
+              "pps": 0.685714
+            },
+            "Corner3": {
+              "fga": 13.0,
+              "fgm": 5.0,
+              "freq": 0.049057,
+              "acc": 0.384615,
+              "assisted": 0.6,
+              "blocked": 0.076923,
+              "pps": 1.153846
+            },
+            "Arc3": {
+              "fga": 125.0,
+              "fgm": 43.0,
+              "freq": 0.471698,
+              "acc": 0.344,
+              "assisted": 0.465116,
+              "blocked": 0.0,
+              "pps": 1.032
+            }
+          }
+        }
+      },
+      "1630558": {
+        "name": "Davion Mitchell",
+        "team": "MIA",
+        "minutes": 717.0,
+        "diet": {
+          "total_fga": 239.0,
+          "total_fgm": 122.0,
+          "expected_fg_pps": 1.217575,
+          "shot_quality_avg": 0.557389,
+          "zones": {
+            "AtRim": {
+              "fga": 77.0,
+              "fgm": 49.0,
+              "freq": 0.322176,
+              "acc": 0.636364,
+              "assisted": 0.408163,
+              "blocked": 0.077922,
+              "pps": 1.272727
+            },
+            "ShortMid": {
+              "fga": 47.0,
+              "fgm": 20.0,
+              "freq": 0.196653,
+              "acc": 0.425532,
+              "assisted": 0.3,
+              "blocked": 0.06383,
+              "pps": 0.851064
+            },
+            "LongMid": {
+              "fga": 8.0,
+              "fgm": 6.0,
+              "freq": 0.033473,
+              "acc": 0.75,
+              "assisted": 0.333333,
+              "blocked": 0.0,
+              "pps": 1.5
+            },
+            "Corner3": {
+              "fga": 17.0,
+              "fgm": 9.0,
+              "freq": 0.07113,
+              "acc": 0.529412,
+              "assisted": 0.888889,
+              "blocked": 0.0,
+              "pps": 1.588235
+            },
+            "Arc3": {
+              "fga": 90.0,
+              "fgm": 38.0,
+              "freq": 0.376569,
+              "acc": 0.422222,
+              "assisted": 0.736842,
+              "blocked": 0.0,
+              "pps": 1.266667
+            }
+          }
+        }
+      },
+      "1642845": {
+        "name": "VJ Edgecombe",
+        "team": "PHI",
+        "minutes": 717.0,
+        "diet": {
+          "total_fga": 240.0,
+          "total_fgm": 110.0,
+          "expected_fg_pps": 1.050001,
+          "shot_quality_avg": 0.563903,
+          "zones": {
+            "AtRim": {
+              "fga": 82.0,
+              "fgm": 56.0,
+              "freq": 0.341667,
+              "acc": 0.682927,
+              "assisted": 0.732143,
+              "blocked": 0.085366,
+              "pps": 1.365854
+            },
+            "ShortMid": {
+              "fga": 39.0,
+              "fgm": 15.0,
+              "freq": 0.1625,
+              "acc": 0.384615,
+              "assisted": 0.133333,
+              "blocked": 0.102564,
+              "pps": 0.769231
+            },
+            "LongMid": {
+              "fga": 22.0,
+              "fgm": 7.0,
+              "freq": 0.091667,
+              "acc": 0.318182,
+              "assisted": 0.428571,
+              "blocked": 0.045455,
+              "pps": 0.636364
+            },
+            "Corner3": {
+              "fga": 30.0,
+              "fgm": 10.0,
+              "freq": 0.125,
+              "acc": 0.333333,
+              "assisted": 1.0,
+              "blocked": 0.033333,
+              "pps": 1.0
+            },
+            "Arc3": {
+              "fga": 67.0,
+              "fgm": 22.0,
+              "freq": 0.279167,
+              "acc": 0.328358,
+              "assisted": 0.863636,
+              "blocked": 0.0,
+              "pps": 0.985075
+            }
+          }
+        }
+      },
+      "1630245": {
+        "name": "Ayo Dosunmu",
+        "team": "MIN",
+        "minutes": 716.0,
+        "diet": {
+          "total_fga": 309.0,
+          "total_fgm": 160.0,
+          "expected_fg_pps": 1.200647,
+          "shot_quality_avg": 0.575112,
+          "zones": {
+            "AtRim": {
+              "fga": 121.0,
+              "fgm": 82.0,
+              "freq": 0.391586,
+              "acc": 0.677686,
+              "assisted": 0.463415,
+              "blocked": 0.157025,
+              "pps": 1.355372
+            },
+            "ShortMid": {
+              "fga": 69.0,
+              "fgm": 25.0,
+              "freq": 0.223301,
+              "acc": 0.362319,
+              "assisted": 0.64,
+              "blocked": 0.130435,
+              "pps": 0.724638
+            },
+            "LongMid": {
+              "fga": 6.0,
+              "fgm": 2.0,
+              "freq": 0.019417,
+              "acc": 0.333333,
+              "assisted": 0.0,
+              "blocked": 0.0,
+              "pps": 0.666667
+            },
+            "Corner3": {
+              "fga": 31.0,
+              "fgm": 12.0,
+              "freq": 0.100324,
+              "acc": 0.387097,
+              "assisted": 0.916667,
+              "blocked": 0.032258,
+              "pps": 1.16129
+            },
+            "Arc3": {
+              "fga": 82.0,
+              "fgm": 39.0,
+              "freq": 0.265372,
+              "acc": 0.47561,
+              "assisted": 0.846154,
+              "blocked": 0.0,
+              "pps": 1.426829
+            }
+          }
+        }
+      },
+      "1641718": {
+        "name": "Keyonte George",
+        "team": "UTA",
+        "minutes": 711.0,
+        "diet": {
+          "total_fga": 328.0,
+          "total_fgm": 144.0,
+          "expected_fg_pps": 1.036587,
+          "shot_quality_avg": 0.49542,
+          "zones": {
+            "AtRim": {
+              "fga": 34.0,
+              "fgm": 23.0,
+              "freq": 0.103659,
+              "acc": 0.676471,
+              "assisted": 0.478261,
+              "blocked": 0.029412,
+              "pps": 1.352941
+            },
+            "ShortMid": {
+              "fga": 101.0,
+              "fgm": 50.0,
+              "freq": 0.307927,
+              "acc": 0.49505,
+              "assisted": 0.34,
+              "blocked": 0.138614,
+              "pps": 0.990099
+            },
+            "LongMid": {
+              "fga": 43.0,
+              "fgm": 19.0,
+              "freq": 0.131098,
+              "acc": 0.44186,
+              "assisted": 0.526316,
+              "blocked": 0.046512,
+              "pps": 0.883721
+            },
+            "Corner3": {
+              "fga": 18.0,
+              "fgm": 6.0,
+              "freq": 0.054878,
+              "acc": 0.333333,
+              "assisted": 0.833333,
+              "blocked": 0.0,
+              "pps": 1.0
+            },
+            "Arc3": {
+              "fga": 132.0,
+              "fgm": 46.0,
+              "freq": 0.402439,
+              "acc": 0.348485,
+              "assisted": 0.608696,
+              "blocked": 0.015152,
+              "pps": 1.045455
+            }
+          }
+        }
+      },
+      "1642273": {
+        "name": "Kyshawn George",
+        "team": "WAS",
+        "minutes": 710.0,
+        "diet": {
+          "total_fga": 291.0,
+          "total_fgm": 136.0,
+          "expected_fg_pps": 1.109967,
+          "shot_quality_avg": 0.533135,
+          "zones": {
+            "AtRim": {
+              "fga": 72.0,
+              "fgm": 48.0,
+              "freq": 0.247423,
+              "acc": 0.666667,
+              "assisted": 0.5625,
+              "blocked": 0.083333,
+              "pps": 1.333333
+            },
+            "ShortMid": {
+              "fga": 72.0,
+              "fgm": 32.0,
+              "freq": 0.247423,
+              "acc": 0.444444,
+              "assisted": 0.28125,
+              "blocked": 0.041667,
+              "pps": 0.888889
+            },
+            "LongMid": {
+              "fga": 16.0,
+              "fgm": 5.0,
+              "freq": 0.054983,
+              "acc": 0.3125,
+              "assisted": 0.0,
+              "blocked": 0.0625,
+              "pps": 0.625
+            },
+            "Corner3": {
+              "fga": 33.0,
+              "fgm": 17.0,
+              "freq": 0.113402,
+              "acc": 0.515152,
+              "assisted": 0.823529,
+              "blocked": 0.030303,
+              "pps": 1.545455
+            },
+            "Arc3": {
+              "fga": 98.0,
+              "fgm": 34.0,
+              "freq": 0.33677,
+              "acc": 0.346939,
+              "assisted": 0.794118,
+              "blocked": 0.0,
+              "pps": 1.040816
+            }
+          }
+        }
+      },
+      "203999": {
+        "name": "Nikola Jokic",
+        "team": "DEN",
+        "minutes": 701.0,
+        "diet": {
+          "total_fga": 343.0,
+          "total_fgm": 179.0,
+          "expected_fg_pps": 1.116619,
+          "shot_quality_avg": 0.493039,
+          "zones": {
+            "AtRim": {
+              "fga": 70.0,
+              "fgm": 52.0,
+              "freq": 0.204082,
+              "acc": 0.742857,
+              "assisted": 0.461538,
+              "blocked": 0.028571,
+              "pps": 1.485714
+            },
+            "ShortMid": {
+              "fga": 155.0,
+              "fgm": 86.0,
+              "freq": 0.451895,
+              "acc": 0.554839,
+              "assisted": 0.604651,
+              "blocked": 0.03871,
+              "pps": 1.109677
+            },
+            "LongMid": {
+              "fga": 35.0,
+              "fgm": 16.0,
+              "freq": 0.102041,
+              "acc": 0.457143,
+              "assisted": 0.6875,
+              "blocked": 0.028571,
+              "pps": 0.914286
+            },
+            "Corner3": {
+              "fga": 4.0,
+              "fgm": 2.0,
+              "freq": 0.011662,
+              "acc": 0.5,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 1.5
+            },
+            "Arc3": {
+              "fga": 79.0,
+              "fgm": 23.0,
+              "freq": 0.230321,
+              "acc": 0.291139,
+              "assisted": 0.956522,
+              "blocked": 0.0,
+              "pps": 0.873418
+            }
+          }
+        }
+      },
+      "1626164": {
+        "name": "Devin Booker",
+        "team": "PHX",
+        "minutes": 697.0,
+        "diet": {
+          "total_fga": 361.0,
+          "total_fgm": 165.0,
+          "expected_fg_pps": 1.027701,
+          "shot_quality_avg": 0.496395,
+          "zones": {
+            "AtRim": {
+              "fga": 40.0,
+              "fgm": 29.0,
+              "freq": 0.110803,
+              "acc": 0.725,
+              "assisted": 0.655172,
+              "blocked": 0.15,
+              "pps": 1.45
+            },
+            "ShortMid": {
+              "fga": 106.0,
+              "fgm": 55.0,
+              "freq": 0.293629,
+              "acc": 0.518868,
+              "assisted": 0.345455,
+              "blocked": 0.037736,
+              "pps": 1.037736
+            },
+            "LongMid": {
+              "fga": 93.0,
+              "fgm": 40.0,
+              "freq": 0.257618,
+              "acc": 0.430108,
+              "assisted": 0.4,
+              "blocked": 0.032258,
+              "pps": 0.860215
+            },
+            "Corner3": {
+              "fga": 8.0,
+              "fgm": 2.0,
+              "freq": 0.022161,
+              "acc": 0.25,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.75
+            },
+            "Arc3": {
+              "fga": 114.0,
+              "fgm": 39.0,
+              "freq": 0.315789,
+              "acc": 0.342105,
+              "assisted": 0.435897,
+              "blocked": 0.035088,
+              "pps": 1.026316
+            }
+          }
+        }
+      },
+      "1629029": {
+        "name": "Luka Doncic",
+        "team": "LAL",
+        "minutes": 691.0,
+        "diet": {
+          "total_fga": 494.0,
+          "total_fgm": 220.0,
+          "expected_fg_pps": 1.064777,
+          "shot_quality_avg": 0.503708,
+          "zones": {
+            "AtRim": {
+              "fga": 47.0,
+              "fgm": 37.0,
+              "freq": 0.095142,
+              "acc": 0.787234,
+              "assisted": 0.378378,
+              "blocked": 0.06383,
+              "pps": 1.574468
+            },
+            "ShortMid": {
+              "fga": 138.0,
+              "fgm": 73.0,
+              "freq": 0.279352,
+              "acc": 0.528986,
+              "assisted": 0.191781,
+              "blocked": 0.036232,
+              "pps": 1.057971
+            },
+            "LongMid": {
+              "fga": 52.0,
+              "fgm": 24.0,
+              "freq": 0.105263,
+              "acc": 0.461538,
+              "assisted": 0.291667,
+              "blocked": 0.0,
+              "pps": 0.923077
+            },
+            "Corner3": {
+              "fga": 20.0,
+              "fgm": 6.0,
+              "freq": 0.040486,
+              "acc": 0.3,
+              "assisted": 0.666667,
+              "blocked": 0.0,
+              "pps": 0.9
+            },
+            "Arc3": {
+              "fga": 237.0,
+              "fgm": 80.0,
+              "freq": 0.479757,
+              "acc": 0.337553,
+              "assisted": 0.3375,
+              "blocked": 0.016878,
+              "pps": 1.012658
+            }
+          }
+        }
+      },
+      "1641708": {
+        "name": "Amen Thompson",
+        "team": "HOU",
+        "minutes": 690.0,
+        "diet": {
+          "total_fga": 244.0,
+          "total_fgm": 140.0,
+          "expected_fg_pps": 1.184427,
+          "shot_quality_avg": 0.583179,
+          "zones": {
+            "AtRim": {
+              "fga": 141.0,
+              "fgm": 102.0,
+              "freq": 0.577869,
+              "acc": 0.723404,
+              "assisted": 0.715686,
+              "blocked": 0.070922,
+              "pps": 1.446809
+            },
+            "ShortMid": {
+              "fga": 69.0,
+              "fgm": 28.0,
+              "freq": 0.282787,
+              "acc": 0.405797,
+              "assisted": 0.5,
+              "blocked": 0.086957,
+              "pps": 0.811594
+            },
+            "LongMid": {
+              "fga": 10.0,
+              "fgm": 1.0,
+              "freq": 0.040984,
+              "acc": 0.1,
+              "assisted": 0.0,
+              "blocked": 0.0,
+              "pps": 0.2
+            },
+            "Corner3": {
+              "fga": 14.0,
+              "fgm": 4.0,
+              "freq": 0.057377,
+              "acc": 0.285714,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.857143
+            },
+            "Arc3": {
+              "fga": 10.0,
+              "fgm": 5.0,
+              "freq": 0.040984,
+              "acc": 0.5,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 1.5
+            }
+          }
+        }
+      },
+      "1630532": {
+        "name": "Franz Wagner",
+        "team": "ORL",
+        "minutes": 688.0,
+        "diet": {
+          "total_fga": 375.0,
+          "total_fgm": 175.0,
+          "expected_fg_pps": 0.992,
+          "shot_quality_avg": 0.499101,
+          "zones": {
+            "AtRim": {
+              "fga": 99.0,
+              "fgm": 74.0,
+              "freq": 0.264,
+              "acc": 0.747475,
+              "assisted": 0.324324,
+              "blocked": 0.060606,
+              "pps": 1.494949
+            },
+            "ShortMid": {
+              "fga": 162.0,
+              "fgm": 73.0,
+              "freq": 0.432,
+              "acc": 0.450617,
+              "assisted": 0.30137,
+              "blocked": 0.123457,
+              "pps": 0.901235
+            },
+            "LongMid": {
+              "fga": 21.0,
+              "fgm": 6.0,
+              "freq": 0.056,
+              "acc": 0.285714,
+              "assisted": 0.333333,
+              "blocked": 0.047619,
+              "pps": 0.571429
+            },
+            "Corner3": {
+              "fga": 19.0,
+              "fgm": 3.0,
+              "freq": 0.050667,
+              "acc": 0.157895,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.473684
+            },
+            "Arc3": {
+              "fga": 74.0,
+              "fgm": 19.0,
+              "freq": 0.197333,
+              "acc": 0.256757,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.77027
+            }
+          }
+        }
+      },
+      "1642847": {
+        "name": "Jeremiah Fears",
+        "team": "NOP",
+        "minutes": 688.0,
+        "diet": {
+          "total_fga": 315.0,
+          "total_fgm": 130.0,
+          "expected_fg_pps": 0.901586,
+          "shot_quality_avg": 0.543162,
+          "zones": {
+            "AtRim": {
+              "fga": 113.0,
+              "fgm": 65.0,
+              "freq": 0.35873,
+              "acc": 0.575221,
+              "assisted": 0.476923,
+              "blocked": 0.097345,
+              "pps": 1.150442
+            },
+            "ShortMid": {
+              "fga": 79.0,
+              "fgm": 31.0,
+              "freq": 0.250794,
+              "acc": 0.392405,
+              "assisted": 0.290323,
+              "blocked": 0.075949,
+              "pps": 0.78481
+            },
+            "LongMid": {
+              "fga": 29.0,
+              "fgm": 10.0,
+              "freq": 0.092063,
+              "acc": 0.344828,
+              "assisted": 0.3,
+              "blocked": 0.034483,
+              "pps": 0.689655
+            },
+            "Corner3": {
+              "fga": 7.0,
+              "fgm": 2.0,
+              "freq": 0.022222,
+              "acc": 0.285714,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.857143
+            },
+            "Arc3": {
+              "fga": 87.0,
+              "fgm": 22.0,
+              "freq": 0.27619,
+              "acc": 0.252874,
+              "assisted": 0.772727,
+              "blocked": 0.0,
+              "pps": 0.758621
+            }
+          }
+        }
+      },
+      "1642264": {
+        "name": "Stephon Castle",
+        "team": "SAS",
+        "minutes": 687.0,
+        "diet": {
+          "total_fga": 320.0,
+          "total_fgm": 141.0,
+          "expected_fg_pps": 1.053125,
+          "shot_quality_avg": 0.543519,
+          "zones": {
+            "AtRim": {
+              "fga": 68.0,
+              "fgm": 38.0,
+              "freq": 0.2125,
+              "acc": 0.558824,
+              "assisted": 0.684211,
+              "blocked": 0.161765,
+              "pps": 1.117647
+            },
+            "ShortMid": {
+              "fga": 94.0,
+              "fgm": 41.0,
+              "freq": 0.29375,
+              "acc": 0.43617,
+              "assisted": 0.243902,
+              "blocked": 0.095745,
+              "pps": 0.87234
+            },
+            "LongMid": {
+              "fga": 17.0,
+              "fgm": 7.0,
+              "freq": 0.053125,
+              "acc": 0.411765,
+              "assisted": 0.571429,
+              "blocked": 0.0,
+              "pps": 0.823529
+            },
+            "Corner3": {
+              "fga": 35.0,
+              "fgm": 13.0,
+              "freq": 0.109375,
+              "acc": 0.371429,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 1.114286
+            },
+            "Arc3": {
+              "fga": 106.0,
+              "fgm": 42.0,
+              "freq": 0.33125,
+              "acc": 0.396226,
+              "assisted": 0.857143,
+              "blocked": 0.0,
+              "pps": 1.188679
+            }
+          }
+        }
+      },
+      "1628983": {
+        "name": "Shai Gilgeous-Alexander",
+        "team": "OKC",
+        "minutes": 681.0,
+        "diet": {
+          "total_fga": 484.0,
+          "total_fgm": 232.0,
+          "expected_fg_pps": 1.059917,
+          "shot_quality_avg": 0.506452,
+          "zones": {
+            "AtRim": {
+              "fga": 93.0,
+              "fgm": 59.0,
+              "freq": 0.192149,
+              "acc": 0.634409,
+              "assisted": 0.355932,
+              "blocked": 0.11828,
+              "pps": 1.268817
+            },
+            "ShortMid": {
+              "fga": 138.0,
+              "fgm": 65.0,
+              "freq": 0.285124,
+              "acc": 0.471014,
+              "assisted": 0.2,
+              "blocked": 0.065217,
+              "pps": 0.942029
+            },
+            "LongMid": {
+              "fga": 120.0,
+              "fgm": 59.0,
+              "freq": 0.247934,
+              "acc": 0.491667,
+              "assisted": 0.271186,
+              "blocked": 0.025,
+              "pps": 0.983333
+            },
+            "Corner3": {
+              "fga": 8.0,
+              "fgm": 2.0,
+              "freq": 0.016529,
+              "acc": 0.25,
+              "assisted": 1.0,
+              "blocked": 0.0,
+              "pps": 0.75
+            },
+            "Arc3": {
+              "fga": 125.0,
+              "fgm": 47.0,
+              "freq": 0.258264,
+              "acc": 0.376,
+              "assisted": 0.234043,
+              "blocked": 0.016,
+              "pps": 1.128
+            }
+          }
+        }
+      }
+    },
+    "rao_blackwellized_3pt_defense_demo": {
+      "raw_opp_3p_pct_banned": true,
+      "eb_shrinkage_weight": 0.470588,
+      "base_shooter_3p_eb": 0.371158,
+      "contest_freq": 0.4928,
+      "contest_term": 0.000344,
+      "ndd_ft": 4.1,
+      "gamma_ndd_resiliency": 0.022,
+      "ndd_term": -0.0088,
+      "v_t_deterrence": 1.112737,
+      "corner_share": 0.22,
+      "corner_handedness_term": 0.00638,
+      "expected_3p_pct": 0.369084,
+      "expected_3pa_adj": 9.4583,
+      "expected_3pm": 3.4909,
+      "expected_3pt_pts": 10.4727
+    },
+    "dwight_effect_sas_rim_protector_in_vs_out": {
+      "rim_protector_in": {
+        "rim_protector_in": true,
+        "protector_block_rate_pct": 8.5,
+        "active_at_rim_frequency": 0.213754,
+        "active_at_rim_accuracy": 0.579605,
+        "active_5zone_freq": {
+          "AtRim": 0.213754,
+          "ShortMid": 0.247914,
+          "LongMid": 0.084775,
+          "Corner3": 0.148128,
+          "Arc3": 0.305429
+        },
+        "active_5zone_acc": {
+          "AtRim": 0.579605,
+          "ShortMid": 0.438967,
+          "LongMid": 0.345588,
+          "Corner3": 0.34657,
+          "Arc3": 0.337434
+        },
+        "in_profile": {
+          "AtRimFrequency": 0.213754,
+          "AtRimAccuracy": 0.579605,
+          "freq": {
+            "AtRim": 0.213754,
+            "ShortMid": 0.247914,
+            "LongMid": 0.084775,
+            "Corner3": 0.148128,
+            "Arc3": 0.305429
+          },
+          "acc": {
+            "AtRim": 0.579605,
+            "ShortMid": 0.438967,
+            "LongMid": 0.345588,
+            "Corner3": 0.34657,
+            "Arc3": 0.337434
+          }
+        },
+        "out_profile": {
+          "AtRimFrequency": 0.299154,
+          "AtRimAccuracy": 0.677205,
+          "freq": {
+            "AtRim": 0.299154,
+            "ShortMid": 0.212046,
+            "LongMid": 0.067695,
+            "Corner3": 0.13788,
+            "Arc3": 0.283225
+          },
+          "acc": {
+            "AtRim": 0.677205,
+            "ShortMid": 0.438967,
+            "LongMid": 0.345588,
+            "Corner3": 0.34657,
+            "Arc3": 0.337434
+          }
+        },
+        "delta_at_rim_freq_out_minus_in": 0.0854,
+        "delta_at_rim_acc_out_minus_in": 0.0976
+      },
+      "rim_protector_out": {
+        "rim_protector_in": false,
+        "protector_block_rate_pct": 8.5,
+        "active_at_rim_frequency": 0.299154,
+        "active_at_rim_accuracy": 0.677205,
+        "active_5zone_freq": {
+          "AtRim": 0.299154,
+          "ShortMid": 0.212046,
+          "LongMid": 0.067695,
+          "Corner3": 0.13788,
+          "Arc3": 0.283225
+        },
+        "active_5zone_acc": {
+          "AtRim": 0.677205,
+          "ShortMid": 0.438967,
+          "LongMid": 0.345588,
+          "Corner3": 0.34657,
+          "Arc3": 0.337434
+        },
+        "in_profile": {
+          "AtRimFrequency": 0.213754,
+          "AtRimAccuracy": 0.579605,
+          "freq": {
+            "AtRim": 0.213754,
+            "ShortMid": 0.247914,
+            "LongMid": 0.084775,
+            "Corner3": 0.148128,
+            "Arc3": 0.305429
+          },
+          "acc": {
+            "AtRim": 0.579605,
+            "ShortMid": 0.438967,
+            "LongMid": 0.345588,
+            "Corner3": 0.34657,
+            "Arc3": 0.337434
+          }
+        },
+        "out_profile": {
+          "AtRimFrequency": 0.299154,
+          "AtRimAccuracy": 0.677205,
+          "freq": {
+            "AtRim": 0.299154,
+            "ShortMid": 0.212046,
+            "LongMid": 0.067695,
+            "Corner3": 0.13788,
+            "Arc3": 0.283225
+          },
+          "acc": {
+            "AtRim": 0.677205,
+            "ShortMid": 0.438967,
+            "LongMid": 0.345588,
+            "Corner3": 0.34657,
+            "Arc3": 0.337434
+          }
+        },
+        "delta_at_rim_freq_out_minus_in": 0.0854,
+        "delta_at_rim_acc_out_minus_in": 0.0976
+      }
+    }
+  },
+  "section_2_lrapm_rosenbaum_and_synergy": {
+    "lambda_off": 4000.0,
+    "lambda_def": 6000.0,
+    "omitted_reference_group": "replacement_11th_to_15th_rotation_bench_unit",
+    "n_observations": 3266,
+    "n_players_fitted": 586,
+    "league_ortg": 113.0342,
+    "league_drtg": 113.0342,
+    "top_15_eb_net_rapm_players": [
+      {
+        "player_id": "4900671",
+        "player_name": "Ajay Mitchell",
+        "minutes_weighted": 2336.0,
+        "raw_orapm": 2.4353,
+        "raw_drapm_saved": 1.4427,
+        "raw_net_rapm": 3.878,
+        "se_off": 1.5636,
+        "se_def": 1.2823,
+        "eb_weight_off": 0.7344,
+        "eb_weight_def": 0.8043,
+        "eb_orapm": 1.7885,
+        "eb_drapm_saved": 1.1604,
+        "eb_net_rapm": 2.9489
+      },
+      {
+        "player_id": "5061568",
+        "player_name": "Carter Bryant",
+        "minutes_weighted": 1268.0,
+        "raw_orapm": 2.0004,
+        "raw_drapm_saved": 0.7335,
+        "raw_net_rapm": 2.7339,
+        "se_off": 1.7082,
+        "se_def": 1.3758,
+        "eb_weight_off": 0.6985,
+        "eb_weight_def": 0.7813,
+        "eb_orapm": 1.3973,
+        "eb_drapm_saved": 0.573,
+        "eb_net_rapm": 1.9703
+      },
+      {
+        "player_id": "4683692",
+        "player_name": "Cason Wallace",
+        "minutes_weighted": 2470.0,
+        "raw_orapm": 0.968,
+        "raw_drapm_saved": 1.4902,
+        "raw_net_rapm": 2.4581,
+        "se_off": 1.6146,
+        "se_def": 1.3085,
+        "eb_weight_off": 0.7217,
+        "eb_weight_def": 0.7979,
+        "eb_orapm": 0.6986,
+        "eb_drapm_saved": 1.189,
+        "eb_net_rapm": 1.8876
+      },
+      {
+        "player_id": "4433255",
+        "player_name": "Chet Holmgren",
+        "minutes_weighted": 2565.0,
+        "raw_orapm": 0.7875,
+        "raw_drapm_saved": 1.6145,
+        "raw_net_rapm": 2.402,
+        "se_off": 1.5798,
+        "se_def": 1.2877,
+        "eb_weight_off": 0.7304,
+        "eb_weight_def": 0.803,
+        "eb_orapm": 0.5752,
+        "eb_drapm_saved": 1.2965,
+        "eb_net_rapm": 1.8717
+      },
+      {
+        "player_id": "3975",
+        "player_name": "Stephen Curry",
+        "minutes_weighted": 1668.0,
+        "raw_orapm": 2.381,
+        "raw_drapm_saved": 0.1506,
+        "raw_net_rapm": 2.5316,
+        "se_off": 1.562,
+        "se_def": 1.2829,
+        "eb_weight_off": 0.7348,
+        "eb_weight_def": 0.8042,
+        "eb_orapm": 1.7496,
+        "eb_drapm_saved": 0.1211,
+        "eb_net_rapm": 1.8707
+      },
+      {
+        "player_id": "3062679",
+        "player_name": "Josh Hart",
+        "minutes_weighted": 3137.0,
+        "raw_orapm": 1.0742,
+        "raw_drapm_saved": 1.3095,
+        "raw_net_rapm": 2.3837,
+        "se_off": 1.5422,
+        "se_def": 1.2661,
+        "eb_weight_off": 0.7397,
+        "eb_weight_def": 0.8083,
+        "eb_orapm": 0.7946,
+        "eb_drapm_saved": 1.0585,
+        "eb_net_rapm": 1.8531
+      },
+      {
+        "player_id": "6450",
+        "player_name": "Kawhi Leonard",
+        "minutes_weighted": 2213.0,
+        "raw_orapm": 2.0636,
+        "raw_drapm_saved": 0.327,
+        "raw_net_rapm": 2.3906,
+        "se_off": 1.5328,
+        "se_def": 1.2621,
+        "eb_weight_off": 0.7421,
+        "eb_weight_def": 0.8093,
+        "eb_orapm": 1.5313,
+        "eb_drapm_saved": 0.2646,
+        "eb_net_rapm": 1.796
+      },
+      {
+        "player_id": "4278073",
+        "player_name": "Shai Gilgeous-Alexander",
+        "minutes_weighted": 3486.0,
+        "raw_orapm": 0.7236,
+        "raw_drapm_saved": 1.4882,
+        "raw_net_rapm": 2.2118,
+        "se_off": 1.5067,
+        "se_def": 1.2341,
+        "eb_weight_off": 0.7486,
+        "eb_weight_def": 0.8161,
+        "eb_orapm": 0.5417,
+        "eb_drapm_saved": 1.2145,
+        "eb_net_rapm": 1.7562
+      },
+      {
+        "player_id": "4432816",
+        "player_name": "LaMelo Ball",
+        "minutes_weighted": 2622.0,
+        "raw_orapm": 1.4492,
+        "raw_drapm_saved": 0.8392,
+        "raw_net_rapm": 2.2884,
+        "se_off": 1.5449,
+        "se_def": 1.2663,
+        "eb_weight_off": 0.7391,
+        "eb_weight_def": 0.8083,
+        "eb_orapm": 1.0711,
+        "eb_drapm_saved": 0.6783,
+        "eb_net_rapm": 1.7493
+      },
+      {
+        "player_id": "4395702",
+        "player_name": "Isaiah Joe",
+        "minutes_weighted": 1871.0,
+        "raw_orapm": 0.8628,
+        "raw_drapm_saved": 1.377,
+        "raw_net_rapm": 2.2398,
+        "se_off": 1.6086,
+        "se_def": 1.3135,
+        "eb_weight_off": 0.7232,
+        "eb_weight_def": 0.7967,
+        "eb_orapm": 0.624,
+        "eb_drapm_saved": 1.097,
+        "eb_net_rapm": 1.721
+      },
+      {
+        "player_id": "4395723",
+        "player_name": "Keldon Johnson",
+        "minutes_weighted": 2865.0,
+        "raw_orapm": 1.4501,
+        "raw_drapm_saved": 0.865,
+        "raw_net_rapm": 2.3151,
+        "se_off": 1.6762,
+        "se_def": 1.3459,
+        "eb_weight_off": 0.7064,
+        "eb_weight_def": 0.7887,
+        "eb_orapm": 1.0244,
+        "eb_drapm_saved": 0.6822,
+        "eb_net_rapm": 1.7065
+      },
+      {
+        "player_id": "3032976",
+        "player_name": "Rudy Gobert",
+        "minutes_weighted": 3371.0,
+        "raw_orapm": 0.1214,
+        "raw_drapm_saved": 1.9913,
+        "raw_net_rapm": 2.1126,
+        "se_off": 1.5729,
+        "se_def": 1.2766,
+        "eb_weight_off": 0.7321,
+        "eb_weight_def": 0.8058,
+        "eb_orapm": 0.0888,
+        "eb_drapm_saved": 1.6045,
+        "eb_net_rapm": 1.6933
+      },
+      {
+        "player_id": "5037871",
+        "player_name": "Dylan Harper",
+        "minutes_weighted": 2728.0,
+        "raw_orapm": 0.6979,
+        "raw_drapm_saved": 1.2962,
+        "raw_net_rapm": 1.9941,
+        "se_off": 1.6119,
+        "se_def": 1.3116,
+        "eb_weight_off": 0.7224,
+        "eb_weight_def": 0.7971,
+        "eb_orapm": 0.5041,
+        "eb_drapm_saved": 1.0332,
+        "eb_net_rapm": 1.5374
+      },
+      {
+        "player_id": "4066354",
+        "player_name": "Payton Pritchard",
+        "minutes_weighted": 3378.0,
+        "raw_orapm": 0.7749,
+        "raw_drapm_saved": 1.1686,
+        "raw_net_rapm": 1.9435,
+        "se_off": 1.5925,
+        "se_def": 1.286,
+        "eb_weight_off": 0.7272,
+        "eb_weight_def": 0.8034,
+        "eb_orapm": 0.5635,
+        "eb_drapm_saved": 0.9389,
+        "eb_net_rapm": 1.5024
+      },
+      {
+        "player_id": "4065804",
+        "player_name": "Sam Hauser",
+        "minutes_weighted": 2543.0,
+        "raw_orapm": 1.0967,
+        "raw_drapm_saved": 0.8824,
+        "raw_net_rapm": 1.9792,
+        "se_off": 1.6488,
+        "se_def": 1.33,
+        "eb_weight_off": 0.7132,
+        "eb_weight_def": 0.7926,
+        "eb_orapm": 0.7822,
+        "eb_drapm_saved": 0.6994,
+        "eb_net_rapm": 1.4816
+      }
+    ],
+    "trap_blocker_8_lt30_additive": {
+      "lineup_players": [
+        "1642264",
+        "1641705",
+        "1630577",
+        "1630170",
+        "1628368"
+      ],
+      "missing_players_rookie_prior": [],
+      "lineup_possessions": 18.0,
+      "min_poss_for_synergy": 30,
+      "mode": "ADDITIVE_LRAPM_ONLY",
+      "synergy_active": false,
+      "synergy_gate_reason": "TRAP_BLOCKER_8_INSUFFICIENT_LINEUP_POSSESSIONS_LT_30_ADDITIVE_ONLY",
+      "additive_prior_off_rapm": 0.6131,
+      "additive_prior_def_rapm_saved": 3.6239,
+      "additive_prior_net_rapm": 4.237,
+      "lrapm_posterior_net_rating": 4.237,
+      "nonlinear_synergy_delta": 0.0,
+      "final_lineup_net_rating": 4.237,
+      "projected_off_rtg": 113.6473,
+      "projected_def_rtg": 109.4103,
+      "martonosi_140": null
+    },
+    "trap_blocker_8_ge30_martonosi_140": {
+      "lineup_players": [
+        "1642264",
+        "1641705",
+        "1630577",
+        "1630170",
+        "1628368"
+      ],
+      "missing_players_rookie_prior": [],
+      "lineup_possessions": 85.0,
+      "min_poss_for_synergy": 30,
+      "mode": "LRAPM_WITH_MARTONOSI_140_SYNERGY",
+      "synergy_active": true,
+      "synergy_gate_reason": "LINEUP_POSSESSIONS_GE_30_MARTONOSI_140_ACTIVE",
+      "additive_prior_off_rapm": 0.6131,
+      "additive_prior_def_rapm_saved": 3.6239,
+      "additive_prior_net_rapm": 4.237,
+      "lrapm_posterior_net_rating": 4.7738,
+      "nonlinear_synergy_delta": 0.819,
+      "final_lineup_net_rating": 5.5928,
+      "projected_off_rtg": 114.0568,
+      "projected_def_rtg": 109.0008,
+      "martonosi_140": {
+        "dim": 140,
+        "min_shot_quality": 0.5313,
+        "median_arc3_acc": 0.3462,
+        "q75_ast_per_100": 8.9552,
+        "max_blk_per_100": 6.2251
+      }
+    }
+  },
+  "section_3_nessis_zone_rebounding": {
+    "trap_blocker_5_team_oob_sink_enforced": true,
+    "lake_team_oob_drb_sink_prob": 0.076941,
+    "u_shaped_zone_rebound_curve": {
+      "n_teams": 30,
+      "orb_pct_by_zone": {
+        "AtRim": 0.389539,
+        "ShortMid": 0.325909,
+        "LongMid": 0.259714,
+        "Corner3": 0.297426,
+        "Arc3": 0.282831
+      },
+      "drb_pct_by_zone": {
+        "AtRim": 0.609236,
+        "ShortMid": 0.673385,
+        "LongMid": 0.745702,
+        "Corner3": 0.703902,
+        "Arc3": 0.715291
+      },
+      "u_shaped_orb_verified": true
+    },
+    "deferred_rebound_coupling_top_anchors": [
+      {
+        "player_id": "1641705",
+        "player_name": "Victor Wembanyama",
+        "team": "SAS",
+        "minutes": 625.0,
+        "individual_drb_pct": 0.2771,
+        "team_drb_pct": 0.723,
+        "team_drb_on_pct": 0.7836,
+        "team_drb_off_pct": 0.6927,
+        "deferred_rebound_on_off_lift": 0.0909,
+        "coupled_rebound_credit": 0.2119
+      },
+      {
+        "player_id": "1643530",
+        "player_name": "Aday Mara",
+        "team": "OKC",
+        "minutes": 358.0,
+        "individual_drb_pct": 0.1641,
+        "team_drb_pct": 0.6794,
+        "team_drb_on_pct": 0.7193,
+        "team_drb_off_pct": 0.6594,
+        "deferred_rebound_on_off_lift": 0.06,
+        "coupled_rebound_credit": 0.1276
+      },
+      {
+        "player_id": "1642852",
+        "player_name": "Derik Queen",
+        "team": "NOP",
+        "minutes": 486.0,
+        "individual_drb_pct": 0.2372,
+        "team_drb_pct": 0.6835,
+        "team_drb_on_pct": 0.7228,
+        "team_drb_off_pct": 0.6638,
+        "deferred_rebound_on_off_lift": 0.059,
+        "coupled_rebound_credit": 0.1748
+      },
+      {
+        "player_id": "1628964",
+        "player_name": "Mo Bamba",
+        "team": "UTA",
+        "minutes": 324.0,
+        "individual_drb_pct": 0.1976,
+        "team_drb_pct": 0.7004,
+        "team_drb_on_pct": 0.7316,
+        "team_drb_off_pct": 0.6848,
+        "deferred_rebound_on_off_lift": 0.0468,
+        "coupled_rebound_credit": 0.1448
+      },
+      {
+        "player_id": "1631217",
+        "player_name": "Moussa Diabate",
+        "team": "CHA",
+        "minutes": 488.0,
+        "individual_drb_pct": 0.1746,
+        "team_drb_pct": 0.7431,
+        "team_drb_on_pct": 0.7736,
+        "team_drb_off_pct": 0.7279,
+        "deferred_rebound_on_off_lift": 0.0457,
+        "coupled_rebound_credit": 0.1295
+      },
+      {
+        "player_id": "1641750",
+        "player_name": "Ryan Kalkbrenner",
+        "team": "CHA",
+        "minutes": 324.0,
+        "individual_drb_pct": 0.1292,
+        "team_drb_pct": 0.7431,
+        "team_drb_on_pct": 0.7736,
+        "team_drb_off_pct": 0.7279,
+        "deferred_rebound_on_off_lift": 0.0457,
+        "coupled_rebound_credit": 0.0999
+      },
+      {
+        "player_id": "202696",
+        "player_name": "Nikola Vucevic",
+        "team": "ORL",
+        "minutes": 205.0,
+        "individual_drb_pct": 0.2,
+        "team_drb_pct": 0.7162,
+        "team_drb_on_pct": 0.7466,
+        "team_drb_off_pct": 0.7009,
+        "deferred_rebound_on_off_lift": 0.0457,
+        "coupled_rebound_credit": 0.146
+      },
+      {
+        "player_id": "203999",
+        "player_name": "Nikola Jokic",
+        "team": "DEN",
+        "minutes": 701.0,
+        "individual_drb_pct": 0.233,
+        "team_drb_pct": 0.6855,
+        "team_drb_on_pct": 0.7151,
+        "team_drb_off_pct": 0.6707,
+        "deferred_rebound_on_off_lift": 0.0444,
+        "coupled_rebound_credit": 0.167
+      },
+      {
+        "player_id": "1642863",
+        "player_name": "Khaman Maluach",
+        "team": "PHX",
+        "minutes": 367.0,
+        "individual_drb_pct": 0.1978,
+        "team_drb_pct": 0.6366,
+        "team_drb_on_pct": 0.6626,
+        "team_drb_off_pct": 0.6235,
+        "deferred_rebound_on_off_lift": 0.0391,
+        "coupled_rebound_credit": 0.1423
+      },
+      {
+        "player_id": "201143",
+        "player_name": "Al Horford",
+        "team": "GSW",
+        "minutes": 303.0,
+        "individual_drb_pct": 0.215,
+        "team_drb_pct": 0.6922,
+        "team_drb_on_pct": 0.7178,
+        "team_drb_off_pct": 0.6794,
+        "deferred_rebound_on_off_lift": 0.0384,
+        "coupled_rebound_credit": 0.1532
+      },
+      {
+        "player_id": "1630578",
+        "player_name": "Alperen Sengun",
+        "team": "HOU",
+        "minutes": 673.0,
+        "individual_drb_pct": 0.1641,
+        "team_drb_pct": 0.7018,
+        "team_drb_on_pct": 0.7264,
+        "team_drb_off_pct": 0.6894,
+        "deferred_rebound_on_off_lift": 0.0369,
+        "coupled_rebound_credit": 0.1196
+      },
+      {
+        "player_id": "1629637",
+        "player_name": "Jaxson Hayes",
+        "team": "UTA",
+        "minutes": 426.0,
+        "individual_drb_pct": 0.1891,
+        "team_drb_pct": 0.7004,
+        "team_drb_on_pct": 0.7249,
+        "team_drb_off_pct": 0.6881,
+        "deferred_rebound_on_off_lift": 0.0368,
+        "coupled_rebound_credit": 0.1358
+      },
+      {
+        "player_id": "1628381",
+        "player_name": "John Collins",
+        "team": "DET",
+        "minutes": 516.0,
+        "individual_drb_pct": 0.1414,
+        "team_drb_pct": 0.6604,
+        "team_drb_on_pct": 0.6848,
+        "team_drb_off_pct": 0.6482,
+        "deferred_rebound_on_off_lift": 0.0366,
+        "coupled_rebound_credit": 0.1048
+      },
+      {
+        "player_id": "1628436",
+        "player_name": "Luke Kornet",
+        "team": "SAS",
+        "minutes": 337.0,
+        "individual_drb_pct": 0.1349,
+        "team_drb_pct": 0.723,
+        "team_drb_on_pct": 0.7462,
+        "team_drb_off_pct": 0.7114,
+        "deferred_rebound_on_off_lift": 0.0348,
+        "coupled_rebound_credit": 0.0998
+      },
+      {
+        "player_id": "1643052",
+        "player_name": "Chaney Johnson",
+        "team": "BKN",
+        "minutes": 238.0,
+        "individual_drb_pct": 0.0822,
+        "team_drb_pct": 0.6663,
+        "team_drb_on_pct": 0.6894,
+        "team_drb_off_pct": 0.6547,
+        "deferred_rebound_on_off_lift": 0.0347,
+        "coupled_rebound_credit": 0.0656
+      }
+    ],
+    "nessis_den_vs_sas_by_zone": {
+      "AtRim": {
+        "zone": "AtRim",
+        "side": "DRB",
+        "crash_policy": "neutral",
+        "pr_team_grabs_reb_given_zone": 0.572476,
+        "p_team_or_oob_rebound_sink": 0.076941,
+        "sum_5_player_conditional_shares": 0.923059,
+        "sink_plus_players_conditional_total": 1.0,
+        "inflation_prevented_pct": 8.3354,
+        "player_allocations": [
+          {
+            "player_id": "203999",
+            "player_name": "Nikola Jokic",
+            "pr_player_given_team_and_zone": 0.503485,
+            "pr_player_grabs_reb_given_miss": 0.288233,
+            "naive_no_sink_conditional_share": 0.545453
+          },
+          {
+            "player_id": "1627750",
+            "player_name": "Jamal Murray",
+            "pr_player_given_team_and_zone": 0.064282,
+            "pr_player_grabs_reb_given_miss": 0.0368,
+            "naive_no_sink_conditional_share": 0.06964
+          },
+          {
+            "player_id": "1631128",
+            "player_name": "Christian Braun",
+            "pr_player_given_team_and_zone": 0.093091,
+            "pr_player_grabs_reb_given_miss": 0.053293,
+            "naive_no_sink_conditional_share": 0.100851
+          },
+          {
+            "player_id": "203932",
+            "player_name": "Aaron Gordon",
+            "pr_player_given_team_and_zone": 0.125482,
+            "pr_player_grabs_reb_given_miss": 0.071835,
+            "naive_no_sink_conditional_share": 0.135941
+          },
+          {
+            "player_id": "1629661",
+            "player_name": "Cameron Johnson",
+            "pr_player_given_team_and_zone": 0.136719,
+            "pr_player_grabs_reb_given_miss": 0.078268,
+            "naive_no_sink_conditional_share": 0.148115
+          }
+        ]
+      },
+      "ShortMid": {
+        "zone": "ShortMid",
+        "side": "DRB",
+        "crash_policy": "neutral",
+        "pr_team_grabs_reb_given_zone": 0.639085,
+        "p_team_or_oob_rebound_sink": 0.076941,
+        "sum_5_player_conditional_shares": 0.923059,
+        "sink_plus_players_conditional_total": 1.0,
+        "inflation_prevented_pct": 8.3354,
+        "player_allocations": [
+          {
+            "player_id": "203999",
+            "player_name": "Nikola Jokic",
+            "pr_player_given_team_and_zone": 0.325533,
+            "pr_player_grabs_reb_given_miss": 0.208043,
+            "naive_no_sink_conditional_share": 0.352668
+          },
+          {
+            "player_id": "1627750",
+            "player_name": "Jamal Murray",
+            "pr_player_given_team_and_zone": 0.159335,
+            "pr_player_grabs_reb_given_miss": 0.101828,
+            "naive_no_sink_conditional_share": 0.172616
+          },
+          {
+            "player_id": "1631128",
+            "player_name": "Christian Braun",
+            "pr_player_given_team_and_zone": 0.151852,
+            "pr_player_grabs_reb_given_miss": 0.097046,
+            "naive_no_sink_conditional_share": 0.164509
+          },
+          {
+            "player_id": "203932",
+            "player_name": "Aaron Gordon",
+            "pr_player_given_team_and_zone": 0.162709,
+            "pr_player_grabs_reb_given_miss": 0.103985,
+            "naive_no_sink_conditional_share": 0.176271
+          },
+          {
+            "player_id": "1629661",
+            "player_name": "Cameron Johnson",
+            "pr_player_given_team_and_zone": 0.123631,
+            "pr_player_grabs_reb_given_miss": 0.07901,
+            "naive_no_sink_conditional_share": 0.133936
+          }
+        ]
+      },
+      "LongMid": {
+        "zone": "LongMid",
+        "side": "DRB",
+        "crash_policy": "neutral",
+        "pr_team_grabs_reb_given_zone": 0.715791,
+        "p_team_or_oob_rebound_sink": 0.076941,
+        "sum_5_player_conditional_shares": 0.923059,
+        "sink_plus_players_conditional_total": 1.0,
+        "inflation_prevented_pct": 8.3354,
+        "player_allocations": [
+          {
+            "player_id": "203999",
+            "player_name": "Nikola Jokic",
+            "pr_player_given_team_and_zone": 0.289635,
+            "pr_player_grabs_reb_given_miss": 0.207318,
+            "naive_no_sink_conditional_share": 0.313777
+          },
+          {
+            "player_id": "1627750",
+            "player_name": "Jamal Murray",
+            "pr_player_given_team_and_zone": 0.174192,
+            "pr_player_grabs_reb_given_miss": 0.124685,
+            "naive_no_sink_conditional_share": 0.188712
+          },
+          {
+            "player_id": "1631128",
+            "player_name": "Christian Braun",
+            "pr_player_given_team_and_zone": 0.160379,
+            "pr_player_grabs_reb_given_miss": 0.114798,
+            "naive_no_sink_conditional_share": 0.173747
+          },
+          {
+            "player_id": "203932",
+            "player_name": "Aaron Gordon",
+            "pr_player_given_team_and_zone": 0.175214,
+            "pr_player_grabs_reb_given_miss": 0.125416,
+            "naive_no_sink_conditional_share": 0.189818
+          },
+          {
+            "player_id": "1629661",
+            "player_name": "Cameron Johnson",
+            "pr_player_given_team_and_zone": 0.12364,
+            "pr_player_grabs_reb_given_miss": 0.0885,
+            "naive_no_sink_conditional_share": 0.133946
+          }
+        ]
+      },
+      "Corner3": {
+        "zone": "Corner3",
+        "side": "DRB",
+        "crash_policy": "neutral",
+        "pr_team_grabs_reb_given_zone": 0.671242,
+        "p_team_or_oob_rebound_sink": 0.076941,
+        "sum_5_player_conditional_shares": 0.923059,
+        "sink_plus_players_conditional_total": 1.0,
+        "inflation_prevented_pct": 8.3354,
+        "player_allocations": [
+          {
+            "player_id": "203999",
+            "player_name": "Nikola Jokic",
+            "pr_player_given_team_and_zone": 0.210024,
+            "pr_player_grabs_reb_given_miss": 0.140977,
+            "naive_no_sink_conditional_share": 0.22753
+          },
+          {
+            "player_id": "1627750",
+            "player_name": "Jamal Murray",
+            "pr_player_given_team_and_zone": 0.224605,
+            "pr_player_grabs_reb_given_miss": 0.150764,
+            "naive_no_sink_conditional_share": 0.243327
+          },
+          {
+            "player_id": "1631128",
+            "player_name": "Christian Braun",
+            "pr_player_given_team_and_zone": 0.099857,
+            "pr_player_grabs_reb_given_miss": 0.067028,
+            "naive_no_sink_conditional_share": 0.108181
+          },
+          {
+            "player_id": "203932",
+            "player_name": "Aaron Gordon",
+            "pr_player_given_team_and_zone": 0.282588,
+            "pr_player_grabs_reb_given_miss": 0.189685,
+            "naive_no_sink_conditional_share": 0.306143
+          },
+          {
+            "player_id": "1629661",
+            "player_name": "Cameron Johnson",
+            "pr_player_given_team_and_zone": 0.105985,
+            "pr_player_grabs_reb_given_miss": 0.071142,
+            "naive_no_sink_conditional_share": 0.114819
+          }
+        ]
+      },
+      "Arc3": {
+        "zone": "Arc3",
+        "side": "DRB",
+        "crash_policy": "neutral",
+        "pr_team_grabs_reb_given_zone": 0.683322,
+        "p_team_or_oob_rebound_sink": 0.076941,
+        "sum_5_player_conditional_shares": 0.923059,
+        "sink_plus_players_conditional_total": 1.0,
+        "inflation_prevented_pct": 8.3354,
+        "player_allocations": [
+          {
+            "player_id": "203999",
+            "player_name": "Nikola Jokic",
+            "pr_player_given_team_and_zone": 0.268118,
+            "pr_player_grabs_reb_given_miss": 0.183211,
+            "naive_no_sink_conditional_share": 0.290466
+          },
+          {
+            "player_id": "1627750",
+            "player_name": "Jamal Murray",
+            "pr_player_given_team_and_zone": 0.165576,
+            "pr_player_grabs_reb_given_miss": 0.113141,
+            "naive_no_sink_conditional_share": 0.179377
+          },
+          {
+            "player_id": "1631128",
+            "player_name": "Christian Braun",
+            "pr_player_given_team_and_zone": 0.182866,
+            "pr_player_grabs_reb_given_miss": 0.124956,
+            "naive_no_sink_conditional_share": 0.198109
+          },
+          {
+            "player_id": "203932",
+            "player_name": "Aaron Gordon",
+            "pr_player_given_team_and_zone": 0.190845,
+            "pr_player_grabs_reb_given_miss": 0.130408,
+            "naive_no_sink_conditional_share": 0.206753
+          },
+          {
+            "player_id": "1629661",
+            "player_name": "Cameron Johnson",
+            "pr_player_given_team_and_zone": 0.115655,
+            "pr_player_grabs_reb_given_miss": 0.07903,
+            "naive_no_sink_conditional_share": 0.125295
+          }
+        ]
+      }
+    }
+  },
+  "section_4_directed_assist_network": {
+    "trap_blocker_6_touch_time_cutoff_s": 2.0,
+    "trap_blocker_6_court_realty_w0_ft": 1.0,
+    "n_directed_edges": 3575,
+    "total_raw_assists": 16405,
+    "total_xa_0_2s_weighted": 13663.33,
+    "top_25_directed_edges": [
+      {
+        "team": "SAS",
+        "passer_id": "1642264",
+        "passer_name": "Stephon Castle",
+        "shooter_id": "1641705",
+        "shooter_name": "Victor Wembanyama",
+        "total_assists": 59,
+        "xa_0_2s_weighted_assists": 49.1402,
+        "quick_trigger_ratio": 0.8329,
+        "zones": {
+          "AtRim": 36,
+          "ShortMid": 6,
+          "LongMid": 2,
+          "Corner3": 0,
+          "Arc3": 15
+        }
+      },
+      {
+        "team": "DEN",
+        "passer_id": "203999",
+        "passer_name": "Nikola Jokic",
+        "shooter_id": "1627750",
+        "shooter_name": "Jamal Murray",
+        "total_assists": 53,
+        "xa_0_2s_weighted_assists": 41.7101,
+        "quick_trigger_ratio": 0.787,
+        "zones": {
+          "AtRim": 18,
+          "ShortMid": 8,
+          "LongMid": 7,
+          "Corner3": 3,
+          "Arc3": 17
+        }
+      },
+      {
+        "team": "CHI",
+        "passer_id": "1630581",
+        "passer_name": "Josh Giddey",
+        "shooter_id": "1630188",
+        "shooter_name": "Jalen Smith",
+        "total_assists": 46,
+        "xa_0_2s_weighted_assists": 40.12,
+        "quick_trigger_ratio": 0.8722,
+        "zones": {
+          "AtRim": 23,
+          "ShortMid": 1,
+          "LongMid": 1,
+          "Corner3": 5,
+          "Arc3": 16
+        }
+      },
+      {
+        "team": "MIA",
+        "passer_id": "1630558",
+        "passer_name": "Davion Mitchell",
+        "shooter_id": "203507",
+        "shooter_name": "Giannis Antetokounmpo",
+        "total_assists": 49,
+        "xa_0_2s_weighted_assists": 37.9069,
+        "quick_trigger_ratio": 0.7736,
+        "zones": {
+          "AtRim": 31,
+          "ShortMid": 6,
+          "LongMid": 10,
+          "Corner3": 0,
+          "Arc3": 2
+        }
+      },
+      {
+        "team": "WAS",
+        "passer_id": "1629027",
+        "passer_name": "Trae Young",
+        "shooter_id": "203076",
+        "shooter_name": "Anthony Davis",
+        "total_assists": 46,
+        "xa_0_2s_weighted_assists": 36.0028,
+        "quick_trigger_ratio": 0.7827,
+        "zones": {
+          "AtRim": 18,
+          "ShortMid": 14,
+          "LongMid": 5,
+          "Corner3": 2,
+          "Arc3": 7
+        }
+      },
+      {
+        "team": "TOR",
+        "passer_id": "1630193",
+        "passer_name": "Immanuel Quickley",
+        "shooter_id": "1630567",
+        "shooter_name": "Scottie Barnes",
+        "total_assists": 48,
+        "xa_0_2s_weighted_assists": 34.8927,
+        "quick_trigger_ratio": 0.7269,
+        "zones": {
+          "AtRim": 10,
+          "ShortMid": 14,
+          "LongMid": 16,
+          "Corner3": 2,
+          "Arc3": 6
+        }
+      },
+      {
+        "team": "SAS",
+        "passer_id": "1628368",
+        "passer_name": "De'Aaron Fox",
+        "shooter_id": "1641705",
+        "shooter_name": "Victor Wembanyama",
+        "total_assists": 42,
+        "xa_0_2s_weighted_assists": 34.0704,
+        "quick_trigger_ratio": 0.8112,
+        "zones": {
+          "AtRim": 26,
+          "ShortMid": 4,
+          "LongMid": 5,
+          "Corner3": 0,
+          "Arc3": 7
+        }
+      },
+      {
+        "team": "ATL",
+        "passer_id": "1630552",
+        "passer_name": "Jalen Johnson",
+        "shooter_id": "1630168",
+        "shooter_name": "Onyeka Okongwu",
+        "total_assists": 38,
+        "xa_0_2s_weighted_assists": 32.05,
+        "quick_trigger_ratio": 0.8434,
+        "zones": {
+          "AtRim": 24,
+          "ShortMid": 5,
+          "LongMid": 0,
+          "Corner3": 0,
+          "Arc3": 9
+        }
+      },
+      {
+        "team": "NOP",
+        "passer_id": "1642847",
+        "passer_name": "Jeremiah Fears",
+        "shooter_id": "1629627",
+        "shooter_name": "Zion Williamson",
+        "total_assists": 38,
+        "xa_0_2s_weighted_assists": 31.52,
+        "quick_trigger_ratio": 0.8295,
+        "zones": {
+          "AtRim": 28,
+          "ShortMid": 6,
+          "LongMid": 1,
+          "Corner3": 1,
+          "Arc3": 2
+        }
+      },
+      {
+        "team": "DEN",
+        "passer_id": "203999",
+        "passer_name": "Nikola Jokic",
+        "shooter_id": "1631128",
+        "shooter_name": "Christian Braun",
+        "total_assists": 38,
+        "xa_0_2s_weighted_assists": 31.4225,
+        "quick_trigger_ratio": 0.8269,
+        "zones": {
+          "AtRim": 24,
+          "ShortMid": 4,
+          "LongMid": 3,
+          "Corner3": 3,
+          "Arc3": 4
+        }
+      },
+      {
+        "team": "SAC",
+        "passer_id": "1643411",
+        "passer_name": "Darius Acuff Jr.",
+        "shooter_id": "1629631",
+        "shooter_name": "De'Andre Hunter",
+        "total_assists": 37,
+        "xa_0_2s_weighted_assists": 30.8572,
+        "quick_trigger_ratio": 0.834,
+        "zones": {
+          "AtRim": 6,
+          "ShortMid": 8,
+          "LongMid": 2,
+          "Corner3": 6,
+          "Arc3": 15
+        }
+      },
+      {
+        "team": "CHI",
+        "passer_id": "1630581",
+        "passer_name": "Josh Giddey",
+        "shooter_id": "1641824",
+        "shooter_name": "Matas Buzelis",
+        "total_assists": 32,
+        "xa_0_2s_weighted_assists": 28.075,
+        "quick_trigger_ratio": 0.8773,
+        "zones": {
+          "AtRim": 10,
+          "ShortMid": 1,
+          "LongMid": 1,
+          "Corner3": 9,
+          "Arc3": 11
+        }
+      },
+      {
+        "team": "IND",
+        "passer_id": "1629614",
+        "passer_name": "Andrew Nembhard",
+        "shooter_id": "1627783",
+        "shooter_name": "Pascal Siakam",
+        "total_assists": 34,
+        "xa_0_2s_weighted_assists": 27.6953,
+        "quick_trigger_ratio": 0.8146,
+        "zones": {
+          "AtRim": 18,
+          "ShortMid": 7,
+          "LongMid": 2,
+          "Corner3": 2,
+          "Arc3": 5
+        }
+      },
+      {
+        "team": "UTA",
+        "passer_id": "1641718",
+        "passer_name": "Keyonte George",
+        "shooter_id": "1642846",
+        "shooter_name": "Ace Bailey",
+        "total_assists": 34,
+        "xa_0_2s_weighted_assists": 27.4018,
+        "quick_trigger_ratio": 0.8059,
+        "zones": {
+          "AtRim": 9,
+          "ShortMid": 10,
+          "LongMid": 3,
+          "Corner3": 6,
+          "Arc3": 6
+        }
+      },
+      {
+        "team": "MIA",
+        "passer_id": "1630558",
+        "passer_name": "Davion Mitchell",
+        "shooter_id": "202691",
+        "shooter_name": "Klay Thompson",
+        "total_assists": 30,
+        "xa_0_2s_weighted_assists": 26.669,
+        "quick_trigger_ratio": 0.889,
+        "zones": {
+          "AtRim": 3,
+          "ShortMid": 1,
+          "LongMid": 1,
+          "Corner3": 10,
+          "Arc3": 15
+        }
+      },
+      {
+        "team": "LAC",
+        "passer_id": "1629636",
+        "passer_name": "Darius Garland",
+        "shooter_id": "201572",
+        "shooter_name": "Brook Lopez",
+        "total_assists": 32,
+        "xa_0_2s_weighted_assists": 26.4936,
+        "quick_trigger_ratio": 0.8279,
+        "zones": {
+          "AtRim": 15,
+          "ShortMid": 7,
+          "LongMid": 0,
+          "Corner3": 0,
+          "Arc3": 10
+        }
+      },
+      {
+        "team": "MIN",
+        "passer_id": "1630163",
+        "passer_name": "LaMelo Ball",
+        "shooter_id": "1630183",
+        "shooter_name": "Jaden McDaniels",
+        "total_assists": 34,
+        "xa_0_2s_weighted_assists": 26.4865,
+        "quick_trigger_ratio": 0.779,
+        "zones": {
+          "AtRim": 14,
+          "ShortMid": 13,
+          "LongMid": 1,
+          "Corner3": 3,
+          "Arc3": 3
+        }
+      },
+      {
+        "team": "WAS",
+        "passer_id": "1629027",
+        "passer_name": "Trae Young",
+        "shooter_id": "1642273",
+        "shooter_name": "Kyshawn George",
+        "total_assists": 30,
+        "xa_0_2s_weighted_assists": 25.6235,
+        "quick_trigger_ratio": 0.8541,
+        "zones": {
+          "AtRim": 13,
+          "ShortMid": 2,
+          "LongMid": 0,
+          "Corner3": 7,
+          "Arc3": 8
+        }
+      },
+      {
+        "team": "SAC",
+        "passer_id": "1627734",
+        "passer_name": "Domantas Sabonis",
+        "shooter_id": "1643411",
+        "shooter_name": "Darius Acuff Jr.",
+        "total_assists": 33,
+        "xa_0_2s_weighted_assists": 25.3716,
+        "quick_trigger_ratio": 0.7688,
+        "zones": {
+          "AtRim": 8,
+          "ShortMid": 9,
+          "LongMid": 4,
+          "Corner3": 1,
+          "Arc3": 11
+        }
+      },
+      {
+        "team": "HOU",
+        "passer_id": "1630578",
+        "passer_name": "Alperen Sengun",
+        "shooter_id": "201142",
+        "shooter_name": "Kevin Durant",
+        "total_assists": 32,
+        "xa_0_2s_weighted_assists": 25.2986,
+        "quick_trigger_ratio": 0.7906,
+        "zones": {
+          "AtRim": 8,
+          "ShortMid": 7,
+          "LongMid": 5,
+          "Corner3": 3,
+          "Arc3": 9
+        }
+      },
+      {
+        "team": "LAL",
+        "passer_id": "1629029",
+        "passer_name": "Luka Doncic",
+        "shooter_id": "1631117",
+        "shooter_name": "Walker Kessler",
+        "total_assists": 29,
+        "xa_0_2s_weighted_assists": 24.6033,
+        "quick_trigger_ratio": 0.8484,
+        "zones": {
+          "AtRim": 29,
+          "ShortMid": 0,
+          "LongMid": 0,
+          "Corner3": 0,
+          "Arc3": 0
+        }
+      },
+      {
+        "team": "ORL",
+        "passer_id": "1630532",
+        "passer_name": "Franz Wagner",
+        "shooter_id": "1630217",
+        "shooter_name": "Desmond Bane",
+        "total_assists": 29,
+        "xa_0_2s_weighted_assists": 24.5791,
+        "quick_trigger_ratio": 0.8476,
+        "zones": {
+          "AtRim": 2,
+          "ShortMid": 2,
+          "LongMid": 2,
+          "Corner3": 4,
+          "Arc3": 19
+        }
+      },
+      {
+        "team": "ORL",
+        "passer_id": "1630532",
+        "passer_name": "Franz Wagner",
+        "shooter_id": "1628976",
+        "shooter_name": "Wendell Carter Jr.",
+        "total_assists": 29,
+        "xa_0_2s_weighted_assists": 24.47,
+        "quick_trigger_ratio": 0.8438,
+        "zones": {
+          "AtRim": 17,
+          "ShortMid": 3,
+          "LongMid": 1,
+          "Corner3": 1,
+          "Arc3": 7
+        }
+      },
+      {
+        "team": "HOU",
+        "passer_id": "1627832",
+        "passer_name": "Fred VanVleet",
+        "shooter_id": "1630578",
+        "shooter_name": "Alperen Sengun",
+        "total_assists": 30,
+        "xa_0_2s_weighted_assists": 24.4079,
+        "quick_trigger_ratio": 0.8136,
+        "zones": {
+          "AtRim": 13,
+          "ShortMid": 6,
+          "LongMid": 2,
+          "Corner3": 0,
+          "Arc3": 9
+        }
+      },
+      {
+        "team": "GSW",
+        "passer_id": "203110",
+        "passer_name": "Draymond Green",
+        "shooter_id": "201939",
+        "shooter_name": "Stephen Curry",
+        "total_assists": 29,
+        "xa_0_2s_weighted_assists": 24.3301,
+        "quick_trigger_ratio": 0.839,
+        "zones": {
+          "AtRim": 5,
+          "ShortMid": 5,
+          "LongMid": 0,
+          "Corner3": 3,
+          "Arc3": 16
+        }
+      }
+    ],
+    "lane_geometry_and_0_2s_cutoff_demo": {
+      "valid_0_8s_open_corner3": {
+        "xa_weight": 0.343833,
+        "cutoff_excluded": false,
+        "touch_time_s": 0.8,
+        "max_touch_time_s": 2.0,
+        "w0_ft": 1.0,
+        "reason": "VALID_0_2S_CATCH_AND_SHOOT_FINISH",
+        "lane_clearance": 0.999999,
+        "touch_decay": 0.838618,
+        "defender_geometries": [
+          {
+            "pass_length_ft": 25.0,
+            "t_proj_raw": 0.544,
+            "t_proj_clamped": 0.544,
+            "in_segment_corridor": true,
+            "d_seg_ft": 5.2,
+            "d_signed_ft": -5.2,
+            "angle_rad": 0.365201,
+            "naive_pi_over_2_would_flag": true,
+            "w0_ft": 1.0,
+            "lane_open_weight": 0.999999
+          },
+          {
+            "pass_length_ft": 25.0,
+            "t_proj_raw": -0.288,
+            "t_proj_clamped": 0.0,
+            "in_segment_corridor": false,
+            "d_seg_ft": 7.211103,
+            "d_signed_ft": 0.4,
+            "angle_rad": 3.086094,
+            "naive_pi_over_2_would_flag": false,
+            "w0_ft": 1.0,
+            "lane_open_weight": 1.0
+          }
+        ]
+      },
+      "contested_on_segment_defender": {
+        "xa_weight": 0.0,
+        "cutoff_excluded": false,
+        "touch_time_s": 0.8,
+        "max_touch_time_s": 2.0,
+        "w0_ft": 1.0,
+        "reason": "VALID_0_2S_CATCH_AND_SHOOT_FINISH",
+        "lane_clearance": 0.0,
+        "touch_decay": 0.838618,
+        "defender_geometries": [
+          {
+            "pass_length_ft": 25.0,
+            "t_proj_raw": 0.5,
+            "t_proj_clamped": 0.5,
+            "in_segment_corridor": true,
+            "d_seg_ft": 0.0,
+            "d_signed_ft": 0.0,
+            "angle_rad": 0.0,
+            "naive_pi_over_2_would_flag": true,
+            "w0_ft": 1.0,
+            "lane_open_weight": 0.0
+          }
+        ]
+      },
+      "excluded_gt_2s_iso_hold": {
+        "xa_weight": 0.0,
+        "cutoff_excluded": true,
+        "touch_time_s": 2.7,
+        "max_touch_time_s": 2.0,
+        "w0_ft": 1.0,
+        "reason": "TRAP_BLOCKER_6_TOUCH_TIME_OUTSIDE_0_2S_CUTOFF",
+        "lane_clearance": 0.0,
+        "defender_geometries": []
+      }
+    }
+  },
+  "section_5_sinkhorn_vacated_volume_and_ts_drag": {
+    "trap_blocker_7_skinner_sandholtz_theta": -0.62,
+    "scenario": "SAS_Victor_Wembanyama_OUT",
+    "sinkhorn_reallocation": {
+      "eps": 0.05,
+      "skinner_sandholtz_theta": -0.62,
+      "out_or_book_pulled_players": [
+        "1641705"
+      ],
+      "channels": {
+        "MIN": {
+          "total_vacated": 31.25,
+          "total_pre": 221.442767,
+          "total_post": 221.442767,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 23.47264055,
+          "transport_cost": 22.67450742,
+          "entropy_H": -15.96266255,
+          "row_marginal_err": 3.552713678800501e-15,
+          "col_marginal_err": 7.105427357601002e-15
+        },
+        "USG": {
+          "total_vacated": 37.692308,
+          "total_pre": 161.817372,
+          "total_post": 161.817372,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 28.39898297,
+          "transport_cost": 27.03428233,
+          "entropy_H": -27.2940128,
+          "row_marginal_err": 0.0,
+          "col_marginal_err": 9.769962616701378e-15
+        },
+        "FGA_AtRim": {
+          "total_vacated": 8.8,
+          "total_pre": 27.131917,
+          "total_post": 27.131917,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 5.86374147,
+          "transport_cost": 6.15135877,
+          "entropy_H": 5.75234592,
+          "row_marginal_err": 3.552713678800501e-15,
+          "col_marginal_err": 1.7763568394002505e-15
+        },
+        "FGA_ShortMid": {
+          "total_vacated": 3.15,
+          "total_pre": 19.575415,
+          "total_post": 19.575415,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 1.96251864,
+          "transport_cost": 2.21329842,
+          "entropy_H": 5.01559549,
+          "row_marginal_err": 0.0,
+          "col_marginal_err": 6.661338147750939e-16
+        },
+        "FGA_LongMid": {
+          "total_vacated": 3.1,
+          "total_pre": 6.827104,
+          "total_post": 6.827104,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 1.92907546,
+          "transport_cost": 2.12434494,
+          "entropy_H": 3.90538971,
+          "row_marginal_err": 4.440892098500626e-16,
+          "col_marginal_err": 6.661338147750939e-16
+        },
+        "FGA_Corner3": {
+          "total_vacated": 0.35,
+          "total_pre": 9.40933,
+          "total_post": 9.40933,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 0.18765137,
+          "transport_cost": 0.25466175,
+          "entropy_H": 1.34020757,
+          "row_marginal_err": 2.220446049250313e-16,
+          "col_marginal_err": 4.85722573273506e-17
+        },
+        "FGA_Arc3": {
+          "total_vacated": 6.35,
+          "total_pre": 24.783957,
+          "total_post": 24.783957,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 4.35972056,
+          "transport_cost": 4.62672766,
+          "entropy_H": 5.340142,
+          "row_marginal_err": 0.0,
+          "col_marginal_err": 1.3322676295501878e-15
+        },
+        "PotAST": {
+          "total_vacated": 5.115,
+          "total_pre": 46.286424,
+          "total_post": 46.286424,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 2.43607831,
+          "transport_cost": 2.73728934,
+          "entropy_H": 6.02422056,
+          "row_marginal_err": 1.7763568394002505e-15,
+          "col_marginal_err": 1.1102230246251565e-15
+        },
+        "RebChances": {
+          "total_vacated": 21.25,
+          "total_pre": 76.325287,
+          "total_post": 76.325287,
+          "conservation_abs_err": 0.0,
+          "primal_objective": 13.51398845,
+          "transport_cost": 13.38421798,
+          "entropy_H": -2.59540933,
+          "row_marginal_err": 1.0658141036401503e-14,
+          "col_marginal_err": 3.9968028886505635e-15
+        }
+      },
+      "players": [
+        {
+          "player_id": "1642264",
+          "player_name": "Stephon Castle",
+          "status": "ACTIVE",
+          "min_pre": 31.227,
+          "min_post": 36.242,
+          "usg_pre": 25.062,
+          "usg_post": 32.673,
+          "fga_pre": 14.545,
+          "fga_post": 19.198,
+          "fga_pct_change": 0.319839,
+          "pts_pre": 17.636,
+          "pts_post": 21.544,
+          "pts_pct_change": 0.221556,
+          "fga_rises_faster_than_pts": true,
+          "pot_ast_pre": 10.95,
+          "pot_ast_post": 12.31,
+          "reb_chances_pre": 9.35,
+          "reb_chances_post": 12.958,
+          "fga_zones_post": {
+            "AtRim": 4.575,
+            "ShortMid": 5.092,
+            "LongMid": 1.405,
+            "Corner3": 1.652,
+            "Arc3": 6.473
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "PRIMARY_OR_SECONDARY_CREATOR",
+            "theta_baseline": -0.62,
+            "beta_i": 0.550212,
+            "delta_usage_share": 0.076106,
+            "ts_pct_pre": 0.562319,
+            "delta_ts_pct": -0.041874,
+            "ts_pct_post": 0.520445
+          }
+        },
+        {
+          "player_id": "1641705",
+          "player_name": "Victor Wembanyama",
+          "status": "OUT_OR_BOOK_PULLED",
+          "min_pre": 31.25,
+          "min_post": 0.0,
+          "usg_pre": 37.692,
+          "usg_post": 0.0,
+          "fga_pre": 21.75,
+          "fga_post": 0.0,
+          "fga_pct_change": -1.0,
+          "pts_pre": 30.85,
+          "pts_post": 0.0,
+          "pts_pct_change": -1.0,
+          "fga_rises_faster_than_pts": false,
+          "pot_ast_pre": 5.115,
+          "pot_ast_post": 0.0,
+          "reb_chances_pre": 21.25,
+          "reb_chances_post": 0.0,
+          "fga_zones_post": {
+            "AtRim": 0.0,
+            "ShortMid": 0.0,
+            "LongMid": 0.0,
+            "Corner3": 0.0,
+            "Arc3": 0.0
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "OUT_OR_BOOK_PULLED",
+            "theta_baseline": -0.62,
+            "beta_i": 0.0,
+            "delta_usage_share": 0.0,
+            "ts_pct_pre": 0.616935,
+            "delta_ts_pct": 0.0,
+            "ts_pct_post": 0.0
+          }
+        },
+        {
+          "player_id": "1630577",
+          "player_name": "Julian Champagnie",
+          "status": "ACTIVE",
+          "min_pre": 28.091,
+          "min_post": 32.68,
+          "usg_pre": 15.09,
+          "usg_post": 19.673,
+          "fga_pre": 8.636,
+          "fga_post": 10.962,
+          "fga_pct_change": 0.269275,
+          "pts_pre": 11.727,
+          "pts_post": 14.948,
+          "pts_pct_change": 0.27466,
+          "fga_rises_faster_than_pts": false,
+          "pot_ast_pre": 2.7,
+          "pot_ast_post": 3.035,
+          "reb_chances_pre": 7.727,
+          "reb_chances_post": 10.709,
+          "fga_zones_post": {
+            "AtRim": 1.413,
+            "ShortMid": 0.704,
+            "LongMid": 0.086,
+            "Corner3": 2.407,
+            "Arc3": 6.351
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "CATCH_AND_SHOOT_FINISHER",
+            "theta_baseline": -0.62,
+            "beta_i": -0.06,
+            "delta_usage_share": 0.045824,
+            "ts_pct_pre": 0.648241,
+            "delta_ts_pct": 0.002749,
+            "ts_pct_post": 0.650991
+          }
+        },
+        {
+          "player_id": "1630170",
+          "player_name": "Devin Vassell",
+          "status": "ACTIVE",
+          "min_pre": 30.8,
+          "min_post": 35.757,
+          "usg_pre": 15.948,
+          "usg_post": 20.791,
+          "fga_pre": 9.95,
+          "fga_post": 13.413,
+          "fga_pct_change": 0.34801,
+          "pts_pre": 11.65,
+          "pts_post": 15.791,
+          "pts_pct_change": 0.355432,
+          "fga_rises_faster_than_pts": false,
+          "pot_ast_pre": 5.115,
+          "pot_ast_post": 5.75,
+          "reb_chances_pre": 6.715,
+          "reb_chances_post": 9.306,
+          "fga_zones_post": {
+            "AtRim": 2.368,
+            "ShortMid": 2.384,
+            "LongMid": 2.364,
+            "Corner3": 1.661,
+            "Arc3": 4.635
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "CATCH_AND_SHOOT_FINISHER",
+            "theta_baseline": -0.62,
+            "beta_i": -0.06,
+            "delta_usage_share": 0.048428,
+            "ts_pct_pre": 0.52765,
+            "delta_ts_pct": 0.002906,
+            "ts_pct_post": 0.530555
+          }
+        },
+        {
+          "player_id": "1628368",
+          "player_name": "De'Aaron Fox",
+          "status": "ACTIVE",
+          "min_pre": 29.684,
+          "min_post": 34.49,
+          "usg_pre": 19.222,
+          "usg_post": 25.059,
+          "fga_pre": 9.105,
+          "fga_post": 11.714,
+          "fga_pct_change": 0.286544,
+          "pts_pre": 12.053,
+          "pts_post": 14.55,
+          "pts_pct_change": 0.207187,
+          "fga_rises_faster_than_pts": true,
+          "pot_ast_pre": 8.858,
+          "pot_ast_post": 9.958,
+          "reb_chances_pre": 6.442,
+          "reb_chances_post": 8.928,
+          "fga_zones_post": {
+            "AtRim": 3.272,
+            "ShortMid": 3.952,
+            "LongMid": 0.383,
+            "Corner3": 1.421,
+            "Arc3": 2.687
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "PRIMARY_OR_SECONDARY_CREATOR",
+            "theta_baseline": -0.62,
+            "beta_i": 0.593117,
+            "delta_usage_share": 0.05837,
+            "ts_pct_pre": 0.561275,
+            "delta_ts_pct": -0.03462,
+            "ts_pct_post": 0.526654
+          }
+        },
+        {
+          "player_id": "1642844",
+          "player_name": "Dylan Harper",
+          "status": "ACTIVE",
+          "min_pre": 31.118,
+          "min_post": 36.118,
+          "usg_pre": 23.245,
+          "usg_post": 30.303,
+          "fga_pre": 14.059,
+          "fga_post": 19.36,
+          "fga_pct_change": 0.377061,
+          "pts_pre": 18.294,
+          "pts_post": 23.388,
+          "pts_pct_change": 0.278452,
+          "fga_rises_faster_than_pts": true,
+          "pot_ast_pre": 7.474,
+          "pot_ast_post": 8.402,
+          "reb_chances_pre": 9.0,
+          "reb_chances_post": 12.473,
+          "fga_zones_post": {
+            "AtRim": 7.835,
+            "ShortMid": 4.627,
+            "LongMid": 2.461,
+            "Corner3": 1.038,
+            "Arc3": 3.398
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "PRIMARY_OR_SECONDARY_CREATOR",
+            "theta_baseline": -0.62,
+            "beta_i": 0.60211,
+            "delta_usage_share": 0.070585,
+            "ts_pct_pre": 0.593511,
+            "delta_ts_pct": -0.0425,
+            "ts_pct_post": 0.551011
+          }
+        },
+        {
+          "player_id": "1629640",
+          "player_name": "Keldon Johnson",
+          "status": "ACTIVE",
+          "min_pre": 23.955,
+          "min_post": 27.982,
+          "usg_pre": 16.366,
+          "usg_post": 21.336,
+          "fga_pre": 7.091,
+          "fga_post": 9.339,
+          "fga_pct_change": 0.3171,
+          "pts_pre": 8.727,
+          "pts_post": 11.56,
+          "pts_pct_change": 0.324584,
+          "fga_rises_faster_than_pts": false,
+          "pot_ast_pre": 3.825,
+          "pot_ast_post": 4.3,
+          "reb_chances_pre": 9.195,
+          "reb_chances_post": 12.743,
+          "fga_zones_post": {
+            "AtRim": 4.575,
+            "ShortMid": 2.275,
+            "LongMid": 0.041,
+            "Corner3": 1.227,
+            "Arc3": 1.221
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "CATCH_AND_SHOOT_FINISHER",
+            "theta_baseline": -0.62,
+            "beta_i": -0.06,
+            "delta_usage_share": 0.049699,
+            "ts_pct_pre": 0.524725,
+            "delta_ts_pct": 0.002982,
+            "ts_pct_post": 0.527707
+          }
+        },
+        {
+          "player_id": "1628436",
+          "player_name": "Luke Kornet",
+          "status": "ACTIVE",
+          "min_pre": 15.318,
+          "min_post": 18.173,
+          "usg_pre": 9.191,
+          "usg_post": 11.982,
+          "fga_pre": 2.591,
+          "fga_post": 3.742,
+          "fga_pct_change": 0.444215,
+          "pts_pre": 3.909,
+          "pts_post": 5.661,
+          "pts_pct_change": 0.448152,
+          "fga_rises_faster_than_pts": false,
+          "pot_ast_pre": 2.25,
+          "pot_ast_post": 2.53,
+          "reb_chances_pre": 6.645,
+          "reb_chances_post": 9.21,
+          "fga_zones_post": {
+            "AtRim": 3.095,
+            "ShortMid": 0.542,
+            "LongMid": 0.086,
+            "Corner3": 0.002,
+            "Arc3": 0.017
+          },
+          "skinner_sandholtz_drag": {
+            "archetype": "CATCH_AND_SHOOT_FINISHER",
+            "theta_baseline": -0.62,
+            "beta_i": -0.06,
+            "delta_usage_share": 0.02791,
+            "ts_pct_pre": 0.614286,
+            "delta_ts_pct": 0.001675,
+            "ts_pct_post": 0.61596
+          }
+        }
+      ]
+    }
+  }
+}

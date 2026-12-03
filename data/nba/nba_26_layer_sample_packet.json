@@ -1,0 +1,1559 @@
+{
+  "schema_version": "1.0.0",
+  "packet_id": "nba_pkt_401910077_20261202T200000Z",
+  "game_id": "401910077",
+  "home_team": "PHI",
+  "away_team": "DEN",
+  "kickoff_utc": "2026-12-03T00:00:00Z",
+  "as_of": "2026-12-02T20:00:00Z",
+  "temporal_leakage_checked": true,
+  "entity_resolution_verified": true,
+  "layers": {
+    "L01_nba_schedule_and_tipoff": {
+      "schema_version": "1.0.0",
+      "layer_id": "L01_nba_schedule_and_tipoff",
+      "layer_number": 1,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "tipoff_utc": "2026-12-03T00:00:00Z",
+        "tipoff_et_hour": 19.0,
+        "is_matinee": false,
+        "home_is_b2b": true,
+        "home_b2b_subtype": "H-H",
+        "home_is_3_in_4": false,
+        "home_is_4_in_6": true,
+        "home_is_5_in_7": false,
+        "home_rest_days": 0,
+        "home_effective_spot": "B2B_H-H",
+        "away_is_b2b": false,
+        "away_b2b_subtype": "NONE",
+        "away_is_3_in_4": true,
+        "away_is_4_in_6": true,
+        "away_is_5_in_7": false,
+        "away_rest_days": 1,
+        "away_effective_spot": "DENSITY_4_IN_6",
+        "is_miniseries_rematch_2": false,
+        "trap_blocker_9_b2b_3in4_non_stacking_enforced": true,
+        "cold_start_8g_quarantine_flag": false,
+        "player_revenge_prior": 0.0,
+        "social_sentiment_prior": 0.0,
+        "narrative_priors_hard_zeroed": true
+      },
+      "confidence": 0.96,
+      "provenance": {
+        "sources": [
+          "lake/schedule.parquet",
+          "nba_equation_and_prior_registry:NBA-SIT-001"
+        ],
+        "equations_executed": 5,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L02_nba_pace_and_four_factors_prior": {
+      "schema_version": "1.0.0",
+      "layer_id": "L02_nba_pace_and_four_factors_prior",
+      "layer_number": 2,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "expected_game_pace": 98.21,
+        "league_avg_pace": 98.31,
+        "home_pace": 98.55,
+        "away_pace": 97.98,
+        "home_efg_pct": 0.5310880829015544,
+        "away_efg_pct": 0.5369026013309135,
+        "home_tov_pct": 0.121,
+        "away_tov_pct": 0.1362,
+        "home_oreb_pct": 0.26968503937007876,
+        "away_oreb_pct": 0.2943980929678188,
+        "home_ftr": 0.2884,
+        "away_ftr": 0.2992,
+        "home_opp_efg_pct": 0.5375,
+        "away_opp_efg_pct": 0.5528,
+        "overtime_debiased_total_regression_active": true
+      },
+      "confidence": 0.88,
+      "provenance": {
+        "sources": [
+          "lake/team_box.parquet",
+          "lake/pbpstats_team_totals.parquet"
+        ],
+        "equations_executed": 7,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L03_nba_net_rating_and_lrapm": {
+      "schema_version": "1.0.0",
+      "layer_id": "L03_nba_net_rating_and_lrapm",
+      "layer_number": 3,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_ortg_adj": 111.94,
+        "home_drtg_adj": 111.2,
+        "home_net_rtg_adj": 0.74,
+        "away_ortg_adj": 112.46,
+        "away_drtg_adj": 112.38,
+        "away_net_rtg_adj": 0.08,
+        "net_rating_diff_home_minus_away": 0.66,
+        "lrapm_lambda_off": 4000,
+        "lrapm_lambda_def": 6000,
+        "home_lrapm_eb_prior": 0.458,
+        "away_lrapm_eb_prior": 0.524,
+        "rosenbaum_eb_apm_shrinkage_applied": true,
+        "home_pythagorean_win_pct": 0.523,
+        "away_pythagorean_win_pct": 0.5025
+      },
+      "confidence": 0.89,
+      "provenance": {
+        "sources": [
+          "lake/team_box.parquet",
+          "lake/pbpstats_player_totals.parquet",
+          "nba_spatial_lrapm_receipt.json"
+        ],
+        "equations_executed": 11,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L04_nba_paired_hfa_and_series_rematch": {
+      "schema_version": "1.0.0",
+      "layer_id": "L04_nba_paired_hfa_and_series_rematch",
+      "layer_number": 4,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "kvam_sokol_shrunk_single_venue_hfa_pts": 1.6359,
+        "home_team_empirical_bayes_hfa_pts": 0.9058,
+        "paired_margin_hfa_se_pts": 0.2825,
+        "pair_sample_n": 1185,
+        "overclaim_5_guard_active": true,
+        "kvam_sokol_unreported_n_10_7_quarantined": true,
+        "home_avg_peak_deficit": 14.83,
+        "away_avg_peak_deficit": 11.33,
+        "home_time_of_first_lead": 0.0341,
+        "away_time_of_first_lead": 0.0282,
+        "h2h_prior_games_count": 0,
+        "h2h_avg_home_margin": 0.0
+      },
+      "confidence": 0.91,
+      "provenance": {
+        "sources": [
+          "data/nba/nba_paired_hfa_2024_2026.json",
+          "lake/pbp/pbp_2027.parquet"
+        ],
+        "equations_executed": 7,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L05_nba_standings_cup_and_tanking": {
+      "schema_version": "1.0.0",
+      "layer_id": "L05_nba_standings_cup_and_tanking",
+      "layer_number": 5,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_record": "17-5",
+        "away_record": "11-8",
+        "home_win_pct": 0.7727,
+        "away_win_pct": 0.5789,
+        "home_playoff_playin_leverage": 0.455,
+        "away_playoff_playin_leverage": 0.842,
+        "home_march_tanking_score": 0.0,
+        "away_march_tanking_score": 0.0,
+        "nba_cup_game": false,
+        "nba_cup_point_diff_blowout_override": false
+      },
+      "confidence": 0.87,
+      "provenance": {
+        "sources": [
+          "lake/schedule.parquet",
+          "nba_equation_and_prior_registry:EQ_SLOAN_2026_PPS_PLAYIN"
+        ],
+        "equations_executed": 9,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L06_nba_altitude_travel_and_dcap": {
+      "schema_version": "1.0.0",
+      "layer_id": "L06_nba_altitude_travel_and_dcap",
+      "layer_number": 6,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "venue_arena": "Wells Fargo Center",
+        "venue_elevation_ft": 39,
+        "is_high_altitude_venue": false,
+        "away_flight_miles": 443.38,
+        "home_flight_miles": 0.0,
+        "away_tz_shift_hours": 0.0,
+        "away_westward_shift_flag": false,
+        "away_eastward_shift_flag": false,
+        "away_westward_3hr_flag": false,
+        "dcap_sellout_flag": true,
+        "dcap_home_sellout_rate": 1.0,
+        "arena_scorekeeper_beta_G": 0.3483,
+        "arena_scorekeeper_beta_B": 0.0963,
+        "arena_scorekeeper_blk_beta_G": 0.3612,
+        "arena_scorekeeper_home_ast_mult_pg": 1.02317,
+        "arena_scorekeeper_home_ast_mult_c": 1.01146
+      },
+      "confidence": 0.95,
+      "provenance": {
+        "sources": [
+          "NBA_ARENA_METADATA_30",
+          "lake/schedule.parquet",
+          "nba_referee_and_scorekeeper_eb:get_effective_scorekeeper_multiplier"
+        ],
+        "equations_executed": 4,
+        "entities_resolved": [
+          "PHI",
+          "DEN",
+          "Wells Fargo Center"
+        ]
+      },
+      "warnings": []
+    },
+    "L07_nba_three_referee_crew_eb": {
+      "schema_version": "1.0.0",
+      "layer_id": "L07_nba_three_referee_crew_eb",
+      "layer_number": 7,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "crew_assigned": true,
+        "duma_eb_status": "ASSIGNED_CREW_PRIOR_SHRINK_BASELINE",
+        "crew_chief": "James Capers (#19)",
+        "referee": "Aaron Smith (#51)",
+        "umpire": "Brandon Schwab (#49)",
+        "fta_per_48_mult": 1.0,
+        "pf_per_48_mult": 1.0,
+        "pace_drag": 0.0,
+        "pace_delta_poss_per_48": 0.0,
+        "whistle_z": 0.0,
+        "crew_eb_var": 0.9256,
+        "n_ref_history_games_total": 0,
+        "allowed_targets": [
+          "totals",
+          "foul_hazard",
+          "fta_scorer_props"
+        ],
+        "side_bet_ref_bias_applied": false,
+        "trap_blocker_12_enforced": true
+      },
+      "confidence": 0.72,
+      "provenance": {
+        "sources": [
+          "nba_referee_and_scorekeeper_eb:estimate_duma_referee_crew_eb"
+        ],
+        "equations_executed": 10,
+        "entities_resolved": [
+          "PHI",
+          "DEN",
+          "James Capers (#19)"
+        ]
+      },
+      "warnings": [
+        "ASSIGNED_CREW_PRIOR_SHRINK_BASELINE_ZERO_REF_HISTORY"
+      ]
+    },
+    "L08_nba_fatigue_minutes_and_schedule_spot": {
+      "schema_version": "1.0.0",
+      "layer_id": "L08_nba_fatigue_minutes_and_schedule_spot",
+      "layer_number": 8,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_top8_minutesLast3": 186.0,
+        "home_top8_minutesLast7": 642.0,
+        "away_top8_minutesLast3": 327.0,
+        "away_top8_minutesLast7": 524.0,
+        "away_road_trip_length": 4,
+        "home_homecoming_letdown_flag": false,
+        "nessis_2017_conversion_fatigue_weight": 1.0,
+        "nessis_2017_volume_fatigue_weight": 0.3,
+        "fatigue_residual_r2_cap": 0.001,
+        "home_starter_minutes_sample": [
+          {
+            "player": "Tyrese Maxey",
+            "minutesLast3": 38.0,
+            "minutesLast7": 130.0
+          },
+          {
+            "player": "VJ Edgecombe",
+            "minutesLast3": 34.0,
+            "minutesLast7": 133.0
+          },
+          {
+            "player": "LeBron James",
+            "minutesLast3": 38.0,
+            "minutesLast7": 100.0
+          },
+          {
+            "player": "Jaylen Brown",
+            "minutesLast3": 0.0,
+            "minutesLast7": 17.0
+          },
+          {
+            "player": "Kentavious Caldwell-Pope",
+            "minutesLast3": 21.0,
+            "minutesLast7": 95.0
+          }
+        ],
+        "away_starter_minutes_sample": [
+          {
+            "player": "Nikola Jokic",
+            "minutesLast3": 75.0,
+            "minutesLast7": 111.0
+          },
+          {
+            "player": "Jamal Murray",
+            "minutesLast3": 34.0,
+            "minutesLast7": 69.0
+          },
+          {
+            "player": "Christian Braun",
+            "minutesLast3": 31.0,
+            "minutesLast7": 63.0
+          },
+          {
+            "player": "Aaron Gordon",
+            "minutesLast3": 31.0,
+            "minutesLast7": 59.0
+          },
+          {
+            "player": "Cameron Johnson",
+            "minutesLast3": 63.0,
+            "minutesLast7": 91.0
+          }
+        ]
+      },
+      "confidence": 0.88,
+      "provenance": {
+        "sources": [
+          "lake/player_box.parquet",
+          "nba_equation_and_prior_registry:NBA-SIT-010"
+        ],
+        "equations_executed": 5,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L09_nba_stage0_injuries_and_crc_sheaf": {
+      "schema_version": "1.0.0",
+      "layer_id": "L09_nba_stage0_injuries_and_crc_sheaf",
+      "layer_number": 9,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "stage0_schema": "gse-nba-stage0-truth-v1",
+        "home_out_players": [
+          "Ariel Hukporti",
+          "Dean Wade",
+          "Dominick Barlow",
+          "Jaylen Brown",
+          "Joel Embiid"
+        ],
+        "away_out_players": [
+          "Bryce Hopkins",
+          "Cam Whitmore",
+          "DaRon Holmes II",
+          "Spencer Jones"
+        ],
+        "doubtful_players": [
+          "LeBron James"
+        ],
+        "questionable_returners": [
+          "Christian Braun"
+        ],
+        "book_pulled_stars": [],
+        "crc_sheaf_n_clean": 213,
+        "crc_sheaf_n_fraud_flagged": 0,
+        "crc_sheaf_n_mismatched": 0,
+        "stage0_receipt_sha256": "9df18c9cfb694bf9730fae4f445bd15c35179b632547d7ee4184a79cc083eadd",
+        "honest_empty": {
+          "player_sleep": "unmeasured: absent at build time",
+          "player_nutrition": "unmeasured: absent at build time"
+        }
+      },
+      "confidence": 0.93,
+      "provenance": {
+        "sources": [
+          "data/nba/stage0_truth_latest.json",
+          "nba_stage0_roster_and_lineup_gate:crc_sheaf"
+        ],
+        "equations_executed": 9,
+        "entities_resolved": [
+          "PHI",
+          "DEN",
+          "Ariel Hukporti",
+          "Dean Wade",
+          "Dominick Barlow",
+          "Jaylen Brown",
+          "Joel Embiid",
+          "Bryce Hopkins",
+          "Cam Whitmore",
+          "DaRon Holmes II",
+          "Spencer Jones",
+          "Christian Braun"
+        ]
+      },
+      "warnings": []
+    },
+    "L10_nba_rtp_survival_and_mspem_load": {
+      "schema_version": "1.0.0",
+      "layer_id": "L10_nba_rtp_survival_and_mspem_load",
+      "layer_number": 10,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "km_cox_rtp_minute_ramp_factor": 0.88,
+        "returning_questionable_count": 1,
+        "mspem_stabilized_ipw_weight": 1.04,
+        "mspem_wce_lag1_weight": 0.19735,
+        "mspem_at_risk_panel_games": 94915,
+        "mspem_baseline_injury_rate": 0.01527,
+        "hwse_healthy_worker_survivor_corrected": true,
+        "injury_rest_risk_threshold_p": 0.15
+      },
+      "confidence": 0.84,
+      "provenance": {
+        "sources": [
+          "nba_80_rules_and_learned_weights:fit_nba_mspem_ipw_load_hazard",
+          "data/calibration/nba_learned_weights_2026_12_02.json"
+        ],
+        "equations_executed": 13,
+        "entities_resolved": [
+          "PHI",
+          "DEN",
+          "Christian Braun"
+        ]
+      },
+      "warnings": []
+    },
+    "L11_nba_coach_mind_rotations_and_timeouts": {
+      "schema_version": "1.0.0",
+      "layer_id": "L11_nba_coach_mind_rotations_and_timeouts",
+      "layer_number": 11,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_starter_minutes_pg": 156.861,
+        "home_bench_minutes_pg": 83.41,
+        "away_starter_minutes_pg": 157.485,
+        "away_bench_minutes_pg": 82.661,
+        "home_star1_star2_overlap_min": 25.762,
+        "away_star1_star2_overlap_min": 27.321,
+        "home_low_foul_star_hook_rate": 0.103,
+        "away_low_foul_star_hook_rate": 0.1453,
+        "chu_swartz_foul2_hazard_rate": 0.18087,
+        "chu_swartz_foul2_dq_risk_horizon": 0.274521,
+        "weimer_hot_sub_cooling_pct_change": -0.161,
+        "weimer_hot_sub_scoring_multiplier": 0.839,
+        "stor538_foul_up3_wp_delta_4s": 0.152
+      },
+      "confidence": 0.88,
+      "provenance": {
+        "sources": [
+          "data/nba/nba_coach_mind_profiles.json",
+          "intelligence.nba.coaching.nba_coach_mind"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L12_nba_rim_protection_and_glass_geometry": {
+      "schema_version": "1.0.0",
+      "layer_id": "L12_nba_rim_protection_and_glass_geometry",
+      "layer_number": 12,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_at_rim_freq": 0.30259067357512953,
+        "away_at_rim_freq": 0.27465214761040535,
+        "dwight_active_at_rim_freq": 0.302591,
+        "dwight_active_at_rim_acc": 0.657534,
+        "dwight_league_close_share_5ft": 0.572,
+        "dwight_league_close_fg_pct": 0.497,
+        "nessis_2023_home_rim_orb_pct": 0.3467,
+        "nessis_2023_away_rim_orb_pct": 0.4286,
+        "nessis_2023_rim_team_drb_prob": 0.61,
+        "oob_rebound_sink_rate": 0.076941,
+        "trap_blocker_5_team_oob_sink_enforced": true,
+        "oreb_crash_vs_retreat_mean_net_gain": -0.549
+      },
+      "confidence": 0.88,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_team_totals.parquet",
+          "nba_spatial_lrapm_and_sinkhorn:compute_nessis_zone_rebound_probs"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L13_nba_scheme_geometry_and_playtypes": {
+      "schema_version": "1.0.0",
+      "layer_id": "L13_nba_scheme_geometry_and_playtypes",
+      "layer_number": 13,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_penalty_efg_pct": 0.5323,
+        "away_penalty_efg_pct": 0.5051,
+        "home_5out_spacing_3pa_rate": 0.3907,
+        "away_5out_spacing_3pa_rate": 0.3654,
+        "league_ball_screen_priors": {
+          "drop_over": 0.54,
+          "under": 0.257,
+          "switch": 0.138,
+          "blitz_trap": 0.064,
+          "zone": 0.041
+        },
+        "home_transition_fb_pts_pg": 16.36,
+        "away_transition_fb_pts_pg": 11.37
+      },
+      "confidence": 0.84,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_team_totals.parquet",
+          "nba_equation_and_prior_registry:EQ_SLOAN_2016_BALL_SCREEN_LOGIT"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L14_nba_stopper_matchups_and_dmi": {
+      "schema_version": "1.0.0",
+      "layer_id": "L14_nba_stopper_matchups_and_dmi",
+      "layer_number": 14,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_top_defenders_dmi": [
+          {
+            "player": "Tyrese Maxey",
+            "dmi_composite": 4.17,
+            "elite_stopper": false
+          },
+          {
+            "player": "VJ Edgecombe",
+            "dmi_composite": 4.55,
+            "elite_stopper": false
+          },
+          {
+            "player": "LeBron James",
+            "dmi_composite": 4.49,
+            "elite_stopper": false
+          },
+          {
+            "player": "Jaylen Brown",
+            "dmi_composite": 4.52,
+            "elite_stopper": false
+          },
+          {
+            "player": "Kentavious Caldwell-Pope",
+            "dmi_composite": 3.61,
+            "elite_stopper": false
+          },
+          {
+            "player": "Joel Embiid",
+            "dmi_composite": 4.94,
+            "elite_stopper": false
+          }
+        ],
+        "away_top_defenders_dmi": [
+          {
+            "player": "Nikola Jokic",
+            "dmi_composite": 4.31,
+            "elite_stopper": false
+          },
+          {
+            "player": "Jamal Murray",
+            "dmi_composite": 4.25,
+            "elite_stopper": false
+          },
+          {
+            "player": "Christian Braun",
+            "dmi_composite": 4.33,
+            "elite_stopper": false
+          },
+          {
+            "player": "Aaron Gordon",
+            "dmi_composite": 4.11,
+            "elite_stopper": false
+          },
+          {
+            "player": "Cameron Johnson",
+            "dmi_composite": 3.81,
+            "elite_stopper": false
+          },
+          {
+            "player": "DeMar DeRozan",
+            "dmi_composite": 3.51,
+            "elite_stopper": false
+          }
+        ],
+        "gurijala_elite_dmi_threshold": 5.0,
+        "bhostgusters_rollout_2s_err_ft_team_specific": 6.59,
+        "bhostgusters_rollout_2s_err_ft_generic": 8.22,
+        "franks_defender_anchor_weights": {
+          "w_off": 0.62,
+          "w_bask": 0.11,
+          "w_ball": 0.27
+        }
+      },
+      "confidence": 0.79,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_player_totals.parquet",
+          "nba_equation_and_prior_registry:NBA-ARXIV-EQ-008"
+        ],
+        "equations_executed": 9,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L15_nba_coach_vs_coach_tactical": {
+      "schema_version": "1.0.0",
+      "layer_id": "L15_nba_coach_vs_coach_tactical",
+      "layer_number": 15,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "h2h_sample_games": 0,
+        "h2h_avg_pace": 98.21,
+        "h2h_pace_delta_vs_expected": 0.0,
+        "small_ball_counter_rate_prior": 0.34,
+        "double_big_counter_rate_prior": 0.21,
+        "corner3_nash_equilibrium_fg_pct": 0.388,
+        "timeout_positivity_trim_active": true
+      },
+      "confidence": 0.78,
+      "provenance": {
+        "sources": [
+          "lake/team_box.parquet",
+          "nba_equation_and_prior_registry:EQ_SRP_2021_CORNER3_NASH"
+        ],
+        "equations_executed": 5,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L16_nba_coach_player_trust_and_closing5": {
+      "schema_version": "1.0.0",
+      "layer_id": "L16_nba_coach_player_trust_and_closing5",
+      "layer_number": 16,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_closing5_candidates": [
+          {
+            "player": "Tyrese Maxey",
+            "q4_closing5_prob": 0.96,
+            "short_leash_pull_prob": 0.071
+          },
+          {
+            "player": "VJ Edgecombe",
+            "q4_closing5_prob": 0.916,
+            "short_leash_pull_prob": 0.1
+          },
+          {
+            "player": "Kentavious Caldwell-Pope",
+            "q4_closing5_prob": 0.644,
+            "short_leash_pull_prob": 0.092
+          },
+          {
+            "player": "Anfernee Simons",
+            "q4_closing5_prob": 0.561,
+            "short_leash_pull_prob": 0.096
+          },
+          {
+            "player": "Jabari Walker",
+            "q4_closing5_prob": 0.37,
+            "short_leash_pull_prob": 0.106
+          },
+          {
+            "player": "Adem Bona",
+            "q4_closing5_prob": 0.296,
+            "short_leash_pull_prob": 0.225
+          }
+        ],
+        "away_closing5_candidates": [
+          {
+            "player": "Nikola Jokic",
+            "q4_closing5_prob": 0.96,
+            "short_leash_pull_prob": 0.077
+          },
+          {
+            "player": "Jamal Murray",
+            "q4_closing5_prob": 0.96,
+            "short_leash_pull_prob": 0.059
+          },
+          {
+            "player": "Christian Braun",
+            "q4_closing5_prob": 0.85,
+            "short_leash_pull_prob": 0.088
+          },
+          {
+            "player": "Aaron Gordon",
+            "q4_closing5_prob": 0.713,
+            "short_leash_pull_prob": 0.091
+          },
+          {
+            "player": "Cameron Johnson",
+            "q4_closing5_prob": 0.671,
+            "short_leash_pull_prob": 0.071
+          },
+          {
+            "player": "DeMar DeRozan",
+            "q4_closing5_prob": 0.463,
+            "short_leash_pull_prob": 0.095
+          }
+        ],
+        "bunker_pub8_label_validated": true,
+        "bunker_pub8_check_status": "VALIDATED_NO_UNVERIFIED_COACH_TRUST_LABELS"
+      },
+      "confidence": 0.83,
+      "provenance": {
+        "sources": [
+          "lake/player_box.parquet",
+          "nba_equation_and_prior_registry:NBA-ARXIV-EQ-005"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L17_nba_player_vs_scheme_shot_zones": {
+      "schema_version": "1.0.0",
+      "layer_id": "L17_nba_player_vs_scheme_shot_zones",
+      "layer_number": 17,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_5zone_shot_diet": {
+          "at_rim_freq": 0.3026,
+          "at_rim_acc": 0.6575,
+          "short_mid_freq": 0.1995,
+          "short_mid_acc": 0.4208,
+          "long_mid_freq": 0.1073,
+          "long_mid_acc": 0.4444,
+          "corner3_freq": 0.1052,
+          "arc3_freq": 0.2855,
+          "shot_quality_avg": 0.5445
+        },
+        "away_5zone_shot_diet": {
+          "at_rim_freq": 0.2747,
+          "at_rim_acc": 0.685,
+          "short_mid_freq": 0.242,
+          "short_mid_acc": 0.47,
+          "long_mid_freq": 0.118,
+          "long_mid_acc": 0.4308,
+          "corner3_freq": 0.1083,
+          "arc3_freq": 0.2571,
+          "shot_quality_avg": 0.5289
+        },
+        "rao_blackwell_home_expected_3p_pct": 0.366539,
+        "rao_blackwell_home_expected_3pt_pts": 37.387,
+        "raw_opp_3pt_pct_banned": true,
+        "uses_3pa_freq_and_shot_quality_instead_of_raw_3p_pct": true,
+        "lgcp_min_fga_sample_threshold": 400
+      },
+      "confidence": 0.88,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_team_totals.parquet",
+          "nba_spatial_lrapm_and_sinkhorn:predict_rao_blackwellized_3pt_defense"
+        ],
+        "equations_executed": 10,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L18_nba_lineup_synergy_and_continuity": {
+      "schema_version": "1.0.0",
+      "layer_id": "L18_nba_lineup_synergy_and_continuity",
+      "layer_number": 18,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_continuity_2yr": 0.5226,
+        "away_continuity_2yr": 0.6829,
+        "trap_blocker_14_early_season_w1_10_active": true,
+        "trap_blocker_14_shrinkage_weight": 0.44,
+        "min_poss_nonlinear_synergy": 30,
+        "lineup_synergy_below_30_poss_linear_fallback": true,
+        "home_lrapm_lineup_prior": 0.458,
+        "away_lrapm_lineup_prior": 0.524
+      },
+      "confidence": 0.86,
+      "provenance": {
+        "sources": [
+          "lake/player_box.parquet",
+          "nba_spatial_lrapm_and_sinkhorn:evaluate_lrapm_lineup",
+          "nba_paired_hfa_2024_2026.json"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L19_nba_tempo_transition_and_shotclock": {
+      "schema_version": "1.0.0",
+      "layer_id": "L19_nba_tempo_transition_and_shotclock",
+      "layer_number": 19,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_live_ball_tov_pct": 0.5187,
+        "away_live_ball_tov_pct": 0.5573,
+        "home_sec_per_poss_off": 15.28,
+        "away_sec_per_poss_off": 14.64,
+        "home_sec_per_poss_def": 13.95,
+        "away_sec_per_poss_def": 14.76,
+        "home_tov_pts_pg": 15.32,
+        "away_tov_pts_pg": 17.79,
+        "hoopmind_lambda_drive": 0.06,
+        "hoopmind_lambda_pass": 0.035,
+        "deephoops_tov_epv_impulse": -1.02
+      },
+      "confidence": 0.87,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_team_totals.parquet",
+          "lake/team_box.parquet",
+          "nba_equation_and_prior_registry:NBA-ARXIV-EQ-040"
+        ],
+        "equations_executed": 7,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L20_nba_sinkhorn_vacated_usage_and_aging": {
+      "schema_version": "1.0.0",
+      "layer_id": "L20_nba_sinkhorn_vacated_usage_and_aging",
+      "layer_number": 20,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_sinkhorn_vacated_transport": {
+          "engine": "nba_spatial_lrapm_and_sinkhorn:reallocate_vacated_volume_sinkhorn",
+          "vacated_usg_share": 0.822798,
+          "conservation_abs_err": 0.0,
+          "skinner_sandholtz_theta": -0.62,
+          "out_players_count": 4,
+          "player_allocations": [
+            {
+              "player": "Tyrese Maxey",
+              "usg_pre": 0.275,
+              "usg_post": 0.409,
+              "min_pre": 35.333,
+              "min_post": 48.0,
+              "fga_rises_faster_than_pts": true,
+              "delta_ts_pct": -0.000772
+            },
+            {
+              "player": "VJ Edgecombe",
+              "usg_pre": 0.171,
+              "usg_post": 0.255,
+              "min_pre": 34.143,
+              "min_post": 48.0,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 5e-05
+            },
+            {
+              "player": "LeBron James",
+              "usg_pre": 0.234,
+              "usg_post": 0.348,
+              "min_pre": 32.647,
+              "min_post": 48.0,
+              "fga_rises_faster_than_pts": true,
+              "delta_ts_pct": -0.000624
+            },
+            {
+              "player": "Jaylen Brown",
+              "usg_pre": 0.265,
+              "usg_post": 0.0,
+              "min_pre": 33.188,
+              "min_post": 0.0,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 0.0
+            },
+            {
+              "player": "Kentavious Caldwell-Pope",
+              "usg_pre": 0.098,
+              "usg_post": 0.145,
+              "min_pre": 23.545,
+              "min_post": 37.155,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 2.9e-05
+            },
+            {
+              "player": "Joel Embiid",
+              "usg_pre": 0.289,
+              "usg_post": 0.0,
+              "min_pre": 32.0,
+              "min_post": 0.0,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 0.0
+            },
+            {
+              "player": "Anfernee Simons",
+              "usg_pre": 0.177,
+              "usg_post": 0.262,
+              "min_pre": 22.0,
+              "min_post": 35.03,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 5.2e-05
+            },
+            {
+              "player": "Dean Wade",
+              "usg_pre": 0.075,
+              "usg_post": 0.0,
+              "min_pre": 26.6,
+              "min_post": 0.0,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 0.0
+            }
+          ]
+        },
+        "away_sinkhorn_vacated_transport": {
+          "engine": "nba_spatial_lrapm_and_sinkhorn:reallocate_vacated_volume_sinkhorn",
+          "vacated_usg_share": 0.236841,
+          "conservation_abs_err": 0.0,
+          "skinner_sandholtz_theta": -0.62,
+          "out_players_count": 2,
+          "player_allocations": [
+            {
+              "player": "Nikola Jokic",
+              "usg_pre": 0.273,
+              "usg_post": 0.3,
+              "min_pre": 36.895,
+              "min_post": 40.039,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 1.7e-05
+            },
+            {
+              "player": "Jamal Murray",
+              "usg_pre": 0.269,
+              "usg_post": 0.296,
+              "min_pre": 36.722,
+              "min_post": 39.915,
+              "fga_rises_faster_than_pts": true,
+              "delta_ts_pct": -0.000166
+            },
+            {
+              "player": "Christian Braun",
+              "usg_pre": 0.161,
+              "usg_post": 0.178,
+              "min_pre": 33.444,
+              "min_post": 37.325,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 1e-05
+            },
+            {
+              "player": "Aaron Gordon",
+              "usg_pre": 0.171,
+              "usg_post": 0.189,
+              "min_pre": 29.222,
+              "min_post": 32.684,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 1e-05
+            },
+            {
+              "player": "Cameron Johnson",
+              "usg_pre": 0.189,
+              "usg_post": 0.209,
+              "min_pre": 29.438,
+              "min_post": 32.921,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 1.2e-05
+            },
+            {
+              "player": "DeMar DeRozan",
+              "usg_pre": 0.215,
+              "usg_post": 0.237,
+              "min_pre": 22.059,
+              "min_post": 24.811,
+              "fga_rises_faster_than_pts": true,
+              "delta_ts_pct": -0.000126
+            },
+            {
+              "player": "Trevon Brazile",
+              "usg_pre": 0.128,
+              "usg_post": 0.141,
+              "min_pre": 17.0,
+              "min_post": 19.251,
+              "fga_rises_faster_than_pts": false,
+              "delta_ts_pct": 8e-06
+            },
+            {
+              "player": "Marvin Bagley III",
+              "usg_pre": 0.204,
+              "usg_post": 0.225,
+              "min_pre": 12.474,
+              "min_post": 14.276,
+              "fga_rises_faster_than_pts": true,
+              "delta_ts_pct": -0.00012
+            }
+          ]
+        },
+        "skinner_sandholtz_theta": -0.62,
+        "bayesian_peak_age_anchor_years": 25.8,
+        "hsgp_concave_aging_prior_active": true
+      },
+      "confidence": 0.89,
+      "provenance": {
+        "sources": [
+          "nba_spatial_lrapm_and_sinkhorn:reallocate_vacated_volume_sinkhorn",
+          "lake/pbpstats_player_totals.parquet",
+          "data/nba/stage0_truth_latest.json"
+        ],
+        "equations_executed": 15,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L21_nba_playmaking_assist_network_and_tov": {
+      "schema_version": "1.0.0",
+      "layer_id": "L21_nba_playmaking_assist_network_and_tov",
+      "layer_number": 21,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_n_directed_edges": 107,
+        "home_total_xa_0_2s_weighted": 494.86,
+        "home_top_assist_edges": [
+          {
+            "team": "PHI",
+            "passer_id": "2544",
+            "passer_name": "LeBron James",
+            "shooter_id": "1630178",
+            "shooter_name": "Tyrese Maxey",
+            "total_assists": 26,
+            "xa_0_2s_weighted_assists": 21.29,
+            "quick_trigger_ratio": 0.8188,
+            "zones": {
+              "AtRim": 9,
+              "ShortMid": 4,
+              "LongMid": 3,
+              "Corner3": 1,
+              "Arc3": 9
+            }
+          },
+          {
+            "team": "PHI",
+            "passer_id": "1630178",
+            "passer_name": "Tyrese Maxey",
+            "shooter_id": "2544",
+            "shooter_name": "LeBron James",
+            "total_assists": 23,
+            "xa_0_2s_weighted_assists": 19.34,
+            "quick_trigger_ratio": 0.8409,
+            "zones": {
+              "AtRim": 13,
+              "ShortMid": 1,
+              "LongMid": 3,
+              "Corner3": 4,
+              "Arc3": 2
+            }
+          },
+          {
+            "team": "PHI",
+            "passer_id": "1630178",
+            "passer_name": "Tyrese Maxey",
+            "shooter_id": "203954",
+            "shooter_name": "Joel Embiid",
+            "total_assists": 26,
+            "xa_0_2s_weighted_assists": 19.08,
+            "quick_trigger_ratio": 0.7338,
+            "zones": {
+              "AtRim": 7,
+              "ShortMid": 10,
+              "LongMid": 7,
+              "Corner3": 2,
+              "Arc3": 0
+            }
+          },
+          {
+            "team": "PHI",
+            "passer_id": "1642845",
+            "passer_name": "VJ Edgecombe",
+            "shooter_id": "1627759",
+            "shooter_name": "Jaylen Brown",
+            "total_assists": 22,
+            "xa_0_2s_weighted_assists": 17.79,
+            "quick_trigger_ratio": 0.8086,
+            "zones": {
+              "AtRim": 9,
+              "ShortMid": 6,
+              "LongMid": 2,
+              "Corner3": 4,
+              "Arc3": 1
+            }
+          },
+          {
+            "team": "PHI",
+            "passer_id": "1630178",
+            "passer_name": "Tyrese Maxey",
+            "shooter_id": "1642845",
+            "shooter_name": "VJ Edgecombe",
+            "total_assists": 20,
+            "xa_0_2s_weighted_assists": 17.45,
+            "quick_trigger_ratio": 0.8725,
+            "zones": {
+              "AtRim": 12,
+              "ShortMid": 0,
+              "LongMid": 1,
+              "Corner3": 4,
+              "Arc3": 3
+            }
+          }
+        ],
+        "away_n_directed_edges": 99,
+        "away_total_xa_0_2s_weighted": 422.23,
+        "away_top_assist_edges": [
+          {
+            "team": "DEN",
+            "passer_id": "203999",
+            "passer_name": "Nikola Jokic",
+            "shooter_id": "1627750",
+            "shooter_name": "Jamal Murray",
+            "total_assists": 53,
+            "xa_0_2s_weighted_assists": 43.27,
+            "quick_trigger_ratio": 0.8164,
+            "zones": {
+              "AtRim": 18,
+              "ShortMid": 8,
+              "LongMid": 7,
+              "Corner3": 3,
+              "Arc3": 17
+            }
+          },
+          {
+            "team": "DEN",
+            "passer_id": "203999",
+            "passer_name": "Nikola Jokic",
+            "shooter_id": "1631128",
+            "shooter_name": "Christian Braun",
+            "total_assists": 38,
+            "xa_0_2s_weighted_assists": 31.66,
+            "quick_trigger_ratio": 0.8332,
+            "zones": {
+              "AtRim": 24,
+              "ShortMid": 4,
+              "LongMid": 3,
+              "Corner3": 3,
+              "Arc3": 4
+            }
+          },
+          {
+            "team": "DEN",
+            "passer_id": "1627750",
+            "passer_name": "Jamal Murray",
+            "shooter_id": "203999",
+            "shooter_name": "Nikola Jokic",
+            "total_assists": 31,
+            "xa_0_2s_weighted_assists": 22.98,
+            "quick_trigger_ratio": 0.7413,
+            "zones": {
+              "AtRim": 6,
+              "ShortMid": 15,
+              "LongMid": 5,
+              "Corner3": 1,
+              "Arc3": 4
+            }
+          },
+          {
+            "team": "DEN",
+            "passer_id": "203999",
+            "passer_name": "Nikola Jokic",
+            "shooter_id": "1629661",
+            "shooter_name": "Cameron Johnson",
+            "total_assists": 22,
+            "xa_0_2s_weighted_assists": 18.97,
+            "quick_trigger_ratio": 0.8623,
+            "zones": {
+              "AtRim": 9,
+              "ShortMid": 2,
+              "LongMid": 1,
+              "Corner3": 5,
+              "Arc3": 5
+            }
+          },
+          {
+            "team": "DEN",
+            "passer_id": "1631128",
+            "passer_name": "Christian Braun",
+            "shooter_id": "203999",
+            "shooter_name": "Nikola Jokic",
+            "total_assists": 23,
+            "xa_0_2s_weighted_assists": 18.1,
+            "quick_trigger_ratio": 0.787,
+            "zones": {
+              "AtRim": 7,
+              "ShortMid": 9,
+              "LongMid": 1,
+              "Corner3": 0,
+              "Arc3": 6
+            }
+          }
+        ],
+        "assist_touch_cutoff_sec": 2.0,
+        "signed_lane_distance_w0_ft": 1.0,
+        "home_opp_live_ball_tov_pressure": 0.5573,
+        "away_opp_live_ball_tov_pressure": 0.5187
+      },
+      "confidence": 0.9,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_assist_combos.parquet",
+          "nba_spatial_lrapm_and_sinkhorn:build_directed_assist_network"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L22_nba_shot_quality_corner3_and_garch_vol": {
+      "schema_version": "1.0.0",
+      "layer_id": "L22_nba_shot_quality_corner3_and_garch_vol",
+      "layer_number": 22,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_corner3_freq": 0.1052,
+        "away_corner3_freq": 0.1083,
+        "home_corner3_pct_assisted": 0.987,
+        "away_corner3_pct_assisted": 0.9833,
+        "home_shot_quality_avg": 0.5445,
+        "away_shot_quality_avg": 0.5289,
+        "home_garch11_vol": [
+          {
+            "player": "Tyrese Maxey",
+            "garch11_cond_vol_pts36": 4.3158,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 21
+          },
+          {
+            "player": "VJ Edgecombe",
+            "garch11_cond_vol_pts36": 4.114,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 21
+          },
+          {
+            "player": "LeBron James",
+            "garch11_cond_vol_pts36": 5.3065,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 17
+          },
+          {
+            "player": "Jaylen Brown",
+            "garch11_cond_vol_pts36": 6.5556,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 16
+          },
+          {
+            "player": "Kentavious Caldwell-Pope",
+            "garch11_cond_vol_pts36": 4.9143,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 22
+          }
+        ],
+        "away_garch11_vol": [
+          {
+            "player": "Nikola Jokic",
+            "garch11_cond_vol_pts36": 5.6171,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 19
+          },
+          {
+            "player": "Jamal Murray",
+            "garch11_cond_vol_pts36": 9.2114,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 18
+          },
+          {
+            "player": "Christian Braun",
+            "garch11_cond_vol_pts36": 6.2773,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 18
+          },
+          {
+            "player": "Aaron Gordon",
+            "garch11_cond_vol_pts36": 6.5378,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 18
+          },
+          {
+            "player": "Cameron Johnson",
+            "garch11_cond_vol_pts36": 5.1724,
+            "fit_method": "nba_80_rules.fit_rate_normalized_garch11",
+            "games_used": 16
+          }
+        ],
+        "hot_hand_null_filter_applied": true,
+        "complex_heat_residual_lift_pp": 0.54
+      },
+      "confidence": 0.87,
+      "provenance": {
+        "sources": [
+          "lake/pbpstats_team_totals.parquet",
+          "lake/player_box.parquet",
+          "nba_80_rules_and_learned_weights:fit_rate_normalized_garch11"
+        ],
+        "equations_executed": 6,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L23_nba_clutch_foul_up3_and_ot_tail": {
+      "schema_version": "1.0.0",
+      "layer_id": "L23_nba_clutch_foul_up3_and_ot_tail",
+      "layer_number": 23,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "clutch_last5min_li_cutoff": 2.0,
+        "clutch_usage_consolidation_lift": 0.045,
+        "foul_up3_t_s_veto_sec": 3.0,
+        "oroft_cutoff": 0.583,
+        "trap_blocker_13_lt3s_veto_reason": "TRAP_BLOCKER_13_SHOT_CLOCK_SINGULARITY_LT_3S",
+        "trap_blocker_13_lt3s_policy": "DEFEND_3PT",
+        "ot_plus_5m_tail_prob": 0.0681,
+        "ot_expected_added_pts": 1.46
+      },
+      "confidence": 0.84,
+      "provenance": {
+        "sources": [
+          "nba_coach_mind:evaluate_nba_foul_up_3_policy",
+          "nba_equation_and_prior_registry:NBA-EQ-049"
+        ],
+        "equations_executed": 5,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L24_nba_bench_stints_and_garbage_upside": {
+      "schema_version": "1.0.0",
+      "layer_id": "L24_nba_bench_stints_and_garbage_upside",
+      "layer_number": 24,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "home_bench_net_per36": -3.71,
+        "away_bench_net_per36": -9.26,
+        "bench_net_diff_home_minus_away": 5.55,
+        "blowout_mop_up_prob": 0.1045,
+        "cup_suppression_delta": 0.0,
+        "garbage_time_upside_minutes": 0.68,
+        "nba_cup_mop_up_suppressed": false
+      },
+      "confidence": 0.83,
+      "provenance": {
+        "sources": [
+          "lake/player_box.parquet",
+          "nba_coach_mind:compute_blowout_pull_probability"
+        ],
+        "equations_executed": 4,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L25_nba_80_rules_interactions_and_treecomp": {
+      "schema_version": "1.0.0",
+      "layer_id": "L25_nba_80_rules_interactions_and_treecomp",
+      "layer_number": 25,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "b2b_x_altitude_x_blowout": 0.0366,
+        "high_foul_big_x_high_whistle_crew": 0.0,
+        "star_out_x_drop_coverage_x_high_xa_guard": 0.189,
+        "orthogonalized_tensor_norm": 0.1925,
+        "rules_80_evaluated": 80,
+        "rules_80_triggered_count": 4,
+        "rules_80_triggered_ids": [
+          "NBA-R08",
+          "NBA-R23",
+          "NBA-R33",
+          "NBA-R39"
+        ],
+        "rules_80_net_firewall_adjustment": -0.3709,
+        "treecomp_orthogonalized": true,
+        "james_stein_shrinkage_applied": true
+      },
+      "confidence": 0.88,
+      "provenance": {
+        "sources": [
+          "nba_80_rules_and_learned_weights:evaluate_nba_80_rules",
+          "data/calibration/nba_learned_weights_2026_12_02.json"
+        ],
+        "equations_executed": 20,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    },
+    "L26_nba_market_price_check_last": {
+      "schema_version": "1.0.0",
+      "layer_id": "L26_nba_market_price_check_last",
+      "layer_number": 26,
+      "game_id": "401910077",
+      "as_of": "2026-12-02T20:00:00Z",
+      "signals": {
+        "stage5_only": true,
+        "pure_coach_first": false,
+        "market_weight": 0.05,
+        "market_weight_cap": 0.08,
+        "pinnacle_487_posted": true,
+        "pinnacle_ml_fair_home": 0.281763,
+        "pinnacle_ml_fair_away": 0.718237,
+        "pinnacle_spread_home": 8.0,
+        "pinnacle_total_line": 228.0,
+        "pinnacle_ml_overround": 0.022985
+      },
+      "confidence": 0.94,
+      "provenance": {
+        "sources": [
+          "pinnacle_arcadia_487",
+          "nba_live_feeds:devig_two_way_american"
+        ],
+        "equations_executed": 18,
+        "entities_resolved": [
+          "PHI",
+          "DEN"
+        ]
+      },
+      "warnings": []
+    }
+  },
+  "corpus_citations": [
+    {
+      "source_id": "Kaplan et al. (MIT Sloan 2019) - The Economic Impact of NBA Superstars [drive_id=1tpk8fr1FqlgIBEmGRRrgFUk1-xpCHPrl]",
+      "chunk_id": "EQ_SLOAN_2019_SUPERSTAR_DID",
+      "relevance_reason": "Superstar Absence Announcement Event-Time DID"
+    },
+    {
+      "source_id": "Sill (2010, SRP md/) - Improved NBA Adjusted +/- Using Regularization and Out-of-Sample Testing [drive_id=1dSgFvp9yabtaFiOK4--O6sIm3y_g112D]",
+      "chunk_id": "EQ_SRP_2010_MULTI_SEASON_DECAY",
+      "relevance_reason": "Exponential Multi-Season Historical Stint Decay Weighting"
+    },
+    {
+      "source_id": "Deutscher (2015, SRP md/) - No Referee Bias in the NBA: New Evidence with League Assessment Data [drive_id=1-SZohjvtnrz8Bup1_hH4nu6uGeAwvUHv]",
+      "chunk_id": "EQ_SRP_2015_L2M_FOUL_LOGIT",
+      "relevance_reason": "L2M Call-by-Call Referee Foul Accuracy Logit"
+    },
+    {
+      "source_id": "Manner (2015, SRP md/) - Modeling and Forecasting the Outcomes of NBA Basketball Games [drive_id=1Vr-ledEBBc7LcfcLkKutAH-X_1k3R_HA]",
+      "chunk_id": "EQ_SRP_2015_SUP_F_BREAK",
+      "relevance_reason": "Quandt-Andrews Structural Break Test & Dynamic Kalman Team State"
+    },
+    {
+      "source_id": "Goldsberry & Weiss (MIT Sloan 2013) - The Dwight Effect: Measuring Interior Defense [drive_id=10BNISqVMEtxCbeaWd57zhJASrZmfY7tb]",
+      "chunk_id": "EQ_SLOAN_2013_DWIGHT_DETERRENCE",
+      "relevance_reason": "Dwight Effect Interior Rim Deterrence & Close-Range FG% Suppression"
+    },
+    {
+      "source_id": "Franks, Miller, Bornn & Goldsberry (2015, SRP md/) - Counterpoints: Advanced Defensive Metrics [drive_id=1J8sGOVlOKssMCMKxDTiNYg1BvOSvVjBk]",
+      "chunk_id": "EQ_SRP_2015_COUNTERPOINTS_ANCHOR",
+      "relevance_reason": "HMM Guarding Matchup Centroid & Counterpoints Disruption Score"
+    },
+    {
+      "source_id": "Bocskocsky, Ezekowitz & Stein (MIT Sloan 2014) - The Hot Hand: A New Approach [drive_id=1c0Y9wVH5y7SeCWe2MMQNwY4__7Rlbnb-]",
+      "chunk_id": "EQ_SLOAN_2014_HOT_HAND_USAGE",
+      "relevance_reason": "Hot-Hand Shot-Attempt Usage Share & Spatial Difficulty Shift"
+    },
+    {
+      "source_id": "Goldman & Rao (MIT Sloan 2012) - Effort vs. Concentration: The Asymmetric Impact of Pressure [drive_id=131PLQjcTjfp1AUTwUqyEoTHo6iTDbTlr]",
+      "chunk_id": "EQ_SLOAN_2012_PROBIT_WVP",
+      "relevance_reason": "Clutch Leverage Probit Win Value of a Point (WVP)"
+    },
+    {
+      "source_id": "Sherman-Ash & Goldner (MIT Sloan 2021) - Sharpstack: Cholesky Correlation Applied to Daily Fantasy Sports [drive_id=1d9N7hHYB1BA_ctYtRje_I3JKdvn-pG2u]",
+      "chunk_id": "EQ_SLOAN_2021_SHARPSTACK_CHOLESKY",
+      "relevance_reason": "Bayesian-Shrunk Cholesky Covariance & Normal-to-Gamma Copula"
+    },
+    {
+      "source_id": "Deutscher (2015, SRP md/) - No Referee Bias in the NBA: New Evidence with League Assessment Data [drive_id=1-SZohjvtnrz8Bup1_hH4nu6uGeAwvUHv]",
+      "chunk_id": "EQ_SRP_2015_L2M_BOOK_UNDERDOG",
+      "relevance_reason": "Pre-Game Bookmaker Underdog Indicator in L2M Foul Assessment"
+    }
+  ],
+  "completeness": {
+    "populated_layers": 26,
+    "total_layers": 26,
+    "is_complete": true
+  }
+}

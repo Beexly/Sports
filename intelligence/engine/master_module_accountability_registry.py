@@ -86,7 +86,7 @@ def _classify_module_lane(
         "coaching", "props", "gates", "features", "models",
         "engines", "reasoning", "jev", "sheaf_integrity", "dfs",
         "markets", "equations", "engine", "context", "portfolio", "math",
-        "intel_plus_2026_11_27",
+        "intel_plus_2026_11_27", "nba",
     ):
         if "tests/" in rel_posix or sub in ("tests", "week10_engines_2026_11_13", "audit", "introspection_s0s1"):
             return "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE"
@@ -116,6 +116,8 @@ def build_master_module_accountability_ledger(
     conn_entrypoints = [
         repo_root / "scripts" / "ops" / "gse_connected_game_workflow.py",
         repo_root / "intelligence" / "gse_unified_sovereign_engine.py",
+        repo_root / "scripts" / "ops" / "nba_connected_game_workflow.py",
+        repo_root / "scripts" / "ops" / "run_nba_pretipoff_consistency_gate.py",
     ]
     mcp_entrypoints = [repo_root / "intelligence" / "mcp" / "gse_intelligence_mcp_server.py"]
 

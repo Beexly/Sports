@@ -155,7 +155,7 @@ export default async function PackagesPage({
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-gse-gold bg-gse-gold/15 px-2.5 py-1 font-semibold text-gse-gold`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | One-Fifth Off Standard &amp; Memberships (Credit-Back Excluded)
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save $6 on Standard &amp; Memberships (Credit-Back Excluded)
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-1">
@@ -245,7 +245,7 @@ export default async function PackagesPage({
               >
                 Pro Founding | $39/mo -&gt;
               </TrackedCheckoutLink>
-              <Link href="/record" className="text-ion-2 underline underline-offset-4 hover:text-gse-white">
+              <Link href="/record" className="rounded-sm text-ion-2 underline underline-offset-4 hover:text-gse-white focus:outline-none focus:ring-2 focus:ring-plasma">
                 Inspect Public /record
               </Link>
               <Link href="/ev" className="text-ion-2 underline underline-offset-4 hover:text-gse-white">
@@ -339,7 +339,7 @@ export default async function PackagesPage({
                   DFS cores verified against live market and injury feeds.
                 </p>
                 <ul className="mt-6 space-y-2.5 text-sm leading-6 text-ion-1">
-                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Real-time Multi-Sport +EV &amp; Correlated Pick&apos;em Slip Builder</li>
+                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Real-time Multi-Sport +EV, Correlated 2-Leg Parlays &amp; Pick&apos;em Slip Builder</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>All single-slate Sniper 5 packs included automatically</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>DraftKings Classic &amp; Showdown optimal cores</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>30-Day Closing-Line Benchmark Pledge; cancel anytime</li>

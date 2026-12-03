@@ -1,0 +1,148 @@
+{
+  "schema": "gse_nba_sovereign_v1_complete_verification_v1",
+  "generated_at_utc": "2026-12-02T22:49:00Z",
+  "branch": "feat/nba-sovereign-v1-build",
+  "builder_role": "H-5C",
+  "readiness_and_governance": {
+    "tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
+    "publish_official_picks_allowed": false,
+    "model_version_flipped": false,
+    "gap_g3_status": "CLOSED_TIER_B_WALKFORWARD_VALIDATED",
+    "live_pinnacle_487_closing_n": 0,
+    "required_live_pinnacle_487_closing_n": 150
+  },
+  "checks": {
+    "ascii_and_sacred_audit": {
+      "passed": true,
+      "checked_changed_files_count": 127,
+      "non_ascii_files_count": 0,
+      "provenance_hardcoded_home_paths_count": 0,
+      "sacred_files_modified_count": 0,
+      "unapproved_flag_flips_count": 0
+    },
+    "pytest_nba_and_multisport": {
+      "exit_code": 0,
+      "passed": true,
+      "tests_passed": 159,
+      "tests_failed": 0,
+      "duration_seconds": 569.95,
+      "test_files": [
+        "tests/test_multisport_nhl_nba_and_daily_drop.py",
+        "tests/test_nba_26_layers.py",
+        "tests/test_nba_360_conservation_and_sgp.py",
+        "tests/test_nba_80_rules_and_learned_cv.py",
+        "tests/test_nba_coach_mind.py",
+        "tests/test_nba_connected_workflow_and_stage5.py",
+        "tests/test_nba_data_lake_and_hfa.py",
+        "tests/test_nba_dk_dfs_optimizer.py",
+        "tests/test_nba_live_feeds.py",
+        "tests/test_nba_pretipoff_gate.py",
+        "tests/test_nba_referees_and_scorekeeper.py",
+        "tests/test_nba_spatial_lrapm_sinkhorn.py",
+        "tests/test_nba_stage0_crc_sheaf.py",
+        "tests/test_nba_walkforward_calibration.py",
+        "tests/test_nba_zero_book_sim.py",
+        "tests/unit/test_daily_multisport_slate_engine.py",
+        "tests/unit/test_wave26_cpcv_rliable_and_5league_multisport.py"
+      ]
+    },
+    "master_module_accountability_registry": {
+      "exit_code": 0,
+      "passed": true,
+      "total_intelligence_modules": 1224,
+      "accounted_modules": 1224,
+      "unclassified_modules": 0,
+      "syntax_errors_count": 0,
+      "nba_modules_count": 19,
+      "nba_lane_2_connected_count": 9,
+      "nba_lane_4_bridged_count": 10,
+      "inv_14_passed": true,
+      "reachability_counts": {
+        "live_spine": 224,
+        "connected_workflow": 282,
+        "mcp_server": 221,
+        "combined_static_ast": 302,
+        "dynamic_bridge_loaded": 33
+      },
+      "lane_counts": {
+        "LANE_1_LIVE_SPINE_ACTIVE": 224,
+        "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 78,
+        "LANE_4_BRIDGED_SIGNAL_MODULES": 370,
+        "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
+        "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 413
+      },
+      "ledger_sha256": "a3adc5838629225146ebd37c43571af1c1f3008b7be706e51ee44e8cb129f5f9"
+    },
+    "nba_pretipoff_consistency_gate_strict": {
+      "exit_code": 0,
+      "passed": true,
+      "violations_count": 0,
+      "audited_dossiers_count": 11,
+      "timestamp_utc": "2026-12-02T22:23:41Z",
+      "gate_receipt_sha256": "0d80ea7ab230444a3e2e2c7508fff2569ac0cd1ac6a29bac902eac6e748895d5"
+    },
+    "prisma_validate": {
+      "schema_path": "packages/db/prisma/schema.prisma",
+      "exit_code_without_env": 1,
+      "exit_code_with_ci_placeholder_urls": 0,
+      "passed": true,
+      "migrate_deploy_executed": false,
+      "note": "Validated schema syntax using non-secret localhost CI URLs from .github/workflows/ci.yml because DATABASE_URL and DIRECT_URL are intentionally unset on the VM; prisma migrate deploy was NOT run against production Neon."
+    },
+    "vitest_apps_web": {
+      "exit_code": 0,
+      "passed": true,
+      "test_files_passed": 9,
+      "test_files_total": 9,
+      "tests_passed": 66,
+      "tests_total": 66,
+      "suites": {
+        "__tests__/nba-ev-and-dfs.test.ts": 5,
+        "__tests__/nba-cron-sleep-window.test.ts": 6,
+        "lib/fantasy/nba-slate.test.ts": 9,
+        "__tests__/em-dash-public-copy.test.ts": 3,
+        "__tests__/brand-safety-v2.test.ts": 12,
+        "__tests__/nba-rest.test.ts": 11,
+        "__tests__/cron-schedule-manifest.test.ts": 13,
+        "lib/airwave/__tests__/expert-board-nba.test.ts": 4,
+        "__tests__/vercel-config-drift.test.ts": 3
+      }
+    },
+    "apps_web_build_tsc_lint": {
+      "build_exit_code": 0,
+      "tsc_exit_code": 0,
+      "eslint_exit_code": 0,
+      "passed": true
+    },
+    "trust_gate_and_mobile_lint": {
+      "trust_gate_exit_code": 0,
+      "trust_gate_files_scanned": 4970,
+      "mobile_lint_rules_exit_code": 0,
+      "mobile_lint_files_scanned": 48,
+      "mobile_lint_violations": 0,
+      "passed": true
+    },
+    "connected_workflow_dossier_guard": {
+      "exit_code": 0,
+      "passed": true,
+      "staged_nba_mock_exit_code": 0
+    },
+    "deploy_readiness_smokes": {
+      "evals_contracts_exit_code": 0,
+      "evals_contracts_validated": 35,
+      "agent_eval_exit_code": 0,
+      "agent_eval_passed": 53,
+      "agent_eval_total": 53,
+      "free_doctor_exit_code": 0,
+      "free_doctor_ok": 12,
+      "free_doctor_failed": 0,
+      "passed": true
+    },
+    "npm_run_guardrails": {
+      "exit_code": 0,
+      "passed_count": 39,
+      "total_count": 39,
+      "passed": true
+    }
+  }
+}

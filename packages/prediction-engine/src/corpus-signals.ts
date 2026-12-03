@@ -39,6 +39,7 @@ export function corpusRows(
   now: string,
 ): LedgerSignalRow[] {
   const byKey = new Map(observations.map((obs) => [obs.key, obs]));
+  const minWeight = Math.max(SIGNAL_WEIGHT_FLOOR, 0);
   return signals.map((signal) => {
     const obs = byKey.get(signal.key);
     const minWeight = Math.max(SIGNAL_WEIGHT_FLOOR, 0);

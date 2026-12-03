@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-03 05:32 UTC (Upstream CI unblock PR A -- lockfile sync, ws patch, cross-spawn 4-day cooldown waiver, python-tests pandas)
+
+- **What changed**: `package-lock.json` synced for `@sports/worker-live-pricing-desk@1.0.0` and patched `ws` to `8.23.0`; `scripts/guardrails/dependency-audit.mjs` added a short 4-day cooldown waiver (`reviewBy: 2026-12-07`) for `cross-spawn` (patched in `7.1.0+`, currently blocked by `.npmrc` `min-release-age=7` until `2026-12-06`); `.github/workflows/python-tests.yml` added `pandas pyarrow scikit-learn` to both CI jobs.
+- **Proven**: `npm ci --dry-run` exit 0; `node --test scripts/guardrails/dependency-audit.test.mjs` 38/38 passed; `npm run guardrails` 39/39 passed.
+- **Not proven / gaps**: None on PR A scope; remove the `cross-spawn` waiver after `2026-12-06` via `npm update cross-spawn --package-lock-only`.
+- **Next role**: Merge PR A to `main`, then rebase `feat/nba-sovereign-v1-build` (PR #1318) onto `origin/main`.
+
+---
+
 ## 2026-12-03 (UTC) -- Hostile Red-Team Audit, SHA-256 Sync, Social/Leaderboard Hold Guards & Command Studio
 
 - **What changed**: Executed full red-team remediation across `Beexly/Sports`, `Beexly/gsi-research`, and `Beexly/agent-bus`: synced post-fix Week 13 `social_manifest.json` (`KC @ LA` SHA `b0b7631b...`) across Downloads, repo, bus, and Google Drive; fixed Thursday/Monday day-of-week phrases, duplicate `Surprise Risk:` lines, `.).` punctuation, and 3-4 flagship recommendations in `scripts/ops/gse_social_algorithm_optimizer.py` + `test_gse_social_algorithm_optimizer.py`; removed banned phrases (`GRIND PACE`, `GROUND & CLOCK CONTROL`) and added `README_START_HERE.txt` + `PRE_5STAGE_SEASON_BASELINE_HOLD_UNTIL_WED_INJURY_AND_ODDS_RUN` hold in `generate_leaderboard_submission_packet.py` + `export_week13_xray_snapshot.py`; updated `docs/ops/OWNER_CONSOLIDATED_ACTION_LIST_2026-12-02.md` and authored `docs/ops/GSE_GSI_MASTER_ALIGNMENT_AND_CREDITS_BLUEPRINT_2026-12-02.md`. Companion repos: scrubbed `doe_sbir_dec16_appendix.tex` & `gsi_funding_sprint_dec2026.md` in `gsi-research`, and overhauled `agent-bus/jarvis_command_room` into a 2026 glassmorphic Studio UI (`http://127.0.0.1:8787`) with plain-English chat summaries, Top-3 Focus card, and Credits Saver.

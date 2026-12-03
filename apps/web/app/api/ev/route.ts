@@ -72,7 +72,7 @@ function asciiClean(raw: string): string {
     .trim();
 }
 
-function normalizeName(raw: string): string {
+export function normalizeName(raw: string): string {
   return asciiClean(raw)
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
@@ -111,6 +111,72 @@ function loadStage0NflScratchedSet(): Set<string> {
   return out;
 }
 
+export function loadStage0NbaScratchedSet(
+  repoRootOrRoots?: string | readonly string[],
+): Set<string> {
+  const out = new Set<string>();
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const roots =
+    typeof repoRootOrRoots === "string"
+      ? [repoRootOrRoots]
+      : repoRootOrRoots ?? [
+          process.cwd(),
+          path.resolve(process.cwd(), "..", ".."),
+        ];
+  const candidates: string[] = [];
+  for (const root of roots) {
+    candidates.push(path.resolve(root, "data", "nba", "stage0_truth_latest.json"));
+    candidates.push(path.resolve(root, "data", "nba", `stage0_truth_${todayIso}.json`));
+    const nbaDir = path.resolve(root, "data", "nba");
+    try {
+      if (fs.existsSync(nbaDir)) {
+        const dated = fs
+          .readdirSync(nbaDir)
+          .filter((f) => /^stage0_truth_\d{4}-\d{2}-\d{2}\.json$/.test(f))
+          .sort()
+          .reverse();
+        for (const f of dated) {
+          candidates.push(path.resolve(nbaDir, f));
+        }
+      }
+    } catch {
+      // Ignore unreadable nba stage0 directory
+    }
+  }
+
+  const seenPaths = new Set<string>();
+  for (const p of candidates) {
+    if (seenPaths.has(p)) continue;
+    seenPaths.add(p);
+    try {
+      if (!fs.existsSync(p)) continue;
+      const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as {
+        scratched_players?: Array<string | { player_name?: string; name?: string }>;
+        doubtful_players?: Array<string | { player_name?: string; name?: string }>;
+        book_pulled_star_names?: Array<string | { player_name?: string; name?: string }>;
+      };
+      for (const bucket of [
+        parsed.scratched_players,
+        parsed.doubtful_players,
+        parsed.book_pulled_star_names,
+      ]) {
+        for (const entry of bucket ?? []) {
+          const raw =
+            typeof entry === "string"
+              ? entry
+              : entry?.player_name || entry?.name || "";
+          const norm = normalizeName(raw);
+          if (norm) out.add(norm);
+        }
+      }
+      break;
+    } catch {
+      // Ignore unreadable stage0 NBA file
+    }
+  }
+  return out;
+}
+
 function computeVerifiedAgeMinutes(rawTimestamp: string | null | undefined, nowMs: number): number | null {
   if (!rawTimestamp) return null;
   const parsedMs = Date.parse(rawTimestamp);
@@ -120,10 +186,11 @@ function computeVerifiedAgeMinutes(rawTimestamp: string | null | undefined, nowM
   return Math.round(Math.max(0, rawAgeMin) * 10) / 10;
 }
 
-function sanitizeDiskPayload(
+export function sanitizeDiskPayload(
   payload: EvBoardPayload,
   nowMs: number,
   nflScratched: Set<string>,
+  nbaScratched: Set<string> = new Set(),
 ): EvBoardPayload | null {
   const boardAgeMin = computeVerifiedAgeMinutes(payload.generated_at, nowMs);
   if (boardAgeMin === null) {
@@ -135,6 +202,7 @@ function sanitizeDiskPayload(
     const normPlayer = normalizeName(e.player_name);
     if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
     if (e.sport === "NFL" && nflScratched.has(normPlayer)) continue;
+    if (e.sport === "NBA" && nbaScratched.has(normPlayer)) continue;
     if (EXCLUDED_CROSSBOOK_STATS.has(e.stat_key)) continue;
     if (e.edge_type !== "SHARP_VS_SOFT" || e.compare_book !== "Pinnacle") continue;
     if (typeof e.team !== "string" || e.team.trim().length === 0) continue;
@@ -160,7 +228,7 @@ function sanitizeDiskPayload(
   for (const e of cleanEdges) {
     bySport[e.sport] = (bySport[e.sport] ?? 0) + 1;
   }
-  const slips = buildCorrelatedSlips(cleanEdges, 8);
+  const slips = buildCorrelatedSlips(cleanEdges, 8, nbaScratched);
   return {
     ...payload,
     counts: {
@@ -175,7 +243,11 @@ function sanitizeDiskPayload(
   };
 }
 
-function readDiskEvBoard(nowMs: number, nflScratched: Set<string>): EvBoardPayload | null {
+function readDiskEvBoard(
+  nowMs: number,
+  nflScratched: Set<string>,
+  nbaScratched: Set<string>,
+): EvBoardPayload | null {
   const candidates = [
     path.resolve(process.cwd(), "data", "ev", "live_ev_board.json"),
     path.resolve(process.cwd(), "..", "..", "data", "ev", "live_ev_board.json"),
@@ -185,7 +257,7 @@ function readDiskEvBoard(nowMs: number, nflScratched: Set<string>): EvBoardPaylo
       if (!fs.existsSync(p)) continue;
       const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as EvBoardPayload;
       if (parsed && Array.isArray(parsed.edges)) {
-        return sanitizeDiskPayload(parsed, nowMs, nflScratched);
+        return sanitizeDiskPayload(parsed, nowMs, nflScratched, nbaScratched);
       }
     } catch {
       // Ignore unreadable cache file
@@ -194,7 +266,7 @@ function readDiskEvBoard(nowMs: number, nflScratched: Set<string>): EvBoardPaylo
   return null;
 }
 
-const STAT_ALIASES: Readonly<Record<string, string>> = {
+export const STAT_ALIASES: Readonly<Record<string, string>> = {
   passing_yds: "pass_yds",
   passing_yards: "pass_yds",
   pass_yards: "pass_yds",
@@ -261,12 +333,25 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   assists: "ast",
   asts: "ast",
   ast: "ast",
+  steals: "stl",
+  stl: "stl",
+  blocks: "blk",
+  blk: "blk",
+  blks_stls: "stocks",
+  blocks_steals: "stocks",
+  stocks: "stocks",
+  turnovers: "tov",
+  tov: "tov",
   pts_rebs_asts: "pra",
   points_rebs_asts: "pra",
+  points_rebounds_assists: "pra",
   pra: "pra",
   threes_made: "threes",
   three_pointers_made: "threes",
   three_points_made: "threes",
+  three_pointers: "threes",
+  "3pm": "threes",
+  "3_pointers_made": "threes",
   "3_pt_made": "threes",
   threes: "threes",
   rebs_asts: "rebs_asts",
@@ -334,10 +419,13 @@ function lookupCorrelationRho(statA: string, statB: string): number | undefined 
 export function buildCorrelatedSlips(
   edges: readonly EvOpportunityRow[],
   maxSlips = 8,
+  nbaScratched: Set<string> = new Set(),
 ): CorrelatedSlipRow[] {
   const byTeam = new Map<string, EvOpportunityRow[]>();
   for (const edge of edges) {
-    if (HARD_SCRATCHED_PLAYERS.has(normalizeName(edge.player_name))) continue;
+    const normPlayer = normalizeName(edge.player_name);
+    if (HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
+    if (edge.sport.toUpperCase() === "NBA" && nbaScratched.has(normPlayer)) continue;
     const team = (edge.team || "").trim().toUpperCase();
     if (!team) continue;
     const key = `${edge.sport.toUpperCase()}|${team}`;
@@ -388,7 +476,7 @@ export function buildCorrelatedSlips(
     .slice(0, maxSlips);
 }
 
-function normStat(raw: string, sport = ""): string {
+export function normStat(raw: string, sport = ""): string {
   let k = asciiClean(raw)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
@@ -402,7 +490,7 @@ function normStat(raw: string, sport = ""): string {
   return k;
 }
 
-const DISCRETE_DISPERSION_R: Readonly<Record<string, number>> = {
+export const DISCRETE_DISPERSION_R: Readonly<Record<string, number>> = {
   receptions: 5.5,
   pass_tds: 8.0,
   pass_ints: 10.0,
@@ -417,6 +505,10 @@ const DISCRETE_DISPERSION_R: Readonly<Record<string, number>> = {
   saves: 16.0,
   reb: 8.5,
   ast: 6.5,
+  stl: 2.8,
+  blk: 2.4,
+  stocks: 3.4,
+  tov: 4.5,
   fg_made: 5.0,
 };
 
@@ -546,6 +638,7 @@ const PINNACLE_ARCADIA_LEAGUES: ReadonlyArray<{ readonly sport: string; readonly
 async function fetchSharpPinnacleArcadiaProps(
   nowMs: number,
   nflScratched: Set<string>,
+  nbaScratched: Set<string> = new Set(),
 ): Promise<Map<string, SharpPinnaclePropEntry>> {
   const map = new Map<string, SharpPinnaclePropEntry>();
 
@@ -608,6 +701,7 @@ async function fetchSharpPinnacleArcadiaProps(
         const normPlayer = normalizeName(rawPlayer);
         if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
         if (sport === "NFL" && nflScratched.has(normPlayer)) continue;
+        if (sport === "NBA" && nbaScratched.has(normPlayer)) continue;
 
         const statKey = normStat(rawStat, sport);
         if (!statKey || statKey === "anytime_td" || EXCLUDED_CROSSBOOK_STATS.has(statKey)) {
@@ -702,6 +796,7 @@ const PRIZEPICKS_LEAGUE_ID_TO_SPORT: Readonly<Record<string, string>> = {
 async function fetchSinglePrizePicksMap(
   nowMs: number,
   nflScratched: Set<string>,
+  nbaScratched: Set<string> = new Set(),
 ): Promise<Map<string, SoftBookLineEntry>> {
   const out = new Map<string, SoftBookLineEntry>();
   try {
@@ -772,6 +867,7 @@ async function fetchSinglePrizePicksMap(
       const normPlayer = normalizeName(p.name);
       if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
       if (sport === "NFL" && nflScratched.has(normPlayer)) continue;
+      if (sport === "NBA" && nbaScratched.has(normPlayer)) continue;
 
       const statKey = normStat(rawStatType, sport);
       if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
@@ -803,6 +899,7 @@ async function fetchSinglePrizePicksMap(
 async function fetchUnderdogMaps(
   nowMs: number,
   nflScratched: Set<string>,
+  nbaScratched: Set<string> = new Set(),
 ): Promise<Map<string, SoftBookLineEntry>> {
   const out = new Map<string, SoftBookLineEntry>();
   const sports = ["NFL", "NBA", "NHL"];
@@ -928,6 +1025,7 @@ async function fetchUnderdogMaps(
         const normPlayer = normalizeName(p.name);
         if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
         if (sport === "NFL" && nflScratched.has(normPlayer)) continue;
+        if (sport === "NBA" && nbaScratched.has(normPlayer)) continue;
 
         const statKey = normStat(rawStat, sport);
         if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
@@ -1021,14 +1119,17 @@ function evaluateSharpVsSoftEdge(
   };
 }
 
-export async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
+export async function fetchLiveCrossBookBoard(
+  nbaScratchedArg?: Set<string>,
+): Promise<EvBoardPayload> {
   const nowMs = Date.now();
   const nflScratched = loadStage0NflScratchedSet();
+  const nbaScratched = nbaScratchedArg ?? loadStage0NbaScratchedSet();
 
   const [sharpPinnacleMap, ppMap, udMap] = await Promise.all([
-    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched),
-    fetchSinglePrizePicksMap(nowMs, nflScratched),
-    fetchUnderdogMaps(nowMs, nflScratched),
+    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched, nbaScratched),
+    fetchSinglePrizePicksMap(nowMs, nflScratched, nbaScratched),
+    fetchUnderdogMaps(nowMs, nflScratched, nbaScratched),
   ]);
 
   const edgesBySlot = new Map<string, EvOpportunityRow>();
@@ -1050,7 +1151,7 @@ export async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
     (a, b) => b.ev_5flex_pct - a.ev_5flex_pct,
   );
   const edges = allSortedEdges.slice(0, 80);
-  const correlatedSlips = buildCorrelatedSlips(allSortedEdges, 8);
+  const correlatedSlips = buildCorrelatedSlips(allSortedEdges, 8, nbaScratched);
 
   const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
   for (const edge of edges) {
@@ -1071,11 +1172,14 @@ export async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
   };
 }
 
-function enrichBoardWithCorrelatedSlips(payload: EvBoardPayload): EvBoardPayload {
+function enrichBoardWithCorrelatedSlips(
+  payload: EvBoardPayload,
+  nbaScratched: Set<string> = new Set(),
+): EvBoardPayload {
   if (payload.correlated_slips.length > 0 || payload.edges.length === 0) {
     return payload;
   }
-  const correlatedSlips = buildCorrelatedSlips(payload.edges, 8);
+  const correlatedSlips = buildCorrelatedSlips(payload.edges, 8, nbaScratched);
   return {
     ...payload,
     counts: {
@@ -1086,28 +1190,54 @@ function enrichBoardWithCorrelatedSlips(payload: EvBoardPayload): EvBoardPayload
   };
 }
 
-export async function loadEvBoard(): Promise<EvBoardPayload> {
+export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoardPayload> {
   const now = Date.now();
-  if (cachedBoard && cachedBoard.expiresAt > now) {
-    return cachedBoard.payload;
-  }
   const nflScratched = loadStage0NflScratchedSet();
-  const disk = readDiskEvBoard(now, nflScratched);
+  const nbaScratched = nbaScratchedArg ?? loadStage0NbaScratchedSet();
+  if (cachedBoard && cachedBoard.expiresAt > now) {
+    const cleanCachedEdges = cachedBoard.payload.edges.filter(
+      (e) => !(e.sport.toUpperCase() === "NBA" && nbaScratched.has(normalizeName(e.player_name))),
+    );
+    if (cleanCachedEdges.length === cachedBoard.payload.edges.length) {
+      return cachedBoard.payload;
+    }
+    const cleanCachedSlips = buildCorrelatedSlips(cleanCachedEdges, 8, nbaScratched);
+    const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+    for (const edge of cleanCachedEdges) {
+      bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
+    }
+    return {
+      ...cachedBoard.payload,
+      counts: {
+        ...cachedBoard.payload.counts,
+        total_edges: cleanCachedEdges.length,
+        sharp_vs_soft: cleanCachedEdges.length,
+        correlated_slips: cleanCachedSlips.length,
+        by_sport: bySport,
+      },
+      edges: cleanCachedEdges,
+      correlated_slips: cleanCachedSlips,
+    };
+  }
+  const disk = readDiskEvBoard(now, nflScratched, nbaScratched);
   const recentGoodLive =
     lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS
       ? ({ ...lastGoodLiveBoard.payload, source: "live_cached" as const })
       : null;
   if (disk && disk.edges.length > 0 && !recentGoodLive) {
-    const enriched = { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const };
+    const enriched = {
+      ...enrichBoardWithCorrelatedSlips(disk, nbaScratched),
+      source: "disk_fallback" as const,
+    };
     cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
     return enriched;
   }
   const fallbackPayload =
     recentGoodLive ??
     (disk && disk.edges.length > 0
-      ? { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const }
+      ? { ...enrichBoardWithCorrelatedSlips(disk, nbaScratched), source: "disk_fallback" as const }
       : null);
-  const livePromise = fetchLiveCrossBookBoard();
+  const livePromise = fetchLiveCrossBookBoard(nbaScratched);
   const payload = await Promise.race([
     livePromise.then((live) => {
       if (live.edges.length > 0) {
@@ -1133,20 +1263,42 @@ export async function loadEvBoard(): Promise<EvBoardPayload> {
 }
 
 export async function GET(): Promise<NextResponse> {
-  const [board, viewer] = await Promise.all([loadEvBoard(), getViewerEntitlements()]);
+  const nbaScratched = loadStage0NbaScratchedSet();
+  const [board, viewer] = await Promise.all([loadEvBoard(nbaScratched), getViewerEntitlements()]);
   const isPro = Boolean(viewer.canSeePremiumPicks || viewer.canUseFantasyFull);
-  const edges = isPro ? board.edges : board.edges.slice(0, 3);
-  const correlatedSlips = isPro ? board.correlated_slips : [];
+  const cleanEdges = board.edges.filter(
+    (e) => !(e.sport.toUpperCase() === "NBA" && nbaScratched.has(normalizeName(e.player_name))),
+  );
+  const cleanSlips = buildCorrelatedSlips(cleanEdges, 8, nbaScratched);
+  const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+  for (const edge of cleanEdges) {
+    bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
+  }
+  const counts =
+    cleanEdges.length !== board.edges.length
+      ? {
+          ...board.counts,
+          total_edges: cleanEdges.length,
+          sharp_vs_soft: cleanEdges.length,
+          correlated_slips: cleanSlips.length,
+          by_sport: bySport,
+        }
+      : {
+          ...board.counts,
+          correlated_slips: cleanSlips.length,
+        };
+  const edges = isPro ? cleanEdges : cleanEdges.slice(0, 3);
+  const correlatedSlips = isPro ? cleanSlips : [];
 
   return NextResponse.json(
     {
       unlocked: isPro,
       source: board.source ?? "live",
       generatedAt: board.generated_at,
-      counts: board.counts,
+      counts,
       edges,
       correlatedSlips,
-      hiddenCount: Math.max(0, board.edges.length - edges.length),
+      hiddenCount: Math.max(0, cleanEdges.length - edges.length),
     },
     {
       status: 200,

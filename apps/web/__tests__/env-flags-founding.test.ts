@@ -66,7 +66,7 @@ describe("founding env defaults", () => {
 });
 
 describe("signal board product law", () => {
-  const now = new Date("2026-09-08T12:00:00Z");
+  const now = new Date("2026-09-08T20:00:00Z"); // 15:00 CT: entire 5h lookback outside 02:30-06:30 CT quiet window
   const fresh = new Date(now.getTime() - 60 * 60 * 1000); // 1h ago: ok
   const stale = new Date(now.getTime() - 5 * 60 * 60 * 1000); // 5h ago: stale (>240m SLA)
 

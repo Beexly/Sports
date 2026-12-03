@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { HELPLINE } from "@/lib/brand";
 import whopLiveCatalog from "@/lib/integrations/whop-live-catalog.json";
 import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { TWO_DOOR_PACK_OFFERS, MEMBERSHIP_PLANS, POSITIVE_CLV_PLEDGE } from "@/lib/packages/two-door-offers";
@@ -56,7 +57,7 @@ export async function GET(): Promise<NextResponse> {
       terms: "https://www.galaxysportsedge.com/terms",
       privacy: "https://www.galaxysportsedge.com/privacy",
       responsiblePlay: "https://www.galaxysportsedge.com/responsible-play",
-      helpline: "21+ | 1-800-GAMBLER",
+      helpline: `21+ | ${HELPLINE.number}`,
     },
   };
 

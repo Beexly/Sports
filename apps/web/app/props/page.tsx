@@ -6,6 +6,8 @@ import { CardStaleNotice } from "@/components/week8/card-stale-notice";
 import { cardFreshness } from "@/lib/week8/card-freshness";
 import { loadActiveSealedSlate, type LoadedSealedSlate } from "@/lib/slate/sealed-slate-store";
 import { PUBLIC_RECORD_COUNTS, PUBLIC_RECORD_LINE } from "@/lib/ledger/public-record";
+import { PropsSportTabs } from "@/components/props/NbaPropCheatsheet";
+import { buildNbaPropsPayload } from "@/app/api/props/nba/route";
 
 export const revalidate = 60;
 
@@ -38,12 +40,15 @@ async function loadPropsSlateCached(): Promise<LoadedSealedSlate> {
 }
 
 export const metadata: Metadata = {
-  title: { absolute: "NFL Player Props | Galaxy Sports Edge" },
-  description: `Official settled record ${PUBLIC_RECORD_COUNTS}, recomputed from the settlement database. Sealed player props and the 360-degree watchlist from the active slate.`,
+  title: { absolute: "Player Props | Galaxy Sports Edge" },
+  description: `Official settled record ${PUBLIC_RECORD_COUNTS}, recomputed from the settlement database. Sealed NFL player props, 360-degree watchlist, and NBA Shadow Calibration Research cheatsheet.`,
 };
 
 export default async function PropsPage(): Promise<JSX.Element> {
-  const [{ board: card }] = await Promise.all([loadPropsSlateCached()]);
+  const [{ board: card }, nbaInitialData] = await Promise.all([
+    loadPropsSlateCached(),
+    Promise.resolve(buildNbaPropsPayload()),
+  ]);
   const props = card.props.filter((row) => row.publishAllowed && row.decision === "PUBLISH");
   const watch = [
     ...(card.watch?.one_q ?? []),
@@ -53,48 +58,46 @@ export default async function PropsPage(): Promise<JSX.Element> {
   ].filter((row) => row.decision === "ABSTAIN" && row.publishAllowed === false);
   const fresh = cardFreshness(card.generated_at);
 
-  if (fresh.stale) {
-    return (
-      <div className="min-h-screen bg-[#08090C] text-[#EDE8E0]">
-        <Nav />
-        <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-          <p className="text-xs uppercase tracking-[0.16em] text-[#FF4D2E]">Sealed props</p>
-          <h1 className="mt-3 font-display text-5xl uppercase sm:text-7xl">Props withheld</h1>
-          <div className="mt-10">
-            <CardStaleNotice ageDays={fresh.ageDays} generatedAt={fresh.generatedAt} />
-          </div>
-        </main>
-        <Footer />
+  const nflContent = fresh.stale ? (
+    <div>
+      <p className="text-xs uppercase tracking-[0.16em] text-[#FF4D2E]">Sealed props</p>
+      <h1 className="mt-3 font-display text-5xl uppercase sm:text-7xl">Props withheld</h1>
+      <div className="mt-10">
+        <CardStaleNotice ageDays={fresh.ageDays} generatedAt={fresh.generatedAt} />
       </div>
-    );
-  }
+    </div>
+  ) : (
+    <div>
+      <p className="text-xs uppercase tracking-[0.16em] text-[#FF4D2E]">{PUBLIC_RECORD_LINE}</p>
+      <h1 className="mt-3 font-display text-5xl uppercase sm:text-7xl">Sealed props</h1>
+      <div className="mt-10">
+        {props.length > 0 ? (
+          <SealedTable rows={props} freeLimit={2} />
+        ) : (
+          <p className="border-y border-[#31353F] py-6 text-sm text-[#C4BFB6]">
+            No standalone player prop cleared our public release gate for the active primetime window. Pass discipline holds bankroll; paid member props remain sealed behind /packages, and watchlist triggers and passed markets are shown below.
+          </p>
+        )}
+      </div>
+      <h2 className="mt-16 font-display text-4xl uppercase">360-degree watchlist</h2>
+      <p className="mt-3 max-w-2xl text-[#C4BFB6]">
+        Bet only at or better than the trigger. These are monitored watchlist candidates, not released official plays.
+      </p>
+      <div className="mt-6">
+        <SealedTable rows={watch} watch />
+      </div>
+      <h2 className="mt-16 font-display text-4xl uppercase">Pass - do not bet</h2>
+      <div className="mt-6">
+        <SealedTable rows={card.passes} />
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[#08090C] text-[#EDE8E0]">
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <p className="text-xs uppercase tracking-[0.16em] text-[#FF4D2E]">{PUBLIC_RECORD_LINE}</p>
-        <h1 className="mt-3 font-display text-5xl uppercase sm:text-7xl">Sealed props</h1>
-        <div className="mt-10">
-          {props.length > 0 ? (
-            <SealedTable rows={props} freeLimit={2} />
-          ) : (
-            <p className="border-y border-[#31353F] py-6 text-sm text-[#C4BFB6]">
-              No standalone player prop cleared our public release gate for the active primetime window. Pass discipline holds bankroll; paid member props remain sealed behind /packages, and watchlist triggers and passed markets are shown below.
-            </p>
-          )}
-        </div>
-        <h2 className="mt-16 font-display text-4xl uppercase">360-degree watchlist</h2>
-        <p className="mt-3 max-w-2xl text-[#C4BFB6]">
-          Bet only at or better than the trigger. These are monitored watchlist candidates, not released official plays.
-        </p>
-        <div className="mt-6">
-          <SealedTable rows={watch} watch />
-        </div>
-        <h2 className="mt-16 font-display text-4xl uppercase">Pass - do not bet</h2>
-        <div className="mt-6">
-          <SealedTable rows={card.passes} />
-        </div>
+        <PropsSportTabs nflContent={nflContent} nbaInitialData={nbaInitialData} />
       </main>
       <Footer />
     </div>

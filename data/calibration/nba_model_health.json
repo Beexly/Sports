@@ -1,0 +1,37 @@
+{
+  "schema": "gse_nba_model_health_v1",
+  "generated_at_utc": "2026-12-03T16:46:46.200012+00:00",
+  "readiness_tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
+  "publish_official_picks_allowed": false,
+  "paper_ledger_only": true,
+  "promotion_gate": {
+    "live_pinnacle_487_paper_n": 0,
+    "min_n_required": 150,
+    "sample_passed": false,
+    "walkforward_fused_brier_ml": 0.194022,
+    "walkforward_market_brier_ml": 0.1941,
+    "walkforward_fused_brier_all": 0.231855,
+    "walkforward_market_brier_all": 0.231881,
+    "walsh_joshi_occupancy_ok": true,
+    "walsh_joshi_two_branch_passed": false,
+    "live_walsh_joshi_two_branch_passed": false,
+    "unlocked": false,
+    "fail_closed": true
+  },
+  "capture_schedule": {
+    "pinnacle_487_closing_window_minutes": [
+      1,
+      15
+    ],
+    "priority_prop_markets": [
+      "PTS",
+      "REB"
+    ],
+    "supported_game_markets": [
+      "moneyline",
+      "spread",
+      "total"
+    ],
+    "free_first_settlement_utc": "07:25"
+  }
+}

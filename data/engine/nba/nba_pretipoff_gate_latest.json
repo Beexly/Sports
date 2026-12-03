@@ -1,0 +1,118 @@
+{
+  "schema": "gse.nba_pretipoff_consistency_gate.v1",
+  "timestamp_utc": "2026-12-02T21:51:39Z",
+  "slate_date": "2026-12-02",
+  "strict": true,
+  "passed": true,
+  "violations": [],
+  "audited_dossiers_count": 11,
+  "audited_markdown_count": 1,
+  "checks": {
+    "required_artifacts_present": {
+      "passed": true,
+      "summary_present": true,
+      "dossiers_present": 11,
+      "stage0_present": true,
+      "sim_receipt_present": true,
+      "board_360_receipt_present": true,
+      "markdown_dossiers_present": 1,
+      "violations": []
+    },
+    "t30m_starting5": {
+      "passed": true,
+      "games_within_30m": [],
+      "verified_games": [],
+      "t30m_enforced_count": 0,
+      "violations": []
+    },
+    "roster_contamination": {
+      "passed": true,
+      "checked_surfaces": [
+        "summary",
+        "dossier:nba_workflow_dossier_2026-12-02_bkn_okc.json",
+        "dossier:nba_workflow_dossier_2026-12-02_cha_bos.json",
+        "dossier:nba_workflow_dossier_2026-12-02_den_phi.json",
+        "dossier:nba_workflow_dossier_2026-12-02_ind_atl.json",
+        "dossier:nba_workflow_dossier_2026-12-02_lal_nop.json",
+        "dossier:nba_workflow_dossier_2026-12-02_mem_det.json",
+        "dossier:nba_workflow_dossier_2026-12-02_min_lac.json",
+        "dossier:nba_workflow_dossier_2026-12-02_nyk_mil.json",
+        "dossier:nba_workflow_dossier_2026-12-02_orl_dal.json",
+        "dossier:nba_workflow_dossier_2026-12-02_sac_phx.json",
+        "dossier:nba_workflow_dossier_2026-12-02_tor_sas.json",
+        "sim_receipt",
+        "board_360_receipt",
+        "markdown:NBA-SLATE-DOSSIER.md"
+      ],
+      "violations": []
+    },
+    "filipe_conservation": {
+      "passed": true,
+      "checked_artifacts_count": 13,
+      "max_abs_err_threshold": 1e-06,
+      "fga_norm_band": [
+        78.0,
+        98.0
+      ],
+      "violations": []
+    },
+    "conviction_and_copy_hygiene": {
+      "passed": true,
+      "max_conviction_cap": 78,
+      "markdown_files_checked": 1,
+      "violations": []
+    },
+    "pinnacle_487_pricing_and_caps": {
+      "passed": true,
+      "selected_plays_total": 3,
+      "selected_plays_per_game": {
+        "DEN@PHI": 1,
+        "NYK@MIL": 1,
+        "LAL@NOP": 1
+      },
+      "max_plays_per_game_cap": 1,
+      "max_plays_per_slate_cap": 3,
+      "edge_quarantine_ceiling": 0.12,
+      "violations": []
+    },
+    "zero_bookmaker_pre_stage5": {
+      "passed": true,
+      "seals_verified": 12,
+      "violations": []
+    },
+    "sha256_lineage_chain": {
+      "passed": true,
+      "verified_dossier_chains": 11,
+      "violations": []
+    },
+    "tier_b_fail_closed": {
+      "passed": true,
+      "promotion_criteria_passed": false,
+      "expected_publish_official_picks_allowed": false,
+      "violations": []
+    }
+  },
+  "artifacts_inspected": {
+    "summary": "data/engine/nba/nba_connected_workflow_latest_summary.json",
+    "dossiers": [
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_bkn_okc.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_cha_bos.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_den_phi.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_ind_atl.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_lal_nop.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_mem_det.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_min_lac.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_nyk_mil.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_orl_dal.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_sac_phx.json",
+      "data/engine/nba/nba_workflow_dossier_2026-12-02_tor_sas.json"
+    ],
+    "stage0_truth": "data/nba/stage0_truth_latest.json",
+    "sim_receipt": "data/nba/nba_sim_verification_receipt.json",
+    "board_360_receipt": "data/nba/nba_360_board_sample_receipt.json",
+    "markdown_dossiers": [
+      "docs/predictions/research/2026-12-02/NBA-SLATE-DOSSIER.md"
+    ]
+  },
+  "gate_receipt_sha256": "38652e88f5fa0f113f24719ee9c3e65dde05776801ee8d607678b4813eef56e9"
+}

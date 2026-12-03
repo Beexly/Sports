@@ -1,0 +1,93 @@
+# .github/workflows/self-site-security-audit.yml
+# Scheduled and manual self-site DAST and crawl audit for Galaxy Sports Edge.
+# STRICT SCOPE: Fail-closed regex pinning restricts scanning strictly to galaxysportsedge.com.
+# NON-DESTRUCTIVE ONLY: Passive headers, TLS, exposed files, and misconfiguration templates only.
+
+name: Self-Site Security Audit
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Target URL to audit (must match https://[www.]galaxysportsedge.com)"
+        required: true
+        default: "https://www.galaxysportsedge.com"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  self-site-dast:
+    name: Self-Site DAST & Crawl Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enforce Neon sleep-window guard (08:30-12:30 UTC)
+        run: |
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT=$((10#$UTC_HM))
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Blocked: current UTC time ($UTC_HM) falls inside Neon sleep window (08:30-12:30 UTC)."
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              exit 0
+            fi
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate target URL (fail-closed domain pin)
+        id: validate_target
+        env:
+          INPUT_URL: ${{ github.event.inputs.target_url }}
+        run: |
+          TARGET_URL="${INPUT_URL:-https://www.galaxysportsedge.com}"
+          if [[ ! "$TARGET_URL" =~ ^https://(www\.)?galaxysportsedge\.com(/|$) ]]; then
+            echo "ERROR: Target URL '$TARGET_URL' failed strict domain pin (^https://(www\.)?galaxysportsedge\.com(/|$))."
+            exit 1
+          fi
+          echo "Validated target URL: $TARGET_URL"
+          echo "target_url=$TARGET_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Go for pinned ProjectDiscovery Katana and Nuclei
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Install pinned Katana and Nuclei (MIT)
+        run: |
+          go install -v github.com/projectdiscovery/katana/cmd/katana@v1.1.2
+          go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@v3.8.0
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
+
+      - name: Crawl target with Katana (rate-limited, non-destructive)
+        env:
+          TARGET_URL: ${{ steps.validate_target.outputs.target_url }}
+        run: |
+          katana -u "$TARGET_URL" -d 2 -jc -fs fqdn -cs '^https://(www\.)?galaxysportsedge\.com(/|$)' -silent -rl 10 -c 5 -o katana_urls.txt
+          if [ ! -s katana_urls.txt ]; then
+            printf "%s\n" "$TARGET_URL" > katana_urls.txt
+          fi
+          grep -E '^https://(www\.)?galaxysportsedge\.com(/|$)' katana_urls.txt > katana_urls_scoped.txt || printf "%s\n" "$TARGET_URL" > katana_urls_scoped.txt
+          mv katana_urls_scoped.txt katana_urls.txt
+          head -n 50 katana_urls.txt
+
+      - name: Run pinned Nuclei non-destructive scan (MIT, v3.8.0)
+        run: |
+          nuclei -l katana_urls.txt -t http/misconfiguration,http/exposures,ssl,dns,http/technologies -etags dos,fuzz,intrusive,bruteforce -rl 15 -c 5 -nc -silent -se nuclei_report.sarif -jsonl -o nuclei_report.jsonl
+
+      - name: Upload SARIF and JSON audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: self-site-security-audit-report
+          path: |
+            nuclei_report.sarif
+            nuclei_report.jsonl
+            katana_urls.txt
+          retention-days: 30
+          if-no-files-found: warn
