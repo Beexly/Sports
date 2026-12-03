@@ -82,7 +82,8 @@ describe("weathernext-adapter", () => {
       const calls: string[] = [];
       const fallback = await getStadiumWeatherEnsemble("TB", async (url) => {
         calls.push(url);
-        if (url.includes("weather.googleapis.com")) {
+        const hostname = new URL(url).hostname;
+        if (hostname === "weather.googleapis.com") {
           return jsonResp({ error: "upstream unavailable" }, 500);
         }
         if (url.includes("127.0.0.1:9001")) {
@@ -101,7 +102,7 @@ describe("weathernext-adapter", () => {
         });
       });
       expect(fallback.provider).toBe("nws");
-      expect(calls.some((u) => u.includes("weather.googleapis.com"))).toBe(true);
+      expect(calls.some((u) => new URL(u).hostname === "weather.googleapis.com")).toBe(true);
       expect(calls.some((u) => u.includes("127.0.0.1:9001"))).toBe(true);
       expect(fallback.windMph.p10).toBe(1);
       expect(fallback.windMph.p50).toBe(5);
