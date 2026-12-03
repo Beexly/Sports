@@ -1,0 +1,2623 @@
+{
+  "schema": "gse_nba_walkforward_calibration_report_v1",
+  "generated_at_utc": "2026-12-02T21:31:46.227356+00:00",
+  "no_fake_data_law": true,
+  "tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
+  "publish_official_picks_allowed": false,
+  "model_version_flipped": false,
+  "live_pinnacle_487_closing_n": 0,
+  "required_live_pinnacle_closing_n": 150,
+  "gap_g3_status": "CLOSED_TIER_B_WALKFORWARD_VALIDATED",
+  "promotion_gate_note": "Held strictly in TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING with publish_official_picks_allowed=false until live Pinnacle 487 two-sided closing-line paper sample clears n >= 150.",
+  "n_oos_games": 9522,
+  "n_oos_props": 990390,
+  "anti_dec_062_promotion_gate_self_check": {
+    "identity_fixed_point_verdict": "NOT_ELIGIBLE",
+    "identity_fixed_point_leg1_lcb": -0.0313566,
+    "oracle_leg1_passed": true,
+    "oracle_leg1_lcb": 0.20943408,
+    "live_clv_sample_verdict": "NOT_ELIGIBLE",
+    "live_clv_n": 0
+  },
+  "game_calibration": {
+    "n_oos_games": 9522,
+    "seasons_oos": [
+      2019,
+      2026
+    ],
+    "warmup_season": 2018,
+    "strictly_causal": true,
+    "timestamp_monotonicity_violations": 0,
+    "raw_metrics": {
+      "label": "nba_games_2019_2026_raw",
+      "n": 9522,
+      "brier_score": 0.218358,
+      "log_loss": 0.626288,
+      "ece_10bin": 0.006643,
+      "equal_mass_ece": 0.052912,
+      "accuracy": 0.649233,
+      "base_rate": 0.557026,
+      "calibration_in_the_large": -0.01365,
+      "calibration_intercept": -0.01995,
+      "calibration_slope": 1.02881,
+      "murphy_decomposition": {
+        "ece_protocol": {
+          "scheme": "equal_width",
+          "bin_count": 10,
+          "estimator_version": "frozen_v1_reddi_12_9"
+        },
+        "brier_score": 0.218358,
+        "reliability": 0.000164,
+        "resolution": 0.027547,
+        "uncertainty": 0.246748,
+        "rel_minus_res_plus_unc": 0.219365,
+        "bin_residual": -0.001007,
+        "within_bin_variance": 0.000795,
+        "within_bin_covariance": 0.000901,
+        "ece": 0.006643
+      },
+      "walsh_joshi_occupancy": {
+        "n_samples": 9522,
+        "n_bins": 20,
+        "min_nonempty_bin_share": 0.8,
+        "non_empty_bins": 18,
+        "non_empty_bin_share": 0.9,
+        "ece_pos": 0.015174,
+        "ece_neg": 0.015174,
+        "raw_classwise_ece": 0.015174,
+        "penalized_classwise_ece": 0.015174,
+        "occupancy_constraint_triggered": false,
+        "promotion_eligible": true
+      }
+    },
+    "recalibrated_metrics": {
+      "label": "nba_games_2019_2026_recalibrated",
+      "n": 9522,
+      "brier_score": 0.218673,
+      "log_loss": 0.626971,
+      "ece_10bin": 0.00779,
+      "equal_mass_ece": 0.048659,
+      "accuracy": 0.646398,
+      "base_rate": 0.557026,
+      "calibration_in_the_large": -0.01928,
+      "calibration_intercept": -0.03035,
+      "calibration_slope": 1.04917,
+      "murphy_decomposition": {
+        "ece_protocol": {
+          "scheme": "equal_width",
+          "bin_count": 10,
+          "estimator_version": "frozen_v1_reddi_12_9"
+        },
+        "brier_score": 0.218673,
+        "reliability": 0.000153,
+        "resolution": 0.026929,
+        "uncertainty": 0.246748,
+        "rel_minus_res_plus_unc": 0.219972,
+        "bin_residual": -0.0013,
+        "within_bin_variance": 0.000802,
+        "within_bin_covariance": 0.001051,
+        "ece": 0.00779
+      },
+      "walsh_joshi_occupancy": {
+        "n_samples": 9522,
+        "n_bins": 20,
+        "min_nonempty_bin_share": 0.8,
+        "non_empty_bins": 18,
+        "non_empty_bin_share": 0.9,
+        "ece_pos": 0.017824,
+        "ece_neg": 0.017824,
+        "raw_classwise_ece": 0.017824,
+        "penalized_classwise_ece": 0.017824,
+        "occupancy_constraint_triggered": false,
+        "promotion_eligible": true
+      }
+    },
+    "market_baseline_climatology": {
+      "label": "nba_games_causal_hfa_climatology",
+      "n": 9522,
+      "brier_score": 0.246843,
+      "log_loss": 0.686824,
+      "ece_10bin": 0.011995,
+      "equal_mass_ece": 0.054144,
+      "accuracy": 0.557026,
+      "base_rate": 0.557026,
+      "calibration_in_the_large": -0.04877,
+      "calibration_intercept": 0.01707,
+      "calibration_slope": 0.76298,
+      "murphy_decomposition": {
+        "ece_protocol": {
+          "scheme": "equal_width",
+          "bin_count": 10,
+          "estimator_version": "frozen_v1_reddi_12_9"
+        },
+        "brier_score": 0.246843,
+        "reliability": 0.000144,
+        "resolution": 0.0,
+        "uncertainty": 0.246748,
+        "rel_minus_res_plus_unc": 0.246892,
+        "bin_residual": -4.8e-05,
+        "within_bin_variance": 9.1e-05,
+        "within_bin_covariance": 7e-05,
+        "ece": 0.011995
+      },
+      "walsh_joshi_occupancy": {
+        "n_samples": 9522,
+        "n_bins": 20,
+        "min_nonempty_bin_share": 0.8,
+        "non_empty_bins": 2,
+        "non_empty_bin_share": 0.1,
+        "ece_pos": 0.011995,
+        "ece_neg": 0.011995,
+        "raw_classwise_ece": 0.011995,
+        "penalized_classwise_ece": 1.0,
+        "occupancy_constraint_triggered": true,
+        "promotion_eligible": false
+      }
+    },
+    "pit_diagnostics": {
+      "n_obs": 9522,
+      "pit_histogram": [
+        {
+          "bin": 0,
+          "range": [
+            0.0,
+            0.1
+          ],
+          "count": 4,
+          "empirical_share": 0.00042,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.00011,
+            0.00108
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 1,
+          "range": [
+            0.1,
+            0.2
+          ],
+          "count": 93,
+          "empirical_share": 0.00977,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.00789,
+            0.01195
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 2,
+          "range": [
+            0.2,
+            0.3
+          ],
+          "count": 490,
+          "empirical_share": 0.05146,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.04711,
+            0.05609
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 3,
+          "range": [
+            0.3,
+            0.4
+          ],
+          "count": 1105,
+          "empirical_share": 0.11605,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.10968,
+            0.12265
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 4,
+          "range": [
+            0.4,
+            0.5
+          ],
+          "count": 1607,
+          "empirical_share": 0.16877,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.16129,
+            0.17644
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 5,
+          "range": [
+            0.5,
+            0.6
+          ],
+          "count": 2166,
+          "empirical_share": 0.22747,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.21909,
+            0.23603
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 6,
+          "range": [
+            0.6,
+            0.7
+          ],
+          "count": 2014,
+          "empirical_share": 0.21151,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.20334,
+            0.21985
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 7,
+          "range": [
+            0.7,
+            0.8
+          ],
+          "count": 1426,
+          "empirical_share": 0.14976,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.14265,
+            0.15709
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 8,
+          "range": [
+            0.8,
+            0.9
+          ],
+          "count": 573,
+          "empirical_share": 0.06018,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.05548,
+            0.06514
+          ],
+          "outside_95_ci": true
+        },
+        {
+          "bin": 9,
+          "range": [
+            0.9,
+            1.0
+          ],
+          "count": 44,
+          "empirical_share": 0.00462,
+          "nominal_share": 0.1,
+          "ci_95": [
+            0.00336,
+            0.0062
+          ],
+          "outside_95_ci": true
+        }
+      ],
+      "bins_outside_95_ci": 10,
+      "pit_correlogram": {
+        "power_1_mean": [
+          0.01286,
+          0.02037,
+          0.00896,
+          0.01585,
+          0.01617
+        ],
+        "power_2_variance": [
+          0.02659,
+          0.0148,
+          0.03046,
+          0.03782,
+          0.03036
+        ],
+        "power_3_skewness": [
+          -0.00897,
+          0.0239,
+          -0.00313,
+          0.00499,
+          0.00753
+        ],
+        "power_4_kurtosis": [
+          0.02142,
+          0.01692,
+          0.03223,
+          0.03209,
+          0.03296
+        ]
+      },
+      "acf_95_band_halfwidth": 0.02009,
+      "iid_independence_holds": false
+    },
+    "by_season": {
+      "2019": {
+        "label": "season_2019",
+        "n": 1230,
+        "brier_score": 0.216692,
+        "log_loss": 0.622619,
+        "ece_10bin": 0.036093,
+        "equal_mass_ece": 0.055075,
+        "accuracy": 0.650407,
+        "base_rate": 0.592683,
+        "calibration_in_the_large": 0.0067,
+        "calibration_intercept": -0.02368,
+        "calibration_slope": 1.09055,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.216692,
+          "reliability": 0.001533,
+          "resolution": 0.023841,
+          "uncertainty": 0.24141,
+          "rel_minus_res_plus_unc": 0.219101,
+          "bin_residual": -0.002409,
+          "within_bin_variance": 0.000795,
+          "within_bin_covariance": 0.001602,
+          "ece": 0.036093
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1230,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 17,
+          "non_empty_bin_share": 0.85,
+          "ece_pos": 0.046242,
+          "ece_neg": 0.046242,
+          "raw_classwise_ece": 0.046242,
+          "penalized_classwise_ece": 0.046242,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "2020": {
+        "label": "season_2020",
+        "n": 1059,
+        "brier_score": 0.221122,
+        "log_loss": 0.632331,
+        "ece_10bin": 0.041459,
+        "equal_mass_ece": 0.063038,
+        "accuracy": 0.653447,
+        "base_rate": 0.551464,
+        "calibration_in_the_large": -0.11961,
+        "calibration_intercept": -0.0867,
+        "calibration_slope": 0.89178,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.221122,
+          "reliability": 0.002992,
+          "resolution": 0.029708,
+          "uncertainty": 0.247351,
+          "rel_minus_res_plus_unc": 0.220636,
+          "bin_residual": 0.000487,
+          "within_bin_variance": 0.000773,
+          "within_bin_covariance": 0.000143,
+          "ece": 0.041459
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1059,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.052667,
+          "ece_neg": 0.052667,
+          "raw_classwise_ece": 0.052667,
+          "penalized_classwise_ece": 0.052667,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "2021": {
+        "label": "season_2021",
+        "n": 1080,
+        "brier_score": 0.228069,
+        "log_loss": 0.647452,
+        "ece_10bin": 0.028202,
+        "equal_mass_ece": 0.053095,
+        "accuracy": 0.626852,
+        "base_rate": 0.543519,
+        "calibration_in_the_large": -0.06285,
+        "calibration_intercept": -0.05293,
+        "calibration_slope": 0.95475,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.228069,
+          "reliability": 0.001272,
+          "resolution": 0.020256,
+          "uncertainty": 0.248106,
+          "rel_minus_res_plus_unc": 0.229123,
+          "bin_residual": -0.001054,
+          "within_bin_variance": 0.000813,
+          "within_bin_covariance": 0.000933,
+          "ece": 0.028202
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1080,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 16,
+          "non_empty_bin_share": 0.8,
+          "ece_pos": 0.044774,
+          "ece_neg": 0.044774,
+          "raw_classwise_ece": 0.044774,
+          "penalized_classwise_ece": 0.044774,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "2022": {
+        "label": "season_2022",
+        "n": 1230,
+        "brier_score": 0.224737,
+        "log_loss": 0.641685,
+        "ece_10bin": 0.021406,
+        "equal_mass_ece": 0.048188,
+        "accuracy": 0.638211,
+        "base_rate": 0.543902,
+        "calibration_in_the_large": -0.05458,
+        "calibration_intercept": -0.04743,
+        "calibration_slope": 0.96668,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.224737,
+          "reliability": 0.000685,
+          "resolution": 0.021766,
+          "uncertainty": 0.248073,
+          "rel_minus_res_plus_unc": 0.226991,
+          "bin_residual": -0.002254,
+          "within_bin_variance": 0.000822,
+          "within_bin_covariance": 0.001538,
+          "ece": 0.021406
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1230,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 16,
+          "non_empty_bin_share": 0.8,
+          "ece_pos": 0.038928,
+          "ece_neg": 0.038928,
+          "raw_classwise_ece": 0.038928,
+          "penalized_classwise_ece": 0.038928,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "2023": {
+        "label": "season_2023",
+        "n": 1230,
+        "brier_score": 0.228626,
+        "log_loss": 0.64897,
+        "ece_10bin": 0.026518,
+        "equal_mass_ece": 0.053985,
+        "accuracy": 0.626829,
+        "base_rate": 0.580488,
+        "calibration_in_the_large": 0.10331,
+        "calibration_intercept": 0.11365,
+        "calibration_slope": 0.94865,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.228626,
+          "reliability": 0.000914,
+          "resolution": 0.015733,
+          "uncertainty": 0.243522,
+          "rel_minus_res_plus_unc": 0.228702,
+          "bin_residual": -7.6e-05,
+          "within_bin_variance": 0.000758,
+          "within_bin_covariance": 0.000417,
+          "ece": 0.026518
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1230,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 14,
+          "non_empty_bin_share": 0.7,
+          "ece_pos": 0.038941,
+          "ece_neg": 0.038941,
+          "raw_classwise_ece": 0.038941,
+          "penalized_classwise_ece": 1.0,
+          "occupancy_constraint_triggered": true,
+          "promotion_eligible": false
+        }
+      },
+      "2024": {
+        "label": "season_2024",
+        "n": 1231,
+        "brier_score": 0.212578,
+        "log_loss": 0.612914,
+        "ece_10bin": 0.034982,
+        "equal_mass_ece": 0.062615,
+        "accuracy": 0.648253,
+        "base_rate": 0.543461,
+        "calibration_in_the_large": -0.04106,
+        "calibration_intercept": -0.0775,
+        "calibration_slope": 1.18587,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.212578,
+          "reliability": 0.001564,
+          "resolution": 0.035113,
+          "uncertainty": 0.248111,
+          "rel_minus_res_plus_unc": 0.214562,
+          "bin_residual": -0.001984,
+          "within_bin_variance": 0.000778,
+          "within_bin_covariance": 0.001381,
+          "ece": 0.034982
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1231,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.053959,
+          "ece_neg": 0.053959,
+          "raw_classwise_ece": 0.053959,
+          "penalized_classwise_ece": 0.053959,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "2025": {
+        "label": "season_2025",
+        "n": 1231,
+        "brier_score": 0.210929,
+        "log_loss": 0.608927,
+        "ece_10bin": 0.027831,
+        "equal_mass_ece": 0.054489,
+        "accuracy": 0.654752,
+        "base_rate": 0.543461,
+        "calibration_in_the_large": -0.03538,
+        "calibration_intercept": -0.06723,
+        "calibration_slope": 1.17042,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.210929,
+          "reliability": 0.001336,
+          "resolution": 0.03755,
+          "uncertainty": 0.248111,
+          "rel_minus_res_plus_unc": 0.211897,
+          "bin_residual": -0.000968,
+          "within_bin_variance": 0.000808,
+          "within_bin_covariance": 0.000888,
+          "ece": 0.027831
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1231,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 17,
+          "non_empty_bin_share": 0.85,
+          "ece_pos": 0.044471,
+          "ece_neg": 0.044471,
+          "raw_classwise_ece": 0.044471,
+          "penalized_classwise_ece": 0.044471,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "2026": {
+        "label": "season_2026",
+        "n": 1231,
+        "brier_score": 0.208133,
+        "log_loss": 0.604159,
+        "ece_10bin": 0.020855,
+        "equal_mass_ece": 0.050582,
+        "accuracy": 0.670999,
+        "base_rate": 0.554833,
+        "calibration_in_the_large": 0.02515,
+        "calibration_intercept": 0.0024,
+        "calibration_slope": 1.1385,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.208133,
+          "reliability": 0.000756,
+          "resolution": 0.038223,
+          "uncertainty": 0.246993,
+          "rel_minus_res_plus_unc": 0.209526,
+          "bin_residual": -0.001394,
+          "within_bin_variance": 0.000801,
+          "within_bin_covariance": 0.001097,
+          "ece": 0.020855
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 1231,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.039747,
+          "ece_neg": 0.039747,
+          "raw_classwise_ece": 0.039747,
+          "penalized_classwise_ece": 0.039747,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      }
+    },
+    "regime_heads": {
+      "B2B": {
+        "label": "B2B",
+        "n": 2810,
+        "brier_score": 0.216775,
+        "log_loss": 0.622839,
+        "ece_10bin": 0.016272,
+        "equal_mass_ece": 0.056758,
+        "accuracy": 0.650534,
+        "base_rate": 0.558363,
+        "calibration_in_the_large": -0.02091,
+        "calibration_intercept": -0.03535,
+        "calibration_slope": 1.06279,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.216775,
+          "reliability": 0.000444,
+          "resolution": 0.029514,
+          "uncertainty": 0.246594,
+          "rel_minus_res_plus_unc": 0.217524,
+          "bin_residual": -0.000749,
+          "within_bin_variance": 0.00079,
+          "within_bin_covariance": 0.00077,
+          "ece": 0.016272
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 2810,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.031794,
+          "ece_neg": 0.031794,
+          "raw_classwise_ece": 0.031794,
+          "penalized_classwise_ece": 0.031794,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Rested": {
+        "label": "Rested",
+        "n": 6712,
+        "brier_score": 0.219467,
+        "log_loss": 0.628701,
+        "ece_10bin": 0.00746,
+        "equal_mass_ece": 0.049784,
+        "accuracy": 0.644666,
+        "base_rate": 0.556466,
+        "calibration_in_the_large": -0.01861,
+        "calibration_intercept": -0.02825,
+        "calibration_slope": 1.04323,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.219467,
+          "reliability": 0.000171,
+          "resolution": 0.025984,
+          "uncertainty": 0.246812,
+          "rel_minus_res_plus_unc": 0.220999,
+          "bin_residual": -0.001532,
+          "within_bin_variance": 0.000806,
+          "within_bin_covariance": 0.001169,
+          "ece": 0.00746
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 6712,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.019479,
+          "ece_neg": 0.019479,
+          "raw_classwise_ece": 0.019479,
+          "penalized_classwise_ece": 0.019479,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Altitude": {
+        "label": "Altitude_DEN_UTAH",
+        "n": 636,
+        "brier_score": 0.202324,
+        "log_loss": 0.593747,
+        "ece_10bin": 0.051471,
+        "equal_mass_ece": 0.065757,
+        "accuracy": 0.683962,
+        "base_rate": 0.643082,
+        "calibration_in_the_large": -0.09867,
+        "calibration_intercept": -0.10825,
+        "calibration_slope": 1.01496,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.202324,
+          "reliability": 0.006314,
+          "resolution": 0.031047,
+          "uncertainty": 0.229528,
+          "rel_minus_res_plus_unc": 0.204795,
+          "bin_residual": -0.002471,
+          "within_bin_variance": 0.000818,
+          "within_bin_covariance": 0.001644,
+          "ece": 0.051471
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 636,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 17,
+          "non_empty_bin_share": 0.85,
+          "ece_pos": 0.0637,
+          "ece_neg": 0.0637,
+          "raw_classwise_ece": 0.0637,
+          "penalized_classwise_ece": 0.0637,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Normal": {
+        "label": "Normal_Elevation",
+        "n": 8886,
+        "brier_score": 0.219843,
+        "log_loss": 0.629349,
+        "ece_10bin": 0.007437,
+        "equal_mass_ece": 0.049691,
+        "accuracy": 0.643709,
+        "base_rate": 0.550867,
+        "calibration_in_the_large": -0.01412,
+        "calibration_intercept": -0.02577,
+        "calibration_slope": 1.05867,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.219843,
+          "reliability": 0.000166,
+          "resolution": 0.026529,
+          "uncertainty": 0.247413,
+          "rel_minus_res_plus_unc": 0.221049,
+          "bin_residual": -0.001206,
+          "within_bin_variance": 0.0008,
+          "within_bin_covariance": 0.001003,
+          "ece": 0.007437
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 8886,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.017167,
+          "ece_neg": 0.017167,
+          "raw_classwise_ece": 0.017167,
+          "penalized_classwise_ece": 0.017167,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "HighSpread": {
+        "label": "HighSpread_abs_ge_8",
+        "n": 2692,
+        "brier_score": 0.175958,
+        "log_loss": 0.53414,
+        "ece_10bin": 0.020354,
+        "equal_mass_ece": 0.047437,
+        "accuracy": 0.763001,
+        "base_rate": 0.637444,
+        "calibration_in_the_large": -0.01354,
+        "calibration_intercept": -0.06879,
+        "calibration_slope": 1.09585,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.175958,
+          "reliability": 0.000811,
+          "resolution": 0.055336,
+          "uncertainty": 0.231109,
+          "rel_minus_res_plus_unc": 0.176584,
+          "bin_residual": -0.000626,
+          "within_bin_variance": 0.000747,
+          "within_bin_covariance": 0.000686,
+          "ece": 0.020354
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 2692,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.02171,
+          "ece_neg": 0.02171,
+          "raw_classwise_ece": 0.02171,
+          "penalized_classwise_ece": 0.02171,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Tight": {
+        "label": "Tight_abs_lt_8",
+        "n": 6830,
+        "brier_score": 0.235508,
+        "log_loss": 0.66356,
+        "ece_10bin": 0.007965,
+        "equal_mass_ece": 0.051797,
+        "accuracy": 0.600439,
+        "base_rate": 0.525329,
+        "calibration_in_the_large": -0.02104,
+        "calibration_intercept": -0.02101,
+        "calibration_slope": 0.99969,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.235508,
+          "reliability": 0.000164,
+          "resolution": 0.012643,
+          "uncertainty": 0.249358,
+          "rel_minus_res_plus_unc": 0.236879,
+          "bin_residual": -0.001371,
+          "within_bin_variance": 0.000771,
+          "within_bin_covariance": 0.001071,
+          "ece": 0.007965
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 6830,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 15,
+          "non_empty_bin_share": 0.75,
+          "ece_pos": 0.019375,
+          "ece_neg": 0.019375,
+          "raw_classwise_ece": 0.019375,
+          "penalized_classwise_ece": 1.0,
+          "occupancy_constraint_triggered": true,
+          "promotion_eligible": false
+        }
+      }
+    },
+    "walsh_joshi_two_branch_gate": {
+      "paper_reference": {
+        "citation": "Walsh & Joshi (2024), arXiv:2303.06021v4 [cs.LG]",
+        "nba_2018_19_calibration_avg_roi_pct": 34.69,
+        "nba_2018_19_accuracy_avg_roi_pct": -35.17,
+        "nba_2018_19_calibration_eighth_kelly_roi_pct": 36.93,
+        "nba_2018_19_accuracy_eighth_kelly_roi_pct": -75.9,
+        "anti_gaming_min_nonempty_bin_share": 0.8,
+        "accuracy_alone_never_promotes": true
+      },
+      "strict_causal_temporal_split": {
+        "initial_train_seasons": [
+          2023,
+          2024
+        ],
+        "validation_and_ks_screen_season": 2025,
+        "oos_weekly_walk_forward_season": 2026,
+        "max_init_train_ts_lt_min_val_ts": true,
+        "max_val_ts_lt_min_oos_ts": true
+      },
+      "ks_covariate_shift_screen_1pct": {
+        "alpha": 0.01,
+        "n_train": 7060,
+        "n_val": 1231,
+        "dropped_features": [
+          "net_rtg_diff",
+          "margin_l10_diff"
+        ],
+        "retained_active_features": [
+          "off_def_diff",
+          "pace_diff",
+          "efg_diff_pct",
+          "tov_orb_diff_pct",
+          "win_pct_diff_10x",
+          "fatigue_adj_pts",
+          "b2b_diff",
+          "altitude_edge"
+        ],
+        "per_feature": {
+          "net_rtg_diff": {
+            "ks_stat": 0.063121,
+            "p_value": 0.000447,
+            "shifted_at_1pct": true
+          },
+          "off_def_diff": {
+            "ks_stat": 0.023485,
+            "p_value": 0.600074,
+            "shifted_at_1pct": false
+          },
+          "pace_diff": {
+            "ks_stat": 0.041257,
+            "p_value": 0.054637,
+            "shifted_at_1pct": false
+          },
+          "efg_diff_pct": {
+            "ks_stat": 0.049681,
+            "p_value": 0.010886,
+            "shifted_at_1pct": false
+          },
+          "tov_orb_diff_pct": {
+            "ks_stat": 0.043157,
+            "p_value": 0.038978,
+            "shifted_at_1pct": false
+          },
+          "margin_l10_diff": {
+            "ks_stat": 0.055409,
+            "p_value": 0.003065,
+            "shifted_at_1pct": true
+          },
+          "win_pct_diff_10x": {
+            "ks_stat": 0.03848,
+            "p_value": 0.087109,
+            "shifted_at_1pct": false
+          },
+          "fatigue_adj_pts": {
+            "ks_stat": 0.027343,
+            "p_value": 0.405176,
+            "shifted_at_1pct": false
+          },
+          "b2b_diff": {
+            "ks_stat": 0.02147,
+            "p_value": 0.709769,
+            "shifted_at_1pct": false
+          },
+          "altitude_edge": {
+            "ks_stat": 0.000376,
+            "p_value": 1.0,
+            "shifted_at_1pct": false
+          }
+        }
+      },
+      "candidate_lambda_grid_validation": [
+        {
+          "lambda": 0.05,
+          "val_penalized_classwise_ece": 0.037334,
+          "val_raw_classwise_ece": 0.037334,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.648253,
+          "val_brier": 0.21359
+        },
+        {
+          "lambda": 0.25,
+          "val_penalized_classwise_ece": 0.037339,
+          "val_raw_classwise_ece": 0.037339,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.648253,
+          "val_brier": 0.213591
+        },
+        {
+          "lambda": 1.0,
+          "val_penalized_classwise_ece": 0.036545,
+          "val_raw_classwise_ece": 0.036545,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.649066,
+          "val_brier": 0.213593
+        },
+        {
+          "lambda": 5.0,
+          "val_penalized_classwise_ece": 0.036371,
+          "val_raw_classwise_ece": 0.036371,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.649066,
+          "val_brier": 0.213608
+        },
+        {
+          "lambda": 20.0,
+          "val_penalized_classwise_ece": 0.036932,
+          "val_raw_classwise_ece": 0.036932,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.648253,
+          "val_brier": 0.213664
+        },
+        {
+          "lambda": 40.0,
+          "val_penalized_classwise_ece": 0.036749,
+          "val_raw_classwise_ece": 0.036749,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.648253,
+          "val_brier": 0.213742
+        },
+        {
+          "lambda": 80.0,
+          "val_penalized_classwise_ece": 0.03328,
+          "val_raw_classwise_ece": 0.03328,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.649066,
+          "val_brier": 0.213907
+        },
+        {
+          "lambda": 160.0,
+          "val_penalized_classwise_ece": 0.042317,
+          "val_raw_classwise_ece": 0.042317,
+          "val_non_empty_bin_share": 0.85,
+          "val_occupancy_constraint_triggered": false,
+          "val_accuracy": 0.654752,
+          "val_brier": 0.214265
+        }
+      ],
+      "calibration_branch": {
+        "selection_metric": "min_penalized_classwise_ece_20bin",
+        "selected_lambda": 80.0,
+        "val_penalized_classwise_ece": 0.03328,
+        "val_accuracy": 0.649066,
+        "oos_brier": 0.210174,
+        "oos_accuracy": 0.67831,
+        "oos_classwise_ece_and_occupancy": {
+          "n_samples": 1231,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 17,
+          "non_empty_bin_share": 0.85,
+          "ece_pos": 0.041006,
+          "ece_neg": 0.041006,
+          "raw_classwise_ece": 0.041006,
+          "penalized_classwise_ece": 0.041006,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        },
+        "occupancy_constraint_triggered": false,
+        "fixed_100_stake_roi_pct": 34.0026,
+        "eighth_kelly_roi_pct": 4011182701.3449,
+        "oos_betting_simulation": {
+          "n_oos_games": 1231,
+          "n_value_bets": 1182,
+          "bet_share": 0.960195,
+          "win_rate_on_bets": 0.682741,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 50191.02,
+          "fixed_100_stake_roi_pct": 34.0026,
+          "eighth_kelly_final_bankroll_usd": 401118280134.49,
+          "eighth_kelly_roi_pct": 4011182701.3449
+        },
+        "oos_betting_unrestricted_closing_ml_diagnostic": {
+          "n_oos_games": 1231,
+          "n_value_bets": 1182,
+          "bet_share": 0.960195,
+          "win_rate_on_bets": 0.682741,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 50191.02,
+          "fixed_100_stake_roi_pct": 34.0026,
+          "eighth_kelly_final_bankroll_usd": 401118280134.49,
+          "eighth_kelly_roi_pct": 4011182701.3449
+        }
+      },
+      "accuracy_branch": {
+        "selection_metric": "max_0_1_classification_accuracy",
+        "selected_lambda": 160.0,
+        "val_penalized_classwise_ece": 0.042317,
+        "val_accuracy": 0.654752,
+        "oos_brier": 0.210532,
+        "oos_accuracy": 0.675061,
+        "oos_classwise_ece_and_occupancy": {
+          "n_samples": 1231,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 17,
+          "non_empty_bin_share": 0.85,
+          "ece_pos": 0.049421,
+          "ece_neg": 0.049421,
+          "raw_classwise_ece": 0.049421,
+          "penalized_classwise_ece": 0.049421,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        },
+        "occupancy_constraint_triggered": false,
+        "fixed_100_stake_roi_pct": 34.236,
+        "eighth_kelly_roi_pct": 2304402331.4884,
+        "oos_betting_simulation": {
+          "n_oos_games": 1231,
+          "n_value_bets": 1179,
+          "bet_share": 0.957758,
+          "win_rate_on_bets": 0.68363,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 50364.22,
+          "fixed_100_stake_roi_pct": 34.236,
+          "eighth_kelly_final_bankroll_usd": 230440243148.84,
+          "eighth_kelly_roi_pct": 2304402331.4884
+        },
+        "oos_betting_unrestricted_closing_ml_diagnostic": {
+          "n_oos_games": 1231,
+          "n_value_bets": 1179,
+          "bet_share": 0.957758,
+          "win_rate_on_bets": 0.68363,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 50364.22,
+          "fixed_100_stake_roi_pct": 34.236,
+          "eighth_kelly_final_bankroll_usd": 230440243148.84,
+          "eighth_kelly_roi_pct": 2304402331.4884
+        }
+      },
+      "two_branch_gate_pass": true
+    },
+    "external_calibration_bar_reference": {
+      "ref_id": "prx1903",
+      "brier_benchmark": 0.2045,
+      "log_loss_benchmark": 0.5943,
+      "observed_walkforward_brier": 0.218673,
+      "observed_walkforward_log_loss": 0.626971,
+      "note": "Model-only (zero closing market odds) Brier/LogLoss logged honestly against prx1903 benchmark."
+    }
+  },
+  "prop_calibration": {
+    "n_oos_props": 990390,
+    "n_oos_player_games": 198078,
+    "markets": [
+      "PTS",
+      "REB",
+      "AST",
+      "3PM",
+      "PRA"
+    ],
+    "minutes_hurdle": {
+      "n_player_games": 198078,
+      "mae_minutes": 4.8139,
+      "rmse_minutes": 6.2774,
+      "starter_mae_minutes": 4.5976,
+      "bench_mae_minutes": 5.0126
+    },
+    "aggregate_raw": {
+      "label": "nba_props_all_5_markets_raw",
+      "n": 990390,
+      "brier_score": 0.24063,
+      "log_loss": 0.674095,
+      "ece_10bin": 0.038594,
+      "equal_mass_ece": 0.067296,
+      "accuracy": 0.578353,
+      "base_rate": 0.43633,
+      "calibration_in_the_large": 0.16307,
+      "calibration_intercept": 0.07055,
+      "calibration_slope": 0.77106,
+      "murphy_decomposition": {
+        "ece_protocol": {
+          "scheme": "equal_width",
+          "bin_count": 10,
+          "estimator_version": "frozen_v1_reddi_12_9"
+        },
+        "brier_score": 0.24063,
+        "reliability": 0.002139,
+        "resolution": 0.007173,
+        "uncertainty": 0.245946,
+        "rel_minus_res_plus_unc": 0.240913,
+        "bin_residual": -0.000283,
+        "within_bin_variance": 0.000744,
+        "within_bin_covariance": 0.000513,
+        "ece": 0.038594
+      },
+      "walsh_joshi_occupancy": {
+        "n_samples": 990390,
+        "n_bins": 20,
+        "min_nonempty_bin_share": 0.8,
+        "non_empty_bins": 20,
+        "non_empty_bin_share": 1.0,
+        "ece_pos": 0.038952,
+        "ece_neg": 0.038952,
+        "raw_classwise_ece": 0.038952,
+        "penalized_classwise_ece": 0.038952,
+        "occupancy_constraint_triggered": false,
+        "promotion_eligible": true
+      }
+    },
+    "aggregate_recalibrated": {
+      "label": "nba_props_all_5_markets_recalibrated",
+      "n": 990390,
+      "brier_score": 0.238425,
+      "log_loss": 0.668759,
+      "ece_10bin": 0.010741,
+      "equal_mass_ece": 0.05762,
+      "accuracy": 0.578881,
+      "base_rate": 0.43633,
+      "calibration_in_the_large": 0.01843,
+      "calibration_intercept": 0.00162,
+      "calibration_slope": 0.9341,
+      "murphy_decomposition": {
+        "ece_protocol": {
+          "scheme": "equal_width",
+          "bin_count": 10,
+          "estimator_version": "frozen_v1_reddi_12_9"
+        },
+        "brier_score": 0.238425,
+        "reliability": 0.000333,
+        "resolution": 0.007273,
+        "uncertainty": 0.245946,
+        "rel_minus_res_plus_unc": 0.239006,
+        "bin_residual": -0.000581,
+        "within_bin_variance": 0.000688,
+        "within_bin_covariance": 0.000634,
+        "ece": 0.010741
+      },
+      "walsh_joshi_occupancy": {
+        "n_samples": 990390,
+        "n_bins": 20,
+        "min_nonempty_bin_share": 0.8,
+        "non_empty_bins": 19,
+        "non_empty_bin_share": 0.95,
+        "ece_pos": 0.010815,
+        "ece_neg": 0.010815,
+        "raw_classwise_ece": 0.010815,
+        "penalized_classwise_ece": 0.010815,
+        "occupancy_constraint_triggered": false,
+        "promotion_eligible": true
+      }
+    },
+    "aggregate_conformal_90_coverage": 0.90516,
+    "aggregate_diebold_pit": {
+      "n_obs": 990390,
+      "bins_outside_95_ci": 10,
+      "iid_independence_holds": false
+    },
+    "per_market": {
+      "PTS": {
+        "n_oos": 198078,
+        "nba_02_dimensional_law_applied": true,
+        "line_source": "causal_pre_game_trailing_ewma_half_point",
+        "trap_blocker_1_selectivity": {
+          "selectivity_tier": "PRIMARY_ALPHA",
+          "bettingpros_33661_roi_pct": 2.5,
+          "bettingpros_sample_n": 4457,
+          "priority_rank": 2
+        },
+        "raw_metrics": {
+          "label": "PTS_raw",
+          "n": 198078,
+          "brier_score": 0.251344,
+          "log_loss": 0.697612,
+          "ece_10bin": 0.058283,
+          "equal_mass_ece": 0.080133,
+          "accuracy": 0.550021,
+          "base_rate": 0.457678,
+          "calibration_in_the_large": 0.24125,
+          "calibration_intercept": 0.02147,
+          "calibration_slope": 0.45981,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.251344,
+            "reliability": 0.004875,
+            "resolution": 0.001773,
+            "uncertainty": 0.248209,
+            "rel_minus_res_plus_unc": 0.25131,
+            "bin_residual": 3.4e-05,
+            "within_bin_variance": 0.00074,
+            "within_bin_covariance": 0.000353,
+            "ece": 0.058283
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 20,
+            "non_empty_bin_share": 1.0,
+            "ece_pos": 0.058457,
+            "ece_neg": 0.058457,
+            "raw_classwise_ece": 0.058457,
+            "penalized_classwise_ece": 0.058457,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "recalibrated_metrics": {
+          "label": "PTS_recalibrated",
+          "n": 198078,
+          "brier_score": 0.247174,
+          "log_loss": 0.687694,
+          "ece_10bin": 0.010043,
+          "equal_mass_ece": 0.060435,
+          "accuracy": 0.550122,
+          "base_rate": 0.457678,
+          "calibration_in_the_large": 0.026,
+          "calibration_intercept": -0.0364,
+          "calibration_slope": 0.67726,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.247174,
+            "reliability": 0.000532,
+            "resolution": 0.001008,
+            "uncertainty": 0.248209,
+            "rel_minus_res_plus_unc": 0.247733,
+            "bin_residual": -0.000559,
+            "within_bin_variance": 0.000591,
+            "within_bin_covariance": 0.000575,
+            "ece": 0.010043
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 18,
+            "non_empty_bin_share": 0.9,
+            "ece_pos": 0.010045,
+            "ece_neg": 0.010045,
+            "raw_classwise_ece": 0.010045,
+            "penalized_classwise_ece": 0.010045,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "conformal_90_coverage": 0.90738,
+        "conformal_90_halfwidth_2026": 10.1734,
+        "christoffersen_lr_test_2020_2026": {
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.9064,
+          "n_obs": 5000,
+          "transition_counts": {
+            "n00": 47,
+            "n01": 421,
+            "n10": 421,
+            "n11": 4110
+          },
+          "lr_uc": 2.32016,
+          "p_uc": 0.12771,
+          "lr_ind": 0.27678,
+          "p_ind": 0.59882,
+          "lr_cc": 2.59695,
+          "p_cc": 0.27295,
+          "conditional_coverage_pass": true
+        },
+        "diebold_pit_raw": {
+          "bins_outside_95_ci": 10,
+          "iid_independence_holds": false
+        },
+        "diebold_pit_recalibrated_2026": {
+          "bins_outside_95_ci": 3,
+          "iid_independence_holds": true
+        },
+        "publish_official_picks_allowed": false
+      },
+      "REB": {
+        "n_oos": 198078,
+        "nba_02_dimensional_law_applied": true,
+        "line_source": "causal_pre_game_trailing_ewma_half_point",
+        "trap_blocker_1_selectivity": {
+          "selectivity_tier": "PRIMARY_ALPHA",
+          "bettingpros_33661_roi_pct": 3.84,
+          "bettingpros_sample_n": 3393,
+          "priority_rank": 1
+        },
+        "raw_metrics": {
+          "label": "REB_raw",
+          "n": 198078,
+          "brier_score": 0.246622,
+          "log_loss": 0.687315,
+          "ece_10bin": 0.034439,
+          "equal_mass_ece": 0.066993,
+          "accuracy": 0.563273,
+          "base_rate": 0.455008,
+          "calibration_in_the_large": 0.14097,
+          "calibration_intercept": 0.01441,
+          "calibration_slope": 0.59898,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.246622,
+            "reliability": 0.002259,
+            "resolution": 0.003445,
+            "uncertainty": 0.247976,
+            "rel_minus_res_plus_unc": 0.24679,
+            "bin_residual": -0.000168,
+            "within_bin_variance": 0.000757,
+            "within_bin_covariance": 0.000463,
+            "ece": 0.034439
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 18,
+            "non_empty_bin_share": 0.9,
+            "ece_pos": 0.034518,
+            "ece_neg": 0.034518,
+            "raw_classwise_ece": 0.034518,
+            "penalized_classwise_ece": 0.034518,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "recalibrated_metrics": {
+          "label": "REB_recalibrated",
+          "n": 198078,
+          "brier_score": 0.244883,
+          "log_loss": 0.682994,
+          "ece_10bin": 0.011909,
+          "equal_mass_ece": 0.056777,
+          "accuracy": 0.563531,
+          "base_rate": 0.455008,
+          "calibration_in_the_large": 0.01293,
+          "calibration_intercept": -0.01087,
+          "calibration_slope": 0.87436,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.244883,
+            "reliability": 0.000361,
+            "resolution": 0.002888,
+            "uncertainty": 0.247976,
+            "rel_minus_res_plus_unc": 0.245449,
+            "bin_residual": -0.000566,
+            "within_bin_variance": 0.000668,
+            "within_bin_covariance": 0.000617,
+            "ece": 0.011909
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 16,
+            "non_empty_bin_share": 0.8,
+            "ece_pos": 0.011909,
+            "ece_neg": 0.011909,
+            "raw_classwise_ece": 0.011909,
+            "penalized_classwise_ece": 0.011909,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "conformal_90_coverage": 0.90351,
+        "conformal_90_halfwidth_2026": 4.2375,
+        "christoffersen_lr_test_2020_2026": {
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.9056,
+          "n_obs": 5000,
+          "transition_counts": {
+            "n00": 27,
+            "n01": 445,
+            "n10": 445,
+            "n11": 4082
+          },
+          "lr_uc": 1.77198,
+          "p_uc": 0.18314,
+          "lr_ind": 9.57026,
+          "p_ind": 0.00198,
+          "lr_cc": 11.34224,
+          "p_cc": 0.00344,
+          "conditional_coverage_pass": false
+        },
+        "diebold_pit_raw": {
+          "bins_outside_95_ci": 10,
+          "iid_independence_holds": false
+        },
+        "diebold_pit_recalibrated_2026": {
+          "bins_outside_95_ci": 2,
+          "iid_independence_holds": true
+        },
+        "publish_official_picks_allowed": false
+      },
+      "AST": {
+        "n_oos": 198078,
+        "nba_02_dimensional_law_applied": true,
+        "line_source": "causal_pre_game_trailing_ewma_half_point",
+        "trap_blocker_1_selectivity": {
+          "selectivity_tier": "SECONDARY_MONITOR",
+          "bettingpros_33661_roi_pct": null,
+          "bettingpros_sample_n": null,
+          "priority_rank": 3
+        },
+        "raw_metrics": {
+          "label": "AST_raw",
+          "n": 198078,
+          "brier_score": 0.241879,
+          "log_loss": 0.677725,
+          "ece_10bin": 0.034078,
+          "equal_mass_ece": 0.065233,
+          "accuracy": 0.581049,
+          "base_rate": 0.43755,
+          "calibration_in_the_large": 0.13658,
+          "calibration_intercept": 0.01545,
+          "calibration_slope": 0.67748,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.241879,
+            "reliability": 0.00195,
+            "resolution": 0.005727,
+            "uncertainty": 0.2461,
+            "rel_minus_res_plus_unc": 0.242323,
+            "bin_residual": -0.000444,
+            "within_bin_variance": 0.000768,
+            "within_bin_covariance": 0.000606,
+            "ece": 0.034078
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 18,
+            "non_empty_bin_share": 0.9,
+            "ece_pos": 0.03408,
+            "ece_neg": 0.03408,
+            "raw_classwise_ece": 0.03408,
+            "penalized_classwise_ece": 0.03408,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "recalibrated_metrics": {
+          "label": "AST_recalibrated",
+          "n": 198078,
+          "brier_score": 0.240317,
+          "log_loss": 0.673639,
+          "ece_10bin": 0.005288,
+          "equal_mass_ece": 0.056129,
+          "accuracy": 0.581483,
+          "base_rate": 0.43755,
+          "calibration_in_the_large": 0.01705,
+          "calibration_intercept": -0.00591,
+          "calibration_slope": 0.91139,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.240317,
+            "reliability": 0.000209,
+            "resolution": 0.005249,
+            "uncertainty": 0.2461,
+            "rel_minus_res_plus_unc": 0.24106,
+            "bin_residual": -0.000742,
+            "within_bin_variance": 0.000723,
+            "within_bin_covariance": 0.000733,
+            "ece": 0.005288
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 17,
+            "non_empty_bin_share": 0.85,
+            "ece_pos": 0.009283,
+            "ece_neg": 0.009283,
+            "raw_classwise_ece": 0.009283,
+            "penalized_classwise_ece": 0.009283,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "conformal_90_coverage": 0.90334,
+        "conformal_90_halfwidth_2026": 3.0199,
+        "christoffersen_lr_test_2020_2026": {
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.906,
+          "n_obs": 5000,
+          "transition_counts": {
+            "n00": 40,
+            "n01": 430,
+            "n10": 430,
+            "n11": 4099
+          },
+          "lr_uc": 2.03668,
+          "p_uc": 0.15354,
+          "lr_ind": 0.49668,
+          "p_ind": 0.48096,
+          "lr_cc": 2.53335,
+          "p_cc": 0.28177,
+          "conditional_coverage_pass": true
+        },
+        "diebold_pit_raw": {
+          "bins_outside_95_ci": 10,
+          "iid_independence_holds": false
+        },
+        "diebold_pit_recalibrated_2026": {
+          "bins_outside_95_ci": 1,
+          "iid_independence_holds": true
+        },
+        "publish_official_picks_allowed": false
+      },
+      "3PM": {
+        "n_oos": 198078,
+        "nba_02_dimensional_law_applied": true,
+        "line_source": "causal_pre_game_trailing_ewma_half_point",
+        "trap_blocker_1_selectivity": {
+          "selectivity_tier": "SECONDARY_MONITOR",
+          "bettingpros_33661_roi_pct": null,
+          "bettingpros_sample_n": null,
+          "priority_rank": 4
+        },
+        "raw_metrics": {
+          "label": "3PM_raw",
+          "n": 198078,
+          "brier_score": 0.213091,
+          "log_loss": 0.613019,
+          "ece_10bin": 0.032249,
+          "equal_mass_ece": 0.061986,
+          "accuracy": 0.649441,
+          "base_rate": 0.363458,
+          "calibration_in_the_large": 0.04582,
+          "calibration_intercept": 0.08239,
+          "calibration_slope": 1.06608,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.213091,
+            "reliability": 0.001346,
+            "resolution": 0.019205,
+            "uncertainty": 0.231356,
+            "rel_minus_res_plus_unc": 0.213497,
+            "bin_residual": -0.000406,
+            "within_bin_variance": 0.000683,
+            "within_bin_covariance": 0.000544,
+            "ece": 0.032249
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 18,
+            "non_empty_bin_share": 0.9,
+            "ece_pos": 0.032457,
+            "ece_neg": 0.032457,
+            "raw_classwise_ece": 0.032457,
+            "penalized_classwise_ece": 0.032457,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "recalibrated_metrics": {
+          "label": "3PM_recalibrated",
+          "n": 198078,
+          "brier_score": 0.21304,
+          "log_loss": 0.612774,
+          "ece_10bin": 0.029546,
+          "equal_mass_ece": 0.060949,
+          "accuracy": 0.649184,
+          "base_rate": 0.363458,
+          "calibration_in_the_large": 0.00644,
+          "calibration_intercept": -0.00278,
+          "calibration_slope": 0.98192,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.21304,
+            "reliability": 0.001234,
+            "resolution": 0.019157,
+            "uncertainty": 0.231356,
+            "rel_minus_res_plus_unc": 0.213434,
+            "bin_residual": -0.000394,
+            "within_bin_variance": 0.000693,
+            "within_bin_covariance": 0.000543,
+            "ece": 0.029546
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 19,
+            "non_empty_bin_share": 0.95,
+            "ece_pos": 0.029546,
+            "ece_neg": 0.029546,
+            "raw_classwise_ece": 0.029546,
+            "penalized_classwise_ece": 0.029546,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "conformal_90_coverage": 0.90286,
+        "conformal_90_halfwidth_2026": 2.0763,
+        "christoffersen_lr_test_2020_2026": {
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.893,
+          "n_obs": 5000,
+          "transition_counts": {
+            "n00": 52,
+            "n01": 483,
+            "n10": 483,
+            "n11": 3981
+          },
+          "lr_uc": 2.66768,
+          "p_uc": 0.1024,
+          "lr_ind": 0.62024,
+          "p_ind": 0.43096,
+          "lr_cc": 3.28792,
+          "p_cc": 0.19321,
+          "conditional_coverage_pass": true
+        },
+        "diebold_pit_raw": {
+          "bins_outside_95_ci": 7,
+          "iid_independence_holds": true
+        },
+        "diebold_pit_recalibrated_2026": {
+          "bins_outside_95_ci": 1,
+          "iid_independence_holds": false
+        },
+        "publish_official_picks_allowed": false
+      },
+      "PRA": {
+        "n_oos": 198078,
+        "nba_02_dimensional_law_applied": true,
+        "line_source": "causal_pre_game_trailing_ewma_half_point",
+        "trap_blocker_1_selectivity": {
+          "selectivity_tier": "SECONDARY_MONITOR",
+          "bettingpros_33661_roi_pct": null,
+          "bettingpros_sample_n": null,
+          "priority_rank": 5
+        },
+        "raw_metrics": {
+          "label": "PRA_raw",
+          "n": 198078,
+          "brier_score": 0.250215,
+          "log_loss": 0.694805,
+          "ece_10bin": 0.056967,
+          "equal_mass_ece": 0.076893,
+          "accuracy": 0.547981,
+          "base_rate": 0.467957,
+          "calibration_in_the_large": 0.23887,
+          "calibration_intercept": 0.08715,
+          "calibration_slope": 0.58227,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.250215,
+            "reliability": 0.00427,
+            "resolution": 0.002749,
+            "uncertainty": 0.248973,
+            "rel_minus_res_plus_unc": 0.250494,
+            "bin_residual": -0.00028,
+            "within_bin_variance": 0.000744,
+            "within_bin_covariance": 0.000512,
+            "ece": 0.056967
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 19,
+            "non_empty_bin_share": 0.95,
+            "ece_pos": 0.056967,
+            "ece_neg": 0.056967,
+            "raw_classwise_ece": 0.056967,
+            "penalized_classwise_ece": 0.056967,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "recalibrated_metrics": {
+          "label": "PRA_recalibrated",
+          "n": 198078,
+          "brier_score": 0.24671,
+          "log_loss": 0.686697,
+          "ece_10bin": 0.0099,
+          "equal_mass_ece": 0.058689,
+          "accuracy": 0.550086,
+          "base_rate": 0.467957,
+          "calibration_in_the_large": 0.02802,
+          "calibration_intercept": -0.00196,
+          "calibration_slope": 0.8047,
+          "murphy_decomposition": {
+            "ece_protocol": {
+              "scheme": "equal_width",
+              "bin_count": 10,
+              "estimator_version": "frozen_v1_reddi_12_9"
+            },
+            "brier_score": 0.24671,
+            "reliability": 0.000443,
+            "resolution": 0.002077,
+            "uncertainty": 0.248973,
+            "rel_minus_res_plus_unc": 0.24734,
+            "bin_residual": -0.00063,
+            "within_bin_variance": 0.00064,
+            "within_bin_covariance": 0.000635,
+            "ece": 0.0099
+          },
+          "walsh_joshi_occupancy": {
+            "n_samples": 198078,
+            "n_bins": 20,
+            "min_nonempty_bin_share": 0.8,
+            "non_empty_bins": 19,
+            "non_empty_bin_share": 0.95,
+            "ece_pos": 0.009909,
+            "ece_neg": 0.009909,
+            "raw_classwise_ece": 0.009909,
+            "penalized_classwise_ece": 0.009909,
+            "occupancy_constraint_triggered": false,
+            "promotion_eligible": true
+          }
+        },
+        "conformal_90_coverage": 0.90872,
+        "conformal_90_halfwidth_2026": 13.3206,
+        "christoffersen_lr_test_2020_2026": {
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.906,
+          "n_obs": 5000,
+          "transition_counts": {
+            "n00": 47,
+            "n01": 423,
+            "n10": 423,
+            "n11": 4106
+          },
+          "lr_uc": 2.03668,
+          "p_uc": 0.15354,
+          "lr_ind": 0.21429,
+          "p_ind": 0.64343,
+          "lr_cc": 2.25096,
+          "p_cc": 0.3245,
+          "conditional_coverage_pass": true
+        },
+        "diebold_pit_raw": {
+          "bins_outside_95_ci": 10,
+          "iid_independence_holds": false
+        },
+        "diebold_pit_recalibrated_2026": {
+          "bins_outside_95_ci": 2,
+          "iid_independence_holds": false
+        },
+        "publish_official_picks_allowed": false
+      }
+    },
+    "regime_heads": {
+      "Starter": {
+        "label": "Starter",
+        "n": 474220,
+        "brier_score": 0.243997,
+        "log_loss": 0.68015,
+        "ece_10bin": 0.029276,
+        "equal_mass_ece": 0.063232,
+        "accuracy": 0.547377,
+        "base_rate": 0.485477,
+        "calibration_in_the_large": 0.1005,
+        "calibration_intercept": 0.10187,
+        "calibration_slope": 1.00929,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.243997,
+          "reliability": 0.001205,
+          "resolution": 0.006549,
+          "uncertainty": 0.249789,
+          "rel_minus_res_plus_unc": 0.244444,
+          "bin_residual": -0.000447,
+          "within_bin_variance": 0.000628,
+          "within_bin_covariance": 0.000538,
+          "ece": 0.029276
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 474220,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.029276,
+          "ece_neg": 0.029276,
+          "raw_classwise_ece": 0.029276,
+          "penalized_classwise_ece": 0.029276,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Bench": {
+        "label": "Bench",
+        "n": 516170,
+        "brier_score": 0.233305,
+        "log_loss": 0.658294,
+        "ece_10bin": 0.024656,
+        "equal_mass_ece": 0.059585,
+        "accuracy": 0.607825,
+        "base_rate": 0.391177,
+        "calibration_in_the_large": -0.06086,
+        "calibration_intercept": -0.14242,
+        "calibration_slope": 0.77312,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.233305,
+          "reliability": 0.000882,
+          "resolution": 0.005429,
+          "uncertainty": 0.238158,
+          "rel_minus_res_plus_unc": 0.233611,
+          "bin_residual": -0.000306,
+          "within_bin_variance": 0.000692,
+          "within_bin_covariance": 0.000499,
+          "ece": 0.024656
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 516170,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 17,
+          "non_empty_bin_share": 0.85,
+          "ece_pos": 0.026853,
+          "ece_neg": 0.026853,
+          "raw_classwise_ece": 0.026853,
+          "penalized_classwise_ece": 0.026853,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "B2B": {
+        "label": "B2B",
+        "n": 167545,
+        "brier_score": 0.241622,
+        "log_loss": 0.675688,
+        "ece_10bin": 0.031093,
+        "equal_mass_ece": 0.062304,
+        "accuracy": 0.568235,
+        "base_rate": 0.451144,
+        "calibration_in_the_large": 0.12994,
+        "calibration_intercept": 0.08793,
+        "calibration_slope": 0.86404,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.241622,
+          "reliability": 0.001426,
+          "resolution": 0.007002,
+          "uncertainty": 0.247613,
+          "rel_minus_res_plus_unc": 0.242038,
+          "bin_residual": -0.000415,
+          "within_bin_variance": 0.000688,
+          "within_bin_covariance": 0.000552,
+          "ece": 0.031093
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 167545,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 19,
+          "non_empty_bin_share": 0.95,
+          "ece_pos": 0.031824,
+          "ece_neg": 0.031824,
+          "raw_classwise_ece": 0.031824,
+          "penalized_classwise_ece": 0.031824,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Rested": {
+        "label": "Rested",
+        "n": 822845,
+        "brier_score": 0.237774,
+        "log_loss": 0.667349,
+        "ece_10bin": 0.011014,
+        "equal_mass_ece": 0.056895,
+        "accuracy": 0.581049,
+        "base_rate": 0.433314,
+        "calibration_in_the_large": -0.00425,
+        "calibration_intercept": -0.01423,
+        "calibration_slope": 0.95912,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.237774,
+          "reliability": 0.000276,
+          "resolution": 0.00742,
+          "uncertainty": 0.245553,
+          "rel_minus_res_plus_unc": 0.238409,
+          "bin_residual": -0.000635,
+          "within_bin_variance": 0.000686,
+          "within_bin_covariance": 0.000661,
+          "ece": 0.011014
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 822845,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 19,
+          "non_empty_bin_share": 0.95,
+          "ece_pos": 0.011014,
+          "ece_neg": 0.011014,
+          "raw_classwise_ece": 0.011014,
+          "penalized_classwise_ece": 0.011014,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Altitude": {
+        "label": "Altitude_DEN_UTAH",
+        "n": 67145,
+        "brier_score": 0.238836,
+        "log_loss": 0.669643,
+        "ece_10bin": 0.013069,
+        "equal_mass_ece": 0.058402,
+        "accuracy": 0.577958,
+        "base_rate": 0.438395,
+        "calibration_in_the_large": 0.04081,
+        "calibration_intercept": 0.01885,
+        "calibration_slope": 0.91853,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.238836,
+          "reliability": 0.000401,
+          "resolution": 0.007282,
+          "uncertainty": 0.246205,
+          "rel_minus_res_plus_unc": 0.239324,
+          "bin_residual": -0.000488,
+          "within_bin_variance": 0.000692,
+          "within_bin_covariance": 0.00059,
+          "ece": 0.013069
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 67145,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.014174,
+          "ece_neg": 0.014174,
+          "raw_classwise_ece": 0.014174,
+          "penalized_classwise_ece": 0.014174,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Normal": {
+        "label": "Normal_Elevation",
+        "n": 923245,
+        "brier_score": 0.238395,
+        "log_loss": 0.668695,
+        "ece_10bin": 0.010753,
+        "equal_mass_ece": 0.057971,
+        "accuracy": 0.578948,
+        "base_rate": 0.43618,
+        "calibration_in_the_large": 0.0168,
+        "calibration_intercept": 0.0004,
+        "calibration_slope": 0.93543,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.238395,
+          "reliability": 0.000332,
+          "resolution": 0.007276,
+          "uncertainty": 0.245927,
+          "rel_minus_res_plus_unc": 0.238983,
+          "bin_residual": -0.000588,
+          "within_bin_variance": 0.000687,
+          "within_bin_covariance": 0.000638,
+          "ece": 0.010753
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 923245,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 19,
+          "non_empty_bin_share": 0.95,
+          "ece_pos": 0.010843,
+          "ece_neg": 0.010843,
+          "raw_classwise_ece": 0.010843,
+          "penalized_classwise_ece": 0.010843,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "HighSpread": {
+        "label": "HighSpread_abs_ge_8",
+        "n": 282465,
+        "brier_score": 0.2397,
+        "log_loss": 0.671475,
+        "ece_10bin": 0.015585,
+        "equal_mass_ece": 0.058175,
+        "accuracy": 0.574075,
+        "base_rate": 0.442157,
+        "calibration_in_the_large": 0.05443,
+        "calibration_intercept": 0.03014,
+        "calibration_slope": 0.90976,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.2397,
+          "reliability": 0.000511,
+          "resolution": 0.007002,
+          "uncertainty": 0.246654,
+          "rel_minus_res_plus_unc": 0.240163,
+          "bin_residual": -0.000463,
+          "within_bin_variance": 0.000685,
+          "within_bin_covariance": 0.000574,
+          "ece": 0.015585
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 282465,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 19,
+          "non_empty_bin_share": 0.95,
+          "ece_pos": 0.015702,
+          "ece_neg": 0.015702,
+          "raw_classwise_ece": 0.015702,
+          "penalized_classwise_ece": 0.015702,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      },
+      "Tight": {
+        "label": "Tight_abs_lt_8",
+        "n": 707925,
+        "brier_score": 0.237916,
+        "log_loss": 0.667676,
+        "ece_10bin": 0.011492,
+        "equal_mass_ece": 0.057265,
+        "accuracy": 0.580799,
+        "base_rate": 0.434005,
+        "calibration_in_the_large": 0.00404,
+        "calibration_intercept": -0.00955,
+        "calibration_slope": 0.94553,
+        "murphy_decomposition": {
+          "ece_protocol": {
+            "scheme": "equal_width",
+            "bin_count": 10,
+            "estimator_version": "frozen_v1_reddi_12_9"
+          },
+          "brier_score": 0.237916,
+          "reliability": 0.000303,
+          "resolution": 0.007398,
+          "uncertainty": 0.245645,
+          "rel_minus_res_plus_unc": 0.23855,
+          "bin_residual": -0.000634,
+          "within_bin_variance": 0.000688,
+          "within_bin_covariance": 0.000661,
+          "ece": 0.011492
+        },
+        "walsh_joshi_occupancy": {
+          "n_samples": 707925,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 18,
+          "non_empty_bin_share": 0.9,
+          "ece_pos": 0.011548,
+          "ece_neg": 0.011548,
+          "raw_classwise_ece": 0.011548,
+          "penalized_classwise_ece": 0.011548,
+          "occupancy_constraint_triggered": false,
+          "promotion_eligible": true
+        }
+      }
+    },
+    "trap_blocker_1_selectivity_ledger": [
+      {
+        "market": "REB",
+        "priority_rank": 1,
+        "selectivity_tier": "PRIMARY_ALPHA",
+        "bettingpros_33661_roi_pct": 3.84,
+        "bettingpros_sample_n": 3393,
+        "n_oos": 198078,
+        "recalibrated_brier": 0.244883,
+        "recalibrated_ece": 0.011909,
+        "conformal_90_coverage": 0.90351,
+        "publish_official_picks_allowed": false
+      },
+      {
+        "market": "PTS",
+        "priority_rank": 2,
+        "selectivity_tier": "PRIMARY_ALPHA",
+        "bettingpros_33661_roi_pct": 2.5,
+        "bettingpros_sample_n": 4457,
+        "n_oos": 198078,
+        "recalibrated_brier": 0.247174,
+        "recalibrated_ece": 0.010043,
+        "conformal_90_coverage": 0.90738,
+        "publish_official_picks_allowed": false
+      },
+      {
+        "market": "AST",
+        "priority_rank": 3,
+        "selectivity_tier": "SECONDARY_MONITOR",
+        "bettingpros_33661_roi_pct": null,
+        "bettingpros_sample_n": null,
+        "n_oos": 198078,
+        "recalibrated_brier": 0.240317,
+        "recalibrated_ece": 0.005288,
+        "conformal_90_coverage": 0.90334,
+        "publish_official_picks_allowed": false
+      },
+      {
+        "market": "3PM",
+        "priority_rank": 4,
+        "selectivity_tier": "SECONDARY_MONITOR",
+        "bettingpros_33661_roi_pct": null,
+        "bettingpros_sample_n": null,
+        "n_oos": 198078,
+        "recalibrated_brier": 0.21304,
+        "recalibrated_ece": 0.029546,
+        "conformal_90_coverage": 0.90286,
+        "publish_official_picks_allowed": false
+      },
+      {
+        "market": "PRA",
+        "priority_rank": 5,
+        "selectivity_tier": "SECONDARY_MONITOR",
+        "bettingpros_33661_roi_pct": null,
+        "bettingpros_sample_n": null,
+        "n_oos": 198078,
+        "recalibrated_brier": 0.24671,
+        "recalibrated_ece": 0.0099,
+        "conformal_90_coverage": 0.90872,
+        "publish_official_picks_allowed": false
+      }
+    ],
+    "walsh_joshi_reb_two_branch_gate": {
+      "paper_reference": {
+        "citation": "Walsh & Joshi (2024), arXiv:2303.06021v4 [cs.LG]",
+        "nba_2018_19_calibration_avg_roi_pct": 34.69,
+        "nba_2018_19_accuracy_avg_roi_pct": -35.17,
+        "nba_2018_19_calibration_eighth_kelly_roi_pct": 36.93,
+        "nba_2018_19_accuracy_eighth_kelly_roi_pct": -75.9,
+        "anti_gaming_min_nonempty_bin_share": 0.8,
+        "accuracy_alone_never_promotes": true
+      },
+      "strict_causal_temporal_split": {
+        "initial_train_seasons": [
+          2023,
+          2024
+        ],
+        "validation_and_ks_screen_season": 2025,
+        "oos_weekly_walk_forward_season": 2026,
+        "max_init_train_ts_lt_min_val_ts": true,
+        "max_val_ts_lt_min_oos_ts": true
+      },
+      "ks_covariate_shift_screen_1pct": {
+        "alpha": 0.01,
+        "n_train": 146300,
+        "n_val": 25723,
+        "dropped_features": [
+          "nba02_logit_p",
+          "pace_ratio_m1",
+          "min_ratio_m1",
+          "b2b"
+        ],
+        "retained_active_features": [
+          "starter"
+        ],
+        "per_feature": {
+          "nba02_logit_p": {
+            "ks_stat": 0.025558,
+            "p_value": 0.0,
+            "shifted_at_1pct": true
+          },
+          "pace_ratio_m1": {
+            "ks_stat": 0.039247,
+            "p_value": 0.0,
+            "shifted_at_1pct": true
+          },
+          "min_ratio_m1": {
+            "ks_stat": 0.034046,
+            "p_value": 0.0,
+            "shifted_at_1pct": true
+          },
+          "starter": {
+            "ks_stat": 0.003482,
+            "p_value": 0.952674,
+            "shifted_at_1pct": false
+          },
+          "b2b": {
+            "ks_stat": 0.013787,
+            "p_value": 0.000484,
+            "shifted_at_1pct": true
+          }
+        }
+      },
+      "candidate_lambda_grid_validation": [
+        {
+          "lambda": 0.05,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043463,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.24784
+        },
+        {
+          "lambda": 0.25,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043463,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.24784
+        },
+        {
+          "lambda": 1.0,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043463,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.24784
+        },
+        {
+          "lambda": 5.0,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043463,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.247841
+        },
+        {
+          "lambda": 20.0,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043463,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.247841
+        },
+        {
+          "lambda": 40.0,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043463,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.247841
+        },
+        {
+          "lambda": 80.0,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043464,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.247842
+        },
+        {
+          "lambda": 160.0,
+          "val_penalized_classwise_ece": 1.0,
+          "val_raw_classwise_ece": 0.043464,
+          "val_non_empty_bin_share": 0.1,
+          "val_occupancy_constraint_triggered": true,
+          "val_accuracy": 0.548497,
+          "val_brier": 0.247843
+        }
+      ],
+      "calibration_branch": {
+        "selection_metric": "min_penalized_classwise_ece_20bin",
+        "selected_lambda": 0.05,
+        "val_penalized_classwise_ece": 1.0,
+        "val_accuracy": 0.548497,
+        "oos_brier": 0.248001,
+        "oos_accuracy": 0.54669,
+        "oos_classwise_ece_and_occupancy": {
+          "n_samples": 26055,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 2,
+          "non_empty_bin_share": 0.1,
+          "ece_pos": 0.046362,
+          "ece_neg": 0.046362,
+          "raw_classwise_ece": 0.046362,
+          "penalized_classwise_ece": 1.0,
+          "occupancy_constraint_triggered": true,
+          "promotion_eligible": false
+        },
+        "occupancy_constraint_triggered": true,
+        "fixed_100_stake_roi_pct": 4.3685,
+        "eighth_kelly_roi_pct": 6216.6268,
+        "oos_betting_simulation": {
+          "n_oos_games": 26055,
+          "n_value_bets": 26055,
+          "bet_share": 1.0,
+          "win_rate_on_bets": 0.54669,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 123822.04,
+          "fixed_100_stake_roi_pct": 4.3685,
+          "eighth_kelly_final_bankroll_usd": 631662.68,
+          "eighth_kelly_roi_pct": 6216.6268
+        },
+        "oos_betting_unrestricted_closing_ml_diagnostic": {
+          "n_oos_games": 26055,
+          "n_value_bets": 26055,
+          "bet_share": 1.0,
+          "win_rate_on_bets": 0.54669,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 123822.04,
+          "fixed_100_stake_roi_pct": 4.3685,
+          "eighth_kelly_final_bankroll_usd": 631662.68,
+          "eighth_kelly_roi_pct": 6216.6268
+        }
+      },
+      "accuracy_branch": {
+        "selection_metric": "max_0_1_classification_accuracy",
+        "selected_lambda": 0.05,
+        "val_penalized_classwise_ece": 1.0,
+        "val_accuracy": 0.548497,
+        "oos_brier": 0.248001,
+        "oos_accuracy": 0.54669,
+        "oos_classwise_ece_and_occupancy": {
+          "n_samples": 26055,
+          "n_bins": 20,
+          "min_nonempty_bin_share": 0.8,
+          "non_empty_bins": 2,
+          "non_empty_bin_share": 0.1,
+          "ece_pos": 0.046362,
+          "ece_neg": 0.046362,
+          "raw_classwise_ece": 0.046362,
+          "penalized_classwise_ece": 1.0,
+          "occupancy_constraint_triggered": true,
+          "promotion_eligible": false
+        },
+        "occupancy_constraint_triggered": true,
+        "fixed_100_stake_roi_pct": 4.3685,
+        "eighth_kelly_roi_pct": 6216.6268,
+        "oos_betting_simulation": {
+          "n_oos_games": 26055,
+          "n_value_bets": 26055,
+          "bet_share": 1.0,
+          "win_rate_on_bets": 0.54669,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 123822.04,
+          "fixed_100_stake_roi_pct": 4.3685,
+          "eighth_kelly_final_bankroll_usd": 631662.68,
+          "eighth_kelly_roi_pct": 6216.6268
+        },
+        "oos_betting_unrestricted_closing_ml_diagnostic": {
+          "n_oos_games": 26055,
+          "n_value_bets": 26055,
+          "bet_share": 1.0,
+          "win_rate_on_bets": 0.54669,
+          "starting_bankroll_usd": 10000.0,
+          "fixed_100_final_bankroll_usd": 123822.04,
+          "fixed_100_stake_roi_pct": 4.3685,
+          "eighth_kelly_final_bankroll_usd": 631662.68,
+          "eighth_kelly_roi_pct": 6216.6268
+        }
+      },
+      "two_branch_gate_pass": false
+    }
+  },
+  "settled_odds_validation": {
+    "train_devig_jsonl": {
+      "present": true,
+      "path": "intelligence/intel_plus_2026_11_27/engines/train_devig.jsonl",
+      "n_settled": 1706,
+      "date_range": [
+        "20261015",
+        "20261125"
+      ],
+      "overall": {
+        "label": "nba_train_devig_all",
+        "n": 1706,
+        "market_fair_brier": 0.234175,
+        "market_fair_log_loss": 0.666673,
+        "market_fair_ece_10bin": 0.022633,
+        "positive_hold_count": 1614
+      },
+      "by_market": {
+        "moneyline": {
+          "label": "moneyline",
+          "n": 568,
+          "market_fair_brier": 0.200085,
+          "market_fair_log_loss": 0.608102,
+          "market_fair_ece_10bin": 0.018529,
+          "positive_hold_count": 526
+        },
+        "spread": {
+          "label": "spread",
+          "n": 568,
+          "market_fair_brier": 0.25333,
+          "market_fair_log_loss": 0.700623,
+          "market_fair_ece_10bin": 0.049943,
+          "positive_hold_count": 530
+        },
+        "total": {
+          "label": "total",
+          "n": 570,
+          "market_fair_brier": 0.249058,
+          "market_fair_log_loss": 0.691208,
+          "market_fair_ece_10bin": 0.015896,
+          "positive_hold_count": 558
+        }
+      },
+      "matched_2027_moneyline_vs_causal_model": {
+        "n_matched_moneyline_sides": 540,
+        "causal_model_only_brier": 0.211642,
+        "market_fair_brier": 0.197882,
+        "blend_80mkt_20model_brier": 0.198365,
+        "causal_model_only_log_loss": 0.612758,
+        "market_fair_log_loss": 0.604512,
+        "blend_80mkt_20model_log_loss": 0.582881
+      }
+    },
+    "overnight_pin_snaps_validation": {
+      "present": false,
+      "honest_empty": "overnight_pin_snaps.db absent on VM",
+      "n_settled": 0
+    }
+  }
+}

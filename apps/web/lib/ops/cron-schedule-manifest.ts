@@ -163,6 +163,10 @@ export const CRON_MANIFEST: readonly CronManifestEntry[] = [
   cronEntry("/api/cron/arbiter-adjudication", "41 0-7,13-23 * * *"),
   // Site-wide autonomous workflow & multi-council fabric (outside 08:30-12:30 UTC Neon quiet window).
   cronEntry("/api/cron/site-wide-workflows", "12 0,3,6,13,16,19,22 * * *"),
+  // NBA Sovereign V1 slate refresh phases (zero-collision awake slots; outside 08:30-12:30 UTC sleep window).
+  cronEntry("/api/cron/refresh-nba-slate?phase=midday", "33 15 * * *"),
+  cronEntry("/api/cron/refresh-nba-slate?phase=live", "11,26,43,56 17-23,0-5 * * *"),
+  cronEntry("/api/cron/refresh-nba-slate?phase=settle", "25 7 * * *"),
 ];
 
 /** Manifest entry for a path, or null when the path is not a declared cron. */

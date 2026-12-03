@@ -21,12 +21,13 @@ import numpy as np
 from scipy import optimize, stats
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUT_JSON = (
+DEFAULT_NBA_HFA_JSON = (
     REPO_ROOT
     / "data"
-    / "calibration"
-    / "wiring_order_v2_nba_demand_and_hfa_2026_11_29.json"
+    / "nba"
+    / "nba_paired_hfa_2024_2026.json"
 )
+DEFAULT_OUT_JSON = DEFAULT_NBA_HFA_JSON
 
 
 # ===========================================================================
@@ -168,9 +169,9 @@ def fit_paired_home_and_home_logistic(
 ) -> Dict[str, Any]:
     """
     Fits Kvam & Sokol (2004) Sec. 6 paired home-and-home logistic regression:
-      logit P(Game-1 home winner also wins Game-2 on road | Game-1 home margin x > 0) = beta_0 + beta_1 * x
+      logit P(Game-1 home winner also wins Game-2 on road | Game-1 home margin x) = beta_0 + beta_1 * x
       - Break-even first-game home margin x* where P = 0.50: x* = -beta_0 / beta_1.
-      - Implied single-venue home-court/field advantage = x* / 2.0 (since venue flips from +H to -H, a 2H swing).
+      - Naive unshrunk single-venue home edge = x* / 2.0 (assumes lambda_hat = 1.0).
     Enforces Squeeze Overclaim #5: always prints explicit `pair_sample_n` so an unreported-N constant
     is NEVER silently imported!
     """
@@ -186,7 +187,7 @@ def fit_paired_home_and_home_logistic(
         ll = np.sum(y_arr * z - np.log1p(np.exp(z)))
         return float(-ll + 0.5 * l2_penalty * (b0 * b0 + b1 * b1))
 
-    res = optimize.minimize(_nll, x0=np.array([-0.5, 0.03]), method="BFGS")
+    res = optimize.minimize(_nll, x0=np.array([-0.3, 0.03]), method="BFGS")
     b0_hat = float(res.x[0])
     b1_hat = max(1e-5, float(res.x[1]))
     breakeven = -b0_hat / b1_hat
@@ -201,56 +202,229 @@ def fit_paired_home_and_home_logistic(
     }
 
 
+def compute_empirical_bayes_nba_hfa(
+    first_game_home_margins: Sequence[float],
+    second_game_home_margins: Sequence[float],
+    logistic_home_breakeven_margin: Optional[float] = None,
+    home_teams_game1: Optional[Sequence[str]] = None,
+    home_teams_game2: Optional[Sequence[str]] = None,
+    prior_team_hfa_sd_pts: float = 0.75,
+) -> Dict[str, Any]:
+    """
+    Shrinkage-corrected Empirical-Bayes NBA Home-Court Advantage (HFA) estimator.
+    In modern NBA parity, single-game noise variance exceeds true team-strength variance,
+    so the regression-to-the-mean slope lambda_hat = Cov(M1, -M2) / Var(M1) < 1.0.
+    The naive half-breakeven (-a_hat / (2 * b_hat)) inflates true HFA by (1 + lambda_hat) / (2 * lambda_hat).
+    True shrinkage-corrected single-venue HFA reconciles two independent estimators:
+      1. Exact team-strength-canceling paired margin mean: 0.5 * mean(M1 + M2) (+/- SE).
+      2. Regression-to-the-mean shrinkage-corrected Kvam-Sokol HFA: (lambda_hat / (1 + lambda_hat)) * x*.
+    When team identifiers are supplied, also computes James-Stein / Empirical-Bayes team-specific
+    HFA estimates shrunk toward the league-wide paired HFA mean.
+    """
+    m1 = np.asarray(first_game_home_margins, dtype=np.float64)
+    m2 = np.asarray(second_game_home_margins, dtype=np.float64)
+    n_pairs = int(len(m1))
+    if n_pairs < 5 or len(m2) != n_pairs:
+        raise ValueError(f"Mismatched or insufficient pair margins: n1={len(m1)}, n2={len(m2)}")
+
+    paired_half_sum = 0.5 * (m1 + m2)
+    paired_hfa_mean = float(np.mean(paired_half_sum))
+    paired_hfa_se = float(np.std(paired_half_sum, ddof=1) / math.sqrt(n_pairs))
+
+    # Regress Game-1 home team's Game-2 road margin (-M2) on Game-1 home margin (M1)
+    y_road_margin = -m2
+    var_m1 = max(1e-9, float(np.var(m1, ddof=1)))
+    cov_m1_y = float(np.cov(m1, y_road_margin, ddof=1)[0, 1])
+    lambda_hat = float(np.clip(cov_m1_y / var_m1, 0.01, 2.0))
+    alpha_hat = float(np.mean(y_road_margin) - lambda_hat * np.mean(m1))
+    linear_intercept_hfa = float(-alpha_hat / (1.0 + lambda_hat))
+
+    if logistic_home_breakeven_margin is None:
+        road_wins = (m2 < 0).astype(np.int64)
+        logit_fit = fit_paired_home_and_home_logistic(m1, road_wins)
+        breakeven = float(logit_fit["home_breakeven_margin"])
+    else:
+        breakeven = float(logistic_home_breakeven_margin)
+
+    shrinkage_factor = lambda_hat / (1.0 + lambda_hat)
+    shrinkage_corrected_hfa = float(shrinkage_factor * breakeven)
+
+    team_eb: Dict[str, Dict[str, Any]] = {}
+    if home_teams_game1 is not None and home_teams_game2 is not None:
+        if len(home_teams_game1) == n_pairs and len(home_teams_game2) == n_pairs:
+            # Each pair (i, j) satisfies 0.5 * (m1 + m2) = 0.5 * (HFA_i + HFA_j) + noise.
+            # Estimate team deviation from league mean via paired home-minus-away residuals:
+            # For team T, each home game adds (m_home_T - (-m_away_opp_at_T))/2; equivalently
+            # team T's raw average paired contribution across games it hosts in the pair.
+            team_samples: Dict[str, List[float]] = {}
+            for idx in range(n_pairs):
+                t1 = str(home_teams_game1[idx])
+                t2 = str(home_teams_game2[idx])
+                val = float(paired_half_sum[idx])
+                team_samples.setdefault(t1, []).append(val)
+                team_samples.setdefault(t2, []).append(val)
+            tau2 = float(prior_team_hfa_sd_pts) ** 2
+            for tm in sorted(team_samples.keys()):
+                vals = np.asarray(team_samples[tm], dtype=np.float64)
+                n_tm = len(vals)
+                obs_mean = float(np.mean(vals))
+                se_tm = float(np.std(vals, ddof=1) / math.sqrt(n_tm)) if n_tm > 1 else 2.5
+                w_tm = tau2 / (tau2 + se_tm * se_tm)
+                eb_val = paired_hfa_mean + w_tm * (obs_mean - paired_hfa_mean)
+                team_eb[tm] = {
+                    "n_paired_games": int(n_tm),
+                    "raw_paired_hfa_pts": round(obs_mean, 4),
+                    "se_pts": round(se_tm, 4),
+                    "shrinkage_weight": round(float(w_tm), 4),
+                    "empirical_bayes_hfa_pts": round(float(eb_val), 4),
+                }
+
+    return {
+        "pair_sample_n": n_pairs,
+        "paired_margin_team_strength_free_hfa_pts": round(paired_hfa_mean, 4),
+        "paired_margin_hfa_se_pts": round(paired_hfa_se, 4),
+        "paired_linear_regression_slope_lambda_hat": round(lambda_hat, 5),
+        "paired_linear_intercept_alpha_hat": round(alpha_hat, 5),
+        "linear_intercept_implied_single_venue_hfa_pts": round(linear_intercept_hfa, 4),
+        "kvam_sokol_breakeven_margin_pts": round(breakeven, 4),
+        "naive_unshrunk_half_breakeven_pts": round(0.5 * breakeven, 4),
+        "shrinkage_factor_lambda_over_1_plus_lambda": round(shrinkage_factor, 5),
+        "shrinkage_corrected_kvam_sokol_single_venue_hfa_pts": round(shrinkage_corrected_hfa, 4),
+        "prior_team_hfa_sd_pts": round(float(prior_team_hfa_sd_pts), 4),
+        "team_empirical_bayes_hfa": team_eb,
+    }
+
+
 def build_kvam_sokol_anchor_and_live_paired_hfa(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     """
     Verifies Kvam-Sokol Sec. 6's printed formula (-0.6228 + 0.0292*x -> 21.33 pts / 10.66 single-venue)
     while enforcing Squeeze Overclaim #5: Kvam-Sokol reported NO sample size N, so we quarantine
-    10.7 as a fixed import and re-estimate the exact paired home-and-home model on real paired
-    home-and-home divisional games with explicit `pair_sample_n`!
+    10.7 as a fixed import and re-estimate the exact paired home-and-home model on real NBA
+    non-neutral paired home-and-home games (`nba_games_and_paired_hfa_2024_2026.parquet`) with
+    explicit `pair_sample_n` and Empirical-Bayes / regression-to-the-mean shrinkage correction.
     """
     ks_b0 = -0.6228
     ks_b1 = 0.0292
     ks_breakeven = -ks_b0 / ks_b1  # 21.328767
     ks_single_venue = 0.5 * ks_breakeven  # 10.66438
 
-    # Extract real home-and-home rematches from games.parquet where Game 1 had a decisive winner
-    games_pq = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
-    margins_x: List[float] = []
-    road_repeat_y: List[int] = []
-    seasons_covered: List[int] = []
+    nba_pq = (
+        repo_root
+        / "data"
+        / "datasets"
+        / "delivery22_2026_11_29"
+        / "nba_games_and_paired_hfa_2024_2026.parquet"
+    )
+    if not nba_pq.is_file():
+        raise FileNotFoundError(f"Required NBA paired HFA dataset missing: {nba_pq}")
 
-    if games_pq.is_file():
-        con = duckdb.connect()
-        rows = con.execute(
-            f"""
-            SELECT season, week, home_team, away_team, home_score, away_score
-            FROM read_parquet('{games_pq.as_posix()}')
-            WHERE game_type = 'REG'
-              AND home_score IS NOT NULL
-              AND away_score IS NOT NULL
-              AND season >= 2018
-            ORDER BY season, week
-            """
-        ).fetchall()
+    con = duckdb.connect()
+    rows = con.execute(
+        f"""
+        SELECT season, season_label, date, home_team, away_team,
+               home_score, away_score, home_margin, neutral_site,
+               pair_id, pair_meeting_order
+        FROM read_parquet('{nba_pq.as_posix()}')
+        WHERE neutral_site = FALSE
+          AND home_score IS NOT NULL
+          AND away_score IS NOT NULL
+        ORDER BY season, date, game_id
+        """
+    ).fetchall()
 
-        by_season_pair: Dict[Tuple[int, str, str], List[Tuple[int, str, str, float]]] = {}
-        for seas, wk, ht, at, hs, as_ in rows:
+    # Primary grouping by explicit (pair_id) ordered by pair_meeting_order, with
+    # deterministic fallback to same-season home/away venue-flip grouping if pair_id is null.
+    by_pair_id: Dict[str, List[Tuple[int, str, str, str, str, float, float]]] = {}
+    fallback_by_season_teams: Dict[Tuple[int, str, str], List[Tuple[int, str, str, str, str, float]]] = {}
+    for seas, seas_lbl, dt, ht, at, hs, as_, hm, _ns, pid, p_ord in rows:
+        margin = float(hm) if hm is not None else float(hs) - float(as_)
+        if pid is not None and p_ord is not None:
+            by_pair_id.setdefault(str(pid), []).append(
+                (int(seas), str(seas_lbl), str(dt), str(ht), str(at), margin, float(p_ord))
+            )
+        else:
             t_min, t_max = (str(ht), str(at)) if str(ht) < str(at) else (str(at), str(ht))
-            by_season_pair.setdefault((int(seas), t_min, t_max), []).append(
-                (int(wk), str(ht), str(at), float(hs) - float(as_))
+            fallback_by_season_teams.setdefault((int(seas), t_min, t_max), []).append(
+                (int(seas), str(seas_lbl), str(dt), str(ht), str(at), margin)
             )
 
-        for (seas, _, _), meetings in sorted(by_season_pair.items()):
-            if len(meetings) == 2:
-                (_, h1, a1, m1), (_, h2, a2, m2) = meetings[0], meetings[1]
-                # Require genuine venue flip (home in G1 == away in G2) and non-tie G1 home win (x > 0)
-                if h1 == a2 and a1 == h2 and m1 > 0:
-                    margins_x.append(float(m1))
-                    # In G2, h1 is now the away team; h1 wins on road iff m2 < 0
-                    road_repeat_y.append(1 if m2 < 0 else 0)
-                    seasons_covered.append(seas)
+    m1_all: List[float] = []
+    m2_all: List[float] = []
+    y_road_win_all: List[int] = []
+    h1_teams: List[str] = []
+    h2_teams: List[str] = []
+    seasons_int: List[int] = []
+    season_labels: List[str] = []
 
-    reestimated = fit_paired_home_and_home_logistic(margins_x, road_repeat_y)
+    m1_gt0: List[float] = []
+    y_gt0: List[int] = []
+    by_season_pairs: Dict[str, Dict[str, List[Any]]] = {}
+
+    for _pid, games in sorted(by_pair_id.items()):
+        games_sorted = sorted(games, key=lambda g: g[6])
+        if len(games_sorted) != 2:
+            continue
+        seas1, lbl1, _d1, h1, a1, m1, _o1 = games_sorted[0]
+        _seas2, _lbl2, _d2, h2, a2, m2, _o2 = games_sorted[1]
+        if h1 == a2 and a1 == h2:
+            road_win = 1 if m2 < 0 else 0
+            m1_all.append(m1)
+            m2_all.append(m2)
+            y_road_win_all.append(road_win)
+            h1_teams.append(h1)
+            h2_teams.append(h2)
+            seasons_int.append(seas1)
+            season_labels.append(lbl1)
+            sb = by_season_pairs.setdefault(lbl1, {"m1": [], "m2": [], "y": []})
+            sb["m1"].append(m1)
+            sb["m2"].append(m2)
+            sb["y"].append(road_win)
+            if m1 > 0:
+                m1_gt0.append(m1)
+                y_gt0.append(road_win)
+
+    if not m1_all and fallback_by_season_teams:
+        for (seas, _, _), games in sorted(fallback_by_season_teams.items()):
+            if len(games) == 2:
+                _, lbl1, _d1, h1, a1, m1 = games[0]
+                _, _lbl2, _d2, h2, a2, m2 = games[1]
+                if h1 == a2 and a1 == h2 and m1 > 0:
+                    road_win = 1 if m2 < 0 else 0
+                    m1_all.append(m1)
+                    m2_all.append(m2)
+                    y_road_win_all.append(road_win)
+                    h1_teams.append(h1)
+                    h2_teams.append(h2)
+                    seasons_int.append(seas)
+                    season_labels.append(lbl1)
+
+    reestimated_raw = fit_paired_home_and_home_logistic(m1_all, y_road_win_all, l2_penalty=0.0)
+    eb_hfa = compute_empirical_bayes_nba_hfa(
+        first_game_home_margins=m1_all,
+        second_game_home_margins=m2_all,
+        logistic_home_breakeven_margin=reestimated_raw["home_breakeven_margin"],
+        home_teams_game1=h1_teams,
+        home_teams_game2=h2_teams,
+    )
+    home_winner_subset = fit_paired_home_and_home_logistic(m1_gt0, y_gt0, l2_penalty=0.0) if len(m1_gt0) >= 5 else None
+
+    by_season_summary: Dict[str, Any] = {}
+    for lbl in sorted(by_season_pairs.keys()):
+        sb = by_season_pairs[lbl]
+        s_fit = fit_paired_home_and_home_logistic(sb["m1"], sb["y"], l2_penalty=0.0)
+        s_eb = compute_empirical_bayes_nba_hfa(
+            sb["m1"],
+            sb["m2"],
+            logistic_home_breakeven_margin=s_fit["home_breakeven_margin"],
+        )
+        by_season_summary[lbl] = {
+            "n_balanced_pairs": s_fit["pair_sample_n"],
+            "home_breakeven_margin": s_fit["home_breakeven_margin"],
+            "paired_single_venue_hfa_pts": s_eb["paired_margin_team_strength_free_hfa_pts"],
+            "paired_single_venue_hfa_se": s_eb["paired_margin_hfa_se_pts"],
+            "shrinkage_corrected_single_venue_hfa_pts": s_eb["shrinkage_corrected_kvam_sokol_single_venue_hfa_pts"],
+        }
+
     return {
         "kvam_sokol_paper_anchor": {
             "beta0": ks_b0,
@@ -261,8 +435,21 @@ def build_kvam_sokol_anchor_and_live_paired_hfa(repo_root: Path = REPO_ROOT) -> 
             "squeeze_overclaim_5_guard": "Kvam-Sokol printed no sample size N; never import 10.7 as a fixed NBA/NFL constant.",
         },
         "modern_paired_reestimation": {
-            **reestimated,
-            "seasons_span": [min(seasons_covered), max(seasons_covered)] if seasons_covered else [],
+            "pair_sample_n": reestimated_raw["pair_sample_n"],
+            "beta0_intercept": reestimated_raw["beta0_intercept"],
+            "beta1_margin_slope": reestimated_raw["beta1_margin_slope"],
+            "home_breakeven_margin": reestimated_raw["home_breakeven_margin"],
+            "naive_unshrunk_half_breakeven": reestimated_raw["implied_single_venue_hfa"],
+            "implied_single_venue_hfa": eb_hfa["shrinkage_corrected_kvam_sokol_single_venue_hfa_pts"],
+            "paired_margin_team_strength_free_hfa_pts": eb_hfa["paired_margin_team_strength_free_hfa_pts"],
+            "paired_margin_hfa_se_pts": eb_hfa["paired_margin_hfa_se_pts"],
+            "paired_linear_regression_slope_lambda_hat": eb_hfa["paired_linear_regression_slope_lambda_hat"],
+            "empirical_bayes_hfa": eb_hfa,
+            "home_winner_subset_x_gt_0": home_winner_subset,
+            "by_season": by_season_summary,
+            "source_dataset": "data/datasets/delivery22_2026_11_29/nba_games_and_paired_hfa_2024_2026.parquet",
+            "seasons_span": [min(season_labels), max(season_labels)] if season_labels else [],
+            "season_years_span": [min(seasons_int), max(seasons_int)] if seasons_int else [],
             "statistical_thinking_ch12_6_fairness_cap_checked": True,
             "followup_team_varying_source": "Harville & Smith (1994), The American Statistician 48(1)",
         },
@@ -415,6 +602,9 @@ def build_nba_demand_and_hfa_artifact(repo_root: Path = REPO_ROOT) -> Dict[str, 
             "kvam_sokol_unreported_n_anchor": paired_hfa["kvam_sokol_paper_anchor"]["home_breakeven_margin"],
             "reestimated_modern_paired_margin": paired_hfa["modern_paired_reestimation"]["home_breakeven_margin"],
             "reestimated_single_venue_hfa": paired_hfa["modern_paired_reestimation"]["implied_single_venue_hfa"],
+            "paired_margin_hfa_pts": paired_hfa["modern_paired_reestimation"]["paired_margin_team_strength_free_hfa_pts"],
+            "paired_margin_hfa_se_pts": paired_hfa["modern_paired_reestimation"]["paired_margin_hfa_se_pts"],
+            "naive_unshrunk_half_breakeven": paired_hfa["modern_paired_reestimation"]["naive_unshrunk_half_breakeven"],
             "pair_sample_n": paired_hfa["modern_paired_reestimation"]["pair_sample_n"],
         },
         "price_of_win_team": scully["price_of_win_team"],
@@ -438,7 +628,7 @@ def build_nba_demand_and_hfa_artifact(repo_root: Path = REPO_ROOT) -> Dict[str, 
     }
 
 
-def emit_nba_demand_and_hfa_artifact(out_path: Path = DEFAULT_OUT_JSON) -> Dict[str, Any]:
+def emit_nba_demand_and_hfa_artifact(out_path: Path = DEFAULT_NBA_HFA_JSON) -> Dict[str, Any]:
     art = build_nba_demand_and_hfa_artifact()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(art, indent=2) + "\n", encoding="utf-8")

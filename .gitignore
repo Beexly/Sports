@@ -295,3 +295,6 @@ ud_cookies.txt
 *.db-journal
 *.db-wal
 intelligence/intel_plus_2026_11_27/**/*.db
+
+# Raw live NBA HTTP response cache (ephemeral)
+data/nba/cache/

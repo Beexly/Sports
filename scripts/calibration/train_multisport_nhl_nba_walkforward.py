@@ -328,12 +328,243 @@ def walkforward_evaluate_chronological_games(
     if not has_closing_odds:
         readiness["readiness_tier"] = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING"
         readiness["publish_official_picks_allowed"] = False
-        readiness["reasons"] = list(readiness.get("reasons", [])) + [
-            "MoneyPuck historical feed lacks posted two-sided NHL sportsbook closing odds; held in Tier-B paper learning until closing-line validation."
-        ]
+        if sport_u == "NBA":
+            reason_msg = (
+                "NBA historical lake lacks live Pinnacle 487 two-sided closing odds; "
+                "held in Tier-B paper learning until live n >= 150 closing-line validation clears."
+            )
+        else:
+            reason_msg = (
+                "MoneyPuck historical feed lacks posted two-sided NHL sportsbook closing odds; "
+                "held in Tier-B paper learning until closing-line validation."
+            )
+        readiness["reasons"] = list(readiness.get("reasons", [])) + [reason_msg]
     cal["eligible_for_play"] = bool(readiness["publish_official_picks_allowed"])
     cal["readiness"] = readiness
     return cal
+
+
+NBA_30_TEAMS: frozenset[str] = frozenset({
+    "ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DAL", "DEN", "DET", "GS",
+    "HOU", "IND", "LAC", "LAL", "MEM", "MIA", "MIL", "MIN", "NO", "NY",
+    "OKC", "ORL", "PHI", "PHX", "POR", "SA", "SAC", "TOR", "UTAH", "WSH",
+})
+
+NBA_ALTITUDE_TEAMS: frozenset[str] = frozenset({"DEN", "UTAH", "UTA"})
+
+NBA_TEAM_TZ_OFFSET: dict[str, int] = {
+    "ATL": -5, "BOS": -5, "BKN": -5, "CHA": -5, "CLE": -5, "DET": -5,
+    "IND": -5, "MIA": -5, "NY": -5, "ORL": -5, "PHI": -5, "TOR": -5, "WSH": -5,
+    "CHI": -6, "DAL": -6, "HOU": -6, "MEM": -6, "MIL": -6, "MIN": -6,
+    "NO": -6, "OKC": -6, "SA": -6,
+    "DEN": -7, "PHX": -7, "UTAH": -7,
+    "GS": -8, "LAC": -8, "LAL": -8, "POR": -8, "SAC": -8,
+}
+
+DEFAULT_NBA_LAKE_DIR = REPO_ROOT / "data" / "nba" / "lake"
+
+
+def load_causal_nba_lake_chronological_games(
+    lake_dir: Path | None = None,
+    min_season: int = 2018,
+    max_season: int = 2026,
+    min_team_warmup_games: int = 5,
+) -> list[dict[str, Any]]:
+    """
+    Build strictly causal chronological NBA regular-season games from the local
+    bitemporal NBA lake (`schedule.parquet` + `team_box.parquet`).
+    Enforces `available_at_utc <= current_tipoff_utc` via deferred update queue.
+    """
+    import heapq
+    import duckdb
+
+    base_dir = Path(lake_dir or DEFAULT_NBA_LAKE_DIR)
+    sched_p = base_dir / "schedule.parquet"
+    tbox_p = base_dir / "team_box.parquet"
+    if not sched_p.is_file() or not tbox_p.is_file():
+        return []
+
+    con = duckdb.connect()
+    rows = con.execute(
+        """
+        SELECT
+            s.game_id,
+            s.season,
+            s.game_date,
+            EXTRACT(EPOCH FROM s.tipoff_utc) AS tipoff_ts,
+            EXTRACT(EPOCH FROM GREATEST(s.available_at_utc, hb.available_at_utc, ab.available_at_utc)) AS avail_ts,
+            s.home_abbreviation,
+            s.away_abbreviation,
+            s.home_score,
+            s.away_score,
+            CAST(COALESCE(s.neutral_site, FALSE) AS BOOLEAN) AS neutral_site,
+            hb.field_goals_attempted AS h_fga,
+            hb.free_throws_attempted AS h_fta,
+            hb.offensive_rebounds AS h_oreb,
+            hb.turnovers AS h_tov,
+            ab.field_goals_attempted AS a_fga,
+            ab.free_throws_attempted AS a_fta,
+            ab.offensive_rebounds AS a_oreb,
+            ab.turnovers AS a_tov
+        FROM read_parquet(?) s
+        JOIN read_parquet(?) hb ON s.game_id = hb.game_id AND s.home_id = hb.team_id
+        JOIN read_parquet(?) ab ON s.game_id = ab.game_id AND s.away_id = ab.team_id
+        WHERE s.season BETWEEN ? AND ?
+          AND s.season_type = 2
+          AND s.status_type_completed = TRUE
+          AND s.home_score IS NOT NULL
+          AND s.away_score IS NOT NULL
+          AND s.home_score <> s.away_score
+        ORDER BY tipoff_ts ASC, s.game_id ASC
+        """,
+        [str(sched_p), str(tbox_p), str(tbox_p), int(min_season), int(max_season)],
+    ).fetchall()
+    con.close()
+
+    team_state: dict[str, dict[str, Any]] = {}
+    pending_updates: list[tuple[float, int, dict[str, Any]]] = []
+    games_out: list[dict[str, Any]] = []
+    home_wins_cum = 0
+    total_cum = 0
+    seq_counter = 0
+
+    def _apply_update(upd: dict[str, Any]) -> None:
+        nonlocal home_wins_cum, total_cum
+        season = upd["season"]
+        home_wins_cum += 1 if upd["home_win"] else 0
+        total_cum += 1
+        alpha = 0.12
+        for tm, pts, opp_pts, poss, dt_days, venue_tz in upd["sides"]:
+            ortg = 100.0 * pts / max(40.0, poss)
+            drtg = 100.0 * opp_pts / max(40.0, poss)
+            net_g = ortg - drtg
+            margin_g = float(pts - opp_pts)
+            win_g = 1.0 if pts > opp_pts else 0.0
+            prev = team_state.get(tm)
+            if prev is None:
+                team_state[tm] = {
+                    "n_total": 1,
+                    "season": season,
+                    "n_season": 1,
+                    "wins_season": win_g,
+                    "ewma_net": net_g,
+                    "ewma_pace": poss,
+                    "recent_margins": [margin_g],
+                    "recent_days": [dt_days],
+                    "last_day": dt_days,
+                    "last_venue_tz": venue_tz,
+                }
+            else:
+                if prev["season"] != season:
+                    # Carryover 35% of prior-season net rating into new season
+                    prev["season"] = season
+                    prev["n_season"] = 0
+                    prev["wins_season"] = 0.0
+                    prev["ewma_net"] = 0.35 * prev["ewma_net"]
+                    prev["recent_margins"] = []
+                prev["n_total"] += 1
+                prev["n_season"] += 1
+                prev["wins_season"] += win_g
+                prev["ewma_net"] = alpha * net_g + (1.0 - alpha) * prev["ewma_net"]
+                prev["ewma_pace"] = alpha * poss + (1.0 - alpha) * prev["ewma_pace"]
+                prev["recent_margins"].append(margin_g)
+                if len(prev["recent_margins"]) > 10:
+                    prev["recent_margins"] = prev["recent_margins"][-10:]
+                prev["recent_days"].append(dt_days)
+                if len(prev["recent_days"]) > 6:
+                    prev["recent_days"] = prev["recent_days"][-6:]
+                prev["last_day"] = dt_days
+                prev["last_venue_tz"] = venue_tz
+
+    for row in rows:
+        (
+            gid, season, game_date, tipoff_ts, avail_ts,
+            ht, at, h_score, a_score, neutral_site,
+            h_fga, h_fta, h_oreb, h_tov,
+            a_fga, a_fta, a_oreb, a_tov,
+        ) = row
+        if ht not in NBA_30_TEAMS or at not in NBA_30_TEAMS:
+            continue
+
+        tip_f = float(tipoff_ts)
+        while pending_updates and pending_updates[0][0] <= tip_f:
+            _, _, upd = heapq.heappop(pending_updates)
+            _apply_update(upd)
+
+        dt_days = tip_f / 86400.0
+        venue_tz = NBA_TEAM_TZ_OFFSET.get(ht, -6)
+        hs = team_state.get(ht)
+        aws = team_state.get(at)
+
+        if hs is not None and aws is not None and hs["n_total"] >= min_team_warmup_games and aws["n_total"] >= min_team_warmup_games:
+            h_rest = max(1.0, min(7.0, dt_days - hs["last_day"]))
+            a_rest = max(1.0, min(7.0, dt_days - aws["last_day"]))
+            h_b2b = 1.0 if h_rest <= 1.25 else 0.0
+            a_b2b = 1.0 if a_rest <= 1.25 else 0.0
+            # Trap-Blocker #9: never stack B2B inside 3-in-4
+            h_3in4 = 0.0 if h_b2b > 0.5 else (1.0 if sum(1 for d in hs["recent_days"] if dt_days - d <= 3.25) >= 2 else 0.0)
+            a_3in4 = 0.0 if a_b2b > 0.5 else (1.0 if sum(1 for d in aws["recent_days"] if dt_days - d <= 3.25) >= 2 else 0.0)
+
+            h_west_flag = 1.0 if (h_rest <= 3.5 and (hs["last_venue_tz"] - venue_tz) >= 2) else 0.0
+            a_west_flag = 1.0 if (a_rest <= 3.5 and (aws["last_venue_tz"] - venue_tz) >= 2) else 0.0
+            fatigue_pts = compute_nba_fatigue_adjustment_pts(
+                rest_diff=min(3.0, h_rest) - min(3.0, a_rest),
+                westward_travel_hours=h_west_flag - a_west_flag,
+                three_in_four_diff=h_3in4 - a_3in4,
+            )
+
+            h_m10 = float(np.mean(hs["recent_margins"])) if hs["recent_margins"] else 0.0
+            a_m10 = float(np.mean(aws["recent_margins"])) if aws["recent_margins"] else 0.0
+            h_wp = (hs["wins_season"] + 3.0 * 0.5) / (hs["n_season"] + 3.0)
+            a_wp = (aws["wins_season"] + 3.0 * 0.5) / (aws["n_season"] + 3.0)
+            net_diff = hs["ewma_net"] - aws["ewma_net"]
+            alt_edge = 1.0 if ((not neutral_site) and (ht in NBA_ALTITUDE_TEAMS) and (at not in NBA_ALTITUDE_TEAMS)) else 0.0
+            p_home_base = 0.50 if neutral_site else (
+                float(np.clip(home_wins_cum / max(1, total_cum), 0.52, 0.62)) if total_cum >= 30 else 0.57
+            )
+            sig_delta = float(np.clip(
+                0.095 * net_diff + 0.045 * (h_m10 - a_m10) + 1.40 * (h_wp - a_wp) + 0.25 * fatigue_pts + 0.12 * alt_edge,
+                -2.6,
+                2.6,
+            ))
+            games_out.append({
+                "date": str(game_date)[:10],
+                "game_id": str(gid),
+                "season": int(season),
+                "tipoff_ts": tip_f,
+                "home_team": ht,
+                "away_team": at,
+                "market_fair_prob": round(p_home_base, 4),
+                "raw_signal_logit_delta": round(sig_delta, 4),
+                "outcome": 1.0 if int(h_score) > int(a_score) else 0.0,
+                "has_closing_odds": False,
+            })
+
+        h_poss = float((h_fga or 85) + 0.44 * (h_fta or 20) - (h_oreb or 10) + (h_tov or 13))
+        a_poss = float((a_fga or 85) + 0.44 * (a_fta or 20) - (a_oreb or 10) + (a_tov or 13))
+        game_poss = max(70.0, 0.5 * (h_poss + a_poss))
+        seq_counter += 1
+        heapq.heappush(
+            pending_updates,
+            (
+                float(avail_ts),
+                seq_counter,
+                {
+                    "season": int(season),
+                    "home_win": int(h_score) > int(a_score),
+                    "sides": (
+                        (ht, float(h_score), float(a_score), game_poss, dt_days, venue_tz),
+                        (at, float(a_score), float(h_score), game_poss, dt_days, venue_tz),
+                    ),
+                },
+            ),
+        )
+
+    while pending_updates:
+        _, _, upd = heapq.heappop(pending_updates)
+        _apply_update(upd)
+
+    return games_out
 
 
 def fetch_moneypuck_nhl_snapshot(season: int = DEFAULT_NHL_SEASON, timeout_sec: float = 12.0) -> dict[str, Any]:
@@ -397,7 +628,9 @@ def run_walkforward_nhl_and_nba_calibration(
     nba_games: Optional[Sequence[Mapping[str, Any]]] = None,
     fetch_live_moneypuck: bool = False,
     use_cached_nhl: bool = False,
+    use_nba_lake: bool = False,
     nhl_cache_path: Optional[Path] = None,
+    nba_lake_dir: Optional[Path] = None,
     out_path: Optional[Path] = None,
 ) -> dict[str, Any]:
     """Evaluate NHL & NBA causal heads + MoneyPuck live & historical chronological feeds without fake OOS data."""
@@ -416,6 +649,10 @@ def run_walkforward_nhl_and_nba_calibration(
         except Exception:
             nhl_list = []
 
+    nba_list = list(nba_games or ())
+    if not nba_list and use_nba_lake:
+        nba_list = load_causal_nba_lake_chronological_games(lake_dir=nba_lake_dir)
+
     nhl_eval = walkforward_evaluate_chronological_games(
         "NHL",
         nhl_list,
@@ -423,7 +660,7 @@ def run_walkforward_nhl_and_nba_calibration(
     )
     nba_eval = walkforward_evaluate_chronological_games(
         "NBA",
-        list(nba_games or ()),
+        nba_list,
         market_family="game_spread_and_fatigue",
     )
     moneypuck_snap = fetch_moneypuck_nhl_snapshot() if fetch_live_moneypuck else {
@@ -456,11 +693,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Multi-sport NHL/NBA causal walk-forward trainer")
     parser.add_argument("--fetch-live", action="store_true")
     parser.add_argument("--no-cache", action="store_true")
+    parser.add_argument("--use-nba-lake", action="store_true")
     parser.add_argument("--out", default=str(DEFAULT_OUT_PATH))
     args = parser.parse_args()
     res = run_walkforward_nhl_and_nba_calibration(
         fetch_live_moneypuck=args.fetch_live,
         use_cached_nhl=not args.no_cache,
+        use_nba_lake=args.use_nba_lake,
         out_path=Path(args.out),
     )
     nhl = res["sports"]["NHL"]
@@ -470,6 +709,9 @@ if __name__ == "__main__":
         f"(n={nhl['n_oos']} brier={nhl['walkforward_brier']:.5f} vs {nhl['market_baseline_brier']:.5f} "
         f"logloss={nhl.get('walkforward_log_loss', 0.0):.5f} ece={nhl.get('walkforward_ece', 0.0):.5f} "
         f"win_acc={nhl.get('winner_accuracy', 0.0):.4f}) | "
-        f"NBA={nba['readiness']['readiness_tier']} (n={nba['n_oos']}) | "
+        f"NBA={nba['readiness']['readiness_tier']} "
+        f"(n={nba['n_oos']} brier={nba['walkforward_brier']:.5f} vs {nba['market_baseline_brier']:.5f} "
+        f"logloss={nba.get('walkforward_log_loss', 0.0):.5f} ece={nba.get('walkforward_ece', 0.0):.5f} "
+        f"win_acc={nba.get('winner_accuracy', 0.0):.4f}) | "
         f"MoneyPuck={res['moneypuck_live_environment']['status']}"
     )

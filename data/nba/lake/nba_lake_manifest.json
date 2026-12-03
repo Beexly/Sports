@@ -1,0 +1,356 @@
+{
+  "schema_version": "nba_historical_lake_manifest_v1",
+  "generated_at_utc": "2026-12-02T19:50:45.550536+00:00",
+  "bitemporal_available_at_utc_enforced": true,
+  "bitemporal_rule_game_tables": "available_at_utc = tipoff_utc + 4h (no future-leaked boxes or PBP)",
+  "bitemporal_rule_season_totals": "available_at_utc = min(season_regular_cutoff_utc, ingested_at_utc)",
+  "seasons_sportsdataverse": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+  ],
+  "seasons_pbpstats_totals": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26",
+    "2026-27"
+  ],
+  "seasons_pbpstats_assist_combos": [
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26",
+    "2026-27"
+  ],
+  "season_cutoffs_utc": {
+    "2018": "2018-04-12T06:30:00+00:00",
+    "2019": "2019-04-11T06:30:00+00:00",
+    "2020": "2020-08-15T05:00:00+00:00",
+    "2021": "2021-05-17T05:00:00+00:00",
+    "2022": "2022-04-11T05:30:00+00:00",
+    "2023": "2023-04-09T23:30:00+00:00",
+    "2024": "2024-04-14T23:30:00+00:00",
+    "2025": "2025-04-13T23:30:00+00:00",
+    "2026": "2026-04-13T04:30:00+00:00",
+    "2027": "2026-12-02T08:00:00+00:00"
+  },
+  "totals": {
+    "distinct_schedule_games": 12856,
+    "schedule_rows": 12856,
+    "team_box_rows": 23728,
+    "player_box_rows": 307764,
+    "pbp_rows": 5593502,
+    "pbp_partitions": 10,
+    "pbpstats_player_rows": 3485,
+    "pbpstats_player_cols": 257,
+    "pbpstats_team_rows": 210,
+    "pbpstats_team_cols": 242,
+    "pbpstats_assist_combo_rows": 31680,
+    "pbpstats_assist_combo_cols": 21
+  },
+  "duckdb_verification": {
+    "distinct_schedule_games": 12856,
+    "schedule_rows": 12856,
+    "team_box_rows": 23728,
+    "player_box_rows": 307764,
+    "pbp_rows": 5593502,
+    "bitemporal_violations": 0
+  },
+  "pbpstats_fetch_audit": {
+    "player_totals": {
+      "2020-21": {
+        "status": 200,
+        "rows": 500,
+        "error": null
+      },
+      "2021-22": {
+        "status": 200,
+        "rows": 500,
+        "error": null
+      },
+      "2022-23": {
+        "status": 200,
+        "rows": 500,
+        "error": null
+      },
+      "2023-24": {
+        "status": 200,
+        "rows": 500,
+        "error": null
+      },
+      "2024-25": {
+        "status": 200,
+        "rows": 500,
+        "error": null
+      },
+      "2025-26": {
+        "status": 200,
+        "rows": 500,
+        "error": null
+      },
+      "2026-27": {
+        "status": 200,
+        "rows": 485,
+        "error": null
+      }
+    },
+    "team_totals": {
+      "2020-21": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      },
+      "2021-22": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      },
+      "2022-23": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      },
+      "2023-24": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      },
+      "2024-25": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      },
+      "2025-26": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      },
+      "2026-27": {
+        "status": 200,
+        "rows": 30,
+        "error": null
+      }
+    },
+    "assist_combos": {
+      "2022-23": {
+        "status": 200,
+        "rows": 6613,
+        "error": null
+      },
+      "2023-24": {
+        "status": 200,
+        "rows": 6796,
+        "error": null
+      },
+      "2024-25": {
+        "status": 200,
+        "rows": 7192,
+        "error": null
+      },
+      "2025-26": {
+        "status": 200,
+        "rows": 7504,
+        "error": null
+      },
+      "2026-27": {
+        "status": 200,
+        "rows": 3575,
+        "error": null
+      }
+    }
+  },
+  "files": [
+    {
+      "relative_path": "data/nba/lake/schedule.parquet",
+      "rows": 12856,
+      "columns": 85,
+      "size_bytes": 1818259,
+      "sha256": "2a858e96e4fc676820e72e1d216500ee62a444209e744d8992ef7ce282b237ea",
+      "min_available_at_utc": "2017-10-18T04:00:00+00:00",
+      "max_available_at_utc": "2027-04-12T04:30:00+00:00",
+      "table": "schedule"
+    },
+    {
+      "relative_path": "data/nba/lake/team_box.parquet",
+      "rows": 23728,
+      "columns": 93,
+      "size_bytes": 1227314,
+      "sha256": "7b07cdc1c641f3d5687b00b1bce999b8c7394e5fc3c03ae72175d8e60f4fad48",
+      "min_available_at_utc": "2017-10-18T04:00:00+00:00",
+      "max_available_at_utc": "2026-12-02T08:00:00+00:00",
+      "table": "team_box",
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/player_box.parquet",
+      "rows": 307764,
+      "columns": 73,
+      "size_bytes": 5601050,
+      "sha256": "02d47a7c1e85b4c6d0ed3d78dc33649b70c62cb142f78ebf2f345df08233c886",
+      "min_available_at_utc": "2017-10-18T04:00:00+00:00",
+      "max_available_at_utc": "2026-12-02T08:00:00+00:00",
+      "table": "player_box",
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2018.parquet",
+      "rows": 601641,
+      "columns": 69,
+      "size_bytes": 20047637,
+      "sha256": "4534f35bf1943f470a02dd487cb6ed4200d608f3e848b6a17818af2f4bbb8c64",
+      "min_available_at_utc": "2017-10-18T04:00:00+00:00",
+      "max_available_at_utc": "2018-06-09T05:00:00+00:00",
+      "table": "pbp",
+      "season_year": 2018,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2019.parquet",
+      "rows": 626302,
+      "columns": 69,
+      "size_bytes": 20888211,
+      "sha256": "adf4d349523e09068f10b265dd4d5185bc6458c19ba3a7921fbd8548fb3d2cb0",
+      "min_available_at_utc": "2018-10-17T04:00:00+00:00",
+      "max_available_at_utc": "2019-06-14T05:00:00+00:00",
+      "table": "pbp",
+      "season_year": 2019,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2020.parquet",
+      "rows": 545584,
+      "columns": 71,
+      "size_bytes": 18502798,
+      "sha256": "4788111868ea2fb95efd6ab37cb653c9f8155a8199ba309199890d4eb781adbc",
+      "min_available_at_utc": "2019-10-23T04:00:00+00:00",
+      "max_available_at_utc": "2020-10-12T03:30:00+00:00",
+      "table": "pbp",
+      "season_year": 2020,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2021.parquet",
+      "rows": 545461,
+      "columns": 73,
+      "size_bytes": 18688858,
+      "sha256": "44baeb37affbbc6f532b8c95ce5651558d4c5ce06d684fe61f69f1c4a7197ea6",
+      "min_available_at_utc": "2020-12-23T04:00:00+00:00",
+      "max_available_at_utc": "2021-07-21T05:00:00+00:00",
+      "table": "pbp",
+      "season_year": 2021,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2022.parquet",
+      "rows": 617779,
+      "columns": 73,
+      "size_bytes": 21025739,
+      "sha256": "cbeed616ea332d10a766589fa13258c52637a5f49ac240843e21a60b67db5464",
+      "min_available_at_utc": "2021-10-20T03:30:00+00:00",
+      "max_available_at_utc": "2022-06-17T05:00:00+00:00",
+      "table": "pbp",
+      "season_year": 2022,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2023.parquet",
+      "rows": 620855,
+      "columns": 73,
+      "size_bytes": 20596385,
+      "sha256": "d74a979ad2bc2e4a5e06e2462b2027d85e97e9b7a8e409543ea01c2463390028",
+      "min_available_at_utc": "2022-10-19T03:30:00+00:00",
+      "max_available_at_utc": "2023-06-13T04:30:00+00:00",
+      "table": "pbp",
+      "season_year": 2023,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2024.parquet",
+      "rows": 614447,
+      "columns": 73,
+      "size_bytes": 20270958,
+      "sha256": "304f60ff0ad983b4a1bcf1fff5e6c886819bf55921489d33906a94fcffea90f3",
+      "min_available_at_utc": "2023-10-25T03:30:00+00:00",
+      "max_available_at_utc": "2024-06-18T04:30:00+00:00",
+      "table": "pbp",
+      "season_year": 2024,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2025.parquet",
+      "rows": 624997,
+      "columns": 73,
+      "size_bytes": 21085406,
+      "sha256": "9071d5a991bb496a699b863c76b9835f3d50eacca3f02a6ac82d6051c70dcd6b",
+      "min_available_at_utc": "2024-10-23T03:30:00+00:00",
+      "max_available_at_utc": "2025-06-23T04:00:00+00:00",
+      "table": "pbp",
+      "season_year": 2025,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2026.parquet",
+      "rows": 642472,
+      "columns": 73,
+      "size_bytes": 22327089,
+      "sha256": "138b22985277d4dab37644d07654aaa19a3a513a90b6d5cb84b787ad08d7e918",
+      "min_available_at_utc": "2025-10-22T03:30:00+00:00",
+      "max_available_at_utc": "2026-06-14T04:30:00+00:00",
+      "table": "pbp",
+      "season_year": 2026,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbp/pbp_2027.parquet",
+      "rows": 153964,
+      "columns": 79,
+      "size_bytes": 5827920,
+      "sha256": "deeccec28ffef328f13c06a3c7333d554ca3fd0b60e42f334bc913d84f35a655",
+      "min_available_at_utc": "2026-10-20T23:00:00+00:00",
+      "max_available_at_utc": "2026-12-02T08:00:00+00:00",
+      "table": "pbp",
+      "season_year": 2027,
+      "future_rows_dropped": 0
+    },
+    {
+      "relative_path": "data/nba/lake/pbpstats_player_totals.parquet",
+      "rows": 3485,
+      "columns": 257,
+      "size_bytes": 2205248,
+      "sha256": "010e9ebb8cfc317ad33a9e24b221e0d530cb66e529f038023f80cacf7ec5b02f",
+      "min_available_at_utc": "2021-05-17T05:00:00+00:00",
+      "max_available_at_utc": "2026-12-02T08:00:00+00:00",
+      "table": "pbpstats_player_totals"
+    },
+    {
+      "relative_path": "data/nba/lake/pbpstats_team_totals.parquet",
+      "rows": 210,
+      "columns": 242,
+      "size_bytes": 387655,
+      "sha256": "1a0ff66640c40ceaaa19a5f9e91b8b24a1a1ab8b6c974fcdf9232cc27f27944e",
+      "min_available_at_utc": "2021-05-17T05:00:00+00:00",
+      "max_available_at_utc": "2026-12-02T08:00:00+00:00",
+      "table": "pbpstats_team_totals"
+    },
+    {
+      "relative_path": "data/nba/lake/pbpstats_assist_combos.parquet",
+      "rows": 31680,
+      "columns": 21,
+      "size_bytes": 349980,
+      "sha256": "d6649e607e1db09458972f9f1b6906c8bf6553109426a282b89dd76f2bb2d086",
+      "min_available_at_utc": "2023-04-09T23:30:00+00:00",
+      "max_available_at_utc": "2026-12-02T08:00:00+00:00",
+      "table": "pbpstats_assist_combos"
+    }
+  ]
+}

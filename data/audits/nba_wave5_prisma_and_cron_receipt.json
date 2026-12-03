@@ -1,0 +1,90 @@
+{
+  "schema": "gse_nba_wave5_prisma_and_cron_receipt_v1",
+  "step": "w5-s02",
+  "builder": "H-5B",
+  "branch": "feat/nba-sovereign-v1-build",
+  "generated_at_utc": "2026-12-02T22:11:00Z",
+  "prisma": {
+    "version": "5.22.0",
+    "schema_path": "packages/db/prisma/schema.prisma",
+    "migration_path": "packages/db/prisma/migrations/20261202220000_add_nba_sovereign_tables/migration.sql",
+    "strictly_additive": true,
+    "existing_nfl_models_modified": false,
+    "prod_migrate_deploy_executed": false,
+    "env_files_modified": false,
+    "models_added": [
+      { "model": "NbaPlayer", "table": "nba_players" },
+      { "model": "NbaPlayerGameLog", "table": "nba_player_game_logs" },
+      { "model": "NbaInjurySnapshot", "table": "nba_injury_snapshots" },
+      { "model": "NbaRefereeAssignment", "table": "nba_referee_assignments" },
+      { "model": "NbaLineupSheafAudit", "table": "nba_lineup_sheaf_audits" },
+      { "model": "NbaPlayerPropSnapshot", "table": "nba_player_prop_snapshots" },
+      {
+        "model": "NbaSealedSlatePacket",
+        "table": "nba_sealed_slate_packets",
+        "unique_key": ["slateDate", "windowSlot", "lockVersion"]
+      }
+    ],
+    "validate_passed": true,
+    "generate_passed": true,
+    "db_typecheck_passed": true
+  },
+  "cron": {
+    "route_path": "apps/web/app/api/cron/refresh-nba-slate/route.ts",
+    "auth_mode": "bearer_only",
+    "auth_helper": "cronAuthError",
+    "sleep_window_guard": {
+      "ct_window": "02:30-06:30 America/Chicago",
+      "utc_cst_window": "08:30-12:30 UTC",
+      "executed_before_db": true
+    },
+    "phases_supported": ["midday", "live", "settle"],
+    "tier_b_fail_closed": true,
+    "mutated_public_gates": false,
+    "schedules": [
+      {
+        "path": "/api/cron/refresh-nba-slate?phase=midday",
+        "schedule": "33 15 * * *",
+        "collision_count": 0,
+        "sleep_window_overlap": false
+      },
+      {
+        "path": "/api/cron/refresh-nba-slate?phase=live",
+        "schedule": "11,26,43,56 17-23,0-5 * * *",
+        "collision_count": 0,
+        "sleep_window_overlap": false
+      },
+      {
+        "path": "/api/cron/refresh-nba-slate?phase=settle",
+        "schedule": "25 7 * * *",
+        "collision_count": 0,
+        "sleep_window_overlap": false
+      }
+    ],
+    "vercel_json_byte_identical": true,
+    "cron_manifest_in_sync": true,
+    "total_crons_declared": 19
+  },
+  "verification": {
+    "vitest_suites": {
+      "nba-cron-sleep-window.test.ts": { "passed": true, "tests": 6 },
+      "vercel-config-drift.test.ts": { "passed": true, "tests": 3 },
+      "cron-schedule-manifest.test.ts": { "passed": true, "tests": 13 },
+      "cron-route-auth-coverage.test.ts": { "passed": true, "tests": 13 },
+      "cron-route-existence.test.ts": { "passed": true, "tests": 15 },
+      "migration-additivity.test.ts": { "passed": true, "tests": 27 },
+      "sleep-window-and-sunday-harmony.test.ts": { "passed": true, "tests": 8 }
+    },
+    "trust_gate_passed": true
+  },
+  "owned_files": [
+    "packages/db/prisma/schema.prisma",
+    "packages/db/prisma/migrations/20261202220000_add_nba_sovereign_tables/migration.sql",
+    "apps/web/app/api/cron/refresh-nba-slate/route.ts",
+    "apps/web/vercel.json",
+    "vercel.json",
+    "apps/web/lib/ops/cron-schedule-manifest.ts",
+    "apps/web/__tests__/nba-cron-sleep-window.test.ts",
+    "data/audits/nba_wave5_prisma_and_cron_receipt.json"
+  ]
+}

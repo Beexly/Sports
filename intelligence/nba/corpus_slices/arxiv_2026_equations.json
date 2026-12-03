@@ -1,0 +1,1034 @@
+{
+  "schema_version": "1.0.0",
+  "commercial_use_blocked": true,
+  "learn_and_reason_only": true,
+  "source_folder_id": "1B9hguNExvL-o67UVZ_4OhNbc2zkAoP8D",
+  "pdf_folder_id": "1Szchg_jQB9qBrMK1uzV9YcLt1lJOuTJB",
+  "extracted_at_utc": "2026-12-02T19:25:00Z",
+  "total_equations": 45,
+  "equations": [
+    {
+      "id": "NBA-ARXIV-EQ-001",
+      "title": "Referee Impact Metric (RIM) Event Leverage and Game Swing per Call",
+      "paper_ref": "Duma et al. (2026) - Quantifying Officiating Impact in the NBA: A Referee Impact Metric Analysis Using ESPN Win-Probability Data",
+      "drive_id": "1qZP1kKJRD-da3lhFXjOdv6KpyJ5PLnRN",
+      "target_layer": "L07",
+      "formula_ascii": "l_eg = w_eg(+) - w_eg(-); r_g = sum_{e=1}^{n_g} l_eg; c_g = r_g / n_g",
+      "variables": {
+        "l_eg": "win-probability leverage swing of foul event e in game g",
+        "w_eg(-)": "pre-foul win probability from ESPN feed",
+        "w_eg(+)": "post-foul win probability from ESPN feed",
+        "n_g": "total foul events in game g",
+        "r_g": "game-level Referee Impact Metric (total foul-related WP movement)",
+        "c_g": "average win-probability swing per whistle"
+      },
+      "empirical_values": {
+        "seasons": "2021-22 through 2024-25",
+        "regular_season_games": 4876,
+        "postseason_games": 356,
+        "crew_size": 3,
+        "notes_on_attribution": "ESPN identifies 3-person crew only; RIM measures crew-game association"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Transitions officiating evaluation from raw foul counts to leverage-weighted win-probability swings."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-002",
+      "title": "Signed Foul Disparity and Additive Referee-Team Excess Residual",
+      "paper_ref": "Duma et al. (2026) - Quantifying Officiating Impact in the NBA (RIM)",
+      "drive_id": "1qZP1kKJRD-da3lhFXjOdv6KpyJ5PLnRN",
+      "target_layer": "L07",
+      "formula_ascii": "s_ig = o_ig - f_ig; x_ij = y_ij - (a_i + b_j - m)",
+      "variables": {
+        "s_ig": "signed foul disparity favoring team i in game g",
+        "o_ig": "fouls charged to opponent of team i in game g",
+        "f_ig": "fouls charged to team i in game g",
+        "x_ij": "excess outcome for referee i and team j relative to additive baseline",
+        "y_ij": "observed average outcome (signed RIM or foul disparity) for pair (i,j)",
+        "a_i": "referee i mean outcome",
+        "b_j": "team j mean outcome",
+        "m": "global mean outcome"
+      },
+      "empirical_values": {
+        "expanded_panel_rows": 29256,
+        "qualified_pairs_min_5_games": 2175,
+        "regular_season_team_game_obs": 9752,
+        "postseason_team_game_obs": 712
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Screening residual isolating referee-team interaction anomalies beyond additive team and crew baselines."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-003",
+      "title": "Referee Fixed-Effects Conditioning and Omitted-Variable Robustness Value",
+      "paper_ref": "Duma et al. (2026) - Quantifying Officiating Impact in the NBA (RIM)",
+      "drive_id": "1qZP1kKJRD-da3lhFXjOdv6KpyJ5PLnRN",
+      "target_layer": "L07",
+      "formula_ascii": "y_ig = alpha + beta*h_ig + tau_i + omega_{j(i,g)} + lambda_t + pi_p + eps_ig; rho = (-t^2 + sqrt(t^4 + 4*nu*t^2)) / (2*nu)",
+      "variables": {
+        "y_ig": "signed foul disparity or signed team RIM for team i in game g",
+        "h_ig": "home indicator for team i in game g",
+        "tau_i": "team fixed effect",
+        "omega_{j(i,g)}": "opponent fixed effect",
+        "lambda_t": "season fixed effect",
+        "pi_p": "playoff series-state fixed effect",
+        "rho": "equal-strength partial association required for an omitted confounder to zero out estimate",
+        "t": "cluster-robust t-statistic",
+        "nu": "residual degrees of freedom"
+      },
+      "empirical_values": {
+        "postseason_series_games": 332,
+        "postseason_team_game_obs": 664,
+        "clustering": "standard errors clustered by game"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Filters raw home/away and series-state officiating splits through team, opponent, season, and series controls."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-004",
+      "title": "Bayesian Gamma Fouling-Time Model with Monotone Foul-Level Constraints",
+      "paper_ref": "Chu & Swartz (2019/2020) - Foul Accumulation in the NBA",
+      "drive_id": "1qLkQyTOwnb9F3x4_lCK1qi-cXyAU4WeB",
+      "target_layer": "L16",
+      "formula_ascii": "X_j^(n) ~ Gamma(alpha_in, beta_in); E[X_j^(n)] = alpha_in / beta_in; Y_j^(n) = min(X_j^(n), C_j^(n)); alpha_i1/beta_i1 >= alpha_i2/beta_i2 >= ... >= alpha_i6/beta_i6; alpha_in >= 1.0",
+      "variables": {
+        "X_j^(n)": "playing minutes elapsed between (n-1)-th and n-th personal foul for player i in match j",
+        "C_j^(n)": "random right-censoring time (game/stint end without committing n-th foul)",
+        "alpha_in": "Gamma shape parameter for player i at foul level n=1..6",
+        "beta_in": "Gamma rate parameter for player i at foul level n=1..6"
+      },
+      "empirical_values": {
+        "exponential_lrt_rejection_pct": 0.20,
+        "increasing_hazard_alpha_gt_1_count": "821 of 1010 player-foul pairs",
+        "integrated_brier_bayesian_foul_1_to_5": [0.123, 0.132, 0.136, 0.161, 0.147],
+        "integrated_brier_exponential_foul_1_to_5": [0.123, 0.133, 0.138, 0.167, 0.159],
+        "integrated_brier_foul_6_bayes_vs_mle": {"bayesian": 0.160, "mle": 0.150},
+        "position_ordering_mean_time": "Bigs < Forwards < Guards"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Rejects memoryless Exponential assumption; enforces non-decreasing fatigue/foul hazard across foul levels 1..6."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-005",
+      "title": "Cumulative Foul-Out Survival Distribution and Re-Entry Minute Budget",
+      "paper_ref": "Chu & Swartz (2019/2020) - Foul Accumulation in the NBA",
+      "drive_id": "1qLkQyTOwnb9F3x4_lCK1qi-cXyAU4WeB",
+      "target_layer": "L16",
+      "formula_ascii": "T_k = sum_{n=k+1}^{6} X_pred^(n); t_reentry(q) = Quantile_q(T_5)",
+      "variables": {
+        "T_k": "posterior predictive remaining playing minutes before 6th (foul-out) foul after committing k-th foul",
+        "X_pred^(n)": "posterior predictive draw of time to n-th foul integrated over MCMC posterior of (alpha_in, beta_in)",
+        "t_reentry(q)": "remaining game minutes threshold giving (1-q) probability of finishing without fouling out"
+      },
+      "empirical_values": {
+        "lebron_james_6th_foul_mean_min": 9.9,
+        "lebron_james_quantiles_10_30_50_min": [1.3, 4.2, 7.5],
+        "karl_anthony_towns_quantiles_10_30_50_min": [0.8, 2.6, 4.8],
+        "damian_lillard_median_after_2_fouls_min": ">48.0",
+        "giannis_mean_foul_1_vs_3_min": [11.6, 10.9],
+        "harrison_barnes_mean_foul_1_vs_3_min": [23.8, 16.8]
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Replaces naive Q+1 benching heuristic with player-specific foul-out survival quantiles for minutes projections."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-006",
+      "title": "Asymmetric Offensive/Defensive Ridge Player RAPM Prior",
+      "paper_ref": "Petridis & Pelechrinis (2026) - Lineup Regularized Adjusted Plus-Minus (L-RAPM)",
+      "drive_id": "1vMdMFC7bOyPul0JCqMbQyYP4ZCEdqCgH",
+      "target_layer": "L14",
+      "formula_ascii": "min_{gamma} sum_{i=1}^{n} (y_i - gamma_0 - sum_{j=1}^{m} gamma_{j,off}*x_{i,j,off} - sum_{j=1}^{m} gamma_{j,def}*x_{i,j,def})^2 + lambda_off * sum gamma_{j,off}^2 + lambda_def * sum gamma_{j,def}^2",
+      "variables": {
+        "y_i": "points scored during possession i",
+        "gamma_0": "league-average points per possession (PPP)",
+        "gamma_{j,off}": "offensive PPP contribution above average for player j",
+        "gamma_{j,def}": "defensive PPP saved below average by player j",
+        "lambda_off": "offensive ridge penalty",
+        "lambda_def": "defensive ridge penalty"
+      },
+      "empirical_values": {
+        "validation_season": "2022-23 NBA",
+        "optimal_lambda_off": 4000,
+        "optimal_lambda_def": 6000,
+        "rookie_fallback_rating": -1.0
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Defense requires stronger shrinkage (lambda_def=6000 > lambda_off=4000) because offensive performance stabilizes faster."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-007",
+      "title": "Player-Prior-Centered Lineup RAPM (L-RAPM)",
+      "paper_ref": "Petridis & Pelechrinis (2026) - Lineup Regularized Adjusted Plus-Minus (L-RAPM)",
+      "drive_id": "1vMdMFC7bOyPul0JCqMbQyYP4ZCEdqCgH",
+      "target_layer": "L14",
+      "formula_ascii": "pi_{L,off} = league_ppp + sum_{k=1}^{5} gamma_{k,off}; pi_{L,def} = league_ppp + sum_{k=1}^{5} gamma_{k,def}; min_{beta} sum_{i=1}^{n} (y_i - beta_0 - sum_j beta_{j,off}*x_{i,j,off} - sum_j beta_{j,def}*x_{i,j,def})^2 + lambda * sum_j ((beta_{j,off}-pi_{j,off})^2 + (beta_{j,def}-pi_{j,def})^2)",
+      "variables": {
+        "pi_{L,off}": "additive 5-player RAPM prior for offensive lineup L",
+        "pi_{L,def}": "additive 5-player RAPM prior for defensive lineup L",
+        "beta_{j,off}": "posterior lineup offensive PPP coefficient",
+        "beta_{j,def}": "posterior lineup defensive PPP coefficient",
+        "lambda": "lineup shrinkage penalty toward player-sum prior"
+      },
+      "empirical_values": {
+        "typical_lineup_possessions_per_season": "30-40",
+        "unseen_lineup_rmse_improvement_delta": 0.05,
+        "game_point_equivalent_of_1_5_pct_rmse_gain": 3.4,
+        "evaluation_protocol": "2023-24 expanding-window weekly OOS starting week 5"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Shrinks sparse 5-man lineups toward sum of prior-season player RAPMs instead of zero; handles unseen lineups smoothly."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-008",
+      "title": "Defensive Motor Index (DMI) 5-Component Hustle Composite",
+      "paper_ref": "Gurijala (2025) - Defensive Motor Index (DMI): A New Metric for Evaluating Defensive Effort and Impact in the NBA",
+      "drive_id": "1gYTBBMjGLYJtiCAs3zwvLeN-y_j-HdUj",
+      "target_layer": "L22",
+      "formula_ascii": "DMI_100 = 0.30*DFL_100 + 0.20*LBR_100 + 0.20*CS_100 + 0.15*TDE_100 + 0.15*(STL_100 + BLK_100)",
+      "variables": {
+        "DFL_100": "deflections normalized per 100 defensive possessions",
+        "LBR_100": "loose ball recoveries per 100 defensive possessions",
+        "CS_100": "contested shots per 100 defensive possessions",
+        "TDE_100": "transition defense stops/effectiveness per 100 defensive possessions",
+        "STL_100 + BLK_100": "steals plus blocks per 100 defensive possessions"
+      },
+      "empirical_values": {
+        "sample_filter": "2023-24 NBA, >=40 GP, top 200 defensive possessions",
+        "elite_dmi_threshold": ">5.0 (Caruso ~5.8, Draymond ~5.5, Covington ~5.2)",
+        "low_effort_dmi_threshold": "<3.5 (Beal ~3.1)",
+        "scaled_distribution_mean_sd": "mean=50, sd=15, range=20-100"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Weights hustle/disruption signals (70% deflections/loose balls/contests + 15% transition) over box steals/blocks (15%)."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-009",
+      "title": "Random Forest Workload/Recency Injury-Risk Classifier and Cost-Ratio Threshold",
+      "paper_ref": "Wang (2025) - Using Injury-Risk Forecasting to Quantify Financial Impact in the NBA",
+      "drive_id": "1QnnDAeLhvMROPqbJqaTQ0iuk18jgWU1b",
+      "target_layer": "L09",
+      "formula_ascii": "p_inj(x_it) = (1/B) * sum_{b=1}^{B} T_b(x_it); alert = 1{p_inj(x_it) >= tau*(c)}; c = Cost_FN / Cost_FP",
+      "variables": {
+        "p_inj(x_it)": "predicted probability of next-game injury for player i at game t",
+        "T_b": "b-th Random Forest decision tree (B=500, mtry=16, nodesize=1)",
+        "x_it": "21-variable workload/recency vector (delta_mins, avg_mins_L5, days_since_last_inj, rest_days, close_game_flag)",
+        "c": "cost ratio of false negative to false positive",
+        "tau*(c)": "cost-minimizing probability classification cutoff"
+      },
+      "empirical_values": {
+        "dataset_span": "2012-2023 (8253 games, 1211 players, 140879 obs, base injury rate 0.03)",
+        "optimal_mtry": 16,
+        "summed_roc_metric_mtry16": 8.087,
+        "optimal_threshold_at_c1": 0.02,
+        "oos_sensitivity_at_0_02": 0.69,
+        "oos_specificity_at_0_02": 0.62,
+        "accuracy_at_0_02": 0.63,
+        "top_gini_features": ["change_in_mins_last_game", "avg_mins_last_5", "days_since_last_injury", "days_of_rest"]
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Workload spikes (minute jumps, compressed 5-game minutes, short rest, recent injury) dominate static age/height."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-010",
+      "title": "Per-Game Expected Injury Financial Cost and Preventive Rest Savings",
+      "paper_ref": "Wang (2025) - Using Injury-Risk Forecasting to Quantify Financial Impact in the NBA",
+      "drive_id": "1QnnDAeLhvMROPqbJqaTQ0iuk18jgWU1b",
+      "target_layer": "L09",
+      "formula_ascii": "E[Cost_it] = p_inj(x_it) * (Salary_i / 82) * E[Duration_missed_games]; Savings_it = E[Cost_it | play] - E[Cost_it | rest_delta_days]",
+      "variables": {
+        "E[Cost_it]": "expected salary loss from potential injury in game t",
+        "Salary_i / 82": "per-game salary assuming 82-game regular season",
+        "E[Duration_missed_games]": "empirical mean games missed per injury event",
+        "Savings_it": "expected cost reduction from resting high-risk player (p_inj > 0.10)"
+      },
+      "empirical_values": {
+        "expected_vs_actual_team_cost_corr_r": 0.955,
+        "league_expected_cost_2012_usd_m": 53.1,
+        "league_expected_cost_2022_usd_m": 471.1,
+        "risk_threshold_for_rest_sim": 0.10,
+        "peak_league_annual_rest_savings_2021_usd_m": 5.75
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Quantifies load-management incentive (L05/L09) when high-salaried stars face elevated workload-spike injury risk."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-011",
+      "title": "Two-Stage Rebounding Factorization and Stage-1 Multinomial Allocation",
+      "paper_ref": "Kiriazis, Genest & Leblanc (NESSIS 2023) - Bayesian Two-Stage Framework for Lineup-Independent Assessment of Individual Rebounding",
+      "drive_id": "1vDu3mcsbFJn-G3F2sArzeSuBQkEa1B0o",
+      "target_layer": "L12",
+      "formula_ascii": "P(A collects reb) = P(A collects reb | A_team collects reb) * P(A_team collects reb); log(p_{i,L} / p_{team,L}) = gamma_i",
+      "variables": {
+        "P(A collects reb | A_team collects reb)": "gamma-level within-team conditional allocation (6-way multinomial: 5 players + team)",
+        "P(A_team collects reb)": "beta-level lineup-vs-lineup team rebounding probability",
+        "gamma_i": "intrinsic log-odds of player i claiming a team rebound relative to the common team-rebound category"
+      },
+      "empirical_values": {
+        "dataset": "2021-22 NBA play-by-play via nba_api",
+        "unseen_lineup_eval_bin_size": 1940,
+        "seen_lineup_eval_bin_size": 560,
+        "key_finding_1": "ball-dominant engines and 3pt threats are underrated offensive rebounders",
+        "key_finding_2": "guards/ball-handlers are overrated defensive rebounders due to team funneling"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Separates individual rebound funneling (gamma-level) from true team rebounding lift (beta-level)."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-012",
+      "title": "Stage-2 Lineup-Opposed Logistic Rebounding Model and Lagrangian Ability Spread",
+      "paper_ref": "Kiriazis, Genest & Leblanc (NESSIS 2023) - Bayesian Two-Stage Rebounding",
+      "drive_id": "1vDu3mcsbFJn-G3F2sArzeSuBQkEa1B0o",
+      "target_layer": "L12",
+      "formula_ascii": "p_L = exp(alpha + sum_{i=1}^{5} beta_i^D - sum_{j=1}^{5} beta_j^O) / (1 + exp(alpha + sum_{i=1}^{5} beta_i^D - sum_{j=1}^{5} beta_j^O))",
+      "variables": {
+        "p_L": "probability defensive lineup secures defensive rebound against offensive lineup",
+        "beta_i^D": "lineup-independent defensive rebounding ability of defender i",
+        "beta_j^O": "lineup-independent offensive rebounding ability of offensive player j",
+        "alpha": "shift-identifiability offset separating defensive and offensive ability clouds"
+      },
+      "empirical_values": {
+        "lagrangian_dreb_cloud_span_beta_max_minus_min": 0.340,
+        "lagrangian_oreb_cloud_span_beta_max_minus_min": 0.292,
+        "dreb_rate_bounds_assumed": [0.50, 0.90],
+        "oreb_rate_diff_assumed": 0.35
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Captures diminishing returns via logistic link and resolves defensive-vs-offensive collinearity with bounded priors."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-013",
+      "title": "GARCH(1,1) Conditional Game-Score Volatility Consistency Estimator",
+      "paper_ref": "Davila (NESSIS 2025) - Evaluating NBA Player Consistency through GARCH Modeling",
+      "drive_id": "17Tl7CikSWCzX8f_04II9jSNGhzolYHl6",
+      "target_layer": "L20",
+      "formula_ascii": "GS_t = mu + eps_t; eps_t = sigma_t * z_t; sigma_t^2 = omega + alpha * eps_{t-1}^2 + beta * sigma_{t-1}^2",
+      "variables": {
+        "GS_t": "player Game Score in game t",
+        "sigma_t^2": "time-varying conditional variance of player performance",
+        "omega": "GARCH volatility constant (baseline game-to-game variance rank metric)",
+        "alpha": "ARCH shock persistence parameter",
+        "beta": "GARCH lagged variance persistence parameter"
+      },
+      "empirical_values": {
+        "season": "2023-24 NBA (>26000 game performances, >=10 mpg, >=65 GP)",
+        "most_consistent_overall": {"Drew Eubanks": 1.82e-5, "Joe Ingles": 1.89e-5, "Kris Dunn": 2.02e-5},
+        "most_consistent_32plus_mpg": {"Max Strus": 3.89e-5, "Josh Hart": 4.26e-5, "Pascal Siakam": 4.51e-5},
+        "least_consistent_overall": {"Tyrese Haliburton": 65.92, "Zion Williamson": 58.03, "Fred VanVleet": 48.32}
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Quantifies heteroskedastic game-to-game floor/ceiling volatility for player prop quantile intervals."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-014",
+      "title": "Factorial Back-to-Back Fatigue Margin and Logistic Win-Probability Model",
+      "paper_ref": "Post, Stefanski & Osborne (NESSIS 2017) - Scheduling Effects in the NBA and NHL and Their Betting Markets",
+      "drive_id": "1WMQAvQlHW2xABbcOTTCGpQaIvrAoZn28",
+      "target_layer": "L08",
+      "formula_ascii": "Y_i = beta_0 + sum_t beta_t^H * x_{it}^H + sum_t beta_t^V * x_{it}^V + beta_HP*x_{i,31} + beta_VP*x_{i,32} + beta_HVP*x_{i,33} + eps_i; logit(pi_i) = x_i * beta",
+      "variables": {
+        "Y_i": "home margin of victory in game i",
+        "x_{it}^H, x_{it}^V": "season-nested home and visitor team indicators",
+        "x_{i,31}, x_{i,32}, x_{i,33}": "home played yesterday, visitor played yesterday, and interaction indicators",
+        "pi_i": "home win probability"
+      },
+      "empirical_values": {
+        "nba_sample_games": 4920,
+        "visitor_b2b_rate": 0.30,
+        "home_b2b_rate": 0.14,
+        "adj_mov_home_idle_visitor_played": 3.8,
+        "adj_mov_home_idle_visitor_idle": 2.6,
+        "adj_mov_home_played_visitor_played": 2.3,
+        "adj_mov_home_played_visitor_idle": 0.6,
+        "fatigue_interaction_p_value": 0.4083,
+        "adj_win_prob_home_idle_vs_played": {"v_played": 0.65, "v_idle": 0.60, "h_played_v_idle": 0.52},
+        "mean_fatigue_adjusted_nba_hca": 2.3
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Visitors play B2B >2x as often as home teams (30% vs 14%); fatigue effects are additive (interaction p=0.41) and inflate raw HCA."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-015",
+      "title": "Overtime-Debiased Total Points Regression and Prospective O/U Discrepancy Filter",
+      "paper_ref": "Post, Stefanski & Osborne (NESSIS 2017) - Scheduling Effects in NBA and NHL Betting Markets",
+      "drive_id": "1WMQAvQlHW2xABbcOTTCGpQaIvrAoZn28",
+      "target_layer": "L02",
+      "formula_ascii": "gsum2_i = mu + theta_{H(i)} + theta_{V(i)} + gamma * I(overtime_i) + eps_i; PD5_i = round(gsum2_hat_i(OT=0) - OU_i, 5)",
+      "variables": {
+        "gsum2_i": "total points scored in game i",
+        "theta_{H(i)}, theta_{V(i)}": "home and visiting team scoring/defending parameters fit strictly prior to pick date",
+        "I(overtime_i)": "overtime indicator included in training, set to 0 at forecast time",
+        "PD5_i": "rounded difference between OT-debiased total forecast and posted Over/Under line"
+      },
+      "empirical_values": {
+        "win_rate_abs_pd5_ge_10_with_ot": 0.543,
+        "n_games_abs_pd5_ge_10_with_ot": 898,
+        "p_value_vs_50_pct": 0.01,
+        "win_rate_false_signal_without_ot_only": 0.454
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Training totals without an OT dummy biases team scoring estimates upward and loses money (45.4%); debiasing OT raises |PD5|>=10 to 54.3%."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-016",
+      "title": "NBA Point Spread Market Calibration Regression",
+      "paper_ref": "Post, Stefanski & Osborne (NESSIS 2017) - Scheduling Effects in NBA and NHL Betting Markets",
+      "drive_id": "1WMQAvQlHW2xABbcOTTCGpQaIvrAoZn28",
+      "target_layer": "L26",
+      "formula_ascii": "MOV_hat = 0.01 + 0.95 * V_spread; V_spread = mu_team_spread + fatigue_effects",
+      "variables": {
+        "MOV_hat": "fitted home margin of victory",
+        "V_spread": "closing Vegas point spread",
+        "fatigue_effects": "home/visitor played-yesterday factorial terms"
+      },
+      "empirical_values": {
+        "spread_r2_from_team_season_plus_fatigue": 0.8188,
+        "spread_root_mse": 2.9097,
+        "h_ystrday_F_stat": 71.22,
+        "v_ystrday_F_stat": 35.55,
+        "n_games_glm": 6119
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Establishes market pricing efficiency baseline (81.9% spread variance explained by team strength + B2B fatigue)."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-017",
+      "title": "Decision-Readiness Constrained Expected Utility Objective",
+      "paper_ref": "Zhou et al. (2026) - From Metrics to Decisions in NBA Analytics (arXiv:2609.27245)",
+      "drive_id": "13D26Y8j3vSZlY71DOEz0q64IMu_qwodV",
+      "target_layer": "L25",
+      "formula_ascii": "a* = argmax_{a in A(I_t, M_t)} E[U(Y(a, s)) | I_t] - rho * Risk(L(Y(a, s)))",
+      "variables": {
+        "I_t": "point-in-time information state frozen prior to decision cutoff t",
+        "M_t": "observable or reconstructed opportunity set at time t",
+        "A(I_t, M_t)": "legally and operationally feasible action set (roster, cap/apron, rotation)",
+        "Y(a, s)": "counterfactual outcome distribution under action a and state s",
+        "U(.)": "team/bettor utility function",
+        "Risk(L(.))": "downside loss risk functional weighted by risk aversion rho"
+      },
+      "empirical_values": {
+        "decision_readiness_gates": 6,
+        "retained_nba_reports": 58,
+        "prospective_decision_evaluations_in_corpus": 0
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Enforces 6 decision-readiness gates: point-in-time validity, uncertainty, portability, feasibility, opportunity-set, and evaluation."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-018",
+      "title": "Coupled Player-State Vector to Team-Date Decision Value Mapping",
+      "paper_ref": "Zhou et al. (2026) - From Metrics to Decisions in NBA Analytics (arXiv:2609.27245)",
+      "drive_id": "13D26Y8j3vSZlY71DOEz0q64IMu_qwodV",
+      "target_layer": "L14",
+      "formula_ascii": "X_{p,t,d} = (A_{p,t}, R_{p,t,d}, S_{p,t,d}, H_{p,t}); V_{p,t,d} = Phi(X_{p,t,d}, Cost_{p,t}, Context_{team,t})",
+      "variables": {
+        "A_{p,t}": "player ability state at time t",
+        "R_{p,t,d}": "role assignment under decision d",
+        "S_{p,t,d}": "lineup synergy and scheme interaction",
+        "H_{p,t}": "availability and health state",
+        "V_{p,t,d}": "team-date decision value"
+      },
+      "empirical_values": {
+        "maturity_streams": 7,
+        "claim_levels": 5
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Rejects context-invariant player ratings in favor of coupled ability-role-synergy-health evaluation."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-019",
+      "title": "Fundamental Profit-Bias Identity in Two-Sided Sports Betting",
+      "paper_ref": "Dmochowski (2026) - The Profit-Bias Identity in Sports Betting: Bookmaker Profit as the Public's Prediction Error",
+      "drive_id": "1Sf8xwFVY2xkpu1ayrPtDXdpLUcmAHcth",
+      "target_layer": "L26",
+      "formula_ascii": "E[pi(s)] = (1 + phi) * Q(s) - phi; Q(s) = b_{h,L}(s)*F_m(s) + b_{v,L}(s)*(1 - F_m(s))",
+      "variables": {
+        "E[pi(s)]": "bookmaker expected profit per unit handle at line s (symmetric vig phi, no push)",
+        "phi": "winning profit per unit wagered (0.9091 at -110)",
+        "Q(s)": "expected fraction of total handle wagered on the eventual losing side",
+        "b_{h,L}(s)": "E[B_h(s) | M < s], conditional home share when home loses",
+        "b_{v,L}(s)": "E[B_v(s) | M > s], conditional visitor share when visitor loses",
+        "F_m(s)": "Pr(M < s), outcome CDF at posted spread/line s"
+      },
+      "empirical_values": {
+        "standard_minus_110_phi": 0.90909,
+        "balanced_book_hold_h": 0.04545,
+        "standard_vig": 0.04762
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Distribution-free identity showing book profit is strictly affine in losing-side handle Q(s), generalizing Levitt (2004)."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-020",
+      "title": "Anatomy of Bookmaker Margin: Shading, Lean, and Outcome Covariance",
+      "paper_ref": "Dmochowski (2026) - The Profit-Bias Identity in Sports Betting",
+      "drive_id": "1Sf8xwFVY2xkpu1ayrPtDXdpLUcmAHcth",
+      "target_layer": "L26",
+      "formula_ascii": "Q(s) = 0.5 + 2*theta(s)*lambda(s) + 2*Cov(B_h(s), 1{M < s}); theta(s) = F_m(s) - 0.5; lambda(s) = E[B_h(s)] - 0.5; delta(s) = b_{h,L}(s) - b_{h,W}(s)",
+      "variables": {
+        "theta(s)": "book price shading (deviation of median-implied spread from true outcome probability)",
+        "lambda(s)": "public directional lean away from 50/50 split",
+        "Cov(B_h(s), 1{M < s})": "F_m(s)*(1-F_m(s))*delta(s), outcome-covariant handle error",
+        "delta(s)": "square (>0) vs sharp (<0) public losing-vs-winning share discrepancy"
+      },
+      "empirical_values": {
+        "n_games_empirical": 1139,
+        "pooled_delta_pp": "+5.8 pp (p=0.0004)",
+        "stratified_home_fav_delta_pp": "-1.5 pp (p=0.51)",
+        "stratified_away_fav_delta_pp": "+0.6 pp (p=0.79)",
+        "home_underdog_late_slope_p": 0.038
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Shows pooled public bias can be a Simpson's paradox driven by favorite bias; shading only boosts profit when matched with lean."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-021",
+      "title": "Public-Belief Misclassification Equivalence of Sportsbook Profit",
+      "paper_ref": "Dmochowski (2026) - The Profit-Bias Identity in Sports Betting",
+      "drive_id": "1Sf8xwFVY2xkpu1ayrPtDXdpLUcmAHcth",
+      "target_layer": "L26",
+      "formula_ascii": "Y = X + eps + V; M = X + U; B_h(s) = 1{Y > s}; Q(s) = Pr(sign(Y - s) != sign(M - s))",
+      "variables": {
+        "X": "latent true expected game outcome",
+        "Y": "aggregate public belief signal with systematic bias eps and noise V",
+        "M": "realized outcome with independent noise U",
+        "Q(s)": "classification error rate of binary public predictor 1{Y > s} against M > s"
+      },
+      "empirical_values": {
+        "book_profit_regime": "profitable iff Q(s) > phi/(1+phi) = 0.4762 at -110"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Proves expected bookmaker profit equals an affine function of the public's binary classification error."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-022",
+      "title": "Goldilocks Zone Joint Bookmaker-and-Bettor Profitability Condition",
+      "paper_ref": "Dmochowski (2026) - The Profit-Bias Identity in Sports Betting",
+      "drive_id": "1Sf8xwFVY2xkpu1ayrPtDXdpLUcmAHcth",
+      "target_layer": "L26",
+      "formula_ascii": "tau = phi / (1 + phi); G = {s : Q(s) > tau} intersect {s : F_m(s) < tau or F_m(s) > 1 - tau}; F*(s) = (tau - b_{v,L}(s)) / (b_{h,L}(s) - b_{v,L}(s))",
+      "variables": {
+        "tau": "breakeven vig threshold (0.4762 at -110; 1 - tau = 0.5238)",
+        "G": "Goldilocks Zone where both sportsbook (Q > tau) and small +EV bettor profit",
+        "F*(s)": "crossover outcome CDF threshold when b_min(s) <= tau < b_max(s)"
+      },
+      "empirical_values": {
+        "minus_110_tau": 0.47619,
+        "minus_110_one_minus_tau": 0.52381
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Establishes exact structural tail condition (F_m < tau or > 1-tau) required for a small +EV bettor to beat vig."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-023",
+      "title": "Exact Acyclic Backward-Recursion Martingale Win-Probability Surface",
+      "paper_ref": "Mishra (2026) - The Calibration-Leverage Tradeoff in Exactly Solvable Win-Probability Models (arXiv:2608.14696)",
+      "drive_id": "1vM7IOehWzqrG9yUFZzqbiNNI2y6ACpoI",
+      "target_layer": "L25",
+      "formula_ascii": "V(s) = sum_o p_o(s) * V(s'_o); E[V(s') - V(s) | s] = 0",
+      "variables": {
+        "s": "complete discrete scoreboard state",
+        "p_o(s)": "estimated state-transition probability for atomic event o",
+        "s'_o": "successor scoreboard state under outcome o",
+        "V(s)": "exact martingale win probability solved by backward induction"
+      },
+      "empirical_values": {
+        "martingale_precision": 1e-9,
+        "mean_empirical_one_step_wp_drift": 0.00048,
+        "synthetic_coin_flip_swing_check": 0.5000
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Guarantees exact zero-expectation WP transitions for attribution, exposing calibration tension under serial scoring persistence."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-024",
+      "title": "Exponential Recency-Weighted Era-Drift Correction in Transition Layer",
+      "paper_ref": "Mishra (2026) - The Calibration-Leverage Tradeoff (arXiv:2608.14696)",
+      "drive_id": "1vM7IOehWzqrG9yUFZzqbiNNI2y6ACpoI",
+      "target_layer": "L25",
+      "formula_ascii": "w_t = 2^(-(T - t) / h); p_o(s; h) = (sum_i w_{t(i)} * 1{o_i = o, s_i = s} + alpha * p_parent(o)) / (sum_i w_{t(i)} * 1{s_i = s} + alpha)",
+      "variables": {
+        "h": "exponential decay half-life in seasons selected by rolling-origin CV subject to ESS >= 15%",
+        "T - t": "season lag from current evaluation boundary",
+        "p_parent(o)": "hierarchical Dirichlet shrinkage parent distribution"
+      },
+      "empirical_values": {
+        "optimal_half_life_seasons": 0.75,
+        "min_ess_constraint": 0.15,
+        "brier_improvement": "0.1637 -> 0.1489 (63% gap closed)",
+        "logloss_improvement": "0.5313 -> 0.4741",
+        "ece_improvement": "0.1627 -> 0.1310"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Handles secular scoring inflation inside the transition estimator without breaking the exact martingale recursion."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-025",
+      "title": "State-Conditional Leverage Index and De-Drifted WPA Attribution",
+      "paper_ref": "Mishra (2026) - The Calibration-Leverage Tradeoff (arXiv:2608.14696)",
+      "drive_id": "1vM7IOehWzqrG9yUFZzqbiNNI2y6ACpoI",
+      "target_layer": "L23",
+      "formula_ascii": "swing(s) = sum_o p_o(s) * |V(s'_o) - V(s)|; LI(s) = swing(s) / E_emp[swing]; WPA_dedrift(e) = (V(s') - V(s)) - E[Delta V | V(s) in bin_0.02]",
+      "variables": {
+        "swing(s)": "conditional mean absolute deviation of next-event WP",
+        "LI(s)": "normalized leverage index (LI=1 at mean state)",
+        "WPA_dedrift(e)": "state-conditionally de-drifted win probability added removing calibration drift per 0.02 WP bin"
+      },
+      "empirical_values": {
+        "mean_baseline_swing_per_event": 0.0170,
+        "contested_bin_drift_max": 0.0019,
+        "aggregate_undrifted_bias": "+62.3 wins",
+        "clutch_split_cutoff_LI": 2.0
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "De-drifts realized WPA within 0.02 probability bins so calibration drift is not misattributed as player clutch skill."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-026",
+      "title": "Dual-Surface Calibration-Leverage Separation Principle",
+      "paper_ref": "Mishra (2026) - The Calibration-Leverage Tradeoff (arXiv:2608.14696)",
+      "drive_id": "1vM7IOehWzqrG9yUFZzqbiNNI2y6ACpoI",
+      "target_layer": "L25",
+      "formula_ascii": "Prob_betting(s) = V*(s) [calibrated logistic/GBDT]; Attribution(s) = V(s) [exact martingale, bounded by lag-1 corr eps_1]",
+      "variables": {
+        "V*(s)": "directly calibrated win-probability surface (ECE ~ 0.070 vs 0.131 Markov)",
+        "V(s)": "exact martingale recursion surface for zero-sum leverage and WPA",
+        "eps_1": "unmodeled short-range serial scoring autocorrelation (+0.037)"
+      },
+      "empirical_values": {
+        "calibrated_logistic_brier": 0.1350,
+        "calibrated_logistic_logloss": 0.4157,
+        "calibrated_logistic_ece": 0.0700,
+        "residual_lag1_autocorr": 0.037,
+        "contested_band_max_calib_gap": 0.11,
+        "serial_dependence_share_of_gap_floor": 0.26
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Proves post-hoc monotone recalibration breaks martingale recursion; betting probabilities and attribution must use separate surfaces."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-027",
+      "title": "Lognormal Accelerated Failure Time (AFT) Latent Peak-Age Submodel",
+      "paper_ref": "Peng et al. (2026) - Hierarchical Bayesian Joint Modeling of Athlete Performance Trajectories and Latent Peak Ages (arXiv:2610.35473)",
+      "drive_id": "1UJFm-fkQobD0nB7f3HKGidpdKzKJ_CdE",
+      "target_layer": "L10",
+      "formula_ascii": "log(tau_i) = beta_0 + beta^T * x_i + e_i; e_i ~ N(0, sigma_tau^2)",
+      "variables": {
+        "tau_i": "latent peak age of athlete i inferred jointly from full longitudinal trajectory",
+        "x_i": "athlete-level covariates (sport/position archetype, physical attributes, cohort)",
+        "beta_0, beta": "baseline log peak age and multiplicative covariate shifts",
+        "sigma_tau^2": "residual heterogeneity variance in latent peak age"
+      },
+      "empirical_values": {
+        "sim_90_pct_window_peak_age_rmse": 1.721,
+        "sim_50_pct_window_peak_age_rmse": 2.333,
+        "naive_observed_best_rmse_50pct": 4.780,
+        "hdi_95_coverage_correct_spec": "0.944-0.948"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Propagates latent peak-age uncertainty into covariate regression, halving peak-age RMSE vs naive observed-max estimators."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-028",
+      "title": "Piecewise Continuous Asymmetric Quadratic Aging Trajectory",
+      "paper_ref": "Peng et al. (2026) - Hierarchical Bayesian Joint Modeling of Athlete Performance Trajectories (arXiv:2610.35473)",
+      "drive_id": "1UJFm-fkQobD0nB7f3HKGidpdKzKJ_CdE",
+      "target_layer": "L10",
+      "formula_ascii": "mu(t; alpha, rho_L, rho_R, tau) = alpha - rho_L*(tau - t)^2 if t <= tau else alpha - rho_R*(t - tau)^2",
+      "variables": {
+        "alpha": "athlete-specific peak performance level",
+        "rho_L > 0": "pre-peak developmental curvature rate",
+        "rho_R > 0": "post-peak aging decline curvature rate",
+        "tau": "continuous differentiable peak age location"
+      },
+      "empirical_values": {
+        "misspecification_rmse_ratio_vs_sym": "2.516 vs 2.565 at 90% window",
+        "dataset_athletes": 3229
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Relaxes symmetric aging curve assumption so rapid early development and gradual veteran decline decouple cleanly."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-029",
+      "title": "Joint Hierarchical Trajectory and Latent Peak-Age Likelihood",
+      "paper_ref": "Peng et al. (2026) - Hierarchical Bayesian Joint Modeling of Athlete Performance Trajectories (arXiv:2610.35473)",
+      "drive_id": "1UJFm-fkQobD0nB7f3HKGidpdKzKJ_CdE",
+      "target_layer": "L10",
+      "formula_ascii": "f_y(y_i | theta_i, tau_i, z_i) = (2*pi*sigma_y^2)^(-n_i/2) * exp(-0.5/sigma_y^2 * sum_{j=1}^{n_i} (y_ij - mu(t_ij; theta_i, tau_i) - delta^T z_ij)^2)",
+      "variables": {
+        "y_ij": "longitudinal performance record j for athlete i",
+        "z_ij": "game/competition-level contextual covariates (venue, wind, pace/opposition)",
+        "theta_i": "(alpha_i, rho_Li, rho_Ri)^T ~ MVN(theta_0 + B*x_i, Sigma_theta)",
+        "sigma_y": "observation noise scale"
+      },
+      "empirical_values": {
+        "mcmc_chains": 4,
+        "parameter_rhat_convergence": "all < 1.01"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Separates exogenous competition covariates z_ij from intrinsic biological trajectory theta_i."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-030",
+      "title": "Univariate HSGP Concave Process Parameterized by Peak Value and Peak Age",
+      "paper_ref": "Brahme et al. (2026) - Concave Processes for Multi-Task Career Trajectories: Evaluating Aging Across Multiple Measures of NBA Performance",
+      "drive_id": "18kgtMBD4uXVcdv2CByqQBWIqXk0b7f_J",
+      "target_layer": "L10",
+      "formula_ascii": "f(t | Theta) = f* + A^T * [Psi(t*) - Psi(t) + (dPsi(t*)/dt) * (t - t*)] * A; d^2 f / dt^2 = -g(t)^2 <= 0",
+      "variables": {
+        "f*": "max_t f(t), peak performance value on link scale",
+        "t*": "argmax_t f(t), exact peak age preserved under monotone inverse links",
+        "Psi(t)": "K x K double-integral Hilbert-Space Gaussian Process (HSGP) basis matrix",
+        "A": "spectral-density weighted basis coefficient vector S(lambda_l)^(1/2) * alpha_l"
+      },
+      "empirical_values": {
+        "nba_obpm_gt_2_career_pct": 0.19,
+        "nba_obpm_gt_3_career_pct": 0.12,
+        "nba_obpm_gt_4_career_pct": 0.07
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Nonparametric single-peak concave GP guarantees uni-modal career curves while eliminating rigid quadratic shape bias."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-031",
+      "title": "Multi-Output Latent-Embedding Concave NBA Aging Process",
+      "paper_ref": "Brahme et al. (2026) - Concave Processes for Multi-Task NBA Career Trajectories",
+      "drive_id": "18kgtMBD4uXVcdv2CByqQBWIqXk0b7f_J",
+      "target_layer": "L10",
+      "formula_ascii": "f(x, t | Theta) = f*(x) + phi(x)^T * A^T * [Psi(t*(x)) - Psi(t) + (dPsi(t*(x))/dt) * (t - t*(x))] * A * phi(x)",
+      "variables": {
+        "x = X_p": "low-dimensional latent player archetype embedding anchored by physical/draft priors",
+        "phi(x)": "random-feature projection approximating latent-space kernel K(x, x')",
+        "A": "M x K multi-task curvature weight matrix coupling latent space to HSGP time bases",
+        "f*(x), t*(x)": "GP-indexed peak value and peak age functions across player similarity space"
+      },
+      "empirical_values": {
+        "elppd_gain_cp_vs_gp_last_k": "+0.25",
+        "elppd_gain_cp_vs_gp_first_k": "+0.31",
+        "elppd_gain_cp_vs_gp_random_interior": "+0.46",
+        "elppd_gain_cp_vs_gp_holdout_peak": "+0.32",
+        "hdi_95_coverage_cp": "90.7%-92.6% (vs 84.5%-88.0% unconstrained GP)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Jointly models multiple NBA metrics (OBPM, AST, BLK, MPG, FG2%, FTA) with shared latent player embedding."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-032",
+      "title": "Bounded-Peak GP Prior and AR(1) Seasonal Residual for NBA Projections",
+      "paper_ref": "Brahme et al. (2026) - Concave Processes for Multi-Task NBA Career Trajectories",
+      "drive_id": "18kgtMBD4uXVcdv2CByqQBWIqXk0b7f_J",
+      "target_layer": "L10",
+      "formula_ascii": "t*_k(X_p) = a * tanh(g_k(X_p) + atanh(t_k / a)); g_k ~ GP(0, sigma_t^2 * K); r_{pk}(t) = rho_k * r_{pk}(t-1) + eps_{pk}(t)",
+      "variables": {
+        "t*_k(X_p)": "bounded peak age for metric k and player embedding X_p",
+        "a": "observation age half-width bound",
+        "t_k": "metric-specific baseline peak-age offset",
+        "r_{pk}(t)": "AR(1) idiosyncratic season-to-season deviation with rho_k ~ Uniform(-0.5, 0.5) and sigma_AR ~ HalfNormal(0.3)"
+      },
+      "empirical_values": {
+        "wembanyama_projected_obpm_peak_age": 25.0,
+        "posterior_draws": 50400,
+        "asymmetric_quadratic_vs_cp_elppd": "-0.012 to -0.044 (CP dominates)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Prevents runaway extrapolated peak ages for young players while capturing serial year-to-year variance via AR(1)."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-033",
+      "title": "Separated Offensive/Defensive Possession-Weighted Ridge RAPM",
+      "paper_ref": "Jacobs (2026) - Possession-Level Player Impact in the Pre-Play-by-Play NBA Era (arXiv:2605.24056)",
+      "drive_id": "1BiGV4CTZghkO-esr7qu7fxu1ytctn3I-",
+      "target_layer": "L03",
+      "formula_ascii": "y_i = 100 * (Oscore_i / Oposs_i); w_i = Oposs_i; beta_hat = (X^T * W * X + lambda * I_{2P+1})^(-1) * X^T * W * y; y_hat_i = beta_0 + sum_{j in O_i} beta_j^off - sum_{j' in D_i} beta_{j'}^def",
+      "variables": {
+        "y_i": "offensive team points per 100 possessions in stint i (even rows only to prevent double counting)",
+        "W": "diag(Oposs_1, ..., Oposs_N) possession-count weight matrix",
+        "X": "N x (2P+1) design matrix: col 0 ones, cols 1..P (+1 offense), cols P+1..2P (-1 defense)",
+        "beta_j^off, beta_j^def": "separated offensive and defensive RAPM coefficients (positive = stronger)"
+      },
+      "empirical_values": {
+        "jordan_1991_92_rapm": "+8.86 (95% CI [+0.42, +17.30])",
+        "jordan_1991_92_drapm": "+1.01",
+        "bayes_vs_mle_win_loss_mae_1986_87": "7.7 vs 15.8 wins (partial-season reconstruction)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Using offensive rating per stint with separated +1/-1 columns estimates offense and defense cleanly in one linear solve."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-034",
+      "title": "Coverage-Scaled Ridge Penalty and Analytical Posterior RAPM Credible Interval",
+      "paper_ref": "Jacobs (2026) - Possession-Level Player Impact (arXiv:2605.24056)",
+      "drive_id": "1BiGV4CTZghkO-esr7qu7fxu1ytctn3I-",
+      "target_layer": "L03",
+      "formula_ascii": "lambda_CS = (G_logged / G_season) * 5000; sigma^2 = ((N/2) - 2P - 1)^(-1) * (y - X*beta_hat)^T * W * (y - X*beta_hat); Sigma = sigma^2 * (X^T * W * X + lambda * I)^(-1); CI_95 = +- 1.96 * sqrt(Sigma_{k1,k1} + Sigma_{k2,k2})",
+      "variables": {
+        "lambda_CS": "coverage-scaled ridge penalty proportional to fraction of season games logged",
+        "G_logged / G_season": "game coverage ratio (1.0 for full NBA season -> lambda=5000)",
+        "sigma^2": "estimated per-possession residual variance",
+        "Sigma": "posterior covariance matrix under Gaussian prior beta ~ N(0, tau^2 I) with lambda = sigma^2 / tau^2",
+        "CI_95": "95% marginal credible interval half-width for total RAPM (ORAPM + DRAPM)"
+      },
+      "empirical_values": {
+        "full_season_base_lambda": 5000.0,
+        "pre_centering_mean_off_offset": 0.448
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Provides exact closed-form uncertainty bounds on RAPM and scales regularization smoothly for partial-season samples."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-035",
+      "title": "Dummy RAPM with Low-Minute Excluded-Player Count Indicators",
+      "paper_ref": "Watts et al. (2026) - Dummy RAPM: Representing Low-Minute Players in Regularized Adjusted Plus-Minus",
+      "drive_id": "1BUxT--TqMxr1LZTst95YNZstRWZ61o1s",
+      "target_layer": "L14",
+      "formula_ascii": "q_i = (P_{H,i} + P_{A,i}) / 2; y_i = 100 * Delta_i / q_i; min sum_{i=1}^{n} q_i*(y_i - alpha - x_i^T*beta - d_{H,i}^T*gamma_H - d_{A,i}^T*gamma_A)^2 + lambda_P*||beta||_2^2 + lambda_D*(||gamma_H||_2^2 + ||gamma_A||_2^2)",
+      "variables": {
+        "q_i": "mean team possession exposure in stint i",
+        "Delta_i": "home-minus-away score margin change in stint i",
+        "d_{H,i}^(k), d_{A,i}^(k)": "indicator that home/away lineup has k=1..5 low-minute excluded players",
+        "gamma_H, gamma_A": "5-element side-specific count-indicator blocks",
+        "lambda_P, lambda_D": "player and dummy ridge penalties with ratio rho = lambda_D / lambda_P"
+      },
+      "empirical_values": {
+        "seasons_tested": 16,
+        "total_games": 19589,
+        "total_stints": 496575,
+        "home_1_excluded_player_coef_pts100": -1.59,
+        "away_1_excluded_player_coef_pts100": 0.82
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Restores omitted lineup composition information when filtering low-minute players, eliminating confounding bias on starters."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-036",
+      "title": "Chronologically Validated Minute Cutoff and Dummy-to-Player Penalty Ratio",
+      "paper_ref": "Watts et al. (2026) - Dummy RAPM",
+      "drive_id": "1BUxT--TqMxr1LZTst95YNZstRWZ61o1s",
+      "target_layer": "L14",
+      "formula_ascii": "RMSE_s = sqrt((1/|T_s|) * sum_{g in T_s} (Delta_g - sum_{i in g} y_hat_i * q_i / 100)^2); rho* = argmin_{rho} mean_s RMSE_val(tau_min*, rho)",
+      "variables": {
+        "tau_min*": "mean minutes-per-appearance eligibility threshold",
+        "rho*": "optimal dummy-to-player ridge penalty ratio lambda_D / lambda_P",
+        "T_s": "strictly out-of-sample March-April test window in season s"
+      },
+      "empirical_values": {
+        "selected_min_threshold_mpg": 10.0,
+        "selected_penalty_ratio_rho": 2.2,
+        "dummy_rapm_mean_rmse": 12.856,
+        "filtered_rapm_mean_rmse": 12.897,
+        "rmse_reduction_pts": 0.042,
+        "oos_r2_dummy_vs_filtered": "0.178 vs 0.173",
+        "seasons_improved": "13 of 16 (paired t=3.138, p=0.0068)"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Dropping low-minute players without count indicators worsens RAPM (+0.015 RMSE); adding 10-mpg count dummies improves 13/16 seasons."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-037",
+      "title": "Absorbing Markov Reward Process (MRP) Transient NBA Possession Value",
+      "paper_ref": "Duma et al. (2026) - Efficient Frontier Optimization of NBA Shot Selection Using Markov Reward Processes",
+      "drive_id": "1eoZWr_fXF8CAANHbEpn_cN0ObLxug_KU",
+      "target_layer": "L17",
+      "formula_ascii": "V_1(pi) = e_PS^T * Q(pi) * r; V_T(pi) = e_PS^T * (I - Q(pi))^(-1) * r = e_PS^T * N(pi) * r",
+      "variables": {
+        "Q(pi)": "17x17 transient sub-matrix of 18-state possession transition matrix P (excluding absorbing EP)",
+        "N(pi)": "(I - Q(pi))^(-1) fundamental matrix of expected visits before end-of-possession",
+        "r": "immediate reward vector (r_RM=2, r_MM=2, r_C3M=3, r_NC3M=3, empirical FT rewards)",
+        "pi": "(pi_R, pi_M, pi_C3, pi_NC3) shot-diet simplex portfolio",
+        "V_T(pi)": "full transient expected PPP including ORB and FT continuations"
+      },
+      "empirical_values": {
+        "pr_orb_given_rim_miss_full": 0.391,
+        "pr_orb_given_mid_miss_full": 0.271,
+        "pr_orb_given_corner3_miss_full": 0.262,
+        "pr_orb_given_noncorner3_miss_full": 0.260,
+        "no_fb_one_step_vs_transient_ppp": "0.945 vs 1.099",
+        "full_sample_model_ppp": 1.149
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Quantifies offensive-rebound continuation premium of rim attempts (39.1% ORB vs 26.0% on 3s) inside possession value."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-038",
+      "title": "Timeout-Response Ridge Pressure Matrix and Defensive Adaptation Penalty",
+      "paper_ref": "Duma et al. (2026) - Efficient Frontier Optimization of NBA Shot Selection",
+      "drive_id": "1eoZWr_fXF8CAANHbEpn_cN0ObLxug_KU",
+      "target_layer": "L15",
+      "formula_ascii": "Delta s_t = B * s_t + eps_t; B_hat^T = (X^T * X + alpha * I)^(-1) * X^T * Y; E(pi) = ||B * s(pi)||_2",
+      "variables": {
+        "s_t": "[EP_R, EP_M, EP_C3, EP_NC3, EP_OR, EP_FT]^T interval scoring pressure vector between team timeouts",
+        "B_hat": "6x6 ridge-estimated post-timeout defensive response matrix",
+        "E(pi)": "L2 norm of predicted post-timeout mean-reversion pressure induced by shot diet pi"
+      },
+      "empirical_values": {
+        "min_response_cost_diet_r_m_c3_nc3": [0.342, 0.253, 0.108, 0.297],
+        "full_actual_league_diet_r_m_c3_nc3": [0.345, 0.252, 0.103, 0.301]
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Models opposing coach timeout adjustments that regress unsustainably skewed shot profiles back toward equilibrium."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-039",
+      "title": "Normalized Shot-Diet Efficient Frontier and Hybrid Fastbreak Recomposition",
+      "paper_ref": "Duma et al. (2026) - Efficient Frontier Optimization of NBA Shot Selection",
+      "drive_id": "1eoZWr_fXF8CAANHbEpn_cN0ObLxug_KU",
+      "target_layer": "L17",
+      "formula_ascii": "max_{pi in Delta} V_tilde(pi) - lambda_1 * sigma_tilde^2(pi) - lambda_2 * E_tilde(pi); sigma^2(pi) = pi^T * Sigma * pi; pi_z^Hybrid = (1 - alpha_FB)*pi_z^(NF*) + alpha_FB*rho_z^FB",
+      "variables": {
+        "V_tilde, sigma_tilde^2, E_tilde": "min-max normalized transient value, game-level return covariance, and timeout response cost",
+        "lambda_1, lambda_2": "risk and response penalty weights selected at dx/dy knee",
+        "alpha_FB": "fastbreak possession share",
+        "rho_z^FB": "empirical fastbreak shot distribution"
+      },
+      "empirical_values": {
+        "knee_lambda1_lambda2": [5.7, 0.7],
+        "league_fastbreak_share_alpha_L": 0.105,
+        "fastbreak_shot_diet_r_m_c3_nc3": [0.571, 0.070, 0.090, 0.269],
+        "no_fb_transient_optimum_r_m_c3_nc3": [0.415, 0.233, 0.095, 0.257],
+        "hybrid_transient_optimum_r_m_c3_nc3": [0.431, 0.216, 0.095, 0.258]
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Demonstrates optimal NBA offense increases rim pressure (43.1% vs 34.0% actual) while keeping midrange (21.6%) for variance diversification."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-040",
+      "title": "HoopMind Pruned Depth-Limited Expectimax Possession Value",
+      "paper_ref": "Gong, Guo & Ding (2026) - HoopMind: A Real-Time Neural Game-Tree System for Opponent-Aware Possession Planning (arXiv:2608.29563)",
+      "drive_id": "1cMGEGoQlz51xW6nJlxJ_X3yoVTnSm3cI",
+      "target_layer": "L21",
+      "formula_ascii": "V(s, d) = max(EP(s), max_{a in A(s)} (1 - lambda_a) * V(f(s, a, pi_D), d - 1)); EP(s) = (1 - beta_blk(s)) * p_make(s) * pts(s)",
+      "variables": {
+        "V(s, d)": "expected points of on-ball half-court state s with remaining search depth d=2",
+        "A(s)": "8-action set {SHOOT, DRIVE_L/M/R, PASS_1..4} pruned by beam k and optimistic margin eps",
+        "lambda_a": "turnover probability on action a",
+        "beta_blk(s)": "defender-zone block probability",
+        "p_make(s)": "ShotNet make probability adjusted for contest openness"
+      },
+      "empirical_values": {
+        "lambda_drive": 0.06,
+        "lambda_pass": 0.035,
+        "pass_duration_sec": 0.9,
+        "defender_reaction_time_sec": "0.10-0.34",
+        "pruned_config_k6_eps0_02": {"nodes_saved": 0.434, "exhaustive_agreement": 0.970, "mean_ep_gap": 0.001}
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Companion MD 1Y1lNJY1edFcn3646kH_Sa-tB7A7IBGv2 was 1.9 KB stub; extracted directly from PDF 1cMGEGoQlz51xW6nJlxJ_X3yoVTnSm3cI via fitz."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-041",
+      "title": "ShotNet Calibrated Shooter-Defender Embedded Shot-Make Estimator",
+      "paper_ref": "Gong, Guo & Ding (2026) - HoopMind (arXiv:2608.29563)",
+      "drive_id": "1cMGEGoQlz51xW6nJlxJ_X3yoVTnSm3cI",
+      "target_layer": "L17",
+      "formula_ascii": "p_make(s) = sigmoid(MLP_{96-64-1}([e_shooter(16), e_def_team(8), e_zone(6), e_action(6), x_num(9)]))",
+      "variables": {
+        "e_shooter(16)": "16-d learned shooter identity embedding",
+        "e_def_team(8)": "8-d learned defending-team embedding",
+        "e_zone(6), e_action(6)": "6-d court zone and action-group embeddings",
+        "x_num(9)": "x, y, distance, 3PT flag, quarter, seconds_left, pre_shot_margin, height, weight"
+      },
+      "empirical_values": {
+        "train_shots": 3790000,
+        "val_shots_2022_23": 217000,
+        "test_shots_2023_24": 218000,
+        "shotnet_auc": 0.646,
+        "shotnet_logloss": 0.648,
+        "logistic_baseline_auc_logloss": [0.639, 0.666],
+        "zone_rate_baseline_auc_logloss": [0.631, 0.663],
+        "ece_10_bin": 0.016,
+        "mean_pred_vs_base_rate": "0.474 vs 0.475"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Extracted from PDF 1cMGEGoQlz51xW6nJlxJ_X3yoVTnSm3cI; achieves 0.016 ECE on 218k OOS shots without optical defender tracking."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-042",
+      "title": "Dynamic Log-Linear Autoregressive Minutes-Played Model (Dynamic LBN)",
+      "paper_ref": "Calvo et al. (2026) - Longitudinal Bayesian Networks for Assessing Team Performance in the NBA",
+      "drive_id": "1d72ZSAhaaNjOk4ED5ovFYRglxTnOFLHY",
+      "target_layer": "L20",
+      "formula_ascii": "Y_{ij}^(M) | (Y_{ij}^(A)=1, y_{i,j-1}^(M)) ~ Po(mu_{ij}^(M)); log(mu_{ij}^(M)) = mu_0^(M) + beta_M^(+) * log(1 + y_{i,j-1}^(M)) + b_i^(M)",
+      "variables": {
+        "Y_{ij}^(M)": "minutes played by player i in match j given active participation Y_{ij}^(A)=1",
+        "y_{i,j-1}^(M)": "minutes played in prior match j-1",
+        "beta_M^(+)": "Fokianos-Tjostheim log-linear autoregressive persistence coefficient",
+        "b_i^(M)": "player random effect ~ N(0, sigma_M^2)"
+      },
+      "empirical_values": {
+        "waic_static_lbn": 21274.69,
+        "waic_hidden_markov_lbn": 21274.60,
+        "waic_dynamic_lbn": 21194.13,
+        "waic_improvement_dynamic": -80.56
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Autoregressive minutes propagation yields massive WAIC reduction (-80.56) over static and latent-state baselines."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-043",
+      "title": "Hidden-Markov Hot-Hand Conditional Shot-Success Logits",
+      "paper_ref": "Calvo et al. (2026) - Longitudinal Bayesian Networks for Assessing Team Performance in the NBA",
+      "drive_id": "1d72ZSAhaaNjOk4ED5ovFYRglxTnOFLHY",
+      "target_layer": "L20",
+      "formula_ascii": "logit(p_{S,ijk}) = beta_{S,0k}^(C) + beta_{H,k}^(C)*I_H(j) + sum_pos beta_{pos,k}^(C)*I_pos(i) + b_{ik}^(C), S in {C, H}; beta_{C,0k}^(C) < beta_{H,0k}^(C)",
+      "variables": {
+        "S in {C, H}": "latent team Markov state (Cold vs Hot) with Beta(1,1) transition priors q_CH, q_HC",
+        "p_{S,ijk}": "1PT/2PT/3PT make probability conditional on attempts Y_{ijk}^(T) ~ ZIP(mu_{ijk}^(T))",
+        "I_H(j)": "home-court indicator (positive posterior shift for 2PT FG)",
+        "beta_{C,0k} < beta_{H,0k}": "ordering constraint preventing MCMC label switching"
+      },
+      "empirical_values": {
+        "mcmc_iterations_per_chain": 1000000,
+        "burn_in": 500000,
+        "shot_variance_pattern": "FT random-effect SD > 2x 2PT random-effect SD; positive HFA concentrated in 2PT FG"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Couples zero-inflated minutes/attempts DAG with ordered hot/cold Markov regime logits."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-044",
+      "title": "Class-Rebalanced Shot-Zone Cross-Entropy Weighting",
+      "paper_ref": "Hu et al. (2026) - Towards Comprehensive Basketball Understanding (arXiv:2608.23435)",
+      "drive_id": "1uUzb7MNZG9RrXcuw94KSegLuiuJMYCeA",
+      "target_layer": "L17",
+      "formula_ascii": "w_c = clip(N / (6 * n_c), 0.2, 5.0); L_zone = -sum_c w_c * y_tilde_c * log(p_c)",
+      "variables": {
+        "N": "total training shot clips (13,966)",
+        "n_c": "examples in shot zone class c in {ATB3, RA, LC3, RC3, MidRange, PaintNonRA}",
+        "w_c": "bounded inverse-frequency class weight",
+        "y_tilde_c": "0.1 label-smoothed target distribution"
+      },
+      "empirical_values": {
+        "class_weights": {"ATB3": 0.5069, "RA": 0.6706, "LC3": 3.0830, "RC3": 3.3492, "MidRange": 1.4530, "PaintNonRA": 0.8164},
+        "test_shots": 2219,
+        "test_top1_top2_top3_acc": [0.7071, 0.9148, 0.9739],
+        "test_macro_f1": 0.6935,
+        "rf_detr_detection_map": 0.3882
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Companion MD 1fLosDZdzqwVzIlHo7g5dc-Y3WqrZ84aj was 1.5 KB stub; extracted directly from PDF 1uUzb7MNZG9RrXcuw94KSegLuiuJMYCeA via fitz."
+    },
+    {
+      "id": "NBA-ARXIV-EQ-045",
+      "title": "Spatiotemporal Grad-CAM Shortcut-Reliance Perturbation Audit",
+      "paper_ref": "Tian et al. (2026) - Explaining Basketball Shot Classifications with Grad-CAM",
+      "drive_id": "18YgN0qN9JTDL1KnvyMdIadROVsUaDric",
+      "target_layer": "L25",
+      "formula_ascii": "Delta_shortcut = Acc(blur_targeted_60x60) - Acc(blur_random_60x60); Drop_targeted = Acc_base - Acc(blur_targeted)",
+      "variables": {
+        "Acc_base": "baseline spatiotemporal CNN shot classification accuracy",
+        "Acc(blur_targeted_60x60)": "accuracy after 7x7 Gaussian blur of central/salient region",
+        "Acc(blur_random_60x60)": "control accuracy after random-region Gaussian blur",
+        "Delta_shortcut": "net targeted-vs-random accuracy sensitivity"
+      },
+      "empirical_values": {
+        "test_clips": 1121,
+        "baseline_acc": 0.693,
+        "random_blur_acc": 0.509,
+        "targeted_blur_acc": 0.437,
+        "net_targeted_drop_pp": -7.2,
+        "crowd_shortcut_saliency_3pt_clips": "3 of 5 audited 3PT clips"
+      },
+      "provenance_class": "PUBLISHED_LITERATURE_PRIOR",
+      "notes": "Audits spurious broadcast crowd correlations in video shot models, motivating scoreboard/crowd masking before feature ingestion."
+    }
+  ]
+}

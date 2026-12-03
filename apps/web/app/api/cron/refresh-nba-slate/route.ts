@@ -1,0 +1,230 @@
+// Vercel cron - NBA Sovereign V1 slate readiness & Stage-0/TIER_B probe.
+//
+// Auth: Bearer CRON_SECRET via cronAuthError (bearer_only).
+// Sleep window: strictly skips all DB queries during 02:30-06:30 America/Chicago
+// (08:30-12:30 UTC in CST) before touching Neon.
+// Phases: ?phase=midday|live|settle (defaults to live).
+// Never flips LIVE_BOARD, PUBLISH_LEDGER, PUBLIC_PICKS_ENABLED, or PERFORMANCE_STATS.
+
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { NextResponse } from "next/server";
+import { db, isStubMode } from "@sports/db";
+import { cronAuthError } from "@/lib/cron/authorize";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  neonSleepSkipResponse,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
+export type NbaCronPhase = "midday" | "live" | "settle";
+
+const VALID_PHASES = new Set<NbaCronPhase>(["midday", "live", "settle"]);
+const TIER_B_LABEL = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING";
+const MIN_LIVE_PINNACLE_487_PAPER_N = 150;
+
+function resolveRepoDataFile(relPath: string): string | null {
+  const candidates = [
+    resolve(process.cwd(), relPath),
+    resolve(process.cwd(), "..", relPath),
+    resolve(process.cwd(), "..", "..", relPath),
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function readJsonSafe(relPath: string): Record<string, unknown> | null {
+  const resolved = resolveRepoDataFile(relPath);
+  if (!resolved) return null;
+  try {
+    const raw = readFileSync(resolved, "utf8");
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function asString(v: unknown): string | null {
+  return typeof v === "string" && v.trim().length > 0 ? v.trim() : null;
+}
+
+function asNumber(v: unknown): number | null {
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+function asArrayLength(v: unknown): number {
+  return Array.isArray(v) ? v.length : 0;
+}
+
+export async function GET(request: Request): Promise<NextResponse> {
+  const denied = cronAuthError(request);
+  if (denied) return denied;
+
+  const now = new Date();
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now, extractForceParam(request))) {
+    return neonSleepSkipResponse("refresh-nba-slate");
+  }
+
+  const url = new URL(request.url);
+  const rawPhase = (url.searchParams.get("phase") ?? "live").trim().toLowerCase();
+  if (!VALID_PHASES.has(rawPhase as NbaCronPhase)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        cron: "refresh-nba-slate",
+        error: "Invalid phase; expected midday, live, or settle",
+      },
+      { status: 400 },
+    );
+  }
+  const phase = rawPhase as NbaCronPhase;
+
+  const stage0 = readJsonSafe("data/nba/stage0_truth_latest.json");
+  const workflow = readJsonSafe("data/engine/nba/nba_connected_workflow_latest_summary.json");
+  const pretipoffGate = readJsonSafe("data/engine/nba/nba_pretipoff_gate_latest.json");
+
+  const stage0Summary = {
+    present: stage0 !== null,
+    slateDate: asString(stage0?.["slate_date"]),
+    generatedAtUtc: asString(stage0?.["generated_at_utc"]),
+    stage0ReceiptSha256: asString(stage0?.["stage0_receipt_sha256"]),
+    scratchedCount: asArrayLength(stage0?.["scratched_players"]),
+    doubtfulCount: asArrayLength(stage0?.["doubtful_players"]),
+    bookPulledCount: asArrayLength(stage0?.["book_pulled_star_names"]),
+    questionableReturnersCount: asArrayLength(stage0?.["questionable_returner_names"]),
+  };
+
+  const stage5Selection =
+    workflow?.["stage5_slate_selection"] &&
+    typeof workflow["stage5_slate_selection"] === "object"
+      ? (workflow["stage5_slate_selection"] as Record<string, unknown>)
+      : null;
+  const rawTierBGate =
+    stage5Selection?.["tier_b_gate_status"] &&
+    typeof stage5Selection["tier_b_gate_status"] === "object"
+      ? (stage5Selection["tier_b_gate_status"] as Record<string, unknown>)
+      : null;
+
+  const historicalOosPassed = rawTierBGate?.["historical_oos_passed"] === true;
+  const livePaperN = asNumber(rawTierBGate?.["live_pinnacle_487_paper_n"]) ?? 0;
+  const minRequired =
+    asNumber(rawTierBGate?.["live_pinnacle_487_min_n_required"]) ?? MIN_LIVE_PINNACLE_487_PAPER_N;
+  const liveSamplePassed =
+    rawTierBGate?.["live_pinnacle_487_sample_passed"] === true && livePaperN >= minRequired;
+  const tierAUnlocked =
+    rawTierBGate?.["unlocked"] === true && historicalOosPassed && liveSamplePassed;
+
+  // Fail-closed TIER_B gate: official public NBA picks stay locked until both
+  // historical OOS and live Pinnacle 487 n >= 150 closing-line paper sample pass.
+  const tierBStatus = {
+    readinessTier: asString(workflow?.["readiness_tier"]) ?? TIER_B_LABEL,
+    publishOfficialPicksAllowed: tierAUnlocked ? Boolean(workflow?.["publish_official_picks_allowed"]) : false,
+    paperLedgerOnly: tierAUnlocked ? Boolean(workflow?.["paper_ledger_only"]) : true,
+    historicalOosPassed,
+    livePinnacle487PaperN: livePaperN,
+    livePinnacle487MinRequired: minRequired,
+    livePinnacle487SamplePassed: liveSamplePassed,
+    unlocked: tierAUnlocked,
+    failClosed: !tierAUnlocked,
+  };
+
+  const workflowReadiness = {
+    present: workflow !== null,
+    slateDate: asString(workflow?.["slate_date"]),
+    generatedAtUtc: asString(workflow?.["generated_at_utc"]),
+    gamesTotalCount: asNumber(workflow?.["games_total_count"]) ?? 0,
+    gamesCompletedCount: asNumber(workflow?.["games_completed_count"]) ?? 0,
+    selectedPaperPlaysCount: asArrayLength(stage5Selection?.["selected_paper_plays"]),
+    stage0ReceiptSha256: asString(workflow?.["stage0_receipt_sha256"]),
+    pretipoffGatePresent: pretipoffGate !== null,
+    pretipoffGatePassed: pretipoffGate?.["gate_passed"] === true,
+  };
+
+  let neonStatus: {
+    queried: boolean;
+    stubMode: boolean;
+    latestSealedPacketId: string | null;
+    latestLineupAuditId: string | null;
+    error: string | null;
+  } = {
+    queried: false,
+    stubMode: isStubMode(),
+    latestSealedPacketId: null,
+    latestLineupAuditId: null,
+    error: null,
+  };
+
+  if (!isStubMode()) {
+    try {
+      const dbAny = db as unknown as {
+        nbaSealedSlatePacket?: {
+          findFirst?: (args: {
+            orderBy: { sealedAt: "desc" };
+            select: { id: true };
+          }) => Promise<{ id: string } | null>;
+        };
+        nbaLineupSheafAudit?: {
+          findFirst?: (args: {
+            orderBy: { auditedAt: "desc" };
+            select: { id: true };
+          }) => Promise<{ id: string } | null>;
+        };
+      };
+      const [packet, audit] = await Promise.all([
+        typeof dbAny?.nbaSealedSlatePacket?.findFirst === "function"
+          ? dbAny.nbaSealedSlatePacket.findFirst({
+              orderBy: { sealedAt: "desc" },
+              select: { id: true },
+            })
+          : Promise.resolve(null),
+        typeof dbAny?.nbaLineupSheafAudit?.findFirst === "function"
+          ? dbAny.nbaLineupSheafAudit.findFirst({
+              orderBy: { auditedAt: "desc" },
+              select: { id: true },
+            })
+          : Promise.resolve(null),
+      ]);
+      neonStatus = {
+        queried: true,
+        stubMode: false,
+        latestSealedPacketId: packet?.id ?? null,
+        latestLineupAuditId: audit?.id ?? null,
+        error: null,
+      };
+    } catch (err) {
+      neonStatus = {
+        queried: true,
+        stubMode: false,
+        latestSealedPacketId: null,
+        latestLineupAuditId: null,
+        error: err instanceof Error ? err.message : String(err),
+      };
+    }
+  }
+
+  return NextResponse.json({
+    ok: true,
+    cron: "refresh-nba-slate",
+    phase,
+    checkedAtUtc: now.toISOString(),
+    oddsApiRequired: false,
+    mutatedPublicGates: false,
+    stage0: stage0Summary,
+    workflow: workflowReadiness,
+    tierBGate: tierBStatus,
+    neon: neonStatus,
+  });
+}

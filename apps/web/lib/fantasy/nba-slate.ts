@@ -1,8 +1,5 @@
-/**
- * FICTIONAL NBA DFS slate — all players, salaries, and projections are
- * invented for optimizer/validation testing. Not real contest data.
- * Real NBA team codes are used for roster-shape realism only.
- */
+import fs from "node:fs";
+import path from "node:path";
 
 export type NbaPosition = "PG" | "SG" | "SF" | "PF" | "C";
 
@@ -13,6 +10,11 @@ export interface NbaPlayer {
   positions: NbaPosition[];
   salary: number;
   projection: number;
+  rawProjection?: number;
+  gameId?: string;
+  matchup?: string;
+  roleTier?: string;
+  expectedMinutes?: number;
 }
 
 export const NBA_SALARY_CAP = 50_000;
@@ -31,42 +33,586 @@ export const NBA_SLOTS: NbaPosition[][] = [
 
 export const NBA_LINEUP_SIZE = NBA_SLOTS.length;
 
-export const NBA_SLATE: NbaPlayer[] = [
-  { id: "nba01", name: "Marcus Bell", team: "BOS", positions: ["PG"], salary: 9200, projection: 48.5 },
-  { id: "nba02", name: "DeAndre Cole", team: "BOS", positions: ["SG", "SF"], salary: 7800, projection: 36.2 },
-  { id: "nba03", name: "Tyrone Webb", team: "BOS", positions: ["PF", "C"], salary: 8400, projection: 40.1 },
-  { id: "nba04", name: "Julian Frost", team: "LAL", positions: ["PG", "SG"], salary: 8900, projection: 45.0 },
-  { id: "nba05", name: "Eddie Marsh", team: "LAL", positions: ["SF"], salary: 6200, projection: 28.4 },
-  { id: "nba06", name: "Chris Dalton", team: "LAL", positions: ["PF"], salary: 7100, projection: 33.7 },
-  { id: "nba07", name: "Ray Porter", team: "LAL", positions: ["C"], salary: 6800, projection: 31.9 },
-  { id: "nba08", name: "Sam Whitaker", team: "DEN", positions: ["PG"], salary: 7500, projection: 35.6 },
-  { id: "nba09", name: "Leo Grant", team: "DEN", positions: ["SG"], salary: 5900, projection: 26.8 },
-  { id: "nba10", name: "Victor Hale", team: "DEN", positions: ["SF", "PF"], salary: 8100, projection: 38.3 },
-  { id: "nba11", name: "Owen Drake", team: "DEN", positions: ["C"], salary: 9500, projection: 51.2 },
-  { id: "nba12", name: "Paul Reyes", team: "GSW", positions: ["PG", "SG"], salary: 8300, projection: 39.9 },
-  { id: "nba13", name: "Nate Sullivan", team: "GSW", positions: ["SF"], salary: 5600, projection: 24.1 },
-  { id: "nba14", name: "Kyle Benson", team: "GSW", positions: ["PF"], salary: 5400, projection: 23.5 },
-  { id: "nba15", name: "Andre Moss", team: "GSW", positions: ["C"], salary: 6100, projection: 27.2 },
-  { id: "nba16", name: "Devon Price", team: "NYK", positions: ["PG"], salary: 6900, projection: 32.4 },
-  { id: "nba17", name: "Carlos Vega", team: "NYK", positions: ["SG", "SF"], salary: 6400, projection: 29.8 },
-  { id: "nba18", name: "Brian Holt", team: "NYK", positions: ["PF"], salary: 5800, projection: 25.9 },
-  { id: "nba19", name: "Gary Nolan", team: "NYK", positions: ["C"], salary: 5700, projection: 25.1 },
-  { id: "nba20", name: "Trevor Shaw", team: "MIA", positions: ["PG", "SG"], salary: 5200, projection: 22.7 },
-  { id: "nba21", name: "Will Osborne", team: "MIA", positions: ["SF", "PF"], salary: 5000, projection: 21.3 },
-  { id: "nba22", name: "Henry Fox", team: "MIA", positions: ["C"], salary: 4800, projection: 20.2 },
-  { id: "nba23", name: "Derek Vaughn", team: "DAL", positions: ["PG"], salary: 8700, projection: 43.6 },
-  { id: "nba24", name: "Sean Riley", team: "DAL", positions: ["SG"], salary: 5300, projection: 23.0 },
-  { id: "nba25", name: "Frank Lowe", team: "DAL", positions: ["SF", "PF"], salary: 5100, projection: 21.9 },
-  { id: "nba26", name: "Peter Crane", team: "DAL", positions: ["C"], salary: 4600, projection: 19.4 },
-  { id: "nba27", name: "Aaron Steele", team: "PHX", positions: ["PG", "SG"], salary: 4400, projection: 18.1 },
-  { id: "nba28", name: "Jonah Pierce", team: "PHX", positions: ["PF", "C"], salary: 4200, projection: 17.0 },
-];
-
 export interface NbaLineupValidation {
   valid: boolean;
   errors: string[];
   totalSalary: number;
   totalProjection: number;
+}
+
+export type NbaSlateStatus = "LIVE" | "OFF_DAY_OR_UNAVAILABLE";
+
+export interface NbaDfsLobbyContest {
+  readonly contestId: number;
+  readonly name: string;
+  readonly draftGroupId: number;
+  readonly entryFee: number;
+  readonly prizePool: number;
+  readonly maxEntries: number;
+  readonly currentEntries: number;
+  readonly startTime: string;
+}
+
+export interface NbaDfsGameSummary {
+  readonly gameId: string;
+  readonly matchup: string;
+  readonly awayTeam: string;
+  readonly homeTeam: string;
+  readonly kickoffUtc: string;
+  readonly expectedTotal: number;
+  readonly expectedMargin: number;
+  readonly awayB2b: boolean;
+  readonly homeB2b: boolean;
+}
+
+export interface NbaStage3PlayerProjection {
+  readonly id: string;
+  readonly name: string;
+  readonly team: string;
+  readonly gameId: string;
+  readonly matchup: string;
+  readonly roleTier: string;
+  readonly expectedMinutes: number;
+  readonly pts: number;
+  readonly reb: number;
+  readonly ast: number;
+  readonly fg3m: number;
+  readonly dkFantasyPts: number;
+  readonly salary: number | null;
+  readonly positions: NbaPosition[];
+}
+
+export interface NbaValidatedTopLineup {
+  readonly lineupId: string;
+  readonly players: NbaPlayer[];
+  readonly totalSalary: number;
+  readonly projectedFpts: number;
+  readonly validation: NbaLineupValidation;
+}
+
+export interface NbaDfsSlatePayload {
+  readonly status: NbaSlateStatus;
+  readonly slateDate: string | null;
+  readonly generatedAtUtc: string | null;
+  readonly reason: string | null;
+  readonly lobby: {
+    readonly source: string;
+    readonly fetchedAtUtc: string | null;
+    readonly contestsCount: number;
+    readonly draftGroupsCount: number;
+    readonly featuredContests: readonly NbaDfsLobbyContest[];
+  } | null;
+  readonly slateSummary: {
+    readonly gamesCount: number;
+    readonly totalPoolBeforeStage0: number;
+    readonly cleanPlayersAfterStage0: number;
+    readonly excludedByStage0Gate: number;
+  } | null;
+  readonly games: readonly NbaDfsGameSummary[];
+  readonly players: NbaPlayer[];
+  readonly stage3Projections: readonly NbaStage3PlayerProjection[];
+  readonly topLineups: readonly NbaValidatedTopLineup[];
+  readonly stage0ExcludedCount: number;
+}
+
+const VALID_POSITIONS = new Set<NbaPosition>(["PG", "SG", "SF", "PF", "C"]);
+
+function asciiClean(raw: string): string {
+  return raw
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, "")
+    .trim();
+}
+
+export function normalizeNbaPlayerName(raw: string): string {
+  return asciiClean(raw)
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\b(jr|sr|ii|iii|iv)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parsePositions(raw: string | undefined): NbaPosition[] {
+  if (!raw) return [];
+  const parsed: NbaPosition[] = [];
+  for (const part of raw.toUpperCase().split(/[\/,\s]+/)) {
+    const pos = part.trim() as NbaPosition;
+    if (VALID_POSITIONS.has(pos) && !parsed.includes(pos)) {
+      parsed.push(pos);
+    }
+  }
+  return parsed;
+}
+
+function defaultRoots(repoRoots?: readonly string[]): string[] {
+  if (repoRoots && repoRoots.length > 0) return [...repoRoots];
+  return [process.cwd(), path.resolve(process.cwd(), "..", "..")];
+}
+
+function findFirstFile(roots: readonly string[], relSegments: readonly string[]): string | null {
+  for (const root of roots) {
+    const candidate = path.resolve(root, ...relSegments);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
+  excluded: Set<string>;
+  slateDate: string | null;
+} {
+  const roots = defaultRoots(repoRoots);
+  const excluded = new Set<string>();
+  let slateDate: string | null = null;
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  const candidates: string[] = [];
+  for (const root of roots) {
+    candidates.push(path.resolve(root, "data", "nba", "stage0_truth_latest.json"));
+    candidates.push(path.resolve(root, "data", "nba", `stage0_truth_${todayIso}.json`));
+    const nbaDir = path.resolve(root, "data", "nba");
+    try {
+      if (fs.existsSync(nbaDir)) {
+        const dated = fs
+          .readdirSync(nbaDir)
+          .filter((f) => /^stage0_truth_\d{4}-\d{2}-\d{2}\.json$/.test(f))
+          .sort()
+          .reverse();
+        for (const f of dated) {
+          candidates.push(path.resolve(nbaDir, f));
+        }
+      }
+    } catch {
+      // Ignore unreadable directory
+    }
+  }
+
+  const seen = new Set<string>();
+  for (const p of candidates) {
+    if (seen.has(p)) continue;
+    seen.add(p);
+    try {
+      if (!fs.existsSync(p)) continue;
+      const doc = JSON.parse(fs.readFileSync(p, "utf-8")) as {
+        slate_date?: string;
+        scratched_players?: Array<string | { player_name?: string; name?: string }>;
+        doubtful_players?: Array<string | { player_name?: string; name?: string }>;
+        book_pulled_star_names?: Array<string | { player_name?: string; name?: string }>;
+      };
+      if (typeof doc.slate_date === "string" && doc.slate_date.trim()) {
+        slateDate = asciiClean(doc.slate_date);
+      }
+      for (const bucket of [
+        doc.scratched_players,
+        doc.doubtful_players,
+        doc.book_pulled_star_names,
+      ]) {
+        for (const item of bucket ?? []) {
+          const raw =
+            typeof item === "string"
+              ? item
+              : item?.player_name || item?.name || "";
+          const norm = normalizeNbaPlayerName(raw);
+          if (norm) excluded.add(norm);
+        }
+      }
+      break;
+    } catch {
+      // Ignore unreadable stage0 file
+    }
+  }
+
+  return { excluded, slateDate };
+}
+
+interface RawDkReceipt {
+  generated_at_utc?: string;
+  live_dk_lobby?: {
+    source?: string;
+    fetched_at_utc?: string;
+    contests_count?: number;
+    draft_groups_count?: number;
+    featured_contests_sample?: Array<{
+      contest_id?: number;
+      name?: string;
+      draft_group_id?: number;
+      entry_fee?: number;
+      prize_pool?: number;
+      max_entries?: number;
+      current_entries?: number;
+      start_time?: string;
+    }>;
+  };
+  slate_summary?: {
+    espn_events_count?: number;
+    total_pool_before_stage0?: number;
+    clean_players_after_stage0?: number;
+    excluded_by_stage0_gate?: number;
+  };
+  classic_portfolio_summary?: {
+    top_lineups?: Array<{
+      lineup_id?: string;
+      total_salary?: number;
+      eb_projected_fpts?: number;
+      slots?: Record<
+        string,
+        {
+          player?: string;
+          team?: string;
+          game_id?: string;
+          eligible_positions?: string;
+          salary?: number;
+          raw_projection?: number;
+          eb_projection?: number;
+        }
+      >;
+    }>;
+  };
+}
+
+interface RawWorkflowDossier {
+  slate_date?: string;
+  as_of_utc?: string;
+  game_id?: string;
+  away_team?: string;
+  home_team?: string;
+  matchup?: string;
+  kickoff_utc?: string;
+  stage0_roster_gate?: {
+    scratched_players?: string[];
+    doubtful_players?: string[];
+    book_pulled_star_names?: string[];
+    away_excluded_players?: string[];
+    home_excluded_players?: string[];
+  };
+  stage1_26_layer_context?: {
+    l01_schedule?: {
+      away_is_b2b?: boolean;
+      home_is_b2b?: boolean;
+    };
+  };
+  stage2_simulation?: {
+    expected_total?: number;
+    expected_margin?: number;
+    player_summary?: {
+      away?: Array<{
+        player?: string;
+        role_tier?: string;
+        min_mean?: number;
+        pts_mean?: number;
+        reb_mean?: number;
+        ast_mean?: number;
+        fg3m_mean?: number;
+      }>;
+      home?: Array<{
+        player?: string;
+        role_tier?: string;
+        min_mean?: number;
+        pts_mean?: number;
+        reb_mean?: number;
+        ast_mean?: number;
+        fg3m_mean?: number;
+      }>;
+    };
+  };
+}
+
+export function loadRealNbaDfsSlate(options?: {
+  repoRoots?: readonly string[];
+}): NbaDfsSlatePayload {
+  const roots = defaultRoots(options?.repoRoots);
+  const { excluded, slateDate: stage0Date } = loadStage0NbaExcludedSet(roots);
+
+  const dkReceiptPath = findFirstFile(roots, [
+    "data",
+    "nba",
+    "nba_dk_dfs_verification_receipt.json",
+  ]);
+  let dkReceipt: RawDkReceipt | null = null;
+  if (dkReceiptPath) {
+    try {
+      dkReceipt = JSON.parse(fs.readFileSync(dkReceiptPath, "utf-8")) as RawDkReceipt;
+    } catch {
+      dkReceipt = null;
+    }
+  }
+
+  let dossierFiles: string[] = [];
+  for (const root of roots) {
+    const dir = path.resolve(root, "data", "engine", "nba");
+    try {
+      if (!fs.existsSync(dir)) continue;
+      const found = fs
+        .readdirSync(dir)
+        .filter((f) => /^nba_workflow_dossier_.*\.json$/.test(f))
+        .sort()
+        .map((f) => path.resolve(dir, f));
+      if (found.length > 0) {
+        dossierFiles = found;
+        break;
+      }
+    } catch {
+      // Ignore unreadable dossier dir
+    }
+  }
+
+  const dossiers: RawWorkflowDossier[] = [];
+  for (const fp of dossierFiles) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(fp, "utf-8")) as RawWorkflowDossier;
+      dossiers.push(parsed);
+      const gate = parsed.stage0_roster_gate;
+      if (gate) {
+        for (const bucket of [
+          gate.scratched_players,
+          gate.doubtful_players,
+          gate.book_pulled_star_names,
+          gate.away_excluded_players,
+          gate.home_excluded_players,
+        ]) {
+          for (const nm of bucket ?? []) {
+            const norm = normalizeNbaPlayerName(String(nm));
+            if (norm) excluded.add(norm);
+          }
+        }
+      }
+    } catch {
+      // Ignore unreadable dossier
+    }
+  }
+
+  const games: NbaDfsGameSummary[] = [];
+  const matchupByGameId = new Map<string, string>();
+  let slateDate: string | null = stage0Date;
+  let generatedAtUtc: string | null =
+    typeof dkReceipt?.generated_at_utc === "string"
+      ? asciiClean(dkReceipt.generated_at_utc)
+      : null;
+
+  for (const doc of dossiers) {
+    if (!slateDate && typeof doc.slate_date === "string" && doc.slate_date) {
+      slateDate = asciiClean(doc.slate_date);
+    }
+    if (!generatedAtUtc && typeof doc.as_of_utc === "string" && doc.as_of_utc) {
+      generatedAtUtc = asciiClean(doc.as_of_utc);
+    }
+    const gameId = asciiClean(String(doc.game_id ?? ""));
+    const awayTeam = asciiClean(String(doc.away_team ?? "")).toUpperCase();
+    const homeTeam = asciiClean(String(doc.home_team ?? "")).toUpperCase();
+    const matchup =
+      asciiClean(String(doc.matchup ?? "")) ||
+      (awayTeam && homeTeam ? `${awayTeam}@${homeTeam}` : "");
+    if (gameId && matchup) {
+      matchupByGameId.set(gameId, matchup);
+    }
+    const l01 = doc.stage1_26_layer_context?.l01_schedule;
+    const s2 = doc.stage2_simulation;
+    if (gameId && awayTeam && homeTeam) {
+      games.push({
+        gameId,
+        matchup,
+        awayTeam,
+        homeTeam,
+        kickoffUtc: asciiClean(String(doc.kickoff_utc ?? "")),
+        expectedTotal: Math.round(Number(s2?.expected_total ?? 0) * 10) / 10,
+        expectedMargin: Math.round(Number(s2?.expected_margin ?? 0) * 10) / 10,
+        awayB2b: Boolean(l01?.away_is_b2b),
+        homeB2b: Boolean(l01?.home_is_b2b),
+      });
+    }
+  }
+
+  const playersByNorm = new Map<string, NbaPlayer>();
+  const topLineups: NbaValidatedTopLineup[] = [];
+
+  for (const lu of dkReceipt?.classic_portfolio_summary?.top_lineups ?? []) {
+    const lineupPlayers: NbaPlayer[] = [];
+    let containsExcluded = false;
+    const slots = lu.slots ?? {};
+    for (const slotKey of Object.keys(slots)) {
+      const s = slots[slotKey];
+      if (!s || !s.player) continue;
+      const name = asciiClean(s.player);
+      const norm = normalizeNbaPlayerName(name);
+      if (!norm || excluded.has(norm)) {
+        containsExcluded = true;
+        continue;
+      }
+      const team = asciiClean(String(s.team ?? "")).toUpperCase();
+      const positions = parsePositions(s.eligible_positions);
+      const salary = Number(s.salary);
+      const ebProj = Number(s.eb_projection);
+      const rawProj = Number(s.raw_projection);
+      const gameId = asciiClean(String(s.game_id ?? ""));
+      if (!team || positions.length === 0 || !Number.isFinite(salary) || salary <= 0 || !Number.isFinite(ebProj)) {
+        continue;
+      }
+      const playerObj: NbaPlayer = {
+        id: `dk_${norm.replace(/\s+/g, "_")}`,
+        name,
+        team,
+        positions,
+        salary,
+        projection: Math.round(ebProj * 100) / 100,
+        rawProjection: Number.isFinite(rawProj) ? Math.round(rawProj * 100) / 100 : undefined,
+        gameId: gameId || undefined,
+        matchup: gameId ? matchupByGameId.get(gameId) : undefined,
+      };
+      lineupPlayers.push(playerObj);
+      if (!playersByNorm.has(norm)) {
+        playersByNorm.set(norm, playerObj);
+      }
+    }
+    if (!containsExcluded && lineupPlayers.length === NBA_LINEUP_SIZE) {
+      const validation = validateNbaLineup(lineupPlayers);
+      if (validation.valid) {
+        topLineups.push({
+          lineupId: asciiClean(String(lu.lineup_id ?? `LINEUP_${topLineups.length + 1}`)),
+          players: lineupPlayers,
+          totalSalary: validation.totalSalary,
+          projectedFpts: Math.round(validation.totalProjection * 100) / 100,
+          validation,
+        });
+      }
+    }
+  }
+
+  const stage3Map = new Map<string, NbaStage3PlayerProjection>();
+  for (const doc of dossiers) {
+    const gameId = asciiClean(String(doc.game_id ?? ""));
+    const awayTeam = asciiClean(String(doc.away_team ?? "")).toUpperCase();
+    const homeTeam = asciiClean(String(doc.home_team ?? "")).toUpperCase();
+    const matchup =
+      asciiClean(String(doc.matchup ?? "")) ||
+      (awayTeam && homeTeam ? `${awayTeam}@${homeTeam}` : "");
+    const ps = doc.stage2_simulation?.player_summary;
+    if (!ps) continue;
+
+    for (const [side, teamAbbr] of [
+      ["away", awayTeam],
+      ["home", homeTeam],
+    ] as const) {
+      for (const row of ps[side] ?? []) {
+        if (!row.player || !teamAbbr) continue;
+        const name = asciiClean(row.player);
+        const norm = normalizeNbaPlayerName(name);
+        if (!norm || excluded.has(norm)) continue;
+
+        const minMean = Number(row.min_mean ?? 0);
+        const ptsMean = Number(row.pts_mean ?? 0);
+        const rebMean = Number(row.reb_mean ?? 0);
+        const astMean = Number(row.ast_mean ?? 0);
+        const fg3mMean = Number(row.fg3m_mean ?? 0);
+        if (!Number.isFinite(minMean) || minMean <= 0) continue;
+
+        const dkPts =
+          Math.round(
+            (ptsMean + 0.5 * fg3mMean + 1.25 * rebMean + 1.5 * astMean) * 100,
+          ) / 100;
+        const priced = playersByNorm.get(norm);
+        if (priced) {
+          priced.roleTier = asciiClean(String(row.role_tier ?? "")) || priced.roleTier;
+          priced.expectedMinutes = Math.round(minMean * 10) / 10;
+          priced.matchup = matchup || priced.matchup;
+        }
+        stage3Map.set(norm, {
+          id: `s3_${norm.replace(/\s+/g, "_")}`,
+          name,
+          team: teamAbbr,
+          gameId,
+          matchup,
+          roleTier: asciiClean(String(row.role_tier ?? "ROTATION")),
+          expectedMinutes: Math.round(minMean * 10) / 10,
+          pts: Math.round(ptsMean * 10) / 10,
+          reb: Math.round(rebMean * 10) / 10,
+          ast: Math.round(astMean * 10) / 10,
+          fg3m: Math.round(fg3mMean * 10) / 10,
+          dkFantasyPts: priced ? priced.projection : dkPts,
+          salary: priced ? priced.salary : null,
+          positions: priced ? priced.positions : [],
+        });
+      }
+    }
+  }
+
+  const players = [...playersByNorm.values()].sort(
+    (a, b) => b.salary - a.salary || b.projection - a.projection,
+  );
+  const stage3Projections = [...stage3Map.values()].sort(
+    (a, b) => b.dkFantasyPts - a.dkFantasyPts || b.expectedMinutes - a.expectedMinutes,
+  );
+
+  if (players.length === 0 && stage3Projections.length === 0) {
+    return {
+      status: "OFF_DAY_OR_UNAVAILABLE",
+      slateDate: null,
+      generatedAtUtc: null,
+      reason:
+        "No verified DraftKings NBA slate or active matchup projection files are available right now.",
+      lobby: null,
+      slateSummary: null,
+      games: [],
+      players: [],
+      stage3Projections: [],
+      topLineups: [],
+      stage0ExcludedCount: excluded.size,
+    };
+  }
+
+  const rawLobby = dkReceipt?.live_dk_lobby;
+  const lobby = rawLobby
+    ? {
+        source: asciiClean(String(rawLobby.source ?? "draftkings_nba_lobby")),
+        fetchedAtUtc: rawLobby.fetched_at_utc ? asciiClean(rawLobby.fetched_at_utc) : null,
+        contestsCount: Number(rawLobby.contests_count ?? 0),
+        draftGroupsCount: Number(rawLobby.draft_groups_count ?? 0),
+        featuredContests: (rawLobby.featured_contests_sample ?? []).map((c) => ({
+          contestId: Number(c.contest_id ?? 0),
+          name: asciiClean(String(c.name ?? "")),
+          draftGroupId: Number(c.draft_group_id ?? 0),
+          entryFee: Number(c.entry_fee ?? 0),
+          prizePool: Number(c.prize_pool ?? 0),
+          maxEntries: Number(c.max_entries ?? 0),
+          currentEntries: Number(c.current_entries ?? 0),
+          startTime: asciiClean(String(c.start_time ?? "")),
+        })),
+      }
+    : null;
+
+  const rawSummary = dkReceipt?.slate_summary;
+  const slateSummary = rawSummary
+    ? {
+        gamesCount: Number(rawSummary.espn_events_count ?? games.length),
+        totalPoolBeforeStage0: Number(rawSummary.total_pool_before_stage0 ?? 0),
+        cleanPlayersAfterStage0: Number(
+          rawSummary.clean_players_after_stage0 ?? stage3Projections.length,
+        ),
+        excludedByStage0Gate: Number(rawSummary.excluded_by_stage0_gate ?? excluded.size),
+      }
+    : games.length > 0
+      ? {
+          gamesCount: games.length,
+          totalPoolBeforeStage0: stage3Projections.length + excluded.size,
+          cleanPlayersAfterStage0: stage3Projections.length,
+          excludedByStage0Gate: excluded.size,
+        }
+      : null;
+
+  return {
+    status: "LIVE",
+    slateDate,
+    generatedAtUtc,
+    reason: null,
+    lobby,
+    slateSummary,
+    games,
+    players,
+    stage3Projections,
+    topLineups,
+    stage0ExcludedCount: excluded.size,
+  };
 }
 
 export function validateNbaLineup(lineup: NbaPlayer[]): NbaLineupValidation {
@@ -89,7 +635,9 @@ export function validateNbaLineup(lineup: NbaPlayer[]): NbaLineupValidation {
 
   // Slot-feasibility check: each player must fit at least one slot, and the
   // full 8 must be assignable to distinct slots (bipartite match via DFS).
-  const fits = lineup.map((p) => NBA_SLOTS.map((slot) => p.positions.some((pos) => slot.includes(pos))));
+  const fits = lineup.map((p) =>
+    NBA_SLOTS.map((slot) => p.positions.some((pos) => slot.includes(pos))),
+  );
   const slotMatch: number[] = new Array(NBA_LINEUP_SIZE).fill(-1);
   const canAssign = (playerIdx: number, seen: boolean[]): boolean => {
     const row = fits[playerIdx];
