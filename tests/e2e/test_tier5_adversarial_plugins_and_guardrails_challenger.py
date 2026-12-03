@@ -116,9 +116,12 @@ class TestTier5AdversarialTrustGateAndM1Guardrails(unittest.TestCase):
     def test_01_live_repo_passes_trust_gate_with_drew_lock_and_hawkblogger_csv(self) -> None:
         """Verify live repo passes `trust-gate.mjs` with Drew Lock and hawkblogger CSVs."""
         agents_md = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
-        self.assertIn("Drew Lock", agents_md)
-        self.assertIn("hawkblogger-lock-darnold-turnover-halves-2026.csv", agents_md)
-        self.assertIn("hawkblogger-lock-darnold-clean-half-2026.csv", agents_md)
+        # Nov 23 compaction moved legacy Week-9 examples to docs/archive/AGENTS_HISTORY_2026_11.md.
+        archive_p = REPO_ROOT / "docs" / "archive" / "AGENTS_HISTORY_2026_11.md"
+        combined_agents = agents_md + ("\n" + archive_p.read_text(encoding="utf-8") if archive_p.is_file() else "")
+        self.assertIn("Drew Lock", combined_agents)
+        self.assertIn("hawkblogger-lock-darnold-turnover-halves-2026.csv", combined_agents)
+        self.assertIn("hawkblogger-lock-darnold-clean-half-2026.csv", combined_agents)
 
         proc = subprocess.run(
             ["node", str(TRUST_GATE_SCRIPT)],

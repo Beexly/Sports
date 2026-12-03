@@ -413,7 +413,7 @@ _QB_RELEASE_HEADLINE_RE = re.compile(
 )
 _QB_OUT_IR_HEADLINE_RE = re.compile(
     r"without\s+(?:qb\s+|quarterback\s+)?[A-Z][A-Za-z'.-]+|"
-    r"(?:battle\s+of\s+backup\s+qbs|backup\s+qbs?\s+start|qb\s+.*\b(?:out|ir|injured\s+reserve)\b)",
+    r"(?:battle\s+of\s+backup\s+qbs|backup\s+qbs?\s+start|qb\s+.*\b(?:(?<!sits )out|ir|injured\s+reserve)\b)",
     re.IGNORECASE,
 )
 _QB_BENCH_RE = re.compile(
@@ -1405,8 +1405,6 @@ def score_team_turbulence_signals(
                 triggered.pop(qb_sig, None)
             else:
                 seen_primary_qb = True
-    if "QB1_RELEASED_OR_CUT_MIDWEEK" in triggered and "COACHING_LOCKER_ROOM_TURBULENCE" in triggered:
-        triggered.pop("COACHING_LOCKER_ROOM_TURBULENCE", None)
 
     raw_disruption_sum = sum(max(0.0, float(t["weight"])) for t in triggered.values())
     raw_net_sum = sum(float(t["weight"]) for t in triggered.values())

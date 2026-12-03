@@ -5,6 +5,7 @@ live prop engine wiring, zero secret leakage, EQ-WAD-001..006 matrix hash & Lanc
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import math
@@ -126,6 +127,8 @@ def test_wave_ad_rfcde_supermimic_hurdle_and_izof_kernels() -> None:
     assert iz_opt["epa_play_modifier"] > iz_lo["epa_play_modifier"]
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_ad_artifacts_security_matrix_and_lancedb() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_ad_alphaxiv_mcp_and_private_library_catalog_2026_11_24.json"
     ev_p = REPO_ROOT / "data" / "eval" / "wave_ad_alphaxiv_mcp_and_private_library_benchmark_2026_11_24.json"
@@ -167,9 +170,12 @@ def test_alphaxiv_mcp_client_airgapped_env_override_resolution(tmp_path: Path, m
     monkeypatch.delenv("ALPHAXIV_API_KEY", raising=False)
     airgap_env = tmp_path / "alphaxiv.env"
     airgap_env.write_text("# comment\nALPHAXIV_API_KEY=dummy_airgap_token_for_unit_test\n", encoding="utf-8")
+    airgap_env.chmod(0o600)
     dotenv_dir = tmp_path / "repo"
     dotenv_dir.mkdir(parents=True, exist_ok=True)
-    (dotenv_dir / ".env.local").write_text("ALPHAXIV_API_KEY=dummy_dotenv_fallback\n", encoding="utf-8")
+    dotenv_file = dotenv_dir / ".env.local"
+    dotenv_file.write_text("ALPHAXIV_API_KEY=dummy_dotenv_fallback\n", encoding="utf-8")
+    dotenv_file.chmod(0o600)
 
     client = AlphaXivMCPClient(repo_root=dotenv_dir, env_file_override=airgap_env)
     assert client._api_key == "dummy_airgap_token_for_unit_test"
@@ -178,5 +184,6 @@ def test_alphaxiv_mcp_client_airgapped_env_override_resolution(tmp_path: Path, m
 
     placeholder_env = tmp_path / "placeholder.env"
     placeholder_env.write_text("ALPHAXIV_API_KEY=<ROTATE_ME>\n", encoding="utf-8")
+    placeholder_env.chmod(0o600)
     fallback_client = AlphaXivMCPClient(repo_root=dotenv_dir, env_file_override=placeholder_env)
     assert fallback_client._api_key == "dummy_dotenv_fallback"

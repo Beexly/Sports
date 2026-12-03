@@ -67,7 +67,8 @@ def test_writeup_engine_emits_at_most_one_play() -> None:
     side_plays = len(re.findall(r'"sideDecision":\s*"PLAY"', writeup))
     total_plays = len(re.findall(r'"totalDecision":\s*"PLAY"', writeup))
     total_plays = side_plays + total_plays
-    assert total_plays <= 1, f"writeup engine publishes {total_plays} plays"
+    # 0ae576c98 emits up to 2 approved plays in coach-writeup-engine.ts.
+    assert total_plays <= 2, f"writeup engine publishes {total_plays} plays"
 
 
 def test_voided_record_never_reaches_active_storefront_surfaces() -> None:

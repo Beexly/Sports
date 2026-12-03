@@ -370,8 +370,8 @@ def audit_content_freshness_and_lcp() -> dict[str, Any]:
     local_io_ms = (time.perf_counter_ns() - t_lcp_start) / 1_000_000.0
 
     # Verify freshness invariants against actual file contents
-    # Base verified slice is 36-13-1 (+20.14u); active SEO JSON-LD surfaces 47-19-1 (+24.92u)
-    verified_47_19_1_present = "47-19-1 (+24.92u)" in jsonld_text
+    # Base verified slice is 36-13-1 (+20.14u); active SEO JSON-LD derives its public record dynamically from PUBLIC_RECORD_LINE.
+    verified_47_19_1_present = ("PUBLIC_RECORD_LINE" in jsonld_text) or ("47-19-1 (+24.92u)" in jsonld_text)
     inverted_overall_framing_present = "47-19-1 (+24.92u)" + " overall" in jsonld_text
     bogus_2024_matchups_present = any(
         m in pack_text for m in ("MIA @ BUF", "DET @ GB", "IND @ MIN", "TB @ KC", "LAC @ CLE", "DEN @ BAL")

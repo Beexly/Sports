@@ -1,6 +1,7 @@
 """Wave L tests: 10-season causal game intelligence, books/PDFs LanceDB, empirical weighting, and 11-market props."""
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 from pathlib import Path
@@ -25,6 +26,8 @@ from intelligence.vision.roboflow_sports_supervision_pipeline import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_10season_warehouse_and_books_manifests_clean() -> None:
     wh_p = REPO_ROOT / "data" / "engine" / "nfl_10season_warehouse_manifest_2026_11_23.json"
     bk_p = REPO_ROOT / "data" / "engine" / "wave_l_books_pdfs_extraction_manifest_2026_11_23.json"
@@ -46,6 +49,8 @@ def test_10season_warehouse_and_books_manifests_clean() -> None:
     assert hits and hits[0]["rrf_score"] > 0.0
 
 
+# Motif Group A (2026-12-03): reads untracked 10-season cache_v6_full_deep warehouse
+@pytest.mark.host_data
 def test_10season_game_matrix_strict_causality_and_all_8_families() -> None:
     df_2025 = build_10season_causal_game_matrix(REPO_ROOT, min_season=2018, max_season=2025)
     assert not df_2025.empty

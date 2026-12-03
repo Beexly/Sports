@@ -70,8 +70,8 @@ def test_closed_loop_merkle_verification_and_tamper_rejection() -> None:
 
     res = verify_merkle_commitment_integrity(card, comm)
     assert res["verified"] is True
-    assert res["committed_count"] == 2
-    assert res["merkle_root"].startswith("efc819cd")
+    assert res["committed_count"] == 1
+    assert res["merkle_root"].startswith("b5a26734")
 
     tampered = copy.deepcopy(card)
     tampered["sniper_card"][0]["selection"] = "DET +1.5"
@@ -104,8 +104,7 @@ def test_grade_pick_outcomes_and_closed_loop_workflow() -> None:
 
     # 2. Closed-loop grading over Thanksgiving card with simulated settled outcomes
     actuals = {
-        "2026_12_CHI_DET": {"away_team": "CHI", "home_team": "DET", "away_score": 27, "home_score": 24, "status": "FINAL"},
-        "2026_12_PHI_DAL": {"away_team": "PHI", "home_team": "DAL", "away_score": 20, "home_score": 27, "status": "FINAL"},
+        "2026_12_DEN_PIT": {"away_team": "DEN", "home_team": "PIT", "away_score": 17, "home_score": 16, "status": "FINAL"},
     }
     report = run_closed_loop_grading(
         actuals_by_game=actuals,
@@ -113,7 +112,7 @@ def test_grade_pick_outcomes_and_closed_loop_workflow() -> None:
         model_brier_scores={"V61": 0.2955, "V65": 0.1855},
     )
     assert report["merkle_verification"]["verified"] is True
-    assert report["summary"]["record"] == "2-0-0"
+    assert report["summary"]["record"] == "1-0-0"
     assert report["updated_model_weights"]["V65"] > report["updated_model_weights"]["V61"]
     assert report["updated_model_weights"]["V61"] >= 0.05
 

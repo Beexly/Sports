@@ -547,6 +547,8 @@ def test_disk_cache_retry_and_underdog_params(monkeypatch: pytest.MonkeyPatch, t
 # ---------------------------------------------------------------------------
 
 
+# Motif Group A (2026-12-03): stats.nba.com live feeds are IP-blocked on shared CI runners
+@pytest.mark.host_only
 def test_live_feeds_health_check_and_receipt() -> None:
     receipt = nlf.run_live_feeds_health_check(write_receipt=True, use_cache=False)
     assert receipt["oddsApiRequired"] is False

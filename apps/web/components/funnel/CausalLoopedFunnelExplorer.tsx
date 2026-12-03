@@ -88,7 +88,7 @@ export function CausalLoopedFunnelExplorer({
   // array is non-empty: `stages[safeIdx]` alone is `FunnelStageSummary |
   // undefined` under noUncheckedIndexedAccess, and the eight reads below the
   // tabpanel would each need their own guard. `safeIdx` is clamped into range,
-  // so the `?? firstStage` fallback is unreachable — it exists to carry the
+  // so the `?? firstStage` fallback is unreachable -- it exists to carry the
   // narrow, not to change behaviour.
   const [firstStage] = stages;
   if (!firstStage) return null;

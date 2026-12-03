@@ -137,7 +137,7 @@ def test_multisport_strict_sniper_quarantine_blocks_uncalibrated_extra_sports() 
             "over_odds": -110,
             "under_odds": -110,
             "market_fair_prob": 0.50,
-            "calibrated_prob": 0.61,
+            "calibrated_prob": 0.64,
             "n_oos": 240,
         },
         proven_nhl,

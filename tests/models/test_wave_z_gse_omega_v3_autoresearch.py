@@ -4,6 +4,7 @@ live wiring into SuperLearner v2 & Prop Engine v2, matrix hash sync, and ASCII/p
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import math
@@ -163,6 +164,8 @@ def test_wave_z_governance_and_live_module_wiring() -> None:
     assert callable(evaluate_ngs_rfid_nonstationary_huber_aci)
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_z_artifacts_matrix_lancedb_and_hygiene() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_z_gse_omega_v3_foundry_catalog_2026_11_24.json"
     ev_p = REPO_ROOT / "data" / "eval" / "wave_z_gse_omega_v3_autoresearch_benchmark_2026_11_24.json"

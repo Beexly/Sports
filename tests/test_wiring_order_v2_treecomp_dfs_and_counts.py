@@ -565,6 +565,8 @@ def test_refutation1_pre_sim_parikh_and_historical_treecomp_drive_worlds_and_mil
                 assert int(comp["week"]) < 12
 
 
+# Motif Group A (2026-12-03): reads untracked cache_v6_full_deep/pbp_player_week_rz_air_2016_2026.parquet
+@pytest.mark.host_data
 def test_refutation2_zero_week11_future_leakage_into_weeks_2_to_10_walk_forward() -> None:
     spw_base = pd.read_parquet(LIVE_W11_DIR / "stats_player_week_2026.parquet")
     spw_mut = spw_base.copy()

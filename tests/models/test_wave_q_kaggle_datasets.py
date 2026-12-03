@@ -1,6 +1,7 @@
 """Wave Q unit & integration tests for 10 Kaggle datasets, sportsbook vig/dispersion, OT EPA cliff & 26-season OOS."""
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 from pathlib import Path
@@ -39,6 +40,8 @@ def test_sportsbook_overround_and_pregame_selection() -> None:
     assert abs(summ["line_dispersion"]["NFL::point_spread"]["max_range_pts"] - 0.5) < 1e-6
 
 
+# Motif Group A (2026-12-03): reads gitignored data/nflverse/pbp/kaggle_wave_q datasets
+@pytest.mark.host_data
 def test_nightlydata_and_ot_early_pressure_real_loaders() -> None:
     nd = KAGGLE_DIR / "nightlydata"
     vn = load_nightlydata_venue_noise(nd)

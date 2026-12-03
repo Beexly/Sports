@@ -209,8 +209,8 @@ def test_10_gate_dfs_and_fantasy_accuracy_engine_eliminates_all_traps():
     assert two_stage["curated_dfs_pool_size"] >= 50
     assert two_stage["rejected_players_count"] >= 40
     assert two_stage["second_stage_dfs_pool_sims"] == 10000
-    assert (REPO_ROOT / two_stage["stage1_gse_projections_file"]).is_file()
-    assert (REPO_ROOT / two_stage["stage2_curated_pool_file"]).is_file()
+    assert (REPO_ROOT / two_stage["stage1_gse_projections_file"].replace("\\", "/")).is_file()
+    assert (REPO_ROOT / two_stage["stage2_curated_pool_file"].replace("\\", "/")).is_file()
 
     # Enterprise Ecosystem (NVIDIA, Sentry, PostHog, RunPod, Google Cloud)
     ent = prov["enterprise_ecosystem_and_cloud_router"]

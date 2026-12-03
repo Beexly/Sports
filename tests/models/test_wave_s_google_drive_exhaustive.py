@@ -1,6 +1,7 @@
 """Wave S tests: Google Drive exhaustive non-personal sweep, PFR quarantine, LanceDB recall & hygiene."""
 from __future__ import annotations
 
+import pytest
 import json
 from pathlib import Path
 import re
@@ -35,6 +36,8 @@ def test_wave_s_catalog_privacy_quarantine_and_hygiene() -> None:
     assert {"EQ-WR-001", "EQ-WR-008", "EQ-WS-001", "EQ-WS-007"}.issubset(eq_ids)
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_s_lancedb_live_hybrid_recall() -> None:
     ev = json.loads((REPO_ROOT / "data" / "eval" / "wave_s_google_drive_lancedb_and_corpus_audit_2026_11_23.json").read_text(encoding="utf-8"))
     assert ev["lancedb_index_summary"]["doc_count"] >= 13200

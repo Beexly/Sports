@@ -1,6 +1,7 @@
 """Tests for unified Master Connector Control Plane, Env Loader, Cloud Bus & Week-Agnostic Slate Compiler."""
 from __future__ import annotations
 
+import pytest
 import os
 import sys
 from pathlib import Path
@@ -52,6 +53,8 @@ def test_week_agnostic_dossier_discovery_finds_week12_slate() -> None:
     assert all(e["gates_1_to_5_pass"] for e in entries)
 
 
+# Motif Group A (2026-12-03): checks local DATABASE_URL env and jevkit host install
+@pytest.mark.host_only
 def test_master_connector_doctor_offline_is_secret_free() -> None:
     report = run_doctor(REPO_ROOT, offline=True)
     assert report["schema"] == "gse.master_connector_control_plane.v1"

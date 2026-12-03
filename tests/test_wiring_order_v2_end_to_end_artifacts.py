@@ -198,6 +198,7 @@ def test_sovereign_v61_rizzo_cv_primary_outputs_and_causal_wave1_consumption() -
 
 
 def test_connected_workflow_causal_presim_two_sided_ml_and_single_sided_fail_closed(
+    stage0_frozen_clock,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setenv("GSE_OPERATOR_APPROVED_SIM_WEEKS", "12")

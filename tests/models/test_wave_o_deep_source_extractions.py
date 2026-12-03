@@ -1,6 +1,7 @@
 """Wave O regression tests verifying every deep source-code extracted algorithm."""
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 from pathlib import Path
@@ -157,6 +158,8 @@ def test_ocr_flux_olmocr_deepseek_colpali_chandra_omnidoc() -> None:
     assert colpali_binary_quantize_maxsim(q[0], d[0]) == 2.0
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_agui_1_0_dsbot_steward_rae_cve_and_wave_o_artifacts() -> None:
     delta_frame = format_agui_state_delta(
         [{"op": "replace", "path": "/selection", "value": "SECRET"}, {"op": "replace", "path": "/officialPlayCount", "value": 3}],

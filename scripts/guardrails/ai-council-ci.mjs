@@ -38,8 +38,19 @@ function buildChildEnv() {
 }
 
 function resolveVitestEntry() {
-  const direct = path.join(root, "node_modules", "vitest", "vitest.mjs");
-  if (existsSync(direct)) return direct;
+  const candidates = [path.join(root, "node_modules")];
+  if (process.env.TYPESCRIPT_ROOT) {
+    candidates.push(path.join(process.env.TYPESCRIPT_ROOT, "node_modules"));
+  }
+  if (process.env.NODE_PATH) {
+    for (const p of process.env.NODE_PATH.split(path.delimiter)) {
+      if (p) candidates.push(p);
+    }
+  }
+  for (const dir of candidates) {
+    const cand = path.join(dir, "vitest", "vitest.mjs");
+    if (existsSync(cand)) return cand;
+  }
   const npxRoot = path.join(homedir(), ".npm", "_npx");
   try {
     for (const entry of readdirSync(npxRoot, { withFileTypes: true })) {

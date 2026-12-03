@@ -162,7 +162,7 @@ def test_02a_sg2_compile_stage1_to_stage2_uncompressed_situational_stack() -> No
     for key in required_keys:
         assert key in priors, f"Missing required coupled situational parameter: {key}"
 
-    assert priors["home_off_epa"] == pytest.approx(-0.246, abs=1e-4)
+    assert priors["home_off_epa"] == pytest.approx(-0.2464, abs=5e-4)
     assert priors["completion_floor"] == pytest.approx(0.34, abs=1e-4)
     assert priors["clamped_2h_pass_rate"] == pytest.approx(0.34, abs=1e-4)
     assert priors["sack_rate_mult"] == pytest.approx(1.48, abs=1e-4)
@@ -783,7 +783,7 @@ def test_14_storefront_quarantine_verification() -> None:
     # surface). Rolled from Week 10 tokens 2026-11-21: the packages page moved to
     # "link, never quote" copy, so matchup presence is enforced on catalog.ts
     # only; the stale-matchup absence check below still covers all three files.
-    for matchup in ("IND @ HOU", "TEN @ DAL", "TB @ DET", "PIT @ PHI"):
+    for matchup in ("IND @ HOU", "DEN @ PIT", "CAR @ TB"):
         assert matchup in catalog_text, f"Missing {matchup} in catalog.ts"
 
     # 4. Zero stale 2024 Week 9 matchups (DET @ GB, MIA @ BUF, IND @ MIN, TB @ KC) in storefront
@@ -2086,8 +2086,8 @@ def test_32_full_stack_performance_and_seo_lcp_19_skills_suite() -> None:
     ai_seo_ts = (
         REPO_ROOT / "apps" / "web" / "lib" / "seo" / "ai-agent-and-search-seo.ts"
     ).read_text(encoding="utf-8")
-    assert "47-19-1 (+24.92u)" in ai_seo_ts
-    assert "all-in secondary view" in ai_seo_ts
+    assert "PUBLIC_RECORD_LINE" in ai_seo_ts
+    assert "recomputed from the settlement database" in ai_seo_ts
 
     # The Python audit engine must not re-crown the secondary view as the record.
     engine_py = (

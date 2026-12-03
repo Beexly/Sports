@@ -4,6 +4,7 @@ Bijective Pseudonymization, GPL-3.0 Quarantine, Equation Matrix Hash & LanceDB S
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import math
@@ -121,6 +122,8 @@ def test_coach_spontaneity_bide_cliche_tree_and_pseudonymization() -> None:
     assert good["integrity_ok"] is True and good["residual_entity_leaks"] == 0 and good["replacements_applied"] == 2
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_ae_artifacts_matrix_hash_and_lancedb_sync() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_ae_sonalpi_lexicometry_and_discourse_catalog_2026_11_24.json"
     ev_p = REPO_ROOT / "data" / "eval" / "wave_ae_sonalpi_lexicometry_and_discourse_benchmark_2026_11_24.json"

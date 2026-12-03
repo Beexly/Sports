@@ -5,6 +5,7 @@ artifacts, synchronized equation matrix hash, additive LanceDB Mind, and ASCII/p
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import math
@@ -120,6 +121,8 @@ def test_wave_aa_graph_laplacian_murphy_browseconf_and_gate() -> None:
     assert fc.boole_frechet_coherent is True and fc.conviction_score.endswith("/100")
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_aa_real_artifacts_matrix_lancedb_and_hygiene() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_aa_omega_v3_state_space_catalog_2026_11_24.json"
     ev_p = REPO_ROOT / "data" / "eval" / "wave_aa_omega_v3_state_space_benchmark_2026_11_24.json"

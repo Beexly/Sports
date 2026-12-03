@@ -3,6 +3,7 @@ additive LanceDB hybrid recall, commercial book quarantine, and 8 mathematical k
 """
 from __future__ import annotations
 
+import pytest
 import json
 import re
 from pathlib import Path
@@ -64,6 +65,8 @@ def test_wave_v_eight_clean_room_kernels() -> None:
     assert 0.52 < shrink["shrunk_prob"] < 0.62
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_v_catalog_quarantine_lancedb_and_hygiene() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_v_osf_and_drive_books_catalog_2026_11_23.json"
     eval_p = REPO_ROOT / "data" / "eval" / "wave_v_osf_and_drive_books_audit_2026_11_23.json"

@@ -192,6 +192,9 @@ def run_walkforward_verification(
         "touchdown", "yards_gained",
     ]
     df = pd.read_parquet(pbp_path, columns=cols)
+    # Scope strictly to 2026 Weeks 1-11 per docstring even when play_by_play_2026 includes Week 12+.
+    if "week" in df.columns:
+        df = df[df["week"] <= 11].copy()
     games = _build_game_table(df)
 
     multi_season_priors = load_multi_season_ats_priors(REPO_ROOT, min_season=2019, max_season=2025)

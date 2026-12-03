@@ -4,6 +4,7 @@ additive LanceDB Mind recall, and strict 7-bit ASCII / zero-user-path hygiene.
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import math
@@ -180,6 +181,8 @@ def test_wave_ab_credal_aggregation_coherence_and_live_wiring() -> None:
     assert fc["coherent_nested_win_3_7"][0] >= fc["coherent_nested_win_3_7"][1] >= fc["coherent_nested_win_3_7"][2]
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_ab_artifacts_all_26_ids_matrix_lancedb_and_hygiene() -> None:
     expected_26 = {
         "2303.17863", "2308.02414", "2611.08445", "2603.17866", "2003.10791", "2002.01193",

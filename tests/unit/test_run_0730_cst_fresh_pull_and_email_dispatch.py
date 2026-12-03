@@ -172,7 +172,7 @@ def test_pull_fresh_0730_cst_data_manifest_and_sha256_verification(
     assert rc["week9_official_games_count"] == 15
     assert rc["stadium_weather_games_verified"] == 15
     assert rc["dk_main_slate_salary_rows"] == 570
-    assert rc["dk_post_sim_projection_rows"] == 225
+    assert rc["dk_post_sim_projection_rows"] == 219
     assert rc["dk_full_board_prop_files_count"] >= 14
     assert rc["dk_prop_bets_items_indexed"] >= 1000
 

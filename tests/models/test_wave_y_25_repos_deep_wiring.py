@@ -4,6 +4,7 @@ non-simulated learning deltas, X beat ranker, live AG-UI & LanceDB wiring, and A
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import re
@@ -91,6 +92,8 @@ def test_wave_y_muon_mpo_crr_ars_reinforce_icir_kernels() -> None:
     assert "c" in bfs["selected_ids"] and "b" not in bfs["selected_ids"]
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_y_eval_harnesses_and_live_gse_wiring() -> None:
     fq = compute_freshqa_temporal_breakdown(
         [{"volatility": "fast_changing", "is_correct": True}, {"volatility": "false_premise", "is_correct": False}]

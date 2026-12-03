@@ -36,7 +36,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 LEARNED_WEIGHTS_JSON = (
     REPO_ROOT / "data" / "calibration" / "wiring_order_v2_learned_weights_2026_11_29.json"
 )
-GAMES_PARQUET = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+_LIVE_GAMES_PQ = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+_TRACKED_GAMES_PQ = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+GAMES_PARQUET = _LIVE_GAMES_PQ if _LIVE_GAMES_PQ.is_file() else _TRACKED_GAMES_PQ
 
 DOMAINS = (
     "on_field",          # EPA, trench, coverage, pace, NGS tracking
@@ -1266,24 +1268,34 @@ def signals_from_firecrawl_injuries(
                     )
             return out
 
-    # 2. Live 2026 nflverse official weekly practice & injury report (`injuries_2026.parquet`)
+    # 2. Live 2026 nflverse official weekly practice & injury report (`injuries_2026.parquet` or tracked `injuries_2026.csv`)
     inj_pq = (
         Path(path)
         if (path is not None and str(path).endswith(".parquet"))
         else (REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "injuries_2026.parquet")
     )
-    if not inj_pq.is_file():
-        return out
-
+    inj_csv = REPO_ROOT / "data" / "nflverse" / "injuries_2026.csv"
     con = duckdb.connect()
-    rows = con.execute(
-        f"""
-        SELECT team, week, position, full_name, report_status, practice_status, report_primary_injury
-        FROM read_parquet('{inj_pq.as_posix()}')
-        WHERE season = {int(season)} AND week = {int(week)}
-        """
-    ).fetchall()
-    src_pq = str(inj_pq.relative_to(REPO_ROOT)) if inj_pq.is_relative_to(REPO_ROOT) else str(inj_pq)
+    if inj_pq.is_file():
+        rows = con.execute(
+            f"""
+            SELECT team, week, position, full_name, report_status, practice_status, report_primary_injury
+            FROM read_parquet('{inj_pq.as_posix()}')
+            WHERE season = {int(season)} AND week = {int(week)}
+            """
+        ).fetchall()
+        src_pq = str(inj_pq.relative_to(REPO_ROOT)) if inj_pq.is_relative_to(REPO_ROOT) else str(inj_pq)
+    elif inj_csv.is_file():
+        rows = con.execute(
+            f"""
+            SELECT team, week, position, full_name, report_status, practice_status, report_primary_injury
+            FROM read_csv_auto('{inj_csv.as_posix()}', header=true)
+            WHERE season = {int(season)} AND week = {int(week)}
+            """
+        ).fetchall()
+        src_pq = str(inj_csv.relative_to(REPO_ROOT))
+    else:
+        return out
 
     dnp_by_team: dict[str, list[str]] = {}
     full_ret_by_team: dict[str, list[str]] = {}

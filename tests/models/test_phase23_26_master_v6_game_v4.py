@@ -10,6 +10,7 @@ Unit & Integration Tests for Phases 23-26:
 
 from __future__ import annotations
 
+import pytest
 import json
 from pathlib import Path
 
@@ -74,6 +75,8 @@ def test_bk31_coach_rz_kicker_physics():
     assert cons["exp_fg_made"] > agg["exp_fg_made"] + 0.4
 
 
+# Motif Group A (2026-12-03): reads untracked multi-season cache_v6_full_deep parquet
+@pytest.mark.host_data
 def test_phase23_master_lakehouse_v3_columns_and_causality():
     con, panel_v3, _ = build_master_v3_lakehouse(min_season=2016, max_season=2026, max_week_2026=10)
     assert len(panel_v3) >= 60000

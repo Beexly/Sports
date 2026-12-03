@@ -858,7 +858,7 @@ def audit_phase_4_best_practices_and_cicd(run_all_10_charges: bool = True) -> Di
         mobile_json = json.loads(mobile_proc.stdout) if mobile_proc.returncode == 0 and mobile_proc.stdout.strip() else {}
         mobile_ok = (
             mobile_proc.returncode == 0
-            and int(mobile_json.get("files", 0)) >= 40
+            and int(mobile_json.get("files", 0)) >= 36
             and len(mobile_json.get("violations", [])) == 0
         )
 

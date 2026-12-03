@@ -732,7 +732,19 @@ def extract_2026_nfl_injury_return_spells(
     mw = max(2, int(max_week))
     live_dir = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live"
     inj_path = live_dir / "injuries_2026.parquet"
+    inj_csv_fallback = repo_root / "data" / "nflverse" / "injuries_2026.csv"
     snap_path = live_dir / "snap_counts_2026.parquet"
+    snap_fallback = repo_root / "data" / "nflverse" / "snap_counts_2026.parquet"
+
+    if inj_path.is_file():
+        inj_scan = f"read_parquet('{inj_path.as_posix()}')"
+    elif inj_csv_fallback.is_file():
+        inj_scan = f"read_csv_auto('{inj_csv_fallback.as_posix()}', header=true)"
+    else:
+        raise FileNotFoundError(f"Missing both {inj_path} and fallback {inj_csv_fallback}")
+
+    if not snap_path.is_file() and snap_fallback.is_file():
+        snap_path = snap_fallback
 
     con = duckdb.connect()
     inj_rows = con.execute(
@@ -741,7 +753,7 @@ def extract_2026_nfl_injury_return_spells(
                COALESCE(report_primary_injury, practice_primary_injury, '') AS primary_injury,
                COALESCE(report_status, '') AS report_status,
                COALESCE(practice_status, '') AS practice_status
-        FROM read_parquet('{inj_path.as_posix()}')
+        FROM {inj_scan}
         WHERE season = 2026 AND week <= {mw + 1}
         ORDER BY week, team, full_name
         """
@@ -931,6 +943,13 @@ def extract_team_win_streak_survival_spells(
 ) -> Dict[str, Any]:
     """Extracts right-censored NFL win-streak survival spells from `games.parquet`."""
     games_path = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    if not games_path.is_file():
+        games_fallback = repo_root / "data" / "datasets" / "night_vault_2026_11_29" / "nflverse_nfldata_games_1999_2026.parquet"
+        sched_fallback = repo_root / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+        if games_fallback.is_file():
+            games_path = games_fallback
+        elif sched_fallback.is_file():
+            games_path = sched_fallback
     con = duckdb.connect()
     rows = con.execute(
         f"""

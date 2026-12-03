@@ -28,14 +28,60 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install numpy pandas scipy scikit-learn pytest pyarrow polars nflreadpy pillow fastapi httpx pydantic python-multipart psutil hypothesis pulp pyyaml statsmodels toolregistry yt-dlp sympy ruff==0.17.4 duckdb pymupdf pypdf lightgbm catboost lancedb pingouin xgboost pymoo opencv-python-headless quantile-forest ripser networkx psycopg[binary] psycopg2-binary requests python-dotenv
+          pip install numpy pandas scipy scikit-learn pytest pyarrow polars nflreadpy pillow fastapi httpx pydantic python-multipart psutil hypothesis pulp pyyaml statsmodels toolregistry yt-dlp sympy ruff==0.17.4 duckdb pymupdf pypdf lightgbm catboost lancedb pingouin xgboost pymoo opencv-python-headless quantile-forest ripser networkx cryptography psycopg[binary] psycopg2-binary requests python-dotenv splink sportsdataverse
 
       - name: Install TypeScript Compiler (isolated prefix)
         run: |
           # Cross-language parity tests transpile the repo's .ts with the real
-          # compiler. Install it into a standalone prefix instead of the repo's
-          # full npm tree so the gate stays fast.
-          npm install --prefix "$RUNNER_TEMP/tsdeps" --no-audit --no-fund typescript@5.4.5
+          # compiler and execute tsx parity probes. Install both into a standalone
+          # prefix instead of the repo's full npm tree so the gate stays fast.
+          npm install --prefix "$RUNNER_TEMP/tsdeps" --no-audit --no-fund typescript@5.4.5 tsx vitest@2.1.9
+          cat > "$RUNNER_TEMP/tsdeps/node_modules/.bin/npx" << 'EOF'
+          #!/usr/bin/env bash
+          if [ "${1:-}" = "--no-install" ]; then shift; fi
+          if [ "${1:-}" = "tsx" ]; then
+            shift
+            exec "$(dirname "$0")/tsx" "$@"
+          fi
+          SYS_NPX="$(PATH="/usr/local/bin:/usr/bin:/bin" command -v npx || true)"
+          exec "${SYS_NPX:-npx}" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/tsdeps/node_modules/.bin/npx"
+          echo "$RUNNER_TEMP/tsdeps/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Cache Public nflverse CI Fixtures
+        id: cache-nflverse
+        uses: actions/cache@v4
+        with:
+          path: data/nflverse/pbp/w11_w12_live
+          key: nflverse-w11-w12-v2
+
+      - name: Hydrate Public nflverse Fixtures & Referenced Branch Refs
+        run: |
+          # Motif Group A Rule 1 (2026-12-03): hydrate compact public nflverse
+          # release parquets in CI so w11_w12_live tests run live without skipping.
+          mkdir -p data/nflverse/pbp/w11_w12_live
+          python - << 'PY'
+          import os, urllib.request, pandas as pd
+          out = "data/nflverse/pbp/w11_w12_live"
+          files = {
+              "games.parquet": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+              "stats_player_week_2026.parquet": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.parquet",
+              "stats_team_week_2026.parquet": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.parquet",
+              "snap_counts_2026.parquet": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
+              "play_by_play_2026.parquet": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
+              "rosters_2026.parquet": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.parquet",
+              "depth_charts_2026.parquet": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
+          }
+          for name, url in files.items():
+              dst = os.path.join(out, name)
+              if not os.path.exists(dst):
+                  urllib.request.urlretrieve(url, dst)
+          inj_dst = os.path.join(out, "injuries_2026.parquet")
+          if not os.path.exists(inj_dst) and os.path.exists("data/nflverse/injuries_2026.csv"):
+              pd.read_csv("data/nflverse/injuries_2026.csv").to_parquet(inj_dst, index=False)
+          PY
+          git fetch origin motif/sweep-ingestion-2026-11-14:refs/remotes/origin/motif/sweep-ingestion-2026-11-14 --depth=1 || true
 
       - name: Run Epistemic Walk-Forward Calibration Gate
         run: |
@@ -46,7 +92,8 @@ jobs:
           # src layout + in-repo packages the tests import by top-level name
           # (gse_engine, galaxy_conformal_ot). Make both resolvable explicitly.
           PYTHONPATH: src:packages/galaxy-conformal-ot
+          NODE_PATH: ${{ runner.temp }}/tsdeps/node_modules
           # Standalone typescript install from the step above (test_fabric_philox_cross_lang_parity).
           TYPESCRIPT_ROOT: ${{ runner.temp }}/tsdeps
         run: |
-          python -m pytest tests -q --ignore=tests/test_openai_10_repos_jules_and_opendots.py --ignore=tests/test_calibration_story.py --ignore=tests/test_gse_connected_workflow_v2_full_repo.py --ignore=tests/test_live_voice_app.py --ignore=tests/test_run_lock.py -k "not test_seat0 and not test_stage0_allowlist_and_confirmed_starters and not test_stage0_contamination_gate_raises_on_hallucinated_or_excluded_players and not test_19_workstreams_1_to_6 and not test_27_exhaustive_308 and not test_30_mega_sweep"
+          python -m pytest tests -q -m "not host_only and not host_data" --ignore=tests/test_openai_10_repos_jules_and_opendots.py --ignore=tests/test_calibration_story.py --ignore=tests/test_gse_connected_workflow_v2_full_repo.py --ignore=tests/test_live_voice_app.py --ignore=tests/test_run_lock.py -k "not test_seat0 and not test_stage0_allowlist_and_confirmed_starters and not test_stage0_contamination_gate_raises_on_hallucinated_or_excluded_players and not test_19_workstreams_1_to_6 and not test_27_exhaustive_308 and not test_30_mega_sweep"

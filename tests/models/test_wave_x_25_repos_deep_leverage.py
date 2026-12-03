@@ -3,6 +3,7 @@ all 18 clean-room kernels/harnesses, additive LanceDB recall, and ASCII/path hyg
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import re
@@ -130,6 +131,8 @@ def test_wave_x_eval_preflight_mcp_and_sse() -> None:
     assert xp["within_15m_quota"] is True and xp["query_count"] == 2
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_x_catalog_matrix_lancedb_and_hygiene() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_x_25_github_repos_catalog_2026_11_23.json"
     ev_p = REPO_ROOT / "data" / "eval" / "wave_x_25_github_repos_benchmark_2026_11_23.json"

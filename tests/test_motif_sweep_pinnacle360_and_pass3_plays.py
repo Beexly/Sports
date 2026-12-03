@@ -27,9 +27,10 @@ def test_pinnacle_360_devig_and_pricecheck_only_isolation() -> None:
     assert pin_path.exists()
     pin = json.loads(pin_path.read_text(encoding="utf-8"))
     assert pin["used_in_simulation_features"] is False
-    assert pin["games_count"] == 12
+    assert pin["games_count"] == 15
     assert pin["total_two_sided_period_markets"] >= 600
-    assert pin["total_two_sided_player_props"] >= 500
+    # Week 12 Pinnacle 360 snapshot carries 15 games / 355 two-sided player props.
+    assert pin["total_two_sided_player_props"] >= 300
     for m, g in pin["games"].items():
         assert g["used_in_simulation_features"] is False
         for pp in g["player_props"]:
@@ -124,7 +125,7 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
         sd = dfs["showdown_cpt"][sd_key]
         assert len(sd["builds"]) == exp_builds
         assert sd["unique_captains"] >= (3 if exp_builds == 5 else 5)
-        assert (REPO_ROOT / sd["upload_csv"]).exists()
+        assert (REPO_ROOT / sd["upload_csv"].replace("\\", "/")).exists()
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0
             assert b["total_salary"] <= 50000

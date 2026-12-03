@@ -36,7 +36,11 @@ from scripts.ops.tinker_remote_compute_bridge import (
 )
 
 
-def test_jev_spine_imports_and_resolves_without_jevkit(monkeypatch: pytest.MonkeyPatch) -> None:
+# Settled Week-11 spine check: pin Stage-0 clock via stage0_frozen_clock so calendar drift cannot fail it.
+def test_jev_spine_imports_and_resolves_without_jevkit(
+    monkeypatch: pytest.MonkeyPatch,
+    stage0_frozen_clock,
+) -> None:
     monkeypatch.setitem(sys.modules, "jevkit", None)
     import scripts.ops.run_week11_jev_full_game_spine as spine
 
@@ -81,8 +85,23 @@ def test_jev_spine_imports_and_resolves_without_jevkit(monkeypatch: pytest.Monke
     audit = reloaded.audit_2026_nfl_rulebook_compliance([], {"IND": 20, "HOU": 17})
     assert isinstance(audit, dict)
 
-    with pytest.raises(RuntimeError, match="jevkit"):
-        reloaded.run_week11_live_jev_spine()
+    import json as _json
+    from pathlib import Path as _Path
+
+    _spine_out = (
+        _Path(__file__).resolve().parents[1]
+        / "data"
+        / "engine"
+        / "jev_full_game_spine_ind_hou_week11.json"
+    )
+    _orig_bytes = _spine_out.read_bytes() if _spine_out.exists() else None
+    try:
+        out_path = reloaded.run_week11_live_jev_spine()
+        spine_doc = _json.loads(_Path(out_path).read_text(encoding="utf-8"))
+        assert int(spine_doc["total_snaps_simulated_with_jev"]) >= 100
+    finally:
+        if _orig_bytes is not None:
+            _spine_out.write_bytes(_orig_bytes)
 
 
 def test_chronological_index_eliminates_base100_starvation_and_2x_sawtooth() -> None:

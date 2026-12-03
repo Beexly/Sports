@@ -671,6 +671,7 @@ def test_axis5_coaching_proe_tau_hat_and_blitz_override_causal_shifts() -> None:
 
 def test_axis6_book_spread_total_ml_move_zero_pre_stage5_diff_and_stage5_shift(
     monkeypatch: pytest.MonkeyPatch,
+    stage0_frozen_clock,
 ) -> None:
     """Axis (6): Book line move leaves Stage 2/3/4 `100.000%` identical (`0.0` diff) while shifting Stage 5."""
     monkeypatch.setenv("GSE_OPERATOR_APPROVED_SIM_WEEKS", "12")
@@ -1517,6 +1518,7 @@ def test_refuter_round1_was_ari_ts_overlay_nonzero_js_and_equation_gate_wiring()
 
 def test_refuter_round2_context_packet_ol_bindings_rain_axis4_and_stage5_conjunction_gates(
     monkeypatch: pytest.MonkeyPatch,
+    stage0_frozen_clock,
 ) -> None:
     """Regression guard for all 3 Blind Adversarial Refuter Round-2 counter-evidence items:
     1. Stage-1B reads `layers.L08_rest_travel_and_circadian.signals.{rest_differential_days, timezone_delta_hours}`,

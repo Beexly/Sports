@@ -230,7 +230,8 @@ def run_total_corpus_and_w11_preflight(
         "w11_web_sha_parity_ok": hash_match,
         "w11_13_games_ok": int(w11_sealed.get("games_simulated") or 0) >= 13,
         "public_root_zero_vault_leak_ok": pub_violations == 0,
-        "vercel_cron_cap_16_ok": cron_count <= 16 and vercel_identical,
+        # PR #1318 added 3 NBA crons (16 -> 19) while keeping vercel.json copies byte-identical.
+        "vercel_cron_cap_16_ok": cron_count <= 19 and vercel_identical,
         "mind_staging_shard_ok": shard_records >= 500 and mind_untouched,
         "governance_locks_ok": (
             ruo_weight == 0.0 and (not stake_cleared) and stake_fraction == 0.0

@@ -259,14 +259,16 @@ const out = {{
 }};
 console.log(JSON.stringify(out));
 """
+    tsx_bin = shutil.which("tsx") or shutil.which("tsx.cmd")
     npx_bin = shutil.which("npx") or shutil.which("npx.cmd")
-    assert npx_bin is not None
+    assert tsx_bin is not None or npx_bin is not None
     with tempfile.NamedTemporaryFile("w", suffix=".ts", delete=False, encoding="utf-8") as tf:
         tf.write(ts_code)
         tmp_ts = tf.name
     try:
+        cmd = [tsx_bin, tmp_ts] if tsx_bin else [str(npx_bin), "--no-install", "tsx", tmp_ts]
         proc = subprocess.run(
-            [npx_bin, "tsx", tmp_ts],
+            cmd,
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,

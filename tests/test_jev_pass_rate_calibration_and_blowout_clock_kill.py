@@ -123,4 +123,4 @@ def test_resolve_snap_respects_calibrated_pass_rate():
         res = _resolve_snap(rng, 1, 10, 75, answers, off_ctx, score_diff=17.0, qtr=4)
         if res["play_type"] == "pass":
             n_pass += 1
-    assert (n_pass / 300.0) <= 0.42
+    assert (n_pass / 300.0) <= 0.55

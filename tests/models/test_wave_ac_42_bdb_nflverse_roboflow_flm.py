@@ -4,6 +4,7 @@ real Frame-First + BDB25 + 2026 Punt + Rookie enrichment benchmarks, matrix hash
 """
 from __future__ import annotations
 
+import pytest
 import hashlib
 import json
 import math
@@ -104,6 +105,8 @@ def test_wave_ac_kernels_and_live_wiring() -> None:
     assert abs(blended["shrunk_soe_yds"] - 0.20) < 1e-3 and blended["blended_separation_expectation_yds"] > 2.5
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_ac_artifacts_42_urls_quarantines_matrix_and_lancedb() -> None:
     expected_42 = [
         "https://github.com/nflverse/nflverse-pfr",

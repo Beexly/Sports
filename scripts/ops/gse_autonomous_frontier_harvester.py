@@ -773,9 +773,6 @@ def run_katana_allowlisted_crawl(seed_urls: Sequence[str], max_items: int = 8) -
             or (str(go_katana) if go_katana.is_file() else "")
         )
     )
-    if not katana_bin:
-        return {"executed": False, "reason": "katana_binary_not_found", "discovered_urls": [], "rejected_urls": []}
-
     allowed: list[str] = []
     rejected: list[str] = []
     for u in seed_urls:
@@ -787,6 +784,9 @@ def run_katana_allowlisted_crawl(seed_urls: Sequence[str], max_items: int = 8) -
 
     if not allowed:
         return {"executed": False, "reason": "no_allowlisted_seed_urls", "discovered_urls": [], "rejected_urls": rejected}
+
+    if not katana_bin:
+        return {"executed": False, "reason": "katana_binary_not_found", "discovered_urls": [], "rejected_urls": rejected}
 
     import tempfile
 

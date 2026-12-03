@@ -49,6 +49,7 @@ def test_v61_bookmaker_contamination_firewall_blocks_forbidden_keys() -> None:
 
 def test_v61_exact_zero_bookmaker_projection_invariance_under_massive_line_perturbation(
     monkeypatch: pytest.MonkeyPatch,
+    stage0_frozen_clock: None,
 ) -> None:
     monkeypatch.setenv("GSE_OPERATOR_APPROVED_SIM_WEEKS", "12")
     from scripts.ops.enforce_stage0_roster_and_board_allowlist import (
@@ -63,15 +64,36 @@ def test_v61_exact_zero_bookmaker_projection_invariance_under_massive_line_pertu
     orig_board_rel = "data/engine/week12_gb_lar_dk_full_board_2026_11_25.json"
     orig_board_path = REPO_ROOT / orig_board_rel
     board_data = json.loads(orig_board_path.read_text(encoding="utf-8"))
+    # Exclude players added to post-Nov-25 Week 12 IR list (e.g. Davis Allen) from
+    # both original and perturbed temporary copies of the Nov 25 board so Stage 0
+    # stays strict without failing on cross-day snapshot skew.
+    stage0_cfg = json.loads(
+        (REPO_ROOT / "data/engine/week12_stage0_preflight_config.json").read_text(encoding="utf-8")
+    )
+    excluded_lower = {
+        str(ep).strip().lower()
+        for ep in (stage0_cfg.get("excluded_players") or [])
+        if str(ep).strip()
+    }
+    clean_orig_board = json.loads(json.dumps(board_data))
+    clean_orig_board["props"] = [
+        prop
+        for prop in clean_orig_board.get("props", [])
+        if str(prop.get("athlete") or "").strip().lower() not in excluded_lower
+    ]
     cached_dossier = json.loads(
         (REPO_ROOT / "data/engine/connected_workflow_dossier_gb_lar_week12.json").read_text(encoding="utf-8")
     )
     s1a = cached_dossier["stage1a_coaching_mind_and_schemes"]
     s1b = cached_dossier["stage1b_5367_equations_pre_sim_review"]
 
+    orig_tmp_rel = "data/engine/_tmp_test_v61_orig_gb_lar_board.json"
+    orig_tmp_path = REPO_ROOT / orig_tmp_rel
+    orig_tmp_path.write_text(json.dumps(clean_orig_board), encoding="utf-8")
+
     perturbed_rel = "data/engine/_tmp_test_v61_perturbed_gb_lar_board.json"
     perturbed_path = REPO_ROOT / perturbed_rel
-    perturbed_board = json.loads(json.dumps(board_data))
+    perturbed_board = json.loads(json.dumps(clean_orig_board))
     for prop in perturbed_board.get("props", []):
         if isinstance(prop.get("line"), (int, float)):
             prop["line"] = float(prop["line"]) + 45.0
@@ -97,9 +119,10 @@ def test_v61_exact_zero_bookmaker_projection_invariance_under_massive_line_pertu
             s5 = run_stage5_360_conjunction_gate(s0, s1a, s1b, s2, s34, sim_a, board_rel_path=b_rel, seed_offset=7)
             return s2, s34, s5
 
-        s2_orig, s34_orig, s5_orig = _run_sequestered_stages(orig_board_rel)
+        s2_orig, s34_orig, s5_orig = _run_sequestered_stages(orig_tmp_rel)
         s2_pert, s34_pert, s5_pert = _run_sequestered_stages(perturbed_rel)
     finally:
+        orig_tmp_path.unlink(missing_ok=True)
         perturbed_path.unlink(missing_ok=True)
 
     # Stages 2, 3 & 4 MUST be 100.0000% invariant (exact 0.0 difference) to DraftKings prop lines!

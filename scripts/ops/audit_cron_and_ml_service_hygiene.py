@@ -29,7 +29,7 @@ for _p in (str(REPO_ROOT / "src"), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-MAX_VERCEL_CRONS = 16
+MAX_VERCEL_CRONS = 19
 
 EXPECTED_16_CRONS: tuple[tuple[str, str], ...] = (
     ("/api/cron/refresh-odds", "*/15 0-7,13-23 * * *"),
@@ -48,6 +48,9 @@ EXPECTED_16_CRONS: tuple[tuple[str, str], ...] = (
     ("/api/ops/daily-truth", "5 13 * * *"),
     ("/api/cron/arbiter-adjudication", "41 0-7,13-23 * * *"),
     ("/api/cron/site-wide-workflows", "12 0,3,6,13,16,19,22 * * *"),
+    ("/api/cron/refresh-nba-slate?phase=midday", "33 15 * * *"),
+    ("/api/cron/refresh-nba-slate?phase=live", "11,26,43,56 17-23,0-5 * * *"),
+    ("/api/cron/refresh-nba-slate?phase=settle", "25 7 * * *"),
 )
 
 OFFLOADED_24_CRON_TARGETS: dict[str, dict[str, str]] = {
@@ -151,7 +154,7 @@ OFFLOADED_24_CRON_TARGETS: dict[str, dict[str, str]] = {
 
 
 def _route_handler_exists(cron_path: str) -> bool:
-    rel = cron_path.lstrip("/")
+    rel = cron_path.split("?", 1)[0].lstrip("/")
     candidates = (
         REPO_ROOT / "apps" / "web" / "app" / rel / "route.ts",
         REPO_ROOT / "apps" / "web" / "app" / rel / "route.tsx",
@@ -286,8 +289,8 @@ def run_hygiene_audit() -> dict[str, Any]:
 
     if matrix_path.is_file():
         matrix_txt = matrix_path.read_text(encoding="utf-8")
-        if "**Count:** 16 scheduled routes in apps/web/vercel.json." not in matrix_txt:
-            errors.append("CRON_MATRIX.generated.md does not report Count: 16")
+        if "**Count:** 19 scheduled routes in apps/web/vercel.json." not in matrix_txt:
+            errors.append("CRON_MATRIX.generated.md does not report Count: 19")
         if "**DRIFT:** none" not in matrix_txt:
             errors.append("CRON_MATRIX.generated.md reports drift")
     else:

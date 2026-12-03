@@ -5,6 +5,7 @@ target win rate: the Nov 22 card is only ~44 plays, which is noise-dominated.
 """
 from __future__ import annotations
 
+import pytest
 import json
 import sys
 from pathlib import Path
@@ -126,6 +127,8 @@ def _load_calibrator():
     return mod
 
 
+# Motif Group A (2026-12-03): requires private jevkit package on Windows host
+@pytest.mark.host_only
 def test_post_sim_iqr_calibration_preserves_exact_integers_and_exact_yardage_means():
     mod = _load_calibrator()
     rng = np.random.default_rng(5)
@@ -155,6 +158,8 @@ def test_post_sim_iqr_calibration_preserves_exact_integers_and_exact_yardage_mea
         assert float(out[key].min()) >= 0.0, key
 
 
+# Motif Group A (2026-12-03): requires private jevkit package on Windows host
+@pytest.mark.host_only
 def test_healthy_usage_tuning_excludes_injury_exit_weeks_in_eb_rush_weight():
     mod = _load_calibrator()
     base = {"rush_att": 46.0, "rush_yds": 230.0, "rush_tds": 2.0, "l4_gp": 4}

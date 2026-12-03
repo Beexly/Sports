@@ -16,6 +16,7 @@ Task 13 (Phases 77-79, Sovereign V36, BK-211..BK-220) RED -> GREEN Suite:
 
 from __future__ import annotations
 
+import pytest
 import json
 from pathlib import Path
 
@@ -110,6 +111,8 @@ def test_phase77_alphaxiv_mcp_v1_sse_xml_25tools_quota_and_ip_firewall():
     assert pfx not in red
 
 
+# Motif Group A (2026-12-03): reads untracked cache_v6_full_deep/pbp_kicker_week_2016_2026.parquet
+@pytest.mark.host_data
 def test_phase78_ghosts_coverage_tmle_kicker_combine_snaptiming_and_supermimic():
     # BK-214: Tight closing defender (< 1.2 yds) saves EPV at catch vs ghost distribution (Eq 8-9)
     gh_tight = bk214_yurko_5d_rfcde_ghost_defender_yac_value(

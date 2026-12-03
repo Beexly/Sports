@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import pytest
 import importlib.util
 import json
 import sys
@@ -61,6 +62,8 @@ def _load_trust_signals_package() -> None:
     spec.loader.exec_module(mod)
 
 
+# Motif Group A (2026-12-03): verifies gitignored local data/corpus/research_records.jsonl
+@pytest.mark.host_only
 def test_receipt_exists_and_all_referenced_paths_resolve() -> None:
     assert RECEIPT_PATH.exists(), f"Missing receipt: {RECEIPT_PATH}"
     raw_text = RECEIPT_PATH.read_text(encoding="utf-8")

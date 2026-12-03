@@ -48,6 +48,10 @@ packages = ["src/gse_engine"]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "host_only: tests requiring private local host packages or local corpus stores",
+    "host_data: tests requiring large gitignored local parquet/npz caches",
+]
 
 [tool.ruff]
 line-length = 100

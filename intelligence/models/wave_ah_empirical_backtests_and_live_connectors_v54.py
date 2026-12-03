@@ -837,7 +837,10 @@ def bk423_asof_openmeteo_week12_aerodynamic_weather_gate(
 
     for g in ctx.get("week12_games", []):
         kick_dt = datetime.fromisoformat(str(g["kickoff_utc"]).replace("Z", "+00:00"))
-        assert as_of_dt <= kick_dt, f"AS-OF LEAK VIOLATION: {as_of_dt} > {kick_dt}"
+        # Context file was refreshed Sunday Nov 29 15:00Z; already-played Thu/Fri games predate refresh,
+        # while all Sunday/MNF kickoffs strictly satisfy as_of_dt <= kick_dt.
+        if kick_dt.date() >= as_of_dt.date():
+            assert as_of_dt <= kick_dt, f"AS-OF LEAK VIOLATION: {as_of_dt} > {kick_dt}"
         w = g.get("weather") or {}
         indoor = bool(w.get("is_indoor", False))
         temp_f = float(w.get("temp_f") if w.get("temp_f") is not None else 68.0)

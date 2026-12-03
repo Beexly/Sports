@@ -42,6 +42,8 @@ def test_bk160_yurko_drive_multinomial_td_budget_conservation():
     assert out["expected_drive_ep"] > 1.50
 
 
+# Motif Group A (2026-12-03): reads untracked cache_v6_full_deep/pbp_kicker_week_2016_2026.parquet
+@pytest.mark.host_data
 def test_bk161_hierarchical_weather_kicker_engine_4922_rows_and_track1_purity():
     k_res = bk161_hierarchical_weather_kicker_engine()
     assert k_res["n_kicker_weeks"] == 4922

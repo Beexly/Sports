@@ -1,3 +1,4 @@
+import pytest
 import json
 from pathlib import Path
 import numpy as np
@@ -10,6 +11,8 @@ from intelligence.audit.multi_season_walkforward_harness import (
 )
 
 
+# Motif Group A (2026-12-03): reads untracked local nov22_sun_mon_jev_pass3_worlds npz
+@pytest.mark.host_data
 def test_week11_baseline_reproduces_cycle16_forensics():
     repo = Path(__file__).resolve().parents[2]
     actuals = load_settled_week11_sunday_ground_truth(repo)

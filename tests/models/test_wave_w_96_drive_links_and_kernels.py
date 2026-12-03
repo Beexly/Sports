@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+import pytest
 import json
 import re
 from pathlib import Path
@@ -70,6 +71,8 @@ def test_wave_w_seven_clean_room_kernels() -> None:
     assert mem["total_per_gpu_gb"] < mem_no_shard["total_per_gpu_gb"]
 
 
+# Motif Group A (2026-12-03): queries local host LanceDB mind hybrid index
+@pytest.mark.host_only
 def test_wave_w_catalog_compliance_lancedb_and_hygiene() -> None:
     cat_p = REPO_ROOT / "data" / "engine" / "wave_w_96_drive_links_catalog_2026_11_23.json"
     eval_p = REPO_ROOT / "data" / "eval" / "wave_w_96_drive_links_and_kernels_audit_2026_11_23.json"
