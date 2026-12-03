@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
+import { Week13XrayLab } from "@/components/matchups/week13-xray-lab";
+import { WEEK13_XRAY_GAMES } from "@/lib/matchups/week13-xray-snapshot";
 import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES, WEEK13_MNF_MATCHUP, WEEK13_SCHEDULE, WEEK13_TNF_MATCHUP } from "@/lib/nfl-postgame/public-feed";
 
 export const revalidate = 300;
@@ -83,6 +85,9 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             </Link>
           </div>
         </header>
+
+        {/* Week 13 Interactive Public Matchup X-Ray & Edge Lab */}
+        <Week13XrayLab games={WEEK13_XRAY_GAMES} />
 
         {/* Active Slate Banner */}
         <section className="rounded-xl border border-mineral bg-eclipse p-6">

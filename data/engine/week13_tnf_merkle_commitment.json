@@ -1,0 +1,37 @@
+{
+  "schema": "gse_merkle_slate_commitment_v1",
+  "slateKey": "w13_tnf_kc_la_sniper",
+  "frozenAtUtc": "2026-12-03T20:49:40Z",
+  "committed_count": 3,
+  "merkle_root": "95d450f4ba1305719c6b130af3188bf55339193c3b85c81bf29aac7c1703b163",
+  "leaves": [
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_ml_kc",
+      "canonicalPayload": "2026_13_KC_LA|MONEYLINE|Kansas City Chiefs ML|None|-113|A+|2026-12-04T01:15:00Z",
+      "contentHash": "4094c8cb3d668ab6f000c4a2e14b2e72b523ebe6c0ada043f3a9ed3300a90cca",
+      "frozenAt": "2026-12-03T20:49:40Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "A+"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_spread_kc",
+      "canonicalPayload": "2026_13_KC_LA|SPREAD|Kansas City Chiefs -1.5|-1.5|101|STRONG_PLAY|2026-12-04T01:15:00Z",
+      "contentHash": "85d291d95833965032bb1a545cf8390050aba749413398cf7ba02bb148d3a176",
+      "frozenAt": "2026-12-03T20:49:40Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_total_over_43_5",
+      "canonicalPayload": "2026_13_KC_LA|TOTAL|Over 43.5 Total Points|43.5|-107|STRONG_PLAY|2026-12-04T01:15:00Z",
+      "contentHash": "918af685dc6217c5b1ab95f39be1a53414c10954f4325c809b21bd93c123b8e6",
+      "frozenAt": "2026-12-03T20:49:40Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
+  "targets": {
+    "neon_configured": false,
+    "r2_configured": false
+  }
+}

@@ -93,16 +93,16 @@ export function isAutomatedCrawlerOrHeadlessClient(
 }
 
 /**
- * Build zero-waste PostHog init options: keeps session replay, dead-click
- * capture, and heatmaps off by default unless explicitly opted in, and enforces
- * client-side rate limiting.
+ * Build PostHog init options aligned with project 516325 console settings:
+ * session recording enabled with masked inputs (`maskAllInputs: true`) unless
+ * explicitly disabled, heatmaps/dead-clicks off, and client rate limiting on.
  */
 export function buildPostHogZeroWasteInitOptions(
   host: string,
   env: { NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED?: string | undefined } = {},
 ) {
-  const replayEnabled =
-    trimmed(env.NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED)?.toLowerCase() === "true";
+  const replayDisabled =
+    trimmed(env.NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED)?.toLowerCase() === "false";
   return {
     api_host: host,
     ui_host: "https://us.posthog.com",
@@ -111,7 +111,10 @@ export function buildPostHogZeroWasteInitOptions(
     capture_pageleave: true,
     // Prevent dynamic remote <script> injection on Mobile Safari / ITP blockers.
     disable_external_dependency_loading: true,
-    disable_session_recording: !replayEnabled,
+    disable_session_recording: replayDisabled,
+    session_recording: {
+      maskAllInputs: true,
+    },
     capture_dead_clicks: false,
     capture_heatmaps: false,
     rate_limiting: {
@@ -190,7 +193,11 @@ export function resolveRouteFunnelEvents(
     events.push("record_ledger_inspected");
   } else if (cleanPath === "/calibration") {
     events.push("calibration_proof_viewed");
-  } else if (cleanPath === "/checkout/success" || cleanPath === "/packages/unlock") {
+  } else if (
+    cleanPath === "/checkout/success" ||
+    cleanPath === "/packages/unlock" ||
+    cleanPath === "/packages/success"
+  ) {
     events.push("checkout_completed");
   }
 

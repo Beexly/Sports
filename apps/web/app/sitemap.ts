@@ -23,23 +23,21 @@ const CANONICAL_UPCOMING_NFL_PREVIEWS: ReadonlyArray<{
   awayTeam: string;
   homeTeam: string;
 }> = [
-  // Week 12 Active Black Friday, Sunday & Monday Slate (Nov 27-30, 2026) + Holiday Canonical
-  { awayTeam: "Denver Broncos", homeTeam: "Pittsburgh Steelers" },
-  { awayTeam: "New Orleans Saints", homeTeam: "Cincinnati Bengals" },
-  { awayTeam: "New York Giants", homeTeam: "Indianapolis Colts" },
-  { awayTeam: "New York Jets", homeTeam: "Miami Dolphins" },
-  { awayTeam: "Atlanta Falcons", homeTeam: "Minnesota Vikings" },
-  { awayTeam: "Tennessee Titans", homeTeam: "Jacksonville Jaguars" },
-  { awayTeam: "Baltimore Ravens", homeTeam: "Houston Texans" },
-  { awayTeam: "New England Patriots", homeTeam: "Los Angeles Chargers" },
-  { awayTeam: "Washington Commanders", homeTeam: "Arizona Cardinals" },
-  { awayTeam: "Seattle Seahawks", homeTeam: "San Francisco 49ers" },
-  { awayTeam: "Las Vegas Raiders", homeTeam: "Cleveland Browns" },
-  { awayTeam: "Carolina Panthers", homeTeam: "Tampa Bay Buccaneers" },
-  { awayTeam: "Green Bay Packers", homeTeam: "Los Angeles Rams" },
-  { awayTeam: "Chicago Bears", homeTeam: "Detroit Lions" },
-  { awayTeam: "Philadelphia Eagles", homeTeam: "Dallas Cowboys" },
-  { awayTeam: "Kansas City Chiefs", homeTeam: "Buffalo Bills" },
+  // Week 13 TNF, Sunday Main Slate, SNF & MNF (Dec 3-7, 2026)
+  { awayTeam: "Kansas City Chiefs", homeTeam: "Los Angeles Rams" },
+  { awayTeam: "Cincinnati Bengals", homeTeam: "Cleveland Browns" },
+  { awayTeam: "Detroit Lions", homeTeam: "Atlanta Falcons" },
+  { awayTeam: "Green Bay Packers", homeTeam: "New Orleans Saints" },
+  { awayTeam: "Jacksonville Jaguars", homeTeam: "Chicago Bears" },
+  { awayTeam: "Los Angeles Chargers", homeTeam: "Tampa Bay Buccaneers" },
+  { awayTeam: "San Francisco 49ers", homeTeam: "New York Giants" },
+  { awayTeam: "Washington Commanders", homeTeam: "Tennessee Titans" },
+  { awayTeam: "Miami Dolphins", homeTeam: "Denver Broncos" },
+  { awayTeam: "Philadelphia Eagles", homeTeam: "Arizona Cardinals" },
+  { awayTeam: "Buffalo Bills", homeTeam: "New England Patriots" },
+  { awayTeam: "Carolina Panthers", homeTeam: "Minnesota Vikings" },
+  { awayTeam: "Houston Texans", homeTeam: "Pittsburgh Steelers" },
+  { awayTeam: "Dallas Cowboys", homeTeam: "Seattle Seahawks" },
 ];
 
 const ROUTES: ReadonlyArray<{
@@ -49,8 +47,8 @@ const ROUTES: ReadonlyArray<{
 }> = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
   { path: "/ev", priority: 0.95, changeFrequency: "always" },
-  { path: "/pricing", priority: 0.9, changeFrequency: "daily" },
-  { path: "/packages", priority: 0.85, changeFrequency: "daily" },
+  { path: "/packages", priority: 0.95, changeFrequency: "daily" },
+  { path: "/pricing", priority: 0.8, changeFrequency: "daily" },
   { path: "/record", priority: 0.85, changeFrequency: "daily" },
   { path: "/picks", priority: 0.8, changeFrequency: "daily" },
   // /dfs is a permanent 308 to /fantasy/dfs (the canonical, listed surface) and

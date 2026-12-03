@@ -280,10 +280,10 @@ function buildProps360Summary(
   cardDoc: Record<string, unknown> | null,
 ): MemberProps360Summary | null {
   const prebuilt =
-    packDoc?.props_360_summary ??
-    packDoc?.props360Summary ??
     cardDoc?.props_360_summary ??
-    cardDoc?.props360Summary;
+    cardDoc?.props360Summary ??
+    packDoc?.props_360_summary ??
+    packDoc?.props360Summary;
 
   if (prebuilt && typeof prebuilt === "object" && !Array.isArray(prebuilt)) {
     const pb = prebuilt as Record<string, unknown>;
@@ -440,20 +440,20 @@ export function loadVerifiedMemberSniperCard(
     .filter((p): p is MemberSniperPlay => p !== null);
 
   const sgpConstructions = mapRawParlayList(
-    packDoc?.sgp_constructions ??
+    card?.sgp_constructions ??
+      card?.sgpConstructions ??
+      packDoc?.sgp_constructions ??
       packDoc?.sgpConstructions ??
-      packDoc?.correlated_sgps ??
-      card?.sgp_constructions ??
-      card?.sgpConstructions,
+      packDoc?.correlated_sgps,
     "w12_sgp",
   );
   const crossGameParlays = mapRawParlayList(
-    packDoc?.cross_game_parlays ??
-      packDoc?.crossGameParlays ??
-      packDoc?.plus_money_parlays ??
-      card?.cross_game_parlays ??
+    card?.cross_game_parlays ??
       card?.crossGameParlays ??
-      card?.official_tracked_giveaway_x_high_conf_parlays,
+      card?.official_tracked_giveaway_x_high_conf_parlays ??
+      packDoc?.cross_game_parlays ??
+      packDoc?.crossGameParlays ??
+      packDoc?.plus_money_parlays,
     "w12_parlay",
   );
   const props360Summary = buildProps360Summary(packDoc, card);
@@ -479,7 +479,7 @@ export function loadVerifiedMemberSniperCard(
     },
     memberData: {
       season: 2026,
-      week: 12,
+      week: typeof manifest?.week === "number" ? manifest.week : 12,
       sniperCard: sniperPlays as unknown as Record<string, unknown>[],
     },
   });

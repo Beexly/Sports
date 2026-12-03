@@ -15,6 +15,7 @@ import {
 import { upcomingOnly } from "@/components/packages/storefront-order";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { LineupDoctorPanel } from "@/components/fantasy/lineup-doctor-panel";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 export const metadata: Metadata = {
   title: { absolute: "DFS Slate Breakdown & Lineup Builder | Galaxy Sports Edge" },
@@ -106,6 +107,29 @@ export default async function DfsSuitePage() {
       note={note}
       wide
     >
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-plasma">
+            Member Slate Packs
+          </p>
+          <p className="mt-1 text-sm font-semibold text-ion-white">
+            Ready for the full Week 13 member card?
+          </p>
+        </div>
+        <TrackedCheckoutLink
+          href="/packages?utm_source=site-dfs&utm_medium=internal&utm_campaign=sticky-upsell"
+          surface="dfs_sticky_banner"
+          packageSlug="sunday-full-slate-pack"
+          packageName="Sunday Credit-Back Slate"
+          plan="credit-back"
+          price={39}
+          ctaLabel="dfs_sticky_packages_cta"
+          className="inline-flex min-h-11 items-center justify-center bg-plasma px-5 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink transition-opacity hover:opacity-90"
+        >
+          Explore Member Packs -&gt;
+        </TrackedCheckoutLink>
+      </div>
+
       {/* -- SECTION 1: HOW WE BUILD DFS LINEUPS -- */}
       <section
         id="dfs-methodology-writeup"

@@ -1,0 +1,23 @@
+extends: existence
+message: "Replace internal/quant jargon '%s' with its <=12-word plain-English equivalent."
+level: error
+ignorecase: true
+tokens:
+  - EPA
+  - DVOA
+  - CPOE
+  - RYOE
+  - YACOE
+  - PROE
+  - YPRR
+  - aDOT
+  - CLV
+  - smECE
+  - open-room
+  - chaos volatility
+  - Sinkhorn
+  - Cholesky
+  - Romano CQR
+  - Venn-Abers
+  - 10,000 worlds
+  - tau_hat

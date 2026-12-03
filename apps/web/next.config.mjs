@@ -132,6 +132,7 @@ const nextConfig = {
         "../../data/statking/**/*",
         "../../data/source-atlas/**/*",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
       ],
       "/tools/line-movement": [
@@ -163,6 +164,8 @@ const nextConfig = {
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/published/active_member_360_bundle.json",
+        "../../data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "../../data/engine/week13_tnf_merkle_commitment.json",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
         "../../data/engine/week12_sunday_pack_2026_11_29.json",
         "../../data/engine/week12_sunday_merkle_commitment.json",
@@ -172,6 +175,8 @@ const nextConfig = {
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/published/active_member_360_bundle.json",
+        "../../data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "../../data/engine/week13_tnf_merkle_commitment.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
@@ -182,6 +187,8 @@ const nextConfig = {
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/published/active_member_360_bundle.json",
+        "../../data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "../../data/engine/week13_tnf_merkle_commitment.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
@@ -192,6 +199,8 @@ const nextConfig = {
       "/picks": [
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
+        "../../data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "../../data/engine/week13_tnf_merkle_commitment.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
@@ -205,6 +214,8 @@ const nextConfig = {
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/published/active_member_360_bundle.json",
+        "../../data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "../../data/engine/week13_tnf_merkle_commitment.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
@@ -216,26 +227,32 @@ const nextConfig = {
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/published/active_member_360_bundle.json",
+        "../../data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "../../data/engine/week13_tnf_merkle_commitment.json",
         "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
         "../../data/engine/week12_sunday_merkle_commitment.json",
         "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/api/dfs/lineup-doctor": [
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/published/stage0_truth_active.json",
       ],
       "/ev": [
         "../../data/ev/live_ev_board.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/nba/stage0_truth_latest.json",
       ],
       "/api/ev/stream": [
         "../../data/ev/live_ev_board.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/nba/stage0_truth_latest.json",
       ],
       "/api/ev": [
         "../../data/ev/live_ev_board.json",
+        "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/nba/stage0_truth_latest.json",
       ],
@@ -420,13 +437,13 @@ const nextConfig = {
     // (the production bundle has zero `eval(` / `new Function(` calls). Splitting
     // it out of the production `script-src` is the security fix — see P13-05.
     const scriptSrcProd =
-      "'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://static.cloudflareinsights.com https://us-assets.i.posthog.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://tpc.googlesyndication.com";
+      "'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://static.cloudflareinsights.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://tpc.googlesyndication.com";
     const scriptSrcDev = `${scriptSrcProd} 'unsafe-eval'`;
     // Sentry + PostHog client-side telemetry: connect-src must allow Sentry ingest
     // and PostHog US cloud endpoints or client DSN / $pageview transport silently
     // fails in production (and triggers CSP rejections on Mobile Safari).
     const connectSrc =
-      "'self' https://www.clarity.ms https://*.clarity.ms https://*.vercel-insights.com https://api.stripe.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://cloudflareinsights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://ep1.adtrafficquality.google";
+      "'self' https://www.clarity.ms https://*.clarity.ms https://*.vercel-insights.com https://api.stripe.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://cloudflareinsights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://ep1.adtrafficquality.google";
     const baseCsp = [
       "default-src 'self'",
       "base-uri 'self'",

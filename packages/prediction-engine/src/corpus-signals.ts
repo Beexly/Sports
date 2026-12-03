@@ -42,6 +42,7 @@ export function corpusRows(
   const minWeight = Math.max(SIGNAL_WEIGHT_FLOOR, 0);
   return signals.map((signal) => {
     const obs = byKey.get(signal.key);
+    const minWeight = Math.max(SIGNAL_WEIGHT_FLOOR, 0);
     if (!obs || !Number.isFinite(obs.value)) {
       return {
         key: signal.key,

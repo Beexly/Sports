@@ -1,0 +1,1085 @@
+{
+  "schema": "gse_wednesday_health_snapshot_v2",
+  "event_id": "401873096",
+  "matchup": "KC @ LA",
+  "fetched_at_utc": "2026-12-03T20:47:27Z",
+  "confirmed_qb1": {
+    "KC": "Patrick Mahomes",
+    "LA": "Matthew Stafford"
+  },
+  "espn_summary_injuries": {
+    "KC": [
+      {
+        "name": "Joshua Ezeudu",
+        "pos": "G",
+        "status": "Questionable",
+        "injury": "Foot",
+        "detail": "Not Specified",
+        "fantasy_status": "QUESTIONABLE",
+        "date": "2026-12-03T02:54Z"
+      },
+      {
+        "name": "Peter Woods",
+        "pos": "DT",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "detail": "Not Specified",
+        "fantasy_status": "QUESTIONABLE",
+        "date": "2026-12-03T02:52Z"
+      },
+      {
+        "name": "Jaylon Moore",
+        "pos": "OT",
+        "status": "Out",
+        "injury": "Ankle",
+        "detail": "Not Specified",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:45Z"
+      },
+      {
+        "name": "Trey Smith",
+        "pos": "G",
+        "status": "Out",
+        "injury": "Ankle",
+        "detail": "Sprain",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:40Z"
+      },
+      {
+        "name": "Omarr Norman-Lott",
+        "pos": "DT",
+        "status": "Out",
+        "injury": "Knee",
+        "detail": "Not Specified",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:40Z"
+      }
+    ],
+    "LA": [
+      {
+        "name": "Coleman Shelton",
+        "pos": "C",
+        "status": "Out",
+        "injury": "Hamstring",
+        "detail": "Not Specified",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:50Z"
+      },
+      {
+        "name": "Bill Murray",
+        "pos": "G",
+        "status": "Injured Reserve",
+        "injury": "Achilles",
+        "detail": "Not Specified",
+        "fantasy_status": "IR",
+        "date": "2026-11-29T01:39Z"
+      },
+      {
+        "name": "Davis Allen",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Ankle",
+        "detail": "Sprain",
+        "fantasy_status": "IR",
+        "date": "2026-11-28T20:47Z"
+      },
+      {
+        "name": "Davante Adams",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Hamstring",
+        "detail": "Surgery",
+        "fantasy_status": "IR",
+        "date": "2026-11-28T16:40Z"
+      },
+      {
+        "name": "Terrance Ferguson",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Ankle",
+        "detail": "Surgery",
+        "fantasy_status": "IR",
+        "date": "2026-11-23T19:35Z"
+      }
+    ]
+  },
+  "practice_report_overlay_roster_verified": {
+    "away": [
+      {
+        "name": "Jaylon Moore",
+        "pos": "OT",
+        "status": "Out",
+        "injury": "Out"
+      },
+      {
+        "name": "Trey Smith",
+        "pos": "G",
+        "status": "Out",
+        "injury": "Out"
+      },
+      {
+        "name": "Omarr Norman-Lott",
+        "pos": "DT",
+        "status": "Out",
+        "injury": "Out"
+      },
+      {
+        "name": "Tyquan Thornton",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      },
+      {
+        "name": "Josh Simmons",
+        "pos": "OT",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      },
+      {
+        "name": "Matt Waletzko",
+        "pos": "OT",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      }
+    ],
+    "home": [
+      {
+        "name": "Coleman Shelton",
+        "pos": "C",
+        "status": "Out",
+        "injury": "Out"
+      },
+      {
+        "name": "Puka Nacua",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      },
+      {
+        "name": "Davante Adams",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      },
+      {
+        "name": "Terrance Ferguson",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      },
+      {
+        "name": "Davis Allen",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      },
+      {
+        "name": "Matthew Caldwell",
+        "pos": "QB",
+        "status": "Injured Reserve",
+        "injury": "Injured Reserve"
+      }
+    ]
+  },
+  "paid_payroll_on_field": {
+    "away_pct": 88.0,
+    "home_pct": 81.0
+  },
+  "game_info": {
+    "venue": {
+      "id": "7065",
+      "guid": "08c7d61d-9771-3b5b-ba66-80a2297ba4a8",
+      "fullName": "SoFi Stadium",
+      "address": {
+        "city": "Inglewood",
+        "state": "CA",
+        "zipCode": "90301",
+        "country": "USA"
+      },
+      "grass": false,
+      "images": [
+        {
+          "href": "https://a.espncdn.com/i/venues/nfl/day/7065.jpg",
+          "width": 2000,
+          "height": 1125,
+          "alt": "",
+          "rel": [
+            "full",
+            "day"
+          ]
+        },
+        {
+          "href": "https://a.espncdn.com/i/venues/nfl/day/interior/7065.jpg",
+          "width": 2000,
+          "height": 1125,
+          "alt": "",
+          "rel": [
+            "full",
+            "day",
+            "interior"
+          ]
+        }
+      ]
+    },
+    "weather": {
+      "temperature": 66,
+      "highTemperature": 66,
+      "lowTemperature": 66,
+      "conditionId": "36",
+      "gust": 7,
+      "precipitation": 34,
+      "link": {
+        "language": "en-US",
+        "rel": [
+          "90301"
+        ],
+        "href": "http://www.accuweather.com/en/us/sofi-stadium-ca/90301/hourly-weather-forecast/209205_poi?day=1&hbhhour=17&lang=en-us",
+        "text": "Weather",
+        "shortText": "Weather",
+        "isExternal": true,
+        "isPremium": false
+      }
+    }
+  },
+  "rosters": {
+    "KC": {
+      "cyrus allen": {
+        "name": "Cyrus Allen",
+        "position": "WR",
+        "status": "Active"
+      },
+      "andrew armstrong": {
+        "name": "Andrew Armstrong",
+        "position": "WR",
+        "status": "Active"
+      },
+      "kahlil benson": {
+        "name": "Kahlil Benson",
+        "position": "OT",
+        "status": "Active"
+      },
+      "jake briningstool": {
+        "name": "Jake Briningstool",
+        "position": "TE",
+        "status": "Active"
+      },
+      "mike caliendo": {
+        "name": "Mike Caliendo",
+        "position": "G",
+        "status": "Active"
+      },
+      "josh downs": {
+        "name": "Josh Downs",
+        "position": "WR",
+        "status": "Active"
+      },
+      "joshua ezeudu": {
+        "name": "Joshua Ezeudu",
+        "position": "G",
+        "status": "Active"
+      },
+      "justin fields": {
+        "name": "Justin Fields",
+        "position": "QB",
+        "status": "Active"
+      },
+      "john fitzpatrick": {
+        "name": "John FitzPatrick",
+        "position": "TE",
+        "status": "Active"
+      },
+      "noah gray": {
+        "name": "Noah Gray",
+        "position": "TE",
+        "status": "Active"
+      },
+      "creed humphrey": {
+        "name": "Creed Humphrey",
+        "position": "C",
+        "status": "Active"
+      },
+      "emmett johnson": {
+        "name": "Emmett Johnson",
+        "position": "RB",
+        "status": "Active"
+      },
+      "fred johnson": {
+        "name": "Fred Johnson",
+        "position": "OT",
+        "status": "Active"
+      },
+      "travis kelce": {
+        "name": "Travis Kelce",
+        "position": "TE",
+        "status": "Active"
+      },
+      "patrick mahomes": {
+        "name": "Patrick Mahomes",
+        "position": "QB",
+        "status": "Active"
+      },
+      "jaylon moore": {
+        "name": "Jaylon Moore",
+        "position": "OT",
+        "status": "Active"
+      },
+      "hunter nourzad": {
+        "name": "Hunter Nourzad",
+        "position": "C",
+        "status": "Active"
+      },
+      "garrett nussmeier": {
+        "name": "Garrett Nussmeier",
+        "position": "QB",
+        "status": "Active"
+      },
+      "jaydn ott": {
+        "name": "Jaydn Ott",
+        "position": "RB",
+        "status": "Active"
+      },
+      "diego pounds": {
+        "name": "Diego Pounds",
+        "position": "OT",
+        "status": "Active"
+      },
+      "rashee rice": {
+        "name": "Rashee Rice",
+        "position": "WR",
+        "status": "Active"
+      },
+      "trey smith": {
+        "name": "Trey Smith",
+        "position": "G",
+        "status": "Active"
+      },
+      "kingsley suamataia": {
+        "name": "Kingsley Suamataia",
+        "position": "OT",
+        "status": "Active"
+      },
+      "kenneth walker iii": {
+        "name": "Kenneth Walker III",
+        "position": "RB",
+        "status": "Active"
+      },
+      "xavier worthy": {
+        "name": "Xavier Worthy",
+        "position": "WR",
+        "status": "Active"
+      },
+      "felix anudike-uzomah": {
+        "name": "Felix Anudike-Uzomah",
+        "position": "DE",
+        "status": "Active"
+      },
+      "jeffrey bassa": {
+        "name": "Jeffrey Bassa",
+        "position": "LB",
+        "status": "Active"
+      },
+      "nick bolton": {
+        "name": "Nick Bolton",
+        "position": "LB",
+        "status": "Active"
+      },
+      "jadon canady": {
+        "name": "Jadon Canady",
+        "position": "CB",
+        "status": "Active"
+      },
+      "jack cochrane": {
+        "name": "Jack Cochrane",
+        "position": "LB",
+        "status": "Active"
+      },
+      "chamarri conner": {
+        "name": "Chamarri Conner",
+        "position": "S",
+        "status": "Active"
+      },
+      "mansoor delane": {
+        "name": "Mansoor Delane",
+        "position": "CB",
+        "status": "Active"
+      },
+      "bryson eason": {
+        "name": "Bryson Eason",
+        "position": "DT",
+        "status": "Active"
+      },
+      "kristian fulton": {
+        "name": "Kristian Fulton",
+        "position": "CB",
+        "status": "Active"
+      },
+      "ashton gillotte": {
+        "name": "Ashton Gillotte",
+        "position": "DE",
+        "status": "Active"
+      },
+      "alohi gilman": {
+        "name": "Alohi Gilman",
+        "position": "S",
+        "status": "Active"
+      },
+      "marcus harris": {
+        "name": "Marcus Harris",
+        "position": "DT",
+        "status": "Active"
+      },
+      "jaden hicks": {
+        "name": "Jaden Hicks",
+        "position": "S",
+        "status": "Active"
+      },
+      "chris jones": {
+        "name": "Chris Jones",
+        "position": "DT",
+        "status": "Active"
+      },
+      "george karlaftis": {
+        "name": "George Karlaftis",
+        "position": "DE",
+        "status": "Active"
+      },
+      "cooper mcdonald": {
+        "name": "Cooper McDonald",
+        "position": "LB",
+        "status": "Active"
+      },
+      "omarr norman-lott": {
+        "name": "Omarr Norman-Lott",
+        "position": "DT",
+        "status": "Active"
+      },
+      "xavier nwankpa": {
+        "name": "Xavier Nwankpa",
+        "position": "S",
+        "status": "Active"
+      },
+      "chris roland-wallace": {
+        "name": "Chris Roland-Wallace",
+        "position": "CB",
+        "status": "Active"
+      },
+      "melvin smith jr.": {
+        "name": "Melvin Smith Jr.",
+        "position": "CB",
+        "status": "Active"
+      },
+      "r mason thomas": {
+        "name": "R Mason Thomas",
+        "position": "DE",
+        "status": "Active"
+      },
+      "khyiris tonga": {
+        "name": "Khyiris Tonga",
+        "position": "DT",
+        "status": "Active"
+      },
+      "drue tranquill": {
+        "name": "Drue Tranquill",
+        "position": "LB",
+        "status": "Active"
+      },
+      "nohl williams": {
+        "name": "Nohl Williams",
+        "position": "CB",
+        "status": "Active"
+      },
+      "peter woods": {
+        "name": "Peter Woods",
+        "position": "DT",
+        "status": "Active"
+      },
+      "matt araiza": {
+        "name": "Matt Araiza",
+        "position": "P",
+        "status": "Active"
+      },
+      "harrison butker": {
+        "name": "Harrison Butker",
+        "position": "PK",
+        "status": "Active"
+      },
+      "justin tucker": {
+        "name": "Justin Tucker",
+        "position": "PK",
+        "status": "Active"
+      },
+      "james winchester": {
+        "name": "James Winchester",
+        "position": "LS",
+        "status": "Active"
+      },
+      "jeff caldwell": {
+        "name": "Jeff Caldwell",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "ethan downs": {
+        "name": "Ethan Downs",
+        "position": "LB",
+        "status": "Day-To-Day"
+      },
+      "john michael gyllenborg": {
+        "name": "John Michael Gyllenborg",
+        "position": "TE",
+        "status": "Day-To-Day"
+      },
+      "jimmy holiday": {
+        "name": "Jimmy Holiday",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "jalen royals": {
+        "name": "Jalen Royals",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "josh simmons": {
+        "name": "Josh Simmons",
+        "position": "OT",
+        "status": "Day-To-Day"
+      },
+      "brashard smith": {
+        "name": "Brashard Smith",
+        "position": "RB",
+        "status": "Day-To-Day"
+      },
+      "l'jarius sneed": {
+        "name": "L'Jarius Sneed",
+        "position": "CB",
+        "status": "Day-To-Day"
+      },
+      "tyquan thornton": {
+        "name": "Tyquan Thornton",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "ben vansumeren": {
+        "name": "Ben VanSumeren",
+        "position": "FB",
+        "status": "Day-To-Day"
+      },
+      "matt waletzko": {
+        "name": "Matt Waletzko",
+        "position": "OT",
+        "status": "Day-To-Day"
+      },
+      "jared wiley": {
+        "name": "Jared Wiley",
+        "position": "TE",
+        "status": "Day-To-Day"
+      },
+      "nate carter": {
+        "name": "Nate Carter",
+        "position": "RB",
+        "status": "Practice Squad"
+      },
+      "cole christiansen": {
+        "name": "Cole Christiansen",
+        "position": "LB",
+        "status": "Practice Squad"
+      },
+      "ethan driskell": {
+        "name": "Ethan Driskell",
+        "position": "OT",
+        "status": "Practice Squad"
+      },
+      "omari evans": {
+        "name": "Omari Evans",
+        "position": "WR",
+        "status": "Practice Squad"
+      },
+      "aiden fisher": {
+        "name": "Aiden Fisher",
+        "position": "LB",
+        "status": "Practice Squad"
+      },
+      "michael heldman": {
+        "name": "Michael Heldman",
+        "position": "LB",
+        "status": "Practice Squad"
+      },
+      "pete nygra": {
+        "name": "Pete Nygra",
+        "position": "C",
+        "status": "Practice Squad"
+      },
+      "thomas odukoya": {
+        "name": "Thomas Odukoya",
+        "position": "TE",
+        "status": "Practice Squad"
+      },
+      "emmanuel ogbah": {
+        "name": "Emmanuel Ogbah",
+        "position": "DE",
+        "status": "Practice Squad"
+      },
+      "d'arco perkins-mcallister": {
+        "name": "D'Arco Perkins-McAllister",
+        "position": "CB",
+        "status": "Practice Squad"
+      },
+      "jack pyburn": {
+        "name": "Jack Pyburn",
+        "position": "LB",
+        "status": "Practice Squad"
+      },
+      "cameron ross": {
+        "name": "Cameron Ross",
+        "position": "WR",
+        "status": "Practice Squad"
+      },
+      "deshon singleton": {
+        "name": "DeShon Singleton",
+        "position": "S",
+        "status": "Practice Squad"
+      },
+      "tyreke smith": {
+        "name": "Tyreke Smith",
+        "position": "DE",
+        "status": "Practice Squad"
+      },
+      "justin watson": {
+        "name": "Justin Watson",
+        "position": "WR",
+        "status": "Practice Squad"
+      }
+    },
+    "LA": {
+      "tutu atwell": {
+        "name": "Tutu Atwell",
+        "position": "WR",
+        "status": "Active"
+      },
+      "steve avila": {
+        "name": "Steve Avila",
+        "position": "G",
+        "status": "Active"
+      },
+      "stetson bennett iv": {
+        "name": "Stetson Bennett IV",
+        "position": "QB",
+        "status": "Active"
+      },
+      "blake corum": {
+        "name": "Blake Corum",
+        "position": "RB",
+        "status": "Active"
+      },
+      "cj daniels": {
+        "name": "CJ Daniels",
+        "position": "WR",
+        "status": "Active"
+      },
+      "justin dedich": {
+        "name": "Justin Dedich",
+        "position": "G",
+        "status": "Active"
+      },
+      "kevin dotson": {
+        "name": "Kevin Dotson",
+        "position": "G",
+        "status": "Active"
+      },
+      "tyler higbee": {
+        "name": "Tyler Higbee",
+        "position": "TE",
+        "status": "Active"
+      },
+      "alaric jackson": {
+        "name": "Alaric Jackson",
+        "position": "OT",
+        "status": "News"
+      },
+      "max klare": {
+        "name": "Max Klare",
+        "position": "TE",
+        "status": "Active"
+      },
+      "beaux limmer": {
+        "name": "Beaux Limmer",
+        "position": "C",
+        "status": "Active"
+      },
+      "warren mcclendon jr.": {
+        "name": "Warren McClendon Jr.",
+        "position": "OT",
+        "status": "Active"
+      },
+      "konata mumpfield": {
+        "name": "Konata Mumpfield",
+        "position": "WR",
+        "status": "Active"
+      },
+      "colby parkinson": {
+        "name": "Colby Parkinson",
+        "position": "TE",
+        "status": "Active"
+      },
+      "brennan presley": {
+        "name": "Brennan Presley",
+        "position": "WR",
+        "status": "Active"
+      },
+      "david quessenberry": {
+        "name": "David Quessenberry",
+        "position": "OT",
+        "status": "Active"
+      },
+      "ronnie rivers": {
+        "name": "Ronnie Rivers",
+        "position": "RB",
+        "status": "Active"
+      },
+      "coleman shelton": {
+        "name": "Coleman Shelton",
+        "position": "C",
+        "status": "Active"
+      },
+      "ty simpson": {
+        "name": "Ty Simpson",
+        "position": "QB",
+        "status": "Active"
+      },
+      "xavier smith": {
+        "name": "Xavier Smith",
+        "position": "WR",
+        "status": "Active"
+      },
+      "matthew stafford": {
+        "name": "Matthew Stafford",
+        "position": "QB",
+        "status": "Active"
+      },
+      "jack stoll": {
+        "name": "Jack Stoll",
+        "position": "TE",
+        "status": "Active"
+      },
+      "keagen trost": {
+        "name": "Keagen Trost",
+        "position": "OT",
+        "status": "Active"
+      },
+      "kyren williams": {
+        "name": "Kyren Williams",
+        "position": "RB",
+        "status": "Active"
+      },
+      "wesley bailey": {
+        "name": "Wesley Bailey",
+        "position": "LB",
+        "status": "Active"
+      },
+      "kam curl": {
+        "name": "Kam Curl",
+        "position": "S",
+        "status": "Active"
+      },
+      "tyler davis": {
+        "name": "Tyler Davis",
+        "position": "DE",
+        "status": "Active"
+      },
+      "shaun dolac": {
+        "name": "Shaun Dolac",
+        "position": "LB",
+        "status": "Active"
+      },
+      "aaron donald": {
+        "name": "Aaron Donald",
+        "position": "DT",
+        "status": "Active"
+      },
+      "braden fiske": {
+        "name": "Braden Fiske",
+        "position": "DE",
+        "status": "Active"
+      },
+      "emmanuel forbes jr.": {
+        "name": "Emmanuel Forbes Jr.",
+        "position": "CB",
+        "status": "Active"
+      },
+      "myles garrett": {
+        "name": "Myles Garrett",
+        "position": "DE",
+        "status": "Active"
+      },
+      "ty hamilton": {
+        "name": "Ty Hamilton",
+        "position": "DT",
+        "status": "Active"
+      },
+      "desjuan johnson": {
+        "name": "Desjuan Johnson",
+        "position": "DE",
+        "status": "Active"
+      },
+      "kamren kinchens": {
+        "name": "Kamren Kinchens",
+        "position": "S",
+        "status": "Active"
+      },
+      "quentin lake": {
+        "name": "Quentin Lake",
+        "position": "S",
+        "status": "Active"
+      },
+      "cam lampkin": {
+        "name": "Cam Lampkin",
+        "position": "CB",
+        "status": "Active"
+      },
+      "nate landman": {
+        "name": "Nate Landman",
+        "position": "LB",
+        "status": "Active"
+      },
+      "jaylen mccollough": {
+        "name": "Jaylen McCollough",
+        "position": "S",
+        "status": "Active"
+      },
+      "trent mcduffie": {
+        "name": "Trent McDuffie",
+        "position": "CB",
+        "status": "Active"
+      },
+      "larrell murchison": {
+        "name": "Larrell Murchison",
+        "position": "DE",
+        "status": "Active"
+      },
+      "darryl peterson iii": {
+        "name": "Darryl Peterson III",
+        "position": "LB",
+        "status": "Active"
+      },
+      "maximus pulley": {
+        "name": "Maximus Pulley",
+        "position": "S",
+        "status": "Active"
+      },
+      "omar speights": {
+        "name": "Omar Speights",
+        "position": "LB",
+        "status": "Active"
+      },
+      "josaiah stewart": {
+        "name": "Josaiah Stewart",
+        "position": "LB",
+        "status": "Active"
+      },
+      "grant stuard": {
+        "name": "Grant Stuard",
+        "position": "LB",
+        "status": "Active"
+      },
+      "kobie turner": {
+        "name": "Kobie Turner",
+        "position": "DE",
+        "status": "Active"
+      },
+      "josh wallace": {
+        "name": "Josh Wallace",
+        "position": "CB",
+        "status": "Active"
+      },
+      "byron young": {
+        "name": "Byron Young",
+        "position": "LB",
+        "status": "Active"
+      },
+      "joe cardona": {
+        "name": "Joe Cardona",
+        "position": "LS",
+        "status": "Active"
+      },
+      "ethan evans": {
+        "name": "Ethan Evans",
+        "position": "P",
+        "status": "Active"
+      },
+      "joshua karty": {
+        "name": "Joshua Karty",
+        "position": "PK",
+        "status": "Active"
+      },
+      "brandon mcmanus": {
+        "name": "Brandon McManus",
+        "position": "PK",
+        "status": "Active"
+      },
+      "davante adams": {
+        "name": "Davante Adams",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "davis allen": {
+        "name": "Davis Allen",
+        "position": "TE",
+        "status": "Day-To-Day"
+      },
+      "matthew caldwell": {
+        "name": "Matthew Caldwell",
+        "position": "QB",
+        "status": "Day-To-Day"
+      },
+      "dean connors": {
+        "name": "Dean Connors",
+        "position": "RB",
+        "status": "Day-To-Day"
+      },
+      "terrance ferguson": {
+        "name": "Terrance Ferguson",
+        "position": "TE",
+        "status": "Day-To-Day"
+      },
+      "poona ford": {
+        "name": "Poona Ford",
+        "position": "DT",
+        "status": "Day-To-Day"
+      },
+      "blake grupe": {
+        "name": "Blake Grupe",
+        "position": "PK",
+        "status": "Day-To-Day"
+      },
+      "dylan mcmahon": {
+        "name": "Dylan McMahon",
+        "position": "C",
+        "status": "Day-To-Day"
+      },
+      "zech mcphearson": {
+        "name": "Zech McPhearson",
+        "position": "CB",
+        "status": "Day-To-Day"
+      },
+      "bill murray": {
+        "name": "Bill Murray",
+        "position": "G",
+        "status": "Day-To-Day"
+      },
+      "puka nacua": {
+        "name": "Puka Nacua",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "daniel rickert": {
+        "name": "Daniel Rickert",
+        "position": "DE",
+        "status": "Day-To-Day"
+      },
+      "keir thomas ii": {
+        "name": "Keir Thomas II",
+        "position": "LB",
+        "status": "Day-To-Day"
+      },
+      "eddie walls iii": {
+        "name": "Eddie Walls III",
+        "position": "LB",
+        "status": "Day-To-Day"
+      },
+      "jaylen watson": {
+        "name": "Jaylen Watson",
+        "position": "CB",
+        "status": "Day-To-Day"
+      },
+      "jordan whittington": {
+        "name": "Jordan Whittington",
+        "position": "WR",
+        "status": "Day-To-Day"
+      },
+      "nick andersen": {
+        "name": "Nick Andersen",
+        "position": "S",
+        "status": "Practice Squad"
+      },
+      "alex bachman": {
+        "name": "Alex Bachman",
+        "position": "WR",
+        "status": "Practice Squad"
+      },
+      "jack bouwmeester": {
+        "name": "Jack Bouwmeester",
+        "position": "P",
+        "status": "Practice Squad"
+      },
+      "wyatt bowles": {
+        "name": "Wyatt Bowles",
+        "position": "G",
+        "status": "Practice Squad"
+      },
+      "nyzier fourqurean": {
+        "name": "Nyzier Fourqurean",
+        "position": "CB",
+        "status": "Practice Squad"
+      },
+      "blake hance": {
+        "name": "Blake Hance",
+        "position": "G",
+        "status": "Practice Squad"
+      },
+      "tanner ingle": {
+        "name": "Tanner Ingle",
+        "position": "S",
+        "status": "Practice Squad"
+      },
+      "eric kendricks": {
+        "name": "Eric Kendricks",
+        "position": "LB",
+        "status": "Practice Squad"
+      },
+      "david long jr.": {
+        "name": "David Long Jr.",
+        "position": "CB",
+        "status": "Practice Squad"
+      },
+      "jaxson moi": {
+        "name": "Jaxson Moi",
+        "position": "DT",
+        "status": "Practice Squad"
+      },
+      "michael niese": {
+        "name": "Michael Niese",
+        "position": "C",
+        "status": "Practice Squad"
+      },
+      "bill norton": {
+        "name": "Bill Norton",
+        "position": "DT",
+        "status": "Practice Squad"
+      },
+      "jon rhattigan": {
+        "name": "Jon Rhattigan",
+        "position": "LB",
+        "status": "Practice Squad"
+      },
+      "tyler scott": {
+        "name": "Tyler Scott",
+        "position": "WR",
+        "status": "Practice Squad"
+      },
+      "dan villari": {
+        "name": "Dan Villari",
+        "position": "TE",
+        "status": "Practice Squad"
+      },
+      "jordan waters": {
+        "name": "Jordan Waters",
+        "position": "RB",
+        "status": "Practice Squad"
+      },
+      "damarion williams": {
+        "name": "Damarion Williams",
+        "position": "CB",
+        "status": "Practice Squad"
+      }
+    }
+  }
+}

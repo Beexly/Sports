@@ -1,0 +1,100 @@
+# Galaxy Sports Edge — Strands /box Policy Sandbox (drop into Beexly/Sports/box.toml)
+# Purpose: Enforce zero-Sports brand firewall, secret-egress prevention, zero-Bedrock billing guard,
+# and public-surface paid-pick leak protection for all overnight CLI/SDK agents.
+
+[sandbox]
+name = "gse-overnight-agent-box"
+workspace_root = "."
+allow_network = true
+max_wall_time_seconds = 3600
+max_tool_calls = 120
+
+[filesystem]
+# Agents may only write inside Galaxy Sports repos/worktrees
+allow_read = [
+  "./",
+  "../gse-ml-service",
+  "../galaxy-math-core",
+  "../agent-bus",
+  "../gse-public-nfl-feed",
+  "../nfl-context-re"
+]
+allow_write = [
+  "./src",
+  "./tests",
+  "./docs",
+  "./scripts",
+  "./.agents",
+  "./artifacts"
+]
+deny_read = [
+  "**/.env",
+  "**/.env.*",
+  "**/secrets/**",
+  "**/*credentials*",
+  "**/*id_rsa*",
+  "**/*charcuterie*",
+  "**/*chick-goodies*",
+  "**/*lumera*",
+  "**/*signpreview*",
+  "**/*wolfprime*",
+  "**/*vaultshield*"
+]
+deny_write = [
+  ".git/hooks/**",
+  "**/.env*",
+  "**/PARTNER_POLICY.md"
+]
+
+[network]
+# Strict allowlist: free/local routers, package registries, GitHub, and read-only sports data
+allow_hosts = [
+  "127.0.0.1",
+  "localhost",
+  "api.github.com",
+  "github.com",
+  "pypi.org",
+  "files.pythonhosted.org",
+  "registry.npmjs.org",
+  "integrate.api.nvidia.com",
+  "api.thinkingmachines.ai",
+  "openrouter.ai",
+  "api.fireworks.ai",
+  "api.deepinfra.com",
+  "api.the-odds-api.com"
+]
+deny_hosts = [
+  # Prevent accidental AWS Bedrock billing burn on hq@ credits
+  "bedrock-runtime.*.amazonaws.com",
+  "bedrock.*.amazonaws.com",
+  # Enforce F-6 Affiliate-Free Policy (block sportsbook affiliate portals)
+  "*.draftkings.com",
+  "*.fanduel.com",
+  "*.betmgm.com",
+  "*.caesars.com"
+]
+
+[env]
+# Never pass raw production DB/Stripe/Whop write secrets into autonomous coding runs
+pass_through = [
+  "NVIDIA_NIM_API_KEY",
+  "TINKER_API_KEY",
+  "OMNIROUTE_BASE_URL",
+  "HEADROOM_PROXY_URL",
+  "VALEN_SYSTEMONE_URL",
+  "GSE_ENV"
+]
+block = [
+  "AWS_ACCESS_KEY_ID",
+  "AWS_SECRET_ACCESS_KEY",
+  "DATABASE_URL",
+  "NEON_DATABASE_URL",
+  "STRIPE_SECRET_KEY",
+  "WHOP_API_KEY"
+]
+
+[guardrails]
+require_tests_pass_before_commit = true
+block_git_force_push = true
+block_main_branch_direct_push = true
+public_surface_paid_pick_check = true

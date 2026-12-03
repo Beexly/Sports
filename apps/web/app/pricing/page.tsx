@@ -23,6 +23,7 @@ import { SingleSlateCard, MembershipPlans } from "@/app/packages/_components/two
 import { isTerminalV2PricingEnabled } from "@/lib/pricing/terminal-v2-tiers";
 import { TerminalV2PricingView } from "@/components/pricing/terminal-v2-pricing-view";
 import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 export const dynamic = "force-dynamic";
 
@@ -128,37 +129,54 @@ export default async function PricingPage(): Promise<JSX.Element> {
                   Black Friday DEN @ PIT | $14
                 </a>
               ) : null}
-              <a
+              <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                 data-whop-plan="plan_sJD1XkNEFaPS4"
                 data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+                surface="pricing_urgent_bar"
+                packageSlug="sunday-full-slate-pack"
+                plan="credit-back"
+                ctaLabel="sunday_credit_back_39"
                 className="inline-flex min-h-[44px] items-center justify-center rounded bg-gse-cyan px-4 text-xs font-bold uppercase tracking-wider text-gse-obsidian hover:opacity-90"
               >
                 $39 Credit-Back Sunday Slate
-              </a>
-              <a
+              </TrackedCheckoutLink>
+              <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
                 data-whop-plan="plan_uQBNjfb1VOsWu"
                 data-whop-url={REST_OF_SEASON_WHOP_URL}
+                surface="pricing_urgent_bar"
+                packageSlug="season-membership"
+                plan="rest-of-season"
+                ctaLabel="rest_of_season_149"
                 className="inline-flex min-h-[44px] items-center justify-center rounded border border-gse-gold bg-gse-gold/15 px-4 text-xs font-bold uppercase tracking-wider text-gse-gold hover:bg-gse-gold hover:text-gse-obsidian"
               >
                 Upgrade: $149 Rest-of-Season
-              </a>
-              <a
+              </TrackedCheckoutLink>
+              <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                surface="pricing_urgent_bar"
+                packageSlug="season-membership"
+                plan="founding-monthly"
+                ctaLabel="pro_founding_39_mo"
                 className="inline-flex min-h-[44px] items-center justify-center rounded border border-gse-border px-4 text-xs font-bold uppercase tracking-wider text-gse-white hover:border-gse-cyan"
               >
                 Pro Founding | $39/mo
-              </a>
-              <a
+              </TrackedCheckoutLink>
+              <TrackedCheckoutLink
                 href={FREE_WAR_ROOM_WHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="pricing-free-war-room-cta"
+                eventName="free_war_room_clicked"
+                surface="pricing_urgent_bar"
+                packageSlug="free-war-room"
+                plan="free"
+                ctaLabel="free_whop_war_room"
                 className="inline-flex min-h-[44px] items-center justify-center rounded border border-gse-cyan/60 px-4 text-xs font-semibold uppercase tracking-wider text-gse-cyan hover:bg-gse-cyan/10"
               >
                 $0 Free Whop War Room
-              </a>
+              </TrackedCheckoutLink>
             </div>
           </div>
 

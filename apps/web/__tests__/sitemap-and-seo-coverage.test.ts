@@ -39,7 +39,7 @@ function isPureAscii(text: string): boolean {
 }
 
 describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", () => {
-  it("emits all core conversion, tool, and Week 12 NFL preview routes without /tools/parlay-mri", async () => {
+  it("emits all core conversion, tool, and Week 13 NFL preview routes without /tools/parlay-mri", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
@@ -61,11 +61,11 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
       "/tools/parlay-calculator",
       "/tools/line-movement",
       "/tools/sgp-hidden-vig-calculator",
-      "/preview/nfl/green-bay-packers-vs-los-angeles-rams",
-      "/preview/nfl/chicago-bears-vs-detroit-lions",
-      "/preview/nfl/philadelphia-eagles-vs-dallas-cowboys",
-      "/preview/nfl/kansas-city-chiefs-vs-buffalo-bills",
-      "/preview/nfl/denver-broncos-vs-pittsburgh-steelers",
+      "/preview/nfl/kansas-city-chiefs-vs-los-angeles-rams",
+      "/preview/nfl/cincinnati-bengals-vs-cleveland-browns",
+      "/preview/nfl/detroit-lions-vs-atlanta-falcons",
+      "/preview/nfl/houston-texans-vs-pittsburgh-steelers",
+      "/preview/nfl/dallas-cowboys-vs-seattle-seahawks",
     ];
 
     for (const route of requiredRoutes) {

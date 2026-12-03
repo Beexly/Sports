@@ -19,6 +19,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { createRouteFunnelTracker } from "@/lib/analytics/posthog-config";
 import {
+  capturePostHogEvent,
   capturePostHogFunnelEvent,
   initPostHogClient,
   identifyPostHogUser,
@@ -113,6 +114,12 @@ export function PostHogClientInit(): null {
         identifyPostHogUser(user.id, {
           role: user.role ?? undefined,
         });
+        if (!previousUserId) {
+          capturePostHogEvent("member_login", {
+            role: user.role ?? "USER",
+            source: "session_sync",
+          });
+        }
         sessionStorage.setItem(identityStorageKey, user.id);
       } catch {
         // The session endpoint is best-effort for analytics and must not affect auth.

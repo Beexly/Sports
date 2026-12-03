@@ -1,0 +1,151 @@
+{
+  "schema": "gse_hermes_full_extraction_receipt_v1",
+  "generated_at_utc": "2026-12-03T21:43:29Z",
+  "lakehouse": {
+    "tables_created": 22,
+    "parquet_views_registered": 9,
+    "roster_players_hydrated": 3076,
+    "xref": {
+      "total_players": 3076,
+      "linked_players": 3076,
+      "coverage_pct": 100.0,
+      "meets_95pct_gate": true,
+      "by_source": {
+        "espn": 2151,
+        "nflverse_gsis": 3076,
+        "sleeper": 2013
+      }
+    },
+    "sample_prop_history_games": 6
+  },
+  "public_feeds": {
+    "ngs_receiving_rows": 110,
+    "open_meteo_sofi": {
+      "source": "dome_override",
+      "is_dome": true,
+      "temp_f": 70.0,
+      "wind_mph": 0.0,
+      "precip_in": 0.0,
+      "kickoff_iso": "2026-12-04T01:15:00Z"
+    },
+    "ffb_tiers_count": 12,
+    "ffb_projections_count": 979,
+    "cfbd": {
+      "provider": "collegefootballdata",
+      "base_url": "https://api.collegefootballdata.com",
+      "env_var": "CFBD_API_KEY",
+      "configured": false
+    },
+    "the_odds_api": {
+      "provider": "the_odds_api",
+      "base_url": "https://api.the-odds-api.com/v4",
+      "env_var": "THE_ODDS_API_KEY",
+      "configured": false
+    }
+  },
+  "prop_and_copula_engine": {
+    "sample_prop_score": 91.67,
+    "sample_alt_prob": 0.6605,
+    "consensus_outlier_count": 2,
+    "dvine_backend": "pyvinecopulib",
+    "dvine_band": {
+      "floor_q10": 35.31,
+      "q25": 43.57,
+      "median_q50": 56.4,
+      "q75": 64.59,
+      "ceil_q90": 76.24,
+      "iqr": 21.02,
+      "confidence_100": "71/100",
+      "p_over_line": 0.61,
+      "backend": "pyvinecopulib"
+    },
+    "sgp_joint_backend": "pyvinecopulib",
+    "sgp_corr_multiplier": 1.2455,
+    "pot_backend": "pot_sinkhorn",
+    "pot_shares_sum": 1.0,
+    "pot_mass_moved": 0.28
+  },
+  "dfs_optimizer": {
+    "preset": "dk/nfl/classic",
+    "solver_backend": "scipy_highs_milp",
+    "generated_lineups": 150,
+    "elapsed_sec": 0.825,
+    "params_hash": "0ee2b24bee256ccf8765a97a3553c67888f63b01d4f11c1dff162c87e9bad64a",
+    "field_sim": {
+      "worlds": 400,
+      "user_lineups": 10,
+      "field_size": 60,
+      "entry_fee": 3.0,
+      "avg_payout": 3.041,
+      "sim_roi": 0.0137,
+      "cash_rate": 0.2293,
+      "top_1pct_rate": 0.02
+    },
+    "alerts_sample_count": 5
+  },
+  "draft_and_audit": {
+    "top_draft_rec_name": "Prospect Alpha",
+    "top_draft_factors": {
+      "pick_decay": 1.0,
+      "board_value": 1.37,
+      "need_value": 1.2298,
+      "pos_value": 1.17,
+      "qb_grade_adj": 1.18,
+      "warp_expected": 2.35
+    },
+    "trade_fairness_ratio": 0.9497,
+    "market_taxonomy_count": 29,
+    "audit_settled_only": {
+      "settled_count": 3,
+      "unsettled_excluded_count": 1,
+      "overall_win_rate": 0.6667,
+      "wilson_ci_95": [
+        0.2077,
+        0.9385
+      ],
+      "calibration_deciles": [
+        {
+          "band": "50-60",
+          "count": 3,
+          "predicted_mean": 0.56,
+          "actual_rate": 0.6667,
+          "ci_low": 0.2077,
+          "ci_high": 0.9385
+        }
+      ],
+      "roi_by_market": [
+        {
+          "market_type": "ml",
+          "count": 1,
+          "hit_rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.7935,
+          "avg_roi_delta": -1.0
+        },
+        {
+          "market_type": "spread",
+          "count": 1,
+          "hit_rate": 1.0,
+          "ci_low": 0.2065,
+          "ci_high": 1.0,
+          "avg_roi_delta": 0.91
+        },
+        {
+          "market_type": "total",
+          "count": 1,
+          "hit_rate": 1.0,
+          "ci_low": 0.2065,
+          "ci_high": 1.0,
+          "avg_roi_delta": 0.91
+        }
+      ]
+    },
+    "narrative_block_count": 11
+  },
+  "ledger_seal": {
+    "schema": "gse_ledger_seal_v1",
+    "published_at_utc": "2026-12-03T21:43:29Z",
+    "content_hash": "459891ad118d003387b12d673f589dd320ea5dc84404361fbb4ab0a43b55016d",
+    "payload_bytes": 2559
+  }
+}

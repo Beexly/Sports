@@ -15,7 +15,10 @@ export interface TrackedCheckoutLinkProps
   readonly eventName?: string;
   readonly surface: string;
   readonly packageSlug?: string;
+  readonly packageName?: string;
   readonly plan?: string;
+  readonly price?: number;
+  readonly week?: number;
   readonly ctaLabel: string;
 }
 
@@ -110,7 +113,10 @@ export function TrackedCheckoutLink({
   eventName = "checkout_cta_clicked",
   surface,
   packageSlug,
+  packageName,
   plan,
+  price,
+  week,
   ctaLabel,
   onClick,
   children,
@@ -120,13 +126,24 @@ export function TrackedCheckoutLink({
     <a
       {...rest}
       onClick={(e) => {
-        sendCheckoutBeacon(eventName, {
+        const props = {
           surface,
           package_slug: packageSlug ?? null,
+          package_name: packageName ?? packageSlug ?? null,
           plan: plan ?? null,
+          ...(typeof price === "number" ? { price } : {}),
+          ...(typeof week === "number" ? { week } : {}),
           cta_label: ctaLabel,
           destination: rest.href ?? null,
-        });
+        };
+        sendCheckoutBeacon(eventName, props);
+        if (
+          eventName === "checkout_cta_clicked" &&
+          typeof rest.href === "string" &&
+          (rest.href.includes("/api/packages/checkout") || rest.href.includes("whop.com/checkout"))
+        ) {
+          sendCheckoutBeacon("checkout_started", props);
+        }
         onClick?.(e);
       }}
     >

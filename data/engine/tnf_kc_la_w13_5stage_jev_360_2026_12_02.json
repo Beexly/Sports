@@ -1,0 +1,5008 @@
+{
+  "schema": "gse_week13_tnf_kc_la_5stage_dossier_v1",
+  "generated_at_utc": "2026-12-03T04:31:27Z",
+  "cycle_order": [
+    "usage",
+    "health",
+    "matchups",
+    "situations",
+    "venues_weather_refs",
+    "jev_10k_sinkhorn",
+    "books_last_stage5"
+  ],
+  "publish_gate": {
+    "decision": "PASS",
+    "publishAllowed": false,
+    "mute_bot": true,
+    "draft_only": true
+  },
+  "game_packet_snapshot": {
+    "game_id": "2026_13_KC_LA",
+    "away": "KC",
+    "home": "LA",
+    "away_off_grade": 88,
+    "home_off_grade": 83,
+    "away_def_grade": 92,
+    "home_def_grade": 95,
+    "chaos_score": 52,
+    "tempo_label": "GRIND PACE",
+    "weather": {
+      "is_dome": true,
+      "roof_label": "DOME (CLIMATE CONTROLLED)",
+      "hours": [],
+      "wind_avg_mph": 0.0,
+      "wind_dir_deg": 0,
+      "precip_max_pct": 0,
+      "temp_avg_f": 70.0,
+      "sunset_local": null,
+      "status": "DOME_ZERO_WEATHER"
+    },
+    "quarters": {
+      "away_scored": [
+        6.3,
+        7.4,
+        5.0,
+        6.5
+      ],
+      "away_allowed": [
+        3.6,
+        5.6,
+        1.1,
+        5.2
+      ],
+      "home_scored": [
+        3.8,
+        8.7,
+        5.1,
+        7.5
+      ],
+      "home_allowed": [
+        3.0,
+        6.0,
+        3.4,
+        4.9
+      ]
+    }
+  },
+  "wednesday_health": {
+    "schema": "gse_wednesday_health_snapshot_v1",
+    "event_id": "401873096",
+    "matchup": "KC @ LA",
+    "fetched_at_utc": "2026-12-03T04:30:48Z",
+    "espn_summary_injuries": {
+      "KC": [
+        {
+          "name": "Joshua Ezeudu",
+          "pos": "G",
+          "status": "Questionable",
+          "injury": "Foot",
+          "detail": "Not Specified",
+          "fantasy_status": "QUESTIONABLE",
+          "date": "2026-12-03T02:54Z"
+        },
+        {
+          "name": "Peter Woods",
+          "pos": "DT",
+          "status": "Questionable",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "fantasy_status": "QUESTIONABLE",
+          "date": "2026-12-03T02:52Z"
+        },
+        {
+          "name": "Jaylon Moore",
+          "pos": "OT",
+          "status": "Out",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "fantasy_status": "OUT",
+          "date": "2026-12-03T02:45Z"
+        },
+        {
+          "name": "Trey Smith",
+          "pos": "G",
+          "status": "Out",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "fantasy_status": "OUT",
+          "date": "2026-12-03T02:40Z"
+        },
+        {
+          "name": "Omarr Norman-Lott",
+          "pos": "DT",
+          "status": "Out",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "fantasy_status": "OUT",
+          "date": "2026-12-03T02:40Z"
+        }
+      ],
+      "LA": [
+        {
+          "name": "Coleman Shelton",
+          "pos": "C",
+          "status": "Out",
+          "injury": "Hamstring",
+          "detail": "Not Specified",
+          "fantasy_status": "OUT",
+          "date": "2026-12-03T02:50Z"
+        },
+        {
+          "name": "Bill Murray",
+          "pos": "G",
+          "status": "Injured Reserve",
+          "injury": "Achilles",
+          "detail": "Not Specified",
+          "fantasy_status": "IR",
+          "date": "2026-11-29T01:39Z"
+        },
+        {
+          "name": "Davis Allen",
+          "pos": "TE",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "fantasy_status": "IR",
+          "date": "2026-11-28T20:47Z"
+        },
+        {
+          "name": "Davante Adams",
+          "pos": "WR",
+          "status": "Injured Reserve",
+          "injury": "Hamstring",
+          "detail": "Surgery",
+          "fantasy_status": "IR",
+          "date": "2026-11-28T16:40Z"
+        },
+        {
+          "name": "Terrance Ferguson",
+          "pos": "TE",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Surgery",
+          "fantasy_status": "IR",
+          "date": "2026-11-23T19:35Z"
+        }
+      ]
+    },
+    "practice_report_overlay": {
+      "away": [
+        {
+          "name": "Jalen Royals",
+          "pos": "WR",
+          "status": "DNP",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Trey Smith",
+          "pos": "G",
+          "status": "DNP",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Jaylon Moore",
+          "pos": "T",
+          "status": "Limited",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Joshua Ezeudu",
+          "pos": "G",
+          "status": "Limited",
+          "injury": "Foot"
+        }
+      ],
+      "home": [
+        {
+          "name": "Coleman Shelton",
+          "pos": "C",
+          "status": "DNP",
+          "injury": "Hamstring"
+        },
+        {
+          "name": "Tyler Higbee",
+          "pos": "TE",
+          "status": "Limited",
+          "injury": "Chest"
+        },
+        {
+          "name": "Kyren Williams",
+          "pos": "RB",
+          "status": "Limited",
+          "injury": "Toe"
+        },
+        {
+          "name": "Myles Garrett",
+          "pos": "LB",
+          "status": "Limited",
+          "injury": "Knee"
+        }
+      ]
+    },
+    "paid_payroll_on_field": {
+      "away_pct": 88.0,
+      "home_pct": 81.0
+    },
+    "game_info": {
+      "venue": {
+        "id": "7065",
+        "guid": "08c7d61d-9771-3b5b-ba66-80a2297ba4a8",
+        "fullName": "SoFi Stadium",
+        "address": {
+          "city": "Inglewood",
+          "state": "CA",
+          "zipCode": "90301",
+          "country": "USA"
+        },
+        "grass": false,
+        "images": [
+          {
+            "href": "https://a.espncdn.com/i/venues/nfl/day/7065.jpg",
+            "width": 2000,
+            "height": 1125,
+            "alt": "",
+            "rel": [
+              "full",
+              "day"
+            ]
+          },
+          {
+            "href": "https://a.espncdn.com/i/venues/nfl/day/interior/7065.jpg",
+            "width": 2000,
+            "height": 1125,
+            "alt": "",
+            "rel": [
+              "full",
+              "day",
+              "interior"
+            ]
+          }
+        ]
+      },
+      "weather": {
+        "temperature": 66,
+        "highTemperature": 66,
+        "lowTemperature": 66,
+        "conditionId": "36",
+        "gust": 7,
+        "precipitation": 47,
+        "link": {
+          "language": "en-US",
+          "rel": [
+            "90301"
+          ],
+          "href": "http://www.accuweather.com/en/us/sofi-stadium-ca/90301/hourly-weather-forecast/209205_poi?day=2&hbhhour=17&lang=en-us",
+          "text": "Weather",
+          "shortText": "Weather",
+          "isExternal": true,
+          "isPremium": false
+        }
+      }
+    },
+    "last_five_games": [
+      {
+        "displayOrder": 2,
+        "team": {
+          "id": "14",
+          "uid": "s:20~l:28~t:14",
+          "displayName": "Los Angeles Rams",
+          "abbreviation": "LAR",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/team/_/name/lar/los-angeles-rams",
+              "text": "Clubhouse"
+            },
+            {
+              "href": "https://www.espn.com/nfl/team/schedule/_/name/lar",
+              "text": "Schedule"
+            }
+          ],
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+          "logos": [
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "default"
+              ],
+              "lastUpdated": "2026-04-24T14:36Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lar.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "dark"
+              ],
+              "lastUpdated": "2026-04-24T14:27Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "scoreboard"
+              ],
+              "lastUpdated": "2026-04-24T14:36Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lar.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "scoreboard",
+                "dark"
+              ],
+              "lastUpdated": "2026-04-24T14:27Z"
+            }
+          ]
+        },
+        "events": [
+          {
+            "id": "401873021",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873021/rams-raiders",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 7,
+            "atVs": "@",
+            "gameDate": "2026-10-25T20:25Z",
+            "score": "35-21",
+            "homeTeamId": "13",
+            "awayTeamId": "14",
+            "homeTeamScore": "21",
+            "awayTeamScore": "35",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "opponent": {
+              "id": "13",
+              "uid": "s:20~l:28~t:13",
+              "displayName": "Las Vegas Raiders",
+              "abbreviation": "LV",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-09-22T22:51Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:59Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:51Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:59Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          },
+          {
+            "id": "401873032",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873032/chargers-rams",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 8,
+            "atVs": "vs",
+            "gameDate": "2026-11-01T21:05Z",
+            "score": "24-9",
+            "homeTeamId": "14",
+            "awayTeamId": "24",
+            "homeTeamScore": "24",
+            "awayTeamScore": "9",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "opponent": {
+              "id": "24",
+              "uid": "s:20~l:28~t:24",
+              "displayName": "Los Angeles Chargers",
+              "abbreviation": "LAC",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/lac/los-angeles-chargers",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/lac",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:52Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lac.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:52Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:51Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lac.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:52Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          },
+          {
+            "id": "401873043",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873043/rams-commanders",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 9,
+            "atVs": "@",
+            "gameDate": "2026-11-08T18:00Z",
+            "score": "20-13",
+            "homeTeamId": "28",
+            "awayTeamId": "14",
+            "homeTeamScore": "13",
+            "awayTeamScore": "20",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "opponent": {
+              "id": "28",
+              "uid": "s:20~l:28~t:28",
+              "displayName": "Washington Commanders",
+              "abbreviation": "WSH",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/wsh/washington-commanders",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/wsh",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:58Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/wsh.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2022-11-17T18:02Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:58Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/wsh.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:58Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          },
+          {
+            "id": "401873061",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873061/rams-cardinals",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 10,
+            "atVs": "@",
+            "gameDate": "2026-11-15T21:05Z",
+            "score": "34-6",
+            "homeTeamId": "22",
+            "awayTeamId": "14",
+            "homeTeamScore": "6",
+            "awayTeamScore": "34",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "opponent": {
+              "id": "22",
+              "uid": "s:20~l:28~t:22",
+              "displayName": "Arizona Cardinals",
+              "abbreviation": "ARI",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/ari/arizona-cardinals",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/ari",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:43Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:43Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:44Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:43Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          },
+          {
+            "id": "401873079",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873079/packers-rams",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 12,
+            "atVs": "vs",
+            "gameDate": "2026-11-26T01:00Z",
+            "score": "26-13",
+            "homeTeamId": "14",
+            "awayTeamId": "9",
+            "homeTeamScore": "26",
+            "awayTeamScore": "13",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "opponent": {
+              "id": "9",
+              "uid": "s:20~l:28~t:9",
+              "displayName": "Green Bay Packers",
+              "abbreviation": "GB",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/gb/green-bay-packers",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/gb",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-10-28T18:22Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/gb.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:49Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:49Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/gb.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:49Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          }
+        ]
+      },
+      {
+        "displayOrder": 1,
+        "team": {
+          "id": "12",
+          "uid": "s:20~l:28~t:12",
+          "displayName": "Kansas City Chiefs",
+          "abbreviation": "KC",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/team/_/name/kc/kansas-city-chiefs",
+              "text": "Clubhouse"
+            },
+            {
+              "href": "https://www.espn.com/nfl/team/schedule/_/name/kc",
+              "text": "Schedule"
+            }
+          ],
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+          "logos": [
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "default"
+              ],
+              "lastUpdated": "2024-06-25T18:51Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/kc.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "dark"
+              ],
+              "lastUpdated": "2024-06-25T18:51Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "scoreboard"
+              ],
+              "lastUpdated": "2024-06-25T18:51Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/kc.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "scoreboard",
+                "dark"
+              ],
+              "lastUpdated": "2024-06-25T18:51Z"
+            }
+          ]
+        },
+        "events": [
+          {
+            "id": "401873033",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873033/chiefs-broncos",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 8,
+            "atVs": "@",
+            "gameDate": "2026-11-01T21:25Z",
+            "score": "28-24",
+            "homeTeamId": "7",
+            "awayTeamId": "12",
+            "homeTeamScore": "28",
+            "awayTeamScore": "24",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "L",
+            "opponent": {
+              "id": "7",
+              "uid": "s:20~l:28~t:7",
+              "displayName": "Denver Broncos",
+              "abbreviation": "DEN",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/den/denver-broncos",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/den",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:48Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/den.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:59Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:48Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/den.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:59Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          },
+          {
+            "id": "401873045",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873045/jets-chiefs",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 9,
+            "atVs": "vs",
+            "gameDate": "2026-11-08T18:00Z",
+            "score": "35-12",
+            "homeTeamId": "12",
+            "awayTeamId": "20",
+            "homeTeamScore": "35",
+            "awayTeamScore": "12",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL",
+            "opponent": {
+              "id": "20",
+              "uid": "s:20~l:28~t:20",
+              "displayName": "New York Jets",
+              "abbreviation": "NYJ",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/nyj/new-york-jets",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/nyj",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:55Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/nyj.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:59Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-07-02T15:08Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/nyj.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-07-02T15:09Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+          },
+          {
+            "id": "401873058",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873058/chiefs-falcons",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 10,
+            "atVs": "@",
+            "gameDate": "2026-11-15T18:00Z",
+            "score": "35-13",
+            "homeTeamId": "1",
+            "awayTeamId": "12",
+            "homeTeamScore": "13",
+            "awayTeamScore": "35",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL",
+            "opponent": {
+              "id": "1",
+              "uid": "s:20~l:28~t:1",
+              "displayName": "Atlanta Falcons",
+              "abbreviation": "ATL",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/atl/atlanta-falcons",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/atl",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:44Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/atl.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:44Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:44Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/atl.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:44Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+          },
+          {
+            "id": "401873067",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873067/cardinals-chiefs",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 11,
+            "atVs": "vs",
+            "gameDate": "2026-11-22T18:00Z",
+            "score": "34-7",
+            "homeTeamId": "12",
+            "awayTeamId": "22",
+            "homeTeamScore": "34",
+            "awayTeamScore": "7",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "W",
+            "opponent": {
+              "id": "22",
+              "uid": "s:20~l:28~t:22",
+              "displayName": "Arizona Cardinals",
+              "abbreviation": "ARI",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/ari/arizona-cardinals",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/ari",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:43Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:43Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:44Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/ari.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:43Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          },
+          {
+            "id": "401873082",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/game/_/gameId/401873082/chiefs-bills",
+                "text": "Gamecast"
+              }
+            ],
+            "week": 12,
+            "atVs": "@",
+            "gameDate": "2026-11-27T01:20Z",
+            "score": "13-10",
+            "homeTeamId": "2",
+            "awayTeamId": "12",
+            "homeTeamScore": "13",
+            "awayTeamScore": "10",
+            "homeAggregateScore": "0",
+            "awayAggregateScore": "0",
+            "homeShootoutScore": "0",
+            "awayShootoutScore": "0",
+            "gameResult": "L",
+            "opponent": {
+              "id": "2",
+              "uid": "s:20~l:28~t:2",
+              "displayName": "Buffalo Bills",
+              "abbreviation": "BUF",
+              "links": [
+                {
+                  "href": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills",
+                  "text": "Clubhouse"
+                },
+                {
+                  "href": "https://www.espn.com/nfl/team/schedule/_/name/buf",
+                  "text": "Schedule"
+                }
+              ],
+              "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:45Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/buf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:45Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:45Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/buf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:45Z"
+                }
+              ]
+            },
+            "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+            "leagueName": "National Football League",
+            "leagueAbbreviation": "NFL"
+          }
+        ]
+      }
+    ]
+  },
+  "jev_full_game_spine": {
+    "schema": "gse_jev_full_game_spine_v2",
+    "model": "~typesafe/jev-latest",
+    "provider": "openrouter",
+    "jev_snaps": 153,
+    "total_events": 164,
+    "drives": 24,
+    "final_score_spine": {
+      "KC": 17,
+      "LA": 21
+    },
+    "team_snaps": {
+      "KC": 83,
+      "LA": 70
+    },
+    "team_pass_rate": {
+      "KC": 0.6528,
+      "LA": 0.7211
+    },
+    "mean_explosive_p": {
+      "KC": 0.0705,
+      "LA": 0.071
+    },
+    "mean_pressure_p": {
+      "KC": 0.25,
+      "LA": 0.25
+    },
+    "avg_latency_ms": 168.3,
+    "total_cost_usd": 0.005415,
+    "snap_log": [
+      {
+        "snap": 1,
+        "qtr": 1,
+        "clock": "15:00",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 2,
+        "qtr": 1,
+        "clock": "14:26",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 3,
+        "qtr": 1,
+        "clock": "13:57",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 5,
+        "yardline_100": 55,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": true,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 4,
+        "qtr": 1,
+        "clock": "13:44",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 44,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 5,
+        "qtr": 1,
+        "clock": "13:13",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 33,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 6,
+        "qtr": 1,
+        "clock": "12:42",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 24,
+        "play_call": "run",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 7,
+        "qtr": 1,
+        "clock": "12:31",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 1,
+        "yardline_100": 24,
+        "play_call": "run",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 8,
+        "qtr": 1,
+        "clock": "11:59",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 13,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "negative_or_sack",
+        "yards": -5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 9,
+        "qtr": 1,
+        "clock": "11:51",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 15,
+        "yardline_100": 18,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "explosive",
+        "yards": 20,
+        "pressure_p": 0.25,
+        "td": true,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 0
+        },
+        "jev": true
+      },
+      {
+        "snap": 10,
+        "qtr": 1,
+        "clock": "11:25",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 11,
+        "qtr": 1,
+        "clock": "10:49",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 2,
+        "yardline_100": 62,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 12,
+        "qtr": 1,
+        "clock": "10:41",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 59,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 13,
+        "qtr": 1,
+        "clock": "10:14",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 48,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 14,
+        "qtr": 1,
+        "clock": "9:52",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 8,
+        "yardline_100": 46,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 15,
+        "qtr": 1,
+        "clock": "9:31",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 7,
+        "yardline_100": 45,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 16,
+        "qtr": 1,
+        "clock": "8:59",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 1,
+        "yardline_100": 39,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 17,
+        "qtr": 1,
+        "clock": "8:49",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 61,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 18,
+        "qtr": 1,
+        "clock": "8:16",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 19,
+        "qtr": 1,
+        "clock": "8:00",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 9,
+        "yardline_100": 49,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 20,
+        "qtr": 1,
+        "clock": "7:29",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 40,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 21,
+        "qtr": 1,
+        "clock": "6:53",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 4,
+        "yardline_100": 34,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 22,
+        "qtr": 1,
+        "clock": "6:15",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 30,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "negative_or_sack",
+        "yards": -7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 23,
+        "qtr": 1,
+        "clock": "5:59",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 17,
+        "yardline_100": 37,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 24,
+        "qtr": 1,
+        "clock": "5:51",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 14,
+        "yardline_100": 34,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "negative_or_sack",
+        "yards": -6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 25,
+        "qtr": 1,
+        "clock": "5:31",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 20,
+        "yardline_100": 40,
+        "play": "PUNT",
+        "net": 45,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": false
+      },
+      {
+        "snap": 26,
+        "qtr": 1,
+        "clock": "5:23",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 90,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 27,
+        "qtr": 1,
+        "clock": "4:47",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 80,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 28,
+        "qtr": 1,
+        "clock": "4:24",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 80,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 29,
+        "qtr": 1,
+        "clock": "4:03",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 10,
+        "yardline_100": 80,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 30,
+        "qtr": 1,
+        "clock": "3:46",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 13,
+        "yardline_100": 83,
+        "play": "PUNT",
+        "net": 45,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": false
+      },
+      {
+        "snap": 31,
+        "qtr": 1,
+        "clock": "3:38",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 62,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 32,
+        "qtr": 1,
+        "clock": "3:19",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 62,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 33,
+        "qtr": 1,
+        "clock": "2:56",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 15,
+        "yardline_100": 67,
+        "play_call": "intermediate_deep",
+        "def_shell": "man_blitz",
+        "outcome": "negative_or_sack",
+        "yards": -7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 34,
+        "qtr": 1,
+        "clock": "2:43",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 22,
+        "yardline_100": 74,
+        "play": "PUNT",
+        "net": 46,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": false
+      },
+      {
+        "snap": 35,
+        "qtr": 1,
+        "clock": "2:35",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 72,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 36,
+        "qtr": 1,
+        "clock": "2:03",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 68,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 37,
+        "qtr": 1,
+        "clock": "1:35",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 38,
+        "qtr": 1,
+        "clock": "1:12",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 39,
+        "qtr": 1,
+        "clock": "1:04",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 40,
+        "qtr": 1,
+        "clock": "0:28",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 4,
+        "yardline_100": 54,
+        "play": "PUNT",
+        "net": 41,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": false
+      },
+      {
+        "snap": 41,
+        "qtr": 1,
+        "clock": "0:20",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 87,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 42,
+        "qtr": 2,
+        "clock": "15:00",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 87,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 43,
+        "qtr": 2,
+        "clock": "14:41",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 8,
+        "yardline_100": 85,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 44,
+        "qtr": 2,
+        "clock": "14:11",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 75,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 45,
+        "qtr": 2,
+        "clock": "13:49",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 9,
+        "yardline_100": 74,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 46,
+        "qtr": 2,
+        "clock": "13:21",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 3,
+        "yardline_100": 68,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 47,
+        "qtr": 2,
+        "clock": "12:58",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 3,
+        "yardline_100": 68,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 48,
+        "qtr": 2,
+        "clock": "12:44",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 32,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": true,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 49,
+        "qtr": 2,
+        "clock": "12:25",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 66,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 50,
+        "qtr": 2,
+        "clock": "11:58",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 57,
+        "play_call": "run",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 51,
+        "qtr": 2,
+        "clock": "11:38",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 1,
+        "yardline_100": 57,
+        "play_call": "run",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 52,
+        "qtr": 2,
+        "clock": "11:19",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 1,
+        "yardline_100": 57,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 23,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 53,
+        "qtr": 2,
+        "clock": "10:44",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 34,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 54,
+        "qtr": 2,
+        "clock": "10:08",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 23,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 55,
+        "qtr": 2,
+        "clock": "9:42",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 12,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 56,
+        "qtr": 2,
+        "clock": "9:22",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 12,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 57,
+        "qtr": 2,
+        "clock": "8:46",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 3,
+        "yardline_100": 5,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 58,
+        "qtr": 2,
+        "clock": "8:17",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "play_call": "run",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": true,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 7
+        },
+        "jev": true
+      },
+      {
+        "snap": 59,
+        "qtr": 2,
+        "clock": "7:42",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 60,
+        "qtr": 2,
+        "clock": "7:33",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 61,
+        "qtr": 2,
+        "clock": "7:15",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 62,
+        "qtr": 2,
+        "clock": "6:41",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 5,
+        "yardline_100": 65,
+        "play": "PUNT",
+        "net": 40,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": false
+      },
+      {
+        "snap": 63,
+        "qtr": 2,
+        "clock": "6:33",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 75,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 64,
+        "qtr": 2,
+        "clock": "6:03",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 2,
+        "yardline_100": 67,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 65,
+        "qtr": 2,
+        "clock": "5:50",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 2,
+        "yardline_100": 67,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 66,
+        "qtr": 2,
+        "clock": "5:19",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 62,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 67,
+        "qtr": 2,
+        "clock": "5:02",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 62,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 68,
+        "qtr": 2,
+        "clock": "4:47",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 10,
+        "yardline_100": 62,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 69,
+        "qtr": 2,
+        "clock": "4:12",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 4,
+        "yardline_100": 56,
+        "play": "PUNT",
+        "net": 42,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": false
+      },
+      {
+        "snap": 70,
+        "qtr": 2,
+        "clock": "4:04",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 86,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 71,
+        "qtr": 2,
+        "clock": "3:31",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 77,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 21,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 72,
+        "qtr": 2,
+        "clock": "3:01",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 56,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 73,
+        "qtr": 2,
+        "clock": "2:31",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 3,
+        "yardline_100": 49,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 74,
+        "qtr": 2,
+        "clock": "2:05",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 39,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 75,
+        "qtr": 2,
+        "clock": "1:34",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 30,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 76,
+        "qtr": 2,
+        "clock": "1:22",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 27,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 77,
+        "qtr": 2,
+        "clock": "1:15",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 27,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 20,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 78,
+        "qtr": 2,
+        "clock": "1:04",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 7,
+        "yardline_100": 7,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 79,
+        "qtr": 2,
+        "clock": "0:50",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 3,
+        "yardline_100": 3,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": true,
+        "turnover": false,
+        "score": {
+          "KC": 0,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 80,
+        "qtr": 2,
+        "clock": "0:40",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 81,
+        "qtr": 2,
+        "clock": "0:29",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 82,
+        "qtr": 2,
+        "clock": "0:14",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 9,
+        "yardline_100": 69,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 83,
+        "qtr": 2,
+        "clock": "0:04",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 9,
+        "yardline_100": 69,
+        "play": "PUNT",
+        "net": 47,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": false
+      },
+      {
+        "snap": 84,
+        "qtr": 3,
+        "clock": "15:00",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 78,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 27,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 85,
+        "qtr": 3,
+        "clock": "14:26",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 51,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 86,
+        "qtr": 3,
+        "clock": "14:11",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 9,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 16,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 87,
+        "qtr": 3,
+        "clock": "13:38",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 34,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 88,
+        "qtr": 3,
+        "clock": "13:30",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 13,
+        "yardline_100": 37,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 89,
+        "qtr": 3,
+        "clock": "12:53",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 6,
+        "yardline_100": 30,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 90,
+        "qtr": 3,
+        "clock": "12:20",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 21,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 91,
+        "qtr": 3,
+        "clock": "11:49",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 12,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 92,
+        "qtr": 3,
+        "clock": "11:32",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 9,
+        "yardline_100": 9,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 93,
+        "qtr": 3,
+        "clock": "11:12",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 7,
+        "yardline_100": 7,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 94,
+        "qtr": 3,
+        "clock": "10:36",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 3,
+        "yardline_100": 3,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 24,
+        "pressure_p": 0.25,
+        "td": true,
+        "turnover": false,
+        "score": {
+          "KC": 7,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 95,
+        "qtr": 3,
+        "clock": "10:10",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "negative_or_sack",
+        "yards": -3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 96,
+        "qtr": 3,
+        "clock": "9:59",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 13,
+        "yardline_100": 73,
+        "play_call": "intermediate_deep",
+        "def_shell": "man_blitz",
+        "outcome": "explosive",
+        "yards": 23,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 97,
+        "qtr": 3,
+        "clock": "9:30",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 98,
+        "qtr": 3,
+        "clock": "9:02",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 40,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 99,
+        "qtr": 3,
+        "clock": "8:30",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 36,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 100,
+        "qtr": 3,
+        "clock": "8:03",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 25,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "negative_or_sack",
+        "yards": -6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 101,
+        "qtr": 3,
+        "clock": "7:53",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 16,
+        "yardline_100": 31,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "explosive",
+        "yards": 14,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 102,
+        "qtr": 3,
+        "clock": "7:21",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 2,
+        "yardline_100": 17,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 103,
+        "qtr": 3,
+        "clock": "6:50",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 10,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 104,
+        "qtr": 3,
+        "clock": "6:12",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 6,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": true,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 14
+        },
+        "jev": true
+      },
+      {
+        "snap": 105,
+        "qtr": 3,
+        "clock": "5:44",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 20,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 106,
+        "qtr": 3,
+        "clock": "5:06",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 107,
+        "qtr": 3,
+        "clock": "4:37",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 4,
+        "yardline_100": 44,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 108,
+        "qtr": 3,
+        "clock": "4:27",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 3,
+        "yardline_100": 43,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 14,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 109,
+        "qtr": 3,
+        "clock": "3:59",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 29,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": true,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 110,
+        "qtr": 3,
+        "clock": "3:45",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 68,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 111,
+        "qtr": 3,
+        "clock": "3:19",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 3,
+        "yardline_100": 61,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 112,
+        "qtr": 3,
+        "clock": "2:53",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 56,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 113,
+        "qtr": 3,
+        "clock": "2:26",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 2,
+        "yardline_100": 48,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 114,
+        "qtr": 3,
+        "clock": "1:59",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 39,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 115,
+        "qtr": 3,
+        "clock": "1:28",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 3,
+        "yardline_100": 32,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 116,
+        "qtr": 3,
+        "clock": "1:05",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 3,
+        "yardline_100": 32,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 117,
+        "qtr": 3,
+        "clock": "0:55",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 3,
+        "yardline_100": 32,
+        "play": "FG_ATTEMPT",
+        "made": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": false
+      },
+      {
+        "snap": 118,
+        "qtr": 3,
+        "clock": "0:49",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 119,
+        "qtr": 3,
+        "clock": "0:22",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 2,
+        "yardline_100": 62,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 120,
+        "qtr": 3,
+        "clock": "0:11",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 2,
+        "yardline_100": 62,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 121,
+        "qtr": 4,
+        "clock": "15:00",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 122,
+        "qtr": 4,
+        "clock": "14:32",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 56,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 123,
+        "qtr": 4,
+        "clock": "14:06",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 124,
+        "qtr": 4,
+        "clock": "13:39",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 46,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 125,
+        "qtr": 4,
+        "clock": "13:21",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 4,
+        "yardline_100": 44,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 126,
+        "qtr": 4,
+        "clock": "12:49",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 40,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "explosive",
+        "yards": 25,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 127,
+        "qtr": 4,
+        "clock": "12:17",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 15,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 128,
+        "qtr": 4,
+        "clock": "12:10",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 15,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 129,
+        "qtr": 4,
+        "clock": "11:39",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 6,
+        "yardline_100": 11,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 14,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 130,
+        "qtr": 4,
+        "clock": "11:27",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 5,
+        "yardline_100": 10,
+        "play": "FG_ATTEMPT",
+        "made": true,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": false
+      },
+      {
+        "snap": 131,
+        "qtr": 4,
+        "clock": "11:21",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 70,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 132,
+        "qtr": 4,
+        "clock": "10:45",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 133,
+        "qtr": 4,
+        "clock": "10:18",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 49,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 134,
+        "qtr": 4,
+        "clock": "10:09",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 49,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 135,
+        "qtr": 4,
+        "clock": "10:02",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 10,
+        "yardline_100": 49,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 136,
+        "qtr": 4,
+        "clock": "9:25",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 6,
+        "yardline_100": 45,
+        "play": "PUNT",
+        "net": 42,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": false
+      },
+      {
+        "snap": 137,
+        "qtr": 4,
+        "clock": "9:17",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 90,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 138,
+        "qtr": 4,
+        "clock": "8:57",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 90,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 139,
+        "qtr": 4,
+        "clock": "8:21",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 79,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 140,
+        "qtr": 4,
+        "clock": "7:49",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 70,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 10,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 141,
+        "qtr": 4,
+        "clock": "7:14",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 60,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 8,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 142,
+        "qtr": 4,
+        "clock": "6:48",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 2,
+        "yardline_100": 52,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 143,
+        "qtr": 4,
+        "clock": "6:38",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 2,
+        "yardline_100": 52,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 144,
+        "qtr": 4,
+        "clock": "6:29",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 145,
+        "qtr": 4,
+        "clock": "5:51",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 46,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 146,
+        "qtr": 4,
+        "clock": "5:36",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 6,
+        "yardline_100": 46,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 147,
+        "qtr": 4,
+        "clock": "5:13",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 6,
+        "yardline_100": 46,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 148,
+        "qtr": 4,
+        "clock": "4:50",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 54,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 149,
+        "qtr": 4,
+        "clock": "4:41",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 10,
+        "yardline_100": 54,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 150,
+        "qtr": 4,
+        "clock": "4:24",
+        "poss": "LA",
+        "down": 3,
+        "ydstogo": 10,
+        "yardline_100": 54,
+        "play_call": "quick_pass",
+        "def_shell": "man_blitz",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 151,
+        "qtr": 4,
+        "clock": "4:06",
+        "poss": "LA",
+        "down": 4,
+        "ydstogo": 9,
+        "yardline_100": 53,
+        "play": "PUNT",
+        "net": 42,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": false
+      },
+      {
+        "snap": 152,
+        "qtr": 4,
+        "clock": "3:58",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 89,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 11,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 153,
+        "qtr": 4,
+        "clock": "3:24",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 78,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 5,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 154,
+        "qtr": 4,
+        "clock": "2:52",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 5,
+        "yardline_100": 73,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 155,
+        "qtr": 4,
+        "clock": "2:20",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 1,
+        "yardline_100": 69,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 0,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 156,
+        "qtr": 4,
+        "clock": "2:09",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 1,
+        "yardline_100": 69,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 157,
+        "qtr": 4,
+        "clock": "1:49",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 66,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 9,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 158,
+        "qtr": 4,
+        "clock": "1:33",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 1,
+        "yardline_100": 57,
+        "play_call": "run",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 7,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 159,
+        "qtr": 4,
+        "clock": "1:21",
+        "poss": "KC",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 50,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 160,
+        "qtr": 4,
+        "clock": "1:00",
+        "poss": "KC",
+        "down": 2,
+        "ydstogo": 6,
+        "yardline_100": 46,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "negative_or_sack",
+        "yards": -3,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 161,
+        "qtr": 4,
+        "clock": "0:44",
+        "poss": "KC",
+        "down": 3,
+        "ydstogo": 9,
+        "yardline_100": 49,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 6,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 162,
+        "qtr": 4,
+        "clock": "0:31",
+        "poss": "KC",
+        "down": 4,
+        "ydstogo": 3,
+        "yardline_100": 43,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 1,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 163,
+        "qtr": 4,
+        "clock": "0:25",
+        "poss": "LA",
+        "down": 1,
+        "ydstogo": 10,
+        "yardline_100": 58,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "short_or_inc",
+        "yards": 2,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      },
+      {
+        "snap": 164,
+        "qtr": 4,
+        "clock": "0:06",
+        "poss": "LA",
+        "down": 2,
+        "ydstogo": 8,
+        "yardline_100": 56,
+        "play_call": "quick_pass",
+        "def_shell": "two_high_zone",
+        "outcome": "chain_mover",
+        "yards": 4,
+        "pressure_p": 0.25,
+        "td": false,
+        "turnover": false,
+        "score": {
+          "KC": 17,
+          "LA": 21
+        },
+        "jev": true
+      }
+    ]
+  },
+  "monte_carlo_10k": {
+    "n_worlds": 10000,
+    "weight_sum": 1.0,
+    "kc_win_prob": 0.5572,
+    "la_win_prob": 0.4037,
+    "push_prob": 0.0391,
+    "kc_pts_mean": 19.92,
+    "la_pts_mean": 18.11,
+    "total_pts_mean": 38.03,
+    "margin_mean_kc_minus_la": 1.81,
+    "player_summary": {
+      "Patrick Mahomes_pass_yds_p50": 250.9,
+      "Matthew Stafford_pass_yds_p50": 251.8,
+      "Travis Kelce_rec_yds_p50": 55.2,
+      "Kyren Williams_rush_yds_p50": 60.6,
+      "Konata Mumpfield_rec_yds_p50": 54.6
+    }
+  },
+  "stage5_books_last": {
+    "stage": "STAGE_5_BOOKS_LAST_PRICE_CHECK_ONLY",
+    "fetched_at_utc": "2026-12-03T04:31:27Z",
+    "dk_game_lines": {
+      "details": "KC -1.5",
+      "overUnder": 42.5,
+      "away_ml": -121,
+      "home_ml": 102
+    },
+    "total_prop_items_scanned": 1915,
+    "pages_scanned": 20,
+    "distinct_market_types_count": 77,
+    "market_type_counts": {
+      "1st Half Moneyline": 2,
+      "1st Half Spread": 2,
+      "1st Half Total": 2,
+      "1st Half Total Passing Yards": 4,
+      "1st Half Total Receiving Yards": 20,
+      "1st Half Total Rushing Yards": 8,
+      "1st Half Touchdown Scorer": 28,
+      "1st Quarter Moneyline": 2,
+      "1st Quarter Spread": 2,
+      "1st Quarter Total": 2,
+      "1st Quarter Total Passing Yards": 4,
+      "1st Quarter Total Receiving Yards": 24,
+      "1st Quarter Total Rushing Yards": 12,
+      "1st Quarter Touchdown Scorer": 28,
+      "2nd Quarter Moneyline": 2,
+      "2nd Quarter Spread": 2,
+      "2nd Quarter Total": 2,
+      "3rd Quarter Moneyline": 2,
+      "3rd Quarter Spread": 2,
+      "3rd Quarter Total": 2,
+      "4th Quarter Moneyline": 2,
+      "4th Quarter Spread": 2,
+      "4th Quarter Total": 2,
+      "Anytime Touchdown Scorer": 28,
+      "Assists Milestones (Football)": 60,
+      "Field Goals Made Milestones": 4,
+      "First Team Touchdown Scorer": 30,
+      "First Touchdown Scorer": 29,
+      "Interceptions Thrown Milestones": 4,
+      "Kicking Points Milestones": 5,
+      "Last Touchdown Scorer": 29,
+      "Longest Passing Completion (incl. overtime)": 4,
+      "Longest Reception (incl. overtime)": 29,
+      "Longest Rush (incl. overtime)": 12,
+      "Passing + Rushing Yards Milestones": 55,
+      "Passing Attempts Milestones": 24,
+      "Passing Completions Milestones": 18,
+      "Passing Touchdown Milestones": 8,
+      "Passing Yards Milestones": 53,
+      "Passing Yards Milestones - 1st Half": 58,
+      "Passing Yards Milestones - 1st Quarter": 43,
+      "Player to score 2 or more touchdowns": 28,
+      "Player to score 3 or more touchdowns": 18,
+      "Receiving Yards Milestones": 206,
+      "Receiving Yards Milestones - 1st Half": 93,
+      "Receiving Yards Milestones - 1st Quarter": 82,
+      "Receptions Milestones": 102,
+      "Rushing + Receiving Yards Milestones": 61,
+      "Rushing Attempts Milestones": 36,
+      "Rushing Yards Milestones": 73,
+      "Rushing Yards Milestones - 1st Half": 45,
+      "Rushing Yards Milestones - 1st Quarter": 39,
+      "Sacks Milestones": 18,
+      "Tackles + Assists Milestones": 106,
+      "Tackles Milestones": 57,
+      "Team 1st Half Total Points": 4,
+      "Team Total Points": 84,
+      "Team Total Touchdowns": 4,
+      "Total Assists (incl. overtime)": 24,
+      "Total Carries (incl. overtime)": 10,
+      "Total Extra Points Made (incl. overtime)": 2,
+      "Total Field Goals Made (incl. overtime)": 2,
+      "Total Kicking Points (incl. overtime)": 2,
+      "Total Pass Completions (incl. overtime)": 4,
+      "Total Passing Attempts (incl. overtime)": 4,
+      "Total Passing Interceptions (incl. overtime)": 4,
+      "Total Passing Plus Rushing Yards (incl. overtime)": 4,
+      "Total Passing Touchdowns (incl. overtime)": 4,
+      "Total Passing Yards (incl. overtime)": 4,
+      "Total Receiving Yards (incl. overtime)": 34,
+      "Total Receptions (incl. overtime)": 34,
+      "Total Rushing Plus Receiving Yards (incl. overtime)": 8,
+      "Total Rushing Yards (incl. overtime)": 12,
+      "Total Sacks (incl. overtime)": 6,
+      "Total Tackles (incl. overtime)": 24,
+      "Total Tackles Plus Assists (incl. overtime)": 24,
+      "Will There Be Overtime?": 2
+    },
+    "main_market_evaluations": [
+      {
+        "market": "KC Moneyline",
+        "dk_price": -121,
+        "fair_market_prob": 0.5252,
+        "model_prob": 0.5572,
+        "edge": 0.032,
+        "decision": "PASS",
+        "publishAllowed": false,
+        "reason": "Class B Conjunction Gate: edge < 0.035 or solo Thursday pre-inactives variance guard"
+      },
+      {
+        "market": "Total 42.5",
+        "dk_details": "KC -1.5",
+        "model_total_mean": 38.03,
+        "model_over_prob": 0.3015,
+        "model_under_prob": 0.6985,
+        "decision": "PASS",
+        "publishAllowed": false,
+        "reason": "Fail-closed hold until final inactive check & full Class B verification"
+      }
+    ],
+    "prop_evaluations_sample": [
+      {
+        "athlete": "Matthew Stafford",
+        "market": "Total Passing Yards (incl. overtime)",
+        "dk_line": 215.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.7944,
+        "model_under_prob": 0.2056,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "market": "Total Passing Yards (incl. overtime)",
+        "dk_line": 215.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.7944,
+        "model_under_prob": 0.2056,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Patrick Mahomes",
+        "market": "Total Passing Yards (incl. overtime)",
+        "dk_line": 242.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.5778,
+        "model_under_prob": 0.4222,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Patrick Mahomes",
+        "market": "Total Passing Yards (incl. overtime)",
+        "dk_line": 242.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.5778,
+        "model_under_prob": 0.4222,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "market": "Total Passing Touchdowns (incl. overtime)",
+        "dk_line": 1.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.4515,
+        "model_under_prob": 0.5485,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "market": "Total Passing Touchdowns (incl. overtime)",
+        "dk_line": 1.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.4515,
+        "model_under_prob": 0.5485,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Patrick Mahomes",
+        "market": "Total Passing Touchdowns (incl. overtime)",
+        "dk_line": 1.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.4784,
+        "model_under_prob": 0.5216,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Patrick Mahomes",
+        "market": "Total Passing Touchdowns (incl. overtime)",
+        "dk_line": 1.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.4784,
+        "model_under_prob": 0.5216,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Kyren Williams",
+        "market": "Total Rushing Yards (incl. overtime)",
+        "dk_line": 39.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.838,
+        "model_under_prob": 0.162,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Kyren Williams",
+        "market": "Total Rushing Yards (incl. overtime)",
+        "dk_line": 39.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.838,
+        "model_under_prob": 0.162,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Travis Kelce",
+        "market": "Total Receiving Yards (incl. overtime)",
+        "dk_line": 47.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.6252,
+        "model_under_prob": 0.3748,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Travis Kelce",
+        "market": "Total Receiving Yards (incl. overtime)",
+        "dk_line": 47.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.6252,
+        "model_under_prob": 0.3748,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Konata Mumpfield",
+        "market": "Total Receiving Yards (incl. overtime)",
+        "dk_line": 42.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.7008,
+        "model_under_prob": 0.2992,
+        "decision": "PASS",
+        "publishAllowed": false
+      },
+      {
+        "athlete": "Konata Mumpfield",
+        "market": "Total Receiving Yards (incl. overtime)",
+        "dk_line": 42.5,
+        "dk_over_odds": null,
+        "model_over_prob": 0.7008,
+        "model_under_prob": 0.2992,
+        "decision": "PASS",
+        "publishAllowed": false
+      }
+    ]
+  }
+}

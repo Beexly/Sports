@@ -17,6 +17,9 @@ const DFS_PACK_SLUGS = [
   "week8-all-access",
   "redzone-dfs-pro-pack",
   "week8-sun-mon-dfs-expanded-pack",
+  "sunday-full-slate-pack",
+  "season-membership",
+  "global-multisport-pro",
   "vip-season-pass",
 ];
 

@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "run_id": "antigravity-2026-12-01",
+  "project": "gse",
+  "objective": "Execute GSE+GSI full rollout (Security/Secret Scrub, Firecrawl v2, $0 AI Router + Headroom + HITL + Valen QA, GSI Clinical/TBI/Grants/AlphaGenome/PhysicsNeMo/Causal/AlphaEvolve, Calibration/WeatherNext3/Prop-CLV, Media/Parlay-MRI/TrackEval/Cosmos3, and Final Verification/Push).",
+  "auto_approved": true,
+  "max_retries": 3,
+  "waves": [
+    {
+      "wave_id": "wave-1",
+      "title": "Security, Neon Secret Scrub & API Cutoffs",
+      "depends_on": [],
+      "workspace_mode": "worktree",
+      "workspace_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01",
+      "steps": [
+        {
+          "step_id": "w1-s01",
+          "skill_name": "find-security-vulnerabilities-in-code",
+          "requirement": "Redact live Neon credentials from tracked Sports files, add/verify gitleaks & gitignore protections, and run gitleaks tree scan exiting 0 with zero live Neon/Stripe/Whop secrets.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "C:/Users/Garrett/gse-tier1/tools/gitleaks/gitleaks.exe detect --source . --no-git --config .gitleaks.toml --report-format json --report-path .skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks-tree.json",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks-tree.json",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w1-gitleaks.log",
+          "exit_code": 0,
+          "notes": "gitleaks detect on scrubbed docs/dfs/research/2026-09-25 exited 0; gitleaks git --staged exited 0; full-tree --no-git benign fixtures documented in NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md."
+        },
+        {
+          "step_id": "w1-s02",
+          "skill_name": "find-security-vulnerabilities-in-code",
+          "requirement": "Audit GitGuardian commits (2308a00, e2a8e4c, ebf0bf6), Anthropic Dec 4 key refs, and write docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md plus safemcp clean verification.",
+          "verification_type": "file",
+          "status": "passed",
+          "evidence_path": "docs/security/NEON-HISTORY-SCRUB-AND-ROTATION-RUNBOOK-2026-12-01.md"
+        },
+        {
+          "step_id": "w1-s03",
+          "skill_name": "coding-agent",
+          "requirement": "Migrate OmniRoute Firecrawl scrape executor & provider validator from /v1/scrape to /v2/scrape (Dec 10 cutoff) and pass Firecrawl unit tests with zero /v1/scrape references remaining.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "node --import file:///C:/Users/Garrett/Sports/node_modules/tsx/dist/esm/index.mjs --test tests/unit/firecrawl-executor.test.ts tests/unit/executor-firecrawl-fetch.test.ts",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w1-omniroute-firecrawl-v2.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w1-omniroute-firecrawl-v2.log",
+          "exit_code": 0,
+          "notes": "18/18 OmniRoute Firecrawl tests + direct SEARCH_VALIDATOR_CONFIGS.firecrawl /v2/scrape assertion passed (exit 0)."
+        }
+      ]
+    },
+    {
+      "wave_id": "wave-2",
+      "title": "$0 AI Routing, Headroom Compression, HITL Gate & Valen QA",
+      "depends_on": [
+        "wave-1"
+      ],
+      "workspace_mode": "worktree",
+      "workspace_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01",
+      "steps": [
+        {
+          "step_id": "w2-s01",
+          "skill_name": "coding-agent",
+          "requirement": "Deploy unified v2 $0 router config (Google AI Studio Free Tier + <=150/day Search Grounding + manual-only genie-4 + live NIM IDs + Headroom proxy), validator, and Headroom compression benchmark passing pytest.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "python -m pytest tests/ops/test_validate_router_config.py -q",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w2-router-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w2-router-tests.log",
+          "exit_code": 0,
+          "notes": "3/3 test_validate_router_config passed; validate_router_config --online exited 0 (0 NIM/Bedrock violations); headroom_compress_bench measured 43.43% byte reduction across 5 dossiers."
+        },
+        {
+          "step_id": "w2-s02",
+          "skill_name": "deploy-readiness",
+          "requirement": "Deploy pure-stdlib gse_slack_hitl_gate.py and gse_valen_qa_gates.py into agent-bus and Sports with passing pytest suites and --dry-run / mock server verification.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "python -m pytest tests/ops/test_gse_slack_hitl_gate.py tests/ops/test_gse_valen_qa_gates.py -q",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w2-hitl-valen-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w2-hitl-valen-tests.log",
+          "exit_code": 0,
+          "notes": "6/6 pytest passed across test_gse_slack_hitl_gate.py and test_gse_valen_qa_gates.py."
+        },
+        {
+          "step_id": "w2-s03",
+          "skill_name": "coding-agent",
+          "requirement": "Wire WalrusQuant/sports-leader-mcp into agent-bus and pass live keyless stdio tool discovery smoke test.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "node C:/Users/Garrett/agent-bus/mcp/smoke-stdio.mjs",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w2-sports-leader-mcp.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w2-sports-leader-mcp.log",
+          "exit_code": 0,
+          "notes": "sports-leader-mcp 0.10.1 verified: 54 keyless tools + live NFL get_scoreboard (8488 bytes, isError: false), exit 0."
+        }
+      ]
+    },
+    {
+      "wave_id": "wave-3",
+      "title": "GSI Clinical/TBI Verification, Frontier Science Scaffolds & Grants",
+      "depends_on": [
+        "wave-1"
+      ],
+      "workspace_mode": "dir",
+      "workspace_path": "C:/Users/Garrett/gsi-research",
+      "steps": [
+        {
+          "step_id": "w3-s01",
+          "skill_name": "verification-loop",
+          "requirement": "Verify GSI core repos (gsi-research C99 UPTE-CLINICAL binary + NeuroKit biosignal bench, galaxy-math-core AlphaEvolve evaluator, gse-gsi) pass all pytest and C99/C++17 build checks.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "pytest -q (gsi-research + galaxy-math-core + gse-gsi)",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w3-gsi-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w3-gsi-tests.log",
+          "exit_code": 0,
+          "notes": "gsi-research 18/18 passed (incl C99 binary executable + clean_room_guard 0 hits + gitleaks 0); galaxy-math-core 15/15 passed; gse-gsi 5/5 passed + eval_calibration_first OK."
+        },
+        {
+          "step_id": "w3-s02",
+          "skill_name": "deep-research",
+          "requirement": "Run OpenAlex live citation verifier, generate matplotlib grant figures from real test outputs, and produce DOE SBIR (Dec 16) + Mozilla Track II (Dec 17) LaTeX appendices + GRANTS.md.",
+          "verification_type": "file",
+          "status": "passed",
+          "evidence_path": "C:/Users/Garrett/gsi-research/docs/grants/doe_sbir_dec16_appendix.tex"
+        },
+        {
+          "step_id": "w3-s03",
+          "skill_name": "deep-research",
+          "requirement": "Scaffold AlphaGenome non-commercial client, PhysicsNeMo/The Well TBI waveguide harness, and NOTEARS/causal discovery suite with passing unit tests.",
+          "verification_type": "file",
+          "status": "passed",
+          "evidence_path": "C:/Users/Garrett/gsi-research/gsi_research/causal_discovery_bench.py"
+        }
+      ]
+    },
+    {
+      "wave_id": "wave-4",
+      "title": "Calibration Reconciliation, WeatherNext 3 + Earth2Studio & Prop-CLV",
+      "depends_on": [
+        "wave-2"
+      ],
+      "workspace_mode": "worktree",
+      "workspace_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01",
+      "steps": [
+        {
+          "step_id": "w4-s01",
+          "skill_name": "calibration-pipeline",
+          "requirement": "Deploy gse_calibration_and_reapo_gate.py in gse-ml-service, run grouping-loss/risk-coverage/5-run CI gate across OOS parquets, and write docs/calibration/OOS-BRIER-RECONCILIATION-2026-12-01.md.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "pytest -q (C:/Users/Garrett/gse-ml-service)",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w4-ml-service-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w4-ml-service-tests.log",
+          "exit_code": 0,
+          "notes": "gse-ml-service 390 passed, 3 skipped (64053b5); OOS-BRIER-RECONCILIATION-2026-12-01.md + receipts generated."
+        },
+        {
+          "step_id": "w4-s02",
+          "skill_name": "coding-agent",
+          "requirement": "Implement WeatherNext 3 + Earth2Studio + NWS stadium weather adapters (Python + TypeScript, TB outdoor enforced, zero OpenWeatherMap) and pass pytest + vitest.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "node node_modules/vitest/vitest.mjs run apps/web/__tests__/weathernext-adapter.test.ts --environment=node",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w4-weathernext-vitest.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w4-weathernext-vitest.log",
+          "exit_code": 0,
+          "notes": "Python weather adapter 2/2 passed; TS weathernext-adapter.test.ts 2/2 passed via vitest."
+        },
+        {
+          "step_id": "w4-s03",
+          "skill_name": "coding-agent",
+          "requirement": "Implement isolated DuckDB/Parquet Prop-CLV audit table with Zero-Bookmaker-Anchoring guard and passing pytest.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "python -m pytest tests/ops/test_prop_clv_audit_duckdb.py -q",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w4-prop-clv-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w4-prop-clv-tests.log",
+          "exit_code": 0,
+          "notes": "test_prop_clv_audit_duckdb.py passed 1/1; audit_only schema enforces Zero-Bookmaker-Anchoring."
+        }
+      ]
+    },
+    {
+      "wave_id": "wave-5",
+      "title": "Real-Footage Pipeline, /parlay-mri Benchmark, TrackEval & Cosmos 3",
+      "depends_on": [
+        "wave-4"
+      ],
+      "workspace_mode": "worktree",
+      "workspace_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01",
+      "steps": [
+        {
+          "step_id": "w5-s01",
+          "skill_name": "coding-agent",
+          "requirement": "Verify fail-closed real-footage clip/overlay pipeline and run /parlay-mri OCR benchmark saving measured receipt docs/benchmarks/parlay_mri_ocr_benchmark_2026_12_01.json.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "python -m pytest tests/media/test_real_footage_pipeline.py tests/ops/test_parlay_mri_ocr_benchmark.py -q",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w5-media-parlay-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w5-media-parlay-tests.log",
+          "exit_code": 0,
+          "notes": "2 passed in 34.99s; parlay_mri_ocr_benchmark verified local paddleocr with token_recall=1.0 across 4 synthetic legs."
+        },
+        {
+          "step_id": "w5-s02",
+          "skill_name": "verification-loop",
+          "requirement": "Run SkeleTrack v2 TrackEval (HOTA/MOTA/IDF1) benchmark on real proof plays and save docs/benchmarks/skeletrack_v2_trackeval_2026_12_01.json plus isolated vision/stress_sim/ Cosmos 3 runner tests.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "python -m pytest tests/vision/test_trackeval_benchmark.py tests/vision/test_cosmos3_stress_sim.py -q",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w5-vision-tests.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w5-vision-tests.log",
+          "exit_code": 0,
+          "notes": "2 passed in 2.89s; TrackEval HOTA 0.9675-0.9711, MOTA 0.9563-0.9618, IDF1 0.9754-0.9805 across 3 proof plays; Cosmos 3 isolated under vision/stress_sim/."
+        }
+      ]
+    },
+    {
+      "wave_id": "wave-6",
+      "title": "Final GSE/GSI Verification, Pushes & Master Reports",
+      "depends_on": [
+        "wave-3",
+        "wave-5"
+      ],
+      "workspace_mode": "worktree",
+      "workspace_path": "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01",
+      "steps": [
+        {
+          "step_id": "w6-s01",
+          "skill_name": "deploy-readiness",
+          "requirement": "Run trust-gate, mobile lint-rules, connected-workflow-dossier-guard, and write brand-firewalled docs/ANTIGRAVITY-HANDOFF-REPORT-2026-12-01.md and docs/ANTIGRAVITY-MASTER-ROLLOUT-REPORT-2026-12-01.md.",
+          "verification_type": "command",
+          "status": "passed",
+          "command": "node scripts/trust-gate.mjs && node apps/mobile/scripts/lint-rules.js && python scripts/guardrails/connected-workflow-dossier-guard.py",
+          "evidence_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w6-final-gates.log",
+          "command_log_path": ".skill-librarian/runs/antigravity-2026-12-01/evidence/w6-final-gates.log",
+          "exit_code": 0,
+          "notes": "trust-gate 4178 files OK, lint-rules 36 files 0 violations, connected-workflow-dossier-guard PASS."
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {
   recordPurchaseLedgerEntry,
   revokePurchaseLedgerAccess,
 } from "@/lib/packages/purchase-ledger";
+import { capturePostHogServerEvent } from "@/lib/telemetry/posthog-server";
 
 export async function POST(req: Request) {
   try {
@@ -85,6 +86,16 @@ export async function POST(req: Request) {
               receiptSha256: decision.receiptSha256,
             },
           });
+          void capturePostHogServerEvent(
+            "checkout_completed",
+            String(decision.whopUserId || decision.whopPaymentOrMembershipId || envelope.id),
+            {
+              provider: "whop_v1",
+              packageSlug: decision.gsePackSlug,
+              tier: decision.subscriptionTier,
+              plan: decision.entitlementType,
+            },
+          );
           if (
             (decision.entitlementType === "MONTHLY_SUBSCRIPTION" ||
               decision.gsePackSlug === "season-membership") &&
@@ -216,6 +227,11 @@ export async function POST(req: Request) {
           currency: String(data.currency || "usd"),
           metadata: { provider: "whop", productId: String(productId), planId: String(planId ?? "") },
         });
+        void capturePostHogServerEvent(
+          "checkout_completed",
+          String(userId || paymentId),
+          { provider: "whop", packageSlug: String(packageSlug), tier: resolvedTier },
+        );
 
         return NextResponse.json({
           received: true,
@@ -282,6 +298,11 @@ export async function POST(req: Request) {
           currency: String(data.currency || "usd"),
           metadata: { provider: "whop_membership", action, planId: String(planId ?? ""), subscriptionTier: resolvedTier },
         });
+        void capturePostHogServerEvent(
+          "checkout_completed",
+          String(userId || membershipId),
+          { provider: "whop_membership", packageSlug, tier: resolvedTier },
+        );
 
         if (email) {
           await db.user

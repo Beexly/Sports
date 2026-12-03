@@ -27,6 +27,7 @@ import {
   ACTIVE_PRE_KICKOFF_PROMO_CODE,
   FREE_WAR_ROOM_WHOP_URL,
 } from "@/lib/conversion/week12-primetime-config";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=picks&v=20261125-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=picks&v=20261203-w13",
         width: 1200,
         height: 630,
         alt: "Galaxy Sports Edge NFL Picks",
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     title: "NFL Picks | Galaxy Sports Edge",
     description:
       "Official plays scored out of 100, transparent passes with reasons, and a verified public record.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=picks&v=20261125-w12"],
+    images: ["https://www.galaxysportsedge.com/api/og?page=picks&v=20261203-w13"],
   },
 };
 
@@ -68,8 +69,13 @@ export default async function PicksPage(): Promise<JSX.Element> {
     const userId = session?.user?.id ?? null;
     const userEmail = session?.user?.email ?? null;
     if (userId || userEmail) {
-      const [entitlements, tgLedger, sunLedger] = await Promise.all([
+      const [entitlements, primetimeLedger, tgLedger, sunLedger] = await Promise.all([
         userId ? getUserEntitlements(userId, userEmail) : Promise.resolve(undefined),
+        checkPurchaseLedgerAccess({
+          slug: "primetime-showdown-pack",
+          email: userEmail,
+          userId,
+        }),
         checkPurchaseLedgerAccess({
           slug: "thanksgiving-5game-pack",
           email: userEmail,
@@ -82,7 +88,8 @@ export default async function PicksPage(): Promise<JSX.Element> {
         }),
       ]);
       viewerEntitlements = entitlements;
-      ledgerUnlocked = tgLedger.unlocked || sunLedger.unlocked;
+      ledgerUnlocked =
+        primetimeLedger.unlocked || tgLedger.unlocked || sunLedger.unlocked;
     }
   } catch {
     viewerEntitlements = undefined;
@@ -178,6 +185,18 @@ export default async function PicksPage(): Promise<JSX.Element> {
             verification script live at /record.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
+            <TrackedCheckoutLink
+              href="/packages?utm_source=site-picks&utm_medium=internal&utm_campaign=sticky-upsell"
+              surface="picks_sticky_strip"
+              packageSlug="sunday-full-slate-pack"
+              packageName="Sunday Credit-Back Slate"
+              plan="credit-back"
+              price={39}
+              ctaLabel="picks_sticky_packages_cta"
+              className="inline-flex min-h-11 items-center justify-center bg-plasma px-5 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink transition-opacity hover:opacity-90"
+            >
+              Unlock Member Packs -&gt;
+            </TrackedCheckoutLink>
             <Link href="/record" className="btn btn-ghost min-h-11">
               Verify the record
             </Link>

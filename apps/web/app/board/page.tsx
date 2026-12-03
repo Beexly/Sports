@@ -22,7 +22,7 @@ export default async function BoardPage(): Promise<JSX.Element> {
   try {
     const session = await auth();
     if (session?.user?.id) {
-      viewerEntitlements = await getUserEntitlements(session.user.id);
+      viewerEntitlements = await getUserEntitlements(session.user.id, session.user.email);
     }
   } catch {
     viewerEntitlements = undefined; // anonymous doctrine, never an outage

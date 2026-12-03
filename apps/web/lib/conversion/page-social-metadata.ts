@@ -16,7 +16,7 @@ export function buildConversionSocialMetadata(
   title: string,
   description: string,
 ): Metadata {
-  const ogImageUrl = `${SITE_ORIGIN}/api/og?page=${pageKey}&v=20261125-w12`;
+  const ogImageUrl = `${SITE_ORIGIN}/api/og?page=${pageKey}&v=20261203-w13`;
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
   return {
     title: { absolute: title },

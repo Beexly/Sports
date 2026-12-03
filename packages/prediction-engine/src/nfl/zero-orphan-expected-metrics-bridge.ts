@@ -136,7 +136,9 @@ import * as ns_em_validation from "../expected-metrics/validation.js";
 import * as ns_em_win_probability from "../expected-metrics/win-probability.js";
 import * as ns_em_wr_depth_after_leader from "../expected-metrics/wr-depth-after-leader.js";
 import * as ns_em_yoy_persistence from "../expected-metrics/yoy-persistence.js";
+import * as ns_nfl_ag_ui_blueprint_stream from "./ag-ui-blueprint-stream.js";
 import * as ns_nfl_all_in_one_research_signals from "./all-in-one-research-signals.js";
+import * as ns_nfl_archive2_nfl_situational_priors from "./archive2-nfl-situational-priors.js";
 import * as ns_nfl_ats_ablation_harness from "./ats-ablation-harness.js";
 import * as ns_nfl_belichick_ten_metrics from "./belichick-ten-metrics.js";
 import * as ns_nfl_block_poisson from "./block-poisson.js";
@@ -150,6 +152,7 @@ import * as ns_nfl_ethandojo_game_predictor from "./ethandojo-game-predictor.js"
 import * as ns_nfl_expected_completion from "./expected-completion.js";
 import * as ns_nfl_expected_yac from "./expected-yac.js";
 import * as ns_nfl_exploit_finder from "./exploit-finder.js";
+import * as ns_nfl_expression_display_and_mc_playoff from "./expression-display-and-mc-playoff.js";
 import * as ns_nfl_foundry_corpus_situational_priors from "./foundry-corpus-situational-priors.js";
 import * as ns_nfl_fourth_down_aggression from "./fourth-down-aggression.js";
 import * as ns_nfl_fourth_down_grader from "./fourth-down-grader.js";
@@ -173,6 +176,7 @@ import * as ns_nfl_ngs_adjacent_metrics from "./ngs-adjacent-metrics.js";
 import * as ns_nfl_ngs_contextual_reconstructed from "./ngs-contextual-reconstructed.js";
 import * as ns_nfl_no_bet_gate from "./no-bet-gate.js";
 import * as ns_nfl_offensive_coordinator from "./offensive-coordinator.js";
+import * as ns_nfl_omega_v56_shadow4_fusion from "./omega-v56-shadow4-fusion.js";
 import * as ns_nfl_osf_defense_penalties_and_proe from "./osf-defense-penalties-and-proe.js";
 import * as ns_nfl_osf_math_core from "./osf-math-core.js";
 import * as ns_nfl_osf_qb_volatility_and_prospects from "./osf-qb-volatility-and-prospects.js";
@@ -180,11 +184,13 @@ import * as ns_nfl_osf_receiving_xfp_and_spatial_surfaces from "./osf-receiving-
 import * as ns_nfl_osf_special_teams_ep_wp_and_cv from "./osf-special-teams-ep-wp-and-cv.js";
 import * as ns_nfl_osf_team_ability_hfa_and_ewma from "./osf-team-ability-hfa-and-ewma.js";
 import * as ns_nfl_parsimonious_season from "./parsimonious-season.js";
+import * as ns_nfl_plain_english_glossary from "./plain-english-glossary.js";
 import * as ns_nfl_pressure_timing from "./pressure-timing.js";
 import * as ns_nfl_progress_target from "./progress-target.js";
 import * as ns_nfl_published_cells_shrinkage from "./published-cells-shrinkage.js";
 import * as ns_nfl_qb_burden from "./qb-burden.js";
 import * as ns_nfl_receiver_difficulty from "./receiver-difficulty.js";
+import * as ns_nfl_redline_echarts_specs from "./redline-echarts-specs.js";
 import * as ns_nfl_role_isomorphism_realloc from "./role-isomorphism-realloc.js";
 import * as ns_nfl_role_volatility from "./role-volatility.js";
 import * as ns_nfl_rush_environment from "./rush-environment.js";
@@ -284,8 +290,10 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "expected-metrics/win-probability.ts",
   "expected-metrics/wr-depth-after-leader.ts",
   "expected-metrics/yoy-persistence.ts",
-  // src/nfl/ (78 modules including weather-edge.ts and this bridge)
+  // src/nfl/ (93 modules including weather-edge.ts and this bridge)
+  "nfl/ag-ui-blueprint-stream.ts",
   "nfl/all-in-one-research-signals.ts",
+  "nfl/archive2-nfl-situational-priors.ts",
   "nfl/ats-ablation-harness.ts",
   "nfl/belichick-ten-metrics.ts",
   "nfl/block-poisson.ts",
@@ -299,6 +307,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/expected-completion.ts",
   "nfl/expected-yac.ts",
   "nfl/exploit-finder.ts",
+  "nfl/expression-display-and-mc-playoff.ts",
   "nfl/foundry-corpus-situational-priors.ts",
   "nfl/fourth-down-aggression.ts",
   "nfl/fourth-down-grader.ts",
@@ -324,6 +333,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/ngs-contextual-reconstructed.ts",
   "nfl/no-bet-gate.ts",
   "nfl/offensive-coordinator.ts",
+  "nfl/omega-v56-shadow4-fusion.ts",
   "nfl/osf-defense-penalties-and-proe.ts",
   "nfl/osf-math-core.ts",
   "nfl/osf-qb-volatility-and-prospects.ts",
@@ -331,6 +341,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/osf-special-teams-ep-wp-and-cv.ts",
   "nfl/osf-team-ability-hfa-and-ewma.ts",
   "nfl/parsimonious-season.ts",
+  "nfl/plain-english-glossary.ts",
   "nfl/preflight-roster-gate.ts",
   "nfl/pressure-timing.ts",
   "nfl/progress-target.ts",
@@ -338,6 +349,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/published-cells-shrinkage.ts",
   "nfl/qb-burden.ts",
   "nfl/receiver-difficulty.ts",
+  "nfl/redline-echarts-specs.ts",
   "nfl/role-isomorphism-realloc.ts",
   "nfl/role-volatility.ts",
   "nfl/route-shell.ts",
@@ -453,7 +465,9 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "expected-metrics/win-probability.ts": ns_em_win_probability,
   "expected-metrics/wr-depth-after-leader.ts": ns_em_wr_depth_after_leader,
   "expected-metrics/yoy-persistence.ts": ns_em_yoy_persistence,
+  "nfl/ag-ui-blueprint-stream.ts": ns_nfl_ag_ui_blueprint_stream,
   "nfl/all-in-one-research-signals.ts": ns_nfl_all_in_one_research_signals,
+  "nfl/archive2-nfl-situational-priors.ts": ns_nfl_archive2_nfl_situational_priors,
   "nfl/ats-ablation-harness.ts": ns_nfl_ats_ablation_harness,
   "nfl/belichick-ten-metrics.ts": ns_nfl_belichick_ten_metrics,
   "nfl/block-poisson.ts": ns_nfl_block_poisson,
@@ -467,6 +481,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/expected-completion.ts": ns_nfl_expected_completion,
   "nfl/expected-yac.ts": ns_nfl_expected_yac,
   "nfl/exploit-finder.ts": ns_nfl_exploit_finder,
+  "nfl/expression-display-and-mc-playoff.ts": ns_nfl_expression_display_and_mc_playoff,
   "nfl/foundry-corpus-situational-priors.ts": ns_nfl_foundry_corpus_situational_priors,
   "nfl/fourth-down-aggression.ts": ns_nfl_fourth_down_aggression,
   "nfl/fourth-down-grader.ts": ns_nfl_fourth_down_grader,
@@ -490,6 +505,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/ngs-contextual-reconstructed.ts": ns_nfl_ngs_contextual_reconstructed,
   "nfl/no-bet-gate.ts": ns_nfl_no_bet_gate,
   "nfl/offensive-coordinator.ts": ns_nfl_offensive_coordinator,
+  "nfl/omega-v56-shadow4-fusion.ts": ns_nfl_omega_v56_shadow4_fusion,
   "nfl/osf-defense-penalties-and-proe.ts": ns_nfl_osf_defense_penalties_and_proe,
   "nfl/osf-math-core.ts": ns_nfl_osf_math_core,
   "nfl/osf-qb-volatility-and-prospects.ts": ns_nfl_osf_qb_volatility_and_prospects,
@@ -497,11 +513,13 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/osf-special-teams-ep-wp-and-cv.ts": ns_nfl_osf_special_teams_ep_wp_and_cv,
   "nfl/osf-team-ability-hfa-and-ewma.ts": ns_nfl_osf_team_ability_hfa_and_ewma,
   "nfl/parsimonious-season.ts": ns_nfl_parsimonious_season,
+  "nfl/plain-english-glossary.ts": ns_nfl_plain_english_glossary,
   "nfl/pressure-timing.ts": ns_nfl_pressure_timing,
   "nfl/progress-target.ts": ns_nfl_progress_target,
   "nfl/published-cells-shrinkage.ts": ns_nfl_published_cells_shrinkage,
   "nfl/qb-burden.ts": ns_nfl_qb_burden,
   "nfl/receiver-difficulty.ts": ns_nfl_receiver_difficulty,
+  "nfl/redline-echarts-specs.ts": ns_nfl_redline_echarts_specs,
   "nfl/role-isomorphism-realloc.ts": ns_nfl_role_isomorphism_realloc,
   "nfl/role-volatility.ts": ns_nfl_role_volatility,
   "nfl/rush-environment.ts": ns_nfl_rush_environment,

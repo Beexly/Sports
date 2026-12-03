@@ -1,0 +1,6 @@
+extends: existence
+message: "Avoid Unicode em-dash in GSE consumer copy; use plain hyphen or colon."
+level: error
+nonword: true
+tokens:
+  - "\u2014"

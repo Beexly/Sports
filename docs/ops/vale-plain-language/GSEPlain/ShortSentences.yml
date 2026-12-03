@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Keep consumer sentences at or below 22 words for ISO 24495-1 readability."
+level: warning
+scope: sentence
+max: 22
+token: '\b\w+\b'

@@ -14,31 +14,31 @@ import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirector
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner" },
+  title: { absolute: "Galaxy Sports Edge | Week 13 NFL Board & +EV Scanner" },
   description:
-    "Week 12 Sunday Main Slate (Sun Nov 29) & MNF CAR @ TB Sniper card, live multi-sport +EV discrepancy scanner, $0 Free Whop War Room, and public graded ledger.",
+    "Week 13 opening board (TNF KC @ LA, Sunday main slate 12 games, SNF HOU @ PIT, MNF DAL @ SEA), interactive Matchup X-Ray, $0 Free Whop War Room, and public graded ledger.",
   openGraph: {
-    title: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 13 NFL Board & +EV Scanner",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate, $149 Rest-of-Season, $39/mo Pro Founding (code SHARP20 on memberships), $0 Free Whop War Room, and live Pick'em discrepancies on /ev.",
+      "$29 Standard & $39 Credit-Back Sunday Slate, $149 Rest-of-Season, $39/mo Pro Founding (code SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchup X-Ray.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261129-sun",
+        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261203-sun",
         width: 1200,
         height: 630,
-        alt: "Galaxy Sports Edge Week 12 Sunday NFL Board",
+        alt: "Galaxy Sports Edge Week 13 NFL Board",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 13 NFL Board & +EV Scanner",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20 on memberships), $0 Free Whop War Room, and free live +EV discrepancies on /ev.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261129-sun"],
+      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchup X-Ray on /matchups.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261203-sun"],
   },
 };
 
@@ -49,6 +49,7 @@ export const metadata: Metadata = {
  * record, and the price list. Dropping one removes it from the front door.
  */
 const TRUST_LINKS = [
+  { label: "Week 13 Matchup X-Ray", href: "/matchups" },
   { label: "Read the methodology", href: "/methodology" },
   { label: "Responsible play", href: "/responsible-play" },
   { label: "How we make money", href: "/how-we-make-money" },

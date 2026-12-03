@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "antigravity-2026-12-01",
+  "wave_id": "wave-3",
+  "generated_at": "2026-12-01T23:25:36Z",
+  "refuter_model": "antigravity-research-subagent",
+  "builder_narrative_excluded": true,
+  "verdicts": [
+    {
+      "step_id": "w3-s01",
+      "verdict": "refuted",
+      "counter_evidence": "1) Missing C++17 build checks required by wave-contract.json w3-s01 ('pass all pytest and C99/C++17 build checks'): C:/Users/Garrett/gsi-research, C:/Users/Garrett/galaxy-math-core, and C:/Users/Garrett/gse-gsi contain zero C++17 build targets or checks, and w3-gsi-tests.log contains zero C++17/g++/clang++/cmake invocations (packages/galaxy-conformal-ot/embedded/CMakeLists.txt:4 targets C++20 and its mtime 2026-12-01T22:39:02Z predates run_started_at 2026-12-01T22:49:37.294277Z). 2) Skipped mandatory phases of C:/Users/Garrett/.gemini/config/skills/verification-loop/SKILL.md:21-111: Phase 2 Type Check (pyright), Phase 3 Lint Check (ruff check), Phase 4 Coverage (--coverage >=80% and coverage % report), Phase 6 Diff Review, and the VERIFICATION REPORT block are all absent from w3-gsi-tests.log; cargo check --release (galaxy-math-core/.github/workflows/ci-determinism-and-wheels.yml:26) and arm-none-eabi-gcc (gsi-research/.github/workflows/clean-room-ci.yml:28) were also not executed (cargo/arm-none-eabi-gcc/pyright/coverage missing). Running installed ruff check --no-cache directly fails with exit code 1 and 41 errors (23 in gsi-research incl. F401 unused math at gsi_research/causal_discovery_bench.py:5 and F841 unused d at causal_discovery_bench.py:81, F401 unused subprocess/pytest at tests/test_gsi_clean_room.py:3,5, S110/BLE001 at scripts/clean_room_guard.py:62-63; 11 in galaxy-math-core incl. F401 unused Callable & MAX_CONCENTRATION_C_HAT at tools/alphaevolve_evaluator.py:12,17; 7 in gse-gsi). 3) neurokit2 is not installed, so gsi_research/neurokit_biosignal_bench.py:32-71 executes only a NumPy fallback labeled 'scipy-compatible' without importing neurokit2 or scipy, accepted by tests/test_neurokit_biosignal_bench.py:16.",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/run-lock.json",
+        "C:/Users/Garrett/.gemini/config/skills/verification-loop/SKILL.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w3-gsi-tests.log",
+        "C:/Users/Garrett/gsi-research/firmware/upte_clinical.h",
+        "C:/Users/Garrett/gsi-research/firmware/upte_clinical.c",
+        "C:/Users/Garrett/gsi-research/tests/c99/test_upte_clinical.c",
+        "C:/Users/Garrett/gsi-research/tests/test_upte_c99_binary.py",
+        "C:/Users/Garrett/gsi-research/gsi_research/neurokit_biosignal_bench.py",
+        "C:/Users/Garrett/gsi-research/tests/test_neurokit_biosignal_bench.py",
+        "C:/Users/Garrett/gsi-research/scripts/clean_room_guard.py",
+        "C:/Users/Garrett/gsi-research/.github/workflows/clean-room-ci.yml",
+        "C:/Users/Garrett/galaxy-math-core/tools/alphaevolve_evaluator.py",
+        "C:/Users/Garrett/galaxy-math-core/tests/test_alphaevolve_evaluator.py",
+        "C:/Users/Garrett/galaxy-math-core/tools/check_determinism.py",
+        "C:/Users/Garrett/galaxy-math-core/.github/workflows/ci-determinism-and-wheels.yml",
+        "C:/Users/Garrett/gse-gsi/benchmarks/eval_calibration_first.py",
+        "C:/Users/Garrett/gse-gsi/tests/test_benchmarks_and_frozen_integrity.py",
+        "C:/Users/Garrett/gse-gsi/.github/workflows/ci.yml",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/packages/galaxy-conformal-ot/embedded/CMakeLists.txt"
+      ]
+    },
+    {
+      "step_id": "w3-s02",
+      "verdict": "refuted",
+      "counter_evidence": "1) Uncompiled LaTeX appendices contain fatal syntax and math errors (pdflatex and bibtex are not installed, so neither .tex file was ever compiled): C:/Users/Garrett/gsi-research/docs/grants/mozilla_fellowship_track2_dec17_appendix.tex:10 has an unescaped '&' in '\\section{Governance & Clinical Safety Boundaries}' (fatal LaTeX misplaced alignment tab error); C:/Users/Garrett/gsi-research/docs/grants/verified_bibliography_2026_12_01.bib:7,16,25,34,43 emits unescaped underscores in 'cited_by_count=...' inside plain-text BibTeX note fields consumed by \\bibliographystyle{plain} (Missing $ inserted); C:/Users/Garrett/gsi-research/docs/grants/doe_sbir_dec16_appendix.tex:14,35,40 uses malformed math '$c_{\\hat{}}$' instead of '$\\hat{c}$', line 28 reports the tautological 0.0 PDE residual from physicsnemo_tbi_harness.py:63-65, and line 29 reports NOTEARS h(W)=0.0 despite generate_grant_figures.py and grant_benchmark_summary.json never invoking causal_discovery_bench. 2) Skipped C:/Users/Garrett/.gemini/config/skills/deep-research/SKILL.md:24-139 requirements: deep-research mandates Firecrawl/Exa multi-source searches (15-30 unique sources), deep-reading 3-5 full sources, and a structured report containing Executive Summary, numbered themes, Key Takeaways, Sources, and Methodology with Confidence. None of docs/GRANTS.md, the two .tex appendices, or verified_bibliography_2026_12_01.json uses Firecrawl/Exa, reaches 15-30 sources (only 5 OpenAlex queries), reads full sources (280-char abstract excerpts only), or follows the deep-research report schema. 3) Unit test tests/test_verify_openalex_citations.py:9-26 mocks the HTTP boundary via fetcher=fake_fetch with hardcoded W123456/10.1000/test-doi, leaving _fetch_json and main() untested (though verified_bibliography_2026_12_01.json itself matches live OpenAlex).",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/.gemini/config/skills/deep-research/SKILL.md",
+        "C:/Users/Garrett/gsi-research/scripts/verify_openalex_citations.py",
+        "C:/Users/Garrett/gsi-research/tests/test_verify_openalex_citations.py",
+        "C:/Users/Garrett/gsi-research/docs/grants/verified_bibliography_2026_12_01.json",
+        "C:/Users/Garrett/gsi-research/docs/grants/verified_bibliography_2026_12_01.bib",
+        "C:/Users/Garrett/gsi-research/docs/grants/generate_grant_figures.py",
+        "C:/Users/Garrett/gsi-research/docs/grants/figures/grant_benchmark_summary.json",
+        "C:/Users/Garrett/gsi-research/docs/grants/figures/fig1_helmet_pad_paradox.png",
+        "C:/Users/Garrett/gsi-research/docs/grants/figures/fig2_gfap_biphasic_fim.png",
+        "C:/Users/Garrett/gsi-research/docs/grants/figures/fig3_crc_ess_abstention.png",
+        "C:/Users/Garrett/gsi-research/docs/grants/doe_sbir_dec16_appendix.tex",
+        "C:/Users/Garrett/gsi-research/docs/grants/mozilla_fellowship_track2_dec17_appendix.tex",
+        "C:/Users/Garrett/gsi-research/docs/GRANTS.md"
+      ]
+    },
+    {
+      "step_id": "w3-s03",
+      "verdict": "refuted",
+      "counter_evidence": "1) Tautological PDE residual and false monotonicity claim in C:/Users/Garrett/gsi-research/gsi_research/physicsnemo_tbi_harness.py: at lines 57 and 63-65, v_next = v + dt * accel, u_tt = (v_next[1:-1] - v[1:-1]) / dt, and rhs = accel[1:-1], so u_tt - rhs reduces algebraically to accel[1:-1] - accel[1:-1] == 0.0 regardless of the physics in accel; tests/test_physicsnemo_tbi_harness.py:12 asserts max_discrete_pde_residual < 1e-8, which cannot fail even if accel is broken. At line 89, 'dissipative_monotone_drop': energies[-1] < energies[0] checks only endpoints; running the exact nx=64, nt=100 configuration from tests/test_physicsnemo_tbi_harness.py:9 produces energy increases (energies[i+1] > energies[i]) on 29 of 99 step transitions (e.g., steps 70->71: 12.3306->12.3386, 71->72: 12.3386->12.3648). Both physicsnemo and the_well packages are missing from the environment, so _has_physicsnemo() returns False and 'the_well_schema' at line 81 is an unvalidated string literal. 2) AlphaGenomeClient.predict_variant_effect (gsi_research/alphagenome_client.py:77-89) is completely untested: tests/test_alphagenome_client.py:15-30 only tests AlphaGenomeConfigError exceptions and adapt_pgc_sumstats_row().to_payload(), never instantiating a valid client, never calling predict_variant_effect() (even with mocked HTTP), never testing VariantEffectQuery.to_payload() validation errors (alphagenome_client.py:31-34), and alphagenome is not installed. 3) gsi_research/causal_discovery_bench.py:79 docstring claims '[rot_vel -> shear -> gfap -> ct_escalate], [ess -> abstain]' while lines 80-104 model only the 4-variable chain without ess/abstain (and lines 5, 81 leave unused math and d). 4) wave-contract.json:128 assigns skill_name 'deep-research', yet none of C:/Users/Garrett/.gemini/config/skills/deep-research/SKILL.md:24-139 (Firecrawl/Exa searches, 15-30 sources, full-source deep reads, Research Report sections) was executed or produced.",
+      "inspected_paths": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/wave-contract.json",
+        "C:/Users/Garrett/.gemini/config/skills/deep-research/SKILL.md",
+        "C:/Users/Garrett/gsi-research/gsi_research/alphagenome_client.py",
+        "C:/Users/Garrett/gsi-research/tests/test_alphagenome_client.py",
+        "C:/Users/Garrett/gsi-research/gsi_research/physicsnemo_tbi_harness.py",
+        "C:/Users/Garrett/gsi-research/tests/test_physicsnemo_tbi_harness.py",
+        "C:/Users/Garrett/gsi-research/gsi_research/causal_discovery_bench.py",
+        "C:/Users/Garrett/gsi-research/tests/test_causal_discovery_bench.py"
+      ]
+    }
+  ]
+}

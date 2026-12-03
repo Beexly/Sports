@@ -1,0 +1,412 @@
+{
+  "schema": "gse_member_vault_package_v1",
+  "matchup": "KC @ LA",
+  "week": 13,
+  "generated_at_utc": "2026-12-03T20:49:40Z",
+  "receipts_held": false,
+  "social_post_count": 0,
+  "public_leak_check": "PASS",
+  "doctrine_verified": {
+    "stage2_before_sim": true,
+    "jev_real_noul_extracted": true,
+    "pbp_return_vectors_true": true,
+    "injury_target_redistribution": true,
+    "two_sided_devig_or_pass_only": true
+  },
+  "game_lines": [
+    {
+      "market": "Spread KC -1.5",
+      "odds": 101,
+      "opp_odds": -121,
+      "raw_model_p": 0.5363,
+      "model_p": 0.5363,
+      "fair_p": 0.475,
+      "shin_z": 0.04503,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "reason": "CLEARED_STAGE5_CONJUNCTION_GATE",
+      "edge": 0.0613
+    },
+    {
+      "market": "Spread LA +1.5",
+      "odds": -121,
+      "opp_odds": 101,
+      "raw_model_p": 0.4637,
+      "model_p": 0.4637,
+      "fair_p": 0.525,
+      "shin_z": 0.04503,
+      "decision": "PASS",
+      "publishAllowed": false,
+      "reason": "BELOW_EDGE_GATE (-0.0613 < 0.035)",
+      "edge": -0.0613
+    },
+    {
+      "market": "Total OVER 43.5",
+      "odds": -107,
+      "opp_odds": -112,
+      "raw_model_p": 0.5437,
+      "model_p": 0.5437,
+      "fair_p": 0.4943,
+      "shin_z": 0.04521,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "reason": "CLEARED_STAGE5_CONJUNCTION_GATE",
+      "edge": 0.0494
+    },
+    {
+      "market": "Total UNDER 43.5",
+      "odds": -112,
+      "opp_odds": -107,
+      "raw_model_p": 0.4563,
+      "model_p": 0.4563,
+      "fair_p": 0.5057,
+      "shin_z": 0.04521,
+      "decision": "PASS",
+      "publishAllowed": false,
+      "reason": "BELOW_EDGE_GATE (-0.0494 < 0.035)",
+      "edge": -0.0494
+    },
+    {
+      "market": "Moneyline KC",
+      "odds": -113,
+      "opp_odds": -105,
+      "raw_model_p": 0.5945,
+      "model_p": 0.5945,
+      "fair_p": 0.5092,
+      "shin_z": 0.04271,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "reason": "CLEARED_STAGE5_CONJUNCTION_GATE",
+      "edge": 0.0853
+    },
+    {
+      "market": "Moneyline LA",
+      "odds": -105,
+      "opp_odds": -113,
+      "raw_model_p": 0.4055,
+      "model_p": 0.4055,
+      "fair_p": 0.4908,
+      "shin_z": 0.04271,
+      "decision": "PASS",
+      "publishAllowed": false,
+      "reason": "BELOW_EDGE_GATE (-0.0853 < 0.035)",
+      "edge": -0.0853
+    }
+  ],
+  "projections_summary": {
+    "kc_score": {
+      "mean": 23.716,
+      "std": 8.818,
+      "q10": 12.95,
+      "q25": 16.9,
+      "median": 23.85,
+      "q75": 30.8,
+      "q90": 34.75
+    },
+    "la_score": {
+      "mean": 20.638,
+      "std": 8.564,
+      "q10": 9.95,
+      "q25": 13.9,
+      "median": 20.85,
+      "q75": 27.8,
+      "q90": 30.8
+    },
+    "total": {
+      "mean": 44.353,
+      "std": 12.018,
+      "q10": 29.85,
+      "q25": 36.8,
+      "median": 44.7,
+      "q75": 51.65,
+      "q90": 58.6
+    },
+    "margin_kc_minus_la": {
+      "mean": 3.078,
+      "std": 12.561,
+      "q10": -13.9,
+      "q25": -6.0,
+      "median": 3.0,
+      "q75": 10.9,
+      "q90": 19.9
+    },
+    "kc_win_prob": 0.5945,
+    "la_win_prob": 0.4055
+  },
+  "player_distributions": {
+    "mahomes_pass_yds": {
+      "mean": 247.143,
+      "std": 52.588,
+      "q10": 181.0,
+      "q25": 211.0,
+      "median": 247.0,
+      "q75": 282.0,
+      "q90": 314.0
+    },
+    "mahomes_pass_tds": {
+      "mean": 2.141,
+      "std": 1.168,
+      "q10": 1.0,
+      "q25": 1.0,
+      "median": 2.0,
+      "q75": 3.0,
+      "q90": 4.0
+    },
+    "mahomes_pass_att": {
+      "mean": 32.293,
+      "std": 4.957,
+      "q10": 26.0,
+      "q25": 29.0,
+      "median": 32.0,
+      "q75": 36.0,
+      "q90": 39.0
+    },
+    "mahomes_pass_comp": {
+      "mean": 22.103,
+      "std": 4.302,
+      "q10": 17.0,
+      "q25": 19.0,
+      "median": 22.0,
+      "q75": 25.0,
+      "q90": 28.0
+    },
+    "mahomes_ints": {
+      "mean": 0.733,
+      "std": 0.866,
+      "q10": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 1.0,
+      "q90": 2.0
+    },
+    "mahomes_rush_yds": {
+      "mean": 6.576,
+      "std": 7.356,
+      "q10": 0.0,
+      "q25": 0.0,
+      "median": 5.0,
+      "q75": 10.0,
+      "q90": 17.0
+    },
+    "stafford_pass_yds": {
+      "mean": 224.589,
+      "std": 52.233,
+      "q10": 158.0,
+      "q25": 188.0,
+      "median": 224.0,
+      "q75": 260.0,
+      "q90": 291.0
+    },
+    "stafford_pass_tds": {
+      "mean": 1.756,
+      "std": 1.131,
+      "q10": 0.0,
+      "q25": 1.0,
+      "median": 2.0,
+      "q75": 2.0,
+      "q90": 3.0
+    },
+    "stafford_pass_att": {
+      "mean": 31.069,
+      "std": 5.055,
+      "q10": 25.0,
+      "q25": 28.0,
+      "median": 31.0,
+      "q75": 34.0,
+      "q90": 38.0
+    },
+    "stafford_pass_comp": {
+      "mean": 20.62,
+      "std": 4.353,
+      "q10": 15.0,
+      "q25": 18.0,
+      "median": 21.0,
+      "q75": 23.0,
+      "q90": 26.0
+    },
+    "stafford_ints": {
+      "mean": 0.694,
+      "std": 0.824,
+      "q10": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 1.0,
+      "q90": 2.0
+    },
+    "kc_team_rush_yds": {
+      "mean": 108.739,
+      "std": 34.75,
+      "q10": 66.0,
+      "q25": 84.0,
+      "median": 106.0,
+      "q75": 130.0,
+      "q90": 155.0
+    },
+    "la_team_rush_yds": {
+      "mean": 110.421,
+      "std": 34.559,
+      "q10": 68.0,
+      "q25": 85.0,
+      "median": 108.0,
+      "q75": 132.0,
+      "q90": 156.0
+    },
+    "la_rb1_rush_yds": {
+      "mean": 76.448,
+      "std": 23.926,
+      "q10": 47.079,
+      "q25": 58.848,
+      "median": 74.772,
+      "q75": 91.388,
+      "q90": 108.004
+    },
+    "kc_wr1_rec_yds": {
+      "mean": 64.257,
+      "std": 13.673,
+      "q10": 47.06,
+      "q25": 54.86,
+      "median": 64.22,
+      "q75": 73.32,
+      "q90": 81.64
+    },
+    "la_wr1_rec_yds": {
+      "mean": 30.694,
+      "std": 7.139,
+      "q10": 21.593,
+      "q25": 25.693,
+      "median": 30.613,
+      "q75": 35.533,
+      "q90": 39.77
+    },
+    "kc_wr1_longest_rec": {
+      "mean": 25.787,
+      "std": 5.837,
+      "q10": 18.692,
+      "q25": 21.663,
+      "median": 25.396,
+      "q75": 29.462,
+      "q90": 33.488
+    },
+    "la_wr1_longest_rec": {
+      "mean": 14.659,
+      "std": 3.974,
+      "q10": 9.918,
+      "q25": 11.84,
+      "median": 14.29,
+      "q75": 17.064,
+      "q90": 19.919
+    },
+    "la_rb1_longest_rush": {
+      "mean": 24.08,
+      "std": 7.44,
+      "q10": 15.092,
+      "q25": 18.754,
+      "median": 23.349,
+      "q75": 28.723,
+      "q90": 33.969
+    },
+    "kc_fg_made": {
+      "mean": 2.347,
+      "std": 1.534,
+      "q10": 0.0,
+      "q25": 1.0,
+      "median": 2.0,
+      "q75": 4.0,
+      "q90": 4.0
+    },
+    "la_fg_made": {
+      "mean": 2.272,
+      "std": 1.483,
+      "q10": 0.0,
+      "q25": 1.0,
+      "median": 2.0,
+      "q75": 3.0,
+      "q90": 4.0
+    },
+    "kc_kicking_pts": {
+      "mean": 9.967,
+      "std": 5.144,
+      "q10": 3.0,
+      "q25": 6.0,
+      "median": 9.0,
+      "q75": 14.0,
+      "q90": 17.0
+    },
+    "la_kicking_pts": {
+      "mean": 9.382,
+      "std": 4.976,
+      "q10": 3.0,
+      "q25": 5.0,
+      "median": 9.0,
+      "q75": 13.0,
+      "q90": 16.0
+    },
+    "kc_edge1_sacks": {
+      "mean": 0.604,
+      "std": 0.453,
+      "q10": 0.0,
+      "q25": 0.34,
+      "median": 0.68,
+      "q75": 1.02,
+      "q90": 1.36
+    },
+    "la_edge1_sacks": {
+      "mean": 0.575,
+      "std": 0.45,
+      "q10": 0.0,
+      "q25": 0.34,
+      "median": 0.68,
+      "q75": 0.68,
+      "q90": 1.02
+    },
+    "kc_1q_score": {
+      "mean": 5.101,
+      "std": 1.903,
+      "q10": 2.8,
+      "q25": 3.6,
+      "median": 5.1,
+      "q75": 6.6,
+      "q90": 7.5
+    },
+    "la_1q_score": {
+      "mean": 4.436,
+      "std": 1.848,
+      "q10": 2.1,
+      "q25": 3.0,
+      "median": 4.5,
+      "q75": 6.0,
+      "q90": 6.6
+    },
+    "kc_1h_score": {
+      "mean": 11.504,
+      "std": 4.281,
+      "q10": 6.3,
+      "q25": 8.2,
+      "median": 11.6,
+      "q75": 14.9,
+      "q90": 16.9
+    },
+    "la_1h_score": {
+      "mean": 10.01,
+      "std": 4.157,
+      "q10": 4.8,
+      "q25": 6.7,
+      "median": 10.1,
+      "q75": 13.5,
+      "q90": 14.9
+    }
+  },
+  "situational_six_families": {
+    "pressure": 0.014,
+    "weather": 0.0,
+    "restFatigue": 0.0,
+    "coveragePersonnel": -0.045,
+    "qbSkillScript": 0.02,
+    "marketMicrostructure": 0.0
+  },
+  "market_coverage": {
+    "distinct_market_types": 77,
+    "prop_items_scanned": 1977,
+    "one_sided_or_unpriced_pass_count": 1977
+  }
+}

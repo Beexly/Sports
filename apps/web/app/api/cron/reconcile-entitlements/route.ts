@@ -68,9 +68,9 @@ export async function GET(request: Request): Promise<NextResponse> {
     }
 
     return NextResponse.json({
-      // `ok` reflects a clean pass: any Stripe/DB error means some checks were
+      // `ok` reflects a clean pass: any Stripe/Whop/DB error means some checks were
       // skipped fail-safe (nothing wrongly revoked) and the operator should look.
-      ok: summary.errors === 0,
+      ok: summary.errors === 0 && (whopSummary?.errors ?? 0) === 0,
       // Rows that still need a human (an un-cancelled member whose paid tier
       // cannot be restored until the operator maps the price id). Not an
       // error, so `ok` stays truthful about the pass; surfaced on its own so

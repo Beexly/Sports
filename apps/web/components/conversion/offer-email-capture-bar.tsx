@@ -19,7 +19,7 @@ export function OfferEmailCaptureBar({
   className = "",
 }: OfferEmailCaptureBarProps): JSX.Element {
   const [email, setEmail] = useState("");
-  const [consented, setConsented] = useState(true);
+  const [consented, setConsented] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [captured, setCaptured] = useState(false);
@@ -73,7 +73,7 @@ export function OfferEmailCaptureBar({
   return (
     <section
       data-testid={`offer-email-capture-bar-${surface}`}
-      aria-label="Week 12 Injury Alerts and Offer Sign-Up"
+      aria-label="Week 13 Injury Alerts and Offer Sign-Up"
       className={`w-full rounded-2xl border border-gse-gold/45 bg-gse-obsidian p-5 text-gse-white shadow-xl sm:p-6 ${className}`.trim()}
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -82,9 +82,9 @@ export function OfferEmailCaptureBar({
             Pre-Inactives Alerts &amp; Instant Offer Access
           </p>
           <p className="mt-1.5 text-sm font-medium leading-6 text-gse-white sm:text-base">
-            Get Week 12 Sunday pre-inactives injury alerts + instant{" "}
-            <strong className="text-gse-gold">SHARP20</strong> ($31.20 Sunday Pack) &amp; live +EV
-            drop notifications.
+            Get Week 13 pre-inactives injury alerts + instant{" "}
+            <strong className="text-gse-gold">SHARP20</strong> ($23.20 Standard Pack; Credit-Back
+            excluded) &amp; live +EV drop notifications.
           </p>
         </div>
 
@@ -95,18 +95,19 @@ export function OfferEmailCaptureBar({
             className="flex flex-col gap-2 rounded-xl border border-gse-cyan/50 bg-gse-cyan/10 px-4 py-3 text-sm text-gse-white lg:max-w-md"
           >
             <p className="font-semibold text-gse-cyan">
-              You are on the Week 12 alert list.
+              You are on the Week 13 alert list.
             </p>
             <p className="text-xs leading-5 text-ion-1">
-              Use code <strong className="text-gse-gold">SHARP20</strong> at checkout to drop the
-              $39 Credit-Back Sunday Pack to $31.20, or inspect free live edges now.
+              Use code <strong className="text-gse-gold">SHARP20</strong> at checkout on Standard
+              Packs ($23.20) &amp; Pro/Elite Memberships (Credit-Back excluded), or inspect free
+              live edges now.
             </p>
             <div className="mt-1 flex flex-wrap gap-3 text-xs font-semibold">
               <Link
                 href="/packages#sunday-full-slate-pack"
                 className="inline-flex min-h-[36px] items-center text-gse-gold underline underline-offset-4 hover:text-gse-white"
               >
-                Open Sunday Pack ($31.20) -&gt;
+                Open Sunday Packs ($23.20 Std / $39 CB) -&gt;
               </Link>
               <Link
                 href="/ev"
@@ -120,7 +121,7 @@ export function OfferEmailCaptureBar({
           <form onSubmit={handleSubmit} noValidate className="w-full max-w-xl space-y-3">
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <label htmlFor={emailId} className="sr-only">
-                Email address for Week 12 injury alerts and SHARP20 offer
+                Email address for Week 13 injury alerts and SHARP20 offer
               </label>
               <input
                 id={emailId}
@@ -155,7 +156,7 @@ export function OfferEmailCaptureBar({
                 className="mt-0.5 h-5 w-5 shrink-0 rounded border-gse-border bg-gse-surface accent-gse-gold"
               />
               <span>
-                Yes, email me Week 12 pre-inactives injury alerts, SHARP20 Sunday Pack offers, and
+                Yes, email me Week 13 pre-inactives injury alerts, SHARP20 Standard Pack offers, and
                 live +EV scanner notifications. Unsubscribe anytime.
               </span>
             </label>

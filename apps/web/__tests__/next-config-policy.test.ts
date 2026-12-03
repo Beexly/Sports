@@ -163,13 +163,16 @@ describe("next.config.mjs — security policy", () => {
     expect(csp!, `${csp} must not include unsafe-eval`).not.toContain("unsafe-eval");
   });
 
-  it("production CSP allows Sentry and PostHog US cloud endpoints", async () => {
+  it("production CSP allows Sentry, PostHog US cloud, and GA4 endpoints", async () => {
     const csp = cspForNonEmbed(await prodRules());
     expect(csp).toBeDefined();
     expect(csp!).toContain("*.ingest.sentry.io");
     expect(csp!).toContain("*.ingest.us.sentry.io");
     expect(csp!).toContain("https://us.i.posthog.com");
     expect(csp!).toContain("https://us-assets.i.posthog.com");
+    expect(csp!).toContain("https://www.googletagmanager.com");
+    expect(csp!).toContain("https://www.google-analytics.com");
+    expect(csp!).toContain("https://region1.google-analytics.com");
   });
 
   it("production CSP allows the Cloudflare Insights beacon script in script-src", async () => {

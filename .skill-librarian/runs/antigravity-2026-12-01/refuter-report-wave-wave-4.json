@@ -1,0 +1,67 @@
+{
+  "wave_id": "wave-4",
+  "builder_narrative_excluded": true,
+  "steps": [
+    {
+      "step_id": "w4-s01",
+      "verdict": "refuted",
+      "reasons": [
+        "Stale artifact timestamps pre-dating run_started_at (2026-12-01T22:49:37.294277Z): C:/Users/Garrett/gse-ml-service/verification/gse_calibration_and_reapo_gate.py has LastWriteTimeUtc 2026-12-01T18:20:03.7728246Z and C:/Users/Garrett/gse-ml-service/verification/test_gse_calibration_and_reapo_gate.py has LastWriteTimeUtc 2026-12-01T18:19:08.8429819Z (committed in 64053b5 at 23:24:41Z, failing Rubric #3).",
+        "Tautological / non-discriminating assertion in C:/Users/Garrett/gse-ml-service/verification/test_gse_calibration_and_reapo_gate.py:34-38 (test_gate_requires_every_run_not_just_most): direct execution shows `marginal` yields `improves = [True, True, True, True, True]` and `verdict = 'PASS'`, so it never exercises a partial-pass (1..4 of 5) FAIL_REVERT case and `(r['verdict'] == 'PASS') == all(...)` would also pass if the gate used `any(...)` or majority voting. Additionally, `--revert-paths` / `_revert()` (gse_calibration_and_reapo_gate.py:198-199) has zero test coverage (Rubric #2/#4).",
+        "SKILL.md gap (Rubric #1): `.agents/skills/calibration-pipeline/SKILL.md` specifies `npm run calibration:offline`, `npm run agent:eval`, `python scripts/calibration/run_frozen_ablation_ladder.py`, and `python tests/verify_out_of_sample_calibration.py --enforce-gate`, none of which were run or logged in w4-s01.",
+        "Verified positive controls: `w4-ml-service-tests.log` (mtime 2026-12-01T23:24:38.63Z) shows 390 passed, 3 skipped (pre-existing Prophet tests), and direct re-execution of `reapo_ci95_gate` and raw Brier calculations on `phase54_v21_oos_games.parquet`, `phase85_v40_oos_games.parquet`, `phase123_v55_oos_games.parquet`, and `wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json` reproduces `docs/calibration/OOS-BRIER-RECONCILIATION-2026-12-01.md` and `docs/calibration/receipts_2026_12_01/*.json` (`v40` 1/5 FAIL_REVERT, `v55` 0/5 FAIL_REVERT, `p_v51_shadow_universe` 5/5 PASS)."
+      ],
+      "evidence_checked": [
+        "C:/Users/Garrett/gse-ml-service/verification/gse_calibration_and_reapo_gate.py",
+        "C:/Users/Garrett/gse-ml-service/verification/test_gse_calibration_and_reapo_gate.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w4-ml-service-tests.log",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/OOS-BRIER-RECONCILIATION-2026-12-01.md",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/gate_v40_vs_v21.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/gate_v55_vs_v21.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/gate_v51_shadow_vs_v21.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/report_v21_2016_2025.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/report_v21_2016_2026.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/report_v40_2016_2026.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/docs/calibration/receipts_2026_12_01/report_v55_2016_2026.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/data/engine/phase54_v21_oos_games.parquet",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/data/engine/phase85_v40_oos_games.parquet",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/data/engine/phase123_v55_oos_games.parquet",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/data/calibration/wiring_order_v2_qb_perturbation_and_ratings_2026_11_29.json",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.agents/skills/calibration-pipeline/SKILL.md"
+      ]
+    },
+    {
+      "step_id": "w4-s02",
+      "verdict": "confirmed",
+      "reasons": [
+        "All source, test, and log artifacts post-date run_started_at (2026-12-01T22:49:37.294277Z): `weathernext_earth2_adapter.py` (23:20:43Z), `test_weathernext_earth2_adapter.py` (23:23:07Z), `w4-ml-service-tests.log` (23:24:38Z, 2/2 Python weather tests PASSED), `weathernext-adapter.ts` (23:40:59Z), `weathernext-adapter.test.ts` (23:41:01Z), and `w4-weathernext-vitest.log` (23:41:29Z, 2/2 vitest tests PASSED).",
+        "Both Python and TypeScript adapters implement WeatherNext 3 -> Earth2Studio -> NWS fallback, enforce TB (`Raymond James Stadium`) as outdoor (`is_dome=False` / `isDome=false`, matching `game-weather.ts`), and grep across `gse-ml-service/app/` and `apps/web/lib/` confirms zero `openweathermap` usage.",
+        "Non-blocking observations: (1) `floor(0.90*(n-1))` in `EnsembleDistribution.from_members` (`weathernext_earth2_adapter.py:48-50`) and `quantiles` (`weathernext-adapter.ts:56`) collapses `p90 == p10` on 2-element test fixtures (`p90 >= p10` assertion masks it), (2) Python NWS parser (`weathernext_earth2_adapter.py:133`) `.split()[0]` would raise `IndexError` on an empty `windSpeed` string, (3) provider fallback is tested via unset env vars rather than HTTP 5xx responses, and (4) adapters are standalone/unwired (`weathernext-adapter.ts` does not call `assertIngestible`, and `coding-agent/SKILL.md` repo-wide `agent:eval`/`guardrails` are deferred to Wave 6)."
+      ],
+      "evidence_checked": [
+        "C:/Users/Garrett/gse-ml-service/app/weather/weathernext_earth2_adapter.py",
+        "C:/Users/Garrett/gse-ml-service/app/tests/test_weathernext_earth2_adapter.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/lib/weather/weathernext-adapter.ts",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/__tests__/weathernext-adapter.test.ts",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/apps/web/lib/weather/game-weather.ts",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w4-weathernext-vitest.log",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w4-ml-service-tests.log"
+      ]
+    },
+    {
+      "step_id": "w4-s03",
+      "verdict": "confirmed",
+      "reasons": [
+        "All artifacts and logs post-date run_started_at (2026-12-01T22:49:37.294277Z): `prop_clv_audit_duckdb.py` (23:23:12Z), `test_prop_clv_audit_duckdb.py` (23:23:14Z), and `w4-prop-clv-tests.log` (23:42:05Z, 1 passed in 0.66s).",
+        "Real non-mocked DuckDB execution creates isolated `audit_only.prop_clv_audit` and Parquet export, computes exact multiplicative two-way de-vig (`devig_two_way`) and `clv_vs_close = model_prob - close_fair_prob`, and enforces fail-closed Zero-Bookmaker-Anchoring in `read_prop_clv_audit` (`PermissionError` for `training`, `prior`, `model_feature`, `feature_store`, or any purpose outside `{settlement, ev_audit, clv_report}`).",
+        "Non-blocking observations: `test_prop_clv_audit_duckdb.py` verifies `close_fair_prob` on `p1` (`over`) and `pq_file.exists()`, though it does not explicitly assert `clv_vs_close`, `p2` (`under`), or read back Parquet rows, and `prop_clv_audit_duckdb.py` is currently standalone (`coding-agent/SKILL.md` repo-wide `agent:eval`/`guardrails` deferred to Wave 6)."
+      ],
+      "evidence_checked": [
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/scripts/ops/prop_clv_audit_duckdb.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/tests/ops/test_prop_clv_audit_duckdb.py",
+        "C:/Users/Garrett/Sports-worktrees/antigravity-full-rollout-2026-12-01/.skill-librarian/runs/antigravity-2026-12-01/evidence/w4-prop-clv-tests.log",
+        "C:/Users/Garrett/.gemini/config/skills/coding-agent/SKILL.md"
+      ]
+    }
+  ]
+}

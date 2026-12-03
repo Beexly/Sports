@@ -1,0 +1,29 @@
+{
+  "timestamp_cst": "2026-12-01 23:41:05",
+  "neon_available_extensions": [
+    {
+      "name": "pg_trgm",
+      "default": "1.6",
+      "installed": null
+    },
+    {
+      "name": "vector",
+      "default": "0.8.7",
+      "installed": "0.8.0"
+    }
+  ],
+  "pg_pinecone_available_on_neon": false,
+  "queries_evaluated": 100,
+  "pgvector_hnsw": {
+    "corpus_rows": 298864,
+    "p50_ms": 178.03,
+    "p95_ms": 574.25,
+    "recall_at_10": 0.91
+  },
+  "offline_pageindex_bm25": {
+    "indexed_chunks": 344,
+    "p50_ms": 0.93,
+    "p95_ms": 2.06,
+    "recall_at_10": 0.71
+  }
+}

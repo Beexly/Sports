@@ -1,0 +1,559 @@
+{
+  "generated_at_cst": "2026-12-02 08:10:04 CST",
+  "skill": "dgx-spark-skills",
+  "bookmaker_features_count": 0,
+  "archive2_nfl_situational_physics": {
+    "weather_wind_validation": [
+      {
+        "bucket": "0 to 5 mph",
+        "n_games": 1252,
+        "avg_pts": 45.4,
+        "pass_rate": 0.58,
+        "under_rate": 0.47,
+        "empirical_delta_vs_calm": 0.0,
+        "open_meteo_model_delta_at_rep_mph": -0.0,
+        "direction_match": true
+      },
+      {
+        "bucket": "6 to 10 mph",
+        "n_games": 2151,
+        "avg_pts": 43.9,
+        "pass_rate": 0.58,
+        "under_rate": 0.5,
+        "empirical_delta_vs_calm": -1.5,
+        "open_meteo_model_delta_at_rep_mph": -0.0,
+        "direction_match": true
+      },
+      {
+        "bucket": "11 to 15 mph",
+        "n_games": 1283,
+        "avg_pts": 42.1,
+        "pass_rate": 0.57,
+        "under_rate": 0.56,
+        "empirical_delta_vs_calm": -3.3,
+        "open_meteo_model_delta_at_rep_mph": -0.26,
+        "direction_match": true
+      },
+      {
+        "bucket": "16 to 20 mph",
+        "n_games": 353,
+        "avg_pts": 41.9,
+        "pass_rate": 0.56,
+        "under_rate": 0.53,
+        "empirical_delta_vs_calm": -3.5,
+        "open_meteo_model_delta_at_rep_mph": -1.785,
+        "direction_match": true
+      },
+      {
+        "bucket": "Over 20 mph",
+        "n_games": 131,
+        "avg_pts": 37.9,
+        "pass_rate": 0.54,
+        "under_rate": 0.6,
+        "empirical_delta_vs_calm": -7.5,
+        "open_meteo_model_delta_at_rep_mph": -4.02,
+        "direction_match": true
+      }
+    ],
+    "weather_sky_validation": [
+      {
+        "bucket": "Dry",
+        "n_games": 4383,
+        "avg_pts": 44.0,
+        "under_rate": 0.5,
+        "epa": -0.007,
+        "empirical_delta_vs_dry": 0.0,
+        "open_meteo_model_delta_at_rep_precip": -0.0
+      },
+      {
+        "bucket": "Rain",
+        "n_games": 618,
+        "avg_pts": 40.2,
+        "under_rate": 0.6,
+        "epa": -0.05,
+        "empirical_delta_vs_dry": -3.8,
+        "open_meteo_model_delta_at_rep_precip": -0.579
+      },
+      {
+        "bucket": "Heavy rain (0.25 in+)",
+        "n_games": 63,
+        "avg_pts": 36.0,
+        "under_rate": 0.68,
+        "epa": -0.093,
+        "empirical_delta_vs_dry": -8.0,
+        "open_meteo_model_delta_at_rep_precip": -1.157
+      },
+      {
+        "bucket": "Snow",
+        "n_games": 140,
+        "avg_pts": 43.3,
+        "under_rate": 0.45,
+        "epa": -0.025,
+        "empirical_delta_vs_dry": -0.7,
+        "open_meteo_model_delta_at_rep_precip": -1.157
+      },
+      {
+        "bucket": "Fog",
+        "n_games": 427,
+        "avg_pts": 41.6,
+        "under_rate": 0.56,
+        "epa": -0.041,
+        "empirical_delta_vs_dry": -2.4,
+        "open_meteo_model_delta_at_rep_precip": -1.157
+      }
+    ],
+    "weather_temp_summary": [
+      {
+        "bucket": "20 F or colder",
+        "n_games": 92,
+        "avg_pts": 40.4,
+        "under_rate": 0.56,
+        "home_win": 0.61,
+        "empirical_delta_vs_mild": -4.6
+      },
+      {
+        "bucket": "21 to 32 F",
+        "n_games": 282,
+        "avg_pts": 45.0,
+        "under_rate": 0.42,
+        "home_win": 0.62,
+        "empirical_delta_vs_mild": 0.0
+      },
+      {
+        "bucket": "33 to 45 F",
+        "n_games": 793,
+        "avg_pts": 43.4,
+        "under_rate": 0.54,
+        "home_win": 0.56,
+        "empirical_delta_vs_mild": -1.6
+      },
+      {
+        "bucket": "46 to 60 F",
+        "n_games": 1464,
+        "avg_pts": 43.6,
+        "under_rate": 0.52,
+        "home_win": 0.57,
+        "empirical_delta_vs_mild": -1.4
+      },
+      {
+        "bucket": "61 to 75 F",
+        "n_games": 1535,
+        "avg_pts": 43.6,
+        "under_rate": 0.5,
+        "home_win": 0.55,
+        "empirical_delta_vs_mild": -1.4
+      },
+      {
+        "bucket": "76 to 85 F",
+        "n_games": 756,
+        "avg_pts": 43.4,
+        "under_rate": 0.51,
+        "home_win": 0.55,
+        "empirical_delta_vs_mild": -1.6
+      },
+      {
+        "bucket": "Above 85 F",
+        "n_games": 248,
+        "avg_pts": 43.1,
+        "under_rate": 0.49,
+        "home_win": 0.5,
+        "empirical_delta_vs_mild": -1.9
+      }
+    ],
+    "loud_roofs": [
+      {
+        "roof": "Dome or closed roof",
+        "n": "1677",
+        "noise": "0.11",
+        "homeWin": "0.55"
+      },
+      {
+        "roof": "Open air",
+        "n": "5111",
+        "noise": "0.06",
+        "homeWin": "0.57"
+      }
+    ],
+    "top_10_loud_venues_n_ge_25": [
+      {
+        "stadium": "Lumen Field",
+        "team": "SEA",
+        "roof": "outdoors",
+        "n_games": 80,
+        "noise_idx": 0.44,
+        "fs_eff": 0.22,
+        "to_eff": 0.03,
+        "z_score": 2.22,
+        "home_win": 0.59
+      },
+      {
+        "stadium": "Acrisure Stadium",
+        "team": "PIT",
+        "roof": "outdoors",
+        "n_games": 78,
+        "noise_idx": 0.41,
+        "fs_eff": 0.33,
+        "to_eff": -0.04,
+        "z_score": 2.07,
+        "home_win": 0.65
+      },
+      {
+        "stadium": "Hard Rock Stadium",
+        "team": "MIA",
+        "roof": "outdoors",
+        "n_games": 77,
+        "noise_idx": 0.32,
+        "fs_eff": 0.25,
+        "to_eff": 0.01,
+        "z_score": 1.62,
+        "home_win": 0.61
+      },
+      {
+        "stadium": "Huntington Bank Field",
+        "team": "CLE",
+        "roof": "outdoors",
+        "n_games": 77,
+        "noise_idx": 0.3,
+        "fs_eff": 0.13,
+        "to_eff": 0.22,
+        "z_score": 1.52,
+        "home_win": 0.48
+      },
+      {
+        "stadium": "Nissan Stadium",
+        "team": "TEN",
+        "roof": "outdoors",
+        "n_games": 79,
+        "noise_idx": 0.26,
+        "fs_eff": 0.23,
+        "to_eff": 0.02,
+        "z_score": 1.31,
+        "home_win": 0.48
+      },
+      {
+        "stadium": "Mercedes-Benz Stadium",
+        "team": "ATL",
+        "roof": "open",
+        "n_games": 70,
+        "noise_idx": 0.25,
+        "fs_eff": 0.28,
+        "to_eff": -0.16,
+        "z_score": 1.26,
+        "home_win": 0.47
+      },
+      {
+        "stadium": "Empower Field at Mile High",
+        "team": "DEN",
+        "roof": "outdoors",
+        "n_games": 79,
+        "noise_idx": 0.23,
+        "fs_eff": 0.11,
+        "to_eff": 0.03,
+        "z_score": 1.16,
+        "home_win": 0.61
+      },
+      {
+        "stadium": "AT&T Stadium",
+        "team": "DAL",
+        "roof": "closed",
+        "n_games": 78,
+        "noise_idx": 0.21,
+        "fs_eff": 0.2,
+        "to_eff": -0.02,
+        "z_score": 1.06,
+        "home_win": 0.64
+      },
+      {
+        "stadium": "Bank of America Stadium",
+        "team": "CAR",
+        "roof": "outdoors",
+        "n_games": 77,
+        "noise_idx": 0.15,
+        "fs_eff": -0.1,
+        "to_eff": 0.1,
+        "z_score": 0.76,
+        "home_win": 0.44
+      },
+      {
+        "stadium": "U.S. Bank Stadium",
+        "team": "MIN",
+        "roof": "dome",
+        "n_games": 77,
+        "noise_idx": 0.11,
+        "fs_eff": 0.01,
+        "to_eff": 0.04,
+        "z_score": 0.56,
+        "home_win": 0.68
+      }
+    ],
+    "top_5_clock_iq": [
+      {
+        "team": "LAR",
+        "coach": "Sean McVay",
+        "clock_iq": 80.0,
+        "rank": 1,
+        "drill_poe": 16.3,
+        "burned_pg": 1.2
+      },
+      {
+        "team": "LV",
+        "coach": "Klint Kubiak",
+        "clock_iq": 73.0,
+        "rank": 2,
+        "drill_poe": 9.8,
+        "burned_pg": 0.82
+      },
+      {
+        "team": "NO",
+        "coach": "Kellen Moore",
+        "clock_iq": 70.0,
+        "rank": 3,
+        "drill_poe": 8.1,
+        "burned_pg": 0.4
+      },
+      {
+        "team": "CHI",
+        "coach": "Ben Johnson",
+        "clock_iq": 67.0,
+        "rank": 4,
+        "drill_poe": 2.7,
+        "burned_pg": 0.3
+      },
+      {
+        "team": "DET",
+        "coach": "Dan Campbell",
+        "clock_iq": 67.0,
+        "rank": 5,
+        "drill_poe": 5.0,
+        "burned_pg": 0.2
+      }
+    ],
+    "bottom_5_clock_iq": [
+      {
+        "team": "NYJ",
+        "coach": "Aaron Glenn",
+        "clock_iq": 34.0,
+        "rank": 28,
+        "drill_poe": -5.2,
+        "burned_pg": 0.64
+      },
+      {
+        "team": "CLE",
+        "coach": "Todd Monken",
+        "clock_iq": 26.0,
+        "rank": 29,
+        "drill_poe": 0.6,
+        "burned_pg": 0.9
+      },
+      {
+        "team": "IND",
+        "coach": "Shane Steichen",
+        "clock_iq": 23.0,
+        "rank": 30,
+        "drill_poe": -0.4,
+        "burned_pg": 0.64
+      },
+      {
+        "team": "TEN",
+        "coach": "Robert Saleh",
+        "clock_iq": 22.0,
+        "rank": 31,
+        "drill_poe": -2.5,
+        "burned_pg": 0.8
+      },
+      {
+        "team": "TB",
+        "coach": "Todd Bowles",
+        "clock_iq": 19.0,
+        "rank": 32,
+        "drill_poe": 5.0,
+        "burned_pg": 1.2
+      }
+    ],
+    "top_5_onfield_cap": [
+      {
+        "team": "KC",
+        "on_field_pct": 0.88,
+        "ir_cap": 8.8,
+        "idle_cap": 24.2
+      },
+      {
+        "team": "SEA",
+        "on_field_pct": 0.88,
+        "ir_cap": 9.2,
+        "idle_cap": 27.5
+      },
+      {
+        "team": "TB",
+        "on_field_pct": 0.88,
+        "ir_cap": 4.9,
+        "idle_cap": 26.2
+      },
+      {
+        "team": "TEN",
+        "on_field_pct": 0.88,
+        "ir_cap": 6.4,
+        "idle_cap": 23.4
+      },
+      {
+        "team": "BAL",
+        "on_field_pct": 0.87,
+        "ir_cap": 8.0,
+        "idle_cap": 22.8
+      }
+    ],
+    "bottom_5_onfield_cap": [
+      {
+        "team": "ATL",
+        "on_field_pct": 0.71,
+        "ir_cap": 10.8,
+        "idle_cap": 44.3
+      },
+      {
+        "team": "MIA",
+        "on_field_pct": 0.71,
+        "ir_cap": 6.8,
+        "idle_cap": 26.6
+      },
+      {
+        "team": "NO",
+        "on_field_pct": 0.7,
+        "ir_cap": 12.8,
+        "idle_cap": 40.1
+      },
+      {
+        "team": "NYG",
+        "on_field_pct": 0.64,
+        "ir_cap": 65.8,
+        "idle_cap": 21.2
+      },
+      {
+        "team": "GB",
+        "on_field_pct": 0.57,
+        "ir_cap": 53.3,
+        "idle_cap": 55.6
+      }
+    ],
+    "top_12_active_referees_by_abs_over_z": [
+      {
+        "referee": "Bill Vinovich",
+        "games": 278,
+        "flags_pg": 11.2,
+        "home_win": 0.53,
+        "over_rate": 0.45,
+        "home_win_z": -1.0,
+        "over_z": -1.6
+      },
+      {
+        "referee": "Shawn Hochuli",
+        "games": 135,
+        "flags_pg": 13.1,
+        "home_win": 0.53,
+        "over_rate": 0.43,
+        "home_win_z": -0.9,
+        "over_z": -1.4
+      },
+      {
+        "referee": "Adrian Hill",
+        "games": 117,
+        "flags_pg": 12.8,
+        "home_win": 0.48,
+        "over_rate": 0.45,
+        "home_win_z": -1.9,
+        "over_z": -0.9
+      },
+      {
+        "referee": "Brad Rogers",
+        "games": 97,
+        "flags_pg": 12.2,
+        "home_win": 0.55,
+        "over_rate": 0.54,
+        "home_win_z": -0.3,
+        "over_z": 0.8
+      },
+      {
+        "referee": "Brad Allen",
+        "games": 195,
+        "flags_pg": 12.0,
+        "home_win": 0.56,
+        "over_rate": 0.47,
+        "home_win_z": -0.1,
+        "over_z": -0.7
+      },
+      {
+        "referee": "Alan Eck",
+        "games": 54,
+        "flags_pg": 10.9,
+        "home_win": 0.67,
+        "over_rate": 0.44,
+        "home_win_z": 1.5,
+        "over_z": -0.7
+      },
+      {
+        "referee": "John Hussey",
+        "games": 185,
+        "flags_pg": 11.8,
+        "home_win": 0.66,
+        "over_rate": 0.48,
+        "home_win_z": 2.6,
+        "over_z": -0.5
+      },
+      {
+        "referee": "Land Clark",
+        "games": 100,
+        "flags_pg": 12.0,
+        "home_win": 0.42,
+        "over_rate": 0.47,
+        "home_win_z": -2.9,
+        "over_z": -0.5
+      },
+      {
+        "referee": "Carl Cheffers",
+        "games": 291,
+        "flags_pg": 13.1,
+        "home_win": 0.61,
+        "over_rate": 0.51,
+        "home_win_z": 1.6,
+        "over_z": 0.4
+      },
+      {
+        "referee": "Shawn Smith",
+        "games": 134,
+        "flags_pg": 12.1,
+        "home_win": 0.51,
+        "over_rate": 0.51,
+        "home_win_z": -1.2,
+        "over_z": 0.4
+      },
+      {
+        "referee": "Scott Novak",
+        "games": 116,
+        "flags_pg": 11.9,
+        "home_win": 0.46,
+        "over_rate": 0.48,
+        "home_win_z": -2.3,
+        "over_z": -0.3
+      },
+      {
+        "referee": "Alex Kemp",
+        "games": 136,
+        "flags_pg": 12.7,
+        "home_win": 0.54,
+        "over_rate": 0.5,
+        "home_win_z": -0.5,
+        "over_z": 0.2
+      }
+    ]
+  },
+  "archive5_vakyr_calibration": {
+    "period": "2026-09-01..2026-11-18",
+    "matches": 38241,
+    "months_count": 3,
+    "overall_bin_rows": 48,
+    "monthly_bin_rows": 132,
+    "total_market_observations_n": 267529,
+    "sample_weighted_ece": 0.035692,
+    "max_bin_calibration_gap": 0.3811,
+    "kernel_smooth_ece_bw05": 0.024858
+  }
+}

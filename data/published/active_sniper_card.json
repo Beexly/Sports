@@ -1,46 +1,50 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-29T19:25:22.312560+00:00",
+  "generated_at_utc": "2026-12-03T20:49:40Z",
   "status": "ACTIVE",
   "unlocked": true,
   "max_plays_per_week": 5,
-  "walkforward_summary": {
-    "oos_weeks": "4-11",
-    "record": "24-6-0",
-    "win_rate": 0.8,
-    "net_units": 15.8184,
-    "roi": 0.5273,
-    "indoor_dome_ece": 0.06104,
-    "outdoor_ece": 0.0293,
-    "verified_positive": true
-  },
   "plays": [
     {
-      "id": "w12_sun_2026_12_lv_cle_prop",
-      "gameId": "2026_12_LV_CLE",
-      "market": "PLAYER_PROP",
+      "id": "w13_tnf_2026_13_kc_la_ml_kc",
+      "gameId": "2026_13_KC_LA",
+      "market": "MONEYLINE",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-11-30T01:20:00Z",
+      "commenceTime": "2026-12-04T01:15:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-29T19:25:22Z"
+        "merkleCommittedAt": "2026-12-03T20:49:40Z"
       }
     },
     {
-      "id": "w12_sun_2026_12_sea_sf_prop",
-      "gameId": "2026_12_SEA_SF",
-      "market": "PLAYER_PROP",
+      "id": "w13_tnf_2026_13_kc_la_spread_kc",
+      "gameId": "2026_13_KC_LA",
+      "market": "SPREAD",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-11-29T21:25:00Z",
+      "commenceTime": "2026-12-04T01:15:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-29T19:25:22Z"
+        "merkleCommittedAt": "2026-12-03T20:49:40Z"
+      }
+    },
+    {
+      "id": "w13_tnf_2026_13_kc_la_total_over_43_5",
+      "gameId": "2026_13_KC_LA",
+      "market": "TOTAL",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-04T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-12-03T20:49:40Z"
       }
     }
   ]

@@ -1,0 +1,534 @@
+{
+  "schema": "gse_gsi_overnight_api_probe_log_v1",
+  "generated_at_utc": "2026-12-03T09:53:30Z",
+  "source_probes": {
+    "semantic_scholar": {
+      "status": "PROBED_ONCE_THIS_HOUR",
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "timestamp_utc": "2026-12-03T09:51:52Z",
+      "note": "Probed once at 09:51:52Z within 1/hr cap; no second call permitted before 10:52Z."
+    },
+    "core": {
+      "status": "BLOCKED",
+      "ok": false,
+      "timestamp_utc": "2026-12-03T09:53:17Z",
+      "reason": "LLC not in CORE registry; substituted Europe PMC + OpenAIRE cleanly"
+    },
+    "europe_pmc": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 694.3,
+      "timestamp_utc": "2026-12-03T09:53:18Z",
+      "error": null
+    },
+    "openaire": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 2454.5,
+      "timestamp_utc": "2026-12-03T09:53:20Z",
+      "error": null
+    },
+    "arxiv": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 563.3,
+      "timestamp_utc": "2026-12-03T09:53:21Z",
+      "error": null
+    },
+    "openalex": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 483.8,
+      "timestamp_utc": "2026-12-03T09:53:21Z",
+      "error": null
+    },
+    "crossref": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 2237.6,
+      "timestamp_utc": "2026-12-03T09:53:23Z",
+      "error": null
+    },
+    "pubmed": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 215.3,
+      "timestamp_utc": "2026-12-03T09:53:24Z",
+      "error": null
+    },
+    "biorxiv_medrxiv": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1354.3,
+      "timestamp_utc": "2026-12-03T09:53:25Z",
+      "error": null
+    },
+    "huggingface_papers": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 111.9,
+      "timestamp_utc": "2026-12-03T09:53:25Z",
+      "error": null
+    },
+    "github": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 487.3,
+      "timestamp_utc": "2026-12-03T09:53:26Z",
+      "error": null
+    },
+    "doaj": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 226.4,
+      "timestamp_utc": "2026-12-03T09:53:26Z",
+      "error": null
+    },
+    "dblp": {
+      "status": 202,
+      "ok": true,
+      "elapsed_ms": 562.5,
+      "timestamp_utc": "2026-12-03T09:53:26Z",
+      "error": null
+    },
+    "zenodo": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 694.6,
+      "timestamp_utc": "2026-12-03T09:53:27Z",
+      "error": null
+    },
+    "kaggle_cli": {
+      "status": 200,
+      "ok": true,
+      "timestamp_utc": "2026-12-03T09:53:29Z"
+    },
+    "backbone_nflverse": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 478.0,
+      "timestamp_utc": "2026-12-03T09:53:29Z",
+      "error": null
+    },
+    "backbone_espn_nfl": {
+      "status": 403,
+      "ok": false,
+      "elapsed_ms": 108.7,
+      "timestamp_utc": "2026-12-03T09:53:29Z",
+      "error": "HTTPError 403: Forbidden"
+    },
+    "backbone_pfr_metadata": {
+      "status": 403,
+      "ok": false,
+      "elapsed_ms": 102.2,
+      "timestamp_utc": "2026-12-03T09:53:29Z",
+      "error": "HTTPError 403: Forbidden"
+    },
+    "backbone_draftkings_espn": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 187.6,
+      "timestamp_utc": "2026-12-03T09:53:29Z",
+      "error": null
+    },
+    "backbone_sleeper_state": {
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 105.2,
+      "timestamp_utc": "2026-12-03T09:53:30Z",
+      "error": null
+    }
+  },
+  "cfbd_status": {
+    "local_env_key_present": false,
+    "gmail_inbox_status": "UNVERIFIED/PENDING_OWNER_EMAIL_CHECK (no email-reader MCP active in session; requested Dec 2)"
+  },
+  "dossier_count": 32,
+  "dossiers": [
+    {
+      "source": "europe_pmc",
+      "id": "42953692",
+      "title": "Measuring eccentric hamstring strength in senior athletes: reference values, age and sex associations, and limb asymmetry.",
+      "url": "https://europepmc.org/article/MED/42953692",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Health & Injury Hazard",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_soft_tissue_asymmetry_hazard",
+      "signal_note": "Biomechanical bilateral asymmetry and soft-tissue injury susceptibility evidence"
+    },
+    {
+      "source": "europe_pmc",
+      "id": "PMC13785250",
+      "title": "Comparative analysis of isolated eccentric hamstring asymmetry and dynamic landing force asymmetry in professional soccer players",
+      "url": "https://europepmc.org/article/MED/PMC13785250",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Health & Injury Hazard",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_soft_tissue_asymmetry_hazard",
+      "signal_note": "Biomechanical bilateral asymmetry and soft-tissue injury susceptibility evidence"
+    },
+    {
+      "source": "europe_pmc",
+      "id": "43065672",
+      "title": "Comparative analysis of isolated eccentric hamstring asymmetry and dynamic landing force asymmetry in professional soccer players.",
+      "url": "https://europepmc.org/article/MED/43065672",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Health & Injury Hazard",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_soft_tissue_asymmetry_hazard",
+      "signal_note": "Biomechanical bilateral asymmetry and soft-tissue injury susceptibility evidence"
+    },
+    {
+      "source": "openaire",
+      "id": "openaire_1",
+      "title": "DOA Uncertainty Quantification With Conformal Prediction",
+      "url": "https://explore.openaire.eu/",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration / Conformal",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_open_verification_uncertainty",
+      "signal_note": "Open-access empirical uncertainty quantification benchmark"
+    },
+    {
+      "source": "openaire",
+      "id": "openaire_2",
+      "title": "Aleatoric and Epistemic Uncertainty in Conformal Prediction.",
+      "url": "https://explore.openaire.eu/",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration / Conformal",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_open_verification_uncertainty",
+      "signal_note": "Open-access empirical uncertainty quantification benchmark"
+    },
+    {
+      "source": "arxiv",
+      "id": "2608.09166v1",
+      "title": "Particle-Based Conformal Prediction for Contact-Aware Uncertainty Calibration in Stratified Configuration Spaces",
+      "url": "https://arxiv.org/abs/2608.09166v1",
+      "year": "2026",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 4 Weighted Conformal",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_sequential_distribution_shift",
+      "signal_note": "Non-exchangeable time-series conformal coverage bounds"
+    },
+    {
+      "source": "arxiv",
+      "id": "2307.16895v1",
+      "title": "Conformal PID Control for Time Series Prediction",
+      "url": "https://arxiv.org/abs/2307.16895v1",
+      "year": "2023",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 4 Weighted Conformal",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_sequential_distribution_shift",
+      "signal_note": "Non-exchangeable time-series conformal coverage bounds"
+    },
+    {
+      "source": "arxiv",
+      "id": "2010.09107v15",
+      "title": "Conformal prediction for time series",
+      "url": "https://arxiv.org/abs/2010.09107v15",
+      "year": "2020",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 4 Weighted Conformal",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_sequential_distribution_shift",
+      "signal_note": "Non-exchangeable time-series conformal coverage bounds"
+    },
+    {
+      "source": "arxiv",
+      "id": "2303.14295v1",
+      "title": "Clustering Multivariate Time Series using Energy Distance",
+      "url": "https://arxiv.org/abs/2303.14295v1",
+      "year": "2023",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 4 Weighted Conformal",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_sequential_distribution_shift",
+      "signal_note": "Non-exchangeable time-series conformal coverage bounds"
+    },
+    {
+      "source": "openalex",
+      "id": "W7234449018",
+      "title": "Information Theory Applied to Sports Betting",
+      "url": "https://doi.org/10.29327/1989232.26-113",
+      "year": "2026",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 5 Market Microstructure & De-Vig",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_proper_scoring_calibration",
+      "signal_note": "Closing-line proper scoring and market-calibration benchmarks"
+    },
+    {
+      "source": "openalex",
+      "id": "W4402679764",
+      "title": "Comparing two methods for testing the efficiency of sports betting markets",
+      "url": "https://doi.org/10.1016/j.serev.2024.100042",
+      "year": "2024",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 5 Market Microstructure & De-Vig",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_proper_scoring_calibration",
+      "signal_note": "Closing-line proper scoring and market-calibration benchmarks"
+    },
+    {
+      "source": "openalex",
+      "id": "W7226054351",
+      "title": "Predictive Power and Market Efficiency of Pre-Match Football Odds: Evidence Across Betting Markets",
+      "url": "https://openalex.org/W7226054351",
+      "year": "2026",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 5 Market Microstructure & De-Vig",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_proper_scoring_calibration",
+      "signal_note": "Closing-line proper scoring and market-calibration benchmarks"
+    },
+    {
+      "source": "openalex",
+      "id": "W4225141138",
+      "title": "Betting market efficiency and prediction in binary choice models",
+      "url": "https://doi.org/10.1007/s10479-022-04722-3",
+      "year": "2022",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 5 Market Microstructure & De-Vig",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_proper_scoring_calibration",
+      "signal_note": "Closing-line proper scoring and market-calibration benchmarks"
+    },
+    {
+      "source": "crossref",
+      "id": "10.32614/cran.package.nflfastr",
+      "title": "nflfastR: Functions to Efficiently Access NFL Play by Play Data",
+      "url": "https://doi.org/10.32614/cran.package.nflfastr",
+      "year": "2024",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 1 Matchups / EPA",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_sequential_state_valuation",
+      "signal_note": "Markov possession & fourth-down expected-points methodology"
+    },
+    {
+      "source": "crossref",
+      "id": "10.4324/9780429265167-12",
+      "title": "NFL activism and protest in the age of Trump",
+      "url": "https://doi.org/10.4324/9780429265167-12",
+      "year": "2020",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 1 Matchups / EPA",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_sequential_state_valuation",
+      "signal_note": "Markov possession & fourth-down expected-points methodology"
+    },
+    {
+      "source": "crossref",
+      "id": "10.32614/cran.package.cfbfastr",
+      "title": "cfbfastR: Access College Football Play by Play Data",
+      "url": "https://doi.org/10.32614/cran.package.cfbfastr",
+      "year": "2025",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 1 Matchups / EPA",
+      "gsi_verdict": "LEARN-ONLY",
+      "gsi_target_module": "gsi_sequential_state_valuation",
+      "signal_note": "Markov possession & fourth-down expected-points methodology"
+    },
+    {
+      "source": "pubmed",
+      "id": "PMID:43043121",
+      "title": "PubMed Biomechanical Deceleration & ACL Hazard Record 43043121",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43043121/",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Injury Durability Prior",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_noncontact_decel_injury_risk",
+      "signal_note": "High-deceleration non-contact lower-extremity injury kinematics"
+    },
+    {
+      "source": "pubmed",
+      "id": "PMID:42000943",
+      "title": "PubMed Biomechanical Deceleration & ACL Hazard Record 42000943",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42000943/",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Injury Durability Prior",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_noncontact_decel_injury_risk",
+      "signal_note": "High-deceleration non-contact lower-extremity injury kinematics"
+    },
+    {
+      "source": "pubmed",
+      "id": "PMID:41954418",
+      "title": "PubMed Biomechanical Deceleration & ACL Hazard Record 41954418",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41954418/",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Injury Durability Prior",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_noncontact_decel_injury_risk",
+      "signal_note": "High-deceleration non-contact lower-extremity injury kinematics"
+    },
+    {
+      "source": "medrxiv",
+      "id": "10.64898/2026.09.16.26363176",
+      "title": "Validating LLM judges for automated oversight of patient communication",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.09.16.26363176",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration / Abstention",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_selective_prediction_safety",
+      "signal_note": "Recent medRxiv clinical prediction & uncertainty validation method"
+    },
+    {
+      "source": "medrxiv",
+      "id": "10.64898/2026.04.29.26352088",
+      "title": "The Role of Tumor Necrosis Factor Signaling in Atherosclerosis and Stroke",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.04.29.26352088",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration / Abstention",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_selective_prediction_safety",
+      "signal_note": "Recent medRxiv clinical prediction & uncertainty validation method"
+    },
+    {
+      "source": "medrxiv",
+      "id": "10.64898/2026.10.21.26366076",
+      "title": "Diagnosis, triage and response quality of five large language models on emergency medicine vignettes: a blinded comparison",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.21.26366076",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration / Abstention",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_selective_prediction_safety",
+      "signal_note": "Recent medRxiv clinical prediction & uncertainty validation method"
+    },
+    {
+      "source": "huggingface_papers",
+      "id": "2612.02623",
+      "title": "Rethinking Cross-View Geo-Localization: A Probabilistic Motivation",
+      "url": "https://huggingface.co/papers/2612.02623",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 3 Simulation / Reasoning Priors",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_foundation_reasoning_verifier",
+      "signal_note": "Frontier ML calibration & reasoning verification architecture"
+    },
+    {
+      "source": "huggingface_papers",
+      "id": "2611.37479",
+      "title": "Particle Forcing: Guiding Spatio-Temporal Layouts, Learning Physics-Aware Generation",
+      "url": "https://huggingface.co/papers/2611.37479",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 3 Simulation / Reasoning Priors",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_foundation_reasoning_verifier",
+      "signal_note": "Frontier ML calibration & reasoning verification architecture"
+    },
+    {
+      "source": "huggingface_papers",
+      "id": "2612.02018",
+      "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+      "url": "https://huggingface.co/papers/2612.02018",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 3 Simulation / Reasoning Priors",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_foundation_reasoning_verifier",
+      "signal_note": "Frontier ML calibration & reasoning verification architecture"
+    },
+    {
+      "source": "github",
+      "id": "donlnz/nonconformist",
+      "title": "donlnz/nonconformist: Python implementation of the conformal prediction framework.",
+      "url": "https://github.com/donlnz/nonconformist",
+      "year": "2026",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 4 Conformal Intervals",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_open_verification_runtime",
+      "signal_note": "Production open-source conformal prediction library & test reference"
+    },
+    {
+      "source": "github",
+      "id": "henrikbostrom/crepes",
+      "title": "henrikbostrom/crepes: Python package for conformal prediction",
+      "url": "https://github.com/henrikbostrom/crepes",
+      "year": "2026",
+      "gse_verdict": "TEST",
+      "gse_target_layer": "Stage 4 Conformal Intervals",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_open_verification_runtime",
+      "signal_note": "Production open-source conformal prediction library & test reference"
+    },
+    {
+      "source": "doaj",
+      "id": "001231c2260e467cb7f48683daabb193",
+      "title": "Operational Digital Shadow for Onshore Wind Energy Systems",
+      "url": "https://doaj.org",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_open_access_evidence_pack",
+      "signal_note": "CC-licensed open-access statistical validation paper"
+    },
+    {
+      "source": "doaj",
+      "id": "009bdea2c981445a8e62e703fc07016f",
+      "title": "A robust and uncertainty-aware machine learning framework for PM2.5 prediction in a coastal urban Indian environment: implications for sustainable air quality management",
+      "url": "https://doaj.org",
+      "year": "2026",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 4 Calibration",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_open_access_evidence_pack",
+      "signal_note": "CC-licensed open-access statistical validation paper"
+    },
+    {
+      "source": "zenodo",
+      "id": "3268671",
+      "title": "Worklab: a wheelchair biomechanics mini-package",
+      "url": "https://zenodo.org/records/3268671",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Player Kinematics",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_reproducible_benchmark_archive",
+      "signal_note": "Open DOI-backed biomechanical & tracking artifact benchmark"
+    },
+    {
+      "source": "zenodo",
+      "id": "11158505",
+      "title": "Learn from Human-driving Accidents to Attack Autonomous Driving_Practical Traffic Flow Attacks on Decision-making",
+      "url": "https://zenodo.org/records/11158505",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Player Kinematics",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_reproducible_benchmark_archive",
+      "signal_note": "Open DOI-backed biomechanical & tracking artifact benchmark"
+    },
+    {
+      "source": "zenodo",
+      "id": "18598087",
+      "title": "a landmine press test involving 24 male athletes, based on video-based and GymAware measurements",
+      "url": "https://zenodo.org/records/18598087",
+      "year": "2025",
+      "gse_verdict": "LEARN-ONLY",
+      "gse_target_layer": "Stage 1 Player Kinematics",
+      "gsi_verdict": "TEST",
+      "gsi_target_module": "gsi_reproducible_benchmark_archive",
+      "signal_note": "Open DOI-backed biomechanical & tracking artifact benchmark"
+    }
+  ]
+}

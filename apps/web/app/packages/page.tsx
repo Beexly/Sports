@@ -23,6 +23,7 @@ import {
 } from "@/lib/governance/gse_seo_wcag22_and_posthog_516325_pack";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
+import { PackagesHeadline } from "./_components/packages-headline";
 import { SingleSlateCard, MembershipPlans } from "./_components/two-door-checkout";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,9 @@ export const metadata: Metadata = {
   title: { absolute: "Pro Membership & Auto-Rotating Slate Packs | Galaxy Sports Edge" },
   description:
     "Unified Whop checkout for Galaxy Sports Edge: $39 Credit-Back Sunday Slate, $149 Rest-of-Season Pass, continuous multi-sport +EV Scanner, and Free Whop War Room access.",
+  alternates: {
+    canonical: "/packages",
+  },
   openGraph: {
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
@@ -81,8 +85,13 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
   },
 ];
 
-export default async function PackagesPage(): Promise<JSX.Element> {
+export default async function PackagesPage({
+  searchParams,
+}: {
+  searchParams?: { checkout?: string };
+} = {}): Promise<JSX.Element> {
   const gate = await getStage5GateStatus();
+  const checkoutClosedBanner = searchParams?.checkout === "closed" || !gate.checkoutEnabled;
   const activeSlate = getActiveSlateMeta();
   const orderedOffers = [...TWO_DOOR_PACK_OFFERS].sort((a, b) =>
     a.slug === "sunday-full-slate-pack" ? -1 : b.slug === "sunday-full-slate-pack" ? 1 : 0,
@@ -117,9 +126,13 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               Join Free Whop War Room | $0
             </TrackedCheckoutLink>
           </div>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-gse-white sm:text-6xl">
-            Two doors. One standard.
-          </h1>
+          <PackagesHeadline
+            defaultHeadline="Two doors. One standard."
+            slateLabel={activeSlate.slateLabel}
+            week={activeSlate.week}
+            officialPlayCount={gate.officialPlayCount}
+            checkoutEnabled={gate.checkoutEnabled}
+          />
           <p className="mt-5 max-w-2xl text-base leading-7 text-ion-1 sm:text-lg">
             Unlock the featured{" "}
             <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> (full $39
@@ -149,6 +162,28 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                 Full Sunday credit applies toward $149 Rest-of-Season + Playoffs
               </span>
             </div>
+
+            {searchParams?.checkout === "closed" || checkoutClosedBanner ? (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="packages-checkout-closed-banner"
+                className="flex flex-wrap items-center justify-between gap-3 border border-gse-cyan/50 bg-gse-cyan/10 px-4 py-3 text-xs leading-5 text-ion-1"
+              >
+                <span>
+                  Single-slate checkout opens once pregame injury, line-move, and final verification
+                  checks clear. Inspect live market edges now or join free pre-inactives alerts below.
+                </span>
+                <span className="flex flex-wrap items-center gap-4 font-numerals font-semibold uppercase tracking-[0.12em]">
+                  <Link href="/ev" className="text-gse-cyan underline underline-offset-4 hover:text-gse-white">
+                    Open Free /ev Scanner -&gt;
+                  </Link>
+                  <a href="#offer-email-capture" className="text-gse-gold underline underline-offset-4 hover:text-gse-white">
+                    Get Free Pre-Inactives Alerts -&gt;
+                  </a>
+                </span>
+              </div>
+            ) : null}
 
             {/* Two clear focal doors: zero competing button wall */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -352,7 +387,9 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           </ol>
         </section>
 
-        <OfferEmailCaptureBar surface="packages" className="mt-12" />
+        <div id="offer-email-capture">
+          <OfferEmailCaptureBar surface="packages" className="mt-12" />
+        </div>
 
         {/* Record link */}
         <section className="mt-16 border border-mineral bg-eclipse p-6 sm:p-8">

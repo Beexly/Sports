@@ -1,15 +1,16 @@
 {
   "schema": "gse.member_delivery_manifest.v1",
-  "updated_at_utc": "2026-11-29T19:25:22Z",
+  "updated_at_utc": "2026-12-03T20:49:40Z",
   "season": 2026,
-  "week": 12,
-  "slate_key": "w12_sunday_11game_sniper",
-  "calibrated_card_relpath": "data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
-  "merkle_commitment_relpath": "data/engine/week12_sunday_merkle_commitment.json",
+  "week": 13,
+  "slate_key": "w13_tnf_kc_la_sniper",
+  "calibrated_card_relpath": "data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+  "merkle_commitment_relpath": "data/engine/week13_tnf_merkle_commitment.json",
   "active_sniper_card_relpath": "data/published/active_sniper_card.json",
-  "expected_merkle_root": "4771d979004c790c4d546b9d5eb0c4c234f975e2a7b026e235c22ee230f25f89",
+  "expected_merkle_root": "95d450f4ba1305719c6b130af3188bf55339193c3b85c81bf29aac7c1703b163",
   "committed_pick_ids": [
-    "w12_sun_2026_12_lv_cle_prop",
-    "w12_sun_2026_12_sea_sf_prop"
+    "w13_tnf_2026_13_kc_la_ml_kc",
+    "w13_tnf_2026_13_kc_la_spread_kc",
+    "w13_tnf_2026_13_kc_la_total_over_43_5"
   ]
 }
