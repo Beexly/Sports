@@ -78,6 +78,9 @@ async function callPicks(): Promise<{ status: number; body: Record<string, unkno
 
 describe("/api/picks — stale-data kill switch", () => {
   beforeEach(() => {
+    // Pin outside CDT 02:30-06:30 CT overnight quiet hours so minutesAgo(241) triggers stale_data 503.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-08T20:00:00Z"));
     mocks.forceNoBetIfStale = false;
     mocks.pickFindMany.mockReset().mockResolvedValue([]);
     mocks.pickFindFirst.mockReset().mockResolvedValue(null);
@@ -89,6 +92,7 @@ describe("/api/picks — stale-data kill switch", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
