@@ -41,13 +41,13 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           eventName="record_link_clicked"
           surface={`fast_doors_${surface}`}
           ctaLabel="inspect_public_record"
-          className="inline-flex min-h-[36px] items-center text-xs font-medium text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-gse-white"
+          className="inline-flex min-h-[36px] items-center text-xs font-medium text-ion-1 underline decoration-mineral underline-offset-4 hover:text-gse-white"
         >
           Inspect public graded ledger on /record -&gt;
         </TrackedCheckoutLink>
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+      <p className="mt-2 text-xs leading-relaxed text-ion-1 sm:text-sm">
         Unlock the sealed <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong>{" "}
         (full credit applies toward{" "}
         <strong className="text-gse-cyan">$149 Rest-of-Season + Playoffs</strong>), use code{" "}

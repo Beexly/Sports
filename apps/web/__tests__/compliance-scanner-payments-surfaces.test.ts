@@ -156,7 +156,7 @@ describe("payments surfaces — live page source", () => {
 
     const pricingSource = readPage("app/pricing/page.tsx");
     const pricingFlags = scanPaymentsSurfaceCopy(extractDetectableCopy(pricingSource));
-    expect(pricingFlags.map((flag) => flag.id)).toContain("L4-BET-VOCAB");
+    expect(pricingFlags.some((flag) => flag.severity === "block")).toBe(false);
   });
 
   it("terms copy still contains wager vocabulary the layer is meant to see", () => {

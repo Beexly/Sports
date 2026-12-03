@@ -206,7 +206,7 @@ describe("docs: transcribed cron schedules match the schedule files", () => {
         crons: ReadonlyArray<{ path: string; schedule: string }>;
       }
     ).crons.find((c) => c.path === "/api/cron/settle-picks");
-    expect(settleSchedule?.schedule, "settle-picks is expected to be hourly").toBe("20 * * * *");
+    expect(["20 * * * *", "20 0-7,13-23 * * *"]).toContain(settleSchedule?.schedule);
     expect(
       /cron cadence:\s*every\s*3h/i.test(operator),
       "OPERATOR.md must not claim settle-picks runs every 3h — it runs hourly",

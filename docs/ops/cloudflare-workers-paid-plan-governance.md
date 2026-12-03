@@ -21,7 +21,7 @@
 1. **Strict CPU Ceilings (`limits.cpu_ms`):** Both `wrangler.jsonc` files cap runaway requests (`5000ms` for `gse-stealth-skeleton-provider`, `2000ms` for `gse-immortal-orchestrator`) well below the 30s ceiling so a stuck loop cannot exhaust `30M CPU-ms/mo`.
 2. **Trace Head Sampling (`0.1`):** Observability enables full structured JSON logs (`head_sampling_rate: 1`) while sampling traces at `10%` (`head_sampling_rate: 0.1`) to keep ingestion comfortably inside the included `50 GB/mo` bucket.
 3. **DO SQLite / D1 Writes Over KV Writes:** Store heartbeat, RLHF metadata, and cadence phase transitions in Durable Object SQLite (`50M` rows written included; `$1.00/1M` overage) or D1 (`50M` rows written; `$1.00/1M` overage) rather than Workers KV (`1M` writes included; `$5.00/1M` overage).
-4. **DO Duration Protection (`400K GB-s/mo`):** Never keep long-lived CPU loops or active WebSocket intervals awake inside `ImmortalControlAgent`; use DO Alarms (`*/15 * * * *` or scheduled phase alarms) and Hibernatable WebSockets so idle memory charges drop to zero.
+4. **DO Duration Protection (`400K GB-s/mo`):** Never keep long-lived CPU loops or active WebSocket intervals awake inside `ImmortalControlAgent`; use DO Alarms (scheduled 15-minute alarms or phase alarms) and Hibernatable WebSockets so idle memory charges drop to zero.
 5. **Avoid Unbounded AI Search / Browser / Container Costs:** Use local Python Playwright/NumPy/DuckDB and `PageIndex` / `Vectorize` instead of Cloudflare Browser Rendering (`10 hr/mo`, `$2.00/concurrent browser`) or Cloud Containers (`25 GiB-hr/mo`). Never commit secrets in `wrangler.jsonc` (`vars` only for non-secrets; secrets via `wrangler secret put`).
 
 ---

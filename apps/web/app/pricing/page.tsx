@@ -206,7 +206,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 <p className="text-sm leading-6 text-[#C4BFB6]">
                   Full access to our daily Multi-Sport Pick&apos;em &amp; Consensus Price Scanner
                   (PrizePicks &amp; Underdog vs two-sided sharp books across NFL, NBA, NHL, and CFB),
-                  the ultra-selective Sniper 5 NFL desk (3-8 official plays/week max), DraftKings
+                  the ultra-selective Sniper 5 NFL desk (3-8 official plays per slate week max), DraftKings
                   Classic &amp; Showdown cores, and free pass reasoning.
                 </p>
                 <ul className="mt-4 grid gap-2 text-xs text-[#EDE8E0] sm:grid-cols-2">
@@ -241,7 +241,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F8A82]">
-                Door 2 | Stage-5 Gated Single-Slate Passes ({activeSlate.slateLabel})
+                Door 2 | One-Time Stage-5 Gated Single-Slate Passes ({activeSlate.slateLabel})
               </p>
               <h2 id="pricing-slate-heading" className="mt-2 font-display text-3xl uppercase text-white">
                 Single-Slate NFL Packs

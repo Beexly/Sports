@@ -9,12 +9,13 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 
 describe("Storefront & honest settled-record architecture", () => {
-  it("exposes the four storefront doors over the sealed board with zero Telegram", () => {
+  it("exposes the five storefront doors with zero Telegram", () => {
     expect(FIVE_REVENUE_PILLARS).toEqual([
-      { label: "Picks", href: "/picks", desc: "Locked NFL slate board" },
-      { label: "Props", href: "/props", desc: "Locked props and watchlist" },
-      { label: "Packs", href: "/packages", desc: "Galaxy Picks packages" },
-      { label: "DFS", href: "/fantasy/dfs", desc: "DFS lineup optimizer" },
+      { label: "Live +EV", href: "/ev", desc: "Multi-sport PrizePicks & Underdog edge scanner" },
+      { label: "Sniper Picks", href: "/picks", desc: "Strict 3-8 plays/week NFL Sniper board" },
+      { label: "DK DFS", href: "/fantasy/dfs", desc: "DraftKings Cash & GPP lineup builder" },
+      { label: "Record", href: "/record", desc: "Verified public settlement ledger" },
+      { label: "Pricing", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
     ]);
     expect(COMMERCIAL_REVENUE_PILLARS).toEqual(FIVE_REVENUE_PILLARS);
   });

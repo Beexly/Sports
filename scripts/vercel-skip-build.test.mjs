@@ -6,6 +6,7 @@ import {
   isMergeCommit,
   resolveDiffBases,
   changedFilesFromGit,
+  isSameShaRedeploy,
   headIsMerge,
 } from "./vercel-skip-build.mjs";
 
@@ -101,4 +102,25 @@ test("an unavailable supplied deployment SHA fails closed instead of diffing onl
 test("merge detection failure forces a build", () => {
   const runner = () => ({ status: 128, stdout: "" });
   assert.equal(headIsMerge(runner), true);
+});
+
+test("same-SHA manual redeploys build even when git diff is empty", () => {
+  const full = "b2b7b4c049b83a09323b9d08b4d0f4319611883c";
+  assert.equal(
+    isSameShaRedeploy({ VERCEL_GIT_PREVIOUS_SHA: full, VERCEL_GIT_COMMIT_SHA: full }),
+    true,
+  );
+  assert.equal(
+    isSameShaRedeploy({ VERCEL_GIT_PREVIOUS_SHA: full, VERCEL_GIT_COMMIT_SHA: "B2B7B4C04" }),
+    true,
+  );
+  assert.equal(
+    isSameShaRedeploy({ VERCEL_GIT_PREVIOUS_SHA: full, VERCEL_GIT_COMMIT_SHA: "a".repeat(40) }),
+    false,
+  );
+  assert.equal(
+    isSameShaRedeploy({ VERCEL_GIT_PREVIOUS_SHA: "not-a-sha", VERCEL_GIT_COMMIT_SHA: "not-a-sha" }),
+    false,
+  );
+  assert.equal(isSameShaRedeploy({}), false);
 });

@@ -128,16 +128,28 @@ describe("middleware route protection", () => {
   });
 
   it("lets a request to a protected route's sub-path through when it carries a session cookie", () => {
+    const validUuid = "11111111-1111-4111-8111-111111111111";
     for (const cookieName of [
       "authjs.session-token",
       "__Secure-authjs.session-token",
       "next-auth.session-token",
       "__Secure-next-auth.session-token",
     ]) {
-      const res = middleware(reqTo("/dashboard/settings", { cookie: `${cookieName}=t` }));
+      // Under CI (NEXTAUTH_SECRET set), strict token format accepts UUIDv4/JWT session cookies.
+      const strictRes = middleware(reqTo("/dashboard/settings", { cookie: `${cookieName}=${validUuid}` }));
       expect(
-        isAuthBlockedOrRedirected(res, "/dashboard/settings"),
+        isAuthBlockedOrRedirected(strictRes, "/dashboard/settings"),
         `a ${cookieName} cookie must pass middleware to page-level auth`,
+      ).toBe(false);
+
+      // Without secret in dev mode, opaque non-bogus cookies pass through.
+      vi.stubEnv("NODE_ENV", "test");
+      vi.stubEnv("NEXTAUTH_SECRET", "");
+      vi.stubEnv("AUTH_SECRET", "");
+      const devRes = middleware(reqTo("/dashboard/settings", { cookie: `${cookieName}=t` }));
+      expect(
+        isAuthBlockedOrRedirected(devRes, "/dashboard/settings"),
+        `a ${cookieName} cookie must pass middleware to page-level auth in dev mode`,
       ).toBe(false);
     }
   });

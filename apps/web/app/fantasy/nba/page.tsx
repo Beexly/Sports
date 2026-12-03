@@ -12,7 +12,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "NBA Daily Fantasy Slate & Player Projections | Galaxy Sports Edge",
+  title: { absolute: "NBA Daily Fantasy Slate & Player Projections | Galaxy Sports Edge" },
   description:
     "Verified DraftKings NBA Classic slate, active roster checks, and basketball player projections.",
   alternates: { canonical: "/fantasy/nba" },

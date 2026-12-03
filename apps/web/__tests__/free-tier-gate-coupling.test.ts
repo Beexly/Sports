@@ -60,15 +60,12 @@ describe("pricing never advertises a surface the app does not serve", () => {
   });
 
   it("the storefront still describes what a visitor actually gets", () => {
-    // Stale-test repair: 5725cddbb rebuilt /pricing as a one-time storefront
-    // (monthly plans under construction), retiring the tiered Free/Pro/Elite
-    // bullets. The honesty invariant survives: the page must truthfully describe
-    // the one-time, zero-recurring-billing offer it actually serves.
     const src = readFileSync(PRICING_PAGE, "utf8");
     const haystack = viewerStrings(src).join("\n");
-    expect(haystack).toContain("No monthly subscription needed right now");
-    expect(haystack).toContain("One-time Week 10 NFL packs");
-    expect(haystack).toContain("ONE-TIME PACK");
+    expect(haystack).toContain("Free Whop War Room");
+    expect(haystack).toContain("GSE Plans: $39 Credit-Back Sunday Slate");
+    expect(src).toContain("One-Time Stage-5 Gated Single-Slate Passes");
+    expect(src).toContain("Single-Slate NFL Packs");
   });
 
   it("the free tier still describes what a free visitor actually gets", () => {
@@ -76,7 +73,7 @@ describe("pricing never advertises a surface the app does not serve", () => {
     // free-tier description now has to be true on the surfaces a free visitor
     // is actually served: /tools and /faq.
     const tools = viewerStrings(readFileSync(TOOLS_PAGE, "utf8")).join("\n");
-    expect(tools).toContain("Free calculators");
+    expect(tools).toContain("Free Betting Calculators");
     expect(tools).toContain("No account, no paywall");
     expect(tools).toContain("every result shows its formula");
 

@@ -33,6 +33,8 @@ const MANUAL_ALLOWLIST = new Set([
   // <main> already carries id="main-content" (components/redline/redline-world.tsx).
   // A source-level scan of app/page.tsx cannot see through that component.
   "page.tsx",
+  // Delegates its whole body to SgpHiddenVigCalculatorClient, which renders <main id="main-content">.
+  "tools/sgp-hidden-vig-calculator/page.tsx",
 ]);
 
 function findPageFiles(dir: string, base: string): string[] {

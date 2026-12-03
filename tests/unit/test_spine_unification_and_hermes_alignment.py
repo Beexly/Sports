@@ -127,6 +127,9 @@ def test_cross_venue_ladder_join_closes_leadlag_gap() -> None:
 
 
 def test_live_sniper_card_builder_smoke_isolated_to_tmp(tmp_path: Path) -> None:
+    injuries_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "injuries_2026.parquet"
+    if not injuries_pq.exists():
+        pytest.skip("local w11_w12_live parquet not present in CI")
     doc = build_week12_sunday_sniper_card(
         card_out_path=tmp_path / "card.json",
         pack_out_path=tmp_path / "pack.json",
