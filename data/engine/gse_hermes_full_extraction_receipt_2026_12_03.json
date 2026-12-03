@@ -1,6 +1,6 @@
 {
   "schema": "gse_hermes_full_extraction_receipt_v1",
-  "generated_at_utc": "2026-12-03T21:43:29Z",
+  "generated_at_utc": "2026-12-03T22:18:19Z",
   "lakehouse": {
     "tables_created": 22,
     "parquet_views_registered": 9,
@@ -16,7 +16,7 @@
         "sleeper": 2013
       }
     },
-    "sample_prop_history_games": 6
+    "sample_prop_history_games": 8
   },
   "public_feeds": {
     "ngs_receiving_rows": 110,
@@ -69,7 +69,7 @@
     "preset": "dk/nfl/classic",
     "solver_backend": "scipy_highs_milp",
     "generated_lineups": 150,
-    "elapsed_sec": 0.825,
+    "elapsed_sec": 0.938,
     "params_hash": "0ee2b24bee256ccf8765a97a3553c67888f63b01d4f11c1dff162c87e9bad64a",
     "field_sim": {
       "worlds": 400,
@@ -144,8 +144,8 @@
   },
   "ledger_seal": {
     "schema": "gse_ledger_seal_v1",
-    "published_at_utc": "2026-12-03T21:43:29Z",
-    "content_hash": "459891ad118d003387b12d673f589dd320ea5dc84404361fbb4ab0a43b55016d",
+    "published_at_utc": "2026-12-03T22:18:19Z",
+    "content_hash": "a695d6826b8754d485d59b02ec0f35d148f14bbe43528937186064d37e541c43",
     "payload_bytes": 2559
   }
 }
