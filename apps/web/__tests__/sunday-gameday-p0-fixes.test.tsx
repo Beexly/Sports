@@ -144,7 +144,7 @@ describe("Sunday Game-Day P0/P1 Web, Checkout, Unlock, PostHog, DFS, EV & Bundle
     expect(unlockedHtml).toContain("Order Confirmed - Instant Member Access");
     expect(unlockedHtml).toContain("Official Sniper 5 Card");
     expect(unlockedHtml).toContain("360-Degree Prop Board");
-    expect(unlockedHtml).toContain("Week 12 Sunday &amp; MNF Coach Writeups (11 Games)");
+    expect(unlockedHtml).toContain("Active Slate Coach Writeups (11 Games)");
   });
 
   it("4. PostHogClientInit identifies HttpOnly-authenticated sessions without document.cookie and throttles via sessionStorage", async () => {
