@@ -1468,10 +1468,11 @@ def build_game_packet(game_row: dict[str, Any], ctx: dict[str, Any]) -> dict[str
 
     kick_ampm = "8:15 PM ET" if gametime.startswith("20:15") else ("8:20 PM ET" if gametime.startswith("20:20") else ("4:25 PM ET" if gametime.startswith("16:25") else ("4:05 PM ET" if gametime.startswith("16:05") else "1:00 PM ET")))
     date_nice = datetime.strptime(gameday, "%Y-%m-%d").strftime("%B %d, %Y").replace(" 0", " ")
+    game_week = int(game_row.get("week") or 13)
 
     return {
         "game_id": gid,
-        "week": 13,
+        "week": game_week,
         "max_week": ctx["max_week"],
         "away": away,
         "home": home,
@@ -1481,7 +1482,7 @@ def build_game_packet(game_row: dict[str, Any], ctx: dict[str, Any]) -> dict[str
         "home_colors": TEAM_META[home][:2],
         "away_record": rec_str(away),
         "home_record": rec_str(home),
-        "date_line": f"Week 13 | {date_nice} | {kick_ampm} | {stadium} ({surface})",
+        "date_line": f"Week {game_week} | {date_nice} | {kick_ampm} | {stadium} ({surface})",
         "h2h": h2h_str,
         "archetype": archetype,
         "tempo_label": tempo_label,
@@ -1766,8 +1767,9 @@ def render_html(pkt: dict[str, Any]) -> str:
 
     aw_tr = pkt["away_trench"]
     hm_tr = pkt["home_trench"]
-    aw_inj = ", ".join(f"{x['name']} ({x['pos']} - {x['status']})" for x in pkt["injuries"]["away"]) or "Pending official Week 13 Wed report"
-    hm_inj = ", ".join(f"{x['name']} ({x['pos']} - {x['status']})" for x in pkt["injuries"]["home"]) or "Pending official Week 13 Wed report"
+    _wk_label = int(pkt.get("week") or 13)
+    aw_inj = ", ".join(f"{x['name']} ({x['pos']} - {x['status']})" for x in pkt["injuries"]["away"]) or f"Pending official Week {_wk_label} Wed report"
+    hm_inj = ", ".join(f"{x['name']} ({x['pos']} - {x['status']})" for x in pkt["injuries"]["home"]) or f"Pending official Week {_wk_label} Wed report"
     st_abg, st_afg = rank_color(pkt["special_teams"]["away_rank"])
     st_hbg, st_hfg = rank_color(pkt["special_teams"]["home_rank"])
 
