@@ -99,14 +99,14 @@ const READERS = [
   },
   {
     file: "apps/web/app/api/cron/autonomy-cycle/route.ts",
-    line: 143,
+    line: 147,
     defaultWhenUnset: "off",
     expression: 'envFlag("PUBLIC_PICKS_ENABLED")',
     gates: "the autonomy cycle cron",
   },
   {
     file: "apps/web/app/api/cron/health-alert/route.ts",
-    line: 231,
+    line: 235,
     defaultWhenUnset: "off",
     expression: 'envFlag("PUBLIC_PICKS_ENABLED")',
     gates: "the health-alert cron",
