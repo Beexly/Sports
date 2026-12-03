@@ -424,8 +424,8 @@ def _connect_neon(database_url: Optional[str] = None) -> Tuple[Any, Optional[str
         import psycopg  # type: ignore[import-not-found]
 
         return psycopg.connect(db_url, connect_timeout=10), None
-    except ImportError:
-        pass
+    except ImportError as imp_exc:
+        _ = imp_exc
     try:
         import psycopg2  # type: ignore[import-not-found]
 
@@ -1227,8 +1227,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 dry_run=False,
                 captures_dir=DATA_ENGINE_NBA_DIR,
             )
-        except Exception:
-            pass
+        except Exception as settle_exc:
+            sys.stderr.write(f"Pre-gate settle warning: {type(settle_exc).__name__}\n")
     settled = settle_nba_closing_paper_ledger(
         settlement_date=args.date,
         dry_run=bool(args.dry_run),
