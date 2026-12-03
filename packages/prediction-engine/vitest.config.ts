@@ -36,6 +36,11 @@ export default defineConfig({
     ],
     exclude: [
       "**/node_modules/**",
+      // `*.node.test.ts` files are node:test suites (same pattern as the MIND
+      // falsification suite): vitest collects them via the src/nfl include
+      // above and fails them with "No test suite found". CI runs them under
+      // `node --import tsx --test` in their own step instead.
+      "**/*.node.test.ts",
       "src/reasoning/__tests__/mind-reasoning.mutation-v2.spec.ts",
     ],
     isolate: false,
