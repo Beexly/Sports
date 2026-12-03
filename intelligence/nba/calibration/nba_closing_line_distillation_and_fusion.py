@@ -186,16 +186,91 @@ def _parse_event_teams(row: Mapping[str, Any]) -> Tuple[str, str]:
     return "", ""
 
 
+DEFAULT_NBA_DATA_DIR = REPO_ROOT / "data" / "nba"
+
+
+def _load_json_if_exists(path: Path) -> Dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 class CausalNbaLakeIndex:
     """
     Strictly causal (< game_date) basketball feature index built from
-    data/nba/lake/schedule.parquet + data/nba/lake/team_box.parquet.
-    Falls back cleanly to neutral zeros if lake files are absent or unmatched.
+    data/nba/lake/schedule.parquet + data/nba/lake/team_box.parquet,
+    plus optional causal priors from data/nba/nba_referee_and_scorekeeper_eb.json,
+    data/nba/nba_spatial_lrapm_receipt.json, and data/nba/nba_coach_mind_profiles.json.
+    Falls back cleanly to neutral zeros if lake or prior files are absent or unmatched.
     """
 
-    def __init__(self, lake_dir: Optional[Path] = None) -> None:
+    def __init__(
+        self,
+        lake_dir: Optional[Path] = None,
+        nba_data_dir: Optional[Path] = None,
+    ) -> None:
         self.team_dates: Dict[str, List[str]] = {}
         self.team_states: Dict[str, List[Dict[str, float]]] = {}
+        self.arena_pace_bias: Dict[str, float] = {}
+        self.ref_eb_cutoff_date: str = ""
+        self.coach_stagger_prior: Dict[str, float] = {}
+        self.coach_foul_hook_prior: Dict[str, float] = {}
+        self.coach_cutoff_date: str = ""
+        self.spatial_league_net: float = 0.0
+        self.spatial_cutoff_date: str = ""
+
+        data_base = nba_data_dir or DEFAULT_NBA_DATA_DIR
+        ref_eb = _load_json_if_exists(data_base / "nba_referee_and_scorekeeper_eb.json")
+        if ref_eb:
+            self.ref_eb_cutoff_date = _normalize_iso_date(
+                ref_eb.get("cutoff_game_date") or ref_eb.get("generated_at_utc")
+            )
+            sk_arenas = (ref_eb.get("scorekeeper_bias_model") or {}).get("arenas") or {}
+            if isinstance(sk_arenas, dict):
+                for tm, stats in sk_arenas.items():
+                    norm_tm = normalize_nba_team(tm)
+                    if not norm_tm or not isinstance(stats, Mapping):
+                        continue
+                    ast_blk = stats.get("AST") or {}
+                    if isinstance(ast_blk, Mapping):
+                        hm = float(ast_blk.get("home_multiplier", 1.0) or 1.0)
+                        am = float(ast_blk.get("away_multiplier", 1.0) or 1.0)
+                        self.arena_pace_bias[norm_tm] = 0.5 * (hm + am) - 1.0
+
+        coach_prof = _load_json_if_exists(data_base / "nba_coach_mind_profiles.json")
+        if coach_prof:
+            caus = coach_prof.get("causality") or {}
+            self.coach_cutoff_date = _normalize_iso_date(
+                caus.get("cutoff_date") or coach_prof.get("generated_at_utc")
+            )
+            teams_map = coach_prof.get("teams") or {}
+            if isinstance(teams_map, dict):
+                for tm, prof in teams_map.items():
+                    norm_tm = normalize_nba_team(tm)
+                    if not norm_tm or not isinstance(prof, Mapping):
+                        continue
+                    stag = prof.get("star_staggering") or {}
+                    if isinstance(stag, Mapping) and stag.get("stagger_index") is not None:
+                        self.coach_stagger_prior[norm_tm] = float(stag["stagger_index"]) - 0.5
+                    fh = prof.get("foul_hook_profile") or {}
+                    if isinstance(fh, Mapping) and fh.get("low_foul_star_hook_ratio_vs_league") is not None:
+                        self.coach_foul_hook_prior[norm_tm] = (
+                            float(fh["low_foul_star_hook_ratio_vs_league"]) - 1.0
+                        )
+
+        spatial_rec = _load_json_if_exists(data_base / "nba_spatial_lrapm_receipt.json")
+        if spatial_rec:
+            self.spatial_cutoff_date = _normalize_iso_date(spatial_rec.get("generated_at_utc"))
+            s2 = spatial_rec.get("section_2_lrapm_rosenbaum_and_synergy") or {}
+            if isinstance(s2, Mapping):
+                ortg = float(s2.get("league_ortg", 114.0) or 114.0)
+                drtg = float(s2.get("league_drtg", 114.0) or 114.0)
+                self.spatial_league_net = (ortg - drtg) / 10.0
+
         base = lake_dir or DEFAULT_NBA_LAKE_DIR
         sched_path = base / "schedule.parquet"
         box_path = base / "team_box.parquet"
@@ -226,11 +301,13 @@ class CausalNbaLakeIndex:
             "free_throws_attempted",
             "offensive_rebounds",
             "turnovers",
+            "fouls",
         ]
         sched_tbl = pq.read_table(sched_path, columns=sched_cols)
         box_tbl = pq.read_table(box_path, columns=box_cols)
 
         pace_by_game_team: Dict[Tuple[int, str], float] = {}
+        fouls_by_game_team: Dict[Tuple[int, str], float] = {}
         for br in box_tbl.to_pylist():
             gid = br.get("game_id")
             team = normalize_nba_team(br.get("team_abbreviation"))
@@ -240,9 +317,12 @@ class CausalNbaLakeIndex:
             fta = float(br.get("free_throws_attempted") or 0.0)
             oreb = float(br.get("offensive_rebounds") or 0.0)
             tov = float(br.get("turnovers") or 0.0)
+            fouls = float(br.get("fouls") or 0.0)
             poss = fga + 0.44 * fta - oreb + tov
             if poss > 40.0:
                 pace_by_game_team[(int(gid), team)] = poss
+                if fouls > 0.0:
+                    fouls_by_game_team[(int(gid), team)] = 100.0 * fouls / poss
 
         games: List[Dict[str, Any]] = []
         for sr in sched_tbl.to_pylist():
@@ -276,6 +356,8 @@ class CausalNbaLakeIndex:
         elo: Dict[str, float] = {}
         net_ewma: Dict[str, float] = {}
         pace_ewma: Dict[str, float] = {}
+        foul_ewma: Dict[str, float] = {}
+        spatial_net_ewma: Dict[str, float] = {}
         last_season: Dict[str, int] = {}
 
         for g in games:
@@ -288,11 +370,15 @@ class CausalNbaLakeIndex:
                     elo[tm] = 1500.0
                     net_ewma[tm] = 0.0
                     pace_ewma[tm] = 98.0
+                    foul_ewma[tm] = 20.0
+                    spatial_net_ewma[tm] = 0.0
                     last_season[tm] = season
                 elif last_season[tm] != season:
                     # Mean-revert 30% between seasons
                     elo[tm] = 0.70 * elo[tm] + 0.30 * 1500.0
                     net_ewma[tm] = 0.50 * net_ewma[tm]
+                    foul_ewma[tm] = 0.50 * foul_ewma[tm] + 0.50 * 20.0
+                    spatial_net_ewma[tm] = 0.50 * spatial_net_ewma[tm]
                     last_season[tm] = season
 
             h_elo = elo[h]
@@ -310,11 +396,21 @@ class CausalNbaLakeIndex:
             a_poss = pace_by_game_team.get((g["game_id"], a), 98.0)
             g_pace = 0.5 * (h_poss + a_poss)
             net_h = 100.0 * margin / max(g_pace, 60.0)
+            # Orthogonal pace-adjusted residual vs Elo-expected margin
+            exp_margin = (h_elo - a_elo + 65.0) / 28.0
+            resid_h = 100.0 * (margin - exp_margin) / max(g_pace, 60.0)
+
+            h_foul = fouls_by_game_team.get((g["game_id"], h), 20.0)
+            a_foul = fouls_by_game_team.get((g["game_id"], a), 20.0)
 
             net_ewma[h] = 0.88 * net_ewma[h] + 0.12 * net_h
             net_ewma[a] = 0.88 * net_ewma[a] - 0.12 * net_h
             pace_ewma[h] = 0.85 * pace_ewma[h] + 0.15 * g_pace
             pace_ewma[a] = 0.85 * pace_ewma[a] + 0.15 * g_pace
+            foul_ewma[h] = 0.85 * foul_ewma[h] + 0.15 * h_foul
+            foul_ewma[a] = 0.85 * foul_ewma[a] + 0.15 * a_foul
+            spatial_net_ewma[h] = 0.90 * spatial_net_ewma[h] + 0.10 * resid_h
+            spatial_net_ewma[a] = 0.90 * spatial_net_ewma[a] - 0.10 * resid_h
 
             for tm in (h, a):
                 self.team_dates.setdefault(tm, []).append(gd)
@@ -323,10 +419,14 @@ class CausalNbaLakeIndex:
                         "elo": elo[tm],
                         "net_rating": net_ewma[tm],
                         "pace": pace_ewma[tm],
+                        "foul_rate": foul_ewma[tm],
+                        "spatial_net": spatial_net_ewma[tm],
                     }
                 )
 
-    def _causal_team_state(self, team: str, iso_date: str) -> Optional[Tuple[Dict[str, float], float]]:
+    def _causal_team_state(
+        self, team: str, iso_date: str
+    ) -> Optional[Tuple[Dict[str, float], float, float]]:
         dates = self.team_dates.get(team)
         if not dates or not iso_date:
             return None
@@ -338,51 +438,139 @@ class CausalNbaLakeIndex:
         d_row = datetime.strptime(iso_date, "%Y-%m-%d")
         d_prev = datetime.strptime(prev_date, "%Y-%m-%d")
         rest = float(min(max((d_row - d_prev).days, 1), 7))
-        return self.team_states[team][idx], rest
+        # 3-in-4 check: >= 2 prior games within the last 3 days strictly < iso_date
+        recent_count = 0
+        j = idx
+        while j >= 0:
+            d_j = datetime.strptime(dates[j], "%Y-%m-%d")
+            if (d_row - d_j).days <= 3:
+                recent_count += 1
+                j -= 1
+            else:
+                break
+        is_3in4 = 1.0 if recent_count >= 2 else 0.0
+        return self.team_states[team][idx], rest, is_3in4
+
+    def get_orthogonal_features(self, row: Mapping[str, Any]) -> Dict[str, float]:
+        """
+        Return strictly causal (< game_date) orthogonal basketball features:
+          elo_delta, net_rating_delta, rest_days_delta, b2b_delta, fatigue_3in4_delta,
+          pace_feature, ref_pace_prior, ref_foul_prior, spatial_net_delta, home_indicator.
+        """
+        side = str(row.get("side", "")).strip().lower()
+        home_ind = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
+        out = {
+            "elo_delta": 0.0,
+            "net_rating_delta": 0.0,
+            "rest_days_delta": 0.0,
+            "b2b_delta": 0.0,
+            "fatigue_3in4_delta": 0.0,
+            "pace_feature": 0.0,
+            "ref_pace_prior": 0.0,
+            "ref_foul_prior": 0.0,
+            "spatial_net_delta": 0.0,
+            "home_indicator": home_ind,
+        }
+        iso_date = _normalize_iso_date(row.get("date"))
+        away_tm, home_tm = _parse_event_teams(row)
+        if not (iso_date and away_tm and home_tm):
+            return out
+
+        a_res = self._causal_team_state(away_tm, iso_date)
+        h_res = self._causal_team_state(home_tm, iso_date)
+        if a_res is None or h_res is None:
+            return out
+
+        a_st, a_rest, a_3in4 = a_res
+        h_st, h_rest, h_3in4 = h_res
+        a_b2b = 1.0 if a_rest == 1.0 else 0.0
+        h_b2b = 1.0 if h_rest == 1.0 else 0.0
+
+        # Strictly causal optional priors (only blended when artifact cutoff < iso_date)
+        arena_pace = (
+            self.arena_pace_bias.get(home_tm, 0.0)
+            if (self.ref_eb_cutoff_date and self.ref_eb_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_foul_h = (
+            self.coach_foul_hook_prior.get(home_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_foul_a = (
+            self.coach_foul_hook_prior.get(away_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_stag_h = (
+            self.coach_stagger_prior.get(home_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_stag_a = (
+            self.coach_stagger_prior.get(away_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+
+        if side == "home":
+            out["elo_delta"] = (h_st["elo"] - a_st["elo"]) / 400.0
+            out["net_rating_delta"] = (h_st["net_rating"] - a_st["net_rating"]) / 10.0
+            out["rest_days_delta"] = (h_rest - a_rest) / 5.0
+            out["b2b_delta"] = h_b2b - a_b2b
+            out["fatigue_3in4_delta"] = h_3in4 - a_3in4
+            out["pace_feature"] = (h_st["pace"] - a_st["pace"]) / 10.0
+            out["ref_pace_prior"] = arena_pace
+            out["ref_foul_prior"] = (
+                (h_st["foul_rate"] - a_st["foul_rate"]) / 5.0 + 0.1 * (coach_foul_h - coach_foul_a)
+            )
+            out["spatial_net_delta"] = (
+                (h_st["spatial_net"] - a_st["spatial_net"]) / 10.0 + 0.1 * (coach_stag_h - coach_stag_a)
+            )
+        elif side == "away":
+            out["elo_delta"] = (a_st["elo"] - h_st["elo"]) / 400.0
+            out["net_rating_delta"] = (a_st["net_rating"] - h_st["net_rating"]) / 10.0
+            out["rest_days_delta"] = (a_rest - h_rest) / 5.0
+            out["b2b_delta"] = a_b2b - h_b2b
+            out["fatigue_3in4_delta"] = a_3in4 - h_3in4
+            out["pace_feature"] = (a_st["pace"] - h_st["pace"]) / 10.0
+            out["ref_pace_prior"] = -arena_pace
+            out["ref_foul_prior"] = (
+                (a_st["foul_rate"] - h_st["foul_rate"]) / 5.0 + 0.1 * (coach_foul_a - coach_foul_h)
+            )
+            out["spatial_net_delta"] = (
+                (a_st["spatial_net"] - h_st["spatial_net"]) / 10.0 + 0.1 * (coach_stag_a - coach_stag_h)
+            )
+        else:
+            total_sign = 1.0 if side == "over" else (-1.0 if side == "under" else 0.0)
+            out["pace_feature"] = total_sign * ((0.5 * (h_st["pace"] + a_st["pace"]) - 98.0) / 10.0)
+            out["ref_pace_prior"] = total_sign * (
+                ((0.5 * (h_st["pace"] + a_st["pace"]) - 98.0) / 10.0) + arena_pace
+            )
+            out["ref_foul_prior"] = total_sign * (
+                ((0.5 * (h_st["foul_rate"] + a_st["foul_rate"]) - 20.0) / 5.0)
+                + 0.1 * (coach_foul_h + coach_foul_a)
+            )
+            out["fatigue_3in4_delta"] = total_sign * (0.5 * (h_3in4 + a_3in4))
+            out["spatial_net_delta"] = total_sign * (
+                0.5 * (abs(h_st["spatial_net"]) + abs(a_st["spatial_net"])) / 10.0
+            )
+        return out
 
     def get_row_features(self, row: Mapping[str, Any]) -> Tuple[float, float, float, float, float, float]:
         """
         Return strictly causal (< game_date) basketball features:
           (elo_delta, net_rating_delta, rest_delta, b2b_delta, pace_feature, home_indicator)
         """
-        side = str(row.get("side", "")).strip().lower()
-        home_ind = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
-        iso_date = _normalize_iso_date(row.get("date"))
-        away_tm, home_tm = _parse_event_teams(row)
-        if not (iso_date and away_tm and home_tm):
-            return 0.0, 0.0, 0.0, 0.0, 0.0, home_ind
-
-        a_res = self._causal_team_state(away_tm, iso_date)
-        h_res = self._causal_team_state(home_tm, iso_date)
-        if a_res is None or h_res is None:
-            return 0.0, 0.0, 0.0, 0.0, 0.0, home_ind
-
-        a_st, a_rest = a_res
-        h_st, h_rest = h_res
-        a_b2b = 1.0 if a_rest == 1.0 else 0.0
-        h_b2b = 1.0 if h_rest == 1.0 else 0.0
-
-        if side == "home":
-            elo_delta = (h_st["elo"] - a_st["elo"]) / 400.0
-            net_delta = (h_st["net_rating"] - a_st["net_rating"]) / 10.0
-            rest_delta = (h_rest - a_rest) / 5.0
-            b2b_delta = h_b2b - a_b2b
-            pace_feat = (h_st["pace"] - a_st["pace"]) / 10.0
-        elif side == "away":
-            elo_delta = (a_st["elo"] - h_st["elo"]) / 400.0
-            net_delta = (a_st["net_rating"] - h_st["net_rating"]) / 10.0
-            rest_delta = (a_rest - h_rest) / 5.0
-            b2b_delta = a_b2b - h_b2b
-            pace_feat = (a_st["pace"] - h_st["pace"]) / 10.0
-        else:
-            total_sign = 1.0 if side == "over" else (-1.0 if side == "under" else 0.0)
-            elo_delta = 0.0
-            net_delta = 0.0
-            rest_delta = 0.0
-            b2b_delta = 0.0
-            pace_feat = total_sign * ((0.5 * (h_st["pace"] + a_st["pace"]) - 98.0) / 10.0)
-
-        return elo_delta, net_delta, rest_delta, b2b_delta, pace_feat, home_ind
+        orth = self.get_orthogonal_features(row)
+        return (
+            orth["elo_delta"],
+            orth["net_rating_delta"],
+            orth["rest_days_delta"],
+            orth["b2b_delta"],
+            orth["pace_feature"],
+            orth["home_indicator"],
+        )
 
 
 def _extract_distillation_features(
@@ -395,11 +583,21 @@ def _extract_distillation_features(
     hold = float(row.get("hold", 0.0))
 
     if causal_index is not None:
-        elo_d, net_d, rest_d, b2b_d, pace_f, home_ind = causal_index.get_row_features(row)
+        orth = causal_index.get_orthogonal_features(row)
+        elo_d = orth["elo_delta"]
+        net_d = orth["net_rating_delta"]
+        rest_d = orth["rest_days_delta"]
+        b2b_d = orth["b2b_delta"]
+        fat_3in4 = orth["fatigue_3in4_delta"]
+        pace_f = orth["pace_feature"]
+        ref_pace = orth["ref_pace_prior"]
+        ref_foul = orth["ref_foul_prior"]
+        spatial_d = orth["spatial_net_delta"]
+        home_ind = orth["home_indicator"]
     else:
         side = str(row.get("side", "")).strip().lower()
         home_ind = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
-        elo_d = net_d = rest_d = b2b_d = pace_f = 0.0
+        elo_d = net_d = rest_d = b2b_d = fat_3in4 = pace_f = ref_pace = ref_foul = spatial_d = 0.0
 
     feats = [
         float(_logit(fair)),
@@ -407,7 +605,11 @@ def _extract_distillation_features(
         net_d,
         rest_d,
         b2b_d,
+        fat_3in4,
         pace_f,
+        ref_pace,
+        ref_foul,
+        spatial_d,
         home_ind,
         implied - fair,
         hold,
@@ -576,7 +778,7 @@ def _select_inner_cv_hyperparams(
     inner_train = [r for r in train_rows if str(r.get("date", "")) < split_date]
     inner_val = [r for r in train_rows if str(r.get("date", "")) >= split_date]
 
-    if len(inner_train) < 30 or len(inner_val) < 20:
+    if len(inner_train) < 50 or len(inner_val) < 40:
         return best_lam, best_weight, best_temp
 
     X_itr = np.vstack(
@@ -617,7 +819,7 @@ def _select_inner_cv_hyperparams(
                     diff = (p_iva - y_iva) ** 2 - (p_val - y_iva) ** 2
                     se = float(np.std(diff, ddof=1)) / math.sqrt(len(diff)) if len(diff) > 1 else 1.0
                     t_stat = float(np.mean(diff)) / max(se, 1e-6)
-                    if br >= mkt_br - 0.002 or t_stat < 3.0:
+                    if br >= mkt_br - 0.002 or t_stat < 3.5:
                         continue
                 obj = br + 0.5 * max(0.0, ece - 0.030) ** 2
                 if obj < best_obj:

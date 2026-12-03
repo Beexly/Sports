@@ -253,6 +253,7 @@ const nextConfig = {
       "/api/props/nba": [
         "../../data/nba/stage0_truth_latest.json",
         "../../data/nba/nba_360_board_sample_receipt.json",
+        "../../data/nba/nba_player_l10_logs.json",
         "../../data/engine/nba/nba_connected_workflow_latest_summary.json",
         "../../data/engine/nba/nba_workflow_dossier_*.json",
       ],
