@@ -452,15 +452,15 @@ def encode_qr_v3m_matrix(payload: str) -> list[list[int]]:
 
 
 def render_qr_svg(payload: str = "https://www.galaxysportsedge.com/packages", size_px: int = 46) -> str:
-    """Render compact scannable ISO/IEC 18004 QR SVG badge with 3-module quiet zone."""
+    """Render compact scannable ISO/IEC 18004 QR SVG badge with 4-module quiet zone."""
     mat = encode_qr_matrix(payload)
     n = len(mat)
     rects = "".join(f"M{c},{r}h1v1h-1z" for r in range(n) for c in range(n) if mat[r][c])
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 {n + 6} {n + 6}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 {n + 8} {n + 8}" '
         f'width="{size_px}" height="{size_px}" shape-rendering="crispEdges" role="img" '
         f'aria-label="Scan for Galaxy Sports Edge member access">'
-        f'<rect x="-3" y="-3" width="{n + 6}" height="{n + 6}" fill="#FFFFFF"/>'
+        f'<rect x="-4" y="-4" width="{n + 8}" height="{n + 8}" fill="#FFFFFF"/>'
         f'<path d="{rects}" fill="#08090C"/>'
         f"</svg>"
     )
@@ -1777,7 +1777,7 @@ def render_option_b_glance_html(
     campaign_slug = _utm_campaign_slug(pkt)
     qr_url = f"https://galaxysportsedge.com/packages?utm_source=guide-qr&utm_medium=qr&utm_campaign={campaign_slug}"
     qr_badge_html = (
-        f'<div class="qr-box">{render_qr_svg(qr_url, size_px=72)}'
+        f'<div class="qr-box">{render_qr_svg(qr_url, size_px=76)}'
         f'<div class="qr-lbl">Scan Live<br/>Board</div></div>'
         if with_qr
         else ""
