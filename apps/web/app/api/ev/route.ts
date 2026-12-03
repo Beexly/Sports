@@ -1226,35 +1226,66 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
     lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS
       ? ({ ...lastGoodLiveBoard.payload, source: "live_cached" as const })
       : null;
-  if (disk && disk.edges.length > 0 && !recentGoodLive) {
-    const enriched = {
-      ...enrichBoardWithCorrelatedSlips(disk, nbaScratched),
-      source: "disk_fallback" as const,
-    };
-    cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
-    return enriched;
-  }
-  const fallbackPayload =
-    recentGoodLive ??
-    (disk && disk.edges.length > 0
+  const diskFallback =
+    disk && disk.edges.length > 0
       ? { ...enrichBoardWithCorrelatedSlips(disk, nbaScratched), source: "disk_fallback" as const }
-      : null);
-  const livePromise = fetchLiveCrossBookBoard(nbaScratched);
+      : null;
+  const fallbackPayload = recentGoodLive ?? diskFallback;
+
+  const livePromise = fetchLiveCrossBookBoard(nbaScratched).catch(() => null);
   const payload = await Promise.race([
     livePromise.then((live) => {
-      if (live.edges.length > 0) {
+      if (live && live.edges.length > 0) {
         const tagged = { ...live, source: "live" as const };
         lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
         return tagged;
       }
-      return fallbackPayload ?? { ...live, source: "live" as const };
+      return (
+        fallbackPayload ??
+        live ?? {
+          generated_at: new Date().toISOString(),
+          source: "live" as const,
+          counts: {
+            total_edges: 0,
+            sharp_vs_soft: 0,
+            cross_book_gaps: 0,
+            correlated_slips: 0,
+            by_sport: { NFL: 0, NBA: 0, NHL: 0, CFB: 0 },
+          },
+          edges: [],
+          correlated_slips: [],
+        }
+      );
     }),
     new Promise<EvBoardPayload | null>((resolve) =>
       setTimeout(() => resolve(fallbackPayload), 5500),
     ),
-  ]).then((fast) => fast ?? livePromise);
+  ]).then(async (fast) => {
+    if (fast) return fast;
+    const live = await livePromise;
+    if (live && live.edges.length > 0) {
+      const tagged = { ...live, source: "live" as const };
+      lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
+      return tagged;
+    }
+    return (
+      fallbackPayload ?? {
+        generated_at: new Date().toISOString(),
+        source: "live" as const,
+        counts: {
+          total_edges: 0,
+          sharp_vs_soft: 0,
+          cross_book_gaps: 0,
+          correlated_slips: 0,
+          by_sport: { NFL: 0, NBA: 0, NHL: 0, CFB: 0 },
+        },
+        edges: [],
+        correlated_slips: [],
+      }
+    );
+  });
   void livePromise.then((live) => {
-    if (live.edges.length > 0) {
+    if (live && live.edges.length > 0) {
       const tagged = { ...live, source: "live" as const };
       lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
       cachedBoard = { expiresAt: Date.now() + MEMORY_CACHE_TTL_MS, payload: tagged };
@@ -1264,7 +1295,24 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
   return payload;
 }
 
-export async function GET(): Promise<NextResponse> {
+const VALID_EV_SPORTS = new Set(["NFL", "NBA", "NHL", "CFB"]);
+
+export async function GET(request?: Request): Promise<NextResponse> {
+  let requestedSport = "ALL";
+  if (request?.url) {
+    try {
+      const rawSport = new URL(request.url).searchParams.get("sport");
+      if (rawSport) {
+        const upper = rawSport.trim().toUpperCase();
+        if (VALID_EV_SPORTS.has(upper)) {
+          requestedSport = upper;
+        }
+      }
+    } catch {
+      // Ignore malformed URL and default to ALL
+    }
+  }
+
   const nbaScratched = loadStage0NbaScratchedSet();
   const [board, viewer] = await Promise.all([loadEvBoard(nbaScratched), getViewerEntitlements()]);
   const isPro = Boolean(viewer.canSeePremiumPicks || viewer.canUseFantasyFull);
@@ -1276,21 +1324,25 @@ export async function GET(): Promise<NextResponse> {
   for (const edge of cleanEdges) {
     bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
   }
-  const counts =
-    cleanEdges.length !== board.edges.length
-      ? {
-          ...board.counts,
-          total_edges: cleanEdges.length,
-          sharp_vs_soft: cleanEdges.length,
-          correlated_slips: cleanSlips.length,
-          by_sport: bySport,
-        }
-      : {
-          ...board.counts,
-          correlated_slips: cleanSlips.length,
-        };
-  const edges = isPro ? cleanEdges : cleanEdges.slice(0, 3);
-  const correlatedSlips = isPro ? cleanSlips : [];
+
+  const scopedEdges =
+    requestedSport === "ALL"
+      ? cleanEdges
+      : cleanEdges.filter((e) => e.sport.toUpperCase() === requestedSport);
+  const scopedSlips =
+    requestedSport === "ALL"
+      ? cleanSlips
+      : cleanSlips.filter((s) => s.sport.toUpperCase() === requestedSport);
+
+  const counts = {
+    ...board.counts,
+    total_edges: scopedEdges.length,
+    sharp_vs_soft: scopedEdges.length,
+    correlated_slips: scopedSlips.length,
+    by_sport: bySport,
+  };
+  const edges = isPro ? scopedEdges : scopedEdges.slice(0, 3);
+  const correlatedSlips = isPro ? scopedSlips : [];
 
   return NextResponse.json(
     {
@@ -1300,7 +1352,7 @@ export async function GET(): Promise<NextResponse> {
       counts,
       edges,
       correlatedSlips,
-      hiddenCount: Math.max(0, cleanEdges.length - edges.length),
+      hiddenCount: Math.max(0, scopedEdges.length - edges.length),
     },
     {
       status: 200,

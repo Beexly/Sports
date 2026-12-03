@@ -97,6 +97,8 @@ jobs:
         run: npm run lint
 
       - name: Type check
+        env:
+          NODE_OPTIONS: "--max-old-space-size=6144"
         run: npm run typecheck
 
       - name: Setup Python for workspace bridge tests

@@ -9,6 +9,8 @@ import {
   buildHumanReason,
   buildNbaPropsPayload,
   clampConviction,
+  computeAltLines,
+  computeEmpiricalFairLine,
   computeFairLine,
   computeHitRatePct,
   normalizePlayerKey,
@@ -93,13 +95,16 @@ describe("NBA Props Cheatsheet API and UI", () => {
       expect(["OVER", "UNDER"]).toContain(row.side);
       expect(row.fairLine === null || typeof row.fairLine === "number").toBe(true);
       expect(typeof row.edgePct).toBe("number");
+      expect(Array.isArray(row.l5GameLogs)).toBe(true);
+      expect(Array.isArray(row.altLines)).toBe(true);
+      expect(row.altLines.length).toBeGreaterThanOrEqual(3);
       expect(row.reason.length).toBeGreaterThan(10);
       expect(row.reason).not.toMatch(JARGON_PATTERN);
       expect(row.reason).not.toMatch(BANNED_HYPE_PATTERN);
     }
   });
 
-  it("returns null L5/L10 hit rates and null fairLine when explicit rates or mu_scaled are absent", () => {
+  it("computes real L5/L10 hit rates, empirical survival fairLine, and altLines while returning null when sample < 5", () => {
     expect(computeHitRatePct(null)).toBeNull();
     expect(computeHitRatePct(undefined)).toBeNull();
     expect(computeHitRatePct(Number.NaN)).toBeNull();
@@ -112,11 +117,38 @@ describe("NBA Props Cheatsheet API and UI", () => {
     expect(computeFairLine(-3.5)).toBeNull();
     expect(computeFairLine(24.36)).toBe(24.4);
 
+    // Fewer than 5 games must return null (never fabricated)
+    expect(computeEmpiricalFairLine([20, 22, 18, 25], "PTS")).toBeNull();
+
+    const ptsFair = computeEmpiricalFairLine([20, 22, 24, 26, 28, 21, 23, 25, 27, 24], "PTS");
+    expect(ptsFair).toBe(24);
+
+    const rebFair = computeEmpiricalFairLine([3, 8, 2, 11, 5, 1, 9, 4, 12, 6], "REB");
+    expect(rebFair).not.toBeNull();
+    expect(rebFair!).toBeGreaterThan(0);
+
+    const altLines = computeAltLines({
+      line: 1.5,
+      market: "3PM",
+      values: [1, 2, 3, 0, 2, 1, 4, 2, 1, 3],
+      fairLine: 2.0,
+    });
+    expect(altLines.map((a) => a.line)).toEqual([0.5, 1.5, 2.5, 3.5]);
+    for (const alt of altLines) {
+      expect(alt.overProb).toBeGreaterThan(0);
+      expect(alt.overProb).toBeLessThan(1);
+      expect(Math.abs(alt.overProb + alt.underProb - 1)).toBeLessThan(0.001);
+    }
+
     const payload = buildNbaPropsPayload();
-    // Dossiers without explicit l5_hit_rate / l10_hit_rate must yield null (never fabricated from p_analytic)
-    expect(payload.rows.some((r) => r.l5HitRate === null && r.l10HitRate === null)).toBe(true);
-    // Rows without mu_scaled in receipt must yield null fairLine (never fabricated from edge * 8)
-    expect(payload.rows.some((r) => r.fairLine === null)).toBe(true);
+    const withLogs = payload.rows.filter((r) => r.l5GameLogs.length >= 5);
+    expect(withLogs.length).toBeGreaterThan(0);
+    for (const row of withLogs) {
+      expect(row.l5HitRate).not.toBeNull();
+      expect(row.l5HitRate!).toBeGreaterThanOrEqual(0);
+      expect(row.l5HitRate!).toBeLessThanOrEqual(100);
+      expect(row.fairLine).not.toBeNull();
+    }
   });
 
   it("writes non-contradictory human reasons when fairLine < line on OVER and when fairLine is null", () => {
@@ -196,16 +228,13 @@ describe("NBA Props Cheatsheet API and UI", () => {
     expect(routeSrc).not.toMatch(/neondatabase/);
   });
 
-  it("renders NbaPropCheatsheet with Shadow Calibration Research badge, filters, null fairLine, and <= 78/100 conviction", () => {
+  it("renders NbaPropCheatsheet with L5 bar chart, interactive Alt-Line Slider, and <= 78/100 conviction", () => {
     const payload = buildNbaPropsPayload();
     render(React.createElement(NbaPropCheatsheet, { initialData: payload }));
 
     expect(screen.getByRole("heading", { level: 1, name: "NBA Player Props" })).toBeTruthy();
     expect(screen.getAllByText("Shadow Calibration Research").length).toBeGreaterThan(0);
     expect(screen.getByText("TIER_B")).toBeTruthy();
-    if (payload.rows.some((r) => r.fairLine === null)) {
-      expect(screen.getAllByText("Fair --").length).toBeGreaterThan(0);
-    }
 
     for (const m of ["All", "PTS", "REB", "AST", "3PM", "PRA", "STL", "BLK"]) {
       expect(
@@ -213,12 +242,22 @@ describe("NBA Props Cheatsheet API and UI", () => {
       ).toBeTruthy();
     }
 
-    // Filter by PTS
+    // Filter by PTS and search Herro
     fireEvent.click(screen.getByRole("button", { name: /^PTS\b/ }));
     const searchInput = screen.getByLabelText("Search NBA player or team");
     fireEvent.change(searchInput, { target: { value: "Herro" } });
     expect(screen.getByText("Tyler Herro")).toBeTruthy();
     expect(screen.getAllByText("78/100").length).toBeGreaterThan(0);
+
+    // L5 bar chart renders for Tyler Herro
+    const l5Chart = screen.getByLabelText("L5 game logs for Tyler Herro");
+    expect(l5Chart).toBeTruthy();
+
+    // Alt-line slider updates displayed line and hit rates in real time
+    const slider = screen.getByLabelText("Alt line slider for Tyler Herro PTS") as HTMLInputElement;
+    expect(slider).toBeTruthy();
+    fireEvent.change(slider, { target: { value: "0" } });
+    expect(screen.getByText(/Base 20\.5/)).toBeTruthy();
   });
 
   it("switches cleanly between NFL and NBA tabs while preserving NFL content and rendering an h1 in NBA tab", () => {

@@ -21,6 +21,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion import (  # noqa: E402
+    CausalNbaLakeIndex,
     DEFAULT_FUSION_REPORT_PATH,
     DEFAULT_MODEL_HEALTH_PATH,
     TIER_B_LABEL,
@@ -36,7 +37,11 @@ from scripts.ops.capture_nba_pinnacle_closing_and_settle import (  # noqa: E402
     classify_prop_priority,
     evaluate_tier_a_promotion_gate,
     extract_two_sided_pinnacle_487_closing_quotes,
+    is_in_neon_sleep_window,
+    load_captured_snapshots_from_neon,
     main as capture_cli_main,
+    merge_captured_snapshots,
+    persist_captured_snapshots_to_neon,
     settle_nba_closing_paper_ledger,
 )
 
@@ -536,3 +541,148 @@ def test_capture_settle_gate_cli_dry_run() -> None:
     assert capture_cli_main(["--mode", "capture", "--dry-run"]) == 0
     assert capture_cli_main(["--mode", "settle", "--dry-run"]) == 0
     assert capture_cli_main(["--mode", "gate-check", "--dry-run"]) == 0
+
+
+def test_neon_sleep_window_guard_and_unset_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    sleep_dt = datetime(2026, 12, 3, 9, 15, 0, tzinfo=timezone.utc)
+    awake_dt = datetime(2026, 12, 3, 23, 50, 0, tzinfo=timezone.utc)
+    assert is_in_neon_sleep_window(sleep_dt) is True
+    assert is_in_neon_sleep_window(datetime(2026, 12, 3, 8, 30, 0, tzinfo=timezone.utc)) is True
+    assert is_in_neon_sleep_window(datetime(2026, 12, 3, 12, 30, 0, tzinfo=timezone.utc)) is False
+    assert is_in_neon_sleep_window(awake_dt) is False
+
+    sample_payload = {
+        "dry_run": False,
+        "player_props": [
+            {
+                "market_group": "player_prop",
+                "stat_family": "PTS",
+                "matchup_id": 999,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "description": "Nikola Jokic Total Points",
+                "side_a": "over",
+                "points_a": 27.5,
+                "price_a": -110,
+                "price_b": -110,
+                "fair_prob_a": 0.5,
+                "pinnacle_487_priced": True,
+                "tipoff_utc": awake_dt.isoformat(),
+            }
+        ],
+        "game_lines": [],
+    }
+    res_sleep = persist_captured_snapshots_to_neon(
+        sample_payload, now_utc=sleep_dt, database_url="postgresql://fake:fake@localhost/db"
+    )
+    assert res_sleep["persisted"] == 0
+    assert res_sleep["skipped_reason"] == "NEON_SLEEP_WINDOW"
+
+    load_sleep = load_captured_snapshots_from_neon(
+        "2026-12-03", now_utc=sleep_dt, database_url="postgresql://fake:fake@localhost/db"
+    )
+    assert load_sleep["player_props"] == []
+    assert load_sleep["skipped_reason"] == "NEON_SLEEP_WINDOW"
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    res_unset = persist_captured_snapshots_to_neon(sample_payload, now_utc=awake_dt)
+    assert res_unset["persisted"] == 0
+    assert res_unset["skipped_reason"] == "DATABASE_URL_UNSET"
+
+    load_unset = load_captured_snapshots_from_neon("2026-12-03", now_utc=awake_dt)
+    assert load_unset["player_props"] == []
+    assert load_unset["game_lines"] == []
+    assert load_unset["skipped_reason"] == "DATABASE_URL_UNSET"
+
+
+def test_merge_captured_snapshots_across_artifacts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    art1 = tmp_path / "artifacts" / "101"
+    art2 = tmp_path / "artifacts" / "102"
+    art1.mkdir(parents=True)
+    art2.mkdir(parents=True)
+    tip = "2026-12-03T01:00:00+00:00"  # 2026-12-02 US/Eastern slateDate
+    p1 = {
+        "dry_run": False,
+        "captured_at_utc": "2026-12-03T00:50:00+00:00",
+        "player_props": [
+            {
+                "market_group": "player_prop",
+                "stat_family": "REB",
+                "matchup_id": 501,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "description": "Nikola Jokic Total Rebounds",
+                "side_a": "over",
+                "points_a": 12.5,
+                "fair_prob_a": 0.52,
+                "pinnacle_487_priced": True,
+                "tipoff_utc": tip,
+            }
+        ],
+        "game_lines": [],
+    }
+    p2 = {
+        "dry_run": False,
+        "captured_at_utc": "2026-12-03T00:55:00+00:00",
+        "player_props": p1["player_props"],
+        "game_lines": [
+            {
+                "market_group": "game_line",
+                "stat_family": "MONEYLINE",
+                "matchup_id": 501,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "market_type": "moneyline",
+                "side_a": "home",
+                "side_b": "away",
+                "fair_prob_a": 0.58,
+                "pinnacle_487_priced": True,
+                "tipoff_utc": tip,
+            }
+        ],
+    }
+    (art1 / "nba_pinnacle_487_closing_latest.json").write_text(json.dumps(p1), encoding="utf-8")
+    (art2 / "nba_pinnacle_487_closing_latest.json").write_text(json.dumps(p2), encoding="utf-8")
+
+    merged = merge_captured_snapshots(
+        "2026-12-02",
+        captures_dir=tmp_path,
+        now_utc=datetime(2026, 12, 3, 7, 25, 0, tzinfo=timezone.utc),
+    )
+    assert len(merged["player_props"]) == 1
+    assert len(merged["game_lines"]) == 1
+
+
+def test_orthogonal_causal_features_and_strict_cutoff() -> None:
+    idx = CausalNbaLakeIndex()
+    row_early = {
+        "date": "20261120",
+        "event": "Boston Celtics at Denver Nuggets",
+        "market": "moneyline",
+        "side": "home",
+        "fair": 0.55,
+    }
+    orth_early = idx.get_orthogonal_features(row_early)
+    for key in (
+        "fatigue_3in4_delta",
+        "b2b_delta",
+        "rest_days_delta",
+        "ref_pace_prior",
+        "ref_foul_prior",
+        "spatial_net_delta",
+    ):
+        assert key in orth_early
+        assert np.isfinite(orth_early[key])
+    # Ref EB cutoff is 2026-12-02, so on 2026-11-20 arena_pace_bias must NOT be blended
+    assert orth_early["ref_pace_prior"] == 0.0
+
+    # Neutral fallback when lake_dir and nba_data_dir are nonexistent
+    empty_idx = CausalNbaLakeIndex(
+        lake_dir=Path("/nonexistent/lake"),
+        nba_data_dir=Path("/nonexistent/nba"),
+    )
+    orth_empty = empty_idx.get_orthogonal_features(row_early)
+    assert orth_empty["fatigue_3in4_delta"] == 0.0
+    assert orth_empty["ref_pace_prior"] == 0.0
+    assert orth_empty["spatial_net_delta"] == 0.0

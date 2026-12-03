@@ -40,6 +40,63 @@ function HitRateBar({ label, value }: { label: string; value: number | null }): 
   );
 }
 
+function isAltHit(value: number, line: number, side: "OVER" | "UNDER"): boolean {
+  return side === "OVER" ? value > line : value < line;
+}
+
+function L5GameLogChart({
+  logs,
+  activeLine,
+  side,
+  player,
+}: {
+  logs: readonly NonNullable<NbaPropCheatsheetRow["l5GameLogs"]>[number][];
+  activeLine: number;
+  side: "OVER" | "UNDER";
+  player: string;
+}): JSX.Element {
+  const maxVal = Math.max(
+    activeLine * 1.25,
+    ...logs.map((g) => g.value),
+    1,
+  );
+
+  return (
+    <div
+      className="mt-2.5 flex items-end gap-1.5 rounded border border-[#31353F]/70 bg-[#171A22]/70 px-2 py-1.5"
+      aria-label={`L5 game logs for ${player}`}
+    >
+      {logs.map((g, idx) => {
+        const hit = isAltHit(g.value, activeLine, side);
+        const heightPct = Math.max(14, Math.min(100, Math.round((g.value / maxVal) * 100)));
+        return (
+          <div
+            key={`${g.date}_${idx}`}
+            className="flex flex-1 flex-col items-center gap-0.5"
+            title={`${g.date} vs ${g.opponent}: ${g.value} (${hit ? "Hit" : "Miss"} vs ${activeLine})`}
+          >
+            <span className="text-[10px] font-medium tabular-nums text-[#EDE8E0]">
+              {g.value}
+            </span>
+            <div className="flex h-10 w-3.5 items-end overflow-hidden rounded-sm bg-[#08090C]">
+              <div
+                className={`w-full rounded-sm transition-all ${
+                  hit ? "bg-[#38BDF8]" : "bg-[#FF4D2E]/75"
+                }`}
+                style={{ height: `${heightPct}%` }}
+                data-hit={hit ? "true" : "false"}
+              />
+            </div>
+            <span className="text-[9px] uppercase tracking-[0.04em] text-[#8F8A82]">
+              {g.opponent || "-"}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export interface NbaPropCheatsheetProps {
   initialData?: NbaPropsApiPayload | null;
 }
@@ -52,6 +109,7 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortKey>("conviction");
   const [paperOnly, setPaperOnly] = useState<boolean>(false);
+  const [altIndexByRow, setAltIndexByRow] = useState<Record<string, number>>({});
 
   useEffect(() => {
     if (initialData !== null) return;
@@ -232,6 +290,43 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
               {filteredRows.map((row) => {
                 const safeConviction = Math.min(78, Math.max(0, Math.round(row.conviction)));
                 const edgeSign = row.edgePct >= 0 ? "+" : "";
+                const altLines = row.altLines ?? [];
+                const defaultAltIdx = Math.max(
+                  0,
+                  altLines.findIndex((a) => Math.abs(a.line - row.line) < 1e-6),
+                );
+                const storedAltIdx = altIndexByRow[row.id];
+                const activeAltIdx =
+                  storedAltIdx !== undefined
+                    ? Math.min(Math.max(0, storedAltIdx), Math.max(0, altLines.length - 1))
+                    : defaultAltIdx;
+                const activeAlt = altLines[activeAltIdx];
+                const activeLine = activeAlt ? activeAlt.line : row.line;
+                const isAltSelected = Math.abs(activeLine - row.line) >= 1e-6;
+
+                const l5Logs = row.l5GameLogs ?? [];
+                const l10Logs = row.l10GameLogs ?? [];
+                const dynamicL5Rate =
+                  l5Logs.length >= 5
+                    ? Math.round(
+                        (l5Logs.filter((g) => isAltHit(g.value, activeLine, row.side)).length /
+                          l5Logs.length) *
+                          100,
+                      )
+                    : isAltSelected
+                      ? null
+                      : row.l5HitRate;
+                const dynamicL10Rate =
+                  l10Logs.length >= 10
+                    ? Math.round(
+                        (l10Logs.filter((g) => isAltHit(g.value, activeLine, row.side)).length /
+                          l10Logs.length) *
+                          100,
+                      )
+                    : isAltSelected
+                      ? null
+                      : row.l10HitRate;
+
                 return (
                   <tr
                     key={row.id}
@@ -258,12 +353,41 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
                       <div className="inline-flex items-center gap-1.5 rounded bg-[#171A22] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#EDE8E0]">
                         <span>{row.market}</span>
                         <span className={row.side === "OVER" ? "text-[#38BDF8]" : "text-[#FF4D2E]"}>
-                          {row.side} {row.line}
+                          {row.side} {activeLine}
                         </span>
                       </div>
                       <div className="mt-1.5 text-xs text-[#8F8A82]">
                         Price {formatOdds(row.americanOdds)}
+                        {isAltSelected ? ` | Base ${row.line}` : ""}
                       </div>
+                      {altLines.length > 1 && (
+                        <div className="mt-2.5 w-36 space-y-1">
+                          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.08em] text-[#8F8A82]">
+                            <span>Alt Line</span>
+                            <span className="font-semibold text-[#38BDF8]">{activeLine}</span>
+                          </div>
+                          <input
+                            type="range"
+                            min={0}
+                            max={altLines.length - 1}
+                            step={1}
+                            value={activeAltIdx}
+                            onChange={(e) => {
+                              const nextIdx = Number(e.target.value);
+                              setAltIndexByRow((prev) => ({
+                                ...prev,
+                                [row.id]: nextIdx,
+                              }));
+                            }}
+                            aria-label={`Alt line slider for ${row.player} ${row.market}`}
+                            className="h-1.5 w-full cursor-pointer accent-[#38BDF8]"
+                          />
+                          <div className="flex justify-between text-[10px] text-[#8F8A82]">
+                            <span>{altLines[0]?.line}</span>
+                            <span>{altLines[altLines.length - 1]?.line}</span>
+                          </div>
+                        </div>
+                      )}
                     </td>
 
                     <td className="px-4 py-4 align-top">
@@ -283,9 +407,17 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
 
                     <td className="px-4 py-4 align-top">
                       <div className="space-y-2">
-                        <HitRateBar label="L5" value={row.l5HitRate} />
-                        <HitRateBar label="L10" value={row.l10HitRate} />
+                        <HitRateBar label="L5" value={dynamicL5Rate} />
+                        <HitRateBar label="L10" value={dynamicL10Rate} />
                       </div>
+                      {l5Logs.length > 0 && (
+                        <L5GameLogChart
+                          logs={l5Logs}
+                          activeLine={activeLine}
+                          side={row.side}
+                          player={row.player}
+                        />
+                      )}
                     </td>
 
                     <td className="px-4 py-4 align-top">

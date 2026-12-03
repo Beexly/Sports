@@ -46,10 +46,23 @@ def test_self_site_security_audit_workflow_yaml_and_pinning() -> None:
     steps = jobs["self-site-dast"]["steps"]
     assert len(steps) >= 1
 
-    sleep_guard_run = steps[0].get("run", "")
+    sleep_guard_step = steps[0]
+    assert sleep_guard_step.get("id") == "sleep_guard"
+    assert sleep_guard_step.get("shell") == "bash"
+    sleep_guard_run = sleep_guard_step.get("run", "")
     assert "830" in sleep_guard_run
     assert "1230" in sleep_guard_run
     assert "UTC_INT" in sleep_guard_run
+    assert "skip=true" in sleep_guard_run
+    assert "skip=false" in sleep_guard_run
+    assert "GITHUB_OUTPUT" in sleep_guard_run
+
+    downstream_steps = steps[1:]
+    assert len(downstream_steps) == 7
+    for step in downstream_steps:
+        step_if = step.get("if", "")
+        assert "steps.sleep_guard.outputs.skip != 'true'" in step_if
+    assert "always()" in downstream_steps[-1].get("if", "")
 
     step_dump = json.dumps(steps)
 
