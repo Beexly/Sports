@@ -6,13 +6,15 @@ import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Literal
 
 from .quantiles import PropQuantileResult
 from .scoring import CompositeRatingBreakdown, EdgeStakingResult
 
 WeatherImpact = Literal["DOME", "CALM", "BREEZY", "HIGH_WIND_OR_WET"]
-_NUM_RE = re.compile(r"[-+]?\d+(?:\.\d+)?")
+_UNSIGNED_NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+_Z_95 = 1.959964
 
 
 def _require_finite(val: float, name: str) -> float:
@@ -24,9 +26,18 @@ def _require_finite(val: float, name: str) -> float:
     return f
 
 
+def _parse_iso_timestamp(ts: str) -> datetime:
+    normalized = ts.strip()
+    if not normalized:
+        raise ValueError("settled_at timestamp cannot be blank")
+    if normalized.endswith(("Z", "z")):
+        normalized = normalized[:-1] + "+00:00"
+    return datetime.fromisoformat(normalized)
+
+
 @dataclass(frozen=True)
 class SettledPickRecord:
-    """Sealed pick record with optional settlement timestamp and binary outcome."""
+    """Sealed pick record with validated settlement status and binary outcome."""
 
     seal_id: str
     player_id: str
@@ -38,7 +49,7 @@ class SettledPickRecord:
     settled_at: str | None = None
 
     def __post_init__(self) -> None:
-        """Validate identifier fields and model probability bounds."""
+        """Validate identifiers, probability bounds, binary outcome, and timestamp."""
         if not self.seal_id.strip() or not self.player_id.strip():
             raise ValueError("seal_id and player_id must be non-empty")
         if self.side not in ("over", "under"):
@@ -47,6 +58,12 @@ class SettledPickRecord:
         if prob < 0.0 or prob > 1.0:
             raise ValueError(f"model_prob must lie in [0.0, 1.0] (got {prob})")
         _require_finite(self.unit_pnl, "unit_pnl")
+        if self.outcome is not None and (
+            isinstance(self.outcome, bool) or self.outcome not in (0, 1)
+        ):
+            raise ValueError(f"outcome must be None, 0, or 1 (got {self.outcome!r})")
+        if self.settled_at is not None and self.settled_at != "":
+            _parse_iso_timestamp(self.settled_at)
 
 
 @dataclass(frozen=True)
@@ -77,24 +94,13 @@ class WeatherSnapshot:
     impact_label: WeatherImpact
 
 
-def compute_settled_accuracy(
-    records: Sequence[SettledPickRecord],
-    *,
-    z_score: float = 1.959964,
-) -> AccuracyReport:
+def compute_settled_accuracy(records: Sequence[SettledPickRecord]) -> AccuracyReport:
     """Compute Wilson 95% confidence bounds and Brier score over settled seals only."""
-    z = _require_finite(z_score, "z_score")
-    if z <= 0.0:
-        raise ValueError("z_score must be > 0")
-
     settled: list[SettledPickRecord] = []
     excluded = 0
     for rec in records:
         has_stamp = rec.settled_at is not None and bool(rec.settled_at.strip())
-        valid_outcome = (
-            not isinstance(rec.outcome, bool) and rec.outcome in (0, 1)
-        )
-        if has_stamp and valid_outcome:
+        if has_stamp and rec.outcome in (0, 1):
             settled.append(rec)
         else:
             excluded += 1
@@ -118,10 +124,10 @@ def compute_settled_accuracy(
     losses = len(settled) - wins
     p_hat = wins / n
 
-    z2 = z * z
+    z2 = _Z_95 * _Z_95
     denom = 1.0 + z2 / n
     center = (p_hat + z2 / (2.0 * n)) / denom
-    half_width = (z * math.sqrt((p_hat * (1.0 - p_hat) + z2 / (4.0 * n)) / n)) / denom
+    half_width = (_Z_95 * math.sqrt((p_hat * (1.0 - p_hat) + z2 / (4.0 * n)) / n)) / denom
     wilson_low = round(max(0.0, center - half_width), 4)
     wilson_high = round(min(1.0, center + half_width), 4)
 
@@ -149,10 +155,32 @@ def _extract_max_mph(raw_wind: Any) -> float | None:
     if isinstance(raw_wind, (int, float)) and not isinstance(raw_wind, bool):
         val = float(raw_wind)
         return val if math.isfinite(val) and val >= 0.0 else None
-    matches = _NUM_RE.findall(str(raw_wind))
-    if not matches:
+    text = str(raw_wind).strip()
+    if text.startswith("-"):
         return None
-    return max(float(tok) for tok in matches)
+    matches = _UNSIGNED_NUM_RE.findall(text)
+    vals = [float(tok) for tok in matches if math.isfinite(float(tok)) and float(tok) >= 0.0]
+    return max(vals) if vals else None
+
+
+def _parse_temperature_f(period: Mapping[str, Any]) -> float | None:
+    raw_temp = period.get("temperature")
+    if isinstance(raw_temp, Mapping):
+        val = raw_temp.get("value")
+        unit_code = str(raw_temp.get("unitCode") or "").lower()
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            num = _require_finite(val, "temperature.value")
+            if "degc" in unit_code or unit_code.endswith(":c"):
+                return round((num * 9.0 / 5.0) + 32.0, 2)
+            return num
+        return None
+    if isinstance(raw_temp, (int, float)) and not isinstance(raw_temp, bool):
+        num = _require_finite(raw_temp, "temperature")
+        unit = str(period.get("temperatureUnit") or "F").strip().upper()
+        if unit == "C":
+            return round((num * 9.0 / 5.0) + 32.0, 2)
+        return num
+    return None
 
 
 def parse_nws_hourly_forecast(
@@ -181,24 +209,24 @@ def parse_nws_hourly_forecast(
     if not isinstance(period, Mapping):
         raise ValueError("NWS forecast period must be a mapping")
 
-    raw_temp = period.get("temperature")
-    temp_f: float | None = None
-    if isinstance(raw_temp, (int, float)) and not isinstance(raw_temp, bool):
-        temp_f = _require_finite(raw_temp, "temperature")
-
+    temp_f = _parse_temperature_f(period)
     wind_mph = _extract_max_mph(period.get("windSpeed"))
 
     precip_obj = period.get("probabilityOfPrecipitation")
-    precip_pct = 0.0
+    precip_pct: float | None = None
     if isinstance(precip_obj, Mapping) and precip_obj.get("value") is not None:
-        precip_pct = _require_finite(precip_obj["value"], "probabilityOfPrecipitation.value")
-        precip_pct = max(0.0, min(100.0, precip_pct))
+        raw_p = _require_finite(precip_obj["value"], "probabilityOfPrecipitation.value")
+        precip_pct = round(max(0.0, min(100.0, raw_p)), 1)
 
     short_fc = str(period.get("shortForecast") or "Forecast available").strip()
 
-    if (wind_mph is not None and wind_mph >= 15.0) or precip_pct >= 40.0:
+    if (wind_mph is not None and wind_mph >= 15.0) or (
+        precip_pct is not None and precip_pct >= 40.0
+    ):
         impact: WeatherImpact = "HIGH_WIND_OR_WET"
-    elif (wind_mph is not None and wind_mph >= 10.0) or precip_pct >= 20.0:
+    elif (wind_mph is not None and wind_mph >= 10.0) or (
+        precip_pct is not None and precip_pct >= 20.0
+    ):
         impact = "BREEZY"
     else:
         impact = "CALM"
@@ -207,7 +235,7 @@ def parse_nws_hourly_forecast(
         is_indoor_dome=False,
         temperature_f=temp_f,
         wind_mph=wind_mph,
-        precip_prob_pct=round(precip_pct, 1),
+        precip_prob_pct=precip_pct,
         short_forecast=short_fc,
         impact_label=impact,
     )
@@ -225,6 +253,13 @@ def build_plain_english_prop_card(
     weather: WeatherSnapshot | None = None,
 ) -> str:
     """Render an everyday-English player prop card without internal model jargon."""
+    if side not in ("over", "under"):
+        raise ValueError(f"Unsupported side: {side!r}")
+    if side != breakdown.side:
+        raise ValueError(
+            f"Requested side {side!r} does not match breakdown.side {breakdown.side!r}"
+        )
+
     clean_player = player_name.strip()
     clean_market = market_label.strip()
     if not clean_player or not clean_market:
@@ -246,6 +281,8 @@ def build_plain_english_prop_card(
 
     if edge_result.edge > 0.0:
         parts.append("Current market price is better than fair sportsbook odds.")
+    elif edge_result.edge < -0.02:
+        parts.append("Current market price is less favorable than fair sportsbook odds.")
     else:
         parts.append("Current market price is right around fair sportsbook odds.")
 
@@ -256,7 +293,7 @@ def build_plain_english_prop_card(
             temp_note = (
                 f"{weather.temperature_f:g}F"
                 if weather.temperature_f is not None
-                else "mild temps"
+                else "temperature unavailable"
             )
             wind_note = f", {weather.wind_mph:g} mph wind" if weather.wind_mph is not None else ""
             parts.append(f"Game weather: {weather.short_forecast} ({temp_note}{wind_note}).")

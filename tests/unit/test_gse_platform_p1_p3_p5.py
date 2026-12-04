@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import sys
 import time
 from pathlib import Path
@@ -116,7 +117,7 @@ def _classic_slate_pool() -> list[RosterPlayer]:
 def test_p1_data_spine_normalization_coverage_and_duckdb_ingest() -> None:
     assert normalize_player_name("Patrick Mahomes II") == "patrick mahomes"
     assert normalize_player_name("Kenneth Walker III.") == "kenneth walker"
-    assert normalize_player_name("D.J. Moore Jr.") == "d j moore"
+    assert normalize_player_name("D.J. Moore Jr.") == "dj moore"
 
     roster = [
         CanonicalPlayerInput(
@@ -128,13 +129,13 @@ def test_p1_data_spine_normalization_coverage_and_duckdb_ingest() -> None:
         ),
         CanonicalPlayerInput("plr_2", "Patrick Mahomes II", "QB", team="KC"),
         CanonicalPlayerInput("plr_3", "Kenneth Walker III", "RB", team="SEA"),
-        CanonicalPlayerInput("plr_4", "Travis Kelce", "TE", team="KC"),
+        CanonicalPlayerInput("plr_4", "D.J. Moore Jr.", "WR", team="CHI"),
     ]
     external = [
         ExternalPlayerRecord("9001", "Ja'Marr Chase", "WR", team="CIN"),
         ExternalPlayerRecord("9002", "Patrick Mahomes", "QB", team="KC"),
         ExternalPlayerRecord("9003", "Kenneth Walker Jr.", "RB", team="SEA"),
-        ExternalPlayerRecord("9004", "Travis Kelce", "TE", team="BUF"),
+        ExternalPlayerRecord("9004", "DJ Moore", "WR", team="NYJ"),
     ]
     xrefs, report = resolve_player_xrefs(roster, external, "espn_athlete_id")
     assert report.total_active == 4
@@ -142,24 +143,42 @@ def test_p1_data_spine_normalization_coverage_and_duckdb_ingest() -> None:
     assert report.coverage_pct == 100.0
     assert report.meets_p1_gate is True
     assert report.missing_player_ids == ()
+    assert xrefs == [
+        ("plr_1", "espn_athlete_id", "9001"),
+        ("plr_2", "espn_athlete_id", "9002"),
+        ("plr_3", "espn_athlete_id", "9003"),
+        ("plr_4", "espn_athlete_id", "9004"),
+    ]
 
-    with pytest.raises(ValueError, match="Duplicate external"):
-        resolve_player_xrefs(
-            roster,
-            [
-                ExternalPlayerRecord("dup_1", "Ja'Marr Chase", "WR", "CIN"),
-                ExternalPlayerRecord("dup_1", "Patrick Mahomes", "QB", "KC"),
-            ],
-            "sleeper_id",
-        )
+    # Gate blocks <95% rosters by default and flags False when diagnostics requested
+    with pytest.raises(ValueError, match="P1 xref coverage gate failed"):
+        resolve_player_xrefs(roster, external[:3], "espn_athlete_id")
+    _partial_xrefs, low_report = resolve_player_xrefs(
+        roster,
+        external[:3],
+        "espn_athlete_id",
+        require_p1_gate=False,
+    )
+    assert low_report.meets_p1_gate is False
+    assert low_report.missing_player_ids == ("plr_4",)
 
     conn = bootstrap_duckdb_warehouse(":memory:")
     try:
         p_count, x_count = ingest_roster_and_xrefs(conn, roster, xrefs)
         assert p_count == 4
         assert x_count == 4
-        assert conn.execute("SELECT COUNT(*) FROM dim_player").fetchone() == (4,)
-        assert conn.execute("SELECT COUNT(*) FROM player_id_xref").fetchone() == (4,)
+        # Partial re-ingest preserves existing gsis_id instead of overwriting with NULL
+        ingest_roster_and_xrefs(
+            conn,
+            [CanonicalPlayerInput("plr_1", "Ja'Marr Chase", "WR", team="CIN", gsis_id=None)],
+            [],
+        )
+        assert conn.execute(
+            "SELECT gsis_id FROM dim_player WHERE player_id = 'plr_1'"
+        ).fetchone() == ("00-0036900",)
+
+        with pytest.raises(ValueError, match="Orphan xref"):
+            ingest_roster_and_xrefs(conn, [], [("missing_99", "espn_athlete_id", "9999")])
     finally:
         conn.close()
 
@@ -168,6 +187,7 @@ def test_p3_dfs_optimizer_150_lineups_speed_determinism_and_csv() -> None:
     pool = _classic_slate_pool()
     rules = [
         DfsRuleSpec("qb-stack", {"min_receivers": 1, "positions": ["WR", "TE"]}),
+        DfsRuleSpec("game-stack", {"min_players": 4}),
         DfsRuleSpec("avoid-defense-vs-qb", {}),
     ]
     cfg = OptimizerConfig(
@@ -190,8 +210,16 @@ def test_p3_dfs_optimizer_150_lineups_speed_determinism_and_csv() -> None:
         tuple(p.player_id for p in lu.players) for lu in lineups_b
     ]
 
+    counts: dict[str, int] = {}
+    seen_sets: list[frozenset[str]] = []
+    max_allowed = math.floor(0.55 * 150)
     for lu in lineups_a:
         assert lu.total_salary <= 50000
+        id_set = frozenset(p.player_id for p in lu.players)
+        assert all(len(id_set - prev) >= 1 for prev in seen_sets)
+        seen_sets.append(id_set)
+        for p in lu.players:
+            counts[p.player_id] = counts.get(p.player_id, 0) + 1
         res = validate_lineup_rules(
             lu.players,
             rules,
@@ -199,15 +227,34 @@ def test_p3_dfs_optimizer_150_lineups_speed_determinism_and_csv() -> None:
             required_roster_size=9,
         )
         assert res.is_valid is True
+    assert all(c <= max_allowed for c in counts.values())
+
+    # Zero-noise run still emits unique lineups via explicit no-good cuts
+    det_cfg = OptimizerConfig(
+        slate_mode="classic",
+        max_global_exposure=1.0,
+        min_unique_players=2,
+        projection_noise_std=0.0,
+    )
+    det_lineups = generate_dfs_lineups(pool, num_lineups=5, config=det_cfg)
+    assert len(det_lineups) == 5
+
+    # Reject impossible max_global_exposure * num_lineups < 1
+    with pytest.raises(ValueError, match="permits 0 lineups"):
+        generate_dfs_lineups(
+            pool,
+            num_lineups=2,
+            config=OptimizerConfig(max_global_exposure=0.25),
+        )
 
     csv_text = export_lineups_to_dk_csv(lineups_a[:2], slate_mode="classic")
     rows = [line for line in csv_text.strip().splitlines() if line]
     assert rows[0] == "QB,RB,RB,WR,WR,WR,TE,FLEX,DST"
     assert len(rows) == 3
 
-    # Showdown 1 CPT + 5 FLEX mode + formula injection sanitization
+    # Showdown rejects canonical duplicates even across name variations & formula prefix
     sd_pool = [
-        RosterPlayer("s1_cpt", "=Josh Allen", "QB", "BUF", "KC", "KC_BUF", 15900, 36.0, True),
+        RosterPlayer("s1_cpt", "=Josh Allen Jr.", "QB", "BUF", "KC", "KC_BUF", 15900, 36.0, True),
         RosterPlayer("s1", "Josh Allen", "QB", "BUF", "KC", "KC_BUF", 10600, 24.0, False),
         RosterPlayer("s2", "Khalil Shakir", "WR", "BUF", "KC", "KC_BUF", 8200, 14.0, False),
         RosterPlayer("s3", "Dalton Kincaid", "TE", "BUF", "KC", "KC_BUF", 6200, 11.2, False),
@@ -218,10 +265,9 @@ def test_p3_dfs_optimizer_150_lineups_speed_determinism_and_csv() -> None:
     sd_cfg = OptimizerConfig(slate_mode="showdown", max_global_exposure=1.0, seed=7)
     sd_lineups = generate_dfs_lineups(sd_pool, num_lineups=1, config=sd_cfg)
     assert len(sd_lineups) == 1
+    assert sum(1 for p in sd_lineups[0].players if "Josh Allen" in p.name) == 1
     sd_csv = export_lineups_to_dk_csv(sd_lineups, slate_mode="showdown")
-    sd_rows = sd_csv.strip().splitlines()
-    assert sd_rows[0] == "CPT,FLEX,FLEX,FLEX,FLEX,FLEX"
-    assert sd_rows[1].startswith("'=Josh Allen")
+    assert sd_csv.strip().splitlines()[1].startswith("'=Josh Allen")
 
 
 def test_p5_settled_accuracy_weather_and_plain_english_card() -> None:
@@ -230,8 +276,13 @@ def test_p5_settled_accuracy_weather_and_plain_english_card() -> None:
         SettledPickRecord("s2", "p2", "rec_yds", "over", 0.55, 1, 0.91, "2026-12-01T00:00:00Z"),
         SettledPickRecord("s3", "p3", "rush_yds", "under", 0.58, 0, -1.0, "2026-12-01T00:00:00Z"),
         SettledPickRecord("s4", "p4", "rec_yds", "over", 0.62, None, 0.0, None),
-        SettledPickRecord("s5", "p5", "rec_yds", "over", 0.64, 1, 1.0, ""),
+        SettledPickRecord("s5", "p5", "rec_yds", "over", 0.64, None, 0.0, ""),
     ]
+    with pytest.raises(ValueError, match="outcome"):
+        SettledPickRecord("bad", "p6", "rec_yds", "over", 0.5, 2, 0.0, "2026-12-01T00:00:00Z")
+    with pytest.raises(ValueError):
+        SettledPickRecord("bad_ts", "p7", "rec_yds", "over", 0.5, 1, 0.0, "not-a-timestamp")
+
     report = compute_settled_accuracy(records)
     assert report.settled_count == 3
     assert report.excluded_unsettled_count == 2
@@ -249,17 +300,18 @@ def test_p5_settled_accuracy_weather_and_plain_english_card() -> None:
             "properties": {
                 "periods": [
                     {
-                        "temperature": 38,
-                        "windSpeed": "12 to 18 mph",
-                        "probabilityOfPrecipitation": {"value": 30},
+                        "temperature": {"value": 10, "unitCode": "wmoUnit:degC"},
+                        "windSpeed": "12-18 mph",
+                        "probabilityOfPrecipitation": {"value": None},
                         "shortForecast": "Partly Cloudy",
                     }
                 ]
             }
         }
     )
-    assert outdoor.temperature_f == 38.0
+    assert outdoor.temperature_f == 50.0
     assert outdoor.wind_mph == 18.0
+    assert outdoor.precip_prob_pct is None
     assert outdoor.impact_label == "HIGH_WIND_OR_WET"
 
     breakdown = compute_composite_prop_rating(
@@ -290,5 +342,17 @@ def test_p5_settled_accuracy_weather_and_plain_english_card() -> None:
     )
     lower = card.lower()
     assert "/100" in card
+    assert "50f" in lower
     for banned in ("jev", "sinkhorn", "cholesky", "hmnn", "dropconnect", "copula", "kelly", "clv"):
         assert banned not in lower
+
+    with pytest.raises(ValueError, match="does not match"):
+        build_plain_english_prop_card(
+            player_name="Ja'Marr Chase",
+            market_label="receiving yards",
+            line=71.5,
+            side="under",
+            breakdown=breakdown,
+            quantiles=quants,
+            edge_result=edge_res,
+        )

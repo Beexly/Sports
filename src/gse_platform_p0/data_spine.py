@@ -28,17 +28,17 @@ INSERT INTO dim_player (
     jersey
 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT (player_id) DO UPDATE SET
-    gsis_id = EXCLUDED.gsis_id,
+    gsis_id = COALESCE(EXCLUDED.gsis_id, dim_player.gsis_id),
     full_name = EXCLUDED.full_name,
-    first_name = EXCLUDED.first_name,
-    last_name = EXCLUDED.last_name,
-    pos = EXCLUDED.pos,
-    college = EXCLUDED.college,
-    class_yr = EXCLUDED.class_yr,
-    height_in = EXCLUDED.height_in,
-    weight_lb = EXCLUDED.weight_lb,
-    birth_date = EXCLUDED.birth_date,
-    jersey = EXCLUDED.jersey
+    first_name = COALESCE(EXCLUDED.first_name, dim_player.first_name),
+    last_name = COALESCE(EXCLUDED.last_name, dim_player.last_name),
+    pos = COALESCE(EXCLUDED.pos, dim_player.pos),
+    college = COALESCE(EXCLUDED.college, dim_player.college),
+    class_yr = COALESCE(EXCLUDED.class_yr, dim_player.class_yr),
+    height_in = COALESCE(EXCLUDED.height_in, dim_player.height_in),
+    weight_lb = COALESCE(EXCLUDED.weight_lb, dim_player.weight_lb),
+    birth_date = COALESCE(EXCLUDED.birth_date, dim_player.birth_date),
+    jersey = COALESCE(EXCLUDED.jersey, dim_player.jersey)
 """
 
 _UPSERT_XREF_SQL = """
@@ -110,8 +110,14 @@ class XrefCoverageReport:
 
 
 def normalize_player_name(name: str) -> str:
-    """Normalize player display names by stripping punctuation and generational suffixes."""
+    """Normalize display names by removing punctuation and generational suffixes.
+
+    Strips periods cleanly so dotted initials (``D.J.``) match un-dotted initials
+    (``DJ``) while still collapsing punctuation boundaries cleanly.
+    """
     cleaned = _require_text(name, "name").lower()
+    # Collapse dots inside initials/abbreviations before replacing other punctuation.
+    cleaned = cleaned.replace(".", "").replace("'", "")
     cleaned = _PUNCT_RE.sub(" ", cleaned)
     tokens = [tok for tok in _SPACE_RE.split(cleaned.strip()) if tok]
     while len(tokens) > 1 and tokens[-1] in _SUFFIX_TOKENS:
@@ -123,13 +129,16 @@ def resolve_player_xrefs(
     primary_roster: Sequence[CanonicalPlayerInput],
     external_records: Sequence[ExternalPlayerRecord],
     source_name: str,
+    *,
+    require_p1_gate: bool = True,
 ) -> tuple[list[tuple[str, str, str]], XrefCoverageReport]:
-    """Match external player records to canonical IDs and enforce coverage >= 95%."""
+    """Match external player records to canonical IDs and enforce >= 95% gate."""
     src = _require_text(source_name, "source_name").lower()
     if len(primary_roster) == 0:
         raise ValueError("primary_roster must be non-empty")
 
     by_exact: dict[tuple[str, str, str], CanonicalPlayerInput] = {}
+    by_compact_exact: dict[tuple[str, str, str], list[CanonicalPlayerInput]] = {}
     by_name_pos_buckets: dict[tuple[str, str], list[CanonicalPlayerInput]] = {}
     seen_canonical: set[str] = set()
 
@@ -138,10 +147,12 @@ def resolve_player_xrefs(
             raise ValueError(f"Duplicate canonical player_id: {player.player_id}")
         seen_canonical.add(player.player_id)
         norm_name = normalize_player_name(player.full_name)
+        compact_name = norm_name.replace(" ", "")
         exact_key = (norm_name, player.pos, player.team)
         if exact_key in by_exact:
             raise ValueError(f"Ambiguous primary roster key {exact_key}")
         by_exact[exact_key] = player
+        by_compact_exact.setdefault((compact_name, player.pos, player.team), []).append(player)
         by_name_pos_buckets.setdefault((norm_name, player.pos), []).append(player)
 
     seen_ext_ids: set[str] = set()
@@ -155,6 +166,10 @@ def resolve_player_xrefs(
 
         norm_name = normalize_player_name(ext.full_name)
         match = by_exact.get((norm_name, ext.pos, ext.team))
+        if match is None:
+            compact_hits = by_compact_exact.get((norm_name.replace(" ", ""), ext.pos, ext.team), [])
+            if len(compact_hits) == 1:
+                match = compact_hits[0]
         if match is None:
             candidates = by_name_pos_buckets.get((norm_name, ext.pos), [])
             if len(candidates) == 1:
@@ -176,14 +191,21 @@ def resolve_player_xrefs(
     )
     total = len(primary_roster)
     matched = len(xrefs)
-    coverage_pct = round((matched / float(total)) * 100.0, 2)
+    unrounded_ratio = matched / float(total)
+    coverage_pct = round(unrounded_ratio * 100.0, 2)
+    meets_gate = unrounded_ratio >= 0.95
     report = XrefCoverageReport(
         total_active=total,
         matched_count=matched,
         coverage_pct=coverage_pct,
-        meets_p1_gate=(coverage_pct >= 95.0),
+        meets_p1_gate=meets_gate,
         missing_player_ids=missing,
     )
+    if require_p1_gate and not meets_gate:
+        raise ValueError(
+            f"P1 xref coverage gate failed for {src}: {coverage_pct}% < 95.0% "
+            f"(missing={missing[:5]})"
+        )
     return xrefs, report
 
 
@@ -192,7 +214,7 @@ def ingest_roster_and_xrefs(
     players: Sequence[CanonicalPlayerInput],
     xrefs: Sequence[tuple[str, str, str]],
 ) -> tuple[int, int]:
-    """Transactionally upsert canonical roster records and xref rows into DuckDB."""
+    """Transactionally upsert canonical roster records and validate xref referential integrity."""
     player_rows = [
         (
             p.player_id,
@@ -211,12 +233,18 @@ def ingest_roster_and_xrefs(
         for p in players
     ]
     xref_rows = [(pid, src, sid) for pid, src, sid in xrefs]
+    incoming_ids = {p.player_id for p in players}
 
     conn.begin()
     try:
         if player_rows:
             conn.executemany(_UPSERT_PLAYER_SQL, player_rows)
         if xref_rows:
+            existing_rows = conn.execute("SELECT player_id FROM dim_player").fetchall()
+            known_ids = incoming_ids | {str(row[0]) for row in existing_rows}
+            orphans = [pid for pid, _src, _sid in xref_rows if pid not in known_ids]
+            if orphans:
+                raise ValueError(f"Orphan xref references unknown player_id(s): {orphans[:5]}")
             conn.executemany(_UPSERT_XREF_SQL, xref_rows)
         conn.commit()
     except Exception:

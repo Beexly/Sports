@@ -10,6 +10,7 @@ from typing import Any, Literal
 
 import numpy as np
 
+from .data_spine import normalize_player_name
 from .dfs_rules import (
     DfsRuleSpec,
     RosterPlayer,
@@ -44,8 +45,14 @@ class OptimizerConfig:
             or self.max_global_exposure > 1.0
         ):
             raise ValueError("max_global_exposure must lie in (0.0, 1.0]")
-        if isinstance(self.min_unique_players, bool) or self.min_unique_players < 1:
-            raise ValueError("min_unique_players must be >= 1")
+        req_size = 9 if self.slate_mode == "classic" else 6
+        if (
+            isinstance(self.min_unique_players, bool)
+            or not isinstance(self.min_unique_players, int)
+            or self.min_unique_players < 1
+            or self.min_unique_players > req_size
+        ):
+            raise ValueError(f"min_unique_players must lie in [1, {req_size}]")
         if (
             isinstance(self.projection_noise_std, bool)
             or not math.isfinite(self.projection_noise_std)
@@ -66,7 +73,9 @@ class GeneratedLineup:
 
 
 def _underlying_key(player: RosterPlayer) -> tuple[str, str, str]:
-    return (player.name.strip().lower(), player.team, player.position)
+    clean_display = player.name.lstrip("=+-@\t\r ").strip()
+    norm_name = normalize_player_name(clean_display) if clean_display else player.player_id
+    return (norm_name, player.team, player.position)
 
 
 def _append_classic_constraints(
@@ -86,14 +95,12 @@ def _append_classic_constraints(
         rows.append([1.0 if p.position == pos else 0.0 for p in pool])
         lbs.append(lo)
         ubs.append(hi)
-    # Classic Flex slot requires exactly 7 RB+WR+TE combined and 1 DST.
     rows.append([1.0 if p.position in {"RB", "WR", "TE"} else 0.0 for p in pool])
     lbs.append(7.0)
     ubs.append(7.0)
     rows.append([1.0 if p.position in {"DST", "DEF"} else 0.0 for p in pool])
     lbs.append(1.0)
     ubs.append(1.0)
-    # Defensive duplicate player_id check across pool rows.
     id_buckets: dict[str, list[int]] = {}
     for idx, p in enumerate(pool):
         id_buckets.setdefault(p.player_id, []).append(idx)
@@ -120,7 +127,6 @@ def _append_showdown_constraints(
     rows.append([0.0 if p.is_captain else 1.0 for p in pool])
     lbs.append(5.0)
     ubs.append(5.0)
-    # Prevent selecting the same real player in both CPT and FLEX slots.
     by_person: dict[tuple[str, str, str], list[int]] = {}
     for idx, p in enumerate(pool):
         by_person.setdefault(_underlying_key(p), []).append(idx)
@@ -140,8 +146,11 @@ def _append_rule_constraints(
     rows: list[list[float]],
     lbs: list[float],
     ubs: list[float],
-) -> None:
+) -> int:
+    """Append linearizable Rule DSL constraints; return number of extra binary helper vars."""
     n = len(pool)
+    extra_cols = 0
+
     for rule in rules:
         if rule.rule_type == "avoid-defense-vs-qb":
             qbs = [(i, p) for i, p in enumerate(pool) if p.position == "QB"]
@@ -157,12 +166,31 @@ def _append_rule_constraints(
                         rows.append(row)
                         lbs.append(0.0)
                         ubs.append(1.0)
-        elif rule.rule_type == "game-stack" and rule.params.get("game_id") is not None:
-            gid = str(rule.params["game_id"]).strip()
+        elif rule.rule_type == "game-stack":
             min_p = float(rule.params.get("min_players", 3))
-            rows.append([1.0 if p.game_id == gid else 0.0 for p in pool])
-            lbs.append(min_p)
-            ubs.append(float(n))
+            target_game = rule.params.get("game_id")
+            if target_game is not None:
+                gid = str(target_game).strip()
+                rows.append([1.0 if p.game_id == gid else 0.0 for p in pool])
+                lbs.append(min_p)
+                ubs.append(float(n))
+            else:
+                # Encode any-game stack using one binary indicator variable per unique game_id.
+                games = sorted({p.game_id for p in pool})
+                g_count = len(games)
+                for row in rows:
+                    row.extend([0.0] * g_count)
+                for gi, gid in enumerate(games):
+                    row = [1.0 if p.game_id == gid else 0.0 for p in pool] + [0.0] * g_count
+                    row[n + gi] = -min_p
+                    rows.append(row)
+                    lbs.append(0.0)
+                    ubs.append(float(n))
+                sum_row = [0.0] * n + [1.0] * g_count
+                rows.append(sum_row)
+                lbs.append(1.0)
+                ubs.append(float(g_count))
+                extra_cols += g_count
         elif rule.rule_type == "qb-stack":
             min_rec = float(rule.params.get("min_receivers", 1))
             allowed = {
@@ -172,7 +200,7 @@ def _append_rule_constraints(
             for qi, qb in enumerate(pool):
                 if qb.position != "QB":
                     continue
-                row = [0.0] * n
+                row = [0.0] * (n + extra_cols)
                 row[qi] = -min_rec
                 for ti, mate in enumerate(pool):
                     if (
@@ -191,7 +219,7 @@ def _append_rule_constraints(
             for qi, qb in enumerate(pool):
                 if qb.position != "QB":
                     continue
-                row = [0.0] * n
+                row = [0.0] * (n + extra_cols)
                 row[qi] = -min_opp
                 for oi, opp in enumerate(pool):
                     if (
@@ -204,6 +232,11 @@ def _append_rule_constraints(
                 lbs.append(0.0)
                 ubs.append(float(n))
 
+    for row in rows:
+        if len(row) < n + extra_cols:
+            row.extend([0.0] * (n + extra_cols - len(row)))
+    return extra_cols
+
 
 def generate_dfs_lineups(
     pool: Sequence[RosterPlayer],
@@ -215,15 +248,21 @@ def generate_dfs_lineups(
     """Generate deterministic legal DFS lineups using scipy HiGHS MILP."""
     if config is None:
         config = OptimizerConfig()
-    if isinstance(num_lineups, bool) or num_lineups < 1:
-        raise ValueError("num_lineups must be >= 1")
+    if isinstance(num_lineups, bool) or not isinstance(num_lineups, int) or num_lineups < 1:
+        raise ValueError("num_lineups must be an integer >= 1")
 
-    scipy_opt: Any = importlib.import_module("scipy.optimize")
+    max_count = int(math.floor(config.max_global_exposure * num_lineups))
+    if max_count < 1:
+        raise ValueError(
+            f"max_global_exposure={config.max_global_exposure} permits 0 lineups per player "
+            f"for num_lineups={num_lineups}"
+        )
 
     req_size = 9 if config.slate_mode == "classic" else 6
     if len(pool) < req_size:
         raise ValueError(f"pool size {len(pool)} < required {req_size}")
 
+    scipy_opt: Any = importlib.import_module("scipy.optimize")
     n = len(pool)
     salaries = np.array([float(p.salary) for p in pool], dtype=np.float64)
     projs = np.array([p.projection for p in pool], dtype=np.float64)
@@ -239,19 +278,18 @@ def generate_dfs_lineups(
         _append_classic_constraints(pool, rows, lbs, ubs)
     else:
         _append_showdown_constraints(pool, rows, lbs, ubs)
-    _append_rule_constraints(pool, rules, rows, lbs, ubs)
+    extra_cols = _append_rule_constraints(pool, rules, rows, lbs, ubs)
+    total_vars = n + extra_cols
 
-    base_matrix = np.array(rows, dtype=np.float64)
-    base_lb = np.array(lbs, dtype=np.float64)
-    base_ub = np.array(ubs, dtype=np.float64)
-    integrality = np.ones(n, dtype=np.float64)
+    integrality = np.ones(total_vars, dtype=np.float64)
+    max_overlap = req_size - config.min_unique_players
 
-    max_count = max(1, int(math.floor(config.max_global_exposure * num_lineups)))
-    max_overlap = max(0, req_size - config.min_unique_players)
+    player_keys = [_underlying_key(p) for p in pool]
+    exp_counts_by_key: dict[tuple[str, str, str], int] = {}
+    per_lineup_rules = [r for r in rules if r.rule_type != "min-exposure"]
+    min_exp_rules = [r for r in rules if r.rule_type == "min-exposure"]
 
     rng = np.random.default_rng(config.seed)
-    exp_counts = np.zeros(n, dtype=int)
-    seen_sets: list[frozenset[int]] = []
     emitted: list[GeneratedLineup] = []
     rules_hash = canonical_rule_params_hash(rules)
     max_attempts = num_lineups * 4 + 25
@@ -259,47 +297,71 @@ def generate_dfs_lineups(
     for _attempt in range(max_attempts):
         if len(emitted) >= num_lineups:
             break
-        ub_vec = np.where(exp_counts < max_count, 1.0, 0.0)
-        if np.sum(ub_vec) < req_size:
+
+        ub_player = np.array(
+            [
+                0.0 if exp_counts_by_key.get(player_keys[i], 0) >= max_count else 1.0
+                for i in range(n)
+            ],
+            dtype=np.float64,
+        )
+        if np.sum(ub_player) < req_size:
             break
+        ub_vec = np.concatenate([ub_player, np.ones(extra_cols, dtype=np.float64)])
 
-        noise = rng.normal(0.0, config.projection_noise_std, n) if seen_sets else np.zeros(n)
-        obj = -(projs * np.maximum(0.1, 1.0 + noise))
+        noise = rng.normal(0.0, config.projection_noise_std, n) if emitted else np.zeros(n)
+        obj_players = -(projs * np.maximum(0.1, 1.0 + noise))
+        # Mild boost for explicit min-exposure target players when behind target exposure.
+        for r in min_exp_rules:
+            target_pid = r.params.get("player_id")
+            target_pct = float(r.params.get("min_pct", 0.0))
+            if target_pid is not None:
+                needed = math.ceil(target_pct * num_lineups)
+                for idx, p in enumerate(pool):
+                    if p.player_id == str(target_pid).strip() and (
+                        exp_counts_by_key.get(player_keys[idx], 0) < needed
+                    ):
+                        obj_players[idx] -= max(1.0, abs(float(obj_players[idx])) * 0.5)
 
-        constraints = scipy_opt.LinearConstraint(base_matrix, base_lb, base_ub)
+        obj = np.concatenate([obj_players, np.zeros(extra_cols, dtype=np.float64)])
+        mat = np.array(rows, dtype=np.float64)
+        constraints = scipy_opt.LinearConstraint(
+            mat,
+            np.array(lbs, dtype=np.float64),
+            np.array(ubs, dtype=np.float64),
+        )
         res = scipy_opt.milp(
             c=obj,
             integrality=integrality,
-            bounds=scipy_opt.Bounds(np.zeros(n, dtype=np.float64), ub_vec),
+            bounds=scipy_opt.Bounds(np.zeros(total_vars, dtype=np.float64), ub_vec),
             constraints=constraints,
         )
         if not res.success or res.x is None:
             break
 
-        chosen_idx = frozenset(int(i) for i in np.flatnonzero(np.round(res.x)))
+        chosen_idx = frozenset(int(i) for i in np.flatnonzero(np.round(res.x[:n])))
         if len(chosen_idx) != req_size:
-            continue
-        if any(len(chosen_idx & prev) > max_overlap for prev in seen_sets):
-            continue
+            break
+
+        # Add explicit overlap / no-good cut so identical or over-overlapping lineups cannot repeat.
+        cut_row = [1.0 if i in chosen_idx else 0.0 for i in range(n)] + [0.0] * extra_cols
+        rows.append(cut_row)
+        lbs.append(0.0)
+        ubs.append(float(max_overlap))
 
         roster = tuple(pool[i] for i in sorted(chosen_idx))
-        exp_preview = {
-            pool[i].player_id: float(exp_counts[i] + 1) / float(num_lineups)
-            for i in chosen_idx
-        }
         check = validate_lineup_rules(
             roster,
-            rules,
+            per_lineup_rules,
             salary_cap=config.salary_cap,
             required_roster_size=req_size,
-            exposure_map=exp_preview,
         )
         if not check.is_valid:
             continue
 
-        seen_sets.append(chosen_idx)
         for i in chosen_idx:
-            exp_counts[i] += 1
+            k = player_keys[i]
+            exp_counts_by_key[k] = exp_counts_by_key.get(k, 0) + 1
 
         emitted.append(
             GeneratedLineup(
@@ -310,6 +372,23 @@ def generate_dfs_lineups(
                 rules_hash=rules_hash,
             )
         )
+
+    if min_exp_rules and emitted:
+        denom = float(len(emitted))
+        for r in min_exp_rules:
+            min_pct = float(r.params.get("min_pct", 0.0))
+            target_pid = r.params.get("player_id")
+            if target_pid is not None:
+                key_hits = [
+                    exp_counts_by_key.get(player_keys[i], 0)
+                    for i, p in enumerate(pool)
+                    if p.player_id == str(target_pid).strip()
+                ]
+                actual_exp = (max(key_hits, default=0)) / denom
+                if actual_exp < min_pct:
+                    raise ValueError(
+                        f"min-exposure shortfall for {target_pid}: {actual_exp:.4f} < {min_pct:.4f}"
+                    )
 
     emitted.sort(key=lambda item: (-item.total_projection, item.total_salary, item.rank))
     return [
