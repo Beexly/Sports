@@ -604,13 +604,51 @@ def _build_two_wave_tournament_lineups_with_exposure_and_hamming_guards(
     used_players_global: set[str] = set()
     reserved_stack_cores: List[Dict[str, Any]] = []
 
+    def _can_form_stack(qb_cand: Dict[str, Any]) -> bool:
+        tm = str(qb_cand["team"])
+        opp = str(qb_cand["opponent"])
+        avail_wrs = [
+            p for p in by_pos["WR"]
+            if str(p["team"]) == tm and str(p["player"]) not in used_players_global
+        ]
+        avail_tes = [
+            p for p in by_pos["TE"]
+            if str(p["team"]) == tm and str(p["player"]) not in used_players_global
+        ]
+        has_2_pc = (len(avail_wrs) >= 2) or (len(avail_wrs) >= 1 and len(avail_tes) >= 1)
+        if not has_2_pc:
+            return False
+        avail_opp_rb_wr = [
+            p for p in (by_pos["RB"] + by_pos["WR"])
+            if str(p["team"]) == opp and str(p["player"]) not in used_players_global
+        ]
+        avail_opp_te = [
+            p for p in by_pos["TE"]
+            if str(p["team"]) == opp and str(p["player"]) not in used_players_global
+        ]
+        return len(avail_opp_rb_wr) >= 1 or (len(avail_wrs) >= 2 and len(avail_opp_te) >= 1)
+
     # Pass 1: Reserve the 4-man stack core (1 QB + 2 same-team Pass Catchers + 1 Opp Bring-Back)
     # Strictly enforce <= 1 TE in the stack core so no lineup ever ends up with 2 Tight Ends.
     for lu_idx, (qb_tm, opp_tm, label) in enumerate(stack_seeds, start=1):
         qb_cands = [
             p for p in by_pos["QB"]
-            if str(p["team"]) == qb_tm and str(p["player"]) not in used_players_global
+            if str(p["team"]) == qb_tm
+            and str(p["player"]) not in used_players_global
+            and _can_form_stack(p)
         ]
+        if not qb_cands:
+            qb_cands = [
+                p for p in by_pos["QB"]
+                if str(p["team"]) == opp_tm
+                and str(p["player"]) not in used_players_global
+                and _can_form_stack(p)
+            ]
+        if not qb_cands:
+            qb_cands = [
+                p for p in by_pos["QB"]
+                if str(p["player"]) not in used_players_global and _can_form_stack(p)
+            ]
         if not qb_cands:
             qb_cands = [p for p in by_pos["QB"] if str(p["player"]) not in used_players_global]
         qb_pick = qb_cands[0]

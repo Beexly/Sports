@@ -1541,6 +1541,11 @@ def _compute_team_epa_corpus_delta(
     )
 
 
+_FIXED_DOME_HOME_TEAMS = frozenset(
+    {"ARI", "ATL", "DAL", "DET", "HOU", "IND", "LAC", "LAR", "LV", "MIN", "NO"}
+)
+
+
 def compile_all_books_pdfs_ig_x_and_situational_priors(
     away_team: str,
     home_team: str,
@@ -1563,7 +1568,10 @@ def compile_all_books_pdfs_ig_x_and_situational_priors(
     away_u = _norm_team(away_team)
     home_u = _norm_team(home_team)
     wind_mph = float(env_cfg.get("wind_mph", 6.0) or 6.0)
-    is_indoor = bool(env_cfg.get("is_indoor", False)) or bool(env_cfg.get("roof_closed", False))
+    if "is_indoor" in env_cfg or "roof_closed" in env_cfg:
+        is_indoor = bool(env_cfg.get("is_indoor", False)) or bool(env_cfg.get("roof_closed", False))
+    else:
+        is_indoor = home_u in _FIXED_DOME_HOME_TEAMS
     eff_wind = 0.0 if is_indoor else wind_mph
     slot_str = str(env_cfg.get("window") or env_cfg.get("slot") or "").lower()
     circadian_h = float(env_cfg.get("circadian_travel_hours", 0.0) or 0.0)
