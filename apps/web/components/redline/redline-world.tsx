@@ -27,6 +27,7 @@ import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
 import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
+import { FREE_WAR_ROOM_WHOP_URL } from "@/lib/conversion/week12-primetime-config";
 import "./redline-world.css";
 
 type Panel = "packs" | "compare" | "board" | "detail" | "purchase" | "dfs" | "slate" | null;
@@ -37,6 +38,13 @@ interface RedlineWorldProps {
   writeups: CoachGameWriteup[];
   initialStage?: Stage;
   initialPanel?: Panel;
+  /**
+   * Stage-5 gate state from the homepage server component. When false, the
+   * $39 Credit-Back CTAs are replaced by the Start Free door so no CTA loops
+   * back into a closed checkout. Defaults to true for standalone renders; the
+   * homepage always passes the live gate value.
+   */
+  checkoutEnabled?: boolean;
 }
 
 const WHEEL_STEP = 0.00022; // 4x longer, deep scroll journey (~4,500px full field walk)
@@ -179,6 +187,7 @@ export function RedlineWorld({
   writeups,
   initialStage = 0,
   initialPanel = null,
+  checkoutEnabled = true,
 }: RedlineWorldProps): JSX.Element {
   const activeSlate = useMemo(() => getActiveSlateMeta(), []);
   const {
@@ -471,20 +480,39 @@ export function RedlineWorld({
             </p>
             <div className="plate-actions">
               <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field -&gt;</button>
-              <a
-                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                className="plate-ghost"
-                onClick={() =>
-                  capturePostHogEvent("checkout_cta_clicked", {
-                    surface: "redline_plate_a",
-                    package_slug: "sunday-full-slate-pack",
-                    plan: "credit-back",
-                    cta_label: "credit_back_sunday_39",
-                  })
-                }
-              >
-                Credit-Back Sunday · $39
-              </a>
+              {checkoutEnabled ? (
+                <a
+                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                  className="plate-ghost"
+                  onClick={() =>
+                    capturePostHogEvent("checkout_cta_clicked", {
+                      surface: "redline_plate_a",
+                      package_slug: "sunday-full-slate-pack",
+                      plan: "credit-back",
+                      cta_label: "credit_back_sunday_39",
+                    })
+                  }
+                >
+                  Credit-Back Sunday · $39
+                </a>
+              ) : (
+                <a
+                  href={FREE_WAR_ROOM_WHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="plate-ghost"
+                  onClick={() =>
+                    capturePostHogEvent("free_war_room_clicked", {
+                      surface: "redline_plate_a",
+                      package_slug: "free-war-room",
+                      plan: "free",
+                      cta_label: "start_free_war_room",
+                    })
+                  }
+                >
+                  Start Free · $0 War Room
+                </a>
+              )}
               <Link
                 href="/packages"
                 className="plate-ghost"
@@ -568,18 +596,35 @@ export function RedlineWorld({
                 >
                   Full Pack Catalog -&gt;
                 </Link>
-                <TrackedCheckoutLink
-                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                  surface="redline_plate_c"
-                  packageSlug="sunday-full-slate-pack"
-                  packageName="Sunday Credit-Back Slate"
-                  plan="credit-back"
-                  price={39}
-                  ctaLabel="credit_back_sunday_39"
-                  className="plate-secondary-cta"
-                >
-                  Sunday Credit-Back · $39
-                </TrackedCheckoutLink>
+                {checkoutEnabled ? (
+                  <TrackedCheckoutLink
+                    href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                    surface="redline_plate_c"
+                    packageSlug="sunday-full-slate-pack"
+                    packageName="Sunday Credit-Back Slate"
+                    plan="credit-back"
+                    price={39}
+                    ctaLabel="credit_back_sunday_39"
+                    className="plate-secondary-cta"
+                  >
+                    Sunday Credit-Back · $39
+                  </TrackedCheckoutLink>
+                ) : (
+                  <TrackedCheckoutLink
+                    href={FREE_WAR_ROOM_WHOP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="free_war_room_clicked"
+                    surface="redline_plate_c"
+                    packageSlug="free-war-room"
+                    packageName="Free Whop War Room"
+                    plan="free"
+                    ctaLabel="start_free_war_room"
+                    className="plate-secondary-cta"
+                  >
+                    Start Free · $0 War Room
+                  </TrackedCheckoutLink>
+                )}
               </div>
             </div>
             <div className="gate-row" data-testid="tonight-whop-fast-doors">

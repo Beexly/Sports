@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "GSE Plans: $39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "Use code SHARP20 for 20% off eligible Standard & Membership plans (Credit-Back excluded), get 7-day same-tier Credit-Back protection on $39 Sunday packs (use it or lose it; not applied toward $149 Rest-of-Season), or join the Free Whop War Room.",
+      "Use code SHARP20 for 20% off your first payment (new users, all products - the $29 Standard pack drops to $23.20), get 7-day same-tier Credit-Back protection on $39 Sunday packs (use it or lose it; not applied toward $149 Rest-of-Season), or join the Free Whop War Room.",
     url: "https://www.galaxysportsedge.com/pricing",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -52,19 +52,21 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GSE Plans: $39 Credit-Back Sunday Slate & $149 Rest-of-Season",
     description:
-      "1-click Whop checkout with code SHARP20 on Standard & Memberships, 7-day same-tier Credit-Back protection, $149 Rest-of-Season Pass, and public graded ledger at /record.",
+      "1-click Whop checkout with code SHARP20 (20% off your first payment, new users, all products), 7-day same-tier Credit-Back protection, $149 Rest-of-Season Pass, and public graded ledger at /record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=pricing"],
   },
 };
 
 export default async function PricingPage(): Promise<JSX.Element> {
+  const gate = await getStage5GateStatus();
+
   if (isTerminalV2PricingEnabled()) {
     return (
       <div className="relative min-h-screen w-full bg-carbon text-ion-white">
         <Nav />
         <main id="main-content">
           <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-            <TonightPrimetimeFastDoors surface="pricing" />
+            <TonightPrimetimeFastDoors surface="pricing" checkoutEnabled={gate.checkoutEnabled} />
           </div>
           <TerminalV2PricingView />
         </main>
@@ -74,7 +76,6 @@ export default async function PricingPage(): Promise<JSX.Element> {
   }
 
   const activeSlate = getActiveSlateMeta();
-  const gate = await getStage5GateStatus();
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
 
@@ -100,7 +101,8 @@ export default async function PricingPage(): Promise<JSX.Element> {
             weekend? Grab the <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong>: if
             it finishes even or down, you get a free same-tier replacement pack for 7 days (use it or
             lose it; does not apply toward $149 Rest-of-Season). Use code{" "}
-            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on Standard Packs &amp; Memberships.
+            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> for 20% off your
+            first payment (new users, all products - $29 Standard drops to $23.20).
           </p>
           <div
             aria-label="Not Sure Which One To Pick"
@@ -108,7 +110,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
           >
             <div className="border border-mineral bg-eclipse/80 p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
-                1. Free First Look
+                1. Start Free
               </p>
               <p className="mt-1 text-sm leading-6 text-ion-1">
                 Join the Free Whop War Room ($0) or open /ev to browse live price gaps first.
@@ -116,7 +118,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
             </div>
             <div className="border border-mineral bg-eclipse/80 p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
-                2. Single Weekend Pack
+                2. Try Weekend
               </p>
               <p className="mt-1 text-sm leading-6 text-ion-1">
                 $29 Standard or $39 Credit-Back (free same-tier replacement for 7 days if it misses).
@@ -124,7 +126,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
             </div>
             <div className="border border-mineral bg-eclipse/80 p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
-                3. Full Daily Access
+                3. Go Pro
               </p>
               <p className="mt-1 text-sm leading-6 text-ion-1">
                 $39/mo Pro Founding or $149 Rest-of-Season Pass covering every sport daily.
@@ -145,7 +147,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 data-testid="pricing-sharp20-badge"
                 className="border border-plasma/60 bg-plasma/10 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-plasma"
               >
-                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - Save $6+ on Standard &amp; Memberships (Credit-Back Excluded)
+                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - 20% Off $29 = $5.80 Off -&gt; $23.20 (First Payment, New Users, All Products)
               </span>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
@@ -204,16 +206,17 @@ export default async function PricingPage(): Promise<JSX.Element> {
               </TrackedCheckoutLink>
               {!gate.checkoutEnabled ? (
                 <TrackedCheckoutLink
-                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                  data-whop-plan="plan_sJD1XkNEFaPS4"
-                  data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+                  href={FREE_WAR_ROOM_WHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  eventName="free_war_room_clicked"
                   surface="pricing_urgent_bar"
-                  packageSlug="sunday-full-slate-pack"
-                  plan="credit-back"
-                  ctaLabel="sunday_credit_back_39"
+                  packageSlug="free-war-room"
+                  plan="free"
+                  ctaLabel="start_free_war_room"
                   className="text-ion-1 underline underline-offset-4 hover:text-ion-white"
                 >
-                  Sunday Credit-Back ($39 - Opens at Gate Clear)
+                  Start Free - $0 Whop War Room
                 </TrackedCheckoutLink>
               ) : null}
               <Link href="/ev" className="text-ion-1 underline underline-offset-4 hover:text-ion-white">
@@ -315,7 +318,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
-            {TWO_DOOR_PACK_OFFERS.map((offer) => {
+            {TWO_DOOR_PACK_OFFERS.filter((offer) => offer.forSale !== false).map((offer) => {
               const avail = slateAvailability.find((a) => a.offerSlug === offer.slug);
               return (
                 <SingleSlateCard

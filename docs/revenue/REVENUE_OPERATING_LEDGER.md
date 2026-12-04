@@ -46,3 +46,16 @@ Updated: **2026-11-18** (Week 11 TNF `IND @ HOU` Launch Readiness & Whop Ladder 
 | Whop Checkout + Stripe Legacy Bridge | Active | Instant browser + Whop unlock (`/packages`) | Fail-closed when provider env links are absent; zero fake checkout URLs |
 | Public Record & Normalized Ledger | Live | `/record`, `/llms.txt`, `/packages` (`79-46-0`, `+81.47u` actual / `+25.82u` 1u flat `-110`) | Recomputed strictly from settlement DB; win rate `%` gated until `200` CLV-backed plays |
 | Weekly Revenue Sweep | Scheduled | Every Monday `08:00 CT` reconciliation | Reconcile Whop orders (`biz_jzvuDvevsatKWi`), promo redemptions, and 30-day Positive-CLV Pledge credits |
+
+---
+
+## 5. Change Log
+
+### 2026-12-04 — Checkout & Conversion Cleanup (ALL-HANDS roadmap §2)
+
+- **Stage-5 gate on every $39 Credit-Back CTA:** `TonightPrimetimeFastDoors` (used on `/pricing` and `/promotions`), the homepage `RedlineWorld` plates, and the closed-state secondary links on `/pricing` and `/packages` now read `gate.checkoutEnabled`. When the gate is closed, Credit-Back CTAs are replaced by Start Free ($0 Whop War Room) and Go Pro (`plan=founding-monthly`) doors — no CTA links into a closed checkout.
+- **Homepage pack surface is Whop-only:** `/` now renders `TWO_DOOR_PACK_OFFERS` instead of the legacy Stripe `LIVE_PACKAGE_CATALOG`. `PaywallRevealCard` shows Whop-first receipt copy ("Whop Membership ID", `mem_...`) for packs with no Stripe product/price IDs; legacy Stripe packs keep the Stripe receipt copy.
+- **Terminal V2 pricing links fixed:** the gated Terminal V2 view's paid-tier CTAs now land on the live monthly membership checkout (GSE Pro -> `plan=founding-monthly` $39/mo; GSE Elite -> `plan=standard-monthly` $79/mo) instead of the unread `/packages?tier=...&interval=year` params. Annual $299/$599 figures remain display-only inside the default-off experiment; no annual checkout product exists yet.
+- **One ladder everywhere:** `/ev`, `/pricing`, and `/packages` now use the same plain-English ladder — **Start Free -> Try Weekend -> Go Pro**. The stale `/ev` "Sunday & Slate Packs - $19-$39" label is gone (live two-door packs are $29 Standard / $39 Credit-Back).
+- **SHARP20 copy corrected to the verified Whop terms:** 20% off the FIRST payment, new users only, all products, no Credit-Back exclusion. The old "Save $6" / "Save $6+ ... (Credit-Back Excluded)" lines are replaced with the exact math: 20% off $29 = $5.80 off -> $23.20. (On copy-fenced surfaces the same math is stated in price terms without a percent sign, per the public-copy fence.)
+- **Closed offers hidden:** two-door storefront renders (`/pricing`, `/packages`) now filter out `forSale: false` offers, so the closed Holiday slate card no longer renders. The offer data itself is unchanged (checkout route still reports all offers).

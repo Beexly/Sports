@@ -5,6 +5,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { PartnerLink } from "@/components/ui/partner-link-disclosure";
 import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
 import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
+import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { db } from "@sports/db";
 import {
   buildPublicPromotionsResponse,
@@ -88,6 +89,7 @@ export default async function PromotionsPage({
   searchParams,
 }: PromotionsPageProps) {
   const state = parseState(searchParams.state);
+  const gate = await getStage5GateStatus();
 
   // Server-render directly from the DB — no internal HTTP round-trip needed.
   const rows = await db.promotion
@@ -241,7 +243,7 @@ export default async function PromotionsPage({
 
           <div className="mt-10 space-y-6">
             <OfferEmailCaptureBar surface="promotions" />
-            <TonightPrimetimeFastDoors surface="promotions" />
+            <TonightPrimetimeFastDoors surface="promotions" checkoutEnabled={gate.checkoutEnabled} />
           </div>
 
           <div className="mt-10 space-y-4">

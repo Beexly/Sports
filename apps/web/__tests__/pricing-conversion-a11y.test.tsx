@@ -119,13 +119,16 @@ describe("/pricing plan-card feature lists  -  included vs excluded is in the a1
   });
 });
 describe("/pricing pack catalog  -  heading and link structure", () => {
-  it("renders every Single-Slate Two-Door pack title as a level-3 heading", async () => {
+  it("renders every for-sale Single-Slate Two-Door pack title as a level-3 heading", async () => {
     const { TWO_DOOR_PACK_OFFERS } = await import("@/lib/packages/two-door-offers");
+    // 2026-12-04: closed offers (forSale: false) are filtered out of the
+    // storefront render, so only for-sale pack titles appear as headings.
+    const forSaleOffers = TWO_DOOR_PACK_OFFERS.filter((p) => p.forSale !== false);
     const { getAllByRole } = render(await PricingPage());
     const headings = getAllByRole("heading", { level: 3 });
-    expect(headings.length).toEqual(TWO_DOOR_PACK_OFFERS.length);
+    expect(headings.length).toEqual(forSaleOffers.length);
     expect(headings.map((h) => h.textContent)).toEqual(
-      TWO_DOOR_PACK_OFFERS.map((p) => p.title),
+      forSaleOffers.map((p) => p.title),
     );
   });
 

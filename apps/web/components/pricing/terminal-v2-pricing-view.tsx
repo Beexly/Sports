@@ -85,10 +85,14 @@ export function TerminalV2PricingView(): JSX.Element {
                   </Link>
                 ) : (
                   <Link
-                    href={`/packages?tier=${tier.id.toLowerCase()}&interval=${interval}`}
+                    href={
+                      tier.id === "GSE_PRO"
+                        ? "/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                        : "/api/packages/checkout?packageSlug=season-membership&plan=standard-monthly"
+                    }
                     className="inline-flex min-h-[46px] w-full items-center justify-center rounded bg-[#FF4D2E] text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                   >
-                    {`Start ${tier.name} (${interval === "year" ? `$${tier.annualUsd}/yr` : `$${tier.monthlyUsd}/mo`}) →`}
+                    {`Start ${tier.name} ($${tier.monthlyUsd}/mo) →`}
                   </Link>
                 )}
               </div>
