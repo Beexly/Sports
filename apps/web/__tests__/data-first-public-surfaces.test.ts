@@ -18,7 +18,10 @@ describe("data-first public surfaces", () => {
     // (loadBoardState / loadPublicCalibrationReport / calibration.sampleSize)
     // describe the pre-rebuild homepage; what must still hold is that every
     // number rides a real loader, never a fabricated row.
-    expect(page).toMatch(/LIVE_PACKAGE_CATALOG/);
+    // 2026-12-04: the homepage pack surface is the Whop two-door offers; the
+    // legacy Stripe LIVE_PACKAGE_CATALOG no longer feeds the front door.
+    expect(page).toMatch(/TWO_DOOR_PACK_OFFERS/);
+    expect(page).not.toMatch(/LIVE_PACKAGE_CATALOG/);
     expect(page).toMatch(/getActiveUpcomingWriteups/);
     expect(page).toMatch(/orderPacksForStorefront/);
     expect(page).toMatch(/TRUST_LINKS/);

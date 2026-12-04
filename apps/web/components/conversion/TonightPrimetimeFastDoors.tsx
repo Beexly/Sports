@@ -10,6 +10,13 @@ import { getActiveSlateMeta } from "../../lib/packages/current-slate-meta";
 
 export interface TonightPrimetimeFastDoorsProps {
   surface: "home" | "pricing" | "packages" | "ev" | "promotions";
+  /**
+   * Stage-5 gate state from the server page. When false, the $39 Credit-Back
+   * checkout door is replaced by the Go Pro door so no CTA loops back into a
+   * closed checkout. Defaults to true so standalone renders keep prior behavior;
+   * every server page passes the live gate value.
+   */
+  checkoutEnabled?: boolean;
 }
 
 /**
@@ -18,7 +25,10 @@ export interface TonightPrimetimeFastDoorsProps {
  * - Two unmistakable primary doors (Sunday Credit-Back Pack + $0 Free Whop War Room) with PostHog CTA tracking
  * - Strictly complies with GSE Public Copy & Compliance Fence & GSE brand tokens
  */
-export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoorsProps): JSX.Element {
+export function TonightPrimetimeFastDoors({
+  surface,
+  checkoutEnabled = true,
+}: TonightPrimetimeFastDoorsProps): JSX.Element {
   const activeSlate = getActiveSlateMeta();
   return (
     <section
@@ -30,7 +40,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-full border border-plasma/50 bg-plasma/15 px-2.5 py-1 text-xs font-semibold text-plasma">
-            {activeSlate.slateLabel.toUpperCase()} - CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ON PRO
+            {activeSlate.slateLabel.toUpperCase()} - CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ON FIRST PAYMENT
           </span>
           <span className="text-xs font-semibold tracking-wide text-ion-1 sm:text-sm">
             {activeSlate.matchupsSummary}
@@ -48,10 +58,21 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-ion-1 sm:text-sm">
-        Unlock the <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong> (if it
-        finishes even or down, you get a free same-tier replacement pack valid for 7 days, use it or
-        lose it; does not apply toward{" "}
-        <strong className="text-ion-white">$149 Rest-of-Season</strong>), use code{" "}
+        {checkoutEnabled ? (
+          <>
+            Unlock the <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong> (if it
+            finishes even or down, you get a free same-tier replacement pack valid for 7 days, use it or
+            lose it; does not apply toward{" "}
+            <strong className="text-ion-white">$149 Rest-of-Season</strong>), use code{" "}
+          </>
+        ) : (
+          <>
+            The <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong> opens when a
+            play clears the five-stage check (if it finishes even or down, you get a free same-tier
+            replacement pack valid for 7 days, use it or lose it; does not apply toward{" "}
+            <strong className="text-ion-white">$149 Rest-of-Season</strong>). Until then, use code{" "}
+          </>
+        )}
         <code className="rounded border border-mineral bg-carbon px-1.5 py-0.5 font-mono text-plasma">
           {ACTIVE_PRE_KICKOFF_PROMO_CODE}
         </code>{" "}
@@ -59,22 +80,40 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
         <strong className="text-ion-white">$0 Free Whop War Room</strong> for live drops and public receipts.
       </p>
 
-      {/* Primary two-door action row: zero decision paralysis */}
+      {/* Primary two-door action row: zero decision paralysis. When the Stage-5
+          gate is closed, the Credit-Back door becomes Go Pro so nothing links
+          into a closed checkout. */}
       <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <TrackedCheckoutLink
-          href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-          data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
-          surface={`fast_doors_${surface}`}
-          packageSlug="sunday-full-slate-pack"
-          plan="credit-back"
-          ctaLabel="unlock_sunday_credit_back_39"
-          className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-plasma px-4 py-3 text-sm font-bold text-plasma-ink transition hover:bg-plasma-glow"
-        >
-          <span>Unlock Sunday Credit-Back Slate</span>
-          <span className="rounded-md bg-carbon/20 px-2.5 py-0.5 text-xs font-bold">
-            $39 - 7-Day Free Replacement
-          </span>
-        </TrackedCheckoutLink>
+        {checkoutEnabled ? (
+          <TrackedCheckoutLink
+            href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+            data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+            surface={`fast_doors_${surface}`}
+            packageSlug="sunday-full-slate-pack"
+            plan="credit-back"
+            ctaLabel="unlock_sunday_credit_back_39"
+            className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-plasma px-4 py-3 text-sm font-bold text-plasma-ink transition hover:bg-plasma-glow"
+          >
+            <span>Unlock Sunday Credit-Back Slate</span>
+            <span className="rounded-md bg-carbon/20 px-2.5 py-0.5 text-xs font-bold">
+              $39 - 7-Day Free Replacement
+            </span>
+          </TrackedCheckoutLink>
+        ) : (
+          <TrackedCheckoutLink
+            href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+            surface={`fast_doors_${surface}`}
+            packageSlug="season-membership"
+            plan="founding-monthly"
+            ctaLabel="pro_founding_39_mo_primary"
+            className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-plasma px-4 py-3 text-sm font-bold text-plasma-ink transition hover:bg-plasma-glow"
+          >
+            <span>Go Pro - Pro Founding</span>
+            <span className="rounded-md bg-carbon/20 px-2.5 py-0.5 text-xs font-bold">
+              $39/mo - Live Now
+            </span>
+          </TrackedCheckoutLink>
+        )}
 
         <TrackedCheckoutLink
           href={FREE_WAR_ROOM_WHOP_URL}

@@ -3,7 +3,8 @@ import { RedlineWorld } from "@/components/redline/redline-world";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Footer } from "@/components/ui/footer";
 import { orderPacksForStorefront, upcomingOnly } from "@/components/packages/storefront-order";
-import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
+import { TWO_DOOR_PACK_OFFERS } from "@/lib/packages/two-door-offers";
+import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { applyStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import { getActiveUpcomingWriteups } from "@/lib/writeups/coach-writeup-engine";
 import { isPagePublic } from "@/lib/launch/internal-surface-fence";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate (7-day free same-tier replacement), $149 Rest-of-Season, $39/mo Pro Founding (SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchups.",
+      "$29 Standard & $39 Credit-Back Sunday Slate (7-day free same-tier replacement), $149 Rest-of-Season, $39/mo Pro Founding (code SHARP20: 20% off your first payment, new users, all products), $0 Free Whop War Room, and Week 13 Matchups.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchups on /matchups.",
+      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20: 20% off your first payment, new users, all products), $0 Free Whop War Room, and Week 13 Matchups on /matchups.",
     images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261203-sun"],
   },
 };
@@ -58,7 +59,11 @@ const TRUST_LINKS = [
 ] as const;
 
 export default async function HomePage(): Promise<JSX.Element> {
-  const packs = applyStorefrontPackCopy(orderPacksForStorefront(LIVE_PACKAGE_CATALOG));
+  // Homepage pack surface = the live Whop two-door offers (no legacy Stripe
+  // catalog copy on the front door). orderPacksForStorefront drops
+  // forSale: false offers and puts the full-slate pack first.
+  const packs = applyStorefrontPackCopy(orderPacksForStorefront(TWO_DOOR_PACK_OFFERS));
+  const gate = await getStage5GateStatus();
   const writeups = upcomingOnly(getActiveUpcomingWriteups());
   // STALENESS_LAW (WP-5): the front door carries the same two-doctrines board
   // as /board and /picks. PASS-only is a proud state, never an error page.
@@ -72,7 +77,7 @@ export default async function HomePage(): Promise<JSX.Element> {
         Skip to board &amp; slate packs
       </a>
       <main id="main-content" className="relative min-h-screen">
-        <RedlineWorld packs={packs} writeups={writeups} initialStage={2} />
+        <RedlineWorld packs={packs} writeups={writeups} initialStage={2} checkoutEnabled={gate.checkoutEnabled} />
         <section
           id="doctrine-board"
           data-testid="homepage-doctrine-board"

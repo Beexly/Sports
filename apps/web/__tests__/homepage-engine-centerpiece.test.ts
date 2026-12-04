@@ -60,7 +60,10 @@ describe("homepage engine centerpiece", () => {
   it("uses real data paths — every number comes from a loader, none fabricated", () => {
     expect(page).toMatch(/\borderPacksForStorefront\b/);
     expect(page).toMatch(/\bgetActiveUpcomingWriteups\b/);
-    expect(page).toMatch(/\bLIVE_PACKAGE_CATALOG\b/);
+    // 2026-12-04: homepage packs are the Whop two-door offers, not the legacy
+    // Stripe LIVE_PACKAGE_CATALOG.
+    expect(page).toMatch(/\bTWO_DOOR_PACK_OFFERS\b/);
+    expect(page).not.toMatch(/\bLIVE_PACKAGE_CATALOG\b/);
     expect(labDoor).toMatch(/\bloadNflverseUsagePulse\b/);
     // The retracted 31-11 banner must not return to the field.
     expect(world).not.toContain("31-11");

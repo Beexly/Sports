@@ -93,11 +93,14 @@ describe("Homepage — Phase 2 trust invariants", () => {
   });
 
   it("derives its content from real loaders, never from hard-coded rows", () => {
-    // The field renders the live pack catalogue and the active writeups; it
-    // carries no literal win/loss record of its own.
+    // The field renders the Whop two-door pack offers and the active writeups; it
+    // carries no literal win/loss record of its own. (2026-12-04: the homepage
+    // pack surface switched from the legacy Stripe LIVE_PACKAGE_CATALOG to
+    // TWO_DOOR_PACK_OFFERS; the legacy catalog must not return to the front door.)
     expect(source).toMatch(/\borderPacksForStorefront\b/);
     expect(source).toMatch(/\bgetActiveUpcomingWriteups\b/);
-    expect(source).toMatch(/\bLIVE_PACKAGE_CATALOG\b/);
+    expect(source).toMatch(/\bTWO_DOOR_PACK_OFFERS\b/);
+    expect(source).not.toMatch(/\bLIVE_PACKAGE_CATALOG\b/);
     expect(labDoorSource).toMatch(/\bloadNflverseUsagePulse\b/);
     // No seniority/record literal may be baked into the field. The retracted
     // 31-11 banner and its VERIFIED RECORD label were removed on 2026-11-03;

@@ -101,6 +101,10 @@ export function PaywallRevealCard({
 
   const isUnlocked = Boolean(unlockedWriteups && unlockedWriteups.length > 0);
   const forSale = pkg.forSale !== false;
+  // Whop two-door packs carry no Stripe product/price IDs: their buyers hold a
+  // Whop membership ID (mem_...), never a Stripe receipt (cs_...). The receipt
+  // box copy follows the pack's actual checkout rail.
+  const isWhopPack = !pkg.stripeProductId && !pkg.stripePriceId;
   const standardPrice =
     pkg.standardPriceCents % 100 === 0
       ? (pkg.standardPriceCents / 100).toFixed(0)
@@ -150,7 +154,12 @@ export function PaywallRevealCard({
   async function handleInlineVerify(overrideToken?: string, silent = false) {
     const token = (overrideToken ?? tokenInput).trim();
     if (!token) {
-      if (!silent) setErrorMsg("Enter your Stripe Receipt ID (cs_...) or Whop Membership ID (mem_...)");
+      if (!silent)
+        setErrorMsg(
+          isWhopPack
+            ? "Enter your Whop Membership ID (mem_...)"
+            : "Enter your Stripe Receipt ID (cs_...) or Whop Membership ID (mem_...)",
+        );
       return;
     }
     setLoadingUnlock(true);
@@ -342,7 +351,7 @@ export function PaywallRevealCard({
               {showTokenBox && (
                 <div id={receiptPanelId} className="mt-3">
                   <label htmlFor={receiptInputId} className="rl-eyebrow block">
-                    Stripe receipt ID
+                    {isWhopPack ? "Whop Membership ID" : "Stripe receipt ID"}
                   </label>
                   <div className="mt-3 flex gap-2">
                     <input
@@ -350,7 +359,7 @@ export function PaywallRevealCard({
                       type="text"
                       value={tokenInput}
                       onChange={(e) => setTokenInput(e.target.value)}
-                      placeholder="cs_live_..."
+                      placeholder={isWhopPack ? "mem_..." : "cs_live_..."}
                       autoComplete="off"
                       className="rl-figure min-h-[52px] min-w-0 flex-1 border border-mineral-hi bg-eclipse px-4 text-base text-ion-white placeholder:text-ion-2 focus:border-ion-white focus:outline-none"
                     />

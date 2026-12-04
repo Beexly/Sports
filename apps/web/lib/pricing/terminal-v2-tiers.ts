@@ -3,6 +3,11 @@
  *
  * Gated behind NEXT_PUBLIC_TERMINAL_V2_PRICING_ENABLED === "true" (defaults false) so existing
  * live pricing phases and checkout flows remain untouched until live Stripe price_* IDs are wired.
+ *
+ * CTA routing (2026-12-04): no annual checkout product exists, so the view's paid-tier CTAs
+ * land on the live monthly membership checkout (GSE_PRO -> plan=founding-monthly $39/mo,
+ * GSE_ELITE -> plan=standard-monthly $79/mo). The annual figures below stay display-only
+ * inside this default-off experiment; /packages does not read ?tier/&interval= params.
  */
 
 export type TerminalV2TierId = "OPEN_FIELD" | "GSE_PRO" | "GSE_ELITE";

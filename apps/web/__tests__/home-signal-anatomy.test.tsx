@@ -30,12 +30,14 @@ describe("Homepage data-first signal contract", () => {
   });
 
   it("derives every homepage number from real loaders, never from literals", () => {
-    // The field renders the live pack catalogue and the active writeups. The
+    // The field renders the Whop two-door pack offers and the active writeups. The
     // board and calibration counters moved to /board and /calibration; the
-    // front door carries no hard-coded record of its own.
+    // front door carries no hard-coded record of its own. (2026-12-04: homepage
+    // packs come from TWO_DOOR_PACK_OFFERS, not the legacy Stripe catalog.)
     expect(pageSource).toMatch(/\borderPacksForStorefront\b/);
     expect(pageSource).toMatch(/\bgetActiveUpcomingWriteups\b/);
-    expect(pageSource).toMatch(/\bLIVE_PACKAGE_CATALOG\b/);
+    expect(pageSource).toMatch(/\bTWO_DOOR_PACK_OFFERS\b/);
+    expect(pageSource).not.toMatch(/\bLIVE_PACKAGE_CATALOG\b/);
     expect(labDoorSource).toMatch(/\bloadNflverseUsagePulse\b/);
     // The retracted 31-11 banner must not return to the field.
     expect(worldSource).not.toContain("31-11");

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "Simple Whop checkout for $39 Credit-Back Sunday Slate (free same-tier replacement valid 7 days), $149 Rest-of-Season Pass, code SHARP20 on Standard & Memberships, and public record at /record.",
+      "Simple Whop checkout for $39 Credit-Back Sunday Slate (free same-tier replacement valid 7 days), $149 Rest-of-Season Pass, code SHARP20 takes the $29 Standard pack to $23.20 on your first payment (new users, all products), and public record at /record.",
     url: "https://www.galaxysportsedge.com/packages",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout, code SHARP20 on Standard & Memberships, 7-day same-tier Credit-Back rule, and public graded ledger at /record.",
+      "1-click Whop checkout, code SHARP20 takes the $29 Standard pack to $23.20 on your first payment (new users, all products), 7-day same-tier Credit-Back rule, and public graded ledger at /record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=packages"],
   },
 };
@@ -93,9 +93,12 @@ export default async function PackagesPage({
   const gate = await getStage5GateStatus();
   const checkoutClosedBanner = searchParams?.checkout === "closed" || !gate.checkoutEnabled;
   const activeSlate = getActiveSlateMeta();
-  const orderedOffers = [...TWO_DOOR_PACK_OFFERS].sort((a, b) =>
-    a.slug === "sunday-full-slate-pack" ? -1 : b.slug === "sunday-full-slate-pack" ? 1 : 0,
-  );
+  // Closed offers (forSale: false, e.g. the finished Holiday slate) never render.
+  const orderedOffers = [...TWO_DOOR_PACK_OFFERS]
+    .filter((offer) => offer.forSale !== false)
+    .sort((a, b) =>
+      a.slug === "sunday-full-slate-pack" ? -1 : b.slug === "sunday-full-slate-pack" ? 1 : 0,
+    );
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
   const packagesJsonLd = serializeJsonLdForScriptTag(buildRouteJsonLdGraph("/packages"));
@@ -138,7 +141,7 @@ export default async function PackagesPage({
             <strong className="text-ion-white">GSE Pro Founding ($39/mo)</strong> or{" "}
             <strong className="text-ion-white">$149 Rest-of-Season</strong> for daily tools, grab a
             weekend pack with code <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong>{" "}
-            on Standard ($29 -&gt; $23.20), or start free in our{" "}
+            (20 percent off your first payment, new users, all products) on Standard ($29 -&gt; $23.20), or start free in our{" "}
             <strong className="text-ion-white">$0 Whop War Room</strong>.
           </p>
 
@@ -147,19 +150,19 @@ export default async function PackagesPage({
             className="mt-6 grid gap-3 sm:grid-cols-3"
           >
             <div className="border border-mineral bg-eclipse/80 p-4">
-              <p className={`${eyebrow} text-plasma`}>1. Just looking around?</p>
+              <p className={`${eyebrow} text-plasma`}>1. Start Free</p>
               <p className="mt-1.5 text-sm leading-6 text-ion-1">
                 Start in the Free Whop War Room ($0) or browse live price gaps on /ev.
               </p>
             </div>
             <div className="border border-mineral bg-eclipse/80 p-4">
-              <p className={`${eyebrow} text-plasma`}>2. Want one NFL weekend?</p>
+              <p className={`${eyebrow} text-plasma`}>2. Try Weekend</p>
               <p className="mt-1.5 text-sm leading-6 text-ion-1">
                 Pick a Sunday Pack ($29 Standard or $39 Credit-Back with 7-day free replacement).
               </p>
             </div>
             <div className="border border-mineral bg-eclipse/80 p-4">
-              <p className={`${eyebrow} text-plasma`}>3. Want every sport daily?</p>
+              <p className={`${eyebrow} text-plasma`}>3. Go Pro</p>
               <p className="mt-1.5 text-sm leading-6 text-ion-1">
                 Join Pro ($39/mo) or grab $149 Rest-of-Season through the Super Bowl.
               </p>
@@ -179,7 +182,7 @@ export default async function PackagesPage({
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-plasma/50 bg-plasma/10 px-2.5 py-1 font-semibold text-plasma`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - Save $6 on Standard &amp; Memberships (Credit-Back Excluded)
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - $29 Standard Drops to $23.20 (Save $5.80; First Payment, New Users, All Products)
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-2">
@@ -277,16 +280,17 @@ export default async function PackagesPage({
               </TrackedCheckoutLink>
               {!gate.checkoutEnabled ? (
                 <TrackedCheckoutLink
-                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                  data-whop-plan="plan_sJD1XkNEFaPS4"
-                  data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+                  href={FREE_WAR_ROOM_WHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  eventName="free_war_room_clicked"
                   surface="packages_hero_secondary"
-                  packageSlug="sunday-full-slate-pack"
-                  plan="credit-back"
-                  ctaLabel="sunday_credit_back_gated_hero"
+                  packageSlug="free-war-room"
+                  plan="free"
+                  ctaLabel="start_free_war_room_hero"
                   className="font-semibold text-ion-1 hover:text-ion-white"
                 >
-                  Sunday Credit-Back Slate ($39 - Opens at Gate Clear) -&gt;
+                  Start Free - $0 Whop War Room -&gt;
                 </TrackedCheckoutLink>
               ) : (
                 <TrackedCheckoutLink

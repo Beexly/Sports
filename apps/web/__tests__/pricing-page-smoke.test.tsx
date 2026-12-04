@@ -75,9 +75,11 @@ describe("/pricing smoke", () => {
     expect(text).toMatch(/Free Whop War Room/i);
     expect(text).toMatch(/30-Day Closing-Line Audit Pledge/i);
     expect(text).toMatch(/Single-Slate NFL Packs/i);
-    // One level-3 heading per Two-Door Single-Slate pack offer.
-    expect(getAllByRole("heading", { level: 3 })).toHaveLength(TWO_DOOR_PACK_OFFERS.length);
-    for (const offer of TWO_DOOR_PACK_OFFERS) {
+    // One level-3 heading per for-sale Two-Door Single-Slate pack offer
+    // (closed forSale: false offers are filtered from the render, 2026-12-04).
+    const forSaleOffers = TWO_DOOR_PACK_OFFERS.filter((o) => o.forSale !== false);
+    expect(getAllByRole("heading", { level: 3 })).toHaveLength(forSaleOffers.length);
+    for (const offer of forSaleOffers) {
       expect(getByText(offer.title)).toBeInTheDocument();
     }
     const hrefs = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href"));

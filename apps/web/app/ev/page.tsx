@@ -174,26 +174,26 @@ export default async function EvScannerPage({
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/packages"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
-                >
-                  Sunday &amp; Slate Packs - $19-$39
-                </Link>
-                <Link
-                  href="/pricing"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
-                >
-                  Open All {matching.length} Live Edges - $39/mo -&gt;
-                </Link>
                 <a
                   href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
                 >
-                  $0 Free War Room
+                  Start Free - $0 War Room
                 </a>
+                <Link
+                  href="/packages"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
+                >
+                  Try Weekend - Slate Packs $29-$39
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
+                >
+                  Go Pro - All {matching.length} Live Edges, $39/mo -&gt;
+                </Link>
               </div>
             </div>
           )}

@@ -195,7 +195,7 @@ export function SingleSlateCard({
               data-testid="sharp20-promo-badge"
               className={`${eyebrow} border border-plasma/60 bg-plasma/10 px-2 py-0.5 font-semibold text-plasma`}
             >
-              {tier === "credit-back" ? "7-Day Free Replacement" : "Code SHARP20 ($23.20)"}
+              {tier === "credit-back" ? "7-Day Free Replacement" : "Code SHARP20 - $29 -> $23.20"}
             </span>
           ) : (
             <span className={`${eyebrow} text-ion-2`}>Single-slate pack</span>
