@@ -5,6 +5,7 @@ import {
   parseStateList,
   type PromotionBlocker,
 } from "@/lib/promotions/guards";
+import { AFFILIATE_PARTNERS, getAffiliatePartner } from "@/config/affiliates";
 import type { Promotion } from "@prisma/client";
 
 const TS_NOW = new Date("2026-05-18T12:00:00Z");
@@ -13,15 +14,15 @@ function makePromotion(overrides: Partial<Promotion> = {}): Promotion {
   const base: Promotion = {
     id: "promo_test",
     slug: "test-promo",
-    sportsbookKey: "stellar",
-    operatorName: "Stellar Sportsbook",
+    sportsbookKey: "draftkings",
+    operatorName: "DraftKings Sportsbook",
     headline: "Bonus bet up to $200 on first deposit",
     offerSummary: "Deposit and place a wager to qualify for a bonus bet match.",
     offerCategory: "DEPOSIT_MATCH" as Promotion["offerCategory"],
     affiliateType: "CPA" as Promotion["affiliateType"],
     affiliateUrl: "https://sportsbook.draftkings.com/aff",
-    termsUrl: "https://sportsbook.draftkings.com/help/promotions",
-    promoCode: null,
+    termsUrl: "https://sportsbook.draftkings.com/help/terms-of-use",
+    promoCode: "GALAXY",
     eligibleStates: ["NJ", "NY"],
     restrictedStates: [],
     country: "US",
@@ -29,7 +30,7 @@ function makePromotion(overrides: Partial<Promotion> = {}): Promotion {
     status: "ACTIVE" as Promotion["status"],
     complianceStatus: "APPROVED" as Promotion["complianceStatus"],
     disclosureText:
-      "Sponsored content. We may earn a commission when you sign up via this link.",
+      "Paid partner link. We may earn a commission when you sign up via this link.",
     responsibleGamingText:
       "Gambling problem? Call 1-800-GAMBLER. Must be 21+ in eligible states.",
     lastReviewedAt: TS_NOW,
@@ -42,12 +43,46 @@ function makePromotion(overrides: Partial<Promotion> = {}): Promotion {
 }
 
 describe("promotion publish guard", () => {
-  it("blocks a fully-compliant promotion while no approved partners exist", () => {
+  it("fails closed when operator is dark-launched (enabled=false by default)", () => {
     const verdict = evaluatePromotionForPublish(makePromotion(), { now: TS_NOW });
     expect(verdict.publishable).toBe(false);
     expect(verdict.blockers.map((b) => b.code)).toContain(
       "OPERATOR_NOT_APPROVED"
     );
+  });
+
+  it("allows an enabled operator in config/affiliates.ts when all compliance checks pass", () => {
+    const partnersWithDkEnabled = AFFILIATE_PARTNERS.map((p) =>
+      p.slug === "draftkings" ? { ...p, enabled: true } : p
+    );
+    const verdict = evaluatePromotionForPublish(makePromotion(), {
+      now: TS_NOW,
+      state: "NJ",
+      affiliatePartners: partnersWithDkEnabled,
+    });
+    expect(verdict.publishable).toBe(true);
+    expect(verdict.blockers).toEqual([]);
+  });
+
+  it("allows an enabled config-only DFS operator (prizepicks) when compliant", () => {
+    const partnersWithPpEnabled = AFFILIATE_PARTNERS.map((p) =>
+      p.slug === "prizepicks" ? { ...p, enabled: true } : p
+    );
+    const verdict = evaluatePromotionForPublish(
+      makePromotion({
+        sportsbookKey: "prizepicks",
+        operatorName: "PrizePicks",
+        termsUrl: getAffiliatePartner("prizepicks")!.termsUrl,
+        eligibleStates: ["TX", "FL"],
+      }),
+      {
+        now: TS_NOW,
+        state: "TX",
+        affiliatePartners: partnersWithPpEnabled,
+      }
+    );
+    expect(verdict.publishable).toBe(true);
+    expect(verdict.blockers).toEqual([]);
   });
 
   it("blocks publish when sportsbookKey is unknown to the registry", () => {
@@ -64,7 +99,7 @@ describe("promotion publish guard", () => {
     );
   });
 
-  it("blocks publish when sportsbookKey resolves to a demo operator", () => {
+  it("blocks publish when sportsbookKey resolves to a demo operator even if affiliates override exists", () => {
     const verdict = evaluatePromotionForPublish(
       makePromotion({ sportsbookKey: "comet" }),
       { now: TS_NOW }
@@ -76,14 +111,20 @@ describe("promotion publish guard", () => {
     expect(verdict.blockers.map((b) => b.message).join(" ")).toContain("DEMO");
   });
 
-  it("blocks publish when the registry summary has zero approved partners", () => {
-    const verdict = evaluatePromotionForPublish(makePromotion(), { now: TS_NOW });
-    expect(verdict.publishable).toBe(false);
-    expect(verdict.blockers).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ code: "OPERATOR_NOT_APPROVED" }),
-      ])
+  it("blocks when minimumAge is below 21", () => {
+    const partnersWithDkEnabled = AFFILIATE_PARTNERS.map((p) =>
+      p.slug === "draftkings" ? { ...p, enabled: true } : p
     );
+    const verdict = evaluatePromotionForPublish(
+      makePromotion({ minimumAge: 18 }),
+      {
+        now: TS_NOW,
+        state: "NJ",
+        affiliatePartners: partnersWithDkEnabled,
+      }
+    );
+    expect(verdict.publishable).toBe(false);
+    expect(verdict.blockers.map((b) => b.code)).toContain("MINIMUM_AGE_POLICY");
   });
 
   it("blocks when disclosure text is missing", () => {
@@ -126,7 +167,7 @@ describe("promotion publish guard", () => {
       );
       expect(
         verdict.blockers.map((b) => b.code),
-        `expected SUSPICIOUS_TERMS_URL for ${bad}`,
+        `expected SUSPICIOUS_TERMS_URL for ${bad}`
       ).toContain("SUSPICIOUS_TERMS_URL");
     }
   });
@@ -203,6 +244,16 @@ describe("promotion publish guard", () => {
     expect(
       isPromotionPublishable(makePromotion({ termsUrl: null }), { now: TS_NOW })
     ).toBe(false);
+    const partnersWithDkEnabled = AFFILIATE_PARTNERS.map((p) =>
+      p.slug === "draftkings" ? { ...p, enabled: true } : p
+    );
+    expect(
+      isPromotionPublishable(promo, {
+        now: TS_NOW,
+        state: "NJ",
+        affiliatePartners: partnersWithDkEnabled,
+      })
+    ).toBe(true);
   });
 
   it("parseStateList accepts 2-letter uppercase US codes only", () => {

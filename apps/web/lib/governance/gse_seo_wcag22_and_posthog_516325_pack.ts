@@ -11,7 +11,7 @@
  *     "Every pick is on the public ledger, wins and losses" -> https://galaxysportsedge.com/calibration
  *   - Zero percentage confidence badges; uncertainty displays explicit sample-size `n`
  *     at equal optical size in `tabular-nums` (Optical Evidence Parity Law 1).
- *   - Zero Next Gen Stats figures on public copy; zero sportsbook affiliate links.
+ *   - Zero Next Gen Stats figures on public copy; disclosed partner policy with CI structural separation.
  *   - Zero tout terminology; contractual package policy uses "100% Store-Credit Alignment" only.
  */
 
@@ -172,7 +172,7 @@ export const PARLAY_MRI_FAQ_ITEMS: readonly FaqQuestionAnswer[] = [
   {
     question: "What does Parlay MRI evaluate on an NFL multi-leg slip?",
     answer:
-      "Parlay MRI inspects leg-by-leg correlation structure, shared game-script exposure, implied price compounding, and historical sample size (n) across Galaxy Sports Edge's 30+ live API endpoints without sportsbook affiliate links.",
+      "Parlay MRI inspects leg-by-leg correlation structure, shared game-script exposure, implied price compounding, and historical sample size (n) across Galaxy Sports Edge's 30+ live API endpoints with CI-enforced structural separation from partner links.",
   },
   {
     question: "Why does Parlay MRI omit percentage confidence badges?",
@@ -180,9 +180,9 @@ export const PARLAY_MRI_FAQ_ITEMS: readonly FaqQuestionAnswer[] = [
       "Calibration records show raw model buckets can overstate realized hit rates, so Galaxy Sports Edge never renders percentage confidence badges. Instead, every diagnostic pairs model dispersion with its explicit sample size (n), and every pick is on the public ledger, wins and losses, at https://galaxysportsedge.com/calibration.",
   },
   {
-    question: "Does Galaxy Sports Edge take sportsbook affiliate commissions on Parlay MRI slips?",
+    question: "Do partner or affiliate relationships influence Parlay MRI diagnostics?",
     answer:
-      "No. Galaxy Sports Network LLC operates Galaxy Sports Edge as an independent forecasting and measurement platform with zero sportsbook affiliate links.",
+      "No. Galaxy Sports Network LLC operates Galaxy Sports Edge as a subscription-first forecasting and measurement platform with CI-enforced structural separation between model diagnostics and any disclosed partner links under FTC 16 CFR Part 255.",
   },
 ] as const;
 
@@ -218,7 +218,7 @@ export const parlayMriMetadata: NextRouteMetadataShape = {
   openGraph: {
     title: "Parlay MRI - Multi-Leg Correlation Diagnostics | Galaxy Sports Edge",
     description:
-      "Decompose NFL same-game and cross-game parlay correlation with explicit sample-size (n) parity and zero sportsbook affiliate links.",
+      "Decompose NFL same-game and cross-game parlay correlation with explicit sample-size (n) parity and CI-enforced editorial independence.",
     url: GSE_LEGAL_ENTITY.parlayMriUrl,
     siteName: GSE_LEGAL_ENTITY.dbaName,
     type: "website",

@@ -2,21 +2,11 @@ import { describe, expect, it, beforeAll } from "vitest";
 import { BANNED_ANALYST_PHRASES } from "@/lib/voice/analyst-standard";
 
 /**
- * /how-we-make-money — the trust layer required before any affiliate
- * partner link can go live (founder ruling 2026-07-16, disclosed-conflict
- * model). This page must stay calm and factual:
- *   - no invented numbers (everything real lives on /performance, /clv,
- *     /accountability and is linked, not restated),
- *   - no partner names (the operator registry has zero APPROVED_PARTNER
- *     rows today),
- *   - no absolute claim that ties revenue to pick correctness,
- *   - wired into the footer nav and sitemap like its sibling trust pages.
+ * /how-we-make-money — the trust layer for GSE's subscription-first model
+ * and disclosed-partner policy (FTC 16 CFR Part 255 + CI structural
+ * separation).
  */
 
-// Phrases the trust-gate guardrail (scripts/guardrails/trust-gate.mjs) bans
-// on public copy. Mirrored here (not imported — trust-gate is a standalone
-// .mjs script, not a module) so a violation on this specific page fails
-// fast and locally, in addition to the repo-wide guardrail.
 const TRUST_GATE_BANNED_PHRASES = [
   "guaranteed",
   "sure thing",
@@ -42,9 +32,7 @@ const TRUST_GATE_BANNED_PHRASES = [
   "100% chance",
 ];
 
-// A short list of real operator names/domains that must never appear on this
-// page while the operator registry has zero APPROVED_PARTNER rows — this
-// page describes policy, not a current partner list.
+// Real sportsbook/DFS names stay out of policy-level copy on /how-we-make-money.
 const OPERATOR_NAMES = [
   "draftkings",
   "fanduel",
@@ -56,9 +44,6 @@ const OPERATOR_NAMES = [
   "bet365",
 ];
 
-// The absolute claim style the founder ruling explicitly retired: framing
-// revenue as proof the picks are unbiased/correct. A disclosed conflict is
-// still a conflict; the page must not imply otherwise.
 const ABSOLUTE_CLAIM_PATTERNS = [
   /only when our number is right/i,
   /only earn(s)? when (we're|we are) right/i,
@@ -101,12 +86,12 @@ describe("/how-we-make-money page source pins", () => {
     }
   });
 
-  it("does not name any real sportsbook operator (zero APPROVED_PARTNER rows today)", () => {
+  it("does not name any real sportsbook operator in general policy copy", () => {
     const lowerSource = pageSource.toLowerCase();
     for (const name of OPERATOR_NAMES) {
       expect(
         lowerSource,
-        `how-we-make-money page must not name operator "${name}" while the registry has zero approved partners`
+        `how-we-make-money page policy copy must not name operator "${name}"`
       ).not.toContain(name);
     }
   });
@@ -119,6 +104,13 @@ describe("/how-we-make-money page source pins", () => {
 
   it("does not fabricate stats (no hardcoded win-rate/percentage numbers)", () => {
     expect(pageSource).not.toMatch(/\b\d{1,3}(\.\d+)?%/);
+  });
+
+  it("retires legacy permanent sportsbook ban wording and cites FTC 16 CFR Part 255", () => {
+    const lowerSource = pageSource.toLowerCase();
+    expect(lowerSource).not.toContain("never will");
+    expect(lowerSource).not.toContain("no sportsbook affiliate links, ever");
+    expect(pageSource).toContain("FTC 16 CFR Part 255");
   });
 
   it("states subscriptions are the primary revenue source", () => {
@@ -161,7 +153,7 @@ describe("sitemap includes /how-we-make-money", () => {
 });
 
 describe("footer includes /how-we-make-money link", () => {
-  it("footer.tsx has a How We Make Money link in COMPANY_LINKS", async () => {
+  it("footer.tsx has a How We Make Money link", async () => {
     const fs = await import("fs/promises");
     const path = await import("path");
     const footerSource = await fs.readFile(

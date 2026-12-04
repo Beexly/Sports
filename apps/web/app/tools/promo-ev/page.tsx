@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Promo EV Calculator: Bonus Bets, Profit Boosts & Rollover",
   description:
-    "Free deterministic promo expected-value calculator for Bonus Bets (SNR), Profit Boosts, Second-Chance bets, Deposit Match rollovers, and pasted offer summaries. No account, no paywall, no affiliate links.",
+    "Free deterministic promo expected-value calculator for Bonus Bets (SNR), Profit Boosts, Second-Chance bets, Deposit Match rollovers, and pasted offer summaries. No account, no paywall.",
   alternates: { canonical: "/tools/promo-ev" },
 };
 
@@ -59,8 +59,8 @@ export default function PromoEvCalculatorPage(): JSX.Element {
             <Reveal delay={80}>
               <HonestyNote className="mt-4">
                 Promo arithmetic is deterministic on the odds, fair probability,
-                and hold drag inputs you provide. This page carries zero
-                sportsbook affiliate links and zero paywalls.
+                and hold drag inputs you provide. This calculator carries zero
+                paywalls, and partner relationships never alter the formula or EV output.
               </HonestyNote>
             </Reveal>
           </div>

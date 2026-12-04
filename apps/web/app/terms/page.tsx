@@ -101,12 +101,16 @@ export default function TermsPage() {
 
             <Heading>7. Promotions and partner links</Heading>
             <Para>
-              {BRAND_NAME} does not carry sportsbook or daily-fantasy
-              affiliate or commission links, and will not. The Service may
-              surface disclosed partner links in other, non-gambling
-              categories (see /partners for the standards those follow).
-              {BRAND_NAME} does not control those third parties and is not
-              responsible for their offers, terms, or practices.
+              {BRAND_NAME} is subscription-first and may surface clearly labeled
+              partner links, including approved sportsbook, daily-fantasy,
+              pick&apos;em, or non-gambling tool partners where eligible (see
+              /partners and /how-we-make-money for our editorial independence
+              and FTC 16 CFR Part 255 disclosure standards). Partner
+              relationships never influence picks, grades, or rankings. Any
+              operator offer is subject to age (21+ where required), US state
+              restrictions, and the third party&apos;s own terms. {BRAND_NAME}{" "}
+              does not control those third parties and is not responsible for
+              their offers, terms, or practices.
             </Para>
 
             <Heading>8. Disclaimers</Heading>

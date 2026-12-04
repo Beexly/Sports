@@ -109,7 +109,7 @@ export default function MediaKitPage() {
             <p className="eyebrow">Compliance posture</p>
             <h2 className="mt-3 font-display text-display-lg text-ion-white">Evidence first, disclosure always.</h2>
             <p className="mt-4 text-sm leading-7 text-ion-1">
-              Partner placements are strictly educational, disclosed, and sponsor-walled. GSE carries zero sportsbook affiliate links and does not take operator deposit or handle rev-share partnerships.
+              Partner placements are strictly educational, clearly labeled under FTC 16 CFR Part 255, and structurally separated from picks and model outputs via automated CI checks. Approved operator links require explicit US state eligibility and 21+ responsible-gaming disclosures.
               GSE uses original graphics, app screenshots, diagrams, cleared assets, and commentary-first formats.
             </p>
           </div>

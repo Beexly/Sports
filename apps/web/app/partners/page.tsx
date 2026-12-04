@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/ui/footer";
 import { Nav } from "@/components/ui/nav";
-import { SUPPORT_EMAIL } from "@/lib/brand";
+import { HELPLINE, SUPPORT_EMAIL } from "@/lib/brand";
 import { SPONSOR_CANNOT_CONTROL } from "@/lib/media-revenue/sponsorship-packages";
 
 export const metadata: Metadata = {
@@ -13,17 +13,18 @@ export const metadata: Metadata = {
 const CATEGORIES = [
   "Creator tools",
   "Sports data and API tools",
+  "Approved sportsbook and DFS platforms (state-eligible only)",
   "Fantasy tools",
   "Sports cards and collectibles",
-  "Cloud, AI, and developer tools",
+  "Cloud, data, and developer tools",
   "Local and regional sponsors",
   "Podcast and creator collaborations",
 ];
 
 const WILL_NOT_PROMOTE = [
-  "Unclear or undisclosed sponsor relationships.",
-  "Sportsbook affiliate links, tout promises, or promo-code lead generation.",
-  "Products that require fabricated performance, audience, or revenue claims.",
+  "Unclear or undisclosed sponsor or partner relationships.",
+  "Unapproved operator links or state-ineligible promotions.",
+  "Tout promises or fabricated performance, audience, or revenue claims.",
   "Unlicensed sports footage, copyrighted broadcast clips, or scraped assets.",
   "Any partner asking GSE to alter editorial conclusions or model accountability.",
 ];
@@ -57,14 +58,14 @@ export default function PartnersPage() {
             <article className="surface-card p-6">
               <h2 className="font-display text-2xl text-ion-white">Disclosure policy</h2>
               <p className="mt-4 text-sm leading-7 text-ion-1">
-                Sponsor and affiliate mentions require plain disclosure near the mention. Platform-specific disclosure controls, such
+                Sponsor and partner mentions require plain disclosure near the mention under FTC 16 CFR Part 255. Platform-specific disclosure controls, such
                 as paid-promotion labels, must be used when applicable.
               </p>
             </article>
             <article className="surface-card p-6">
               <h2 className="font-display text-2xl text-ion-white">Responsible gaming</h2>
               <p className="mt-4 text-sm leading-7 text-ion-1">
-                Analysis and market-gap data stay strictly educational and informational with clear responsible-gaming text. Consistent with our pledge, GSE carries zero sportsbook affiliate links and never accepts operator handle rev-share or deposit commissions.
+                Analysis and market-gap data stay strictly educational and informational with clear responsible-gaming text (21+ where eligible, {HELPLINE.number}). Approved partner links require explicit US state eligibility, FTC 16 CFR Part 255 disclosure, and CI-enforced structural separation from picks and grades.
               </p>
             </article>
           </div>

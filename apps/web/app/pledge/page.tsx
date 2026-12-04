@@ -14,22 +14,21 @@ import { jsonLdScript } from "@/lib/seo/json-ld";
 import { SITE_URL } from "@/lib/seo/site-url";
 
 const PLEDGE_DESCRIPTION =
-  "Galaxy Sports Edge does not carry sportsbook or DFS affiliate or commission links, and never will.";
+  "Editorial Independence & Disclosed Partner Policy: subscription-first model, CI-enforced structural separation, and FTC 16 CFR Part 255 partner disclosure.";
 
 export const metadata: Metadata = {
-  title: { absolute: `Affiliate pledge · ${BRAND_NAME}` },
+  title: { absolute: `${AFFILIATE_FREE_PLEDGE.policyTitle} · ${BRAND_NAME}` },
   description: PLEDGE_DESCRIPTION,
   alternates: { canonical: "/pledge" },
   openGraph: {
-    title: `Affiliate pledge · ${BRAND_NAME}`,
-    description:
-      "A dated, machine-readable pledge: no sportsbook or DFS affiliate or commission links.",
+    title: `${AFFILIATE_FREE_PLEDGE.policyTitle} · ${BRAND_NAME}`,
+    description: PLEDGE_DESCRIPTION,
     url: "/pledge",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: `Affiliate pledge · ${BRAND_NAME}`,
+    title: `${AFFILIATE_FREE_PLEDGE.policyTitle} · ${BRAND_NAME}`,
     description: PLEDGE_DESCRIPTION,
   },
 };
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
 const pledgeJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: `Affiliate pledge · ${BRAND_NAME}`,
+  name: `${AFFILIATE_FREE_PLEDGE.policyTitle} · ${BRAND_NAME}`,
   description: PLEDGE_DESCRIPTION,
   url: `${SITE_URL}/pledge`,
 };
@@ -53,10 +52,10 @@ export default function PledgePage(): JSX.Element {
       <main id="main-content" className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6 lg:px-8">
         <header className="border-b border-mineral pb-10">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-orbital-cyan">
-            Pledge · published {AFFILIATE_FREE_PLEDGE.since}
+            Policy update · retired {AFFILIATE_FREE_PLEDGE.retiredAt} (prior pledge {AFFILIATE_FREE_PLEDGE.since})
           </p>
           <h1 className="mt-4 text-4xl font-black tracking-tight text-ion-white sm:text-5xl">
-            No sportsbook or DFS affiliate links.
+            {AFFILIATE_FREE_PLEDGE.policyTitle}.
           </h1>
           <p data-testid="pledge-statement" className="mt-5 text-base leading-7 text-ion-1">
             {PLEDGE_STATEMENT}
@@ -64,30 +63,37 @@ export default function PledgePage(): JSX.Element {
         </header>
 
         <section>
-          <h2 className="text-xl font-bold text-ion-white">What it means</h2>
+          <h2 className="text-xl font-bold text-ion-white">What changed on {AFFILIATE_FREE_PLEDGE.retiredAt}</h2>
           <p className="mt-3 text-sm leading-6 text-ion-1">
-            {BRAND_NAME} will not place, sell, or take commission on sportsbook
-            or daily-fantasy links. Subscriptions are the business. A separate
-            disclosed-partner program may exist for non-gambling tools; that is
-            described on{" "}
+            {BRAND_NAME} is subscription-first. Rather than maintaining a blanket
+            categorical ban, approved and state-eligible partner relationships
+            across sportsbooks, daily fantasy, pick&apos;em, and sports-data tools
+            are permitted only when structurally separated from picks and model
+            research, compliant with 21+ and US state rules, and clearly labeled
+            under FTC 16 CFR Part 255. Full revenue details live on{" "}
             <Link href="/how-we-make-money" className="text-orbital-cyan underline">
               How we make money
+            </Link>{" "}
+            and{" "}
+            <Link href="/partners" className="text-orbital-cyan underline">
+              Partner standards
             </Link>
-            . This page is only about the sportsbook and DFS category.
+            .
           </p>
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-ion-white">Why it exists</h2>
+          <h2 className="text-xl font-bold text-ion-white">Editorial independence &amp; CI enforcement</h2>
           <p data-testid="pledge-why" className="mt-3 text-sm leading-6 text-ion-1">
-            {PLEDGE_WHY} A sportsbook or DFS operator is paid more when a
-            customer loses a bet. Taking a cut of that relationship would put
-            this product on the other side of the people it writes for.
+            {PLEDGE_WHY} Partners cannot influence picks, model grades,
+            rankings, or pass decisions. An automated CI check fails any build
+            that couples prediction or ingestion code with partner or revenue
+            modules.
           </p>
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-ion-white">If this is broken</h2>
+          <h2 className="text-xl font-bold text-ion-white">Compliance &amp; accountability</h2>
           <p data-testid="pledge-violation" className="mt-3 text-sm leading-6 text-ion-1">
             {PLEDGE_VIOLATION}. No violations have been published.
           </p>
@@ -98,7 +104,8 @@ export default function PledgePage(): JSX.Element {
             Machine-readable
           </p>
           <p className="mt-2 text-sm text-ion-1">
-            Category <span className="font-numerals">{AFFILIATE_FREE_PLEDGE.category}</span>.
+            Status <span className="font-numerals">{AFFILIATE_FREE_PLEDGE.status}</span> · Category{" "}
+            <span className="font-numerals">{AFFILIATE_FREE_PLEDGE.category}</span>.
             Enforcement: {AFFILIATE_FREE_PLEDGE.enforcement}. JSON at{" "}
             <Link href="/api/pledge/affiliate-free" className="text-orbital-cyan underline">
               /api/pledge/affiliate-free

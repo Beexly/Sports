@@ -25,33 +25,41 @@ function readWeb(rel: string): string {
   return readFileSync(resolve(__dirname, "..", rel), "utf8");
 }
 
-describe("affiliate-free pledge contract", () => {
-  it("pins the machine-readable payload", () => {
+describe("retired affiliate-free pledge -> disclosed partner policy contract", () => {
+  it("pins the machine-readable retired posture payload", () => {
     expect(AFFILIATE_FREE_PLEDGE).toEqual({
-      pledged: true,
+      pledged: false,
+      status: "RETIRED_2026_12_04",
       category: "sportsbook_dfs_affiliate",
       since: "2026-08-20",
+      retiredAt: "2026-12-04",
+      policyTitle: "Editorial Independence & Disclosed Partner Policy",
       enforcement: "guardrail affiliate-structural-separation runs on every commit",
     });
   });
 
-  it("pins the dated pledge sentence", () => {
-    expect(PLEDGE_STATEMENT).toBe(
-      "Galaxy Sports Edge does not carry sportsbook or DFS affiliate or commission links, and never will — published 2026-08-20",
+  it("pins the updated policy statements without legacy blanket promises", () => {
+    expect(PLEDGE_STATEMENT).toContain("retired the blank sportsbook and DFS affiliate-free pledge on 2026-12-04");
+    expect(PLEDGE_STATEMENT.toLowerCase()).not.toContain("never will");
+    expect(PLEDGE_WHY).toMatch(/subscription-first/i);
+    expect(PLEDGE_WHY).toContain("FTC 16 CFR Part 255");
+    expect(PLEDGE_VIOLATION).toBe(
+      "any structural-separation or disclosure violation will be published on this page within 24 hours"
     );
-    expect(PLEDGE_WHY).toMatch(/company paid when its users lose/i);
-    expect(PLEDGE_VIOLATION).toBe("any violation will be published on this page within 24 hours");
   });
 });
 
 describe("/pledge page", () => {
   const page = readWeb("app/pledge/page.tsx");
 
-  it("renders the pledge, why, and violation clause", () => {
+  it("renders the policy statement, independence rationale, and violation clause", () => {
     expect(page).toContain("PLEDGE_STATEMENT");
     expect(page).toContain("PLEDGE_WHY");
     expect(page).toContain("PLEDGE_VIOLATION");
     expect(page).toContain('canonical: "/pledge"');
+    expect(page).toContain("FTC 16 CFR Part 255");
+    expect(page.toLowerCase()).not.toContain("never will");
+    expect(page).not.toMatch(/[\u2013\u2014]/);
   });
 
   it("contains no banned words", () => {
@@ -63,7 +71,7 @@ describe("/pledge page", () => {
 });
 
 describe("/api/pledge/affiliate-free", () => {
-  it("returns the frozen posture object", async () => {
+  it("returns the machine-readable policy posture object", async () => {
     const { GET } = await import("@/app/api/pledge/affiliate-free/route");
     const res = await GET();
     expect(res.status).toBe(200);
@@ -79,7 +87,7 @@ describe("/api/pledge/affiliate-free", () => {
   });
 });
 
-describe("pledge is linked", () => {
+describe("policy page is linked", () => {
   it("is in the sitemap and footer", () => {
     expect(readWeb("app/sitemap.ts")).toContain('path: "/pledge"');
     expect(readWeb("components/ui/footer.tsx")).toContain('href: "/pledge"');

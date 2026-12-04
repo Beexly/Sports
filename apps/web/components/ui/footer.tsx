@@ -18,8 +18,8 @@ const SOCIAL_LINKS = [
 
 /**
  * Disclosure links. These were carried by the previous footer's COMPANY_LINKS
- * and RESPONSIBLE_LINKS and must survive any visual redesign: the affiliate
- * pledge, the how-we-make-money disclosure, the accountability record, the
+ * and RESPONSIBLE_LINKS and must survive any visual redesign: the partner
+ * policy, the how-we-make-money disclosure, the accountability record, the
  * responsible-play help, and the terms/privacy pair are the public record of
  * how this product earns and what it promises. Dropping them from the footer
  * removes them from every page at once.
@@ -27,7 +27,7 @@ const SOCIAL_LINKS = [
 const DISCLOSURE_LINKS = [
   { label: "Accountability", href: "/accountability" },
   { label: "How We Make Money", href: "/how-we-make-money" },
-  { label: "Affiliate Pledge", href: "/pledge" },
+  { label: "Partner Policy", href: "/pledge" },
   { label: "Responsible play", href: "/responsible-play" },
   { label: "Variance guide", href: "/responsible-play#variance" },
   { label: "Terms", href: "/terms" },

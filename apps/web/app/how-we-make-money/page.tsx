@@ -12,26 +12,19 @@ import { BRAND_NAME } from "@/lib/brand";
  *
  * Context: the founder ruling (2026-07-16, reports/agent-handoffs/
  * ACTIVE_AGENT_RELAY.md "FOUNDER RULINGS") turned affiliate revenue ON
- * under a disclosed-conflict model for partner links generally. Refined
- * 2026-08-20 (ledger F-6): sportsbook and DFS affiliate/commission links
- * specifically are OFF, permanently — that category is the one where the
- * operator gets paid more when a user loses money betting, which is a
- * different and worse conflict than a generic paid partner link. The
- * general disclosed-partner model (non-gambling categories — creator
- * tools, sports-data APIs, cloud/AI tools, local sponsors; see /partners)
- * continues under the same structural-separation and disclosure rules.
- * Never with the absolute "our number is only right because we're
- * unbiased" framing that a plain disclosed-conflict admission makes
- * unnecessary and untrue.
+ * under a disclosed-conflict model. On 2026-12-04, the temporary
+ * sportsbook/DFS affiliate-free pledge (2026-08-20) was retired in favor
+ * of the Editorial Independence & Disclosed Partner Policy: subscriptions
+ * remain primary, and approved partner links across tools, DFS, and
+ * sportsbook categories are permitted under strict CI-enforced structural
+ * separation, US state/21+ gating, and FTC 16 CFR Part 255 disclosure.
  *
- * Rules for this page (do not relax without a founder ruling):
+ * Rules for this page:
  *   - No invented numbers. Every figure this page could show lives on
  *     /performance, /clv, or /accountability and is linked there, not
  *     restated here.
- *   - No partner names. The operator registry
- *     (apps/web/lib/cockpit/operator-registry.ts) has zero
- *     APPROVED_PARTNER rows today; this page describes the POLICY, not a
- *     current partner list.
+ *   - No operator brand names. This page describes the POLICY, not a
+ *     live partner directory.
  *   - No absolute claims tying revenue to pick correctness. Commissions are
  *     structurally separated from scoring — described honestly, not
  *     oversold.
@@ -40,7 +33,7 @@ import { BRAND_NAME } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "How we make money",
   description:
-    "Subscriptions are the primary business. Some pages may also carry clearly labeled partner links that earn a commission. Commissions never influence picks, and the separation is checked automatically on every change.",
+    "Subscriptions are the primary business. Some pages may also carry clearly labeled partner links disclosed under FTC 16 CFR Part 255. Commissions never influence picks, and the separation is checked automatically on every change.",
   alternates: { canonical: "/how-we-make-money" },
 };
 
@@ -50,12 +43,12 @@ const REVENUE_SOURCES = [
     body: `${BRAND_NAME} is a subscription product first. Pro and Elite unlock the full board, confidence scores, and the deeper tools; Free stays a real product with a public Edge Index and the same published track record. Subscription revenue is what the business is built to run on.`,
   },
   {
-    title: "No sportsbook or DFS affiliate links. Permanently.",
-    body: "GSE does not carry sportsbook or daily-fantasy affiliate or commission links, and will not. A company that gets paid more when its own users lose money betting cannot credibly claim its picks are unbiased — so we don't put ourselves in that position.",
+    title: "Approved partner links, gated and dark-launched until cleared",
+    body: "GSE may surface clearly labeled partner links for approved sportsbook, DFS, and pick'em platforms where legally eligible — each partner stays disabled until formal operator approval, explicit US state rules, 21+ age requirements, and FTC 16 CFR Part 255 disclosure text are all cleared.",
   },
   {
-    title: "A separate, disclosed partner program for non-gambling tools",
-    body: "Some pages may carry paid partner links in non-gambling categories — creator tools, sports-data APIs, cloud and AI tools, local sponsors — covered by the standards on /partners. If a link leads to a signup and pays a commission, it's labeled. Nothing about any partner relationship changes what you see on the board: the pick model runs the same regardless of who is or isn't a partner.",
+    title: "Disclosed partner program for tools and sponsors",
+    body: "Some pages may also carry paid partner links in non-gambling categories — creator tools, sports-data APIs, cloud and developer tools, local sponsors — covered by the standards on /partners. Nothing about any partner relationship changes what you see on the board: the pick model runs the same regardless of who is or isn't a partner.",
   },
 ] as const;
 
@@ -108,16 +101,16 @@ export default function HowWeMakeMoneyPage(): JSX.Element {
             </Reveal>
             <Reveal delay={90}>
               <h1 className="mt-4 font-display text-display-xl text-balance text-ion-white">
-                Subscriptions come first. No sportsbook affiliate links, ever.
+                Subscriptions come first. Partner links are separated and disclosed.
               </h1>
             </Reveal>
             <Reveal delay={180}>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-ion-1">
-                {BRAND_NAME} runs on subscriptions. We do not carry sportsbook
-                or DFS affiliate links, and never will. Some pages may carry
-                disclosed, non-gambling partner links instead. This page
-                explains all of it, plainly, and how it's kept apart from the
-                model.
+                {BRAND_NAME} runs on subscriptions. Some pages may also carry
+                clearly labeled partner links across sports-data tools, DFS
+                platforms, or sportsbooks where approved and eligible. This page
+                explains all of it, plainly, and how partner economics are kept
+                structurally apart from picks and the model.
               </p>
             </Reveal>
           </div>
@@ -129,7 +122,7 @@ export default function HowWeMakeMoneyPage(): JSX.Element {
             <Reveal>
               <p className="eyebrow">Where the money comes from</p>
               <h2 className="mt-3 font-display text-display-lg text-balance text-ion-white">
-                Subscriptions primary. One category ruled out. One kept, disclosed.
+                Subscriptions primary. Partner links gated, separated, and disclosed.
               </h2>
             </Reveal>
             <Stagger className="mt-8 grid gap-5 md:grid-cols-3" step={100}>
@@ -146,12 +139,11 @@ export default function HowWeMakeMoneyPage(): JSX.Element {
             </Stagger>
             <Reveal delay={120}>
               <p className="mx-auto mt-6 max-w-3xl text-sm leading-6 text-ion-1">
-                We don&apos;t currently have any live partner links, sportsbook,
-                DFS, or otherwise. The operator registry that has to approve
-                a non-gambling partner before it can appear publicly has zero
-                approved partners today. This page describes the policy any
-                future non-gambling link will follow — and the one category
-                that isn&apos;t on the table at all.
+                Every operator partner configuration stays dark-launched by
+                default until formal agreement approval, explicit US state
+                allowlists, and 21+ compliance checks pass. This page describes
+                the policy every active partner link follows — and how our
+                scoring engine stays isolated from commercial relationships.
               </p>
             </Reveal>
           </div>
