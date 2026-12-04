@@ -128,12 +128,12 @@ export interface VerifiedLedger {
 
 export const verifiedLedger = raw as unknown as VerifiedLedger;
 
-/** "79-46-0" - counts only, never a percentage. */
+/** "38-13-1" - counts only, never a percentage. */
 export function formatWlp(wlp: VerifiedWlp): string {
   return `${wlp.wins}-${wlp.losses}-${wlp.pushes}`;
 }
 
-/** "+81.47u" / "-295.23u" - signed units, two decimals. */
+/** "+22.85u" / "-295.23u" - signed units, two decimals. */
 export function formatUnits(total: number): string {
   const sign = total >= 0 ? "+" : "";
   return `${sign}${total.toFixed(2)}u`;
