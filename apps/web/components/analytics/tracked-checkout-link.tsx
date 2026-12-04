@@ -6,8 +6,10 @@ import {
   isAutomatedCrawlerOrHeadlessClient,
   resolvePostHogHost,
   resolvePostHogToken,
+  sanitizePostHogFunnelProps,
   shouldInitPostHogClient,
 } from "@/lib/analytics/posthog-config";
+import { readStoredAttribution } from "@/lib/analytics/utm-attribution";
 import { postHogClientInitialized } from "@/lib/telemetry/posthog-client";
 
 export interface TrackedCheckoutLinkProps
@@ -37,17 +39,22 @@ function sendCheckoutBeacon(
   }
 
   const token = resolvePostHogToken({
-    NEXT_PUBLIC_POSTHOG_KEY: process.env["NEXT_PUBLIC_POSTHOG_KEY"],
-    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env["NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN"],
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   });
-  if (!shouldInitPostHogClient(process.env["NEXT_PUBLIC_ANALYTICS_ENABLED"], token)) {
+  if (!shouldInitPostHogClient(process.env.NEXT_PUBLIC_ANALYTICS_ENABLED, token)) {
     return;
   }
 
   const host = resolvePostHogHost(
-    process.env["NEXT_PUBLIC_POSTHOG_HOST"]?.trim() || "/ingest",
+    process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "/ingest",
   );
   const endpoint = `${host}/capture/`;
+  const attribution = readStoredAttribution();
+  const safeMergedProps = sanitizePostHogFunnelProps({
+    ...(attribution ?? {}),
+    ...properties,
+  });
 
   let distinctId = "anonymous";
   try {
@@ -72,7 +79,7 @@ function sendCheckoutBeacon(
     event: eventName,
     distinct_id: distinctId,
     properties: {
-      ...properties,
+      ...safeMergedProps,
       $current_url: window.location.href,
     },
   });

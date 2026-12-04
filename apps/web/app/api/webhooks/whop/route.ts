@@ -86,14 +86,19 @@ export async function POST(req: Request) {
               receiptSha256: decision.receiptSha256,
             },
           });
-          void capturePostHogServerEvent(
+          await capturePostHogServerEvent(
             "checkout_completed",
             String(decision.whopUserId || decision.whopPaymentOrMembershipId || envelope.id),
             {
               provider: "whop_v1",
               packageSlug: decision.gsePackSlug,
+              package_slug: decision.gsePackSlug,
               tier: decision.subscriptionTier,
               plan: decision.entitlementType,
+              amount_cents: amountCents,
+              amount_usd: Number((amountCents / 100).toFixed(2)),
+              currency: "usd",
+              event_id: envelope.id,
             },
           );
           if (
@@ -128,6 +133,15 @@ export async function POST(req: Request) {
             userId: decision.whopUserId,
             sessionId: decision.whopPaymentOrMembershipId,
           });
+          await capturePostHogServerEvent(
+            "membership_revoked",
+            String(decision.whopUserId || decision.whopPaymentOrMembershipId || envelope.id),
+            {
+              provider: "whop_v1",
+              action: decision.action,
+              event_id: envelope.id,
+            },
+          );
           if (decision.buyerEmail) {
             try {
               const existingUser = await db.user.findFirst({
@@ -227,10 +241,19 @@ export async function POST(req: Request) {
           currency: String(data.currency || "usd"),
           metadata: { provider: "whop", productId: String(productId), planId: String(planId ?? "") },
         });
-        void capturePostHogServerEvent(
+        await capturePostHogServerEvent(
           "checkout_completed",
           String(userId || paymentId),
-          { provider: "whop", packageSlug: String(packageSlug), tier: resolvedTier },
+          {
+            provider: "whop",
+            packageSlug: String(packageSlug),
+            package_slug: String(packageSlug),
+            tier: resolvedTier,
+            amount_cents: amountCents,
+            amount_usd: Number((amountCents / 100).toFixed(2)),
+            currency: String(data.currency || "usd"),
+            event_id: paymentId,
+          },
         );
 
         return NextResponse.json({
@@ -298,10 +321,19 @@ export async function POST(req: Request) {
           currency: String(data.currency || "usd"),
           metadata: { provider: "whop_membership", action, planId: String(planId ?? ""), subscriptionTier: resolvedTier },
         });
-        void capturePostHogServerEvent(
+        await capturePostHogServerEvent(
           "checkout_completed",
           String(userId || membershipId),
-          { provider: "whop_membership", packageSlug, tier: resolvedTier },
+          {
+            provider: "whop_membership",
+            packageSlug,
+            package_slug: packageSlug,
+            tier: resolvedTier,
+            amount_cents: amountCents,
+            amount_usd: Number((amountCents / 100).toFixed(2)),
+            currency: String(data.currency || "usd"),
+            event_id: membershipId,
+          },
         );
 
         if (email) {
@@ -340,7 +372,13 @@ export async function POST(req: Request) {
         const email = typeof (data.email || data.user?.email) === "string"
           ? String(data.email || data.user?.email).trim().toLowerCase()
           : null;
-        await revokePurchaseLedgerAccess({ email, userId, sessionId: typeof data.id === "string" ? data.id : null });
+        const sessionId = typeof data.id === "string" ? data.id : null;
+        await revokePurchaseLedgerAccess({ email, userId, sessionId });
+        await capturePostHogServerEvent(
+          "membership_revoked",
+          String(userId || sessionId || `whop_${action}`),
+          { provider: "whop", action },
+        );
         if (email) {
           await db.user
             .findFirst({ where: { email }, select: { id: true } })

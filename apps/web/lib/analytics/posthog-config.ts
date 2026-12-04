@@ -99,10 +99,15 @@ export function isAutomatedCrawlerOrHeadlessClient(
  */
 export function buildPostHogZeroWasteInitOptions(
   host: string,
-  env: { NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED?: string | undefined } = {},
+  env: {
+    NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED?: string | undefined;
+    NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED?: string | undefined;
+  } = {},
 ) {
   const replayDisabled =
     trimmed(env.NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED)?.toLowerCase() === "false";
+  const errorTrackingDisabled =
+    trimmed(env.NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED)?.toLowerCase() === "false";
   return {
     api_host: host,
     ui_host: "https://us.posthog.com",
@@ -115,6 +120,13 @@ export function buildPostHogZeroWasteInitOptions(
     session_recording: {
       maskAllInputs: true,
     },
+    capture_exceptions: errorTrackingDisabled
+      ? (false as const)
+      : {
+          capture_unhandled_errors: true,
+          capture_unhandled_rejections: true,
+          capture_console_errors: false,
+        },
     capture_dead_clicks: false,
     capture_heatmaps: false,
     rate_limiting: {

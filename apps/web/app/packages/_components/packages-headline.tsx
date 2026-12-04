@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  capturePostHogEvent,
   capturePostHogMoneyEvent,
   getPostHogFeatureFlag,
   initPostHogClient,
@@ -27,21 +28,29 @@ export function PackagesHeadline({
 }: PackagesHeadlineProps): JSX.Element {
   const [headline, setHeadline] = useState(defaultHeadline);
   const viewedRef = useRef(false);
+  const exposedVariantRef = useRef<string | null>(null);
 
   useEffect(() => {
     initPostHogClient();
 
+    const resolveVariant = (flagVal: string | boolean | undefined): "variant" | "control" =>
+      flagVal === true || flagVal === "test" || flagVal === "variant" || flagVal === "variant-a"
+        ? "variant"
+        : "control";
+
     const applyFlag = () => {
       const flagVal = getPostHogFeatureFlag("packages-headline-test");
-      if (
-        flagVal === true ||
-        flagVal === "test" ||
-        flagVal === "variant" ||
-        flagVal === "variant-a"
-      ) {
-        setHeadline(VARIANT_HEADLINE);
-      } else {
-        setHeadline(defaultHeadline);
+      const variant = resolveVariant(flagVal);
+      setHeadline(variant === "variant" ? VARIANT_HEADLINE : defaultHeadline);
+      if (flagVal !== undefined && exposedVariantRef.current !== variant) {
+        exposedVariantRef.current = variant;
+        capturePostHogEvent("experiment_headline_exposed", {
+          experiment_key: "packages-headline-test",
+          variant,
+          path: "/packages",
+          slate: slateLabel,
+          week,
+        });
       }
     };
 
@@ -50,12 +59,14 @@ export function PackagesHeadline({
 
     if (!viewedRef.current) {
       viewedRef.current = true;
+      const initialVariant = resolveVariant(getPostHogFeatureFlag("packages-headline-test"));
       capturePostHogMoneyEvent("packages_viewed", {
         path: "/packages",
         slate: slateLabel,
         week,
         official_play_count: officialPlayCount,
         checkout_enabled: checkoutEnabled,
+        headline_variant: initialVariant,
       });
     }
 

@@ -12,6 +12,7 @@
 
 import posthog from "posthog-js";
 import "posthog-js/dist/posthog-recorder";
+import "posthog-js/dist/exception-autocapture";
 import {
   buildPostHogZeroWasteInitOptions,
   isAutomatedCrawlerOrHeadlessClient,
@@ -47,11 +48,11 @@ export function initPostHogClient(): boolean {
   }
 
   const token = resolvePostHogToken({
-    NEXT_PUBLIC_POSTHOG_KEY: process.env["NEXT_PUBLIC_POSTHOG_KEY"],
-    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env["NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN"],
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   });
-  const host = resolvePostHogHost(process.env["NEXT_PUBLIC_POSTHOG_HOST"]?.trim() || "/ingest");
-  if (!shouldInitPostHogClient(process.env["NEXT_PUBLIC_ANALYTICS_ENABLED"], token)) {
+  const host = resolvePostHogHost(process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "/ingest");
+  if (!shouldInitPostHogClient(process.env.NEXT_PUBLIC_ANALYTICS_ENABLED, token)) {
     return false;
   }
 
@@ -60,7 +61,9 @@ export function initPostHogClient(): boolean {
       token,
       buildPostHogZeroWasteInitOptions(host, {
         NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED:
-          process.env["NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED"],
+          process.env.NEXT_PUBLIC_POSTHOG_SESSION_REPLAY_ENABLED,
+        NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED:
+          process.env.NEXT_PUBLIC_POSTHOG_ERROR_TRACKING_ENABLED,
       }),
     );
     initialized = true;
@@ -159,6 +162,52 @@ export function identifyPostHogUser(
     posthog.identify(userId, traits);
   } catch {
     // Non-blocking.
+  }
+}
+
+/** Capture an exception when PostHog client is available; strictly non-blocking. */
+export function capturePostHogException(
+  error: unknown,
+  properties: Record<string, unknown> = {},
+): void {
+  if (typeof window === "undefined") return;
+  const live = postHogClientInitialized() || initPostHogClient();
+  if (!live) return;
+  try {
+    const safeProps = sanitizePostHogFunnelProps(properties);
+    const ph = posthog as unknown as {
+      captureException?: (err: unknown, props?: Record<string, unknown>) => unknown;
+    };
+    if (typeof ph.captureException === "function") {
+      ph.captureException(error, safeProps);
+      return;
+    }
+    posthog.capture("$exception", {
+      $exception_message: error instanceof Error ? error.message : String(error),
+      $exception_type: error instanceof Error ? error.name : typeof error,
+      ...safeProps,
+    });
+  } catch {
+    // Observability is strictly non-blocking.
+  }
+}
+
+/** Register first-touch super properties once per session without PII. */
+export function registerPostHogSuperPropertiesOnce(
+  properties: Record<string, unknown>,
+): void {
+  if (!initialized) return;
+  try {
+    const safeProps = sanitizePostHogFunnelProps(properties);
+    if (Object.keys(safeProps).length === 0) return;
+    const ph = posthog as unknown as {
+      register_once?: (props: Record<string, unknown>) => unknown;
+    };
+    if (typeof ph.register_once === "function") {
+      ph.register_once(safeProps);
+    }
+  } catch {
+    // Observability is strictly non-blocking.
   }
 }
 
