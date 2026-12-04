@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import { parseDkCsv } from "@/lib/fantasy/dk-import";
 import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
@@ -191,19 +191,25 @@ export function DfsCommandCenter({
     });
   }, [siteSource, activeSlateMeta, gameOddsByMatchup]);
 
-  const getPlayerSalaryForSlot = (player: DfsCommandPlayer, slotName: string): number => {
-    const dgEntry = player.draftableByDg[String(activeDgId)];
-    if (mode === "showdown") {
-      if (slotName === "CPT") return dgEntry?.cptSalary ?? player.cptSalary;
-      return dgEntry?.salary ?? player.showdownSalary ?? player.salary;
-    }
-    return dgEntry?.salary ?? player.salary;
-  };
+  const getPlayerSalaryForSlot = useCallback(
+    (player: DfsCommandPlayer, slotName: string): number => {
+      const dgEntry = player.draftableByDg[String(activeDgId)];
+      if (mode === "showdown") {
+        if (slotName === "CPT") return dgEntry?.cptSalary ?? player.cptSalary;
+        return dgEntry?.salary ?? player.showdownSalary ?? player.salary;
+      }
+      return dgEntry?.salary ?? player.salary;
+    },
+    [activeDgId, mode],
+  );
 
-  const getPlayerProjForSlot = (player: DfsCommandPlayer, slotName: string): number => {
-    const base = adjustments[player.id]?.proj ?? player.proj;
-    return mode === "showdown" && slotName === "CPT" ? Number((base * 1.5).toFixed(1)) : base;
-  };
+  const getPlayerProjForSlot = useCallback(
+    (player: DfsCommandPlayer, slotName: string): number => {
+      const base = adjustments[player.id]?.proj ?? player.proj;
+      return mode === "showdown" && slotName === "CPT" ? Number((base * 1.5).toFixed(1)) : base;
+    },
+    [adjustments, mode],
+  );
 
   const selectedIds = useMemo(
     () => new Set(builderSlots.filter((p): p is DfsCommandPlayer => Boolean(p)).map((p) => p.id)),
@@ -242,7 +248,7 @@ export function DfsCommandCenter({
       filledCount,
       inactiveSlots,
     };
-  }, [builderSlots, slotLabels, activeDgId, mode, adjustments]);
+  }, [builderSlots, slotLabels, getPlayerSalaryForSlot, getPlayerProjForSlot]);
 
   function switchSlate(dgId: number) {
     const nextSlate = slates.find((s) => s.draftGroupId === dgId);

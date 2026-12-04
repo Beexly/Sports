@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 
 export type PoolSortKey = "value" | "proj" | "ceiling" | "own" | "leverage" | "salary";
 export type ColumnPreset = "full" | "compact" | "matchup";
@@ -164,22 +164,28 @@ export function DfsPoolGrid({
     [players],
   );
 
-  const getEffectiveSalary = (p: DfsCommandPlayer): number => {
-    const dgEntry = p.draftableByDg[String(activeDgId)];
-    if (mode === "showdown") {
-      if (activeSlotFilter === "CPT") {
-        return dgEntry?.cptSalary ?? p.cptSalary;
+  const getEffectiveSalary = useCallback(
+    (p: DfsCommandPlayer): number => {
+      const dgEntry = p.draftableByDg[String(activeDgId)];
+      if (mode === "showdown") {
+        if (activeSlotFilter === "CPT") {
+          return dgEntry?.cptSalary ?? p.cptSalary;
+        }
+        return dgEntry?.salary ?? p.showdownSalary ?? p.salary;
       }
-      return dgEntry?.salary ?? p.showdownSalary ?? p.salary;
-    }
-    return dgEntry?.salary ?? p.salary;
-  };
+      return dgEntry?.salary ?? p.salary;
+    },
+    [activeDgId, mode, activeSlotFilter],
+  );
 
-  const getEffectiveProj = (p: DfsCommandPlayer): number => {
-    const custom = adjustments[p.id]?.proj;
-    const base = custom !== undefined ? custom : p.proj;
-    return activeSlotFilter === "CPT" && mode === "showdown" ? Number((base * 1.5).toFixed(1)) : base;
-  };
+  const getEffectiveProj = useCallback(
+    (p: DfsCommandPlayer): number => {
+      const custom = adjustments[p.id]?.proj;
+      const base = custom !== undefined ? custom : p.proj;
+      return activeSlotFilter === "CPT" && mode === "showdown" ? Number((base * 1.5).toFixed(1)) : base;
+    },
+    [adjustments, activeSlotFilter, mode],
+  );
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -231,10 +237,8 @@ export function DfsPoolGrid({
     effectivePos,
     salaryTier,
     sortBy,
-    adjustments,
-    activeDgId,
-    mode,
-    activeSlotFilter,
+    getEffectiveSalary,
+    getEffectiveProj,
   ]);
 
   const toggleTeamChip = (tm: string) => {
