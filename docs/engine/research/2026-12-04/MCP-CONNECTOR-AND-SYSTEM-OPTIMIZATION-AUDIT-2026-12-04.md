@@ -90,7 +90,9 @@ All connectors currently unreachable through `call_mcp_tool` on Windows are reco
 | `wordpress_mcp` | 4 | External editorial blog / SEO publishing | `UNTESTED - QUEUED FOR EVALUATION` | Dormant unless SEO satellite blog launches |
 | `spacefast_spacefast` | 533 | Rapid prototype / site hosting & edge workspace tools | `UNTESTED - QUEUED FOR EVALUATION` | Dormant (`sports-web` deploys on Vercel) |
 
-### Tier 4 - Auxiliary Platform Hosts (8 Session-Active) & 12 Disk-Only Directories
+### Tier 4 - Auxiliary Platform Hosts (8 Session-Active), 12 Disk-Only Directories & 4 Direct Settings Entries
+
+(Note: the other 6 entries in `settings.json` - `alphaxiv`, `cloudflare`, `firecrawl`, `neon`, `omniroute`, and `playwright` - map to their identically named or prefixed directory rows above and in Tiers 1-2.)
 
 | Connector | Schemas | Classification | Current Status | Recommendation |
 |---|---:|---|---|---|
@@ -114,6 +116,10 @@ All connectors currently unreachable through `call_mcp_tool` on Windows are reco
 | `shopify-dev` | 5 | Disk-only schema dir | `UNTESTED - QUEUED FOR EVALUATION` | Prune unless merch store opens (Whop + Stripe handle software) |
 | `wix_mcp` | 32 | Disk-only schema dir | `UNTESTED - QUEUED FOR EVALUATION` | Prune if unused |
 | `zapier_zapier` | 42 | Disk-only schema dir | `UNTESTED - QUEUED FOR EVALUATION` | Prefer native webhooks/GCP/Vercel crons to stay `$0` |
+| `GitKraken` | 0 | Direct `settings.json` entry (local IDE Git UI) | `UNTESTED - QUEUED FOR EVALUATION` | Keep local git workflow centered on `git` + `gh` CLI |
+| `aws-mcp` | 0 | Direct `settings.json` entry (paired with `aws-billing` / `aws-docs`) | `UNTESTED - QUEUED FOR EVALUATION` | Re-auth `aws login` before evaluating |
+| `firecrawl-agent` | 0 | Direct `settings.json` entry (sub-endpoint of `firecrawl`) | `UNTESTED - QUEUED FOR EVALUATION` | Consolidate under primary `firecrawl` connector |
+| `sqlite-gse-agentdb` | 0 | Direct `settings.json` entry (local SQLite memory store) | `UNTESTED - QUEUED FOR EVALUATION` | Inspect local agent DB state separately from DuckDB P0 |
 
 ---
 

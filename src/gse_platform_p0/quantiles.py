@@ -29,7 +29,7 @@ class PropQuantileResult:
     median_q50: float
     q60: float
     ceiling_q90: float
-    iqr_spread: float
+    core_spread: float
     confidence_band: ConfidenceBand
     method: QuantileMethod
 
@@ -159,7 +159,11 @@ def compute_prop_quantiles(
         Frozen ``PropQuantileResult`` with guaranteed non-decreasing quantiles and
         descriptive spread classification (``TIGHT``, ``MODERATE``, or ``WIDE``).
     """
-    if isinstance(min_vine_samples, bool) or min_vine_samples < 4:
+    if (
+        isinstance(min_vine_samples, bool)
+        or not isinstance(min_vine_samples, int)
+        or min_vine_samples < 4
+    ):
         raise ValueError("min_vine_samples must be an integer >= 4")
 
     clean_samples = _validate_finite_sequence(samples, "samples")
@@ -196,8 +200,8 @@ def compute_prop_quantiles(
             rounded[i] = rounded[i - 1]
 
     q10, q40, q50, q60, q90 = rounded
-    iqr_spread = round(max(0.0, q60 - q40), 4)
-    rel_spread = iqr_spread / max(abs(q50), 1.0)
+    core_spread = round(max(0.0, q60 - q40), 4)
+    rel_spread = core_spread / max(abs(q50), 1.0)
     if rel_spread <= 0.12:
         band: ConfidenceBand = "TIGHT"
     elif rel_spread <= 0.30:
@@ -211,7 +215,7 @@ def compute_prop_quantiles(
         median_q50=q50,
         q60=q60,
         ceiling_q90=q90,
-        iqr_spread=iqr_spread,
+        core_spread=core_spread,
         confidence_band=band,
         method=method,
     )

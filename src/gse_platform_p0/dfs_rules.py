@@ -44,7 +44,7 @@ def _sanitize_param_value(val: Any, path: str) -> Any:
         for k in sorted(val):
             key = _require_non_empty_text(str(k), f"{path}.key")
             clean_map[key] = _sanitize_param_value(val[k], f"{path}.{key}")
-        return clean_map
+        return MappingProxyType(clean_map)
     raise ValueError(f"Unsupported param value type at {path}: {type(val).__name__}")
 
 
@@ -70,9 +70,9 @@ class DfsRuleSpec:
             raise ValueError(f"Unsupported rule_type: {rt!r}")
         if not isinstance(self.params, Mapping):
             raise ValueError("params must be a mapping")
-        sanitized = _sanitize_param_value(self.params, f"params[{rt}]")
+        frozen = _sanitize_param_value(self.params, f"params[{rt}]")
         object.__setattr__(self, "rule_type", rt)
-        object.__setattr__(self, "params", MappingProxyType(sanitized))
+        object.__setattr__(self, "params", frozen)
 
 
 @dataclass(frozen=True)
@@ -143,12 +143,30 @@ def _parse_ratio_bound(raw: Any, name: str) -> float:
     return val
 
 
+def _require_positive_int_param(params: Mapping[str, Any], key: str, default: int) -> int:
+    raw = params.get(key, default)
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw < 1:
+        raise ValueError(f"rule param {key!r} must be an integer >= 1 (got {raw!r})")
+    return raw
+
+
+def _require_bool_param(params: Mapping[str, Any], key: str, default: bool) -> bool:
+    raw = params.get(key, default)
+    if not isinstance(raw, bool):
+        raise ValueError(f"rule param {key!r} must be a bool (got {raw!r})")
+    return raw
+
+
 def _check_qb_stack(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list[str]:
-    min_pc = int(rule.params.get("min_pass_catchers", 1))
-    allowed_pos = {
-        str(pos).strip().upper()
-        for pos in rule.params.get("positions", ("WR", "TE"))
-    }
+    min_pc = _require_positive_int_param(rule.params, "min_receivers", 1)
+    raw_positions = rule.params.get("positions", ("WR", "TE"))
+    if isinstance(raw_positions, (str, bytes)) or not isinstance(
+        raw_positions, (list, tuple, set, frozenset)
+    ):
+        raise ValueError("qb-stack positions must be a non-empty collection of position strings")
+    allowed_pos = {str(pos).strip().upper() for pos in raw_positions if str(pos).strip()}
+    if not allowed_pos:
+        raise ValueError("qb-stack positions must contain at least one position")
     qbs = [p for p in roster if p.position == "QB"]
     if not qbs:
         return ["qb-stack requires at least one QB on the roster"]
@@ -162,13 +180,13 @@ def _check_qb_stack(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list[s
         if len(paired) < min_pc:
             errs.append(
                 f"qb-stack failed for {qb.name} ({qb.team}): "
-                f"found {len(paired)} < {min_pc} pass-catchers in {sorted(allowed_pos)}"
+                f"found {len(paired)} < {min_pc} receivers in {sorted(allowed_pos)}"
             )
     return errs
 
 
 def _check_game_stack(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list[str]:
-    min_players = int(rule.params.get("min_players", 3))
+    min_players = _require_positive_int_param(rule.params, "min_players", 3)
     target_game = rule.params.get("game_id")
     counts = Counter(p.game_id for p in roster)
     if target_game is not None:
@@ -183,18 +201,19 @@ def _check_game_stack(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list
 
 
 def _check_bring_back(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list[str]:
-    min_opp = int(rule.params.get("min_opponent_players", 1))
+    min_opp = _require_positive_int_param(rule.params, "min_opponent_players", 1)
     qbs = [p for p in roster if p.position == "QB"]
     if not qbs:
         return ["bring-back requires at least one QB on the roster"]
     errs: list[str] = []
+    skill_positions = {"QB", "RB", "WR", "TE"}
     for qb in qbs:
         opp_players = [
             p
             for p in roster
             if p.game_id == qb.game_id
             and p.team == qb.opponent
-            and p.position not in {"DST", "DEF"}
+            and p.position in skill_positions
         ]
         if len(opp_players) < min_opp:
             errs.append(
@@ -244,19 +263,19 @@ def _check_exposure(
 
 
 def _check_captain_sync(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list[str]:
-    require_one = bool(rule.params.get("exact_one_captain", True))
-    require_teammate = bool(rule.params.get("require_teammate_pass_catcher", True))
-    require_qb_pair = bool(rule.params.get("require_qb_pair", True))
+    require_one = _require_bool_param(rule.params, "exact_one_captain", True)
+    require_teammate = _require_bool_param(rule.params, "require_teammate_pass_catcher", True)
+    require_qb_pair = _require_bool_param(rule.params, "require_qb_pair", True)
 
     captains = [p for p in roster if p.is_captain]
     if require_one and len(captains) != 1:
         return [f"captain-sync requires exactly 1 captain (found {len(captains)})"]
-    if not captains or not require_teammate:
+    if not captains:
         return []
 
     errs: list[str] = []
     for cap in captains:
-        if cap.position == "QB":
+        if cap.position == "QB" and require_teammate:
             mates = [
                 p
                 for p in roster
@@ -283,9 +302,13 @@ def validate_lineup_rules(
     exposure_map: Mapping[str, float] | None = None,
 ) -> LineupValidationResult:
     """Validate a DFS roster against salary cap, slot count, uniqueness, and Rule DSL."""
-    if isinstance(salary_cap, bool) or salary_cap <= 0:
+    if isinstance(salary_cap, bool) or not isinstance(salary_cap, int) or salary_cap <= 0:
         raise ValueError("salary_cap must be positive integer")
-    if isinstance(required_roster_size, bool) or required_roster_size <= 0:
+    if (
+        isinstance(required_roster_size, bool)
+        or not isinstance(required_roster_size, int)
+        or required_roster_size <= 0
+    ):
         raise ValueError("required_roster_size must be positive integer")
 
     violations: list[str] = []
