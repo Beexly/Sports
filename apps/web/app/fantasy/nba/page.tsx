@@ -6,7 +6,7 @@ import { Atmosphere } from "@/components/ui/atmosphere";
 import {
   NBA_LINEUP_SIZE,
   NBA_SALARY_CAP,
-  loadRealNbaDfsSlate,
+  loadNbaDfsSlateAsync,
 } from "@/lib/fantasy/nba-slate";
 
 export const dynamic = "force-dynamic";
@@ -14,16 +14,16 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "NBA Daily Fantasy Slate & Player Projections | Galaxy Sports Edge" },
   description:
-    "Verified DraftKings NBA Classic slate, active roster checks, and basketball player projections.",
+    "DraftKings NBA Classic slate, active roster checks, and basketball player projections.",
   alternates: { canonical: "/fantasy/nba" },
 };
 
-export default function NbaFantasyPage() {
-  const slate = loadRealNbaDfsSlate();
+export default async function NbaFantasyPage() {
+  const slate = await loadNbaDfsSlateAsync();
   const isLive =
     slate.status === "LIVE" &&
     (slate.players.length > 0 || slate.stage3Projections.length > 0);
-  const featuredLineup = slate.topLineups[0] ?? null;
+  const featuredLineup = slate.salaryVerified ? (slate.topLineups[0] ?? null) : null;
 
   return (
     <div className="flex min-h-screen flex-col bg-obsidian">
@@ -58,7 +58,9 @@ export default function NbaFantasyPage() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-ion-1">
               {isLive
-                ? "Active DraftKings NBA salaries, injury-screened player availability, and matchup-adjusted basketball projections."
+                ? slate.salaryVerified
+                  ? "Active DraftKings NBA salaries, injury-screened player availability, and matchup-adjusted basketball projections."
+                  : "Injury-screened player availability and matchup-adjusted basketball projections. Official DraftKings draftables salaries are pending verification for this slate."
                 : "No verified DraftKings NBA slate or active matchup projection files are open right now. Check back ahead of tipoff for updated availability and player projections."}
             </p>
           </div>
@@ -98,7 +100,8 @@ export default function NbaFantasyPage() {
               <div className="mx-auto max-w-5xl">
                 <div className="rounded-xl border border-plasma/40 bg-plasma/10 px-4 py-3">
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-plasma">
-                    Live Verified Slate | {slate.slateDate ?? "Active Window"}
+                    {slate.salaryVerified ? "Live Verified Slate" : "Live Slate"} |{" "}
+                    {slate.slateDate ?? "Active Window"}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-ion-1 tabular-nums">
                     {slate.games.length} active NBA matchups |{" "}
@@ -187,7 +190,7 @@ export default function NbaFantasyPage() {
               </section>
             )}
 
-            {slate.players.length > 0 && (
+            {slate.salaryVerified && slate.players.length > 0 && (
               <section className="px-4 pb-6 sm:px-6 lg:px-8">
                 <div className="mx-auto max-w-5xl">
                   <div className="surface-card overflow-hidden">
@@ -196,8 +199,8 @@ export default function NbaFantasyPage() {
                         DraftKings Classic Priced Pool
                       </h2>
                       <p className="mt-1 text-xs text-ion-2 tabular-nums">
-                        {slate.players.length} verified active players with
-                        DraftKings salaries and fantasy point projections.
+                        {slate.players.length} active players with
+                        DraftKings draftables salaries and fantasy point projections.
                       </p>
                     </div>
                     <div className="overflow-x-auto">
@@ -368,7 +371,7 @@ export default function NbaFantasyPage() {
                 <div className="mx-auto max-w-5xl">
                   <div className="surface-card p-5 sm:p-6">
                     <h2 className="text-lg font-semibold text-ion-white">
-                      Verified Classic Lineup ({featuredLineup.lineupId})
+                      Classic Lineup ({featuredLineup.lineupId})
                     </h2>
                     <p className="mt-1 text-sm leading-relaxed text-ion-1">
                       Roster eligibility and salary cap check across{" "}

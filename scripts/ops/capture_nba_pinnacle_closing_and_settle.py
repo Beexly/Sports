@@ -39,7 +39,9 @@ if str(REPO_ROOT) not in sys.path:
 from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion import (  # noqa: E402
     CausalNbaLakeIndex,
     _compute_walsh_joshi_two_branch,
+    offset_logit_fuse,
     score_pinnacle_487_quote_causal_prob,
+    to_nba_us_slate_date,
 )
 from intelligence.nba.nba_live_feeds import (  # noqa: E402
     devig_two_way_american,
@@ -53,6 +55,7 @@ from intelligence.nba.nba_live_feeds import (  # noqa: E402
 
 DATA_CALIBRATION_DIR = REPO_ROOT / "data" / "calibration"
 DATA_ENGINE_NBA_DIR = REPO_ROOT / "data" / "engine" / "nba"
+DATA_NBA_DIR = REPO_ROOT / "data" / "nba"
 BRAIN_FEEDS_DIR = REPO_ROOT / "brain" / "feeds"
 
 TIER_B_LABEL = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING"
@@ -180,6 +183,311 @@ def _validate_two_sided_devig(row: Mapping[str, Any]) -> Optional[Dict[str, floa
         return None
 
 
+def _load_player_l10_logs(path: Optional[Path] = None) -> Dict[str, Any]:
+    target = path or (DATA_NBA_DIR / "nba_player_l10_logs.json")
+    if not target.exists():
+        return {}
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+        players = data.get("players") if isinstance(data, Mapping) else None
+        return dict(players) if isinstance(players, Mapping) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _load_dossier_player_stats(engine_dir: Optional[Path] = None) -> Dict[str, Dict[str, float]]:
+    base = engine_dir or DATA_ENGINE_NBA_DIR
+    if not base.exists():
+        return {}
+    out: Dict[str, Dict[str, float]] = {}
+    for path in sorted(base.glob("nba_workflow_dossier_*.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        ps = ((doc.get("stage2_simulation") or {}).get("player_summary")) or {}
+        if not isinstance(ps, Mapping):
+            continue
+        for side_key in ("home", "away"):
+            for row in ps.get(side_key) or []:
+                if not isinstance(row, Mapping):
+                    continue
+                norm = normalize_player_name(str(row.get("player", "")))
+                if not norm:
+                    continue
+                out[norm] = {
+                    k: float(row[k])
+                    for k in (
+                        "pts_mean",
+                        "pts_sd",
+                        "reb_mean",
+                        "reb_sd",
+                        "ast_mean",
+                        "ast_sd",
+                        "fg3m_mean",
+                        "fg3m_sd",
+                    )
+                    if row.get(k) is not None
+                }
+    return out
+
+
+def _negbin_survival_ge(k_min: int, mu: float, var: float) -> float:
+    """P(X >= k_min) for Negative Binomial parameterized by (mu, var > mu)."""
+    if k_min <= 0:
+        return 1.0
+    if mu <= 0.0 or var <= mu:
+        sd = math.sqrt(max(var, 1e-6))
+        return 0.5 * math.erfc(((k_min - 0.5) - mu) / (sd * math.sqrt(2.0)))
+    r = (mu * mu) / (var - mu)
+    p = r / (r + mu)
+    lg_r = math.lgamma(r)
+    log_p = math.log(max(p, 1e-12))
+    log_q = math.log(max(1.0 - p, 1e-12))
+    cdf = 0.0
+    for k in range(min(k_min, 250)):
+        log_pmf = math.lgamma(k + r) - lg_r - math.lgamma(k + 1) + r * log_p + k * log_q
+        cdf += math.exp(min(log_pmf, 0.0))
+        if cdf >= 1.0 - 1e-9:
+            return 0.0
+    return float(min(max(1.0 - cdf, 0.0), 1.0))
+
+
+def _normal_survival_gt(line: float, mu: float, sd: float) -> float:
+    s = max(sd, 1e-3)
+    return float(min(max(0.5 * math.erfc((line - mu) / (s * math.sqrt(2.0))), 0.0), 1.0))
+
+
+def _extract_l10_stat_series(
+    games: Sequence[Mapping[str, Any]],
+    stat_family: str,
+    description: str,
+    slate_date: str,
+) -> List[float]:
+    blob = description.lower()
+    vals: List[float] = []
+    for g in games:
+        if not isinstance(g, Mapping):
+            continue
+        gd = str(g.get("game_date", ""))[:10]
+        if slate_date and gd and gd >= slate_date:
+            continue
+        if stat_family in ("PTS", "REB", "AST", "3PM", "PRA"):
+            if stat_family in g and g[stat_family] is not None:
+                vals.append(float(g[stat_family]))
+        elif stat_family == "COMBO":
+            has_p = "point" in blob or "pts" in blob
+            has_r = "rebound" in blob or "reb" in blob
+            has_a = "assist" in blob or "ast" in blob
+            total = 0.0
+            matched = False
+            if has_p and g.get("PTS") is not None:
+                total += float(g["PTS"])
+                matched = True
+            if has_r and g.get("REB") is not None:
+                total += float(g["REB"])
+                matched = True
+            if has_a and g.get("AST") is not None:
+                total += float(g["AST"])
+                matched = True
+            if matched:
+                vals.append(total)
+    return vals
+
+
+def _score_player_prop_with_empirical_and_residual(
+    prop_rec: Mapping[str, Any],
+    lake_index: CausalNbaLakeIndex,
+    model_health: Mapping[str, Any],
+    l10_players: Mapping[str, Any],
+    dossier_stats: Mapping[str, Mapping[str, float]],
+) -> Dict[str, Any]:
+    scored = score_pinnacle_487_quote_causal_prob(
+        prop_rec, lake_index=lake_index, model_health=model_health
+    )
+    fair_p = float(min(max(float(prop_rec.get("fair_prob_a") or 0.5), 0.02), 0.98))
+    line_raw = prop_rec.get("points_a")
+    if line_raw is None:
+        return scored
+    try:
+        line = float(line_raw)
+    except (TypeError, ValueError):
+        return scored
+    if not math.isfinite(line):
+        return scored
+
+    stat_fam = str(prop_rec.get("stat_family") or "").upper()
+    desc = str(prop_rec.get("description") or "")
+    side_a = str(prop_rec.get("side_a") or "over").strip().lower()
+    player_norm = _extract_player_name_from_desc(desc)
+    slate_date = to_nba_us_slate_date(
+        prop_rec.get("tipoff_utc") or prop_rec.get("cutoff_at") or ""
+    )
+
+    vals: List[float] = []
+    if player_norm and player_norm in l10_players:
+        p_entry = l10_players[player_norm]
+        if isinstance(p_entry, Mapping):
+            vals = _extract_l10_stat_series(
+                p_entry.get("games") or [], stat_fam, desc, slate_date
+            )
+
+    d_stat = dossier_stats.get(player_norm) if player_norm else None
+    d_mean: Optional[float] = None
+    d_var: Optional[float] = None
+    if isinstance(d_stat, Mapping):
+        if stat_fam == "PTS" and "pts_mean" in d_stat:
+            d_mean = d_stat["pts_mean"]
+            d_var = max(d_stat.get("pts_sd", 4.0) ** 2, 1.0)
+        elif stat_fam == "REB" and "reb_mean" in d_stat:
+            d_mean = d_stat["reb_mean"]
+            d_var = max(d_stat.get("reb_sd", 2.0) ** 2, 0.5)
+        elif stat_fam == "AST" and "ast_mean" in d_stat:
+            d_mean = d_stat["ast_mean"]
+            d_var = max(d_stat.get("ast_sd", 2.0) ** 2, 0.5)
+        elif stat_fam == "3PM" and "fg3m_mean" in d_stat:
+            d_mean = d_stat["fg3m_mean"]
+            d_var = max(d_stat.get("fg3m_sd", 1.2) ** 2, 0.25)
+        elif stat_fam == "PRA" and all(k in d_stat for k in ("pts_mean", "reb_mean", "ast_mean")):
+            d_mean = d_stat["pts_mean"] + d_stat["reb_mean"] + d_stat["ast_mean"]
+            d_var = (
+                d_stat.get("pts_sd", 4.0) ** 2
+                + d_stat.get("reb_sd", 2.0) ** 2
+                + d_stat.get("ast_sd", 2.0) ** 2
+            )
+
+    if not vals and d_mean is None:
+        return scored
+
+    if vals:
+        arr = np.array(vals, dtype=np.float64)
+        l_mean = float(np.mean(arr))
+        l_var = float(np.var(arr, ddof=1)) if len(arr) > 1 else max(l_mean, 1.0)
+        if d_mean is not None and d_var is not None:
+            mu = 0.65 * l_mean + 0.35 * d_mean
+            var = 0.65 * l_var + 0.35 * d_var
+        else:
+            mu = l_mean
+            var = max(l_var, 0.5)
+    else:
+        mu = float(d_mean or 0.0)
+        var = max(float(d_var or 1.0), 0.5)
+
+    sd = math.sqrt(max(var, 0.25))
+    if stat_fam in ("REB", "AST", "3PM") and var > mu > 0.0:
+        k_min = int(math.floor(line)) + 1
+        p_surv = _negbin_survival_ge(k_min, mu, var)
+    else:
+        p_surv = _normal_survival_gt(line, mu, sd)
+
+    if len(vals) >= 3:
+        hits = sum(1.0 if v > line else (0.5 if abs(v - line) < 1e-9 else 0.0) for v in vals)
+        emp_hit = (hits + 1.0) / (len(vals) + 2.0)
+        p_over = 0.70 * p_surv + 0.30 * emp_hit
+    else:
+        p_over = p_surv
+
+    p_over = float(min(max(p_over, 0.04), 0.96))
+    p_side = (1.0 - p_over) if side_a == "under" else p_over
+    emp_dl = math.log(p_side / (1.0 - p_side)) - math.log(fair_p / (1.0 - fair_p))
+    emp_dl = float(min(max(emp_dl, -0.60), 0.60))
+
+    orth_w = float(scored.get("weight", 0.10))
+    combined_dl = 0.18 * emp_dl + orth_w * float(scored.get("delta_logit", 0.0))
+    combined_dl = float(min(max(combined_dl, -0.35), 0.35))
+    p_fused = float(offset_logit_fuse(fair_p, combined_dl, weight=1.0, temperature=1.0))
+    p_model = float(min(max(p_fused, 0.02), 0.98))
+    return {
+        "p_model": round(p_model, 6),
+        "delta_logit": round(combined_dl, 6),
+        "weight": round(orth_w, 4),
+        "causal_feature_version": f"{scored['causal_feature_version']}_emp_nb",
+    }
+
+
+def _build_matchup_metadata_map(
+    pinnacle_payload: Mapping[str, Any],
+    tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
+) -> Dict[str, Dict[str, str]]:
+    meta: Dict[str, Dict[str, str]] = {}
+
+    def _ensure(key: Any) -> Dict[str, str]:
+        ks = str(key)
+        if ks not in meta:
+            meta[ks] = {"parent_id": "", "away_team": "", "home_team": "", "start_time": ""}
+        return meta[ks]
+
+    for m in pinnacle_payload.get("matchups") or []:
+        if not isinstance(m, Mapping):
+            continue
+        mid = m.get("id") if m.get("id") is not None else m.get("matchup_id")
+        if mid is None:
+            continue
+        entry = _ensure(mid)
+        pid = m.get("parent_id") if m.get("parent_id") is not None else m.get("parentId")
+        if pid is not None and not entry["parent_id"]:
+            entry["parent_id"] = str(pid)
+        away_raw = m.get("away_team") or m.get("away_name") or ""
+        home_raw = m.get("home_team") or m.get("home_name") or ""
+        if not (away_raw and home_raw):
+            for p in m.get("participants") or []:
+                if not isinstance(p, Mapping):
+                    continue
+                if p.get("alignment") == "away" and not away_raw:
+                    away_raw = p.get("name") or ""
+                elif p.get("alignment") == "home" and not home_raw:
+                    home_raw = p.get("name") or ""
+        if away_raw and not entry["away_team"]:
+            entry["away_team"] = normalize_nba_team(str(away_raw))
+        if home_raw and not entry["home_team"]:
+            entry["home_team"] = normalize_nba_team(str(home_raw))
+        st = (
+            m.get("tipoff_utc")
+            or m.get("event_start_utc")
+            or m.get("start_time")
+            or m.get("startTime")
+            or m.get("cutoff_at")
+            or m.get("cutoffAt")
+            or ""
+        )
+        if st and not entry["start_time"]:
+            entry["start_time"] = to_ascii(st).strip()
+
+    for mk in list(pinnacle_payload.get("markets") or []) + list(
+        pinnacle_payload.get("game_markets") or []
+    ):
+        if not isinstance(mk, Mapping):
+            continue
+        mid = mk.get("matchup_id") if mk.get("matchup_id") is not None else mk.get("matchupId")
+        if mid is None:
+            continue
+        entry = _ensure(mid)
+        if mk.get("away_team") and not entry["away_team"]:
+            entry["away_team"] = normalize_nba_team(str(mk["away_team"]))
+        if mk.get("home_team") and not entry["home_team"]:
+            entry["home_team"] = normalize_nba_team(str(mk["home_team"]))
+        st = (
+            mk.get("tipoff_utc")
+            or mk.get("event_start_utc")
+            or mk.get("start_time")
+            or mk.get("startTime")
+            or mk.get("cutoff_at")
+            or mk.get("cutoffAt")
+            or ""
+        )
+        if st and not entry["start_time"]:
+            entry["start_time"] = to_ascii(st).strip()
+
+    if tipoff_by_matchup:
+        for k, v in tipoff_by_matchup.items():
+            if v:
+                entry = _ensure(k)
+                if not entry["start_time"]:
+                    entry["start_time"] = to_ascii(v).strip()
+
+    return meta
+
+
 def extract_two_sided_pinnacle_487_closing_quotes(
     pinnacle_payload: Mapping[str, Any],
     now_utc: Optional[datetime] = None,
@@ -189,6 +497,8 @@ def extract_two_sided_pinnacle_487_closing_quotes(
     tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
     lake_index: Optional[CausalNbaLakeIndex] = None,
     model_health: Optional[Mapping[str, Any]] = None,
+    l10_players: Optional[Mapping[str, Any]] = None,
+    dossier_stats: Optional[Mapping[str, Mapping[str, float]]] = None,
 ) -> Dict[str, Any]:
     """
     Extract strictly two-sided Pinnacle 487 closing quotes in the T-15m..T-1m
@@ -201,6 +511,31 @@ def extract_two_sided_pinnacle_487_closing_quotes(
 
     idx = lake_index if lake_index is not None else CausalNbaLakeIndex()
     health_doc = model_health if model_health is not None else _load_model_health_metrics()
+    l10_map = l10_players if l10_players is not None else _load_player_l10_logs()
+    dossier_map = dossier_stats if dossier_stats is not None else _load_dossier_player_stats()
+    matchup_meta = _build_matchup_metadata_map(
+        pinnacle_payload, tipoff_by_matchup=tipoff_by_matchup
+    )
+
+    def _resolve_matchup_fields(row: Mapping[str, Any]) -> Tuple[str, str, str]:
+        mid = row.get("matchup_id") if row.get("matchup_id") is not None else row.get("matchupId")
+        pid = row.get("parent_id") if row.get("parent_id") is not None else row.get("parentId")
+        m_entry = matchup_meta.get(str(mid), {}) if mid is not None else {}
+        if not pid and m_entry.get("parent_id"):
+            pid = m_entry["parent_id"]
+        p_entry = matchup_meta.get(str(pid), {}) if pid else {}
+
+        away = normalize_nba_team(row.get("away_team")) if row.get("away_team") else ""
+        home = normalize_nba_team(row.get("home_team")) if row.get("home_team") else ""
+        if not away:
+            away = m_entry.get("away_team") or p_entry.get("away_team") or ""
+        if not home:
+            home = m_entry.get("home_team") or p_entry.get("home_team") or ""
+
+        tipoff = _resolve_tipoff_utc(row, tipoff_by_matchup=tipoff_by_matchup)
+        if not tipoff:
+            tipoff = m_entry.get("start_time") or p_entry.get("start_time") or ""
+        return away, home, tipoff
 
     captured_props: List[Dict[str, Any]] = []
     captured_games: List[Dict[str, Any]] = []
@@ -214,7 +549,7 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         if devig is None:
             skipped_one_sided += 1
             continue
-        tipoff_utc = _resolve_tipoff_utc(row, tipoff_by_matchup=tipoff_by_matchup)
+        away_tm, home_tm, tipoff_utc = _resolve_matchup_fields(row)
         cutoff_at = to_ascii(row.get("cutoff_at", "")) or tipoff_utc
         in_win, mins_to_tip = is_within_closing_window(
             tipoff_utc,
@@ -243,8 +578,8 @@ def extract_two_sided_pinnacle_487_closing_quotes(
             "priority_rank": priority_rank,
             "is_reb_or_pts_priority": stat_family in ("REB", "PTS"),
             "matchup_id": row.get("matchup_id"),
-            "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
-            "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+            "away_team": away_tm,
+            "home_team": home_tm,
             "category": cat,
             "description": desc,
             "market_type": to_ascii(row.get("market_type", "")),
@@ -264,15 +599,21 @@ def extract_two_sided_pinnacle_487_closing_quotes(
             "pinnacle_487_priced": True,
             "closing_window_t15_t1": bool(in_win),
         }
-        scored = score_pinnacle_487_quote_causal_prob(
-            prop_rec, lake_index=idx, model_health=health_doc
+        scored = _score_player_prop_with_empirical_and_residual(
+            prop_rec,
+            lake_index=idx,
+            model_health=health_doc,
+            l10_players=l10_map,
+            dossier_stats=dossier_map,
         )
         prop_rec["p_model"] = scored["p_model"]
         prop_rec["delta_logit"] = scored["delta_logit"]
         prop_rec["causal_feature_version"] = scored["causal_feature_version"]
         captured_props.append(prop_rec)
 
-    for row in pinnacle_payload.get("markets") or []:
+    for row in list(pinnacle_payload.get("markets") or []) + list(
+        pinnacle_payload.get("game_markets") or []
+    ):
         if not isinstance(row, Mapping):
             continue
         if bool(row.get("is_alternate", False)):
@@ -284,7 +625,7 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         if devig is None:
             skipped_one_sided += 1
             continue
-        tipoff_utc = _resolve_tipoff_utc(row, tipoff_by_matchup=tipoff_by_matchup)
+        away_tm, home_tm, tipoff_utc = _resolve_matchup_fields(row)
         cutoff_at = to_ascii(row.get("cutoff_at", "")) or tipoff_utc
         in_win, mins_to_tip = is_within_closing_window(
             tipoff_utc,
@@ -310,8 +651,8 @@ def extract_two_sided_pinnacle_487_closing_quotes(
             "priority_rank": 2,
             "is_reb_or_pts_priority": False,
             "matchup_id": row.get("matchup_id"),
-            "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
-            "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+            "away_team": away_tm,
+            "home_team": home_tm,
             "market_type": m_type,
             "period": row.get("period"),
             "tipoff_utc": tipoff_utc,
@@ -455,8 +796,12 @@ def _connect_neon(database_url: Optional[str] = None) -> Tuple[Any, Optional[str
 
 
 def _derive_slate_date(row: Mapping[str, Any], fallback_utc: datetime) -> str:
-    tip_dt = _parse_iso_utc(row.get("tipoff_utc") or row.get("cutoff_at")) or fallback_utc
-    return (tip_dt - timedelta(hours=5)).strftime("%Y-%m-%d")
+    tip_raw = row.get("tipoff_utc") or row.get("cutoff_at")
+    if tip_raw:
+        resolved = to_nba_us_slate_date(tip_raw)
+        if resolved:
+            return resolved
+    return to_nba_us_slate_date(fallback_utc.isoformat())
 
 
 def _snapshot_dedupe_key(row: Mapping[str, Any]) -> Tuple[str, str, str, str, str, str, str, str]:
@@ -1190,14 +1535,90 @@ def evaluate_tier_a_promotion_gate(
     }
 
 
-def _load_model_health_metrics() -> Dict[str, Any]:
-    path = DATA_CALIBRATION_DIR / "nba_model_health.json"
+def _load_model_health_metrics(health_path: Optional[Path] = None) -> Dict[str, Any]:
+    path = health_path or (DATA_CALIBRATION_DIR / "nba_model_health.json")
     if not path.exists():
         return {}
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
+
+
+def propagate_walsh_joshi_to_model_health(
+    records: Sequence[Mapping[str, Any]],
+    health_path: Optional[Path] = None,
+    gate: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    Propagate full walsh_joshi_occupancy (two_branch_passed, reb_slice, pts_slice)
+    into nba_model_health.json while keeping TIER_B and publish_official_picks_allowed=False
+    unless the full TIER_A gate is unlocked.
+    """
+    path = health_path or (DATA_CALIBRATION_DIR / "nba_model_health.json")
+    health = _load_model_health_metrics(path)
+    if not isinstance(health, dict):
+        health = {}
+
+    if records and all("p_model" in r and "y" in r for r in records):
+        probs = np.array([float(r["p_model"]) for r in records], dtype=np.float64)
+        ys = np.array([float(r["y"]) for r in records], dtype=np.float64)
+        overall_wj = _compute_walsh_joshi_two_branch(probs, ys)
+        reb_recs = [r for r in records if str(r.get("stat_family", "")).upper() == "REB"]
+        pts_recs = [r for r in records if str(r.get("stat_family", "")).upper() == "PTS"]
+        reb_slice = (
+            _compute_walsh_joshi_two_branch(
+                np.array([float(r["p_model"]) for r in reb_recs], dtype=np.float64),
+                np.array([float(r["y"]) for r in reb_recs], dtype=np.float64),
+            )
+            if reb_recs
+            else _compute_walsh_joshi_two_branch(np.array([], dtype=np.float64), np.array([], dtype=np.float64))
+        )
+        pts_slice = (
+            _compute_walsh_joshi_two_branch(
+                np.array([float(r["p_model"]) for r in pts_recs], dtype=np.float64),
+                np.array([float(r["y"]) for r in pts_recs], dtype=np.float64),
+            )
+            if pts_recs
+            else _compute_walsh_joshi_two_branch(np.array([], dtype=np.float64), np.array([], dtype=np.float64))
+        )
+    else:
+        existing_wj = health.get("walsh_joshi_occupancy") or {}
+        reb_pts = health.get("reb_pts_prop_calibration") or {}
+        reb_slice = (
+            existing_wj.get("reb_slice")
+            or (reb_pts.get("REB") or {}).get("walsh_joshi_occupancy")
+            or _compute_walsh_joshi_two_branch(np.array([], dtype=np.float64), np.array([], dtype=np.float64))
+        )
+        pts_slice = (
+            existing_wj.get("pts_slice")
+            or (reb_pts.get("PTS") or {}).get("walsh_joshi_occupancy")
+            or _compute_walsh_joshi_two_branch(np.array([], dtype=np.float64), np.array([], dtype=np.float64))
+        )
+        overall_wj = dict(existing_wj) if isinstance(existing_wj, Mapping) else {}
+        if "two_branch_passed" not in overall_wj:
+            overall_wj = _compute_walsh_joshi_two_branch(
+                np.array([], dtype=np.float64), np.array([], dtype=np.float64)
+            )
+
+    health["walsh_joshi_occupancy"] = {
+        **overall_wj,
+        "two_branch_passed": bool(overall_wj.get("two_branch_passed", False)),
+        "reb_slice": reb_slice,
+        "pts_slice": pts_slice,
+    }
+    promo = dict(health.get("promotion_gate") or {})
+    if gate is not None:
+        promo["live_pinnacle_487_paper_n"] = int(gate.get("live_pinnacle_487_paper_n", 0))
+        promo["live_walsh_joshi_two_branch_passed"] = bool(overall_wj.get("two_branch_passed", False))
+    health["promotion_gate"] = promo
+    health["readiness_tier"] = TIER_B_LABEL
+    health["publish_official_picks_allowed"] = False
+    health["paper_ledger_only"] = True
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(health, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    return health
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -1269,6 +1690,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         mean_clv=None,
         walsh_joshi_two_branch_passed=wj_passed,
     )
+    if not args.dry_run:
+        propagate_walsh_joshi_to_model_health(records, gate=gate)
     print(json.dumps(gate, indent=2))
     return 0
 

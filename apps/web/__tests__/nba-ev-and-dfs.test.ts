@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -92,6 +91,7 @@ function makeEvEdge(overrides: Partial<EvOpportunityRow>): EvOpportunityRow {
     ev_6flex_pct: 8.8,
     kelly_units: 0.68,
     snapshot_age_minutes: 1.0,
+    start_time: overrides.start_time,
   };
 }
 
@@ -365,7 +365,7 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
     expect(DISCRETE_DISPERSION_R.tov).toBe(4.5);
   });
 
-  it("removes all fictional players and enforces pure ASCII, zero jargon, zero % badges, and zero affiliate links on /fantasy/nba", () => {
+  it("removes all fictional players and enforces pure ASCII, zero jargon, zero % badges, and zero affiliate links on /fantasy/nba", async () => {
     const slateSrc = fs.readFileSync(
       path.join(REPO_ROOT, "apps/web/lib/fantasy/nba-slate.ts"),
       "utf-8",
@@ -388,7 +388,7 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
       expect(src).not.toMatch(/[\u2014\u2013]/);
     }
 
-    const html = renderToStaticMarkup(createElement(NbaFantasyPage));
+    const html = renderToStaticMarkup(await NbaFantasyPage());
     const mainStart = html.indexOf("<main");
     const mainEnd = html.indexOf("</main>");
     expect(mainStart).toBeGreaterThan(-1);
@@ -397,6 +397,7 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
     expect(isPureAscii(mainHtml)).toBe(true);
     expect(mainHtml).not.toMatch(/[\u2014\u2013]/);
     expect(mainHtml).toContain("NBA Daily Fantasy Slate");
+    expect(mainHtml).not.toContain("Verified DraftKings salaries");
 
     for (const fakeName of [
       "Marcus Bell",
@@ -709,5 +710,59 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
     expect(json.edges[0]?.sport).toBe("NBA");
     expect(json.counts.total_edges).toBe(1);
     expect(json.counts.by_sport.NHL).toBe(1);
+  });
+
+  it("enforces 15m Neon snapshot max age, filters start_time <= now, and isolates windowSlot", async () => {
+    const nowMs = Date.parse("2026-12-04T18:00:00.000Z");
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(nowMs);
+    dbMocks.isStubMode.mockReturnValue(false);
+
+    // 1) Stale (> 15m) Neon snapshot is rejected
+    dbMocks.findUnique.mockResolvedValueOnce({
+      id: "ev_board_v1_latest",
+      windowSlot: "EV_BOARD_LATEST",
+      sealedAt: new Date(nowMs - 20 * 60_000),
+      payloadJson: {
+        generated_at: new Date(nowMs - 20 * 60_000).toISOString(),
+        counts: { total_edges: 1, correlated_slips: 0, by_sport: { NBA: 1 } },
+        edges: [makeEvEdge({ id: "stale-edge", start_time: new Date(nowMs + 3600_000).toISOString() })],
+        correlated_slips: [],
+      },
+    });
+    expect(await readNeonEvBoardSnapshot(nowMs, new Set())).toBeNull();
+
+    // 2) Wrong windowSlot (DAILY_MORNING) is rejected
+    dbMocks.findUnique.mockResolvedValueOnce({
+      id: "ev_board_v1_latest",
+      windowSlot: "DAILY_MORNING",
+      sealedAt: new Date(nowMs - 2 * 60_000),
+      payloadJson: {
+        generated_at: new Date(nowMs - 2 * 60_000).toISOString(),
+        counts: { total_edges: 1, correlated_slips: 0, by_sport: { NBA: 1 } },
+        edges: [makeEvEdge({ id: "wrong-slot", start_time: new Date(nowMs + 3600_000).toISOString() })],
+        correlated_slips: [],
+      },
+    });
+    expect(await readNeonEvBoardSnapshot(nowMs, new Set())).toBeNull();
+
+    // 3) Past start_time <= now is filtered out while future start_time > now is kept
+    dbMocks.findUnique.mockResolvedValueOnce({
+      id: "ev_board_v1_latest",
+      windowSlot: "EV_BOARD_LATEST",
+      sealedAt: new Date(nowMs - 2 * 60_000),
+      payloadJson: {
+        generated_at: new Date(nowMs - 2 * 60_000).toISOString(),
+        counts: { total_edges: 2, correlated_slips: 0, by_sport: { NBA: 2 } },
+        edges: [
+          makeEvEdge({ id: "past-edge", player_name: "Past Player", start_time: new Date(nowMs - 60_000).toISOString() }),
+          makeEvEdge({ id: "future-edge", player_name: "Future Player", start_time: new Date(nowMs + 3600_000).toISOString() }),
+        ],
+        correlated_slips: [],
+      },
+    });
+    const fresh = await readNeonEvBoardSnapshot(nowMs, new Set());
+    expect(fresh).not.toBeNull();
+    expect(fresh!.edges.map((e) => e.player_name)).toEqual(["Future Player"]);
   });
 });

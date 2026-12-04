@@ -228,9 +228,12 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   if (!isStubMode()) {
     try {
+const DAILY_SLATE_WINDOW_SLOTS: readonly string[] = ["DAILY_MORNING", "daily_slate"];
+
       const dbAny = db as unknown as {
         nbaSealedSlatePacket?: {
           findFirst?: (args: {
+            where?: { windowSlot?: string | { in: readonly string[] } };
             orderBy: { sealedAt: "desc" };
             select: { id: true };
           }) => Promise<{ id: string } | null>;
@@ -245,6 +248,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       const [packet, audit] = await Promise.all([
         typeof dbAny?.nbaSealedSlatePacket?.findFirst === "function"
           ? dbAny.nbaSealedSlatePacket.findFirst({
+              where: { windowSlot: { in: DAILY_SLATE_WINDOW_SLOTS } },
               orderBy: { sealedAt: "desc" },
               select: { id: true },
             })
