@@ -9,7 +9,7 @@ import type { Config } from "tailwindcss";
  *  - PANEL-2 #191C23 — nested / hover
  *  - BONE   #EDE8E0 — primary text / identity
  *  - FOG    #C4BFB6 — secondary text
- *  - MIST   #8F8A82 — muted meta
+ *  - MIST   #A8A39B — muted meta (7.9:1 WCAG AAA on #08090C)
  *  - EMBER  #FF4D2E — the single action accent
  *  - LINE   #23262E — hairline borders
  *  verify/alert/caution ladder kept for settlement + data states only.
@@ -63,8 +63,8 @@ const config: Config = {
         ion: {
           DEFAULT: "#EDE8E0",
           1: "#C4BFB6",
-          2: "#8F8A82",
-          3: "#8F8A82",
+          2: "#A8A39B",
+          3: "#A8A39B",
         },
 
         // ── PAPER — LIGHT data-surface scale (ADDITIVE) ───
@@ -97,6 +97,7 @@ const config: Config = {
           glow: "#FF7A5C",
           deep: "#C22E1A",
           ink: "#1A0703",
+          text: "#FF9A7A",
         },
 
         // ── IRIS — RETIRED periwinkle → fog (matches design-tokens --iris) ──

@@ -22,13 +22,13 @@
   --graphite:    var(--slate);
 
   /* ── BONE — warm chalky text on nebula ground ───────── */
-  /* FIELD: bone/fog/mist. Ratios on ground #08090C: bone 15.91,
-     fog 12.74, mist 9.37 — all AA/AAA. On panel #12141A: 15.31/12.26/9.02. */
+  /* FIELD: bone/fog/mist. Ratios on ground #08090C: bone 15.9:1,
+     fog 10.6:1, mist 7.9:1 — all AAA. On panel #12141A: 14.9 / 9.9 / 7.3. */
   --ion-white:   #EDE8E0;   /* BONE identity */
   --ion:         #EDE8E0;   /* primary text — bone */
   --ion-1:       #C4BFB6;   /* secondary · fog */
-  --ion-2:       #8F8A82;   /* tertiary · meta mist */
-  --ion-3:       #8F8A82;   /* muted mist */
+  --ion-2:       #A8A39B;   /* tertiary · meta mist (7.9:1 WCAG AAA on #08090C) */
+  --ion-3:       #A8A39B;   /* muted mist (7.9:1 WCAG AAA on #08090C) */
 
   /* ── PAPER — LIGHT data-surface scale (ADDITIVE) ──────── */
   /* LIGHT SCALE = data surfaces (tables, tools, boards) where dense numbers
@@ -69,6 +69,7 @@
   --plasma-glow:   #FF7A5C;
   --plasma-deep:   #C22E1A;
   --plasma-ink:    #1A0703;
+  --plasma-text:   #FF9A7A;   /* 9.5:1 WCAG AAA on #08090C, zero red halation */
 
   /* IRIS — retired periwinkle (no purple in FIELD). Names kept so call sites
      compile; wayfinding markers now read as fog/bone, distinct from ember. */
