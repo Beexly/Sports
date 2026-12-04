@@ -39,7 +39,7 @@ export default function RewardsPage({ searchParams }: RewardsPageProps): JSX.Ele
         <section className="px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <Reveal>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-orbital-cyan">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-plasma">
                 Member Rewards &amp; Store Credit Terms
               </p>
             </Reveal>
@@ -74,8 +74,8 @@ export default function RewardsPage({ searchParams }: RewardsPageProps): JSX.Ele
           className="px-4 py-12 sm:px-6 lg:px-8"
         >
           <div className="mx-auto max-w-5xl">
-            <div className="surface-card border border-orbital-cyan/30 p-6 sm:p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-orbital-cyan">
+            <div className="surface-card border border-plasma/30 p-6 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-plasma">
                 Contractual Store-Credit Terms
               </p>
               <h2
@@ -98,15 +98,15 @@ export default function RewardsPage({ searchParams }: RewardsPageProps): JSX.Ele
                 </div>
                 <div className="rounded-lg border border-mineral bg-carbon/50 p-4">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
-                    Option A: Replacement Credit
+                    Credit-Back Replacement
                   </p>
                   <p className="mt-1 text-lg font-semibold text-ion-white">
-                    100% Next Slate Credit
+                    Free Same-Tier Pack (7 Days)
                   </p>
                 </div>
                 <div className="rounded-lg border border-mineral bg-carbon/50 p-4">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
-                    Option B: Door 1 Upgrade
+                    Referral Ladder Option
                   </p>
                   <p className="mt-1 text-lg font-semibold text-ion-white">
                     $35 Season Pass Credit

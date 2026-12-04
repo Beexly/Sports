@@ -118,10 +118,10 @@ export function Sha256CodexLab(): JSX.Element {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D2E]">
-            GSE Math Codex - Episode 06 - SHA-256 Avalanche Integrity
+            Guide #06 - Tamper-Proof Receipts
           </p>
           <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
-            Pre-Kickoff Cryptographic Commit Seals
+            Pre-Kickoff Digital Seals
           </h2>
         </div>
         <span
@@ -138,7 +138,7 @@ export function Sha256CodexLab(): JSX.Element {
       <div className="flex flex-wrap items-center gap-4">
         <div className="min-w-[240px] flex-1">
           <label htmlFor="sha-prob" className="flex justify-between font-mono text-xs text-ion-1">
-            <span>Edited Kickoff Probability P</span>
+            <span>Change Saved Number</span>
             <strong className="text-white">{modelProb.toFixed(2)}</strong>
           </label>
           <input
@@ -170,15 +170,15 @@ export function Sha256CodexLab(): JSX.Element {
 
       <div className="rounded-xl border border-mineral bg-obsidian/70 p-4 space-y-3">
         <div>
-          <div className="font-mono text-[11px] text-ion-2">Canonical Pre-Kickoff Record Payload</div>
+          <div className="font-mono text-[11px] text-ion-2">1. Original Pick Saved Before Kickoff</div>
           <code className="mt-1 block break-all font-mono text-xs text-white">{livePayload}</code>
         </div>
         <div>
-          <div className="font-mono text-[11px] text-verify">Sealed Pre-Kickoff SHA-256 Digest (P=0.61)</div>
+          <div className="font-mono text-[11px] text-verify">2. Locked Digital Seal (Before Kickoff)</div>
           <code className="mt-1 block break-all font-mono text-xs text-verify">{sealedDigest}</code>
         </div>
         <div>
-          <div className="font-mono text-[11px] text-ion-2">Recomputed Digest (Changed Hex Highlighted)</div>
+          <div className="font-mono text-[11px] text-ion-2">3. Live Seal (Changed Characters in Red)</div>
           <div className="mt-1 break-all font-mono text-xs">
             {liveDigest.split("").map((ch, idx) => (
               <span
@@ -194,13 +194,13 @@ export function Sha256CodexLab(): JSX.Element {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Hex Characters Altered</div>
+          <div className="font-mono text-xs text-ion-2">Characters Changed</div>
           <div className={`mt-1 font-display text-3xl ${intact ? "text-verify" : "text-[#FF4D2E]"}`}>
             {diff.hexChanged}/64
           </div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Binary Bits Flipped (256-Bit Avalanche)</div>
+          <div className="font-mono text-xs text-ion-2">Bits Changed</div>
           <div className={`mt-1 font-display text-3xl ${intact ? "text-verify" : "text-[#FF4D2E]"}`}>
             {diff.bitsFlipped}/256
           </div>
@@ -209,15 +209,14 @@ export function Sha256CodexLab(): JSX.Element {
 
       <div className="rounded-xl border border-mineral bg-eclipse/60 p-4 text-sm text-ion-1">
         {intact
-          ? "Nova: Exact byte match. Every published ticket carries a timestamped SHA-256 commit digest before kickoff so post-game record editing is mathematically detectable."
-          : `Nova: Avalanche triggered. Changing a single digit from 0.61 to ${modelProb.toFixed(2)} scrambled ${diff.hexChanged} of 64 hex characters and flipped ${diff.bitsFlipped} of 256 bits.`}
+          ? "Exact match. Because we seal every pick stamp before kickoff, nobody can quietly edit a record later."
+          : `Broken seal detected! Changing 0.61 to ${modelProb.toFixed(2)} scrambled ${diff.hexChanged} of 64 characters (${diff.bitsFlipped} of 256 bits).`}
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/codex/05" className="btn btn-ghost">Back: Codex #05 (Copula Bounds)</Link>
-        <Link href="/record" className="btn btn-primary">Inspect Verified Public Ledger</Link>
-        <Link href="/calibration" className="btn btn-ghost">Calibration Proof Room</Link>
-        <Link href="/codex" className="btn btn-ghost">All Codex Labs</Link>
+        <Link href="/codex/05" className="btn btn-ghost">Back: Guide #05</Link>
+        <Link href="/record" className="btn btn-primary">View Public Record</Link>
+        <Link href="/codex" className="btn btn-ghost">All 6 Guides</Link>
       </div>
     </div>
   );

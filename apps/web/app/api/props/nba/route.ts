@@ -238,6 +238,33 @@ function asciiClean(raw: string): string {
     .trim();
 }
 
+const ESPN_TO_STANDARD_NBA_TEAM: Readonly<Record<string, string>> = {
+  GS: "GSW",
+  NY: "NYK",
+  NO: "NOP",
+  SA: "SAS",
+  UTAH: "UTA",
+  WSH: "WAS",
+};
+
+export function normalizeNbaTeamAbbr(raw: string): string {
+  const cleaned = asciiClean(raw).toUpperCase();
+  return ESPN_TO_STANDARD_NBA_TEAM[cleaned] ?? cleaned;
+}
+
+export function getCurrentUsSlateDate(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const y = parts.find((p) => p.type === "year")?.value ?? "1970";
+  const m = parts.find((p) => p.type === "month")?.value ?? "01";
+  const d = parts.find((p) => p.type === "day")?.value ?? "01";
+  return `${y}-${m}-${d}`;
+}
+
 export function normalizePlayerKey(raw: string): string {
   return asciiClean(raw)
     .toLowerCase()
@@ -543,8 +570,9 @@ export function buildNbaPropsPayload(
   request?: Request | null,
   overrides?: NbaPropsDataOverrides,
 ): NbaPropsApiPayload {
+  const now = new Date();
   const forceParam = extractForceParam(request);
-  const sleepWindowActive = isNeonSleepWindow(new Date(), forceParam);
+  const sleepWindowActive = isNeonSleepWindow(now, forceParam);
   const sleepWindowEnforced = shouldEnforceNeonSleepWindow();
 
   const summary =
@@ -552,6 +580,34 @@ export function buildNbaPropsPayload(
     readJsonSafe<RawWorkflowSummary>(
       "data/engine/nba/nba_connected_workflow_latest_summary.json",
     );
+  const slateDate = asciiClean(summary?.slate_date ?? "");
+  const currentUsSlateDate = getCurrentUsSlateDate(now);
+  if (slateDate && slateDate < currentUsSlateDate) {
+    return {
+      ok: true,
+      sport: "NBA",
+      slateDate,
+      generatedAtUtc: asciiClean(summary?.generated_at_utc ?? ""),
+      tierStatus: NBA_TIER_STATUS,
+      readinessTier: NBA_READINESS_TIER,
+      badge: NBA_SHADOW_BADGE,
+      convictionCap: NBA_CONVICTION_CAP,
+      sleepWindow: {
+        active: sleepWindowActive,
+        enforced: sleepWindowEnforced,
+        windowUtc: "08:30-12:30 UTC",
+        windowCt: "02:30-06:30 CT",
+        neonTouched: Boolean(overrides?.neonTouched),
+      },
+      counts: {
+        total: 0,
+        paperPlays: 0,
+        byMarket: {},
+      },
+      rows: [],
+    };
+  }
+
   const stage0Truth =
     overrides?.stage0Truth ??
     readJsonSafe<RawStage0Truth>("data/nba/stage0_truth_latest.json");
@@ -562,7 +618,8 @@ export function buildNbaPropsPayload(
 
   const allowlists = stage0Truth?.team_allowlists ?? {};
   const playerTeamMap = new Map<string, Set<string>>();
-  for (const [teamAbbr, players] of Object.entries(allowlists)) {
+  for (const [rawTeamAbbr, players] of Object.entries(allowlists)) {
+    const teamAbbr = normalizeNbaTeamAbbr(rawTeamAbbr);
     for (const p of players) {
       const key = normalizePlayerKey(p);
       if (!playerTeamMap.has(key)) {
@@ -577,7 +634,7 @@ export function buildNbaPropsPayload(
     if (!offer.player_name || !offer.prop_family) continue;
     const key = `${normalizePlayerKey(offer.player_name)}|${offer.prop_family.toUpperCase()}`;
     offerEnrichMap.set(key, {
-      team: offer.team,
+      team: offer.team ? normalizeNbaTeamAbbr(offer.team) : undefined,
       muScaled: offer.nba02_survival?.mu_scaled,
     });
   }
@@ -600,10 +657,10 @@ export function buildNbaPropsPayload(
   for (const d of dossiers) {
     const eff = d.stage1_26_layer_context?.l03_efficiency;
     if (d.home_team && typeof eff?.home_drtg_adj === "number") {
-      teamDefRatings.set(d.home_team, eff.home_drtg_adj);
+      teamDefRatings.set(normalizeNbaTeamAbbr(d.home_team), eff.home_drtg_adj);
     }
     if (d.away_team && typeof eff?.away_drtg_adj === "number") {
-      teamDefRatings.set(d.away_team, eff.away_drtg_adj);
+      teamDefRatings.set(normalizeNbaTeamAbbr(d.away_team), eff.away_drtg_adj);
     }
   }
   const sortedDefTeams = [...teamDefRatings.entries()].sort((a, b) => a[1] - b[1]);
@@ -616,9 +673,12 @@ export function buildNbaPropsPayload(
   const rows: NbaPropCheatsheetRow[] = [];
 
   for (const dossier of dossiers) {
-    const awayTeam = asciiClean(dossier.away_team ?? "AWY");
-    const homeTeam = asciiClean(dossier.home_team ?? "HOM");
-    const matchup = asciiClean(dossier.matchup ?? `${awayTeam}@${homeTeam}`);
+    const awayTeam = normalizeNbaTeamAbbr(dossier.away_team ?? "AWY");
+    const homeTeam = normalizeNbaTeamAbbr(dossier.home_team ?? "HOM");
+    const matchup =
+      awayTeam && homeTeam
+        ? `${awayTeam}@${homeTeam}`
+        : asciiClean(dossier.matchup ?? `${awayTeam}@${homeTeam}`);
     const kickoffUtc = dossier.kickoff_utc ?? "";
     const schedule = dossier.stage1_26_layer_context?.l01_schedule;
     const eff = dossier.stage1_26_layer_context?.l03_efficiency;
@@ -634,9 +694,9 @@ export function buildNbaPropsPayload(
       const logEntry = playerLogsMap[normPlayer];
 
       // Resolve player's team between awayTeam and homeTeam
-      let team = enrich?.team ? asciiClean(enrich.team) : "";
+      let team = enrich?.team ? normalizeNbaTeamAbbr(enrich.team) : "";
       if (team !== awayTeam && team !== homeTeam && logEntry?.team) {
-        const logTeam = asciiClean(logEntry.team).toUpperCase();
+        const logTeam = normalizeNbaTeamAbbr(logEntry.team);
         if (logTeam === awayTeam || logTeam === homeTeam) {
           team = logTeam;
         }
@@ -675,7 +735,7 @@ export function buildNbaPropsPayload(
         if (val === null) continue;
         l10GameLogs.push({
           date: asciiClean(g.game_date ?? ""),
-          opponent: asciiClean(g.opponent ?? "").toUpperCase(),
+          opponent: normalizeNbaTeamAbbr(g.opponent ?? ""),
           value: val,
           hit: isPropLineHit(val, line, side),
         });

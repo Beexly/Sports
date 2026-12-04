@@ -11,19 +11,29 @@ function formatOdds(odds: number): string {
   return odds > 0 ? `+${odds}` : `${odds}`;
 }
 
-function formatPctRate(rate: number | null): string {
-  if (rate === null || !Number.isFinite(rate)) return "--";
-  return `${Math.round(rate)}%`;
+function formatSplitRatio(hits: number | null, total: 5 | 10): string {
+  if (hits === null || !Number.isFinite(hits)) return "--";
+  const clamped = Math.min(total, Math.max(0, Math.round(hits)));
+  return `${clamped}/${total}`;
 }
 
-function HitRateBar({ label, value }: { label: string; value: number | null }): JSX.Element {
-  const clamped = value === null ? 0 : Math.min(100, Math.max(0, Math.round(value)));
+function HitRateBar({
+  label,
+  hits,
+  total,
+}: {
+  label: string;
+  hits: number | null;
+  total: 5 | 10;
+}): JSX.Element {
+  const pct =
+    hits === null ? 0 : Math.min(100, Math.max(0, Math.round((hits / total) * 100)));
   const fillClass =
-    value === null
+    hits === null
       ? "bg-[#31353F]"
-      : clamped >= 60
+      : pct >= 60
         ? "bg-[#38BDF8]"
-        : clamped >= 40
+        : pct >= 40
           ? "bg-[#8F8A82]"
           : "bg-[#FF4D2E]/70";
 
@@ -31,10 +41,10 @@ function HitRateBar({ label, value }: { label: string; value: number | null }): 
     <div className="space-y-1">
       <div className="flex items-center justify-between text-[11px] tabular-nums">
         <span className="uppercase tracking-[0.08em] text-[#8F8A82]">{label}</span>
-        <span className="font-medium text-[#EDE8E0]">{formatPctRate(value)}</span>
+        <span className="font-medium text-[#EDE8E0]">{formatSplitRatio(hits, total)}</span>
       </div>
       <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#1F232E]">
-        <div className={`h-full rounded-full ${fillClass}`} style={{ width: `${clamped}%` }} />
+        <div className={`h-full rounded-full ${fillClass}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
@@ -280,7 +290,7 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
               <tr className="border-b border-[#31353F] bg-[#171A22] text-[11px] uppercase tracking-[0.1em] text-[#8F8A82]">
                 <th className="px-4 py-3.5 font-medium">Player / Matchup</th>
                 <th className="px-4 py-3.5 font-medium">Market &amp; Line</th>
-                <th className="px-4 py-3.5 font-medium">Consensus Fair / Edge</th>
+                <th className="px-4 py-3.5 font-medium">Consensus Fair / Delta</th>
                 <th className="px-4 py-3.5 font-medium">L5 / L10 Splits</th>
                 <th className="px-4 py-3.5 font-medium">Defense &amp; Spot</th>
                 <th className="px-4 py-3.5 font-medium">Conviction</th>
@@ -289,7 +299,6 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
             <tbody className="divide-y divide-[#31353F]/70 tabular-nums">
               {filteredRows.map((row) => {
                 const safeConviction = Math.min(78, Math.max(0, Math.round(row.conviction)));
-                const edgeSign = row.edgePct >= 0 ? "+" : "";
                 const altLines = row.altLines ?? [];
                 const defaultAltIdx = Math.max(
                   0,
@@ -306,26 +315,25 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
 
                 const l5Logs = row.l5GameLogs ?? [];
                 const l10Logs = row.l10GameLogs ?? [];
-                const dynamicL5Rate =
+                const dynamicL5Hits =
                   l5Logs.length >= 5
-                    ? Math.round(
-                        (l5Logs.filter((g) => isAltHit(g.value, activeLine, row.side)).length /
-                          l5Logs.length) *
-                          100,
-                      )
-                    : isAltSelected
+                    ? l5Logs.filter((g) => isAltHit(g.value, activeLine, row.side)).length
+                    : isAltSelected || row.l5HitRate === null
                       ? null
-                      : row.l5HitRate;
-                const dynamicL10Rate =
+                      : Math.round((row.l5HitRate / 100) * 5);
+                const dynamicL10Hits =
                   l10Logs.length >= 10
-                    ? Math.round(
-                        (l10Logs.filter((g) => isAltHit(g.value, activeLine, row.side)).length /
-                          l10Logs.length) *
-                          100,
-                      )
-                    : isAltSelected
+                    ? l10Logs.filter((g) => isAltHit(g.value, activeLine, row.side)).length
+                    : isAltSelected || row.l10HitRate === null
                       ? null
-                      : row.l10HitRate;
+                      : Math.round((row.l10HitRate / 100) * 10);
+                const lineDelta =
+                  row.fairLine !== null
+                    ? row.side === "OVER"
+                      ? row.fairLine - activeLine
+                      : activeLine - row.fairLine
+                    : null;
+                const deltaSign = lineDelta !== null && lineDelta >= 0 ? "+" : "";
 
                 return (
                   <tr
@@ -396,19 +404,22 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
                       </div>
                       <div
                         className={`mt-1 text-xs font-semibold ${
-                          row.edgePct >= 3.5 ? "text-[#38BDF8]" : "text-[#C4BFB6]"
+                          lineDelta !== null && lineDelta >= 0.5
+                            ? "text-[#38BDF8]"
+                            : "text-[#C4BFB6]"
                         }`}
                       >
-                        Edge {edgeSign}
-                        {row.edgePct.toFixed(1)}%
+                        {lineDelta !== null
+                          ? `Delta ${deltaSign}${lineDelta.toFixed(1)}`
+                          : "Delta --"}
                       </div>
                       <div className="mt-1 text-[11px] text-[#8F8A82]">{row.statusLabel}</div>
                     </td>
 
                     <td className="px-4 py-4 align-top">
                       <div className="space-y-2">
-                        <HitRateBar label="L5" value={dynamicL5Rate} />
-                        <HitRateBar label="L10" value={dynamicL10Rate} />
+                        <HitRateBar label="L5" hits={dynamicL5Hits} total={5} />
+                        <HitRateBar label="L10" hits={dynamicL10Hits} total={10} />
                       </div>
                       {l5Logs.length > 0 && (
                         <L5GameLogChart

@@ -740,7 +740,8 @@ def _query_causal_lake_context(
       - tipoff_utc < tipoff_dt (on all game-level tables including continuity_2yr)
     Never selects bookmaker columns (e.g. game_spread, home_favorite).
     """
-    game_date_str = (tipoff_dt - timedelta(hours=5)).strftime("%Y-%m-%d")
+    slate_date = (tipoff_dt - timedelta(hours=5)).strftime("%Y-%m-%d")
+    game_date_str = slate_date
     as_of_iso = _utc_iso(as_of_dt)
     tipoff_iso = _utc_iso(tipoff_dt)
 
@@ -758,6 +759,7 @@ def _query_causal_lake_context(
     out: Dict[str, Any] = {
         "season_year": season_year,
         "season_label": season_label,
+        "slate_date": slate_date,
         "game_date": game_date_str,
         "home_prior_games": [],
         "away_prior_games": [],
@@ -782,13 +784,14 @@ def _query_causal_lake_context(
         # 1. Current game metadata from schedule (no odds/book cols)
         cur_rows = con.execute(
             f"""
-            SELECT game_id, away_abbreviation, home_abbreviation, venue_full_name, venue_capacity, broadcast_name, notes_headline
+            SELECT game_id, away_abbreviation, home_abbreviation, venue_full_name, venue_capacity, broadcast_name, notes_headline,
+                   COALESCE(neutral_site, FALSE) AS neutral_site
             FROM read_parquet('{sched_p.as_posix()}')
             WHERE game_date = ?
             """,
             [game_date_str],
         ).fetchall()
-        for gid, a_raw, h_raw, v_name, v_cap, bcast, notes in cur_rows:
+        for gid, a_raw, h_raw, v_name, v_cap, bcast, notes, is_neutral in cur_rows:
             if normalize_nba_team(a_raw) == away_team and normalize_nba_team(h_raw) == home_team:
                 out["current_game_meta"] = {
                     "schedule_game_id": str(gid),
@@ -796,21 +799,23 @@ def _query_causal_lake_context(
                     "venue_capacity": int(v_cap) if v_cap is not None else NBA_ARENA_METADATA.get(home_team, {}).get("capacity", 18500),
                     "broadcast_name": _ascii(str(bcast or "")),
                     "notes_headline": _ascii(str(notes or "")),
+                    "neutral_site": bool(is_neutral),
                 }
                 break
 
-        # 2. Causal prior schedule games (< tipoff_dt and <= as_of_dt)
+        # 2. Causal prior schedule games (< slate_date, < tipoff_dt and <= as_of_dt)
         sched_rows = con.execute(
             f"""
             SELECT game_id, game_date, tipoff_utc, away_abbreviation, home_abbreviation,
                    away_score, home_score, attendance, venue_capacity
             FROM read_parquet('{sched_p.as_posix()}')
             WHERE season = ?
+              AND CAST(game_date AS VARCHAR) < ?
               AND tipoff_utc < TIMESTAMPTZ '{tipoff_iso}'
               AND available_at_utc <= TIMESTAMPTZ '{as_of_iso}'
             ORDER BY tipoff_utc DESC
             """,
-            [season_year],
+            [season_year, slate_date],
         ).fetchall()
 
         home_prior: List[Dict[str, Any]] = []
@@ -864,7 +869,7 @@ def _query_causal_lake_context(
         out["team_standings"] = standings
         out["dcap_sellouts"] = dcap_sellouts
 
-        # 3. Causal team_box aggregates + opponent-adjusted ORtg/DRtg
+        # 3. Causal team_box aggregates + opponent-adjusted ORtg/DRtg (< slate_date)
         tbox_rows = con.execute(
             f"""
             SELECT game_id, game_date, team_abbreviation, opponent_team_abbreviation,
@@ -879,11 +884,12 @@ def _query_causal_lake_context(
                    TRY_CAST(turnover_points AS DOUBLE) AS tov_pts
             FROM read_parquet('{tbox_p.as_posix()}')
             WHERE season = ?
+              AND CAST(game_date AS VARCHAR) < ?
               AND tipoff_utc < TIMESTAMPTZ '{tipoff_iso}'
               AND available_at_utc <= TIMESTAMPTZ '{as_of_iso}'
             ORDER BY game_date DESC, game_id DESC
             """,
-            [season_year],
+            [season_year, slate_date],
         ).fetchall()
 
         team_aggs: Dict[str, Dict[str, float]] = {}
@@ -1184,12 +1190,13 @@ def _query_causal_lake_context(
                        TRY_CAST(plus_minus AS DOUBLE) AS pm, did_not_play
                 FROM read_parquet('{pbox_p.as_posix()}')
                 WHERE season = ?
+                  AND CAST(game_date AS VARCHAR) < ?
                   AND tipoff_utc < TIMESTAMPTZ '{tipoff_iso}'
                   AND available_at_utc <= TIMESTAMPTZ '{as_of_iso}'
                   AND did_not_play = FALSE
                 ORDER BY game_date DESC
                 """,
-                [season_year],
+                [season_year, slate_date],
             ).fetchall()
 
             p_map: Dict[Tuple[str, str], Dict[str, Any]] = {}
@@ -1245,18 +1252,19 @@ def _query_causal_lake_context(
                 b_vals = bench_pm.get(tm, [])
                 out[f"bench_net_per36_{side}"] = round(float(np.mean(b_vals)) if b_vals else -1.5, 2)
 
-            # 2-year continuity with STRICT causal tipoff_utc < tipoff_iso AND available_at_utc <= as_of_iso
+            # 2-year continuity with STRICT causal < slate_date, tipoff_utc < tipoff_iso AND available_at_utc <= as_of_iso
             cont_rows = con.execute(
                 f"""
                 SELECT season, team_abbreviation, athlete_display_name, SUM(COALESCE(minutes, 0.0)) AS tot_min
                 FROM read_parquet('{pbox_p.as_posix()}')
                 WHERE season IN (?, ?)
+                  AND CAST(game_date AS VARCHAR) < ?
                   AND tipoff_utc < TIMESTAMPTZ '{tipoff_iso}'
                   AND available_at_utc <= TIMESTAMPTZ '{as_of_iso}'
                   AND did_not_play = FALSE
                 GROUP BY 1, 2, 3
                 """,
-                [season_year - 1, season_year],
+                [season_year - 1, season_year, slate_date],
             ).fetchall()
             prev_mins: Dict[str, Dict[str, float]] = {home_team: {}, away_team: {}}
             curr_mins: Dict[str, Dict[str, float]] = {home_team: {}, away_team: {}}
@@ -1333,9 +1341,11 @@ def _query_causal_lake_context(
                            home_team_abbrev, away_team_abbrev
                     FROM read_parquet('{pbp_p.as_posix()}')
                     WHERE game_id IN ({gid_csv})
+                      AND CAST(game_date AS VARCHAR) < ?
                       AND available_at_utc <= TIMESTAMPTZ '{as_of_iso}'
                     ORDER BY game_id, game_play_number
-                    """
+                    """,
+                    [slate_date],
                 ).fetchall()
                 by_g: Dict[int, List[Tuple[int, int, int, int, int, str, str]]] = {}
                 for r in pbp_rows:
@@ -1455,15 +1465,17 @@ def _lookup_referee_crew(
     games_list: List[Mapping[str, Any]] = []
     if isinstance(ref_scorekeeper_doc.get("referee_crew_estimator"), Mapping):
         games_list = list(ref_scorekeeper_doc["referee_crew_estimator"].get("games") or [])
+    if not games_list and isinstance(ref_scorekeeper_doc.get("today_slate_summary"), list):
+        games_list = list(ref_scorekeeper_doc.get("today_slate_summary") or [])
     if not games_list:
-        duma_res = estimate_duma_referee_crew_eb(game_date=game_date, use_live_cache=True)
+        duma_res = estimate_duma_referee_crew_eb(game_date=game_date, slate_date=game_date, use_live_cache=True)
         games_list = list(duma_res.get("games") or [])
 
     for g in games_list:
         if not isinstance(g, Mapping):
             continue
         if normalize_nba_team(g.get("away_team")) == away_team and normalize_nba_team(g.get("home_team")) == home_team:
-            status = str(g.get("status", ""))
+            status = str(g.get("status") or g.get("crew_status") or "")
             chief = _ascii(str(g.get("crew_chief", "")).strip())
             ref = _ascii(str(g.get("referee", "")).strip())
             ump = _ascii(str(g.get("umpire", "")).strip())
@@ -1472,6 +1484,12 @@ def _lookup_referee_crew(
                 stub["crew_assigned"] = False
                 stub["source_label"] = "nba_referee_and_scorekeeper_eb:build_unassigned_crew_stub"
                 return stub
+            fta_mult = g.get("fta_per_48_mult") if g.get("fta_per_48_mult") is not None else g.get("crew_fta_per_48_mult", 1.0)
+            pf_mult = g.get("pf_per_48_mult") if g.get("pf_per_48_mult") is not None else g.get("crew_pf_per_48_mult", 1.0)
+            pace_drag = g.get("pace_drag") if g.get("pace_drag") is not None else g.get("crew_pace_drag", 0.0)
+            pace_delta = g.get("pace_delta_poss_per_48") if g.get("pace_delta_poss_per_48") is not None else -float(pace_drag)
+            whistle_z = g.get("whistle_z") if g.get("whistle_z") is not None else g.get("crew_whistle_z", 0.0)
+            crew_var = g.get("crew_eb_var") if g.get("crew_eb_var") is not None else 0.9256
             return {
                 "crew_assigned": True,
                 "duma_eb_status": _ascii(status),
@@ -1479,12 +1497,12 @@ def _lookup_referee_crew(
                 "referee": ref,
                 "umpire": ump,
                 "officials": [_ascii(str(x)) for x in (g.get("officials") or [chief, ref, ump]) if x],
-                "fta_per_48_mult": float(g.get("fta_per_48_mult", 1.0)),
-                "pf_per_48_mult": float(g.get("pf_per_48_mult", 1.0)),
-                "pace_drag": float(g.get("pace_drag", 0.0)),
-                "pace_delta_poss_per_48": float(g.get("pace_delta_poss_per_48", 0.0)),
-                "whistle_z": float(g.get("whistle_z", 0.0)),
-                "crew_eb_var": float(g.get("crew_eb_var", 0.9256)),
+                "fta_per_48_mult": float(fta_mult),
+                "pf_per_48_mult": float(pf_mult),
+                "pace_drag": float(pace_drag),
+                "pace_delta_poss_per_48": float(pace_delta),
+                "whistle_z": float(whistle_z),
+                "crew_eb_var": float(crew_var),
                 "n_ref_history_games_total": int(g.get("n_ref_history_games_total", 0)),
                 "allowed_targets": list(g.get("allowed_targets") or ["totals", "foul_hazard", "fta_scorer_props"]),
                 "ref_bias_side_bet_banned": bool(g.get("ref_bias_side_bet_banned", True)),
@@ -1518,11 +1536,18 @@ def _lookup_pinnacle_stage5(
 ) -> Dict[str, Any]:
     if isinstance(stage5_market_snapshot, Mapping):
         snap = dict(stage5_market_snapshot)
+        side_a = str(snap.get("side_a", "home")).strip().lower()
         if "home_ml_american" in snap and "away_ml_american" in snap:
-            dv = devig_two_way_american(float(snap["home_ml_american"]), float(snap["away_ml_american"]))
-            snap["pinnacle_ml_fair_home"] = round(float(dv["shin_prob_a"]), 6)
-            snap["pinnacle_ml_fair_away"] = round(float(dv["shin_prob_b"]), 6)
+            if side_a == "away":
+                dv = devig_two_way_american(float(snap["away_ml_american"]), float(snap["home_ml_american"]))
+                snap["pinnacle_ml_fair_away"] = round(float(dv["shin_prob_a"]), 6)
+                snap["pinnacle_ml_fair_home"] = round(float(dv["shin_prob_b"]), 6)
+            else:
+                dv = devig_two_way_american(float(snap["home_ml_american"]), float(snap["away_ml_american"]))
+                snap["pinnacle_ml_fair_home"] = round(float(dv["shin_prob_a"]), 6)
+                snap["pinnacle_ml_fair_away"] = round(float(dv["shin_prob_b"]), 6)
             snap["ml_overround"] = round(float(dv["overround"]), 6)
+        snap["side_a"] = side_a
         snap["posted"] = bool(snap.get("posted", True))
         return _ascii(snap)
 
@@ -1542,26 +1567,44 @@ def _lookup_pinnacle_stage5(
                 "posted": True,
                 "source": "pinnacle_arcadia_487",
                 "fetched_at_utc": _ascii(str(payload.get("fetched_at_utc", ""))),
+                "side_a": "home",
             }
             for m in matched:
                 mtype = str(m.get("market_type", ""))
+                m_side_a = str(m.get("side_a", "home" if mtype in ("moneyline", "spread") else "over")).strip().lower()
                 if mtype == "moneyline":
                     dv = devig_two_way_american(float(m["price_a"]), float(m["price_b"]))
-                    out["pinnacle_ml_home_american"] = int(m["price_a"])
-                    out["pinnacle_ml_away_american"] = int(m["price_b"])
-                    out["pinnacle_ml_fair_home"] = round(float(dv["shin_prob_a"]), 6)
-                    out["pinnacle_ml_fair_away"] = round(float(dv["shin_prob_b"]), 6)
+                    out["side_a"] = m_side_a
+                    if m_side_a == "away":
+                        out["pinnacle_ml_away_american"] = int(m["price_a"])
+                        out["pinnacle_ml_home_american"] = int(m["price_b"])
+                        out["pinnacle_ml_fair_away"] = round(float(dv["shin_prob_a"]), 6)
+                        out["pinnacle_ml_fair_home"] = round(float(dv["shin_prob_b"]), 6)
+                    else:
+                        out["pinnacle_ml_home_american"] = int(m["price_a"])
+                        out["pinnacle_ml_away_american"] = int(m["price_b"])
+                        out["pinnacle_ml_fair_home"] = round(float(dv["shin_prob_a"]), 6)
+                        out["pinnacle_ml_fair_away"] = round(float(dv["shin_prob_b"]), 6)
                     out["ml_overround"] = round(float(dv["overround"]), 6)
                 elif mtype == "spread":
                     dv = devig_two_way_american(float(m["price_a"]), float(m["price_b"]))
-                    out["pinnacle_spread_home"] = float(m["points_a"])
-                    out["pinnacle_spread_fair_home"] = round(float(dv["shin_prob_a"]), 6)
-                    out["pinnacle_spread_fair_away"] = round(float(dv["shin_prob_b"]), 6)
+                    if m_side_a == "away":
+                        out["pinnacle_spread_home"] = -float(m["points_a"])
+                        out["pinnacle_spread_fair_away"] = round(float(dv["shin_prob_a"]), 6)
+                        out["pinnacle_spread_fair_home"] = round(float(dv["shin_prob_b"]), 6)
+                    else:
+                        out["pinnacle_spread_home"] = float(m["points_a"])
+                        out["pinnacle_spread_fair_home"] = round(float(dv["shin_prob_a"]), 6)
+                        out["pinnacle_spread_fair_away"] = round(float(dv["shin_prob_b"]), 6)
                 elif mtype == "total":
                     dv = devig_two_way_american(float(m["price_a"]), float(m["price_b"]))
                     out["pinnacle_total_line"] = float(m["points_a"])
-                    out["pinnacle_total_fair_over"] = round(float(dv["shin_prob_a"]), 6)
-                    out["pinnacle_total_fair_under"] = round(float(dv["shin_prob_b"]), 6)
+                    if m_side_a == "under":
+                        out["pinnacle_total_fair_under"] = round(float(dv["shin_prob_a"]), 6)
+                        out["pinnacle_total_fair_over"] = round(float(dv["shin_prob_b"]), 6)
+                    else:
+                        out["pinnacle_total_fair_over"] = round(float(dv["shin_prob_a"]), 6)
+                        out["pinnacle_total_fair_under"] = round(float(dv["shin_prob_b"]), 6)
             return _ascii(out)
     return {"posted": False}
 
@@ -1812,8 +1855,9 @@ def build_nba_26_layer_context_packet(
     eb_hfa = hfa_mod.get("empirical_bayes_hfa", {})
     team_eb_map = eb_hfa.get("team_empirical_bayes_hfa", {})
     home_eb_entry = team_eb_map.get(home, {})
-    league_shrunk_hfa = float(hfa_mod.get("implied_single_venue_hfa") or 1.6359)
-    home_eb_hfa_pts = float(home_eb_entry.get("empirical_bayes_hfa_pts") or league_shrunk_hfa)
+    neutral_site = bool(ctx_dict.get("neutral_site", lake.get("current_game_meta", {}).get("neutral_site", False)))
+    league_shrunk_hfa = 0.0 if neutral_site else float(hfa_mod.get("implied_single_venue_hfa") or 1.6359)
+    home_eb_hfa_pts = 0.0 if neutral_site else float(home_eb_entry.get("empirical_bayes_hfa_pts") or league_shrunk_hfa)
     pair_sample_n = int(hfa_mod.get("pair_sample_n") or 1185)
 
     pbp_h = lake["pbp_trajectory"].get("home") or {"sample_games": 0, "avg_peak_deficit_pts": 0.0, "max_peak_deficit_pts": 0, "avg_time_of_first_lead_game_frac": 0.5}
@@ -1826,6 +1870,7 @@ def build_nba_26_layer_context_packet(
         gid,
         as_of_iso,
         signals={
+            "neutral_site": neutral_site,
             "kvam_sokol_shrunk_single_venue_hfa_pts": round(league_shrunk_hfa, 4),
             "home_team_empirical_bayes_hfa_pts": round(home_eb_hfa_pts, 4),
             "paired_margin_hfa_se_pts": float(hfa_mod.get("paired_margin_hfa_se_pts") or 0.2825),
@@ -1985,9 +2030,11 @@ def build_nba_26_layer_context_packet(
             "honest_empty": str(ref_info.get("honest_empty") or HONEST_EMPTY_UNASSIGNED_CREW),
             "fta_per_48_mult": float(ref_info.get("fta_per_48_mult", 1.0)),
             "pf_per_48_mult": float(ref_info.get("pf_per_48_mult", 1.0)),
+            "pace_drag": float(ref_info.get("pace_drag", 0.0)),
             "pace_delta_poss_per_48": float(ref_info.get("pace_delta_poss_per_48", 0.0)),
             "whistle_z": float(ref_info.get("whistle_z", 0.0)),
             "crew_eb_var": float(ref_info.get("crew_eb_var", 0.9256)),
+            "n_ref_history_games_total": int(ref_info.get("n_ref_history_games_total", 0)),
             "allowed_targets": ["totals", "foul_hazard", "fta_scorer_props"],
             "side_bet_ref_bias_applied": False,
             "trap_blocker_12_enforced": True,
@@ -2197,10 +2244,33 @@ def build_nba_26_layer_context_packet(
     dwight_shift = compute_dwight_effect_rim_shift(home_5zone, rim_protector_in=(len(out_away) == 0))
     sec3_nessis = spatial_receipt.get("section_3_nessis_zone_rebounding") or {}
     lake_oob_sink = float(sec3_nessis.get("lake_team_oob_drb_sink_prob", 0.045))
+    def _nessis_lineup(plist: Sequence[Mapping[str, Any]], is_def: bool) -> List[Dict[str, Any]]:
+        res = []
+        for idx in range(5):
+            if idx < len(plist):
+                p = plist[idx]
+                drb_pct = float(p.get("def_fg_reb_pct", 0.14))
+                orb_pct = float(p.get("off_fg_reb_pct", 0.04))
+                pid = str(p.get("player_id", f"p{idx+1}"))
+                pname = str(p.get("name", f"Player_{idx+1}"))
+            else:
+                drb_pct, orb_pct = 0.14, 0.04
+                pid, pname = f"p{idx+1}", f"Player_{idx+1}"
+            res.append(
+                {
+                    "player_id": pid,
+                    "player_name": pname,
+                    "beta_d": round(0.40 * (drb_pct - 0.14), 6) if is_def else 0.0,
+                    "beta_o": round(0.45 * (orb_pct - 0.04), 6) if not is_def else 0.0,
+                    "deferred_drb_lift": 0.0,
+                }
+            )
+        return res
+
     nessis_rim = compute_nessis_zone_rebound_probs(
         "AtRim",
-        [{"drb_skill": float(p.get("def_fg_reb_pct", 0.14))} for p in lake["pbpstats_players"].get("home", [])[:5]] or [{"drb_skill": 0.14}] * 5,
-        [{"orb_skill": float(p.get("off_fg_reb_pct", 0.04))} for p in lake["pbpstats_players"].get("away", [])[:5]] or [{"orb_skill": 0.04}] * 5,
+        _nessis_lineup(lake["pbpstats_players"].get("home", [])[:5], is_def=True),
+        _nessis_lineup(lake["pbpstats_players"].get("away", [])[:5], is_def=False),
         team_or_oob_sink_prob=lake_oob_sink,
     )
 
@@ -2314,14 +2384,19 @@ def build_nba_26_layer_context_packet(
     # ------------------------------------------------------------------
     # L16: Coach-Player Trust & Closing-5 (Bunker Pub 8 validated label check)
     # ------------------------------------------------------------------
-    def _closing5(plist: Sequence[Mapping[str, Any]], scratched_names: set[str]) -> List[Dict[str, Any]]:
+    def _closing5(
+        plist: Sequence[Mapping[str, Any]],
+        scratched_names: set[str],
+        coach_foul_prof: Mapping[str, Any],
+    ) -> List[Dict[str, Any]]:
         res = []
         active = [p for p in plist if p["norm_name"] not in scratched_names]
+        hook_rate = float(coach_foul_prof.get("low_foul_star_hook_rate", 0.12))
         for idx, p in enumerate(active[:6]):
             mpg = p["minutes_total"] / max(1, p["gp"])
             c5_prob = round(max(0.15, min(0.96, 0.25 + 0.021 * mpg - 0.05 * idx)), 3)
             fouls_p36 = (p["fouls_total"] * 36.0) / max(1.0, p["minutes_total"])
-            short_leash = round(min(0.45, max(0.04, 0.03 * fouls_p36)), 3)
+            short_leash = round(min(0.45, max(0.04, 0.03 * fouls_p36 * (0.85 + 1.25 * hook_rate))), 3)
             res.append({"player": p["name"], "q4_closing5_prob": c5_prob, "short_leash_pull_prob": short_leash})
         return res
 
@@ -2332,13 +2407,17 @@ def build_nba_26_layer_context_packet(
         gid,
         as_of_iso,
         signals={
-            "home_closing5_candidates": _closing5(h_boxes, scratched_set),
-            "away_closing5_candidates": _closing5(a_boxes, scratched_set),
+            "home_closing5_candidates": _closing5(h_boxes, scratched_set, h_foul_prof),
+            "away_closing5_candidates": _closing5(a_boxes, scratched_set, a_foul_prof),
+            "home_low_foul_star_hook_rate": float(h_foul_prof.get("low_foul_star_hook_rate", 0.12)),
+            "away_low_foul_star_hook_rate": float(a_foul_prof.get("low_foul_star_hook_rate", 0.12)),
+            "home_over_sits_low_foul_stars": bool(h_foul_prof.get("over_sits_low_foul_stars", False)),
+            "away_over_sits_low_foul_stars": bool(a_foul_prof.get("over_sits_low_foul_stars", False)),
             "bunker_pub8_label_validated": True,
             "bunker_pub8_check_status": "VALIDATED_NO_UNVERIFIED_COACH_TRUST_LABELS",
         },
         confidence=0.83,
-        sources=["lake/player_box.parquet", "nba_equation_and_prior_registry:NBA-ARXIV-EQ-005"],
+        sources=["lake/player_box.parquet", coach_src, "nba_equation_and_prior_registry:NBA-ARXIV-EQ-005"],
         equations_executed=6,
         entities_resolved=entities_both,
     )
@@ -2364,11 +2443,24 @@ def build_nba_26_layer_context_packet(
     assert_no_raw_opp_3pt_pct_features(h_zones)
     assert_no_raw_opp_3pt_pct_features(a_zones)
 
+    def _base_3pa(ps: Mapping[str, Any]) -> float:
+        gp_tm = max(1.0, float(ps.get("GamesPlayed") or 1.0))
+        tot_3pa = float(ps.get("Corner3FGA") or 0.0) + float(ps.get("Arc3FGA") or 0.0)
+        return round(tot_3pa / gp_tm, 2) if tot_3pa > 0.0 else 34.0
+
     rb_3pt_home = predict_rao_blackwellized_3pt_defense(
         shooter_corner3_acc=float(ps_home.get("Corner3Accuracy") or 0.388),
         shooter_arc3_acc=float(ps_home.get("Arc3Accuracy") or 0.352),
         shooter_corner3_share=float(ps_home.get("Corner3Frequency") or 0.11) / max(0.05, float(ps_home.get("Corner3Frequency") or 0.11) + float(ps_home.get("Arc3Frequency") or 0.29)),
-        base_3pa=34.0,
+        base_3pa=_base_3pa(ps_home),
+        contest_freq=0.62,
+        ndd_ft=5.1,
+    )
+    rb_3pt_away = predict_rao_blackwellized_3pt_defense(
+        shooter_corner3_acc=float(ps_away.get("Corner3Accuracy") or 0.388),
+        shooter_arc3_acc=float(ps_away.get("Arc3Accuracy") or 0.352),
+        shooter_corner3_share=float(ps_away.get("Corner3Frequency") or 0.11) / max(0.05, float(ps_away.get("Corner3Frequency") or 0.11) + float(ps_away.get("Arc3Frequency") or 0.29)),
+        base_3pa=_base_3pa(ps_away),
         contest_freq=0.62,
         ndd_ft=5.1,
     )
@@ -2383,6 +2475,8 @@ def build_nba_26_layer_context_packet(
             "away_5zone_shot_diet": a_zones,
             "rao_blackwell_home_expected_3p_pct": float(rb_3pt_home["expected_3p_pct"]),
             "rao_blackwell_home_expected_3pt_pts": float(rb_3pt_home["expected_3pt_pts"]),
+            "rao_blackwell_away_expected_3p_pct": float(rb_3pt_away["expected_3p_pct"]),
+            "rao_blackwell_away_expected_3pt_pts": float(rb_3pt_away["expected_3pt_pts"]),
             "raw_opp_3pt_pct_banned": True,
             "uses_3pa_freq_and_shot_quality_instead_of_raw_3p_pct": True,
             "lgcp_min_fga_sample_threshold": 400,
@@ -2401,19 +2495,42 @@ def build_nba_26_layer_context_packet(
     tb14_shrink = round(max(0.25, min(0.85, 0.85 - 0.02 * avg_gp)), 3) if is_w1_10 else 0.25
 
     h_active_top5 = [p for p in lake["pbpstats_players"].get("home", []) if p["norm_name"] not in scratched_set][:5]
-    rapm_map = {
-        p["player_id"]: {"net_rapm": float(p.get("on_off_rtg", 112.0)) - float(p.get("on_def_rtg", 112.0)), "off_rapm": float(p.get("on_off_rtg", 112.0)) - 112.0, "def_rapm": 112.0 - float(p.get("on_def_rtg", 112.0))}
+    a_active_top5 = [p for p in lake["pbpstats_players"].get("away", []) if p["norm_name"] not in scratched_set][:5]
+    rapm_map_home = {
+        p["player_id"]: {
+            "eb_orapm": float(p.get("on_off_rtg", 112.0)) - 112.0,
+            "eb_drapm_saved": 112.0 - float(p.get("on_def_rtg", 112.0)),
+            "net_rapm": float(p.get("on_off_rtg", 112.0)) - float(p.get("on_def_rtg", 112.0)),
+        }
         for p in h_active_top5
+    }
+    rapm_map_away = {
+        p["player_id"]: {
+            "eb_orapm": float(p.get("on_off_rtg", 112.0)) - 112.0,
+            "eb_drapm_saved": 112.0 - float(p.get("on_def_rtg", 112.0)),
+            "net_rapm": float(p.get("on_off_rtg", 112.0)) - float(p.get("on_def_rtg", 112.0)),
+        }
+        for p in a_active_top5
     }
     lrapm_eval = (
         evaluate_lrapm_lineup(
             [p["player_id"] for p in h_active_top5],
-            rapm_map,
+            rapm_map_home,
             lineup_possessions=25.0,
             min_poss_for_synergy=30,
         )
         if len(h_active_top5) == 5
-        else {"nonlinear_synergy_active": False, "min_poss_for_synergy": 30}
+        else {"nonlinear_synergy_active": False, "min_poss_for_synergy": 30, "final_lineup_net_rating": 0.0}
+    )
+    lrapm_eval_away = (
+        evaluate_lrapm_lineup(
+            [p["player_id"] for p in a_active_top5],
+            rapm_map_away,
+            lineup_possessions=25.0,
+            min_poss_for_synergy=30,
+        )
+        if len(a_active_top5) == 5
+        else {"nonlinear_synergy_active": False, "min_poss_for_synergy": 30, "final_lineup_net_rating": 0.0}
     )
 
     layers["L18_nba_lineup_synergy_and_continuity"] = _make_layer(
@@ -2430,6 +2547,8 @@ def build_nba_26_layer_context_packet(
             "lineup_synergy_below_30_poss_linear_fallback": not bool(lrapm_eval.get("nonlinear_synergy_active", False)),
             "home_lrapm_lineup_prior": h_lrapm,
             "away_lrapm_lineup_prior": a_lrapm,
+            "home_lrapm_lineup_net_rating": float(lrapm_eval.get("final_lineup_net_rating", 0.0)),
+            "away_lrapm_lineup_net_rating": float(lrapm_eval_away.get("final_lineup_net_rating", 0.0)),
         },
         confidence=0.86,
         sources=["lake/player_box.parquet", "nba_spatial_lrapm_and_sinkhorn:evaluate_lrapm_lineup", "nba_paired_hfa_2024_2026.json"],
@@ -2485,7 +2604,7 @@ def build_nba_26_layer_context_packet(
                     "player_id": pid,
                     "player_name": p["name"],
                     "MIN": max(1.0, mpg_v),
-                    "USG": max(0.05, float(p.get("usage_pct", 15.0)) / 100.0),
+                    "USG": max(5.0, float(p.get("usage_pct", 15.0))),
                     "FGA_AtRim": float(p.get("fga_at_rim_pg", 2.0)),
                     "FGA_ShortMid": float(p.get("fga_short_mid_pg", 1.0)),
                     "FGA_LongMid": float(p.get("fga_long_mid_pg", 0.8)),
@@ -2493,7 +2612,7 @@ def build_nba_26_layer_context_packet(
                     "FGA_Arc3": float(p.get("fga_arc3_pg", 2.0)),
                     "PotAST": max(0.2, float(p.get("assists", 0.0)) * 1.8 / gp_v),
                     "RebChances": max(0.5, float(p.get("reb_chances_pg", 3.0))),
-                    "TS_pct": float(p.get("ts_pct", 0.56)),
+                    "TsPct": float(p.get("ts_pct", 0.56)),
                     "unassisted_fga_share": float(p.get("unassisted_fga_share", 0.45)),
                 }
             )
@@ -2684,39 +2803,41 @@ def build_nba_26_layer_context_packet(
     )
 
     # ------------------------------------------------------------------
-    # L25: 80-Rules & Orthogonalized Interaction Tensor (wired to evaluate_nba_80_rules)
+    # L25: 80-Rules & Orthogonalized Interaction Tensor (two-sided: home & away)
     # ------------------------------------------------------------------
     b2b_flag = 1.0 if (home_sched["is_b2b"] or away_sched["is_b2b"]) else 0.0
     alt_flag = 1.0 if elev_ft >= 4000 else 0.0
     high_whistle = 1.0 if float(l07_signals.get("whistle_z", 0.0)) > 0.25 else 0.0
-    vac_total = float(sink_home.get("vacated_usg_share", 0.0)) + float(sink_away.get("vacated_usg_share", 0.0))
+    vac_home = float(sink_home.get("vacated_usg_share", 0.0)) / 100.0
+    vac_away = float(sink_away.get("vacated_usg_share", 0.0)) / 100.0
+    vac_total = vac_home + vac_away
     star_out_flag = 1.0 if vac_total >= 0.18 else 0.0
 
     inter_b2b_alt_blowout = round(b2b_flag * (0.35 + 0.65 * alt_flag) * blowout_prob, 4)
     inter_foul_big_whistle = round(high_whistle * 0.42, 4)
     inter_star_drop_xa = round(star_out_flag * 0.54 * 0.35, 4)
 
-    rules_eval = evaluate_nba_80_rules(
-        {
-            "strategy": "sniper_selective",
-            "ece_bins_nonempty_pct": 0.90,
-            "selection_metric": "ece_20bin",
-            "has_two_sided_sharp_line": True,
-            "garch_normalized_by_exposure": True,
-            "garch_ranked_by_unconditional_variance": False,
-            "uses_raw_opp_3p_pct": False,
-            "includes_team_oob_reb_sink": True,
-            "assist_hold_sec": 1.1,
-            "vacated_usage_delta": vac_total,
-            "synergy_possessions": 25.0,
-            "home_b2b": home_sched["is_b2b"],
-            "away_b2b": away_sched["is_b2b"],
-            "home_3in4": home_sched["is_3_in_4"],
-            "away_3in4": away_sched["is_3_in_4"],
-            "home_scorekeeper_bias": beta_g_ast,
-            "away_scorekeeper_bias": beta_b_ast,
-        }
-    )
+    base_80_ctx = {
+        "strategy": "sniper_selective",
+        "ece_bins_nonempty_pct": 0.90,
+        "selection_metric": "ece_20bin",
+        "has_two_sided_sharp_line": True,
+        "garch_normalized_by_exposure": True,
+        "garch_ranked_by_unconditional_variance": True,
+        "uses_raw_opp_3p_pct": False,
+        "includes_team_oob_reb_sink": True,
+        "assist_hold_sec": 1.1,
+        "synergy_possessions": 25.0,
+        "home_b2b": home_sched["is_b2b"],
+        "away_b2b": away_sched["is_b2b"],
+        "home_3in4": home_sched["is_3_in_4"],
+        "away_3in4": away_sched["is_3_in_4"],
+        "home_scorekeeper_bias": beta_g_ast + beta_b_ast,
+        "away_scorekeeper_bias": beta_g_ast,
+    }
+    home_rules_eval = evaluate_nba_80_rules({**base_80_ctx, "side": "home", "vacated_usage_delta": vac_home, "min_team_gp": int(home_sched["games_played_prior"])})
+    away_rules_eval = evaluate_nba_80_rules({**base_80_ctx, "side": "away", "vacated_usage_delta": vac_away, "min_team_gp": int(away_sched["games_played_prior"])})
+    rules_eval = evaluate_nba_80_rules({**base_80_ctx, "vacated_usage_delta": vac_total})
 
     layers["L25_nba_80_rules_interactions_and_treecomp"] = _make_layer(
         25,
@@ -2734,6 +2855,13 @@ def build_nba_26_layer_context_packet(
             "rules_80_triggered_count": int(rules_eval.get("triggered_count", 0)),
             "rules_80_triggered_ids": list(rules_eval.get("triggered_rule_ids", []))[:12],
             "rules_80_net_firewall_adjustment": float(rules_eval.get("net_firewall_adjustment", 0.0)),
+            "home_vacated_usage_delta": round(vac_home, 4),
+            "away_vacated_usage_delta": round(vac_away, 4),
+            "home_rules_80_triggered_count": int(home_rules_eval.get("triggered_count", 0)),
+            "away_rules_80_triggered_count": int(away_rules_eval.get("triggered_count", 0)),
+            "home_rules_80_net_firewall_adjustment": float(home_rules_eval.get("net_firewall_adjustment", 0.0)),
+            "away_rules_80_net_firewall_adjustment": float(away_rules_eval.get("net_firewall_adjustment", 0.0)),
+            "two_sided_l25_wired": True,
             "treecomp_orthogonalized": True,
             "james_stein_shrinkage_applied": True,
         },
@@ -2764,14 +2892,20 @@ def build_nba_26_layer_context_packet(
         eff_weight = round(max(0.0, min(0.08, float(market_weight))), 4)
         pin = _lookup_pinnacle_stage5(away, home, stage5_market_snapshot=stage5_market_snapshot)
         if pin.get("posted"):
+            side_a = str(pin.get("side_a", "home")).strip().lower()
+            fair_home = float(pin.get("pinnacle_ml_fair_home", 0.5))
+            fair_away = float(pin.get("pinnacle_ml_fair_away", 0.5))
+            side_a_anchor = fair_away if side_a == "away" else fair_home
             l26_signals = {
                 "stage5_only": True,
                 "pure_coach_first": False,
                 "market_weight": eff_weight,
                 "market_weight_cap": 0.08,
                 "pinnacle_487_posted": True,
-                "pinnacle_ml_fair_home": float(pin.get("pinnacle_ml_fair_home", 0.5)),
-                "pinnacle_ml_fair_away": float(pin.get("pinnacle_ml_fair_away", 0.5)),
+                "side_a": side_a,
+                "market_consensus_anchor_side_a": round(side_a_anchor, 6),
+                "pinnacle_ml_fair_home": fair_home,
+                "pinnacle_ml_fair_away": fair_away,
                 "pinnacle_spread_home": float(pin.get("pinnacle_spread_home", 0.0)),
                 "pinnacle_total_line": float(pin.get("pinnacle_total_line", 220.0)),
                 "pinnacle_ml_overround": float(pin.get("ml_overround", 0.025)),

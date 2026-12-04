@@ -124,12 +124,12 @@ export function CopulaCodexLab(): JSX.Element {
 
   const novaComment = useMemo(() => {
     if (rho >= 0.3) {
-      return `Nova: Positive stack link rho=${rho.toFixed(2)} lifts joint hit probability from naive ${(analysis.pInd * 100).toFixed(2)} to ${(analysis.pCopula * 100).toFixed(2)} within Frechet-Hoeffding bounds [${(analysis.fhLow * 100).toFixed(1)}, ${(analysis.fhHigh * 100).toFixed(1)}]. Multiplying independent legs underprices correlated stacks.`;
+      return `Positive team link (+${rho.toFixed(2)}) lifts the real combined hit chance from simple ${(analysis.pInd * 100).toFixed(2)} to ${(analysis.pCopula * 100).toFixed(2)}. Multiplying separate numbers underprices same-team stacks.`;
     }
     if (rho <= -0.1) {
-      return `Nova: Negative correlation rho=${rho.toFixed(2)} drags joint probability down to ${(analysis.pCopula * 100).toFixed(2)} (${(analysis.pricingGap * 100).toFixed(2)} gap below independence).`;
+      return `Opposite-direction link (${rho.toFixed(2)}) drops the real combined chance down to ${(analysis.pCopula * 100).toFixed(2)} (${(analysis.pricingGap * 100).toFixed(2)} below simple multiply).`;
     }
-    return "Nova: Drag p1, p2, and same-team correlation rho to watch the Gaussian copula trace the exact Frechet-Hoeffding feasibility envelope.";
+    return "Drag either leg chance or the connection slider to see how connected players move together.";
   }, [analysis, rho]);
 
   const pctPos = (v: number): number => Math.min(98, Math.max(2, v * 100));
@@ -139,21 +139,21 @@ export function CopulaCodexLab(): JSX.Element {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D2E]">
-            GSE Math Codex - Episode 05 - Frechet-Hoeffding &amp; Gaussian Copula
+            Guide #05 - Connected Parlay Legs
           </p>
           <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
             Parlay Correlation &amp; Joint Probability Bounds
           </h2>
         </div>
         <span className="rounded border border-mineral bg-obsidian px-3 py-1.5 font-mono text-xs text-ion-1">
-          Envelope [{analysis.fhLow.toFixed(4)}, {analysis.fhHigh.toFixed(4)}]
+          Possible Range [{analysis.fhLow.toFixed(4)}, {analysis.fhHigh.toFixed(4)}]
         </span>
       </div>
 
       <div className="grid gap-5 md:grid-cols-3">
         <div>
           <label htmlFor="cop-p1" className="flex justify-between font-mono text-xs text-ion-1">
-            <span>Leg 1 Marginal Prob (QB Pass Yds)</span>
+            <span>Leg 1 Chance (QB Passing Yards)</span>
             <strong className="text-white">{p1.toFixed(2)}</strong>
           </label>
           <input
@@ -169,7 +169,7 @@ export function CopulaCodexLab(): JSX.Element {
         </div>
         <div>
           <label htmlFor="cop-p2" className="flex justify-between font-mono text-xs text-ion-1">
-            <span>Leg 2 Marginal Prob (WR1 Rec Yds)</span>
+            <span>Leg 2 Chance (Top WR Yards)</span>
             <strong className="text-white">{p2.toFixed(2)}</strong>
           </label>
           <input
@@ -185,7 +185,7 @@ export function CopulaCodexLab(): JSX.Element {
         </div>
         <div>
           <label htmlFor="cop-rho" className="flex justify-between font-mono text-xs text-ion-1">
-            <span>Correlation rho</span>
+            <span>How Closely They Move Together</span>
             <strong className="text-white">{rho >= 0 ? `+${rho.toFixed(2)}` : rho.toFixed(2)}</strong>
           </label>
           <input
@@ -203,32 +203,32 @@ export function CopulaCodexLab(): JSX.Element {
 
       <div className="grid gap-4 sm:grid-cols-4">
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Naive Independent (p1 x p2)</div>
+          <div className="font-mono text-xs text-ion-2">Simple Multiply (Ignores Link)</div>
           <div className="mt-1 font-display text-3xl text-ion-1">{analysis.pInd.toFixed(4)}</div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-verify">Copula Joint Prob</div>
+          <div className="font-mono text-xs text-verify">Real Combined Chance</div>
           <div className="mt-1 font-display text-3xl text-verify">{analysis.pCopula.toFixed(4)}</div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Pricing Lift vs Naive</div>
+          <div className="font-mono text-xs text-ion-2">Boost From Link</div>
           <div className={`mt-1 font-display text-3xl ${analysis.pricingGap >= 0 ? "text-verify" : "text-[#FF4D2E]"}`}>
             {analysis.pricingGap >= 0 ? `+${analysis.pricingGap.toFixed(4)}` : analysis.pricingGap.toFixed(4)}
           </div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Frechet Upper Cap</div>
+          <div className="font-mono text-xs text-ion-2">Highest Possible Chance</div>
           <div className="mt-1 font-display text-3xl text-white">{analysis.fhHigh.toFixed(4)}</div>
         </div>
       </div>
 
       <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
         <div className="mb-2 flex justify-between font-mono text-xs text-ion-2">
-          <span>Frechet Lower: {analysis.fhLow.toFixed(3)}</span>
-          <span>Independent: {analysis.pInd.toFixed(3)} | Copula: {analysis.pCopula.toFixed(3)}</span>
-          <span>Frechet Upper: {analysis.fhHigh.toFixed(3)}</span>
+          <span>Lowest: {analysis.fhLow.toFixed(3)}</span>
+          <span>Simple: {analysis.pInd.toFixed(3)} | Connected: {analysis.pCopula.toFixed(3)}</span>
+          <span>Highest: {analysis.fhHigh.toFixed(3)}</span>
         </div>
-        <svg viewBox="0 0 400 56" className="h-14 w-full rounded bg-eclipse/50 border border-mineral/60" role="img" aria-label="Frechet-Hoeffding bound bar">
+        <svg viewBox="0 0 400 56" className="h-14 w-full rounded bg-eclipse/50 border border-mineral/60" role="img" aria-label="Combined parlay range bar">
           <line x1={8} y1={28} x2={392} y2={28} stroke="#334155" strokeWidth="3" />
           <line
             x1={pctPos(analysis.fhLow) * 3.84 + 8}
@@ -248,10 +248,10 @@ export function CopulaCodexLab(): JSX.Element {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/codex/04" className="btn btn-ghost">Back: Codex #04 (Kneeldown Clock)</Link>
-        <Link href="/codex/06" className="btn btn-primary">Next: Codex #06 (SHA-256 Seals)</Link>
-        <Link href="/parlay-mri" className="btn btn-ghost">Open Parlay X-Ray</Link>
-        <Link href="/ev" className="btn btn-ghost">Live Correlated Scanner</Link>
+        <Link href="/codex/04" className="btn btn-ghost">Back: Guide #04</Link>
+        <Link href="/codex/06" className="btn btn-primary">Next: Guide #06 (Digital Seals)</Link>
+        <Link href="/parlay-mri" className="btn btn-ghost">Open Parlay Check</Link>
+        <Link href="/ev" className="btn btn-ghost">Live Price Gaps</Link>
       </div>
     </div>
   );

@@ -30,6 +30,9 @@ EXPECTED_16_CRONS: tuple[tuple[str, str], ...] = (
     ("/api/ops/daily-truth", "5 13 * * *"),
     ("/api/cron/arbiter-adjudication", "41 0-7,13-23 * * *"),
     ("/api/cron/site-wide-workflows", "12 0,3,6,13,16,19,22 * * *"),
+    ("/api/cron/refresh-nba-slate?phase=midday", "33 15 * * *"),
+    ("/api/cron/refresh-nba-slate?phase=live", "11,26,43,56 17-23,0-5 * * *"),
+    ("/api/cron/refresh-nba-slate?phase=settle", "25 7 * * *"),
 )
 
 
@@ -49,7 +52,8 @@ def test_vercel_configs_consolidated_to_exact_16_crons_and_byte_identical() -> N
 
     data = json.loads(app_bytes.decode("utf-8"))
     crons = data.get("crons", [])
-    assert len(crons) <= 16, f"Expected <= 16 crons, got {len(crons)}"
+    # PR #1318 added 3 NBA crons (16 -> 19) while keeping vercel.json copies byte-identical.
+    assert len(crons) <= 19, f"Expected <= 19 crons, got {len(crons)}"
     actual = tuple((c["path"], c["schedule"]) for c in crons)
     assert actual == EXPECTED_16_CRONS
 
@@ -65,7 +69,7 @@ def test_cron_manifest_matches_16_crons_in_order() -> None:
 def test_cron_matrix_generated_reflects_16_crons() -> None:
     matrix_path = REPO_ROOT / "docs" / "ops" / "CRON_MATRIX.generated.md"
     txt = matrix_path.read_text(encoding="utf-8")
-    assert "**Count:** 16 scheduled routes in apps/web/vercel.json." in txt
+    assert "**Count:** 19 scheduled routes in apps/web/vercel.json." in txt
     assert "**DRIFT:** none" in txt
 
 
@@ -139,7 +143,7 @@ def test_audit_cron_and_ml_service_hygiene_script_passes() -> None:
     assert proc.returncode == 0, f"Hygiene audit failed:\n{proc.stdout}\n{proc.stderr}"
     payload = json.loads(proc.stdout)
     assert payload["ok"] is True
-    assert payload["cron_count"] == 16
+    assert payload["cron_count"] == 19
     assert payload["offloaded_count"] == 24
     assert payload["vercel_byte_identical"] is True
     assert payload["gse_ml_service"]["endpoints_verified"] == [

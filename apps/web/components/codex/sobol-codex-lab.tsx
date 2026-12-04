@@ -70,9 +70,9 @@ export function SobolCodexLab(): JSX.Element {
 
   const novaLine = useMemo(() => {
     if (data.emptySobol === 0 && data.emptyPrng > 0) {
-      return `Nova: At ${samples} draws, pseudo-random still leaves ${data.emptyPrng} of 16 game states completely blank. Sobol covers every bucket without clumping.`;
+      return `At ${samples} checks, random guesses still leave ${data.emptyPrng} of 16 game zones completely unchecked. The even grid hits every single zone.`;
     }
-    return `Nova: Drag samples from 32 to 256. Standard RNG wastes iterations stacking dots on top of each other while ignoring tail injury regimes.`;
+    return "Drag the slider from 32 to 256. Normal random guesses stack dots in the middle and miss surprise outcomes.";
   }, [samples, data.emptySobol, data.emptyPrng]);
 
   return (
@@ -80,16 +80,16 @@ export function SobolCodexLab(): JSX.Element {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D2E]">
-            GSE Math Codex - Episode 02 - Low-Discrepancy RQMC
+            Guide #02 - Even Testing
           </p>
           <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
-            Pseudo-Random Clumping vs Sobol Space-Filling
+            Clumpy Random Guesses vs Even Grid
           </h2>
         </div>
         <div className="w-full max-w-xs">
           <label htmlFor="sobol-samples" className="flex justify-between font-mono text-xs text-ion-1">
-            <span>Simulation Worlds (2D Slice)</span>
-            <strong className="text-white">N = {samples}</strong>
+            <span>Test Scenarios Checked</span>
+            <strong className="text-white">{samples} checks</strong>
           </label>
           <input
             id="sobol-samples"
@@ -107,10 +107,10 @@ export function SobolCodexLab(): JSX.Element {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
           <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-[#FF4D2E]">Standard Pseudo-Random (Clumpy)</span>
-            <span className="text-ion-2">Blank Quadrants: {data.emptyPrng}/16</span>
+            <span className="text-[#FF4D2E]">Random Guesses (Clumpy)</span>
+            <span className="text-ion-2">Missed Zones: {data.emptyPrng}/16</span>
           </div>
-          <svg viewBox="0 0 220 220" className="mt-3 h-56 w-full bg-eclipse/40 rounded border border-mineral/60" role="img" aria-label="Pseudo-random scatter plot">
+          <svg viewBox="0 0 220 220" className="mt-3 h-56 w-full bg-eclipse/40 rounded border border-mineral/60" role="img" aria-label="Random guess scatter plot">
             {[55, 110, 165].map((p) => (
               <g key={p}>
                 <line x1={p} y1={0} x2={p} y2={220} stroke="#334155" strokeWidth="0.7" />
@@ -125,10 +125,10 @@ export function SobolCodexLab(): JSX.Element {
 
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
           <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-verify">Owen-Scrambled Sobol RQMC (Even)</span>
-            <span className="text-verify">Blank Quadrants: {data.emptySobol}/16</span>
+            <span className="text-verify">Even Grid (Owen-Scrambled Sobol RQMC)</span>
+            <span className="text-verify">Missed Zones: {data.emptySobol}/16</span>
           </div>
-          <svg viewBox="0 0 220 220" className="mt-3 h-56 w-full bg-eclipse/40 rounded border border-mineral/60" role="img" aria-label="Sobol quasi-Monte Carlo scatter plot">
+          <svg viewBox="0 0 220 220" className="mt-3 h-56 w-full bg-eclipse/40 rounded border border-mineral/60" role="img" aria-label="Even grid scatter plot">
             {[55, 110, 165].map((p) => (
               <g key={p}>
                 <line x1={p} y1={0} x2={p} y2={220} stroke="#334155" strokeWidth="0.7" />
@@ -143,13 +143,13 @@ export function SobolCodexLab(): JSX.Element {
       </div>
 
       <div className="rounded-xl border border-mineral bg-eclipse/60 p-4 text-sm text-ion-1">
-        {novaLine} (Coverage Advantage: <strong className="text-white">{data.coverageGainPct >= 0 ? `+${data.coverageGainPct}` : data.coverageGainPct}</strong> pct pts relative fill)
+        {novaLine} (Extra coverage: <strong className="text-white">{data.coverageGainPct >= 0 ? `+${data.coverageGainPct}` : data.coverageGainPct}</strong> pts)
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/codex/01" className="btn btn-ghost">Codex #01: Brier Lab</Link>
-        <Link href="/codex/03" className="btn btn-primary">Next: Codex #03 (3 &amp; 7 Lattice)</Link>
-        <Link href="/codex" className="btn btn-ghost">All Codex Labs</Link>
+        <Link href="/codex/01" className="btn btn-ghost">Back: Guide #01</Link>
+        <Link href="/codex/03" className="btn btn-primary">Next: Guide #03 (3 and 7)</Link>
+        <Link href="/codex" className="btn btn-ghost">All 6 Guides</Link>
       </div>
     </div>
   );

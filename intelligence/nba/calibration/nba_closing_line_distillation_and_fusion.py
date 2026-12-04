@@ -17,7 +17,7 @@ Doctrines enforced:
 from __future__ import annotations
 
 from bisect import bisect_left
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import math
 from pathlib import Path
@@ -172,6 +172,31 @@ def _normalize_iso_date(raw: Any) -> str:
     if len(s) >= 10 and s[4] == "-" and s[7] == "-":
         return s[:10]
     return ""
+
+
+def to_nba_us_slate_date(raw_ts: Any) -> str:
+    """
+    Convert a UTC timestamp (or ISO date) to the NBA US slate date using a
+    09:00 UTC (-9h) cutoff, eliminating post-00:00Z self-leak and B2B erasure.
+    Pure YYYY-MM-DD / YYYYMMDD date strings are returned as YYYY-MM-DD.
+    """
+    s = str(raw_ts or "").strip()
+    if not s:
+        return ""
+    if len(s) == 8 and s.isdigit():
+        return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        return s
+    iso = s[:-1] + "+00:00" if s.endswith("Z") else s
+    try:
+        dt = datetime.fromisoformat(iso)
+    except ValueError:
+        return _normalize_iso_date(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    else:
+        dt = dt.astimezone(timezone.utc)
+    return (dt - timedelta(hours=9)).strftime("%Y-%m-%d")
 
 
 def _parse_event_teams(row: Mapping[str, Any]) -> Tuple[str, str]:
@@ -941,6 +966,7 @@ def fit_nested_walkforward_fusion(
     selected_weights: List[float] = []
     selected_lambdas: List[float] = []
     fold_diagnostics: List[Dict[str, Any]] = []
+    latest_ridge_params: Dict[str, Dict[str, Any]] = {}
     monotonicity_violations = 0
 
     for idx in range(min_train_dates, len(dates)):
@@ -977,6 +1003,14 @@ def fit_nested_walkforward_fusion(
                 best_weight = 0.0
                 dl_te = np.zeros(len(mkt_test), dtype=np.float64)
                 p_fused_te = p_te.copy()
+                latest_ridge_params[mkt] = {
+                    "cols": [],
+                    "beta": [],
+                    "mu": [],
+                    "sd": [],
+                    "weight": 0.0,
+                    "temperature": 1.0,
+                }
             else:
                 best_lam, best_weight, best_temp, best_cols = _select_inner_cv_hyperparams(
                     mkt_train,
@@ -988,6 +1022,14 @@ def fit_nested_walkforward_fusion(
                 if (best_weight == 0.0 and best_temp == 1.0) or not best_cols:
                     dl_te = np.zeros(len(mkt_test), dtype=np.float64)
                     p_fused_te = p_te.copy()
+                    latest_ridge_params[mkt] = {
+                        "cols": [],
+                        "beta": [],
+                        "mu": [],
+                        "sd": [],
+                        "weight": 0.0,
+                        "temperature": float(best_temp),
+                    }
                 else:
                     col_list = list(best_cols)
                     X_tr = np.vstack(
@@ -1001,6 +1043,14 @@ def fit_nested_walkforward_fusion(
                         _logit(np.array([float(r["fair"]) for r in mkt_train])), dtype=np.float64
                     )
                     beta, mu, sd = _fit_offset_ridge_logit(X_tr, y_tr, o_tr, best_lam)
+                    latest_ridge_params[mkt] = {
+                        "cols": [int(c) for c in col_list],
+                        "beta": [round(float(x), 8) for x in beta],
+                        "mu": [round(float(x), 8) for x in mu],
+                        "sd": [round(float(x), 8) for x in sd],
+                        "weight": round(float(best_weight), 6),
+                        "temperature": round(float(best_temp), 6),
+                    }
 
                     X_te = np.vstack(
                         [
@@ -1089,6 +1139,7 @@ def fit_nested_walkforward_fusion(
         "mean_selected_lambda": round(float(np.mean(selected_lambdas)), 2),
         "mean_abs_delta_logit": round(float(np.mean(np.abs(dl_arr))), 6),
         "walsh_joshi_occupancy": _compute_walsh_joshi_two_branch(pf, ya),
+        "fitted_ridge_params": latest_ridge_params,
         "per_market": per_market,
         "folds": fold_diagnostics,
     }
@@ -1331,12 +1382,13 @@ def score_pinnacle_487_quote_causal_prob(
     p_mkt = float(min(max(p_mkt, 0.02), 0.98))
 
     idx = lake_index if lake_index is not None else _get_default_lake_index()
-    iso_date = _normalize_iso_date(
+    raw_date = (
         quote_row.get("date")
         or quote_row.get("tipoff_utc")
         or quote_row.get("cutoff_at")
-        or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        or datetime.now(timezone.utc).isoformat()
     )
+    iso_date = to_nba_us_slate_date(raw_date)
     side_raw = str(quote_row.get("side_a") or quote_row.get("side") or "").strip().lower()
     mkt_raw = str(
         quote_row.get("market_type") or quote_row.get("stat_family") or ""
@@ -1359,40 +1411,89 @@ def score_pinnacle_487_quote_causal_prob(
         "market": mkt_raw,
         "fair": p_mkt,
     }
-    orth = idx.get_orthogonal_features(norm_row)
 
-    stat_fam = str(quote_row.get("stat_family") or mkt_raw).strip().upper()
-    if stat_fam in ("MONEYLINE", "SPREAD"):
-        raw_dl = (
-            0.35 * orth["elo_delta"]
-            + 0.25 * orth["net_rating_delta"]
-            + 0.15 * orth["rest_days_delta"]
-            - 0.12 * orth["b2b_delta"]
-            - 0.10 * orth["fatigue_3in4_delta"]
-            + 0.10 * orth["spatial_net_delta"]
-            - 0.08 * orth["ref_foul_prior"]
-        )
-    else:
-        sign = -1.0 if side_raw == "under" else 1.0
-        raw_dl = sign * (
-            0.20 * orth["pace_feature"]
-            + 0.15 * orth["ref_pace_prior"]
-            + 0.10 * orth["ref_foul_prior"]
-            - 0.08 * orth["fatigue_3in4_delta"]
-        )
+    ridge_entry: Optional[Mapping[str, Any]] = None
+    if isinstance(model_health, Mapping):
+        frp = model_health.get("fitted_ridge_params")
+        if isinstance(frp, Mapping):
+            cand = frp.get(mkt_raw)
+            if isinstance(cand, Mapping):
+                ridge_entry = cand
+
+    used_ridge = False
+    raw_dl = 0.0
+    if ridge_entry is not None:
+        cols = ridge_entry.get("cols") or []
+        beta = ridge_entry.get("beta") or []
+        mu = ridge_entry.get("mu") or []
+        sd = ridge_entry.get("sd") or []
+        if (
+            isinstance(cols, list)
+            and isinstance(beta, list)
+            and isinstance(mu, list)
+            and isinstance(sd, list)
+            and len(cols) > 0
+            and len(cols) == len(beta) == len(mu) == len(sd)
+        ):
+            x_full = _extract_distillation_features(
+                norm_row, causal_index=idx, include_market_splits=False
+            )
+            if max(int(c) for c in cols) < len(x_full):
+                x_sub = np.array([float(x_full[int(c)]) for c in cols], dtype=np.float64)
+                mu_arr = np.array([float(v) for v in mu], dtype=np.float64)
+                sd_arr = np.maximum(np.array([float(v) for v in sd], dtype=np.float64), 1e-6)
+                beta_arr = np.array([float(v) for v in beta], dtype=np.float64)
+                raw_dl = float(((x_sub - mu_arr) / sd_arr) @ beta_arr)
+                used_ridge = True
+
+    if not used_ridge:
+        orth = idx.get_orthogonal_features(norm_row)
+        stat_fam = str(quote_row.get("stat_family") or mkt_raw).strip().upper()
+        if stat_fam in ("MONEYLINE", "SPREAD"):
+            raw_dl = (
+                0.35 * orth["elo_delta"]
+                + 0.25 * orth["net_rating_delta"]
+                + 0.15 * orth["rest_days_delta"]
+                - 0.12 * orth["b2b_delta"]
+                - 0.10 * orth["fatigue_3in4_delta"]
+                + 0.10 * orth["spatial_net_delta"]
+                - 0.08 * orth["ref_foul_prior"]
+            )
+        else:
+            # CausalNbaLakeIndex.get_orthogonal_features already applies total_sign
+            # (+1 for over, -1 for under) to all total/prop orthogonal features.
+            raw_dl = (
+                0.20 * orth["pace_feature"]
+                + 0.15 * orth["ref_pace_prior"]
+                + 0.10 * orth["ref_foul_prior"]
+                - 0.08 * orth["fatigue_3in4_delta"]
+            )
 
     delta_logit = float(min(max(raw_dl, -0.35), 0.35))
     if not math.isfinite(delta_logit):
         delta_logit = 0.0
 
     weight = 0.10
-    if isinstance(model_health, Mapping):
+    if ridge_entry is not None and ridge_entry.get("weight") is not None:
+        try:
+            w_cand = float(ridge_entry["weight"])
+            if math.isfinite(w_cand):
+                if w_cand <= 0.0:
+                    weight = 0.0
+                else:
+                    weight = min(w_cand, 0.25)
+        except (TypeError, ValueError):
+            weight = 0.10
+    elif isinstance(model_health, Mapping):
         promo = model_health.get("promotion_gate")
         if isinstance(promo, Mapping) and promo.get("mean_selected_weight_ml") is not None:
             try:
                 w_cand = float(promo["mean_selected_weight_ml"])
-                if math.isfinite(w_cand) and w_cand > 0.0:
-                    weight = min(max(w_cand, 0.05), 0.25)
+                if math.isfinite(w_cand):
+                    if w_cand <= 0.0:
+                        weight = 0.0
+                    else:
+                        weight = min(max(w_cand, 0.05), 0.25)
             except (TypeError, ValueError):
                 weight = 0.10
 
@@ -1521,6 +1622,11 @@ def run_phase2_distillation_and_fusion_proof(
         },
     }
 
+    fitted_ridge = dict(all_nba_res.get("fitted_ridge_params") or {})
+    ml_ridge = (ml_nba_res.get("fitted_ridge_params") or {}).get("moneyline")
+    if ml_ridge is not None:
+        fitted_ridge["moneyline"] = ml_ridge
+
     health = {
         "schema": "gse_nba_model_health_v1",
         "generated_at_utc": now_iso,
@@ -1542,19 +1648,18 @@ def run_phase2_distillation_and_fusion_proof(
             "unlocked": unlocked,
             "fail_closed": not unlocked,
         },
+        "walsh_joshi_occupancy": {
+            **ml_nba_res["walsh_joshi_occupancy"],
+            "reb_slice": (reb_pts_cal.get("REB") or {}).get("walsh_joshi_occupancy", {}),
+            "pts_slice": (reb_pts_cal.get("PTS") or {}).get("walsh_joshi_occupancy", {}),
+            "all_markets_slice": all_nba_res["walsh_joshi_occupancy"],
+        },
+        "fitted_ridge_params": fitted_ridge,
         "reb_pts_prop_calibration": {
             "available": reb_pts_cal.get("available", False),
             "strictly_causal": reb_pts_cal.get("strictly_causal", True),
-            "REB": {
-                k: v
-                for k, v in (reb_pts_cal.get("REB") or {}).items()
-                if k != "walsh_joshi_occupancy"
-            },
-            "PTS": {
-                k: v
-                for k, v in (reb_pts_cal.get("PTS") or {}).items()
-                if k != "walsh_joshi_occupancy"
-            },
+            "REB": dict(reb_pts_cal.get("REB") or {}),
+            "PTS": dict(reb_pts_cal.get("PTS") or {}),
         },
         "capture_schedule": {
             "pinnacle_487_closing_window_minutes": [1, 15],

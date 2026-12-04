@@ -28,6 +28,7 @@ import {
   computeEmpiricalFairLine,
   computeFairLine,
   computeHitRatePct,
+  normalizeNbaTeamAbbr,
   normalizePlayerKey,
   type NbaPropsApiPayload,
 } from "@/app/api/props/nba/route";
@@ -82,6 +83,8 @@ function readRepoRelativeFile(relPath: string): string {
 
 describe("NBA Props Cheatsheet API and UI", () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-02T18:00:00Z"));
     dbMocks.isStubMode.mockReset().mockReturnValue(true);
     dbMocks.findFirst.mockReset().mockResolvedValue(null);
   });
@@ -230,8 +233,8 @@ describe("NBA Props Cheatsheet API and UI", () => {
 
   it("respects Neon sleep window (08:30-12:30 UTC) without touching Neon", async () => {
     // 10:00 UTC = 04:00 CT (inside 02:30-06:30 CT sleep window)
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-12-03T10:00:00Z"));
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-02T10:00:00Z"));
     dbMocks.isStubMode.mockReturnValue(false);
 
     const req = new Request("http://localhost:3000/api/props/nba");
@@ -418,5 +421,29 @@ describe("NBA Props Cheatsheet API and UI", () => {
         );
       }
     }
+  });
+
+  it("rejects stale slateDate < currentUsSlateDate, normalizes ESPN team abbrs, and renders zero % strings in NbaPropCheatsheet", () => {
+    expect(normalizeNbaTeamAbbr("GS")).toBe("GSW");
+    expect(normalizeNbaTeamAbbr("NY")).toBe("NYK");
+    expect(normalizeNbaTeamAbbr("NO")).toBe("NOP");
+    expect(normalizeNbaTeamAbbr("SA")).toBe("SAS");
+    expect(normalizeNbaTeamAbbr("UTAH")).toBe("UTA");
+    expect(normalizeNbaTeamAbbr("WSH")).toBe("WAS");
+
+    const payload = buildNbaPropsPayload();
+    const { container } = render(React.createElement(NbaPropCheatsheet, { initialData: payload }));
+    const textContent = container.textContent ?? "";
+    expect(textContent).not.toMatch(/\d+(?:\.\d+)?\s*%/);
+    expect(textContent).toMatch(/L5\d+\/5/);
+    expect(textContent).toMatch(/L10\d+\/10/);
+    expect(textContent).toMatch(/Delta\s+[+-]?\d+\.\d+/);
+
+    // Advance date to 2026-12-04 -> 2026-12-02 on-disk slate is rejected as stale
+    vi.setSystemTime(new Date("2026-12-04T18:00:00Z"));
+    const stalePayload = buildNbaPropsPayload();
+    expect(stalePayload.slateDate).toBe("2026-12-02");
+    expect(stalePayload.rows).toEqual([]);
+    expect(stalePayload.counts.total).toBe(0);
   });
 });

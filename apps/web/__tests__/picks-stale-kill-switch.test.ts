@@ -78,6 +78,10 @@ async function callPicks(): Promise<{ status: number; body: Record<string, unkno
 
 describe("/api/picks — stale-data kill switch", () => {
   beforeEach(() => {
+    // Pin Date outside the 02:30-06:30 CT Neon quiet window (12:00 CST) so
+    // the 241m Refresh SLA boundary test is deterministic 24/7.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-04T18:00:00Z"));
     mocks.forceNoBetIfStale = false;
     mocks.pickFindMany.mockReset().mockResolvedValue([]);
     mocks.pickFindFirst.mockReset().mockResolvedValue(null);
@@ -89,6 +93,7 @@ describe("/api/picks — stale-data kill switch", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 

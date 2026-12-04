@@ -51,9 +51,9 @@ export function KneeldownCodexLab(): JSX.Element {
 
   const novaComment = useMemo(() => {
     if (analysis.canKneelOut) {
-      return `Nova: TERMINAL KNEELDOWN ABSORPTION. With ${analysis.kneelSnaps} kneel snaps against ${oppTimeouts} opponent timeout(s), the offense legally burns ${analysis.drainableSeconds}s vs ${secondsLeft}s remaining. Diffusion risk collapses to zero (Rule 4 = 1.0000).`;
+      return `Game locked: with ${analysis.kneelSnaps} kneeldowns and ${oppTimeouts} defense timeout(s), the offense can burn ${analysis.drainableSeconds}s while only ${secondsLeft}s are left. Real win odds = 1.0000.`;
     }
-    return `Nova: OPEN DIFFUSION WINDOW. The offense can absorb at most ${analysis.drainableSeconds}s via victory formation while ${secondsLeft}s remain (${secondsLeft - analysis.drainableSeconds}s gap). A fourth-down punt, field goal, or snap remains live.`;
+    return `Game still open: the offense can kneel off ${analysis.drainableSeconds}s, leaving ${secondsLeft - analysis.drainableSeconds}s on the clock. The defense still gets another shot.`;
   }, [analysis, oppTimeouts, secondsLeft]);
 
   const maxBar = Math.max(240, analysis.drainableSeconds, secondsLeft);
@@ -65,10 +65,10 @@ export function KneeldownCodexLab(): JSX.Element {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D2E]">
-            GSE Math Codex - Episode 04 - Rule 4 Terminal Absorption
+            Guide #04 - Late-Game Clock Math
           </p>
           <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
-            Kneeldown Clock Collapse vs Smooth Diffusion
+            Can the Offense Kneel Out the Clock?
           </h2>
         </div>
         <span
@@ -153,15 +153,15 @@ export function KneeldownCodexLab(): JSX.Element {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Drainable Horizon (40s x {analysis.fullRuns} + 2s x {analysis.kneelSnaps})</div>
+          <div className="font-mono text-xs text-ion-2">Seconds Offense Can Burn ({analysis.fullRuns} x 40s + {analysis.kneelSnaps} x 2s)</div>
           <div className="mt-1 font-display text-3xl text-white">{analysis.drainableSeconds}s</div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Naive Brownian Win Prob</div>
+          <div className="font-mono text-xs text-ion-2">Simple Clock Estimate</div>
           <div className="mt-1 font-display text-3xl text-ion-1">{analysis.smoothWinProb.toFixed(4)}</div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-verify">Rule 4 Exact Win Prob</div>
+          <div className="font-mono text-xs text-verify">Real Win Chance (With Kneeldowns)</div>
           <div className="mt-1 font-display text-3xl text-verify">{analysis.rule4WinProb.toFixed(4)}</div>
         </div>
       </div>
@@ -180,7 +180,7 @@ export function KneeldownCodexLab(): JSX.Element {
           </div>
         </div>
         <p className="font-mono text-[11px] text-ion-2">
-          Green bar &ge; orange bar guarantees deterministic victory-formation absorption on the play clock.
+          When the green bar reaches or passes the orange bar, the offense can kneel out the clock safely.
         </p>
       </div>
 
@@ -189,9 +189,9 @@ export function KneeldownCodexLab(): JSX.Element {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/codex/03" className="btn btn-ghost">Back: Codex #03 (3 &amp; 7 Lattice)</Link>
-        <Link href="/codex/05" className="btn btn-primary">Next: Codex #05 (Copula Bounds)</Link>
-        <Link href="/codex" className="btn btn-ghost">All Codex Labs</Link>
+        <Link href="/codex/03" className="btn btn-ghost">Back: Guide #03</Link>
+        <Link href="/codex/05" className="btn btn-primary">Next: Guide #05 (Parlay Legs)</Link>
+        <Link href="/codex" className="btn btn-ghost">All 6 Guides</Link>
       </div>
     </div>
   );

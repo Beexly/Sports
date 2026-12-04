@@ -17,9 +17,9 @@ export const FTC_REFERRAL_DISCLOSURE =
 export const CREDIT_BACK_POLICY_COPY = {
   headline: "Credit-Back Replacement Slate Pass Policy",
   summary:
-    "When an eligible Credit-Back single-slate pack settles at or below 0.00u net across its official plays at flat 1u stakes (graded at each play's published American price), the account receives either a 100% replacement slate store credit or a flat $35 upgrade credit toward Door 1 (Season / All-Access Membership).",
+    "When a Credit-Back single-slate pack finishes even or down (at or below 0.00u net across its official plays at flat 1u stakes), you receive a free replacement pick pack in that exact same tier valid for the next 7 days (use it or lose it). Single-slate Credit-Back packs do not apply toward the $149 Rest-of-Season pass.",
   disclaimer:
-    "This is an objective store-credit policy for negative-or-flat slate settlements, never a win promise or outcome assurance. Credits are recorded once per (purchaseId, slateKey) upon official settlement.",
+    "This is an objective 7-day replacement store-credit policy for negative-or-flat slate settlements, never a win promise or outcome assurance. Credits are recorded once per (purchaseId, slateKey) upon official settlement.",
 } as const;
 
 export interface ReferralLadderTier {

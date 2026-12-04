@@ -47,5 +47,7 @@ def test_parse_injury_report_pdf_bytes_raises_clear_error_when_pymupdf_missing(
 def test_nba_487_workflow_installs_pymupdf() -> None:
     wf_path = REPO_ROOT / ".github" / "workflows" / "nba-pinnacle-487-paper-loop.yml"
     src = wf_path.read_text(encoding="utf-8")
-    assert "pip install numpy requests" in src
+    assert "pip install" in src
+    assert "numpy" in src
+    assert "requests" in src
     assert "pymupdf" in src

@@ -402,3 +402,140 @@ def test_nba_26_layers_validates_without_jsonschema_installed(monkeypatch: pytes
             validate_context_packet_schema(bad_leak)
     finally:
         mod._SCHEMA_VALIDATOR_CACHE.clear()
+
+
+def test_six_fixed_layer_keys_l07_l12_l16_l17_l18_l20_and_l25_l26() -> None:
+    from intelligence.nba.reasoning.nba_26_layer_context_builder import _lookup_referee_crew
+
+    # L07: today_slate_summary fallback keys (crew_fta_per_48_mult, etc.)
+    ref_doc = {
+        "today_slate_summary": [
+            {
+                "away_team": "DEN",
+                "home_team": "PHI",
+                "crew_status": "ASSIGNED_CREW_EB_EMPIRICAL",
+                "crew_chief": "Scott Foster",
+                "referee": "Tony Brothers",
+                "umpire": "Ed Malloy",
+                "crew_fta_per_48_mult": 1.045,
+                "crew_pf_per_48_mult": 1.032,
+                "crew_pace_drag": 0.45,
+                "crew_whistle_z": 0.88,
+                "crew_eb_var": 0.71,
+                "n_ref_history_games_total": 42,
+            }
+        ]
+    }
+    l07_res = _lookup_referee_crew("DEN", "PHI", "2026-12-02", {}, ref_doc)
+    assert l07_res["crew_assigned"] is True
+    assert l07_res["fta_per_48_mult"] == pytest.approx(1.045, abs=1e-6)
+    assert l07_res["pf_per_48_mult"] == pytest.approx(1.032, abs=1e-6)
+    assert l07_res["pace_drag"] == pytest.approx(0.45, abs=1e-6)
+    assert l07_res["whistle_z"] == pytest.approx(0.88, abs=1e-6)
+    assert l07_res["n_ref_history_games_total"] == 42
+
+    pkt = build_nba_26_layer_context_packet(
+        away_team="DEN",
+        home_team="PHI",
+        tipoff_utc="2026-12-03T00:00:00Z",
+        as_of="2026-12-02T20:00:00Z",
+        pure_coach_first=False,
+        market_weight=0.05,
+        stage5_market_snapshot={
+            "posted": True,
+            "side_a": "away",
+            "home_ml_american": -220,
+            "away_ml_american": 185,
+        },
+    )
+
+    # L12: NESSIS uses beta_d/beta_o from real players instead of 0.0 -> != 0.61 neutral
+    l12 = pkt["layers"]["L12_nba_rim_protection_and_glass_geometry"]["signals"]
+    assert l12["nessis_2023_rim_team_drb_prob"] != pytest.approx(0.61, abs=1e-4)
+
+    # L16: Coach foul_hook_profile wired
+    l16 = pkt["layers"]["L16_nba_coach_player_trust_and_closing5"]["signals"]
+    assert "home_low_foul_star_hook_rate" in l16
+    assert "away_low_foul_star_hook_rate" in l16
+    assert isinstance(l16["home_over_sits_low_foul_stars"], bool)
+
+    # L17: Two-sided Rao-Blackwellized 3PT defense with real base_3pa
+    l17 = pkt["layers"]["L17_nba_player_vs_scheme_shot_zones"]["signals"]
+    assert l17["rao_blackwell_home_expected_3p_pct"] > 0.0
+    assert l17["rao_blackwell_away_expected_3p_pct"] > 0.0
+    assert l17["rao_blackwell_away_expected_3pt_pts"] > 0.0
+
+    # L18: evaluate_lrapm_lineup receives eb_orapm / eb_drapm_saved -> non-zero lineup net rating
+    l18 = pkt["layers"]["L18_nba_lineup_synergy_and_continuity"]["signals"]
+    assert l18["home_lrapm_lineup_net_rating"] != 0.0
+    assert l18["away_lrapm_lineup_net_rating"] != 0.0
+
+    # L20: Sinkhorn receives USG in pct points (> 5.0) and TsPct
+    l20 = pkt["layers"]["L20_nba_sinkhorn_vacated_usage_and_aging"]["signals"]
+    assert l20["home_sinkhorn_vacated_transport"]["vacated_usg_share"] > 5.0
+    assert l20["away_sinkhorn_vacated_transport"]["vacated_usg_share"] > 5.0
+
+    # L25: Two-sided 80-rules evaluation
+    l25 = pkt["layers"]["L25_nba_80_rules_interactions_and_treecomp"]["signals"]
+    assert l25["two_sided_l25_wired"] is True
+    assert "home_rules_80_triggered_count" in l25
+    assert "away_rules_80_triggered_count" in l25
+    assert "home_vacated_usage_delta" in l25
+    assert "away_vacated_usage_delta" in l25
+
+    # L26: side_a market consensus anchor
+    l26 = pkt["layers"]["L26_nba_market_price_check_last"]["signals"]
+    assert l26["side_a"] == "away"
+    assert l26["market_consensus_anchor_side_a"] == pytest.approx(l26["pinnacle_ml_fair_away"], abs=1e-6)
+    assert l26["pinnacle_ml_fair_home"] > l26["pinnacle_ml_fair_away"]
+
+
+def test_paired_hfa_formula_neutral_court_and_slate_date_bitemporal() -> None:
+    from intelligence.nba.stars_at_the_gate_and_paired_hfa import (
+        build_kvam_sokol_anchor_and_live_paired_hfa,
+        compute_empirical_bayes_nba_hfa,
+        compute_paired_hfa,
+    )
+    from intelligence.nba.referees.nba_referee_and_scorekeeper_eb import (
+        fit_causal_arena_scorekeeper_bias,
+        fit_duma_lake_foul_baseline,
+    )
+
+    # Paired HFA 0.5 * (M_home - M_away) and 0.0 on neutral court
+    assert compute_paired_hfa(8.0, 2.0, neutral_site=False) == pytest.approx(3.0, abs=1e-6)
+    assert compute_paired_hfa(8.0, 2.0, neutral_site=True) == 0.0
+
+    eb_neutral = compute_empirical_bayes_nba_hfa(
+        [5.0, 8.0, -2.0, 10.0, 4.0],
+        [3.0, 1.0, 6.0, -4.0, 2.0],
+        neutral_site=True,
+    )
+    assert eb_neutral["paired_margin_team_strength_free_hfa_pts"] == 0.0
+    assert eb_neutral["shrinkage_corrected_kvam_sokol_single_venue_hfa_pts"] == 0.0
+
+    pkt_neutral = build_nba_26_layer_context_packet(
+        away_team="DEN",
+        home_team="PHI",
+        tipoff_utc="2026-12-03T00:00:00Z",
+        as_of="2026-12-02T20:00:00Z",
+        game_ctx={"neutral_site": True},
+    )
+    l04_n = pkt_neutral["layers"]["L04_nba_paired_hfa_and_series_rematch"]["signals"]
+    assert l04_n["neutral_site"] is True
+    assert l04_n["kvam_sokol_shrunk_single_venue_hfa_pts"] == 0.0
+    assert l04_n["home_team_empirical_bayes_hfa_pts"] == 0.0
+
+    # Strict < slate_date bitemporal cutoff on DuckDB queries
+    hfa_early = build_kvam_sokol_anchor_and_live_paired_hfa(slate_date="2025-02-01")
+    hfa_late = build_kvam_sokol_anchor_and_live_paired_hfa(slate_date="2026-12-02")
+    assert hfa_early["modern_paired_reestimation"]["pair_sample_n"] < hfa_late["modern_paired_reestimation"]["pair_sample_n"]
+
+    base_early = fit_duma_lake_foul_baseline("2026-11-15", slate_date="2026-11-15")
+    base_late = fit_duma_lake_foul_baseline("2026-12-02", slate_date="2026-12-02")
+    assert base_early["max_game_date"] < "2026-11-15"
+    assert base_late["max_game_date"] < "2026-12-02"
+    assert base_early["n_games"] < base_late["n_games"]
+
+    sk_early = fit_causal_arena_scorekeeper_bias("2026-11-15", slate_date="2026-11-15")
+    assert sk_early["max_game_date"] < "2026-11-15"
+

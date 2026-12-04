@@ -97,6 +97,7 @@ export interface NbaDfsSlatePayload {
   readonly slateDate: string | null;
   readonly generatedAtUtc: string | null;
   readonly reason: string | null;
+  readonly salaryVerified: boolean;
   readonly lobby: {
     readonly source: string;
     readonly fetchedAtUtc: string | null;
@@ -118,6 +119,20 @@ export interface NbaDfsSlatePayload {
 }
 
 const VALID_POSITIONS = new Set<NbaPosition>(["PG", "SG", "SF", "PF", "C"]);
+
+const ESPN_TO_STANDARD_NBA_TEAM: Readonly<Record<string, string>> = {
+  GS: "GSW",
+  NY: "NYK",
+  NO: "NOP",
+  SA: "SAS",
+  UTAH: "UTA",
+  WSH: "WAS",
+};
+
+export function normalizeNbaTeamAbbr(raw: string): string {
+  const cleaned = asciiClean(raw).toUpperCase();
+  return ESPN_TO_STANDARD_NBA_TEAM[cleaned] ?? cleaned;
+}
 
 function asciiClean(raw: string): string {
   return raw
@@ -216,6 +231,9 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
 
 interface RawDkReceipt {
   generated_at_utc?: string;
+  salary_source?: string;
+  draftables_verified?: boolean;
+  salary_verified?: boolean;
   live_dk_lobby?: {
     source?: string;
     fetched_at_utc?: string;
@@ -239,6 +257,8 @@ interface RawDkReceipt {
     excluded_by_stage0_gate?: number;
   };
   classic_portfolio_summary?: {
+    salary_source?: string;
+    draftables_verified?: boolean;
     top_lineups?: Array<{
       lineup_id?: string;
       total_salary?: number;
@@ -348,32 +368,51 @@ export function loadRealNbaDfsSlate(options?: {
     }
   }
 
-  let dossierFiles: string[] = [];
-  for (const root of roots) {
-    const dir = path.resolve(root, "data", "engine", "nba");
+  const dossiers: RawWorkflowDossier[] = [];
+  const bundlePath = findFirstFile(roots, ["data", "engine", "nba", "nba_active_slate_bundle.json"]);
+  if (bundlePath) {
     try {
-      if (!fs.existsSync(dir)) continue;
-      const found = fs
-        .readdirSync(dir)
-        .filter((f) => /^nba_workflow_dossier_.*\.json$/.test(f))
-        .sort()
-        .map((f) => path.resolve(dir, f));
-      if (found.length > 0) {
-        dossierFiles = found;
-        break;
-      }
+      const parsed = JSON.parse(fs.readFileSync(bundlePath, "utf-8")) as
+        | RawWorkflowDossier[]
+        | { dossiers?: RawWorkflowDossier[] };
+      const bundleDossiers = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.dossiers)
+          ? parsed.dossiers
+          : [];
+      dossiers.push(...bundleDossiers);
     } catch {
-      // Ignore unreadable dossier dir
+      // Ignore unreadable active slate bundle
     }
   }
 
-  const dossiers: RawWorkflowDossier[] = [];
-  for (const fp of dossierFiles) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(fp, "utf-8")) as RawWorkflowDossier;
-      dossiers.push(parsed);
-    } catch {
-      // Ignore unreadable dossier
+  if (dossiers.length === 0) {
+    let dossierFiles: string[] = [];
+    for (const root of roots) {
+      const dir = path.resolve(root, "data", "engine", "nba");
+      try {
+        if (!fs.existsSync(dir)) continue;
+        const found = fs
+          .readdirSync(dir)
+          .filter((f) => /^nba_workflow_dossier_.*\.json$/.test(f))
+          .sort()
+          .map((f) => path.resolve(dir, f));
+        if (found.length > 0) {
+          dossierFiles = found;
+          break;
+        }
+      } catch {
+        // Ignore unreadable dossier dir
+      }
+    }
+
+    for (const fp of dossierFiles) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(fp, "utf-8")) as RawWorkflowDossier;
+        dossiers.push(parsed);
+      } catch {
+        // Ignore unreadable dossier
+      }
     }
   }
 
@@ -388,6 +427,8 @@ export interface NeonNbaSlatePacketData {
   readonly stage0: RawStage0Doc | null;
 }
 
+const DAILY_SLATE_WINDOW_SLOTS: readonly string[] = ["DAILY_MORNING", "daily_slate"];
+
 export async function loadNbaSlateFromNeonIfAwake(
   now: Date = new Date(),
 ): Promise<NeonNbaSlatePacketData | null> {
@@ -399,7 +440,7 @@ export async function loadNbaSlateFromNeonIfAwake(
     const dbClient = db as unknown as {
       nbaSealedSlatePacket?: {
         findFirst?: (args: {
-          where: { windowSlot: string };
+          where: { windowSlot: string | { in: readonly string[] } };
           orderBy: { sealedAt: "desc" };
         }) => Promise<{
           slateDate: string;
@@ -413,7 +454,7 @@ export async function loadNbaSlateFromNeonIfAwake(
     const packet =
       typeof findFirst === "function"
         ? await findFirst({
-            where: { windowSlot: "daily_slate" },
+            where: { windowSlot: { in: DAILY_SLATE_WINDOW_SLOTS } },
             orderBy: { sealedAt: "desc" },
           })
         : null;
@@ -489,6 +530,52 @@ export async function loadNbaDfsSlateAsync(options?: {
   return loadRealNbaDfsSlate(options);
 }
 
+function detectDkSalariesVerified(
+  dkReceipt: RawDkReceipt | null,
+  players: readonly NbaPlayer[],
+): boolean {
+  if (!dkReceipt || players.length === 0) return false;
+  const sourceFlag = String(
+    dkReceipt.salary_source ?? dkReceipt.classic_portfolio_summary?.salary_source ?? "",
+  )
+    .trim()
+    .toLowerCase();
+  if (
+    dkReceipt.draftables_verified === false ||
+    dkReceipt.salary_verified === false ||
+    dkReceipt.classic_portfolio_summary?.draftables_verified === false ||
+    /synthetic|formula|estimated|unverified/.test(sourceFlag)
+  ) {
+    return false;
+  }
+
+  let checked = 0;
+  let formulaMatches = 0;
+  for (const p of players) {
+    if (p.rawProjection === undefined || !Number.isFinite(p.rawProjection)) continue;
+    if (p.salary >= 11500 || p.salary <= 3000) continue;
+    const formulaSal = Math.round((1800 + p.rawProjection * 210) / 100) * 100;
+    checked += 1;
+    if (Math.abs(p.salary - formulaSal) <= 100) {
+      formulaMatches += 1;
+    }
+  }
+  if (checked >= 4 && formulaMatches / checked >= 0.75) {
+    return false;
+  }
+
+  if (
+    dkReceipt.draftables_verified === true ||
+    dkReceipt.salary_verified === true ||
+    dkReceipt.classic_portfolio_summary?.draftables_verified === true ||
+    sourceFlag === "draftkings_draftables"
+  ) {
+    return true;
+  }
+
+  return true;
+}
+
 function assembleNbaDfsSlate(params: {
   excluded: Set<string>;
   stage0Date: string | null;
@@ -514,11 +601,12 @@ function assembleNbaDfsSlate(params: {
       generatedAtUtc = asciiClean(doc.as_of_utc);
     }
     const gameId = asciiClean(String(doc.game_id ?? ""));
-    const awayTeam = asciiClean(String(doc.away_team ?? "")).toUpperCase();
-    const homeTeam = asciiClean(String(doc.home_team ?? "")).toUpperCase();
+    const awayTeam = normalizeNbaTeamAbbr(String(doc.away_team ?? ""));
+    const homeTeam = normalizeNbaTeamAbbr(String(doc.home_team ?? ""));
     const matchup =
-      asciiClean(String(doc.matchup ?? "")) ||
-      (awayTeam && homeTeam ? `${awayTeam}@${homeTeam}` : "");
+      awayTeam && homeTeam
+        ? `${awayTeam}@${homeTeam}`
+        : asciiClean(String(doc.matchup ?? ""));
     if (gameId && matchup) {
       matchupByGameId.set(gameId, matchup);
     }
@@ -555,7 +643,7 @@ function assembleNbaDfsSlate(params: {
         containsExcluded = true;
         continue;
       }
-      const team = asciiClean(String(s.team ?? "")).toUpperCase();
+      const team = normalizeNbaTeamAbbr(String(s.team ?? ""));
       const positions = parsePositions(s.eligible_positions);
       const salary = Number(s.salary);
       const ebProj = Number(s.eb_projection);
@@ -597,11 +685,12 @@ function assembleNbaDfsSlate(params: {
   const stage3Map = new Map<string, NbaStage3PlayerProjection>();
   for (const doc of dossiers) {
     const gameId = asciiClean(String(doc.game_id ?? ""));
-    const awayTeam = asciiClean(String(doc.away_team ?? "")).toUpperCase();
-    const homeTeam = asciiClean(String(doc.home_team ?? "")).toUpperCase();
+    const awayTeam = normalizeNbaTeamAbbr(String(doc.away_team ?? ""));
+    const homeTeam = normalizeNbaTeamAbbr(String(doc.home_team ?? ""));
     const matchup =
-      asciiClean(String(doc.matchup ?? "")) ||
-      (awayTeam && homeTeam ? `${awayTeam}@${homeTeam}` : "");
+      awayTeam && homeTeam
+        ? `${awayTeam}@${homeTeam}`
+        : asciiClean(String(doc.matchup ?? ""));
     const ps = doc.stage2_simulation?.player_summary;
     if (!ps) continue;
 
@@ -666,6 +755,7 @@ function assembleNbaDfsSlate(params: {
       generatedAtUtc: null,
       reason:
         "No verified DraftKings NBA slate or active matchup projection files are available right now.",
+      salaryVerified: false,
       lobby: null,
       slateSummary: null,
       games: [],
@@ -675,6 +765,8 @@ function assembleNbaDfsSlate(params: {
       stage0ExcludedCount: excluded.size,
     };
   }
+
+  const salaryVerified = detectDkSalariesVerified(dkReceipt, players);
 
   const rawLobby = dkReceipt?.live_dk_lobby;
   const lobby = rawLobby
@@ -720,6 +812,7 @@ function assembleNbaDfsSlate(params: {
     slateDate,
     generatedAtUtc,
     reason: null,
+    salaryVerified,
     lobby,
     slateSummary,
     games,

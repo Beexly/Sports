@@ -65,12 +65,12 @@ export function KeyNumberCodexLab(): JSX.Element {
 
   const novaComment = useMemo(() => {
     if (Math.abs(Math.abs(spread) - 3.0) <= 0.5) {
-      return "Nova: Welcome to the dead-zone at 3. Smooth bell curves pretend half-points cost the same everywhere. NFL scoring lattices make -2.5 vs -3.5 a massive structural jump.";
+      return "You are right on 3, the biggest key number in football. Moving between -2.5 and -3.5 changes your real cover odds much more than normal.";
     }
     if (Math.abs(Math.abs(spread) - 7.0) <= 0.5) {
-      return "Nova: Sitting right on 7 - the second highest touchdown spike on the NFL scoring lattice.";
+      return "You are sitting right on 7 - one converted touchdown, the second biggest NFL landing spot.";
     }
-    return "Nova: Drag the spread across -2.5, -3.0, and -3.5 or -6.5 to -7.5 to watch key-number scoring spikes deform the bell curve.";
+    return "Drag the spread across -2.5, -3.0, and -3.5 or near -7.0 to see how real NFL scores spike on 3 and 7.";
   }, [spread]);
 
   return (
@@ -78,7 +78,7 @@ export function KeyNumberCodexLab(): JSX.Element {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D2E]">
-            GSE Math Codex - Episode 03 - Discrete NFL Scoring Lattice
+            Guide #03 - Key Football Numbers
           </p>
           <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
             Smooth Gaussian vs NFL 3 &amp; 7 Lattice Tilting
@@ -104,15 +104,15 @@ export function KeyNumberCodexLab(): JSX.Element {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-ion-2">Smooth Bell Curve Mass (&gt;3 Margin)</div>
+          <div className="font-mono text-xs text-ion-2">Simple Bell Curve Estimate</div>
           <div className="mt-1 font-display text-3xl text-ion-1">{(analysis.gaussCover * 100).toFixed(1)}</div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-verify">Tilted NFL Lattice Cover Index</div>
+          <div className="font-mono text-xs text-verify">Real NFL Score Estimate</div>
           <div className="mt-1 font-display text-3xl text-verify">{(analysis.latticeCover * 100).toFixed(1)}</div>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/70 p-4">
-          <div className="font-mono text-xs text-[#FF4D2E]">3 &amp; 7 Lattice Weight Share</div>
+          <div className="font-mono text-xs text-[#FF4D2E]">Games Ending by 3 or 7</div>
           <div className="mt-1 font-display text-3xl text-white">
             {((analysis.key3Mass + analysis.key7Mass) * 100).toFixed(1)} pts
           </div>
@@ -147,10 +147,10 @@ export function KeyNumberCodexLab(): JSX.Element {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/codex/02" className="btn btn-ghost">Back: Codex #02 (Sobol)</Link>
-        <Link href="/codex/04" className="btn btn-primary">Next: Codex #04 (Kneeldown Clock)</Link>
-        <Link href="/codex" className="btn btn-ghost">All Codex Labs</Link>
-        <Link href="/ev" className="btn btn-ghost">Live Price-Gap Scanner</Link>
+        <Link href="/codex/02" className="btn btn-ghost">Back: Guide #02</Link>
+        <Link href="/codex/04" className="btn btn-primary">Next: Guide #04 (Kneeldown Clock)</Link>
+        <Link href="/codex" className="btn btn-ghost">All 6 Guides</Link>
+        <Link href="/ev" className="btn btn-ghost">Live Price Gaps</Link>
       </div>
     </div>
   );

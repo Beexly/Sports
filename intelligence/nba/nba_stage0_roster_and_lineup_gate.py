@@ -54,6 +54,10 @@ class Stage0NbaRosterContaminationError(RuntimeError):
     or missing/contradicted T-30m starting-5 enters an active NBA projection or card."""
 
 
+class NbaRosterFreshnessError(RuntimeError):
+    """Raised fail-closed when live NBA roster/injury feeds cannot be imported or are stale."""
+
+
 FEATURE_COLS: tuple[str, str] = ("availability_score", "starter_role_score")
 SOT_SYSTEM: str = "nba_official_injury_pdf"
 SECONDARY_SYSTEMS: tuple[str, ...] = (
@@ -197,13 +201,15 @@ def _canonical_match_key(name: str) -> str:
     return base
 
 
-def _get_live_feeds_module() -> Any | None:
+def _get_live_feeds_module() -> Any:
     try:
         import importlib
 
         return importlib.import_module("intelligence.nba.nba_live_feeds")
-    except Exception:
-        return None
+    except Exception as exc:
+        raise NbaRosterFreshnessError(
+            f"intelligence.nba.nba_live_feeds unavailable: {exc}"
+        ) from exc
 
 
 def normalize_nba_team(abbr: str) -> str:
@@ -1791,6 +1797,41 @@ def build_and_write_stage0_truth(
                 derived_expected_starters.setdefault(tm_u, []).append(
                     {"name": nm, "team": tm_u, "is_starter": True}
                 )
+
+    if expected_starters is None and games:
+        missing_starter_teams: list[str] = []
+        for gm in games:
+            for tk in (gm.get("away_team"), gm.get("home_team")):
+                tm_u = normalize_nba_team(str(tk or ""))
+                if tm_u and len(derived_expected_starters.get(tm_u) or []) < 5:
+                    if tm_u not in missing_starter_teams:
+                        missing_starter_teams.append(tm_u)
+        if missing_starter_teams:
+            try:
+                live_mod = _get_live_feeds_module()
+                lake_fn = getattr(live_mod, "load_prior_game_lake_starters", None)
+                if callable(lake_fn):
+                    lake_starters = lake_fn(teams=missing_starter_teams)
+                    for tm_u, st_names in (lake_starters or {}).items():
+                        existing_names = {
+                            normalize_player_name(str(x.get("name") or ""))
+                            for x in derived_expected_starters.get(tm_u, [])
+                        }
+                        for nm in st_names or []:
+                            norm_nm = normalize_player_name(nm)
+                            if norm_nm and norm_nm not in existing_names:
+                                existing_names.add(norm_nm)
+                                roster_by_team.setdefault(tm_u, set()).add(norm_nm)
+                                derived_expected_starters.setdefault(tm_u, []).append(
+                                    {
+                                        "name": norm_nm,
+                                        "team": tm_u,
+                                        "is_starter": True,
+                                        "source": "prior_game_lake_fallback",
+                                    }
+                                )
+            except NbaRosterFreshnessError:
+                pass
 
     eff_expected_starters = (
         expected_starters if expected_starters is not None else derived_expected_starters

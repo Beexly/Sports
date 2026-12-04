@@ -4,9 +4,9 @@ import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 
 export const metadata: Metadata = {
-  title: { absolute: "GSE Math Codex - Guided Learning Hub | Galaxy Sports Edge" },
+  title: { absolute: "GSE Plain-English Guides - 6 Interactive Demos | Galaxy Sports Edge" },
   description:
-    "Interactive Guided Learning notebooks with Nova unpacking Brier calibration, Sobol quasi-Monte Carlo, 3 and 7 key-number lattices, Rule 4 kneeldown clock collapse, copula bounds, and SHA-256 commit seals.",
+    "Six 1-minute interactive football demos in plain English showing how we score confidence, check upsets, weigh 3 and 7 spreads, time kneeldowns, price same-game parlays, and seal pre-game receipts.",
   alternates: { canonical: "/codex" },
 };
 
@@ -22,49 +22,49 @@ const EPISODES: ReadonlyArray<{
     id: "Codex #01",
     href: "/codex/01",
     status: "LIVE NOW",
-    title: "The Bluff Tax (Brier Score)",
-    concept: "Glenn W. Brier (1950) Quadratic Scoring",
-    hook: "Drag sliders on settled NFL Week 11 matchups and watch why a 2-and-1 tout claiming 0.95 loses mathematically to a 0.2500 coin flip.",
+    title: "Why Loud '95' Picks Lose to a Coin Flip",
+    concept: "Lesson: Honest Confidence",
+    hook: "Click one button on 3 real NFL games to see why calling 95 confidence on every pick scores worse than flipping a coin when just one misses.",
   },
   {
     id: "Codex #02",
     href: "/codex/02",
     status: "LIVE NOW",
-    title: "Why Randomness Clumps (Sobol RQMC)",
-    concept: "Owen-Scrambled Low-Discrepancy Sequences",
-    hook: "Compare clumpy pseudo-random draws against space-filling Sobol quasi-Monte Carlo projections in live 2D space.",
+    title: "Why Simple Testing Misses Big Upsets",
+    concept: "Lesson: Even Game Coverage",
+    hook: "Move one slider to compare clumpy random guesses against an even grid that checks every part of a game.",
   },
   {
     id: "Codex #03",
     href: "/codex/03",
     status: "LIVE NOW",
-    title: "Why Bells Fail on 3 & 7 (Key-Number Lattice)",
-    concept: "Minimum-KL Discrete Margin Tilting",
-    hook: "See how field-goal and touchdown integer clusters warp smooth bell curves across the -2.5 to -3.5 spread jump.",
+    title: "Why 3 and 7 Matter Most in NFL Spreads",
+    concept: "Lesson: Key Football Scores",
+    hook: "Football scores jump by field goals (3) and touchdowns (7). Slide the spread across -2.5 and -3.5 to see why half a point changes everything.",
   },
   {
     id: "Codex #04",
     href: "/codex/04",
     status: "LIVE NOW",
-    title: "Rule 4 Kneeldown Clock Collapse",
-    concept: "Terminal Timeout Absorption Time",
-    hook: "How late-game timeout math collapses terminal drive variance to deterministic victory.",
+    title: "When Taking a Knee Ends the Game",
+    concept: "Lesson: Late-Game Clock Math",
+    hook: "Adjust timeouts and seconds left to see the exact moment a leading team can kneel out the clock with zero risk.",
   },
   {
     id: "Codex #05",
     href: "/codex/05",
     status: "LIVE NOW",
-    title: "Parlay Correlation & Copula Bounds",
-    concept: "Frechet-Hoeffding Dependent Legs",
-    hook: "Why multiplying independent legs hides joint dependence across QB yards and WR receptions.",
+    title: "Why Same-Game Parlay Legs Move Together",
+    concept: "Lesson: Connected Player Stats",
+    hook: "When a quarterback throws for big yards, his top receiver usually does too. Move one slider to see how connected legs change real odds.",
   },
   {
     id: "Codex #06",
     href: "/codex/06",
     status: "LIVE NOW",
-    title: "Pre-Kickoff Cryptographic Commit Seals",
-    concept: "Immutable Pre-Game Timestamp Hashing",
-    hook: "Inspect how altering a single kickoff probability breaks a 64-character public digest.",
+    title: "How We Prove Picks Are Never Edited Later",
+    concept: "Lesson: Tamper-Proof Receipts",
+    hook: "Click one button to change a single digit on a pre-game ticket and watch the digital seal break right away.",
   },
 ];
 
@@ -74,17 +74,55 @@ export default function CodexHubPage(): JSX.Element {
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <p className="eyebrow uppercase tracking-[0.22em]">
-          GSE Math Codex - Guided Learning with Nova
+          Plain-English Guides - 6 Quick Interactive Demos
         </p>
         <h1 className="mt-4 font-display text-5xl uppercase tracking-tight sm:text-6xl">
           Interactive Football Math Labs
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-ion-1">
-          No black boxes, no hype graphics. Test the exact mathematical laws inside the Galaxy
-          Sports Edge engine interactively with Nova.
+          No math degree needed. Pick any 1-minute demo below, drag a slider or click a button, and
+          see in plain English how we keep our picks honest.
         </p>
 
-        <section className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <section
+          aria-label="New Here Start Guide"
+          className="mt-8 grid gap-4 rounded-2xl border border-mineral-hi bg-eclipse/80 p-5 sm:grid-cols-3"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF4D2E]">
+              1. What you are looking at
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ion-1">
+              Six quick hands-on demos showing the simple rules behind our picks.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF4D2E]">
+              2. How to try one
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ion-1">
+              Open any card, move one slider or click one button, and watch the answer update right away.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF4D2E]">
+              3. Want to skip straight to picks?
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ion-1">
+              You do not need to read these to use the site. Jump straight to{" "}
+              <Link href="/ev" className="text-white underline underline-offset-4 hover:text-[#FF4D2E]">
+                Live Price Gaps
+              </Link>{" "}
+              or{" "}
+              <Link href="/matchups" className="text-white underline underline-offset-4 hover:text-[#FF4D2E]">
+                Matchups
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {EPISODES.map((ep) => (
             <article
               key={ep.id}
@@ -104,7 +142,7 @@ export default function CodexHubPage(): JSX.Element {
               <div className="mt-6">
                 {ep.href ? (
                   <Link href={ep.href} className="btn btn-primary w-full justify-center">
-                    Launch {ep.id} Lab
+                    Try 1-Min Demo
                   </Link>
                 ) : (
                   <span className="btn btn-ghost w-full justify-center opacity-60">
@@ -118,13 +156,16 @@ export default function CodexHubPage(): JSX.Element {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/ev" className="btn btn-primary">
-            Open Live Price-Gap Scanner
+            Open Live Price Gaps
           </Link>
-          <Link href="/calibration" className="btn btn-ghost">
-            Calibration Proof Room
+          <Link href="/matchups" className="btn btn-ghost">
+            See Week 13 Matchups
+          </Link>
+          <Link href="/record" className="btn btn-ghost">
+            Public Record
           </Link>
           <Link href="/pricing" className="btn btn-ghost">
-            Founding Pro Plans
+            Plans and Packs
           </Link>
         </div>
       </main>

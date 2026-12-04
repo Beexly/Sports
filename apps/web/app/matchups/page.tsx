@@ -5,7 +5,7 @@ import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Week13XrayLab } from "@/components/matchups/week13-xray-lab";
 import { WEEK13_XRAY_GAMES } from "@/lib/matchups/week13-xray-snapshot";
-import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES, WEEK13_MNF_MATCHUP, WEEK13_SCHEDULE, WEEK13_TNF_MATCHUP } from "@/lib/nfl-postgame/public-feed";
+import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES, WEEK13_FINAL_RESULTS, WEEK13_MNF_MATCHUP, WEEK13_SCHEDULE, WEEK13_TNF_MATCHUP } from "@/lib/nfl-postgame/public-feed";
 
 export const revalidate = 300;
 
@@ -107,7 +107,11 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
           ) : (
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {feed.activeSlate.games.map((game) => {
-              const completed = !isMnfPhase ? WEEK12_FINAL_SCORES[game.matchup] : undefined;
+              const completed = isWeek13Phase
+                ? WEEK13_FINAL_RESULTS[game.matchup]
+                : !isMnfPhase
+                  ? WEEK12_FINAL_SCORES[game.matchup]
+                  : undefined;
               return (
                 <div
                   key={`${game.date}-${game.matchup}`}

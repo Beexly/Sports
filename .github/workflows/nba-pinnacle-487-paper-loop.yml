@@ -2,8 +2,8 @@ name: NBA Pinnacle 487 Paper Loop
 
 on:
   schedule:
-    # Pre-tipoff T-15m..T-1m closing capture window (22:15..03:45 UTC)
-    - cron: "15,45 22-23,0-3 * * *"
+    # Pre-tipoff [T-20m, T-1m] closing capture window (every 10m across 22:00-04:59 UTC)
+    - cron: "*/10 22-23,0-4 * * *"
     # Daily 07:25 UTC free-first ESPN settlement & TIER_A gate check
     - cron: "25 7 * * *"
   workflow_dispatch:
@@ -52,6 +52,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Install Python dependencies
         if: steps.sleep_guard.outputs.skip != 'true'
@@ -76,10 +77,13 @@ jobs:
             fi
           done
 
+      # Deterministic upsert key: (game_id, player_key, prop_type, CLOSE_T15M)
       - name: Run NBA Pinnacle 487 Paper Loop
         if: steps.sleep_guard.outputs.skip != 'true'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PINNACLE_487_CAPTURE_WINDOW: "CLOSE_T15M"
+          PINNACLE_487_UPSERT_KEY: "game_id,player_key,prop_type,CLOSE_T15M"
         shell: bash
         run: |
           set -euo pipefail

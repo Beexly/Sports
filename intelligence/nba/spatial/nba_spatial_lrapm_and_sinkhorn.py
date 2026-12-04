@@ -1589,6 +1589,507 @@ def reallocate_vacated_volume_sinkhorn(
 
 
 # ===========================================================================
+# 5B. Two-Side (Home + Away) LEBRON, Dummy RAPM, WP-RAPM, DARKO, Voronoi 3D,
+#     Spielman-Kron Assist Redistribution & Franks Counterpoints + Sinkhorn
+# ===========================================================================
+
+
+def _compute_side_lebron(
+    players: Sequence[Mapping[str, Any]],
+    team_3p_luck: float = 0.0,
+    shrinkage_k: float = 1200.0,
+) -> Dict[str, Any]:
+    rows_out: List[Dict[str, Any]] = []
+    tot_min = 0.0
+    w_o = 0.0
+    w_d = 0.0
+    for idx, p in enumerate(players):
+        pid = _to_ascii(p.get("player_id", f"p{idx+1}"))
+        mins = max(1.0, _safe_float(p.get("minutes"), 24.0))
+        poss = max(1.0, _safe_float(p.get("possessions"), mins * 2.0))
+        pts_per36 = _safe_float(p.get("pts_per36"), 14.0)
+        ast_per36 = _safe_float(p.get("ast_per36"), 3.5)
+        tov_per36 = _safe_float(p.get("tov_per36"), 2.0)
+        ts_pct = _clip(_safe_float(p.get("ts_pct"), 0.56), 0.35, 0.80)
+        orb_per36 = _safe_float(p.get("orb_per36"), 1.2)
+        drb_per36 = _safe_float(p.get("drb_per36"), 4.2)
+        stl_per36 = _safe_float(p.get("stl_per36"), 1.0)
+        blk_per36 = _safe_float(p.get("blk_per36"), 0.7)
+
+        # Box-score prior O-LEBRON and D-LEBRON (centered around 0.0)
+        o_box = (
+            0.18 * (pts_per36 - 14.0)
+            + 0.32 * (ast_per36 - 3.5)
+            - 0.35 * (tov_per36 - 2.0)
+            + 18.0 * (ts_pct - 0.56)
+            + 0.25 * (orb_per36 - 1.2)
+        )
+        d_box = (
+            0.16 * (drb_per36 - 4.2)
+            + 0.55 * (stl_per36 - 1.0)
+            + 0.45 * (blk_per36 - 0.7)
+        )
+
+        # On-off RAPM regularized with box prior and luck-adjusted for 3PT shooting variance
+        on_off_o = _safe_float(p.get("eb_orapm"), o_box) - 0.35 * float(team_3p_luck)
+        on_off_d = _safe_float(p.get("eb_drapm_saved"), d_box)
+        w_onoff = poss / (poss + max(1.0, float(shrinkage_k)))
+        o_leb = w_onoff * on_off_o + (1.0 - w_onoff) * o_box
+        d_leb = w_onoff * on_off_d + (1.0 - w_onoff) * d_box
+        net_leb = o_leb + d_leb
+
+        tot_min += mins
+        w_o += mins * o_leb
+        w_d += mins * d_leb
+        rows_out.append(
+            {
+                "player_id": pid,
+                "minutes": round(mins, 2),
+                "o_box_prior": round(o_box, 4),
+                "d_box_prior": round(d_box, 4),
+                "o_lebron": round(o_leb, 4),
+                "d_lebron": round(d_leb, 4),
+                "lebron": round(net_leb, 4),
+            }
+        )
+
+    denom = max(1.0, tot_min)
+    team_o = w_o / denom
+    team_d = w_d / denom
+    return {
+        "team_o_lebron": round(team_o, 4),
+        "team_d_lebron": round(team_d, 4),
+        "team_net_lebron": round(team_o + team_d, 4),
+        "players": {r["player_id"]: r for r in rows_out},
+    }
+
+
+def compute_two_side_lebron_0672(
+    home_players: Sequence[Mapping[str, Any]],
+    away_players: Sequence[Mapping[str, Any]],
+    home_team_3p_luck: float = 0.0,
+    away_team_3p_luck: float = 0.0,
+    shrinkage_k: float = 1200.0,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) LEBRON (0672): Luck-adjusted player Estimate using a
+    Box prior Regularized ON-off model.
+    """
+    home_res = _compute_side_lebron(home_players, team_3p_luck=home_team_3p_luck, shrinkage_k=shrinkage_k)
+    away_res = _compute_side_lebron(away_players, team_3p_luck=away_team_3p_luck, shrinkage_k=shrinkage_k)
+    diff = home_res["team_net_lebron"] - away_res["team_net_lebron"]
+    return {
+        "model_id": "LEBRON_0672",
+        "home": home_res,
+        "away": away_res,
+        "home_minus_away_lebron_diff": round(diff, 4),
+    }
+
+
+def fit_two_side_dummy_rapm_1805(
+    X_home_off: np.ndarray,
+    X_home_def: np.ndarray,
+    X_away_off: np.ndarray,
+    X_away_def: np.ndarray,
+    y_home_pts_per_100: np.ndarray,
+    y_away_pts_per_100: np.ndarray,
+    sample_weights: np.ndarray,
+    home_player_ids: Sequence[str],
+    away_player_ids: Sequence[str],
+    home_mpg: Sequence[float],
+    away_mpg: Sequence[float],
+    tau_mpg: float = 10.0,
+    rho_penalty: float = 2.2,
+    lambda_off: float = DEFAULT_LAMBDA_OFF,
+    lambda_def: float = DEFAULT_LAMBDA_DEF,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) Dummy RAPM (1805):
+    Adds explicit low-minute dummy indicator columns for players below `tau_mpg=10.0`
+    with penalty scaling `rho_penalty=2.2`, and solves asymmetric Ridge normal equations
+    for both home and away sides.
+    """
+    def _fit_one_side(
+        Xo: np.ndarray,
+        Xd: np.ndarray,
+        yo: np.ndarray,
+        yd: np.ndarray,
+        w: np.ndarray,
+        pids: Sequence[str],
+        mpgs: Sequence[float],
+    ) -> Dict[str, Any]:
+        Xo_a = np.asarray(Xo, dtype=np.float64)
+        Xd_a = np.asarray(Xd, dtype=np.float64)
+        yo_a = np.asarray(yo, dtype=np.float64)
+        yd_a = np.asarray(yd, dtype=np.float64)
+        w_a = np.maximum(1e-6, np.asarray(w, dtype=np.float64))
+        mpg_a = np.asarray(mpgs, dtype=np.float64)
+        low_mask = mpg_a < float(tau_mpg)
+        if np.any(low_mask):
+            dum_o = np.sum(Xo_a[:, low_mask], axis=1, keepdims=True)
+            dum_d = np.sum(Xd_a[:, low_mask], axis=1, keepdims=True)
+        else:
+            dum_o = np.zeros((Xo_a.shape[0], 1), dtype=np.float64)
+            dum_d = np.zeros((Xd_a.shape[0], 1), dtype=np.float64)
+
+        Xo_aug = np.hstack([Xo_a, dum_o])
+        Xd_aug = np.hstack([Xd_a, dum_d])
+        sw = np.sqrt(w_a)[:, None]
+        Xow = Xo_aug * sw
+        Xdw = Xd_aug * sw
+        yow = (yo_a - float(np.average(yo_a, weights=w_a))) * sw[:, 0]
+        ydw = (float(np.average(yd_a, weights=w_a)) - yd_a) * sw[:, 0]
+
+        p_n = Xo_a.shape[1]
+        pen_o = np.full(p_n + 1, float(lambda_off), dtype=np.float64)
+        pen_d = np.full(p_n + 1, float(lambda_def), dtype=np.float64)
+        pen_o[-1] = float(lambda_off) * float(rho_penalty)
+        pen_d[-1] = float(lambda_def) * float(rho_penalty)
+
+        beta_o = np.linalg.solve(Xow.T @ Xow + np.diag(pen_o), Xow.T @ yow)
+        beta_d = np.linalg.solve(Xdw.T @ Xdw + np.diag(pen_d), Xdw.T @ ydw)
+
+        players_map: Dict[str, Dict[str, float]] = {}
+        for j, pid in enumerate(pids):
+            pid_s = _to_ascii(pid)
+            players_map[pid_s] = {
+                "dummy_orapm": round(float(beta_o[j]), 4),
+                "dummy_drapm_saved": round(float(beta_d[j]), 4),
+                "dummy_net_rapm": round(float(beta_o[j] + beta_d[j]), 4),
+                "is_low_minute_dummy": bool(low_mask[j]),
+            }
+        return {
+            "low_minute_dummy_off_coef": round(float(beta_o[-1]), 4),
+            "low_minute_dummy_def_coef": round(float(beta_d[-1]), 4),
+            "n_low_minute_players": int(np.sum(low_mask)),
+            "players": players_map,
+        }
+
+    home_fit = _fit_one_side(
+        X_home_off, X_home_def, y_home_pts_per_100, y_away_pts_per_100, sample_weights, home_player_ids, home_mpg
+    )
+    away_fit = _fit_one_side(
+        X_away_off, X_away_def, y_away_pts_per_100, y_home_pts_per_100, sample_weights, away_player_ids, away_mpg
+    )
+    return {
+        "model_id": "DUMMY_RAPM_1805",
+        "tau_mpg": float(tau_mpg),
+        "rho_penalty": float(rho_penalty),
+        "home": home_fit,
+        "away": away_fit,
+    }
+
+
+def fit_two_side_wp_rapm_m101(
+    X_home_stints: np.ndarray,
+    X_away_stints: np.ndarray,
+    delta_wp: np.ndarray,
+    stint_weights: np.ndarray,
+    home_player_ids: Sequence[str],
+    away_player_ids: Sequence[str],
+    lambda_wp: float = 3500.0,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) Win-Probability RAPM (M-101):
+    Regresses stint-level win-probability added `delta_wp` onto signed lineup matrix
+    `[X_home_stints, -X_away_stints]` via weighted Ridge regression.
+    """
+    Xh = np.asarray(X_home_stints, dtype=np.float64)
+    Xa = np.asarray(X_away_stints, dtype=np.float64)
+    y_wp = np.asarray(delta_wp, dtype=np.float64)
+    w = np.maximum(1e-6, np.asarray(stint_weights, dtype=np.float64))
+
+    X_joint = np.hstack([Xh, -Xa])
+    sw = np.sqrt(w)[:, None]
+    Xw = X_joint * sw
+    yw = y_wp * sw[:, 0]
+
+    n_tot = X_joint.shape[1]
+    A = Xw.T @ Xw + float(lambda_wp) * np.eye(n_tot, dtype=np.float64)
+    beta = np.linalg.solve(A, Xw.T @ yw)
+
+    nh = Xh.shape[1]
+    home_map = {_to_ascii(pid): round(float(beta[i]), 6) for i, pid in enumerate(home_player_ids)}
+    away_map = {_to_ascii(pid): round(float(beta[nh + j]), 6) for j, pid in enumerate(away_player_ids)}
+    home_team = float(np.sum(beta[:nh]))
+    away_team = float(np.sum(beta[nh:]))
+    return {
+        "model_id": "WP_RAPM_M101",
+        "lambda_wp": float(lambda_wp),
+        "home_players": home_map,
+        "away_players": away_map,
+        "home_team_wp_rapm": round(home_team, 6),
+        "away_team_wp_rapm": round(away_team, 6),
+        "net_wp_rapm_diff": round(home_team - away_team, 6),
+    }
+
+
+def _kalman_filter_1d(
+    observations: Sequence[float],
+    phi: float = 0.985,
+    process_var: float = 0.15,
+    obs_var: float = 2.5,
+    init_mean: float = 0.0,
+    init_var: float = 4.0,
+) -> Dict[str, Any]:
+    x = float(init_mean)
+    P = float(init_var)
+    k_last = 0.0
+    traj: List[float] = []
+    for y in observations:
+        x_pred = float(phi) * x
+        P_pred = (float(phi) ** 2) * P + float(process_var)
+        k_last = P_pred / max(1e-9, P_pred + float(obs_var))
+        x = x_pred + k_last * (float(y) - x_pred)
+        P = (1.0 - k_last) * P_pred
+        traj.append(round(x, 4))
+    return {
+        "posterior_mean": round(x, 4),
+        "posterior_var": round(P, 4),
+        "posterior_sd": round(math.sqrt(max(0.0, P)), 4),
+        "kalman_gain_last": round(k_last, 4),
+        "n_steps": len(observations),
+        "trajectory": traj,
+    }
+
+
+def run_two_side_darko_kalman_m098(
+    home_obs_series: Sequence[float],
+    away_obs_series: Sequence[float],
+    phi: float = 0.985,
+    process_var: float = 0.15,
+    obs_var: float = 2.5,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) DARKO Kalman Filter (M-098) for latent daily talent tracking.
+    """
+    home_kf = _kalman_filter_1d(home_obs_series, phi=phi, process_var=process_var, obs_var=obs_var)
+    away_kf = _kalman_filter_1d(away_obs_series, phi=phi, process_var=process_var, obs_var=obs_var)
+    diff = home_kf["posterior_mean"] - away_kf["posterior_mean"]
+    return {
+        "model_id": "DARKO_KALMAN_M098",
+        "home": home_kf,
+        "away": away_kf,
+        "home_minus_away_darko_diff": round(diff, 4),
+    }
+
+
+def compute_two_side_voronoi_3d_reb_ma389_sp22(
+    home_players_xyz: Sequence[Mapping[str, Any]],
+    away_players_xyz: Sequence[Mapping[str, Any]],
+    ball_miss_xyz: Tuple[float, float, float] = (5.25, 25.0, 10.0),
+    sink_prob: float = 0.045,
+    sigma_ft: float = 7.5,
+    reach_weight: float = 0.35,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) Voronoi 3D Rebounding (ma389-sp22) with Sinkhorn conservation:
+    Evaluates 3D court-space Voronoi territory + reach advantage across all 10 on-court
+    players (5 home + 5 away) plus explicit Team/OOB sink (`sink_prob >= 0.0219`).
+    """
+    if len(home_players_xyz) != 5 or len(away_players_xyz) != 5:
+        raise ValueError("Voronoi 3D REB requires exactly 5 home and 5 away players")
+    sink_p = float(sink_prob)
+    if sink_p < NESSIS_MIN_TEAM_OOB_SINK or sink_p >= 0.50:
+        raise ValueError("sink_prob must be in [0.0219, 0.50)")
+
+    all_p = [("home", p) for p in home_players_xyz] + [("away", p) for p in away_players_xyz]
+    bx, by, bz = float(ball_miss_xyz[0]), float(ball_miss_xyz[1]), float(ball_miss_xyz[2])
+
+    coords = np.zeros((10, 3), dtype=np.float64)
+    logits = np.zeros(10, dtype=np.float64)
+    for i, (side_lbl, p) in enumerate(all_p):
+        px = _safe_float(p.get("x"), 10.0)
+        py = _safe_float(p.get("y"), 25.0)
+        pz = _safe_float(p.get("z_reach"), 9.0)
+        boxout = _safe_float(p.get("boxout_bonus"), 0.0)
+        coords[i] = [px, py, pz]
+        dist3d = math.sqrt((px - bx) ** 2 + (py - by) ** 2 + (pz - bz) ** 2)
+        logits[i] = -(dist3d ** 2) / (2.0 * max(1.0, float(sigma_ft)) ** 2) + float(reach_weight) * (pz - 9.0) + boxout
+
+    # 3D Voronoi cell volume share on half-court bounding box [0..28] x [0..50] x [7..12]
+    gx = np.linspace(0.0, 28.0, 8)
+    gy = np.linspace(0.0, 50.0, 10)
+    gz = np.linspace(7.0, 12.0, 3)
+    mesh = np.stack(np.meshgrid(gx, gy, gz, indexing="ij"), axis=-1).reshape(-1, 3)
+    d2_grid = np.sum((mesh[:, None, :] - coords[None, :, :]) ** 2, axis=2)
+    owners = np.argmin(d2_grid, axis=1)
+    voronoi_shares = np.bincount(owners, minlength=10).astype(np.float64) / float(len(owners))
+
+    # Sinkhorn-conserved 10-player + sink allocation
+    raw_weights = np.exp(logits - np.max(logits)) * (0.5 + voronoi_shares)
+    c_target = (1.0 - sink_p) * (raw_weights / float(np.sum(raw_weights)))
+    cost_vec = np.sum((coords - np.array([bx, by, bz])) ** 2, axis=1, keepdims=True).T
+    ot = solve_entropic_sinkhorn_ot([1.0 - sink_p], c_target, cost_vec, eps=0.25)
+    probs = ot["P"][0]
+
+    home_out: List[Dict[str, Any]] = []
+    away_out: List[Dict[str, Any]] = []
+    for i, (side_lbl, p) in enumerate(all_p):
+        rec = {
+            "player_id": _to_ascii(p.get("player_id", f"{side_lbl}_{i}")),
+            "voronoi_3d_share": round(float(voronoi_shares[i]), 6),
+            "reb_prob": round(float(probs[i]), 6),
+        }
+        if side_lbl == "home":
+            home_out.append(rec)
+        else:
+            away_out.append(rec)
+
+    home_total = float(sum(r["reb_prob"] for r in home_out))
+    away_total = float(sum(r["reb_prob"] for r in away_out))
+    return {
+        "model_id": "VORONOI_3D_REB_MA389_SP22",
+        "sink_prob": round(sink_p, 6),
+        "home_players": home_out,
+        "away_players": away_out,
+        "home_total_reb_prob": round(home_total, 6),
+        "away_total_reb_prob": round(away_total, 6),
+        "total_conserved_mass": round(home_total + away_total + sink_p, 6),
+    }
+
+
+def _spielman_kron_side(
+    adj_matrix: Sequence[Sequence[float]],
+    raw_assists: Sequence[float],
+    active_indices: Sequence[int],
+    eps: float = 0.05,
+) -> Dict[str, Any]:
+    W = np.maximum(0.0, np.asarray(adj_matrix, dtype=np.float64))
+    W_sym = 0.5 * (W + W.T)
+    np.fill_diagonal(W_sym, 0.0)
+    n = W_sym.shape[0]
+    L = np.diag(np.sum(W_sym, axis=1)) - W_sym
+
+    S = list(active_indices)
+    B = [i for i in range(n) if i not in set(S)]
+    if B:
+        L_ss = L[np.ix_(S, S)]
+        L_sb = L[np.ix_(S, B)]
+        L_bs = L[np.ix_(B, S)]
+        L_bb = L[np.ix_(B, B)] + 1e-6 * np.eye(len(B), dtype=np.float64)
+        L_kron = L_ss - L_sb @ np.linalg.solve(L_bb, L_bs)
+    else:
+        L_kron = L[np.ix_(S, S)]
+
+    # Regularized Laplacian pseudoinverse -> effective resistance & flow centrality
+    m = len(S)
+    L_pinv = np.linalg.pinv(L_kron + 1e-6 * np.eye(m, dtype=np.float64))
+    diag_p = np.diag(L_pinv)
+    R_eff = diag_p[:, None] + diag_p[None, :] - 2.0 * L_pinv
+    R_eff = np.maximum(0.0, R_eff)
+
+    raw_s = np.maximum(0.0, np.asarray([raw_assists[i] for i in S], dtype=np.float64))
+    tot_ast = float(np.sum(raw_s))
+    if tot_ast <= 0.0:
+        return {
+            "raw_total_assists": 0.0,
+            "redistributed_total_assists": 0.0,
+            "conservation_abs_err": 0.0,
+            "redistributed_assists": [0.0] * m,
+            "kron_laplacian_trace": round(float(np.trace(L_kron)), 6),
+        }
+
+    # Target centrality blends raw assists with Kron inverse-resistance flow centrality
+    inv_r = np.sum(1.0 / (1.0 + R_eff), axis=1) - 1.0
+    inv_r = np.maximum(1e-6, inv_r)
+    centrality = inv_r / float(np.sum(inv_r))
+    c_target = 0.75 * raw_s + 0.25 * (tot_ast * centrality)
+    c_target = c_target * (tot_ast / float(np.sum(c_target)))
+
+    ot = solve_entropic_sinkhorn_ot(raw_s, c_target, R_eff, eps=eps)
+    redist = np.sum(ot["P"], axis=0)
+    return {
+        "raw_total_assists": round(tot_ast, 6),
+        "redistributed_total_assists": round(float(np.sum(redist)), 6),
+        "conservation_abs_err": round(abs(float(np.sum(redist)) - tot_ast), 10),
+        "redistributed_assists": [round(float(v), 6) for v in redist],
+        "kron_laplacian_trace": round(float(np.trace(L_kron)), 6),
+    }
+
+
+def compute_two_side_spielman_kron_assist_2302_11362(
+    home_adj: Sequence[Sequence[float]],
+    away_adj: Sequence[Sequence[float]],
+    home_raw_ast: Sequence[float],
+    away_raw_ast: Sequence[float],
+    home_active_indices: Sequence[int] = (0, 1, 2, 3, 4),
+    away_active_indices: Sequence[int] = (0, 1, 2, 3, 4),
+    eps: float = 0.05,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) Spielman Kron Reduction Assist Redistribution (2302.11362)
+    with Sinkhorn-Knopp assist conservation.
+    """
+    home_res = _spielman_kron_side(home_adj, home_raw_ast, home_active_indices, eps=eps)
+    away_res = _spielman_kron_side(away_adj, away_raw_ast, away_active_indices, eps=eps)
+    return {
+        "model_id": "SPIELMAN_KRON_ASSIST_2302_11362",
+        "home": home_res,
+        "away": away_res,
+    }
+
+
+def _franks_counterpoints_side(
+    off_pts_expected: Sequence[float],
+    off_pts_actual: Sequence[float],
+    def_vs_off_cost: Sequence[Sequence[float]],
+    eps: float = 0.05,
+) -> Dict[str, Any]:
+    exp_arr = np.asarray(off_pts_expected, dtype=np.float64)
+    act_arr = np.asarray(off_pts_actual, dtype=np.float64)
+    C = np.asarray(def_vs_off_cost, dtype=np.float64)
+    n_def, n_off = C.shape
+    r_def = np.full(n_def, 1.0 / float(n_def), dtype=np.float64)
+    c_off = np.full(n_off, 1.0 / float(n_off), dtype=np.float64)
+    ot = solve_entropic_sinkhorn_ot(r_def, c_off, C, eps=eps)
+    P = ot["P"]
+    # Column-normalized matchup responsibility weights sum to 1.0 per offensive player
+    col_sums = np.maximum(1e-12, np.sum(P, axis=0, keepdims=True))
+    W_resp = P / col_sums
+    delta_pts = exp_arr - act_arr
+    def_saved = W_resp @ delta_pts
+    tot_saved = float(np.sum(delta_pts))
+    return {
+        "defender_counterpoints_saved": [round(float(v), 6) for v in def_saved],
+        "total_points_saved": round(float(np.sum(def_saved)), 6),
+        "expected_minus_actual_total": round(tot_saved, 6),
+        "conservation_abs_err": round(abs(float(np.sum(def_saved)) - tot_saved), 10),
+        "sinkhorn_row_err": ot["row_marginal_err"],
+        "sinkhorn_col_err": ot["col_marginal_err"],
+    }
+
+
+def compute_two_side_franks_counterpoints_1503_01898(
+    home_off_pts_expected: Sequence[float],
+    home_off_pts_actual: Sequence[float],
+    away_off_pts_expected: Sequence[float],
+    away_off_pts_actual: Sequence[float],
+    home_def_vs_away_cost: Sequence[Sequence[float]],
+    away_def_vs_home_cost: Sequence[Sequence[float]],
+    eps: float = 0.05,
+) -> Dict[str, Any]:
+    """
+    Two-side (home + away) Franks Counterpoints (1503.01898) spatial matchup
+    shot-suppression attribution with Sinkhorn-conserved defensive credit.
+    """
+    home_def = _franks_counterpoints_side(
+        away_off_pts_expected, away_off_pts_actual, home_def_vs_away_cost, eps=eps
+    )
+    away_def = _franks_counterpoints_side(
+        home_off_pts_expected, home_off_pts_actual, away_def_vs_home_cost, eps=eps
+    )
+    return {
+        "model_id": "FRANKS_COUNTERPOINTS_1503_01898",
+        "home_defense_counterpoints": home_def,
+        "away_defense_counterpoints": away_def,
+        "net_home_def_minus_away_def_saved": round(
+            home_def["total_points_saved"] - away_def["total_points_saved"], 6
+        ),
+    }
+
+
+# ===========================================================================
 # 6. Lake Loader & End-to-End Receipt Generator
 # ===========================================================================
 

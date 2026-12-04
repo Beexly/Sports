@@ -272,6 +272,7 @@ describe("workflow schedule literals", () => {
       "ev-live-snapshot-publisher.yml",
       "nba-daily-slate-refresh.yml",
       "nba-pinnacle-487-paper-loop.yml",
+      "nfl-nba-hands-off-automation.yml",
       "self-site-security-audit.yml",
     ]);
     const active = workflowFiles()

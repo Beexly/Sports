@@ -213,4 +213,13 @@ describe("nba-slate", () => {
     expect(result.valid).toBe(false);
     expect(result.errors.some((e) => e.includes("roster slots"))).toBe(true);
   });
+
+  it("quarantines unverified 1800 + mu*210 formula salaries and normalizes ESPN team abbreviations", () => {
+    const slate = loadRealNbaDfsSlate();
+    expect(slate.status).toBe("LIVE");
+    expect(slate.salaryVerified).toBe(false);
+    for (const p of slate.players) {
+      expect(["GS", "NY", "NO", "SA", "UTAH", "WSH"]).not.toContain(p.team);
+    }
+  });
 });
