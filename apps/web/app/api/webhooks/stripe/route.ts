@@ -194,13 +194,21 @@ async function handleStripeEvent(event: Stripe.Event): Promise<void> {
       // Conversion signal — a checkout session completed and entitlement was
       // synced (or attempted). Inert no-op until a provider is wired.
       track("checkout_complete", { tier: completedTier ?? "UNKNOWN" });
-      void capturePostHogServerEvent(
+      const stripeAmountCents = session.amount_total ?? 0;
+      const stripePackageSlug =
+        session.metadata?.packageSlug || session.metadata?.package || completedTier || "unknown";
+      await capturePostHogServerEvent(
         "checkout_completed",
         String(session.metadata?.userId || session.customer || session.id),
         {
           provider: "stripe",
           tier: completedTier ?? "UNKNOWN",
-          packageSlug: session.metadata?.packageSlug || session.metadata?.package || completedTier || "unknown",
+          packageSlug: stripePackageSlug,
+          package_slug: stripePackageSlug,
+          amount_cents: stripeAmountCents,
+          amount_usd: Number((stripeAmountCents / 100).toFixed(2)),
+          currency: session.currency || "usd",
+          event_id: session.id,
         },
       );
       // Reconcile the durable CheckoutAttempt (Phase 1P). Best-effort by

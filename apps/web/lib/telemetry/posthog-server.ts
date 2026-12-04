@@ -15,8 +15,9 @@ export async function capturePostHogServerEvent(
   event: string,
   distinctId: string,
   properties: Record<string, unknown> = {},
+  options?: { forceInTest?: boolean; timeoutMs?: number },
 ): Promise<void> {
-  if (process.env["NODE_ENV"] === "test") return;
+  if (process.env["NODE_ENV"] === "test" && !options?.forceInTest) return;
   const cleanId = distinctId.trim();
   if (!cleanId) return;
 
@@ -31,6 +32,11 @@ export async function capturePostHogServerEvent(
   const rawHost = resolvePostHogHost(process.env["NEXT_PUBLIC_POSTHOG_HOST"]);
   const host = rawHost.startsWith("/") ? POSTHOG_DEFAULT_HOST : rawHost;
   const safeProps = sanitizePostHogFunnelProps(properties);
+  const timeoutMs = options?.timeoutMs ?? 2000;
+  const signal =
+    typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(timeoutMs)
+      : undefined;
 
   try {
     await fetch(`${host}/capture/`, {
@@ -42,6 +48,7 @@ export async function capturePostHogServerEvent(
         distinct_id: cleanId,
         properties: safeProps,
       }),
+      ...(signal ? { signal } : {}),
     });
   } catch {
     // Observability is strictly non-blocking.

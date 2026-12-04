@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { captureError, initObservability } from "@/lib/observability/sentry";
+import { capturePostHogException, initPostHogClient } from "@/lib/telemetry/posthog-client";
 import { LogoMarkInline } from "@/components/brand/logo-mark-inline";
 
 /**
@@ -20,8 +21,13 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     initObservability();
+    initPostHogClient();
     console.error("[app] error boundary caught:", error);
     captureError(error, { digest: error.digest });
+    capturePostHogException(error, {
+      boundary: "app_error",
+      ...(error.digest ? { digest: error.digest } : {}),
+    });
   }, [error]);
 
   const isProd = process.env.NODE_ENV === "production";

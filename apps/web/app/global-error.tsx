@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { BRAND_COLORS, BRAND_NAME } from "@/lib/brand";
+import { capturePostHogException, initPostHogClient } from "@/lib/telemetry/posthog-client";
 
 /**
  * Last-resort error boundary.
@@ -29,7 +30,12 @@ export default function GlobalError({
   reset: () => void;
 }): JSX.Element {
   useEffect(() => {
+    initPostHogClient();
     console.error("[app] root layout error boundary caught:", error);
+    capturePostHogException(error, {
+      boundary: "global_error",
+      ...(error.digest ? { digest: error.digest } : {}),
+    });
   }, [error]);
 
   const isProd = process.env.NODE_ENV === "production";

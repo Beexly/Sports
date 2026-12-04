@@ -110,6 +110,7 @@ export function normalizePublicSlateHeading(rawLabel: string | null | undefined)
  */
 export const PUBLIC_STOREFRONT_AND_OG_PATHS: readonly string[] = [
   "/",
+  "/links",
   "/packages",
   "/pricing",
   "/ev",
