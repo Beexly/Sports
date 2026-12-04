@@ -5,11 +5,25 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+const dbMocks = vi.hoisted(() => ({
+  isStubMode: vi.fn(() => true),
+  findUnique: vi.fn(async () => null as unknown),
+}));
+
 vi.hoisted(() => {
   if (process.env.FORCE_REAL_PRISMA !== "true") {
     process.env.DATABASE_URL = "stub";
   }
 });
+
+vi.mock("@sports/db", () => ({
+  isStubMode: dbMocks.isStubMode,
+  db: {
+    nbaSealedSlatePacket: {
+      findUnique: dbMocks.findUnique,
+    },
+  },
+}));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/fantasy/nba",
@@ -28,11 +42,13 @@ import {
   DISCRETE_DISPERSION_R,
   GET as GET_EV,
   STAT_ALIASES,
+  __resetEvBoardCacheForTests,
   buildCorrelatedSlips,
   fetchLiveCrossBookBoard,
   loadEvBoard,
   loadStage0NbaScratchedSet,
   normStat,
+  readNeonEvBoardSnapshot,
   sanitizeDiskPayload,
   type EvBoardPayload,
   type EvOpportunityRow,
@@ -80,7 +96,11 @@ function makeEvEdge(overrides: Partial<EvOpportunityRow>): EvOpportunityRow {
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
+  __resetEvBoardCacheForTests();
+  dbMocks.isStubMode.mockReset().mockReturnValue(true);
+  dbMocks.findUnique.mockReset().mockResolvedValue(null);
   while (tempDirs.length > 0) {
     const dir = tempDirs.pop();
     if (dir && fs.existsSync(dir)) {
@@ -555,5 +575,139 @@ describe("NBA +EV Scanner & DFS Slate Integration", () => {
     expect(nbaJson.counts.total_edges).toBe(nbaJson.edges.length);
     expect(nbaJson.counts.by_sport.NHL).toBeGreaterThanOrEqual(1);
     expect(nbaJson.correlatedSlips.every((s) => s.sport === "NBA")).toBe(true);
+  });
+
+  it("reads fresh Neon EV snapshot outside 08:30-12:30 UTC sleep window and applies Stage-0 NBA scratch filtering", async () => {
+    const outsideSleepMs = Date.parse("2026-12-03T18:00:00.000Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(outsideSleepMs);
+
+    dbMocks.isStubMode.mockReturnValue(false);
+    const snapshotPayload: EvBoardPayload = {
+      generated_at: new Date(outsideSleepMs - 10 * 60_000).toISOString(),
+      counts: {
+        total_edges: 3,
+        sharp_vs_soft: 3,
+        cross_book_gaps: 0,
+        correlated_slips: 0,
+        by_sport: { NFL: 0, NBA: 2, NHL: 1, CFB: 0 },
+      },
+      edges: [
+        makeEvEdge({
+          id: "neon-nba-ant",
+          sport: "NBA",
+          player_name: "Anthony Edwards",
+          team: "MIN",
+          stat_key: "pts",
+          stat_display: "Points",
+        }),
+        makeEvEdge({
+          id: "neon-nba-jokic",
+          sport: "NBA",
+          player_name: "Nikola Jokic",
+          team: "DEN",
+          stat_key: "pts",
+          stat_display: "Points",
+        }),
+        makeEvEdge({
+          id: "neon-nhl-mcdavid",
+          sport: "NHL",
+          player_name: "Connor McDavid",
+          team: "EDM",
+          stat_key: "sog",
+          stat_display: "Shots on Goal",
+        }),
+      ],
+      correlated_slips: [],
+    };
+    dbMocks.findUnique.mockResolvedValue({
+      id: "ev_board_v1_latest",
+      sealedAt: new Date(outsideSleepMs - 10 * 60_000),
+      payloadJson: snapshotPayload,
+    });
+
+    const board = await readNeonEvBoardSnapshot(outsideSleepMs, new Set(["anthony edwards"]));
+    expect(dbMocks.findUnique).toHaveBeenCalledTimes(1);
+    expect(dbMocks.findUnique).toHaveBeenCalledWith({
+      where: { id: "ev_board_v1_latest" },
+    });
+    expect(board).not.toBeNull();
+    expect(board!.source).toBe("neon_live");
+    expect(board!.edges.map((e) => e.player_name)).toEqual([
+      "Nikola Jokic",
+      "Connor McDavid",
+    ]);
+    expect(board!.counts.by_sport.NBA).toBe(1);
+    expect(board!.counts.by_sport.NHL).toBe(1);
+  });
+
+  it("issues zero Neon DB queries during the 08:30-12:30 UTC sleep window", async () => {
+    const insideSleepMs = Date.parse("2026-12-03T10:00:00.000Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(insideSleepMs);
+
+    dbMocks.isStubMode.mockReturnValue(false);
+    const board = await readNeonEvBoardSnapshot(insideSleepMs, new Set());
+    expect(board).toBeNull();
+    expect(dbMocks.findUnique).not.toHaveBeenCalled();
+  });
+
+  it("serves ?sport=NBA filtered Neon EV board with Cache-Control: no-store", async () => {
+    const outsideSleepMs = Date.parse("2026-12-03T18:15:00.000Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(outsideSleepMs);
+
+    dbMocks.isStubMode.mockReturnValue(false);
+    const snapshotPayload: EvBoardPayload = {
+      generated_at: new Date(outsideSleepMs - 5 * 60_000).toISOString(),
+      counts: {
+        total_edges: 2,
+        sharp_vs_soft: 2,
+        cross_book_gaps: 0,
+        correlated_slips: 0,
+        by_sport: { NFL: 0, NBA: 1, NHL: 1, CFB: 0 },
+      },
+      edges: [
+        makeEvEdge({
+          id: "neon-nba-jokic-2",
+          sport: "NBA",
+          player_name: "Nikola Jokic",
+          team: "DEN",
+          stat_key: "pts",
+          stat_display: "Points",
+        }),
+        makeEvEdge({
+          id: "neon-nhl-mcdavid-2",
+          sport: "NHL",
+          player_name: "Connor McDavid",
+          team: "EDM",
+          stat_key: "sog",
+          stat_display: "Shots on Goal",
+        }),
+      ],
+      correlated_slips: [],
+    };
+    dbMocks.findUnique.mockResolvedValue({
+      id: "ev_board_v1_latest",
+      sealedAt: new Date(outsideSleepMs - 5 * 60_000),
+      payloadJson: snapshotPayload,
+    });
+
+    const loaded = await loadEvBoard(new Set());
+    expect(loaded.source).toBe("neon_live");
+
+    const res = await GET_EV(new Request("http://localhost:3000/api/ev?sport=NBA"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toContain("no-store");
+    const json = (await res.json()) as {
+      source: string;
+      counts: { total_edges: number; by_sport: Record<string, number> };
+      edges: EvOpportunityRow[];
+    };
+    expect(json.source).toBe("neon_live");
+    expect(json.edges).toHaveLength(1);
+    expect(json.edges[0]?.sport).toBe("NBA");
+    expect(json.counts.total_edges).toBe(1);
+    expect(json.counts.by_sport.NHL).toBe(1);
   });
 });

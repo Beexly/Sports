@@ -17,15 +17,17 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import hashlib
 import json
 import math
+import os
 import re
 import time
 import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EV_OUT_PATH = REPO_ROOT / "data" / "ev" / "live_ev_board.json"
@@ -1293,11 +1295,138 @@ def _enrich_nfl_ev_rows_with_wave_j(edges: List[Dict[str, Any]], repo_root: Path
         return
 
 
+NEON_SLEEP_START_UTC_HM = 830
+NEON_SLEEP_END_UTC_HM = 1230
+NEON_EV_PACKET_ID = "ev_board_v1_latest"
+
+
+def is_in_neon_sleep_window(now_utc: Optional[datetime] = None) -> bool:
+    """Enforce Neon sleep-window guard (08:30-12:30 UTC -> skip DB calls)."""
+    ref = now_utc or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    else:
+        ref = ref.astimezone(timezone.utc)
+    hm = ref.hour * 100 + ref.minute
+    return NEON_SLEEP_START_UTC_HM <= hm < NEON_SLEEP_END_UTC_HM
+
+
+def _connect_neon(database_url: Optional[str] = None) -> Tuple[Any, Optional[str]]:
+    db_url = (database_url if database_url is not None else os.environ.get("DATABASE_URL", "")).strip()
+    if not db_url:
+        return None, "DATABASE_URL_UNSET"
+    try:
+        import psycopg  # type: ignore[import-not-found]
+
+        return psycopg.connect(db_url, connect_timeout=10), None
+    except ImportError:
+        pass
+    except Exception as exc:
+        return None, f"NEON_CONNECT_ERROR:{type(exc).__name__}"
+    try:
+        import psycopg2  # type: ignore[import-not-found]
+
+        return psycopg2.connect(db_url, connect_timeout=10), None
+    except ImportError:
+        return None, "PSYCOPG_UNAVAILABLE"
+    except Exception as exc:
+        return None, f"NEON_CONNECT_ERROR:{type(exc).__name__}"
+
+
+def persist_ev_board_to_neon(
+    board_payload: Mapping[str, Any],
+    now_utc: Optional[datetime] = None,
+    database_url: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Upsert the full EvBoardPayload JSON into "nba_sealed_slate_packets" (NbaSealedSlatePacket).
+    Enforces 08:30-12:30 UTC Neon sleep window and gracefully no-ops when DATABASE_URL
+    or psycopg/psycopg2 is unavailable.
+    """
+    ref_now = now_utc or datetime.now(timezone.utc)
+    if ref_now.tzinfo is None:
+        ref_now = ref_now.replace(tzinfo=timezone.utc)
+    else:
+        ref_now = ref_now.astimezone(timezone.utc)
+
+    if is_in_neon_sleep_window(ref_now):
+        return {"persisted": False, "skipped_reason": "NEON_SLEEP_WINDOW"}
+
+    conn, reason = _connect_neon(database_url=database_url)
+    if conn is None:
+        return {"persisted": False, "skipped_reason": reason}
+
+    payload_json = json.dumps(board_payload, separators=(",", ":"), ensure_ascii=True)
+    sha256_receipt = hashlib.sha256(payload_json.encode("utf-8")).hexdigest()
+
+    sql = """
+        INSERT INTO "nba_sealed_slate_packets" (
+            "id", "slateDate", "windowSlot", "lockVersion", "status", "readinessTier",
+            "publishOfficialPicksAllowed", "paperLedgerOnly", "payloadJson",
+            "sha256Receipt", "sealedAt", "updatedAt"
+        ) VALUES (
+            %s, %s, %s, %s, %s, %s,
+            %s, %s, %s::jsonb,
+            %s, %s, %s
+        )
+        ON CONFLICT ("id") DO UPDATE SET
+            "slateDate" = EXCLUDED."slateDate",
+            "windowSlot" = EXCLUDED."windowSlot",
+            "lockVersion" = EXCLUDED."lockVersion",
+            "status" = EXCLUDED."status",
+            "readinessTier" = EXCLUDED."readinessTier",
+            "publishOfficialPicksAllowed" = EXCLUDED."publishOfficialPicksAllowed",
+            "paperLedgerOnly" = EXCLUDED."paperLedgerOnly",
+            "payloadJson" = EXCLUDED."payloadJson",
+            "sha256Receipt" = EXCLUDED."sha256Receipt",
+            "sealedAt" = EXCLUDED."sealedAt",
+            "updatedAt" = EXCLUDED."updatedAt"
+    """
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                sql,
+                (
+                    NEON_EV_PACKET_ID,
+                    "EV_LIVE",
+                    "ev_board_v1",
+                    "v1",
+                    "LIVE",
+                    "ENGINE_A_LIVE_EV",
+                    False,
+                    False,
+                    payload_json,
+                    sha256_receipt,
+                    ref_now,
+                    ref_now,
+                ),
+            )
+        conn.commit()
+        return {
+            "persisted": True,
+            "id": NEON_EV_PACKET_ID,
+            "sha256_receipt": sha256_receipt,
+            "sealed_at": ref_now.isoformat(),
+        }
+    except Exception as exc:
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+        return {"persisted": False, "skipped_reason": f"NEON_WRITE_ERROR:{type(exc).__name__}"}
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="GSE Multi-Sport Soft-Book & Pick'em +EV Scanner")
     parser.add_argument("--leagues", default="NFL,NBA,NHL,CFB", help="Comma-separated sport keys")
     parser.add_argument("--dry-run", action="store_true", help="Do not overwrite data/ev/live_ev_board.json")
     parser.add_argument("--upload-cloud", action="store_true", help="Publish live_ev_board.json to GCS/R2 artifact bus")
+    parser.add_argument("--persist-neon", action="store_true", help="Persist live EV board snapshot to Neon NbaSealedSlatePacket")
     args = parser.parse_args()
     leagues = [s.strip().upper() for s in args.leagues.split(",") if s.strip()]
     board = run_live_scan(leagues=leagues, write_disk=not args.dry_run)
@@ -1305,7 +1434,19 @@ def main() -> None:
         from scripts.ops.gse_cloud_artifact_bus import publish_artifact_to_cloud
 
         board["cloud_bus"] = publish_artifact_to_cloud(EV_OUT_PATH, "live_ev_board.json")
-    print(json.dumps({"counts": board["counts"], "feed_status": board["feed_status"], "cloud_bus": board.get("cloud_bus")}, indent=2))
+    if args.persist_neon:
+        board["neon_persist"] = persist_ev_board_to_neon(board)
+    print(
+        json.dumps(
+            {
+                "counts": board["counts"],
+                "feed_status": board["feed_status"],
+                "cloud_bus": board.get("cloud_bus"),
+                "neon_persist": board.get("neon_persist"),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

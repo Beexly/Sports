@@ -2,8 +2,23 @@
 import fs from "node:fs";
 import path from "node:path";
 import React from "react";
-import { describe, expect, it, vi, afterEach } from "vitest";
+import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
 import { render, fireEvent, screen } from "@testing-library/react";
+
+const dbMocks = vi.hoisted(() => ({
+  isStubMode: vi.fn<() => boolean>(() => true),
+  findFirst: vi.fn(),
+}));
+
+vi.mock("@sports/db", () => ({
+  db: {
+    nbaSealedSlatePacket: {
+      findFirst: dbMocks.findFirst,
+    },
+  },
+  isStubMode: dbMocks.isStubMode,
+}));
+
 import {
   GET,
   buildHumanReason,
@@ -66,6 +81,11 @@ function readRepoRelativeFile(relPath: string): string {
 }
 
 describe("NBA Props Cheatsheet API and UI", () => {
+  beforeEach(() => {
+    dbMocks.isStubMode.mockReset().mockReturnValue(true);
+    dbMocks.findFirst.mockReset().mockResolvedValue(null);
+  });
+
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -212,6 +232,7 @@ describe("NBA Props Cheatsheet API and UI", () => {
     // 10:00 UTC = 04:00 CT (inside 02:30-06:30 CT sleep window)
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-03T10:00:00Z"));
+    dbMocks.isStubMode.mockReturnValue(false);
 
     const req = new Request("http://localhost:3000/api/props/nba");
     const res = await GET(req);
@@ -220,12 +241,92 @@ describe("NBA Props Cheatsheet API and UI", () => {
 
     expect(payload.sleepWindow.active).toBe(true);
     expect(payload.sleepWindow.neonTouched).toBe(false);
+    expect(dbMocks.findFirst).not.toHaveBeenCalled();
     expect(payload.rows.length).toBeGreaterThan(0);
 
     const routeSrc = readOwnedWebFile("app/api/props/nba/route.ts");
-    expect(routeSrc).not.toMatch(/@sports\/db/);
+    expect(routeSrc).toMatch(/isNeonSleepWindow/);
+    expect(routeSrc).toMatch(/isStubMode/);
     expect(routeSrc).not.toMatch(/from\s+["']pg["']/);
     expect(routeSrc).not.toMatch(/neondatabase/);
+  });
+
+  it("queries NbaSealedSlatePacket from Neon when awake and not in stub mode", async () => {
+    // 18:00 UTC = 12:00 CT (outside 08:30-12:30 UTC sleep window)
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-03T18:00:00Z"));
+    dbMocks.isStubMode.mockReturnValue(false);
+    dbMocks.findFirst.mockResolvedValue({
+      id: "nba_daily_2026-12-03_v1",
+      slateDate: "2026-12-03",
+      windowSlot: "daily_slate",
+      lockVersion: "v1",
+      payloadJson: {
+        summary: {
+          slate_date: "2026-12-03",
+          generated_at_utc: "2026-12-03T18:00:00Z",
+          games: [],
+        },
+        stage0: {
+          team_allowlists: {
+            BOS: ["Jayson Tatum"],
+            MIA: ["Bam Adebayo"],
+          },
+        },
+        dossiers: [
+          {
+            game_id: "nba_neon_test_01",
+            away_team: "MIA",
+            home_team: "BOS",
+            matchup: "MIA@BOS",
+            kickoff_utc: "2026-12-04T00:30:00Z",
+            stage1_26_layer_context: {
+              l01_schedule: { away_is_b2b: false, home_is_b2b: false },
+              l03_efficiency: { away_drtg_adj: 114.2, home_drtg_adj: 109.5 },
+            },
+            stage5_pinnacle_487: {
+              evaluations: [
+                {
+                  pickId: "neon_pkt_tatum_pts",
+                  gameId: "nba_neon_test_01",
+                  market_group: "PLAYER_PROP",
+                  player_name: "Jayson Tatum",
+                  prop_family: "PTS",
+                  line: 27.5,
+                  selection: "OVER 27.5",
+                  american_odds: -112,
+                  p_market_fair: 0.51,
+                  p_model: 0.56,
+                  edge: 0.05,
+                  ev_pct: 4.5,
+                  conviction_score: 92,
+                  decision: "PAPER_PLAY",
+                  analytic_meta: { causal_games_n: 10, pace_ratio: 1.02, matchup_ratio: 1.04 },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    });
+
+    const req = new Request("http://localhost:3000/api/props/nba");
+    const res = await GET(req);
+    expect(res.status).toBe(200);
+    const payload = (await res.json()) as NbaPropsApiPayload;
+
+    expect(dbMocks.findFirst).toHaveBeenCalledWith({
+      where: { windowSlot: "daily_slate" },
+      orderBy: { sealedAt: "desc" },
+    });
+    expect(payload.sleepWindow.active).toBe(false);
+    expect(payload.sleepWindow.neonTouched).toBe(true);
+    expect(payload.slateDate).toBe("2026-12-03");
+    expect(payload.rows).toHaveLength(1);
+    expect(payload.rows[0]?.player).toBe("Jayson Tatum");
+    expect(payload.rows[0]?.conviction).toBe(78);
+    expect(payload.rows[0]?.convictionDisplay).toBe("78/100");
+    expect(payload.rows[0]?.badge).toBe("Shadow Calibration Research");
   });
 
   it("renders NbaPropCheatsheet with L5 bar chart, interactive Alt-Line Slider, and <= 78/100 conviction", () => {
