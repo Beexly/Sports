@@ -47,7 +47,7 @@ jobs:
         if: steps.sleep_guard.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
-          pip install requests "psycopg[binary]"
+          pip install numpy scipy requests "psycopg[binary]"
 
       - name: Scan and persist EV live snapshot to Neon
         if: steps.sleep_guard.outputs.skip != 'true'
