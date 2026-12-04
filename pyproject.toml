@@ -37,6 +37,9 @@ dev = [
     "ruff>=0.6.0",
     "mypy>=1.11.0",
 ]
+quantiles = [
+    "pyvinecopulib>=1.0.0",
+]
 
 [project.scripts]
 gse = "gse_engine.cli:main"
