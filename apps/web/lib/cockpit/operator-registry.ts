@@ -1,9 +1,3 @@
-import {
-  AFFILIATE_PARTNERS,
-  getAffiliatePartner,
-  type AffiliatePartnerEntry,
-} from "@/config/affiliates";
-
 /**
  * Operator Registry - Promo Desk 2.0 runtime gate.
  *
@@ -12,6 +6,12 @@ import {
  * Demo rows may appear in cockpit QA surfaces, but never on public promo
  * surfaces.
  */
+
+import {
+  AFFILIATE_PARTNERS,
+  getAffiliatePartner,
+  type AffiliatePartnerEntry,
+} from "@/config/affiliates";
 
 export type OperatorClass =
   | "APPROVED_PARTNER"
