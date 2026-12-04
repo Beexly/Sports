@@ -22,7 +22,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -57,8 +56,8 @@ def _connect_neon(database_url: Optional[str] = None) -> Tuple[Any, Optional[str
         import psycopg  # type: ignore[import-not-found]
 
         return psycopg.connect(db_url, connect_timeout=10), None
-    except ImportError:
-        pass
+    except ImportError as imp_exc:
+        _ = imp_exc
     try:
         import psycopg2  # type: ignore[import-not-found]
 
@@ -80,18 +79,18 @@ def _read_json_optional(path: Path) -> Optional[Dict[str, Any]]:
 
 
 def _run_local_refresh(slate_date_override: Optional[str]) -> None:
-    workflow_script = REPO_ROOT / "scripts" / "ops" / "nba_connected_game_workflow.py"
-    dfs_script = (
-        REPO_ROOT / "intelligence" / "nba" / "dfs" / "nba_dk_classic_and_showdown_optimizer.py"
-    )
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from scripts.ops.nba_connected_game_workflow import main as wf_main
+    from intelligence.nba.dfs.nba_dk_classic_and_showdown_optimizer import main as dfs_main
 
-    wf_cmd: List[str] = [sys.executable, str(workflow_script)]
-    if slate_date_override:
-        wf_cmd.extend(["--date", slate_date_override])
-    subprocess.run(wf_cmd, cwd=str(REPO_ROOT), check=True)
-
-    dfs_cmd: List[str] = [sys.executable, str(dfs_script)]
-    subprocess.run(dfs_cmd, cwd=str(REPO_ROOT), check=True)
+    wf_args = ["--date", slate_date_override] if slate_date_override else []
+    wf_rc = wf_main(wf_args)
+    if wf_rc != 0:
+        raise RuntimeError(f"nba_connected_game_workflow exited with {wf_rc}")
+    dfs_rc = dfs_main()
+    if dfs_rc != 0:
+        raise RuntimeError(f"nba_dk_classic_and_showdown_optimizer exited with {dfs_rc}")
 
 
 def _load_dossiers(

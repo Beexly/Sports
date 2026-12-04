@@ -224,13 +224,18 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
     }
   }
 
+  const allowedNbaDirs = roots.map((r) => path.resolve(r, "data", "nba"));
   const seen = new Set<string>();
   for (const p of candidates) {
-    if (seen.has(p)) continue;
-    seen.add(p);
+    const resolvedP = path.resolve(p);
+    if (!allowedNbaDirs.some((dir) => resolvedP.startsWith(`${dir}${path.sep}`))) {
+      continue;
+    }
+    if (seen.has(resolvedP)) continue;
+    seen.add(resolvedP);
     try {
-      if (!fs.existsSync(p)) continue;
-      const doc = JSON.parse(fs.readFileSync(p, "utf-8")) as RawStage0Doc;
+      if (!fs.existsSync(resolvedP)) continue;
+      const doc = JSON.parse(fs.readFileSync(resolvedP, "utf-8")) as RawStage0Doc;
       slateDate = extractExcludedFromStage0Doc(doc, excluded) ?? slateDate;
       break;
     } catch {
