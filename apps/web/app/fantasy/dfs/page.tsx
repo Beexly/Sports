@@ -23,6 +23,14 @@ export const metadata: Metadata = {
     "Plain-English NFL DFS game-environment breakdowns, target volume notes, cash cores, and tournament stack blueprints.",
   alternates: { canonical: "/fantasy/dfs" },
   robots: { index: false, follow: true },
+  openGraph: {
+    title: "DFS Slate Breakdown & Lineup Builder | Galaxy Sports Edge",
+    description:
+      "Plain-English NFL DFS game-environment breakdowns, target volume notes, cash cores, and tournament stack blueprints.",
+    url: "https://www.galaxysportsedge.com/fantasy/dfs",
+    siteName: "Galaxy Sports Edge",
+    type: "website",
+  },
 };
 
 export default async function DfsSuitePage() {
