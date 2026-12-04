@@ -1,0 +1,142 @@
+name: NFL and NBA Hands-Off Automation
+
+on:
+  schedule:
+    # Awake hours only (strictly excludes 08:30-12:30 UTC Neon sleep window)
+    - cron: "0 13 * * *"
+    - cron: "0 14 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 20 * * 5"
+    - cron: "0 22 * * 1,4"
+    - cron: "30 22 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Automation mode to execute"
+        required: true
+        default: "health-audit"
+        type: choice
+        options:
+          - health-audit
+          - nfl-pregame-sync
+          - nfl-postgame-settle
+          - nba-pretip-sync
+          - nba-postgame-settle
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nfl-nba-hands-off-automation
+  cancel-in-progress: false
+
+jobs:
+  hands-off-automation:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_PICKS_ENABLED: "false"
+      LIVE_BOARD: "false"
+      PUBLISH_LEDGER: "false"
+      PERFORMANCE_STATS: "false"
+    steps:
+      - name: Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: sleep_guard
+        shell: bash
+        run: |
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping run inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Python 3.11
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run 07:00 CT Postgame Settlement (NBA daily + NFL Mon/Tue/Fri)
+        if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '0 13 * * *' || github.event.inputs.mode == 'nba-postgame-settle' || github.event.inputs.mode == 'nfl-postgame-settle')
+        shell: bash
+        run: |
+          set -euo pipefail
+          DOW_UTC="$(date -u +%u)"
+          if [ "${{ github.event.inputs.mode }}" = "nfl-postgame-settle" ]; then
+            python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-postgame-settle
+          elif [ "${{ github.event.inputs.mode }}" = "nba-postgame-settle" ]; then
+            python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-postgame-settle
+          else
+            python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-postgame-settle
+            if [ "$DOW_UTC" = "1" ] || [ "$DOW_UTC" = "2" ] || [ "$DOW_UTC" = "5" ]; then
+              python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-postgame-settle
+            fi
+          fi
+
+      - name: Run 08:00 CT Daily Cron Matrix and Hygiene Health Audit
+        if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '0 14 * * *' || github.event.inputs.mode == 'health-audit')
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode health-audit --allow-missing-ml-service
+
+      - name: Run 10:00 CT Morning NBA Pretip + Sunday NFL Pregame Sync
+        if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '0 16 * * *' || github.event.inputs.mode == 'nba-pretip-sync' || github.event.inputs.mode == 'nfl-pregame-sync')
+        shell: bash
+        run: |
+          set -euo pipefail
+          DOW_UTC="$(date -u +%u)"
+          if [ "${{ github.event.inputs.mode }}" = "nfl-pregame-sync" ]; then
+            python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-pregame-sync
+          elif [ "${{ github.event.inputs.mode }}" = "nba-pretip-sync" ]; then
+            python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-pretip-sync
+          else
+            python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-pretip-sync
+            if [ "$DOW_UTC" = "7" ]; then
+              python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-pregame-sync
+            fi
+          fi
+
+      - name: Run Friday 14:00 CT NFL Injury Designation Sweep
+        if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '0 20 * * 5'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-pregame-sync
+
+      - name: Run Mon/Thu 16:00 CT Primetime NFL Pregame Sync
+        if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '0 22 * * 1,4'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-pregame-sync
+
+      - name: Run 16:30 CT Daily NBA Pretip Lock Sweep
+        if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '30 22 * * *'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-pretip-sync
+
+      - name: Upload Automation Receipts
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-nba-hands-off-receipts-${{ github.run_id }}
+          path: |
+            data/engine/automation/
+            brain/feeds/
+          if-no-files-found: ignore
+          retention-days: 7
