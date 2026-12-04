@@ -9,6 +9,7 @@
 
 import Link from "next/link";
 import { STALENESS_LAW, type DoctrineBoard } from "@/lib/board/staleness-law";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 
 export function DoctrineBoardView({
   board,
@@ -40,6 +41,28 @@ export function DoctrineBoardView({
           {board.headline}
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">{board.subline}</p>
+        {board.zone1.length === 0 ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/ev"
+              className="inline-flex min-h-[42px] items-center rounded bg-plasma px-5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-plasma-ink transition hover:bg-plasma-glow"
+            >
+              Open Live +EV Scanner -&gt;
+            </Link>
+            <Link
+              href="/matchups"
+              className="inline-flex min-h-[42px] items-center rounded border border-mineral-hi bg-carbon px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ion-white transition hover:border-plasma"
+            >
+              {getActiveSlateMeta().slateLabel} Matchup X-Ray -&gt;
+            </Link>
+            <Link
+              href="/packages"
+              className="inline-flex min-h-[42px] items-center rounded border border-mineral bg-carbon px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ion-1 transition hover:border-plasma hover:text-ion-white"
+            >
+              View Active Packs &amp; Pro -&gt;
+            </Link>
+          </div>
+        ) : null}
       </div>
 
       {/* Zone 1 - plays */}

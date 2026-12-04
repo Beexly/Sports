@@ -384,6 +384,7 @@ const nextConfig = {
       { source: "/login", destination: "/auth/signin", permanent: false },
       { source: "/checkout", destination: "/pricing", permanent: false },
       { source: "/subscribe", destination: "/pricing", permanent: false },
+      { source: "/packs", destination: "/packages", permanent: true },
       { source: "/dfs", destination: "/fantasy/dfs", permanent: true },
       { source: "/injuries", destination: "/stats/injuries", permanent: false },
       { source: "/injury-report", destination: "/stats/injuries", permanent: false },
@@ -437,13 +438,13 @@ const nextConfig = {
     // (the production bundle has zero `eval(` / `new Function(` calls). Splitting
     // it out of the production `script-src` is the security fix — see P13-05.
     const scriptSrcProd =
-      "'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://static.cloudflareinsights.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://tpc.googlesyndication.com";
+      "'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://static.cloudflareinsights.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://ep2.adtrafficquality.google";
     const scriptSrcDev = `${scriptSrcProd} 'unsafe-eval'`;
     // Sentry + PostHog client-side telemetry: connect-src must allow Sentry ingest
     // and PostHog US cloud endpoints or client DSN / $pageview transport silently
     // fails in production (and triggers CSP rejections on Mobile Safari).
     const connectSrc =
-      "'self' https://www.clarity.ms https://*.clarity.ms https://*.vercel-insights.com https://api.stripe.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://cloudflareinsights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://ep1.adtrafficquality.google";
+      "'self' https://www.clarity.ms https://*.clarity.ms https://*.vercel-insights.com https://api.stripe.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://cloudflareinsights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
     const baseCsp = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -455,7 +456,7 @@ const nextConfig = {
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
       `connect-src ${connectSrc}`,
-      "frame-src https://js.stripe.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com",
+      "frame-src https://js.stripe.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep2.adtrafficquality.google",
       "worker-src 'self' blob:",
     ];
     const cspValue = isDev

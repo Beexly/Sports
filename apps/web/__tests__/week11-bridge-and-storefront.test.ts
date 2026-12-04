@@ -66,7 +66,8 @@ describe("Task 4: Week 11 sealed slate, bridge, catalog, two-door offers, and pr
   it("bridges Week 11 IND @ HOU and Sunday Main Slate without free paid picks or MIA @ BUF literal", async () => {
     const bridge = await import("@/lib/engine/engine-live-bridge");
 
-    expect(bridge.OFFICIAL_VERIFIED_LEDGER_2026.overallRecord).toBe("79-46-0");
+    // Updated per bf6ad6a57: audited official ledger is 38-13-1 (+22.85u) as of 2026-12-03.
+    expect(bridge.OFFICIAL_VERIFIED_LEDGER_2026.overallRecord).toBe("38-13-1");
     expect(bridge.OFFICIAL_VERIFIED_LEDGER_2026.supersededPriorSnapshot).toContain("47-19-1");
     expect(bridge.FREE_TNF_GAME_ENVIRONMENT_ANALYTICS.matchup).toContain("IND @ HOU");
     expect(bridge.FREE_TNF_GAME_ENVIRONMENT_ANALYTICS.windowSlot).toContain("Week 11");

@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 /**
  * Dynamic OpenGraph card for `/packages`.
- * Canonical GSE Brand Tokens (#0B0F19 obsidian, #00E5FF cyan, #F5B700 gold, #F8FAFC white).
+ * Canonical FIELD Brand Tokens (#08090C carbon ground, #FF4D2E ember, #EDE8E0 bone).
  */
 export default async function Image() {
   return new ImageResponse(

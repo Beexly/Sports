@@ -25,6 +25,8 @@ const RETIRED: Record<string, string> = {
   "#F6F7FA": "#F5F7FF (Starlight White)",
   "#100D1D": "#0D1117 (Cosmic Gray)",
   "#04060a": "#05070B (Obsidian Black)",
+  "#00E5FF": "#FF4D2E (Field Ember) / #C4BFB6 (Fog)",
+  "#F5B700": "#FF4D2E (Field Ember)",
 };
 
 function walk(dir: string, out: string[]): void {

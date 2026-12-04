@@ -24,7 +24,7 @@ export const FIVE_REVENUE_PILLARS: readonly RevenuePillar[] = [
   { label: "Sniper Picks", href: "/picks", desc: "Strict 3-8 plays/week NFL Sniper board" },
   { label: "DK DFS", href: "/fantasy/dfs", desc: "DraftKings Cash & GPP lineup builder" },
   { label: "Record", href: "/record", desc: "Verified public settlement ledger" },
-  { label: "Packs & Pro", href: "/packages", desc: "Pro membership & auto-rotating slate packs" },
+  { label: "Pricing", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
 ];
 
 export const COMMERCIAL_REVENUE_PILLARS = FIVE_REVENUE_PILLARS;
@@ -42,7 +42,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
 
           <nav className="nav-links" aria-label="Primary">
             <a href="/ev">LIVE +EV</a>
-            <a href="/packages">PRO &amp; PACKS</a>
+            <a href="/pricing">PRO &amp; PACKS</a>
             <a href="/record">RECORD</a>
           </nav>
         </div>
@@ -50,17 +50,17 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
         {right}
       </div>
 
-      {/* This week's packs — quiet type row; scrolls sideways on phones. */}
+      {/* This week's packs — quiet secondary bar; scrolls sideways on phones. */}
       <div
-        className="nav-pillars-bar border-t border-mineral bg-obsidian"
+        className="nav-pillars-bar border-t border-mineral/70 bg-carbon"
         data-testid="five-revenue-pillars-bar"
       >
-        <div className="container flex items-center gap-6">
-          <span className="hidden shrink-0 text-[11px] font-medium uppercase tracking-[0.14em] text-ion-2 sm:inline">
-            This week
+        <div className="container flex items-center gap-5">
+          <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-ion-2 sm:inline">
+            Desks
           </span>
           <nav
-            className="flex min-w-0 flex-1 items-center gap-6 overflow-x-auto whitespace-nowrap py-2.5 text-[13px] sm:gap-8"
+            className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-1.5 text-[11px] uppercase tracking-[0.1em] sm:gap-7"
             aria-label="This week’s packs"
           >
             {FIVE_REVENUE_PILLARS.map((pillar) => (
@@ -68,7 +68,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
                 key={pillar.href}
                 href={pillar.href}
                 title={pillar.desc}
-                className="shrink-0 text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline"
+                className="shrink-0 text-ion-2 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline"
               >
                 {pillar.label}
               </a>

@@ -349,8 +349,9 @@ describe("Neon sleep-window guards & Week 12 Sunday Nov 29 surface harmony", () 
     expect(isPackWindowOpen("SUNDAY_FULL", new Date("2026-12-01T01:00:00Z"))).toBe(true);
     expect(isPackWindowOpen("SUNDAY_FULL", new Date("2026-12-01T04:29:00Z"))).toBe(true);
 
+    // Updated per ad9b2d710: Week 13 Sunday 12-game main slate + MNF DAL @ SEA = 13 games.
     const sundayOffer = getSingleSlateOffer("sunday-full-slate-pack");
-    expect(sundayOffer?.gamesCount).toBe(11);
+    expect(sundayOffer?.gamesCount).toBe(13);
 
     const w13 = NFL_2026_SCHEDULE_WINDOWS.find((w) => w.week === 13);
     expect(w13?.tnfMatchup).toBe("KC @ LA");
