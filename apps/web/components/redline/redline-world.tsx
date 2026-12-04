@@ -88,7 +88,7 @@ function buildSlateBoardData(activeSlate: ActiveSlateMeta) {
   const freeAnalytics = [
     {
       metric: "Public Record & Pass Discipline",
-      breakdown: "Every graded play, loss, and pass is published on /record - single-slate checkout opens only when plays clear all five Sniper checks.",
+      breakdown: "Every graded play, loss, and pass is published on /record - single-slate checkout opens only when plays clear all five pre-game verification checks.",
     },
     {
       metric: "Live Multi-Sport +EV Scanner (/ev)",
@@ -956,7 +956,7 @@ export function RedlineWorld({
               <div className="locked-paywall-modal">
                 <h4>🔒 Official Sealed Board</h4>
                 <p>
-                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when Stage-5 gates clear.
+                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when pre-game verification checks clear.
                 </p>
                 <a
                   href="/packages#sunday-full-slate-pack"

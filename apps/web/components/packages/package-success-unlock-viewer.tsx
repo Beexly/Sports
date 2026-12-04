@@ -216,7 +216,7 @@ export function PackageSuccessUnlockViewer({
       <section className="border border-mineral bg-eclipse p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-mineral pb-4">
           <div>
-            <p className={`${eyebrow} text-plasma`}>Official Sniper 5 Card</p>
+            <p className={`${eyebrow} text-plasma`}>Official Member Play Card</p>
             <h3 className="mt-1 font-display text-2xl text-ion-white">
               Verified Week 12 Member Releases ({sniperPlays.length})
             </h3>
@@ -241,7 +241,12 @@ export function PackageSuccessUnlockViewer({
                 </p>
                 <p className="mt-2 font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-2">
                   {play.market} -{" "}
-                  {play.environment === "indoor_dome" ? "Indoor Dome" : play.environment} - Kickoff{" "}
+                  {play.environment === "indoor_dome"
+                    ? "Indoor Dome"
+                    : play.environment === "outdoor"
+                      ? "Outdoor"
+                      : play.environment}{" "}
+                  - Kickoff{" "}
                   {play.kickoffUtc || "Scheduled"}
                 </p>
               </div>
@@ -327,7 +332,7 @@ export function PackageSuccessUnlockViewer({
           </div>
         ) : (
           <p className="mt-4 text-sm leading-6 text-ion-1">
-            Official single-leg Sniper releases carry the highest standalone edge on today&apos;s
+            Official single-leg member releases carry the highest standalone edge on today&apos;s
             board; multi-leg parlay tickets are withheld whenever sportsbook same-game pricing
             applies heavy correlation vig. Check the Live +EV Scanner at /ev for correlated two-leg
             pick&apos;em slips.

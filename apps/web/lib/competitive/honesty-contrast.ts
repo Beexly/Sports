@@ -104,7 +104,7 @@ export const HONESTY_CONTRAST: readonly HonestyContrastItem[] = [
     failureMode:
       "A result can be graded against the best number seen anywhere, or the number after a favourable move, rather than the one quoted when the call was published. Every individual grade looks defensible; the aggregate describes a bettor who does not exist.",
     weDo:
-      "A pick is evaluated against a captured quote for its own market, timestamped, and refused if that quote is stale or if the handicap has moved off the one the pick was taken at. The price shown is the one we evaluated, not the best one available.",
+      "A pick is evaluated against a captured quote for its own market, timestamped, and refused if that quote is stale or if the spread has moved off the one the pick was taken at. The price shown is the one we evaluated, not the best one available.",
     verifyHref: "/board/gate",
     verifyLabel: "See which prices are refused",
   },

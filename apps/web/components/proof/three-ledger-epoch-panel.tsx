@@ -19,13 +19,13 @@ export function ThreeLedgerEpochPanel({ epochs }: ThreeLedgerEpochPanelProps): J
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="min-w-0">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ion-2">
-            Versioned Release Accounting · Epoch Cut {epochs.epochCutDate}
+            Separate Audit Ledgers · Updated {epochs.epochCutDate}
           </p>
           <h2
             id="three-ledger-heading"
             className="mt-2 font-display text-2xl uppercase tracking-tight text-ion-white text-balance sm:text-3xl"
           >
-            Three-Ledger Epoch Disclosure &amp; OpenTimestamps Proof
+            Three Separate Ledgers: Live Picks Never Mix With Research
           </h2>
         </div>
         <Link
@@ -37,9 +37,9 @@ export function ThreeLedgerEpochPanel({ epochs }: ThreeLedgerEpochPanelProps): J
       </div>
 
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">
-        Historical research holdouts, retrospective gate studies, and live pre-kickoff member
-        releases stay in three strictly separate ledgers. Retrospective filter results never blend
-        into our live member record.
+        Historical research holdouts, filter studies, and live pre-kickoff member releases stay in
+        three strictly separate ledgers. Retrospective test results never blend into our live member
+        record.
       </p>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -59,14 +59,11 @@ export function ThreeLedgerEpochPanel({ epochs }: ThreeLedgerEpochPanelProps): J
           </div>
           <p className="mt-2 text-xs leading-relaxed text-ion-2">
             {l1.settledCount.toLocaleString("en-US")} paired post-Nov&nbsp;10 multi-sport holdout
-            sides preserved read-only (Brier {l1.brierScore.toFixed(4)} · ECE{" "}
-            {l1.calibrationEce.toFixed(4)}). Excluded from active Sniper&nbsp;5 release grading.
+            sides preserved read-only for full transparency. Excluded from active member release
+            grading.
           </p>
           <div className="mt-3 border-t border-mineral pt-3 font-mono text-[11px] text-ion-2">
-            Archive SHA-256:{" "}
-            <span className="break-all text-ion-1" translate="no">
-              {l1.immutableArchiveSha256.slice(0, 16)}…
-            </span>
+            Status: Archived read-only before active cutover
           </div>
         </article>
 
@@ -85,15 +82,14 @@ export function ThreeLedgerEpochPanel({ epochs }: ThreeLedgerEpochPanelProps): J
             {l2.approvedCandidates} of {l2.evaluatedCandidates.toLocaleString("en-US")} Passed
           </div>
           <p className="mt-2 text-xs leading-relaxed text-ion-2">
-            Labeled <span translate="no">{l2.disclosureLabel}</span>. Applying our tighter release
-            gate across the {l2.evaluatedCandidates.toLocaleString("en-US")} archived candidates
-            passed {l2.approvedCandidates} plays and filtered out{" "}
+            Non-live historical study. Testing our stricter release rules across{" "}
+            {l2.evaluatedCandidates.toLocaleString("en-US")} archived candidates passed{" "}
+            {l2.approvedCandidates} plays and filtered out{" "}
             {l2.filteredOutTotal.toLocaleString("en-US")} ({l2.filteredOutLosses} historical losses
-            avoided). Never merged into live W-L-P counts.
+            avoided). Never merged into live counts.
           </p>
           <div className="mt-3 border-t border-mineral pt-3 font-mono text-[11px] text-ion-2">
-            Promotion Status: <span translate="no">{l2.promotionStatus}</span> · Separate Sport
-            Calibration
+            Separate Sport Review · Never Mixed Into Member Results
           </div>
         </article>
 
@@ -103,34 +99,67 @@ export function ThreeLedgerEpochPanel({ epochs }: ThreeLedgerEpochPanelProps): J
           data-testid="ledger-3-epoch2-active"
         >
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-verify">
-            Ledger 3 · Active Sniper 5 Era ({l3.cutoverDate})
+            Ledger 3 · Active Member Era ({l3.cutoverDate})
           </div>
           <h3 className="mt-2 font-display text-xl uppercase tracking-tight text-ion-white">
-            Pre-Kickoff Merkle &amp; OTS Tree
+            Live Pre-Kickoff Sealed Picks
           </h3>
           <div className="mt-3 font-display text-3xl tabular-nums tracking-tight text-verify">
             {l3.thanksgivingSettledWlp} ({l3.thanksgivingNetUnitsDisplay})
           </div>
           <p className="mt-2 text-xs leading-relaxed text-ion-2">
-            Active Tier&nbsp;A scope ({l3.tierALeagues.join(", ")}) requires a pre-kickoff SHA-256
-            Merkle commitment and closing-line receipt ({l3.merkleLeafCount} sealed leaves).
+            Active top-tier scope ({l3.tierALeagues.join(", ")}). Every official pick is digitally
+            time-stamped and locked before kickoff - so nothing can ever be edited, deleted, or
+            faked after a game starts.
           </p>
-          <div className="mt-3 space-y-1 border-t border-mineral pt-3 font-mono text-[11px] text-ion-2">
-            <div className="truncate">
-              Merkle Root:{" "}
-              <span className="text-verify" translate="no">
-                {l3.merkleRootSha256.slice(0, 20)}…
-              </span>
-            </div>
-            <div className="truncate">
-              OTS Commitment:{" "}
-              <span className="text-ion-1" translate="no">
-                {l3.openTimestamps.status} ({l3.openTimestamps.otsHeaderMagicHex.slice(0, 18)}…)
-              </span>
-            </div>
+          <div className="mt-3 border-t border-mineral pt-3 font-mono text-[11px] text-verify">
+            {l3.preKickoffVerifiedReceipts.toLocaleString("en-US")} pre-kickoff receipts confirmed
           </div>
         </article>
       </div>
+
+      {/* Collapsed Technical Proof Details */}
+      <details
+        className="mt-6 rounded-xl border border-mineral bg-obsidian/60 p-4"
+        data-testid="three-ledger-technical-proof"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ion-1 hover:text-verify">
+          <span>Inspect Epoch Hashes &amp; Timestamp Anchors (Technical Details)</span>
+          <span className="rounded border border-mineral bg-eclipse px-2.5 py-0.5 text-[10px] text-ion-2">
+            Expand
+          </span>
+        </summary>
+        <div className="mt-4 grid gap-4 border-t border-mineral pt-4 font-mono text-[11px] text-ion-2 lg:grid-cols-3">
+          <div className="space-y-1">
+            <div className="text-ion-white">Ledger 1 Technical Metrics</div>
+            <div>
+              Brier {l1.brierScore.toFixed(4)} · ECE {l1.calibrationEce.toFixed(4)}
+            </div>
+            <div className="truncate" translate="no">
+              Archive SHA-256: {l1.immutableArchiveSha256}
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="text-ion-white">Ledger 2 Disclosure Tag</div>
+            <div className="break-all" translate="no">
+              {l2.disclosureLabel}
+            </div>
+            <div>
+              Promotion Status: <span translate="no">{l2.promotionStatus}</span>
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="text-ion-white">Ledger 3 Merkle &amp; OTS Tree</div>
+            <div className="truncate" translate="no">
+              Merkle Root: {l3.merkleRootSha256}
+            </div>
+            <div>Sealed Leaves: {l3.merkleLeafCount}</div>
+            <div className="truncate" translate="no">
+              OpenTimestamps ({l3.openTimestamps.status}): {l3.openTimestamps.otsHeaderMagicHex}
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
   );
 }

@@ -449,7 +449,7 @@ export function normalizeGateSlatePick(
     // same computation, or the validation says nothing about what `q` prices.
     if (pick.pickType === "SPREAD") {
       if (odds.spread === null || odds.spread === undefined) {
-        inputProblems.push("quoted handicap (spread absent from the quote)");
+        inputProblems.push("quoted spread (spread absent from the quote)");
       } else {
         const consensus = consensusSpreadForGame(pick.game?.odds ?? []);
         if (consensus === null) {
@@ -457,12 +457,12 @@ export function normalizeGateSlatePick(
           // one SPREADS row with a spread exists, which is exactly what
           // `consensusSpreadForGame` requires. Excluded rather than trusted,
           // per this module's rule of never guessing past a contradiction.
-          inputProblems.push("quoted handicap (spread absent from the quote)");
+          inputProblems.push("quoted spread (spread absent from the quote)");
         } else {
           const lockedLine = selectGradingLine(pick);
           if (Math.abs(consensus.spread - lockedLine) > HANDICAP_MATCH_EPSILON) {
             inputProblems.push(
-              `matching handicap (pick taken at ${lockedLine}, market now quotes ${consensus.spread})`,
+              `matching spread (pick taken at ${lockedLine}, market now quotes ${consensus.spread})`,
             );
           } else {
             prices = { homePrice: consensus.homePrice, awayPrice: consensus.awayPrice, drawPrice: null };

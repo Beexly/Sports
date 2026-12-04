@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { BRAND_NAME } from "@/lib/brand";
+import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 
 export const runtime = "edge";
 export const alt = `${BRAND_NAME} - The Public Settlement Ledger`;
@@ -78,7 +79,7 @@ export default async function Image() {
               maxWidth: "980px",
             }}
           >
-            Recomputed straight from the settlement database. Stake-weighted and 1u flat -110 normalized (+25.82u) views side by side.
+            Recomputed straight from the settlement database. Stake-weighted and 1u flat -110 normalized ({PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS}) views side by side.
           </div>
         </div>
 
