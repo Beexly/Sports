@@ -62,7 +62,7 @@ TIER_B_LABEL = "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING"
 TIER_A_LABEL = "TIER_A_LIVE_PINNACLE_487_AND_OOS_CLEARED"
 MIN_LIVE_PINNACLE_487_PAPER_N = 150
 CLOSING_WINDOW_MIN_MINUTES = 1.0
-CLOSING_WINDOW_MAX_MINUTES = 15.0
+CLOSING_WINDOW_MAX_MINUTES = 45.0
 SETTLEMENT_UTC_TIME = "07:25"
 NEON_SLEEP_START_UTC_HM = 830
 NEON_SLEEP_END_UTC_HM = 1230
@@ -90,7 +90,7 @@ def is_within_closing_window(
     max_minutes: float = CLOSING_WINDOW_MAX_MINUTES,
 ) -> Tuple[bool, Optional[float]]:
     """
-    Return (in_window, minutes_to_cutoff) for T-15m..T-1m closing capture.
+    Return (in_window, minutes_to_cutoff) for T-45m..T-1m closing capture.
     Always returns False when mins <= 0 (at or after tipoff/cutoff).
     """
     cutoff_dt = _parse_iso_utc(cutoff_at_utc)
@@ -133,27 +133,45 @@ def classify_prop_priority(category: str, description: str) -> Tuple[str, int]:
     combo_tokens = (
         "pra",
         "pts+reb+ast",
+        "pts & rebs & asts",
+        "pts+rebs+asts",
         "points + rebounds + assists",
+        "points & rebounds & assists",
         "points+rebounds+assists",
         "points+rebounds",
         "points + rebounds",
+        "points & rebounds",
+        "pts & rebs",
         "points+assists",
         "points + assists",
+        "points & assists",
+        "pts & asts",
         "rebounds+assists",
         "rebounds + assists",
+        "rebounds & assists",
+        "rebs & asts",
         "double-double",
         "double double",
         "triple-double",
         "triple double",
     )
-    has_pts = any(tok in blob for tok in ("point", " pts ", "(pts)"))
-    has_reb = any(tok in blob for tok in ("rebound", " reb ", "(reb)"))
-    has_ast = any(tok in blob for tok in ("assist", " ast ", "(ast)"))
-    has_3pm = any(tok in blob for tok in ("three", "3pm", "3-pt", "3pt"))
+    has_pts = bool(re.search(r"\b(?:points?|pts)\b", blob))
+    has_reb = bool(re.search(r"\b(?:rebounds?|rebs?)\b", blob))
+    has_ast = bool(re.search(r"\b(?:assists?|asts?)\b", blob))
+    has_3pm = (
+        bool(re.search(r"\b(?:threes?|three[- ]?pointers?|3pm|3-?pt(?:m|fg)?)\b", blob))
+        or "3-point" in blob
+        or "3pt" in blob
+    )
     families_present = sum((has_pts, has_reb, has_ast, has_3pm))
 
     if any(tok in blob for tok in combo_tokens) or families_present >= 2:
-        if "pra" in blob or "pts+reb+ast" in blob or (has_pts and has_reb and has_ast):
+        if (
+            "pra" in blob
+            or "pts+reb+ast" in blob
+            or "pts & rebs & asts" in blob
+            or (has_pts and has_reb and has_ast)
+        ):
             return "PRA", 2
         return "COMBO", 2
 
@@ -545,6 +563,36 @@ def extract_two_sided_pinnacle_487_closing_quotes(
     for row in pinnacle_payload.get("player_props") or []:
         if not isinstance(row, Mapping):
             continue
+        raw_period = row.get("period")
+        try:
+            period_int = int(raw_period) if raw_period is not None else 0
+        except (TypeError, ValueError):
+            period_int = -1
+        if period_int != 0:
+            continue
+        if bool(row.get("is_alternate", False)):
+            continue
+        cat = to_ascii(row.get("category", ""))
+        desc = to_ascii(row.get("description", ""))
+        cat_low = cat.strip().lower()
+        desc_low = desc.lower()
+        m_type_raw = to_ascii(row.get("market_type", "")).strip()
+        m_type_low = m_type_raw.lower()
+        if (
+            (
+                cat_low
+                and not (
+                    cat_low == "player props"
+                    or (cat_low.startswith("player ") and "special" not in cat_low)
+                )
+            )
+            or (m_type_low and m_type_low != "total")
+            or row.get("points_a") is None
+            or row.get("points_b") is None
+            or "odd/even" in desc_low
+            or "odd or even" in desc_low
+        ):
+            continue
         devig = _validate_two_sided_devig(row)
         if devig is None:
             skipped_one_sided += 1
@@ -569,8 +617,6 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         if enforce_window and not in_win:
             skipped_outside_window += 1
             continue
-        cat = to_ascii(row.get("category", ""))
-        desc = to_ascii(row.get("description", ""))
         stat_family, priority_rank = classify_prop_priority(cat, desc)
         prop_rec: Dict[str, Any] = {
             "market_group": "player_prop",
@@ -582,7 +628,8 @@ def extract_two_sided_pinnacle_487_closing_quotes(
             "home_team": home_tm,
             "category": cat,
             "description": desc,
-            "market_type": to_ascii(row.get("market_type", "")),
+            "market_type": m_type_raw or "total",
+            "period": period_int,
             "tipoff_utc": tipoff_utc,
             "cutoff_at": cutoff_at,
             "minutes_to_tip": mins_to_tip,
@@ -617,6 +664,13 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         if not isinstance(row, Mapping):
             continue
         if bool(row.get("is_alternate", False)):
+            continue
+        raw_period = row.get("period")
+        try:
+            period_int = int(raw_period) if raw_period is not None else 0
+        except (TypeError, ValueError):
+            period_int = -1
+        if period_int != 0:
             continue
         m_type = to_ascii(row.get("market_type", "")).lower()
         if m_type not in ("moneyline", "spread", "total"):
@@ -654,7 +708,7 @@ def extract_two_sided_pinnacle_487_closing_quotes(
             "away_team": away_tm,
             "home_team": home_tm,
             "market_type": m_type,
-            "period": row.get("period"),
+            "period": period_int,
             "tipoff_utc": tipoff_utc,
             "cutoff_at": cutoff_at,
             "minutes_to_tip": mins_to_tip,
@@ -804,19 +858,33 @@ def _derive_slate_date(row: Mapping[str, Any], fallback_utc: datetime) -> str:
     return to_nba_us_slate_date(fallback_utc.isoformat())
 
 
-def _snapshot_dedupe_key(row: Mapping[str, Any]) -> Tuple[str, str, str, str, str, str, str, str]:
-    pts = row.get("points_a")
-    pts_str = f"{float(pts):.3f}" if pts is not None else ""
-    return (
-        str(row.get("market_group", "")),
-        str(row.get("stat_family", "")).upper(),
-        str(row.get("matchup_id") or ""),
-        str(row.get("away_team", "")),
-        str(row.get("home_team", "")),
-        str(row.get("description", "")),
-        str(row.get("side_a", "")).lower(),
-        pts_str,
+def _snapshot_dedupe_key(
+    row: Mapping[str, Any],
+    default_slate_date: str = "",
+) -> Tuple[str, str, str, str, str, str]:
+    slate_date = str(row.get("slate_date") or "")
+    if not slate_date:
+        tip_raw = to_ascii(row.get("tipoff_utc", "")).strip()
+        slate_date = to_nba_us_slate_date(tip_raw) if tip_raw else str(default_slate_date)
+    away = to_ascii(row.get("away_team", "")).strip()
+    home = to_ascii(row.get("home_team", "")).strip()
+    matchup = f"{away}@{home}" if (away and home) else str(row.get("matchup_id") or "NBA")
+    matchup = matchup[:24]
+    game_id = str(row.get("matchup_id") or matchup)[:64]
+    prop_family = to_ascii(row.get("stat_family") or row.get("market_type") or "OTHER").upper()[:24]
+    raw_period = row.get("period")
+    period = str(raw_period if raw_period is not None else "0")[:16]
+    if period.upper() == "FULL":
+        period = "0"
+    is_game_line = str(row.get("market_group", "")) == "game_line"
+    player_name = matchup if is_game_line else (to_ascii(row.get("description") or matchup) or matchup)
+    canonical_name = (
+        matchup.lower()
+        if is_game_line
+        else (_extract_player_name_from_desc(player_name) or player_name.lower())
     )
+    side = to_ascii(row.get("side_a") or "").lower()[:16]
+    return (slate_date, game_id, prop_family, period, canonical_name, side)
 
 
 def _row_to_neon_snapshot_tuple(row: Mapping[str, Any], captured_at: datetime) -> Tuple[Any, ...]:
@@ -834,7 +902,10 @@ def _row_to_neon_snapshot_tuple(row: Mapping[str, Any], captured_at: datetime) -
         if is_game_line
         else (_extract_player_name_from_desc(player_name) or player_name.lower())
     )
-    period = str(row.get("period") if row.get("period") is not None else "FULL")[:16]
+    raw_period = row.get("period")
+    period = str(raw_period if raw_period is not None else "0")[:16]
+    if period.upper() == "FULL":
+        period = "0"
     side = to_ascii(row.get("side_a") or "")[:16]
     line = float(row["points_a"]) if row.get("points_a") is not None else 0.0
     pa = row.get("price_a")
@@ -843,7 +914,7 @@ def _row_to_neon_snapshot_tuple(row: Mapping[str, Any], captured_at: datetime) -
     amer_b = int(round(float(pb))) if pb is not None and math.isfinite(float(pb)) else None
     fair_p = float(row["fair_prob_a"]) if row.get("fair_prob_a") is not None else None
     p_model = float(row["p_model"]) if row.get("p_model") is not None else None
-    raw_key = f"{slate_date}|{game_id}|{prop_family}|{canonical_name}|{side}|{line:.3f}"
+    raw_key = f"{slate_date}|{game_id}|{prop_family}|{period}|{canonical_name}|{side.lower()}"
     snap_id = "p487_" + hashlib.sha256(raw_key.encode("ascii", errors="ignore")).hexdigest()[:24]
     return (
         snap_id,
@@ -910,6 +981,7 @@ def persist_captured_snapshots_to_neon(
             %s, %s, %s
         )
         ON CONFLICT ("id") DO UPDATE SET
+            "line" = EXCLUDED."line",
             "americanOdds" = EXCLUDED."americanOdds",
             "oppAmericanOdds" = EXCLUDED."oppAmericanOdds",
             "twoSidedVerified" = EXCLUDED."twoSidedVerified",
@@ -917,6 +989,7 @@ def persist_captured_snapshots_to_neon(
             "marketBreakeven" = EXCLUDED."marketBreakeven",
             "pModel" = COALESCE(EXCLUDED."pModel", "nba_player_prop_snapshots"."pModel"),
             "capturedAt" = EXCLUDED."capturedAt"
+        WHERE EXCLUDED."capturedAt" >= "nba_player_prop_snapshots"."capturedAt"
     """
     persisted = 0
     try:
@@ -980,6 +1053,7 @@ def load_captured_snapshots_from_neon(
                 home_tm = normalize_nba_team(h_p)
             fam = str(prop_fam or "").upper()
             base_rec: Dict[str, Any] = {
+                "slate_date": slate_date,
                 "matchup_id": game_id,
                 "away_team": away_tm,
                 "home_team": home_tm,
@@ -1041,21 +1115,21 @@ def merge_captured_snapshots(
                     continue
                 if _derive_slate_date(row, fallback_dt) != slate_date:
                     continue
-                seen_props[_snapshot_dedupe_key(row)] = dict(row)
+                seen_props[_snapshot_dedupe_key(row, default_slate_date=slate_date)] = dict(row)
             for row in payload.get("game_lines") or []:
                 if not isinstance(row, Mapping):
                     continue
                 if _derive_slate_date(row, fallback_dt) != slate_date:
                     continue
-                seen_games[_snapshot_dedupe_key(row)] = dict(row)
+                seen_games[_snapshot_dedupe_key(row, default_slate_date=slate_date)] = dict(row)
 
     neon_data = load_captured_snapshots_from_neon(
         slate_date, now_utc=ref_now, database_url=database_url
     )
     for row in neon_data.get("player_props") or []:
-        seen_props.setdefault(_snapshot_dedupe_key(row), dict(row))
+        seen_props.setdefault(_snapshot_dedupe_key(row, default_slate_date=slate_date), dict(row))
     for row in neon_data.get("game_lines") or []:
-        seen_games.setdefault(_snapshot_dedupe_key(row), dict(row))
+        seen_games.setdefault(_snapshot_dedupe_key(row, default_slate_date=slate_date), dict(row))
 
     return {
         "schema": "gse_nba_pinnacle_487_closing_capture_merged_v1",
@@ -1180,13 +1254,14 @@ def _extract_player_stats_from_boxscore(box_payload: Mapping[str, Any]) -> Dict[
 
 
 def _extract_player_name_from_desc(description: str) -> str:
+    cleaned = re.sub(r"\([^)]*\)", " ", description)
     cleaned = re.sub(
-        r"\b(total\s+)?(points\s*\+\s*rebounds\s*\+\s*assists|pts\+reb\+ast|points|rebounds|assists|3-point\s+field\s+goals|three\s+pointers|3pm|pra|reb|pts|ast)\b.*$",
+        r"(?:\s+\btotal\b.*$|\b(?:points\s*[+&]\s*rebounds\s*[+&]\s*assists|pts\s*[+&]\s*rebs?\s*[+&]\s*asts?|points|rebounds|rebs|assists|asts|3-point\s+field\s+goals|three\s+pointers|threes(?:\s+made)?|3pm|pra|reb|pts|ast)\b.*$)",
         "",
-        description,
+        cleaned,
         flags=re.IGNORECASE,
     )
-    cleaned = re.sub(r"\([^)]*\)", "", cleaned).strip(" -:")
+    cleaned = cleaned.strip(" -:")
     return normalize_player_name(cleaned or description)
 
 

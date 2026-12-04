@@ -75,8 +75,6 @@ const NEON_SNAPSHOT_MAX_AGE_MINUTES = 15;
 const NEON_EV_PACKET_ID = "ev_board_v1_latest";
 const EV_BOARD_WINDOW_SLOTS = new Set(["EV_BOARD_LATEST", "ev_board_v1"]);
 const MIN_EV_5FLEX_PCT = 3.0;
-const BREAKEVEN_5_FLEX = 0.5434;
-const BREAKEVEN_6_FLEX = 0.5421;
 
 let cachedBoard: { expiresAt: number; payload: EvBoardPayload } | null = null;
 let lastGoodLiveBoard: { capturedAt: number; payload: EvBoardPayload } | null = null;
@@ -135,11 +133,31 @@ function loadStage0NflScratchedSet(): Set<string> {
   return out;
 }
 
+function currentUsSlateDate(nowMs: number = Date.now()): string {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date(nowMs));
+    const y = parts.find((p) => p.type === "year")?.value;
+    const m = parts.find((p) => p.type === "month")?.value;
+    const d = parts.find((p) => p.type === "day")?.value;
+    if (y && m && d) {
+      return `${y}-${m}-${d}`;
+    }
+  } catch {
+    // Fallback to UTC date if Intl timezone unavailable
+  }
+  return new Date(nowMs).toISOString().slice(0, 10);
+}
+
 export function loadStage0NbaScratchedSet(
   repoRootOrRoots?: string | readonly string[],
 ): Set<string> {
   const out = new Set<string>();
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = currentUsSlateDate();
   const roots =
     typeof repoRootOrRoots === "string"
       ? [repoRootOrRoots]
@@ -149,8 +167,8 @@ export function loadStage0NbaScratchedSet(
         ];
   const candidates: string[] = [];
   for (const root of roots) {
-    candidates.push(path.resolve(root, "data", "nba", "stage0_truth_latest.json"));
     candidates.push(path.resolve(root, "data", "nba", `stage0_truth_${todayIso}.json`));
+    candidates.push(path.resolve(root, "data", "nba", "stage0_truth_latest.json"));
     const nbaDir = path.resolve(root, "data", "nba");
     try {
       if (fs.existsSync(nbaDir)) {
@@ -175,10 +193,18 @@ export function loadStage0NbaScratchedSet(
     try {
       if (!fs.existsSync(p)) continue;
       const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as {
+        slate_date?: string;
         scratched_players?: Array<string | { player_name?: string; name?: string }>;
         doubtful_players?: Array<string | { player_name?: string; name?: string }>;
         book_pulled_star_names?: Array<string | { player_name?: string; name?: string }>;
       };
+      const docSlateDate =
+        typeof parsed.slate_date === "string" ? parsed.slate_date.trim().slice(0, 10) : "";
+      if (path.basename(p) === "stage0_truth_latest.json") {
+        if (!docSlateDate || docSlateDate !== todayIso) continue;
+      } else if (docSlateDate && docSlateDate !== todayIso) {
+        continue;
+      }
       for (const bucket of [
         parsed.scratched_players,
         parsed.doubtful_players,
@@ -236,11 +262,20 @@ export function sanitizeDiskPayload(
     if (e.sport === "NFL" && nflScratched.has(normPlayer)) continue;
     if (e.sport === "NBA" && nbaScratched.has(normPlayer)) continue;
     if (EXCLUDED_CROSSBOOK_STATS.has(e.stat_key)) continue;
-    if (e.edge_type !== "SHARP_VS_SOFT" || e.compare_book !== "Pinnacle") continue;
+    const validCompare =
+      e.compare_book === "Pinnacle" || (e.sport === "CFB" && e.compare_book === "Underdog");
+    if (e.edge_type !== "SHARP_VS_SOFT" || !validCompare) continue;
     if (typeof e.team !== "string" || e.team.trim().length === 0) continue;
     if (typeof e.soft_line !== "number" || !Number.isFinite(e.soft_line)) continue;
     if (typeof e.sharp_line !== "number" || !Number.isFinite(e.sharp_line)) continue;
-    if (typeof e.ev_5flex_pct !== "number" || !Number.isFinite(e.ev_5flex_pct) || e.ev_5flex_pct < MIN_EV_5FLEX_PCT) {
+    const maxFlexEv =
+      typeof e.ev_5flex_pct === "number" &&
+      Number.isFinite(e.ev_5flex_pct) &&
+      typeof e.ev_6flex_pct === "number" &&
+      Number.isFinite(e.ev_6flex_pct)
+        ? Math.max(e.ev_5flex_pct, e.ev_6flex_pct)
+        : Number.NaN;
+    if (!Number.isFinite(maxFlexEv) || maxFlexEv < MIN_EV_5FLEX_PCT) {
       continue;
     }
     if (e.snapshot_age_minutes === null || !Number.isFinite(e.snapshot_age_minutes) || e.snapshot_age_minutes < 0) {
@@ -522,6 +557,15 @@ export function normStat(raw: string, sport = ""): string {
   return k;
 }
 
+export const SPORT_STAT_DISCRETE_DISPERSION_R: Readonly<Record<string, number>> = {
+  "NHL|pts": 3.5,
+  "NHL|ast": 3.0,
+  "NHL|goals": 4.5,
+  "NHL|sog": 5.8,
+  "NHL|saves": 16.0,
+  "NHL|blocked_shots": 4.0,
+};
+
 export const DISCRETE_DISPERSION_R: Readonly<Record<string, number>> = {
   receptions: 5.5,
   pass_tds: 8.0,
@@ -553,6 +597,63 @@ const CONTINUOUS_SIGMA: Readonly<Record<string, number>> = {
   pra: 9.2,
 };
 
+const FLEX_PAYOUT_TABLE: Readonly<Record<number, Readonly<Record<number, number>>>> = {
+  6: { 6: 25.0, 5: 2.0, 4: 0.4 },
+  5: { 5: 10.0, 4: 2.0, 3: 0.4 },
+  4: { 4: 5.0, 3: 1.5 },
+  3: { 3: 2.25, 2: 1.25 },
+  2: { 2: 3.0 },
+  1: { 1: 1.0, 0: 1.0 },
+  0: { 0: 1.0 },
+};
+
+export function computeHomogeneousFlexSlipRoiPct(
+  nLegs: 5 | 6,
+  pWinCond: number,
+  pPushInt: number = 0.0,
+  pReboot: number = 0.01,
+  legMultiplier: number = 1.0,
+): number {
+  const pPush = Math.max(0.0, pPushInt);
+  const pReb = Math.max(0.0, pReboot);
+  const pVoid = Math.max(0.0, Math.min(0.95, pPush + pReb));
+  const pWinRaw = pWinCond * Math.max(0.0, 1.0 - pPush - pReb);
+  const pWin = Math.max(0.0, Math.min(1.0 - pVoid, pWinRaw));
+  const pLoss = Math.max(0.0, 1.0 - pWin - pVoid);
+
+  let dp = new Map<string, number>([["0,0", 1.0]]);
+  for (let i = 0; i < nLegs; i += 1) {
+    const nxt = new Map<string, number>();
+    for (const [key, mass] of dp.entries()) {
+      const [actStr, wStr] = key.split(",");
+      const act = Number(actStr);
+      const w = Number(wStr);
+      if (pWin > 0) {
+        const kw = `${act + 1},${w + 1}`;
+        nxt.set(kw, (nxt.get(kw) ?? 0) + mass * pWin);
+      }
+      if (pLoss > 0) {
+        const kl = `${act + 1},${w}`;
+        nxt.set(kl, (nxt.get(kl) ?? 0) + mass * pLoss);
+      }
+      if (pVoid > 0) {
+        const kv = `${act},${w}`;
+        nxt.set(kv, (nxt.get(kv) ?? 0) + mass * pVoid);
+      }
+    }
+    dp = nxt;
+  }
+
+  let expectedReturn = 0.0;
+  for (const [key, mass] of dp.entries()) {
+    const [actStr, wStr] = key.split(",");
+    const mult = FLEX_PAYOUT_TABLE[Number(actStr)]?.[Number(wStr)] ?? 0.0;
+    expectedReturn += mass * mult;
+  }
+  const scaledReturn = expectedReturn * Math.pow(legMultiplier, nLegs);
+  return (scaledReturn - 1.0) * 100.0;
+}
+
 function negBinPmf(k: number, mu: number, r: number): number {
   if (k < 0 || mu <= 0) {
     return k === 0 && mu <= 0 ? 1.0 : 0.0;
@@ -572,11 +673,14 @@ function computeScaleAwareConditionalWinProb(
   sharpLine: number,
   direction: "OVER" | "UNDER",
   sharpFairOverAtSharpLine: number,
-): number {
+  sport: string = "",
+): { pWinCond: number; pPush: number } {
   const isIntegerLine = Math.abs(softLine - Math.round(softLine)) < 1e-6;
-  const r = DISCRETE_DISPERSION_R[statKey];
+  const sportKey = `${sport.toUpperCase().trim()}|${statKey}`;
+  const r = SPORT_STAT_DISCRETE_DISPERSION_R[sportKey] ?? DISCRETE_DISPERSION_R[statKey];
   let pOver = 0.5;
   let pUnder = 0.5;
+  let pPush = 0.0;
 
   if (r !== undefined) {
     const pTarget = Math.min(0.92, Math.max(0.08, sharpFairOverAtSharpLine));
@@ -608,7 +712,7 @@ function computeScaleAwareConditionalWinProb(
     if (isIntegerLine) {
       let pLess = 0;
       for (let k = 0; k < Math.max(0, kLine); k += 1) pLess += negBinPmf(k, mu, r);
-      const pPush = kLine >= 0 ? negBinPmf(kLine, mu, r) : 0;
+      pPush = kLine >= 0 ? negBinPmf(kLine, mu, r) : 0;
       pOver = Math.max(0, 1.0 - pLess - pPush);
       pUnder = pLess;
     } else {
@@ -626,6 +730,7 @@ function computeScaleAwareConditionalWinProb(
     if (isIntegerLine) {
       const cdfHi = 1.0 / (1.0 + Math.exp(-(softLine + 0.5 - muImplied) / sScale));
       const cdfLo = 1.0 / (1.0 + Math.exp(-(softLine - 0.5 - muImplied) / sScale));
+      pPush = Math.max(0, cdfHi - cdfLo);
       pOver = Math.max(0, 1.0 - cdfHi);
       pUnder = Math.max(0, cdfLo);
     } else {
@@ -637,7 +742,10 @@ function computeScaleAwareConditionalWinProb(
 
   const pWin = direction === "OVER" ? pOver : pUnder;
   const pLoss = direction === "OVER" ? pUnder : pOver;
-  return pWin / Math.max(1e-9, pWin + pLoss);
+  return {
+    pWinCond: pWin / Math.max(1e-9, pWin + pLoss),
+    pPush,
+  };
 }
 
 function americanToImplied(odds: number): number | null {
@@ -656,7 +764,7 @@ interface SharpPinnaclePropEntry {
   readonly underOdds: number;
   readonly pOverDevig: number;
   readonly pUnderDevig: number;
-  readonly matchupId: number;
+  readonly matchupId?: number;
   readonly startMs: number;
   readonly ageMinutes: number;
 }
@@ -841,6 +949,10 @@ interface SoftBookLineEntry {
   readonly line: number;
   readonly startMs: number;
   readonly ageMinutes: number;
+  readonly higherMult: number;
+  readonly lowerMult: number;
+  readonly higherAmerican?: number;
+  readonly lowerAmerican?: number;
 }
 
 const PRIZEPICKS_LEAGUE_ID_TO_SPORT: Readonly<Record<string, string>> = {
@@ -952,6 +1064,8 @@ async function fetchSinglePrizePicksMap(
           line,
           startMs,
           ageMinutes: headerAge,
+          higherMult: 1.0,
+          lowerMult: 1.0,
         });
       }
     }
@@ -969,7 +1083,7 @@ async function fetchUnderdogMaps(
   diagOut?: { statusParts: string[] },
 ): Promise<Map<string, SoftBookLineEntry>> {
   const out = new Map<string, SoftBookLineEntry>();
-  const sports = ["NFL", "NBA", "NHL"];
+  const sports = ["NFL", "NBA", "NHL", "CFB"];
 
   await Promise.allSettled(
     sports.map(async (sport) => {
@@ -1031,7 +1145,12 @@ async function fetchUnderdogMaps(
               display_stat?: string;
             };
           };
-          options?: Array<{ choice?: string; payout_multiplier?: unknown }>;
+          options?: Array<{
+            choice?: string;
+            payout_multiplier?: unknown;
+            decimal_price?: unknown;
+            american_price?: unknown;
+          }>;
         }>;
       };
 
@@ -1076,15 +1195,47 @@ async function fetchUnderdogMaps(
         if (item.status !== "active") continue;
         const opts = item.options ?? [];
         if (opts.length < 2) continue;
-        let nonStandardMult = false;
+        let higherMult = Number.NaN;
+        let lowerMult = Number.NaN;
+        let higherAmerican: number | undefined;
+        let lowerAmerican: number | undefined;
         for (const opt of opts) {
-          const mult = opt.payout_multiplier != null ? Number(opt.payout_multiplier) : Number.NaN;
-          if (!Number.isFinite(mult) || Math.abs(mult - 1.0) > 0.05) {
-            nonStandardMult = true;
-            break;
+          let mult = Number.NaN;
+          if (opt.payout_multiplier != null && String(opt.payout_multiplier).trim() !== "") {
+            mult = Number(opt.payout_multiplier);
+          } else if (opt.decimal_price != null && String(opt.decimal_price).trim() !== "") {
+            const decVal = Number(opt.decimal_price);
+            if (Number.isFinite(decVal)) {
+              if (decVal >= 0.85 && decVal <= 1.25) mult = decVal;
+              else if (decVal >= 1.75 && decVal <= 2.08) mult = 1.0;
+            }
+          }
+          let amVal: number | undefined;
+          if (opt.american_price != null && String(opt.american_price).trim() !== "") {
+            const amNum = Number(opt.american_price);
+            if (Number.isFinite(amNum) && Math.abs(amNum) >= 100) {
+              amVal = Math.round(amNum);
+            }
+          }
+          const choiceLow = (opt.choice || "").trim().toLowerCase();
+          if (choiceLow === "higher" || choiceLow === "over" || choiceLow === "more") {
+            higherMult = mult;
+            higherAmerican = amVal;
+          } else if (choiceLow === "lower" || choiceLow === "under" || choiceLow === "fewer") {
+            lowerMult = mult;
+            lowerAmerican = amVal;
           }
         }
-        if (nonStandardMult) continue;
+        if (
+          !Number.isFinite(higherMult) ||
+          !Number.isFinite(lowerMult) ||
+          higherMult < 0.85 ||
+          higherMult > 1.25 ||
+          lowerMult < 0.85 ||
+          lowerMult > 1.25
+        ) {
+          continue;
+        }
 
         const line = Number(item.stat_value);
         const stat = item.over_under?.appearance_stat;
@@ -1111,7 +1262,12 @@ async function fetchUnderdogMaps(
         if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
 
         const mapKey = `${sport}|${normPlayer}|${statKey}`;
-        if (!out.has(mapKey)) {
+        const prev = out.get(mapKey);
+        const prevSkew = prev
+          ? Math.abs(prev.higherMult - 1.0) + Math.abs(prev.lowerMult - 1.0)
+          : Number.POSITIVE_INFINITY;
+        const nextSkew = Math.abs(higherMult - 1.0) + Math.abs(lowerMult - 1.0);
+        if (!prev || nextSkew < prevSkew - 1e-6) {
           out.set(mapKey, {
             book: "Underdog",
             sport,
@@ -1123,6 +1279,10 @@ async function fetchUnderdogMaps(
             line,
             startMs,
             ageMinutes: headerAge,
+            higherMult,
+            lowerMult,
+            higherAmerican,
+            lowerAmerican,
           });
         }
       }
@@ -1135,6 +1295,7 @@ async function fetchUnderdogMaps(
 function evaluateSharpVsSoftEdge(
   soft: SoftBookLineEntry,
   sharp: SharpPinnaclePropEntry,
+  compareBook: "Pinnacle" | "Underdog" = "Pinnacle",
 ): EvOpportunityRow | null {
   if (!soft.team || !Number.isFinite(soft.line) || !Number.isFinite(sharp.line)) {
     return null;
@@ -1145,31 +1306,89 @@ function evaluateSharpVsSoftEdge(
   }
 
   const gap = Math.abs(sharp.line - soft.line);
-  let direction: "OVER" | "UNDER";
-  let fairProb: number;
+  const isInt = Math.abs(soft.line - Math.round(soft.line)) < 1e-6;
+  const isUnderdog = soft.book === "Underdog";
 
-  if (gap < 1e-6) {
-    direction = sharp.pOverDevig >= sharp.pUnderDevig ? "OVER" : "UNDER";
-    fairProb = Math.min(0.68, direction === "OVER" ? sharp.pOverDevig : sharp.pUnderDevig);
-  } else {
-    direction = soft.line < sharp.line ? "OVER" : "UNDER";
-    const sharpDirProb = direction === "OVER" ? sharp.pOverDevig : sharp.pUnderDevig;
-    if (Math.abs(soft.line - Math.round(soft.line)) < 1e-6 && gap <= 0.5 && sharpDirProb < 0.485) {
-      return null;
+  let best:
+    | {
+        direction: "OVER" | "UNDER";
+        fairProb: number;
+        adj5FlexRoi: number;
+        adj6FlexRoi: number;
+        bestRoi: number;
+      }
+    | null = null;
+
+  for (const candDir of ["OVER", "UNDER"] as const) {
+    const mult = isUnderdog
+      ? candDir === "OVER"
+        ? soft.higherMult
+        : soft.lowerMult
+      : 1.0;
+    if (!Number.isFinite(mult) || mult < 0.85 || mult > 1.25) {
+      continue;
     }
-    const condWin = computeScaleAwareConditionalWinProb(
-      soft.statKey,
-      soft.line,
-      sharp.line,
-      direction,
-      sharp.pOverDevig,
-    );
-    fairProb = Math.min(0.68, Math.max(sharpDirProb, condWin));
+
+    const sharpDirProb = candDir === "OVER" ? sharp.pOverDevig : sharp.pUnderDevig;
+    let candFairProb: number;
+    let candPPush = 0.0;
+
+    if (gap < 1e-6) {
+      candFairProb = Math.min(0.68, sharpDirProb);
+      if (isInt) {
+        candPPush = computeScaleAwareConditionalWinProb(
+          soft.statKey,
+          soft.line,
+          sharp.line,
+          candDir,
+          sharp.pOverDevig,
+          soft.sport,
+        ).pPush;
+      }
+    } else {
+      if (isInt && gap <= 0.5 && sharpDirProb < 0.485) {
+        continue;
+      }
+      const scaleEst = computeScaleAwareConditionalWinProb(
+        soft.statKey,
+        soft.line,
+        sharp.line,
+        candDir,
+        sharp.pOverDevig,
+        soft.sport,
+      );
+      const favorableGap =
+        (candDir === "OVER" && soft.line < sharp.line) ||
+        (candDir === "UNDER" && soft.line > sharp.line);
+      candFairProb = favorableGap
+        ? Math.min(0.68, Math.max(sharpDirProb, scaleEst.pWinCond))
+        : Math.min(0.68, scaleEst.pWinCond);
+      candPPush = scaleEst.pPush;
+    }
+
+    const adj5FlexRoi = computeHomogeneousFlexSlipRoiPct(5, candFairProb, candPPush, 0.01, mult);
+    const adj6FlexRoi = computeHomogeneousFlexSlipRoiPct(6, candFairProb, candPPush, 0.01, mult);
+    const bestRoi = Math.max(adj5FlexRoi, adj6FlexRoi);
+    if (bestRoi < MIN_EV_5FLEX_PCT) {
+      continue;
+    }
+
+    if (
+      !best ||
+      bestRoi > best.bestRoi + 1e-9 ||
+      (Math.abs(bestRoi - best.bestRoi) <= 1e-9 && candFairProb > best.fairProb)
+    ) {
+      best = {
+        direction: candDir,
+        fairProb: candFairProb,
+        adj5FlexRoi,
+        adj6FlexRoi,
+        bestRoi,
+      };
+    }
   }
 
-  const ev5 = ((fairProb - BREAKEVEN_5_FLEX) / BREAKEVEN_5_FLEX) * 100;
-  const ev6 = ((fairProb - BREAKEVEN_6_FLEX) / BREAKEVEN_6_FLEX) * 100;
-  if (ev5 < MIN_EV_5FLEX_PCT) return null;
+  if (!best) return null;
 
   const slugPlayer = soft.normPlayer.replace(/\s+/g, "_");
   return {
@@ -1177,12 +1396,12 @@ function evaluateSharpVsSoftEdge(
     edge_type: "SHARP_VS_SOFT",
     sport: soft.sport,
     book: soft.book,
-    compare_book: "Pinnacle",
+    compare_book: compareBook,
     player_name: soft.name,
     team: soft.team,
     stat_display: soft.statDisplay || sharp.statDisplay,
     stat_key: soft.statKey,
-    direction,
+    direction: best.direction,
     line: soft.line,
     soft_line: soft.line,
     sharp_line: sharp.line,
@@ -1190,11 +1409,11 @@ function evaluateSharpVsSoftEdge(
     pinnacle_over_odds: sharp.overOdds,
     pinnacle_under_odds: sharp.underOdds,
     pinnacle_matchup_id: sharp.matchupId,
-    fair_prob: Math.round(fairProb * 10000) / 10000,
-    conviction_score: Math.min(78, Math.max(56, Math.round(fairProb * 100))),
-    ev_5flex_pct: Math.round(ev5 * 100) / 100,
-    ev_6flex_pct: Math.round(ev6 * 100) / 100,
-    kelly_units: Math.round(Math.min(1.25, Math.max(0.25, ev5 * 0.08)) * 100) / 100,
+    fair_prob: Math.round(best.fairProb * 10000) / 10000,
+    conviction_score: Math.min(78, Math.max(56, Math.round(best.fairProb * 100))),
+    ev_5flex_pct: Math.round(best.adj5FlexRoi * 100) / 100,
+    ev_6flex_pct: Math.round(best.adj6FlexRoi * 100) / 100,
+    kelly_units: Math.round(Math.min(1.25, Math.max(0.25, best.bestRoi * 0.08)) * 100) / 100,
     snapshot_age_minutes: ageMinutes,
     start_time: new Date(soft.startMs).toISOString(),
   };
@@ -1206,26 +1425,79 @@ export async function fetchLiveCrossBookBoard(
   const startedMs = Date.now();
   const nowMs = startedMs;
   const nflScratched = loadStage0NflScratchedSet();
-  const nbaScratched = nbaScratchedArg ?? loadStage0NbaScratchedSet();
+  const explicitNbaScratched = nbaScratchedArg !== undefined;
+  const rawNbaScratched = nbaScratchedArg ?? loadStage0NbaScratchedSet();
+  const fetchNbaScratch = explicitNbaScratched ? rawNbaScratched : new Set<string>();
   const pinDiag = { statusParts: [] as string[] };
   const ppDiag = { status: "unknown" };
   const udDiag = { statusParts: [] as string[] };
 
   const [sharpPinnacleMap, ppMap, udMap] = await Promise.all([
-    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched, nbaScratched, pinDiag),
-    fetchSinglePrizePicksMap(nowMs, nflScratched, nbaScratched, ppDiag),
-    fetchUnderdogMaps(nowMs, nflScratched, nbaScratched, udDiag),
+    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched, fetchNbaScratch, pinDiag),
+    fetchSinglePrizePicksMap(nowMs, nflScratched, fetchNbaScratch, ppDiag),
+    fetchUnderdogMaps(nowMs, nflScratched, fetchNbaScratch, udDiag),
   ]);
+
+  const activePinnacleNbaPlayers = new Set<string>();
+  for (const sharpEntry of sharpPinnacleMap.values()) {
+    if (sharpEntry.sport === "NBA") {
+      const np = normalizeName(sharpEntry.playerName);
+      if (np) activePinnacleNbaPlayers.add(np);
+    }
+  }
+  const nbaScratched = explicitNbaScratched
+    ? rawNbaScratched
+    : new Set([...rawNbaScratched].filter((p) => !activePinnacleNbaPlayers.has(p)));
+
+  const hasPinnacleCfb = [...sharpPinnacleMap.values()].some((s) => s.sport === "CFB");
+  const cfbUdConsensus = new Map<string, SharpPinnaclePropEntry>();
+  if (!hasPinnacleCfb) {
+    for (const [mapKey, udEntry] of udMap.entries()) {
+      if (
+        udEntry.sport !== "CFB" ||
+        udEntry.higherAmerican === undefined ||
+        udEntry.lowerAmerican === undefined
+      ) {
+        continue;
+      }
+      const impOver = americanToImplied(udEntry.higherAmerican);
+      const impUnder = americanToImplied(udEntry.lowerAmerican);
+      if (impOver === null || impUnder === null || impOver + impUnder <= 0) continue;
+      const pOverDevig = impOver / (impOver + impUnder);
+      cfbUdConsensus.set(mapKey, {
+        sport: "CFB",
+        playerName: udEntry.name,
+        statDisplay: udEntry.statDisplay,
+        statKey: udEntry.statKey,
+        line: udEntry.line,
+        overOdds: udEntry.higherAmerican,
+        underOdds: udEntry.lowerAmerican,
+        pOverDevig,
+        pUnderDevig: 1 - pOverDevig,
+        startMs: udEntry.startMs,
+        ageMinutes: udEntry.ageMinutes,
+      });
+    }
+  }
 
   const edgesBySlot = new Map<string, EvOpportunityRow>();
 
   for (const soft of [...ppMap.values(), ...udMap.values()]) {
-    const sharp = sharpPinnacleMap.get(`${soft.sport}|${soft.normPlayer}|${soft.statKey}`);
+    if (!explicitNbaScratched && soft.sport === "NBA" && nbaScratched.has(soft.normPlayer)) {
+      continue;
+    }
+    const mapKey = `${soft.sport}|${soft.normPlayer}|${soft.statKey}`;
+    let sharp = sharpPinnacleMap.get(mapKey);
+    let compareBook: "Pinnacle" | "Underdog" = "Pinnacle";
+    if (!sharp && soft.sport === "CFB") {
+      sharp = cfbUdConsensus.get(mapKey);
+      if (sharp) compareBook = "Underdog";
+    }
     if (!sharp) continue;
     if (Math.abs(soft.startMs - sharp.startMs) > 14 * 3600 * 1000) {
       continue;
     }
-    const candidate = evaluateSharpVsSoftEdge(soft, sharp);
+    const candidate = evaluateSharpVsSoftEdge(soft, sharp, compareBook);
     if (candidate) {
       const slotKey = `${candidate.sport}|${candidate.book}|${soft.normPlayer}|${soft.statKey}`;
       edgesBySlot.set(slotKey, candidate);
@@ -1233,7 +1505,7 @@ export async function fetchLiveCrossBookBoard(
   }
 
   const allSortedEdges = [...edgesBySlot.values()].sort(
-    (a, b) => b.ev_5flex_pct - a.ev_5flex_pct,
+    (a, b) => Math.max(b.ev_5flex_pct, b.ev_6flex_pct) - Math.max(a.ev_5flex_pct, a.ev_6flex_pct),
   );
   const edges = allSortedEdges.slice(0, 80);
   const correlatedSlips = buildCorrelatedSlips(allSortedEdges, 8, nbaScratched);
@@ -1242,6 +1514,16 @@ export async function fetchLiveCrossBookBoard(
   for (const edge of edges) {
     bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
   }
+
+  const udSportOrder: Record<string, number> = { NBA: 0, NFL: 1, NHL: 2, CFB: 3 };
+  const sortedUdParts = [...udDiag.statusParts].sort((a, b) => {
+    const spA = a.split(":")[0] ?? "";
+    const spB = b.split(":")[0] ?? "";
+    const ordA = udSportOrder[spA] ?? 99;
+    const ordB = udSportOrder[spB] ?? 99;
+    if (ordA !== ordB) return ordA - ordB;
+    return a.localeCompare(b);
+  });
 
   return {
     generated_at: new Date().toISOString(),
@@ -1260,7 +1542,7 @@ export async function fetchLiveCrossBookBoard(
       underdogProps: udMap.size,
       pinnacleStatus: pinDiag.statusParts.sort().join(",") || "none",
       prizepicksStatus: ppDiag.status,
-      underdogStatus: udDiag.statusParts.sort().join(",") || "none",
+      underdogStatus: sortedUdParts.join(",") || "none",
       elapsedMs: Math.max(0, Date.now() - startedMs),
     },
   };
@@ -1340,9 +1622,6 @@ export async function readNeonEvBoardSnapshot(
       if (e.sport.toUpperCase() === "NBA" && nbaScratched.has(normPlayer)) return false;
       return true;
     });
-    if (cleanEdges.length === 0) {
-      return null;
-    }
 
     const correlatedSlips = buildCorrelatedSlips(cleanEdges, 8, nbaScratched);
     const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
@@ -1402,7 +1681,7 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
   }
 
   const neonSnapshot = await readNeonEvBoardSnapshot(now, nbaScratched);
-  if (neonSnapshot && neonSnapshot.edges.length > 0) {
+  if (neonSnapshot) {
     cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: neonSnapshot };
     return neonSnapshot;
   }

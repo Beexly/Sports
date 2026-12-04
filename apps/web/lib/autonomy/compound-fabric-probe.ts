@@ -123,6 +123,12 @@ export function probeCompoundFabricAndGsiHealth(
     "engine",
     "gsi_wave16_translational_and_datascience_telemetry_2026.json",
   );
+  const gseTelemetryPath = path.join(
+    root,
+    "data",
+    "engine",
+    "gse_week10_telemetry_2026.json",
+  );
 
   if (!existsSync(foundryPath) || !existsSync(gsiPath)) {
     return {
@@ -147,9 +153,13 @@ export function probeCompoundFabricAndGsiHealth(
   const failures: string[] = [];
   let foundry: FoundryIndexJson;
   let gsi: GsiTelemetryJson;
+  let gseTelemetry: GsiTelemetryJson | null = null;
   try {
     foundry = JSON.parse(readFileSync(foundryPath, "utf8")) as FoundryIndexJson;
     gsi = JSON.parse(readFileSync(gsiPath, "utf8")) as GsiTelemetryJson;
+    if (existsSync(gseTelemetryPath)) {
+      gseTelemetry = JSON.parse(readFileSync(gseTelemetryPath, "utf8")) as GsiTelemetryJson;
+    }
   } catch (err) {
     return {
       artifactsPresent: true,
@@ -234,9 +244,12 @@ export function probeCompoundFabricAndGsiHealth(
   if (sarDownsampled) failures.push("sar_downsampled_violation");
   if (topFeatures.length < 1) failures.push("sar_top_attributed_features_empty");
 
-  const progCount = Array.isArray(gsi.progression_reports)
-    ? gsi.progression_reports.length
-    : 0;
+  const progList = Array.isArray(gseTelemetry?.progression_reports)
+    ? gseTelemetry.progression_reports
+    : Array.isArray(gsi.progression_reports)
+      ? gsi.progression_reports
+      : [];
+  const progCount = progList.length;
   if (progCount < 1) failures.push("progression_reports_empty");
 
   return {

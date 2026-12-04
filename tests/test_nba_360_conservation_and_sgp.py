@@ -225,7 +225,7 @@ def test_real_build_nba_360_board_without_monkeypatch() -> None:
     assert board["filipe_conservation_audit"]["n_worlds"] == 400
     assert board["filipe_conservation_audit"]["overall_max_abs_err"] < 1e-6
     assert tuple(board["period_derivatives"].keys()) == PERIOD_DERIVATIVES
-    assert board["player_props"]["prop_families_count"] == 20
+    assert board["player_props"]["prop_families_count"] == 21
     assert board["sgp_research_matrix"]["research_tag"] == "PACK_SIM_CORRELATED_SGP_RESEARCH"
     assert board["sgp_research_matrix"]["sgp_publish_enabled"] is False
 
@@ -301,7 +301,7 @@ def test_all_20_prop_families_and_trap_blocker_1_selectivity() -> None:
         bca_max_rows=200,
     )
     pboard = board["player_props"]
-    assert pboard["prop_families_count"] == 20
+    assert pboard["prop_families_count"] == 21
     assert pboard["prop_families_count"] >= 18
     assert tuple(pboard["prop_families_supported"]) == NBA_PROP_FAMILIES
     for fam in NBA_PROP_FAMILIES:
@@ -414,7 +414,7 @@ def test_saved_sample_receipt_integrity_and_public_copy() -> None:
     assert receipt["filipe_conservation_audit"]["overall_max_abs_err"] < 1e-6
     assert tuple(receipt["period_derivatives"].keys()) == PERIOD_DERIVATIVES
     assert receipt["period_derivatives"]["FULL"]["tie_prob"] == 0.0
-    assert receipt["player_props"]["prop_families_count"] == 20
+    assert receipt["player_props"]["prop_families_count"] == 21
     assert receipt["governance_summary"]["heavy_juice_rejections_total"] >= 2
     assert receipt["governance_summary"]["sgp_publish_enabled"] is False
 

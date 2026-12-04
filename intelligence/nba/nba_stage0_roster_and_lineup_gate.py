@@ -1853,7 +1853,7 @@ def build_and_write_stage0_truth(
     for gid, summary in eff_summaries.items():
         parsed_teams = extract_confirmed_starters_from_espn_summary(summary)
         if parsed_teams and any(
-            tdata.get("starters") or tdata.get("roster") for tdata in parsed_teams.values()
+            len(tdata.get("starters") or []) >= 5 for tdata in parsed_teams.values()
         ):
             confirmed_starters_by_game[str(gid)] = {"teams": parsed_teams}
         for tm_u, tdata in parsed_teams.items():

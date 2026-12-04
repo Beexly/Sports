@@ -309,6 +309,7 @@ def normalize_player_name(name: Optional[str]) -> str:
     if not name:
         return ""
     ascii_name = to_ascii(name).strip()
+    ascii_name = re.sub(r"\([^)]*\)", " ", ascii_name).strip()
     if "," in ascii_name:
         left, right = [part.strip() for part in ascii_name.split(",", 1)]
         if left and right:
@@ -2044,10 +2045,33 @@ def parse_pinnacle_nba_payload(
             or "side_b"
         )
 
+        raw_period = mk.get("period")
+        try:
+            period_int = int(raw_period) if raw_period is not None else 0
+        except (TypeError, ValueError):
+            period_int = -1
+        if period_int != 0:
+            continue
+
         if m_type == "special":
             special = m.get("special") or {}
             desc = to_ascii(special.get("description", ""))
             category = to_ascii(special.get("category", ""))
+            cat_low = category.strip().lower()
+            mk_type_low = to_ascii(mk.get("type", "")).strip().lower()
+            pts_a = prices[0].get("points")
+            pts_b = prices[1].get("points")
+            desc_low = desc.lower()
+            if (
+                not (cat_low == "player props" or (cat_low.startswith("player ") and "special" not in cat_low))
+                or mk_type_low != "total"
+                or bool(mk.get("isAlternate", False))
+                or pts_a is None
+                or pts_b is None
+                or "odd/even" in desc_low
+                or "odd or even" in desc_low
+            ):
+                continue
             player_props.append(
                 {
                     "matchup_id": mid_int,
@@ -2058,12 +2082,12 @@ def parse_pinnacle_nba_payload(
                     "category": category,
                     "description": desc,
                     "market_type": to_ascii(mk.get("type", "")),
-                    "period": mk.get("period"),
+                    "period": period_int,
                     "cutoff_at": to_ascii(mk.get("cutoffAt", "")),
                     "side_a": side_a_label,
                     "side_b": side_b_label,
-                    "points_a": prices[0].get("points"),
-                    "points_b": prices[1].get("points"),
+                    "points_a": pts_a,
+                    "points_b": pts_b,
                     "price_a": prices[0].get("price"),
                     "price_b": prices[1].get("price"),
                     **devig,
@@ -2079,7 +2103,7 @@ def parse_pinnacle_nba_payload(
                     "home_name": meta["home_name"],
                     "start_time": meta["start_time"],
                     "market_type": to_ascii(mk.get("type", "")),
-                    "period": mk.get("period"),
+                    "period": period_int,
                     "is_alternate": bool(mk.get("isAlternate", False)),
                     "cutoff_at": to_ascii(mk.get("cutoffAt", "")),
                     "side_a": side_a_label,
@@ -2450,6 +2474,7 @@ def parse_dk_nba_contests_payload(payload: Mapping[str, Any]) -> Dict[str, Any]:
                 "sport": to_ascii(dg.get("Sport", "")),
                 "game_count": dg.get("GameCount"),
                 "contest_type_id": dg.get("ContestTypeId"),
+                "game_type_id": dg.get("GameTypeId"),
                 "start_date_utc": to_ascii(dg.get("StartDate", "")),
                 "start_date_est": to_ascii(dg.get("StartDateEst", "")),
                 "tag": to_ascii(dg.get("DraftGroupTag", "")),

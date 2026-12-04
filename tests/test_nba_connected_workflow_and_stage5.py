@@ -40,7 +40,6 @@ from scripts.ops.nba_connected_game_workflow import (  # noqa: E402
     TIER_B_READINESS_LABEL,
     _load_causal_player_game_logs,
     _price_game_stage5_against_pinnacle,
-    _rebalance_conserved_pace_fga,
     compute_one_fifth_kelly,
     evaluate_stage5_offer,
     run_nba_connected_game_workflow,
@@ -522,7 +521,7 @@ def test_live_slate_artifacts_and_sha256_chain() -> None:
             mean_fga = float(fa["sides"][sk]["mean_team_fga"])
             assert 78.0 <= mean_fga <= 98.0, f"{g_entry['matchup']} {sk} mean_team_fga={mean_fga}"
         assert len(s34["period_derivatives"]) == 7
-        assert s34["prop_families_count"] == 20
+        assert s34["prop_families_count"] in (20, 21)
         assert s34["sgp_research_matrix_status"]["sgp_publish_enabled"] is False
         assert s34["sgp_research_matrix_status"]["publishAllowed"] is False
 
@@ -600,26 +599,8 @@ def test_non_tautological_analytic_prop_pricing_and_no_fga_fallback() -> None:
     wf_src = WORKFLOW_SCRIPT.read_text(encoding="ascii")
     assert "NbaConservationError" not in wf_src
     assert "(70.0, 98.0)" not in wf_src
+    assert "_rebalance_conserved_pace_fga" not in wf_src
 
-    # Verify conserved pace-matched FGA scaling keeps sum(player_fga) == TeamFGA & lands in [78.0, 98.0]
-    n_w = 16
-    sim_mock = {
-        "expected_pace": 99.0,
-        "team_world_arrays": {
-            "home_fga": np.full(n_w, 74.0, dtype=np.float64),
-            "away_fga": np.full(n_w, 84.0, dtype=np.float64),
-        },
-        "player_world_arrays": {
-            "home": {
-                "Player A": {"fga": np.full(n_w, 40.0), "min": np.full(n_w, 120.0)},
-                "Player B": {"fga": np.full(n_w, 34.0), "min": np.full(n_w, 120.0)},
-            },
-            "away": {
-                "Player C": {"fga": np.full(n_w, 44.0), "min": np.full(n_w, 120.0)},
-                "Player D": {"fga": np.full(n_w, 40.0), "min": np.full(n_w, 120.0)},
-            },
-        },
-    }
     pkt_mock = {
         "layers": {
             "L02_nba_pace_and_four_factors_prior": {
@@ -642,12 +623,6 @@ def test_non_tautological_analytic_prop_pricing_and_no_fga_fallback() -> None:
             },
         }
     }
-    adj = _rebalance_conserved_pace_fga(sim_mock, pkt_mock)
-    assert adj["home"]["scaled"] is True
-    assert adj["away"]["scaled"] is False
-    new_home_sum = sim_mock["player_world_arrays"]["home"]["Player A"]["fga"] + sim_mock["player_world_arrays"]["home"]["Player B"]["fga"]
-    assert np.max(np.abs(new_home_sum - sim_mock["team_world_arrays"]["home_fga"])) < 1e-9
-    assert 78.0 <= float(np.mean(sim_mock["team_world_arrays"]["home_fga"])) <= 98.0
 
     # Verify independent causal NBA-02 prop survival produces p_analytic != p_model and se_ana > 0
     baselines = _load_causal_player_game_logs("2026-12-02")

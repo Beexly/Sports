@@ -117,6 +117,25 @@ function inspectCrossSpawn() {
   };
 }
 
+export function removeCrossSpawnWaiverFromDependencyAuditText(sourceText) {
+  const blockRegex = /\n?[ \t]*\{\s*\n?[ \t]*package:\s*"cross-spawn"[\s\S]*?\n[ \t]*\},?[ \t]*\n?/;
+  if (!blockRegex.test(sourceText)) {
+    return { changed: false, text: sourceText };
+  }
+  const updated = sourceText.replace(blockRegex, "\n");
+  return { changed: updated !== sourceText, text: updated };
+}
+
+function removeCrossSpawnWaiverIfApplied() {
+  const auditPath = path.join(REPO_ROOT, "scripts", "guardrails", "dependency-audit.mjs");
+  const raw = fs.readFileSync(auditPath, "utf8");
+  const result = removeCrossSpawnWaiverFromDependencyAuditText(raw);
+  if (result.changed) {
+    fs.writeFileSync(auditPath, result.text, "utf8");
+  }
+  return result.changed;
+}
+
 function applyCrossSpawnBump() {
   const pkgPath = path.join(REPO_ROOT, "package.json");
   const pkgRaw = fs.readFileSync(pkgPath, "utf8");
@@ -135,42 +154,64 @@ function applyCrossSpawnBump() {
     { cwd: REPO_ROOT, encoding: "utf8", stdio: "pipe" }
   );
 
-  const updated = inspectCrossSpawn();
+  const preAudit = inspectCrossSpawn();
   const allPatched =
-    updated.lockfile_cross_spawn_entries.length > 0 &&
-    updated.lockfile_cross_spawn_entries.every((e) => isVersionAtLeast710(e.version));
+    preAudit.lockfile_cross_spawn_entries.length > 0 &&
+    preAudit.lockfile_cross_spawn_entries.every((e) => isVersionAtLeast710(e.version));
+
+  let waiverRemoved = false;
+  if (allPatched) {
+    waiverRemoved = removeCrossSpawnWaiverIfApplied();
+  }
+
+  const updated = inspectCrossSpawn();
+  const cleanState = allPatched && !updated.waiver_found;
 
   return {
     ...updated,
-    action_taken: allPatched ? "APPLIED_OVERRIDE_AND_LOCK_BUMP" : "APPLIED_OVERRIDE_LOCK_UNVERIFIED",
-    status: updated.waiver_expired ? "WAIVER_EXPIRED" : allPatched ? "OK" : "BUMP_INCOMPLETE",
+    waiver_removed: waiverRemoved,
+    action_taken: cleanState
+      ? "APPLIED_OVERRIDE_LOCK_AND_REMOVED_WAIVER"
+      : allPatched
+        ? "APPLIED_OVERRIDE_AND_LOCK_BUMP_WAIVER_PRESENT"
+        : "APPLIED_OVERRIDE_LOCK_UNVERIFIED",
+    status: updated.waiver_expired
+      ? "WAIVER_EXPIRED"
+      : cleanState
+        ? "OK"
+        : "BUMP_INCOMPLETE",
   };
 }
 
-let report;
-let exitCode = 0;
+const isCliMain =
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
 
-if (!dryRun && hasApply) {
-  try {
-    report = applyCrossSpawnBump();
-    if (report.waiver_expired || report.status !== "OK") {
+if (isCliMain) {
+  let report;
+  let exitCode = 0;
+
+  if (!dryRun && hasApply) {
+    try {
+      report = applyCrossSpawnBump();
+      if (report.waiver_expired || report.status !== "OK") {
+        exitCode = 1;
+      }
+    } catch (err) {
+      report = {
+        ...inspectCrossSpawn(),
+        action_taken: "APPLY_FAILED",
+        status: "APPLY_FAILED",
+        error: err instanceof Error ? err.message : String(err),
+      };
       exitCode = 1;
     }
-  } catch (err) {
-    report = {
-      ...inspectCrossSpawn(),
-      action_taken: "APPLY_FAILED",
-      status: "APPLY_FAILED",
-      error: err instanceof Error ? err.message : String(err),
-    };
-    exitCode = 1;
+  } else {
+    report = inspectCrossSpawn();
+    if (report.waiver_expired && !hasDryRun) {
+      exitCode = 1;
+    }
   }
-} else {
-  report = inspectCrossSpawn();
-  if (report.waiver_expired && !hasDryRun) {
-    exitCode = 1;
-  }
-}
 
-console.log(JSON.stringify(report, null, 2));
-process.exit(exitCode);
+  console.log(JSON.stringify(report, null, 2));
+  process.exit(exitCode);
+}

@@ -890,7 +890,33 @@ def evaluate_nba_80_rules(
     OOF Ridge and OOF LightGBM learned weights per Trap-Blocker feature family.
     """
     ctx = dict(context or {})
-    w_map = dict(learned_weights or _default_oof_weights_for_rules())
+    explicit_weights = isinstance(learned_weights, Mapping) and len(learned_weights) > 0
+    w_map = _default_oof_weights_for_rules()
+    if explicit_weights:
+        for fk, fw_row in learned_weights.items():
+            if isinstance(fw_row, Mapping):
+                w_map[str(fk)] = dict(fw_row)
+
+    mean_abs_oof_w = 1.0
+    if explicit_weights:
+        blend_vals = [
+            abs(
+                float(
+                    fw_row.get(
+                        "oof_blend_weight",
+                        0.5
+                        * (
+                            float(fw_row.get("oof_ridge_weight", 0.1))
+                            + float(fw_row.get("oof_lgbm_weight", 0.1))
+                        ),
+                    )
+                )
+            )
+            for fw_row in w_map.values()
+            if isinstance(fw_row, Mapping)
+        ]
+        if blend_vals:
+            mean_abs_oof_w = max(1e-6, sum(blend_vals) / float(len(blend_vals)))
 
     evaluated: List[Dict[str, Any]] = []
     triggered_ids: List[str] = []
@@ -911,6 +937,10 @@ def evaluate_nba_80_rules(
         oof_ridge_w = float(fw.get("oof_ridge_weight", 0.1))
         oof_lgbm_w = float(fw.get("oof_lgbm_weight", 0.1))
         oof_blend_w = float(fw.get("oof_blend_weight", 0.5 * (oof_ridge_w + oof_lgbm_w)))
+
+        if explicit_weights and triggered and abs(adj) > 0.0:
+            mult = min(2.0, max(0.25, abs(oof_blend_w) / max(1e-6, mean_abs_oof_w)))
+            adj = round(adj * mult, 6)
 
         if triggered:
             triggered_ids.append(rid)

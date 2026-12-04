@@ -174,18 +174,19 @@ def check_postmortem_structural_guards(cand: Mapping[str, Any]) -> dict[str, Any
                     f"PASS_MEAN_DIRECTION_CONFLICT: {direction} {line:g} while projected mean is {sim_mean:g}."
                 ),
             }
+    cal_prob_chk = _finite_or_none(cand.get("calibrated_prob"))
     if (
         direction in {"OVER", "UNDER"}
         and market
         and market not in _BINARY_TWO_WAY_EXEMPT
-        and not family
+        and family not in {"side", "spread", "moneyline", "total"}
         and cand.get("calibrated_prob") is not None
-        and (_finite_or_none(cand.get("calibrated_prob")) or 0.5) < 0.50
+        and (cal_prob_chk is None or cal_prob_chk < 0.50)
     ):
         return {
             "publishAllowed": False,
             "decision": "PASS_SUB_50_CALIBRATED_PROB",
-            "gate_reason": "PASS_SUB_50_CALIBRATED_PROB: calibrated probability is below 50% on a two-way prop.",
+            "gate_reason": "PASS_SUB_50_CALIBRATED_PROB: calibrated probability is below 50% or non-finite on a two-way prop.",
         }
 
     # 2. Returning / thin-sample RB rushing UNDER trap
@@ -254,6 +255,7 @@ def build_sniper_and_research_cards(
     conformal_advisories: Mapping[str, Mapping[str, Any]] | None = None,
     max_sniper: int = 15,
     max_abs_rho: float = 0.35,
+    max_plays_per_game: int = 1,
 ) -> dict[str, Any]:
     """Partition period + prop plays via Barber conformal check & joint |rho|<=0.35 de-correlation."""
     advisories = conformal_advisories or {}
@@ -267,14 +269,29 @@ def build_sniper_and_research_cards(
         adv = advisories.get(matchup) or {}
         adv_verdict = str(adv.get("verdict") or "COVERED").upper()
 
-        cal_p = float(c.get("calibrated_prob", c.get("model_prob", 0.5)))
-        mkt_p = c.get("market_fair_prob", c.get("fair_prob"))
-        edge = float(c.get("edge_vs_market", (cal_p - float(mkt_p)) if mkt_p is not None else 0.0))
-        w_lb = float(c.get("wilson_lower_90", wilson_lower_bound(cal_p)))
+        raw_cal = c.get("calibrated_prob") if "calibrated_prob" in c else c.get("model_prob", 0.5)
+        cal_p_chk = _finite_or_none(raw_cal)
+        cal_p = cal_p_chk if cal_p_chk is not None else float("nan")
+        mkt_p_raw = c.get("market_fair_prob", c.get("fair_prob"))
+        mkt_p = _finite_or_none(mkt_p_raw)
+        raw_edge = (
+            c.get("edge_vs_market")
+            if "edge_vs_market" in c
+            else ((cal_p - mkt_p) if (mkt_p is not None and math.isfinite(cal_p)) else 0.0)
+        )
+        edge_chk = _finite_or_none(raw_edge)
+        edge = edge_chk if edge_chk is not None else float("nan")
+        raw_wlb = (
+            c.get("wilson_lower_90")
+            if "wilson_lower_90" in c
+            else (wilson_lower_bound(cal_p) if math.isfinite(cal_p) else float("nan"))
+        )
+        w_lb_chk = _finite_or_none(raw_wlb)
+        w_lb = w_lb_chk if w_lb_chk is not None else float("nan")
 
-        c["calibrated_prob"] = round(cal_p, 4)
-        c["edge_vs_market"] = round(edge, 4)
-        c["wilson_lower_90"] = round(w_lb, 4)
+        c["calibrated_prob"] = round(cal_p, 4) if math.isfinite(cal_p) else cal_p
+        c["edge_vs_market"] = round(edge, 4) if math.isfinite(edge) else edge
+        c["wilson_lower_90"] = round(w_lb, 4) if math.isfinite(w_lb) else w_lb
 
         if not c.get("publishAllowed", False) or mkt_p is None:
             c["publishAllowed"] = False
@@ -317,7 +334,7 @@ def build_sniper_and_research_cards(
                 c["publishAllowed"] = False
                 c["decision"] = str(crc_check["decision"])
                 c_hat_val = crc_check.get("c_hat")
-                if isinstance(c_hat_val, (int, float)):
+                if isinstance(c_hat_val, (int, float)) and math.isfinite(c_hat_val) and c_hat_val > float(crc_check["max_c_hat"]):
                     c["gate_reason"] = (
                         f"{crc_check['decision']}: n={crc_n}, ess={crc_ess}, "
                         f"c_hat={c_hat_val:.2f} > {crc_check['max_c_hat']}."
@@ -330,7 +347,11 @@ def build_sniper_and_research_cards(
                 research_log.append(c)
                 continue
 
-        if edge < 0.015 or w_lb < float(mkt_p) - 0.025:
+        if (
+            not (math.isfinite(cal_p) and math.isfinite(mkt_p) and math.isfinite(edge) and math.isfinite(w_lb))
+            or edge < 0.015
+            or w_lb < float(mkt_p) - 0.025
+        ):
             c["publishAllowed"] = False
             c["decision"] = "PASS_WILSON_OR_EDGE_FLOOR"
             c["gate_reason"] = f"PASS_WILSON_OR_EDGE_FLOOR: edge={edge:.3f}, w_lb={w_lb:.3f} vs fair={float(mkt_p):.3f}."
@@ -374,9 +395,10 @@ def build_sniper_and_research_cards(
             research_log.append(c)
             continue
 
-        if game_counts.get(matchup, 0) >= 4:
+        if game_counts.get(matchup, 0) >= int(max_plays_per_game):
             c["publishAllowed"] = False
             c["decision"] = "PASS_MAX_PLAYS_PER_GAME"
+            c["gate_reason"] = f"PASS_MAX_PLAYS_PER_GAME: {matchup} already has {int(max_plays_per_game)} play(s)."
             research_log.append(c)
             continue
 

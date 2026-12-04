@@ -111,10 +111,17 @@ afterEach(() => {
 
 describe("NBA +EV Scanner & DFS Slate Integration", () => {
   it("loads Stage-0 NBA scratched, doubtful, and book-pulled sets from latest and dated files", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-02T18:00:00Z"));
     const liveSet = loadStage0NbaScratchedSet();
     expect(liveSet.size).toBeGreaterThan(0);
     expect(liveSet.has("anthony edwards")).toBe(true);
     expect(liveSet.has("lebron james")).toBe(true);
+
+    vi.setSystemTime(new Date("2026-12-04T18:00:00Z"));
+    const staleSet = loadStage0NbaScratchedSet();
+    expect(staleSet.size).toBe(0);
+    vi.useRealTimers();
 
     const tmpRoot = makeTempDir();
     fs.mkdirSync(path.join(tmpRoot, "data", "nba"), { recursive: true });

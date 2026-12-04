@@ -38,7 +38,7 @@ const SUBSYSTEM_INVENTORY = [
     layer: "Layer 1B — Computer Vision & 10Hz Physical State-Estimator",
     repoPath: "intelligence/vision/",
     modulesAndEquations:
-      "skeletrack_v2.py (Anisotropic Kalman r_u=0.7, r_v=8.0) • bytetrack_associator.py • kalman_track.py • ball_tracklet.py • pinhole_jacobian.py • osf_torch_field_cv.py • ngs_coordinates.py • ngs_highlight_tracking_loader.py • validate_2026_highlights_all.py • hf_watch_pipeline_app.py • cv_shadow_pipeline.py • roboflow_adapter.py • bdb2027_kinematics.py",
+      "skeletrack_v2.py (Anisotropic Kalman r_u=0.7, r_v=8.0) • bytetrack_associator.py • kalman_track.py • ball_tracklet.py • pinhole_jacobian.py • osf_torch_field_cv.py • ngs_coordinates.py • ngs_highlight_tracking_loader.py • validate_2026_highlights_all.py • hf_watch_pipeline_app.py • cv_shadow_pipeline.py • roboflow_adapter.py",
     signalsProduced:
       "vision.soe_yd (Separation Over Expected, w=0.085) • vision.pocket_depth_yd (los_x - qb_throw_x, w=0.065) • vision.art_mean (Angular Rush Threat closing vector, w=0.075)",
     horizonAndStatus:

@@ -1486,7 +1486,7 @@ def score_pinnacle_487_quote_causal_prob(
         delta_logit = 0.0
 
     weight = 0.10
-    if ridge_entry is not None and ridge_entry.get("weight") is not None:
+    if used_ridge and ridge_entry is not None and ridge_entry.get("weight") is not None:
         try:
             w_cand = float(ridge_entry["weight"])
             if math.isfinite(w_cand):
@@ -1510,7 +1510,7 @@ def score_pinnacle_487_quote_causal_prob(
                 weight = 0.10
 
     temperature = 1.0
-    if ridge_entry is not None and ridge_entry.get("temperature") is not None:
+    if used_ridge and ridge_entry is not None and ridge_entry.get("temperature") is not None:
         try:
             t_cand = float(ridge_entry["temperature"])
             if math.isfinite(t_cand) and t_cand > 0.0:
