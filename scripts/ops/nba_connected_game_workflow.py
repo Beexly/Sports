@@ -1567,7 +1567,7 @@ def run_nba_connected_game_workflow(
     eff_scoreboard = (
         dict(scoreboard_data)
         if scoreboard_data is not None
-        else fetch_espn_scoreboard(date_yyyymmdd=yyyymmdd if slate_date else None, use_cache=use_cache)
+        else fetch_espn_scoreboard(date_yyyymmdd=yyyymmdd, use_cache=use_cache)
     )
     raw_events = list(eff_scoreboard.get("events") or [])
     if not raw_events:
