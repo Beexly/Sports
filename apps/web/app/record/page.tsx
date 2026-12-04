@@ -22,7 +22,7 @@ export const metadata: Metadata = buildConversionSocialMetadata(
   "record",
   "/record",
   "The Sealed Record | Galaxy Sports Edge",
-  "Official published play ledger, pre-kickoff cryptographic commitments, Sniper 5 turnaround cutover, and full read-only database audit disclosure.",
+  "Galaxy Sports Edge public play ledger, pre-kickoff digital seals, and read-only audit disclosure.",
 );
 
 function StatCard({
@@ -68,9 +68,8 @@ export default function RecordPage(): JSX.Element {
           The Sealed Record
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-ion-1">
-          Only official member plays committed before kickoff count toward our public record. Every
-          major engine and roster-firewall upgrade establishes a clean walk-forward release baseline
-          from cutover forward so outdated development iterations never distort active model grading.
+          Every pick we publish before kickoff is sealed and graded here in public view so winners,
+          losses, and passes stay easy to check.
         </p>
         <p className="mt-3 font-mono text-[11px] text-ion-2">
           Verified {formatVerifiedAt(ledger.generatedAt)} · read-only · official published releases only

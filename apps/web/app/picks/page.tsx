@@ -159,10 +159,13 @@ export default async function PicksPage(): Promise<JSX.Element> {
     <div className="min-h-screen bg-obsidian text-ion-white">
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <p className="eyebrow">Official plays - verified record</p>
+        <p className="eyebrow">Galaxy Picks - Plays, passes, and public record</p>
         <h1 className="mt-4 font-display text-5xl uppercase tracking-tight sm:text-6xl">
           The Picks
         </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ion-1">
+          Every pick we post and every game we sit out, in one place.
+        </p>
 
         {/* Verified record strip - every number from the recomputed artifact */}
         <section className="mt-8 surface-card p-6" data-testid="verified-record-strip">
@@ -228,7 +231,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
             </div>
             <p className="mt-2 text-xs leading-relaxed text-ion-2">
               {gateStatus.checkoutEnabled
-                ? `Stage-5 gate: ${gateStatus.officialPlayCount} official ${
+                ? `Pre-game check: ${gateStatus.officialPlayCount} ${
                     gateStatus.officialPlayCount === 1 ? "play" : "plays"
                   } cleared for the member slate (${gateStatus.databaseOfficialPlayCount} live-database, ${gateStatus.sealedMemberCardOfficialPlayCount} sealed-card).`
                 : gateStatus.reason}
@@ -300,7 +303,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-verify">
-                Unlocked Member Sniper Card · {activeSlate.slateLabel}
+                Unlocked Galaxy Picks Card - {activeSlate.slateLabel}
               </p>
               {memberDelivery.merkleRoot ? (
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-verify">

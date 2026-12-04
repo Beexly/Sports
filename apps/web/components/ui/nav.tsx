@@ -20,11 +20,11 @@ export interface RevenuePillar {
  * Exact routes representing core commercial and tactical value streams.
  */
 export const FIVE_REVENUE_PILLARS: readonly RevenuePillar[] = [
-  { label: "Live +EV", href: "/ev", desc: "Multi-sport PrizePicks & Underdog edge scanner" },
-  { label: "Sniper Picks", href: "/picks", desc: "Strict 3-8 plays/week NFL Sniper board" },
-  { label: "DK DFS", href: "/fantasy/dfs", desc: "DraftKings Cash & GPP lineup builder" },
-  { label: "Record", href: "/record", desc: "Verified public settlement ledger" },
-  { label: "Pricing", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
+  { label: "Price Gaps", href: "/ev", desc: "Live PrizePicks and Underdog line gaps across NFL, NBA, NHL, and CFB" },
+  { label: "Galaxy Picks", href: "/picks", desc: "Selective weekly picks with clear pass notes" },
+  { label: "DraftKings DFS", href: "/fantasy/dfs", desc: "DraftKings cash and tournament lineups" },
+  { label: "Record", href: "/record", desc: "Public settled record" },
+  { label: "Pricing", href: "/pricing", desc: "Simple plans and weekend packs" },
 ];
 
 export const COMMERCIAL_REVENUE_PILLARS = FIVE_REVENUE_PILLARS;
@@ -41,8 +41,8 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           <BrandLockup />
 
           <nav className="nav-links" aria-label="Primary">
-            <a href="/ev">LIVE +EV</a>
-            <a href="/pricing">PRO &amp; PACKS</a>
+            <a href="/ev">PRICE GAPS</a>
+            <a href="/pricing">PLANS &amp; PACKS</a>
             <a href="/record">RECORD</a>
           </nav>
         </div>
@@ -57,7 +57,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
       >
         <div className="container flex items-center gap-5">
           <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-ion-2 sm:inline">
-            Desks
+            Galaxy Sports Edge
           </span>
           <nav
             className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-1.5 text-[11px] uppercase tracking-[0.1em] sm:gap-7"

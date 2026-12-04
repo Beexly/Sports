@@ -14,21 +14,21 @@ type Section = { heading: string; collapsible?: boolean; links: ReadonlyArray<Na
 // Internal surfaces (Studio, Airwave) are not linked.
 const SECTIONS: readonly Section[] = [
   {
-    heading: "EDGE & PICKS",
+    heading: "GALAXY SPORTS EDGE",
     links: [
-      { label: "Live +EV Scanner", href: "/ev" },
-      { label: "Sniper Picks", href: "/picks" },
-      { label: "Verified Record", href: "/record" },
+      { label: "Live Price Gaps", href: "/ev" },
+      { label: "Galaxy Picks", href: "/picks" },
+      { label: "Public Record", href: "/record" },
     ],
   },
   {
     heading: "DFS",
-    links: [{ label: "DraftKings DFS Cores", href: "/fantasy/dfs" }],
+    links: [{ label: "DraftKings DFS", href: "/fantasy/dfs" }],
   },
   {
-    heading: "Membership & Packs",
+    heading: "Plans & Account",
     links: [
-      { label: "Pricing & Checkout", href: "/pricing" },
+      { label: "Pricing & Packs", href: "/pricing" },
       { label: "Dashboard", href: "/dashboard" },
       { label: "Sign in", href: "/auth/signin" },
     ],

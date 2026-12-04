@@ -11,11 +11,11 @@ import {
 describe("Storefront & honest settled-record architecture", () => {
   it("exposes the five storefront doors with zero Telegram", () => {
     expect(FIVE_REVENUE_PILLARS).toEqual([
-      { label: "Live +EV", href: "/ev", desc: "Multi-sport PrizePicks & Underdog edge scanner" },
-      { label: "Sniper Picks", href: "/picks", desc: "Strict 3-8 plays/week NFL Sniper board" },
-      { label: "DK DFS", href: "/fantasy/dfs", desc: "DraftKings Cash & GPP lineup builder" },
-      { label: "Record", href: "/record", desc: "Verified public settlement ledger" },
-      { label: "Pricing", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
+      { label: "Price Gaps", href: "/ev", desc: "Live PrizePicks and Underdog line gaps across NFL, NBA, NHL, and CFB" },
+      { label: "Galaxy Picks", href: "/picks", desc: "Selective weekly picks with clear pass notes" },
+      { label: "DraftKings DFS", href: "/fantasy/dfs", desc: "DraftKings cash and tournament lineups" },
+      { label: "Record", href: "/record", desc: "Public settled record" },
+      { label: "Pricing", href: "/pricing", desc: "Simple plans and weekend packs" },
     ]);
     expect(COMMERCIAL_REVENUE_PILLARS).toEqual(FIVE_REVENUE_PILLARS);
   });

@@ -67,8 +67,8 @@ describe("Board vs Picks differentiation", () => {
     // earlier wording ("Picks" / "Locked NFL slate board") is retired; the
     // contract is unchanged - the nav doors /picks with a plain description of
     // the job and never takes a /board door of its own.
-    expect(nav).toContain('label: "Sniper Picks", href: "/picks"');
-    expect(nav).toContain("Strict 3-8 plays/week NFL Sniper board");
+    expect(nav).toContain('label: "Galaxy Picks", href: "/picks"');
+    expect(nav).toContain("Selective weekly picks with clear pass notes");
     expect(nav).not.toContain('href: "/board"');
   });
 

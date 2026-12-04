@@ -100,18 +100,18 @@ export default async function DfsSuitePage() {
 
   return (
     <FantasyShell
-      eyebrow="Daily Fantasy Football | DraftKings Lineups"
-      accent="cyan"
+      eyebrow="Galaxy Sports Edge - DraftKings DFS"
+      accent="plasma"
       projectionsBadge={false}
       title={
         <>
-          NFL DFS Slate Portfolio:{" "}
+          DraftKings DFS{" "}
           <span className="gse-editorial" style={{ fontSize: "1.08em" }}>
-            DraftKings ($50K) Cash &amp; GPP Lineups.
+            Lineups &amp; Core Pool.
           </span>
         </>
       }
-      intro="Built from film study, offensive and defensive line matchups, verified active rosters, and how each game script actually plays out on the field before comparing against DraftKings salaries."
+      intro="Plain-English DraftKings ($50K) cash and tournament lineups built from offensive and defensive matchups, fresh injury checks, and expected game flow."
       note={note}
       wide
     >
