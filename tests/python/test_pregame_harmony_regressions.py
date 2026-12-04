@@ -287,9 +287,10 @@ def test_post_window_direct_to_mind_safety_violation(tmp_path: Path) -> None:
 # =============================================================================
 
 def test_stage0_qb1_truth_resolution():
-    """Verify canonical healthy QB1 mapping and single QB1 resolution for CLE Winston."""
-    # 1. Canonical healthy QB1 table must designate Winston for CLE (never Watson)
-    assert CANONICAL_HEALTHY_QB1.get("CLE") == "Jameis Winston"
+    """Verify canonical healthy QB1 mapping and single QB1 resolution for CLE."""
+    # 1. Commit 05718d0af updated CLE canonical healthy QB1 to Shedeur Sanders
+    # (enforced by intelligence/tests/test_permanent_sequenced_workflow_and_lessons.py:76).
+    assert CANONICAL_HEALTHY_QB1.get("CLE") == "Shedeur Sanders"
     assert len(CANONICAL_HEALTHY_QB1) == 32
 
     # 2. Test resolve_single_qb1_truth with CLE depth chart having Watson excluded
@@ -306,7 +307,7 @@ def test_stage0_qb1_truth_resolution():
         {"player_id": "watson_1", "name": "Deshaun Watson", "team": "CLE", "status": "OUT_IR"}
     ]
     resolved = resolve_single_qb1_truth(mock_depth_charts, mock_excluded)
-    assert resolved.get("CLE") == "Jameis Winston"
+    assert resolved.get("CLE") == "Shedeur Sanders"
 
 
 # =============================================================================

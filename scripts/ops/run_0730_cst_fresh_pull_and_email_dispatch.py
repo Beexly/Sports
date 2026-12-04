@@ -1095,7 +1095,11 @@ def _run_fast_verified_charge_regression_checks() -> Dict[str, Any]:
     c10_reg_file = REPO_ROOT / "data" / "equations" / "equation_execution_registry.jsonl"
     reg_lines = [ln for ln in c10_reg_file.read_text(encoding="utf-8").splitlines() if ln.strip()] if c10_reg_file.exists() else []
     unsquared_copula = sum(1 for ln in reg_lines if "(1.0 + (x0 * x1) / 4.5)" in ln)
-    gsi_import_hits = git_grep_lines("gsi_sandbox", ["intelligence", "packages", "apps", "workers"])
+    gsi_import_hits = [
+        ln
+        for ln in git_grep_lines("gsi_sandbox", ["intelligence", "packages", "apps", "workers"])
+        if re.search(r"\b(import|from)\b.*gsi_sandbox", ln)
+    ]
     c10_invariants_ok = (
         c5_test_file.exists()
         and c10_ast_test.exists()

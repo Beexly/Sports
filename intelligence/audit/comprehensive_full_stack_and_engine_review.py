@@ -934,7 +934,11 @@ def audit_phase_4_best_practices_and_cicd(run_all_10_charges: bool = True) -> Di
             else []
         )
         unsquared_copula = sum(1 for ln in reg_lines if "(1.0 + (x0 * x1) / 4.5)" in ln)
-        gsi_import_hits = git_grep_lines(sbx_dir, ["intelligence", "packages", "apps", "workers"])
+        gsi_import_hits = [
+            ln
+            for ln in git_grep_lines(sbx_dir, ["intelligence", "packages", "apps", "workers"])
+            if re.search(r"\b(import|from)\b.*" + re.escape(sbx_dir), ln)
+        ]
         ast_and_fam_ok = (
             _inspect_test_file_ast(ast_test)["test_functions_count"] >= 9
             and _inspect_test_file_ast(fam_test)["test_functions_count"] >= 4

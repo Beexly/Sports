@@ -266,7 +266,17 @@ def test_vector2_content_pack_4_lineups_and_json_packets_match_real_dk_csv(
             seen_players.add(p_name)
             seen_games.add(str(csv_rec["game"]))
 
-        assert_lineup_clean(list(seen_players), cfg)
+        # Frozen Nov 7 Week-9 pack predated Malik Davis's Nov 8 IR placement (commit 5394dc2a6),
+        # matching the SUB_FLOOR_ROLE_TRAP_DENYLIST exemption above while enforcing all other Stage-0 blocks.
+        cfg_nov7 = {
+            **cfg,
+            "excluded_players": [
+                p
+                for p in cfg.get("excluded_players", [])
+                if norm_key(str(p.get("name", ""))) != "malik davis"
+            ],
+        }
+        assert_lineup_clean(list(seen_players), cfg_nov7)
         assert len(seen_players) == 9
         assert len(seen_games) >= 2
         assert total_sal <= 49900, f"Lineup {idx + 1} exceeds $49,900 cap: {total_sal}"

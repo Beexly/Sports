@@ -19,9 +19,42 @@ routes:
     - real_footage_qa_gate
     - parlay_mri_slip_bbox_crop
     - presnap_formation_vision_triage
+  aistudio_free_reasoning:
+    provider: google-aistudio-free
+    api_key_env: GEMINI_FREE_TIER_API_KEY
+    model: gemini-4-hydrogen
+    cost_tier: free_zero_billing_project
+    implicit_caching: true
+    use_cases:
+    - overnight_analysis_and_synthesis
+    - gsi_literature_and_grant_drafting
+    - structured_json_extraction
+  aistudio_free_fast:
+    provider: google-aistudio-free
+    api_key_env: GEMINI_FREE_TIER_API_KEY
+    model: gemini-3.8-flash
+    cost_tier: free_zero_billing_project
+    implicit_caching: true
+    use_cases:
+    - high_volume_sweep_classification
+    - fast_code_review_and_summarization
+  aistudio_free_search_grounding:
+    provider: google-aistudio-tier1
+    project: galaxysportsedge
+    api_key_env: GEMINI_GSE_TIER1_API_KEY
+    model: gemini-3.8-flash
+    tools:
+    - google_search_grounding
+    hard_monthly_request_cap: 4800
+    hard_daily_request_cap: 150
+    cost_tier: free_5k_monthly_allowance
+    use_cases:
+    - live_nfl_injury_and_weather_verification
+    - gsi_citation_verification
   coding_and_ocr_free:
     provider: tinker
-    base_url: https://api.thinkingmachines.ai/v1
+    transport: tinker_sdk
+    status: blocked_billing_402
     api_key_env: TINKER_API_KEY
     model: thinkingmachines/Inkling-2-Mini:peft:65536:free
     adapter: harness-hub/Inkling-2-Mini-pi-adapted
@@ -71,6 +104,16 @@ routes:
       api_key_env: FIREWORKS_API_KEY
     - name: deepinfra
       api_key_env: DEEPINFRA_API_KEY
+  genie4_manual_stress_sim:
+    provider: google-aistudio-tier1
+    project: galaxysportsedge
+    api_key_env: GEMINI_GSE_TIER1_API_KEY
+    model: genie-4
+    manual_approval_required: true
+    estimated_cost_per_sec_usd: 0.10
+    max_session_seconds: 15
+    use_cases:
+    - manual_skeletrack_v2_occlusion_weather_stress_test
 guardrails:
   blocked_providers:
   - aws-bedrock
