@@ -17,10 +17,10 @@ const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: s
       "Scored strictly out of 100 · $39 Credit-Back Sunday Slate & Pro Founding ($39/mo) Available Now",
   },
   packages: {
-    badge: "INSTANT WHOP ACCESS · CODE SHARP20 ON MEMBERSHIPS",
-    headline: "$29 Standard & $39 Credit-Back Slate · $149 Rest-of-Season",
+    badge: "INSTANT WHOP ACCESS - CODE SHARP20 ON MEMBERSHIPS",
+    headline: "$29 Standard & $39 Credit-Back Slate - $149 Rest-of-Season",
     subline:
-      "Upgrade credit toward $149 Rest-of-Season + Playoffs · Public graded ledger at /record",
+      "Credit-Back gives a free same-tier replacement pack for 7 days (use it or lose it) - Public ledger at /record",
   },
   pricing: {
     badge: "FOUNDING MEMBERSHIP · CODE SHARP20 (NON-STACKABLE) · FREE WAR ROOM",

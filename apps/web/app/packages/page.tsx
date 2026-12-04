@@ -31,14 +31,14 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Pro Membership & Auto-Rotating Slate Packs | Galaxy Sports Edge" },
   description:
-    "Unified Whop checkout for Galaxy Sports Edge: $39 Credit-Back Sunday Slate, $149 Rest-of-Season Pass, continuous multi-sport +EV Scanner, and Free Whop War Room access.",
+    "Simple Whop checkout for Galaxy Sports Edge: $39 Credit-Back Sunday Slate (7-day free same-tier replacement if it finishes even or down), $149 Rest-of-Season Pass, +EV Scanner, and Free Whop War Room.",
   alternates: {
     canonical: "/packages",
   },
   openGraph: {
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout for $39 Credit-Back Sunday Slate, $149 Rest-of-Season Pass, code SHARP20 on Standard Packs & Memberships, and public graded ledger on /record.",
+      "Simple Whop checkout for $39 Credit-Back Sunday Slate (free same-tier replacement valid 7 days), $149 Rest-of-Season Pass, code SHARP20 on Standard & Memberships, and public record at /record.",
     url: "https://www.galaxysportsedge.com/packages",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout, code SHARP20 on Standard & Memberships (Credit-Back excluded), and public graded ledger at /record.",
+      "1-click Whop checkout, code SHARP20 on Standard & Memberships, 7-day same-tier Credit-Back rule, and public graded ledger at /record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=packages"],
   },
 };
@@ -64,24 +64,24 @@ const eyebrow = "font-numerals text-[11px] uppercase tracking-[0.22em]";
 
 const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] = [
   {
-    title: "Fresh-data check",
-    body: "Injury reports, roster rulings and live market prices are verified fresh before any number is trusted.",
+    title: "1. Injury & lineup check",
+    body: "We verify fresh injury reports, starters, weather, and live odds before touching a game.",
   },
   {
-    title: "Full-market scan",
-    body: "We compare soft pick'em and retail lines against sharp two-sided consensus across every tracked book.",
+    title: "2. Shop every sportsbook",
+    body: "We compare PrizePicks, Underdog, and soft sportsbooks against sharp market prices.",
   },
   {
-    title: "Divergence audit",
-    body: "Projected edges outside the narrow verified fair-probability band trigger an automatic divergence check so hidden injuries never slip through.",
+    title: "3. Trap & decoy filter",
+    body: "Any line that looks too good to be true pauses for a hidden-injury and role check.",
   },
   {
-    title: "Uncertainty interval",
-    body: "Conservative credible bounds must clear market breakeven after juice before a play qualifies.",
+    title: "4. Safety margin check",
+    body: "Even our conservative low-end estimate still has to beat the sportsbook price.",
   },
   {
-    title: "Sniper cap (3-8/wk)",
-    body: "Strict maximum 3-8 official plays per week (max 1 per game). When nothing clears all five checks, checkout closes on PASS.",
+    title: "5. Honest play cap (3-8/wk)",
+    body: "Max 3-8 official NFL plays per week (1 per game max). If nothing clears, we sit out.",
   },
 ];
 
@@ -134,13 +134,37 @@ export default async function PackagesPage({
             checkoutEnabled={gate.checkoutEnabled}
           />
           <p className="mt-5 max-w-2xl text-base leading-7 text-ion-1 sm:text-lg">
-            Start immediately with{" "}
-            <strong className="text-ion-white">GSE Pro Founding ($39/mo)</strong> or the{" "}
-            <strong className="text-ion-white">$149 Rest-of-Season Pass</strong>, apply code{" "}
-            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on Standard
-            Packs ($29 -&gt; $23.20) &amp; Pro/Elite Memberships, or start free inside our{" "}
+            Pick one simple option: join{" "}
+            <strong className="text-ion-white">GSE Pro Founding ($39/mo)</strong> or{" "}
+            <strong className="text-ion-white">$149 Rest-of-Season</strong> for daily tools, grab a
+            weekend pack with code <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong>{" "}
+            on Standard ($29 -&gt; $23.20), or start free in our{" "}
             <strong className="text-ion-white">$0 Whop War Room</strong>.
           </p>
+
+          <div
+            aria-label="How To Pick in 10 Seconds"
+            className="mt-6 grid gap-3 sm:grid-cols-3"
+          >
+            <div className="border border-mineral bg-eclipse/80 p-4">
+              <p className={`${eyebrow} text-plasma`}>1. Just looking around?</p>
+              <p className="mt-1.5 text-sm leading-6 text-ion-1">
+                Start in the Free Whop War Room ($0) or browse live price gaps on /ev.
+              </p>
+            </div>
+            <div className="border border-mineral bg-eclipse/80 p-4">
+              <p className={`${eyebrow} text-plasma`}>2. Want one NFL weekend?</p>
+              <p className="mt-1.5 text-sm leading-6 text-ion-1">
+                Pick a Sunday Pack ($29 Standard or $39 Credit-Back with 7-day free replacement).
+              </p>
+            </div>
+            <div className="border border-mineral bg-eclipse/80 p-4">
+              <p className={`${eyebrow} text-plasma`}>3. Want every sport daily?</p>
+              <p className="mt-1.5 text-sm leading-6 text-ion-1">
+                Join Pro ($39/mo) or grab $149 Rest-of-Season through the Super Bowl.
+              </p>
+            </div>
+          </div>
 
           <div
             data-testid="tonight-kickoff-urgent-bar"
@@ -149,17 +173,17 @@ export default async function PackagesPage({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className={`${eyebrow} text-plasma`}>
-                  {activeSlate.slateLabel} | Instant Whop Checkout
+                  {activeSlate.slateLabel} - Fast Whop Checkout
                 </span>
                 <span
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-plasma/50 bg-plasma/10 px-2.5 py-1 font-semibold text-plasma`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save $6 on Standard &amp; Memberships (Credit-Back Excluded)
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - Save $6 on Standard &amp; Memberships (Credit-Back Excluded)
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-2">
-                Full $39 Credit-Back Sunday Slate applies toward $149 Rest-of-Season + Playoffs
+                $39 Credit-Back Sunday Slate: if it finishes even or down, get a free same-tier replacement pack for 7 days (use it or lose it; does not apply toward $149 Rest-of-Season)
               </span>
             </div>
 
@@ -200,7 +224,7 @@ export default async function PackagesPage({
                 >
                   <span>Unlock Sunday Credit-Back Pack</span>
                   <span className="ml-3 rounded bg-carbon/15 px-2 py-0.5 text-[11px] font-bold">
-                    $39 | Full Upgrade Credit
+                    $39 - 7-Day Free Replacement
                   </span>
                 </TrackedCheckoutLink>
               ) : (
@@ -249,7 +273,7 @@ export default async function PackagesPage({
                 ctaLabel="rest_of_season_149_hero"
                 className="font-semibold text-plasma hover:text-ion-white"
               >
-                Upgrade: $149 Rest-of-Season -&gt;
+                $149 Rest-of-Season Pass -&gt;
               </TrackedCheckoutLink>
               {!gate.checkoutEnabled ? (
                 <TrackedCheckoutLink
@@ -326,8 +350,9 @@ export default async function PackagesPage({
               Choose Your Football Pack ({activeSlate.slateLabel})
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-ion-1">
-              One-time Whop checkout with full upgrade credit toward Rest-of-Season or Pro. Pack
-              checkout opens only when at least one Sniper play clears all five verification stages.
+              One-time Whop checkout. Choose Credit-Back for a free same-tier replacement pack valid
+              for 7 days if the slate finishes even or down (use it or lose it; does not apply toward
+              the $149 Rest-of-Season pass).
             </p>
           </div>
 

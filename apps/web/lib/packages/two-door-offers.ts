@@ -33,13 +33,20 @@ export type PackWindowSlot =
 export interface CreditBackTerms {
   readonly triggerNetUnits: 0;
   readonly refundPercentOfPrice: 100;
+  /** Legacy ledger field retained for settlement API compatibility. */
   readonly upgradeCreditCents: 3500;
+  readonly replacementWindowDays: 7;
+  readonly sameTierReplacementOnly: true;
+  readonly appliesToSeasonPass: false;
 }
 
 export const CREDIT_BACK_TERMS: CreditBackTerms = {
   triggerNetUnits: 0,
   refundPercentOfPrice: 100,
   upgradeCreditCents: 3500,
+  replacementWindowDays: 7,
+  sameTierReplacementOnly: true,
+  appliesToSeasonPass: false,
 };
 
 export interface PositiveClvPledgeTerms {
@@ -56,7 +63,7 @@ export const POSITIVE_CLV_PLEDGE: PositiveClvPledgeTerms = {
   upgradeCreditWindowHours: 72,
   tnfImpulseCreditCents: 900,
   summary:
-    "Backed by the 30-Day Positive-CLV Pledge: if official member releases fail to outpace closing market numbers over your 30-day evaluation window, your next billing cycle is credited automatically. $9 impulse pack buyers also receive a 72-hour full $9 credit toward $39/mo Pro.",
+    "Backed by the 30-Day Positive-CLV Pledge on Pro ($39/mo) and Elite ($79/mo): if official member releases fail to beat closing market numbers over 30 days, your next month is credited automatically. Credit-Back single-slate packs grant a free same-tier replacement pack valid for 7 days if the slate finishes even or down (use it or lose it; does not apply toward $149 Rest-of-Season).",
 };
 
 export interface SingleSlatePackOffer extends PickPackageOffering {
@@ -72,7 +79,7 @@ export interface SingleSlatePackOffer extends PickPackageOffering {
 }
 
 const PROTECTION_COPY =
-  "Backed by the 30-Day Positive-CLV Pledge plus a 72-hour $9 upgrade credit toward Pro ($39/mo) or Elite ($79/mo) membership. Every passed market ships with free transparent reasoning.";
+  "Credit-Back rule: if a Credit-Back pack finishes even or down, you get a free replacement pack in the same tier valid for 7 days (use it or lose it; does not apply toward $149 Rest-of-Season). Memberships ($39/mo Pro and $79/mo Elite) carry the 30-Day Positive-CLV Pledge. Every pass stays free to read.";
 
 /**
  * Reference schedule export preserved for backward compatibility across consumers.
@@ -111,12 +118,12 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     subtitle: "Weekly Primetime Showdown (TNF / SNF / MNF) - $9 Standard / $19 Credit-Back",
     badge: "Primetime Showdown - $9 / $19",
     description:
-      "Full five-stage Sniper read for Week 13 primetime showdown windows, player props, correlated angles, DraftKings Showdown core, and a 72-hour upgrade credit toward $39/mo Pro under the 30-Day Positive-CLV Pledge.",
+      "Plain-English read for Week 13 primetime showdown games, player props, DraftKings Showdown core, and 7-day same-tier Credit-Back protection (use it or lose it; does not apply toward $149 Rest-of-Season).",
     highlights: [
-      "Strict max 1 high-conviction play per primetime matchup",
-      "Live PrizePicks & Underdog pick'em discrepancies + post-inactives check",
-      "DraftKings Showdown optimal core + zero-excluded inactive checks",
-      "Backed by the 30-Day Positive-CLV Pledge and free pass notes",
+      "Max 1 clear play per primetime matchup",
+      "Live PrizePicks and Underdog price gaps plus injury checks",
+      "DraftKings Showdown lineup core verified against inactives",
+      "Free same-tier replacement pack for 7 days if Credit-Back misses",
     ],
     standardPriceCents: 900,
     creditBackPriceCents: 1900,
@@ -148,8 +155,8 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     highlights: [
       "Holiday window completed and archived on /record",
       "Active Weekly Sunday Full-Slate Pack + MNF coverage open now",
-      "Credit-Back Sunday Slate ($39) carries full $39 upgrade credit toward $149 Rest-of-Season",
-      "Backed by the 30-Day Positive-CLV Pledge and transparent pass notes",
+      "Credit-Back Sunday Slate ($39) gives a free same-tier replacement pack for 7 days if it misses (use it or lose it)",
+      "All passed games include free plain-English notes",
     ],
     standardPriceCents: 1400,
     creditBackPriceCents: 2400,
@@ -177,11 +184,11 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     subtitle: "Sun Dec 6 Main Slate (12 Games) + MNF DAL @ SEA - $29 Standard / $39 Credit-Back",
     badge: "Featured Sunday Slate - $29 / $39",
     description:
-      "Complete weekly Sunday NFL coverage across early, late, and SNF windows. Delivers 3-8 ultra-selective Sniper releases (strict <= 1 play per game), live PrizePicks/Underdog +EV edges, and DraftKings Main Classic DFS cores while publishing honest pass reasoning.",
+      "Weekly Sunday NFL coverage across early, late, SNF, and MNF windows. Includes 3-8 selective Sniper plays (max 1 play per game), live PrizePicks and Underdog +EV edges, DraftKings Main Classic DFS cores, and free pass notes.",
     highlights: [
-      "Strict 3-8 official Sniper card limit (zero forced action)",
-      "Live pre-kickoff 90-min injury & line-steam verification",
-      "Full +EV soft-book player prop & pick'em discrepancy sheet",
+      "Strict 3-8 official play cap (never forced action)",
+      "Fresh pre-kickoff injury and line checks",
+      "Clear PrizePicks and Underdog prop price gaps",
       "DraftKings Sunday Main Classic cash and GPP DFS cores",
     ],
     standardPriceCents: 2900,
