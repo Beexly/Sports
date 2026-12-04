@@ -1,10 +1,17 @@
 /**
  * Operator Registry - Promo Desk 2.0 runtime gate.
  *
- * Operators must be explicitly approved here before a promo can publish.
+ * Operators must be explicitly approved here OR enabled in
+ * `apps/web/config/affiliates.ts` before a promo can publish.
  * Demo rows may appear in cockpit QA surfaces, but never on public promo
- * surfaces. New APPROVED_PARTNER rows are code-review only.
+ * surfaces.
  */
+
+import {
+  AFFILIATE_PARTNERS,
+  getAffiliatePartner,
+  type AffiliatePartnerEntry,
+} from "@/config/affiliates";
 
 export type OperatorClass =
   | "APPROVED_PARTNER"
@@ -195,32 +202,71 @@ export function getOperator(key: string): OperatorRegistryEntry | undefined {
   return BY_KEY.get(key.toLowerCase());
 }
 
-/** Throws unless the operator is explicitly approved for public promos. */
-export function assertPromoPublishAllowed(operatorKey: string): void {
+export interface OperatorPublishOptions {
+  readonly affiliatePartners?: readonly AffiliatePartnerEntry[];
+}
+
+/**
+ * Throws unless the operator is explicitly approved in the registry or enabled
+ * in `apps/web/config/affiliates.ts` (never allowing DEMO or BLOCKED rows).
+ */
+export function assertPromoPublishAllowed(
+  operatorKey: string,
+  options: OperatorPublishOptions = {}
+): void {
   const entry = getOperator(operatorKey);
-  if (!entry) {
-    throw new OperatorRegistryError(
-      `Operator '${operatorKey}' is not in the registry; cannot publish.`
-    );
-  }
-  if (entry.operatorClass === "BLOCKED") {
+  if (entry?.operatorClass === "BLOCKED") {
     throw new OperatorRegistryError(
       `Operator '${operatorKey}' is blocked: ${
         entry.blockedReason ?? "no reason recorded"
       }.`
     );
   }
-  if (entry.operatorClass !== "APPROVED_PARTNER") {
+  if (entry?.operatorClass === "DEMO") {
+    throw new OperatorRegistryError(
+      `Operator '${operatorKey}' has class 'DEMO'; only APPROVED_PARTNER can publish promos.`
+    );
+  }
+  if (entry?.operatorClass === "APPROVED_PARTNER") {
+    return;
+  }
+
+  const partners = options.affiliatePartners ?? AFFILIATE_PARTNERS;
+  const affiliate = getAffiliatePartner(operatorKey, partners);
+  if (affiliate?.enabled === true) {
+    return;
+  }
+
+  if (entry) {
     throw new OperatorRegistryError(
       `Operator '${operatorKey}' has class '${entry.operatorClass}'; only APPROVED_PARTNER can publish promos.`
     );
   }
+  if (affiliate) {
+    throw new OperatorRegistryError(
+      `Operator '${operatorKey}' is dark-launched (enabled=false) in affiliate config; cannot publish.`
+    );
+  }
+
+  throw new OperatorRegistryError(
+    `Operator '${operatorKey}' is not in the registry; cannot publish.`
+  );
 }
 
-/** Returns true only when an operator is an approved publishing partner. */
-export function isPublishingPartner(operatorKey: string): boolean {
+/** Returns true when an operator is approved in the registry or enabled in affiliates config. */
+export function isPublishingPartner(
+  operatorKey: string,
+  options: OperatorPublishOptions = {}
+): boolean {
   const entry = getOperator(operatorKey);
-  return Boolean(entry && entry.operatorClass === "APPROVED_PARTNER");
+  if (entry?.operatorClass === "BLOCKED" || entry?.operatorClass === "DEMO") {
+    return false;
+  }
+  if (entry?.operatorClass === "APPROVED_PARTNER") {
+    return true;
+  }
+  const partners = options.affiliatePartners ?? AFFILIATE_PARTNERS;
+  return getAffiliatePartner(operatorKey, partners)?.enabled === true;
 }
 
 /** Lists all operators visible inside the internal cockpit registry. */
@@ -229,9 +275,16 @@ export function listCockpitOperators(): readonly OperatorRegistryEntry[] {
 }
 
 /** Lists operators eligible for public promotion surfaces. */
-export function listPublicOperators(): readonly OperatorRegistryEntry[] {
+export function listPublicOperators(
+  options: OperatorPublishOptions = {}
+): readonly OperatorRegistryEntry[] {
+  const partners = options.affiliatePartners ?? AFFILIATE_PARTNERS;
   return OPERATOR_REGISTRY.filter(
-    (entry) => entry.operatorClass === "APPROVED_PARTNER"
+    (entry) =>
+      entry.operatorClass === "APPROVED_PARTNER" ||
+      (entry.operatorClass !== "BLOCKED" &&
+        entry.operatorClass !== "DEMO" &&
+        getAffiliatePartner(entry.key, partners)?.enabled === true)
   );
 }
 
@@ -253,17 +306,37 @@ export interface OperatorRegistrySummary {
 }
 
 /** Produces a count snapshot for cockpit health and compliance review. */
-export function summarizeRegistry(): OperatorRegistrySummary {
+export function summarizeRegistry(
+  options: OperatorPublishOptions = {}
+): OperatorRegistrySummary {
   const byClass: Record<OperatorClass, number> = {
     APPROVED_PARTNER: 0,
     KNOWN_NOT_PARTNERED: 0,
     DEMO: 0,
     BLOCKED: 0,
   };
-  for (const entry of OPERATOR_REGISTRY) byClass[entry.operatorClass] += 1;
+  const approvedKeys = new Set<string>();
+  for (const entry of OPERATOR_REGISTRY) {
+    byClass[entry.operatorClass] += 1;
+    if (entry.operatorClass === "APPROVED_PARTNER") {
+      approvedKeys.add(entry.key);
+    }
+  }
+  const partners = options.affiliatePartners ?? AFFILIATE_PARTNERS;
+  let enabledConfigOnly = 0;
+  for (const partner of partners) {
+    if (!partner.enabled) continue;
+    const entry = getOperator(partner.slug);
+    if (entry?.operatorClass === "BLOCKED" || entry?.operatorClass === "DEMO") {
+      continue;
+    }
+    if (!approvedKeys.has(partner.slug)) {
+      enabledConfigOnly += 1;
+    }
+  }
   return {
     total: OPERATOR_REGISTRY.length,
     byClass,
-    publishablePartners: byClass.APPROVED_PARTNER,
+    publishablePartners: byClass.APPROVED_PARTNER + enabledConfigOnly,
   };
 }

@@ -16,9 +16,9 @@ import { isPagePublic } from "@/lib/launch/internal-surface-fence";
  *   - Every result renders its formula in plain math notation next to it -
  *     transparent quantitative modeling, made literal, not just a brand line.
  *   - Zero performance claims, zero certainty-implying vocabulary (the
- *     trust-gate guardrail enforces this), zero affiliate links, and
- *     nothing implying our own picks' results. These are generic tools
- *     any bettor could reproduce with a calculator.
+ *     trust-gate guardrail enforces this), and nothing implying our own
+ *     picks' results. These are generic tools any bettor could reproduce
+ *     with a calculator.
  */
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Free Betting Calculators: EV, No-Vig, Odds, Parlay, Promo EV",
   description:
-    "Eight free calculators: EV, no-vig, odds converter, parlay, SGP hidden-vig, promo EV, line movement, and CLV. No account, no paywall, no affiliate links, every result shows its formula.",
+    "Eight free calculators: EV, no-vig, odds converter, parlay, SGP hidden-vig, promo EV, line movement, and CLV. No account, no paywall, every result shows its formula.",
   alternates: { canonical: "/tools" },
 };
 
@@ -107,8 +107,8 @@ const CALCULATORS = [
 
 const PRINCIPLES = [
   {
-    title: "Free, not affiliate bait",
-    body: "No email wall, no account, no download. A lot of odds converters exist to funnel you toward a sportsbook signup link; these don't carry any partner links at all.",
+    title: "Free, formula-first utility",
+    body: "No email wall, no account, no download. The calculators run directly in your browser with open math; any disclosed partner link elsewhere on the site never alters a formula or result.",
   },
   {
     title: "The formula is always visible",
@@ -143,7 +143,7 @@ export default function ToolsHubPage(): JSX.Element {
                 Eight free tools for the math behind a bet: expected value, fair
                 odds without the bookmaker margin, odds conversion, parlay combining,
                 SGP hidden-vig checking, sportsbook promo EV, line movement, and
-                closing-line value. No account, no email, no affiliate link, every
+                closing-line value. No account, no email, no paywall, every
                 result shows the formula and the moment you&apos;d actually reach for it.
               </p>
             </Reveal>

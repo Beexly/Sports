@@ -1,39 +1,47 @@
 /**
  * Affiliate click redirect — GET /go/[slug]
  *
- * Routes every "Visit operator" click through a server-side gate before it
- * leaves the site, so affiliate revenue is earned safely:
+ * Routes every outbound partner click through a server-side gate before it
+ * leaves the site:
  *
- *   1. Click-time compliance RE-CHECK: a promo can be pulled, expire, lose its
- *      disclosure/terms, or have its operator de-listed between page render and
- *      click. We never forward a click to a promo that no longer passes
- *      `evaluatePromotionForPublish` — it falls back to /promotions instead.
- *   2. Attribution: attaches a first-party `subid` (env AFFILIATE_SUBID, default
- *      "gse") to the signed affiliate URL without mangling it, so conversions
- *      are attributable to us in the network's postbacks.
- *   3. A single observability seam for durable click tracking later.
- *
- * Subscription stays the primary model; affiliate is additive and only ever
- * lights up once an operator is flipped to APPROVED_PARTNER in the registry.
- *
- * DISCLOSURE POINTER: any public anchor that points at this route
- * (`/go/[slug]`) MUST render the adjacent, non-dismissible FTC-2023
- * disclosure — never a bare `<a href="/go/...">`. Use
- * `PartnerLink`/`PartnerLinkDisclosure` from
- * apps/web/components/ui/partner-link-disclosure.tsx, which wires the label
- * ("Paid partner link — see how we make money", linking to
- * /how-we-make-money) to the anchor via `aria-describedby`. See that file's
- * header comment for the FTC citation and rationale.
+ *   1. Env-backed partner registry (`affiliates.ts`): fail-closed when
+ *      unconfigured, geo-checked via `x-vercel-ip-country` and
+ *      `x-vercel-ip-country-region`, attaches partner promo code + `subid`,
+ *      zero Neon DB calls.
+ *   2. DB promotion fallback (`db.promotion`): guarded by the Neon sleep window
+ *      (`02:30-06:30 America/Chicago`) and click-time `evaluatePromotionForPublish`.
+ *   3. Non-blocking PostHog telemetry (`affiliate_odds_click`), zero PII.
  */
 
 import { NextResponse, type NextRequest } from "next/server";
 import { db } from "@sports/db";
 import { evaluatePromotionForPublish } from "@/lib/promotions/guards";
+import {
+  buildPartnerDestinationUrl,
+  getPartnerBookBySlug,
+  isBookEligibleForRegion,
+  isPartnerBookActive,
+} from "@/lib/affiliate/affiliates";
+import {
+  extractForceParam,
+  isNeonSleepWindow,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
+import { capturePostHogServerEvent } from "@/lib/telemetry/posthog-server";
 
 export const dynamic = "force-dynamic";
 
 interface RouteContext {
   readonly params: { readonly slug: string };
+}
+
+function readGeo(request: NextRequest): { country: string; region: string | null } {
+  const country = (request.headers.get("x-vercel-ip-country") ?? "US").trim().toUpperCase() || "US";
+  const rawRegion =
+    request.headers.get("x-vercel-ip-country-region") ??
+    request.nextUrl.searchParams.get("state");
+  const region = rawRegion ? rawRegion.trim().toUpperCase() : null;
+  return { country, region };
 }
 
 export async function GET(
@@ -53,6 +61,55 @@ export async function GET(
   }
   fallback.searchParams.set("from", slug);
 
+  const { country, region } = readGeo(request);
+  const sp = request.nextUrl.searchParams;
+
+  // 1. Env-configured partner book fast path (zero Neon DB queries).
+  const registryBook = getPartnerBookBySlug(slug);
+  if (registryBook && isPartnerBookActive(slug)) {
+    if (!isBookEligibleForRegion(slug, country, region)) {
+      fallback.searchParams.set("geo", "restricted");
+      return NextResponse.redirect(fallback, 302);
+    }
+
+    const destination = buildPartnerDestinationUrl(slug, {
+      src: sp.get("src"),
+      utmSource: sp.get("utm_source"),
+      utmMedium: sp.get("utm_medium"),
+      utmCampaign: sp.get("utm_campaign"),
+      utmContent: sp.get("utm_content"),
+      market: sp.get("market"),
+      game: sp.get("game"),
+    });
+    if (!destination) {
+      return NextResponse.redirect(fallback, 302);
+    }
+
+    void capturePostHogServerEvent("affiliate_odds_click", `geo:${country}:${region ?? "na"}`, {
+      slug,
+      operator: registryBook.slug,
+      country,
+      region: region ?? "unknown",
+      market: sp.get("market") ?? "unknown",
+      game: sp.get("game") ?? "unknown",
+    });
+
+    return NextResponse.redirect(destination, 302);
+  }
+
+  // 2. Guard Neon DB reads during the 02:30-06:30 CT sleep window.
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), extractForceParam(request))) {
+    if (registryBook) {
+      return NextResponse.json(
+        { error: "Unknown partner link" },
+        { status: 404, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    fallback.searchParams.set("sleep", "1");
+    return NextResponse.redirect(fallback, 302);
+  }
+
+  // 3. Database-backed promotion fallback.
   let promo: Awaited<ReturnType<typeof db.promotion.findUnique>>;
   try {
     promo = await db.promotion.findUnique({ where: { slug } });
@@ -67,13 +124,11 @@ export async function GET(
   }
 
   // Compliance re-check at click time — never forward a non-publishable promo.
-  const state = request.nextUrl.searchParams.get("state");
-  const verdict = evaluatePromotionForPublish(promo, { state });
+  const verdict = evaluatePromotionForPublish(promo, { state: region });
   if (!verdict.publishable) {
     return NextResponse.redirect(fallback, 302);
   }
 
-  // Build the destination; attach a first-party sub-id without mangling the URL.
   let destination: URL;
   try {
     destination = new URL(promo.affiliateUrl);
@@ -88,16 +143,20 @@ export async function GET(
     destination.searchParams.set("subid", subid);
   }
   for (const attrKey of ["src", "utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
-    const val = request.nextUrl.searchParams.get(attrKey);
+    const val = sp.get(attrKey);
     if (val && !destination.searchParams.has(attrKey)) {
       destination.searchParams.set(attrKey, val.slice(0, 64));
     }
   }
 
-  // Observability seam — replace with a durable PromoClick sink when wanted.
-  console.info(
-    `[affiliate-click] slug=${slug} operator=${promo.sportsbookKey}`,
-  );
+  void capturePostHogServerEvent("affiliate_odds_click", `geo:${country}:${region ?? "na"}`, {
+    slug,
+    operator: promo.sportsbookKey,
+    country,
+    region: region ?? "unknown",
+  });
+
+  console.info(`[affiliate-click] slug=${slug} operator=${promo.sportsbookKey}`);
 
   return NextResponse.redirect(destination, 302);
 }

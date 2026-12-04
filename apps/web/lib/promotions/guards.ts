@@ -23,10 +23,10 @@ import type {
   PromotionStatus,
   PromotionComplianceStatus,
 } from "@prisma/client";
+import type { AffiliatePartnerEntry } from "@/config/affiliates";
 import {
   assertPromoPublishAllowed,
   OperatorRegistryError,
-  summarizeRegistry,
 } from "@/lib/cockpit/operator-registry";
 import { scanForBannedPhrases } from "../trust-claims";
 
@@ -35,6 +35,7 @@ export type PromotionBlockerCode =
   | "MISSING_RG_TEXT"
   | "MISSING_TERMS_URL"
   | "SUSPICIOUS_TERMS_URL"
+  | "MINIMUM_AGE_POLICY"
   | "EXPIRED"
   | "STATUS_NOT_ACTIVE"
   | "COMPLIANCE_NOT_APPROVED"
@@ -103,13 +104,19 @@ export function parseStateList(value: unknown): readonly string[] {
   return out;
 }
 
+export interface EvaluatePromotionOptions {
+  readonly now?: Date;
+  readonly state?: string | null;
+  readonly affiliatePartners?: readonly AffiliatePartnerEntry[];
+}
+
 /**
  * Compliance gate for showing a promotion on a public surface.
  * Pass the optional `state` (US state code) for state-specific filtering.
  */
 export function evaluatePromotionForPublish(
   promo: Promotion,
-  options: { now?: Date; state?: string | null } = {}
+  options: EvaluatePromotionOptions = {}
 ): PromotionPublishVerdict {
   const blockers: PromotionBlocker[] = [];
   const now = options.now ?? new Date();
@@ -147,6 +154,15 @@ export function evaluatePromotionForPublish(
       message:
         "Promotion terms URL is not a valid public https link (placeholder/test host or non-web scheme). It must point at the operator's real terms page.",
       reviewable: true,
+    });
+  }
+
+  if (!Number.isFinite(promo.minimumAge) || promo.minimumAge < 21) {
+    blockers.push({
+      code: "MINIMUM_AGE_POLICY",
+      message:
+        "Promotion minimumAge must be 21 or higher before public rendering.",
+      reviewable: false,
     });
   }
 
@@ -229,16 +245,9 @@ export function evaluatePromotionForPublish(
   }
 
   try {
-    assertPromoPublishAllowed(promo.sportsbookKey);
-    const summary = summarizeRegistry();
-    if (summary.publishablePartners === 0) {
-      blockers.push({
-        code: "OPERATOR_NOT_APPROVED",
-        message:
-          "Operator registry has no approved publishing partners. Public promo rendering stays disabled until an APPROVED_PARTNER row is added by code review.",
-        reviewable: false,
-      });
-    }
+    assertPromoPublishAllowed(promo.sportsbookKey, {
+      affiliatePartners: options.affiliatePartners,
+    });
   } catch (err) {
     if (err instanceof OperatorRegistryError) {
       blockers.push({
@@ -260,7 +269,7 @@ export function evaluatePromotionForPublish(
 /** True when the promo is safe to render on the public marketplace. */
 export function isPromotionPublishable(
   promo: Promotion,
-  options: { now?: Date; state?: string | null } = {}
+  options: EvaluatePromotionOptions = {}
 ): boolean {
   return evaluatePromotionForPublish(promo, options).publishable;
 }

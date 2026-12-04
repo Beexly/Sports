@@ -10,11 +10,14 @@ describe("/partners page", () => {
     expect(src).toContain("Selection standards");
   });
 
-  it("includes disclosure and responsible gaming language", () => {
+  it("includes FTC 16 CFR Part 255 disclosure and responsible gaming language", () => {
     expect(src).toContain("disclosed");
+    expect(src).toContain("FTC 16 CFR Part 255");
     expect(src).toContain("Disclosure policy");
     expect(src).toContain("Responsible gaming");
     expect(src).toContain("responsible-gaming text");
+    expect(src.toLowerCase()).not.toContain("zero sportsbook affiliate links");
+    expect(src).not.toMatch(/[\u2013\u2014]/);
   });
 
   it("states sponsor cannot control picks, model, no-bet, loss autopsy, or calibration", () => {
