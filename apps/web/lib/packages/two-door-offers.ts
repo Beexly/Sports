@@ -108,8 +108,8 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slug: "primetime-showdown-pack",
     windowSlot: "PRIMETIME",
     title: "Primetime Showdown Pack",
-    subtitle: "Thu Dec 3 TNF KC @ LA (8:15 PM ET) - $9 Standard / $19 Credit-Back",
-    badge: "Tonight TNF Live - $9 / $19",
+    subtitle: "Weekly Primetime Showdown (TNF / SNF / MNF) - $9 Standard / $19 Credit-Back",
+    badge: "Primetime Showdown - $9 / $19",
     description:
       "Full five-stage Sniper read for Week 13 primetime showdown windows, player props, correlated angles, DraftKings Showdown core, and a 72-hour upgrade credit toward $39/mo Pro under the 30-Day Positive-CLV Pledge.",
     highlights: [
@@ -140,14 +140,14 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slateKey: "thanksgiving-slate",
     slug: "thanksgiving-5game-pack",
     windowSlot: "THANKSGIVING_SLATE",
-    title: "Week 12 Black Friday (DEN @ PIT) & Holiday Pack",
-    subtitle: "Thanksgiving & Black Friday Completed - Sunday Nov 29 Pack Open Now",
+    title: "Holiday & Special Slate Archive",
+    subtitle: "Thanksgiving & Holiday Window Archived - Weekly Sunday Slate Open Now",
     badge: "Holiday Slate - Closed",
     description:
-      "Archived Week 12 Thanksgiving & Black Friday holiday slate pack. Inspect every timestamped holiday release and grade on /record, or unlock the active Week 12 Sunday Full-Slate Pack.",
+      "Archived holiday slate pack. Inspect every timestamped holiday release and grade on /record, or unlock the active Weekly Sunday Full-Slate Pack.",
     highlights: [
-      "Holiday window kicked off - archived on /record",
-      "Active Sunday Main Slate (10 Games) + MNF CAR @ TB open now",
+      "Holiday window completed and archived on /record",
+      "Active Weekly Sunday Full-Slate Pack + MNF coverage open now",
       "Credit-Back Sunday Slate ($39) carries full $39 upgrade credit toward $149 Rest-of-Season",
       "Backed by the 30-Day Positive-CLV Pledge and transparent pass notes",
     ],

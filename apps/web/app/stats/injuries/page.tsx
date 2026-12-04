@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Shell, Cards, Badge, DataTable, StatusRibbon, BarChart, SectionHeader } from "../_components";
 import { loadPlayers } from "@/lib/statking/product";
 import { loadPublicWeek12Board } from "@/lib/slate/week12-public-board-loader";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Player Status & Movement: Injuries, Roles & Trends",
-  description: "Current injury/role status mapped to fantasy impact, live Week 12 Sunday and MNF injury designations, plus the players whose usage, role, or trend is moving most: one place for what changed.",
+  description: "Current injury/role status mapped to fantasy impact, NFL Sunday and MNF injury designations, plus the players whose usage, role, or trend is moving most: one place for what changed.",
   alternates: { canonical: "/stats/injuries" },
 };
 
@@ -90,6 +91,8 @@ export default function Page() {
   const active = players.filter(p => p.status === "Active");
   const risers = [...players].sort((a, b) => b.trend_score - a.trend_score).slice(0, 15);
   const week12Board = loadPublicWeek12Board();
+  const activeSlate = getActiveSlateMeta();
+  const isArchivedW12Snapshot = activeSlate.week > 12;
 
   let week12OutCount = 0;
   let week12DoubtfulCount = 0;
@@ -118,24 +121,32 @@ export default function Page() {
         { label: "High volatility", value: players.filter(p => p.volatility_score >= 60).length }
       ]} />
 
-      {/* Live Week 12 Sunday & MNF Public Injury Board */}
+      {/* Active Slate / Archived Snapshot Injury Board */}
       <SectionHeader
-        eyebrow="Live NFL Week 12 Board"
-        title="Live Week 12 Sunday & MNF Injury Report"
+        eyebrow={
+          isArchivedW12Snapshot
+            ? `${activeSlate.slateLabel} Injury Desk | Archived W12 Snapshot`
+            : "Live NFL Week 12 Board"
+        }
+        title={
+          isArchivedW12Snapshot
+            ? `${activeSlate.slateLabel} NFL Injury & Role Tracker`
+            : "Live Week 12 Sunday & MNF Injury Report"
+        }
         action={{ label: "Open Free +EV Scanner", href: "/ev" }}
       />
       <div className="-mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-3xl text-sm text-ion-1">
-          Team-sorted Out, Doubtful, Questionable, and Injured Reserve designations across all{" "}
-          {week12Board.games.length} upcoming Week 12 Sunday and Monday Night matchups, paired
-          with the position groups and prop markets most exposed to pre-inactives status swings.
+          {isArchivedW12Snapshot
+            ? `${activeSlate.slateLabel} pre-inactives designations refresh ahead of Sunday kickoff. The latest completed Week 12 snapshot (${week12Board.games.length} matchups) is archived below with position-group prop exposure notes.`
+            : `Team-sorted Out, Doubtful, Questionable, and Injured Reserve designations across all ${week12Board.games.length} upcoming Week 12 Sunday and Monday Night matchups, paired with the position groups and prop markets most exposed to pre-inactives status swings.`}
         </p>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href="/packages#sunday-full-slate-pack"
             className="inline-flex min-h-[38px] items-center rounded-lg border border-plasma/60 bg-plasma/10 px-3 py-1.5 font-semibold text-plasma transition hover:bg-plasma hover:text-plasma-ink"
           >
-            Sunday Slate Pack ($31.20 w/ SHARP20) -&gt;
+            Sunday Slate Pack ($29 / $39 Credit-Back) -&gt;
           </Link>
           <Link
             href="/ev"
@@ -168,7 +179,7 @@ export default function Page() {
             <div className="border border-mineral bg-eclipse p-3.5">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-2">Board Snapshot (UTC)</p>
               <p className="mt-1 font-mono text-xs font-semibold text-ion-1">
-                {week12Board.generatedAtUtc ?? "Current Week 12 feed"}
+                {week12Board.generatedAtUtc ?? `${activeSlate.slateLabel} feed`}
               </p>
             </div>
           </div>
@@ -254,7 +265,7 @@ export default function Page() {
         </>
       ) : (
         <p className="border border-mineral bg-eclipse/40 px-4 py-4 text-sm text-ion-1">
-          Live Week 12 injury designations are refreshing. Check back ahead of Sunday inactives.
+          {activeSlate.slateLabel} injury designations are refreshing. Check back ahead of Sunday inactives.
         </p>
       )}
 
